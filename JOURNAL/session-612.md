@@ -19,7 +19,7 @@
 
 ## Act 1 — What happened
 
-### 1. Goal
+## Goal
 
 **Track A (AWARENESS).** Go into the AWARENESS subtree expecting engineering — wire a real benchmark
 into A4, flag witness-depth, strengthen the stubs. Outcome inverted into a *mathematical* audit: the
@@ -33,7 +33,7 @@ question carried from s606–s609: *does `essRange = closure(range)` survive non
 green (8587 jobs). Track B: new axiom-clean module, full build clean (0 errors), open question
 answered. Combined: **+~16 new genuine theorems, zero new sorry, all axiom-clean.**
 
-### 2. What we proved
+## What we proved
 
 **Track A — `PhysProof/Foundations/Awareness/` (3 new modules, all axiom-free, `assert_pure_kernel`):**
 
@@ -64,7 +64,7 @@ answered. Combined: **+~16 new genuine theorems, zero new sorry, all axiom-clean
 - **`mulL2_spectrum`** — **`σ(M_φ) = essRange φ`**, the continuum spectral theorem (first machine-checked one).
 - **`mulL2_spectral_gap`** — the `{0} ∪ [Δ,M]` band corollary: the literal continuum mass-gap shape.
 
-### 3. What we advanced but didn't complete
+## What we advanced but didn't complete
 
 - **Track A — the stub witness.** `physproof_isAware` still holds on `physproofSystem` whose state is
   `Unit` and whose maps return `[]`; the headline draws most content from docstrings. The conclusion
@@ -80,7 +80,7 @@ answered. Combined: **+~16 new genuine theorems, zero new sorry, all axiom-clean
 
 ## Act 2 — What it means
 
-### 4. What worked / what didn't
+## What worked / what didn't
 
 - **Track A: the honest theorem is usually the smaller one.** `isAware_underdetermines_valence` wanted
   to be "AWARENESS does not imply consciousness" but only earned "AWARENESS is *silent* about a free
@@ -105,7 +105,7 @@ answered. Combined: **+~16 new genuine theorems, zero new sorry, all axiom-clean
   `simp [hz0]`); `inv_le_inv_of_le` renamed (→ `← one_div` + `one_div_le_one_div_of_le`); `push_neg`
   and `_root_.not_imp` both deprecated (→ `Classical.not_imp`).
 
-### 5. Proof patterns discovered (reusable)
+## Proof patterns discovered (reusable)
 
 - **`not_isUnit_of_not_bddBelow`** (Track B) — *spectrum membership from an approximate kernel.* When
   the point spectrum is empty, witness `z ∈ σ(A)` by exhibiting, for every `k>0`, a unit vector with
@@ -117,17 +117,15 @@ answered. Combined: **+~16 new genuine theorems, zero new sorry, all axiom-clean
 - **Name the gap *in the type*, not the comment** (Track A) — `underdetermines`/`independent` rather
   than `does not imply`/`are the right four`. A countermodel per condition is the irredundancy witness.
 
-### 6. Difficulty calibration
+## Difficulty calibration
 
-| Track | Target | Expected | Actual |
-|-------|--------|----------|--------|
-| A | A4 benchmark wiring | EASY (mechanical stub→real) | inverted into a *definition* audit — the math, not the code, was wrong |
-| A | independence / underdetermination | MEDIUM | as expected — the work was finding four clean countermodels |
-| B | `mulL2` + boundedness | MEDIUM (a.e. `toLp` bookkeeping) | as expected, mirrored Holder.lean |
-| B | resolvent inclusion | MEDIUM | easier — `field_simp` did the inverse algebra in one line |
-| B | approximate-eigenvector inclusion | HARD (the new lever) | as expected — the genuine new work |
+- Track A, A4 benchmark wiring: rated EASY (mechanical stub→real), actually inverted into a *definition* audit — the math, not the code, was wrong
+- Track A, independence / underdetermination: rated MEDIUM, actually MEDIUM — as expected, the work was finding four clean countermodels
+- Track B, `mulL2` + boundedness: rated MEDIUM (a.e. `toLp` bookkeeping), actually MEDIUM — as expected, mirrored Holder.lean
+- Track B, resolvent inclusion: rated MEDIUM, actually EASY — easier, `field_simp` did the inverse algebra in one line
+- Track B, approximate-eigenvector inclusion: rated HARD (the new lever), actually HARD — as expected, the genuine new work
 
-### 7. Literature
+## Literature
 
 **Track A.**
 - Lerchner, *The Abstraction Fallacy* (DeepMind, March 2026) — the "mapmaker" requirement that
@@ -150,7 +148,7 @@ answered. Combined: **+~16 new genuine theorems, zero new sorry, all axiom-clean
 No Lean formalization of either the multiplication-operator spectrum or `essRange` exists in Mathlib;
 Track B is, to our knowledge, the first machine-checked `σ(M_φ) = essRange φ`.
 
-### 8. Formalization insights
+## Formalization insights
 
 - **Track A: the type can't see the witness depth, but the predicate's *satisfiability* can.** A4's
   σ-budget typechecks and yet is unsatisfiable for a real prediction — a bug invisible to the four
@@ -164,7 +162,7 @@ Track B is, to our knowledge, the first machine-checked `σ(M_φ) = essRange φ`
 - **Shared lesson across both tracks:** the honest move was naming the *gap* precisely — Track A in a
   theorem statement (silence vs denial), Track B in the invariant (essential range vs range-closure).
 
-### 9. How this connects to the mass gap
+## How this connects to the mass gap
 
 **Track B is directly on the Yang-Mills road.** The mass gap is the statement that the QCD Hamiltonian's
 spectrum is `{0} ∪ [Δ,∞)` — a ground state and a *gap* before a continuum. The discrete diagonal arc
@@ -178,7 +176,7 @@ physics target set, but keeps the self-referential claim honest at the level of 
 
 ## Act 3 — What's next
 
-### 10. What should happen next
+## What should happen next
 
 **Track B:** (1) `mulL2_adjoint` / `mulL2_isSelfAdjoint` for real `φ` (mechanical, s607-style); (2) the
 concrete `μ = volume.restrict (Icc Δ M)`, `φ = ofReal` witness proving `essRange φ = band` — turning
@@ -192,7 +190,7 @@ gap is at least visible. Consider promoting one A1–A4 condition to a richer in
 *Calibration:* s606–s609 predicted Track B at "~200 LOC, a fresh `AEEqFun`/`MemLp`/`essSup` build,
 best with full focus" — accurate (~370 LOC, full focus, those were the load-bearing pieces).
 
-### 11. Open questions
+## Open questions
 
 - **Track B: is "the essential range" an answer or a relabeling?** It is genuinely *the* spectrum (a
   theorem, not a softening like s611's density). Yet the honest note stands: at finite measurement
@@ -207,14 +205,14 @@ best with full focus" — accurate (~370 LOC, full focus, those were the load-be
 
 ## Reference
 
-### 12. Sorry status changes
+## Sorry status changes
 
 - **No new open sorrys** (both tracks are sorry-free where they land; stub capstones untouched). Track A
   synced `.sorry-db` (+3 nodes, open/stuck unchanged, commit `184836553`); Track B's ~10 new sorry-free
   declarations will be picked up by the next lifecycle scan (deliberately not committed under the
   parallel-session protocol — see below).
 
-### 13. Session audit
+## Session audit
 
 - Track A: full `lake build` green (8587 jobs), lint passed; new modules `assert_pure_kernel`-guarded.
 - Track B: `#print axioms mulL2_spectrum / mulL2_spectral_gap = [propext, Classical.choice, Quot.sound]`;

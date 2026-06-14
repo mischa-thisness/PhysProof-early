@@ -34,7 +34,7 @@ Exploit newly-concrete BoseFockSpace for Phase 4 work. Prove Pauli commutators. 
 - `gapDetectorUnary_correct` proved for empty + single-byte inputs
 - 2 mechanically tractable sorrys remain (scan loop inductive step, encoding correspondence)
 
-## The strange thing we learned today
+## Formalization insights
 The Pauli matrices had the wrong sign convention. T_a was defined as iσ_a/2 but the docstrings said σ_a/(2i) = -iσ_a/2. With the wrong sign, [T₁,T₂] = -T₃ instead of +T₃. The agent discovered this when the proof failed — the commutator gave the negative of the expected result. Fixing the sign made all three proofs go through. Types caught the error that comments couldn't: a wrong sign in a definition is invisible to human review but immediately visible to the type checker.
 
 ## How this connects to the mass gap
@@ -58,7 +58,7 @@ The Pauli proof: 3 matrix equations, each proved by expanding 4 entries (2×2), 
 - Curvature 4 True fields → open (real types, honest sorrys)
 - GapCorrectness: additional infrastructure proved, 2 tractable sorrys remain
 
-## Next session should
+## What should happen next
 1. Close GapCorrectness: scan loop inductive step (~50 lines funext) + encoding correspondence
 2. Prove `givensRotation_orthogonal` to advance SO(n) connected
 3. Build normed structure on `SymmetricPower` to unblock Fock space instances

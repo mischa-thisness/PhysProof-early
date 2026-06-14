@@ -30,7 +30,7 @@ Key algebra: `sub_sub_sub_comm` + `sub_eq_zero` for the vector space rearrangeme
 ## What we advanced but didn't complete
 Nothing — the target was fully resolved.
 
-## The strange thing we learned today
+## Formalization insights
 `linear_combination` requires `CommSemiring`, so it doesn't work for vector-space equalities. For module/vector space algebraic rearrangements, the combination `sub_sub_sub_comm` (the four-term rearrangement `a - b - (c - d) = (a - c) - (b - d)`) plus `sub_eq_zero` (convert equality to zero-difference) is the go-to pattern. It's the module analogue of `ring` — one level of abstraction lower than `linear_combination`.
 
 ## How this connects to the mass gap
@@ -56,7 +56,7 @@ The spectrum is the ultimate "it" — it determines every observable property of
 - **Didn't work**: `ext` for `Subtype.ext` on `EuclideanSpace` — goes into PiLp components
 - **Didn't work**: `change` for type coercion — Lean can't see through `ofContinuousLinearMap` comp chain
 
-## Next session should
+## What should happen next
 1. **BandGap.lean `ssh_has_band_gap`** (hard): Compute SSH eigenvalues and prove gap = `2|t₁ - t₂|`
 2. **noether_conservation** (medium): Fix `ActionSymmetry.infinitesimal_invariance` placeholder, then prove
 3. **hodgeStar** (hard): Define Hodge star operator — unblocks downstream sorry's

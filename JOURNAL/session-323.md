@@ -72,7 +72,7 @@ or four targeted edits close it.
 
 The pattern's stability is notable. This is the third time the
 same drift class has been resolved by the same procedure, and the
-linter has earned its INTEGRITY_CHECKS slot.
+linter has earned its `INTEGRITY_CHECKS` slot.
 
 ## Difficulty calibration
 
@@ -150,7 +150,7 @@ The regime detector will choose. Three live possibilities:
 2. **HOUSEKEEPING** — if `check-doc-freshness.py` fires again, or if
    the SVG validator catches a new warning, or if directive-audit
    surfaces an unaddressed item from the heartbeat digest. The
-   carry-forward §2 (`meta-review.py` → end-session.sh hook) is one
+   carry-forward §2 (`meta-review.py` → `end-session.sh` hook) is one
    such pending item.
 
 3. **LAND** — if no signal fires across two consecutive cold starts.
@@ -170,7 +170,7 @@ The regime detector will choose. Three live possibilities:
 
 One. The freshness audit caught 6 drifts today. The drifts existed
 across **8 sessions** (314 → 322) before this audit fired. The
-linter is in INTEGRITY_CHECKS, so why did 8 cold starts not surface
+linter is in `INTEGRITY_CHECKS`, so why did 8 cold starts not surface
 the drift sooner? Two possibilities:
 
 - the linter ran but its findings landed in a section of the briefing

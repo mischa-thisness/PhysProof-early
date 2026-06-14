@@ -27,7 +27,7 @@ No theorems proved this session. The session was infrastructure + voice work, cl
 What worked:
 - *Naming the value behind the prohibition.* The hardest case was `NEVER fake a proof`. The force lives in the value (honesty), not in the negation. Renaming to "Honesty is non-negotiable" preserves every bit of the absolute force because it states the commitment directly. Each sub-bullet then names the underlying virtue (preserve type signature strength, earn sorry-free status, prove from genuine premises, keep theorem distinct from discharging axiom, use exfalso only on real contradictions).
 - *Roles vs constraints in agent prompts.* `parallel-prove.sh` told hot-target agents "you are FORBIDDEN from the other agents' strategies." Reframed as "you are ASSIGNED a strategy distinct from the other two's." Roles generate; constraints defend. For dispatching agents who are themselves trying to do creative work, the generative framing positions them as contributors with assignments rather than as constrained workers.
-- *Permanent admissions as "preserve as written".* The "DO NOT DISCHARGE" framing was scattered across 7 surfaces (effort-check.py, strategy-card.py, compose-briefing.py, GOTCHAS, AXIOM-DISCHARGE-PROTOCOL, LAND-CRITERIA, BRIEFING-SYSTEM). All converted; the briefing now reads "Permanent admissions (preserve as written)" and never surfaces "DO NOT DISCHARGE" anywhere.
+- *Permanent admissions as "preserve as written".* The "DO NOT DISCHARGE" framing was scattered across 7 surfaces (`effort-check.py`, `strategy-card.py`, `compose-briefing.py`, GOTCHAS, AXIOM-DISCHARGE-PROTOCOL, LAND-CRITERIA, BRIEFING-SYSTEM). All converted; the briefing now reads "Permanent admissions (preserve as written)" and never surfaces "DO NOT DISCHARGE" anywhere.
 
 What didn't (and why I didn't push it):
 - *Blanket "convert every negative" rule.* A few negatives stayed legitimate: revision-log entries (historical record), metalanguage that quotes the audited keywords, and rhetorical phrases like "stays clear of" / "stays out of" where the affirmative subject cleanly expresses inversion. The goal was dominant register, not zero negatives — a blanket rule would have produced awkward "do non-X" phrasing.
@@ -55,7 +55,7 @@ No proof patterns this session (no proofs).
 
 No proof targets attempted.
 
-For the two infrastructure tasks: estimated affirmative-framing audit at ~30 min, actually ~75 min — underestimated the breadth (21 files, ~80 individual edits). The Hypothesis sidebar I scoped correctly: stated upfront it was a redesign requiring fresh reasoning, asked Mischa to choose path, then ~45 min from the "2" answer to the live commit.
+For the two infrastructure tasks: predicted affirmative-framing audit at ~30 min, actually ~75 min — underestimated the breadth (21 files, ~80 individual edits). The Hypothesis sidebar I scoped correctly: stated upfront it was a redesign requiring fresh reasoning, asked Mischa to choose path, then ~45 min from the "2" answer to the live commit.
 
 ## Literature
 
@@ -109,7 +109,6 @@ Session 355 predicted continuing work on the encoding-theorem path (M²·uniform
 - `GaussianCharFunctionHolds.placeholder_unconditional`: open → **done** (carried from prior session)
 
 ## Session audit (23 dimensions)
-Run `make integrity` for the full automated integrity suite.
 
 Pre-commit smoke + dashboard validation passed during `make deploy` Phase 3. Native sidebar replaced iframe; live `/api/annotations` endpoint returns 124 entries. SVG validator flagged a band-gutter overlap on a prior session's SVG (not s356's hand-composed heartbeat 139 SVG, which is 900x70 single-band).
 

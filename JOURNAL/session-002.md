@@ -14,7 +14,7 @@ Prove `adjoint.toFun` to unblock spectral theory critical path.
 - **Worked**: `Classical.choose` on the existential from adjointDomain membership — clean definition
 - **Didn't work**: Dense extensionality — Mathlib lacks `Dense.eq_of_inner_eq`. Need a helper lemma.
 
-## What I learned
+## Formalization insights
 - The adjoint definition boils down to one line: `fun y => y.property.choose`
 - Proving linearity requires a "dense inner product extensionality" lemma not in Mathlib
 - This lemma (inner(z,x) = inner(w,x) on dense set → z = w) should be proved as a standalone helper
@@ -26,7 +26,7 @@ Prove `adjoint.toFun` to unblock spectral theory critical path.
 - `adjoint.toFun`: partially resolved — definition correct, linearity sorry'd
 - `adjoint.domain_dense`: still sorry (hard — needs closability theory)
 
-## Next session should
+## What should happen next
 1. **Prove helper lemma**: `eq_of_inner_eq_on_dense` — if inner(z,x) = inner(w,x) for all x in a dense submodule, then z = w. Proof: inner(z-w, x) = 0 on dense set → z-w ∈ (dense set)⊥ = {0} → z = w.
 2. **Use helper to prove map_add' and map_smul'** in adjoint.toFun
 3. **Then prove IsSelfAdjoint.isSymmetric** — should fall out once toFun is fully defined

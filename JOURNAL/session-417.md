@@ -7,7 +7,7 @@ Iter-21: Mathlib's `RealRMK.rieszMeasure` has an automatic
 `signedRieszPosMeasure` and `signedRieszNegMeasure`, then simplify
 `signedRieszMeasure` to drop the `[IsFiniteMeasure ...]` parameters.
 
-## What we landed
+## What we advanced
 
 One commit (`2c7aa7ef`), ~15 LOC, 3 declarations:
 
@@ -33,14 +33,14 @@ One commit (`2c7aa7ef`), ~15 LOC, 3 declarations:
   Iter-22.
 - **Existence/uniqueness for `signed_riesz_representation`.** Iter-23.
 
-## Calibration
+## Difficulty calibration
 
 Predicted: ~30-50 LOC (plus instance derivation work). Actual: ~15
 LOC. The Mathlib instance was auto-derivable; the only work was the
 1-line `unfold + infer_instance` lift. A nice payoff from reading the
 Mathlib source carefully — saw the instance, knew it would auto-fire.
 
-## Audit
+## Session audit
 
 - `lake build`: clean (2470 jobs, ~1.7s incremental).
 - 0 errors.
@@ -55,7 +55,7 @@ Mathlib source carefully — saw the instance, knew it would auto-fire.
     `rieszMeasure_le_of_eq_one` applied to the constant-1 function
     on `Set.univ = isCompact_univ`.
 
-## Strategic carry-forward
+## What should happen next
 
 1. **Iter-22: integral pairing.** Use `RealRMK.integral_rieszMeasure`
    to obtain `∫ f dμ⁺ = bddPosPartExtPLMcs φ (f.toCompactlySupported)`

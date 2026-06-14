@@ -3,7 +3,7 @@
 ## Goal
 
 Session 467 opens immediately after 466's Cartan-rank-2 closure (commutativity
-+ maximality + isospin Submodule closure + centralizer of e₇). The rank-2
++ maximality + isospin `Submodule` closure + centralizer of e₇). The rank-2
 fact is in, but only as a *negative* statement ("commuting with e₂ forces
 Cartan"). What's missing is the *positive* picture: how ad(e₂) and ad(e₇)
 actually act on the off-diagonal generators, and how each sub-su(2) doublet
@@ -28,13 +28,13 @@ normalized-Cartan and basis-change closures):
 
 ## What we proved
 
-### Iter 1 — gellMann_bracket_e5_e6 + ad_cartan_preserves_offdiagonal + 3 ad(e₂) rotations
+### Iter 1 — `gellMann_bracket_e5_e6` + `ad_cartan_preserves_offdiagonal` + 3 ad(e₂) rotations
 - `gellMann_bracket_e5_e6 = -(1/2)·e₂ + (1/2)·e₇` — the U-spin Cartan
   commutator, dual to V-spin's `(1/2)·e₂ + (1/2)·e₇`. Sign-flip on e₂
   encodes U/V-spin conjugacy.
 - `gellMann_ad_cartan_preserves_offdiagonal` — for any H ∈ span(e₂, e₇)
   and any X, the bracket [H, X] has zero Cartan components. The output-side
-  dual of input-side cartan_maximality. Together they cleave su(3) = h ⊕ h⊥.
+  dual of input-side `cartan_maximality`. Together they cleave su(3) = h ⊕ h⊥.
 - `gellMann_ad_e2_isospin_rotation` — ad(e₂) X 0 = -X 1 ∧ ad(e₂) X 1 = X 0.
   Unconditional — even with X 3..7 nonzero. Full SU(2) rotation.
 - `gellMann_ad_e2_vspin_rotation` — ad(e₂) X 3 = -(1/2)·X 4 ∧ X 4 = (1/2)·X 3.
@@ -60,18 +60,18 @@ Combined with iter 1, the joint (I₃, Y) eigenvalues read off algebraically:
 
 These six pairs are exactly the six roots of su(3)'s hexagonal weight lattice.
 
-### Iter 3 — gellMann_vspin_doublet_in_cartan
+### Iter 3 — `gellMann_vspin_doublet_in_cartan`
 - Single bundled 6-way theorem: bracket of two e₃, e₄ doublet elements
   lands along `V₃ = (e₂+e₇)/2` with coefficient `(1/2)·(X 3·Y 4 - X 4·Y 3)`.
 - Both Cartan components match — confirming [V-spin doublet, V-spin doublet]
   sits ALONG the V₃ direction, not just inside the Cartan plane.
 
-### Iter 4 — gellMann_uspin_doublet_in_cartan
+### Iter 4 — `gellMann_uspin_doublet_in_cartan`
 - Mirror of iter 3 with sign-flipped e₂: bracket lands along
   `U₃ = -(1/2)·e₂ + (1/2)·e₇` with same scalar shape.
 - V₃ ⊥ U₃ in the Cartan plane is now algebraic content.
 
-### Iter 5 — gellMann_isospin_doublet_in_cartan
+### Iter 5 — `gellMann_isospin_doublet_in_cartan`
 - Third sibling: bracket of two e₀, e₁ doublet elements = (X 0·Y 1 - X 1·Y 0)·e₂.
 - Coefficient is 1 (not 1/2) because isospin sits on the unit-hypotenuse
   of the rank-2 lattice; the 1/2 in V/U-spin comes from the √3 rescaling
@@ -85,7 +85,7 @@ The trio of Cartan-direction signatures is now algebraically complete:
 | V-spin  | V₃ = (e₂+e₇)/2           | (1/2)·(X 3·Y 4 - X 4·Y 3)      |
 | U-spin  | U₃ = (-e₂+e₇)/2          | (1/2)·(X 5·Y 6 - X 6·Y 5)      |
 
-### Iter 6 — gellMann_ad_v3_vspin_normalized + gellMann_ad_u3_uspin_normalized
+### Iter 6 — `gellMann_ad_v3_vspin_normalized` + `gellMann_ad_u3_uspin_normalized`
 - Two theorems bundling iter-1 + iter-2 rotations into single ad(V₃), ad(U₃)
   statements. V₃ = (e₂+e₇)/2 acts as **unit** SU(2) rotation on V-spin doublet
   (eigenvalue 1, matching isospin's ad(T₃) on (e₀, e₁)).
@@ -95,7 +95,7 @@ The trio of Cartan-direction signatures is now algebraically complete:
   sub-su(2)s of su(3) share a UNIFORM unit-eigenvalue convention; the
   fractional coefficients in the Gell-Mann basis are a basis artifact.
 
-### Iter 7 — gellMann_T3_eq_V3_sub_U3 + gellMann_e7_eq_V3_add_U3
+### Iter 7 — `gellMann_T3_eq_V3_sub_U3` + `gellMann_e7_eq_V3_add_U3`
 - Two basis-change identity theorems: T₃ = V₃ - U₃ and e₇ = V₃ + U₃.
 - The three sub-su(2) Cartan directions span only a 2-dim plane, so one
   is a linear combination of the other two. {V₃, U₃} is a basis obtained
@@ -103,9 +103,9 @@ The trio of Cartan-direction signatures is now algebraically complete:
 - Closes the basis-change subtask of the rank-2 picture: downstream code
   converting between (T₃, Y) and (V₃, U₃) coordinates has named identities.
 
-### Iter 8 — gellMann_v3_u3_commute
-- [V₃, U₃] = 0 via funext + fin_cases + simp. Extends the basis-level
-  gellMann_cartan_commutes ([e₂, e₇] = 0) to the basis-changed pair.
+### Iter 8 — `gellMann_v3_u3_commute`
+- [V₃, U₃] = 0 via `funext` + `fin_cases` + `simp`. Extends the basis-level
+  `gellMann_cartan_commutes` ([e₂, e₇] = 0) to the basis-changed pair.
 - Certifies the **full Cartan plane is abelian** — not just basis vectors
   but any pair of linear combinations. Final brick of the rank-2 arc.
 
@@ -114,7 +114,7 @@ The trio of Cartan-direction signatures is now algebraically complete:
 - **Root vectors as complex eigenvectors of ad(e₂)** — the natural complex
   reformulation `(e₀ ± i·e₁), (e₃ ± i·e₄), (e₅ ± i·e₆)` as eigenvectors of
   `ad(e₂)` with eigenvalues `±i, ±i/2, ∓i/2` would require complexification
-  of bracketSC (which is ℝ-valued). Deferred as a possible iter 6+ brick.
+  of `bracketSC` (which is ℝ-valued). Deferred as a possible iter 6+ brick.
 - **Killing-form orthogonality** of V₃ and U₃ — algebraically clear from the
   iter 3-5 theorems but not yet stated as a separate result. ~30 LOC if
   the Killing-form scaffolding is set up.
@@ -132,8 +132,8 @@ The trio of Cartan-direction signatures is now algebraically complete:
   that surfaced sign discrepancies (U-spin under ad(e₂) and under ad(e₇))
   caught them in 5 seconds rather than in a wrong-direction commit.
 - **The "try ring" pattern landed cleanly** for the doublet-rotation
-  theorems where some entries close under simp alone and others need
-  ring to normalize the (3/2)·X form. Using bare `ring` would have
+  theorems where some entries close under `simp` alone and others need
+  `ring` to normalize the (3/2)·X form. Using bare `ring` would have
   errored on the closed-by-simp cases ("no goals"); `try ring` is the
   uniform pattern.
 - **What didn't (initially):** the first probe of ad(e₂) on U-spin had
@@ -158,23 +158,21 @@ The trio of Cartan-direction signatures is now algebraically complete:
   of the eightfold-way diagram. Reusable for any rank-r simple Lie
   algebra: r(r+1)/2 such directions, one per positive root.
 - **`Output-side closure as the dual of input-side maximality`** —
-  cartan_maximality is the input-side fact ("if X commutes with H, X
-  must be Cartan"); ad_cartan_preserves_offdiagonal is the output-side
+  `cartan_maximality` is the input-side fact ("if X commutes with H, X
+  must be Cartan"); `ad_cartan_preserves_offdiagonal` is the output-side
   fact ("ad(H) X is never Cartan"). Together they give su(3) = h ⊕ h⊥
   as ad(h)-modules. Both follow from the same f^{a b c} = 0 pattern in
   the table.
 
 ## Difficulty calibration
 
-- Predicted MEDIUM / ~100 LOC for "V-spin/U-spin closures (with Submodule)"
-  per carry-forward #11. Actual: avoided Submodule entirely by writing as
+- Predicted MEDIUM / ~100 LOC for "V-spin/U-spin closures (with Submodule)" per carry-forward #11. Actual: avoided `Submodule` entirely by writing as
   bundled conjunctions over component conditions. Each closure was ~50 LOC,
   three closures = ~150 LOC. Calibration roughly accurate, but the
   "Submodule predicate or `Submodule` carrier" framing in the carry-forward
   turned out to be unnecessary — the hypothesis-substitution pattern handles
   the linear-combination case without needing the `Submodule` infrastructure.
-- Predicted "MEDIUM-HARD multi-iteration" for root-space decomposition per
-  carry-forward #8 (session 466). Actual: the *real* (non-complex) part of
+- Predicted MEDIUM-HARD multi-iteration for root-space decomposition per carry-forward #8 (session 466). Actual: the *real* (non-complex) part of
   the root-space decomposition (block-diagonal ad action + doublet→Cartan
   closures) landed in 5 iterations. The complex eigenvector form remains
   deferred.
@@ -213,7 +211,7 @@ The trio of Cartan-direction signatures is now algebraically complete:
   components from non-doublet generators contribute nothing. The theorem
   closes for any X — a sharper structural fact than I'd planned for.
 - **`simp` vs `simp; ring` is fragile across the doublet pairs.** Two
-  components close under simp alone; two need `ring` to normalise
+  components close under `simp` alone; two need `ring` to normalise
   `-(-3/2 · X k)` to `(3/2)·X k`. The `try ring` suffix made the pattern
   robust without per-case dispatch.
 
@@ -256,7 +254,7 @@ session's scope.
 - **Most likely (small brick):** root-vector eigenvector form. Define
   `vplus a := if a = 0 then 1 else if a = 1 then i else 0 : Fin 8 → ℂ` and
   prove `ad(e₂) X (∑ a, vplus a · X a) = i · ...` — would require lifting
-  bracketSC to ℂ. ~80 LOC.
+  `bracketSC` to ℂ. ~80 LOC.
 - **Most likely (substantial brick):** Killing-form orthogonality of
   `(T₃, V₃, U₃)` in the Cartan plane. Define `killing : Fin 8 → Fin 8 → ℝ`
   as the trace form, prove `killing T₃ V₃ + killing T₃ U₃ = 0`,
@@ -266,9 +264,9 @@ session's scope.
   smooth-manifold scaffolding. The next iteration could lay the
   discrete-index foundation (~200 LOC) without closing the full smooth
   version.
-- **House-keeping:** re-rate Curvature.lean (current confidence 72,
+- **House-keeping:** re-rate `Curvature.lean` (current confidence 72,
   earned 64 → 72 in session 465; with five more clean sorry-free
-  iterations the physical_realism axis should push toward 78-80).
+  iterations the `physical_realism` axis should push toward 78-80).
 
 ## Open questions
 

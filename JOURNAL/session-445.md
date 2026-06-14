@@ -65,15 +65,15 @@ that didn't simplify cleanly with `simp` or `ring`. The recurrence approach is ~
 mechanical, and the ring tactic handles the algebraic identity in one step.
 
 **Didn't work** (and was instructive). Three failed sub-paths:
-1. **Path A: Translation orbit** — Build `o.translate t : AnalyticOrbit T (o.expOrbit t)` such that
+- **Path A: Translation orbit** — Build `o.translate t : AnalyticOrbit T (o.expOrbit t)` such that
    `o.translate.expOrbit h = o.expOrbit (t+h)`, then apply `norm_expOrbit_sub_first_two_le` to
    `o.translate` at `h`. **Rejected** because `o.expOrbit t` is generally NOT in `T.domain` (the
    submodule isn't closed in `H`), so the translate orbit's `seq_in_domain` field can't be filled.
-2. **Path B: Direct binomial bound, loose** — Use `(t+h)^n - t^n - n h t^(n-1) = ∑_{k≥2} C(n, k) h^k t^(n-k)`,
+- **Path B: Direct binomial bound, loose** — Use `(t+h)^n - t^n - n h t^(n-1) = ∑_{k≥2} C(n, k) h^k t^(n-k)`,
    bound via `|x^a y^b| ≤ (|x|+|y|)^(a+b)`. Yields `∑_{k≥2} C(n, k) · (‖t‖+‖h‖)^(n-2) = (2^n - 1 - n) · (‖t‖+‖h‖)^(n-2)`.
    **Rejected** because the `2^n` factor forces summability only at `2(‖t‖+‖h‖) < o.radius`, i.e.,
    `‖t‖+‖h‖ < o.radius/2` — fails under existing hypothesis allowing up to 3·radius/4.
-3. **Path C: Mathlib's Taylor.lean** — Use `taylor_mean_remainder_lagrange` for ℝ → ℝ. **Rejected**
+- **Path C: Mathlib's Taylor.lean** — Use `taylor_mean_remainder_lagrange` for ℝ → ℝ. **Rejected**
    because adapting to ℂ → ℂ requires line restriction + Bochner integration setup.
 
 **Why the tight `n(n-1)/2` bound matters.** The tight coefficient (vs. loose `2^n`) gives the

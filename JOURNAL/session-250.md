@@ -100,7 +100,7 @@ coverage, clearest path, and reuses session 249.
   new `sorry`. Effort Protocol ladder: ≥5 attempts / ≥3 strategy
   families / ≥3 probes / ≥1 Mathlib search / ≥200k tokens per target.
 
-## Progress log
+## What we advanced
 
 (Filled in as the campaign runs; will be rewritten when session closes.)
 
@@ -250,7 +250,7 @@ proof-kind classifier.
   `berry_keating_operator_existence_axiom` + critical-line
   reconstruction + honest existential weakening.
 
-## Final state
+## Sorry status changes
 
 - **Open `_unconditional` capstones: 0** (from 15 at session start).
 - **Genuine count: 673** (from 658 at start, +15).
@@ -301,7 +301,7 @@ honest closure in cpt_implies_equal_masses via pure existential
 extraction that introduced no new axiom). Nine parallel agents
 dispatched; all produced usable results.
 
-## References
+## Literature
 
 - Cybenko, G. (1989). *Approximation by Superpositions of a
   Sigmoidal Function*. Math. Control Signals Systems 2, 303-314.

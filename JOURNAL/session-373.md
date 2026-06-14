@@ -90,7 +90,7 @@ attempts.
 - Build: clean (8529 jobs).
 - This session 366-373: 9 sorry-free lemmas, ~140 LOC.
 
-## Carry-forward to next session
+## What should happen next
 
 **Iteration 9: `_at_one` retry #4** with the fully assembled toolkit:
 

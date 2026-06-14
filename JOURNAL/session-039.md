@@ -29,7 +29,7 @@ Added `hL : ContDiff ℝ 2 (Function.uncurry L.toFun)` as a new hypothesis to th
 ## What we advanced but didn't complete
 Nothing — both sorry targets were fully resolved.
 
-## The strange thing we learned today
+## Formalization insights
 Lean4's higher-order unification cannot decompose `Prod.mk (f t) (g t)` back into `(fun s => (f s, g s)) t`. When `HasFDerivAt.comp_hasDerivAt` needs the point in `hl` to match `f x` from `hf`, it fails because `(f t, g t)` beta-reduces and Lean can't reverse-engineer the original lambda. The fix: named implicit arguments `(f := fg) (x := t)` that explicitly tell Lean the decomposition. This is a general gotcha for any chain rule argument involving product types in Lean4/Mathlib.
 
 Also: `ContDiff.differentiable` now takes `(hn : n ≠ 0)` where `n : WithTop ℕ∞` (not `ℕ∞`), reflecting Mathlib's recent analyticity refactor. Use `NeZero.ne 2` instead of `le_rfl` or `by norm_num`.
@@ -55,7 +55,7 @@ Energy conservation is the universe's most fundamental bookkeeping rule: the tot
 - **Didn't work**: `HasFDerivAt.comp_hasDerivAt_of_eq ... rfl` — same unification issue
 - **Didn't work**: `ContDiff.differentiable le_rfl` or `(by norm_num : (2 : ℕ∞) ≠ 0)` — Mathlib now uses `WithTop ℕ∞` not `ℕ∞`
 
-## Next session should
+## What should happen next
 1. **noether_conservation** (medium): The general Noether theorem — chain rule + integration by parts using E-L
 2. **hodgeStar** (hard): Define the Hodge star operator concretely — this would unblock `hodgeStar_hodgeStar` and `hodgeStar_squared_2forms_4d`
 3. **TightBinding.isSelfAdjoint**: Connect UnboundedOperator.IsSelfAdjoint to matrix Hermiticity

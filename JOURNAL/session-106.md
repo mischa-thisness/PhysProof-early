@@ -130,14 +130,12 @@ Scanner: 114 open, 410 done (was 112 open, 405 done)
 - **Singleton prefix at n=m**: For ML-test cover bounds, evaluating at n=m collapses the bound to ncard≤1, resolving exponential index blocker. Apply: any counting argument on ML-tests.
 
 ## Difficulty calibration
-| Sorry | Expected | Actual | Notes |
-|-------|----------|--------|-------|
-| OS_contraction_iteration | trivial | trivial | Clean induction, as expected |
-| summable_sqrt_rpow_div_sqrt_factorial | easy | easy | Comparison test, 18 lines |
-| yosida_exp_cauchy | very-hard | hard | 3-epsilon is standard once infrastructure exists |
-| strongSubadditivity | hard | very-hard | Needs 500+ lines missing Mathlib infrastructure |
-| CompactSimple NSS | hard | very-hard | Topology mismatch not anticipated |
-| freeScalarField_isWightman | very-hard | hard | Sector decomposition elegant once fieldMap fixed |
+- `OS_contraction_iteration`: rated trivial, actually trivial — clean induction, as expected
+- `summable_sqrt_rpow_div_sqrt_factorial`: rated easy, actually easy — comparison test, 18 lines
+- `yosida_exp_cauchy`: rated very-hard, actually hard — 3-epsilon is standard once infrastructure exists
+- `strongSubadditivity`: rated hard, actually very-hard — needs 500+ lines missing Mathlib infrastructure
+- CompactSimple NSS: rated hard, actually very-hard — topology mismatch not anticipated
+- `freeScalarField_isWightman`: rated very-hard, actually hard — sector decomposition elegant once fieldMap fixed
 
 ## Files modified
 - SpectralTheorem.lean (+69/-15)

@@ -23,7 +23,7 @@ Strategy: Three-step bridge from linear algebra to functional analysis.
 ## What we advanced but didn't complete
 Nothing — the target was fully resolved.
 
-## The strange thing we learned today
+## Formalization insights
 `Matrix.toEuclideanCLM` is not just a linear equivalence — it's a **star-algebra equivalence** (`≃⋆ₐ[𝕜]`). This means `star (toEuclideanCLM M) = toEuclideanCLM (star M)`, which is exactly `(toEuclideanCLM M)† = toEuclideanCLM (M^*)`. This one typeclass instance encodes the entire Hermitian-to-self-adjoint bridge in a single `map_star` rewrite. The star-algebra framework in Mathlib turns what looks like a multi-step proof (matrix → inner product → adjoint → self-adjoint) into a one-liner. Category theory earns its keep.
 
 ## How this connects to the mass gap
@@ -46,7 +46,7 @@ A Hermitian matrix — a grid of complex numbers satisfying `M_{ij} = conj(M_{ji
 - **Didn't work**: `simp` for domain equality reduction — the `Submodule.mem_top` / `true_iff` simp lemmas didn't trigger as expected. Direct `constructor` + `intro` was cleaner.
 - **Didn't work**: `ext h; simp; exact` pattern — too fragile with the Iff normalization
 
-## Next session should
+## What should happen next
 1. **spectrum_eq_eigenvalues** (medium): The other TightBinding sorry — finite-dimensional spectral theorem
 2. **noether_conservation** (medium): Needs `ActionSymmetry.infinitesimal_invariance` to be a real condition (currently `True` placeholder)
 3. **hodgeStar** (hard): Define the Hodge star — unblocks 2+ downstream sorry's

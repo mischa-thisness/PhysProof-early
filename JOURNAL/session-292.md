@@ -24,10 +24,10 @@ Plus: count references updated from "21" to "22" standalone checks
 (Makefile help + integrity-target success banner). Help text's
 "Individual" list adds a new row for `glossary-semantic`.
 
-Integration choice: **Makefile only, not end-session.sh.** The session
+Integration choice: **Makefile only, not `end-session.sh`.** The session
 lifecycle runs its own inline Phase A checks (sorry-scan, reference
 scan, vacuous regression, signature drift, etc.) separate from the
-Makefile INTEGRITY_CHECKS. Adding to INTEGRITY_CHECKS gives automatic
+Makefile `INTEGRITY_CHECKS`. Adding to `INTEGRITY_CHECKS` gives automatic
 coverage via `make integrity` and `make superend` without risking a
 broken loop if a linter is ever flaky.
 

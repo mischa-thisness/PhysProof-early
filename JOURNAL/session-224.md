@@ -17,7 +17,7 @@ of the IteratedTensor → PiTensorProduct bridge (16 declarations,
 ~675 lines). This session continued with linearity ergonomics and
 documented the remaining bridge step in detail.
 
-## What was proved
+## What we advanced
 
 Six `@[simp]` lemmas for the PiTensorProduct lifts:
 

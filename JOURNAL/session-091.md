@@ -76,18 +76,16 @@ Scanner: ~126 open (pending rescan after make end)
 - **Bilinear error decomposition**: ab-xy = a(b-y) + y(a-x). Bound |y| ≤ B + r₂ via triangle. Apply: any product error propagation.
 
 ## Difficulty calibration
-| Target | Expected | Actual |
-|--------|----------|--------|
-| toReal (CauSeq construction) | Medium | Medium (div_lt_comm₀ was the key) |
-| error_bound | Medium | Easy (Real.mk_near_of_forall_near did all the work) |
-| toReal_fromRat | Easy | Trivial (Real.mk_const) |
-| toReal_zero | Easy | Trivial (corollary) |
-| toReal_neg | Easy | Easy (Real.mk_neg) |
-| add cauchy_rate | Medium | Medium (omega + field_simp + ring) |
-| positive_of_certifiesPositive | Easy | Easy (neg_abs_le + linarith) |
-| mulRat bound | Easy | Easy (push_cast + abs_mul) |
-| mul bound | Medium | Medium (bilinear decomposition, 35 lines) |
-| certify bound | Trivial | Trivial (convert from error_bound) |
+- `toReal` (CauSeq construction): rated Medium, actually Medium (div_lt_comm₀ was the key)
+- `error_bound`: rated Medium, actually Easy (Real.mk_near_of_forall_near did all the work)
+- `toReal_fromRat`: rated Easy, actually Trivial (Real.mk_const)
+- `toReal_zero`: rated Easy, actually Trivial (corollary)
+- `toReal_neg`: rated Easy, actually Easy (Real.mk_neg)
+- `add` cauchy_rate: rated Medium, actually Medium (omega + field_simp + ring)
+- `positive_of_certifiesPositive`: rated Easy, actually Easy (neg_abs_le + linarith)
+- `mulRat` bound: rated Easy, actually Easy (push_cast + abs_mul)
+- `mul` bound: rated Medium, actually Medium (bilinear decomposition, 35 lines)
+- `certify` bound: rated Trivial, actually Trivial (convert from error_bound)
 
 ## Files modified
 - `PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean` — 7 sorrys eliminated (342 lines)

@@ -30,7 +30,7 @@ PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean:2811.
 ## What this unlocks
 
 After today's lemma, future take/drop reasoning can proceed via
-standard List.map operations:
+standard `List.map` operations:
 
 ```lean
 (yarotskyTerms K).take j = ((List.range (2^K - 1)).map f).take j
@@ -73,6 +73,7 @@ iteration to avoid refactor risk.)
 ## Literature
 
 Yarotsky 2017 §3.1 — same as prior iterations.
+https://doi.org/10.1016/j.neunet.2017.07.002.
 
 ## Formalization insights
 
@@ -86,7 +87,7 @@ ways:
 Lean's elaborator uses the first; downstream reasoning prefers the
 third. The structural lemma bridges them.
 
-What was surprising: the rfl in the bridge `(do let a ← l; pure (↑a))`
+What was surprising: the `rfl` in the bridge `(do let a ← l; pure (↑a))`
 = `l.flatMap (pure ∘ Nat.cast)` works even though the surface syntax
 differs. Lean's definitional unfolding reaches both forms.
 
@@ -116,7 +117,7 @@ Continuing the loop, options for iter 7:
 ### Predictions for next session
 
 `yarotskyTerms_drop_eq K j`: EASY-MEDIUM, ~15-20 LOC. Uses today's
-form + List.map_drop + a List.range drop identity (might need to
+form + `List.map_drop` + a `List.range` drop identity (might need to
 prove `(List.range n).drop j = (List.range (n-j)).map (· + j)` if
 not in Mathlib).
 

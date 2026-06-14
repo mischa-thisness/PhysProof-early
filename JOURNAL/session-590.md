@@ -57,7 +57,7 @@ ever wrong, and these theorems certify the s589 promotion (metaphor 5
 
 ## Difficulty calibration
 
-Predicted: trivial-to-easy `decide` exercise. Actual: matched exactly — the only
+Rated trivial-to-easy `decide` exercise, actually trivial-to-easy (matched exactly) — the only
 question was `decide` performance over `Fin 48`, which was a non-issue.
 
 ## Literature

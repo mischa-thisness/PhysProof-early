@@ -6,8 +6,8 @@ Cold-cycled the loop after session 331's 5-agent parallel deep-work
 dispatch closed. The s331 journal explicitly predicted: *"Cold cycle
 returns regime=HOUSEKEEPING triggered by doc-freshness drift (the
 690→689 + 176→184 changes). The signal set will surface: refresh
-README + STRATEGY + CLAUDE.md numbers."* It did. 10 numeric drifts
-across 4 docs, all stemming from yesterday's gluonRep_dim demotion +
+`README` + `STRATEGY` + `CLAUDE.md` numbers."* It did. 10 numeric drifts
+across 4 docs, all stemming from yesterday's `gluonRep_dim` demotion +
 Stream C breadth additions.
 
 **Outcome:** One atomic commit, 10 drifts retired, doc-freshness
@@ -36,7 +36,7 @@ Nothing partial — single coherent atomic refresh.
 **Worked.**
 - **Coherent-on-attached-context per s330 pattern.** Each drift was
   fixed alongside the directly-coupled prose (e.g., updating
-  CLAUDE.md's "Current numbers" block from session-329 anchor →
+  `CLAUDE.md`'s "Current numbers" block from session-329 anchor →
   session-331 anchor with full 5-stream summary, not just a literal
   number swap). Avoids self-contradictory document state.
 - **Predicted-signal verification.** The s331 journal predicted this
@@ -45,7 +45,7 @@ Nothing partial — single coherent atomic refresh.
   + carry-forward mechanism is calibrated.
 
 **Didn't try.**
-- The CLAUDE.md "133 axioms" → "132 axioms" drift (1-character) —
+- The `CLAUDE.md` "133 axioms" → "132 axioms" drift (1-character) —
   not flagged by the freshness checker (its tracker doesn't watch
   that exact field), so left alone. The "133" is a stale literal but
   below the HOUSEKEEPING signal threshold.
@@ -62,7 +62,7 @@ s328-329 closure; s332 after s331 5-agent dispatch).
 
 ## Difficulty calibration
 
-Trivial as predicted, ~5 minutes of edits + 2 minutes of verification.
+- doc-freshness refresh: rated trivial, actually trivial — ~5 minutes of edits + 2 minutes of verification.
 
 ## Literature
 
@@ -80,7 +80,7 @@ proactively.
 ## How this connects to the mass gap
 
 Indirectly. Accurate documentation is the substrate on which the
-project's external legibility rests. README, STRATEGY, CLAUDE.md are
+project's external legibility rests. `README`, `STRATEGY`, `CLAUDE.md` are
 the entry points; if their numbers are stale, the project's reported
 state diverges from its actual state, and decisions made downstream
 (by parallel agents, by Mischa, by external readers) act on wrong
@@ -97,7 +97,7 @@ LAND.
 
 ### Predictions for next session (s333)
 - Cold cycle returns regime=LAND.
-- The autonomous-loop check_regime gate stops the loop with stop-
+- The autonomous-loop `check_regime` gate stops the loop with stop-
   reason `regime_land`.
 
 ## Open questions

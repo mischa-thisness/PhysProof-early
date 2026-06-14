@@ -37,8 +37,9 @@ lemma plus a small refactor.
 
 ## Difficulty calibration
 
-Predicted: rated TRIVIAL (~15 minutes for the refactor + zero-orbit
-evolution lemma). Actual: ~10 minutes. Build clean on first try.
+`AnalyticOrbit.zero`: rated trivial, actually trivial — ~15 minutes
+predicted for the refactor + zero-orbit evolution lemma; actual
+~10 minutes. Build clean on first try.
 The refactor was mechanical (extract structure literal from inside
 `refine ⟨...⟩` to a `def`), the `expOrbit_zero_orbit` proof reduced
 to `simp` after the type-narrowing `show` to expose the constant-zero

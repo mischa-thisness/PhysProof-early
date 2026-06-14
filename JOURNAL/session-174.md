@@ -66,7 +66,7 @@ Scanner: 119 open, 557 done (was 116/557 -- +3 new infrastructure sorrys)
 
 ## Difficulty calibration
 - All easy/trivial sorrys are exhausted -- remaining 119 are medium to very-hard
-- bitmap_nonzero_tail_eq_canonical: upgrade from unknown to medium-hard (fuel bookkeeping is tedious but tractable)
+- `bitmap_nonzero_tail_eq_canonical`: rated unknown, actually medium-hard (fuel bookkeeping is tedious but tractable)
 - TimesliceHilbert instances: each rated medium (standard L2 theory, follows ScalarField.lean pattern)
 
 ## Files modified

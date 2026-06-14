@@ -80,26 +80,23 @@ appear symmetrically and combine into the meta-Gram quadratic form.
 
 ## What worked
 
-### `LinearMap.uncurryLeft` for inductive multilinear construction
-
-Mathlib's `LinearMap.uncurryLeft : (M 0 →ₗ[R] MultilinearMap (Fin n))
-→ MultilinearMap (Fin (n+1))` makes inductive multilinear maps clean.
+- **`LinearMap.uncurryLeft` for inductive multilinear construction.**
+  Mathlib's `LinearMap.uncurryLeft : (M 0 →ₗ[R] MultilinearMap (Fin n))
+  → MultilinearMap (Fin (n+1))` makes inductive multilinear maps clean.
 
 Pattern: provide the LinearMap that takes the "first variable" and
 returns a multilinear map on the remaining variables. The `uncurryLeft`
 splices them together with the right multilinearity proofs.
 
-### `MultilinearMap.domDomCongr` for permutation pre-composition
-
-Pre-composing a multilinear map with an `Equiv.Perm σ` of indices
-gives another multilinear map. Mathlib provides this directly via
+- **`MultilinearMap.domDomCongr` for permutation pre-composition.**
+  Pre-composing a multilinear map with an `Equiv.Perm σ` of indices
+  gives another multilinear map. Mathlib provides this directly via
 `domDomCongr`, so `symTensorMulti` is just `∑_σ domDomCongr σ` of
 the elementary multilinear map.
 
-### `MultilinearMap.constOfIsEmpty` for the n=0 base case
-
-For empty index types, every multilinear map is a constant. Mathlib
-provides `MultilinearMap.constOfIsEmpty` as a direct constructor.
+- **`MultilinearMap.constOfIsEmpty` for the n=0 base case.**
+  For empty index types, every multilinear map is a constant. Mathlib
+  provides `MultilinearMap.constOfIsEmpty` as a direct constructor.
 
 ## Sorry status changes
 

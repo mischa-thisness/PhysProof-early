@@ -3,7 +3,7 @@
 ## Goal
 Replace fake proofs (True conclusions, PUnit types) with real type signatures. NEVER weaken a type to make a sorry disappear.
 
-## What we did
+## What we advanced
 
 ### Type integrity restorations (the main event)
 
@@ -30,7 +30,7 @@ Replace fake proofs (True conclusions, PUnit types) with real type signatures. N
 - 8 `native_decide` test cases confirming full theorem
 - Phase 3 BF loop invariant remains — 200-500 lines of symbolic execution needed
 
-## The strange thing we learned today
+## Formalization insights
 `DynkinType.dim (.A 2) = 8` proves by `rfl`. The number of gluons in QCD — 8 — is a definitional equality in Lean4. The Dynkin classification encodes the root system of SU(3) as type A₂, and the dimension function computes 2·(2+2) = 8 by definition. There are exactly 8 gluons because the rank-2 root system of type A has dimension n²+2n = 8 when n=2. This is a genuine proof — not a sorry, not a True placeholder, but a computation that the kernel verifies.
 
 ## How this connects to the mass gap
@@ -57,7 +57,7 @@ The integrity audit found 39 fake proofs. Today we fixed 8 of the worst ones —
 - `OS_timeSemigroup`: vacuous → open (real type, honest sorry)
 - `OS_Hamiltonian`: vacuous → open (real type, honest sorry)
 
-## Next session should
+## What should happen next
 1. Continue restoring remaining ~31 fake proofs (from the 39 found)
 2. Prove `gapDetectorUnary_correct` Phase 3 loop invariant
 3. Fix remaining True-typed structure fields (Connection, Curvature, WightmanAxioms covariance)

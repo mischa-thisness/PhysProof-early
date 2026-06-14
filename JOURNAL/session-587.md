@@ -84,7 +84,7 @@ placeholders unified to `id` instead of the intended `(·+1)`.
 
 ## Difficulty calibration
 
-The subtree was scoped "easy/medium" per file and that held — the genuine kernels are
+The subtree was rated easy/medium, actually easy/medium per file and that held — the genuine kernels are
 elementary Mathlib (pigeonhole, finite injective⟺surjective, `Function.iterate_add`,
 `decide`, density of ℚ). The real labor was breadth (8 files, 48-metaphor mapping) and
 honesty bookkeeping, not proof depth. The flagship `finitism_eventual_periodicity`

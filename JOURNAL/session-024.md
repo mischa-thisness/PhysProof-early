@@ -3,7 +3,7 @@
 ## Goal
 1. Fix MulAction proofs (subtype elaboration workaround) and PoincareGroup/PoincareCover semidirect product laws (~12 sorrys)
 
-## What I proved
+## What we advanced
 - [x] Redefined `lorentzAction` via `mulVec` (was manual sum — now uses Mathlib infrastructure)
 - [x] Added `@[simp]` lemmas for `RestrictedLorentzGroup.mul_val`, `one_val`, `inv_val`
 - [x] MulAction: proved `one_smul` (via `one_mulVec`) and `mul_smul` (via `mulVec_mulVec`)
@@ -44,14 +44,14 @@
 - **Worked:** `WithLp.linearEquiv` bridge for EuclideanSpace ↔ `Fin n → ℂ` in representation theory
 - **Didn't work:** Linter reverted Lean files before commit — had to re-apply changes twice
 
-## What I learned
+## Formalization insights
 - `mulVec` is the Mathlib-native version of matrix-vector product; `one_mulVec` and `mulVec_mulVec` give Group/MulAction proofs for free
 - Subtype coercions don't unfold automatically in simp — need explicit `@[simp]` lemmas like `(a * b).val = a.val * b.val`
 - `congr 1` on `Prod.mk` goals splits into component-wise goals — essential for semidirect product proofs
 - Linter hooks can revert uncommitted changes — always commit immediately after verified proofs
 - `WithLp.linearEquiv 2 ℂ (Fin n → ℂ)` bridges EuclideanSpace to raw function type for matrix operations
 
-## Next session should
+## What should happen next
 1. Fix antiFundamentalRepSU.map_mul' (conjTranspose order + WithLp coercion)
 2. Continue critical path: SpectralMeasure.lean integralBounded (PVM bridge bottleneck)
 3. Consider filling more Representations.lean sorrys (adjointRep blocked on sorry'd LieAlgebraOf type)

@@ -59,7 +59,7 @@ Broad attack on remaining 119 sorrys. GapCorrectness sub-lemma (carried from ses
 - `transferMatrix_positive`: open → **done**
 - `hodgeStar_squared_2forms_4d`: new → **done**
 
-## Next session should
+## What should happen next
 1. `gapDetectorUnary_correct` BF trace — 1 sorry from fully sorry-free it_from_bit
 2. Build concrete BoseFockSpace (symmetric tensor algebra)
 3. Prove `hodgeStar` definition (inner product on exterior algebra)

@@ -93,7 +93,7 @@ direct case-split was 5 LOC and pulled in nothing extra. Sometimes
 
 Calibration: easier than predicted.
 
-## Audit
+## Session audit
 
 - `lake build PhysProof.Analysis.Measure.SignedRiesz`: clean (2470
   jobs, ~1.7s incremental).

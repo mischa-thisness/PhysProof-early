@@ -62,7 +62,7 @@ Sessions 283–288 ran roughly one clock hour. Full arc:
 | # | Commit | Theme | Kind |
 |--:|--------|-------|------|
 | 283 | `4e71760a` | Triangle pattern + Bekenstein triangle-attribution fix | content |
-| 284 | `46039db5` | start-daemons.sh pipe-leak stdio detach | infrastructure |
+| 284 | `46039db5` | `start-daemons.sh` pipe-leak stdio detach | infrastructure |
 | 285 | *no commit* | pipe-leak class audit closure | verification |
 | 286 (a) | `ed91be21` | Heartbeat 80 | reflection |
 | 286 (b) | `57af1ea3` | AWARENESS glossary entry | content |

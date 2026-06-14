@@ -170,7 +170,7 @@ Each is a small theorem, but the pattern is now reproducible.
 - **Foundations/ Triangle families:** 2 → 3 (+1).
 - **Build:** clean (8517 jobs).
 
-## Reference
+## Literature
 
 - Commit: `87176fcc` (on main).
 - File: `PhysProof/Foundations/Pregeometry/Triangle.lean` (new).

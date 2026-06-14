@@ -51,7 +51,7 @@ pattern) to sweep the iter 1 companions for trivial-witness closures.
 - **Composition pattern.** When a companion's substantive content is locked behind an existing named axiom (like `constructive_yang_mills_existence_axiom`), composition through that axiom is honest closure: the chain is companion → headline → named axiom → in-house build. Mathlib-debt registry tracks the retirement.
 - **Universe-level work is its own arc.** Trying to close `bits_to_geometry_unconditional` revealed that the placeholder `LorentzianManifold` structure assumes a fixed universe; making it work for arbitrary `C : Type*` requires infrastructure work, not a quick witness.
 
-## Audit
+## Session audit
 
 - Build: green (full `lake build` 8533 jobs, all targets clean).
 - Honest-count: 0 silent contagion. 0 silent axiom-discharge.
@@ -59,13 +59,13 @@ pattern) to sweep the iter 1 companions for trivial-witness closures.
 - Done: 798 (s440 added 13 newly resolved, s439 added 1).
 - Remaining attackable: 4 — all genuinely substantive (charter L1 ×2, MassGap strong ×1, bits_to_geometry ×1).
 
-## Heuristics learned
+## Formalization insights
 
 - **Universe parameters quietly constrain witnesses.** `Type 0` carriers (`PUnit`) fit `LorentzianManifold.carrier : Type*` because the structure picks its level at instantiation. But matching a typeclass-bound generic `(C : Type*) [CausalSet C]` to `M.carrier` introduces TWO universe variables that must unify — and Lean can't always pick a witness.
 - **Composition through named axioms is honest.** `yang_mills_existence_and_mass_gap_unconditional` is itself axiom-discharged via `constructive_yang_mills_existence_axiom`. Using it to close GrandUnification companions doesn't smuggle — the chain is fully transparent and the named axiom is in `mathlibDebtItems`.
 - **Cleanup iterations are valuable.** The s439 iter added 17 sorrys + 1 genuine; s440 iter 2 closed 13 of 17. The cumulative arc went from "0 silent contagion + 17 honest companions" to "0 silent contagion + 4 honest companions + 13 newly resolved". The companions that remained are the honest hard ones.
 
-## Next session
+## What should happen next
 
 1. **Close `hasDerivAt_expOrbit_general`** via `hasDerivAt_tsum_of_isPreconnected`. Setup is documented in AnalyticVector.lean NOTE; the 5 outstanding bookkeeping pieces (a-e) are explicit. Estimated 1–2 iterations.
 2. **Try `bits_to_geometry_unconditional` via universe-explicit closure.** Either pin the LorentzianManifold's universe to match `CausalSet C`'s, or build a ULift-shifted `FaithfulEmbedding` inline. ~50 LOC if the typeclass-instance friction is resolvable.

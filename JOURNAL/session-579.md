@@ -50,10 +50,10 @@ under "— OPEN" docstrings claiming "substantive content." Docstrings now flag 
 vacuity their own proof-bodies already admitted, and point to the headline opaque
 axioms that carry the genuine open content.
 
-**Stale-doc corrections (honesty):** RiemannHypothesis header ("all theorems
-sorry'd" → file is sorry-free), TuringComplete ("two sorrys remain" → proved,
-`assert_no_sorry`-guarded), ClusterExpansion (pressure-bound ≠ spectral-gap;
-`polymerDistance := 1` placeholder), PVMIntegration (`integralBounded` axiom
+**Stale-doc corrections (honesty):** `RiemannHypothesis` header ("all theorems
+sorry'd" → file is sorry-free), `TuringComplete` ("two sorrys remain" → proved,
+`assert_no_sorry`-guarded), `ClusterExpansion` (pressure-bound ≠ spectral-gap;
+`polymerDistance := 1` placeholder), `PVMIntegration` (`integralBounded` axiom
 dependency; `assert_no_sorry` checks `sorryAx` not axioms), AdjointBundle
 (identity `adjointAction` placeholder).
 
@@ -69,14 +69,14 @@ honest-count contract on a Targets capstone.
 
 ## What worked / what didn't
 
-**Worked:** the audit→adversarial-verify pipeline. The skeptics *applied + rebuilt
-+ restored* each candidate edit, so the apply-now set was build-pre-verified. The
-default-reject posture correctly downgraded 5 "warranted-companion" findings and
-held all 7 statement-bugs as report-only (they need proof/design, not mechanical
-application). The worktree-prove-then-surgical-swap pattern landed the csg proof
-sorry-free without an `.olean` stampede.
+- **Worked:** the audit→adversarial-verify pipeline. The skeptics *applied + rebuilt
+  + restored* each candidate edit, so the apply-now set was build-pre-verified. The
+  default-reject posture correctly downgraded 5 "warranted-companion" findings and
+  held all 7 statement-bugs as report-only (they need proof/design, not mechanical
+  application). The worktree-prove-then-surgical-swap pattern landed the csg proof
+  sorry-free without an `.olean` stampede.
 
-**Didn't (and shouldn't have):** the naive read of "companion-convention
+- **Didn't (and shouldn't have):** the naive read of "companion-convention
 enforcement" would have added ~21 `_unconditional` sorry companions. **The
 auditors refused 19 as unwarranted** (textbook results / opaque-Prop idioms) and
 the verifier caught 2 more (SymmetryRecovery) as the AVOID-listed

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-13T22:20:29.850733",
+  "generated": "2026-06-14T14:07:51.707168",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -41,6 +41,58 @@
       ]
     },
     {
+      "description": "Mathlib v4.29.0-rc6 has renamed `SmoothManifoldWithCorners` \u2192 `IsManifold`, `TopologicalGroup` \u2192 `IsTopologicalGroup`",
+      "session": 1,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "SmoothManifoldWithCorners",
+        "IsManifold",
+        "TopologicalGroup",
+        "IsTopologicalGroup"
+      ]
+    },
+    {
+      "description": "`Matrix.diagonal` unfolds to `Matrix.of` which `split` can't handle \u2014 use `diagonal_apply` lemma first",
+      "session": 1,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Matrix.diagonal",
+        "Matrix.of",
+        "split",
+        "diagonal_apply"
+      ]
+    },
+    {
+      "description": "For `Group` instances, `mul_left_inv` is now `inv_mul_cancel`",
+      "session": 1,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Group",
+        "mul_left_inv",
+        "inv_mul_cancel"
+      ]
+    },
+    {
+      "description": "The transpose notation `\u1d40` and conjugate transpose `\u1d34` don't work inside subtype definitions \u2014 use `Matrix.transpose`/`Matrix.conjTranspose` with explicit `.val`",
+      "session": 1,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u1d40",
+        "\u1d34",
+        "Matrix.transpose",
+        "Matrix.conjTranspose",
+        ".val"
+      ]
+    },
+    {
+      "description": "Proofs on the critical path (adjoint \u2192 self-adjoint \u2192 spectral) are blocked in sequence \u2014 need to prove `adjoint.toFun` first to unblock downstream",
+      "session": 1,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "adjoint.toFun"
+      ]
+    },
+    {
       "description": "**Worked**: `Classical.choose` on the existential from adjointDomain membership \u2014 clean definition",
       "session": 2,
       "heading": "What worked",
@@ -55,6 +107,26 @@
       "sorry_refs": [
         "Dense.eq_of_inner_eq"
       ]
+    },
+    {
+      "description": "The adjoint definition boils down to one line: `fun y => y.property.choose`",
+      "session": 2,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "fun y => y.property.choose"
+      ]
+    },
+    {
+      "description": "Proving linearity requires a \"dense inner product extensionality\" lemma not in Mathlib",
+      "session": 2,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "This lemma (inner(z,x) = inner(w,x) on dense set \u2192 z = w) should be proved as a standalone helper",
+      "session": 2,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     },
     {
       "description": "**Worked**: `Dense.eq_of_inner_left` is exactly the \"dense extensionality\" we needed \u2014 eliminates the #1 blocker from session 002",
@@ -94,6 +166,35 @@
       ]
     },
     {
+      "description": "Lean4 `rw` is syntactic \u2014 `\u2191(a+b)` won't match `\u2191a+\u2191b` even though they're defeq. Use `exact` instead.",
+      "session": 3,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "rw",
+        "\u2191(a+b)",
+        "\u2191a+\u2191b",
+        "exact"
+      ]
+    },
+    {
+      "description": "Dependent rewrite failure: when `Exists.choose proof` and you try to rewrite something inside `proof`, the motive becomes ill-typed. Fix: use `conv` to target only the non-dependent side.",
+      "session": 3,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Exists.choose proof",
+        "proof",
+        "conv"
+      ]
+    },
+    {
+      "description": "`T.adjoint.toFun z \u2261 z.property.choose` by definition \u2014 this defeq is key for connecting graph-based reasoning to adjoint specs.",
+      "session": 3,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "T.adjoint.toFun z \u2261 z.property.choose"
+      ]
+    },
+    {
       "description": "**Worked**: `isClosed_iInter` + `isClosed_eq` + `continuous_fst.inner continuous_const` \u2014 clean way to show adjoint graph is closed without product inner product space",
       "session": 4,
       "heading": "What worked",
@@ -127,6 +228,310 @@
       "session": 4,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "`show` tactic triggers linter warning when it changes the goal \u2014 use `change` instead",
+      "session": 4,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "show",
+        "change"
+      ]
+    },
+    {
+      "description": "For `conj z = z \u2192 z.im = 0`: use `congr_arg Complex.im` on the equation, `simp [Complex.conj_im]`, then `linarith` (gives `-z.im = z.im \u2192 z.im = 0`)",
+      "session": 4,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "conj z = z \u2192 z.im = 0",
+        "congr_arg Complex.im",
+        "simp [Complex.conj_im]",
+        "linarith",
+        "-z.im = z.im \u2192 z.im = 0"
+      ]
+    },
+    {
+      "description": "`RCLike.abs_im_le_norm` works for \u2102 (gives `|z.im| \u2264 \u2016z\u2016`), NOT `Complex.abs_im_le_abs`",
+      "session": 4,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "RCLike.abs_im_le_norm",
+        "|z.im| \u2264 \u2016z\u2016",
+        "Complex.abs_im_le_abs"
+      ]
+    },
+    {
+      "description": "For `(\u2191r : \u2102) ^ 2` coercion issues: use `\u2190 ofReal_pow` to get `\u2191(r^2)`, then `ofReal_im`/`ofReal_re`",
+      "session": 4,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "(\u2191r : \u2102) ^ 2",
+        "\u2190 ofReal_pow",
+        "\u2191(r^2)",
+        "ofReal_im",
+        "ofReal_re"
+      ]
+    },
+    {
+      "description": "**Submodule vs Set membership for `rw`**: `hsa.1 : (T.domain : Set H) = (T.adjointDomain : Set H)` can't rewrite `x \u2208 T.domain` directly. Use `change x \u2208 (T.domain : Set H)` first to expose the Set co",
+      "session": 5,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "rw",
+        "hsa.1 : (T.domain : Set H) = (T.adjointDomain : Set H)",
+        "x \u2208 T.domain",
+        "change x \u2208 (T.domain : Set H)",
+        "rw"
+      ]
+    },
+    {
+      "description": "**`starRingEnd \u2102` vs `conj`**: These are definitionally equal but syntactically different. `simp [Complex.conj_im]` won't match `(starRingEnd \u2102 z).im`. Use `RCLike.conj_eq_iff_im` to bypass the conjug",
+      "session": 5,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "starRingEnd \u2102",
+        "conj",
+        "simp [Complex.conj_im]",
+        "(starRingEnd \u2102 z).im",
+        "RCLike.conj_eq_iff_im"
+      ]
+    },
+    {
+      "description": "**`inner_conj_symm` argument order**: `inner_conj_symm a b : conj \u27eaa, b\u27eb = \u27eab, a\u27eb`. Use `rw [inner_conj_symm]` in tactic mode rather than term-mode `.trans` to avoid argument confusion.",
+      "session": 5,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "inner_conj_symm",
+        "inner_conj_symm a b : conj \u27eaa, b\u27eb = \u27eab, a\u27eb",
+        "rw [inner_conj_symm]",
+        ".trans"
+      ]
+    },
+    {
+      "description": "**Cauchy-Schwarz**: `norm_inner_le_norm` (not `abs_inner_le_norm`).",
+      "session": 5,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "norm_inner_le_norm",
+        "abs_inner_le_norm"
+      ]
+    },
+    {
+      "description": "**Inner product sign convention**: Mathlib is conjugate-linear in FIRST argument. Im(\u27e8(T-z)x, x\u27e9) = +z.im\u00b7\u2016x\u2016\u00b2, not -z.im. The sign comes from `inner_smul_left: \u27ear\u2022x, y\u27eb = conj(r)*\u27eax,y\u27eb`.",
+      "session": 6,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "inner_smul_left: \u27ear\u2022x, y\u27eb = conj(r)*\u27eax,y\u27eb"
+      ]
+    },
+    {
+      "description": "**`congr 1` for targeted abs_of_nonneg**: When `rw [abs_of_nonneg]` matches the wrong `|\u00b7|` in `|a| * |b|`, use `congr 1` after `abs_mul` to reduce to `|b| = b`.",
+      "session": 6,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "congr 1",
+        "rw [abs_of_nonneg]",
+        "|\u00b7|",
+        "|a| * |b|",
+        "congr 1",
+        "abs_mul",
+        "|b| = b"
+      ]
+    },
+    {
+      "description": "**Explicit adjointDomain witness**: Instead of Riesz representation, directly provide `w = conj(z)\u2022y` as the witness for `\u2203 w, \u2200 x, \u27eay, Tx\u27eb = \u27eaw, \u2191x\u27eb`.",
+      "session": 6,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "w = conj(z)\u2022y",
+        "\u2203 w, \u2200 x, \u27eay, Tx\u27eb = \u27eaw, \u2191x\u27eb"
+      ]
+    },
+    {
+      "description": "**`congr_arg starRingEnd` + simp**: Applying conjugation to both sides of an inner product equation, then simplifying with `map_mul`, `starRingEnd_self_apply`, `inner_conj_symm` cleanly flips argument",
+      "session": 6,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "congr_arg starRingEnd",
+        "map_mul",
+        "starRingEnd_self_apply",
+        "inner_conj_symm"
+      ]
+    },
+    {
+      "description": "**Choose uniqueness via density**: `Dense.eq_of_inner_left` proves `Exists.choose = explicit_witness` when both satisfy `\u2200 x \u2208 D(T), \u27eaw, \u2191x\u27eb = \u27eaw', \u2191x\u27eb`.",
+      "session": 6,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Dense.eq_of_inner_left",
+        "Exists.choose = explicit_witness",
+        "\u2200 x \u2208 D(T), \u27eaw, \u2191x\u27eb = \u27eaw', \u2191x\u27eb"
+      ]
+    },
+    {
+      "description": "`_root_.IsClosed` needed in `UnboundedOperator` namespace (shadows our `IsClosed`)",
+      "session": 9,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "_root_.IsClosed",
+        "UnboundedOperator",
+        "IsClosed"
+      ]
+    },
+    {
+      "description": "`Metric.cauchySeq_iff'` gives `dist (u n) (u N)` \u2014 subtraction order matters for `norm_sub_rev`",
+      "session": 9,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Metric.cauchySeq_iff'",
+        "dist (u n) (u N)",
+        "norm_sub_rev"
+      ]
+    },
+    {
+      "description": "`le_inv_mul_iff\u2080` (not `inv_mul_le_iff\u2080`) for `a \u2264 c\u207b\u00b9 * b \u2194 c * a \u2264 b`",
+      "session": 9,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "le_inv_mul_iff\u2080",
+        "inv_mul_le_iff\u2080",
+        "a \u2264 c\u207b\u00b9 * b \u2194 c * a \u2264 b"
+      ]
+    },
+    {
+      "description": "`filter_upwards with n` cleanly replaces `Filter.eventually_of_forall` in current Mathlib",
+      "session": 9,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "filter_upwards with n",
+        "Filter.eventually_of_forall"
+      ]
+    },
+    {
+      "description": "`sub_eq_iff_eq_add` for vector space equations (linarith doesn't work on H-valued terms)",
+      "session": 9,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "sub_eq_iff_eq_add"
+      ]
+    },
+    {
+      "description": "Added import `Mathlib.Analysis.InnerProductSpace.Projection.Submodule` for `orthogonal_eq_bot_iff`",
+      "session": 9,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Mathlib.Analysis.InnerProductSpace.Projection.Submodule",
+        "orthogonal_eq_bot_iff"
+      ]
+    },
+    {
+      "description": "`Int.negSucc n` is definitionally equal to `-(\u2191(n+1) : \u2124)` but `ring` treats it as opaque \u2014 use `change` to expose the algebraic form",
+      "session": 11,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Int.negSucc n",
+        "-(\u2191(n+1) : \u2124)",
+        "ring",
+        "change"
+      ]
+    },
+    {
+      "description": "`simp` with `HSMul.hSMul, SMul.smul` on partially-constructed `AddCommGroup` instance hits `maxRecDepth` \u2014 define `@[simp]` projection lemmas instead to avoid recursion",
+      "session": 11,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "simp",
+        "HSMul.hSMul, SMul.smul",
+        "AddCommGroup",
+        "maxRecDepth",
+        "@[simp]"
+      ]
+    },
+    {
+      "description": "`omega` can't handle `n * x` where both are variables (nonlinear) \u2014 use `ring` for nsmul/zsmul proofs",
+      "session": 11,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "omega",
+        "n * x",
+        "ring"
+      ]
+    },
+    {
+      "description": "`@[ext]` + `@[simp]` projection lemmas is the canonical pattern for struct-over-\u2124 algebra instances",
+      "session": 11,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "@[ext]",
+        "@[simp]"
+      ]
+    },
+    {
+      "description": "`mul_eq_one_comm` for matrices via `IsDedekindFiniteMonoid` / `IsStablyFiniteRing`",
+      "session": 13,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "mul_eq_one_comm",
+        "IsDedekindFiniteMonoid",
+        "IsStablyFiniteRing"
+      ]
+    },
+    {
+      "description": "`WithLp 2 (H \u00d7 H)` needed for inner product on products (default Prod norm = sup)",
+      "session": 13,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "WithLp 2 (H \u00d7 H)"
+      ]
+    },
+    {
+      "description": "`isUnit_one_sub_of_norm_lt_one` \u2014 Mathlib's Neumann series entry point",
+      "session": 13,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "isUnit_one_sub_of_norm_lt_one"
+      ]
+    },
+    {
+      "description": "Subagent delegation for mechanical sorrys while working on harder proofs: effective parallelism",
+      "session": 13,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "`linarith` doesn't work on H-valued module expressions \u2014 use `abel` or `sub_eq_iff_eq_add`",
+      "session": 14,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "linarith",
+        "abel",
+        "sub_eq_iff_eq_add"
+      ]
+    },
+    {
+      "description": "`Units.mul_inv` / `inv_mul` for CLM unit properties",
+      "session": 14,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Units.mul_inv",
+        "inv_mul"
+      ]
+    },
+    {
+      "description": "`IsSelfAdjoint.im_eq_zero_of_mem_spectrum` in Mathlib for bounded SA spectrum \u2286 \u211d",
+      "session": 14,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "IsSelfAdjoint.im_eq_zero_of_mem_spectrum"
+      ]
+    },
+    {
+      "description": "`starRingEnd_apply` causes simp loops for Complex matrices",
+      "session": 14,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "starRingEnd_apply"
+      ]
     },
     {
       "description": "**Worked**: Defining physical constants as 1 (natural units) -- maximally simple, makes positivity trivial via `norm_num`, and makes `NaturalUnits`/`PlanckUnits` instances trivially satisfiable.",
@@ -168,6 +573,24 @@
         "LieRing",
         "AddCommGroup",
         "Neg"
+      ]
+    },
+    {
+      "description": "Typeclass diamond fix: when `[NormedAddCommGroup gAlg]` and `[LieRing gAlg]` conflict, replace the `LieRing` with an explicit function parameter. This keeps `NormedAddCommGroup` as the sole source of ",
+      "session": 15,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "[NormedAddCommGroup gAlg]",
+        "[LieRing gAlg]",
+        "LieRing",
+        "NormedAddCommGroup",
+        "+",
+        "-",
+        "neg",
+        "\u211d",
+        "\u2045\u00b7, \u00b7\u2046",
+        "LieRing",
+        "bracket_skew"
       ]
     },
     {
@@ -239,6 +662,44 @@
       "sorry_refs": [
         "IsFlat",
         "holonomyGroup"
+      ]
+    },
+    {
+      "description": "`Type*` in return position creates a fresh universe variable. If the body forces `max u\u2081 u\u2082`, Lean may not unify. Use `Type _` to let Lean infer, or `Type` for fixed universe.",
+      "session": 16,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Type*",
+        "max u\u2081 u\u2082",
+        "Type _",
+        "Type"
+      ]
+    },
+    {
+      "description": "`EuclideanSpace \u211d (Fin n) = PiLp 2 (fun _ => \u211d) = WithLp 2 (Fin n \u2192 \u211d)`. Can't construct elements with plain lambda \u2014 need `WithLp.equiv.symm` to wrap back.",
+      "session": 16,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "EuclideanSpace \u211d (Fin n) = PiLp 2 (fun _ => \u211d) = WithLp 2 (Fin n \u2192 \u211d)",
+        "WithLp.equiv.symm"
+      ]
+    },
+    {
+      "description": "Forward references within a namespace are not possible in Lean4. If `IsFlat` needs `holonomyGroup` defined later, must either move the definition or use an alternative characterization.",
+      "session": 16,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "IsFlat",
+        "holonomyGroup"
+      ]
+    },
+    {
+      "description": "`Function.update f i a` is useful for modifying a single index of a `Fin n \u2192 \u03b1` function.",
+      "session": 16,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Function.update f i a",
+        "Fin n \u2192 \u03b1"
       ]
     },
     {
@@ -320,6 +781,36 @@
       "sorry_refs": []
     },
     {
+      "description": "`native_decide` works for concrete BF program equality checks (computable types + DecidableEq)",
+      "session": 18,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "native_decide"
+      ]
+    },
+    {
+      "description": "`smul_comm \u211d \u2102 H` instance (from IsScalarTower) lets you commute \u211d-scalars past \u2102-scalars in smul proofs",
+      "session": 18,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "smul_comm \u211d \u2102 H"
+      ]
+    },
+    {
+      "description": "Killing form sign: standard convention is \u03ba(X,Y) = 2n\u00b7Tr(XY) for su(n), NOT -2n \u2014 gives negative definiteness since Tr(X\u00b2) \u2264 0 for skew-Hermitian",
+      "session": 18,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "`fderiv_clm_apply` is the key lemma for differentiating CLM application (used in Maxwell Bianchi)",
+      "session": 18,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "fderiv_clm_apply"
+      ]
+    },
+    {
       "description": "**Worked**: WithLp 2 (H\u00d7H) for product inner product + homeomorphProd to transfer closures \u2014 cracked the domain_dense blocker",
       "session": 19,
       "heading": "What worked",
@@ -356,6 +847,47 @@
       "sorry_refs": []
     },
     {
+      "description": "WithLp 2 (H\u00d7H) is the way to get inner product on product spaces in Mathlib",
+      "session": 19,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "`homeomorphProd` transfers between `WithLp 2 (H\u00d7H)` and `H\u00d7H` topologies",
+      "session": 19,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "homeomorphProd",
+        "WithLp 2 (H\u00d7H)",
+        "H\u00d7H"
+      ]
+    },
+    {
+      "description": "`LinearMap.continuous_of_seq_closed_graph` is the practical version of closed graph theorem",
+      "session": 19,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "LinearMap.continuous_of_seq_closed_graph"
+      ]
+    },
+    {
+      "description": "`set_option maxSynthPendingDepth 8` + `letI IsTopologicalRing` needed for matrix exp instance chain",
+      "session": 19,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "set_option maxSynthPendingDepth 8",
+        "letI IsTopologicalRing"
+      ]
+    },
+    {
+      "description": "`set_option backward.isDefEq.respectTransparency false` follows Mathlib's MatrixExponential.lean pattern",
+      "session": 19,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "set_option backward.isDefEq.respectTransparency false"
+      ]
+    },
+    {
       "description": "Parallel agent dispatch for 5+ targets is effective but crash-vulnerable. Need to commit intermediate results more frequently.",
       "session": 20,
       "heading": "What worked",
@@ -368,10 +900,38 @@
       "sorry_refs": []
     },
     {
-      "description": "parse_bitmap (GapDetector) blocked by sorry'd gapDetectorBitmapAST \u2014 can't native_decide through sorry.",
+      "description": "`parse_bitmap` (GapDetector) blocked by sorry'd `gapDetectorBitmapAST` \u2014 can't `native_decide` through sorry.",
       "session": 20,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "parse_bitmap",
+        "gapDetectorBitmapAST",
+        "native_decide"
+      ]
+    },
+    {
+      "description": "`smul_comm` works for \u2102\u00d7\u2102 scalar commutativity on H (SMulCommClass \u2102 \u2102 H).",
+      "session": 20,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "smul_comm"
+      ]
+    },
+    {
+      "description": "`tendsto_nhds_unique` is the canonical way to prove Choose-based linear maps are linear.",
+      "session": 20,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "tendsto_nhds_unique"
+      ]
+    },
+    {
+      "description": "Convention.lean defs (diagonal matrices, dot products) are decidable \u2014 no need for `noncomputable`.",
+      "session": 20,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "noncomputable"
+      ]
     },
     {
       "description": "Parallel agent architecture: 3 agents ran concurrently (license removal, @dashboard addition, dashboard refactor)",
@@ -412,21 +972,65 @@
       "sorry_refs": []
     },
     {
+      "description": "The Edit tool has practical limits for very large replacements (>100 lines). Use Python file manipulation for section-level rewrites",
+      "session": 21,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "Agents can accidentally modify files outside their scope (lakefile.toml). Always verify build after agent runs",
+      "session": 21,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "`@dashboard` format inside Lean block comments `/- ... -/` works perfectly \u2014 Lean ignores it, Python parses it",
+      "session": 21,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "@dashboard",
+        "/- ... -/"
+      ]
+    },
+    {
       "description": "3 parallel agents writing files across independent tracks worked well",
       "session": 22,
       "heading": "What worked",
       "sorry_refs": []
     },
     {
-      "description": "Name collisions (SchwartzSpace4, timeReflection, LatticeLink, wilsonAction) required renaming/namespacing",
+      "description": "Name collisions (`SchwartzSpace4`, `timeReflection`, `LatticeLink`, `wilsonAction`) required renaming/namespacing",
       "session": 22,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "SchwartzSpace4",
+        "timeReflection",
+        "LatticeLink",
+        "wilsonAction"
+      ]
     },
     {
       "description": "Linter hooks helpfully fix some issues but can introduce new ones",
       "session": 22,
       "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "New files MUST check for name collisions before naming definitions",
+      "session": 22,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "Constructive QFT pipeline needs its own sub-namespace",
+      "session": 22,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "HodgeStar theorem returning sorry as type (not Prop) causes build error",
+      "session": 22,
+      "heading": "Formalization insights",
       "sorry_refs": []
     },
     {
@@ -465,6 +1069,41 @@
       "heading": "What worked",
       "sorry_refs": [
         "ring"
+      ]
+    },
+    {
+      "description": "SL2C = `Matrix.SpecialLinearGroup (Fin 2) \u2102` \u2014 always check Mathlib for existing definitions before rolling your own",
+      "session": 23,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Matrix.SpecialLinearGroup (Fin 2) \u2102"
+      ]
+    },
+    {
+      "description": "`transpose_nonsing_inv : A\u207b\u00b9\u1d40 = A\u1d40\u207b\u00b9` is the key lemma for inverse metric preservation",
+      "session": 23,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "transpose_nonsing_inv : A\u207b\u00b9\u1d40 = A\u1d40\u207b\u00b9"
+      ]
+    },
+    {
+      "description": "`det_nonsing_inv` gives `Ring.inverse (det A)`, not `(det A)\u207b\u00b9` \u2014 need `Ring.inverse_one` to finish",
+      "session": 23,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "det_nonsing_inv",
+        "Ring.inverse (det A)",
+        "(det A)\u207b\u00b9",
+        "Ring.inverse_one"
+      ]
+    },
+    {
+      "description": "Orthochronous condition `(\u039b\u2081\u039b\u2082)\u2080\u2080 > 0` is genuinely hard \u2014 requires Cauchy-Schwarz on the Minkowski inner product",
+      "session": 23,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "(\u039b\u2081\u039b\u2082)\u2080\u2080 > 0"
       ]
     },
     {
@@ -514,6 +1153,48 @@
       "sorry_refs": []
     },
     {
+      "description": "`mulVec` is the Mathlib-native version of matrix-vector product; `one_mulVec` and `mulVec_mulVec` give Group/MulAction proofs for free",
+      "session": 24,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "mulVec",
+        "one_mulVec",
+        "mulVec_mulVec"
+      ]
+    },
+    {
+      "description": "Subtype coercions don't unfold automatically in simp \u2014 need explicit `@[simp]` lemmas like `(a * b).val = a.val * b.val`",
+      "session": 24,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "@[simp]",
+        "(a * b).val = a.val * b.val"
+      ]
+    },
+    {
+      "description": "`congr 1` on `Prod.mk` goals splits into component-wise goals \u2014 essential for semidirect product proofs",
+      "session": 24,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "congr 1",
+        "Prod.mk"
+      ]
+    },
+    {
+      "description": "Linter hooks can revert uncommitted changes \u2014 always commit immediately after verified proofs",
+      "session": 24,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "`WithLp.linearEquiv 2 \u2102 (Fin n \u2192 \u2102)` bridges EuclideanSpace to raw function type for matrix operations",
+      "session": 24,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "WithLp.linearEquiv 2 \u2102 (Fin n \u2192 \u2102)"
+      ]
+    },
+    {
       "description": "**Worked:** Python script to batch-remove duplicate URLs from links sections across 44 files",
       "session": 25,
       "heading": "What worked",
@@ -537,6 +1218,28 @@
       "description": "**Recovery:** Incremental build after reboot peaked at only 664 MB / 51.7% system usage \u2014 oleans were intact",
       "session": 25,
       "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Two concurrent `lake build` processes on 18GB machine = guaranteed OOM crash",
+      "session": 25,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "lake build"
+      ]
+    },
+    {
+      "description": "Single incremental `lake build` after comment-only changes: ~664 MB peak, ~15 seconds",
+      "session": 25,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "lake build"
+      ]
+    },
+    {
+      "description": "Oleans survive unclean shutdown \u2014 no need to rebuild from scratch after crash",
+      "session": 25,
+      "heading": "Formalization insights",
       "sorry_refs": []
     },
     {
@@ -578,6 +1281,44 @@
       ]
     },
     {
+      "description": "The anti-fundamental rep uses `conj(A)` (entry-wise conjugation), NOT `A\u2020` (conjugate transpose). The double reversal (conj then transpose) is what makes `A\u2020` an anti-homomorphism.",
+      "session": 26,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "conj(A)",
+        "A\u2020",
+        "A\u2020"
+      ]
+    },
+    {
+      "description": "`EuclideanSpace` is `WithLp 2 (\u03b9 \u2192 \u211d)` and `EuclideanSpace.equiv` is the `WithLp` equivalence. For proofs, unfold with `simp [EuclideanSpace.equiv]` rather than searching for named simp lemmas.",
+      "session": 26,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "EuclideanSpace",
+        "WithLp 2 (\u03b9 \u2192 \u211d)",
+        "EuclideanSpace.equiv",
+        "WithLp",
+        "simp [EuclideanSpace.equiv]"
+      ]
+    },
+    {
+      "description": "Forgejo SSH: hostname `zima-forgejo.thisness.us` resolves to Proxmox host (192.168.8.121), not Forgejo container (192.168.8.126). Use LAN IP directly in SSH config.",
+      "session": 26,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "zima-forgejo.thisness.us"
+      ]
+    },
+    {
+      "description": "`push-dashboard.sh` fails silently when payload contains characters outside shell variable range. Always use temp files for large JSON payloads to curl.",
+      "session": 26,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "push-dashboard.sh"
+      ]
+    },
+    {
       "description": "**Worked:** Parallel agent architecture \u2014 5 agents in parallel (Mathlib PR research, PVMBridge audit, WightmanAxioms audit, difficulty triage, blanket import audit) completed in ~5 minutes",
       "session": 27,
       "heading": "What worked",
@@ -603,6 +1344,46 @@
       "description": "**Didn't work:** Initial attempt to define hasClassicalLimit via Schwinger-Dyson equations \u2014 requires distributional infrastructure we don't have",
       "session": 27,
       "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Mathlib has `CFC.rpow` supporting negative exponents for invertible nonneg operators \u2014 `(I+T^2)^{-1/2}` is feasible for `boundedTransform`",
+      "session": 27,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "CFC.rpow",
+        "(I+T^2)^{-1/2}",
+        "boundedTransform"
+      ]
+    },
+    {
+      "description": "Mathlib PR #36520 (compact SA spectral theorem) is open, awaiting review by j-loreaux",
+      "session": 27,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "No PVMs, C0-semigroups, or Hille-Yosida in Mathlib \u2014 PhysProof is building novel infrastructure",
+      "session": 27,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The PVMBridge import was inverted: SpectralTheorem needs PVMBridge (for bounded transform), not the other way around",
+      "session": 27,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "Definition-level sorrys (Prop := sorry) are worse than theorem-level sorrys \u2014 they make downstream proofs vacuously true",
+      "session": 27,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The Clay problem statement by Jaffe-Witten does NOT explicitly require a \"classical limit\" \u2014 the gauge structure is encoded in the field content type",
+      "session": 27,
+      "heading": "Formalization insights",
       "sorry_refs": []
     },
     {
@@ -1635,10 +2416,12 @@
       "sorry_refs": []
     },
     {
-      "description": "**Worked**: Statement fix for action_stationary_iff_eulerLagrange \u2014 the \"quantify",
+      "description": "**Worked**: Statement fix for `action_stationary_iff_eulerLagrange` \u2014 the \"quantify",
       "session": 66,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "action_stationary_iff_eulerLagrange"
+      ]
     },
     {
       "description": "**Worked**: Agent 2's insight about IsSelfAdjoint commutator forcing zero \u2014 turned",
@@ -1677,28 +2460,36 @@
       "sorry_refs": []
     },
     {
-      "description": "**Worked**: Leibniz integral rule approach for first_variation_formula \u2014 the key",
+      "description": "**Worked**: Leibniz integral rule approach for `first_variation_formula` \u2014 the key",
       "session": 67,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "first_variation_formula"
+      ]
     },
     {
-      "description": "**Worked**: Simplicity argument for center_finite \u2014 the proof is only ~10 lines",
+      "description": "**Worked**: Simplicity argument for `center_finite` \u2014 the proof is only ~10 lines",
       "session": 67,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "center_finite"
+      ]
     },
     {
-      "description": "**Worked**: Concrete matrix constructions for fundamentalRepSU_irreducible \u2014",
+      "description": "**Worked**: Concrete matrix constructions for `fundamentalRepSU_irreducible` \u2014",
       "session": 67,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "fundamentalRepSU_irreducible"
+      ]
     },
     {
-      "description": "**Didn't work**: transferMatrix_positive requires spectral square root, which",
+      "description": "**Didn't work**: `transferMatrix_positive` requires spectral square root, which",
       "session": 67,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "transferMatrix_positive"
+      ]
     },
     {
       "description": "**Note**: Adding T2Space to CompactSimpleLieGroup is a typeclass change that",
@@ -1725,16 +2516,20 @@
       "sorry_refs": []
     },
     {
-      "description": "**Worked**: parallelTransport via factoring the sorry into horizontalLift_exists \u2014",
+      "description": "**Worked**: parallelTransport via factoring the sorry into `horizontalLift_exists` \u2014",
       "session": 68,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "horizontalLift_exists"
+      ]
     },
     {
-      "description": "**Worked**: csInnerSeries_summable via ratio test \u2014 Mathlib's",
+      "description": "**Worked**: `csInnerSeries_summable` via ratio test \u2014 Mathlib's",
       "session": 68,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "csInnerSeries_summable"
+      ]
     },
     {
       "description": "**No changes needed**: GaugeTransformation.inv' was already defined \u2014 the agent",
@@ -2469,10 +3264,13 @@
       "sorry_refs": []
     },
     {
-      "description": "**Didn't work**: character_conj_class \u2014 agent's proof used trace_comp_comm' but HMul\u2260comp unification fails",
+      "description": "**Didn't work**: `character_conj_class` \u2014 agent's proof used `trace_comp_comm'` but HMul\u2260comp unification fails",
       "session": 81,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "character_conj_class",
+        "trace_comp_comm'"
+      ]
     },
     {
       "description": "**Didn't work**: expMap_surjective \u2014 blocked by normal matrix spectral theorem (Mathlib gap)",
@@ -4046,10 +4844,12 @@
       "sorry_refs": []
     },
     {
-      "description": "Parallel agent approach for enriching gemini-suggest comments across 35 files",
+      "description": "Parallel agent approach for enriching `gemini-suggest` comments across 35 files",
       "session": 107,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "gemini-suggest"
+      ]
     },
     {
       "description": "Validating Mathlib paths before accepting suggestions (all 12 confirmed)",
@@ -4070,10 +4870,12 @@
       "sorry_refs": []
     },
     {
-      "description": "Gemini's block comment insertion in TightBinding.lean broke the parser \u2014 AI-generated comments in Lean need careful syntax awareness",
+      "description": "Gemini's block comment insertion in `TightBinding.lean` broke the parser \u2014 AI-generated comments in Lean need careful syntax awareness",
       "session": 107,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "TightBinding.lean"
+      ]
     },
     {
       "description": "Gemini's framing of known, documented, intentional blueprints as \"epidemics\" \u2014 highlights the importance of context that a fresh auditor lacks",
@@ -4088,10 +4890,14 @@
       "sorry_refs": []
     },
     {
-      "description": "**True-field triage**: Not all True placeholders are equal. Distinguish: (a) fields whose correct type can't be expressed yet (infrastructure gap \u2192 keep True + document), (b) fields whose correct type",
+      "description": "**True-field triage**: Not all `True` placeholders are equal. Distinguish: (a) fields whose correct type can't be expressed yet (infrastructure gap \u2192 keep `True` + document), (b) fields whose correct ",
       "session": 107,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "True",
+        "True",
+        "True"
+      ]
     },
     {
       "description": "12-agent parallel session with 8 successful merges, 0 conflicts",
@@ -4739,10 +5545,12 @@
       "sorry_refs": []
     },
     {
-      "description": "**Statement bug detection via proof attempt**: norm_sq_stepApprox_diff_le bug found by agent analyzing the inner vs annular contribution \u2014 couldn't prove it because it's FALSE.",
+      "description": "**Statement bug detection via proof attempt**: `norm_sq_stepApprox_diff_le` bug found by agent analyzing the inner vs annular contribution \u2014 couldn't prove it because it's FALSE.",
       "session": 119,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "norm_sq_stepApprox_diff_le"
+      ]
     },
     {
       "description": "**Worked**: `env.module_read` for private FQN discovery \u2014 clean solution to the MISS problem",
@@ -4771,10 +5579,12 @@
       "sorry_refs": []
     },
     {
-      "description": "**Discovery**: The uncorrected 118/150 \"prove rate\" was a complete artifact of circular exact?. Important methodological lesson.",
+      "description": "**Discovery**: The uncorrected 118/150 \"prove rate\" was a complete artifact of circular `exact?`. Important methodological lesson.",
       "session": 120,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "exact?"
+      ]
     },
     {
       "description": "**env.module_read for private FQN**: Use `env.module_read {\"module\": \"...\"}` to get `constNames` + `extraConstNames` for a module. Private declarations appear as `_private.<module_path>.0.<namespace>.",
@@ -4797,10 +5607,11 @@
       ]
     },
     {
-      "description": "**Three-layer false positive detection for exact?**: (1) Self-circular: decl_name in suggestion. (2) Cross-circular: any sorry'd name in suggestion. (3) Def fill: for `def` sorrys, any value of the co",
+      "description": "**Three-layer false positive detection for `exact?`**: (1) Self-circular: decl_name in suggestion. (2) Cross-circular: any sorry'd name in suggestion. (3) Def fill: for `def` sorrys, any value of the ",
       "session": 120,
       "heading": "Proof patterns discovered",
       "sorry_refs": [
+        "exact?",
         "def"
       ]
     },
@@ -4963,10 +5774,12 @@
       "sorry_refs": []
     },
     {
-      "description": "**Worked**: stepFun abstraction for partition refinement (Agent 1) \u2014 cleaner than working with raw dyadic indices.",
+      "description": "**Worked**: `stepFun` abstraction for partition refinement (Agent 1) \u2014 cleaner than working with raw dyadic indices.",
       "session": 123,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "stepFun"
+      ]
     },
     {
       "description": "**Challenge**: The SpectralMeasure partition refinement identity (`stepApprox_stepFun_eq`) is the hardest remaining piece \u2014 index bookkeeping between dyadic levels is fiddly.",
@@ -4995,10 +5808,14 @@
       "sorry_refs": []
     },
     {
-      "description": "**stepFun abstraction**: Factor step approximation through explicit step function f_n(t) = f(floor(t\u00b72\u207f)/2\u207f). Makes refinement identities cleaner: stepApprox(f_n, m) = stepApprox(f, n) for m \u2265 n.",
+      "description": "**`stepFun` abstraction**: Factor step approximation through explicit step function f_n(t) = f(floor(t\u00b72\u207f)/2\u207f). Makes refinement identities cleaner: `stepApprox`(f_n, m) = `stepApprox`(f, n) for m \u2265 n",
       "session": 123,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "stepFun",
+        "stepApprox",
+        "stepApprox"
+      ]
     },
     {
       "description": "**Worked**: The insight that E(I_k)y \u2260 0 forces val \u2208 [-N,N) (Agent 1) \u2014 eliminates the boundary straddling problem cleanly.",
@@ -5015,10 +5832,12 @@
       ]
     },
     {
-      "description": "**Worked**: Transitivity reduction for conjugacy (Agent 3) \u2014 reduces the problem to \"conjugate to piRotX\" which is cleaner.",
+      "description": "**Worked**: Transitivity reduction for conjugacy (Agent 3) \u2014 reduces the problem to \"conjugate to `piRotX`\" which is cleaner.",
       "session": 124,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "piRotX"
+      ]
     },
     {
       "description": "**Didn't work**: `stepApprox_stepFun_same_level` \u2014 Lean4 performance on nested let-reduction. Needs architectural fix.",
@@ -5179,10 +5998,12 @@
       ]
     },
     {
-      "description": "**Worked**: Direct path from piRotX to all Givens rotations via half-turn decomposition",
+      "description": "**Worked**: Direct path from `piRotX` to all Givens rotations via half-turn decomposition",
       "session": 127,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "piRotX"
+      ]
     },
     {
       "description": "**Didn't work**: SpectralMeasure agent's approach to partition refinement \u2014 term matching after let-expansion caused cascading errors",
@@ -5203,16 +6024,22 @@
       "sorry_refs": []
     },
     {
-      "description": "**Worked**: Boundary vanishing via proj_vanish + push_cast (Agent 1).",
+      "description": "**Worked**: Boundary vanishing via `proj_vanish` + `push_cast` (Agent 1).",
       "session": 128,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "proj_vanish",
+        "push_cast"
+      ]
     },
     {
-      "description": "**Challenge**: Middle sum pairing after push_cast \u2014 the normalized cast forms don't match rw patterns.",
+      "description": "**Challenge**: Middle sum pairing after `push_cast` \u2014 the normalized cast forms don't match `rw` patterns.",
       "session": 128,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "push_cast",
+        "rw"
+      ]
     },
     {
       "description": "**Cyclic conjugation for plane rotation generation**: P\u00b7G\u2081\u2082(\u03b8)\u00b7P\u207b\u00b9 = G\u2082\u2083(\u03b8) where P is the cycle (0\u21921\u21922\u21920). Generates Givens rotations in ALL coordinate planes from just one plane. Apply: any argument",
@@ -5385,25 +6212,37 @@
       "description": "**Double cover simplicity transfer**: If \u03c1: G \u2192* H is surjective with finite kernel, G connected, and H is simple, then G is simple. Proof: N\u25c1G maps to \u03c1(N)\u25c1H, which is \u22a5 or \u22a4. Case \u22a5: N \u2264 ker(\u03c1) is f",
       "session": 131,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "connected_group_no_proper_finite_index"
+      ]
     },
     {
-      "description": "**Convergence hypothesis threading**: When a definition uses limUnder that needs convergence, add the convergence as an explicit parameter rather than proving it inline. Then consolidate the single so",
+      "description": "**Convergence hypothesis threading**: When a definition uses `limUnder` that needs convergence, add the convergence as an explicit parameter rather than proving it inline. Then consolidate the single ",
       "session": 131,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "limUnder",
+        "integralBounded"
+      ]
     },
     {
-      "description": "**Worked**: Validation test proofs (QCDTest, GUTTest) are genuinely easy \u2014 pure arithmetic on known constants. Good targets for low-usage sessions.",
+      "description": "**Worked**: Validation test proofs (`QCDTest`, `GUTTest`) are genuinely easy \u2014 pure arithmetic on known constants. Good targets for low-usage sessions.",
       "session": 132,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "QCDTest",
+        "GUTTest"
+      ]
     },
     {
-      "description": "**Worked**: Sorry-db audit caught 3 mislabeled difficulties (sun_simple, transferMatrix_positive, tensorToLinearMap_basis_indep). Accurate difficulty ratings save future sessions from wasted attempts.",
+      "description": "**Worked**: Sorry-db audit caught 3 mislabeled difficulties (`sun_simple`, `transferMatrix_positive`, `tensorToLinearMap_basis_indep`). Accurate difficulty ratings save future sessions from wasted att",
       "session": 132,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "sun_simple",
+        "transferMatrix_positive",
+        "tensorToLinearMap_basis_indep"
+      ]
     },
     {
       "description": "**Lesson**: The sorry-doc audit script reports 30 undocumented but only 3 truly lack SORRY STATUS (rest are partially documented or inline). The \"top 15\" truncation hides the real scope.",
@@ -5412,13 +6251,14 @@
       "sorry_refs": []
     },
     {
-      "description": "**Ioi consistency pattern**: For `consistentWith (Set.Ioi 0)`, unfold to `interval \u2286 Ioi 0`, intro element, extract lower bound `0 < v - u` via norm_num, chain with `hx.1`. No Ioi-specific helper need",
+      "description": "**Ioi consistency pattern**: For `consistentWith (Set.Ioi 0)`, unfold to `interval \u2286 Ioi 0`, intro element, extract lower bound `0 < v - u` via `norm_num`, chain with `hx.1`. No Ioi-specific helper ne",
       "session": 132,
       "heading": "Proof patterns discovered",
       "sorry_refs": [
         "consistentWith (Set.Ioi 0)",
         "interval \u2286 Ioi 0",
         "0 < v - u",
+        "norm_num",
         "hx.1"
       ]
     },
@@ -5441,42 +6281,58 @@
       "sorry_refs": []
     },
     {
-      "description": "**Worked**: Honest stub for YMEuclideanMeasure \u2014 eliminates axiom contagion from def-sorry",
-      "session": 133,
-      "heading": "What worked",
-      "sorry_refs": []
-    },
-    {
-      "description": "**Didn't work**: TransferMatrix positivity \u2014 fundamental infrastructure gap (no inner product on SpatialLatticeHilbert)",
-      "session": 133,
-      "heading": "What worked",
-      "sorry_refs": []
-    },
-    {
-      "description": "**Didn't work**: SU(n) simply connected \u2014 zero instances of SimplyConnectedSpace in all of Mathlib",
-      "session": 133,
-      "heading": "What worked",
-      "sorry_refs": []
-    },
-    {
-      "description": "**Lesson**: Statement bugs continue to surface (ym_exponential_decay test function was `sorry`, kraft_counting_lemma is false, MLRandom biconditional backward is false). Always validate statements bef",
+      "description": "**Worked**: Honest stub for `YMEuclideanMeasure` \u2014 eliminates axiom contagion from def-sorry",
       "session": 133,
       "heading": "What worked",
       "sorry_refs": [
-        "sorry"
+        "YMEuclideanMeasure"
       ]
     },
     {
-      "description": "**rmTraceSmall invariant for BF simulation**: When hRegsSmall (\u2200 i, s.regs i < 256) fails after inc, introduce rmTraceSmall predicate that bounds registers at every step of the multi-step trace. Apply",
+      "description": "**Didn't work**: TransferMatrix positivity \u2014 fundamental infrastructure gap (no inner product on `SpatialLatticeHilbert`)",
       "session": 133,
-      "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "heading": "What worked",
+      "sorry_refs": [
+        "SpatialLatticeHilbert"
+      ]
     },
     {
-      "description": "**Lean-QuantumInfo SSA bridge**: SSA is proved in MState (matrix) representation. To use in PhysProof's generic inner product spaces, need ONB \u2192 EuclideanSpace identification + unitary invariance of v",
+      "description": "**Didn't work**: SU(n) simply connected \u2014 zero instances of `SimplyConnectedSpace` in all of Mathlib",
+      "session": 133,
+      "heading": "What worked",
+      "sorry_refs": [
+        "SimplyConnectedSpace"
+      ]
+    },
+    {
+      "description": "**Lesson**: Statement bugs continue to surface (`ym_exponential_decay` test function was `sorry`, `kraft_counting_lemma` is false, `MLRandom` biconditional backward is false). Always validate statemen",
+      "session": 133,
+      "heading": "What worked",
+      "sorry_refs": [
+        "ym_exponential_decay",
+        "sorry",
+        "kraft_counting_lemma",
+        "MLRandom"
+      ]
+    },
+    {
+      "description": "**`rmTraceSmall` invariant for BF simulation**: When `hRegsSmall` (\u2200 i, s.regs i < 256) fails after inc, introduce `rmTraceSmall` predicate that bounds registers at every step of the multi-step trace.",
       "session": 133,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "rmTraceSmall",
+        "hRegsSmall",
+        "rmTraceSmall"
+      ]
+    },
+    {
+      "description": "**Lean-QuantumInfo SSA bridge**: SSA is proved in `MState` (matrix) representation. To use in PhysProof's generic inner product spaces, need ONB \u2192 `EuclideanSpace` identification + unitary invariance ",
+      "session": 133,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "MState",
+        "EuclideanSpace"
+      ]
     },
     {
       "description": "**Null cone determines metric**: If B(k,k) = 0 for all null k, then B = f*eta. Proof via polarization + specific null vector evaluations. Apply: any Lorentzian geometry argument relating quadratic for",
@@ -5485,22 +6341,33 @@
       "sorry_refs": []
     },
     {
-      "description": "**Vacuous axiom detection via restructuring**: JacobsonAxioms had 4 bare Prop fields \u2014 completely vacuous. Restructuring to SymBilinForm + ClausiusOnAllHorizons made the theorem genuine. Apply: always",
+      "description": "**Vacuous axiom detection via restructuring**: `JacobsonAxioms` had 4 bare Prop fields \u2014 completely vacuous. Restructuring to `SymBilinForm` + `ClausiusOnAllHorizons` made the theorem genuine. Apply: ",
       "session": 133,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "JacobsonAxioms",
+        "SymBilinForm",
+        "ClausiusOnAllHorizons"
+      ]
     },
     {
-      "description": "**Vacuous axiomatizations are invisible to sorry scanners**: JacobsonAxioms had 4 bare Prop fields and no sorry \u2014 yet proved nothing. The structure field audit catches True-placeholder fields but not ",
+      "description": "**Vacuous axiomatizations are invisible to sorry scanners**: `JacobsonAxioms` had 4 bare Prop fields and no sorry \u2014 yet proved nothing. The structure field audit catches True-placeholder fields but no",
       "session": 133,
       "heading": "Formalization insights",
-      "sorry_refs": []
+      "sorry_refs": [
+        "JacobsonAxioms"
+      ]
     },
     {
-      "description": "**False statements accumulate**: This session found 4 false/deprecated statements (haltSimulation, brainfuck_simulates_register_machine, kraft_counting_lemma, MLRandom backward). Each was only discove",
+      "description": "**False statements accumulate**: This session found 4 false/deprecated statements (`haltSimulation`, `brainfuck_simulates_register_machine`, `kraft_counting_lemma`, `MLRandom` backward). Each was only",
       "session": 133,
       "heading": "Formalization insights",
-      "sorry_refs": []
+      "sorry_refs": [
+        "haltSimulation",
+        "brainfuck_simulates_register_machine",
+        "kraft_counting_lemma",
+        "MLRandom"
+      ]
     },
     {
       "description": "**The \"It from Bit\" angle**: Jacobson's derivation IS an \"It from Bit\" result \u2014 spacetime geometry (the \"it\") emerges from thermodynamic information (the \"bit\"). The formalization makes this connectio",
@@ -5515,16 +6382,21 @@
       "sorry_refs": []
     },
     {
-      "description": "**Worked**: integralLinearMap.map_add/smul proved after map_add/smul infrastructure was in place from session 133",
+      "description": "**Worked**: `integralLinearMap.map_add'`/`map_smul'` proved after map_add/smul infrastructure was in place from session 133",
       "session": 134,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "integralLinearMap.map_add'",
+        "map_smul'"
+      ]
     },
     {
-      "description": "**Worked**: ym_exponential_decay was trivially provable once the statement bug was fixed (session 133)",
+      "description": "**Worked**: `ym_exponential_decay` was trivially provable once the statement bug was fixed (session 133)",
       "session": 134,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "ym_exponential_decay"
+      ]
     },
     {
       "description": "**Didn't work**: Rate limits killed 6 out of 12 agents. Heavy parallel sessions consume API budget faster than single-agent work.",
@@ -5533,16 +6405,21 @@
       "sorry_refs": []
     },
     {
-      "description": "**Lesson**: Stale worktree branches from prior sessions can contaminate merges \u2014 always check for phantom imports in PhysProof.lean after merging.",
+      "description": "**Lesson**: Stale worktree branches from prior sessions can contaminate merges \u2014 always check for phantom imports in `PhysProof.lean` after merging.",
       "session": 134,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "PhysProof.lean"
+      ]
     },
     {
-      "description": "**Stale worktree contamination**: When merging agent branches, stale worktrees from prior sessions may add imports to PhysProof.lean for files that don't build. Always diff PhysProof.lean against pre-",
+      "description": "**Stale worktree contamination**: When merging agent branches, stale worktrees from prior sessions may add imports to `PhysProof.lean` for files that don't build. Always diff `PhysProof.lean` against ",
       "session": 134,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "PhysProof.lean",
+        "PhysProof.lean"
+      ]
     },
     {
       "description": "**Rate limits as resource constraint**: 12 parallel Opus agents consume ~6x the API budget of a 12-agent session where agents complete normally. Rate-limited agents produce zero value. Future sessions",
@@ -5683,6 +6560,7 @@
       "sorry_refs": [
         "cpt_implies_equal_masses",
         "\u0398 U(a) = U(-a) \u0398",
+        "WightmanTheory",
         "poincareRep",
         "energyMomentumOp"
       ]
@@ -5729,10 +6607,12 @@
       "sorry_refs": []
     },
     {
-      "description": "**Limitation:** os1VanishingRate_tendsto_zero needs specific Mathlib asymptotics lemma",
+      "description": "**Limitation:** `os1VanishingRate_tendsto_zero` needs specific Mathlib asymptotics lemma",
       "session": 137,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "os1VanishingRate_tendsto_zero"
+      ]
     },
     {
       "description": "**Limitation:** Petz recovery chain is mostly sorry'd \u2014 needs full AQFT infrastructure",
@@ -5777,10 +6657,13 @@
       "sorry_refs": []
     },
     {
-      "description": "**Limitation:** Real.log numerical bounds hard to close in Lean without native_decide",
+      "description": "**Limitation:** `Real.log` numerical bounds hard to close in Lean without `native_decide`",
       "session": 138,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "Real.log",
+        "native_decide"
+      ]
     },
     {
       "description": "**Compile-time validation pattern**: Use `example` proofs with `unfold; norm_num` to verify definitions produce expected values. No sorrys needed for exact arithmetic.",
@@ -5879,10 +6762,14 @@
       "sorry_refs": []
     },
     {
-      "description": "**Antiunitary norm preservation**: inner(\u0398x,\u0398x) = inner(x,x) from antiunitary property, then inner_self_eq_norm_sq_to_K + exact_mod_cast + pow_left_inj\u2080. Apply: any antiunitary operator isometry proof",
+      "description": "**Antiunitary norm preservation**: inner(\u0398x,\u0398x) = inner(x,x) from antiunitary property, then `inner_self_eq_norm_sq_to_K` + `exact_mod_cast` + `pow_left_inj\u2080`. Apply: any antiunitary operator isometry",
       "session": 141,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "inner_self_eq_norm_sq_to_K",
+        "exact_mod_cast",
+        "pow_left_inj\u2080"
+      ]
     },
     {
       "description": "**Statement bugs are high-value finds.** 3 of 35 targeted sorrys turned out to have false statements. Each saves future sessions from attempting impossible proofs. The rate (~8%) suggests systematic s",
@@ -5897,16 +6784,23 @@
       "sorry_refs": []
     },
     {
-      "description": "**Salvaging uncommitted worktree work is worthwhile.** The geometric_cauchy_bound proof was 90% complete when the rate limit hit \u2014 fixing the one broken lemma reference (exp_natCast_mul \u2192 exp_nsmul) t",
+      "description": "**Salvaging uncommitted worktree work is worthwhile.** The geometric_cauchy_bound proof was 90% complete when the rate limit hit \u2014 fixing the one broken lemma reference (`exp_natCast_mul` \u2192 `exp_nsmul",
       "session": 141,
       "heading": "Formalization insights",
-      "sorry_refs": []
+      "sorry_refs": [
+        "exp_natCast_mul",
+        "exp_nsmul"
+      ]
     },
     {
-      "description": "The type bridge pattern (MulEquiv + Homeomorph) for SU(n) cleanly transferred all 7 CompactSimpleLieGroup fields. This pattern is reusable for any PhysProof \u2194 Mathlib type mismatch.",
+      "description": "The type bridge pattern (`MulEquiv` + `Homeomorph`) for SU(n) cleanly transferred all 7 `CompactSimpleLieGroup` fields. This pattern is reusable for any PhysProof \u2194 Mathlib type mismatch.",
       "session": 142,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "MulEquiv",
+        "Homeomorph",
+        "CompactSimpleLieGroup"
+      ]
     },
     {
       "description": "Adding `domain_invariant_adjoint` as a structure field was the right call \u2014 the sorry comment correctly identified that this property cannot be derived from existing fields. Matching the Wightman axio",
@@ -5923,11 +6817,12 @@
       "sorry_refs": []
     },
     {
-      "description": "Agent 4's `quantum_classical_without_LHV` fix was superseded by Agent 2's C6 restructuring \u2014 the old QuantumToClassicalChain type no longer exists. Wasted work, but the merge resolution was clean.",
+      "description": "Agent 4's `quantum_classical_without_LHV` fix was superseded by Agent 2's C6 restructuring \u2014 the old `QuantumToClassicalChain` type no longer exists. Wasted work, but the merge resolution was clean.",
       "session": 142,
       "heading": "What worked",
       "sorry_refs": [
-        "quantum_classical_without_LHV"
+        "quantum_classical_without_LHV",
+        "QuantumToClassicalChain"
       ]
     },
     {
@@ -5978,10 +6873,14 @@
       "sorry_refs": []
     },
     {
-      "description": "**Didn't work**: Can't activate sorryInDef/barePropField linters directly \u2014 Lean #lint has no warning mode. Need to suppress known cases first.",
+      "description": "**Didn't work**: Can't activate `sorryInDef`/`barePropField` linters directly \u2014 Lean `#lint` has no warning mode. Need to suppress known cases first.",
       "session": 143,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "sorryInDef",
+        "barePropField",
+        "#lint"
+      ]
     },
     {
       "description": "**Worked**: Post-agent build verification caught no issues \u2014 all scripts syntax-valid, dashboard builds, lake build clean.",
@@ -6005,50 +6904,81 @@
       ]
     },
     {
-      "description": "**sorry-db backup/restore pattern**: backup \u2192 write to .tmp \u2192 os.replace \u2192 validate JSON \u2192 restore from .bak on failure. Applicable to any critical JSON state file.",
+      "description": "**sorry-db backup/restore pattern**: backup \u2192 write to .tmp \u2192 `os.replace` \u2192 validate JSON \u2192 restore from .bak on failure. Applicable to any critical JSON state file.",
       "session": 143,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
-    },
-    {
-      "description": "**Worked**: Enabling linters by suppressing known cases with @[nolint] \u2014 clean separation of \"known debt\" vs \"new regressions\"",
-      "session": 144,
-      "heading": "What worked",
-      "sorry_refs": []
-    },
-    {
-      "description": "**Didn't work initially**: @[nolint sorryInDef] requires `import PhysProof.Linter` in each file because Lean's @[nolint] resolves the linter name at attribute-registration time, not at #lint time. Had",
-      "session": 144,
-      "heading": "What worked",
       "sorry_refs": [
-        "import PhysProof.Linter"
+        "os.replace"
       ]
     },
     {
-      "description": "**Didn't work**: 4 of 14 sorryInDef declarations were in different files than expected (spectralPVM in PVMBridge not SpectralMeasure, OS_timeSemigroup in Reconstruction not OsterwalderSchrader, string",
+      "description": "**Worked**: Enabling linters by suppressing known cases with `@[nolint]` \u2014 clean separation of \"known debt\" vs \"new regressions\"",
       "session": 144,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "@[nolint]"
+      ]
     },
     {
-      "description": "**Worked**: nolint-audit.sh with registry-based drift detection \u2014 same pattern as signature-registry.py",
+      "description": "**Didn't work initially**: `@[nolint sorryInDef]` requires `import PhysProof.Linter` in each file because Lean's `@[nolint]` resolves the linter name at attribute-registration time, not at `#lint` tim",
       "session": 144,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "@[nolint sorryInDef]",
+        "import PhysProof.Linter",
+        "@[nolint]",
+        "#lint"
+      ]
     },
     {
-      "description": "**Linter import pattern**: Custom @[env_linter] linters defined in a separate file (Linter.lean) require explicit import in every file that uses @[nolint]. This is because @[nolint] resolves the linte",
+      "description": "**Didn't work**: 4 of 14 `sorryInDef` declarations were in different files than expected (`spectralPVM` in `PVMBridge` not `SpectralMeasure`, `OS_timeSemigroup` in `Reconstruction` not `OsterwalderSch",
+      "session": 144,
+      "heading": "What worked",
+      "sorry_refs": [
+        "sorryInDef",
+        "spectralPVM",
+        "PVMBridge",
+        "SpectralMeasure",
+        "OS_timeSemigroup",
+        "Reconstruction",
+        "OsterwalderSchrader",
+        "stringTension",
+        "LatticeGaugeTheory",
+        "ContinuumLimit",
+        "operatorLogTransferMatrix",
+        "MassGapFromLattice",
+        "TransferMatrix"
+      ]
+    },
+    {
+      "description": "**Worked**: `nolint-audit.sh` with registry-based drift detection \u2014 same pattern as `signature-registry.py`",
+      "session": 144,
+      "heading": "What worked",
+      "sorry_refs": [
+        "nolint-audit.sh",
+        "signature-registry.py"
+      ]
+    },
+    {
+      "description": "**Linter import pattern**: Custom `@[env_linter]` linters defined in a separate file (`Linter.lean`) require explicit import in every file that uses `@[nolint]`. This is because `@[nolint]` resolves t",
       "session": 144,
       "heading": "Proof patterns discovered",
       "sorry_refs": [
+        "@[env_linter]",
+        "Linter.lean",
+        "@[nolint]",
+        "@[nolint]",
         "batteriesLinterExt.getState"
       ]
     },
     {
-      "description": "**Nolint registry pattern**: Snapshot current @[nolint] count \u2192 compare on each session \u2192 flag new suppressions. Same drift-detection approach as signature-registry.py.",
+      "description": "**Nolint registry pattern**: Snapshot current `@[nolint]` count \u2192 compare on each session \u2192 flag new suppressions. Same drift-detection approach as `signature-registry.py`.",
       "session": 144,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "@[nolint]",
+        "signature-registry.py"
+      ]
     },
     {
       "description": "**Worked**: `summable_pow_mul_exp_neg_nat_mul` from Mathlib for polynomial\u00d7exponential summability \u2014 clean 1-line application after establishing the bound",
@@ -6153,10 +7083,14 @@
       "sorry_refs": []
     },
     {
-      "description": "**Worked**: Adding impossibleInstance + synTaut + checkUnivs to build gate \u2014 catches future regressions with zero false positives (all 9 known cases properly suppressed)",
+      "description": "**Worked**: Adding `impossibleInstance` + `synTaut` + `checkUnivs` to build gate \u2014 catches future regressions with zero false positives (all 9 known cases properly suppressed)",
       "session": 146,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "impossibleInstance",
+        "synTaut",
+        "checkUnivs"
+      ]
     },
     {
       "description": "**Worked**: Auto-snapshot of nolint registry in `make end` Phase B \u2014 eliminates the \"NEW SUPPRESSIONS\" false alarm on the next session when suppressions were intentionally added",
@@ -6176,11 +7110,12 @@
       ]
     },
     {
-      "description": "**Didn't work**: Trying to gate `unusedArguments` \u2014 156 findings, mostly expected, would require massive nolint campaign for no integrity benefit",
+      "description": "**Didn't work**: Trying to gate `unusedArguments` \u2014 156 findings, mostly expected, would require massive `@[nolint]` campaign for no integrity benefit",
       "session": 146,
       "heading": "What worked",
       "sorry_refs": [
-        "unusedArguments"
+        "unusedArguments",
+        "@[nolint]"
       ]
     },
     {
@@ -6221,10 +7156,12 @@
       "sorry_refs": []
     },
     {
-      "description": "**Discovery-driven approach** \u2014 finding that it_from_bit is sorry-free was more valuable than any proof we could have attempted",
+      "description": "**Discovery-driven approach** \u2014 finding that `it_from_bit` is sorry-free was more valuable than any proof we could have attempted",
       "session": 147,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "it_from_bit"
+      ]
     },
     {
       "description": "**Statement audit scope** \u2014 80/125 sorrys read is thorough but not exhaustive. Remaining 45 may contain more issues.",
@@ -6233,10 +7170,11 @@
       "sorry_refs": []
     },
     {
-      "description": "**Monotone flag pattern** (GapCorrectnessComputation): When a BF cell acts as a set-once flag (0\u21921 but never 1\u21920), prove the invariant by case analysis on the flag source: (a) pre-existing, (b) curren",
+      "description": "**Monotone flag pattern** (`GapCorrectnessComputation`): When a BF cell acts as a set-once flag (0\u21921 but never 1\u21920), prove the invariant by case analysis on the flag source: (a) pre-existing, (b) curr",
       "session": 147,
       "heading": "Proof patterns discovered",
       "sorry_refs": [
+        "GapCorrectnessComputation",
         "if st.tape 10 != 0 || byte != 0 then 1 else 0"
       ]
     },
@@ -6244,7 +7182,9 @@
       "description": "**The Formalization Telescope** \u2014 the core insight of this session: formal verification is not just about making proofs, it's about making the hidden assumptions of physics explicit. Each of the proje",
       "session": 147,
       "heading": "Formalization insights",
-      "sorry_refs": []
+      "sorry_refs": [
+        "barePropField"
+      ]
     },
     {
       "description": "**Statement audit \u2192 targeted remediation**: All 4 agents completed successfully with 0 merge conflicts. The audit's prioritization was correct \u2014 scalar PVM measure WAS the #1 blocker.",
@@ -6573,10 +7513,12 @@
       ]
     },
     {
-      "description": "**native_decide for BF verification**: 24K evaluation cases proved computationally. Narrows the gap to structural properties that can't be brute-forced.",
+      "description": "**`native_decide` for BF verification**: 24K evaluation cases proved computationally. Narrows the gap to structural properties that can't be brute-forced.",
       "session": 152,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "native_decide"
+      ]
     },
     {
       "description": "**Sysmetrics emitter**: Was not running, causing empty metrics widget on live feed. Restarted with `emit-sysmetrics.py --interval 5`.",
@@ -6601,7 +7543,8 @@
       "session": 152,
       "heading": "What worked",
       "sorry_refs": [
-        "spectralUnitaryGroup_inner_continuous"
+        "spectralUnitaryGroup_inner_continuous",
+        "cauchySeq_stepApprox_uniform"
       ]
     },
     {
@@ -6628,10 +7571,13 @@
       ]
     },
     {
-      "description": "**native_decide coverage then structural narrowing**: Use native_decide to verify all concrete cases (positions \u00d7 values), identify which structural invariant the cases depend on (here: pointer confin",
+      "description": "**`native_decide` coverage then structural narrowing**: Use `native_decide` to verify all concrete cases (positions \u00d7 values), identify which structural invariant the cases depend on (here: pointer co",
       "session": 152,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "native_decide",
+        "native_decide"
+      ]
     },
     {
       "description": "**Finite.of_injective requires Finite codomain**: When injecting a group center into \u2102 to prove finiteness, must compose with projection onto a finite subtype (rootsOfUnity, Fin n, etc.). `Finite.of_i",
@@ -6733,10 +7679,13 @@
       "sorry_refs": []
     },
     {
-      "description": "**Statement bug detection continues**: 3rd false statement caught today (massGap_equivalence, after norm_sq_stepApprox_diff_le and stepApprox_convergence). Pattern: agents that deeply analyze before a",
+      "description": "**Statement bug detection continues**: 3rd false statement caught today (`massGap_equivalence`, after norm_sq_stepApprox_diff_le and `stepApprox_convergence`). Pattern: agents that deeply analyze befo",
       "session": 154,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "massGap_equivalence",
+        "stepApprox_convergence"
+      ]
     },
     {
       "description": "**Def sorry elimination**: OS_timeSemigroup was a contagion risk. Eliminating def sorrys has outsized impact because they silently poison downstream code.",
@@ -6745,28 +7694,37 @@
       "sorry_refs": []
     },
     {
-      "description": "**Upstream fix strategy**: Adding poincareRep_mul to the axiom structure is the correct approach \u2014 the group law IS axiomatic (W2), not derived. This unblocks an entire file.",
+      "description": "**Upstream fix strategy**: Adding `poincareRep_mul` to the axiom structure is the correct approach \u2014 the group law IS axiomatic (W2), not derived. This unblocks an entire file.",
       "session": 154,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "poincareRep_mul"
+      ]
     },
     {
-      "description": "**Connection.lean TangentData placeholder**: Can't prove differential geometry theorems without smooth manifold infrastructure. All 4 sorrys are fundamentally blocked.",
+      "description": "**`Connection.lean` TangentData placeholder**: Can't prove differential geometry theorems without smooth manifold infrastructure. All 4 sorrys are fundamentally blocked.",
       "session": 154,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "Connection.lean"
+      ]
     },
     {
-      "description": "**ScalarField all upstream-blocked**: 15 sorrys, 0 provable \u2014 all depend on poincareRep definition or FockSpace instances.",
+      "description": "**ScalarField all upstream-blocked**: 15 sorrys, 0 provable \u2014 all depend on `poincareRep` definition or `FockSpace` instances.",
       "session": 154,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "poincareRep",
+        "FockSpace"
+      ]
     },
     {
-      "description": "**GapCorrectness native_decide limits**: Full 2M-case check takes ~6 hours. Per-position 65K takes ~12 min \u00d7 31 = 6 hours. Need algebraic decomposition instead.",
+      "description": "**GapCorrectness `native_decide` limits**: Full 2M-case check takes ~6 hours. Per-position 65K takes ~12 min \u00d7 31 = 6 hours. Need algebraic decomposition instead.",
       "session": 154,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "native_decide"
+      ]
     },
     {
       "description": "**UniformSpace diamond resolution via letI**: When a type has conflicting UniformSpace instances (parent structure vs custom seminorm), use `letI` to locally override, then `SeparationQuotient.map` + ",
@@ -6800,10 +7758,13 @@
       "sorry_refs": []
     },
     {
-      "description": "**Session 154 \u2192 155 pipeline**: Adding poincareRep_mul/one as axioms in session 154 directly enabled proving 3 HaagKastler sorrys in session 155. The \"add infrastructure, then exploit\" pattern continu",
+      "description": "**Session 154 \u2192 155 pipeline**: Adding `poincareRep_mul`/one as axioms in session 154 directly enabled proving 3 `HaagKastler` sorrys in session 155. The \"add infrastructure, then exploit\" pattern con",
       "session": 155,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "poincareRep_mul",
+        "HaagKastler"
+      ]
     },
     {
       "description": "**Mathlib's Unitary.conjStarAlgAut**: Perfect match for the conjugation automorphism. Saved hundreds of lines vs. manual construction.",
@@ -6818,22 +7779,30 @@
       "sorry_refs": []
     },
     {
-      "description": "**Survey agents**: Agents 3 and 4 produced definitive blocker analysis for MassGapFromLattice and PVMBridge, preventing future wasted sessions.",
+      "description": "**Survey agents**: Agents 3 and 4 produced definitive blocker analysis for `MassGapFromLattice` and `PVMBridge`, preventing future wasted sessions.",
       "session": 155,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "MassGapFromLattice",
+        "PVMBridge"
+      ]
     },
     {
-      "description": "**MassGapFromLattice**: All sorrys infrastructure-blocked. Zero provable without TimesliceHilbert InnerProductSpace.",
+      "description": "**`MassGapFromLattice`**: All sorrys infrastructure-blocked. Zero provable without `TimesliceHilbert` InnerProductSpace.",
       "session": 155,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "MassGapFromLattice",
+        "TimesliceHilbert"
+      ]
     },
     {
-      "description": "**PVMBridge**: Mathlib lacks Borel functional calculus entirely. This is a shared community blocker.",
+      "description": "**`PVMBridge`**: Mathlib lacks Borel functional calculus entirely. This is a shared community blocker.",
       "session": 155,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "PVMBridge"
+      ]
     },
     {
       "description": "**SpectralTheorem false statements**: 2 false statements sitting in the file were preventing progress on nearby sorrys. Finding them is progress, but fixing them will require careful reformulation.",
@@ -6889,11 +7858,12 @@
       ]
     },
     {
-      "description": "**`native_decide` at scale**: Crashes on GapCorrectnessComputation.lean \u2014 the file is too large for the kernel to compile efficiently. This is an engineering problem (file splitting), not a mathematic",
+      "description": "**`native_decide` at scale**: Crashes on `GapCorrectnessComputation.lean` \u2014 the file is too large for the kernel to compile efficiently. This is an engineering problem (file splitting), not a mathemat",
       "session": 157,
       "heading": "What worked",
       "sorry_refs": [
-        "native_decide"
+        "native_decide",
+        "GapCorrectnessComputation.lean"
       ]
     },
     {
@@ -6903,10 +7873,13 @@
       "sorry_refs": []
     },
     {
-      "description": "**FockSpace and CondensedMatter surveys**: Both areas are comprehensively Mathlib-blocked. Documenting this is useful but didn't advance sorry count.",
+      "description": "**`FockSpace` and `CondensedMatter` surveys**: Both areas are comprehensively Mathlib-blocked. Documenting this is useful but didn't advance sorry count.",
       "session": 157,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "FockSpace",
+        "CondensedMatter"
+      ]
     },
     {
       "description": "**Hypothesis generalization trick**: When a proof is stuck because a hypothesis is too specific (e.g., integer Ico), try generalizing the hypothesis. If the proof goes through with a weaker assumption",
@@ -6943,10 +7916,12 @@
       "sorry_refs": []
     },
     {
-      "description": "**File reorganization for forward references** \u2014 When a proof needs a lemma defined later in the same file, move the lemma up rather than adding a sorry for \"will be proved later.\" The stepApprox_conv",
+      "description": "**File reorganization for forward references** \u2014 When a proof needs a lemma defined later in the same file, move the lemma up rather than adding a sorry for \"will be proved later.\" The `stepApprox_con",
       "session": 158,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "stepApprox_convergence"
+      ]
     },
     {
       "description": "**Native_decide saturation** \u2014 Lean's native code backend has a hard limit at ~8,500 exported declarations per compilation unit. BF tape operations (Int -> UInt8 closures) hit this limit at ~22K execu",
@@ -7231,10 +8206,12 @@
       ]
     },
     {
-      "description": "**Agent delegation for mechanical proofs.** The 250-line coordinate proof is conceptually simple but mechanically tedious (expand bilinearity, substitute components, close with ring). Perfect for agen",
+      "description": "**Agent delegation for mechanical proofs.** The 250-line coordinate proof is conceptually simple but mechanically tedious (expand bilinearity, substitute components, close with `ring`). Perfect for ag",
       "session": 166,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "ring"
+      ]
     },
     {
       "description": "**Direct injection center(SU(n)) \u2192 center(SL(n,\u2102)).** The `sun_center_finite` proof requires showing elements commuting with all of SU(n) must be scalar matrices. This is Schur's lemma territory and n",
@@ -7301,11 +8278,13 @@
       ]
     },
     {
-      "description": "**Build fix.** The `assert_no_sorry bdAction_singleton` guard from session 165 failed because bdAction_singleton transitively depends on bdCoefficient (sorry'd for d\u22602). Commented out the guard with e",
+      "description": "**Build fix.** The `assert_no_sorry bdAction_singleton` guard from session 165 failed because `bdAction_singleton` transitively depends on `bdCoefficient` (sorry'd for d\u22602). Commented out the guard wi",
       "session": 167,
       "heading": "What worked",
       "sorry_refs": [
-        "assert_no_sorry bdAction_singleton"
+        "assert_no_sorry bdAction_singleton",
+        "bdAction_singleton",
+        "bdCoefficient"
       ]
     },
     {
@@ -7315,16 +8294,20 @@
       "sorry_refs": []
     },
     {
-      "description": "**bdCoefficient definition.** Attempted to define the general Benincasa-Dowker coefficients for d\u22602. The formula from the literature is inconsistent across sources (different conventions for order int",
+      "description": "**`bdCoefficient` definition.** Attempted to define the general Benincasa-Dowker coefficients for d\u22602. The formula from the literature is inconsistent across sources (different conventions for order i",
       "session": 167,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "bdCoefficient"
+      ]
     },
     {
-      "description": "**sun_center_finite.** The injection center(SU(n)) \u2192 center(SL(n,\u2102)) requires proving center(SU(n)) consists of scalar matrices, which needs Schur's lemma or explicit matrix computation. ~100-200 line",
+      "description": "**`sun_center_finite`.** The injection center(SU(n)) \u2192 center(SL(n,\u2102)) requires proving center(SU(n)) consists of scalar matrices, which needs Schur's lemma or explicit matrix computation. ~100-200 li",
       "session": 167,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "sun_center_finite"
+      ]
     },
     {
       "description": "**(a) Plateau dynamics in large formalization projects:**",
@@ -7437,10 +8420,14 @@
       "sorry_refs": []
     },
     {
-      "description": "**PatiSalam Z\u2083 kernel** \u2014 No infrastructure exists (unlike GeorgiGlashow which had SMKernel, order computation, kernel equality). Building from scratch is substantial.",
+      "description": "**`PatiSalam` Z\u2083 kernel** \u2014 No infrastructure exists (unlike `GeorgiGlashow` which had `SMKernel`, order computation, kernel equality). Building from scratch is substantial.",
       "session": 169,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "PatiSalam",
+        "GeorgiGlashow",
+        "SMKernel"
+      ]
     },
     {
       "description": "**Cascade proofs from Z\u2086 infrastructure.** The session 168 `inclSM_kernel_isZ6` proof created `smKernel_le_inclSM_ker` and `inclSM_quotient_injective` which directly resolve the GrandUnification embed",
@@ -7775,22 +8762,28 @@
       "sorry_refs": []
     },
     {
-      "description": "**FineGrainingAxiom pattern:** When the existing axioms are too weak, add the missing physical axiom explicitly rather than trying to derive it from insufficient hypotheses",
+      "description": "**`FineGrainingAxiom` pattern:** When the existing axioms are too weak, add the missing physical axiom explicitly rather than trying to derive it from insufficient hypotheses",
       "session": 175,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "FineGrainingAxiom"
+      ]
     },
     {
-      "description": "**Cardinality-sandwich for kernel computation:** Inject kernel into a known-finite set, show generator has the right order, use eq_of_le_of_card_ge",
+      "description": "**Cardinality-sandwich for kernel computation:** Inject kernel into a known-finite set, show generator has the right order, use `eq_of_le_of_card_ge`",
       "session": 175,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "eq_of_le_of_card_ge"
+      ]
     },
     {
-      "description": "**rankOne reduction:** In 1-d Hilbert spaces, every orthogonal projection is 0 or Id \u2014 powerful for spectral gap arguments",
+      "description": "**`rankOne` reduction:** In 1-d Hilbert spaces, every orthogonal projection is 0 or Id \u2014 powerful for spectral gap arguments",
       "session": 175,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "rankOne"
+      ]
     },
     {
       "description": "**Bug detection via formalization:** Agent \u03b5's kernel proof failed on the original embedding, revealing a genuine mathematical error. This is the #1 argument for formalization.",
@@ -7805,34 +8798,56 @@
       "sorry_refs": []
     },
     {
-      "description": "**trivial**: spectralBridge is actually hard (structural gap)",
+      "description": "**trivial**: `spectralBridge` is actually hard (structural gap)",
       "session": 176,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "spectralBridge"
+      ]
     },
     {
-      "description": "**medium**: norm_integralBounded_le already structurally complete (transitively sorry'd via stepApprox_convergence). pathVelocity blocked by smooth manifold infrastructure. eigenvalues_rev_monotone bl",
+      "description": "**medium**: `norm_integralBounded_le` already structurally complete (transitively sorry'd via `stepApprox_convergence`). `pathVelocity` blocked by smooth manifold infrastructure. `eigenvalues_rev_mono",
       "session": 176,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "norm_integralBounded_le",
+        "stepApprox_convergence",
+        "pathVelocity",
+        "eigenvalues_rev_monotone",
+        "equivOfCardEq",
+        "timesliceHilbert",
+        "transferMatrix_positive",
+        "spectralGapMatrix_continuous"
+      ]
     },
     {
-      "description": "**unknown**: bitmap_nonzero_tail_eq_canonical needs 200-300 lines mechanical loop composition. LCQFT defs need Lorentzian geometry. integralBounded PVM sorrys are deep spectral theory.",
+      "description": "**unknown**: `bitmap_nonzero_tail_eq_canonical` needs 200-300 lines mechanical loop composition. `LCQFT` defs need Lorentzian geometry. `integralBounded` PVM sorrys are deep spectral theory.",
       "session": 176,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "bitmap_nonzero_tail_eq_canonical",
+        "LCQFT",
+        "integralBounded"
+      ]
     },
     {
-      "description": "**1-sorry files**: All hard/very-hard (hydrogen_hamiltonian, cpt_theorem, continuum_limit, etc.)",
+      "description": "**1-sorry files**: All hard/very-hard (`hydrogen_hamiltonian`, `cpt_theorem`, `continuum_limit`, etc.)",
       "session": 176,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "hydrogen_hamiltonian",
+        "cpt_theorem",
+        "continuum_limit"
+      ]
     },
     {
-      "description": "**FockSpace**: Still Mathlib-blocked (no InnerProductSpace on SymmetricPower, Mathlib from 2026-03-10)",
+      "description": "**FockSpace**: Still Mathlib-blocked (no `InnerProductSpace` on `SymmetricPower`, Mathlib from 2026-03-10)",
       "session": 176,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "InnerProductSpace",
+        "SymmetricPower"
+      ]
     },
     {
       "description": "**Key insight**: At 115/676 (17% remaining), the sorry frontier is exclusively hard infrastructure gaps (smooth manifolds, Lorentzian geometry, eigenvalue perturbation, Mercer's theorem) and deep proo",
@@ -7841,10 +8856,12 @@
       "sorry_refs": []
     },
     {
-      "description": "**(a) The BerryKeatingOperator structural gap is a genuine formalization insight:**",
+      "description": "**(a) The `BerryKeatingOperator` structural gap is a genuine formalization insight:**",
       "session": 176,
       "heading": "Formalization insights",
-      "sorry_refs": []
+      "sorry_refs": [
+        "BerryKeatingOperator"
+      ]
     },
     {
       "description": "The REVERSE direction (eigenvalues -> zeros), making the structure equivalent to RH",
@@ -7883,13 +8900,15 @@
       ]
     },
     {
-      "description": "**(a) The TimesliceHilbert insight is architecturally significant:** Bare function types (`SpatialGaugeConfig G N \u2192 \u2102`) vs L\u00b2 types (`Lp \u2102 2 \u03bc`) are the same mathematical object but have fundamentally",
+      "description": "**(a) The `TimesliceHilbert` insight is architecturally significant:** Bare function types (`SpatialGaugeConfig G N \u2192 \u2102`) vs L\u00b2 types (`Lp \u2102 2 \u03bc`) are the same mathematical object but have fundamental",
       "session": 177,
       "heading": "Formalization insights",
       "sorry_refs": [
+        "TimesliceHilbert",
         "SpatialGaugeConfig G N \u2192 \u2102",
         "Lp \u2102 2 \u03bc",
         "NormedAddCommGroup",
+        "TimesliceHilbert",
         "Lp",
         "inferInstance"
       ]
@@ -7904,7 +8923,9 @@
       "description": "**Definition-level refactoring beats instance-level proof.** Three sessions of agents tried to prove these instances from scratch (defining norms, proving triangle inequality, etc.). The correct appro",
       "session": 178,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "TimesliceHilbert"
+      ]
     },
     {
       "description": "**Worktree file sharing caused data loss.** The first Lean agent completed successfully in a worktree, but `git checkout HEAD` on main wiped the shared file. Had to redo the edits manually. Lesson: wo",
@@ -7978,7 +8999,9 @@
       "description": "**Research agents confirmed bare rock.** Two parallel agents systematically checked all 108 open sorrys. Every one is genuinely hard (missing Mathlib infrastructure, hundreds of lines needed, or Mille",
       "session": 179,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "GapCorrectnessStructure"
+      ]
     },
     {
       "description": "**BF step-by-step execution:** For bounded BF execution (known fuel), decompose via:",
@@ -8100,12 +9123,13 @@
       ]
     },
     {
-      "description": "Batch-fixing `neg_neg` failures with `exact neg_neg _` after simp \u2014 clean pattern that applied across 5 files",
+      "description": "Batch-fixing `neg_neg` failures with `exact neg_neg _` after `simp` \u2014 clean pattern that applied across 5 files",
       "session": 181,
       "heading": "What worked",
       "sorry_refs": [
         "neg_neg",
-        "exact neg_neg _"
+        "exact neg_neg _",
+        "simp"
       ]
     },
     {
@@ -8217,10 +9241,11 @@
       ]
     },
     {
-      "description": "**(c) The NNReal constructor change reveals a Lean 4 design tension.** Anonymous constructors `\\<a, h\\>` and named constructors `NNReal.mk a h` should be definitionally equal, but Lean 4.30's kernel c",
+      "description": "**(c) The `NNReal` constructor change reveals a Lean 4 design tension.** Anonymous constructors `\\<a, h\\>` and named constructors `NNReal.mk a h` should be definitionally equal, but Lean 4.30's kernel",
       "session": 181,
       "heading": "Formalization insights",
       "sorry_refs": [
+        "NNReal",
         "\\<a, h\\>",
         "NNReal.mk a h",
         "rw",
@@ -8428,11 +9453,14 @@
       "sorry_refs": []
     },
     {
-      "description": "**Parallel agents without worktree isolation FAILED**: 9 concurrent ScanChecks compilations (16 min each) from agents editing in the shared worktree. Each edit invalidated .olean cache, each `lake bui",
+      "description": "**Parallel agents without worktree isolation FAILED**: 9 concurrent `ScanChecks` compilations (16 min each) from agents editing in the shared worktree. Each edit invalidated `.olean` cache, each `lake",
       "session": 187,
       "heading": "What worked",
       "sorry_refs": [
-        "lake build"
+        "ScanChecks",
+        ".olean",
+        "lake build",
+        ".olean"
       ]
     },
     {
@@ -8444,16 +9472,21 @@
       ]
     },
     {
-      "description": "**native_decide splitting**: Computational proofs (native_decide on large case analysis) should be isolated in separate files to avoid cache invalidation from unrelated edits. ScanChecks.lean exists s",
+      "description": "**`native_decide` splitting**: Computational proofs (`native_decide` on large case analysis) should be isolated in separate files to avoid cache invalidation from unrelated edits. `ScanChecks.lean` ex",
       "session": 187,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "native_decide",
+        "native_decide",
+        "ScanChecks.lean"
+      ]
     },
     {
-      "description": "Lake's build system has no concurrency control on .olean generation. Multiple `lake build` processes racing on the same target produce redundant work, not errors \u2014 but the 9x slowdown is catastrophic ",
+      "description": "Lake's build system has no concurrency control on `.olean` generation. Multiple `lake build` processes racing on the same target produce redundant work, not errors \u2014 but the 9x slowdown is catastrophi",
       "session": 187,
       "heading": "Formalization insights",
       "sorry_refs": [
+        ".olean",
         "lake build"
       ]
     },
@@ -10071,10 +11104,12 @@
       "sorry_refs": []
     },
     {
-      "description": "**finSumFinEquiv type inference** consumed 45 minutes for 0 proofs.",
+      "description": "**`finSumFinEquiv` type inference** consumed 45 minutes for 0 proofs.",
       "session": 217,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "finSumFinEquiv"
+      ]
     },
     {
       "description": "**Exists.choose for def-sorry elimination.** Replace",
@@ -10093,6 +11128,27 @@
       "session": 218,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "**Parallel agent architecture.** Spawned 4 deep research agents (Opus,",
+      "session": 219,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Honest axiomatization.** Three axioms added this session, each captures",
+      "session": 219,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Re-using infrastructure.** `bounded_integrals_agree_of_represents` reused: `scalarPVMMeasure_apply`",
+      "session": 219,
+      "heading": "What worked",
+      "sorry_refs": [
+        "bounded_integrals_agree_of_represents",
+        "scalarPVMMeasure_apply"
+      ]
     },
     {
       "description": "`proj_inner_diag` (Borel regularity axiom) \u2192 enables `bounded_integrals_agree`",
@@ -10144,6 +11200,36 @@
       "heading": "What worked",
       "sorry_refs": [
         "Analysis.InnerProductSpace.TensorProduct"
+      ]
+    },
+    {
+      "description": "**Bundled-Sigma trick for typeclass-recursive types.** The classical Lean",
+      "session": 222,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`LinearMap.uncurryLeft` for inductive multilinear construction.**",
+      "session": 223,
+      "heading": "What worked",
+      "sorry_refs": [
+        "LinearMap.uncurryLeft"
+      ]
+    },
+    {
+      "description": "**`MultilinearMap.domDomCongr` for permutation pre-composition.**",
+      "session": 223,
+      "heading": "What worked",
+      "sorry_refs": [
+        "MultilinearMap.domDomCongr"
+      ]
+    },
+    {
+      "description": "**`MultilinearMap.constOfIsEmpty` for the n=0 base case.**",
+      "session": 223,
+      "heading": "What worked",
+      "sorry_refs": [
+        "MultilinearMap.constOfIsEmpty"
       ]
     },
     {
@@ -11761,10 +12847,12 @@
       ]
     },
     {
-      "description": "**bit_implies_it removal** was the session's one pure honesty win. A flagged vacuous theorem, with its companion already proved, and zero downstream callers: pure deletion was the correct move. Build ",
+      "description": "**`bit_implies_it` removal** was the session's one pure honesty win. A flagged vacuous theorem, with its companion already proved, and zero downstream callers: pure deletion was the correct move. Buil",
       "session": 269,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "bit_implies_it"
+      ]
     },
     {
       "description": "The Reed-Simon X.7 distinction between algebraic `Sym[\u2102]^n h` and its Hilbert completion is *type-level* in Lean. Physics notation conflates them; Lean requires a named coercion. The session-268 `Hilb",
@@ -12148,10 +13236,12 @@
       ]
     },
     {
-      "description": "**Zero new Measurement instances.** The four vertices point to",
+      "description": "**Zero new `Measurement` instances.** The four vertices point to",
       "session": 275,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "Measurement"
+      ]
     },
     {
       "description": "**The tetrahedron pattern is reusable.** Any time you have a",
@@ -12733,6 +13823,34 @@
       "sorry_refs": []
     },
     {
+      "description": "**Explicit type annotation** `(Fin.cons f g : Fin (n+1+1) \u2192 h)` in",
+      "session": 319,
+      "heading": "What worked",
+      "sorry_refs": [
+        "(Fin.cons f g : Fin (n+1+1) \u2192 h)"
+      ]
+    },
+    {
+      "description": "**`show`/`change` to restate the goal** \u2014 the `show` form itself",
+      "session": 319,
+      "heading": "What worked",
+      "sorry_refs": [
+        "show",
+        "change",
+        "show"
+      ]
+    },
+    {
+      "description": "**`simp` (not `simp only`) for eta-reduction** \u2014 `simp_rw` after",
+      "session": 319,
+      "heading": "What worked",
+      "sorry_refs": [
+        "simp",
+        "simp only",
+        "simp_rw"
+      ]
+    },
+    {
       "description": "**The `Fin.cons` elaboration trap.** When proving identities about",
       "session": 319,
       "heading": "Proof patterns discovered",
@@ -12907,10 +14025,12 @@
       "sorry_refs": []
     },
     {
-      "description": "**Diagnostic from environment alone.** I deduced the CLAUDECODE",
+      "description": "**Diagnostic from environment alone.** I deduced the `CLAUDECODE`",
       "session": 326,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "CLAUDECODE"
+      ]
     },
     {
       "description": "**Atomic commit shape.** One file, one concept, one commit message",
@@ -12954,6 +14074,136 @@
       "description": "*signal-to-noise* in the error log was real. Always front-load the",
       "session": 326,
       "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Trust the classifier on iteration 1.** The briefing's `Regime &",
+      "session": 327,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Verification cross-check before commitment.** Before honoring",
+      "session": 327,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Hand-composed coherence-diagram SVG.** The art-body motif",
+      "session": 327,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Post-mortem-shaped heartbeat instead of try-harder.** Heartbeat",
+      "session": 327,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*trust the rule* and *spot disagreement when it happens*, not",
+      "session": 327,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worktree-isolated agent dispatch.** Per `docs/PARALLEL-SESSIONS.md`",
+      "session": 328,
+      "heading": "What worked",
+      "sorry_refs": [
+        "docs/PARALLEL-SESSIONS.md"
+      ]
+    },
+    {
+      "description": "**Tight pre-attempt scoping.** The agent's prompt scoped Commit 1",
+      "session": 328,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Critical-function grep post-merge.** Per session-187 / session-251",
+      "session": 328,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Numeric refresh in CLAUDE.md.** Per session 296's",
+      "session": 328,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The blueprint's \"Tree green\" claim for Commit 1 standalone is",
+      "session": 328,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The reusable pattern is now sharp.** \"Rename existing type to",
+      "session": 328,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The LAND-override-and-persist sequence has a positive case now.**",
+      "session": 328,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Multi-agent worktree dispatch with sequential commits.** Three",
+      "session": 329,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pre-dispatch grep + post-merge grep.** Per session-187/251 memory,",
+      "session": 329,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Stash dance for state-file conflicts.** Two stash invocations were",
+      "session": 329,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Heartbeat 107 by the agent itself.** The Commit 2 agent wrote",
+      "session": 329,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Smallest-blueprint-piece scoping.** The pattern from heartbeat 106",
+      "session": 329,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The cascade boundary at ~28 errors is real but permeable.** Session",
+      "session": 329,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*permeability*. The s325 agents left `FockSpaceContinuityHarness.lean`",
+      "session": 329,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "FockSpaceContinuityHarness.lean"
+      ]
+    },
+    {
+      "description": "**Long arcs compound.** This blueprint was pre-planned in session 291,",
+      "session": 329,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The orchestrator role is distinct from the doer role.** This entire",
+      "session": 329,
+      "heading": "Formalization insights",
       "sorry_refs": []
     },
     {
@@ -13191,10 +14441,12 @@
       "sorry_refs": []
     },
     {
-      "description": "The CLAUDE.md \"133 axioms\" \u2192 \"132 axioms\" drift (1-character) \u2014",
+      "description": "The `CLAUDE.md` \"133 axioms\" \u2192 \"132 axioms\" drift (1-character) \u2014",
       "session": 332,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "CLAUDE.md"
+      ]
     },
     {
       "description": "**4-agent parallel dispatch with Mathlib-blocker focus.** Mixed work types (substantive proofs + careful-statement + investigation) all under one orchestration. Each agent self-contained.",
@@ -13339,10 +14591,13 @@
       ]
     },
     {
-      "description": "Touching README.md or STRATEGY.md \u2014 both don't carry the \"133 axioms\"",
+      "description": "Touching `README.md` or `STRATEGY.md` \u2014 both don't carry the \"133 axioms\"",
       "session": 334,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "README.md",
+        "STRATEGY.md"
+      ]
     },
     {
       "description": "**The classifier-vs-state-of-truth gap, third instance.** The s330",
@@ -13437,10 +14692,13 @@
       ]
     },
     {
-      "description": "Triple-instrument verification (regime-detect / governance-state /",
+      "description": "Triple-instrument verification (`regime-detect` / `governance-state` /",
       "session": 338,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "regime-detect",
+        "governance-state"
+      ]
     },
     {
       "description": "Briefing-driven action: the briefing's \"Today's plausible plays\"",
@@ -14057,10 +15315,14 @@
       ]
     },
     {
-      "description": "*Permanent admissions as \"preserve as written\".* The \"DO NOT DISCHARGE\" framing was scattered across 7 surfaces (effort-check.py, strategy-card.py, compose-briefing.py, GOTCHAS, AXIOM-DISCHARGE-PROTOC",
+      "description": "*Permanent admissions as \"preserve as written\".* The \"DO NOT DISCHARGE\" framing was scattered across 7 surfaces (`effort-check.py`, `strategy-card.py`, `compose-briefing.py`, GOTCHAS, AXIOM-DISCHARGE-",
       "session": 356,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "effort-check.py",
+        "strategy-card.py",
+        "compose-briefing.py"
+      ]
     },
     {
       "description": "*Blanket \"convert every negative\" rule.* A few negatives stayed legitimate: revision-log entries (historical record), metalanguage that quotes the audited keywords, and rhetorical phrases like \"stays ",
@@ -14356,10 +15618,104 @@
       "sorry_refs": []
     },
     {
+      "description": "**Auxiliary induction lemma** instead of inline `Finset.sum_range_id`.",
+      "session": 377,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Finset.sum_range_id"
+      ]
+    },
+    {
+      "description": "**`Finset.mul_sum` (forward direction)** to pull `(2/2^K)` out of the sum BEFORE applying the aux.",
+      "session": 377,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Finset.mul_sum",
+        "(2/2^K)"
+      ]
+    },
+    {
+      "description": "**`Nat.cast_sub` bridge** (`hcast`) as a separate hypothesis, not inlined.",
+      "session": 377,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Nat.cast_sub",
+        "hcast"
+      ]
+    },
+    {
+      "description": "**`field_simp; ring`** as the final closing primitive.",
+      "session": 377,
+      "heading": "What worked",
+      "sorry_refs": [
+        "field_simp; ring"
+      ]
+    },
+    {
       "description": "**Auxiliary induction lemma extraction**: when a Finset arithmetic",
       "session": 377,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**`plReluSum_below_thresholds` for first-knot identity.** When y equals the smallest threshold, \"below\" with `\u2264` (not `<`) handles the boundary case cleanly. Equality is fine \u2014 the relu evaluates to 0",
+      "session": 379,
+      "heading": "What worked",
+      "sorry_refs": [
+        "plReluSum_below_thresholds",
+        "\u2264",
+        "<"
+      ]
+    },
+    {
+      "description": "**`mul_le_mul_of_nonneg_right` instead of `div_le_div_iff` / `gcongr`.** `gcongr` did not make progress on `1/2^K \u2264 (n+1)/2^K` (likely because the goal wasn't in a recognized form). `div_le_div_iff` h",
+      "session": 379,
+      "heading": "What worked",
+      "sorry_refs": [
+        "mul_le_mul_of_nonneg_right",
+        "div_le_div_iff",
+        "gcongr",
+        "gcongr",
+        "1/2^K \u2264 (n+1)/2^K",
+        "div_le_div_iff",
+        "div_eq_mul_inv",
+        "mul_le_mul_of_nonneg_right"
+      ]
+    },
+    {
+      "description": "Unfold `yarotskyTerms` at `hp`.",
+      "session": 380,
+      "heading": "What worked",
+      "sorry_refs": [
+        "yarotskyTerms",
+        "hp"
+      ]
+    },
+    {
+      "description": "Destructure `mem_map`, collapse do-block.",
+      "session": 380,
+      "heading": "What worked",
+      "sorry_refs": [
+        "mem_map"
+      ]
+    },
+    {
+      "description": "Reduce to a `Nat` inequality on n+1 vs (2^K - 1).",
+      "session": 380,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Nat"
+      ]
+    },
+    {
+      "description": "Close with `omega` + `exact_mod_cast` + `mul_le_mul_of_nonneg_right`.",
+      "session": 380,
+      "heading": "What worked",
+      "sorry_refs": [
+        "omega",
+        "exact_mod_cast",
+        "mul_le_mul_of_nonneg_right"
+      ]
     },
     {
       "description": "`do let a \u2190 l; pure (f a)`           [most readable]",
@@ -14517,6 +15873,27 @@
       "sorry_refs": []
     },
     {
+      "description": "**FALSE** (hypothesis too weak): strengthen the hypothesis to what the",
+      "session": 394,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**VACUOUS** (conclusion trivially exists): bind the existential variable",
+      "session": 394,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**ARCHITECTURE-BLOCKED** (`Nonempty` of an `opaque` type): declare a",
+      "session": 394,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Nonempty",
+        "opaque"
+      ]
+    },
+    {
       "description": "**Pattern: tsum-via-bijection bridge.** When you have `f : A \u2243 B` (subtype",
       "session": 394,
       "heading": "Proof patterns discovered",
@@ -14615,10 +15992,12 @@
       "sorry_refs": []
     },
     {
-      "description": "**Worked.** The check-doc-freshness.py output names exact line numbers and",
+      "description": "**Worked.** The `check-doc-freshness.py` output names exact line numbers and",
       "session": 395,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "check-doc-freshness.py"
+      ]
     },
     {
       "description": "CLAUDE.md:458 \u2014 three numbers in one prose paragraph (genuine, headline,",
@@ -14627,10 +16006,12 @@
       "sorry_refs": []
     },
     {
-      "description": "CLAUDE.md:459 \u2014 axiom count 120 \u2192 121 (the new mathlibDebtItems entry).",
+      "description": "CLAUDE.md:459 \u2014 axiom count 120 \u2192 121 (the new `mathlibDebtItems` entry).",
       "session": 395,
       "heading": "What worked",
-      "sorry_refs": []
+      "sorry_refs": [
+        "mathlibDebtItems"
+      ]
     },
     {
       "description": "README.md \u2014 three locations carrying the genuine count, plus the headline",
@@ -14669,6 +16050,46 @@
       "session": 396,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "Verifier flags a statement-level finding (VACUOUS / opaque /",
+      "session": 396,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Reformulate the statement to an honest claim (e.g.,",
+      "session": 396,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "If the honest claim closes a recognized Mathlib gap, declare a",
+      "session": 396,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Register the axiom name in `mathlibDebtItems` with full",
+      "session": 396,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "mathlibDebtItems"
+      ]
+    },
+    {
+      "description": "Discharge the theorem against the axiom (one-line body).",
+      "session": 396,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Add `assert_no_sorry` guard.",
+      "session": 396,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "assert_no_sorry"
+      ]
     },
     {
       "description": "**(a) What Lean forced precision on.** The pre-394 statement",
@@ -14774,13 +16195,13 @@
       "sorry_refs": []
     },
     {
-      "description": "**Worked:** the survey was bounded and informative. ~30k tokens",
+      "description": "**Worked:** the survey was bounded and informative. ~30k tokens to confirm the iter-1 hit was a one-off across 133 axioms. The buckets above are useful taxonomy for future hunts.",
       "session": 401,
       "heading": "What worked",
       "sorry_refs": []
     },
     {
-      "description": "**Didn't:** no new retirement landed. But a confirmed negative",
+      "description": "**Didn't:** no new retirement landed. But a confirmed negative result is itself substantive \u2014 it locks in iter-1's discharge as exhaustive of this particular pattern in the current codebase.",
       "session": 401,
       "heading": "What worked",
       "sorry_refs": []
@@ -15180,6 +16601,110 @@
       "sorry_refs": []
     },
     {
+      "description": "**Statement Verification before patching files named in audit narratives.** The strategic carry-forward's first item was based on stale contagion data. The right intervention was upstream from what wa",
+      "session": 439,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Detector hygiene matters as much as proof effort.** Three small regex bugs in `axiom-contagion.py` were inflating the contagion-db by 100% (5 false positives out of 5 entries). The fix is ~12 lines;",
+      "session": 439,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "axiom-contagion.py"
+      ]
+    },
+    {
+      "description": "**Companion convention scales mechanically.** Adding 11 sorry'd companions across 4 files took ~30 minutes of careful work. The pattern is template-able: identify the axiom-discharged or conditional-f",
+      "session": 439,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "sorry",
+        "honest-unconditional"
+      ]
+    },
+    {
+      "description": "**Inline minimal-instance construction sometimes closes witness-depth gaps directly.** The `state_to_measurement` companion closed via a 12-line `PhysicalAwareSystem` literal \u2014 no axiom, no sorry. Wor",
+      "session": 439,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "state_to_measurement",
+        "PhysicalAwareSystem"
+      ]
+    },
+    {
+      "description": "**Universe parameters quietly constrain witnesses.** `Type 0` carriers (`PUnit`) fit `LorentzianManifold.carrier : Type*` because the structure picks its level at instantiation. But matching a typecla",
+      "session": 440,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Type 0",
+        "PUnit",
+        "LorentzianManifold.carrier : Type*",
+        "(C : Type*) [CausalSet C]",
+        "M.carrier"
+      ]
+    },
+    {
+      "description": "**Composition through named axioms is honest.** `yang_mills_existence_and_mass_gap_unconditional` is itself axiom-discharged via `constructive_yang_mills_existence_axiom`. Using it to close GrandUnifi",
+      "session": 440,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "yang_mills_existence_and_mass_gap_unconditional",
+        "constructive_yang_mills_existence_axiom",
+        "mathlibDebtItems"
+      ]
+    },
+    {
+      "description": "**Cleanup iterations are valuable.** The s439 iter added 17 sorrys + 1 genuine; s440 iter 2 closed 13 of 17. The cumulative arc went from \"0 silent contagion + 17 honest companions\" to \"0 silent conta",
+      "session": 440,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**When facing \"Unknown identifier\" in a structurally-correct proof,",
+      "session": 441,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Imports are part of the proof.** A commit that only adds an import",
+      "session": 441,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**One missing import looks like ten errors.** When a structurally-correct",
+      "session": 442,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Top-level helper lemmas avoid let-binding friction.** `let g := ...`",
+      "session": 442,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "let g := ..."
+      ]
+    },
+    {
+      "description": "**`field_simp` followed by `ring` sometimes \"no goals\" \u2014 keep `field_simp` only.**",
+      "session": 442,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "field_simp",
+        "ring",
+        "field_simp"
+      ]
+    },
+    {
+      "description": "**`Summable.tsum_eq_zero_add` is the right peel-off lemma.** When a",
+      "session": 442,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Summable.tsum_eq_zero_add"
+      ]
+    },
+    {
       "description": "**Worked.** The induction strategy on Helper A was much cleaner than the alternative I started with \u2014",
       "session": 445,
       "heading": "What worked",
@@ -15192,12 +16717,36 @@
       "sorry_refs": []
     },
     {
+      "description": "**Path A: Translation orbit** \u2014 Build `o.translate t : AnalyticOrbit T (o.expOrbit t)` such that",
+      "session": 445,
+      "heading": "What worked",
+      "sorry_refs": [
+        "o.translate t : AnalyticOrbit T (o.expOrbit t)"
+      ]
+    },
+    {
+      "description": "**Path B: Direct binomial bound, loose** \u2014 Use `(t+h)^n - t^n - n h t^(n-1) = \u2211_{k\u22652} C(n, k) h^k t^(n-k)`,",
+      "session": 445,
+      "heading": "What worked",
+      "sorry_refs": [
+        "(t+h)^n - t^n - n h t^(n-1) = \u2211_{k\u22652} C(n, k) h^k t^(n-k)"
+      ]
+    },
+    {
       "description": "**Rejected** because the `2^n` factor forces summability only at `2(\u2016t\u2016+\u2016h\u2016) < o.radius`, i.e.,",
       "session": 445,
       "heading": "What worked",
       "sorry_refs": [
         "2^n",
         "2(\u2016t\u2016+\u2016h\u2016) < o.radius"
+      ]
+    },
+    {
+      "description": "**Path C: Mathlib's Taylor.lean** \u2014 Use `taylor_mean_remainder_lagrange` for \u211d \u2192 \u211d. **Rejected**",
+      "session": 445,
+      "heading": "What worked",
+      "sorry_refs": [
+        "taylor_mean_remainder_lagrange"
       ]
     },
     {
@@ -15949,6 +17498,15 @@
       ]
     },
     {
+      "description": "The 81-case `fin_cases`-exhaustion closed `su2_satisfiesJacobi` without trouble.",
+      "session": 455,
+      "heading": "What worked",
+      "sorry_refs": [
+        "fin_cases",
+        "su2_satisfiesJacobi"
+      ]
+    },
+    {
       "description": "**Define the predicate in the form the consumer needs.** `SatisfiesJacobi` could",
       "session": 455,
       "heading": "Proof patterns discovered",
@@ -16638,10 +18196,12 @@
       "sorry_refs": []
     },
     {
-      "description": "**H4: monotonic-bounded \u2192 Cauchy lift via Real.complete.** When a",
+      "description": "**H4: monotonic-bounded \u2192 Cauchy lift via `Real.complete`.** When a",
       "session": 469,
       "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "sorry_refs": [
+        "Real.complete"
+      ]
     },
     {
       "description": "**H5: `set -uo pipefail` + empty sets.** A `grep | wc -l` pipeline",
@@ -17451,10 +19011,11 @@
       ]
     },
     {
-      "description": "**HEq transitivity** `ht\u2081.trans ht\u2082.symm` for \"two terms heterogeneously",
+      "description": "**`HEq` transitivity** `ht\u2081.trans ht\u2082.symm` for \"two terms heterogeneously",
       "session": 573,
       "heading": "Proof patterns discovered",
       "sorry_refs": [
+        "HEq",
         "ht\u2081.trans ht\u2082.symm"
       ]
     },
@@ -17507,10 +19068,16 @@
       ]
     },
     {
-      "description": "Completed the mechanical-honesty trio: assert_no_sorry (body\u2192sorryAx) \u00b7 assert_not_axiom (body\u2192named axiom, s573) \u00b7 assert_not_vacuous (statement\u2192True",
+      "description": "Completed the mechanical-honesty trio: `assert_no_sorry` (body\u2192`sorryAx`) \u00b7 `assert_not_axiom` (body\u2192named axiom, s573) \u00b7 `assert_not_vacuous` (statement\u2192`True`",
       "session": 575,
       "heading": "Formalization insights",
-      "sorry_refs": []
+      "sorry_refs": [
+        "assert_no_sorry",
+        "sorryAx",
+        "assert_not_axiom",
+        "assert_not_vacuous",
+        "True"
+      ]
     },
     {
       "description": "**Worked:** the binomial / exponential-Cauchy-product route to the",
@@ -19017,6 +20584,111 @@
         "(G, \u039b)",
         "dS_entropy"
       ]
+    },
+    {
+      "description": "**Track A: the honest theorem is usually the smaller one.** `isAware_underdetermines_valence` wanted",
+      "session": 612,
+      "heading": "What worked",
+      "sorry_refs": [
+        "isAware_underdetermines_valence"
+      ]
+    },
+    {
+      "description": "*right* four\" but earned \"none of the four is redundant\" \u2014 irredundancy, not completeness. Each",
+      "session": 612,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Track A: the audit became a correction of the paper.** A4 read `|predicted \u2212 measured| \u2264 \u03b5\u00b7errorBound`;",
+      "session": 612,
+      "heading": "What worked",
+      "sorry_refs": [
+        "|predicted \u2212 measured| \u2264 \u03b5\u00b7errorBound"
+      ]
+    },
+    {
+      "description": "**Track B: scout-then-design-then-build, cross-verified.** A 4-agent understand-phase workflow",
+      "session": 612,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Track B: strengthening the hypothesis to `Measurable \u03c6`** removed all `.mk`-representative bridging",
+      "session": 612,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Measurable \u03c6",
+        ".mk"
+      ]
+    },
+    {
+      "description": "**Didn't work first try (Track B):** `rw` chains through \u03b2-redexes / ending on `0 \u2264 0` (\u2192 `show` /",
+      "session": 612,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rw",
+        "0 \u2264 0",
+        "show"
+      ]
+    },
+    {
+      "description": "**`not_isUnit_of_not_bddBelow`** (Track B) \u2014 *spectrum membership from an approximate kernel.* When",
+      "session": 612,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "not_isUnit_of_not_bddBelow"
+      ]
+    },
+    {
+      "description": "**`Measurable`-symbol discipline for measure-Lp operators** (Track B) \u2014 requiring `Measurable \u03c6`",
+      "session": 612,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Measurable",
+        "Measurable \u03c6"
+      ]
+    },
+    {
+      "description": "**`lp2_ext`** (Track B) \u2014 `g\u2081 = g\u2082` in `Lp` from `\u21d1g\u2081 =\u1d50 \u21d1g\u2082` (via `Lp.eq_zero_iff_ae_eq_zero` +",
+      "session": 612,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "lp2_ext",
+        "g\u2081 = g\u2082",
+        "Lp",
+        "\u21d1g\u2081 =\u1d50 \u21d1g\u2082",
+        "Lp.eq_zero_iff_ae_eq_zero"
+      ]
+    },
+    {
+      "description": "**Name the gap *in the type*, not the comment** (Track A) \u2014 `underdetermines`/`independent` rather",
+      "session": 612,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "underdetermines",
+        "independent"
+      ]
+    },
+    {
+      "description": "**Track A: the type can't see the witness depth, but the predicate's *satisfiability* can.** A4's",
+      "session": 612,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Track B: the essential range is the right invariant, and Lean forced the distinction.** `closure(range c)`",
+      "session": 612,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "closure(range c)"
+      ]
+    },
+    {
+      "description": "**Shared lesson across both tracks:** the honest move was naming the *gap* precisely \u2014 Track A in a",
+      "session": 612,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     },
     {
       "description": "**Worked:** the scout-then-design-then-build workflow \u2014 three Explore agents",
@@ -21161,6 +22833,115 @@
       "sorry_refs": [
         "LinearMap.ext_on (span_tprod_eq_top \u2026)"
       ]
+    },
+    {
+      "description": "**Worked: the s653 template mirrored almost verbatim.** `car_sectorH_zero/_succ`",
+      "session": 654,
+      "heading": "What worked",
+      "sorry_refs": [
+        "car_sectorH_zero/_succ"
+      ]
+    },
+    {
+      "description": "**Worked: the diamond probe was right.** Task #2 predicted that because",
+      "session": 654,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*localized* completion-lift `erw`/`coe_add` bridges (which `ccr` already paid),",
+      "session": 654,
+      "heading": "What worked",
+      "sorry_refs": [
+        "erw",
+        "coe_add",
+        "ccr"
+      ]
+    },
+    {
+      "description": "**De-diamonding was not required for `car`** \u2014 so no Level-2 refactor proposal.",
+      "session": 654,
+      "heading": "What worked",
+      "sorry_refs": [
+        "car"
+      ]
+    },
+    {
+      "description": "**Didn't (at first): a *second* flavor of the instance diamond \u2014 norms.** The",
+      "session": 654,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*instance head* than the `Completion` instance `norm_coe` is stated against,",
+      "session": 654,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Completion",
+        "norm_coe"
+      ]
+    },
+    {
+      "description": "**Didn't (briefly): a double docstring.** Extracting the annihilation norm bound",
+      "session": 654,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't (briefly): `\u211d\u22650\u221e` notation.** `FockSpace.lean` does not",
+      "session": 654,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u211d\u22650\u221e",
+        "FockSpace.lean"
+      ]
+    },
+    {
+      "description": "**Bounded \u27f9 Mem\u2113p on all of `lp\u00b2` (the uniform-bound Fock lift).** When the",
+      "session": 654,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "lp\u00b2"
+      ]
+    },
+    {
+      "description": "**Defeq `change` to flip a wrapper-def's instance head.** A `def`-wrapped type",
+      "session": 654,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "change",
+        "def"
+      ]
+    },
+    {
+      "description": "**Mirror, don't re-derive, the sibling lift.** With one half of a boson/fermion",
+      "session": 654,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "The CAR discharge is genuinely *easier* than the CCR proof it mirrors, despite",
+      "session": 654,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The \"uniform per-sector bound \u27f9 Mem\u2113p-preservation\" lift (s653 open question 2)",
+      "session": 654,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The instance-diamond wart now has two confirmed faces: smul (s653) and norm",
+      "session": 654,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*localized and cheap per use*, which is a real argument for leaving the def as-is",
+      "session": 654,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -22908,6 +24689,13 @@
       "difficulty": "medium"
     },
     {
+      "sorry": "car",
+      "module": "Physics/QFT/FreeField/FockSpace",
+      "session": 654,
+      "strategy": "mirror:s653-ccr-3layer-template-uniform-bound-memlp-lift",
+      "difficulty": "mathlib-blocker"
+    },
+    {
       "sorry": "creationComponent_bounded",
       "module": "Physics/QFT/FreeField/FockSpaceContinuityHarness",
       "session": 322,
@@ -23738,16 +25526,51 @@
       "type": "discovery",
       "context": "ccr",
       "description": "Probed the ccr build: the feared CCR cancellation a(f)a\u2020(g)\u2212a\u2020(g)a(f) is not a permutation in the symmetric quotient but an EXACT function equality \u2014 (Fin.cons g v)\u2218succAbove(i.succ) = Fin.cons g (v\u2218succAbove i) via Fin.succ_succAbove_succ. Sector identity de-risked."
+    },
+    {
+      "type": "strategy",
+      "context": "session_654",
+      "description": "session 654: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "car",
+      "description": "Discharge car_axiom: mirror s653 ccr 3-layer template (sector-alg CAR already proved via car_sector_graded) but DROP the finite-particle hypothesis \u2014 fermionic ops are uniformly \u2016f\u2016-bounded (Pauli), so Mem\u2113p holds on ALL of lp\u00b2, not just finite-support states. New piece: uniform completion norm-boun"
+    },
+    {
+      "type": "discovery",
+      "context": "car",
+      "description": "Second diamond, norm flavor: \u2016\u00b7\u2016 on FermionNParticleSpace (via inferInstanceAs HilbertExteriorPower) has a different instance HEAD than Completion's, so norm_coe won't unify syntactically though they're defeq \u2014 simp 'made no progress'. Fix: a defeq  to the Completion-typed goal flips the norm instan"
+    },
+    {
+      "type": "discovery",
+      "context": "retro:car",
+      "description": "[auto] Key lemma -- referenced by 7 other sorrys in strategies or blockers"
     }
   ],
   "effectiveness": [
     {
-      "strategy": "decomposition:algebraic sector ccr (succabove reindex + span_tprod_eq_top) \u2192 hil",
+      "strategy": "mirror:s653-ccr-3layer-template-uniform-bound-memlp-lift",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
       "recency": 1.0,
       "composite": 1.0,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        654
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "decomposition:algebraic sector ccr (succabove reindex + span_tprod_eq_top) \u2192 hil",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.998,
+      "composite": 0.999,
       "modules": [
         "Physics"
       ],
@@ -23761,8 +25584,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.994,
-      "composite": 0.998,
+      "recency": 0.992,
+      "composite": 0.997,
       "modules": [
         "Analysis"
       ],
@@ -23776,8 +25599,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.994,
-      "composite": 0.998,
+      "recency": 0.992,
+      "composite": 0.997,
       "modules": [
         "Physics"
       ],
@@ -23791,7 +25614,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.939,
+      "recency": 0.937,
       "composite": 0.975,
       "modules": [
         "Physics"
@@ -23806,8 +25629,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.905,
-      "composite": 0.962,
+      "recency": 0.904,
+      "composite": 0.961,
       "modules": [
         "Foundations"
       ],
@@ -23821,8 +25644,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.729,
-      "composite": 0.892,
+      "recency": 0.728,
+      "composite": 0.891,
       "modules": [
         "Analysis"
       ],
@@ -23836,7 +25659,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.718,
+      "recency": 0.717,
       "composite": 0.887,
       "modules": [
         "Physics"
@@ -23851,7 +25674,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.718,
+      "recency": 0.717,
       "composite": 0.887,
       "modules": [
         "Physics"
@@ -23866,7 +25689,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.718,
+      "recency": 0.717,
       "composite": 0.887,
       "modules": [
         "Physics"
@@ -23881,7 +25704,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.718,
+      "recency": 0.717,
       "composite": 0.887,
       "modules": [
         "Physics"
@@ -23896,7 +25719,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.686,
+      "recency": 0.685,
       "composite": 0.874,
       "modules": [
         "Analysis"
@@ -23911,7 +25734,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.686,
+      "recency": 0.685,
       "composite": 0.874,
       "modules": [
         "Targets"
@@ -23926,7 +25749,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.686,
+      "recency": 0.685,
       "composite": 0.874,
       "modules": [
         "Targets"
@@ -23941,8 +25764,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.681,
-      "composite": 0.873,
+      "recency": 0.68,
+      "composite": 0.872,
       "modules": [
         "Analysis"
       ],
@@ -23956,8 +25779,8 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.681,
-      "composite": 0.873,
+      "recency": 0.68,
+      "composite": 0.872,
       "modules": [
         "Analysis"
       ],
@@ -23971,7 +25794,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.678,
+      "recency": 0.677,
       "composite": 0.871,
       "modules": [
         "Targets"
@@ -23987,7 +25810,7 @@
       "successes": 1,
       "failures": 0,
       "recency": 0.606,
-      "composite": 0.843,
+      "composite": 0.842,
       "modules": [
         "Foundations"
       ],
@@ -24001,7 +25824,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.603,
+      "recency": 0.602,
       "composite": 0.841,
       "modules": [
         "Algebra"
@@ -24016,7 +25839,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.603,
+      "recency": 0.602,
       "composite": 0.841,
       "modules": [
         "Foundations"
@@ -24027,26 +25850,11 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "decomposition:math-identity-pos-neg-form",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.547,
-      "composite": 0.819,
-      "modules": [
-        "Foundations"
-      ],
-      "sessions": [
-        357
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "decomposition:variable-k-scaled-pos-neg",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.548,
+      "recency": 0.547,
       "composite": 0.819,
       "modules": [
         "Foundations"
@@ -24057,12 +25865,42 @@
       "verdict": "RECOMMENDED"
     },
     {
+      "strategy": "decomposition:math-identity-pos-neg-form",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.546,
+      "composite": 0.818,
+      "modules": [
+        "Foundations"
+      ],
+      "sessions": [
+        357
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "decomposition:_k3-completed",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.532,
+      "composite": 0.813,
+      "modules": [
+        "Foundations"
+      ],
+      "sessions": [
+        348
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
       "strategy": "probe:stdorthonormalbasis-availability",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
       "recency": 0.531,
-      "composite": 0.813,
+      "composite": 0.812,
       "modules": [
         "Analysis"
       ],
@@ -24077,7 +25915,7 @@
       "successes": 1,
       "failures": 0,
       "recency": 0.531,
-      "composite": 0.813,
+      "composite": 0.812,
       "modules": [
         "Analysis"
       ],
@@ -24092,7 +25930,7 @@
       "successes": 1,
       "failures": 0,
       "recency": 0.531,
-      "composite": 0.813,
+      "composite": 0.812,
       "modules": [
         "Analysis"
       ],
@@ -24107,27 +25945,12 @@
       "successes": 1,
       "failures": 0,
       "recency": 0.531,
-      "composite": 0.813,
+      "composite": 0.812,
       "modules": [
         "Analysis"
       ],
       "sessions": [
         347
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "decomposition:_k3-completed",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.533,
-      "composite": 0.813,
-      "modules": [
-        "Foundations"
-      ],
-      "sessions": [
-        348
       ],
       "verdict": "RECOMMENDED"
     },
@@ -24149,7 +25972,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.493,
+      "recency": 0.492,
       "composite": 0.797,
       "modules": [
         "Physics"
@@ -24164,7 +25987,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.493,
+      "recency": 0.492,
       "composite": 0.797,
       "modules": [
         "Physics"
@@ -24179,7 +26002,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.395,
+      "recency": 0.394,
       "composite": 0.758,
       "modules": [
         "Foundations"
@@ -24194,7 +26017,7 @@
       "win_rate": 1.0,
       "successes": 2,
       "failures": 0,
-      "recency": 0.395,
+      "recency": 0.394,
       "composite": 0.758,
       "modules": [
         "Targets"
@@ -24210,43 +26033,13 @@
       "win_rate": 1.0,
       "successes": 3,
       "failures": 0,
-      "recency": 0.394,
+      "recency": 0.393,
       "composite": 0.757,
       "modules": [
         "Physics"
       ],
       "sessions": [
         257
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "direct: causalset (fin 2) instance + finset.filter_singleton",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.389,
-      "composite": 0.756,
-      "modules": [
-        "Foundations"
-      ],
-      "sessions": [
-        254
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "direct: list.single_le_sum + sqrt monotonicity + nlinarith",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.389,
-      "composite": 0.756,
-      "modules": [
-        "Foundations"
-      ],
-      "sessions": [
-        254
       ],
       "verdict": "RECOMMENDED"
     },
@@ -24266,11 +26059,41 @@
       "verdict": "RECOMMENDED"
     },
     {
+      "strategy": "direct: causalset (fin 2) instance + finset.filter_singleton",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.388,
+      "composite": 0.755,
+      "modules": [
+        "Foundations"
+      ],
+      "sessions": [
+        254
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "direct: list.single_le_sum + sqrt monotonicity + nlinarith",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.388,
+      "composite": 0.755,
+      "modules": [
+        "Foundations"
+      ],
+      "sessions": [
+        254
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
       "strategy": "audit-only:docstring-refresh-and-classifier-rerun",
       "win_rate": 1.0,
       "successes": 6,
       "failures": 0,
-      "recency": 0.386,
+      "recency": 0.385,
       "composite": 0.754,
       "modules": [
         "Foundations",
@@ -24287,7 +26110,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.383,
+      "recency": 0.382,
       "composite": 0.753,
       "modules": [
         "Foundations"
@@ -24302,7 +26125,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.38,
+      "recency": 0.379,
       "composite": 0.752,
       "modules": [
         "Physics"
@@ -24317,7 +26140,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.38,
+      "recency": 0.379,
       "composite": 0.752,
       "modules": [
         "Physics"
@@ -24332,7 +26155,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.38,
+      "recency": 0.379,
       "composite": 0.752,
       "modules": [
         "Physics"
@@ -24347,7 +26170,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.38,
+      "recency": 0.379,
       "composite": 0.752,
       "modules": [
         "Targets"
@@ -24362,7 +26185,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.357,
+      "recency": 0.356,
       "composite": 0.743,
       "modules": [
         "Physics"
@@ -24377,7 +26200,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.357,
+      "recency": 0.356,
       "composite": 0.743,
       "modules": [
         "Physics"
@@ -24408,7 +26231,7 @@
       "successes": 1,
       "failures": 0,
       "recency": 0.274,
-      "composite": 0.71,
+      "composite": 0.709,
       "modules": [
         "Foundations"
       ],
@@ -24423,7 +26246,7 @@
       "successes": 1,
       "failures": 0,
       "recency": 0.274,
-      "composite": 0.71,
+      "composite": 0.709,
       "modules": [
         "Foundations"
       ],
@@ -24437,7 +26260,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.273,
+      "recency": 0.272,
       "composite": 0.709,
       "modules": [
         "Targets"
@@ -24452,7 +26275,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.273,
+      "recency": 0.272,
       "composite": 0.709,
       "modules": [
         "Targets"
@@ -24467,7 +26290,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.273,
+      "recency": 0.272,
       "composite": 0.709,
       "modules": [
         "Targets"
@@ -24587,7 +26410,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.236,
+      "recency": 0.235,
       "composite": 0.694,
       "modules": [
         "Physics"
@@ -24602,7 +26425,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.236,
+      "recency": 0.235,
       "composite": 0.694,
       "modules": [
         "Physics"
@@ -24617,7 +26440,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.233,
+      "recency": 0.232,
       "composite": 0.693,
       "modules": [
         "Foundations"
@@ -24632,7 +26455,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.227,
+      "recency": 0.226,
       "composite": 0.691,
       "modules": [
         "Physics"
@@ -24767,7 +26590,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.204,
+      "recency": 0.203,
       "composite": 0.681,
       "modules": [
         "Analysis"
@@ -24782,7 +26605,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.204,
+      "recency": 0.203,
       "composite": 0.681,
       "modules": [
         "Analysis"
@@ -24797,7 +26620,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.204,
+      "recency": 0.203,
       "composite": 0.681,
       "modules": [
         "Foundations"
@@ -24812,7 +26635,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.204,
+      "recency": 0.203,
       "composite": 0.681,
       "modules": [
         "Physics"
@@ -24827,7 +26650,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.204,
+      "recency": 0.203,
       "composite": 0.681,
       "modules": [
         "Targets"
@@ -24947,7 +26770,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.198,
+      "recency": 0.197,
       "composite": 0.679,
       "modules": [
         "Algebra"
@@ -24962,7 +26785,7 @@
       "win_rate": 1.0,
       "successes": 2,
       "failures": 0,
-      "recency": 0.198,
+      "recency": 0.197,
       "composite": 0.679,
       "modules": [
         "Analysis"
@@ -24978,7 +26801,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.198,
+      "recency": 0.197,
       "composite": 0.679,
       "modules": [
         "Analysis"
@@ -24993,7 +26816,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.198,
+      "recency": 0.197,
       "composite": 0.679,
       "modules": [
         "Analysis"
@@ -25008,7 +26831,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.198,
+      "recency": 0.197,
       "composite": 0.679,
       "modules": [
         "Foundations"
@@ -25023,28 +26846,13 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.198,
+      "recency": 0.197,
       "composite": 0.679,
       "modules": [
         "Foundations"
       ],
       "sessions": [
         129
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "modulo transitivity",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.191,
-      "composite": 0.677,
-      "modules": [
-        "Algebra"
-      ],
-      "sessions": [
-        125
       ],
       "verdict": "RECOMMENDED"
     },
@@ -25064,21 +26872,6 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "\u03b5/3 modulo derivative",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.191,
-      "composite": 0.677,
-      "modules": [
-        "Analysis"
-      ],
-      "sessions": [
-        125
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "sorry-free \u2014 all 7 steps complete!",
       "win_rate": 1.0,
       "successes": 1,
@@ -25094,12 +26887,42 @@
       "verdict": "RECOMMENDED"
     },
     {
+      "strategy": "modulo transitivity",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.191,
+      "composite": 0.676,
+      "modules": [
+        "Algebra"
+      ],
+      "sessions": [
+        125
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "\u03b5/3 modulo derivative",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.191,
+      "composite": 0.676,
+      "modules": [
+        "Analysis"
+      ],
+      "sessions": [
+        125
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
       "strategy": "orchestrator, linearity trick",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
       "recency": 0.191,
-      "composite": 0.677,
+      "composite": 0.676,
       "modules": [
         "Analysis"
       ],
@@ -25203,7 +27026,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.181,
+      "recency": 0.18,
       "composite": 0.672,
       "modules": [
         "Algebra"
@@ -25218,7 +27041,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.181,
+      "recency": 0.18,
       "composite": 0.672,
       "modules": [
         "Analysis"
@@ -25233,7 +27056,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.181,
+      "recency": 0.18,
       "composite": 0.672,
       "modules": [
         "Analysis"
@@ -25293,7 +27116,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.181,
+      "recency": 0.18,
       "composite": 0.672,
       "modules": [
         "Analysis"
@@ -25308,7 +27131,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.181,
+      "recency": 0.18,
       "composite": 0.672,
       "modules": [
         "Physics"
@@ -25353,7 +27176,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.181,
+      "recency": 0.18,
       "composite": 0.672,
       "modules": [
         "Physics"
@@ -25368,7 +27191,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.178,
+      "recency": 0.177,
       "composite": 0.671,
       "modules": [
         "Foundations"
@@ -25383,7 +27206,7 @@
       "win_rate": 1.0,
       "successes": 2,
       "failures": 0,
-      "recency": 0.175,
+      "recency": 0.174,
       "composite": 0.67,
       "modules": [
         "Foundations"
@@ -25398,7 +27221,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.175,
+      "recency": 0.174,
       "composite": 0.67,
       "modules": [
         "Physics"
@@ -25413,7 +27236,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.175,
+      "recency": 0.174,
       "composite": 0.67,
       "modules": [
         "Physics"
@@ -25428,7 +27251,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.175,
+      "recency": 0.174,
       "composite": 0.67,
       "modules": [
         "Physics"
@@ -25758,7 +27581,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.158,
+      "recency": 0.157,
       "composite": 0.663,
       "modules": [
         "Analysis"
@@ -25773,7 +27596,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.158,
+      "recency": 0.157,
       "composite": 0.663,
       "modules": [
         "Foundations"
@@ -25788,7 +27611,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.158,
+      "recency": 0.157,
       "composite": 0.663,
       "modules": [
         "Foundations"
@@ -25878,7 +27701,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.152,
+      "recency": 0.151,
       "composite": 0.661,
       "modules": [
         "Analysis"
@@ -25908,7 +27731,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.152,
+      "recency": 0.151,
       "composite": 0.661,
       "modules": [
         "Foundations"
@@ -25923,7 +27746,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.152,
+      "recency": 0.151,
       "composite": 0.661,
       "modules": [
         "Foundations"
@@ -25968,7 +27791,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.152,
+      "recency": 0.151,
       "composite": 0.661,
       "modules": [
         "Targets"
@@ -26020,36 +27843,6 @@
       ],
       "sessions": [
         98
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "65 lines. time-reversal g'(t)=g(-t), stone quotient t\u207b\u00b9\u2192-(\u2212t)\u207b\u00b9, domain transfer",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.144,
-      "composite": 0.658,
-      "modules": [
-        "Analysis"
-      ],
-      "sessions": [
-        94
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "cansimulate + mutual simulation",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.144,
-      "composite": 0.658,
-      "modules": [
-        "Foundations"
-      ],
-      "sessions": [
-        94
       ],
       "verdict": "RECOMMENDED"
     },
@@ -26166,21 +27959,6 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "inductive gaussian bound",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.144,
-      "composite": 0.658,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        94
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "hille_yosida_forward sorry-free",
       "win_rate": 1.0,
       "successes": 1,
@@ -26192,6 +27970,21 @@
       ],
       "sessions": [
         93
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "65 lines. time-reversal g'(t)=g(-t), stone quotient t\u207b\u00b9\u2192-(\u2212t)\u207b\u00b9, domain transfer",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.144,
+      "composite": 0.657,
+      "modules": [
+        "Analysis"
+      ],
+      "sessions": [
+        94
       ],
       "verdict": "RECOMMENDED"
     },
@@ -26208,6 +28001,21 @@
       "sessions": [
         85,
         93
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "cansimulate + mutual simulation",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.144,
+      "composite": 0.657,
+      "modules": [
+        "Foundations"
+      ],
+      "sessions": [
+        94
       ],
       "verdict": "RECOMMENDED"
     },
@@ -26238,6 +28046,21 @@
       ],
       "sessions": [
         93
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "inductive gaussian bound",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.144,
+      "composite": 0.657,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        94
       ],
       "verdict": "RECOMMENDED"
     },
@@ -26591,7 +28414,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.129,
+      "recency": 0.128,
       "composite": 0.651,
       "modules": [
         "Algebra"
@@ -26606,7 +28429,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.129,
+      "recency": 0.128,
       "composite": 0.651,
       "modules": [
         "Physics"
@@ -26636,7 +28459,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.126,
+      "recency": 0.125,
       "composite": 0.65,
       "modules": [
         "Algebra"
@@ -26651,7 +28474,7 @@
       "win_rate": 1.0,
       "successes": 2,
       "failures": 0,
-      "recency": 0.126,
+      "recency": 0.125,
       "composite": 0.65,
       "modules": [
         "Foundations"
@@ -26666,7 +28489,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.126,
+      "recency": 0.125,
       "composite": 0.65,
       "modules": [
         "Geometry"
@@ -26681,7 +28504,7 @@
       "win_rate": 1.0,
       "successes": 2,
       "failures": 0,
-      "recency": 0.123,
+      "recency": 0.122,
       "composite": 0.649,
       "modules": [
         "Targets"
@@ -26727,7 +28550,7 @@
       "successes": 3,
       "failures": 0,
       "recency": 0.116,
-      "composite": 0.647,
+      "composite": 0.646,
       "modules": [
         "Analysis",
         "Physics",
@@ -27043,7 +28866,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.103,
+      "recency": 0.102,
       "composite": 0.641,
       "modules": [
         "Physics"
@@ -27058,7 +28881,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.1,
+      "recency": 0.099,
       "composite": 0.64,
       "modules": [
         "Foundations"
@@ -27328,7 +29151,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.077,
+      "recency": 0.076,
       "composite": 0.631,
       "modules": [
         "Algebra"
@@ -27343,7 +29166,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.077,
+      "recency": 0.076,
       "composite": 0.631,
       "modules": [
         "Algebra"
@@ -27358,7 +29181,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.077,
+      "recency": 0.076,
       "composite": 0.631,
       "modules": [
         "Algebra"
@@ -27523,7 +29346,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.074,
+      "recency": 0.073,
       "composite": 0.629,
       "modules": [
         "Analysis"
@@ -27538,7 +29361,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.074,
+      "recency": 0.073,
       "composite": 0.629,
       "modules": [
         "Foundations"
@@ -27553,7 +29376,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.074,
+      "recency": 0.073,
       "composite": 0.629,
       "modules": [
         "Foundations"
@@ -27568,7 +29391,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.074,
+      "recency": 0.073,
       "composite": 0.629,
       "modules": [
         "Physics"
@@ -27583,7 +29406,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.074,
+      "recency": 0.073,
       "composite": 0.629,
       "modules": [
         "Physics"
@@ -27598,7 +29421,7 @@
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
-      "recency": 0.074,
+      "recency": 0.073,
       "composite": 0.629,
       "modules": [
         "Targets"
@@ -27654,21 +29477,6 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "was open).",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.061,
-      "composite": 0.625,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        40
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
       "strategy": "was open). tightbinding.lean: 0 sorry's remaining.",
       "win_rate": 1.0,
       "successes": 1,
@@ -27695,6 +29503,21 @@
       ],
       "sessions": [
         39
+      ],
+      "verdict": "RECOMMENDED"
+    },
+    {
+      "strategy": "was open).",
+      "win_rate": 1.0,
+      "successes": 1,
+      "failures": 0,
+      "recency": 0.061,
+      "composite": 0.624,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        40
       ],
       "verdict": "RECOMMENDED"
     },
@@ -27808,8 +29631,8 @@
       "win_rate": 0.5,
       "successes": 1,
       "failures": 1,
-      "recency": 0.689,
-      "composite": 0.576,
+      "recency": 0.688,
+      "composite": 0.575,
       "modules": [
         "Analysis"
       ],
@@ -27823,8 +29646,8 @@
       "win_rate": 0.5,
       "successes": 1,
       "failures": 1,
-      "recency": 0.689,
-      "composite": 0.576,
+      "recency": 0.688,
+      "composite": 0.575,
       "modules": [
         "Targets"
       ],
@@ -27838,8 +29661,8 @@
       "win_rate": 0.5,
       "successes": 1,
       "failures": 1,
-      "recency": 0.689,
-      "composite": 0.576,
+      "recency": 0.688,
+      "composite": 0.575,
       "modules": [
         "Targets"
       ],
@@ -27853,8 +29676,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.994,
-      "composite": 0.398,
+      "recency": 0.992,
+      "composite": 0.397,
       "modules": [],
       "sessions": [
         649
@@ -27866,8 +29689,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.994,
-      "composite": 0.398,
+      "recency": 0.992,
+      "composite": 0.397,
       "modules": [
         "Foundations"
       ],
@@ -27881,8 +29704,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.989,
-      "composite": 0.396,
+      "recency": 0.988,
+      "composite": 0.395,
       "modules": [],
       "sessions": [
         646
@@ -27894,7 +29717,7 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 2,
-      "recency": 0.928,
+      "recency": 0.927,
       "composite": 0.371,
       "modules": [
         "Geometry"
@@ -27910,8 +29733,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 4,
-      "recency": 0.882,
-      "composite": 0.353,
+      "recency": 0.881,
+      "composite": 0.352,
       "modules": [
         "Analysis",
         "Geometry",
@@ -27930,8 +29753,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.877,
-      "composite": 0.351,
+      "recency": 0.876,
+      "composite": 0.35,
       "modules": [
         "Geometry"
       ],
@@ -27945,8 +29768,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.729,
-      "composite": 0.292,
+      "recency": 0.728,
+      "composite": 0.291,
       "modules": [
         "Analysis"
       ],
@@ -27960,8 +29783,8 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.729,
-      "composite": 0.292,
+      "recency": 0.728,
+      "composite": 0.291,
       "modules": [
         "Analysis"
       ],
@@ -27971,26 +29794,11 @@
       "verdict": "NEUTRAL"
     },
     {
-      "strategy": "honest-unconditional companion (s247 template)",
-      "win_rate": 0.0,
-      "successes": 0,
-      "failures": 2,
-      "recency": 0.717,
-      "composite": 0.287,
-      "modules": [
-        "Physics"
-      ],
-      "sessions": [
-        468
-      ],
-      "verdict": "AVOID"
-    },
-    {
       "strategy": "postmortem: physical-realism-blocked trivial closure",
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.718,
+      "recency": 0.717,
       "composite": 0.287,
       "modules": [],
       "sessions": [
@@ -28003,7 +29811,7 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 5,
-      "recency": 0.718,
+      "recency": 0.717,
       "composite": 0.287,
       "modules": [
         "Foundations"
@@ -28018,7 +29826,7 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.718,
+      "recency": 0.717,
       "composite": 0.287,
       "modules": [
         "Physics"
@@ -28029,11 +29837,26 @@
       "verdict": "NEUTRAL"
     },
     {
+      "strategy": "honest-unconditional companion (s247 template)",
+      "win_rate": 0.0,
+      "successes": 0,
+      "failures": 2,
+      "recency": 0.716,
+      "composite": 0.286,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        468
+      ],
+      "verdict": "AVOID"
+    },
+    {
       "strategy": "main-assembly:hassum-composition",
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.686,
+      "recency": 0.685,
       "composite": 0.274,
       "modules": [
         "Analysis"
@@ -28048,7 +29871,7 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.686,
+      "recency": 0.685,
       "composite": 0.274,
       "modules": [
         "Targets"
@@ -28063,7 +29886,7 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.686,
+      "recency": 0.685,
       "composite": 0.274,
       "modules": [
         "Targets"
@@ -28079,7 +29902,7 @@
       "successes": 0,
       "failures": 1,
       "recency": 0.531,
-      "composite": 0.213,
+      "composite": 0.212,
       "modules": [
         "Algebra"
       ],
@@ -28094,7 +29917,7 @@
       "successes": 0,
       "failures": 1,
       "recency": 0.531,
-      "composite": 0.213,
+      "composite": 0.212,
       "modules": [
         "Analysis"
       ],
@@ -28109,7 +29932,7 @@
       "successes": 0,
       "failures": 1,
       "recency": 0.531,
-      "composite": 0.213,
+      "composite": 0.212,
       "modules": [
         "Foundations"
       ],
@@ -28124,7 +29947,7 @@
       "successes": 0,
       "failures": 1,
       "recency": 0.531,
-      "composite": 0.213,
+      "composite": 0.212,
       "modules": [
         "Foundations"
       ],
@@ -28138,7 +29961,7 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.515,
+      "recency": 0.514,
       "composite": 0.206,
       "modules": [
         "Analysis"
@@ -28153,7 +29976,7 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.493,
+      "recency": 0.492,
       "composite": 0.197,
       "modules": [
         "Physics"
@@ -28168,7 +29991,7 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.473,
+      "recency": 0.472,
       "composite": 0.189,
       "modules": [
         "Foundations"
@@ -28199,7 +30022,7 @@
       "successes": 0,
       "failures": 1,
       "recency": 0.381,
-      "composite": 0.153,
+      "composite": 0.152,
       "modules": [
         "Targets"
       ],
@@ -28243,7 +30066,7 @@
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
-      "recency": 0.074,
+      "recency": 0.073,
       "composite": 0.029,
       "modules": [
         "Physics"
@@ -28256,11 +30079,11 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2968,
-    "successful_attempts": 309,
+    "journal_insights": 3150,
+    "successful_attempts": 310,
     "failed_attempts": 39,
-    "activity_events": 27,
-    "effectiveness_scored": 300
+    "activity_events": 31,
+    "effectiveness_scored": 301
   },
   "by_module": {
     "Algebra/LieGroup": {
@@ -29771,6 +31594,11 @@
           "sorry": "contractLeft_mem_exteriorPower",
           "strategy": "45 lines, induction + contractLeft_\u03b9_mul",
           "session": 84
+        },
+        {
+          "sorry": "car",
+          "strategy": "mirror:s653-ccr-3layer-template-uniform-bound-memlp-lift",
+          "session": 654
         },
         {
           "sorry": "creationComponent_bounded",

@@ -238,10 +238,8 @@ statement is genuinely classical or potentially false-as-stated.
 
 ## Difficulty calibration
 
-| Target | Predicted | Actual | Notes |
-|--------|-----------|--------|-------|
-| `generate-guards.py` fix | Easy (~50 lines) | Medium (~400 lines) | Scope-aware full-name matching required unexpected depth. Short-name collisions (isSelfAdjoint) caught during testing. |
-| `weighted_stepFun` axiom | Easy (mechanical) | Easy (48 insertions, 234 deletions) | Straightforward once the axiom pattern was established by compact_simple. |
+- `generate-guards.py` fix: rated easy (~50 lines), actually medium (~400 lines) — scope-aware full-name matching required unexpected depth; short-name collisions (`isSelfAdjoint`) caught during testing.
+- `weighted_stepFun` axiom: rated easy (mechanical), actually easy (48 insertions, 234 deletions) — straightforward once the axiom pattern was established by `compact_simple_classification`.
 
 ## Literature
 

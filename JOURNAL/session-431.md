@@ -36,8 +36,9 @@ in the orbit (when the parameter `t` is inside the relevant radii).
 
 ## Difficulty calibration
 
-Predicted: rated EASY (~20 minutes for the smul companion, mirroring
-iter-9's pattern). Actual: ~15 minutes. Mirroring iter-9 paid out;
+`AnalyticOrbit.expOrbit_smul`: rated easy, actually easy — ~20 minutes
+predicted for the smul companion, mirroring iter-9's pattern; actual
+~15 minutes. Mirroring iter-9 paid out;
 the only difference was `smul_comm` instead of `smul_add` in the
 function-equality step, and `HasSum.const_smul` instead of `HasSum.add`
 in the HasSum step. Build clean on first try.

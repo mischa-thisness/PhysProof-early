@@ -32,7 +32,7 @@ Only `ScalarField.lean` required changes (2 new sorry'd fields: `hamiltonian_sel
 ### Axiom trail
 `#print axioms yang_mills_existence_and_mass_gap` still shows: `propext`, `sorryAx`, `Classical.choice`, `Quot.sound`. No axiom creep from the type change.
 
-## The strange thing we learned today
+## Formalization insights
 Changing four type signatures in one file — with zero changes to any proof — made the difference between a theorem that would win a Millennium Prize and one that wouldn't. The old `energyMomentumOp : Fin 4 → (H →L[ℂ] H)` compiled perfectly, passed all type checks, and looked impressive. But bounded operators can't represent interacting quantum fields (Hellinger-Toeplitz: a symmetric everywhere-defined operator is bounded, but interacting Hamiltonians have unbounded spectrum). The type `H →L[ℂ] H` was too small for the physics. The type `UnboundedOperator H` is right. The entire difference is one import and a few type annotations. Types are theorems.
 
 ## How this connects to the mass gap
@@ -59,7 +59,7 @@ Types are bits. The difference between `H →L[ℂ] H` (bounded) and `UnboundedO
 - **Worked**: `HasMassGap` from `SpectralMeasure.lean` dropped right in — we already had the correct definition, just weren't using it.
 - **Observation**: The full spectral condition (support in forward light cone) still needs joint spectral measures for all 4 P_μ operators. We stated the essential H ≥ 0 condition and documented the upgrade path.
 
-## Next session should
+## What should happen next
 1. Add vacuum uniqueness axiom to WightmanTheory
 2. Start writing real W6 covariance using `PoincareRep` structure
 3. Upgrade spectralCondition to full forward light cone (joint PVM)

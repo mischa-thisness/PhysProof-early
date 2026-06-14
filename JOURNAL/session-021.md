@@ -3,7 +3,7 @@
 ## Goal
 Deep audit of project integrity + metadata migration: move dashboard node definitions from hardcoded JavaScript into Lean source files as structured `@dashboard` comments.
 
-## What I proved
+## What we advanced
 No sorrys targeted this session — infrastructure/tooling session.
 
 ## What I advanced but didn't complete
@@ -13,7 +13,7 @@ No sorrys targeted this session — infrastructure/tooling session.
 - **39 Lean files**: Added `@dashboard` metadata comment blocks at file tops (51 nodes total, 2 files have 2 nodes each)
 - **21 Lean files**: Removed license headers (Apache 2.0 and CC0)
 - **scripts/sorry-scan.sh**: Extended to extract `@dashboard` blocks into `.sorry-db.nodes[]`
-- **dashboard/src/index.js**: Replaced 800-line hardcoded NODES + NODE_REFS with:
+- **dashboard/src/index.js**: Replaced 800-line hardcoded `NODES` + `NODE_REFS` with:
   - `NODE_LAYOUT` map (x,y coordinates only — rendering concern)
   - `FALLBACK_NODES` for 21 planned/audit files
   - `buildNodes()` function that merges API data + fallbacks + layout
@@ -35,12 +35,12 @@ No sorrys targeted this session — infrastructure/tooling session.
 - One agent accidentally modified lakefile.toml (added PhysLean/SciLean deps). Caught by build failure, reverted
 - First @dashboard agent missed 12 files (CondensedMatter, ItFromBit, 2 Targets) — needed a second agent pass
 
-## What I learned
+## Formalization insights
 - The Edit tool has practical limits for very large replacements (>100 lines). Use Python file manipulation for section-level rewrites
 - Agents can accidentally modify files outside their scope (lakefile.toml). Always verify build after agent runs
 - `@dashboard` format inside Lean block comments `/- ... -/` works perfectly — Lean ignores it, Python parses it
 
-## Next session should
+## What should happen next
 1. Deploy dashboard with `make deploy` to push the new API-driven node rendering live
 2. Verify dashboard renders correctly with nodes from .sorry-db
 3. Resume proof work: SpectralMeasure.lean (7 sorrys, 50% complete) or Semigroup.lean domain_dense

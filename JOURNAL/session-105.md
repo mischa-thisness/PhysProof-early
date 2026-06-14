@@ -120,14 +120,12 @@ Scanner: 112 open, 405 done
 - **Derivative neighbors from recurrence cancellation**: Combining annihilation-side derivative with three-term recurrence eliminates the xφ_{n+1} term via √2·√2=2. Apply: any recursively-defined special function derivative bound.
 
 ## Difficulty calibration
-| Sorry | Expected | Actual | Notes |
-|-------|----------|--------|-------|
-| LCQFT 3 targets | medium/hard | trivial | Well-designed axioms make proofs 2-line |
-| redundancy_scales_linearly | hard | medium | Needed hypothesis fixes, then straightforward |
-| yosida_exp_contraction | hard | medium | Dissipative bound already established |
-| kraft_counting_lemma | hard | FALSE | Index-based K definition issue |
-| OS_cauchy_schwarz | hard | medium | Standard discriminant argument |
-| gram_eq_reducedDensity | hard | medium | Clean once partial trace identity available |
+- LCQFT 3 targets: rated medium/hard, actually trivial — well-designed axioms make proofs 2-line
+- `redundancy_scales_linearly`: rated hard, actually medium — needed hypothesis fixes, then straightforward
+- `yosida_exp_contraction`: rated hard, actually medium — dissipative bound already established
+- `kraft_counting_lemma`: rated hard, actually false — index-based K definition issue
+- `OS_cauchy_schwarz`: rated hard, actually medium — standard discriminant argument
+- `gram_eq_reducedDensity`: rated hard, actually medium — clean once partial trace identity available
 
 ## Files modified
 - `LCQFT.lean` (+39/-38) — 3 proofs, SORRY-FREE

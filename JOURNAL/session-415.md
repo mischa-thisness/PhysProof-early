@@ -78,7 +78,7 @@ but coercion-distinct forms (CLM vs LinearMap toFun), extracting the
 shared content as a named lemma often beats inlining the whole proof.
 The named lemma's signature pins the form expected by callers.
 
-## Audit
+## Session audit
 
 - `lake build`: clean (2470 jobs, ~1.7s incremental).
 - 0 errors. 1 minor docstring style warning fixed inline.

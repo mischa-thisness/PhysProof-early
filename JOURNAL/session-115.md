@@ -45,8 +45,8 @@ No sorry status changes this session.
 - **Pre-computed comparison lemmas for BF execution**: When `simp (config := { decide := true })` is the bottleneck, providing `@[simp]` lemmas for the specific UInt8/Int comparisons that arise reduces `decide` overhead. Pattern: identify the concrete values that appear during symbolic execution, pre-prove their comparisons by `decide` once, then `simp only` uses the lemma (O(1)) instead of re-running `decide` (expensive).
 
 ## Difficulty calibration
-- Dashboard data sync: Trivial (text edits) — matched expectation
-- GapCorrectnessComputation optimization: Hard — estimated Medium. The `tape : Int → UInt8` function field blocks all `native_decide` approaches. Required understanding Lean's `simp`/`decide` proof term generation model.
+- Dashboard data sync: rated trivial, actually trivial — matched expectation, text edits
+- GapCorrectnessComputation optimization: rated medium, actually hard — the `tape : Int → UInt8` function field blocks all `native_decide` approaches. Required understanding Lean's `simp`/`decide` proof term generation model.
 
 ## Files modified
 - `dashboard/src/lib/bundled-data.js` — 2 fixes (sorry count, BekensteinBound status)
@@ -57,5 +57,5 @@ No sorry status changes this session.
 ## How this connects to the mass gap
 The GapCorrectnessComputation file proves that the BF gap detector program correctly computes whether a finite spectrum has a gap. Build time optimization means faster iteration on the It from Bit chain — the computation track that grounds the mass gap in information theory.
 
-## What was strange or interesting
+## Formalization insights
 The `decide := true` config in Lean's `simp` tactic generates a full proof term for every conditional evaluation during symbolic BF execution. For 20-50 BF steps with ~5 conditionals each, that's ~100-250 proof terms — each involving `Int.decEq` or `UInt8.decEq` reduction chains. The cumulative proof term size grows quadratically. By pre-computing just 7 comparison lemmas (3 UInt8 + 4 UInt8 arithmetic), we short-circuit the entire decision procedure, turning O(n^2) proof term growth into O(n) lemma lookups. The 4x speedup from this tiny change reveals how much of Lean's compilation time is spent building proof terms nobody reads.

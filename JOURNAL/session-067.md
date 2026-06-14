@@ -1,7 +1,7 @@
 # Session 067 — 2026-03-18 (Parallel: 5 agents)
 
 ## Goal
-Fix build regression (stale assert_no_sorry guards from session 066), then parallel
+Fix build regression (stale `assert_no_sorry` guards from session 066), then parallel
 attack on 5 medium targets across 5 files. Full briefing ingestion completed (31K lines
 including Lean source snapshot).
 
@@ -75,7 +75,7 @@ phase 6.
 
 Scanner reconciliation: 119 open, 198 done (was 121/195 at session start)
 
-## Next session should
+## What should happen next
 1. Prove `bianchi_identity` — cleaner fderiv approach, still rated hard
 2. Prove `SU2_double_covers_SO3` — adjoint action construction
 3. Fill `mkRotationSU` helper sorrys (unitarity, det) — pure computation
@@ -84,13 +84,13 @@ Scanner reconciliation: 119 open, 198 done (was 121/195 at session start)
 
 ## What worked / what didn't
 - **Worked**: All 5 agents produced compilable results. 4/5 proved their target.
-- **Worked**: Leibniz integral rule approach for first_variation_formula — the key
+- **Worked**: Leibniz integral rule approach for `first_variation_formula` — the key
   Mathlib lemma `hasDerivAt_integral_of_dominated_loc_of_deriv_le` exists and works.
-- **Worked**: Simplicity argument for center_finite — the proof is only ~10 lines
+- **Worked**: Simplicity argument for `center_finite` — the proof is only ~10 lines
   once you know the Mathlib path (centralizer closed, commGroupOfCenterEqTop).
-- **Worked**: Concrete matrix constructions for fundamentalRepSU_irreducible —
+- **Worked**: Concrete matrix constructions for `fundamentalRepSU_irreducible` —
   diagonal matrices and rotation matrices are natural building blocks.
-- **Didn't work**: transferMatrix_positive requires spectral square root, which
+- **Didn't work**: `transferMatrix_positive` requires spectral square root, which
   needs L² infrastructure not yet formalized.
 - **Note**: Adding T2Space to CompactSimpleLieGroup is a typeclass change that
   propagates to all instances. Worked cleanly because all instances (SU, SO, G2, E8)
@@ -128,16 +128,16 @@ All modified files: standard axioms only {propext, Classical.choice, Quot.sound,
 2. Learn page diagram feedback — not addressed this session (proof-focused)
 
 ## Files modified
-- PhysProof/Algebra/LieGroup/CompactSimple.lean — center_finite proved, T2Space added (+59/-9)
-- PhysProof/Physics/Classical/Lagrangian.lean — first_variation_formula proved, file sorry-free (+133/-8)
-- PhysProof/Algebra/LieGroup/Representations.lean — fundamentalRepSU_irreducible proved (+283/-10)
-- PhysProof/Targets/SpectralGapUndecidability.lean — finite_lattice_gap_decidable proved (+41/-13)
+- PhysProof/Algebra/LieGroup/CompactSimple.lean — `center_finite` proved, T2Space added (+59/-9)
+- PhysProof/Physics/Classical/Lagrangian.lean — `first_variation_formula` proved, file sorry-free (+133/-8)
+- PhysProof/Algebra/LieGroup/Representations.lean — `fundamentalRepSU_irreducible` proved (+283/-10)
+- PhysProof/Targets/SpectralGapUndecidability.lean — `finite_lattice_gap_decidable` proved (+41/-13)
 - PhysProof/Physics/QFT/Constructive/TransferMatrix.lean — 2 helper lemmas (+59/-13)
 - PhysProof/Targets/DigitalPhysicsBootstrap.lean — noncomputable fix
 - scripts/sorry-scan.sh — phase range fix
-- 8 files: stale assert_no_sorry guards removed
+- 8 files: stale `assert_no_sorry` guards removed
 
-## The strange thing we learned
+## Formalization insights
 Our `CompactSimpleLieGroup.simple` definition (no proper non-trivial closed normal
 subgroups) is stronger than the standard definition in Lie group theory (no proper
 non-trivial CONNECTED closed normal subgroups). The standard definition allows finite

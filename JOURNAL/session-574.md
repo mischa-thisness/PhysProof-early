@@ -71,7 +71,7 @@ genuine + 20 specified + 67 axiom-discharged + 1 vacuous) · 3 stuck**.
   raw-snapshot dir (the auto-mode classifier correctly blocked an `rm -rf` of
   an untracked dir I didn't create) — gitignored the `.forensic-*/` pattern
   instead and flagged it for Mischa. I did not add `@dashboard` headers to the
-  3 orphan modules (SignedRiesz, CybenkoLemma1, KillingForm) to avoid a 30-min
+  3 orphan modules (`SignedRiesz`, `CybenkoLemma1`, `KillingForm`) to avoid a 30-min
   Lean rebuild this session; logged as a follow-up.
 
 ## Proof patterns discovered
@@ -90,10 +90,10 @@ genuine + 20 specified + 67 axiom-discharged + 1 vacuous) · 3 stuck**.
 ## Difficulty calibration
 
 - The 8 open sorrys are all honest `_unconditional` witness-depth companions:
-  5 SheafOfSorries (Nonempty-of-opaque-axiom — genuinely unprovable without
-  in-house Čech/Alexandrov cohomology), horizontalLift (smooth-manifold
-  `mfderiv` refactor, charter Layer 4, ~900 LOC), haagKastler LCQFT
-  (unstatable-shallow), latticeGap (tractable-but-hollow, disciplined-not-to-
+  5 `SheafOfSorries` (Nonempty-of-opaque-axiom — genuinely unprovable without
+  in-house Čech/Alexandrov cohomology), `horizontalLift` (smooth-manifold
+  `mfderiv` refactor, charter Layer 4, ~900 LOC), `haagKastler` LCQFT
+  (unstatable-shallow), `latticeGap` (tractable-but-hollow, disciplined-not-to-
   close). The attackable pool is effectively dry → build-queue construction is
   the next-session default.
 
@@ -131,7 +131,7 @@ its real state — the honesty discipline applied to its own externalia.
 
 - Strengthen `latticeGapSurvivesContinuumLimit_unconditional`'s signature; add
   the sorried-conclusion vacuity linter.
-- Add `@dashboard` headers to SignedRiesz / CybenkoLemma1 / KillingForm.
+- Add `@dashboard` headers to `SignedRiesz` / `CybenkoLemma1` / `KillingForm`.
 - Fix `dashboard-yaml-lint.sh` (the `-/` block terminator false positives +
   the phase-11 / `millennium` / `permanent` / `medium-hard` vocabulary gaps).
 - Fix the `session_end` "0 open, 0 done" superend recap-counting bug.
@@ -150,11 +150,11 @@ its real state — the honesty discipline applied to its own externalia.
 - Proved (genuine): 0 (by design — scaffolding/accuracy session)
 - OTS autopilot: root cause fixed (spawn-default + fresh-session + escalation
   + full ots-resume clear + work-signal gate confirmed)
-- Infrastructure fixes: emit.sh JSON-bleed, supersession data-regen
+- Infrastructure fixes: `emit.sh` JSON-bleed, supersession data-regen
   (paradigm + benchmark)
-- Docs corrected: README.md, CLAUDE.md, docs/STRATEGY.md numbers, restored
-  docs/FRONTIER-RESEARCH.md (3 dead refs resolved)
-- Glossary: +28 terms (autopilot/ops + extended physics) in glossary.js +
+- Docs corrected: `README.md`, `CLAUDE.md`, `docs/STRATEGY.md` numbers, restored
+  `docs/FRONTIER-RESEARCH.md` (3 dead refs resolved)
+- Glossary: +28 terms (autopilot/ops + extended physics) in `glossary.js` +
   DASHBOARD-GLOSSARY.md + nav + changelog
 - Dashboard: 12 stale prose literals corrected (timeline 451→811, claims
   23/21/21-open→live, experiments 198→199, nodes 137→graph-wide,

@@ -6,28 +6,28 @@ Two-part session: (1) integrate formalization insights from session 133 — add 
 ## What we proved
 
 ### Infrastructure (Orchestrator)
-- **18th integrity dimension**: `scripts/vacuous-axiom-audit.py` — detects bare Prop fields in structures. Found 9 structures with 25 bare Prop fields (5 critical). Wired into Makefile, start-session.sh, end-session.sh, CLAUDE.md, journal template.
-- Fixed 4 assert_no_sorry guards for transitively sorry'd theorems
-- Applied 4 difficulty calibrations (simply_connected→mathlib-blocker, transferMatrix_positive→infrastructure-blocker, integralBounded_adjoint→medium, multiStepSimulation→medium)
+- **18th integrity dimension**: `scripts/vacuous-axiom-audit.py` — detects bare Prop fields in structures. Found 9 structures with 25 bare Prop fields (5 critical). Wired into `Makefile`, `start-session.sh`, `end-session.sh`, `CLAUDE.md`, journal template.
+- Fixed 4 `assert_no_sorry` guards for transitively sorry'd theorems
+- Applied 4 difficulty calibrations (`simply_connected`→mathlib-blocker, `transferMatrix_positive`→infrastructure-blocker, `integralBounded_adjoint`→medium, `multiStepSimulation`→medium)
 - Updated Known Audit Findings in CLAUDE.md with session 133 results
 
 ### Agent 1: SpectralMeasure.lean
-- `integralLinearMap.map_add'` — PROVED (20 lines). CLM linearity + CauchySeq from domain + tendsto_nhds_unique.
+- `integralLinearMap.map_add'` — PROVED (20 lines). CLM linearity + `CauchySeq` from domain + `tendsto_nhds_unique`.
 - `integralLinearMap.map_smul'` — PROVED (20 lines). Same pattern with scalar multiplication.
 
 ### Agent 7: GaussianMeasure.lean
-- `cameronMartinDensity_measurable` — PROVED (4 lines). ENNReal.ofReal composed with Real.exp composed with measurable inner product. Added SecondCountableTopology hypothesis.
+- `cameronMartinDensity_measurable` — PROVED (4 lines). `ENNReal.ofReal` composed with `Real.exp` composed with measurable inner product. Added `SecondCountableTopology` hypothesis.
 
 ### Agent 8: MassGapFromOS.lean
 - `ym_exponential_decay` — PROVED (4 lines). Trivial vacuum S₂=0 makes exponential decay immediate.
 - `ym_os_nontrivial` — REMOVED (false statement: zero-field theory is counterexample).
 
 ### Agent 6: MassGapFromLattice.lean
-- 3 sorry-free sSup helper lemmas (sSup_pos_of_mem_pos, sSup_sdiff_pos, sSup_sdiff_singleton_lt_of_bound)
+- 3 sorry-free sSup helper lemmas (`sSup_pos_of_mem_pos`, `sSup_sdiff_pos`, `sSup_sdiff_singleton_lt_of_bound`)
 - 3 spectral theorems decomposed into precise sorry'd hypotheses + proved conclusions
 
 ## What we advanced but didn't complete
-- **Agent 4 (Connection)**: All targets blocked by missing SmoothManifoldWithCorners infrastructure. parallelTransport_const_loop mislabeled as trivial — actually blocked by sorry'd horizontalLift_exists.
+- **Agent 4 (Connection)**: All targets blocked by missing `SmoothManifoldWithCorners` infrastructure. `parallelTransport_const_loop` mislabeled as trivial — actually blocked by sorry'd `horizontalLift_exists`.
 - **Agents 2,3,5,9,12**: Rate limited (429 errors) before making progress.
 - **Agents 10,11**: Still running at close-out (CompactSimple, StonesTheorem), no commits yet — likely also rate-limited.
 
@@ -63,23 +63,23 @@ Two-part session: (1) integrate formalization insights from session 133 — add 
 Scanner: 126 open, 473 done (+4 done, -1 removed)
 
 ## What should happen next
-1. **Scalar PVM measure construction** — THE root cause blocking all SpectralMeasure progress. Construct μ_{x,y}(S) = ⟨x, E(S)y⟩ as MeasureTheory.Measure.
-2. **bosonSymInner double-quotient lift** — 4-step plan documented, ~100 lines
-3. **null_determines_tensor** — ~200 lines coordinate linear algebra, unblocks Jacobson completely
+1. **Scalar PVM measure construction** — THE root cause blocking all SpectralMeasure progress. Construct μ_{x,y}(S) = ⟨x, E(S)y⟩ as `MeasureTheory.Measure`.
+2. **`bosonSymInner` double-quotient lift** — 4-step plan documented, ~100 lines
+3. **`null_determines_tensor`** — ~200 lines coordinate linear algebra, unblocks Jacobson completely
 4. **Retry rate-limited agents** in next session (5 agents lost to 429s)
 
 ## What worked / what didn't
 - **Worked**: 18th integrity dimension caught 9 vacuous axiomatizations invisible to all prior 17 checks
-- **Worked**: integralLinearMap.map_add/smul proved after map_add/smul infrastructure was in place from session 133
-- **Worked**: ym_exponential_decay was trivially provable once the statement bug was fixed (session 133)
+- **Worked**: `integralLinearMap.map_add'`/`map_smul'` proved after map_add/smul infrastructure was in place from session 133
+- **Worked**: `ym_exponential_decay` was trivially provable once the statement bug was fixed (session 133)
 - **Didn't work**: Rate limits killed 6 out of 12 agents. Heavy parallel sessions consume API budget faster than single-agent work.
-- **Lesson**: Stale worktree branches from prior sessions can contaminate merges — always check for phantom imports in PhysProof.lean after merging.
+- **Lesson**: Stale worktree branches from prior sessions can contaminate merges — always check for phantom imports in `PhysProof.lean` after merging.
 
 ## Proof patterns discovered
-- **Stale worktree contamination**: When merging agent branches, stale worktrees from prior sessions may add imports to PhysProof.lean for files that don't build. Always diff PhysProof.lean against pre-merge state and revert phantom imports.
+- **Stale worktree contamination**: When merging agent branches, stale worktrees from prior sessions may add imports to `PhysProof.lean` for files that don't build. Always diff `PhysProof.lean` against pre-merge state and revert phantom imports.
 
 ## Difficulty calibration
-- `parallelTransport_const_loop`: rated trivial, actual blocked-by-sorry (parallelTransport uses horizontalLift_exists.choose which is sorry'd)
+- `parallelTransport_const_loop`: rated trivial, actual stuck (`parallelTransport` uses `horizontalLift_exists.choose` which is sorry'd)
 - `cameronMartinDensity_measurable`: rated medium, actual easy (4 lines)
 - `ym_exponential_decay`: rated very-hard, actual trivial (4 lines — the trivial vacuum makes it immediate)
 

@@ -13,7 +13,7 @@ Lean comment-nesting trap with concrete counterexample, fix recipe
 (symmetric `±` notation or whitespace), and detection signal
 ("unterminated comment" build error). Single 2-line addition.
 
-## What we changed
+## What we advanced
 
 * **`docs/GOTCHAS.md` item 13** — pinned the Lean comment-nesting
   trap. Documents that:
@@ -41,7 +41,7 @@ Lean comment-nesting trap with concrete counterexample, fix recipe
   audit-discipline is what keeps the housekeeping iterations from
   expanding into churn.
 
-## Carry-forward to next iteration
+## What should happen next
 
 1. **General PL-to-2-layer encoding for `relu_squaring_of_yarotsky`** —
    the leveraged structural target. Iter 1 (`_k3`) + iter 3

@@ -20,7 +20,7 @@ existential), Clebsch (opaque-type architecture-blocked). Open 8→7
 
 ## What we proved
 
-* **`GaussianCharFunctionHolds.placeholder_unconditional`** (CLOSED) — for
+- **`GaussianCharFunctionHolds.placeholder_unconditional`** (CLOSED) — for
   any finite-dimensional real Hilbert space `H` with PSD-self-adjoint
   covariance operator, there exists a Gaussian probability measure
   realising the closed-form characteristic function
@@ -28,23 +28,23 @@ existential), Clebsch (opaque-type architecture-blocked). Open 8→7
   across 5 sorry-free building blocks — the bridge from `(mean, cov)`
   data on `H` to the matrix `(μ, S)` data consumed by Mathlib's
   `multivariateGaussian`, plus the pullback + charFun naturality.
-* **`covarianceMatrix b cov : Matrix ι ι ℝ`** with entries
+- **`covarianceMatrix b cov : Matrix ι ι ℝ`** with entries
   `⟪b i, cov (b j)⟫` for any orthonormal basis `b` and continuous
   endomorphism `cov`.
-* **`covarianceMatrix_isHermitian`** — IsHermitian under operator
+- **`covarianceMatrix_isHermitian`** — IsHermitian under operator
   self-adjointness; 7 LOC via `Matrix.IsHermitian.ext` +
   `real_inner_comm`.
-* **`covarianceMatrix_posSemidef`** — PosSemidef under operator
+- **`covarianceMatrix_posSemidef`** — PosSemidef under operator
   positivity; lifted-vector `v := ∑ x_i • b_i ∈ H` reducing matrix
   quadratic form to operator quadratic form. ~30 LOC.
-* **`covarianceMatrix_quadratic_eq`** — the matrix-quadratic =
+- **`covarianceMatrix_quadratic_eq`** — the matrix-quadratic =
   operator-quadratic identity at the lifted vector. Extracted from
   the PSD proof; reusable for any operator-to-matrix translation.
-* **`gaussianMeasureOnH b m S`** — the pullback Gaussian measure on
+- **`gaussianMeasureOnH b m S`** — the pullback Gaussian measure on
   `H` from `multivariateGaussian m S` via `b.repr.symm`.
-* **`gaussianMeasureOnH_isProbabilityMeasure`** — instance, via
+- **`gaussianMeasureOnH_isProbabilityMeasure`** — instance, via
   `Measure.isProbabilityMeasure_map` + `Continuous.aemeasurable`.
-* **`relu_squaring_of_yarotsky_k2`** (partial retirement) — the
+- **`relu_squaring_of_yarotsky_k2`** (partial retirement) — the
   k=2 case of the main `relu_squaring_of_yarotsky` target; 4-hidden-
   unit 2-layer ReLU MLP encoding `M/2 · |x| + M · relu(|x| − M/2) =
   M² · g(|x|/M)` where `g` is a piecewise-linear approximation of
@@ -170,24 +170,20 @@ side PL-to-MLP lemma not yet present.
 ## Difficulty calibration
 
 * `theorem GaussianCharFunctionHolds.placeholder_unconditional`:
-  briefing rated `unknown`, actually MEDIUM-HARD (~250 LOC, 4
+  briefing rated unknown, actually MEDIUM-HARD (~250 LOC, 4
   iterations). Mathlib infrastructure (`multivariateGaussian` +
   `charFun_multivariateGaussian` + `OrthonormalBasis` + `Measure.map`
   + `LinearIsometryEquiv.inner_map_*`) made the bridge mechanical
   once the decomposition was identified. The hard part was
   identifying the decomposition; the closure itself was ~80 LOC of
   rewrite chains.
-* `theorem KraftInequalityHolds.placeholder_unconditional`: rated
-  `unknown`, actually FALSE STATEMENT — the hypothesis is too weak
+* `theorem KraftInequalityHolds.placeholder_unconditional`: rated unknown, actually FALSE STATEMENT — the hypothesis is too weak
   to derive the conclusion. Verified by counterexample at iter 1.
-* `theorem truncation_eigenvalue_upper_bound_unconditional`: rated
-  `hard`, actually VACUOUS — `∃ lam, lam = X` is trivially provable.
+* `theorem truncation_eigenvalue_upper_bound_unconditional`: rated hard, actually VACUOUS — `∃ lam, lam = X` is trivially provable.
   Statement needs reformulation, not proof effort.
-* `theorem clebschGordanDecomp_unconditional`: rated `unknown`,
-  actually ARCHITECTURE-BLOCKED — opaque type cannot be inhabited
+* `theorem clebschGordanDecomp_unconditional`: rated unknown, actually ARCHITECTURE-BLOCKED — opaque type cannot be inhabited
   without SU(2)-rep infrastructure.
-* `theorem relu_squaring_of_yarotsky`: rated `unknown` for general
-  case, actually MEDIUM (~150–300 LOC) for general; partial
+* `theorem relu_squaring_of_yarotsky`: rated unknown for general case, actually MEDIUM (~150–300 LOC) for general; partial
   retirements `_kN` are each ~100–200 LOC.
 
 ## Literature
@@ -281,7 +277,7 @@ axiom for that slice. The active-surface shrinkage matches the
 session-346-iter-13 small-`n` case-split programme — same axiom,
 smaller dependency graph.
 
-## What's next
+## What should happen next
 
 Iter 7+ candidates after this session ends:
 

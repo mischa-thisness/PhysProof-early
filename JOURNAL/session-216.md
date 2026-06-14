@@ -16,16 +16,16 @@ Nothing. This was a cleanup session.
 
 Session 215's autonomous loop left three active threads:
 
-1. **fermionSectorCore API port** — Agent validated the full fermion inner
-   product approach (Gram determinant via AlternatingMap) in a worktree, but
-   the code has ~10 Mathlib v4.30 API mismatches (updateColumn vs updateCol,
-   Function.update signature changes, conjTranspose notation). Ready to port.
+1. **`fermionSectorCore` API port** — Agent validated the full fermion inner
+   product approach (Gram determinant via `AlternatingMap`) in a worktree, but
+   the code has ~10 Mathlib v4.30 API mismatches (`updateColumn` vs `updateCol`,
+   `Function.update` signature changes, `conjTranspose` notation). Ready to port.
 
-2. **re_inner_nonneg via Schur product** — Strategy identified (Hadamard
+2. **`re_inner_nonneg` via Schur product** — Strategy identified (Hadamard
    product of PSD Gram matrices) but requires formalizing Schur product
    theorem from scratch (~30 lines for the core lemma).
 
-3. **spectralPVM construction** — Mathlib CFC provides all pieces but no
+3. **`spectralPVM` construction** — Mathlib `CFC` provides all pieces but no
    pre-built PVM exists. Assembly estimated at ~200 lines.
 
 ## What worked / what didn't
@@ -41,10 +41,10 @@ crashed, leaving an unclean state.
 
 Carried forward from session 215:
 
-1. **Fix fermion API (10 calls):** Port fermionSectorCore to Mathlib v4.30 API
-2. **Prove re_inner_nonneg via Schur product:** Build Matrix.hadamard_posSemidef
+1. **Fix fermion API (10 calls):** Port `fermionSectorCore` to Mathlib v4.30 API
+2. **Prove `re_inner_nonneg` via Schur product:** Build `Matrix.hadamard_posSemidef`
 3. **Fix build errors:** Session 217 start detected 5 build errors
-4. **spectralPVM construction:** CFC + Riesz-Markov assembly (~200 lines)
+4. **`spectralPVM` construction:** `CFC` + Riesz-Markov assembly (~200 lines)
 
 ## Sorry status changes
 

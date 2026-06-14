@@ -137,7 +137,7 @@ Scanner: 122 open, 209 done (+3 from session start 206, +12 resolved today inclu
 - PhysProof/Physics/QFT/Axioms/Reconstruction.lean — bilinear_left/right proved (+156/-9)
 - PhysProof/Targets/MassGapFromOS.lean — ymOSTheory.schwinger_linear (+3)
 
-## The strange thing we learned
+## Formalization insights
 The exponential map exp : su(n) → SU(n) has been a persistent blocker because Mathlib
 lacks Jacobi's formula det(exp A) = exp(tr A). But the spectral theorem for Hermitian
 matrices DOES exist in Mathlib, and iX is Hermitian when X is skew-Hermitian. So we

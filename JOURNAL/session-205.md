@@ -232,7 +232,7 @@ gap (no `liftAddHom`-style helper for *conjugate*-multilinear maps).
    liftAddHom strategy analysis. Agent R. 49 insertions, 14
    deletions. Annotation only.
 
-## Next session (iteration 7)
+## What should happen next
 
 1. **The `liftAddHom` Fock space play**, if budget allows. ~30-min
    focused session: take agent R's hand-verified 5-condition

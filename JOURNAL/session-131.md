@@ -18,7 +18,7 @@ Fix SpectralMeasure critical path architecture + parallel proofs across 8 files.
 - Net result: -2 sorrys in file, 1 new consolidated sorry in `integralBounded` (the honest location for measure-theoretic convergence).
 
 ### Agent 2: CompactSimple.lean (SU(2) simplicity)
-- **`su2_simple`** — PROVED! ~80 lines. SU(2) simplicity via double cover SU(2)→SO(3). Key: N ≤ ker(ρ) contradicts connected+infinite; finite index N contradicts connected_group_no_proper_finite_index.
+- **`su2_simple`** — PROVED! ~80 lines. SU(2) simplicity via double cover SU(2)→SO(3). Key: N ≤ ker(ρ) contradicts connected+infinite; finite index N contradicts `connected_group_no_proper_finite_index`.
 - **`instCompactSimpleLieGroupSU.simple`** for n=2 — filled via `su2_simple`.
 - **`SOSimple.simple`** for n=3 — filled via `so3_no_proper_normal_subgroup`.
 - **`so3_trace_doubling`** — REMOVED (dead code, -1 sorry).
@@ -88,7 +88,7 @@ Fix SpectralMeasure critical path architecture + parallel proofs across 8 files.
 Scanner: 126 open, 458 done (+7 net this session)
 
 ## What should happen next
-1. **Expose integralBounded's internal hconv** — Either add a public accessor or restructure so norm_integralBounded_le can use norm_pvmIntegralMap_le directly.
+1. **Expose `integralBounded`'s internal hconv** — Either add a public accessor or restructure so `norm_integralBounded_le` can use `norm_pvmIntegralMap_le` directly.
 2. **SU(n) simplicity for n≥3** — Block embedding strategy using SU(2) (now proved) as base case.
 3. **character_orthogonality** — Bochner integral construction for averaged intertwiner (~150-250 lines).
 4. **TuringComplete frame clauses** — Add tape preservation to 7 dispatch block theorems.
@@ -103,18 +103,16 @@ Scanner: 126 open, 458 done (+7 net this session)
 - **Lesson**: When two agents modify the same file's API, the merge can introduce semantic mismatches even when git merges cleanly
 
 ## Proof patterns discovered
-- **Double cover simplicity transfer**: If ρ: G →* H is surjective with finite kernel, G connected, and H is simple, then G is simple. Proof: N◁G maps to ρ(N)◁H, which is ⊥ or ⊤. Case ⊥: N ≤ ker(ρ) is finite, but G connected+infinite forces N=⊥. Case ⊤: G/N finite, but connected_group_no_proper_finite_index forces N=G.
-- **Convergence hypothesis threading**: When a definition uses limUnder that needs convergence, add the convergence as an explicit parameter rather than proving it inline. Then consolidate the single sorry at the point where the definition is constructed (integralBounded), not at 3 internal points.
+- **Double cover simplicity transfer**: If ρ: G →* H is surjective with finite kernel, G connected, and H is simple, then G is simple. Proof: N◁G maps to ρ(N)◁H, which is ⊥ or ⊤. Case ⊥: N ≤ ker(ρ) is finite, but G connected+infinite forces N=⊥. Case ⊤: G/N finite, but `connected_group_no_proper_finite_index` forces N=G.
+- **Convergence hypothesis threading**: When a definition uses `limUnder` that needs convergence, add the convergence as an explicit parameter rather than proving it inline. Then consolidate the single sorry at the point where the definition is constructed (`integralBounded`), not at 3 internal points.
 
 ## Difficulty calibration
-| Sorry | Expected | Actual | Notes |
-|-------|----------|--------|-------|
-| su2_simple | hard | hard | 80 lines, clean algebraic chain |
-| densityOperator_equiv_MState | medium | easy | 12 lines, clean Mathlib bridge |
-| norm_pvmIntegralMap_le | unknown | medium | le_of_tendsto' pattern |
-| transferMatrix_largestEigenvalue | hard | easy | sSup definition |
-| fourierTransform | hard | unfixable | Type bug (removed) |
-| stepApprox_prodInd_eventually_eq | unknown | medium | Dyadic sample point argument |
+- `su2_simple`: rated hard, actually hard — 80 lines, clean algebraic chain
+- `densityOperator_equiv_MState`: rated medium, actually easy — 12 lines, clean Mathlib bridge
+- `norm_pvmIntegralMap_le`: rated unknown, actually medium — le_of_tendsto' pattern
+- `transferMatrix_largestEigenvalue`: rated hard, actually easy — sSup definition
+- `fourierTransform`: rated hard, actually impossible — type bug (removed)
+- `stepApprox_prodInd_eventually_eq`: rated unknown, actually medium — dyadic sample point argument
 
 ## Files modified
 - `PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean` (+72, -35) — architecture fix + public API
@@ -131,5 +129,5 @@ Scanner: 126 open, 458 done (+7 net this session)
 ## How this connects to the mass gap
 The SpectralMeasure architecture fix (adding convergence hypothesis to pvmIntegralMap chain) is the most important structural change — it cleanly separates the convergence requirement from the definition, consolidating one sorry at the mathematically honest location (general bounded f convergence). The public API change unblocks SpectralTheorem proofs. SU(2) simplicity feeds into the CompactSimpleLieGroup infrastructure used by the gauge group structure of Yang-Mills. The QuantumInfoBridge being sorry-free means all Lean-QuantumInfo results (SSA, CPTP maps) can now flow into PhysProof's density operator framework.
 
-## What was strange or interesting
+## Formalization insights
 The most elegant finding was that SU(2) simplicity follows from SO(3) simplicity via a purely topological argument — no representation theory needed. The double cover SU(2) → SO(3) with kernel Z₂ means any proper normal subgroup is either in the kernel (finite, contradicts connected+infinite) or has finite index (contradicts connected groups having no proper finite-index normal subgroups). The fact that this is a 3-step chain from a purely algebraic result (SO(3) simplicity via Chebyshev doubling) through topology (connected = no finite subgroups) is a beautiful example of how algebra, topology, and geometry interact.

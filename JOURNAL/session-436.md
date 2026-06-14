@@ -92,7 +92,7 @@ Short session. The cumulative s434/s435/s436 arc has now produced
 substantial coverage: continuity surface, first derivative at 0,
 shifted-orbit construction, and notational restatements.
 
-## Next session
+## What should happen next
 
 The major remaining target is the general-`t` derivative. With the
 shifted orbit in place, the proof structure is well-defined but

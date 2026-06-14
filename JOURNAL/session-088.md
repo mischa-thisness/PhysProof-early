@@ -91,14 +91,12 @@ Scanner: 119 open, 319 done
 - **Permutation construction via bijectivity**: For finite types, inject → biject via `Finite.injective_iff_bijective`, then `Equiv.ofBijective`. Apply: reindexing symmetric tensor products.
 
 ## Difficulty calibration
-| Target | Expected | Actual |
-|--------|----------|--------|
-| annihilationOnPiTensor_respects | medium | medium |
-| exists_maximizing_seq | medium | medium |
-| pointer_states_minimize_entropy | medium | medium (but needed 3 new defs) |
-| born_rule_from_algorithmic_probability | medium | trivial (2 lines!) |
-| hille_yosida | hard | hard (decomposed) |
-| singleStepSimulation | hard | very-hard (compiler bug found) |
+- `annihilationOnPiTensor_respects`: rated medium, actually medium
+- `exists_maximizing_seq`: rated medium, actually medium
+- `pointer_states_minimize_entropy`: rated medium, actually medium (but needed 3 new defs)
+- `born_rule_from_algorithmic_probability`: rated medium, actually trivial (2 lines!)
+- `hille_yosida`: rated hard, actually hard (decomposed)
+- `singleStepSimulation`: rated hard, actually very-hard (compiler bug found)
 
 ## Files modified
 - PhysProof/Physics/QFT/FreeField/FockSpace.lean — annihilationOnPiTensor_respects

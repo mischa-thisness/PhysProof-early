@@ -108,7 +108,7 @@ claim is a charter-derived metric.
    other docs assert numerical consistency conditions, they should
    also be tracked.
 
-## Audit
+## Session audit
 
 - `make build-queue ARGS=--axioms`: 31 L2 items (post iter-1 + iter-2).
 - `python3 scripts/check-doc-freshness.py`: "All doc files pass

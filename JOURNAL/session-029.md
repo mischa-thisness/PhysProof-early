@@ -15,7 +15,7 @@ Continue batch easy sorrys (maxwellAction, FockSpace, Curvature cluster) and beg
   - Final construction (hard — CFC.rpow for C^{1/2}, composition T ∘ C^{1/2}, boundedness + self-adjointness)
 - Turned 1 monolithic sorry into 3 well-typed targeted sorrys with clear proof strategies
 
-## The strange thing we learned today
+## Formalization insights
 You can't define a function on a type that doesn't exist yet.
 
 That sounds obvious, but here's the twist: in Lean 4, you can declare a type as `opaque BoseFockSpace := sorry` — meaning "this type exists, trust me, but I won't tell you what it is." The type checker accepts this. You can even write type signatures involving it. But you can NEVER define a function that actually computes anything on it, because there are no constructors, no pattern matching, no way in.
@@ -58,7 +58,7 @@ Today we confirmed the oracle works at `z = i` (imaginary energy, always calm fo
 - **Didn't work:** Curvature.lean cluster — all depend on placeholder types with no algebraic structure
 - **Key insight:** ~15 of 36 "easy/trivial" sorrys are actually blocked by opaque types or missing infrastructure
 
-## Next session should
+## What should happen next
 1. Fill `hC_sa` (C is self-adjoint) — prove R(z)* = R(z-bar) for self-adjoint T
 2. Fill `hC_pos` (C is positive) — use R(-i)* = R(i) to show <x, Cx> = ||R(i)x||^2
 3. Tackle CFC.rpow application for C^{1/2}

@@ -13,7 +13,7 @@ missed axiom-count drift; heartbeat 117 — Mischa's "axiom trust" override
 fired despite LAND verdict). Was today's LAND verdict honest, or was it
 hiding signal the classifier doesn't see?
 
-## What we did
+## What we advanced
 
 **Independent verification across three instruments.**
 
@@ -75,7 +75,7 @@ classifier bug, not LAND. Today the classifier is right.
 ## What we did NOT do
 
 We did **not**:
-- Cycle a second iteration. Per `session-loop.sh check_regime`, the
+- Cycle a second iteration. Per `session-loop.sh`'s `check_regime`, the
   loop terminates on `regime=LAND` precisely to prevent zero-commit
   padding.
 - Edit `regime-detect.py` to add the new signals from
@@ -121,7 +121,7 @@ holding.*
 
 Prepended to `Claude.Nature.md` as part of session close-out.
 
-## What next session should expect
+## What should happen next
 
 - Cold-cycle returns LAND again unless: (a) Mischa provides a
   directive override, (b) Mathlib v4.31 lands `CompleteSpace` for

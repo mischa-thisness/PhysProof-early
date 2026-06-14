@@ -83,17 +83,17 @@ Scanner: 118 open (-5 net from session 149), 523 done (+3)
 - **Vacuously false predicate detection**: When a predicate P(x) is provably false for all x, any theorem with hypothesis P(x) is vacuously true but useless. Check: can P be instantiated at all? If not, the theorem needs statement revision.
 
 ## Difficulty calibration
-- `norm_sq_truncIntegral_diff`: rated easy, was EASY — 5 lines with ring
-- `cauchySeq_truncIntegrals`: rated easy-medium, was MEDIUM — monotone+bounded→Cauchy transfer needed careful metric space reasoning
-- `norm_integralBounded_le`: rated medium, was MEDIUM — needed definition chain unfolding
-- `bit_implies_it` strengthening: rated medium, was EASY (statement fix) + HARD (new proof)
-- `spectralUnitaryGroup_inner_continuous`: rated medium, was BLOCKED (private lemma access)
-- `sun_simple`: rated hard, was HARD — topological part proved, algebraic core blocked
+- `norm_sq_truncIntegral_diff`: rated easy, actually EASY — 5 lines with ring
+- `cauchySeq_truncIntegrals`: rated easy-medium, actually MEDIUM — monotone+bounded→Cauchy transfer needed careful metric space reasoning
+- `norm_integralBounded_le`: rated medium, actually MEDIUM — needed definition chain unfolding
+- `bit_implies_it` strengthening: rated medium, actually EASY (statement fix) + HARD (new proof)
+- `spectralUnitaryGroup_inner_continuous`: rated medium, actually BLOCKED (private lemma access)
+- `sun_simple`: rated hard, actually HARD — topological part proved, algebraic core blocked
 
 ## Literature
-- **Spectral integral Cauchy sequence**: Reed & Simon Vol I, Theorem VIII.4. ‖T_m x - T_n x‖² = ∫_{n<|f|≤m} |f|² dμ_x. Our proof bypasses the measure-theoretic route via the orthogonality identity.
-- **Compact group simplicity**: Bröcker & tom Dieck, Ch. IV. PSU(n) simplicity via Lie algebra simplicity (A_{n-1} root system is irreducible).
-- **Schnorr's theorem**: Li & Vitányi, Ch. 2. MLRandom ↔ incompressible. Our formalization reveals the definition of MLRandom is vacuously false for all sequences — a genuine gap in the formalization, not in the mathematics.
+- **Spectral integral Cauchy sequence**: Reed & Simon Vol I (1972), Theorem VIII.4. ‖T_m x - T_n x‖² = ∫_{n<|f|≤m} |f|² dμ_x. Our proof bypasses the measure-theoretic route via the orthogonality identity.
+- **Compact group simplicity**: Bröcker & tom Dieck (1985), Ch. IV. PSU(n) simplicity via Lie algebra simplicity (A_{n-1} root system is irreducible).
+- **Schnorr's theorem**: Li & Vitányi, 3rd ed. (2008), Ch. 2. MLRandom ↔ incompressible. Our formalization reveals the definition of MLRandom is vacuously false for all sequences — a genuine gap in the formalization, not in the mathematics.
 
 ## Formalization vs. textbook
 - **Private lemma access control**: Lean's `private` keyword creates artificial barriers between files. `cauchySeq_stepApprox_fixed` is proved but inaccessible from StonesTheorem.lean. Textbooks have no concept of "this lemma is proved but you can't use it from another chapter."

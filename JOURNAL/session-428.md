@@ -56,8 +56,9 @@ in iter-2's file docstring. The remaining steps:
 
 ## Difficulty calibration
 
-Predicted: rated EASY (~25 minutes for the partial-sum lemma plus
-the helper relaxation). Actual: ~25 minutes including one small
+`AnalyticOrbit.summable_complex_smul`: rated easy, actually easy —
+~25 minutes predicted for the partial-sum lemma plus the helper
+relaxation; actual ~25 minutes including one small
 elaborator friction — `t^n / fact_n • seq n` parses as `t^n / (fact_n • seq_n)`
 because `•` has higher precedence than `/`. Fix: explicit parens
 `(t^n / fact_n) • seq n`. 30-second fix once the error message

@@ -88,16 +88,14 @@ Parallel proof session targeting hard sorrys across 12 file-disjoint agents. Max
 - **Non-circular resolvent identity**: h(t) = 1 + z·rz(t) step decomposition avoids the circular dependency in the limit argument.
 
 ## Difficulty calibration
-| Target | Expected | Actual | Notes |
-|--------|----------|--------|-------|
-| exp_diff_quot_norm_le | medium | trivial | Mathlib has exact lemma |
-| deSitter_turning_point | medium | trivial | Pure algebra |
-| schmidt_decomposition_exists | hard | hard | 166 lines, needed eigenvalue insight |
-| massShellRestriction_nonzero | medium | hard | 96 lines, needed 3 helper constructions |
-| incompressible_implies_effective_random | medium | medium | Required new structure definition |
-| finite_lattice_gap_decidable | easy | hard | Needs computability infrastructure |
-| transferMatrix_positive | medium | very-hard | Blocked on Mathlib |
-| strongSubadditivity | hard | very-hard | Blocked on operator concavity |
+- `exp_diff_quot_norm_le`: rated medium, actually trivial — Mathlib has exact lemma
+- `deSitter_turning_point`: rated medium, actually trivial — pure algebra
+- `schmidt_decomposition_exists`: rated hard, actually hard — 166 lines, needed eigenvalue insight
+- `massShellRestriction_nonzero`: rated medium, actually hard — 96 lines, needed 3 helper constructions
+- `incompressible_implies_effective_random`: rated medium, actually medium — required new structure definition
+- `finite_lattice_gap_decidable`: rated easy, actually hard — needs computability infrastructure
+- `transferMatrix_positive`: rated medium, actually very-hard — blocked on Mathlib
+- `strongSubadditivity`: rated hard, actually very-hard — blocked on operator concavity
 
 ## Files modified
 - `PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean` (+10/-12)

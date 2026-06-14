@@ -20,12 +20,12 @@ they need PR-grade reformulation, not autonomous-loop work.
 
 ## What we proved
 
-* **`relu_pos_neg_offset`** (helper, lifted public) — for any
+- **`relu_pos_neg_offset`** (helper, lifted public) — for any
   threshold `c ≥ 0`, `relu(x − c) + relu(−x − c) = relu(|x| − c)`.
   The companion to the existing `relu_add_relu_neg` (which is the
   `c = 0` special case). Used 3× in `_k3`'s pos-neg pair collapse.
 
-* **`relu_squaring_of_yarotsky_k3`** (partial retirement, sorry-free)
+- **`relu_squaring_of_yarotsky_k3`** (partial retirement, sorry-free)
   — the `k = 3` case of the main `relu_squaring_of_yarotsky` target.
   Construction: an 8-hidden-unit 2-layer ReLU MLP whose output equals
 
@@ -44,7 +44,7 @@ they need PR-grade reformulation, not autonomous-loop work.
   Classical.choice, Quot.sound]` only — no project-specific axioms,
   no sorry.
 
-* **Build fix** — two stylelint errors in StonesTheorem.lean
+- **Build fix** — two stylelint errors in StonesTheorem.lean
   blocking the cold build: (a) docstring at L2385 closing on its
   own indented line `    -/` instead of joined onto preceding text;
   (b) `show` at L2412 was changing the goal (from
@@ -117,7 +117,7 @@ they need PR-grade reformulation, not autonomous-loop work.
   "STATEMENT" or "ARCHITECTURE-BLOCKED" and route them to a separate
   bucket, these will keep showing up RED.
 
-## Carry-forward to next session
+## What should happen next
 
 1. **`relu_squaring_of_yarotsky_k4`** — natural mechanical next, but
    diminishing returns. 16 hidden units, 8-case proof. Only worth
@@ -150,7 +150,7 @@ they need PR-grade reformulation, not autonomous-loop work.
    would balance the empirical-grounding heatmap. Pattern-proven
    work (sessions 261-265 delivered 5 files this way).
 
-## Reference
+## Literature
 
 * Yarotsky, *Neural Networks* 94 (2017) 103–114, Proposition 2 — the
   origin of the deep ReLU MLP construction this series of partials

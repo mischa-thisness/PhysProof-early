@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-13T22:20:29.202855",
+  "generated": "2026-06-14T14:07:51.040990",
   "stats": {
     "total": 20,
     "total_sorry_tokens": 20,
@@ -27684,7 +27684,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5134,
+      "line": 5135,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -27756,7 +27756,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] (from journal)",
-      "line": 5262,
+      "line": 5263,
       "missing_typeclasses": [],
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "reference": "Mathlib.LinearAlgebra.ExteriorAlgebra.Grading",
@@ -27799,7 +27799,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [fail] (from journal)",
-      "line": 5284,
+      "line": 5285,
       "missing_typeclasses": [],
       "name": "def fermionicCreationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -27842,7 +27842,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 84] [success] 45 lines, induction + contractLeft_\u03b9_mul",
-      "line": 5308,
+      "line": 5309,
       "missing_typeclasses": [],
       "name": "lemma contractLeft_mem_exteriorPower",
       "reference": "Bourbaki, Algebra IX",
@@ -27857,7 +27857,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6764,
+      "line": 6998,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -27875,9 +27875,9 @@
         "digital_physics",
         "free_field"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-19T20:07:28.207694",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-06-14T14:06:39.006821",
+      "last_attempt_notes": "[success] mirror:s653-ccr-3layer-template-uniform-bound-memlp-lift: Discharged s239 car_axiom to a genuine theorem on ALL of F\u208b(h) (no domain restriction). Mirrored the s653 ccr template: uniform \u2016f\u2016 completion bound (induction_on + defeq change to bridge HilbertExteriorPower/Completion norm-instance diamond) \u27f9 Mem\u2113p on all lp\u00b2 (mem\u2113p_gen + domination \u2014 the new ingredient) \u27f9 general-f,g sector CAR (car_sectorAlg_* from car_sector_graded) lifted via car_sectorH_* \u27f9 assembly. #print axioms: no sorryAx, no car_axiom.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -27888,7 +27888,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine"
+      "proof_kind": "genuine",
+      "attempt_history": [
+        {
+          "session": 654,
+          "strategy": "mirror:s653-ccr-3layer-template-uniform-bound-memlp-lift",
+          "result": "success",
+          "reason": "Discharged s239 car_axiom to a genuine theorem on ALL of F\u208b(h) (no domain restriction). Mirrored the s653 ccr template: uniform \u2016f\u2016 completion bound (induction_on + defeq change to bridge HilbertExteriorPower/Completion norm-instance diamond) \u27f9 Mem\u2113p on all lp\u00b2 (mem\u2113p_gen + domination \u2014 the new ingredient) \u27f9 general-f,g sector CAR (car_sectorAlg_* from car_sector_graded) lifted via car_sectorH_* \u27f9 assembly. #print axioms: no sorryAx, no car_axiom.",
+          "timestamp": "2026-06-14T14:06:39.006821",
+          "lines_written": 230
+        }
+      ]
     },
     {
       "attempt_history": [
@@ -27920,7 +27930,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] (from journal)",
-      "line": 6801,
+      "line": 7077,
       "missing_typeclasses": [],
       "name": "theorem pauli_exclusion",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",

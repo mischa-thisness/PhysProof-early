@@ -42,7 +42,7 @@ Session 51: broad swarm across 8 files — retries for GapCorrectness/CompactSim
 - `hasGap_char`, fuel monotonicity lemmas, encoding lemmas all proved
 - Updated `it_from_bit` fuel bound in ItFromBit.lean
 
-## The strange thing we learned today
+## Formalization insights
 The Heisenberg uncertainty principle — arguably the most famous equation in physics after E=mc² — proved in ~50 lines of Lean4. The proof is pure linear algebra: the commutator expectation decomposes as ⟨u,v⟩ - conj(⟨u,v⟩) where u = (A-⟨A⟩)ψ and v = (B-⟨B⟩)ψ, then |z - z̄| ≤ 2|z| and Cauchy-Schwarz give ΔA·ΔB ≥ ½|⟨[A,B]⟩|. The uncertainty principle isn't mysterious — it's the triangle inequality applied to inner products of shifted operators. The mystery is only in the physics interpretation, not in the mathematics.
 
 ## How this connects to the mass gap
@@ -75,7 +75,7 @@ The GapCorrectness fuel bound bug: spec.length + 4 looked right but was wrong be
 - 9 GaugeTransformation sorrys: open → **done**
 - 5 Curvature sorrys: open → **done**
 
-## Next session should
+## What should happen next
 1. Prove `gapDetectorDirect_eq_hasGap` and `bfRunOnInput_eq_gapDetectorDirect` to complete GapCorrectness
 2. Prove SU(n) and SO(n) `simple` (proper closed normal subgroup argument)
 3. Build concrete BoseFockSpace to unblock Phase 4

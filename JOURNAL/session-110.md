@@ -98,15 +98,13 @@ Parallel proof session continuing the push from sessions 108-109. Targeting the 
 - **Sign asymmetry in SO(3) conjugation**: G12(π/2) conjugation preserves sign, G02(π/2) flips it. Important for SO(3) simplicity proof.
 
 ## Difficulty calibration
-| Target | Expected | Actual |
-|--------|----------|--------|
-| ib_resolvent_left_inverse (2 sorrys) | hard | hard (160 lines total, 3 sessions) |
-| exp_diff_bound_of_contraction_commute | hard | hard (80 lines) |
-| hermiteFunction_deriv_L2_sq successor | medium | medium (114 lines) |
-| OS_contraction_property | hard | medium (30 lines after axiom addition) |
-| schwingerDysonCondition | hard | medium (restructure, not proof) |
-| OVD adjoint (2 sorrys) | hard | medium (restructure to match convention) |
-| dispatchBlock_matching_decBranch | hard | medium (statement fix) |
+- `ib_resolvent_left_inverse` (2 sorrys): rated hard, actually hard (160 lines total, 3 sessions)
+- `exp_diff_bound_of_contraction_commute`: rated hard, actually hard (80 lines)
+- `hermiteFunction_deriv_L2_sq` successor: rated medium, actually medium (114 lines)
+- `OS_contraction_property`: rated hard, actually medium (30 lines after axiom addition)
+- `schwingerDysonCondition`: rated hard, actually medium (restructure, not proof)
+- OVD adjoint (2 sorrys): rated hard, actually medium (restructure to match convention)
+- `dispatchBlock_matching_decBranch`: rated hard, actually medium (statement fix)
 
 ## Files modified
 - `PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean` (+227/-23)

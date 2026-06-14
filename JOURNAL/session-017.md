@@ -3,7 +3,7 @@
 ## Goal
 Deep audit of the entire PhysProof project: identify and fix issues across Lean source, scripts, dashboard, and project infrastructure.
 
-## What I proved
+## What we advanced
 No new theorems proved — this was an audit/fix session.
 
 ## What I fixed
@@ -20,9 +20,9 @@ No new theorems proved — this was an audit/fix session.
 - **MatrixLieGroup.lean**: Added IsTopologicalGroup instances for SU(2) and SU(3); moved orphan from Representations.lean
 
 ### Scripts & Tooling
-- **emit.sh, push-dashboard.sh**: Fixed shell→Python injection (use os.environ instead of string interpolation)
+- **emit.sh, push-dashboard.sh**: Fixed shell→Python injection (use `os.environ` instead of string interpolation)
 - **next-target.py:37**: Fixed strategy scoring bug (was -2 penalty, should be +2 bonus)
-- **update-sorry.py**: Atomic writes via tempfile + os.replace
+- **update-sorry.py**: Atomic writes via `tempfile` + `os.replace`
 - **bridge-journals.py**: Fixed hardcoded year 2026→wildcard 2*
 - **lean-oracle.sh**: Fixed grep -oP→grep -oE for macOS compatibility
 - **generate-blueprints.py**: Fixed sorry-db key collision (full key instead of last component)
@@ -30,7 +30,7 @@ No new theorems proved — this was an audit/fix session.
 - Removed 6 stale duplicate scripts from project root, added root wrapper back
 
 ### Dashboard (Cloudflare Worker)
-- Parallelized 6 KV reads with Promise.all()
+- Parallelized 6 KV reads with `Promise.all()`
 - Added 1MB request body size limits on write endpoints
 - Added CORS headers to 404 response
 - Sanitized error responses (no internal leak)
@@ -67,7 +67,7 @@ No new theorems proved — this was an audit/fix session.
 - `opaque` in Lean 4 prevents elaborator unfolding of sorry'd type definitions — safer than `def := sorry` for types
 - Agent-dispatched `git rm --cached` may not persist in parent process's index — re-run in main process
 
-## Next session should
+## What should happen next
 1. Target the Semigroup.lean `generator` inner sorrys (zero_mem', add_mem', smul_mem')
 2. Look at resolventSet_isOpen remaining sorrys in Spectrum.lean
 3. Fill `expMap` and `killingForm` in MatrixLieGroup.lean

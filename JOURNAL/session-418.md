@@ -72,7 +72,7 @@ finiteness instance from iter-21 and the `integral_rieszMeasure`
 direct application from iter-22 both reduced to one-liners after
 the upstream API was understood.
 
-## Audit
+## Session audit
 
 - `lake build`: clean (2470 jobs, ~1.7s incremental).
 - 0 errors. 0 new linter warnings.

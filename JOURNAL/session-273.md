@@ -13,7 +13,7 @@ I chose one more commit — the Moreva 2014 Page-Wootters time-
 emergence test — because:
 1. It pushes information_theory from 17 to 20, matching
    quantum_gravity exactly and closing the final domain gap.
-2. It's conceptually paired with QuantumSpeedLimitTest and the
+2. It's conceptually paired with `QuantumSpeedLimitTest` and the
    session-272 Triangle module: MT bounds time by information;
    Page-Wootters *produces* time from entanglement. The pair is a
    "time per bit" operational + foundational doublet.
@@ -31,7 +31,7 @@ and heartbeat 75.
     `moreva_2014_external_visibility` (0.85 ± 0.10),
     `moreva_2014_internal_stationarity_fidelity` (0.95 ± 0.05),
     `page_wootters_qm_ceiling` (1 ± 0).
-  - Plus 3 TestablePrediction instances, 3 consistency theorems,
+  - Plus 3 `TestablePrediction` instances, 3 consistency theorems,
     2 positivity / below-ceiling lemmas, 1 dual-observer witness
     theorem (same quantum state simultaneously high-visibility for
     external observer AND high-fidelity-stationary for internal
@@ -65,7 +65,7 @@ no axioms added; every commit leaves the tree shippable.
 No new sorry-db targets closed. But the Moreva / Page-Wootters
 file added 6 new sorry-free theorems:
 
-- Three Measurement central-value theorems.
+- Three `Measurement` central-value theorems.
 - `moreva_measurements_below_qm_ceiling` — both Moreva values <
   1 (the QM ceiling).
 - `moreva_measurements_positive` — both positive (non-classical
@@ -108,7 +108,7 @@ file added 6 new sorry-free theorems:
   Page-Wootters resolution is: time = entanglement correlations.
   The Moreva experiment operationalizes this; my file encodes
   both observer-views as rational-literal measurements that close
-  by norm_num. The fact that this works at all is itself an
+  by `norm_num`. The fact that this works at all is itself an
   observation about formal physics — a Wheeler-DeWitt-class
   philosophical puzzle reduced to a rational inequality
   witnessed by two central values in a dimensionless band.

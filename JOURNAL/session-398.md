@@ -100,8 +100,7 @@ companion theorem in the same file.
 
 ## Difficulty calibration
 
-Estimated TRIVIAL going in (closed-form witness, single-line proof),
-TRIVIAL coming out. ~30k tokens spent, build-queue inspection plus
+Rated TRIVIAL going in (closed-form witness, single-line proof), actually TRIVIAL coming out. ~30k tokens spent, build-queue inspection plus
 file reading dominated the cost. Real proof attempt was Stage 0
 (verification) → Stage 2 (direct attempt with `⟨fun _ _ _ => 0, fun _ _ => rfl⟩`).
 No pivot needed.
@@ -135,7 +134,7 @@ No pivot needed.
    require re-checking that no downstream caller uses the named
    theorem. Out of scope for this iteration.
 
-## Audit
+## Session audit
 
 - `make build-queue ARGS=--axioms`: 32 → 31 L2 items.
 - `make honesty`: all 5 detectors pass; honesty self-test green.

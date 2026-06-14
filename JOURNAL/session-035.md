@@ -44,7 +44,7 @@ The distinction: **theorems** assert that something IS true (a fact about the ma
 - The sorry-db count correction reveals the project's honest state: 162 open, 96 done (was inflated to 104 done with 8 axiomatized definitions).
 - The 5 remaining theorem axioms are tracked as "done" in the sorry-db. This is acceptable for theorems but ideally the db would have an "axiomatized" category.
 
-## The strange thing we learned today
+## Formalization insights
 Converting `axiom` to `noncomputable def ... := sorry` is a type-preserving transformation — both produce an opaque constant of the same type. All downstream code that used the axiom name continues to compile without changes. The only visible difference: the build now shows 8 additional sorry warnings. Those warnings are the honest signal that was previously suppressed.
 
 ## How this connects to the mass gap
@@ -76,7 +76,7 @@ An axiom is a "bit" with no proof behind it — a pure declaration of truth. A s
 - **Worked**: The classification principle (theorem vs definition) gave a clean decision rule for each axiom.
 - **Observation**: The sorry scanner now catches all 8 re-sorry'd definitions. Build output shows the warnings. This is the correct behavior — the project's proof obligations are now visible.
 
-## Next session should
+## What should happen next
 1. **Continue batch-clearing easy/trivial sorrys** from the 21 remaining easy targets.
 2. **The CCR theorem** (`[a, a†] = 1`) in HarmonicOscillator.lean is now properly set up with sorry'd `creationOp`/`annihilationOp` definitions — it should be provable by expanding definitions and applying Leibniz rule.
 3. **Noether's theorem** is 80% proved — 3 regularity sorrys remain.

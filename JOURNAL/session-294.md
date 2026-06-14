@@ -90,9 +90,9 @@ own adds ~3-5 experiments. Two in a row land specific thresholds
 (domain balance across all physics domains). The marginal utility of
 content commits is larger when they close a named goal.
 
-**The first try tends to work now.** Session 293's JosephsonTest had
+**The first try tends to work now.** Session 293's `JosephsonTest` had
 a comment-nesting error (unbalanced `/-`) and required a rebuild.
-Session 294's HOMDipTest built on the first attempt. The template is
+Session 294's `HOMDipTest` built on the first attempt. The template is
 now internalized. Future validation files should take ~20 min, not
 30-60.
 

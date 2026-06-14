@@ -71,14 +71,14 @@ enters through `toLinearPMap`'s decidable branch). No PhysProof axioms.
 
 ## Difficulty calibration
 
-Predicted (start of session): "hard, ~200–300 LOC, real risk of a partial
-landing." Actual: matched-then-beaten — once recon surfaced `toLinearPMap`, it
+Rated hard, actually beaten (start of session: "hard, ~200–300 LOC, real risk of a partial
+landing"; matched-then-beaten) — once recon surfaced `toLinearPMap`, it
 was a clean ~120-line build with two mechanical fixes. The difficulty estimate
 was right *before* the API recon and wrong after; the recon was the whole game.
 
 ## Literature
 
-- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I*, VIII.1 —
+- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I* (1972), VIII.1 —
   closed and closable operators, the closure `T̄` as the operator whose graph is
   the closure of `Γ(T)`; closability ⇔ the closed graph is a graph (single-valued).
 - Mathlib's `LinearPMap` / `Submodule.toLinearPMap` (Lean community) — the

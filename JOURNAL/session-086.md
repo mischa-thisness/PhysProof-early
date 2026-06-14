@@ -101,12 +101,10 @@ Scanner: 108 open, 308 done (unchanged from session 085)
 - **Audit your audit tools**: The sorry-doc indexing bug went unquestioned for sessions because the output looked plausible ("3.5% — we should document more"). Always verify tool output against ground truth.
 
 ## Difficulty calibration
-| Target | Expected | Actual | Notes |
-|--------|----------|--------|-------|
-| noncomputable section removal | easy | easy | Lean tells you exactly what fails |
-| sorry-doc-audit bug | unknown | medium | Required understanding block comment stripping |
-| open Classical scoping | easy | easy | Only 4 files, all legitimate |
-| True placeholder scan | medium | easy | Existing @audit coverage was good |
+- `noncomputable section` removal: rated easy, actually easy — Lean tells you exactly what fails
+- `sorry-doc-audit.py` bug: rated unknown, actually medium — Required understanding block comment stripping
+- `open Classical` scoping: rated easy, actually easy — Only 4 files, all legitimate
+- True placeholder scan: rated medium, actually easy — Existing @audit coverage was good
 
 ## Files modified
 - `scripts/noncomputable-audit.py` — NEW (14th integrity check)
@@ -120,4 +118,4 @@ Scanner: 108 open, 308 done (unchanged from session 085)
 - 1 `.lean` file — `open Classical` scope narrowed
 
 ## How this connects to the mass gap
-The project claims physics emerges from computation (Wheeler's "It from Bit"). Having a third of definitions incorrectly labeled as noncomputable undermined that thesis at the code level. Now the computation track (Layer 1) is verified clean, the information bridge (Layer 2) is 53% leaner, and the boundary between computable and noncomputable is honest. The Lean kernel checking yang_mills_existence_and_mass_gap IS itself a computation — and the code now reflects that.
+The project claims physics emerges from computation (Wheeler's "It from Bit"). Having a third of definitions incorrectly labeled as noncomputable undermined that thesis at the code level. Now the computation track (Layer 1) is verified clean, the information bridge (Layer 2) is 53% leaner, and the boundary between computable and noncomputable is honest. The Lean kernel checking `yang_mills_existence_and_mass_gap` IS itself a computation — and the code now reflects that.

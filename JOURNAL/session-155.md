@@ -1,11 +1,11 @@
-# Session 155 — 2026-04-04 (Parallel: 4 agents) — "Frontier Research Execution: HaagKastler unblocked, stepApprox fixed"
+# Session 155 — 2026-04-04 (Parallel: 4 agents) — "Frontier Research Execution: `HaagKastler` unblocked, stepApprox fixed"
 
 ## Goal
-Execute FRONTIER-RESEARCH priorities: deploy 4 parallel agents targeting the two highest-priority frontier areas — Constructive QFT 4D (spectral pipeline + QFT axioms) and Confinement (lattice mass gap). Specifically: fix stepApprox_convergence, prove HaagKastler sorrys using session 154's new poincareRep infrastructure, survey MassGapFromLattice and PVMBridge blockers.
+Execute FRONTIER-RESEARCH priorities: deploy 4 parallel agents targeting the two highest-priority frontier areas — Constructive QFT 4D (spectral pipeline + QFT axioms) and Confinement (lattice mass gap). Specifically: fix `stepApprox_convergence`, prove `HaagKastler` sorrys using session 154's new `poincareRep` infrastructure, survey `MassGapFromLattice` and `PVMBridge` blockers.
 
 ## What we proved
 
-### Agent 2: HaagKastler.lean — 3 sorrys PROVED (5→2)
+### Agent 2: `HaagKastler`.lean — 3 sorrys PROVED (5→2)
 - **`poincareAction`** — Poincare group action on B(H) as *-automorphism. Defined via `Unitary.conjStarAlgAut ℂ (H →L[ℂ] H) (poincareRepUnitary qft g)`, mapping A ↦ U(g)AU(g)†. Uses Mathlib's existing conjugation infrastructure. The key was showing U(g) is unitary via `poincareRep_mul` + `poincareRep_one` (added in session 154).
 - **`vacuum_invariant`** — ω(α_g(A)) = ω(A). Proved via helper `vacuumFunctional_conj_invariant`: U(g)†Ω = U(g⁻¹)Ω = Ω (from `poincareRep_adjoint_eq_inv`), then ⟨Ω, U(g)AU(g)†Ω⟩ = ⟨U(g)†Ω, AU(g)†Ω⟩ = ⟨Ω, AΩ⟩.
 - **`spectralCondition`** — Time-translation invariance as special case of vacuum_invariant with g = ((t,0,0,0), 1).
@@ -14,33 +14,33 @@ Execute FRONTIER-RESEARCH priorities: deploy 4 parallel agents targeting the two
 
 Remaining 2 sorrys: `locality` (needs sub-C*-algebras, hard) and mass gap preservation (needs Kallen-Lehmann, hard).
 
-### Agent 1: SpectralMeasure.lean — `stepApprox_convergence` FIXED
+### Agent 1: `SpectralMeasure.lean` — `stepApprox_convergence` FIXED
 - Added `(hf_meas : Measurable f)` hypothesis to `stepApprox_convergence`, the #1 architectural blocker for the spectral integral pipeline.
 - Session 154 discovered the statement was FALSE without measurability. Now provable via bounded martingale convergence on dyadic filtration.
 - Updated 6 call sites with sorry'd measurability proofs (all transitively sorry'd already).
-- Removed `private` from 10 lemmas in SpectralTheorem.lean following CLAUDE.md convention.
+- Removed `private` from 10 lemmas in `SpectralTheorem.lean` following CLAUDE.md convention.
 
-### Agent 1: SpectralTheorem.lean — 2 FALSE statements identified
+### Agent 1: `SpectralTheorem.lean` — 2 FALSE statements identified
 - **`constructSpectralPVM_domain_eq`** (line 657): FALSE — domain of pushforward PVM integral depends on function, not just original PVM.
 - **`stepApprox_succ`** (line 1328): FALSE — needs reformulation.
 - Also identified 1 unprovable statement: `scalarMeasure_eq_of_bounded_integrals_agree` (integer-grid limitation).
 
-### Agent 4: StonesTheorem.lean — proof restructured
+### Agent 4: `StonesTheorem.lean` — proof restructured
 - Restructured `spectralUnitaryGroup_strong_continuity` with spectral tail control + triangle inequality decomposition.
 - Proved tail control via `tendsto_proj_Ico_to_id`, decomposed ‖U(h)x - x‖ into 3 terms using unitarity.
 - Sorry count unchanged at 3 but proof architecture improved.
 
 ## What we advanced but didn't complete
 
-### PVMBridge.lean — Mathlib-blocked
+### `PVMBridge`.lean — Mathlib-blocked
 Both sorrys (`spectralPVM`, `bounded_spectral_theorem`) blocked by missing Borel functional calculus in Mathlib. CFC exists for continuous functions only. Need Riesz-Markov-Kakutani or monotone limit construction (~500+ lines).
 
-### MassGapFromLattice.lean — infrastructure-blocked
-All 7 sorrys blocked. Root cause: TimesliceHilbert lacks InnerProductSpace (needs L² on gauge configs via Haar measure). Sorrys 4-5 additionally need Perron-Frobenius theorem (not in Mathlib). Sorrys 6-7 are literally the Millennium Prize problem.
+### `MassGapFromLattice`.lean — infrastructure-blocked
+All 7 sorrys blocked. Root cause: `TimesliceHilbert` lacks InnerProductSpace (needs L² on gauge configs via Haar measure). Sorrys 4-5 additionally need Perron-Frobenius theorem (not in Mathlib). Sorrys 6-7 are literally the Millennium Prize problem.
 
 ## Session audit (22 dimensions)
 
-3 integrity warnings (pre-existing nolint suppressions in CompactSimple, SOConnectivity, HaagKastler).
+3 integrity warnings (pre-existing nolint suppressions in CompactSimple, SOConnectivity, `HaagKastler`).
 
 ## Sorry status changes
 - `poincareAction`: open → **done** (Agent 2, Unitary.conjStarAlgAut)
@@ -56,25 +56,25 @@ Scanner: 112 open, 540 done (+7 net from session start count of 533)
 
 1. **Prove `stepApprox_convergence`** — Now that `Measurable f` is in the signature, prove via bounded martingale convergence on dyadic filtration (Mathlib's `Submartingale.exists_ae_tendsto_of_bdd`). Medium.
 
-2. **Fix 2 FALSE statements in SpectralTheorem.lean** — `constructSpectralPVM_domain_eq` and `stepApprox_succ` need reformulation before any proof attempt. Medium.
+2. **Fix 2 FALSE statements in `SpectralTheorem.lean`** — `constructSpectralPVM_domain_eq` and `stepApprox_succ` need reformulation before any proof attempt. Medium.
 
 3. **`bitmap_nonzero_any_tail`** — BF execution decomposition. Mechanical. Medium.
 
-4. **`InnerProductSpace` on `TimesliceHilbert`** — Unblocks 5 MassGapFromLattice sorrys. Needs Haar measure + L² construction. Hard.
+4. **`InnerProductSpace` on `TimesliceHilbert`** — Unblocks 5 `MassGapFromLattice` sorrys. Needs Haar measure + L² construction. Hard.
 
-5. **Build Borel functional calculus** — Unblocks PVMBridge spectralPVM. Massive infrastructure (~500+ lines). Very hard.
+5. **Build Borel functional calculus** — Unblocks `PVMBridge` spectralPVM. Massive infrastructure (~500+ lines). Very hard.
 
 ## What worked / what didn't
 
 ### What worked
-- **Session 154 → 155 pipeline**: Adding poincareRep_mul/one as axioms in session 154 directly enabled proving 3 HaagKastler sorrys in session 155. The "add infrastructure, then exploit" pattern continues to pay off.
+- **Session 154 → 155 pipeline**: Adding `poincareRep_mul`/one as axioms in session 154 directly enabled proving 3 `HaagKastler` sorrys in session 155. The "add infrastructure, then exploit" pattern continues to pay off.
 - **Mathlib's Unitary.conjStarAlgAut**: Perfect match for the conjugation automorphism. Saved hundreds of lines vs. manual construction.
 - **Parallel agent sweet spot**: 4 agents hit no rate limits, all completed cleanly. More focused than 8-agent sessions.
-- **Survey agents**: Agents 3 and 4 produced definitive blocker analysis for MassGapFromLattice and PVMBridge, preventing future wasted sessions.
+- **Survey agents**: Agents 3 and 4 produced definitive blocker analysis for `MassGapFromLattice` and `PVMBridge`, preventing future wasted sessions.
 
 ### What didn't work
-- **MassGapFromLattice**: All sorrys infrastructure-blocked. Zero provable without TimesliceHilbert InnerProductSpace.
-- **PVMBridge**: Mathlib lacks Borel functional calculus entirely. This is a shared community blocker.
+- **`MassGapFromLattice`**: All sorrys infrastructure-blocked. Zero provable without `TimesliceHilbert` InnerProductSpace.
+- **`PVMBridge`**: Mathlib lacks Borel functional calculus entirely. This is a shared community blocker.
 - **SpectralTheorem false statements**: 2 false statements sitting in the file were preventing progress on nearby sorrys. Finding them is progress, but fixing them will require careful reformulation.
 
 ## Proof patterns discovered
@@ -84,11 +84,11 @@ Scanner: 112 open, 540 done (+7 net from session start count of 533)
 - **Spectral tail control for strong continuity**: To show ‖U(h)x - x‖ → 0, truncate x to spectral support [-N,N] via PVM projection, bound the tail by ε/2, then bound the truncated part by |h|·N·‖x‖. Apply: any strong continuity proof for spectral operators.
 
 ## Difficulty calibration
-- `poincareAction`: rated medium, confirmed MEDIUM (~80 lines with Mathlib infrastructure)
-- `vacuum_invariant`: rated medium, confirmed MEDIUM (follows directly from poincareAction)
-- `spectralCondition`: rated easy, confirmed EASY (special case)
-- MassGapFromLattice targets: all rated hard, actually ALL BLOCKED (infrastructure)
-- PVMBridge targets: rated hard, actually MATHLIB-BLOCKED (no Borel functional calculus)
+- `poincareAction`: rated medium, actually MEDIUM (~80 lines with Mathlib infrastructure)
+- `vacuum_invariant`: rated medium, actually MEDIUM (follows directly from `poincareAction`)
+- `spectralCondition`: rated easy, actually EASY (special case)
+- `MassGapFromLattice` targets: all rated hard, actually ALL BLOCKED (infrastructure)
+- `PVMBridge` targets: rated hard, actually MATHLIB-BLOCKED (no Borel functional calculus)
 
 ## Literature
 
@@ -102,6 +102,6 @@ Scanner: 112 open, 540 done (+7 net from session start count of 533)
 
 ## Formalization insights
 
-This session completed the pipeline started in session 154: axiom addition → exploitation. The 3 HaagKastler proofs are the direct payoff of adding poincareRep_mul/one to WightmanTheory. The remaining 2 HaagKastler sorrys (locality, mass gap preservation) are genuinely hard — they need real mathematical content (sub-C*-algebras, spectral gap → correlation decay), not just structural manipulation.
+This session completed the pipeline started in session 154: axiom addition → exploitation. The 3 `HaagKastler` proofs are the direct payoff of adding `poincareRep_mul`/one to `WightmanTheory`. The remaining 2 `HaagKastler` sorrys (locality, mass gap preservation) are genuinely hard — they need real mathematical content (sub-C*-algebras, spectral gap → correlation decay), not just structural manipulation.
 
-The stepApprox_convergence fix is more significant than it appears: by adding `Measurable f`, the statement transitions from FALSE to PROVABLE. This removes the #1 architectural blocker identified in FRONTIER-RESEARCH.md for the entire field of formalized constructive QFT.
+The `stepApprox_convergence` fix is more significant than it appears: by adding `Measurable f`, the statement transitions from FALSE to PROVABLE. This removes the #1 architectural blocker identified in FRONTIER-RESEARCH.md for the entire field of formalized constructive QFT.

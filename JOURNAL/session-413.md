@@ -102,7 +102,7 @@ unsolved `0 ≤ f x` in `negPart_norm_le` after a chain of rewrites —
 needed explicit `exact h_fx_nn`). Iter-14 had two `show` →
 `change` linter fixups. Iter-15 typecheck-clean first try.
 
-## Audit
+## Session audit
 
 - `lake build PhysProof.Analysis.Measure.SignedRiesz`: clean (2470
   jobs, ~1.7s incremental).

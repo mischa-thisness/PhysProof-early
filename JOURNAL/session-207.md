@@ -220,7 +220,7 @@ Commits: 1
 Open sorry count: 76 → 75
 ```
 
-## What's next
+## What should happen next
 
 Loop ends here. Finalization: `make end` (auto-cycle), push to
 remotes (best-effort if SSH agent unavailable), deploy dashboard

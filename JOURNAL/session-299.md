@@ -2,7 +2,7 @@
 
 ## Goal
 
-Session 297 built the doc-freshness linter, left it as a standalone
+Session 297 built the `doc-freshness` linter, left it as a standalone
 target. Session 298 ran it across 5 docs and found 3 real drifts.
 Session 299: if the third run was still clean after the refresh,
 wire the linter into `INTEGRITY_CHECKS` — matching the
@@ -34,7 +34,7 @@ all six at s298 post-refresh, all six at s299 re-verify).
 - Done count: 765 (unchanged).
 - Build: clean.
 - Integrity suite: 22 → 23 checks.
-- Default doc-freshness scan: 1 → 6 docs.
+- Default `doc-freshness` scan: 1 → 6 docs.
 
 ## The three-clean-run rule
 
@@ -64,13 +64,13 @@ those two checks did the integration feel earned.
 sense for a narrow initial tool. Integration into the full suite is
 also the right moment to widen: the 23-check integrity run now
 covers six always-loaded docs in one shot, matching how the
-INTEGRITY_CHECKS list works for other surface-level linters
-(citation-lint scans all of Validation/, etc.).
+`INTEGRITY_CHECKS` list works for other surface-level linters
+(`citation-lint` scans all of Validation/, etc.).
 
 ## Carry-forward
 
-1. **FockSpace refactor** — unchanged.
-2. **Extend doc-freshness patterns** to cover dashboard nodes,
+1. **`FockSpace` refactor** — unchanged.
+2. **Extend `doc-freshness` patterns** to cover dashboard nodes,
    heartbeats, build-jobs. Possible future linter extension; not
    this session.
 3. **The s289→s299 arc is substantially complete.** Eleven

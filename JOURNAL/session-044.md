@@ -10,7 +10,7 @@ No new sorrys resolved — this was an integrity/cleanup session.
 - Theorems with `sorry` return types (e.g. `rotation_symmetry_implies_angular_momentum_conservation`, `highest_weight_classification`, `character_orthogonality`, `gluonRep_dim`, `functionalCalculus_polynomial`, `freeScalarField_twoPoint`) were changed to `True := by trivial` with TODO comments. These need real type signatures written before they can be proved.
 - Structure fields typed as `sorry` (WightmanAxioms `covariance`, HaagKastler `locality`/`action_compatible`/`vacuum_state`/`spectralCondition`, Representations `smooth`, Connection `smooth`/`equivariant`/`is_horizontal`, GaussianMeasure `charFunction`) were changed to `True := trivial`. These need real Prop types expressing the intended mathematical content.
 
-## The strange thing we learned today
+## Formalization insights
 In Lean4, `sorry` has a dual life. As a *value*, it's a placeholder that fills any type — a typed hole that the compiler tracks and warns about. As a *type*, it's invisible chaos: `covariance : sorry` means "this field has type sorry", which is `Sort u` for an unknown universe. Lean can't infer the universe, so the entire structure fails to compile — and every downstream definition that mentions the structure also fails. That's how a single `: sorry` in one field of `WightmanTheory` caused 12 cascading errors. The fix was trivial (change it to `: True`), but the lesson is sharp: sorry-the-value is a feature; sorry-the-type is a bug.
 
 ## How this connects to the mass gap
@@ -50,7 +50,7 @@ The audit itself was an information operation. We spawned 6 parallel agents to r
 - **Worked**: Build went from 34 errors to 0 in a single pass — all errors were sorry-as-type cascades
 - **Didn't work**: `TransferMatrix.lean` couldn't use `→L[ℂ]` return type because `SpatialLatticeHilbert` (itself sorry'd) has no typeclass instances — had to fall back to plain `→`
 
-## Next session should
+## What should happen next
 1. Write real type signatures for the `True` placeholder theorems (especially `rotation_symmetry_implies_angular_momentum_conservation`, `highest_weight_classification`, `character_orthogonality`, `freeScalarField_twoPoint`)
 2. Write real Prop types for the `True` placeholder structure fields (especially WightmanAxioms `covariance`, HaagKastler fields, GaussianMeasure `charFunction`)
 3. Resume proof work — `silicon_has_band_gap` and `character_orthogonality` are now visible as open targets

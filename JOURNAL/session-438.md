@@ -78,9 +78,9 @@ discharge them. Three concrete carry-overs:
   and parallelism that finished in ~18 min vs. an estimated 6+ hours
   serial. All 8 agents returned valid JSON + valid markdown; no retries.
 - **Anchored rubric.** Pre-dispatch I named six anchor files with target
-  scores and per-axis target verdicts (Awareness/Core 92, HonestGaps 85,
-  ConstructiveProofChain 30, MutationTest 85, ParticleZooTest 88,
-  FundamentalConstantsTest 90). Post-merge, every anchor landed within
+  scores and per-axis target verdicts (`Awareness/Core` 92, `HonestGaps` 85,
+  `ConstructiveProofChain` 30, `MutationTest` 85, `ParticleZooTest` 88,
+  `FundamentalConstantsTest` 90). Post-merge, every anchor landed within
   ±2: max delta `HonestGaps` 85→86, `ConstructiveProofChain` 30→32,
   `MutationTest` 85→86. The anchor protocol is the single load-bearing
   control against score-inflation drift, and it held cleanly across
@@ -118,12 +118,7 @@ None — no proofs were attempted. One **process pattern** worth naming:
   specific to confidence scoring.
 
 ## Difficulty calibration
-The audit itself was rated MEDIUM in the dispatch plan (~5 M token budget,
-8 agents, ~30 min wall clock with merge). Actual: ~2.42 M tokens (50 % of
-budget), ~18 min wall clock for parallel batch + ~5 min merge / dashboard
-wiring. **Recalibration**: an Anchor-Then-Fan-Out Audit at this scale is
-EASY-MEDIUM, not MEDIUM, *provided the anchors are pre-fixed*. The anchor
-step is what guarantees convergence; without it the audit would be HARD.
+The audit: rated MEDIUM in the dispatch plan (~5 M token budget, 8 agents, ~30 min wall clock with merge), actually EASY-MEDIUM — ~2.42 M tokens (50 % of budget), ~18 min wall clock for parallel batch + ~5 min merge / dashboard wiring. **Recalibration**: an Anchor-Then-Fan-Out Audit at this scale is EASY-MEDIUM, not MEDIUM, *provided the anchors are pre-fixed*. The anchor step is what guarantees convergence; without it the audit would be HARD.
 
 ## Literature
 - Mischa, M. *PhysProof Honest-Count Framework* (session 247). Internal

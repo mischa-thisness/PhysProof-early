@@ -3,20 +3,20 @@
 ## Goal
 Upgrade the entire PhysProof + Lean-QuantumInfo stack from Lean v4.29.0-rc6 to v4.30.0-rc1, absorbing 1,189 commits of Mathlib changes, without breaking any of the 568 genuine proofs or 113 open sorrys. The upgrade had been deferred because parallel sessions were running against the old toolchain.
 
-**Outcome:** Full upgrade completed. 568/568 proofs preserved. 113/113 sorrys unchanged. Zero signature drift. 11 PhysProof files changed (40 insertions, 34 deletions). 14 QuantumInfo files changed (119 insertions, 151 deletions). 4 sorry placeholders added to QuantumInfo's SteinsLemma.lean pending upstream fix.
+**Outcome:** Full upgrade completed. 568/568 proofs preserved. 113/113 sorrys unchanged. Zero signature drift. 11 PhysProof files changed (40 insertions, 34 deletions). 14 QuantumInfo files changed (119 insertions, 151 deletions). 4 sorry placeholders added to QuantumInfo's `SteinsLemma.lean` pending upstream fix.
 
 ## What we proved
 Nothing new was proved — this was a maintenance session. All effort went to preserving existing proofs through a toolchain transition.
 
 ## What we advanced but didn't complete
-- **QuantumInfo SteinsLemma.lean** — 4 sorry placeholders were introduced where `ring_nf` normalization changes in Lean 4.30 broke downstream rewrite chains and NNReal anonymous constructor coercions broke `change`/`exact_mod_cast` patterns. These are proof-tactic issues, not statement issues — the theorems are still correctly stated. Upstream fix needed from Timeroot/Lean-QuantumInfo.
+- **QuantumInfo `SteinsLemma.lean`** — 4 sorry placeholders were introduced where `ring_nf` normalization changes in Lean 4.30 broke downstream rewrite chains and `NNReal` anonymous constructor coercions broke `change`/`exact_mod_cast` patterns. These are proof-tactic issues, not statement issues — the theorems are still correctly stated. Upstream fix needed from Timeroot/Lean-QuantumInfo.
 
 ## What worked / what didn't
 **Worked:**
 - Pre-upgrade safety snapshot (git tags + database copies) — made the whole process stress-free knowing rollback was trivial
 - Upgrading QuantumInfo FIRST — correctly identified it as the blocking dependency. PhysProof can't even `lake build` until QuantumInfo compiles
 - Using `CFC.sqrt` to replace the removed `posSemidef_iff_eq_conjTranspose_mul_self` — the old lemma decomposed PSD matrices as B*B via spectral square root. Mathlib deprecated this in favor of CFC (continuous functional calculus). The replacement pattern: `CFC.sq_sqrt` + `nonneg_iff_posSemidef` + `open scoped MatrixOrder`
-- Batch-fixing `neg_neg` failures with `exact neg_neg _` after simp — clean pattern that applied across 5 files
+- Batch-fixing `neg_neg` failures with `exact neg_neg _` after `simp` — clean pattern that applied across 5 files
 
 **Didn't work:**
 - Trying to fix SteinsLemma.lean's `ring_nf` normalization issues — each fix cascaded into new failures because the proof was tightly coupled to the exact normal form `ring_nf` produced. After 3 rounds of fix-cascade-fix, accepted sorry placeholders
@@ -56,15 +56,15 @@ N/A — maintenance session, no new theorems.
 
 **(b) `ring_nf` normalization is a hidden API.** When a proof says `ring_nf; rw [add_assoc, add_assoc]`, it's implicitly depending on the exact normal form `ring_nf` produces. This is a fragile coupling — equivalent to depending on pretty-printer output. Proofs that use `ring_nf` followed by structural rewrites are upgrade-fragile. Better: use `ring` to close goals entirely, or avoid `ring_nf` when the normal form matters downstream.
 
-**(c) The NNReal constructor change reveals a Lean 4 design tension.** Anonymous constructors `\<a, h\>` and named constructors `NNReal.mk a h` should be definitionally equal, but Lean 4.30's kernel changes mean they don't always unify for pattern matching in `rw`/`simp`. This forced us into `norm_cast` and `change` workarounds. The lesson: prefer `norm_cast` over explicit constructor rewrites for robustness across Lean versions.
+**(c) The `NNReal` constructor change reveals a Lean 4 design tension.** Anonymous constructors `\<a, h\>` and named constructors `NNReal.mk a h` should be definitionally equal, but Lean 4.30's kernel changes mean they don't always unify for pattern matching in `rw`/`simp`. This forced us into `norm_cast` and `change` workarounds. The lesson: prefer `norm_cast` over explicit constructor rewrites for robustness across Lean versions.
 
 ## How this connects to the mass gap
-Indirectly but critically. The Lean toolchain is the substrate on which the mass gap proof runs. Falling behind on toolchain versions means falling behind on Mathlib lemmas — and Mathlib is where the real infrastructure lives (spectral theory, measure theory, operator algebras). Staying current means new Mathlib lemmas are available for the next sorry attack. The 1,189 Mathlib commits we absorbed include improvements to CFC, spectral theory, and operator algebras that directly serve the Yang-Mills pipeline.
+Indirectly but critically. The Lean toolchain is the substrate on which the mass gap proof runs. Falling behind on toolchain versions means falling behind on Mathlib lemmas — and Mathlib is where the real infrastructure lives (spectral theory, measure theory, operator algebras). Staying current means new Mathlib lemmas are available for the next sorry attack. The 1,189 Mathlib commits we absorbed include improvements to `CFC`, spectral theory, and operator algebras that directly serve the Yang-Mills pipeline.
 
 ## What should happen next
 1. **Resume `transferMatrix_memLp`** (session 180's target) — the missing hypothesis analysis from session 180 is unaffected by the upgrade
-2. **Close remaining MassGapFromLattice sorrys** — InnerProductSpace is proved, eigenvalue chain is unblocked
-3. **Fix QuantumInfo SteinsLemma.lean sorrys** — 4 placeholders from ring_nf normalization change, could PR upstream
+2. **Close remaining `MassGapFromLattice` sorrys** — `InnerProductSpace` is proved, eigenvalue chain is unblocked
+3. **Fix QuantumInfo `SteinsLemma.lean` sorrys** — 4 placeholders from `ring_nf` normalization change, could PR upstream
 
 ### Previous predictions
 - `transferMatrix` L2 membership: predicted MEDIUM — not attempted (upgrade session instead)

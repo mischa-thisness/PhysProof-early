@@ -48,14 +48,14 @@ The shift from documentation-only audit (iters 2-5) to actual Lean
 scaffolding produces a different signal: this iteration's diff is
 +143 LOC of Lean (vs +71 / +83 / +76 / +75 LOC of comments in
 iters 2/3/4/5). The audit work was load-bearing — without iter-2's
-audit, I wouldn't have known SignedRiesz.lean was the named
+audit, I wouldn't have known `SignedRiesz.lean` was the named
 retirement target. The audit + the scaffolding are complementary.
 
-## Audit
+## Session audit
 
 - `lake build`: clean (8533 jobs, 4.6s)
 - 6 linters pass
-- 0 errors, +2 sorrys (both in SignedRiesz.lean, both
+- 0 errors, +2 sorrys (both in `SignedRiesz.lean`, both
   wire-before-prove with named discharge plans)
 - Net effect on open-sorry count: +2 (was 3 permanent, now 3 permanent
   + 2 attackable scaffolding)

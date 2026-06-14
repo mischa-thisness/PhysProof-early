@@ -72,9 +72,9 @@ pinning the otherwise-metavariable `Finset.sum_comm`) worked first try.
 
 ## Difficulty calibration
 
-Session 455 predicted **HARD, ~120 LOC**. Actual: **~64 LOC** of new
-declarations (`sum_reindex4` 12, `bracketSC_double_expand` 16, the main theorem
-33, plus 3 guards). Recalibrate to **MEDIUM**. The estimate was honest given
+Session 455 predicted HARD, ~120 LOC; actual ~64 LOC, recalibrated to MEDIUM.
+The new declarations were `sum_reindex4` 12, `bracketSC_double_expand` 16, the
+main theorem 33, plus 3 guards. The estimate was honest given
 what was known; it was wrong given what Mathlib held. The HARD rating assumed
 the reindexing would be hand-built; `Finset.sum_comm_cycle` collapsed that cost.
 The lesson is the Mathlib-eager principle applied to *small structural

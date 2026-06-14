@@ -211,7 +211,7 @@ sorrys, 81 → 76 open.**
    computable_physics_complete_bridge. Agent T. 55 insertions, 21
    deletions. **Closes a sorry via strengthening + reproof.**
 
-## Next session (iteration 8 or finalize)
+## What should happen next
 
 1. **Time-pressure decision: this is the last iteration.** Budget at
    ~64%, ~42m remaining. The right move now is one more *short*

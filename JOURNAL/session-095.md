@@ -118,17 +118,15 @@ Scanner: 114 open (-6), 379 done (+8)
 - **Time translation + theta anticommutation**: T_τ ∘ Θ = Θ ∘ T_{-τ} gives osForm(T_τ f, T_τ f) = osForm(f, T_{2τ} f). Reduces contraction to monotone decrease in Euclidean time.
 
 ## Difficulty calibration
-| Target | Expected | Actual |
-|--------|----------|--------|
-| chsh_inequality | medium | medium (50 lines, clean algebra) |
-| bells_theorem | medium | easy (5 lines, follows from CHSH + QM) |
-| dispatchPrefix_nonmatching | hard | hard (~300 lines, 16 segments) |
-| hD_nonneg/hD_zero | medium | easy (le_ciSup/ciSup_le) |
-| dm2_loop_correct | medium | medium (strong induction + statement fix) |
-| vacuum_norm | medium | medium (needed Nat.rec infrastructure) |
-| hermiteFunction_pointwise_bound | hard | **blocked** (needs discrete Levinson, 200+ lines) |
-| pushforward_stepApprox_eq | medium | **FALSE** (integer-width stepApprox bug) |
-| kraft_counting_lemma | hard | **blocked** (upstream K definition bugs) |
+- `chsh_inequality`: rated medium, actually medium — 50 lines, clean algebra
+- `bells_theorem`: rated medium, actually easy — 5 lines, follows from CHSH + QM
+- `dispatchPrefix_nonmatching`: rated hard, actually hard — ~300 lines, 16 segments
+- `hD_nonneg`/`hD_zero`: rated medium, actually easy — `le_ciSup`/`ciSup_le`
+- `dm2_loop_correct`: rated medium, actually medium — strong induction + statement fix
+- `vacuum_norm`: rated medium, actually medium — needed `Nat.rec` infrastructure
+- `hermiteFunction_pointwise_bound`: rated hard, actually stuck — needs discrete Levinson, 200+ lines
+- `pushforward_stepApprox_eq`: rated medium, actually false — integer-width stepApprox bug
+- `kraft_counting_lemma`: rated hard, actually stuck — upstream K definition bugs
 
 ## Files modified
 - `PhysProof/Physics/Quantum/BellTheorem.lean` — NEW, 333 lines (0 sorry)
@@ -151,5 +149,5 @@ Scanner: 114 open (-6), 379 done (+8)
 ## How this connects to the mass gap
 Bell's theorem doesn't directly prove the mass gap — but it proves that the framework in which we seek the mass gap is correct. The Yang-Mills mass gap problem is formulated within quantum field theory, which requires quantum nonlocality (Bell). The lattice approach preserves gauge invariance exactly (Wilson), and the continuum limit recovers Poincaré covariance (OS reconstruction). Without Bell, a critic could claim PhysProof's "It from Bit" is just a hidden variable theory — and LHV theories are experimentally falsified. Bell is the immune system that protects the entire edifice. Meanwhile, the dispatch prefix proofs advance the BF→RM Turing completeness chain (Layer 1), the OS contraction reduction advances reconstruction (Layer 3→Phase 5), and the transferMatrix definition reduces axiom contagion in the constructive QFT pipeline.
 
-## What was strange or interesting
+## Formalization insights
 The SpectralTheorem agent discovered that **4 of 6 top-priority targets are FALSE** — not hard, not stuck, but actually provably wrong. The integer-width step approximation that worked fine for bounded integrals completely breaks under pushforward PVM composition because the bounded transform maps ℝ into (-1,1), concentrating all measure into just two integer bands. This is a beautiful example of how formalization reveals mathematical bugs invisible to paper proofs: the physicist would write ∫f dE = lim Σf(λ_k)E(I_k) and assume the partition refines uniformly, but Lean's definition fixes the partition width to 1. The fix is clear (refine to 1/m-width intervals), but discovering the bug required tracing the actual definitions through three layers of abstraction. Also: Bell's theorem in 50 lines. The most experimentally tested result in all of physics, formalized in Lean 4 with a clean algebraic proof. Wheeler was right — the bit IS genuine.

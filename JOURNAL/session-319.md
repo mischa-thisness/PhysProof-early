@@ -82,12 +82,12 @@ Steps 5–6 hand-verified at n=1: both sides reduce to
   fresh metavariables for `α` and fails to unify. The error: *"argument
   has type `?m i.succ` but is expected to have type `h`"*.
 - **Three workarounds, three failures**:
-  1. **Explicit type annotation** `(Fin.cons f g : Fin (n+1+1) → h)` in
+  - **Explicit type annotation** `(Fin.cons f g : Fin (n+1+1) → h)` in
      the `have` — Lean still inferred α as a metavariable, the `:` cast
      was applied AFTER elaboration started.
-  2. **`show`/`change` to restate the goal** — the `show` form itself
+  - **`show`/`change` to restate the goal** — the `show` form itself
      failed to elaborate, hitting the same wall earlier.
-  3. **`simp` (not `simp only`) for eta-reduction** — `simp_rw` after
+  - **`simp` (not `simp only`) for eta-reduction** — `simp_rw` after
      this still failed because the rewriting's LHS pattern uses
      annotated `Fin.cons` while the goal had un-annotated form.
 
@@ -122,9 +122,8 @@ workarounds from the start.
 
 ## Difficulty calibration
 
-- `bosonGramPerm_cons_self_decomp`: rated MEDIUM-HARD (~150 lines per
-  blueprint), actual UNKNOWN-HARDER. The math takes 150 lines as
-  expected; the *Lean elaboration* takes more — needs an additional
+- `bosonGramPerm_cons_self_decomp`: rated MEDIUM-HARD, actually UNKNOWN-HARDER — ~150 lines per
+  blueprint for the math, but the *Lean elaboration* takes more — needs an additional
   layer of infrastructure (one of the three workarounds above) before
   the math even starts. Realistic re-estimate: ~200-250 lines including
   the wrapper/refactor + the proof itself. **Calibration update:**
@@ -134,7 +133,7 @@ workarounds from the start.
 
 ## Literature
 
-**Reed & Simon, *Methods of Modern Mathematical Physics II*, §X.7
+**Reed & Simon, *Methods of Modern Mathematical Physics II* (1975), §X.7
 (Bosonic Fock Space).** The CCR identity `[a(f), a*(g)] = ⟨f, g⟩` and
 its squared-norm consequence `‖a*(f) ψ‖² = ‖f‖² ‖ψ‖² + ‖a(f) ψ‖²` are
 the standard tools for proving boundedness of creation/annihilation

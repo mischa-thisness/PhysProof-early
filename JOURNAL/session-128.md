@@ -14,8 +14,8 @@ Resume session 127's agents that hit usage limits: stepApprox_refine_one_step (p
 - **Key insight**: (B₂₂-B₁₁)² + (B₂₁+B₁₂)² = 0 proves the 2×2 block is rotation form without case analysis or arctan.
 
 ### Agent 1: SpectralMeasure.lean (partition refinement progress)
-- **Boundary vanishing PROVED** — Both low boundary (intervals in [-(k+1),-k)) and high boundary (intervals in [k,k+1)) sums equal zero. Uses proj_vanish + push_cast normalization.
-- **Middle sum pairing** — Structure correct (sum_range_pair + hg_const + proj_finite_sum) but push_cast normalization creates downstream rw mismatches. One sorry remains for the middle sum body.
+- **Boundary vanishing PROVED** — Both low boundary (intervals in [-(k+1),-k)) and high boundary (intervals in [k,k+1)) sums equal zero. Uses `proj_vanish` + `push_cast` normalization.
+- **Middle sum pairing** — Structure correct (`sum_range_pair` + `hg_const` + `proj_finite_sum`) but `push_cast` normalization creates downstream `rw` mismatches. One sorry remains for the middle sum body.
 
 ## What we advanced but didn't complete
 - `stepApprox_refine_one_step` middle sum — The coercion gap between `Nat.cast(2^k)` and `(2:ℤ)^k` remains the core technical obstacle after push_cast normalization.
@@ -45,8 +45,8 @@ Scanner: 148 open, 447 done (+1 this session)
 ## What worked / what didn't
 - **Worked**: Cyclic permutation conjugation for generating Givens rotations in all planes (Agent 2).
 - **Worked**: (B₂₂-B₁₁)²+(B₂₁+B₁₂)²=0 identity for rotation form detection (Agent 2).
-- **Worked**: Boundary vanishing via proj_vanish + push_cast (Agent 1).
-- **Challenge**: Middle sum pairing after push_cast — the normalized cast forms don't match rw patterns.
+- **Worked**: Boundary vanishing via `proj_vanish` + `push_cast` (Agent 1).
+- **Challenge**: Middle sum pairing after `push_cast` — the normalized cast forms don't match `rw` patterns.
 
 ## Proof patterns discovered
 - **Cyclic conjugation for plane rotation generation**: P·G₁₂(θ)·P⁻¹ = G₂₃(θ) where P is the cycle (0→1→2→0). Generates Givens rotations in ALL coordinate planes from just one plane. Apply: any argument needing all rotation generators from a subset.

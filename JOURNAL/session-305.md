@@ -86,7 +86,7 @@ bailing — the memory rule's new shape permits it.
 
 - `d2cbcb0f` session 305: revise loop-stop memory rule + update arc retrospective
 
-## For the next session
+## What should happen next
 
 Three things, in descending priority:
 

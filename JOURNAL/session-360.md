@@ -15,7 +15,7 @@ attempt hit Lean elaborator friction on the sign-bit case split.
 
 ## What we proved
 
-1. **Four matrix definitions** (`yarotskyMLP_W₁`, `b₁`, `W₂`, `b₂`):
+- **Four matrix definitions** (`yarotskyMLP_W₁`, `b₁`, `W₂`, `b₂`):
    - `W₁[i, 0] = +1` if `i.val % 2 = 0` else `−1` (sign by low bit)
    - `b₁[i] = -((i.val / 2 : ℕ) : ℝ) / 2^K · M` (threshold by knot index)
    - `W₂[0, i] = M/2^K` (slope-0 knot, `k=0`) or `M·2/2^K` (offset knots)
@@ -25,12 +25,12 @@ attempt hit Lean elaborator friction on the sign-bit case split.
    `relu_squaring_of_yarotsky_k3`'s hand-built 8-unit matrices
    (`W₂[0,0] = M/4`, `b₁[6] = -3M/4`).
 
-2. **`yarotskyMLP_apply_eq_finSum`** (~7 LOC). Direct application of
+- **`yarotskyMLP_apply_eq_finSum`** (~7 LOC). Direct application of
    `reluMLP_apply_1d_1d`: collapses `reluMLP yarotskyMLP_* ... (fun _ => x) 0`
    to `∑ i : Fin (2 · 2^K), W₂[0,i] · relu (W₁[i,0] · x + b₁[i])`. The
    trailing `+ b₂[0]` vanishes since `b₂ = 0`.
 
-3. **`yarotskyMLPIndexEquiv`** (~5 LOC) and **`yarotskyMLPIndexEquiv_apply_val`**
+- **`yarotskyMLPIndexEquiv`** (~5 LOC) and **`yarotskyMLPIndexEquiv_apply_val`**
    (~5 LOC). The pair-index equivalence
    `Fin (2^K) × Fin 2 ≃ Fin (2 · 2^K)` packed via
    `finProdFinEquiv.trans (finCongr (Nat.mul_comm (2^K) 2))`. The simp

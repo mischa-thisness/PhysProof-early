@@ -40,7 +40,7 @@ In `DiagonalOperatorSpectrum.lean` (+2, axiom-free):
 
 ## Difficulty calibration
 
-Predicted: a five-line corollary. Actual: exactly that — the value of having built
+Predicted a five-line corollary, actual exactly that — the value of having built
 `σ(N_max) = ℕ` first.
 
 ## Literature

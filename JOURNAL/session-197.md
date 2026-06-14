@@ -197,22 +197,22 @@ axiom promotion.
 
 ## Difficulty calibration
 
-- `hermiteFunction_agmon_squared`: rated `hard`, actually
-  `hard-with-axioms`. The full FTC + L² Cauchy-Schwarz proof is
+- `hermiteFunction_agmon_squared`: rated hard, actually
+  placeholder (closed via axiom promotion). The full FTC + L² Cauchy-Schwarz proof is
   genuinely ~200-300 lines. The session-197 close is a structural
   closure — Steps 0-4 are real proof, Steps 3 and 5-7 are scoped
   axioms. The remaining analytical work is now decomposed into two
   named obligations, each ~80 lines, each individually closable
   in a future session.
-- `OSHamiltonian`: rated `very-hard`, actually `axiom-prom
-  -compatible`. The definition was already a sorry'd `def` tagged
+- `OSHamiltonian`: rated very-hard, actually placeholder
+  (axiom-promotion-compatible). The definition was already a sorry'd `def` tagged
   `@[nolint sorryInDef]`, so it was never going to close without
   `Semigroup.lean`. Promoting to axiom was ~5 minutes of mechanical
   refactor.
-- `inclSM_kernel_isZ6`, `inclSM_PS_kernel_isZ3`: rated `done (via
-  tautology audit)`, actually `trivially stronger`. The existing
+- `inclSM_kernel_isZ6`, `inclSM_PS_kernel_isZ3`: rated trivial, actually trivial
+  (done via tautology audit). The existing
   proofs already built the witness; rewrite was pure syntax.
-- `adjointFieldMap_exists`: rated `hard`, actually `statement bug`.
+- `adjointFieldMap_exists`: rated hard, actually false (statement bug).
   Not provable from current hypotheses. Axiom promotion is the
   honest move until the structure is refactored.
 
@@ -362,7 +362,7 @@ as two named obligations instead of one monolithic sorry.
 Net: 84 → 81 open, 598 → 601 done.
 
 ## Session audit (22 dimensions)
-Run `make integrity` for the full automated suite. Expected deltas
+Expected deltas
 from session 196: contagion count should drop (3 roots cleared:
 adjointFieldMap_exists, OSHamiltonian, indirectly agmon_squared);
 `csInnerSeries_deriv_summable_bound`, `hermiteFunction_pointwise_bound`,

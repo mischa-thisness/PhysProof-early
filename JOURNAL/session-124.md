@@ -15,10 +15,10 @@ Continue critical path work from session 123: (1) close the remaining sorrys in 
 
 ### Agent 3: CompactSimple.lean (SO(3) conjugacy)
 - **`so3_trace_neg1_symmetric`** — R ∈ SO(3) with tr=-1 implies R = R^T (extracted from sq_eq_one proof).
-- **`so3_trace_neg1_isHermitian`** — Bridges real symmetry to Mathlib's IsHermitian API.
+- **`so3_trace_neg1_isHermitian`** — Bridges real symmetry to Mathlib's `IsHermitian` API.
 - **Eigenvalue characterization** — Each eigenvalue of a tr=-1 pi-rotation is ±1 (from R²=I).
 - **Trace/det constraints** — Sum of eigenvalues = -1, product = 1.
-- **Transitivity reduction** — Reduced full conjugacy R~S to "each conjugate to piRotX".
+- **Transitivity reduction** — Reduced full conjugacy R~S to "each conjugate to `piRotX`".
 - **Key discovery**: `conjStarAlgAut_apply` extracts M = U·diag(λ)·U^T from Mathlib spectral theorem.
 
 ## What we advanced but didn't complete
@@ -31,7 +31,7 @@ Continue critical path work from session 123: (1) close the remaining sorrys in 
 - Generator = A graph equality — the last remaining sorry in `hille_yosida_reverse`. Needs integral identity T(h)x - x = ∫₀ʰ T(s)(Ax)ds + closedness argument.
 
 ### CompactSimple
-- `so3_pi_rotations_conjugate` — one sorry remains: extracting an SO(3) element from the spectral decomposition (eigenvectorUnitary). All algebraic prerequisites proved.
+- `so3_pi_rotations_conjugate` — one sorry remains: extracting an SO(3) element from the spectral decomposition (`eigenvectorUnitary`). All algebraic prerequisites proved.
 
 ## Session audit (14 dimensions)
 
@@ -63,13 +63,13 @@ Scanner: 152 open, 442 done (+2 net this session)
 ## What should happen next
 1. **`stepApprox_stepFun_eq` partition refinement** (SpectralMeasure) — THE key blocker. Try refactoring stepApprox to avoid nested let-reduction issues, OR prove refinement identity directly at inner product level.
 2. **Generator = A graph** (Semigroup) — Last sorry in hille_yosida_reverse. Integral identity + closedness.
-3. **SO(3) spectral → SO(3) element** (CompactSimple) — Extract rotation matrix from eigenvectorUnitary.
+3. **SO(3) spectral → SO(3) element** (CompactSimple) — Extract rotation matrix from `eigenvectorUnitary`.
 4. **`stepApprox_stepFun_same_level`** (SpectralMeasure) — Lean performance workaround needed.
 
 ## What worked / what didn't
 - **Worked**: The insight that E(I_k)y ≠ 0 forces val ∈ [-N,N) (Agent 1) — eliminates the boundary straddling problem cleanly.
 - **Worked**: `hTcl_EN_bound` helper for locally uniform convergence (Agent 2) — the key technical ingredient for strong continuity.
-- **Worked**: Transitivity reduction for conjugacy (Agent 3) — reduces the problem to "conjugate to piRotX" which is cleaner.
+- **Worked**: Transitivity reduction for conjugacy (Agent 3) — reduces the problem to "conjugate to `piRotX`" which is cleaner.
 - **Didn't work**: `stepApprox_stepFun_same_level` — Lean4 performance on nested let-reduction. Needs architectural fix.
 - **Discovery**: `conjStarAlgAut_apply` bridges Mathlib spectral theorem to raw matrix products (Agent 3).
 
@@ -86,7 +86,7 @@ Scanner: 152 open, 442 done (+2 net this session)
 ## Difficulty calibration
 - `hcoeff_small`: rated Hard, actually Medium — the projection annihilation insight made it clean
 - `strong continuity`: rated Hard, actually Hard — locally uniform convergence helper was substantial
-- `so3_pi_rotations_conjugate`: rated Hard, accurate — algebraic prerequisites done but spectral extraction remains
+- `so3_pi_rotations_conjugate`: rated Hard, actually Hard — algebraic prerequisites done but spectral extraction remains
 
 ## Files modified
 - `PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean` — +308/-88 lines

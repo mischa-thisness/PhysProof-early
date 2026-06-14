@@ -9,7 +9,7 @@ Nothing new — this was a build-fix session.
 ## What we advanced but didn't complete
 Identified and reverted all 6 files broken by the blueprint generation script.
 
-## The strange thing we learned today
+## Formalization insights
 The `generate-blueprints.py` script (modified with 834 lines of changes in the session 041 commit) destructively modified Lean source files in 3 ways:
 1. Added `#check` statements referencing constants from other modules (e.g., `#check @UnboundedOperator.IsSelfAdjoint` in `Basic.lean` which doesn't import `Adjoint.lean`)
 2. Changed `smooth_structure : True` to `smooth_structure : sorry` in class definitions — changing the TYPE of a field, not its proof
@@ -39,6 +39,6 @@ None.
 - **Worked**: `git checkout 32247cb -- <file>` to revert specific files to the clean session 040 state
 - **Didn't work**: The `generate-blueprints.py` script modifying source files without build verification
 
-## Next session should
+## What should happen next
 1. Fix `generate-blueprints.py` to not modify `.lean` source files (or verify compilation after)
 2. Resume proof work: `noether_conservation`, `hodgeStar`, or `ssh_has_band_gap`

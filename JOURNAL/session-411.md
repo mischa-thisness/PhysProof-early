@@ -84,7 +84,7 @@ Calibration on target. The prerequisites from iter-10 (well-
 definedness + decomposition identity) made the additivity proof
 reduce to mechanical glue.
 
-## Audit
+## Session audit
 
 - `lake build PhysProof.Analysis.Measure.SignedRiesz`: clean (2470
   jobs, ~1.7s incremental).

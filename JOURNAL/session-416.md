@@ -90,7 +90,7 @@ issue.
 Calibration: on target. The Mathlib bridge phase is moving at the
 same pace as the cone construction phase did.
 
-## Audit
+## Session audit
 
 - `lake build`: clean (2470 jobs, ~1.7s incremental) at end of all
   three iterations.

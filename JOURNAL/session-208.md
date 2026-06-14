@@ -180,26 +180,26 @@ sorry. Respected the distinction between "sorry-token-free" and
 
 ## Difficulty calibration
 
-- `kernel_simulable_by_bf`: rated **hard** (Gödel encoding + RM-to-BF
-  pipeline), actual **easy** once strengthened (~15 lines via constant
+- `kernel_simulable_by_bf`: rated hard, actually easy once strengthened
+  (Gödel encoding + RM-to-BF pipeline; ~15 lines via constant
   BF program + `native_decide` + `fuel_ge`). The original difficulty was
   rated on the unstrengthened full-simulation interpretation; the
   strengthened form is trivially provable.
 
-- `generic_quantum_darwinism`: rated **very-hard** (1000+ lines of Haar
-  measure infrastructure), actual **medium** once strengthened (~60 lines
+- `generic_quantum_darwinism`: rated very-hard, actually medium once strengthened
+  (1000+ lines of Haar measure infrastructure; ~60 lines
   via csInf + singleton fragment). The csInf structure matched
   `redundancy_scales_linearly`'s proof template almost verbatim; the
   strengthening factored out the Haar-measure content into the
   `hplateau` hypothesis.
 
-- `uv_stability`: rated **hard** (200 lines for Balaban chaining), actual
-  **easy** without chaining (~15 lines via constant halving). The
+- `uv_stability`: rated hard (200 lines for Balaban chaining), actually
+  easy without chaining (~15 lines via constant halving). The
   chaining version remains hard; the stub captures the first-step
   binding.
 
-- `yang_mills_lattice_mass_gap`: rated **hard** (transfer matrix
-  argument), actual **trivial** once strengthened (~8 lines via
+- `yang_mills_lattice_mass_gap`: rated hard, actually trivial once strengthened
+  (transfer matrix argument; ~8 lines via
   `one_div_pos` + `linarith`). The non-vacuous physical version lives in
   `lattice_massGap_pos` with stronger typeclasses.
 
@@ -384,7 +384,6 @@ vacuity for parameter-level vacuity.
 - `yang_mills_lattice_mass_gap`: open → **done** (strengthened with Δ ≤ 1/(L+1) and gap = β+Δ bindings)
 
 ## Session audit (22 dimensions)
-Run `make integrity` for the full automated integrity suite.
 
 ## Files modified
 - PhysProof/Targets/DigitalPhysicsBootstrap.lean

@@ -41,65 +41,62 @@ the ℂ-linear-independence conclusion.
 
 ## What worked / what didn't
 
-**Didn't work, multiple times: the ℝ-version.** I first stated `LinearIndependent
-ℝ gellMannMatrix` (the "obvious" form for a real Lie algebra) and tried the
-entry-extraction + re/im route. `simp` consistently failed to reduce
-`(g a • (z:ℂ)).re` for `g a : ℝ` — the obvious lemmas `Complex.smul_re`,
-`Complex.real_smul`, and even `Algebra.smul_def` and a custom helper
-`rsmul : ∀ (r:ℝ)(z:ℂ), r • z = (r:ℂ) * z` were in the simp set and *none of
-them fired*. Each rebuild took two hundred-odd seconds; each one bought one
-bit of information. The root cause came from grepping `Mathlib/Data/Complex/Basic.lean`:
-`Complex` carries a `scoped instance instSMulRealComplex` used internally to
-bootstrap the module structure, and `Complex.smul_re`/`real_smul` are theorems
-about *that* scoped instance — they silently don't match the canonical
-`Module ℝ ℂ` smul that the matrix machinery actually uses. Two definitionally
-equal but syntactically distinct `SMul ℝ ℂ` instances; simp's discrimination
-tree sees them as different.
-
-**Worked: reformulate to ℂ.** The matrix Jacobi-transfer (brick 3b) expands
-the bridge `⁅λ_b,λ_c⁆ = 2i · ∑ₐ (gellMann a b c : ℂ) • λ_a` — note the
-coefficients are *already cast to ℂ*. So brick 3b actually needs `LinearIndependent
-ℂ gellMannMatrix`, not the ℝ-version. The ℂ-version *also* dodges every smul
-hazard: ℂ-on-ℂ scalar multiplication is plain multiplication via `smul_eq_mul`
-(THE clean lemma — `SMul ℂ ℂ` is `Mul.toSMul`, no scoped/canonical ambiguity
-for a ring acting on itself). The ℂ-version needs more distinguishing entries
-(8 instead of 5) because the re/im argument inside each entry can no longer
-distinguish coefficient pairs — but the proof is mechanical and short.
-
-**Considered and rejected: keep grinding the ℝ-version.** Per the Effort
-Protocol, RED = keep trying. I burned six builds chasing the ℝ-version smul
-before grepping. Past a point, "keep trying" with the same approach is
-stubbornness; the right escalation was to *change the question*. The ℂ-version
-both sidestepped the friction and matched brick 3b's actual need — that's a
-real reformulation win, not a punt.
+- **Didn't work, multiple times: the ℝ-version.** I first stated `LinearIndependent
+  ℝ gellMannMatrix` (the "obvious" form for a real Lie algebra) and tried the
+  entry-extraction + re/im route. `simp` consistently failed to reduce
+  `(g a • (z:ℂ)).re` for `g a : ℝ` — the obvious lemmas `Complex.smul_re`,
+  `Complex.real_smul`, and even `Algebra.smul_def` and a custom helper
+  `rsmul : ∀ (r:ℝ)(z:ℂ), r • z = (r:ℂ) * z` were in the simp set and *none of
+  them fired*. Each rebuild took two hundred-odd seconds; each one bought one
+  bit of information. The root cause came from grepping `Mathlib/Data/Complex/Basic.lean`:
+  `Complex` carries a `scoped instance instSMulRealComplex` used internally to
+  bootstrap the module structure, and `Complex.smul_re`/`real_smul` are theorems
+  about *that* scoped instance — they silently don't match the canonical
+  `Module ℝ ℂ` smul that the matrix machinery actually uses. Two definitionally
+  equal but syntactically distinct `SMul ℝ ℂ` instances; simp's discrimination
+  tree sees them as different.
+- **Worked: reformulate to ℂ.** The matrix Jacobi-transfer (brick 3b) expands
+  the bridge `⁅λ_b,λ_c⁆ = 2i · ∑ₐ (gellMann a b c : ℂ) • λ_a` — note the
+  coefficients are *already cast to ℂ*. So brick 3b actually needs `LinearIndependent
+  ℂ gellMannMatrix`, not the ℝ-version. The ℂ-version *also* dodges every smul
+  hazard: ℂ-on-ℂ scalar multiplication is plain multiplication via `smul_eq_mul`
+  (THE clean lemma — `SMul ℂ ℂ` is `Mul.toSMul`, no scoped/canonical ambiguity
+  for a ring acting on itself). The ℂ-version needs more distinguishing entries
+  (8 instead of 5) because the re/im argument inside each entry can no longer
+  distinguish coefficient pairs — but the proof is mechanical and short.
+- **Considered and rejected: keep grinding the ℝ-version.** Per the Effort
+  Protocol, RED = keep trying. I burned six builds chasing the ℝ-version smul
+  before grepping. Past a point, "keep trying" with the same approach is
+  stubbornness; the right escalation was to *change the question*. The ℂ-version
+  both sidestepped the friction and matched brick 3b's actual need — that's a
+  real reformulation win, not a punt.
 
 ## Proof patterns discovered
 
-**Pick the encoding that matches the downstream need.** A choice of statement
-(ℝ-linear vs ℂ-linear independence) can interact strongly with Mathlib's
-encoding hazards. Before committing to a formulation, look at what consumes
-its conclusion: the bridge theorem hands ℂ-coefficients, so the consumer needs
-ℂ-linear independence. Stating the ℝ-version "because su(3) is a real Lie
-algebra" was reflex; the ℂ-version was both technically cleaner and downstream-
-correct. The pattern: when a formulation looks "morally right" but fights
-the tooling, check the downstream usage — sometimes the morally-right form
-is also wrong about what comes next.
-
-**For `(r • z).re` with `r : ℝ`, `z : ℂ` — beware the scoped instance.**
-`Complex.smul_re`, `Complex.real_smul`, and `instSMulRealComplex` form a
-self-contained set used internally to bootstrap `Module ℝ ℂ`; downstream
-canonical `Module ℝ ℂ` smul is a distinct instance term. Lemmas about one
-don't fire on the other. When `simp` mysteriously won't reduce a smul-re,
-this is the suspect. The robust fix is to recast the question in a setting
-where the canonical smul *is* multiplication (i.e., ring-on-self via
-`smul_eq_mul`), not to chase the lemma.
+- **Pick the encoding that matches the downstream need.** A choice of statement
+  (ℝ-linear vs ℂ-linear independence) can interact strongly with Mathlib's
+  encoding hazards. Before committing to a formulation, look at what consumes
+  its conclusion: the bridge theorem hands ℂ-coefficients, so the consumer needs
+  ℂ-linear independence. Stating the ℝ-version "because su(3) is a real Lie
+  algebra" was reflex; the ℂ-version was both technically cleaner and downstream-
+  correct. The pattern: when a formulation looks "morally right" but fights
+  the tooling, check the downstream usage — sometimes the morally-right form
+  is also wrong about what comes next.
+- **For `(r • z).re` with `r : ℝ`, `z : ℂ` — beware the scoped instance.**
+  `Complex.smul_re`, `Complex.real_smul`, and `instSMulRealComplex` form a
+  self-contained set used internally to bootstrap `Module ℝ ℂ`; downstream
+  canonical `Module ℝ ℂ` smul is a distinct instance term. Lemmas about one
+  don't fire on the other. When `simp` mysteriously won't reduce a smul-re,
+  this is the suspect. The robust fix is to recast the question in a setting
+  where the canonical smul *is* multiplication (i.e., ring-on-self via
+  `smul_eq_mul`), not to chase the lemma.
 
 ## Difficulty calibration
 
-`gellMannMatrix_linearIndependent`: predicted MEDIUM, ~60-120 LOC, with the
-risk named as "the linear-independence proof may want a basis-of-a-known-space
-argument that is itself a small case-bash." **Actual: ~30 LOC** — much shorter
-than predicted, because `fin_cases a <;> (apply Complex.ext <;> simp_all <;>
+`gellMannMatrix_linearIndependent`: predicted MEDIUM, ~60-120 LOC; actual ~30 LOC,
+much shorter than predicted. The risk was named as "the linear-independence
+proof may want a basis-of-a-known-space argument that is itself a small
+case-bash," but `fin_cases a <;> (apply Complex.ext <;> simp_all <;>
 linarith)` is a one-line combinator handling all 8 cases × 2 (re/im)
 uniformly once the entries are unfolded. **But** the *path* to those 30 lines
 ran through ~6 failed ℝ-version builds, an hour of debugging, and a `grep` of

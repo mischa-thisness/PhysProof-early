@@ -44,14 +44,13 @@ pure rational arithmetic.
 
 ## What worked / what didn't
 
-**Worked.** The `g - gᵀ` antisymmetrisation — defining `gellMann` from a half
-table makes `IsAntisym` free (`ring`), and only the `b < c` entries of the half
-table need transcribing. The basis rescaling — scaling `e₇` by `√3` rationalises
-every structure constant without changing the algebra.
-
-**Didn't.** The monolithic `SatisfiesJacobi` proof. The heartbeat limit is a
-hard per-declaration ceiling; a 4096-case `fin_cases` cascade does not fit under
-it.
+- **Worked.** The `g - gᵀ` antisymmetrisation — defining `gellMann` from a half
+  table makes `IsAntisym` free (`ring`), and only the `b < c` entries of the half
+  table need transcribing. The basis rescaling — scaling `e₇` by `√3` rationalises
+  every structure constant without changing the algebra.
+- **Didn't.** The monolithic `SatisfiesJacobi` proof. The heartbeat limit is a
+  hard per-declaration ceiling; a 4096-case `fin_cases` cascade does not fit under
+  it.
 
 ## Proof patterns discovered
 
@@ -67,10 +66,10 @@ it.
 
 ## Difficulty calibration
 
-Session 457's journal predicted su(3) as a 2–3 iteration arc, MEDIUM-HARD, with
-the 4096-case Jacobi proof as the named risk. **Confirmed exactly:** the Jacobi
-proof is the hard brick, and the monolithic approach fails on the heartbeat
-limit. The prediction was accurate.
+Session 457 predicted su(3) MEDIUM-HARD, actual MEDIUM-HARD — confirmed exactly.
+A 2–3 iteration arc, with the 4096-case Jacobi proof as the named risk; the
+monolithic approach fails on the heartbeat limit. The prediction was
+accurate: the Jacobi proof is the hard brick.
 
 The honest calibration note is about *process*, not difficulty: this iteration's
 delivered content (a table and two theorems) was modest relative to the time

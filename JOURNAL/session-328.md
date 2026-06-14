@@ -82,7 +82,7 @@ that Commit 1's work is structurally separable from Commits 2-3's —
 the cascade is genuinely localized to BoseFockSpace migration +
 operator wiring, not to the public-type rename.
 
-## Methods that worked
+## What worked
 
 - **Worktree-isolated agent dispatch.** Per `docs/PARALLEL-SESSIONS.md`
   ("Agents editing Lean MUST use isolation:'worktree'"), I dispatched
@@ -122,7 +122,7 @@ operator wiring, not to the public-type rename.
 - The careful-statement axiom retirement pattern didn't apply — the
   new instances are real proofs via `inferInstance`, not axioms.
 
-## What we learned
+## Formalization insights
 
 **The blueprint's "Tree green" claim for Commit 1 standalone is
 empirically validated.** The s325 dual-retreat at 28-59 errors is
@@ -155,7 +155,7 @@ produced **+2 actual genuine proofs**. The arc-shape now allows:
 LAND → override → real progress → cycle back to LAND (with the
 remaining work scoped to future sessions).
 
-## What's next
+## What should happen next
 
 **Immediate (next 1-2 sessions):**
 

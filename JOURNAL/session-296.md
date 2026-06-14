@@ -4,9 +4,9 @@
 
 Session 295 closed the 289–295 arc at the documentation layer.
 Session 296 caught a numeric drift in the same always-loaded doc
-(CLAUDE.md): the Empirical Grounding section's benchmark counts were
+(`CLAUDE.md`): the Empirical Grounding section's benchmark counts were
 frozen at "163 experiments across 53 files, as of session 273" while
-data/experiment-benchmark.json had since grown to 176 experiments
+`data/experiment-benchmark.json` had since grown to 176 experiments
 across 51 files (sessions 271–294 breadth arc).
 
 ## Outcome
@@ -36,23 +36,23 @@ Alignment Tooling sections:
 ## Numeric drift as a drift class
 
 Session 289's drift was semantic (link text labeled "witness-depth"
-pointing to `#proof-kind`). Session 296's drift is numeric (CLAUDE.md
+pointing to `#proof-kind`). Session 296's drift is numeric (`CLAUDE.md`
 said "163 experiments" while the benchmark had 176). Both drifts share
 a structural feature: automated integrity checks pass because the
 *form* is correct. In s289 the anchor target existed. In s296 the
 prose was grammatical and consistent within itself.
 
 The briefing composer reads live data (regenerated per session) so
-*briefings* always show accurate numbers. But a human reading CLAUDE.md
+*briefings* always show accurate numbers. But a human reading `CLAUDE.md`
 directly — or an LLM instance reading it as part of session bootstrap
 — sees the frozen counts. Periodic reconciliation at arc-close is
 the safety net.
 
 A natural follow-up would be a "freshness audit" script that compares
-numeric literals in CLAUDE.md against the live data sources (sorry-db,
-experiment-benchmark.json, etc.) and flags divergence. Out of scope
+numeric literals in `CLAUDE.md` against the live data sources (`sorry-db`,
+`experiment-benchmark.json`, etc.) and flags divergence. Out of scope
 for this session, but a concrete design: for each `\d+ experiments`
-or `\d+ axioms` pattern in CLAUDE.md, compare to the live counts; if
+or `\d+ axioms` pattern in `CLAUDE.md`, compare to the live counts; if
 delta > some threshold, flag. Noting for future session.
 
 ## What we learned
@@ -65,7 +65,7 @@ close the delta in one commit. Not part of the arc's register vocab;
 more like an index refresh.
 
 **The session-289 drift pattern generalizes beyond links.** Two
-independent surfaces (CLAUDE.md prose, `.json` live data) disagreed
+independent surfaces (`CLAUDE.md` prose, `.json` live data) disagreed
 silently because no audit compared them. The "two surfaces describe
 the same thing but aren't pinned together" pattern is the same one
 s289 found in glossary labels → anchors. The fix pattern is the same:
@@ -73,10 +73,10 @@ pin them, or write a script that compares them.
 
 ## Carry-forward
 
-1. **FockSpace refactor** — unchanged.
+1. **`FockSpace` refactor** — unchanged.
 2. **Arc is now fully closed.** 289–296 is a complete eight-commit
    cluster. Further work on this surface would be padding.
-3. **Potential future tooling:** a "CLAUDE.md numeric-drift linter"
+3. **Potential future tooling:** a "`CLAUDE.md` numeric-drift linter"
    as described above. Small script, potentially cheap. Listed for
    the next relevant session, not this one.
 4. **Next iteration:** budget 32%, 160m remaining. Continue per

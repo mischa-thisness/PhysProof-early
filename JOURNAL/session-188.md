@@ -34,7 +34,7 @@ Fix 3 build errors (GapCorrectnessStructure linter guard, MassGapFromLattice Lea
 ## Difficulty calibration
 - `scanBody_stateEq`: rated unknown, actually TRIVIAL (already proved, just commented out)
 - `bitmapScanLoop_postState`: rated unknown (CLAUDE.md said "medium"), actually MEDIUM — the induction structure was straightforward but UInt8 arithmetic and fuel bounds required careful handling
-- `bitmap_nonzero_tail_eq_canonical`: rated unknown, recalibrated to MEDIUM-HARD — algebraic approach is viable but needs ~120 lines of phase decomposition
+- `bitmap_nonzero_tail_eq_canonical`: rated unknown, actually MEDIUM-HARD — algebraic approach is viable but needs ~120 lines of phase decomposition
 
 ## Literature
 No new literature references this session. The BF interpreter formalization is original work.

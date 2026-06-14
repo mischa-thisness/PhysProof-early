@@ -74,9 +74,9 @@ the `posPart_apply`/`negPart_apply` lemmas trivial, and the
 One build-error iteration cost: `le_or_lt` is not a known identifier
 in this Mathlib version; switched to `by_cases h : 0 ≤ f x`. One
 deprecation warning fix: `push_neg at h` → `lt_of_not_ge h`.
-Calibration: MEDIUM target completed in EASY time.
+Calibration: rated MEDIUM, actually EASY — MEDIUM target completed in EASY time.
 
-## Audit
+## Session audit
 
 - `lake build PhysProof.Analysis.Measure.SignedRiesz`: clean (2470
   jobs, ~1.7s incremental).

@@ -3,7 +3,7 @@
 ## Goal
 Max parallelism: resolventSet_isOpen inner sorrys + mechanical sorrys via 3 parallel subagents.
 
-## What I proved
+## What we advanced
 
 ### resolventSet_isOpen — main case (Spectrum.lean)
 Neumann series proof nearly complete. R_w = (1-S)⁻¹∘R₀ constructed. Surjectivity + bounded inverse fully proved. Injectivity has 1 targeted sorry (hfp connecting R₀ to S).
@@ -14,7 +14,7 @@ Neumann series proof nearly complete. R_w = (1-S)⁻¹∘R₀ constructed. Surje
 ### HilbertSpaceQM.lean (subagent)
 4 sorrys: Observable.spectrum', spectrum_real, expectationValue_real, timeEvolution.
 
-## What I learned
+## Formalization insights
 - `linarith` doesn't work on H-valued module expressions — use `abel` or `sub_eq_iff_eq_add`
 - `Units.mul_inv` / `inv_mul` for CLM unit properties
 - `IsSelfAdjoint.im_eq_zero_of_mem_spectrum` in Mathlib for bounded SA spectrum ⊆ ℝ
@@ -29,7 +29,7 @@ Neumann series proof nearly complete. R_w = (1-S)⁻¹∘R₀ constructed. Surje
 - Declarations: 178 → 170 (-8)
 - Tokens: 282 → 266 (-16)
 
-## Next session should
+## What should happen next
 1. Fill resolventSet_isOpen remaining sorrys
 2. Fill adjoint_dense WithLp 2 plumbing
 3. Start Phase 1.5 (PVM bridge)

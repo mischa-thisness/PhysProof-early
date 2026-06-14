@@ -152,8 +152,8 @@ sorrys.
 
 ## Literature
 
-- **Reed & Simon**, *Methods of Modern Mathematical Physics, Vol. I*,
-  §IV.5 (Riesz-Markov representation). The standard informal argument
+- **Reed & Simon**, *Methods of Modern Mathematical Physics, Vol. I*
+  (1972), §IV.5 (Riesz-Markov representation). The standard informal argument
   for PVM uniqueness goes through Riesz-Markov: a positive linear
   functional on `C_c(ℝ)` extends uniquely to a Borel-regular measure.
   In Lean we'd want `MeasureTheory.Measure.regular_iff_outer_measure_eq`
@@ -191,7 +191,7 @@ sorrys.
    scalarMeasure_eq sorry. Agent E. 36-line docstring with three
    concrete fix options for blocker (2).
 
-## Next session (iteration 3)
+## What should happen next
 
 1. **Build `lintegral_stepFun_eq_sum_scalarPVM` as a 30-line helper**
    in `PVMMeasureIntegration.lean`. Agent F flagged it as the right

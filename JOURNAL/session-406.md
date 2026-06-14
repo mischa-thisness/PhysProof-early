@@ -13,8 +13,8 @@ already charter-aligned in their own file context (preserve as
 external-library bridge); no `mathlibDebtItems` update needed.
 
 Pivoted iter-5 to the remaining attackable L2 entries:
-SymPower/ExtPower pair + clebschGordan + margolus_levitin +
-courant_fischer.
+SymPower/ExtPower pair + `clebschGordan` + `margolus_levitin` +
+`courant_fischer`.
 
 ## What we proved
 
@@ -92,7 +92,7 @@ Iter-5 took ~22 minutes (back up from iter-4's 18 — the kernel-
 metatheory-out-of-scope re-scoping cost ~5 min). The audit pattern
 itself remains in muscle memory.
 
-## Audit
+## Session audit
 
 - `lake build PhysProof.Axioms.MathLibDebt`: clean (2546 jobs)
 - No code changes, no axiom retirements

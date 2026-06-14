@@ -47,10 +47,10 @@ in the standard template.
 ### Build hiccup
 
 First build failed on an unterminated comment at EOF. Diagnosis: I had
-copied the SuperconductorTest.lean template's YAML `@experiment` block
+copied the `SuperconductorTest.lean` template's YAML `@experiment` block
 but then accidentally added an extra `/- ... -/` wrapper around the
 markdown header section. The `/- @dashboard` outer comment is supposed
-to encompass the markdown, which in SuperconductorTest closes at
+to encompass the markdown, which in `SuperconductorTest` closes at
 line 99. My extra opener created an imbalance that left the outermost
 block comment unterminated. Removing the extra `/-` line fixed it.
 Build passed on the second attempt.
@@ -93,7 +93,7 @@ a natural rhythm: content → meta → content → meta, not all-meta or
 all-content.
 
 **Template files are cheap to replicate but easy to mis-copy.** The
-SuperconductorTest.lean → JosephsonTest.lean duplication took ~30
+`SuperconductorTest.lean` → `JosephsonTest.lean` duplication took ~30
 minutes to get right, mostly because of the subtle `/- @dashboard`
 comment structure. Once you know the pattern, it's ~10 minutes. The
 error was caught fast (build failure) and fixed in one edit.

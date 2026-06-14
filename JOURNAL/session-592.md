@@ -63,13 +63,13 @@ Extended `Closure.lean` with 5 sorry-free, axiom-clean declarations:
 
 ## Difficulty calibration
 
-Predicted: easy-to-moderate composition on the s591 base. Actual: matched — clean,
+Rated easy-to-moderate composition on the s591 base, actually easy-to-moderate (matched) — clean,
 no errors, ~30 LOC. The `IsEssSelfAdjoint` shape-match was a pleasant confirmation
 that the early-project definition was well-chosen.
 
 ## Literature
 
-- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I*, VIII.2 —
+- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I* (1972), VIII.2 —
   essential self-adjointness as "the closure is self-adjoint"; the closure as the
   unique minimal closed (self-adjoint) extension. This session formalizes the
   "closure self-adjoint ⇒ essentially self-adjoint" direction with a concrete

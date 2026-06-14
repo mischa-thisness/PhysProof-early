@@ -29,7 +29,7 @@ proof of the hard iso-uniqueness claim, which remains open (see below).
 
 ## What we advanced but didn't complete
 
-- **`horizontalLift_exists_unconditional`** (#1 priority, Connection.lean:1471)
+- **`horizontalLift_exists_unconditional`** (#1 priority, `Connection.lean:1471`)
   — investigated rigorously (3-agent recon + independent read), found
   **genuinely blocked**, logged as attempt #1 with a precise named cause.
   Not advanced toward proof; advanced toward *correct classification*
@@ -47,9 +47,9 @@ proof of the hard iso-uniqueness claim, which remains open (see below).
   genuinely confusing agent claim (the `Classical.choose` opacity) that
   face-value acceptance would have gotten wrong in either direction.
 - **Didn't work / dead ends:** every currently-open target is either
-  blocked or unstatable-as-written — SheafOfSorries ×5 (opaque-Prop,
+  blocked or unstatable-as-written — `SheafOfSorries` ×5 (opaque-Prop,
   need ~1200/800 LOC Čech/Alexandrov cohomology), horizontalLift
-  (placeholder `pathVelocity`), LCQFT / lattice-limit (YM-pipeline-hard).
+  (placeholder `pathVelocity`), `LCQFT` / lattice-limit (YM-pipeline-hard).
   The tractable sorry frontier is dry; per the s397 charter the next move
   is `make build-queue` construction, not more pool fishing.
 
@@ -64,7 +64,7 @@ proof of the hard iso-uniqueness claim, which remains open (see below).
   placeholder as a Prop-existential and extracting via `Classical.choose`
   deliberately prevents the witness from reducing — so a degenerate
   "all paths horizontal" close is impossible. The opacity is a feature.
-- **HEq transitivity** `ht₁.trans ht₂.symm` for "two terms heterogeneously
+- **`HEq` transitivity** `ht₁.trans ht₂.symm` for "two terms heterogeneously
   equal to a common target are heterogeneously equal."
 
 ## Difficulty calibration
@@ -89,7 +89,7 @@ proof of the hard iso-uniqueness claim, which remains open (see below).
   `NormedAddCommGroup`/`NormedSpace` — the gap for a `TopologicalSpace`-only
   total space; manifold-valued PL is unformalized in Mathlib.
 - Mac Lane, *Categories for the Working Mathematician*, Ch. III (cospans)
-  — the setup a faithful TriangleFamily iso-uniqueness statement needs.
+  — the setup a faithful `TriangleFamily` iso-uniqueness statement needs.
 - Hilbert ε / `Classical.choice` — the source of the deliberate opacity
   in `PathVelocityCoordsProperty.assignment`.
 

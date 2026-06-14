@@ -70,7 +70,7 @@ Surveyed all 123 open sorrys for provability:
 - `sun_center_finite`: MEDIUM — the scalar matrix characterization is the key step
 - Statement bugs: expect 0-1 more (the easy ones are exhausted)
 
-**Sorry status changes:**
+## Sorry status changes
 - `bdAction_singleton`: open -> done (false statement fixed + proved)
 - `noInputBool_go_imp`: open -> done (Lean API issue resolved)
 - `hardware_preserves_gap_detection`: open -> done (false statement fixed + proved)

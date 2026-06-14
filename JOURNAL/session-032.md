@@ -16,7 +16,7 @@ Refactor the core Wightman and Analysis tracks to use rigorous structural axioms
 ## What we advanced but didn't complete
 - **Robertson Uncertainty Relation**: Started a formal proof of the uncertainty principle in `HilbertSpaceQM.lean` but opted to prioritize the high-impact architectural refactor of the Wightman axioms.
 
-## The strange thing we learned today
+## Formalization insights
 The project was using `SpectralMeasure` in dozens of files, but it was never actually defined in `SpectralMeasure.lean`. It was a pure "promise type" that the Lean compiler only accepted because every function using it was also `sorry`'d. This is the ultimate example of a "Type-Level Potemkin Village".
 
 ## How this connects to the mass gap
@@ -53,5 +53,5 @@ A bit that refers to an undefined type is not a bit; it is a void. By defining `
 - **Worked**: Synchronous `emit.sh` calls now reliably update the dashboard live feed.
 - **Didn't Work**: The `update-sorry.py` script struggled with ambiguous names; I had to use direct JSON manipulation to fix the database stats.
 
-## Next session should
+## What should happen next
 Target Phase 2 (Geometry) and ensure the `PrincipalBundle` and `Connection` structures correctly utilize `SmoothManifoldWithCorners` to avoid unification failures in the Yang-Mills action.

@@ -107,7 +107,7 @@ No new sorrys cleared this session — the session was dedicated to the analysis
 - Surveyed the remaining 21 easy/trivial sorrys for future sessions
 - Identified that many "easy" labels in the sorry database are incorrect (ContinuumLimitExists and ContinuumMassGap are millennium-level problems labeled "easy")
 
-## The strange thing we learned today
+## Formalization insights
 An `axiom` in Lean is more dangerous than a `sorry`. Both are unproven assumptions, but `sorry` shouts "I'M HERE" with a compiler warning on every build. An `axiom` is silent — it blends in with the legitimate axioms of the system (like `Classical.choice`). If you axiomatize `theorem A : P` and later axiomatize `theorem B : not P` in a different file, you've introduced `False` and the compiler will never tell you. The sorry'd versions would at least show two warnings, one for each hole. Axioms are the stealth bombers of formal verification — powerful when used precisely on well-understood external results, catastrophic when scattered across a codebase to avoid hard work.
 
 ## How this connects to the mass gap
@@ -127,7 +127,7 @@ None this session.
 - **Worked**: The `axiom` audit via grep revealed exactly 13 axioms across 8 files.
 - **Insight**: The sorry database needs a third category ("axiomatized") to honestly track proof obligations.
 
-## Next session should
+## What should happen next
 1. **Continue batch-clearing easy/trivial sorrys** — 21 remain, focus on the genuinely achievable ones (not the mislabeled millennium problems).
 2. **Consider reverting creation/annihilation from axiom to sorry'd def** — these should have bodies showing the actual formulas.
 3. **The Noether theorem** (`time_translation_implies_energy_conservation`) is 80% proven — only 3 regularity sorrys remain. Adding a `ContDiff ℝ 2 q` hypothesis would close the velocity sorry immediately.

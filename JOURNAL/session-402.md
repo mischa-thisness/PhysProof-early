@@ -57,7 +57,7 @@ The doc-update propagation (CLAUDE.md axiom-count adjustment 122→121
 in `make honesty` (genuine 695, specified 20, axiom-discharged 68,
 vacuous 1, stuck 3).
 
-## Audit
+## Session audit
 
 - `make honesty`: clean (5/5 detectors pass against fraud corpus)
 - `make stratification`: 121 axioms (was 122), 30 L2 mathlib-debt

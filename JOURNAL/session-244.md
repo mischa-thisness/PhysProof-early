@@ -48,8 +48,8 @@ via `#print axioms`.
   editing at the rate of a file every 2-3 minutes. `detect-vacuous.py
   --summary` gave me a running progress counter. Each batch followed
   the same rhythm: read file, identify `True := by trivial` blocks,
-  introduce opaque+axiom above each theorem, rewrite the theorem, grep
-  for external callers, lake build, commit.
+  introduce opaque+axiom above each theorem, rewrite the theorem, `grep`
+  for external callers, `lake build`, commit.
 
 - **Per-theorem placeholders over bundled conjunction.** Resisted the
   temptation to merge 40 placeholders into a single `AllVacuousHolds`.

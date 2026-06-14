@@ -222,7 +222,7 @@ iteration of the night.
 3. `e49c550c` — session 204 iter 5: audit placeholder-dependent
    statements. Agent O. 44 insertions, 6 deletions. Audit annotation.
 
-## Next session (iteration 6+)
+## What should happen next
 
 1. **More definition fills.** The pattern is reliable: identify a
    sorry'd `def` body, write a strict-necessary condition expressible

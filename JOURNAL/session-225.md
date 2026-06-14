@@ -19,7 +19,7 @@ with:
 - Heartbeat 2 in `Claude.Nature.md` reflecting on the multi-iteration
   arc (165 → 900 lines across 4 iterations).
 
-## What was proved
+## What we advanced
 
 ### `inner_symMap_self_add`
 

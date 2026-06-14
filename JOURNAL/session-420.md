@@ -59,7 +59,7 @@ detector together correctly flagged this work; the LAND→build-queue
 fallback would have wasted a fresh iteration on a build-queue item
 while leaving the documents inaccurate.
 
-## Audit
+## Session audit
 
 - `lake build`: still clean (no Lean changes this iteration).
 - 0 errors; doc-freshness 7 → 0 findings.

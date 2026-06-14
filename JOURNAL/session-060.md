@@ -56,7 +56,7 @@ Maximum-throughput parallel session: 12 opus agents across 12 independent files,
 - `Unique (SpecialUnitaryGroup 1)`: SU(1) is a singleton, hence connected
 - Key finding: general SU(n) connectedness blocked by Mathlib TODO (Jacobi's formula)
 
-## The strange thing we learned today
+## Formalization insights
 The PrincipalBundle agent didn't just prove theorems — it **corrected the mathematics**. `transition_cocycle` had the wrong multiplication order (g_UV · g_VW should be g_VW · g_UV for left actions). `determined_by_function` claimed gauge transformations are determined by functions M → G, but for non-abelian G this is false — the correct statement uses P → G with conjugation equivariance. The type checker accepted both the wrong and right statements (they're both well-typed), but only the right one is provable. Types catch typos; provability catches mathematical errors.
 
 ## How this connects to the mass gap
@@ -104,7 +104,7 @@ The fundamental lemma: if every test detects nothing (∫f·η = 0 for all η), 
 - **Worked**: Agents documenting blockers (Mathlib gaps: Jacobi's formula, completed tensor products)
 - **Didn't work**: GapCorrectness scan loop — the BF symbolic execution is genuinely hard
 
-## Next session should
+## What should happen next
 1. Close GapCorrectness scan loop (last BF verification sorry)
 2. Prove `first_variation_formula` + `first_variation_by_parts` (unblocked by fundamental lemma)
 3. Prove `fundamentalRepSU_irreducible` (unblocked by Module ℂ instance)

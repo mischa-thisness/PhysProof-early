@@ -87,8 +87,8 @@ negation never landed on the right-hand summand, leaving the false goal
 
 ## Difficulty calibration
 
-`su2_jacobi` was anticipated HARD (a ~240-term expansion across three cyclic
-double-double brackets). It was **MEDIUM**: `fin_cases a <;> simp only [...] <;>
+`su2_jacobi`: rated HARD, actually MEDIUM (a ~240-term expansion across three cyclic
+double-double brackets): `fin_cases a <;> simp only [...] <;>
 norm_num <;> ring` closed all three index cases without trouble — `ring` absorbs a
 few hundred monomials in nine atoms easily. The honest cost of the session was the
 one `sum_neg_distrib` misfire, not the Jacobi expansion.

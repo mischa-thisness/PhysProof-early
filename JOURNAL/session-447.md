@@ -38,7 +38,7 @@ What we *built*:
     Brydges-Federbush, Balaban, Carneiro Lean4Lean, …).
   - `index.html` (296 KB, MathJax-rendered, Figure 1 inlined).
   - `Makefile`, `build.sh` (engine-detection: tectonic/latexmk/lualatex).
-  - 5 predrafting audit reports + COHERENCE-PASS.md.
+  - 5 predrafting audit reports + `COHERENCE-PASS.md`.
 - **Dashboard wiring.** `scripts/bundle-yang-mills-paper.js` produces
   `dashboard/src/assets/yang-mills-paper.js`; `dashboard/src/index.js`
   routes `/yang-mills` + `/yang-mills/figures/*.svg`; `shell.js` adds a
@@ -46,7 +46,7 @@ What we *built*:
   node (Physics/QFT/, Targets/{YangMills*, MassGap*, Constructive*,
   SpectralGap*}, Foundations/{InfoThermo, Holography, Pregeometry}/,
   MathLibDebt for the Clay axiom).
-- **Bootstrap / GUP / Riemann scaffolds.** CHAPTER-PLAN.md v1 each;
+- **Bootstrap / GUP / Riemann scaffolds.** `CHAPTER-PLAN.md` v1 each;
   5/5 predrafting audit reports each; `scripts/render-figure1-*.py`
   for each.
 
@@ -324,7 +324,7 @@ Infrastructure:
 
 New files: see "What we proved" above (Papers/yang-mills/* x 16,
 Papers/bootstrap/* x 7, Papers/gup/* x 7, Papers/riemann/* x 7,
-scripts/render-figure1-{bootstrap,gup,riemann}.py).
+`scripts/render-figure1-{bootstrap,gup,riemann}.py`).
 
 Total: 0 .lean files modified.
 
@@ -332,7 +332,7 @@ Total: 0 .lean files modified.
 - ARS install via raw.githubusercontent.com (github.com TCP-blocked
   from this machine; 206 files mirrored, 4 SKILL.md verified).
 - `/ars-plan` invoked for YM; Socratic Thesis-A-through-Thesis-L
-  dialogue produced CHAPTER-PLAN.md v2 + 14 INSIGHTs.
+  dialogue produced `CHAPTER-PLAN.md` v2 + 14 INSIGHTs.
 - 5 predrafting audits dispatched in parallel; 4/5 found material
   v1-vs-HEAD corrections.
 - 7 drafting agents dispatched; ~30 k words produced.

@@ -66,14 +66,13 @@ is reserved entirely for the one statement that genuinely needs it, `N_max = N_m
 
 ## Difficulty calibration
 
-Predicted: the hardest, fiddliest rung (~120–150 LOC, resolventSet packaging).
-Actual: ~120 LOC, three build-fix cycles — *easier* than feared, because the
+Predicted the hardest, fiddliest rung (~120–150 LOC, resolventSet packaging), actual ~120 LOC, three build-fix cycles — *easier* than feared, because the
 fourteen prior iterations had built and debugged every lever it stands on. The
 summit was the cheapest possible climb from a foundation this complete.
 
 ## Literature
 
-- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I*, VII.3,
+- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I* (1972), VII.3,
   Theorem VII.9 (the spectrum of a multiplication operator `M_f` is the essential
   range of `f`; here the closure of the discrete eigenvalue set) and the resolvent
   `(M_f − z)⁻¹ = M_{1/(f−z)}`, bounded for `z` off the essential range.

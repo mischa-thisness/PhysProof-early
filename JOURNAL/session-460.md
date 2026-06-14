@@ -9,7 +9,7 @@ admissions) and the briefing surfaces one **housekeeping signal**:
 spend the iteration on the detected signal, smaller arc shape — this iteration
 trues up the stale doc numbers.
 
-## What we did
+## What we advanced
 
 `check-doc-freshness.py` flagged **4 numeric-drift findings**: README.md (lines
 160, 377, 510) and `docs/STRATEGY.md` (line 36) all claim the genuine-proof

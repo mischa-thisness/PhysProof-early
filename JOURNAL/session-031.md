@@ -44,5 +44,5 @@ The decision to remove the background `&` from `emit.sh` is a perfect informatio
 - **Worked:** Identifying the background process bug in `emit.sh` and fixing the dashboard sync.
 - **Didn't Work:** Trying to assign dummy `abbrev` structures to `BoseFockSpace`. Universe polymorphism (`Type u` vs `Type`) causes massive downstream type mismatches, confirming that the `axiom` approach is safer.
 
-## Next session should
+## What should happen next
 Target the `WightmanAxioms.lean` and `OperatorValuedDistribution.lean` to ensure they map cleanly onto Mathlib's newly added Tempered Distributions infrastructure.

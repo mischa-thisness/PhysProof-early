@@ -9,7 +9,7 @@ axiom-discharge). The post-394 state:
 - Headline done 781 → 783
 - L2 mathlib-debt axioms 30 → 31
 
-These numeric changes propagate through CLAUDE.md, README.md, and STRATEGY.md
+These numeric changes propagate through `CLAUDE.md`, `README.md`, and `STRATEGY.md`
 narrative passages. Without absorption, the doc-freshness watchdog flags
 8 drifts. The autonomous loop's regime classifier routed iteration 2 into
 HOUSEKEEPING (medium confidence, doc-freshness signal).
@@ -29,11 +29,11 @@ Nothing — housekeeping closes cleanly.
 
 ## What worked / what didn't
 
-**Worked.** The check-doc-freshness.py output names exact line numbers and
+**Worked.** The `check-doc-freshness.py` output names exact line numbers and
 literal values for each drift, making the edits mechanical:
 - CLAUDE.md:458 — three numbers in one prose paragraph (genuine, headline,
   axiom-discharged); replaced with the s394 narrative paragraph.
-- CLAUDE.md:459 — axiom count 120 → 121 (the new mathlibDebtItems entry).
+- CLAUDE.md:459 — axiom count 120 → 121 (the new `mathlibDebtItems` entry).
 - README.md — three locations carrying the genuine count, plus the headline
   summary in §Selected proven results and §Feasibility.
 - STRATEGY.md:28 — pillar status paragraph rewritten to capture s394.
@@ -60,7 +60,7 @@ The HOUSEKEEPING regime fired correctly. The doc-freshness signal is an
 operationally legible HOUSEKEEPING trigger: the underlying mathematics
 moved (s394 changed counts), and the narrative needs to follow. Without
 this signal, the loop would have classified LAND and stopped — the doc
-drift would persist until next start-session.sh runs the freshness
+drift would persist until next `start-session.sh` runs the freshness
 watchdog and surfaces it. Catching it within the autonomous loop closes
 that gap.
 

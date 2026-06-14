@@ -3,7 +3,7 @@
 ## Goal
 Build all computational infrastructure needed to prove `bitmap_nonzero_tail_eq_canonical` — the theorem that any nonzero 31-byte tail produces the same BF program output as the canonical tail [1, 0, ..., 0]. This is the key lemma blocking the full gap detector correctness chain.
 
-**Outcome:** 0 new sorrys proved, but 5 native_decide infrastructure lemmas added + 1 algebraic lemma (bitmapScanLoop_fullState). bitmap_nonzero_tail_eq_canonical sorry remains — assembly proof needed.
+**Outcome:** 0 new sorrys proved, but 5 `native_decide` infrastructure lemmas added + 1 algebraic lemma (`bitmapScanLoop_fullState`). `bitmap_nonzero_tail_eq_canonical` sorry remains — assembly proof needed.
 
 ## What we proved
 - `bitmapScanLoop_fullState` — stronger version of session 188's `bitmapScanLoop_postState` returning full `mkBitmapScanState` equality (not just individual cell values). Same induction proof structure.
@@ -13,8 +13,8 @@ Build all computational infrastructure needed to prove `bitmap_nonzero_tail_eq_c
 - `allPositions_single1_verified` (native_decide, 7936 cases) — for all 256 byte0 values and all 31 positions k, a single-1-at-k tail matches canonical output
 
 ## What we advanced but didn't complete
-- `bitmap_nonzero_tail_eq_canonical`: sorry at line 689. ALL infrastructure is proved. The gap is the "assembly" — connecting the phase decomposition (gapDetectorBitmapAST_full_decomp), scan loop result (bitmapScanLoop_fullState), phase 6 independence (phase6_output_verified), and agreeModInput chain through ~80 lines of bfRun_append chaining.
-- The fundamental difficulty: scan loop theorems (scanBody_stateEq, bitmapScanLoop_fullState) require `mkBitmapScanState` input form (cells 0-7 = 0), but the actual post-phases-1-4 state has nonzero cells 0-7 from divmod computation. The phase 6 independence check bridges this gap computationally but not algebraically.
+- `bitmap_nonzero_tail_eq_canonical`: sorry at line 689. ALL infrastructure is proved. The gap is the "assembly" — connecting the phase decomposition (`gapDetectorBitmapAST_full_decomp`), scan loop result (`bitmapScanLoop_fullState`), phase 6 independence (`phase6_output_verified`), and agreeModInput chain through ~80 lines of `bfRun_append` chaining.
+- The fundamental difficulty: scan loop theorems (`scanBody_stateEq`, `bitmapScanLoop_fullState`) require `mkBitmapScanState` input form (cells 0-7 = 0), but the actual post-phases-1-4 state has nonzero cells 0-7 from divmod computation. The phase 6 independence check bridges this gap computationally but not algebraically.
 
 ## What worked / what didn't
 - **Worked:** `native_decide` at 40000 fuel with byte-value-1 tails. Previous attempts at 22000 fuel with byte-value-255 crashed (8500 native declarations from [-] clear loops). Using value 1 keeps execution short.
@@ -27,7 +27,7 @@ Build all computational infrastructure needed to prove `bitmap_nonzero_tail_eq_c
 - **Computational + algebraic hybrid:** When a universal statement can't be native_decide'd (all nonzero tails), verify representative cases computationally and bridge to the general case algebraically via monotonicity.
 
 ## Difficulty calibration
-- `bitmap_nonzero_tail_eq_canonical`: rated unknown, actually HARD — the assembly proof requires solving the mkBitmapScanState mismatch (cells 0-7 background). Infrastructure is complete but the final connection is non-trivial.
+- `bitmap_nonzero_tail_eq_canonical`: rated unknown, actually HARD — the assembly proof requires solving the `mkBitmapScanState` mismatch (cells 0-7 background). Infrastructure is complete but the final connection is non-trivial.
 
 ## Formalization insights
 The BF program verification exposes a gap between "what cells the program accesses" and "what we can prove about cell access." Phase 6 provably only accesses cells 8-11 (by program structure), but Lean's `bfRun_agreeModInput_noInput` requires FULL tape equality, and `bfRun_tape_far` gives a fuel-based bound that's too conservative. The right abstraction — "pointer stays in [lo, hi]" — isn't formalized. The computational workaround (checking dirty vs clean backgrounds) is pragmatic but doesn't yield a formal proof for all backgrounds.

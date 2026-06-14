@@ -87,7 +87,8 @@ variable is `E` in `lpSpace.lean` but `G` in `l2Space.lean`.
 
 ## Difficulty calibration
 
-The build plan rated the orbit norm bound the "~60–90 LOC hard pitch, THE risk."
+The build plan rated hard, actually MEDIUM — the orbit norm bound was scoped the
+"~60–90 LOC hard pitch, THE risk."
 In practice it was ~35 LOC and compiled first try, because the s583 recon had
 already located `lp.norm_mono`. **Recon-as-de-risking is real:** the recon cost
 moved the risk off the proof entirely. The whole build was MEDIUM, not HARD,

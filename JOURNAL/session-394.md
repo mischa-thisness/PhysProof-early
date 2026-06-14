@@ -105,21 +105,21 @@ checks) passed. Fixed by introducing `LAYER1_OK` separate from `PROD_OK`.
 findings of "STATEMENT FALSE / STATEMENT VACUOUS / ARCHITECTURE-BLOCKED"
 each have a distinct honest reformulation:
 
-1. **FALSE** (hypothesis too weak): strengthen the hypothesis to what the
-   conclusion actually needs. The proof often follows mechanically because
-   the strengthened hypothesis IS the missing premise. Example: Kraft
-   `∃ _f : programs → S, True` → `∃ f : programs ≃ S, ∀ p, length-preservation`.
+- **FALSE** (hypothesis too weak): strengthen the hypothesis to what the
+  conclusion actually needs. The proof often follows mechanically because
+  the strengthened hypothesis IS the missing premise. Example: Kraft
+  `∃ _f : programs → S, True` → `∃ f : programs ≃ S, ∀ p, length-preservation`.
 
-2. **VACUOUS** (conclusion trivially exists): bind the existential variable
-   to the actual mathematical content (eigenvalue, group element, etc.).
-   Mirror Mathlib's existing related theorems for the analogous shape.
-   Example: `∃ lam, lam = X` → `HasEigenvalue T (X : 𝕜)`.
+- **VACUOUS** (conclusion trivially exists): bind the existential variable
+  to the actual mathematical content (eigenvalue, group element, etc.).
+  Mirror Mathlib's existing related theorems for the analogous shape.
+  Example: `∃ lam, lam = X` → `HasEigenvalue T (X : 𝕜)`.
 
-3. **ARCHITECTURE-BLOCKED** (`Nonempty` of an `opaque` type): declare a
-   named Mathlib-debt axiom asserting the inhabitation; discharge against
-   it. The honesty boundary moves from a silent sorry on opaque-Nonempty
-   to an explicit named axiom in `mathlibDebtItems`. The retirement plan
-   is the upstream Mathlib gap.
+- **ARCHITECTURE-BLOCKED** (`Nonempty` of an `opaque` type): declare a
+  named Mathlib-debt axiom asserting the inhabitation; discharge against
+  it. The honesty boundary moves from a silent sorry on opaque-Nonempty
+  to an explicit named axiom in `mathlibDebtItems`. The retirement plan
+  is the upstream Mathlib gap.
 
 **Pattern: tsum-via-bijection bridge.** When you have `f : A ≃ B` (subtype
 equivalence) where `B` is finite (`Finset.coe`-style) and you want
@@ -139,11 +139,9 @@ Reusable for any "tsum via bijection-to-finite-set + bound on finite-set" shape.
 - `KraftInequalityHolds.placeholder_unconditional`: rated unknown → actually EASY-MEDIUM
   — the reformulation was straightforward once the Mathlib lemma was located;
   the proof is ~30 LOC of standard reindexing plus one application.
-- `truncation_eigenvalue_upper_bound_unconditional`: rated hard → matches.
+- `truncation_eigenvalue_upper_bound_unconditional`: rated hard, actually hard (matches).
   Reformulation is mechanical; the proof is the open Mathlib gap.
-- `clebschGordanDecomp_unconditional`: rated unknown → ~30 LOC reformulation
-  + axiom declaration + discharge. The actual Mathlib retirement is
-  ~500–1000 LOC and requires SU(2) representation infrastructure.
+- `clebschGordanDecomp_unconditional`: rated unknown → ~30 LOC reformulation + axiom declaration + discharge; the actual Mathlib retirement is ~500–1000 LOC and requires SU(2) representation infrastructure.
 
 ## Literature
 

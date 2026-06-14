@@ -69,13 +69,8 @@ whenever the bounding sequence is term-wise dominated by a known summable
 sequence (geometric-times-polynomial, etc.).
 
 ## Difficulty calibration
-- `cpow_taylor_remainder_pointwise` (Helper A, landed s445): rated MEDIUM,
-  actually MEDIUM — closed in ~75 LOC via induction on `n` once the
-  recurrence form was named. Calibration held.
-- `norm_expOrbit_taylor_bound_at_t` (main, in flight): rated HARD,
-  actually-still-HARD — the direct route bogged down at ~200 LOC; the
-  tsum-direct route is on track at ~50–70 LOC per reducer + 50–70 LOC
-  for the main assembly.
+- `cpow_taylor_remainder_pointwise` (Helper A, landed s445): rated MEDIUM, actually MEDIUM — closed in ~75 LOC via induction on `n` once the recurrence form was named. Calibration held.
+- `norm_expOrbit_taylor_bound_at_t` (main, in flight): rated HARD, actually HARD — the direct route bogged down at ~200 LOC; the tsum-direct route is on track at ~50–70 LOC per reducer + 50–70 LOC for the main assembly.
 
 ## Literature
 - Helper A's binomial-remainder bound is the standard one from any
@@ -128,22 +123,12 @@ Clay axiom (Layer 15).
       Difficulty: very-hard  |  Unblocks: 2  |  Attempts: 0
    2. lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t
 
-### Previous predictions
-(How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
-
-### Predictions for next session
-(Format: `target` (file): DIFFICULTY — approach, lines, key risk.)
-
-## Open questions
-(Things you noticed but couldn't resolve. Only include when genuine. Skip if nothing arose.)
-
 ---
 
 ## Sorry status changes
 - \`bits_to_geometry_unconditional\`: open → **done**
 
 ## Session audit (23 dimensions)
-Run `make integrity` for the full automated integrity suite. Copy the summary here.
 
 ## Files modified
 - (none detected)

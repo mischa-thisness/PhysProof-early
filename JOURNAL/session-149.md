@@ -110,7 +110,7 @@ Scanner: 120 open (-3), 520 done (+5)
 - `transferMatrix_eigenvalues_bddAbove`: rated medium, actually MEDIUM — factored cleanly but helper needs infrastructure
 
 ## Literature
-- **Character orthogonality**: Bröcker & tom Dieck, *Representations of Compact Lie Groups*, Theorem II.4.6. Standard proof via averaged intertwiner.
+- **Character orthogonality**: Bröcker & tom Dieck, *Representations of Compact Lie Groups* (1985), Theorem II.4.6. Standard proof via averaged intertwiner.
 - **Compact self-adjoint spectral theorem**: Reed & Simon Vol I, Theorem VI.16. Finite-dim version via Mathlib's `LinearMap.IsSymmetric.eigenvectorBasis`.
 - **PVM integral domain density**: Reed & Simon Vol I, Theorem VIII.4-5. E({|f|≤N})x → x from σ-additivity.
 - **Transfer matrix eigenvalue bound**: Reed & Simon Vol I, Prop. VI.1. Eigenvalues bounded by operator norm.

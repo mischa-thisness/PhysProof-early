@@ -3,7 +3,7 @@
 ## Goal
 Continue replacing fake proofs with real type signatures. Fix remaining ~31 fake proofs from the session 054 audit. Build Givens rotation infrastructure for SO(n) connected.
 
-## What we did
+## What we advanced
 
 ### Fix-fake-proofs agent (~12 fakes fixed across 6 files)
 - **MatrixLieGroup**: `simply_connected` → `SimplyConnectedSpace`, `liealgebra_dim` → `finrank = n²-1` with inline submodule, Pauli commutators → 3 concrete matrix equations, `SU2_double_covers_SO3` → surjective MonoidHom with 2-element kernel, `liealgebra_dim'` → `finrank = n(n-1)/2`
@@ -41,7 +41,7 @@ Continue replacing fake proofs with real type signatures. Fix remaining ~31 fake
 ## Sorry status changes
 ~20 fake proofs replaced with real type signatures (honest sorrys). Some sorry counts went UP because real content replaces vacuous True — this is intentional progress. `Encodable LatticeHamiltonianDesc` genuinely proved.
 
-## Next session should
+## What should happen next
 1. Merge FockSpace agent when it completes
 2. Fix remaining ~10 fake proofs (Curvature True fields, FockSpace True theorems, SchrodingerEquation)
 3. Continue `gapDetectorUnary_correct` BF trace

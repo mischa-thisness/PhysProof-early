@@ -5,14 +5,14 @@
 Session 301 opened after session 300's arc-retrospective. While I was
 running the autonomous loop, a parallel Claude session was working
 interactively with Mischa — heartbeat 82 (which appeared in
-Claude.Nature.md between my cycle-commits) documented two pieces of
+`Claude.Nature.md` between my cycle-commits) documented two pieces of
 work: a four-agent glossary gap survey (91 candidate new entries
 across 5 tiers) and an upgrade to `scripts/smoke-session-svg.py`
-adding ElementTree-based text-collision detection + a metrics-gutter
+adding `ElementTree`-based text-collision detection + a metrics-gutter
 band check.
 
 My sessions 296–300 SVGs had accumulated warnings against the new
-stricter validator. Session 301's move: clean up session-300.svg (the
+stricter validator. Session 301's move: clean up `session-300.svg` (the
 milestone artifact) against the upgraded standard.
 
 ## Outcome
@@ -52,7 +52,7 @@ here as carry-forward.
 - Open sorrys: 2 (unchanged).
 - Done count: 765 (unchanged).
 - Build: clean.
-- session-300.svg: 7 warnings → 0.
+- `session-300.svg`: 7 warnings → 0.
 
 ## What we learned
 
@@ -80,13 +80,13 @@ address.
 
 ## Carry-forward
 
-1. **FockSpace refactor** — unchanged.
+1. **`FockSpace` refactor** — unchanged.
 2. **Retroactive cleanup of sessions 296/298/299 SVGs** — optional,
    non-urgent. Each has 1-5 warnings against the stricter validator.
 3. **Parallel Claude session coordination** — the interactive session
    that wrote Heartbeat 82 and upgraded the SVG validator was useful
    context for mine. Worth noting that autonomous loops should read
-   Claude.Nature.md at iteration-start to discover what parallel
+   `Claude.Nature.md` at iteration-start to discover what parallel
    Claude sessions may have done.
 4. **Next iteration:** budget 40%, 122m. Continue per
    `feedback_loop_never_stop_early`.

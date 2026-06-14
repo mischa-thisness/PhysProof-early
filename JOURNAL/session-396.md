@@ -64,24 +64,23 @@ build-out.
 ## Proof patterns discovered
 **Statement-finding-closure-via-named-Mathlib-debt-axiom** (s394
 template, s396 second instance):
-1. Verifier flags a statement-level finding (VACUOUS / opaque /
-   ARCHITECTURE-BLOCKED).
-2. Reformulate the statement to an honest claim (e.g.,
-   `Module.End.HasEigenvalue` instead of `∃ lam, lam = X`).
-3. If the honest claim closes a recognized Mathlib gap, declare a
-   named axiom asserting the conclusion.
-4. Register the axiom name in `mathlibDebtItems` with full
-   retirement plan (Mathlib referent, LOC estimate, consumer).
-5. Discharge the theorem against the axiom (one-line body).
-6. Add `assert_no_sorry` guard.
+- Verifier flags a statement-level finding (VACUOUS / opaque /
+  ARCHITECTURE-BLOCKED).
+- Reformulate the statement to an honest claim (e.g.,
+  `Module.End.HasEigenvalue` instead of `∃ lam, lam = X`).
+- If the honest claim closes a recognized Mathlib gap, declare a
+  named axiom asserting the conclusion.
+- Register the axiom name in `mathlibDebtItems` with full
+  retirement plan (Mathlib referent, LOC estimate, consumer).
+- Discharge the theorem against the axiom (one-line body).
+- Add `assert_no_sorry` guard.
 
 This routes statement-findings through the `axiom-discharged` honest-
 count bucket where they are visible to `#print axioms` and tracked,
 rather than the silent `sorry` they originated as.
 
 ## Difficulty calibration
-- `truncation_eigenvalue_upper_bound_unconditional`: rated HARD (~200 LOC
-  for direct proof), actual MEDIUM (~75 LOC discharge + axiom + tracking).
+- `truncation_eigenvalue_upper_bound_unconditional`: rated HARD (~200 LOC for direct proof), actual MEDIUM (~75 LOC discharge + axiom + tracking).
   Reason: when the ~200 LOC is genuinely outside the loop-iteration
   budget AND the gap is a documented Mathlib-debt, the discharge is
   the right closure level. Difficulty isn't about lines, it's about

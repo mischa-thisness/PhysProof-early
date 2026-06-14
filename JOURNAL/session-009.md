@@ -3,7 +3,7 @@
 ## Goal
 Close `spectrum_real` (the single highest-leverage proof target, stalled sessions 4-8) and stretch: `residualSpectrum_empty_of_isSelfAdjoint`.
 
-## What I proved
+## What we advanced
 
 ### spectrum_real (Spectrum.lean) — NEW
 - **The spectrum of a self-adjoint operator is real.** ~100 lines, 0 sorry.
@@ -23,7 +23,7 @@ Close `spectrum_real` (the single highest-leverage proof target, stalled session
 - Then K⊥ = ⊥ → topologicalClosure = ⊤ → range is dense, contradicting residual spectrum.
 - Key: `RCLike.conj_eq_iff_im` for conj(z) = z when z.im = 0.
 
-## What I learned
+## Formalization insights
 - `_root_.IsClosed` needed in `UnboundedOperator` namespace (shadows our `IsClosed`)
 - `Metric.cauchySeq_iff'` gives `dist (u n) (u N)` — subtraction order matters for `norm_sub_rev`
 - `le_inv_mul_iff₀` (not `inv_mul_le_iff₀`) for `a ≤ c⁻¹ * b ↔ c * a ≤ b`

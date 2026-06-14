@@ -228,7 +228,7 @@ References:
 - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*,
   Springer 2012. Ch. 7. DOI: 10.1007/978-94-007-4753-1
 
-## Audit
+## Session audit
 
 Build clean: full `lake build` green, all 23 integrity dimensions
 pass, no new axioms, no new sorrys. Sorry-db unchanged at 3 open
@@ -236,7 +236,7 @@ pass, no new axioms, no new sorrys. Sorry-db unchanged at 3 open
 Axiom-discharge silent count: 0. Conditional-form: 20 (unchanged).
 Vacuous: 1 (unchanged).
 
-## Next session
+## What should happen next
 
 The natural next iteration: prove `HasDerivAt o.expOrbit (?) t` for
 general `t` with `‖t‖ < o.radius`. The candidate derivative is the

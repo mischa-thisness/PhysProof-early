@@ -4,13 +4,13 @@
 
 Cold-cycled after s333's 4-agent dispatch closed. The s333 journal predicted
 HOUSEKEEPING regime; the s334 cold briefing returned **regime=LAND** with
-all docs reporting fresh. But inspection found CLAUDE.md still claimed
+all docs reporting fresh. But inspection found `CLAUDE.md` still claimed
 "133 axioms" while the live count was 130 — a real drift the
 `check-doc-freshness.py` checker doesn't track because its watched-fields
 list doesn't include axiom counts. Heartbeat 115's open wondering ("what
 if the freshness checker has gaps?") materialized as concrete state.
 
-**Outcome:** One atomic commit refreshing CLAUDE.md's "Current numbers"
+**Outcome:** One atomic commit refreshing `CLAUDE.md`'s "Current numbers"
 block to reflect s333's axiom retirements (133→130) + Agent 4's
 stratification reclassification (L2 10→21, trust 2.55→2.35). Classifier-
 gap surfaced as carry-forward.
@@ -42,14 +42,14 @@ real (unclassified) drift existed. Refreshed coherently.
   for a single-purpose refresh session. Logged as carry-forward.
 - Updating `_unconditional` companion accounting (Agent 1's retirements
   may have changed witness-depth pairs). Defer until next session.
-- Touching README.md or STRATEGY.md — both don't carry the "133 axioms"
+- Touching `README.md` or `STRATEGY.md` — both don't carry the "133 axioms"
   literal at this version, so no drift there.
 
 ## Proof patterns discovered
 
 **The classifier-vs-state-of-truth gap, third instance.** The s330
 sorry-doc-audit fix (HONEST_OPEN_GAP marker), the s331/s333 axiom-
-stratification fix (mathlibDebtItems parser), and now the freshness-
+stratification fix (`mathlibDebtItems` parser), and now the freshness-
 checker's narrow tracker — all three are instances of audit/classifier
 tools' coverage lagging the project's structural changes. The pattern:
 each tool watches a fixed set of fields; new structural categories
@@ -61,7 +61,7 @@ silently invisible to the orchestrator.
 
 ## Difficulty calibration
 
-Trivial as predicted, ~3 minutes of edits.
+- CLAUDE.md axiom-count refresh: rated trivial, actually trivial — ~3 minutes of edits.
 
 ## Literature
 
@@ -89,7 +89,7 @@ small gap in that substrate.
    L2/L3/L4 per-level counts, and trust-weighted average. Single-source-
    of-truth pattern. Estimated 30-60 LOC change to
    `scripts/check-doc-freshness.py`.
-2. **Inspect README.md and STRATEGY.md** for axiom-related literals
+2. **Inspect `README.md` and `STRATEGY.md`** for axiom-related literals
    that might also drift. (Spot check today found none, but a deeper
    pass would confirm.)
 3. **Continue Mathlib-blocker dispatches** if Mischa wants to. The

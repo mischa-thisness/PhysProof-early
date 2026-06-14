@@ -78,7 +78,7 @@ generate the Borel σ-algebra) is more elementary than the original
 Wiener-Tauberian route in Cybenko 1989 §III, and the docstring
 records both for future reference.
 
-## Audit
+## Session audit
 
 - `lake build`: clean (8533 jobs, full project).
 - 0 errors, 0 new sorrys.

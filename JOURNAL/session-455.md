@@ -39,12 +39,11 @@ that axiom is a multi-session construction with no single-iteration entry.
 
 ## What worked / what didn't
 
-**Worked.** Defining `SatisfiesJacobi` in the *matched form* — the exact shape the
-bracket-Jacobi reduction produces (`f a p k` with `p` in the second slot, not the
-standard `f a b e` with the summed index third). Matching the predicate to the
-downstream need avoids an antisymmetry-detour in the (future) generic proof.
-
-The 81-case `fin_cases`-exhaustion closed `su2_satisfiesJacobi` without trouble.
+- **Worked.** Defining `SatisfiesJacobi` in the *matched form* — the exact shape the
+  bracket-Jacobi reduction produces (`f a p k` with `p` in the second slot, not the
+  standard `f a b e` with the summed index third). Matching the predicate to the
+  downstream need avoids an antisymmetry-detour in the (future) generic proof.
+- The 81-case `fin_cases`-exhaustion closed `su2_satisfiesJacobi` without trouble.
 
 ## Proof patterns discovered
 

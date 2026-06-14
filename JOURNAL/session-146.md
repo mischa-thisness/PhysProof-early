@@ -17,8 +17,8 @@ No new Lean proofs this session — infrastructure/linting audit and hardening.
 - **Dependency graph**: 2302 issues (high) — no change
 - **Signature drift**: No drift detected
 - **Sorry docs**: 90% documented, 17 missing
-- **@[csimp]**: 1 declaration, 71 native_decide — no change
-- **#lint**: 231 errors (was 241) — fixed 10 (3 impossibleInstance, 3 synTaut, 3 checkUnivs, 1 defLemma). **6 linters now gate the build** (was 3).
+- **`@[csimp]`**: 1 declaration, 71 `native_decide` — no change
+- **`#lint`**: 231 errors (was 241) — fixed 10 (3 `impossibleInstance`, 3 `synTaut`, 3 `checkUnivs`, 1 `defLemma`). **6 linters now gate the build** (was 3).
 - **Import hygiene**: 42 nuclear, 617 total — no change
 - **Full axiom audit**: 7278 declarations, 118 sorry in proof term, 0 false-done
 - **Environment replay**: 0 errors
@@ -38,16 +38,16 @@ No new Lean proofs this session — infrastructure/linting audit and hardening.
 - Scanner: 125 open, 512 done
 
 ## What should happen next
-1. **Parallel proof session on SpectralMeasure.lean** — top 4 targets each unblock 6
-2. **SU(n)/SO(n) simplicity** — sun_simple and son_simple block 7 each
-3. **Add docstrings to SpectralMeasure.lean** — 21 missing, including HasMassGap
+1. **Parallel proof session on `SpectralMeasure.lean`** — top 4 targets each unblock 6
+2. **SU(n)/SO(n) simplicity** — `sun_simple` and `son_simple` block 7 each
+3. **Add docstrings to `SpectralMeasure.lean`** — 21 missing, including `HasMassGap`
 
 ## What worked / what didn't
 - **Worked**: Comprehensive lint audit via agent identified all 4 linting layers, their interactions, and the 10 fixable errors
-- **Worked**: Adding impossibleInstance + synTaut + checkUnivs to build gate — catches future regressions with zero false positives (all 9 known cases properly suppressed)
+- **Worked**: Adding `impossibleInstance` + `synTaut` + `checkUnivs` to build gate — catches future regressions with zero false positives (all 9 known cases properly suppressed)
 - **Worked**: Auto-snapshot of nolint registry in `make end` Phase B — eliminates the "NEW SUPPRESSIONS" false alarm on the next session when suppressions were intentionally added
 - **Worked**: sorry-db guard path fix — the hook now checks both `.lake/build/lib/lean/` (v4.29+) and `.lake/build/lib/` (older)
-- **Didn't work**: Trying to gate `unusedArguments` — 156 findings, mostly expected, would require massive nolint campaign for no integrity benefit
+- **Didn't work**: Trying to gate `unusedArguments` — 156 findings, mostly expected, would require massive `@[nolint]` campaign for no integrity benefit
 
 ## Proof patterns discovered
 - **Build-gate expansion pattern**: Add linter to `#lint only` + suppress known cases with `@[nolint]` + snapshot registry. Future violations caught at build time with zero disruption to existing code.
@@ -61,7 +61,7 @@ N/A — infrastructure session.
 
 ## Formalization vs. textbook
 - **`impossibleInstance` reveals a Lean4/math tension**: SU(n) is a compact simple Lie group for n ≥ 2, but Lean's typeclass system can't infer the `2 ≤ n` hypothesis from the return type `CompactSimpleLieGroup (SpecialUnitaryGroup n)`. The mathematical statement is uniform in n, but Lean needs explicit instantiation. This is why GUT files use `instCompactSimpleSU3` and `instCompactSimpleSU5` — concrete instances that bypass the inference gap.
-- **`synTaut` catches vacuous axioms in disguise**: The `einsteinCausality` field says `push f₁ a₁ = push f₁ a₁` — a self-equality that any theory satisfies. This is a `True` placeholder hidden as a syntactic tautology, invisible to the vacuousDecl linter (which checks for `True` conclusions, not `a = a`). The synTaut linter catches what vacuousDecl misses.
+- **`synTaut` catches vacuous axioms in disguise**: The `einsteinCausality` field says `push f₁ a₁ = push f₁ a₁` — a self-equality that any theory satisfies. This is a `True` placeholder hidden as a syntactic tautology, invisible to the `vacuousDecl` linter (which checks for `True` conclusions, not `a = a`). The `synTaut` linter catches what `vacuousDecl` misses.
 
 ## Formalization insights
 The linting infrastructure audit revealed that PhysProof has 4 linting layers operating at different times, with significant overlap but also genuine gaps. The most important finding: 3 `impossibleInstance` errors meant that `CompactSimpleLieGroup` instances for SU(n) and SO(n) could never be auto-synthesized by Lean — any code relying on implicit typeclass resolution would silently fail. This was invisible because all current usage sites provide the instances explicitly. But it's a latent bug that would bite anyone trying to use these types generically.

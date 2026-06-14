@@ -2,7 +2,7 @@
 
 ## Goal
 Fix guard generator (permanent fix), then parallel attack: mkRotationSU (easy),
-parallelTransport+holonomy (definitions), csInnerSeries_summable (analysis),
+parallelTransport+holonomy (definitions), `csInnerSeries_summable` (analysis),
 GaugeTransformation.inv' (geometry), Lagrangian docstring (housekeeping).
 
 ## What we proved
@@ -16,7 +16,7 @@ Agent 1 proved both sorrys in the 90-degree rotation matrix construction:
   sign(swap) × prod(rotSgn) = (-1)×(-1) = 1.
 
 **Cascade**: `fundamentalRepSU_irreducible` is now FULLY sorry-free (mkRotationSU was
-the last dependency). Added assert_no_sorry guard.
+the last dependency). Added `assert_no_sorry` guard.
 
 ### parallelTransport + holonomy (Connection.lean) — DEFINITIONS FILLED
 Agent 2 replaced both definition-level sorrys with genuine constructions:
@@ -24,8 +24,8 @@ Agent 2 replaced both definition-level sorrys with genuine constructions:
   theorem `horizontalLift_exists` (sorry'd — requires Picard-Lindelof ODE theory)
 - **holonomy**: for closed loops, torsor property extracts the unique group element
   g with g·p = parallelTransport(ω,γ,p). Completely sorry-free.
-- 3 new sorry-free theorems: parallelTransport_fiber, parallelTransport_same_fiber,
-  holonomy_spec
+- 3 new sorry-free theorems: `parallelTransport_fiber`, `parallelTransport_same_fiber`,
+  `holonomy_spec`
 
 ### csInnerSeries_summable (HarmonicOscillator.lean) — PROVED
 Agent 3 proved the coherent state inner product series converges:
@@ -54,7 +54,7 @@ guards for declarations that are locally sorry-free but transitively depend on s
 infrastructure. This was causing build failures at every session start since session 066.
 
 ## Sorry status changes
-- `mkRotationSU`: open → **done** (Agent 1, fundamentalRepSU_irreducible now sorry-free)
+- `mkRotationSU`: open → **done** (Agent 1, `fundamentalRepSU_irreducible` now sorry-free)
 - `parallelTransport`: open → **done** (Agent 2, genuine definition)
 - `holonomy`: open → **done** (Agent 2, genuine definition)
 - `csInnerSeries_summable`: open → **done** (Agent 3, ratio test)
@@ -63,7 +63,7 @@ infrastructure. This was causing build failures at every session start since ses
 
 Scanner: 122 open, 202 done (crossed 200!)
 
-## Next session should
+## What should happen next
 1. `bianchi_identity` — still the highest-priority hard target
 2. `SU2_double_covers_SO3` — adjoint action construction
 3. `hermiteFunction_pointwise_bound` — Kramers bound, unblocks coherent state chain
@@ -73,9 +73,9 @@ Scanner: 122 open, 202 done (crossed 200!)
 ## What worked / what didn't
 - **Worked**: mkRotationSU via Equiv.swap decomposition — clean algebraic approach
   avoiding case analysis on individual matrix entries
-- **Worked**: parallelTransport via factoring the sorry into horizontalLift_exists —
+- **Worked**: parallelTransport via factoring the sorry into `horizontalLift_exists` —
   separates the definition from the hard analysis (ODE existence)
-- **Worked**: csInnerSeries_summable via ratio test — Mathlib's
+- **Worked**: `csInnerSeries_summable` via ratio test — Mathlib's
   `summable_of_ratio_norm_eventually_le` handles the convergence cleanly
 - **No changes needed**: GaugeTransformation.inv' was already defined — the agent
   correctly identified the blocker (missing PrincipalBundle axiom) instead of
@@ -95,9 +95,9 @@ Scanner: 122 open, 202 done (crossed 200!)
 - `Finset.prod_ite_eq'` — product with single ite factor
 
 ## Difficulty calibration
-- `mkRotationSU`: rated EASY, correctly rated — 95 lines but conceptually clean
-- `parallelTransport`: rated HARD, definition part was MEDIUM (the hard part is
-  horizontalLift_exists which is genuinely hard ODE theory)
+- `mkRotationSU`: rated EASY, actually EASY — 95 lines but conceptually clean
+- `parallelTransport`: rated HARD, definition part actually MEDIUM (the hard part is
+  `horizontalLift_exists` which is genuinely hard ODE theory)
 - `csInnerSeries_summable`: rated HARD, actually MEDIUM — once you identify the
   ratio test approach, the Mathlib infrastructure handles the rest
 
@@ -110,9 +110,9 @@ No pending annotations this session.
 ## Files modified
 - PhysProof/Algebra/LieGroup/Representations.lean — mkRotationSU proved (+95/-11)
 - PhysProof/Geometry/FiberBundle/Connection.lean — parallelTransport + holonomy defined (+128/-14)
-- PhysProof/Physics/Quantum/HarmonicOscillator.lean — csInnerSeries_summable proved (+85/-12)
+- PhysProof/Physics/Quantum/HarmonicOscillator.lean — `csInnerSeries_summable` proved (+85/-12)
 - PhysProof/Physics/Classical/Lagrangian.lean — stale docstring fixed (+5/-3)
-- scripts/generate-guards.py — TRANSITIVE_SORRY_SKIP expanded (+16 entries)
+- scripts/generate-guards.py — `TRANSITIVE_SORRY_SKIP` expanded (+16 entries)
 
 ## The strange thing we learned
 The `fundamentalRepSU_irreducible` proof chain goes: diagonal matrices extract basis

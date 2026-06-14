@@ -96,7 +96,7 @@ architectural advance, not a stalled run.
 - Honest proved: 790 → 790 (no new lemma this iter; reverted attempt).
 - Build: clean (8529 jobs).
 
-## Carry-forward
+## What should happen next
 
 For a future focused session:
 

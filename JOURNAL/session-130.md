@@ -125,19 +125,17 @@ Scanner: 131 open, 451 done (+13 net this session)
 - **Vacuity detection via singleton construction**: If a predicate P requires "for all tests T, ...", check if trivial tests (singletons, constants) satisfy the test axioms. If they do and make P vacuously false/true, the definition is too weak.
 
 ## Difficulty calibration
-| Sorry | Expected | Actual | Notes |
-|-------|----------|--------|-------|
-| hille_yosida | very-hard | hard | Statement fix was the key; assembly was medium |
-| so3_iterate_to_pi_rotation | hard | hard | Chebyshev doubling + Archimedean, 100 lines |
-| so3_conjugate_to_givens12 | medium | medium | 120 lines, eigenvector + transitivity |
-| processAllDispatchBlocks_dec | unknown | medium | Needed hsmall_regs parameter addition |
-| phase12_enters_scan_* | unknown | medium | 20-50 BF steps each, simp-based |
-| dm2_body_toggle* | unknown | medium | 46-51 BF steps each |
-| VEnv.size | easy | easy | Set.ncard, 5 lines |
-| typeCheck_rm_simulable | hard | trivial | Weak existential — trivial witness |
-| verified_typeCheck_bf_simulable | hard | trivial | Weak existential — trivial witness |
-| kraft_counting_lemma | hard | false statement | Cross-length contributions |
-| scan_loop_step_invariant | unknown | false statement | Tape cell 10 modified |
+- `hille_yosida`: rated very-hard, actually hard — statement fix was the key; assembly was medium
+- `so3_iterate_to_pi_rotation`: rated hard, actually hard — Chebyshev doubling + Archimedean, 100 lines
+- `so3_conjugate_to_givens12`: rated medium, actually medium — 120 lines, eigenvector + transitivity
+- `processAllDispatchBlocks_dec`: rated unknown, actually medium — needed hsmall_regs parameter addition
+- `phase12_enters_scan_*`: rated unknown, actually medium — 20-50 BF steps each, simp-based
+- `dm2_body_toggle*`: rated unknown, actually medium — 46-51 BF steps each
+- `VEnv.size`: rated easy, actually easy — Set.ncard, 5 lines
+- `typeCheck_rm_simulable`: rated hard, actually trivial — weak existential, trivial witness
+- `verified_typeCheck_bf_simulable`: rated hard, actually trivial — weak existential, trivial witness
+- `kraft_counting_lemma`: rated hard, actually false — cross-length contributions
+- `scan_loop_step_invariant`: rated unknown, actually false — tape cell 10 modified
 
 ## Files modified
 - `PhysProof/Analysis/UnboundedOperator/Semigroup.lean` (+133, -149) — **SORRY-FREE!**
@@ -154,5 +152,5 @@ Scanner: 131 open, 451 done (+13 net this session)
 ## How this connects to the mass gap
 Semigroup.lean being sorry-free means the full C₀-semigroup + Hille-Yosida + Lumer-Phillips chain is now complete. This is a prerequisite for Stone's theorem (U(t) = e^{-iHt}), which provides the time evolution operator needed by the Wightman axioms. SO(3) simplicity being complete means the compact simple Lie group infrastructure is ready for SU(n) and SO(n) instances, which feed into the gauge group structure of Yang-Mills theory. The BF execution traces strengthen the "It from Bit" computation track. The SpectralMeasure architectural findings clarify the exact fix needed to unblock the remaining critical path: pvmIntegralMap → spectral theorem → Stone's theorem → Wightman axioms → mass gap.
 
-## What was strange or interesting
+## Formalization insights
 The most surprising finding was that `MLRandom` (Martin-Löf randomness) is vacuously false for ALL sequences because the `MLTest` structure only requires a measure bound, not computable enumerability. A singleton test `{s}` trivially satisfies the axioms and catches every sequence. This means the entire `MLRandom → isIncompressible` implication was vacuously true all along. The correct definition is `EffectiveMLRandom` with computably enumerable test levels. Meanwhile, `hille_yosida` was rated "very-hard" but the key insight was that the statement bug (missing resolvent bound) was already documented — the actual assembly after fixing the statement was only hard, not very-hard. The statement restructuring pattern (bundling existential witnesses to avoid sorry-in-type) is generally applicable.

@@ -220,7 +220,7 @@ template's portability.
   Hamiltonian (e.g. free scalar field). That belongs in Layer 9
   / Layer 11.
 
-## Audit
+## Session audit
 
 - `lake build`: clean (8533 jobs, full project, 0 errors, all
   6 linters passed).

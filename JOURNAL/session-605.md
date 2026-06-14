@@ -58,8 +58,7 @@ Open pool unchanged at 11; 7 new sorry-free declarations; full build green (8571
 ## Difficulty calibration
 
 Rated EASY → actual EASY (the transport-by-isometry idea collapsed the only estimate I
-expected to fight). Predicted: a clean ~80-line build, two modules, bounded layer only; spectrum-transport
-left for next session as the riskier piece. Actual: exactly that — ~120 lines across two
+expected to fight). Predicted a clean ~80-line build, two modules, bounded layer only (spectrum-transport left for next session as the riskier piece), actual exactly that — ~120 lines across two
 files, three mechanical import/notation fixes, zero mathematical surprises. The
 transport-by-isometry idea made the norm bound a five-line calc rather than a fresh
 `lp.norm_mono` estimate. Calibration: accurate; the riskier σ-transport was correctly

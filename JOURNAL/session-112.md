@@ -1,39 +1,33 @@
 # Session 112 — 2026-03-27 (Parallel: 1 agents)
 
 ## Goal
-(Auto-generated from session artifacts. Edit with the session's actual objective.)
 
 ## What we proved
 ### Agent: SpectralTheorem
-- prove ib_resolvent_left_inverse sorrys (h_proj_vanish + h_limit2_pre)
+- prove `ib_resolvent_left_inverse` sorrys (`h_proj_vanish` + `h_limit2_pre`)
 
 ## What we advanced but didn't complete
-(Review agent transcripts and git diff for partial progress.)
 
 ## Session audit (13 dimensions)
-Run `make integrity` for the full automated integrity suite.
 
 ## Sorry status changes
-- \`so3_no_proper_normal_subgroup\`: open → **done**
-- \`ib_resolvent_left_inverse\`: open → **done**
-- \`bitmap_any_nonzero_tail_eq\`: open → **done**
+- `so3_no_proper_normal_subgroup`: open → **done**
+- `ib_resolvent_left_inverse`: open → **done**
+- `bitmap_any_nonzero_tail_eq`: open → **done**
 
 ## What should happen next
   Top 3 proof targets
   Total: 134 open | 421 done | 0 stuck
- → 1. theorem pushforward_integralBounded_eq
+ → 1. theorem `pushforward_integralBounded_eq`
       PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:577
       Difficulty: hard  |  Unblocks: 4  |  Attempts: 0
       Strategy: Both sides are defined via Riesz representation applied to
 
 ## What worked / what didn't
-(Review agent transcripts for successful vs failed approaches.)
 
 ## Proof patterns discovered
-(Extract reusable patterns from successful proofs above.)
 
 ## Difficulty calibration
-(Compare expected difficulty ratings in .sorry-db against actual effort.)
 
 ## Files modified
 -  PhysProof/Algebra/LieGroup/CompactSimple.lean      | 244 +++++++++++++++--
@@ -81,4 +75,3 @@ Total: 24 .lean files modified.
 - [10:24:16] insight **so3_no_proper_normal_subgroup**: Structural decomposition: monolithic sorry → 2 proved lemmas (det(R-I)=0 via antisymmetry, trace_conj via orthogonal inverse=transpose) + 3 focused he
 
 ## How this connects to the mass gap
-(Every proof builds toward the Yang-Mills theorem. Connect today's work to the critical path.)

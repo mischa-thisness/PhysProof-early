@@ -3,7 +3,7 @@
 ## Goal
 1. Prove PoincareGroup.lean Group instance sorrys (RestrictedLorentzGroup, PoincareGroup, SL2C, PoincareCover)
 
-## What I proved
+## What we advanced
 - [x] SL2C: redefined as `Matrix.SpecialLinearGroup (Fin 2) ℂ` — 7 sorrys eliminated instantly
 - [x] RestrictedLorentzGroup: proved metric preservation (product + inverse), det (product + inverse), mul_assoc, one_mul, mul_one, inv_mul_cancel, one well-definedness
 - [ ] 2 orthochronous sorrys remain (product, inverse) — need Cauchy-Schwarz on Minkowski metric
@@ -40,13 +40,13 @@
 - **Didn't work:** `simp` inside MulAction instance — subtype coercion prevents unfolding
 - **Didn't work:** `ring` tactic for non-commutative matrix products
 
-## What I learned
+## Formalization insights
 - SL2C = `Matrix.SpecialLinearGroup (Fin 2) ℂ` — always check Mathlib for existing definitions before rolling your own
 - `transpose_nonsing_inv : A⁻¹ᵀ = Aᵀ⁻¹` is the key lemma for inverse metric preservation
 - `det_nonsing_inv` gives `Ring.inverse (det A)`, not `(det A)⁻¹` — need `Ring.inverse_one` to finish
 - Orthochronous condition `(Λ₁Λ₂)₀₀ > 0` is genuinely hard — requires Cauchy-Schwarz on the Minkowski inner product
 
-## Next session should
+## What should happen next
 1. Fix MulAction proofs (subtype elaboration workaround)
 2. Fix PoincareGroup/PoincareCover semidirect product group laws
 3. Continue PVMBridge.lean: spectralPVM construction (very hard, critical path)

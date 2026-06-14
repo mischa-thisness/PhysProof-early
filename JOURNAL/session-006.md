@@ -3,7 +3,7 @@
 ## Goal
 Dashboard full-journal sync + prove norm_shiftByScalar_le + advance spectrum_real.
 
-## What I proved
+## What we advanced
 
 ### IsSymmetric.norm_shiftByScalar_le (Spectrum.lean) — NEW
 - **Strategy**: Expand ⟨(T-z)x, x⟩ = ⟨Tx, x⟩ - conj(z)·⟨x, x⟩. Compute Im: z.im·‖x‖² (sign is + due to Mathlib's conjugate-linear-in-first convention). Chain |Im| ≤ ‖inner‖ ≤ ‖(T-z)x‖·‖x‖ via Cauchy-Schwarz. Cancel ‖x‖.
@@ -38,7 +38,7 @@ Dashboard full-journal sync + prove norm_shiftByScalar_le + advance spectrum_rea
   1. **Surjectivity**: Dense range is proved (via `range_shiftByScalar_orthogonal_eq_zero`). Needs closed range argument (T closed + bounded below → closed range).
   2. **Bounded inverse construction**: Given bijectivity + estimate ‖x‖ ≤ (1/|z.im|)‖(T-z)x‖, construct R : H →L[ℂ] H via `LinearMap.mkContinuous`.
 
-## What I learned
+## Formalization insights
 - **Inner product sign convention**: Mathlib is conjugate-linear in FIRST argument. Im(⟨(T-z)x, x⟩) = +z.im·‖x‖², not -z.im. The sign comes from `inner_smul_left: ⟪r•x, y⟫ = conj(r)*⟪x,y⟫`.
 - **`congr 1` for targeted abs_of_nonneg**: When `rw [abs_of_nonneg]` matches the wrong `|·|` in `|a| * |b|`, use `congr 1` after `abs_mul` to reduce to `|b| = b`.
 - **Explicit adjointDomain witness**: Instead of Riesz representation, directly provide `w = conj(z)•y` as the witness for `∃ w, ∀ x, ⟪y, Tx⟫ = ⟪w, ↑x⟫`.
@@ -59,7 +59,7 @@ Dashboard full-journal sync + prove norm_shiftByScalar_le + advance spectrum_rea
 - `spectrum_real`: open → **in progress** (2 sorrys: surjectivity, bounded inverse)
 - Net: 315 → 313 open sorrys (3 resolved, 2 new internal sorrys in spectrum_real)
 
-## Next session should
+## What should happen next
 1. **Close spectrum_real**: Prove surjectivity (closed range from T closed + bounded below) and construct bounded inverse (`LinearMap.mkContinuous`).
 2. **Prove residualSpectrum_empty_of_isSelfAdjoint**: Uses same orthogonal complement pattern.
 3. Consider `hellinger_toeplitz` (closed graph theorem) or `resolvent_identity` (algebraic).

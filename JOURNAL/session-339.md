@@ -166,12 +166,12 @@ axiom and reuse it.
 
 ## Difficulty calibration
 
-- **`mathlib_debt_spectralMeasure_Ici_nonzero_of_excited`**: Stream B
-  estimated TRIVIAL (~20 LOC, 1-2 hours). Agent C1 actual: MEDIUM
-  (166 LOC net, ~90 min). The Δ = r boundary case was the hidden
+- **`mathlib_debt_spectralMeasure_Ici_nonzero_of_excited`**: rated trivial, actually medium —
+  Stream B estimated ~20 LOC / 1-2 hours; Agent C1 came in at
+  166 LOC net, ~90 min. The Δ = r boundary case was the hidden
   complexity Stream B's plan didn't fully spec.
-- **`os1VanishingRate_quantitative`**: Stream A estimated EASY-MEDIUM
-  (4-12 hours single-session). Agent C2 actual: EASY (75 LOC, ~30 min,
+- **`os1VanishingRate_quantitative`**: rated easy-medium, actually easy —
+  Stream A estimated EASY-MEDIUM (4-12 hours single-session); Agent C2 came in EASY (75 LOC, ~30 min,
   no backtracking). Statement-verification correctly identified
   `K=2, ε=1/2` as a viable bound before invest.
 

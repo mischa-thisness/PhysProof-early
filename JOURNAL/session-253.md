@@ -67,7 +67,7 @@ discharges become mechanical.
 
 ## What worked / what didn't
 
-**Worked.** Fanning out 6 agents in one message onto non-overlapping
+- **Worked.** Fanning out 6 agents in one message onto non-overlapping
 file scopes (A: HarmonicOscillator, B: MathLibDebt + IteratedTensor,
 C: MathLibDebt + PVMIntegration, D: Soundness + new adapter,
 E: Linter, F: sorry-bearing files). Merge conflicts on
@@ -75,19 +75,19 @@ E: Linter, F: sorry-bearing files). Merge conflicts on
 one content conflict on `Claude.Nature.md` between agents D and E
 resolved by renumbering D's heartbeat 46 and E's heartbeat 47.
 
-**Also worked.** The Effort Protocol rule "verify before investing"
+- **Also worked.** The Effort Protocol rule "verify before investing"
 saved agent E from performing ceremonial upgrades on 11 bare-Prop
 structures that turned out to be intentional typeclass flex slots.
 The verdict was "tighten the linter, not the structures" — fewer
 lines changed, more honest outcome.
 
-**Didn't work.** Session 252's agent 5 hermite proof cannot be
+- **Didn't work.** Session 252's agent 5 hermite proof cannot be
 cherry-picked directly. Lesson: when a worktree's `.lake/packages/mathlib`
 is corrupt, the agent's `lake build` returns quickly with a
 misleading success message. The true discharge happens when a new
 agent rebuilds the proof against a clean Mathlib cache.
 
-**Discovered and fixed.** Load average 119 from agents firing
+- **Discovered and fixed.** Load average 119 from agents firing
 `lake build` concurrently within their own worktrees. The existing
 `scripts/lake-build.sh` wrapper had flock protection but agents
 were bypassing it with raw `lake build`. Fixed in commit
@@ -97,14 +97,14 @@ Auto-memory `feedback_lake_build_wrapper.md` recorded.
 
 ## Proof patterns discovered
 
-**Inductive instead of recursive-to-True.** When a linter flags
+- **Inductive instead of recursive-to-True.** When a linter flags
 `def X : T → Prop | [] => True | ...` as "unfolds to True," convert
 to an inductive predicate with a nil constructor. Same information
 content (nil has no content either way), but `CtxClosed_nil` is now
 a constructor rather than a `True.intro` — linter clean. Seen in
 the `CtxClosed_nil` fix (`e4cee22a`).
 
-**Finset.sum_involution for alternating tensors.** Agent B used
+- **Finset.sum_involution for alternating tensors.** Agent B used
 `Finset.sum_involution` with the involution `σ ↦ (swap i j) · σ`
 to prove `antiTensor f = 0` when `f i = f j`. For each σ, the
 contribution `sign σ · ∏_k f (σ k)` cancels with the contribution
@@ -112,7 +112,7 @@ contribution `sign σ · ∏_k f (σ k)` cancels with the contribution
 equal (f takes the same value at i and j) but the sign flips.
 Pairs exhaust the sum when `i ≠ j`, yielding 0.
 
-**Adapter-layer-first for upstream dependencies.** Don't try to
+- **Adapter-layer-first for upstream dependencies.** Don't try to
 cherry-pick upstream code across toolchain skew. Write a translation
 layer whose signatures match the LOCAL project's invariants, with
 the upstream call sites stubbed as named axioms pointing to specific

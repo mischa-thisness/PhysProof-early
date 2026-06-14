@@ -101,7 +101,7 @@ their session 239 difficulty assessment (hard, Mathlib-blocker).
 No new literature this session. Existing references for the
 FockSpace blockers stand:
 
-- Reed & Simon, *Methods of Modern Mathematical Physics II*, Ch. X.7.
+- Reed & Simon, *Methods of Modern Mathematical Physics II* (1975), Ch. X.7.
   "Fock space as Hilbert completion of the algebraic symmetric tensor
   algebra."
 - Bourbaki, *Algèbre*, Ch. III §6–7. Algebraic structure of symmetric
@@ -135,14 +135,14 @@ Indirectly. The FockSpace completeness blocker sits on the critical
 path from `BoseFockSpace` → `freeScalarField` → `schwinger_limit` →
 constructive QFT. Every downstream theorem that uses the Fock space
 structure carries the blocker through its axiom trace. Retiring the
-two `instCompleteSpace` sorrys via the UniformSpace.Completion
+two `instCompleteSpace` sorrys via the `UniformSpace.Completion`
 refactor would clear the contagion frontier from 23 poisoned
 downstream declarations to 0 for this chain. That's the single
 largest contagion reduction still available.
 
 ## What should happen next
 
-1. **Decide on the UniformSpace.Completion refactor.** Either commit
+1. **Decide on the `UniformSpace.Completion` refactor.** Either commit
    to starting it as a named phase (2–4 session estimate) or accept
    the two remaining open sorrys as the depth-gauge of the
    algebraic-definition era.
@@ -164,7 +164,7 @@ Session 259's three predictions:
 1. **"Accept the stuck status"** — actual: YES, that's effectively
    what happened. The two FockSpace blockers remain stuck with
    YELLOW effort verdicts, and session 260 did not alter that.
-2. **"Begin the UniformSpace.Completion refactor"** — actual: NOT
+2. **"Begin the `UniformSpace.Completion` refactor"** — actual: NOT
    pursued. Too large for a close-out session.
 3. **"Start a distinct target: shrink an existing Mathlib-debt axiom"
    (e.g., `stepFun_tendsto_ae_of_finite_borel_measure`)** — actual:

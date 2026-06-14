@@ -15,11 +15,9 @@ Solo deep session: prove sorrys in the GapCorrectnessStructure BF chain and clos
 
 ## What worked / what didn't
 
-**`bfRun_succ_exec` decomposition is the right pattern for BF proofs.** Each step unfolds to `bfExecOne` which is definitionally `rfl` for non-branching instructions. The tape equality via `BFState.eq_of_all_eq + funext + split_ifs + simp_all [beq_iff_eq]` handles the nested write chains cleanly. This technique should work for any bounded BF execution.
-
-**Let-binding opacity killed the fullCheck extraction.** The `scanBody_fullCheck` uses `let counter := (cIdx + 1).toUInt8; let s := { ... }` which create let-bindings that `rw` cannot penetrate. After `simp only []` unfolds them, the resulting term has Nat-indexed values that need rewriting back to UInt8 variables. The rewrites work, but the resulting bfRun call is NOT syntactically identical to the goal's bfRun call (different intermediate representations of the same tape function).
-
-**Research agents confirmed bare rock.** Two parallel agents systematically checked all 108 open sorrys. Every one is genuinely hard (missing Mathlib infrastructure, hundreds of lines needed, or Millennium-level). The GapCorrectnessStructure BF chain is the most tractable frontier.
+- **`bfRun_succ_exec` decomposition is the right pattern for BF proofs.** Each step unfolds to `bfExecOne` which is definitionally `rfl` for non-branching instructions. The tape equality via `BFState.eq_of_all_eq + funext + split_ifs + simp_all [beq_iff_eq]` handles the nested write chains cleanly. This technique should work for any bounded BF execution.
+- **Let-binding opacity killed the fullCheck extraction.** The `scanBody_fullCheck` uses `let counter := (cIdx + 1).toUInt8; let s := { ... }` which create let-bindings that `rw` cannot penetrate. After `simp only []` unfolds them, the resulting term has Nat-indexed values that need rewriting back to UInt8 variables. The rewrites work, but the resulting bfRun call is NOT syntactically identical to the goal's bfRun call (different intermediate representations of the same tape function).
+- **Research agents confirmed bare rock.** Two parallel agents systematically checked all 108 open sorrys. Every one is genuinely hard (missing Mathlib infrastructure, hundreds of lines needed, or Millennium-level). The `GapCorrectnessStructure` BF chain is the most tractable frontier.
 
 ## Proof patterns discovered
 **BF step-by-step execution:** For bounded BF execution (known fuel), decompose via:

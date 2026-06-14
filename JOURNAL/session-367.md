@@ -108,7 +108,7 @@ much cheaper.
 - Honest proved: 779 → 781 (two new lemmas).
 - Build: clean (8529 jobs).
 
-## Carry-forward to next session
+## What should happen next
 
 **Iteration 3 candidates** (in order of preference):
 

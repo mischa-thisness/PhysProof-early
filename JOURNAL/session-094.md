@@ -121,17 +121,17 @@ Scanner: 120 open, 371 done (+5 net this session), 45 newly resolved
 - SpectralTheorem targets: rated very-hard, actually VERY-HARD (decomposed but not proved)
 
 ## Files modified
-- TuringComplete.lean — +874 lines (reorganization + scaffolding)
-- StonesTheorem.lean — +99 lines (both surjectivity sorrys proved)
-- HarmonicOscillator.lean — +192 lines (Gaussian envelope proved)
-- SpectralTheorem.lean — +351 lines (4 lemmas + decomposition)
-- GapCorrectness.lean — +252 lines (fuel fix + divmod2 infrastructure)
-- Hamiltonian.lean — +239 lines (gap function decomposition)
-- KolmogorovComplexity.lean — +81 lines (invariance proved)
-- MartinLofRandomness.lean — +203 lines (MLTest fix + forward Schnorr)
+- `TuringComplete.lean` — +874 lines (reorganization + scaffolding)
+- `StonesTheorem.lean` — +99 lines (both surjectivity sorrys proved)
+- `HarmonicOscillator.lean` — +192 lines (Gaussian envelope proved)
+- `SpectralTheorem.lean` — +351 lines (4 lemmas + decomposition)
+- `GapCorrectness.lean` — +252 lines (fuel fix + divmod2 infrastructure)
+- `Hamiltonian.lean` — +239 lines (gap function decomposition)
+- `KolmogorovComplexity.lean` — +81 lines (invariance proved)
+- `MartinLofRandomness.lean` — +203 lines (MLTest fix + forward Schnorr)
 
 ## How this connects to the mass gap
-The Gaussian envelope completing the Hermite function infrastructure means the harmonic oscillator Fock space chain is getting closer to fully proved — each mode of the free field IS a harmonic oscillator, so creation_annihilation_L2_adjoint being fully proved is direct progress toward the free scalar field mass gap. The SpectralTheorem bounded transform roundtrip identities (φ∘ψ=id, ψ∘φ=id) are the change-of-variables core needed for the spectral theorem T=∫λdE(λ), which is the mathematical foundation of quantum observables. The Stone's theorem surjectivity completions advance the U(t)=exp(-iHt) correspondence. Kolmogorov invariance and Schnorr's theorem strengthen the "probability from computation" layer connecting algorithmic information to the Born rule.
+The Gaussian envelope completing the Hermite function infrastructure means the harmonic oscillator Fock space chain is getting closer to fully proved — each mode of the free field IS a harmonic oscillator, so `creation_annihilation_L2_adjoint` being fully proved is direct progress toward the free scalar field mass gap. The `SpectralTheorem` bounded transform roundtrip identities (φ∘ψ=id, ψ∘φ=id) are the change-of-variables core needed for the spectral theorem T=∫λdE(λ), which is the mathematical foundation of quantum observables. The Stone's theorem surjectivity completions advance the U(t)=exp(-iHt) correspondence. Kolmogorov invariance and Schnorr's theorem strengthen the "probability from computation" layer connecting algorithmic information to the Born rule.
 
-## What was strange or interesting
-Three more statement bugs found in one session — MLTest had no measure condition (making MLRandom vacuously false), UniversalInterpreter had no universality condition (making invariance vacuously false), and the bitmap gap detector had an impossibly small fuel bound. That's 5 statement bugs across sessions 093-094. The pattern: structures/theorems that typecheck but don't capture the intended mathematical content. Lean's type system catches type errors but not specification errors. The Gaussian envelope proof is beautiful: using the annihilation relation a|n+1⟩=√(n+1)|n⟩ to get derivative bounds WITHOUT second derivatives is exactly the kind of physics insight that makes formal proofs elegant — the ladder operators aren't just computational tools, they're structural.
+## Formalization insights
+Three more statement bugs found in one session — `MLTest` had no measure condition (making `MLRandom` vacuously false), `UniversalInterpreter` had no universality condition (making invariance vacuously false), and the bitmap gap detector had an impossibly small fuel bound. That's 5 statement bugs across sessions 093-094. The pattern: structures/theorems that typecheck but don't capture the intended mathematical content. Lean's type system catches type errors but not specification errors. The Gaussian envelope proof is beautiful: using the annihilation relation a|n+1⟩=√(n+1)|n⟩ to get derivative bounds WITHOUT second derivatives is exactly the kind of physics insight that makes formal proofs elegant — the ladder operators aren't just computational tools, they're structural.

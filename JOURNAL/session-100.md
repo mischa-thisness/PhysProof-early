@@ -67,9 +67,9 @@ Carried from session 099 supersession. All 14 passed. Proof metrics now working:
 - **Structure enrichment pattern**: When a structure lacks data needed for a definition (like SimplicialMesh missing adjacency), enrich a sub-structure (Hinge) with the required fields rather than trying to derive them
 
 ## Difficulty calibration
-- `transferMatrix_positive`: labeled medium, actual **very-hard** (needs L2 + spectral theory)
-- `encodeBitmap_*`: labeled unknown, actual easy-medium (UInt8 bit manipulation with native_decide)
-- `deficitAngle`/`hingeArea`: labeled hard/medium, actual medium (once structure is enriched)
+- `transferMatrix_positive`: rated medium, actually **very-hard** (needs L2 + spectral theory)
+- `encodeBitmap_*`: rated unknown, actually easy-medium (UInt8 bit manipulation with native_decide)
+- `deficitAngle`/`hingeArea`: rated hard/medium, actually medium (once structure is enriched)
 
 ## Files modified
 - `PhysProof/Foundations/ItFromBit/GapCorrectness.lean` — +281/-38

@@ -58,7 +58,7 @@ The API outage itself: 12 agents, each a computational process, each producing b
 - `LatticeMassGap`: open → **done**
 - 8 agents' targets: not attempted (API errors)
 
-## Next session should
+## What should happen next
 1. Retry the 8 failed agents' targets (CompactSimple, OVD, AssociatedBundle, Noether, Schrödinger, TemperedDistribution, Hamiltonian)
 2. Prove `gapDetectorUnary_correct` to make `it_from_bit` fully sorry-free
 3. Continue strengthening WightmanTheory (W6 covariance, fermionic locality)

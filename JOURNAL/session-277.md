@@ -24,7 +24,7 @@ One commit, 330 lines, one new file:
 `PhysProof/Foundations/Holography/AreaTheorem.lean` — 12
 declarations, zero sorrys, zero axioms:
 
-- Two new Measurements from the GW150914 PRL 116:061102 (2016):
+- Two new `Measurement`s from the GW150914 PRL 116:061102 (2016):
   - `gw150914_primary_initial_mass` = 36 ± 5 M_sun
   - `gw150914_secondary_initial_mass` = 29 ± 4 M_sun
 - Central-value identities for both.
@@ -35,7 +35,7 @@ declarations, zero sorrys, zero axioms:
 - `gw150914_mass_energy_conservation_consistent` — cross-check
   that `M_1 + M_2 ≈ M_f + ΔE` (65 vs 65.2, within propagated
   uncertainty 9).
-- `HawkingAreaWitness` structure (3 Measurement fields).
+- `HawkingAreaWitness` structure (3 `Measurement` fields).
 - `canonicalHawkingAreaWitness` canonical GW150914 instance.
 - `canonicalHawkingAreaWitness_verified` — structural restatement.
 - `canonicalHawkingAreaWitness_dimensions` — all three are `mass_`.

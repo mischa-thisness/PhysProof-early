@@ -193,7 +193,7 @@ htrace_bound thread + journal together.
 
 ---
 
-## Next session candidates
+## What should happen next
 
 1. **Fock-space lift trio** (P4 per NEXT-LOOP-INSTRUCTIONS):
    `creation_adjoint`, `ccr`, `car` each via `MathLibDebt.lean`

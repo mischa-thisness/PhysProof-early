@@ -14,7 +14,7 @@ Iteration 6 of the autonomous loop. With ~33 min budget remaining,
 focused on graceful wind-down: documentation updates, final emits,
 preparing the next session for the bilinear bridge proof.
 
-## What was advanced
+## What we advanced
 
 Updated the documentation in `IteratedTensor.lean` to mark:
 

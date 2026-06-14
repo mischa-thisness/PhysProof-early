@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-14T04:20:56.225002+00:00",
+  "generated": "2026-06-14T20:08:17.945354+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -1646,14 +1646,6 @@
         "landauer_erasure_jun",
         "planck_length_codata"
       ]
-    },
-    {
-      "name": "PhysProof.BoseFockSpace.FermiFockSpace.car_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6749,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
     },
     {
       "name": "PhysProof.freeScalarField_separable_axiom",
@@ -4046,7 +4038,6 @@
       "landauer_erasure_jun",
       "planck_length_codata"
     ],
-    "PhysProof.BoseFockSpace.FermiFockSpace.car_axiom": [],
     "PhysProof.freeScalarField_separable_axiom": [
       "holometer_null_result",
       "landauer_erasure_berut",
@@ -4248,13 +4239,13 @@
     ]
   },
   "stats": {
-    "total_axioms": 167,
+    "total_axioms": 166,
     "total_experiments": 54,
     "axioms_with_experiment_coverage": 70,
-    "coverage_pct": 41.9,
+    "coverage_pct": 42.2,
     "axioms_with_any_usage": 103,
-    "reachable_coverage_pct": 61.7,
-    "dead_axioms": 64,
+    "reachable_coverage_pct": 62.0,
+    "dead_axioms": 63,
     "reserved_axioms": 33,
     "by_level": {
       "kernel": {
@@ -4266,7 +4257,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 165,
+        "count": 164,
         "covered": 70
       },
       "placeholder": {

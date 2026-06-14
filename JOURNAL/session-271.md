@@ -31,7 +31,7 @@ Three atomic commits landed on main:
   - Maxwell's demon / information-to-energy conversion benchmarks (3):
     Toyabe 2010 Nature Physics (W ≈ 0.28 kT, colloidal Brownian), Koski 2014
     PRL (single-electron SET demon), Szilard 1929 theoretical ceiling
-    (W/kT ≤ ln 2 ≈ 0.693). Plus TestablePrediction instances, consistency
+    (W/kT ≤ ln 2 ≈ 0.693). Plus `TestablePrediction` instances, consistency
     theorems, efficiency ordering, second-law check, and a Popper falsifier.
   - GOTCHAS.md entry #12: `Measurement.consistentWith` is a `Set.Subset`
     proposition, not a tuple. Use `consistentWith_Icc_iff` + `norm_num`, not
@@ -85,7 +85,7 @@ But the three validation files added 18 new sorry-free theorems covering:
    rational central values; positivity of the ceiling; the
    `experimental_engines_under_szilard_ceiling` conjunction asserting both
    Toyabe (0.28 kT) and Koski (0.30 kT) sit strictly below Szilard
-   (0.693 kT). Three TestablePrediction consistency proofs. One Popper
+   (0.693 kT). Three `TestablePrediction` consistency proofs. One Popper
    falsifier (`toyabe_trans_szilard_extraction_falsified`: W/kT > 0.8
    violates Szilard). One cross-reference
    (`toyabe_koski_in_experimental_demon_band` — both experimental
@@ -96,7 +96,7 @@ But the three validation files added 18 new sorry-free theorems covering:
    asserting the two MT/ML coefficients are identical rational
    approximations of π/2; `mt_lloyd_product_near_unity` containment
    proving (π/2) × (2/π) ≈ 1 at 4-decimal precision; MT > 1 and Lloyd < 1
-   sanity checks; three TestablePrediction consistency proofs; Popper
+   sanity checks; three `TestablePrediction` consistency proofs; Popper
    falsifier (`sub_mandelstam_tamm_evolution_falsified`: τΔE/ℏ ≤ 1 would
    violate MT since π/2 > 1); cross-reference
    (`qsl_coefficients_in_pi_bands`) sanity-checking all three
@@ -107,7 +107,7 @@ But the three validation files added 18 new sorry-free theorems covering:
    `barreiro_beats_linear_optics_bound` (central 1.63 > 1.585);
    `barreiro_below_quantum_maximum` (1.63 < 2);
    `linear_optics_below_quantum_maximum` (1.585 < 2); three
-   TestablePrediction consistency proofs; Popper falsifier
+   `TestablePrediction` consistency proofs; Popper falsifier
    (`trans_quantum_sdc_rate_falsified`: rate ≥ 2.1 bits/qubit violates QM);
    strict hierarchy theorem (`sdc_capacity_hierarchy`) combining the
    three pairwise inequalities into a single `∧` conjunction.
@@ -136,7 +136,7 @@ witness that experimental central values lie in their physical bands.
   `LoopQuantumCosmologyBounceTest.lean` file from session 270 is now the
   de-facto template: YAML `@dashboard` header + `@experiment` block +
   NARRATIVE + REFERENCES + Measurement defs + value theorems +
-  TestablePrediction instances + consistency proofs + Popper falsifier +
+  `TestablePrediction` instances + consistency proofs + Popper falsifier +
   cross-reference + `#check` footer. Each new file is ~300 lines and a
   single compile-pass. Writing three of them in ~1 hour of active work
   is a function of the template — session 261's author had to invent it.

@@ -74,7 +74,7 @@ Scanner: 152 open, 442 done
 - `stepApprox_stepFun_same_level`: rated Trivial, actually Trivial (once the right approach was found — linearity bypass)
 - `stepFun_stable`: new, actually Medium (80 lines of cast arithmetic)
 - `hille_yosida_reverse` graph(a): rated Hard, actually Hard (ε/3 structure substantial)
-- `so3_pi_rotations_conjugate`: rated Hard, accurate (entry-by-entry uniqueness ~150 lines)
+- `so3_pi_rotations_conjugate`: rated Hard, actually Hard (entry-by-entry uniqueness ~150 lines)
 
 ## Files modified
 - `PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean` — +124 lines

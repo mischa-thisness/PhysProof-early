@@ -92,28 +92,27 @@ reliable.
 
 ## Proof patterns discovered
 
-**Re/im decomposition closes concrete ℂ-equalities.** When a goal is an
-equality of two concrete complex numbers built from `0, 1, Complex.I, +, -, *`
-and `ring` stalls on `i² = -1`: close it with `simp […, Complex.ext_iff] <;>
-norm_num`. `Complex.ext_iff` splits the goal into real and imaginary parts;
-the default simp set evaluates them; `Complex.I` contributes only `I.re = 0`
-and `I.im = 1`, so no power of `i` ever forms. This is strictly more robust
-than feeding `ring` a `Complex.I_sq` lemma, which `ring` cannot use and `simp`
-cannot place. Reusable for any concrete-`ℂ` matrix or polynomial identity.
-
-**Per-slice splitting for context-sensitive heartbeat budgets.** A large
-`fin_cases`-exhaustion proof's heartbeat cost depends on the elaboration
-context, so a budget that passes in a probe file can fail in the destination
-file. Split the exhaustion into independent per-index slices (one `Prop`-valued
-def parameterised by the index, then per-index theorems, then an assembling
-`fin_cases` + `exact`). Each slice carries a generous per-declaration budget;
-none rides the edge. This is the `jacAt` pattern, and it is the right default
-for any case-bash above a few hundred leaves.
+- **Re/im decomposition closes concrete ℂ-equalities.** When a goal is an
+  equality of two concrete complex numbers built from `0, 1, Complex.I, +, -, *`
+  and `ring` stalls on `i² = -1`: close it with `simp […, Complex.ext_iff] <;>
+  norm_num`. `Complex.ext_iff` splits the goal into real and imaginary parts;
+  the default simp set evaluates them; `Complex.I` contributes only `I.re = 0`
+  and `I.im = 1`, so no power of `i` ever forms. This is strictly more robust
+  than feeding `ring` a `Complex.I_sq` lemma, which `ring` cannot use and `simp`
+  cannot place. Reusable for any concrete-`ℂ` matrix or polynomial identity.
+- **Per-slice splitting for context-sensitive heartbeat budgets.** A large
+  `fin_cases`-exhaustion proof's heartbeat cost depends on the elaboration
+  context, so a budget that passes in a probe file can fail in the destination
+  file. Split the exhaustion into independent per-index slices (one `Prop`-valued
+  def parameterised by the index, then per-index theorems, then an assembling
+  `fin_cases` + `exact`). Each slice carries a generous per-declaration budget;
+  none rides the edge. This is the `jacAt` pattern, and it is the right default
+  for any case-bash above a few hundred leaves.
 
 ## Difficulty calibration
 
 - su(3) matrix-commutator bridge **brick 2** (`gellMannMatrix_bracket_eq`):
-  session-461 prediction was MEDIUM, ~150-250 LOC. **Actual: MEDIUM** — but the
+  session-461 predicted MEDIUM, ~150-250 LOC; actual MEDIUM, but the
   LOC came in lower (~110, the eight slices are compact and uniform) and the
   difficulty was *not* in the line count. It was in the leaf closer: the i²
   problem cost two failed approaches (`ring`, then `Complex.I_sq`) before the

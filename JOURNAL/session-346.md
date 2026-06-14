@@ -40,27 +40,27 @@ net.** Build 8528/8528 throughout 20 iterations.
 
 ## What we proved (axiom retirements)
 
-**`bargmann_hall_wightman_extension_axiom`** — iter 7. Path α: upgraded
+- **`bargmann_hall_wightman_extension_axiom`** — iter 7. Path α: upgraded
 `BargmannHallWightmanProperty` from phantom inductive to real def
 consuming `WightmanForwardTubeProperty` + a non-real complex Lorentz
 element existential. Witness: iter-4's `LorentzGroupC.negOne_mem`. Axiom
 → theorem; pure-kernel deps. **125 → 124.**
 
-**`coordPolynomialFunction_uniform_relu_approximable`** — iter 10. The
+- **`coordPolynomialFunction_uniform_relu_approximable`** — iter 10. The
 iter-1 residual axiom retired to a theorem composing Hahn-Banach
 (Mathlib) with a strictly smaller principled sub-axiom
 `multivariate_continuous_to_shallow_relu_uat_axiom` (textbook Cybenko
 1989 / Hornik 1991). Net axiom delta: 0 (one swapped). Mathlib gap
 named: signed Riesz-Markov-Kakutani / SignedMeasure infrastructure.
 
-**`KraftInequalityHolds.placeholder`** — iter 16. Same opaque-as-Prop
+- **`KraftInequalityHolds.placeholder`** — iter 16. Same opaque-as-Prop
 antipattern as iter-5's TruncationEigenvalueUpperBoundHolds. Concrete
 `def KraftInequalityHolds (programs) (length) := (∑' p, (1/2)^(length p)) ≤ 1`.
 Tier-1 honest theorems `empty_programs` (via `tsum_empty`) and
 `of_summable_le_one`. Tier-2 sorry'd `_unconditional` companion keyed
 to Mathlib's `kraft_mcmillan_inequality`. **124 → 123.**
 
-**`ClebschGordanDecompHolds.placeholder`** — iter 17 (re-applied after
+- **`ClebschGordanDecompHolds.placeholder`** — iter 17 (re-applied after
 iter-16 working-tree work was lost to a destructive `git checkout`).
 Concrete `def ClebschGordanDecompHolds (j1 j2) :=
 ∑ k ∈ clebschGordanRange j1 j2, spinDim k = spinDim j1 * spinDim j2`.
@@ -69,7 +69,7 @@ summation + Newton-Girard divisibility. Rich type-level isomorphism
 content kept opaque (`ClebschGordanEquivariantIso`) with sorry'd
 `_unconditional` companion. **123 → 122.**
 
-**`GaussianCharFunctionHolds.placeholder`** — iter 18. Concrete `def`
+- **`GaussianCharFunctionHolds.placeholder`** — iter 18. Concrete `def`
 mirrors Mathlib's `IsGaussian.charFun_eq` formula
 `exp(⟪m, ξ⟫·I − Var/2)`. Tier-1 Dirac case proved sorry-free via
 `charFun_dirac` + `real_inner_comm`. Tier-2 sorry'd `_unconditional`

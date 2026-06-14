@@ -26,7 +26,7 @@ Estimated ~50 LOC, EASY-MEDIUM.
 
 The proof has two structural moves:
 
-1. **Do-block bridge.** `yarotskyTerms K`'s definition uses a `do` block
+- **Do-block bridge.** `yarotskyTerms K`'s definition uses a `do` block
    `do let a ← List.range _; pure (↑a : ℝ)` to coerce `ℕ → ℝ`. Convert it
    to a clean `(List.range _).map Nat.cast` via
    `List.flatMap_pure_eq_map`, then fuse with the outer pair-builder via
@@ -35,7 +35,7 @@ The proof has two structural moves:
    simp lemma `List.flatMap_singleton` was tried and is not the right
    lemma — it handles `[x].flatMap f`, not `l.flatMap (fun x => [f x])`.
 
-2. **List-to-Finset bridge by induction.** With the list now in clean
+- **List-to-Finset bridge by induction.** With the list now in clean
    `(List.range n).map clean_lambda` form (where `n = 2^K - 1`), generalize
    `n` and induct. Step-for-step alignment:
    - `List.range_succ` ↔ `Finset.sum_range_succ`

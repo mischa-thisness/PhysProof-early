@@ -96,7 +96,7 @@ named entries:
   Triangle/Tetrahedron pattern's three families (sessions 272-281)
   remain stable; expanding to other physics families is open work.
 
-## Methods that worked
+## What worked
 
 - **Multi-agent worktree dispatch with sequential commits.** Three
   commits across two sessions (s328: Commit 1; s329: Commits 2+3)
@@ -146,7 +146,7 @@ named entries:
   on the new axioms; both came out at L2 mathlib-debt, parallel to
   the existing CCR/CAR axiom debt. This is the correct level.
 
-## What we learned
+## Formalization insights
 
 **The cascade boundary at ~28 errors is real but permeable.** Session
 325's dual-retreat finding ("structural, not strategy-dependent") was
@@ -178,7 +178,7 @@ edits; orchestrator manages the around-the-edit fabric. Today
 proved both roles work in tandem — neither would have closed
 the arc alone.
 
-## What's next
+## What should happen next
 
 **No urgent proof work remains.** The remaining 3 open sorrys are
 policy-locked paper-§8 permanents (DO NOT DISCHARGE per CLAUDE.md

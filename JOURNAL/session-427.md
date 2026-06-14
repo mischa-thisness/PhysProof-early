@@ -4,7 +4,7 @@
 
 Iter-6 of the autonomous loop. Briefing reported regime LAND
 (unchanged from iters 2-5). With the four-iteration arc on
-AnalyticVector.lean operationally complete (s423-426), iter-6 is
+`AnalyticVector.lean` operationally complete (s423-426), iter-6 is
 a clean wrap-up: bridge lemma making the Submodule density API
 equivalent to the predicate API, plus a charter document update
 reflecting the s423-426 work in `docs/YANG-MILLS-CONSTRUCTION.md`.
@@ -40,7 +40,7 @@ one new sorry-free declaration.
 
 - **Discharge of `nelson_analytic_vector_ess_self_adjoint_axiom`**.
   Still stated as an axiom; the 5-step retirement plan in
-  AnalyticVector.lean's docstring names ~360 LOC of in-house
+  `AnalyticVector.lean`'s docstring names ~360 LOC of in-house
   construction across power-series convergence, `e^{itT}` curve,
   closability, Stone reconstruction, and a finite-dim test. Multi-
   iteration arc, deferred.
@@ -50,8 +50,9 @@ one new sorry-free declaration.
 
 ## Difficulty calibration
 
-Predicted: rated TRIVIAL (~10-15 minutes for a bridge lemma + doc
-update). Actual: ~10 minutes. Spot-on. The bridge lemma proved by
+`dense_analyticSubmodule_iff_hasDense`: rated trivial, actually trivial —
+~10-15 minutes predicted for a bridge lemma + doc update; actual ~10
+minutes, spot-on. The bridge lemma proved by
 `Iff.rfl` because both sides reduce to `Dense (analyticVectorSet T)`
 via the `analyticSubmodule_coe` simp lemma added iter-5; no real
 proof work, just exposing the equivalence. The doc update was a
@@ -91,13 +92,13 @@ None. Open count unchanged at 3. Axiom count unchanged at 123.
 
 ## What we advanced
 
-- Charter Layer 1: AnalyticVector.lean is now operationally complete
+- Charter Layer 1: `AnalyticVector.lean` is now operationally complete
   for everything below the Nelson axiom. Closure properties + Submodule
   lift + density-API bridge all in place. ~448 LOC, 1 axiom, sorry-free.
 - Documentation: `docs/YANG-MILLS-CONSTRUCTION.md` §1 reflects the
   s423-426 scaffold work. The charter is now load-bearing for the
   iteration's progress narrative, not just for intent.
-- The 5-iteration arc on AnalyticVector.lean (s423→426) + this
+- The 5-iteration arc on `AnalyticVector.lean` (s423→426) + this
   wrap-up iteration is a coherent ~6-iteration story.
 
 ## Formalization insights
@@ -119,7 +120,7 @@ overhead near zero.
 
 No new external citations. Internal references:
 - `docs/YANG-MILLS-CONSTRUCTION.md` §1 (the file being updated).
-- AnalyticVector.lean iters 2-5 (predecessor work).
+- `AnalyticVector.lean` iters 2-5 (predecessor work).
 
 ## Open questions
 
@@ -150,12 +151,12 @@ that suits its proof goal without unfolding overhead.
 
 The charter document update is the more visible piece: future
 readers of the Yang-Mills construction charter §1 will find the
-AnalyticVector.lean pointer + retirement plan length, rather than
+`AnalyticVector.lean` pointer + retirement plan length, rather than
 just a high-level intent statement. This is the kind of self-
 documenting move that makes the charter load-bearing across
 sessions.
 
-The 6-iteration arc on AnalyticVector.lean now stands as a
+The 6-iteration arc on `AnalyticVector.lean` now stands as a
 coherent unit: scaffold (s423) → smul (s424) → add (s425) → lift
 (s426) → bridge (s427). Each iteration produces something the
 next consumes, none of them have new sorrys, and the final state
@@ -168,5 +169,5 @@ retirement work in a future session.
 - Modified: `PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean`,
   `docs/YANG-MILLS-CONSTRUCTION.md`.
 - Build: `lake build` clean.
-- AnalyticVector.lean now: 1 axiom + 1 structure + 5 defs + 1 helper
+- `AnalyticVector.lean` now: 1 axiom + 1 structure + 5 defs + 1 helper
   + 10 lemmas (including the new bridge), ~448 LOC, sorry-free.

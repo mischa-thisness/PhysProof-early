@@ -3,7 +3,7 @@
 ## Goal
 Fill as many trivial definition-level sorrys as possible, targeting the top-ranked sorry targets and sweeping across the codebase for easy wins.
 
-## What I proved
+## What we advanced
 Filled 17 definition-level sorrys across 9 files:
 
 ### Geometry/FiberBundle
@@ -70,13 +70,13 @@ Total: 159 → 142 open, 1 → 18 done
 - **Didn't work**: Returning `G` from `ymLieAlgebra` — universe mismatch between input `Type u_1` and output `Type u_2`. Fixed by using `ℕ → ℝ : Type`.
 - **Tricky**: `IsFlat` can't reference `holonomyGroup` (defined later in file). Used local gauge triviality characterization instead.
 
-## What I learned
+## Formalization insights
 - `Type*` in return position creates a fresh universe variable. If the body forces `max u₁ u₂`, Lean may not unify. Use `Type _` to let Lean infer, or `Type` for fixed universe.
 - `EuclideanSpace ℝ (Fin n) = PiLp 2 (fun _ => ℝ) = WithLp 2 (Fin n → ℝ)`. Can't construct elements with plain lambda — need `WithLp.equiv.symm` to wrap back.
 - Forward references within a namespace are not possible in Lean4. If `IsFlat` needs `holonomyGroup` defined later, must either move the definition or use an alternative characterization.
 - `Function.update f i a` is useful for modifying a single index of a `Fin n → α` function.
 
-## Next session should
+## What should happen next
 1. Target the Semigroup.lean `generator` inner sorrys (zero_mem', add_mem', smul_mem')
 2. Look at resolventSet_isOpen remaining sorrys in Spectrum.lean
 3. Fill `expMap` and `killingForm` in MatrixLieGroup.lean

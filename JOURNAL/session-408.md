@@ -92,7 +92,7 @@ trivial), then `bddPosPart_mono` (9 LOC), then the heavy lemma
 held; landing the heavy lemma after didn't surprise. Iter-7's
 3-lemma audit-then-code pattern carried into iter-8 cleanly.
 
-## Audit
+## Session audit
 
 - `lake build PhysProof.Analysis.Measure.SignedRiesz`: clean (2470
   jobs, ~1.6s incremental).

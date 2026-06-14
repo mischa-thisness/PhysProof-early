@@ -86,14 +86,12 @@ Scanner: 144 open, 437 done (+5 net this session)
 - **Honest stub for def-sorrys**: Replace sorry'd def with a trivially-correct but useless value (.outOfFuel, 0, default). Eliminates axiom contagion while preserving the type signature for downstream code.
 
 ## Difficulty calibration
-| Sorry | Expected | Actual | Notes |
-|-------|----------|--------|-------|
-| stepApprox_refine_one_step | medium | medium | 117 lines, push_cast was the real challenge |
-| ib_indep | medium | trivial | 1-line rfl |
-| stepApprox_product_eq_h | unknown | medium | 20 lines + helper lemma |
-| typeCheck | trivial | trivial | 5-line stub |
-| godelEncode | easy | easy | ~45 lines, Cantor pairing |
-| so3_iterate_to_pi_rotation | hard | hard (partial) | cos ≤ 0 done, cos > 0 remaining |
+- `stepApprox_refine_one_step`: rated medium, actually medium — 117 lines, push_cast was the real challenge
+- `ib_indep`: rated medium, actually trivial — 1-line rfl
+- `stepApprox_product_eq_h`: rated unknown, actually medium — 20 lines + helper lemma
+- `typeCheck`: rated trivial, actually trivial — 5-line stub
+- `godelEncode`: rated easy, actually easy — ~45 lines, Cantor pairing
+- `so3_iterate_to_pi_rotation`: rated hard, actually hard — cos ≤ 0 done, cos > 0 remaining
 
 ## Files modified
 - `PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean` (+117, -22)
@@ -113,5 +111,5 @@ Scanner: 144 open, 437 done (+5 net this session)
 ## How this connects to the mass gap
 `stepApprox_refine_one_step` is the mathematical core of PVM integration convergence. With partition refinement proved, the chain stepApprox_stepFun_eq → cauchySeq_stepApprox_fixed → cauchySeq_stepApprox → integralBounded → spectral theorem can now progress. The spectral theorem is the foundation for Stone's theorem (U(t) = e^{-iHt}), which gives the time evolution operator, which is needed for the Wightman axiom verification of the free scalar field — the first complete proof target on the road to Yang-Mills mass gap.
 
-## What was strange or interesting
+## Formalization insights
 The `ib_indep` sorry was rated "medium" difficulty but turned out to be `rfl` — a single character. The `limUnder` in the definition is definitionally independent of the bound constant because the limit doesn't depend on which tail you take. Meanwhile, `stepApprox_refine_one_step` consumed 3 full sessions (126, 127, 128, 129) across 5 agent attempts before the push_cast normalization strategy was finally cracked. The insight — proving PVM splitting as a standalone `have` with explicit interval arguments rather than trying to rewrite in-place — is a general pattern for Lean4 cast handling that should transfer to many similar proofs.

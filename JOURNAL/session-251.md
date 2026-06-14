@@ -29,23 +29,21 @@ three in isolated worktrees editing Lean.
 
 **3 real proofs** from agent 6's shrinking campaign:
 
-1. **`sprinklingLocallyFinite`** (`Sprinkling.lean:178`, commit
-   `f666ba2f`). New signature: for any `Sprinkling M density` and
-   region, the preimage `{p : S.Points | S.embed p ∈ region}` is
-   finite. Proof: `Set.toFinite _` — a one-liner leveraging the
-   fact that `Sprinkling.Points` is `Fintype`. Replaces an opaque
-   `SprinklingLocallyFiniteHolds` placeholder wrapper.
-
-2. **`sprinklingIsFaithful`** (`Sprinkling.lean:151`, commit
-   `f7c2c236`). New signature: the embedding is injective AND the
-   abstract causal order coincides with the ambient causal order.
-   Proof: `⟨S.embed_injective, fun _ _ => Iff.rfl⟩` — constructor
-   + reflexivity. Real structural content.
-
-3. **`cdtReggeLimit`** (`CausalDynamicalTriangulations.lean:186`,
-   commit `e1922211`). New signature: the CDT action decomposes as
-   `-k₀·(#vertices) + (k_d + D)·(#simplices)` — the standard
-   Regge-limit form. Proof: `unfold CDTAction; ring`.
+- **`sprinklingLocallyFinite`** (`Sprinkling.lean:178`, commit
+  `f666ba2f`). New signature: for any `Sprinkling M density` and
+  region, the preimage `{p : S.Points | S.embed p ∈ region}` is
+  finite. Proof: `Set.toFinite _` — a one-liner leveraging the
+  fact that `Sprinkling.Points` is `Fintype`. Replaces an opaque
+  `SprinklingLocallyFiniteHolds` placeholder wrapper.
+- **`sprinklingIsFaithful`** (`Sprinkling.lean:151`, commit
+  `f7c2c236`). New signature: the embedding is injective AND the
+  abstract causal order coincides with the ambient causal order.
+  Proof: `⟨S.embed_injective, fun _ _ => Iff.rfl⟩` — constructor
+  + reflexivity. Real structural content.
+- **`cdtReggeLimit`** (`CausalDynamicalTriangulations.lean:186`,
+  commit `e1922211`). New signature: the CDT action decomposes as
+  `-k₀·(#vertices) + (k_d + D)·(#simplices)` — the standard
+  Regge-limit form. Proof: `unfold CDTAction; ring`.
 
 **2 shrunk-to-sorry** from agent 6:
 

@@ -53,18 +53,18 @@ After s378, every knot value at K ≤ 2 is pinned:
 
 | K | j | Target | Session |
 |---|---|--------|---------|
-| 0 | 0 | uniformPLApprox 0 0 = 0 | s366 (subsumed by `_at_zero`) |
-| 0 | 1 | uniformPLApprox 0 1 = 1 | s374 |
-| 1 | 0 | uniformPLApprox 1 0 = 0 | s366 (subsumed) |
-| 1 | 1 | uniformPLApprox 1 (1/2) = 1/4 | **s378** |
-| 1 | 2 | uniformPLApprox 1 1 = 1 | s374 |
-| 2 | 0 | uniformPLApprox 2 0 = 0 | s366 (subsumed) |
-| 2 | 1 | uniformPLApprox 2 (1/4) = 1/16 | **s378** |
-| 2 | 2 | uniformPLApprox 2 (1/2) = 1/4 | **s378** |
-| 2 | 3 | uniformPLApprox 2 (3/4) = 9/16 | **s378** |
-| 2 | 4 | uniformPLApprox 2 1 = 1 | s374 |
-| K | 0 | uniformPLApprox K 0 = 0 (variable) | s366 |
-| K | 2^K | uniformPLApprox K 1 = 1 (variable) | **s377** |
+| 0 | 0 | `uniformPLApprox 0 0 = 0` | s366 (subsumed by `_at_zero`) |
+| 0 | 1 | `uniformPLApprox 0 1 = 1` | s374 |
+| 1 | 0 | `uniformPLApprox 1 0 = 0` | s366 (subsumed) |
+| 1 | 1 | `uniformPLApprox 1 (1/2) = 1/4` | **s378** |
+| 1 | 2 | `uniformPLApprox 1 1 = 1` | s374 |
+| 2 | 0 | `uniformPLApprox 2 0 = 0` | s366 (subsumed) |
+| 2 | 1 | `uniformPLApprox 2 (1/4) = 1/16` | **s378** |
+| 2 | 2 | `uniformPLApprox 2 (1/2) = 1/4` | **s378** |
+| 2 | 3 | `uniformPLApprox 2 (3/4) = 9/16` | **s378** |
+| 2 | 4 | `uniformPLApprox 2 1 = 1` | s374 |
+| K | 0 | `uniformPLApprox K 0 = 0` (variable) | s366 |
+| K | 2^K | `uniformPLApprox K 1 = 1` (variable) | **s377** |
 
 The variable-K identity `_at_knot K j` for `j ∈ [0, 2^K]` is the
 final structural unifier. Today's confirming instances rule out
@@ -97,8 +97,8 @@ small parameters before generalizing."
 
 ## Formalization insights
 
-What Lean made visible: the closed-form expansion + relu unfold +
-norm_num pipeline is a complete decision procedure for "does this
+What Lean made visible: the closed-form expansion + `relu` unfold +
+`norm_num` pipeline is a complete decision procedure for "does this
 specific PL approximant evaluate to this specific value?" — but only
 at concrete K and concrete j. The variable-K version requires a
 genuine structural proof (the upcoming `_at_knot K j`) because the

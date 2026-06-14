@@ -25,25 +25,25 @@ and the old fin_cases-dispatch body are deleted. Net: +145 LOC structural,
 commutator bridge. The proof is a four-step composition, each step a
 short structural lemma:
 
-1. **`gMM_doubleBracket (b c d : Fin 8)`** — expand `⁅⁅λ_b, λ_c⁆, λ_d⁆` by
+- **`gMM_doubleBracket (b c d : Fin 8)`** — expand `⁅⁅λ_b, λ_c⁆, λ_d⁆` by
    applying the bridge `gellMannMatrix_bracket_eq` twice, finishing in
    `(2·i)² · ∑_a (∑_p (g a p d : ℂ) · (g p b c : ℂ)) • λ_a`. Pure scalar
    bookkeeping with `smul_lie`, `sum_lie`, `smul_comm`, `Finset.smul_sum`,
    `smul_smul`, and `Finset.sum_comm`.
 
-2. **`gMM_jacobi (i j k : Fin 8)`** — convert Mathlib's `lie_jacobi` from
+- **`gMM_jacobi (i j k : Fin 8)`** — convert Mathlib's `lie_jacobi` from
    the `⁅·, ⁅·, ·⁆⁆` form into the `⁅⁅·, ·⁆, ·⁆ + cyc = 0` cyclic form via
    three applications of `lie_skew`. The closer is `linear_combination
    (norm := abel) -h` — `abel` is the right normalizer because Matrix is a
    Ring not a CommRing and the identity is purely additive (see § Proof
    patterns).
 
-3. **`jacSumC (a i j k : Fin 8) : ℂ`** — definition that names the
+- **`jacSumC (a i j k : Fin 8) : ℂ`** — definition that names the
    inner coefficient `∑_p (g a p k · g p i j + g a p i · g p j k + g a p j
    · g p k i)` cast to ℂ. Cosmetic but lets `gMM_jacobi_expand` state its
    conclusion cleanly.
 
-4. **`gMM_jacobi_expand (i j k : Fin 8)`** — combine the three cyclic
+- **`gMM_jacobi_expand (i j k : Fin 8)`** — combine the three cyclic
    terms of `gMM_jacobi` (each via `gMM_doubleBracket`) into a single
    `(2·i)² · ∑_a (jacSumC a i j k) • λ_a = 0`. The three inner sums merge
    via `← Finset.sum_add_distrib` and the three coefficient triples

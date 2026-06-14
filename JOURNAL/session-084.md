@@ -80,12 +80,10 @@ Scanner: 107 open, 304 done (estimated — DB updated by make end pipeline)
 - **Submodule power workaround:** Use `set_option backward.isDefEq.respectTransparency false` when working with `ExteriorAlgebra`/`CliffordAlgebra` submodule powers. The notation `⋀[ℂ]^k` handles variable exponents where raw `^` fails.
 
 ## Difficulty calibration
-| Sorry | DB rating | Actual | Notes |
-|-------|-----------|--------|-------|
-| `adjust_angles` | medium | medium | 55 lines, clean once key Mathlib lemmas found |
-| `contractLeft_mem_exteriorPower` | medium | medium-hard | 45 lines proof but 2+ hours debugging typeclass synthesis |
-| `unitary_diag` | hard | hard+ | Genuinely needs simultaneous diag infrastructure not in Mathlib |
-| `annihilationOnPiTensor_respects` | medium | medium | Sum reindexing done, Fin permutation remaining |
+- `adjust_angles`: rated medium, actually medium — 55 lines, clean once key Mathlib lemmas found
+- `contractLeft_mem_exteriorPower`: rated medium, actually hard — 45 lines proof but 2+ hours debugging typeclass synthesis
+- `unitary_diag`: rated hard, actually hard — genuinely needs simultaneous diag infrastructure not in Mathlib
+- `annihilationOnPiTensor_respects`: rated medium, actually medium — sum reindexing done, Fin permutation remaining
 
 ## Files modified
 - `PhysProof/Algebra/LieGroup/MatrixLieGroup.lean` — `adjust_angles` proved, `unitary_diag` decomposed (+112 lines)

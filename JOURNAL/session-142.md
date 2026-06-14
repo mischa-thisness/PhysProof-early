@@ -5,19 +5,19 @@ Targeted the 6 CRITICAL audit actions (C1-C6) from AUDIT-ACTIONS.md plus sorry-d
 
 ## What we proved
 
-### Agent 1: GrandUnification.lean (C4 — SU(3)/SU(5) instances)
+### Agent 1: `GrandUnification.lean` (C4 — SU(3)/SU(5) instances)
 - Built a type bridge (`suEquiv : SpecialUnitaryGroup n ≃* Matrix.specialUnitaryGroup (Fin n) ℂ`, `suHomeomorph`) between PhysProof's custom type and Mathlib's type. The two types have propositionally equivalent membership predicates, bridged by `mul_eq_one_comm`.
-- Created `instCompactSimpleLieGroupSU_mathlib` transferring all 7 `CompactSimpleLieGroup` fields via the MulEquiv + Homeomorph. The `simple` field transfers via comap/map on normal subgroups. 12 sorry tokens eliminated (14 → 2 in the file — the remaining 2 are the Millennium Prize theorem proofs themselves).
-- **Key insight**: The bridge needed both algebraic (MulEquiv) and topological (Homeomorph) components. `compact` transfers via `Homeomorph.compactSpace`, `connected` via `Function.Surjective.connectedSpace`, `simple` via normal subgroup comap.
+- Created `instCompactSimpleLieGroupSU_mathlib` transferring all 7 `CompactSimpleLieGroup` fields via the `MulEquiv` + `Homeomorph`. The `simple` field transfers via comap/map on normal subgroups. 12 sorry tokens eliminated (14 → 2 in the file — the remaining 2 are the Millennium Prize theorem proofs themselves).
+- **Key insight**: The bridge needed both algebraic (`MulEquiv`) and topological (`Homeomorph`) components. `compact` transfers via `Homeomorph.compactSpace`, `connected` via `Function.Surjective.connectedSpace`, `simple` via normal subgroup comap.
 
 ### Agent 2: Vacuous axiom structures (C6 — 5 structures)
-- **LocCovQFTTheory** (LCQFT.lean): 2 bare Prop fields → quantified conditions with `SpacelikeSeparated` predicate and `IsCauchyMorphism` condition. References Brunetti-Fredenhagen-Verch (2003).
-- **LatticeSymmetryStatus** (SymmetryRecovery.lean): 4 bare Prop → parameterized by `(d : ℕ) (G : Type*)` with gauge invariance over `wilsonAction`, rotation residual order `= 2^d * d!`, lattice spacing positivity, and convergence rate.
-- **QuantumToClassicalChain** (NonlocalRealism.lean): 4 bare Prop → parameterized by `(d : ℕ) (H_S H_E : Type*)` with `PureDecoherenceModel`, `SchmidtDecomposition`, `EnvarianceAxiom`, and explicit Bell CHSH exclusion.
-- **WheelerDeWittEquation** (WheelerDeWitt.lean): 3 bare Prop → carries `MinisuperspaceWDW` model, wave function, WDW ODE via `iteratedDeriv 2`, and square-integrability.
-- **DigitalPhysicsDefense** (DigitalPhysicsBootstrap.lean): 6 bare Prop → BF gap detection type, convergence rate, Bell exclusion, Born dimension + probability sum-to-1, it_from_bit bootstrap.
+- **`LocCovQFTTheory`** (`LCQFT.lean`): 2 bare Prop fields → quantified conditions with `SpacelikeSeparated` predicate and `IsCauchyMorphism` condition. References Brunetti-Fredenhagen-Verch (2003).
+- **`LatticeSymmetryStatus`** (`SymmetryRecovery.lean`): 4 bare Prop → parameterized by `(d : ℕ) (G : Type*)` with gauge invariance over `wilsonAction`, rotation residual order `= 2^d * d!`, lattice spacing positivity, and convergence rate.
+- **`QuantumToClassicalChain`** (`NonlocalRealism.lean`): 4 bare Prop → parameterized by `(d : ℕ) (H_S H_E : Type*)` with `PureDecoherenceModel`, `SchmidtDecomposition`, `EnvarianceAxiom`, and explicit Bell CHSH exclusion.
+- **`WheelerDeWittEquation`** (`WheelerDeWitt.lean`): 3 bare Prop → carries `MinisuperspaceWDW` model, wave function, WDW ODE via `iteratedDeriv 2`, and square-integrability.
+- **`DigitalPhysicsDefense`** (`DigitalPhysicsBootstrap.lean`): 6 bare Prop → BF gap detection type, convergence rate, Bell exclusion, Born dimension + probability sum-to-1, it_from_bit bootstrap.
 
-### Agent 3: OperatorValuedDistribution.lean (C1 — adjoint contagion)
+### Agent 3: `OperatorValuedDistribution.lean` (C1 — adjoint contagion)
 - Added `domain_invariant_adjoint` field to the `OperatorValuedDistribution` structure, axiomatizing that φ*(f)(D) ⊆ D. This is physically correct per Streater & Wightman Ch. 3 — in Wightman QFT, the common domain D is invariant under both φ(f) and φ*(f).
 - Proved `adjoint.domain_invariant` using the new field (5 lines).
 - Proved `adjoint.domain_invariant_adjoint` (φ** domain invariance) via a conjugate symmetry chain: `⟨z, v⟩ = conj(⟨v, z⟩) = conj(⟨φ*(f)v, y⟩) = ⟨y, φ*(f)v⟩ = ⟨φ(f)y, v⟩`, then z ∈ D from original domain_invariant.
@@ -25,8 +25,8 @@ Targeted the 6 CRITICAL audit actions (C1-C6) from AUDIT-ACTIONS.md plus sorry-d
 
 ### Agent 4: Sorry-db cleanup + tautology fixes
 - Fixed 3 mislabeled difficulty ratings: `parallelTransport_const_loop` (trivial → medium), `isNonGaussian_implies_isNontrivial` (trivial → statement-bug/stuck), `finite_lattice_gap_decidable` (easy → very-hard/mathlib-blocker).
-- **H5 quantum_classical_without_LHV**: Was restating all 4 hypotheses as conclusion. Now derives `bells_theorem` as genuinely new content. (Note: superseded by C6 restructuring of QuantumToClassicalChain.)
-- **H6 cpt_preserves_mass_gap**: Was restating `hgap` as conclusion. Reformulated to prove domain preservation (sorry'd) + norm preservation (via proved `CPTOperator.preserves_norm`).
+- **H5 `quantum_classical_without_LHV`**: Was restating all 4 hypotheses as conclusion. Now derives `bells_theorem` as genuinely new content. (Note: superseded by C6 restructuring of `QuantumToClassicalChain`.)
+- **H6 `cpt_preserves_mass_gap`**: Was restating `hgap` as conclusion. Reformulated to prove domain preservation (sorry'd) + norm preservation (via proved `CPTOperator.preserves_norm`).
 - Tagged `gluonRep_dim` as `tautological`/`definitional-rfl` in sorry-db (H4).
 
 ## What we advanced but didn't complete
@@ -83,12 +83,12 @@ Scanner: 130 open, 507 done (+3 this session), 172 sorry tokens (was 182, -10)
 
 ## What worked / what didn't
 **Worked:**
-- The type bridge pattern (MulEquiv + Homeomorph) for SU(n) cleanly transferred all 7 CompactSimpleLieGroup fields. This pattern is reusable for any PhysProof ↔ Mathlib type mismatch.
+- The type bridge pattern (`MulEquiv` + `Homeomorph`) for SU(n) cleanly transferred all 7 `CompactSimpleLieGroup` fields. This pattern is reusable for any PhysProof ↔ Mathlib type mismatch.
 - Adding `domain_invariant_adjoint` as a structure field was the right call — the sorry comment correctly identified that this property cannot be derived from existing fields. Matching the Wightman axiom structure (where D is invariant under all field operators and their adjoints) makes the axiomatization honest.
 - All 4 agents completed without rate limiting (4 agents vs 12 in session 141 — staying within budget).
 
 **Didn't work:**
-- Agent 4's `quantum_classical_without_LHV` fix was superseded by Agent 2's C6 restructuring — the old QuantumToClassicalChain type no longer exists. Wasted work, but the merge resolution was clean.
+- Agent 4's `quantum_classical_without_LHV` fix was superseded by Agent 2's C6 restructuring — the old `QuantumToClassicalChain` type no longer exists. Wasted work, but the merge resolution was clean.
 - The 3 "easy/trivial" batch sorrys turned out to be mislabeled — none were actually doable. parallelTransport depends on sorry'd ODE theory, isNonGaussian is a statement bug, finite_lattice_gap needs 5 missing Mathlib components. The sorry-db difficulty ratings have been corrected.
 
 ## Proof patterns discovered
@@ -100,7 +100,7 @@ Scanner: 130 open, 507 done (+3 this session), 172 sorry tokens (was 182, -10)
 - `instCompactSimpleSU3/SU5` (12 sorry tokens): rated CRITICAL in audit, actually MEDIUM — the type bridge was ~100 lines of routine transfer code, not deep mathematics
 - `adjoint.domain_invariant`: rated HARD, actually EASY once restructured — the insight was that it's an axiom, not a theorem
 - `QuantumToClassicalChain` restructuring: rated CRITICAL, actually MEDIUM — replacing Prop fields with parameterized types is systematic
-- `cpt_preserves_mass_gap`: rated HIGH, reformulation was EASY but the honest proof needs domain preservation (HARD)
+- `cpt_preserves_mass_gap`: rated HIGH, actually the reformulation was EASY but the honest proof needs domain preservation (HARD)
 
 ## Literature
 - **Streater & Wightman, *PCT, Spin and Statistics, and All That* (1964), Ch. 3**: Domain invariance under field operators and their adjoints. Our formalization makes this an explicit structure field rather than a global assumption — Lean requires it to be stated where the adjoint is defined, not as a separate axiom.

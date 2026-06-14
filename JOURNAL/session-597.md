@@ -69,7 +69,7 @@ one.
 
 ## Literature
 
-- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I*, VIII.3 — a
+- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I* (1972), VIII.3 — a
   symmetric operator on a core, its closure, and the maximal multiplication
   operator coincide; this is that coincidence, formalized for the discrete diagonal.
 

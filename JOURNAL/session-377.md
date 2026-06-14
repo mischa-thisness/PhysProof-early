@@ -72,12 +72,10 @@ beyond a single `m + 1` cast.
 
 Cascade-mitigation rules from s368/s371/s373/s375 paid off:
 
-1. **Auxiliary induction lemma** instead of inline `Finset.sum_range_id`.
-2. **`Finset.mul_sum` (forward direction)** to pull `(2/2^K)` out of
-   the sum BEFORE applying the aux.
-3. **`Nat.cast_sub` bridge** (`hcast`) as a separate hypothesis,
-   not inlined.
-4. **`field_simp; ring`** as the final closing primitive.
+- **Auxiliary induction lemma** instead of inline `Finset.sum_range_id`.
+- **`Finset.mul_sum` (forward direction)** to pull `(2/2^K)` out of the sum BEFORE applying the aux.
+- **`Nat.cast_sub` bridge** (`hcast`) as a separate hypothesis, not inlined.
+- **`field_simp; ring`** as the final closing primitive.
 
 Each rule absorbed one cascade failure mode from the s366-375 arc.
 
@@ -105,8 +103,7 @@ the active set `i ∈ {0, ..., j-1}`.
 
 ## Difficulty calibration
 
-`uniformPLApprox_at_one`: predicted MEDIUM (60-150 LOC across multiple
-iterations after 4 cascade attempts), actually EASY-MEDIUM (~50 LOC
+`uniformPLApprox_at_one`: predicted MEDIUM (60-150 LOC across multiple iterations after 4 cascade attempts), actually EASY-MEDIUM (~50 LOC
 in a single iteration once factored). The naive estimate was wrong
 because every prior iteration had assembled a piece of the toolkit;
 the remaining work was a single bridge + a single arithmetic identity.

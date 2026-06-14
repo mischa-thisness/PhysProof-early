@@ -44,10 +44,9 @@ the orbit-level subspace structure (iter-3-5's smul + add closures
 
 ## Difficulty calibration
 
-Predicted: rated EASY (~25 minutes for the additivity lemma).
-Actual: ~25 minutes including the `funext` + `smul_add` distribution
-step and the `unfold expOrbit + HasSum.tsum_eq` discharge. Build
-clean on first try.
+- `AnalyticOrbit.expOrbit_add`: rated EASY, actually EASY — ~25 minutes
+including the `funext` + `smul_add` distribution step and the
+`unfold expOrbit` + `HasSum.tsum_eq` discharge; build clean on first try.
 
 The proof structure unfolded directly: (a) build a function-equality
 witness via `smul_add`; (b) rewrite the goal's tsum function under

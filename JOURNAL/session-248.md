@@ -342,7 +342,7 @@ narrative — the proofs are single commits and trivially revertable.
 - Vacuous: 1 → 1 (unchanged).
 - Stuck: 2 → 2 (unchanged — FockSpace completeness).
 
-All 4 closures are in files that already had assert_no_sorry guards
+All 4 closures are in files that already had `assert_no_sorry` guards
 for their sibling conditional-form theorems, so no new guards are
 needed; the existing guards now cover both.
 

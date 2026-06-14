@@ -1,10 +1,10 @@
 # Session 469 — 2026-05-24 (the marathon-then-correction · 30 deliverables · "continuously" understood)
 
-> **Reconstructed journal.** The original session-469.md was never
+> **Reconstructed journal.** The original `session-469.md` was never
 > committed — the autopilot's `session-loop.sh resume` cycles created
 > auto-stubs that the phantom-session guard at `start-session.sh:36`
 > reused before Claude attached. This journal is hand-reconstructed in
-> session 470 from heartbeats 219–222 (Claude.Nature.md), git log
+> session 470 from heartbeats 219–222 (`Claude.Nature.md`), git log
 > (~59 commits 2026-05-24), and OTS tracker (30 deliverables marked
 > `session_completed: 469`).
 
@@ -32,47 +32,47 @@ Thirty deliverables shipped, all marked `session_completed: 469` in
 `.operation-tranquil-stallman.json`. By lane:
 
 **Infrastructure (OTS-AUTO, OTS-INT, ST-B)** — 6 ships:
-- **OTS-AUTO-5** — ots-completion-check.py + final report generator
+- **OTS-AUTO-5** — `ots-completion-check.py` + final report generator
 - **OTS-AUTO-6** — Cost-aware mode (Haiku fallback, parallel-cap,
   context-pack switch); exports `CONTEXT_PACK=lean` in the autopilot's
   budget-state branch
 - **OTS-AUTO-7** — Dashboard /ots budget gauge + state-machine indicator
-- **OTS-INT-2** — Dashboard OTS header + /ots panel + ots_advance events
-- **ST-B1** — Connection.lean `horizontalLift_exists_unconditional`
+- **OTS-INT-2** — Dashboard OTS header + /ots panel + `ots_advance` events
+- **ST-B1** — `Connection.lean` `horizontalLift_exists_unconditional`
   companion (companion-pattern bookkeeping)
 - **ST-B4** — Triangle Hunt 1: Constructor-theoretic
   `ImpossibilityTriangle.lean` (new Foundations file)
 
 **Quick wins (QW)** — 12 ships:
-- **QW-1** — daemon-supervisor.py (single PID registry CLI)
+- **QW-1** — `daemon-supervisor.py` (single PID registry CLI)
 - **QW-2** — `.sorry-db` re-parse cache in compose-briefing.py
 - **QW-3** — Incremental sorry-scan mode (with H5 set -uo pipefail
   patch on empty sets)
-- **QW-4** — KV sync parallel batching (push-dashboard.sh)
+- **QW-4** — KV sync parallel batching (`push-dashboard.sh`)
 - **QW-5** — `.state/snapshots/` + `.state/stamps/` ephemeral dotfile move
-- **QW-6** — compose-briefing-doctor.py crash classifier
-- **QW-7** — composer-crash.log JSONL rotation
-- **QW-8** — worktree-pool.py (4 hot worktrees registry)
-- **QW-9** — suggest-honest-companion.py auto-stub generator
+- **QW-6** — `compose-briefing-doctor.py` crash classifier
+- **QW-7** — `composer-crash.log` JSONL rotation
+- **QW-8** — `worktree-pool.py` (4 hot worktrees registry)
+- **QW-9** — `suggest-honest-companion.py` auto-stub generator
 - **QW-10** — briefing-self-audit gate as terminal warning
-- **QW-11** — sorry-db-guard.sh hook extension for .lean edits
+- **QW-11** — `sorry-db-guard.sh` hook extension for .lean edits
 - **QW-13** — Live `compliance` event type + dashboard widget
 
 **External-facing (EW)** — 12 ships:
-- **EW-1** — MATHLIB-BLOCKERS-REPORT.md superseded banner (charter-aligned)
-- **EW-2** — Papers/awareness/main.tex V2.1 metadata refresh (123
+- **EW-1** — `MATHLIB-BLOCKERS-REPORT.md` superseded banner (charter-aligned)
+- **EW-2** — `Papers/awareness/main.tex` V2.1 metadata refresh (123
   axioms, 198 experiments)
-- **EW-3** — Papers/in-verse-elephant/main.tex V1.2 refresh
+- **EW-3** — `Papers/in-verse-elephant/main.tex` V1.2 refresh
 - **EW-4** — In-Verse Elephant 2-4 SVG figures (hand-composed)
-- **EW-5** — docs/PROOF-PATTERNS.md + 2 new patterns + 2 new hazards
+- **EW-5** — `docs/PROOF-PATTERNS.md` + 2 new patterns + 2 new hazards
   (H4: monotonic-bounded → Cauchy; H5: set -uo pipefail on empty
   sets)
-- **EW-6** — docs/TRIANGLE-PATTERN.md research memo
-- **EW-7** — docs/POST-PUBLICATION-PLAN.md
-- **EW-8** — docs/UPSTREAM-STRATEGY.md (charter-vs-upstream resolution)
-- **EW-9** — docs/PITCHES.md elevator pitches × 3 audiences
-- **EW-10** — Papers/README.md surface 5 papers with status banners
-- **EW-11** — Papers/POSTERS/awareness-poster.svg (A0 format)
+- **EW-6** — `docs/TRIANGLE-PATTERN.md` research memo
+- **EW-7** — `docs/POST-PUBLICATION-PLAN.md`
+- **EW-8** — `docs/UPSTREAM-STRATEGY.md` (charter-vs-upstream resolution)
+- **EW-9** — `docs/PITCHES.md` elevator pitches × 3 audiences
+- **EW-10** — `Papers/README.md` surface 5 papers with status banners
+- **EW-11** — `Papers/POSTERS/awareness-poster.svg` (A0 format)
 - **EW-12** — `physproof.thisness.us/cite/{sha}` snapshot endpoint
   (Cloudflare Worker route + KV write at deploy-time)
 
@@ -117,7 +117,7 @@ pattern at a different abstraction level:
    "add `claude -p` spawn" rather than just doing the deliverables. The
    correction was direct: "you, Claude, should be solving the
    deliverables in the loop." This became the `be-the-loops-claude`
-   feedback memory and the s469 DIRECTIVES.md entry.
+   feedback memory and the s469 `DIRECTIVES.md` entry.
 
 2. **Hour 22 — "shipped" ≠ "git pushed".** I had been treating the git
    push as the deliverable's completion. The dashboard was the actual
@@ -146,7 +146,7 @@ session.
 
 Two new hazards landed in `docs/PROOF-PATTERNS.md` via EW-5:
 
-- **H4: monotonic-bounded → Cauchy lift via Real.complete.** When a
+- **H4: monotonic-bounded → Cauchy lift via `Real.complete`.** When a
   function `‖f n‖` is monotonic in `n` and bounded above, `Cauchy → 0`
   on its differences. Useful for partial-sum convergence on ℝ-valued
   observables without needing the full ε-N machinery.
@@ -209,7 +209,7 @@ three-audience split mirrors the project's three-anchor structure
 
 For EW-5 (PROOF-PATTERNS H4/H5): no external literature; both hazards
 were extracted from session 469's own friction (H4 from QW-2's
-.sorry-db cache invalidation; H5 from QW-3's grep-pipeline failure).
+`.sorry-db` cache invalidation; H5 from QW-3's grep-pipeline failure).
 
 ## Formalization insights
 
@@ -252,7 +252,7 @@ indirect connections:
    docs surface. Every future Yang-Mills retirement path now routes
    through the in-house build queue, no Mathlib wait-list.
 
-2. **ST-B4 (ImpossibilityTriangle.lean)** — extends the Triangle
+2. **ST-B4 (`ImpossibilityTriangle.lean`)** — extends the Triangle
    pattern across three Foundations subdirectories (already at
    InformationThermodynamics + Holography + Pregeometry). Triangle
    structures are now a working template for future Yang-Mills-
@@ -309,7 +309,7 @@ indirect connections:
 No sorrys closed this session — the work was infrastructure / external-
 facing. The honest headline count held at 803 genuine across the
 session. Net Lean impact: ST-B4 added the constructor-theoretic
-ImpossibilityTriangle.lean (new file, 0 sorrys), ST-B1 closed the
+`ImpossibilityTriangle.lean` (new file, 0 sorrys), ST-B1 closed the
 companion-bookkeeping retroactively (no new proofs, just tracker
 reconciliation).
 

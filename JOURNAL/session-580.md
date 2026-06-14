@@ -74,10 +74,12 @@ a clear retirement path, not a vague "Nelson density" hand-wave.
 
 ## Difficulty calibration
 
-The realized work was MEDIUM (statement verification + ~190 LOC of bridge/capstone/
-instance, all first-try-clean after one style pass). The *stated* target (c>0
-density) is CLAY-adjacent / multi-session (spectral theorem dependency) — a large
-recalibration from the briefing's "difficulty unknown, attempt this session."
+The realized work: rated unknown, actually MEDIUM — the briefing said
+"difficulty unknown, attempt this session"; the realized work was statement
+verification + ~190 LOC of bridge/capstone/instance, all first-try-clean after
+one style pass. The *stated* target (c>0 density) is CLAY-adjacent / multi-session
+(spectral theorem dependency) — a large recalibration from the briefing's
+"difficulty unknown, attempt this session."
 
 ## Literature
 

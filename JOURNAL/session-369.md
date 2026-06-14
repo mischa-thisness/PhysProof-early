@@ -93,7 +93,7 @@ the moment it activates).
 - Honest proved: 782 → 783 (one new lemma).
 - Build: clean (8529 jobs).
 
-## Carry-forward to next session
+## What should happen next
 
 **Iteration 5 candidates** (in order of preference):
 

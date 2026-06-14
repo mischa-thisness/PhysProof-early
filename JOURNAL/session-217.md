@@ -73,19 +73,19 @@ which would unblock `ib_resolvent_left_inverse` restructure.
 
 ## What worked / what didn't
 
-**Parallel agents with worktree isolation.** All 6 agents used worktrees
-successfully. The spectralPVM agent's worktree was cleaned up before
-merge (lost work), but the restructure was trivial to redo manually.
-Lesson: agents should COMMIT their work even if imperfect.
+- **Parallel agents with worktree isolation.** All 6 agents used worktrees
+  successfully. The `spectralPVM` agent's worktree was cleaned up before
+  merge (lost work), but the restructure was trivial to redo manually.
+  Lesson: agents should COMMIT their work even if imperfect.
 
-**User nudge changed behavior.** "Dont be hesitant" led directly to
-launching the Schur product agent, which produced the validated proof
-strategy for re_inner_nonneg. Without the nudge, I would have
-classified it as "blocked" and moved on.
+- **User nudge changed behavior.** "Dont be hesitant" led directly to
+  launching the Schur product agent, which produced the validated proof
+  strategy for `re_inner_nonneg`. Without the nudge, I would have
+  classified it as "blocked" and moved on.
 
-**finSumFinEquiv type inference** consumed 45 minutes for 0 proofs.
-The fix was elegant (the agent used `let e : Fin 3 ⊕ Fin 2 ≃ Fin 5
-:= finSumFinEquiv`) but required exploring 6 approaches first.
+- **`finSumFinEquiv` type inference** consumed 45 minutes for 0 proofs.
+  The fix was elegant (the agent used `let e : Fin 3 ⊕ Fin 2 ≃ Fin 5
+  := finSumFinEquiv`) but required exploring 6 approaches first.
 
 ## Proof patterns discovered
 

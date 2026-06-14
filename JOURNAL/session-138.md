@@ -5,7 +5,7 @@ Eriksson Master Map phase 2: implement (A) compile-time validation file, (B) con
 
 ## What we proved
 
-### Agent A: ConstructiveQFTTest.lean (NEW — 377 lines)
+### Agent A: `ConstructiveQFTTest.lean` (NEW — 377 lines)
 - Compile-time verification of β₀(SU(2)) = 22/48π², β₀(SU(3)) = 33/48π²
 - 2D YM mass gap: Δ(g=1,N=2) = 1, Δ(g=1,N=3) = 3/2
 - Bakry-Émery: ρ(SU(2)) = 1/2, ρ(SU(3)) = 3/4
@@ -13,15 +13,15 @@ Eriksson Master Map phase 2: implement (A) compile-time validation file, (B) con
 - Fourth Haar moment: C₄ = 2 > 0, kurtosis ≠ 3
 - Type consistency: all key definitions type-check
 
-### Agent B: LatticeGaugeTheory.lean (+212 lines)
+### Agent B: `LatticeGaugeTheory.lean` (+212 lines)
 - `polyakovLoop` — deconfinement order parameter (sorry'd body, needs temporal link enumeration)
 - `creutzRatio` — χ(I,J) = -log(W(I,J)·W(I-1,J-1) / W(I,J-1)·W(I-1,J))
 - `stringTension` — σ > 0 ↔ confinement
 - `WilsonLoopExpectation` — structure with positivity + bounded-by-one
-- `creutzRatio_areaLaw` — for exact area law, χ = σ (sorry'd, needs Real.log_exp)
+- `creutzRatio_areaLaw` — for exact area law, χ = σ (sorry'd, needs `Real.log_exp`)
 - Comprehensive docstrings with physics references
 
-### Agent C: ConstructiveProofChain.lean (NEW — 573 lines)
+### Agent C: `ConstructiveProofChain.lean` (NEW — 573 lines)
 - `ProofStatus` — inductive: proved/partial/sorryD/millennium
 - `ProofStep` — structure with name, module, status, dependencies, key result, output
 - `constructiveProofChain` — 10-step DAG from lattice to mass gap
@@ -34,7 +34,7 @@ Eriksson Master Map phase 2: implement (A) compile-time validation file, (B) con
 
 ## What we advanced but didn't complete
 - `polyakovLoop` body — needs temporal link enumeration (sorry'd)
-- `creutzRatio_areaLaw` proof — needs Real.log_exp manipulation (sorry'd)
+- `creutzRatio_areaLaw` proof — needs `Real.log_exp` manipulation (sorry'd)
 - Some numerical validation examples need `Real.log` bounds (sorry'd with clear status)
 
 ## Session audit (17 dimensions)
@@ -49,7 +49,7 @@ Build: clean, 8319 jobs, 0 errors. All integrity checks from session 137 apply �
 Scanner: 134 open, 501 done
 
 ## What should happen next
-1. Prove `creutzRatio_areaLaw` — expand Real.log_exp, algebraic simplification
+1. Prove `creutzRatio_areaLaw` — expand `Real.log_exp`, algebraic simplification
 2. Implement `polyakovLoop` body — enumerate temporal links
 3. Continue SpectralMeasure targets from briefing top priorities
 4. Consider adding Eriksson's gauge proxy tests (Bessel function plaquette expansion)
@@ -58,18 +58,16 @@ Scanner: 134 open, 501 done
 - **Worked:** All 3 agents clean builds, zero merge conflicts
 - **Worked:** The ProofChain DAG is useful documentation — makes proof architecture visible
 - **Worked:** ConstructiveQFTTest catches type-level regressions at compile time
-- **Limitation:** Real.log numerical bounds hard to close in Lean without native_decide
+- **Limitation:** `Real.log` numerical bounds hard to close in Lean without `native_decide`
 
 ## Proof patterns discovered
 - **Compile-time validation pattern**: Use `example` proofs with `unfold; norm_num` to verify definitions produce expected values. No sorrys needed for exact arithmetic.
 - **Proof chain as data**: Encoding the proof architecture as a `List ProofStep` makes it queryable (filter by status, count proved, find dependencies). More useful than prose documentation.
 
 ## Difficulty calibration
-| Target | Expected | Actual |
-|--------|----------|--------|
-| ConstructiveQFTTest | easy | easy (mostly unfold + norm_num) |
-| Confinement diagnostics | medium | medium (definitions easy, proofs need log manipulation) |
-| ProofChain DAG | medium | easy (pure data, no mathematical proofs needed) |
+- `ConstructiveQFTTest`: rated easy, actually easy — mostly `unfold` + `norm_num`
+- Confinement diagnostics: rated medium, actually medium — definitions easy, proofs need log manipulation
+- ProofChain DAG: rated medium, actually easy — pure data, no mathematical proofs needed
 
 ## Literature
 - Eriksson, "THE MASTER MAP" (viXra:2602.0117v2), Section 7.6 (cross-paper dependency)

@@ -158,13 +158,11 @@ Cauchy proofs may already contain the L² rate.
 
 ## Difficulty calibration
 
-- `weighted_stepFun_L2_convergence_continuous`: rated MEDIUM (~150 LOC),
-  actual MEDIUM (213 LOC + 32-line docstring, ~12 minutes agent execution
+- `weighted_stepFun_L2_convergence_continuous`: rated MEDIUM (~150 LOC), actual MEDIUM (213 LOC + 32-line docstring, ~12 minutes agent execution
   including build). Calibration accurate.
 - `hermitian_eigenvalues₀_continuous` (smallest case): rated HARD
   (~300-450 LOC, bridge lemma + Berge), pending agent results.
-- The Statement Verification phase: rated EASY (5 axioms, 5 minutes each),
-  actual EASY (parallel agent, ~77 seconds total). Calibration accurate.
+- The Statement Verification phase: rated EASY (5 axioms, 5 minutes each), actual EASY (parallel agent, ~77 seconds total). Calibration accurate.
 
 ## Literature
 
@@ -184,7 +182,7 @@ measurable-f case requires 20th-century measure theory infrastructure
 host yet — and even when it does, the original axiom may need restating
 to avoid the s342-found counterexample.
 
-## Next session
+## What should happen next
 
 If the eigenvalue agent succeeds, integrate + commit. Otherwise, document
 the obstruction (specific Lean errors, Mathlib gaps) and route into next

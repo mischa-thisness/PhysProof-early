@@ -5,7 +5,7 @@
 2. Add missing `links:` sections to 10 @dashboard blocks
 3. Analyze sorry.db vs lean file consistency (parallel session)
 
-## What I proved
+## What we proved
 No sorrys proved this session — focus was on metadata/tooling consistency.
 
 ## What I advanced but didn't complete
@@ -30,12 +30,12 @@ No sorrys proved this session — focus was on metadata/tooling consistency.
 - **Didn't work:** Running two Claude Code sessions with concurrent `lake build` — crashed the 18GB MacBook (OOM)
 - **Recovery:** Incremental build after reboot peaked at only 664 MB / 51.7% system usage — oleans were intact
 
-## What I learned
+## Formalization insights
 - Two concurrent `lake build` processes on 18GB machine = guaranteed OOM crash
 - Single incremental `lake build` after comment-only changes: ~664 MB peak, ~15 seconds
 - Oleans survive unclean shutdown — no need to rebuild from scratch after crash
 
-## Next session should
-1. Fix antiFundamentalRepSU.map_mul' (conjTranspose order + WithLp coercion) — 1 sorry from session 024
-2. Continue critical path: SpectralMeasure.lean integralBounded (PVM bridge bottleneck)
+## What should happen next
+1. Fix `antiFundamentalRepSU.map_mul'` (conjTranspose order + WithLp coercion) — 1 sorry from session 024
+2. Continue critical path: `SpectralMeasure.lean` `integralBounded` (PVM bridge bottleneck)
 3. Re-run `/analyze sorry.db` comparison that was interrupted

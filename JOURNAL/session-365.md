@@ -57,7 +57,7 @@ is linear on each subinterval (relus active for `i ≤ j`, inactive for `i > j`)
 - Honest proved: 785 → 786 (one new sorry-free declaration).
 - Build: clean.
 
-## Carry-forward to next session
+## What should happen next
 
 **Variable-`K` error bound** (multi-iteration target).
 

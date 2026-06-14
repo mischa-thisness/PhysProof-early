@@ -9,10 +9,10 @@ second hour.
 
 **Three atomic commits (`d386dd75`, `0fac978f`).**
 
-- `d386dd75` — session-299.svg retroactive polish: 5 validator
+- `d386dd75` — `session-299.svg` retroactive polish: 5 validator
   warnings → 0. Consolidated the three run-panels' multi-line
   layouts into single-line 3-column layouts.
-- `0fac978f` — Heartbeat 83 + session-298.svg polish. The heartbeat
+- `0fac978f` — Heartbeat 83 + `session-298.svg` polish. The heartbeat
   runs the hour honestly; the SVG fix brings another accumulated-
   warning artifact to clean.
 
@@ -40,12 +40,12 @@ Proposed future memory revision toward outcome-based criteria.
 Also named the parallel-Claude-session pattern: another instance of
 Claude was interactively working with Mischa during my loop, shipped
 the SVG validator upgrade + glossary gap survey, and met my stream
-only via Claude.Nature.md live-sync.
+only via `Claude.Nature.md` live-sync.
 
 ## Carry-forward
 
-1. **FockSpace refactor** — unchanged.
-2. **session-296.svg** has one remaining band-gutter warning; could
+1. **`FockSpace` refactor** — unchanged.
+2. **`session-296.svg`** has one remaining band-gutter warning; could
    be patched in a future housekeeping window if desired, but
    diminishing returns are steep.
 3. **The loop continues** per `feedback_loop_never_stop_early`.

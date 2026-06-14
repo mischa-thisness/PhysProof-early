@@ -31,9 +31,9 @@
 **NNReal v4.30 cast bridge:** When anonymous constructors `⟨a, h⟩` no longer match `NNReal.mk a h`, use `exact_mod_cast (show (expr).val < bound from ...)` to bridge the Prob/NNReal/ENNReal cast chain.
 
 ## Difficulty recalibrations
-- `norm_integralBounded_le`: rated MEDIUM → already done (transitive sorry only)
+- `norm_integralBounded_le`: rated MEDIUM, actually already done (transitive sorry only)
 - `pushforward_stepApprox_unfold`: rated UNKNOWN → PLACEHOLDER (not a real theorem)
-- MassGapFromLattice chain: all rated as proof difficulty → STATEMENT BUG (missing hypotheses)
+- `MassGapFromLattice` chain: all rated as proof difficulty, actually a STATEMENT BUG (missing hypotheses)
 
 ## Sorry status changes
 - `pathVelocity` sorry-in-def → ELIMINATED (axiom refactoring)
@@ -51,7 +51,7 @@
 ## Literature
 No new literature references this session.
 
-## Next session priorities
+## What should happen next
 1. **Prove transferMatrix_memLp sub-goals** — hypotheses now in scope, sub-goal A (AEStronglyMeasurable) first, then sub-goal B (pointwise bound)
 2. **Fix SteinsLemma EquationS88** — modify to avoid ring_nf or normalize consistently with v4.30
 3. **Recalibrate SpectralTheorem sorry-db entries** — mark placeholders, update difficulty ratings

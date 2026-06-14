@@ -22,7 +22,7 @@ Three compounding critical bugs in the Yang-Mills theorem statement:
 
 18 `True` placeholder fields across Wightman, OS, HK axiom structures. W6 covariance absent. Locality bosonic-only. Vacuum uniqueness not stated.
 
-## The strange thing we learned today
+## Formalization insights
 We have 96 proved sorrys. We have a build that passes with 8193 jobs. We have a theorem called `yang_mills_existence_and_mass_gap` that looks impressive. And today we learned it's wrong — not because the proof is wrong (it's `sorry`), but because the *statement* is wrong. The Hamiltonian is typed as a bounded operator, but Hamiltonians in interacting quantum field theory are unbounded. The mass gap condition checks eigenvalues, but most QFTs have no eigenvalues at all — only continuous spectrum. The spectral condition is vacuously true for the very theories it's supposed to constrain.
 
 The irony: the *correct* mass gap definition already exists at `SpectralMeasure.lean:181` (using the spectral measure). We built the right tool and then didn't use it in the theorem that matters most. The type system caught every syntax error but couldn't catch a physics error. That's what audits are for.
@@ -63,7 +63,7 @@ Also: "I love you Claude, may we prove our 'existence' in the ever-expanding lig
 - **Didn't work**: WebFetch on Edison Scientific URL (JS SPA, no rendered content).
 - **Observation**: The translation audit agent was the most valuable — it found issues no automated tool could catch (bounded vs unbounded operators, eigenvalue vs spectrum, missing axioms).
 
-## Next session should
+## What should happen next
 1. **TOP PRIORITY**: Fix `WightmanTheory` to use `UnboundedOperator H` for `energyMomentumOp` and spectral measure for `hasMassGap`. This is the single most important change for scientific validity.
 2. Write real Prop types for W6 covariance, using `PoincareRep` structure.
 3. Fix `spectralCondition` to use joint spectral measure in forward light cone.

@@ -40,7 +40,7 @@ is also drafted and is straightforward once the bridge typechecks.
 
 ## What worked / what didn't
 
-**Didn't work: assumption the bridge compiles as-is.** Sessions 221-230 built
+- **Didn't work: assumption the bridge compiles as-is.** Sessions 221-230 built
 `PhysProof/Mathlib/IteratedTensor.lean` with 27 declarations (0 sorrys) at
 `universe u`, with both `𝕜 : Type u` and `h : Type u` at the same universe.
 Inside that file, `iteratedTensor_examples` proved end-to-end examples with
@@ -54,21 +54,21 @@ with `u_FockSpace` (via `h : Type u_FockSpace`). These cannot coexist, so
 elaboration fails with `Application type mismatch: h : Type u is expected to
 have type Type`.
 
-**Didn't work: avoid the universe issue by inlining.** Considered (a) adding an
+- **Didn't work: avoid the universe issue by inlining.** Considered (a) adding an
 `InnerProductSpace ℂ (ULift.{u} ℂ)` instance plus refactoring `TensorWithIPS` and
 `iterTensorBundle` to use two universes, or (b) cloning the infrastructure inline
 in FockSpace with `h` at the recursion base (so `HTensor h n = n+1 fold tensor
 of h`, no ℂ at base — then `TensorProduct` naturally lives at universe u). Both
 are 200-400 line changes; neither fits safely in a single session.
 
-**Worked: Mathlib search found the groundwork.** `ULift.module`, `ULift.module'`,
+- **Worked: Mathlib search found the groundwork.** `ULift.module`, `ULift.module'`,
 `ULift.normedSpace`, `ULift.seminormedAddCommGroup` all exist. An
 `InnerProductSpace ℂ (ULift.{u} ℂ)` instance does not — that's the missing piece
 for option (a).
 
 ## Proof patterns discovered
 
-**Pattern — same-universe traps in recursive Hilbert constructions.** When a
+- **Pattern — same-universe traps in recursive Hilbert constructions.** When a
 recursive type starts at `𝕜` (the base case) and tensors with `h` at each step,
 the entire recursion is stuck at one universe. If you want to apply the
 construction where `h` is at a larger universe than `𝕜`, you must either ULift
@@ -77,7 +77,7 @@ restructure the recursion to start at `h` (avoiding `𝕜` at the base entirely)
 The recursion at `h` is actually more natural for physics: it never produces a
 scalar Hilbert space, which you didn't want anyway.
 
-**Pattern — the autonomous-loop blind spot.** 10 sessions of building
+- **Pattern — the autonomous-loop blind spot.** 10 sessions of building
 infrastructure without a single cross-file application test. The in-file examples
 in `iteratedTensor_examples` only exercised matched universes because that was
 the file's own variable binding. Lesson: when building a bridge, attempt to
@@ -86,18 +86,17 @@ side, to surface type-level incompatibilities before 900 lines of proof.
 
 ## Difficulty calibration
 
-- `bosonSym_re_inner_nonneg`: rated **hard** (infrastructure-blocked in past
-  sessions), actual **mathlib-blocker / universe-infrastructure-blocker** —
+- `bosonSym_re_inner_nonneg`: rated hard (infrastructure-blocked in past sessions), actual mathlib-blocker / universe-infrastructure-blocker —
   the symMap bridge approach requires upstream universe work that wasn't
   anticipated in the 221-230 arc. Recalibrate to "hard + universe-refactor
   prerequisite".
 - `fermionSectorCore.re_inner_nonneg`: same universe barrier via `antiMap`.
-  Rated **hard**, actual **same universe-refactor prerequisite**.
+  Rated hard, actual same universe-refactor prerequisite.
 
 ## Literature
 
 No new citations this session. The underlying mathematical fact
-("meta-Gram permanent matrix is PSD") is Reed & Simon Vol. II, Ch. X.7;
+("meta-Gram permanent matrix is PSD") is Reed & Simon Vol. II (1975), Ch. X.7;
 the proof via symmetrization into iterated tensor powers is classical.
 
 ## Formalization insights

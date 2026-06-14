@@ -39,7 +39,7 @@ The section notes:
 - Open sorrys: 2 (unchanged).
 - Done count: 765 (unchanged).
 - Build: clean (no Lean changes).
-- CLAUDE.md: +16 lines (new ## section).
+- `CLAUDE.md`: +16 lines (new ## section).
 
 ## The arc status (sessions 289–295)
 
@@ -60,7 +60,7 @@ mandatory-load doc rather than by grep.
 
 ## What we learned
 
-**The session-tagged-section convention is a real pattern.** CLAUDE.md
+**The session-tagged-section convention is a real pattern.** `CLAUDE.md`
 already had `## Innovation Tooling (Session 192)` and `## Honest-Count
 Tooling (Session 247)`. Adding `## Cross-Surface Linting (Session 290)`
 alongside them is a three-point pattern. Future tooling that deserves
@@ -76,7 +76,7 @@ Session 295 follows this pattern exactly.
 
 **Doc-only commits should be small.** 16 lines / one ## heading /
 no code changes. The value of this commit is entirely
-*discoverability*, not content. Over-writing it would bloat CLAUDE.md
+*discoverability*, not content. Over-writing it would bloat `CLAUDE.md`
 without adding value.
 
 ## Carry-forward

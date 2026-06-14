@@ -3,7 +3,7 @@
 ## Goal
 Two parallel tracks: (1) eliminate mechanical sorrys in Units.lean, (2) advance Phase 1 spectral proofs.
 
-## What I proved
+## What we advanced
 
 ### Units.lean AddCommGroup — 11 sorrys → 0 sorrys
 Proved all 11 `AddCommGroup Dimension` instance fields. `Dimension` is a 7-field ℤ struct with component-wise operations.
@@ -15,7 +15,7 @@ Proved all 11 `AddCommGroup Dimension` instance fields. `Dimension` is a 7-field
 
 **Key difficulty:** `zsmul_neg'` — `ring` can't see through `Int.negSucc n` (raw constructor). Fix: `change -(↑(n + 1) : ℤ) * _ = -(↑(n + 1) * _)` exploits definitional equality, then `ring` closes it.
 
-## What I learned
+## Formalization insights
 - `Int.negSucc n` is definitionally equal to `-(↑(n+1) : ℤ)` but `ring` treats it as opaque — use `change` to expose the algebraic form
 - `simp` with `HSMul.hSMul, SMul.smul` on partially-constructed `AddCommGroup` instance hits `maxRecDepth` — define `@[simp]` projection lemmas instead to avoid recursion
 - `omega` can't handle `n * x` where both are variables (nonlinear) — use `ring` for nsmul/zsmul proofs
@@ -27,7 +27,7 @@ Proved all 11 `AddCommGroup Dimension` instance fields. `Dimension` is a 7-field
 ## Sorry status changes
 - `AddCommGroup Dimension` instance (Units.lean:75-89): 11 sorrys → 0 (all `add_assoc`, `zero_add`, `add_zero`, `add_comm`, `neg_add_cancel`, `nsmul_zero`, `nsmul_succ`, `sub_eq_add_neg`, `zsmul_zero'`, `zsmul_succ'`, `zsmul_neg'`)
 
-## Next session should
+## What should happen next
 1. Continue spectral proofs: `spectrum_eq_union`, `resolvent_identity`, `resolventSet_isOpen`
 2. Knock out more mechanical sorrys: Representations.lean trivial rep (2), submodule membership (6)
 3. Start investigating `adjoint_dense` (D(T*) dense when T closable) — gates the adjoint construction

@@ -6,7 +6,7 @@ Attack the two hardest targets: simultaneous_diag_commuting_hermitian (#1 ranked
 ## What we proved
 No proofs this session — both agents hit API usage limits before starting work.
 
-Fixed stale `assert_no_sorry` guard for `gap_detector_correct_but_not_universal` in SpectralGapUndecidability.lean.
+Fixed stale `assert_no_sorry` guard for `gap_detector_correct_but_not_universal` in `SpectralGapUndecidability.lean`.
 
 ## What we advanced but didn't complete
 - `simultaneous_diag_commuting_hermitian` — new strategy designed (sequential diag on finite-dim matrices, bypassing Fintype gap) but not attempted
@@ -24,4 +24,4 @@ Scanner: 115 open, 327 done (unchanged)
 - PhysProof/Targets/SpectralGapUndecidability.lean — stale guard fix
 
 ## How this connects to the mass gap
-simultaneous_diag unblocks unitary_diag → expMap_surjective → SU(n) connected → compact simple Lie group structure. spectral_theorem is THE bridge between Hamiltonians and spectral measures. Both are critical path.
+`simultaneous_diag` unblocks `unitary_diag` → `expMap_surjective` → SU(n) connected → compact simple Lie group structure. `spectral_theorem` is THE bridge between Hamiltonians and spectral measures. Both are critical path.

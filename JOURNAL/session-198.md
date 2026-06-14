@@ -168,8 +168,8 @@ both repos (PhysProof, Lean-QuantumInfo) mirrored and smoke-tested.
 ## Difficulty calibration
 
 - `hermiteFunction_inner_deriv_integrableOn_Ioi_axiom` → real proof:
-  session 197 rated `hard, ~80 lines`. Actual: **medium-hard, 77
-  lines, closed in one iteration + two fix-ups.** The key insight
+  session 197 rated hard (~80 lines), actually medium (77
+  lines, closed in one iteration + two fix-ups). The key insight
   that made it "medium-hard" instead of "hard" was `abs_real_inner_le_norm`
   being a 1-line Cauchy-Schwarz — I had budgeted ~10 lines for the
   `Complex.re` expansion. The other savings came from
@@ -366,7 +366,7 @@ mathematical debt.
 
 ## Session audit (22 dimensions)
 
-Run `make integrity` for the full automated suite. Expected deltas
+Expected deltas
 from session 197: the axiom debt tracker should show
 `hermiteFunction_inner_deriv_integrableOn_Ioi_axiom` as removed
 (1 less), and the `assert_no_sorry hermiteFunction_agmon_squared`

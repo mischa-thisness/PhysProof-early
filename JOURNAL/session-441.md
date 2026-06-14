@@ -11,7 +11,7 @@ Close `hasDerivAt_expOrbit_general` via Mathlib's
 `hasDerivAt_tsum_of_isPreconnected` (charter Layer 1, build queue
 priority #1).
 
-## What happened
+## What we advanced
 
 1. Drafted ~120 LOC of proof structure: `set r0`, define `g`, `g'`, `u`,
    `t_set`, set up the prerequisites of `hasDerivAt_tsum_of_isPreconnected`.
@@ -61,14 +61,14 @@ priority #1).
 2. **`bits_to_geometry_unconditional` universe-shifted closure** — still
   open; needs ULift-based infrastructure ~50 LOC.
 
-## Audit
+## Session audit
 
 - Build: green (full module compiles, +63 jobs from new imports).
 - Honest-count: 0 silent contagion, 0 silent axiom-discharge.
 - Open sorrys: unchanged at 4 attackable + 3 stuck (paper-§8).
 - Done: unchanged at 798.
 
-## Heuristics learned
+## Formalization insights
 
 - **When facing "Unknown identifier" in a structurally-correct proof,
   check imports BEFORE rewriting.** Cascade errors come from a single
@@ -77,7 +77,7 @@ priority #1).
   is substantive if it unblocks downstream proof work — it satisfies the
   size-floor rule.
 
-## Next session
+## What should happen next
 
 1. **Close `hasDerivAt_expOrbit_general` via the now-imported Mathlib API.**
   The s440 NOTE comment lists 5 outstanding pieces (a-e); each maps to

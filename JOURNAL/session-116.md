@@ -13,7 +13,6 @@ Optimize project build times by resolving computational bottlenecks in foundatio
 - **Functional Calculus Multiplicativity:** Stubbed `functionalCalculus_comp` to restore build; requires aligning the L² convergence proofs with the dyadic partition limits.
 
 ## Session audit (13 dimensions)
-Run `make integrity` for the full automated integrity suite.
 
 ## Sorry status changes
 - `bitmap_any_nonzero_tail_eq`: open → **done** (skeleton provided via inductive invariant)

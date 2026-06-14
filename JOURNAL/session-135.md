@@ -89,11 +89,9 @@ Analyze 85 viXra mathematical physics papers for relevance to PhysProof, then im
 - **Uniform bound → limit bound**: `le_of_tendsto htends.norm (Eventually.of_forall huniform)` proves |lim f| ≤ B from ∀ n, |f n| ≤ B. Apply: any limit transfer of uniform bounds.
 
 ## Difficulty calibration
-| Sorry | Expected | Actual | Notes |
-|-------|----------|--------|-------|
-| OS factorization theorems | Hard | Easy | Once structure is right, proofs are 1-3 lines |
-| `uniform_bound_transfers_to_limit` | Medium | Easy | One-liner with `le_of_tendsto` |
-| `transferMatrix_kernel_quadratic_nonneg` | Hard | Medium | Main work is the φ substitution algebra |
+- OS factorization theorems: rated hard, actually easy — once structure is right, proofs are 1-3 lines
+- `uniform_bound_transfers_to_limit`: rated medium, actually easy — one-liner with `le_of_tendsto`
+- `transferMatrix_kernel_quadratic_nonneg`: rated hard, actually medium — main work is the φ substitution algebra
 
 ## Literature
 - Eriksson, "From Uniform Log-Sobolev Inequality to Mass Gap for Lattice Yang-Mills" (viXra:2602.0054) — Stroock-Zegarlinski chain, OS reflection positivity → spectral gap

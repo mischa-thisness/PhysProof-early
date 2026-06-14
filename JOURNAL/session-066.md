@@ -58,7 +58,7 @@ for the semigroup law on TExtend.
 
 ### poincareActTestFn (WightmanAxioms.lean) — DEFINITION FILLED
 Agent 3 replaced the definition-level sorry with a concrete construction:
-f ∘ (x ↦ Λ⁻¹(x - a)) using WithLp.equiv conversions. Two proof-level
+f ∘ (x ↦ Λ⁻¹(x - a)) using `WithLp.equiv` conversions. Two proof-level
 sorrys remain (smoothness and decay preservation), but the type checker
 can now evaluate the underlying function. Significant improvement over
 the previous opaque sorry.
@@ -67,7 +67,7 @@ the previous opaque sorry.
 
 ### poincareActTestFn smooth/decay proofs
 The Schwartz space membership proof needs:
-- `smooth'`: ContDiff.comp with affine map smoothness
+- `smooth'`: `ContDiff.comp` with affine map smoothness
 - `decay'`: chain rule for iterated derivatives + norm bounds
 
 These are genuine analysis lemmas, not definition blockers.
@@ -83,18 +83,18 @@ These are genuine analysis lemmas, not definition blockers.
 
 Scanner reconciliation: 121 open, 195 done (was 125/191 at session start)
 
-## Next session should
+## What should happen next
 1. Attempt `bianchi_identity` with cleaner fderiv approach
 2. Prove `first_variation_formula` — last sorry in the EL chain
 3. Attack FockSpace infrastructure: `BosonNParticleSpace.instNormedAddCommGroup`
-4. Try `coherentState_eigenstate` helper sorrys (csInnerSeries_summable etc.)
+4. Try `coherentState_eigenstate` helper sorrys (`csInnerSeries_summable` etc.)
 5. Prove `center_finite` or `killingForm_negative_definite` (CompactSimple.lean)
 6. Consider reformulating `ehrenfest` with i*[A,H] for a physically meaningful statement
 
 ## What worked / what didn't
 - **Worked**: All 5 agents produced compilable, mergeable results. 4/5 eliminated
   sorrys entirely, 1/5 converted definition sorry to proof sorrys.
-- **Worked**: Statement fix for action_stationary_iff_eulerLagrange — the "quantify
+- **Worked**: Statement fix for `action_stationary_iff_eulerLagrange` — the "quantify
   over all intervals" approach cleanly eliminates the sorry without weakening content.
 - **Worked**: Agent 2's insight about IsSelfAdjoint commutator forcing zero — turned
   a seemingly hard theorem into a trivial consequence.
@@ -120,7 +120,7 @@ Scanner reconciliation: 121 open, 195 done (was 125/191 at session start)
   hypothesis on the commutator forces [A,H] = 0
 - `born_rule_preserved`: rated MEDIUM, actually MEDIUM — needed hypothesis
   strengthening but the proof is clean with the right setup
-- `generator.domain_dense`: rated HARD, correctly rated — 241 lines of integral
+- `generator.domain_dense`: rated HARD, actually HARD — 241 lines of integral
   manipulation and structural reorganization
 
 ## Axiom health
@@ -138,11 +138,11 @@ Quot.sound, sorryAx} only.
 - PhysProof/Physics/Classical/Lagrangian.lean — fixed theorem statement (+66/-75 lines)
 - PhysProof/Physics/Quantum/HilbertSpaceQM.lean — ehrenfest proved, file sorry-free (+84/-13)
 - PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean — poincareActTestFn filled (+33/-8)
-- PhysProof/Physics/Quantum/SchrodingerEquation.lean — born_rule_preserved proved (+40/-16)
+- PhysProof/Physics/Quantum/SchrodingerEquation.lean — `born_rule_preserved` proved (+40/-16)
 - PhysProof/Analysis/UnboundedOperator/Semigroup.lean — generator domain dense (+241/-34)
 - CLAUDE.md — updated build status, sorry stats, priorities
 
-## The strange thing we learned
+## Formalization insights
 Ehrenfest's theorem, as currently formulated, is trivially true because the
 hypothesis `IsSelfAdjoint (commutator A.op H_op.op)` is too strong. The
 commutator of self-adjoint operators is always skew-adjoint (star [A,H] = -[A,H]),

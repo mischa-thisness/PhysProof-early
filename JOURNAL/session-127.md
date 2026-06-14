@@ -1,14 +1,14 @@
 # Session 127 — 2026-04-02 (Parallel: 2 agents — SO(3) simplicity chain advances, agents hit usage limit)
 
 ## Goal
-Critical path push: stepApprox_refine_one_step (partition refinement) and SO(3) trace_doubling/iterate_to_pi_rotation. Both agents hit the usage limit before completing.
+Critical path push: `stepApprox_refine_one_step` (partition refinement) and SO(3) `trace_doubling`/`iterate_to_pi_rotation`. Both agents hit the usage limit before completing.
 
 ## What we proved
 
 ### Agent 2: CompactSimple.lean (SO(3) simplicity chain)
 - **`so3_pi_product_is_rotation`** — PROVED. The half-turn decomposition: piRotX * (G₁₂(α) * piRotX * G₁₂(α)⁻¹) = G₁₂(-2α). Entry-by-entry via Fin 3 trig identities. ~28 lines.
-- **`hgivens12_in_N`** — PROVED (inline). All Givens rotations G₁₂(θ) are in any normal subgroup N containing piRotX. Uses so3_pi_product_is_rotation with α = -θ/2.
-- **`so3_pi_rotations_cover_all_traces` partial** — Steps 1-7 infrastructure: piRotX ∈ N, all π-rotations ∈ N, all G₁₂(θ) ∈ N, R=1 case handled, eigenvector extraction for R≠1 started. One sorry remains: completing the conjugation from eigenvector to Givens rotation membership.
+- **`hgivens12_in_N`** — PROVED (inline). All Givens rotations G₁₂(θ) are in any normal subgroup N containing `piRotX`. Uses `so3_pi_product_is_rotation` with α = -θ/2.
+- **`so3_pi_rotations_cover_all_traces` partial** — Steps 1-7 infrastructure: `piRotX` ∈ N, all π-rotations ∈ N, all G₁₂(θ) ∈ N, R=1 case handled, eigenvector extraction for R≠1 started. One sorry remains: completing the conjugation from eigenvector to Givens rotation membership.
 
 ### Agent 1: SpectralMeasure.lean (partition refinement)
 - Attempted ~294 lines of restructured proof for `stepApprox_refine_one_step` but hit usage limit with build errors. Work NOT merged (doesn't compile).
@@ -42,7 +42,7 @@ Scanner: 149 open, 446 done
 
 ## What worked / what didn't
 - **Worked**: `so3_pi_product_is_rotation` — clean algebraic computation
-- **Worked**: Direct path from piRotX to all Givens rotations via half-turn decomposition
+- **Worked**: Direct path from `piRotX` to all Givens rotations via half-turn decomposition
 - **Didn't work**: SpectralMeasure agent's approach to partition refinement — term matching after let-expansion caused cascading errors
 
 ## Files modified

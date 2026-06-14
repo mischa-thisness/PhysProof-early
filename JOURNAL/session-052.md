@@ -61,7 +61,7 @@ Broad attack: GapCorrectness sub-lemmas, MassGapFromOS, Semigroup, EpsteinGlaser
 - Curvature: 6 → 1
 - MassGapFromLattice: 7 → 6
 
-## Next session should
+## What should happen next
 1. Complete GapCorrectness sub-lemmas (agent still running)
 2. Prove `sl2c_to_lorentz` (SL(2,C) → SO+(1,3) covering map)
 3. Build concrete BoseFockSpace

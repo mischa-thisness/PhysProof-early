@@ -85,14 +85,14 @@ Scanner: 152 open, 441 done (+1 this session)
 - **Worked**: Cardinality squeeze for GUT kernel (Agent 4) — avoided hard IsPrimitiveRoot machinery by using rootsOfUnity card bound.
 - **Worked**: Newton identity + Frobenius norm for R²=I (Agent 3) — elegant 3-step argument.
 - **Worked**: Statement bug fix for hille_yosida_reverse (Agent 2) — adding the resolvent bound hypothesis unblocked the assembly.
-- **Worked**: stepFun abstraction for partition refinement (Agent 1) — cleaner than working with raw dyadic indices.
+- **Worked**: `stepFun` abstraction for partition refinement (Agent 1) — cleaner than working with raw dyadic indices.
 - **Challenge**: The SpectralMeasure partition refinement identity (`stepApprox_stepFun_eq`) is the hardest remaining piece — index bookkeeping between dyadic levels is fiddly.
 
 ## Proof patterns discovered
 - **Cardinality squeeze for kernel computation**: When ker(f) ⊇ K with card(K) = n, inject ker(f) into a set of known size n to force equality. Avoids computing generators explicitly. Apply: any group quotient injectivity where kernel size is known.
 - **Newton identity for trace of powers**: trace(M²) = trace(M)² - 2·trace(adj M). Combined with adj(M) = Mᵀ for orthogonal matrices, gives trace(M²) directly from trace(M). Apply: any matrix power computation in SO(n).
 - **Frobenius norm for symmetry detection**: If ‖M - Mᵀ‖² = 0 then M is symmetric. Combined with trace identity, reduces symmetry to a trace computation. Apply: any involution/symmetry proof in matrix groups.
-- **stepFun abstraction**: Factor step approximation through explicit step function f_n(t) = f(floor(t·2ⁿ)/2ⁿ). Makes refinement identities cleaner: stepApprox(f_n, m) = stepApprox(f, n) for m ≥ n.
+- **`stepFun` abstraction**: Factor step approximation through explicit step function f_n(t) = f(floor(t·2ⁿ)/2ⁿ). Makes refinement identities cleaner: `stepApprox`(f_n, m) = `stepApprox`(f, n) for m ≥ n.
 
 ## Mathlib lemmas discovered
 - `Complex.card_rootsOfUnity` — `Mathlib.NumberTheory.Cyclotomic.Basic` — card(rootsOfUnity n ℂ) = n for n > 0
@@ -103,7 +103,7 @@ Scanner: 152 open, 441 done (+1 this session)
 ## Difficulty calibration
 - `inclSM_quotient_injective`: rated Hard, actually Hard — cardinality approach simplified the algebra but Matrix.fromBlocks extraction was still technical
 - `cauchySeq_stepApprox_fixed`: rated Hard, actually Hard — proof architecture built but 3 sorrys remain
-- `hille_yosida_reverse`: rated Very-hard, accurate — 5/7 steps done but 2 hard steps remain
+- `hille_yosida_reverse`: rated Very-hard, actually Very-hard — 5/7 steps done but 2 hard steps remain
 - `so3_trace_neg1_sq_eq_one`: new (not rated), actually Medium — Newton identity made it elegant
 
 ## Files modified

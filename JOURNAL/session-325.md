@@ -107,11 +107,12 @@ is direction. Worth a future protocol revision.
 
 ## Difficulty calibration
 
-- `BosonNParticleSpace.instCompleteSpace`: rated `hard` / `fatigued
-  mathlib-blocker`. Confirmed multi-session-required (7-12h). Calibration
+- `BosonNParticleSpace.instCompleteSpace`: rated hard, actually hard —
+  confirmed multi-session-required (7-12h). Calibration
   unchanged — the rating was already correct; today's evidence
   *strengthens* the calibration rather than revising it.
-- Same for `FermionNParticleSpace.instCompleteSpace`.
+- `FermionNParticleSpace.instCompleteSpace`: rated hard, actually hard —
+  same multi-session-required outcome as the Boson side.
 
 ## Literature
 

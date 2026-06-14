@@ -84,8 +84,7 @@ all linting passed.
 
 ## Difficulty calibration
 
-s605 labelled the σ-transport "the riskier piece — algebra-iso conjugation."
-Calibration: **MEDIUM, not HARD.** The recon (deciding algebra-iso vs
+s605 rated the σ-transport HARD ("the riskier piece — algebra-iso conjugation"), actually MEDIUM. The recon (deciding algebra-iso vs
 resolvent-preimage fork *before* writing) paid off exactly as it has every time
 this arc — the fork was a false dilemma; a direct `IsUnit`-conjugation lemma
 sidesteps both. The `mulLp_spectrum` core was EASY-MEDIUM (s602 machinery reuse).

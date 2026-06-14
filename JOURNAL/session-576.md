@@ -105,8 +105,7 @@ pass.**
 
 ## Difficulty calibration
 
-- `horizontalLift_exists_unconditional`: rated `unknown`; reconfirmed
-  **HARD / multi-session-blocked** (charter Layer 7). The target
+- `horizontalLift_exists_unconditional`: rated unknown, actually **HARD / multi-session-blocked** (charter Layer 7). The target
   docstring's "Layer 4, ~600 LOC" estimate is stale — charter §7 owns it
   and the in-house principal-bundle/connection layer is materially larger.
 - The group-law arc: the scalar/regrouping kernels (Batch A) were EASY

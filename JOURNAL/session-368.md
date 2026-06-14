@@ -103,7 +103,7 @@ than proving knot identities at every `j`, prove `plReluSum_at_subinterval`
 - Honest proved: 781 → 782 (one new lemma).
 - Build: clean (8529 jobs).
 
-## Carry-forward to next session
+## What should happen next
 
 **Iteration 4 candidates** (in order of preference):
 

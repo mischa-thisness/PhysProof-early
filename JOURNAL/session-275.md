@@ -62,11 +62,11 @@ Net deltas:
 
 ## What we proved
 
-The information-thermodynamic Triangle now has an explicit
+The information-thermodynamic `Triangle` now has an explicit
 fourth vertex at the Lean type level. The Moreva 2014 operational
 time-visibility is no longer just referenced by two sanity-check
 theorems on the side; it is a full-status vertex of a
-Tetrahedron, with its own accessor, projection theorem, and
+`Tetrahedron`, with its own accessor, projection theorem, and
 four-face decomposition.
 
 What makes this structurally meaningful (not merely decorative):
@@ -81,7 +81,7 @@ What makes this structurally meaningful (not merely decorative):
 
 - **Session 273's candidate fourth face is closed.** The paper's
   "candidate fourth face" language was honest ambiguity: at
-  session 273 we had the Measurement but no structural home for
+  session 273 we had the `Measurement` but no structural home for
   it. Session 274 wrote two bridge theorems; session 275 promotes
   it to a full vertex with a type-level projection back to the
   session-272 Triangle.
@@ -104,8 +104,8 @@ What makes this structurally meaningful (not merely decorative):
   canonicalTriangle` is free. Anything we could prove about the
   Triangle lifts automatically to the tetrahedron's base face.
 
-- **Zero new Measurement instances.** The four vertices point to
-  four existing Measurements. The tetrahedron extension is pure
+- **Zero new `Measurement` instances.** The four vertices point to
+  four existing `Measurement`s. The tetrahedron extension is pure
   type-level structure; no new DOIs, no new rational literals,
   no new benchmark entries. This is what "closure" looks like —
   reorganizing what's already proved, not adding new surface area.
@@ -137,7 +137,7 @@ What makes this structurally meaningful (not merely decorative):
   long loop is producing volume rather than signal. Session 274's
   observation that marginal value was falling was correct; the
   response is not "stop producing" but "produce fewer things with
-  more structural meaning." The Tetrahedron is 198 lines and
+  more structural meaning." The `Tetrahedron` is 198 lines and
   13 declarations; a second comparable commit in the same session
   would have diluted the signal. One commit, one closure, cycle.
 

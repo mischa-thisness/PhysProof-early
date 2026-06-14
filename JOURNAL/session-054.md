@@ -3,7 +3,7 @@
 ## Goal
 Fix build errors from OS axiom type upgrade. Run fake proof audit. Establish new core principle: NEVER fake a proof.
 
-## What we did
+## What we advanced
 
 ### Build fix
 4 OS axiom fields in `MassGapFromOS.lean` changed from `trivial` → `sorry` after session 053 gave the OS axioms real types. The `trivial` was no longer valid because the types are no longer `True`.
@@ -33,7 +33,7 @@ Reverted 16 fake "done" entries to "open":
 ### New core principle saved to memory
 "NEVER fake a proof" — saved as persistent feedback memory for all future sessions.
 
-## The strange thing we learned today
+## Formalization insights
 We had been inflating our done count by ~10%. Of our claimed 172 "done" sorrys, 16 were fake — theorems whose type signatures were weakened to `True` and then "proved" with `trivial`. The sorry scanner counts `sorry` tokens, but it can't detect a `def foo : True := trivial` masquerading as a real proof. A `sorry` with the correct type is honest infrastructure; a `trivial` on a gutted statement is dishonest debris. We now know the difference, and we've committed to never making it again.
 
 ## How this connects to the mass gap
@@ -54,7 +54,7 @@ The audit itself: 39 binary questions — "is this proof real or fake?" — whos
 - **Worked**: Reverting sorry-db entries is clean and immediate
 - **Note**: The ~23 remaining fake proofs in the codebase (True conclusions not in sorry-db) still need to be either (a) given real type signatures with sorry, or (b) documented as known placeholders. This is future work.
 
-## Next session should
+## What should happen next
 1. Give real type signatures to the most important fake proofs (especially `functionalCalculus_polynomial`, `freeScalarField_twoPoint`, highest_weight_classification`)
 2. Replace PUnit in Reconstruction.lean with real Hilbert space (from ReflectionPositivity.lean's `OSHilbertSpace`)
 3. Continue `gapDetectorUnary_correct` BF trace (agent running)

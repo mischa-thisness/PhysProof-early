@@ -50,7 +50,7 @@ explicit-`T` / `def`-vs-`rw` elaboration.
 
 ## Literature
 
-- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I*, VII.3 — the
+- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I* (1972), VII.3 — the
   spectrum is closed; the point spectrum is contained in it; for a multiplication
   operator the spectrum is the closure of the multiplier's range.
 

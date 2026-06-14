@@ -66,12 +66,11 @@ roughly fivefold — the difference between exceeds-budget and compiles.
 
 ## Difficulty calibration
 
-Session 458 predicted `SatisfiesJacobi gellMann` MEDIUM, with `decide`-over-ℚ as
-the likely route. **The route prediction was wrong** — `decide` cannot reduce
-`Finset.sum`, and even sum-expanded it stalls at this scale. The actual route
-was the per-`a` `fin_cases` split plus the `match`-dispatch table restructure.
-The *difficulty* estimate (MEDIUM, its own iteration) held; the *method* did
-not. Recalibration note for future case-bash work: reach for `fin_cases` +
+Session 458 predicted MEDIUM, actual MEDIUM — the difficulty estimate held, but
+the route prediction (`decide`-over-ℚ) was wrong. `decide` cannot reduce
+`Finset.sum`, and even sum-expanded it stalls at this scale. The actual route was
+the per-`a` `fin_cases` split plus the `match`-dispatch table restructure. The
+*difficulty* estimate (MEDIUM, its own iteration) held; the *method* did not. Recalibration note for future case-bash work: reach for `fin_cases` +
 `norm_num` over `decide` when a `Finset.sum` is involved, and budget for the
 table encoding mattering to proof cost.
 

@@ -49,11 +49,11 @@ This avoids the fragile `Complex.norm_real` + `Real.norm_eq_abs` rewrite chain.
 ## Difficulty calibration
 - `transferMatrix_eigenvalue_le_one`: rated hard, actual split — algebraic part EASY (15 lines),
   contraction bound HARD (needs ~200 lines of integral operator analysis).
-- FockSpace targets: all rated hard, confirmed MATHLIB-BLOCKED (v4.30 still missing key instances).
-- MassGapFromLattice targets: all rated hard, confirmed INFRASTRUCTURE-BLOCKED (Schur's test).
+- FockSpace targets: all rated hard, actually MATHLIB-BLOCKED (v4.30 still missing key instances).
+- MassGapFromLattice targets: all rated hard, actually INFRASTRUCTURE-BLOCKED (Schur's test).
 
 ## Literature
-- Reed & Simon, Vol. I, Prop. VI.1 — eigenvalue bound from operator norm
+- Reed & Simon, Vol. I (1972), Prop. VI.1 — eigenvalue bound from operator norm
 - Creutz, *Quarks, Gluons and Lattices*, Ch. 8 — Wilson transfer matrix contraction
 
 ## Formalization insights

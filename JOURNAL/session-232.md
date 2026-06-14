@@ -49,18 +49,18 @@ The sesquilinearity of `fermionExteriorInner` (conj-linear in first, linear in s
 
 ## What worked
 
-**Dissolving the universe barrier with 45 lines.** The blocker was `InnerProductSpace.Core` not being defined on `ULift E`. Mathlib v4.30 has `ULift.seminormedAddCommGroup` + `ULift.normedSpace` but omits the inner-product instance. One new file, one instance, four field definitions that delegate to the underlying E via `x.down`:
+- **Dissolving the universe barrier with 45 lines.** The blocker was `InnerProductSpace.Core` not being defined on `ULift E`. Mathlib v4.30 has `ULift.seminormedAddCommGroup` + `ULift.normedSpace` but omits the inner-product instance. One new file, one instance, four field definitions that delegate to the underlying E via `x.down`:
 ```lean
 norm_sq_eq_re_inner x := by
   change ‖x.down‖ ^ 2 = RCLike.re (inner 𝕜 x.down x.down)
   exact InnerProductSpace.norm_sq_eq_re_inner x.down
 ```
 
-**The IteratedTensor refactor was mechanical.** Bulk replace `(𝕜 : Type u)` → `(𝕜 : Type u_𝕜)` (48 occurrences), `(h : Type u)` → `(h : Type u_h)` (47 occurrences). Then three targeted fixes: `universe u` → `universe u_𝕜 u_h`, `carrier : Type u` → `carrier : Type (max u_𝕜 u_h)`, and the base case `iterTensorBundle 0 := ⟨𝕜, ...⟩` → `⟨ULift.{u_h} 𝕜, ...⟩`. Plus one example file-level adjustment for `IterTensor 𝕜 h 0 = ULift.{u_h} 𝕜` (was `= 𝕜`). Full file (938 lines, 27 declarations) recompiled in one shot after these changes.
+- **The IteratedTensor refactor was mechanical.** Bulk replace `(𝕜 : Type u)` → `(𝕜 : Type u_𝕜)` (48 occurrences), `(h : Type u)` → `(h : Type u_h)` (47 occurrences). Then three targeted fixes: `universe u` → `universe u_𝕜 u_h`, `carrier : Type u` → `carrier : Type (max u_𝕜 u_h)`, and the base case `iterTensorBundle 0 := ⟨𝕜, ...⟩` → `⟨ULift.{u_h} 𝕜, ...⟩`. Plus one example file-level adjustment for `IterTensor 𝕜 h 0 = ULift.{u_h} 𝕜` (was `= 𝕜`). Full file (938 lines, 27 declarations) recompiled in one shot after these changes.
 
-**Double-induction pattern via `PiTensorProduct.induction_on'`.** The boson bridge has two variables (a, b), and the existing code (`conjGramOnPiTensor_left_smul`) showed the refine-style pattern with `{c f}` implicits in the generator case. Nested induction → nested `refine a.induction_on' ... ... · refine b.induction_on' ... ...` falls out cleanly.
+- **Double-induction pattern via `PiTensorProduct.induction_on'`.** The boson bridge has two variables (a, b), and the existing code (`conjGramOnPiTensor_left_smul`) showed the refine-style pattern with `{c f}` implicits in the generator case. Nested induction → nested `refine a.induction_on' ... ... · refine b.induction_on' ... ...` falls out cleanly.
 
-**Extracting reusable sesquilinearity lemmas for fermion.** The boson sesquilinear helpers (conjGramOnPiTensor_left_add_right, etc.) already existed because session 218 needed them for `fermion_pairingDual_conj`. The fermion sesquilinear helpers didn't exist — they were inline fields of `fermionSectorCore.add_left/smul_left`. Extracting them as standalone lemmas (before the `fermionSectorCore` definition) unlocked the Finsupp expansion.
+- **Extracting reusable sesquilinearity lemmas for fermion.** The boson sesquilinear helpers (conjGramOnPiTensor_left_add_right, etc.) already existed because session 218 needed them for `fermion_pairingDual_conj`. The fermion sesquilinear helpers didn't exist — they were inline fields of `fermionSectorCore.add_left/smul_left`. Extracting them as standalone lemmas (before the `fermionSectorCore` definition) unlocked the Finsupp expansion.
 
 ## What didn't work
 

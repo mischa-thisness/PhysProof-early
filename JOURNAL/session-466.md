@@ -118,8 +118,7 @@ Reusing the existing nested fin_cases template. No new pattern.
 
 ## Difficulty calibration
 
-- **Iter 13** (Cartan commutativity): predicted ~10 LOC, trivial via
-  template. Actual: ~12 LOC including docstring + assert_no_sorry guard.
+- **Iter 13** (Cartan commutativity): predicted trivial via template, ~10 LOC. Actual: ~12 LOC including docstring + assert_no_sorry guard.
   No friction.
 
 ## Literature

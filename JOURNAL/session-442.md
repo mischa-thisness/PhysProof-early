@@ -60,7 +60,7 @@ that holds for absolutely convergent power series.
   O(h²) Taylor-2 estimate. The Taylor-2 stays as an independently
   valuable open question (for second-derivative work).
 
-## Audit
+## Session audit
 
 - Build: green (full module compiles, all builds clean).
 - Honest-count: 0 silent contagion, 0 silent axiom-discharge.
@@ -78,7 +78,7 @@ The 3 remaining attackable sorrys:
 3. `bits_to_geometry_unconditional` — needs ULift universe-shifted
   CausalSet → LorentzianManifold infrastructure.
 
-## Next session
+## What should happen next
 
 1. **Build on Step-2.** Now that `hasDerivAt_expOrbit_general` is
   closed, the natural next step in the Nelson retirement plan is the
@@ -89,7 +89,7 @@ The 3 remaining attackable sorrys:
 3. **Try `bits_to_geometry_unconditional`** with the ULift approach
   (s440 attempt was reverted; ~50–100 LOC fresh attempt likely tractable).
 
-## Heuristics learned
+## Formalization insights
 
 - **One missing import looks like ten errors.** When a structurally-correct
   proof hits multiple "Unknown identifier" errors, check imports BEFORE

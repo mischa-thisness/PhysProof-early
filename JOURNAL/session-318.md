@@ -94,14 +94,14 @@ permutes one factor sequence.
 
 ## Difficulty calibration
 
-- `bosonGramPerm_abs_le`: rated MEDIUM (planning doc said ~80 lines,
-  self-contained), actual EASY (~37 lines). Mathlib's `norm_prod` and
+- `bosonGramPerm_abs_le`: rated MEDIUM, actually EASY — planning doc said ~80 lines
+  self-contained, actual ~37 lines. Mathlib's `norm_prod` and
   `Fintype.prod_equiv` are stronger than I assumed.
 
 ## Literature
 
 **Reed & Simon, *Methods of Modern Mathematical Physics II: Fourier
-Analysis, Self-Adjointness*, §X.7 (Bosonic Fock Space).** The
+Analysis, Self-Adjointness* (1975), §X.7 (Bosonic Fock Space).** The
 Gram-permanent inner product on the symmetric power is the standard
 construction; Reed & Simon present it as the unique normalized
 extension of the n-fold inner product on simple tensors that is

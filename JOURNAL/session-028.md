@@ -16,7 +16,7 @@ Batch resolve 9 easy/trivial sorrys across condensed matter and lattice gauge th
 ## What we advanced but didn't complete
 - `wilsonAction_gauge_invariant` — fixed the type-position sorry in the hypothesis (replaced `sorry : Fin L → Fin d → ℤ` with the actual shifted site function), but body proof remains sorry'd because `wilsonAction` itself is still sorry'd
 
-## The strange thing we learned today
+## Formalization insights
 Here's something that would surprise most people: proving that a matrix is "Hermitian" (symmetric under conjugate-transpose) is genuinely tricky in a proof assistant — even though physicists do it on napkins.
 
 The SSH model is a 1D chain of atoms with alternating bond strengths: strong-weak-strong-weak. Its Hamiltonian is a matrix where `H[i][j] = t1` if atoms i,j share a strong bond, `t2` for a weak bond, and `0` otherwise. Dead simple, right?
@@ -66,7 +66,7 @@ A million-dollar question about the universe, encoded as a statistics problem ab
 - **Didn't work:** `Matrix.toEuclideanCLM H.toMatrix` — `StarAlgEquiv` coercion didn't fire without explicit type arguments. Used `toEuclideanLin` + `continuous_of_finiteDimensional` instead.
 - **Didn't work:** `split_ifs with h1 h2` for 4-way case split — hypothesis naming was unpredictable.
 
-## Next session should
+## What should happen next
 1. Fill `wilsonAction` (medium) — unblocks `wilsonAction_gauge_invariant` body proof
 2. Continue batch easy sorrys: `maxwellAction` (trivial), `creation`/`annihilation` in FockSpace (trivial)
 3. Begin PVMBridge `boundedTransform` using Mathlib's `CFC.rpow` (critical path)

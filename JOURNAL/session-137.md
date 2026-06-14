@@ -5,7 +5,7 @@ Implement all key results from Eriksson's "Master Map" audit paper (viXra:2602.0
 
 ## What we proved
 
-### Agent 1: YangMills2D.lean (NEW — 426 lines)
+### Agent 1: `YangMills2D.lean` (NEW — 426 lines)
 - `massGap_2D_SUN_pos` — 2D SU(N) mass gap Δ = g²N/2 > 0 for g > 0, N ≥ 1
 - `massGap_2D_SU2_eq` — SU(2) specialization: Δ = g²
 - `transferMatrixEigenvalue_SU2_pos` — λ_j = exp(-g²j(j+1)/2) > 0
@@ -13,16 +13,16 @@ Implement all key results from Eriksson's "Master Map" audit paper (viXra:2602.0
 - `transferMatrix_gap_eq_massGap_SU2` — gap from eigenvalue ratio = mass gap
 - Toy-model validation: 2D YM is exactly solvable, validates transfer matrix infrastructure
 
-### Agent 2: RenormalizationGroup.lean (+200 lines)
+### Agent 2: `RenormalizationGroup.lean` (+200 lines)
 - `coupling_control` — Balaban's Prop 4.1: if g₀ ≤ γ₀ small enough, then g_k ≤ g₀ for all k. PROVED by induction using g_{k+1}^{-2} = g_k^{-2} + b₀ + r_k
 - `linkDecayProduct_independent_of_k` — The 2^{4k} cancellation: |Λ¹_k| · 2^{-dk} is constant when d=4. PROVED: this is THE structural reason the constructive programme works in exactly 4 dimensions
 
-### Agent 3: ClusterExpansion.lean (+140 lines)
+### Agent 3: `ClusterExpansion.lean` (+140 lines)
 - `kpMargin_pos` — KP margin κ - log C_anim > 0 when κ > log C_anim. PROVED
 - `kpMargin_resilient` — Under ε-degradation: margin stays positive. PROVED
 - `kpGeometricParameter_lt_one` — Terminal KP parameter δ < 1 (convergence)
 
-### Agent 4: HaagKastler.lean (+255 lines)
+### Agent 4: `HaagKastler.lean` (+255 lines)
 - `ExponentialClustering` — Predicate: η(r) ≤ e^{-mr}
 - `SplitProperty` — Buchholz-Wichmann-D'Antoni-Longo structure
 - `petzRecoveryBound` — 1-F ≤ C·e^{-2mr}
@@ -30,19 +30,19 @@ Implement all key results from Eriksson's "Master Map" audit paper (viXra:2602.0
 - `petzRecoveryBound_decreasing` — PROVED: bound decreases with separation
 - `massGap_information_content` — Wheeler's "It from Bit" in QFT: mass gap constrains vacuum information distribution
 
-### Agent 5: WightmanAxioms.lean (+135 lines)
+### Agent 5: `WightmanAxioms.lean` (+135 lines)
 - `isNonGaussian` — Connected 4-point function ≠ Wick decomposition
 - `fourthHaarMoment_SUN` — C₄(N) = 2 for non-abelian groups
 - `fourthHaarMoment_pos` — PROVED: C₄(N) > 0 for N ≥ 2
 - `isNonGaussian_implies_isNontrivial` — sorry'd (medium difficulty)
 
-### Agent 6: SymmetryRecovery.lean (+117 lines)
+### Agent 6: `SymmetryRecovery.lean` (+117 lines)
 - `os1VanishingRate` — η²|log η⁻¹| quantifying lattice→continuum symmetry restoration
 - `os1VanishingRate_nonneg` — PROVED for η ∈ (0,1)
 - `os1VanishingRate_tendsto_zero` — sorry'd (needs Mathlib asymptotics)
 - `hypercubicGroupOrder = 384` — order of W₄
 
-### Agent 7: MatrixLieGroup.lean (+59 lines)
+### Agent 7: `MatrixLieGroup.lean` (+59 lines)
 - `bakryEmeryCurvature_SUN` — N/4 (Ricci curvature constant)
 - `bakryEmeryCurvature_SUN_pos` — PROVED for N ≥ 1
 - `bakryEmeryCurvature_SU2 = 1/2` — PROVED
@@ -64,7 +64,7 @@ Implement all key results from Eriksson's "Master Map" audit paper (viXra:2602.0
 - Deps: 2269 issues (known, mostly high)
 - Signature drift: 0 (clean)
 - Sorry docs: 87% coverage
-- @[csimp]: 1 (known)
+- `@[csimp]`: 1 (known)
 - #lint: 224 findings in 3032 decls
 - Import hygiene: 42 nuclear imports
 - Axiom audit: 122 sorry in proof terms, 0 false-done
@@ -98,7 +98,7 @@ Scanner: 132 open, 501 done
 ## What should happen next
 1. **Prove `os1VanishingRate_tendsto_zero`** — Find the right Mathlib lemma for x²·log(1/x) → 0
 2. **Prove `isNonGaussian_implies_isNontrivial`** — Medium, follows from triviality ⟹ all W_n = 0
-3. **Connect Petz recovery to ConstructorTheory/MassGapAsImpossibility** — mass gap as information constraint
+3. **Connect Petz recovery to `ConstructorTheory`/`MassGapAsImpossibility`** — mass gap as information constraint
 4. **Use 2D YM as validation benchmark** — compare transfer matrix eigenvalues against known values
 5. **Continue SpectralMeasure targets** — the top priority from the briefing
 
@@ -107,7 +107,7 @@ Scanner: 132 open, 501 done
 - **Worked:** The paper's mathematical content translated cleanly to Lean structures
 - **Worked:** Coupling control theorem proved by induction — the Balaban recursion is elegant when decomposed
 - **Worked:** 2^{4k} cancellation is pure arithmetic — builds in seconds, proves deep structural fact
-- **Limitation:** os1VanishingRate_tendsto_zero needs specific Mathlib asymptotics lemma
+- **Limitation:** `os1VanishingRate_tendsto_zero` needs specific Mathlib asymptotics lemma
 - **Limitation:** Petz recovery chain is mostly sorry'd — needs full AQFT infrastructure
 
 ## Proof patterns discovered
@@ -116,16 +116,14 @@ Scanner: 132 open, 501 done
 - **Information-theoretic bridge**: mass gap → clustering → Split Property → Petz recovery. This chain connects spectral theory to quantum information via algebraic QFT.
 
 ## Difficulty calibration
-| Target | Expected | Actual | Notes |
-|--------|----------|--------|-------|
-| 2D YM mass gap | medium | easy | Clean transfer matrix eigenvalue computation |
-| Coupling control | hard | medium | Induction works smoothly once remainder is bounded |
-| 2^{4k} cancellation | easy | trivial | Pure arithmetic |
-| KP margin | easy | easy | Direct log computation |
-| Bakry-Émery | medium | easy | Definitional, no real proof needed |
-| Non-Gaussianity def | medium | medium | Clean definition, implication sorry'd |
-| OS1 rate | medium | medium | Definition easy, limit proof needs Mathlib |
-| Petz recovery | hard | hard | Information-theoretic chain mostly sorry'd |
+- 2D YM mass gap: rated medium, actually easy — clean transfer matrix eigenvalue computation
+- Coupling control: rated hard, actually medium — induction works smoothly once remainder is bounded
+- 2^{4k} cancellation: rated easy, actually trivial — pure arithmetic
+- KP margin: rated easy, actually easy — direct log computation
+- Bakry-Émery: rated medium, actually easy — definitional, no real proof needed
+- Non-Gaussianity def: rated medium, actually medium — clean definition, implication sorry'd
+- OS1 rate: rated medium, actually medium — definition easy, limit proof needs Mathlib
+- Petz recovery: rated hard, actually hard — information-theoretic chain mostly sorry'd
 
 ## Literature
 - Eriksson, "THE MASTER MAP — Audit Experiments Report" (viXra:2602.0117v2, Feb 2026)

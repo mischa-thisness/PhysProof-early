@@ -23,7 +23,7 @@ reformulation) + 3 permanent (do not discharge)". The classifier's
 end-to-end loop is now closed: classify → effort-check summary →
 strategy card section → briefing composer awareness block.
 
-## What we changed
+## What we advanced
 
 * **`Claude.Nature.md` Heartbeat 137** — 102-line reflection on:
   (a) what happened across the 5 prior iterations, (b) the loop's
@@ -97,7 +97,7 @@ strategy card section → briefing composer awareness block.
   hygiene as the loop's signature" claim is being demonstrated
   as I write this.
 
-## Carry-forward to next iteration
+## What should happen next
 
 1. **General PL-to-2-layer encoding for relu_squaring_of_yarotsky** —
    STILL the leveraged structural target. Now there are no more

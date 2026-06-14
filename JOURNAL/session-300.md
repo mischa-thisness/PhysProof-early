@@ -21,7 +21,7 @@ New retrospective document covering:
 - **Four named patterns** (five-register sequence, linter-twins,
   three-clean-run graduation, arc-close reconciliation)
 - **Deliberate omissions** — what the arc refused to do and why
-  (no FockSpace autonomous attempt, no SESSION-PROTOCOL policy
+  (no `FockSpace` autonomous attempt, no `SESSION-PROTOCOL` policy
   change, no fourth Triangle family)
 - **Metrics at arc-close** — 176 experiments / 23 integrity checks /
   2 new linters / 12 self-test fixtures / build clean throughout
@@ -55,7 +55,7 @@ are needed; neither replaces the other.
 **An arc can sustain itself across eleven iterations.** Heartbeat 80
 (the pre-arc heartbeat) described sessions 283-288 as "six sessions
 in one clock hour." The 289-299 arc did eleven in roughly one clock
-hour too — partly because many iterations were small (the s295 CLAUDE.md
+hour too — partly because many iterations were small (the s295 `CLAUDE.md`
 section-tag was 16 lines; the s296 numeric refresh was 10+/7). Small-
 atomic-commit cadence genuinely scales.
 
@@ -75,7 +75,7 @@ a small ritual worth keeping.
 
 ## Carry-forward
 
-1. **FockSpace refactor** — unchanged. Blueprint remains the entry
+1. **`FockSpace` refactor** — unchanged. Blueprint remains the entry
    point for the 5-hour Mischa-time block.
 2. **The 289-299 arc is fully closed.** All patterns are documented;
    all linters are integrated; all stale numbers are refreshed.

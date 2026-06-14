@@ -82,7 +82,7 @@ What worked:
   this error" question is still open in general, but THIS class — a
   silent sub-process degradation — is exactly what the plausibility
   check was added for. It earned its keep.
-- **Diagnostic from environment alone.** I deduced the CLAUDECODE
+- **Diagnostic from environment alone.** I deduced the `CLAUDECODE`
   trigger by reading `env | grep CLAUDE` (immediate) plus the script
   source (180 lines to the `--dangerously-skip-permissions` flag) plus
   the timing match (last success session 321; Mischa's desktop-app
@@ -137,10 +137,10 @@ detection of conditions that will deterministically cause failure.
 
 ## Difficulty calibration
 
-The work was rated TRIVIAL / one-iteration housekeeping pre-attempt:
-single-file diagnostic, single-file patch. It came in around 60-100k
-tokens including reading 12 mandatory docs, diagnosis, fix, verify,
-commit, and journal. Within the TRIVIAL/EASY token quota
+The work was rated TRIVIAL, actually TRIVIAL — one-iteration
+housekeeping, single-file diagnostic, single-file patch. It came in
+around 60-100k tokens including reading 12 mandatory docs, diagnosis,
+fix, verify, commit, and journal. Within the TRIVIAL/EASY token quota
 (`docs/EFFORT-PROTOCOL.md`).
 
 No `.sorry-db` calibrations to record — no targets touched.

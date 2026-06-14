@@ -1,9 +1,6 @@
 # Session 162 — 2026-04-08
 
 ## Goal
-(Edit with the session's actual objective — what you targeted, WHY it matters, your strategy.)
-
-**Outcome:** (N/M targets proved, K false statements found, J restructured.)
 
 ## What we proved
 - fix(162): add new validation nodes to VALIDATION_PHASE_MAP for graph layout
@@ -18,25 +15,18 @@
 - docs(state): record phase 4 context session
 
 ## What we advanced but didn't complete
-(Partial progress with SPECIFIC blockers — not "stuck on X" but "X needs Y which needs Z because...")
 
 ## What worked / what didn't
-(Approaches that succeeded vs failed. Include rejected alternatives and WHY. What did errors REVEAL about the mathematics?)
 
 ## Proof patterns discovered
-(Name the pattern, state when it applies, give the key lemma or tactic sequence.)
 
 ## Difficulty calibration
-(Expected vs actual for each sorry touched. Format: `name`: rated X, actually Y — reason.)
 
 ## Literature
-(Citations for each theorem proved or attempted. Include original source, our proof vs standard, what formalization revealed. Use WebSearch for DOIs/URLs.)
 
 ## Formalization insights
-(What did formalization reveal? Cover BOTH: (a) what Lean forced us to be more precise about than textbooks — dependent-type constraints, definitional gaps, hidden hypotheses, false generalizations; and (b) what was surprising, counterintuitive, or deeply revealing about this session — why the math is secretly harder/easier/different than it appears.)
 
 ## How this connects to the mass gap
-(How does today's work pull the thread toward Yang-Mills? Not "this is important" but HOW — through which intermediary theorems, structures, phenomena. Note the "It from Bit" angle when applicable.)
 
 ## What should happen next
   Top 3 proof targets

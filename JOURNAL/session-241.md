@@ -67,19 +67,17 @@ Two audit-integrity commits covered six source files and two scripts.
 
 ## What worked / what didn't
 
-**Worked.** The block-comment stripper (same-shape-whitespace pattern)
-cleanly fixed two separate phantom-detection bugs in the audit
-infrastructure. Line numbers and column positions are preserved, so
-existing line-number-sensitive logic keeps working.
-
-**Rejected alternative.** For `adjointFieldMap_exists`, considered
-keeping the wrapper but marking it somehow to exclude from done-count.
-Decided against: the wrapper had zero content over the axiom (pure
-hypothesis-for-hypothesis rename), so the right fix was deletion.
-Downstream callers adapted in two lines.
-
-**Didn't attempt.** The FockSpace refactor — out of scope, not
-single-session.
+- **Worked.** The block-comment stripper (same-shape-whitespace pattern)
+  cleanly fixed two separate phantom-detection bugs in the audit
+  infrastructure. Line numbers and column positions are preserved, so
+  existing line-number-sensitive logic keeps working.
+- **Rejected alternative.** For `adjointFieldMap_exists`, considered
+  keeping the wrapper but marking it somehow to exclude from done-count.
+  Decided against: the wrapper had zero content over the axiom (pure
+  hypothesis-for-hypothesis rename), so the right fix was deletion.
+  Downstream callers adapted in two lines.
+- **Didn't attempt.** The FockSpace refactor — out of scope, not
+  single-session.
 
 ## Proof patterns discovered
 

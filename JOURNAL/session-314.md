@@ -132,8 +132,7 @@ two hours.
 
 ## Difficulty calibration
 
-- FockSpace `creationComponent_bounded` rated `hard` (in
-  the new harness file's sorry-db entry). Effort-Protocol budget
+- FockSpace `creationComponent_bounded` rated hard, actually hard — Effort-Protocol budget
   for HARD is 300k-1M tokens; the agent estimate is 4-8h focused
   work. Calibration accurate.
 - A1 axiom retirement: was rated implicitly as 1-2 hours per

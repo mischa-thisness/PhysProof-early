@@ -15,7 +15,7 @@ Final iteration with ~19 min remaining. Pure wrap-up.
   risk-aversion and the value of foundational work.
 - Final SVG art celebrating the arc.
 
-## Sorry status
+## Sorry status changes
 
 29 open / 658 done — unchanged across the entire 8-iteration arc
 (sessions 221-229).

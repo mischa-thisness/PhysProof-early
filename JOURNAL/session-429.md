@@ -45,8 +45,9 @@ declarations.
 
 ## Difficulty calibration
 
-Predicted: rated EASY (~25 minutes for `expOrbit` def + HasSum +
-optional t=0 sanity). Actual: ~20 minutes including the t=0 sanity
+`AnalyticOrbit.expOrbit`: rated easy, actually easy — ~25 minutes
+predicted for `expOrbit` def + HasSum + optional t=0 sanity; actual
+~20 minutes including the t=0 sanity
 which proved on the first attempt with `tsum_eq_single 0` + manual
 discharge of the n=0 and n≥1 cases. Build clean on first try.
 

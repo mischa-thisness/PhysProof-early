@@ -34,8 +34,8 @@ Agent 1 proved the backward direction on [a,b]:
 
 ### vacuum_norm (FockSpace.lean)
 Agent 5 verified that Step 1 works: `lp.norm_single` reduces to
-‖SymmetricPower.tprod ℂ Fin.elim0‖ = 1. Step 2 is blocked by sorry'd norm on
-BosonNParticleSpace. Updated sorry documentation with precise proof strategy.
+‖`SymmetricPower.tprod` ℂ `Fin.elim0`‖ = 1. Step 2 is blocked by sorry'd norm on
+`BosonNParticleSpace`. Updated sorry documentation with precise proof strategy.
 
 ### bianchi_identity (YangMillsClassical.lean)
 Agent 2 outlined the full proof structure and added a `schwarz_fderiv_apply` helper.
@@ -44,9 +44,9 @@ Changes didn't compile — reverted.
 
 ### coherentState_eigenstate (HarmonicOscillator.lean)
 Agent 4 decomposed the proof into 4 specific helper sorrys:
-- csInnerSeries_summable, csInnerSeries_deriv_summable_bound
-- annihilationOp_csInnerSeries, csInnerSeries_annihilation_summable
-Plus proved annihilationOp_hermiteFunction_succ. Changes had timeout — not merged.
+- `csInnerSeries_summable`, `csInnerSeries_deriv_summable_bound`
+- `annihilationOp_csInnerSeries`, `csInnerSeries_annihilation_summable`
+Plus proved `annihilationOp_hermiteFunction_succ`. Changes had timeout — not merged.
 
 ## Sorry status changes
 - `rotation_symmetry_implies_angular_momentum_conservation`: open → **done** (Agent 3)
@@ -54,7 +54,7 @@ Plus proved annihilationOp_hermiteFunction_succ. Changes had timeout — not mer
 - `action_stationary_iff_eulerLagrange`: open → open (80% proved, 1 sorry remains)
 - Recalibrated 10 unknown-difficulty entries: 4 medium, 3 hard, 3 very-hard
 
-## Next session should
+## What should happen next
 1. Fix `action_stationary_iff_eulerLagrange` — either change `isActionStationary` to
    quantify over all intervals, or restrict `isEulerLagrange` to [a,b]
 2. Merge Agent 4's HarmonicOscillator work after fixing the timeout
@@ -129,7 +129,7 @@ Expected axioms: propext, Classical.choice, Quot.sound. No sorryAx.
 - PhysProof/Physics/QFT/FreeField/FockSpace.lean — improved sorry docs (+10 lines)
 - CLAUDE.md — updated build status, sorry stats, next priorities
 
-## The strange thing we learned
+## Formalization insights
 The Euler-Lagrange equation is usually stated "for all t": the EL equation holds
 everywhere along the trajectory. But if you formalize stationarity as "the action
 over a *fixed* interval [a,b] has zero first variation for all smooth perturbations,"

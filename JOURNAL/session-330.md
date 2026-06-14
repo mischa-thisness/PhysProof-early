@@ -164,7 +164,7 @@ Both atomic units of work were trivial-as-rated and trivial-as-actual.
   the trivial budget.
 
 - *Sorry-doc-audit fix*: rated TRIVIAL · actual TRIVIAL · ~10 minutes ·
-  25 lines added. The HONEST_OPEN_GAP marker pattern was already
+  25 lines added. The `HONEST_OPEN_GAP` marker pattern was already
   established in `HonestGaps.lean`; the audit-script fix was ~5 lines of
   new logic plus a stat bucket plus a print line.
 
@@ -188,7 +188,7 @@ citations. The relevant prior-art is internal:
   comment after the `sorry`. Today's audit fix recognizes this idiom as
   documentation-equivalent to the structured `SORRY STATUS` field.
 - **`docs/AXIOM-DISCHARGE-PROTOCOL.md`** — the broader protocol for
-  honest closure-vs-admission distinction. The HONEST_OPEN_GAP marker
+  honest closure-vs-admission distinction. The `HONEST_OPEN_GAP` marker
   is the classifier-readable surface for this protocol.
 
 ## Formalization insights
@@ -401,7 +401,7 @@ session-331 briefing.
 
 Two atomic commits:
 - `7ba66d40` — README + STRATEGY freshness refresh
-- `c5253b21` — sorry-doc-audit HONEST_OPEN_GAP carve-out
+- `c5253b21` — sorry-doc-audit `HONEST_OPEN_GAP` carve-out
 
 Plus this journal (`JOURNAL/session-330.md`) and the hand-composed
 session SVG (`JOURNAL/session-330.svg`).
@@ -416,7 +416,7 @@ session SVG (`JOURNAL/session-330.svg`).
 - `[09:33:16] discovery session-330` — doc-freshness checker now reports
   clean across all 6 always-loaded docs.
 - `[09:35:22] pattern session-330` — single-source-of-truth fix for
-  sorry-doc-audit; HONEST_OPEN_GAP marker now exempts paper-§8
+  sorry-doc-audit; `HONEST_OPEN_GAP` marker now exempts paper-§8
   admissions; coverage 67% → 100%; heartbeat 90's directive closed.
 - `[09:36:44] insight session-330` — two atomic commits framed as
   thermodynamic relaxation to equilibrium after the s328-329 phase

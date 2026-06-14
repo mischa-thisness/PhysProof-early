@@ -115,4 +115,5 @@ lemmas that expect the concrete instance.
 ## Literature
 
 No external references needed this session. The Gram permanent inner
-product construction follows Reed & Simon Vol. II, Ch. X.7.
+product construction follows Reed & Simon, *Methods of Modern Mathematical
+Physics* Vol. II (1975), Ch. X.7.

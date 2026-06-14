@@ -168,7 +168,7 @@ the structural insight: "the bound carries the topology" — every
 step-2 result this session was an `O(‖t‖^k)` bound translated
 through Mathlib's standard squeeze / M-test / little-o machinery.
 
-## Next session
+## What should happen next
 
 The natural next iteration: prove **`HasDerivAt o.expOrbit (?) t`**
 for general `t` with `‖t‖ < o.radius / 2`. The candidate derivative

@@ -22,7 +22,7 @@ the hard-coded rule with a comment. L5 count 1 → 0; L2 count 28 → 29.
 Also lifted a structural helper for cleaner future Yarotsky `_kN`
 partials: `reluMLP_apply_1d_1d`. Three commits in iter 3.
 
-## What we changed
+## What we advanced
 
 * **`PhysProof/Axioms/MathLibDebt.lean` `mathlibDebtItems`** — added
   `"pathVelocity_coords_property"` with a 9-line comment citing the
@@ -84,7 +84,7 @@ partials: `reluMLP_apply_1d_1d`. Three commits in iter 3.
   is roughly the cadence the autonomous loop is calibrated to
   produce.
 
-## Carry-forward to next iteration
+## What should happen next
 
 1. **Continue the relu_squaring path with the helper.** Either
    `_k4` (now ~30 LOC shorter thanks to `reluMLP_apply_1d_1d`)

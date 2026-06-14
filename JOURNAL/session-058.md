@@ -30,7 +30,7 @@
 - BandGap PVM: proj_univ, proj_inter, proj_iUnion_disjoint still sorry'd
 - GapCorrectness: 2 mechanically tractable sorrys remain (scan loop inductive step, encoding correspondence)
 
-## The strange thing we learned today
+## Formalization insights
 The Givens rotation determinant proof doesn't compute the determinant at all. Instead, it uses topology: since GGᵀ = I, det(G)² = 1, so det(G) ∈ {-1, 1}. But {-1, 1} is discrete and ℝ is connected, so the continuous function θ ↦ det(G(θ)) must be constant. Since det(G(0)) = det(I) = 1, we're done. The proof never mentions cofactor expansion, LU decomposition, or any determinant formula. It's a proof about the *existence* of a value, not its *computation*. Topology replaces algebra.
 
 ## How this connects to the mass gap
@@ -45,9 +45,9 @@ The determinant proof: 0 bits of algebraic computation, 1 bit of topological inf
 - #1 (parallel readiness): Launched 3 parallel agents for BandGap, Curvature, and CompactSimple — all produced useful results
 
 ## Files modified
-- PhysProof/Algebra/LieGroup/CompactSimple.lean — givensRotation_orthogonal proved, givensRotation_det proved, finsum_pair helper
-- PhysProof/Physics/CondensedMatter/BandGap.lean — eigenspaceProjection idempotent + self_adjoint proved, proj_empty proved, eigenspaceProjection_eq_zero_of_disjoint moved before finiteDimPVM
-- PhysProof/Geometry/FiberBundle/Curvature.lean — localFieldStrength antisymm + bilinear_left proved
+- PhysProof/Algebra/LieGroup/CompactSimple.lean — `givensRotation_orthogonal` proved, `givensRotation_det` proved, `finsum_pair` helper
+- PhysProof/Physics/CondensedMatter/BandGap.lean — `eigenspaceProjection` idempotent + self_adjoint proved, `proj_empty` proved, `eigenspaceProjection_eq_zero_of_disjoint` moved before `finiteDimPVM`
+- PhysProof/Geometry/FiberBundle/Curvature.lean — `localFieldStrength` antisymm + bilinear_left proved
 
 ## Sorry status changes
 - `givensRotation_orthogonal`: open → **done**
@@ -66,7 +66,7 @@ The determinant proof: 0 bits of algebraic computation, 1 bit of topological inf
 - **Didn't work**: Naive `split_ifs <;> simp_all <;> nlinarith` — times out on large if-then-else chains
 - **Didn't work**: `subst` with multiple Fin n variables — causes variable confusion
 
-## Next session should
+## What should happen next
 1. Prove `finiteDimPVM.proj_univ` (completeness: Σ_i |v_i⟩⟨v_i| = I)
 2. Close GapCorrectness scan loop inductive step
 3. Prove SO(n) / SU(n) compactness

@@ -95,15 +95,13 @@ Scanner: 115 + 34 new = ~149 open (pending rescan)
 - **CertifiedApprox composition**: add/neg/sub compose by propagating error radii; the `bound` field proof uses only `abs_add_le` and `add_le_add`
 
 ## Difficulty calibration
-| Target | Expected | Actual |
-|--------|----------|--------|
-| ComputableReal structure | Trivial | Trivial (as expected) |
-| Constant instances | Trivial | Easy (positivity tactic needed coaxing) |
-| ComputableReal.add | Easy | Medium (ℚ cast arithmetic harder than expected) |
-| CertifiedApprox.add | Easy | Easy (triangle inequality + calc) |
-| toReal embedding | Medium | Medium (CauSeq API mismatch) |
-| FiniteDimSpectral eigenvalues | Hard | Hard (confirmed — needs root isolation) |
-| Bootstrap theorem | Easy | Trivial (1 line using landauerBound_pos) |
+- `ComputableReal` structure: rated Trivial, actually Trivial (as expected)
+- Constant instances: rated Trivial, actually Easy (positivity tactic needed coaxing)
+- `ComputableReal.add`: rated Easy, actually Medium (ℚ cast arithmetic harder than expected)
+- `CertifiedApprox.add`: rated Easy, actually Easy (triangle inequality + calc)
+- `ComputableReal.toReal` embedding: rated Medium, actually Medium (CauSeq API mismatch)
+- FiniteDimSpectral eigenvalues: rated Hard, actually Hard (confirmed — needs root isolation)
+- Bootstrap theorem: rated Easy, actually Trivial (1 line using landauerBound_pos)
 
 ## Files modified
 - `PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean` — NEW (330 lines)

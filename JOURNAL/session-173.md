@@ -71,7 +71,7 @@ None this session (dashboard focus).
 - `CLAUDE.md` (added STRATEGY.md reference)
 
 ## How this connects to the mass gap
-The RH Berry-Keating node connects spectral theory (the Yang-Mills critical path) to number theory, creating a "spectral bridge" visible on the dependency graph. The same unbounded operator infrastructure that's needed for the mass gap (spectral theorem, Stone's theorem) would also enable the Berry-Keating formulation. The critical path now branches: spectral_thm leads to BOTH ym_mass_gap AND riemann_hypothesis.
+The RH Berry-Keating node connects spectral theory (the Yang-Mills critical path) to number theory, creating a "spectral bridge" visible on the dependency graph. The same unbounded operator infrastructure that's needed for the mass gap (spectral theorem, Stone's theorem) would also enable the Berry-Keating formulation. The critical path now branches: `spectral_thm` leads to BOTH `ym_mass_gap` AND `riemann_hypothesis`.
 
 The "It from Bit" tooltip makes the self-referential loop visible: every session proving sorrys IS the universe type-checking its own laws, bounded by Landauer, computed by BF.
 

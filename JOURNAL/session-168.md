@@ -64,7 +64,7 @@ Execute 4 targets: (1) clean up false/deprecated sorrys, (2) attempt weighted_st
 2. Complete fieldStrength_gauge_covariant proof (medium, all hypotheses present)
 3. Continue spectral pipeline work
 
-**Sorry status changes:**
+## Sorry status changes
 - `inclSM_kernel_isZ6`: open → done (Z₆ isomorphism via zmodMulEquivOfGenerator)
 - `haltSimulation`: open → stuck (FALSE)
 - `brainfuck_simulates_register_machine`: open → stuck (FALSE)

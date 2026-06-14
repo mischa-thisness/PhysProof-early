@@ -3,7 +3,7 @@
 ## Goal
 Resolve sorrys across multiple independent files using 7 parallel subagents.
 
-## What I proved
+## What we advanced
 - **Semigroup.lean**: `generator.zero_mem'`, `add_mem'`, `smul_mem'` — generator domain is a proper Submodule
 - **Maxwell.lean**: `maxwellBianchi` — Bianchi identity ∂_[μ F_νρ] = 0 via Schwarz theorem
 - **Hamiltonian.lean**: `hamiltonian_energy_conservation` — dH/dt = 0 on Hamilton flows via chain rule
@@ -33,7 +33,7 @@ Resolve sorrys across multiple independent files using 7 parallel subagents.
 - **Lesson**: Hamiltonian energy conservation needed explicit Differentiable hypotheses — isHamiltonFlow only gives pointwise deriv equalities, not differentiability
 - **Lesson**: Noether energy conservation: algebraic cancellation is easy, but Lean needs explicit regularity proofs for chain rule — the analysis plumbing is harder than the physics
 
-## What I learned
+## Formalization insights
 - `native_decide` works for concrete BF program equality checks (computable types + DecidableEq)
 - `smul_comm ℝ ℂ H` instance (from IsScalarTower) lets you commute ℝ-scalars past ℂ-scalars in smul proofs
 - Killing form sign: standard convention is κ(X,Y) = 2n·Tr(XY) for su(n), NOT -2n — gives negative definiteness since Tr(X²) ≤ 0 for skew-Hermitian

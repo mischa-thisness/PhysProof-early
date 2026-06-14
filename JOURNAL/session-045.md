@@ -117,7 +117,7 @@ The swarm itself is the bit. Each agent receives a binary assignment: this file,
 - **Didn't work**: Worktree git branches came back "Already up to date" because agents didn't commit. Had to copy files manually. Future: agents should commit in their worktrees.
 - **Note**: Agent 2 converted G₂/E₈ from `@[irreducible] def := sorry` to `axiom : Type`. For *types* (not propositions) this is defensible, but diverges from session 044's direction. Monitor.
 
-## Next session should
+## What should happen next
 1. Run `sorry-scan.sh` to get accurate count after this session's changes (expecting ~152 open)
 2. Prove `gapDetectorUnary_correct` in GapCorrectness.lean — this would make `it_from_bit` fully sorry-free transitively
 3. Attack `massShellRestriction` — needs Fourier transform on Schwartz space

@@ -132,14 +132,14 @@ three single-target agents in parallel produce real proofs.
 
 ## Proof patterns discovered
 
-**Pattern 1: "Decompose first, dispatch atomically."** When a target
+- **Pattern 1: "Decompose first, dispatch atomically."** When a target
 is composite (theorem T = A + B + C where each is a substantial
 sub-lemma), DO NOT dispatch a single agent on T. Dispatch three
 parallel agents, one per sub-lemma, each with its own per-target effort
 budget. The single-dispatcher approach produces sorry'd skeletons; the
 parallel-decomposer approach produces sorry-free landed work.
 
-**Pattern 2: Unnormalized-form for boundary-singularity dodging.**
+- **Pattern 2: Unnormalized-form for boundary-singularity dodging.**
 When a theorem requires joint continuity of `f(p, x) = g(p, x) / h(x)`
 and `h(x) = 0` somewhere in the domain, the fix is to prove joint
 continuity of the unnormalized `g(p, x)` instead, then apply your
@@ -150,7 +150,7 @@ iInf over the nonzero vectors agree by Mathlib's homogeneity lemma
 (Lemma C), giving the final form on a domain where `f` is genuinely
 defined.
 
-**Pattern 3: Index-pinning via antitonicity.**
+- **Pattern 3: Index-pinning via antitonicity.**
 `LinearMap.IsSymmetric.exists_eigenvalues_eq` says "every eigenvalue
 equals `eigenvalues hfr j` for some `j`." It does NOT say WHICH `j`.
 For the smallest case, antitonicity (`eigenvalues₀_antitone`) pins the
@@ -161,24 +161,20 @@ use the sortedness of `eigenvalues₀` to pin the specific index.**
 
 ## Difficulty calibration
 
-- `iInf_sphere_eq_iInf_nonzero_rayleigh` (Lemma C): rated EASY (~30-50 LOC),
-  actual TRIVIAL (1-line proof + 17-line docstring). Mathlib already had
+- `iInf_sphere_eq_iInf_nonzero_rayleigh` (Lemma C): rated EASY (~30-50 LOC), actual TRIVIAL (1-line proof + 17-line docstring). Mathlib already had
   the lemma at `r = 1`; one `.symm` flips the direction. Calibration too
   pessimistic.
-- `continuous_iInf_sphere_of_jointly_continuous` (Lemma B): rated MEDIUM
-  (~80-150 LOC, ε-δ Berge), actual EASY (9-line tactic via
+- `continuous_iInf_sphere_of_jointly_continuous` (Lemma B): rated MEDIUM (~80-150 LOC, ε-δ Berge), actual EASY (9-line tactic via
   `IsCompact.continuous_sInf` + `Set.image_eq_range`). Mathlib had a
   packaged Berge theorem under a non-obvious name. Calibration off:
   search Mathlib for `continuous_sInf` / `continuous_sSup` before
   hand-rolling Berge.
-- `hermitian_eigenvalues₀_last_eq_iInf_rayleigh` (Lemma A): rated HARD
-  (~150-300 LOC, eigenvector-basis bridge), actual MEDIUM (105 lines).
+- `hermitian_eigenvalues₀_last_eq_iInf_rayleigh` (Lemma A): rated HARD (~150-300 LOC, eigenvector-basis bridge), actual MEDIUM (105 lines).
   The expected obstacle (matrix-side `eigenvectorBasis` reindexing through
   `Fintype.equivOfCardEq`) was navigated via direct
   `apply_eigenvectorBasis` — Mathlib's bridge IS adequate, just requires
   careful unfolding.
-- `hermitian_smallest_eigenvalue_continuous` (main): rated MEDIUM-HARD
-  (~100-200 LOC composition), actual MEDIUM (138 LOC including
+- `hermitian_smallest_eigenvalue_continuous` (main): rated MEDIUM-HARD (~100-200 LOC composition), actual MEDIUM (138 LOC including
   47-line aux). The unnormalized-form trick was discovered during the
   agent's proof attempt — anticipated as a possible issue but not
   pre-planned.
@@ -296,7 +292,6 @@ Scanner: 3 open, 773 done
 (no sorrys changed status today)
 
 ## Session audit (23 dimensions)
-Run `make integrity` for the full automated integrity suite. Copy the summary here.
 
 ## Files modified
 -  .../ComputableAnalysis/NeuralGapDetection.lean     | 331 +++++++++++++++++++++

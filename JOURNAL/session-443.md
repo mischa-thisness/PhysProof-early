@@ -54,7 +54,7 @@ The faithful embedding is `id`. The volume is the constant `0`.
   manifold reconstructed from causal-set density) lives in the
   axiom-discharged headline + opaque `BitsToGeometryHolds`.
 
-## Audit
+## Session audit
 
 - Build: green (full module compiles).
 - Honest-count: 0 silent contagion.
@@ -72,7 +72,7 @@ The faithful embedding is `id`. The volume is the constant `0`.
   the 2-point function, witnessing non-trivial Wightman QFT.
   Clay-grade content; needs genuine YM Euclidean measure.
 
-## Next session
+## What should happen next
 
 1. **Try the Taylor-2 bound.** Adapt the s442 helper-extraction
   pattern: extract a per-term remainder bound + a binomial-expansion

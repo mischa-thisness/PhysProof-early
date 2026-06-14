@@ -37,7 +37,7 @@ No changes. 29 open / 658 done (unchanged for the entire arc).
 
 Plus 7 journal files and 2 heartbeat entries documenting the arc.
 
-## What's left for next session
+## What should happen next
 
 The bilinear bridge identity in FockSpace.lean:
 

@@ -70,7 +70,7 @@ Pre-iteration prediction: ~30 minutes for 5 axiom updates. Actual:
 cognitive effort was spent on target selection (8 min) before the
 audit itself (17 min). Calibration on target.
 
-## Audit
+## Session audit
 
 - `lake build PhysProof.Axioms.MathLibDebt`: clean (2546 jobs)
 - No code changes; only docstring updates → no honesty regression
@@ -122,7 +122,7 @@ audit itself (17 min). Calibration on target.
    Perez-Wolf trio (3) + constructive_yang_mills_existence_axiom +
    wightman_forward_tube_analyticity_axiom.
 
-2. **Begin the actual SignedRiesz.lean file.** Once the retirement
+2. **Begin the actual `SignedRiesz.lean` file.** Once the retirement
    plan named the file + LOC, the next iteration's natural target
    is to start scaffolding it. Even partial scaffolding (imports +
    type signatures + theorem stubs with `sorry` body) is real

@@ -177,8 +177,7 @@ LIGO-Virgo-KAGRA event reporting horizon areas directly.
 
 ## Difficulty calibration
 
-- **GW250114 area-theorem witness:** rated EASY (TestablePrediction
-  scaffold-fill), actual EASY-30min. Reason: the existing
+- **GW250114 area-theorem witness:** rated EASY (TestablePrediction scaffold-fill), actual EASY-30min. Reason: the existing
   `AreaTheorem.lean` template was directly transferable; the only new
   thing was the dimension (`Dimension.area` instead of
   `Dimension.mass_`).
@@ -237,7 +236,7 @@ LIGO-Virgo-KAGRA event reporting horizon areas directly.
   functions don't exist) was surfaced to Mischa. It is unrelated to
   charter work but blocks deploy.
 
-## Audit
+## Session audit
 
 - **Build:** clean throughout. `bash scripts/lake-build.sh
   PhysProof.Foundations.Holography.AreaTheoremGW250114` (8270 jobs).

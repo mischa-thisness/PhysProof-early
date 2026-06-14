@@ -52,13 +52,13 @@ of "the occupation number is quantised."
 
 ## Difficulty calibration
 
-Predicted: trivial corollaries. Actual: trivial — the right call for a capstone
+rated trivial, actually trivial — corollaries; the right call for a capstone
 iteration that consolidates rather than extends.
 
 ## Literature
 
-- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I*, VIII.3, and
-  **II**, X.39 — the number operator on the finite-particle domain, its closure /
+- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I* (1972), VIII.3,
+  and **II** (1975), X.39 — the number operator on the finite-particle domain, its closure /
   maximal domain, self-adjointness, and discrete spectrum `{0, 1, 2, …}`.
 
 ## How this connects to the bigger picture

@@ -296,7 +296,7 @@ Still none — scaffolding + honest-sorry work. Shipped:
 
 - No new references beyond those in the first-half journal. Each
   `_unconditional` inherits its conditional sibling's reference
-  list (Reed-Simon, Osterwalder-Schrader, Glimm-Jaffe, Cybenko,
+  list (Reed-Simon, Osterwalder-Schrader, Glimm-Jaffe, Cybenko 1989,
   Cubitt-Perez-Garcia-Wolf, Streater-Wightman, Berry-Keating).
 
 ## Closing signature

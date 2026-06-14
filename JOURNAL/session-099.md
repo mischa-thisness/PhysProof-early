@@ -64,9 +64,9 @@ All 14 passed at supersession start. Notable:
 - **False statement detection pattern**: When a theorem has both a "valid" case and an "invalid" case in its hypothesis (like `rmStep=none` covering both halt and invalid PC), the invalid case often makes the conclusion unprovable. Split into separate statements for each case.
 
 ## Difficulty calibration
-- `haltSimulation`: labeled hard, actually **false** (invalid PC case). Needs statement fix.
-- `temporalPlaquetteAction`: labeled medium, actual easy-medium (holonomy already computed).
-- `haltSimulation_of_halt`: labeled hard, actual hard (correct — ~200 lines).
+- `haltSimulation`: rated hard, actually false — invalid PC case; needs statement fix
+- `temporalPlaquetteAction`: rated medium, actually easy — holonomy already computed
+- `haltSimulation_of_halt`: rated hard, actually hard — correct, ~200 lines
 
 ## Files modified
 - `scripts/proof-metrics.sh` — +25/-20 (CoreM fix, UInt32→Nat, noncomputable detection)

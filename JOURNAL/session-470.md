@@ -109,16 +109,16 @@ The five new Nelson lemmas were rated TRIVIAL / EASY by the file's
 docstring (Step 3a was estimated at ~60 LOC, Step 3b at — implicitly —
 similar). Actual: each lemma's body was 5–15 lines of tactic; combined
 with docstrings and the assert-no-sorry registration, ~30 lines per
-deliverable. Calibration: **EASY** for both, confirmed by ~30 min wall-
-clock for ST-A1 + ST-A2. The half-radius scaffolding (ST-A3) was rated
+deliverable. `ST-A1` + `ST-A2`: rated EASY, actually EASY — confirmed by ~30 min wall-
+clock for both. The half-radius scaffolding (ST-A3) was rated
 HARD by the original retirement plan (~60 LOC, full Step 4 = ~80 LOC);
 actual ship was the *operator-norm bound only* (~40 lines including
-docstring), with the full Step 4 extension still pending. Honest
-calibration on the partial: TRIVIAL for the specialisation, HARD for
-the remaining extension-by-density.
+docstring), with the full Step 4 extension still pending.
+`ST-A3` specialisation: rated HARD, actually TRIVIAL — the remaining
+extension-by-density stays HARD.
 
-QW-14 + QW-12 were both rated EASY (clear infrastructure asks).
-Confirmed: ~20 min each from spec to commit, including smoke tests.
+`QW-14` + `QW-12`: rated EASY, actually EASY — clear infrastructure asks,
+~20 min each from spec to commit, including smoke tests.
 
 OTS-AUTO-9 was rated MEDIUM (3 new scripts + 2 wire-ups). Actual: ~40
 min from spec to verification pass — slightly faster than rated because

@@ -3,22 +3,22 @@
 ## Goal
 Fix build errors and prove sorrys in the gap correctness and lattice mass gap pipeline. Also address linter suppressions for known definition sorrys.
 
-**Outcome:** 2 sorrys proved (scanBody_postState_single, transferMatrix_memLp kernel norm bound), 1 reclassified to mathlib-blocker (spectralGapMatrix_continuous).
+**Outcome:** 2 sorrys proved (`scanBody_postState_single`, `transferMatrix_memLp` kernel norm bound), 1 reclassified to mathlib-blocker (`spectralGapMatrix_continuous`).
 
 ## What we proved
-- `scanBody_postState_single` + tapeCheck infrastructure — BF execution correctness for single-step scan body
-- `transferMatrix_memLp` kernel norm bound (MassGapFromLattice) — lattice mass gap computation pipeline
+- `scanBody_postState_single` + `tapeCheck` infrastructure — BF execution correctness for single-step scan body
+- `transferMatrix_memLp` kernel norm bound (`MassGapFromLattice`) — lattice mass gap computation pipeline
 - Reclassified `spectralGapMatrix_continuous` to mathlib-blocker: requires Weyl eigenvalue continuity not in Mathlib
-- Suppressed sorryInDef linter on `integralBounded` and `GaugeTransformation.inv'` — these are known definition sorrys tracked in contagion-db
+- Suppressed `sorryInDef` linter on `integralBounded` and `GaugeTransformation.inv'` — these are known definition sorrys tracked in `contagion-db`
 
 ## What we advanced but didn't complete
 - `spectralGapMatrix_continuous` needs eigenvalue perturbation theory (Weyl inequalities) which Mathlib lacks. Tagged as mathlib-blocker rather than spending more time.
 
 ## What worked / what didn't
-- Direct tapeCheck infrastructure approach worked cleanly for scanBody_postState_single
-- Kernel norm bound for transferMatrix_memLp used standard L^p interpolation
-- Attempting spectralGapMatrix_continuous via ad-hoc eigenvalue bounds failed — the missing Mathlib infrastructure is fundamental, not circumventable
+- Direct `tapeCheck` infrastructure approach worked cleanly for `scanBody_postState_single`
+- Kernel norm bound for `transferMatrix_memLp` used standard L^p interpolation
+- Attempting `spectralGapMatrix_continuous` via ad-hoc eigenvalue bounds failed — the missing Mathlib infrastructure is fundamental, not circumventable
 
 ## Difficulty calibration
-- `scanBody_postState_single`: rated hard, actually medium — straightforward once tapeCheck infrastructure was in place
+- `scanBody_postState_single`: rated hard, actually medium — straightforward once `tapeCheck` infrastructure was in place
 - `spectralGapMatrix_continuous`: rated hard, actually mathlib-blocker — no amount of effort suffices without upstream Weyl inequality support

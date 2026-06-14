@@ -142,7 +142,7 @@ References cited in the chains:
   proof surface — each long-chain theorem is a new headline-level result
   not yet reflected in the `@dashboard` YAML block. Future cleanup.
 
-## Audit
+## Session audit
 
 - **Sorry status:** 800 done + 5 open + 3 stuck (paper-§8 permanent
   admissions) — unchanged. No new sorrys introduced.

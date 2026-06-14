@@ -96,7 +96,7 @@ of myself.
   in `index.js` → nav link in `shell.js`. Zero new wiring invented; the new
   bundler was a path-rename of `bundle-field-essay.js`.
 - **Validating before deploying.** All 5 SVGs checked well-formed XML
-  (xmllint per-block); section/svg/figure tags balanced; esbuild resolved the
+  (`xmllint` per-block); section/svg/figure tags balanced; `esbuild` resolved the
   new import; `validate-dashboard-js.js` passed; then `make deploy`'s gate
   chain (narrative-audit, wrangler smoke, Puppeteer 10/0, API routes) all
   green. The live route was then curl-verified (200, correct title, 7
@@ -154,7 +154,7 @@ No proof tactics (no Lean). The reusable craft/ops patterns:
   `assets/*.js` → import+route in `index.js` → nav link in `shell.js`; the new
   bundler was a one-line rename of `bundle-field-essay.js`.
 - **Validate every artifact before `make deploy`, never after** — per-block
-  `xmllint` on the 5 inline SVGs, balanced section/figure tags, esbuild
+  `xmllint` on the 5 inline SVGs, balanced section/figure tags, `esbuild`
   resolution, `validate-dashboard-js.js`, *then* the deploy gate chain
   (narrative-audit, wrangler smoke, Puppeteer 10/0), *then* a curl of the live
   route; each stage gates the next.
@@ -222,6 +222,6 @@ axiom introduced or retired.
 ## Session audit
 
 No Lean touched this session; `lake build` state preserved from s646 (green,
-16 open / 814 done unchanged). The deploy's pre-flight (esbuild + JS
+16 open / 814 done unchanged). The deploy's pre-flight (`esbuild` + JS
 validator) and post-flight (Puppeteer 10/0, API routes OK) all passed; the
 page is live and curl-verified.

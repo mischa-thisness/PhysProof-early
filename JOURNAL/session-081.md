@@ -10,13 +10,13 @@ Parallel proof session targeting critical path (functionalCalculus_comp last sor
 - `onShellEnergy_ge_mass` — key mass gap inequality: ω_p ≥ m, equality at rest
 - `onShellEnergy_zero` — rest mass: ω_0 = m
 - `massShellDensity_pos` — positivity of 1/(2ω_p)
-- `massShellMeasure_sigmaFinite` — via Mathlib's SigmaFinite.withDensity_ofReal
+- `massShellMeasure_sigmaFinite` — via Mathlib's `SigmaFinite.withDensity_ofReal`
 - All 14 existing sorrys confirmed blocked by upstream Fock space + Poincaré rep infrastructure
 
 ### Agent 2: Representations.lean — 2 proved, 1 sorry'd
-- `character_at_one` **PROVED** — χ(1) = dim V via LinearMap.trace_one
+- `character_at_one` **PROVED** — χ(1) = dim V via `LinearMap.trace_one`
 - `character_trivial` **PROVED** — trivial rep has constant character dim V
-- `character_conj_class` — sorry'd due to HMul/comp type unification issue with trace_comp_comm'. Strategy is correct (trace cyclicity) but needs explicit coercion.
+- `character_conj_class` — sorry'd due to HMul/comp type unification issue with `trace_comp_comm'`. Strategy is correct (trace cyclicity) but needs explicit coercion.
 
 ### Agent 3: SpectralTheorem.lean — CRITICAL PATH MILESTONE
 - `functionalCalculus_comp` **FULLY PROVED** (was 95% in s080). Last sorry `hz_conjf` eliminated via norm equality ‖T_{conj(h)}z‖ = ‖T_h z‖. Chain: adjoint identity → star_star → integralBounded_comp → pointwise commutativity. 539 insertions. Only `spectral_theorem` itself remains in this file.
@@ -90,7 +90,7 @@ Scanner: 124 open, 281 done (+3 net)
 - **Worked**: functionalCalculus_comp closure — targeting the specific last sorry (hz_conjf) was efficient
 - **Worked**: ℚ×ℚ refactoring for Encodable — elegant solution to the uncountable ℂ problem
 - **Worked**: PVMBridge R(i) bootstrap — avoids circular dependency on gramSqrt_maps_to_domain
-- **Didn't work**: character_conj_class — agent's proof used trace_comp_comm' but HMul≠comp unification fails
+- **Didn't work**: `character_conj_class` — agent's proof used `trace_comp_comm'` but HMul≠comp unification fails
 - **Didn't work**: expMap_surjective — blocked by normal matrix spectral theorem (Mathlib gap)
 
 ## Proof patterns discovered

@@ -151,7 +151,7 @@ for transitive-sorry theorems in session 195 and were blocking the build.
   0+1+2a+2b+4.
 
 ## Difficulty calibration
-- `hermiteFunction_deriv_pointwise_bound`: rated `hard`, actually `hard` —
+- `hermiteFunction_deriv_pointwise_bound`: rated hard, actually hard —
   reason: the succ case has 50+ lines of norm/cast/sqrt manipulation even
   though the math is elementary. Three distinct Lean error classes bit in
   sequence: (1) `‖·‖` vs `|·|` on reals (fixed with
@@ -270,7 +270,7 @@ Cauchy–Schwarz chain, not just elementary bounds.)
 - `hermiteFunction_deriv_pointwise_bound`: open → **done**
 
 ## Session audit (22 dimensions)
-Run `make integrity` for the full automated integrity suite. 4 warnings
+4 warnings
 (axiom contagion, signature drift, structure fields, vacuous axioms)
 unchanged from session 195. 3 tautological-done entries in `.sorry-db`
 flagged at session 195 close-out remain — unrelated to this session's

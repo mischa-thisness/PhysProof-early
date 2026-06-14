@@ -95,7 +95,7 @@ wrote: *"the discipline of 'iterate until LAND' doesn't override the
 discipline of 'stop when iterations stop extracting new information.'"*
 Heartbeat 143 wrote: *"the iterations are no longer extracting
 structural progress, they're just adding incremental confirmations."*
-Iter 7 is the proof: the natural next step (take_thresholds_le)
+Iter 7 is the proof: the natural next step (`take_thresholds_le`)
 needed a Mathlib search the autonomous mode wasn't equipped to do.
 
 ## What should happen next
@@ -113,7 +113,7 @@ For a future focused session:
    bridges to take.sum + 0 (drop has no active terms). ~30 LOC.
 
 4. **Variable-K interior `_at_knot K j`** — applies the
-   active_sum_split + active arithmetic + cast bridge + field_simp.
+   `active_sum_split` + active arithmetic + cast bridge + `field_simp`.
    ~50 LOC.
 
 Total: ~120 LOC, single focused session.

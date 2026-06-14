@@ -77,11 +77,10 @@ This is the key step that closes `bosonSym_re_inner_nonneg`.
 
 ## What worked
 
-### Bundled-Sigma trick for typeclass-recursive types
-
-The classical Lean limitation: defining `T(n+1) := F(T(n))` where `F`
-requires a typeclass on `T(n)` is hard. Lean can't synthesize the
-typeclass during the recursive definition.
+- **Bundled-Sigma trick for typeclass-recursive types.** The classical Lean
+  limitation: defining `T(n+1) := F(T(n))` where `F`
+  requires a typeclass on `T(n)` is hard. Lean can't synthesize the
+  typeclass during the recursive definition.
 
 Workaround: define a structure `TensorWithIPS` bundling `(carrier, acg, ips)`,
 recurse on the bundle (which doesn't itself need a typeclass), then

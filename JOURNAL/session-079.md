@@ -158,19 +158,17 @@ Agent sorry changes:
 - **Simplicity + connected component = bot/top**: For center_totallyDisconnected: the connected component of e in Z(G) maps to a connected closed normal subgroup N of G. Simplicity forces N = ⊥ or N = G. Non-abelianness excludes G. So connected component of Z(G) is trivial.
 
 ## Difficulty calibration
-| Sorry | Expected | Actual | Notes |
-|-------|----------|--------|-------|
-| hermiteFunction_orthonormal | hard | hard | Correct — real-valuedness + induction, +201 lines |
-| lumer_phillips | hard | hard | Correct — 2 substantial leaf sorrys, +274 lines |
-| sl2cToLorentzMatrix_orthochronous | medium | medium | Correct — normSq computation |
-| sl2cToLorentzMatrix_mul | medium | hard | Underrated — needed 10 helper lemmas, linearity infrastructure |
-| character_orthogonality | medium | blocked | Blocked by smooth=True placeholder |
-| center_finite | hard | blocked | Blocked by smooth_structure=True placeholder |
-| gramSqrt_maps_to_domain | very-hard | very-hard | Confirmed — 3 sessions of agents can't crack it |
-| functionalCalculus_comp | hard | hard | Partially proved, 7 helpers, 2 leaf sorrys remain |
-| creationComponent.map_add/smul | easy | easy | Once diamond resolved, trivial |
-| fermionicCreationComponent.map_add/smul | easy | easy | Once diamond resolved, trivial |
-| vacuum_norm | medium | medium | Reduced to single residual sorry |
+- `hermiteFunction_orthonormal`: rated hard, actually hard — real-valuedness + induction, +201 lines
+- `lumer_phillips`: rated hard, actually hard — 2 substantial leaf sorrys, +274 lines
+- `sl2cToLorentzMatrix_orthochronous`: rated medium, actually medium — normSq computation
+- `sl2cToLorentzMatrix_mul`: rated medium, actually hard — underrated, needed 10 helper lemmas, linearity infrastructure
+- `character_orthogonality`: rated medium, actually blocked — blocked by smooth=True placeholder
+- `center_finite`: rated hard, actually blocked — blocked by smooth_structure=True placeholder
+- `gramSqrt_maps_to_domain`: rated very-hard, actually very-hard — 3 sessions of agents can't crack it
+- `functionalCalculus_comp`: rated hard, actually hard — partially proved, 7 helpers, 2 leaf sorrys remain
+- `creationComponent.map_add/smul`: rated easy, actually easy — once diamond resolved, trivial
+- `fermionicCreationComponent.map_add/smul`: rated easy, actually easy — once diamond resolved, trivial
+- `vacuum_norm`: rated medium, actually medium — reduced to single residual sorry
 
 ## Files modified
 - `PhysProof/Analysis/SpectralTheory/PVMBridge.lean`: +164/-17 lines (Agent 1)

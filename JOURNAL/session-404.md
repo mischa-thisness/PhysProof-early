@@ -5,8 +5,8 @@
 Iter-3 of the autonomous loop. Continuing iter-2's L2 charter-
 compliance audit at the planned pace of ~5 entries/iteration. Per
 iter-2 carry-forward: Cubitt-Perez-Wolf trio (3 axioms) +
-constructive_yang_mills_existence_axiom (Clay headline) +
-wightman_forward_tube_analyticity_axiom.
+`constructive_yang_mills_existence_axiom` (Clay headline) +
+`wightman_forward_tube_analyticity_axiom`.
 
 ## What we proved
 
@@ -78,7 +78,7 @@ content of the audit is different — these entries make explicit
 that the project's headline goals are multi-year commitments, not
 upstream waits.
 
-## Audit
+## Session audit
 
 - `lake build PhysProof.Axioms.MathLibDebt`: clean (2546 jobs)
 - No code changes, no axiom retirements

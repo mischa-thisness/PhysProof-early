@@ -66,8 +66,9 @@ Total file: 1 axiom + 1 structure + 5 defs + 1 helper + 9 lemmas,
 
 ## Difficulty calibration
 
-Predicted: rated TRIVIAL (~10-15 minutes for the Submodule pack
-given the three closure lemmas are in hand). Actual: ~15 minutes
+`analyticSubmodule`: rated trivial, actually trivial — ~10-15 minutes
+predicted for the Submodule pack given the three closure lemmas are in
+hand; actual ~15 minutes
 including one Lean elaborator friction — Lean couldn't unify the
 implicit `T` of `analyticVectorSet_smul_mem` with the `Submodule`
 field signature; needed eta-expansion `smul_mem' c _ hx :=

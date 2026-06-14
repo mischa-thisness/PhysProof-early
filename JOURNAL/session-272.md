@@ -32,7 +32,7 @@ Three more atomic commits landed, each closing a distinct domain gap.
     EHT 2022 Sgr A* ring diameter (51.8 ± 2.3 μas), Kerr
     theoretical shadow coefficient √27 ≈ 5.196.
   - Strong-field static GR test at the photon sphere. Complements
-    GravitationalWaveTest (dynamical GR) and PrecisionGRTest
+    `GravitationalWaveTest` (dynamical GR) and `PrecisionGRTest`
     (weak-field GR).
   - Plus a mass-distance coincidence theorem: Sgr A / M87 angular
     diameter ratio ∈ [1.1, 1.3] despite ~1600× mass ratio and
@@ -93,31 +93,31 @@ FATIGUED FockSpace sorrys awaiting the dedicated refactor session.
 But session 272 added 18 new sorry-free theorems across the three
 files:
 
-1. **Black hole shadows** (BlackHoleShadowTest, 6 theorems): EHT
-   M87* + Sgr A* + Kerr coefficient central values;
-   `m87_smaller_than_sgr_a_in_uas` witness of the
-   mass-distance coincidence;
-   `kerr_coefficient_in_physical_band` (5 ≤ √27 ≤ 6);
-   `eht_measurements_positive` (angular diameters > 0); 3
-   consistency proofs; 1 Popper falsifier
-   (`m87_hyper_diameter_falsified`); 1 mass-distance
-   coincidence cross-reference.
+- **Black hole shadows** (`BlackHoleShadowTest`, 6 theorems): EHT
+  M87* + Sgr A* + Kerr coefficient central values;
+  `m87_smaller_than_sgr_a_in_uas` witness of the
+  mass-distance coincidence;
+  `kerr_coefficient_in_physical_band` (5 ≤ √27 ≤ 6);
+  `eht_measurements_positive` (angular diameters > 0); 3
+  consistency proofs; 1 Popper falsifier
+  (`m87_hyper_diameter_falsified`); 1 mass-distance
+  coincidence cross-reference.
 
-2. **FQHE fractional charges** (FQHEFractionalChargeTest, 6
-   theorems): de Picciotto + Dolev + Laughlin central values;
-   `dolev_smaller_than_depicciotto_charge` (1/4 < 1/3 hierarchy);
-   `all_fqhe_charges_sub_electron` (all three < 1, the
-   fractionalization witness); 3 consistency proofs; 1 Popper
-   falsifier (`fqhe_half_charge_falsified`); 1 theory-experiment
-   agreement theorem.
+- **FQHE fractional charges** (`FQHEFractionalChargeTest`, 6
+  theorems): de Picciotto + Dolev + Laughlin central values;
+  `dolev_smaller_than_depicciotto_charge` (1/4 < 1/3 hierarchy);
+  `all_fqhe_charges_sub_electron` (all three < 1, the
+  fractionalization witness); 3 consistency proofs; 1 Popper
+  falsifier (`fqhe_half_charge_falsified`); 1 theory-experiment
+  agreement theorem.
 
-3. **HBT g²(0) benchmarks** (HBTCoherenceTest, 6 theorems):
-   thermal + coherent + Beveratos central values;
-   `hbt_strict_coherence_hierarchy` (Beveratos < coherent <
-   thermal); `all_g2_zero_nonneg`; `beveratos_non_classical`
-   (explicitly < 1, i.e. violates classical Cauchy-Schwarz); 3
-   consistency proofs; 1 Popper falsifier (g²(0) < 0 impossible);
-   1 classical/quantum boundary band cross-reference.
+- **HBT g²(0) benchmarks** (`HBTCoherenceTest`, 6 theorems):
+  thermal + coherent + Beveratos central values;
+  `hbt_strict_coherence_hierarchy` (Beveratos < coherent <
+  thermal); `all_g2_zero_nonneg`; `beveratos_non_classical`
+  (explicitly < 1, i.e. violates classical Cauchy-Schwarz); 3
+  consistency proofs; 1 Popper falsifier (g²(0) < 0 impossible);
+  1 classical/quantum boundary band cross-reference.
 
 ## What worked
 
@@ -125,7 +125,7 @@ files:
   files was ~400 lines, written in one pass with one or two
   compile-fix iterations (the recurring pattern: wrong
   theoreticalBound width, `simp [name]` too aggressive, or missing
-  norm_num). The existing
+  `norm_num`). The existing
   `LoopQuantumCosmologyBounceTest.lean` + session-271
   variants gave me a reliable scaffold. Session 271 added 3 files
   in ~90 min; session 272 added 3 more in ~30 min. The template

@@ -28,7 +28,7 @@ Parallel agent session: maximize sorry throughput by launching 4 agents on indep
 - BandGap PVM: proj_univ, proj_inter, proj_iUnion still sorry'd (agent still iterating)
 - GapCorrectness: 2 sorrys remain (scan loop inductive step in `scanAndOutput_output` and `bfGap_on_bytes`)
 
-## The strange thing we learned today
+## Formalization insights
 SU(n) compactness — a "textbook fact" — reduces to three Mathlib lemmas composed: unitary matrices have bounded entries, matrices of bounded entries form a compact set, and the defining equations cut out a closed subset. The proof never mentions Heine-Borel, sequences, or covers. It's entirely structural: compact ∩ closed = compact. The deep fact (why unitary matrices have bounded entries) is hidden inside Mathlib's `entry_norm_bound_of_unitary`.
 
 ## How this connects to the mass gap
@@ -42,9 +42,9 @@ SU(n) compactness in 3 bits: (1) unitary → bounded entries, (2) bounded entrie
 - #2 (live emissions): Emitted 10+ events including strategy, proved, insight events
 
 ## Files modified
-- PhysProof/Physics/Classical/Hamiltonian.lean — canonicalSymplecticForm_nondegenerate proved
+- PhysProof/Physics/Classical/Hamiltonian.lean — `canonicalSymplecticForm_nondegenerate` proved
 - PhysProof/Algebra/LieGroup/MatrixLieGroup.lean — SU(n) + SO(n) CompactSpace proved
-- PhysProof/Foundations/ItFromBit/GapCorrectness.lean — encodeUnary_gapDirect_eq proved + encoding correspondence in gapDetectorUnary_correct
+- PhysProof/Foundations/ItFromBit/GapCorrectness.lean — `encodeUnary_gapDirect_eq` proved + encoding correspondence in `gapDetectorUnary_correct`
 
 ## Sorry status changes
 - `canonicalSymplecticForm_nondegenerate`: open → **done**
@@ -59,7 +59,7 @@ SU(n) compactness in 3 bits: (1) unitary → bounded entries, (2) bounded entrie
 - **Worked**: GapCorrectness encoding via helper lemma encodeUnary_gapDirect_eq
 - **Insight**: Agent productivity scales well when files are independent — no merge conflicts
 
-## Next session should
+## What should happen next
 1. Complete BandGap PVM axioms (proj_univ, proj_inter, proj_iUnion)
 2. Close GapCorrectness: scan loop inductive step (last sorry in gapDetectorUnary_correct path)
 3. Prove SU(n) connectedness (next step for CompactSimpleLieGroup)

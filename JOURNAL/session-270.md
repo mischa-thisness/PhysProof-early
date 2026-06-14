@@ -41,13 +41,13 @@ atomic unit:
 - `lqc_critical_density_ratio_positive` and
   `lqc_critical_density_ratio_subplanckian` — the density ratio lives
   strictly in (0, 1). The second is the physical content: *the bounce
-  cannot reach the Planck density*. 2 lines + norm_num each.
+  cannot reach the Planck density*. 2 lines + `norm_num` each.
 - Three `*_consistent` theorems (one per TestablePrediction instance),
   each closing the measurement's interval inside its theoretical bound
   via `Measurement.consistentWith_Icc_iff` + `norm_num`. 3 lines each.
 - `lqc_transplanckian_bounce_falsified` — the falsifier. Proof: use
   `Measurement.value_mem_interval` to get 0.41 ∈ interval, then
-  interval ⊆ Set.Ici 1 → 0.41 ∈ Set.Ici 1 → 0.41 ≥ 1 → contradiction.
+  interval ⊆ `Set.Ici 1` → 0.41 ∈ `Set.Ici 1` → 0.41 ≥ 1 → contradiction.
   6 lines. The cleanest Popper-style falsifier I've written; the key
   move is going through `value_mem_interval` rather than unfolding
   `consistentWith` directly.
@@ -145,8 +145,7 @@ This session wasn't driven by sorry difficulty — no sorrys were attempted.
 The only "difficulty calibration" moment was the falsifier proof: I
 initially assumed `consistentWith` decomposed as a tuple (easy) and
 discovered it was a `Set.Subset` (required slightly different tactic
-choice). Time cost: ~2 min to diagnose, ~5 min to rewrite. Rated EASY,
-was EASY — but with a pattern-learning moment.
+choice). Time cost: ~2 min to diagnose, ~5 min to rewrite. Rated EASY, actually EASY — but with a pattern-learning moment.
 
 ## Literature
 
@@ -241,8 +240,8 @@ they are structural claims the formalization makes explicit.
   minute.** I thought I'd have to actually shorten 196 lines of
   prose. The `set_option linter.style.longLine false` at module scope
   silently re-lints the whole file — including content *before* the
-  set_option line — based on the final configuration. So putting
-  the set_option after imports (line ~170) correctly suppresses
+  `set_option` line — based on the final configuration. So putting
+  the `set_option` after imports (line ~170) correctly suppresses
   warnings on the `@dashboard` YAML comment (lines 1-17). Confirmed
   empirically: 15 warnings → 0 in QuantumAlgorithmBenchmarksTest.
 

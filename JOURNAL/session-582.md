@@ -16,17 +16,17 @@ model.
 Two new sorry-free theorems in `PhysProof/Physics/CondensedMatter/TightBinding.lean`
 (module builds clean; full `lake build`: 0 errors / 8557 jobs / all 6 linters pass):
 
-1. `TightBindingHamiltonian.toCLM_isSelfAdjoint` — the bounded operator `H.toCLM` is
-   self-adjoint as a *Mathlib* `IsSelfAdjoint` (not just the project's
-   `UnboundedOperator.IsSelfAdjoint`), directly from `H.matrix_isHermitian`. This proof
-   already existed as a local `have hclm_sa` inside the file's `isSelfAdjoint`; s582 just
-   exposes it standalone so the bounded-class capstone can consume it.
-2. `TightBindingHamiltonian.exists_global_isometry` — **the instance**: a genuine
-   multi-eigenvalue Hermitian (tight-binding) Hamiltonian gets an unconditional global
-   isometry `U(s) = e^{is·H}` on all of `EuclideanSpace ℂ (Fin N)`, via
-   `boundedSelfAdjoint_exists_global_isometry` (s581). The first **non-scalar** concrete
-   Stone Stage-4 instance — a bounded generator with a nontrivial multi-point spectrum,
-   strictly richer than the s580 `T=0` and s581 identity witnesses.
+- `TightBindingHamiltonian.toCLM_isSelfAdjoint` — the bounded operator `H.toCLM` is
+  self-adjoint as a *Mathlib* `IsSelfAdjoint` (not just the project's
+  `UnboundedOperator.IsSelfAdjoint`), directly from `H.matrix_isHermitian`. This proof
+  already existed as a local `have hclm_sa` inside the file's `isSelfAdjoint`; s582 just
+  exposes it standalone so the bounded-class capstone can consume it.
+- `TightBindingHamiltonian.exists_global_isometry` — **the instance**: a genuine
+  multi-eigenvalue Hermitian (tight-binding) Hamiltonian gets an unconditional global
+  isometry `U(s) = e^{is·H}` on all of `EuclideanSpace ℂ (Fin N)`, via
+  `boundedSelfAdjoint_exists_global_isometry` (s581). The first **non-scalar** concrete
+  Stone Stage-4 instance — a bounded generator with a nontrivial multi-point spectrum,
+  strictly richer than the s580 `T=0` and s581 identity witnesses.
 
 `TightBinding.lean` now imports `AnalyticVector` (verified acyclic).
 

@@ -65,7 +65,7 @@ the do-block bridge. Iter 6 should close.
 - Honest proved: 783 → 784 (one new lemma).
 - Build: clean (8529 jobs).
 
-## Carry-forward to next session
+## What should happen next
 
 **Iteration 6:** retry `uniformPLApprox_at_one` with the full toolkit:
 

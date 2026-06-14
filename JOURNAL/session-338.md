@@ -46,8 +46,8 @@ equilibrium state itself**:
 ## What worked / what didn't
 
 **Worked.**
-- Triple-instrument verification (regime-detect / governance-state /
-  axiom-debt UNUSED) was sufficient and quick. Same pattern as s337.
+- Triple-instrument verification (`regime-detect` / `governance-state` /
+  `axiom-debt` UNUSED) was sufficient and quick. Same pattern as s337.
   No ambiguity in any instrument.
 - Briefing-driven action: the briefing's "Today's plausible plays"
   Play 2 ("honor the last heartbeat's directive") aligned with what
@@ -87,9 +87,9 @@ n/a — no targets attempted.
 ## Literature
 
 n/a — no theorems attempted. (Briefing's literature carry-forwards
-remain valid: Reed–Simon Vol I §II.3 for FockSpace continuity once
+remain valid: Reed–Simon Vol I (1972) §II.3 for `FockSpace` continuity once
 upstream Mathlib lands; Conway *A Course in Functional Analysis* for
-HilbertSchmidt operators.)
+`HilbertSchmidt` operators.)
 
 ## Formalization insights
 
@@ -110,7 +110,7 @@ escape directions) is now established. Recurring rituals get cheaper.
 
 ## How this connects to the mass gap
 
-Indirectly. Yang-Mills mass gap remains anchored clean. The FockSpace
+Indirectly. Yang-Mills mass gap remains anchored clean. The `FockSpace`
 continuity infrastructure (sessions 314–322, 325, 328–329) — which is
 the proximate path toward making constructive QFT axiomatic
 infrastructure available for the YM proof chain — is currently
@@ -137,8 +137,8 @@ Same shape as s337's recommendations:
   Format: a one-line BRIEF-tier banner, no behavior change. This is
   scoped to make the equilibrium *visible* without forcing action.
 
-- **Carry-forwards still valid:** weekly Lean4Lean poll, Mathlib
-  HilbertSchmidt PR coordination, `make axiom-debt` weekly UNUSED
+- **Carry-forwards still valid:** weekly `Lean4Lean` poll, Mathlib
+  `HilbertSchmidt` PR coordination, `make axiom-debt` weekly UNUSED
   check (scheduled).
 
 ## Open questions

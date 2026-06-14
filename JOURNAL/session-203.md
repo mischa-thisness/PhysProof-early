@@ -218,7 +218,7 @@ SpacelikeSeparated reduces 81 → 80.
 2. `824fb768` — session 203: gapDetector_agrees — document FALSE
    statement. Agent K. 48 insertions, 12 deletions. Audit only.
 
-## Next session (iteration 5)
+## What should happen next
 
 1. **Audit every `placeholder` / `crude estimate` definition.**
    `grep -rn "placeholder\|crude estimate" PhysProof/` should produce

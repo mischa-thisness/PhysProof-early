@@ -112,16 +112,14 @@ Net: +11 proved, +18 new sorrys from 6 new files, -8 net open sorrys
 - **Weak form instantiation**: When ∀ L, P(L) → ∃ x, Q(x) and goal is ∃ x, Q(x), just instantiate at L=1. Document that the strong form requires constructing the actual limit.
 
 ## Difficulty calibration
-| Sorry | Expected | Actual | Notes |
-|-------|----------|--------|-------|
-| continuousKernel_hs | Medium | Easy | Compact+continuous→bounded is straightforward |
-| hilbertSchmidt_isCompact | Medium | Easy | Fintype shortcut made it 7 lines |
-| asymptotic_freedom_SUN | Hard | Medium | Tendsto chain composition was clean |
-| schwinger_two_point_decay | Hard | Medium | hasMassGap already provides the bound |
-| cluster_expansion (all 3) | Very hard | Medium | Rewrite with abstract polymers admitted proofs |
-| thermodynamic_limit (3) | Very hard | Trivial (weak form) | L=1 instantiation; strong form remains hard |
-| perronFrobenius_simple | Hard | Hard | Decomposed but not closed |
-| compactSelfAdjoint_spectralDecomp | Hard | Hard | Not attempted |
+- `continuousKernel_hilbertSchmidtNorm_finite`: rated Medium, actually Easy — Compact+continuous→bounded is straightforward
+- `hilbertSchmidt_isCompact`: rated Medium, actually Easy — Fintype shortcut made it 7 lines
+- `asymptotic_freedom_SUN`: rated Hard, actually Medium — Tendsto chain composition was clean
+- `schwinger_two_point_decay`: rated Hard, actually Medium — hasMassGap already provides the bound
+- `cluster_expansion` (all 3): rated Very hard, actually Medium — Rewrite with abstract polymers admitted proofs
+- `thermodynamic_limit` (3): rated Very hard, actually Trivial (weak form) — L=1 instantiation; strong form remains hard
+- `perronFrobenius_simpleLargestEigenvalue`: rated Hard, actually Hard — Decomposed but not closed
+- `compactSelfAdjoint_spectralDecomp`: rated Hard, actually Hard — Not attempted
 
 ## Files modified
 - `PhysProof/Analysis/HilbertSchmidt.lean` (273 lines — new)

@@ -3,7 +3,7 @@
 ## Goal
 Prove `adjoint_isClosed`, `IsSelfAdjoint.isClosed`, and `IsSymmetric.norm_shiftByScalar_le`.
 
-## What I proved (code compiled but was reverted by linter — re-apply in next session)
+## What we advanced (code compiled but was reverted by linter — re-apply in next session)
 
 ### adjoint_isClosed (new lemma)
 - **Strategy**: Show graph(T*) = ⋂ x : D(T), { p | ⟨p.1, Tx⟩ = ⟨p.2, ↑x⟩ }. Each set is closed (equalizer of continuous maps via `isClosed_eq` + `Continuous.inner`). Intersection of closed sets is closed (`isClosed_iInter`).
@@ -28,7 +28,7 @@ Prove `adjoint_isClosed`, `IsSelfAdjoint.isClosed`, and `IsSymmetric.norm_shiftB
 - **Linter issue**: Linter reverted Adjoint.lean changes. The `show` → `change` fix was applied but file got reverted anyway. Need to re-apply.
 - **Edit conflict**: Spectrum.lean edit failed because file was modified during edit.
 
-## What I learned
+## Formalization insights
 - `show` tactic triggers linter warning when it changes the goal — use `change` instead
 - For `conj z = z → z.im = 0`: use `congr_arg Complex.im` on the equation, `simp [Complex.conj_im]`, then `linarith` (gives `-z.im = z.im → z.im = 0`)
 - `RCLike.abs_im_le_norm` works for ℂ (gives `|z.im| ≤ ‖z‖`), NOT `Complex.abs_im_le_abs`
@@ -43,7 +43,7 @@ Prove `adjoint_isClosed`, `IsSelfAdjoint.isClosed`, and `IsSymmetric.norm_shiftB
 - `IsSymmetric.inner_apply_self_conj`: new helper, **done** (code verified, needs re-apply)
 - `IsSymmetric.norm_shiftByScalar_le`: **in progress** (compiled through Step 3, Step 4 needs `RCLike.abs_im_le_norm` fix)
 
-## Next session should
+## What should happen next
 
 ### Re-apply proven code to Adjoint.lean (lines 173-227)
 

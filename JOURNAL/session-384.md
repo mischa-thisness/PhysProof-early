@@ -239,9 +239,9 @@ No new sorrys. No conditional-form additions. No silent axiom-discharge.
 
 - `PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean`
   — +192 lines across three commits:
-  - +105 lines (3 helpers: take/drop_thresholds + active_sum_split)
-  - +50 lines (list_range_take_eq + take_at_y_sum_finset)
-  - +37 lines (uniformPLApprox_at_knot_le_pred + docstring)
+  - +105 lines (3 helpers: take/drop_thresholds + `active_sum_split`)
+  - +50 lines (`list_range_take_eq` + `take_at_y_sum_finset`)
+  - +37 lines (`uniformPLApprox_at_knot_le_pred` + docstring)
 - `Claude.Nature.md` — heartbeat 144 prepended (~80 lines)
 - `JOURNAL/session-384.md` — this file
 - `JOURNAL/session-384.svg` — hand-composed (parabola + interpolant +

@@ -20,7 +20,7 @@ prediction below 30"/century). All consistency proofs close
 sorry-free via `norm_num`. Domain `cosmology_gravity` 20 → 23.
 Benchmark 184 → 187 / 53 → 54 files.
 
-## What we changed
+## What we advanced
 
 * **`PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean`**
   (NEW, 279 lines).
@@ -93,7 +93,7 @@ trigger the same trap.
   that prose containing `/-` substrings has broken a build. Worth
   surfacing in `docs/GOTCHAS.md` next iteration.
 
-## Carry-forward to next iteration
+## What should happen next
 
 1. **Continue the relu_squaring path.** General PL-to-2-layer
    encoding remains the leveraged structural target. Iter 1's `_k3`
@@ -113,7 +113,7 @@ trigger the same trap.
    condensed_matter at 22 are the next-smallest non-other domains.
    Both could absorb 3-5 more entries each. Pattern-proven.
 
-## Reference
+## Literature
 
 * `PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean`
   — the new file.

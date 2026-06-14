@@ -3,16 +3,16 @@
 ## Goal
 Close Adjoint.lean, Spectrum.lean resolventSet_isOpen, Semigroup generator.toFun, and expMap. Sweep trivial stubs.
 
-## What I proved
+## What we proved
 - **Adjoint.lean**: ALL 3 remaining sorrys — FILE IS NOW SORRY-FREE
-  - `adjoint.domain_dense` inner sorry: WithLp 2 (H×H) double orthogonal complement + homeomorphProd for closure transfer
+  - `adjoint.domain_dense` inner sorry: `WithLp` 2 (H×H) double orthogonal complement + `homeomorphProd` for closure transfer
   - `hellinger_toeplitz`: closed graph theorem via `LinearMap.continuous_of_seq_closed_graph`
   - `le_adjoint_adjoint`: T ⊆ T** via inner product duality (also fixed IsExtensionOf direction)
 - **Spectrum.lean**: Both sorrys in `resolventSet_isOpen`
   - Degenerate case: ‖R₀‖=0 → R₀=0 → H is Subsingleton → trivial
   - Injectivity: ↑(a-b) = S(↑(a-b)) via map_smul linearity of R₀
-- **Semigroup.lean**: `generator.toFun` — maps x ↦ Classical.choose(limit), linearity via tendsto_nhds_unique + nhdsGT_neBot
-- **MatrixLieGroup.lean**: `expMap` unitarity half (exp(X)·exp(X)†=1) via Matrix.exp_conjTranspose + exp_add_of_commute
+- **Semigroup.lean**: `generator.toFun` — maps x ↦ `Classical.choose`(limit), linearity via `tendsto_nhds_unique` + `nhdsGT_neBot`
+- **MatrixLieGroup.lean**: `expMap` unitarity half (exp(X)·exp(X)†=1) via `Matrix.exp_conjTranspose` + `exp_add_of_commute`
 
 ## What I advanced but didn't complete
 - **expMap det**: det(exp X)=1 blocked by Mathlib TODO (det(exp A)=exp(tr A) not yet formalized)
@@ -37,14 +37,14 @@ Close Adjoint.lean, Spectrum.lean resolventSet_isOpen, Semigroup generator.toFun
 - **Didn't work**: Trivial sweep — opaque types block all FockSpace/OS definitions
 - **Blocked**: det(exp A)=exp(tr A) is a Mathlib TODO, can't prove expMap det=1
 
-## What I learned
+## Formalization insights
 - WithLp 2 (H×H) is the way to get inner product on product spaces in Mathlib
 - `homeomorphProd` transfers between `WithLp 2 (H×H)` and `H×H` topologies
 - `LinearMap.continuous_of_seq_closed_graph` is the practical version of closed graph theorem
 - `set_option maxSynthPendingDepth 8` + `letI IsTopologicalRing` needed for matrix exp instance chain
 - `set_option backward.isDefEq.respectTransparency false` follows Mathlib's MatrixExponential.lean pattern
 
-## Next session should
+## What should happen next
 1. Fill Semigroup.lean `domain_dense` (needs Bochner integral approximate identities)
 2. Close the last sorry in Spectrum.lean `spectrum_eq_union` (closed graph theorem gap)
 3. Attack SpectralMeasure.lean (7 sorrys, 50% complete)

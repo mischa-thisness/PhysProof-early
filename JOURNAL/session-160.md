@@ -33,8 +33,8 @@ Two infrastructure targets: (1) fix PVMIntegration.lean file ordering to elimina
 - **`agreeModInput` insensitivity pattern** — For input-free BF programs, two states that agree on tape/pointer/output produce identical results regardless of inputBuf. Proof: case split on all 7 instruction types for the base case, induction on fuel for composition. Handles loop unrolling automatically via `bfExecOne_preserves_noInput`.
 
 ## Difficulty calibration
-- File reorganization: predicted EASY → confirmed EASY (pure refactoring, ~30 min)
-- `bitmap_nonzero_any_tail` algebraic proof: predicted MEDIUM-HARD → confirmed MEDIUM-HARD (infrastructure complete, fuel bookkeeping remains)
+- File reorganization: rated easy, actually EASY (pure refactoring, ~30 min)
+- `bitmap_nonzero_any_tail` algebraic proof: rated hard, actually hard (infrastructure complete, fuel bookkeeping remains)
 
 ## Literature
 **BF interpreter correctness** — The `agreeModInput` framework is a formalization of the standard compiler optimization principle that "dead inputs don't affect outputs." In denotational semantics, this would be a frame condition; in our operational BF semantics, it requires careful induction over the interpreter's fuel parameter. No standard reference — this is project-specific infrastructure.
@@ -60,7 +60,7 @@ Two parallel advances on the mass gap critical path:
 
 ### Previous predictions
 From session 159:
-- File reorganization: predicted EASY → confirmed EASY
+- File reorganization: rated easy, actually EASY
 - `weighted_stepFun_L2_convergence`: predicted HARD → NOT ATTEMPTED this session (deferred)
 - Sylvester formalization: predicted HARD → NOT ATTEMPTED (deferred)
 

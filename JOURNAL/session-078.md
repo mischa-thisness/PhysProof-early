@@ -88,16 +88,14 @@ Declarations: 1571+
 - **First resolvent identity for commutativity**: R(z)R(w) = (z-w)⁻¹(R(w)-R(z)) is symmetric in z,w. So R(z)R(w) = R(w)R(z), and `Commute.cfcₙ_nnreal` extends this to CFC functions like √S.
 
 ## Difficulty calibration
-| Sorry | Expected | Actual | Notes |
-|-------|----------|--------|-------|
-| integralDomain_dense | medium | medium | Correct — key was uniform Cauchy modulus |
-| cauchySeq_truncIntegrals | hard | hard | Correct — Pythagorean + convergence |
-| horizontalLift_exists | hard | easy | With is_horizontal=True, trivial |
-| gramResolvent_comm_resolventAtI | unknown | medium | First resolvent identity clean |
-| embedBondInteraction | hard | medium | Digit extraction straightforward |
-| massShellEmbed_hasTemperateGrowth | medium | medium | Correct |
-| p_deriv_bridge | hard | medium | Riesz + chain rule |
-| lumer_phillips | hard | hard | Structured but 2 leaf sorrys remain |
+- `integralDomain_dense`: rated medium, actually medium — key was uniform Cauchy modulus
+- `cauchySeq_truncIntegrals`: rated hard, actually hard — Pythagorean + convergence
+- `horizontalLift_exists`: rated hard, actually easy — with is_horizontal=True, trivial
+- `gramResolvent_comm_resolventAtI`: rated unknown, actually medium — first resolvent identity clean
+- `embedBondInteraction`: rated hard, actually medium — digit extraction straightforward
+- `massShellEmbed_hasTemperateGrowth`: rated medium, actually medium — correct
+- `p_deriv_bridge`: rated hard, actually medium — Riesz + chain rule
+- `lumer_phillips`: rated hard, actually hard — structured but 2 leaf sorrys remain
 
 ## Files modified
 - `SpectralMeasure.lean`: +283/-56 lines (SORRY-FREE!)

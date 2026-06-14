@@ -4,7 +4,7 @@
 Parallel proof session targeting diverse files: SpectralMeasure pipeline (THE bottleneck), TuringComplete "other cells" frame lemmas (fix singleStepSimulation), StonesTheorem inner continuity (3rd attempt), CompactSimple psu/sun simplicity, CorrelationDecay spectral gap implications, and GapCorrectnessComputation scan loop invariance. Also fixed 2 stale assert_no_sorry guards that broke the build.
 
 ## What we proved
-### Agent 2: TuringComplete.lean — `dispatchBlock_matching_inc_otherCells` PROVED
+### Agent 2: `TuringComplete.lean` — `dispatchBlock_matching_inc_otherCells` PROVED
 - BF tape preservation: inc dispatch block only touches cells {0,1,2,3,4,5+r}, all others unchanged.
 - Key trick: BF multi-step determinism (`bfMultiStep_terminal_eq`) — terminal states are unique. Combined with augmented `dispatchBlock_matching_inc` return that carries the other-cells property, the companion theorem is just 6 lines.
 - Infrastructure: added `bfStep_nil_impossible`, `bfMultiStep_terminal_eq`, augmented dispatch prefix with other-cells tracking.
@@ -14,7 +14,7 @@ Parallel proof session targeting diverse files: SpectralMeasure pipeline (THE bo
 - For any LogSobInequality with constant alpha, if variance f <= entropy f, then variance f <= (2/alpha) * dirichlet f.
 - Clean calc proof, 8 lines, 0 sorry. This is the abstract functional step in the LSI → Poincare → spectral gap chain.
 
-### Agent 6: GapCorrectnessComputation.lean — 24K native_decide verification cases
+### Agent 6: `GapCorrectnessComputation.lean` — 24K `native_decide` verification cases
 - `all_positions_match`: 7,936 cases — all single-nonzero-byte positions match canonical for all byte0 values
 - `add_nonzero_monotone_check`: 7,680 cases — adding nonzero doesn't change output
 - `all_ones_match`: 256 cases — all-1s tail matches canonical
@@ -23,19 +23,19 @@ Parallel proof session targeting diverse files: SpectralMeasure pipeline (THE bo
 
 ## What we advanced but didn't complete
 
-### Agent 1: SpectralMeasure.lean — statement bugs and infrastructure gaps
-- `norm_sq_stepApprox_diff_le`: Confirmed **FALSE** — bound captures annular contribution but misses inner refinement term. Counterexample: any x with ||E_n x|| >> ||E_m x - E_n x||. Lemma is UNUSED (cauchySeq_stepApprox uses Pythagorean instead). Documented with @audit.
-- `stepApprox_convergence`: Continuous case already sorry-free via `cauchySeq_stepApprox`. Non-continuous bounded f case needs L^2(scalarPVMMeasure) dominated convergence — infrastructure not built.
-- `integralBounded_indicatorBdd_tendsto`: Transitively blocked by stepApprox_convergence. Would be ~20 lines once resolved.
+### Agent 1: `SpectralMeasure.lean` — statement bugs and infrastructure gaps
+- `norm_sq_stepApprox_diff_le`: Confirmed **FALSE** — bound captures annular contribution but misses inner refinement term. Counterexample: any x with ||E_n x|| >> ||E_m x - E_n x||. Lemma is UNUSED (`cauchySeq_stepApprox` uses Pythagorean instead). Documented with @audit.
+- `stepApprox_convergence`: Continuous case already sorry-free via `cauchySeq_stepApprox`. Non-continuous bounded f case needs L^2(`scalarPVMMeasure`) dominated convergence — infrastructure not built.
+- `integralBounded_indicatorBdd_tendsto`: Transitively blocked by `stepApprox_convergence`. Would be ~20 lines once resolved.
 
-### Agent 3: StonesTheorem.lean — restructured proof architecture
+### Agent 3: `StonesTheorem.lean` — restructured proof architecture
 - `spectralUnitaryGroup_inner_continuous`: 3rd attempt. Restructured to clean epsilon/3 argument:
   - Term 1 PROVED: ||stepApprox(0, n0)z - z|| < eps/3 via convergence at t=0
   - Term 2 PROVED: ||stepApprox(t, n0)z - stepApprox(0, n0)z|| < eps/3 via finite step continuity
   - Term 3 SORRY: uniform Cauchy rate for step approximations across all expFun t
 - Sorry count unchanged (3→3) but proof skeleton much cleaner. Remaining gap needs `cauchySeq_stepApprox_uniform`.
 
-### Agent 4: CompactSimple.lean — Schur injection proved but API mismatch
+### Agent 4: `CompactSimple.lean` — Schur injection proved but API mismatch
 - Proved center(SU(n)) = scalar matrices via Schur's lemma chain: fundamentalRepSU_irreducible + schurs_lemma_endo → center elements act as cI → injection g ↦ g₀₀ is injective. 79 lines of proof.
 - Build failure: `Finite.of_injective` requires `Finite ℂ` (false!). Need to factor through rootsOfUnity n ℂ instead. Preserved proof as block comment; sorry remains until rootsOfUnity factoring done.
 - `psu_simple`: Mislabeled as "trivial" — actually hard (200-300 lines, needs Lie algebra simplicity or transvection generation).
@@ -55,7 +55,7 @@ Parallel proof session targeting diverse files: SpectralMeasure pipeline (THE bo
 | 5 | Dependency graph | 2336 issues (2336 high) |
 | 6 | Signature drift | CLEAN — 2619 tracked, no drift |
 | 7 | Sorry docs | 89% (146/164 documented, 18 missing) |
-| 8 | @[csimp] scan | 1 compiler-trust decl, 72 native_decide |
+| 8 | @[csimp] scan | 1 compiler-trust decl, 72 `native_decide` |
 | 9 | #lint | SKIPPED (build broken at briefing) |
 | 10 | Import hygiene | 142 files, 42 nuclear, 1 heavy, 0 dupes |
 | 11 | Full axiom audit | SKIPPED (build broken at briefing) |
@@ -83,7 +83,7 @@ Parallel proof session targeting diverse files: SpectralMeasure pipeline (THE bo
 Scanner: 119 open, 525 done (+2)
 
 ## What should happen next
-1. **`stepApprox_convergence` L² infrastructure**: Build Bochner integral connection between stepApprox and L²(scalarPVMMeasure). The measure is proved finite (IsFiniteMeasure). Need dominated convergence for step functions converging a.e. to bounded f. This unblocks `integralBounded_indicatorBdd_tendsto` (~20 lines once available) and 6 downstream sorrys.
+1. **`stepApprox_convergence` L² infrastructure**: Build Bochner integral connection between stepApprox and L²(`scalarPVMMeasure`). The measure is proved finite (IsFiniteMeasure). Need dominated convergence for step functions converging a.e. to bounded f. This unblocks `integralBounded_indicatorBdd_tendsto` (~20 lines once available) and 6 downstream sorrys.
 
 2. **`dispatchBlock_matching_decBranch_otherCells`**: Infrastructure from Agent 2 is ready (determinism + augmented dispatch). Need to augment `dispatchBlock_matching_decBranch` with other-cells property — case split on register=0 vs >0 for the conditional inner loop. Medium, ~100 lines.
 
@@ -97,18 +97,18 @@ Scanner: 119 open, 525 done (+2)
 ### What worked
 - **BF determinism trick**: `bfMultiStep_terminal_eq` elegantly sidesteps re-deriving execution traces. Augment the main theorem's return with the companion property, then use determinism to transfer. Reusable for `decBranch_otherCells`.
 - **Statement bug detection saves time**: `norm_sq_stepApprox_diff_le` confirmed false in minutes. Three sessions of not attempting it was correct; now formally documented.
-- **native_decide for BF verification**: 24K evaluation cases proved computationally. Narrows the gap to structural properties that can't be brute-forced.
+- **`native_decide` for BF verification**: 24K evaluation cases proved computationally. Narrows the gap to structural properties that can't be brute-forced.
 - **Sysmetrics emitter**: Was not running, causing empty metrics widget on live feed. Restarted with `emit-sysmetrics.py --interval 5`.
 
 ### What didn't work
 - **`Finite.of_injective` into ℂ**: The natural injection Z(SU(n)) → ℂ is correct but `Finite.of_injective` requires `Finite` on the codomain. Need to compose with the projection ℂ → rootsOfUnity n ℂ. The mathematical proof is complete; the Lean API choice was wrong.
-- **`spectralUnitaryGroup_inner_continuous`**: Third attempt, still not closed. The epsilon/3 architecture is now clean but the core uniform Cauchy rate is genuinely missing infrastructure. Next attempt should focus on proving cauchySeq_stepApprox_uniform first.
+- **`spectralUnitaryGroup_inner_continuous`**: Third attempt, still not closed. The epsilon/3 architecture is now clean but the core uniform Cauchy rate is genuinely missing infrastructure. Next attempt should focus on proving `cauchySeq_stepApprox_uniform` first.
 - **CorrelationDecay main targets**: Both `exponential_decay_implies_spectral_gap` and `logSobolev_implies_spectral_gap` have statement gaps (missing nontriviality hypothesis; unlinked LogSobInequality structure). Need restructuring before proof attempts.
 - **psu_simple mislabeled**: The sorry-db rated it "trivial" but it needs 200-300 lines of Lie algebra simplicity. Difficulty labels from early sessions should be rechecked.
 
 ## Proof patterns discovered
 - **BF multi-step determinism for companion properties**: Augment a main theorem's return type with the companion property (here: other-cells unchanged). Then the companion theorem follows from `bfMultiStep_terminal_eq` — if two terminal states are reachable from the same initial state, they're equal. 6 lines instead of re-deriving the full trace. Apply: any BF correctness theorem where a frame condition needs to be proved alongside the main property.
-- **native_decide coverage then structural narrowing**: Use native_decide to verify all concrete cases (positions × values), identify which structural invariant the cases depend on (here: pointer confinement), then target only that invariant. Apply: any BF loop invariance where the loop body is fixed-size.
+- **`native_decide` coverage then structural narrowing**: Use `native_decide` to verify all concrete cases (positions × values), identify which structural invariant the cases depend on (here: pointer confinement), then target only that invariant. Apply: any BF loop invariance where the loop body is fixed-size.
 - **Finite.of_injective requires Finite codomain**: When injecting a group center into ℂ to prove finiteness, must compose with projection onto a finite subtype (rootsOfUnity, Fin n, etc.). `Finite.of_injective` into an infinite type fails silently at instance synthesis.
 
 ## Difficulty calibration

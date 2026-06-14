@@ -218,7 +218,7 @@ future PVM-measure integration argument would have to stand.
 4. `075f2fa5` — session 200: add PVMMeasureIntegration bridge
    (indicator + simpleFun). 149 insertions, new file + import. Agent D.
 
-## Next session (iteration 2)
+## What should happen next
 
 1. **Use the new bridge lemmas.** `scalarMeasure_eq_of_bounded_integrals_agree`
    and `weighted_stepFun_L2_convergence` now have concrete proof paths.

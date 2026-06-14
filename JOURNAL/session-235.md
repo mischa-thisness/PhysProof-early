@@ -18,18 +18,18 @@ open / 661 done. Build clean.
 
 **Three helper lemmas (all sorry-free, ~90 lines):**
 
-1. `creationFun_tprod`: creation on a pure tensor prepends $f$.
+- `creationFun_tprod`: creation on a pure tensor prepends $f$.
    $$\text{creationFun}\ f\ n\ (\otimes_s g) = \otimes_s (\text{Fin.cons}\ f\ g)$$
    Proof: `AddCon.lift_mk'` + `PiTensorProduct.lift.tprod` +
    `creationMultilinear.curryLeft_apply`. 21 lines.
 
-2. `annihilationFun_tprod`: annihilation on a pure tensor is the sum of
+- `annihilationFun_tprod`: annihilation on a pure tensor is the sum of
    contractions at each position.
    $$\text{annihilationFun}\ f\ n\ (\otimes_s k) = \sum_{j : \text{Fin}(n+1)} \langle f, k_j\rangle \cdot \otimes_s (k \circ \text{succAbove}\ j)$$
    Proof: same lift + the existing `annihilationMultilinear = Σ contractionAtJ`
    unfolding. 20 lines.
 
-3. `bosonSectorInner_tprod_tprod`: the n-particle bosonic inner product on
+- `bosonSectorInner_tprod_tprod`: the n-particle bosonic inner product on
    pure tensors equals the Gram permanent.
    $$\langle \otimes_s g, \otimes_s k\rangle_{S^n} = \text{perm}(\langle g_i, k_j\rangle)$$
    Split on $n$: for $n = 0$ via `bosonZeroInner` + `symZeroToℂ_tprod` + empty
@@ -128,7 +128,7 @@ the plumbing is load-bearing.
   reflection notes this more broadly: experiments should be cheap and revert
   cleanly.
 
-## Next session
+## What should happen next
 
 **Option 1: Tackle the instance rewrite.** Path A above (~50 lines, medium
 risk). This unblocks `annihilationComponent_adjoint`, `creation_adjoint`,
@@ -147,7 +147,7 @@ the Eriksson 2602.0117v2 paper specifies 29 tests for constructive 4D YM mass
 gap. Running this against PhysProof's current state would surface concrete
 next-phase targets outside the FockSpace typeclass morass.
 
-## Status changes
+## Sorry status changes
 
 - Sorry count: 26 open / 661 done (unchanged).
 - Axiom count: 37 → 38 (+1: `bosonGramPerm_cons_laplace`, Level 2 Mathlib debt).
@@ -155,7 +155,7 @@ next-phase targets outside the FockSpace typeclass morass.
 - Infrastructure lines: +205 in FockSpace.lean.
 - Build: clean.
 
-## References
+## Literature
 
 - Reed & Simon, *Methods of Modern Mathematical Physics, Vol. II*, §X.7
 - Marcus & Minc, *A Survey of Matrix Theory and Matrix Inequalities*, §II.2

@@ -57,10 +57,10 @@ all linting passed.
 
 ## Difficulty calibration
 
-TRIVIAL–EASY. Built first try, zero debug cycles — the only iteration of the run with no
-fixes. The recon-first habit (pinning `isClosed_le`/`isClosed_eq`/`Set.setOf_or` before
-writing) plus the fact that the heavy lifting was already banked in s606 made this a clean
-read-off.
+- `isClosed_gap_set` / `diagOnBasis_spectral_gap`: rated trivial, actually trivial — built
+first try, zero debug cycles, the only iteration of the run with no fixes. The recon-first
+habit (pinning `isClosed_le`/`isClosed_eq`/`Set.setOf_or` before writing) plus the fact that
+the heavy lifting was already banked in s606 made this a clean read-off.
 
 ## Literature
 

@@ -30,7 +30,7 @@ Bootstrap the full PhysProof project skeleton (Phase 0) and prove initial sorry'
 - **Didn't work**: Trying to prove theorems that depend on sorry'd definitions (adjoint)
 - **Didn't work**: `split` tactic on `Matrix.of` — need `diagonal_apply` to unfold first
 
-## What I learned
+## Formalization insights
 - Mathlib v4.29.0-rc6 has renamed `SmoothManifoldWithCorners` → `IsManifold`, `TopologicalGroup` → `IsTopologicalGroup`
 - `Matrix.diagonal` unfolds to `Matrix.of` which `split` can't handle — use `diagonal_apply` lemma first
 - For `Group` instances, `mul_left_inv` is now `inv_mul_cancel`
@@ -49,7 +49,7 @@ Bootstrap the full PhysProof project skeleton (Phase 0) and prove initial sorry'
 - `minkowskiMetric_sq_eq_one`: open → done
 - Total: 322 open, 3 done
 
-## Next session should
+## What should happen next
 1. **Prove `adjoint.toFun`** — define T*y via Riesz representation. This unblocks `IsSelfAdjoint.isSymmetric`, `IsSelfAdjoint.isClosed`, and all downstream spectral theory.
 2. **Prove `adjoint.domain_dense`** — show D(T*) is dense (needs closability assumption or weaker statement).
 3. **Prove `ext`** in Basic.lean — needs careful dependent type handling (Submodule equality → LinearMap heq).

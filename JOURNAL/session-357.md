@@ -74,11 +74,11 @@ The RHS is exactly the natural pos-neg ReLU decomposition that a 2-layer MLP can
 
 ## Difficulty calibration
 
-Estimated math identity at ~50 LOC, actual ~50 LOC. Calibration good.
+Predicted math identity at ~50 LOC, actual ~50 LOC. Calibration good.
 
-Estimated K=1 sanity bridge at ~10 LOC, actual ~25 LOC — underestimated the boilerplate around hypothesis-elaboration for the `hterms` argument and the `simp only [List.map_cons, ...]` step. Calibration mild miss.
+Predicted K=1 sanity bridge at ~10 LOC, actual ~25 LOC — underestimated the boilerplate around hypothesis-elaboration for the `hterms` argument and the `simp only [List.map_cons, ...]` step. Calibration mild miss.
 
-Estimated K=2 sanity bridge at ~25 LOC, actual ~30 LOC — close. Numeral-form mismatch cost one rebuild but didn't blow scope.
+Predicted K=2 sanity bridge at ~25 LOC, actual ~30 LOC — close. Numeral-form mismatch cost one rebuild but didn't blow scope.
 
 Total iteration: ~3 commits, ~115 LOC of new sorry-free Lean, three rebuild-fix cycles (mul_add scope, List.mem_cons_self term-vs-function, numeral form). Smaller than the carry-forward's "encoding theorem ~100–200 LOC" estimate because I stopped at the math identity rather than the full matrix-form construction.
 
@@ -121,7 +121,7 @@ Sessions 354 (plReluSum + uniformPLApprox scaffolding), 355 (`_one_eq` bridge), 
 
 The shape of the multi-session arc: the scaffolding accumulates without closing the headline yet, but each layer is solid and reusable. The matrix-form encoding (next iteration's natural target) builds on top of this layer.
 
-## Next session
+## What should happen next
 
 The natural next pieces are independent and either could land first:
 
@@ -133,7 +133,7 @@ The natural next pieces are independent and either could land first:
 
 If a single multi-hour session is available, all three together close the headline. If iterating, (1) before (2) — the matrix-form encoding gives concrete scaffolding the error bound can target.
 
-## Self-audit
+## Session audit
 
 - All three commits land sorry-free. Build clean (8294 jobs).
 - No new axioms introduced. Used Mathlib's `mul_max_of_nonneg` (Level 1 trust).

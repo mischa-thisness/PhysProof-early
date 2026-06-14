@@ -41,12 +41,12 @@ In `DiagonalOperatorSpectrum.lean` (+2, axiom-free):
 
 ## Difficulty calibration
 
-Predicted: a ~15-line one-lemma polish. Actual: matched, modulo the recurring
+Predicted a ~15-line one-lemma polish, actual matched, modulo the recurring
 `_root_.IsClosed` namespace trap and the `Isometry.isClosedEmbedding` arity.
 
 ## Literature
 
-- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics II*, X.39 — the
+- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics II* (1975), X.39 — the
   number operator's spectrum is the (closed) set `{0, 1, 2, …}`; here that
   closedness is what turns `closure ℕ` into `ℕ`.
 

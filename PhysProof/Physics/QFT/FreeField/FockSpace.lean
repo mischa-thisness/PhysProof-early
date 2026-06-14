@@ -5117,8 +5117,9 @@ private lemma annihilation_memℓp_of_finite (f : h) (Ψ : BoseFockSpace h) (N :
     for `f = g ≠ 0`. The unrestricted identity is refutable; only the
     finite-particle form below is true. The fermionic CAR (`car`) does NOT have
     this problem: fermionic creation/annihilation are bounded by `‖f‖` uniformly
-    (Pauli exclusion; `fermionicCreationComponent_bounded`), so their `dite` bad
-    branch is unreachable and `car_axiom` stays sound. The
+    (Pauli exclusion; `fermionicCreationComponent_norm_le`), so their `dite` bad
+    branch is unreachable and `car` is a genuine theorem on ALL of `lp²`
+    (discharged s654, no domain restriction). The
     commutator-vs-anticommutator sign is the root cause of the asymmetry
     (boson `+‖a(f)ψ‖²` unbounded vs fermion `−` cross-term capped at `‖f‖`).
 
@@ -5395,17 +5396,18 @@ noncomputable def fermionicAnnihilationComponent (f : h) (n : ℕ) :
 
 Fermionic analogue of the Boson `creationComponent_bounded` /
 `annihilationComponent_bounded` in `FockSpaceContinuityHarness.lean`.
-The Fermion side has historically tracked its non-trivial structural
-content via Mathlib-debt axioms (`car_axiom` in FermiFockSpace below,
-which remains SOUND — see its docstring). The Boson side lost two such
-axioms in sessions 650-651: `creation_adjoint_axiom` (s650) and `ccr_axiom`
-(s651) were both found FALSE — they asserted universal identities over the
-extension-by-zero of the *unbounded* bosonic operators, refutable by a
-domain-escaping state. `creation_adjoint` was replaced by a proved,
-domain-restricted theorem; `ccr` by an honest finite-particle-domain
-`sorry`. The fermionic `car_axiom` does NOT fall to the same probe:
-fermionic creation/annihilation are bounded by `‖f‖` uniformly (Pauli
-exclusion), so their `dite` bad branch is unreachable.
+The Fermion side historically tracked its non-trivial structural
+content via the Mathlib-debt axiom `car_axiom` (in FermiFockSpace below) —
+which was SOUND, and was **DISCHARGED to a genuine theorem in session 654**
+(`car`; see its docstring). The Boson side lost two such axioms in sessions
+650-651: `creation_adjoint_axiom` (s650) and `ccr_axiom` (s651) were both
+found FALSE — they asserted universal identities over the extension-by-zero
+of the *unbounded* bosonic operators, refutable by a domain-escaping state.
+`creation_adjoint` was replaced by a proved, domain-restricted theorem; `ccr`
+by a genuine finite-particle-domain theorem (s653). The fermionic CAR did NOT
+fall to the same probe: fermionic creation/annihilation are bounded by `‖f‖`
+uniformly (Pauli exclusion), so their `dite` bad branch is unreachable — which
+is exactly why `car` holds on ALL of `lp²`, no domain restriction.
 Boundedness of the fermionic component maps follows the same pattern:
 the result is well-known (Reed-Simon Vol. II Ch. X.7, "fermionic
 creation and annihilation are bounded operators with norm ‖f‖") but
@@ -6225,21 +6227,29 @@ theorem fermionicCreationComponent_bounded
   | 0 => exact fermionicCreationComponent_bounded_sector_zero_proven h f
   | n + 1 => exact fermionicCreationComponent_bounded_sector_succ_proven h f n
 
+/-- **Pointwise sharp bound** `‖c†(f) ψ‖ ≤ ‖f‖ · ‖ψ‖` for fermionic creation, with
+    the uniform-in-`n` constant `‖f‖` (Reed-Simon Vol. II X.7 Thm X.41). Session 654:
+    the pointwise (non-existential) form, so the CAR Fock-level discharge can use the
+    constant uniformly across all sectors (a per-sector `dite`-branch summability
+    argument cannot consume the existential's hidden `C`). Just the per-sector
+    `_proven` bounds, matched on `n`. -/
+private lemma fermionicCreationComponent_norm_le
+    (f : h) (n : ℕ) (ψ : FermionNParticleSpaceAlg h n) :
+    ‖fermionicCreationComponent h f n ψ‖ ≤ ‖f‖ * ‖ψ‖ := by
+  match n with
+  | 0 => exact fermionicCreationComponent_bounded_sector_zero_proven h f ψ
+  | k + 1 => exact fermionicCreationComponent_bounded_sector_succ_proven h f k ψ
+
 /-! ### Annihilation bound via adjoint reduction (session 333). -/
 
-/-- **THEOREM (session 333, retires axiom):** boundedness of fermionic
-    annihilation component map. Sharp bound `‖f‖` follows from the same
-    CAR identity (which is symmetric in c, c*) but at the n+1 → n direction.
-    Derivation: `‖c(f) ψ‖² = re ⟨c(f) ψ, c(f) ψ⟩ = re ⟨c*(f) (c(f) ψ), ψ⟩ ≤ ‖c*(f) (c(f) ψ)‖ · ‖ψ‖`
-    Then by Stage 6b applied to `c(f) ψ`: `‖c*(f) (c(f) ψ)‖ ≤ ‖f‖ · ‖c(f) ψ‖`,
-    so `‖c(f) ψ‖² ≤ ‖f‖ · ‖c(f) ψ‖ · ‖ψ‖`. If `‖c(f) ψ‖ > 0`, divide to get
-    `‖c(f) ψ‖ ≤ ‖f‖ · ‖ψ‖`; if `= 0`, trivially `≤ ‖f‖ · ‖ψ‖`. -/
-theorem fermionicAnnihilationComponent_bounded
-    (f : h) (n : ℕ) :
-    ∃ C : ℝ, ∀ ψ : FermionNParticleSpaceAlg h (n + 1),
-      ‖fermionicAnnihilationComponent h f n ψ‖ ≤ C * ‖ψ‖ := by
-  refine ⟨‖f‖, ?_⟩
-  intro ψ
+/-- **Pointwise sharp bound** `‖c(f) ψ‖ ≤ ‖f‖ · ‖ψ‖` for fermionic annihilation,
+    with the uniform-in-`n` constant `‖f‖` (Reed-Simon Vol. II X.7 Thm X.41). Session
+    654: extracted from the existential `fermionicAnnihilationComponent_bounded` (which
+    hides `C`) so the CAR Fock-level discharge can use the constant uniformly across all
+    sectors. The proof is the session-333 adjoint-reduction derivation, unchanged. -/
+private lemma fermionicAnnihilationComponent_norm_le
+    (f : h) (n : ℕ) (ψ : FermionNParticleSpaceAlg h (n + 1)) :
+    ‖fermionicAnnihilationComponent h f n ψ‖ ≤ ‖f‖ * ‖ψ‖ := by
   -- ‖c(f) ψ‖² = re ⟨c(f) ψ, c(f) ψ⟩ = re ⟨c*(f) (c(f) ψ), ψ⟩  (Stage 4b adjoint backwards)
   -- The Stage 4b adjoint is: ⟨c*(f) ξ, η⟩ = ⟨ξ, c(f) η⟩ for ξ : Λ^k, η : Λ^(k+1).
   -- Apply with ξ = c(f) ψ : Λ^n, η = ψ : Λ^(n+1):
@@ -6307,6 +6317,16 @@ theorem fermionicAnnihilationComponent_bounded
         exact h_sq_le
       exact (mul_le_mul_iff_of_pos_left h_pos).mp h_lhs_eq
     exact this
+
+/-- **THEOREM (session 333, retires axiom; existential form):** boundedness of the
+    fermionic annihilation component map. Delegates to the pointwise sharp bound
+    `fermionicAnnihilationComponent_norm_le` (session 654 extraction). Replaces the
+    s329 Mathlib-debt axiom `fermionicAnnihilationComponent_bounded_axiom`. -/
+theorem fermionicAnnihilationComponent_bounded
+    (f : h) (n : ℕ) :
+    ∃ C : ℝ, ∀ ψ : FermionNParticleSpaceAlg h (n + 1),
+      ‖fermionicAnnihilationComponent h f n ψ‖ ≤ C * ‖ψ‖ :=
+  ⟨‖f‖, fun ψ => fermionicAnnihilationComponent_norm_le h f n ψ⟩
 
 -- Axioms `fermionicCreationComponent_bounded_axiom` and
 -- `fermionicAnnihilationComponent_bounded_axiom` (s329) RETIRED in session 333
@@ -6714,6 +6734,233 @@ theorem car_vacuum (f g : h) :
     exact smul_zero _
 
 
+/-! ### CAR discharge (session 654): Fock-level lift of the sector CAR.
+
+`car_axiom` (s239) is SOUND (uniform `‖f‖` bound, Pauli) but was never discharged.
+With `fermionicCreationComponent_norm_le` / `fermionicAnnihilationComponent_norm_le`
+(the uniform pointwise bounds) and the algebraic sector CAR `car_sector_graded`
+(s333) in hand, the discharge mirrors the bosonic `ccr` (s653) three-layer template
+— *except* the finite-particle hypothesis is dropped: because the fermionic
+operators are uniformly `‖f‖`-bounded, every `dite (Memℓp …)` takes its good branch
+on ALL of `lp²`, not just finite-particle states. Three layers:
+
+1. **Uniform completion bound** (`fermionic{Creation,Annihilation}H_norm_le`):
+   `‖·‖ ≤ ‖f‖·‖y‖` on the completion operators, by `Completion.induction_on` +
+   `completion_apply_coe` + `norm_coe` + the s333 component bounds.
+2. **Memℓp on all of `lp²`** (`fermi_{creation,annihilation}_memℓp`): the image
+   sequence is square-summable by `memℓp_gen` + domination against `‖f‖²·‖Ψₙ‖²`.
+3. **Sector CAR on the completion** (`car_sectorH_{zero,succ}`): the general-`f,g`
+   algebraic sector CAR (`car_sectorAlg_*`, from `car_sector_graded`) lifted through
+   the completion (the `ccr_sectorH_*` idiom). Then `car` assembles sector-by-sector. -/
+
+/-- **Uniform completion bound, creation.** `‖c†(f) y‖ ≤ ‖f‖·‖y‖` on the
+    Hilbert-completion sector operator (uniform in the sector index — Pauli). -/
+private lemma fermionicCreationH_norm_le (f : h) (n : ℕ) (y : FermionNParticleSpace h n) :
+    ‖fermionicCreationH h f n y‖ ≤ ‖f‖ * ‖y‖ := by
+  refine UniformSpace.Completion.induction_on y
+    (isClosed_le (fermionicCreationH h f n).continuous.norm
+      (continuous_const.mul continuous_norm)) (fun a => ?_)
+  rw [show fermionicCreationH h f n ((a : FermionNParticleSpaceAlg h n) :
+        UniformSpace.Completion (FermionNParticleSpaceAlg h n))
+      = ((fermionicCreationComponentL h f n a : FermionNParticleSpaceAlg h (n + 1)) :
+          UniformSpace.Completion (FermionNParticleSpaceAlg h (n + 1)))
+    from (fermionicCreationComponentL h f n).completion_apply_coe a]
+  -- flip the goal's norm instance from `FermionNParticleSpace` to `Completion` (defeq)
+  -- so `norm_coe` matches the coercion's norm.
+  change ‖((fermionicCreationComponentL h f n a : FermionNParticleSpaceAlg h (n + 1)) :
+        UniformSpace.Completion (FermionNParticleSpaceAlg h (n + 1)))‖
+      ≤ ‖f‖ * ‖((a : FermionNParticleSpaceAlg h n) :
+        UniformSpace.Completion (FermionNParticleSpaceAlg h n))‖
+  rw [UniformSpace.Completion.norm_coe, UniformSpace.Completion.norm_coe]
+  exact fermionicCreationComponent_norm_le h f n a
+
+/-- **Uniform completion bound, annihilation.** `‖c(f) y‖ ≤ ‖f‖·‖y‖`. -/
+private lemma fermionicAnnihilationH_norm_le (f : h) (n : ℕ)
+    (y : FermionNParticleSpace h (n + 1)) :
+    ‖fermionicAnnihilationH h f n y‖ ≤ ‖f‖ * ‖y‖ := by
+  refine UniformSpace.Completion.induction_on y
+    (isClosed_le (fermionicAnnihilationH h f n).continuous.norm
+      (continuous_const.mul continuous_norm)) (fun a => ?_)
+  rw [show fermionicAnnihilationH h f n ((a : FermionNParticleSpaceAlg h (n + 1)) :
+        UniformSpace.Completion (FermionNParticleSpaceAlg h (n + 1)))
+      = ((fermionicAnnihilationComponentL h f n a : FermionNParticleSpaceAlg h n) :
+          UniformSpace.Completion (FermionNParticleSpaceAlg h n))
+    from (fermionicAnnihilationComponentL h f n).completion_apply_coe a]
+  -- flip the goal's norm instance from `FermionNParticleSpace` to `Completion` (defeq).
+  change ‖((fermionicAnnihilationComponentL h f n a : FermionNParticleSpaceAlg h n) :
+        UniformSpace.Completion (FermionNParticleSpaceAlg h n))‖
+      ≤ ‖f‖ * ‖((a : FermionNParticleSpaceAlg h (n + 1)) :
+        UniformSpace.Completion (FermionNParticleSpaceAlg h (n + 1)))‖
+  rw [UniformSpace.Completion.norm_coe, UniformSpace.Completion.norm_coe]
+  exact fermionicAnnihilationComponent_norm_le h f n a
+
+/-- **Memℓp on all of `lp²`, creation.** The creation component sequence of ANY
+    `Ψ ∈ F₋(h)` is square-summable — uniform boundedness, no finite-particle
+    hypothesis (contrast the bosonic `creation_memℓp_of_finite`). -/
+private lemma fermi_creation_memℓp (g : h) (Ψ : FermiFockSpace h) :
+    Memℓp (fun n => match n with
+      | 0 => (0 : FermionNParticleSpace h 0)
+      | k + 1 => fermionicCreationH h g k (Ψ.1 k)) 2 := by
+  apply memℓp_gen
+  have hq : (0 : ℝ) < (2 : ENNReal).toReal := by norm_num
+  have hΨsum : Summable (fun n => ‖Ψ.1 n‖ ^ (2 : ENNReal).toReal) :=
+    (lp.memℓp Ψ).summable hq
+  have hmaj : Summable (fun n => match n with
+      | 0 => (0 : ℝ)
+      | k + 1 => ‖g‖ ^ (2 : ENNReal).toReal * ‖Ψ.1 k‖ ^ (2 : ENNReal).toReal) := by
+    refine (summable_nat_add_iff 1).mp ?_
+    exact hΨsum.mul_left _
+  refine Summable.of_nonneg_of_le (fun n => Real.rpow_nonneg (norm_nonneg _) _)
+    (fun n => ?_) hmaj
+  match n with
+  | 0 =>
+    show ‖(0 : FermionNParticleSpace h 0)‖ ^ (2 : ENNReal).toReal ≤ (0 : ℝ)
+    rw [norm_zero, Real.zero_rpow hq.ne']
+  | k + 1 =>
+    show ‖fermionicCreationH h g k (Ψ.1 k)‖ ^ (2 : ENNReal).toReal
+        ≤ ‖g‖ ^ (2 : ENNReal).toReal * ‖Ψ.1 k‖ ^ (2 : ENNReal).toReal
+    calc ‖fermionicCreationH h g k (Ψ.1 k)‖ ^ (2 : ENNReal).toReal
+        ≤ (‖g‖ * ‖Ψ.1 k‖) ^ (2 : ENNReal).toReal :=
+          Real.rpow_le_rpow (norm_nonneg _) (fermionicCreationH_norm_le h g k (Ψ.1 k)) hq.le
+      _ = ‖g‖ ^ (2 : ENNReal).toReal * ‖Ψ.1 k‖ ^ (2 : ENNReal).toReal :=
+          Real.mul_rpow (norm_nonneg _) (norm_nonneg _)
+
+/-- **Memℓp on all of `lp²`, annihilation.** -/
+private lemma fermi_annihilation_memℓp (f : h) (Ψ : FermiFockSpace h) :
+    Memℓp (fun n => fermionicAnnihilationH h f n (Ψ.1 (n + 1))) 2 := by
+  apply memℓp_gen
+  have hq : (0 : ℝ) < (2 : ENNReal).toReal := by norm_num
+  have hΨsum : Summable (fun n => ‖Ψ.1 n‖ ^ (2 : ENNReal).toReal) :=
+    (lp.memℓp Ψ).summable hq
+  have htail : Summable (fun n => ‖Ψ.1 (n + 1)‖ ^ (2 : ENNReal).toReal) :=
+    hΨsum.comp_injective (add_left_injective 1)
+  have hmaj : Summable (fun n =>
+      ‖f‖ ^ (2 : ENNReal).toReal * ‖Ψ.1 (n + 1)‖ ^ (2 : ENNReal).toReal) := htail.mul_left _
+  refine Summable.of_nonneg_of_le (fun n => Real.rpow_nonneg (norm_nonneg _) _)
+    (fun n => ?_) hmaj
+  calc ‖fermionicAnnihilationH h f n (Ψ.1 (n + 1))‖ ^ (2 : ENNReal).toReal
+      ≤ (‖f‖ * ‖Ψ.1 (n + 1)‖) ^ (2 : ENNReal).toReal :=
+        Real.rpow_le_rpow (norm_nonneg _)
+          (fermionicAnnihilationH_norm_le h f n (Ψ.1 (n + 1))) hq.le
+    _ = ‖f‖ ^ (2 : ENNReal).toReal * ‖Ψ.1 (n + 1)‖ ^ (2 : ENNReal).toReal :=
+        Real.mul_rpow (norm_nonneg _) (norm_nonneg _)
+
+/-- **General-`f,g` algebraic sector CAR, sector 0.** Generalizes `fermion_car_sector_zero`
+    (the `f = g` case) — the second anticommutator term vanishes at sector 0. -/
+private lemma car_sectorAlg_zero (f g : h) (x : FermionNParticleSpaceAlg h 0) :
+    fermionicAnnihilationComponent h f 0 (fermionicCreationComponent h g 0 x)
+      = (inner (𝕜 := ℂ) f g : ℂ) • x := by
+  refine Subtype.ext ?_
+  have h_car := car_sector_graded h f g 0 x
+  have h_zero : CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap)
+      ((x : ↥(⋀[ℂ]^0 h)).val : ExteriorAlgebra ℂ h) = 0 := by
+    have h_top : (⋀[ℂ]^0 h : Submodule ℂ (ExteriorAlgebra ℂ h)) = 1 := pow_zero _
+    have h_mem : (x : ↥(⋀[ℂ]^0 h)).val ∈ (1 : Submodule ℂ (ExteriorAlgebra ℂ h)) := by
+      rw [← h_top]; exact x.prop
+    rw [Submodule.one_eq_span] at h_mem
+    obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp h_mem
+    rw [← hc, LinearMap.map_smul, CliffordAlgebra.contractLeft_one]
+    simp
+  rw [h_zero, mul_zero, add_zero] at h_car
+  rw [h_car]
+  -- bridge the `FermionNParticleSpaceAlg` instance diamond: `↑(c • x) = c • ↑x`
+  congr 1
+
+/-- **General-`f,g` algebraic sector CAR, sector `m+1`.** Generalizes
+    `fermion_car_sector_succ` — the full anticommutator
+    `c(f) c†(g) + c†(g) c(f) = ⟨f,g⟩` on `Λ^{m+1}(h)`. -/
+private lemma car_sectorAlg_succ (f g : h) (m : ℕ) (x : FermionNParticleSpaceAlg h (m + 1)) :
+    fermionicAnnihilationComponent h f (m + 1) (fermionicCreationComponent h g (m + 1) x)
+    + fermionicCreationComponent h g m (fermionicAnnihilationComponent h f m x)
+      = (inner (𝕜 := ℂ) f g : ℂ) • x := by
+  refine Subtype.ext ?_
+  have h_car := car_sector_graded h f g (m + 1) x
+  have h_second : (ExteriorAlgebra.ι ℂ : h →ₗ[ℂ] ExteriorAlgebra ℂ h) g *
+        CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap)
+          ((x : ↥(⋀[ℂ]^(m + 1) h)).val : ExteriorAlgebra ℂ h) =
+      ((fermionicCreationComponent h g m (fermionicAnnihilationComponent h f m x) :
+        ↥(⋀[ℂ]^(m + 1) h)).val : ExteriorAlgebra ℂ h) := rfl
+  rw [h_second] at h_car
+  show ((fermionicAnnihilationComponent h f (m + 1)
+        (fermionicCreationComponent h g (m + 1) x) : ↥(⋀[ℂ]^(m + 1) h)).val :
+        ExteriorAlgebra ℂ h) +
+      ((fermionicCreationComponent h g m (fermionicAnnihilationComponent h f m x) :
+        ↥(⋀[ℂ]^(m + 1) h)).val : ExteriorAlgebra ℂ h) = _
+  rw [h_car]
+  -- bridge the `FermionNParticleSpaceAlg` instance diamond: `↑(c • x) = c • ↑x`
+  congr 1
+
+/-- **Sector CAR on the completion, sector 0.** -/
+private lemma car_sectorH_zero (f g : h) (y : FermionNParticleSpace h 0) :
+    fermionicAnnihilationH h f 0 (fermionicCreationH h g 0 y)
+      = (inner (𝕜 := ℂ) f g : ℂ) • y := by
+  refine UniformSpace.Completion.induction_on y ?_ (fun a => ?_)
+  · exact isClosed_eq
+      ((fermionicAnnihilationH h f 0).continuous.comp (fermionicCreationH h g 0).continuous)
+      (continuous_const.smul continuous_id)
+  · rw [show fermionicCreationH h g 0 ((a : FermionNParticleSpaceAlg h 0) :
+            UniformSpace.Completion (FermionNParticleSpaceAlg h 0))
+          = ((fermionicCreationComponentL h g 0 a : FermionNParticleSpaceAlg h 1) :
+              UniformSpace.Completion (FermionNParticleSpaceAlg h 1))
+        from (fermionicCreationComponentL h g 0).completion_apply_coe a,
+        show fermionicAnnihilationH h f 0
+            ((fermionicCreationComponentL h g 0 a : FermionNParticleSpaceAlg h 1) :
+              UniformSpace.Completion (FermionNParticleSpaceAlg h 1))
+          = ((fermionicAnnihilationComponentL h f 0 (fermionicCreationComponentL h g 0 a) :
+              FermionNParticleSpaceAlg h 0) :
+              UniformSpace.Completion (FermionNParticleSpaceAlg h 0))
+        from (fermionicAnnihilationComponentL h f 0).completion_apply_coe
+          (fermionicCreationComponentL h g 0 a),
+        show fermionicAnnihilationComponentL h f 0 (fermionicCreationComponentL h g 0 a)
+          = (inner (𝕜 := ℂ) f g : ℂ) • a from car_sectorAlg_zero h f g a]
+    exact UniformSpace.Completion.coe_smul (inner (𝕜 := ℂ) f g) a
+
+/-- **Sector CAR on the completion, sector `m+1`.** -/
+private lemma car_sectorH_succ (f g : h) (m : ℕ) (y : FermionNParticleSpace h (m + 1)) :
+    fermionicAnnihilationH h f (m + 1) (fermionicCreationH h g (m + 1) y)
+    + fermionicCreationH h g m (fermionicAnnihilationH h f m y)
+    = (inner (𝕜 := ℂ) f g : ℂ) • y := by
+  refine UniformSpace.Completion.induction_on y ?_ (fun a => ?_)
+  · exact isClosed_eq
+      (((fermionicAnnihilationH h f (m + 1)).continuous.comp
+          (fermionicCreationH h g (m + 1)).continuous).add
+        ((fermionicCreationH h g m).continuous.comp (fermionicAnnihilationH h f m).continuous))
+      (continuous_const.smul continuous_id)
+  · rw [show fermionicCreationH h g (m + 1) ((a : FermionNParticleSpaceAlg h (m + 1)) :
+            UniformSpace.Completion (FermionNParticleSpaceAlg h (m + 1)))
+          = ((fermionicCreationComponentL h g (m + 1) a : FermionNParticleSpaceAlg h (m + 2)) :
+              UniformSpace.Completion (FermionNParticleSpaceAlg h (m + 2)))
+        from (fermionicCreationComponentL h g (m + 1)).completion_apply_coe a,
+        show fermionicAnnihilationH h f (m + 1)
+            ((fermionicCreationComponentL h g (m + 1) a : FermionNParticleSpaceAlg h (m + 2)) :
+              UniformSpace.Completion (FermionNParticleSpaceAlg h (m + 2)))
+          = ((fermionicAnnihilationComponentL h f (m + 1)
+              (fermionicCreationComponentL h g (m + 1) a) :
+              FermionNParticleSpaceAlg h (m + 1)) :
+              UniformSpace.Completion (FermionNParticleSpaceAlg h (m + 1)))
+        from (fermionicAnnihilationComponentL h f (m + 1)).completion_apply_coe
+          (fermionicCreationComponentL h g (m + 1) a),
+        show fermionicAnnihilationH h f m ((a : FermionNParticleSpaceAlg h (m + 1)) :
+              UniformSpace.Completion (FermionNParticleSpaceAlg h (m + 1)))
+          = ((fermionicAnnihilationComponentL h f m a : FermionNParticleSpaceAlg h m) :
+              UniformSpace.Completion (FermionNParticleSpaceAlg h m))
+        from (fermionicAnnihilationComponentL h f m).completion_apply_coe a,
+        show fermionicCreationH h g m
+            ((fermionicAnnihilationComponentL h f m a : FermionNParticleSpaceAlg h m) :
+              UniformSpace.Completion (FermionNParticleSpaceAlg h m))
+          = ((fermionicCreationComponentL h g m (fermionicAnnihilationComponentL h f m a) :
+              FermionNParticleSpaceAlg h (m + 1)) :
+              UniformSpace.Completion (FermionNParticleSpaceAlg h (m + 1)))
+        from (fermionicCreationComponentL h g m).completion_apply_coe
+          (fermionicAnnihilationComponentL h f m a)]
+    erw [← UniformSpace.Completion.coe_add
+          (fermionicAnnihilationComponentL h f (m + 1) (fermionicCreationComponentL h g (m + 1) a))
+          (fermionicCreationComponentL h g m (fermionicAnnihilationComponentL h f m a))]
+    rw [show fermionicAnnihilationComponentL h f (m + 1) (fermionicCreationComponentL h g (m + 1) a)
+          + fermionicCreationComponentL h g m (fermionicAnnihilationComponentL h f m a)
+          = (inner (𝕜 := ℂ) f g : ℂ) • a from car_sectorAlg_succ h f g m a]
+    exact UniformSpace.Completion.coe_smul (inner (𝕜 := ℂ) f g) a
+
 /-- **Mathlib debt axiom (session 239):** Canonical Anti-Commutation Relations
     on the fermionic Fock space `F_−(h)`.
 
@@ -6728,44 +6975,73 @@ theorem car_vacuum (f g : h) :
     **SOUND, unlike the bosonic CCR (session 651 sweep).** The boson
     `ccr_axiom` was found FALSE this sweep (the unbounded bosonic operators
     escape `lp²`, so their `dite … else 0` breaks the universal identity).
-    This fermionic CAR is NOT vulnerable: `fermionicCreationComponent_bounded`
-    and `fermionicAnnihilationComponent_bounded` (proven theorems, retired
-    from axioms in s333) give the sharp UNIFORM bound `‖f‖` at every sector —
-    "no factorial loss", because the anti-commutator's cross term is
-    *subtracted* (`fermion_car_sector_succ`), where the boson commutator's is
-    added. A uniform bound means the image of any `Ψ ∈ lp²` stays in `lp²`,
-    so the `dite` always takes its good branch and the `else 0` escape that
-    falsifies CCR cannot occur. The statement is therefore TRUE; `car_axiom`
-    is a sound (not false) Mathlib-debt axiom, kept pending discharge.
+    This fermionic CAR is NOT vulnerable: `fermionicCreationComponent_norm_le`
+    and `fermionicAnnihilationComponent_norm_le` (proven, s333/s654) give the
+    sharp UNIFORM bound `‖f‖` at every sector — "no factorial loss", because the
+    anti-commutator's cross term is *subtracted* (`fermion_car_sector_succ`),
+    where the boson commutator's is added. A uniform bound means the image of
+    any `Ψ ∈ lp²` stays in `lp²`, so the `dite` always takes its good branch and
+    the `else 0` escape that falsifies CCR cannot occur — hence the statement is
+    TRUE on all of `F₋(h)`, no domain restriction (contrast the bosonic `ccr`,
+    s653, which needs the finite-particle hypothesis).
 
-    **Discharge path.** With the uniform bounds now proven, the remaining work
-    is the Fock-level dite-branch lift (the sector contractLeft identity +
-    branch determination), the same shape as the s650 `creationH_adjoint`
-    completion lift. Estimate ~120 lines; charter Layer 1, no Mathlib blocker.
+    **Discharged in session 654** (the s239 `car_axiom` is retired). The proof
+    mirrors the bosonic `ccr` (s653) three-layer template — uniform completion
+    bound (`fermionic{Creation,Annihilation}H_norm_le`) ⟹ `Memℓp` on all of `lp²`
+    (`fermi_{creation,annihilation}_memℓp`) ⟹ sector CAR on the completion
+    (`car_sectorH_{zero,succ}`, lifting `car_sectorAlg_*` from `car_sector_graded`)
+    ⟹ sector-by-sector assembly.
 
     **References.** Reed & Simon Vol. II, Ch. X.7 (Fermionic Fock space);
     Bratteli & Robinson Vol. 2, §5.2.3 (CAR as a C*-algebra identity);
     Haag, *Local Quantum Physics*, §II.1. -/
-private axiom car_axiom (h : Type u) [NormedAddCommGroup h]
-    [InnerProductSpace ℂ h] [CompleteSpace h]
-    (f g : h) (Ψ : FermiFockSpace h) :
-    annihilation h f (creation h g Ψ) +
-    creation h g (annihilation h f Ψ) =
-    (inner (𝕜 := ℂ) f g : ℂ) • Ψ
-
-/-- **Canonical Anti-Commutation Relations (CAR):**
-    {c(f), c†(g)} = ⟨f, g⟩ · I   for f, g ∈ h.
-
-    This is the fundamental algebraic relation of fermionic quantum field theory.
-    It encodes the Pauli exclusion principle and Fermi-Dirac statistics.
-
-    Discharged in session 239 via `car_axiom` (Mathlib debt; see that axiom's
-    docstring for mathematical content and upstream gap). -/
 theorem car (f g : h) (Ψ : FermiFockSpace h) :
     annihilation h f (creation h g Ψ) +
     creation h g (annihilation h f Ψ) =
-    (inner (𝕜 := ℂ) f g : ℂ) • Ψ :=
-  car_axiom h f g Ψ
+    (inner (𝕜 := ℂ) f g : ℂ) • Ψ := by
+  -- session 654: discharged from the sector-level CAR (`car_sectorH_zero/_succ`)
+  -- via Memℓp resolution of the four `dite` branches — which hold on ALL of `lp²`
+  -- because the fermionic operators are uniformly `‖·‖`-bounded (Pauli exclusion).
+  have hcre_mem := fermi_creation_memℓp h g Ψ
+  have hcre_eq : creation h g Ψ = ⟨fun n => match n with
+      | 0 => (0 : FermionNParticleSpace h 0)
+      | k + 1 => fermionicCreationH h g k (Ψ.1 k), hcre_mem⟩ := by
+    simp only [creation]; rw [dif_pos hcre_mem]
+  have hcre_valS : ∀ k, (creation h g Ψ).1 (k + 1) = fermionicCreationH h g k (Ψ.1 k) :=
+    fun k => by rw [hcre_eq]
+  have hann_mem := fermi_annihilation_memℓp h f Ψ
+  have hann_eq : annihilation h f Ψ
+      = ⟨fun n => fermionicAnnihilationH h f n (Ψ.1 (n + 1)), hann_mem⟩ := by
+    simp only [annihilation]; rw [dif_pos hann_mem]
+  have hann_valS : ∀ n, (annihilation h f Ψ).1 n = fermionicAnnihilationH h f n (Ψ.1 (n + 1)) :=
+    fun n => by rw [hann_eq]
+  have houter_a_mem := fermi_annihilation_memℓp h f (creation h g Ψ)
+  have houter_a_eq : annihilation h f (creation h g Ψ)
+      = ⟨fun n => fermionicAnnihilationH h f n ((creation h g Ψ).1 (n + 1)), houter_a_mem⟩ := by
+    simp only [annihilation]; rw [dif_pos houter_a_mem]
+  have houter_c_mem := fermi_creation_memℓp h g (annihilation h f Ψ)
+  have houter_c_eq : creation h g (annihilation h f Ψ) = ⟨fun n => match n with
+      | 0 => (0 : FermionNParticleSpace h 0)
+      | k + 1 => fermionicCreationH h g k ((annihilation h f Ψ).1 k), houter_c_mem⟩ := by
+    simp only [creation]; rw [dif_pos houter_c_mem]
+  apply Subtype.ext
+  funext n
+  show (annihilation h f (creation h g Ψ)).1 n + (creation h g (annihilation h f Ψ)).1 n
+      = (inner (𝕜 := ℂ) f g : ℂ) • Ψ.1 n
+  rw [houter_a_eq, houter_c_eq]
+  match n with
+  | 0 =>
+    show fermionicAnnihilationH h f 0 ((creation h g Ψ).1 (0 + 1))
+        + (0 : FermionNParticleSpace h 0)
+        = (inner (𝕜 := ℂ) f g : ℂ) • Ψ.1 0
+    rw [add_zero, hcre_valS 0]
+    exact car_sectorH_zero h f g (Ψ.1 0)
+  | k + 1 =>
+    show fermionicAnnihilationH h f (k + 1) ((creation h g Ψ).1 (k + 1 + 1))
+        + fermionicCreationH h g k ((annihilation h f Ψ).1 k)
+        = (inner (𝕜 := ℂ) f g : ℂ) • Ψ.1 (k + 1)
+    rw [hcre_valS (k + 1), hann_valS k]
+    exact car_sectorH_succ h f g k (Ψ.1 (k + 1))
 
 open Classical in
 /-- Helper: each component of `creation h f Φ` is either 0 (at sector 0, or when the
@@ -7010,11 +7286,12 @@ assert_no_sorry FermiFockSpace.car_sector_level
 -- assert_no_sorry BoseFockSpace.vacuum_norm
 assert_no_sorry bosonSym_re_inner_nonneg
 assert_no_sorry BoseFockSpace.annihilationComponent_adjoint
--- BoseFockSpace.ccr is now an honest open sorry (s651): the s239 `ccr_axiom`
--- it discharged was FALSE; `ccr` was restated on the finite-particle domain and
--- is open pending the general sector-CCR identity. (No assert_no_sorry guard.)
 assert_no_sorry BoseFockSpace.creation_adjoint
+-- FermiFockSpace.car: the s239 `car_axiom` was DISCHARGED to a genuine theorem in
+-- session 654 (uniform `‖f‖` bound ⟹ Memℓp on all of `lp²` ⟹ sector CAR lift).
 assert_no_sorry FermiFockSpace.car
+-- BoseFockSpace.ccr: genuine theorem since s653 (finite-particle domain), replacing
+-- the FALSE s239 `ccr_axiom` that s651 removed.
 assert_no_sorry BoseFockSpace.ccr
 end PhysProof
 -- ============================================================

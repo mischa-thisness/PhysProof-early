@@ -102,15 +102,13 @@ Sorry-db audit + documentation fixes + parallel proof session on critical path (
 - **limUnder junk detection**: `limUnder` returns `Classical.epsilon` for non-convergent sequences, so algebraic identities (add, smul) CANNOT be proved without establishing convergence first. Always check that convergence hypotheses are available before attempting limUnder equalities.
 
 ## Difficulty calibration
-| Sorry | Expected | Actual | Notes |
-|-------|----------|--------|-------|
-| smKernel_order | medium | medium | ~120 lines, exp arithmetic + omega |
-| SMKernel.Normal | medium | easy | ~15 lines once Algebra.commutes found |
-| hF_cont | unknown | medium | continuous_finset_sum + exp continuity |
-| hS_mono/hS_bdd | unknown | easy | direct from existing infrastructure |
-| spectralUnitaryGroup_strong_continuity | hard | medium | proof was already written (commented out) |
-| stepApprox_comp | hard | hard | ~80 lines, PVM orthogonality + cast normalization |
-| pvmIntegralMap linearity | unknown | blocked | needs Continuous f hypothesis |
+- `smKernel_order`: rated medium, actually medium — ~120 lines, exp arithmetic + omega
+- `SMKernel.Normal`: rated medium, actually easy — ~15 lines once `Algebra.commutes` found
+- `hF_cont`: rated unknown, actually medium — `continuous_finset_sum` + exp continuity
+- `hS_mono`/`hS_bdd`: rated unknown, actually easy — direct from existing infrastructure
+- `spectralUnitaryGroup_strong_continuity`: rated hard, actually medium — proof was already written (commented out)
+- `stepApprox_comp`: rated hard, actually hard — ~80 lines, PVM orthogonality + cast normalization
+- `pvmIntegralMap` linearity: rated unknown, actually blocked — needs Continuous f hypothesis
 
 ## Files modified
 - `PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean` (+211 lines)

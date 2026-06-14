@@ -125,7 +125,7 @@ Adding supersession-aware filtering to `directive-audit.py` would be
 another small auto-detector improvement, deferred (would need its
 own proposal or be folded into prop-2026-05-08-001 if Mischa agrees).
 
-## Audit
+## Session audit
 
 - `lake build`: cached/clean from s421. No Lean files touched this
   iteration.

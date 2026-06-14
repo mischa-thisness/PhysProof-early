@@ -62,11 +62,9 @@ No new sorry eliminations this session — this was a build-fix and audit sessio
 - **Universe pinning**: Physics types live in `Type` (universe 0). Use `∀ G : Type` not `∀ G : Type*` when instantiating with concrete matrix groups.
 
 ## Difficulty calibration
-| Sorry | Expected | Actual | Notes |
-|-------|----------|--------|-------|
-| BekensteinTest build fix | trivial | easy | `+/-` nested comment was non-obvious |
-| GUT file compilation | easy | medium | 9 files, cascading Complex.abs removal + universe issues |
-| GrandUnification instances | easy | medium | Mathlib vs PhysProof SpecialUnitaryGroup mismatch |
+- BekensteinTest build fix: rated trivial, actually easy — `+/-` nested comment was non-obvious
+- GUT file compilation: rated easy, actually medium — 9 files, cascading Complex.abs removal + universe issues
+- GrandUnification instances: rated easy, actually medium — Mathlib vs PhysProof SpecialUnitaryGroup mismatch
 
 ## Files modified
 - `PhysProof/Validation/BekensteinTest.lean` — 5 edits (comment fix, dimension type, proof fix)
@@ -82,5 +80,5 @@ No new sorry eliminations this session — this was a build-fix and audit sessio
 ## How this connects to the mass gap
 The GUT capstone (`GrandUnification.lean`) now compiles with the full theorem structure: the `mass_gap_universality` theorem shows that proving Yang-Mills mass gap for ANY compact simple G simultaneously proves it for QCD (SU(3)), Georgi-Glashow (SU(5)), and Spin(10). The `grand_unified_bootstrap` closes the self-referential loop: QCD confinement → hadrons → silicon → Lean kernel → proof verification → QCD confinement. All of this typechecks.
 
-## What was strange or interesting
+## Formalization insights
 The `+/-` nested comment bug was genuinely surprising — it's a footgun that affects any physics docstring mentioning measurement uncertainties. In Lean 4, `/-` ALWAYS opens a block comment, even inside an existing block comment, and the nesting must balance. A physicist writing `M = 4.15 +/- 0.13` in a docstring inadvertently opens a nested comment that never closes. The fix (`±`) is trivially simple but the failure mode — "unterminated comment at EOF" pointing to line 283 when the unclosed `/-` is on line 156 — is maximally confusing. This is the kind of bug that demonstrates why formal verification of physics needs deep understanding of both the physics conventions AND the proof assistant's lexer.

@@ -6,13 +6,13 @@ Maximum parallel proof session targeting 34 sorrys across 12 files. Focus on har
 ## What we proved
 
 ### Agent 1: SpectralMeasure.lean (critical path)
-- `integralBounded_comp` — PVM integral multiplicativity: (integral f dE) composed with (integral g dE) = integral (f*g) dE. Diagonal limit argument: a_n = stepApprox(f,n)(stepApprox(g,n)(x)) converges to both sides by stepApprox_comp + norm bound + limit uniqueness. ~60 lines.
-- `integralBounded_adjoint` — PVM integral adjoint identity: inner(integral f dE x, y) = inner(x, integral conj(f) dE y). Passes inner_stepApprox_adjoint through limits via Filter.Tendsto.inner + uniqueness. ~30 lines.
+- `integralBounded_comp` — PVM integral multiplicativity: (integral f dE) composed with (integral g dE) = integral (f*g) dE. Diagonal limit argument: a_n = stepApprox(f,n)(stepApprox(g,n)(x)) converges to both sides by `stepApprox_comp` + norm bound + limit uniqueness. ~60 lines.
+- `integralBounded_adjoint` — PVM integral adjoint identity: inner(integral f dE x, y) = inner(x, integral conj(f) dE y). Passes `inner_stepApprox_adjoint` through limits via `Filter.Tendsto.inner` + uniqueness. ~30 lines.
 - Consolidated all convergence sorrys into single `stepApprox_convergence` lemma — reduces sorry surface area from 3 to 1.
 
 ### Agent 2: FockSpace.lean
-- `bosonGramPerm_conj` — The permanent transpose trick: conj(gramPerm f g) = gramPerm g f. Uses inner_conj_symm + Fintype.prod_equiv for product reindexing + Fintype.sum_bijective with inv_bijective for sum reindexing. THE mathematical key for double-quotient lift of bosonic inner product.
-- Eliminated 12 sorry tokens: both BosonNParticleSpace and FermionNParticleSpace instInnerProductSpace replaced 6 sorry'd fields each with `InnerProductSpace.ofCore`.
+- `bosonGramPerm_conj` — The permanent transpose trick: conj(gramPerm f g) = gramPerm g f. Uses `inner_conj_symm` + `Fintype.prod_equiv` for product reindexing + `Fintype.sum_bijective` with `inv_bijective` for sum reindexing. THE mathematical key for double-quotient lift of bosonic inner product.
+- Eliminated 12 sorry tokens: both `BosonNParticleSpace` and `FermionNParticleSpace` instInnerProductSpace replaced 6 sorry'd fields each with `InnerProductSpace.ofCore`.
 
 ### Agent 3: TuringComplete.lean
 - `multiStepSimulation` — Introduced `rmTraceSmall` invariant to handle register overflow. Old `hRegsSmall` only bounded s0 registers; inc can overflow UInt8. New predicate bounds registers at every step of the trace. Unblocks 5 downstream deps.
@@ -106,8 +106,8 @@ Manual: Connection True-field reduced from 4 critical to 3 critical (is_horizont
 Scanner: 126 open, 469 done (+9 done, +2 open from structural decompositions)
 
 ## What should happen next
-1. **SpectralMeasure `stepApprox_convergence`** — THE single consolidated sorry blocking 6+ downstream. For continuous f it's already proved via cauchySeq_stepApprox. Strategy: restrict integralBounded to require Continuous f explicitly, or prove convergence using uniform approximation on compacts.
-2. **`bosonSymInner` double-quotient lift** — 4-step plan documented, ~100 lines. Unblocks all FockSpace instances.
+1. **SpectralMeasure `stepApprox_convergence`** — THE single consolidated sorry blocking 6+ downstream. For continuous f it's already proved via `cauchySeq_stepApprox`. Strategy: restrict `integralBounded` to require Continuous f explicitly, or prove convergence using uniform approximation on compacts.
+2. **`bosonSymInner` double-quotient lift** — 4-step plan documented, ~100 lines. Unblocks all `FockSpace` instances.
 3. **`null_determines_tensor`** — ~200 lines of coordinate linear algebra. Unblocks Jacobson completely.
 4. **`strongSubadditivity` representation plumbing** — ~500 lines, ONB identification, purely mechanical.
 5. **`norm_sq_stepApprox_diff_le`** — Review statement correctness before attempting.
@@ -116,16 +116,16 @@ Scanner: 126 open, 469 done (+9 done, +2 open from structural decompositions)
 - **Worked**: Structural decomposition of very-hard theorems (Jacobson, Cameron-Martin, MassGapFromOS, MassGapFromLattice) — even when the full proof isn't possible, breaking monolithic sorrys into focused helpers with clear documentation is high-value
 - **Worked**: Bridge to Lean-QuantumInfo for SSA — ~1000 lines of operator inequalities reduced to ~500 lines of representation plumbing
 - **Worked**: True-placeholder upgrade in Connection — exposed 2 false-done proofs, improved integrity
-- **Worked**: Honest stub for YMEuclideanMeasure — eliminates axiom contagion from def-sorry
-- **Didn't work**: TransferMatrix positivity — fundamental infrastructure gap (no inner product on SpatialLatticeHilbert)
-- **Didn't work**: SU(n) simply connected — zero instances of SimplyConnectedSpace in all of Mathlib
-- **Lesson**: Statement bugs continue to surface (ym_exponential_decay test function was `sorry`, kraft_counting_lemma is false, MLRandom biconditional backward is false). Always validate statements before investing in proofs.
+- **Worked**: Honest stub for `YMEuclideanMeasure` — eliminates axiom contagion from def-sorry
+- **Didn't work**: TransferMatrix positivity — fundamental infrastructure gap (no inner product on `SpatialLatticeHilbert`)
+- **Didn't work**: SU(n) simply connected — zero instances of `SimplyConnectedSpace` in all of Mathlib
+- **Lesson**: Statement bugs continue to surface (`ym_exponential_decay` test function was `sorry`, `kraft_counting_lemma` is false, `MLRandom` biconditional backward is false). Always validate statements before investing in proofs.
 
 ## Proof patterns discovered
-- **rmTraceSmall invariant for BF simulation**: When hRegsSmall (∀ i, s.regs i < 256) fails after inc, introduce rmTraceSmall predicate that bounds registers at every step of the multi-step trace. Apply: any RM simulation where register overflow is a concern.
-- **Lean-QuantumInfo SSA bridge**: SSA is proved in MState (matrix) representation. To use in PhysProof's generic inner product spaces, need ONB → EuclideanSpace identification + unitary invariance of vonNeumann entropy. ~500 lines vs ~1000 for from-scratch Lieb-Ruskai.
+- **`rmTraceSmall` invariant for BF simulation**: When `hRegsSmall` (∀ i, s.regs i < 256) fails after inc, introduce `rmTraceSmall` predicate that bounds registers at every step of the multi-step trace. Apply: any RM simulation where register overflow is a concern.
+- **Lean-QuantumInfo SSA bridge**: SSA is proved in `MState` (matrix) representation. To use in PhysProof's generic inner product spaces, need ONB → `EuclideanSpace` identification + unitary invariance of vonNeumann entropy. ~500 lines vs ~1000 for from-scratch Lieb-Ruskai.
 - **Null cone determines metric**: If B(k,k) = 0 for all null k, then B = f*eta. Proof via polarization + specific null vector evaluations. Apply: any Lorentzian geometry argument relating quadratic forms to the metric.
-- **Vacuous axiom detection via restructuring**: JacobsonAxioms had 4 bare Prop fields — completely vacuous. Restructuring to SymBilinForm + ClausiusOnAllHorizons made the theorem genuine. Apply: always check if axiomatic structures have mathematical content.
+- **Vacuous axiom detection via restructuring**: `JacobsonAxioms` had 4 bare Prop fields — completely vacuous. Restructuring to `SymBilinForm` + `ClausiusOnAllHorizons` made the theorem genuine. Apply: always check if axiomatic structures have mathematical content.
 
 ## Difficulty calibration
 - `integralBounded_comp`: rated hard, actual hard (60 lines, diagonal limit argument)
@@ -149,6 +149,6 @@ Scanner: 126 open, 469 done (+9 done, +2 open from structural decompositions)
 - **SSA bridge**: Lean-QuantumInfo proves SSA for finite matrices. PhysProof uses abstract inner product spaces. The ~500 lines of plumbing to connect them is PURE formalization overhead — a textbook would just say "by SSA."
 
 ## Formalization insights
-- **Vacuous axiomatizations are invisible to sorry scanners**: JacobsonAxioms had 4 bare Prop fields and no sorry — yet proved nothing. The structure field audit catches True-placeholder fields but not bare Props that could be anything. A new audit dimension for "axiomatically vacuous structures" might be needed.
-- **False statements accumulate**: This session found 4 false/deprecated statements (haltSimulation, brainfuck_simulates_register_machine, kraft_counting_lemma, MLRandom backward). Each was only discovered when someone tried to prove it. Systematic statement validation (try to construct counterexamples before investing in proofs) would catch these earlier.
+- **Vacuous axiomatizations are invisible to sorry scanners**: `JacobsonAxioms` had 4 bare Prop fields and no sorry — yet proved nothing. The structure field audit catches True-placeholder fields but not bare Props that could be anything. A new audit dimension for "axiomatically vacuous structures" might be needed.
+- **False statements accumulate**: This session found 4 false/deprecated statements (`haltSimulation`, `brainfuck_simulates_register_machine`, `kraft_counting_lemma`, `MLRandom` backward). Each was only discovered when someone tried to prove it. Systematic statement validation (try to construct counterexamples before investing in proofs) would catch these earlier.
 - **The "It from Bit" angle**: Jacobson's derivation IS an "It from Bit" result — spacetime geometry (the "it") emerges from thermodynamic information (the "bit"). The formalization makes this connection precise: the Clausius relation is an information-theoretic constraint (entropy change) that determines the geometric field equation.

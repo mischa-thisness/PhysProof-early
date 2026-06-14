@@ -15,7 +15,7 @@ delicate build.
 
 ## What we advanced
 
-- **Memory note** `project_spectral_chapter_635_642` (+ MEMORY.md index line) — the eight theorems,
+- **Memory note** `project_spectral_chapter_635_642` (+ `MEMORY.md` index line) — the eight theorems,
   the carried-forward walls, the reusable patterns, the gotchas, and the honesty stance, so the next
   session can pick up the self-adjointness bridge with the full plan in hand.
 - **Recognized the wall is real, not a deferral.** A closer look confirmed the "direct" dense-range
@@ -39,7 +39,7 @@ stay true. Stopping was the honest move, not a failure to continue.
 ## How it was done
 
 A `project`-type memory note written to the persistent memory directory (outside the repo), indexed
-in MEMORY.md, cross-linked to `project_diagonal_spectral_arc`. No build; no Lean change.
+in `MEMORY.md`, cross-linked to `project_diagonal_spectral_arc`. No build; no Lean change.
 
 ## What worked / what didn't
 

@@ -97,15 +97,13 @@ Declarations: 1571 (up from 1556, +15)
 - **Concrete counterexample for uncomputability**: To prove K not computable, construct a concrete interpreter where K takes different values on equal-length strings, contradicting any length-dependent formula.
 
 ## Difficulty calibration
-| Sorry | Expected | Actual | Notes |
-|-------|----------|--------|-------|
-| atoms_form_crystals | medium | trivial | One-line witness from hypothesis |
-| classicalMedium | trivial | easy | Needed attribute set refactoring |
-| MLRandom | easy | easy | Correct |
-| K_not_computable | medium | medium | Correct — needed concrete interpreter |
-| hasMassGap_implies... | medium | medium | Needed definition refactoring (original false) |
-| sections_equiv... | medium | medium | Needed AssocSection refactoring |
-| transferMatrix_positive | medium | very-hard | Blocked by Mercer's theorem |
+- `atoms_form_crystals`: rated medium, actually trivial — One-line witness from hypothesis
+- `classicalMedium`: rated trivial, actually easy — Needed attribute set refactoring
+- `MLRandom`: rated easy, actually easy — Correct
+- `K_not_computable`: rated medium, actually medium — Correct, needed concrete interpreter
+- `hasMassGap_implies...`: rated medium, actually medium — Needed definition refactoring (original false)
+- `sections_equiv...`: rated medium, actually medium — Needed AssocSection refactoring
+- `transferMatrix_positive`: rated medium, actually very-hard — Blocked by Mercer's theorem
 
 ## Files modified
 - 8 files: assert_no_sorry guard fixes (1 line each)

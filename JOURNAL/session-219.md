@@ -32,9 +32,8 @@ would touch every PVM constructor and downstream caller. Pattern matches
 existing axioms (`weighted_stepFun_L2_convergence`,
 `cauchySeq_stepApprox_measurable_inner`).
 
-### integralBounded_inner_diag_eq_integral — PROVED (440 lines)
-
-The bridge lemma between PhysProof's PVM operator integration
+- **`integralBounded_inner_diag_eq_integral`** — PROVED (440 lines).
+  The bridge lemma between PhysProof's PVM operator integration
 (`integralBounded`) and Mathlib's Bochner integral against the scalar PVM
 measure: `⟨x, ib(↑g) x⟩ = ↑(∫ g d(scalarPVMMeasure E x))` for `g : ℝ →ᵇ ℝ`.
 
@@ -54,9 +53,7 @@ mismatch), `inner_diag_proj_eq_norm_sq`, `inner_stepApprox_real_eq_sum`,
 Delivered by parallel worktree agent in ~80 minutes of focused work.
 Build clean, sorry count in SpectralTheorem.lean dropped 8 → 7.
 
-### bounded_integrals_agree_of_represents — PROVED
-
-Two PVMs that represent the same self-adjoint operator T have agreeing
+- **`bounded_integrals_agree_of_represents`** — PROVED. Two PVMs that represent the same self-adjoint operator T have agreeing
 bounded integrals on inner products. This is the third (and final) blocker
 in the spectral_theorem uniqueness chain.
 
@@ -124,10 +121,9 @@ generators using the orthonormal Slater basis decomposition.
 
 ## What worked
 
-### Parallel agent architecture
-
-Spawned 4 deep research agents (Opus, foreground) on the 4 highest-impact
-targets. Each returned a 2000-2500 word report with Mathlib API surveys,
+- **Parallel agent architecture.** Spawned 4 deep research agents (Opus,
+  foreground) on the 4 highest-impact
+  targets. Each returned a 2000-2500 word report with Mathlib API surveys,
 textbook references, line-count estimates, and Lean strategies. Total
 research time: ~30 minutes (in parallel). Total context cost: minimal
 (reports came back as tool results, not in my window).
@@ -139,10 +135,9 @@ and built cleanly on first commit. Agent B's PART A (axiomatize) + PART B
 (conj_inner_symm) committed to main directly (worktree isolation didn't
 fully isolate, but the work was good).
 
-### Honest axiomatization
-
-Three axioms added this session, each captures a specific Mathlib
-infrastructure gap with a textbook-classical mathematical statement:
+- **Honest axiomatization.** Three axioms added this session, each captures
+  a specific Mathlib
+  infrastructure gap with a textbook-classical mathematical statement:
 
 1. `proj_inner_diag_of_measurable_agreement`: Borel regularity of PVMs
    (Reed & Simon convention).
@@ -164,9 +159,7 @@ each a documented Mathlib gap." Each axiom can later be promoted to a
 real proof when the upstream Mathlib infrastructure lands. The pattern
 is the same as `MathLibDebt.lean` for SymmetricPower IPS.
 
-### Re-using infrastructure
-
-`bounded_integrals_agree_of_represents` reused: `scalarPVMMeasure_apply`
+- **Re-using infrastructure.** `bounded_integrals_agree_of_represents` reused: `scalarPVMMeasure_apply`
 + `scalarPVMMeasure_univ` + `MeasureTheory.Measure.ext_of_Ico_finite`
 (Mathlib) + `OrthogonalProjection.ext_of_diag_inner` (PhysProof) +
 `stepApprox_eq_of_proj_Ico_eq` + `integralBounded_inner_eq_of_stepApprox_eq`
@@ -404,8 +397,8 @@ function via indicator truncation" pattern.
 
 ## Difficulty calibration
 
-- `proj_inner_diag_of_measurable_agreement`: rated `unknown`, actually
-  `architectural` — the math is true but the PVM structure makes the
+- `proj_inner_diag_of_measurable_agreement`: rated unknown, actually
+  architectural — the math is true but the PVM structure makes the
   statement unprovable without restructuring. AXIOMATIZED.
 
 - `integralBounded_inner_diag_eq_integral`: rated `hard` (estimated
@@ -414,12 +407,12 @@ function via indicator truncation" pattern.
   approximation infrastructure was already in place. The 12 helper
   lemmas were the real work.
 
-- `fermionDualMapExt`: rated `unknown` (def with sorry), actually
-  `architectural` — Mathlib lacks the semilinear AlternatingMap
+- `fermionDualMapExt`: rated unknown (def with sorry), actually
+  architectural — Mathlib lacks the semilinear AlternatingMap
   universal property. AXIOMATIZED.
 
-- `fermionSectorCore.conj_inner_symm`: rated `hard` (blocked by
-  fermionDualMapExt), actually MEDIUM (~25 lines once the axiom was
+- `fermionSectorCore.conj_inner_symm`: rated hard, actually MEDIUM
+  (blocked by `fermionDualMapExt`; ~25 lines once the axiom was
   in place). The `linearMap_ext` + `fermionGramDet_conj` chain is
   clean.
 
@@ -439,7 +432,7 @@ function via indicator truncation" pattern.
   infrastructure if proved.
 
 - `permanent_nonneg_of_posSemidef` (NEW theorem in PhysProof/Mathlib/):
-  rated `hard` per research, actual MEDIUM — 238 lines via Cholesky +
+  rated hard per research, actually MEDIUM — 238 lines via Cholesky +
   Σ_σ Σ_τ ∏_i = N!·permanent identity. Clean structural proof.
 
 ## How this connects to the mass gap

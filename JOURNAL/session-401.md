@@ -59,13 +59,8 @@ concern).
 
 ## What worked / what didn't
 
-**Worked:** the survey was bounded and informative. ~30k tokens
-to confirm the iter-1 hit was a one-off across 133 axioms. The
-buckets above are useful taxonomy for future hunts.
-
-**Didn't:** no new retirement landed. But a confirmed negative
-result is itself substantive — it locks in iter-1's discharge as
-exhaustive of this particular pattern in the current codebase.
+- **Worked:** the survey was bounded and informative. ~30k tokens to confirm the iter-1 hit was a one-off across 133 axioms. The buckets above are useful taxonomy for future hunts.
+- **Didn't:** no new retirement landed. But a confirmed negative result is itself substantive — it locks in iter-1's discharge as exhaustive of this particular pattern in the current codebase.
 
 ## Proof patterns
 
@@ -99,7 +94,7 @@ None. Pure axiom-landscape audit.
    as guidance for future Stage-0 hunters: where to look, what's
    already eliminated.
 
-## Audit
+## Session audit
 
 - Survey covered 30 files, 133 axioms, 0 new candidates found.
 - Build: still clean (no Lean changes in iter-2/3/4).

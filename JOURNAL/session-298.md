@@ -28,8 +28,8 @@ Result: **3 findings across 2 docs.**
 - `README.md:377` — `163 experiments across 53 validation files` → live 176/51
 - `docs/SESSION-PROTOCOL.md:86` — `make benchmark extract 100 experiments` → live 176 (wildly stale; probably unchanged since session 213)
 
-The other three docs (ARCHITECTURE.md, VALIDATION-AS-PROOF.md,
-STRATEGY.md) were already fresh. The linter's **first broader
+The other three docs (`ARCHITECTURE.md`, `VALIDATION-AS-PROOF.md`,
+`STRATEGY.md`) were already fresh. The linter's **first broader
 application yield was 3 findings in 5 docs** — ~60% hit rate.
 
 ### Commit — `461a5863` — refresh the 6 stale facts
@@ -63,7 +63,7 @@ returns fresh.
 ## What we learned
 
 **The linter-twins pattern paid on first wider application.** The
-session 297 doc-freshness linter was motivated by session 296's
+session 297 `doc-freshness` linter was motivated by session 296's
 single-finding hand-discovery in CLAUDE.md. If that had been the
 only instance, the linter would be regression-protection for a
 one-off. Session 298's first broader run found 3 more instances —
@@ -88,11 +88,11 @@ catches what human attention doesn't.
 
 ## Carry-forward
 
-1. **FockSpace refactor** — unchanged.
-2. **Extend doc-freshness patterns** to cover dashboard-nodes,
+1. **`FockSpace` refactor** — unchanged.
+2. **Extend `doc-freshness` patterns** to cover dashboard-nodes,
    heartbeats, build-job-count, session-count. Not today —
    diminishing returns and already a 10-iteration arc.
-3. **Wire doc-freshness into INTEGRITY_CHECKS** — now two clean
+3. **Wire `doc-freshness` into `INTEGRITY_CHECKS`** — now two clean
    runs (s297 CLAUDE.md + s298 refreshed surface). Third clean run
    would be authorization. One more session of observation first.
 4. **Next iteration:** budget 33%, 144m. Continue per

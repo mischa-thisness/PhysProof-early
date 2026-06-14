@@ -146,9 +146,9 @@ file's existing scope (here: docstring-before-modifier ordering).
 ## Difficulty calibration
 
 - su(3) matrix-commutator bridge **brick 1** (the matrices + Hermitian +
-  traceless + skew-Hermitian + sanity commutators): rated MEDIUM going in
-  (heartbeat 197 / s459 carry-forward called the whole bridge MEDIUM-HARD,
-  multi-iteration). Brick 1 alone was **EASY** — the probe validated everything
+  traceless + skew-Hermitian + sanity commutators): rated MEDIUM going in, actually EASY.
+  (Heartbeat 197 / s459 carry-forward called the whole bridge MEDIUM-HARD,
+  multi-iteration.) Brick 1 alone — the probe validated everything
   in five fast builds; the only friction was the docstring-placement parse
   error. The MEDIUM-HARD weight sits in brick 2, the bridge theorem's 64-pair
   commutator case-bash plus the rescaled-basis normalisation reconciliation.

@@ -32,7 +32,7 @@ Three parallel agents swept the entire Lean source:
 ### Finding 1: The Millennium Prize Tautology
 
 The most important finding. `yang_mills_existence_and_mass_gap` (line 239,
-YangMillsMassGap.lean) passes `assert_no_sorry`. A dashboard viewer sees
+`YangMillsMassGap.lean`) passes `assert_no_sorry`. A dashboard viewer sees
 a green checkmark. But the theorem takes its conclusion as a hypothesis:
 
 ```lean
@@ -66,8 +66,8 @@ genuine proofs.
 
 Two axioms whose conclusion is literally `True`:
 
-- `order_plus_number_eq_geometry : True` (CausalSet.lean:287)
-- `IsDefEq.closedN' ... : True` (Soundness.lean:173)
+- `order_plus_number_eq_geometry : True` (`CausalSet.lean`:287)
+- `IsDefEq.closedN' ... : True` (`Soundness.lean`:173)
 
 Both suppressed with `@[nolint vacuousDecl]` and documented as placeholders.
 They provide zero logical content. Any code using them gets nothing.
@@ -75,7 +75,7 @@ Should be renamed `placeholder_*` or removed.
 
 ### Finding 3: A Redundant Axiom
 
-`computation_is_physical` (DigitalPhysicsBootstrap.lean:482) axiomatizes
+`computation_is_physical` (`DigitalPhysicsBootstrap.lean`:482) axiomatizes
 `0 < landauerBound n T hT`. But `landauer_bridge` at line 454 of the same
 file already *proves* this. The axiom is provable and already proved 28
 lines away. Likely a leftover from an earlier refactor.
@@ -91,7 +91,7 @@ result -- all transitively poisoned. Blocked on a genuine Mathlib gap
 
 ### Finding 5: spectralPVM Sorry-in-Def
 
-`spectralPVM` (PVMBridge.lean:344) -- the construction of the spectral PVM
+`spectralPVM` (`PVMBridge.lean`:344) -- the construction of the spectral PVM
 for bounded self-adjoint operators -- has its entire body as `sorry`. This
 blocks the bounded spectral theorem and everything downstream. The spectral
 theory pipeline is formally present but logically vacuous through this
@@ -99,7 +99,7 @@ bottleneck.
 
 ### Finding 6: OSHamiltonian Is Too Weak
 
-`OSHamiltonian_axiom` (ReflectionPositivity.lean:434) postulates a function
+`OSHamiltonian_axiom` (`ReflectionPositivity.lean`:434) postulates a function
 `OSHilbertSpace rp -> OSHilbertSpace rp` with *no properties*. It could be
 the zero map, the identity, anything. Downstream code thinks "we have the
 OS Hamiltonian" when really it has an opaque function with zero guarantees.
@@ -107,15 +107,15 @@ Should carry self-adjointness and semigroup generation properties at minimum.
 
 ### Finding 7: Seven Bare Prop Fields
 
-LCQFT.lean has 4 (`isGloballyHyperbolic`, `hasCauchySurface`,
-`causallyConvex`, `preservesOrientation`), plus WickRotation.lean,
-TensorNetwork.lean, and Soundness.lean. All suppressed with
+`LCQFT.lean` has 4 (`isGloballyHyperbolic`, `hasCauchySurface`,
+`causallyConvex`, `preservesOrientation`), plus `WickRotation.lean`,
+`TensorNetwork.lean`, and `Soundness.lean`. All suppressed with
 `@[nolint barePropField]`. Each is instantiable with `True`,
 producing structures that satisfy nothing.
 
 ### Finding 8: physics_is_computable Scope Mismatch
 
-The axiom at DigitalPhysicsBootstrap.lean:504 claims to extend a
+The axiom at `DigitalPhysicsBootstrap.lean`:504 claims to extend a
 proved finite-system theorem to infinite systems, but quantifies over
 `FiniteSpectrum`. If the finite case is already proved (as documented),
 this axiom may be redundant with the existing theorem. Needs verification.
@@ -201,16 +201,16 @@ against these provides independent checks.
 
 Surprisingly strong infrastructure, ahead of every comparable project:
 
-- **Measurement structure** (Measurement.lean): rational value + uncertainty
+- **Measurement structure** (`Measurement.lean`): rational value + uncertainty
   + DOI citation + dimension. The Lean file IS the database.
-- **Consistency predicate** (Consistency.lean): reduces to
+- **Consistency predicate** (`Consistency.lean`): reduces to
   `Set.Icc_subset_Icc` (interval containment)
-- **Falsifiability** (Falsifiability.lean): Popper's criterion as
+- **Falsifiability** (`Falsifiability.lean`): Popper's criterion as
   `mt` (modus tollens)
-- **TestablePrediction typeclass** (TestablePrediction.lean): 25+ instances
+- **TestablePrediction typeclass** (`TestablePrediction.lean`): 25+ instances
   across Bell tests, glueball masses, Higgs mass, muon g-2, etc.
-- **Units.lean**: sorry-free dimensional analysis (Dimension as Z^7)
-- **CertifiedApproximation.lean**: rational value + error radius + proof
+- **`Units.lean`**: sorry-free dimensional analysis (Dimension as Z^7)
+- **`CertifiedApproximation.lean`**: rational value + error radius + proof
   certificate
 - **30 Validation test files** with `@experiment` metadata blocks carrying
   PDG/CODATA data with DOI citations
@@ -330,11 +330,9 @@ target theorems as an independent verification layer.
 
 ## Difficulty Calibration
 
-| Target | Predicted | Actual | Notes |
-|--------|-----------|--------|-------|
-| Axiom audit (40 axioms) | Medium | Medium | 40 axioms across 10 files. Most principled. 3 suspicious, 2 dangerous (True-conclusion). |
-| Conditional-form detection | Easy | Easy | Grep pattern, but the *implication* was the hard part -- realizing the main theorem is tautological. |
-| Research survey | Large | Large | 50+ papers, 3 parallel agents, 7 research areas. The field is larger than expected. |
+- Axiom audit (40 axioms): rated medium, actually medium — 40 axioms across 10 files, most principled; 3 suspicious, 2 dangerous (True-conclusion).
+- Conditional-form detection: rated easy, actually easy — grep pattern, but the *implication* was the hard part: realizing the main theorem is tautological.
+- Research survey: rated large, actually large — 50+ papers, 3 parallel agents, 7 research areas. The field is larger than expected.
 
 ## Literature
 

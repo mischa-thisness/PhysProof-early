@@ -49,7 +49,7 @@ via genuine proofs.
 
 ## The 4-agent parallel dispatch
 
-Per Mischa's "do both" directive (Lean4Lean dep + real trust improvement),
+Per Mischa's "do both" directive (`Lean4Lean` dep + real trust improvement),
 4 worktree-isolated Opus agents dispatched in parallel under Effort
 Protocol mandate. Each had ≥3 strategy families, ≥5 attempts, named
 referent on POSTMORTEM, atomic commit on success. Outcomes:
@@ -59,7 +59,7 @@ referent on POSTMORTEM, atomic commit on success. Outcomes:
 Goal: add `digama0/lean4lean` as a Lake dependency, unlocking future
 retirement of the four `*_through_adapter` L4 axioms in
 `Lean4LeanAdapter.lean`. Their docstrings explicitly say "DISCHARGE:
-replace with theorem delegating to Lean4Lean.VEnv.IsDefEq.X **when the
+replace with theorem delegating to `Lean4Lean.VEnv.IsDefEq.X` **when the
 v4.30 branch lands**." Toolchain is `v4.30.0-rc1`.
 
 **Blocker:** network egress unavailable. `git ls-remote
@@ -158,7 +158,7 @@ gates four PhysProof axioms simultaneously: `transferMatrix_spectral_
 square_root_exists`, the CPT-related axioms (`jost_cpt_theorem`),
 `os_reconstruction_with_mass_gap_and_nontriviality_axiom`, and parts of
 `berry_keating_operator_existence_axiom`. Coordinating a single Mathlib
-PR for HilbertSchmidt would unblock multiple PhysProof axioms at once.
+PR for `HilbertSchmidt` would unblock multiple PhysProof axioms at once.
 This is a project-level strategic finding, not a per-axiom retirement.
 
 **No commits** — worktree clean. Estimated post-`v4.30` Mathlib
@@ -219,7 +219,7 @@ specifically `HilbertSchmidt` + `UnboundedContinuousFunctionalCalculus`.
 That's a Mathlib-version cadence, not a per-session cadence — the same
 pattern heartbeat 117 named.
 
-## Carry-forward to s337+
+## What should happen next
 
 1. **`weighted_stepFun_L2_convergence` retirement is now bounded at 150–300
    LOC.** The bridge lemma + DCT + import shape is fully named. A
@@ -227,7 +227,7 @@ pattern heartbeat 117 named.
 2. **Mathlib `HilbertSchmidt` PR coordination is a strategic move.** One
    upstream contribution unblocks 4 PhysProof axioms. This is bigger
    leverage than per-axiom retirement attempts.
-3. **Lean4Lean weekly polling.** Resume from a network-capable session
+3. **`Lean4Lean` weekly polling.** Resume from a network-capable session
    with `git ls-remote --heads digama0/lean4lean`.
 4. **The `Bundled-minimal` blocker class needs a place to live.** The
    blocker taxonomy in CLAUDE.md (§ Blocker Classification) currently

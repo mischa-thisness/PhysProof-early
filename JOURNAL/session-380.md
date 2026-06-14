@@ -65,10 +65,10 @@ bridge `yarotskyTerms_at_y_sum_finset` similarly generalizes from
 the y=1-specific `yarotskyTerms_at_one_sum_finset`.
 
 The threshold-bound proof template (from s379) reuses cleanly:
-1. Unfold yarotskyTerms at hp.
-2. Destructure mem_map, collapse do-block.
-3. Reduce to a Nat inequality on n+1 vs (2^K - 1).
-4. Close with `omega` + `exact_mod_cast` + `mul_le_mul_of_nonneg_right`.
+- Unfold `yarotskyTerms` at `hp`.
+- Destructure `mem_map`, collapse do-block.
+- Reduce to a `Nat` inequality on n+1 vs (2^K - 1).
+- Close with `omega` + `exact_mod_cast` + `mul_le_mul_of_nonneg_right`.
 
 ## What didn't
 
@@ -146,7 +146,7 @@ variable-K error bound + headline composition retire
 
 `uniformPLApprox_at_knot K j` (interior): MEDIUM-HARD, ~80-150 LOC.
 The novel structural piece is the filter→Finset bridge over a prefix
-of yarotskyTerms.
+of `yarotskyTerms`.
 
 ## Open questions
 
@@ -178,7 +178,7 @@ Total: 1 .lean file modified.
     (`PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean:3000`)
   - `aux_sum_y_minus_succ_div` (private, line ~2871)
   - `yarotskyTerms_at_y_sum_finset` (line ~2890)
-- Mechanism: `_above_thresholds` + y-parameterized auxes + cast bridge + field_simp + ring
+- Mechanism: `_above_thresholds` + y-parameterized auxes + cast bridge + `field_simp` + `ring`
 - Build verified clean
 
 ## SVG

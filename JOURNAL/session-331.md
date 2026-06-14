@@ -26,15 +26,15 @@ named carry-forwards.
 | Metric | Before s331 | After s331 |
 |---|---|---|
 | Headline done | 775 | 775 (accounting unchanged) |
-| Genuine | 690 | **689** (gluonRep_dim correctly reclassified) |
-| Vacuous | 0 | **1** (gluonRep_dim demoted from genuine — was a definitional rfl) |
+| Genuine | 690 | **689** (`gluonRep_dim` correctly reclassified) |
+| Vacuous | 0 | **1** (`gluonRep_dim` demoted from genuine — was a definitional rfl) |
 | Experiments | 176 | **184** (+8) |
 | Validation files | 51 | **53** (+2) |
-| info_theory domain | 20 | **28** (+8 — was tied for smallest, now third-largest non-particle) |
+| `info_theory` domain | 20 | **28** (+8 — was tied for smallest, now third-largest non-particle) |
 | Build jobs | 8525 | **8527** (+2 new modules) |
 | Atomic commits this session | 0 | 10 |
 | New fermion-ladder LOC | 0 | +207 (4 lemmas: Rungs 1-2 + sector-0 corollary) |
-| Recurring bugs retired | 0 | 2 (false_statement_detected 19-session + gluonRep_dim false-done) |
+| Recurring bugs retired | 0 | 2 (`false_statement_detected` 19-session + `gluonRep_dim` false-done) |
 
 ## What we proved
 
@@ -102,11 +102,11 @@ The pattern is now exemplified at scope (5 agents, 4 different work types — pr
 ## Difficulty calibration
 
 Stream-level calibration:
-- **A** — predicted: small scout, 0-3 retirements (1-2hr). Actual: 25k tokens, 0 retirements landed, the verdict is the deliverable. **Calibration: as predicted on shape, lower-bound on outcome (which is honest).**
-- **B** — predicted: 5-session ladder, partial progress only (4-8 hours per Boson precedent). Actual: 1 session's worth of rungs (Rung 1-2 + sector-0 corollary), 4 lemmas, +207 LOC. **Calibration: matches the Boson-side per-session yield from s318/s320.**
-- **C** — predicted: ~1 hr per file, 1-2 files (the breadth-arc precedent). Actual: 2 files, +8 experiments, ~16 minutes per file (faster than the s261-265 average — the templates have stabilized). **Calibration: faster than predicted, same quality.**
-- **D** — predicted: 1-2hr investigation. Actual: 2 real bug fixes landed atomically, a 19-session recurring noise retired. **Calibration: as predicted on shape; outcome better than predicted (caught 2 distinct findings, not 1).**
-- **E** — predicted: short audit + maybe 1-2 retirements if Mathlib has landed something. Actual: comprehensive 10-axiom + 6-Lean4Lean inventory, 0 retirements (Mathlib hasn't landed), thorough upstream observations. **Calibration: outcome at low end of prediction (no retirements possible) but inventory deeper than predicted.**
+- **A** — predicted small scout, 0-3 retirements (1-2hr). Actual: 25k tokens, 0 retirements landed, the verdict is the deliverable. **Calibration: as predicted on shape, lower-bound on outcome (which is honest).**
+- **B** — predicted 5-session ladder, partial progress only (4-8 hours per Boson precedent). Actual: 1 session's worth of rungs (Rung 1-2 + sector-0 corollary), 4 lemmas, +207 LOC. **Calibration: matches the Boson-side per-session yield from s318/s320.**
+- **C** — predicted ~1 hr per file, 1-2 files (the breadth-arc precedent). Actual: 2 files, +8 experiments, ~16 minutes per file (faster than the s261-265 average — the templates have stabilized). **Calibration: faster than predicted, same quality.**
+- **D** — predicted 1-2hr investigation. Actual: 2 real bug fixes landed atomically, a 19-session recurring noise retired. **Calibration: as predicted on shape; outcome better than predicted (caught 2 distinct findings, not 1).**
+- **E** — predicted short audit + maybe 1-2 retirements if Mathlib has landed something. Actual: comprehensive 10-axiom + 6-Lean4Lean inventory, 0 retirements (Mathlib hasn't landed), thorough upstream observations. **Calibration: outcome at low end of prediction (no retirements possible) but inventory deeper than predicted.**
 
 ## Literature
 
@@ -186,7 +186,7 @@ Scanner: 3 open, 775 done (+0 sorrys touched, +1 reclassified).
 Briefing pre-dispatch: 12/22 PASS, 5 warnings, 3 critical. Post-dispatch:
 
 - *Sorry docs* — was 6/9 (67%), now 9/9 (100%) per s330 carve-out + s331 confirmation. **Warning class will retire on next briefing.**
-- *Tautology audit* — was "42 medium, 1 false-done"; now "42 medium, 0 false-done" + 1 tracked_vacuous. **CRITICAL class downgrades on next briefing.**
+- *Tautology audit* — was "42 medium, 1 false-done"; now "42 medium, 0 false-done" + 1 `tracked_vacuous`. **CRITICAL class downgrades on next briefing.**
 - Other warnings unchanged (axiom traces clean, csimp scan info-only, import hygiene info-only, vacuous axioms 1 structure pre-s310).
 
 Build: 8527 jobs clean (was 8525 — +2 new validation modules).
@@ -207,7 +207,7 @@ Build: 8527 jobs clean (was 8525 — +2 new validation modules).
 
 10 atomic commits this session:
 - `799d0b68` — D: false_statement_detected parsing bug fix
-- `74b4aff1` — D: gluonRep_dim demote + tracked_vacuous bucket
+- `74b4aff1` — D: `gluonRep_dim` demote + `tracked_vacuous` bucket
 - `17828caf` — E: heartbeat 110 (mathlib-debt audit reflection)
 - `1d7f9096` — B: fermion Rung 1 (fermionGramDet_abs_le)
 - `39f5bc25` — B: fermion Rung 2 (pure-tensor norm-sq bound)
@@ -223,7 +223,7 @@ Plus this journal + the orchestrator heartbeat 112 + the hand-composed session S
 
 - `[09:??] strategy session-331` — 5-agent parallel deep-work dispatch authorized
 - `[10:??] discovery session-331-A` — axiom-retirement scout NEGATIVE; supply exhausted
-- `[10:??] discovery session-331-D` — two real recurring bugs fixed (gluonRep_dim + end-session.sh)
-- `[10:??] discovery session-331-E` — mathlib-debt audit comprehensive; 0 retirements; antiExtLift_injective named as best future candidate
-- `[10:??] proved session-331-C` — QuantumCloningTest + HeisenbergMetrologyTest landed; info_theory 20→28
+- `[10:??] discovery session-331-D` — two real recurring bugs fixed (`gluonRep_dim` + `end-session.sh`)
+- `[10:??] discovery session-331-E` — mathlib-debt audit comprehensive; 0 retirements; `antiExtLift_injective` named as best future candidate
+- `[10:??] proved session-331-C` — `QuantumCloningTest` + `HeisenbergMetrologyTest` landed; `info_theory` 20→28
 - (Stream B's fermion ladder lemmas not pre-emitted — landed via worktree commits at integration)

@@ -33,7 +33,7 @@ derivative `HasDerivAt o.expOrbit ((o.shift).expOrbit t) t` for
 
 ## Difficulty calibration
 
-Predicted: trivial 3-line lemma. Actual: 3 lines, build clean.
+`shift_expOrbit_zero`: rated trivial, actual 3 lines, build clean.
 
 ## What worked
 
@@ -80,7 +80,7 @@ work is general-`t` derivative which is multi-iteration (~150-300 LOC).
 The cumulative s434→s437 contribution is ~16 sorry-free lemmas/defs
 and ~605 LOC, all in `AnalyticVector.lean`.
 
-## Next session
+## What should happen next
 
 General-`t` derivative or an iterated-derivative step. The shifted
 orbit + simp lemmas are now in place, so the next big proof can

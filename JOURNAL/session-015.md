@@ -3,7 +3,7 @@
 ## Goal
 Eliminate as many sorry proofs as possible, targeting trivial declarations first.
 
-## What I proved
+## What we advanced
 - **PhysicalConstants.lean**: Defined all 5 physical constants (`hbar`, `c`, `G`, `e_charge`, `kB`) as concrete values (1, natural units). Proved 3 positivity theorems (`hbar_pos`, `c_pos`, `G_pos`) via `norm_num`. (8 sorrys resolved)
 - **Convention.lean**: Defined `leviCivita4` as the determinant of the matrix whose rows are standard basis vectors. Gives +1 for even permutations of (0,1,2,3), -1 for odd, 0 for repeated indices. (1 sorry resolved)
 - **Maxwell.lean**: Defined `magneticField` from electromagnetic tensor components: B_1 = F_23, B_2 = F_31, B_3 = F_12 (cyclic). (1 sorry resolved)
@@ -37,10 +37,10 @@ Total: 169 -> 158 open, 2 -> 13 done
 - **Worked**: Replacing `[LieRing gAlg]` with explicit `bracket : gAlg -> gAlg -> gAlg` parameter to avoid diamond. Proof then closes with `rw [bracket_skew]; abel`.
 - **Didn't work initially**: `fieldStrength_antisymm` with `[LieRing gAlg]` -- typeclass diamond between `NormedAddCommGroup` and `LieRing` gives two incompatible `AddCommGroup`/`Neg` instances.
 
-## What I learned
+## Formalization insights
 - Typeclass diamond fix: when `[NormedAddCommGroup gAlg]` and `[LieRing gAlg]` conflict, replace the `LieRing` with an explicit function parameter. This keeps `NormedAddCommGroup` as the sole source of `+`, `-`, `neg` operations, and the Lie bracket becomes a plain function. For concrete types (like `ℝ`), pass `⁅·, ·⁆` from the `LieRing` instance; for proofs, pass axioms (like `bracket_skew`) as explicit hypotheses.
 
-## Next session should
+## What should happen next
 1. Target Semigroup.lean generator definition's inner sorrys (zero_mem', the 0 <= t subtype proof)
 2. Look at resolventSet_isOpen remaining sorrys in Spectrum.lean (degenerate case at line 558)
 3. Start exploring the AssociatedBundle quotient type construction

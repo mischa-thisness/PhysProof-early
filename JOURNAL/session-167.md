@@ -12,28 +12,28 @@ No new sorrys proved. The session was primarily a survey session.
 ## What we advanced but didn't complete
 
 - **Comprehensive sorry landscape survey.** Analyzed all 119 open sorrys across multiple dimensions: difficulty, file momentum, statement validation, blocked status. Key finding: the easy/medium targets have been exhausted over 166 prior sessions. Remaining targets fall into these categories:
-  - **Infrastructure-blocked** (~40): SpectralTheorem pipeline (stepApprox_convergence), smooth manifold (pathVelocity, horizontal lifts), Lorentzian geometry (LCQFT, GaugeTransformation)
+  - **Infrastructure-blocked** (~40): `SpectralTheorem` pipeline (`stepApprox_convergence`), smooth manifold (`pathVelocity`, horizontal lifts), Lorentzian geometry (`LCQFT`, `GaugeTransformation`)
   - **Mathlib-blocked** (~10): eigenvalue continuity, SU(n) center characterization, Schur's lemma
   - **Genuinely very-hard** (~30): Millennium Prize targets, constructive QFT, reconstruction theorems
-  - **False/deprecated** (~5): haltSimulation, brainfuck_simulates_register_machine, kraft_counting_lemma
+  - **False/deprecated** (~5): `haltSimulation`, `brainfuck_simulates_register_machine`, `kraft_counting_lemma`
   - **Transitively sorry'd** (~15): integralBounded_comp etc. (proof complete but measurability sorry)
   - **Potentially approachable** (~20): requires 100-300 lines of focused mathematical proof
 
 ## What worked / what didn't
 
 ### What worked
-- **Build fix.** The `assert_no_sorry bdAction_singleton` guard from session 165 failed because bdAction_singleton transitively depends on bdCoefficient (sorry'd for d≠2). Commented out the guard with explanation.
+- **Build fix.** The `assert_no_sorry bdAction_singleton` guard from session 165 failed because `bdAction_singleton` transitively depends on `bdCoefficient` (sorry'd for d≠2). Commented out the guard with explanation.
 - **Systematic triage.** Categorizing sorrys by blockage type helps identify which ones are worth attempting vs. which need infrastructure first.
 
 ### What didn't work
-- **bdCoefficient definition.** Attempted to define the general Benincasa-Dowker coefficients for d≠2. The formula from the literature is inconsistent across sources (different conventions for order intervals). Abandoned without finding the correct formula matching the d=2 values.
-- **sun_center_finite.** The injection center(SU(n)) → center(SL(n,ℂ)) requires proving center(SU(n)) consists of scalar matrices, which needs Schur's lemma or explicit matrix computation. ~100-200 lines, deferred.
+- **`bdCoefficient` definition.** Attempted to define the general Benincasa-Dowker coefficients for d≠2. The formula from the literature is inconsistent across sources (different conventions for order intervals). Abandoned without finding the correct formula matching the d=2 values.
+- **`sun_center_finite`.** The injection center(SU(n)) → center(SL(n,ℂ)) requires proving center(SU(n)) consists of scalar matrices, which needs Schur's lemma or explicit matrix computation. ~100-200 lines, deferred.
 
 ## Difficulty calibration
 - `haltSimulation`: rated hard in sorry-db, actually FALSE (deprecated)
 - `brainfuck_simulates_register_machine`: rated hard, actually FALSE (deprecated)
 - `kraft_counting_lemma`: rated hard, actually FALSE (wrong definition of compressibility)
-- `eigenvalues_rev_monotone`: rated medium, actually BLOCKED by equivOfCardEq opacity
+- `eigenvalues_rev_monotone`: rated medium, actually BLOCKED by `equivOfCardEq` opacity
 - `integralBounded_comp`: rated unknown, actually PROVED modulo measurability (transitive sorry only)
 
 ## Formalization insights
@@ -46,7 +46,7 @@ The codebase has ~5 sorrys that are known false or deprecated. These should be c
 
 ## What should happen next
 
-1. **Clean up false/deprecated sorrys.** Mark `haltSimulation`, `brainfuck_simulates_register_machine`, `kraft_counting_lemma`, `tensorToLinearMap_basis_indep` as false in sorry-db. This doesn't change the math but makes the 119 count more honest.
+1. **Clean up false/deprecated sorrys.** Mark `haltSimulation`, `brainfuck_simulates_register_machine`, `kraft_counting_lemma`, `tensorToLinearMap_basis_indep` as false in `sorry-db`. This doesn't change the math but makes the 119 count more honest.
 2. **Infrastructure investment.** The spectral convergence pipeline (`weighted_stepFun_L2_convergence`) is the single highest-leverage target. Proving it would cascade to 10+ downstream sorrys. Estimated effort: 200-400 lines of L^2 dominated convergence.
 3. **Standalone proofs.** `null_determines_tensor`-style coordinate proofs exist for a few more targets (e.g., `inclSM_kernel_isZ6` via explicit Z₆ generator construction). Each is 100-300 lines.
 

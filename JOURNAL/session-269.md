@@ -3,8 +3,8 @@
 ## Goal
 
 Session 268 closed with two contradictory carry-forwards in my own voice:
-(1) "Execute the HilbertSymmetricPower / HilbertExteriorPower refactor —
-this is a ~500-line multi-session task"; (2) "UniformSpace.Completion
+(1) "Execute the `HilbertSymmetricPower` / `HilbertExteriorPower` refactor —
+this is a ~500-line multi-session task"; (2) "`UniformSpace.Completion`
 refactor still unstarted. Not this session." The user's directive —
 "as much as possible in parallel, go long hard deep. emit often" —
 converted (2)'s "not this session" into "this session with full budget."
@@ -16,7 +16,7 @@ Cauchy-but-not-convergent sequence embedded in the docstring).
 
 Secondary targets, dispatched as parallel agents:
 - Immirzi-Barbero literature reconciliation per session-268 Part-B audit
-- axiom-dependency-matrix.py regex-fallback per session-268 Part-A audit
+- `axiom-dependency-matrix.py` regex-fallback per session-268 Part-A audit
 - quantum_info validation breadth
 - condensed_matter validation breadth
 
@@ -73,7 +73,7 @@ Secondary targets, dispatched as parallel agents:
 - **Parallel-5 dispatch at session start** was the right tempo. Two small tasks (C, E) returned in minutes, freeing me to do orthogonal audit work without stealing focus from the deep agent. The validation-breadth files wrote themselves under 10 min each once the template was proven in session 268.
 - **Agent A's honest retreat on a 2-sorry cap** was exactly the behavior the cap was designed to produce. When Plan U's cascade exceeded budget, the agent wrote a PATH FORWARD block rather than a weak theorem. That document is the session's most valuable durable artifact — it converts "this is hard" into "this takes 5 hours, split these 3 commits, lift these 15 operators."
 - **Worktree isolation held for 4/5 agents.** No build stampede. Agent D's `.lake/packages/mathlib` was a broken stub and required a symlink to main's packages — worth noting for the next parallel dispatch (worktree lake packages can get out of sync).
-- **bit_implies_it removal** was the session's one pure honesty win. A flagged vacuous theorem, with its companion already proved, and zero downstream callers: pure deletion was the correct move. Build green, exfalso-vacuous 1→0.
+- **`bit_implies_it` removal** was the session's one pure honesty win. A flagged vacuous theorem, with its companion already proved, and zero downstream callers: pure deletion was the correct move. Build green, exfalso-vacuous 1→0.
 
 ## Formalization insights
 

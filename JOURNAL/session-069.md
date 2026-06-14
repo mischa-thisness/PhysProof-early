@@ -8,14 +8,14 @@ definition-level sorrys.
 
 ### Build fixes (5 files)
 Fixed 12 build errors caused by `assert_no_sorry` guards that were either:
-- Outside the `PhysProof` namespace (Connection.lean, MatrixLieGroup.lean)
-- Referencing private theorems (HarmonicOscillator.lean `csInnerSeries_summable`, Representations.lean `mkRotationSU`)
-- Referencing definitions with transitive sorrys (Semigroup.lean `generator_isClosed`, FockSpace.lean `BoseFockSpace.vacuum`, Connection.lean `holonomy`/`parallelTransport`)
+- Outside the `PhysProof` namespace (`Connection.lean`, `MatrixLieGroup.lean`)
+- Referencing private theorems (`HarmonicOscillator.lean` `csInnerSeries_summable`, `Representations.lean` `mkRotationSU`)
+- Referencing definitions with transitive sorrys (`Semigroup.lean` `generator_isClosed`, `FockSpace.lean` `BoseFockSpace.vacuum`, `Connection.lean` `holonomy`/`parallelTransport`)
 
 ### Agent 1: StonesTheorem.lean — generator domain_dense PROVED
 Proved density of the generator domain for strongly continuous unitary groups via approximate
 identities: x_ε = (1/ε) ∫₀^ε U(t)x dt lies in D(A) and x_ε → x as ε → 0. 220 new lines.
-This is the Stone generator analogue of the C₀-semigroup result in Semigroup.lean.
+This is the Stone generator analogue of the C₀-semigroup result in `Semigroup.lean`.
 
 ### Agent 2: SpectralMeasure.lean — integralDomain DEFINED
 Replaced the sorry'd `integralDomain` definition with a concrete Submodule construction
@@ -38,8 +38,8 @@ as Hermitian matrix, compute gap as difference of two smallest eigenvalues. 79 n
 
 ## What we advanced but didn't complete
 - `bianchi_identity` — Attempted direct proof with factored approach (helper lemma for fderiv
-  expansion + algebraic cancellation). Got the expansion helper structure right with fderiv_add,
-  fderiv_sub, fderiv_clm_apply, and schwarz_fderiv_apply, but the ~200 lines of differentiability
+  expansion + algebraic cancellation). Got the expansion helper structure right with `fderiv_add`,
+  `fderiv_sub`, `fderiv_clm_apply`, and `schwarz_fderiv_apply`, but the ~200 lines of differentiability
   threading caused compilation issues. Reverted to keep build clean. The approach is sound and
   documented for a future dedicated session.
 

@@ -18,7 +18,7 @@ Tetrahedron with Moreva 2014 as the operational 4th vertex.
 The remaining 30% — the *structural promotion* of the synthesis —
 became the session's three-tier deliverable.
 
-## Proved (this session)
+## What we advanced
 
 Three new modules, three commits, full build clean (8532 jobs).
 
@@ -161,7 +161,7 @@ discharge pattern compose without friction.
    *time* invariant grounded in this ML axiom. Not urgent — A2 is
    currently honestly proved.
 
-## Audit
+## Session audit
 
 - `make conditional-form` — no new conditional-form theorems.
 - `make axiom-discharge` — `margolus_levitin_action_lower_bound`

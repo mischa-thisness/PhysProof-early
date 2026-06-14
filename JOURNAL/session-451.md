@@ -174,9 +174,10 @@ The 3 paper-§8 permanent admissions remain at their s306 state — not
 
 ## Difficulty calibration
 
-- `AnalyticOrbit.hasDerivAt_kthExpOrbit`: s450 carry-forward rated
-  **HARD ~150 LOC** with named risk "Mathlib's `iteratedDeriv` API
-  may not compose cleanly with bespoke `AnalyticOrbit.shift`".
+- `AnalyticOrbit.hasDerivAt_kthExpOrbit`: rated HARD, actually MEDIUM —
+  s450 carry-forward rated HARD ~150 LOC with named risk "Mathlib's
+  `iteratedDeriv` API may not compose cleanly with bespoke
+  `AnalyticOrbit.shift`".
   Actual: **MEDIUM ~80 LOC**, first-iteration closure. The named
   risk was real but bypassed by *avoiding* Mathlib's `iteratedDeriv`
   altogether and defining the iterate at the *value* level via

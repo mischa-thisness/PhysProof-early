@@ -50,7 +50,7 @@ the only friction was a section-ordering forward reference.
 
 ## Literature
 
-- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I*, VII–VIII —
+- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I* (1972), VII–VIII —
   the point spectrum of a multiplication operator is the (closure of the) range of
   the multiplier's essential values; here the discrete eigenvalue set `{λₖ}`.
 

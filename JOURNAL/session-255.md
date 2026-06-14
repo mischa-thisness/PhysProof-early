@@ -28,7 +28,7 @@ Instead, the session pivoted to extending the **session-247
 (which already all have companions) to **vacuous-exfalso** theorems,
 detected by `make exfalso` + `make unused-hyp`.
 
-## Act II — What I Proved (and What "Proved" Means Here)
+## What we advanced
 
 No theorem was *discharged* this session. Instead, four theorems that
 currently typecheck via vacuous-exfalso tricks were given **honest
@@ -159,7 +159,7 @@ Build: clean (8489 jobs).
   changes (new hypotheses, stronger conclusion). For axiom-discharged,
   the honest path is axiom-reduction, not companion-addition.
 
-## Predictions for Next Session
+## What should happen next
 
 1. **`thermodynamic_limit_preserves_gap_unconditional`** — LIKELY_TRUE
    per triage, highest priority (score 43). Needs a Cauchy-sequence
@@ -181,7 +181,7 @@ Build: clean (8489 jobs).
    adds `Module.Finite` for `PiTensorProduct` (no PR in progress as
    of my check).
 
-## References
+## Literature
 
 - CLAUDE.md — Honest-Count Framework, `_unconditional` Companion
   Convention.

@@ -10,7 +10,7 @@ warning).
 
 **One atomic commit (`e8ea2f33`), 4 insertions / 5 deletions.**
 
-session-296.svg's pattern-callout was a 3-line block with its
+`session-296.svg`'s pattern-callout was a 3-line block with its
 italic tagline sitting in the y=278-285 metrics/attribution
 gutter. Compacted to 2 lines (merged the s289 and s296 descriptions
 into a single-line callout, kept the italic summary underneath).
@@ -19,10 +19,10 @@ into a single-line callout, kept the italic summary underneath).
 
 | Session | SVG fixed | Warnings eliminated |
 |---|---|---|
-| 301 | session-300.svg | 7 |
-| 302 | session-299.svg | 5 |
-| 302 | session-298.svg | 3 |
-| 303 | session-296.svg | 1 |
+| 301 | `session-300.svg` | 7 |
+| 302 | `session-299.svg` | 5 |
+| 302 | `session-298.svg` | 3 |
+| 303 | `session-296.svg` | 1 |
 
 Total: 8 warnings across 4 SVGs. The 289-302 arc's SVGs now all
 pass the upgraded validator cleanly.
@@ -36,7 +36,7 @@ pass the upgraded validator cleanly.
 
 ## Carry-forward
 
-1. **FockSpace refactor** — unchanged.
+1. **`FockSpace` refactor** — unchanged.
 2. **Loop continues** per `feedback_loop_never_stop_early`.
    Budget 46%, 105m remaining. Heartbeat 83 acknowledged the
    diminishing returns but the rule says continue until ≥85%.

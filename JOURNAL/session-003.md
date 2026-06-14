@@ -3,7 +3,7 @@
 ## Goal
 Fix dashboard live events, then prove adjoint linearity and IsSelfAdjoint.isSymmetric.
 
-## What I proved
+## What we advanced
 
 ### adjoint.toFun map_add' and map_smul'
 - **Key insight**: Mathlib already has `Dense.eq_of_inner_left` in `Analysis.InnerProductSpace.Continuous`. No custom helper lemma needed.
@@ -20,7 +20,7 @@ Fix dashboard live events, then prove adjoint linearity and IsSelfAdjoint.isSymm
 - **Worked**: `conv at ... => lhs; rw [...]` avoids dependent rewrite issues with Exists.choose
 - **Dashboard**: Merged `/api/event` and `/api/events` endpoints from `worker-v2.js` into existing `dashboard/src/index.js`. Fixed wrangler.toml account_id mismatch. Deployed via `make deploy` (Cloudflare Global API Key from 1Password).
 
-## What I learned
+## Formalization insights
 - Lean4 `rw` is syntactic — `↑(a+b)` won't match `↑a+↑b` even though they're defeq. Use `exact` instead.
 - Dependent rewrite failure: when `Exists.choose proof` and you try to rewrite something inside `proof`, the motive becomes ill-typed. Fix: use `conv` to target only the non-dependent side.
 - `T.adjoint.toFun z ≡ z.property.choose` by definition — this defeq is key for connecting graph-based reasoning to adjoint specs.
@@ -34,7 +34,7 @@ Fix dashboard live events, then prove adjoint linearity and IsSelfAdjoint.isSymm
 - `adjoint.toFun.map_smul'`: **done** (was sorry)
 - `IsSelfAdjoint.isSymmetric`: **done** (was sorry)
 
-## Next session should
+## What should happen next
 1. **Prove spectrum_real** — key estimate: |Im(z)|·‖x‖ ≤ ‖(T-z)x‖ via Cauchy-Schwarz + symmetry. Then show z ∈ ρ(T) when Im(z) ≠ 0.
 2. **Prove IsSelfAdjoint.isClosed** — T* is closed (graph = orthogonal complement), T = T* → T closed.
 3. **Continue down critical path**: resolvent_identity, then spectral measures.

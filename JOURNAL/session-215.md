@@ -7,7 +7,7 @@
 ## Goal
 
 Continue brute-forcing Mathlib blockers from session 214. Primary focus:
-complete the FockSpace Inner Product Space construction (bosonSectorCore
+complete the FockSpace Inner Product Space construction (`bosonSectorCore`
 fields, fermion inner product). Secondary: attack other tractable targets.
 
 ## What we proved
@@ -41,8 +41,8 @@ using the Gram determinant via `AlternatingMap` + Mathlib's
 - `add_left`, `smul_left` for the Core
 
 Build succeeded in the agent's worktree but has ~10 Mathlib API mismatches
-when merged into the main tree (updateColumn→updateCol, Function.update API
-differences, conjTranspose notation). Next session: fix these API calls.
+when merged into the main tree (`updateColumn`→`updateCol`, `Function.update` API
+differences, `conjTranspose` notation). Next session: fix these API calls.
 
 ## Sorry status changes
 
@@ -53,26 +53,26 @@ within the def — these are sub-sorry level, not tracked as separate entries).
 
 ## What worked
 
-**Cascading from session 214's bosonSymInner.** The 3 Core fields proved
-in this session were direct consequences of the infrastructure built in
-session 214. The proofs were short (5-20 lines each) because the
-liftAddHom construction encoded the algebraic properties.
+- **Cascading from session 214's bosonSymInner.** The 3 Core fields proved
+  in this session were direct consequences of the infrastructure built in
+  session 214. The proofs were short (5-20 lines each) because the
+  liftAddHom construction encoded the algebraic properties.
 
-**The fermion approach via AlternatingMap.** Using Mathlib's
-`exteriorPower.alternatingMapLinearEquiv` (the alternating universal
-property) is the right tool. For the first argument, the conjugation
-trick works identically to the boson case. The agent validated this
-end-to-end.
+- **The fermion approach via AlternatingMap.** Using Mathlib's
+  `exteriorPower.alternatingMapLinearEquiv` (the alternating universal
+  property) is the right tool. For the first argument, the conjugation
+  trick works identically to the boson case. The agent validated this
+  end-to-end.
 
 ## What didn't work
 
 **Merging worktree agent code.** The fermion agent's code was built from
-the pre-session-215 commit (missing the bosonSectorCore improvements) and
+the pre-session-215 commit (missing the `bosonSectorCore` improvements) and
 used slightly different Mathlib API names. The merge failed with ~10
 API mismatches. Lesson: worktree agents that modify the same file as the
 main session need careful merge handling.
 
-**re_inner_nonneg.** Investigated three approaches:
+**`re_inner_nonneg`.** Investigated three approaches:
 1. Simple PiTensorProduct induction — fails because cross terms can be
    negative (Cauchy-Schwarz chicken-and-egg).
 2. TensorPowerHilbert embedding — needs 200+ lines of bridge infrastructure.
@@ -89,18 +89,18 @@ a PSD Hermitian matrix is nonneg because: for each permutation σ, the
 matrix M^σ_{ij} = ∏_k ⟨(f_i)_k, (f_j)_{σ(k)}⟩ is a Hadamard product of
 n Gram matrices (each PSD). By the Schur product theorem, Hadamard of PSD
 = PSD. The permanent Gram matrix G = Σ_σ M^σ is a sum of PSD matrices,
-hence PSD. This is the correct proof for re_inner_nonneg.
+hence PSD. This is the correct proof for `re_inner_nonneg`.
 
-**Mathlib CFC for spectralPVM.** The Explore agent confirmed that Mathlib
+**Mathlib CFC for `spectralPVM`.** The Explore agent confirmed that Mathlib
 has all the pieces: `cfcHom` (star-algebra homomorphism from C(spectrum) to
 operators), Riesz-Markov-Kakutani (functional → measure), CFC integration
 (commutativity). No pre-built PVM exists, but assembly is ~200 lines.
 
 ## What should happen next
 
-1. **Fix fermion API (10 calls):** Port the agent's fermionSectorCore code
+1. **Fix fermion API (10 calls):** Port the agent's `fermionSectorCore` code
    to the correct Mathlib v4.30 API. The framework compiles in the worktree;
-   just needs updateCol, Function.update, conjTranspose fixes.
+   just needs `updateCol`, `Function.update`, `conjTranspose` fixes.
 
 2. **Prove re_inner_nonneg via Schur product:** Build `Matrix.hadamard_posSemidef`
    (Hadamard product of PSD matrices is PSD, ~30 lines), then apply to the

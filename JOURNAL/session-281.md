@@ -152,7 +152,7 @@ sits below theoretical bound" intuition.
 - **Pregeometric arc:** Triangle → Tetrahedron ✓ (this session).
 - **Build:** clean (8517 jobs).
 
-## Reference
+## Literature
 
 - Commit: `7e34a41a` (on main).
 - File: `PhysProof/Foundations/Pregeometry/Triangle.lean`

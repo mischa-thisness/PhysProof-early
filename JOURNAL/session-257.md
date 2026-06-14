@@ -238,7 +238,7 @@ equivalent), the second drops. When Mathlib grows uniform-boundedness
 principle for Schwartz maps, the third drops. The session 257 work is the
 packaging layer that *connects Mathlib's future contents to Yang-Mills*.
 
-## Next session priorities
+## What should happen next
 
 1. **`bit_implies_it_unconditional`** — the remaining high-value unconditional.
    Session 250 post-mortem said "needs spectral-rationality hypothesis". Apply

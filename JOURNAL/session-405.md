@@ -4,8 +4,8 @@
 
 Iter-4 of the autonomous loop. Continuing the L2 charter-compliance
 audit started in iter-2 and continued in iter-3. Per iter-3 carry-
-forward: Berry-Keating + Lie smoothness trio + horizontalLift ODE
-pair + pathVelocity entries. ~6 axiom entries.
+forward: Berry-Keating + Lie smoothness trio + `horizontalLift` ODE
+pair + `pathVelocity` entries. ~6 axiom entries.
 
 ## What we proved
 
@@ -64,9 +64,9 @@ journal.
 
 ## Discoveries
 
-- **Shared-file pattern**: TangentData ↔ SmoothManifoldWithCorners
+- **Shared-file pattern**: `TangentData` ↔ `SmoothManifoldWithCorners`
   wiring is the single ~600 LOC piece that gates THREE retirement
-  paths (horizontalLift, pathVelocity, Lie smoothness). The audit
+  paths (`horizontalLift`, `pathVelocity`, Lie smoothness). The audit
   surfacing makes this dependency explicit — building this one
   piece cascades 8 axioms (3 + 2 + 3 + the 4 minor companions).
   This is exactly the "build-queue dependency bonus" iter-3's open
@@ -78,7 +78,7 @@ Iter-4 took ~18 minutes (continuing the speed-up curve from iter-2's
 25 → iter-3's 22 → iter-4's 18). The pattern is firmly in muscle
 memory.
 
-## Audit
+## Session audit
 
 - `lake build PhysProof.Axioms.MathLibDebt`: clean (2546 jobs)
 - No code changes, no axiom retirements

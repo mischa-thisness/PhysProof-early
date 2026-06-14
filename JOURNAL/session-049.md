@@ -28,7 +28,7 @@ Retry session 048's failed agents plus new high-value targets (GapCorrectness, L
 ## What we lost to API errors
 CompactSimple (SU/SO), Schrödinger, and GapCorrectness all hit API 500s — both initial attempts and retries. GapCorrectness had 406 lines of partial work that didn't compile. These targets remain for the next stable API window.
 
-## The strange thing we learned today
+## Formalization insights
 The Fenchel-Moreau theorem (Legendre transform involutivity) took three sessions to prove. Session 045 proved the main body by `le_antisymm` but left two auxiliary lemmas. Session 048 tried and failed (API error). Session 049 finally proved both: `legendreTransform_bddAbove` uses supercoercivity of the Lagrangian (physically: kinetic energy grows faster than any linear momentum), and `exists_subgradient` uses the Hahn-Banach theorem to separate a point from the strict epigraph of a convex function. Three sessions, three different mathematical techniques (order theory, analysis, functional analysis), one theorem about classical mechanics.
 
 ## How this connects to the mass gap
@@ -55,7 +55,7 @@ The API outage pattern: sub-agents die after 9-83 tool calls, at apparently rand
 - `OS_timeSemigroup`: open → **done**
 - `OS_Hamiltonian`: open → **done**
 
-## Next session should
+## What should happen next
 1. `gapDetectorUnary_correct` — highest value, needs stable API for extended proof session
 2. CompactSimple SU(n) non_abelian/simple — keep retrying
 3. Schrödinger equation — keep retrying

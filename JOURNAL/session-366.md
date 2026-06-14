@@ -76,7 +76,7 @@ instance of this pattern.
 - Honest proved: 778 → 779 (one new `@[simp]` lemma).
 - Build: clean (8529 jobs).
 
-## Carry-forward to next session
+## What should happen next
 
 **Path A iteration 2:** `uniformPLApprox_at_one (k : ℕ) :
 uniformPLApprox k 1 = 1` — the right-knot identity. Harder than y=0

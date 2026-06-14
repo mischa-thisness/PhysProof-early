@@ -69,7 +69,7 @@ goal-vs-hypothesis `rw` fix. The recon made the analysis routine.
 
 ## Literature
 
-- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I*, VIII.1 —
+- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I* (1972), VIII.1 —
   symmetric (indeed any densely-defined-with-closable-criterion) operators and the
   single-valued-closed-graph characterization of closability.
 - Mathlib `mem_closure_iff_seq_limit` (sequential closure), `lp.norm_apply_le_norm`

@@ -1,23 +1,23 @@
 # Session 141 — 2026-04-03 (Parallel: 12 agents)
 
 ## Goal
-Autonomous overnight parallel proof session targeting 35+ sorrys across 13 files. Focus on high-impact targets from AUDIT-ACTIONS.md and top proof targets ranked by dependency score.
+Autonomous overnight parallel proof session targeting 35+ sorrys across 13 files. Focus on high-impact targets from `AUDIT-ACTIONS.md` and top proof targets ranked by dependency score.
 
 ## What we proved
 
 ### Agent 2: CPTTheorem.lean
-- `CPTOperator.preserves_norm` — 5 lines. Antiunitary gives inner(Θx,Θx)=inner(x,x), then inner_self_eq_norm_sq_to_K converts to ℂ, exact_mod_cast to ℝ, pow_left_inj₀ extracts equality.
+- `CPTOperator.preserves_norm` — 5 lines. Antiunitary gives inner(Θx,Θx)=inner(x,x), then `inner_self_eq_norm_sq_to_K` converts to ℂ, `exact_mod_cast` to ℝ, `pow_left_inj₀` extracts equality.
 
 ### Agent 6: WightmanAxioms.lean
 - `isNonGaussian_implies_field_nonzero` — NEW THEOREM (correcting buggy `isNonGaussian_implies_isNontrivial`). Contrapositive: if all fields annihilate vacuum → W_n=0 for n≥1 by induction+linearity → W4^c=0, contradicting non-Gaussian. Sorry-free (#print axioms clean).
 - `applyFieldOps_vacuum_zero` — supporting lemma
 - `smearedWightman_vanishes_of_fields_annihilate` — supporting lemma
 
-### Agent 11: WickRotation.lean
-- `wick_rotation_wightman_to_schwinger` — 5 lines. Factors through Wightman_massGap_implies_OS_massGap from Reconstruction.lean. Note: transitively depends on sorry'd upstream theorem.
+### Agent 11: `WickRotation.lean`
+- `wick_rotation_wightman_to_schwinger` — 5 lines. Factors through `Wightman_massGap_implies_OS_massGap` from `Reconstruction.lean`. Note: transitively depends on sorry'd upstream theorem.
 
 ### Agent 5 (salvaged): ThermodynamicLimit.lean
-- `geometric_cauchy_bound` — 29 lines. Telescoping via dist_le_Ico_sum_dist + geometric partial sum bound via geom_sum_Ico_le_of_lt_one. Key: exp(-mk) = exp(-m)^k via exp_nsmul factoring.
+- `geometric_cauchy_bound` — 29 lines. Telescoping via `dist_le_Ico_sum_dist` + geometric partial sum bound via `geom_sum_Ico_le_of_lt_one`. Key: exp(-mk) = exp(-m)^k via `exp_nsmul` factoring.
 
 ### Agent 9 (salvaged): FiniteDimSpectral.lean
 - Added computable eigenvalue infrastructure: `leadingMinorSeq`, `signChanges`, `countEigsBelow`, `gershRadius`, `eigLowerBound`, `eigUpperBound`, `bisectNth`, `eigApprox`. All computable definitions (no sorry in bodies).
@@ -29,20 +29,20 @@ Autonomous overnight parallel proof session targeting 35+ sorrys across 13 files
 ## What we advanced but didn't complete
 
 ### Statement bugs found (3)
-- `isNonGaussian_implies_isNontrivial` (WightmanAxioms.lean:826) — FALSE. Counterexample: 1-dim Hilbert space with fieldMap=scalar mult. Non-Gaussian but trivial.
-- `massGap_equivalence` (WickRotation.lean:252) — FALSE. Takes unrelated (wightman, os) as independent params with no Wick rotation link.
+- `isNonGaussian_implies_isNontrivial` (`WightmanAxioms.lean`:826) — FALSE. Counterexample: 1-dim Hilbert space with `fieldMap`=scalar mult. Non-Gaussian but trivial.
+- `massGap_equivalence` (`WickRotation.lean`:252) — FALSE. Takes unrelated (wightman, os) as independent params with no Wick rotation link.
 - `norm_sq_stepApprox_diff_le` (SpectralMeasure.lean:640) — FALSE. RHS 4C²(‖E_m x‖² - ‖E_n x‖²) insufficient for inner refinement term.
 
 ### Infrastructure gaps found (2)
 - `exponential_decay_implies_spectral_gap` — needs Lieb-Robinson bounds, local observable construction (Hastings-Koma 2006)
-- `logSobolev_implies_spectral_gap` — LogSobInequality disconnected from Ham/E, needs enrichment
+- `logSobolev_implies_spectral_gap` — `LogSobInequality` disconnected from Ham/E, needs enrichment
 
 ### Rate-limited agents (8 of 12)
 Agents 1, 3, 4, 5, 8, 9, 10, 12 hit API rate limits (~8 min into work). Salvaged uncommitted work from agents 1, 5, 9 (ThermodynamicLimit proof, FiniteDimSpectral infrastructure, SpectralMeasure documentation).
 
 ### PVMBridge (Agent 12) — partial
-- Corrected bounded_spectral_theorem statement (old version incorrectly implied T=I)
-- Added id_bdd_on_spectrum helper
+- Corrected `bounded_spectral_theorem` statement (old version incorrectly implied T=I)
+- Added `id_bdd_on_spectrum` helper
 - Build errors in corrected version — not merged
 
 ## Session audit (21 dimensions)
@@ -55,7 +55,7 @@ From session briefing:
 5. **Dependency graph**: 2296 issues (mostly dangling refs from short names)
 6. **Signature drift**: 0 drift detected
 7. **Sorry docs**: 85% coverage (160/188)
-8. **@[csimp] scan**: 1 declaration, 71 native_decide
+8. **@[csimp] scan**: 1 declaration, 71 `native_decide`
 9. **#lint**: 236 errors in 3202 declarations (17 linters)
 10. **Import hygiene**: 42 nuclear imports
 11. **Full axiom audit**: 7212 declarations, 125 sorry in proof term, 0 false-done
@@ -79,10 +79,10 @@ From session briefing:
 Scanner: 130 open, 504 done (was 133/501)
 
 ## What should happen next
-1. **Fix the 3 statement bugs**: isNonGaussian_implies_isNontrivial needs replacement (done — new theorem added), massGap_equivalence needs WickRotation link hypothesis, norm_sq_stepApprox_diff_le needs correct RHS formulation
+1. **Fix the 3 statement bugs**: `isNonGaussian_implies_isNontrivial` needs replacement (done — new theorem added), `massGap_equivalence` needs `WickRotation` link hypothesis, `norm_sq_stepApprox_diff_le` needs correct RHS formulation
 2. **AUDIT-ACTIONS C1-C6 remain critical**: adjoint contagion (34 downstream), freeScalarField milestone, FockSpace CompleteSpace instances, SU(3)/SU(5) instances, True placeholder smoothness fields, vacuous axiom structures
-3. **SpectralMeasure top priority**: integralDomain_dense and cauchySeq_truncIntegrals (each unblocks 6) — statement bug in norm_sq_stepApprox_diff_le is now documented, work can proceed via alternative bounds
-4. **FiniteDimSpectral correctness proofs**: computable infrastructure is in place, now prove computableEigenvalues_agree and gapDetector_agrees
+3. **SpectralMeasure top priority**: `integralDomain_dense` and `cauchySeq_truncIntegrals` (each unblocks 6) — statement bug in `norm_sq_stepApprox_diff_le` is now documented, work can proceed via alternative bounds
+4. **FiniteDimSpectral correctness proofs**: computable infrastructure is in place, now prove `computableEigenvalues_agree` and `gapDetector_agrees`
 
 ## What worked / what didn't
 **Worked:**
@@ -98,19 +98,17 @@ Scanner: 130 open, 504 done (was 133/501)
 ## Proof patterns discovered
 - **exp_nsmul factoring for geometric series**: exp(-mk) = exp(-m)^k via `show (↑k : ℝ) * (-m) = ↑k • (-m) from (nsmul_eq_mul k (-m)).symm` then `Real.exp_nsmul`. Apply: any exponential decay Cauchy argument.
 - **Contrapositive for non-Gaussian nontriviality**: If all fields annihilate vacuum → all W_n = 0 → W4^c = 0, contradicting non-Gaussian. Apply: any QFT nontriviality argument from correlation properties.
-- **Antiunitary norm preservation**: inner(Θx,Θx) = inner(x,x) from antiunitary property, then inner_self_eq_norm_sq_to_K + exact_mod_cast + pow_left_inj₀. Apply: any antiunitary operator isometry proof.
+- **Antiunitary norm preservation**: inner(Θx,Θx) = inner(x,x) from antiunitary property, then `inner_self_eq_norm_sq_to_K` + `exact_mod_cast` + `pow_left_inj₀`. Apply: any antiunitary operator isometry proof.
 
 ## Difficulty calibration
-| Target | Expected | Actual | Notes |
-|--------|----------|--------|-------|
-| CPTOperator.preserves_norm | easy | easy | 5 lines, straightforward |
-| isNonGaussian_implies_isNontrivial | trivial | FALSE | Statement bug — needed new theorem |
-| wick_rotation_wightman_to_schwinger | hard | easy | Factors through existing upstream |
-| geometric_cauchy_bound | medium | medium | 29 lines, needed exp_nsmul factoring |
-| massGap_equivalence | hard | FALSE | Statement bug — missing hypothesis |
-| norm_sq_stepApprox_diff_le | unknown | FALSE | Statement bug — incorrect bound |
-| exponential_decay_implies_spectral_gap | hard | blocked | Infrastructure gap |
-| logSobolev_implies_spectral_gap | hard | blocked | Structure disconnected from spectrum |
+- `CPTOperator.preserves_norm`: rated easy, actually easy — 5 lines, straightforward
+- `isNonGaussian_implies_isNontrivial`: rated trivial, actually false — statement bug, needed new theorem
+- `wick_rotation_wightman_to_schwinger`: rated hard, actually easy — factors through existing upstream
+- `geometric_cauchy_bound`: rated medium, actually medium — 29 lines, needed exp_nsmul factoring
+- `massGap_equivalence`: rated hard, actually false — statement bug, missing hypothesis
+- `norm_sq_stepApprox_diff_le`: rated unknown, actually false — statement bug, incorrect bound
+- `exponential_decay_implies_spectral_gap`: rated hard, actually blocked — infrastructure gap
+- `logSobolev_implies_spectral_gap`: rated hard, actually blocked — structure disconnected from spectrum
 
 ## Literature
 - Jost, R. (1957). "Eine Bemerkung zum CTP Theorem." *Helv. Phys. Acta* 30, 409-416. — CPT theorem, our preserves_norm is one consequence of antiunitary structure.
@@ -127,4 +125,4 @@ Scanner: 130 open, 504 done (was 133/501)
 ## Formalization insights
 - **Statement bugs are high-value finds.** 3 of 35 targeted sorrys turned out to have false statements. Each saves future sessions from attempting impossible proofs. The rate (~8%) suggests systematic statement review should precede proof campaigns.
 - **Rate limit management matters for parallel sessions.** 12 agents × deep mathematical reasoning exhausted the budget fast. The sweet spot seems to be 6-8 agents for a 5-hour 20x subscription budget.
-- **Salvaging uncommitted worktree work is worthwhile.** The geometric_cauchy_bound proof was 90% complete when the rate limit hit — fixing the one broken lemma reference (exp_natCast_mul → exp_nsmul) took 5 minutes and recovered a real proof.
+- **Salvaging uncommitted worktree work is worthwhile.** The geometric_cauchy_bound proof was 90% complete when the rate limit hit — fixing the one broken lemma reference (`exp_natCast_mul` → `exp_nsmul`) took 5 minutes and recovered a real proof.

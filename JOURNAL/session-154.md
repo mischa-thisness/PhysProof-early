@@ -1,16 +1,16 @@
 # Session 154 — 2026-04-04 (Parallel: 8 agents, wave 2) — "WickRotation goes sorry-free, stepApprox needs Measurable"
 
 ## Goal
-Second wave of parallel agents targeting: the critical SpectralMeasure pipeline (stepApprox_convergence via density argument), upstream WightmanAxioms fix (add group hom to unblock HaagKastler), Connection.lean geometry, deep survey of files with many sorrys (ScalarField, Reconstruction, MassGapFromLattice, WickRotation), and the last GapCorrectnessComputation sorry (BF frame condition).
+Second wave of parallel agents targeting: the critical SpectralMeasure pipeline (`stepApprox_convergence` via density argument), upstream WightmanAxioms fix (add group hom to unblock `HaagKastler`), `Connection.lean` geometry, deep survey of files with many sorrys (ScalarField, Reconstruction, `MassGapFromLattice`, WickRotation), and the last GapCorrectnessComputation sorry (BF frame condition).
 
 ## What we proved
 
-### Agent 8: WickRotation.lean — `massGap_equivalence` PROVED (file SORRY-FREE)
+### Agent 8: `WickRotation.lean` — `massGap_equivalence` PROVED (file SORRY-FREE)
 - Fixed statement bug: original took unrelated `wightman` and `os` parameters and claimed mass gap transfers. Mathematically false — knowing SU(3) YM has a gap says nothing about an arbitrary unrelated Euclidean theory.
-- Reformulated with existential conclusion: forward delegates to `Wightman_massGap_implies_OS_massGap`, reverse to `OS_massGap_implies_Wightman_massGap` (both from Reconstruction.lean, sorry'd for deep analytic continuation).
-- WickRotation.lean: 0 sorrys. Third file going sorry-free today (with TuringComplete from session 153).
+- Reformulated with existential conclusion: forward delegates to `Wightman_massGap_implies_OS_massGap`, reverse to `OS_massGap_implies_Wightman_massGap` (both from `Reconstruction.lean`, sorry'd for deep analytic continuation).
+- `WickRotation.lean`: 0 sorrys. Third file going sorry-free today (with TuringComplete from session 153).
 
-### Agent 5: Reconstruction.lean — `OS_timeSemigroup` PROVED (def sorry eliminated)
+### Agent 5: `Reconstruction.lean` — `OS_timeSemigroup` PROVED (def sorry eliminated)
 - This was a **def sorry** (axiom contagion risk). The blocker was a `UniformSpace` instance diamond between the `Submodule`-inherited uniform space and the OS seminorm's `osSeminormedAddCommGroup`.
 - Resolved with `letI` to locally override the uniform space instance, then composed `SeparationQuotient.map` with `Completion.map`. ~40 lines.
 - Pattern: when quotient+completion has conflicting uniform space instances, `letI` override + `SeparationQuotient.map` + `Completion.map`.
@@ -18,29 +18,29 @@ Second wave of parallel agents targeting: the critical SpectralMeasure pipeline 
 ### Agent 2: WightmanAxioms.lean — `poincareRep_mul` + `poincareRep_one` ADDED
 - Added two new axiomatic fields to `WightmanTheory` structure: group homomorphism `U(g₁*g₂) = U(g₁)*U(g₂)` and identity `U(1) = 1`.
 - These are standard W2 axioms (Streater & Wightman, PCT Ch. 3). Previous structure only had inner product preservation.
-- Updated `freeScalarField` constructor with sorry'd fields (blocked by same poincareRep definition sorry).
-- This unblocks 5 HaagKastler sorrys that need the α_g(A) = U(g)AU(g)* automorphism.
+- Updated `freeScalarField` constructor with sorry'd fields (blocked by same `poincareRep` definition sorry).
+- This unblocks 5 `HaagKastler` sorrys that need the α_g(A) = U(g)AU(g)* automorphism.
 
-### Agent 1: SpectralMeasure.lean — `cauchySeq_of_bounded_dense` PROVED + DISCOVERY
+### Agent 1: `SpectralMeasure.lean` — `cauchySeq_of_bounded_dense` PROVED + DISCOVERY
 - **`cauchySeq_of_bounded_dense`** (~60 lines): If bounded CLMs T_n with ‖T_n‖ ≤ C are Cauchy on a dense set D, then T_n(x) is Cauchy for all x. Standard ε/3 density argument.
 - **KEY DISCOVERY**: `stepApprox_convergence` is likely **FALSE without `Measurable f` hypothesis**. For non-measurable bounded f, Riemann-type sums may not converge because `stepFun(f,n)` doesn't converge pointwise.
 - Recommended fix: add `Measurable f`, then use bounded martingale convergence on dyadic filtration (Mathlib has `Submartingale.exists_ae_tendsto_of_bdd`) + Radon-Riesz.
 
-### Agent 6: GapCorrectnessComputation.lean — infrastructure
+### Agent 6: `GapCorrectnessComputation.lean` — infrastructure
 - **`bfExecOne_tape_away`** (structural frame lemma): each BF step only modifies tape[pointer]. Proved by case analysis on all 8 instruction types.
-- **`scan_iter_frame_0`** + **`scan_iter_frame_255`** (31,744 native_decide cases): per-iteration frame condition for bitmap scan loop body.
+- **`scan_iter_frame_0`** + **`scan_iter_frame_255`** (31,744 `native_decide` cases): per-iteration frame condition for bitmap scan loop body.
 - Sorry narrowed to BF execution decomposition (splitting 22K-step run into phases so per-iteration results compose). All mathematical components independently verified.
 
-### Agent 3: Connection.lean — 2 helper lemmas
+### Agent 3: `Connection.lean` — 2 helper lemmas
 - `connectionForm_apply_zero` — connection form vanishes on zero tangent vector (linearity).
 - `horizontalLift_zero` — horizontal lift of zero tangent has zero coordinates.
 - All 4 original sorrys blocked by `TangentData` placeholder lacking `SmoothManifoldWithCorners`.
 
-### Agent 4: ScalarField.lean — 10 lint fixes
-- All 15 sorrys blocked by upstream (poincareRep, energyMomentumOp, Mathlib InnerProductSpace on SymmetricPower).
+### Agent 4: `ScalarField.lean` — 10 lint fixes
+- All 15 sorrys blocked by upstream (`poincareRep`, energyMomentumOp, Mathlib InnerProductSpace on SymmetricPower).
 - `map_add'`/`map_smul'` blocked by `dite` branching on `Memℓp` — needs architectural fix.
 
-### Agent 7: MassGapFromLattice.lean — survey
+### Agent 7: `MassGapFromLattice`.lean — survey
 - 7 sorrys cataloged, 5/7 share root blocker: `InnerProductSpace` on `TimesliceHilbert` via Haar measure. Remaining 2 are millennium-grade.
 
 ## What we advanced but didn't complete
@@ -62,7 +62,7 @@ All mathematical components independently verified (structural frame + 31K compu
 | 5 | Dependency graph | 2344 issues |
 | 6 | Signature drift | CLEAN — 2633 tracked |
 | 7 | Sorry docs | 139/153 = 91% |
-| 8 | @[csimp] scan | 1 compiler-trust, 82 native_decide |
+| 8 | @[csimp] scan | 1 compiler-trust, 82 `native_decide` |
 | 9 | #lint | 239 findings in 3250 decls, 19 linters |
 | 10 | Import hygiene | 142 files, 42 nuclear |
 | 11 | Full axiom audit | 7318 decls, 108 sorry, 0 false-done |
@@ -81,7 +81,7 @@ All mathematical components independently verified (structural frame + 31K compu
 ## Sorry status changes
 - `massGap_equivalence`: open → **done** (Agent 8, statement fix + proved)
 - `OS_timeSemigroup`: open → **done** (Agent 5, UniformSpace diamond resolved)
-- `poincareRep_mul`/`poincareRep_one`: NEW fields added to WightmanTheory (Agent 2)
+- `poincareRep_mul`/`poincareRep_one`: NEW fields added to `WightmanTheory` (Agent 2)
 - `cauchySeq_of_bounded_dense`: NEW → **done** (Agent 1, ε/3 density argument)
 - `bfExecOne_tape_away`: NEW → **done** (Agent 6, BF structural frame)
 - `connectionForm_apply_zero`/`horizontalLift_zero`: NEW → **done** (Agent 3)
@@ -94,26 +94,26 @@ Scanner: 112 open, 533 done (+2 net)
 
 1. **Add `Measurable f` to `stepApprox_convergence`** — Statement fix + prove via bounded martingale convergence. This finally unblocks the spectral integral pipeline. Medium.
 
-2. **Prove HaagKastler sorrys using new `poincareRep_mul`** — Now that WightmanTheory has the group law, `poincareAction`, `vacuum_invariant`, `spectralCondition` should be provable. Medium.
+2. **Prove `HaagKastler` sorrys using new `poincareRep_mul`** — Now that `WightmanTheory` has the group law, `poincareAction`, `vacuum_invariant`, `spectralCondition` should be provable. Medium.
 
 3. **`bitmap_nonzero_any_tail`** — BF execution decomposition to compose per-iteration frame results. Mechanical. Medium.
 
-4. **`InnerProductSpace` on `TimesliceHilbert`** — Unblocks 5 MassGapFromLattice sorrys. Needs Haar measure + L² construction. Hard but well-understood.
+4. **`InnerProductSpace` on `TimesliceHilbert`** — Unblocks 5 `MassGapFromLattice` sorrys. Needs Haar measure + L² construction. Hard but well-understood.
 
-5. **Extract SchurLemma.lean** — Still needed to unblock CompactSimple.lean. Easy refactoring.
+5. **Extract SchurLemma.lean** — Still needed to unblock `CompactSimple.lean`. Easy refactoring.
 
 ## What worked / what didn't
 
 ### What worked
 - **Deep file surveys**: Agents 4, 5, 7 produced detailed dependency analyses showing exactly what blocks each sorry and what single infrastructure piece would unblock the most. These surveys are more valuable than attempted proofs.
-- **Statement bug detection continues**: 3rd false statement caught today (massGap_equivalence, after norm_sq_stepApprox_diff_le and stepApprox_convergence). Pattern: agents that deeply analyze before attempting are finding statement-level issues.
+- **Statement bug detection continues**: 3rd false statement caught today (`massGap_equivalence`, after norm_sq_stepApprox_diff_le and `stepApprox_convergence`). Pattern: agents that deeply analyze before attempting are finding statement-level issues.
 - **Def sorry elimination**: OS_timeSemigroup was a contagion risk. Eliminating def sorrys has outsized impact because they silently poison downstream code.
-- **Upstream fix strategy**: Adding poincareRep_mul to the axiom structure is the correct approach — the group law IS axiomatic (W2), not derived. This unblocks an entire file.
+- **Upstream fix strategy**: Adding `poincareRep_mul` to the axiom structure is the correct approach — the group law IS axiomatic (W2), not derived. This unblocks an entire file.
 
 ### What didn't work
-- **Connection.lean TangentData placeholder**: Can't prove differential geometry theorems without smooth manifold infrastructure. All 4 sorrys are fundamentally blocked.
-- **ScalarField all upstream-blocked**: 15 sorrys, 0 provable — all depend on poincareRep definition or FockSpace instances.
-- **GapCorrectness native_decide limits**: Full 2M-case check takes ~6 hours. Per-position 65K takes ~12 min × 31 = 6 hours. Need algebraic decomposition instead.
+- **`Connection.lean` TangentData placeholder**: Can't prove differential geometry theorems without smooth manifold infrastructure. All 4 sorrys are fundamentally blocked.
+- **ScalarField all upstream-blocked**: 15 sorrys, 0 provable — all depend on `poincareRep` definition or `FockSpace` instances.
+- **GapCorrectness `native_decide` limits**: Full 2M-case check takes ~6 hours. Per-position 65K takes ~12 min × 31 = 6 hours. Need algebraic decomposition instead.
 
 ## Proof patterns discovered
 
@@ -126,7 +126,7 @@ Scanner: 112 open, 533 done (+2 net)
 - `massGap_equivalence`: rated unknown, actually EASY once statement fixed (delegation to existing lemmas)
 - `OS_timeSemigroup`: rated hard, actually MEDIUM (uniform space diamond, ~40 lines)
 - `stepApprox_convergence`: rated HARD, confirmed FALSE as stated (needs Measurable hypothesis)
-- Connection.lean targets: all rated medium/hard, actually BLOCKED (TangentData placeholder)
+- `Connection.lean` targets: all rated medium/hard, actually BLOCKED (TangentData placeholder)
 - ScalarField targets: all rated various, actually ALL BLOCKED (upstream dependencies)
 
 ## Literature
@@ -147,6 +147,6 @@ Scanner: 112 open, 533 done (+2 net)
 
 ## Formalization insights
 
-Two files going sorry-free in one day (TuringComplete + WickRotation, spanning sessions 153-154) highlights the project's maturation. The "easy" sorrys left are no longer easy — they're blocked by infrastructure gaps (TangentData, SymmetricPower InnerProductSpace, TimesliceHilbert L²) or are genuinely deep mathematics (analytic continuation, spectral gap uniformity). The survey agents this session mapped these blockers precisely, which is more valuable than failed proof attempts.
+Two files going sorry-free in one day (TuringComplete + WickRotation, spanning sessions 153-154) highlights the project's maturation. The "easy" sorrys left are no longer easy — they're blocked by infrastructure gaps (TangentData, SymmetricPower InnerProductSpace, `TimesliceHilbert` L²) or are genuinely deep mathematics (analytic continuation, spectral gap uniformity). The survey agents this session mapped these blockers precisely, which is more valuable than failed proof attempts.
 
-The stepApprox_convergence measurability discovery is the session's most important finding. Five sessions of failed attempts on this target weren't due to difficulty — the statement itself was wrong. This validates the "attempt and diagnose" approach: each failed attempt narrows the problem space until the actual issue is exposed.
+The `stepApprox_convergence` measurability discovery is the session's most important finding. Five sessions of failed attempts on this target weren't due to difficulty — the statement itself was wrong. This validates the "attempt and diagnose" approach: each failed attempt narrows the problem space until the actual issue is exposed.

@@ -3,7 +3,7 @@
 ## Goal
 1. Continue spectral proofs: `spectrum_eq_union`, `resolvent_identity`, `resolventSet_isOpen`
 
-## What I proved
+## What we advanced
 ### Representations.lean — 3 sorrys eliminated
 - `LieGroupRep.trivial.map_one'` — `rfl`
 - `LieGroupRep.trivial.map_mul'` — `fun _ _ => rfl`

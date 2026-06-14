@@ -23,7 +23,7 @@ Nelson Step-2 general-`t` derivative).
 | 6 | `c20a1b2e` | `Analysis/UnboundedOperator/AnalyticVector.lean` | Charter Layer 1 scaffold: `norm_expOrbit_taylor_bound_at_t` + `hasDerivAt_expOrbit_general` with 4-5 step retirement plans. |
 | 7 | `6854e3ad` | `Foundations/Metatheory/AwarenessRevElephantBridge.lean` | `state_to_measurement_closure_via_A2_A3_unconditional` GENUINE proof via inline minimal `PhysicalAwareSystem`. |
 
-## Proved (or scaffolded)
+## What we advanced
 
 - **Detector hygiene** — 5 false positives → 0. The contagion-db now reports honestly. Three root causes:
   1. Substring `'sorry' in body` matched `.sorryD` (enum) and `sorryStepCount` (identifier). Fix: word-boundary `\bsorry\b`.
@@ -53,21 +53,21 @@ Nelson Step-2 general-`t` derivative).
 2. **Should the strengthened `lattice_to_wightman_unconditional_strong` ever be discharged, or kept as a permanent witness-depth marker?** The substantive content is the Clay-Millennium-grade YM Euclidean measure. Closure routes through Charter Layers 11 + 14.
 3. **The Bridge inline closure** demonstrates that some witness-depth gaps are closeable without infrastructure. Are there others where a similar inline construction works? Worth a sweep of the `_unconditional` set.
 
-## Audit
+## Session audit
 
 - Build: green (full `lake build` 8533 jobs).
 - Honest-count: 0 silent contagion · 0 silent axiom-discharge.
 - Open sorrys: 3 → 20. The +17 is **not regression** — it's the s247 companion convention catching up with previously-axiom-discharged headline classes that didn't have honest unconditional shadows. Each new sorry has a tagged `honest-unconditional` entry in `.sorry-db`.
 - Genuine `done`: 785 → 786 (the inline Bridge closure adds one).
 
-## Heuristics learned
+## Formalization insights
 
 - **Statement Verification before patching files named in audit narratives.** The strategic carry-forward's first item was based on stale contagion data. The right intervention was upstream from what was named.
 - **Detector hygiene matters as much as proof effort.** Three small regex bugs in `axiom-contagion.py` were inflating the contagion-db by 100% (5 false positives out of 5 entries). The fix is ~12 lines; the result lifts confidence ratings on multiple files without any proof work.
 - **Companion convention scales mechanically.** Adding 11 sorry'd companions across 4 files took ~30 minutes of careful work. The pattern is template-able: identify the axiom-discharged or conditional-form capstone, draft a substantive existential without the opaque wrapper / hypothesis, attach a `sorry` body with retirement plan, register `honest-unconditional` tag.
 - **Inline minimal-instance construction sometimes closes witness-depth gaps directly.** The `state_to_measurement` companion closed via a 12-line `PhysicalAwareSystem` literal — no axiom, no sorry. Worth testing whether other companions admit similar minimal witnesses.
 
-## Next session
+## What should happen next
 
 Three concrete plays:
 

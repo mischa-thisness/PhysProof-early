@@ -108,15 +108,13 @@ Scanner: 108 open, 308 done (+5 net)
 - **SpectralMeasureSupportsSpectrum factoring**: When a theorem needs σ(T) = supp(E) (spectral theorem consequence), factor it as an explicit hypothesis rather than depending on the full spectral theorem. Apply: any bridge theorem connecting spectrum properties to PVM properties.
 
 ## Difficulty calibration
-| Target | Expected | Actual | Notes |
-|--------|----------|--------|-------|
-| creation/annihilation | medium | medium | dite insight was key |
-| simultaneous_diag | hard | very-hard | Mathlib gap (Fintype on ℂ×ℂ) |
-| spectralMeasure_unique | hard | hard | Decomposed correctly |
-| BF_simulates_RM | hard | hard | Structural proof, leaf sorrys remain |
-| spectrum_avoids_gap | hard | medium | Clean once SpectralMeasureSupportsSpectrum factored |
-| finiteSpectrum_is_classical_info | easy | easy | But statement was wrong |
-| horizontalLift_unique | hard | blocked | True placeholder |
+- `creation/annihilation`: rated medium, actually medium — dite insight was key
+- `simultaneous_diag`: rated hard, actually very-hard — Mathlib gap (Fintype on ℂ×ℂ)
+- `spectralMeasure_unique`: rated hard, actually hard — decomposed correctly
+- `BF_simulates_RM`: rated hard, actually hard — structural proof, leaf sorrys remain
+- `spectrum_avoids_gap`: rated hard, actually medium — clean once `SpectralMeasureSupportsSpectrum` factored
+- `finiteSpectrum_is_classical_info`: rated easy, actually easy — but statement was wrong
+- `horizontalLift_unique`: rated hard, actually blocked — True placeholder
 
 ## Files modified
 - `scripts/noncomputable-audit.py` — NEW, 380 lines (14th integrity check)

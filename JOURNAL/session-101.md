@@ -40,7 +40,7 @@ No sorry count changes (the sorry was reduced in scope, not eliminated).
 - **Represents → operator equality**: Two PVMs representing the same T have matching integralUnbounded of id, because both equal T on D(T). `ext_inner_right` lifts inner product agreement to vector equality.
 
 ## Difficulty calibration
-- `bounded_integrals_agree_of_represents` (line 915 sorry): labeled hard, confirmed **very hard**. The density reduction and base case are medium. The Vandermonde moment inversion is the hard core — estimated 100-150 lines if the polynomial iteration infrastructure is built.
+- `bounded_integrals_agree_of_represents` (line 915 sorry): rated hard, actually very-hard. The density reduction and base case are medium. The Vandermonde moment inversion is the hard core — estimated 100-150 lines if the polynomial iteration infrastructure is built.
 
 ## Files modified
 - `PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean` — +121/-22 (density reduction, integralUnbounded equality, Vandermonde import)
@@ -48,5 +48,5 @@ No sorry count changes (the sorry was reduced in scope, not eliminated).
 ## How this connects to the mass gap
 This IS the mass gap definition's mathematical foundation. The spectral theorem uniqueness chain: `bounded_integrals_agree_of_represents` → `scalarMeasure_diag_eq_of_represents` → `proj_eq_of_represents` → `spectralMeasure_unique` → `spectral_theorem` (∃! E). Without uniqueness, the mass gap `E((0,Δ)) = 0` depends on which spectral measure you choose — making the Clay Millennium Problem statement ambiguous.
 
-## What was strange or interesting
+## Formalization insights
 The density reduction reveals something beautiful about spectral theory: you never need to check projection agreement for all vectors — just for vectors in the operator's domain. The domain D(T) is dense in H (a consequence of self-adjointness), and the map `x ↦ ⟨x, E(S)x⟩` is continuous (bounded operator). So the value of the spectral measure on ANY vector is determined by its values on domain elements. This is the physical intuition: the spectral decomposition is determined by the operator's action on its own domain — you don't need "extra" information from vectors outside the domain.

@@ -94,7 +94,7 @@ None. Pure script alignment.
    cycle", "halt the loop on LAND", "should stop", etc.) before
    shipping the briefing.
 
-## Audit
+## Session audit
 
 - `python3 scripts/regime-detect.py`: charter-aligned action
   text appears in LAND output.

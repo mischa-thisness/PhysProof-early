@@ -111,7 +111,7 @@ the right shape — `[CompactSpace K]` already gives σ-compact, the
 finite measures are auto-locally-finite, so a single
 `[PseudoMetrizableSpace K]` hypothesis activates the chain.
 
-## Audit
+## Session audit
 
 - `lake build`: clean (8533 jobs, full project).
 - 0 errors. 0 sorry warnings on `SignedRiesz.lean`.

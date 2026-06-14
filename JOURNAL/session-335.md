@@ -158,7 +158,7 @@ extensions accumulate.
 
 ## Difficulty calibration
 
-Estimated trivial (TRIVIAL: 10-30k tokens, ~30-60 LOC). Actual: 162
+predicted trivial (TRIVIAL: 10-30k tokens, ~30-60 LOC). Actual: 162
 insertions, 18 deletions, ~75k tokens including test+verify+commit
 loop. Slight over-estimate but in the right band — the float-tolerance
 plumbing was a touch more work than a bare pattern addition because

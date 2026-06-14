@@ -3,7 +3,7 @@
 ## Goal
 Deep session with 3 parallel agents + direct work. Targets: bit_implies_it, spectralUnitaryGroup_strong_continuity, fieldStrength_gauge_covariant, GrandUnification cascade proofs.
 
-**Outcome:** 2 sorrys proved (bit_implies_it via exfalso + grand_unified_proof_su5 embedding fully sorry-free), 1 statement bug found (bit_implies_it contradictory hypotheses), GrandUnification restructured. 3 agents deployed for hard targets. 117 open, 552 done.
+**Outcome:** 2 sorrys proved (`bit_implies_it` via `exfalso` + `grand_unified_proof_su5` embedding fully sorry-free), 1 statement bug found (`bit_implies_it` contradictory hypotheses), GrandUnification restructured. 3 agents deployed for hard targets. 117 open, 552 done.
 
 ## What we proved
 
@@ -45,7 +45,7 @@ Deep session with 3 parallel agents + direct work. Targets: bit_implies_it, spec
 **Anti-pattern: Agents without worktree isolation.** Agents modifying files directly (without `isolation: "worktree"`) can leave files in broken states that pollute the main working tree. Always use worktree isolation for proof agents that may iterate through many failed attempts.
 
 ## Difficulty calibration
-- `bit_implies_it`: rated easy in batch, actually FALSE (self-contradictory hypotheses). "Proof" via exfalso is TRIVIAL but the statement needs serious restructuring.
+- `bit_implies_it`: rated easy in batch, actually FALSE (self-contradictory hypotheses). "Proof" via `exfalso` is TRIVIAL but the statement needs serious restructuring.
 - `grand_unified_proof_su5` embedding: 2 sorry tokens eliminated — TRIVIAL cascades from Z₆ proof.
 - `weighted_stepFun_L2_convergence`: confirmed VERY-HARD by agent after 170k tokens of analysis. No purely algebraic proof exists; requires ~200-300 lines of measure theory infrastructure.
 
@@ -77,8 +77,8 @@ Deep session with 3 parallel agents + direct work. Targets: bit_implies_it, spec
 3. `stabilizer_is_standard_model` would complete the symmetry breaking clause (~200 lines)
 4. Continue spectral pipeline work
 
-**Sorry status changes:**
-- `bit_implies_it`: open → done (exfalso from contradictory hypotheses)  
+## Sorry status changes
+- `bit_implies_it`: open → done (`exfalso` from contradictory hypotheses)  
 - `grand_unified_proof_su5`: 2 sorry tokens eliminated (embedding clause sorry-free)
 
 Scanner: 117 open (-1), 552 done (+1)

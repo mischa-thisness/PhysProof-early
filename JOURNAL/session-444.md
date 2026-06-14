@@ -5,7 +5,7 @@
 > s442 closure by `o.shift` instantiation. Final iteration of the
 > autonomous loop — user invoked `make loop-end`.
 
-## Iteration breakdown (2 commits)
+## What we advanced
 
 | # | Commit | What |
 |---|--------|------|
@@ -27,14 +27,10 @@ follows from instantiating the same theorem on `o.shift` instead of
 `o`. The radius halves each step (`o.radius / 2 → o.radius / 4`),
 consistent with the shrinking convergence ball of iterated derivatives.
 
-## Calibration
+## Difficulty calibration
 
-- **Free composition is the dividend of doing the hard work right.**
-  The s442 closure was ~150 LOC. The second derivative is ~10 LOC.
-  Each subsequent iterated derivative would follow similarly.
-- **Doc-freshness drift accumulates silently.** 7 numeric drifts after
-  the loop landed 15 newly resolved sorrys. Worth running
-  `make freshness` at every loop closure.
+- **Free composition is the dividend of doing the hard work right.** The s442 closure was ~150 LOC. The second derivative is ~10 LOC. Each subsequent iterated derivative would follow similarly.
+- **Doc-freshness drift accumulates silently.** 7 numeric drifts after the loop landed 15 newly resolved sorrys. Worth running `make freshness` at every loop closure.
 
 ## Loop conclusion
 

@@ -4,7 +4,7 @@
 Act on the session 147 Statement Audit findings, guided by the Formalization Telescope's insight that infrastructure gaps and statement quality matter more than mathematical difficulty. Four parallel agents targeted the audit's top recommendations: (1) build the #1 blocker — scalar PVM measure infrastructure, (2) fix the imprecise `bit_implies_it` statement (ℕ→ℚ), (3) fix the false `constructSpectralPVM_domain_eq`, and (4) replace 3 encoding sorry-Props with actual mathematical content.
 
 ## What we proved
-### Agent 1: SpectralMeasure.lean — Scalar PVM Measure Infrastructure
+### Agent 1: `SpectralMeasure.lean` — Scalar PVM Measure Infrastructure
 - **`scalarPVMMeasure`** — Constructed μ_x(S) = ‖E(S)x‖² as `MeasureTheory.Measure ℝ` via `Measure.ofMeasurable`. The key lemma is `hasSum_norm_sq_proj`: the infinite Pythagorean theorem for PVM projections — for pairwise disjoint sets S_i, `HasSum (fun i => ‖E(S_i)x‖²) (‖E(⋃ S_i)x‖²)`. Countable additivity lifts from ℝ to ENNReal via `ENNReal.ofReal_tsum_of_nonneg`. 146 lines, 0 new sorrys.
 - **`scalarPVMMeasure_apply`** — Evaluation lemma
 - **`scalarPVMMeasure_univ`** — Total mass = ‖x‖²
@@ -12,14 +12,14 @@ Act on the session 147 Statement Audit findings, guided by the Formalization Tel
 - **`scalarPVMMeasure_isFiniteMeasure`** — Instance proof
 - This was the **#1 blocker** identified by the audit. Unblocks `stepApprox_convergence`, `integralDomain_dense`, `cauchySeq_truncIntegrals` (6+ downstream sorrys).
 
-### Agent 2: ItFromBitBridge.lean — Fix `bit_implies_it`
+### Agent 2: `ItFromBitBridge.lean` — Fix `bit_implies_it`
 - Defined `RationalSpectrum = List ℚ` with `RationalSpectrumEmbedsInSpectrum` and `RationalSpectrumHasGap` locally in the bridge file
 - Rewrote `bit_implies_it` to quantify over `RationalSpectrum` instead of `FiniteSpectrum = List ℕ`
 - Key insight: the forward direction (continuous→discrete) is correct with ℕ because ℕ⊂ℝ (embedding). The reverse (discrete→continuous) needs ℚ because ℚ is dense in ℝ (approximation). This asymmetry is fundamental.
-- GapDetector.lean untouched — BF machinery legitimately uses naturals
+- `GapDetector.lean` untouched — BF machinery legitimately uses naturals
 - Sorry remains (contrapositive + ℚ-density strategy documented)
 
-### Agent 3: SpectralTheorem.lean — Fix `constructSpectralPVM_domain_eq`
+### Agent 3: `SpectralTheorem.lean` — Fix `constructSpectralPVM_domain_eq`
 - Documented the false statement with `@audit severity:critical type:false-statement` and 7-step proof of falsity
 - Added correct alternative `constructSpectralPVM_domain_scalarMeasure`: D(T) = {x : sup_n Σ_{|k|≤n} k²·⟨x, E_T(Ico(k,k+1))x⟩ < ∞}
 - Updated `constructSpectralPVM_inner_eq` and `constructSpectralPVM_represents` documentation to note the false dependency
@@ -31,7 +31,7 @@ Act on the session 147 Statement Audit findings, guided by the Formalization Tel
 - **`fieldStrength_gauge_covariant`** — added Maurer-Cartan hypothesis `hMC` and Ad-derivative compatibility hypothesis `hAdDeriv`. Updated downstream `yangMillsAction_gauge_invariant`.
 
 ## What we advanced but didn't complete
-- **`stepApprox_convergence`** (SpectralMeasure.lean:752) — scalar PVM measure infrastructure is now in place, but the actual convergence proof still needs Lebesgue integration against μ_x. Next step: use `scalarPVMMeasure` to show L² approximation by step functions.
+- **`stepApprox_convergence`** (`SpectralMeasure.lean`:752) — scalar PVM measure infrastructure is now in place, but the actual convergence proof still needs Lebesgue integration against μ_x. Next step: use `scalarPVMMeasure` to show L² approximation by step functions.
 - **`bit_implies_it`** — statement fixed to use ℚ, but proof still sorry'd. Strategy is clear: contrapositive + `Rat.denseRange_ratCast` for ℚ-density approximation of spectral values.
 
 ## Session audit (22 dimensions)
@@ -45,7 +45,7 @@ Act on the session 147 Statement Audit findings, guided by the Formalization Tel
 | 5 | Dependency graph | 2302 issues (high — asymmetric blocks) |
 | 6 | Signature drift | CLEAN |
 | 7 | Sorry docs | 90% coverage (153/170) |
-| 8 | @[csimp] scan | 1 compiler-trust, 72 native_decide |
+| 8 | @[csimp] scan | 1 compiler-trust, 72 `native_decide` |
 | 9 | #lint | 231 in 3233 decls with 19 linters (all informational) |
 | 10 | Import hygiene | 142 files, 42 nuclear, 1 heavy |
 | 11 | Full axiom audit | 7278 decls, 117 sorry in proof, 0 false-done |
@@ -75,9 +75,9 @@ Manual: schwingerDysonCondition and HasDynkinType no longer sorry-Props — remo
 Scanner: 123 open (-1), 515 done (+2)
 
 ## What should happen next
-1. **Use `scalarPVMMeasure` to prove `integralDomain_dense`** (SpectralMeasure.lean:2862) — now that μ_x exists as a Measure, the truncation argument E({|f|≤N})x → x becomes standard measure theory. Medium difficulty, ~50 lines.
-2. **Prove `cauchySeq_truncIntegrals`** (SpectralMeasure.lean:2876) — similarly unblocked by scalar measure. The Cauchy sequence argument becomes ‖T_m x - T_n x‖² = ∫_{n<|f|≤m} |f|² dμ_x → 0 by monotone convergence.
-3. **Prove `bit_implies_it`** (ItFromBitBridge.lean:295) — now that the statement is correct (ℚ), the contrapositive argument via `Rat.denseRange_ratCast` should work. Hard, ~80 lines.
+1. **Use `scalarPVMMeasure` to prove `integralDomain_dense`** (`SpectralMeasure.lean`:2862) — now that μ_x exists as a Measure, the truncation argument E({|f|≤N})x → x becomes standard measure theory. Medium difficulty, ~50 lines.
+2. **Prove `cauchySeq_truncIntegrals`** (`SpectralMeasure.lean`:2876) — similarly unblocked by scalar measure. The Cauchy sequence argument becomes ‖T_m x - T_n x‖² = ∫_{n<|f|≤m} |f|² dμ_x → 0 by monotone convergence.
+3. **Prove `bit_implies_it`** (`ItFromBitBridge.lean`:295) — now that the statement is correct (ℚ), the contrapositive argument via `Rat.denseRange_ratCast` should work. Hard, ~80 lines.
 4. **Fix remaining 2 encoding issues** — `wightmanFunction` (needs nuclear theorem), `compact_simple_classification` (now uses root system count, still needs root system construction).
 
 ## What worked / what didn't
@@ -98,12 +98,12 @@ Scanner: 123 open (-1), 515 done (+2)
 
 ## Difficulty calibration
 - `scalarPVMMeasure`: rated unknown, actually MEDIUM — the key insight (Pythagorean theorem for orthogonal projections) is clean; the ENNReal lifting is the tedious part. 146 lines.
-- `bit_implies_it` (statement fix): rated hard (for the proof), but the statement fix itself was EASY — just define RationalSpectrum locally.
+- `bit_implies_it` (statement fix): rated hard (for the proof), but the statement fix itself was actually EASY — just define `RationalSpectrum` locally.
 - `constructSpectralPVM_domain_eq` (documentation): rated hard, actually EASY to document falsity. The hard part is the replacement proof.
 - `schwingerDysonCondition` etc. (encoding fixes): rated hard, actually MEDIUM — replacing sorry-Props with structured content requires understanding the physics but not deep Lean.
 
 ## Literature
-- **Scalar spectral measures**: Reed & Simon, Methods of Mathematical Physics Vol I, Section VII.2. The measure μ_x(S) = ⟨x, E(S)x⟩ = ‖E(S)x‖² is the spectral measure associated to vector x. Our construction matches the textbook definition.
+- **Scalar spectral measures**: Reed & Simon, Methods of Mathematical Physics Vol I (1972), Section VII.2. The measure μ_x(S) = ⟨x, E(S)x⟩ = ‖E(S)x‖² is the spectral measure associated to vector x. Our construction matches the textbook definition.
 - **Bounded transform domain**: Reed & Simon Vol I, Theorem VIII.4; Schmudgen, Prop. 5.9. The domain D(T) = {x : ∫|λ|² dμ_x < ∞} requires scalar measures — confirming the audit's diagnosis.
 - **Schwinger-Dyson equation**: Glimm & Jaffe, Quantum Physics, Ch. 6. D_x W₂(x,y) = -iδ(x-y) in distributional sense.
 - **Lie group classification**: Knapp, Lie Groups Beyond an Introduction, Ch. VI. Root system isomorphism determines Dynkin type.

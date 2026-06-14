@@ -133,7 +133,7 @@ per plan.
   at paper/in-verse-elephant/ and the Participatory Proof at
   paper/awareness/).
 
-## What's next
+## What should happen next
 
 - **Full Tier 4** when Mathlib's `Topology.Sheaves.Alexandrov` and
   `CategoryTheory.Sites.SheafCohomology.Cech` stabilize through a

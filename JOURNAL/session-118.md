@@ -87,16 +87,14 @@ Fix 17 pre-existing build errors (DensityOperator, HardwareInTheLoop, Linter), t
 - **ε/3 density argument**: For operator convergence on a dense domain: prove on D(A) algebraically, extend by density with uniform bound on the approximants.
 
 ## Difficulty calibration
-| Sorry | Expected | Actual | Notes |
-|-------|----------|--------|-------|
-| sum_norm_sq_proj_mono | unknown | hard | 354 lines incl. 10 infrastructure lemmas |
-| integralDomain (3) | medium | easy | Standard submodule membership proofs |
-| so3_trace_givens12 | unknown | easy | 8 lines, Fin 3 computation |
-| inclSM_SU5_mem | medium | medium | Block matrix unitarity + det arithmetic |
-| fiveBarRep (2) | easy | easy | One-liners with simp/ext |
-| OS_contraction_property | hard | hard | Required new axiom (temperedness) in structure |
-| yosida_approx_identity | medium | medium | 89 lines, ε/3 density argument |
-| yosida_approx_converges_on_domain | medium | easy | 22 lines, direct reduction |
+- sum_norm_sq_proj_mono: rated unknown, actually hard — 354 lines incl. 10 infrastructure lemmas
+- integralDomain (3): rated medium, actually easy — Standard submodule membership proofs
+- so3_trace_givens12: rated unknown, actually easy — 8 lines, Fin 3 computation
+- inclSM_SU5_mem: rated medium, actually medium — Block matrix unitarity + det arithmetic
+- fiveBarRep (2): rated easy, actually easy — One-liners with simp/ext
+- OS_contraction_property: rated hard, actually hard — Required new axiom (temperedness) in structure
+- yosida_approx_identity: rated medium, actually medium — 89 lines, ε/3 density argument
+- yosida_approx_converges_on_domain: rated medium, actually easy — 22 lines, direct reduction
 
 ## Files modified
 - `PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean` (+354)
@@ -115,5 +113,5 @@ Fix 17 pre-existing build errors (DensityOperator, HardwareInTheLoop, Linter), t
 ## How this connects to the mass gap
 `sum_norm_sq_proj_mono` is THE foundation for spectral integration convergence. Without monotonicity of the dyadic projection sums, the step approximations can't be shown to converge (cauchySeq_stepApprox), which means T = ∫ λ dE(λ) can't be constructed, which means the Yang-Mills Hamiltonian can't be spectrally decomposed. Today's proof — together with the Pythagorean partition identity and the integralDomain submodule structure — closes the gap between "PVM exists" and "PVM integration is well-defined." The OS contraction property (Agent 4) is equally important: it's the key estimate that makes the Euclidean time-translation semigroup well-behaved, which is how the Hamiltonian is recovered in the OS reconstruction approach.
 
-## What was strange or interesting
+## Formalization insights
 The Pantograph false positive discovery was the most intellectually interesting moment. `exact?` auto-"proving" sorry'd theorems by referencing themselves is a deep consequence of Lean's axiom architecture: `sorry` is `sorryAx` (an axiom), and axioms are opaque constants that typecheck. So `exact PhysProof.cameron_martin` is a well-typed proof of `cameron_martin`'s type — it's just circular. This is exactly analogous to assuming what you want to prove in classical logic. The fix (checking if the proof term references its own FQN) is a form of "no circular reasoning" guard that the kernel doesn't enforce.

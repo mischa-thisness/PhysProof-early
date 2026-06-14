@@ -157,22 +157,18 @@ position before the green band) precisely because the dragging finding
 
 ## Difficulty calibration
 
-- **Iter 5** (doc update): predicted "small doc update". Actual: ~85
-  LOC + ~30 LOC of CLAUDE.md / SVG repair work. Matched the predicted
+- **Iter 5** (doc update): predicted small doc update. Actual: ~85 LOC + ~30 LOC of CLAUDE.md / SVG repair work. Matched the predicted
   shape, with unplanned SVG-gate repair adding ~20 min.
 
-- **Iter 6** (generic + su(3) field-strength bracket): predicted small
-  generalisation, ~80 LOC. Actual: ~90 LOC, probe + transplant clean.
+- **Iter 6** (generic + su(3) field-strength bracket): predicted small generalisation, ~80 LOC. Actual: ~90 LOC, probe + transplant clean.
 
-- **Iter 7** (TestablePrediction): predicted small, ~50 LOC pattern-proven.
-  Actual: ~85 LOC including the Popper falsifier (which needed two tries
+- **Iter 7** (TestablePrediction): predicted small, ~50 LOC pattern-proven. Actual: ~85 LOC including the Popper falsifier (which needed two tries
   on the `Set.Ioo` containment proof). Slight overshoot.
 
 - **Iter 8** (three more commutation relations): predicted ~25 LOC.
   Actual: ~36 LOC. Each commutator ~10 LOC by the established template.
 
-- **Iter 9** (isospin closure): predicted clean fin_cases + simp_all.
-  Actual: probe surfaced the `interval_cases` upper-bound issue; switched
+- **Iter 9** (isospin closure): predicted clean fin_cases + simp_all. Actual: probe surfaced the `interval_cases` upper-bound issue; switched
   to nested `fin_cases` with `decide`-config simp. ~25 LOC.
 
 ## Literature

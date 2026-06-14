@@ -72,15 +72,13 @@ From supersession briefing:
 - **Statement bug detection via proof**: PatiSalam `diag(α,α)` has det=α², discovered only when trying to prove det=1.
 
 ## Difficulty calibration
-| Sorry | Expected | Actual | Notes |
-|-------|----------|--------|-------|
-| hermiteFunction_deriv_L2_sq | medium | medium | 74 lines, orthonormality + integral tricks |
-| inclSM_PS_SU4_mem | easy | easy | 19 lines, block matrix algebra |
-| inclSM_PS_SU2R_mem | easy | easy+bug | 22 lines, but statement bug needed fixing first |
-| ico_dyadic_disjoint | unknown | easy | 20 lines, Set.Ico_disjoint_Ico |
-| sum_norm_sq_proj_le | unknown | medium | 40 lines, Bessel via telescope trick |
-| norm_stepApprox_le | unknown | medium | 80 lines, needed 2 helper lemmas |
-| finite_lattice_gap_decidable | easy | **hard** | Needs ~500 lines computable algebra not in Mathlib |
+- hermiteFunction_deriv_L2_sq: rated medium, actually medium — 74 lines, orthonormality + integral tricks
+- inclSM_PS_SU4_mem: rated easy, actually easy — 19 lines, block matrix algebra
+- inclSM_PS_SU2R_mem: rated easy, actually easy — 22 lines, but statement bug needed fixing first
+- ico_dyadic_disjoint: rated unknown, actually easy — 20 lines, Set.Ico_disjoint_Ico
+- sum_norm_sq_proj_le: rated unknown, actually medium — 40 lines, Bessel via telescope trick
+- norm_stepApprox_le: rated unknown, actually medium — 80 lines, needed 2 helper lemmas
+- finite_lattice_gap_decidable: rated easy, actually hard — Needs ~500 lines computable algebra not in Mathlib
 
 ## Files modified
 - `PhysProof/Physics/Quantum/HarmonicOscillator.lean` (+74, -9)

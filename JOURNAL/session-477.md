@@ -70,26 +70,26 @@ No sorrys proved this session.
   Total: 11 open | 810 done | 3 stuck
 ============================================================
 
- → 1. theorem horizontalLift_exists_unconditional
-      PhysProof/Geometry/FiberBundle/Connection.lean:1471
+ → 1. theorem `horizontalLift_exists_unconditional`
+      `PhysProof/Geometry/FiberBundle/Connection.lean`:1471
       Difficulty: unknown  |  Unblocks: 3  |  Attempts: 0
 
-   2. theorem haagKastler_is_lcqft_on_minkowski_unconditional
-      PhysProof/Physics/QFT/Axioms/LCQFT.lean:393
+   2. theorem `haagKastler_is_lcqft_on_minkowski_unconditional`
+      `PhysProof/Physics/QFT/Axioms/LCQFT.lean`:393
       Difficulty: unknown  |  Unblocks: 2  |  Attempts: 0
 
-   3. theorem H0_global_sections_unconditional
-      PhysProof/Foundations/Metatheory/SheafOfSorries.lean:165
+   3. theorem `H0_global_sections_unconditional`
+      `PhysProof/Foundations/Metatheory/SheafOfSorries.lean`:165
       Difficulty: trivial  |  Unblocks: 0  |  Attempts: 1
       Last attempt: [fail] POSTMORTEM: structural analysis (Nonempty-of-opaque-axiom pattern): The parent decl...
 
-   4. theorem H1_cech_blocked_unconditional
-      PhysProof/Foundations/Metatheory/SheafOfSorries.lean:214
+   4. theorem `H1_cech_blocked_unconditional`
+      `PhysProof/Foundations/Metatheory/SheafOfSorries.lean`:214
       Difficulty: trivial  |  Unblocks: 0  |  Attempts: 1
       Last attempt: [fail] POSTMORTEM: structural analysis (Nonempty-of-opaque-axiom pattern): The parent decl...
 
-   5. theorem correspondence_falsifier_specified_to_H1_unconditional
-      PhysProof/Foundations/Metatheory/SheafOfSorries.lean:301
+   5. theorem `correspondence_falsifier_specified_to_H1_unconditional`
+      `PhysProof/Foundations/Metatheory/SheafOfSorries.lean`:301
       Difficulty: trivial  |  Unblocks: 0  |  Attempts: 1
       Last attempt: [fail] POSTMORTEM: structural analysis (Nonempty-of-opaque-axiom pattern): The parent decl...
 

@@ -25,7 +25,7 @@ The main theorem follows from `plv_prepend prog []` with `plv [] = some ([], [])
 ## What we advanced but didn't complete
 - Explored `simple_prepend` helper theorem approach — failed due to `Option.map` extensionality issue (pattern match vs `.fst`/`.snd` projections). Solved by inlining with `simp only [List.cons_append]`.
 
-## The strange thing we learned today
+## Formalization insights
 Lean4's `rw` tactic is VERY sensitive to how product types are destructured. `Option.map (fun x => match x with | (a, b) => ...) y` and `Option.map (fun x => (... x.fst, x.snd)) y` are the SAME FUNCTION extensionally, but `rw` treats them as different. The fix is `simp only [List.cons_append]` which normalizes `(mk :: prog) ++ is'` to `mk :: (prog ++ is')`, collapsing the syntactic gap. This extensionality trap consumed 60% of the session's time.
 
 ## How this connects to the mass gap
@@ -49,7 +49,7 @@ The roundtrip theorem IS "it from bit" in its purest form. A BF program (the "it
 - **Didn't work**: Extracting proof into `simple_prepend` helper — the RHS form differs between caller and callee due to how Lean elaborates pattern matches
 - **Didn't work**: `private macro` inside `namespace` — Lean4 doesn't allow this syntax
 
-## Next session should
+## What should happen next
 1. **Noether lines 235, 245**: Add smoothness on L and prove remaining regularity sorrys
 2. **TightBinding.isSelfAdjoint**: Connect UnboundedOperator.IsSelfAdjoint to matrix Hermiticity
 3. **hodgeStar_hodgeStar** (medium) → enables trivial `hodgeStar_squared_2forms_4d`

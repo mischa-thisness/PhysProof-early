@@ -53,8 +53,8 @@ Riesz on the dense domain + bounded-truncation `L²` extraction, a focused multi
 
 - `unbdMulDomain_conj`: rated TRIVIAL, actually TRIVIAL — `le_antisymm` of `unbdMulDomain_mono` ×2 +
   `Complex.norm_conj`; first try.
-- (measurability sub-step): rated EASY-with-friction-risk (anticipated `starRingEnd ℂ` vs `star`
-  coercion mismatch on `hφ.star`), actually EASY-clean — `Complex.continuous_conj.measurable.comp hφ`
+- (measurability sub-step): rated EASY, actually EASY — anticipated a `starRingEnd ℂ` vs `star`
+  coercion mismatch on `hφ.star`; `Complex.continuous_conj.measurable.comp hφ`
   produced the `starRingEnd ℂ`-written form directly, no conversion needed; the feared friction
   didn't materialise.
 - (target choice): rated "clean structural lemma vs open the hard build", actually clean lemma —

@@ -24,7 +24,7 @@ Prove `null_determines_tensor` — the key algebraic lemma for Jacobson's deriva
 
 ### What worked
 - **Pythagorean triples to avoid irrationals.** The standard proof uses null vectors like (√2, 1, 1, 0) which introduce `Real.sqrt` in Lean. Using Pythagorean triples (5,3,4,0) gives integer null vectors, making all arithmetic closable by `norm_num` and `nlinarith`. This is a general technique for any Lean proof involving null vectors in Minkowski space.
-- **Agent delegation for mechanical proofs.** The 250-line coordinate proof is conceptually simple but mechanically tedious (expand bilinearity, substitute components, close with ring). Perfect for agent delegation.
+- **Agent delegation for mechanical proofs.** The 250-line coordinate proof is conceptually simple but mechanically tedious (expand bilinearity, substitute components, close with `ring`). Perfect for agent delegation.
 
 ### What didn't work
 - **Direct injection center(SU(n)) → center(SL(n,ℂ)).** The `sun_center_finite` proof requires showing elements commuting with all of SU(n) must be scalar matrices. This is Schur's lemma territory and needs either representation theory infrastructure or explicit matrix computations, neither of which is quick.
@@ -61,7 +61,7 @@ Prove `null_determines_tensor` — the key algebraic lemma for Jacobson's deriva
 - SpectralTheorem targets: BLOCKED without convergence infrastructure
 - BF targets: MEDIUM-HARD — algebraic approach available but tedious
 
-**Sorry status changes:**
+## Sorry status changes
 - `null_determines_tensor`: open → done (coordinate proof with Pythagorean triples, 250 lines)
 - `jacobson_einstein_from_thermodynamics`: cascade → sorry-free (only depended on null_determines_tensor)
 

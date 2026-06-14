@@ -162,15 +162,15 @@ rate on first dispatch.
 
 ## Difficulty calibration
 
-- Predicted ~150 LOC for Killing form. Actual: 153 LOC, 4 theorems,
+- Predicted Killing form at ~150 LOC. Actual: 153 LOC, 4 theorems,
   one socket-error retry. The "elaborator might time out on 8×8×8 trace"
   worry was overblown — `simp + Fin.sum_univ_eight + norm_num` closed
   each entry in ~4s.
-- Predicted ~200 LOC for dω discrete prototype. Actual: 218 LOC, 4
+- Predicted dω discrete prototype at ~200 LOC. Actual: 218 LOC, 4
   theorems, clean first pass. The shift-map parameterization (`dop` as a
   function argument rather than hard-coded zero shift) was a small move
   that paid off — `dAt_antisym` ended up direction-blind.
-- Predicted ~120 LOC for 4 confidence-frontier files. Actual: 5 + 3 + 1 +
+- Predicted 4 confidence-frontier files at ~120 LOC. Actual: 5 + 3 + 1 +
   2 = 11 companions across 4 files. Per-companion LOC averaged ~25; total
   ~275 LOC. The companion count was higher than predicted because each
   file had more structurally-trivial original theorems than a "1 per file"

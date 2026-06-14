@@ -157,7 +157,7 @@ approximations.
 
 ## Literature
 
-- **Reed & Simon, Vol. I, Thm VIII.6** (Stone's theorem) — the canonical
+- **Reed & Simon, Vol. I** (1972), **Thm VIII.6** (Stone's theorem) — the canonical
   statement that one-parameter unitary groups correspond to self-adjoint
   generators. PhysProof's `spectralGenerator_extends` is one direction
   of this theorem at the level of generators. The remaining 9% gap is
@@ -195,7 +195,7 @@ approximations.
 2. `328e8b5e` — session 202: prove lintegral_stepFun_eq_sum_scalarPVM
    helper. Agent J. 75 new lines (definitions + theorem), all sorry-free.
 
-## Next session (iteration 4)
+## What should happen next
 
 1. **Fix `setup-worktree.sh`** to (a) symlink `.lake/packages` from
    main and (b) run `git merge main` after creation. These two changes

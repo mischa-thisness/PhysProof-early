@@ -102,16 +102,14 @@ Parallel proof session retrying the 3 agents that hit usage limits in session 10
 - **UInt8 subtraction via BitVec**: `UInt8.ofNat n - 1 = UInt8.ofNat (n-1)` proved via `BitVec.eq_of_toNat_eq` + `omega`.
 
 ## Difficulty calibration
-| Target | Expected | Actual |
-|--------|----------|--------|
-| integral_sq_exp_neg_sq | medium | medium |
-| yosida_exp_diff_bound_on_domain | medium | medium |
-| spectral_gap_implies_exponential_decay | very-hard | medium (after statement fix) |
-| freeScalarField_twoPoint | medium | hard (convention bug) |
-| dispatchBlock_matching_decBranch | hard | hard (statement bug) |
-| instCompactSimpleLieGroupSU | hard | very-hard |
-| character_orthogonality | medium | blocked |
-| BosonNParticleSpace instances | hard | very-hard (Mathlib gap) |
+- `integral_sq_exp_neg_sq`: rated medium, actually medium
+- `yosida_exp_diff_bound_on_domain`: rated medium, actually medium
+- `spectral_gap_implies_exponential_decay`: rated very-hard, actually medium (after statement fix)
+- `freeScalarField_twoPoint`: rated medium, actually hard (convention bug)
+- `dispatchBlock_matching_decBranch`: rated hard, actually hard (statement bug)
+- `instCompactSimpleLieGroupSU`: rated hard, actually very-hard
+- `character_orthogonality`: rated medium, actually blocked
+- BosonNParticleSpace instances: rated hard, actually very-hard (Mathlib gap)
 
 ## Files modified
 - `PhysProof/Analysis/SpectralGap/CorrelationDecay.lean` (+156/-49)

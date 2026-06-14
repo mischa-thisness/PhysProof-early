@@ -3,16 +3,16 @@
 ## Goal
 Mixed session: dashboard infrastructure (AS7341 sensor, inverter daemon), spectral theorem progress, BF gap correctness, and Phase 09 (PhysProof Studio backend) development.
 
-**Outcome:** 2 sorrys proved (norm_integralBounded_le, scanBody_inputBuf_ext), partial progress on freeScalarField_massGap. Significant Phase 09 infrastructure built.
+**Outcome:** 2 sorrys proved (`norm_integralBounded_le`, `scanBody_inputBuf_ext`), partial progress on `freeScalarField_massGap`. Significant Phase 09 infrastructure built.
 
 ## What we proved
-- `norm_integralBounded_le` (SpectralTheorem) — structural proof of PVM integral norm bound
-- `scanBody_inputBuf_ext` (GapCorrectnessStructure) — proved sorry-free, BF input buffer extensionality
+- `norm_integralBounded_le` (`SpectralTheorem`) — structural proof of PVM integral norm bound
+- `scanBody_inputBuf_ext` (`GapCorrectnessStructure`) — proved sorry-free, BF input buffer extensionality
 - AS7341 spectral sensor visualization + push-inverter daemon integration for dashboard live feed
 - Phase 09: generalized graph builder, project manager API, AppState extension, lakefile parser, generic sorry scanner modules
 
 ## What we advanced but didn't complete
-- `freeScalarField_massGap` partially proved — blocked by FockSpace InnerProductSpace (Mathlib lacks InnerProductSpace on SymmetricPower) and Wightman axiom infrastructure
+- `freeScalarField_massGap` partially proved — blocked by `FockSpace` `InnerProductSpace` (Mathlib lacks `InnerProductSpace` on `SymmetricPower`) and Wightman axiom infrastructure
 - Phase 09 backend: core modules built but WASM compilation not yet working (9 errors)
 
 ## What worked / what didn't

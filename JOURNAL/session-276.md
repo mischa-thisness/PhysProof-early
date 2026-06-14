@@ -31,7 +31,7 @@ directory (`PhysProof/Foundations/Holography/`):
 `PhysProof/Validation/BoussoBoundTest.lean` — 557 lines, 18
 declarations, zero sorrys, zero axioms:
 
-- 4 Measurements from Egan-Lineweaver 2010 (*ApJ* 710:1825):
+- 4 `Measurement`s from Egan-Lineweaver 2010 (*ApJ* 710:1825):
   - `universe_entropy_egan_lineweaver_log10` — log10(3.1e104) =
     104.49 ± 0.3
   - `cosmic_horizon_bousso_bound_log10` — log10(2.6e122) = 122.41
@@ -86,7 +86,7 @@ lines, 10 declarations, zero sorrys, zero axioms:
 - Open sorrys: 2 (unchanged).
 - Done count: 765 → 765 (unchanged — new declarations count as
   additions, not as closed sorrys).
-- Benchmark experiments: 163 → 167 (+4 from BoussoBoundTest).
+- Benchmark experiments: 163 → 167 (+4 from `BoussoBoundTest`).
 - Benchmark files: 48 → 49 (+1).
 - quantum_gravity domain: 20 → 24 (+4).
 - Build: clean (8515 jobs, 6 linters green).
@@ -95,20 +95,20 @@ lines, 10 declarations, zero sorrys, zero axioms:
 
 Two distinct kinds of content landed:
 
-1. **Observational substrate.** Four real measurements from a real
-   paper (Egan-Lineweaver 2010) connecting real ΛCDM cosmology to
-   the Bousso-bound structure. The 17-order-of-magnitude margin
-   between universe entropy and Bousso bound is now a formally
-   checkable fact — not just prose in a footnote.
+- **Observational substrate.** Four real measurements from a real
+  paper (Egan-Lineweaver 2010) connecting real ΛCDM cosmology to
+  the Bousso-bound structure. The 17-order-of-magnitude margin
+  between universe entropy and Bousso bound is now a formally
+  checkable fact — not just prose in a footnote.
 
-2. **Structural unity.** A type-level object (`BekensteinBoussoTriangle`)
-   that makes the three regimes of the holographic entropy bound
-   visible as a single structure. The geometric constant `1/4`
-   now appears as the common through-line of three distinct
-   physics: weak gravity (Bekenstein 1973), horizon saturation
-   (Bekenstein-Hawking 1975), and arbitrary light-sheets (Bousso
-   1999). Previously implicit in the literature and in PhysProof's
-   codebase; now explicit at the Lean type level.
+- **Structural unity.** A type-level object (`BekensteinBoussoTriangle`)
+  that makes the three regimes of the holographic entropy bound
+  visible as a single structure. The geometric constant `1/4`
+  now appears as the common through-line of three distinct
+  physics: weak gravity (Bekenstein 1973), horizon saturation
+  (Bekenstein-Hawking 1975), and arbitrary light-sheets (Bousso
+  1999). Previously implicit in the literature and in PhysProof's
+  codebase; now explicit at the Lean type level.
 
 ## What worked
 
@@ -141,7 +141,7 @@ Two distinct kinds of content landed:
 - **Two Triangle families now.** `InformationThermodynamics.Triangle`
   (session 272) and `Holography.BekensteinBoussoTriangle`
   (this session) are structurally parallel but physically
-  distinct. The pattern — three Measurements from existing
+  distinct. The pattern — three `Measurement`s from existing
   validation files + structure + canonical instance + accessor
   rfls + structural theorems — is now proven twice. Any future
   "triangle family" (Ryu-Takayanagi / Casini-Huerta /

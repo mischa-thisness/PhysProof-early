@@ -67,12 +67,12 @@ Fix build errors (stale assert_no_sorry guards) and prove medium-difficulty sorr
 - **Helper lemma for timeout**: When `Summable.of_nonneg_of_le` causes timeout from unfolding complex terms, extract the pointwise bound as a separate `private theorem` with explicit `‖f j‖ ≤ g j` conclusion
 
 ## Difficulty calibration
-- `partitionFunction_SU2_summable`: medium → **medium** (correct, ~45 lines with helper lemma)
-- `schwinger_cauchy`: medium → **medium** (correct, ~50 lines, partially scaffolded)
-- `schwinger_limit_tendsto`: medium → **easy** (3 lines once schwinger_cauchy exists)
-- `cpt_preserves_mass_gap`: medium → **easy** (adding hypothesis + trivial proof, 5 lines)
-- `stringTension`: medium → **trivial** (1-line limUnder definition)
-- `isNonGaussian_implies_isNontrivial`: trivial → **impossible** (false statement)
+- `partitionFunction_SU2_summable`: rated medium, actually medium — correct, ~45 lines with helper lemma
+- `schwinger_cauchy`: rated medium, actually medium — correct, ~50 lines, partially scaffolded
+- `schwinger_limit_tendsto`: rated medium, actually easy — 3 lines once schwinger_cauchy exists
+- `cpt_preserves_mass_gap`: rated medium, actually easy — adding hypothesis + trivial proof, 5 lines
+- `stringTension`: rated medium, actually trivial — 1-line limUnder definition
+- `isNonGaussian_implies_isNontrivial`: rated trivial, actually impossible — false statement
 
 ## Literature
 - Witten, "On quantum gauge theories in two dimensions" (1991) — partition function convergence for 2D YM

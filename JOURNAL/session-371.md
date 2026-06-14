@@ -93,7 +93,7 @@ remaining work is the bridge to Finset.sum + arithmetic-series.
 - Honest proved: 784 → 785 (one new lemma).
 - Build: clean (8529 jobs).
 
-## Carry-forward to next session
+## What should happen next
 
 **Iteration 7 retry of `_at_one`** — the third attempt. With the
 threshold-bounds lemma in hand, the proof skeleton is:

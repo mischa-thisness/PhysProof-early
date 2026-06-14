@@ -36,7 +36,7 @@ Previous session (032, Gemini 3.1 Pro) recommended targeting Phase 2 Geometry an
 - Added `Neg` instances for `LieAlgebraOf` and `LieAlgValued2Form`, and `LieAlgValued2Form.zero`.
 - `bianchi_identity_bundle` was updated to use concrete `LieAlgValued2Form.zero` on the RHS (still sorry'd proof, but now a well-typed statement).
 
-## The strange thing we learned today
+## Formalization insights
 A `sorry` in a Prop definition is fundamentally different from a `sorry` in a function body. When you write `def IsSelfDualBundle ... : Prop := sorry`, the definition is an UNKNOWN proposition — downstream code can't reason about it at all, can't unfold it, can't prove anything about it. It's a logical black hole. But when you write `def IsSelfDualBundle ... : Prop := hodgeStar F = F` where `hodgeStar` is sorry'd, the PROPOSITION has real mathematical content — you know what self-duality MEANS even if the Hodge star isn't computed yet. This distinction let us prove `selfDual_is_yangMills` for real: the proof works by rewriting `*F -> F` (from self-duality) and applying the Bianchi identity. The Hodge star is never computed — we only need its TYPE.
 
 ## How this connects to the mass gap
@@ -73,7 +73,7 @@ The plaquette holonomy `U_p = U(x,mu) * U(x+mu,nu) * U(x+nu,mu)^{-1} * U(x,nu)^{
 - **Worked**: Using `Fin` modular arithmetic for lattice shifts. The proof obligation `((s d).val + 1) % N < N` is closed by `Nat.mod_lt` + deriving `0 < N` from `(s d).isLt` via `omega`.
 - **Didn't work**: `update-sorry.py` struggles with ambiguous names across files. Had to use direct JSON manipulation for `wilsonAction` (two definitions in different files).
 
-## Next session should
+## What should happen next
 1. **Continue Phase 2 Geometry**: Clear `adjointAction` in AssociatedBundle.lean, `fundamentalVectorField` in Connection.lean, `horizontalLift` and `parallelTransport` (these need smooth structure).
 2. **Phase 4 Free Field**: Clear `massShellRestriction` and remaining ScalarField.lean sorrys. The `OneParticleSpace` instances (`NormedAddCommGroup`, `InnerProductSpace`, `CompleteSpace`) should inherit from Mathlib's `Lp` instances.
 3. **Fock space CCR**: The `ccr` theorem in FockSpace.lean (`[a(f), a†(g)] = ⟨f, g⟩`) is marked easy and is a key verification target.

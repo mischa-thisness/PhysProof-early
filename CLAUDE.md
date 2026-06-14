@@ -315,7 +315,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-13T22:21:03-06:00 -->
+<!-- Last updated: 2026-06-14T14:08:25-06:00 -->
 
 ## Current Project State
 
@@ -345,14 +345,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       653 sessions
+       654 sessions
 
 ### Next Priority
-1. **Discharge `car_axiom` to a theorem** (s651 #2). Sound; the per-sector
-   identity `car_sector_graded` is proved and the uniform bounds exist. The one
-   missing piece is the fermionic Memℓp-preservation lemma (uniform bound ⟹
-   image in `lp²`) — the fermionic analogue of `creation/annihilation_memℓp_of_finite`,
-   except bounded (so it holds on *all* of `lp²`, not just finite-particle
-   states). With `ccr` done, the lift template (`ccr_sectorH_*` →
-   `creation_memℓp_of_finite` → assembly) now exists in full and can be mirrored.
+1. **Extract the general bounded-Fock-lift lemma** (s653 open Q2, now ripe): the
+   "uniform per-sector bound ⟹ Memℓp on all `lp²`" argument is duplicated across
+   `fermi_creation_memℓp` / `fermi_annihilation_memℓp` and would serve any future
+   bounded sector-operator family. Parametrize over the CLM family + the uniform
+   constant. EASY–MEDIUM; do it when a second consumer appears (number operator,
+   field smearing), not speculatively.
+2. **Build the pre-attempt axiom gate** (hb 349/351, s651 #3, still open). A check
 - …(truncated — see latest journal)

@@ -65,7 +65,7 @@ the target point generalized from `(0,y)` to `(a,b)`. One `SetLike.mem_coe` fix.
 
 ## Literature
 
-- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I*, VIII.3 — the
+- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I* (1972), VIII.3 — the
   multiplication operator on its maximal domain `{x : ∫|f|²|x|² < ∞}` (here the
   discrete `Σ λₖ²|xₖ|²`), self-adjoint, and the unique self-adjoint extension of the
   operator on a core.

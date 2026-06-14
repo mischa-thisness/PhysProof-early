@@ -9,7 +9,7 @@ Nothing new — this was a tooling-fix session.
 ## What we advanced but didn't complete
 The sorry-db is now accurate, but the 34 build errors from session 042 remain unfixed.
 
-## The strange thing we learned today
+## Formalization insights
 The scanner's comment tracker was broken by arithmetic. Line 120 of `BandGap.lean` contains `+/- sqrt(...)` inside a line comment (`-- Eigenvalues: E_pm(k) = +/- sqrt(...)`). The old scanner counted `/- ` substrings in the whole line before checking if the line was a comment — so the plus-or-minus sign opened a phantom block comment that swallowed 40 lines of real code, hiding `silicon_has_band_gap` entirely. The fix: a character-level lexer that respects Lean's rule that `/-` opens a block comment and `--` starts a line comment, with `/-` taking priority (so `/--` is a docstring, not `/ ` + line comment).
 
 ## How this connects to the mass gap
@@ -35,7 +35,7 @@ The sorry-db is the project's single source of truth — a database that answers
 - **Worked**: Secondary old_db index by `(file, decl_name)` catches kind-prefix changes when declarations switch from `def` to `opaque`
 - **Didn't work initially**: Simple Unicode character class expansion — needed subscript range `\u2070-\u209f` not just individual characters
 
-## Next session should
+## What should happen next
 1. Fix the 34 build errors (carried from session 042)
 2. Resume proof work with the corrected sorry-db — `silicon_has_band_gap` and `character_orthogonality` are now visible as open targets
 3. Consider adding a CI check that runs `make scan` and diffs against committed `.sorry-db` to catch future drift

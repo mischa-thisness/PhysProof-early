@@ -88,14 +88,12 @@ Confirms session 120 finding: 0 genuinely auto-provable sorrys remain.
 - **Outer+inner decomposition**: For proving Cauchy sequences of PVM step approximations, fix an auxiliary level N, bound outer tail by `tendsto_proj_Ico_to_id`, bound inner refinement by uniform continuity on compact.
 
 ## Difficulty calibration
-| Sorry | Expected | Actual | Notes |
-|-------|----------|--------|-------|
-| StandardModelGroup sign fix | trivial | trivial | 3 edits, immediate |
-| cauchySeq_stepApprox | hard | hard | Required architectural rethink — original approach was wrong |
-| exp_diff_bound | hard | hard | Blocked 13 sessions, needed scalar tower insight |
-| lumer_phillips sub-sorrys | medium | easy | Direct applications of existing lemmas |
-| so3_pi_product_trace | medium | medium | Matrix computation with simp+nlinarith |
-| Pantograph auto-provable batch | easy | N/A | All false positives |
+- `StandardModelGroup` sign fix: rated trivial, actually trivial — 3 edits, immediate
+- `cauchySeq_stepApprox`: rated hard, actually hard — required architectural rethink, original approach was wrong
+- `exp_diff_bound`: rated hard, actually hard — blocked 13 sessions, needed scalar tower insight
+- `lumer_phillips` sub-sorrys: rated medium, actually easy — direct applications of existing lemmas
+- `so3_pi_product_trace`: rated medium, actually medium — matrix computation with `simp`+`nlinarith`
+- Pantograph auto-provable batch: rated easy, actually N/A — all false positives
 
 ## Files modified
 - `PhysProof/Physics/GUT/StandardModelGroup.lean` — 3 sign fixes (~10 lines)

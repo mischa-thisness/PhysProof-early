@@ -62,7 +62,7 @@ subtype/coercion handling on the extracted eigenvector.
 
 ## Literature
 
-- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I*, VIII.1–2 —
+- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I* (1972), VIII.1–2 —
   the closure as the minimal closed extension (idempotent on closed operators); the
   point spectrum and its behaviour under extension.
 

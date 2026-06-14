@@ -113,9 +113,9 @@ and should not be narrowed.
 - `BosonNParticleSpace.instCompleteSpace`: rated HARD, actually
   MATHLIB-BLOCKER (not closable without 500-line Completion refactor).
 - `FermionNParticleSpace.instCompleteSpace`: same as Boson.
-- True-placeholder cleanup: not in sorry-db, but was rated
-  "moderate effort" mentally — actually 30 minutes for 6 fields,
-  including 4 caller updates.
+- True-placeholder cleanup: rated medium, actually 30 minutes for 6
+  fields — not in sorry-db, but mentally rated medium effort, including
+  4 caller updates.
 
 ## Literature
 

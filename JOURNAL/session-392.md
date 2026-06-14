@@ -16,7 +16,7 @@ convergent enough to close in a single iteration.
 
 The session retired the headline.
 
-## Proved (this session)
+## What we advanced
 
 Three new theorems (95 + 30 + 33 LOC) plus the headline retirement.
 All in `PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean`.
@@ -87,7 +87,7 @@ the headline).
 
 ## Calibration
 
-Predicted ~3 hours for the bridge stack composition. Actual: ~25
+Predicted roughly 3 hours for the bridge stack composition. Actual: ~25
 minutes from `make loop-start` to commit `1b6ab8ce`. The under-spend
 is calibrated by recognizing that **all the structural work was done
 in s383–s391**: today was a composition session, not a discovery
@@ -157,7 +157,7 @@ verdict over the 8-session arc.
    (regime-detect.py classification). Next iteration should either
    work the doc-freshness drift signal or land at the natural seam.
 
-## Audit
+## Session audit
 
 - ✅ Build clean: 8532 jobs, no errors (one warning: `push_neg`
   deprecation suggestion, non-blocking).

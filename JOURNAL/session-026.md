@@ -3,7 +3,7 @@
 ## Goal
 Set up PhysProof dev environment on Legion (CachyOS, 64GB RAM). Fix antiFundamentalRepSU.map_mul' sorry. Prove easy sorrys.
 
-## What I proved
+## What we advanced
 - `antiFundamentalRepSU.map_mul'` + `map_one'` (Representations.lean) — fixed definition from conjTranspose (anti-homomorphism) to entry-wise conjugation via `starRingEnd ℂ` (homomorphism). Added `suConjAction` helper. Key: `(starRingEnd ℂ).mapMatrix.map_mul` + `Matrix.mulVec_mulVec`.
 - `UnboundedOperator.IsGroundState` (CorrelationDecay.lean) — filled in definition: Omega in domain, Ham Omega = 0, norm 1.
 - `spectral_gap_dichotomy` (CorrelationDecay.lean) — classical logic `by_cases` on existence of mass gap.
@@ -33,13 +33,13 @@ Set up PhysProof dev environment on Legion (CachyOS, 64GB RAM). Fix antiFundamen
 - **Didn't work:** Initial conjTranspose-based definition is an anti-homomorphism — `map_mul'` is provably false, not just hard.
 - **Didn't work:** `EuclideanSpace.equiv` simp lemmas — `LinearIsometryEquiv.symm_apply_eq` doesn't exist; need `simp [EuclideanSpace.equiv]` to unfold directly.
 
-## What I learned
+## Formalization insights
 - The anti-fundamental rep uses `conj(A)` (entry-wise conjugation), NOT `A†` (conjugate transpose). The double reversal (conj then transpose) is what makes `A†` an anti-homomorphism.
 - `EuclideanSpace` is `WithLp 2 (ι → ℝ)` and `EuclideanSpace.equiv` is the `WithLp` equivalence. For proofs, unfold with `simp [EuclideanSpace.equiv]` rather than searching for named simp lemmas.
 - Forgejo SSH: hostname `zima-forgejo.thisness.us` resolves to Proxmox host (192.168.8.121), not Forgejo container (192.168.8.126). Use LAN IP directly in SSH config.
 - `push-dashboard.sh` fails silently when payload contains characters outside shell variable range. Always use temp files for large JSON payloads to curl.
 
-## Next session should
+## What should happen next
 1. Continue critical path: SpectralMeasure.lean `integralBounded` (PVM bridge bottleneck)
 2. Prove easy condensed matter sorrys: `BravaisLattice.position`, `hasIndirectBandGap`, `TightBindingHamiltonian` instances
 3. Fix Spectrum.lean `resolventSet_isOpen` — may need adding `IsClosed` hypothesis and invoking closed graph theorem

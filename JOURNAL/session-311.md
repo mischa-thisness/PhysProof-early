@@ -145,9 +145,9 @@ orders consolidated from memory), `docs/AUTONOMOUS-GOVERNANCE.md`
 
 ## Difficulty calibration
 
-Not applicable — no proof work this session. Infrastructure work was
-all rated LOW difficulty in the plan and matched that (each Phase 1
-piece ~20 min of implementation + smoke + commit).
+Not applicable — no proof work this session. Infrastructure work:
+
+- each Phase 1 piece: rated easy, actually easy — ~20 min of implementation + smoke + commit, matching the plan's LOW-difficulty estimate.
 
 ## Literature
 

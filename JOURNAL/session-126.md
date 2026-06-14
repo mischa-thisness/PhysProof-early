@@ -86,7 +86,7 @@ Scanner: 149 open, 445 done (+3 this session)
 ## Difficulty calibration
 - `hille_yosida_reverse` (both sorrys): rated Hard/Very-hard, actually Medium+Hard — Mathlib had the exp derivative; dissipativity argument is algebraic
 - `so3_pi_rotations_conjugate`: rated Hard, actually Hard — norm mismatch required careful fixing
-- `stepApprox_stepFun_eq`: rated Hard, accurate — induction reduction is clean but the Finset manipulation remains
+- `stepApprox_stepFun_eq`: rated Hard, actually Hard — induction reduction is clean but the Finset manipulation remains
 
 ## Files modified
 - `PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean` — +306 lines

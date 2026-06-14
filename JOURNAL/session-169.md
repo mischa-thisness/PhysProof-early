@@ -1,9 +1,9 @@
 # Session 169 — 2026-04-08 ("agents at work")
 
 ## Goal
-Check agent #2 result (weighted_stepFun_L2_convergence), deploy agent for fieldStrength_gauge_covariant proof, continue sorry reduction.
+Check agent #2 result (`weighted_stepFun_L2_convergence`), deploy agent for `fieldStrength_gauge_covariant` proof, continue sorry reduction.
 
-**Outcome:** Agent #2 confirmed weighted_stepFun_L2_convergence is genuinely hard (circular bootstrapping). Agent #3 deployed for fieldStrength_gauge_covariant. PVMIntegration restructured with better documentation.
+**Outcome:** Agent #2 confirmed `weighted_stepFun_L2_convergence` is genuinely hard (circular bootstrapping). Agent #3 deployed for `fieldStrength_gauge_covariant`. `PVMIntegration` restructured with better documentation.
 
 ## What we proved
 
@@ -26,13 +26,13 @@ No new sorrys proved this session. Focus was on agent results and deployment.
 - **Agent analysis of hard problems** provides definitive confirmation of difficulty. Agent #2 spent extensive time trying every approach (linear interpolation, piecewise constant, weak topology, density of simple functions) before concluding the sorry is genuinely irreducible without measure theory infrastructure.
 
 ### What didn't work
-- **PatiSalam Z₃ kernel** — No infrastructure exists (unlike GeorgiGlashow which had SMKernel, order computation, kernel equality). Building from scratch is substantial.
+- **`PatiSalam` Z₃ kernel** — No infrastructure exists (unlike `GeorgiGlashow` which had `SMKernel`, order computation, kernel equality). Building from scratch is substantial.
 
 ## What should happen next
 
-1. Check agent result for fieldStrength_gauge_covariant
-2. The spectral pipeline remains blocked by weighted_stepFun_L2_convergence
-3. Consider standalone proofs: null_determines_tensor-style algebraic proofs for remaining targets
+1. Check agent result for `fieldStrength_gauge_covariant`
+2. The spectral pipeline remains blocked by `weighted_stepFun_L2_convergence`
+3. Consider standalone proofs: `null_determines_tensor`-style algebraic proofs for remaining targets
 
 **Sorry status changes:** None (agents still working).
 Scanner: 118 open, 551 done (unchanged from session start).

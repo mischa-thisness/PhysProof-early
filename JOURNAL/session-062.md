@@ -1,7 +1,7 @@
 # Session 062 — 2026-03-18
 
 ## Goal
-Batch attack on trivial/easy sorrys, starting with liealgebra_simple and
+Batch attack on trivial/easy sorrys, starting with `liealgebra_simple` and
 the silicon band gap. Also performed codebase audit per Hypothesis annotations.
 
 ## What we proved
@@ -43,7 +43,7 @@ the silicon band gap. Also performed codebase audit per Hypothesis annotations.
 - The dependent theorem `hodgeStar_squared_2forms_4d` inherits this bug.
 - FIX: restrict omega to be a pure k-form (element of the k-th graded component).
 
-## The strange thing we learned today
+## Formalization insights
 A 2x2 matrix's eigenvalues are completely determined by just two numbers: its
 trace and its determinant. For the SSH model [[0,t],[t,0]], trace=0 means the
 eigenvalues sum to zero (they're negatives of each other: lambda and -lambda),
@@ -73,17 +73,17 @@ gap-ness of silicon reduces to a single inequality.
 ## Hypothesis annotations
 - Annotation #5 (6-dimension audit): Performed HodgeStar audit finding a
   statement bug. Other audit dimensions checked implicitly through proof work.
-- Annotation #11 (fake proofs concern): Confirmed liealgebra_simple is genuine
-  (direct typeclass field application). silicon_has_band_gap uses real eigenvalue
+- Annotation #11 (fake proofs concern): Confirmed `liealgebra_simple` is genuine
+  (direct typeclass field application). `silicon_has_band_gap` uses real eigenvalue
   computation, not vacuous True tricks.
 - Annotation #6 (It from Bit context): Silicon band gap proof directly
   instantiates the It from Bit bridge.
 
 ## Files modified
-- PhysProof/Algebra/LieGroup/CompactSimple.lean — liealgebra_simple proved
-- PhysProof/Physics/CondensedMatter/BandGap.lean — silicon_has_band_gap proved
-  (helper lemmas: ssh1Matrix, ssh1Herm, eigenvalue characterization)
-- PhysProof/Physics/Classical/Lagrangian.lean — first_variation_by_parts
+- PhysProof/Algebra/LieGroup/CompactSimple.lean — `liealgebra_simple` proved
+- PhysProof/Physics/CondensedMatter/BandGap.lean — `silicon_has_band_gap` proved
+  (helper lemmas: `ssh1Matrix`, `ssh1Herm`, eigenvalue characterization)
+- PhysProof/Physics/Classical/Lagrangian.lean — `first_variation_by_parts`
   substantially proved (2 easy regularity sorrys remain)
 
 ## Sorry status changes
@@ -101,10 +101,10 @@ gap-ness of silicon reduces to a single inequality.
 - **Finding**: `hodgeStar_hodgeStar` statement is mathematically incorrect
   for mixed-grade forms. Cannot be proved as stated.
 
-## Next session should
-1. Fill the 2 easy regularity sorrys in first_variation_by_parts (p' continuity,
+## What should happen next
+1. Fill the 2 easy regularity sorrys in `first_variation_by_parts` (p' continuity,
    integrand integrability) — pure C^2 consequence
-2. Fix hodgeStar_hodgeStar statement to restrict to pure k-forms
-3. Attack medium sorrys: liealgebra_dim (su(n) dimension), Primcodable instance
+2. Fix `hodgeStar_hodgeStar` statement to restrict to pure k-forms
+3. Attack medium sorrys: `liealgebra_dim` (su(n) dimension), `Primcodable` instance
 4. Continue reducing ~135 open sorrys
 5. Consider parallel session for batch attack on remaining trivial/easy targets

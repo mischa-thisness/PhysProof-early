@@ -26,7 +26,7 @@ Trivial: `instrListToString gapDetectorBitmapAST`. Same pattern as the unary ver
 - Surveyed all 22 easy/trivial sorrys. Most are blocked by upstream sorry'd opaque types (BoseFockSpace, OS_HilbertSpace, etc.) or are mislabeled (ContinuumLimit sorrys are millennium-level).
 - The Noether energy conservation regularity sorrys (lines 235, 240, 245) need `ContDiff ℝ 2 q` hypothesis added to the theorem statement. Deferred.
 
-## The strange thing we learned today
+## Formalization insights
 Lean4's `rw` tactic is stubbornly syntactic. `a • (b • z)` and `(a * b) • z` are equal by `smul_smul`, but `rw [smul_smul]` refuses to find the pattern. The `HasDerivAt.sub` combinator produces `HasDerivAt (f - g) ...` where `f - g` is pointwise function subtraction (`Pi.instSub`), but after `unfold`, the goal has `fun y => f y - g y` — propositionally equal, syntactically different. The fix: extract the derivative equation as a `have` using `:= h.deriv` (where `exact` handles the unification that `rw` can't), then `rw` the named equation. This "extract-then-rewrite" pattern is essential for any proof involving `deriv` of composed operations.
 
 ## How this connects to the mass gap
@@ -53,7 +53,7 @@ The CCR `[a, a†] = 1` is the bit that generates all of quantum mechanics. It's
 - **Didn't work**: `contDiff_succ_iff_deriv` with `▸` for ℕ∞ arithmetic. Just use `.mp hψ` directly (2 = 1+1 is definitional).
 - **Key pattern**: Extract `HasDerivAt` equations via `have eq := h.deriv` then `rw [eq]`, not `rw [h.deriv]`.
 
-## Next session should
+## What should happen next
 1. **Noether energy conservation**: Add `ContDiff ℝ 2 q` hypothesis and prove the 3 regularity sorrys (lines 235, 240, 245). The "easy" one (line 240) is `HasDerivAt (deriv q) (deriv (deriv q) t) t` from C². The other two need chain rule machinery.
 2. **Continue clearing easy sorrys**: `hodgeStar_squared_2forms_4d` (needs general `hodgeStar_hodgeStar` first — medium), `adjointAction` (needs smooth structure).
 3. **Fock space CCR** (FockSpace.lean): blocked by opaque `BoseFockSpace` — consider making it concrete.

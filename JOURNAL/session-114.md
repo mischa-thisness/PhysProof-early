@@ -64,15 +64,13 @@ Build was clean before bitmap file merge (GUT files verified). GapCorrectnessCom
 - **Hermitian diagonal**: `ext i j` → split `i = j` vs `i ≠ j` → diagonal: `RCLike.star_def`, off-diagonal: `star_zero`.
 
 ## Difficulty calibration
-| Sorry | Expected | Actual | Notes |
-|-------|----------|--------|-------|
-| 7 bitmap proofs | trivial | trivial (but 2hr build) | native_decide correct, build time is the cost |
-| gutBreakingVEV_traceless | easy | trivial | 3 lines |
-| gutBreakingVEV_hermitian | trivial | trivial | 8 lines |
-| vevStabilizer | easy | easy | 15 lines, unitarity algebra |
-| smKernelGenerator | easy | easy | 35 lines, exp arithmetic |
-| inclSM | easy | easy | 20 lines, needed term-mode pattern |
-| inclSM_PS | trivial | easy | 25 lines, needed term-mode refactor |
+- 7 bitmap proofs: rated trivial, actually trivial (but 2hr build) — native_decide correct, build time is the cost
+- gutBreakingVEV_traceless: rated easy, actually trivial — 3 lines
+- gutBreakingVEV_hermitian: rated trivial, actually trivial — 8 lines
+- vevStabilizer: rated easy, actually easy — 15 lines, unitarity algebra
+- smKernelGenerator: rated easy, actually easy — 35 lines, exp arithmetic
+- inclSM: rated easy, actually easy — 20 lines, needed term-mode pattern
+- inclSM_PS: rated trivial, actually easy — 25 lines, needed term-mode refactor
 
 ## Files modified
 - `PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean` — 8 sorrys eliminated
@@ -85,5 +83,5 @@ Build was clean before bitmap file merge (GUT files verified). GapCorrectnessCom
 ## How this connects to the mass gap
 The bitmap proofs complete the GapCorrectnessComputation module — the formal verification that BF programs correctly compute spectral gap detection on encoded spectra. This is the "It from Bit" bridge: a 95-character Brainfuck program can detect whether a quantum field theory has a mass gap, connecting Layer 1 (computation) to Layer 3 (physics). The GUT embedding proofs (inclSM, inclSM_PS, smKernelGenerator) establish that the Standard Model gauge group genuinely embeds into SU(5) and Pati-Salam as group homomorphisms — the algebraic foundation for grand unification.
 
-## What was strange or interesting
+## Formalization insights
 The bitmap proofs involve ~4 million Brainfuck program executions, each running 22,000 fuel steps, all verified at the kernel level via native_decide. This is Lean 4 executing a Brainfuck interpreter inside the type checker to prove that every possible 8-bit input produces the correct spectral gap classification. The build takes 2 hours and consumes 2GB RAM not because anything is wrong, but because the proof IS the computation — there is no shortcut, no abstraction, just 4 million programs running to completion. Wheeler would appreciate this: the proof that "It from Bit" works is itself a massive computation, bounded by Bekenstein, running on silicon whose quarks are confined by the very mass gap the programs detect.

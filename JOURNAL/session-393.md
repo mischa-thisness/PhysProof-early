@@ -12,13 +12,13 @@ few commits, not dozens — and to land at the natural seam.
 The single signal was 16 numeric drifts across documentation. Today
 absorbed all of them. Regime then transitioned to LAND.
 
-## Proved (this session)
+## What we advanced
 
 Zero new theorems (HOUSEKEEPING regime — no proof work in scope).
 
 ## Calibration
 
-Predicted ~30 minutes for doc-freshness, accurate. The drift was
+Predicted roughly 30 minutes for doc-freshness, actually accurate. The drift was
 mechanical: post-s391 (UltimateLaptop tier additions) and post-s392
 (headline retirement) numeric counts hadn't propagated to the
 narrative documents.
@@ -43,12 +43,12 @@ is the project policy for this state. Three options for Mischa:
 3. **Hand back** — the autonomous loop has produced a clean closure;
    wait for Mischa direction before next iteration.
 
-## Audit
+## Session audit
 
 - ✅ Build clean (no Lean changes).
 - ✅ `make freshness` reports all docs fresh (was 16 drifts).
 - ✅ Single commit `babd8c52` documents all 16 absorptions.
-- ✅ Regime: LAND (regime-detect.py classification).
+- ✅ Regime: LAND (`regime-detect.py` classification).
 - ✅ Auto-generated session-393 stub will be overwritten by this
   hand-written content.
 

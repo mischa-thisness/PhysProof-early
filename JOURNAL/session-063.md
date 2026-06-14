@@ -11,13 +11,13 @@ statement bug, (3) batch easy targets from the session briefing.
 Both remaining sorrys in the integration-by-parts theorem for the first variation
 of the action functional were proved:
 
-**hp'_cont** (line 422): Continuity of p' = deriv p, where p is the generalized
+**`hp'_cont`** (line 422): Continuity of p' = deriv p, where p is the generalized
 momentum ∂₂L(q(t), q'(t)). Strategy: show p is C¹ as a composition of C¹ functions:
 - g(x) = fderiv ℝ Φ x ((0,1)) is C¹ (from Φ being C², via `contDiff_succ_iff_fderiv_apply`)
 - h(s) = (q(s), v(s)) is C¹ (q is C², v = q' is C¹, composed via `ContDiff.prodMk`)
 - p = g ∘ h is C¹, so p' = deriv p is continuous via `ContDiff.continuous_deriv`
 
-**hf_int** (line 449): Interval integrability of ∂₁L(q(t), q'(t)) · η(t). Strategy:
+**`hf_int`** (line 449): Interval integrability of ∂₁L(q(t), q'(t)) · η(t). Strategy:
 - Established ∂₁L = fderiv ℝ Φ (q t, v t) ((1,0)) via chain rule using
   `hasFDerivAt_prodMk_left` (partial derivative w.r.t. first component)
 - Showed continuity by composing: fderiv map is continuous (C² Lagrangian), trajectory
@@ -53,7 +53,7 @@ Investigated all 16 easy/trivial targets from the session briefing:
 The sorry-db difficulty ratings need recalibration. Many "trivial" entries are hard or very-hard
 when you actually read the sorry comments and understand the dependencies.
 
-## The strange thing we learned today
+## Formalization insights
 When Lean's type checker needs to verify that two functions are the same, it works by
 "unfolding" definitions. But `set x := expr` in a proof creates a named abbreviation
 that Lean doesn't always unfold during unification. The SAME expression
@@ -87,10 +87,10 @@ The "it" (stationarity of the action) is the "bit" (does ∂₁L = d/dt ∂₂L 
 No pending Hypothesis annotations tagged `phys`.
 
 ## Files modified
-- PhysProof/Physics/Classical/Lagrangian.lean — first_variation_by_parts now sorry-free
-  (proved hp'_cont and hf_int via C¹ composition and chain rule for partial fderiv)
-- PhysProof/Geometry/Riemannian/HodgeStar.lean — fixed hodgeStar_hodgeStar and
-  hodgeStar_squared_2forms_4d statements to require pure k-form hypothesis
+- PhysProof/Physics/Classical/Lagrangian.lean — `first_variation_by_parts` now sorry-free
+  (proved `hp'_cont` and `hf_int` via C¹ composition and chain rule for partial fderiv)
+- PhysProof/Geometry/Riemannian/HodgeStar.lean — fixed `hodgeStar_hodgeStar` and
+  `hodgeStar_squared_2forms_4d` statements to require pure k-form hypothesis
 
 ## Sorry status changes
 - `first_variation_by_parts`: open → **done** (2 inner sorrys proved, theorem now sorry-free)
@@ -113,7 +113,7 @@ No pending Hypothesis annotations tagged `phys`.
   just documentation. Removing them can cause compilation failures even when the proof
   term is unchanged.
 
-## Next session should
+## What should happen next
 1. Recalibrate sorry-db difficulty ratings (many "trivial" are actually hard)
 2. Attack `liealgebra_dim` (SO(n): dim = n(n-1)/2) — clean linear algebra, basis construction
 3. Attack `liealgebra_dim` (SU(n): dim = n²-1) — similar but over ℂ, needs real dimension

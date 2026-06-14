@@ -17,7 +17,7 @@ Launched parallel exploration agents to audit the sorry-db against actual source
 - **Token count**: 307 "sorry" word occurrences in .lean files (includes comments), 226 actual sorry tokens tracked
 
 ### Dependency analysis
-- 4 sorrys hard-blocked by `opaque BoseFockSpace` (creation, annihilation, Fock CCR, freeScalarField)
+- 4 sorrys hard-blocked by `opaque BoseFockSpace` (creation, annihilation, Fock CCR, `freeScalarField`)
 - Most "easy"/"trivial" sorrys are blocked by upstream sorry'd types
 - 17 sorrys identified as truly unblocked, but most are medium difficulty definitions
 
@@ -47,8 +47,8 @@ The audit itself is an "it from bit" exercise. Each sorry entry is a bit: done (
 - **Worked**: Same `contDiff_succ_iff_deriv` + `one_ne_zero` pattern from session 036 for extracting differentiability from C²
 - **Worked**: Adding `show` to specify the exact goal type before proving, avoiding unification issues
 
-## Next session should
+## What should happen next
 1. **Noether lines 235, 245**: Add smoothness hypothesis on L (C² in both arguments) and prove momentum differentiability (chain rule) and Lagrangian chain rule
-2. **`parse_instrListToString`** (Brainfuck.lean): Mutual induction proof, ~80-120 lines. Would make Brainfuck.lean sorry-free.
-3. **TightBinding.isSelfAdjoint**: Connect UnboundedOperator.IsSelfAdjoint to matrix Hermiticity
+2. **`parse_instrListToString`** (`Brainfuck.lean`): Mutual induction proof, ~80-120 lines. Would make `Brainfuck.lean` sorry-free.
+3. **`TightBinding.isSelfAdjoint`**: Connect `UnboundedOperator.IsSelfAdjoint` to matrix Hermiticity
 4. **`hodgeStar_hodgeStar`** (medium) → enables trivial `hodgeStar_squared_2forms_4d`

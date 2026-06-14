@@ -88,11 +88,10 @@ expected. I had budgeted potential build errors on the
 first try. Mathlib's `Min C(K, ℝ)` instance is well-aligned with
 linear arithmetic — `linarith` closed the bound chains immediately.
 
-Calibration adjustment: the splitting construction is MEDIUM, not
-HARD. The complexity is in the case-split on `le_total (h x) (f x)`,
+Calibration adjustment: rated HARD, actually MEDIUM — the splitting construction is MEDIUM, not HARD. The complexity is in the case-split on `le_total (h x) (f x)`,
 which is ~6 lines, not the structural barrier I had feared.
 
-## Audit
+## Session audit
 
 - `lake build PhysProof.Analysis.Measure.SignedRiesz`: clean (2470
   jobs, ~1.7s incremental).

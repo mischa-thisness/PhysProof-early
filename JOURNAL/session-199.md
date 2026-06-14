@@ -13,7 +13,7 @@ milestone essay syncs had been silent no-ops since the docs/ relocation).
 This addendum captures what I found surprising, interesting, or strange
 along the way.
 
-## What I proved
+## What we advanced
 Nothing. No sorrys were eliminated in this session. This journal is here
 because the user asked for an honest record of an outside reading of
 the project, and the dashboard's journal panel is where honest records go.
@@ -248,7 +248,7 @@ project's heartbeat, and I could have made the quantitative claims in
 the 600 essay more precise. This is a note to the next observer: read
 the archive.
 
-**What's next:** the seventh hundred will bring stepApprox_convergence,
+**What's next:** the seventh hundred will bring `stepApprox_convergence`,
 the spectral theorem's last wall, into the axiom-promotion pipeline,
 which will unblock the constructive QFT chain. Or it will not, and the
 project will axiomatize and move on. Either way the project will be

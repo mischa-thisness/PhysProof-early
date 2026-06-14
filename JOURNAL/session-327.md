@@ -48,7 +48,7 @@ that, if continued through 2-3 more zero-commit cold cycles, would
 exercise the size-floor rule's "consecutive zero-commit iterations"
 criterion. Today it's just the first one.
 
-## Methods that worked
+## What worked
 
 - **Trust the classifier on iteration 1.** The briefing's `Regime &
   scope` capsule said `LAND · high · housekeeping_signals = ∅`. I
@@ -123,7 +123,7 @@ verdict (s326 had a fix; s323 had a doc refresh; s312/s313 had
 SVG-only sessions). 327 is journal + heartbeat + SVG only.
 Future-me: this is what zero-commit-correct looks like.
 
-## What's next
+## What should happen next
 
 Three branches, depending on what Mischa does next:
 

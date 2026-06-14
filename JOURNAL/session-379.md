@@ -59,17 +59,8 @@ unified open piece.
 The cascade-mitigation rules from s368/s371/s373/s375/s377 + the
 new s379 calibration:
 
-1. **`plReluSum_below_thresholds` for first-knot identity.** When y
-   equals the smallest threshold, "below" with `≤` (not `<`) handles
-   the boundary case cleanly. Equality is fine — the relu evaluates
-   to 0 at exactly the threshold.
-
-2. **`mul_le_mul_of_nonneg_right` instead of `div_le_div_iff` /
-   `gcongr`.** `gcongr` did not make progress on `1/2^K ≤ (n+1)/2^K`
-   (likely because the goal wasn't in a recognized form). `div_le_div_iff`
-   had a renaming issue in the current Mathlib v4.30. Using
-   `div_eq_mul_inv` + `mul_le_mul_of_nonneg_right` is more elementary
-   and robust to Mathlib name changes.
+- **`plReluSum_below_thresholds` for first-knot identity.** When y equals the smallest threshold, "below" with `≤` (not `<`) handles the boundary case cleanly. Equality is fine — the relu evaluates to 0 at exactly the threshold.
+- **`mul_le_mul_of_nonneg_right` instead of `div_le_div_iff` / `gcongr`.** `gcongr` did not make progress on `1/2^K ≤ (n+1)/2^K` (likely because the goal wasn't in a recognized form). `div_le_div_iff` had a renaming issue in the current Mathlib v4.30. Using `div_eq_mul_inv` + `mul_le_mul_of_nonneg_right` is more elementary and robust to Mathlib name changes.
 
 ## What didn't
 
@@ -79,20 +70,18 @@ choice when the high-level tactics don't fire.
 
 ## Difficulty calibration
 
-`uniformPLApprox_at_first_knot K`: predicted EASY (~15-20 LOC),
-actually EASY (~25 LOC including the inner inequality fallback). The
+`uniformPLApprox_at_first_knot K`: predicted EASY (~15-20 LOC), actually EASY (~25 LOC including the inner inequality fallback). The
 fallback added ~5-10 LOC vs the planned `gcongr`/`div_le_div_iff` chain.
 Calibration was correct; only the closing tactic chain shifted.
 
 ## Proof patterns confirmed
 
 **Threshold-bound proof template** (variable K):
-1. Unfold `yarotskyTerms` at the membership hypothesis.
-2. Destructure `List.mem_map` to get the threshold form `(n+1)/2^K`.
-3. Collapse the do-block via `List.bind_eq_flatMap` + `List.mem_flatMap`
-   + `List.mem_singleton` + `List.pure_def`.
-4. Destructure to get the underlying ℕ witness.
-5. Close the inequality with elementary multiplication monotonicity.
+- Unfold `yarotskyTerms` at the membership hypothesis.
+- Destructure `List.mem_map` to get the threshold form `(n+1)/2^K`.
+- Collapse the do-block via `List.bind_eq_flatMap` + `List.mem_flatMap` + `List.mem_singleton` + `List.pure_def`.
+- Destructure to get the underlying ℕ witness.
+- Close the inequality with elementary multiplication monotonicity.
 
 This template will be reused for any future variable-K threshold lemma
 (e.g. proving an `_at_knot K j` would need to bound thresholds by j/2^K).

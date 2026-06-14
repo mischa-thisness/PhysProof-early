@@ -16,11 +16,11 @@ session 342 → 348; sessions 347 → 348; heartbeats 88 → 136;
 build job count 8519 → 8528. `check-doc-freshness.py` now reports
 all 6 tracked files clean.
 
-## What we changed
+## What we advanced
 
 * **CLAUDE.md L446–447** — refreshed honest-count and stratification
   numbers; updated the parenthetical to mention s347 as the source
-  of the GaussianCharFunctionHolds closure that retired 4 axioms.
+  of the `GaussianCharFunctionHolds` closure that retired 4 axioms.
 * **README.md L156–169** — refreshed the project-statistics table
   (counts + sessions + heartbeats + build job count).
 * **README.md L377** — refreshed the "Selected proven results"
@@ -63,7 +63,7 @@ all 6 tracked files clean.
   path for "implemented, awaiting closure". Worth surfacing this
   as a governance hygiene task when Mischa is next watching.
 
-## Carry-forward to next iteration
+## What should happen next
 
 1. **Investigate the L5 placeholder** that appeared since s342.
    `python3 -c "import json; data = json.load(open('.axiom-stratification.json')); print([a for a in data['axioms'] if a['level']==5])"`

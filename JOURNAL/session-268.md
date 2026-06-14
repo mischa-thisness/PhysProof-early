@@ -18,7 +18,7 @@ had become the canonical "don't waste a session on them" targets.
 
 Five parallel agents were dispatched:
 
-1. **Agent A** (worktree): FockSpace completeness — UniformSpace.Completion
+1. **Agent A** (worktree): FockSpace completeness — `UniformSpace.Completion`
    infrastructure build approach.
 2. **Agent B** (worktree): FockSpace completeness — structurally distinct
    strategy of the agent's choice (the agent picked statement-verification
@@ -87,7 +87,7 @@ paths proposed; deferred to a future session.
 
 ### FockSpace attacks — no sorry closed, BUT:
 
-**Agent A (UniformSpace.Completion primary).** 155k tokens, 32 min, 6
+**Agent A (`UniformSpace.Completion` primary).** 155k tokens, 32 min, 6
 attempts logged, 5 distinct strategy families. Built new module
 `PhysProof/Mathlib/HilbertTensorProduct.lean` (228 lines, 0 sorry, 0
 axiom). Defines `HilbertSymmetricPower E := UniformSpace.Completion
@@ -201,7 +201,7 @@ Hilbert-completion refactor is the only honest path.
 
 ## What should happen next
 
-1. **Execute the HilbertSymmetricPower / HilbertExteriorPower refactor.**
+1. **Execute the `HilbertSymmetricPower` / `HilbertExteriorPower` refactor.**
    This is a ~500-line multi-session task. Starting point:
    `PhysProof/Mathlib/HilbertTensorProduct.lean` (this session). Cascade
    through `bosonSectorCore`, `bosonSectorInner`, creation/annihilation

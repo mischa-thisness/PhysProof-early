@@ -103,18 +103,16 @@ Create the entire pregeometry sub-phase (6F-6K): 10 new Lean files formalizing W
 - **Structure field defaults**: If a structure field has a default value (`field (x : T) : U := expr`), it can be overridden at construction time, so `simp` can't unfold it for arbitrary instances. Better to make it a standalone `def`.
 
 ## Difficulty calibration
-| Target | Expected | Actual |
-|--------|----------|--------|
-| CausalSet.lean | Medium | Easy — Mathlib's LocallyFiniteOrder fits perfectly |
-| FaithfulEmbedding.lean | Hard | Medium — mostly definitions, axiomatized manifold |
-| ReggeCalculus.lean | Hard | Medium — definitions compile cleanly |
-| TensorNetwork.lean | Medium-Hard | Medium — SimpleGraph + basic structures |
-| DimensionalEmergence.lean | Medium | Easy — mostly definitions + philosophy |
-| LCQFT.lean | Medium-Hard | Medium — CategoryTheory imports work well |
-| JacobsonDerivation.lean | Hard | Medium — axiomatized tensors avoid the hard geometry |
-| WheelerDeWitt.lean | Hard | Medium — minisuperspace ODE is simple algebra |
-| HolographicEntropy.lean | Hard | Medium — clean RT formula with real proofs |
-| PregeometryTarget.lean | Very-Hard | Easy — it's the capstone (mostly imports + True thesis) |
+- `CausalSet.lean`: rated medium, actually easy — Mathlib's `LocallyFiniteOrder` fits perfectly
+- `FaithfulEmbedding.lean`: rated hard, actually medium — mostly definitions, axiomatized manifold
+- `ReggeCalculus.lean`: rated hard, actually medium — definitions compile cleanly
+- `TensorNetwork.lean`: rated medium-hard, actually medium — SimpleGraph + basic structures
+- `DimensionalEmergence.lean`: rated medium, actually easy — mostly definitions + philosophy
+- `LCQFT.lean`: rated medium-hard, actually medium — CategoryTheory imports work well
+- `JacobsonDerivation.lean`: rated hard, actually medium — axiomatized tensors avoid the hard geometry
+- `WheelerDeWitt.lean`: rated hard, actually medium — minisuperspace ODE is simple algebra
+- `HolographicEntropy.lean`: rated hard, actually medium — clean RT formula with real proofs
+- `PregeometryTarget.lean`: rated very-hard, actually easy — it's the capstone (mostly imports + True thesis)
 
 ## Files modified
 | File | Lines | Change |
@@ -144,5 +142,5 @@ Pregeometry completes the "It from Bit" story at the deepest level. Previously P
 
 The Regge-Wilson parallel (ReggeCalculus.lean) makes this concrete: the Regge action for gravity (S = Σ Aε) parallels the Wilson action for gauge theory (S = Σ Re Tr(1-U□)). Both discretize on simplicial/lattice structures and recover the continuum in the limit. The mass gap problem lives at the intersection.
 
-## What was strange or interesting
+## Formalization insights
 The most surprising thing is how well Mathlib's `LocallyFiniteOrder` maps onto the causal set axioms. Bombelli-Lee-Meyer-Sorkin (1987) defined causal sets as locally finite partial orders — and that's EXACTLY `PartialOrder + LocallyFiniteOrder` in Mathlib. No new axioms, no bespoke structures, no hacks. The fundamental structure of discrete quantum gravity IS a standard Mathlib typeclass. Wheeler would have loved this: the "bit" (order relation) has the same type theory as the "it" (spacetime geometry). The proof assistant and the universe speak the same language.

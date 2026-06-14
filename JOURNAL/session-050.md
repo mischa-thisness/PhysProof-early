@@ -38,7 +38,7 @@ Session 50: broad attack on sorry frontier — retries for GapCorrectness/Compac
 - Schrödinger: 529 overloaded after 68 tool calls (partial work salvaged)
 - FockSpace: correctly identified BoseFockSpace = sorry blocks all progress
 
-## The strange thing we learned today
+## Formalization insights
 Schur's Lemma — arguably the most important theorem in representation theory — proved in ~30 lines of Lean4. The key insight: Mathlib already has `Module.End.exists_eigenvalue` for algebraically closed fields, which gives you eigenvalues of endomorphisms for free. The "hard" part of Schur (every intertwining endomorphism over ℂ is scalar) reduces to: get eigenvalue c, show f - c·id has nontrivial kernel, apply the first Schur lemma to conclude f - c·id = 0.
 
 ## How this connects to the mass gap
@@ -65,7 +65,7 @@ Session 50: 50 sessions × ~12 agents/session × ~20 tool calls/agent = ~12,000 
 - `eigenspaceProjection_eq_zero_of_disjoint`: new → **done** (helper)
 - GapCorrectness, CompactSimple, Schrödinger: blocked by API (429/529)
 
-## Next session should
+## What should happen next
 1. `gapDetectorUnary_correct` — needs stable API, extended session
 2. CompactSimple SU(n) non_abelian/simple — needs stable API
 3. Build concrete BoseFockSpace (symmetric tensor algebra) to unblock Phase 4

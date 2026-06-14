@@ -87,7 +87,7 @@ Six rewrites + `linarith`. The compounding library paid out fully.
 Calibration: massively over-delivered against prediction. Continue
 naming and proving small helpers — they aggregate.
 
-## Audit
+## Session audit
 
 - `lake build`: clean (2470 jobs, ~1.7s incremental).
 - 0 errors. Same baseline + one new unused-section-var on

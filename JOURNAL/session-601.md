@@ -42,14 +42,14 @@ In `DiagonalOperatorSpectrum.lean` (+3, axiom-free):
 
 ## Difficulty calibration
 
-Predicted: fiddly ~70 LOC (CLM construction, casts). Actual: matched — one parse
+Predicted fiddly ~70 LOC (CLM construction, casts), actual matched — one parse
 fix (`ℝ≥0∞` → `ENNReal`), otherwise the reconned lemmas (`Memℓp.mono'`,
 `mkContinuous`, `lp.norm_mono`, `lp.norm_const_smul`, `Complex.norm_real`) slotted
 together.
 
 ## Literature
 
-- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I*, VII.3 — the
+- **M. Reed & B. Simon**, *Methods of Modern Mathematical Physics I* (1972), VII.3 — the
   multiplication operator `M_f` is bounded with `‖M_f‖ = ‖f‖_∞`; here the discrete
   `ℓ²` version with the `≤ sup` bound (the reverse `≥` is not needed for the
   resolvent).
