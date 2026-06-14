@@ -1,11 +1,11 @@
 {
-  "generated": "2026-06-13T14:25:16.774996",
+  "generated": "2026-06-13T21:08:20.853519",
   "stats": {
-    "total": 20,
-    "total_sorry_tokens": 20,
-    "done": 812,
+    "total": 21,
+    "total_sorry_tokens": 21,
+    "done": 811,
     "vacuous": 1,
-    "ready": 12,
+    "ready": 13,
     "blocked": 0,
     "stuck": 8,
     "in_progress": 0,
@@ -29,10 +29,10 @@
         "done_tokens": 147
       },
       "3": {
-        "open": 2,
-        "done": 120,
-        "open_tokens": 2,
-        "done_tokens": 120
+        "open": 3,
+        "done": 119,
+        "open_tokens": 3,
+        "done_tokens": 119
       },
       "4": {
         "open": 2,
@@ -27684,14 +27684,14 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4924,
+      "line": 4914,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
-      "status": "done",
+      "status": "open",
       "difficulty": "mathlib-blocker",
-      "sorry_count": 0,
-      "description": "**Canonical Commutation Relations (CCR):** [a(f), a\u2020(g)] = \u27e8f, g\u27e9 \u00b7 I   for f, g \u2208 h.  This is the fundamental algebraic relation of bosonic quantum field theory. It encodes the Heisenberg uncertainty",
+      "sorry_count": 1,
+      "description": "",
       "strategy": "Construct the symmetric tensor algebra (Fock space) over the one-particle Hilbert space. Define creation/annihilation operators and verify CCR/CAR constraints.",
       "reference": "[Reed & Simon Vol. I, \u00a7VIII.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
       "estimated_lines": 0,
@@ -27715,7 +27715,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine"
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -27747,7 +27747,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] (from journal)",
-      "line": 4999,
+      "line": 4993,
       "missing_typeclasses": [],
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "reference": "Mathlib.LinearAlgebra.ExteriorAlgebra.Grading",
@@ -27790,7 +27790,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [fail] (from journal)",
-      "line": 5021,
+      "line": 5015,
       "missing_typeclasses": [],
       "name": "def fermionicCreationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -27833,7 +27833,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 84] [success] 45 lines, induction + contractLeft_\u03b9_mul",
-      "line": 5045,
+      "line": 5039,
       "missing_typeclasses": [],
       "name": "lemma contractLeft_mem_exteriorPower",
       "reference": "Bourbaki, Algebra IX",
@@ -27848,7 +27848,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6486,
+      "line": 6495,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -27911,7 +27911,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] (from journal)",
-      "line": 6523,
+      "line": 6532,
       "missing_typeclasses": [],
       "name": "theorem pauli_exclusion",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -44726,8 +44726,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",

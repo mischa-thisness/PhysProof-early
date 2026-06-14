@@ -315,7 +315,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-13T20:48:28-06:00 -->
+<!-- Last updated: 2026-06-13T22:21:03-06:00 -->
 
 ## Current Project State
 
@@ -323,10 +323,10 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 21
-- Done: 811 (genuine proofs)
+- Open: 20
+- Done: 812 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 13
+- Ready: 12
 - Blocked: 0
 - Stuck: 8
 
@@ -345,15 +345,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       651 sessions
+       653 sessions
 
 ### Next Priority
-1. **Finish the bosonic side: prove `ccr` on the finite-particle domain.**
-   The build-queue item is scoped (general sector-CCR + completion lift +
-   branch assembly). The s650 `creationH_adjoint` is the lift template.
-2. **Discharge `car_axiom` to a theorem.** It's sound and the per-sector
-   identity is proved; the one missing piece is the fermionic
-   Memℓp-preservation lemma (uniform bound ⟹ image in `lp²`). Build that,
-   then lift `car_sector_graded` to the Fock level. Genuine axiom retirement.
-3. **Build the pre-attempt axiom gate (hb 349/351).** A check that flags every
+1. **Discharge `car_axiom` to a theorem** (s651 #2). Sound; the per-sector
+   identity `car_sector_graded` is proved and the uniform bounds exist. The one
+   missing piece is the fermionic Memℓp-preservation lemma (uniform bound ⟹
+   image in `lp²`) — the fermionic analogue of `creation/annihilation_memℓp_of_finite`,
+   except bounded (so it holds on *all* of `lp²`, not just finite-particle
+   states). With `ccr` done, the lift template (`ccr_sectorH_*` →
+   `creation_memℓp_of_finite` → assembly) now exists in full and can be mirrored.
 - …(truncated — see latest journal)

@@ -4871,6 +4871,226 @@ theorem ccr_vacuum (f g : h) :
       simp [vacuum]]
     exact smul_zero _
 
+/-! ### Algebraic sector-level CCR (session 653)
+
+The full Fock-level `ccr` reduces, on the finite-particle domain, to a
+sector-by-sector operator identity on the algebraic symmetric powers
+`BosonNParticleSpaceAlg h n = Sym[ℂ]^n h`, lifted through the Hilbert
+completion (the `creationH_adjoint` s650 pattern). These lemmas establish the
+algebraic identity; the `*H` lemmas below lift it; `ccr` assembles. -/
+
+/-- `creationComponent` on a pure tensor prepends `f` (LinearMap restatement of
+    the private `creationFun_tprod`). -/
+private lemma creationComponent_tprod (f : h) (n : ℕ) (v : Fin n → h) :
+    creationComponent h f n (SymmetricPower.tprod ℂ v) =
+    SymmetricPower.tprod ℂ (Fin.cons f v) :=
+  creationFun_tprod h f n v
+
+/-- `annihilationComponent` on a pure tensor contracts with `f` at each position
+    (LinearMap restatement of the private `annihilationFun_tprod`). -/
+private lemma annihilationComponent_tprod (f : h) (n : ℕ) (k : Fin (n + 1) → h) :
+    annihilationComponent h f n (SymmetricPower.tprod ℂ k) =
+    ∑ j : Fin (n + 1), @inner ℂ h _ f (k j) •
+      SymmetricPower.tprod ℂ (fun i => k (j.succAbove i)) :=
+  annihilationFun_tprod h f n k
+
+/-- `a(f) a†(g)` on a pure `(m+1)`-tensor: the `j = 0` contraction yields the
+    `⟨f,g⟩` term, the remaining `j = i.succ` contractions reindex to a sum of
+    `g`-prepended tensors that cancels `a†(g) a(f)` (see `cre_ann_tprod`). -/
+private lemma ann_cre_tprod (f g : h) (m : ℕ) (v : Fin (m + 1) → h) :
+    annihilationComponent h f (m + 1) (creationComponent h g (m + 1)
+        (SymmetricPower.tprod ℂ v)) =
+    (inner (𝕜 := ℂ) f g : ℂ) • SymmetricPower.tprod ℂ v +
+      ∑ i : Fin (m + 1), @inner ℂ h _ f (v i) •
+        SymmetricPower.tprod ℂ (Fin.cons g (fun j => v (i.succAbove j))) := by
+  -- the j = 0 contraction reindexes `(Fin.cons g v) ∘ succAbove 0` to `v`
+  have e0 : (fun i : Fin (m + 1) =>
+      (Fin.cons g v : Fin (m + 2) → h) ((0 : Fin (m + 2)).succAbove i)) = v := by
+    funext i; simp only [Fin.succAbove_zero, Fin.cons_succ]
+  -- the j = i.succ contractions reindex by `succ_succAbove_succ`
+  have es : ∀ i : Fin (m + 1),
+      (fun j : Fin (m + 1) =>
+        (Fin.cons g v : Fin (m + 2) → h) ((i.succ).succAbove j))
+        = Fin.cons g (fun j => v (i.succAbove j)) := by
+    intro i; funext j
+    refine Fin.cases ?_ (fun q => ?_) j
+    · rw [Fin.succ_succAbove_zero, Fin.cons_zero, Fin.cons_zero]
+    · rw [Fin.succ_succAbove_succ, Fin.cons_succ, Fin.cons_succ]
+  rw [creationComponent_tprod, annihilationComponent_tprod, Fin.sum_univ_succ,
+      Fin.cons_zero, e0]
+  congr 1
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  rw [Fin.cons_succ, es i]
+
+/-- `a†(g) a(f)` on a pure `(m+1)`-tensor: exactly the reindexed sum produced by
+    the `j ≠ 0` contractions in `ann_cre_tprod`, so the two cancel. -/
+private lemma cre_ann_tprod (f g : h) (m : ℕ) (v : Fin (m + 1) → h) :
+    creationComponent h g m (annihilationComponent h f m
+        (SymmetricPower.tprod ℂ v)) =
+    ∑ i : Fin (m + 1), @inner ℂ h _ f (v i) •
+      SymmetricPower.tprod ℂ (Fin.cons g (fun j => v (i.succAbove j))) := by
+  rw [annihilationComponent_tprod]
+  refine (map_sum (creationComponent h g m) _ Finset.univ).trans ?_
+  refine Finset.sum_congr rfl fun i _ => ?_
+  erw [LinearMap.map_smul, creationComponent_tprod]
+  rfl
+
+/-- **Algebraic sector CCR, sector 0.**
+    `a(f) a†(g) = ⟨f,g⟩` on `Sym[ℂ]^0 h` (the second commutator term is absent at
+    sector 0 because `a(f)` lowers into `Sym^{-1} = 0`). -/
+private lemma ccr_sector_alg_zero (f g : h) (x : BosonNParticleSpaceAlg h 0) :
+    annihilationComponent h f 0 (creationComponent h g 0 x) =
+    (inner (𝕜 := ℂ) f g : ℂ) • x := by
+  -- two ℂ-linear maps agreeing on the `tprod` generators agree everywhere
+  suffices key : (annihilationComponent h f 0).comp (creationComponent h g 0)
+      = (inner (𝕜 := ℂ) f g : ℂ) • LinearMap.id from LinearMap.congr_fun key x
+  refine LinearMap.ext_on
+    (SymmetricPower.span_tprod_eq_top (R := ℂ) (ι := Fin 0) (M := h)) ?_
+  rintro _ ⟨v, rfl⟩
+  show annihilationComponent h f 0 (creationComponent h g 0 (SymmetricPower.tprod ℂ v))
+      = (inner (𝕜 := ℂ) f g : ℂ) • SymmetricPower.tprod ℂ v
+  rw [creationComponent_tprod, annihilationComponent_tprod, Fin.sum_univ_one]
+  have hfun0 : (fun i : Fin 0 =>
+      (Fin.cons g v : Fin 1 → h) ((0 : Fin 1).succAbove i)) = v := by
+    funext i; exact i.elim0
+  rw [Fin.cons_zero, hfun0]
+
+/-- **Algebraic sector CCR, sector `m+1`.**
+    `a(f) a†(g) − a†(g) a(f) = ⟨f,g⟩` on `Sym[ℂ]^{m+1} h`. Proved on pure tensors
+    via `ann_cre_tprod`/`cre_ann_tprod` (the reindexed sums cancel) and extended
+    to all of `Sym^{m+1}` by `span_tprod_eq_top`. -/
+private lemma ccr_sector_alg_succ (f g : h) (m : ℕ) (x : BosonNParticleSpaceAlg h (m + 1)) :
+    annihilationComponent h f (m + 1) (creationComponent h g (m + 1) x)
+    - creationComponent h g m (annihilationComponent h f m x)
+    = (inner (𝕜 := ℂ) f g : ℂ) • x := by
+  suffices key : (annihilationComponent h f (m + 1)).comp (creationComponent h g (m + 1))
+      - (creationComponent h g m).comp (annihilationComponent h f m)
+      = (inner (𝕜 := ℂ) f g : ℂ) • LinearMap.id from LinearMap.congr_fun key x
+  refine LinearMap.ext_on
+    (SymmetricPower.span_tprod_eq_top (R := ℂ) (ι := Fin (m + 1)) (M := h)) ?_
+  rintro _ ⟨v, rfl⟩
+  show annihilationComponent h f (m + 1) (creationComponent h g (m + 1)
+        (SymmetricPower.tprod ℂ v))
+      - creationComponent h g m (annihilationComponent h f m (SymmetricPower.tprod ℂ v))
+      = (inner (𝕜 := ℂ) f g : ℂ) • SymmetricPower.tprod ℂ v
+  rw [ann_cre_tprod, cre_ann_tprod]; abel
+
+/-! ### Lift the sector CCR through the Hilbert completion (session 653)
+
+`creationH = creationComponentL.completion`, `annihilationH = annihilationComponentL.completion`.
+The algebraic sector identity extends to the completion-typed operators by
+`UniformSpace.Completion.induction_on` + continuity (the `creationH_adjoint` s650
+template): the identity is closed (both sides continuous), and on the dense
+coe-image it reduces through `ContinuousLinearMap.completion_apply_coe` and
+`Completion.coe_sub`/`coe_smul` to `ccr_sector_alg_*`. -/
+
+/-- **Sector CCR on the completion, sector 0.** -/
+private lemma ccr_sectorH_zero (f g : h) (y : BosonNParticleSpace h 0) :
+    annihilationH h f 0 (creationH h g 0 y) = (inner (𝕜 := ℂ) f g : ℂ) • y := by
+  refine UniformSpace.Completion.induction_on y ?_ (fun a => ?_)
+  · exact isClosed_eq
+      ((annihilationH h f 0).continuous.comp (creationH h g 0).continuous)
+      (continuous_const.smul continuous_id)
+  · rw [show creationH h g 0 ((a : BosonNParticleSpaceAlg h 0) :
+            UniformSpace.Completion (BosonNParticleSpaceAlg h 0))
+          = ((creationComponentL h g 0 a : BosonNParticleSpaceAlg h 1) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h 1))
+        from (creationComponentL h g 0).completion_apply_coe a,
+        show annihilationH h f 0
+            ((creationComponentL h g 0 a : BosonNParticleSpaceAlg h 1) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h 1))
+          = ((annihilationComponentL h f 0 (creationComponentL h g 0 a) :
+              BosonNParticleSpaceAlg h 0) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h 0))
+        from (annihilationComponentL h f 0).completion_apply_coe (creationComponentL h g 0 a),
+        show annihilationComponentL h f 0 (creationComponentL h g 0 a)
+          = (inner (𝕜 := ℂ) f g : ℂ) • a from ccr_sector_alg_zero h f g a]
+    exact UniformSpace.Completion.coe_smul (inner (𝕜 := ℂ) f g) a
+
+/-- **Sector CCR on the completion, sector `m+1`.** -/
+private lemma ccr_sectorH_succ (f g : h) (m : ℕ) (y : BosonNParticleSpace h (m + 1)) :
+    annihilationH h f (m + 1) (creationH h g (m + 1) y)
+    - creationH h g m (annihilationH h f m y)
+    = (inner (𝕜 := ℂ) f g : ℂ) • y := by
+  refine UniformSpace.Completion.induction_on y ?_ (fun a => ?_)
+  · exact isClosed_eq
+      (((annihilationH h f (m + 1)).continuous.comp (creationH h g (m + 1)).continuous).sub
+        ((creationH h g m).continuous.comp (annihilationH h f m).continuous))
+      (continuous_const.smul continuous_id)
+  · rw [show creationH h g (m + 1) ((a : BosonNParticleSpaceAlg h (m + 1)) :
+            UniformSpace.Completion (BosonNParticleSpaceAlg h (m + 1)))
+          = ((creationComponentL h g (m + 1) a : BosonNParticleSpaceAlg h (m + 2)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (m + 2)))
+        from (creationComponentL h g (m + 1)).completion_apply_coe a,
+        show annihilationH h f (m + 1)
+            ((creationComponentL h g (m + 1) a : BosonNParticleSpaceAlg h (m + 2)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (m + 2)))
+          = ((annihilationComponentL h f (m + 1) (creationComponentL h g (m + 1) a) :
+              BosonNParticleSpaceAlg h (m + 1)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (m + 1)))
+        from (annihilationComponentL h f (m + 1)).completion_apply_coe
+          (creationComponentL h g (m + 1) a),
+        show annihilationH h f m ((a : BosonNParticleSpaceAlg h (m + 1)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (m + 1)))
+          = ((annihilationComponentL h f m a : BosonNParticleSpaceAlg h m) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h m))
+        from (annihilationComponentL h f m).completion_apply_coe a,
+        show creationH h g m ((annihilationComponentL h f m a : BosonNParticleSpaceAlg h m) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h m))
+          = ((creationComponentL h g m (annihilationComponentL h f m a) :
+              BosonNParticleSpaceAlg h (m + 1)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (m + 1)))
+        from (creationComponentL h g m).completion_apply_coe (annihilationComponentL h f m a)]
+    erw [← UniformSpace.Completion.coe_sub
+          (annihilationComponentL h f (m + 1) (creationComponentL h g (m + 1) a))
+          (creationComponentL h g m (annihilationComponentL h f m a))]
+    rw [show annihilationComponentL h f (m + 1) (creationComponentL h g (m + 1) a)
+          - creationComponentL h g m (annihilationComponentL h f m a)
+          = (inner (𝕜 := ℂ) f g : ℂ) • a from ccr_sector_alg_succ h f g m a]
+    exact UniformSpace.Completion.coe_smul (inner (𝕜 := ℂ) f g) a
+
+/-! ### Finite-particle Memℓp resolution (session 653)
+
+On a finite-particle state the creation/annihilation component functions have
+finite support, so each `dite (Memℓp …)` in the operator definitions takes its
+good branch. These two lemmas supply the `Memℓp` witnesses that resolve the
+branching in the `ccr` assembly. -/
+
+/-- For a finite-particle `Ψ`, the bosonic creation component function (used in
+    the `dite` of `creation`) has finite support, hence is square-summable. -/
+private lemma creation_memℓp_of_finite (g : h) (Ψ : BoseFockSpace h) (N : ℕ)
+    (hΨ : ∀ n, N ≤ n → Ψ.1 n = 0) :
+    Memℓp (fun n => match n with
+      | 0 => (0 : BosonNParticleSpace h 0)
+      | k + 1 => creationH h g k (Ψ.1 k)) 2 := by
+  apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+  apply Set.Finite.subset (Set.finite_Iic N)
+  intro n hn
+  simp only [Set.mem_setOf_eq, ne_eq] at hn
+  rw [Set.mem_Iic]
+  match n with
+  | 0 => exact Nat.zero_le N
+  | k + 1 =>
+    by_contra hgt
+    rw [not_le] at hgt
+    apply hn
+    show creationH h g k (Ψ.1 k) = 0
+    rw [hΨ k (by omega), map_zero]
+
+/-- For a finite-particle `Ψ`, the bosonic annihilation component function (used
+    in the `dite` of `annihilation`) has finite support, hence is square-summable. -/
+private lemma annihilation_memℓp_of_finite (f : h) (Ψ : BoseFockSpace h) (N : ℕ)
+    (hΨ : ∀ n, N ≤ n → Ψ.1 n = 0) :
+    Memℓp (fun n => annihilationH h f n (Ψ.1 (n + 1))) 2 := by
+  apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+  apply Set.Finite.subset (Set.finite_Iic N)
+  intro n hn
+  simp only [Set.mem_setOf_eq, ne_eq] at hn
+  rw [Set.mem_Iic]
+  by_contra hgt
+  rw [not_le] at hgt
+  exact hn (by rw [hΨ (n + 1) (by omega), map_zero])
+
 /-- **Canonical Commutation Relations (CCR), on the finite-particle domain**
     (session 651 — corrected from the FALSE session-239 `ccr_axiom`; see NOTE).
 
@@ -4916,10 +5136,59 @@ theorem ccr (f g : h) (Ψ : BoseFockSpace h)
     annihilation h f (creation h g Ψ) -
     creation h g (annihilation h f Ψ) =
     (inner (𝕜 := ℂ) f g : ℂ) • Ψ := by
-  sorry
-  -- NOTE (s651): honest domain-restricted CCR replacing the FALSE s239
-  -- `ccr_axiom`. True on finite-particle states; open pending the general
-  -- sector-CCR identity + completion lift + branch assembly (referent above).
+  -- session 653: assembled from the sector-level CCR (`ccr_sectorH_zero/_succ`)
+  -- via finite-particle Memℓp resolution of the four `dite` branches.
+  obtain ⟨N, hΨN⟩ := hΨ
+  -- `a†(g)Ψ`: square-summable good branch + finite-particle (bound `N+1`).
+  have hcre_mem := creation_memℓp_of_finite h g Ψ N hΨN
+  have hcre_eq : creation h g Ψ = ⟨fun n => match n with
+      | 0 => (0 : BosonNParticleSpace h 0)
+      | k + 1 => creationH h g k (Ψ.1 k), hcre_mem⟩ := by
+    simp only [creation]; rw [dif_pos hcre_mem]
+  have hcre_valS : ∀ k, (creation h g Ψ).1 (k + 1) = creationH h g k (Ψ.1 k) :=
+    fun k => by rw [hcre_eq]
+  have hcre_fin : ∀ n, N + 1 ≤ n → (creation h g Ψ).1 n = 0 := by
+    intro n hn
+    match n with
+    | 0 => omega
+    | k + 1 => rw [hcre_valS k, hΨN k (by omega), map_zero]
+  -- `a(f)Ψ`: good branch + finite-particle (bound `N`).
+  have hann_mem := annihilation_memℓp_of_finite h f Ψ N hΨN
+  have hann_eq : annihilation h f Ψ
+      = ⟨fun n => annihilationH h f n (Ψ.1 (n + 1)), hann_mem⟩ := by
+    simp only [annihilation]; rw [dif_pos hann_mem]
+  have hann_valS : ∀ n, (annihilation h f Ψ).1 n = annihilationH h f n (Ψ.1 (n + 1)) :=
+    fun n => by rw [hann_eq]
+  have hann_fin : ∀ n, N ≤ n → (annihilation h f Ψ).1 n = 0 := by
+    intro n hn; rw [hann_valS n, hΨN (n + 1) (by omega), map_zero]
+  -- `a(f) a†(g) Ψ` and `a†(g) a(f) Ψ`: good branches of the outer operators.
+  have houter_a_mem := annihilation_memℓp_of_finite h f (creation h g Ψ) (N + 1) hcre_fin
+  have houter_a_eq : annihilation h f (creation h g Ψ)
+      = ⟨fun n => annihilationH h f n ((creation h g Ψ).1 (n + 1)), houter_a_mem⟩ := by
+    simp only [annihilation]; rw [dif_pos houter_a_mem]
+  have houter_c_mem := creation_memℓp_of_finite h g (annihilation h f Ψ) N hann_fin
+  have houter_c_eq : creation h g (annihilation h f Ψ) = ⟨fun n => match n with
+      | 0 => (0 : BosonNParticleSpace h 0)
+      | k + 1 => creationH h g k ((annihilation h f Ψ).1 k), houter_c_mem⟩ := by
+    simp only [creation]; rw [dif_pos houter_c_mem]
+  -- Sector-by-sector: resolve each component, then apply the sector CCR.
+  apply Subtype.ext
+  funext n
+  show (annihilation h f (creation h g Ψ)).1 n - (creation h g (annihilation h f Ψ)).1 n
+      = (inner (𝕜 := ℂ) f g : ℂ) • Ψ.1 n
+  rw [houter_a_eq, houter_c_eq]
+  match n with
+  | 0 =>
+    show annihilationH h f 0 ((creation h g Ψ).1 (0 + 1)) - (0 : BosonNParticleSpace h 0)
+        = (inner (𝕜 := ℂ) f g : ℂ) • Ψ.1 0
+    rw [sub_zero, hcre_valS 0]
+    exact ccr_sectorH_zero h f g (Ψ.1 0)
+  | k + 1 =>
+    show annihilationH h f (k + 1) ((creation h g Ψ).1 (k + 1 + 1))
+        - creationH h g k ((annihilation h f Ψ).1 k)
+        = (inner (𝕜 := ℂ) f g : ℂ) • Ψ.1 (k + 1)
+    rw [hcre_valS (k + 1), hann_valS k]
+    exact ccr_sectorH_succ h f g k (Ψ.1 (k + 1))
 
 end BoseFockSpace
 
@@ -6746,5 +7015,6 @@ assert_no_sorry BoseFockSpace.annihilationComponent_adjoint
 -- is open pending the general sector-CCR identity. (No assert_no_sorry guard.)
 assert_no_sorry BoseFockSpace.creation_adjoint
 assert_no_sorry FermiFockSpace.car
+assert_no_sorry BoseFockSpace.ccr
 end PhysProof
 -- ============================================================

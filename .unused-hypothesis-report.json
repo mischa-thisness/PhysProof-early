@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-14T02:48:22.404140+00:00",
+  "generated": "2026-06-14T04:20:58.041939+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -97,17 +97,6 @@
       "total_hypotheses": 3,
       "confidence": "high",
       "proof_preview": "by   rfl"
-    },
-    {
-      "name": "ccr",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4914,
-      "unused": [
-        "h\u03a8"
-      ],
-      "total_hypotheses": 4,
-      "confidence": "high",
-      "proof_preview": "\u2102) f g : \u2102) \u2022 \u03a8 := by   sorry"
     },
     {
       "name": "compactSelfAdjoint_spectralDecomp",
@@ -1332,9 +1321,9 @@
     }
   ],
   "stats": {
-    "total_findings": 118,
+    "total_findings": 117,
     "findings_with_3plus": 7,
-    "high_confidence": 20,
+    "high_confidence": 19,
     "low_confidence": 98,
     "high_confidence_3plus": 3
   }
