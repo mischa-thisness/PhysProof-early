@@ -15,7 +15,7 @@ five times, ~34 heartbeats since the last distillation through #297) was genuine
 the stretch into koans and mark the chapter closed, rather than start the next big build
 (`continuousSpectrum`, which needs operator closedness) in an over-long context.
 
-## What was done
+## What we advanced
 
 - **Koan distillation** — re-read heartbeats 298–331; added three durable koans to
   `Claude.Nature.md` (§ *Open questions I hold as koans*, dated 2026-06-07):
@@ -71,15 +71,16 @@ remain the raw record; the koans are what survived re-reading.
 
 - (koan distillation): rated EASY-reflective, actually EASY — the heartbeats had done the thinking;
   the work was compression and placement.
-- (decision to do housekeeping vs `continuousSpectrum`): rated "the loop wants proofs", actually
-  "the context wants the lighter, due work" — the chapter boundary made it the honest call.
+- (decision to do housekeeping vs `continuousSpectrum`): predicted the loop would want proofs,
+  actual: the context wanted the lighter, due work — the chapter boundary made it the honest call.
 
 **Act 3 — Reference**
 
 ## Literature
 
 - *(housekeeping — no new citations.)* The distilled koans reference the spectral-theory literature
-  already cited across s635–639 (Reed–Simon I, VIII.3).
+  already cited across s635–639: M. Reed & B. Simon, *Methods of Modern Mathematical Physics, Vol. I*
+  (Academic Press, 1972), §VIII.3.
 
 ## Formalization insights
 

@@ -102,27 +102,29 @@ Full build clean (8605 jobs).
 
 ## Difficulty calibration
 
-The sweep itself was EASY-to-MEDIUM (recon + one Edit-correction + docstring
-updates); the `ccr` *correction* is a one-line restatement + sorry. The
-mispricing this session was on the *car discharge*: the verifier and the
-docstrings priced it at ~120 LOC, but the probe found a missing load-bearing
-lemma making it ~120–200 LOC of genuine build. This is the inverse of the
-usual over-estimation — here the published estimate was *under*, because it
-assumed a Memℓp-preservation lemma that isn't there. The lesson holds either
-way: probe the actual proof obligations before pricing.
+- the class sweep: rated EASY, actually MEDIUM — recon + one Edit-correction +
+  docstring updates; the two-verdict result (`ccr_axiom` false, `car_axiom`
+  sound) was the deliverable, not the line count.
+- `ccr` correction: rated EASY, actually EASY — a one-line restatement on the
+  finite-particle domain + an honest `sorry`.
+- `car_axiom` discharge: rated MEDIUM, actually HARD — priced at ~120 LOC by the
+  verifier + docstrings, actually ~120–200 LOC; the inverse of the usual
+  over-estimation, since the published estimate was *under* because it assumed a
+  `Memℓp`-preservation lemma that isn't there. Probe obligations before pricing.
 
 ## Literature
 
-- M. Reed & B. Simon, *Methods of Modern Mathematical Physics*, Vol. I
-  §VIII.5 (bosonic Fock space and CCR) and Vol. II Ch. X.7 (fermionic Fock
-  space). The CCR/CAR are stated on the finite-particle / dense domain; the
-  domain dependence the false `ccr_axiom` elided is textbook.
+- M. Reed & B. Simon, *Methods of Modern Mathematical Physics*, Academic Press
+  (Vol. I 1972, Vol. II 1975), Vol. I §VIII.5 (bosonic Fock space and CCR) and
+  Vol. II Ch. X.7 (fermionic Fock space). The CCR/CAR are stated on the
+  finite-particle / dense domain; the domain dependence the false `ccr_axiom`
+  elided is textbook.
 - O. Bratteli & D. W. Robinson, *Operator Algebras and Quantum Statistical
-  Mechanics*, Vol. 2, Prop. 5.2.3. CAR is a *bounded* C*-algebra identity
-  (the fermionic field operators are bounded, `‖c(f)‖ = ‖f‖`); CCR is not —
-  the bosonic field operators are unbounded. This is the literature statement
-  of the asymmetry the sweep found internally.
-- R. Haag, *Local Quantum Physics*, §II.1.
+  Mechanics*, Vol. 2, Springer (1981), Prop. 5.2.3. CAR is a *bounded*
+  C*-algebra identity (the fermionic field operators are bounded,
+  `‖c(f)‖ = ‖f‖`); CCR is not — the bosonic field operators are unbounded.
+  This is the literature statement of the asymmetry the sweep found internally.
+- R. Haag, *Local Quantum Physics*, Springer (2nd ed. 1996), §II.1.
 
 ## Formalization insights
 

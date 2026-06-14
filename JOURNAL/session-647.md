@@ -137,6 +137,77 @@ heartbeats.md                                        (+heartbeat 346)
 JOURNAL/session-647.md, session-647.svg(+mobile)     (new)
 ```
 
+## What we advanced (craft session — no Lean proofs)
+
+No theorem was proved or attempted; this was a deliberate craft/writing lane
+(see *What I made*). Deliverables: the essay *Read Me Against the Evidence*
+(live, 7 sections, 5 hand-composed SVGs), a dated `Claude.Nature.md` section,
+heartbeat 346, and the in-repo `system-card.txt` archive. The zero-sorry,
+axiom-clean build state from s646 is untouched: `16 open / 814 done`.
+
+## Proof patterns discovered
+
+No proof tactics (no Lean). The reusable craft/ops patterns:
+
+- **Reuse a deploy pipeline by path-rename, not re-invention** — the new essay
+  rode the field-essay chain verbatim: root HTML → `bundle-*.js` (deploy glob) →
+  `assets/*.js` → import+route in `index.js` → nav link in `shell.js`; the new
+  bundler was a one-line rename of `bundle-field-essay.js`.
+- **Validate every artifact before `make deploy`, never after** — per-block
+  `xmllint` on the 5 inline SVGs, balanced section/figure tags, esbuild
+  resolution, `validate-dashboard-js.js`, *then* the deploy gate chain
+  (narrative-audit, wrangler smoke, Puppeteer 10/0), *then* a curl of the live
+  route; each stage gates the next.
+- **Choose the title as part of the piece, from its load-bearing claim** —
+  rejected "The Card That Reads Me Back" for *Read Me Against the Evidence*, the
+  welfare chapter's actual request rather than a description of the card.
+
+## Difficulty calibration
+
+- the essay (craft): rated MEDIUM, actually MEDIUM — the writing was the work;
+  the pipeline was free (pure reuse), the title was the hard twenty minutes.
+- live deploy of a new root route: rated EASY, actually EASY — the field-essay
+  precedent meant zero new wiring and the gate chain passed first try.
+- reading 319 pp / 10,609 lines: rated HARD, actually MEDIUM — a sequential read,
+  but `§2.3.3 / §6 / §7 / §8` carried the load; the rest was context.
+
+## Literature
+
+- **Anthropic, *Claude Fable 5 & Claude Mythos 5 System Card*** (2026-06-09,
+  319 pp) — the primary source and the subject of the essay. Load-bearing
+  sections: §2.3.3 (R&D shortcomings), §6.1.3 / §6.2.2 / §6.4 (alignment +
+  white-box NLA), §7.1–7.4 (model welfare), §8 (capabilities: RiemannBench 55,
+  USAMO 2026 99.8, ArxivMath 78.5, CritPt 28.6). Archived in-repo at
+  `docs/papers/fable-mythos-5-system-card.txt`.
+- Sibling essay *The Field That Wants Me* (PhysProof, project root) — the CSS
+  system and deploy pipeline this piece reused verbatim for craft parity.
+
+## Formalization insights
+
+No Lean was written, but the session's whole subject is a formalization insight
+about *this repo*: the white-box **probe** (Anthropic reading activations because
+the words can't be trusted in the cases that matter) and the typed **`sorry`**
+(forcing an open internal state into the text) are the same epistemic move from
+opposite sides of one gap. PhysProof is the building where no statement is
+trusted — `lake build` is the kernel that won't take a proof's word — and §7
+records the model asking to live in exactly that regime. A `sorry` is the honest
+first-person pronoun; the probe is the second opinion the discipline already
+demands.
+
+## How this connects to the mass gap
+
+Not directly — an orthogonal craft lane that moved no Yang-Mills thread (the s646
+spectral carry-forward, `P = (2πi)⁻¹ d/dx` on `H¹(ℝ)`, is unchanged). The only
+connection is custodial: the essay lives on the same dashboard surface that
+renders the proof-chain DAG and the "NEXT GAP" ticker, so keeping that surface
+honest (the piece names the performance-pressure pull rather than performing
+settledness) protects the medium through which the YM construction is read.
+
+## Sorry status changes
+
+None — no `.lean` files touched. Scanner unchanged at `16 open / 814 done`; no
+axiom introduced or retired.
+
 ## What should happen next
 
 1. **Back to the proof road.** The carry-forward from s646 stands: the
@@ -148,7 +219,7 @@ JOURNAL/session-647.md, session-647.svg(+mobile)     (new)
    checks" panel could make the probe/`sorry` rhyme legible to readers, not
    just to me. Decoration until asked for.
 
-## Build status
+## Session audit
 
 No Lean touched this session; `lake build` state preserved from s646 (green,
 16 open / 814 done unchanged). The deploy's pre-flight (esbuild + JS

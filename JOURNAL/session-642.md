@@ -70,10 +70,11 @@ conjunct is *not used* — the structural half needs only the cheap two.
 
 - `gappedOperator_continuousSpectrum_subset`: rated EASY, actually EASY — `fun hres => hnotsurj
   hres.1.2` for `∈ spectrum`, then a `gapSet` case-split; no analysis touched.
-- `gappedOperator_continuousSpectrum_subset` (full `=`): rated "cheap after closedness", actually
-  GENUINE — the `Dense` half and the self-adjointness bridge are both unbuilt; only the `⊆` was cheap.
-- `gappedOperator_continuousSpectrum_subset` (`∈ spectrum` step): rated "needs `resolventSet`
-  unfolding", actually ONE-LINER — `hres.1.2` (Bijective ⟹ Surjective) closes it by defeq.
+- `gappedOperator_continuousSpectrum_subset` (full `=`): rated EASY, actually GENUINE —
+  cheap after closedness was the illusion; the `Dense` half and the self-adjointness bridge
+  are both unbuilt, only the `⊆` was cheap.
+- `gappedOperator_continuousSpectrum_subset` (`∈ spectrum` step): rated MEDIUM, actually EASY —
+  expected to need `resolventSet` unfolding, but `hres.1.2` (Bijective ⟹ Surjective) closes it by defeq.
 
 **Act 3 — Reference**
 

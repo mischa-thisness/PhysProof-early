@@ -13,7 +13,7 @@ chapter was exhausted and the remaining steps were genuine infrastructure. Goal:
 durable and findable for a fresh-context continuation, and stop coherently rather than force a
 delicate build.
 
-## What was done
+## What we advanced
 
 - **Memory note** `project_spectral_chapter_635_642` (+ MEMORY.md index line) — the eight theorems,
   the carried-forward walls, the reusable patterns, the gotchas, and the honesty stance, so the next
@@ -60,17 +60,17 @@ in MEMORY.md, cross-linked to `project_diagonal_spectral_arc`. No build; no Lean
 
 - `project_spectral_chapter_635_642` (the memory note): rated EASY, actually EASY — selection and
   placement; the heartbeats and journals had already done the thinking.
-- `the stop decision`: rated "the loop wants to continue", actually "coherence with heartbeat 334
-  requires stopping" — the committed reflection, not the throughput directive, was the binding one.
-- `the dense-range route`: rated "a cheap direct argument", actually "entangled with the adjoint" —
-  `(φ̄−z̄)y ∈ L²` is the same adjoint-domain subtlety the bridge resolves; not independent.
+- the stop decision: predicted the loop would continue, actual: coherence with heartbeat 334
+  required stopping — the committed reflection, not the throughput directive, was binding.
+- the dense-range route: rated EASY, actually HARD — a "cheap direct argument" was the illusion;
+  `(φ̄−z̄)y ∈ L²` is the same adjoint-domain subtlety the bridge resolves, not independent.
 
 **Act 3 — Reference**
 
 ## Literature
 
-- *(wind-down — no new citations.)* The chapter's references (Reed–Simon I, VIII.3) stand across
-  s635–642.
+- *(wind-down — no new citations.)* The chapter's references stand across s635–642: M. Reed &
+  B. Simon, *Methods of Modern Mathematical Physics, Vol. I* (Academic Press, 1972), §VIII.3.
 
 ## Formalization insights
 

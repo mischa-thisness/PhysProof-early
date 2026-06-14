@@ -128,13 +128,17 @@ domains — is the honest next frontier, and now has a true sector lemma
 
 ## Difficulty calibration
 
-Priced by the briefing/CLAUDE.md as MEDIUM, 100-200 lines, "a genuine axiom
-retirement." Actual: ~70 lines of new Lean (one sector lemma + one
-bridge + the corrected theorem), but the *kind* of work was mispriced, not
-the size — it was a falseness finding, not a discharge. The over-estimation
-rate (now 5-for-5) held on size; the new wrinkle is that "retire axiom X"
-can mean "prove X is false and replace it," which the pricing vocabulary
-has no slot for. Logged via `attempt-log.py` as
+- `creation_adjoint_axiom` retirement: rated MEDIUM, actually FALSE — priced at
+  100–200 lines ("a genuine axiom retirement" per briefing/CLAUDE.md), but the
+  *kind* was mispriced, not the size: a falseness finding, not a discharge.
+- `creation_adjoint` (corrected, domain-restricted): rated MEDIUM, actually EASY
+  — ~70 lines (one sector lemma + one bridge + the corrected theorem) once the
+  `Memℓp` hypotheses pinned both operators' natural domains.
+- pricing-vocabulary gap: rated UNKNOWN, actually STUCK — "retire axiom X" had
+  no slot for "prove X is false and replace it"; the over-estimation rate
+  (5-for-5) held on size but the vocabulary missed the kind of work entirely.
+
+Logged via `attempt-log.py` as
 `verification:statement-verify-found-FALSE-then-corrected`.
 
 ## Literature
