@@ -1,0 +1,37 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif">
+  <rect width="460" height="820" fill="#0d1117"/>
+  <text x="230" y="44" text-anchor="middle" font-size="22" fill="#e6edf3">Bosonic CCR</text>
+  <text x="230" y="74" text-anchor="middle" font-size="15" fill="#8b949e">proved on the finite-particle domain</text>
+  <text x="230" y="118" text-anchor="middle" font-size="20" fill="#50fa7b">[a(f), a†(g)] Ψ = ⟨f,g⟩ Ψ</text>
+  <text x="230" y="146" text-anchor="middle" font-size="13" font-style="italic" fill="#6e7681">for every finite-particle Ψ ∈ F₊(h)</text>
+
+  <!-- Layer 1 -->
+  <rect x="30" y="180" width="400" height="170" rx="8" fill="none" stroke="#d2a8ff" stroke-width="2"/>
+  <text x="230" y="212" text-anchor="middle" font-size="17" fill="#d2a8ff">1 · algebra on Sym[ℂ]ⁿ h</text>
+  <text x="230" y="248" text-anchor="middle" font-size="15" fill="#e6edf3">a†(g)·⊗v = ⊗(g, v)</text>
+  <text x="230" y="276" text-anchor="middle" font-size="15" fill="#e6edf3">a(f)·⊗k = Σⱼ⟨f,kⱼ⟩⊗(k∖kⱼ)</text>
+  <text x="230" y="308" text-anchor="middle" font-size="13" fill="#8b949e">j=0 gives ⟨f,g⟩; the rest</text>
+  <text x="230" y="328" text-anchor="middle" font-size="13" fill="#8b949e">cancels termwise (succ_succAbove_succ)</text>
+
+  <text x="230" y="378" text-anchor="middle" font-size="20" fill="#4a9eff">↓  lift</text>
+
+  <!-- Layer 2 -->
+  <rect x="30" y="396" width="400" height="170" rx="8" fill="none" stroke="#4a9eff" stroke-width="2"/>
+  <text x="230" y="428" text-anchor="middle" font-size="16" fill="#4a9eff">2 · Hilbert completion</text>
+  <text x="230" y="462" text-anchor="middle" font-size="15" fill="#e6edf3">a(f)ᴴ a†(g)ᴴ − a†(g)ᴴ a(f)ᴴ</text>
+  <text x="230" y="490" text-anchor="middle" font-size="15" fill="#e6edf3">= ⟨f,g⟩ on each sector</text>
+  <text x="230" y="522" text-anchor="middle" font-size="13" fill="#8b949e">Completion.induction_on + continuity</text>
+  <text x="230" y="542" text-anchor="middle" font-size="13" fill="#8b949e">(the creationH_adjoint s650 template)</text>
+
+  <text x="230" y="594" text-anchor="middle" font-size="20" fill="#3fb950">⊕  assemble</text>
+
+  <!-- Layer 3 -->
+  <rect x="30" y="612" width="400" height="170" rx="8" fill="none" stroke="#3fb950" stroke-width="2"/>
+  <text x="230" y="644" text-anchor="middle" font-size="17" fill="#3fb950">3 · F₊ = ℓ²(⊕ₙ Bⁿ)</text>
+  <text x="230" y="678" text-anchor="middle" font-size="14" fill="#e6edf3">finite support ⇒ Memℓp ⇒ good branch</text>
+  <text x="230" y="706" text-anchor="middle" font-size="14" fill="#e6edf3">each sector ⇒ the layer-2 identity</text>
+  <text x="230" y="738" text-anchor="middle" font-size="13" fill="#8b949e">a(f),a†(g) unbounded — dite…else 0;</text>
+  <text x="230" y="758" text-anchor="middle" font-size="13" fill="#8b949e">finite-particle Ψ keeps every branch good</text>
+
+  <text x="230" y="806" text-anchor="middle" font-size="13" fill="#ff7b72">replaces FALSE s239 ccr_axiom · no sorryAx</text>
+</svg>
