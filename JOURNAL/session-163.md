@@ -5,7 +5,7 @@ Create Lean skeleton files for the 7 missing quantum gravity theorem areas ident
 
 **Outcome:** 7 new files created (1865 lines), 17 pregeometry nodes (up from 10), dashboard sync restored.
 
-## What we built
+## What we advanced
 
 ### New skeleton files (all typecheck, 0 lint errors)
 - **SU2Irreps.lean** (239 lines) — `SpinLabel` type (twice-spin encoding), `triangleAdmissible`, `casimirEigenvalue`, `trivalentIntertwinerDim`. 10 inline proofs.
@@ -28,7 +28,7 @@ Create Lean skeleton files for the 7 missing quantum gravity theorem areas ident
 - Pushed 161 session journals to dashboard KV
 - Emitted 8 live feed events
 
-## What we learned
+## Formalization insights
 1. `make end` does NOT `git add` untracked files — new files must be explicitly staged before session close
 2. `omega` cannot see through `abbrev` types or handle `%` on Nat in many contexts — use `show` with explicit types, `native_decide` for concrete cases, or dedicated lemmas
 3. Lean 4's `simp only [defName]` does not unfold `def`s — use `unfold` or `delta` instead
@@ -39,7 +39,7 @@ Create Lean skeleton files for the 7 missing quantum gravity theorem areas ident
 - **New True placeholders:** 25 (open physics problems and missing Mathlib infrastructure)
 - **Proved inline:** ~20 (triangle admissibility, Casimir, area eigenvalue, CDT action, sprinkling causality)
 
-## References
+## Literature
 - Benincasa & Dowker, Phys. Rev. Lett. 104 (2010) 181301
 - Rideout & Sorkin, Phys. Rev. D 61 (2000) 024002
 - Rovelli & Smolin, Phys. Rev. D 52 (1995) 5743

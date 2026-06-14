@@ -24,15 +24,9 @@ No sorrys proved this session.
 
 ## Proof patterns discovered
 
-(no new patterns this session)
-
 ## Difficulty calibration
 
-(no calibration data this session)
-
 ## Literature
-
-(no proofs this session — no literature to cite)
 
 ## Formalization insights
 
@@ -53,8 +47,6 @@ No sorrys proved this session.
 
 
 ## How this connects to the mass gap
-
-(no progress toward mass gap this session)
 
 ## What should happen next
 

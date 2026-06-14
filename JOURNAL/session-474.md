@@ -31,21 +31,17 @@ session 475 starting
 
 ## Proof patterns discovered
 
-- courant_fischer_intermediate_k_axiom retirement scaffold landed: PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean (charter Layer 1). Main theore
-- ST-A8 scaffold landed: CourantFischerMinMax.lean (charter L1). Main theorem + induction-on-k structure; base case + step sorry with named plans. Full 
-- ST-A8 base case: next step is the inf-equality between courantFischerValue T 0 (⨅ over 1-dim Submodule, ⨆ over nonzero element of Rayleigh) and Mathli
-- Investigation pass on ST-A8 inf-equality: confirmed ⟪..., ...⟫_ℂ subscript is invalid (need _𝕜 + RCLike scope); documented closure plan with named lem
-- ST-A8 induction step structurally closed via Path C (eigenvectorBasis bypass). All recursion plumbing avoided — Mathlib's hasEigenvalue_eigenvalues pr
-- hCF closure path documented for next loop-Claude. Two sub-pieces needed: (1) rayleighQuotient_eigenvectorBasis_decomp — for x = Σ cⱼ bⱼ via Orthonorma
-- finrank_span_bottom_eigenvectors: witness-subspace dim sub-helper landed sorry-free (f70daa3e8). Anchors the ≤ direction of the hCF inf-equality.
+- `courant_fischer_intermediate_k_axiom` retirement scaffold landed: `PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean` (charter Layer 1). Main theore
+- ST-A8 scaffold landed: `CourantFischerMinMax.lean` (charter L1). Main theorem + induction-on-k structure; base case + step sorry with named plans. Full 
+- ST-A8 base case: next step is the inf-equality between `courantFischerValue T 0` (⨅ over 1-dim `Submodule`, ⨆ over nonzero element of Rayleigh) and Mathli
+- Investigation pass on ST-A8 inf-equality: confirmed `⟪..., ...⟫_ℂ` subscript is invalid (need `_𝕜` + `RCLike` scope); documented closure plan with named lem
+- ST-A8 induction step structurally closed via Path C (`eigenvectorBasis` bypass). All recursion plumbing avoided — Mathlib's `hasEigenvalue_eigenvalues` pr
+- `hCF` closure path documented for next loop-Claude. Two sub-pieces needed: (1) `rayleighQuotient_eigenvectorBasis_decomp` — for x = Σ cⱼ bⱼ via Orthonorma
+- `finrank_span_bottom_eigenvectors`: witness-subspace dim sub-helper landed sorry-free (f70daa3e8). Anchors the ≤ direction of the `hCF` inf-equality.
 
 ## Difficulty calibration
 
-(no calibration data this session)
-
 ## Literature
-
-(no proofs this session — no literature to cite)
 
 ## Formalization insights
 
@@ -123,8 +119,6 @@ session 475 starting
 
 
 ## How this connects to the mass gap
-
-(no progress toward mass gap this session)
 
 ## What should happen next
 

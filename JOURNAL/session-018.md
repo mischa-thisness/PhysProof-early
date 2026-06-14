@@ -7,9 +7,9 @@ Resolve sorrys across multiple independent files using 7 parallel subagents.
 - **Semigroup.lean**: `generator.zero_mem'`, `add_mem'`, `smul_mem'` — generator domain is a proper Submodule
 - **Maxwell.lean**: `maxwellBianchi` — Bianchi identity ∂_[μ F_νρ] = 0 via Schwarz theorem
 - **Hamiltonian.lean**: `hamiltonian_energy_conservation` — dH/dt = 0 on Hamilton flows via chain rule
-- **SchrodingerEquation.lean**: `schrodinger_unitarity` — ‖U(t)ψ‖ = 1 via adjoint_inner_left
+- **SchrodingerEquation.lean**: `schrodinger_unitarity` — ‖U(t)ψ‖ = 1 via `adjoint_inner_left`
 - **MatrixLieGroup.lean**: `killingForm` definition (2n·Re(Tr(XY))) + `killingForm_negative_definite` proof
-- **GapDetector.lean**: `parse_unary` via native_decide
+- **GapDetector.lean**: `parse_unary` via `native_decide`
 
 ## What I advanced but didn't complete
 - **Noether.lean**: `time_translation_implies_energy_conservation` — algebraic core proved (E-L cancellation), 3 regularity sorrys remain (differentiability of momentum, velocity, chain rule for L)
@@ -26,10 +26,10 @@ Resolve sorrys across multiple independent files using 7 parallel subagents.
 
 ## What worked / what didn't
 - **Worked**: 7 parallel agents across independent files — all 7 completed, 6 fully proved, 1 partial
-- **Worked**: native_decide for parse_unary — kernel evaluates concrete BF parser roundtrip
-- **Worked**: Schwarz theorem (isSymmSndFDerivAt) for maxwellBianchi
-- **Worked**: adjoint_inner_left + nlinarith for unitarity proof
-- **Worked**: Matrix.trace_mul_conjTranspose_self_eq_zero_iff for Killing form negative definiteness
+- **Worked**: `native_decide` for `parse_unary` — kernel evaluates concrete BF parser roundtrip
+- **Worked**: Schwarz theorem (`isSymmSndFDerivAt`) for `maxwellBianchi`
+- **Worked**: `adjoint_inner_left` + `nlinarith` for unitarity proof
+- **Worked**: `Matrix.trace_mul_conjTranspose_self_eq_zero_iff` for Killing form negative definiteness
 - **Lesson**: Hamiltonian energy conservation needed explicit Differentiable hypotheses — isHamiltonFlow only gives pointwise deriv equalities, not differentiability
 - **Lesson**: Noether energy conservation: algebraic cancellation is easy, but Lean needs explicit regularity proofs for chain rule — the analysis plumbing is harder than the physics
 
@@ -39,7 +39,7 @@ Resolve sorrys across multiple independent files using 7 parallel subagents.
 - Killing form sign: standard convention is κ(X,Y) = 2n·Tr(XY) for su(n), NOT -2n — gives negative definiteness since Tr(X²) ≤ 0 for skew-Hermitian
 - `fderiv_clm_apply` is the key lemma for differentiating CLM application (used in Maxwell Bianchi)
 
-## Next session should
+## What should happen next
 1. Close Adjoint.lean (3 sorrys: adjoint def, hellinger_toeplitz, le_adjoint_adjoint)
 2. Close Spectrum.lean resolventSet_isOpen (last sorry in a 95% file)
 3. Fill Semigroup.lean generator.toFun and domain_dense (now that submodule sorrys are done)

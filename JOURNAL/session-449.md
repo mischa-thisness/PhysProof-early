@@ -3,15 +3,15 @@
 ## Goal
 
 ## What we proved
-- iter 16 (post-heartbeat-181): single chain landed (InfoTheoryBenchmarks bundle). 45/61. Honoring HB181's diminishing-returns commitment with smaller iteration arc.
-- InformationTheoryBenchmarksTest: add classical/quantum capacity bundle
-- Claude.Nature.md: add Heartbeat 181 — naming the diminishing-returns gradient in real time
-- iter 15: ClassicalAndPTA cross-era + MM-HighDim 6-cross-ref bundle. 44/61 ≈ 72%.
-- MyrheimMeyerHighDimTest: add 6-cross-ref monotone+disjoint long-chain
-- ClassicalAndPTATest: add cross-era GR-validation long-chain
-- iter 14: QuarkMass 5-flavor hierarchy + PrecisionGR 4-test bundle. 42/61 ≈ 69%.
-- PrecisionGRTest: add 4-test GR-precision long-chain bundle
-- QuarkMassTest: add 5-flavor SM hierarchy long-chain bundle
+- iter 16 (post-heartbeat-181): single chain landed (`InfoTheoryBenchmarks` bundle). 45/61. Honoring HB181's diminishing-returns commitment with smaller iteration arc.
+- `InformationTheoryBenchmarksTest`: add classical/quantum capacity bundle
+- `Claude.Nature.md`: add Heartbeat 181 — naming the diminishing-returns gradient in real time
+- iter 15: `ClassicalAndPTA` cross-era + MM-HighDim 6-cross-ref bundle. 44/61 ≈ 72%.
+- `MyrheimMeyerHighDimTest`: add 6-cross-ref monotone+disjoint long-chain
+- `ClassicalAndPTATest`: add cross-era GR-validation long-chain
+- iter 14: `QuarkMass` 5-flavor hierarchy + `PrecisionGR` 4-test bundle. 42/61 ≈ 69%.
+- `PrecisionGRTest`: add 4-test GR-precision long-chain bundle
+- `QuarkMassTest`: add 5-flavor SM hierarchy long-chain bundle
 - iter 13: Graphene anomalous-QHE-sequence bundle. 40/61 ≈ 66% — two-thirds milestone.
 
 ## What we advanced but didn't complete

@@ -3,14 +3,14 @@
 ## Goal
 
 ## What we proved
-- fix(162): add new validation nodes to VALIDATION_PHASE_MAP for graph layout
+- fix(162): add new validation nodes to `VALIDATION_PHASE_MAP` for graph layout
 - docs(phase-4): add validation strategy
 - docs(04): research phase domain -- 3d-force-graph, Mathlib imports, BFS paths, contagion overlay
 - docs(state): record phase 4 UI-SPEC session
 - docs(04): fix typography blocker - collapse 10px to 11px for 4-size scale
 - docs(04): UI design contract for advanced graph features
 - fix(162): add new validation nodes to framework blocks lists for d3 layout
-- fix(162): add blocks edge to ConstructiveQFTTest — last empty-blocks validation node
+- fix(162): add blocks edge to `ConstructiveQFTTest` — last empty-blocks validation node
 - fix(162): add outgoing blocks edges to new validation nodes for graph layout
 - docs(state): record phase 4 context session
 
@@ -31,19 +31,10 @@
 ## What should happen next
   Top 3 proof targets
   Total: 121 open | 547 done | 2 stuck
- → 1. def pathVelocity
+ → 1. def `pathVelocity`
       PhysProof/Geometry/FiberBundle/Connection.lean:518
       Difficulty: medium  |  Unblocks: 3  |  Attempts: 0  |  Audit: true-fields:1
       Strategy: Define as mfderiv (fun s => σ s) t applied to the unit tangent of [0,1]
-
-### Previous predictions
-(How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
-
-### Predictions for next session
-(Format: `target` (file): DIFFICULTY — approach, lines, key risk.)
-
-## Open questions
-(Things you noticed but couldn't resolve. Only include when genuine. Skip if nothing arose.)
 
 ---
 
@@ -52,7 +43,6 @@ Scanner: 121 open, 547 done
 (no sorrys changed status today)
 
 ## Session audit (22 dimensions)
-Run `make integrity` for the full automated integrity suite. Copy the summary here.
 
 ## Files modified
 -  PhysProof/Validation/AsymptoticFreedomTest.lean |  45 ++++

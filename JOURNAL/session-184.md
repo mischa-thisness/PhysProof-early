@@ -17,8 +17,8 @@ Mixed session: dashboard infrastructure (AS7341 sensor, inverter daemon), spectr
 
 ## What worked / what didn't
 - PVM integral norm bound followed the monotone-bounded-Cauchy pattern (session pattern #1)
-- scanBody_inputBuf_ext used structure extensionality via mk.injEq (session pattern #3)
-- Attempting freeScalarField_massGap exposed deep dependency chain: needs Fock space + Wightman + spectral condition, all partially sorry'd
+- `scanBody_inputBuf_ext` used structure extensionality via `mk.injEq` (session pattern #3)
+- Attempting `freeScalarField_massGap` exposed deep dependency chain: needs Fock space + Wightman + spectral condition, all partially sorry'd
 
 ## Difficulty calibration
 - `norm_integralBounded_le`: rated hard, actually medium — clean application of existing PVM patterns
