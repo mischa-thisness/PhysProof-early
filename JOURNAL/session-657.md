@@ -61,15 +61,14 @@ Both: zero `sorry`, axioms `[propext, Classical.choice, Quot.sound]` only (verif
   then forces `a := S` without needing to know the producer's binder name.
 
 ## Difficulty calibration
-- `proj_pair_add`: rated "single-session but fiddly, NOT the safe pick" (s655 recon), actually
-  MEDIUM-but-clean — the `interval_cases` discharge made the feared `Pairwise`-disjoint bookkeeping
-  routine; one build cycle (the `notMem_empty` rename) to green.
+- `proj_pair_add`: rated MEDIUM, actually MEDIUM — the s655 recon called it "fiddly, not the safe
+  pick", but `interval_cases` made the feared `Pairwise`-disjoint bookkeeping routine; one build cycle
+  (the `notMem_empty` rename) to green.
 - `proj_compl`: rated EASY, actually EASY — one build cycle (the `disjoint_compl_right` binder-name
   fix); the `id.toClm = ContinuousLinearMap.id` reduction is a clean `simp only`.
-- `proj_finite_sum` (reused, not new): rated "drop-in engine", actually "engine + a real instantiation
-  tax" — applying it cost the family discharge (`hf_tail`/`hf_disj`/`hunion`), ~30 of `proj_pair_add`'s
-  45 lines. The σ-additivity engine is the right primitive; the work lives in building the padded
-  family, not in the limit argument.
+- `proj_finite_sum`: rated EASY, actually MEDIUM — reusing the σ-additivity engine cost the family
+  discharge (`hf_tail`/`hf_disj`/`hunion`), ~30 of `proj_pair_add`'s 45 lines. The engine is the right
+  primitive; the work lives in building the padded family, not in the limit argument.
 
 ## Literature
 **Projection-valued measures and the spectral theorem** — the PVM (resolution of the identity)
