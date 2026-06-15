@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-14T18:41:54.898890",
+  "generated": "2026-06-14T19:10:28.141045",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -23046,6 +23046,71 @@
       "session": 655,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the curated-seed + in-scan-discovery hybrid.** The self-test fixture's totalised op",
+      "session": 656,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the live run is itself a result.** 0/166 \u2014 the false-axiom class is fully cleared",
+      "session": 656,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Verified: the fraud corpus is excluded from the census.** `.sorry-db` has 0 `HonestyFraudCorpus`",
+      "session": 656,
+      "heading": "What worked",
+      "sorry_refs": [
+        ".sorry-db",
+        "HonestyFraudCorpus"
+      ]
+    },
+    {
+      "description": "**Considered and deferred: a REVIEW-severity fixture.** The self-test checks flagged *names*, not",
+      "session": 656,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Conservative-by-design tradeoff:** the equation test scans the whole axiom statement, so an axiom",
+      "session": 656,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*(detector/tooling patterns \u2014 reusable)*",
+      "session": 656,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Self-test the discovery path, not just the seed.** When a detector has both a curated allowlist",
+      "session": 656,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A clean live run is a documented result.** For a *guard* detector (vs. a cleanup detector), 0",
+      "session": 656,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Reuse the canonical decl regex + detector skeleton.** `_lean_decl_re.AXIOM_LINE_RE` (catches",
+      "session": 656,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "_lean_decl_re.AXIOM_LINE_RE"
+      ]
+    },
+    {
+      "description": "*bodies*, and an axiom has none. The project's own audits named this (\"an axiom is the blindest spot",
+      "session": 656,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -25689,6 +25754,16 @@
       "type": "pattern",
       "context": "655",
       "description": "pattern: 'name the promised-but-unstated content'. The chapter says 'purely continuous spectrum' in 8 docstrings but never STATED \u03c3=\u03c3_c. Recon found the prose-vs-formalized gap; the lemma captures exactly the advertised fact. Same lever as essRange_isClosed (s620)."
+    },
+    {
+      "type": "strategy",
+      "context": "session_656",
+      "description": "session 656: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "axiom-gate",
+      "description": "live run: 0 totalised-operator-identity axioms / 166 scanned. The false-axiom class (ccr/car/creation_adjoint) is fully cleared \u2014 they're all theorems now. So the gate isn't a cleanup tool, it's a GUARD: it stands watch so the next one can't be asserted silently. Self-test exercises the discovery pa"
     }
   ],
   "effectiveness": [
@@ -30252,10 +30327,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3158,
+    "journal_insights": 3168,
     "successful_attempts": 310,
     "failed_attempts": 41,
-    "activity_events": 36,
+    "activity_events": 38,
     "effectiveness_scored": 303
   },
   "by_module": {

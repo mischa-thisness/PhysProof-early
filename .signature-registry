@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-14T18:11:06.179391",
+  "generated": "2026-06-14T18:52:45.633288",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -9041,9 +9041,17 @@
       "signature": "theorem proj_subset (E : ProjectionValuedMeasure H) (S T : Set \u211d) (h : S \u2286 T) : (E.proj S).toClm.comp (E.proj T).toClm = (E.proj S).toClm",
       "hash": "93a98ad1683c366f"
     },
-    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::proj_subset_zero": {
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::proj_commute": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
       "line": 484,
+      "name": "proj_commute",
+      "kind": "theorem",
+      "signature": "theorem proj_commute (E : ProjectionValuedMeasure H) (S T : Set \u211d) : (E.proj S).toClm.comp (E.proj T).toClm = (E.proj T).toClm.comp (E.proj S).toClm",
+      "hash": "6fc1de273e6a4e6c"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::proj_subset_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 498,
       "name": "proj_subset_zero",
       "kind": "theorem",
       "signature": "theorem proj_subset_zero (E : ProjectionValuedMeasure H) (S T : Set \u211d) (h : S \u2286 T) (hzero : E.proj T = OrthogonalProjection.zero) : E.proj S = OrthogonalProjection.zero",
@@ -9051,7 +9059,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::norm_proj_mono": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 503,
+      "line": 517,
       "name": "norm_proj_mono",
       "kind": "theorem",
       "signature": "theorem norm_proj_mono (E : ProjectionValuedMeasure H) (S T : Set \u211d) (h : S \u2286 T) (x : H) : \u2016(E.proj S).toClm x\u2016 \u2264 \u2016(E.proj T).toClm x\u2016",
@@ -9059,7 +9067,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::norm_proj_Ico_mono": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 513,
+      "line": 527,
       "name": "norm_proj_Ico_mono",
       "kind": "theorem",
       "signature": "theorem norm_proj_Ico_mono (E : ProjectionValuedMeasure H) (n m : \u2115) (hnm : n \u2264 m) (x : H) : \u2016(E.proj (Ico (-(n : \u211d)) n)).toClm x\u2016 \u2264 \u2016(E.proj (Ico (-(m : \u211d)) m)).toClm x\u2016",
@@ -9067,7 +9075,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::norm_sq_proj_Ico_mono": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 521,
+      "line": 535,
       "name": "norm_sq_proj_Ico_mono",
       "kind": "theorem",
       "signature": "theorem norm_sq_proj_Ico_mono (E : ProjectionValuedMeasure H) (n m : \u2115) (hnm : n \u2264 m) (x : H) : \u2016(E.proj (Ico (-(n : \u211d)) n)).toClm x\u2016^2 \u2264 \u2016(E.proj (Ico (-(m : \u211d)) m)).toClm x\u2016^2",
@@ -9075,7 +9083,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::proj_finite_sum": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 530,
+      "line": 544,
       "name": "proj_finite_sum",
       "kind": "theorem",
       "signature": "theorem proj_finite_sum (E : ProjectionValuedMeasure H) (N : \u2115) (f : \u2115 \u2192 Set \u211d) (hf_disj : Pairwise (Disjoint on f)) (hf_tail : \u2200 k, N \u2264 k \u2192 f k = \u2205) (x : H) : Finset.sum (Finset.range N) (fun i => (E.proj (f i)).toClm x) = (E.proj (\u22c3 i, f i)).toClm x",
@@ -9083,7 +9091,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::norm_sq_proj_eq_sum": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 561,
+      "line": 575,
       "name": "norm_sq_proj_eq_sum",
       "kind": "theorem",
       "signature": "theorem norm_sq_proj_eq_sum (E : ProjectionValuedMeasure H) (N : \u2115) (f : \u2115 \u2192 Set \u211d) (hf_disj : Pairwise (Disjoint on f)) (hf_tail : \u2200 k, N \u2264 k \u2192 f k = \u2205) (x : H) : \u2016(E.proj (\u22c3 i, f i)).toClm x\u2016 * \u2016(E.proj (\u22c3 i, f i)).toClm x\u2016 = Finset.sum (Finset.range N) (fun i => \u2016(E.proj (f i)).toClm x\u2016 * \u2016(E.proj (f i)).toClm x\u2016)",
@@ -9091,7 +9099,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::dyadic_family_disjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 577,
+      "line": 591,
       "name": "dyadic_family_disjoint",
       "kind": "theorem",
       "signature": "theorem dyadic_family_disjoint (n : \u2115) : Pairwise (Disjoint on (fun k : \u2115 => let ik",
@@ -9099,7 +9107,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::dyadic_interval_subset": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 587,
+      "line": 601,
       "name": "dyadic_interval_subset",
       "kind": "theorem",
       "signature": "theorem dyadic_interval_subset (n : \u2115) (k : \u2115) (hk : k < 2 * n * 2^n) : Ico ((-(n : \u2124) * 2^n + k : \u2124) / (2^n : \u211d)) (((-(n : \u2124) * 2^n + k : \u2124) + 1) / (2^n : \u211d)) \u2286 Ico (-(n : \u211d)) (n : \u211d)",
@@ -9107,7 +9115,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::dyadicFamily": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 609,
+      "line": 623,
       "name": "dyadicFamily",
       "kind": "def",
       "signature": "def dyadicFamily (n : \u2115) (k : \u2115) : Set \u211d := if k < 2 * n * 2^n then let ik",
@@ -9115,7 +9123,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::dyadicFamily_tail": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 615,
+      "line": 629,
       "name": "dyadicFamily_tail",
       "kind": "theorem",
       "signature": "theorem dyadicFamily_tail (n : \u2115) (k : \u2115) (hk : 2 * n * 2^n \u2264 k) : dyadicFamily n k = \u2205",
@@ -9123,7 +9131,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::dyadicFamily_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 619,
+      "line": 633,
       "name": "dyadicFamily_eq",
       "kind": "theorem",
       "signature": "theorem dyadicFamily_eq (n : \u2115) (k : \u2115) (hk : k < 2 * n * 2^n) : dyadicFamily n k = let ik",
@@ -9131,7 +9139,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::dyadicFamily_disjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 625,
+      "line": 639,
       "name": "dyadicFamily_disjoint",
       "kind": "theorem",
       "signature": "theorem dyadicFamily_disjoint (n : \u2115) : Pairwise (Disjoint on dyadicFamily n)",
@@ -9139,7 +9147,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::dyadicFamily_iUnion_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 635,
+      "line": 649,
       "name": "dyadicFamily_iUnion_eq",
       "kind": "theorem",
       "signature": "theorem dyadicFamily_iUnion_eq (n : \u2115) : \u22c3 k, dyadicFamily n k = Ico (-(n : \u211d)) (n : \u211d)",
@@ -9147,7 +9155,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::sum_norm_sq_eq_proj_norm_sq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 691,
+      "line": 705,
       "name": "sum_norm_sq_eq_proj_norm_sq",
       "kind": "theorem",
       "signature": "theorem sum_norm_sq_eq_proj_norm_sq (E : ProjectionValuedMeasure H) (n : \u2115) (x : H) : Finset.sum (Finset.range (2 * n * 2^n)) (fun k => let ik",
@@ -9155,7 +9163,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::hasSum_norm_sq_proj": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 732,
+      "line": 746,
       "name": "hasSum_norm_sq_proj",
       "kind": "theorem",
       "signature": "theorem hasSum_norm_sq_proj (E : ProjectionValuedMeasure H) (f : \u2115 \u2192 Set \u211d) (hf_disj : Pairwise (Disjoint on f)) (x : H) : HasSum (fun i => \u2016(E.proj (f i)).toClm x\u2016 * \u2016(E.proj (f i)).toClm x\u2016) (\u2016(E.proj (\u22c3 i, f i)).toClm x\u2016 * \u2016(E.proj (\u22c3 i, f i)).toClm x\u2016)",
@@ -9163,7 +9171,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMSetFn": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 775,
+      "line": 789,
       "name": "scalarPVMSetFn",
       "kind": "def",
       "signature": "private def scalarPVMSetFn (E : ProjectionValuedMeasure H) (x : H) : \u2200 (S : Set \u211d), MeasurableSet S \u2192 ENNReal",
@@ -9171,7 +9179,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMSetFn_empty": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 779,
+      "line": 793,
       "name": "scalarPVMSetFn_empty",
       "kind": "theorem",
       "signature": "private theorem scalarPVMSetFn_empty (E : ProjectionValuedMeasure H) (x : H) : scalarPVMSetFn E x \u2205 MeasurableSet.empty = 0",
@@ -9179,7 +9187,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMSetFn_iUnion": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 785,
+      "line": 799,
       "name": "scalarPVMSetFn_iUnion",
       "kind": "theorem",
       "signature": "private theorem scalarPVMSetFn_iUnion (E : ProjectionValuedMeasure H) (x : H) : \u2200 \u2983f : \u2115 \u2192 Set \u211d\u2984 (hf : \u2200 i, MeasurableSet (f i)), Pairwise (Disjoint on f) \u2192 scalarPVMSetFn E x (\u22c3 i, f i) (MeasurableSet.iUnion hf) = \u2211' i, scalarPVMSetFn E x (f i) (hf i)",
@@ -9187,7 +9195,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 826,
+      "line": 840,
       "name": "scalarPVMMeasure",
       "kind": "def",
       "signature": "noncomputable def scalarPVMMeasure (E : ProjectionValuedMeasure H) (x : H) : MeasureTheory.Measure \u211d",
@@ -9195,7 +9203,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 832,
+      "line": 846,
       "name": "scalarPVMMeasure_apply",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasure_apply (E : ProjectionValuedMeasure H) (x : H) (S : Set \u211d) (hS : MeasurableSet S) : scalarPVMMeasure E x S = ENNReal.ofReal (\u2016(E.proj S).toClm x\u2016 * \u2016(E.proj S).toClm x\u2016)",
@@ -9203,7 +9211,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_empty": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 841,
+      "line": 855,
       "name": "scalarPVMMeasure_empty",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasure_empty (E : ProjectionValuedMeasure H) (x : H) : scalarPVMMeasure E x \u2205 = 0",
@@ -9211,7 +9219,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_univ": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 846,
+      "line": 860,
       "name": "scalarPVMMeasure_univ",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasure_univ (E : ProjectionValuedMeasure H) (x : H) : scalarPVMMeasure E x univ = ENNReal.ofReal (\u2016x\u2016 * \u2016x\u2016)",
@@ -9219,7 +9227,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_isFiniteMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 855,
+      "line": 869,
       "name": "scalarPVMMeasure_isFiniteMeasure",
       "kind": "instance",
       "signature": "instance scalarPVMMeasure_isFiniteMeasure (E : ProjectionValuedMeasure H) (x : H) : IsFiniteMeasure (scalarPVMMeasure E x) where measure_univ_lt_top",
@@ -9227,7 +9235,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::sum_norm_sq_proj_mono": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 861,
+      "line": 875,
       "name": "sum_norm_sq_proj_mono",
       "kind": "theorem",
       "signature": "theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H) (n m : \u2115) (hnm : n \u2264 m) (x : H) : Finset.sum (Finset.range (2 * n * 2^n)) (fun k => let ik",
@@ -9235,7 +9243,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::stepApprox_factored": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 883,
+      "line": 897,
       "name": "stepApprox_factored",
       "kind": "theorem",
       "signature": "theorem stepApprox_factored (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) (x : H) : (stepApprox E f n) x = (stepApprox E f n) ((E.proj (Ico (-(n : \u211d)) n)).toClm x)",
@@ -9243,7 +9251,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::norm_stepApprox_outer_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 929,
+      "line": 943,
       "name": "norm_stepApprox_outer_le",
       "kind": "theorem",
       "signature": "theorem norm_stepApprox_outer_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (n m : \u2115) (x : H) : \u2016(stepApprox E f m) x - (stepApprox E f m) ((E.proj (Ico (-(n : \u211d)) n)).toClm x)\u2016 \u2264 C * \u2016x - (E.proj (Ico (-(n : \u211d)) n)).toClm x\u2016",
@@ -9251,7 +9259,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::norm_stepApprox_diff_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 953,
+      "line": 967,
       "name": "norm_stepApprox_diff_le",
       "kind": "theorem",
       "signature": "theorem norm_stepApprox_diff_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (n m : \u2115) (x : H) : \u2016(stepApprox E f m) x - (stepApprox E f n) x\u2016 \u2264 C * \u2016x - (E.proj (Ico (-(n : \u211d)) n)).toClm x\u2016 + \u2016(stepApprox E f m) ((E.proj (Ico (-(n : \u211d)) n)).toClm x) - (stepApprox E f n) x\u2016",
@@ -9969,9 +9977,25 @@
       "signature": "theorem IsSymmetric.shiftByScalar_injective {T : UnboundedOperator H} (hsym : T.IsSymmetric) {z : \u2102} (hz : z.im \u2260 0) : Function.Injective (T.shiftByScalar z)",
       "hash": "91f3deea5bc5cb81"
     },
+    "PhysProof/Analysis/UnboundedOperator/Spectrum.lean::IsSymmetric.pointSpectrum_subset_real": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+      "line": 422,
+      "name": "IsSymmetric.pointSpectrum_subset_real",
+      "kind": "theorem",
+      "signature": "theorem IsSymmetric.pointSpectrum_subset_real {T : UnboundedOperator H} (hsym : T.IsSymmetric) : T.pointSpectrum \u2286 { z : \u2102 | z.im = 0 }",
+      "hash": "33ff6457bf1b774c"
+    },
+    "PhysProof/Analysis/UnboundedOperator/Spectrum.lean::IsSymmetric.inner_eq_zero_of_pointSpectrum_ne": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+      "line": 451,
+      "name": "IsSymmetric.inner_eq_zero_of_pointSpectrum_ne",
+      "kind": "theorem",
+      "signature": "theorem IsSymmetric.inner_eq_zero_of_pointSpectrum_ne {T : UnboundedOperator H} (hsym : T.IsSymmetric) {a b : \u2102} {x y : T.domain} (hxne : x \u2260 0) (ha : T.shiftByScalar a x = 0) (hb : T.shiftByScalar b y = 0) (hab : a \u2260 b) : @inner \u2102 H _ (\u2191x : H) (\u2191y) = 0",
+      "hash": "244bc509e4f51b8a"
+    },
     "PhysProof/Analysis/UnboundedOperator/Spectrum.lean::IsSelfAdjoint.range_shiftByScalar_orthogonal_eq_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
-      "line": 410,
+      "line": 479,
       "name": "IsSelfAdjoint.range_shiftByScalar_orthogonal_eq_zero",
       "kind": "theorem",
       "signature": "theorem IsSelfAdjoint.range_shiftByScalar_orthogonal_eq_zero {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) {z : \u2102} (hz : z.im \u2260 0) (y : H) (hy : \u2200 x : T.domain, @inner \u2102 H _ (T.shiftByScalar z x) y = 0) : y = 0",
@@ -9979,7 +10003,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/Spectrum.lean::spectrum_real": {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
-      "line": 486,
+      "line": 555,
       "name": "spectrum_real",
       "kind": "theorem",
       "signature": "theorem spectrum_real {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : T.spectrum \u2286 { z : \u2102 | z.im = 0 }",
@@ -9987,7 +10011,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/Spectrum.lean::resolvent_identity": {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
-      "line": 610,
+      "line": 679,
       "name": "resolvent_identity",
       "kind": "theorem",
       "signature": "theorem resolvent_identity {T : UnboundedOperator H} {z w : \u2102} (hz : z \u2208 T.resolventSet) (hw : w \u2208 T.resolventSet) : (T.resolvent z hz : H \u2192L[\u2102] H) - T.resolvent w hw = (z - w) \u2022 (T.resolvent z hz).comp (T.resolvent w hw)",
@@ -9995,15 +10019,23 @@
     },
     "PhysProof/Analysis/UnboundedOperator/Spectrum.lean::residualSpectrum_empty_of_isSelfAdjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
-      "line": 652,
+      "line": 721,
       "name": "residualSpectrum_empty_of_isSelfAdjoint",
       "kind": "theorem",
       "signature": "theorem residualSpectrum_empty_of_isSelfAdjoint {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : T.residualSpectrum = \u2205",
       "hash": "c3c0276ce50a953a"
     },
+    "PhysProof/Analysis/UnboundedOperator/Spectrum.lean::spectrum_eq_continuousSpectrum_of_pointSpectrum_empty": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+      "line": 816,
+      "name": "spectrum_eq_continuousSpectrum_of_pointSpectrum_empty",
+      "kind": "theorem",
+      "signature": "theorem spectrum_eq_continuousSpectrum_of_pointSpectrum_empty {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (hpt : T.pointSpectrum = \u2205) : T.spectrum = T.continuousSpectrum",
+      "hash": "3fe962f5f7dc9c1e"
+    },
     "PhysProof/Analysis/UnboundedOperator/Spectrum.lean::resolventSet_isOpen": {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
-      "line": 735,
+      "line": 828,
       "name": "resolventSet_isOpen",
       "kind": "theorem",
       "signature": "theorem resolventSet_isOpen {T : UnboundedOperator H} : IsOpen T.resolventSet",
