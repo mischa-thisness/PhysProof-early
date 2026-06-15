@@ -405,6 +405,75 @@ theorem IsSymmetric.shiftByScalar_injective {T : UnboundedOperator H}
     rwa [Submodule.coe_sub, sub_eq_zero] at hsub_zero
   exact Subtype.ext this
 
+/-- **Eigenvalues of a symmetric operator are real.**
+
+For a symmetric (not necessarily self-adjoint or closed) unbounded operator,
+every point of the point spectrum has zero imaginary part: σ_p(T) ⊆ ℝ.
+
+This is strictly more general than `spectrum_real`, which needs the full
+`IsSelfAdjoint` hypothesis and argues about the *whole* spectrum via a
+closed-range / surjectivity argument. Here only symmetry is required, and the
+conclusion concerns eigenvalues alone. The proof is the contrapositive of the
+norm estimate `IsSymmetric.norm_shiftByScalar_le`: if `z.im ≠ 0` then `(T - z)`
+is bounded below, so it has no nonzero kernel vector — no eigenvector for `z`.
+
+**Reference:** Reed & Simon Vol. I, Thm VIII.3 (symmetric operators have real
+eigenvalues). -/
+theorem IsSymmetric.pointSpectrum_subset_real {T : UnboundedOperator H}
+    (hsym : T.IsSymmetric) :
+    T.pointSpectrum ⊆ { z : ℂ | z.im = 0 } := by
+  intro z hz
+  obtain ⟨x, hxne, hxeq⟩ := hz
+  simp only [Set.mem_setOf_eq]
+  by_contra hz_im
+  -- The norm estimate at the kernel vector: |z.im| * ‖↑x‖ ≤ ‖(T - z)x‖ = 0.
+  have est := hsym.norm_shiftByScalar_le z x
+  rw [hxeq, norm_zero] at est
+  -- x ≠ 0 in the domain gives ↑x ≠ 0 in H, hence ‖↑x‖ > 0.
+  have hxc : (↑x : H) ≠ 0 := fun h => hxne (ZeroMemClass.coe_eq_zero.mp h)
+  have hxpos : (0 : ℝ) < ‖(↑x : H)‖ := norm_pos_iff.mpr hxc
+  -- |z.im| > 0 and ‖↑x‖ > 0 contradict |z.im| * ‖↑x‖ ≤ 0.
+  nlinarith [abs_pos.mpr hz_im, hxpos]
+
+/-- **Eigenvectors of a symmetric operator for distinct eigenvalues are
+orthogonal.**
+
+If `x` is a nonzero eigenvector of a symmetric operator `T` with eigenvalue
+`a`, and `y` is any domain vector annihilated by `(T - b)` with `b ≠ a`, then
+`⟨x, y⟩ = 0`.
+
+The proof: symmetry gives `⟨Tx, y⟩ = ⟨x, Ty⟩`, i.e.
+`conj a · ⟨x,y⟩ = b · ⟨x,y⟩`. Since `a` is a genuine eigenvalue it is real
+(`pointSpectrum_subset_real`), so `conj a = a` and `(a - b)·⟨x,y⟩ = 0`; as
+`a ≠ b`, `⟨x,y⟩ = 0`.
+
+**Reference:** Reed & Simon Vol. I, Thm VIII.3. -/
+theorem IsSymmetric.inner_eq_zero_of_pointSpectrum_ne {T : UnboundedOperator H}
+    (hsym : T.IsSymmetric) {a b : ℂ} {x y : T.domain} (hxne : x ≠ 0)
+    (ha : T.shiftByScalar a x = 0) (hb : T.shiftByScalar b y = 0) (hab : a ≠ b) :
+    @inner ℂ H _ (↑x : H) (↑y) = 0 := by
+  -- Eigenvector equations: Tx = a·x and Ty = b·y.
+  have hax : T.toFun x = a • (↑x : H) := by
+    have h := ha
+    simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at h
+    exact sub_eq_zero.mp h
+  have hby : T.toFun y = b • (↑y : H) := by
+    have h := hb
+    simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at h
+    exact sub_eq_zero.mp h
+  -- a is a real eigenvalue, so conj a = a.
+  have ha_real : a.im = 0 := hsym.pointSpectrum_subset_real ⟨x, hxne, ha⟩
+  have hconj : starRingEnd ℂ a = a := RCLike.conj_eq_iff_im.mpr ha_real
+  -- Symmetry: ⟨Tx, y⟩ = ⟨x, Ty⟩ becomes a · ⟨x,y⟩ = b · ⟨x,y⟩.
+  have hsymxy := hsym x y
+  rw [hax, hby, inner_smul_left, inner_smul_right, hconj] at hsymxy
+  -- (a - b) · ⟨x,y⟩ = 0.
+  have hfactor : (a - b) * @inner ℂ H _ (↑x : H) (↑y) = 0 := by
+    rw [sub_mul, hsymxy]; ring
+  rcases mul_eq_zero.mp hfactor with hab0 | h
+  · exact absurd (sub_eq_zero.mp hab0) hab
+  · exact h
+
 /-- If y is orthogonal to the range of (T-z) for a self-adjoint T with z.im ≠ 0,
 then y ∈ D(T) and (T - conj(z))y = 0, hence y = 0 by the norm estimate. -/
 theorem IsSelfAdjoint.range_shiftByScalar_orthogonal_eq_zero
@@ -727,6 +796,30 @@ theorem residualSpectrum_empty_of_isSelfAdjoint {T : UnboundedOperator H}
   simp only [Submodule.topologicalClosure_coe, Submodule.top_coe] at h
   exact h
 
+/-- **A self-adjoint operator with no eigenvalues has purely continuous
+spectrum.**
+
+If `T` is self-adjoint and its point spectrum is empty, then its spectrum
+equals its continuous spectrum: σ(T) = σ_c(T). This is the set-equality form
+of the phrase "purely continuous spectrum", which appears in many docstrings
+of this chapter (position and momentum operators) but is never stated as an
+honest equality of the two independently-defined sets.
+
+Both hypotheses are load-bearing: self-adjointness kills the residual spectrum
+(`residualSpectrum_empty_of_isSelfAdjoint`) and supplies closedness for the
+decomposition (`spectrum_eq_union`); the empty point spectrum removes the
+eigenvalue part. The gapped toy model is the live counterexample where the
+equality fails — there σ = {0} ∪ [Δ,∞) ≠ σ_c precisely because the point
+spectrum {0} is nonempty.
+
+**Reference:** Reed & Simon Vol. I, §VII.3 (spectral decomposition). -/
+theorem spectrum_eq_continuousSpectrum_of_pointSpectrum_empty
+    {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint)
+    (hpt : T.pointSpectrum = ∅) :
+    T.spectrum = T.continuousSpectrum := by
+  rw [T.spectrum_eq_union hsa.isClosed, hpt,
+    residualSpectrum_empty_of_isSelfAdjoint hsa, Set.empty_union, Set.union_empty]
+
 /-- The resolvent set is open (equivalently, the spectrum is closed).
 
 The proof uses the Neumann series: if z₀ ∈ ρ(T) with resolvent R₀ = R(z₀),
@@ -861,5 +954,8 @@ namespace PhysProof
 assert_no_sorry UnboundedOperator.closed_bijective_boundedInverse
 assert_no_sorry UnboundedOperator.resolventSet_isOpen
 assert_no_sorry UnboundedOperator.spectrum_eq_union
+assert_no_sorry UnboundedOperator.IsSymmetric.pointSpectrum_subset_real
+assert_no_sorry UnboundedOperator.IsSymmetric.inner_eq_zero_of_pointSpectrum_ne
+assert_no_sorry UnboundedOperator.spectrum_eq_continuousSpectrum_of_pointSpectrum_empty
 end PhysProof
 -- ============================================================
