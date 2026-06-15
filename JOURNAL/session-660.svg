@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,sans-serif">
+<!-- ================= LAYOUT SKETCH (abs_x, abs_y, est_width, font, content) =================
+ Title band 0-50:
+   (450,26) mid 17 "Session 660 · The Functional Calculus, Both Sides"          ~458 -> 221..679
+   (450,44) mid 10.5 "completing C-linearity of int f dE ... Born-rule ... Layer 1" ~520 -> 190..710
+ Art 60-225:
+   LEFT operator panel x30..385:
+     (40,82) 12 "operator side   f -> int f dE"
+     (40,110) 10.5 add law (muted)
+     (40,134) 11 smul law (NEW green)         (40,158) neg (NEW)   (40,182) sub (NEW)
+     (40,206) 9.5 "with int1=id, int fbar=(int f)+, int(fg)=... => *-hom" (muted)
+   CENTER PVM x400..500: axis y150 405..495, band S 440..470, labels (455,134)/(450,178)/(450,192)
+   RIGHT measure panel x515..870:
+     (700,82) mid 12 "measure side   S -> mu_x(S)"
+     (530,118) 11 "mu_x(S) = ||E(S)x||^2" (muted)
+     (560,148) 13 "= Re<x,E(S)x>  <- s660" (amber, NEW)
+     (530,176) 9.5 "the Born rule: P(energy of x in S)"
+     (530,198) 9 "||E(S)x||^2 and Re<x,E(S)x> equal by self-adjoint+idempotent"
+ Metrics 235-278: (450,256) mid 11 one result line  ~605 -> 147..753
+ Attribution 285-300: (450,295) mid 9 italic  ~470 -> 215..685
+ No two text rows within 1.5*font overlap horizontally. All inside bands. ============= -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0b0f24"/><stop offset="1" stop-color="#141a33"/>
+  </linearGradient>
+  <radialGradient id="sglow" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#ffce6b" stop-opacity="0.9"/>
+    <stop offset="1" stop-color="#ffce6b" stop-opacity="0"/>
+  </radialGradient>
+  <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L6,3 L0,6 Z" fill="#7d88b0"/>
+  </marker>
+</defs>
+<rect width="900" height="300" fill="url(#bg)"/>
+<!-- faint projection-lattice backdrop motif -->
+<g opacity="0.06" stroke="#9fb4ff" fill="none">
+  <rect x="395" y="95" width="110" height="110"/><rect x="408" y="108" width="84" height="84"/>
+  <rect x="421" y="121" width="58" height="58"/><rect x="434" y="134" width="32" height="32"/>
+</g>
+
+<!-- Title band -->
+<text x="450" y="26" text-anchor="middle" font-size="17" font-style="italic" fill="#eaf0ff">Session 660 · The Functional Calculus, Both Sides</text>
+<text x="450" y="44" text-anchor="middle" font-size="10.5" fill="#9fb0d8">completing ℂ-linearity of  ∫f dE   ·   the Born-rule measure  μₓ(S) = Re⟨x, E(S)x⟩   ·   axiom-free, charter Layer 1</text>
+
+<!-- connecting arrows: one PVM, two readings -->
+<path d="M405,150 C320,150 270,150 210,150" stroke="#7d88b0" stroke-width="1" fill="none" opacity="0.55" marker-end="url(#ar)" stroke-dasharray="3 3"/>
+<path d="M495,150 C580,150 600,150 660,150" stroke="#7d88b0" stroke-width="1" fill="none" opacity="0.55" marker-end="url(#ar)" stroke-dasharray="3 3"/>
+
+<!-- ===== CENTER: the PVM E and a spectral band S ===== -->
+<g>
+  <!-- spectrum axis -->
+  <line x1="405" y1="150" x2="497" y2="150" stroke="#5fd3e8" stroke-width="1.6"/>
+  <path d="M497,150 l-6,-3 l0,6 z" fill="#5fd3e8"/>
+  <!-- spectrum comb ticks -->
+  <g stroke="#5fd3e8" stroke-width="1">
+    <line x1="415" y1="146" x2="415" y2="154"/><line x1="428" y1="146" x2="428" y2="154"/>
+    <line x1="455" y1="145" x2="455" y2="155"/><line x1="468" y1="146" x2="468" y2="154"/>
+    <line x1="481" y1="146" x2="481" y2="154"/>
+  </g>
+  <!-- highlighted band S (a measured energy lands here) -->
+  <rect x="440" y="139" width="30" height="22" fill="#ffce6b" opacity="0.20">
+    <animate attributeName="opacity" values="0.12;0.30;0.12" dur="3.4s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="440" y="139" width="30" height="22" fill="none" stroke="#ffce6b" stroke-width="0.8" opacity="0.7"/>
+  <!-- firefly: a measurement outcome landing in band S -->
+  <circle cx="455" cy="150" r="9" fill="url(#sglow)">
+    <animate attributeName="r" values="7;11;7" dur="3.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="455" cy="150" r="1.7" fill="#fff3d0"/>
+  <text x="455" y="133" text-anchor="middle" font-size="9.5" fill="#ffd98a">S</text>
+  <text x="502" y="153" font-size="10" fill="#5fd3e8">ℝ</text>
+  <text x="450" y="180" text-anchor="middle" font-size="9.5" fill="#c7d2f0">PVM  E</text>
+  <text x="450" y="192" text-anchor="middle" font-size="8.5" fill="#8493bd">Borel(ℝ) → Proj(H)</text>
+</g>
+
+<!-- ===== LEFT: operator side ===== -->
+<g>
+  <text x="40" y="82" font-size="12" fill="#bcd0ff">operator side&#160;&#160;&#160;f ↦ ∫ f dE</text>
+  <text x="40" y="110" font-size="10.5" fill="#7e8cb8">∫(f+g) dE = ∫f dE + ∫g dE</text>
+  <text x="40" y="134" font-size="11" fill="#5be37a">∫(c·f) dE = c · ∫f dE</text>
+  <text x="40" y="158" font-size="11" fill="#5be37a">∫(−f) dE = − ∫f dE</text>
+  <text x="40" y="182" font-size="11" fill="#5be37a">∫(f−g) dE = ∫f dE − ∫g dE</text>
+  <text x="262" y="134" font-size="8.5" fill="#3f7a52">s660</text>
+  <text x="232" y="158" font-size="8.5" fill="#3f7a52">s660</text>
+  <text x="268" y="182" font-size="8.5" fill="#3f7a52">s660</text>
+  <text x="40" y="206" font-size="9.5" fill="#7e8cb8">with ∫1=id,  ∫f̄=(∫f)†,  ∫(f·g)=∫f∘∫g   ⇒   ℂ-linear *-homomorphism</text>
+</g>
+
+<!-- ===== RIGHT: measure side ===== -->
+<g>
+  <text x="700" y="82" text-anchor="middle" font-size="12" fill="#ffd0a8">measure side&#160;&#160;&#160;S ↦ μₓ(S)</text>
+  <text x="530" y="118" font-size="11" fill="#9aa0b8">μₓ(S)  =  ‖E(S)x‖²</text>
+  <text x="560" y="148" font-size="13" fill="#ffce6b">=  Re ⟨x, E(S)x⟩</text>
+  <text x="730" y="148" font-size="8.5" fill="#7a6a3a">s660</text>
+  <text x="530" y="176" font-size="9.5" fill="#b79a78">the Born rule:  P(energy of x ∈ S)</text>
+  <text x="530" y="198" font-size="9" fill="#6f7aa0">‖E(S)x‖² and Re⟨x,E(S)x⟩ equal — E(S) self-adjoint + idempotent</text>
+</g>
+
+<!-- Metrics footer -->
+<line x1="60" y1="232" x2="840" y2="232" stroke="#2b3358" stroke-width="0.8"/>
+<text x="450" y="256" text-anchor="middle" font-size="11" fill="#cdd8f5">4 new axiom-clean theorems  ·  ∫f dE  ℂ-linearity complete + Born-rule identity  ·  open sorrys 20 (unchanged)  ·  build clean</text>
+
+<!-- Attribution -->
+<text x="450" y="295" text-anchor="middle" font-size="9" font-style="italic" fill="#6b769c">PhysProof · session 660 · 2026-06-15 · all formulas kernel-checked (propext only; no spectral-theorem axiom)</text>
+</svg>

@@ -918,6 +918,43 @@ theorem scalarPVMMeasure_apply (E : ProjectionValuedMeasure H) (x : H)
   rw [Measure.ofMeasurable_apply S hS]
   rfl
 
+/-- **Born-rule form of the scalar spectral measure (inner-product identity).**
+
+The scalar spectral measure on a measurable set equals the real part of the
+expectation value `⟨x, E(S) x⟩`:
+  μ_x(S) = Re ⟨x, E(S) x⟩.
+
+This is the second equality the `scalarPVMMeasure` docstring promises
+(`μ_x(S) = ‖E(S)x‖² = ⟨x, E(S)x⟩`); `scalarPVMMeasure_apply` proves the
+`‖E(S)x‖²` half, and this lemma proves the inner-product half. The two sides
+are definitionally different objects (a norm-product vs a real inner part);
+they coincide because `E(S)` is a self-adjoint idempotent, so
+`‖E(S)x‖² = ⟨E(S)x, E(S)x⟩ = ⟨x, E(S)²x⟩ = ⟨x, E(S)x⟩` (the same
+self-adjoint+idempotent collapse used in `OrthogonalProjection.norm_apply_le`).
+
+Physically this is the Born rule: for the spectral measure of a self-adjoint
+Hamiltonian, `Re ⟨x, E(S)x⟩` is the (unnormalised) probability that a
+measurement of the observable on the state `x` lands in the energy band `S`.
+It is the inner-product (expectation-value) form every measure-theoretic
+consumer wants, because it linearises in `S` via `proj_pair_add` and is
+monotone via `proj_subset`. Charter Layer 1 (in-house spectral theory). -/
+theorem scalarPVMMeasure_eq_re_inner (E : ProjectionValuedMeasure H) (x : H)
+    (S : Set ℝ) (hS : MeasurableSet S) :
+    scalarPVMMeasure E x S =
+    ENNReal.ofReal (RCLike.re (@inner ℂ H _ x ((E.proj S).toClm x))) := by
+  rw [scalarPVMMeasure_apply E x S hS]
+  congr 1
+  -- Goal: ‖(E.proj S).toClm x‖ * ‖(E.proj S).toClm x‖
+  --         = RCLike.re ⟨x, (E.proj S).toClm x⟩
+  -- Reuse the self-adjoint + idempotent collapse from `norm_apply_le`.
+  calc ‖(E.proj S).toClm x‖ * ‖(E.proj S).toClm x‖
+      = RCLike.re (@inner ℂ H _ ((E.proj S).toClm x) ((E.proj S).toClm x)) := by
+        rw [inner_self_eq_norm_mul_norm]
+    _ = RCLike.re (@inner ℂ H _ x ((E.proj S).toClm ((E.proj S).toClm x))) := by
+        rw [(E.proj S).self_adjoint]
+    _ = RCLike.re (@inner ℂ H _ x ((E.proj S).toClm x)) := by
+        rw [(E.proj S).apply_apply]
+
 /-- The scalar PVM measure of ∅ is zero. -/
 theorem scalarPVMMeasure_empty (E : ProjectionValuedMeasure H) (x : H) :
     scalarPVMMeasure E x ∅ = 0 :=
@@ -1090,5 +1127,6 @@ assert_no_sorry ProjectionValuedMeasure.stepApprox_factored
 assert_no_sorry ProjectionValuedMeasure.norm_stepApprox_outer_le
 assert_no_sorry ProjectionValuedMeasure.norm_stepApprox_diff_le
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_mono
+assert_no_sorry ProjectionValuedMeasure.scalarPVMMeasure_eq_re_inner
 end PhysProof
 -- ============================================================

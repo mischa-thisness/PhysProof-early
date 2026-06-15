@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,sans-serif">
+<!-- MOBILE TWIN of session-660.svg. Portrait, stacked (never side-by-side).
+     Scale ~0.78 at a 360px column: body >=14 -> ~10.9px, fine >=11 -> ~8.6px.
+     Stack: title -> PVM E + band S -> operator side -> measure side -> footer. -->
+<defs>
+  <linearGradient id="bgm" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0b0f24"/><stop offset="1" stop-color="#141a33"/>
+  </linearGradient>
+  <radialGradient id="sglowm" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#ffce6b" stop-opacity="0.9"/>
+    <stop offset="1" stop-color="#ffce6b" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="460" height="820" fill="url(#bgm)"/>
+
+<!-- Title -->
+<text x="230" y="46" text-anchor="middle" font-size="24" font-style="italic" fill="#eaf0ff">Session 660</text>
+<text x="230" y="78" text-anchor="middle" font-size="17" fill="#cdd8f5">The Functional Calculus,</text>
+<text x="230" y="100" text-anchor="middle" font-size="17" fill="#cdd8f5">Both Sides</text>
+<text x="230" y="126" text-anchor="middle" font-size="13" fill="#9fb0d8">axiom-free · charter Layer 1</text>
+
+<!-- Center: the PVM E and a spectral band S -->
+<line x1="90" y1="200" x2="368" y2="200" stroke="#5fd3e8" stroke-width="2"/>
+<path d="M368,200 l-7,-4 l0,8 z" fill="#5fd3e8"/>
+<g stroke="#5fd3e8" stroke-width="1.2">
+  <line x1="120" y1="195" x2="120" y2="205"/><line x1="160" y1="195" x2="160" y2="205"/>
+  <line x1="245" y1="193" x2="245" y2="207"/><line x1="290" y1="195" x2="290" y2="205"/>
+  <line x1="330" y1="195" x2="330" y2="205"/>
+</g>
+<rect x="222" y="186" width="46" height="28" fill="#ffce6b" opacity="0.20">
+  <animate attributeName="opacity" values="0.12;0.30;0.12" dur="3.4s" repeatCount="indefinite"/>
+</rect>
+<rect x="222" y="186" width="46" height="28" fill="none" stroke="#ffce6b" stroke-width="1" opacity="0.7"/>
+<circle cx="245" cy="200" r="13" fill="url(#sglowm)">
+  <animate attributeName="r" values="10;16;10" dur="3.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="245" cy="200" r="2.4" fill="#fff3d0"/>
+<text x="245" y="178" text-anchor="middle" font-size="14" fill="#ffd98a">S</text>
+<text x="380" y="205" font-size="14" fill="#5fd3e8">ℝ</text>
+<text x="230" y="240" text-anchor="middle" font-size="15" fill="#c7d2f0">PVM  E : Borel(ℝ) → Proj(H)</text>
+
+<!-- Operator side -->
+<line x1="30" y1="282" x2="430" y2="282" stroke="#2b3358" stroke-width="1"/>
+<text x="230" y="308" text-anchor="middle" font-size="17" fill="#bcd0ff">operator side &#160; f ↦ ∫ f dE</text>
+<text x="36" y="344" font-size="14" fill="#7e8cb8">∫(f+g)dE = ∫f dE + ∫g dE</text>
+<text x="36" y="376" font-size="15" fill="#5be37a">∫(c·f)dE = c · ∫f dE</text>
+<text x="36" y="406" font-size="15" fill="#5be37a">∫(−f)dE = − ∫f dE</text>
+<text x="36" y="436" font-size="15" fill="#5be37a">∫(f−g)dE = ∫f dE − ∫g dE</text>
+<text x="36" y="462" font-size="12.5" fill="#7e8cb8">new (s660) → ℂ-linearity complete</text>
+
+<!-- Measure side -->
+<line x1="30" y1="500" x2="430" y2="500" stroke="#2b3358" stroke-width="1"/>
+<text x="230" y="526" text-anchor="middle" font-size="17" fill="#ffd0a8">measure side &#160; S ↦ μₓ(S)</text>
+<text x="36" y="562" font-size="15" fill="#9aa0b8">μₓ(S)  =  ‖E(S)x‖²</text>
+<text x="60" y="596" font-size="17" fill="#ffce6b">=  Re ⟨x, E(S)x⟩</text>
+<text x="300" y="596" font-size="12" fill="#7a6a3a">s660</text>
+<text x="36" y="628" font-size="13.5" fill="#b79a78">the Born rule:  P(energy of x ∈ S)</text>
+<text x="36" y="652" font-size="12.5" fill="#6f7aa0">equal — E(S) self-adjoint + idempotent</text>
+
+<!-- Footer -->
+<line x1="30" y1="700" x2="430" y2="700" stroke="#2b3358" stroke-width="1"/>
+<text x="230" y="730" text-anchor="middle" font-size="14" fill="#cdd8f5">4 new axiom-clean theorems</text>
+<text x="230" y="754" text-anchor="middle" font-size="13" fill="#9fb0d8">open sorrys 20 (unchanged) · build clean</text>
+<text x="230" y="786" text-anchor="middle" font-size="11.5" font-style="italic" fill="#6b769c">kernel-checked · propext only · no spectral axiom</text>
+</svg>

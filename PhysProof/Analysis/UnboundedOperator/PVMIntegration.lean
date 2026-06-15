@@ -2953,6 +2953,35 @@ theorem add_bdd {f g : ℝ → ℂ}
     simp only [Pi.add_apply]
     exact le_trans (norm_add_le _ _) (add_le_add (hCf t) (hCg t))⟩
 
+/-- A scalar multiple of a bounded function is bounded: ‖(c•f)(t)‖ ≤ ‖c‖ · C_f. -/
+theorem smul_bdd (c : ℂ) {f : ℝ → ℂ}
+    (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖(c • f) t‖ ≤ C := by
+  obtain ⟨Cf, hCf⟩ := hf
+  refine ⟨‖c‖ * Cf, fun t => ?_⟩
+  simp only [Pi.smul_apply, norm_smul]
+  exact mul_le_mul_of_nonneg_left (hCf t) (norm_nonneg c)
+
+/-- The negation of a bounded function is bounded: ‖(-f)(t)‖ ≤ C_f. -/
+theorem neg_bdd {f : ℝ → ℂ}
+    (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖(-f) t‖ ≤ C := by
+  obtain ⟨Cf, hCf⟩ := hf
+  refine ⟨Cf, fun t => ?_⟩
+  simp only [Pi.neg_apply, norm_neg]
+  exact hCf t
+
+/-- The difference of bounded functions is bounded: ‖(f-g)(t)‖ ≤ C_f + C_g. -/
+theorem sub_bdd {f g : ℝ → ℂ}
+    (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖(f - g) t‖ ≤ C := by
+  obtain ⟨Cf, hCf⟩ := hf
+  obtain ⟨Cg, hCg⟩ := hg
+  refine ⟨Cf + Cg, fun t => ?_⟩
+  simp only [Pi.sub_apply]
+  exact le_trans (norm_sub_le _ _) (add_le_add (hCf t) (hCg t))
+
 /-- For disjoint dyadic intervals, the composition E(I_k) ∘ E(I_j) = 0 when k ≠ j.
 Uses the PVM property E(S∩T) = E(S)∘E(T) and disjointness of dyadic intervals. -/
 private theorem proj_dyadic_comp_eq_zero (E : ProjectionValuedMeasure H)
@@ -3423,6 +3452,105 @@ theorem integralBoundedContinuous_add (E : ProjectionValuedMeasure H)
              (integralBoundedContinuous E g hg hgc) x)) :=
     hsum_conv.congr (fun n => (hstep_eq n).symm)
   exact tendsto_nhds_unique hfg_conv hfg_eq_sum
+
+/-- **`integralBoundedContinuous` is ℂ-homogeneous in the function argument.**
+
+For bounded continuous `f` and a scalar `c : ℂ`, the axiom-free continuous
+functional calculus pulls the scalar out: `∫(c·f) dE = c · ∫f dE`. Together
+with `integralBoundedContinuous_add` and `integralBoundedContinuous_zero`
+this makes `f ↦ ∫f dE` a genuine ℂ-linear map on bounded continuous symbols
+(and with `_comp` / `_adjoint`, a *-homomorphism), all on the axiom-free
+(Heine-Cantor) path that avoids `weighted_stepFun_L2_convergence`.
+
+**Proof.** Mirror `integralBoundedContinuous_add`: the step approximations of
+`c • f` are `c •` those of `f` (`stepApprox_smul`), the scaled sequence
+converges to `c • (∫f dE) x` (`Filter.Tendsto.const_smul`), and uniqueness of
+limits in the Hausdorff space `H` identifies it with `(∫(c•f) dE) x`.
+
+Charter Layer 1, in-house QFT construction (Yang-Mills charter §1). -/
+theorem integralBoundedContinuous_smul (E : ProjectionValuedMeasure H)
+    (c : ℂ) (f : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hfc : Continuous f) :
+    integralBoundedContinuous E (c • f) (smul_bdd c hf) (hfc.const_smul c)
+      = c • integralBoundedContinuous E f hf hfc := by
+  ext x
+  simp only [ContinuousLinearMap.smul_apply]
+  have hcf_conv := integralBoundedContinuous_tendsto_stepApprox E (c • f)
+    (smul_bdd c hf) (hfc.const_smul c) x
+  have hf_conv := integralBoundedContinuous_tendsto_stepApprox E f hf hfc x
+  have hstep_eq : ∀ n, (stepApprox E (c • f) n) x = c • (stepApprox E f n) x := by
+    intro n
+    rw [stepApprox_smul E c f n, ContinuousLinearMap.smul_apply]
+  have hscaled_conv : Filter.Tendsto
+      (fun n => c • (stepApprox E f n) x) Filter.atTop
+      (nhds (c • (integralBoundedContinuous E f hf hfc) x)) :=
+    hf_conv.const_smul c
+  have hcf_eq_scaled : Filter.Tendsto
+      (fun n => (stepApprox E (c • f) n) x) Filter.atTop
+      (nhds (c • (integralBoundedContinuous E f hf hfc) x)) :=
+    hscaled_conv.congr (fun n => (hstep_eq n).symm)
+  exact tendsto_nhds_unique hcf_conv hcf_eq_scaled
+
+/-- **`integralBoundedContinuous` is additive-inverse-preserving.**
+
+`∫(-f) dE = -∫f dE` for bounded continuous `f`, on the axiom-free path.
+Mirrors `integralBoundedContinuous_add` with `stepApprox_neg` and
+`Filter.Tendsto.neg`. Charter Layer 1. -/
+theorem integralBoundedContinuous_neg (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hfc : Continuous f) :
+    integralBoundedContinuous E (-f) (neg_bdd hf) hfc.neg
+      = - integralBoundedContinuous E f hf hfc := by
+  ext x
+  simp only [ContinuousLinearMap.neg_apply]
+  have hnf_conv := integralBoundedContinuous_tendsto_stepApprox E (-f)
+    (neg_bdd hf) hfc.neg x
+  have hf_conv := integralBoundedContinuous_tendsto_stepApprox E f hf hfc x
+  have hstep_eq : ∀ n, (stepApprox E (-f) n) x = - (stepApprox E f n) x := by
+    intro n
+    rw [stepApprox_neg E f n, ContinuousLinearMap.neg_apply]
+  have hneg_conv : Filter.Tendsto
+      (fun n => - (stepApprox E f n) x) Filter.atTop
+      (nhds (- (integralBoundedContinuous E f hf hfc) x)) :=
+    hf_conv.neg
+  have hnf_eq_neg : Filter.Tendsto
+      (fun n => (stepApprox E (-f) n) x) Filter.atTop
+      (nhds (- (integralBoundedContinuous E f hf hfc) x)) :=
+    hneg_conv.congr (fun n => (hstep_eq n).symm)
+  exact tendsto_nhds_unique hnf_conv hnf_eq_neg
+
+/-- **`integralBoundedContinuous` is subtractive in the function argument.**
+
+`∫(f-g) dE = ∫f dE - ∫g dE` for bounded continuous `f, g`, on the axiom-free
+path. Mirrors `integralBoundedContinuous_add` with `stepApprox_sub'` and
+`Filter.Tendsto.sub`. Charter Layer 1. -/
+theorem integralBoundedContinuous_sub (E : ProjectionValuedMeasure H)
+    (f g : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C)
+    (hfc : Continuous f) (hgc : Continuous g) :
+    integralBoundedContinuous E (f - g) (sub_bdd hf hg) (hfc.sub hgc)
+      = integralBoundedContinuous E f hf hfc - integralBoundedContinuous E g hg hgc := by
+  ext x
+  simp only [ContinuousLinearMap.sub_apply]
+  have hfg_conv := integralBoundedContinuous_tendsto_stepApprox E (f - g)
+    (sub_bdd hf hg) (hfc.sub hgc) x
+  have hf_conv := integralBoundedContinuous_tendsto_stepApprox E f hf hfc x
+  have hg_conv := integralBoundedContinuous_tendsto_stepApprox E g hg hgc x
+  have hstep_eq : ∀ n, (stepApprox E (f - g) n) x =
+      (stepApprox E f n) x - (stepApprox E g n) x := by
+    intro n
+    rw [stepApprox_sub' E f g n, ContinuousLinearMap.sub_apply]
+  have hsub_conv : Filter.Tendsto
+      (fun n => (stepApprox E f n) x - (stepApprox E g n) x) Filter.atTop
+      (nhds ((integralBoundedContinuous E f hf hfc) x
+             - (integralBoundedContinuous E g hg hgc) x)) :=
+    hf_conv.sub hg_conv
+  have hfg_eq_sub : Filter.Tendsto
+      (fun n => (stepApprox E (f - g) n) x) Filter.atTop
+      (nhds ((integralBoundedContinuous E f hf hfc) x
+             - (integralBoundedContinuous E g hg hgc) x)) :=
+    hsub_conv.congr (fun n => (hstep_eq n).symm)
+  exact tendsto_nhds_unique hfg_conv hfg_eq_sub
 
 /-- **`integralBoundedContinuous` of the zero function is the zero CLM**
     (s498, ST-A6 Artifact 9). Closes a gap from the
@@ -4272,5 +4400,14 @@ assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox_measurable
 assert_no_sorry ProjectionValuedMeasure.weighted_stepFun_L2_convergence
 assert_no_sorry ProjectionValuedMeasure.stepApprox_convergence
 assert_no_sorry ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto
+-- s660: ℂ-linearity of the axiom-free continuous functional calculus
+-- (genuinely axiom-clean — verified `#print axioms` shows only propext/Classical/Quot,
+--  no `weighted_stepFun_L2_convergence`).
+assert_no_sorry ProjectionValuedMeasure.smul_bdd
+assert_no_sorry ProjectionValuedMeasure.neg_bdd
+assert_no_sorry ProjectionValuedMeasure.sub_bdd
+assert_no_sorry ProjectionValuedMeasure.integralBoundedContinuous_smul
+assert_no_sorry ProjectionValuedMeasure.integralBoundedContinuous_neg
+assert_no_sorry ProjectionValuedMeasure.integralBoundedContinuous_sub
 end PhysProof
 -- ============================================================
