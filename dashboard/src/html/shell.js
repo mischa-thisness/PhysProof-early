@@ -14739,9 +14739,14 @@ function renderAxiomSimulatorView() {
   var detail = '<div style="background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:14px 16px">'
     + '<div style="font-family:JetBrainsMono,monospace;font-size:13px;color:var(--text-bright);margin-bottom:6px;word-break:break-all">' + esc(sel.name || sel.axiom || '') + '</div>'
     + '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px">'
-    + '<span style="font-size:10px;color:var(--text3)">Trust level <strong style="color:' + lvlColor(sel.level || sel.trust_level) + '">L' + esc(String(sel.level != null ? sel.level : (sel.trust_level != null ? sel.trust_level : '?'))) + '</strong> (' + esc(levelLabel[parseInt(sel.level || sel.trust_level, 10)] || 'unknown') + ')</span>'
+    + '<span style="font-size:10px;color:var(--text3)">Trust level <strong style="color:' + lvlColor(sel.level || sel.trust_level) + '">L' + esc(String(sel.level != null ? sel.level : (sel.trust_level != null ? sel.trust_level : '?'))) + '</strong> (' + esc(sel.level_name || levelLabel[parseInt(sel.level || sel.trust_level, 10)] || 'unknown') + ')</span>'
     + '<span style="font-size:10px;color:var(--text3)">Dependents <strong style="color:var(--blue)">' + depCount + '</strong></span>'
     + '</div>'
+    // Surface the per-axiom reason + source location (both populated for every
+    // axiom) so the landing pane is informative even when dependency data is
+    // not yet populated. (desktop UI/UX audit P2 — empty-pane follow-up)
+    + (sel.reason ? '<div style="font-size:11px;color:var(--text2);margin:8px 0;line-height:1.5"><strong style="color:var(--text-bright);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Why it is an axiom</strong>' + esc(sel.reason) + '</div>' : '')
+    + (sel.file ? '<div style="font-size:10px;color:var(--text3);margin:4px 0 0;font-family:JetBrainsMono,monospace;word-break:break-all">' + esc(sel.file) + (sel.line ? ':' + esc(String(sel.line)) : '') + '</div>' : '')
     + (sel.retirement_plan ? '<div style="background:var(--bg2);border-left:2px solid var(--green);padding:8px 12px;margin:8px 0;font-size:11px;color:var(--text2);border-radius:0 4px 4px 0"><strong style="color:var(--green);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">retirement plan</strong>' + esc(sel.retirement_plan) + '</div>' : '')
     + (sel.justification ? '<div style="font-size:11px;color:var(--text2);margin:8px 0;line-height:1.5"><strong style="color:var(--text-bright);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">justification</strong>' + esc(sel.justification) + '</div>' : '')
     + '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">'
