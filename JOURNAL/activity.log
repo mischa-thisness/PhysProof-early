@@ -4750,3 +4750,22 @@
 [11:04:38] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 4,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 637,   "tokens_per_proof": 100679,   "proof_velocity_h": 7.5,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     21,     651,     653,     659   ],   "session_elapsed_min": 32,   "ts": "2026-06-15T11:04:38" }
 [11:04:55] pipeline_step | honesty | counts: 715g / 20s / 76a / 1v (+0 silent-axd, 8 stuck)
 [11:04:58] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-812), 0 ready
+[11:05:05] pipeline_step | staged_index_guard | foreign pre-staged entries excluded from session commit: JOURNAL/session-660.md JOURNAL/session-660.mobile.svg JOURNAL/session-660.svg PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean scripts/extract-paradigm-data.py tests/test_paradigm_data.py
+[11:05:08] pipeline_step | phase_d | end: pushed 571846d25 to Forgejo
+[11:05:08] session_end | 660 | The attackable sorry pool has been confirmed dry for five straight sessions. 0 open, 0 done
+[11:05:08] context |  | 443710/1000000
+[11:05:08] limits |  | 5h:32/100/14692,7d:22/100/460492,ts:1781543108
+[11:05:09] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 4,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 667,   "tokens_per_proof": 100679,   "proof_velocity_h": 7.5,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     21,     651,     653,     659   ],   "session_elapsed_min": 32,   "ts": "2026-06-15T11:05:09" }
+[11:05:41] context |  | 245652/2000000
+[11:05:42] limits |  | 5h:32/100/14658,7d:22/100/460458,ts:1781543142
+[11:05:43] vitals |  | {   "active_agents": 1,   "total_agents": 1,   "session_proofs": 4,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 701,   "tokens_per_proof": 44640,   "proof_velocity_h": 7.5,   "max_agent_ctx_pct": 4,   "max_agent_name": "acfa2bde11bd",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     21,     651,     653,     659   ],   "session_elapsed_min": 32,   "ts": "2026-06-15T11:05:43" }
+[11:06:45] context |  | 213820/2000000
+[11:06:47] limits |  | 5h:32/100/14593,7d:22/100/460393,ts:1781543207
+[11:06:47] vitals |  | {   "active_agents": 1,   "total_agents": 1,   "session_proofs": 4,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 766,   "tokens_per_proof": 44917,   "proof_velocity_h": 6.9,   "max_agent_ctx_pct": 5,   "max_agent_name": "a3f8050db5a6",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     21,     651,     653,     659   ],   "session_elapsed_min": 35,   "ts": "2026-06-15T11:06:47" }
+[11:07:50] context |  | 213820/2000000
+[11:07:51] limits |  | 5h:32/100/14529,7d:22/100/460329,ts:1781543271
+[11:07:52] vitals |  | {   "active_agents": 1,   "total_agents": 1,   "session_proofs": 4,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 830,   "tokens_per_proof": 44917,   "proof_velocity_h": 6.7,   "max_agent_ctx_pct": 5,   "max_agent_name": "a3f8050db5a6",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     21,     651,     653,     659   ],   "session_elapsed_min": 36,   "ts": "2026-06-15T11:07:52" }
+[11:08:54] context |  | 213820/2000000
+[11:08:55] limits |  | 5h:32/100/14463,7d:22/100/460263,ts:1781543335
+[11:08:56] vitals |  | {   "active_agents": 1,   "total_agents": 1,   "session_proofs": 4,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 894,   "tokens_per_proof": 44917,   "proof_velocity_h": 6.5,   "max_agent_ctx_pct": 5,   "max_agent_name": "a3f8050db5a6",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     21,     651,     653,     659   ],   "session_elapsed_min": 37,   "ts": "2026-06-15T11:08:56" }
+[11:09:35] pipeline_step | complete | session 660 complete: +-812 proofs, 0 done, 313s
