@@ -570,6 +570,73 @@ theorem proj_finite_sum (E : ProjectionValuedMeasure H) (N : ℕ) (f : ℕ → S
   -- Both limits must be equal (PVM gives one limit, stabilization gives another)
   exact tendsto_nhds_unique hconv htend
 
+/-- **Binary additivity of a PVM on disjoint sets.** For disjoint `S T`,
+`E(S ∪ T) = E(S) + E(T)` pointwise. This is the 2-set case of
+`proj_iUnion_disjoint`, obtained from `proj_finite_sum` on the family
+`[S, T, ∅, ∅, …]`. It is the everyday workhorse for complement and
+inclusion–exclusion arguments (e.g. `E(Sᶜ) = id − E(S)`), turning σ-additivity
+into the pairwise-additive form. -/
+theorem proj_pair_add (E : ProjectionValuedMeasure H) {S T : Set ℝ}
+    (hST : Disjoint S T) (x : H) :
+    (E.proj (S ∪ T)).toClm x = (E.proj S).toClm x + (E.proj T).toClm x := by
+  classical
+  set f : ℕ → Set ℝ := fun k => if k = 0 then S else if k = 1 then T else ∅ with hf
+  have hf0 : f 0 = S := by simp [hf]
+  have hf1 : f 1 = T := by simp [hf]
+  have hf_tail : ∀ k, 2 ≤ k → f k = ∅ := by
+    intro k hk
+    have h0 : k ≠ 0 := by omega
+    have h1 : k ≠ 1 := by omega
+    simp [hf, h0, h1]
+  have hf_disj : Pairwise (Disjoint on f) := by
+    intro i j hij
+    simp only [Function.onFun, hf]
+    rcases lt_or_ge i 2 with hi | hi
+    · rcases lt_or_ge j 2 with hj | hj
+      · interval_cases i <;> interval_cases j <;> simp_all [hST, hST.symm]
+      · have hje : (if j = 0 then S else if j = 1 then T else ∅) = ∅ := by
+          have h0 : j ≠ 0 := by omega
+          have h1 : j ≠ 1 := by omega
+          simp [h0, h1]
+        rw [hje]
+        exact Set.disjoint_iff_inter_eq_empty.mpr (Set.inter_empty _)
+    · have hie : (if i = 0 then S else if i = 1 then T else ∅) = ∅ := by
+        have h0 : i ≠ 0 := by omega
+        have h1 : i ≠ 1 := by omega
+        simp [h0, h1]
+      rw [hie]
+      exact Set.disjoint_iff_inter_eq_empty.mpr (Set.empty_inter _)
+  have hunion : (⋃ i, f i) = S ∪ T := by
+    ext y
+    simp only [Set.mem_iUnion, Set.mem_union, hf]
+    constructor
+    · rintro ⟨i, hi⟩
+      split_ifs at hi with h0 h1
+      · exact Or.inl hi
+      · exact Or.inr hi
+      · exact absurd hi (Set.notMem_empty y)
+    · rintro (hS | hT)
+      · exact ⟨0, by simp [hS]⟩
+      · exact ⟨1, by simp [hT]⟩
+  have hsum := proj_finite_sum E 2 f hf_disj hf_tail x
+  rw [hunion] at hsum
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, hf0, hf1] at hsum
+  exact hsum.symm
+
+/-- **PVM complement.** `E(Sᶜ) = id − E(S)` pointwise: the projection onto the
+complement is the orthogonal complement of `E(S)`. Immediate from binary
+additivity (`E(S ∪ Sᶜ) = E(S) + E(Sᶜ)`), `S ∪ Sᶜ = univ`, and `E(univ) = id`.
+The spectral form of "everything not in `S`": a building block for the
+spectrum-off-a-set and gap arguments. -/
+theorem proj_compl (E : ProjectionValuedMeasure H) (S : Set ℝ) (x : H) :
+    (E.proj Sᶜ).toClm x = x - (E.proj S).toClm x := by
+  have hpair := proj_pair_add E (S := S) (T := Sᶜ) disjoint_compl_right x
+  rw [Set.union_compl_self, E.proj_univ] at hpair
+  simp only [OrthogonalProjection.id, ContinuousLinearMap.id_apply] at hpair
+  -- hpair : x = (E.proj S).toClm x + (E.proj Sᶜ).toClm x
+  rw [eq_comm, add_comm] at hpair
+  exact eq_sub_of_add_eq hpair
+
 /-- Pythagorean theorem for PVM: for finitely many disjoint sets,
 ‖E(⋃ S_i) x‖² = ∑ ‖E(S_i) x‖². Uses ‖·‖*‖·‖ form. -/
 theorem norm_sq_proj_eq_sum (E : ProjectionValuedMeasure H) (N : ℕ) (f : ℕ → Set ℝ)
@@ -1010,6 +1077,8 @@ assert_no_sorry ProjectionValuedMeasure.norm_stepApprox_le
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_le
 assert_no_sorry ProjectionValuedMeasure.proj_subset
 assert_no_sorry ProjectionValuedMeasure.proj_commute
+assert_no_sorry ProjectionValuedMeasure.proj_pair_add
+assert_no_sorry ProjectionValuedMeasure.proj_compl
 assert_no_sorry ProjectionValuedMeasure.proj_subset_zero
 assert_no_sorry ProjectionValuedMeasure.norm_proj_mono
 assert_no_sorry ProjectionValuedMeasure.norm_proj_Ico_mono
