@@ -384,6 +384,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-06-15-001",
+      "created_at": "2026-06-15T01:05:54Z",
+      "expires_at": "2026-07-15T01:05:54Z",
+      "session": 656,
+      "level": 2,
+      "title": "Wire the pre-attempt axiom gate into the live integrity suite",
+      "rationale": "s656 added scripts/detect-totalised-operator-axiom.py (the \u00d74-recurring carry-forward #2 axiom gate) + fraud-corpus fixture + self-test registration (Level 1, committed fc1e44b20). It flags axioms whose conclusion is a universal identity over a dite/Mem\u2113p-totalised (extended-by-zero) operator \u2014 the s650 creation_adjoint_axiom / s651 ccr_axiom false class. Live run is clean (0/166; class cleared since s654). The Level-2 step is gating the LIVE build against reintroduction: add a 'make axiom-gate' target running 'detect-totalised-operator-axiom.py --gate' on PhysProof/, and add it to INTEGRITY_CHECKS so a future SUSPECT totalised-operator-identity axiom fails the integrity suite (exit 1) and fail-closed (exit 2) on an unreadable tree. This changes lifecycle/CI behavior on live code, hence Level 2. Recommend SUSPECT-only gating (REVIEW findings \u2014 bounded sibling exists, the sound fermionic CAR case \u2014 should warn, not fail).",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg656" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e16"/>
+      <stop offset="1" stop-color="#141020"/>
+    </linearGradient>
+    <marker id="flow656" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#8a7fd6"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg656)"/>
+
+  <text x="24" y="28" fill="#e8eef6" font-size="16" font-weight="700">session 656 · the pre-attempt axiom gate</text>
+  <text x="24" y="46" fill="#8a7d9a" font-size="10.5">an axiom has no proof body — the honesty machinery couldn't read it. now it can.</text>
+
+  <!-- ===== LEFT: the totalisation cliff (why the class is false) ===== -->
+  <text x="34" y="78" fill="#9aa7c0" font-size="10.5">‖operator·Ψ‖ vs particle number n</text>
+  <line x1="44" y1="206" x2="250" y2="206" stroke="#33485e" stroke-width="1.1"/>
+  <line x1="44" y1="206" x2="44" y2="92" stroke="#33485e" stroke-width="1.1"/>
+  <!-- unbounded boson: √(n+1) rising, then else-0 cliff -->
+  <path d="M48,200 Q120,150 196,104" fill="none" stroke="#f2a14e" stroke-width="2"/>
+  <line x1="196" y1="104" x2="200" y2="206" stroke="#f2a14e" stroke-width="2" stroke-dasharray="3 3"/>
+  <text x="120" y="118" fill="#f2a14e" font-size="9.5">√(n+1) — boson, UNBOUNDED</text>
+  <!-- bounded fermion: flat ≤‖f‖ -->
+  <path d="M48,168 L196,168" fill="none" stroke="#46d3a8" stroke-width="2"/>
+  <line x1="196" y1="168" x2="200" y2="206" stroke="#46d3a8" stroke-width="2" stroke-dasharray="3 3"/>
+  <text x="84" y="162" fill="#46d3a8" font-size="9.5">≤ ‖f‖ — fermion, BOUNDED</text>
+  <text x="150" y="224" fill="#cf6f6f" font-size="9">else 0 ↯ identity breaks off-domain</text>
+
+  <!-- ===== CENTER: the gate ===== -->
+  <!-- sealed axiom boxes flowing in -->
+  <g>
+    <rect x="296" y="120" width="34" height="22" rx="3" fill="#1a2236" stroke="#4a5a78"/>
+    <rect x="296" y="150" width="34" height="22" rx="3" fill="#1a2236" stroke="#4a5a78"/>
+    <rect x="296" y="180" width="34" height="22" rx="3" fill="#1a2236" stroke="#4a5a78"/>
+    <text x="300" y="135" fill="#6b7d92" font-size="9">🔒ax</text>
+    <text x="300" y="165" fill="#6b7d92" font-size="9">🔒ax</text>
+    <text x="300" y="195" fill="#6b7d92" font-size="9">🔒ax</text>
+    <text x="290" y="244" fill="#6b7d92" font-size="9">166 axioms</text>
+  </g>
+  <line x1="332" y1="161" x2="388" y2="161" stroke="#8a7fd6" stroke-width="1.4" marker-end="url(#flow656)"/>
+  <!-- gate diamond -->
+  <polygon points="450,118 512,161 450,204 388,161" fill="#221b38" stroke="#8a7fd6" stroke-width="1.6"/>
+  <text x="450" y="150" fill="#cfc6f0" font-size="9" text-anchor="middle">identity ( = )</text>
+  <text x="450" y="163" fill="#cfc6f0" font-size="9" text-anchor="middle">over a totalised</text>
+  <text x="450" y="176" fill="#cfc6f0" font-size="9" text-anchor="middle">operator?</text>
+
+  <!-- ===== RIGHT: two lanes ===== -->
+  <!-- bounded → sound -->
+  <line x1="512" y1="150" x2="600" y2="120" stroke="#46d3a8" stroke-width="1.4" marker-end="url(#flow656)"/>
+  <text x="606" y="116" fill="#46d3a8" font-size="11">bounded ⇒ ✓ SOUND</text>
+  <text x="606" y="130" fill="#5d7a70" font-size="9">(REVIEW — e.g. fermionic CAR)</text>
+  <!-- unbounded → suspect -->
+  <line x1="512" y1="172" x2="600" y2="200" stroke="#f2a14e" stroke-width="1.4" marker-end="url(#flow656)"/>
+  <text x="606" y="196" fill="#f2a14e" font-size="11">unbounded ⇒ ⚠ SUSPECT</text>
+  <text x="606" y="209" fill="#a07a4e" font-size="9">counterexample-probe before trusting</text>
+  <text x="606" y="221" fill="#7a6a52" font-size="8.5">(ccr_axiom, creation_adjoint_axiom)</text>
+
+  <!-- result band -->
+  <rect x="320" y="262" width="560" height="22" rx="4" fill="#10141f" stroke="#2a3650"/>
+  <text x="332" y="277" fill="#cfe0f0" font-size="10">live: 166 axioms → 0 flagged · class cleared since s654 · the gate now stands guard</text>
+
+  <text x="24" y="277" fill="#8a7fd6" font-size="9.5">A3 self-accounting,</text>
+  <text x="24" y="290" fill="#8a7fd6" font-size="9.5">made executable</text>
+</svg>
