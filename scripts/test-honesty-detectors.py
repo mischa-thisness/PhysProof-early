@@ -66,6 +66,10 @@ def names_from_unused_hypothesis(report):
     return {e["name"] for e in report.get("findings", [])}
 
 
+def names_from_totalised_axiom(report):
+    return {e["axiom"] for e in report.get("findings", [])}
+
+
 CORPUS_MANIFEST = [
     {
         "detector": "conditional-form",
@@ -141,6 +145,19 @@ CORPUS_MANIFEST = [
         "expected_negative": [
             "clean_all_used",
             "clean_trivial_proof",
+        ],
+    },
+    {
+        "detector": "totalised-operator-axiom",
+        "script": "detect-totalised-operator-axiom.py",
+        "extract_names": names_from_totalised_axiom,
+        "expected_positive": [
+            "fraud_totalised_identity",
+            "fraud_private_totalised_identity",
+        ],
+        "expected_negative": [
+            "clean_combinatorial_identity",
+            "clean_totalised_boundedness",
         ],
     },
 ]

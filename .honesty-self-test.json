@@ -1,8 +1,8 @@
 {
-  "generated": "2026-06-15T00:42:24.526560+00:00",
+  "generated": "2026-06-15T01:03:02.490304+00:00",
   "corpus_dir": "tests/honesty-fraud-corpus",
-  "detectors_total": 5,
-  "detectors_passed": 5,
+  "detectors_total": 6,
+  "detectors_passed": 6,
   "detectors_failed": 0,
   "all_pass": true,
   "cases": [
@@ -91,6 +91,22 @@
       "expected_negative": [
         "clean_all_used",
         "clean_trivial_proof"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 2
+    },
+    {
+      "detector": "totalised-operator-axiom",
+      "script": "detect-totalised-operator-axiom.py",
+      "expected_positive": [
+        "fraud_totalised_identity",
+        "fraud_private_totalised_identity"
+      ],
+      "expected_negative": [
+        "clean_combinatorial_identity",
+        "clean_totalised_boundedness"
       ],
       "missing_positive": [],
       "false_positive": [],
