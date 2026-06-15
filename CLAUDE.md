@@ -315,7 +315,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-14T14:08:25-06:00 -->
+<!-- Last updated: 2026-06-14T18:42:28-06:00 -->
 
 ## Current Project State
 
@@ -345,14 +345,12 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       654 sessions
+       655 sessions
 
 ### Next Priority
-1. **Extract the general bounded-Fock-lift lemma** (s653 open Q2, now ripe): the
-   "uniform per-sector bound ⟹ Memℓp on all `lp²`" argument is duplicated across
-   `fermi_creation_memℓp` / `fermi_annihilation_memℓp` and would serve any future
-   bounded sector-operator family. Parametrize over the CLM family + the uniform
-   constant. EASY–MEDIUM; do it when a second consumer appears (number operator,
-   field smearing), not speculatively.
-2. **Build the pre-attempt axiom gate** (hb 349/351, s651 #3, still open). A check
+1. **Build the pre-attempt axiom gate** (carry-forward #2, ×4 recurring, s650–s654; still open). A
+   detector flagging every `axiom` whose conclusion is a universal identity over a `dite`-totalised
+   operator, prompting the boundedness/counterexample probe. Recon (this session) confirmed it is
+   buildable in one focused session with a deterministic 3-flag/4-clean oracle (the three historically-
+   caught false axioms vs. the four combinatorial FockSpace axioms): reuse `scripts/_lean_decl_re.py` +
 - …(truncated — see latest journal)
