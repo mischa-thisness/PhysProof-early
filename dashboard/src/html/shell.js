@@ -5763,7 +5763,10 @@ function renderHeaderHtml(navHtml) {
     + '<canvas id="stickbug-canvas" width="420" height="120" style="position:absolute;bottom:calc(100% - 4px);right:-86px;pointer-events:none;z-index:10;transform:scale(1.15);transform-origin:bottom right"></canvas>'
     + '<a href="https://adam.math.hhu.de/#/g/leanprover-community/nng4" target="_blank" rel="noopener noreferrer" title="Natural Number Game \u2014 learn Lean4 interactively" class="stickbug-speech">Let\\u2019s lean into Natural Numbers!</a>'
     + '<div class="search-bar"><button class="search-bar-phone-toggle" id="search-phone-toggle" type="button">&#128269;</button><input type="text" id="searchInput" placeholder="Search Lean definitions\u2026" aria-label="Search Lean definitions"><button id="searchBtn" aria-label="Search">\u2315</button></div>'
-    + navHtml + '</div>'
+    + '<button type="button" class="proof-stories-pill cmdk-pill" onclick="openCommandPalette();return false" aria-label="Search everything" title="Search everything \u2014 routes, nodes, sorrys, glossary (Ctrl/Cmd-K)">\u2318K Search</button>'
+    + navHtml
+    + '<span class="proof-stories-wrap"><button type="button" class="proof-stories-pill" id="more-nav-pill" aria-haspopup="true" aria-expanded="false" onclick="toggleHeaderPill(this,&apos;more-nav-popover&apos;,&apos;_moreNavState&apos;);return false" title="More views \u2014 Sorrys, Falsifiers, Lessons, History, Axioms, Glossary">\u2630 More <span class="ps-caret">\u25be</span></button><div class="proof-stories-popover" id="more-nav-popover" role="menu"><a href="/sorrys" class="proof-story-link" role="menuitem" title="Wall of open sorrys">Wall of Sorrys</a><a href="/falsifiers" class="proof-story-link" role="menuitem" title="How would PhysProof be wrong?">Falsifiers</a><a href="/lessons" class="proof-story-link" role="menuitem" title="Lessons learned from the event stream">Lessons Learned</a><a href="/honest-history" class="proof-story-link" role="menuitem" title="Honest-count trajectory">Honest-Count History</a><a href="/axiom-simulator" class="proof-story-link" role="menuitem" title="Axiom-discharge simulator">Axiom Simulator</a><a href="/awareness/live" class="proof-story-link" role="menuitem" title="AWARENESS A1-A4 live evaluation">AWARENESS Live</a><a href="/glossary" class="proof-story-link" role="menuitem" title="Deep-linkable glossary">Glossary</a></div></span>'
+    + '</div>'
     + '</div>';
 }
 
@@ -6439,6 +6442,11 @@ function renderStats() {
 
   var target = document.getElementById('stats-inline') || document.getElementById('stats-row');
   if (target) target.innerHTML = html;
+  // Subpage stats compaction (desktop UI/UX audit P2): hide the project-wide
+  // extra metrics on non-Graph routes so the subpage's own H1/content sit higher.
+  // renderStats() re-runs on every navigateTo/renderCurrentView, so this tracks
+  // route changes. CSS (#stats-inline.pp-stats-subpage) scopes it to desktop.
+  if (target) target.classList.toggle('pp-stats-subpage', (typeof currentView !== 'undefined' && currentView !== 'graph'));
   // A11y: the stat pills are click-only divs minted here — stamp them focusable
   // (role=button/tabindex) so the delegated keydown handler can activate them.
   if (target && typeof _a11yEnhance === 'function') _a11yEnhance(target);
@@ -8052,6 +8060,10 @@ function _renderGraphInner(graphEl) {
       groupStyleAttr += ';filter:drop-shadow(0 0 3px ' + ns.modeColor + ')';
     }
     svg += '<g data-id="'+n.id+'" style="'+groupStyleAttr+'" opacity="'+opacity+'" role="option" tabindex="-1" aria-selected="false" aria-label="'+esc(n.label)+'">';
+    // Full-name hover tooltip (desktop UI/UX audit P2): card titles wrap+truncate,
+    // and same-prefix siblings (e.g. several "BF Gap Correctne…") can't be told
+    // apart without clicking — a native <title> surfaces the full name on hover.
+    svg += '<title>'+esc(n.label || n.id || '')+'</title>';
 
     // COLOR-mode corner chip — drawn BEFORE the card rect so the node body
     // obscures the inner half. Only a ~6x6 wedge at the top-right protrudes,
@@ -11654,7 +11666,7 @@ function renderGraphControls() {
   // Chips are now compact: each row needs to fit within ~22px to pack two
   // rows + 4px gap into the 52px lens-height budget.
   var groupStyle = 'display:flex;gap:3px;align-items:center;padding:2px 7px 2px 5px;border-radius:5px;background:color-mix(in srgb, var(--bg3) 55%, transparent);border:1px solid var(--border);';
-  var labelStyle = 'font-size:9px;color:var(--text3);font-weight:700;letter-spacing:0.1em;margin-right:4px;text-transform:uppercase;';
+  var labelStyle = 'font-size:10px;color:var(--text2);font-weight:700;letter-spacing:0.1em;margin-right:4px;text-transform:uppercase;';
   var btnStyle = 'font-size:10px;padding:2px 7px;border-radius:3px;cursor:pointer;font-family:inherit;line-height:1.3;transition:background 120ms,border-color 120ms;';
   // Structure:
   //   [lens-icon (standalone, spans both rows)]  [stack:
@@ -11775,7 +11787,7 @@ function renderGraphControls() {
   // Emit standalone lens icon first, then open a single row with all chips.
   html += lensIcon
        + '<div class="graph-controls-row">'
-       + '<div style="' + groupStyle + '" title="Layout lens — choose how nodes are grouped">';
+       + '<div style="' + groupStyle + '" title="Layout lens — choose how nodes are grouped"><span style="' + labelStyle + '">Lens</span>';
   lensChoices.forEach(function(c) {
     var act = GRAPH_LENS === c.k;
     html += '<button title="'+c.title+'" onclick="setGraphLens(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--amber)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--amber) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--amber)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + '</button>';
@@ -14158,12 +14170,22 @@ function renderLiveView() {
 //   /lessons          — extracted insights from session journals (F10)
 //   /honest-history   — honest-count time-series (F6)
 
-function _surfaceShell(title, lede, bodyHtml) {
+// Shared status pill — one consistent treatment across data surfaces
+// (Falsifiers, AWARENESS-Live). (desktop UI/UX audit P3 — was a bordered pill
+// on /falsifiers vs bare colored text on /awareness/live.)
+function statusPill(label, color) {
+  return '<span style="font-size:9px;letter-spacing:0.6px;text-transform:uppercase;color:' + color + ';border:1px solid ' + color + ';padding:1px 7px;border-radius:11px;white-space:nowrap;flex-shrink:0">' + esc(label) + '</span>';
+}
+
+function _surfaceShell(title, lede, bodyHtml, maxW) {
   var content = document.getElementById('content');
   if (!content) return;
+  // maxW widens the outer wrapper for grid-heavy surfaces (e.g. the Sorrys wall)
+  // so cards use the full desktop width; the title/lede stay at reading width.
+  // (desktop UI/UX audit P2)
   content.innerHTML =
-    '<div style="max-width:1100px;margin:0 auto;padding:18px 22px 60px">'
-    + '<h1 style="font-size:22px;margin:8px 0 4px;color:var(--text-bright);font-weight:600;letter-spacing:-0.01em">' + esc(title) + '</h1>'
+    '<div style="max-width:' + (maxW || '1100px') + ';margin:0 auto;padding:18px 22px 60px">'
+    + '<h1 style="font-size:22px;margin:8px 0 4px;color:var(--text-bright);font-weight:600;letter-spacing:-0.01em;max-width:1100px">' + esc(title) + '</h1>'
     + (lede ? '<p style="color:var(--text2);font-size:13px;line-height:1.5;margin:0 0 18px;max-width:780px">' + lede + '</p>' : '')
     + bodyHtml
     + '</div>';
@@ -14287,10 +14309,10 @@ function renderSorrysView() {
     + '.sorry-card:hover{border-color:var(--amber);transform:translateY(-1px)}'
     + '.sorry-card.good-first{border-left-color:var(--green)}'
     + '.sorry-card-title{font-family:JetBrainsMono,monospace;font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:3px}'
-    + '.sorry-card-file{font-size:9px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+    + '.sorry-card-file{font-size:10px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
     + '.sorry-card-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}'
-    + '.sorry-card-badge{font-size:9px;padding:1px 6px;border-radius:3px;text-transform:uppercase;letter-spacing:0.4px}'
-    + '.sorry-card-cascade{margin-left:auto;font-size:9px;color:var(--text3)}'
+    + '.sorry-card-badge{font-size:10px;padding:1px 6px;border-radius:3px;text-transform:uppercase;letter-spacing:0.4px}'
+    + '.sorry-card-cascade{margin-left:auto;font-size:10px;color:var(--text3)}'
     + '.sorry-card-cascade strong{color:var(--blue)}'
     + '</style>';
   var grid = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px">';
@@ -14321,7 +14343,7 @@ function renderSorrysView() {
     }
   }
   var lede = 'Every <code style="background:var(--bg2);padding:1px 4px;border-radius:3px">sorry</code> is open work \\u2014 explicitly admitted, not hidden. Filter to find one to work on, or jump straight to the <strong style="color:var(--green)">Good-First lane</strong> (' + goodFirstCount + ' candidates: trivial/easy, sketched, not poisoned, not vacuous).';
-  _surfaceShell('Wall of Open Sorrys', lede, filterRow + grid);
+  _surfaceShell('Wall of Open Sorrys', lede, filterRow + grid, 'min(96vw,1800px)');
   var qInput = document.getElementById('sorry-q');
   if (qInput) {
     var deb = null;
@@ -14399,9 +14421,9 @@ function renderAwarenessLiveView() {
   function panel(key, name, status, body, color) {
     var dot = '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + color + ';margin-right:6px;vertical-align:middle"></span>';
     return '<div style="background:var(--bg1);border:1px solid var(--border);border-left:3px solid ' + color + ';border-radius:8px;padding:14px 16px;margin-bottom:12px">'
-      + '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">'
+      + '<div style="display:flex;justify-content:flex-start;align-items:baseline;gap:10px;flex-wrap:wrap">'
       + '<div style="font-weight:600;color:var(--text-bright);font-size:13px">' + dot + esc(key) + ' \\u2014 ' + esc(name) + '</div>'
-      + '<div style="font-size:10px;text-transform:uppercase;letter-spacing:0.6px;color:' + color + '">' + esc(status) + '</div>'
+      + statusPill(status, color)
       + '</div>'
       + '<div style="margin-top:8px;color:var(--text2);font-size:12px;line-height:1.55">' + body + '</div>'
       + '</div>';
@@ -14465,9 +14487,9 @@ function renderFalsifiersView() {
   function statusLabel(s) { return s === 'falsified' ? 'WOULD FALSIFY' : s === 'tested-passed' ? 'TESTED PASSED' : s === 'unfalsified' ? 'UNFALSIFIED' : 'UNTESTED'; }
   var rows = SEED.map(function(f) {
     return '<div style="background:var(--bg1);border:1px solid var(--border);border-left:3px solid ' + statusColor(f.status) + ';border-radius:6px;padding:12px 14px;margin-bottom:8px">'
-      + '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">'
-      + '<div style="font-size:12px;color:var(--text-bright);font-weight:600">' + esc(f.claim) + '</div>'
-      + '<span style="font-size:9px;letter-spacing:0.6px;color:' + statusColor(f.status) + ';border:1px solid ' + statusColor(f.status) + ';padding:1px 6px;border-radius:11px">' + statusLabel(f.status) + '</span>'
+      + '<div style="display:flex;justify-content:flex-start;align-items:baseline;gap:10px;flex-wrap:wrap">'
+      + statusPill(statusLabel(f.status), statusColor(f.status))
+      + '<div style="font-size:12px;color:var(--text-bright);font-weight:600;flex:1 1 200px">' + esc(f.claim) + '</div>'
       + '</div>'
       + '<div style="margin-top:6px;color:var(--text2);font-size:11px;line-height:1.5"><span style="color:var(--text3);text-transform:uppercase;font-size:9px;letter-spacing:0.5px;margin-right:6px">would be wrong if</span>' + esc(f.falsifier) + '</div>'
       + '<div style="margin-top:6px;font-size:10px;color:var(--text3)">'
@@ -14614,12 +14636,32 @@ function renderHonestHistoryView() {
       + buckets.map(function(b) { return '<span style="font-size:10px;color:var(--text2)"><span style="display:inline-block;width:8px;height:8px;background:' + b[2] + ';border-radius:2px;margin-right:4px;vertical-align:middle"></span>' + esc(b[0]) + ' <strong style="color:var(--text-bright)">' + b[1] + '</strong></span>'; }).join('')
       + '</div></div>';
   }
+  // Gridlines + y-ticks + dated x-ticks (desktop UI/UX audit P3): the chart had
+  // only two endpoint labels, so the dip's date and value could not be read.
+  var yTicks = '';
+  var NT = 4;
+  for (var _t = 0; _t <= NT; _t++) {
+    var _yv = domLo + (_t / NT) * (domHi - domLo);
+    var _yy = y(_yv);
+    yTicks += '<line x1="' + padX + '" y1="' + _yy.toFixed(1) + '" x2="' + (w - padX) + '" y2="' + _yy.toFixed(1) + '" stroke="var(--border)" stroke-width="0.5" opacity="0.5"/>'
+      + '<text x="' + (padX - 6) + '" y="' + (_yy + 3).toFixed(1) + '" font-size="9" fill="var(--text3)" text-anchor="end">' + Math.round(_yv) + '</text>';
+  }
+  var xTicks = '';
+  if (history.length > 1) {
+    var NX = Math.min(5, history.length);
+    for (var _xi = 0; _xi < NX; _xi++) {
+      var _idx = Math.round(_xi / (NX - 1) * (history.length - 1));
+      var _xx = x(_idx);
+      var _dt = shortDate(history[_idx].timestamp);
+      if (!_dt) continue;
+      xTicks += '<line x1="' + _xx.toFixed(1) + '" y1="' + (h-padY) + '" x2="' + _xx.toFixed(1) + '" y2="' + (h-padY+4) + '" stroke="var(--text3)" stroke-width="0.5"/>'
+        + '<text x="' + _xx.toFixed(1) + '" y="' + (h-4) + '" font-size="9" fill="var(--text3)" text-anchor="middle">' + _dt + '</text>';
+    }
+  }
   var chart =
     '<svg class="honest-chart" viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;max-width:1000px;height:auto;background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:8px">'
-    + '<text x="' + (padX/2) + '" y="' + (padY+3) + '" font-size="9" fill="var(--text3)">' + maxN + '</text>'
-    + '<text x="' + (padX/2) + '" y="' + (h-padY) + '" font-size="9" fill="var(--text3)">' + domLo + '</text>'
-    + '<text x="' + padX + '" y="' + (h-4) + '" font-size="9" fill="var(--text3)">' + (firstDate || 'start') + '</text>'
-    + '<text x="' + (w-padX) + '" y="' + (h-4) + '" font-size="9" fill="var(--text3)" text-anchor="end">' + (lastDate || 'now') + '</text>'
+    + yTicks
+    + xTicks
     + annotMarks
     + '<path d="' + path + '" fill="none" stroke="var(--green)" stroke-width="2" vector-effect="non-scaling-stroke"/>'
     + '</svg>'
@@ -14654,7 +14696,18 @@ function renderAxiomSimulatorView() {
     _surfaceShell('Axiom-Discharge Simulator', '', '<div class="state-empty"><div class="state-headline">No axiom data loaded</div><div>Run <code>make axiom-stratification</code> then push.</div></div>');
     return;
   }
-  var selected = window._axSimSel || axioms[0].name || axioms[0].axiom || '';
+  // Sort axioms for the list + default selection (desktop UI/UX audit P2/P3):
+  // a triage tool's value is high-dependent axioms, so default to dependents-desc
+  // and default-select the top one (was: leaf-level axioms[0] -> near-empty pane).
+  var sortMode = window._axSimSort || 'deps';
+  function _axDeps(a) { return (a.dependents || a.unblocks || a.affects || []).length || 0; }
+  function _axLvl(a) { var l = a.level != null ? a.level : (a.trust_level != null ? a.trust_level : 4); return parseInt(l, 10) || 0; }
+  function _axName(a) { return a.name || a.axiom || ''; }
+  var sortedAxioms = axioms.slice();
+  if (sortMode === 'name') sortedAxioms.sort(function(a, b) { return _axName(a).localeCompare(_axName(b)); });
+  else if (sortMode === 'trust') sortedAxioms.sort(function(a, b) { return _axLvl(a) - _axLvl(b) || _axDeps(b) - _axDeps(a); });
+  else sortedAxioms.sort(function(a, b) { return _axDeps(b) - _axDeps(a) || _axName(a).localeCompare(_axName(b)); });
+  var selected = window._axSimSel || _axName(sortedAxioms[0]) || '';
   function findAxiom(name) {
     return axioms.find(function(a) { return (a.name || a.axiom) === name; }) || null;
   }
@@ -14670,7 +14723,7 @@ function renderAxiomSimulatorView() {
     if (n === 4) return 'var(--amber)';
     return 'var(--red)';
   }
-  var listHtml = axioms.slice(0, 200).map(function(a) {
+  var listHtml = sortedAxioms.slice(0, 200).map(function(a) {
     var n = a.name || a.axiom || '';
     var l = a.level != null ? a.level : (a.trust_level != null ? a.trust_level : 4);
     var d = (a.dependents || a.unblocks || a.affects || []).length || 0;
@@ -14699,7 +14752,12 @@ function renderAxiomSimulatorView() {
     + '</div>';
   var html = '<div class="axsim-grid" style="display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start">'
     + '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;max-height:70vh;overflow-y:auto">'
-    + '<div style="padding:10px 12px;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px;border-bottom:1px solid var(--border);background:var(--bg1)">' + axioms.length + ' axioms</div>'
+    + '<div style="padding:8px 12px;border-bottom:1px solid var(--border);background:var(--bg1);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
+    +   '<span style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px">' + axioms.length + ' axioms' + (axioms.length > 200 ? ' \\u00b7 showing 200' : '') + '</span>'
+    +   '<span style="display:flex;gap:2px" role="group" aria-label="Sort axioms">'
+    +   ['deps','trust','name'].map(function(m){ var lbl = {deps:'dependents',trust:'trust',name:'name'}[m]; var on = (sortMode===m); return '<button type="button" class="ax-sort-btn" data-sort="'+m+'" aria-pressed="'+on+'" title="Sort by '+lbl+'" style="font-family:inherit;font-size:9px;text-transform:uppercase;letter-spacing:0.4px;padding:2px 7px;border-radius:9px;cursor:pointer;border:1px solid '+(on?'var(--amber)':'var(--border)')+';background:'+(on?'color-mix(in srgb,var(--amber) 14%,transparent)':'transparent')+';color:'+(on?'var(--amber)':'var(--text3)')+'">'+lbl+'</button>'; }).join('')
+    +   '</span>'
+    + '</div>'
     + listHtml
     + '</div>'
     + '<div>' + detail + '</div>'
@@ -14708,6 +14766,12 @@ function renderAxiomSimulatorView() {
   document.querySelectorAll('.ax-row').forEach(function(r) {
     r.addEventListener('click', function() {
       window._axSimSel = r.getAttribute('data-name');
+      renderAxiomSimulatorView();
+    });
+  });
+  document.querySelectorAll('.ax-sort-btn').forEach(function(b) {
+    b.addEventListener('click', function() {
+      window._axSimSort = b.getAttribute('data-sort');
       renderAxiomSimulatorView();
     });
   });

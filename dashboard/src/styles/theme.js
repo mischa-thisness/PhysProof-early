@@ -40,13 +40,13 @@ export const THEME_CSS = `
   /* Brand accent colors (darkened ~12% for WCAG AA on light bg) */
   --green: light-dark(#177a5b, #1D9E75);
   --amber: light-dark(#9a6213, #BA7517);
-  --red: light-dark(#c43c3b, #E24B4A);
+  --red: light-dark(#c43c3b, #EA5C5B);
   --blue: light-dark(#3b5fcc, #a28de8);
   --purple: light-dark(#6b3fcc, #a28de8);
-  --coral: light-dark(#b94c28, #D85A30);
+  --coral: light-dark(#b94c28, #E36A40);
   --pink: light-dark(#802d48, #993556);
   --gray: light-dark(#4e4d4a, #5F5E5A);
-  --cyan: light-dark(#0891b2, #06b6d4);
+  --cyan: light-dark(#0e7490, #06b6d4);
 
   /* Status colors */
   --status-done: light-dark(#177a5b, #1D9E75);

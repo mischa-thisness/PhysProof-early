@@ -7,24 +7,31 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(_){}<\/script>
 <title>Dashboard Glossary — PhysProof</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
 <style>
   :root {
-    --bg: #0c0d12; --bg2: #15161d; --fg: #e6e6e6; --fg-dim: #aaa; --fg-mute: #777;
-    --accent: #a28de8; --accent2: #7ad7f0; --rule: #2a2b35; --code-bg: #1b1d27;
-    --ok: #6dd58c; --warn: #e2b06c; --bad: #e26c7a;
+    color-scheme: light dark;
+    --bg: light-dark(#f8f9fa, #0c0d12); --bg2: light-dark(#eceef2, #15161d);
+    --fg: light-dark(#1f2328, #e6e6e6); --fg-dim: light-dark(#54585f, #aaaaaa); --fg-mute: light-dark(#6a7178, #8a8a8a);
+    --accent: light-dark(#6b3fcc, #a28de8); --accent2: light-dark(#0e7490, #7ad7f0);
+    --rule: light-dark(#d4d7dd, #2a2b35); --code-bg: light-dark(#ecebe4, #1b1d27);
+    --ok: light-dark(#177a5b, #6dd58c); --warn: light-dark(#9a6213, #e2b06c); --bad: light-dark(#c43c3b, #e26c7a);
+    --heading: light-dark(#16191e, #ffffff);
   }
+  html[data-theme="light"] { color-scheme: light; }
+  html[data-theme="dark"]  { color-scheme: dark; }
   html { background: var(--bg); color: var(--fg); }
   body { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace; max-width: 820px; margin: 0 auto; padding: 2.4rem 1.2rem 6rem; line-height: 1.68; font-size: 14px; }
   a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
   a:hover { color: var(--accent2); border-bottom-color: var(--accent2); }
   .back { display: inline-block; margin-bottom: 1.4rem; font-size: 12px; color: var(--fg-dim); border-bottom: 1px dotted var(--fg-dim); }
   .back:hover { color: var(--accent); border-bottom-color: var(--accent); }
-  h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.3rem; color: #fff; }
+  h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.3rem; color: var(--heading); }
   .subtitle { color: var(--fg-dim); font-size: 12.5px; max-width: 700px; margin: 0 0 2rem; line-height: 1.6; }
   h2 { font-size: 1.05rem; font-weight: 600; color: var(--accent); margin: 2.4rem 0 0.6rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); letter-spacing: 0.01em; text-transform: uppercase; font-size: 11px; }
-  h3 { font-size: 1rem; font-weight: 700; color: #fff; margin: 1.3rem 0 0.25rem; scroll-margin-top: 1rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: var(--heading); margin: 1.3rem 0 0.25rem; scroll-margin-top: 1rem; }
   h3 .anchor { color: var(--fg-mute); font-size: 11px; margin-left: 8px; font-weight: 400; opacity: 0; transition: opacity 0.15s; border-bottom: none; }
   h3:hover .anchor { opacity: 1; }
   h3:target { color: var(--accent); }
@@ -40,9 +47,9 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   .pill-legend.good { background: rgba(109, 213, 140, 0.14); color: var(--ok); }
   .pill-legend.warn { background: rgba(226, 176, 108, 0.14); color: var(--warn); }
   .pill-legend.bad  { background: rgba(226, 108, 122, 0.14); color: var(--bad);  }
-  .nav { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; font-size: 11px; padding: 0.8rem 1rem; background: var(--bg2); border-radius: 4px; margin: 0 0 1.8rem; }
-  .nav a { color: var(--fg-dim); border-bottom: none; }
-  .nav a:hover { color: var(--accent); }
+  .nav { display: flex; flex-wrap: wrap; gap: 0.45rem 0.5rem; font-size: 11px; padding: 0.8rem 1rem; background: var(--bg2); border-radius: 4px; margin: 0 0 1.8rem; }
+  .nav a { color: var(--fg); border-bottom: none; background: var(--code-bg); border: 1px solid var(--rule); border-radius: 10px; padding: 2px 9px; transition: color 0.12s, border-color 0.12s; }
+  .nav a:hover { color: var(--accent); border-color: var(--accent); }
   /* Embedded mode: shrink padding + widen the column when iframed by the dashboard modal */
   body.embedded { max-width: 1080px; padding: 1.1rem 1.4rem 3rem; font-size: 13px; line-height: 1.62; }
   body.embedded h1 { font-size: 1.3rem; }
@@ -62,17 +69,18 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   .entry.hidden { display: none; }
   .entry mark { background: rgba(162, 141, 232, 0.35); color: inherit; padding: 0 1px; border-radius: 2px; }
   .search-empty { display: none; color: var(--fg-mute); font-style: italic; padding: 1.2rem 0; text-align: center; font-size: 12px; }
-  .search-box input::placeholder { color: var(--fg-mute); opacity: 0.7; }
+  .search-box input::placeholder { color: var(--fg-dim); opacity: 1; }
 
   /* Changelog cards: replaces the old flat ul with a discrete-card layout */
   .changelog-cards { display: grid; grid-template-columns: 1fr; gap: 0.7rem; margin: 0 0 1.4rem; }
   body.embedded .changelog-cards { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  @media (min-width: 1280px) { body:not(.embedded) .changelog-cards { grid-template-columns: 1fr 1fr; gap: 0.6rem; } }
   .cl-card { background: var(--bg2); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 3px; padding: 0.7rem 0.9rem; }
   .cl-card:first-child { border-left-color: var(--accent2); }
   .cl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.4rem; }
   .cl-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); text-transform: uppercase; }
   .cl-card:first-child .cl-tag { color: var(--accent2); }
-  .cl-when { font-size: 10px; color: var(--fg-mute); font-variant-numeric: tabular-nums; }
+  .cl-when { font-size: 11px; color: var(--fg-mute); font-variant-numeric: tabular-nums; }
   .cl-body p { margin: 0; font-size: 12px; line-height: 1.55; color: var(--fg); }
 </style>
 </head>
@@ -174,7 +182,7 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   <a href="#contagion">contagion</a>
   <a href="#integrity">integrity audit</a>
   <a href="#calibration">difficulty calibration</a>
-  <a href="#changelog" style="margin-left:auto;color:var(--accent);border-bottom:1px dotted var(--accent)">changelog ↓</a>
+  <a href="#changelog" style="margin-left:auto;color:var(--accent);border-color:var(--accent)">changelog ↓</a>
 </div>
 
 <div class="search-box">

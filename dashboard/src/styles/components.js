@@ -397,24 +397,29 @@ export const COMPONENT_CSS = `
 }
 /* === Welcome card (first-visit orientation) === */
 .welcome-card {
+  /* Bottom-centered first-visit orientation (desktop UI/UX audit P3): was a
+     bottom-right toast that overlapped the cat/umbrella mascot and read like a
+     dismissible cookie notice. Centered + slightly wider reads as a deliberate
+     welcome without blocking the page. */
   position: fixed;
-  bottom: 16px;
-  right: 16px;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 90;
   background: var(--bg1);
   border: 1px solid var(--border2);
   border-left: 3px solid var(--amber);
   border-radius: 8px;
   box-shadow: var(--modal-shadow);
-  max-width: 360px;
+  max-width: 420px;
   padding: 14px 16px 12px;
   font-size: 12px;
   color: var(--text);
   animation: welcome-rise 600ms ease-out;
 }
 @keyframes welcome-rise {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .welcome-card { animation-duration: 0.01ms; }
@@ -458,6 +463,7 @@ export const COMPONENT_CSS = `
     right: 8px;
     left: 8px;
     max-width: none;
+    transform: none; /* reset desktop bottom-center centering for full-width phone layout */
   }
   /* 44px tap target for the dismiss X, re-anchored to the corner (audit s579 TYPO-04) */
   .welcome-card-dismiss {

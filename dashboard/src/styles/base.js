@@ -18,7 +18,7 @@ body {
 #content { flex: 1; min-height: 0; overflow: hidden; padding: 0 20px; }
 #footer { flex-shrink: 0; padding: 3px 20px 7px; margin-top: -2px; }
 .nav-link {
-  font-size: 10px; color: var(--text4); text-decoration: none;
+  font-size: 12px; color: var(--text4); text-decoration: none;
   padding: 4px 12px; border-radius: 4px;
   display: inline-flex; align-items: center; justify-content: center;
   background: var(--bg2); border: 1px solid var(--border);
@@ -80,13 +80,21 @@ body {
 .pp-stat-clickable:hover, .pp-stat-clickable:focus-visible { border-bottom-color: var(--amber); background: color-mix(in srgb, var(--amber) 8%, transparent); outline: none; }
 .pp-stat-clickable:hover .pp-stat-value, .pp-stat-clickable:focus-visible .pp-stat-value { color: var(--amber); filter: none; }
 .pp-stat-value { font-size: 14px; font-weight: 700; }
-.pp-stat-label { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.04em; }
-.pp-stat-sub { font-size: 10px; color: var(--text3); margin-left: 2px; }
+.pp-stat-label { font-size: 10px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.04em; }
+.pp-stat-sub { font-size: 10px; color: var(--text2); margin-left: 2px; }
 .pp-stat-sep { color: var(--border); font-size: 9px; user-select: none; opacity: 0.28; margin: 0 -2px; }
 /* Drawer group labels (s581): physics / integrity / narrative. On desktop the
    .pp-stats-extra wrapper is display:contents, so these flow inline and double as
    subtle dividers (the left border replaces the old | separators). */
 .pp-stat-grouplabel { font-size: 8px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.11em; opacity: 0.55; align-self: center; padding: 0 1px 0 7px; margin-left: 3px; border-left: 1px solid var(--border); user-select: none; white-space: nowrap; cursor: default; }
+/* Subpage stats compaction (desktop UI/UX audit P2): on non-Graph routes the
+   project-wide physics/integrity/narrative extra metrics are hidden so the
+   subpage's own H1 + content sit higher; the full set lives on the Graph home.
+   Desktop-only — mobile keeps its existing "more" tap-to-expand behavior. */
+@media (min-width: 1024px) {
+  #stats-inline.pp-stats-subpage .pp-stats-extra { display: none; }
+  #stats-inline.pp-stats-subpage .pp-stats-toggle { display: none; }
+}
 .pp-progress { display: flex; align-items: center; gap: 8px; }
 .pp-progress-bar { width: 80px; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
 .pp-progress-fill { height: 100%; border-radius: 2px; transition: width .3s; }
@@ -297,7 +305,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .detail-doc { font-size: 10px; line-height: 1.6; color: var(--text); }
 
 /* Millennium special box */
-.millennium-box { margin-top: 8px; padding: 8px 10px; border-radius: 4px; background: color-mix(in srgb, var(--pink) 7%, transparent); border: 1px solid color-mix(in srgb, var(--pink) 15%, transparent); font-size: 10px; color: var(--pink); line-height: 1.5; }
+.millennium-box { margin-top: 8px; padding: 8px 10px; border-radius: 4px; background: color-mix(in srgb, var(--pink) 7%, transparent); border: 1px solid color-mix(in srgb, var(--pink) 15%, transparent); font-size: 10px; color: light-dark(#802d48, #cf6a86); line-height: 1.5; }
 
 .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; margin-bottom: 4px; justify-content: center; padding: 0 16px; }
 .legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--text3); }
@@ -502,7 +510,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 /* === Live View CSS === */
 .live-container { width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
 
-.main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: 100%; overflow: hidden; position: relative; flex: 1; min-height: 0; }
+.main { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 16px; height: 100%; overflow: hidden; position: relative; flex: 1; min-height: 0; }
 .left-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; }
 .right-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; }
 /* Left column reflow (s575): Session journal (top) stacked over the Heartbeats
@@ -874,7 +882,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .context-meter-fill { height: 100%; border-radius: 2px; transition: width .5s ease, background .5s ease; }
 
 .sorry-item { padding: 8px 14px; border-bottom: 1px solid color-mix(in srgb, var(--heading-color) 2%, transparent); display: grid; grid-template-columns: 8px 1fr auto; gap: 8px; align-items: center; font-size: 10px; }
-.sorry-meta { color: var(--text3); font-size: 9px; }
+.sorry-meta { color: var(--text3); font-size: 10px; }
 
 .footer { margin-top: 20px; padding: 20px 24px; background: var(--bg1); border: 1px solid var(--border); border-radius: 6px; font-size: 10px; color: var(--text3); line-height: 1.7; }
 .footer code { color: var(--green); }
