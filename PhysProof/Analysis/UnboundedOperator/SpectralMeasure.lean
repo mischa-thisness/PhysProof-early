@@ -472,6 +472,20 @@ theorem proj_subset (E : ProjectionValuedMeasure H) (S T : Set ℝ) (h : S ⊆ T
   rw [Set.inter_eq_left.mpr h] at this
   exact this.symm
 
+/-- **Spectral projections of a PVM pairwise commute.** For any two measurable
+sets `S T : Set ℝ`, the spectral projections `E(S)` and `E(T)` commute as
+continuous linear maps. This is the multiplicativity field `proj_inter`
+combined with the symmetry of set intersection (`S ∩ T = T ∩ S`).
+
+The `PVMBridge` construction relies on this fact in prose ("the E-projections,
+which pairwise commute by `proj_inter`") but it was never stated as a lemma;
+this fills that documented gap. It is the standard "the spectral projections
+of one self-adjoint operator commute" fact (Reed & Simon Vol. I, §VII). -/
+theorem proj_commute (E : ProjectionValuedMeasure H) (S T : Set ℝ) :
+    (E.proj S).toClm.comp (E.proj T).toClm =
+      (E.proj T).toClm.comp (E.proj S).toClm := by
+  rw [← E.proj_inter S T, ← E.proj_inter T S, Set.inter_comm]
+
 /-- **PVM monotonicity for zero projections.** If `S ⊆ T` and `E.proj T = 0`,
     then `E.proj S = 0`. Direct consequence of `proj_subset`: from
     `(proj S).toClm ∘ (proj T).toClm = (proj S).toClm`, substituting
@@ -995,6 +1009,7 @@ assert_no_sorry ProjectionValuedMeasure.inner_proj_disjoint
 assert_no_sorry ProjectionValuedMeasure.norm_stepApprox_le
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_le
 assert_no_sorry ProjectionValuedMeasure.proj_subset
+assert_no_sorry ProjectionValuedMeasure.proj_commute
 assert_no_sorry ProjectionValuedMeasure.proj_subset_zero
 assert_no_sorry ProjectionValuedMeasure.norm_proj_mono
 assert_no_sorry ProjectionValuedMeasure.norm_proj_Ico_mono
