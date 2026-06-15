@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-14T19:47:12.136779",
+  "generated": "2026-06-14T20:13:47.911435",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 294,
+    "files_audited": 295,
     "files_with_findings": 8,
-    "files_clean": 286,
+    "files_clean": 287,
     "integrity_avg": 95
   },
   "findings": [
@@ -2615,6 +2615,15 @@
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
       "id": "hom_dip_test",
       "label": "Hong-Ou-Mandel Two-Photon Interference",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "id": "mermin_ghz_test",
+      "label": "Mermin-GHZ Three-Particle Nonlocality",
       "phase": 10,
       "integrity": 100,
       "findings": 0,

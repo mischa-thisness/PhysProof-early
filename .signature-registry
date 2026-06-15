@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-14T19:47:11.271094",
+  "generated": "2026-06-14T20:13:47.093116",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -43984,6 +43984,86 @@
       "kind": "theorem",
       "signature": "theorem hom_long_chain_35_year_progression_via_classical_ceiling : (hom_classical_ceiling.value : \u211d) < (hom_dip_hom_1987.value : \u211d) - (hom_dip_hom_1987.uncertainty : \u211d) \u2227 (hom_dip_hom_1987.value : \u211d) + (hom_dip_hom_1987.uncertainty : \u211d) < (hom_dip_on_chip_modern.value : \u211d) - (hom_dip_on_chip_modern.uncertainty : \u211d) \u2227 (hom_dip_on_chip_modern.value : \u211d) + (hom_dip_on_chip_modern.uncertainty : \u211d) \u2264 1",
       "hash": "ff7f029ca82f6058"
+    },
+    "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_ghz_pan_2000": {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "line": 166,
+      "name": "mermin_ghz_pan_2000",
+      "kind": "def",
+      "signature": "def mermin_ghz_pan_2000 : Measurement where experimentName",
+      "hash": "c12faa619732f0f4"
+    },
+    "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_ghz_qm_ideal": {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "line": 180,
+      "name": "mermin_ghz_qm_ideal",
+      "kind": "def",
+      "signature": "def mermin_ghz_qm_ideal : Measurement where experimentName",
+      "hash": "6ac4e555be2d1fe1"
+    },
+    "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_ghz_lhv_ceiling": {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "line": 195,
+      "name": "mermin_ghz_lhv_ceiling",
+      "kind": "def",
+      "signature": "def mermin_ghz_lhv_ceiling : Measurement where experimentName",
+      "hash": "cafaa8e0199225fe"
+    },
+    "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_pan_consistent_quantum": {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "line": 210,
+      "name": "mermin_pan_consistent_quantum",
+      "kind": "theorem",
+      "signature": "theorem mermin_pan_consistent_quantum : mermin_ghz_pan_2000.consistentWith (Set.Icc (0 : \u211d) 4)",
+      "hash": "7b80995f3a20c8c0"
+    },
+    "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_pan_central_above_2": {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "line": 219,
+      "name": "mermin_pan_central_above_2",
+      "kind": "theorem",
+      "signature": "theorem mermin_pan_central_above_2 : (mermin_ghz_pan_2000.value : \u211d) > 2",
+      "hash": "676e084a9168ba1e"
+    },
+    "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::lhv_interval_falsified": {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "line": 229,
+      "name": "lhv_interval_falsified",
+      "kind": "theorem",
+      "signature": "theorem lhv_interval_falsified : \u00ac (mermin_ghz_pan_2000.consistentWith (Set.Icc (0 : \u211d) 2))",
+      "hash": "b7edc31608d00cc8"
+    },
+    "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::lhv_falsified_by_pan": {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "line": 239,
+      "name": "lhv_falsified_by_pan",
+      "kind": "theorem",
+      "signature": "theorem lhv_falsified_by_pan (T : Prop) (hT : T \u2192 mermin_ghz_pan_2000.consistentWith (Set.Icc (0 : \u211d) 2)) : \u00ac T",
+      "hash": "91c02d09cfa39818"
+    },
+    "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_quantum_classical_gap": {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "line": 250,
+      "name": "mermin_quantum_classical_gap",
+      "kind": "theorem",
+      "signature": "theorem mermin_quantum_classical_gap : (mermin_ghz_qm_ideal.value : \u211d) - mermin_ghz_lhv_ceiling.value = 2",
+      "hash": "da823437963b23c0"
+    },
+    "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_pan_disjoint_lhv": {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "line": 257,
+      "name": "mermin_pan_disjoint_lhv",
+      "kind": "theorem",
+      "signature": "theorem mermin_pan_disjoint_lhv : mermin_ghz_pan_2000.disjointFrom mermin_ghz_lhv_ceiling",
+      "hash": "87db3a12dddb9fe8"
+    },
+    "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::merminGHZTest_consistent": {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "line": 274,
+      "name": "merminGHZTest_consistent",
+      "kind": "theorem",
+      "signature": "theorem merminGHZTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "038f6a0e5407f379"
     },
     "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean::grover_3qubit_iterations": {
       "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",

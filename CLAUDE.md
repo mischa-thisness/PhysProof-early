@@ -315,12 +315,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-14T20:03:19-06:00 -->
+<!-- Last updated: 2026-06-14T20:23:14-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 20
@@ -345,12 +345,12 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       658 sessions
+       659 sessions
 
 ### Next Priority
-1. **The Stone bridge** (`poincareRep` ↔ `spectralMeasureH` via in-house Stone's theorem) — the
-   structural blocker under `cpt_preserves_mass_gap` (s655). The genuinely high-value next math, but
-   multi-session and deserving a dedicated plan, not a hasty single-iteration start.
-2. **`prop-2026-06-15-001`** (the s656 axiom-gate live-build wiring) awaits Mischa's decision.
-3. If more breadth: a genuine-tripartite (Svetlichny) channel, or rotate to a fresh domain
-   (cosmology/condensed-matter) to keep the empirical layer balanced rather than deepening one cell.
+1. **Decide `prop-2026-06-15-002`** (the Gap-1 structural choice A/B/C) — the gate for the whole road.
+2. **Build the spectral functional calculus** enough to state `E(S) = 1_S(A)` and the
+   conjugation law `Θ f(A) Θ⁻¹ = f̄(Θ A Θ⁻¹)` (multi-session; the genuine next math).
+3. **`prop-2026-06-15-001`** (the s656 axiom-gate live-build wiring) still awaits a decision.
+4. If a proof iteration is wanted before the decision lands: a fresh-domain Validation channel
+   (cosmology / condensed-matter, to balance breadth) is the cleanest available single-session win.

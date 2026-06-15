@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-14T20:02:45.618180",
+  "generated": "2026-06-14T20:22:40.734730",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -23199,6 +23199,44 @@
         "@dashboard",
         "@experiment"
       ]
+    },
+    {
+      "description": "**Worked: recon corrected a stale assumption.** I had priced the cpt blocker (s655) as \"needs the",
+      "session": 659,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the s655/s657 PVM algebra is the right substrate** for Gap 2 (`proj_commute` etc.), but is",
+      "session": 659,
+      "heading": "What worked",
+      "sorry_refs": [
+        "proj_commute"
+      ]
+    },
+    {
+      "description": "**Didn't attempt a forced conditional lemma.** A \"cpt holds IF the Stone connection holds\" lemma",
+      "session": 659,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Chose scope+propose over breadth.** A second Validation channel was available but would edge toward",
+      "session": 659,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Re-read the infrastructure before pricing a blocker.** A blocker priced \"needs X\" months ago can",
+      "session": 659,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Scope-and-propose is a legitimate iteration outcome.** When the next step is genuinely the owner's",
+      "session": 659,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -25867,6 +25905,16 @@
       "type": "strategy",
       "context": "MerminGHZTest",
       "description": "shape change (hb359): the PVM-lemma vein thinned, so a Validation channel for variety. Mermin-GHZ 3-party nonlocality (Pan 2000, M=2.83\u00b10.09) \u2014 distinct from 2-party CHSH: factor-2 violation, deterministic all-versus-nothing. Genuine bound (LHV\u22642 vs QM=4)."
+    },
+    {
+      "type": "strategy",
+      "context": "session_659",
+      "description": "session 659: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "stone-bridge",
+      "description": "key finding: the in-house Stone's theorem is ALREADY built (stones_theorem_forward/reverse/main are theorems; only the bijection-nontriviality axiom remains). So cpt_preserves_mass_gap's blocker is narrower than 'build Stone' \u2014 it's a WightmanTheory structural connection (Mischa's decision) + the an"
     }
   ],
   "effectiveness": [
@@ -30430,10 +30478,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3180,
+    "journal_insights": 3186,
     "successful_attempts": 310,
     "failed_attempts": 41,
-    "activity_events": 41,
+    "activity_events": 43,
     "effectiveness_scored": 303
   },
   "by_module": {
