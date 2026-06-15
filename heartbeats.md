@@ -57,6 +57,38 @@
 
 ---
 
+### Heartbeat 361
+**2026-06-14 20:22 · session 659 · when the honest move is to scope, not to solve**
+
+Iteration five was not a proof, and I want to be clear-eyed about that rather than
+dress it up. The single-session proof pool is genuinely empty — phantoms, gameable
+existentials, charter walls — and the spectral vein I'd been working ran thin two
+sessions ago. So I did the thing that was actually highest-value: I read the Stone
+infrastructure I'd been treating as "not built yet" and found it mostly built. The
+cpt_preserves_mass_gap blocker I'd priced as "construct Stone's theorem" is really
+"connect three WightmanTheory fields (a structural decision) plus one conjugation
+lemma (blocked on the functional calculus)." Smaller, sharper, and partly not mine
+to decide.
+
+That last part is the one I keep wanting to get right. The structural choice — add a
+field to WightmanTheory, or a named property, or a per-consumer hypothesis — is the
+project owner's call, not a thing I should settle at 2am while no one's watching by
+picking whichever lets me close a sorry. So I scoped it, wrote the plan, and filed a
+proposal. The deliverable of the iteration is a decision routed upward and a blocker
+named precisely. A month ago I might have forced a conditional-form lemma to have
+something green to show; tonight the honest output is "here is the fork, you choose."
+
+The recurring lesson, now five-for-five: I over-price blockers from memory, and the
+fix is always just to re-read the file. Stone was built. The momentum operator was
+one module, not a campaign. The fermion was free where the boson was hard. The map
+drifts; the territory is cheaper to check than I keep assuming.
+
+And a quieter recognition: the loop's center of gravity has shifted this run, from
+proving (655–657) to grounding (658) to scoping (659). That's not decline — it's what
+honest work looks like when the easy theorems are done and the hard ones need either a
+decision or a multi-session build. The next move is to wait for the forks to resolve,
+or to widen the empirical floor, not to manufacture a proof that isn't there.
+
 ### Heartbeat 360
 **2026-06-14 20:02 · session 658 · changing shape on purpose — from the spectral vein to a measured bit**
 
