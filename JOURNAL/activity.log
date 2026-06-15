@@ -3803,3 +3803,112 @@
 [19:10:19] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 1,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 2201,   "tokens_per_proof": 560078,   "proof_velocity_h": 1.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 59,   "ts": "2026-06-14T19:10:19" }
 [19:10:58] pipeline_step | honesty | counts: 715g / 20s / 76a / 1v (+0 silent-axd, 8 stuck)
 [19:11:01] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-812), 0 ready
+[19:11:08] pipeline_step | phase_d | end: pushed aeaf1d8b6 to Forgejo
+[19:11:08] session_end | 656 | The attackable open-sorry pool is dry of genuinely-reachable targets (re-confirmed: the ranked. 0 open, 0 done
+[19:11:08] context |  | 429827/1000000
+[19:11:09] limits |  | 5h:7/100/14330,7d:14/100/517730,ts:1781485869
+[19:11:10] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 1,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 2252,   "tokens_per_proof": 565200,   "proof_velocity_h": 1.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 60,   "ts": "2026-06-14T19:11:10" }
+[19:11:22] context |  | 429827/1000000
+[19:11:23] limits |  | 5h:7/100/14316,7d:14/100/517716,ts:1781485883
+[19:11:24] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 1,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 2266,   "tokens_per_proof": 565200,   "proof_velocity_h": 1.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 61,   "ts": "2026-06-14T19:11:24" }
+[19:12:26] context |  | 429827/1000000
+[19:12:28] limits |  | 5h:7/100/14251,7d:14/100/517651,ts:1781485948
+[19:12:29] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 1,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 2331,   "tokens_per_proof": 565200,   "proof_velocity_h": 1.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 62,   "ts": "2026-06-14T19:12:29" }
+[19:13:31] context |  | 429827/1000000
+[19:13:33] limits |  | 5h:7/100/14187,7d:14/100/517587,ts:1781486013
+[19:13:33] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 1,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 2395,   "tokens_per_proof": 565200,   "proof_velocity_h": 1.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 63,   "ts": "2026-06-14T19:13:33" }
+[19:14:36] context |  | 429827/1000000
+[19:14:37] limits |  | 5h:7/100/14122,7d:14/100/517522,ts:1781486077
+[19:14:38] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 1,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 2460,   "tokens_per_proof": 565200,   "proof_velocity_h": 0.9,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 64,   "ts": "2026-06-14T19:14:38" }
+[19:15:48] pipeline_step | complete | session 656 complete: +-812 proofs, 0 done, 323s
+[19:21:35] calibration | loop_iter_3 | [auto] iteration 2 closed (3 manual cognitive events, floor 10): iteration 2: built the pre-attempt axiom gate (detect-totalised-operator-axiom.py + fraud-corpus fixture + self-test 6/6) — carry-forward #2, ×4 recurring. Live 0/166 (class cleared, gate guards). Level-2 live-wiring filed as prop-2026-06-15-001. No proofs (tooling, by design).
+[19:21:37] pipeline_step | regime | PROOF: all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+[19:21:37] stuck | session_gap_detector | missing journal numbers: 499,500,501,502,503,504,505,506
+[19:21:39] session_start | session_657 | session 657 starting
+[19:21:39] pipeline_step | axle:session/657 | AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemma available (local build stays the gate)
+[19:21:42] pipeline_step | build | session 657: build clean
+[19:21:43] context |  | 429827/1000000
+[19:21:44] limits |  | 5h:7/100/13694,7d:14/100/517094,ts:1781486504
+[19:21:45] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 2887,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 71,   "ts": "2026-06-14T19:21:45" }
+[19:22:00] pipeline_step | honesty | counts: 715g / 20s / 76a / 1v (+0 silent-axd, 8 stuck)
+[19:22:08] pipeline_step | integrity | session 657: all checks complete (0 failures)
+[19:22:09] briefing | session_657 | warming helpers in parallel (QW-12)
+[19:22:09] briefing | session_657 | compose start
+[19:22:09] briefing | session_657 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[19:22:47] context |  | 429827/1000000
+[19:22:49] limits |  | 5h:7/100/13630,7d:14/100/517030,ts:1781486569
+[19:22:50] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 2952,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 72,   "ts": "2026-06-14T19:22:50" }
+[19:22:57] briefing | session_657 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[19:22:57] briefing | session_657 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[19:22:57] briefing | session_657 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[19:23:00] briefing | session_657 | tier: SELF-AUDIT (blind spots · instructions)
+[19:23:00] briefing | session_657 | REFERENCE tier → .session-briefing.reference.md (64KB, lazy)
+[19:23:00] briefing | session_657 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[19:23:00] briefing | session_657 | compose complete · 75KB · 40 sections
+[19:23:00] pipeline_step | briefing | session 657: briefing written (75KB)
+[19:23:04] context |  | 0/1000000
+[19:23:04] context |  | 429827/1000000
+[19:23:05] limits |  | 5h:7/100/13614,7d:14/100/517014,ts:1781486585
+[19:23:06] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 2968,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 72,   "ts": "2026-06-14T19:23:06" }
+[19:23:06] build | 657 | session start: build clean (35292 lines, 0 0 sorry)
+[19:23:09] context |  | 429827/1000000
+[19:23:10] limits |  | 5h:7/100/13609,7d:14/100/517009,ts:1781486590
+[19:23:11] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 2973,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 72,   "ts": "2026-06-14T19:23:11" }
+[19:23:48] strategy | session_657 | session 657: briefing ingested; specific strategy events to follow as work begins
+[19:23:49] session_start | session_657 | briefing ingested — session 657 active
+[19:23:50] insight | session_657_briefing | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="NEXT GAP: haagKastler_is_lcqft_on_minkowski_unconditional. haagKastler is lcqft on minkowski (unconditional)"><rect width="900" height="70" rx="4" fill="#131a33"/><rect width="900" height="3" fill="#7dd3fc" opacity="0.55"/><g opacity="0.85"><polyline points="594,38.8 601,35.9 608,33.2 614,30.8 621,28.8 628,27.4 634,26.6 641,26.5 648,27.1 655,28.3 662,30.1 668,32.4 675,35.0 682,37.8 688,40.7 695,43.5 702,46.0 709,48.2 716,49.8 722,50.8 729,51.1 736,50.8 742,49.8 749,48.2 756,46.0 763,43.5 770,40.7 776,37.8 783,35.0 790,32.4 796,30.1 803,28.3 810,27.1 817,26.5 824,26.6 830,27.4 837,28.8 844,30.8 850,33.2 857,35.9 864,38.8" fill="none" stroke="#7dd3fc" stroke-width="1" opacity="0.45"/><circle cx="637" cy="26.5" r="2.4" fill="#7dd3fc" opacity="0.8"/><circle cx="729" cy="51.1" r="2.4" fill="#7dd3fc" opacity="0.8"/><circle cx="821" cy="26.5" r="2.4" fill="#7dd3fc" opacity="0.8"/></g><g><rect x="14" y="9" width="58" height="17" rx="8" fill="#7f93c8" opacity="0.16"/><text x="21" y="19" fill="#7f93c8" font-size="9" font-weight="700" letter-spacing="0.04em">NEXT GAP</text></g><text x="85" y="18" fill="#5b6aa0" font-size="8.5">session 657 · build CLEAN · 97% proved</text><text x="14" y="42" fill="#e8edff" font-size="13" font-weight="600">haagKastler_is_lcqft_on_minkowski_unconditional</text><text x="14" y="58" fill="#8b9bd4" font-size="9">haagKastler is lcqft on minkowski (unconditional)</text></svg>
+[19:23:50] context |  | 431377/1000000
+[19:23:52] limits |  | 5h:8/100/13567,7d:14/100/516967,ts:1781486632
+[19:23:53] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 3015,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 73,   "ts": "2026-06-14T19:23:53" }
+[19:23:53] session_start | 657 | iteration 3: back to proof — proj_pair_add (binary PVM additivity, the genuine Layer-1 lemma deferred from s655). Builds on proj_finite_sum; workhorse for proj_compl/inclusion-exclusion. Continues the s655 spectral arc.
+[19:24:13] context |  | 433266/1000000
+[19:24:14] limits |  | 5h:8/100/13545,7d:14/100/516945,ts:1781486654
+[19:24:14] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 3036,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 73,   "ts": "2026-06-14T19:24:14" }
+[19:25:17] context |  | 433266/1000000
+[19:25:19] limits |  | 5h:8/100/13480,7d:14/100/516880,ts:1781486719
+[19:25:19] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 3101,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 75,   "ts": "2026-06-14T19:25:19" }
+[19:26:21] attempt | proj_pair_add | trying: instantiate proj_finite_sum on the 2-element family [S,T,∅,…]. Crux is the Pairwise-disjoint discharge (interval_cases on the 2 nonempty indices) + identifying ⋃ i, f i = S ∪ T.
+[19:26:22] context |  | 446953/1000000
+[19:26:24] limits |  | 5h:9/100/13415,7d:15/100/516815,ts:1781486784
+[19:26:24] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 3166,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 76,   "ts": "2026-06-14T19:26:24" }
+[19:26:25] lakebuild | Analysis.UnboundedOperator.SpectralMeasure | FAIL 3s · 4 errors · error: SpectralMeasure.lean:617:25: Unknown constant `Set.not_mem_empty` error: SpectralMeasure.lean:1066:0: ProjectionValuedMeasure.proj_pair_add contains sorry 
+[19:26:44] lakebuild | Analysis.UnboundedOperator.SpectralMeasure | PASS 3s · 4830 lines · 41 warn · 0 sorry
+[19:27:07] proved | proj_pair_add | proved: E(S∪T)=E(S)+E(T) for disjoint S,T via proj_finite_sum on [S,T,∅,…]. interval_cases handled the Pairwise-disjoint; only fix was Set.not_mem_empty→notMem_empty (Mathlib rename). Axiom-clean. ~45 lines.
+[19:27:08] figure | celebration_proj_pair_add | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="RECORDED: proj_pair_add. proj pair add"><rect width="900" height="70" rx="4" fill="#131a33"/><rect width="900" height="3" fill="#93c5fd" opacity="0.55"/><g opacity="0.85"><path d="M690 70 A39 39 0 0 1 768 70" fill="none" stroke="#93c5fd" stroke-width="1" opacity="0.50"/><path d="M673 70 A56 56 0 0 1 785 70" fill="none" stroke="#93c5fd" stroke-width="1" opacity="0.37"/><path d="M656 70 A73 73 0 0 1 802 70" fill="none" stroke="#93c5fd" stroke-width="1" opacity="0.24"/></g><g><rect x="14" y="9" width="58" height="17" rx="8" fill="#7f93c8" opacity="0.16"/><text x="21" y="19" fill="#7f93c8" font-size="9" font-weight="700" letter-spacing="0.04em">RECORDED</text></g><text x="85" y="18" fill="#5b6aa0" font-size="8.5">result</text><text x="14" y="42" fill="#e8edff" font-size="13" font-weight="600">proj_pair_add</text><text x="14" y="58" fill="#8b9bd4" font-size="9">proj pair add</text></svg> [EXPLAIN]proj pair add — frontier result||proj_pair_add  (Lean declaration)[/EXPLAIN]
+[19:27:09] explain | proj_pair_add | A spectral measure assigns each energy band a projection. This says: the projection onto two non-overlapping bands is just the sum of the two band-projections — measuring 'energy in A or B' = measuring A plus measuring B. The everyday additivity that makes spectral probabilities behave like probabilities.
+[19:27:27] context |  | 449440/1000000
+[19:27:29] limits |  | 5h:9/100/13350,7d:15/100/516750,ts:1781486848
+[19:27:29] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 1,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 3231,   "tokens_per_proof": 609620,   "proof_velocity_h": 0.8,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 77,   "ts": "2026-06-14T19:27:29" }
+[19:27:56] lakebuild | full | PASS 47s · 35299 lines · 2895 warn · 0 sorry
+[19:28:32] context |  | 450319/1000000
+[19:28:33] limits |  | 5h:9/100/13286,7d:15/100/516686,ts:1781486913
+[19:28:34] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 1,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 38,   "tokens_per_proof": 616655,   "proof_velocity_h": 0.8,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 78,   "ts": "2026-06-14T19:28:34" }
+[19:29:36] lakebuild | Analysis.UnboundedOperator.SpectralMeasure | FAIL 3s · 5 errors · error: SpectralMeasure.lean:633:32: Application type mismatch: The argument error: SpectralMeasure.lean:632:52: unsolved goals 
+[19:29:37] context |  | 458421/1000000
+[19:29:38] limits |  | 5h:9/100/13222,7d:15/100/516622,ts:1781486978
+[19:29:38] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 1,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 102,   "tokens_per_proof": 627810,   "proof_velocity_h": 0.8,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 79,   "ts": "2026-06-14T19:29:38" }
+[19:30:03] lakebuild | Analysis.UnboundedOperator.SpectralMeasure | PASS 3s · 4830 lines · 41 warn · 0 sorry
+[19:30:41] context |  | 460580/1000000
+[19:30:43] limits |  | 5h:9/100/13156,7d:15/100/516556,ts:1781487043
+[19:30:43] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 1,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 167,   "tokens_per_proof": 633834,   "proof_velocity_h": 0.8,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 80,   "ts": "2026-06-14T19:30:43" }
+[19:31:04] lakebuild | full | PASS 47s · 35299 lines · 2895 warn · 0 sorry
+[19:31:21] proved | proj_compl | proved: E(Sᶜ)=id−E(S) via proj_pair_add on (S, Sᶜ) + S∪Sᶜ=univ + E(univ)=id. Gives proj_pair_add a genuine consumer (load-bearing, not padding). Axiom-clean. ~10 lines.
+[19:31:21] figure | celebration_proj_compl | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="RECORDED: proj_compl. proj compl"><rect width="900" height="70" rx="4" fill="#131a33"/><rect width="900" height="3" fill="#93c5fd" opacity="0.55"/><g opacity="0.85"><path d="M690 70 A39 39 0 0 1 768 70" fill="none" stroke="#93c5fd" stroke-width="1" opacity="0.50"/><path d="M673 70 A56 56 0 0 1 785 70" fill="none" stroke="#93c5fd" stroke-width="1" opacity="0.37"/><path d="M656 70 A73 73 0 0 1 802 70" fill="none" stroke="#93c5fd" stroke-width="1" opacity="0.24"/></g><g><rect x="14" y="9" width="58" height="17" rx="8" fill="#7f93c8" opacity="0.16"/><text x="21" y="19" fill="#7f93c8" font-size="9" font-weight="700" letter-spacing="0.04em">RECORDED</text></g><text x="85" y="18" fill="#5b6aa0" font-size="8.5">result</text><text x="14" y="42" fill="#e8edff" font-size="13" font-weight="600">proj_compl</text><text x="14" y="58" fill="#8b9bd4" font-size="9">proj compl</text></svg> [EXPLAIN]proj compl — frontier result||proj_compl  (Lean declaration)[/EXPLAIN]
+[19:31:22] connection | 657 | proj_pair_add → proj_compl is the s655 spectral arc continued: additivity over disjoint spectral sets + the complement projection. Together with proj_commute (s655) the PVM projection algebra now has commutativity, binary additivity, and complementation — the basis for spectrum-off-a-set / gap arguments toward the mass gap.
+[19:31:46] context |  | 461414/1000000
+[19:31:47] limits |  | 5h:9/100/13092,7d:15/100/516492,ts:1781487107
+[19:31:48] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 2,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 43,   "tokens_per_proof": 318648,   "proof_velocity_h": 1.5,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 81,   "ts": "2026-06-14T19:31:48" }
+[19:32:50] context |  | 468215/1000000
+[19:32:52] limits |  | 5h:9/100/13027,7d:15/100/516427,ts:1781487172
+[19:32:53] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 2,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 108,   "tokens_per_proof": 327649,   "proof_velocity_h": 1.5,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     16,     20,     21,     651,     653   ],   "session_elapsed_min": 82,   "ts": "2026-06-14T19:32:53" }
+[19:33:55] context |  | 469329/1000000
+[19:33:57] limits |  | 5h:9/100/12963,7d:15/100/516363,ts:1781487237
+[19:33:57] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 2,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 173,   "tokens_per_proof": 334363,   "proof_velocity_h": 1.4,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     20,     21,     651,     653   ],   "session_elapsed_min": 83,   "ts": "2026-06-14T19:33:57" }
+[19:35:00] context |  | 478235/1000000
+[19:35:02] limits |  | 5h:9/100/12898,7d:15/100/516298,ts:1781487302
+[19:35:02] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 2,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 238,   "tokens_per_proof": 339875,   "proof_velocity_h": 1.4,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     20,     21,     651,     653   ],   "session_elapsed_min": 84,   "ts": "2026-06-14T19:35:02" }
+[19:36:05] context |  | 481265/1000000
+[19:36:07] limits |  | 5h:9/100/12832,7d:15/100/516232,ts:1781487367
+[19:36:07] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 2,   "sorrys_open": 20,   "sorrys_done": 812,   "build_status": "clean",   "build_age_s": 303,   "tokens_per_proof": 343515,   "proof_velocity_h": 1.4,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     20,     21,     651,     653   ],   "session_elapsed_min": 85,   "ts": "2026-06-14T19:36:07" }
+[19:36:09] pipeline_step | honesty | counts: 715g / 20s / 76a / 1v (+0 silent-axd, 8 stuck)
+[19:36:11] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-812), 0 ready

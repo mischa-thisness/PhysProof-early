@@ -315,12 +315,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-14T19:11:01-06:00 -->
+<!-- Last updated: 2026-06-14T19:36:12-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 20
@@ -345,13 +345,13 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       656 sessions
+       657 sessions
 
 ### Next Priority
-1. **Approve/decline `prop-2026-06-15-001`** — the Level-2 live-build wiring (`make axiom-gate` +
-   `INTEGRITY_CHECKS`). Until then the gate is a manually-runnable + self-tested tool.
-2. **Extend the curated seed** when a new totalised operator lands (number operator, smeared field —
-   the s653 carry-forward #1 consumers). The `else 0`/`Memℓp` discovery WARN keeps the seed honest.
-3. **Back to proof:** `proj_pair_add` (binary PVM additivity via `proj_finite_sum`) — the genuine
-   Layer-1 lemma deferred from s655, the workhorse for `proj_compl`/inclusion-exclusion. And the
+1. **The Stone bridge** linking `poincareRep`'s time-translation to `spectralMeasureH` via the in-house
+   Stone's theorem — the structural blocker that keeps `cpt_preserves_mass_gap` honestly open
+   (s655 finding). Multi-session, but the genuinely high-value next direction.
+2. **A `Validation/` frontier channel** (the ×5-recurring "or branch for variety") — a fresh empirical
+   benchmark following the `TestablePrediction` scaffold, to rotate domains and keep the empirical
+   layer broad, since the PVM-algebra vein is now well-mined for single-session lemmas.
 - …(truncated — see latest journal)
