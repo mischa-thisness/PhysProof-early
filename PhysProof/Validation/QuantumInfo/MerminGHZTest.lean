@@ -1,0 +1,295 @@
+/- @dashboard
+id: mermin_ghz_test
+label: Mermin-GHZ Three-Particle Nonlocality
+domain: quantum_info
+phase: 10
+difficulty: easy
+blocks: digital_physics
+blockedBy: measurement, consistency, testable_prediction, falsifiability
+desc: Mermin three-particle inequality violated by GHZ entanglement — deterministic ("all-versus-nothing") quantum nonlocality with a sharper quantum/classical gap than CHSH
+relevance: For three particles in a Greenberger-Horne-Zeilinger state, the Mermin operator M = ⟨xyy⟩ + ⟨yxy⟩ + ⟨yyx⟩ − ⟨xxx⟩ obeys |M| ≤ 2 for every local-hidden-variable theory, while quantum mechanics reaches the arithmetic limit M = 4 — a violation by a factor of 2, sharper than the √2 of CHSH, and "deterministic" (the GHZ contradiction shows up in single outcomes, not just statistics: Mermin's "all-versus-nothing" Bell theorem). Pan, Bouwmeester, Daniell, Weinfurter & Zeilinger (Nature 403, 515, 2000) measured M = 2.83 ± 0.09 with three entangled photons, violating the local-realistic bound 2 and confirming the quantum prediction. This file encodes the experiment, the local-realistic falsifier (M ≤ 2), and the ideal quantum bound (M = 4), extending PhysProof's nonlocality chain from the 2-party CHSH/Tsirelson case (BellTest) to genuine multipartite entanglement — load-bearing for Wheeler's "It from Bit" reading of measurement.
+ref: Mermin (1990), Greenberger-Horne-Zeilinger (1989), Pan et al. (2000)
+url: https://en.wikipedia.org/wiki/Greenberger%E2%80%93Horne%E2%80%93Zeilinger_state
+links:
+  - Pan, Bouwmeester, Daniell, Weinfurter, Zeilinger 2000: Experimental test of quantum nonlocality in three-photon GHZ entanglement | https://doi.org/10.1038/35000514 | paper
+  - Mermin 1990: Extreme quantum entanglement in a superposition of macroscopically distinct states | https://doi.org/10.1103/PhysRevLett.65.1838 | paper
+  - Greenberger, Horne, Zeilinger 1989: Going beyond Bell's theorem | https://doi.org/10.1007/978-94-017-0849-4_10 | paper
+integrity: 100
+findings: 0
+contagion: 0
+-/
+/- @experiment
+- name: mermin_ghz_pan_2000
+  display_name: "Mermin parameter M (Pan et al. three-photon GHZ, 2000)"
+  lean_def: mermin_ghz_pan_2000
+  value: 2.83
+  uncertainty: 0.09
+  unit: "dimensionless (Mermin parameter M)"
+  theory_bound: "[0, 4]"
+  theory_bound_name: "quantum Mermin bound (GHZ arithmetic limit M ≤ 4)"
+  pass: true
+  reference: "Pan, Bouwmeester, Daniell, Weinfurter & Zeilinger, Nature 403, 515 (2000)"
+  doi: "10.1038/35000514"
+  year: 2000
+  lab: "Innsbruck / Vienna"
+- name: mermin_ghz_qm_ideal
+  display_name: "Ideal quantum (GHZ) Mermin value M = 4"
+  lean_def: mermin_ghz_qm_ideal
+  value: 4.0
+  uncertainty: 0
+  unit: "dimensionless (Mermin parameter M)"
+  theory_bound: "[0, 4]"
+  theory_bound_name: "quantum Mermin bound (saturated by the GHZ state)"
+  pass: true
+  reference: "Mermin, PRL 65, 1838 (1990)"
+  doi: "10.1103/PhysRevLett.65.1838"
+  year: 1990
+  lab: "(theoretical)"
+- name: mermin_ghz_lhv_ceiling
+  display_name: "Local-hidden-variable ceiling on the Mermin parameter (M ≤ 2)"
+  lean_def: mermin_ghz_lhv_ceiling
+  value: 2.0
+  uncertainty: 0
+  unit: "dimensionless (Mermin parameter M)"
+  theory_bound: "[0, 2]"
+  theory_bound_name: "Mermin local-realistic bound"
+  pass: true
+  reference: "Mermin, PRL 65, 1838 (1990)"
+  doi: "10.1103/PhysRevLett.65.1838"
+  year: 1990
+  lab: "(theoretical)"
+-/
+
+/-
+# Mermin-GHZ Three-Particle Nonlocality
+
+For three particles in a Greenberger-Horne-Zeilinger (GHZ) state,
+`|GHZ⟩ = (|000⟩ + |111⟩)/√2`, Mermin's combination of correlation
+functions
+
+  M = ⟨xyy⟩ + ⟨yxy⟩ + ⟨yyx⟩ − ⟨xxx⟩
+
+(where `x`, `y` are Pauli-X and Pauli-Y measurements on each particle)
+satisfies `|M| ≤ 2` for every local-hidden-variable (local-realistic)
+theory, while quantum mechanics reaches the arithmetic maximum `M = 4`.
+
+The violation factor is `4/2 = 2`, strictly larger than the CHSH
+two-party factor `√2`, and — unlike CHSH — the GHZ contradiction is
+*deterministic*: the four joint measurements have definite outcomes
+whose product local realism and quantum mechanics predict with opposite
+sign. This is Mermin's "all-versus-nothing" sharpening of Bell's theorem.
+
+## Experimental data
+
+Pan et al. (2000) prepared three polarization-entangled photons and
+measured `M = 2.83 ± 0.09`, violating the local-realistic ceiling `2` by
+roughly 9σ and lying comfortably below the quantum ideal `4` (finite
+visibility keeps a real GHZ source short of the arithmetic limit).
+
+## Main definitions
+
+- `mermin_ghz_pan_2000`     : M = 2.83 ± 0.09 (Pan et al. 2000)
+- `mermin_ghz_qm_ideal`     : M = 4 (ideal GHZ quantum value)
+- `mermin_ghz_lhv_ceiling`  : M = 2 (local-realistic falsifier)
+
+## Main results
+
+- `mermin_pan_consistent_quantum`  : the measurement satisfies the quantum bound [0, 4]
+- `mermin_pan_central_above_2`     : the central value 2.83 exceeds the local-realistic 2
+- `lhv_interval_falsified`         : the measurement is incompatible with the LHV window [0, 2]
+- `lhv_falsified_by_pan`           : any local-realistic theory (M ≤ 2) is refuted
+- `mermin_quantum_classical_gap`   : the quantum ideal 4 doubles the classical ceiling 2
+- `merminGHZTest_consistent`       : TestablePrediction witness (quantum bound)
+
+## References
+
+- Mermin, PRL 65, 1838 (1990) — the three-particle inequality, |M| ≤ 2 vs M = 4
+- Greenberger, Horne & Zeilinger (1989) — the GHZ state and the deterministic argument
+- Pan, Bouwmeester, Daniell, Weinfurter & Zeilinger, Nature 403, 515 (2000) — the experiment
+-/
+
+/- NARRATIVE
+This file extends PhysProof's experimental-nonlocality chain from the
+two-party CHSH/Tsirelson case (BellTest: Hensen 2015 et al., S ≤ 2√2 vs
+the classical 2) to genuine three-party entanglement. Mermin's 1990
+inequality gives a sharper and qualitatively different witness: the
+local-realistic bound is M ≤ 2, the quantum (GHZ) value is exactly 4 —
+a factor-2 violation, and one that is "all-versus-nothing" rather than
+statistical. The 2000 Pan et al. experiment measured M = 2.83 ± 0.09;
+the file encodes that measurement, proves it consistent with the quantum
+bound [0, 4], proves its 1σ interval [2.74, 2.92] disjoint from the
+local-realistic window [0, 2] (hence falsifying every LHV account), and
+records the quantum-vs-classical gap 4 − 2 = 2. Three @experiment
+entries (measurement, quantum ideal, classical ceiling) feed the
+quantum_info benchmark, complementing CHSH (two-party correlations),
+HOM (bosonic indistinguishability), Teleportation, and Superdense coding.
+-/
+
+/- REFERENCES
+PAPER: Pan, Bouwmeester, Daniell, Weinfurter & Zeilinger, "Experimental test of quantum nonlocality in three-photon Greenberger-Horne-Zeilinger entanglement", Nature 403, 515 (2000)
+  url: https://doi.org/10.1038/35000514
+  doi: 10.1038/35000514
+  cited_by: 1800
+  "Three-photon GHZ source; measured Mermin M = 2.83 ± 0.09, violating the local-realistic bound 2"
+
+PAPER: Mermin, "Extreme quantum entanglement in a superposition of macroscopically distinct states", PRL 65, 1838 (1990)
+  url: https://doi.org/10.1103/PhysRevLett.65.1838
+  doi: 10.1103/PhysRevLett.65.1838
+  cited_by: 2100
+  "The n-particle Bell inequality; for three particles |M| ≤ 2 (local realism) vs M = 4 (quantum/GHZ)"
+
+PAPER: Greenberger, Horne & Zeilinger, "Going beyond Bell's theorem" (1989)
+  url: https://doi.org/10.1007/978-94-017-0849-4_10
+  doi: 10.1007/978-94-017-0849-4_10
+  cited_by: 3000
+  "The GHZ state and the deterministic ('all-versus-nothing') refutation of local realism"
+-/
+
+import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.Falsifiability
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+-- Validation files embed long `@dashboard` / `@experiment` YAML blocks
+-- (prose descriptions, DOIs) that intentionally exceed the 100-char column
+-- limit; disable the longLine linter rather than shortening prose.
+set_option linter.style.longLine false
+namespace PhysProof
+
+/-! ## Experimental data -/
+
+/-- The Mermin parameter measured by Pan, Bouwmeester, Daniell, Weinfurter
+    and Zeilinger with three polarization-entangled photons (2000):
+    M = 2.83 ± 0.09. The 1σ interval [2.74, 2.92] lies strictly above the
+    local-realistic ceiling 2 and below the quantum arithmetic limit 4.
+    Reference: Pan et al., Nature 403, 515 (2000). -/
+def mermin_ghz_pan_2000 : Measurement where
+  experimentName := "Mermin parameter M (Pan et al. three-photon GHZ, 2000)"
+  source := "Pan, Bouwmeester, Daniell, Weinfurter & Zeilinger, Nature 403, 515 (2000)"
+  doi := "10.1038/35000514"
+  year := 2000
+  value := 283 / 100 -- 2.83
+  uncertainty := 9 / 100 -- ± 0.09
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- The ideal quantum (GHZ) value of the Mermin parameter, M = 4 — the
+    arithmetic maximum, saturated by the perfect GHZ state. Encoded with
+    zero uncertainty as an exact theoretical value.
+    Reference: Mermin, PRL 65, 1838 (1990). -/
+def mermin_ghz_qm_ideal : Measurement where
+  experimentName := "Ideal quantum (GHZ) Mermin value M = 4"
+  source := "Mermin, PRL 65, 1838 (1990)"
+  doi := "10.1103/PhysRevLett.65.1838"
+  year := 1990
+  value := 4 -- exact
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- The local-hidden-variable ceiling on the Mermin parameter, M ≤ 2 —
+    the sharp bound every local-realistic theory obeys. Encoded as an exact
+    theoretical value (zero uncertainty); it is the falsifier the experiment
+    must exceed.
+    Reference: Mermin, PRL 65, 1838 (1990). -/
+def mermin_ghz_lhv_ceiling : Measurement where
+  experimentName := "Local-hidden-variable ceiling on the Mermin parameter (M ≤ 2)"
+  source := "Mermin, PRL 65, 1838 (1990)"
+  doi := "10.1103/PhysRevLett.65.1838"
+  year := 1990
+  value := 2 -- exact
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## The measurement obeys the quantum bound -/
+
+/-- The Pan et al. measurement is consistent with the quantum Mermin bound
+    [0, 4]: the 1σ interval [2.74, 2.92] lies within the range quantum
+    mechanics allows (the GHZ state saturates the upper edge 4). -/
+theorem mermin_pan_consistent_quantum :
+    mermin_ghz_pan_2000.consistentWith (Set.Icc (0 : ℝ) 4) := by
+  apply Measurement.consistentWith_Icc
+  · simp [mermin_ghz_pan_2000]; norm_num
+  · simp [mermin_ghz_pan_2000]; norm_num
+
+/-- The Pan et al. central value 2.83 exceeds the local-realistic ceiling 2.
+    Already the central measurement violates every local-hidden-variable
+    theory of three-particle correlations. -/
+theorem mermin_pan_central_above_2 :
+    (mermin_ghz_pan_2000.value : ℝ) > 2 := by
+  simp [mermin_ghz_pan_2000]; norm_num
+
+/-! ## Falsification of local realism -/
+
+/-- The Pan et al. 1σ interval [2.74, 2.92] is NOT contained in the
+    local-realistic window [0, 2]: its lower edge 2.74 already exceeds 2.
+    Every theory predicting M ≤ 2 (every local-hidden-variable account of
+    three-particle entanglement) is refuted by the measurement. -/
+theorem lhv_interval_falsified :
+    ¬ (mermin_ghz_pan_2000.consistentWith (Set.Icc (0 : ℝ) 2)) := by
+  intro hc
+  have := (Measurement.consistentWith_Icc_iff mermin_ghz_pan_2000 0 2).mp hc
+  simp [mermin_ghz_pan_2000] at this
+  linarith
+
+/-- Any theory T predicting M ≤ 2 for the three-particle Mermin parameter
+    (every local-realistic / local-hidden-variable account) is falsified by
+    the Pan et al. 2000 GHZ measurement. -/
+theorem lhv_falsified_by_pan (T : Prop)
+    (hT : T → mermin_ghz_pan_2000.consistentWith (Set.Icc (0 : ℝ) 2)) :
+    ¬ T :=
+  Measurement.falsifies hT lhv_interval_falsified
+
+/-! ## The quantum-vs-classical gap -/
+
+/-- The ideal quantum (GHZ) Mermin value 4 is exactly double the
+    local-realistic ceiling 2: the quantum/classical gap is 2, larger than
+    the CHSH gap (2√2 − 2). This is the "factor-2" sharpness of the GHZ
+    argument. -/
+theorem mermin_quantum_classical_gap :
+    (mermin_ghz_qm_ideal.value : ℝ) - mermin_ghz_lhv_ceiling.value = 2 := by
+  simp [mermin_ghz_qm_ideal, mermin_ghz_lhv_ceiling]; norm_num
+
+/-- The Pan measurement and the local-realistic ceiling are on opposite
+    sides of the bound: the measurement interval [2.74, 2.92] is disjoint
+    from the LHV value's degenerate interval [2, 2] (2 < 2.74). -/
+theorem mermin_pan_disjoint_lhv :
+    mermin_ghz_pan_2000.disjointFrom mermin_ghz_lhv_ceiling :=
+  Measurement.disjointFrom_of_upper_lt_lower' mermin_ghz_pan_2000 mermin_ghz_lhv_ceiling
+    (by simp [mermin_ghz_pan_2000, mermin_ghz_lhv_ceiling]; norm_num)
+
+/-! ## TestablePrediction instance -/
+
+/-- Phantom type for the Mermin-GHZ test at the Pan et al. measurement. -/
+inductive MerminGHZTest : Type
+
+/-- Mermin-GHZ test: the quantum Mermin bound [0, 4] against the Pan et al.
+    measurement. -/
+noncomputable instance : TestablePrediction MerminGHZTest where
+  theoreticalBound := Set.Icc (0 : ℝ) 4
+  measurement := mermin_ghz_pan_2000
+
+/-- The Pan et al. measurement is consistent with the quantum Mermin bound. -/
+theorem merminGHZTest_consistent :
+    TestablePrediction.isConsistent (alpha := MerminGHZTest) := by
+  change mermin_ghz_pan_2000.consistentWith (Set.Icc (0 : ℝ) 4)
+  apply Measurement.consistentWith_Icc
+  · simp [mermin_ghz_pan_2000]; norm_num
+  · simp [mermin_ghz_pan_2000]; norm_num
+
+/-! ## Type checks -/
+
+#check mermin_ghz_pan_2000
+#check mermin_ghz_qm_ideal
+#check mermin_ghz_lhv_ceiling
+#check mermin_pan_consistent_quantum
+#check mermin_pan_central_above_2
+#check lhv_interval_falsified
+#check lhv_falsified_by_pan
+#check mermin_quantum_classical_gap
+#check mermin_pan_disjoint_lhv
+#check MerminGHZTest
+#check merminGHZTest_consistent
+
+end PhysProof

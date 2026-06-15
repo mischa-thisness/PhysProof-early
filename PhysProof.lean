@@ -76,6 +76,7 @@ import PhysProof.Validation.CondensedMatter.FQHEFractionalChargeTest
 import PhysProof.Validation.CondensedMatter.CondensedMatterClassicsTest
 import PhysProof.Validation.QuantumInfo.HBTCoherenceTest
 import PhysProof.Validation.QuantumInfo.AharonovBohmTest
+import PhysProof.Validation.QuantumInfo.MerminGHZTest
 import PhysProof.Validation.PageWoottersTimeEmergenceTest
 import PhysProof.Validation.UltimateLaptopTest
 import PhysProof.Validation.CrossValidation
