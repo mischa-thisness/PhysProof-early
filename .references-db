@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-14T19:35:36.713642",
+  "generated": "2026-06-14T20:02:43.315714",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -15825,6 +15825,53 @@
       ],
       "narrative": "This file validates the Hong-Ou-Mandel effect by encoding three\nmeasurements spanning the full range of the phenomenon: the 1987\noriginal observation (V = 0.83 \u00b1 0.05, a coincidence dip 83% of the\nway toward the ideal), a modern on-chip implementation (V = 0.99 \u00b1\n0.01, effectively saturating quantum indistinguishability), and the\nclassical ceiling derived by Fearn & Loudon the same year as the\nexperiment (V \u2264 1/2, the cap on any distinguishable-photon theory).\nLean theorems prove that the 1987 measurement interval [0.78, 0.88]\nlies strictly above the classical bound 0.5, formally falsifying\nclassical hidden-variable theories of two-photon interference. The\nmodern interval [0.98, 1.00] pushes that margin much further,\nwitnessing the convergence of linear-optics quantum-computing sources\ntoward the ideal. The 1987 and modern intervals are proved disjoint\n(0.88 < 0.98), reflecting 35 years of source improvement. This\nconnects to the photon-interferometry sub-chain of PhysProof's\nquantum-information benchmark, complementing CHSH (nonlocal\ncorrelations), Superdense coding (channel capacity), and\nTeleportation (state transfer)."
     },
+    "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Pan, Bouwmeester, Daniell, Weinfurter & Zeilinger, \"Experimental test of quantum nonlocality in three-photon Greenberger-Horne-Zeilinger entanglement\", Nature 403, 515 (2000)",
+          "url": "https://doi.org/10.1038/35000514",
+          "doi": "10.1038/35000514",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 1800,
+          "open_access": null,
+          "description": "Three-photon GHZ source; measured Mermin M = 2.83 \u00b1 0.09, violating the local-realistic bound 2",
+          "urls": [
+            "https://doi.org/10.1038/35000514"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Mermin, \"Extreme quantum entanglement in a superposition of macroscopically distinct states\", PRL 65, 1838 (1990)",
+          "url": "https://doi.org/10.1103/PhysRevLett.65.1838",
+          "doi": "10.1103/PhysRevLett.65.1838",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 2100,
+          "open_access": null,
+          "description": "The n-particle Bell inequality; for three particles |M| \u2264 2 (local realism) vs M = 4 (quantum/GHZ)",
+          "urls": [
+            "https://doi.org/10.1103/PhysRevLett.65.1838"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Greenberger, Horne & Zeilinger, \"Going beyond Bell's theorem\" (1989)",
+          "url": "https://doi.org/10.1007/978-94-017-0849-4_10",
+          "doi": "10.1007/978-94-017-0849-4_10",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 3000,
+          "open_access": null,
+          "description": "The GHZ state and the deterministic ('all-versus-nothing') refutation of local realism",
+          "urls": [
+            "https://doi.org/10.1007/978-94-017-0849-4_10"
+          ]
+        }
+      ],
+      "narrative": "This file extends PhysProof's experimental-nonlocality chain from the\ntwo-party CHSH/Tsirelson case (BellTest: Hensen 2015 et al., S \u2264 2\u221a2 vs\nthe classical 2) to genuine three-party entanglement. Mermin's 1990\ninequality gives a sharper and qualitatively different witness: the\nlocal-realistic bound is M \u2264 2, the quantum (GHZ) value is exactly 4 \u2014\na factor-2 violation, and one that is \"all-versus-nothing\" rather than\nstatistical. The 2000 Pan et al. experiment measured M = 2.83 \u00b1 0.09;\nthe file encodes that measurement, proves it consistent with the quantum\nbound [0, 4], proves its 1\u03c3 interval [2.74, 2.92] disjoint from the\nlocal-realistic window [0, 2] (hence falsifying every LHV account), and\nrecords the quantum-vs-classical gap 4 \u2212 2 = 2. Three @experiment\nentries (measurement, quantum ideal, classical ceiling) feed the\nquantum_info benchmark, complementing CHSH (two-party correlations),\nHOM (bosonic indistinguishability), Teleportation, and Superdense coding."
+    },
     "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean": {
       "references": [
         {
@@ -16203,11 +16250,11 @@
     }
   },
   "stats": {
-    "files_with_references": 228,
-    "files_with_narratives": 270,
-    "total_entries": 1069,
+    "files_with_references": 229,
+    "files_with_narratives": 271,
+    "total_entries": 1072,
     "by_type": {
-      "PAPER": 879,
+      "PAPER": 882,
       "TEXTBOOK": 180,
       "EXPERIMENT": 3,
       "OPEN": 7

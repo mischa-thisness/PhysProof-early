@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-14T19:35:38.359161",
+  "generated": "2026-06-14T20:02:44.961288",
   "stats": {
     "total": 20,
     "total_sorry_tokens": 20,
@@ -48971,6 +48971,50 @@
         {
           "title": "Branczyk 2017: Hong-Ou-Mandel Interference (tutorial)",
           "url": "https://arxiv.org/abs/1711.00080",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "id": "mermin_ghz_test",
+      "label": "Mermin-GHZ Three-Particle Nonlocality",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "digital_physics"
+      ],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction",
+        "falsifiability"
+      ],
+      "desc": "Mermin three-particle inequality violated by GHZ entanglement \u2014 deterministic (\"all-versus-nothing\") quantum nonlocality with a sharper quantum/classical gap than CHSH",
+      "relevance": "For three particles in a Greenberger-Horne-Zeilinger state, the Mermin operator M = \u27e8xyy\u27e9 + \u27e8yxy\u27e9 + \u27e8yyx\u27e9 \u2212 \u27e8xxx\u27e9 obeys |M| \u2264 2 for every local-hidden-variable theory, while quantum mechanics reaches the arithmetic limit M = 4 \u2014 a violation by a factor of 2, sharper than the \u221a2 of CHSH, and \"deterministic\" (the GHZ contradiction shows up in single outcomes, not just statistics: Mermin's \"all-versus-nothing\" Bell theorem). Pan, Bouwmeester, Daniell, Weinfurter & Zeilinger (Nature 403, 515, 2000) measured M = 2.83 \u00b1 0.09 with three entangled photons, violating the local-realistic bound 2 and confirming the quantum prediction. This file encodes the experiment, the local-realistic falsifier (M \u2264 2), and the ideal quantum bound (M = 4), extending PhysProof's nonlocality chain from the 2-party CHSH/Tsirelson case (BellTest) to genuine multipartite entanglement \u2014 load-bearing for Wheeler's \"It from Bit\" reading of measurement.",
+      "ref": "Mermin (1990), Greenberger-Horne-Zeilinger (1989), Pan et al. (2000)",
+      "url": "https://en.wikipedia.org/wiki/Greenberger%E2%80%93Horne%E2%80%93Zeilinger_state",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Pan, Bouwmeester, Daniell, Weinfurter, Zeilinger 2000: Experimental test of quantum nonlocality in three-photon GHZ entanglement",
+          "url": "https://doi.org/10.1038/35000514",
+          "type": "paper"
+        },
+        {
+          "title": "Mermin 1990: Extreme quantum entanglement in a superposition of macroscopically distinct states",
+          "url": "https://doi.org/10.1103/PhysRevLett.65.1838",
+          "type": "paper"
+        },
+        {
+          "title": "Greenberger, Horne, Zeilinger 1989: Going beyond Bell's theorem",
+          "url": "https://doi.org/10.1007/978-94-017-0849-4_10",
           "type": "paper"
         }
       ],

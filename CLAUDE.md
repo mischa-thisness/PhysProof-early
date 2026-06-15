@@ -315,7 +315,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-14T19:36:12-06:00 -->
+<!-- Last updated: 2026-06-14T20:03:19-06:00 -->
 
 ## Current Project State
 
@@ -345,13 +345,12 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       657 sessions
+       658 sessions
 
 ### Next Priority
-1. **The Stone bridge** linking `poincareRep`'s time-translation to `spectralMeasureH` via the in-house
-   Stone's theorem — the structural blocker that keeps `cpt_preserves_mass_gap` honestly open
-   (s655 finding). Multi-session, but the genuinely high-value next direction.
-2. **A `Validation/` frontier channel** (the ×5-recurring "or branch for variety") — a fresh empirical
-   benchmark following the `TestablePrediction` scaffold, to rotate domains and keep the empirical
-   layer broad, since the PVM-algebra vein is now well-mined for single-session lemmas.
-- …(truncated — see latest journal)
+1. **The Stone bridge** (`poincareRep` ↔ `spectralMeasureH` via in-house Stone's theorem) — the
+   structural blocker under `cpt_preserves_mass_gap` (s655). The genuinely high-value next math, but
+   multi-session and deserving a dedicated plan, not a hasty single-iteration start.
+2. **`prop-2026-06-15-001`** (the s656 axiom-gate live-build wiring) awaits Mischa's decision.
+3. If more breadth: a genuine-tripartite (Svetlichny) channel, or rotate to a fresh domain
+   (cosmology/condensed-matter) to keep the empirical layer balanced rather than deepening one cell.

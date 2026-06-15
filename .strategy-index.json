@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-14T19:35:39.022864",
+  "generated": "2026-06-14T20:02:45.618180",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -23151,6 +23151,54 @@
       "session": 657,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the BellTest/HOM scaffold as a template.** The `Measurement` + `consistentWith_Icc` +",
+      "session": 658,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Measurement",
+        "consistentWith_Icc"
+      ]
+    },
+    {
+      "description": "**WebSearch verified the numbers** before encoding: Mermin |M| \u2264 2 (LHV) vs 4 (QM/GHZ); Pan et al.",
+      "session": 658,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Two scaffold frictions, both single-line:** (1) the markdown description block must be wrapped in",
+      "session": 658,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Rejected: encoding the n-particle Mermin scaling.** Would be same-pattern iteration (hb 58's 3\u00d7",
+      "session": 658,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The three-entry Validation shape: measurement / theory-ideal / classical-falsifier.** A genuine",
+      "session": 658,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*test* rather than a tautology. Mirror BellTest (Tsirelson + CHSH), not a lone measurement.",
+      "session": 658,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Wrap Validation markdown in its own comment.** The `@dashboard`/`@experiment` YAML blocks and the",
+      "session": 658,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "@dashboard",
+        "@experiment"
+      ]
     }
   ],
   "successful_strategies": [
@@ -25809,6 +25857,16 @@
       "type": "strategy",
       "context": "session_657",
       "description": "session 657: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_658",
+      "description": "session 658: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "MerminGHZTest",
+      "description": "shape change (hb359): the PVM-lemma vein thinned, so a Validation channel for variety. Mermin-GHZ 3-party nonlocality (Pan 2000, M=2.83\u00b10.09) \u2014 distinct from 2-party CHSH: factor-2 violation, deterministic all-versus-nothing. Genuine bound (LHV\u22642 vs QM=4)."
     }
   ],
   "effectiveness": [
@@ -30372,10 +30430,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3173,
+    "journal_insights": 3180,
     "successful_attempts": 310,
     "failed_attempts": 41,
-    "activity_events": 39,
+    "activity_events": 41,
     "effectiveness_scored": 303
   },
   "by_module": {
