@@ -220,13 +220,18 @@ elif [ -n "$CF_API_KEY" ]; then
     CRED_SOURCE="env (global key)"
 fi
 
-# Layer 2: system keyring (libsecret) — scoped token first
+# Layer 2: system keyring (libsecret) — scoped token first.
+# `timeout -s KILL 5` is load-bearing: on a LOCKED keyring `secret-tool` blocks
+# on the libsecret unlock prompt indefinitely (2026-06-15: a deploy hung 32 min
+# here in a headless context with no GUI to answer the prompt). The 2>/dev/null
+# || true was written assuming a fast failure; the timeout makes that true so a
+# locked/absent keyring falls through to the 1Password layer in ~5 s.
 if [ -z "$CRED_SOURCE" ] && command -v secret-tool >/dev/null 2>&1; then
-    CF_API_TOKEN=$(secret-tool lookup service physproof-deploy key cf_api_token 2>/dev/null || true)
+    CF_API_TOKEN=$(timeout -s KILL 5 secret-tool lookup service physproof-deploy key cf_api_token 2>/dev/null || true)
     if [ -n "$CF_API_TOKEN" ]; then
         CRED_SOURCE="keyring (scoped token)"
     else
-        KEYRING_API_KEY=$(secret-tool lookup service physproof-deploy key cf_api_key 2>/dev/null || true)
+        KEYRING_API_KEY=$(timeout -s KILL 5 secret-tool lookup service physproof-deploy key cf_api_key 2>/dev/null || true)
         if [ -n "$KEYRING_API_KEY" ]; then
             CF_API_KEY="$KEYRING_API_KEY"
             CRED_SOURCE="keyring (global key)"
@@ -236,7 +241,7 @@ fi
 
 # Analytics token rides along from the keyring whenever it isn't set yet
 if [ -z "$CF_ANALYTICS_TOKEN" ] && command -v secret-tool >/dev/null 2>&1; then
-    CF_ANALYTICS_TOKEN=$(secret-tool lookup service physproof-deploy key cf_analytics_token 2>/dev/null || true)
+    CF_ANALYTICS_TOKEN=$(timeout -s KILL 5 secret-tool lookup service physproof-deploy key cf_analytics_token 2>/dev/null || true)
 fi
 
 # Layer 3: 1Password (interactive — requires prior `op signin`)
