@@ -173,7 +173,7 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 **Live counts — source of truth, regenerate via `make honesty` + `make axiom-matrix`.** Do not hardcode these here; they drift every session. Per-session closure history lives in `JOURNAL/`, not in this manual.
 - **Headline done** = genuine + specified (conditional-form) + axiom-discharged + vacuous, tracked in `.proof-kind-summary.json` and mirrored into CLAUDE.md § Current Project State. The attackable pool is routed live by `scripts/_sorry_classify.py`; the permanent paper-§8 admissions stay out of it.
 - **Axiom total + stratification** (L2 mathlib-debt · L3 physics-standard · L4 physics-extended · L5 placeholder, plus the per-node trust-weighted average against the ≥ 2.20 target) tracked in `.axiom-stratification.json` (`make stratification`). L5 placeholder is held at 0 by the all-pillars-shaped campaign; L4 carries the frontier-research items tagged with DOI/arXiv handles (the s341–342 `frontierResearchItems` mechanism distinguishes deferred research-frontier physics from removable placeholders).
-- **Dashboard node total** tracked in `.paradigm-data.json` / `.axiom-stratification.json` `stats.nodes_total`.
+- **Dashboard node total** tracked in `.axiom-stratification.json` `stats.nodes_total`.
 - **Axiom experimental coverage** (~⅓ of axioms via the dependency graph) tracked by `make axiom-matrix`. The session-270 scanner fix eliminated 51 phantom edges that had inflated this to 71.1 %; the lower figure is the *honest* one — a credibility upgrade, not a regression.
 - Briefing shows: trust-level histogram, conditional-form warning, axiom-experiment coverage %, domain breakdown.
 

@@ -315,12 +315,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-14T20:23:14-06:00 -->
+<!-- Last updated: 2026-06-15T11:04:59-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 20
@@ -345,12 +345,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       659 sessions
+       660 sessions
 
 ### Next Priority
-1. **Decide `prop-2026-06-15-002`** (the Gap-1 structural choice A/B/C) — the gate for the whole road.
-2. **Build the spectral functional calculus** enough to state `E(S) = 1_S(A)` and the
-   conjugation law `Θ f(A) Θ⁻¹ = f̄(Θ A Θ⁻¹)` (multi-session; the genuine next math).
-3. **`prop-2026-06-15-001`** (the s656 axiom-gate live-build wiring) still awaits a decision.
-4. If a proof iteration is wanted before the decision lands: a fresh-domain Validation channel
-   (cosmology / condensed-matter, to balance breadth) is the cleanest available single-session win.
+- Runner-up, same vein: `scalarPVMMeasure` finite-additivity on disjoint
+  measurable sets — `μ_x(S∪T)=μ_x(S)+μ_x(T)` — via `proj_pair_add` +
+  `inner_proj_disjoint` (Pythagorean cross-term vanishing) + `ENNReal.ofReal_add`;
+  genuine, single-session, builds directly on today's Born-rule identity.
+- Continue the continuous functional-calculus algebra toward the resolvent-first
+  reconstruction (ST-A7), aiming to discharge `weighted_stepFun_L2` for the
+  mass-gap road using only the continuous symbols it actually needs.
+- Keep the four deep axioms multi-session; do not single-shot them.
+- …(truncated — see latest journal)

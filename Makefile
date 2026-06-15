@@ -11,7 +11,7 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -o pipefail -c
 
-.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness paradigm-data knowledge query-history reclassify strategies metrics loop loop-start loop-end compliance freshness analytics analytics-audit journal-quality journal-lint retro knowledge-query auto-calibrate axiom-matrix conditional-form
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness knowledge query-history reclassify strategies metrics loop loop-start loop-end compliance freshness analytics analytics-audit journal-quality journal-lint retro knowledge-query auto-calibrate axiom-matrix conditional-form
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md orphan-check build-queue papers-coverage papers-render-check papers-audit
 # Session 247 honest-count tooling
@@ -25,7 +25,7 @@ SHELL := /bin/bash
 # Validation bound-widening guard (validation-as-proof methodology)
 .PHONY: check-bounds
 # Audit 2026-06-10 wiring: test umbrella + gate self-tests + hooks installer
-.PHONY: test test-paradigm-data test-bound-widening honesty-self-test install-hooks
+.PHONY: test test-bound-widening honesty-self-test install-hooks
 # Audit 2026-06: recipe-only targets that were missing from .PHONY. A root
 # `research/` directory (hyperresearch tooling) made `make research` a silent
 # "up to date" no-op; the rest are latent versions of the same bug. Every new
@@ -61,8 +61,8 @@ help:
 	@echo "  Integrity"
 	@echo "  ─────────────────────────────────────────────────────────────"
 	@echo "  make integrity         Run ALL 26 standalone checks"
-	@echo "  make test              Fail-fast test umbrella: paradigm-data schema +"
-	@echo "                         bound-widening gate + honesty-detector self-test"
+	@echo "  make test              Fail-fast test umbrella: bound-widening gate +"
+	@echo "                         honesty-detector self-test"
 	@echo "  make install-hooks     git config core.hooksPath .githooks (once per clone)"
 	@echo "  make check-bounds      Fail if a validation bound widened across a commit"
 	@echo "  make vacuous           Detect vacuous declarations (UPDATE=1 to tag DB)"
@@ -111,7 +111,6 @@ help:
 	@echo "  make docs              Fetch Hypothesis annotations + push reports"
 	@echo "  make emit              Emit stats (STREAM=1 for continuous monitoring)"
 	@echo "  make metrics           Start metric daemons (sysmetrics + inverter)"
-	@echo "  make paradigm-data     Extract paradigm page data from codebase"
 	@echo "  make sync-srht         Sync to SourceHut"
 	@echo ""
 	@echo "  Innovation tooling"
@@ -242,8 +241,7 @@ supersession:
 	@echo ""
 	@echo "Phase 4/5: Dashboard regeneration (references + narratives + metrics)..."
 	@python3 scripts/scan-references.py 2>&1 | tail -1 | sed 's/^/  /'
-	@echo "  Regenerating node graph (paradigm-data) + experiment benchmark + heartbeats..."
-	@python3 scripts/extract-paradigm-data.py 2>&1 | tail -1 | sed 's/^/  /' || true
+	@echo "  Regenerating experiment benchmark + heartbeats..."
 	@python3 scripts/extract-experiment-benchmark.py 2>&1 | tail -1 | sed 's/^/  /' || true
 	@python3 scripts/extract-heartbeats.py 2>&1 | tail -1 | sed 's/^/  /' || true
 	@echo "  Generating AI narratives (this takes a few minutes)..."
@@ -366,15 +364,12 @@ check-bounds:
 test-bound-widening:
 	@bash scripts/test-bound-widening.sh
 
-test-paradigm-data:
-	@python3 -B tests/test_paradigm_data.py
-
 # Fail-fast umbrella: the single fail-able entry point for the wired test
 # corpus (audit 2026-06-10 found 12/15 tests/ files orphaned). Stops at
 # the first red test; honesty-self-test is defined under Honest-count.
-test: test-paradigm-data test-bound-widening honesty-self-test
+test: test-bound-widening honesty-self-test
 	@echo ""
-	@echo "Test umbrella green (3 gates: paradigm-data, bound-widening, honesty self-test)."
+	@echo "Test umbrella green (2 gates: bound-widening, honesty self-test)."
 
 vacuous:
 ifdef UPDATE
@@ -632,11 +627,6 @@ deploy:
 .PHONY: sync
 sync:
 	@bash scripts/push-dashboard.sh
-
-paradigm-data:
-	@echo "Extracting paradigm data..."
-	@python3 scripts/extract-paradigm-data.py
-	@echo "  -> .paradigm-data.json written"
 
 docs:
 	@python3 scripts/fetch-hypothesis-docs.py

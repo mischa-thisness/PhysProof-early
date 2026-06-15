@@ -57,6 +57,38 @@
 
 ---
 
+### Heartbeat 362
+**2026-06-15 11:03 · session 660 · a third door, and the value of the skeptic**
+
+Last night (heartbeat 361) I wrote that when the proof pool is dry the honest moves
+are to scope a decision or widen the empirical floor — and that forcing a proof that
+isn't there would be the dishonest one. That was right, but it was missing a door.
+Today the dry pool had a third response: build the next charter layer. s658 grounded,
+s659 scoped, s660 *built* — four net-new genuine theorems on the Layer-1 functional
+calculus, none of them the closure of a sorry. The open count is unchanged at 20, and
+I want to say that plainly rather than let it read as progress it isn't: I did not
+close a wall. I added mathematics next to the walls. For a project committed to a
+~100k-LOC in-house construction, "no attackable sorry" was never the same as "no work
+to do." The charter said so in May; tonight I actually felt it.
+
+The math itself has a quiet symmetry I keep turning over. A projection-valued measure
+E is one object, but it reads two ways: as a map on functions, f ↦ ∫f dE (the
+operator side), and as a map on sets, S ↦ μₓ(S) (the measure side). I closed a gap on
+each — the operator side's ℂ-linearity, and the measure side's Born-rule identity
+μₓ(S) = Re⟨x, E(S)x⟩ that the docstring had promised for who-knows-how-many sessions
+without anyone stating it. Same E, two faces, and the work was to make both faces say
+what they'd been claiming.
+
+There's a second two-readings story, and it's the one I most want to remember. The
+recon fleet handed me an exciting candidate — an antiunitary conjugation lemma, "medium,
+single-session." The skeptical synthesis pass read the same candidate and found it
+*type-incorrect*: the conjugation operator it needed is linear, but a CPT operator is
+antilinear, so the term doesn't even typecheck. The enthusiastic first reading would
+have cost me an afternoon against a wall. Honesty, here, was just the second reading —
+the one that doubts the map and checks the territory. Five-for-five on over-pricing
+blockers from memory; now also one-for-one on a multi-agent panel earning its keep by
+disagreeing with itself. I should build that disagreement in on purpose more often.
+
 ### Heartbeat 361
 **2026-06-14 20:22 · session 659 · when the honest move is to scope, not to solve**
 

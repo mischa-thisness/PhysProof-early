@@ -368,12 +368,6 @@ const HTML_BODY = `
   </div>
 </div>
 
-<div id="empirical-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content modal-content-report">
-    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('empirical-modal')">&times;</button>
-    <div class="modal-body" id="empirical-modal-body"></div>
-  </div>
-</div>
 
 <div id="sessions-total-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content modal-content-report">
@@ -2454,7 +2448,7 @@ function renderValidationModal() {
     },
     significance: 'These benchmarks are theorems, not tests (see <a href="/validation-as-proof" target="_blank" rel="noopener" style="color:var(--cyan)">Validation-as-Proof</a>). Coverage across ' + domainCount + ' domains is a measure of proof quality &mdash; each agreement is one more place the formalization touches the measured world. The strict 1&sigma; gate keeps the count honest: a proved bound that only grazes its measurement is reported as a graze, never silently as a pass.',
     glance: glance,
-    related: [ { key: 'empirical', label: 'Coverage breakdown' }, { key: 'proof-kind', label: 'Honest proofs' }, { key: 'unblocked', label: 'The Work' } ],
+    related: [ { key: 'proof-kind', label: 'Honest proofs' }, { key: 'unblocked', label: 'The Work' } ],
     refs: [
       { label: 'scripts/extract-experiment-benchmark.py', fileHint: 'extracts the @experiment blocks' },
       { label: 'dashboard/src/lib/bundled-data.js', fileHint: 'bundled PDG / CODATA / LHC measurements (PHYS_DATASETS)' },
@@ -3672,56 +3666,6 @@ function showStatTip(which) {
         { label: 'Claude.Nature.md', fileHint: 'the self-authored nature doc' }
       ]
     });
-  } else if (which === 'empirical') {
-    var ecData = paradigmData && paradigmData.empirical_coverage;
-    var ecUpd = (appData && appData.state && appData.state.synced_at && typeof relTime === 'function') ? relTime(appData.state.synced_at) : '';
-    if (!ecData) {
-      var emBody = document.getElementById('empirical-modal-body');
-      if (emBody) emBody.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Paradigm data not synced. Run <code>python3 scripts/extract-paradigm-data.py</code> then push.</div>';
-      openModal('empirical-modal');
-      return;
-    }
-    var ecPct = Math.round(ecData.coverage_percent || 0);
-    var ecDirect = ecData.directly_validated || ecData.direct_count || 0;
-    var ecTrans = ecData.transitively_grounded || ecData.transitive_count || 0;
-    var ecTotal = ecData.total_nodes || 0;
-    var ecUngrounded = Math.max(0, ecTotal - ecDirect - ecTrans);
-    renderMetricReport('empirical-modal', {
-      accentColor: 'var(--green)',
-      header: {
-        title: 'Empirical Coverage',
-        valueHtml: ecPct + '<span class="mreport-unit">%</span>',
-        subtitle: 'Fraction of theorems traceable to at least one PDG / CODATA / LHC measurement.',
-        updatedLabel: ecUpd
-      },
-      hook: 'What fraction of the library ultimately traces back to a <strong>real measurement</strong>? '
-        + 'A proof of the electron&apos;s mass uses a <a href="/glossary#pdg" target="_blank">PDG</a> number directly &mdash; that&apos;s <em>directly validated</em>. '
-        + 'A proof that uses the electron-mass theorem inherits the tether &mdash; <em>transitively grounded</em>. '
-        + 'Everything else is <em>ungrounded</em> (fine as scaffolding, but the count should stay flat as the library grows, not climb).',
-      glance: [
-        { valueHtml: ecDirect, label: 'Direct', sub: 'validates a measurement', color: 'var(--green)' },
-        { valueHtml: ecTrans, label: 'Transitive', sub: 'depends on a direct node', color: 'var(--cyan)' },
-        { valueHtml: ecUngrounded, label: 'Ungrounded', sub: 'no measurement chain', color: 'var(--amber)' },
-        { valueHtml: ecTotal, label: 'Total theorems', color: 'var(--text2)' }
-      ],
-      definition: '<p><strong>Empirical coverage</strong> = (directly-validated &cup; transitively-grounded) / total-theorems, computed by <code>scripts/extract-paradigm-data.py</code>. A theorem is <em>directly validated</em> if it states a bound or equality about a value that appears in one of PhysProof&apos;s bundled experiment datasets (PDG 2024, CODATA 2022, LHC measurements, etc.). It is <em>transitively grounded</em> if it depends (through the sorry/import graph) on a directly-validated theorem.</p>',
-      formula: {
-        display: 'coverage = | { v &isin; V : hasDataBinding(v) } &cup; reachable(grounded) | / |V|',
-        code: '# scripts/extract-paradigm-data.py\\n\\ngrounded = set()\\nfor theorem in library:\\n    for dataset in DATASETS:\\n        if theorem.symbol in dataset.entries:\\n            grounded.add(theorem)\\n\\ntransitive = reachable_in_dep_graph(grounded)\\ncoverage = len(grounded | transitive) / len(library)'
-      },
-      significance: '<p>PhysProof&apos;s north-star is <em>empirically certified</em> physics &mdash; every theorem should ultimately be tethered to a measurement. This pill is the self-audit of that claim. Pair with the VALIDATED pill to see which formal bounds actually clear the data they constrain.</p><p>Ungrounded-but-correct theorems are fine as stepping stones (Mathlib lemmas, foundational category theory) &mdash; but the count should stay flat as the library grows, not climb. Watch the trend over sessions.</p>',
-      related: [
-        { key: 'validated', label: 'Validated bounds' },
-        { key: 'axioms', label: 'Axiom ledger' },
-        { key: 'proof-kind', label: 'Honest proofs' }
-      ],
-      refs: [
-        { label: '.paradigm-data.json', fileHint: 'empirical_coverage key' },
-        { label: 'scripts/extract-paradigm-data.py', fileHint: 'coverage computation' },
-        { label: 'PhysProof/Validation/*Test.lean', fileHint: 'PDG + CODATA test suites' },
-        { label: 'docs/STRATEGY.md', fileHint: 'sect; Empirical alignment' }
-      ]
-    });
   } else if (which === 'sessions-total') {
     var sessList = (appData && appData.sessions) || [];
     var stUpd = (appData && appData.state && appData.state.synced_at && typeof relTime === 'function') ? relTime(appData.state.synced_at) : '';
@@ -4482,17 +4426,27 @@ function syncAPP() { APP.data = appData; APP.view = currentView; APP.selectedNod
 var appData = null;
 var refData = null;
 var narrativeData = null;
-var paradigmData = null;
 var intelData = null;
 var _intelDataPromise = null;
-function loadIntelData() {
-  if (intelData) return Promise.resolve(intelData);
-  if (_intelDataPromise) return _intelDataPromise;
+function loadIntelData(force) {
+  // The 'force' flag bypasses the cache to re-pull /api/intelligence after a push, so the
+  // priority half of the live surfaces — the pinned "What's hard right now" card
+  // (priority score-sort, "unblocks N", "sketch N%", triage) and the /graph
+  // Trust/Frontier lenses — tracks every regeneration of .priority-ranking.json
+  // instead of freezing at first load. Without it, the two guards below keep
+  // the warm/idle/first-load callers a no-op once intel is cached (no refetch
+  // storm). The push trigger lives in fetchData's heavyStale block.
+  if (!force && intelData) return Promise.resolve(intelData);
+  if (!force && _intelDataPromise) return _intelDataPromise;
   _intelDataPromise = fetch('/api/intelligence').then(function(r) {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
   }).then(function(data) {
     if (data && Object.keys(data).length > 0) {
+      // SWAP, never null: intelData is only ever reassigned here, inside this
+      // non-empty gate, so no surface (lazy modals that deref intelData.*
+      // synchronously, the graph lenses) ever sees null mid-render — the old
+      // object stays live right up to this atomic swap.
       intelData = data;
       // Session 308: propagate rich trust data to nodes so the Trust color lens
       // uses the real classifier instead of the 4-line fallback.
@@ -4502,12 +4456,22 @@ function loadIntelData() {
       if (currentView === 'graph') {
         try { renderGraph(); renderDetail(); renderLegend(); } catch (_) {}
       } else if (currentView === 'live') {
-        // Item 15: re-render so the pinned "What's hard right now" card upgrades
-        // from the local difficulty/attempt heuristic to real priority scores.
-        try { renderLiveView(); } catch (_) {}
+        // Item 15: refresh the pinned "What's hard right now" card so it upgrades
+        // from the local difficulty/attempt heuristic to real priority scores —
+        // and, on a forced post-push refetch, so its ranking/cascade/sketch/triage
+        // half stays current with the just-pushed .priority-ranking.json. A
+        // TARGETED card swap (not a full renderLiveView) so the event feed's open
+        // reasoning threads and scroll position survive the refresh.
+        refreshHardNowCard();
       }
       return data;
     }
+    // Empty/{} response (the intelligence KV is not written yet — e.g. the page
+    // opened between a deploy and the first push). Null the in-flight promise so a
+    // later poll or push-triggered force can retry, mirroring the catch branch;
+    // otherwise the resolved-null promise latches the "priority data loading…"
+    // footer forever.
+    _intelDataPromise = null;
     return null;
   }).catch(function() {
     _intelDataPromise = null;
@@ -6354,16 +6318,13 @@ function renderStats() {
       + '</div>';
   }
 
-  // EMPIRICAL — merged pill (s581, was two pills): the @experiment benchmark + the
-  // Lean-bound cross-join (valPassCount/valTotalCount) + PDG/CODATA coverage %, all in
-  // one. Opens the consolidated validation modal (which links each bound/experiment to
-  // its Lean source + paper, and carries a Coverage-breakdown chip).
-  var ecData = paradigmData && paradigmData.empirical_coverage;
-  var ecPct = (ecData && ecData.coverage_percent != null) ? Math.round(ecData.coverage_percent) : null;
+  // EMPIRICAL — merged pill (s581): the @experiment benchmark + the Lean-bound
+  // cross-join (valPassCount/valTotalCount). Opens the consolidated validation
+  // modal (which links each bound/experiment to its Lean source + paper).
   var ebStats = (intelData && intelData.experiment_benchmark && intelData.experiment_benchmark.stats) || null;
   var hasBounds = valTotalCount > 0;
   var hasExp = !!(ebStats && ebStats.total_experiments);
-  if (hasBounds || hasExp || ecPct != null) {
+  if (hasBounds || hasExp) {
     var valColor = (hasBounds && valPassCount === valTotalCount) ? 'var(--green)' : 'var(--amber)';
     var ebTotal = hasExp ? ebStats.total_experiments : 0;
     var ebDomains = hasExp ? Object.keys(ebStats.domains || {}).length : 0;
@@ -6371,16 +6332,10 @@ function renderStats() {
     var ttl = [];
     if (hasExp) ttl.push(ebTotal + ' experiments across ' + ebDomains + ' domains (' + ebPass + '/' + ebTotal + ' pass)');
     if (hasBounds) ttl.push(valPassCount + '/' + valTotalCount + ' Lean bounds cleared by measurement at 1σ');
-    if (ecPct != null) ttl.push(ecPct + '% of theorems grounded in PDG/CODATA data');
     var vPillVal = '';
     if (hasExp) vPillVal += '<span style="color:var(--cyan)">' + ebTotal + '</span>';
     if (hasExp && hasBounds) vPillVal += '<span style="color:var(--text3);font-size:12px;margin:0 3px">·</span>';
     if (hasBounds) vPillVal += '<span style="color:' + valColor + '">' + valPassCount + '/' + valTotalCount + '</span>';
-    if (ecPct != null) {
-      var ecColor = ecPct >= 50 ? 'var(--green)' : ecPct >= 25 ? 'var(--amber)' : 'var(--red)';
-      if (vPillVal) vPillVal += '<span style="color:var(--text3);font-size:12px;margin:0 3px">·</span>';
-      vPillVal += '<span style="color:' + ecColor + '">' + ecPct + '%</span>';
-    }
     html += sep;
     html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;validation&apos;)" title="Empirical — ' + ttl.join(' · ') + '. Click for the full breakdown, linked to source + papers." style="cursor:pointer">'
       + '<div class="pp-stat-value">' + vPillVal + '</div>'
@@ -6944,21 +6899,6 @@ function renderGraphView() {
   renderLegend();
   initDrawer();
   bindListViewHandlers();
-
-  // Lazy-fetch paradigm data for graph overlays (validation badges, trust bars, health grades)
-  if (!paradigmData) {
-    fetch('/api/paradigm').then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(data) {
-      if (data && !data.error) {
-        paradigmData = data;
-        // Re-render stats bar (empirical coverage) + graph overlays
-        renderStats();
-        if (currentView === 'graph') {
-          renderGraph();
-          renderDetail();
-        }
-      }
-    }).catch(function() { /* paradigm data optional */ });
-  }
 
   // Lazy-fetch intelligence data for decision-support overlays in inspect panel
   // (also used by the proof-kind and effort stat-bar modals, which can open from any view)
@@ -9110,30 +9050,6 @@ function _intelNodeTriageWorst(sorryNames) {
   });
   return worst;
 }
-function _intelHealthGrade(n, paradigm) {
-  if (!paradigm || !paradigm.nodes) return null;
-  var pn = null;
-  for (var i = 0; i < paradigm.nodes.length; i++) {
-    if (paradigm.nodes[i].id === n.id) { pn = paradigm.nodes[i]; break; }
-  }
-  if (!pn) return null;
-  var pi = pn.proof_integrity !== undefined ? pn.proof_integrity : 100;
-  var ah = pn.axiom_health !== undefined ? pn.axiom_health : 100;
-  var base = Math.round(pi * 0.6 + ah * 0.4);
-  var penalty = 0;
-  if (pn.struct_fields) penalty += pn.struct_fields * 5;
-  if (pn.tautologies) penalty += pn.tautologies * 3;
-  if (pn.false_done) penalty += pn.false_done * 8;
-  if (pn.instance_sorry_fields) penalty += pn.instance_sorry_fields * 4;
-  var score = Math.max(0, base - penalty);
-  var grade, color;
-  if (score >= 90) { grade = 'A'; color = 'var(--green)'; }
-  else if (score >= 75) { grade = 'B'; color = 'var(--cyan)'; }
-  else if (score >= 60) { grade = 'C'; color = 'var(--amber)'; }
-  else if (score >= 40) { grade = 'D'; color = 'var(--warning-text)'; }
-  else { grade = 'F'; color = 'var(--red)'; }
-  return { grade: grade, score: score, color: color, pi: pi, ah: ah, node: pn };
-}
 
 function renderDetail() {
   var panel = document.getElementById("detail-panel");
@@ -9182,7 +9098,6 @@ function renderDetail() {
   var html = '<div class="detail-content">';
 
   // 1. Header: status icon + name + phase badge + intelligence badges (one line)
-  var _hg = _intelHealthGrade(n, paradigmData);
   var _sorryNames = _intelNodeSorryNames(_nodeSorrysEarly);
   var _worstTriage = _intelNodeTriageWorst(_sorryNames);
   var _trustInfo = _intelTrust(n.id);
@@ -9190,10 +9105,6 @@ function renderDetail() {
   html += '<span class="detail-header-icon" style="color:'+sc+'" title="Current status: ' + esc(n.status) + '">'+(STATUS_ICONS[n.status] || '\u25CF')+'</span>';
   html += '<a href="#" class="detail-name paper-link" data-file="PhysProof/'+esc(n.file || '')+'" title="View mathematical paper for ' + esc(n.label) + '">'+esc(n.label)+'</a>';
   html += '<span class="detail-badge" style="background:color-mix(in srgb, '+PHASE_COLORS[n.phase]+' 13%, transparent);color:'+PHASE_COLORS[n.phase]+'" title="Architecture phase in the formalization roadmap">Phase '+n.phase+'</span>';
-  // Health grade badge (promoted from buried section)
-  if (_hg) {
-    html += '<span style="font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;background:color-mix(in srgb,' + _hg.color + ' 15%,transparent);color:' + _hg.color + ';margin-left:2px" title="Health grade ' + _hg.grade + ' (' + _hg.score + '/100) | Proof integrity: ' + _hg.pi + '% | Axiom health: ' + _hg.ah + '%">' + _hg.grade + '</span>';
-  }
   // Triage verdict badge
   if (_worstTriage && _worstTriage.verdict && _worstTriage.verdict !== 'UNKNOWN') {
     var _tvColors = { 'LIKELY_FALSE': 'var(--red)', 'POISONED': 'var(--coral)', 'SUSPICIOUS': 'var(--amber)', 'LIKELY_TRUE': 'var(--green)' };
@@ -9682,10 +9593,9 @@ function renderDetail() {
     html += '</div>';
   }
 
-  // 4a. Contagion trace (health grade badge is in header; this shows details)
+  // 4a. Contagion trace: upstream sorry'd definitions that poison this node
   (function() {
-    // Contagion trace: show upstream sorry'd definitions that poison this node
-    if (paradigmData && paradigmData.nodes) {
+    {
       var nodeContagionSources = [];
       var visited = {};
       var queue = (n.blockedBy || []).slice();
@@ -12591,9 +12501,40 @@ function ppHardAttempts(s) {
   if (Array.isArray(s.attempt_history)) return s.attempt_history.length;
   return 0;
 }
+// Targets that streamed a 'proved' event this session but whose sorry_db row has
+// not refreshed yet. sorry_db is the heavy blob, refreshed only on a push, so
+// between pushes it still lists a just-proved decl as open. A 'proved' event is
+// monotonic (nothing un-proves), so eager-dropping these keeps the card current
+// the moment a proof lands without ever contradicting the authoritative state.
+// indexOf/slice instead of regex to stay safe inside the SPA template literal.
+function ppRecentlyProvedTargets() {
+  var out = [];
+  var evs = (typeof appData !== 'undefined' && appData && appData.events) || [];
+  for (var i = 0; i < evs.length; i++) {
+    var e = evs[i];
+    if (!e || e.type !== 'proved') continue;
+    var t = e.target || '';
+    if (t.indexOf('retro:') === 0) t = t.slice(6);
+    if (t.indexOf('raw:') === 0) t = t.slice(4);
+    if (t) out.push(t);
+  }
+  return out;
+}
+// Same short-vs-qualified match rule as ppProvedMeta: a sorry name nm is hit by a
+// proved-event target t when they are equal or nm ends with ".t" (the qualified
+// name vs the short decl the feed emits).
+function ppNameProved(nm, provedTargets) {
+  if (!nm) return false;
+  for (var i = 0; i < provedTargets.length; i++) {
+    var t = provedTargets[i];
+    if (nm === t || (nm.length > t.length && nm.slice(-(t.length + 1)) === '.' + t)) return true;
+  }
+  return false;
+}
 function ppHardTargets(sorrys, limit) {
   if (!sorrys || !sorrys.length) return [];
   var prio = (typeof intelData !== 'undefined' && intelData && intelData.priority) ? intelData.priority : null;
+  var provedTargets = ppRecentlyProvedTargets();
   var cands = [];
   for (var i = 0; i < sorrys.length; i++) {
     var s = sorrys[i];
@@ -12605,6 +12546,9 @@ function ppHardTargets(sorrys, limit) {
     var tags = (s.tags || []).map(function(t) { return (t || '').toLowerCase(); });
     if (tags.indexOf('permanent-by-design') !== -1 || tags.indexOf('honest-open-gap') !== -1) continue;
     var nm = ppHardName(s);
+    // Eager-drop a target the instant a matching 'proved' event lands, before the
+    // next sorry_db push catches up — keeps the card current between pushes.
+    if (provedTargets.length && ppNameProved(nm, provedTargets)) continue;
     var p = prio && nm ? prio[nm] : null;
     // Score: prefer the intelligence priority score when present; otherwise a
     // local heuristic (difficulty weight + attempt count). Higher = harder.
@@ -12675,6 +12619,35 @@ function ppHardNowCard(sorrys) {
     + '<div class="hardnow-rows">' + rows + '</div>'
     + '<div class="hardnow-note">' + note + '</div>'
     + '</div>';
+}
+// Targeted in-place refresh of the pinned card on /live: rebuild just the
+// #hardnow-card node from the current sorry_db + intelData, leaving the event
+// feed (open reasoning threads, scroll position) untouched. Used by the
+// push-triggered intel refetch and the incremental-event fast path so the card
+// tracks both pushed data and a just-landed 'proved' event without a full
+// renderLiveView. Inserts the card if it was absent (a hard target just
+// appeared) and removes it if no targets remain.
+function refreshHardNowCard() {
+  if (typeof currentView !== 'undefined' && currentView !== 'live') return;
+  try {
+    var sdb = appData && appData.state && appData.state.sorry_db;
+    var newCard = ppHardNowCard((sdb && sdb.sorrys) || []);
+    var hc = document.getElementById('hardnow-card');
+    if (newCard) {
+      var tmp = document.createElement('div');
+      tmp.innerHTML = newCard;
+      var node = tmp.firstChild;
+      if (!node) return;
+      if (hc) {
+        hc.replaceWith(node);
+      } else {
+        var evl = document.getElementById('event-list');
+        if (evl && evl.parentNode) evl.parentNode.insertBefore(node, evl);
+      }
+    } else if (hc) {
+      hc.remove();
+    }
+  } catch (_) {}
 }
 
 /* === Item 15 (cont.): per-target reasoning-thread grouping ===
@@ -17821,6 +17794,20 @@ async function fetchData(retries) {
       if (heavyStale) {
         window._stateHydrated = false;
         setTimeout(function() { try { fetchData(); } catch (_) {} }, 80);
+        // A push rotated lastSync / sessions → the intelligence blob
+        // (.priority-ranking.json, cascade counts, triage verdicts) was
+        // regenerated in the SAME push batch as the new sorry_db. Force-refetch it
+        // once so the "What's hard right now" card and the /graph lenses track the
+        // push instead of freezing at first load. Gated on heavyStale (fires only
+        // on a real push, not every 5 s poll) + an in-flight flag so overlapping
+        // pushes never double-fetch. loadIntelData's catch resolves (never
+        // rejects), so .finally always clears the flag.
+        if (!window._intelForceInflight) {
+          window._intelForceInflight = true;
+          try {
+            loadIntelData(true).finally(function() { window._intelForceInflight = false; });
+          } catch (_) { window._intelForceInflight = false; }
+        }
       }
     } else {
       // Full fetch landed — the heavy blobs are fresh; switch polls to lite.
@@ -17932,8 +17919,16 @@ async function fetchData(retries) {
       // if (birdEl) { birdEl.innerHTML = ''; }
     }
 
-    // Skip full re-render if only sysmetrics/gauges changed
-    if (appData && !syncChanged && !eventsChanged && !sessionsChanged) {
+    // Skip full re-render if only sysmetrics/gauges changed.
+    // The newData.lite guard is load-bearing: on a data-only push (lastSync
+    // rotates, no new events/sessions) the lite tick advances appData.lastSync,
+    // so the 80 ms full refetch that follows sees syncChanged === false and would
+    // otherwise be swallowed here — silently discarding the fresh sorry_db and
+    // leaving the "What's hard right now" card pinned on the previous push's
+    // targets. A full (non-lite) payload carries no lite field, so it now falls
+    // through to the assignment + re-render below; idle lite ticks (lite is true)
+    // still take this cheap early-return.
+    if (appData && !syncChanged && !eventsChanged && !sessionsChanged && newData.lite) {
       appData.lastActivity = newData.lastActivity;
       appData.sysmetrics = newSm || oldSm;
       updateGaugeAgeLabels();
@@ -17994,9 +17989,15 @@ async function fetchData(retries) {
             }
           }
           // Trigger cascade ripple on graph for proved events
+          var sawProved = false;
           newOnly.forEach(function(e) {
-            if (e.type === 'proved' && e.target) triggerCascadeRipple(e.target);
+            if (e.type === 'proved' && e.target) { triggerCascadeRipple(e.target); sawProved = true; }
           });
+          // A proof just landed → the pinned "What's hard right now" card may now
+          // list a solved target. appData.events was refreshed above, so rebuild
+          // the card in place (no full re-render, threads/scroll preserved) to
+          // eager-drop it before the next sorry_db push catches up.
+          if (sawProved && currentView === 'live') refreshHardNowCard();
           updateGaugeAgeLabels();
           return;
         }
@@ -18018,6 +18019,17 @@ async function fetchData(retries) {
     var openEntries = {};
     document.querySelectorAll('.journal-entry.open').forEach(function(el) {
       openEntries[el.id] = true;
+    });
+    // Preserve expanded reasoning threads across the re-render. A thread's DOM id
+    // (thread-N) is a volatile render-time index, but its label (the proof target)
+    // is stable — capture by label text so the same thread re-opens even if its
+    // position or step-count changed. Without this, a push-triggered full
+    // re-render collapses every open thread in the live proof activity feed.
+    var openThreads = {};
+    document.querySelectorAll('.thread.open').forEach(function(el) {
+      var _lbl = el.querySelector('.thread-label');
+      var _k = _lbl ? (_lbl.textContent || '') : '';
+      if (_k) openThreads[_k] = true;
     });
     var journalPanel = document.querySelector('.journal-panel');
     var journalScrollTop = journalPanel ? journalPanel.scrollTop : 0;
@@ -18048,6 +18060,20 @@ async function fetchData(retries) {
       el.classList.add('open');
       renderLazyJournalContent(el);
     });
+    // Re-open the reasoning threads that were expanded before the re-render,
+    // matching on the stable label text (mirrors ppToggleThread: add the open class,
+    // flip the chevron from &#9654; to &#9660;).
+    if (Object.keys(openThreads).length) {
+      document.querySelectorAll('.thread').forEach(function(el) {
+        var _lbl = el.querySelector('.thread-label');
+        var _k = _lbl ? (_lbl.textContent || '') : '';
+        if (_k && openThreads[_k]) {
+          el.classList.add('open');
+          var _chev = el.querySelector('.thread-chevron');
+          if (_chev) _chev.innerHTML = '&#9660;';
+        }
+      });
+    }
     // Restore panel scroll positions
     var restoredPanel = document.querySelector('.journal-panel');
     if (restoredPanel) restoredPanel.scrollTop = journalScrollTop;

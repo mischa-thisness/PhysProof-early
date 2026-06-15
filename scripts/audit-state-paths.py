@@ -4,7 +4,7 @@ and dashboard/ source, so a migration to .state/{memory,audits,cache}/ can be
 dry-run before any writes happen.
 
 The session-308 structural audit proposed moving durable project-memory
-files (.sorry-db, .strategy-index.json, .paradigm-data.json, etc.) from the
+files (.sorry-db, .strategy-index.json, .axiom-stratification.json, etc.) from the
 project root into .state/memory/. Before committing to that, we need to
 know how many places in the code hardcode those paths.
 
@@ -38,7 +38,6 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DURABLE = {
     ".sorry-db": "memory",
     ".strategy-index.json": "memory",
-    ".paradigm-data.json": "memory",
     ".references-db": "memory",
     ".narratives-db": "memory",
     ".papers-db": "memory",

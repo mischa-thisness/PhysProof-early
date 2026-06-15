@@ -392,11 +392,6 @@ for lf in _glob.glob('PhysProof/**/*.lean', recursive=True):
         rel = lf[len('PhysProof/'):]
         mathlib_imports[rel] = file_imports
 
-paradigm_data = None
-if os.path.isfile('.paradigm-data.json'):
-    with open('.paradigm-data.json') as f:
-        paradigm_data = json.load(f)
-
 # Heartbeats (session 575): structured Claude.Nature.md heartbeat reflections,
 # now their own source (heartbeats.md → heartbeats.json). Folded into the sync
 # payload so the dashboard HEARTBEATS frame + Nature view render from KV.
@@ -821,7 +816,6 @@ payload = {
     'references': references,
     'narratives': narratives,
     'mathlib_imports': mathlib_imports,
-    'paradigm_data': paradigm_data,
     'heartbeats': heartbeats,
     'lean_file_index': lean_file_index,
     'intelligence': intelligence if intelligence else None,

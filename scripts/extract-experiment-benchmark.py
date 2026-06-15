@@ -94,7 +94,7 @@ def classify_domain(filename, dashboard_override=None):
 
 
 # ============================================================
-# YAML block parsing (adapted from extract-paradigm-data.py)
+# YAML block parsing
 # ============================================================
 
 def parse_experiment_blocks(filepath):

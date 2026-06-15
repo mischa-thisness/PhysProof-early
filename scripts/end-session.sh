@@ -35,8 +35,7 @@
 #    15. Emit rich session recap (achievements, proofs, narrative)
 #    16. Emit usage limits
 #
-# Core integrity steps (1-5, plus the paradigm extract+regression test in
-# step 10d) track failures via PHASE_FAILURES counter.
+# Core integrity steps (1-5) track failures via PHASE_FAILURES counter.
 # If any core step fails, the script exits 1 after completing all phases.
 # Other steps (6-10) log warnings but don't block.
 #
@@ -779,24 +778,12 @@ PID_COMPLIANCE=$!
 # 10c. Sync @[nolint] registry (auto-snapshot so make end doesn't warn on next session)
 bash scripts/nolint-audit.sh --snapshot 2>/dev/null || true
 
-# 10d. Extract paradigm page data (feeds into push-dashboard.sh in Phase E),
-# then run its regression suite against the fresh JSON. The suite was orphaned
-# for ~7 weeks while a non-recursive glob silently dropped every Validation/
-# subdirectory from /api/paradigm (audit 2026-06-10 H-5). A failure here is a
-# CORE failure — the wait below feeds PHASE_FAILURES, so the script exits 1.
-(
-    python3 scripts/extract-paradigm-data.py 2>&1 \
-        && python3 -B tests/test_paradigm_data.py 2>&1
-) > "$TMPDIR_END/paradigm-extract" &
-PID_PARADIGM=$!
-
 # Wait for Phase B
 wait $PID_GUARDS    || echo "  (guard generation failed)"
 wait $PID_CLAUDE    || echo "  (CLAUDE.md update failed)"
 wait $PID_DOC_STATE || echo "  (doc-state refill failed)"
 wait $PID_JOURNAL   || echo "  (journal check failed)"
 wait $PID_SORRY_DOCS || echo "  (sorry docs failed)"
-wait $PID_PARADIGM  || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: paradigm extract/regression test failed:"; tail -25 "$TMPDIR_END/paradigm-extract" 2>/dev/null | sed 's/^/    /'; }
 wait $PID_JOURNAL_QUALITY || echo "  (journal quality scoring failed)"
 wait $PID_COMPLIANCE || echo "  (compliance recording failed)"
 
@@ -996,11 +983,6 @@ fi
 
 SORRY_DOCS_OUT=$(cat "$TMPDIR_END/sorry-docs" 2>/dev/null || echo "")
 echo "  Sorry docs: $(echo "$SORRY_DOCS_OUT" | head -1)"
-
-if [ -f "$TMPDIR_END/paradigm-extract" ]; then
-    PARADIGM_RESULT=$(tail -1 "$TMPDIR_END/paradigm-extract")
-    echo "  Paradigm data: $PARADIGM_RESULT"
-fi
 
 # ══════════════════════════════════════════════════════════════════════
 # PHASE C: Cleanup
