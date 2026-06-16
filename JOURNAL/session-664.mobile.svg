@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+  <!-- mobile twin · 360/460≈0.78 scale → body≥14 (≈10.9px), fine≥11 (≈8.6px) -->
+  <defs>
+    <linearGradient id="bgm664" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#0a0e14"/>
+    </linearGradient>
+    <marker id="avm664" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#cbd5e0"/>
+    </marker>
+  </defs>
+
+  <rect width="460" height="820" fill="url(#bgm664)"/>
+
+  <!-- title -->
+  <text x="28" y="44" fill="#e6edf3" font-size="22" font-weight="700">μ_{x,y} → ComplexMeasure ℝ</text>
+  <text x="28" y="72" fill="#9aa6b8" font-size="15">the off-diagonal arc gets its object</text>
+  <text x="28" y="96" fill="#7d8896" font-size="13">session 664 · axiom-clean</text>
+
+  <!-- four real measures -->
+  <text x="28" y="134" fill="#8a98c0" font-size="14">four Born-rule measures  μ_v(S)=‖E(S)v‖² ≥ 0</text>
+
+  <!-- A + -->
+  <text x="34" y="196" fill="#4fd1c5" font-size="22" font-weight="700">+</text>
+  <line x1="60" y1="212" x2="170" y2="212" stroke="#39424f" stroke-width="1.4"/>
+  <g fill="#4fd1c5">
+    <rect x="62" y="182" width="14" height="30"/><rect x="82" y="168" width="14" height="44"/>
+    <rect x="102" y="188" width="14" height="24"/><rect x="122" y="176" width="14" height="36"/>
+  </g>
+  <text x="62" y="232" fill="#9aa6b8" font-size="14">μ_{x+y}</text>
+
+  <!-- B − -->
+  <text x="246" y="196" fill="#f6ad55" font-size="22" font-weight="700">−</text>
+  <line x1="272" y1="212" x2="382" y2="212" stroke="#39424f" stroke-width="1.4"/>
+  <g fill="#f6ad55">
+    <rect x="274" y="186" width="14" height="26"/><rect x="294" y="172" width="14" height="40"/>
+    <rect x="314" y="190" width="14" height="22"/><rect x="334" y="180" width="14" height="32"/>
+  </g>
+  <text x="274" y="232" fill="#9aa6b8" font-size="14">μ_{x−y}</text>
+
+  <!-- C +i -->
+  <text x="30" y="300" fill="#b794f4" font-size="22" font-weight="700">+i</text>
+  <line x1="60" y1="316" x2="170" y2="316" stroke="#39424f" stroke-width="1.4"/>
+  <g fill="#b794f4">
+    <rect x="62" y="288" width="14" height="28"/><rect x="82" y="274" width="14" height="42"/>
+    <rect x="102" y="294" width="14" height="22"/><rect x="122" y="282" width="14" height="34"/>
+  </g>
+  <text x="62" y="336" fill="#9aa6b8" font-size="14">μ_{x−iy}</text>
+
+  <!-- D −i -->
+  <text x="242" y="300" fill="#f47e8d" font-size="22" font-weight="700">−i</text>
+  <line x1="272" y1="316" x2="382" y2="316" stroke="#39424f" stroke-width="1.4"/>
+  <g fill="#f47e8d">
+    <rect x="274" y="292" width="14" height="24"/><rect x="294" y="278" width="14" height="38"/>
+    <rect x="314" y="298" width="14" height="18"/><rect x="334" y="286" width="14" height="30"/>
+  </g>
+  <text x="274" y="336" fill="#9aa6b8" font-size="14">μ_{x+iy}</text>
+
+  <!-- combiner -->
+  <text x="230" y="378" fill="#8a98c0" font-size="13" text-anchor="middle">polarization</text>
+  <circle cx="230" cy="416" r="34" fill="#11161f" stroke="#586273" stroke-width="1.6"/>
+  <text x="230" y="412" fill="#cbd5e0" font-size="17" font-weight="700" text-anchor="middle">Σ</text>
+  <text x="230" y="432" fill="#8a98c0" font-size="14" text-anchor="middle">÷ 4</text>
+  <line x1="230" y1="452" x2="230" y2="486" stroke="#cbd5e0" stroke-width="2.2" marker-end="url(#avm664)"/>
+
+  <!-- complex measure box -->
+  <rect x="26" y="498" width="408" height="248" rx="12" fill="#0f141d" stroke="#3a4456" stroke-width="1.6"/>
+  <text x="44" y="528" fill="#e6edf3" font-size="16" font-weight="700">μ_{x,y} : ComplexMeasure ℝ</text>
+
+  <!-- mini complex plane -->
+  <g stroke="#2f3744" stroke-width="1.2">
+    <line x1="64" y1="612" x2="180" y2="612"/>
+    <line x1="100" y1="556" x2="100" y2="666"/>
+  </g>
+  <text x="170" y="628" fill="#586273" font-size="12">Re</text>
+  <text x="108" y="564" fill="#586273" font-size="12">Im</text>
+  <line x1="100" y1="612" x2="162" y2="574" stroke="#6fb1ff" stroke-width="2.6" marker-end="url(#avm664)"/>
+  <text x="58" y="690" fill="#9aa6b8" font-size="14">⟨x, E(S) y⟩</text>
+
+  <!-- restriction branches -->
+  <text x="210" y="566" fill="#8a98c0" font-size="13">restricted to Borel σ-algebra</text>
+  <text x="210" y="596" fill="#5fcf9e" font-size="14">S ∈ Borel</text>
+  <text x="210" y="616" fill="#cbd5e0" font-size="14">  → ⟨x, E(S) y⟩</text>
+  <text x="210" y="646" fill="#7c8aa5" font-size="14">S ∉ Borel</text>
+  <text x="210" y="666" fill="#9aa6b8" font-size="14">  → 0  (E.proj total)</text>
+  <text x="210" y="700" fill="#8a98c0" font-size="12">m_iUnion' = hasSum_inner_proj</text>
+  <text x="210" y="718" fill="#8a98c0" font-size="12">(σ-additivity)</text>
+
+  <!-- footer -->
+  <text x="28" y="780" fill="#6b7785" font-size="13">∫ f dμ_{x,y} now has an object.</text>
+  <text x="28" y="802" fill="#6b7785" font-size="13">next brick: Riesz  (x,y) ↦ ⟨x, f(A) y⟩.</text>
+</svg>
