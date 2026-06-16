@@ -1,13 +1,196 @@
 {
-  "generated": "2026-06-12T00:25:32.912831+00:00",
-  "dead_axiom_narration": [],
-  "closed_sorry_advertising": [],
+  "generated": "2026-06-16T15:10:50.736663+00:00",
+  "dead_axiom_narration": [
+    {
+      "name": "creation_adjoint_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 4645,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "ssion 650): the session-239 `creation_adjoint_axiom` was FALSE and has been",
+      "self_annotated": true
+    },
+    {
+      "name": "ccr_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 5095,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "rected from the FALSE session-239 `ccr_axiom`; see NOTE). For `f, g \u2208 h` an",
+      "self_annotated": true
+    },
+    {
+      "name": "ccr_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 5109,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "TE (session 651): the session-239 `ccr_axiom` was FALSE and has been removed",
+      "self_annotated": true
+    },
+    {
+      "name": "car_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 5400,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "ontent via the Mathlib-debt axiom `car_axiom` (in FermiFockSpace below) \u2014 which",
+      "self_annotated": false
+    },
+    {
+      "name": "car_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 6739,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "ck-level lift of the sector CAR. `car_axiom` (s239) is SOUND (uniform `\u2016f\u2016` bou",
+      "self_annotated": false
+    },
+    {
+      "name": "ccr_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 6976,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "ssion 651 sweep).** The boson `ccr_axiom` was found FALSE this sweep (the un",
+      "self_annotated": true
+    },
+    {
+      "name": "car_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 6988,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "harged in session 654** (the s239 `car_axiom` is retired). The proof mirrors",
+      "self_annotated": false
+    },
+    {
+      "name": "car_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 7290,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "-- FermiFockSpace.car: the s239 `car_axiom` was DISCHARGED to a genuine theore",
+      "self_annotated": false
+    },
+    {
+      "name": "ccr_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 7294,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "ain), replacing -- the FALSE s239 `ccr_axiom` that s651 removed.",
+      "self_annotated": true
+    },
+    {
+      "name": "car_axiom",
+      "file": ".session-briefing.md",
+      "line": 244,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "52)_ **recurring** **Discharge `car_axiom` to a theorem.** It's sound and the",
+      "self_annotated": false
+    },
+    {
+      "name": "car_axiom",
+      "file": ".session-briefing.prev.md",
+      "line": 245,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "52)_ **recurring** **Discharge `car_axiom` to a theorem.** It's sound and the",
+      "self_annotated": false
+    },
+    {
+      "name": "creation_adjoint_axiom",
+      "file": ".session-briefing.reference.md",
+      "line": 656,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "ghest-leverage item: retire `creation_adjoint_axiom` (`PhysProof/Physics/QFT/Fre",
+      "self_annotated": false
+    },
+    {
+      "name": "creation_adjoint_axiom",
+      "file": ".session-briefing.reference.md",
+      "line": 659,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "domain.** Session 650 found `creation_adjoint_axiom` fals | | 654 | 0 | | Land",
+      "self_annotated": false
+    },
+    {
+      "name": "car_axiom",
+      "file": ".session-briefing.reference.md",
+      "line": 660,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "cit #1 carry-forward: **discharge `car_axiom` to a theorem.** The arc is now thr",
+      "self_annotated": false
+    }
+  ],
+  "closed_sorry_advertising": [
+    {
+      "name": "OPEN sorry",
+      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "line": 50,
+      "check": "closed-sorry",
+      "reason": "file advertises an open sorry but its code contains no `sorry` token and the window names no open .sorry-db entry",
+      "decl": null,
+      "counted_as_done": false,
+      "context": "mpact` \u2014 HS operators are compact (OPEN sorry since the 2026-06-11 strengtheni",
+      "self_annotated": true
+    },
+    {
+      "name": "open sorry",
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 1283,
+      "check": "closed-sorry",
+      "reason": "file advertises an open sorry but its code contains no `sorry` token and the window names no open .sorry-db entry",
+      "decl": null,
+      "counted_as_done": false,
+      "context": "`logSobolev_implies_spectral_gap` (open sorry, load-bearing hypotheses) vs `hasM",
+      "self_annotated": true
+    },
+    {
+      "name": "open\nsorry",
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 1340,
+      "check": "closed-sorry",
+      "reason": "file advertises an open sorry but its code contains no `sorry` token and the window names no open .sorry-db entry",
+      "decl": null,
+      "counted_as_done": false,
+      "context": "_gap` for the genuine implication (open sorry). The session-153 docstring alread",
+      "self_annotated": true
+    },
+    {
+      "name": "open sorry",
+      "file": "PhysProof/Interactive/Explore.lean",
+      "line": 291,
+      "check": "closed-sorry",
+      "reason": "file advertises an open sorry but its code contains no `sorry` token and the window names no open .sorry-db entry",
+      "decl": null,
+      "counted_as_done": false,
+      "context": "ll Open? The sorry frontier -- 16 open sorry tokens as of session 647 (814 clos",
+      "self_annotated": true
+    },
+    {
+      "name": "open `sorry",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 5126,
+      "check": "closed-sorry",
+      "reason": "file advertises an open sorry but its code contains no `sorry` token and the window names no open .sorry-db entry",
+      "decl": null,
+      "counted_as_done": false,
+      "context": "**Build-queue referent (the open `sorry`).** The full proof needs the",
+      "self_annotated": true
+    }
+  ],
   "stale_discharge_narration": [],
   "allowlisted": [
     {
       "name": "stones_quotient_convergence_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2228,
+      "line": 2232,
       "check": "dead-axiom",
       "reason": "names no live axiom declaration; no retirement qualifier within the window",
       "context": "generators). 2. The `stones_quotient_convergence_axiom` is the dominated-conve",
@@ -17,7 +200,7 @@
     {
       "name": "courant_fischer_intermediate_k_axiom",
       "file": "Papers/yang-mills/index.html",
-      "line": 1195,
+      "line": 1197,
       "check": "dead-axiom",
       "reason": "names no live axiom declaration; no retirement qualifier within the window",
       "context": "d></tr> <tr><td><code>courant_fischer_intermediate_k_axiom</code></td><td class=",
@@ -37,7 +220,7 @@
     {
       "name": "open companion",
       "file": "Papers/yang-mills/index.html",
-      "line": 1555,
+      "line": 1557,
       "check": "closed-sorry",
       "reason": "advertises an open sorry but `lattice_to_wightman_unconditional_strong` is closed (status=done / assert_no_sorry-guarded)",
       "decl": "lattice_to_wightman_unconditional_strong",
@@ -60,15 +243,15 @@
     }
   ],
   "stats": {
-    "files_scanned": 424,
-    "lean_files": 295,
+    "files_scanned": 425,
+    "lean_files": 296,
     "doc_files": 129,
-    "live_axioms": 109,
-    "dead_axiom_findings": 0,
-    "closed_sorry_findings": 0,
+    "live_axioms": 108,
+    "dead_axiom_findings": 14,
+    "closed_sorry_findings": 5,
     "stale_discharge_findings": 0,
-    "total_findings": 0,
-    "suppressed_by_qualifier": 160,
+    "total_findings": 19,
+    "suppressed_by_qualifier": 171,
     "allowlisted": 5
   }
 }

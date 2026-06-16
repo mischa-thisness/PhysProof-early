@@ -315,7 +315,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-15T21:30:39-06:00 -->
+<!-- Last updated: 2026-06-16T09:23:54-06:00 -->
 
 ## Current Project State
 
@@ -345,17 +345,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       663 sessions
+       664 sessions
 
 ### Next Priority
-- **Package `μ_{x,y}` as a literal `ComplexMeasure ℝ`** via the `Measure.ofMeasurable`
-  restriction idiom (so non-measurable sets map to 0), with `hasSum_inner_proj` as the
-  `m_iUnion'` field. Then the spectral integral `∫ f dμ_{x,y}` has an object.
-- **Then Riesz-represent** `(x,y) ↦ ⟨x, f(A) y⟩` to recover bounded `f(A)`
-  off-diagonal — the terminal capstone (Reed & Simon §VII; multi-session).
-- `prop-2026-06-15-002` (Gap-1 structural choice) still gates the Stone bridge;
-  `prop-2026-06-15-001` (axiom-gate live wiring) still awaits a decision — owner calls.
-
-### Previous predictions
-
+- **Define the spectral integral `∫ f dμ_{x,y}`** against `offDiagComplexMeasure` for
+  bounded Borel `f`, and prove sesquilinearity in `(x, y)` (it descends from
+  `scalarPVMMeasure_polarization` + the measure's linearity). This is the integration
+  layer the Riesz step consumes.
+- **Then Riesz-represent** `(x, y) ↦ ⟨x, f(A) y⟩` to recover bounded `f(A)`
+  off-diagonal — the terminal capstone (Reed & Simon §VII; HARD/multi-session).
+- A cheap adjacent brick if a proof iteration is wanted first:
+  `offDiagComplexMeasure_univ`-style total-mass / `re`/`im` signed-measure relations
 - …(truncated — see latest journal)
