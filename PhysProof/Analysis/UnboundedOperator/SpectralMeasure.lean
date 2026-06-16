@@ -1118,6 +1118,45 @@ theorem inner_proj_pair_add (E : ProjectionValuedMeasure H) {S T : Set ℝ}
     @inner ℂ H _ x ((E.proj S).toClm y) + @inner ℂ H _ x ((E.proj T).toClm y) := by
   rw [proj_pair_add E hST y, inner_add_right]
 
+/-- **Countable additivity of the off-diagonal projection form (complex measure).**
+
+For a countable disjoint family of bands `f`, the off-diagonal expectation is
+countably additive:
+  `HasSum (fun i => ⟨x, E(f i) y⟩) ⟨x, E(⋃ i, f i) y⟩`.
+
+With `inner_proj_conj_symm` (Hermitian symmetry) and `inner_proj_pair_add` (finite
+additivity), this upgrades `S ↦ ⟨x, E(S) y⟩` from a finitely-additive form to a
+genuine **Hermitian complex measure** `μ_{x,y}` — the off-diagonal counterpart of
+the real diagonal measure `scalarPVMMeasure E x` (whose own countable additivity is
+`hasSum_norm_sq_proj`, packaged into `Measure.ofMeasurable`).
+
+The proof is the *polarised `iUnion`* of the journal's open question: each
+off-diagonal term is the complex polarisation (`inner_proj_eq_polarization`) of the
+four diagonal squared norms `‖E(f i)(x ± y)‖²`, `‖E(f i)(x ± i y)‖²`, every one of
+which is a `HasSum` by `hasSum_norm_sq_proj`; a `HasSum` is closed under the linear
+combination `(A − B + (C − D)·i)/4` (`HasSum.sub/.add/.mul_right/.div_const`,
+coerced `ℝ → ℂ` by `Complex.hasSum_ofReal`), and `inner_proj_eq_polarization` re-folds
+the combination back to the inner product at both the summand and the union. This is
+the countable-additivity axiom a spectral integral `⟨x, f(A) y⟩ = ∫ f dμ_{x,y}`
+integrates against. Charter Layer 1 (in-house spectral theory). -/
+theorem hasSum_inner_proj (E : ProjectionValuedMeasure H) (f : ℕ → Set ℝ)
+    (hf_disj : Pairwise (Disjoint on f)) (x y : H) :
+    HasSum (fun i => @inner ℂ H _ x ((E.proj (f i)).toClm y))
+      (@inner ℂ H _ x ((E.proj (⋃ i, f i)).toClm y)) := by
+  -- the four diagonal squared-norm HasSums, coerced to ℂ
+  have hA := Complex.hasSum_ofReal.mpr (hasSum_norm_sq_proj E f hf_disj (x + y))
+  have hB := Complex.hasSum_ofReal.mpr (hasSum_norm_sq_proj E f hf_disj (x - y))
+  have hC := Complex.hasSum_ofReal.mpr
+    (hasSum_norm_sq_proj E f hf_disj (x - Complex.I • y))
+  have hD := Complex.hasSum_ofReal.mpr
+    (hasSum_norm_sq_proj E f hf_disj (x + Complex.I • y))
+  -- linear combination (A − B + (C − D)·i)/4 is again a HasSum
+  have hcomb := (((hA.sub hB).add ((hC.sub hD).mul_right Complex.I)).div_const 4)
+  -- re-fold each side into the inner product via the polarisation identity
+  convert hcomb using 2 with i
+  · rw [inner_proj_eq_polarization E x y (f i)]; push_cast; ring
+  · rw [inner_proj_eq_polarization E x y (⋃ i, f i)]; push_cast; ring
+
 /-- The scalar PVM measure of ∅ is zero. -/
 theorem scalarPVMMeasure_empty (E : ProjectionValuedMeasure H) (x : H) :
     scalarPVMMeasure E x ∅ = 0 :=
@@ -1298,5 +1337,6 @@ assert_no_sorry ProjectionValuedMeasure.inner_proj_eq_polarization
 assert_no_sorry ProjectionValuedMeasure.scalarPVMMeasure_polarization
 assert_no_sorry ProjectionValuedMeasure.inner_proj_conj_symm
 assert_no_sorry ProjectionValuedMeasure.inner_proj_pair_add
+assert_no_sorry ProjectionValuedMeasure.hasSum_inner_proj
 end PhysProof
 -- ============================================================

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+  <defs>
+    <linearGradient id="bg663" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#0a0e14"/>
+    </linearGradient>
+    <marker id="av663" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#cbd5e0"/>
+    </marker>
+    <marker id="at663" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#586273"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg663)"/>
+
+  <!-- title -->
+  <text x="24" y="30" fill="#e6edf3" font-size="15" font-weight="700">Countable additivity of the off-diagonal form — μ_{x,y} is a complex measure</text>
+  <text x="24" y="50" fill="#7d8896" font-size="11.5">session 663 · disjoint energy bands sum, amplitude-by-amplitude, to the band-union value · HasSum, first build</text>
+
+  <!-- ===== LEFT: the real line ℝ partitioned into disjoint bands ===== -->
+  <text x="64" y="96" fill="#8a98c0" font-size="11">disjoint bands  Sᵢ ⊂ ℝ</text>
+  <line x1="60" y1="150" x2="436" y2="150" stroke="#39424f" stroke-width="1.4"/>
+  <text x="446" y="154" fill="#5a6b78" font-size="11">ℝ</text>
+  <!-- band segments (colored), with small gaps = disjoint -->
+  <g stroke-width="7" stroke-linecap="round">
+    <line x1="74"  y1="150" x2="128" y2="150" stroke="#4fd1c5"/>
+    <line x1="140" y1="150" x2="196" y2="150" stroke="#f6ad55"/>
+    <line x1="208" y1="150" x2="252" y2="150" stroke="#b794f4"/>
+    <line x1="264" y1="150" x2="300" y2="150" stroke="#f47e8d"/>
+    <line x1="312" y1="150" x2="430" y2="150" stroke="#6fb1ff"/>
+  </g>
+  <g fill="#7a869a" font-size="9.5" text-anchor="middle">
+    <text x="101" y="138">S₀</text><text x="168" y="138">S₁</text>
+    <text x="230" y="138">S₂</text><text x="282" y="138">S₃</text>
+    <text x="371" y="138">S₄ …</text>
+  </g>
+  <!-- union brace -->
+  <path d="M74 166 Q74 174 84 174 L246 174 Q256 174 256 182 Q256 174 266 174 L420 174 Q430 174 430 166"
+        fill="none" stroke="#586273" stroke-width="1.2"/>
+  <text x="256" y="196" fill="#8a98c0" font-size="10.5" text-anchor="middle">⋃ᵢ Sᵢ</text>
+
+  <!-- each band contributes one complex amplitude (faint connectors to the sum) -->
+  <g stroke-width="1" fill="none" marker-end="url(#at663)" opacity="0.55">
+    <path d="M101 144 C 260 110, 470 150, 600 170" stroke="#4fd1c5"/>
+    <path d="M168 144 C 320 120, 560 150, 600 170" stroke="#f6ad55"/>
+    <path d="M230 144 C 360 124, 560 150, 600 170" stroke="#b794f4"/>
+    <path d="M282 144 C 400 128, 560 152, 600 170" stroke="#f47e8d"/>
+    <path d="M371 144 C 460 132, 560 154, 600 170" stroke="#6fb1ff"/>
+  </g>
+
+  <!-- ===== RIGHT: complex plane, tip-to-tail amplitude sum converging ===== -->
+  <text x="612" y="80" fill="#8a98c0" font-size="11">amplitudes add  Σᵢ ⟨x,E(Sᵢ)y⟩</text>
+  <!-- axes through the sum origin O -->
+  <g stroke="#2f3744" stroke-width="1">
+    <line x1="566" y1="170" x2="800" y2="170"/>
+    <line x1="600" y1="92" x2="600" y2="246"/>
+  </g>
+  <text x="792" y="186" fill="#586273" font-size="9">Re</text>
+  <text x="606" y="102" fill="#586273" font-size="9">Im</text>
+  <circle cx="600" cy="170" r="2.6" fill="#586273"/>
+  <text x="582" y="184" fill="#586273" font-size="8.5">O</text>
+
+  <!-- partial-sum polygonal path: each segment = one band's amplitude vector -->
+  <g stroke-width="2.4" fill="none" marker-end="url(#av663)">
+    <line x1="600" y1="170" x2="672" y2="138" stroke="#4fd1c5"/>
+    <line x1="672" y1="138" x2="714" y2="170" stroke="#f6ad55"/>
+    <line x1="714" y1="170" x2="730" y2="142" stroke="#b794f4"/>
+    <line x1="730" y1="142" x2="741" y2="159" stroke="#f47e8d"/>
+    <line x1="741" y1="159" x2="746" y2="150" stroke="#6fb1ff"/>
+  </g>
+  <!-- partial-sum dots -->
+  <g fill="#cbd5e0">
+    <circle cx="672" cy="138" r="2"/><circle cx="714" cy="170" r="2"/>
+    <circle cx="730" cy="142" r="2"/><circle cx="741" cy="159" r="2"/>
+  </g>
+  <!-- the limit: the band-union amplitude -->
+  <circle cx="748" cy="151" r="6.5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="748" cy="151" r="2.2" fill="#ffffff"/>
+  <text x="690" y="206" fill="#e6edf3" font-size="12" font-weight="700">⟨x, E(⋃ᵢ Sᵢ) y⟩</text>
+  <text x="690" y="220" fill="#7d8896" font-size="9">the convergent limit</text>
+
+  <!-- bottom identity -->
+  <text x="24" y="290" fill="#6b7785" font-size="10.5">HasSum ( i ↦ ⟨x,E(Sᵢ)y⟩ )  ⟨x,E(⋃ᵢSᵢ)y⟩    —    σ-additivity via polarised iUnion: each amplitude = combo of four diagonal Born-rule sums · axiom-clean</text>
+</svg>
