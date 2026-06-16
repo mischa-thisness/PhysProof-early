@@ -31,6 +31,7 @@ import PhysProof.Validation.ParticlePhysics.WBosonTest
 import PhysProof.Validation.ParticlePhysics.GlueballTest
 import PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest
 import PhysProof.Validation.CosmologyGravity.CMBTest
+import PhysProof.Validation.CosmologyGravity.BBNDeuteriumTest
 import PhysProof.Validation.CosmologyGravity.GravitationalWaveTest
 import PhysProof.Validation.ParticlePhysics.NeutrinoTest
 import PhysProof.Validation.LandauerTest
