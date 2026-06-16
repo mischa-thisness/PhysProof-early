@@ -104,6 +104,7 @@ PAPER: [Reed & Simon, Methods of Modern Mathematical Physics Vol. I: Functional 
 
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.MeasureTheory.Measure.Complex
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -1157,6 +1158,96 @@ theorem hasSum_inner_proj (E : ProjectionValuedMeasure H) (f : ℕ → Set ℝ)
   · rw [inner_proj_eq_polarization E x y (f i)]; push_cast; ring
   · rw [inner_proj_eq_polarization E x y (⋃ i, f i)]; push_cast; ring
 
+/-- The off-diagonal complex set function `S ↦ ⟨x, E(S) y⟩`, **restricted** to the
+Borel σ-algebra: it returns the off-diagonal expectation on measurable `S` and `0`
+on non-measurable `S`. The restriction is the off-diagonal analogue of the
+`Measure.ofMeasurable` convention used for the diagonal `scalarPVMMeasure`; it is
+forced because `E.proj` is total on `Set ℝ`, so the unguarded form `⟨x, E(S) y⟩`
+is generally non-zero on non-measurable `S` and could not satisfy a vector
+measure's `not_measurable'` axiom. -/
+private noncomputable def offDiagSetFn (E : ProjectionValuedMeasure H) (x y : H) :
+    Set ℝ → ℂ :=
+  fun S =>
+    letI := Classical.propDecidable (MeasurableSet S)
+    if MeasurableSet S then @inner ℂ H _ x ((E.proj S).toClm y) else 0
+
+private theorem offDiagSetFn_empty (E : ProjectionValuedMeasure H) (x y : H) :
+    offDiagSetFn E x y ∅ = 0 := by
+  unfold offDiagSetFn
+  rw [if_pos MeasurableSet.empty, E.proj_empty]
+  simp [OrthogonalProjection.zero, inner_zero_right]
+
+private theorem offDiagSetFn_not_measurable (E : ProjectionValuedMeasure H) (x y : H)
+    {S : Set ℝ} (hS : ¬ MeasurableSet S) : offDiagSetFn E x y S = 0 := by
+  unfold offDiagSetFn
+  rw [if_neg hS]
+
+private theorem offDiagSetFn_apply (E : ProjectionValuedMeasure H) (x y : H)
+    {S : Set ℝ} (hS : MeasurableSet S) :
+    offDiagSetFn E x y S = @inner ℂ H _ x ((E.proj S).toClm y) := by
+  unfold offDiagSetFn
+  rw [if_pos hS]
+
+private theorem offDiagSetFn_iUnion (E : ProjectionValuedMeasure H) (x y : H)
+    {f : ℕ → Set ℝ} (hf : ∀ i, MeasurableSet (f i)) (hf_disj : Pairwise (Disjoint on f)) :
+    HasSum (fun i => offDiagSetFn E x y (f i)) (offDiagSetFn E x y (⋃ i, f i)) := by
+  rw [offDiagSetFn_apply E x y (MeasurableSet.iUnion hf)]
+  have hfun : (fun i => offDiagSetFn E x y (f i))
+            = (fun i => @inner ℂ H _ x ((E.proj (f i)).toClm y)) := by
+    funext i
+    exact offDiagSetFn_apply E x y (hf i)
+  rw [hfun]
+  exact hasSum_inner_proj E f hf_disj x y
+
+/-- **The off-diagonal complex spectral measure `μ_{x,y}` as a literal `ComplexMeasure ℝ`.**
+
+The off-diagonal sesquilinear form `S ↦ ⟨x, E(S) y⟩`, restricted to the Borel
+σ-algebra (set to `0` off it), packaged as an honest
+`MeasureTheory.ComplexMeasure ℝ`. This is the object the spectral integral
+`⟨x, f(A) y⟩ = ∫ f dμ_{x,y}` integrates against — the off-diagonal counterpart of
+the real diagonal measure `scalarPVMMeasure E x` (whose total mass is `‖x‖²`).
+
+The three `VectorMeasure` axioms are exactly the off-diagonal facts proved above:
+- `empty'` is `E(∅) = 0` (`offDiagSetFn_empty`),
+- `not_measurable'` is the restriction convention (`offDiagSetFn_not_measurable`),
+- `m_iUnion'` **is** `hasSum_inner_proj` — countable additivity of `S ↦ ⟨x, E(S) y⟩`
+  (`offDiagSetFn_iUnion`).
+
+The restriction to measurable sets is forced, not cosmetic: `E.proj` is total on
+`Set ℝ`, so the raw form `⟨x, E(S) y⟩` is generally non-zero on non-measurable `S`
+and cannot itself satisfy `not_measurable'`. The diagonal `scalarPVMMeasure` handles
+the same issue via `Measure.ofMeasurable`. With this object in hand, the off-diagonal
+functional calculus has a measure to integrate against, and the terminal Riesz
+representation `(x, y) ↦ ⟨x, f(A) y⟩` (Reed & Simon §VII) has a target. Charter
+Layer 1 (in-house spectral theory). -/
+noncomputable def offDiagComplexMeasure (E : ProjectionValuedMeasure H) (x y : H) :
+    MeasureTheory.ComplexMeasure ℝ where
+  measureOf' := offDiagSetFn E x y
+  empty' := offDiagSetFn_empty E x y
+  not_measurable' _ hS := offDiagSetFn_not_measurable E x y hS
+  m_iUnion' _ hf hf_disj := offDiagSetFn_iUnion E x y hf hf_disj
+
+/-- **`μ_{x,y}` evaluated on a measurable band equals the off-diagonal expectation.**
+
+On any Borel set `S`, the complex spectral measure `μ_{x,y}` returns exactly the
+off-diagonal form `⟨x, E(S) y⟩`. This is the defining identity of
+`offDiagComplexMeasure`: it says the wrapper genuinely *is* `S ↦ ⟨x, E(S) y⟩`
+on the σ-algebra where it carries content (off the Borel sets it is `0` by the
+restriction convention). Charter Layer 1 (in-house spectral theory). -/
+theorem offDiagComplexMeasure_apply (E : ProjectionValuedMeasure H) (x y : H)
+    {S : Set ℝ} (hS : MeasurableSet S) :
+    offDiagComplexMeasure E x y S = @inner ℂ H _ x ((E.proj S).toClm y) :=
+  offDiagSetFn_apply E x y hS
+
+/-- On measurable bands, `μ_{x,y}` agrees with the raw off-diagonal set function
+`scalarMeasure E x y` (`S ↦ ⟨x, E(S) y⟩`). The wrapper restricts that raw form to
+the Borel σ-algebra and certifies it as a genuine countably-additive complex
+measure. -/
+theorem offDiagComplexMeasure_apply_eq_scalarMeasure (E : ProjectionValuedMeasure H)
+    (x y : H) {S : Set ℝ} (hS : MeasurableSet S) :
+    offDiagComplexMeasure E x y S = scalarMeasure E x y S :=
+  offDiagComplexMeasure_apply E x y hS
+
 /-- The scalar PVM measure of ∅ is zero. -/
 theorem scalarPVMMeasure_empty (E : ProjectionValuedMeasure H) (x : H) :
     scalarPVMMeasure E x ∅ = 0 :=
@@ -1338,5 +1429,8 @@ assert_no_sorry ProjectionValuedMeasure.scalarPVMMeasure_polarization
 assert_no_sorry ProjectionValuedMeasure.inner_proj_conj_symm
 assert_no_sorry ProjectionValuedMeasure.inner_proj_pair_add
 assert_no_sorry ProjectionValuedMeasure.hasSum_inner_proj
+assert_no_sorry ProjectionValuedMeasure.offDiagComplexMeasure
+assert_no_sorry ProjectionValuedMeasure.offDiagComplexMeasure_apply
+assert_no_sorry ProjectionValuedMeasure.offDiagComplexMeasure_apply_eq_scalarMeasure
 end PhysProof
 -- ============================================================
