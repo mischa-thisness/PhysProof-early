@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-16T10:42:10.956388",
+  "generated": "2026-06-16T14:32:36.973644",
   "stats": {
     "total": 20,
     "total_sorry_tokens": 20,
@@ -6457,7 +6457,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 117] [success] ~20 lines. `Set.Ico_disjoint_Ico` + integer case analysis.",
-      "line": 226,
+      "line": 227,
       "missing_typeclasses": [],
       "name": "theorem ico_dyadic_disjoint",
       "reference": "",
@@ -6507,7 +6507,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 117] [success] ~40 lines. Bessel inequality via self-adjoint+idempotent telescope + Cauchy-Schwarz.",
-      "line": 251,
+      "line": 252,
       "missing_typeclasses": [],
       "name": "theorem sum_norm_sq_proj_le",
       "reference": "",
@@ -6557,7 +6557,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 117] [success] ~80 lines. Orthogonal scaled projections + Bessel bound. Required `ico_interval_eq` and `stepApprox_apply` helpers.",
-      "line": 383,
+      "line": 384,
       "missing_typeclasses": [],
       "name": "theorem norm_stepApprox_le",
       "reference": "",
@@ -6925,64 +6925,6 @@
         {
           "reason": "",
           "result": "success",
-          "session": 74,
-          "source": "backfill",
-          "strategy": "monotonicity of projection norm-squared partial sums (sorry-free)",
-          "timestamp": "2026-03-19T00:00:00"
-        },
-        {
-          "reason": "",
-          "result": "success",
-          "session": 118,
-          "source": "backfill",
-          "strategy": "THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
-          "timestamp": "2026-03-31T00:00:00"
-        }
-      ],
-      "attempts": 2,
-      "blocked_by": [
-        "spectrum"
-      ],
-      "blocks": [
-        "bf_bridge",
-        "corr_decay",
-        "digital_physics",
-        "neural_verification",
-        "pvm_bridge",
-        "spectral_thm"
-      ],
-      "decl_name": "sum_norm_sq_proj_mono",
-      "description": "",
-      "difficulty": "unknown",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-03-31T00:00:00",
-      "last_attempt_notes": "[session 118] [success] THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
-      "line": 1272,
-      "missing_typeclasses": [],
-      "name": "theorem sum_norm_sq_proj_mono",
-      "reference": "",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "Each level-n interval [ik/2^n, (ik+1)/2^n) decomposes into 2^(m-n) level-m",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine",
-      "provenance": "present"
-    },
-    {
-      "attempt_history": [
-        {
-          "reason": "",
-          "result": "success",
           "session": 119,
           "source": "backfill",
           "strategy": "First 2n covering projections sum to E([-n,n)) via restricted family + proj_finite_sum.",
@@ -7028,6 +6970,64 @@
       "universe_polymorphism": [],
       "proof_kind": "stale",
       "provenance": "vanished"
+    },
+    {
+      "attempt_history": [
+        {
+          "reason": "",
+          "result": "success",
+          "session": 74,
+          "source": "backfill",
+          "strategy": "monotonicity of projection norm-squared partial sums (sorry-free)",
+          "timestamp": "2026-03-19T00:00:00"
+        },
+        {
+          "reason": "",
+          "result": "success",
+          "session": 118,
+          "source": "backfill",
+          "strategy": "THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
+          "timestamp": "2026-03-31T00:00:00"
+        }
+      ],
+      "attempts": 2,
+      "blocked_by": [
+        "spectrum"
+      ],
+      "blocks": [
+        "bf_bridge",
+        "corr_decay",
+        "digital_physics",
+        "neural_verification",
+        "pvm_bridge",
+        "spectral_thm"
+      ],
+      "decl_name": "sum_norm_sq_proj_mono",
+      "description": "",
+      "difficulty": "unknown",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "is_axiom_candidate": false,
+      "kind": "theorem",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 118] [success] THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
+      "line": 1415,
+      "missing_typeclasses": [],
+      "name": "theorem sum_norm_sq_proj_mono",
+      "reference": "",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "Each level-n interval [ik/2^n, (ik+1)/2^n) decomposes into 2^(m-n) level-m",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine",
+      "provenance": "present"
     },
     {
       "attempt_history": [
@@ -47795,6 +47795,51 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+      "body": "/- @experiment\n- name: bbn_deuterium_observed\n  display_name: \"Primordial deuterium 10\u2075(D/H) (Cooke 2018)\"\n  lean_def: bbn_deuterium_observed\n  value: 2.527\n  uncertainty: 0.030\n  unit: \"\u00d710\u207b\u2075 (dimensionless ratio)\"\n  theory_bound: \"[2.2, 2.7]\"\n  theory_bound_name: \"Standard BBN + Planck concordance window\"\n  pass: true\n  reference: \"Cooke, Pettini & Steidel, ApJ 855, 102 (2018)\"\n  doi: \"10.3847/1538-4357/aaab53\"\n  year: 2018\n  lab: \"Keck/HIRES (metal-poor DLA absorbers)\"\n- name: bbn_deuterium_predicted\n  display_name: \"SBBN-predicted 10\u2075(D/H) at Planck \u03a9_b (Pitrou 2018)\"\n  lean_def: bbn_deuterium_predicted\n  value: 2.459\n  uncertainty: 0.036\n  unit: \"\u00d710\u207b\u2075 (dimensionless ratio)\"\n  theory_bound: \"[2.2, 2.7]\"\n  theory_bound_name: \"Standard BBN + Planck concordance window\"\n  pass: true\n  reference: \"Pitrou, Coc, Uzan & Vangioni, Phys. Rep. 754, 1 (2018)\"\n  doi: \"10.1016/j.physrep.2018.04.005\"\n  year: 2018\n  lab: \"PRIMAT (theory)\"\n- name: bbn_helium4_observed\n  display_name: \"Primordial helium-4 mass fraction Yp (Aver 2021)\"\n  lean_def: bbn_helium4_observed\n  value: 0.2453\n  uncertainty: 0.0034\n  unit: \"mass fraction (dimensionless)\"\n  theory_bound: \"[0.24, 0.26]\"\n  theory_bound_name: \"Standard BBN prediction\"\n  pass: true\n  reference: \"Aver et al., JCAP 03, 027 (2021)\"\n  doi: \"10.1088/1475-7516/2021/03/027\"\n  year: 2021\n  lab: \"extragalactic metal-poor HII regions\"\n- name: bbn_lithium7_observed\n  display_name: \"Primordial lithium-7 10\u00b9\u2070(\u2077Li/H) (Spite plateau)\"\n  lean_def: bbn_lithium7_observed\n  value: 1.6\n  uncertainty: 0.3\n  unit: \"\u00d710\u207b\u00b9\u2070 (dimensionless ratio)\"\n  theory_bound: \"[5.37, 5.87]\"\n  theory_bound_name: \"Standard BBN prediction (Pitrou 2018)\"\n  pass: false\n  reference: \"Sbordone et al., A&A 522, A26 (2010); Pitrou et al. (2018) prediction\"\n  doi: \"10.1051/0004-6361/200913282\"\n  year: 2010\n  lab: \"VLT/UVES (metal-poor halo stars)\"",
+      "id": "bbn_deuterium_test",
+      "label": "BBN Primordial Deuterium Validation",
+      "domain": "cosmology_gravity",
+      "phase": 3,
+      "difficulty": "easy",
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction",
+        "cmb_test"
+      ],
+      "desc": "Big Bang Nucleosynthesis primordial deuterium D/H \u2014 the BBN\u2194CMB concordance and the lithium-7 problem",
+      "relevance": "Big Bang Nucleosynthesis (BBN) predicts the primordial light-element",
+      "ref": "Cooke, Pettini & Steidel, ApJ 855, 102 (2018)",
+      "url": "https://doi.org/10.3847/1538-4357/aaab53",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Cooke, Pettini & Steidel 2018, One Percent Determination of the Primordial Deuterium Abundance",
+          "url": "https://arxiv.org/abs/1710.11129",
+          "type": "paper"
+        },
+        {
+          "title": "Pitrou, Coc, Uzan & Vangioni 2018, Precision big bang nucleosynthesis",
+          "url": "https://arxiv.org/abs/1801.08023",
+          "type": "paper"
+        },
+        {
+          "title": "Planck Collaboration 2020, Planck 2018 results VI. Cosmological parameters",
+          "url": "https://arxiv.org/abs/1807.06209",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
       "id": "black_hole_shadow_test",
       "label": "Black Hole Shadows \u2014 EHT M87* & Sgr A* vs Kerr Geometry",
@@ -50357,5 +50402,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

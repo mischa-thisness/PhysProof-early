@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-16T09:23:17.793185",
+  "generated": "2026-06-16T14:32:35.266913",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -13207,6 +13207,81 @@
       ],
       "narrative": "This file defines the central predicate for experimental validation in PhysProof:\nconsistentWith, which states that a measurement's uncertainty interval [v-u, v+u] is\nentirely contained in a theoretical bound. The key workhorse lemma\nconsistentWith_Icc_iff decomposes interval-bound consistency into two scalar\ninequalities (lo <= v-u and v+u <= hi) closable by norm_num, reducing physics\nconsistency proofs to mechanical arithmetic. The file also defines interval disjointness\nfor detecting experimental tensions (e.g., the Hubble tension) and proves that disjoint\nmeasurements admit no common value. These predicates form the foundation layer upon\nwhich all 25+ experimental validation files in PhysProof build their theory-vs-experiment\ncomparisons."
     },
+    "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Cooke, Pettini & Steidel, \"One Percent Determination of the Primordial Deuterium Abundance\", ApJ 855, 102 (2018)",
+          "url": "https://doi.org/10.3847/1538-4357/aaab53",
+          "doi": "10.3847/1538-4357/aaab53",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 600,
+          "open_access": null,
+          "description": "Observed primordial 10^5 (D/H) = 2.527 +- 0.030 from 7 metal-poor damped Lyman-alpha systems",
+          "urls": [
+            "https://doi.org/10.3847/1538-4357/aaab53"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Pitrou, Coc, Uzan & Vangioni, \"Precision big bang nucleosynthesis with improved Helium-4 predictions\", Phys. Rep. 754, 1 (2018)",
+          "url": "https://doi.org/10.1016/j.physrep.2018.04.005",
+          "doi": "10.1016/j.physrep.2018.04.005",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 700,
+          "open_access": null,
+          "description": "Standard BBN predictions at Planck Omega_b: 10^5 (D/H) = 2.459 +- 0.036, Yp = 0.24709, 10^10 (7Li/H) = 5.6",
+          "urls": [
+            "https://doi.org/10.1016/j.physrep.2018.04.005"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Planck Collaboration, \"Planck 2018 results. VI. Cosmological parameters\", A&A 641, A6 (2020)",
+          "url": "https://doi.org/10.1051/0004-6361/201833910",
+          "doi": "10.1051/0004-6361/201833910",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 14000,
+          "open_access": null,
+          "description": "Baryon density Omega_b h^2 = 0.02237 +- 0.00015; N_eff = 2.99 +- 0.17",
+          "urls": [
+            "https://doi.org/10.1051/0004-6361/201833910"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Aver, Berg, Olive et al., \"Improving helium abundance determinations with Leo P\", JCAP 03, 027 (2021)",
+          "url": "https://doi.org/10.1088/1475-7516/2021/03/027",
+          "doi": "10.1088/1475-7516/2021/03/027",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 200,
+          "open_access": null,
+          "description": "Observed primordial helium mass fraction Yp = 0.2453 +- 0.0034",
+          "urls": [
+            "https://doi.org/10.1088/1475-7516/2021/03/027"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Sbordone et al., \"The metal-poor end of the Spite plateau\", A&A 522, A26 (2010)",
+          "url": "https://doi.org/10.1051/0004-6361/200913282",
+          "doi": "10.1051/0004-6361/200913282",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 400,
+          "open_access": null,
+          "description": "Spite-plateau lithium 10^10 (7Li/H) ~ 1.6, a factor ~3 below the SBBN prediction",
+          "urls": [
+            "https://doi.org/10.1051/0004-6361/200913282"
+          ]
+        }
+      ],
+      "narrative": "This file adds a Big Bang Nucleosynthesis validation channel \u2014 a fresh cosmology domain\nnot previously covered (the suite had CMB, gravitational waves, black holes, and the\ncyclic universe, but no primordial-abundance channel). BBN predicts the light-element\nabundances from the single baryon density \u03a9_b h\u00b2 that Planck fixes from the CMB, so the\nabundances are a stringent cross-epoch test of the hot Big Bang. The central result is\nthe deuterium concordance: observed 10\u2075(D/H) = 2.527 \u00b1 0.030 (Cooke, Pettini & Steidel\n2018) versus Standard-BBN-predicted 2.459 \u00b1 0.036 (Pitrou et al. 2018), agreeing within\n2\u03c3 (proved in quadrature, ~1.4\u03c3). The observed deuterium interval sits inside the\nSBBN+Planck concordance window [2.2, 2.7], giving a TestablePrediction instance with a\ngeneric falsify theorem. The same framework exhibits the cosmological lithium-7 problem:\nthe SBBN prediction (~5.6) and the Spite-plateau observation (~1.6) are proved disjoint,\nwith no common abundance \u2014 a genuine, unresolved discrepancy encoded honestly as a\nfalsified channel (pass: false), not hidden. Helium-4 is concordant. The deuterium\nprediction is anchored to the Planck \u03a9_b h\u00b2 = 0.02237, tying this channel to CMBTest:\nBBN at ~3 minutes and the CMB at ~380 000 years agree on the baryon content of the\nuniverse."
+    },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean": {
       "references": [
         {
@@ -16250,11 +16325,11 @@
     }
   },
   "stats": {
-    "files_with_references": 229,
-    "files_with_narratives": 271,
-    "total_entries": 1072,
+    "files_with_references": 230,
+    "files_with_narratives": 272,
+    "total_entries": 1077,
     "by_type": {
-      "PAPER": 882,
+      "PAPER": 887,
       "TEXTBOOK": 180,
       "EXPERIMENT": 3,
       "OPEN": 7

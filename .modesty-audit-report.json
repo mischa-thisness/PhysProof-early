@@ -1,15 +1,6 @@
 {
-  "generated": "2026-06-16T15:10:50.736663+00:00",
+  "generated": "2026-06-16T16:58:42.973935+00:00",
   "dead_axiom_narration": [
-    {
-      "name": "creation_adjoint_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4645,
-      "check": "dead-axiom",
-      "reason": "names no live axiom declaration; no retirement qualifier within the window",
-      "context": "ssion 650): the session-239 `creation_adjoint_axiom` was FALSE and has been",
-      "self_annotated": true
-    },
     {
       "name": "ccr_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -20,22 +11,13 @@
       "self_annotated": true
     },
     {
-      "name": "ccr_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5109,
-      "check": "dead-axiom",
-      "reason": "names no live axiom declaration; no retirement qualifier within the window",
-      "context": "TE (session 651): the session-239 `ccr_axiom` was FALSE and has been removed",
-      "self_annotated": true
-    },
-    {
       "name": "car_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 5400,
       "check": "dead-axiom",
       "reason": "names no live axiom declaration; no retirement qualifier within the window",
       "context": "ontent via the Mathlib-debt axiom `car_axiom` (in FermiFockSpace below) \u2014 which",
-      "self_annotated": false
+      "self_annotated": true
     },
     {
       "name": "car_axiom",
@@ -44,7 +26,7 @@
       "check": "dead-axiom",
       "reason": "names no live axiom declaration; no retirement qualifier within the window",
       "context": "ck-level lift of the sector CAR. `car_axiom` (s239) is SOUND (uniform `\u2016f\u2016` bou",
-      "self_annotated": false
+      "self_annotated": true
     },
     {
       "name": "ccr_axiom",
@@ -62,16 +44,7 @@
       "check": "dead-axiom",
       "reason": "names no live axiom declaration; no retirement qualifier within the window",
       "context": "harged in session 654** (the s239 `car_axiom` is retired). The proof mirrors",
-      "self_annotated": false
-    },
-    {
-      "name": "car_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 7290,
-      "check": "dead-axiom",
-      "reason": "names no live axiom declaration; no retirement qualifier within the window",
-      "context": "-- FermiFockSpace.car: the s239 `car_axiom` was DISCHARGED to a genuine theore",
-      "self_annotated": false
+      "self_annotated": true
     },
     {
       "name": "ccr_axiom",
@@ -247,11 +220,11 @@
     "lean_files": 296,
     "doc_files": 129,
     "live_axioms": 108,
-    "dead_axiom_findings": 14,
+    "dead_axiom_findings": 11,
     "closed_sorry_findings": 5,
     "stale_discharge_findings": 0,
-    "total_findings": 19,
-    "suppressed_by_qualifier": 171,
+    "total_findings": 16,
+    "suppressed_by_qualifier": 174,
     "allowlisted": 5
   }
 }

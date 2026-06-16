@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-16T08:58:26.832341",
+  "generated": "2026-06-16T13:38:00.492301",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 295,
+    "files_audited": 296,
     "files_with_findings": 8,
-    "files_clean": 287,
+    "files_clean": 288,
     "integrity_avg": 95
   },
   "findings": [
@@ -2152,6 +2152,15 @@
       "id": "consistency",
       "label": "Consistency Predicate",
       "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+      "id": "bbn_deuterium_test",
+      "label": "BBN Primordial Deuterium Validation",
+      "phase": 3,
       "integrity": 100,
       "findings": 0,
       "contagion": 0

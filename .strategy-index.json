@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-16T09:23:20.116296",
+  "generated": "2026-06-16T14:32:37.637897",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -23514,6 +23514,96 @@
         "initialize_simps_projections VectorMeasure (measureOf' \u2192 apply)",
         "instCoeFun"
       ]
+    },
+    {
+      "description": "**Polarisation as the definitional bridge.** Because Mathlib only integrates",
+      "session": 665,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*positive*-measure Bochner integrals is the only honest route \u2014 and it makes the",
+      "session": 665,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`show`-retype to dodge the instance diamond.** Forcing the goal's smul into a",
+      "session": 665,
+      "heading": "What worked",
+      "sorry_refs": [
+        "show"
+      ]
+    },
+    {
+      "description": "*Formalization insights*).",
+      "session": 665,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Explicit-arg `rw [integral_smul c f]`** on the *smul* form (before converting to",
+      "session": 665,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rw [integral_smul c f]"
+      ]
+    },
+    {
+      "description": "**Grounded sesquilinearity reused the keystone wholesale** \u2014 `add_right`/`_smul_right`/",
+      "session": 665,
+      "heading": "What worked",
+      "sorry_refs": [
+        "add_right",
+        "_smul_right"
+      ]
+    },
+    {
+      "description": "**\"Polarisation lifts structure one level up.\"** s662 polarised `set \u21a6 \u27e8x,E(S)y\u27e9`;",
+      "session": 665,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "set \u21a6 \u27e8x,E(S)y\u27e9"
+      ]
+    },
+    {
+      "description": "**The instance-diamond `show`-retype.** When a Mathlib lemma's output carries a smul",
+      "session": 665,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "show"
+      ]
+    },
+    {
+      "description": "**The missing import.** `SpectralMeasure.lean` imported only `Measure.*` modules,",
+      "session": 665,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "SpectralMeasure.lean",
+        "Measure.*"
+      ]
+    },
+    {
+      "description": "**The real-smul instance diamond (the genuine surprise).**",
+      "session": 665,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The hidden beta-redex.** `unfold offDiagIntegral` leaves the integrand as a",
+      "session": 665,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "unfold offDiagIntegral"
+      ]
+    },
+    {
+      "description": "*looked* like a clean term. Fix: `simp only [offDiagIntegral]` (which beta-reduces)",
+      "session": 665,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "simp only [offDiagIntegral]"
+      ]
     }
   ],
   "successful_strategies": [
@@ -23966,6 +24056,13 @@
       "difficulty": "unknown"
     },
     {
+      "sorry": "coveringFamily_partial_sum",
+      "module": "Analysis/UnboundedOperator/SpectralMeasure",
+      "session": 119,
+      "strategy": "First 2n covering projections sum to E([-n,n)) via restricted family + proj_finite_sum.",
+      "difficulty": "unknown"
+    },
+    {
       "sorry": "sum_norm_sq_proj_mono",
       "module": "Analysis/UnboundedOperator/SpectralMeasure",
       "session": 74,
@@ -23977,13 +24074,6 @@
       "module": "Analysis/UnboundedOperator/SpectralMeasure",
       "session": 118,
       "strategy": "THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
-      "difficulty": "unknown"
-    },
-    {
-      "sorry": "coveringFamily_partial_sum",
-      "module": "Analysis/UnboundedOperator/SpectralMeasure",
-      "session": 119,
-      "strategy": "First 2n covering projections sum to E([-n,n)) via restricted family + proj_finite_sum.",
       "difficulty": "unknown"
     },
     {
@@ -26117,6 +26207,36 @@
       "type": "strategy",
       "context": "session_664",
       "description": "session 664: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_665",
+      "description": "session 665: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "665",
+      "description": "Objective: open the spectral INTEGRAL layer \u2014 define \u222b f d\u03bc_{x,y} (offDiagIntegral) as polarization of 4 diagonal Bochner integrals; keystone = indicator-consistency to \u27e8x,E(S)y\u27e9 grounding it against offDiagComplexMeasure. Regime PROOF, pillar riemann/spectral. NOT haagKastler/horizontalLift (phanto"
+    },
+    {
+      "type": "strategy",
+      "context": "offDiagIntegral",
+      "description": "approach: Mathlib has NO Bochner integration vs complex measures, so define \u222b f d\u03bc_{x,y} as (\u222bf d\u03bc_{x+y} \u2212 \u222bf d\u03bc_{x\u2212y} + i(\u222bf d\u03bc_{x\u2212iy} \u2212 \u222bf d\u03bc_{x+iy}))/4 \u2014 polarization of 4 honest positive-measure integrals. The textbook construction."
+    },
+    {
+      "type": "discovery",
+      "context": "offDiagIntegral",
+      "description": "learned: SpectralMeasure.lean imported only Measure.* modules \u2014 NOT the Bochner integral. So \u222b\u2026\u2202\u03bc parsed as 'expected token' and integral_indicator_const/integral_smul/integral_zero were Unknown identifiers. The cascade of 'contains sorry' was all downstream of the missing import. Fix: import Mathli"
+    },
+    {
+      "type": "discovery",
+      "context": "offDiagIntegral",
+      "description": "instance-diamond surprise: integral_indicator_const yields (\u03bc.real S) \u2022 (1:\u2102) via the NormedSpace \u211d \u2102 Module smul, which is syntactically \u2260 Complex.real_smul's Complex.instSMulRealComplex \u2014 neither simp nor rw matches it. The instance-AGNOSTIC lemma is RCLike.real_smul_eq_coe_mul (r:\u211d)(z:K): r\u2022z=\u2191r*"
+    },
+    {
+      "type": "pattern",
+      "context": "offDiagIntegral",
+      "description": "pattern: Mathlib's integral_indicator_const yields (\u03bc.real S)\u2022e in the NormedSpace Module-smul instance, which matches NO named real-smul lemma's discrimination tree (Complex.real_smul, RCLike.real_smul_eq_coe_mul all miss). Fix idiom:  the goal into a freshly-written canonical smul (defeq retype), "
     }
   ],
   "effectiveness": [
@@ -30680,10 +30800,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3223,
+    "journal_insights": 3235,
     "successful_attempts": 310,
     "failed_attempts": 41,
-    "activity_events": 28,
+    "activity_events": 34,
     "effectiveness_scored": 303
   },
   "by_module": {
@@ -31085,6 +31205,11 @@
           "session": 119
         },
         {
+          "sorry": "coveringFamily_partial_sum",
+          "strategy": "First 2n covering projections sum to E([-n,n)) via restricted family + proj_fini",
+          "session": 119
+        },
+        {
           "sorry": "sum_norm_sq_proj_mono",
           "strategy": "monotonicity of projection norm-squared partial sums (sorry-free)",
           "session": 74
@@ -31093,11 +31218,6 @@
           "sorry": "sum_norm_sq_proj_mono",
           "strategy": "THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_m",
           "session": 118
-        },
-        {
-          "sorry": "coveringFamily_partial_sum",
-          "strategy": "First 2n covering projections sum to E([-n,n)) via restricted family + proj_fini",
-          "session": 119
         },
         {
           "sorry": "stepApprox_stepFun_same_level",

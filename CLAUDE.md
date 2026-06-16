@@ -315,7 +315,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-16T11:05:43-06:00 -->
+<!-- Last updated: 2026-06-16T14:33:11-06:00 -->
 
 ## Current Project State
 
@@ -346,15 +346,13 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       664 sessions
+       665 sessions
 
 ### Next Priority
-- **Define the spectral integral `∫ f dμ_{x,y}`** against `offDiagComplexMeasure` for
-  bounded Borel `f`, and prove sesquilinearity in `(x, y)` (it descends from
-  `scalarPVMMeasure_polarization` + the measure's linearity). This is the integration
-  layer the Riesz step consumes.
-- **Then Riesz-represent** `(x, y) ↦ ⟨x, f(A) y⟩` to recover bounded `f(A)`
-  off-diagonal — the terminal capstone (Reed & Simon §VII; HARD/multi-session).
-- A cheap adjacent brick if a proof iteration is wanted first:
-  `offDiagComplexMeasure_univ`-style total-mass / `re`/`im` signed-measure relations
-- …(truncated — see latest journal)
+1. **General-`f` sesquilinearity** via simple-function density (named referent below)
+   — the next analytic brick.
+2. **Then Riesz-represent** `(x, y) ↦ ⟨x, f(A) y⟩` to recover bounded `f(A)`
+   off-diagonal — the terminal capstone (Reed & Simon §VII; multi-session).
+3. A cheap adjacent brick: `offDiagIntegral_add` (integrand additivity) under
+   per-measure `Integrable` hypotheses — free for bounded measurable `f` against the
+   finite `μ_v`.

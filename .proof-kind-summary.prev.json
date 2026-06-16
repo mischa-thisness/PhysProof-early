@@ -1,10 +1,11 @@
 {
-  "generated": "2026-06-16T15:23:49.489629+00:00",
+  "generated": "2026-06-16T20:33:07.017813+00:00",
   "counts": {
-    "genuine": 715,
+    "genuine": 584,
     "specified": 20,
-    "axiom_discharged": 76,
+    "axiom_discharged": 73,
     "vacuous": 1,
+    "stale": 134,
     "stuck": 8,
     "ready": 0,
     "blocked": 0,
@@ -12,8 +13,10 @@
     "other": 0
   },
   "total_declarations": 832,
-  "honest_genuine_count": 715,
-  "headline_done": 812,
+  "honest_genuine_count": 584,
+  "headline_done": 677,
+  "stale_excluded": 134,
+  "duplicate_entries_skipped": 0,
   "silent_findings": {
     "specified": 0,
     "axiom_discharged": 0,
@@ -24,6 +27,7 @@
     "specified": "theorem in .conditional-form-report.json (proof projects hypotheses to conclusion)",
     "axiom_discharged": "proof body is a direct invocation of a project axiom",
     "vacuous": "exfalso-on-false-hypothesis or detect-vacuous True-conclusion pattern",
+    "stale": "done entry whose declaration no longer exists as a proof in the tree (provenance vanished/missing/axiomatized) \u2014 excluded from the headline",
     "genuine": "default: proof does actual work (or at least typechecks without the above red flags)"
   }
 }
