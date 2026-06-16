@@ -510,7 +510,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 /* === Live View CSS === */
 .live-container { width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
 
-.main { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 16px; height: 100%; overflow: hidden; position: relative; flex: 1; min-height: 0; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; height: 100%; overflow: hidden; position: relative; flex: 1; min-height: 0; }
 .left-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; }
 .right-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; }
 /* Left column reflow (s575): Session journal (top) stacked over the Heartbeats
