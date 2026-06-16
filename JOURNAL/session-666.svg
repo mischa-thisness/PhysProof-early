@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,'SF Mono',Menlo,monospace">
+  <defs>
+    <radialGradient id="bg666" cx="42%" cy="36%" r="86%">
+      <stop offset="0%" stop-color="#0f1a2c"/>
+      <stop offset="100%" stop-color="#070a13"/>
+    </radialGradient>
+    <marker id="ah666" markerWidth="9" markerHeight="9" refX="6.5" refY="3.2" orient="auto">
+      <path d="M0,0 L6.5,3.2 L0,6.4 Z" fill="#7ee0c8"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg666)"/>
+
+  <!-- ===== TITLE BAND (y < 50) ===== -->
+  <text x="40" y="32" fill="#e8eefc" font-size="16" font-weight="600">Session 666 · the spectral integral becomes a Hermitian sesquilinear form</text>
+
+  <!-- ===== ART BAND (60 < y < 225) ===== -->
+  <!-- 2×2 Hermitian matrix of measures: real diagonal, complex-conjugate off-diagonal -->
+  <g stroke="#33486c" stroke-width="1.4" fill="none">
+    <path d="M348 82 h-10 v112 h10"/>            <!-- left bracket -->
+    <path d="M532 82 h10 v112 h-10"/>            <!-- right bracket -->
+    <line x1="348" y1="138" x2="532" y2="138"/>  <!-- row divider -->
+    <line x1="440" y1="82"  x2="440" y2="194"/>  <!-- col divider -->
+  </g>
+  <!-- diagonal cells: real Born probabilities -->
+  <rect x="350" y="84" width="88" height="52" fill="#13233a" opacity="0.7"/>
+  <rect x="442" y="140" width="88" height="52" fill="#13233a" opacity="0.7"/>
+  <text x="394" y="115" fill="#9ec4ff" font-size="14" text-anchor="middle">μₓ</text>
+  <text x="486" y="171" fill="#9ec4ff" font-size="14" text-anchor="middle">μᵧ</text>
+  <!-- off-diagonal cells: complex amplitudes, conjugate pair -->
+  <text x="486" y="115" fill="#7ee0c8" font-size="12.5" text-anchor="middle">⟨x,E(S)y⟩</text>
+  <text x="394" y="171" fill="#c9a6ff" font-size="12.5" text-anchor="middle">⟨y,E(S)x⟩</text>
+  <!-- Hermitian conjugation linking the off-diagonal pair -->
+  <path d="M474 124 q-40 18 -72 36" stroke="#5fcf9e" stroke-width="1.3" fill="none" marker-end="url(#ah666)"/>
+  <text x="430" y="210" fill="#5fcf9e" font-size="10.5" text-anchor="middle">⟨y,E(S)x⟩ = conj⟨x,E(S)y⟩</text>
+
+  <!-- left annotation: diagonal = real -->
+  <text x="40" y="108" fill="#7d93b8" font-size="11">diagonal cells</text>
+  <text x="40" y="128" fill="#6f86ad" font-size="10.5">real Born ≥ 0  (s660–61)</text>
+  <text x="40" y="160" fill="#5d7196" font-size="10">antilinear in x:</text>
+  <text x="40" y="178" fill="#9ec4ff" font-size="10.5">c•x ↦ c̄ · (·)</text>
+
+  <!-- right annotation: off-diagonal = complex -->
+  <text x="620" y="108" fill="#7d93b8" font-size="11">off-diagonal cells</text>
+  <text x="620" y="128" fill="#6f86ad" font-size="10.5">complex, phase  (s662–65)</text>
+  <text x="620" y="160" fill="#5d7196" font-size="10">linear in y:</text>
+  <text x="620" y="178" fill="#c9a6ff" font-size="10.5">c•y ↦ c · (·)</text>
+
+  <!-- ===== METRICS BAND (235 < y < 278) ===== -->
+  <text x="450" y="252" fill="#e8eefc" font-size="12.5" font-weight="600" text-anchor="middle">complete sesquilinear form on 1_S  ·  symbol ℂ-linear: ∫(f+g) = ∫f + ∫g  ·  axiom-clean</text>
+
+  <!-- ===== ATTRIBUTION BAND (y > 285) ===== -->
+  <text x="40" y="295" fill="#6f86ad" font-size="10.5">s666: add_left · smul_left (antilinear x) + add · sub (symbol) complete the form the Riesz step needs to hand back f(A)</text>
+</svg>

@@ -1391,6 +1391,27 @@ theorem offDiagIntegral_indicator_conj_symm (E : ProjectionValuedMeasure H) (x y
   rw [offDiagIntegral_indicator E y x hS, offDiagIntegral_indicator E x y hS]
   exact inner_proj_conj_symm E x y S
 
+/-- **Additivity in the left state `x`** of the grounded off-diagonal integral. From
+the keystone + additivity of the inner product's left argument. -/
+theorem offDiagIntegral_indicator_add_left (E : ProjectionValuedMeasure H)
+    (x₁ x₂ y : H) {S : Set ℝ} (hS : MeasurableSet S) :
+    offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) (x₁ + x₂) y =
+    offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) x₁ y +
+    offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) x₂ y := by
+  rw [offDiagIntegral_indicator E (x₁ + x₂) y hS, offDiagIntegral_indicator E x₁ y hS,
+      offDiagIntegral_indicator E x₂ y hS, inner_add_left]
+
+/-- **Conjugate-homogeneity in the left state `x`** (the antilinear slot) of the
+grounded off-diagonal integral: scaling `x` by `c` scales the form by `conj c`. With
+`_add_left`, `_add_right`, `_smul_right` this completes the *sesquilinear* form
+`(x, y) ↦ ∫ 1_S dμ_{x,y}` — antilinear in `x`, linear in `y`. -/
+theorem offDiagIntegral_indicator_smul_left (E : ProjectionValuedMeasure H)
+    (c : ℂ) (x y : H) {S : Set ℝ} (hS : MeasurableSet S) :
+    offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) (c • x) y =
+    (starRingEnd ℂ) c • offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) x y := by
+  rw [offDiagIntegral_indicator E (c • x) y hS, offDiagIntegral_indicator E x y hS,
+      inner_smul_left, smul_eq_mul]
+
 /-- The scalar spectral measure of a scaled state, **as measures**: `μ_{c•x} = ‖c‖² • μ_x`.
 The measure-level form of `scalarPVMMeasure_smul`, obtained by `Measure.ext` from
 agreement on every measurable band. Lifts the state-homogeneity from set-values to the
@@ -1411,6 +1432,47 @@ theorem integral_scalarPVMMeasure_smul (E : ProjectionValuedMeasure H) (c : ℂ)
   rw [scalarPVMMeasure_smul_measure E c x, integral_smul_measure]
   congr 1
   exact ENNReal.toReal_ofReal (by positivity)
+
+/-- **Additivity of the off-diagonal spectral integral in the symbol `f`.**
+  `∫ (f + g) dμ_{x,y} = ∫ f dμ_{x,y} + ∫ g dμ_{x,y}`, given integrability of `f` and `g`
+  against each of the four diagonal measures of the shifted states. (For a *bounded*
+  Borel symbol the four hypotheses are automatic — each `scalarPVMMeasure E v` is a
+  finite measure.) With `offDiagIntegral_smul`/`_zero`, this makes
+  `f ↦ ∫ f dμ_{x,y}` ℂ-linear in the symbol on every integrable class. -/
+theorem offDiagIntegral_add (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ) (x y : H)
+    (hf₁ : Integrable f (scalarPVMMeasure E (x + y)))
+    (hg₁ : Integrable g (scalarPVMMeasure E (x + y)))
+    (hf₂ : Integrable f (scalarPVMMeasure E (x - y)))
+    (hg₂ : Integrable g (scalarPVMMeasure E (x - y)))
+    (hf₃ : Integrable f (scalarPVMMeasure E (x - Complex.I • y)))
+    (hg₃ : Integrable g (scalarPVMMeasure E (x - Complex.I • y)))
+    (hf₄ : Integrable f (scalarPVMMeasure E (x + Complex.I • y)))
+    (hg₄ : Integrable g (scalarPVMMeasure E (x + Complex.I • y))) :
+    offDiagIntegral E (fun t => f t + g t) x y =
+    offDiagIntegral E f x y + offDiagIntegral E g x y := by
+  simp only [offDiagIntegral]
+  rw [integral_add hf₁ hg₁, integral_add hf₂ hg₂, integral_add hf₃ hg₃,
+      integral_add hf₄ hg₄]
+  ring
+
+/-- **Subtractivity of the off-diagonal spectral integral in the symbol `f`.**
+  `∫ (f − g) dμ_{x,y} = ∫ f dμ_{x,y} − ∫ g dμ_{x,y}`, under the same four-fold
+  integrability as `offDiagIntegral_add`. -/
+theorem offDiagIntegral_sub (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ) (x y : H)
+    (hf₁ : Integrable f (scalarPVMMeasure E (x + y)))
+    (hg₁ : Integrable g (scalarPVMMeasure E (x + y)))
+    (hf₂ : Integrable f (scalarPVMMeasure E (x - y)))
+    (hg₂ : Integrable g (scalarPVMMeasure E (x - y)))
+    (hf₃ : Integrable f (scalarPVMMeasure E (x - Complex.I • y)))
+    (hg₃ : Integrable g (scalarPVMMeasure E (x - Complex.I • y)))
+    (hf₄ : Integrable f (scalarPVMMeasure E (x + Complex.I • y)))
+    (hg₄ : Integrable g (scalarPVMMeasure E (x + Complex.I • y))) :
+    offDiagIntegral E (fun t => f t - g t) x y =
+    offDiagIntegral E f x y - offDiagIntegral E g x y := by
+  simp only [offDiagIntegral]
+  rw [integral_sub hf₁ hg₁, integral_sub hf₂ hg₂, integral_sub hf₃ hg₃,
+      integral_sub hf₄ hg₄]
+  ring
 
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
@@ -1584,5 +1646,9 @@ assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_indicator_smul_right
 assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_indicator_conj_symm
 assert_no_sorry ProjectionValuedMeasure.scalarPVMMeasure_smul_measure
 assert_no_sorry ProjectionValuedMeasure.integral_scalarPVMMeasure_smul
+assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_add
+assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_sub
+assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_indicator_add_left
+assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_indicator_smul_left
 end PhysProof
 -- ============================================================
