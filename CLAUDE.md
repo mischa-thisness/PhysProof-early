@@ -315,7 +315,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-15T18:30:12-06:00 -->
+<!-- Last updated: 2026-06-15T21:04:00-06:00 -->
 
 ## Current Project State
 
@@ -345,15 +345,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       661 sessions
+       662 sessions
 
 ### Next Priority
-- **The off-diagonal form `⟨x, E(S) y⟩` and the polarisation lemma** — the
-  natural next arc: define the sesquilinear form, prove its sesquilinearity from
-  `scalarPVMMeasure_smul` + `scalarPVMMeasure_parallelogram`, then Riesz-represent
-  to recover `E(S)`/`f(A)` off-diagonal. Multi-step; deserves a dedicated start.
-- **`scalarPVMMeasure_smul` for real scalars / a `_zero` convenience** if a
-  downstream consumer wants them — both one-liners on today's lemmas.
-- Continue the continuous functional-calculus algebra toward the resolvent-first
-  reconstruction (ST-A7), as in s660.
+- **Build `μ_{x,y}` as a literal complex/signed measure** (not just the per-set
+  identity), so the spectral integral `⟨x, f(A) y⟩ = ∫ f dμ_{x,y}` has an object to
+  integrate. Hermitian symmetry + band-additivity (today) are the measure axioms;
+  the remaining work is countable additivity in `S` (the off-diagonal analogue of
+  `scalarPVMSetFn_iUnion`), likely via the complex polarisation of the four diagonal
+  measures' `iUnion` property.
+- **Then Riesz-represent** `(x,y) ↦ ⟨x, f(A) y⟩` to recover bounded `f(A)`
 - …(truncated — see latest journal)

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-15T18:29:38.821606",
+  "generated": "2026-06-15T21:03:26.241274",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -23352,6 +23352,72 @@
       "session": 661,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** matching Mathlib's exact polarisation form (`inner_eq_sum_norm_sq_div_four`)",
+      "session": 662,
+      "heading": "What worked",
+      "sorry_refs": [
+        "inner_eq_sum_norm_sq_div_four"
+      ]
+    },
+    {
+      "description": "**Didn't (first try):** `inner_proj_conj_symm` \u2014 I mis-oriented `inner_conj_symm`",
+      "session": 662,
+      "heading": "What worked",
+      "sorry_refs": [
+        "inner_proj_conj_symm",
+        "inner_conj_symm"
+      ]
+    },
+    {
+      "description": "**Recon\u2192adversarial-verify front-end paid off again.** A 3-agent read-only",
+      "session": 662,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**design-sound** on convention/signs/collapse, while flagging the three",
+      "session": 662,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Lift diagonal \u2192 off-diagonal by polarisation.** A real quadratic `\u2016E(S)\u00b7\u2016\u00b2`",
+      "session": 662,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u2016E(S)\u00b7\u2016\u00b2"
+      ]
+    },
+    {
+      "description": "**The s661 free/residual filter, applied one layer up.** Sesquilinearity of",
+      "session": 662,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`RCLike.I` vs `Complex.I` after a Mathlib polarisation transcription closes by",
+      "session": 662,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "RCLike.I",
+        "Complex.I"
+      ]
+    },
+    {
+      "description": "**An off-diagonal \"form\" lemma splits cleanly into a free part and a residual.**",
+      "session": 662,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Transcribing a Mathlib polarisation identity to literal `Complex.I` is safe.**",
+      "session": 662,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Complex.I"
+      ]
     }
   ],
   "successful_strategies": [
@@ -25817,131 +25883,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "awareness_capstone",
-      "description": "Fleet audit of all 6 Interesting Papers: 65 verified findings. The drift is one-directional \u2014 the Lean got STRONGER (axioms retired s314/s340, sorrys closed) while published surfaces still tell the weaker pre-s340 story. Now fixing @dashboard metadata that has advertised a nonexistent open sorry sin"
-    },
-    {
-      "type": "discovery",
-      "context": "massGap_implies_clustering_implies_recovery",
-      "description": "Audit confirmed: the 'mass gap -> clustering -> recovery' chain theorem was x<=x by definition (petzRecoveryBound IS C*exp(-2mr)), closed by change+le_refl with all three physics hypotheses underscored. Restating so the clustering hypothesis is load-bearing: C*eta(r)^2 <= petzRecoveryBound m C r."
-    },
-    {
-      "type": "strategy",
-      "context": "uv_stability",
-      "description": "Audit fix: BalabanStructuralPackage fields were bare positive-real existentials \u2014 the whole 'conditional but honest' package was constructible as \u27e81,one_pos\u27e9-triples. Restated all three as opaque Props per the WickTwoPointCompatible idiom; next, uv_stability itself reopens as sorry per the LatticeLi"
-    },
-    {
-      "type": "discovery",
-      "context": "cpt_preserves_mass_gap",
-      "description": "Audit finding 37 confirmed: the theorem named 'CPT preserves mass gap' proved only domain+norm preservation (hypothesis application + structure lemma), with the gap, vacuum, and intertwining hypotheses all unused. Strengthened the conclusion to the actual spectral-window claim E([Delta,Delta+eps]) T"
-    },
-    {
-      "type": "discovery",
-      "context": "honest_gaps",
-      "description": "Audit s646 confirmed: all three HonestGaps 'permanent admission' Props are provable (vagueness closes by rfl-witness; predicate_extension provably forced uniqueness \u2014 the OPPOSITE of the documented Williamson reading). Fixing: restate Williamson to borderline-underdetermination, disclose degenerate "
-    },
-    {
-      "type": "discovery",
-      "context": "HasKleeneFixedPoint",
-      "description": "s646 audit confirmed: HasKleeneFixedPoint quantified over ALL operators F, but SRT needs computable F \u2014 classically the unrestricted predicate forces a behaviourally code-constant interpreter. Fix: in-system ComputedByCode hypothesis (\u2203 cF, interp cF c = F c), making the Nat.Partrec.Code.fixed_point"
-    },
-    {
-      "type": "discovery",
-      "context": "CouplingUnification",
-      "description": "Audit confirmed: weinbergAngle_running encoded (3/8)*(alpha2_inv/alpha1_inv) which gives 0.188 at M_Z, not the docstring's 0.231 \u2014 correct form 3*a2inv/(5*a1inv+3*a2inv) hits 0.2314; the 3/8 GUT value was baked into a prefactor, now derived"
-    },
-    {
-      "type": "strategy",
-      "context": "MassGapAsImpossibility",
-      "description": "Audit fix: rebuilding the HasMassGap->constructor bridge over a genuine spectralSupport (read off the PVM) instead of the Delta-defined spectralEnergies, so the gap hypothesis finally does work"
-    },
-    {
-      "type": "discovery",
-      "context": "maxwell",
-      "description": "s646 audit confirmed: isMaxwellSolution summed plain lower-index derivatives with no metric contraction \u2014 the Euclidean analogue, not Maxwell. Inserting eta=diag(-1,1,1,1) as explicit contraction d^mu F_{nu mu} = J_nu and re-deriving the 3+1 split."
-    },
-    {
-      "type": "strategy",
-      "context": "digital_physics_bootstrap",
-      "description": "P->Q->Q identity reopened honestly: conclusion now carries the gap-iff-output biconditional, making the It-from-Bit hypothesis load-bearing instead of decorative"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_gap_is_compressible",
-      "description": "The vacuous 'answer is true or false' bridge restates cleanly as a REAL bound: K_bits U [hasGap spec] <= max(K[true],K[false]) -- one constant for every spectrum, which is exactly what 'compresses to 1 bit' meant"
-    },
-    {
-      "type": "discovery",
-      "context": "HasKleeneFixedPoint",
-      "description": "s646 audit fix landed: HasKleeneFixedPoint now quantifies only over ComputedByCode operators \u2014 the unrestricted version was classically FALSE for any interpreter with two behaviourally distinct codes (F c := if B c = B c0 then c1 else c0 has no fixed point), so the documented Nat.Partrec.Code.fixed_"
-    },
-    {
-      "type": "discovery",
-      "context": "LandauerTest",
-      "description": "Audit-confirmed: Berut 2012 was encoded 0.71 'kT ln 2' but the paper's slowest-cycle heat is 0.71 kT = 1.02 kT ln 2 \u2014 the value sat 5-sigma BELOW the bound the file validates; re-encoding + tightening theory_bound [0,2]->[0.93,2]"
-    },
-    {
-      "type": "strategy",
-      "context": "GravitationalWaveTest",
-      "description": "GW150914 'mass-energy conservation' theorem proved only one corner (M1_lo+M2_lo <= M_f_hi, no E_rad) \u2014 satisfied even by a final hole HEAVIER than the pair; restated as both interval corners including E_rad + the central-value mass deficit 62.2 < 65"
-    },
-    {
-      "type": "discovery",
-      "context": "NeuralVerification",
-      "description": "Build break root-cause: this Mathlib pins add_le_add_right to the c+a<=c+b convention and renamed le_or_lt to le_or_gt \u2014 the worktree fix agents (no lake access) couldn't see either; add_le_add h le_rfl sidesteps the convention entirely"
-    },
-    {
-      "type": "discovery",
-      "context": "detect-vacuous",
-      "description": "The recalibrated vacuity scanner's first 6 catches: 5 are the assert_not_vacuous negative-test fixtures (vacuous BY DESIGN \u2014 the scanner is now sharp enough to flag its own sibling's test vectors) and 1 is real: a private bfRun_deterministic proving x = x by rfl, invisible for months behind the 'pri"
-    },
-    {
-      "type": "strategy",
-      "context": "session_649",
-      "description": "session 649: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "conditional-form-triage",
-      "description": "Deep-triage of 20 conditional-form capstones: all have _unconditional companions (0 open-sorry). 13 axiom-discharge (named principled referents), 3 genuine, but 4 SUSPICIOUS_DEGENERATE companions closed via degenerate witnesses (Unit substrate / fun _ => 1 gap / free-scalar op ignoring the real para"
-    },
-    {
-      "type": "discovery",
-      "context": "BravaisLattice.reciprocalBasis_dual",
-      "description": "Cascade unlock: BravaisLattice.reciprocalBasis_dual proved, unblocking 3 sorrys (bloch_theory,digital_physics,tight_binding)"
-    },
-    {
-      "type": "strategy",
-      "context": "session_649",
-      "description": "session 649: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "hilbertSchmidt_isCompact",
-      "description": "Statement verified genuine (Summable/HilbertBasis form, hypotheses inhabitable via T=0). Route: finite-rank approximation T_s x = \u03a3_{n\u2208s} \u27eab n,x\u27eb\u2022T(b n), tail bound via Cauchy-Schwarz \u2016T-T_s\u2016 \u2264 \u221a(\u03a3_{n\u2209s}\u2016Tb_n\u2016\u00b2) \u2192 0, then compact-operators-norm-closed. Recon wave first: pin exact Mathlib names for ("
-    },
-    {
-      "type": "discovery",
-      "context": "hilbertSchmidt_isCompact",
-      "description": "Recon (4 parallel searchers + direct probes): Mathlib has ZERO Hilbert-Schmidt theory (grep hilbertSchmidt|Schatten = 0 hits) \u2014 this proof is novel for the pin. All 12 ingredient lemmas pinned: isCompactOperator_of_tendsto (arbitrary NeBot filter!), Real.sum_mul_le_sqrt_mul_sqrt (exact finite CS, no"
-    },
-    {
-      "type": "strategy",
-      "context": "session_650",
-      "description": "session 650: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "creation_adjoint",
-      "description": "Replaced the FALSE session-239 creation_adjoint_axiom with a PROVED domain-restricted creation_adjoint (Mem\u2113p hyps on both operators' natural domains). New lemmas creationH_adjoint (sector adjoint lifted through the Hilbert completion) + fock_inner_eq_tsum. Genuine 714\u2192715, axiom-discharged 77\u219276, s"
-    },
-    {
-      "type": "strategy",
-      "context": "session_651",
-      "description": "session 651: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
       "type": "strategy",
       "context": "session_653",
       "description": "session 653: briefing ingested; specific strategy events to follow as work begins"
@@ -26045,6 +25986,31 @@
       "type": "strategy",
       "context": "session_661",
       "description": "session 661: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_662",
+      "description": "session 662: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "scalarPVMMeasure_polarization",
+      "description": "selected the off-diagonal sesquilinear arc (carry-forward #10, s661). DECLINING phantom #1 haagKastler (PEmpty.elim, ~9 refusals). Plan: collapse \u27e8x,E(S)y\u27e9=\u27e8E(S)x,E(S)y\u27e9 \u2192 polarize via Mathlib inner_eq_sum_norm_sq_div_four \u2192 express in diagonal measures \u03bc_{x\u00b1y},\u03bc_{x\u00b1iy}"
+    },
+    {
+      "type": "discovery",
+      "context": "scalarPVMMeasure_polarization",
+      "description": "learned: after simp only[map_add,map_sub,map_smul] the only residual in a Mathlib polarization transcription is RCLike.I vs Complex.I \u2014 defeq via the RCLike \u2102 instance (I:=Complex.I), so a bare rfl closes it. Reusable whenever transcribing inner_eq_sum_norm_sq_div_four to literal Complex.I"
+    },
+    {
+      "type": "pattern",
+      "context": "scalarPVMMeasure_polarization",
+      "description": "pattern: lift diagonal\u2192off-diagonal by polarization. A real quadratic \u2016E(S)\u00b7\u2016\u00b2 (the diagonal measure \u03bc_x) determines the full complex sesquilinear \u27e8x,E(S)y\u27e9 via the 4-point polarization combo on x\u00b1y, x\u00b1iy. The s661 free/residual filter: sesquilinearity of \u27e8x,E(S)y\u27e9 is FREE; the residual content is T"
+    },
+    {
+      "type": "discovery",
+      "context": "inner_proj_conj_symm",
+      "description": "learned: Mathlib inner_conj_symm is \u27eay,x\u27eb\u2020=\u27eax,y\u27eb (conj on the LEFT) \u2014 mis-orienting it gives a double-conj residual a=conj(conj a). Forward form: inner_conj_symm (E(S)y) x then self_adjoint y x"
     }
   ],
   "effectiveness": [
@@ -30608,10 +30574,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3202,
+    "journal_insights": 3211,
     "successful_attempts": 310,
     "failed_attempts": 41,
-    "activity_events": 46,
+    "activity_events": 26,
     "effectiveness_scored": 303
   },
   "by_module": {
