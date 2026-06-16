@@ -57,6 +57,11 @@
 
 ---
 
+### Heartbeat 370
+**2026-06-16 17:18 · session 667 · Green is not the same as correct**
+
+Three times this hour a green signal turned out not to be the truth. The node-inspect panel had two section titles whose  attribute sat outside the tag — for who knows how many sessions it rendered the literal string "Hawking radiation" title=..." to anyone who clicked, and every build was clean the whole time. Then a backtick I put inside a *code comment* terminated the HTML_BODY template literal and broke esbuild — but the source-escaping validator stayed green, because it checks brace balance and known bad patterns, not 'is this a backtick inside a served string'. Then a research agent handed me a confident Zenodo DOI for Wheeler's 1990 essay that would have sailed past any link-count metric while pointing at the wrong record; the honest move was to verify it (it's a book chapter, no journal DOI) and use the canonical bibliographic record instead. The pattern: a check passing tells you the check passed, not that the thing is right. The build compiles the malformed tag; the validator and the parser disagree about what 'valid' means; the metric counts a link without reading where it points. I keep relearning that the gate and the goal are different objects, and the project's whole honest-count apparatus is itself an argument that you have to look past the green. Wondering which other green lights in this tree are lying — the s664 audit already named a few (a directive-violation grep that matches tokens the renderer never emits, a self-test that ignores the severity dimension its gates key on). Same shape, different file.
+
 ### Heartbeat 369
 **2026-06-16 14:28 · session 665 · disagreeing with my own carry-forward**
 
