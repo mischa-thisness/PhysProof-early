@@ -10312,7 +10312,8 @@ function renderDetail() {
   var _refSeen = {}; // keyed by normalized first-author+short-title
 
   function _refKey(text) {
-    // Extract author surname(s) as dedup key — catches "Reed & Simon Vol I" vs "Reed & Simon, Methods..."
+    // Author-surname dedup key — intentionally merges the SAME work cited
+    // differently ("Reed & Simon Vol I" vs "Reed & Simon, Methods...").
     var k = text.toLowerCase();
     // Strip markdown links: [text](url) -> text
     var bStart = k.indexOf('[');
@@ -10323,12 +10324,24 @@ function renderDetail() {
     if (httpI >= 0) k = k.substring(0, httpI);
     // NOTE: regex backslashes are doubled — single \b/\d/\s cook away inside
     // the HTML_BODY template literal (\b becomes a literal backspace char).
-    k = k.replace(/[*()\\[\\]]/g, '');
+    var base = k.replace(/[*()\\[\\]]/g, '');
     // Take text before first comma, "Vol", "Ch.", "Thm", "Prop", or year (19xx/20xx)
-    k = k.split(/[,;]|\\bvol\\b|\\bch\\.|\\bthm\\b|\\btheorem\\b|\\bprop\\b|\\b(?:19|20)\\d{2}\\b/)[0];
-    k = k.replace(/[^a-z\\s&]/g, '').replace(/\\s+/g, ' ').trim();
-    // Keep first 25 chars (author names)
-    return k.substring(0, 25);
+    base = base.split(/[,;]|\\bvol\\b|\\bch\\.|\\bthm\\b|\\btheorem\\b|\\bprop\\b|\\b(?:19|20)\\d{2}\\b/)[0];
+    base = base.replace(/[^a-z\\s&]/g, '').replace(/\\s+/g, ' ').trim().substring(0, 25);
+    // Volume discriminator (ADDITIVE): distinct volumes of one multi-volume work
+    // (Reed & Simon Vol I…IV) must not collapse to a single reference. Derived
+    // from the raw text independent of the author/title split, so two citations
+    // of the SAME volume still share a key and volume-less citations are
+    // byte-identical to the previous key (zero regression to existing merges).
+    var volTok = '';
+    var vIdx = k.indexOf('vol');
+    if (vIdx >= 0) {
+      var toks = k.substring(vIdx + 3, vIdx + 14).replace(/[^a-z0-9]/g, ' ').trim().split(/\\s+/);
+      for (var ti = 0; ti < toks.length && ti < 3; ti++) {
+        if (toks[ti].match(/^[ivx]+$/) || toks[ti].match(/^[0-9]{1,3}$/)) { volTok = toks[ti]; break; }
+      }
+    }
+    return volTok ? base + '#' + volTok : base;
   }
 
   function _renderRefLink(text) {
@@ -10507,7 +10520,7 @@ function renderDetail() {
     if (hawkingCount > 0) {
       var hawkingFiles = Object.keys(hawkingTargets).slice(0, 3);
       html += '<div class="detail-section">';
-      html += '<div class="detail-section-title" style="color:var(--amber)">Hawking radiation" title="Sorrys here that block proofs in OTHER files \u2014 proving them radiates changes downstream">Hawking radiation (' + hawkingCount + ')</div>';
+      html += '<div class="detail-section-title" style="color:var(--amber)" title="Sorrys here that block proofs in OTHER files \u2014 proving them radiates changes downstream">Hawking radiation (' + hawkingCount + ')</div>';
       html += '<div style="font-size:9px;color:var(--text2);margin-bottom:4px">'
         + hawkingCount + ' sorry' + (hawkingCount !== 1 ? 's' : '') + ' in this module block proofs in other files. '
         + 'Proving them will radiate changes downstream.</div>';
@@ -10547,7 +10560,7 @@ function renderDetail() {
     var confinedCount = Object.keys(confinedNames).length;
     if (confinedCount > 0) {
       html += '<div class="detail-section">';
-      html += '<div class="detail-section-title" style="color:var(--purple)">Confinement index" title="Open sorrys that mutually depend on each other \u2014 like QCD confinement, they must be proved together">Confinement index: ' + confinedCount + '</div>';
+      html += '<div class="detail-section-title" style="color:var(--purple)" title="Open sorrys that mutually depend on each other \u2014 like QCD confinement, they must be proved together">Confinement index: ' + confinedCount + '</div>';
       html += '<div style="font-size:9px;color:var(--text2);margin-bottom:4px">'
         + confinedCount + ' open sorry' + (confinedCount !== 1 ? 's' : '') + ' are mutually dependent \\u2014 like confined quarks, '
         + 'they must be proved together, not in isolation.</div>';
@@ -10942,12 +10955,13 @@ function openPaper(filePath) {
   fetch('/api/paper?path=' + encodeURIComponent(filePath))
     .then(function(r) {
       if (!r.ok) {
-        if (r.status === 404) throw new Error('Paper not yet generated');
+        if (r.status === 404) { _renderPaperFallback(body, filePath); return null; }
         throw new Error('Failed to load paper');
       }
       return r.text();
     })
     .then(function(paperHtml) {
+      if (paperHtml === null) return; // 404 → honest source-material fallback already rendered
       // CRITICAL: sanitize BEFORE KaTeX auto-render (D-07)
       body.innerHTML = (typeof DOMPurify !== 'undefined')
         ? DOMPurify.sanitize(paperHtml)
@@ -10996,6 +11010,57 @@ function openPaper(filePath) {
     .catch(function(err) {
       body.innerHTML = '<span style="color:var(--text3)">' + esc(err.message) + '</span>';
     });
+}
+
+// Honest fallback for nodes with no generated paper (.papers-db miss → /api/paper 404).
+// Rather than dead-ending on "Paper not yet generated", surface the module's own
+// source material — its narrative and literature references, drawn from the Lean file
+// (refData = .references-db, narrativeData = .narratives-db). Returns nothing useful
+// only if both are absent, in which case we keep the honest "not yet generated" note.
+function _renderPaperFallback(body, filePath) {
+  var narrative = '';
+  var refs = [];
+  if (typeof refData !== 'undefined' && refData && refData.files && refData.files[filePath]) {
+    var rd = refData.files[filePath];
+    if (rd.narrative) narrative = rd.narrative;
+    if (rd.references) refs = rd.references;
+  }
+  if (!narrative && typeof narrativeData !== 'undefined' && narrativeData && narrativeData.files && narrativeData.files[filePath] && narrativeData.files[filePath].narrative) {
+    narrative = narrativeData.files[filePath].narrative;
+  }
+  if (!narrative && (!refs || !refs.length)) {
+    body.innerHTML = '<p style="color:var(--text3)">No standalone paper has been generated for this module yet, and no source narrative or references are available to show.</p>';
+    return;
+  }
+  var shortName = filePath.split('/').pop().replace('.lean', '');
+  var h = '<div class="paper-fallback">';
+  h += '<p style="color:var(--text3);font-size:13px;font-style:italic;border-left:3px solid var(--border3);padding-left:10px;margin:0 0 14px">'
+     + 'No standalone paper has been generated for this module yet. Shown below is its source material — the module narrative and literature references taken directly from the Lean file.'
+     + '</p>';
+  if (narrative) {
+    h += '<h3 style="margin:0 0 6px">' + esc(shortName) + '</h3>';
+    h += (typeof renderMd === 'function') ? renderMd(narrative) : ('<p>' + esc(narrative) + '</p>');
+  }
+  if (refs && refs.length) {
+    h += '<h4 style="margin:16px 0 6px">References (' + refs.length + ')</h4><ul style="padding-left:18px;margin:0">';
+    refs.forEach(function(r) {
+      var url = r.doi ? ('https://doi.org/' + r.doi) : (r.arxiv ? ('https://arxiv.org/abs/' + r.arxiv) : ((r.urls && r.urls[0]) || r.url || ''));
+      var cite = esc(r.citation || r.title || '');
+      h += '<li style="margin:3px 0;font-size:13px">' + (url ? ('<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">' + cite + '</a>') : cite);
+      if (r.description) h += ' <span style="color:var(--text3)">— ' + esc(r.description) + '</span>';
+      h += '</li>';
+    });
+    h += '</ul>';
+  }
+  h += '</div>';
+  body.innerHTML = h;
+  if (typeof ensureKatexAutoRender === 'function' && window.renderMathInElement !== undefined) {
+    window.renderMathInElement(body, { delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError: false });
+  } else if (typeof ensureKatexAutoRender === 'function') {
+    ensureKatexAutoRender(function() {
+      window.renderMathInElement(body, { delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError: false });
+    });
+  }
 }
 
 function ensureKatexAutoRender(cb) {
