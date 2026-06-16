@@ -1008,6 +1008,116 @@ theorem scalarPVMMeasure_parallelogram (E : ProjectionValuedMeasure H) (x y : H)
       ENNReal.ofReal_ofNat,
       ENNReal.ofReal_add (mul_self_nonneg _) (mul_self_nonneg _)]
 
+/-- **Self-adjoint + idempotent collapse for the off-diagonal projection form.**
+
+`⟨x, E(S) y⟩ = ⟨E(S) x, E(S) y⟩`. Because `E(S)` is a self-adjoint idempotent, an
+inner product against `E(S) y` is unchanged by projecting the *other* slot too:
+move `E(S)` from the right slot into the left via `self_adjoint`, then collapse
+the resulting `E(S)(E(S) y)` to `E(S) y` via `apply_apply` (idempotence).
+
+This is the off-diagonal analogue of the diagonal collapse used in
+`scalarPVMMeasure_eq_re_inner` (`μ_x(S) = Re⟨x, E(S)x⟩`). Stated for distinct
+`x, y`, it is exactly what lets the off-diagonal form `⟨x, E(S) y⟩` be written
+through *squared norms of `E(S)` applied to combinations of `x` and `y`* — the
+polarisation input below. Charter Layer 1 (in-house spectral theory). -/
+theorem inner_proj_collapse (E : ProjectionValuedMeasure H) (x y : H) (S : Set ℝ) :
+    @inner ℂ H _ x ((E.proj S).toClm y) =
+    @inner ℂ H _ ((E.proj S).toClm x) ((E.proj S).toClm y) := by
+  rw [(E.proj S).self_adjoint x ((E.proj S).toClm y), (E.proj S).apply_apply y]
+
+/-- **Polarisation of the off-diagonal projection form (norm form).**
+
+The off-diagonal expectation `⟨x, E(S) y⟩` is the complex polarisation of the
+squared norms `‖E(S)(x ± y)‖²`, `‖E(S)(x ± i y)‖²`:
+  `⟨x, E(S) y⟩ = (‖E(S)(x+y)‖² − ‖E(S)(x−y)‖² + (‖E(S)(x−iy)‖² − ‖E(S)(x+iy)‖²)·i) / 4`.
+
+This is the structural step from the *diagonal* scalar spectral measure
+(`scalarPVMMeasure E x S = ‖E(S)x‖²`, the Born-rule probabilities) up to the
+*off-diagonal* sesquilinear form `⟨x, E(S) y⟩` (the full complex amplitudes,
+phase included). It is Mathlib's polarisation identity
+`inner_eq_sum_norm_sq_div_four` applied to `(E(S)x, E(S)y)` — legitimate because
+`inner_proj_collapse` turns `⟨x, E(S)y⟩` into `⟨E(S)x, E(S)y⟩` — with the four
+arguments `E(S)x ± E(S)y`, `E(S)x ± i·E(S)y` refolded by linearity of `E(S)`
+into `E(S)(x ± y)`, `E(S)(x ± i y)`. The off-diagonal form is **not** free from
+the diagonal measure: each diagonal `μ_x` knows only `S ↦ ‖E(S)x‖²`, losing the
+relative phase between `x` and `y`; polarisation recovers it by probing four
+shifted states. Charter Layer 1 (in-house spectral theory). -/
+theorem inner_proj_eq_polarization (E : ProjectionValuedMeasure H) (x y : H)
+    (S : Set ℝ) :
+    @inner ℂ H _ x ((E.proj S).toClm y) =
+    ((‖(E.proj S).toClm (x + y)‖ : ℂ) ^ 2 - (‖(E.proj S).toClm (x - y)‖ : ℂ) ^ 2 +
+      ((‖(E.proj S).toClm (x - Complex.I • y)‖ : ℂ) ^ 2 -
+        (‖(E.proj S).toClm (x + Complex.I • y)‖ : ℂ) ^ 2) * Complex.I) / 4 := by
+  rw [inner_proj_collapse E x y S,
+      inner_eq_sum_norm_sq_div_four ((E.proj S).toClm x) ((E.proj S).toClm y)]
+  simp only [map_add, map_sub, map_smul]
+  -- residual differs only by `RCLike.I` (Mathlib's `IK`) vs `Complex.I`, which are
+  -- definitionally equal because the `RCLike ℂ` instance sets `I := Complex.I`.
+  rfl
+
+/-- **Polarisation of the off-diagonal form through the diagonal scalar measures.**
+
+The headline identity of the off-diagonal arc: the complex expectation
+`⟨x, E(S) y⟩` is recovered entirely from the four *diagonal* scalar spectral
+measures of the shifted states `x ± y`, `x ± i y`:
+  `⟨x, E(S) y⟩ = (μ_{x+y}(S) − μ_{x−y}(S) + (μ_{x−iy}(S) − μ_{x+iy}(S))·i) / 4`,
+reading `μ_v(S) := (scalarPVMMeasure E v S).toReal = ‖E(S)v‖²`.
+
+This is `inner_proj_eq_polarization` with each squared norm replaced by the
+corresponding scalar measure via `scalarPVMMeasure_apply` (`μ_v(S) =
+ofReal ‖E(S)v‖²`) and `ENNReal.toReal_ofReal` (the integrand is `≥ 0`). It says
+the full sesquilinear spectral form is determined by the Born-rule probability
+content alone — exactly what makes the functional calculus `⟨x, f(A) x⟩ = ∫ f dμ_x`
+extend to `⟨x, f(A) y⟩`, and the bridge a Riesz representation of `E(S)`/`f(A)`
+off the diagonal stands on. Charter Layer 1 (in-house spectral theory). -/
+theorem scalarPVMMeasure_polarization (E : ProjectionValuedMeasure H) (x y : H)
+    (S : Set ℝ) (hS : MeasurableSet S) :
+    @inner ℂ H _ x ((E.proj S).toClm y) =
+    (((scalarPVMMeasure E (x + y) S).toReal : ℂ) -
+        ((scalarPVMMeasure E (x - y) S).toReal : ℂ) +
+      (((scalarPVMMeasure E (x - Complex.I • y) S).toReal : ℂ) -
+        ((scalarPVMMeasure E (x + Complex.I • y) S).toReal : ℂ)) * Complex.I) / 4 := by
+  have hμ : ∀ v : H, (scalarPVMMeasure E v S).toReal = ‖(E.proj S).toClm v‖ ^ 2 := by
+    intro v
+    rw [scalarPVMMeasure_apply E v S hS, ENNReal.toReal_ofReal (mul_self_nonneg _)]
+    ring
+  rw [inner_proj_eq_polarization E x y S, hμ (x + y), hμ (x - y),
+      hμ (x - Complex.I • y), hμ (x + Complex.I • y)]
+  push_cast
+  ring
+
+/-- **Hermitian symmetry of the off-diagonal projection form.**
+
+`⟨y, E(S) x⟩ = conj ⟨x, E(S) y⟩`. Swapping the two states conjugates the
+off-diagonal expectation: `S ↦ ⟨x, E(S) y⟩` is a *Hermitian* sesquilinear form,
+the complex analogue of the diagonal `μ_x` being a (real, positive) measure. It
+follows from the conjugate symmetry of the inner product (`inner_conj_symm`)
+together with the self-adjointness of `E(S)`. This is the property that makes the
+resulting off-diagonal functional calculus `⟨x, f(A) y⟩` represent a *self-adjoint*
+operator when `f` is real-valued. Charter Layer 1 (in-house spectral theory). -/
+theorem inner_proj_conj_symm (E : ProjectionValuedMeasure H) (x y : H) (S : Set ℝ) :
+    @inner ℂ H _ y ((E.proj S).toClm x) =
+    (starRingEnd ℂ) (@inner ℂ H _ x ((E.proj S).toClm y)) := by
+  rw [inner_conj_symm ((E.proj S).toClm y) x, (E.proj S).self_adjoint y x]
+
+/-- **Finite additivity in the band of the off-diagonal projection form.**
+
+For disjoint measurable bands `S, T`, the off-diagonal expectation is additive:
+  `⟨x, E(S ∪ T) y⟩ = ⟨x, E(S) y⟩ + ⟨x, E(T) y⟩`.
+
+Together with `inner_proj_conj_symm` this shows `S ↦ ⟨x, E(S) y⟩` behaves as a
+(Hermitian) complex measure — the off-diagonal counterpart of the real measure
+`scalarPVMMeasure E x` (whose additivity is `proj_pair_add` pushed through the
+norm). It is `proj_pair_add` (additivity of the projections `E(S ∪ T) = E(S) + E(T)`
+on disjoint sets) pushed through linearity of the inner product in its right slot.
+This is the additivity a spectral integral `⟨x, f(A) y⟩ = ∫ f dμ_{x,y}` integrates
+against. Charter Layer 1 (in-house spectral theory). -/
+theorem inner_proj_pair_add (E : ProjectionValuedMeasure H) {S T : Set ℝ}
+    (hST : Disjoint S T) (x y : H) :
+    @inner ℂ H _ x ((E.proj (S ∪ T)).toClm y) =
+    @inner ℂ H _ x ((E.proj S).toClm y) + @inner ℂ H _ x ((E.proj T).toClm y) := by
+  rw [proj_pair_add E hST y, inner_add_right]
+
 /-- The scalar PVM measure of ∅ is zero. -/
 theorem scalarPVMMeasure_empty (E : ProjectionValuedMeasure H) (x : H) :
     scalarPVMMeasure E x ∅ = 0 :=
@@ -1183,5 +1293,10 @@ assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_mono
 assert_no_sorry ProjectionValuedMeasure.scalarPVMMeasure_eq_re_inner
 assert_no_sorry ProjectionValuedMeasure.scalarPVMMeasure_smul
 assert_no_sorry ProjectionValuedMeasure.scalarPVMMeasure_parallelogram
+assert_no_sorry ProjectionValuedMeasure.inner_proj_collapse
+assert_no_sorry ProjectionValuedMeasure.inner_proj_eq_polarization
+assert_no_sorry ProjectionValuedMeasure.scalarPVMMeasure_polarization
+assert_no_sorry ProjectionValuedMeasure.inner_proj_conj_symm
+assert_no_sorry ProjectionValuedMeasure.inner_proj_pair_add
 end PhysProof
 -- ============================================================
