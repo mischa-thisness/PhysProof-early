@@ -6440,11 +6440,10 @@ function renderStats() {
 
   var target = document.getElementById('stats-inline') || document.getElementById('stats-row');
   if (target) target.innerHTML = html;
-  // Subpage stats compaction (desktop UI/UX audit P2): hide the project-wide
-  // extra metrics on non-Graph routes so the subpage's own H1/content sit higher.
-  // renderStats() re-runs on every navigateTo/renderCurrentView, so this tracks
-  // route changes. CSS (#stats-inline.pp-stats-subpage) scopes it to desktop.
-  if (target) target.classList.toggle('pp-stats-subpage', (typeof currentView !== 'undefined' && currentView !== 'graph'));
+  // The full physics/integrity/narrative extra-metric set shows on every route
+  // (the s660 desktop-audit P2 subpage-compaction was reverted by request — the
+  // header stats are part of the project's self-referential identity and belong
+  // on all surfaces, not just the Graph home). Mobile keeps its "more" tap-toggle.
   // A11y: the stat pills are click-only divs minted here — stamp them focusable
   // (role=button/tabindex) so the delegated keydown handler can activate them.
   if (target && typeof _a11yEnhance === 'function') _a11yEnhance(target);

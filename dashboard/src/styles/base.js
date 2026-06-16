@@ -87,14 +87,11 @@ body {
    .pp-stats-extra wrapper is display:contents, so these flow inline and double as
    subtle dividers (the left border replaces the old | separators). */
 .pp-stat-grouplabel { font-size: 8px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.11em; opacity: 0.55; align-self: center; padding: 0 1px 0 7px; margin-left: 3px; border-left: 1px solid var(--border); user-select: none; white-space: nowrap; cursor: default; }
-/* Subpage stats compaction (desktop UI/UX audit P2): on non-Graph routes the
-   project-wide physics/integrity/narrative extra metrics are hidden so the
-   subpage's own H1 + content sit higher; the full set lives on the Graph home.
-   Desktop-only — mobile keeps its existing "more" tap-to-expand behavior. */
-@media (min-width: 1024px) {
-  #stats-inline.pp-stats-subpage .pp-stats-extra { display: none; }
-  #stats-inline.pp-stats-subpage .pp-stats-toggle { display: none; }
-}
+/* The full physics/integrity/narrative extra-metric set shows on every desktop
+   route. (The s660 desktop-audit P2 subpage-compaction rule that hid these on
+   non-Graph routes was reverted by request — the header stats are part of the
+   project's self-referential identity and belong on all surfaces.) Mobile still
+   collapses them behind the "more" tap-toggle via the rules in components.js. */
 .pp-progress { display: flex; align-items: center; gap: 8px; }
 .pp-progress-bar { width: 80px; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
 .pp-progress-fill { height: 100%; border-radius: 2px; transition: width .3s; }
