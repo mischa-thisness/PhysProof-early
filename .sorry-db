@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-15T21:03:25.587692",
+  "generated": "2026-06-15T21:30:05.057487",
   "stats": {
     "total": 20,
     "total_sorry_tokens": 20,
@@ -6662,63 +6662,6 @@
         {
           "reason": "",
           "result": "success",
-          "session": 74,
-          "source": "backfill",
-          "strategy": "monotonicity of projection norm-squared partial sums (sorry-free)",
-          "timestamp": "2026-03-19T00:00:00"
-        },
-        {
-          "reason": "",
-          "result": "success",
-          "session": 118,
-          "source": "backfill",
-          "strategy": "THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
-          "timestamp": "2026-03-31T00:00:00"
-        }
-      ],
-      "attempts": 2,
-      "blocked_by": [
-        "spectrum"
-      ],
-      "blocks": [
-        "bf_bridge",
-        "corr_decay",
-        "digital_physics",
-        "neural_verification",
-        "pvm_bridge",
-        "spectral_thm"
-      ],
-      "decl_name": "sum_norm_sq_proj_mono",
-      "description": "",
-      "difficulty": "unknown",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-03-31T00:00:00",
-      "last_attempt_notes": "[session 118] [success] THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
-      "line": 1142,
-      "missing_typeclasses": [],
-      "name": "theorem sum_norm_sq_proj_mono",
-      "reference": "",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "Each level-n interval [ik/2^n, (ik+1)/2^n) decomposes into 2^(m-n) level-m",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine"
-    },
-    {
-      "attempt_history": [
-        {
-          "reason": "",
-          "result": "success",
           "session": 119,
           "source": "backfill",
           "strategy": "Pairwise disjoint covering intervals via injective integer left-endpoint map + unit_Ico_disjoint. 4 cases (even/odd \u00d7 even/odd).",
@@ -6760,6 +6703,63 @@
       "statement_typechecks": true,
       "status": "done",
       "strategy": "Pairwise disjoint covering intervals via injective integer left-endpoint map + unit_Ico_disjoint. 4 cases (even/odd \u00d7 even/odd).",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine"
+    },
+    {
+      "attempt_history": [
+        {
+          "reason": "",
+          "result": "success",
+          "session": 74,
+          "source": "backfill",
+          "strategy": "monotonicity of projection norm-squared partial sums (sorry-free)",
+          "timestamp": "2026-03-19T00:00:00"
+        },
+        {
+          "reason": "",
+          "result": "success",
+          "session": 118,
+          "source": "backfill",
+          "strategy": "THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
+          "timestamp": "2026-03-31T00:00:00"
+        }
+      ],
+      "attempts": 2,
+      "blocked_by": [
+        "spectrum"
+      ],
+      "blocks": [
+        "bf_bridge",
+        "corr_decay",
+        "digital_physics",
+        "neural_verification",
+        "pvm_bridge",
+        "spectral_thm"
+      ],
+      "decl_name": "sum_norm_sq_proj_mono",
+      "description": "",
+      "difficulty": "unknown",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "is_axiom_candidate": false,
+      "kind": "theorem",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 118] [success] THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
+      "line": 1181,
+      "missing_typeclasses": [],
+      "name": "theorem sum_norm_sq_proj_mono",
+      "reference": "",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "Each level-n interval [ik/2^n, (ik+1)/2^n) decomposes into 2^(m-n) level-m",
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-15T20:41:21.724934",
+  "generated": "2026-06-15T21:14:11.749933",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -9297,9 +9297,49 @@
       "signature": "theorem scalarPVMMeasure_parallelogram (E : ProjectionValuedMeasure H) (x y : H) (S : Set \u211d) (hS : MeasurableSet S) : scalarPVMMeasure E (x + y) S + scalarPVMMeasure E (x - y) S = 2 * (scalarPVMMeasure E x S + scalarPVMMeasure E y S)",
       "hash": "0fc20ce50ae5c2ab"
     },
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::inner_proj_collapse": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1023,
+      "name": "inner_proj_collapse",
+      "kind": "theorem",
+      "signature": "theorem inner_proj_collapse (E : ProjectionValuedMeasure H) (x y : H) (S : Set \u211d) : @inner \u2102 H _ x ((E.proj S).toClm y) = @inner \u2102 H _ ((E.proj S).toClm x) ((E.proj S).toClm y)",
+      "hash": "f2f4d429e79f6997"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::inner_proj_eq_polarization": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1045,
+      "name": "inner_proj_eq_polarization",
+      "kind": "theorem",
+      "signature": "theorem inner_proj_eq_polarization (E : ProjectionValuedMeasure H) (x y : H) (S : Set \u211d) : @inner \u2102 H _ x ((E.proj S).toClm y) = ((\u2016(E.proj S).toClm (x + y)\u2016 : \u2102) ^ 2 - (\u2016(E.proj S).toClm (x - y)\u2016 : \u2102) ^ 2 + ((\u2016(E.proj S).toClm (x - Complex.I \u2022 y)\u2016 : \u2102) ^ 2 - (\u2016(E.proj S).toClm (x + Complex.I \u2022 y)\u2016 : \u2102) ^ 2) * Complex.I) / 4",
+      "hash": "3706050802e32d50"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_polarization": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1073,
+      "name": "scalarPVMMeasure_polarization",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasure_polarization (E : ProjectionValuedMeasure H) (x y : H) (S : Set \u211d) (hS : MeasurableSet S) : @inner \u2102 H _ x ((E.proj S).toClm y) = (((scalarPVMMeasure E (x + y) S).toReal : \u2102) - ((scalarPVMMeasure E (x - y) S).toReal : \u2102) + (((scalarPVMMeasure E (x - Complex.I \u2022 y) S).toReal : \u2102) - ((scalarPVMMeasure E (x + Complex.I \u2022 y) S).toReal : \u2102)) * Complex.I) / 4",
+      "hash": "2c9203717fe8cbef"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::inner_proj_conj_symm": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1098,
+      "name": "inner_proj_conj_symm",
+      "kind": "theorem",
+      "signature": "theorem inner_proj_conj_symm (E : ProjectionValuedMeasure H) (x y : H) (S : Set \u211d) : @inner \u2102 H _ y ((E.proj S).toClm x) = (starRingEnd \u2102) (@inner \u2102 H _ x ((E.proj S).toClm y))",
+      "hash": "64924f34cd80fcdf"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::inner_proj_pair_add": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1115,
+      "name": "inner_proj_pair_add",
+      "kind": "theorem",
+      "signature": "theorem inner_proj_pair_add (E : ProjectionValuedMeasure H) {S T : Set \u211d} (hST : Disjoint S T) (x y : H) : @inner \u2102 H _ x ((E.proj (S \u222a T)).toClm y) = @inner \u2102 H _ x ((E.proj S).toClm y) + @inner \u2102 H _ x ((E.proj T).toClm y)",
+      "hash": "f565664c20a61b21"
+    },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_empty": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1012,
+      "line": 1122,
       "name": "scalarPVMMeasure_empty",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasure_empty (E : ProjectionValuedMeasure H) (x : H) : scalarPVMMeasure E x \u2205 = 0",
@@ -9307,7 +9347,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_univ": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1017,
+      "line": 1127,
       "name": "scalarPVMMeasure_univ",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasure_univ (E : ProjectionValuedMeasure H) (x : H) : scalarPVMMeasure E x univ = ENNReal.ofReal (\u2016x\u2016 * \u2016x\u2016)",
@@ -9315,7 +9355,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_isFiniteMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1026,
+      "line": 1136,
       "name": "scalarPVMMeasure_isFiniteMeasure",
       "kind": "instance",
       "signature": "instance scalarPVMMeasure_isFiniteMeasure (E : ProjectionValuedMeasure H) (x : H) : IsFiniteMeasure (scalarPVMMeasure E x) where measure_univ_lt_top",
@@ -9323,7 +9363,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::sum_norm_sq_proj_mono": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1032,
+      "line": 1142,
       "name": "sum_norm_sq_proj_mono",
       "kind": "theorem",
       "signature": "theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H) (n m : \u2115) (hnm : n \u2264 m) (x : H) : Finset.sum (Finset.range (2 * n * 2^n)) (fun k => let ik",
@@ -9331,7 +9371,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::stepApprox_factored": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1054,
+      "line": 1164,
       "name": "stepApprox_factored",
       "kind": "theorem",
       "signature": "theorem stepApprox_factored (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) (x : H) : (stepApprox E f n) x = (stepApprox E f n) ((E.proj (Ico (-(n : \u211d)) n)).toClm x)",
@@ -9339,7 +9379,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::norm_stepApprox_outer_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1100,
+      "line": 1210,
       "name": "norm_stepApprox_outer_le",
       "kind": "theorem",
       "signature": "theorem norm_stepApprox_outer_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (n m : \u2115) (x : H) : \u2016(stepApprox E f m) x - (stepApprox E f m) ((E.proj (Ico (-(n : \u211d)) n)).toClm x)\u2016 \u2264 C * \u2016x - (E.proj (Ico (-(n : \u211d)) n)).toClm x\u2016",
@@ -9347,7 +9387,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::norm_stepApprox_diff_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1124,
+      "line": 1234,
       "name": "norm_stepApprox_diff_le",
       "kind": "theorem",
       "signature": "theorem norm_stepApprox_diff_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (n m : \u2115) (x : H) : \u2016(stepApprox E f m) x - (stepApprox E f n) x\u2016 \u2264 C * \u2016x - (E.proj (Ico (-(n : \u211d)) n)).toClm x\u2016 + \u2016(stepApprox E f m) ((E.proj (Ico (-(n : \u211d)) n)).toClm x) - (stepApprox E f n) x\u2016",

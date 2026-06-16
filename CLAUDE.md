@@ -315,7 +315,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-15T21:04:00-06:00 -->
+<!-- Last updated: 2026-06-15T21:30:39-06:00 -->
 
 ## Current Project State
 
@@ -345,14 +345,17 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       662 sessions
+       663 sessions
 
 ### Next Priority
-- **Build `μ_{x,y}` as a literal complex/signed measure** (not just the per-set
-  identity), so the spectral integral `⟨x, f(A) y⟩ = ∫ f dμ_{x,y}` has an object to
-  integrate. Hermitian symmetry + band-additivity (today) are the measure axioms;
-  the remaining work is countable additivity in `S` (the off-diagonal analogue of
-  `scalarPVMSetFn_iUnion`), likely via the complex polarisation of the four diagonal
-  measures' `iUnion` property.
+- **Package `μ_{x,y}` as a literal `ComplexMeasure ℝ`** via the `Measure.ofMeasurable`
+  restriction idiom (so non-measurable sets map to 0), with `hasSum_inner_proj` as the
+  `m_iUnion'` field. Then the spectral integral `∫ f dμ_{x,y}` has an object.
 - **Then Riesz-represent** `(x,y) ↦ ⟨x, f(A) y⟩` to recover bounded `f(A)`
+  off-diagonal — the terminal capstone (Reed & Simon §VII; multi-session).
+- `prop-2026-06-15-002` (Gap-1 structural choice) still gates the Stone bridge;
+  `prop-2026-06-15-001` (axiom-gate live wiring) still awaits a decision — owner calls.
+
+### Previous predictions
+
 - …(truncated — see latest journal)
