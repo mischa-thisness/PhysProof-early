@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,sans-serif">
+<!-- ================= LAYOUT SKETCH (abs_x, abs_y, font, content) =================
+ Title band 0-50:
+   (450,26) mid 16.5 "Session 661 · Sesquilinearity of the Scalar Spectral Measure"
+   (450,44) mid 10.5 subtitle (two halves · axiom-clean · Layer 1)
+ Art 60-200:
+   LEFT  x30..300  multiplicative half:  (40,86) hd  (40,112) law GREEN  (40,136/152) muted
+   CENTER x365..545 drawn parallelogram O-P-R-Q + diagonals x+y (green) / x-y (amber)
+   RIGHT x600..875 additive half: (700,86) hd  (610,112)+(640,132) law GREEN  (610,156/172) muted
+ Compose line 212: (450,212) 9.5 "together: sesquilinearity -> polarise diagonal into <x,f(A)y>"
+ Metrics 232-262: (450,256) mid 11 one result line
+ Attribution 285-300: (450,295) mid 9 italic
+ No two text rows within 1.5*font overlap; panels x-gap >= 60px. ============= -->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0b0f24"/><stop offset="1" stop-color="#141a33"/>
+  </linearGradient>
+  <radialGradient id="vtx" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#fff3d0" stop-opacity="0.95"/>
+    <stop offset="1" stop-color="#fff3d0" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="900" height="300" fill="url(#bg)"/>
+
+<!-- faint nested-parallelogram backdrop motif (the law, echoed) -->
+<g opacity="0.06" stroke="#9fb4ff" fill="none">
+  <path d="M375,188 L495,180 L530,102 L410,110 Z"/>
+  <path d="M408,176 L480,171 L501,124 L429,129 Z"/>
+  <path d="M433,165 L468,162 L479,140 L444,143 Z"/>
+</g>
+
+<!-- Title band -->
+<text x="450" y="26" text-anchor="middle" font-size="16.5" font-style="italic" fill="#eaf0ff">Session 661 · Sesquilinearity of the Scalar Spectral Measure</text>
+<text x="450" y="44" text-anchor="middle" font-size="10.5" fill="#9fb0d8">the two halves of  x ↦ μₓ   ·   μ_{c·x} = ‖c‖²μₓ  (×)   +   parallelogram  (+)   ·   axiom-clean, charter Layer 1</text>
+
+<!-- ===== CENTER: the parallelogram (the additive law, drawn) ===== -->
+<g>
+  <!-- parallelogram O-P-R-Q -->
+  <path d="M375,188 L495,180 L530,102 L410,110 Z" fill="#5fd3e8" fill-opacity="0.06" stroke="#5fd3e8" stroke-width="1.4"/>
+  <!-- diagonal x+y : O -> R (green) -->
+  <line x1="375" y1="188" x2="530" y2="102" stroke="#5be37a" stroke-width="1.5"/>
+  <!-- diagonal x-y : Q -> P (amber) -->
+  <line x1="410" y1="110" x2="495" y2="180" stroke="#ffce6b" stroke-width="1.5"/>
+  <!-- vertices -->
+  <g>
+    <circle cx="375" cy="188" r="7" fill="url(#vtx)"/><circle cx="375" cy="188" r="2" fill="#fff3d0"/>
+    <circle cx="495" cy="180" r="6" fill="url(#vtx)"/><circle cx="495" cy="180" r="1.8" fill="#fff3d0"/>
+    <circle cx="410" cy="110" r="6" fill="url(#vtx)"/><circle cx="410" cy="110" r="1.8" fill="#fff3d0"/>
+    <circle cx="530" cy="102" r="6" fill="url(#vtx)"/><circle cx="530" cy="102" r="1.8" fill="#fff3d0"/>
+  </g>
+  <!-- edge / diagonal labels -->
+  <text x="432" y="201" text-anchor="middle" font-size="11" fill="#bcd0ff">x</text>
+  <text x="362" y="150" text-anchor="middle" font-size="11" fill="#bcd0ff">y</text>
+  <text x="468" y="132" text-anchor="middle" font-size="10.5" fill="#5be37a">x+y</text>
+  <text x="470" y="170" text-anchor="middle" font-size="10.5" fill="#ffce6b">x−y</text>
+  <text x="450" y="60" text-anchor="middle" font-size="9" fill="#8493bd">parallelogram in H</text>
+</g>
+
+<!-- ===== LEFT: multiplicative half ===== -->
+<g>
+  <text x="40" y="86" font-size="12" fill="#bcd0ff">multiplicative half  (×)</text>
+  <text x="40" y="112" font-size="13" fill="#5be37a">μ_{c·x}(S) = ‖c‖²·μₓ(S)</text>
+  <text x="250" y="112" font-size="8.5" fill="#3f7a52">s661</text>
+  <text x="40" y="136" font-size="9" fill="#7e8cb8">probabilities scale as ‖state‖²</text>
+  <text x="40" y="152" font-size="9" fill="#7e8cb8">(state-homogeneity of μₓ)</text>
+</g>
+
+<!-- ===== RIGHT: additive half ===== -->
+<g>
+  <text x="745" y="86" text-anchor="middle" font-size="12" fill="#ffd0a8">additive half  (+)</text>
+  <text x="610" y="112" font-size="12" fill="#5be37a">μ_{x+y}(S) + μ_{x−y}(S)</text>
+  <text x="640" y="132" font-size="12" fill="#5be37a">= 2·(μₓ(S) + μ_y(S))</text>
+  <text x="848" y="112" font-size="8.5" fill="#3f7a52">s661</text>
+  <text x="610" y="156" font-size="9" fill="#b79a78">parallelogram law (Jordan–von Neumann)</text>
+  <text x="610" y="172" font-size="9" fill="#6f7aa0">H inner-product ⟹ μₓ obeys it</text>
+</g>
+
+<!-- compose line -->
+<text x="450" y="214" text-anchor="middle" font-size="9.5" fill="#cdd8f5">together: sesquilinearity of  x ↦ μₓ   ⟶   polarise the diagonal  ⟨x, f(A)x⟩ = ∫ f dμₓ   into   ⟨x, f(A)y⟩</text>
+
+<!-- Metrics footer -->
+<line x1="60" y1="234" x2="840" y2="234" stroke="#2b3358" stroke-width="0.8"/>
+<text x="450" y="258" text-anchor="middle" font-size="11" fill="#cdd8f5">2 new axiom-clean theorems  ·  smul + parallelogram = sesquilinearity of  μₓ  ·  set-additivity was free (measure_union)  ·  open sorrys 20 (unchanged)</text>
+
+<!-- Attribution -->
+<text x="450" y="295" text-anchor="middle" font-size="9" font-style="italic" fill="#6b769c">PhysProof · session 661 · 2026-06-16 · both formulas kernel-checked (propext / Classical.choice / Quot.sound only)</text>
+</svg>
