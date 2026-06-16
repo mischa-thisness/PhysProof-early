@@ -315,7 +315,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-16T14:33:11-06:00 -->
+<!-- Last updated: 2026-06-16T14:56:55-06:00 -->
 
 ## Current Project State
 
@@ -346,13 +346,13 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       665 sessions
+       666 sessions
 
 ### Next Priority
-1. **General-`f` sesquilinearity** via simple-function density (named referent below)
-   — the next analytic brick.
-2. **Then Riesz-represent** `(x, y) ↦ ⟨x, f(A) y⟩` to recover bounded `f(A)`
-   off-diagonal — the terminal capstone (Reed & Simon §VII; multi-session).
-3. A cheap adjacent brick: `offDiagIntegral_add` (integrand additivity) under
-   per-measure `Integrable` hypotheses — free for bounded measurable `f` against the
-   finite `μ_v`.
+1. A **bounded-symbol corollary** of `offDiagIntegral_add` discharging the four
+   integrability pairs from `IsFiniteMeasure` + boundedness — makes the linearity
+   usable without eight hypotheses at every call site.
+2. **General-`f` sesquilinearity** (the s665 named blocker): the Jordan–von Neumann /
+   simple-function-density lift of the grounded sesquilinearity to all bounded Borel
+   `f`. Multi-session.
+3. **Riesz representation** `(x, y) ↦ ⟨x, f(A) y⟩ ↦ f(A)` — the terminal capstone.
