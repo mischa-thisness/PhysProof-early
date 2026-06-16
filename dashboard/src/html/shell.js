@@ -1534,6 +1534,83 @@ var PILLAR_COLORS = {
   riemann: "var(--coral)"
 };
 
+// Pillar-paper links surfaced under a node's title in the inspect panel.
+// SINGLE SOURCE OF TRUTH for the panel's "which paper to surface" set —
+// intentionally distinct from docs/pillar-criteria.json scope_paths (that file
+// is the release-audit scope, consumed by scripts/release-audit.py). The two
+// diverge by design: signed-riesz is a theorem-short with no pillar entry;
+// awareness / quantum-cyclic-universe have pillar entries but no panel link.
+// Drift between the two is guarded by scripts/check-pillar-links.py via an
+// allow-list, NOT by forcing a merge. The prefixes are matched against
+// node.file with indexOf (substring), so a node may surface several pillar
+// links; the array order here is the render order.
+// (NOTE: no backticks anywhere in this block — it lives inside the HTML_BODY
+// template literal, where a stray backtick would terminate the string.)
+var PILLAR_LINKS = [
+  { id: 'yang-mills', href: '/yang-mills', color: 'var(--accent,#8b6914)',
+    label: 'Yang-Mills Pillar Paper',
+    title: 'Open the Yang-Mills pillar paper (HTML, MathJax-rendered)',
+    tagline: 'the dependency graph this node sits in',
+    prefixes: ['Physics/QFT/', 'Targets/YangMillsMassGap', 'Targets/MassGapFromLattice', 'Targets/MassGapFromOS', 'Targets/ConstructiveProofChain', 'Targets/SpectralGapHierarchy', 'Targets/SpectralGapUndecidability', 'Foundations/InformationThermodynamics/', 'Foundations/Holography/', 'Foundations/Pregeometry/', 'Axioms/MathLibDebt'] },
+  { id: 'bootstrap', href: '/bootstrap', color: 'var(--green,#3fb950)',
+    label: 'Bootstrap Pillar Paper',
+    title: 'Open the Bootstrap pillar paper (Digital Physics / It from Bit, Compiled — HTML, MathJax-rendered)',
+    tagline: 'It from Bit, Compiled (30/31 green)',
+    prefixes: ['Foundations/ItFromBit/', 'Targets/ItFromBitBridge', 'Targets/DigitalPhysicsBootstrap', 'Targets/SpectralGapUndecidability', 'Foundations/Metatheory/Soundness', 'Foundations/ComputableAnalysis/NeuralGapDetection', 'Targets/NeuralVerification', 'Physics/Quantum/BellTheorem'] },
+  { id: 'gup', href: '/gup', color: 'var(--amber,#d29922)',
+    label: 'GUP Pillar Paper',
+    title: 'Open the GUP pillar paper (Grand Unified Proof: the Dependency Graph — HTML, MathJax-rendered)',
+    tagline: 'Grand Unified Proof, graph-and-capstone',
+    prefixes: ['Physics/GUT/', 'Targets/GrandUnification', 'Algebra/LieGroup/SOConnectivity'] },
+  { id: 'riemann', href: '/riemann', color: 'var(--red,#ff7b72)',
+    label: 'Riemann Pillar Paper',
+    title: 'Open the Riemann pillar paper (Berry-Keating spectral bridge as a Lean 4 dependency object — HTML, MathJax-rendered)',
+    tagline: 'Berry-Keating spectral bridge, 167 years on',
+    prefixes: ['Analysis/UnboundedOperator/', 'Analysis/PVMIntegration', 'Targets/RiemannHypothesis', 'Axioms/MathLibDebt'] },
+  { id: 'signed-riesz', href: '/signed-riesz', color: 'var(--cyan,#39c5cf)',
+    label: 'The Signed Riesz Representation Theorem: an 18-session in-house construction',
+    title: 'Open the theorem short (The Signed Riesz Representation Theorem: an 18-session in-house construction — HTML, MathJax-rendered)',
+    tagline: 'theorem short #1',
+    prefixes: ['Analysis/Measure/SignedRiesz'] }
+];
+
+// Pillars whose file scope matches this node's file (render order = array order).
+function matchPillars(file) {
+  var nf = String(file || '');
+  if (!nf) return [];
+  return PILLAR_LINKS.filter(function(p) {
+    return p.prefixes.some(function(pre) { return nf.indexOf(pre) >= 0; });
+  });
+}
+
+// One pillar-paper link row, byte-compatible with the former inline blocks.
+function pillarLinkHtml(p) {
+  return '<div style="margin:2px 0 6px;font-size:11px;color:var(--text2)">'
+    + '\u{1F4C4} '
+    + '<a href="' + p.href + '" target="_blank" rel="noopener" '
+    +    'style="color:' + p.color + ';border-bottom:1px dotted ' + p.color + ';text-decoration:none" '
+    +    'title="' + esc(p.title) + '">'
+    + esc(p.label)
+    + '</a>'
+    + ' <span style="color:var(--text3);font-size:10px">— ' + esc(p.tagline) + '</span>'
+    + '</div>';
+}
+
+// Collapse the deep-diagnostics block (Kolmogorov density, self-referential
+// physics metrics, integrity breakdown, audit findings, Mathlib imports) under
+// ONE "Diagnostics & metrics" disclosure, so the inspect panel opens to a
+// scannable core (identity → proof state → narrative → references) with the
+// meta/diagnostic detail one click away. Returns '' for empty input so no
+// empty disclosure is ever rendered. Inner sections that are themselves
+// <details> simply nest (valid + independently collapsible).
+function wrapDiagnostics(inner) {
+  if (!inner) return '';
+  return '<details class="detail-section" style="margin-top:10px;border-top:1px solid var(--border);padding-top:8px">'
+    + '<summary style="cursor:pointer;font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);outline:none;user-select:none">Diagnostics &amp; metrics</summary>'
+    + '<div style="margin-top:8px">' + inner + '</div>'
+    + '</details>';
+}
+
 // Path prefix → derived axes.
 // Order matters: most specific first.
 var SEMANTIC_PATH_RULES = [
@@ -9139,104 +9216,10 @@ function renderDetail() {
   // link to it under the title. Yang-Mills was the first pillar paper
   // at /yang-mills; Bootstrap (Digital Physics / It from Bit) is the
   // second at /bootstrap (session 448).
-  var _ymScopePrefixes = [
-    'Physics/QFT/',
-    'Targets/YangMillsMassGap',
-    'Targets/MassGapFromLattice',
-    'Targets/MassGapFromOS',
-    'Targets/ConstructiveProofChain',
-    'Targets/SpectralGapHierarchy',
-    'Targets/SpectralGapUndecidability',
-    'Foundations/InformationThermodynamics/',
-    'Foundations/Holography/',
-    'Foundations/Pregeometry/',
-    'Axioms/MathLibDebt' // the Clay axiom lives inline here
-  ];
-  var _bootstrapScopePrefixes = [
-    'Foundations/ItFromBit/',
-    'Targets/ItFromBitBridge',
-    'Targets/DigitalPhysicsBootstrap',
-    'Targets/SpectralGapUndecidability', // boundary lives here; shared with YM scope
-    'Foundations/Metatheory/Soundness',
-    'Foundations/ComputableAnalysis/NeuralGapDetection',
-    'Targets/NeuralVerification',
-    'Physics/Quantum/BellTheorem'
-  ];
-  var _gupScopePrefixes = [
-    'Physics/GUT/',
-    'Targets/GrandUnification',
-    'Algebra/LieGroup/SOConnectivity'
-  ];
-  var _riemannScopePrefixes = [
-    'Analysis/UnboundedOperator/',
-    'Analysis/PVMIntegration',
-    'Targets/RiemannHypothesis',
-    'Axioms/MathLibDebt' // Berry-Keating retirement plan lives here; shared with YM scope
-  ];
-  var _signedRieszScopePrefixes = [
-    'Analysis/Measure/SignedRiesz'
-  ];
-  var _nf = String(n.file || '');
-  var _isYMScope = _ymScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
-  var _isBootstrapScope = _bootstrapScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
-  var _isGUPScope = _gupScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
-  var _isRiemannScope = _riemannScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
-  var _isSignedRieszScope = _signedRieszScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
-  if (_isYMScope) {
-    html += '<div style="margin:2px 0 6px;font-size:11px;color:var(--text2)">'
-         +    '\u{1F4C4} '
-         +    '<a href="/yang-mills" target="_blank" rel="noopener" '
-         +       'style="color:var(--accent,#8b6914);border-bottom:1px dotted var(--accent,#8b6914);text-decoration:none" '
-         +       'title="Open the Yang-Mills pillar paper (HTML, MathJax-rendered)">'
-         +    'Yang-Mills Pillar Paper'
-         +    '</a>'
-         +    ' <span style="color:var(--text3);font-size:10px">— the dependency graph this node sits in</span>'
-         +  '</div>';
-  }
-  if (_isBootstrapScope) {
-    html += '<div style="margin:2px 0 6px;font-size:11px;color:var(--text2)">'
-         +    '\u{1F4C4} '
-         +    '<a href="/bootstrap" target="_blank" rel="noopener" '
-         +       'style="color:var(--green,#3fb950);border-bottom:1px dotted var(--green,#3fb950);text-decoration:none" '
-         +       'title="Open the Bootstrap pillar paper (Digital Physics / It from Bit, Compiled — HTML, MathJax-rendered)">'
-         +    'Bootstrap Pillar Paper'
-         +    '</a>'
-         +    ' <span style="color:var(--text3);font-size:10px">— It from Bit, Compiled (30/31 green)</span>'
-         +  '</div>';
-  }
-  if (_isGUPScope) {
-    html += '<div style="margin:2px 0 6px;font-size:11px;color:var(--text2)">'
-         +    '\u{1F4C4} '
-         +    '<a href="/gup" target="_blank" rel="noopener" '
-         +       'style="color:var(--amber,#d29922);border-bottom:1px dotted var(--amber,#d29922);text-decoration:none" '
-         +       'title="Open the GUP pillar paper (Grand Unified Proof: the Dependency Graph — HTML, MathJax-rendered)">'
-         +    'GUP Pillar Paper'
-         +    '</a>'
-         +    ' <span style="color:var(--text3);font-size:10px">— Grand Unified Proof, graph-and-capstone</span>'
-         +  '</div>';
-  }
-  if (_isRiemannScope) {
-    html += '<div style="margin:2px 0 6px;font-size:11px;color:var(--text2)">'
-         +    '\u{1F4C4} '
-         +    '<a href="/riemann" target="_blank" rel="noopener" '
-         +       'style="color:var(--red,#ff7b72);border-bottom:1px dotted var(--red,#ff7b72);text-decoration:none" '
-         +       'title="Open the Riemann pillar paper (Berry-Keating spectral bridge as a Lean 4 dependency object — HTML, MathJax-rendered)">'
-         +    'Riemann Pillar Paper'
-         +    '</a>'
-         +    ' <span style="color:var(--text3);font-size:10px">— Berry-Keating spectral bridge, 167 years on</span>'
-         +  '</div>';
-  }
-  if (_isSignedRieszScope) {
-    html += '<div style="margin:2px 0 6px;font-size:11px;color:var(--text2)">'
-         +    '\u{1F4C4} '
-         +    '<a href="/signed-riesz" target="_blank" rel="noopener" '
-         +       'style="color:var(--cyan,#39c5cf);border-bottom:1px dotted var(--cyan,#39c5cf);text-decoration:none" '
-         +       'title="Open the theorem short (The Signed Riesz Representation Theorem: an 18-session in-house construction — HTML, MathJax-rendered)">'
-         +    'The Signed Riesz Representation Theorem: an 18-session in-house construction'
-         +    '</a>'
-         +    ' <span style="color:var(--text3);font-size:10px">— theorem short #1</span>'
-         +  '</div>';
-  }
+  // Pillar-paper links — data-driven from module-scope PILLAR_LINKS (was five
+  // hardcoded prefix arrays + five near-identical HTML blocks). A node may sit
+  // in several pillars' scope; each matching link renders in array order.
+  matchPillars(n.file).forEach(function(p) { html += pillarLinkHtml(p); });
 
   // 2. Meta: status, difficulty, kind, sorrys, file — all inline
   html += '<div class="detail-meta">';
@@ -10586,7 +10569,7 @@ function renderDetail() {
   // html already contains: header + meta + warnings + conditional form + priority
   html += _secStateStrategy;           // open sorrys, critical path, deps, contagion, strategy journal/recs/calibration, evidence, replay
   html += _secContext;                  // narrative, claims, pipeline, bounds
-  html += _secDeep + _secMathlib;      // kolmogorov, physics, integrity, audit, mathlib
+  html += wrapDiagnostics(_secDeep + _secMathlib);  // collapsed "Diagnostics & metrics": kolmogorov, physics, integrity, audit, mathlib
   html += _secBottom;                  // references, millennium, hawking/confinement, stone
 
   html += '</div>';
