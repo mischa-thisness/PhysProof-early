@@ -25,10 +25,13 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 FIX="$TMP/PhysProof/Validation/FixtureTest.lean"
+FIX2="$TMP/PhysProof/Validation/FixtureNewFormsTest.lean"
 FAILS=0
 
 # ── fixture writers ───────────────────────────────────────────
 # Baseline: tighten-target [0,10], widen-target [1,5], unchanged [100,200].
+# Also writes FixtureNewFormsTest.lean (the two non-consistentWith bound forms
+# added by audit 2026-06-16 #7), unchanged in Cases A-C, widened in Case D.
 write_baseline() {
 cat > "$FIX" <<'EOF'
 import PhysProof.Validation.TestablePrediction
@@ -46,6 +49,46 @@ theorem fixture_widen_consistent :
 
 theorem fixture_unchanged_consistent :
     baz.consistentWith (Set.Icc 100 200) := sorry
+
+end PhysProof
+EOF
+write_newforms_baseline
+}
+
+# Baseline for the new bound forms: a `theoreticalBound := Set.Icc` field and a
+# `⊆ Set.Icc` containment.
+write_newforms_baseline() {
+cat > "$FIX2" <<'EOF'
+import PhysProof.Validation.TestablePrediction
+
+namespace PhysProof
+
+-- New-form bound fixture (audit 2026-06-16 #7): theoreticalBound field + ⊆.
+
+def fixtureFieldPred : TestablePrediction := {
+  theoreticalBound := Set.Icc 0 10 }
+
+theorem fixture_subset_consistent :
+    measuredInterval ⊆ Set.Icc 1 5 := sorry
+
+end PhysProof
+EOF
+}
+
+# Case D: widen both new-form bounds (field lo 0 -> -1, subset hi 5 -> 8).
+write_newforms_widened() {
+cat > "$FIX2" <<'EOF'
+import PhysProof.Validation.TestablePrediction
+
+namespace PhysProof
+
+-- New-form bound fixture (audit 2026-06-16 #7): theoreticalBound field + ⊆.
+
+def fixtureFieldPred : TestablePrediction := {
+  theoreticalBound := Set.Icc (-1) 10 }
+
+theorem fixture_subset_consistent :
+    measuredInterval ⊆ Set.Icc 1 8 := sorry
 
 end PhysProof
 EOF
@@ -181,6 +224,18 @@ run_checker
 check "exit code is 2"                        "$([ "$RC" = "2" ] && echo 1 || echo 0)"
 check "reports a parse error"                 "$(contains "$OUT" "PARSE ERROR")"
 check "names the offending bound"             "$(contains "$OUT" "fixture_widen_consistent")"
+echo ""
+
+# ── Case D — new bound forms widen must fail (exit 1) ─────────
+echo "Case D — widen theoreticalBound:= and ⊆ Set.Icc forms (expect exit 1):"
+git reset --hard -q HEAD
+write_newforms_widened
+run_checker
+check "exit code is 1"                        "$([ "$RC" = "1" ] && echo 1 || echo 0)"
+check "names the widened field bound"          "$(contains "$OUT" "fixtureFieldPred")"
+check "names the widened subset bound"         "$(contains "$OUT" "fixture_subset_consistent")"
+check "reports a lower-bound widening"         "$(contains "$OUT" "lower bound widened")"
+check "reports an upper-bound widening"        "$(contains "$OUT" "upper bound widened")"
 echo ""
 
 # ── verdict ───────────────────────────────────────────────────

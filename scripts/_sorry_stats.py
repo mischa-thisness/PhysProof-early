@@ -4,9 +4,17 @@
 Canonical semantics (mirrors scripts/sorry-scan.sh's db['stats'] block and
 what scripts/update-sorry.py has always written):
 
-  total    = number of OPEN entries (status not in done/vacuous)
-  done     = GENUINE done — status == 'done' AND not entry['vacuous']
-  vacuous  = done entries flagged vacuous (trivial/True — not real proofs)
+  total       = number of OPEN entries (status not in done/vacuous)
+  done        = PRESENT genuine done — status == 'done' AND not entry['vacuous']
+                AND the declaration still exists as a proof in the tree
+                (entry['provenance'] in present/unverifiable). This is the honest
+                published headline (audit 2026-06-16, #1).
+  done_historical = all non-vacuous done entries, incl. stale (write-once record)
+  vacuous     = done entries flagged vacuous (trivial/True — not real proofs)
+  provenance_census = per-bucket tally (present/axiomatized/vanished/missing/
+                unverifiable), recomputed here from the per-entry provenance tags
+                set by sorry-scan.sh, so a writer that only touches entries keeps
+                the census exact.
 
 The briefing composer and dashboard sync read .sorry-db['stats'] directly
 as source of truth, so any writer that recounts with different arithmetic
@@ -30,11 +38,28 @@ def recount_stats(db: dict) -> dict:
     done_entries = [s for s in sorrys if s.get('status') == 'done']
     vacuous_entries = [s for s in done_entries if s.get('vacuous')]
     genuine_done = [s for s in done_entries if not s.get('vacuous')]
+    # Present (provenance-verified) genuine done — the honest headline. A missing
+    # provenance tag (db not yet rescanned by sorry-scan.sh) is treated as present
+    # so this helper never silently shrinks the count on a half-migrated db.
+    present_done = [s for s in genuine_done
+                    if s.get('provenance') in (None, 'present', 'unverifiable')]
+    # Recompute the census from the per-entry tags when ANY done entry carries
+    # one; otherwise preserve the last census sorry-scan.sh wrote.
     old_stats = db.get('stats', {})
+    if any('provenance' in s for s in done_entries):
+        census = {'present': 0, 'axiomatized': 0, 'vanished': 0, 'missing': 0, 'unverifiable': 0}
+        for s in done_entries:
+            b = s.get('provenance')
+            if b in census:
+                census[b] += 1
+    else:
+        census = old_stats.get('provenance_census', {})
     db['stats'] = {
         'total': len(open_entries),
         'total_sorry_tokens': sum(s.get('sorry_count', 1) for s in open_entries),
-        'done': len(genuine_done),
+        'done': len(present_done),
+        'done_historical': len(genuine_done),
+        'provenance_census': census,
         'vacuous': len(vacuous_entries),
         'ready': len([s for s in sorrys if s.get('status') in ('open', 'ready')]),
         'blocked': len([s for s in sorrys if s.get('status') == 'blocked']),

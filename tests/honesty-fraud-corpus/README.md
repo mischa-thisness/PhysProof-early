@@ -5,9 +5,11 @@ what they claim to catch. The corpus is the unit-test surface for:
 
 - `scripts/detect-conditional-form.py`
 - `scripts/detect-axiom-discharge.py`
-- `scripts/detect-exfalso-vacuous.py`
+- `scripts/detect-exfalso-vacuous.py` (incl. per-finding **severity** assertion)
 - `scripts/detect-vacuous.py`
 - `scripts/detect-unused-hypothesis.py`
+- `scripts/detect-totalised-operator-axiom.py`
+- `scripts/tautology-audit.py`
 
 Run `make honesty-self-test` to execute the suite. The runner
 (`scripts/test-honesty-detectors.py`) invokes each detector with

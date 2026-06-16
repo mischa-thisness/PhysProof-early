@@ -58,6 +58,13 @@ def names_from_exfalso_vacuous(report):
     return {e["name"] for e in report.get("findings", [])}
 
 
+def severities_from_exfalso_vacuous(report):
+    """{name: severity} — classify-proof-kind's `vacuous` bucket is built from
+    ONLY exfalso findings with severity=='high', so a high->low regression must
+    fail this test even though the name is still flagged. (audit 2026-06-16, #5)"""
+    return {e["name"]: e.get("severity") for e in report.get("findings", [])}
+
+
 def names_from_vacuous(report):
     return {f["decl_name"] for f in report.get("findings", [])}
 
@@ -68,6 +75,10 @@ def names_from_unused_hypothesis(report):
 
 def names_from_totalised_axiom(report):
     return {e["axiom"] for e in report.get("findings", [])}
+
+
+def names_from_tautology(report):
+    return {f["decl_name"] for f in report.get("findings", [])}
 
 
 CORPUS_MANIFEST = [
@@ -96,22 +107,35 @@ CORPUS_MANIFEST = [
             "fraud_tactic_exact",
             "fraud_tactic_apply",
             "fraud_private_discharge",
+            "fraud_axiom_projection",
+            "fraud_axiom_eta",
         ],
         "expected_negative": [
             "clean_decide",
             "clean_mathlib_lemma",
+            "clean_hyp_projection",
+            "clean_eta_lemma",
         ],
     },
     {
         "detector": "exfalso-vacuous",
         "script": "detect-exfalso-vacuous.py",
         "extract_names": names_from_exfalso_vacuous,
+        "extract_severities": severities_from_exfalso_vacuous,
         "expected_positive": [
             "fraud_exfalso_high",
             "fraud_exfalso_low",
             "fraud_absurd_entry",
             "fraud_private_exfalso",
         ],
+        # The live `vacuous` headline keys on severity=='high'; pin it so a
+        # silent downgrade of the high case is caught. (audit 2026-06-16, #5)
+        "expected_severity": {
+            "fraud_exfalso_high": "high",
+            "fraud_exfalso_low": "low",
+            "fraud_absurd_entry": "low",
+            "fraud_private_exfalso": "low",
+        },
         "expected_negative": [
             "clean_direct_proof",
             "clean_late_exfalso",
@@ -158,6 +182,21 @@ CORPUS_MANIFEST = [
         "expected_negative": [
             "clean_combinatorial_identity",
             "clean_totalised_boundedness",
+        ],
+    },
+    {
+        "detector": "tautology",
+        "script": "tautology-audit.py",
+        "extract_names": names_from_tautology,
+        "expected_positive": [
+            "fraud_def_rfl",
+            "fraud_tautology_restates",
+            "fraud_trivial_existence",
+            "fraud_placeholder_dep",
+        ],
+        "expected_negative": [
+            "clean_real_arith",
+            "clean_modus_ponens",
         ],
     },
 ]
@@ -216,8 +255,24 @@ def evaluate_case(case):
     case_result["missing_positive"] = sorted(expected_pos - flagged)
     case_result["false_positive"] = sorted(flagged & expected_neg)
     case_result["flagged_count"] = len(flagged)
+
+    # Severity assertion (audit 2026-06-16, #5): a finding can stay flagged but
+    # have its severity silently downgraded, which drops it from a severity-keyed
+    # live headline (the `vacuous` bucket uses exfalso severity=='high'). Pin the
+    # severity of each named fixture so that regression fails here.
+    severity_mismatch = []
+    if case.get("expected_severity") and case.get("extract_severities"):
+        observed = case["extract_severities"](report)
+        for name, want in case["expected_severity"].items():
+            got = observed.get(name)
+            if got is not None and got != want:
+                severity_mismatch.append(f"{name}: expected {want}, got {got}")
+    case_result["severity_mismatch"] = severity_mismatch
+
     case_result["passed"] = (
-        not case_result["missing_positive"] and not case_result["false_positive"]
+        not case_result["missing_positive"]
+        and not case_result["false_positive"]
+        and not severity_mismatch
     )
     return case_result
 
@@ -276,6 +331,8 @@ def main():
                 print(f"          MISSING: {n}")
             for n in r["false_positive"]:
                 print(f"          FALSE+ : {n}")
+            for n in r.get("severity_mismatch", []):
+                print(f"          SEVERITY: {n}")
         print("=" * 64)
         print(f"Report: {os.path.relpath(REPORT_PATH, PROJECT_DIR)}")
 

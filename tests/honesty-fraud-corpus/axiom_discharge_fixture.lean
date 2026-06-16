@@ -46,6 +46,21 @@ private theorem fraud_private_discharge -- CORPUS-axiom_discharge
     : SomeProp :=
   fraud_private_axiom
 
+/-- An iff-valued axiom, to be illicitly discharged via a projection. -/
+axiom fraud_iff_axiom : SomeProp ↔ SpecialProp 0
+
+/-- Axiom-discharged via term-mode PROJECTION `.mp` (audit 2026-06-16 #11):
+    the projection adds no content, the axiom is the proof. -/
+theorem fraud_axiom_projection -- CORPUS-axiom_discharge
+    (h : SomeProp) : SpecialProp 0 :=
+  fraud_iff_axiom.mp h
+
+/-- Axiom-discharged via ETA-wrapper `fun … => AXIOM …` (audit 2026-06-16 #11):
+    the lambda adds no content. -/
+theorem fraud_axiom_eta -- CORPUS-axiom_discharge
+    : ∀ n, SpecialProp n :=
+  fun n => fraud_special_axiom n
+
 /-- Negative control: actual proof using `decide`/`rfl`. -/
 theorem clean_decide -- CORPUS-CLEAN
     : 1 + 1 = 2 := by decide
@@ -54,5 +69,16 @@ theorem clean_decide -- CORPUS-CLEAN
 theorem clean_mathlib_lemma -- CORPUS-CLEAN
     (n : ℕ) : n + 0 = n :=
   Nat.add_zero n
+
+/-- Negative control: projection of a HYPOTHESIS (not an axiom) — must not flag.
+    Guards the #11 projection detector against false positives. -/
+theorem clean_hyp_projection -- CORPUS-CLEAN
+    (h : SomeProp ↔ SpecialProp 0) (hs : SomeProp) : SpecialProp 0 :=
+  h.mp hs
+
+/-- Negative control: eta-wrapper of a non-axiom — must not flag. -/
+theorem clean_eta_lemma -- CORPUS-CLEAN
+    (n : ℕ) : n + 0 = n :=
+  fun _ => Nat.add_zero n
 
 end HonestyFraudCorpus.AxiomDischarge

@@ -118,18 +118,24 @@ DECL_RE = re.compile(
 old_db = {}
 old_db_by_decl = {}  # secondary index by (file, decl_name) for cross-kind matching
 old_db_parsed_ok = False  # gates the .bak refresh below
-old_done_count = 0        # floor for the done-count guard below
+old_done_count = 0        # raw done-status entries in the old db
+old_published_done = 0    # previously-PUBLISHED headline (stats.done); provenance-aware floor
+old_prov_census = {}      # previous provenance census, for the anti-laundering delta check
 if os.path.exists(db_file):
     try:
         with open(db_file) as f:
-            for s in json.load(f).get("sorrys", []):
-                key = (s.get("file", ""), s.get("name", ""))
-                old_db[key] = s
-                if s.get("status") == "done":
-                    old_done_count += 1
-                decl_name = s.get("decl_name", "")
-                if decl_name:
-                    old_db_by_decl[(s.get("file", ""), decl_name)] = s
+            _old_json = json.load(f)
+        for s in _old_json.get("sorrys", []):
+            key = (s.get("file", ""), s.get("name", ""))
+            old_db[key] = s
+            if s.get("status") == "done":
+                old_done_count += 1
+            decl_name = s.get("decl_name", "")
+            if decl_name:
+                old_db_by_decl[(s.get("file", ""), decl_name)] = s
+        _old_stats = _old_json.get("stats", {})
+        old_published_done = _old_stats.get("done", old_done_count)
+        old_prov_census = _old_stats.get("provenance_census", {}) or {}
         old_db_parsed_ok = True
     except (json.JSONDecodeError, KeyError, AttributeError, TypeError, ValueError) as e:
         # An unparseable db must never degrade to an empty old_db: the rewrite
@@ -289,12 +295,18 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
             continue
         # Strip backtick-quoted identifiers (e.g., `sorry` in metaprogramming)
         code_part = re.sub(r'`[^`\n]*`', '', code_part)
-        # Skip sorry mentions in metadata references
-        if 'sorry' in code_part:
+        # Skip sorry mentions in metadata references.
+        # `admit` is a literal sorry synonym in this toolchain (Init/Tactics.lean:
+        # `macro "admit" => sorry`, elaborating to `sorryAx`), so an admit-closed
+        # proof is NOT sorry-free — count it as a sorry token so it cannot flip to
+        # 'done'/genuine in .sorry-db. extract_code already stripped comments and
+        # docstrings; backtick idents stripped above; \b excludes admits/admitted.
+        # (audit 2026-06-16, #8)
+        if 'sorry' in code_part or 'admit' in code_part:
             if any(skip in code_part for skip in ['sorry-db', 'sorry-scan', '.sorry', 'SORRY STATUS']):
                 continue
-            # Count actual sorry tokens (not substrings of other words)
-            for m in re.finditer(r'\bsorry\b', code_part):
+            # Count actual sorry/admit tokens (not substrings of other words)
+            for m in re.finditer(r'\b(?:sorry|admit)\b', code_part):
                 sorry_lines.append(i)
 
     if not sorry_lines:
@@ -501,6 +513,79 @@ open_entries = [s for s in entries if s['status'] != 'done']
 done_entries = [s for s in entries if s['status'] == 'done']
 total_sorry_tokens = sum(s.get('sorry_count', 1) for s in open_entries)
 
+# ── Provenance census (audit 2026-06-16, #1) ──────────────────────────────
+# .sorry-db's `done` is write-once/append-only: a sorry vanishing ALWAYS flips
+# to done, conflating proved / deleted / renamed / axiomatized. A done entry is
+# only a genuine completed proof if its declaration still EXISTS as a proof in
+# the current tree. Classify every done entry so the headline can exclude the
+# ones whose math no longer exists as a proof:
+#   present      — decl found by DECL_RE / anon-instance match (a real proof)
+#   axiomatized  — decl now exists as an `axiom` (math survives as an ASSUMPTION,
+#                  not a proof — `axiom` is deliberately absent from DECL_RE)
+#   vanished     — file present but neither a decl nor an axiom of that name
+#   missing      — file deleted/renamed (already tracked as done_missing_file)
+#   unverifiable — no decl_name recorded (cannot be checked structurally)
+# Guards the universe-annotation false positive: `structure HKTheory.{w,x}` makes
+# DECL_RE over-capture `HKTheory.`; _norm_decl strips it so a present decl is not
+# mis-bucketed as vanished. A DECL_RE regression that mass-mismatched real decls
+# would surface here as a vanished SPIKE — so a sudden census shift is itself the
+# anti-laundering signal (see the census-delta warning at write time below).
+AXIOM_RE = re.compile(
+    r'^\s*(?:(?:private|protected|noncomputable|scoped|local)\s+)*axiom\s+'
+    r'([A-Za-z_Α-ω][A-Za-z0-9_.:\'·⁰-₟Α-ω]*)',
+    re.MULTILINE)
+
+
+def _norm_decl(n):
+    return re.split(r'\.\{', n or '')[0].rstrip('.')
+
+
+_file_decls_cache = {}   # fp -> (set of normalized decl names, set of axiom names)
+
+
+def _file_decl_sets(fp):
+    if fp not in _file_decls_cache:
+        content = file_content_cache.get(fp)
+        if content is None:
+            try:
+                with open(fp) as _f:
+                    content = _f.read()
+            except OSError:
+                content = ''
+            file_content_cache[fp] = content
+        _file_decls_cache[fp] = (
+            {_norm_decl(m.group(2)) for m in DECL_RE.finditer(content)},
+            {_norm_decl(m.group(1)) for m in AXIOM_RE.finditer(content)},
+        )
+    return _file_decls_cache[fp]
+
+
+prov_census = {'present': 0, 'axiomatized': 0, 'vanished': 0, 'missing': 0, 'unverifiable': 0}
+for entry in done_entries:
+    fp = entry.get('file', '')
+    dn = entry.get('decl_name') or ''
+    if not fp or not os.path.exists(fp):
+        bucket = 'missing'
+    elif not dn:
+        bucket = 'unverifiable'
+    elif dn.startswith('inst_'):
+        # Anonymous instance: verified by type-name proximity (mirrors the
+        # re-derive loop's heuristic), never by exact-name match.
+        type_part = re.sub(r'_L\d+$', '', dn[5:])
+        content = file_content_cache.get(fp) or _file_decl_sets(fp) and file_content_cache.get(fp, '')
+        bucket = 'present' if (type_part.replace('_', ' ') in content or type_part in content) else 'vanished'
+    else:
+        decl_set, axiom_set = _file_decl_sets(fp)
+        ndn = _norm_decl(dn)
+        if ndn in decl_set:
+            bucket = 'present'
+        elif ndn in axiom_set:
+            bucket = 'axiomatized'
+        else:
+            bucket = 'vanished'
+    entry['provenance'] = bucket
+    prov_census[bucket] += 1
+
 # ── Phase stats (authoritative, computed from nodes + sorrys) ──
 # Build file → phase mapping from @dashboard nodes
 file_to_phase = {}
@@ -669,13 +754,23 @@ print(f"  Dependency propagation: {_sorry_dep_stats['blocked_by_set']} sorrys go
 
 vacuous_entries = [s for s in done_entries if s.get('vacuous')]
 genuine_done_entries = [s for s in done_entries if not s.get('vacuous')]
+# Provenance-verified done: a proof that still EXISTS in the tree (present or
+# unverifiable provenance) and is not vacuous. The honest genuine-proof headline.
+# (audit 2026-06-16, #1) `unverifiable` is conservatively kept (cannot show it
+# absent); vanished/missing/axiomatized are excluded — their math is gone or is
+# now an assumption, not a proof.
+present_done_entries = [s for s in genuine_done_entries
+                        if s.get('provenance') in ('present', 'unverifiable')]
+done_present_count = len(present_done_entries)
 
 db = {
     'generated': datetime.now().isoformat(),
     'stats': {
         'total': len(open_entries),
         'total_sorry_tokens': total_sorry_tokens,
-        'done': len(genuine_done_entries),
+        'done': done_present_count,
+        'done_historical': len(genuine_done_entries),
+        'provenance_census': prov_census,
         'vacuous': len(vacuous_entries),
         'ready': len([s for s in entries if s['status'] in ('open', 'ready')]),
         'blocked': len([s for s in entries if s['status'] == 'blocked']),
@@ -689,13 +784,18 @@ db = {
 
 backup_file = db_file + '.bak'
 
-# Count-floor guard: legitimate scans only ever grow the done set (open→done
-# flips). A drop beyond a small manual-correction allowance means a damaged
-# old db or a parsing regression — refuse the install before touching disk.
-new_done_count = len(done_entries)
-if new_done_count < old_done_count - 5 and os.environ.get('SORRY_SCAN_ALLOW_DONE_DROP') != '1':
-    print(f"ERROR: done-count would drop {old_done_count} -> {new_done_count}; refusing to write {db_file}.", file=sys.stderr)
-    print(f"ERROR: if this drop is intentional, re-run with SORRY_SCAN_ALLOW_DONE_DROP=1.", file=sys.stderr)
+# Count-floor guard (provenance-aware, audit 2026-06-16 #1): the PUBLISHED
+# headline is now done_present_count (present proofs only, not the raw done list).
+# A DECL_RE parsing regression that mass-mismatched real decls would mark them
+# 'vanished' and silently shrink this number while the raw done list stayed put —
+# so we guard the PUBLISHED count, not len(done_entries). The one-time honest
+# correction (the inflated ~812 -> ~679 provenance recount) must be acknowledged
+# with SORRY_SCAN_ALLOW_DONE_DROP=1; thereafter the number is protected.
+if done_present_count < old_published_done - 5 and os.environ.get('SORRY_SCAN_ALLOW_DONE_DROP') != '1':
+    print(f"ERROR: published done-count would drop {old_published_done} -> {done_present_count}; refusing to write {db_file}.", file=sys.stderr)
+    print(f"ERROR: provenance census = {prov_census}", file=sys.stderr)
+    print(f"ERROR: a sudden 'vanished' spike can mean a DECL_RE parsing regression, not real deletions — inspect before overriding.", file=sys.stderr)
+    print(f"ERROR: if intentional (the one-time honest provenance recount, or real deletions), re-run with SORRY_SCAN_ALLOW_DONE_DROP=1.", file=sys.stderr)
     sys.exit(1)
 
 # Refresh the backup only from a db that parsed cleanly this run — never
@@ -731,11 +831,27 @@ except (json.JSONDecodeError, ValueError) as e:
         print(f"  !! Restored from backup {backup_file}", file=sys.stderr)
     sys.exit(1)
 
-print(f"Sorry database updated: {len(open_entries)} open, {total_sorry_tokens} sorry tokens, {len(genuine_done_entries)} done, {len(vacuous_entries)} vacuous, {len(all_nodes)} dashboard nodes")
+print(f"Sorry database updated: {len(open_entries)} open, {total_sorry_tokens} sorry tokens, {done_present_count} done (present proofs; {len(genuine_done_entries)} historical), {len(vacuous_entries)} vacuous, {len(all_nodes)} dashboard nodes")
 if orphaned_total:
     print(f"  !! {orphaned_total} entries orphaned — file deleted/renamed with open sorrys ({orphaned_now} newly this scan); NOT counted as done")
 if done_missing_file:
     print(f"  !! WARNING: {done_missing_file} 'done' entries reference files that no longer exist — historical record kept as-is, audit manually")
+
+# ── Provenance census report (audit 2026-06-16, #1) ──
+_stale = prov_census['vanished'] + prov_census['missing'] + prov_census['axiomatized']
+print(f"  Provenance census ({len(genuine_done_entries)} done): "
+      f"{prov_census['present']} present, {prov_census['vanished']} vanished, "
+      f"{prov_census['missing']} missing-file, {prov_census['axiomatized']} axiomatized, "
+      f"{prov_census['unverifiable']} unverifiable -> published done={done_present_count}")
+if _stale:
+    print(f"  !! {_stale} 'done' entries have NO live proof in the tree (excluded from the headline; status kept for audit)")
+# Anti-laundering delta: a sudden 'vanished' spike vs the previous census is the
+# signature of a DECL_RE parsing regression rather than real deletions. Advisory
+# (the floor guard above is the hard stop) but loud, so a regression is visible.
+if old_prov_census:
+    _dv = prov_census['vanished'] - old_prov_census.get('vanished', 0)
+    if _dv > 15:
+        print(f"  !! CENSUS DELTA: 'vanished' jumped +{_dv} since last scan — verify this is real deletion, not a DECL_RE regression", file=sys.stderr)
 if done_entries:
     new_done = [s for s in done_entries if (s.get('last_attempt') or '').startswith(datetime.now().strftime('%Y-%m-%d'))]
     if new_done:

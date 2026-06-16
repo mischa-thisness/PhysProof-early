@@ -187,6 +187,26 @@ def classify_discharge(proof, axiom_names):
     if first in axiom_names:
         return first
 
+    # Term-mode PROJECTION/ELIM discharge (audit 2026-06-16, #11): `AXIOM.mp h`,
+    # `AXIOM.1`, `AXIOM.symm`, `AXIOM.choose` — the projection adds no content,
+    # the axiom IS the proof. Only a FIXED set of known projection suffixes is
+    # stripped, so a genuinely namespaced axiom `Ns.foo_axiom` (whose name simply
+    # contains a dot) is NOT mis-split into a phantom projection.
+    proj = re.match(
+        r"@?(.+?)((?:\.(?:mp|mpr|symm|left|right|elim|out|val|"
+        r"choose|choose_spec|property|1|2))+)$",
+        first_tokens[0])
+    if proj and proj.group(1).lstrip("@") in axiom_names:
+        return proj.group(1).lstrip("@")
+
+    # Eta-wrapper discharge (audit 2026-06-16, #11): `fun x => AXIOM ...` — the
+    # lambda adds no content; the post-arrow head is the axiom. Conservative:
+    # the `[^=]*` binder scan stops at the first `=`, so a lambda binding an
+    # equality hypothesis is simply not matched (a miss, never a false flag).
+    eta = re.match(r"fun\b[^=]*=>\s*@?(\S+)", p)
+    if eta and eta.group(1).lstrip("@") in axiom_names:
+        return eta.group(1).lstrip("@")
+
     # Match `by exact NAME ...` or `by apply NAME ...` (single line)
     m = re.match(r"by\s+(exact|apply)\s+@?(\S+)", p)
     if m and m.group(2) in axiom_names:

@@ -193,8 +193,24 @@ RETIRE_QUALIFIERS = [
     r"\babandoned\b",
     r"\bintroduce\s+a\s+new\b",
     r"\bwhy\s+this\s+was\b",
+    # Copula-anchored removal verbs (audit 2026-06-16, #9): "was removed",
+    # "has been excised", "is in fact expunged" — honest historical narration of
+    # a retired/false axiom, NOT a live claim. Anchored to a copula so a bare
+    # "remove the axiom" TODO is not mistaken for completed retirement.
+    r"\b(?:was|were|been|is|are)\s+(?:in\s+fact\s+)?(?:removed|excised|expunged)\b",
 ]
-RETIRE_QUALIFIER_RES = [re.compile(p, re.I) for p in RETIRE_QUALIFIERS]
+# Anchored "discharged-to-a-theorem" retirement narration (audit 2026-06-16 #9):
+# "the s239 car_axiom WAS DISCHARGED to a genuine theorem". Checks 1/2 must read
+# this as honest history (so they don't false-flag the still-named axiom as a
+# live claim), but it is DELIBERATELY KEPT OUT of DISCHARGE_SUPPRESS below:
+# folding an anchored 'discharged' into the discharge-overclaim suppressor
+# (check 3) would let the stale "axiom-discharged against the four awareness
+# axioms" capstone fraud escape the OVERCLAIM detector. Hence a separate list.
+RETIRE_QUALIFIERS_DISCHARGE_SAFE = [
+    r"\b(?:was|were|been|is|are)\s+(?:in\s+fact\s+)?(?:axiom-)?discharged\s+(?:to|into)\b",
+]
+RETIRE_QUALIFIER_RES = [re.compile(p, re.I)
+                        for p in RETIRE_QUALIFIERS + RETIRE_QUALIFIERS_DISCHARGE_SAFE]
 
 # Meta-tokens that merely LOOK like axiom names: the `assert_not_axiom`
 # command, didactic placeholders ("exact some_axiom"). Never findings.

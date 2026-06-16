@@ -43,7 +43,12 @@ try:
     with open('.sorry-db') as f:
         s = json.load(f).get('stats', {})
     print(f\"- Open: {s.get('total', '?')}\")
-    print(f\"- Done: {s.get('done', '?')} (genuine proofs)\")
+    print(f\"- Done: {s.get('done', '?')} (genuine proofs, provenance-verified)\")
+    hist = s.get('done_historical')
+    cen = s.get('provenance_census', {}) or {}
+    stale = cen.get('vanished', 0) + cen.get('missing', 0) + cen.get('axiomatized', 0)
+    if hist is not None and stale:
+        print(f\"- Done (historical): {hist} — {stale} excluded as stale: {cen.get('vanished',0)} vanished, {cen.get('missing',0)} missing-file, {cen.get('axiomatized',0)} now-axiom (provenance recount 2026-06-16)\")
     print(f\"- Vacuous: {s.get('vacuous', 0)} (trivial/True — not real proofs)\")
     print(f\"- Ready: {s.get('ready', '?')}\")
     print(f\"- Blocked: {s.get('blocked', '?')}\")

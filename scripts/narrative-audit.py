@@ -69,8 +69,15 @@ _NUM_ALT = r"\d+|" + "|".join(k for k in NUM_WORDS if k != "no")
 _SORRY_N = re.compile(rf"\b({_NUM_ALT})\s+(?:[\w'\-]+\s+){{0,2}}?sorr(?:y|ies|ys)\b", re.I)
 _AXIOM_N = re.compile(rf"\b({_NUM_ALT})\s+(?:[\w'\-]+\s+){{0,2}}?axioms?\b", re.I)
 # Zero-ish phrasings without a leading number word.
-_SORRY_ZERO = re.compile(r"sorry-free|free of[\w\s]{0,18}?sorr(?:y|ies|ys)|without[\w\s]{0,15}?sorr(?:y|ies|ys)", re.I)
-_AXIOM_ZERO = re.compile(r"axiom-free|free of[\w\s]{0,18}?axioms?\b|without[\w\s]{0,15}?axioms?\b", re.I)
+# "axiom-clean"/"sorry-clean" are the project's OWN preferred phrasing for a
+# zero-local-axiom / zero-sorry file (4+ live narratives use "axiom-clean"). They
+# must trigger the same zero-claim → OVERCLAIM check as "axiom-free", else a file
+# that loses axiom-free status while keeping an "axiom-clean" narrative publishes
+# a false zero-axiom claim straight past the deploy gate. Safe because
+# actual_counts() counts only LOCAL `^axiom` decls, so "axiom-clean over the three
+# standard logical axioms" correctly maps to zero local axioms (audit 2026-06-16, #4).
+_SORRY_ZERO = re.compile(r"sorry-free|sorry-clean|free of[\w\s]{0,18}?sorr(?:y|ies|ys)|without[\w\s]{0,15}?sorr(?:y|ies|ys)", re.I)
+_AXIOM_ZERO = re.compile(r"axiom-free|axiom-clean|free of[\w\s]{0,18}?axioms?\b|without[\w\s]{0,15}?axioms?\b", re.I)
 _FULLY_PROVED = re.compile(r"\b(fully|completely)\s+(proved|proven|formali[sz]ed)\b", re.I)
 
 

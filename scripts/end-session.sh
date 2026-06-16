@@ -390,9 +390,16 @@ echo "    Proof-kind: $PKIND_OUT"
 # of them silently regresses tomorrow, the silent-findings count would still
 # report 0. Run each detector against the planted-fraud corpus in
 # tests/honesty-fraud-corpus/ and assert each fixture is correctly flagged.
-HONESTY_SELF_OUT=$(python3 scripts/test-honesty-detectors.py --quiet 2>/dev/null && echo "5/5 detectors pass" || echo "FAIL — see .honesty-self-test.json")
+HONESTY_SELF_OUT=$(python3 scripts/test-honesty-detectors.py --quiet 2>/dev/null && echo "detectors pass" || echo "FAIL — see .honesty-self-test.json")
 echo "    Honesty self-test: $HONESTY_SELF_OUT"
+# Set-e-safe flag (the `&& echo || echo` substitution above already exits 0).
+# Consumed by the truth-critical integrity gate below — a regressed fraud
+# detector must BLOCK commit+push, not merely emit a 'stuck' event and ride
+# through (the autonomous loop closes via this script, not `make test`).
+# (audit 2026-06-16, #2)
+HONESTY_SELF_FAIL=0
 if echo "$HONESTY_SELF_OUT" | grep -q "FAIL"; then
+    HONESTY_SELF_FAIL=1
     bash scripts/emit.sh stuck "honesty_self_test_fail" "test-honesty-detectors flagged a regression — see .honesty-self-test.json" 2>/dev/null || true
 fi
 
@@ -514,6 +521,19 @@ fi
 #     @[nolint] suppressions) stays warn-only via INTEGRITY_WARNINGS.
 INTEGRITY_WARNINGS=0
 INTEGRITY_CRITICAL=0
+
+# Honesty machinery self-test regression — truth-critical (audit 2026-06-16, #2).
+# A silently-regressed fraud detector would let real fraud pass as 'done' while
+# the live silent-findings count still reads 0. The corpus is green today, so
+# wiring this in fails nothing now; it arms the gate against a future regression.
+# Escape hatch ALLOW_HONESTY_SELFTEST_FAIL=1 (mirrors ALLOW_INTEGRITY_REGRESSION,
+# which also still works at the Phase-D guard).
+if [ "${HONESTY_SELF_FAIL:-0}" -gt 0 ] && [ "${ALLOW_HONESTY_SELFTEST_FAIL:-0}" != "1" ]; then
+    echo "  !! HONESTY SELF-TEST REGRESSION: a fraud detector failed its planted-fraud corpus"
+    echo "     (see .honesty-self-test.json — override: ALLOW_HONESTY_SELFTEST_FAIL=1)"
+    INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
+    INTEGRITY_CRITICAL=$((INTEGRITY_CRITICAL + 1))
+fi
 
 # Vacuous regression
 if [ "$BEFORE_VACUOUS" = "-1" ]; then
@@ -652,8 +672,20 @@ PID_GOV_META=$!
 wait $PID_GOV_STATE $PID_GOV_DIR $PID_GOV_META 2>/dev/null || true
 mkdir -p .state/cache 2>/dev/null || true
 cp "$TMPDIR_END/directive-audit-close.log" "$TMPDIR_END/meta-review-close.log" .state/cache/ 2>/dev/null || true
-DIR_VIOL=$(grep -cE 'VIOLAT|violation|_NOT_ HONOURED' "$TMPDIR_END/directive-audit-close.log" 2>/dev/null || true); DIR_VIOL=${DIR_VIOL:-0}
-META_DUE=$(grep -cE 'DRIFT|drift detected|CRITICAL' "$TMPDIR_END/meta-review-close.log" 2>/dev/null || true); META_DUE=${META_DUE:-0}
+# Count genuine directive violations from the JSON the run above wrote (audit
+# 2026-06-16, #10): the old grep matched 'VIOLAT|violation|_NOT_ HONOURED' —
+# tokens directive-audit.py's renderer never emits — so it always reported
+# 'clean' and the directive_violation emit below was unreachable dead code.
+DIR_VIOL=$(python3 -c 'import json
+try:
+    r = json.load(open(".directive-audit.json"))
+    print(sum(1 for x in r.get("results", []) if x.get("status") in ("fail", "error")))
+except Exception:
+    print(0)' 2>/dev/null || true); DIR_VIOL=${DIR_VIOL:-0}
+# Same dead-grep class (audit 2026-06-16, #10): meta-review emits "Drift
+# severity: **moderate**/**critical**", which the all-caps 'DRIFT|...|CRITICAL'
+# pattern never matched. Match the actual emitted severity line (case-insensitive).
+META_DUE=$(grep -ciE 'drift severity:\s*\**(moderate|critical)' "$TMPDIR_END/meta-review-close.log" 2>/dev/null || true); META_DUE=${META_DUE:-0}
 echo "    State snapshot: $(grep -m1 'Honest-count' "$TMPDIR_END/governance-state-close.log" 2>/dev/null || echo '(unavailable)')"
 echo "    Directive audit: $([ "$DIR_VIOL" -eq 0 ] && echo 'clean' || echo "$DIR_VIOL violation(s)")"
 echo "    Meta-review: $([ "$META_DUE" -eq 0 ] && echo 'no drift' || echo "$META_DUE drift finding(s)")"

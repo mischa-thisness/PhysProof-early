@@ -30,6 +30,10 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _lean_decl_re import AXIOM_RE            # noqa: E402  modifier-aware `axiom` census
+from _lean_comments import strip_comments_and_strings  # noqa: E402
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 LEAN_DIR = PROJECT_ROOT / "PhysProof"
 STRATIFICATION = PROJECT_ROOT / ".axiom-stratification.json"
@@ -57,17 +61,18 @@ def load_stratification() -> dict:
 def scan_fallback_axioms() -> list[dict]:
     """Direct-grep fallback when .axiom-stratification.json is missing."""
     axioms = []
-    axiom_re = re.compile(r'^\s*axiom\s+(\S+)', re.MULTILINE)
     for filepath in LEAN_DIR.rglob("*.lean"):
         rel = filepath.relative_to(PROJECT_ROOT)
         try:
             content = filepath.read_text(encoding="utf-8", errors="replace")
         except Exception:
             continue
-        for m in axiom_re.finditer(content):
+        # Canonical modifier-aware census (includes `private axiom`); strip
+        # comments so an `axiom` mentioned in prose is not declared. (#12)
+        for m in AXIOM_RE.finditer(strip_comments_and_strings(content)):
             line_num = content[:m.start()].count("\n") + 1
             axioms.append({
-                "name": m.group(1),
+                "name": m.group("name"),
                 "file": str(rel),
                 "line": line_num,
                 "level": None,
@@ -77,38 +82,43 @@ def scan_fallback_axioms() -> list[dict]:
 
 
 def count_usages(axiom_names: list[str]) -> dict:
-    """Count non-declaration references per axiom name."""
+    """Count non-declaration references per axiom name.
+
+    Fixed 2026-06-16 (#12): the old `^\\s*axiom` declaration regex missed every
+    `private axiom`, so a private axiom's own decl line was never recorded as a
+    declaration and self-counted as a usage — making all 40 private axioms
+    permanently "used" and the unused count implausibly 0. We now use the
+    canonical modifier-aware AXIOM_RE (which matches `private axiom`) and strip
+    comments + string literals before counting, so a name mentioned only in a
+    docstring no longer inflates the count. A dead axiom can finally surface.
+    """
     usages: dict = {n: 0 for n in axiom_names}
     declarations: dict = {n: set() for n in axiom_names}
-    # First pass: find declaration lines so we don't count them as usages.
-    axiom_re = re.compile(r'^\s*axiom\s+(\S+)', re.MULTILINE)
+    # strip_comments_and_strings is length-preserving (same-shape whitespace),
+    # so offsets computed on the stripped text are stable across both passes.
+    stripped_cache: dict = {}
     for filepath in LEAN_DIR.rglob("*.lean"):
         try:
-            content = filepath.read_text(encoding="utf-8", errors="replace")
+            raw = filepath.read_text(encoding="utf-8", errors="replace")
         except Exception:
             continue
-        for m in axiom_re.finditer(content):
-            name = m.group(1)
+        stripped_cache[str(filepath)] = strip_comments_and_strings(raw)
+    # First pass: find (modifier-aware) declaration lines so we don't count them.
+    for file_str, content in stripped_cache.items():
+        for m in AXIOM_RE.finditer(content):
+            name = m.group("name")
             if name in declarations:
-                declarations[name].add((str(filepath), m.start()))
-    # Second pass: count references in each file (skipping the declaration match).
-    for filepath in LEAN_DIR.rglob("*.lean"):
-        try:
-            content = filepath.read_text(encoding="utf-8", errors="replace")
-        except Exception:
-            continue
-        file_str = str(filepath)
+                declarations[name].add((file_str, m.start()))
+    # Second pass: count references (skipping the declaration line itself).
+    for file_str, content in stripped_cache.items():
         for name in axiom_names:
-            # Regex boundary: must not be preceded by letter/digit/./_/
+            # Boundary: not preceded by letter/digit/./_  and not followed by id char.
             pattern = re.compile(r'(?<![A-Za-z0-9_.])' + re.escape(name) + r'(?![A-Za-z0-9_])')
             for m in pattern.finditer(content):
-                # Skip the declaration location itself
                 if (file_str, m.start()) in declarations[name]:
                     continue
-                # Skip matches inside the `axiom <name>` signature line (names
-                # often reference sibling axioms in type signatures; those
-                # still count as usages, so only exclude the same-file
-                # declaration line itself).
+                # Exclude the same-file declaration signature line itself; a
+                # reference to a sibling axiom in a type signature still counts.
                 if any(file_str == d[0] and abs(m.start() - d[1]) < 10 for d in declarations[name]):
                     continue
                 usages[name] += 1

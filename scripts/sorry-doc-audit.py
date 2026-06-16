@@ -32,7 +32,12 @@ PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
 
 sys.path.insert(0, os.path.join(PROJECT_DIR, "scripts"))
-from _lean_comments import strip_block_comments  # noqa: E402
+# strip_comments_and_strings (not strip_block_comments): also blanks `--` line
+# comments AND string literals, so a `sorry`/`admit` token inside a string
+# literal or display label is not mis-counted as an undocumented sorry — the
+# divergence audit 2026-06-16 #13 flagged between this scanner and the
+# string-aware sorry-scan.sh. Both are length-preserving, so line numbers hold.
+from _lean_comments import strip_comments_and_strings as strip_block_comments  # noqa: E402
 
 # ItFromBit files MUST be computable
 COMPUTABLE_REQUIRED = [
@@ -94,11 +99,14 @@ def audit_sorry_docs(lean_dir):
         for i, line in enumerate(clean_lines):
             # Skip line comments
             code_part = line.split('--')[0] if '--' in line else line
-            if 'sorry' not in code_part:
+            # `admit` macro-expands to sorry (sorryAx) in this toolchain, so it is
+            # an (undocumented) sorry — count it too, keeping this scanner's notion
+            # of "a sorry" identical to sorry-scan.sh. (audit 2026-06-16, #8)
+            if 'sorry' not in code_part and 'admit' not in code_part:
                 continue
 
-            # Check for sorry keyword (not inside a string or name)
-            if not re.search(r'\bsorry\b', code_part):
+            # Check for sorry/admit keyword (not inside a string or name)
+            if not re.search(r'\b(?:sorry|admit)\b', code_part):
                 continue
 
             stats['total_sorrys'] += 1

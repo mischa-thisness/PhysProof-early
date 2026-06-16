@@ -304,10 +304,14 @@ def scan_file(filepath):
     return results
 
 
-def scan_all():
-    """Scan all Lean files."""
+def scan_all(scan_root=None):
+    """Scan all Lean files under scan_root (default: the PhysProof/ tree).
+
+    scan_root lets the honesty self-test point the detector at the planted-fraud
+    corpus (tests/honesty-fraud-corpus/) instead of the live tree. (audit
+    2026-06-16, #6)"""
     all_results = []
-    for root, _dirs, files in os.walk(LEAN_DIR):
+    for root, _dirs, files in os.walk(scan_root or LEAN_DIR):
         for fname in sorted(files):
             if not fname.endswith(".lean"):
                 continue
@@ -501,6 +505,8 @@ def main():
     parser.add_argument("--json", action="store_true", help="Machine-readable JSON output")
     parser.add_argument("--summary", action="store_true", help="Print counts only")
     parser.add_argument("--file", type=str, default=None, help="Scan a single file")
+    parser.add_argument("--root", type=str, default=None,
+                        help="Scan this directory instead of PhysProof/ (honesty self-test corpus)")
     args = parser.parse_args()
 
     if args.file:
@@ -509,7 +515,10 @@ def main():
             fpath = os.path.join(PROJECT_DIR, fpath)
         results = scan_file(fpath)
     else:
-        results = scan_all()
+        scan_root = args.root
+        if scan_root and not os.path.isabs(scan_root):
+            scan_root = os.path.join(PROJECT_DIR, scan_root)
+        results = scan_all(scan_root)
 
     if args.json:
         print_json(results)

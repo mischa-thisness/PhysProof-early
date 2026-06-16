@@ -74,8 +74,19 @@ DECL_RE = re.compile(
     r"(theorem|lemma|def|abbrev|instance|example)\b[ \t]*([^\s:({\[\]=]*)",
     re.M,
 )
-# The Lean bound form: `... .consistentWith (Set.Icc <lo> <hi>)`.
-BOUND_RE = re.compile(r"consistentWith\s*\(\s*Set\.Icc\b")
+# The Lean bound forms (audit 2026-06-16, #7). A pre-registered consistency
+# interval is written three ways across Validation/:
+#   1. `.consistentWith (Set.Icc lo hi)`     — the TestablePrediction method
+#   2. `theoreticalBound := Set.Icc lo hi`   — a structure field (BoussoBoundTest,
+#      CondensedMatterBenchmarks, UltimateLaptop, SpectralTest)
+#   3. `<interval> ⊆ Set.Icc lo hi`          — a containment claim (BoussoBoundTest)
+# All three end exactly at `Set.Icc`, so read_arg() reads (lo, hi) identically.
+# DELIBERATELY NOT `∈ Set.Icc`: membership appears in 22 non-pre-registered
+# contexts (derived-ratio sub-checks, falsifier HYPOTHESIS premises where the
+# widen/tighten honesty is inverted, negated non-membership) and would
+# false-positive this hard commit gate.
+BOUND_RE = re.compile(
+    r"(?:consistentWith\s*\(\s*|theoreticalBound\s*:=\s*|⊆\s*)Set\.Icc\b")
 # A Lean type ascription inside an endpoint, e.g. `(0 : ℝ)` or `(137 : ℚ)`.
 ASCRIPTION_RE = re.compile(r":\s*[^\s():/*^]+")
 

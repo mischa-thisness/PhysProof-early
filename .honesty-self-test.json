@@ -1,8 +1,8 @@
 {
-  "generated": "2026-06-16T15:23:49.788425+00:00",
+  "generated": "2026-06-16T17:02:43.027547+00:00",
   "corpus_dir": "tests/honesty-fraud-corpus",
-  "detectors_total": 6,
-  "detectors_passed": 6,
+  "detectors_total": 7,
+  "detectors_passed": 7,
   "detectors_failed": 0,
   "all_pass": true,
   "cases": [
@@ -22,7 +22,8 @@
       "missing_positive": [],
       "false_positive": [],
       "passed": true,
-      "flagged_count": 4
+      "flagged_count": 4,
+      "severity_mismatch": []
     },
     {
       "detector": "axiom-discharge",
@@ -32,16 +33,21 @@
         "fraud_term_with_args",
         "fraud_tactic_exact",
         "fraud_tactic_apply",
-        "fraud_private_discharge"
+        "fraud_private_discharge",
+        "fraud_axiom_projection",
+        "fraud_axiom_eta"
       ],
       "expected_negative": [
         "clean_decide",
-        "clean_mathlib_lemma"
+        "clean_mathlib_lemma",
+        "clean_hyp_projection",
+        "clean_eta_lemma"
       ],
       "missing_positive": [],
       "false_positive": [],
       "passed": true,
-      "flagged_count": 5
+      "flagged_count": 7,
+      "severity_mismatch": []
     },
     {
       "detector": "exfalso-vacuous",
@@ -59,7 +65,8 @@
       "missing_positive": [],
       "false_positive": [],
       "passed": true,
-      "flagged_count": 4
+      "flagged_count": 4,
+      "severity_mismatch": []
     },
     {
       "detector": "vacuous",
@@ -79,7 +86,8 @@
       "missing_positive": [],
       "false_positive": [],
       "passed": true,
-      "flagged_count": 7
+      "flagged_count": 9,
+      "severity_mismatch": []
     },
     {
       "detector": "unused-hypothesis",
@@ -95,7 +103,8 @@
       "missing_positive": [],
       "false_positive": [],
       "passed": true,
-      "flagged_count": 2
+      "flagged_count": 2,
+      "severity_mismatch": []
     },
     {
       "detector": "totalised-operator-axiom",
@@ -111,7 +120,27 @@
       "missing_positive": [],
       "false_positive": [],
       "passed": true,
-      "flagged_count": 2
+      "flagged_count": 2,
+      "severity_mismatch": []
+    },
+    {
+      "detector": "tautology",
+      "script": "tautology-audit.py",
+      "expected_positive": [
+        "fraud_def_rfl",
+        "fraud_tautology_restates",
+        "fraud_trivial_existence",
+        "fraud_placeholder_dep"
+      ],
+      "expected_negative": [
+        "clean_real_arith",
+        "clean_modus_ponens"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 7,
+      "severity_mismatch": []
     }
   ],
   "methodology": "Each detector is run with --root tests/honesty-fraud-corpus and its JSON output is matched against a manifest of expected positive (must-flag) and negative (must-not-flag) declaration names. The corpus is hand-curated planted fraud \u2014 if a detector no longer catches its assigned class, the regression surfaces here at session-end before letting new fraud through."

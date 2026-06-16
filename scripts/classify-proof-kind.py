@@ -141,6 +141,14 @@ def build_classifier():
         if status != "done":
             # Open/stuck/ready — status is authoritative
             return status
+        # Provenance gate (audit 2026-06-16, #1): a done entry whose declaration
+        # no longer exists as a proof in the current tree (vanished / missing /
+        # axiomatized) is NOT a genuine proof — bucket as 'stale', excluded from
+        # the headline. `provenance` is set by sorry-scan.sh; absent (None) on a
+        # not-yet-rescanned db, in which case we fall through (backward-compatible).
+        prov = entry.get("provenance")
+        if prov is not None and prov not in ("present", "unverifiable"):
+            return "stale"
         if name in vacuous:
             return "vacuous"
         # Existing `vacuous` tag from detect-vacuous.py
@@ -193,9 +201,17 @@ def main():
 
     counts = {
         "genuine": 0, "specified": 0, "axiom_discharged": 0, "vacuous": 0,
+        "stale": 0,
         "stuck": 0, "ready": 0, "blocked": 0, "open": 0, "other": 0,
     }
     bucketed = {k: [] for k in counts}
+    # Dedupe by FULL identity (file, decl_name, line) before bucketing (audit
+    # 2026-06-16, #3): duplicate done entries double-counted the headline
+    # (axiom_discharged read 76 vs 73 unique). NEVER dedupe by base name —
+    # killingForm_negative_definite (abstract vs concrete) and ~17 other base
+    # names are legitimately shared across files; identity keeps them distinct.
+    seen_identity = set()
+    duplicate_entries = 0
     for entry in db.get("sorrys", []):
         # Orphan task-markers (kind=="orphan", no source declaration — created
         # by `attempt-log --allow-orphan`) are not proofs and must never
@@ -205,6 +221,13 @@ def main():
         # own stats.done rollup.
         if entry.get("kind") == "orphan":
             continue
+        identity = (entry.get("file", ""),
+                    entry.get("decl_name") or entry.get("name", ""),
+                    entry.get("line"))
+        if identity in seen_identity:
+            duplicate_entries += 1
+            continue
+        seen_identity.add(identity)
         kind = classify(entry)
         entry["proof_kind"] = kind
         if kind in counts:
@@ -230,7 +253,15 @@ def main():
         "counts": counts,
         "total_declarations": sum(counts.values()),
         "honest_genuine_count": counts["genuine"],
-        "headline_done": counts["genuine"] + counts["specified"] + counts["axiom_discharged"] + counts["vacuous"],
+        # Headline "done" = live done entries that removed a real sorry: genuine +
+        # specified + axiom_discharged. Excludes vacuous (exfalso/True) AND stale
+        # (provenance vanished/missing/axiomatized) — both are reported separately.
+        # This matches .sorry-db stats.done (which also excludes vacuous + stale),
+        # so the consistency guard below is exact, not a fragile coincidence of
+        # offsetting orphan/vacuous counts. (audit 2026-06-16, #1 + #3)
+        "headline_done": counts["genuine"] + counts["specified"] + counts["axiom_discharged"],
+        "stale_excluded": counts["stale"],
+        "duplicate_entries_skipped": duplicate_entries,
         "silent_findings": {
             "specified": len(silent_specified),
             "axiom_discharged": len(silent_axiom_disc),
@@ -241,6 +272,7 @@ def main():
             "specified": "theorem in .conditional-form-report.json (proof projects hypotheses to conclusion)",
             "axiom_discharged": "proof body is a direct invocation of a project axiom",
             "vacuous": "exfalso-on-false-hypothesis or detect-vacuous True-conclusion pattern",
+            "stale": "done entry whose declaration no longer exists as a proof in the tree (provenance vanished/missing/axiomatized) — excluded from the headline",
             "genuine": "default: proof does actual work (or at least typechecks without the above red flags)",
         },
     }
@@ -253,15 +285,19 @@ def main():
               f"'detector_failures' in {os.path.relpath(SUMMARY_PATH, PROJECT_DIR)}",
               file=sys.stderr)
 
-    # Consistency guard (2026-05-20 audit): the classified headline_done
-    # (count of done-status declarations) must agree with .sorry-db's own
-    # stats.done rollup. Divergence means the stats block is stale or an
-    # orphan slipped in — surface it loudly rather than publish silently.
+    # Consistency guard (2026-05-20 audit; hardened 2026-06-16 #3): the
+    # classified headline_done (genuine+specified+axiom_discharged, deduped by
+    # full identity) must agree with .sorry-db's own stats.done rollup. Both now
+    # exclude vacuous + stale by the same definition, so an exact match is
+    # expected; divergence means a stale stats block, an undeduped duplicate, or
+    # a detector-report drift. Advisory only — never abort (cross-file
+    # same-base-name proofs are legitimate and must not redden the gate).
     stats_done = db.get("stats", {}).get("done")
     if stats_done is not None and stats_done != summary["headline_done"]:
         print(f"WARNING: .sorry-db stats.done ({stats_done}) != classified "
-              f"headline_done ({summary['headline_done']}) — stats block stale "
-              f"or orphan present; re-run sorry-scan.sh", file=sys.stderr)
+              f"headline_done ({summary['headline_done']}) — stats block stale, "
+              f"duplicate entry, or detector drift; re-run sorry-scan.sh "
+              f"(duplicates skipped this run: {duplicate_entries})", file=sys.stderr)
 
     with open(SUMMARY_PATH, "w") as fh:
         json.dump(summary, fh, indent=2)
@@ -278,10 +314,12 @@ def main():
     spec = counts["specified"]
     axd = counts["axiom_discharged"]
     vac = counts["vacuous"]
+    stale = counts["stale"]
+    headline_done = gen + spec + axd  # excludes vacuous + stale (matches stats.done)
 
     if args.summary:
-        headline = counts["genuine"] + counts["specified"] + counts["axiom_discharged"] + counts["vacuous"]
-        print(f"done (headline) = {headline}; genuine = {gen}; specified = {spec}; axiom_discharged = {axd}; vacuous = {vac}")
+        print(f"done (headline) = {headline_done}; genuine = {gen}; specified = {spec}; "
+              f"axiom_discharged = {axd}; vacuous = {vac}; stale = {stale}")
         return 0
 
     if args.markdown:
@@ -294,9 +332,10 @@ def main():
         print(f"| Specified | {spec} | {sil['specified']} | Conditional-form: hypotheses include the conclusion |")
         print(f"| Axiom-discharged | {axd} | {sil['axiom_discharged']} | Body is `some_axiom args` |")
         print(f"| Vacuous | {vac} | {sil['vacuous']} | Exfalso on false hypothesis or True-conclusion |")
+        print(f"| Stale | {stale} | — | Done entry whose decl no longer exists as a proof (vanished/missing/axiomatized) |")
         print(f"| Stuck | {counts['stuck']} | — | Open sorry marked stuck |")
         print("")
-        print(f"**Headline \"done\" in .sorry-db**: {gen + spec + axd + vac}")
+        print(f"**Headline \"done\" in .sorry-db**: {headline_done}  (genuine+specified+axiom_discharged; excl. vacuous+stale)")
         print(f"**Honest \"proved\"** (genuine only): {gen}")
         print(f"**Silent non-genuine** (not in sorry-db but detectable as fake): {sil['specified'] + sil['axiom_discharged'] + sil['vacuous']}")
         print(f"**Total declarations in sorry-db**: {total}")
@@ -306,18 +345,24 @@ def main():
     print("PROOF-KIND CLASSIFICATION")
     print("=" * 70)
     print(f"  Total declarations:    {total}")
-    print(f"  Headline \"done\":       {gen + spec + axd + vac}")
+    print(f"  Headline \"done\":       {headline_done}")
     print()
     print(f"  Genuine (real work):   {gen}")
     print(f"  Specified (conditional-form):   {spec}")
     print(f"  Axiom-discharged:      {axd}")
     print(f"  Vacuous:               {vac}")
+    print(f"  Stale (no live proof): {stale}")
     print(f"  Stuck:                 {counts['stuck']}")
     print(f"  Other:                 {counts['other']}")
+    if duplicate_entries:
+        print(f"  Duplicate entries skipped: {duplicate_entries}")
     print()
     if spec + axd + vac > 0:
         print(f"  Honest adjustment: {spec + axd + vac} of the 'done' count is not a real proof")
         print(f"    ({spec} repackage hypotheses, {axd} invoke an axiom, {vac} exfalso)")
+    if stale > 0:
+        print(f"  Stale exclusion: {stale} former 'done' entries have no live proof in the tree")
+        print(f"    (declaration vanished, file deleted, or converted to an axiom)")
     print("=" * 70)
     return 0
 
