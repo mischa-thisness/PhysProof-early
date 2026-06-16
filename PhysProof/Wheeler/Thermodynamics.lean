@@ -11,6 +11,7 @@ ref: Wheeler metaphor 7; Margolus-Levitin (1998); Landauer (1961); Bekenstein (1
 links:
   - Margolus-Levitin theorem (Wikipedia) | https://en.wikipedia.org/wiki/Margolus%E2%80%93Levitin_theorem | wiki
   - Limits of computation (Wikipedia) | https://en.wikipedia.org/wiki/Limits_of_computation | wiki
+  - Wheeler 1990: Information, Physics, Quantum — The Search for Links (in Zurek, ed.) | https://philpapers.org/rec/WHEIPQ | paper
 integrity: 100
 findings: 0
 contagion: 0

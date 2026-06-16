@@ -11,6 +11,7 @@ ref: Wheeler "It from Bit" (1990); Sheffer 1913 (NAND completeness); metaphors 8
 links:
   - Sheffer stroke / NAND (Wikipedia) | https://en.wikipedia.org/wiki/Sheffer_stroke | wiki
   - Functional completeness (Wikipedia) | https://en.wikipedia.org/wiki/Functional_completeness | wiki
+  - Wheeler 1990: Information, Physics, Quantum — The Search for Links (in Zurek, ed.) | https://philpapers.org/rec/WHEIPQ | paper
 integrity: 100
 findings: 0
 contagion: 0

@@ -10,6 +10,7 @@ relevance: This file is where the honest-count discipline meets Wheeler's list. 
 ref: Wheeler (c.1980) all 48 metaphors; session-247 honest-count framework; RevElephantTaxonomy pattern
 links:
   - Honest-count framework (witness depth) | docs/WITNESS-DEPTH.md | doc
+  - Wheeler 1990: Information, Physics, Quantum — The Search for Links (in Zurek, ed.) | https://philpapers.org/rec/WHEIPQ | paper
 integrity: 100
 findings: 0
 contagion: 0

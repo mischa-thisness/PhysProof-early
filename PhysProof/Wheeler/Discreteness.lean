@@ -11,6 +11,7 @@ ref: Wheeler metaphors 14–15, 28, 30, 46; Zuse "Rechnender Raum"; Poincaré re
 links:
   - Cellular automaton (Wikipedia) | https://en.wikipedia.org/wiki/Cellular_automaton | wiki
   - Poincaré recurrence theorem (Wikipedia) | https://en.wikipedia.org/wiki/Poincar%C3%A9_recurrence_theorem | wiki
+  - Wheeler 1990: Information, Physics, Quantum — The Search for Links (in Zurek, ed.) | https://philpapers.org/rec/WHEIPQ | paper
 integrity: 100
 findings: 0
 contagion: 0

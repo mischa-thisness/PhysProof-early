@@ -11,6 +11,7 @@ ref: Wheeler (c.1980) metaphors 1–7, 13; von Neumann vs dataflow architectures
 links:
   - Turing machine (Wikipedia) | https://en.wikipedia.org/wiki/Turing_machine | wiki
   - Parallel computing (Wikipedia) | https://en.wikipedia.org/wiki/Parallel_computing | wiki
+  - Wheeler 1990: Information, Physics, Quantum — The Search for Links (in Zurek, ed.) | https://philpapers.org/rec/WHEIPQ | paper
 integrity: 100
 findings: 0
 contagion: 0

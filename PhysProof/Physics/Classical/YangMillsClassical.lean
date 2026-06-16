@@ -86,6 +86,7 @@ links:
   - Yang-Mills equations (nLab) | https://ncatlab.org/nlab/show/Yang-Mills+equation | wiki
   - Peskin & Schroeder, QFT | https://doi.org/10.1201/9780429503559 | textbook
   - Mathlib: Finset.sum | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Group/Finset.html | mathlib
+  - Yang & Mills 1954: Conservation of isotopic spin and isotopic gauge invariance | https://doi.org/10.1103/PhysRev.96.191 | paper
 -/
 
 /- REFERENCES

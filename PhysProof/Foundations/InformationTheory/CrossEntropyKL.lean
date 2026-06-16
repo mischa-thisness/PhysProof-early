@@ -17,6 +17,7 @@ links:
   - Kullback–Leibler divergence (Wikipedia) | https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence | wiki
   - Compression Is Intelligence, Compiled (paper) | https://physproof.thisness.us/compression-intelligence | paper
   - 3Blue1Brown, Reinventing Entropy (video) | https://www.youtube.com/watch?v=l6DKRf-fAAM | video
+  - Kullback & Leibler 1951: On Information and Sufficiency | https://doi.org/10.1214/aoms/1177729694 | paper
 integrity: 100
 findings: 0
 contagion: 0

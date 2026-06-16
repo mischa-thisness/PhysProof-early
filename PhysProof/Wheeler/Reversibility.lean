@@ -11,6 +11,7 @@ ref: Wheeler metaphors 16, 22, 35, 36; Fredkin-Toffoli "Conservative Logic" (198
 links:
   - Reversible computing (Wikipedia) | https://en.wikipedia.org/wiki/Reversible_computing | wiki
   - Bijection / pigeonhole on finite sets | https://en.wikipedia.org/wiki/Pigeonhole_principle | wiki
+  - Wheeler 1990: Information, Physics, Quantum — The Search for Links (in Zurek, ed.) | https://philpapers.org/rec/WHEIPQ | paper
 integrity: 100
 findings: 0
 contagion: 0

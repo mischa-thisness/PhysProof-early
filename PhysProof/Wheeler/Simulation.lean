@@ -11,6 +11,7 @@ ref: Wheeler metaphors 10,12,17,18,19,20,26,29,38,39,43; Deutsch 1985 (Church-Tu
 links:
   - Church-Turing-Deutsch principle (Wikipedia) | https://en.wikipedia.org/wiki/Church%E2%80%93Turing%E2%80%93Deutsch_principle | wiki
   - Simulation hypothesis (Wikipedia) | https://en.wikipedia.org/wiki/Simulation_hypothesis | wiki
+  - Wheeler 1990: Information, Physics, Quantum — The Search for Links (in Zurek, ed.) | https://philpapers.org/rec/WHEIPQ | paper
 integrity: 100
 findings: 0
 contagion: 0

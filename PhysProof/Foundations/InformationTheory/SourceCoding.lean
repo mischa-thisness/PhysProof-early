@@ -17,6 +17,7 @@ links:
   - Shannon–Fano coding (Wikipedia) | https://en.wikipedia.org/wiki/Shannon%E2%80%93Fano_coding | wiki
   - Compression Is Intelligence, Compiled (paper) | https://physproof.thisness.us/compression-intelligence | paper
   - 3Blue1Brown, Reinventing Entropy (video) | https://www.youtube.com/watch?v=l6DKRf-fAAM | video
+  - Shannon 1948: A Mathematical Theory of Communication | https://doi.org/10.1002/j.1538-7305.1948.tb01338.x | paper
 integrity: 100
 findings: 0
 contagion: 0

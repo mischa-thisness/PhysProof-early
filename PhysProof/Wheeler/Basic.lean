@@ -11,6 +11,7 @@ ref: Wheeler (c.1980), "The Universe as a Computer: Possible Meanings of the Met
 links:
   - It from Bit / Information, Physics, Quantum (Wheeler 1989) | https://en.wikipedia.org/wiki/John_Archibald_Wheeler | wiki
   - Digital physics (Wikipedia) | https://en.wikipedia.org/wiki/Digital_physics | wiki
+  - Wheeler 1990: Information, Physics, Quantum — The Search for Links (in Zurek, ed.) | https://philpapers.org/rec/WHEIPQ | paper
 integrity: 100
 findings: 0
 contagion: 0
