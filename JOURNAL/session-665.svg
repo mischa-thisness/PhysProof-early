@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,'SF Mono',Menlo,monospace">
+  <defs>
+    <radialGradient id="bg665" cx="38%" cy="34%" r="85%">
+      <stop offset="0%" stop-color="#101a2e"/>
+      <stop offset="100%" stop-color="#070a14"/>
+    </radialGradient>
+    <linearGradient id="amp665" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7ee0c8"/>
+      <stop offset="100%" stop-color="#6aa8ff"/>
+    </linearGradient>
+    <marker id="ah665" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#9fb4d8"/>
+    </marker>
+    <marker id="ahA665" markerWidth="9" markerHeight="9" refX="6.5" refY="3.2" orient="auto">
+      <path d="M0,0 L6.5,3.2 L0,6.4 Z" fill="#7ee0c8"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg665)"/>
+
+  <!-- ===== TITLE BAND (y < 50) ===== -->
+  <text x="40" y="32" fill="#e8eefc" font-size="16" font-weight="600">Session 665 · the off-diagonal spectral integral   ∫ f dμₓ,ᵧ</text>
+
+  <!-- ===== ART BAND (60 < y < 225) ===== -->
+  <!-- four shifted-state POSITIVE measures (Born probabilities, ≥0), iᵏ-weighted -->
+  <g>
+    <rect x="24" y="84"  width="12" height="11" fill="none" stroke="#5a8e88" stroke-width="1.1"/>
+    <rect x="24" y="114" width="12" height="11" fill="none" stroke="#5a8e88" stroke-width="1.1"/>
+    <rect x="24" y="144" width="12" height="11" fill="none" stroke="#5a8e88" stroke-width="1.1"/>
+    <rect x="24" y="174" width="12" height="11" fill="none" stroke="#5a8e88" stroke-width="1.1"/>
+  </g>
+  <text x="46" y="94"  fill="#9ec4ff" font-size="12">+1 · ‖E(x+y)·‖²</text>
+  <text x="46" y="124" fill="#c9a6ff" font-size="12">+i · ‖E(x+iy)·‖²</text>
+  <text x="46" y="154" fill="#9ec4ff" font-size="12">−1 · ‖E(x−y)·‖²</text>
+  <text x="46" y="184" fill="#c9a6ff" font-size="12">−i · ‖E(x−iy)·‖²</text>
+
+  <!-- spokes converging into the complex amplitude -->
+  <line x1="210" y1="90"  x2="338" y2="132" stroke="#3d5072" stroke-width="1.3" marker-end="url(#ah665)"/>
+  <line x1="216" y1="120" x2="338" y2="137" stroke="#3d5072" stroke-width="1.3" marker-end="url(#ah665)"/>
+  <line x1="210" y1="150" x2="338" y2="142" stroke="#3d5072" stroke-width="1.3" marker-end="url(#ah665)"/>
+  <line x1="210" y1="180" x2="338" y2="148" stroke="#3d5072" stroke-width="1.3" marker-end="url(#ah665)"/>
+
+  <!-- central node: recovered COMPLEX amplitude, phase restored -->
+  <circle cx="382" cy="140" r="44" fill="#0b1426" stroke="#33486c" stroke-width="1.3"/>
+  <line x1="340" y1="140" x2="424" y2="140" stroke="#2c3e5e" stroke-width="1"/>
+  <line x1="382" y1="182" x2="382" y2="98" stroke="#2c3e5e" stroke-width="1"/>
+  <line x1="382" y1="140" x2="411" y2="118" stroke="url(#amp665)" stroke-width="3" marker-end="url(#ahA665)"/>
+  <path d="M398,140 A16,16 0 0,0 393,128" fill="none" stroke="#7ee0c8" stroke-width="1.2"/>
+  <text x="438" y="132" fill="#7ee0c8" font-size="13" font-weight="600">⟨x, E(S) y⟩</text>
+  <text x="438" y="150" fill="#6f86ad" font-size="10.5">phase recovered</text>
+
+  <!-- divider -->
+  <line x1="540" y1="70" x2="540" y2="214" stroke="#1b2740" stroke-width="1"/>
+
+  <!-- right: the indicator bit-gate over an energy band -->
+  <text x="572" y="92" fill="#9ec4ff" font-size="12">1_S(λ)  =  bit gate</text>
+  <path d="M575,118 H660 V100 H716 V118 H856" fill="none" stroke="#9ec4ff" stroke-width="1.6"/>
+  <rect x="660" y="150" width="56" height="40" fill="#1c3a4a" stroke="#5fd3c0" stroke-width="1.4" opacity="0.85"/>
+  <text x="688" y="142" fill="#7ee0c8" font-size="12" text-anchor="middle">band S</text>
+  <line x1="568" y1="192" x2="858" y2="192" stroke="#3a4d70" stroke-width="1.4"/>
+  <text x="800" y="210" fill="#6f86ad" font-size="11">energy λ</text>
+
+  <!-- ===== METRICS BAND (235 < y < 278) ===== -->
+  <text x="450" y="252" fill="#e8eefc" font-size="13" font-weight="600" text-anchor="middle">∫ 1_S dμₓ,ᵧ  =  ⟨x, E(S) y⟩      keystone · the integral IS ∫·dμₓ,ᵧ · axiom-clean</text>
+
+  <!-- ===== ATTRIBUTION BAND (y > 285) ===== -->
+  <text x="40" y="295" fill="#6f86ad" font-size="10.5">four positive Born measures, polarized by the fourth roots of unity, recover one complex amplitude   ·   ∫f dμₓ,ᵧ = ¼ Σ iᵏ ∫f dμ(x+iᵏy)</text>
+</svg>

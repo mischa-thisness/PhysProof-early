@@ -105,6 +105,7 @@ PAPER: [Reed & Simon, Methods of Modern Mathematical Physics Vol. I: Functional 
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.MeasureTheory.Measure.Complex
+import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -1269,6 +1270,148 @@ instance scalarPVMMeasure_isFiniteMeasure (E : ProjectionValuedMeasure H) (x : H
     rw [scalarPVMMeasure_univ]
     exact ENNReal.ofReal_lt_top
 
+/-! ### The off-diagonal spectral integral `∫ f dμ_{x,y}`
+
+With `offDiagComplexMeasure` (`μ_{x,y}`) packaged as a literal `ComplexMeasure ℝ`, the
+next layer of the off-diagonal arc is the *integral* against it: the off-diagonal
+functional calculus `⟨x, f(A) y⟩ = ∫ f dμ_{x,y}` for a bounded Borel symbol `f`.
+
+Mathlib's Bochner integral `∫ f ∂μ` is defined against **positive** measures only;
+there is no integration theory for complex/vector measures. The honest construction —
+and the textbook one (Reed & Simon §VII) — is therefore the **complex polarisation of
+four ordinary Bochner integrals** against the four positive diagonal measures
+`μ_{x±y}`, `μ_{x±iy}`, mirroring `scalarPVMMeasure_polarization` one level up
+(`set ↦ integral`). The keystone `offDiagIntegral_indicator` then certifies that this
+polarised integral genuinely *is* `∫ · dμ_{x,y}`: on an indicator `1_S` it returns
+`⟨x, E(S) y⟩ = offDiagComplexMeasure E x y S`.
+
+Sesquilinearity in `(x, y)` for a *general* bounded Borel `f` is the genuinely hard
+analytic step: `v ↦ ∫ f dμ_v` is a **quadratic** functional (`μ_{c•x} = ‖c‖² μ_x`,
+parallelogram), so its polarisation is sesquilinear only via the Jordan–von Neumann
+argument / simple-function density (lift the per-band `inner_proj_pair_add` through the
+integral). It is proved here at the **grounded** indicator level
+(`offDiagIntegral_indicator_add_right`/`_smul_right`/`_conj_symm`); the general-`f` lift
+is the named next brick. Charter Layer 1 (in-house spectral theory). -/
+
+/-- The **off-diagonal spectral integral** `∫ f dμ_{x,y}`, defined as the complex
+polarisation of the four diagonal Bochner integrals of `f` against the scalar spectral
+measures of the shifted states `x ± y`, `x ± i y`:
+  `∫ f dμ_{x,y} := (∫ f dμ_{x+y} − ∫ f dμ_{x−y} + (∫ f dμ_{x−iy} − ∫ f dμ_{x+iy})·i) / 4`.
+
+This is the integral the off-diagonal functional calculus `⟨x, f(A) y⟩` is built from.
+Because Mathlib integrates only against positive measures, the off-diagonal complex
+measure `μ_{x,y}` (= `offDiagComplexMeasure E x y`) is integrated *through* its
+polarisation into the four positive diagonal measures, exactly as
+`scalarPVMMeasure_polarization` expresses `⟨x, E(S) y⟩` through the four `μ_v(S)`.
+Charter Layer 1 (in-house spectral theory). -/
+noncomputable def offDiagIntegral (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (x y : H) :
+    ℂ :=
+  ((∫ t, f t ∂(scalarPVMMeasure E (x + y))) - (∫ t, f t ∂(scalarPVMMeasure E (x - y)))
+      + ((∫ t, f t ∂(scalarPVMMeasure E (x - Complex.I • y)))
+          - (∫ t, f t ∂(scalarPVMMeasure E (x + Complex.I • y)))) * Complex.I) / 4
+
+/-- **Keystone: the off-diagonal integral integrates against `μ_{x,y}`.**
+
+On the indicator `1_S` of a measurable band `S`, the off-diagonal spectral integral
+returns exactly the off-diagonal expectation `⟨x, E(S) y⟩`:
+  `∫ 1_S dμ_{x,y} = ⟨x, E(S) y⟩`.
+
+This certifies that `offDiagIntegral` genuinely *is* `∫ · dμ_{x,y}` — it agrees with the
+complex measure `offDiagComplexMeasure` on the indicators the integral is built from.
+Each diagonal integral collapses to `(μ_v S).toReal` by `integral_indicator_const`, and
+the polarised combination is then exactly `scalarPVMMeasure_polarization`. Charter
+Layer 1 (in-house spectral theory). -/
+theorem offDiagIntegral_indicator (E : ProjectionValuedMeasure H) (x y : H)
+    {S : Set ℝ} (hS : MeasurableSet S) :
+    offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) x y =
+    @inner ℂ H _ x ((E.proj S).toClm y) := by
+  have hint : ∀ v : H,
+      (∫ t, S.indicator (fun _ => (1 : ℂ)) t ∂(scalarPVMMeasure E v))
+        = ((scalarPVMMeasure E v S).toReal : ℂ) := by
+    intro v
+    rw [integral_indicator_const (1 : ℂ) hS, MeasureTheory.measureReal_def]
+    show (((scalarPVMMeasure E v) S).toReal • (1 : ℂ)) =
+      (((scalarPVMMeasure E v) S).toReal : ℂ)
+    simp [RCLike.real_smul_eq_coe_mul]
+  simp only [offDiagIntegral, hint]
+  exact (scalarPVMMeasure_polarization E x y S hS).symm
+
+/-- The off-diagonal integral on an indicator equals the complex measure
+`offDiagComplexMeasure E x y` on that band — the explicit `integral ↔ measure` bridge. -/
+theorem offDiagIntegral_indicator_eq_measure (E : ProjectionValuedMeasure H) (x y : H)
+    {S : Set ℝ} (hS : MeasurableSet S) :
+    offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) x y =
+    offDiagComplexMeasure E x y S := by
+  rw [offDiagIntegral_indicator E x y hS, offDiagComplexMeasure_apply E x y hS]
+
+/-- The off-diagonal spectral integral is ℂ-homogeneous in the symbol `f`:
+  `∫ (c • f) dμ_{x,y} = c • ∫ f dμ_{x,y}`. Immediate from `integral_smul` on each of the
+  four diagonal integrals (no integrability hypothesis needed). -/
+theorem offDiagIntegral_smul (E : ProjectionValuedMeasure H) (c : ℂ) (f : ℝ → ℂ)
+    (x y : H) :
+    offDiagIntegral E (fun t => c • f t) x y = c • offDiagIntegral E f x y := by
+  simp only [offDiagIntegral]
+  rw [integral_smul c f, integral_smul c f, integral_smul c f, integral_smul c f]
+  simp only [smul_eq_mul]
+  ring
+
+/-- The off-diagonal spectral integral of the zero symbol is `0`. -/
+theorem offDiagIntegral_zero (E : ProjectionValuedMeasure H) (x y : H) :
+    offDiagIntegral E (fun _ => (0 : ℂ)) x y = 0 := by
+  unfold offDiagIntegral
+  simp [integral_zero]
+
+/-- **Additivity in the right state `y`** of the grounded (indicator) off-diagonal
+integral — the linear slot. From the keystone + linearity of `E(S)` and of the inner
+product's right argument. -/
+theorem offDiagIntegral_indicator_add_right (E : ProjectionValuedMeasure H)
+    (x y₁ y₂ : H) {S : Set ℝ} (hS : MeasurableSet S) :
+    offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) x (y₁ + y₂) =
+    offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) x y₁ +
+    offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) x y₂ := by
+  rw [offDiagIntegral_indicator E x (y₁ + y₂) hS, offDiagIntegral_indicator E x y₁ hS,
+      offDiagIntegral_indicator E x y₂ hS, map_add, inner_add_right]
+
+/-- **ℂ-homogeneity in the right state `y`** (the linear slot) of the grounded
+off-diagonal integral. From the keystone + `map_smul` + `inner_smul_right`. -/
+theorem offDiagIntegral_indicator_smul_right (E : ProjectionValuedMeasure H)
+    (c : ℂ) (x y : H) {S : Set ℝ} (hS : MeasurableSet S) :
+    offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) x (c • y) =
+    c • offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) x y := by
+  rw [offDiagIntegral_indicator E x (c • y) hS, offDiagIntegral_indicator E x y hS,
+      map_smul, inner_smul_right, smul_eq_mul]
+
+/-- **Hermitian (conjugate) symmetry** of the grounded off-diagonal integral: swapping
+the two states conjugates it. The grounded analogue of `inner_proj_conj_symm`; with
+linearity in `y` it makes `(x, y) ↦ ∫ 1_S dμ_{x,y}` a Hermitian sesquilinear form. -/
+theorem offDiagIntegral_indicator_conj_symm (E : ProjectionValuedMeasure H) (x y : H)
+    {S : Set ℝ} (hS : MeasurableSet S) :
+    offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) y x =
+    (starRingEnd ℂ) (offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) x y) := by
+  rw [offDiagIntegral_indicator E y x hS, offDiagIntegral_indicator E x y hS]
+  exact inner_proj_conj_symm E x y S
+
+/-- The scalar spectral measure of a scaled state, **as measures**: `μ_{c•x} = ‖c‖² • μ_x`.
+The measure-level form of `scalarPVMMeasure_smul`, obtained by `Measure.ext` from
+agreement on every measurable band. Lifts the state-homogeneity from set-values to the
+measure itself, so it commutes with the integral. -/
+theorem scalarPVMMeasure_smul_measure (E : ProjectionValuedMeasure H) (c : ℂ) (x : H) :
+    scalarPVMMeasure E (c • x) =
+    (ENNReal.ofReal (‖c‖ * ‖c‖)) • scalarPVMMeasure E x := by
+  ext S hS
+  rw [Measure.smul_apply, smul_eq_mul, scalarPVMMeasure_smul E c x S hS]
+
+/-- **State-homogeneity of each diagonal integral**: `∫ f dμ_{c•x} = ‖c‖² · ∫ f dμ_x`.
+The integral-level lift of `scalarPVMMeasure_smul_measure` (via `integral_smul_measure`).
+A building block toward the general-`f` homogeneity of the off-diagonal integral. -/
+theorem integral_scalarPVMMeasure_smul (E : ProjectionValuedMeasure H) (c : ℂ) (x : H)
+    (f : ℝ → ℂ) :
+    ∫ t, f t ∂(scalarPVMMeasure E (c • x)) =
+      (‖c‖ * ‖c‖ : ℝ) • ∫ t, f t ∂(scalarPVMMeasure E x) := by
+  rw [scalarPVMMeasure_smul_measure E c x, integral_smul_measure]
+  congr 1
+  exact ENNReal.toReal_ofReal (by positivity)
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -1432,5 +1575,14 @@ assert_no_sorry ProjectionValuedMeasure.hasSum_inner_proj
 assert_no_sorry ProjectionValuedMeasure.offDiagComplexMeasure
 assert_no_sorry ProjectionValuedMeasure.offDiagComplexMeasure_apply
 assert_no_sorry ProjectionValuedMeasure.offDiagComplexMeasure_apply_eq_scalarMeasure
+assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_indicator
+assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_indicator_eq_measure
+assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_smul
+assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_zero
+assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_indicator_add_right
+assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_indicator_smul_right
+assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_indicator_conj_symm
+assert_no_sorry ProjectionValuedMeasure.scalarPVMMeasure_smul_measure
+assert_no_sorry ProjectionValuedMeasure.integral_scalarPVMMeasure_smul
 end PhysProof
 -- ============================================================
