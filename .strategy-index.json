@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-15T11:04:24.526656",
+  "generated": "2026-06-15T18:29:38.821606",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -23315,6 +23315,43 @@
         ".neg",
         ".sub"
       ]
+    },
+    {
+      "description": "**Recon-via-source beat recon-via-grep.** Reading `scalarPVMMeasure_apply`",
+      "session": 661,
+      "heading": "What worked",
+      "sorry_refs": [
+        "scalarPVMMeasure_apply"
+      ]
+    },
+    {
+      "description": "**Explicit nonneg witnesses, not `by positivity`, inside `rw`.** The",
+      "session": 661,
+      "heading": "What worked",
+      "sorry_refs": [
+        "by positivity",
+        "rw"
+      ]
+    },
+    {
+      "description": "**Match the Mathlib norm-form to skip a coercion round-trip.** When an in-house",
+      "session": 661,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The ENNReal `ofReal` push-through ladder for nonneg real identities:**",
+      "session": 661,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "ofReal"
+      ]
+    },
+    {
+      "description": "**The genuinely-new content of a \"scalar measure\" lemma is always the",
+      "session": 661,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -26003,6 +26040,11 @@
       "type": "strategy",
       "context": "scalarPVMMeasure_eq_re_inner",
       "description": "Dry attackable pool (5 sessions) \u2192 charter Layer-1 build queue. 5-agent recon mapped the spectral stack: the 4 deep axioms are multi-session walls, the antiunitary candidates type-incorrect (CPTOperator is antilinear, conjugate needs linear). Picked the Born-rule inner-product identity \u03bc_x(S)=Re\u27e8x,E"
+    },
+    {
+      "type": "strategy",
+      "context": "session_661",
+      "description": "session 661: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -30566,10 +30608,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3197,
+    "journal_insights": 3202,
     "successful_attempts": 310,
     "failed_attempts": 41,
-    "activity_events": 45,
+    "activity_events": 46,
     "effectiveness_scored": 303
   },
   "by_module": {

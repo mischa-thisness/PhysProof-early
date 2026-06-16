@@ -315,7 +315,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-15T11:04:59-06:00 -->
+<!-- Last updated: 2026-06-15T18:30:12-06:00 -->
 
 ## Current Project State
 
@@ -345,15 +345,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       660 sessions
+       661 sessions
 
 ### Next Priority
-- Runner-up, same vein: `scalarPVMMeasure` finite-additivity on disjoint
-  measurable sets — `μ_x(S∪T)=μ_x(S)+μ_x(T)` — via `proj_pair_add` +
-  `inner_proj_disjoint` (Pythagorean cross-term vanishing) + `ENNReal.ofReal_add`;
-  genuine, single-session, builds directly on today's Born-rule identity.
+- **The off-diagonal form `⟨x, E(S) y⟩` and the polarisation lemma** — the
+  natural next arc: define the sesquilinear form, prove its sesquilinearity from
+  `scalarPVMMeasure_smul` + `scalarPVMMeasure_parallelogram`, then Riesz-represent
+  to recover `E(S)`/`f(A)` off-diagonal. Multi-step; deserves a dedicated start.
+- **`scalarPVMMeasure_smul` for real scalars / a `_zero` convenience** if a
+  downstream consumer wants them — both one-liners on today's lemmas.
 - Continue the continuous functional-calculus algebra toward the resolvent-first
-  reconstruction (ST-A7), aiming to discharge `weighted_stepFun_L2` for the
-  mass-gap road using only the continuous symbols it actually needs.
-- Keep the four deep axioms multi-session; do not single-shot them.
+  reconstruction (ST-A7), as in s660.
 - …(truncated — see latest journal)

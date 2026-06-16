@@ -955,6 +955,59 @@ theorem scalarPVMMeasure_eq_re_inner (E : ProjectionValuedMeasure H) (x : H)
     _ = RCLike.re (@inner ℂ H _ x ((E.proj S).toClm x)) := by
         rw [(E.proj S).apply_apply]
 
+/-- **Quadratic state-homogeneity of the scalar spectral measure.**
+
+Scaling the state by `c : ℂ` scales the scalar spectral measure by `‖c‖²`:
+  `μ_{c • x}(S) = ‖c‖² · μ_x(S)`.
+
+This is the Born-rule normalization behaviour — probabilities are quadratic in the
+state amplitude, so `μ_{c•x} = ‖c‖² μ_x` as measures on every measurable set. It is
+the homogeneity half of the sesquilinearity of `x ↦ μ_x` (the additive half is the
+parallelogram law), and is what lets the functional calculus
+`⟨x, f(A) x⟩ = ∫ f dμ_x` extend to the sesquilinear `⟨x, f(A) y⟩`.
+
+Note the contrast with *set*-additivity (`μ_x(S ∪ T) = μ_x(S) + μ_x(T)` on disjoint
+measurable `S, T`), which is **already free** from the `Measure` structure via
+`measure_union` — no projection-level work needed. The `x`-dependence here is the
+genuinely new content: `x` is a fixed parameter of the measure constructor, so no
+measure-theoretic lemma relates `μ_{c•x}` to `μ_x`; it comes from the `‖E(S)·‖²`
+form (`scalarPVMMeasure_apply`) and linearity of `E(S)`. Charter Layer 1 (in-house
+spectral theory). -/
+theorem scalarPVMMeasure_smul (E : ProjectionValuedMeasure H) (c : ℂ) (x : H)
+    (S : Set ℝ) (hS : MeasurableSet S) :
+    scalarPVMMeasure E (c • x) S =
+    ENNReal.ofReal (‖c‖ * ‖c‖) * scalarPVMMeasure E x S := by
+  rw [scalarPVMMeasure_apply E (c • x) S hS, scalarPVMMeasure_apply E x S hS,
+    ← ENNReal.ofReal_mul (mul_nonneg (norm_nonneg c) (norm_nonneg c))]
+  congr 1
+  simp only [map_smul, norm_smul]
+  ring
+
+/-- **Parallelogram law for the scalar spectral measure (additive half).**
+
+The scalar spectral measure obeys the parallelogram identity in the state:
+  `μ_{x+y}(S) + μ_{x-y}(S) = 2 · (μ_x(S) + μ_y(S))`.
+
+Together with `scalarPVMMeasure_smul` (the multiplicative half), this is the
+sesquilinearity of `x ↦ μ_x` — the structural reason `μ_x` is the diagonal of a
+sesquilinear form (`⟨x, E(·) y⟩`), and the input needed to polarise the
+diagonal functional calculus `⟨x, f(A) x⟩ = ∫ f dμ_x` into its full sesquilinear
+form `⟨x, f(A) y⟩`. It descends from Mathlib's `parallelogram_law_with_norm_mul`
+on `H` applied to `E(S) x` and `E(S) y` (each `E(S)` is linear), pushed through
+`ENNReal.ofReal`. Charter Layer 1 (in-house spectral theory). -/
+theorem scalarPVMMeasure_parallelogram (E : ProjectionValuedMeasure H) (x y : H)
+    (S : Set ℝ) (hS : MeasurableSet S) :
+    scalarPVMMeasure E (x + y) S + scalarPVMMeasure E (x - y) S =
+    2 * (scalarPVMMeasure E x S + scalarPVMMeasure E y S) := by
+  rw [scalarPVMMeasure_apply E (x + y) S hS, scalarPVMMeasure_apply E (x - y) S hS,
+      scalarPVMMeasure_apply E x S hS, scalarPVMMeasure_apply E y S hS]
+  simp only [map_add, map_sub]
+  rw [← ENNReal.ofReal_add (mul_self_nonneg _) (mul_self_nonneg _),
+      parallelogram_law_with_norm_mul ℂ,
+      ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 2),
+      ENNReal.ofReal_ofNat,
+      ENNReal.ofReal_add (mul_self_nonneg _) (mul_self_nonneg _)]
+
 /-- The scalar PVM measure of ∅ is zero. -/
 theorem scalarPVMMeasure_empty (E : ProjectionValuedMeasure H) (x : H) :
     scalarPVMMeasure E x ∅ = 0 :=
@@ -1128,5 +1181,7 @@ assert_no_sorry ProjectionValuedMeasure.norm_stepApprox_outer_le
 assert_no_sorry ProjectionValuedMeasure.norm_stepApprox_diff_le
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_mono
 assert_no_sorry ProjectionValuedMeasure.scalarPVMMeasure_eq_re_inner
+assert_no_sorry ProjectionValuedMeasure.scalarPVMMeasure_smul
+assert_no_sorry ProjectionValuedMeasure.scalarPVMMeasure_parallelogram
 end PhysProof
 -- ============================================================
