@@ -1,15 +1,15 @@
 {
-  "generated": "2026-06-08T22:33:41",
-  "node_count": 283,
+  "generated": "2026-06-16T17:27:58",
+  "node_count": 285,
   "stats": {
     "surface1": {
-      "with_paper_link": 253,
+      "with_paper_link": 266,
       "with_textbook_link": 41,
-      "with_arxiv_link": 159,
-      "with_ref_string": 277,
-      "with_references_db": 238,
-      "with_any_literature": 283,
-      "missing_paper_link_only": 30,
+      "with_arxiv_link": 160,
+      "with_ref_string": 279,
+      "with_references_db": 240,
+      "with_any_literature": 285,
+      "missing_paper_link_only": 19,
       "missing_all_literature": 0
     },
     "surface2": {
@@ -17,15 +17,15 @@
       "with_static_html": 245,
       "covered_by_bespoke_pillar": 99,
       "modal_loadable": 258,
-      "not_loadable": 25
+      "not_loadable": 27
     },
     "surface3": {
       "static_wellformed_pass": 244,
       "static_wellformed_fail": 1,
-      "static_not_applicable": 38,
+      "static_not_applicable": 40,
       "render_pass": 227,
       "render_fail": 1,
-      "render_unknown": 55
+      "render_unknown": 57
     }
   },
   "missing": {
@@ -33,8 +33,6 @@
       "courant_fischer_min_max",
       "pvm_continuous_axiom_audit",
       "convention",
-      "cross_entropy_kl",
-      "source_coding",
       "bf_compiler",
       "bf_gap_correctness",
       "gap_corr_computation",
@@ -47,19 +45,10 @@
       "exterior_derivative",
       "interactive_explore",
       "ulift_inner_product",
-      "ym_equations",
       "short_distance",
       "local_op_assign",
       "stress_tensor",
-      "clustering",
-      "wheeler_architecture",
-      "wheeler_basic",
-      "wheeler_catalogue",
-      "wheeler_discreteness",
-      "wheeler_inforeduction",
-      "wheeler_reversibility",
-      "wheeler_simulation",
-      "wheeler_thermodynamics"
+      "clustering"
     ],
     "no_any_literature": [],
     "no_modal_paper": [
@@ -75,11 +64,13 @@
       "assert_not_axiom",
       "assert_not_vacuous",
       "assert_pure_kernel",
+      "bbn_deuterium_test",
       "neutron_interferometry_test",
       "grav_entanglement_test",
       "graviton_dispersion_test",
       "lorentz_violation_grb_test",
       "aharonov_bohm_test",
+      "mermin_ghz_test",
       "wheeler_architecture",
       "wheeler_basic",
       "wheeler_catalogue",
@@ -1618,7 +1609,7 @@
       "label": "Cross-Entropy & KL Divergence",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -1672,7 +1663,7 @@
       "label": "Noiseless Source-Coding Theorem",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -3670,7 +3661,7 @@
       "label": "Yang-Mills Equations",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -5960,6 +5951,33 @@
       }
     },
     {
+      "id": "bbn_deuterium_test",
+      "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+      "label": "BBN Primordial Deuterium Validation",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "black_hole_shadow_test",
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
       "label": "Black Hole Shadows \u2014 EHT M87* & Sgr A* vs Kerr Geometry",
@@ -7367,6 +7385,33 @@
       }
     },
     {
+      "id": "mermin_ghz_test",
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "label": "Mermin-GHZ Three-Particle Nonlocality",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "quantum_algorithm_benchmarks_test",
       "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
       "label": "Quantum-Algorithm Benchmarks \u2014 Grover, Heisenberg, Magic-State",
@@ -7534,7 +7579,7 @@
       "label": "Wheeler \u2014 Architecture of Computation (1\u20137, 13)",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -7561,7 +7606,7 @@
       "label": "Wheeler \u2014 Catalogue Scaffolding",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -7588,7 +7633,7 @@
       "label": "Wheeler \u2014 Catalogue & Honest-Count Omnibus (all 48)",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -7615,7 +7660,7 @@
       "label": "Wheeler \u2014 Lattice / Cellular Automata / Finitism (14\u201315, 28, 30, 46)",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -7642,7 +7687,7 @@
       "label": "Wheeler \u2014 Reduction to Information / Logic / Math (8\u20139, 24\u201325, 34)",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -7669,7 +7714,7 @@
       "label": "Wheeler \u2014 Mechanism / Determinism / Reversibility (16, 22, 35, 36)",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -7696,7 +7741,7 @@
       "label": "Wheeler \u2014 Programmability / Simulation / Self-Model / Mind (10,12,17\u201320,26,29,38,39,43)",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -7723,7 +7768,7 @@
       "label": "Wheeler \u2014 Thermodynamic & Holographic Limits (7-refutation, 23, 47)",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
