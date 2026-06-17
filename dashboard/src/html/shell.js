@@ -9310,8 +9310,16 @@ function renderDetail() {
       var classes = (os.classes||[]).join(', ') || 'none';
       html += _fcAx('open_sorrys', (os.count||0) + ' (' + classes + ')' + (os.companion_status ? ' — ' + os.companion_status : ''), 'Sorry count + class (permanent/fatigued/attackable) + companion status');
     }
-    if (_ax.axioms) {
-      var axList = (_ax.axioms || []).map(function(a) { return (a.name || '?') + ' (' + (a.level || '?') + ')'; }).join('; ') || '(none)';
+    if (_ax.axioms != null) {
+      // Two shapes in the wild: a list of {name, level} objects, OR a numeric
+      // sub-score (the newer file-confidence rubric stores the axioms axis as a
+      // 0-100 number like the others). The old map-over-(axioms || []) threw a
+      // TypeError on the numeric form (|| [] only guards null/undefined), which
+      // broke the whole panel for any rated file. Handle both. (No backticks in
+      // this comment — it lives inside the HTML_BODY template literal.)
+      var axList = Array.isArray(_ax.axioms)
+        ? (_ax.axioms.map(function(a) { return ((a && a.name) || '?') + ' (' + ((a && a.level) || '?') + ')'; }).join('; ') || '(none)')
+        : String(_ax.axioms);
       html += _fcAx('axioms', axList, 'Axioms used, stratified L1 kernel / L2 mathlib-debt / L3 physics-standard / L4 physics-extended / L5 placeholder');
     }
     if (_ax.statement_integrity) html += _fcAx('integrity', _ax.statement_integrity, 'Statement Verification Protocol: vacuity, circularity, conditional-form, hidden type constraints, counterexamples');
