@@ -98,6 +98,36 @@ if (!fs.existsSync(shellFile)) {
     if (i > templateStart && /^export function /.test(line)) break;
   }
 
+  // Check 8: stray backtick inside the HTML_BODY template literal.
+  // The entire client script lives inside ONE template literal; an UNescaped
+  // backtick anywhere in it (even inside a // comment — the classic
+  // backtick-quoted-identifier reflex) terminates the served string and breaks
+  // the build. esbuild catches it, but this fails faster and names the line.
+  // The span must hold exactly TWO unescaped backticks: the opener
+  // (const HTML_BODY = `) and the closer; any other is a stray.
+  {
+    const bt = [];
+    for (let i = templateStart; i < lines.length; i++) {
+      if (i > templateStart && /^export function /.test(lines[i])) break;
+      const ln = lines[i];
+      for (let j = 0; j < ln.length; j++) {
+        if (ln[j] === '`' && (j === 0 || ln[j - 1] !== '\\')) bt.push({ line: i + 1, text: ln });
+      }
+    }
+    if (bt.length > 2) {
+      for (const b of bt.slice(1, -1)) { // all but the opener (first) and closer (last)
+        console.error(`FAIL [stray-backtick] line ${b.line}: unescaped backtick inside the HTML_BODY template literal`);
+        console.error(`  ${b.text.trim().substring(0, 90)}`);
+        console.error('  A backtick here terminates the served string and breaks the build.');
+        console.error('  Fix: remove it (do not backtick-quote identifiers in comments), or escape it as \\`.');
+        errors++;
+      }
+    } else if (bt.length < 2) {
+      console.error('FAIL [stray-backtick] HTML_BODY span has <2 unescaped backticks — the literal scan looks malformed.');
+      errors++;
+    }
+  }
+
   // Check 4: Brace balance (original — full template)
   // Tracks ', ", and ` strings. Backtick template literals contain braces
   // (e.g., `${expr}`) that must not be counted as code braces.

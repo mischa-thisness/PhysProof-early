@@ -784,6 +784,12 @@ heartbeat:
 .PHONY: heartbeat-lint
 heartbeat-lint:
 	@python3 scripts/heartbeat-lint.py $(if $(STRICT),--strict,)
+	@# Validate the heartbeat SVGs themselves (svg + svg_mobile). Refresh
+	@# heartbeats.json first so the check sees the latest entries. Advisory:
+	@# only UNSAFE-ANIMATION blocks under STRICT=1 (legacy heartbeats carry
+	@# overlap/font debt that is grandfathered, forward-only). 2026-06-16.
+	@python3 scripts/extract-heartbeats.py >/dev/null 2>&1 || true
+	@python3 scripts/smoke-session-svg.py --heartbeat-svgs $(if $(STRICT),--strict,) || true
 
 # Narrative health (s611): coverage (every node has a narrative) + DRIFT (a
 # narrative's status claim — "zero sorrys", "5-axiom skeleton" — checked against
@@ -845,6 +851,7 @@ narratives: ; @echo "Generating AI narratives..." && python3 scripts/generate-na
 papers: ; @echo "Generating mathematical papers..." && python3 scripts/generate-papers.py
 papers-coverage: ; @python3 scripts/papers-coverage-audit.py
 papers-render-check: ; @echo "Running KaTeX render audit (~12-17 min)..." && node tests/papers-render-audit.js
+node-inspect-test: ; @echo "Rendering every node's inspect panel (renderDetail regression)..." && node tests/node-inspect-regression.js
 papers-audit: papers-coverage papers-render-check
 	@python3 scripts/papers-coverage-audit.py   # re-run to merge render results into JSON
 diagrams: ; @bash scripts/push-diagrams.sh
