@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="'Crimson Pro','EB Garamond',Georgia,serif">
+  <style>
+    .ttl { font-weight: 600; font-size: 18px; fill: #1a1a1a; }
+    .sub { font-size: 12.5px; fill: #4a4a4a; font-style: italic; }
+    .tier { font-weight: 600; font-size: 13.5px; }
+    .cnt { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; fill: #6a6a6a; }
+    .rowlbl { font-size: 13px; fill: #1a1a1a; }
+    .rown { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+    .hdr { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; fill: #6a6a6a; text-transform: uppercase; }
+  </style>
+  <rect width="900" height="470" fill="#fbf9f3"/>
+  <text x="450" y="32" text-anchor="middle" class="ttl">Gaia's Atom Budget — and the Compute to Simulate It</text>
+  <text x="450" y="52" text-anchor="middle" class="sub">Three nested targets. Real-time atom-resolved simulation cost = atoms × 10¹⁹ ops/s (classical MD).</text>
+
+  <!-- nested containment -->
+  <rect x="60" y="86" width="400" height="330" rx="8" fill="#efe9dd" stroke="#8a7a52" stroke-width="1.6"/>
+  <text x="74" y="106" class="tier" fill="#6a5a32">Whole Earth</text>
+  <text x="74" y="122" class="cnt">~1.3 × 10⁵⁰ atoms</text>
+
+  <rect x="96" y="146" width="328" height="232" rx="7" fill="#e3ede9" stroke="#3a7d7a" stroke-width="1.5"/>
+  <text x="110" y="166" class="tier" fill="#2a6d6a">Gaian envelope</text>
+  <text x="110" y="182" class="cnt">ocean + atmosphere + soil + life · ~10⁴⁷</text>
+
+  <rect x="140" y="210" width="240" height="150" rx="6" fill="#e7f0e3" stroke="#1f6e43" stroke-width="1.6"/>
+  <text x="156" y="232" class="tier" fill="#1f6e43">Living biosphere</text>
+  <text x="156" y="248" class="cnt">550 Gt C [Bar-On 2018]</text>
+  <text x="156" y="264" class="cnt">~10⁴¹ atoms</text>
+  <circle cx="260" cy="312" r="26" fill="#7fb46a" opacity="0.55"/>
+  <circle cx="230" cy="320" r="14" fill="#5a9a4a" opacity="0.6"/>
+  <circle cx="295" cy="328" r="10" fill="#5a9a4a" opacity="0.6"/>
+
+  <!-- right panel: compute needed -->
+  <text x="510" y="106" class="hdr">Real-time simulation compute</text>
+  <line x1="510" y1="114" x2="870" y2="114" stroke="#c8c0aa"/>
+
+  <text x="510" y="146" class="rowlbl" fill="#1f6e43">Living biosphere</text>
+  <text x="870" y="146" text-anchor="end" class="rown" fill="#1f6e43">10⁶⁰ ops/s</text>
+  <text x="510" y="182" class="rowlbl" fill="#2a6d6a">Gaian envelope</text>
+  <text x="870" y="182" text-anchor="end" class="rown" fill="#2a6d6a">10⁶⁶ ops/s</text>
+  <text x="510" y="218" class="rowlbl" fill="#6a5a32">Whole Earth (classical)</text>
+  <text x="870" y="218" text-anchor="end" class="rown" fill="#6a5a32">1.3×10⁶⁹ ops/s</text>
+  <text x="510" y="246" class="rowlbl" fill="#6a5a32">Whole Earth (quantum)</text>
+  <text x="870" y="246" text-anchor="end" class="rown" fill="#6a5a32">1.3×10⁷² ops/s</text>
+
+  <line x1="510" y1="272" x2="870" y2="272" stroke="#c8c0aa"/>
+  <text x="510" y="300" class="hdr">Against the Sun's budgets</text>
+
+  <rect x="510" y="314" width="360" height="40" rx="5" fill="#faf2f0" stroke="#b23a2b" stroke-width="1.4"/>
+  <text x="524" y="332" class="rowlbl" fill="#b23a2b">Sun, radiated light (Landauer)</text>
+  <text x="856" y="332" text-anchor="end" class="rown" fill="#b23a2b">~10⁴⁹ ops/s</text>
+  <text x="524" y="348" class="cnt" fill="#b23a2b">insufficient for every tier — short by 11–23 OOM</text>
+
+  <rect x="510" y="362" width="360" height="40" rx="5" fill="#f0f6f1" stroke="#1f6e43" stroke-width="1.6"/>
+  <text x="524" y="380" class="rowlbl" fill="#1f6e43">Sun, rest-energy (Lloyd 2E/πℏ)</text>
+  <text x="856" y="380" text-anchor="end" class="rown" fill="#1f6e43">~10⁸¹ ops/s</text>
+  <text x="524" y="396" class="cnt" fill="#1f6e43">engulfs the whole Earth, even at quantum fidelity</text>
+
+  <text x="690" y="438" text-anchor="middle" class="sub">Every tier lies between the Sun's light and mass budgets.</text>
+</svg>

@@ -85,6 +85,7 @@ import PhysProof.Validation.CrossValidation
 import PhysProof.Foundations.InformationThermodynamics.ThermoTriangle
 import PhysProof.Foundations.InformationThermodynamics.UltimateLaptop
 import PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate
+import PhysProof.Foundations.InformationThermodynamics.GaiaSimulation
 import PhysProof.Foundations.InformationThermodynamics.MargolusLevitin
 import PhysProof.Foundations.Holography.BekensteinBousso
 import PhysProof.Foundations.Holography.AreaTheorem

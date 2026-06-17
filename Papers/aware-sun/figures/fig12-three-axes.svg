@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="'Crimson Pro','EB Garamond',Georgia,serif">
+  <style>
+    .ttl { font-weight: 600; font-size: 18px; fill: #1a1a1a; }
+    .sub { font-size: 12.5px; fill: #4a4a4a; font-style: italic; }
+    .axl { font-size: 12.5px; font-weight: 600; fill: #1a1a1a; }
+    .axn { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #6a6a6a; }
+    .eq { font-family: 'JetBrains Mono', monospace; font-size: 13px; fill: #1a1a1a; }
+    .note { font-size: 12px; fill: #3a3a3a; }
+    .lg { font-size: 11.5px; }
+  </style>
+  <rect width="900" height="440" fill="#fbf9f3"/>
+  <text x="450" y="30" text-anchor="middle" class="ttl">Three Axes — The Budget Law of Deterministic AWARENESS</text>
+  <text x="450" y="50" text-anchor="middle" class="sub">A fixed compute budget is spent across atoms, fidelity, and speed. Maxing all three is the asymptote.</text>
+
+  <!-- three rays from center (290,250) -->
+  <!-- atoms up: (290,90); fidelity 210deg: (151.5,330); speed 330deg: (428.5,330) -->
+  <line x1="290" y1="250" x2="290" y2="86" stroke="#1a1a1a" stroke-width="1.3"/>
+  <line x1="290" y1="250" x2="148" y2="332" stroke="#1a1a1a" stroke-width="1.3"/>
+  <line x1="290" y1="250" x2="432" y2="332" stroke="#1a1a1a" stroke-width="1.3"/>
+
+  <text x="290" y="78" text-anchor="middle" class="axl">atoms N</text>
+  <text x="290" y="94" text-anchor="middle" class="axn" fill="#6a5a32">→ whole Earth 10⁵⁰</text>
+  <text x="120" y="350" text-anchor="middle" class="axl">fidelity</text>
+  <text x="120" y="366" text-anchor="middle" class="axn">→ quantum 10⁷/atom·step</text>
+  <text x="462" y="350" text-anchor="middle" class="axl">speed</text>
+  <text x="462" y="366" text-anchor="middle" class="axn">→ real-time 10¹⁵ steps/s</text>
+
+  <!-- inner triangle: Sun radiated budget (small, r=58) -->
+  <!-- up (290,192); fid (240,279); spd (340,279) -->
+  <polygon points="290,192 240,279 340,279" fill="#b23a2b" fill-opacity="0.12" stroke="#b23a2b" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <circle cx="290" cy="250" r="3" fill="#1a1a1a"/>
+  <text x="296" y="262" class="axn" fill="#b23a2b">Sun light: pick one axis</text>
+
+  <!-- outer triangle: Lloyd budget (reaches the corners) -->
+  <polygon points="290,90 150,330 430,330" fill="#1f6e43" fill-opacity="0.08" stroke="#1f6e43" stroke-width="1.8"/>
+  <circle cx="290" cy="90" r="4.5" fill="#1f6e43"/>
+  <circle cx="150" cy="330" r="4.5" fill="#1f6e43"/>
+  <circle cx="430" cy="330" r="4.5" fill="#1f6e43"/>
+
+  <!-- right panel: equation + asymptote -->
+  <line x1="560" y1="86" x2="560" y2="380" stroke="#c8c0aa"/>
+  <text x="585" y="120" class="eq">compute = N · f · ṡ</text>
+  <text x="585" y="148" class="note">N  atoms simulated</text>
+  <text x="585" y="166" class="note">f  ops per atom per step (fidelity)</text>
+  <text x="585" y="184" class="note">ṡ  timesteps per wall-second (speed)</text>
+
+  <rect x="585" y="206" width="280" height="58" rx="5" fill="#faf2f0" stroke="#b23a2b" stroke-dasharray="5 3"/>
+  <text x="599" y="228" class="lg" fill="#b23a2b">Sun's light (~10⁴⁹ ops/s):</text>
+  <text x="599" y="246" class="lg" fill="#b23a2b">trade one axis up, the others collapse.</text>
+  <text x="599" y="259" class="axn" fill="#b23a2b">e.g. whole Earth only if 10²⁰× slower</text>
+
+  <rect x="585" y="276" width="280" height="58" rx="5" fill="#f0f6f1" stroke="#1f6e43" stroke-width="1.6"/>
+  <text x="599" y="298" class="lg" fill="#1f6e43">Sun's mass (~10⁸¹ ops/s):</text>
+  <text x="599" y="316" class="lg" fill="#1f6e43">all three axes maxed at once —</text>
+  <text x="599" y="329" class="axn" fill="#1f6e43">the asymptotically-deterministic corner.</text>
+
+  <text x="725" y="364" text-anchor="middle" class="note" style="font-style:italic">floor: quantum measurement (Heisenberg)</text>
+</svg>
