@@ -32,14 +32,23 @@ import svg_physics_common as C  # noqa: E402
 
 
 def _content_for(entry, target, level, unblock_hint, diff_hint):
-    """Build the (badge, kicker, primary, secondary, domain) content for a level."""
+    """Build the (badge, kicker, primary, secondary, domain, …) content for a level.
+
+    Every level carries `decl` (the per-theorem seed), `principle` (the plain-
+    language "why", from svg_physics_common.principle_for) and `difficulty` so
+    the strip composer can render a unique, principle-teaching, honesty-scaled
+    motif. The intuitive level surfaces the principle as its caption; the other
+    levels keep their symbolic/locator caption and the principle rides the
+    [EXPLAIN] payload (via the intuitive content) so the feed's "?" reveals it.
+    """
     if entry:
         decl = entry.get("decl_name") or target
         desc = entry.get("description") or C.humanize(decl)
         ref = entry.get("reference") or ""
         diff = entry.get("difficulty") or (diff_hint or "")
         pk = entry.get("proof_kind") or ""
-        fileb = C.basename(entry.get("file") or "")
+        filefull = entry.get("file") or ""
+        fileb = C.basename(filefull)
         line = entry.get("line")
         blocks = entry.get("blocks") or []
         domain = C.pick_domain(entry)
@@ -50,6 +59,7 @@ def _content_for(entry, target, level, unblock_hint, diff_hint):
         ref = ""
         diff = (diff_hint or "").lower() if diff_hint and diff_hint != "UNKNOWN" else ""
         pk = ""
+        filefull = ""
         fileb = ""
         line = None
         try:
@@ -61,19 +71,27 @@ def _content_for(entry, target, level, unblock_hint, diff_hint):
 
     loc = fileb + ((":" + str(line)) if (fileb and line) else "")
     nblock = len([b for b in blocks if b is not None]) if blocks else 0
+    principle = C.principle_for(domain, entry or {"decl_name": decl, "description": desc})
+    # Text ladder: decl name (headline) -> plain meaning (the .sorry-db
+    # description, only when genuine) -> general principle -> linked locator.
+    # data-lean-file on the footer drives the in-app source popup (openLeanFile).
+    meaning = (entry or {}).get("description") or ""
+    common = {"badge": badge, "domain": domain, "decl": decl, "meaning": meaning,
+              "principle": principle, "difficulty": diff, "locator": loc,
+              "lean_file": filefull, "lean_line": line}
 
     if level == "intuitive":
-        secondary = (f"unblocks {nblock} downstream result" + ("s" if nblock != 1 else "")) \
-            if nblock else (domain + " result")
-        return {"badge": badge, "kicker": "what it means", "primary": desc,
-                "secondary": secondary, "domain": domain}
+        kicker = (f"unblocks {nblock} result" + ("s" if nblock != 1 else "")) \
+            if nblock else "what it means"
+        return {**common, "kicker": kicker, "primary": decl,
+                "secondary": loc or "Lean source"}
     if level == "grad":
         bits = [b for b in (loc, pk, diff) if b]
-        return {"badge": badge, "kicker": "Lean", "primary": decl,
-                "secondary": " · ".join(bits) or "Lean declaration", "domain": domain}
-    # undergrad (default): symbolic identifier + textbook anchor
-    return {"badge": badge, "kicker": ((entry or {}).get("kind") or "result"),
-            "primary": decl, "secondary": ref or desc, "domain": domain}
+        return {**common, "kicker": "Lean", "primary": decl,
+                "secondary": " · ".join(bits) or "Lean declaration"}
+    # undergrad (default): symbolic identifier; footer links to the Lean source
+    return {**common, "kicker": ((entry or {}).get("kind") or "result"),
+            "primary": decl, "secondary": loc or (ref or "Lean source")}
 
 
 def main() -> int:
@@ -85,12 +103,19 @@ def main() -> int:
     ap.add_argument("--viewport", choices=C.VIEWPORTS, default="desktop")
     ap.add_argument("--db", default=None)
     ap.add_argument("--explain", action="store_true")
+    # --feature emits the taller 900x120 keystone strip (principle gets its own
+    # row). Default is AUTO: on for a genuine keystone proof, off otherwise. Only
+    # applies to the desktop viewport. --no-feature forces the standard 900x70.
+    ap.add_argument("--feature", dest="feature", action="store_true", default=None)
+    ap.add_argument("--no-feature", dest="feature", action="store_false")
     args = ap.parse_args()
 
     db = C.load_db(args.db)
     entry = C.lookup_target(db, args.target)
     content = _content_for(entry, args.target, args.level, args.unblock, args.diff)
-    svg = C.render_strip(content, args.viewport)
+    auto_feature = C.is_triumphant(entry) and C.is_keystone(entry)
+    feature = (auto_feature if args.feature is None else args.feature) and args.viewport == "desktop"
+    svg = C.render_strip(content, args.viewport, feature=feature)
     sys.stdout.write(svg)
 
     if args.explain:
@@ -98,7 +123,12 @@ def main() -> int:
         grad = _content_for(entry, args.target, "grad", args.unblock, args.diff)
         a = (intu["primary"] + " — " + intu["secondary"]).strip()
         b = (grad["primary"] + "  (" + grad["secondary"] + ")").strip()
-        sys.stdout.write("\n[EXPLAIN]" + a + "||" + b + "[/EXPLAIN]")
+        block = "\n[EXPLAIN]" + a + "||" + b + "[/EXPLAIN]"
+        # The dashboard truncates an SVG-bearing event message at 4000 chars
+        # (routes.js msgLimit). Append the reveal block only if the whole
+        # message still fits — never let it clip the SVG itself.
+        if len(svg) + len(block) <= 3960:
+            sys.stdout.write(block)
     return 0
 
 

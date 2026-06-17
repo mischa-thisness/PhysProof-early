@@ -14,11 +14,23 @@ breaking the end flow. Flags:
     at translate(390,78))
   - <text> baselines sitting inside a layout-band gutter on 900x300 SVGs
   - <text> font-size below the 8pt floor (readability)
-  - OVERSIZE: an emitted strip (900x70 / 360x150) over the 4000-byte message
-    cap (the old fireworks bug — the API truncates and it renders garbled)
+  - OVERSIZE: an emitted strip (900x70 / 360x150 / 900x120 feature) over the
+    4000-byte message cap (the old fireworks bug — the API truncates and it
+    renders garbled)
   - MOBILE-ILLEGIBLE: a portrait variant (viewBox width <= 480) whose text
     falls below the legibility floor after the phone-column down-scale
   - HONESTY-MISMATCH (--check-generators): a non-genuine target rendered as PROVED
+
+2026-06-16 additions (see docs/SVG-PROTOCOL.md):
+  - UNSAFE-ANIMATION: <script>/foreignObject/on*=/javascript: — ALWAYS blocking
+    (the dashboard sanitizer strips it; the art renders broken / is unsafe)
+  - MOBILE-TWIN-MISSING: a text-bearing 900x300 canvas with no session-NNN.mobile.svg
+  - HONESTY-BADGE-MISMATCH: a named non-genuine result dressed up as PROVED/QED
+  - PRINCIPLE-CAPTION-MISSING: no plain-language "why" caption / annotated arrows
+  - LAYOUT-SKETCH-ABSENT / -MISSING-ROW: the mandatory <!-- LAYOUT … --> block
+  - STRUCTURAL-DUP: skeleton >=82% similar to a recent session (recycled scaffold)
+  - LOW-CONTRAST: text vs background below WCAG 3.0
+  - UNIQUENESS-COLLISION / PRINCIPLE-ECHO / HONESTY-ANIM (--check-generators)
 
 Usage:
     python3 scripts/smoke-session-svg.py              # check all JOURNAL/session-*.svg
@@ -28,6 +40,11 @@ Usage:
     python3 scripts/smoke-session-svg.py --counts ... # one-line count summary, exit 0
     python3 scripts/smoke-session-svg.py --mobile-width N ...  # phone column width (default 360)
     python3 scripts/smoke-session-svg.py --check-generators   # drive + check the strip generators
+    python3 scripts/smoke-session-svg.py --heartbeat-svgs     # validate heartbeats.json SVGs (advisory)
+  Opt-in strict gates (grandfathered — apply only to the file under test):
+    --require-twin       block on MOBILE-TWIN-MISSING
+    --require-sketch     block on LAYOUT-SKETCH-*
+    --require-contrast   block on LOW-CONTRAST
 """
 import re
 import sys
@@ -100,7 +117,9 @@ OVERLAP_X_PAD = 8.0           # horizontal clearance required between text boxes
 # pipelines with much larger caps, so OVERSIZE is scoped to strip dimensions.
 LEVELS = ("intuitive", "undergrad", "grad")
 VIEWPORTS = ("desktop", "mobile")
-SVG_BYTE_BUDGET = 4096
+SVG_BYTE_BUDGET = 3980   # under routes.js msgLimit=4000. The cap counts UTF-16
+                         # code units; our UTF-8 byte count is >= that, so a strip
+                         # under this byte budget is always under the real cap.
 # Portrait variants (viewBox width <= this) are shown at the phone column width;
 # their text must clear the legibility floor after the container down-scales.
 MOBILE_VARIANT_MAX_W = 480
@@ -109,11 +128,13 @@ MOBILE_WIDTH = 360            # assumed phone column width (overridable: --mobil
 
 
 def _is_strip(vb):
-    """A message-emitted strip: 900x70 desktop or <=360x<=160 mobile twin."""
+    """A message-emitted strip: 900x70 desktop, <=360x<=160 mobile twin, or the
+    900x120 keystone *feature* strip (2026-06-16). All three are emitted to the
+    live feed and share the 4000-byte message cap."""
     if vb is None:
         return False
     w, h = int(round(vb[2])), int(round(vb[3]))
-    return h <= 70 or (w <= 360 and h <= 160)
+    return h <= 70 or (w <= 360 and h <= 160) or (w == 900 and h <= 130)
 
 _TRANSLATE_RE = re.compile(
     r'translate\(\s*([-\d.]+)\s*(?:[,\s]+\s*([-\d.]+)\s*)?\)'
@@ -297,11 +318,328 @@ def check_text_layout(text, vb):
     return findings
 
 
+# --- 2026-06-16 checks: animation-safety, honesty badge, principle caption,
+# --- layout sketch, structural uniqueness, contrast, mobile twin -------------
+
+_UNSAFE_RE = re.compile(r'<script\b|<foreignobject\b|<iframe\b|<embed\b|<object\b|javascript:', re.I)
+_ON_HANDLER_RE = re.compile(r'\son[a-z]+\s*=', re.I)
+_TEXT_EL_RE = re.compile(r'<text\b([^>]*)>(.*?)</text>', re.S)
+
+
+def check_animation_safety(text):
+    """Declarative-only animation, mirroring shell.js ppSanitizeSvg's fail-closed
+    branch. UNSAFE-ANIMATION is ALWAYS blocking (a stripped <script>/foreignObject/
+    on*= handler renders the art broken, or is a security hole). The perf cap is
+    advisory — the deprecated 050-era token-stream/orbit-swarm profile."""
+    findings = []
+    m = _UNSAFE_RE.search(text)
+    if m:
+        findings.append(
+            f'  UNSAFE-ANIMATION: contains "{m.group(0)}" — the dashboard sanitizer '
+            f'strips this (art renders broken / is unsafe)')
+    if _ON_HANDLER_RE.search(text):
+        findings.append('  UNSAFE-ANIMATION: inline on*= event handler — '
+                        'declarative <animate>/<animateTransform>/@keyframes only')
+    # Embedded Lean-source links: the dashboard sanitizer neuters any href that
+    # is not #local or http(s) (shell.js ppSanitizeSvg). Flag the ones that would
+    # silently break (advisory; javascript: is already caught as UNSAFE above).
+    for m in re.finditer(r'(?:xlink:href|href)\s*=\s*"([^"]*)"', text):
+        href = m.group(1).strip()
+        if href and not (href.startswith('#') or href.startswith('https://')
+                         or href.startswith('http://')):
+            findings.append(f'  LINK-BLOCKED: href "{href[:44]}" is neither #local nor '
+                            f'http(s) — the dashboard sanitizer will neuter it')
+            break
+    # In-app source-popup hooks: data-lean-file must match /api/file's validator
+    # (^PhysProof/[\w/]+\.lean$) or openLeanFile() 404s. Advisory.
+    for m in re.finditer(r'data-lean-file\s*=\s*"([^"]*)"', text):
+        lp = m.group(1).strip()
+        if lp and not re.match(r'^PhysProof/[\w/]+\.lean$', lp):
+            findings.append(f'  LEAN-LINK-BADPATH: data-lean-file "{lp[:48]}" will not match '
+                            f'/api/file (^PhysProof/[\\w/]+\\.lean$) — the popup 404s')
+            break
+    animated = len(re.findall(r'<animate\b|<animateTransform\b|<animateMotion\b|animation\s*:', text))
+    total = len(re.findall(r'<(?:circle|rect|line|path|polyline|polygon|ellipse|text|use)\b', text))
+    if animated > 120 or total > 1500:
+        findings.append(f'  ANIM-OVERBUDGET: {animated} animated / {total} elements '
+                        f'(perf cap ~120 animated / ~1500 total)')
+    return findings
+
+
+def _text_runs(text):
+    """(attrs, inner_text) for every <text> element, tspans flattened, entities
+    minimally unescaped. Used by the principle-caption and contrast checks."""
+    out = []
+    for m in _TEXT_EL_RE.finditer(text):
+        inner = re.sub(r'<[^>]+>', '', m.group(2))
+        inner = re.sub(r'\s+', ' ', inner).strip()
+        inner = (inner.replace('&amp;', '&').replace('&lt;', '<')
+                 .replace('&gt;', '>').replace('&quot;', '"'))
+        out.append((m.group(1), inner))
+    return out
+
+
+def _badge_token_for(pk):
+    """The honesty token a proved-result SVG must carry for its proof_kind.
+    Shared with check_generators so the two paths agree."""
+    return {"genuine": "PROVED", "axiom_discharged": "DISCHARGED",
+            "specified": "SPECIFIED", "vacuous": "VACUOUS"}.get(pk)
+
+
+def db_name_index(db_path):
+    """decl_name -> proof_kind, for the honesty-badge cross-check."""
+    import json
+    try:
+        es = json.loads(Path(db_path).read_text()).get("sorrys", [])
+    except Exception:
+        return {}
+    idx = {}
+    for e in es:
+        dn = e.get("decl_name")
+        if dn:
+            idx[dn] = e.get("proof_kind")
+    return idx
+
+
+_IDENT_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_']{6,}")
+
+
+def check_honesty_badge(text, name_idx):
+    """Advisory for session SVGs: if the art names exactly one tracked theorem
+    and that theorem is NOT genuine, it must not be dressed up as PROVED/QED
+    without its honest token. Conservative (single clear named result) to keep
+    false positives near zero."""
+    if not name_idx:
+        return []
+    named = {}
+    for m in _IDENT_RE.finditer(text):
+        ident = m.group(0)
+        if ident in name_idx:
+            named[ident] = name_idx[ident]
+    # Only act on a single, unambiguous named result.
+    nongenuine = {k: v for k, v in named.items() if v in ("specified", "axiom_discharged", "vacuous")}
+    if len(named) != 1 or not nongenuine:
+        return []
+    pk = next(iter(nongenuine.values()))
+    tok = _badge_token_for(pk)
+    triumphant = re.search(r'\b(PROVED|QED)\b', text)
+    if triumphant and (tok is None or tok not in text):
+        return [f'  HONESTY-BADGE-MISMATCH: names a {pk} result but shows '
+                f'"{triumphant.group(0)}" without its honest "{tok}" token']
+    return []
+
+
+def _plain_ratio(s):
+    if not s:
+        return 0.0
+    ok = sum(1 for c in s if c.isalpha() or c in " ,.;:'-")
+    return ok / len(s)
+
+
+def check_principle_caption(text, vb):
+    """Advisory: the art should teach the PRINCIPLE (the 'why') — pass if it
+    carries a plain-language sentence, >=2 annotated arrows, or a structured
+    <!-- PRINCIPLE: … --> marker. The plain-ratio guard keeps a dense symbolic
+    metrics line from satisfying this spuriously."""
+    if '<!-- PRINCIPLE' in text or re.search(r'\bPRINCIPLE\s*:', text):
+        return []
+    if len(re.findall(r'marker-end\s*=', text)) >= 2:
+        return []
+    for _attrs, inner in _text_runs(text):
+        if len(inner) >= 40 and len(inner.split()) >= 6 and _plain_ratio(inner) >= 0.6:
+            return []
+    return ['  PRINCIPLE-CAPTION-MISSING: no plain-language principle caption / '
+            '>=2 annotated arrows / <!-- PRINCIPLE --> marker (teach the "why")']
+
+
+_SKETCH_RE = re.compile(r'<!--\s*LAYOUT', re.I)
+_SKETCH_BLOCK_RE = re.compile(r'<!--\s*LAYOUT(.*?)-->', re.S | re.I)
+_SKETCH_ROW_RE = re.compile(
+    r'\(\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*"([^"]*)"\s*\)')
+
+
+def check_layout_sketch(text, vb):
+    """The mandatory <!-- LAYOUT … --> comment: one (x,y,w,fs,"content") row per
+    text run. Every rendered <text> must match a sketch row by content-prefix or
+    by position (±14px). Advisory by default; blocking under --require-sketch."""
+    if not _SKETCH_RE.search(text):
+        return ['  LAYOUT-SKETCH-ABSENT: no <!-- LAYOUT … --> block '
+                '(list each text run as (x, y, est_width, font_size, "content"))']
+    findings = []
+    rows = []
+    bm = _SKETCH_BLOCK_RE.search(text)
+    if bm:
+        for rm in _SKETCH_ROW_RE.finditer(bm.group(1)):
+            rows.append((float(rm.group(1)), float(rm.group(2)), rm.group(5)))
+    for t in (_collect_texts(text) or []):
+        ok = False
+        for sx, sy, sc in rows:
+            prefix = sc.strip()[:10]
+            if prefix and prefix in t["content"]:
+                ok = True
+                break
+            if abs(sx - t["x_left"]) <= 14 and abs(sy - t["y"]) <= 14:
+                ok = True
+                break
+        if not ok:
+            findings.append(f'  LAYOUT-SKETCH-MISSING-ROW: rendered text '
+                            f'"{t["content"]}" (x={t["x_left"]:.0f}, y={t["y"]:.0f}) '
+                            f'has no matching sketch row')
+    return findings
+
+
+_SKEL_TAGS = ("circle", "rect", "line", "polyline", "polygon", "ellipse", "text")
+
+
+def structural_skeleton(text):
+    """A multiset (set) of TAG:gx:gy tokens on a 20px grid — the element
+    skeleton, geometry-rounded so genuine variation reads as different while a
+    recycled scaffold reads as the same."""
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError:
+        try:
+            root = ET.fromstring(_sanitize_for_xml(text))
+        except ET.ParseError:
+            return set()
+    _strip_ns(root)
+    toks = set()
+    for e in root.iter():
+        tag = e.tag if isinstance(e.tag, str) else ''
+        if tag not in _SKEL_TAGS:
+            continue
+        xy = None
+        for ax, ay in (("cx", "cy"), ("x", "y"), ("x1", "y1")):
+            v = e.get(ax)
+            if v is not None:
+                try:
+                    xy = (float(v), float(e.get(ay) or 0))
+                    break
+                except ValueError:
+                    pass
+        if xy:
+            toks.add(f'{tag}:{int(xy[0] // 20)}:{int(xy[1] // 20)}')
+    return toks
+
+
+def _jaccard(a, b):
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+def check_uniqueness(path, text, recent):
+    """Advisory: flag a session SVG whose element skeleton is >=82% Jaccard-
+    similar to any of the recent sessions (recycled scaffolding — the canonical
+    050-era gauge-ring/orbit-swarm reuse)."""
+    sk = structural_skeleton(text)
+    if not sk:
+        return []
+    best, who = 0.0, None
+    for rp in recent:
+        if Path(rp).resolve() == Path(path).resolve():
+            continue
+        try:
+            j = _jaccard(sk, structural_skeleton(Path(rp).read_text()))
+        except Exception:
+            continue
+        if j > best:
+            best, who = j, Path(rp).name
+    if best >= 0.82:
+        return [f'  STRUCTURAL-DUP: {Path(path).name} is {best*100:.0f}% '
+                f'skeleton-similar to {who} (recycled scaffolding?)']
+    return []
+
+
+def _lum(hexc):
+    s = (hexc or '').lstrip('#')
+    if len(s) != 6:
+        return None
+    try:
+        rgb = [int(s[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
+    except ValueError:
+        return None
+    rgb = [(c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4) for c in rgb]
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
+
+
+def _contrast(fg, bg):
+    lf, lb = _lum(fg), _lum(bg)
+    if lf is None or lb is None:
+        return None
+    hi, lo = max(lf, lb), min(lf, lb)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+_BG_RECT_RE = re.compile(r'<rect[^>]*\bwidth="([\d.]+)"[^>]*\bfill="(#[0-9a-fA-F]{6})"')
+
+
+def check_contrast(text, vb):
+    """Advisory: WCAG contrast of each directly-filled <text> vs the canvas
+    background. Skips ghost labels (opacity < 0.3) and gradient-filled text."""
+    findings = []
+    bg = '#131a33'
+    if vb:
+        for m in _BG_RECT_RE.finditer(text):
+            try:
+                if abs(float(m.group(1)) - vb[2]) < 2:
+                    bg = m.group(2)
+                    break
+            except ValueError:
+                continue
+    for attrs, inner in _text_runs(text):
+        if not inner:
+            continue
+        fm = re.search(r'fill="(#[0-9a-fA-F]{6})"', attrs)
+        if not fm:
+            continue
+        om = re.search(r'opacity="([\d.]+)"', attrs)
+        if om:
+            try:
+                if float(om.group(1)) < 0.3:
+                    continue
+            except ValueError:
+                pass
+        cr = _contrast(fm.group(1), bg)
+        if cr is not None and cr < 3.0:
+            findings.append(f'  LOW-CONTRAST: text "{inner[:30]}" {cr:.1f}:1 on {bg} (< 3.0)')
+    return findings
+
+
+def check_mobile_twin_present(path, vb, text):
+    """A text-bearing 900x300 session canvas must ship session-NNN.mobile.svg.
+    Blocking under --strict --require-twin (grandfathered: only the file under
+    test is checked, never the whole corpus)."""
+    if vb is None or int(round(vb[2])) != 900 or int(round(vb[3])) != 300:
+        return []
+    if not (_collect_texts(text) or []):
+        return []
+    twin = Path(path).with_name(Path(path).stem + '.mobile.svg')
+    if not twin.exists():
+        return [f'  MOBILE-TWIN-MISSING: {Path(path).name} is a text-bearing '
+                f'900x300 canvas with no {twin.name} (mandatory for text-bearing art)']
+    return []
+
+
+def session_findings(path, text, vb, name_idx, recent, opts):
+    """Run the session-scoped checks (twin/honesty/principle/sketch/uniqueness/
+    contrast) for one journal file. `opts` carries require_* flags (unused here —
+    severity is applied by the caller via the finding tag)."""
+    out = []
+    out += check_mobile_twin_present(path, vb, text)
+    out += check_honesty_badge(text, name_idx)
+    out += check_principle_caption(text, vb)
+    out += check_layout_sketch(text, vb)
+    out += check_uniqueness(path, text, recent)
+    out += check_contrast(text, vb)
+    return out
+
+
 def check_svg(path: Path) -> list:
     return check_svg_text(path.read_text())
 
 
-def check_svg_text(text: str) -> list:
+def check_svg_text(text: str, heartbeat: bool = False) -> list:
     findings = []
     vb = parse_viewbox(text)
     if vb is None:
@@ -309,8 +647,15 @@ def check_svg_text(text: str) -> list:
         return findings
     vb_x, vb_y, vb_w, vb_h = vb
 
+    # Animation sanitizer-safety — applies to EVERY surface, always blocking
+    # (mirrors shell.js ppSanitizeSvg: a <script>/foreignObject/on*=/javascript:
+    # would be stripped and the art would render broken — or is unsafe).
+    findings.extend(check_animation_safety(text))
+
     # Byte budget — only for message-emitted strips (see SVG_BYTE_BUDGET note).
-    if _is_strip(vb):
+    # Heartbeat SVGs ride the /api/heartbeats pipeline (4 MiB), not the 4000-byte
+    # event-message cap, so they are exempt even at strip-like dimensions.
+    if _is_strip(vb) and not heartbeat:
         nbytes = len(text.encode("utf-8"))
         if nbytes > SVG_BYTE_BUDGET:
             findings.append(
@@ -425,6 +770,11 @@ def check_generators():
     if longest:
         samples.append((longest, None, None))
     samples.append(("nonexistent_target_zzz", None, None))  # not-found fallback
+    # Adversarial names force the auto-layout / ellipsize path: an overlap or a
+    # sub-floor font on ANY of these is a real bug (gating). 2026-06-16.
+    for adv in ("x" * 80, "A.B.C.D.E.very_long_qualified_name_that_should_ellipsize",
+                "Σπεκτράλ_θεώρημα_über_größe", "a"):
+        samples.append((adv, None, None))
 
     celeb = here / "generate-celebration-svg.py"
     for tgt, pk, badge_tok in samples:
@@ -443,6 +793,48 @@ def check_generators():
                     findings.append(f"  HONESTY-MISSING: {tag}: expected badge '{badge_tok}'")
                 if pk and pk != "genuine" and badge_tok != "PROVED" and "PROVED" in r.stdout:
                     findings.append(f"  HONESTY-MISMATCH: {tag}: non-genuine ({pk}) rendered as PROVED")
+                # A non-genuine result must not animate as a 'resolved' proof.
+                if pk and pk != "genuine" and 'fill="freeze"' in r.stdout:
+                    findings.append(f"  HONESTY-ANIM: {tag}: non-genuine ({pk}) uses a "
+                                    f"resolving fill=\"freeze\" animation")
+                # The caption must teach, not echo the decl name.
+                if lvl == "intuitive":
+                    runs = [t for _a, t in _text_runs(r.stdout) if t]
+                    if len(runs) >= 2 and runs[0] and runs[0] == runs[1]:
+                        findings.append(f"  PRINCIPLE-ECHO: {tag}: caption repeats the primary line")
+
+    # Feature strip (900x120) must stay under the byte cap and render valid.
+    if g:
+        rf = subprocess.run(
+            ["python3", str(celeb), g, "--feature", "--db", str(root / ".sorry-db")],
+            capture_output=True, text=True)
+        if rf.returncode == 0 and rf.stdout.strip():
+            findings.extend(f"  feature[{g[:24]}]:{f}" for f in check_svg_text(rf.stdout))
+
+    # Uniqueness: distinct decls must produce visually distinct strips — the seed
+    # engine working. The "visual signature" is the SVG with text + aria-label
+    # stripped, so it compares the actual motif geometry AND colour (not the decl
+    # text, which trivially differs). Identical signature => UNIQUENESS-COLLISION
+    # (the seed isn't reaching the art).
+    def _visual_sig(svg):
+        s = re.sub(r'<text\b[^>]*>.*?</text>', '', svg, flags=re.S)
+        return re.sub(r'aria-label="[^"]*"', '', s)
+
+    distinct = [e.get("decl_name") for e in es
+                if e.get("proof_kind") == "genuine" and e.get("decl_name")][:18]
+    sigs = {}
+    for dn in distinct:
+        ru = subprocess.run(
+            ["python3", str(celeb), dn, "--level", "undergrad", "--viewport", "desktop",
+             "--db", str(root / ".sorry-db")], capture_output=True, text=True)
+        if ru.returncode == 0 and ru.stdout.strip():
+            sigs[dn] = _visual_sig(ru.stdout)
+    keys = list(sigs)
+    for i, a in enumerate(keys):
+        for b in keys[i + 1:]:
+            if sigs[a] == sigs[b]:
+                findings.append(f"  UNIQUENESS-COLLISION: '{a[:24]}' and '{b[:24]}' "
+                                f"produced visually identical strips")
 
     brief = here / "generate-briefing-svg.py"
     for lvl in LEVELS:
@@ -461,13 +853,61 @@ def check_generators():
     return findings
 
 
+def _heartbeat_mode(strict, counts_only):
+    """Validate the heartbeat SVGs (svg + svg_mobile) from heartbeats.json. They
+    ride the /api/heartbeats pipeline, so they were previously unvalidated.
+    Advisory (animation-safety is the only hard block). 2026-06-16."""
+    import json
+    root = Path(__file__).resolve().parent.parent
+    hb = root / "heartbeats.json"
+    if not hb.exists():
+        print("smoke-session-svg(heartbeats): heartbeats.json not found — run extract-heartbeats.py")
+        return 0
+    try:
+        entries = json.loads(hb.read_text()).get("entries", [])
+    except Exception as e:
+        print(f"smoke-session-svg(heartbeats): could not read heartbeats.json: {e}")
+        return 0
+    flagged = 0
+    checked = 0
+    unsafe = 0
+    for e in entries:
+        label = e.get("label", "?")
+        for key in ("svg", "svg_mobile"):
+            svg = e.get(key)
+            if not svg or "<svg" not in svg:
+                continue
+            checked += 1
+            f = check_svg_text(svg, heartbeat=True)
+            vb = parse_viewbox(svg)
+            if vb is not None:
+                f += check_principle_caption(svg, vb)
+                f += check_contrast(svg, vb)
+            if f:
+                flagged += 1
+                unsafe += sum('UNSAFE-ANIMATION' in x for x in f)
+                if not counts_only:
+                    print(f"heartbeat {label} [{key}]:")
+                    for x in f:
+                        print(x)
+    print(f"smoke-session-svg(heartbeats): {checked} SVG(s) checked, {flagged} flagged"
+          + (f", {unsafe} UNSAFE" if unsafe else ""))
+    return 1 if (strict and unsafe) else 0
+
+
 def main():
     global MOBILE_WIDTH
     args = sys.argv[1:]
     strict = '--strict' in args
     counts_only = '--counts' in args
     check_gen = '--check-generators' in args
-    args = [a for a in args if a not in ('--strict', '--counts', '--check-generators')]
+    heartbeat_mode = '--heartbeat-svgs' in args
+    require_twin = '--require-twin' in args
+    require_sketch = '--require-sketch' in args
+    require_contrast = '--require-contrast' in args
+    flags = ('--strict', '--counts', '--check-generators', '--heartbeat-svgs',
+             '--require-twin', '--require-sketch', '--require-contrast')
+    args = [a for a in args if a not in flags]
     if '--mobile-width' in args:
         i = args.index('--mobile-width')
         try:
@@ -476,10 +916,15 @@ def main():
         except (IndexError, ValueError):
             del args[i:i + 1]
 
+    if heartbeat_mode:
+        return _heartbeat_mode(strict, counts_only)
+
     if check_gen:
         findings = check_generators()
         gating = [f for f in findings
-                  if any(k in f for k in ('OVERSIZE', 'MOBILE-ILLEGIBLE', 'HONESTY', 'GEN-FAIL'))]
+                  if any(k in f for k in ('OVERSIZE', 'MOBILE-ILLEGIBLE', 'HONESTY', 'GEN-FAIL',
+                                          'UNSAFE-ANIMATION', 'UNIQUENESS-COLLISION',
+                                          'TEXT-OVERLAP', 'FONT-TOO-SMALL', 'PRINCIPLE-ECHO'))]
         if counts_only:
             print("smoke-session-svg(generators): "
                   + ("clean" if not findings else f"{len(findings)} finding(s)"))
@@ -491,26 +936,37 @@ def main():
             print("smoke-session-svg(generators): clean")
         return 1 if (strict and gating) else 0
 
+    all_sessions = [p for p in sorted(glob.glob('JOURNAL/session-*.svg'))
+                    if not p.endswith('.mobile.svg')]
     if not args:
-        paths = sorted(glob.glob('JOURNAL/session-*.svg'))
+        paths = all_sessions
     elif args == ['--latest']:
-        paths = sorted(glob.glob('JOURNAL/session-*.svg'))[-1:]
+        paths = all_sessions[-1:]
     else:
         paths = args
 
+    name_idx = db_name_index(Path(__file__).resolve().parent.parent / ".sorry-db")
+
     total_warnings = 0
     flagged_files = 0
-    overlap_count = 0
-    band_count = 0
-    font_count = 0
-    oversize_count = 0
-    mobile_count = 0
+    overlap_count = band_count = font_count = oversize_count = mobile_count = 0
+    twin_count = badge_count = caption_count = sketch_count = 0
+    dup_count = contrast_count = anim_safe_count = anim_perf_count = 0
     for p in paths:
         path = Path(p)
         if not path.exists():
             print(f"{p}: not found", file=sys.stderr)
             continue
-        findings = check_svg(path)
+        text = path.read_text()
+        vb = parse_viewbox(text)
+        findings = check_svg_text(text)
+        # Session-scoped checks apply only to the 900x300 desktop session canvas
+        # (mobile twins, strips, heartbeats are excluded). Uniqueness compares
+        # against the 8 preceding session canvases (grandfathered: each file is
+        # judged on its own; old files are not re-validated unless listed).
+        if vb and int(round(vb[2])) == 900 and int(round(vb[3])) == 300:
+            recent = [q for q in all_sessions if q < p][-8:]
+            findings += session_findings(path, text, vb, name_idx, recent, None)
         if findings:
             flagged_files += 1
             total_warnings += len(findings)
@@ -525,14 +981,31 @@ def main():
                     oversize_count += 1
                 elif 'MOBILE-ILLEGIBLE' in f:
                     mobile_count += 1
+                elif 'MOBILE-TWIN-MISSING' in f:
+                    twin_count += 1
+                elif 'HONESTY-BADGE' in f:
+                    badge_count += 1
+                elif 'PRINCIPLE-CAPTION-MISSING' in f:
+                    caption_count += 1
+                elif 'LAYOUT-SKETCH' in f:
+                    sketch_count += 1
+                elif 'STRUCTURAL-DUP' in f:
+                    dup_count += 1
+                elif 'LOW-CONTRAST' in f:
+                    contrast_count += 1
+                elif 'UNSAFE-ANIMATION' in f:
+                    anim_safe_count += 1
+                elif 'ANIM-OVERBUDGET' in f:
+                    anim_perf_count += 1
             if not counts_only:
                 print(f"{path.name}:")
                 for f in findings:
                     print(f)
 
-    extra = f" oversize={oversize_count} mobile={mobile_count}" if (oversize_count or mobile_count) else ""
+    extra = (f" oversize={oversize_count} mobile={mobile_count} twin={twin_count} "
+             f"badge={badge_count} caption={caption_count} sketch={sketch_count} "
+             f"dup={dup_count} contrast={contrast_count} anim_unsafe={anim_safe_count}")
     if counts_only:
-        # One-line summary suitable for end-session.sh banner.
         if flagged_files == 0:
             print(f"smoke-session-svg: clean ({len(paths)} SVG)")
         else:
@@ -549,12 +1022,20 @@ def main():
             f"(overlap={overlap_count} band={band_count} font={font_count}{extra})"
         )
 
-    # Strict mode: exit 1 on a real bug — collisions, sub-floor text, an
-    # oversize strip (would be truncated), or an illegible mobile variant.
-    # Band-gutter alone stays advisory (1px crossings are common).
-    if strict and (overlap_count or font_count or oversize_count or mobile_count):
-        return 1
-    return 0
+    # UNSAFE-ANIMATION is ALWAYS blocking (broken/unsafe markup, like a parse
+    # error). Other strict blocks: collisions, sub-floor text, oversize strips,
+    # illegible mobile variants — plus the opt-in --require-* gates. Band-gutter,
+    # honesty-badge, caption, dup, contrast, anim-perf stay advisory.
+    blocking = anim_safe_count
+    if strict:
+        blocking += overlap_count + font_count + oversize_count + mobile_count
+        if require_twin:
+            blocking += twin_count
+        if require_sketch:
+            blocking += sketch_count
+        if require_contrast:
+            blocking += contrast_count
+    return 1 if blocking else 0
 
 
 if __name__ == '__main__':

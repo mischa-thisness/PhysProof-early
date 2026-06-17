@@ -29,7 +29,8 @@ import svg_physics_common as C  # noqa: E402
 
 def _content_for(level, sess, build_label, pct, target, entry, is_frontier):
     decl = (target or {}).get("name") or "the standing frontier"
-    fileb = C.basename((target or {}).get("file") or (entry or {}).get("file") or "")
+    filefull = (target or {}).get("file") or (entry or {}).get("file") or ""
+    fileb = C.basename(filefull)
     line = (target or {}).get("line") or (entry or {}).get("line")
     diff = (target or {}).get("difficulty") or (entry or {}).get("difficulty") or ""
     verdict = (target or {}).get("triage_verdict") or ""
@@ -37,21 +38,29 @@ def _content_for(level, sess, build_label, pct, target, entry, is_frontier):
     ref = (entry or {}).get("reference") or ""
     domain = C.pick_domain(entry or {"decl_name": decl, "file": (target or {}).get("file", "")})
 
+    # A frontier is OPEN, not proved — its badge tone is "open", so the strip
+    # composer renders a neutral ambient motif (never a "resolving/settled"
+    # animation). The principle still teaches what the open subject is about.
     label = "FRONTIER" if is_frontier else "NEXT GAP"
     badge = (label, "open")
     status = f"build {build_label} · {pct}% proved"
     loc = fileb + ((":" + str(line)) if (fileb and line) else "")
+    principle = C.principle_for(domain, entry or {"decl_name": decl, "description": desc})
+    meaning = (entry or {}).get("description") or ""
+    common = {"badge": badge, "domain": domain, "decl": decl, "meaning": meaning,
+              "principle": principle, "difficulty": diff, "locator": loc,
+              "lean_file": filefull, "lean_line": line}
 
     if level == "intuitive":
-        return {"badge": badge, "kicker": f"session {sess} · tonight",
-                "primary": desc, "secondary": status, "domain": domain}
+        return {**common, "kicker": f"session {sess} · {status}",
+                "primary": desc, "secondary": loc or status}
     if level == "grad":
         bits = [b for b in (loc, diff, verdict) if b and b != "UNKNOWN"]
-        return {"badge": badge, "kicker": f"session {sess}",
-                "primary": decl, "secondary": (" · ".join(bits) or status), "domain": domain}
+        return {**common, "kicker": f"session {sess}",
+                "primary": decl, "secondary": (" · ".join(bits) or status)}
     # undergrad
-    return {"badge": badge, "kicker": f"session {sess} · {status}",
-            "primary": decl, "secondary": ref or desc, "domain": domain}
+    return {**common, "kicker": f"session {sess} · {status}",
+            "primary": decl, "secondary": loc or status}
 
 
 def main() -> int:

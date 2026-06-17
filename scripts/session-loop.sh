@@ -496,16 +496,34 @@ PROTOCOL
                 exit 1
             fi
             if [ -f "$SVG_GATE_LATEST_SVG" ]; then
-                if ! python3 scripts/smoke-session-svg.py --strict "$SVG_GATE_LATEST_SVG" >/dev/null 2>&1; then
+                # --strict blocks on overlap / sub-floor font / oversize /
+                # mobile-illegibility AND (2026-06-16) UNSAFE-ANIMATION, which
+                # is always-blocking even without --strict. The twin / sketch /
+                # contrast gates are opt-in: set SVG_STRICT_FLAGS="--require-twin
+                # --require-sketch" to enforce them as the corpus adopts the
+                # mandates (escape hatch ALLOW_MISSING_TWIN=1). Scoped to the
+                # single latest SVG, so prior sessions are grandfathered.
+                SVG_SMOKE_OUT=$(python3 scripts/smoke-session-svg.py --strict ${SVG_STRICT_FLAGS:-} "$SVG_GATE_LATEST_SVG" 2>&1)
+                if [ $? -ne 0 ]; then
+                    if echo "$SVG_SMOKE_OUT" | grep -q 'UNSAFE-ANIMATION'; then
+                        SVG_STOP_REASON="svg_unsafe_anim"
+                        SVG_STOP_MSG="unsafe/non-declarative animation (renders broken)"
+                    elif echo "$SVG_SMOKE_OUT" | grep -q 'MOBILE-TWIN-MISSING'; then
+                        SVG_STOP_REASON="svg_twin_missing"
+                        SVG_STOP_MSG="missing mobile twin (ALLOW_MISSING_TWIN=1 to override)"
+                    else
+                        SVG_STOP_REASON="svg_overlap"
+                        SVG_STOP_MSG="text overlap / sub-floor font / oversize"
+                    fi
                     echo ""
                     echo "  ╭─────────────────────────────────────────────────────────────╮"
-                    echo "  │  ⚠ LOOP BLOCKED — SVG TEXT OVERLAP"
-                    echo "  │  $(basename "$SVG_GATE_LATEST_SVG") has overlap or sub-floor font findings."
+                    echo "  │  ⚠ LOOP BLOCKED — SVG SMOKE: $SVG_STOP_MSG"
+                    echo "  │  $(basename "$SVG_GATE_LATEST_SVG") failed the strict SVG gate."
                     echo "  │  Fix the SVG (see docs/SVG-PROTOCOL.md) before resuming."
                     echo "  │  Run: python3 scripts/smoke-session-svg.py $SVG_GATE_LATEST_SVG"
                     echo "  ╰─────────────────────────────────────────────────────────────╯"
-                    log_stop_reason "svg_overlap" "latest session SVG has unresolved text overlap"
-                    bash scripts/emit.sh stuck "svg_smoke" "loop paused: $(basename "$SVG_GATE_LATEST_SVG") text overlap" 2>/dev/null || true
+                    log_stop_reason "$SVG_STOP_REASON" "latest session SVG: $SVG_STOP_MSG"
+                    bash scripts/emit.sh stuck "svg_smoke" "loop paused: $(basename "$SVG_GATE_LATEST_SVG") $SVG_STOP_MSG" 2>/dev/null || true
                     exit 1
                 fi
             fi

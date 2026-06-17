@@ -11,7 +11,7 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -o pipefail -c
 
-.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness knowledge query-history reclassify strategies metrics loop loop-start loop-end compliance freshness analytics analytics-audit journal-quality journal-lint retro knowledge-query auto-calibrate axiom-matrix conditional-form
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness knowledge query-history reclassify strategies metrics loop loop-start loop-end compliance freshness analytics analytics-audit journal-quality journal-lint retro knowledge-query auto-calibrate axiom-matrix conditional-form
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md orphan-check build-queue papers-coverage papers-render-check papers-audit
 # Session 247 honest-count tooling
@@ -60,7 +60,7 @@ help:
 	@echo ""
 	@echo "  Integrity"
 	@echo "  ─────────────────────────────────────────────────────────────"
-	@echo "  make integrity         Run ALL 26 standalone checks"
+	@echo "  make integrity         Run ALL 27 standalone checks"
 	@echo "  make test              Fail-fast test umbrella: bound-widening gate +"
 	@echo "                         honesty-detector self-test"
 	@echo "  make install-hooks     git config core.hooksPath .githooks (once per clone)"
@@ -71,7 +71,7 @@ help:
 	@echo "                imports axioms envcheck proof-metrics noncomputable"
 	@echo "                struct-fields tautologies instance-sorrys vacuous-axioms"
 	@echo "                citation-lint dashboard-yaml-lint proof-chain-lint"
-	@echo "                glossary-semantic doc-freshness"
+	@echo "                glossary-semantic glossary-coverage doc-freshness"
 	@echo "  make validate-statements  Validate theorem statements for plausibility"
 	@echo "  make mathlib-gaps         Track Mathlib features blocking PhysProof"
 	@echo ""
@@ -340,12 +340,12 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness nolint-audit check-bounds honesty-self-test test-bound-widening
+INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness nolint-audit check-bounds honesty-self-test test-bound-widening
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
 	@echo ""
-	@echo "Full integrity suite complete (26 standalone checks + axiom trace in session)."
+	@echo "Full integrity suite complete (27 standalone checks + axiom trace in session)."
 
 nolint-audit:
 	@bash scripts/nolint-audit.sh --check
@@ -368,8 +368,9 @@ test-bound-widening:
 # corpus (audit 2026-06-10 found 12/15 tests/ files orphaned). Stops at
 # the first red test; honesty-self-test is defined under Honest-count.
 test: test-bound-widening honesty-self-test
+	@python3 scripts/check-glossary-coverage.py --self-test
 	@echo ""
-	@echo "Test umbrella green (2 gates: bound-widening, honesty self-test)."
+	@echo "Test umbrella green (3 gate harnesses: bound-widening, honesty self-test, glossary-coverage)."
 
 vacuous:
 ifdef UPDATE
@@ -518,6 +519,17 @@ proof-chain-lint:
 
 glossary-semantic:
 	@python3 scripts/check-glossary-semantic.py || true
+
+# Glossary COVERAGE gate — companion to glossary-semantic (which checks link
+# *targets*). HARD class: every glossary#SLUG the dashboard UI links to MUST
+# resolve to an <h3 id> in glossary.js. Run with --gate so a broken
+# UI->glossary link fails the suite (no `|| true` — this is a gate, like
+# honesty-self-test / test-bound-widening). The advisory class (unregistered
+# new paper/essay, changelog staleness) exits 0 and only surfaces in the
+# report + feeds regime-detect.py as a HOUSEKEEPING signal. Contract in
+# docs/DASHBOARD-GUIDE.md: a user-facing term ships with its glossary entry.
+glossary-coverage:
+	@python3 scripts/check-glossary-coverage.py --gate
 
 doc-freshness:
 	@python3 scripts/check-doc-freshness.py || true

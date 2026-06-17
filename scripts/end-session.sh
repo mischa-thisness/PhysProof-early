@@ -483,7 +483,11 @@ PID_TRUTH_GS=$!
     python3 scripts/check-doc-freshness.py > "$TMPDIR_END/doc-freshness-end.log" 2>&1 || true
 ) > "$TMPDIR_END/truth-df" &
 PID_TRUTH_DF=$!
-wait $PID_TRUTH_VS $PID_TRUTH_MG $PID_TRUTH_GS $PID_TRUTH_DF 2>/dev/null || true
+(
+    python3 scripts/check-glossary-coverage.py --json > "$TMPDIR_END/glossary-coverage-end.log" 2>&1 || true
+) > "$TMPDIR_END/truth-gc" &
+PID_TRUTH_GC=$!
+wait $PID_TRUTH_VS $PID_TRUTH_MG $PID_TRUTH_GS $PID_TRUTH_DF $PID_TRUTH_GC 2>/dev/null || true
 # Read counts from the JSON the validator always writes — grep'ing the human
 # report double-counts the literal header lines `SUSPICIOUS:` and `LIKELY_BUG:`
 # which fire even when the audit found 0 of either (regression source for the
@@ -503,12 +507,27 @@ VS_SUSPICIOUS=${VS_SUSPICIOUS:-0}
 VS_LIKELY_BUG=${VS_LIKELY_BUG:-0}
 GS_FAIL=$(grep -cE 'FAIL|drift' "$TMPDIR_END/glossary-semantic-end.log" 2>/dev/null || true); GS_FAIL=${GS_FAIL:-0}
 DF_STALE=$(grep -cE 'stale|drift' "$TMPDIR_END/doc-freshness-end.log" 2>/dev/null || true); DF_STALE=${DF_STALE:-0}
+# Glossary coverage: hard = UI->glossary links with no entry (the gate class);
+# advisory = unregistered new paper/essay + changelog staleness. Parse the JSON
+# the check writes (relative path; the script cd's to repo toplevel up top).
+GC_LOG="$TMPDIR_END/glossary-coverage-end.log"
+if [ -f "$GC_LOG" ]; then
+    GC_HARD=$(python3 -c "import json; print(json.load(open('$GC_LOG')).get('hard_findings',0))" 2>/dev/null || echo 0)
+    GC_ADV=$(python3 -c "import json; print(json.load(open('$GC_LOG')).get('advisory_findings',0))" 2>/dev/null || echo 0)
+else
+    GC_HARD=0; GC_ADV=0
+fi
+GC_HARD=${GC_HARD:-0}; GC_ADV=${GC_ADV:-0}
 echo "    Statement validation: $VS_SUSPICIOUS suspicious, $VS_LIKELY_BUG likely-bug"
 echo "    Build queue: $(tail -1 "$TMPDIR_END/mathlib-gaps-end.log" 2>/dev/null | head -c 80)"
 echo "    Glossary semantic: $([ "$GS_FAIL" -eq 0 ] && echo 'clean' || echo "$GS_FAIL drift finding(s)")"
 echo "    Doc freshness: $([ "$DF_STALE" -eq 0 ] && echo 'clean' || echo "$DF_STALE stale doc(s)")"
+echo "    Glossary coverage: $([ "$GC_HARD" -eq 0 ] && echo 'links clean' || echo "$GC_HARD UI link gap(s)")$([ "${GC_ADV:-0}" -gt 0 ] && echo " (+$GC_ADV advisory)")"
 if [ "${VS_LIKELY_BUG:-0}" -gt 0 ] 2>/dev/null; then
     bash scripts/emit.sh stuck "false_statement_detected" "validate-statements flagged $VS_LIKELY_BUG likely-bug statement(s) — see .statement-validation.json" 2>/dev/null || true
+fi
+if [ "${GC_HARD:-0}" -gt 0 ] 2>/dev/null; then
+    bash scripts/emit.sh stuck "glossary_coverage_gap" "check-glossary-coverage flagged $GC_HARD UI link(s) pointing at a glossary anchor with no entry — add the <h3 id> to glossary.js" 2>/dev/null || true
 fi
 
 # ── Integrity gate ───────────────────────────────────────────────────
@@ -917,6 +936,21 @@ if [ -n "$LATEST_J" ]; then
         SVG_COUNTS=$(python3 scripts/smoke-session-svg.py --counts "$LATEST_SVG" 2>/dev/null || true)
         SVG_OVERLAPS=$(echo "$SVG_COUNTS" | sed -n 's/.*overlaps=\([0-9]*\).*/\1/p')
         SVG_FONT=$(echo "$SVG_COUNTS" | sed -n 's/.*font=\([0-9]*\).*/\1/p')
+        # 2026-06-16 advisory counters (forward-only; non-blocking here).
+        SVG_TWIN=$(echo "$SVG_COUNTS" | sed -n 's/.*twin=\([0-9]*\).*/\1/p')
+        SVG_SKETCH=$(echo "$SVG_COUNTS" | sed -n 's/.*sketch=\([0-9]*\).*/\1/p')
+        SVG_CAPTION=$(echo "$SVG_COUNTS" | sed -n 's/.*caption=\([0-9]*\).*/\1/p')
+        SVG_DUP=$(echo "$SVG_COUNTS" | sed -n 's/.*dup=\([0-9]*\).*/\1/p')
+        SVG_ANIM_UNSAFE=$(echo "$SVG_COUNTS" | sed -n 's/.*anim_unsafe=\([0-9]*\).*/\1/p')
+        if [ "${SVG_ANIM_UNSAFE:-0}" -gt 0 ]; then
+            echo ""
+            echo "  ╭─────────────────────────────────────────────────────────────╮"
+            echo "  │  ✖ UNSAFE ANIMATION: $(basename "$LATEST_SVG")"
+            echo "  │  <script>/foreignObject/on*= will be STRIPPED by the dashboard"
+            echo "  │  sanitizer — the art renders broken. Use declarative <animate>."
+            echo "  │  This BLOCKS session-loop.sh resume. Fix before cycling."
+            echo "  ╰─────────────────────────────────────────────────────────────╯"
+        fi
         if [ "${SVG_OVERLAPS:-0}" -gt 0 ] || [ "${SVG_FONT:-0}" -gt 0 ]; then
             echo ""
             echo "  ╭─────────────────────────────────────────────────────────────╮"
@@ -925,6 +959,10 @@ if [ -n "$LATEST_J" ]; then
             echo "  │  See docs/SVG-PROTOCOL.md (text-overlap rules, 8pt floor)."
             echo "  │  Run: python3 scripts/smoke-session-svg.py $LATEST_SVG"
             echo "  ╰─────────────────────────────────────────────────────────────╯"
+        fi
+        # Advisory nudges (forward-only mandates — never block here).
+        if [ "${SVG_TWIN:-0}" -gt 0 ] || [ "${SVG_SKETCH:-0}" -gt 0 ] || [ "${SVG_CAPTION:-0}" -gt 0 ] || [ "${SVG_DUP:-0}" -gt 0 ]; then
+            echo "  ⓘ SVG advisories: twin=${SVG_TWIN:-0} sketch=${SVG_SKETCH:-0} caption=${SVG_CAPTION:-0} dup=${SVG_DUP:-0} (see docs/SVG-PROTOCOL.md)"
         fi
     else
         echo ""
