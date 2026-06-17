@@ -9137,6 +9137,40 @@ function _intelNodeTriageWorst(sorryNames) {
   return worst;
 }
 
+// Compute the per-node inspect context ONCE (was inline at the top of
+// renderDetail). Pure given the global data (appData / NODES / STATUS_COLORS);
+// the returned object is the single source the panel sections read from.
+// Extracting it removes the "everything recomputed inline" coupling and makes
+// the per-node derivation reusable + testable (e.g. the snapshot harness).
+function buildDetailCtx(n) {
+  var allSorrys = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
+  var nodePath = n.file ? n.file.replace(/[.]lean$/, '') : '';
+  var nodeSorrys = nodePath ? allSorrys.filter(function(s) {
+    if (!s.file) return false;
+    return s.file.replace(/[.]lean$/, '').indexOf(nodePath) >= 0;
+  }) : [];
+  var kinds = {}, tags = {}, estLines = null, stmtOk = true, axiomCandidate = false, missingTC = [];
+  nodeSorrys.forEach(function(s) {
+    if (s.kind) kinds[s.kind] = (kinds[s.kind] || 0) + 1;
+    (s.tags || []).forEach(function(t) { tags[t] = true; });
+    if (s.estimated_lines && !estLines) estLines = s.estimated_lines;
+    if (s.statement_typechecks === false) stmtOk = false;
+    if (s.is_axiom_candidate) axiomCandidate = true;
+    (s.missing_typeclasses || []).forEach(function(tc) { if (missingTC.indexOf(tc) < 0) missingTC.push(tc); });
+  });
+  var primaryKind = null, maxKindCount = 0;
+  for (var kk in kinds) { if (kinds[kk] > maxKindCount) { maxKindCount = kinds[kk]; primaryKind = kk; } }
+  return {
+    n: n, sc: STATUS_COLORS[n.status] || "var(--text-muted)", nref: n,
+    blockedByNodes: NODES.filter(function(x){ return (n.blockedBy||[]).indexOf(x.id) >= 0; }),
+    blocksNodes: NODES.filter(function(x){ return (n.blocks||[]).indexOf(x.id) >= 0; }),
+    allSorrysEarly: allSorrys, nodePathEarly: nodePath, nodeSorrysEarly: nodeSorrys,
+    nodeKinds: kinds, nodeTags: tags, nodeEstLines: estLines, nodeStmtOk: stmtOk,
+    nodeAxiomCandidate: axiomCandidate, nodeMissingTC: missingTC,
+    primaryKind: primaryKind, tagList: Object.keys(tags)
+  };
+}
+
 function renderDetail() {
   var panel = document.getElementById("detail-panel");
   if (!panel) return;
@@ -9147,39 +9181,25 @@ function renderDetail() {
     return;
   }
   if (mascotEl) mascotEl.style.display = 'none';
-  var n = selectedNode;
-  var sc = STATUS_COLORS[n.status] || "var(--text-muted)";
-  var blockedByNodes = NODES.filter(function(x){return (n.blockedBy||[]).indexOf(x.id) >= 0;});
-  var blocksNodes = NODES.filter(function(x){return (n.blocks||[]).indexOf(x.id) >= 0;});
-  var nref = n;
-
-  // Pre-fetch sorry-db records for this node (used across multiple sections)
-  var _allSorrysEarly = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
-  var _nodePathEarly = n.file ? n.file.replace(/[.]lean$/, '') : '';
-  var _nodeSorrysEarly = _nodePathEarly ? _allSorrysEarly.filter(function(s) {
-    if (!s.file) return false;
-    return s.file.replace(/[.]lean$/, '').indexOf(_nodePathEarly) >= 0;
-  }) : [];
-
-  // Derive aggregate fields from sorry records
-  var _nodeKinds = {};
-  var _nodeTags = {};
-  var _nodeEstLines = null;
-  var _nodeStmtOk = true;
-  var _nodeAxiomCandidate = false;
-  var _nodeMissingTC = [];
-  _nodeSorrysEarly.forEach(function(s) {
-    if (s.kind) _nodeKinds[s.kind] = (_nodeKinds[s.kind] || 0) + 1;
-    (s.tags || []).forEach(function(t) { _nodeTags[t] = true; });
-    if (s.estimated_lines && !_nodeEstLines) _nodeEstLines = s.estimated_lines;
-    if (s.statement_typechecks === false) _nodeStmtOk = false;
-    if (s.is_axiom_candidate) _nodeAxiomCandidate = true;
-    (s.missing_typeclasses || []).forEach(function(tc) { if (_nodeMissingTC.indexOf(tc) < 0) _nodeMissingTC.push(tc); });
-  });
-  var _primaryKind = null;
-  var _maxKindCount = 0;
-  for (var kk in _nodeKinds) { if (_nodeKinds[kk] > _maxKindCount) { _maxKindCount = _nodeKinds[kk]; _primaryKind = kk; } }
-  var _tagList = Object.keys(_nodeTags);
+  // Context computed once in buildDetailCtx (above); locals re-bound here so the
+  // section code below is unchanged. Same values as the former inline block.
+  var _ctx = buildDetailCtx(selectedNode);
+  var n = _ctx.n;
+  var sc = _ctx.sc;
+  var blockedByNodes = _ctx.blockedByNodes;
+  var blocksNodes = _ctx.blocksNodes;
+  var nref = _ctx.nref;
+  var _allSorrysEarly = _ctx.allSorrysEarly;
+  var _nodePathEarly = _ctx.nodePathEarly;
+  var _nodeSorrysEarly = _ctx.nodeSorrysEarly;
+  var _nodeKinds = _ctx.nodeKinds;
+  var _nodeTags = _ctx.nodeTags;
+  var _nodeEstLines = _ctx.nodeEstLines;
+  var _nodeStmtOk = _ctx.nodeStmtOk;
+  var _nodeAxiomCandidate = _ctx.nodeAxiomCandidate;
+  var _nodeMissingTC = _ctx.nodeMissingTC;
+  var _primaryKind = _ctx.primaryKind;
+  var _tagList = _ctx.tagList;
 
   var html = '<div class="detail-content">';
 
@@ -10573,12 +10593,25 @@ function renderDetail() {
 
   var _secBottom = html.substring(_mark); html = html.substring(0, _mark);
 
-  // === Concatenate in decision-first order ===
-  // html already contains: header + meta + warnings + conditional form + priority
-  html += _secStateStrategy;           // open sorrys, critical path, deps, contagion, strategy journal/recs/calibration, evidence, replay
-  html += _secContext;                  // narrative, claims, pipeline, bounds
-  html += wrapDiagnostics(_secDeep + _secMathlib);  // collapsed "Diagnostics & metrics": kolmogorov, physics, integrity, audit, mathlib
-  html += _secBottom;                  // references, millennium, hawking/confinement, stone
+  // === Assemble groups, decision-first order ===
+  // Each group is a string carved above; ORDER and the diagnostics collapse are
+  // data here, not a hardcoded concatenation (reorder/insert a group = a table
+  // edit). The identity group already holds header -> priority, opened with the
+  // detail-content div. Empty groups are skipped (byte-identical to += empty).
+  // (No backticks in comments here -- this lives inside the HTML_BODY literal.)
+  var _detailGroups = [
+    { id: 'identity',    order: 10, body: html },
+    { id: 'state',       order: 20, body: _secStateStrategy },
+    { id: 'context',     order: 30, body: _secContext },
+    { id: 'diagnostics', order: 40, body: _secDeep + _secMathlib, collapse: true },
+    { id: 'bottom',      order: 50, body: _secBottom }
+  ];
+  html = _detailGroups
+    .slice().sort(function(a, b) { return a.order - b.order; })
+    .reduce(function(acc, g) {
+      if (!g.body) return acc;
+      return acc + (g.collapse ? wrapDiagnostics(g.body) : g.body);
+    }, '');
 
   html += '</div>';
   panel.innerHTML = html;
