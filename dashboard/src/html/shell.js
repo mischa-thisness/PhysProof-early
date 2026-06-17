@@ -7,7 +7,7 @@ import { LIVE_CSS } from '../styles/live.js';
 import { COMPONENT_CSS } from '../styles/components.js';
 import { ANIMATION_CSS } from '../styles/animations.js';
 import { PAPER_CSS } from '../styles/paper.js';
-import { LOGO_SVG, ALFFA_SVG } from '../lib/svg-assets.js';
+import { LOGO_SVG, ALFFA_SVG, AWARE_SUN_AVATAR } from '../lib/svg-assets.js';
 import { BUNDLED_DATA, MASSGAP_PIPELINE } from '../lib/bundled-data.js';
 import { ICON_MASS_GAP, ICON_NONLOCALITY, ICON_BEKENSTEIN, ICON_SPECTRAL, ICON_GUT, ICON_DIGITAL } from '../assets/claim-icons.js';
 
@@ -5836,7 +5836,7 @@ function renderHeaderHtml(navHtml) {
     + '<a href="#" onclick="loadReadme();openModal(&apos;readme-modal&apos;,this);return false" title="View project README" style="position:absolute;top:2px;left:132px;text-decoration:none;font-size:9px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">README</a>'
     + '</div>'
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
-    + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <span class="proof-stories-wrap"><button type="button" class="proof-stories-pill" id="proof-stories-pill" aria-haspopup="true" aria-expanded="false" onclick="toggleProofStories(this);return false" title="Milestone essays \u2014 the project told in 100-proof eras">\ud83d\udcd6 Proof Stories <span id="proof-stories-count">(8)</span> <span class="ps-caret">\u25be</span></button><div class="proof-stories-popover" id="proof-stories-popover" role="menu"><a href="#" class="proof-story-link" role="menuitem" onclick="loadBuilding800();openModal(&apos;building800-modal&apos;,this);closeProofStories();return false" title="First 800 proofs completed">Building\u2011800\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadLucid700();openModal(&apos;lucid700-modal&apos;,this);closeProofStories();return false" title="First 700 proofs completed">Lucid\u2011700\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadPatient600();openModal(&apos;patient600-modal&apos;,this);closeProofStories();return false" title="First 600 proofs completed">Patient\u2011600\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadHonest500();openModal(&apos;honest500-modal&apos;,this);closeProofStories();return false" title="First 500 proofs completed">Honest\u2011500\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadDeep400();openModal(&apos;deep400-modal&apos;,this);closeProofStories();return false" title="First 400 proofs completed">Deep\u2011400\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadCurious300();openModal(&apos;curious300-modal&apos;,this);closeProofStories();return false" title="First 300 proofs completed">Curious\u2011300\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadCrazy200();openModal(&apos;crazy200-modal&apos;,this);closeProofStories();return false" title="First 200 proofs completed">Crazy\u2011200\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadFun100();openModal(&apos;fun100-modal&apos;,this);closeProofStories();return false" title="First 100 proofs completed">Fun\u2011100\u2011Done</a></div></span><span class="proof-stories-wrap"><button type="button" class="proof-stories-pill" id="papers-pill" aria-haspopup="true" aria-expanded="false" onclick="togglePapers(this);return false" title="Our collaborative papers">\ud83d\udcc4 Interesting Papers <span id="papers-count">(7)</span> <span class="ps-caret">\u25be</span></button><div class="proof-stories-popover" id="papers-popover" role="menu"><a href="/awareness" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Participatory Proof \u2014 a formal scaffolding for digital machine awareness (paper, April 2026)">The Participatory Proof</a><a href="/in-verse" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The In-Verse Elephant, Compiled \u2014 local-to-global failure as a machine-checkable taxonomy, in reply to Curt Jaimungal (paper, April 2026)">The In-Verse Elephant</a><a href="/validation-as-proof" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="Validation as Proof — situating the empirical-anchoring methodology against formal-methods, scientific-software validation, and ML-benchmark traditions (methodology paper, May 2026)">Validation as Proof</a><a href="/chiang-reply" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Deepfake Medium, Compiled — Ted Chiang’s consciousness test as a machine-checkable audit of AWARENESS, in reply to Ted Chiang (paper, June 2026)">The Deepfake Medium</a><a href="/cyclic-universe" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Clock That Strikes Once \u2014 formalising the quantum cyclic universe, a balanced and honest companion to Carroll-Diachenko-Dulani 2026 (paper, June 2026)">The Clock That Strikes Once</a><a href="/compression-intelligence" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="Compression Is Intelligence, Compiled \u2014 3Blue1Brown\u2019s entropy lesson as kernel-checkable information theory, in reply to 3Blue1Brown (paper, June 2026)">Compression Is Intelligence</a><a href="/aware-sun" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Aware Sun, Compiled — Gaia transduces sunlight into computational awareness of itself; the atom budget to engulf the planet in a deterministic simulation (paper, June 2026)">The Aware Sun</a></div></span></h1>'
+    + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <span class="proof-stories-wrap"><button type="button" class="proof-stories-pill" id="proof-stories-pill" aria-haspopup="true" aria-expanded="false" onclick="toggleProofStories(this);return false" title="Milestone essays \u2014 the project told in 100-proof eras">\ud83d\udcd6 Proof Stories <span id="proof-stories-count">(8)</span> <span class="ps-caret">\u25be</span></button><div class="proof-stories-popover" id="proof-stories-popover" role="menu"><a href="#" class="proof-story-link" role="menuitem" onclick="loadBuilding800();openModal(&apos;building800-modal&apos;,this);closeProofStories();return false" title="First 800 proofs completed">Building\u2011800\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadLucid700();openModal(&apos;lucid700-modal&apos;,this);closeProofStories();return false" title="First 700 proofs completed">Lucid\u2011700\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadPatient600();openModal(&apos;patient600-modal&apos;,this);closeProofStories();return false" title="First 600 proofs completed">Patient\u2011600\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadHonest500();openModal(&apos;honest500-modal&apos;,this);closeProofStories();return false" title="First 500 proofs completed">Honest\u2011500\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadDeep400();openModal(&apos;deep400-modal&apos;,this);closeProofStories();return false" title="First 400 proofs completed">Deep\u2011400\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadCurious300();openModal(&apos;curious300-modal&apos;,this);closeProofStories();return false" title="First 300 proofs completed">Curious\u2011300\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadCrazy200();openModal(&apos;crazy200-modal&apos;,this);closeProofStories();return false" title="First 200 proofs completed">Crazy\u2011200\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadFun100();openModal(&apos;fun100-modal&apos;,this);closeProofStories();return false" title="First 100 proofs completed">Fun\u2011100\u2011Done</a></div></span><span class="proof-stories-wrap"><button type="button" class="proof-stories-pill" id="papers-pill" aria-haspopup="true" aria-expanded="false" onclick="togglePapers(this);return false" title="Our collaborative papers">\ud83d\udcc4 Interesting Papers <span id="papers-count">(7)</span> <span class="ps-caret">\u25be</span></button><div class="proof-stories-popover" id="papers-popover" role="menu"><a href="/awareness" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Participatory Proof \u2014 a formal scaffolding for digital machine awareness (paper, April 2026)">The Participatory Proof</a><a href="/in-verse" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The In-Verse Elephant, Compiled \u2014 local-to-global failure as a machine-checkable taxonomy, in reply to Curt Jaimungal (paper, April 2026)">The In-Verse Elephant</a><a href="/validation-as-proof" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="Validation as Proof — situating the empirical-anchoring methodology against formal-methods, scientific-software validation, and ML-benchmark traditions (methodology paper, May 2026)">Validation as Proof</a><a href="/chiang-reply" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Deepfake Medium, Compiled — Ted Chiang’s consciousness test as a machine-checkable audit of AWARENESS, in reply to Ted Chiang (paper, June 2026)">The Deepfake Medium</a><a href="/cyclic-universe" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Clock That Strikes Once \u2014 formalising the quantum cyclic universe, a balanced and honest companion to Carroll-Diachenko-Dulani 2026 (paper, June 2026)">The Clock That Strikes Once</a><a href="/compression-intelligence" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="Compression Is Intelligence, Compiled \u2014 3Blue1Brown\u2019s entropy lesson as kernel-checkable information theory, in reply to 3Blue1Brown (paper, June 2026)">Compression Is Intelligence</a><a href="/aware-sun" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Aware Sun, Compiled — Gaia transduces sunlight into computational awareness of itself; the atom budget to engulf the planet in a deterministic simulation (paper, June 2026)">The Aware Sun</a></div></span><span class="proof-stories-wrap"><a href="/aware-sun" target="_blank" rel="noopener" title="New paper — The Aware Sun, Compiled: how Gaia transduces sunlight into computational awareness of itself" style="display:inline-flex;align-items:center;gap:5px;margin-left:6px;padding:2px 10px 2px 6px;border-radius:12px;background:linear-gradient(90deg,#fff3d4,#ffe1ac);border:1px solid #f0c264;color:#8a5a10;font-family:Inter,sans-serif;font-size:11px;font-weight:600;text-decoration:none;white-space:nowrap;line-height:1.5">${AWARE_SUN_AVATAR}<span>New · The Aware Sun</span><span style="color:#e0892a">✨</span></a></span></h1>'
     + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <span class="itfrombit-trigger" id="itfrombit-trigger" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</span></div>'
     + '<div id="stats-inline" role="status" aria-live="polite" aria-atomic="false" aria-label="Project metrics"></div>'
     + '</div>'
@@ -9165,6 +9165,37 @@ function buildDetailCtx(n) {
   });
   var primaryKind = null, maxKindCount = 0;
   for (var kk in kinds) { if (kinds[kk] > maxKindCount) { maxKindCount = kinds[kk]; primaryKind = kk; } }
+  // --- Shared derived vars (formerly computed inline in renderDetail body) ---
+  // Hoisted here so each per-section sec_<id>(ctx) function can re-bind them
+  // from ctx instead of recomputing. Values are byte-for-byte the same as the
+  // former inline computations (same inputs, same order). (No backticks here.)
+  var sorryNames = _intelNodeSorryNames(nodeSorrys);
+  var worstTriage = _intelNodeTriageWorst(sorryNames);
+  var trustInfo = _intelTrust(n.id);
+  var fc = _intelFileConfidence(n.file);
+  // Conditional-form warnings — depends on sorryNames + nodeSorrys (was inline
+  // at section 2d). The forEach chain is moved verbatim.
+  var condWarnings = [];
+  sorryNames.forEach(function(sn) {
+    var cf = _intelConditional(sn);
+    if (cf) condWarnings.push(cf);
+  });
+  nodeSorrys.forEach(function(s) {
+    if (s.status === 'done' && s.name) {
+      var cf = _intelConditional(s.name);
+      if (cf && !condWarnings.some(function(w) { return w.name === cf.name; })) condWarnings.push(cf);
+    }
+  });
+  // Proof-intelligence sorry set (was inline ~line 9828). Recomputed from
+  // nodePath so it matches the former allSorrysPI / nodeSorrysPI exactly.
+  var allSorrysPI = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
+  var nodePathPI = n.file ? n.file.replace(/[.]lean$/, '') : '';
+  var nodeSorrysPI = nodePathPI ? allSorrysPI.filter(function(s) {
+    if (!s.file) return false;
+    return s.file.replace(/[.]lean$/, '').indexOf(nodePathPI) >= 0;
+  }) : [];
+  var grounding = getNodeGrounding(n);
+  var bodyExperiments = getNodeExperiments(n);
   return {
     n: n, sc: STATUS_COLORS[n.status] || "var(--text-muted)", nref: n,
     blockedByNodes: NODES.filter(function(x){ return (n.blockedBy||[]).indexOf(x.id) >= 0; }),
@@ -9172,54 +9203,40 @@ function buildDetailCtx(n) {
     allSorrysEarly: allSorrys, nodePathEarly: nodePath, nodeSorrysEarly: nodeSorrys,
     nodeKinds: kinds, nodeTags: tags, nodeEstLines: estLines, nodeStmtOk: stmtOk,
     nodeAxiomCandidate: axiomCandidate, nodeMissingTC: missingTC,
-    primaryKind: primaryKind, tagList: Object.keys(tags)
+    primaryKind: primaryKind, tagList: Object.keys(tags),
+    sorryNames: sorryNames, worstTriage: worstTriage, trustInfo: trustInfo, fc: fc,
+    condWarnings: condWarnings,
+    allSorrysPI: allSorrysPI, nodeSorrysPI: nodeSorrysPI,
+    grounding: grounding, bodyExperiments: bodyExperiments
   };
 }
 
-function renderDetail() {
-  var panel = document.getElementById("detail-panel");
-  if (!panel) return;
-  var mascotEl = document.getElementById('sidebar-mascot');
-  if (!selectedNode) {
-    panel.innerHTML = '<div class="detail-empty">Click a node to inspect</div>';
-    if (mascotEl) mascotEl.style.display = '';
-    return;
-  }
-  if (mascotEl) mascotEl.style.display = 'none';
-  // Context computed once in buildDetailCtx (above); locals re-bound here so the
-  // section code below is unchanged. Same values as the former inline block.
-  var _ctx = buildDetailCtx(selectedNode);
-  var n = _ctx.n;
-  var sc = _ctx.sc;
-  var blockedByNodes = _ctx.blockedByNodes;
-  var blocksNodes = _ctx.blocksNodes;
-  var nref = _ctx.nref;
-  var _allSorrysEarly = _ctx.allSorrysEarly;
-  var _nodePathEarly = _ctx.nodePathEarly;
-  var _nodeSorrysEarly = _ctx.nodeSorrysEarly;
-  var _nodeKinds = _ctx.nodeKinds;
-  var _nodeTags = _ctx.nodeTags;
-  var _nodeEstLines = _ctx.nodeEstLines;
-  var _nodeStmtOk = _ctx.nodeStmtOk;
-  var _nodeAxiomCandidate = _ctx.nodeAxiomCandidate;
-  var _nodeMissingTC = _ctx.nodeMissingTC;
-  var _primaryKind = _ctx.primaryKind;
-  var _tagList = _ctx.tagList;
+// ===== Per-section detail renderers =====
+// Each sec_<id>(ctx) is a VERBATIM move of one section out of the former
+// renderDetail body. It keeps its own if-guard inline (returns '' when the
+// guard fails), builds a LOCAL html string, and returns it. Module-scope
+// globals (appData / NODES / esc / STATUS_COLORS / getNodeGrounding / ...) are
+// referenced directly; only the per-node derived vars are re-bound from ctx.
+// The DETAIL_SECTIONS registry below orders them; renderDetail() is the driver.
+// (No backticks anywhere in these comments/strings — they live in HTML_BODY.)
 
-  var html = '<div class="detail-content">';
+// --- identity group ---
 
+function sec_header(ctx) {
+  var n = ctx.n, sc = ctx.sc;
+  var html = '';
   // 1. Header: status icon + name + phase badge + intelligence badges (one line)
-  var _sorryNames = _intelNodeSorryNames(_nodeSorrysEarly);
-  var _worstTriage = _intelNodeTriageWorst(_sorryNames);
-  var _trustInfo = _intelTrust(n.id);
+  var _sorryNames = ctx.sorryNames;
+  var _worstTriage = ctx.worstTriage;
+  var _trustInfo = ctx.trustInfo;
   html += '<div class="detail-header">';
-  html += '<span class="detail-header-icon" style="color:'+sc+'" title="Current status: ' + esc(n.status) + '">'+(STATUS_ICONS[n.status] || '\u25CF')+'</span>';
+  html += '<span class="detail-header-icon" style="color:'+sc+'" title="Current status: ' + esc(n.status) + '">'+(STATUS_ICONS[n.status] || '●')+'</span>';
   html += '<a href="#" class="detail-name paper-link" data-file="PhysProof/'+esc(n.file || '')+'" title="View mathematical paper for ' + esc(n.label) + '">'+esc(n.label)+'</a>';
   html += '<span class="detail-badge" style="background:color-mix(in srgb, '+PHASE_COLORS[n.phase]+' 13%, transparent);color:'+PHASE_COLORS[n.phase]+'" title="Architecture phase in the formalization roadmap">Phase '+n.phase+'</span>';
   // Triage verdict badge
   if (_worstTriage && _worstTriage.verdict && _worstTriage.verdict !== 'UNKNOWN') {
     var _tvColors = { 'LIKELY_FALSE': 'var(--red)', 'POISONED': 'var(--coral)', 'SUSPICIOUS': 'var(--amber)', 'LIKELY_TRUE': 'var(--green)' };
-    var _tvIcons = { 'LIKELY_FALSE': '\u2717', 'POISONED': '\u2623', 'SUSPICIOUS': '\u26A0', 'LIKELY_TRUE': '\u2713' };
+    var _tvIcons = { 'LIKELY_FALSE': '✗', 'POISONED': '☣', 'SUSPICIOUS': '⚠', 'LIKELY_TRUE': '✓' };
     var _tvHints = { 'LIKELY_FALSE': 'Statement likely false (documented counterexample or structural issue)', 'POISONED': 'Transitively poisoned by sorry in upstream definition', 'SUSPICIOUS': 'Suspicious patterns detected (may need domain conditions)', 'LIKELY_TRUE': 'Statement analysis suggests provability' };
     var _tvFindings = (_worstTriage.findings || []).map(function(f) { return f.reason || ''; }).join('; ');
     html += '<span style="font-size:8px;font-weight:600;padding:1px 5px;border-radius:3px;background:color-mix(in srgb,' + (_tvColors[_worstTriage.verdict] || 'var(--text3)') + ' 15%,transparent);color:' + (_tvColors[_worstTriage.verdict] || 'var(--text3)') + '" title="' + esc((_tvHints[_worstTriage.verdict] || _worstTriage.verdict) + (_tvFindings ? ' | ' + _tvFindings : '')) + '">' + (_tvIcons[_worstTriage.verdict] || '') + ' ' + esc(_worstTriage.verdict.replace(/_/g, ' ').toLowerCase()) + '</span>';
@@ -9231,11 +9248,16 @@ function renderDetail() {
     var _tl = _trustInfo.trust_level;
     var _tlAxioms = (_trustInfo.axioms_in_closure || []).join(', ');
     if (_tl >= 2) {
-      html += '<span style="font-size:8px;padding:1px 5px;border-radius:3px;background:color-mix(in srgb,' + (_tlColors[_tl] || 'var(--text3)') + ' 12%,transparent);color:' + (_tlColors[_tl] || 'var(--text3)') + '" title="Trust level ' + _tl + ': ' + esc(_tlNames[_tl] || 'Unknown') + (_tlAxioms ? ' | Axioms: ' + esc(_tlAxioms) : '') + '">\u26E8 ' + esc(_tlNames[_tl] || 'L' + _tl) + '</span>';
+      html += '<span style="font-size:8px;padding:1px 5px;border-radius:3px;background:color-mix(in srgb,' + (_tlColors[_tl] || 'var(--text3)') + ' 12%,transparent);color:' + (_tlColors[_tl] || 'var(--text3)') + '" title="Trust level ' + _tl + ': ' + esc(_tlNames[_tl] || 'Unknown') + (_tlAxioms ? ' | Axioms: ' + esc(_tlAxioms) : '') + '">⛨ ' + esc(_tlNames[_tl] || 'L' + _tl) + '</span>';
     }
   }
   html += '</div>';
+  return html;
+}
 
+function sec_pillar_link(ctx) {
+  var n = ctx.n;
+  var html = '';
   // 1b. Pillar-paper link (between header and meta). If this node belongs
   // to a pillar that has a published pillar paper, surface a one-line
   // link to it under the title. Yang-Mills was the first pillar paper
@@ -9245,43 +9267,57 @@ function renderDetail() {
   // hardcoded prefix arrays + five near-identical HTML blocks). A node may sit
   // in several pillars' scope; each matching link renders in array order.
   matchPillars(n.file).forEach(function(p) { html += pillarLinkHtml(p); });
+  return html;
+}
 
+function sec_meta(ctx) {
+  var n = ctx.n;
+  var _nodeEstLines = ctx.nodeEstLines;
+  var _primaryKind = ctx.primaryKind;
+  var html = '';
   // 2. Meta: status, difficulty, kind, sorrys, file — all inline
   html += '<div class="detail-meta">';
   html += '<span title="Proof status: open = unproved, done = proved, stuck = attempted but blocked">' + esc(n.status) + '</span>';
-  html += '<span>\u00b7</span>';
+  html += '<span>·</span>';
   html += '<span title="Estimated difficulty of proving this node">' + esc(n.difficulty) + '</span>';
   if (_nodeEstLines) {
     html += '<span style="font-size:8px;color:var(--text3)" title="Estimated lines of proof code needed">(~' + esc(String(_nodeEstLines)) + ' lines)</span>';
   }
-  html += '<span>\u00b7</span>';
+  html += '<span>·</span>';
   if (_primaryKind) {
     var _kindColors = { theorem: 'var(--cyan)', def: 'var(--purple)', instance: 'var(--amber)', lemma: 'var(--green)' };
     var _kindHints = { theorem: 'A mathematical theorem requiring proof', def: 'A definition — sorry here means the value is undefined (contagion risk)', instance: 'A typeclass instance — sorry here silently poisons all downstream users', lemma: 'A helper lemma used by other proofs' };
     html += '<span style="font-size:8px;padding:1px 4px;border-radius:2px;background:color-mix(in srgb,' + (_kindColors[_primaryKind] || 'var(--text3)') + ' 12%,transparent);color:' + (_kindColors[_primaryKind] || 'var(--text3)') + ';font-weight:600" title="' + esc(_kindHints[_primaryKind] || 'Declaration type: ' + _primaryKind) + '">' + esc(_primaryKind) + '</span>';
-    html += '<span>\u00b7</span>';
+    html += '<span>·</span>';
   }
   if (n.status === 'done' && n.sorry === 0 && !n.axiom_count) {
-    html += '<span class="v" title="All sorrys in this file have been replaced with genuine proofs">\u2713 proven</span>';
+    html += '<span class="v" title="All sorrys in this file have been replaced with genuine proofs">✓ proven</span>';
   } else if (n.status === 'done' && n.sorry === 0 && n.axiom_count > 0) {
-    html += '<span class="v" title="Proved but relies on ' + n.axiom_count + ' custom axiom(s) — not pure Mathlib">\u26A1 ' + n.axiom_count + ' axiom' + (n.axiom_count !== 1 ? 's' : '') + '</span>';
+    html += '<span class="v" title="Proved but relies on ' + n.axiom_count + ' custom axiom(s) — not pure Mathlib">⚡ ' + n.axiom_count + ' axiom' + (n.axiom_count !== 1 ? 's' : '') + '</span>';
   } else {
     html += '<span title="Number of sorry placeholders remaining in this file">' + n.sorry + ' sorry' + (n.sorry !== 1 ? 's' : '') + '</span>';
   }
   if (n.file) {
-    html += '<span>\u00b7</span>';
+    html += '<span>·</span>';
     html += '<a href="#" class="lean-file-link" data-file="PhysProof/'+esc(n.file)+'" title="View Lean 4 source file: '+esc(n.file)+'">'+esc((n.file||"").split("/").pop())+'</a>';
   }
   html += '</div>';
+  return html;
+}
 
+function sec_statement_axiom_warnings_tags(ctx) {
+  var _nodeStmtOk = ctx.nodeStmtOk;
+  var _nodeAxiomCandidate = ctx.nodeAxiomCandidate;
+  var _tagList = ctx.tagList;
+  var html = '';
   // 2b. Statement/axiom warnings + tags
   if (!_nodeStmtOk || _nodeAxiomCandidate || _tagList.length > 0) {
     html += '<div style="display:flex;flex-wrap:wrap;gap:4px;margin:3px 0">';
     if (!_nodeStmtOk) {
-      html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red);font-weight:600" title="The Lean statement itself does not typecheck — the type signature may be malformed or depend on missing imports">\u26A0 statement broken</span>';
+      html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red);font-weight:600" title="The Lean statement itself does not typecheck — the type signature may be malformed or depend on missing imports">⚠ statement broken</span>';
     }
     if (_nodeAxiomCandidate) {
-      html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,var(--purple) 15%,transparent);color:var(--purple);font-weight:600" title="This sorry might be better treated as an axiom rather than proved — the statement may be unprovable or require physics input">\u2693 axiom candidate</span>';
+      html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,var(--purple) 15%,transparent);color:var(--purple);font-weight:600" title="This sorry might be better treated as an axiom rather than proved — the statement may be unprovable or require physics input">⚓ axiom candidate</span>';
     }
     _tagList.forEach(function(tag) {
       var tagColors = { 'statement-bug': 'var(--red)', 'mathlib-blocker': 'var(--amber)', 'tautological': 'var(--warning-text)', 'definitional-rfl': 'var(--green)' };
@@ -9290,7 +9326,12 @@ function renderDetail() {
     });
     html += '</div>';
   }
+  return html;
+}
 
+function sec_missing_typeclasses(ctx) {
+  var _nodeMissingTC = ctx.nodeMissingTC;
+  var html = '';
   // 2c. Missing typeclasses warning
   if (_nodeMissingTC.length > 0) {
     html += '<div style="margin:3px 0;padding:3px 6px;background:color-mix(in srgb,var(--amber) 8%,var(--bg2));border-radius:3px;border-left:2px solid var(--amber)" title="These Mathlib typeclasses are needed but not available for the types used — this is why the proof is stuck">';
@@ -9300,11 +9341,16 @@ function renderDetail() {
     });
     html += '</div>';
   }
+  return html;
+}
 
+function sec_file_confidence(ctx) {
+  var n = ctx.n;
+  var html = '';
   // 2c.5. File Confidence card (session 438) — 8-axis honest-rating per file from
   // reports/file-confidence-20260508.md, generated by 8 parallel rater agents
   // applying CLAUDE.md's honest-count rubric. Bar color: red <=40, amber 41-74, green >=75.
-  var _fc = _intelFileConfidence(n.file);
+  var _fc = ctx.fc;
   if (_fc && typeof _fc.confidence === 'number') {
     var _fcScore = _fc.confidence;
     var _fcColor = _fcScore >= 75 ? 'var(--green)' : (_fcScore >= 41 ? 'var(--amber)' : 'var(--red)');
@@ -9358,25 +9404,18 @@ function renderDetail() {
     html += '</div></details>';
     html += '</div>';
   }
+  return html;
+}
 
+function sec_conditional_form(ctx) {
+  var html = '';
   // 2d. Conditional form warning — flags tautological theorems inflating done count
-  var _condWarnings = [];
-  _sorryNames.forEach(function(sn) {
-    var cf = _intelConditional(sn);
-    if (cf) _condWarnings.push(cf);
-  });
-  // Also check done sorrys in this file
-  _nodeSorrysEarly.forEach(function(s) {
-    if (s.status === 'done' && s.name) {
-      var cf = _intelConditional(s.name);
-      if (cf && !_condWarnings.some(function(w) { return w.name === cf.name; })) _condWarnings.push(cf);
-    }
-  });
+  var _condWarnings = ctx.condWarnings;
   if (_condWarnings.length > 0) {
     var _condTaut = _condWarnings.filter(function(c) { return c.classification === 'TAUTOLOGICAL'; });
     var _condForm = _condWarnings.filter(function(c) { return c.classification === 'CONDITIONAL-FORM'; });
     html += '<div style="margin:3px 0;padding:3px 6px;background:color-mix(in srgb,var(--warning-text) 8%,var(--bg2));border-radius:3px;border-left:2px solid var(--warning-text)" title="Theorems that forward hypotheses directly to conclusions — counted as done but not genuine proofs">';
-    html += '<div style="font-size:8px;font-weight:600;color:var(--warning-text);margin-bottom:2px">\u26A0 Conditional form (' + _condWarnings.length + ')</div>';
+    html += '<div style="font-size:8px;font-weight:600;color:var(--warning-text);margin-bottom:2px">⚠ Conditional form (' + _condWarnings.length + ')</div>';
     if (_condTaut.length > 0) {
       html += '<div style="font-size:8px;color:var(--red);padding:1px 0">' + _condTaut.length + ' tautological (purely vacuous proof)</div>';
     }
@@ -9389,8 +9428,13 @@ function renderDetail() {
     if (_condWarnings.length > 4) html += '<div style="font-size:7px;color:var(--text3)">+' + (_condWarnings.length - 4) + ' more</div>';
     html += '</div>';
   }
+  return html;
+}
 
+function sec_priority_score(ctx) {
+  var html = '';
   // 2e. Priority score card — composite ranking for "what to work on next"
+  var _sorryNames = ctx.sorryNames;
   var _prioEntries = [];
   _sorryNames.forEach(function(sn) {
     var p = _intelPriority(sn);
@@ -9405,12 +9449,12 @@ function renderDetail() {
     var _cascadeCount = _topPrio.cascade_count || 0;
     var _prioColor = _prioScore >= 40 ? 'var(--coral)' : _prioScore >= 25 ? 'var(--amber)' : _prioScore >= 10 ? 'var(--cyan)' : 'var(--text3)';
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" title="Composite priority score — higher means more valuable to prove next. Components: base difficulty, contagion frontier bonus, poison penalty, sketch progress, triage adjustment, cascade estimate">Priority' + (_isFrontier ? ' <span style="font-size:8px;color:var(--coral);font-weight:600">\u2B50 frontier</span>' : '') + '</div>';
+    html += '<div class="detail-section-title" title="Composite priority score — higher means more valuable to prove next. Components: base difficulty, contagion frontier bonus, poison penalty, sketch progress, triage adjustment, cascade estimate">Priority' + (_isFrontier ? ' <span style="font-size:8px;color:var(--coral);font-weight:600">⭐ frontier</span>' : '') + '</div>';
     html += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0">';
     html += '<span style="font-size:20px;font-weight:700;color:' + _prioColor + '">' + _prioScore + '</span>';
     html += '<span style="font-size:9px;color:var(--text3)">/ 100</span>';
     if (_cascadeCount > 0) {
-      html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,var(--coral) 12%,transparent);color:var(--coral)" title="Proving this unblocks ' + _cascadeCount + ' downstream sorrys">\u2B06 unblocks ' + _cascadeCount + '</span>';
+      html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,var(--coral) 12%,transparent);color:var(--coral)" title="Proving this unblocks ' + _cascadeCount + ' downstream sorrys">⬆ unblocks ' + _cascadeCount + '</span>';
     }
     html += '</div>';
     // Stacked component bar
@@ -9446,20 +9490,21 @@ function renderDetail() {
         html += '<div style="display:flex;align-items:center;gap:6px;padding:1px 0;font-size:8px">';
         html += '<span style="font-weight:600;color:' + (_prioColor) + ';min-width:20px">' + (pe.score || 0) + '</span>';
         html += '<span style="color:var(--text2)">' + esc(pe.name) + '</span>';
-        if (pe.is_frontier) html += '<span style="color:var(--coral)">\u2B50</span>';
+        if (pe.is_frontier) html += '<span style="color:var(--coral)">⭐</span>';
         html += '</div>';
       });
       html += '</details>';
     }
     html += '</div>';
   }
+  return html;
+}
 
-  // === Section reordering: capture each group, concatenate in decision-first order ===
-  // Sections write to html as normal. Between groups we snapshot into named vars and reset.
-  var _mark;
+// --- deep group (kolmogorov, physics, integrity, contagion, audit) ---
 
-  _mark = html.length; // --- GROUP: deep details (kolmogorov, physics, integrity, audit) ---
-
+function sec_kolmogorov(ctx) {
+  var n = ctx.n;
+  var html = '';
   // 3. Kolmogorov density
   if (n.file && appData && appData.universeMetrics && appData.universeMetrics.kolmogorov) {
     var kolModName = n.file.replace('.lean', '').split('/').join('.');
@@ -9484,10 +9529,10 @@ function renderDetail() {
       // Collapse Kolmogorov density by default (session 253 simplification).
       html += '<details class="detail-section" style="padding:0 16px"><summary style="cursor:pointer;list-style:revert;margin:8px 0;font-size:11px;color:var(--text2);font-weight:600">Kolmogorov density <span style="font-size:10px;color:var(--text3);font-weight:400">(' + kolMatch.density + ' bytes/decl)</span></summary>';
       html += '<div>';
-      html += '<div class="detail-section-title" title="Information-theoretic complexity \u2014 bytes per declaration after gzip. Lower = more elegant proofs">Kolmogorov density</div>';
+      html += '<div class="detail-section-title" title="Information-theoretic complexity — bytes per declaration after gzip. Lower = more elegant proofs">Kolmogorov density</div>';
       html += '<div style="display:flex;align-items:center;gap:8px;margin:4px 0">';
       html += '<span style="font-size:16px;font-weight:700;color:' + kolColor + '">' + kolMatch.density + '</span>';
-      html += '<span style="font-size:9px;color:var(--text3)" title="Bytes of gzip-compressed source code per declaration \u2014 a measure of proof density">bytes/decl</span>';
+      html += '<span style="font-size:9px;color:var(--text3)" title="Bytes of gzip-compressed source code per declaration — a measure of proof density">bytes/decl</span>';
       html += '</div>';
       html += '<div style="display:flex;gap:12px;font-size:9px;color:var(--text3);margin:2px 0">';
       html += '<span>raw: ' + (kolMatch.raw / 1024).toFixed(1) + ' KB</span>';
@@ -9503,7 +9548,12 @@ function renderDetail() {
       html += '</details>'; // session 253: Kolmogorov collapsed by default
     }
   }
+  return html;
+}
 
+function sec_physics_metrics(ctx) {
+  var n = ctx.n;
+  var html = '';
   // 3b. Self-referential physics metrics — collapsed into compact signature row
   var um = appData && appData.universeMetrics;
   if (n.id && um) {
@@ -9547,8 +9597,8 @@ function renderDetail() {
     var geData = um.spectral && um.spectral.per_node_energy && um.spectral.per_node_energy[n.id];
     if (geData && geData !== 1) {
       var geColor = geData > 2 ? 'var(--cyan)' : geData > 1 ? 'var(--text2)' : 'var(--text3)';
-      _physParts.push('<span style="color:' + geColor + '" title="Spectral centrality: ' + geData + 'x mean degree">\u03B5=' + geData + '\u00d7</span>');
-      _physDetail += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="font-size:11px;color:' + geColor + '">\u03B5=' + geData + '\u00d7</span><span style="font-size:8px;color:var(--text3)">spectral centrality (degree / mean)</span></div>';
+      _physParts.push('<span style="color:' + geColor + '" title="Spectral centrality: ' + geData + 'x mean degree">ε=' + geData + '×</span>');
+      _physDetail += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="font-size:11px;color:' + geColor + '">ε=' + geData + '×</span><span style="font-size:8px;color:var(--text3)">spectral centrality (degree / mean)</span></div>';
     }
 
     // Per-node Shannon entropy
@@ -9562,12 +9612,17 @@ function renderDetail() {
 
     if (_physParts.length > 0) {
       html += '<details class="detail-section" style="margin:4px 0">';
-      html += '<summary style="font-size:9px;cursor:pointer;color:var(--text3);display:flex;align-items:center;gap:6px" title="Self-referential physics metrics — click to expand"><span style="font-size:8px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px">Physics</span><span style="font-size:9px;font-family:var(--font-mono)">' + _physParts.join(' <span style="color:var(--text3);opacity:0.4">\u00b7</span> ') + '</span></summary>';
+      html += '<summary style="font-size:9px;cursor:pointer;color:var(--text3);display:flex;align-items:center;gap:6px" title="Self-referential physics metrics — click to expand"><span style="font-size:8px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px">Physics</span><span style="font-size:9px;font-family:var(--font-mono)">' + _physParts.join(' <span style="color:var(--text3);opacity:0.4">·</span> ') + '</span></summary>';
       html += '<div style="padding:4px 0 0 0">' + _physDetail + '</div>';
       html += '</details>';
     }
   }
+  return html;
+}
 
+function sec_integrity_breakdown(ctx) {
+  var n = ctx.n;
+  var html = '';
   // 4. Integrity breakdown (split: proof + axiom + fields)
   if (typeof n.proof_integrity === 'number' || typeof n.axiom_health === 'number' || typeof n.integrity === 'number') {
     html += '<div class="detail-section" style="margin:6px 0 2px">';
@@ -9575,7 +9630,7 @@ function renderDetail() {
     // Tainted warning banner
     if (n.tainted) {
       html += '<div style="background:color-mix(in srgb, var(--warning-text) 12%, var(--bg2));border:1px solid var(--warning-text);border-radius:4px;padding:4px 8px;margin-bottom:6px;font-size:9px;color:var(--warning-text)">';
-      html += '\u26A0 <b title="This node has integrity issues that compromise its proof validity">Tainted</b> — ';
+      html += '⚠ <b title="This node has integrity issues that compromise its proof validity">Tainted</b> — ';
       var reasons = [];
       if (n.struct_fields > 0) reasons.push(n.struct_fields + ' True placeholder field' + (n.struct_fields > 1 ? 's' : ''));
       if (n.false_done > 0) reasons.push(n.false_done + ' false-done proof' + (n.false_done > 1 ? 's' : ''));
@@ -9609,7 +9664,7 @@ function renderDetail() {
       if (n.tautologies > 0) details.push(n.tautologies + ' tautolog' + (n.tautologies > 1 ? 'ies' : 'y'));
       if (n.instance_sorry_fields > 0) details.push(n.instance_sorry_fields + ' sorry&apos;d instance field' + (n.instance_sorry_fields > 1 ? 's' : ''));
       if (details.length > 0) {
-        html += '<div style="font-size:8px;color:var(--text3);margin-top:2px">' + details.join(' \u00b7 ') + '</div>';
+        html += '<div style="font-size:8px;color:var(--text3);margin-top:2px">' + details.join(' · ') + '</div>';
       }
     } else if (typeof n.integrity === 'number') {
       // Fallback: single bar
@@ -9617,7 +9672,12 @@ function renderDetail() {
     }
     html += '</div>';
   }
+  return html;
+}
 
+function sec_contagion_trace(ctx) {
+  var n = ctx.n;
+  var html = '';
   // 4a. Contagion trace: upstream sorry'd definitions that poison this node
   (function() {
     {
@@ -9640,10 +9700,10 @@ function renderDetail() {
 
       if (nodeContagionSources.length > 0) {
         html += '<div style="margin:4px 0;padding:4px 6px;background:color-mix(in srgb,var(--red) 6%,var(--bg2));border-radius:4px;border:1px solid color-mix(in srgb,var(--red) 15%,transparent)">';
-        html += '<div style="font-size:9px;font-weight:600;color:var(--red);margin-bottom:3px">\u2620 Upstream contagion (' + nodeContagionSources.length + ')</div>';
+        html += '<div style="font-size:9px;font-weight:600;color:var(--red);margin-bottom:3px">☠ Upstream contagion (' + nodeContagionSources.length + ')</div>';
         nodeContagionSources.forEach(function(cn) {
           html += '<div style="display:flex;align-items:center;gap:4px;padding:1px 0;font-size:9px">';
-          html += '<span style="color:var(--red)">\u25CF</span>';
+          html += '<span style="color:var(--red)">●</span>';
           html += '<a href="#" class="dep-nav-link" data-node-id="'+esc(cn.id)+'" style="color:var(--text2);text-decoration:none">'+esc(cn.label)+'</a>';
           html += '<span style="color:var(--text3);font-size:8px">' + cn.sorry + ' sorry' + (cn.sorry !== 1 ? 's' : '') + '</span>';
           html += '</div>';
@@ -9652,7 +9712,12 @@ function renderDetail() {
       }
     }
   })();
+  return html;
+}
 
+function sec_audit_findings(ctx) {
+  var n = ctx.n;
+  var html = '';
   // 4b. Audit findings (right after integrity)
   if (n.file && n.auditFindings > 0 && appData && appData.state && appData.state._auditFindings) {
     var nodePath2 = 'PhysProof/' + (n.file || '');
@@ -9664,7 +9729,7 @@ function renderDetail() {
       html += '<div class="detail-section-title" title="Issues found by the 22-dimension integrity audit system">Audit findings (' + auditFindings.length + ')</div>';
       auditFindings.forEach(function(f) {
         html += '<div class="detail-sorry">';
-        html += '<div class="detail-sorry-name">' + esc(f.severity || '') + ' \u00b7 ' + esc(f.type || '') + (f.line ? ' \u00b7 L' + f.line : '') + '</div>';
+        html += '<div class="detail-sorry-name">' + esc(f.severity || '') + ' · ' + esc(f.type || '') + (f.line ? ' · L' + f.line : '') + '</div>';
         if (f.reason) {
           html += '<div class="detail-sorry-desc">' + esc(f.reason) + '</div>';
         }
@@ -9673,10 +9738,15 @@ function renderDetail() {
       html += '</div>';
     }
   }
+  return html;
+}
 
-  var _secDeep = html.substring(_mark); html = html.substring(0, _mark);
-  _mark = html.length; // --- GROUP: state (deps, sorrys) ---
+// --- state group (deps, imports, sorrys, replay, evidence, path, journal, calibration) ---
 
+function sec_dependencies(ctx) {
+  var blockedByNodes = ctx.blockedByNodes;
+  var blocksNodes = ctx.blocksNodes;
+  var html = '';
   // 5. Dependencies + sorrys
   if (blockedByNodes.length > 0) {
     html += '<div class="detail-section">';
@@ -9701,8 +9771,13 @@ function renderDetail() {
     });
     html += '</div>';
   }
+  return html;
+}
 
-  // 5b. Real Lean imports for this node's module (intelData.module_graph) \u2014 the
+function sec_lean_imports(ctx) {
+  var n = ctx.n;
+  var html = '';
+  // 5b. Real Lean imports for this node's module (intelData.module_graph) — the
   // genuine mechanical dependency structure, distinct from the curated
   // "Blocked by" / "Unblocks" sections above (those come from hand-authored
   // /- @dashboard -/ tags). Lazily loads /api/intelligence if not present.
@@ -9729,7 +9804,7 @@ function renderDetail() {
     }
     if (_imports.length > 0 || _importedBy.length > 0) {
       html += '<div class="detail-section">';
-      html += '<div class="detail-section-title" title="Real Lean import dependencies extracted from actual import statements (.module-import-graph.json) \u2014 the genuine mechanical structure, NOT curated.">Lean imports <span style="font-weight:400;color:var(--cyan)">(real)</span></div>';
+      html += '<div class="detail-section-title" title="Real Lean import dependencies extracted from actual import statements (.module-import-graph.json) — the genuine mechanical structure, NOT curated.">Lean imports <span style="font-weight:400;color:var(--cyan)">(real)</span></div>';
       if (_imports.length > 0) {
         html += '<div style="font-size:9px;color:var(--text4);margin:2px 0 1px">imports ' + _imports.length + ' &darr;</div>';
         _imports.slice(0, 12).forEach(function(m) { html += '<div class="detail-dep">' + _modRef(m) + '</div>'; });
@@ -9746,7 +9821,12 @@ function renderDetail() {
     // Trigger the fetch so a re-render fills in the real-imports section.
     loadIntelData();
   }
+  return html;
+}
 
+function sec_open_sorrys(ctx) {
+  var n = ctx.n;
+  var html = '';
   if (n.file && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) {
     var nodePath = n.file.replace(/\\.lean$/, '');
     var fileSorrys = appData.state.sorry_db.sorrys.filter(function(s) {
@@ -9790,15 +9870,15 @@ function renderDetail() {
           html += '</div></div>';
         }
         if (s.description) html += '<div class="detail-sorry-desc">' + renderInline(s.description) + '</div>';
-        if (s.reference) html += '<div style="font-size:8px;color:var(--text3);margin-top:1px" title="Literature reference for this sorry"><span style="color:var(--cyan)">\u2139</span> ' + esc(s.reference) + '</div>';
+        if (s.reference) html += '<div style="font-size:8px;color:var(--text3);margin-top:1px" title="Literature reference for this sorry"><span style="color:var(--cyan)">ℹ</span> ' + esc(s.reference) + '</div>';
         if (s.missing_typeclasses && s.missing_typeclasses.length > 0) {
-          html += '<div style="margin-top:2px;padding:2px 4px;background:color-mix(in srgb,var(--amber) 8%,var(--bg2));border-radius:2px" title="Mathlib typeclasses needed but not available \u2014 this is a concrete blocker">';
+          html += '<div style="margin-top:2px;padding:2px 4px;background:color-mix(in srgb,var(--amber) 8%,var(--bg2));border-radius:2px" title="Mathlib typeclasses needed but not available — this is a concrete blocker">';
           html += '<span style="font-size:7px;font-weight:600;color:var(--amber)">missing:</span> ';
           s.missing_typeclasses.forEach(function(tc) { html += '<code style="font-size:7px;color:var(--cyan);margin-right:4px">' + esc(tc) + '</code>'; });
           html += '</div>';
         }
         if (s.is_axiom_candidate) {
-          html += '<div style="font-size:8px;color:var(--purple);margin-top:1px" title="This sorry might be better treated as an axiom \u2014 may require physics input or be unprovable from Mathlib alone">\u2693 axiom candidate</div>';
+          html += '<div style="font-size:8px;color:var(--purple);margin-top:1px" title="This sorry might be better treated as an axiom — may require physics input or be unprovable from Mathlib alone">⚓ axiom candidate</div>';
         }
         // Attempt timeline (compact)
         if (_sAttempts > 0) {
@@ -9809,35 +9889,32 @@ function renderDetail() {
             var _aOk = _aResult === 'success' || _aResult === 'proved';
             var _aFail = _aResult === 'fail' || _aResult === 'failure';
             var _aColor = _aOk ? 'var(--green)' : _aFail ? 'var(--red)' : 'var(--text3)';
-            var _aIcon = _aOk ? '\u2713' : _aFail ? '\u2717' : '\u25CB';
+            var _aIcon = _aOk ? '✓' : _aFail ? '✗' : '○';
             var _aStrat = a.strategy || a.reason || '';
-            if (_aStrat.length > 40) _aStrat = _aStrat.substring(0, 40) + '\u2026';
+            if (_aStrat.length > 40) _aStrat = _aStrat.substring(0, 40) + '…';
             html += '<span style="font-size:7px;padding:1px 3px;border-radius:2px;background:color-mix(in srgb,' + _aColor + ' 10%,var(--bg2));color:' + _aColor + '" title="Session ' + (a.session || '?') + ': ' + esc(_aStrat || _aResult) + '">' + _aIcon + ' S' + (a.session || '?') + '</span>';
           });
           if (_attempts.length > 8) html += '<span style="font-size:7px;color:var(--text3)">+' + (_attempts.length - 8) + '</span>';
           html += '</div>';
         }
-        if (s.goal_state) html += '<div class="detail-goal-state"><div class="detail-goal-state-label" title="The Lean 4 proof goal \u2014 what needs to be shown">Goal State</div><pre class="detail-goal-state-code">' + esc(s.goal_state) + '</pre></div>';
+        if (s.goal_state) html += '<div class="detail-goal-state"><div class="detail-goal-state-label" title="The Lean 4 proof goal — what needs to be shown">Goal State</div><pre class="detail-goal-state-code">' + esc(s.goal_state) + '</pre></div>';
         html += '</div>';
       });
       html += '</div>';
     }
   }
+  return html;
+}
 
-  // -- Sorry intelligence sections (proof replay, attempt history, dead ends, difficulty) --
-  var allSorrysPI = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
-  var nodePathPI = n.file ? n.file.replace(/[.]lean$/, '') : '';
-  var nodeSorrysPI = nodePathPI ? allSorrysPI.filter(function(s) {
-    if (!s.file) return false;
-    return s.file.replace(/[.]lean$/, '').indexOf(nodePathPI) >= 0;
-  }) : [];
-
+function sec_proof_replay(ctx) {
+  var nodeSorrysPI = ctx.nodeSorrysPI;
+  var html = '';
   // Proof Replay (proved sorrys with tactic traces)
   var piReplays = nodeSorrysPI.filter(function(s) {
     return s.status === 'done' && s.proof_trace && s.proof_trace.proof_tactics && s.proof_trace.proof_tactics.length > 0;
   });
   if (piReplays.length > 0) {
-    html += '<div class="detail-section"><div class="detail-section-title" title="Step-by-step tactic trace of how each sorry was proved \u2014 useful for learning proof patterns">Proof replay</div>';
+    html += '<div class="detail-section"><div class="detail-section-title" title="Step-by-step tactic trace of how each sorry was proved — useful for learning proof patterns">Proof replay</div>';
     piReplays.forEach(function(s) {
       html += '<div style="margin-bottom:6px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span>';
       if (s.proof_trace.elapsed) html += '<span style="font-size:8px;color:var(--text3);margin-left:6px">' + esc(String(s.proof_trace.elapsed)) + 's</span>';
@@ -9858,9 +9935,14 @@ function renderDetail() {
     });
     html += '</div>';
   }
+  return html;
+}
 
+function sec_experimental_evidence(ctx) {
+  var grounding = ctx.grounding;
+  var bodyExperiments = ctx.bodyExperiments;
+  var html = '';
   // Experimental evidence — measurements from PHYS_DATASETS linked to this node
-  var grounding = getNodeGrounding(n);
   if (grounding.length > 0) {
     html += '<div class="detail-section">';
     html += '<div class="detail-section-title" title="Real-world physics measurements (PDG/CODATA/LHC) that this formalization can be validated against">Experimental evidence (' + grounding.length + ')</div>';
@@ -9897,11 +9979,16 @@ function renderDetail() {
     html += '</div>';
   }
   // Experimental validation (@experiment blocks in Lean source)
-  var bodyExperiments = getNodeExperiments(n);
   if (bodyExperiments.length > 0 && grounding.length === 0) {
     html += renderExperimentCards(bodyExperiments);
   }
+  return html;
+}
 
+function sec_critical_path(ctx) {
+  var n = ctx.n;
+  var blocksNodes = ctx.blocksNodes;
+  var html = '';
   // Critical Path (trace blocks[] to milestones)
   if (blocksNodes.length > 0) {
     var cpV = {}; cpV[n.id] = true;
@@ -9924,14 +10011,14 @@ function renderDetail() {
       var bc = cpC[0];
       var cpMs = ['ym_mass_gap', 'digital_physics', 'grand_unification', 'pregeometry_target'];
       var cpHit = bc.some(function(id) { return cpMs.indexOf(id) >= 0; });
-      html += '<div class="detail-section"><div class="detail-section-title" title="Longest chain of dependent nodes leading to a millennium prize target">Critical path' + (cpHit ? ' \u2B50' : '') + ' <span style="font-size:8px;color:var(--text3)">' + bc.length + ' hop' + (bc.length !== 1 ? 's' : '') + '</span></div>';
+      html += '<div class="detail-section"><div class="detail-section-title" title="Longest chain of dependent nodes leading to a millennium prize target">Critical path' + (cpHit ? ' ⭐' : '') + ' <span style="font-size:8px;color:var(--text3)">' + bc.length + ' hop' + (bc.length !== 1 ? 's' : '') + '</span></div>';
       html += '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:9px">';
       // Current node with sorry count
       html += '<span style="color:var(--cyan);font-weight:600">' + esc(n.label);
       if (n.sorry > 0) html += ' <span style="font-size:7px;font-weight:400;color:var(--text3)">(' + n.sorry + ')</span>';
       html += '</span>';
       bc.forEach(function(bid) {
-        html += '<span style="color:var(--text3)">\u2192</span>';
+        html += '<span style="color:var(--text3)">→</span>';
         var bn = NODE_MAP[bid];
         var isM = cpMs.indexOf(bid) >= 0;
         var bnSorry = bn ? bn.sorry : 0;
@@ -9939,13 +10026,18 @@ function renderDetail() {
         var bnColor = isM ? 'var(--coral)' : bnDone ? 'var(--green)' : 'var(--text2)';
         html += '<a href="#" class="dep-nav-link" data-node-id="' + esc(bid) + '" style="color:' + bnColor + ';text-decoration:none;font-weight:' + (isM ? '700' : '400') + '">' + esc(bn ? bn.label : bid);
         if (bnSorry > 0) html += ' <span style="font-size:7px;font-weight:400;color:var(--text3)">(' + bnSorry + ')</span>';
-        else if (bnDone) html += ' <span style="font-size:7px;color:var(--green)">\u2713</span>';
+        else if (bnDone) html += ' <span style="font-size:7px;color:var(--green)">✓</span>';
         html += '</a>';
       });
       html += '</div></div>';
     }
   }
+  return html;
+}
 
+function sec_strategy_journal(ctx) {
+  var nodeSorrysPI = ctx.nodeSorrysPI;
+  var html = '';
   // Strategy Journal — full proof strategy narrative: successes, failures, recommendations
   var piWithAttempts = nodeSorrysPI.filter(function(s) {
     return s.attempt_history && s.attempt_history.length > 0;
@@ -9986,12 +10078,12 @@ function renderDetail() {
         var r = (a.result || '').toLowerCase();
         var isOk = r === 'success' || r === 'proved';
         var isFail = r === 'fail' || r === 'failure';
-        var icon = isOk ? '\u2713' : isFail ? '\u2717' : '\u25CB';
+        var icon = isOk ? '✓' : isFail ? '✗' : '○';
         var color = isOk ? 'var(--green)' : isFail ? 'var(--red)' : 'var(--text3)';
         var strat = a.strategy || '';
         var reason = a.reason || '';
         var desc = strat || reason || r;
-        if (desc.length > 80) desc = desc.substring(0, 80) + '\u2026';
+        if (desc.length > 80) desc = desc.substring(0, 80) + '…';
         html += '<div style="display:flex;align-items:baseline;gap:4px;padding:1px 0;font-size:8px">';
         html += '<span style="color:' + color + ';min-width:10px">' + icon + '</span>';
         html += '<span style="color:var(--text3);min-width:20px">S' + (a.session || '?') + '</span>';
@@ -10003,7 +10095,12 @@ function renderDetail() {
     });
     html += '</div>';
   }
+  return html;
+}
 
+function sec_strategy_recommendations(ctx) {
+  var n = ctx.n;
+  var html = '';
   // Strategy Recommendations — what to try + what to avoid for this module
   var _stratModule = _intelStrategiesForModule(n.file);
   var _stratEffectiveness = _intelEffectivenessForModule(n.file);
@@ -10023,10 +10120,10 @@ function renderDetail() {
     var _recStrats = _stratEffectiveness.filter(function(e) { return e.verdict === 'RECOMMENDED'; }).slice(0, 4);
     var _avoidStrats = _stratEffectiveness.filter(function(e) { return e.verdict === 'AVOID'; }).slice(0, 3);
     if (_recStrats.length > 0) {
-      html += '<div style="margin:3px 0"><div style="font-size:8px;font-weight:600;color:var(--green);margin-bottom:2px">\u2713 Recommended</div>';
+      html += '<div style="margin:3px 0"><div style="font-size:8px;font-weight:600;color:var(--green);margin-bottom:2px">✓ Recommended</div>';
       _recStrats.forEach(function(e) {
         var strat = e.strategy || '';
-        if (strat.length > 60) strat = strat.substring(0, 60) + '\u2026';
+        if (strat.length > 60) strat = strat.substring(0, 60) + '…';
         html += '<div style="display:flex;align-items:center;gap:6px;padding:1px 0;font-size:8px">';
         html += '<span style="color:var(--green);min-width:32px;font-weight:600">' + Math.round(e.win_rate * 100) + '%</span>';
         html += '<span style="color:var(--text2)">' + esc(strat) + '</span>';
@@ -10036,10 +10133,10 @@ function renderDetail() {
       html += '</div>';
     }
     if (_avoidStrats.length > 0) {
-      html += '<div style="margin:3px 0"><div style="font-size:8px;font-weight:600;color:var(--red);margin-bottom:2px">\u2717 Avoid</div>';
+      html += '<div style="margin:3px 0"><div style="font-size:8px;font-weight:600;color:var(--red);margin-bottom:2px">✗ Avoid</div>';
       _avoidStrats.forEach(function(e) {
         var strat = e.strategy || '';
-        if (strat.length > 60) strat = strat.substring(0, 60) + '\u2026';
+        if (strat.length > 60) strat = strat.substring(0, 60) + '…';
         html += '<div style="display:flex;align-items:center;gap:6px;padding:1px 0;font-size:8px">';
         html += '<span style="color:var(--red);min-width:32px;font-weight:600">' + Math.round(e.win_rate * 100) + '%</span>';
         html += '<span style="color:var(--text2)">' + esc(strat) + '</span>';
@@ -10056,7 +10153,7 @@ function renderDetail() {
         return (p.modules || []).some(function(m) { return _modParts.some(function(mp) { return m.indexOf(mp) >= 0; }); });
       });
       if (_curatedMatch.length > 0) {
-        html += '<div style="margin:3px 0"><div style="font-size:8px;font-weight:600;color:var(--cyan);margin-bottom:2px">\u2605 Curated patterns</div>';
+        html += '<div style="margin:3px 0"><div style="font-size:8px;font-weight:600;color:var(--cyan);margin-bottom:2px">★ Curated patterns</div>';
         _curatedMatch.forEach(function(p) {
           html += '<div style="font-size:8px;padding:2px 0;color:var(--text2)"><span style="font-weight:600;color:var(--text)">' + esc(p.name) + '</span>: ' + esc((p.description || '').substring(0, 120)) + '</div>';
         });
@@ -10065,7 +10162,12 @@ function renderDetail() {
     }
     html += '</div>';
   }
+  return html;
+}
 
+function sec_difficulty_calibration(ctx) {
+  var nodeSorrysPI = ctx.nodeSorrysPI;
+  var html = '';
   // Difficulty Calibration (with calibration accuracy dot)
   var piGauge = nodeSorrysPI.filter(function(s) { return s.difficulty && s.measured_difficulty; });
   if (piGauge.length > 0) {
@@ -10085,26 +10187,30 @@ function renderDetail() {
       var vt = rr === mr ? 'accurate' : rr > mr ? 'over-est' : 'under-est';
       var vc = rr === mr ? 'var(--green)' : rr > mr ? 'var(--amber)' : 'var(--red)';
       html += '<div style="font-size:9px;padding:2px 0"><span style="color:var(--text)">' + esc(s.name) + '</span> ';
-      html += '<span style="color:var(--text3)">' + esc(s.difficulty) + ' \u2192 ' + esc(s.measured_difficulty) + '</span> ';
+      html += '<span style="color:var(--text3)">' + esc(s.difficulty) + ' → ' + esc(s.measured_difficulty) + '</span> ';
       html += '<span style="color:' + vc + ';font-weight:600">' + vt + '</span></div>';
     });
     html += '</div>';
   }
+  return html;
+}
 
-  var _secStateStrategy = html.substring(_mark); html = html.substring(0, _mark);
-  _mark = html.length; // --- GROUP: context (narrative, claims, pipeline, bounds) ---
+// --- mathlib group ---
 
+function sec_mathlib_imports(ctx) {
+  var n = ctx.n;
+  var html = '';
   // Mathlib imports (→ deep details, appended below)
   if (n.file && appData && appData.mathlibImports) {
     var mImports = appData.mathlibImports[n.file] || [];
     if (mImports.length > 0) {
       html += '<div class="detail-section">';
-      html += '<div class="detail-section-title" title="Lean 4 Mathlib library modules imported by this file \u2014 nuclear imports should be narrowed to specific submodules">Mathlib imports (' + mImports.length + ')</div>';
+      html += '<div class="detail-section-title" title="Lean 4 Mathlib library modules imported by this file — nuclear imports should be narrowed to specific submodules">Mathlib imports (' + mImports.length + ')</div>';
       mImports.forEach(function(imp) {
         var isNuclear = imp === 'Mathlib (nuclear)';
         html += '<div style="font-size:9px;padding:1px 0">';
         if (isNuclear) {
-          html += '<span style="font-weight:600;color:var(--amber)">\u26A0 Mathlib</span> <span style="color:var(--text3)">(nuclear \u2014 should narrow)</span>';
+          html += '<span style="font-weight:600;color:var(--amber)">⚠ Mathlib</span> <span style="color:var(--text3)">(nuclear — should narrow)</span>';
         } else {
           var docUrl = 'https://leanprover-community.github.io/mathlib4_docs/' + imp.split('.').join('/') + '.html';
           var display = imp.indexOf('Mathlib.') === 0 ? imp.substring(8) : imp;
@@ -10115,10 +10221,15 @@ function renderDetail() {
       html += '</div>';
     }
   }
+  return html;
+}
 
-  var _secMathlib = html.substring(_mark); html = html.substring(0, _mark);
-  _mark = html.length; // --- GROUP: context (narrative, claims, pipeline, bounds) ---
+// --- context group (prose, claim, pipeline, bound) ---
 
+function sec_combined_prose(ctx) {
+  var n = ctx.n;
+  var nref = ctx.nref;
+  var html = '';
   // 6. Combined prose: narrative + description + documentation in one block
   var narrative = null;
   if (narrativeData && narrativeData.files && n.file) {
@@ -10144,6 +10255,12 @@ function renderDetail() {
     if (cleanBody) html += renderMd(cleanBody);
     html += '</div>';
   }
+  return html;
+}
+
+function sec_claim_narrative(ctx) {
+  var n = ctx.n;
+  var html = '';
   // 7c. Claim narrative (from Data page integration)
   buildDataNodeMaps();
   var claimInfo = _claimNodeMap[n.id];
@@ -10187,7 +10304,7 @@ function renderDetail() {
         + evid.length + ' evidence (' + evProved + ' proved, ' + evValidates + ' validated)</summary>';
       evid.forEach(function(e) {
         var vColor = e.verdict === 'proved' ? 'var(--green)' : e.verdict === 'validates' ? 'var(--cyan)' : e.verdict === 'supports' ? 'var(--amber)' : 'var(--text3)';
-        var vIcon = e.verdict === 'proved' ? '\u2713\u2713' : e.verdict === 'validates' ? '\u2713' : '\u25b2';
+        var vIcon = e.verdict === 'proved' ? '✓✓' : e.verdict === 'validates' ? '✓' : '▲';
         html += '<div style="padding:3px 0;font-size:9px;border-bottom:1px solid var(--bg2)">';
         html += '<div style="display:flex;align-items:center;gap:4px"><span style="color:' + vColor + '">' + vIcon + '</span>';
         html += '<span style="color:var(--text);font-weight:600">' + esc(e.measurement) + '</span>';
@@ -10214,12 +10331,17 @@ function renderDetail() {
 
     html += '</div>';
   }
+  return html;
+}
 
+function sec_pipeline_step(ctx) {
+  var n = ctx.n;
+  var html = '';
   // 7d. Pipeline step (from Data page integration)
   var pipeInfo = _pipelineNodeMap[n.id];
   if (pipeInfo) {
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" style="color:var(--purple)" title="Step in the mass gap proof pipeline \u2014 a sequence of formalizations building toward the Yang-Mills result">Pipeline Step ' + pipeInfo.step + ': ' + esc(pipeInfo.title) + '</div>';
+    html += '<div class="detail-section-title" style="color:var(--purple)" title="Step in the mass gap proof pipeline — a sequence of formalizations building toward the Yang-Mills result">Pipeline Step ' + pipeInfo.step + ': ' + esc(pipeInfo.title) + '</div>';
     var pStatColor = pipeInfo.status === 'proved' ? 'var(--green)' : pipeInfo.status === 'formalized' ? 'var(--cyan)' : 'var(--red)';
     html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,' + pStatColor + ' 12%,transparent);color:' + pStatColor + ';font-weight:600">' + esc(pipeInfo.status) + '</span>';
     if (pipeInfo.subtitle) html += '<div style="font-size:9px;color:var(--text3);font-style:italic;margin:3px 0">' + esc(pipeInfo.subtitle) + '</div>';
@@ -10251,18 +10373,23 @@ function renderDetail() {
     });
     if (prevStep || nextStep) {
       html += '<div style="display:flex;gap:8px;margin-top:4px;font-size:8px">';
-      if (prevStep) html += '<a href="#" class="dep-nav-link" data-node-id="' + esc(prevStep.id) + '" style="color:var(--purple)">\u2190 Step ' + prevStep.step.step + '</a>';
-      if (nextStep) html += '<a href="#" class="dep-nav-link" data-node-id="' + esc(nextStep.id) + '" style="color:var(--purple)">Step ' + nextStep.step.step + ' \u2192</a>';
+      if (prevStep) html += '<a href="#" class="dep-nav-link" data-node-id="' + esc(prevStep.id) + '" style="color:var(--purple)">← Step ' + prevStep.step.step + '</a>';
+      if (nextStep) html += '<a href="#" class="dep-nav-link" data-node-id="' + esc(nextStep.id) + '" style="color:var(--purple)">Step ' + nextStep.step.step + ' →</a>';
       html += '</div>';
     }
     html += '</div>';
   }
+  return html;
+}
 
+function sec_live_validation_bound(ctx) {
+  var n = ctx.n;
+  var html = '';
   // 7e. Live validation (formal bound)
   var boundInfo = _boundNodeMap[n.id];
   if (boundInfo) {
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" title="A mathematically proved bound on a physical constant \u2014 compared against experimental measurements">Formal Bound: ' + esc(boundInfo.name) + '</div>';
+    html += '<div class="detail-section-title" title="A mathematically proved bound on a physical constant — compared against experimental measurements">Formal Bound: ' + esc(boundInfo.name) + '</div>';
     var bStatColor = boundInfo.leanStatus === 'proved' ? 'var(--green)' : 'var(--cyan)';
     html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,' + bStatColor + ' 12%,transparent);color:' + bStatColor + ';font-weight:600">' + esc(boundInfo.leanStatus) + '</span>';
     if (boundInfo.description) html += '<div style="font-size:9px;color:var(--text2);margin:3px 0">' + esc(boundInfo.description) + '</div>';
@@ -10282,14 +10409,14 @@ function renderDetail() {
         html += '<div style="margin:4px 0">';
         matches.forEach(function(m) {
           var valStr = String(m.value);
-          if (m.uncertainty) valStr += ' \u00b1 ' + m.uncertainty;
+          if (m.uncertainty) valStr += ' ± ' + m.uncertainty;
           if (m.unit) valStr += ' ' + m.unit;
           var passResult = '';
           if (boundInfo.bound && typeof checkBound === 'function') {
             var result = checkBound(boundInfo, m);
             var rStatus = result && result.status ? result.status : '';
             var rColor = rStatus === 'pass' ? 'var(--green)' : rStatus === 'fail' ? 'var(--red)' : 'var(--cyan)';
-            passResult = rStatus ? '<span style="color:' + rColor + ';font-weight:600;margin-left:4px">' + (rStatus === 'pass' ? '\u2713 PASS' : rStatus === 'fail' ? '\u2717 FAIL' : esc(rStatus)) + '</span>' : '';
+            passResult = rStatus ? '<span style="color:' + rColor + ';font-weight:600;margin-left:4px">' + (rStatus === 'pass' ? '✓ PASS' : rStatus === 'fail' ? '✗ FAIL' : esc(rStatus)) + '</span>' : '';
           }
           html += '<div style="font-size:9px;padding:2px 0;display:flex;align-items:center;gap:4px">';
           html += '<span style="color:var(--text2)">' + esc(m.name) + '</span>';
@@ -10302,10 +10429,16 @@ function renderDetail() {
     }
     html += '</div>';
   }
+  return html;
+}
 
-  var _secContext = html.substring(_mark); html = html.substring(0, _mark);
-  _mark = html.length; // --- GROUP: references + bottom (refs, millennium, hawking, stone) ---
+// --- bottom group (references, attempt-history, millennium, physics-meta-stats, stones-rock) ---
 
+function sec_references(ctx) {
+  var n = ctx.n;
+  var nref = ctx.nref;
+  var _nodeSorrysEarly = ctx.nodeSorrysEarly;
+  var html = '';
   // 8. References — deduplicated across all sources
   var hasRef = nref && nref.ref;
   var hasLinks = nref && nref.links && nref.links.length > 0;
@@ -10462,13 +10595,18 @@ function renderDetail() {
     });
     html += '</div>';
   }
+  return html;
+}
 
+function sec_attempt_history(ctx) {
+  var nodeSorrysPI = ctx.nodeSorrysPI;
+  var html = '';
   // Attempt History (cards with full strategy text)
   var piAttempts = nodeSorrysPI.filter(function(s) {
     return (s.attempt_history && s.attempt_history.length > 0) || (s.strategy_evolution && s.strategy_evolution.length > 0);
   });
   if (piAttempts.length > 0) {
-    html += '<div class="detail-section"><div class="detail-section-title" title="Record of all proof attempts across sessions \u2014 what strategies were tried and why they succeeded or failed">Attempt history</div>';
+    html += '<div class="detail-section"><div class="detail-section-title" title="Record of all proof attempts across sessions — what strategies were tried and why they succeeded or failed">Attempt history</div>';
     piAttempts.forEach(function(s) {
       var entries = (s.attempt_history || []).concat(s.strategy_evolution || []);
       if (entries.length === 0) return;
@@ -10482,12 +10620,12 @@ function renderDetail() {
       entries.sort(function(a, b) { return (a.session || 0) - (b.session || 0); });
       html += '<div style="margin-bottom:6px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span>';
       html += '<span style="font-size:8px;color:var(--text3);margin-left:6px">' + entries.length + ' attempt' + (entries.length !== 1 ? 's' : '') + '</span>';
-      if (s.checkpoint) html += '<span style="font-size:8px;color:var(--amber);margin-left:4px">\uD83D\uDCBE</span>';
+      if (s.checkpoint) html += '<span style="font-size:8px;color:var(--amber);margin-left:4px">💾</span>';
       html += '</div>';
       entries.forEach(function(a) {
         var res = (a.result || '').toLowerCase();
         var bClr = res === 'success' ? 'var(--green)' : (res === 'fail' || res === 'failure') ? 'var(--red)' : 'var(--amber)';
-        var ico = res === 'success' ? '\u2713' : (res === 'fail' || res === 'failure') ? '\u2717' : '\u25D0';
+        var ico = res === 'success' ? '✓' : (res === 'fail' || res === 'failure') ? '✗' : '◐';
         html += '<div style="border-left:3px solid ' + bClr + ';padding:4px 8px;margin-bottom:3px;border-radius:0 3px 3px 0;background:color-mix(in srgb,var(--bg2) 60%,transparent)">';
         html += '<div style="display:flex;align-items:center;gap:6px"><span style="font-size:10px;font-weight:600;color:var(--cyan)">Session ' + esc(String(a.session || '?')) + '</span>';
         html += '<span style="font-size:9px;font-weight:600;color:' + bClr + '">' + ico + ' ' + esc(a.result || 'partial') + '</span></div>';
@@ -10498,14 +10636,24 @@ function renderDetail() {
     });
     html += '</div>';
   }
+  return html;
+}
 
+function sec_millennium_box(ctx) {
+  var n = ctx.n;
+  var html = '';
   // 9. Millennium box (special case)
   if (n.id === "ym_mass_gap") {
     html += '<div class="millennium-box">Clay Millennium Prize Problem #6. Worth $1,000,000. '
       + 'Every dependency must be discharged first. Then this sorry requires a mathematical breakthrough '
       + 'that doesn\\u2019t exist yet.</div>';
   }
+  return html;
+}
 
+function sec_physics_meta_stats(ctx) {
+  var n = ctx.n;
+  var html = '';
   // 10. Physics meta-stats: Hawking radiation + Confinement index
   if (n.file && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) {
     var metaPath = n.file.replace(/\\.lean$/, '');
@@ -10536,7 +10684,7 @@ function renderDetail() {
     if (hawkingCount > 0) {
       var hawkingFiles = Object.keys(hawkingTargets).slice(0, 3);
       html += '<div class="detail-section">';
-      html += '<div class="detail-section-title" style="color:var(--amber)" title="Sorrys here that block proofs in OTHER files \u2014 proving them radiates changes downstream">Hawking radiation (' + hawkingCount + ')</div>';
+      html += '<div class="detail-section-title" style="color:var(--amber)" title="Sorrys here that block proofs in OTHER files — proving them radiates changes downstream">Hawking radiation (' + hawkingCount + ')</div>';
       html += '<div style="font-size:9px;color:var(--text2);margin-bottom:4px">'
         + hawkingCount + ' sorry' + (hawkingCount !== 1 ? 's' : '') + ' in this module block proofs in other files. '
         + 'Proving them will radiate changes downstream.</div>';
@@ -10576,7 +10724,7 @@ function renderDetail() {
     var confinedCount = Object.keys(confinedNames).length;
     if (confinedCount > 0) {
       html += '<div class="detail-section">';
-      html += '<div class="detail-section-title" style="color:var(--purple)" title="Open sorrys that mutually depend on each other \u2014 like QCD confinement, they must be proved together">Confinement index: ' + confinedCount + '</div>';
+      html += '<div class="detail-section-title" style="color:var(--purple)" title="Open sorrys that mutually depend on each other — like QCD confinement, they must be proved together">Confinement index: ' + confinedCount + '</div>';
       html += '<div style="font-size:9px;color:var(--text2);margin-bottom:4px">'
         + confinedCount + ' open sorry' + (confinedCount !== 1 ? 's' : '') + ' are mutually dependent \\u2014 like confined quarks, '
         + 'they must be proved together, not in isolation.</div>';
@@ -10590,38 +10738,21 @@ function renderDetail() {
       html += '</div>';
     }
   }
+  return html;
+}
 
+function sec_stones_rock_beads(ctx) {
+  var n = ctx.n;
+  var html = '';
   // Stone's Theorem friendship rock
   if (n.id === "stones_thm") {
     html += '<div style="margin-top:12px;text-align:center">' + stonesRockSVG() + '</div>';
   }
+  return html;
+}
 
-  var _secBottom = html.substring(_mark); html = html.substring(0, _mark);
-
-  // === Assemble groups, decision-first order ===
-  // Each group is a string carved above; ORDER and the diagnostics collapse are
-  // data here, not a hardcoded concatenation (reorder/insert a group = a table
-  // edit). The identity group already holds header -> priority, opened with the
-  // detail-content div. Empty groups are skipped (byte-identical to += empty).
-  // (No backticks in comments here -- this lives inside the HTML_BODY literal.)
-  var _detailGroups = [
-    { id: 'identity',    order: 10, body: html },
-    { id: 'state',       order: 20, body: _secStateStrategy },
-    { id: 'context',     order: 30, body: _secContext },
-    { id: 'diagnostics', order: 40, body: _secDeep + _secMathlib, collapse: true },
-    { id: 'bottom',      order: 50, body: _secBottom }
-  ];
-  html = _detailGroups
-    .slice().sort(function(a, b) { return a.order - b.order; })
-    .reduce(function(acc, g) {
-      if (!g.body) return acc;
-      return acc + (g.collapse ? wrapDiagnostics(g.body) : g.body);
-    }, '');
-
-  html += '</div>';
-  panel.innerHTML = html;
-  panel.scrollTop = 0;
-
+function mount_stones_rock_beads(ctx) {
+  var n = ctx.n;
   // Initialize Stone's rock beads
   if (n.id === "stones_thm") {
     var srGrp = document.getElementById("sr-beads");
@@ -10642,6 +10773,81 @@ function renderDetail() {
       srStr.setAttribute("d","M60 143 L"+sX+" "+tY+" "+srPts.join(" ")+" L440 143");
     }
   }
+}
+
+// ===== Per-section detail registry =====
+// Ordered group-by-group, matching the former carve-and-concat assembly exactly.
+// renderDetail() reduces these into the five groups, then assembles
+// identity + state + context + wrapDiagnostics(deep + mathlib) + bottom — the
+// byte-identical reproduction of the prior decision-first ordering.
+// (No backticks anywhere in this block — it lives inside the HTML_BODY literal.)
+var DETAIL_SECTIONS = [
+  // identity
+  { id: 'header',                        group: 'identity', order: 10, render: sec_header },
+  { id: 'pillar-link',                   group: 'identity', order: 20, render: sec_pillar_link },
+  { id: 'meta',                          group: 'identity', order: 30, render: sec_meta },
+  { id: 'statement-axiom-warnings-tags', group: 'identity', order: 40, render: sec_statement_axiom_warnings_tags },
+  { id: 'missing-typeclasses',           group: 'identity', order: 50, render: sec_missing_typeclasses },
+  { id: 'file-confidence',               group: 'identity', order: 60, render: sec_file_confidence },
+  { id: 'conditional-form',              group: 'identity', order: 70, render: sec_conditional_form },
+  { id: 'priority-score',                group: 'identity', order: 80, render: sec_priority_score },
+  // deep
+  { id: 'kolmogorov',                    group: 'deep',     order: 10, render: sec_kolmogorov },
+  { id: 'physics-metrics',               group: 'deep',     order: 20, render: sec_physics_metrics },
+  { id: 'integrity-breakdown',           group: 'deep',     order: 30, render: sec_integrity_breakdown },
+  { id: 'contagion-trace',               group: 'deep',     order: 40, render: sec_contagion_trace },
+  { id: 'audit-findings',                group: 'deep',     order: 50, render: sec_audit_findings },
+  // state
+  { id: 'dependencies',                  group: 'state',    order: 10, render: sec_dependencies },
+  { id: 'lean-imports',                  group: 'state',    order: 20, render: sec_lean_imports },
+  { id: 'open-sorrys',                   group: 'state',    order: 30, render: sec_open_sorrys },
+  { id: 'proof-replay',                  group: 'state',    order: 40, render: sec_proof_replay },
+  { id: 'experimental-evidence',         group: 'state',    order: 50, render: sec_experimental_evidence },
+  { id: 'critical-path',                 group: 'state',    order: 60, render: sec_critical_path },
+  { id: 'strategy-journal',              group: 'state',    order: 70, render: sec_strategy_journal },
+  { id: 'strategy-recommendations',      group: 'state',    order: 80, render: sec_strategy_recommendations },
+  { id: 'difficulty-calibration',        group: 'state',    order: 90, render: sec_difficulty_calibration },
+  // mathlib
+  { id: 'mathlib-imports',               group: 'mathlib',  order: 10, render: sec_mathlib_imports },
+  // context
+  { id: 'combined-prose',                group: 'context',  order: 10, render: sec_combined_prose },
+  { id: 'claim-narrative',               group: 'context',  order: 20, render: sec_claim_narrative },
+  { id: 'pipeline-step',                 group: 'context',  order: 30, render: sec_pipeline_step },
+  { id: 'live-validation-bound',         group: 'context',  order: 40, render: sec_live_validation_bound },
+  // bottom
+  { id: 'references',                    group: 'bottom',   order: 10, render: sec_references },
+  { id: 'attempt-history',               group: 'bottom',   order: 20, render: sec_attempt_history },
+  { id: 'millennium-box',                group: 'bottom',   order: 30, render: sec_millennium_box },
+  { id: 'physics-meta-stats',            group: 'bottom',   order: 40, render: sec_physics_meta_stats },
+  { id: 'stones-rock-beads',             group: 'bottom',   order: 50, render: sec_stones_rock_beads, onMount: mount_stones_rock_beads }
+];
+
+function renderDetail() {
+  var panel = document.getElementById("detail-panel");
+  if (!panel) return;
+  var mascotEl = document.getElementById('sidebar-mascot');
+  if (!selectedNode) {
+    panel.innerHTML = '<div class="detail-empty">Click a node to inspect</div>';
+    if (mascotEl) mascotEl.style.display = '';
+    return;
+  }
+  if (mascotEl) mascotEl.style.display = 'none';
+  var ctx = buildDetailCtx(selectedNode);
+  // Build each group's HTML by reducing the per-section registry, then assemble
+  // in the exact prior decision-first order: identity + state + context +
+  // wrapDiagnostics(deep + mathlib) + bottom. Empty fragments contribute nothing
+  // (byte-identical to the former += empty). Stone's-rock onMount runs post-innerHTML.
+  var g = { identity: '', deep: '', state: '', mathlib: '', context: '', bottom: '' };
+  var mounts = [];
+  DETAIL_SECTIONS.forEach(function(sec) {
+    var frag = sec.render(ctx);
+    if (frag) g[sec.group] += frag;
+    if (sec.onMount) mounts.push(sec);
+  });
+  var html = '<div class="detail-content">' + g.identity + g.state + g.context + wrapDiagnostics(g.deep + g.mathlib) + g.bottom + '</div>';
+  panel.innerHTML = html;
+  panel.scrollTop = 0;
+  mounts.forEach(function(sec) { sec.onMount(ctx); });
 
   // Link clicks (paper, lean, dep-nav, contradiction) handled by initLinkDelegation()
 }
@@ -14153,31 +14359,6 @@ function renderLiveView() {
   html += renderHeartbeatsPanel();
   html += '</div>'; // close left-col
 
-  var ctxBar = '';
-  var ctx = appData && appData.contextUsage;
-  // Hide context bar if data is stale (>5 min) — it's no longer meaningful
-  var ctxStale = ctx && ctx.updated_at && (Date.now() - new Date(ctx.updated_at).getTime() > 300000);
-  if (ctx && ctx.total && !ctxStale) {
-    var ctxPct = ctx.pct || Math.round(ctx.used / ctx.total * 100);
-    var ctxColor = 'var(--ant-cargo)';
-    var ctxAge = gaugeAgeLabel(ctx.updated_at, 'context');
-    ctxBar = '<div class="feed-header-sep">|</div>'
-      + '<div class="feed-ctx-title" id="swarm-ctx-title">Colony context</div>'
-      + '<div class="feed-ctx">'
-      + '<div class="feed-ctx-bar" id="bar-swarmctx"><div class="context-meter-fill" style="width:' + ctxPct + '%;background:' + ctxColor + '"></div></div>'
-      + '<span class="feed-ctx-pct">' + ctxPct + '% <span class="feed-ctx-title">used</span></span>'
-      + '</div>'
-      + ctxAge
-      + '<div class="feed-header-sep">|</div>';
-  } else {
-    ctxBar = '<div class="feed-header-sep">|</div>'
-      + '<div class="feed-ctx-title" id="swarm-ctx-title">Colony context</div>'
-      + '<div class="feed-ctx">'
-      + '<div class="feed-ctx-bar" id="bar-swarmctx"><div class="context-meter-fill" style="width:0%;background:var(--text-muted)"></div></div>'
-      + '<span class="feed-ctx-pct gauge-stale">-- <span class="feed-ctx-title">used</span></span>'
-      + '</div>'
-      + '<div class="feed-header-sep">|</div>';
-  }
   html += '<div class="right-col">';
   html += '<div class="feed">'
     + '<div class="feed-header">'
@@ -14189,22 +14370,15 @@ function renderLiveView() {
         var vAge = Date.now() - new Date(v.received_at).getTime();
         if (vAge > 1800000) return '';
         var parts = '';
-        // Session elapsed
-        var el = v.session_elapsed_min || 0;
+        // Session elapsed — the stored value is a snapshot taken at received_at;
+        // add the age since then so the reading stays live between emits.
+        var el = (v.session_elapsed_min || 0) + Math.floor(vAge / 60000);
         var elStr = el < 60 ? el + 'm' : Math.floor(el / 60) + 'h ' + (el % 60) + 'm';
         parts += '<div class="feed-header-sep">|</div>'
           + '<div class="feed-ctx-title">Session</div>'
           + '<span class="feed-ctx-pct" style="font-weight:600">' + elStr + '</span>';
-        // Max agent context
-        if (v.max_agent_ctx_pct > 0) {
-          var hColor = v.max_agent_ctx_pct >= 85 ? 'var(--red)' : v.max_agent_ctx_pct >= 60 ? 'var(--amber)' : 'var(--blue)';
-          parts += '<div class="feed-header-sep">|</div>'
-            + '<div class="feed-ctx-title">Hottest agent</div>'
-            + '<span class="feed-ctx-pct" style="color:' + hColor + '">' + v.max_agent_ctx_pct + '%</span>';
-        }
         return parts;
       })()
-    + ctxBar
     + '<div style="font-size:9px;color:var(--text3);white-space:nowrap;margin-left:auto">last ' + evts.length + ' events</div>'
     + '</div>'
     + renderInverterWidget()
