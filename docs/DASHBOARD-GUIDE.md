@@ -460,6 +460,15 @@ All write endpoints require `X-Sync-Key` auth header and enforce 120 req/min rat
 - **CSS precision:** When user specifies exact CSS properties, apply precisely and show computed CSS.
 - Run `node tests/dashboard-smoke.js` before and after every edit.
 
+### Glossary coverage contract (s667)
+
+When you add a **user-facing jargon term** — a stat pill, a modal, a node-inspect field, or a published paper/essay — add its glossary entry (`dashboard/src/html/glossary.js`) in the **same commit**. Two companion guards back this:
+
+- `check-glossary-semantic.py` (`make glossary-semantic`) — link *targets*: a visible link text must match its `href` anchor (the s289 `witness-depth`→`#proof-kind` class of drift).
+- `check-glossary-coverage.py` (`make glossary-coverage`) — *coverage*. **Hard gate** (`--gate`, in `INTEGRITY_CHECKS`, no `|| true`): every `glossary#SLUG` the dashboard UI links to must resolve to an `<h3 id="SLUG">` in `glossary.js`, or the integrity suite goes red. **Advisory** (exit 0, never blocks): a `Papers/<slug>/` directory or `*-paper.js` / `*-essay.js` asset not registered in the script's `KNOWN_PAPER_*` sets (a new paper means "decide its glossary terms"), plus changelog staleness. The advisory feeds `regime-detect.py` as a HOUSEKEEPING signal — so the autonomous loop won't LAND while a real gap is open — and `make end` prints a "Glossary coverage" line.
+
+Practical rule: ship a paper → add its glossary term(s) **and** register it in `KNOWN_PAPER_*`; link a new term from a modal → add its `<h3 id>` first. The link gate runs at session start (via the briefing's regime signal), at close-out (`make end`), and in `make integrity`.
+
 ## Known Failure Modes & Incident History
 
 | Session | Root Cause | Symptom | Fix | Guard Added |

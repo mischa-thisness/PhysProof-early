@@ -205,6 +205,30 @@ def _doc_freshness_has_issues() -> bool:
         return False
 
 
+def _glossary_coverage_signal() -> Optional[str]:
+    """Run check-glossary-coverage.py --summary; return the summary line when
+    it reports a coverage gap (a UI->glossary link with no entry, an
+    unregistered new paper/essay, or changelog staleness), else None.
+    Best-effort — a missing script returns None rather than raising."""
+    script = PROJECT_DIR / "scripts" / "check-glossary-coverage.py"
+    if not script.exists():
+        return None
+    import subprocess
+    try:
+        r = subprocess.run(
+            ["python3", str(script), "--summary"],
+            cwd=str(PROJECT_DIR), capture_output=True, text=True,
+            timeout=30, check=False,
+        )
+        out = (r.stdout or "").strip()
+        low = out.lower()
+        if "gap" in low or "drift" in low:
+            return out
+        return None
+    except Exception:
+        return None
+
+
 def _loop_consecutive_zero_commits() -> int:
     """Parse `.session-loop-state.json` + recent activity.log for the count of
     consecutive iterations that produced zero commits. Heuristic; may return
@@ -263,6 +287,10 @@ def detect() -> dict:
         housekeeping_signals.append(
             "doc freshness: check-doc-freshness.py reports drift / stale references"
         )
+
+    glossary_signal = _glossary_coverage_signal()
+    if glossary_signal:
+        housekeeping_signals.append(glossary_signal)
 
     zero_commit_streak = _loop_consecutive_zero_commits()
 
