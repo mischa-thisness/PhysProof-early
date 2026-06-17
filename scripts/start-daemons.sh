@@ -1,21 +1,47 @@
 #!/bin/bash
-# start-daemons.sh — Start metric daemons for live dashboard feeds
+# start-daemons.sh — Ensure the metric daemons for the live dashboard are up.
 #
-# Starts: emit-sysmetrics.py (CPU/RAM/load/lean every 30s)
-#         push-inverter.sh (battery/solar/light/birds every 60s)
+# Daemons: emit-sysmetrics.py (CPU/RAM/load/lean every 30s)
+#          push-inverter.sh  (battery/solar/light/birds every 60s)
 #
-# Safe to call multiple times — kills existing daemons first.
-# Called by `make session` and `make metrics`.
+# Idempotent and concurrency-safe (hardened 2026-06-17). It is a NO-OP when a
+# healthy daemon is already running — it never kills a working daemon. The old
+# version killed everything first and restarted unconditionally, so every call
+# churned the daemon (and concurrent callers killed each other's fresh daemon as
+# an out-of-registry "orphan"). Now:
+#   * a dedicated flock serializes invocations (check/kill/start is atomic);
+#   * health is judged by the registry HEARTBEAT (each daemon self-reports every
+#     interval), not the bookkeeping PID — so registry/PID drift never triggers
+#     a kill, only a re-sync;
+#   * duplicates are deduped (keep the oldest, kill the rest);
+#   * a restart happens ONLY when the daemon is dead or wedged (alive but its
+#     heartbeat has not advanced for 3x its interval).
 #
-# Uses .daemon-registry.json for lifecycle management:
-#   - Tracks PID, start time, interval, heartbeat
-#   - Detects stale heartbeats (3x interval = dead)
-#   - Auto-restarts dead daemons
+# Callers: `make session`/`make metrics`, session-loop.sh, freshness-watchdog.py
+# --repair, daemon-supervisor.py, and the Stop-hook watchdog (daemon-watchdog.sh).
+# Uses .daemon-registry.json for lifecycle (PID, interval, started, heartbeat).
 
 set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 REGISTRY="$PROJECT_DIR/.daemon-registry.json"
+
+# ── Serialize concurrent invocations ──────────────────────────────
+# Many callers can fire at once (session start + the loop + both watchdogs).
+# Without a lock they race: one reads the registry before another writes, both
+# decide to "restart", and they kill each other's just-started daemon. Hold an
+# exclusive lock for the brief check/kill/start so the read-decide-write is
+# atomic across processes. -w 30: a caller that genuinely needs daemons up (make
+# session) waits for an in-flight (re)start rather than skipping with none up.
+#
+# CRUCIAL: the lock fd must NOT be inherited by the long-lived daemons we spawn,
+# or flock stays held for the daemon's entire lifetime and the next invocation
+# blocks 30s every time. Each daemon launch closes the fd with `9>&-`.
+exec 9>"$PROJECT_DIR/.start-daemons.lock" || exit 0
+if ! flock -w 30 9; then
+    echo "   start-daemons: another instance holds the lock (>30s) — skipping"
+    exit 0
+fi
 
 # ── Registry helpers ──────────────────────────────────────────────
 update_registry() {
@@ -76,156 +102,117 @@ pid_matches() {
     esac
 }
 
-check_daemon_alive() {
-    local name="$1"
-    if [ ! -f "$REGISTRY" ]; then
-        return 1
-    fi
+interval_for() { case "$1" in sysmetrics) echo 30 ;; inverter) echo 60 ;; *) echo 60 ;; esac; }
 
-    local pid
-    pid=$(python3 -c "
-import json
-r = json.load(open('$REGISTRY'))
-d = r.get('daemons', {}).get('$name', {})
-print(d.get('pid', 0))
-" 2>/dev/null)
-
-    if [ -z "$pid" ] || [ "$pid" = "0" ]; then
-        return 1
-    fi
-
-    if kill -0 "$pid" 2>/dev/null; then
-        # Identity check: a recycled PID (editor, lake build, Claude session)
-        # must be neither trusted as our daemon nor killed below.
-        if ! pid_matches "$pid" "$name"; then
-            echo "   $name: registry PID $pid is alive but is not a $name daemon (PID reuse?) — ignoring"
-            return 1
-        fi
-        # Check heartbeat freshness
-        local stale
-        stale=$(python3 -c "
-import json, time
-r = json.load(open('$REGISTRY'))
-d = r.get('daemons', {}).get('$name', {})
-hb = d.get('heartbeat', 0)
-interval = d.get('interval', 60)
-stale = (time.time() - hb) > (interval * 3)
-print('stale' if stale else 'fresh')
-" 2>/dev/null)
-        if [ "$stale" = "stale" ]; then
-            echo "   $name: PID $pid alive but heartbeat stale — restarting"
-            kill "$pid" 2>/dev/null
-            sleep 1
-            return 1
-        fi
-        echo "   $name: already running (PID $pid, heartbeat fresh)"
-        return 0
-    fi
-
-    return 1
+registry_pid() {
+    [ -f "$REGISTRY" ] || { echo 0; return; }
+    python3 -c "import json
+try:
+    print(json.load(open('$REGISTRY')).get('daemons',{}).get('$1',{}).get('pid',0))
+except Exception:
+    print(0)" 2>/dev/null || echo 0
 }
 
-kill_daemon() {
-    local name="$1"
+heartbeat_fresh() {
+    # 0 (true) iff the registry's by-name heartbeat is within 3x its interval.
+    # Each daemon rewrites this field every loop, so it is the live health
+    # signal — independent of which PID the registry happens to record.
+    python3 - "$REGISTRY" "$1" <<'PY' 2>/dev/null
+import json, sys, time
+try:
+    d = json.load(open(sys.argv[1]))["daemons"][sys.argv[2]]
+    sys.exit(0 if (time.time() - d.get("heartbeat", 0)) <= d.get("interval", 60) * 3 else 1)
+except Exception:
+    sys.exit(1)
+PY
+}
 
-    # 1. Try registry first (cheap, accurate when registry is fresh).
-    #    Identity-verified: never signal a recycled PID.
-    if [ -f "$REGISTRY" ]; then
-        local pid
-        pid=$(python3 -c "
-import json
-r = json.load(open('$REGISTRY'))
-print(r.get('daemons', {}).get('$name', {}).get('pid', 0))
-" 2>/dev/null)
-        if [ -n "$pid" ] && [ "$pid" != "0" ] && kill -0 "$pid" 2>/dev/null; then
-            if pid_matches "$pid" "$name"; then
-                kill "$pid" 2>/dev/null
-            else
-                echo "   $name: skipping kill of registry PID $pid — not a $name daemon (PID reuse?)"
-            fi
-        fi
-    fi
-
-    # 2. Try legacy PID file (same identity guard)
-    local pid_file="$PROJECT_DIR/.${name}.pid"
-    if [ -f "$pid_file" ]; then
-        local pid
-        pid=$(cat "$pid_file" 2>/dev/null)
-        if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
-            if pid_matches "$pid" "$name"; then
-                kill "$pid" 2>/dev/null
-            else
-                echo "   $name: skipping kill of pidfile PID $pid — not a $name daemon (PID reuse?)"
-            fi
-        fi
-        rm -f "$pid_file"
-    fi
-
-    # 3. pgrep for ORPHANS — daemons alive but not in registry or PID file.
-    #    (Fixes session 248 bug: two push-inverter daemons ran side-by-side.)
-    #    Uses anchored patterns against the full command line so shell/IDE
-    #    processes that mention the daemon name in a string don't match.
-    local pattern=""
+live_pids() {
+    # Identity-verified live PIDs for a daemon, one per line, oldest (lowest) first.
+    local name="$1" script=""
     case "$name" in
-        sysmetrics) pattern="^[0-9]+ python3? [^ ]*emit-sysmetrics\.py" ;;
-        inverter)   pattern="^[0-9]+ bash [^ ]*push-inverter\.sh --loop" ;;
+        sysmetrics) script="emit-sysmetrics\.py" ;;
+        inverter)   script="push-inverter\.sh" ;;
+        *) return 0 ;;
     esac
-    if [ -n "$pattern" ]; then
-        local orphans
-        # pgrep -a outputs "PID command"; anchor pattern with ^[0-9]+ to match.
-        # awk strips leading PID for the kill list.
-        orphans=$(pgrep -u "$USER" -a -f "push-inverter\.sh|emit-sysmetrics\.py" 2>/dev/null \
-                  | grep -E "$pattern" \
-                  | awk '{print $1}' \
-                  | grep -v "^$$$" || true)
-        if [ -n "$orphans" ]; then
-            local count
-            count=$(echo "$orphans" | wc -l)
-            echo "   $name: killing $count orphan(s): $(echo "$orphans" | tr '\n' ' ')"
-            echo "$orphans" | xargs -r kill 2>/dev/null || true
-            sleep 0.5
-            # SIGKILL stragglers
-            orphans=$(pgrep -u "$USER" -a -f "push-inverter\.sh|emit-sysmetrics\.py" 2>/dev/null \
-                      | grep -E "$pattern" \
-                      | awk '{print $1}' || true)
-            [ -n "$orphans" ] && echo "$orphans" | xargs -r kill -9 2>/dev/null || true
-        fi
-    fi
+    local pid out=""
+    for pid in $(pgrep -u "$USER" -f "$script" 2>/dev/null); do
+        [ "$pid" = "$$" ] && continue
+        pid_matches "$pid" "$name" && out="${out}${pid}"$'\n'
+    done
+    printf '%s' "$out" | sed '/^$/d' | sort -n
 }
 
-# ── Kill existing daemons ──────────────────────────────────────────
-kill_daemon sysmetrics
-kill_daemon inverter
+# ── Ensure exactly one healthy daemon of a kind ───────────────────
+ensure_daemon() {
+    local name="$1" start_fn="$2"
+    local pids; pids="$(live_pids "$name")"
 
-# ── Start sysmetrics ──────────────────────────────────────────────
-if ! check_daemon_alive sysmetrics; then
+    if [ -n "$pids" ]; then
+        # Dedupe: keep the oldest, kill any extras (the session-248 dup class).
+        local keep extras
+        keep="$(printf '%s\n' "$pids" | head -1)"
+        extras="$(printf '%s\n' "$pids" | tail -n +2)"
+        if [ -n "$extras" ]; then
+            echo "   $name: killing $(printf '%s\n' "$extras" | grep -c .) duplicate(s): $(printf '%s' "$extras" | tr '\n' ' ')"
+            printf '%s\n' "$extras" | xargs -r kill 2>/dev/null || true
+            sleep 0.3
+            printf '%s\n' "$extras" | xargs -r kill -9 2>/dev/null || true
+        fi
+
+        if heartbeat_fresh "$name"; then
+            # Healthy. Re-sync registry/PID-file to the survivor ONLY if drifted
+            # — never kill a working daemon just because bookkeeping is stale.
+            if [ "$keep" != "$(registry_pid "$name")" ]; then
+                echo "$keep" > "$PROJECT_DIR/.${name}.pid"
+                update_registry "$name" "$keep" "$(interval_for "$name")"
+                echo "   $name: already running (PID $keep) — registry re-synced"
+            else
+                echo "   $name: already running (PID $keep, heartbeat fresh)"
+            fi
+            return 0
+        fi
+
+        # Alive but heartbeat hasn't advanced → wedged. Kill, then restart below.
+        echo "   $name: PID $keep alive but heartbeat stale — restarting"
+        kill "$keep" 2>/dev/null; sleep 1; kill -9 "$keep" 2>/dev/null || true
+    fi
+
+    # Dead or just-killed-wedged → clean the leftover PID file and (re)start.
+    rm -f "$PROJECT_DIR/.${name}.pid"
+    "$start_fn"
+}
+
+# ── Daemon launchers ──────────────────────────────────────────────
+start_sysmetrics() {
     if command -v python3 &>/dev/null && python3 -c "import psutil" 2>/dev/null; then
-        # Detach stdio so the daemon does not hold a pipe open when the
-        # parent shell's stdout is connected to `| tail` (session 283 bug:
-        # tail -40 in `session-loop.sh resume` never EOFed because these
-        # daemons inherited the pipe).
+        # Detach stdio so the daemon does not hold a pipe open when a caller's
+        # stdout is `| tail` (session 283 bug). 9>&- drops the start-daemons
+        # lock fd so flock releases when this script exits (see header).
         nohup python3 "$SCRIPT_DIR/emit-sysmetrics.py" --interval 30 \
-            </dev/null >/dev/null 2>&1 &
-        SYSPID=$!
-        echo $SYSPID > "$PROJECT_DIR/.sysmetrics.pid"
-        update_registry sysmetrics "$SYSPID" 30
-        echo "   Sysmetrics daemon: PID $SYSPID (30s interval)"
+            </dev/null >/dev/null 2>&1 9>&- &
+        local pid=$!
+        echo "$pid" > "$PROJECT_DIR/.sysmetrics.pid"
+        update_registry sysmetrics "$pid" 30
+        echo "   Sysmetrics daemon: PID $pid (30s interval)"
     else
         echo "   Sysmetrics: skipped (psutil not installed)"
     fi
-fi
+}
 
-# ── Start inverter ──────────────────────────────────────────────
-if ! check_daemon_alive inverter; then
+start_inverter() {
     if [ -f "$PROJECT_DIR/.env" ] && grep -q "HA_URL" "$PROJECT_DIR/.env" 2>/dev/null; then
-        # Same detach rationale as sysmetrics above.
         nohup bash "$SCRIPT_DIR/push-inverter.sh" --loop 60 \
-            </dev/null >/dev/null 2>&1 &
-        INVPID=$!
-        echo $INVPID > "$PROJECT_DIR/.inverter.pid"
-        update_registry inverter "$INVPID" 60
-        echo "   Inverter daemon: PID $INVPID (60s interval)"
+            </dev/null >/dev/null 2>&1 9>&- &
+        local pid=$!
+        echo "$pid" > "$PROJECT_DIR/.inverter.pid"
+        update_registry inverter "$pid" 60
+        echo "   Inverter daemon: PID $pid (60s interval)"
     else
         echo "   Inverter: skipped (no .env or HA_URL)"
     fi
-fi
+}
+
+# ── Ensure both daemons ───────────────────────────────────────────
+ensure_daemon sysmetrics start_sysmetrics
+ensure_daemon inverter   start_inverter
