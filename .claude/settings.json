@@ -89,6 +89,12 @@
             "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/mid-session-checkpoint.sh\"",
             "timeout": 10,
             "statusMessage": "Session checkpoint..."
+          },
+          {
+            "type": "command",
+            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/ensure-daemons.sh\"",
+            "timeout": 10,
+            "statusMessage": "Ensuring metrics daemons..."
           }
         ]
       }
