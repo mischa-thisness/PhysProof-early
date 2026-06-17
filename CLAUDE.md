@@ -227,6 +227,8 @@ here as the load-bearing minimum.
 
 - **[Papers/compression-intelligence/](Papers/compression-intelligence/)** — *Compression Is Intelligence, Compiled* (V1.0, session 614, 2026-06-08): 3Blue1Brown's "Reinventing Entropy" lesson compiled into a machine-checkable sort of eight claims into five dispositions; four classical claims (entropy = expected surprisal, source-coding limit H ≤ L < H+1, Kraft–McMillan, cross-entropy ≥ entropy) are genuine in-house theorems. Published at [physproof.thisness.us/compression-intelligence](https://physproof.thisness.us/compression-intelligence). Lean anchors: [PhysProof/Foundations/InformationTheory/](PhysProof/Foundations/InformationTheory/) (ShannonEntropy, CrossEntropyKL, SourceCoding — sorry-free, axiom-clean) + [PhysProof/Foundations/Metatheory/CompressionIntelligence.lean](PhysProof/Foundations/Metatheory/CompressionIntelligence.lean) (zero axioms; three permanent sorrys `compression_is_not_understanding`, `optimal_compressor_unrealizable`, `loss_minimization_is_not_agency`, tagged `compression-intelligence`/`permanent-by-design`, DO NOT DISCHARGE — per the HonestGaps/ChiangTest idiom).
 
+- **[Papers/aware-sun/](Papers/aware-sun/)** — *The Aware Sun, Compiled* (V1.0, 2026-06-16): applies the four-condition AWARENESS predicate to the Sun. The predicate factors into one **capacity** condition (A2) and three **organization** conditions (A1/A3/A4). A2 is genuinely closed and overwhelming — the Sun's Landauer compute ceiling (~6.9×10⁴⁵ ops/s at the photosphere, ~1.5×10⁴⁹ against a cold sink) and Bekenstein information capacity (~3.6×10⁸² bits) exceed the entire terrestrial biosphere (~10²⁴ neurons, ~10²⁶ synaptic ops/s, ~10³⁸ bits) by 19–44 orders of magnitude; the energy to surpass all of Earth's neurons is ~kW–MW ≈ 10⁻²⁰ of L☉. But the Sun runs no honest self-classifier, so it **fails A3 and therefore fails IsAware** — proved as `sun_not_isAware` (a genuine negative). The thesis: **awareness is gated by organization, not stellar physics; the substrate is not the bottleneck.** Provocative framing; takes **no** position that the Sun is conscious, and distances from Sheldrake's *Is the Sun Conscious?* (JCS 2021) as the Participatory Proof distances from phenomenal consciousness. Published at [physproof.thisness.us/aware-sun](https://physproof.thisness.us/aware-sun). Lean anchors: [PhysProof/Foundations/Awareness/Sun.lean](PhysProof/Foundations/Awareness/Sun.lean) (instance + genuine A2/negatives + capstones), [PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean](PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean) (capacity inequalities), [PhysProof/Validation/SolarComputeTest.lean](PhysProof/Validation/SolarComputeTest.lean) (measurements + Popper falsifier). Three permanent sorrys `sun_alphabetization_closure_open`, `sun_honest_classifier_absent`, `sun_empirical_self_coupling_open` (intrinsic A1/A3/A4 organization), tagged `aware-sun`/`permanent-by-design`, DO NOT DISCHARGE. 8 hand-authored SVG figures (genuine = solid green, open/speculative = dashed red).
+
 ## AWARENESS Capstone (Phase 10, session 257)
 
 `PhysProof/Foundations/Awareness/Core.lean` carries the four-condition
@@ -315,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-16T14:56:55-06:00 -->
+<!-- Last updated: 2026-06-16T18:36:52-06:00 -->
 
 ## Current Project State
 
@@ -323,11 +325,11 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 20
+- Open: 23
 - Done: 677 (genuine proofs, provenance-verified)
 - Done (historical): 812 — 135 excluded as stale: 106 vanished, 24 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 12
+- Ready: 15
 - Blocked: 0
 - Stuck: 8
 
@@ -346,13 +348,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       666 sessions
+       667 sessions
 
 ### Next Priority
-1. A **bounded-symbol corollary** of `offDiagIntegral_add` discharging the four
-   integrability pairs from `IsFiniteMeasure` + boundedness — makes the linearity
-   usable without eight hypotheses at every call site.
-2. **General-`f` sesquilinearity** (the s665 named blocker): the Jordan–von Neumann /
-   simple-function-density lift of the grounded sesquilinearity to all bounded Borel
-   `f`. Multi-session.
-3. **Riesz representation** `(x, y) ↦ ⟨x, f(A) y⟩ ↦ f(A)` — the terminal capstone.
+1. **Full `renderDetail` section-registry decomposition** — replace the
+   substring-snapshot grouping with a declarative `DETAIL_SECTIONS` registry +
+   `buildDetailCtx`. Design captured in the plan file + memory. Large
+   byte-identical-must-verify migration; do it group-by-group.
+2. **Real-paper generation** for the 27 blank-modal nodes via
+   `generate-papers.py --file` (the "queue" half; the honest fallback covers them now).
+3. The 4 Wightman-axiom nodes + `hardware_in_the_loop` could gain a primary-lit link
+- …(truncated — see latest journal)

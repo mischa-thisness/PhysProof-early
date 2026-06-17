@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="'Crimson Pro','EB Garamond',Georgia,serif">
+  <style>
+    .ttl { font-weight: 600; font-size: 18px; fill: #1a1a1a; }
+    .sub { font-size: 12.5px; fill: #4a4a4a; font-style: italic; }
+    .bx { font-size: 13px; text-anchor: middle; fill: #1a1a1a; }
+    .st { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.1em; text-anchor: middle; }
+    .nimp { font-size: 22px; fill: #b23a2b; text-anchor: middle; font-weight: 700; }
+  </style>
+  <rect width="900" height="300" fill="#fbf9f3"/>
+  <text x="450" y="34" text-anchor="middle" class="ttl">The Inference the Title Does Not License</text>
+  <text x="450" y="54" text-anchor="middle" class="sub">Every arrow is severed. The paper lives entirely in the leftmost, kernel-checked box.</text>
+
+  <!-- Box 1: capacity proved (green) -->
+  <rect x="24" y="110" width="180" height="110" rx="6" fill="#f0f6f1" stroke="#1f6e43" stroke-width="2.2"/>
+  <text x="114" y="150" class="bx">capacity(Sun)</text>
+  <text x="114" y="170" class="bx">≫ biosphere</text>
+  <text x="114" y="200" class="st" fill="#1f6e43">PROVED</text>
+
+  <!-- sever 1 -->
+  <text x="232" y="172" class="nimp">⇏</text>
+
+  <!-- Box 2: IsAware disproved (red) -->
+  <rect x="262" y="110" width="180" height="110" rx="6" fill="#faf2f0" stroke="#b23a2b" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="352" y="160" class="bx">IsAware(Sun)</text>
+  <text x="352" y="200" class="st" fill="#b23a2b">DISPROVED (A3 fails)</text>
+
+  <!-- sever 2 -->
+  <text x="470" y="172" class="nimp">⇏</text>
+
+  <!-- Box 3: conscious (gray, not addressed) -->
+  <rect x="500" y="110" width="180" height="110" rx="6" fill="#f1efe9" stroke="#9a9482" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <text x="590" y="160" class="bx" fill="#6a6a6a">"Sun is conscious"</text>
+  <text x="590" y="200" class="st" fill="#9a9482">NOT ADDRESSED</text>
+
+  <!-- sever 3 -->
+  <text x="708" y="172" class="nimp">⇏</text>
+
+  <!-- Box 4: panpsychism (gray) -->
+  <rect x="738" y="110" width="150" height="110" rx="6" fill="#f1efe9" stroke="#9a9482" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <text x="813" y="160" class="bx" fill="#6a6a6a">panpsychism</text>
+  <text x="813" y="200" class="st" fill="#9a9482">[Sheldrake 2021]</text>
+
+  <text x="450" y="262" text-anchor="middle" class="sub">This paper computes capacity and audits organization. It infers nothing about solar consciousness.</text>
+</svg>

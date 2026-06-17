@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="'Crimson Pro','EB Garamond',Georgia,serif">
+  <style>
+    .ttl { font-weight: 600; font-size: 18px; fill: #1a1a1a; }
+    .sub { font-size: 12.5px; fill: #4a4a4a; font-style: italic; }
+    .tag { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; }
+    .nm { font-size: 14.5px; font-style: italic; fill: #3a3a3a; }
+    .vd { font-weight: 700; font-size: 15px; }
+    .note { font-size: 12px; fill: #4a4a4a; }
+    .nextp { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; fill: #b23a2b; }
+    .green { fill: #1f6e43; }
+    .red { fill: #b23a2b; }
+  </style>
+  <rect width="900" height="470" fill="#fbf9f3"/>
+  <text x="450" y="34" text-anchor="middle" class="ttl">The Verdict Matrix — AWARENESS of the Sun</text>
+  <text x="450" y="54" text-anchor="middle" class="sub">One condition closed (green, a theorem); three open (dashed red, each a permanent sorry). Their conjunction is false.</text>
+
+  <!-- A1 : dashed red -->
+  <rect x="60" y="86" width="370" height="138" rx="5" fill="#faf2f0" stroke="#b23a2b" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="78" y="112" class="tag red">A1</text>
+  <text x="116" y="112" class="nm">alphabetization closure</text>
+  <text x="78" y="138" class="vd red">OPEN — no intrinsic self-model</text>
+  <text x="78" y="160" class="note">The Sun has only the external, empty mapmaker;</text>
+  <text x="78" y="176" class="note">it is not a term of its own alphabet.</text>
+  <text x="78" y="200" class="nextp">sorry · next: a code in its own alphabet</text>
+  <text x="78" y="214" class="nextp">that its own dynamics reproduce</text>
+
+  <!-- A2 : solid green -->
+  <rect x="470" y="86" width="370" height="138" rx="5" fill="#f0f6f1" stroke="#1f6e43" stroke-width="2.2"/>
+  <text x="488" y="112" class="tag green">A2</text>
+  <text x="526" y="112" class="nm">thermodynamic grounding</text>
+  <text x="488" y="138" class="vd green">✓ CLOSED — genuine theorem</text>
+  <text x="488" y="160" class="note">T = 5772 K. Landauer rate 10⁴⁵–10⁴⁹ ops/s and</text>
+  <text x="488" y="176" class="note">Bekenstein capacity 3.6 × 10⁸² bits dwarf the</text>
+  <text x="488" y="192" class="note">biosphere by 19–44 orders of magnitude.</text>
+  <text x="488" y="214" class="nextp" style="fill:#1f6e43">kernel-checked · SolarComputeSubstrate.lean</text>
+
+  <!-- A3 : dashed red -->
+  <rect x="60" y="244" width="370" height="138" rx="5" fill="#faf2f0" stroke="#b23a2b" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="78" y="270" class="tag red">A3</text>
+  <text x="116" y="270" class="nm">honest self-accounting</text>
+  <text x="78" y="296" class="vd red">FAILS — proved (sun_not_isAware)</text>
+  <text x="78" y="318" class="note">The Sun runs no classifier; it produces no</text>
+  <text x="78" y="334" class="note">.genuine verdict. This is the gate that shuts.</text>
+  <text x="78" y="358" class="nextp">sorry · next: an intrinsic process auditing</text>
+  <text x="78" y="372" class="nextp">its own derivations</text>
+
+  <!-- A4 : dashed red -->
+  <rect x="470" y="244" width="370" height="138" rx="5" fill="#faf2f0" stroke="#b23a2b" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="488" y="270" class="tag red">A4</text>
+  <text x="526" y="270" class="nm">empirical coupling</text>
+  <text x="488" y="296" class="vd red">OPEN — no self-directed loop</text>
+  <text x="488" y="318" class="note">The Sun radiates; it does not predict-and-check.</text>
+  <text x="488" y="334" class="note">Candidate sensorium: the Gaia biosphere (§6).</text>
+  <text x="488" y="358" class="nextp">sorry · next: a predict / measure / correct</text>
+  <text x="488" y="372" class="nextp">loop closed through an external benchmark</text>
+
+  <!-- summary bar -->
+  <rect x="60" y="400" width="780" height="50" rx="5" fill="#f4efe3" stroke="#1a1a1a" stroke-width="1.4"/>
+  <text x="450" y="423" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:13.5px;fill:#1a1a1a;">IsAware(Sun) = A1 ∧ <tspan fill="#1f6e43" font-weight="700">A2</tspan> ∧ <tspan fill="#b23a2b" font-weight="700">A3</tspan> ∧ A4 =
+    <tspan fill="#b23a2b" font-weight="700">FALSE</tspan></text>
+  <text x="450" y="441" text-anchor="middle" class="sub">Capacity is not the bottleneck. The three dashed boxes are.</text>
+</svg>

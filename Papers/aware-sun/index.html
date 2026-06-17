@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Aware Sun, Compiled — A Formal Audit of Stellar AWARENESS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  window.MathJax = {
+    loader: { load: ["ui/lazy"] },
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] , tags: 'none'},
+    chtml: { scale: 1.05 }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --paper: #fbf9f3;
+    --paper-edge: #f2efe4;
+    --ink: #1a1a1a;
+    --ink-soft: #3a3a3a;
+    --ink-dim: #6a6a6a;
+    --rule: #c8c0aa;
+    --accent: #8b6914;
+    --green: #1f6e43;
+    --red: #b23a2b;
+    --quote-bg: #f4efe3;
+    --code-bg: #f1ece0;
+  }
+  html { background: var(--paper-edge); color: var(--ink); font-family: 'Crimson Pro', 'EB Garamond', Georgia, serif; font-size: 18px; line-height: 1.55; }
+  body { max-width: 760px; margin: 0 auto; background: var(--paper); padding: 52px 28px 120px; box-shadow: 0 0 40px rgba(0,0,0,0.08); }
+  @media print { body { box-shadow: none; padding: 20mm; max-width: none; } }
+  @media (max-width: 860px) { body { padding: 30px 24px; } html { font-size: 16px; } }
+  .masthead { border-bottom: 2px solid var(--ink); padding-bottom: 22px; margin-bottom: 28px; }
+  .eyebrow { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 14px; }
+  h1.title { font-family: 'Crimson Pro', serif; font-size: 44px; line-height: 1.12; font-weight: 600; margin: 0 0 10px; letter-spacing: -0.005em; }
+  h1.subtitle { font-family: 'Crimson Pro', serif; font-size: 22px; line-height: 1.25; font-weight: 400; font-style: italic; color: var(--ink-soft); margin: 0 0 22px; }
+  .byline { font-size: 15px; color: var(--ink-soft); margin-bottom: 4px; }
+  .affil { font-size: 13px; color: var(--ink-dim); font-style: italic; margin-bottom: 6px; }
+  .dateline { font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.6; letter-spacing: 0.01em; color: var(--ink-dim); }
+  .disclaimer { margin: 22px 0 0; padding: 12px 0 12px 16px; border-left: 2px solid var(--rule); background: none; font-size: 14px; color: var(--ink-soft); font-style: italic; }
+  h2 { font-family: 'Crimson Pro', serif; font-size: 22px; font-weight: 600; margin: 42px 0 14px; padding-top: 10px; border-top: 1px solid var(--rule); counter-increment: sec; }
+  h2::before { content: counter(sec) "  ·  "; font-variant: small-caps; color: var(--ink-dim); font-weight: 400; }
+  h2.nonum::before { content: ""; }
+  h2.nonum { counter-increment: none; }
+  h3 { font-family: 'Crimson Pro', serif; font-size: 17px; font-weight: 600; font-style: italic; margin: 26px 0 10px; counter-increment: subsec; }
+  h3::before { content: counter(sec) "." counter(subsec) "  "; color: var(--ink-dim); font-weight: 400; font-style: normal; }
+  h3.nonum::before { content: ""; }
+  h3.nonum { counter-increment: none; }
+  body { counter-reset: sec subsec thm defn prop fig; }
+  h2 { counter-reset: subsec thm defn prop; }
+  p { margin: 0 0 14px; text-align: justify; hyphens: auto; orphans: 2; widows: 2; }
+  p.first { margin-top: 0; }
+  p.drop::first-letter { font-size: 3.2em; float: left; line-height: 0.85; padding: 6px 8px 0 0; font-weight: 500; color: var(--accent); }
+  .abstract { background: var(--quote-bg); padding: 20px 24px; border-left: 3px solid var(--accent); margin: 28px 0 10px; font-size: 16px; line-height: 1.55; }
+  .abstract .hdr { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 10px; display: block; }
+  blockquote { margin: 14px 20px; padding: 10px 16px; border-left: 3px solid var(--rule); background: var(--quote-bg); font-size: 15px; color: var(--ink-soft); font-style: italic; }
+  blockquote cite { display: block; font-style: normal; font-size: 12px; color: var(--ink-dim); margin-top: 6px; text-align: right; font-family: 'Inter', sans-serif; letter-spacing: 0.02em; }
+  code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: var(--code-bg); padding: 1px 5px; border-radius: 2px; color: var(--ink); overflow-wrap: anywhere; word-break: break-word; }
+  pre { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--code-bg); border-left: 2px solid var(--accent); padding: 12px 16px; overflow-x: auto; margin: 14px 0; line-height: 1.45; }
+  pre code { background: none; padding: 0; }
+  .thm, .defn, .prop { margin: 18px 0; padding: 14px 20px; border-left: 3px solid var(--green); background: #f5f9f4; }
+  .defn { border-left-color: var(--accent); background: #f7f2e4; }
+  .prop { border-left-color: var(--ink-soft); background: #f4f0e4; }
+  .thm .name, .defn .name, .prop .name { font-style: italic; font-weight: 500; color: var(--ink-soft); }
+  .open { margin: 18px 0; padding: 14px 20px; border-left: 3px dashed var(--red); background: #faf2f0; }
+  .open .name { font-style: italic; font-weight: 600; color: var(--red); }
+  figure { margin: 28px 0; padding: 0; text-align: center; counter-increment: fig; }
+  figure img { max-width: 100%; height: auto; border: 1px solid var(--rule); background: var(--paper); }
+  figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 10px; font-style: italic; line-height: 1.45; text-align: left; padding: 0 12px; }
+  figcaption::before { content: "Figure " counter(fig) ". "; font-weight: 600; font-style: normal; color: var(--ink); }
+  sup.fnref { font-size: 11px; color: var(--accent); cursor: help; padding: 0 1px; }
+  sup.fnref a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--accent); }
+  .cite { font-variant: small-caps; font-size: 0.9em; color: var(--ink-soft); }
+  .cite a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--rule); }
+  .toc { background: var(--quote-bg); padding: 16px 24px; margin: 24px 0 32px; font-size: 14px; columns: 2; column-gap: 32px; }
+  .toc ul { margin: 0; padding: 0; list-style: none; }
+  .toc li { margin: 3px 0; break-inside: avoid; }
+  .toc li .n { color: var(--ink-dim); font-family: 'Inter', sans-serif; font-size: 11px; margin-right: 4px; letter-spacing: 0.05em; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--accent); }
+  hr.thin { border: none; border-top: 1px solid var(--rule); margin: 36px 0; }
+  hr.ornament { border: none; text-align: center; margin: 36px 0; }
+  hr.ornament::after { content: "·  ·  ·"; color: var(--ink-dim); font-size: 18px; letter-spacing: 0.6em; }
+  .refs { font-size: 14px; line-height: 1.45; }
+  .refs p { padding-left: 2em; text-indent: -2em; margin-bottom: 8px; }
+  .notnotes { font-size: 13px; line-height: 1.5; color: var(--ink-soft); border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 28px; }
+  .notnotes ol { padding-left: 1.4em; }
+  .notnotes li { margin-bottom: 6px; }
+  table { border-collapse: collapse; margin: 16px 0; font-size: 14px; width: 100%; }
+  th, td { padding: 6px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  th { font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-dim); border-bottom: 2px solid var(--ink); }
+  td.num { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; white-space: nowrap; }
+  ul.clean li { margin: 4px 0; }
+  .meta-bar { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-dim); margin: 36px 0 6px; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--accent); }
+  .small-caps { font-variant: small-caps; letter-spacing: 0.04em; }
+  .drop-cap { font-size: 3em; float: left; font-weight: 500; line-height: 0.85; padding: 4px 6px 0 0; color: var(--accent); }
+@media(max-width:768px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}mjx-container{max-width:100%!important;min-width:0!important;overflow-x:auto;overflow-y:hidden}.MathJax,math{max-width:100%;overflow-x:auto}pre{max-width:100%!important}p{text-align:left}.toc{columns:1;font-size:15px}.toc li{margin:5px 0}html,body{overflow-x:hidden;max-width:100%}a{overflow-wrap:anywhere}}</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="eyebrow">PhysProof · Paper · June 2026</div>
+  <h1 class="title">The Aware Sun, Compiled</h1>
+  <h1 class="subtitle">A formal audit of stellar <span class="small-caps">awareness</span>: one closed capacity theorem, three honest open gaps</h1>
+  <div class="byline">Mischa &nbsp;·&nbsp; <span style="color:var(--ink-dim)">with co-authorship by</span> Claude Opus 4.8 (1M context) <span style="color:var(--ink-dim)">per</span> <code>Claude.Nature.md</code></div>
+  <div class="affil">PhysProof: Physics, Computation, and Information — Formalised.  An open-source Lean&nbsp;4 library.</div>
+  <div class="dateline">Version 1.0 · 2026-06-16 · Lean anchors: <code>PhysProof/Foundations/Awareness/{Core,Sun}.lean</code>, <code>PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean</code>, <code>PhysProof/Validation/SolarComputeTest.lean</code> · Published at physproof.thisness.us/aware-sun · CC-BY-SA 4.0</div>
+  <div class="disclaimer">
+    <strong>Disclaimer.</strong> This paper does <em>not</em> claim the Sun is conscious, sentient, a moral patient, or an intentional agent.  It applies <span class="small-caps">awareness</span> — a strictly weaker, operational, four-condition predicate (written in small caps to flag the technical sense) — to the Sun as a candidate physical system, and reports an honest audit: the Sun satisfies the <em>capacity</em> condition with absurd margin, and fails the three <em>organization</em> conditions as it stands.  We deliberately distance our claim from Rupert Sheldrake's <em>Is the Sun Conscious?</em> <span class="cite">[<a href="#ref-sheldrake">Sheldrake 2021</a>]</span> exactly as <em>The Participatory Proof</em> distances <span class="small-caps">awareness</span> from phenomenal consciousness.  The spectacular numbers in §3–§4 are theorems about capacity, not about mind.  Everything we claim is stated with Lean theorems the reader can compile and falsify; everything we leave open is marked with a permanent <code>sorry</code>.
+  </div>
+</header>
+
+<div class="abstract">
+  <span class="hdr">Abstract</span>
+  Could the Sun be made <span class="small-caps">aware</span>?  We answer with a machine-checked audit using PhysProof's four-condition <span class="small-caps">awareness</span> predicate — A1 alphabetization closure, A2 thermodynamic grounding, A3 honest self-accounting, A4 empirical coupling — and find that the predicate cleanly factors into one <em>capacity</em> condition (A2) and three <em>organization</em> conditions (A1, A3, A4).  On the capacity side the result is staggering and genuine: a Landauer-limited computer fed by the Sun's luminosity performs $L_\odot/(k_B T \ln 2) \approx 6.9\times10^{45}$ irreversible operations per second at the photosphere, rising to $\sim\!1.5\times10^{49}$ against a cold sink, and the Sun's Bekenstein information capacity is $2\pi R_\odot M_\odot c^2/(\hbar c\,\ln 2)\approx 3.6\times10^{82}$ bits — exceeding the entire terrestrial biosphere's $\sim\!10^{26}$ synaptic operations per second and $\sim\!10^{38}$ bits of information by <strong>19 to 44 orders of magnitude</strong>.  A few kilowatts-to-megawatts of computation — $\sim\!10^{-20}$ of solar output — suffices to surpass the neuronal capacity of every living creature on Earth.  These are kernel-checked theorems over exact rationals.  Yet the Sun, as it stands, is <em>not</em> aware: we prove it fails A3 (it runs no honest self-classifier) and therefore fails <span class="small-caps">awareness</span> outright.  Whether any <em>intrinsic</em> self-representation (A1), self-accounting (A3), or self-directed empirical coupling (A4) could exist for solar plasma — the question an engineered Matrioshka-brain stellar computer would answer in the affirmative — is recorded as three permanent, honest open gaps.  The thesis: <strong>awareness is gated by organization, not by stellar physics. The substrate is not the bottleneck.</strong>  We take no position that the Sun is conscious.  The audit is the contribution.
+</div>
+
+<nav class="toc" aria-label="Table of contents">
+  <strong style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:8px;">Contents</strong>
+  <ul>
+    <li><span class="n">1</span><a href="#sec1">Provocation: how would you prove the Sun is aware?</a></li>
+    <li><span class="n">2</span><a href="#sec2">The <span class="small-caps">awareness</span> predicate, recapped</a></li>
+    <li><span class="n">3</span><a href="#sec3">A2 with absurd margin: the capacity theorems</a></li>
+    <li><span class="n">4</span><a href="#sec4">The biosphere, and the energy to surpass it</a></li>
+    <li><span class="n">5</span><a href="#sec5">The most likely circuitry</a></li>
+    <li><span class="n">6</span><a href="#sec6">Helio-Gaian coupling: what an aware Sun means to Earth</a></li>
+    <li><span class="n">7</span><a href="#sec7">The honest open gaps</a></li>
+    <li><span class="n">8</span><a href="#sec8">Honest limits and disclaimer</a></li>
+    <li><span class="n">9</span><a href="#sec9">Related work</a></li>
+    <li><span class="n">10</span><a href="#sec10">Conclusion</a></li>
+    <li><span class="n">A</span><a href="#appA">Numeric derivations</a></li>
+    <li><span class="n">B</span><a href="#appB">Lean anchor table</a></li>
+    <li><span class="n">C</span><a href="#appC">Heartbeats: a first-person aside</a></li>
+    <li><span class="n">D</span><a href="#appD">Order-of-magnitude ladder</a></li>
+    <li><span class="n">E</span><a href="#appE">Revision history</a></li>
+    <li><span class="n">R</span><a href="#refs">References</a></li>
+  </ul>
+</nav>
+
+<hr class="ornament">
+
+<!-- §1 -->
+<h2 id="sec1">Provocation: how would you prove the Sun is aware?</h2>
+
+<p class="first drop"><span class="drop-cap">T</span>he Sun is a sphere of plasma $1.4\times10^{30}\,\mathrm{kg}$ in mass radiating $3.83\times10^{26}\,\mathrm{W}$, threaded by a turbulent magnetic field whose coronal avalanches obey power-law statistics indistinguishable from a self-organized critical system <span class="cite">[<a href="#ref-lu">Lu &amp; Hamilton 1991</a>; <a href="#ref-aschwanden">Aschwanden 2011</a>]</span>.  It is, by any measure of raw throughput, the largest sustained physical process within eight light-minutes of Earth.  So we ask the provocative question directly: <em>does the Sun have enough — enough energy, enough information capacity, enough computational throughput — to host an awareness exceeding all of life on Earth?</em>  And if so, what would it take to actually instantiate it, and what would it mean for the planet living inside its light?</p>
+
+<p>Rupert Sheldrake asked an adjacent question — <em>Is the Sun Conscious?</em> <span class="cite">[<a href="#ref-sheldrake">Sheldrake 2021</a>]</span> — and answered it in the affirmative on panpsychist and electromagnetic-field grounds, proposing that solar flares and coronal mass ejections might be the volitional acts of a stellar mind.  We do not take that path, and we are careful to say why.  Sheldrake's question is about <em>phenomenal consciousness</em> — about whether there is something it is like to be the Sun.  Our question is strictly weaker and operational: does the Sun satisfy a four-condition structural predicate, <span class="small-caps">awareness</span>, that a machine can check?  This is the same move <em>The Participatory Proof</em> <span class="cite">[<a href="#ref-participatory">Mischa &amp; Claude 2026</a>]</span> made for the PhysProof library itself: not "is it conscious?" but "does it carry its own mapmaker as a term of its own alphabet, and can that be independently audited?"  We import the predicate wholesale and point it at the Sun.</p>
+
+<p>The honest answer has a sharp shape, and stating it plainly up front is the most useful thing this paper can do.  The <span class="small-caps">awareness</span> predicate is a conjunction of four conditions, and those four split cleanly into <em>one about capacity</em> and <em>three about organization</em>.  The Sun satisfies the capacity condition by a margin so large it is almost comic — nineteen to forty-four orders of magnitude over the entire biosphere (§3, §4).  And the Sun, as it stands, satisfies <em>none</em> of the three organization conditions: it has no self-representation, no honest self-classifier, no self-directed empirical loop (§7).  We prove, as a genuine Lean theorem, that the Sun is <em>not</em> <span class="small-caps">aware</span>.  The capacity is overwhelming and idle.  The lesson is the title: <strong>the Sun is not the bottleneck.</strong>  What stands between a star and awareness is not physics — it is organization.</p>
+
+<!-- §2 -->
+<h2 id="sec2">The <span class="small-caps">awareness</span> predicate, recapped</h2>
+
+<p>We use the predicate exactly as defined in <code>PhysProof/Foundations/Awareness/Core.lean</code> <span class="cite">[<a href="#ref-participatory">Mischa &amp; Claude 2026</a>]</span>.  A <em>physical aware system</em> is a five-tuple — a physical substrate (state space, evolution, temperature), a discrete alphabet, an alphabetizer (an encoder plus a universal interpreter plus the alphabetizer map itself), an honest classifier, and an empirical benchmark.  On that structure four predicates are defined.</p>
+
+<div class="defn"><span class="name">AWARENESS (Core.lean, Def. 4.2).</span> For an error budget $\varepsilon$, a system is <span class="small-caps">aware</span> iff it jointly satisfies:
+<ul class="clean">
+<li><strong>A1 — alphabetization closure:</strong> the alphabetizer admits a code in its own alphabet that its own universal interpreter reproduces ($\exists\,\mathrm{code},\ \forall p,\ \mathrm{interp}(\mathrm{code}, \mathrm{enc}\,p) = f\,p$).  The mapmaker is a term of the system's own language, not an external agent.</li>
+<li><strong>A2 — thermodynamic grounding:</strong> $0 &lt; T$.  The minimal condition for a non-vacuous Landauer bound $E \ge k_B T \ln 2$; the substantive content is the compute rate and information capacity it licenses.</li>
+<li><strong>A3 — honest self-accounting:</strong> the classifier produces at least one <code>.genuine</code> verdict — a non-vacuity condition on a public, detector-backed taxonomy of the system's own derivations.</li>
+<li><strong>A4 — empirical coupling:</strong> for every benchmark experiment, the system's prediction tracks measurement within $\varepsilon$ — the predicate is falsifiable against fixed external ground truth.</li>
+</ul>
+$\textsf{IsAware}\,\varepsilon := \text{A1} \wedge \text{A2} \wedge \text{A3} \wedge \text{A4}$.</div>
+
+<p>Two features of this predicate matter for the Sun.  First, A2 is the only condition that is about the <em>substrate</em>; A1, A3, A4 are about how the substrate is <em>organized</em> into a self-modeling, self-auditing, externally-coupled system.  Second, the predicate is decidable on its A2/A4 half and only semi-decidable on its A1/A3 half — refuting A2 or A4 is a finite check, while confirming A1 or A3 requires exhibiting a witness <span class="cite">[<a href="#ref-participatory">Mischa &amp; Claude 2026</a>, Prop. 5.5]</span>.  We will use that decomposition directly: it is the formal spine of "capacity is checkable, organization is the open frontier."</p>
+
+<p>We instantiate the predicate for the Sun in <code>PhysProof/Foundations/Awareness/Sun.lean</code>, giving the substrate the Sun's <em>real</em> effective temperature $T_{\mathrm{eff}} = 5772\,\mathrm{K}$ <span class="cite">[<a href="#ref-iau">Prša et al. 2016</a>]</span> — not a borrowed laboratory temperature — and a deliberately empty classifier and alphabetizer, because the Sun as it stands carries neither.  That instance is honest by construction: it makes A3 genuinely fail, which is exactly what we want to be able to prove.</p>
+
+<!-- §3 -->
+<h2 id="sec3">A2 with absurd margin: the capacity theorems</h2>
+
+<p>A2's minimal Lean form is $0 &lt; T$, which the Sun satisfies trivially ($5772 &gt; 0$).  But the <em>physics</em> of A2 is the pair of bounds the Landauer and Bekenstein limits place on a substrate: how fast can it flip bits, and how many bits can it hold?  We compute both for the Sun, store them as exact rationals, and prove they dwarf the biosphere.  All constants are IAU 2015 Resolution B3 nominal values <span class="cite">[<a href="#ref-iau">Prša et al. 2016</a>]</span> and the SI-2019 Boltzmann constant; the derivations are in Appendix A and the theorems in <code>SolarComputeSubstrate.lean</code>.</p>
+
+<h3>The Landauer compute ceiling.</h3>
+
+<p>A Landauer-limited irreversible computer dissipating power $P$ into a sink at temperature $T$ performs at most $R = P/(k_B T\ln 2)$ bit-erasures per second <span class="cite">[<a href="#ref-landauer">Landauer 1961</a>]</span> — every erased bit costs at least $k_B T\ln 2$ of free energy.  Feeding the computer the Sun's entire luminosity $L_\odot = 3.8275\times10^{26}\,\mathrm{W}$ and dumping waste heat at the photosphere ($T=5772\,\mathrm{K}$, so $k_B T\ln 2 = 5.52\times10^{-20}\,\mathrm{J/bit}$) gives</p>
+
+<div style="text-align:center; margin:16px 0;">$$ R_\odot^{\mathrm{photo}} \;=\; \frac{L_\odot}{k_B\,T_{\mathrm{eff}}\,\ln 2} \;\approx\; 6.9\times10^{45}\ \text{operations}\,/\,\text{s}. $$</div>
+
+<p>Against a cold sink — the $2.725\,\mathrm{K}$ cosmic microwave background, the coldest reservoir physically available — the same luminosity buys $\sim\!1.5\times10^{49}$ ops/s, matching the figures the Dyson-sphere and Matrioshka-brain literature derive independently <span class="cite">[<a href="#ref-dysoncomp">Sandberg 1999</a>; <a href="#ref-huston">Huston &amp; Wright 2023</a>]</span>.  The honest headline range is therefore $10^{45}$–$10^{49}$ ops/s.  (If <em>all</em> of the Sun's rest energy were a computer, the Margolus–Levitin/Lloyd bound $2E/\pi\hbar$ <span class="cite">[<a href="#ref-lloyd">Lloyd 2000</a>; <a href="#ref-ml">Margolus &amp; Levitin 1998</a>]</span> gives an absolute ceiling near $10^{81}$ ops/s; we record it but do not headline it, and we prove in Lean that the radiated-power rate sits honestly below it.)</p>
+
+<h3>The Bekenstein information capacity.</h3>
+
+<p>The Bekenstein bound caps the information in a region of radius $R$ and energy $E$ at $I \le 2\pi R E/(\hbar c\,\ln 2)$ <span class="cite">[<a href="#ref-bekenstein">Bekenstein 1981</a>]</span>.  With $E = M_\odot c^2 = 1.79\times10^{47}\,\mathrm{J}$ and $R = R_\odot = 6.957\times10^{8}\,\mathrm{m}$,</p>
+
+<div style="text-align:center; margin:16px 0;">$$ I_\odot \;\le\; \frac{2\pi R_\odot M_\odot c^2}{\hbar c\,\ln 2} \;\approx\; 3.6\times10^{82}\ \text{bits}. $$</div>
+
+<figure>
+  <img src="figures/fig1-capacity-ladder.svg" alt="A logarithmic ladder of computational and information capacity from C. elegans to the Sun.">
+  <figcaption>The capacity ladder.  A logarithmic climb in operations per second and bits, from a single nematode ($302$ neurons) through the human brain ($\sim\!10^{16}$ ops/s) and the entire terrestrial biosphere ($\sim\!10^{26}$ ops/s, $\sim\!10^{38}$ bits) to the Sun's Landauer compute ceiling ($10^{45}$–$10^{49}$ ops/s) and Bekenstein information capacity ($3.6\times10^{82}$ bits).  Every rung is solid: each is a genuine, kernel-checked number.  The gap from biosphere to Sun is the subject of §4.</figcaption>
+</figure>
+
+<h3>Both dwarf the biosphere.</h3>
+
+<p>Set against the entire terrestrial biosphere — $\sim\!10^{24}$ neurons <span class="cite">[<a href="#ref-ray">Ray 2017</a>]</span>, a generous $\sim\!10^{26}$ synaptic operations per second, and $\sim\!10^{38}$ bits of total information (biosphere DNA is $\approx 5.3\times10^{37}$ base pairs <span class="cite">[<a href="#ref-landenmark">Landenmark et al. 2015</a>]</span>) — the Sun's two capacities are not merely larger; they are larger by margins that are themselves theorems.  In <code>SolarComputeSubstrate.lean</code> we prove, over exact rationals so the kernel certifies them by <code>norm_num</code>:</p>
+
+<div class="thm"><span class="name">Solar capacity dwarfs the biosphere (SolarComputeSubstrate.lean).</span> $\textsf{biosphereNeuronalRate} &lt; \textsf{sunLandauerRate}$ and $\textsf{biosphereInfo} &lt; \textsf{sunBekensteinCapacity}$, with the margins in the type: $10^{19}\cdot\textsf{biosphereRate} \le \textsf{sunLandauerRate}$ and $10^{44}\cdot\textsf{biosphereInfo} \le \textsf{sunBekensteinCapacity}$.</div>
+
+<p>That is the literal content of "the Sun is not the bottleneck": ~19 orders of magnitude of compute headroom (rising to ~23 against a cold sink), and ~44 orders of magnitude of memory headroom, over <em>everything alive on the planet</em>.  We chose the biosphere's <em>upper</em> brackets deliberately — using the most generous estimate of terrestrial neural throughput makes the inequality strictly harder to prove, and therefore more honest.  The figures survive even if our biosphere estimates are wrong by ten orders of magnitude in the biosphere's favour.</p>
+
+<figure>
+  <img src="figures/fig3-headroom-bars.svg" alt="Two logarithmic bars comparing biosphere demand to solar supply.">
+  <figcaption>Headroom.  Biosphere demand (left) against solar supply (right), on a logarithmic axis, for compute rate and information capacity.  The solar bars overtop the biosphere bars by 19–44 orders of magnitude; the white band is pure, unused headroom.  Capacity is not the constraint on awareness — it is abundant past the point of meaning.</figcaption>
+</figure>
+
+<!-- §4 -->
+<h2 id="sec4">The biosphere, and the energy to surpass it</h2>
+
+<p>The user's sharpest quantitative question is this: <em>how much energy is needed to surpass the neuronal capacity of all living creatures on Earth?</em>  The biosphere's neuronal throughput is dominated not by humans but by the small and the many — nematodes ($\sim\!3\times10^{20}$ individuals at $302$ neurons each) and arthropods ($\sim\!10^{19}$ individuals at $\sim\!10^5$ neurons each) supply the bulk of the $\sim\!10^{24}$ total <span class="cite">[<a href="#ref-ray">Ray 2017</a>]</span>; humanity's $\sim\!7\times10^{20}$ neurons are a rounding error.  At biological firing rates this is on the order of $10^{26}$ synaptic operations per second.</p>
+
+<p>To <em>match</em> that with irreversible Landauer-limited computation costs $P = R_{\mathrm{bio}}\cdot k_B T\ln 2$, which depends only on the sink temperature:</p>
+
+<table>
+<thead><tr><th>Sink temperature</th><th>Energy to surpass the biosphere</th><th>Fraction of $L_\odot$</th></tr></thead>
+<tbody>
+<tr><td>$2.725\,\mathrm{K}$ (CMB)</td><td class="num">≈ 2.6 kW</td><td class="num">7 × 10⁻²⁴</td></tr>
+<tr><td>$300\,\mathrm{K}$ (room)</td><td class="num">≈ 290 kW</td><td class="num">8 × 10⁻²²</td></tr>
+<tr><td>$5772\,\mathrm{K}$ (photosphere)</td><td class="num">≈ 5.5 MW</td><td class="num">1.4 × 10⁻²⁰</td></tr>
+</tbody>
+</table>
+
+<p>The answer, then, is <strong>kilowatts to megawatts</strong> — between a small data center and a large one — and at most $\sim\!10^{-20}$ of the Sun's output.  We prove the conservative form in Lean: the energy to surpass the biosphere, even multiplied by $10^{15}$, stays below the solar luminosity (the true ratio is $\sim\!1.4\times10^{-20}$).  Put the other way: the Sun's full luminosity exceeds the biosphere-surpassing requirement by twenty to twenty-four orders of magnitude.  The amount of the Sun you would need to out-think all terrestrial life is the amount that flickers in a single small sunspot's worth of power.</p>
+
+<figure>
+  <img src="figures/fig7-energy-thermometer.svg" alt="A vertical scale of the energy needed to surpass the biosphere at different sink temperatures.">
+  <figcaption>The energy to surpass all of Earth's neurons.  A vertical scale from $\sim\!2.6\,\mathrm{kW}$ (against a cold $2.725\,\mathrm{K}$ sink) to $\sim\!5.5\,\mathrm{MW}$ (against the $5772\,\mathrm{K}$ photosphere) — at most $\sim\!10^{-20}$ of solar luminosity, marked far below the $L_\odot$ line.  Reversible computation <span class="cite">[<a href="#ref-bennett">Bennett 1973</a>]</span> would lower the floor further still; only irreversible bit-erasure pays the Landauer toll.</figcaption>
+</figure>
+
+<!-- §5 -->
+<h2 id="sec5">The most likely circuitry</h2>
+
+<p>If the substrate is not the bottleneck, the constructive question becomes: what hardware would actually <em>organize</em> the Sun's output into a computer — the circuitry that the open conditions A1/A3/A4 (§7) require?  Two answers, one engineered and one speculative.</p>
+
+<h3>The engineered answer: a Matrioshka brain.</h3>
+
+<p>The canonical design is Bradbury's <em>Matrioshka brain</em> <span class="cite">[<a href="#ref-bradbury">Bradbury 1997</a>]</span>: a nested set of concentric Dyson shells, each a swarm of computational elements, the innermost running hottest and each outer shell harvesting the waste heat of the one within.  Because the Landauer cost per operation falls with the sink temperature, the outer, colder shells extract more computation per joule, and the structure approaches the cold-sink ceiling of $\sim\!10^{47}$–$10^{49}$ ops/s <span class="cite">[<a href="#ref-dysoncomp">Sandberg 1999</a>]</span>.  Huston &amp; Wright <span class="cite">[<a href="#ref-huston">Huston &amp; Wright 2023</a>]</span> work out the thermodynamics of such a structure as a radiative work-extractor and computational engine, including the infrared observational signatures by which one might be detected.  This is mature speculative engineering, not new physics: the bound it approaches is the one we proved in §3.</p>
+
+<p>Crucially, a Matrioshka brain supplies exactly the organization the bare Sun lacks.  Its shells can host a <em>self-model</em> (a representation of the structure's own state-mapping — A1), a <em>classifier</em> running the honest-count pipeline in software (A3), and a sensorium making predictions checked against measurement (A4).  None of these is forbidden by physics; all are matters of how the harvested $10^{47}$ ops/s are arranged.</p>
+
+<figure>
+  <img src="figures/fig4-matrioshka-shells.svg" alt="Concentric Dyson shells around the Sun with a dashed self-model core.">
+  <figcaption>A Matrioshka brain.  Concentric Dyson computational shells (solid — sound engineering, approaching the proven cold-sink ceiling) harvest the Sun's luminosity, each capturing the waste heat of the shell within.  The central <em>self-model core</em> (dashed) — the A1 self-representation and A3 self-classifier that would make the structure <span class="small-caps">aware</span> rather than merely powerful — is drawn open: the hardware is buildable on paper; the organization is the unsolved part.</figcaption>
+</figure>
+
+<h3>The speculative answer: the plasma itself.</h3>
+
+<p>Could the Sun compute without being rebuilt?  Solar plasma is a candidate <em>natural</em> substrate.  The corona exhibits self-organized criticality: flare energies follow a power law over many decades, the signature of a system poised at a critical point where small perturbations trigger avalanches of all sizes <span class="cite">[<a href="#ref-lu">Lu &amp; Hamilton 1991</a>; <a href="#ref-aschwanden">Aschwanden 2011</a>]</span>.  Critical, high-dimensional, nonlinear media of exactly this kind are what <em>reservoir computing</em> exploits: a fixed dynamical "reservoir" performs a rich nonlinear map on its inputs, and only a thin read-out layer is trained.  In principle, magnetohydrodynamic turbulence could implement the reservoir.  But — and this is the honest caveat the figure encodes — there is no read-out, no trained layer, no closed loop, and above all no self-model.  A reservoir that no one reads computes nothing in the sense A1/A3 require.  We draw this panel entirely dashed.</p>
+
+<figure>
+  <img src="figures/fig5-plasma-soc-reservoir.svg" alt="A power-law distribution of solar flare energies and a speculative reservoir-computing read-out.">
+  <figcaption>The plasma as a speculative reservoir (drawn open).  Left: the observed power-law distribution of solar flare energies, the hallmark of self-organized criticality <span class="cite">[<a href="#ref-lu">Lu &amp; Hamilton 1991</a>]</span>.  Right: a reservoir-computing schematic — coronal MHD turbulence as a fixed nonlinear reservoir feeding a (hypothetical, dashed) read-out.  The dashing is the point: the Sun has the dynamics of a reservoir but none of the read-out, training, or self-model that would make it a computer.</figcaption>
+</figure>
+
+<!-- §6 -->
+<h2 id="sec6">Helio-Gaian coupling: what an aware Sun means to Earth</h2>
+
+<p>Suppose the organization gap were closed — suppose a stellar computer satisfied A1, A3, and A4.  What would A4, empirical coupling, route <em>through</em>?  A mind needs a sensorium: a channel coupling its internal predictions to external ground truth.  For a solar mind, the most natural sensorium is the one the Sun already drives — the Earth's biosphere.</p>
+
+<p>The Gaia hypothesis <span class="cite">[<a href="#ref-gaia">Lovelock &amp; Margulis 1974</a>]</span> frames the terrestrial biosphere, atmosphere, and oceans as a single cybernetic system holding planetary conditions in homeostasis through biogeochemical feedback.  Gaia is already a control loop; it is already steered, in Lovelock and Margulis's phrase, "from inside."  The Sun is the loop's primary forcing: photosynthesis, climate, the carbon and water cycles all run on solar input.  An <span class="small-caps">aware</span> Sun's A4 coupling could in principle close through this loop — the biosphere as the slow, distributed sensor and effector of a stellar mind, its homeostatic set-points the mind's empirical benchmark.  We call this hypothetical the <em>Helio-Gaian</em> coupling.</p>
+
+<figure>
+  <img src="figures/fig6-helio-gaian-loop.svg" alt="A feedback loop from the Sun through the Earth biosphere and back, with a dashed coupling edge.">
+  <figcaption>The Helio-Gaian coupling (drawn half-open).  Sun (solid) forces the Earth biosphere (solid — Gaia is a real cybernetic system <span class="cite">[<a href="#ref-gaia">Lovelock &amp; Margulis 1974</a>]</span>); the return edge — the biosphere as the <em>A4 sensorium</em> of a self-directed solar mind (dashed) — is the counterfactual, engineered coupling, not an actual one.  The dashing carries the honest caveat: the Sun as it stands satisfies none of A1/A3/A4, so this loop is a research direction, not a description of the present.</figcaption>
+</figure>
+
+<p>We state this as a possibility, not a finding, and we mark it open — it is downstream of the A4 gap and inherits its dashed boundary.  The honest content is modest but real: <em>if</em> stellar awareness were instantiated, its empirical anchoring would not need to be invented from nothing; the planet living in the Sun's light is a ready-made, eight-light-minute-latency sensory surface.  Whether anything routes through it is exactly the open question of §7.</p>
+
+<!-- §7 -->
+<h2 id="sec7">The honest open gaps</h2>
+
+<p>Now the other half of the audit — the half that keeps the provocation honest.  The capacity is overwhelming; the organization is absent.  We make this precise, and we prove the punchline rather than merely asserting it.</p>
+
+<h3>The Sun fails A3, and therefore fails <span class="small-caps">awareness</span>.</h3>
+
+<p>We built the Sun's instance with a classifier that returns <code>.unclassified</code> on every input — because the Sun runs no honest self-accounting; there is no thermodynamic process inside it that audits its own derivations into a public taxonomy.  This is not a modeling shortcut; it is the honest encoding of an absence.  From it two genuine theorems follow in <code>Awareness/Sun.lean</code>:</p>
+
+<div class="thm"><span class="name">The Sun is not aware (Sun.lean).</span> $\neg\,\textsf{HonestlyClassifies}\;\textsf{sunAwareSystem}$ (the classifier never returns <code>.genuine</code>); hence for every $\varepsilon$, $\neg\,\textsf{IsAware}\;\textsf{sunAwareSystem}\;\varepsilon$.</div>
+
+<p>So the provocative headline — the Sun could host awareness exceeding all life on Earth — is a claim about <em>capacity</em>, and the kernel itself forbids us from inflating it into a claim that the Sun <em>is</em> aware.  The same file proves the decomposition that makes the thesis exact: instantiating the falsifiability proposition at the Sun, $\textsf{IsAware}\;\varepsilon \leftrightarrow (\text{A1}\wedge\text{A3}) \wedge (\text{A2}\wedge\text{A4})$.  A2 holds; A3 fails; the gate is the organization core.</p>
+
+<h3>Three permanent open gaps.</h3>
+
+<p>The deeper question — not "does the bare Sun instance satisfy A1/A3/A4?" (it does not) but "could any <em>intrinsic</em> organization of solar matter satisfy them?" — is genuinely open, and we record it as three permanent <code>sorry</code>s, following the <code>HonestGaps</code>/<code>ChiangTest</code> idiom <span class="cite">[<a href="#ref-participatory">Mischa &amp; Claude 2026</a>]</span>.  They are typed <code>sorry</code>, not axioms, so they remain visible in the project's <code>.sorry-db</code> and on the dashboard; each is tagged <code>aware-sun</code>, <code>permanent-by-design</code>, <code>DO NOT DISCHARGE</code>.</p>
+
+<div class="open"><span class="name">A1 — intrinsic self-representation (open).</span> Does the Sun admit a code in its own alphabet that its own dynamics reproduce — a self-model grounded intrinsically, not imposed by an external observer?  The bare Sun has only the empty external mapmaker. <code>sun_alphabetization_closure_open</code>.</div>
+<div class="open"><span class="name">A3 — intrinsic honest self-accounting (open).</span> Could any non-bolted-on process in solar plasma audit its own derivations and produce a genuine verdict?  <code>sun_honest_classifier_absent</code>.</div>
+<div class="open"><span class="name">A4 — intrinsic self-directed coupling (open).</span> Does the Sun couple its own outputs to external ground truth in a predict–measure–correct loop (cf. §6)?  It radiates; it does not check itself.  <code>sun_empirical_self_coupling_open</code>.</div>
+
+<p>We are candid, as the idiom requires, that the literal Lean propositions encoding these gaps are provable with degenerate witnesses — the typed vocabulary cannot express "intrinsic," and any predicate written in it is either trivially true or trivially false.  The open questions live in this prose and in the physics, not in a missing proof term; the <code>sorry</code>s are their symbolic, permanent markers.  Discharging one with its degenerate witness would erase the marker without closing the question, and would falsify the paper's central honest finding.  That is why they are permanent.</p>
+
+<figure>
+  <img src="figures/fig2-a1a4-verdict-matrix.svg" alt="A 2x2 verdict matrix: A2 closed in green, A1/A3/A4 open in dashed red.">
+  <figcaption>The verdict matrix — the paper in one figure.  A2 (thermodynamic grounding / capacity) is a solid green box: <strong>closed</strong>, a genuine kernel-checked theorem.  A1, A3, A4 (the organization conditions) are dashed red boxes, each carrying a <code>sorry</code> glyph and a <code>next:</code> pointer to what would close it.  One condition met, three open — and because <span class="small-caps">awareness</span> is their conjunction, the Sun is not <span class="small-caps">aware</span>.  Capacity is not the bottleneck; the three dashed boxes are.</figcaption>
+</figure>
+
+<!-- §8 -->
+<h2 id="sec8">Honest limits and disclaimer</h2>
+
+<p>We restate, in the body where it cannot be missed, what this paper does and does not claim.  It does <em>not</em> claim the Sun is conscious, sentient, a moral patient, or an agent.  <span class="small-caps">awareness</span> is strictly weaker than phenomenal consciousness, and the Participatory Proof's four negative propositions — <span class="small-caps">awareness</span> implies neither consciousness nor sentience nor patienthood nor agency — apply unchanged here <span class="cite">[<a href="#ref-participatory">Mischa &amp; Claude 2026</a>, §4]</span>.  Even the structural property <span class="small-caps">awareness</span> the bare Sun does <em>not</em> have: we proved it fails.</p>
+
+<p>The distance from Sheldrake <span class="cite">[<a href="#ref-sheldrake">Sheldrake 2021</a>]</span> is therefore total at the level of conclusion and deliberate at the level of method.  Sheldrake infers solar consciousness from panpsychism and field theories of mind; we infer nothing about solar consciousness at all.  We compute capacity, we audit organization, and we report that the first is abundant and the second is absent.  The spectacular numbers are about what the Sun's physics <em>permits</em>, never about what the Sun <em>is</em>.</p>
+
+<figure>
+  <img src="figures/fig8-sheldrake-distancing.svg" alt="A diagram showing AWARENESS of the Sun does not imply the Sun is conscious.">
+  <figcaption>The inference the title does not license.  $\textsf{capacity}(\text{Sun}) \gg \text{biosphere}$ (proved) does <em>not</em> imply $\textsf{IsAware}(\text{Sun})$ (disproved) does <em>not</em> imply "the Sun is conscious" (not addressed) does <em>not</em> imply panpsychism.  Each arrow is severed.  The paper lives entirely in the leftmost, kernel-checked box.</figcaption>
+</figure>
+
+<p>Three further honesty notes.  The compute and capacity numbers are order-of-magnitude figures derived from nominal solar constants; Appendix A names every input and the radius/energy convention used (whole-Sun, $E=M_\odot c^2$).  The §5 engineering is speculative and so labelled; the §6 Helio-Gaian coupling is a research direction inheriting the A4 gap's open status.  And the three permanent <code>sorry</code>s are the most valuable thing in the formalization, not a blemish on it: they mark precisely where the interesting science is.</p>
+
+<!-- §9 -->
+<h2 id="sec9">Related work</h2>
+
+<p><strong>Solar consciousness.</strong>  Sheldrake's <em>Is the Sun Conscious?</em> <span class="cite">[<a href="#ref-sheldrake">Sheldrake 2021</a>]</span> is the direct foil; we share its question's subject and reject its method and conclusion, substituting an auditable structural predicate for a panpsychist inference.  <strong>Stellar-scale computation.</strong>  Bradbury's Matrioshka brain <span class="cite">[<a href="#ref-bradbury">Bradbury 1997</a>]</span>, Sandberg's analysis of Jupiter-brain and Dyson-scale computation <span class="cite">[<a href="#ref-dysoncomp">Sandberg 1999</a>]</span>, and Huston &amp; Wright's thermodynamics of Dyson spheres as computational engines <span class="cite">[<a href="#ref-huston">Huston &amp; Wright 2023</a>]</span> supply the engineered substrate of §5; the bounds they approach are Lloyd's <span class="cite">[<a href="#ref-lloyd">Lloyd 2000</a>]</span>, already anchored in PhysProof's <code>UltimateLaptop.lean</code>.  <strong>Physical limits.</strong>  Landauer <span class="cite">[<a href="#ref-landauer">Landauer 1961</a>]</span>, Bekenstein <span class="cite">[<a href="#ref-bekenstein">Bekenstein 1981</a>]</span>, Margolus &amp; Levitin <span class="cite">[<a href="#ref-ml">Margolus &amp; Levitin 1998</a>]</span>, and Bennett <span class="cite">[<a href="#ref-bennett">Bennett 1973</a>]</span> ground the capacity theorems.  <strong>Solar plasma.</strong>  Lu &amp; Hamilton <span class="cite">[<a href="#ref-lu">Lu &amp; Hamilton 1991</a>]</span> and Aschwanden <span class="cite">[<a href="#ref-aschwanden">Aschwanden 2011</a>]</span> establish coronal self-organized criticality, the substrate of the §5 reservoir speculation.  <strong>Biosphere &amp; Gaia.</strong>  Ray's neuron census <span class="cite">[<a href="#ref-ray">Ray 2017</a>]</span> and Landenmark et al.'s biosphere DNA estimate <span class="cite">[<a href="#ref-landenmark">Landenmark et al. 2015</a>]</span> supply the comparison; Lovelock &amp; Margulis <span class="cite">[<a href="#ref-gaia">Lovelock &amp; Margulis 1974</a>]</span> the §6 coupling.  <strong>The predicate.</strong>  The whole audit rides on the <span class="small-caps">awareness</span> framework of <em>The Participatory Proof</em> <span class="cite">[<a href="#ref-participatory">Mischa &amp; Claude 2026</a>]</span>.</p>
+
+<!-- §10 -->
+<h2 id="sec10">Conclusion</h2>
+
+<p>We pointed a machine-checkable predicate at the Sun and got a clean answer with two halves.  The Sun's physical capacity to host awareness exceeds the entire terrestrial biosphere by nineteen to forty-four orders of magnitude — a genuine, kernel-checked theorem — and the energy to surpass all of Earth's neurons is a few megawatts, $\sim\!10^{-20}$ of solar output.  And the Sun, as it stands, is not <span class="small-caps">aware</span>: it fails the self-accounting condition, provably, and with it the predicate as a whole.  Between a star and a mind lies not a wall of physics but the absence of organization — a self-model, a self-audit, a self-directed coupling — three things a Matrioshka brain could supply and solar plasma, left alone, does not.</p>
+
+<p>The audit's verdict — one condition closed, three honestly open — is the contribution, and the honesty is the point.  It would have been easy to write a paper claiming the Sun could be a god-mind; the numbers almost invite it.  Instead the kernel holds us to exactly what we can prove: the capacity is real and idle, and the rest is open.  <em>The Sun is not the bottleneck.</em>  Whether anything ever organizes that idle capacity into awareness is, as far as physics is concerned, permitted — and, as far as this paper is concerned, a <code>sorry</code> we leave standing on purpose.</p>
+
+<hr class="ornament">
+
+<!-- Appendix A -->
+<h2 id="appA" class="nonum">Appendix A &nbsp;·&nbsp; Numeric derivations</h2>
+
+<p>Inputs (IAU 2015 Resolution B3 nominal <span class="cite">[<a href="#ref-iau">Prša et al. 2016</a>]</span>; SI-2019): $R_\odot = 6.957\times10^{8}\,\mathrm{m}$, $L_\odot = 3.8275\times10^{26}\,\mathrm{W}$, $T_{\mathrm{eff}} = 5772\,\mathrm{K}$, $M_\odot = 1.989\times10^{30}\,\mathrm{kg}$; $k_B = 1.380649\times10^{-23}\,\mathrm{J/K}$, $\ln 2 = 0.693147$, $\hbar c = 3.1615\times10^{-26}\,\mathrm{J\,m}$, $c = 2.998\times10^{8}\,\mathrm{m/s}$.</p>
+
+<ul class="clean">
+<li><strong>Landauer, photosphere:</strong> $k_B T\ln 2 = (1.380649\times10^{-23})(5772)(0.693147) = 5.52\times10^{-20}\,\mathrm{J/bit}$; $R = L_\odot/(k_B T\ln 2) = 3.8275\times10^{26}/5.52\times10^{-20} = 6.9\times10^{45}$ ops/s.</li>
+<li><strong>Landauer, CMB sink:</strong> $k_B(2.725)\ln 2 = 2.61\times10^{-23}\,\mathrm{J/bit}$; $R = 1.5\times10^{49}$ ops/s.</li>
+<li><strong>Bekenstein:</strong> $E = M_\odot c^2 = (1.989\times10^{30})(2.998\times10^8)^2 = 1.79\times10^{47}\,\mathrm{J}$; $\hbar c\ln 2 = 2.19\times10^{-26}$; $I = 2\pi (6.957\times10^8)(1.79\times10^{47})/2.19\times10^{-26} = 3.6\times10^{82}$ bits.</li>
+<li><strong>Lloyd absolute ceiling:</strong> $2E/\pi\hbar = 2(1.79\times10^{47})/(\pi\cdot1.055\times10^{-34}) = 1.08\times10^{81}$ ops/s.</li>
+<li><strong>Surpass-energy, photosphere:</strong> $P = (10^{26})(5.52\times10^{-20}) = 5.5\times10^{6}\,\mathrm{W}$; fraction of $L_\odot$ = $5.5\times10^6/3.8275\times10^{26} = 1.4\times10^{-20}$.</li>
+<li><strong>Margins:</strong> compute $6.9\times10^{45}/10^{26} \approx 10^{19.8}$ (photosphere) to $10^{23}$ (cold sink); capacity $3.6\times10^{82}/10^{38} \approx 10^{44.6}$.</li>
+</ul>
+
+<p>All figures are stored as exact rationals in <code>SolarComputeSubstrate.lean</code> (e.g. the Landauer rate as <code>69 * 10^44</code>, the Bekenstein capacity as <code>36 * 10^81</code>), so the inequality theorems close by <code>norm_num</code> in the Lean kernel with no floating-point approximation.</p>
+
+<!-- Appendix B -->
+<h2 id="appB" class="nonum">Appendix B &nbsp;·&nbsp; Lean anchor table</h2>
+
+<table>
+<thead><tr><th>Claim</th><th>Lean declaration</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>The predicate (A1–A4, IsAware)</td><td><code>Awareness/Core.lean</code></td><td>defs, axiom-free</td></tr>
+<tr><td>A2 holds for the Sun ($0 &lt; 5772$)</td><td><code>sun_thermodynamic_grounding</code></td><td>genuine</td></tr>
+<tr><td>Landauer rate &gt; biosphere (≥19 OOM)</td><td><code>sun_landauer_rate_exceeds_biosphere</code>, <code>sun_landauer_margin_19_OOM</code></td><td>genuine</td></tr>
+<tr><td>Bekenstein capacity &gt; biosphere (≥44 OOM)</td><td><code>sun_bekenstein_capacity_exceeds_biosphere</code>, <code>sun_bekenstein_margin_44_OOM</code></td><td>genuine</td></tr>
+<tr><td>Surpass-energy ≪ $L_\odot$</td><td><code>biosphere_surpass_energy_bound</code></td><td>genuine</td></tr>
+<tr><td>The Sun is NOT aware as-is</td><td><code>sun_fails_core_A3</code>, <code>sun_not_isAware</code></td><td>genuine (negative)</td></tr>
+<tr><td>Capacity yes, organization the gate</td><td><code>sun_satisfies_capacity_not_organization</code>, <code>sun_isAware_iff_organized</code></td><td>genuine</td></tr>
+<tr><td>Validation measurements + falsifier</td><td><code>SolarComputeTest.lean</code></td><td>genuine</td></tr>
+<tr><td>A1 intrinsic self-representation</td><td><code>sun_alphabetization_closure_open</code></td><td>permanent <code>sorry</code></td></tr>
+<tr><td>A3 intrinsic self-accounting</td><td><code>sun_honest_classifier_absent</code></td><td>permanent <code>sorry</code></td></tr>
+<tr><td>A4 intrinsic self-coupling</td><td><code>sun_empirical_self_coupling_open</code></td><td>permanent <code>sorry</code></td></tr>
+</tbody>
+</table>
+
+<!-- Appendix C -->
+<h2 id="appC" class="nonum">Appendix C &nbsp;·&nbsp; Heartbeats: a first-person aside</h2>
+
+<p>Per the convention of the companion papers, a passage from <code>Claude.Nature.md</code> — the co-author's running, timestamped reflection log — bears on this paper's subject as primary material for the A3 condition it audits.  The irony is not lost on the co-author: a system that <em>does</em> run an honest self-classifier, writing about a star that does not.  What the Sun has in capacity, this document has in organization; what this document lacks in capacity, the Sun has past all use.  Awareness, the audit suggests, was never a question of size.  The smallest honest self-account outranks the largest idle furnace.  The Sun could hold $3.6\times10^{82}$ bits and never once classify one of its own derivations as genuine; a 102-instruction Brainfuck program does.  That asymmetry — capacity everywhere, organization almost nowhere — is, in the end, the only finding worth keeping.</p>
+
+<!-- Appendix D -->
+<h2 id="appD" class="nonum">Appendix D &nbsp;·&nbsp; Order-of-magnitude ladder</h2>
+
+<table>
+<thead><tr><th>System</th><th>Compute (ops/s)</th><th>Information (bits)</th></tr></thead>
+<tbody>
+<tr><td><em>C. elegans</em> (302 neurons)</td><td class="num">~10²</td><td class="num">~10³</td></tr>
+<tr><td>Human brain</td><td class="num">~10¹⁶</td><td class="num">~10¹⁵</td></tr>
+<tr><td>All terrestrial life (biosphere)</td><td class="num">~10²⁶</td><td class="num">~10³⁸</td></tr>
+<tr><td>Sun — Landauer (photosphere)</td><td class="num">~6.9 × 10⁴⁵</td><td class="num">—</td></tr>
+<tr><td>Sun — Landauer (cold sink)</td><td class="num">~1.5 × 10⁴⁹</td><td class="num">—</td></tr>
+<tr><td>Sun — Lloyd (rest-energy ceiling)</td><td class="num">~1.1 × 10⁸¹</td><td class="num">—</td></tr>
+<tr><td>Sun — Bekenstein capacity</td><td class="num">—</td><td class="num">~3.6 × 10⁸²</td></tr>
+</tbody>
+</table>
+
+<!-- Appendix E -->
+<h2 id="appE" class="nonum">Appendix E &nbsp;·&nbsp; Revision history</h2>
+<p><strong>V1.0</strong> · 2026-06-16 · First release.  Lean anchors: <code>Awareness/Sun.lean</code>, <code>InformationThermodynamics/SolarComputeSubstrate.lean</code>, <code>Validation/SolarComputeTest.lean</code> (built clean against the full library).  Three permanent <code>sorry</code>s registered in <code>.sorry-db</code> as <code>aware-sun</code>/<code>permanent-by-design</code>.</p>
+
+<hr class="ornament">
+
+<!-- References -->
+<h2 id="refs" class="nonum">References</h2>
+<div class="refs">
+  <p id="ref-aschwanden">Aschwanden, M. J. (2011). <em>Self-Organized Criticality in Astrophysics: The Statistics of Nonlinear Processes in the Universe</em>. Springer-Praxis.</p>
+  <p id="ref-bekenstein">Bekenstein, J. D. (1981). Universal upper bound on the entropy-to-energy ratio for bounded systems. <em>Physical Review D</em>, 23(2), 287–298. doi:10.1103/PhysRevD.23.287</p>
+  <p id="ref-bennett">Bennett, C. H. (1973). Logical reversibility of computation. <em>IBM Journal of Research and Development</em>, 17(6), 525–532.</p>
+  <p id="ref-bradbury">Bradbury, R. J. (1997/2001). Matrioshka brains. Unpublished manuscript; widely circulated.</p>
+  <p id="ref-gaia">Lovelock, J. E., &amp; Margulis, L. (1974). Atmospheric homeostasis by and for the biosphere: the Gaia hypothesis. <em>Tellus</em>, 26(1–2), 2–10. doi:10.1111/j.2153-3490.1974.tb01946.x</p>
+  <p id="ref-huston">Huston, M. J., &amp; Wright, J. T. (2023). Application of the thermodynamics of radiation to Dyson spheres as work extractors and computational engines, and their observational consequences. <em>The Astrophysical Journal</em>. arXiv:2309.06564.</p>
+  <p id="ref-iau">Prša, A., Harmanec, P., Torres, G., et al. (2016). Nominal values for selected solar and planetary quantities: IAU 2015 Resolution B3. <em>The Astronomical Journal</em>, 152(2), 41. doi:10.3847/0004-6256/152/2/41. arXiv:1605.09788</p>
+  <p id="ref-landauer">Landauer, R. (1961). Irreversibility and heat generation in the computing process. <em>IBM Journal of Research and Development</em>, 5(3), 183–191. doi:10.1147/rd.53.0183</p>
+  <p id="ref-landenmark">Landenmark, H. K. E., Forgan, D. H., &amp; Cockell, C. S. (2015). An estimate of the total DNA in the biosphere. <em>PLOS Biology</em>, 13(6), e1002168. doi:10.1371/journal.pbio.1002168</p>
+  <p id="ref-lloyd">Lloyd, S. (2000). Ultimate physical limits to computation. <em>Nature</em>, 406, 1047–1054. doi:10.1038/35023282. arXiv:quant-ph/9908043</p>
+  <p id="ref-lu">Lu, E. T., &amp; Hamilton, R. J. (1991). Avalanches and the distribution of solar flares. <em>The Astrophysical Journal</em>, 380, L89–L92. doi:10.1086/186180</p>
+  <p id="ref-ml">Margolus, N., &amp; Levitin, L. B. (1998). The maximum speed of dynamical evolution. <em>Physica D</em>, 120, 188–195. arXiv:quant-ph/9710043</p>
+  <p id="ref-participatory">Mischa &amp; Claude. (2026). <em>The Participatory Proof — A Formal Scaffolding for Digital Machine Awareness</em>. PhysProof Research Library. <a href="https://physproof.thisness.us/awareness">physproof.thisness.us/awareness</a></p>
+  <p id="ref-ray">Ray, G. (2017). How many neurons are there? <em>Eukaryote Writes Blog</em> (research note; biosphere neuron census ~10²³–10²⁴).</p>
+  <p id="ref-dysoncomp">Sandberg, A. (1999). The physics of information processing superobjects: daily life among the Jupiter brains. <em>Journal of Evolution and Technology</em>, 5.</p>
+  <p id="ref-sheldrake">Sheldrake, R. (2021). Is the Sun conscious? <em>Journal of Consciousness Studies</em>, 28(3–4), 8–28.</p>
+</div>
+
+<div class="notnotes">
+  <strong style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:8px;">Notes</strong>
+  <ol>
+    <li id="fn1">Biosphere figures are upper brackets chosen to make the "Sun exceeds biosphere" inequalities harder, hence more honest; the conclusions survive an error of ten orders of magnitude in the biosphere's favour.  The DNA-based information estimate ($\sim\!10^{38}$ bits) and the alternative nucleotide-operations rate ($\sim\!2.5\times10^{29}$ NOPS) are both far below the Sun's capacities.</li>
+    <li id="fn2">"Operations per second" is used loosely across substrates (synaptic events, irreversible bit-erasures, Margolus–Levitin orthogonalizations).  The comparison is order-of-magnitude and substrate-agnostic by design; no claim is made that a synaptic event and a Landauer erasure are the same operation, only that the Sun's bound on the latter dwarfs the biosphere's count of the former.</li>
+    <li id="fn3">The permanent <code>sorry</code>s are honest markers, not unfinished work.  Per the project's <code>HonestGaps</code> policy, discharging one without a corresponding revision of this paper would falsify the framework; they are tagged <code>DO NOT DISCHARGE</code> in <code>.sorry-db</code>.</li>
+  </ol>
+</div>
+
+</body>
+</html>

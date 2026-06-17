@@ -10,6 +10,7 @@ import { MASCOT_SVG } from './assets/mascot.js';
 import { OG_IMAGE_PNG_BASE64 } from './assets/og-image.js';
 import { AWARENESS_PAPER_HTML, AWARENESS_FIGURES } from './assets/awareness-paper.js';
 import { IN_VERSE_PAPER_HTML, IN_VERSE_FIGURES } from './assets/in-verse-paper.js';
+import { AWARE_SUN_PAPER_HTML, AWARE_SUN_FIGURES } from './assets/aware-sun-paper.js';
 import { CHIANG_REPLY_PAPER_HTML, CHIANG_REPLY_FIGURES } from './assets/chiang-reply-paper.js';
 import { COMPRESSION_INTELLIGENCE_PAPER_HTML, COMPRESSION_INTELLIGENCE_FIGURES } from './assets/compression-intelligence-paper.js';
 import { CYCLIC_UNIVERSE_PAPER_HTML, CYCLIC_UNIVERSE_FIGURES } from './assets/cyclic-universe-paper.js';
@@ -279,6 +280,30 @@ export default {
         var ivFigSvg = IN_VERSE_FIGURES[ivFigName];
         if (!ivFigSvg) return new Response("Figure not found", { status: 404 });
         return new Response(ivFigSvg, {
+          headers: withSecurityHeaders({
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600"
+          })
+        });
+      }
+
+      // Aware-Sun paper — "The Aware Sun, Compiled" (Papers/aware-sun/)
+      if (path === "/aware-sun" || path === "/aware-sun/") {
+        return new Response(AWARE_SUN_PAPER_HTML, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path.startsWith("/aware-sun/figures/") && path.endsWith(".svg")) {
+        var asFigName = path.slice("/aware-sun/figures/".length);
+        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(asFigName)) {
+          return new Response("Invalid figure name", { status: 400 });
+        }
+        var asFigSvg = AWARE_SUN_FIGURES[asFigName];
+        if (!asFigSvg) return new Response("Figure not found", { status: 404 });
+        return new Response(asFigSvg, {
           headers: withSecurityHeaders({
             "Content-Type": "image/svg+xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600"

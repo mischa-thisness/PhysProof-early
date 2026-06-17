@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="'Crimson Pro','EB Garamond',Georgia,serif">
+  <defs>
+    <marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6a6a6a"/>
+    </marker>
+  </defs>
+  <style>
+    .ttl { font-weight: 600; font-size: 18px; fill: #1a1a1a; }
+    .sub { font-size: 12.5px; fill: #4a4a4a; font-style: italic; }
+    .pnl { font-weight: 600; font-size: 13px; fill: #1a1a1a; }
+    .axlbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #6a6a6a; }
+    .note { font-size: 11.5px; fill: #4a4a4a; }
+    .badge { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.12em; fill: #b23a2b; }
+  </style>
+  <rect width="900" height="440" fill="#fbf9f3"/>
+  <!-- speculative dashed frame -->
+  <rect x="14" y="14" width="872" height="412" rx="8" fill="none" stroke="#b23a2b" stroke-width="1.4" stroke-dasharray="8 5" opacity="0.6"/>
+  <text x="450" y="36" text-anchor="middle" class="ttl">The Plasma as a Speculative Reservoir</text>
+  <text x="450" y="56" text-anchor="middle" class="sub">The Sun has the dynamics of a reservoir computer — but no read-out, no training, no self-model. Drawn open.</text>
+  <rect x="700" y="68" width="170" height="22" rx="4" fill="#faf2f0" stroke="#b23a2b" stroke-dasharray="4 3"/>
+  <text x="785" y="83" text-anchor="middle" class="badge">SPECULATIVE SUBSTRATE</text>
+
+  <!-- LEFT: SOC power law -->
+  <text x="230" y="108" text-anchor="middle" class="pnl">Coronal self-organized criticality</text>
+  <line x1="90" y1="380" x2="90" y2="130" stroke="#1a1a1a" stroke-width="1.2"/>
+  <line x1="90" y1="380" x2="400" y2="380" stroke="#1a1a1a" stroke-width="1.2"/>
+  <text x="245" y="404" text-anchor="middle" class="axlbl">log  flare energy  E</text>
+  <text x="64" y="255" class="axlbl" transform="rotate(-90 64 255)">log  N(&gt;E)</text>
+  <!-- power-law descending line -->
+  <line x1="110" y1="150" x2="380" y2="360" stroke="#b2631a" stroke-width="2.2"/>
+  <!-- scattered data dots near the line -->
+  <circle cx="130" cy="168" r="3" fill="#1a1a1a"/>
+  <circle cx="170" cy="198" r="3" fill="#1a1a1a"/>
+  <circle cx="215" cy="238" r="3" fill="#1a1a1a"/>
+  <circle cx="270" cy="278" r="3" fill="#1a1a1a"/>
+  <circle cx="320" cy="318" r="3" fill="#1a1a1a"/>
+  <circle cx="360" cy="346" r="3" fill="#1a1a1a"/>
+  <text x="250" y="200" class="note" fill="#b2631a">N(E) ∝ E^(−α), α ≈ 1.8</text>
+  <text x="245" y="418" text-anchor="middle" class="note">power-law avalanches, many decades [Lu &amp; Hamilton 1991]</text>
+
+  <!-- RIGHT: reservoir computing schematic -->
+  <text x="660" y="108" text-anchor="middle" class="pnl">Reservoir-computing reading (hypothetical)</text>
+  <!-- input layer -->
+  <circle cx="490" cy="180" r="8" fill="#8b6914"/>
+  <circle cx="490" cy="240" r="8" fill="#8b6914"/>
+  <circle cx="490" cy="300" r="8" fill="#8b6914"/>
+  <text x="490" y="340" text-anchor="middle" class="note">input</text>
+  <!-- reservoir cluster -->
+  <circle cx="600" cy="160" r="7" fill="#c87a28"/>
+  <circle cx="650" cy="210" r="7" fill="#c87a28"/>
+  <circle cx="610" cy="265" r="7" fill="#c87a28"/>
+  <circle cx="665" cy="300" r="7" fill="#c87a28"/>
+  <circle cx="700" cy="200" r="7" fill="#c87a28"/>
+  <circle cx="635" cy="330" r="7" fill="#c87a28"/>
+  <!-- tangled reservoir edges -->
+  <g stroke="#c87a28" stroke-width="0.9" opacity="0.6" fill="none">
+    <path d="M600 160 L650 210 L610 265 L665 300"/>
+    <path d="M700 200 L635 330"/>
+    <path d="M650 210 L700 200"/>
+    <path d="M610 265 L635 330"/>
+    <path d="M600 160 L700 200"/>
+  </g>
+  <!-- input -> reservoir -->
+  <g stroke="#6a6a6a" stroke-width="0.9" opacity="0.6" marker-end="url(#a5)">
+    <line x1="500" y1="180" x2="592" y2="162"/>
+    <line x1="500" y1="240" x2="603" y2="262"/>
+    <line x1="500" y1="300" x2="628" y2="328"/>
+  </g>
+  <text x="650" y="370" text-anchor="middle" class="note" fill="#c87a28">coronal MHD turbulence as fixed reservoir</text>
+  <!-- read-out: dashed, absent -->
+  <rect x="760" y="210" width="100" height="60" rx="5" fill="#faf2f0" stroke="#b23a2b" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="810" y="236" text-anchor="middle" class="note" fill="#b23a2b">trained</text>
+  <text x="810" y="252" text-anchor="middle" class="note" fill="#b23a2b">read-out</text>
+  <text x="810" y="288" text-anchor="middle" class="badge">ABSENT</text>
+  <line x1="710" y1="240" x2="752" y2="240" stroke="#b23a2b" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a5)"/>
+</svg>

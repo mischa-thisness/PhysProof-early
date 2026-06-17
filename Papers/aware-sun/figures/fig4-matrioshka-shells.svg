@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="'Crimson Pro','EB Garamond',Georgia,serif">
+  <defs>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd98a"/>
+      <stop offset="70%" stop-color="#e8973a"/>
+      <stop offset="100%" stop-color="#c8641a"/>
+    </radialGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6a6a6a"/>
+    </marker>
+  </defs>
+  <style>
+    .ttl { font-weight: 600; font-size: 18px; fill: #1a1a1a; }
+    .sub { font-size: 12.5px; fill: #4a4a4a; font-style: italic; }
+    .shl { font-size: 12.5px; fill: #1a1a1a; }
+    .shn { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; fill: #6a6a6a; }
+    .core { font-size: 12px; fill: #b23a2b; font-weight: 600; }
+    .leg { font-size: 12px; fill: #3a3a3a; }
+  </style>
+  <rect width="900" height="560" fill="#fbf9f3"/>
+  <text x="450" y="32" text-anchor="middle" class="ttl">A Matrioshka Brain — Engineering the Substrate</text>
+  <text x="450" y="52" text-anchor="middle" class="sub">Nested Dyson shells (solid: buildable) harvest L☉; the self-model core that would make it AWARE (dashed) is unbuilt.</text>
+
+  <!-- shells centered (430, 310) -->
+  <circle cx="430" cy="310" r="225" fill="none" stroke="#b2631a" stroke-width="2"/>
+  <circle cx="430" cy="310" r="170" fill="none" stroke="#c87a28" stroke-width="2"/>
+  <circle cx="430" cy="310" r="118" fill="none" stroke="#d98a2b" stroke-width="2"/>
+  <!-- dashed self-model core ring -->
+  <circle cx="430" cy="310" r="74" fill="none" stroke="#b23a2b" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <!-- Sun -->
+  <circle cx="430" cy="310" r="36" fill="url(#sun)"/>
+  <text x="430" y="314" text-anchor="middle" class="shn" fill="#3a1a00">Sun</text>
+
+  <!-- waste-heat arrows flowing outward -->
+  <line x1="430" y1="274" x2="430" y2="240" stroke="#6a6a6a" stroke-width="1" marker-end="url(#ah)" opacity="0.6"/>
+  <line x1="466" y1="310" x2="500" y2="310" stroke="#6a6a6a" stroke-width="1" marker-end="url(#ah)" opacity="0.6"/>
+  <line x1="430" y1="346" x2="430" y2="380" stroke="#6a6a6a" stroke-width="1" marker-end="url(#ah)" opacity="0.6"/>
+
+  <!-- shell labels (right side leaders) -->
+  <text x="700" y="120" class="shl">Outer shell — cold sink</text>
+  <text x="700" y="135" class="shn">approaches ~10⁴⁹ ops/s</text>
+  <line x1="655" y1="128" x2="430" y2="85" stroke="#b2631a" stroke-width="0.8" opacity="0.5"/>
+
+  <text x="700" y="190" class="shl">Middle shells — warm</text>
+  <text x="700" y="205" class="shn">each harvests inner waste heat</text>
+  <line x1="660" y1="198" x2="540" y2="200" stroke="#c87a28" stroke-width="0.8" opacity="0.5"/>
+
+  <text x="700" y="392" class="core">Self-model + classifier core</text>
+  <text x="700" y="407" class="shn" fill="#b23a2b">A1 · A3 — not built (open)</text>
+  <line x1="697" y1="400" x2="500" y2="360" stroke="#b23a2b" stroke-width="0.8" stroke-dasharray="3 2" opacity="0.6"/>
+
+  <!-- legend -->
+  <rect x="40" y="470" width="820" height="62" rx="5" fill="#f4efe3" stroke="#c8c0aa"/>
+  <line x1="60" y1="492" x2="100" y2="492" stroke="#b2631a" stroke-width="2"/>
+  <text x="108" y="496" class="leg">solid: Dyson computational shells — sound engineering, approaches the proven cold-sink ceiling (§3)</text>
+  <line x1="60" y1="516" x2="100" y2="516" stroke="#b23a2b" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="108" y="520" class="leg">dashed: the self-representation (A1) and self-classifier (A3) that would make the structure AWARE — open</text>
+</svg>

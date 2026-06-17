@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" font-family="'Crimson Pro','EB Garamond',Georgia,serif">
+  <style>
+    .ttl { font-weight: 600; font-size: 18px; fill: #1a1a1a; }
+    .sub { font-size: 12.5px; fill: #4a4a4a; font-style: italic; }
+    .axlbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #6a6a6a; }
+    .mk { font-size: 12.5px; fill: #1a1a1a; }
+    .mkn { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: #6a6a6a; }
+    .hr { font-size: 12.5px; font-weight: 600; fill: #1f6e43; }
+    .sun { font-weight: 600; fill: #b2631a; }
+  </style>
+  <rect width="900" height="380" fill="#fbf9f3"/>
+  <text x="450" y="32" text-anchor="middle" class="ttl">The Energy to Surpass All of Earth's Neurons</text>
+  <text x="450" y="52" text-anchor="middle" class="sub">Kilowatts to megawatts of Landauer-limited computation — at most ~10⁻²⁰ of the Sun's luminosity.</text>
+
+  <!-- vertical log axis: 10^3 W (y=330) .. 10^27 W (y=72). 24 decades / 258px = 10.75 px/decade -->
+  <line x1="200" y1="330" x2="200" y2="72" stroke="#1a1a1a" stroke-width="1.3"/>
+  <text x="150" y="205" class="axlbl" transform="rotate(-90 150 205)">power  (log₁₀ W)</text>
+  <g>
+    <line x1="195" y1="330" x2="200" y2="330" stroke="#6a6a6a"/><text x="192" y="333" text-anchor="end" class="axlbl">10³ W</text>
+    <line x1="195" y1="276.3" x2="200" y2="276.3" stroke="#6a6a6a"/><text x="192" y="279.3" text-anchor="end" class="axlbl">10⁸</text>
+    <line x1="195" y1="222.5" x2="200" y2="222.5" stroke="#6a6a6a"/><text x="192" y="225.5" text-anchor="end" class="axlbl">10¹³</text>
+    <line x1="195" y1="168.8" x2="200" y2="168.8" stroke="#6a6a6a"/><text x="192" y="171.8" text-anchor="end" class="axlbl">10¹⁸</text>
+    <line x1="195" y1="115" x2="200" y2="115" stroke="#6a6a6a"/><text x="192" y="118" text-anchor="end" class="axlbl">10²³</text>
+    <line x1="195" y1="72" x2="200" y2="72" stroke="#6a6a6a"/><text x="192" y="75" text-anchor="end" class="axlbl">10²⁷</text>
+  </g>
+
+  <!-- surpass band: 2.6kW(10^3.4 y=325.7) .. 5.5MW(10^6.74 y=289.8) -->
+  <rect x="200" y="289.8" width="22" height="35.9" fill="#8b6914" opacity="0.85"/>
+  <!-- markers -->
+  <circle cx="211" cy="325.7" r="3.5" fill="#1a1a1a"/>
+  <text x="240" y="329" class="mk">≈ 2.6 kW</text><text x="330" y="329" class="mkn">cold 2.725 K sink</text>
+  <circle cx="211" cy="303.3" r="3.5" fill="#1a1a1a"/>
+  <text x="240" y="306" class="mk">≈ 290 kW</text><text x="330" y="306" class="mkn">300 K room sink</text>
+  <circle cx="211" cy="289.8" r="3.5" fill="#1a1a1a"/>
+  <text x="240" y="285" class="mk">≈ 5.5 MW</text><text x="330" y="285" class="mkn">5772 K photosphere sink</text>
+  <text x="240" y="349" class="mkn" fill="#8b6914">↑ surpasses the entire biosphere (~10²⁶ ops/s)</text>
+
+  <!-- L_sun line at 10^26.58 -> y = 330 - 23.58*10.75 = 76.5 -->
+  <line x1="200" y1="76.5" x2="760" y2="76.5" stroke="#b2631a" stroke-width="2"/>
+  <circle cx="211" cy="76.5" r="4" fill="#b2631a"/>
+  <text x="240" y="72" class="sun">L☉ = 3.83 × 10²⁶ W</text>
+  <text x="430" y="72" class="mkn">the Sun's full output</text>
+
+  <!-- headroom bracket from surpass band top (289.8) to L_sun (76.5) -->
+  <line x1="640" y1="289.8" x2="640" y2="76.5" stroke="#1f6e43" stroke-width="1.4"/>
+  <line x1="634" y1="289.8" x2="640" y2="289.8" stroke="#1f6e43" stroke-width="1.4"/>
+  <line x1="634" y1="76.5" x2="640" y2="76.5" stroke="#1f6e43" stroke-width="1.4"/>
+  <text x="650" y="178" class="hr">surpass needs only</text>
+  <text x="650" y="194" class="hr">~10⁻²⁰ of L☉</text>
+  <text x="650" y="214" class="mkn">(≈ 10²⁰× headroom)</text>
+</svg>

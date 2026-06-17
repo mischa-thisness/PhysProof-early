@@ -1,0 +1,303 @@
+/- @dashboard
+id: solar_compute_test
+label: Solar Compute Test — the Sun's capacity vs the biosphere (validation)
+domain: information_theory
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: testable_prediction, solar_compute_substrate
+desc: Empirical-validation arc for the AWARENESS audit of the Sun (Papers/aware-sun/). Measurement structures for the Sun's Landauer compute ceiling (~6.9 × 10⁴⁵ ops/s), Bekenstein information capacity (~3.6 × 10⁸² bits), the terrestrial biosphere's neuronal capacity (~10²⁶ synaptic ops/s) and information content (~10³⁸ bits), the megawatt energy to surpass all of Earth's neurons, and the solar luminosity. A TestablePrediction instance witnesses that the biosphere's neuronal rate sits far below the Sun's compute ceiling, with a Popper-style falsifier: a biosphere ever measured at or above the Sun's ceiling would refute the "substrate is not the bottleneck" premise. The 19–44 orders-of-magnitude gaps are the empirical content of "the Sun is not the bottleneck."
+relevance: Anchors the genuine capacity (A2) numbers of SolarComputeSubstrate.lean and Awareness/Sun.lean to cite-able measurements (IAU 2015, Lloyd 2000, Bekenstein 1981, Ray 2017, Landenmark 2015), giving the paper's order-of-magnitude tables a Validation-level home with a falsification channel. Pairs Foundations (the inequalities) with Validation (the measurements), closing the empirical/structural loop the way UltimateLaptopTest pairs with UltimateLaptop.
+diffRationale: Six Measurement structures + ordering theorems (biosphere below Sun on both rate and capacity; surpass-energy below luminosity) + a TestablePrediction instance + consistency proof + a Popper-style falsifier. All numeric facts close by norm_num over rational arithmetic. Zero sorrys, zero new axioms. Imports TestablePrediction and SolarComputeSubstrate. Domain override information_theory.
+ref: Lloyd Nature 406 (2000); Bekenstein PRD 23 (1981); Prša et al. AJ 152 (2016) [IAU 2015 Res B3]; Ray "How many neurons are there?" (2017); Landenmark et al. PLOS Biol 13 (2015)
+url: https://physproof.thisness.us/aware-sun
+links:
+  - The Aware Sun, Compiled (paper) | https://physproof.thisness.us/aware-sun | paper
+  - Lloyd 2000: Ultimate physical limits to computation | https://arxiv.org/abs/quant-ph/9908043 | paper
+integrity: 100
+findings: 0
+contagion: 0
+-/
+/- @experiment
+- name: sun_landauer_rate_ops_per_second
+  display_name: "Sun Landauer compute ceiling (photospheric sink)"
+  lean_def: sun_landauer_rate_measurement
+  value: 6.9e45
+  uncertainty: 3.0e45
+  unit: "ops/sec"
+  theory_bound: "[1e26, 1e50]"
+  theory_bound_name: "above biosphere (~10²⁶ ops/s), within Landauer headline range 10⁴⁵–10⁴⁹"
+  pass: true
+  reference: "L☉/(k_B T_eff ln2), L☉ = 3.8275e26 W, T_eff = 5772 K (IAU 2015), Landauer 1961"
+  doi: "10.1147/rd.53.0183"
+  year: 2016
+  lab: "Derived (IAU 2015 solar constants + Landauer bound)"
+- name: sun_bekenstein_capacity_bits
+  display_name: "Sun Bekenstein information capacity"
+  lean_def: sun_bekenstein_capacity_measurement
+  value: 3.6e82
+  uncertainty: 1.0e82
+  unit: "bits"
+  theory_bound: "[1e38, 1e83]"
+  theory_bound_name: "above biosphere information content (~10³⁸ bits)"
+  pass: true
+  reference: "2π M☉c² R☉/(ℏc ln2), M☉ = 1.989e30 kg, R☉ = 6.957e8 m (IAU 2015), Bekenstein 1981"
+  doi: "10.1103/PhysRevD.23.287"
+  year: 2016
+  lab: "Derived (IAU 2015 solar constants + Bekenstein bound)"
+- name: biosphere_neuronal_rate_ops_per_second
+  display_name: "Terrestrial biosphere neuronal capacity (upper bracket)"
+  lean_def: biosphere_neuronal_rate_measurement
+  value: 1.0e26
+  uncertainty: 1.0e25
+  unit: "ops/sec"
+  theory_bound: "[0, 6.9e45]"
+  theory_bound_name: "below Sun Landauer compute ceiling"
+  pass: true
+  reference: "~10²⁴ neurons (Ray 2017) × generous synaptic-rate upper bracket"
+  doi: ""
+  year: 2017
+  lab: "Biosphere estimate (Ray 2017)"
+- name: biosphere_information_bits
+  display_name: "Terrestrial biosphere information content (upper bracket)"
+  lean_def: biosphere_info_measurement
+  value: 1.0e38
+  uncertainty: 1.0e37
+  unit: "bits"
+  theory_bound: "[0, 3.6e82]"
+  theory_bound_name: "below Sun Bekenstein capacity"
+  pass: true
+  reference: "biosphere DNA ≈ 5.3e37 bp (Landenmark et al. 2015) ≈ 10³⁸ bits"
+  doi: "10.1371/journal.pbio.1002168"
+  year: 2015
+  lab: "Biosphere DNA estimate (Landenmark 2015)"
+-/
+/-
+# Solar Compute Test — the Sun's capacity vs the biosphere
+
+The empirical-validation arc for the capacity (A2) half of the AWARENESS audit of
+the Sun (`Papers/aware-sun/`, "The Aware Sun, Compiled"). Six rational-literal
+measurements span the comparison:
+
+- `sun_landauer_rate_measurement`        :  6.9 × 10⁴⁵ ops/s   (Sun compute ceiling)
+- `sun_bekenstein_capacity_measurement`  :  3.6 × 10⁸² bits     (Sun info capacity)
+- `biosphere_neuronal_rate_measurement`  :  1.0 × 10²⁶ ops/s   (biosphere neurons)
+- `biosphere_info_measurement`           :  1.0 × 10³⁸ bits     (biosphere info)
+- `energy_to_surpass_biosphere_measurement` : 5.5 × 10⁶ W       (≈ 1.4 × 10⁻²⁰ L☉)
+- `solar_luminosity_measurement`         :  3.8275 × 10²⁶ W     (L☉, IAU 2015)
+
+## Physics content
+
+The Sun's compute ceiling exceeds the entire terrestrial biosphere's neuronal
+capacity by ~19 orders of magnitude; its Bekenstein information capacity exceeds
+the biosphere's information content by ~44 orders of magnitude. And the energy to
+out-compute all of Earth's neurons is megawatt-scale — a rounding error on L☉.
+The substrate is emphatically not the bottleneck for awareness.
+
+## Falsifier
+
+A biosphere ever measured at or *above* the Sun's compute ceiling
+(`~6.9 × 10⁴⁵` ops/s) would refute the premise that the Sun's substrate dwarfs
+terrestrial life. `biosphere_below_sun_compute_ceiling_falsified` shows the
+biosphere's measured interval does not reach that ceiling — the premise stands.
+
+## References
+
+- Lloyd, S. (2000). "Ultimate physical limits to computation." *Nature* **406**.
+- Bekenstein, J. D. (1981). *Phys. Rev. D* **23**, 287.
+- Prša, A. et al. (2016). IAU 2015 Resolution B3. *Astron. J.* **152**, 41.
+- Ray, G. (2017). "How many neurons are there?"
+- Landenmark, H. K. E. et al. (2015). *PLOS Biol.* **13**, e1002168.
+-/
+
+/- NARRATIVE
+This validation file anchors the Sun-vs-biosphere capacity numbers to cite-able
+measurements with a falsification channel. Six rational-literal Measurement
+structures — the Sun's Landauer compute ceiling (~6.9 × 10⁴⁵ ops/s) and Bekenstein
+information capacity (~3.6 × 10⁸² bits), the biosphere's neuronal rate (~10²⁶
+ops/s) and information content (~10³⁸ bits), the megawatt surpass-energy, and the
+solar luminosity — feed ordering theorems showing the biosphere sits 19–44 orders
+of magnitude below the Sun on both axes and the surpass-energy is a rounding error
+on L☉. A TestablePrediction instance witnesses the biosphere neuronal rate inside
+[0, Sun-ceiling], and a Popper-style falsifier shows the biosphere's measured
+interval cannot reach the Sun's ceiling — refuting it would require measuring
+terrestrial life at stellar compute scale. Pairs the SolarComputeSubstrate
+Foundations inequalities with Validation-level measurements, the way
+UltimateLaptopTest pairs with UltimateLaptop. Zero sorrys, zero new axioms; all
+numeric facts close by norm_num.
+-/
+
+import PhysProof.Validation.TestablePrediction
+import PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.style.longLine false
+
+namespace PhysProof
+
+/-! ## Capacity measurements -/
+
+/-- **Sun Landauer compute ceiling** at the photospheric sink: `L☉/(k_B T_eff ln2)
+    ≈ 6.9 × 10⁴⁵` ops/s. Stored `69 × 10⁴⁴` with a broad band capturing the
+    sink-temperature spread up to the cold-CMB limit (~10⁴⁹). -/
+def sun_landauer_rate_measurement : Measurement where
+  experimentName := "Sun Landauer compute ceiling (photospheric sink)"
+  source := "L☉/(k_B T_eff ln2); L☉ = 3.8275e26 W, T_eff = 5772 K (IAU 2015 Res B3); Landauer 1961"
+  doi := "10.1147/rd.53.0183"
+  year := 2016
+  value := 69 * 10 ^ 44
+  uncertainty := 30 * 10 ^ 44
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Sun Bekenstein information capacity:** `2π M☉c² R☉/(ℏc ln2) ≈ 3.6 × 10⁸²`
+    bits. Stored `36 × 10⁸¹`. -/
+def sun_bekenstein_capacity_measurement : Measurement where
+  experimentName := "Sun Bekenstein information capacity"
+  source := "2π M☉c² R☉/(ℏc ln2); M☉ = 1.989e30 kg, R☉ = 6.957e8 m (IAU 2015); Bekenstein 1981"
+  doi := "10.1103/PhysRevD.23.287"
+  year := 2016
+  value := 36 * 10 ^ 81
+  uncertainty := 10 * 10 ^ 81
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Terrestrial biosphere neuronal capacity** (upper bracket): `~10²⁴` neurons
+    (Ray 2017) at a generous synaptic-rate upper edge → `~10²⁶` synaptic ops/s. -/
+def biosphere_neuronal_rate_measurement : Measurement where
+  experimentName := "Terrestrial biosphere neuronal capacity (upper bracket)"
+  source := "~10²⁴ neurons (Ray 2017, nematode/arthropod-dominated) × generous synaptic-rate bracket"
+  doi := ""
+  year := 2017
+  value := 10 ^ 26
+  uncertainty := 10 ^ 25
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Terrestrial biosphere information content** (upper bracket): biosphere DNA
+    `≈ 5.3 × 10³⁷` bp (Landenmark et al. 2015) `≈ 10³⁸` bits. -/
+def biosphere_info_measurement : Measurement where
+  experimentName := "Terrestrial biosphere information content (upper bracket)"
+  source := "biosphere DNA ≈ 5.3e37 bp (Landenmark, Forgan & Cockell, PLOS Biol 2015) ≈ 10³⁸ bits"
+  doi := "10.1371/journal.pbio.1002168"
+  year := 2015
+  value := 10 ^ 38
+  uncertainty := 10 ^ 37
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Energy to surpass the biosphere's neuronal capacity** at the photosphere:
+    `~10²⁶ ops/s × k_B · 5772 · ln2 ≈ 5.5 × 10⁶ W ≈ 5.5 MW`. -/
+def energy_to_surpass_biosphere_measurement : Measurement where
+  experimentName := "Energy to surpass biosphere neuronal capacity (photospheric)"
+  source := "~10²⁶ ops/s × k_B · 5772 K · ln2 (Landauer 1961)"
+  doi := "10.1147/rd.53.0183"
+  year := 2016
+  value := 55 * 10 ^ 5
+  uncertainty := 20 * 10 ^ 5
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Solar luminosity** `L☉ = 3.8275 × 10²⁶ W` (IAU 2015 Res B3, nominal). -/
+def solar_luminosity_measurement : Measurement where
+  experimentName := "Solar luminosity L☉"
+  source := "IAU 2015 Resolution B3 (Prša et al. 2016), nominal solar luminosity"
+  doi := "10.3847/0004-6256/152/2/41"
+  year := 2016
+  value := 38275 * 10 ^ 22
+  uncertainty := 1 * 10 ^ 22
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## Ordering theorems — the biosphere sits far below the Sun -/
+
+/-- **Biosphere neuronal rate below Sun compute ceiling.** `~10²⁶` ops/s versus
+    `~6.9 × 10⁴⁵` ops/s — ~19 orders of magnitude. -/
+theorem biosphere_rate_below_sun_ceiling :
+    (biosphere_neuronal_rate_measurement.value : ℝ) <
+      (sun_landauer_rate_measurement.value : ℝ) := by
+  simp only [biosphere_neuronal_rate_measurement, sun_landauer_rate_measurement]
+  norm_num
+
+/-- **Biosphere information below Sun Bekenstein capacity.** `~10³⁸` bits versus
+    `~3.6 × 10⁸²` bits — ~44 orders of magnitude. -/
+theorem biosphere_info_below_sun_capacity :
+    (biosphere_info_measurement.value : ℝ) <
+      (sun_bekenstein_capacity_measurement.value : ℝ) := by
+  simp only [biosphere_info_measurement, sun_bekenstein_capacity_measurement]
+  norm_num
+
+/-- **Surpass-energy far below solar luminosity.** The ~5.5 MW to out-compute all
+    of Earth's neurons is a rounding error on `L☉ = 3.8275 × 10²⁶` W. -/
+theorem surpass_energy_below_luminosity :
+    (energy_to_surpass_biosphere_measurement.value : ℝ) <
+      (solar_luminosity_measurement.value : ℝ) := by
+  simp only [energy_to_surpass_biosphere_measurement, solar_luminosity_measurement]
+  norm_num
+
+/-! ## TestablePrediction instance — biosphere below the Sun's ceiling -/
+
+inductive Biosphere_Below_Sun_Compute_Ceiling : Type
+
+/-- The biosphere's neuronal rate lies in `[0, 6.9 × 10⁴⁵]`, below the Sun's
+    Landauer compute ceiling. -/
+noncomputable instance : TestablePrediction Biosphere_Below_Sun_Compute_Ceiling where
+  theoreticalBound := Set.Icc 0 ((69 : ℚ) * 10 ^ 44)
+  measurement := biosphere_neuronal_rate_measurement
+
+/-- **Consistency proof.** The biosphere neuronal-rate measurement
+    `(10²⁶) ± (10²⁵)` is consistent with `[0, 6.9 × 10⁴⁵]`. -/
+theorem biosphere_consistent_below_sun_ceiling :
+    TestablePrediction.isConsistent (alpha := Biosphere_Below_Sun_Compute_Ceiling) := by
+  change biosphere_neuronal_rate_measurement.consistentWith
+         (Set.Icc (0 : ℝ) ((69 : ℝ) * 10 ^ 44))
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [biosphere_neuronal_rate_measurement] <;> norm_num
+
+/-! ## Popper-style falsifier -/
+
+/-- **Falsifier.** A terrestrial biosphere ever measured at or *above* the Sun's
+    Landauer compute ceiling (`~6.9 × 10⁴⁵` ops/s) would refute the premise that
+    the stellar substrate dwarfs terrestrial life — i.e. the "Sun is not the
+    bottleneck" thesis. The biosphere's measured interval `(10²⁶) ± (10²⁵)` does
+    not reach the ceiling, so the premise stands. -/
+theorem biosphere_below_sun_compute_ceiling_falsified :
+    ¬ (biosphere_neuronal_rate_measurement.consistentWith
+        (Set.Ici ((69 : ℝ) * 10 ^ 44))) := by
+  intro h
+  have hval : (biosphere_neuronal_rate_measurement.value : ℝ) ∈
+      biosphere_neuronal_rate_measurement.interval :=
+    biosphere_neuronal_rate_measurement.value_mem_interval
+  have hin : (biosphere_neuronal_rate_measurement.value : ℝ) ∈
+      Set.Ici ((69 : ℝ) * 10 ^ 44) := h hval
+  simp [Set.mem_Ici, biosphere_neuronal_rate_measurement] at hin
+  norm_num at hin
+
+/-! ## Synthesis -/
+
+/-- **Solar-capacity validation synthesis.** The biosphere sits below the Sun on
+    both rate and capacity, and the surpass-energy is below solar luminosity — the
+    machine-checked empirical content of "the substrate is not the bottleneck." -/
+theorem solar_capacity_validation :
+    (biosphere_neuronal_rate_measurement.value : ℝ) <
+      (sun_landauer_rate_measurement.value : ℝ) ∧
+    (biosphere_info_measurement.value : ℝ) <
+      (sun_bekenstein_capacity_measurement.value : ℝ) ∧
+    (energy_to_surpass_biosphere_measurement.value : ℝ) <
+      (solar_luminosity_measurement.value : ℝ) :=
+  ⟨biosphere_rate_below_sun_ceiling,
+   biosphere_info_below_sun_capacity,
+   surpass_energy_below_luminosity⟩
+
+/-! ## Inline tests (CLAUDE.md principle 6) -/
+
+#check sun_landauer_rate_measurement
+#check sun_bekenstein_capacity_measurement
+#check biosphere_rate_below_sun_ceiling
+#check biosphere_info_below_sun_capacity
+#check biosphere_consistent_below_sun_ceiling
+#check biosphere_below_sun_compute_ceiling_falsified
+#check solar_capacity_validation
+
+end PhysProof

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="'Crimson Pro','EB Garamond',Georgia,serif">
+  <defs>
+    <radialGradient id="sun6" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd98a"/><stop offset="70%" stop-color="#e8973a"/><stop offset="100%" stop-color="#c8641a"/>
+    </radialGradient>
+    <radialGradient id="earth6" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7fb4e0"/><stop offset="65%" stop-color="#3a7d5a"/><stop offset="100%" stop-color="#1f5e43"/>
+    </radialGradient>
+    <marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c8641a"/>
+    </marker>
+    <marker id="a6r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b23a2b"/>
+    </marker>
+  </defs>
+  <style>
+    .ttl { font-weight: 600; font-size: 18px; fill: #1a1a1a; }
+    .sub { font-size: 12.5px; fill: #4a4a4a; font-style: italic; }
+    .lbl { font-size: 14px; fill: #1a1a1a; text-anchor: middle; font-weight: 600; }
+    .note { font-size: 11.5px; fill: #4a4a4a; text-anchor: middle; }
+    .edgef { font-size: 12.5px; fill: #c8641a; text-anchor: middle; font-weight: 600; }
+    .edger { font-size: 12.5px; fill: #b23a2b; text-anchor: middle; font-weight: 600; }
+  </style>
+  <rect width="900" height="440" fill="#fbf9f3"/>
+  <text x="450" y="34" text-anchor="middle" class="ttl">The Helio-Gaian Coupling</text>
+  <text x="450" y="54" text-anchor="middle" class="sub">If a solar mind needed a sensorium, the biosphere is ready-made. The return edge — A4 coupling — is counterfactual.</text>
+
+  <!-- Sun -->
+  <circle cx="230" cy="250" r="62" fill="url(#sun6)"/>
+  <text x="230" y="245" class="lbl" fill="#3a1a00">Sun</text>
+  <text x="230" y="332" class="note">L☉ forcing: light, heat, particles</text>
+
+  <!-- Earth/Gaia -->
+  <circle cx="670" cy="250" r="58" fill="url(#earth6)"/>
+  <text x="670" y="246" class="lbl" fill="#fff">Gaia</text>
+  <text x="670" y="328" class="note">biosphere: cybernetic homeostasis</text>
+  <text x="670" y="344" class="note">[Lovelock &amp; Margulis 1974]</text>
+
+  <!-- forward edge (solid): solar forcing -->
+  <path d="M 300 270 Q 450 330 600 270" fill="none" stroke="#c8641a" stroke-width="2.4" marker-end="url(#a6)"/>
+  <text x="450" y="332" class="edgef">solar forcing  (real)</text>
+
+  <!-- return edge (dashed): A4 coupling -->
+  <path d="M 600 230 Q 450 170 300 230" fill="none" stroke="#b23a2b" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#a6r)"/>
+  <text x="450" y="160" class="edger">A4 sensorium: predict / measure / correct  (open)</text>
+
+  <!-- honest caveat -->
+  <rect x="150" y="372" width="600" height="46" rx="5" fill="#faf2f0" stroke="#b23a2b" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="450" y="392" text-anchor="middle" class="note" fill="#b23a2b">The Sun as it stands satisfies none of A1 / A3 / A4 — this loop is a research direction,</text>
+  <text x="450" y="408" text-anchor="middle" class="note" fill="#b23a2b">not a description of the present. The dashed edge inherits the A4 gap (§7).</text>
+</svg>

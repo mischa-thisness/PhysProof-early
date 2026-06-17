@@ -80,9 +80,11 @@ import PhysProof.Validation.QuantumInfo.AharonovBohmTest
 import PhysProof.Validation.QuantumInfo.MerminGHZTest
 import PhysProof.Validation.PageWoottersTimeEmergenceTest
 import PhysProof.Validation.UltimateLaptopTest
+import PhysProof.Validation.SolarComputeTest
 import PhysProof.Validation.CrossValidation
 import PhysProof.Foundations.InformationThermodynamics.ThermoTriangle
 import PhysProof.Foundations.InformationThermodynamics.UltimateLaptop
+import PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate
 import PhysProof.Foundations.InformationThermodynamics.MargolusLevitin
 import PhysProof.Foundations.Holography.BekensteinBousso
 import PhysProof.Foundations.Holography.AreaTheorem
@@ -260,6 +262,7 @@ import PhysProof.Foundations.Awareness.A4Invariance
 import PhysProof.Foundations.Awareness.Independence
 import PhysProof.Foundations.Awareness.Separation
 import PhysProof.Foundations.Awareness.Empirical
+import PhysProof.Foundations.Awareness.Sun
 
 -- Foundations: Metatheory (Phase 10 — The In-Verse Elephant, Papers/in-verse-elephant/)
 import PhysProof.Foundations.Metatheory.HonestGaps
