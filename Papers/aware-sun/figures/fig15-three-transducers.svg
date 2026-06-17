@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" font-family="'Crimson Pro','EB Garamond',Georgia,serif">
+  <defs>
+    <radialGradient id="sun15" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd98a"/><stop offset="70%" stop-color="#e8973a"/><stop offset="100%" stop-color="#c8641a"/>
+    </radialGradient>
+    <marker id="a15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3a6ea5"/>
+    </marker>
+  </defs>
+  <style>
+    .ttl{font-weight:600;font-size:18px;fill:#1a1a1a}
+    .sub{font-size:12.5px;fill:#4a4a4a;font-style:italic}
+    .name{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;fill:#1a1a1a;text-anchor:middle}
+    .what{font-size:11.5px;fill:#4a4a4a;text-anchor:middle}
+    .axis{font-family:'JetBrains Mono',monospace;font-size:10px;fill:#6a6a6a}
+    .goal{font-size:12px;fill:#3a6ea5;font-weight:600;text-anchor:middle}
+  </style>
+  <rect width="900" height="340" fill="#fbf9f3"/>
+  <text x="450" y="32" text-anchor="middle" class="ttl">Gaia's Three Transducers — turning sunlight into computation</text>
+  <text x="450" y="52" text-anchor="middle" class="sub">In plain terms: Earth has learned to compute with sunlight three times over — leaves, then brains, then machines.</text>
+
+  <!-- sun shedding rays -->
+  <circle cx="90" cy="100" r="34" fill="url(#sun15)"/>
+  <g stroke="#e8973a" stroke-width="1.5" opacity="0.55">
+    <line x1="120" y1="118" x2="180" y2="150"/><line x1="120" y1="110" x2="360" y2="150"/><line x1="122" y1="104" x2="560" y2="150"/>
+  </g>
+  <text x="90" y="150" class="what">sunlight</text>
+
+  <!-- compute up-axis -->
+  <line x1="170" y1="270" x2="170" y2="120" stroke="#6a6a6a" stroke-width="1"/>
+  <text x="150" y="200" class="axis" transform="rotate(-90 150 200)">compute / s →</text>
+
+  <!-- Stage 1: leaf (low) -->
+  <g transform="translate(250,240)">
+    <path d="M0 0 q14 -22 32 -8 q-4 22 -32 8 z" fill="#5a9a4a"/>
+    <line x1="2" y1="-2" x2="26" y2="-14" stroke="#2f6e2a" stroke-width="1"/>
+  </g>
+  <text x="266" y="276" class="name">leaf</text>
+  <text x="266" y="292" class="what">photosynthesis</text>
+  <text x="266" y="306" class="what">(chemistry)</text>
+
+  <!-- Stage 2: brain (mid) -->
+  <g transform="translate(430,196)">
+    <path d="M2 16 q-10 -10 0 -20 q-2 -12 12 -12 q10 -8 22 0 q14 -2 14 12 q8 8 0 18 q2 12 -14 12 q-12 6 -22 -2 q-12 2 -12 -8 z" fill="none" stroke="#b2631a" stroke-width="2"/>
+    <path d="M22 -8 q-6 8 0 16 q-6 8 0 14" fill="none" stroke="#b2631a" stroke-width="1"/>
+  </g>
+  <text x="452" y="276" class="name">brain</text>
+  <text x="452" y="292" class="what">neurons</text>
+  <text x="452" y="306" class="what">(electro-chemistry)</text>
+
+  <!-- Stage 3: chip (high) -->
+  <g transform="translate(620,150)">
+    <rect x="0" y="0" width="44" height="44" rx="3" fill="none" stroke="#3a6ea5" stroke-width="2"/>
+    <rect x="12" y="12" width="20" height="20" fill="#3a6ea5" opacity="0.25"/>
+    <g stroke="#3a6ea5" stroke-width="1.4">
+      <line x1="10" y1="0" x2="10" y2="-7"/><line x1="22" y1="0" x2="22" y2="-7"/><line x1="34" y1="0" x2="34" y2="-7"/>
+      <line x1="10" y1="44" x2="10" y2="51"/><line x1="22" y1="44" x2="22" y2="51"/><line x1="34" y1="44" x2="34" y2="51"/>
+      <line x1="0" y1="14" x2="-7" y2="14"/><line x1="0" y1="30" x2="-7" y2="30"/>
+      <line x1="44" y1="14" x2="51" y2="14"/><line x1="44" y1="30" x2="51" y2="30"/>
+    </g>
+  </g>
+  <text x="642" y="276" class="name">chip</text>
+  <text x="642" y="292" class="what">technosphere</text>
+  <text x="642" y="306" class="what">(electronics)</text>
+
+  <!-- rising trend arrow over the three -->
+  <path d="M 266 232 L 452 188 L 642 142" fill="none" stroke="#8b6914" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+  <!-- arrow to self-model -->
+  <line x1="668" y1="172" x2="772" y2="172" stroke="#3a6ea5" stroke-width="2" marker-end="url(#a15)"/>
+  <rect x="776" y="146" width="96" height="52" rx="5" fill="#101418" stroke="#3a6ea5" stroke-width="1.6"/>
+  <circle cx="824" cy="172" r="16" fill="none" stroke="#3a7d5a" stroke-width="1"/>
+  <circle cx="818" cy="168" r="1.4" fill="#7fb4e0"/><circle cx="830" cy="176" r="1.4" fill="#bfe3a8"/>
+  <text x="824" y="214" class="goal">self-model</text>
+  <text x="824" y="228" class="goal">of Gaia</text>
+</svg>

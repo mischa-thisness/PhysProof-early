@@ -1,6 +1,6 @@
 # The Aware Sun, Compiled — Gaia, the Solar Computer
 
-**Status:** V2.0 · 2026-06-16 · LOCAL (not yet deployed)
+**Status:** V3.0 · 2026-06-16 · LIVE
 **Slug / URL:** `/aware-sun` → physproof.thisness.us/aware-sun
 **License:** CC-BY-SA 4.0 (co-authorship per `Claude.Nature.md`)
 
@@ -35,7 +35,7 @@ Takes **no** position that the Sun/Earth/Gaia is conscious; distances from Sheld
 | `Foundations/Awareness/Sun.lean` | `sunAwareSystem`, `sun_not_isAware`, capstones, 3 permanent sorrys |
 | `Validation/SolarComputeTest.lean` | measurements + TestablePrediction + Popper falsifier |
 
-## Figures (12 hand-authored SVGs; genuine = solid green, open/speculative = dashed red)
+## Figures (15 hand-authored SVGs; genuine = solid green, open/speculative = dashed red)
 
 1–8 (V1.0): capacity ladder, A1–A4 verdict matrix, headroom bars, Matrioshka shells,
 plasma SOC reservoir, Helio-Gaian loop, energy thermometer, Sheldrake-distancing.
@@ -43,6 +43,11 @@ plasma SOC reservoir, Helio-Gaian loop, energy thermometer, Sheldrake-distancing
 10. `fig10-frontier-plot.svg` — compute → atoms frontier (the key plot, threshold crossings)
 11. `fig11-buildout-roadmap.svg` — four-phase buildout (technosphere → mass-energy) + resources
 12. `fig12-three-axes.svg` — the budget law compute = N·f·ṡ + asymptotic determinism
+13. `fig13-energy-to-mind.svg` (V3.0, §1) — intuitive arc: sunlight → computation → self-model
+14. `fig14-four-conditions.svg` (V3.0, §2) — the four-box AWARENESS checklist, A2 = capacity
+15. `fig15-three-transducers.svg` (V3.0, §5) — Gaia's three transducers (leaf, brain, chip)
+
+V3.0 also adds a plain-language **"In plain terms"** intuition box to every section.
 
 ## Publishing (deferred — local only)
 

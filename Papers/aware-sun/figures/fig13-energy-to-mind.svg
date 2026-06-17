@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" font-family="'Crimson Pro','EB Garamond',Georgia,serif">
+  <defs>
+    <radialGradient id="sun13" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd98a"/><stop offset="70%" stop-color="#e8973a"/><stop offset="100%" stop-color="#c8641a"/>
+    </radialGradient>
+    <radialGradient id="earth13" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#7fb4e0"/><stop offset="60%" stop-color="#3a7d5a"/><stop offset="100%" stop-color="#1f5e43"/>
+    </radialGradient>
+    <marker id="a13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b6914"/>
+    </marker>
+    <marker id="a13d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3a6ea5"/>
+    </marker>
+  </defs>
+  <style>
+    .ttl{font-weight:600;font-size:18px;fill:#1a1a1a}
+    .sub{font-size:12.5px;fill:#4a4a4a;font-style:italic}
+    .stg{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:0.08em;font-weight:600;fill:#1a1a1a;text-anchor:middle}
+    .cap{font-size:12px;fill:#4a4a4a;text-anchor:middle}
+    .edge{font-size:12px;fill:#8b6914;text-anchor:middle;font-style:italic}
+    .ret{font-size:12px;fill:#3a6ea5;text-anchor:middle;font-style:italic;font-weight:600}
+  </style>
+  <rect width="900" height="320" fill="#fbf9f3"/>
+  <text x="450" y="34" text-anchor="middle" class="ttl">From Sunlight to Self-Knowledge — the whole paper in one arc</text>
+  <text x="450" y="54" text-anchor="middle" class="sub">In plain terms: a star's energy, turned into computation by a planet, pointed back at the planet itself.</text>
+
+  <!-- Stage 1: Sun -->
+  <circle cx="150" cy="170" r="52" fill="url(#sun13)"/>
+  <g stroke="#e8973a" stroke-width="2" opacity="0.7">
+    <line x1="150" y1="100" x2="150" y2="86"/><line x1="150" y1="240" x2="150" y2="254"/>
+    <line x1="80" y1="170" x2="66" y2="170"/><line x1="220" y1="170" x2="234" y2="170"/>
+    <line x1="101" y1="121" x2="91" y2="111"/><line x1="199" y1="219" x2="209" y2="229"/>
+    <line x1="199" y1="121" x2="209" y2="111"/><line x1="101" y1="219" x2="91" y2="229"/>
+  </g>
+  <text x="150" y="266" class="stg">THE SUN</text>
+  <text x="150" y="284" class="cap">3.83 × 10²⁶ W of energy</text>
+
+  <!-- arrow 1 -->
+  <line x1="232" y1="170" x2="338" y2="170" stroke="#8b6914" stroke-width="2.2" marker-end="url(#a13)"/>
+  <text x="285" y="160" class="edge">sunlight</text>
+
+  <!-- Stage 2: Gaia -->
+  <circle cx="450" cy="170" r="52" fill="url(#earth13)"/>
+  <!-- tiny icons: leaf, neuron, chip -->
+  <path d="M430 158 q8 -12 18 -4 q-2 12 -18 4 z" fill="#bfe3a8"/>
+  <circle cx="452" cy="172" r="2.5" fill="#fff"/><line x1="452" y1="172" x2="460" y2="166" stroke="#fff" stroke-width="1"/><line x1="452" y1="172" x2="458" y2="180" stroke="#fff" stroke-width="1"/><circle cx="460" cy="166" r="1.5" fill="#fff"/><circle cx="458" cy="180" r="1.5" fill="#fff"/>
+  <rect x="438" y="186" width="12" height="9" rx="1" fill="none" stroke="#dfeebf" stroke-width="1"/>
+  <text x="450" y="266" class="stg">GAIA</text>
+  <text x="450" y="284" class="cap">biosphere + technosphere = energy → computation</text>
+
+  <!-- arrow 2 -->
+  <line x1="532" y1="170" x2="638" y2="170" stroke="#8b6914" stroke-width="2.2" marker-end="url(#a13)"/>
+  <text x="585" y="160" class="edge">computation</text>
+
+  <!-- Stage 3: self-model (screen) -->
+  <rect x="668" y="124" width="104" height="84" rx="6" fill="#101418" stroke="#3a6ea5" stroke-width="2"/>
+  <g opacity="0.85">
+    <circle cx="720" cy="166" r="26" fill="none" stroke="#3a7d5a" stroke-width="1"/>
+    <g stroke="#2a5a85" stroke-width="0.5" opacity="0.7">
+      <line x1="694" y1="152" x2="746" y2="152"/><line x1="694" y1="166" x2="746" y2="166"/><line x1="694" y1="180" x2="746" y2="180"/>
+      <line x1="706" y1="140" x2="706" y2="192"/><line x1="720" y1="140" x2="720" y2="192"/><line x1="734" y1="140" x2="734" y2="192"/>
+    </g>
+    <circle cx="710" cy="160" r="1.6" fill="#7fb4e0"/><circle cx="728" cy="170" r="1.6" fill="#7fb4e0"/><circle cx="722" cy="158" r="1.6" fill="#bfe3a8"/><circle cx="714" cy="176" r="1.6" fill="#bfe3a8"/>
+  </g>
+  <text x="720" y="266" class="stg">SELF-MODEL</text>
+  <text x="720" y="284" class="cap">simulates its own atoms</text>
+
+  <!-- recursive return arrow -->
+  <path d="M 700 120 Q 575 70 452 114" fill="none" stroke="#3a6ea5" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#a13d)"/>
+  <text x="576" y="80" class="ret">awareness: the map answers to the territory</text>
+</svg>

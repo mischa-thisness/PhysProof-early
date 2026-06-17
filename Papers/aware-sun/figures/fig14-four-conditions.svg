@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" font-family="'Crimson Pro','EB Garamond',Georgia,serif">
+  <style>
+    .ttl{font-weight:600;font-size:18px;fill:#1a1a1a}
+    .sub{font-size:12.5px;fill:#4a4a4a;font-style:italic}
+    .tag{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px}
+    .q{font-size:13px;fill:#1a1a1a;text-anchor:middle}
+    .qs{font-size:11px;fill:#5a5a5a;text-anchor:middle;font-style:italic}
+    .band{font-size:13px;fill:#1a1a1a;text-anchor:middle}
+    .cap{font-weight:700;fill:#1f6e43}
+    .org{font-weight:700;fill:#3a6ea5}
+  </style>
+  <rect width="900" height="380" fill="#fbf9f3"/>
+  <text x="450" y="32" text-anchor="middle" class="ttl">The Four-Box Checklist for AWARENESS</text>
+  <text x="450" y="52" text-anchor="middle" class="sub">In plain terms: a weak, technical sense of "aware" — never a claim of consciousness or feeling.</text>
+
+  <!-- A1 -->
+  <rect x="40" y="80" width="190" height="200" rx="7" fill="#eef2f7" stroke="#3a6ea5" stroke-width="1.6"/>
+  <text x="58" y="108" class="tag" fill="#3a6ea5">A1</text>
+  <!-- self-loop icon -->
+  <circle cx="135" cy="150" r="26" fill="none" stroke="#3a6ea5" stroke-width="2"/>
+  <path d="M 135 124 A 26 26 0 1 1 113 137" fill="none" stroke="#3a6ea5" stroke-width="2"/>
+  <path d="M 113 137 l -2 -9 l 9 2 z" fill="#3a6ea5"/>
+  <text x="135" y="222" class="q">carries a map</text>
+  <text x="135" y="240" class="q">of itself</text>
+  <text x="135" y="262" class="qs">self-representation</text>
+
+  <!-- A2 (capacity, green) -->
+  <rect x="244" y="80" width="190" height="200" rx="7" fill="#f0f6f1" stroke="#1f6e43" stroke-width="2.2"/>
+  <text x="262" y="108" class="tag" fill="#1f6e43">A2</text>
+  <!-- battery/flame icon -->
+  <rect x="316" y="132" width="46" height="34" rx="3" fill="none" stroke="#1f6e43" stroke-width="2"/>
+  <rect x="362" y="142" width="5" height="14" fill="#1f6e43"/>
+  <rect x="321" y="137" width="9" height="24" fill="#1f6e43"/><rect x="333" y="137" width="9" height="24" fill="#1f6e43" opacity="0.5"/>
+  <text x="339" y="222" class="q">pays the</text>
+  <text x="339" y="240" class="q">energy bill</text>
+  <text x="339" y="262" class="qs cap">CAPACITY · the budget</text>
+
+  <!-- A3 -->
+  <rect x="448" y="80" width="190" height="200" rx="7" fill="#eef2f7" stroke="#3a6ea5" stroke-width="1.6"/>
+  <text x="466" y="108" class="tag" fill="#3a6ea5">A3</text>
+  <!-- ledger + check icon -->
+  <rect x="518" y="128" width="42" height="42" rx="3" fill="none" stroke="#3a6ea5" stroke-width="2"/>
+  <line x1="525" y1="140" x2="553" y2="140" stroke="#3a6ea5" stroke-width="1.4"/>
+  <line x1="525" y1="150" x2="553" y2="150" stroke="#3a6ea5" stroke-width="1.4"/>
+  <path d="M 524 160 l 6 6 l 12 -14" fill="none" stroke="#1f6e43" stroke-width="2.4"/>
+  <text x="543" y="222" class="q">keeps an</text>
+  <text x="543" y="240" class="q">honest ledger</text>
+  <text x="543" y="262" class="qs">self-accounting</text>
+
+  <!-- A4 -->
+  <rect x="652" y="80" width="190" height="200" rx="7" fill="#eef2f7" stroke="#3a6ea5" stroke-width="1.6"/>
+  <text x="670" y="108" class="tag" fill="#3a6ea5">A4</text>
+  <!-- ruler vs wavy world icon -->
+  <line x1="720" y1="130" x2="720" y2="170" stroke="#3a6ea5" stroke-width="2"/>
+  <line x1="720" y1="134" x2="728" y2="134" stroke="#3a6ea5" stroke-width="1.4"/><line x1="720" y1="142" x2="728" y2="142" stroke="#3a6ea5" stroke-width="1.4"/><line x1="720" y1="150" x2="728" y2="150" stroke="#3a6ea5" stroke-width="1.4"/><line x1="720" y1="158" x2="728" y2="158" stroke="#3a6ea5" stroke-width="1.4"/>
+  <path d="M 738 150 q 8 -12 16 0 q 8 12 16 0" fill="none" stroke="#1f6e43" stroke-width="2"/>
+  <text x="747" y="222" class="q">checks guesses</text>
+  <text x="747" y="240" class="q">against reality</text>
+  <text x="747" y="262" class="qs">empirical coupling</text>
+
+  <!-- bottom band -->
+  <rect x="40" y="300" width="802" height="52" rx="6" fill="#f4efe3" stroke="#c8c0aa"/>
+  <text x="441" y="324" class="band"><tspan class="cap">A2 = raw power</tspan>  (the Sun has it in spectacular excess).  <tspan class="org">A1 + A3 + A4 = being organized</tspan>  (the hard part).</text>
+  <text x="441" y="343" class="sub" text-anchor="middle">This whole paper is the story of spending A2 to try to earn A1, A3, A4.</text>
+</svg>
