@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-16T15:07:49.400125",
+  "generated": "2026-06-16T20:15:06.958533",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 296,
+    "files_audited": 300,
     "files_with_findings": 8,
-    "files_clean": 288,
+    "files_clean": 292,
     "integrity_avg": 95
   },
   "findings": [
@@ -513,6 +513,15 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "id": "awareness_sun",
+      "label": "AWARENESS audit of the Sun \u2014 capacity yes, organization open",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Foundations/CellularAutomata.lean",
       "id": "cellular_automata",
       "label": "Cellular Automata",
@@ -698,9 +707,27 @@
       "auditDate": "2026-06-08"
     },
     {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "id": "gaia_simulation",
+      "label": "Engulfing Gaia \u2014 the atom budget to simulate the biosphere into AWARENESS",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "id": "margolus_levitin_foundations",
       "label": "Margolus-Levitin Bound (Structural)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "id": "solar_compute_substrate",
+      "label": "Solar Compute Substrate \u2014 the Sun's Landauer/Bekenstein capacity vs the biosphere",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
@@ -2669,6 +2696,15 @@
       "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
       "id": "quantum_speed_limit_test",
       "label": "Quantum Speed Limits \u2014 Mandelstam-Tamm, Margolus-Levitin, Lloyd",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "id": "solar_compute_test",
+      "label": "Solar Compute Test \u2014 the Sun's capacity vs the biosphere (validation)",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
