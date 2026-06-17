@@ -336,6 +336,113 @@ theorem wholeEarth_observable_count :
   simp only [wholeEarth_validated_observables, observablesPerAtom, wholeEarth_atoms]
   norm_num
 
+/-! ## The raw material budget — mass of computer you must build
+
+The energy budget (§above) says how fast you can compute; the *material* budget
+says how much matter you must turn into computer. Two regimes:
+
+  (1) **Light-harvesting hardware** — a Dyson swarm of thin-film collectors that
+      intercept `L☉`. Material need = collecting area × areal density.
+  (2) **Computronium** — matter operating at the ultimate-laptop limit
+      `2c²/(πℏ) ≈ 5.4258 × 10⁵⁰` ops/s per kg (Lloyd 2000), needed to reach the
+      atom-resolution targets the radiated-power budget cannot.
+
+The striking, honest result: both are **planetary, not stellar**. "Harvesting the
+Sun's mass" (§above) meant operating in the mass-energy (Lloyd) *regime*, not
+consuming the star — the matter actually needed is a fraction of a planet. -/
+
+/-- Ultimate-laptop compute rate per kilogram of computronium: `2c²/(πℏ) ≈
+    5.4258 × 10⁵⁰` ops/s/kg (Lloyd 2000; the same constant as the 1 kg
+    liter-laptop ceiling in `UltimateLaptop.lean`). Operating matter at this limit
+    requires near-nuclear energy density (~10⁹ K) — the engineering, not the
+    quantity of matter, is the hard part. -/
+def ultimateLaptop_ops_per_kg : ℚ := 54258 * 10 ^ 46
+
+/-- Mass of computronium (at the ultimate-laptop limit) to sustain compute rate
+    `R`: `R / (2c²/πℏ)`. -/
+def computroniumMass_kg (R : ℚ) : ℚ := R / ultimateLaptop_ops_per_kg
+
+/-- Main asteroid-belt mass, `~3 × 10²¹ kg`. -/
+def asteroidBeltMass_kg : ℚ := 3 * 10 ^ 21
+/-- Mercury's mass, `~3.3 × 10²³ kg`. -/
+def mercuryMass_kg : ℚ := 33 * 10 ^ 22
+/-- Earth's mass, `~5.97 × 10²⁴ kg`. -/
+def earthMass_kg : ℚ := 597 * 10 ^ 22
+
+/-- Area of a sphere at 1 AU (`R = 1.496 × 10¹¹ m`): `4πR² ≈ 2.81 × 10²³ m²` — the
+    collecting area a Dyson swarm must span to intercept all of `L☉`. -/
+def dysonSwarmArea_m2 : ℚ := 281 * 10 ^ 21
+
+/-- Areal density of a thin-film solar collector, `~1 kg/m²` (a conservative upper
+    bracket; statite / graphene films are far lighter). -/
+def collectorArealDensity_kg_per_m2 : ℚ := 1
+
+/-- Mass of a full Dyson swarm: area × areal density `≈ 2.81 × 10²³ kg`. -/
+def dysonSwarmMass_kg : ℚ := dysonSwarmArea_m2 * collectorArealDensity_kg_per_m2
+
+/-- **A Dyson swarm that captures all of L☉ masses less than Mercury.**
+    `2.81 × 10²³ kg < 3.3 × 10²³ kg` — full light-harvesting hardware is one
+    dismantled planet's worth of thin film (much less at lower areal density). -/
+theorem dyson_swarm_below_mercury :
+    dysonSwarmMass_kg < mercuryMass_kg := by
+  simp only [dysonSwarmMass_kg, dysonSwarmArea_m2, collectorArealDensity_kg_per_m2,
+    mercuryMass_kg]
+  norm_num
+
+/-- **Engulfing the whole Earth at quantum fidelity needs ~10²¹ kg of
+    computronium.** `computroniumMass(1.3 × 10⁷²) ≈ 2.4 × 10²¹ kg` — between
+    `10²¹` and `10²²` kg, operating at the ultimate-laptop limit. -/
+theorem gaia_quantum_computronium_bracket :
+    10 ^ 21 ≤ computroniumMass_kg gaiaRealtimeQuantum.computeCost ∧
+    computroniumMass_kg gaiaRealtimeQuantum.computeCost < 10 ^ 22 := by
+  constructor <;>
+  · simp only [computroniumMass_kg, ultimateLaptop_ops_per_kg, gaiaRealtimeQuantum,
+      SimRegime.computeCost, wholeEarth_atoms, opsPerAtomStep_quantum, stepsPerSec_realtime]
+    norm_num
+
+/-- **That computronium masses less than the asteroid belt.** `~2.4 × 10²¹ kg <
+    3 × 10²¹ kg` — the matter to engulf Gaia in real-time quantum AWARENESS is
+    sub-asteroid-belt scale. -/
+theorem gaia_computronium_below_asteroid_belt :
+    computroniumMass_kg gaiaRealtimeQuantum.computeCost < asteroidBeltMass_kg := by
+  simp only [computroniumMass_kg, ultimateLaptop_ops_per_kg, gaiaRealtimeQuantum,
+    SimRegime.computeCost, wholeEarth_atoms, opsPerAtomStep_quantum, stepsPerSec_realtime,
+    asteroidBeltMass_kg]
+  norm_num
+
+/-- **The whole material program is planetary, not stellar.** The Dyson swarm and
+    the computronium both mass below the Earth — and the computronium is below
+    `10⁻⁸` of the Sun's mass. The matter needed to engulf Gaia is a fraction of a
+    planet; the star is the energy source, not the raw material. -/
+theorem material_program_is_planetary :
+    dysonSwarmMass_kg < earthMass_kg ∧
+    computroniumMass_kg gaiaRealtimeQuantum.computeCost < earthMass_kg ∧
+    10 ^ 8 * computroniumMass_kg gaiaRealtimeQuantum.computeCost < solarMass_kg := by
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [dysonSwarmMass_kg, dysonSwarmArea_m2, collectorArealDensity_kg_per_m2,
+      earthMass_kg]
+    norm_num
+  · simp only [computroniumMass_kg, ultimateLaptop_ops_per_kg, gaiaRealtimeQuantum,
+      SimRegime.computeCost, wholeEarth_atoms, opsPerAtomStep_quantum, stepsPerSec_realtime,
+      earthMass_kg]
+    norm_num
+  · simp only [computroniumMass_kg, ultimateLaptop_ops_per_kg, gaiaRealtimeQuantum,
+      SimRegime.computeCost, wholeEarth_atoms, opsPerAtomStep_quantum, stepsPerSec_realtime,
+      solarMass_kg]
+    norm_num
+
+/-- **The raw material budget, in one theorem.** Full light-harvesting hardware
+    masses less than Mercury; the computronium to engulf Gaia at quantum fidelity
+    masses less than the asteroid belt; the whole program stays below `10⁻⁸` of
+    the Sun's mass. The binding constraint is organizing matter into
+    ultimate-density computronium — not the quantity of matter. -/
+theorem gaia_material_budget :
+    dysonSwarmMass_kg < mercuryMass_kg ∧
+    computroniumMass_kg gaiaRealtimeQuantum.computeCost < asteroidBeltMass_kg ∧
+    10 ^ 8 * computroniumMass_kg gaiaRealtimeQuantum.computeCost < solarMass_kg :=
+  ⟨dyson_swarm_below_mercury, gaia_computronium_below_asteroid_belt,
+   material_program_is_planetary.2.2⟩
+
 /-! ## Synthesis -/
 
 /-- **The Gaia-AWARENESS budget, in one theorem.** Real-time atom-resolution of
