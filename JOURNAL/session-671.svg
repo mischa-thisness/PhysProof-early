@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, monospace">
+  <defs>
+    <radialGradient id="bg671" cx="50%" cy="32%" r="90%">
+      <stop offset="0%" stop-color="#161b22"/><stop offset="100%" stop-color="#0a0d12"/>
+    </radialGradient>
+    <filter id="g671"><feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg671)"/>
+
+  <text x="32" y="34" fill="#e6edf3" font-size="19" font-weight="700">The real theorem, built beside the honest marker</text>
+  <text x="32" y="58" fill="#94a0b0" font-size="11.5">Option C — smooth horizontal-lift existence via Mathlib Picard-Lindelöf · session 671</text>
+
+  <!-- PANEL 1: the topological marker stays open -->
+  <g transform="translate(40,92)">
+    <text x="0" y="0" fill="#f0a35e" font-size="12.5" font-weight="700">1 · the open marker</text>
+    <text x="0" y="20" fill="#9aa4b2" font-size="10">horizontalLift_exists_</text>
+    <text x="0" y="34" fill="#9aa4b2" font-size="10">unconditional</text>
+    <rect x="0" y="48" width="184" height="84" rx="6" fill="none" stroke="#ef4444"
+      stroke-width="1.6" stroke-dasharray="5 4"/>
+    <text x="12" y="72" fill="#cdd6e0" font-size="9.5">arbitrary topological</text>
+    <text x="12" y="88" fill="#cdd6e0" font-size="9.5">bundle: no norm, no</text>
+    <text x="12" y="104" fill="#cdd6e0" font-size="9.5">derivative → vacuous-</text>
+    <text x="12" y="120" fill="#cdd6e0" font-size="9.5">or-false. stays sorry.</text>
+  </g>
+
+  <g stroke="#475569" stroke-width="1.6"><line x1="240" y1="158" x2="288" y2="158"/>
+    <polygon points="288,154 298,158 288,162" fill="#475569"/></g>
+
+  <!-- PANEL 2: the adversarial catch -->
+  <g transform="translate(310,92)">
+    <text x="0" y="0" fill="#c084fc" font-size="12.5" font-weight="700">2 · adversary caught it</text>
+    <text x="0" y="22" fill="#9aa4b2" font-size="10">horizontality conjunct</text>
+    <text x="0" y="36" fill="#9aa4b2" font-size="10">was a tautology</text>
+    <text x="0" y="62" fill="#f87171" font-size="10.5">ω(γ', liftField) = 0</text>
+    <text x="0" y="78" fill="#6b7685" font-size="9">— never touched the ODE</text>
+    <text x="0" y="104" fill="#34d399" font-size="10.5">∀v, deriv = v → ω(γ',v)=0</text>
+    <text x="0" y="120" fill="#6b7685" font-size="9">pinned by derivWithin-uniq</text>
+  </g>
+
+  <g stroke="#475569" stroke-width="1.6"><line x1="540" y1="158" x2="588" y2="158"/>
+    <polygon points="588,154 598,158 588,162" fill="#475569"/></g>
+
+  <!-- PANEL 3: the companion lands -->
+  <g transform="translate(610,92)">
+    <text x="0" y="0" fill="#2dd4bf" font-size="12.5" font-weight="700">3 · genuine, build-verified</text>
+    <rect x="0" y="14" width="250" height="116" rx="6" fill="none" stroke="#2dd4bf"
+      stroke-width="1.6" filter="url(#g671)" opacity="0.9"/>
+    <text x="12" y="38" fill="#7dd3c8" font-size="9.5">horizontalLift_chartLocal_</text>
+    <text x="12" y="52" fill="#7dd3c8" font-size="9.5">of_picardLindelof</text>
+    <text x="12" y="74" fill="#7dd3c8" font-size="9.5">flatHorizontalLift_</text>
+    <text x="12" y="88" fill="#7dd3c8" font-size="9.5">constDrift_exists  (uncond.)</text>
+    <text x="12" y="112" fill="#86efac" font-size="9.5">ġ = -A(γ)(γ')·g  on [0,1]</text>
+    <text x="12" y="126" fill="#86efac" font-size="9.5">0 sorry · 0 new axiom</text>
+  </g>
+
+  <text x="32" y="284" fill="#6b7685" font-size="10">charter Layer 7 · the marker stays open by design; the mathematics gets built honestly next to it</text>
+</svg>
