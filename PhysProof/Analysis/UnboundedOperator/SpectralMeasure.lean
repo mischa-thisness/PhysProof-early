@@ -1433,6 +1433,79 @@ theorem integral_scalarPVMMeasure_smul (E : ProjectionValuedMeasure H) (c : ℂ)
   congr 1
   exact ENNReal.toReal_ofReal (by positivity)
 
+/-- **Bounded measurable symbols are integrable against every scalar spectral measure.**
+
+Each `scalarPVMMeasure E v` is a finite measure (total mass `‖v‖²`), so any
+a.e.-strongly-measurable `f : ℝ → ℂ` bounded by a real constant `C` is integrable
+against it. This is the one lemma that discharges the integrability side-conditions of
+the whole off-diagonal API (`offDiagIntegral_add`, the integral parallelogram law below)
+in a single move for the bounded Borel symbols the functional calculus actually uses.
+Charter Layer 1 (in-house spectral theory). -/
+theorem scalarPVMMeasure_integrable_of_bounded (E : ProjectionValuedMeasure H) (v : H)
+    {f : ℝ → ℂ} {C : ℝ} (hf_meas : AEStronglyMeasurable f (scalarPVMMeasure E v))
+    (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    Integrable f (scalarPVMMeasure E v) :=
+  (integrable_const C).mono' hf_meas (Filter.Eventually.of_forall hf_bdd)
+
+/-- **Parallelogram law for the scalar spectral measure, at the level of measures.**
+
+The measure-level lift of `scalarPVMMeasure_parallelogram`: the set-level identity
+`μ_{x+y}(S) + μ_{x-y}(S) = 2 (μ_x(S) + μ_y(S))` holds for the measures themselves,
+  `μ_{x+y} + μ_{x-y} = 2 • (μ_x + μ_y)`,
+obtained by `Measure.ext` from agreement on every measurable band. This is the additive
+(parallelogram) half of the sesquilinearity of `v ↦ μ_v`, now in the form that commutes
+with the Bochner integral — the Jordan–von Neumann input the general-symbol off-diagonal
+functional calculus consumes. Companion to `scalarPVMMeasure_smul_measure` (the
+multiplicative half). Charter Layer 1 (in-house spectral theory). -/
+theorem scalarPVMMeasure_parallelogram_measure (E : ProjectionValuedMeasure H) (x y : H) :
+    scalarPVMMeasure E (x + y) + scalarPVMMeasure E (x - y) =
+    (2 : ENNReal) • (scalarPVMMeasure E x + scalarPVMMeasure E y) := by
+  ext S hS
+  simp only [Measure.add_apply, Measure.smul_apply, smul_eq_mul]
+  exact scalarPVMMeasure_parallelogram E x y S hS
+
+/-- **Parallelogram law for the diagonal spectral integral.**
+
+The integral-level lift of `scalarPVMMeasure_parallelogram_measure`: for `f` integrable
+against each of the four measures involved,
+  `∫ f dμ_{x+y} + ∫ f dμ_{x-y} = 2 (∫ f dμ_x + ∫ f dμ_y)`.
+Combine the two left integrals into `∫ f d(μ_{x+y} + μ_{x-y})` (`integral_add_measure`),
+rewrite the measure by the parallelogram law, push the `2` through `integral_smul_measure`,
+and split the right integral back. This is the precise Jordan–von Neumann hypothesis the
+general-`f` off-diagonal sesquilinearity will discharge against (it carries the additive
+content the polarisation needs, complementing the quadratic homogeneity
+`integral_scalarPVMMeasure_smul`). Charter Layer 1 (in-house spectral theory). -/
+theorem integral_scalarPVMMeasure_parallelogram (E : ProjectionValuedMeasure H)
+    (x y : H) (f : ℝ → ℂ)
+    (h₁ : Integrable f (scalarPVMMeasure E (x + y)))
+    (h₂ : Integrable f (scalarPVMMeasure E (x - y)))
+    (h₃ : Integrable f (scalarPVMMeasure E x))
+    (h₄ : Integrable f (scalarPVMMeasure E y)) :
+    (∫ t, f t ∂(scalarPVMMeasure E (x + y))) + (∫ t, f t ∂(scalarPVMMeasure E (x - y))) =
+    2 * ((∫ t, f t ∂(scalarPVMMeasure E x)) + (∫ t, f t ∂(scalarPVMMeasure E y))) := by
+  rw [← integral_add_measure h₁ h₂, scalarPVMMeasure_parallelogram_measure E x y,
+      integral_smul_measure, ← integral_add_measure h₃ h₄, ENNReal.toReal_ofNat]
+  -- `integral_smul_measure` yields the `Module ℝ ℂ` (NormedSpace) real-smul, whose
+  -- discrimination tree misses the `Algebra`-keyed `Complex.real_smul`/`RCLike` lemmas
+  -- (the s665 instance diamond). `two_smul` is `Module`-based, so it matches; both sides
+  -- then collapse to `Z + Z` with no coercion dance.
+  rw [two_smul (R := ℝ), two_mul]
+
+/-- **Integral parallelogram law for bounded measurable symbols.**
+
+`integral_scalarPVMMeasure_parallelogram` with the four integrability hypotheses discharged
+from boundedness (each `scalarPVMMeasure E v` is finite). The usable form for the bounded
+Borel symbols of the functional calculus. Charter Layer 1 (in-house spectral theory). -/
+theorem integral_scalarPVMMeasure_parallelogram_of_bounded (E : ProjectionValuedMeasure H)
+    (x y : H) {f : ℝ → ℂ} {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    (∫ t, f t ∂(scalarPVMMeasure E (x + y))) + (∫ t, f t ∂(scalarPVMMeasure E (x - y))) =
+    2 * ((∫ t, f t ∂(scalarPVMMeasure E x)) + (∫ t, f t ∂(scalarPVMMeasure E y))) :=
+  integral_scalarPVMMeasure_parallelogram E x y f
+    (scalarPVMMeasure_integrable_of_bounded E _ hf_meas.aestronglyMeasurable hf_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hf_meas.aestronglyMeasurable hf_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hf_meas.aestronglyMeasurable hf_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hf_meas.aestronglyMeasurable hf_bdd)
+
 /-- **Additivity of the off-diagonal spectral integral in the symbol `f`.**
   `∫ (f + g) dμ_{x,y} = ∫ f dμ_{x,y} + ∫ g dμ_{x,y}`, given integrability of `f` and `g`
   against each of the four diagonal measures of the shifted states. (For a *bounded*
@@ -1473,6 +1546,51 @@ theorem offDiagIntegral_sub (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ) 
   rw [integral_sub hf₁ hg₁, integral_sub hf₂ hg₂, integral_sub hf₃ hg₃,
       integral_sub hf₄ hg₄]
   ring
+
+/-- **Bounded-symbol additivity of the off-diagonal spectral integral.**
+
+`offDiagIntegral_add` specialised to bounded measurable symbols: the eight integrability
+side-conditions are discharged automatically — each `scalarPVMMeasure E v` is finite, so a
+bounded measurable `f` (resp. `g`) is integrable against all four shifted measures via
+`scalarPVMMeasure_integrable_of_bounded`. This is the form the linearity is actually used
+in: `f ↦ ∫ f dμ_{x,y}` is ℂ-linear on the bounded Borel symbols of the functional calculus
+without carrying eight `Integrable` hypotheses at every call site. Charter Layer 1
+(in-house spectral theory). -/
+theorem offDiagIntegral_add_of_bounded (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ)
+    (x y : H) {Cf Cg : ℝ} (hf_meas : Measurable f) (hg_meas : Measurable g)
+    (hf_bdd : ∀ t, ‖f t‖ ≤ Cf) (hg_bdd : ∀ t, ‖g t‖ ≤ Cg) :
+    offDiagIntegral E (fun t => f t + g t) x y =
+    offDiagIntegral E f x y + offDiagIntegral E g x y :=
+  offDiagIntegral_add E f g x y
+    (scalarPVMMeasure_integrable_of_bounded E _ hf_meas.aestronglyMeasurable hf_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hg_meas.aestronglyMeasurable hg_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hf_meas.aestronglyMeasurable hf_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hg_meas.aestronglyMeasurable hg_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hf_meas.aestronglyMeasurable hf_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hg_meas.aestronglyMeasurable hg_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hf_meas.aestronglyMeasurable hf_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hg_meas.aestronglyMeasurable hg_bdd)
+
+/-- **Bounded-symbol subtractivity of the off-diagonal spectral integral.**
+
+`offDiagIntegral_sub` for bounded measurable symbols — the subtraction companion of
+`offDiagIntegral_add_of_bounded`, completing the ℂ-linearity of `f ↦ ∫ f dμ_{x,y}` on the
+bounded Borel symbols without integrability spam. Charter Layer 1 (in-house spectral
+theory). -/
+theorem offDiagIntegral_sub_of_bounded (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ)
+    (x y : H) {Cf Cg : ℝ} (hf_meas : Measurable f) (hg_meas : Measurable g)
+    (hf_bdd : ∀ t, ‖f t‖ ≤ Cf) (hg_bdd : ∀ t, ‖g t‖ ≤ Cg) :
+    offDiagIntegral E (fun t => f t - g t) x y =
+    offDiagIntegral E f x y - offDiagIntegral E g x y :=
+  offDiagIntegral_sub E f g x y
+    (scalarPVMMeasure_integrable_of_bounded E _ hf_meas.aestronglyMeasurable hf_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hg_meas.aestronglyMeasurable hg_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hf_meas.aestronglyMeasurable hf_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hg_meas.aestronglyMeasurable hg_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hf_meas.aestronglyMeasurable hf_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hg_meas.aestronglyMeasurable hg_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hf_meas.aestronglyMeasurable hf_bdd)
+    (scalarPVMMeasure_integrable_of_bounded E _ hg_meas.aestronglyMeasurable hg_bdd)
 
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
@@ -1650,5 +1768,11 @@ assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_add
 assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_sub
 assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_indicator_add_left
 assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_indicator_smul_left
+assert_no_sorry ProjectionValuedMeasure.scalarPVMMeasure_integrable_of_bounded
+assert_no_sorry ProjectionValuedMeasure.scalarPVMMeasure_parallelogram_measure
+assert_no_sorry ProjectionValuedMeasure.integral_scalarPVMMeasure_parallelogram
+assert_no_sorry ProjectionValuedMeasure.integral_scalarPVMMeasure_parallelogram_of_bounded
+assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_add_of_bounded
+assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_sub_of_bounded
 end PhysProof
 -- ============================================================
