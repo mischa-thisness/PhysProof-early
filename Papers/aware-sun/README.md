@@ -1,6 +1,6 @@
 # The Aware Sun, Compiled — Gaia, the Solar Computer
 
-**Status:** V3.1 · 2026-06-17 · LIVE
+**Status:** V3.2 · 2026-06-17 · LIVE
 **Slug / URL:** `/aware-sun` → physproof.thisness.us/aware-sun
 **License:** CC-BY-SA 4.0 (co-authorship per `Claude.Nature.md`)
 
@@ -35,7 +35,7 @@ Takes **no** position that the Sun/Earth/Gaia is conscious; distances from Sheld
 | `Foundations/Awareness/Sun.lean` | `sunAwareSystem`, `sun_not_isAware`, capstones, 3 permanent sorrys |
 | `Validation/SolarComputeTest.lean` | measurements + TestablePrediction + Popper falsifier |
 
-## Figures (16 hand-authored SVGs; genuine = solid green, open/speculative = dashed red)
+## Figures (17 hand-authored SVGs; genuine = solid green, open/speculative = dashed red)
 
 1–8 (V1.0): capacity ladder, A1–A4 verdict matrix, headroom bars, Matrioshka shells,
 plasma SOC reservoir, Helio-Gaian loop, energy thermometer, Sheldrake-distancing.
@@ -47,11 +47,13 @@ plasma SOC reservoir, Helio-Gaian loop, energy thermometer, Sheldrake-distancing
 14. `fig14-four-conditions.svg` (V3.0, §2) — the four-box AWARENESS checklist, A2 = capacity
 15. `fig15-three-transducers.svg` (V3.0, §5) — Gaia's three transducers (leaf, brain, chip)
 16. `fig16-material-budget.svg` (V3.1, §7) — mass ladder: Dyson swarm (< Mercury) + computronium (< asteroid belt)
+17. `fig17-three-budgets.svg` (V3.2, §8) — reversibility / latency / lifetime, three panels
 
 Plus `aware-sun-avatar.svg` — the cute sun-computer-brain mark used in the dashboard header promo pill.
 
 V3.0 adds a plain-language **"In plain terms"** intuition box to every section.
 V3.1 adds the **raw material budget** (§7.1): the matter to build the computer is planetary, not stellar.
+V3.2 adds **§8 "The other three budgets"** (reversibility, latency, lifetime), closing the budget on four axes: energy, material, speed, time.
 
 ## Publishing (deferred — local only)
 

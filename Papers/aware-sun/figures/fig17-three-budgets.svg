@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="'Crimson Pro','EB Garamond',Georgia,serif">
+  <defs>
+    <radialGradient id="sun17" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd98a"/><stop offset="70%" stop-color="#e8973a"/><stop offset="100%" stop-color="#c8641a"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .ttl{font-weight:600;font-size:18px;fill:#1a1a1a}
+    .sub{font-size:12.5px;fill:#4a4a4a;font-style:italic}
+    .pnl{font-weight:600;font-size:14px;fill:#1a1a1a;text-anchor:middle}
+    .lbl{font-size:11px;fill:#1a1a1a;text-anchor:middle}
+    .val{font-family:'JetBrains Mono',monospace;font-size:10px;text-anchor:middle}
+    .key{font-size:11.5px;font-weight:600;text-anchor:middle}
+  </style>
+  <rect width="900" height="400" fill="#fbf9f3"/>
+  <text x="450" y="28" text-anchor="middle" class="ttl">The Other Three Budgets — Reversibility · Latency · Lifetime</text>
+  <text x="450" y="48" text-anchor="middle" class="sub">Energy and material are two axes; these are the other three. All kernel-checked (GaiaSimulation.lean).</text>
+
+  <!-- dividers -->
+  <line x1="305" y1="70" x2="305" y2="382" stroke="#c8c0aa"/>
+  <line x1="600" y1="70" x2="600" y2="382" stroke="#c8c0aa"/>
+
+  <!-- Panel A: Reversibility -->
+  <text x="167" y="88" class="pnl">Reversibility</text>
+  <line x1="60" y1="340" x2="280" y2="340" stroke="#1a1a1a" stroke-width="1"/>
+  <!-- Landauer bar (irreversible) 10^49 -> small -->
+  <rect x="95" y="315" width="48" height="25" fill="#b23a2b"/>
+  <text x="119" y="356" class="lbl" fill="#b23a2b">Landauer</text>
+  <text x="119" y="368" class="val" fill="#b23a2b">10⁴⁹ (irrev.)</text>
+  <!-- Lloyd bar (reversible) 10^81 -> tall -->
+  <rect x="195" y="117" width="48" height="223" fill="#1f6e43"/>
+  <text x="219" y="356" class="lbl" fill="#1f6e43">Lloyd</text>
+  <text x="219" y="368" class="val" fill="#1f6e43">10⁸¹ (rev.)</text>
+  <!-- gap bracket -->
+  <line x1="163" y1="315" x2="163" y2="117" stroke="#8b6914" stroke-width="1.2"/>
+  <line x1="158" y1="315" x2="163" y2="315" stroke="#8b6914" stroke-width="1.2"/>
+  <line x1="158" y1="117" x2="163" y2="117" stroke="#8b6914" stroke-width="1.2"/>
+  <text x="167" y="108" class="key" fill="#8b6914">≥ 10³⁰×</text>
+  <text x="167" y="222" class="val" fill="#8b6914" transform="rotate(-90 167 222)">reversible headroom</text>
+
+  <!-- Panel B: Latency -->
+  <text x="452" y="88" class="pnl">Latency</text>
+  <!-- Dyson swarm circle (1 AU) dashed -->
+  <circle cx="452" cy="225" r="92" fill="none" stroke="#3a6ea5" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="452" y="148" class="lbl" fill="#3a6ea5">Dyson swarm @ 1 AU</text>
+  <text x="452" y="160" class="val" fill="#3a6ea5">cross ~17 min</text>
+  <!-- Sun -->
+  <circle cx="452" cy="232" r="20" fill="url(#sun17)"/>
+  <text x="452" y="238" class="val" fill="#3a1a00">Sun</text>
+  <text x="452" y="270" class="lbl">2.3 s across</text>
+  <text x="452" y="332" class="key" fill="#3a6ea5">global update ≤ c/R</text>
+  <text x="452" y="348" class="lbl" fill="#3a6ea5">&lt; once per second at 1 AU</text>
+  <text x="452" y="366" class="sub" text-anchor="middle">→ the mind is federated, not instantaneous</text>
+
+  <!-- Panel C: Lifetime -->
+  <text x="745" y="88" class="pnl">Lifetime</text>
+  <line x1="635" y1="340" x2="855" y2="340" stroke="#1a1a1a" stroke-width="1"/>
+  <!-- Sun's whole radiated life 10^66 -->
+  <rect x="668" y="248" width="50" height="92" fill="#b2631a"/>
+  <text x="693" y="356" class="lbl" fill="#b2631a">5 Gyr of</text>
+  <text x="693" y="368" class="lbl" fill="#b2631a">sunlight</text>
+  <text x="693" y="240" class="val" fill="#b2631a">10⁶⁶ ops</text>
+  <!-- 1 second of whole-Earth quantum sim 10^72 -->
+  <rect x="772" y="155" width="50" height="185" fill="#1f6e43"/>
+  <text x="797" y="356" class="lbl" fill="#1f6e43">1 sim-</text>
+  <text x="797" y="368" class="lbl" fill="#1f6e43">second</text>
+  <text x="797" y="147" class="val" fill="#1f6e43">10⁷² ops</text>
+  <text x="745" y="392" class="key" fill="#8b6914">the star's whole life &lt; one second of the simulation</text>
+</svg>

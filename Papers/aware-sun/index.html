@@ -112,7 +112,7 @@
   <h1 class="subtitle">Gaia, the solar computer: how the biosphere transduces sunlight into computational awareness of itself — and the atom budget to engulf the planet in a deterministic simulation</h1>
   <div class="byline">Mischa &nbsp;·&nbsp; <span style="color:var(--ink-dim)">with co-authorship by</span> Claude Opus 4.8 (1M context) <span style="color:var(--ink-dim)">per</span> <code>Claude.Nature.md</code></div>
   <div class="affil">PhysProof: Physics, Computation, and Information — Formalised.  An open-source Lean&nbsp;4 library.</div>
-  <div class="dateline">Version 3.1 · 2026-06-17 · Lean anchors: <code>PhysProof/Foundations/Awareness/{Core,Sun}.lean</code>, <code>PhysProof/Foundations/InformationThermodynamics/{SolarComputeSubstrate,GaiaSimulation}.lean</code>, <code>PhysProof/Validation/SolarComputeTest.lean</code> · Published at physproof.thisness.us/aware-sun · CC-BY-SA 4.0 · V3.1 adds the raw material budget (§7: Dyson-swarm and computronium mass needs — planetary, not stellar); V3.0 added a plain-language "In plain terms" reading of every section + 3 intuitive graphics; V2.0 reframed the paper around Gaia as the solar-energy-to-compute transducer</div>
+  <div class="dateline">Version 3.2 · 2026-06-17 · Lean anchors: <code>PhysProof/Foundations/Awareness/{Core,Sun}.lean</code>, <code>PhysProof/Foundations/InformationThermodynamics/{SolarComputeSubstrate,GaiaSimulation}.lean</code>, <code>PhysProof/Validation/SolarComputeTest.lean</code> · Published at physproof.thisness.us/aware-sun · CC-BY-SA 4.0 · V3.2 adds §8 "The other three budgets" (reversibility, latency, lifetime — closing the budget on four axes); V3.1 added the raw material budget (§7.1); V3.0 added a plain-language section reading + 3 intuitive graphics; V2.0 reframed the paper around Gaia as the solar-energy-to-compute transducer</div>
   <div class="disclaimer">
     <strong>Disclaimer.</strong> This paper does <em>not</em> claim the Sun, the Earth, or Gaia is conscious, sentient, a moral patient, or an intentional agent.  It uses <span class="small-caps">awareness</span> — a strictly weaker, operational, four-condition predicate (small caps flag the technical sense) — and asks an engineering question: how much of the Sun's energy must Gaia capture, and how must it organize that compute, to hold every atom of the planet inside a validated deterministic simulation?  We distance our claims from Rupert Sheldrake's <em>Is the Sun Conscious?</em> <span class="cite">[<a href="#ref-sheldrake">Sheldrake 2021</a>]</span> exactly as <em>The Participatory Proof</em> distances <span class="small-caps">awareness</span> from phenomenal consciousness.  Capacity numbers are theorems; the buildout is far-future speculation, labelled as such; open questions carry permanent <code>sorry</code>s.
   </div>
@@ -120,7 +120,7 @@
 
 <div class="abstract">
   <span class="hdr">Abstract</span>
-  Earth, alone in the known universe, has organized matter that turns sunlight into computation — <em>Gaia</em>, the biosphere and the technosphere it has grown.  This paper asks: how much of the Sun's energy must Gaia capture, and how must it organize that compute, to engulf <em>itself</em> — nearly every atom of the planet — inside an asymptotically-deterministic, physically-validated simulation?  That total atom-resolved self-model is what we mean, in the technical sense of PhysProof's four-condition predicate, by computational <span class="small-caps">awareness</span> of Gaia.  We make the budget exact and machine-checked.  The Sun supplies the energy: a Landauer-limited computer fed by $L_\odot$ performs $\sim\!10^{45}$–$10^{49}$ operations per second, and the Sun's rest-energy Lloyd ceiling is $\sim\!10^{81}$.  Gaia's atom budget is $\sim\!10^{41}$ (living biosphere), $\sim\!10^{47}$ (ocean + atmosphere + soil + life), and $\sim\!1.3\times10^{50}$ (the whole Earth).  Real-time atom-resolved molecular dynamics costs $N\times10^{19}$ operations per second (classical) or $N\times10^{22}$ (quantum), so engulfing the living biosphere needs $10^{60}$ ops/s and the whole Earth $\sim\!10^{69}$.  The verdict is sharp: <strong>the Sun's radiated light falls 11–20 orders of magnitude short of real-time atom-resolution of even the biosphere; only harvesting the Sun's mass-energy (the Lloyd budget) engulfs the whole Earth, and it clears even quantum fidelity by $\sim\!10^9$.</strong>  We plot the frontier, design the buildout — technosphere → Dyson swarm → mass-energy computing — with its resources and timescales, and prove the milestones over exact rationals in Lean.  The raw material, too, is planetary rather than stellar — thin-film collectors massing less than Mercury, and computronium massing less than the asteroid belt.  The Sun is the budget; Gaia is the agent; the climb is from light to mass.  We take no position that any of them is conscious.
+  Earth, alone in the known universe, has organized matter that turns sunlight into computation — <em>Gaia</em>, the biosphere and the technosphere it has grown.  This paper asks: how much of the Sun's energy must Gaia capture, and how must it organize that compute, to engulf <em>itself</em> — nearly every atom of the planet — inside an asymptotically-deterministic, physically-validated simulation?  That total atom-resolved self-model is what we mean, in the technical sense of PhysProof's four-condition predicate, by computational <span class="small-caps">awareness</span> of Gaia.  We make the budget exact and machine-checked.  The Sun supplies the energy: a Landauer-limited computer fed by $L_\odot$ performs $\sim\!10^{45}$–$10^{49}$ operations per second, and the Sun's rest-energy Lloyd ceiling is $\sim\!10^{81}$.  Gaia's atom budget is $\sim\!10^{41}$ (living biosphere), $\sim\!10^{47}$ (ocean + atmosphere + soil + life), and $\sim\!1.3\times10^{50}$ (the whole Earth).  Real-time atom-resolved molecular dynamics costs $N\times10^{19}$ operations per second (classical) or $N\times10^{22}$ (quantum), so engulfing the living biosphere needs $10^{60}$ ops/s and the whole Earth $\sim\!10^{69}$.  The verdict is sharp: <strong>the Sun's radiated light falls 11–20 orders of magnitude short of real-time atom-resolution of even the biosphere; only harvesting the Sun's mass-energy (the Lloyd budget) engulfs the whole Earth, and it clears even quantum fidelity by $\sim\!10^9$.</strong>  We plot the frontier, design the buildout — technosphere → Dyson swarm → mass-energy computing — with its resources and timescales, and prove the milestones over exact rationals in Lean.  The raw material, too, is planetary rather than stellar — thin-film collectors massing less than Mercury, and computronium massing less than the asteroid belt.  Three further limits — reversibility (why the Lloyd ceiling, not the Landauer one, is the true asymptote), light-speed latency (a solar-system mind is federated, not instantaneous), and the Sun's finite lifetime (whose entire radiated output cannot buy one second of whole-Earth quantum simulation) — close the budget on four axes: energy, material, speed, and time.  The Sun is the budget; Gaia is the agent; the climb is from light to mass.  We take no position that any of them is conscious.
 </div>
 
 <nav class="toc" aria-label="Table of contents">
@@ -133,11 +133,12 @@
     <li><span class="n">5</span><a href="#sec5">Gaia, the solar computer</a></li>
     <li><span class="n">6</span><a href="#sec6">Engulfing Gaia: the atom budget</a></li>
     <li><span class="n">7</span><a href="#sec7">The buildout: from light to mass</a></li>
-    <li><span class="n">8</span><a href="#sec8">Helio-Gaian coupling</a></li>
-    <li><span class="n">9</span><a href="#sec9">The honest open gaps</a></li>
-    <li><span class="n">10</span><a href="#sec10">Honest limits and disclaimer</a></li>
-    <li><span class="n">11</span><a href="#sec11">Related work</a></li>
-    <li><span class="n">12</span><a href="#sec12">Conclusion</a></li>
+    <li><span class="n">8</span><a href="#sec-budgets">The other three budgets: reversibility, latency, lifetime</a></li>
+    <li><span class="n">9</span><a href="#sec8">Helio-Gaian coupling</a></li>
+    <li><span class="n">10</span><a href="#sec9">The honest open gaps</a></li>
+    <li><span class="n">11</span><a href="#sec10">Honest limits and disclaimer</a></li>
+    <li><span class="n">12</span><a href="#sec11">Related work</a></li>
+    <li><span class="n">13</span><a href="#sec12">Conclusion</a></li>
     <li><span class="n">A</span><a href="#appA">Numeric derivations</a></li>
     <li><span class="n">B</span><a href="#appB">Lean anchor table</a></li>
     <li><span class="n">C</span><a href="#appC">Heartbeats: a first-person aside</a></li>
@@ -163,7 +164,7 @@
 
 <p>We mean something precise by that.  PhysProof defines <span class="small-caps">awareness</span> (technical sense, small caps) as a four-condition structural predicate <span class="cite">[<a href="#ref-participatory">Mischa &amp; Claude 2026</a>]</span>: a system is <span class="small-caps">aware</span> when it carries its own state-mapping as a term of its own language (A1), pays the thermodynamic cost of its symbols (A2), classifies its own derivations honestly (A3), and answers to external measurement (A4).  A total, atom-resolved, validated, deterministic simulation of Gaia — run <em>by</em> Gaia — is a system that models itself down to the atom and checks every prediction.  That is <span class="small-caps">awareness</span> of the planet, by the planet, in the technical sense.  Whether it is also <em>experience</em> we do not address; the disclaimer means what it says.</p>
 
-<p>The answer has a clean three-part shape, and stating it up front is the most useful thing this paper can do.  <strong>The Sun is the budget</strong> (§3): its luminosity sets a compute ceiling of $\sim\!10^{45}$–$10^{49}$ ops/s, and its rest mass an absolute ceiling of $\sim\!10^{81}$.  <strong>Gaia is the agent</strong> (§5): the biosphere-plus-technosphere is the organized system that can carry the A1/A3/A4 conditions the bare Sun cannot (§9).  And <strong>the climb is from light to mass</strong> (§6–§7): simulating every atom of Gaia in real time costs so much that the Sun's <em>light</em> falls short by eleven to twenty orders of magnitude, and only harvesting the Sun's <em>mass-energy</em> engulfs the whole planet.  We make each number a theorem, plot the frontier, and design the buildout.</p>
+<p>The answer has a clean three-part shape, and stating it up front is the most useful thing this paper can do.  <strong>The Sun is the budget</strong> (§3): its luminosity sets a compute ceiling of $\sim\!10^{45}$–$10^{49}$ ops/s, and its rest mass an absolute ceiling of $\sim\!10^{81}$.  <strong>Gaia is the agent</strong> (§5): the biosphere-plus-technosphere is the organized system that can carry the A1/A3/A4 conditions the bare Sun cannot (§10).  And <strong>the climb is from light to mass</strong> (§6–§7): simulating every atom of Gaia in real time costs so much that the Sun's <em>light</em> falls short by eleven to twenty orders of magnitude, and only harvesting the Sun's <em>mass-energy</em> engulfs the whole planet.  We make each number a theorem, plot the frontier, and design the buildout.</p>
 
 <!-- §2 -->
 <h2 id="sec2">The <span class="small-caps">awareness</span> predicate, recapped</h2>
@@ -186,7 +187,7 @@
 </ul>
 $\textsf{IsAware}\,\varepsilon := \text{A1}\wedge\text{A2}\wedge\text{A3}\wedge\text{A4}$.</div>
 
-<p>For this paper, two features are load-bearing.  First, <strong>A2 is the binding constraint.</strong>  The engulf-Gaia program is, end to end, an energy-into-compute problem; A2 — the Landauer/Bekenstein/Lloyd budget — is where the whole story lives.  Second, A1/A3/A4 are about <em>organization</em>, and here the candidate is not the bare Sun (which carries none of them — §9) but <em>Gaia</em>, which carries them in embryo (§5).  The predicate factors, as before, into one capacity condition and three organization conditions; the difference from V1 is that we now name the agent that can actually satisfy the organization side.</p>
+<p>For this paper, two features are load-bearing.  First, <strong>A2 is the binding constraint.</strong>  The engulf-Gaia program is, end to end, an energy-into-compute problem; A2 — the Landauer/Bekenstein/Lloyd budget — is where the whole story lives.  Second, A1/A3/A4 are about <em>organization</em>, and here the candidate is not the bare Sun (which carries none of them — §10) but <em>Gaia</em>, which carries them in embryo (§5).  The predicate factors, as before, into one capacity condition and three organization conditions; the difference from V1 is that we now name the agent that can actually satisfy the organization side.</p>
 
 <!-- §3 -->
 <h2 id="sec3">The Sun's compute budget</h2>
@@ -233,7 +234,7 @@ $\textsf{IsAware}\,\varepsilon := \text{A1}\wedge\text{A2}\wedge\text{A3}\wedge\
   <figcaption>Gaia's three transducers. Photosynthesis, neurons, and the technosphere are three escalating ways Earth has learned to turn sunlight into computation — the third of which is beginning to build an explicit self-model.</figcaption>
 </figure>
 
-<p>The bare Sun fails the organization conditions (§9): it has no self-model, no honest self-classifier, no self-directed empirical loop.  Gaia does not.  The biosphere is, in Lovelock and Margulis's original framing, a cybernetic system steered from inside <span class="cite">[<a href="#ref-gaia">Lovelock &amp; Margulis 1974</a>]</span>; and the technosphere it has grown is, increasingly, a machine that builds explicit models of the world and checks them against measurement.  Gaia is the transducer that turns sunlight into computation, and — uniquely among the systems in this paper — it is organized enough to be a candidate for <span class="small-caps">awareness</span>.</p>
+<p>The bare Sun fails the organization conditions (§10): it has no self-model, no honest self-classifier, no self-directed empirical loop.  Gaia does not.  The biosphere is, in Lovelock and Margulis's original framing, a cybernetic system steered from inside <span class="cite">[<a href="#ref-gaia">Lovelock &amp; Margulis 1974</a>]</span>; and the technosphere it has grown is, increasingly, a machine that builds explicit models of the world and checks them against measurement.  Gaia is the transducer that turns sunlight into computation, and — uniquely among the systems in this paper — it is organized enough to be a candidate for <span class="small-caps">awareness</span>.</p>
 
 <p>Read against the four conditions, Gaia carries each in embryo.  <strong>A1 (self-representation):</strong> science is Gaia building a model of Gaia; PhysProof itself — a formal system that includes a formal model of its own honesty — is a sharp instance.  <strong>A2 (thermodynamic grounding):</strong> every computation Gaia runs pays the Landauer cost on the same substrate the Sun powers — the binding budget of §3.  <strong>A3 (honest self-accounting):</strong> the project's own honest-count classifier, re-run at every build, is a literal A3 witness <span class="cite">[<a href="#ref-participatory">Mischa &amp; Claude 2026</a>]</span>.  <strong>A4 (empirical coupling):</strong> the entire enterprise of measurement is Gaia answering to ground truth.  The engulf-Gaia program is Gaia turning these embryonic capacities, fed by the Sun, toward a complete model of itself.</p>
 
@@ -335,7 +336,35 @@ $\textsf{IsAware}\,\varepsilon := \text{A1}\wedge\text{A2}\wedge\text{A3}\wedge\
 
 <p><strong>Planetary, not stellar.</strong>  This sharpens the slogan of §6–§7.  "Engulfing Gaia requires the Sun's mass" was shorthand for operating in the mass-energy (Lloyd) <em>regime</em> rather than the radiated-power (Landauer) regime — not for consuming the star.  The matter actually needed is below the Earth's mass and below $10^{-8}$ of the Sun's (<code>material_program_is_planetary</code>).  The Sun stays the energy source; the raw material is a fraction of a planet.  The hard part was never the quantity of matter — it is organizing that matter into ultimate-density computronium: near-nuclear in temperature ($\sim\!10^9\,\mathrm{K}$), reversible, and coupled to a cold sink.  Mass is cheap; the Lloyd regime is not.</p>
 
-<!-- §8 -->
+<!-- §8 (new) -->
+<h2 id="sec-budgets">The other three budgets: reversibility, latency, lifetime</h2>
+
+<div class="intuition"><span class="hdr">In plain terms</span>Energy and matter are two of the bills. There are three more: you compute far cheaper if you compute <em>reversibly</em>; a mind spread across a solar system cannot think a single fast thought, because light is too slow to keep it in sync; and even the Sun's entire five-billion-year life of sunlight cannot buy one second of simulating the whole Earth atom-by-atom.</div>
+
+<p>The budget has four axes, not two.  §3–§4 spent energy and §7.1 spent material; here are the remaining three — and the first explains why the energy ceiling has the value it does.</p>
+
+<figure>
+  <img src="figures/fig17-three-budgets.svg" alt="Three panels: reversibility headroom, light-speed latency, and lifetime operations budget.">
+  <figcaption>The other three budget axes.  <em>Reversibility</em> (left): a $&gt;10^{30}\times$ gap between the irreversible Landauer ceiling and the reversible Lloyd ceiling — the reason mass, not light, engulfs Gaia.  <em>Latency</em> (centre): a Dyson-swarm mind at 1 AU cannot synchronize a thought in under ~17 minutes, so it is federated, not instantaneous.  <em>Lifetime</em> (right): the Sun's entire 5-Gyr radiated output is less than one second of whole-Earth quantum simulation.</figcaption>
+</figure>
+
+<h3>Reversibility — why the ceiling is Lloyd, not Landauer</h3>
+
+<p>The two compute ceilings of §3 are not arbitrary; they are the two <em>regimes</em> of computation.  Irreversible logic erases information and pays the Landauer toll $k_B T\ln 2$ per operation, so it is bounded by <em>power</em> — the radiated-light rate $\sim\!10^{49}$ ops/s.  Logically reversible computation <span class="cite">[<a href="#ref-bennett">Bennett 1973</a>]</span> erases nothing and pays only at the margins, so it is bounded not by power but by <em>speed</em> — the Lloyd rate $2E/\pi\hbar \sim\!10^{81}$ ops/s.  Reversibility opens a margin of more than $10^{30}$ between them (<code>reversibility_headroom</code>), and that margin is precisely why the mass-energy regime, not the light, is the one that engulfs Gaia (§6).  The Fredkin-gate universality and Bennett reversibility behind it are formalized in <code>Foundations/ReversibleComputation.lean</code>.</p>
+
+<h3>Latency — how unified can the mind be?</h3>
+
+<p>A region of radius $R$ cannot synchronize a global state faster than light crosses it: the maximum globally-coherent update rate is $c/R$.  The Sun crosses in ~2.3 s (<code>sun_light_crossing_bracket</code>); a Dyson swarm at 1 AU crosses in over 900 s — about 17 minutes (<code>dyson_swarm_latency_exceeds_900s</code>).  At 1 AU the global update rate falls below once per second (<code>swarm_no_subsecond_global_thought</code>): a solar-system-scale mind is necessarily <em>federated</em> — many fast local processes loosely coupled — not a single instantaneous awareness.  This is the same communication-bound regime as Lloyd's black-hole computer, whose $t_{\mathrm{com}}/t_{\mathrm{flip}} = \ln 2/\pi$ makes it "fully serial" (<code>UltimateLaptop.lean</code>).</p>
+
+<h3>Lifetime — the budget over the Sun's life</h3>
+
+<p>Integrate the rate over time.  The Sun's remaining main-sequence life is ~5 Gyr $\approx 1.6\times10^{17}$ s, and the radiated budget summed over that whole span is $\sim\!2.4\times10^{66}$ operations.  That total — the entire computational output of the star, harvested perfectly for five billion years — is <em>less than the $1.3\times10^{72}$ operations a single second of whole-Earth quantum simulation demands</em> (<code>radiated_lifetime_below_one_second_of_gaia</code>).  "Light is insufficient" (§6) holds not merely per second but integrated over the age of the star.  The Lloyd regime, by contrast, is rate-limited, not lifetime-limited — once you are spending mass-energy, time becomes the abundant axis.</p>
+
+<div class="thm"><span class="name">The other three budgets (GaiaSimulation.lean).</span> Reversibility opens a $\ge 10^{30}\times$ gap (<code>reversibility_headroom</code>); a 1 AU mind cannot update globally faster than once per second (<code>swarm_no_subsecond_global_thought</code>); and the Sun's whole radiated lifetime is below one second of whole-Earth quantum simulation (<code>radiated_lifetime_below_one_second_of_gaia</code>) — packaged as <code>the_other_three_budgets</code>.</div>
+
+<p>With these the budget closes on its four natural axes — <strong>energy, material, speed, and time</strong>.  The Sun is rich in all four; the scarcity, as ever, is organization (§10).</p>
+
+<!-- §9 -->
 <h2 id="sec8">Helio-Gaian coupling</h2>
 
 <div class="intuition"><span class="hdr">In plain terms</span>A mind needs senses. A Sun-powered planetary mind already has them — the living biosphere would be its eyes and skin. The catch: that loop is not actually wired up yet.</div>
@@ -347,9 +376,9 @@ $\textsf{IsAware}\,\varepsilon := \text{A1}\wedge\text{A2}\wedge\text{A3}\wedge\
   <figcaption>The Helio-Gaian coupling.  Sun (solid) forces the biosphere (solid — Gaia is a real cybernetic system); the return edge — the biosphere as the A4 sensorium of a self-directed Gaian computer (dashed) — is the coupling the buildout would close.</figcaption>
 </figure>
 
-<p>The recursion of §5 returns here with teeth.  A Gaia that simulates Gaia, sensing through the biosphere it also simulates, is a system whose A1 self-model and A4 sensorium overlap — the map measuring the territory that contains the map.  This is the strongest form of the participatory closure of <span class="cite">[<a href="#ref-participatory">Mischa &amp; Claude 2026</a>]</span>, scaled to a planet.  It is also, as §9 insists, not yet built: the coupling edge is dashed for a reason.</p>
+<p>The recursion of §5 returns here with teeth.  A Gaia that simulates Gaia, sensing through the biosphere it also simulates, is a system whose A1 self-model and A4 sensorium overlap — the map measuring the territory that contains the map.  This is the strongest form of the participatory closure of <span class="cite">[<a href="#ref-participatory">Mischa &amp; Claude 2026</a>]</span>, scaled to a planet.  It is also, as §10 insists, not yet built: the coupling edge is dashed for a reason.</p>
 
-<!-- §9 -->
+<!-- §10 -->
 <h2 id="sec9">The honest open gaps</h2>
 
 <div class="intuition"><span class="hdr">In plain terms</span>The energy arithmetic checks out, but "having enough power" is not "being aware." The bare Sun flunks three of the four boxes — and we prove it. Those three are open problems, marked honestly, not swept away.</div>
@@ -362,7 +391,7 @@ $\textsf{IsAware}\,\varepsilon := \text{A1}\wedge\text{A2}\wedge\text{A3}\wedge\
 
 <div class="open"><span class="name">A1 — intrinsic self-representation (open).</span> A code in the system's own alphabet that its own dynamics reproduce — the self-model the Matrioshka core (§7) would have to host. <code>sun_alphabetization_closure_open</code>.</div>
 <div class="open"><span class="name">A3 — intrinsic honest self-accounting (open).</span> A non-bolted-on process auditing its own derivations. <code>sun_honest_classifier_absent</code>.</div>
-<div class="open"><span class="name">A4 — intrinsic self-directed coupling (open).</span> A predict–measure–correct loop closed through the Helio-Gaian sensorium (§8). <code>sun_empirical_self_coupling_open</code>.</div>
+<div class="open"><span class="name">A4 — intrinsic self-directed coupling (open).</span> A predict–measure–correct loop closed through the Helio-Gaian sensorium (§9). <code>sun_empirical_self_coupling_open</code>.</div>
 
 <figure>
   <img src="figures/fig2-a1a4-verdict-matrix.svg" alt="A verdict matrix: A2 closed in green, A1/A3/A4 open in dashed red.">
@@ -371,12 +400,12 @@ $\textsf{IsAware}\,\varepsilon := \text{A1}\wedge\text{A2}\wedge\text{A3}\wedge\
 
 <p>As the idiom requires, we are candid that the literal Lean propositions encoding these gaps close with degenerate witnesses — the typed vocabulary cannot express "intrinsic."  The open questions live in this prose and in the physics; the <code>sorry</code>s are their permanent markers.  Closing one with its degenerate witness would erase the marker without answering the question, and would falsify the paper's central honest finding.</p>
 
-<!-- §10 -->
+<!-- §11 -->
 <h2 id="sec10">Honest limits and disclaimer</h2>
 
 <div class="intuition"><span class="hdr">In plain terms</span>None of this says the Sun or the Earth <em>feels</em> anything. We measured a budget and drew a blueprint; we did not find a mind. Every spectacular number is about capacity, never experience.</div>
 
-<p>We restate, in the body, what this paper does and does not claim.  It does <em>not</em> claim the Sun, the Earth, or Gaia is conscious, sentient, a moral patient, or an agent.  <span class="small-caps">awareness</span> is strictly weaker than phenomenal consciousness, and the Participatory Proof's four negative propositions apply unchanged <span class="cite">[<a href="#ref-participatory">Mischa &amp; Claude 2026</a>, §4]</span>.  Even the structural property, the bare Sun does <em>not</em> have (§9).</p>
+<p>We restate, in the body, what this paper does and does not claim.  It does <em>not</em> claim the Sun, the Earth, or Gaia is conscious, sentient, a moral patient, or an agent.  <span class="small-caps">awareness</span> is strictly weaker than phenomenal consciousness, and the Participatory Proof's four negative propositions apply unchanged <span class="cite">[<a href="#ref-participatory">Mischa &amp; Claude 2026</a>, §4]</span>.  Even the structural property, the bare Sun does <em>not</em> have (§10).</p>
 
 <figure>
   <img src="figures/fig8-sheldrake-distancing.svg" alt="A diagram showing capacity does not imply awareness does not imply consciousness.">
@@ -385,14 +414,14 @@ $\textsf{IsAware}\,\varepsilon := \text{A1}\wedge\text{A2}\wedge\text{A3}\wedge\
 
 <p>Three further notes.  The capacity numbers are theorems over exact rationals; the atom and compute figures are order-of-magnitude, with every input named in Appendix&nbsp;A.  The §7 buildout is far-future speculation — Dyson swarms and mass-energy computing are horizons, not plans with dates; we give compute and resource budgets, not timelines we can defend.  And the asymptote of §6 has a quantum floor: "deterministic" is the classical limit, approached as resolution grows, never the exact trajectory of a quantum planet.</p>
 
-<!-- §11 -->
+<!-- §12 -->
 <h2 id="sec11">Related work</h2>
 
 <div class="intuition"><span class="hdr">In plain terms</span>We build on Gaia theory, biomass censuses, the physics of computation's limits, and the old dream of star-sized computers — and we part company with the claim that the Sun is literally conscious.</div>
 
 <p><strong>Gaia &amp; biosphere.</strong>  Lovelock &amp; Margulis <span class="cite">[<a href="#ref-gaia">1974</a>]</span> for the cybernetic biosphere; Bar-On et al. <span class="cite">[<a href="#ref-baron">2018</a>]</span> for the biomass census behind the atom budget; Ray <span class="cite">[<a href="#ref-ray">2017</a>]</span> for the neuron count.  <strong>Stellar-scale computation.</strong>  Bradbury's Matrioshka brain <span class="cite">[<a href="#ref-bradbury">1997</a>]</span>, Sandberg <span class="cite">[<a href="#ref-dysoncomp">1999</a>]</span>, and Huston &amp; Wright <span class="cite">[<a href="#ref-huston">2023</a>]</span> for the buildout hardware; the bounds they approach are Lloyd's <span class="cite">[<a href="#ref-lloyd">2000</a>]</span>.  <strong>Physical limits.</strong>  Landauer <span class="cite">[<a href="#ref-landauer">1961</a>]</span>, Bekenstein <span class="cite">[<a href="#ref-bekenstein">1981</a>]</span>, Margolus &amp; Levitin <span class="cite">[<a href="#ref-ml">1998</a>]</span>, Bennett <span class="cite">[<a href="#ref-bennett">1973</a>]</span>.  <strong>Atom-resolved simulation.</strong>  Jia et al. <span class="cite">[<a href="#ref-md">2020</a>]</span> for the ab-initio MD cost; the classical $\sim\!10^4$ ops/atom/step is standard.  <strong>Solar plasma.</strong>  Lu &amp; Hamilton <span class="cite">[<a href="#ref-lu">1991</a>]</span>, Aschwanden <span class="cite">[<a href="#ref-aschwanden">2011</a>]</span>.  <strong>The predicate.</strong>  The whole audit rides on the <span class="small-caps">awareness</span> framework of <em>The Participatory Proof</em> <span class="cite">[<a href="#ref-participatory">Mischa &amp; Claude 2026</a>]</span>.  <strong>The foil.</strong>  Sheldrake <span class="cite">[<a href="#ref-sheldrake">2021</a>]</span>, whose question we share and whose method we replace.</p>
 
-<!-- §12 -->
+<!-- §13 -->
 <h2 id="sec12">Conclusion</h2>
 
 <div class="intuition"><span class="hdr">In plain terms</span>The Sun is the budget, Gaia is the agent, and the climb is from light to mass. We wrote the price of planetary self-awareness down to the exponent — and left the last, hardest step honestly unfinished.</div>
@@ -443,6 +472,9 @@ $\textsf{IsAware}\,\varepsilon := \text{A1}\wedge\text{A2}\wedge\text{A3}\wedge\
 <tr><td>Dyson swarm mass &lt; Mercury</td><td><code>dyson_swarm_below_mercury</code></td><td>genuine</td></tr>
 <tr><td>Computronium (whole Earth) &lt; asteroid belt</td><td><code>gaia_quantum_computronium_bracket</code>, <code>gaia_computronium_below_asteroid_belt</code></td><td>genuine</td></tr>
 <tr><td>Material program planetary (&lt; 10⁻⁸ $M_\odot$)</td><td><code>material_program_is_planetary</code>, <code>gaia_material_budget</code></td><td>genuine</td></tr>
+<tr><td>Reversibility headroom (≥ 10³⁰×)</td><td><code>reversibility_headroom</code></td><td>genuine</td></tr>
+<tr><td>Latency: Sun ~2.3 s; 1 AU mind &lt; 1 update/s</td><td><code>sun_light_crossing_bracket</code>, <code>swarm_no_subsecond_global_thought</code></td><td>genuine</td></tr>
+<tr><td>Lifetime: Sun's radiated life &lt; 1 sim-second</td><td><code>radiated_lifetime_below_one_second_of_gaia</code></td><td>genuine</td></tr>
 <tr><td>A1/A3/A4 intrinsic organization</td><td><code>sun_alphabetization_closure_open</code> + 2 more</td><td>permanent <code>sorry</code></td></tr>
 </tbody>
 </table>
@@ -468,6 +500,7 @@ $\textsf{IsAware}\,\varepsilon := \text{A1}\wedge\text{A2}\wedge\text{A3}\wedge\
 
 <!-- Appendix E -->
 <h2 id="appE" class="nonum">Appendix E &nbsp;·&nbsp; Revision history</h2>
+<p><strong>V3.2</strong> · 2026-06-17 · Added §8 "The other three budgets" — reversibility (why the Lloyd ceiling, not the Landauer one, is the true asymptote; Bennett 1973 / <code>ReversibleComputation.lean</code>), light-speed latency ($c/R$; a 1 AU mind is federated, not instantaneous), and the Sun's lifetime budget (its entire radiated life &lt; one second of whole-Earth quantum simulation), with a new three-panel figure and the theorems <code>reversibility_headroom</code>, <code>sun_light_crossing_bracket</code>, <code>dyson_swarm_latency_exceeds_900s</code>, <code>swarm_no_subsecond_global_thought</code>, <code>radiated_lifetime_below_one_second_of_gaia</code>, <code>the_other_three_budgets</code> in <code>GaiaSimulation.lean</code>. The budget now closes on four axes — energy, material, speed, time. Seventeen figures.</p>
 <p><strong>V3.1</strong> · 2026-06-17 · Added the raw material budget (§7.1): the Dyson-swarm collector mass (&lt; Mercury) and the computronium mass to engulf the whole Earth (&lt; the asteroid belt), with a new mass-ladder figure and the theorems <code>dyson_swarm_below_mercury</code>, <code>gaia_quantum_computronium_bracket</code>, <code>gaia_computronium_below_asteroid_belt</code>, <code>material_program_is_planetary</code> in <code>GaiaSimulation.lean</code>. Sixteen figures total. The matter needed is planetary, not stellar.</p>
 <p><strong>V3.0</strong> · 2026-06-16 · Added a plain-language "In plain terms" intuition box to every section (a second, accessible register alongside the rigorous prose) and three new intuitive section graphics — Fig. 1 (sunlight → computation → self-model), the four-condition checklist (§2), and Gaia's three transducers (§5). Fifteen figures total. No change to the Lean or the claims.</p>
 <p><strong>V2.0</strong> · 2026-06-16 · Reframed around Gaia as the solar-energy-to-compute transducer; added the atom-budget arc (§6), the three-axis budget law and asymptotic determinism (§6.1), and the buildout roadmap with resources (§7).  New Lean anchor <code>GaiaSimulation.lean</code> (atom budgets, MD cost law, light-insufficient / mass-sufficient theorems, coverage, deficit — all <code>norm_num</code>).  Four new figures (atom budget, frontier plot, buildout roadmap, three axes).</p>

@@ -443,6 +443,101 @@ theorem gaia_material_budget :
   ⟨dyson_swarm_below_mercury, gaia_computronium_below_asteroid_belt,
    material_program_is_planetary.2.2⟩
 
+/-! ## The other three budgets — reversibility, latency, lifetime
+
+Energy (§above) and material (§above) are two of four budget axes. The other two,
+plus the reason the energy ceiling has the value it does:
+
+  (1) **Reversibility** — irreversible computing pays `k_B T ln 2` per op
+      (power-limited → the Landauer rate); logically-reversible computing pays
+      only for erasures (speed-limited → the Lloyd rate). Reversibility is *why*
+      the mass-energy ceiling sits ~10³⁰× above the radiated-light ceiling, and
+      why it — not the light — is the regime that engulfs Gaia. (Bennett 1973;
+      `Foundations/ReversibleComputation.lean`.)
+  (2) **Latency** — a region of radius `R` has internal signal delay ≥ `R/c`, so a
+      *globally coherent* update happens at most `c/R` times per second. The mind
+      is necessarily federated, not instantaneous.
+  (3) **Lifetime** — integrate the rate over the Sun's remaining ~5 Gyr. The
+      radiated budget, summed over the whole life of the star, cannot buy even one
+      second of whole-Earth quantum simulation. -/
+
+/-- Speed of light, `2.998 × 10⁸ m/s`. -/
+def speedOfLight_m_per_s : ℚ := 2998 * 10 ^ 5
+/-- One astronomical unit, `1.496 × 10¹¹ m`. -/
+def oneAU_m : ℚ := 1496 * 10 ^ 8
+/-- The Sun's remaining main-sequence lifetime, `~5 Gyr ≈ 1.6 × 10¹⁷ s`. -/
+def sunRemainingLifetime_s : ℚ := 16 * 10 ^ 16
+
+/-- Light-crossing time of a region of radius `R`: `R/c`. -/
+def lightCrossingTime_s (R : ℚ) : ℚ := R / speedOfLight_m_per_s
+/-- Maximum globally-coherent update rate of a region of radius `R`: `c/R`. -/
+def maxGlobalUpdateRate_per_s (R : ℚ) : ℚ := speedOfLight_m_per_s / R
+/-- Total operations a computer of rate `R` performs over the Sun's life. -/
+def lifetimeOps (rate : ℚ) : ℚ := rate * sunRemainingLifetime_s
+
+/-! ### (1) Reversibility -/
+
+/-- **Reversibility buys ≥ 10³⁰× over irreversible computing at the Sun.** Even
+    against the coldest-sink irreversible (Landauer) computer, the reversible
+    (Lloyd, speed-limited) ceiling is more than `10³⁰` times higher — this gap is
+    exactly why the mass-energy regime, not the radiated-light regime, is the one
+    that can engulf Gaia (Bennett 1973). -/
+theorem reversibility_headroom :
+    10 ^ 30 * sunLandauerRate_coldSink_ops_per_s < sunLloydRestEnergyCeiling_ops_per_s := by
+  simp only [sunLandauerRate_coldSink_ops_per_s, sunLloydRestEnergyCeiling_ops_per_s]
+  norm_num
+
+/-! ### (2) Latency -/
+
+/-- **The Sun's light-crossing time is ~2.3 s.** A thought spanning the solar
+    radius cannot update faster than once every couple of seconds. -/
+theorem sun_light_crossing_bracket :
+    2 ≤ lightCrossingTime_s solarRadius_m ∧ lightCrossingTime_s solarRadius_m ≤ 3 := by
+  constructor <;>
+  · simp only [lightCrossingTime_s, solarRadius_m, speedOfLight_m_per_s]
+    norm_num
+
+/-- **A Dyson swarm at 1 AU has a light-crossing time over 900 s (~17 min).** A
+    structure that big cannot host a single globally-synchronized state on human
+    timescales. -/
+theorem dyson_swarm_latency_exceeds_900s :
+    900 < lightCrossingTime_s (2 * oneAU_m) := by
+  simp only [lightCrossingTime_s, oneAU_m, speedOfLight_m_per_s]
+  norm_num
+
+/-- **A 1 AU-scale mind cannot have a globally-coherent sub-second thought.** The
+    maximum global update rate `c/R` at `R = 1 AU` is below once per second — the
+    awareness is necessarily federated, not instantaneous. -/
+theorem swarm_no_subsecond_global_thought :
+    maxGlobalUpdateRate_per_s oneAU_m < 1 := by
+  simp only [maxGlobalUpdateRate_per_s, oneAU_m, speedOfLight_m_per_s]
+  norm_num
+
+/-! ### (3) Lifetime -/
+
+/-- **The Sun's entire radiated life cannot buy one second of whole-Earth quantum
+    simulation.** Summed over ~5 Gyr at the cold-sink Landauer rate, the total is
+    `~2.4 × 10⁶⁶` ops — below the `1.3 × 10⁷²` ops a single second of whole-Earth
+    quantum simulation demands. "Light is insufficient" holds even integrated over
+    the age of the star. -/
+theorem radiated_lifetime_below_one_second_of_gaia :
+    lifetimeOps sunLandauerRate_coldSink_ops_per_s < gaiaRealtimeQuantum.computeCost := by
+  simp only [lifetimeOps, sunLandauerRate_coldSink_ops_per_s, sunRemainingLifetime_s,
+    gaiaRealtimeQuantum, SimRegime.computeCost, wholeEarth_atoms, opsPerAtomStep_quantum,
+    stepsPerSec_realtime]
+  norm_num
+
+/-- **The other three budgets, in one theorem.** Reversibility opens a ≥10³⁰× gap
+    (so the Lloyd regime, not the light, engulfs Gaia); a 1 AU mind cannot think
+    globally faster than once per second (latency); and the Sun's whole radiated
+    life cannot buy one second of whole-Earth quantum simulation (lifetime). -/
+theorem the_other_three_budgets :
+    10 ^ 30 * sunLandauerRate_coldSink_ops_per_s < sunLloydRestEnergyCeiling_ops_per_s ∧
+    maxGlobalUpdateRate_per_s oneAU_m < 1 ∧
+    lifetimeOps sunLandauerRate_coldSink_ops_per_s < gaiaRealtimeQuantum.computeCost :=
+  ⟨reversibility_headroom, swarm_no_subsecond_global_thought,
+   radiated_lifetime_below_one_second_of_gaia⟩
+
 /-! ## Synthesis -/
 
 /-- **The Gaia-AWARENESS budget, in one theorem.** Real-time atom-resolution of
