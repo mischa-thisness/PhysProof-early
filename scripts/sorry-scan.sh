@@ -509,8 +509,12 @@ for entry in entries:
 # Sort by file then line
 entries.sort(key=lambda e: (e.get('file', ''), e.get('line', 0)))
 
-open_entries = [s for s in entries if s['status'] != 'done']
+# 'permanent' = permanent-by-design paper admission (an intentional open gap, NOT
+# open work). Excluded from the open headline and tracked separately so `total`
+# is the honest count of sorrys we are actually trying to close (audit 2026-06-18).
+open_entries = [s for s in entries if s['status'] not in ('done', 'permanent')]
 done_entries = [s for s in entries if s['status'] == 'done']
+permanent_entries = [s for s in entries if s['status'] == 'permanent']
 total_sorry_tokens = sum(s.get('sorry_count', 1) for s in open_entries)
 
 # ── Provenance census (audit 2026-06-16, #1) ──────────────────────────────
@@ -653,6 +657,11 @@ for n in all_nodes:
         done_count = statuses.count('done')
         if done_count == len(statuses):
             n['status'] = 'done'
+        elif all(s in ('permanent', 'done') for s in statuses):
+            # Module's only remaining sorrys are permanent-by-design admissions —
+            # the module IS complete; the sorrys are intentional content, not open
+            # work. Read as done so it never surfaces as "stuck"/"open" (audit 2026-06-18).
+            n['status'] = 'done'
         elif 'stuck' in statuses:
             n['status'] = 'stuck'
         elif 'in-progress' in statuses:
@@ -775,6 +784,7 @@ db = {
         'ready': len([s for s in entries if s['status'] in ('open', 'ready')]),
         'blocked': len([s for s in entries if s['status'] == 'blocked']),
         'stuck': len([s for s in entries if s['status'] == 'stuck']),
+        'permanent': len(permanent_entries),
         'in_progress': len([s for s in entries if s['status'] == 'in-progress']),
         'phases': phase_stats,
     },

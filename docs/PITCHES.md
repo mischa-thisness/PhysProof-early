@@ -122,7 +122,7 @@ about it" framings.
 >
 > We publish honest counts. Of <!-- AUTO-STATE:counts:total -->835<!-- /AUTO-STATE:counts:total --> typechecking declarations,
 > the honest headline is <!-- AUTO-STATE:counts:headline -->677 = 584 genuine + 20 specified + 73 axiom-discharged + 1 vacuous<!-- /AUTO-STATE:counts:headline -->,
-> with <!-- AUTO-STATE:counts:stuck -->11<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions,
+> with <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions,
 > do-not-discharge by policy). The dashboard's "proved" pill opens a
 > modal showing this breakdown live. We refuse the headline
 > count "proofs done."

@@ -56,7 +56,9 @@ def find_sorry(db, name):
 
 def recount_stats(db):
     sorrys = db.get('sorrys', [])
-    open_entries = [s for s in sorrys if s.get('status') not in ('done', 'vacuous')]
+    # 'permanent' = permanent-by-design admission — an intentional open gap, not open
+    # work; excluded from the open headline, counted separately (audit 2026-06-18).
+    open_entries = [s for s in sorrys if s.get('status') not in ('done', 'vacuous', 'permanent')]
     done_entries = [s for s in sorrys if s.get('status') == 'done']
     vacuous_entries = [s for s in done_entries if s.get('vacuous')]
     genuine_done = [s for s in done_entries if not s.get('vacuous')]
@@ -69,6 +71,7 @@ def recount_stats(db):
         'ready': len([s for s in sorrys if s.get('status') in ('open', 'ready')]),
         'blocked': len([s for s in sorrys if s.get('status') == 'blocked']),
         'stuck': len([s for s in sorrys if s.get('status') == 'stuck']),
+        'permanent': len([s for s in sorrys if s.get('status') == 'permanent']),
         'in_progress': len([s for s in sorrys if s.get('status') == 'in-progress']),
         'phases': old_stats.get('phases', {}),
     }
@@ -76,7 +79,7 @@ def recount_stats(db):
 def main():
     parser = argparse.ArgumentParser(description='Update .sorry-db entries')
     parser.add_argument('name', nargs='?', help='Sorry name (exact or substring)')
-    parser.add_argument('--status', choices=['open', 'ready', 'blocked', 'in-progress', 'stuck', 'done'])
+    parser.add_argument('--status', choices=['open', 'ready', 'blocked', 'in-progress', 'stuck', 'permanent', 'done'])
     parser.add_argument('--notes', help='Attempt notes')
     parser.add_argument('--strategy', help='Proof strategy')
     parser.add_argument('--difficulty', choices=['trivial', 'easy', 'medium', 'hard', 'very-hard'])
@@ -110,7 +113,7 @@ def main():
                 continue
             diff = s.get('difficulty', '?')
             blocks = len(s.get('blocks', []))
-            marker = '✅' if status == 'done' else '❌' if status == 'stuck' else '⏳' if status == 'blocked' else '◯'
+            marker = '✅' if status == 'done' else '🔒' if status == 'permanent' else '❌' if status == 'stuck' else '⏳' if status == 'blocked' else '◯'
             print(f"  {marker} [{i}] {s['name']:40s}  {status:12s}  {diff:10s}  blocks:{blocks}")
         return
 
@@ -127,6 +130,8 @@ def main():
             print(f"🎉 Marked '{sorry['name']}' as DONE!")
         elif args.status == 'stuck':
             print(f"📌 Marked '{sorry['name']}' as stuck")
+        elif args.status == 'permanent':
+            print(f"🔒 Marked '{sorry['name']}' as permanent-by-design (intentional open gap, not a target)")
         else:
             print(f"Updated '{sorry['name']}' status → {args.status}")
 

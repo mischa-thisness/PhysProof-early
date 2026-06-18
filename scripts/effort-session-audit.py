@@ -14,6 +14,10 @@ Rules:
      session == SESSION_NUM.
   3. A target is also "logged" if its status was flipped to 'done' this session.
   4. "Touched but unlogged" targets block `make end` unless EFFORT_AUDIT_SKIP=1.
+  5. RED-rot gate (never-give-up, audit 2026-06-18): if the session touched ANY
+     proof target but advanced ZERO attackable RED targets with a GENUINE proof
+     attempt (a `verification:`/POSTMORTEM bail does not count), block `make end`
+     unless EFFORT_AUDIT_SKIP=1. Pure non-proof sessions are exempt.
 
 Usage:
   python3 scripts/effort-session-audit.py                 # audit current session
@@ -34,6 +38,19 @@ import re
 import sys
 from datetime import datetime
 from pathlib import Path
+
+# Import the rot-detector helpers (effort-rot.py has a hyphen -> import by path).
+# These power the RED-rot gate (audit 2026-06-18, R1): a session that touched
+# proof work but advanced ZERO attackable RED targets with a GENUINE attempt
+# (only `verification:`/POSTMORTEM bails) is the never-give-up violation.
+try:
+    import importlib.util as _ilu
+    _rot_path = Path(__file__).resolve().parent / "effort-rot.py"
+    _spec = _ilu.spec_from_file_location("_effort_rot", str(_rot_path))
+    _rot = _ilu.module_from_spec(_spec)
+    _spec.loader.exec_module(_rot)
+except Exception:
+    _rot = None
 
 # Activity-log event types that indicate Claude actually worked on a target.
 # (Not every emission counts — `insight` and `note` can be session-level.)
@@ -240,6 +257,33 @@ def audit(session_num: int, activity_path: str = "JOURNAL/activity.log",
         result["touched_targets"].append(entry)
         (result["logged_targets"] if logged else result["unlogged_targets"]).append(entry)
 
+    # ── RED-rot gate (audit 2026-06-18, R1) ──────────────────────────────────
+    # Never give up: if the session engaged with proof targets at all but did
+    # NOT advance a single attackable RED target with a genuine proof attempt
+    # this session, that is the bail pattern the whole rebuild targets. A pure
+    # non-proof session (touched no sorry-db target) is exempt — regime work is
+    # legitimate. EFFORT_AUDIT_SKIP=1 (shell) overrides in genuine emergencies.
+    red_rot = {
+        "red_open": 0, "advanced_red_this_session": True,
+        "touched_proof": bool(result["touched_targets"]),
+        "violation": False, "most_neglected": None,
+    }
+    if _rot is not None:
+        try:
+            red_open = _rot.attackable_open(db)
+            advanced = _rot.advanced_a_red_target(db, session_num)
+            red_rot["red_open"] = len(red_open)
+            red_rot["advanced_red_this_session"] = advanced
+            red_rot["violation"] = bool(red_open) and bool(result["touched_targets"]) and not advanced
+            if red_rot["violation"]:
+                mn = _rot.most_neglected(db)
+                red_rot["most_neglected"] = mn.get("name") if mn else None
+                red_rot["most_neglected_loc"] = (
+                    f"{mn.get('file')}:{mn.get('line')}" if mn else None)
+        except Exception as e:
+            red_rot["error"] = str(e)
+    result["red_rot"] = red_rot
+
     return result
 
 
@@ -287,6 +331,22 @@ def print_report(result: dict) -> None:
         print("  See docs/EFFORT-PROTOCOL.md for strategy prefixes + post-mortem format.")
         print("  Override with EFFORT_AUDIT_SKIP=1 (logs a dashboard event; use sparingly).")
 
+    rr = result.get("red_rot", {})
+    if rr.get("violation"):
+        print()
+        print(f"  [FAIL] never-give-up gate: this session touched proof work but advanced")
+        print(f"         ZERO of {rr['red_open']} attackable RED target(s) with a GENUINE attempt")
+        print(f"         (a `verification:`/POSTMORTEM reclassification does NOT count).")
+        if rr.get("most_neglected"):
+            print(f"    Most neglected (attack this): {rr['most_neglected']}")
+            if rr.get("most_neglected_loc"):
+                print(f"      {rr['most_neglected_loc']}")
+        print(f"    Make a real attempt (brute sweep / AXLE / decomposition / direct), then log it:")
+        print(f"      python3 scripts/attempt-log.py <target> --session {sid} \\")
+        print(f"          --strategy 'direct:<approach>' --result <fail|partial|success> --reason '<what happened>'")
+        print(f"    Or run the brute-force sweep: python3 scripts/brute-prove.py <target>")
+        print(f"    Override (use sparingly): EFFORT_AUDIT_SKIP=1 make end MSG=\"...\"")
+
 
 def print_summary(result: dict) -> None:
     if result.get("error"):
@@ -294,8 +354,14 @@ def print_summary(result: dict) -> None:
         return
     unlogged = len(result["unlogged_targets"])
     touched = len(result["touched_targets"])
+    rr = result.get("red_rot", {})
+    notes = []
     if unlogged:
-        print(f"Effort audit: **{unlogged}/{touched} touched targets have no logged attempt**")
+        notes.append(f"{unlogged}/{touched} touched targets have no logged attempt")
+    if rr.get("violation"):
+        notes.append(f"never-give-up gate: 0/{rr['red_open']} RED targets advanced with a real attempt")
+    if notes:
+        print("Effort audit: **" + "; ".join(notes) + "**")
     else:
         print(f"Effort audit: clean ({touched} touched, all logged)")
 
@@ -325,7 +391,8 @@ def main() -> int:
     else:
         print_report(result)
 
-    if args.strict and result["unlogged_targets"]:
+    if args.strict and (result["unlogged_targets"]
+                        or result.get("red_rot", {}).get("violation")):
         return 1
     return 0
 

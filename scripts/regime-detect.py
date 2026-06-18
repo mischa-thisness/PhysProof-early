@@ -404,12 +404,33 @@ def format_capsule(data: dict) -> str:
             "this iteration."
         )
     elif r == "PROOF":
-        lines.append(
+        action = (
             "**Action.** Normal autonomous-loop behaviour: pick an attackable target, "
             "apply the Effort Protocol. Token spend on a target is governed by per-target "
             "quotas (TRIVIAL/EASY/MEDIUM/HARD/CLAY), not by the 5h reset countdown. "
             "Landing before exhausting the attackable pool is under-scoping."
         )
+        # Name the most-neglected target so PROOF mode is a concrete pickup, not
+        # a vague "pick something" (audit 2026-06-18, R2). Never-give-up: the
+        # target frozen longest since a REAL attempt is the default next move.
+        try:
+            import json as _json, subprocess as _sp
+            rot = _sp.run(["python3", str(PROJECT_DIR / "scripts" / "effort-rot.py"), "--json"],
+                          cwd=str(PROJECT_DIR), capture_output=True, text=True,
+                          timeout=15, check=False).stdout
+            tgts = (_json.loads(rot) or {}).get("targets", []) if rot.strip() else []
+            if tgts:
+                t = tgts[0]
+                stale = ("NEVER genuinely attempted" if t["sessions_since_real"] is None
+                         else f"{t['sessions_since_real']} sessions since a real attempt")
+                action += (f" **Default pickup (most neglected): `{t['name']}`** "
+                           f"({t['file']}:{t['line']} — {stale}, {t['real_attempts']} real "
+                           f"attempts vs floor {t['under_floor'] + t['real_attempts']}). "
+                           f"Try a GENUINE proof attempt (brute sweep / AXLE / decomposition), "
+                           f"not another `verification:` reclassification.")
+        except Exception:
+            pass
+        lines.append(action)
     elif r == "HOUSEKEEPING":
         lines.append(
             "**Action.** No attackable proofs, but there is structural non-proof work "

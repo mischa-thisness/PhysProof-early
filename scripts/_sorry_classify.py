@@ -117,16 +117,40 @@ def _latest_fail_reason(sorry: Dict[str, Any]) -> str:
     return ""
 
 
-def is_statement_finding(sorry: Dict[str, Any]) -> bool:
-    """True if the latest failed attempt's reason begins with a
-    statement-level prefix (`STATEMENT`, `ARCHITECTURE-BLOCKED`,
-    `VACUOUS`). Indicates the theorem STATEMENT is malformed and
-    needs reformulation, not more proof effort.
+def _has_statement_evidence(sorry: Dict[str, Any]) -> bool:
+    """Corroborating evidence that a target's STATEMENT is genuinely malformed —
+    something beyond a self-authored reason string (audit 2026-06-18, R7). Any of:
+      - a tag from {false-statement, counterexample, vacuous, likely-bug},
+      - statement_typechecks == False,
+      - an attempt logged with a counterexample (result/strategy mentions it).
+    Without this, a `STATEMENT:`/`VACUOUS:` reason does NOT exempt the target —
+    it stays attackable (keep trying), closing the self-service exit."""
+    tags = _normalize_tags(sorry)
+    if tags & {"false-statement", "counterexample", "vacuous", "likely-bug"}:
+        return True
+    if sorry.get("statement_typechecks") is False:
+        return True
+    for a in (sorry.get("attempt_history") or []):
+        if not isinstance(a, dict):
+            continue
+        blob = (str(a.get("result", "")) + " " + str(a.get("strategy", ""))).lower()
+        if "counterexample" in blob or "disprov" in blob:
+            return True
+    return False
 
-    Permanent + fatigued classes win over this — they're stronger
-    handles. A statement-finding is still attackable in principle
-    (via reformulation), just not via the autonomous-loop's proof
-    effort path.
+
+def is_statement_finding(sorry: Dict[str, Any]) -> bool:
+    """True if the latest failed attempt's reason begins with a statement-level
+    prefix (`STATEMENT`, `ARCHITECTURE-BLOCKED`, `VACUOUS`) AND there is
+    corroborating evidence the statement is genuinely malformed.
+
+    The evidence requirement (R7) closes the self-service exit the 2026-06-18
+    audit found: a bare `--reason "STATEMENT: ..."` used to remove a target from
+    the RED/keep-trying pool with zero verification. Now a reformulation claim
+    must be backed by a counterexample / false-statement tag / failed
+    elaboration — otherwise the target stays attackable.
+
+    Permanent + fatigued classes win over this — they're stronger handles.
     """
     if is_permanent(sorry):
         return False  # permanent wins
@@ -135,7 +159,9 @@ def is_statement_finding(sorry: Dict[str, Any]) -> bool:
     reason = _latest_fail_reason(sorry).lower()
     if not reason:
         return False
-    return any(reason.startswith(p) for p in STATEMENT_FINDING_PREFIXES)
+    if not any(reason.startswith(p) for p in STATEMENT_FINDING_PREFIXES):
+        return False
+    return _has_statement_evidence(sorry)
 
 
 def classify(sorry: Dict[str, Any]) -> str:

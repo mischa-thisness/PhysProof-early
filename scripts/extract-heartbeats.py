@@ -75,6 +75,12 @@ DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
 # (e.g. "2026-05-29 18:03 · session 575 · ..."). Anchored to a preceding date
 # so it never grabs an unrelated HH:MM out of the prose body. Seconds optional.
 TIME_RE = re.compile(r"\d{4}-\d{2}-\d{2}[ T]+([012]?\d:[0-5]\d(?::[0-5]\d)?)")
+# Session number on the bold date-line ("... · session 668 · ..."). Surfaced
+# as its own field so the card head can show it; it is the ONE piece of the
+# bold date-line not already carried by date/time/title, so promoting it lets
+# us drop the whole redundant line from the displayed body (see
+# _strip_date_title_line).
+SESSION_RE = re.compile(r"session\s+(\d+)", re.IGNORECASE)
 HAIKU_RE = re.compile(r"<!--\s*haiku:\s*(.+?)\s*-->", re.IGNORECASE | re.DOTALL)
 SVG_RE = re.compile(r"<svg\b.*?</svg>", re.IGNORECASE | re.DOTALL)
 # Historical tri-level variant marker on the line preceding an <svg> block
@@ -123,7 +129,11 @@ def _title_from_block(header_tail: str, body: str) -> str:
     Prefer the trailing clause of the bold date/title line; fall back to the
     inline header tail (after the number), else empty.
     """
-    # First non-empty bold line in the body that carries a date.
+    # The bold date/title line. A few legacy entries (e.g. #251) front a bare
+    # ``**date time**`` stamp above the real title line, so prefer the first
+    # bold-date line that actually carries a title separator before falling
+    # back to the first bold-date line at all.
+    fallback = None
     for line in body.splitlines():
         s = line.strip()
         if s.startswith("**") and DATE_RE.search(s):
@@ -131,8 +141,11 @@ def _title_from_block(header_tail: str, body: str) -> str:
             # take the clause after the last em-dash / middot if present
             for sep in ("—", " · ", " | "):
                 if sep in inner:
-                    inner = inner.split(sep)[-1].strip()
-            return inner
+                    return inner.split(sep)[-1].strip()
+            if fallback is None:
+                fallback = inner
+    if fallback is not None:
+        return fallback
     # fall back to inline header tail (strip leading comma/colon/middot)
     t = header_tail.strip().lstrip(",:·—-").strip()
     return t
@@ -147,6 +160,52 @@ def _time_from_block(body: str) -> str:
     """Time-of-day (HH:MM[:SS]) attached to the entry's date, or '' if none."""
     m = TIME_RE.search(body)
     return m.group(1) if m else ""
+
+
+def _session_from_block(body: str) -> str:
+    """Session number off the bold date-line, or '' if none.
+
+    Anchored to the bold date-line(s) — the same lines _title_from_block reads
+    — so a prose mention of "session N" deeper in the body can never override
+    it. Scans the leading bold-date run (entries like #251 front a bare
+    timestamp above the line that carries the session) and returns the first
+    session it finds there.
+    """
+    for line in body.splitlines():
+        s = line.strip()
+        if s.startswith("**") and DATE_RE.search(s):
+            m = SESSION_RE.search(s)
+            if m:
+                return m.group(1)
+        elif s:
+            break  # left the leading bold-date run; stop before the prose
+    return ""
+
+
+def _strip_date_title_line(body: str) -> str:
+    """Drop the leading bold ``**date time · session N · title**`` line(s).
+
+    That line duplicates the card head (date/time), the structured title, and
+    the session field — all rendered separately — so rendering it inside the
+    body repeated the title verbatim under itself (heartbeat #373). Only the
+    LEADING run is removed: blank lines and bold lines carrying a date at the
+    very top of the entry, stopping at the first real prose line. A couple of
+    early entries (e.g. #251) front a bare ``**date time**`` stamp above the
+    full title line — both go. Any bold-date line buried deeper in the prose
+    is preserved.
+    """
+    lines = body.splitlines()
+    i = 0
+    while i < len(lines):
+        s = lines[i].strip()
+        if not s:
+            i += 1
+            continue
+        if s.startswith("**") and DATE_RE.search(s):
+            i += 1
+            continue
+        break
+    return "\n".join(lines[i:])
 
 
 def _authorship(body: str) -> str:
@@ -178,6 +237,10 @@ def parse(text: str) -> list[dict]:
             haiku = re.sub(r"\s*/\s*", " / ", haiku_m.group(1).strip())
         # strip the haiku comment out of the displayed body
         body_no_svg = HAIKU_RE.sub("", body_no_svg)
+        # drop the bold date/title line — date, time, session and title all
+        # render from their own structured fields, so leaving it in the body
+        # repeated the title under itself on every card.
+        body_no_svg = _strip_date_title_line(body_no_svg)
 
         entry = {
             "n": int(label),
@@ -185,6 +248,7 @@ def parse(text: str) -> list[dict]:
             "subagent": subagent,
             "date": _date_from_block(block),
             "time": _time_from_block(block),
+            "session": _session_from_block(block),
             "title": _title_from_block(header_tail, block),
             "authorship": _authorship(block),
             "body_md": body_no_svg.strip(),
@@ -207,7 +271,8 @@ def build(text: str) -> dict:
         "latest_label": latest["label"] if latest else None,
         "latest": {
             "n": latest["n"], "label": latest["label"], "date": latest["date"],
-            "time": latest["time"], "title": latest["title"], "haiku": latest["haiku"],
+            "time": latest["time"], "session": latest["session"],
+            "title": latest["title"], "haiku": latest["haiku"],
         } if latest else None,
         "entries": entries,
     }

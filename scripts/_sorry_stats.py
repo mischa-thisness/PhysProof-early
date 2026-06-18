@@ -4,7 +4,10 @@
 Canonical semantics (mirrors scripts/sorry-scan.sh's db['stats'] block and
 what scripts/update-sorry.py has always written):
 
-  total       = number of OPEN entries (status not in done/vacuous)
+  total       = number of OPEN entries (status not in done/vacuous/permanent)
+  permanent   = permanent-by-design paper admissions (intentional open gaps —
+                NOT open work; tracked separately so `total` is the honest
+                count of sorrys we are actually trying to close)
   done        = PRESENT genuine done — status == 'done' AND not entry['vacuous']
                 AND the declaration still exists as a proof in the tree
                 (entry['provenance'] in present/unverifiable). This is the honest
@@ -34,7 +37,11 @@ def recount_stats(db: dict) -> dict:
     re-added AFTER calling this.
     """
     sorrys = db.get('sorrys', [])
-    open_entries = [s for s in sorrys if s.get('status') not in ('done', 'vacuous')]
+    # 'permanent' = a permanent-by-design paper admission (HonestGaps / ChiangTest /
+    # CompressionIntelligence / aware-sun §8). It is an intentional open gap, NOT open
+    # work to be closed, so it is excluded from the `total` (open) headline and tracked
+    # in its own count. This is the honest open-sorry number (audit 2026-06-18).
+    open_entries = [s for s in sorrys if s.get('status') not in ('done', 'vacuous', 'permanent')]
     done_entries = [s for s in sorrys if s.get('status') == 'done']
     vacuous_entries = [s for s in done_entries if s.get('vacuous')]
     genuine_done = [s for s in done_entries if not s.get('vacuous')]
@@ -64,6 +71,7 @@ def recount_stats(db: dict) -> dict:
         'ready': len([s for s in sorrys if s.get('status') in ('open', 'ready')]),
         'blocked': len([s for s in sorrys if s.get('status') == 'blocked']),
         'stuck': len([s for s in sorrys if s.get('status') == 'stuck']),
+        'permanent': len([s for s in sorrys if s.get('status') == 'permanent']),
         'in_progress': len([s for s in sorrys if s.get('status') == 'in-progress']),
         'phases': old_stats.get('phases', {}),
     }

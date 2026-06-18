@@ -56,6 +56,8 @@ STRATEGY_FAMILIES = {
     "decomposition": "Decomposition",
     "alt": "Alternative strategy",
     "parallel": "Parallel dispatch (make prove)",
+    "brute": "Brute-force tactic sweep (brute-prove.py)",
+    "axle": "AXLE oracle (sorry2lemma / disprove / repair)",
     "verification": "Statement verification",
 }
 
@@ -65,8 +67,17 @@ LADDER_ORDER = [
     "decomposition",
     "alt",
     "parallel",
+    "brute",
+    "axle",
     "verification",
 ]
+
+# Families that count as a GENUINE proof attempt (advance the proof). A target
+# can NOT earn a non-RED verdict without at least one of these — a pile of
+# `verification:` re-classifications is diligence, not an attack (audit
+# 2026-06-18, R7). `verification` and `legacy` are deliberately excluded.
+PROOF_FAMILIES = {"mathlib-lookup", "direct", "decomposition", "alt",
+                  "parallel", "brute", "axle"}
 
 PROBE_PREFIX = "probe:"
 POSTMORTEM_MARKER = "POSTMORTEM"
@@ -134,6 +145,7 @@ def extract_stats(sorry: dict) -> dict[str, Any]:
 
     stats: dict[str, Any] = {
         "attempts": 0,
+        "real_attempts": 0,
         "distinct_families": 0,
         "families_hit": set(),
         "probes": 0,
@@ -175,6 +187,8 @@ def extract_stats(sorry: dict) -> dict[str, Any]:
         if fam:
             stats["families_hit"].add(fam)
             stats["family_counts"][fam] += 1
+            if fam in PROOF_FAMILIES:
+                stats["real_attempts"] += 1
             if fam == "mathlib-lookup":
                 stats["mathlib_searches"] += 1
             if fam in LADDER_ORDER:
@@ -210,6 +224,13 @@ def verdict(stats: dict[str, Any]) -> tuple[str, list[str]]:
         unmet.append(
             f"counterexample attempts {stats['counterexample_attempts']}/{MIN_COUNTEREXAMPLE_ATTEMPTS}"
         )
+
+    # Hard override (audit 2026-06-18, R7): zero GENUINE proof attempts ⇒ RED,
+    # no matter how many verification/probe/postmortem entries were logged. You
+    # cannot escape "keep trying" without having actually tried to prove it.
+    if stats.get("real_attempts", 0) == 0:
+        return "RED", (["0 genuine proof attempts (only verification/probe/postmortem "
+                        "logged — these don't count toward the floor)"] + unmet)
 
     # Verdict:
     # RED   = < half of thresholds met
@@ -552,8 +573,12 @@ def cmd_write_json(args: argparse.Namespace, db: dict) -> int:
             "tags": s.get("tags") or [],
             "class": target_class,
             "verdict": effective_verdict,
-            "raw_verdict": v,  # kept for debugging / dashboard legacy readers
+            # raw_verdict mirrors the effective verdict for non-attackable targets
+            # so a legacy reader filtering `raw_verdict == 'RED'` can never resurface
+            # a permanent admission as a "keep trying" target (audit 2026-06-18).
+            "raw_verdict": v if target_class == "attackable" else effective_verdict,
             "attempts": stats["attempts"],
+            "real_attempts": stats.get("real_attempts", 0),
             "distinct_families": stats["distinct_families"],
             "probes": stats["probes"],
             "mathlib_searches": stats["mathlib_searches"],
@@ -580,7 +605,10 @@ def cmd_write_json(args: argparse.Namespace, db: dict) -> int:
             "counterexample_attempts": MIN_COUNTEREXAMPLE_ATTEMPTS,
         },
         "counts": {
-            "total_open": len(sorrys),
+            # total_open counts only NON-permanent entries — permanent-by-design
+            # admissions are intentional open gaps, not open work to be closed
+            # (audit 2026-06-18). total_attackable is the real persistence metric.
+            "total_open": sum(1 for t in per_target if t["class"] != "permanent"),
             "total_attackable": by_class.get("attackable", 0),
             "total_fatigued_blocker": by_class.get("fatigued_blocker", 0),
             "total_permanent": by_class.get("permanent", 0),

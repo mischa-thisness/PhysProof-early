@@ -535,6 +535,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .hb-card-n { font-size: 10.5px; font-weight: 700; color: var(--accent); }
 .hb-card-latest .hb-card-n { color: var(--cyan); }
 .hb-card-date { font-size: 9px; color: var(--text3); font-variant-numeric: tabular-nums; }
+.hb-card-session { font-size: 9px; color: var(--text3); font-variant-numeric: tabular-nums; }
 .hb-card-title { font-size: 11px; font-weight: 600; color: var(--text); line-height: 1.4; margin-bottom: 4px; }
 .hb-card-haiku { font-size: 10px; font-style: italic; color: var(--cyan); margin-bottom: 6px; }
 .hb-card-svg { background: var(--bg); border-radius: 4px; padding: 6px; margin: 6px 0; overflow-x: auto; max-width: 100%; }

@@ -13739,7 +13739,8 @@ function renderHeartbeatCardHTML(e, isFirst) {
   var when = e.date ? (esc(e.date) + (e.time ? ' · ' + esc(e.time) : ''))
                     : (e.time ? esc(e.time) : '');
   var head = '<div class="hb-card-head"><span class="hb-card-n">#' + esc(e.label || String(e.n)) + '</span>'
-    + (when ? '<span class="hb-card-date">' + when + '</span>' : '') + '</div>';
+    + (when ? '<span class="hb-card-date">' + when + '</span>' : '')
+    + (e.session ? '<span class="hb-card-session">session ' + esc(e.session) + '</span>' : '') + '</div>';
   var title = e.title ? '<div class="hb-card-title">' + esc(e.title) + '</div>' : '';
   var haiku = (isFirst && e.haiku) ? '<div class="hb-card-haiku">' + esc(e.haiku) + '</div>' : '';
   var svg = hbSvgHtml(e);

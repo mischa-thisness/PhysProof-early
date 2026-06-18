@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-18T08:18:07-06:00 -->
+<!-- Last updated: 2026-06-18T09:58:38-06:00 -->
 
 ## Current Project State
 
@@ -325,13 +325,13 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 23
+- Open: 12
 - Done: 677 (genuine proofs, provenance-verified)
 - Done (historical): 812 — 135 excluded as stale: 106 vanished, 24 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 1 (trivial/True — not real proofs)
 - Ready: 12
 - Blocked: 0
-- Stuck: 11
+- Stuck: 0
 
 ### Recently Proven
 - `hilbertSchmidt_isCompact` — session 649
@@ -348,14 +348,12 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       668 sessions
+       669 sessions
 
 ### Next Priority
-- Do not re-swing the indicator level (done) or the phantoms (`haagKastler`
-  PEmpty.elim; `horizontalLift` charter-Layer-7 FATIGUED).
-- **General-`f` additivity-in-`y`**: with the integral parallelogram law (B3) and
-  the quadratic homogeneity (`integral_scalarPVMMeasure_smul`) both now in hand,
-  the Jordan–von Neumann argument has its two analytic inputs. The residual is the
-  JvN bookkeeping (real polarisation additive from the parallelogram, then ℝ- then
-  ℂ-homogeneity by a density/continuity step). Multi-session; the residual is the
-- …(truncated — see latest journal)
+- Run the new loop for real: `make rot` → `make brute TARGET=horizontalLift_exists_unconditional`
+  (the never-genuinely-attempted target), logging real `brute:`/`direct:` attempts.
+- Watch for the RED-rot gate firing on a genuine proof session and confirm it
+  reads as a useful nudge, not noise; tune the touched-proof predicate if needed.
+- Consider extending the tactic ladder (e.g. `gcongr`, `bound`, combinator sweeps)
+  once we see which closing tactics land on the easy tail.

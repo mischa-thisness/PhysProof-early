@@ -716,6 +716,23 @@ else
 	@bash scripts/parallel-prove.sh $(TARGET)
 endif
 
+# Real brute-force engine (R5b): in-process Lean tactic sweep + AXLE + parallel.
+# `make brute TARGET=X` sweeps closing tactics (reverts); add APPLY=1 to keep a win.
+brute:
+ifndef TARGET
+	@echo "Usage: make brute TARGET=<name> [APPLY=1] [ONLY=rfl,simp,decide] [AXLE=1] [PAR=1]"
+	@echo "  Most-neglected target (run this):"
+	@python3 scripts/effort-rot.py --briefing 2>/dev/null | head -2
+else
+	@python3 scripts/brute-prove.py "$(TARGET)" \
+		$(if $(APPLY),--apply,) $(if $(ONLY),--only $(ONLY),) \
+		$(if $(AXLE),--axle,) $(if $(PAR),--parallel,)
+endif
+
+# The most-neglected attackable RED target (never-give-up rot detector, R2).
+rot:
+	@python3 scripts/effort-rot.py $(if $(JSON),--json,)
+
 watch:
 ifndef F
 	$(error Usage: make watch F=Analysis.UnboundedOperator.PVMIntegration)

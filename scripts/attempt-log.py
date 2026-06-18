@@ -29,6 +29,30 @@ SORRY_DB = PROJECT_DIR / '.sorry-db'
 SORRY_DB_LOCK = PROJECT_DIR / '.sorry-db.lock'
 
 
+# Strategy prefixes that represent a GENUINE proof attempt (one that tries to
+# advance the proof), vs bail/meta steps that do NOT — re-verifying the
+# statement, writing a post-mortem, reclassifying/reopening. The STALENESS clock
+# (effort-rot.py) only resets on a real attempt: the 2026-06-18 audit found the
+# RED-12 were kept looking "fresh" by `verification:`/POSTMORTEM bail entries
+# ("surrender dressed as diligence"). We err toward calling an attempt a bail —
+# a target wrongly judged stale just keeps getting offered, which is the goal.
+REAL_ATTEMPT_PREFIXES = ('mathlib-lookup', 'direct', 'decomposition',
+                         'alt', 'alternative', 'parallel', 'brute', 'axle')
+BAIL_ATTEMPT_MARKERS = ('postmortem', 'verification', 'restate', 'reclassif',
+                        'reopen', 'classify')
+
+
+def is_real_proof_attempt(strategy, result=None):
+    """True iff this logged attempt is a genuine proof attempt (resets the
+    staleness clock). A `verification:`/POSTMORTEM/reclassify entry is diligence,
+    not an attack, and must NOT make a neglected target look freshly-worked."""
+    s = (strategy or '').strip().lower()
+    if any(m in s for m in BAIL_ATTEMPT_MARKERS):
+        return False
+    head = s.split(':', 1)[0]
+    return head in REAL_ATTEMPT_PREFIXES
+
+
 def load_db():
     with open(SORRY_DB) as f:
         return json.load(f)
@@ -219,6 +243,17 @@ def main():
         sorry['attempts'] = len(sorry['attempt_history'])
         sorry['last_attempt'] = attempt['timestamp']
         sorry['last_attempt_notes'] = f"[{args.result}] {args.strategy}: {args.reason or 'no reason'}"
+
+        # ── Session provenance for the rot detector (audit 2026-06-18, R2) ──
+        # last_attempt_session: any attempt. last_real_attempt_session: only a
+        # genuine proof attempt — so a `verification:`/POSTMORTEM bail can never
+        # silently reset the staleness clock on a neglected target.
+        sess = attempt['session']
+        if isinstance(sess, int) and sess > 0:
+            sorry['last_attempt_session'] = max(sess, sorry.get('last_attempt_session') or 0)
+            if is_real_proof_attempt(args.strategy, args.result):
+                sorry['last_real_attempt_session'] = max(
+                    sess, sorry.get('last_real_attempt_session') or 0)
 
         db['sorrys'][idx] = sorry
         save_db(db)

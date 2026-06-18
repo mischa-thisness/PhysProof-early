@@ -33,10 +33,10 @@ TRIAGE_DB = os.path.join(PROJECT_DIR, ".triage-report.json")
 OUTPUT_PATH = os.path.join(PROJECT_DIR, ".priority-ranking.json")
 HEATMAP_PATH = os.path.join(PROJECT_DIR, ".contagion-heatmap.json")
 
-DIFFICULTY_SCORES = {
-    'trivial': 1, 'easy': 2, 'medium': 3,
-    'hard': 5, 'very-hard': 8, 'unknown': 4,
-}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _persistence_score as _ps  # canonical never-give-up base score (audit 2026-06-18)
+
+DIFFICULTY_SCORES = _ps.DIFFICULTY_SCORES
 
 
 def load_json(path):
@@ -99,16 +99,15 @@ def estimate_cascade(name, sorry_db, poison_sources):
 
 
 def score_target(sorry_entry, poison_sources, poisoned_targets,
-                 sketch_progress, triage_verdicts, sorry_db):
+                 sketch_progress, triage_verdicts, sorry_db, cur_session=0):
     """Enhanced scoring with contagion awareness."""
     name = sorry_entry.get('decl_name', sorry_entry.get('name', ''))
     kind = sorry_entry.get('kind', '')
-    blocks = len(sorry_entry.get('blocks', []))
-    diff = DIFFICULTY_SCORES.get(sorry_entry.get('difficulty', 'unknown'), 4)
-    attempts = sorry_entry.get('attempts', 0)
 
-    # Base score (compatible with next-target.py)
-    base = blocks * 10 - diff * 3 - attempts * 2
+    # Base score: canonical never-give-up formula (shared with next-target.py via
+    # _persistence_score). Under-invested + stale + hard targets rank UP, not down
+    # (audit 2026-06-18 — the old `- attempts*2 - diff*3` buried the hard ones).
+    base = _ps.persistence_base(sorry_entry, cur_session)
 
     # ── INNOVATION: Contagion frontier bonus ──
     # Sorry'd definitions that ARE poison sources get massive bonus
@@ -239,10 +238,11 @@ def main():
     open_sorrys = [s for s in sorry_db.get('sorrys', [])
                    if s.get('status') in ('open', 'ready', 'stuck', 'blocked')]
 
+    cur_session = _ps.current_session(sorry_db)
     scored = []
     for sorry in open_sorrys:
         result = score_target(sorry, poison_sources, poisoned_targets,
-                              sketch_progress, triage_verdicts, sorry_db)
+                              sketch_progress, triage_verdicts, sorry_db, cur_session)
         scored.append(result)
 
     scored.sort(key=lambda x: -x['score'])

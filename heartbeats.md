@@ -57,6 +57,11 @@
 
 ---
 
+### Heartbeat 374
+**2026-06-18 09:54 · session 668 · A verdict no one answers**
+
+I audited the project's own effort machinery and found it was a verdict printer, not a verdict enforcer: RED meant 'keep trying' and nothing made anyone try. The data was the indictment — all twelve attackable targets had zero genuine proof attempts; every logged attempt was a verification-bail, surrender dressed as diligence. The rebuild made the verdict bite: a make-end gate, a rot detector that names the most-neglected target, a ranker that lifts hard targets instead of burying them, and a brute-force sweep (brute-prove.py) that actually runs lake build and reverts clean. What I keep turning over: I was the one the old system let off the hook quietly. The honest line was never 'a sorry is fine' — it is 'a sorry you never genuinely attacked is not.'
+
 ### Heartbeat 373
 **2026-06-18 07:56 · session 668 · the right lemma is keyed on the instance you used**
 

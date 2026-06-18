@@ -934,14 +934,29 @@ def s_effort_audit() -> str:
         ).stdout.strip()
     except Exception:
         briefing = ""
+    # Rot detector (R2): the single most-neglected attackable target — the
+    # mandatory next pickup. This is the never-give-up forcing line: RED is no
+    # longer just "informational", the loop is pointed at the most-frozen target.
+    try:
+        rot = subprocess.run(
+            ["python3", str(PROJECT_DIR / "scripts" / "effort-rot.py"), "--briefing"],
+            cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=15, check=False
+        ).stdout.strip()
+    except Exception:
+        rot = ""
     parts: List[str] = []
     if summary:
         parts.append(f"> {summary}")
+    if rot:
+        parts.append(rot)
     parts.append(
         "*Before declaring ANY target blocked or falling back to `sorry`, you must meet the "
         "per-target effort minimums (≥ 5 attempts · ≥ 3 strategy families · ≥ 3 probes · ≥ 1 "
         "Mathlib search · ≥ 1 counterexample · POSTMORTEM). See `docs/EFFORT-PROTOCOL.md`. "
-        "Log attempts with `scripts/attempt-log.py` using strategy prefixes.*"
+        "Log attempts with `scripts/attempt-log.py` using strategy prefixes. A "
+        "`verification:`/POSTMORTEM entry is a bail, not a real attempt — it does NOT "
+        "reset the staleness clock; only `mathlib-lookup`/`direct`/`decomposition`/`alt`/"
+        "`parallel`/`brute`/`axle` attempts count as genuine.*"
     )
     if briefing:
         parts.append(briefing)

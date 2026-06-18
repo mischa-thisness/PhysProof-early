@@ -373,7 +373,7 @@ YOUR STRATEGY: Decomposition into sub-lemmas. Log attempts as 'parallel:decompos
 5. Report which sub-goals are proved and which remain
 6. REQUIRED: log your attempt via attempt-log.py with strategy 'parallel:decomposition:<which-decomposition>'${HOT_CLAUSE_3}"
 
-echo "Launching 3 parallel agents in worktrees..."
+echo "Preparing 3 parallel agent prompts (this script does NOT launch agents itself)..."
 echo "  Agent 1: Mathlib search + automation"
 echo "  Agent 2: Manual tactic proof"
 echo "  Agent 3: Decomposition into sub-lemmas"
@@ -398,17 +398,14 @@ echo "  claude --prompt \"\$(cat $PROMPT_DIR/agent1.txt)\" &"
 echo "  claude --prompt \"\$(cat $PROMPT_DIR/agent2.txt)\" &"
 echo "  claude --prompt \"\$(cat $PROMPT_DIR/agent3.txt)\" &"
 
-# ── Effort-Protocol dispatch log ──
-# Record that `make prove` was invoked for this target. Each agent will also
-# log its own attempt after completing; this dispatch entry credits the
-# parallel:dispatch ladder step (5) even if agents crash before finishing.
+# ── No dispatch credit here (audit 2026-06-18, R5a) ──
+# This script only PREPARES prompt files; it launches no agents. Logging a
+# `parallel:dispatch` attempt here was false effort credit — it advanced the
+# ladder to step 5 for work that never ran (the RED-12 showed parallel-family
+# count 0 despite "dispatches"). The dispatch attempt is now logged by the
+# REAL launcher (scripts/brute-prove.py / the loop's Agent dispatch, R5b) only
+# when agents actually run, and each agent still logs its own outcome.
 CURRENT_SESSION=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo 0)
-python3 scripts/attempt-log.py "$TARGET" \
-    --session "$CURRENT_SESSION" \
-    --strategy "parallel:make-prove-dispatched" \
-    --result partial \
-    --reason "Dispatched 3 parallel agents (mathlib-lookup / direct / decomposition). Each agent logs its own outcome." \
-    2>/dev/null || echo "(attempt-log failed — manual: python3 scripts/attempt-log.py $TARGET --session $CURRENT_SESSION --strategy 'parallel:make-prove-dispatched' --result partial --reason '...')"
 
-# Emit a dashboard event too
-bash scripts/emit.sh pipeline_step "parallel_prove_dispatch" "make prove TARGET=$TARGET: 3 agents dispatched" 2>/dev/null || true
+# Emit an honest dashboard event: prompts prepared, not agents dispatched.
+bash scripts/emit.sh pipeline_step "parallel_prove_prepared" "make prove TARGET=$TARGET: 3 agent prompts prepared in $PROMPT_DIR (launch via brute-prove.py or the Agent tool)" 2>/dev/null || true

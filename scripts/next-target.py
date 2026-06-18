@@ -32,10 +32,11 @@ import os
 import subprocess
 import time
 
-DIFFICULTY_SCORES = {
-    'trivial': 1, 'easy': 2, 'medium': 3,
-    'hard': 5, 'very-hard': 8, 'unknown': 4,
-}
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import _persistence_score as _ps  # canonical never-give-up base score (audit 2026-06-18)
+
+DIFFICULTY_SCORES = _ps.DIFFICULTY_SCORES
 
 
 def load_db():
@@ -147,17 +148,18 @@ def load_audit_data():
     return audit
 
 
-def score_sorry(s, audit=None):
-    """Score a sorry by impact. Higher = more impactful to work on."""
-    blocks = len(s.get('blocks', []))
-    diff = DIFFICULTY_SCORES.get(s.get('difficulty', 'unknown'), 4)
-    attempts = s.get('attempts', 0)
-    stuck = 5 if s.get('status') == 'stuck' else 0
+def score_sorry(s, audit=None, cur_session=0):
+    """Score a sorry by impact. Higher = more impactful to work on.
+
+    Base score comes from the canonical never-give-up formula (_persistence_score):
+    under-invested + stale + hard targets rank UP, not down. `cur_session` enables
+    the staleness term (pass current_session(db) from the caller)."""
     has_strategy = 2 if s.get('strategy') else 0
     is_def = s.get('kind', '') in ('def', 'structure', 'class', 'instance')
     def_bonus = 5 if is_def else 0
 
-    base = blocks * 10 - diff * 3 - attempts * 2 - stuck + has_strategy + def_bonus
+    base = _ps.persistence_base(s, cur_session,
+                                has_strategy_bonus=has_strategy, def_bonus=def_bonus)
 
     # ── Audit-informed bonuses ──
     audit_bonus = 0
@@ -271,6 +273,8 @@ def main():
     if args.all:
         valid_statuses.update({'stuck', 'blocked', 'in-progress'})
 
+    cur_session = _ps.current_session(db)
+
     targets = []
     for s in all_sorrys:
         status = s.get('status', 'open')
@@ -281,7 +285,7 @@ def main():
         if not check_unblocked(s, all_sorrys, node_status):
             continue
 
-        score, audit_tags = score_sorry(s, audit)
+        score, audit_tags = score_sorry(s, audit, cur_session)
         targets.append({
             'name': s['name'],
             'file': s['file'],

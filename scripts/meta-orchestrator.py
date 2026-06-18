@@ -292,9 +292,15 @@ def filter_targetable(sorry_db, priority_db, min_score=-100):
         validation_verdict = (validation.get('verdict') or
                               validation.get('status') or '').upper()
 
-        # Session 311: exhausted-target gate. If ≥ 3 consecutive parallel:*
-        # dispatches returned no proof, skip this target until attempt_history
-        # is manually revisited.
+        # Exhausted-target handling. Session 311 SKIPPED any target with ≥ 3
+        # consecutive empty parallel dispatches — a one-way give-up switch that
+        # permanently removed the HARDEST targets from the plan (no re-entry code
+        # ever existed; the "5-session cooldown" was prose only). The 2026-06-18
+        # never-give-up rebuild (R4) inverts this: ≥ 3 empty dispatches no longer
+        # excludes — it ESCALATES the strategy. The target stays in the plan with
+        # an escalation directive (switch approach: brute sweep / AXLE / decompose;
+        # do NOT repeat prior strategies). Giving up on a hard target is no longer
+        # an automatic outcome.
         empty_dispatches = consecutive_empty_dispatches(name, s)
         exhausted = empty_dispatches >= 3
 
@@ -308,11 +314,22 @@ def filter_targetable(sorry_db, priority_db, min_score=-100):
             skip_reason = f'triage: {verdict}'
         elif validation_verdict == 'LIKELY_BUG':
             skip_reason = f'statement-validation: LIKELY_BUG'
-        elif exhausted:
-            skip_reason = (f'exhausted: {empty_dispatches} consecutive empty '
-                           f'parallel dispatches — reclassify before retrying')
-        elif score < min_score:
+        elif score < min_score and not exhausted:
+            # Exhausted targets bypass the score floor — never let a hard,
+            # often-attempted target fall off the plan for being "low score".
             skip_reason = f'score {score} < {min_score}'
+
+        escalation_directive = ''
+        if exhausted:
+            escalation_directive = (
+                f"ESCALATE — this target has had {empty_dispatches} consecutive empty "
+                f"dispatches. Do NOT repeat prior strategies (run "
+                f"`python3 scripts/attempt-log.py {name} --show` first). Switch approach: "
+                f"(1) brute-force tactic sweep `python3 scripts/brute-prove.py {name}`; "
+                f"(2) AXLE `sorry2lemma`/`disprove`/`repair_proofs`; "
+                f"(3) decompose into named sub-lemmas. A GENUINE attempt is required — "
+                f"another `verification:`/POSTMORTEM reclassification is a bail and fails "
+                f"the never-give-up gate.")
 
         if skip_reason:
             skipped.append((name, skip_reason))
@@ -331,6 +348,8 @@ def filter_targetable(sorry_db, priority_db, min_score=-100):
                 'is_frontier': prio.get('is_frontier', False),
                 'attempt_count': len(s.get('attempt_history', [])),
                 'empty_dispatches': empty_dispatches,
+                'escalate': exhausted,
+                'escalation_directive': escalation_directive,
                 'validation_verdict': validation_verdict,
                 'validation_reason': validation.get('reason', ''),
                 'downstream': downstream,
@@ -411,6 +430,9 @@ def format_target_block(i, t, signals):
         f"difficulty: `{t['difficulty']}`  ·  score: {t['score']}"
     )
 
+    if t.get('escalate') and t.get('escalation_directive'):
+        # R4 — exhausted no longer means excluded; it means switch strategy.
+        lines.append(f"🔁 **{t['escalation_directive']}**")
     if t.get('strategy'):
         lines.append(f"Strategy hint: {t['strategy']}")
     if t.get('description'):
@@ -767,7 +789,10 @@ Running merges now would be noise — no real changes to land.
 1. **Skip the merge step.** There is nothing to merge — empty branches stay empty.
 2. **Write a dry-dispatch journal entry** capturing why this dispatch was fruitless.
 3. **Propose target re-assignment** for the next session based on the skip-reason clusters below.
-4. **Update `.sorry-db`** to mark exhausted targets for the 5-session cooldown (session-311 O2).
+4. **Escalate the strategy on repeatedly-dry targets** (never give up — R4): a target
+   with ≥ 3 dry dispatches is NOT parked. Next dispatch must use a DIFFERENT engine
+   (brute-force sweep `scripts/brute-prove.py`, AXLE `sorry2lemma`/`disprove`, or a
+   decomposition into named sub-lemmas), and/or split it into smaller sub-goals.
 
 ## SKIP-REASON BREAKDOWN
 {chr(10).join(skipped_summary_lines) if skipped_summary_lines else '  (no skip reasons recorded — agents may have crashed before reporting)'}
@@ -790,14 +815,19 @@ Look at the skip-reason clusters. For each cluster:
 - "Contagion / blocked_by" reasons → prove the upstream sorry FIRST; re-dispatch downstream next session
 - "Time exhausted" reasons → keep on deck; split into smaller sub-goals before next dispatch
 
-### 3. Mark exhausted targets (O2)
-For any target whose attempt_history now shows ≥ 3 consecutive `parallel:*` fails:
+### 3. Escalate repeatedly-dry targets (R4 — never give up)
+For any target whose attempt_history now shows ≥ 3 consecutive `parallel:*` fails,
+do NOT park it. The meta-orchestrator KEEPS it in the plan and tags it `escalate`
+with a directive to switch engines. Your job is to make sure the next dispatch
+actually changes approach. Record the escalation intent (not a bail):
 ```
 python3 scripts/attempt-log.py <name> --session $SESSION \\
-    --strategy "exhausted-gate" --result fail \\
-    --reason "marked exhausted — 3+ consecutive dry parallel dispatches; will re-enter pool in 5 sessions"
+    --strategy "decomposition:split-into-sub-lemmas" --result partial \\
+    --reason "≥3 dry parallel dispatches — escalating: prior strategies retired, next attempt uses <brute-sweep|AXLE|decomposition>"
 ```
-The meta-orchestrator's `filter_targetable` will then auto-exclude these targets.
+Note: `filter_targetable` no longer auto-excludes exhausted targets (the old
+one-way give-up switch is removed). A genuine new-engine attempt is required —
+a `verification:`/`exhausted-gate` bail does not satisfy the never-give-up gate.
 
 ### 4. Emit a retrospective event
 `bash scripts/emit.sh pivot dispatch_dry "meta-orchestrator: 0 proofs / {len(claims['agents'])} agents — re-assignment recommended"`

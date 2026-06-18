@@ -62,6 +62,52 @@ Effort check verdict:
 
 A RED verdict overrides any subjective sense that the target is blocked. If effort-check is RED, you have not earned the right to declare the sorry blocked. Spend the per-target token quota (see *Tokens-as-quota mindset* below) before bailing — the 5h reset countdown is irrelevant to the verdict.
 
+## Enforcement — these rules are BINDING, not advisory (2026-06-18 rebuild)
+
+The 2026-06-18 effort-procedure audit found the protocol was *descriptive*: it
+computed RED and nothing acted on it; the priority ranker actively buried hard
+targets; "brute force" launched nothing. Every attackable target had sat frozen
+with **zero genuine proof attempts**. The rebuild makes the directive — *keep
+trying the hard problems, never give up, try numerous variations, brute force if
+need be* — enforceable:
+
+1. **A genuine proof attempt is required to clear RED.** `verification:` /
+   `POSTMORTEM` / `probe:` entries are diligence, NOT attacks — they no longer
+   count toward the 5-attempt floor. A target with **0 real attempts is always
+   RED** (`effort-check.py`, `real_attempts` override), regardless of how many
+   bail entries it carries. Genuine families: `mathlib-lookup` · `direct` ·
+   `decomposition` · `alt` · `parallel` · `brute` · `axle`.
+
+2. **`make end` blocks on RED-rot** (`effort-session-audit.py`, R1). If a session
+   touched proof work but advanced **zero** attackable RED targets with a genuine
+   attempt, `make end` fails. Override only via `EFFORT_AUDIT_SKIP=1` (logs a feed
+   event; use sparingly). Pure non-proof sessions are exempt.
+
+3. **The most-neglected target is the default pickup** (`make rot` /
+   `effort-rot.py`, R2). PROOF-regime sessions and the briefing name the target
+   frozen longest since a *real* attempt. Attack it before opening new work.
+
+4. **The priority ranker rewards persistence** (`_persistence_score.py`, R3).
+   Under-invested + stale + hard targets rank UP, not down. (The old
+   `- attempts*2 - diff*3` "diminishing returns" formula is gone — it buried
+   exactly the targets we must grind.)
+
+5. **Exhausted means escalate, never exclude** (`meta-orchestrator.py`, R4). ≥3
+   dry dispatches no longer drops a target — it forces a DIFFERENT engine. A hard
+   target is never silently abandoned.
+
+6. **Brute force is real** (`scripts/brute-prove.py`, `make brute TARGET=X`, R5b).
+   An in-process tactic sweep (`rfl`/`simp`/`decide`/`omega`/`aesop`/`nlinarith`/…
+   each its own `lake build`, early-exit, always reverts; `APPLY=1` keeps a win),
+   plus AXLE (`sorry2lemma`/`disprove`/`repair_proofs`) and real parallel dispatch.
+   On a RED target that resists hand-proof, run `make brute` before bailing.
+
+7. **Bail must be earned.** A `STATEMENT`/`VACUOUS`-blocked reason exempts a
+   target from the pool ONLY with corroborating evidence (a committed
+   counterexample, `false-statement` tag, or failed elaboration) — a bare
+   self-authored reason string does not (`_sorry_classify.is_statement_finding`,
+   R7).
+
 ## Pre-attempt checklist (5 checks, 2–5 minutes)
 
 Run this before the first real proof attempt (expands CLAUDE.md §Statement Verification Protocol with the operational recipes below). It catches the 12% false-statement rate that killed sessions 148–153.
@@ -82,8 +128,9 @@ Escalate through structurally distinct approaches; let multiple strategies prove
 2. **Direct approach.** Whatever the statement most naturally suggests — induction, case analysis, unfold the definition, `simp`.
 3. **Decomposition.** Identify the 1–2 key lemmas your proof needs; stub them as `axiom` or `sorry`; check that the composition typechecks. If the decomposition works, now you have 1–2 easier sub-targets.
 4. **Alternative strategy.** Fundamentally different approach. If #2 was induction, try #4 as a direct construction. If #2 was bare `simp`, try `push_neg` + contradiction.
-5. **Parallel dispatch.** `make prove TARGET=<name>` — 3 agents try 3 strategies in parallel. First-wins. This kills single-strategy lock-in and gets structurally different proof attempts for free.
-6. **Statement verification (re-run).** If 1–5 all fail, the most likely explanation is the statement itself. Re-run the pre-attempt checklist with extra scrutiny. Consider whether the theorem needs restructuring (e.g., swap hypothesis for definition).
+5. **Brute-force sweep.** `make brute TARGET=<name>` — automated tactic sweep (`rfl`/`simp`/`decide`/`omega`/`aesop`/`nlinarith`/…), then AXLE (`sorry2lemma`/`disprove`) and parallel dispatch. This is the literal "brute force if need be" step. Cheap goals often fall here for free; `APPLY=1` keeps a winner.
+6. **Parallel dispatch.** `make prove TARGET=<name>` → launch 3 agents on 3 distinct strategies. First-wins; kills single-strategy lock-in.
+7. **Statement verification (re-run).** If 1–6 all fail, the most likely explanation is the statement itself. Re-run the pre-attempt checklist with extra scrutiny. Consider whether the theorem needs restructuring. NOTE: a verification re-run is NOT a proof attempt — it does not clear RED or reset the staleness clock. To exempt a target as a statement-finding you need corroborating evidence (a committed counterexample / `false-statement` tag), not just a `STATEMENT:` reason.
 7. **Mathlib-gap classification.** Only after 1–6 fail and no counterexample is found: formally classify as Mathlib-blocked. This requires naming the specific missing lemma (not "we need more analysis infrastructure" — a specific lemma name or signature).
 
 An attempt is logged **on the ladder step it belongs to**, not as a free-form narrative. Use:
@@ -185,7 +232,9 @@ If you're under the expected spend and thinking about bailing, **keep going**. I
 
 ## Integration with existing tooling
 
-- **`make prove TARGET=X`** — parallel strategy dispatch (session 192; session-311-upgraded). Use at ladder step 5. On hot targets (≥ 2 prior `parallel:*` failures), strategy diversity is strictly enforced: each of the 3 agents is assigned a strategy distinct from the other two's.
+- **`make brute TARGET=X`** — the REAL brute-force engine (`scripts/brute-prove.py`, 2026-06-18). In-process tactic sweep (`rfl`/`simp`/`simp_all`/`decide`/`omega`/`norm_num`/`tauto`/`ring`/`linarith`/`nlinarith`/`aesop`/…), each its own `lake build`, early-exit on the first that closes the goal; always reverts unless `APPLY=1`. `AXLE=1` also runs `sorry2lemma`/`disprove`; `PAR=1` also prepares parallel agents. Logs genuine `brute:`/`axle:` attempts that count toward the floor. **Run this on any RED target before bailing.**
+- **`make rot`** — the rot detector (`scripts/effort-rot.py`). Names the attackable target frozen longest since a *genuine* attempt. This is the default next pickup.
+- **`make prove TARGET=X`** — prepares 3 diverse-strategy agent prompts (`scripts/parallel-prove.sh`). NOTE: it does not launch agents itself — the loop/you launch them via the Agent tool. Use at ladder step 5.
 - **`make priority`** — contagion-aware target ranking (session 192). Use to choose what to invest in.
 - **`make triage`** — statement-level triage (session 192). Run before attempt on suspect targets.
 - **`make obligations TARGET=X`** — unified obligation extraction across 6 data stores. Use at ladder step 3.
