@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-18T20:11:12Z",
+  "generated_at": "2026-06-18T21:23:30Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -12,8 +12,8 @@
     "total_attackable": 12,
     "total_fatigued_blocker": 0,
     "total_permanent": 11,
-    "red": 12,
-    "yellow": 0,
+    "red": 11,
+    "yellow": 1,
     "green": 0,
     "zero_attempts": 1,
     "with_postmortem": 1
@@ -411,16 +411,16 @@
     {
       "name": "theorem horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1471,
+      "line": 1478,
       "status": "open",
       "difficulty": "unknown",
       "tags": [],
       "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 21,
-      "real_attempts": 19,
-      "distinct_families": 2,
+      "verdict": "YELLOW",
+      "raw_verdict": "YELLOW",
+      "attempts": 22,
+      "real_attempts": 20,
+      "distinct_families": 3,
       "probes": 0,
       "mathlib_searches": 0,
       "counterexample_attempts": 3,
@@ -429,16 +429,17 @@
       "family_counts": {
         "legacy": 1,
         "verification": 1,
-        "brute": 19
+        "brute": 19,
+        "decomposition": 1
       },
       "sessions_touched": [
         573,
         576,
         605,
-        670
+        670,
+        671
       ],
       "unmet": [
-        "strategy families 2/3",
         "probes 0/3",
         "mathlib searches 0/1"
       ]

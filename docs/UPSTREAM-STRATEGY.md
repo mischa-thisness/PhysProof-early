@@ -49,8 +49,12 @@ the missing Mathlib upstream (`"retires when Mathlib gains X"`).
 After the charter, retirement plans name **the in-house file +
 rough LOC + charter layer** where the work will live. The
 charter's Layer 1 (~360 LOC for Nelson essential self-adjointness)
-is canonical. Layer 4 (~600 LOC for ODE existence + equivariant
-patching) is the route for `horizontalLift_ode_existence`. Each
+is canonical. Layer 7 (Differential geometry / principal bundles,
+~600 LOC for ODE existence + equivariant patching) is the route for
+`horizontalLift_ode_existence` (the charter files all three
+`horizontalLift_ode_*` / `pathVelocity_const_coords` Picard-Lindelöf
+retirements under Layer 7, not Layer 4 — Layer 4 is the Gaussian-free-
+field measures). Each
 axiom's retirement is a build-queue item, not a wait-for-upstream
 item.
 

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-18T20:11:13.095581+00:00",
+  "generated": "2026-06-18T21:23:30.307402+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -1610,6 +1610,20 @@
         "mathlib_debt_limit_cluster_decomposition",
         "mathlib_debt_limit_temperedness",
         "transferMatrix_spectral_square_root_exists"
+      ]
+    },
+    {
+      "node_id": "horizontal_lift_picard",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "KillingFormNegativeDefinite.placeholder",
+        "compact_simple_classification",
+        "su_n_simply_connected_axiom"
       ]
     },
     {
@@ -4373,9 +4387,9 @@
       "4": 104,
       "5": 1
     },
-    "avg_trust_level": 2.37,
-    "nodes_total": 289,
+    "avg_trust_level": 2.39,
+    "nodes_total": 290,
     "nodes_at_level_0_1": 170,
-    "nodes_at_level_3_plus": 106
+    "nodes_at_level_3_plus": 107
   }
 }

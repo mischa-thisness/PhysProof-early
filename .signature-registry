@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-18T14:10:59.395898",
+  "generated": "2026-06-18T15:23:16.533244",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -24451,7 +24451,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::horizontalLift_exists_unconditional": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1471,
+      "line": 1478,
       "name": "horizontalLift_exists_unconditional",
       "kind": "theorem",
       "signature": "theorem horizontalLift_exists_unconditional {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : \u2203 (hp : HorizontalPath \u03c9 \u03b3), hp.lift \u27e80, by norm_num\u27e9 = p\u2080",
@@ -24459,7 +24459,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::horizontalLift_unique": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1493,
+      "line": 1500,
       "name": "horizontalLift_unique",
       "kind": "theorem",
       "signature": "theorem horizontalLift_unique {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hp\u2081 hp\u2082 : HorizontalPath \u03c9 \u03b3) (h_start : hp\u2081.lift \u27e80, by norm_num\u27e9 = hp\u2082.lift \u27e80, by norm_num\u27e9) : \u2200 t, hp\u2081.lift t = hp\u2082.lift t",
@@ -24467,7 +24467,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1524,
+      "line": 1531,
       "name": "parallelTransport",
       "kind": "def",
       "signature": "noncomputable def parallelTransport {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : P",
@@ -24475,7 +24475,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport_fiber": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1534,
+      "line": 1541,
       "name": "parallelTransport_fiber",
       "kind": "theorem",
       "signature": "theorem parallelTransport_fiber {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : PB.proj (parallelTransport \u03c9 \u03b3 p\u2080 hp\u2080) = \u03b3 \u27e81, by norm_num\u27e9",
@@ -24483,7 +24483,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport_same_fiber": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1547,
+      "line": 1554,
       "name": "parallelTransport_same_fiber",
       "kind": "theorem",
       "signature": "theorem parallelTransport_same_fiber {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hloop : \u03b3 \u27e80, by norm_num\u27e9 = \u03b3 \u27e81, by norm_num\u27e9) (p : P) (hp : PB.proj p = \u03b3 \u27e80, by norm_num\u27e9) : PB.proj p = PB.proj (parallelTransport \u03c9 \u03b3 p hp)",
@@ -24491,7 +24491,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomy": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1577,
+      "line": 1584,
       "name": "holonomy",
       "kind": "def",
       "signature": "noncomputable def holonomy {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hloop : \u03b3 \u27e80, by norm_num\u27e9 = \u03b3 \u27e81, by norm_num\u27e9) (p : P) (hp : PB.proj p = \u03b3 \u27e80, by norm_num\u27e9) : G",
@@ -24499,7 +24499,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomy_spec": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1589,
+      "line": 1596,
       "name": "holonomy_spec",
       "kind": "theorem",
       "signature": "theorem holonomy_spec {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hloop : \u03b3 \u27e80, by norm_num\u27e9 = \u03b3 \u27e81, by norm_num\u27e9) (p : P) (hp : PB.proj p = \u03b3 \u27e80, by norm_num\u27e9) : (holonomy \u03c9 \u03b3 hloop p hp) \u2022 p = parallelTransport \u03c9 \u03b3 p hp",
@@ -24507,7 +24507,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomyGroup": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1605,
+      "line": 1612,
       "name": "holonomyGroup",
       "kind": "def",
       "signature": "def holonomyGroup {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (p : P) : Set G",
@@ -24515,7 +24515,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport_const_loop": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1626,
+      "line": 1633,
       "name": "parallelTransport_const_loop",
       "kind": "theorem",
       "signature": "theorem parallelTransport_const_loop {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (p : P) : parallelTransport \u03c9 (fun _ => PB.proj p) p rfl = p",
@@ -24523,7 +24523,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomyGroup_one_mem": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1664,
+      "line": 1671,
       "name": "holonomyGroup_one_mem",
       "kind": "theorem",
       "signature": "theorem holonomyGroup_one_mem {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (p : P) : (1 : G) \u2208 holonomyGroup \u03c9 p",
@@ -25832,6 +25832,62 @@
       "kind": "theorem",
       "signature": "theorem gribov_no_global_gauge (\u03c4 : TopologicalSpace (ConnectionForm G P M PB)) (hG : \u00ac \u2200 (g h : G), g * h = h * g) : \u00ac \u2203 (S : Set (ConnectionForm G P M PB)), IsContinuousGaugeSlice \u03c4 S",
       "hash": "143094bc5a713a3f"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::TrivConnectionData": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 97,
+      "name": "TrivConnectionData",
+      "kind": "structure",
+      "signature": "structure TrivConnectionData (B E : Type*) [NormedAddCommGroup B] [NormedSpace \u211d B] [NormedAddCommGroup E] [NormedSpace \u211d E] where /",
+      "hash": "67242d11227496e6"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::liftField": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 111,
+      "name": "liftField",
+      "kind": "def",
+      "signature": "noncomputable def liftField (D : TrivConnectionData B E) : \u211d \u2192 E \u2192 E := fun t g => -(D.gaugePotential (D.basePath t) (D.baseVel t) g) /",
+      "hash": "0c8e0a7272e86477"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::connFormApply": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 118,
+      "name": "connFormApply",
+      "kind": "def",
+      "signature": "noncomputable def connFormApply (D : TrivConnectionData B E) (b : B) (g : E) (vb : B) (vg : E) : E",
+      "hash": "e1a6d35d9b462609"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::connFormApply_liftField": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 130,
+      "name": "connFormApply_liftField",
+      "kind": "theorem",
+      "signature": "theorem connFormApply_liftField (D : TrivConnectionData B E) (t : \u211d) (g : E) : D.connFormApply (D.basePath t) g (D.baseVel t) (D.liftField t g) = 0",
+      "hash": "f4571cb899d0ce5b"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::connFormApply_eq_zero_iff": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 138,
+      "name": "connFormApply_eq_zero_iff",
+      "kind": "theorem",
+      "signature": "theorem connFormApply_eq_zero_iff (D : TrivConnectionData B E) (t : \u211d) (g v : E) : D.connFormApply (D.basePath t) g (D.baseVel t) v = 0 \u2194 v = D.liftField t g",
+      "hash": "c8e63aac45641785"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::horizontalLift_chartLocal_of_picardLindelof": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 174,
+      "name": "horizontalLift_chartLocal_of_picardLindelof",
+      "kind": "theorem",
+      "signature": "theorem horizontalLift_chartLocal_of_picardLindelof [CompleteSpace E] (D : TrivConnectionData B E) (g\u2080 : E) (a L K : \u211d\u22650) (hPL : IsPicardLindelof D.liftField (\u27e8(0 : \u211d), by norm_num\u27e9 : Set.Icc (0 : \u211d) 1) g\u2080 a 0 L K) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (D.liftField t (g t)) (Set.Icc (0 : \u211d) 1) t) \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, \u2200 v : E, HasDerivWithinAt g v (Set.Icc (0 : \u211d) 1) t \u2192 D.connFormApply (D.basePath t) (g t) (D.baseVel t) v = 0)",
+      "hash": "db171d7368b82a70"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::flatHorizontalLift_constDrift_exists": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 212,
+      "name": "flatHorizontalLift_constDrift_exists",
+      "kind": "theorem",
+      "signature": "theorem flatHorizontalLift_constDrift_exists [CompleteSpace E] (g\u2080 v : E) (hv : \u2016v\u2016 \u2264 1) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g v (Set.Icc (0 : \u211d) 1) t",
+      "hash": "26a5c3bb458bc073"
     },
     "PhysProof/Geometry/FiberBundle/KillingForm.lean::T3": {
       "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",

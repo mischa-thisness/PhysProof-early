@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-18T12:31:05.829221",
+  "generated": "2026-06-18T14:55:20.239475",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -18348,9 +18348,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 3,
-      "last_attempt": "2026-06-03T11:23:43.761900",
-      "last_attempt_notes": "[fail] verification:re-verify-statement-and-classify: s605 briefing ranked this #1 'attackable'. Re-ran statement verification (read def Connection.lean:1471 + the 2 prior postmortems s573/s576): confirmed genuinely-blocked, NOT vacuous (constant-gamma antecedent is inhabitable, so softening=fraud), NOT provable-as-stated \u2014 pathVelocity_coords is Classical.choose-opaque for non-constant paths so is_horizontal is unreachable; the only vanishing lever (connectionForm_apply_zero) fires only on zero-coord velocity, and covers forces non-constant sigma for non-constant gamma. Did NOT re-attack: per Effort-Protocol scope, charter-layer fatigued blockers stay off the RED ladder (already well-invested, 2 postmortems). Named referent: charter Layer 7 manifold-valued Picard-Lindelof + flow extension over [0,1] + equivariant patching (~900 LOC). Redirected to build-queue #1 and landed diagOnBasis (abstract Hilbert-basis diagonal operator, bounded layer) instead. Next session: do not re-attempt until Layer 7 lands.",
+      "attempts": 23,
+      "last_attempt": "2026-06-18T12:37:59.564443",
+      "last_attempt_notes": "[fail] POSTMORTEM: s670 \u2014 FIRST genuine proof attempt this target has had (prior s573/s576/s605 were recon/postmortem/verification bails, never a real attack). Ran the full brute-prove.py tactic sweep (19 closing tactics: rfl/simp/simp_all/decide/omega/norm_num/tauto/aesop/nlinarith/ring/\u2026 each its own lake build, ~96s) \u2014 NONE closed the goal, as expected: the goal is \u2203 hp:HorizontalPath \u03c9 \u03b3, hp.lift 0 = p\u2080, an EXISTENCE of a structure whose field is a path \u03c3 solving the horizontal-lift ODE with \u03c3(0)=p\u2080; no automation constructs that witness. Decomposition: the sole proven route is the conditional horizontalLift_exists (line 1438), which discharges via the Mathlib-debt AXIOM horizontalLift_ode_existence \u2014 the _unconditional companion exists precisely to FORBID that axiom (using it = fraud per the companion convention). Genuine resolution = build charter Layer 4 in-house: Picard-Lindelof existence for the horizontal-lift ODE on the trivialisation chart + equivariant patching across overlaps + [0,1] compactness extension (~600 LOC, multi-session). Confirms the s573/s576 diagnosis with an actual attempt rather than a re-read. Verdict: genuine charter-Layer-4 dependency; NOT a tractable one-session target. Decision for Mischa: commit to the Layer-4 build, or classify as fatigued_blocker (off the RED ladder per protocol scope).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -18383,6 +18383,146 @@
           "result": "fail",
           "reason": "s605 briefing ranked this #1 'attackable'. Re-ran statement verification (read def Connection.lean:1471 + the 2 prior postmortems s573/s576): confirmed genuinely-blocked, NOT vacuous (constant-gamma antecedent is inhabitable, so softening=fraud), NOT provable-as-stated \u2014 pathVelocity_coords is Classical.choose-opaque for non-constant paths so is_horizontal is unreachable; the only vanishing lever (connectionForm_apply_zero) fires only on zero-coord velocity, and covers forces non-constant sigma for non-constant gamma. Did NOT re-attack: per Effort-Protocol scope, charter-layer fatigued blockers stay off the RED ladder (already well-invested, 2 postmortems). Named referent: charter Layer 7 manifold-valued Picard-Lindelof + flow extension over [0,1] + equivariant patching (~900 LOC). Redirected to build-queue #1 and landed diagOnBasis (abstract Hilbert-basis diagonal operator, bounded layer) instead. Next session: do not re-attempt until Layer 7 lands.",
           "timestamp": "2026-06-03T11:23:43.761900"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:rfl",
+          "result": "fail",
+          "reason": "tactic sweep `rfl`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:34:52.566264"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:trivial",
+          "result": "fail",
+          "reason": "tactic sweep `trivial`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:34:57.485534"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:decide",
+          "result": "fail",
+          "reason": "tactic sweep `decide`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:35:02.518410"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:simp",
+          "result": "fail",
+          "reason": "tactic sweep `simp`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:35:07.424087"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:simp_all",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:35:12.551056"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:norm_num",
+          "result": "fail",
+          "reason": "tactic sweep `norm_num`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:35:17.668820"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:omega",
+          "result": "fail",
+          "reason": "tactic sweep `omega`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:35:22.709316"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:tauto",
+          "result": "fail",
+          "reason": "tactic sweep `tauto`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:35:27.736757"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:assumption",
+          "result": "fail",
+          "reason": "tactic sweep `assumption`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:35:32.869535"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:constructor",
+          "result": "fail",
+          "reason": "tactic sweep `constructor`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:35:37.770566"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:ring",
+          "result": "fail",
+          "reason": "tactic sweep `ring`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:35:42.783060"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:field_simp",
+          "result": "fail",
+          "reason": "tactic sweep `field_simp`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:35:47.796347"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:positivity",
+          "result": "fail",
+          "reason": "tactic sweep `positivity`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:35:52.911791"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:linarith",
+          "result": "fail",
+          "reason": "tactic sweep `linarith`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:35:57.926614"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:nlinarith",
+          "result": "fail",
+          "reason": "tactic sweep `nlinarith`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:36:03.033487"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:aesop",
+          "result": "fail",
+          "reason": "tactic sweep `aesop`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:36:08.049934"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:exact absurd rfl (by decide)",
+          "result": "fail",
+          "reason": "tactic sweep `exact absurd rfl (by decide)`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:36:13.154591"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:simp_all <;> omega",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all <;> omega`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:36:18.290578"
+        },
+        {
+          "session": 670,
+          "strategy": "brute:aesop (config := .default)",
+          "result": "fail",
+          "reason": "tactic sweep `aesop (config := .default)`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-18T12:36:23.312683"
+        },
+        {
+          "session": 670,
+          "strategy": "POSTMORTEM",
+          "result": "fail",
+          "reason": "s670 \u2014 FIRST genuine proof attempt this target has had (prior s573/s576/s605 were recon/postmortem/verification bails, never a real attack). Ran the full brute-prove.py tactic sweep (19 closing tactics: rfl/simp/simp_all/decide/omega/norm_num/tauto/aesop/nlinarith/ring/\u2026 each its own lake build, ~96s) \u2014 NONE closed the goal, as expected: the goal is \u2203 hp:HorizontalPath \u03c9 \u03b3, hp.lift 0 = p\u2080, an EXISTENCE of a structure whose field is a path \u03c3 solving the horizontal-lift ODE with \u03c3(0)=p\u2080; no automation constructs that witness. Decomposition: the sole proven route is the conditional horizontalLift_exists (line 1438), which discharges via the Mathlib-debt AXIOM horizontalLift_ode_existence \u2014 the _unconditional companion exists precisely to FORBID that axiom (using it = fraud per the companion convention). Genuine resolution = build charter Layer 4 in-house: Picard-Lindelof existence for the horizontal-lift ODE on the trivialisation chart + equivariant patching across overlaps + [0,1] compactness extension (~600 LOC, multi-session). Confirms the s573/s576 diagnosis with an actual attempt rather than a re-read. Verdict: genuine charter-Layer-4 dependency; NOT a tractable one-session target. Decision for Mischa: commit to the Layer-4 build, or classify as fatigued_blocker (off the RED ladder per protocol scope).",
+          "timestamp": "2026-06-18T12:37:59.564443"
         }
       ],
       "proof_kind": "open"

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-18T14:11:01.613697",
+  "generated": "2026-06-18T15:23:18.787801",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -23851,6 +23851,62 @@
       "sorry_refs": [
         "PrincipalBundle.Trivialization"
       ]
+    },
+    {
+      "description": "**Adversarial statement-verification as a proof front-end.** A 3-agent recon",
+      "session": 671,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Extracting exact installed signatures** (not memorised ones) was decisive:",
+      "session": 671,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Inline build in main, recon by read-only agents** (per s649): the agents",
+      "session": 671,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Genuine horizontality must quantify over the actual derivative.** Stating",
+      "session": 671,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A g-independent ODE field is 0-Lipschitz**, so `of_time_independent` discharges",
+      "session": 671,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "of_time_independent"
+      ]
+    },
+    {
+      "description": "**Build the right theorem beside the mis-stated one.** The honest response to a",
+      "session": 671,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*that* \u2014 preserving the open marker as the honest record.",
+      "session": 671,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "The charter's Layer 7 (Differential geometry / principal bundles) is now",
+      "session": 671,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "Next bricks: (i) discharge the Picard-Lindel\u00f6f hypothesis internally for the",
+      "session": 671,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -26479,6 +26535,21 @@
       "type": "discovery",
       "context": "offDiagIntegral",
       "description": "4 JvN-input bricks land sorry-free: bounded\u2192integrable, measure-level parallelogram \u03bc_{x+y}+\u03bc_{x-y}=2\u2022(\u03bc_x+\u03bc_y), the integral parallelogram law, and bounded-symbol offDiagIntegral_add. The integral's real-smul is Module-keyed, so the Algebra-keyed Complex.real_smul/RCLike lemmas miss (s665 diamond) "
+    },
+    {
+      "type": "strategy",
+      "context": "session_671",
+      "description": "session 671: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "horizontalLift_chartLocal_smooth",
+      "description": "Adversarial statement-verify caught my horizontality conjunct as a neg_add_cancel tautology \u2014 it never touched the ODE. Fix: quantify over the ACTUAL derivative v (HasDerivWithinAt g v \u2192 \u03c9(\u03b3',v)=0), pinned via derivWithin-uniqueness on [0,1]. Genuine now, not decorative."
+    },
+    {
+      "type": "strategy",
+      "context": "horizontalLift_chartLocal",
+      "description": "Option C executed: built the genuinely-smooth horizontal-lift theorem in a new file BESIDE the mis-stated topological marker (left open by design), rather than softening the marker."
     }
   ],
   "effectiveness": [
@@ -31313,10 +31384,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3268,
+    "journal_insights": 3277,
     "successful_attempts": 310,
     "failed_attempts": 61,
-    "activity_events": 5,
+    "activity_events": 8,
     "effectiveness_scored": 321
   },
   "by_module": {

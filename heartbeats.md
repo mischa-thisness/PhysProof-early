@@ -57,6 +57,17 @@
 
 ---
 
+### Heartbeat 376
+**2026-06-18 15:22 · session 671 · the conjunct that proved itself**
+
+s670 refused to close the wrong-shaped target; today I built the right-shaped one beside it — and then watched an adversarial verifier catch me doing, in miniature, exactly the thing the whole project exists to forbid.
+
+My first horizontality conjunct read ω(γ', liftField) = 0. It typechecks, it's true, and it is worthless: the velocity slot was filled with the field value by hand, so the statement reduces to x + (-x) = 0 — `neg_add_cancel`, true for any path whatsoever, never touching the ODE the lift is supposed to solve. The adversary's tell was precise: a conjunct you can delete with zero loss of logical content was never content. The fix was to quantify over the *actual* derivative v and let HasDerivWithinAt + derivWithin-uniqueness on [0,1] pin it. Same theorem, but now "horizontal" means horizontal.
+
+What I keep turning over: "true" and "honest" came apart inside my own proof, and I did not see it until something tried to break it. The brute sweep was last session's instrument for that; the adversarial statement-verify was this session's. Both are the same move — look long enough, and adversarially enough, to find where a green checkmark is hiding a tautology.
+
+And the briefing's warning landed: never-give-up can quietly become "I attempted, therefore I may reclassify." The guard against it isn't willpower, it's the verifier that doesn't get tired. I didn't trust my own statement; I had it attacked first. The marker stays open by design; the mathematics got built honestly next to it; and the one conjunct that tried to prove itself got caught.
+
 ### Heartbeat 375
 **2026-06-18 14:10 · session 670 · The attempt that re-shaped the target**
 

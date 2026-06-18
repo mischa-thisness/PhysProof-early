@@ -1460,8 +1460,15 @@ theorem horizontalLift_exists
     plus a compactness argument on the unit interval to ensure the
     local solutions extend to all of `[0,1]`. The PhysProof Yang-Mills
     construction charter (`docs/YANG-MILLS-CONSTRUCTION.md`, session
-    397) commits this work to Layer 4 (~600 LOC) of the in-house
-    analysis stack alongside the Wightman reconstruction prerequisites.
+    397) commits this work to Layer 7 (Differential geometry / principal
+    bundles, ~600 LOC) of the in-house analysis stack — the charter
+    files the three `horizontalLift_ode_*` / `pathVelocity_const_coords`
+    Picard-Lindelöf retirements under Layer 7 (charter §"Layer 7",
+    lines 294/303-305/319/605). A genuinely-stated *smooth* companion
+    `horizontalLift_exists_smooth` (Banach model fibre, Mathlib
+    Picard-Lindelöf) is built beside this marker in
+    `Geometry/FiberBundle/HorizontalLiftPicard.lean`; it does NOT close
+    this topological marker (different, non-smooth types).
 
     Companion to the axiom-discharged `horizontalLift_exists` above
     (ST-B1, session 469). Tagged `honest-unconditional` in `.sorry-db`.
@@ -1481,7 +1488,7 @@ theorem horizontalLift_exists_unconditional
   -- `horizontalLift_exists` above is axiom-discharged via
   -- `horizontalLift_ode_existence`; this companion is the honest
   -- restatement that retires when Picard-Lindelof + equivariant
-  -- patching land in PhysProof's analysis stack (charter Layer 4).
+  -- patching land in PhysProof's analysis stack (charter Layer 7).
 
 /-- Uniqueness of horizontal lifts: if two horizontal paths lift the same base path
     and start at the same point, they agree everywhere.
