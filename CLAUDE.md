@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-18T09:58:38-06:00 -->
+<!-- Last updated: 2026-06-18T14:11:37-06:00 -->
 
 ## Current Project State
 
@@ -348,12 +348,12 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       669 sessions
+       670 sessions
 
 ### Next Priority
-- Run the new loop for real: `make rot` → `make brute TARGET=horizontalLift_exists_unconditional`
-  (the never-genuinely-attempted target), logging real `brute:`/`direct:` attempts.
-- Watch for the RED-rot gate firing on a genuine proof session and confirm it
-  reads as a useful nudge, not noise; tune the touched-proof predicate if needed.
-- Consider extending the tactic ladder (e.g. `gcongr`, `bound`, combinator sweeps)
-  once we see which closing tactics land on the easy tail.
+- Fresh session: start Option C — `PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean`,
+  brick 1 (smooth model fiber) + brick 2 (chart-local existence via
+  `IsPicardLindelof.of_contDiffAt_one`), build-verified. Follow `META/horizontal-lift-ode-blueprint.md`.
+- Fix the Layer-4-vs-Layer-7 doc conflict (charter is authoritative: Layer 7).
+- Consider whether `horizontalLift_exists_unconditional` should be re-stated with
+  smooth hypotheses or formally tagged as a permanent honest marker.

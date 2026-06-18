@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, monospace">
+  <defs>
+    <radialGradient id="bg670" cx="50%" cy="35%" r="85%">
+      <stop offset="0%" stop-color="#161b22"/><stop offset="100%" stop-color="#0a0d12"/>
+    </radialGradient>
+    <filter id="g670"><feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg670)"/>
+
+  <text x="32" y="36" fill="#e6edf3" font-size="19" font-weight="700">The attempt that re-shaped the target</text>
+  <text x="32" y="66" fill="#94a0b0" font-size="11.5">dogfooding the never-give-up loop on horizontalLift · session 670</text>
+
+  <!-- PANEL 1: the brute sweep -->
+  <g transform="translate(40,92)">
+    <text x="0" y="0" fill="#2dd4bf" font-size="12.5" font-weight="700">1 · genuine attempt</text>
+    <text x="0" y="20" fill="#9aa4b2" font-size="10.5">19-tactic brute sweep</text>
+    <g stroke="#2dd4bf" stroke-width="1.6" opacity="0.8">
+      <line x1="0" y1="40" x2="150" y2="40"/><line x1="0" y1="58" x2="150" y2="58"/>
+      <line x1="0" y1="76" x2="150" y2="76"/><line x1="0" y1="94" x2="150" y2="94"/>
+    </g>
+    <g fill="#7dd3c8" font-size="9.5">
+      <text x="4" y="37">rfl  simp  decide  omega</text>
+      <text x="4" y="55">aesop  nlinarith  ring …</text>
+    </g>
+    <text x="0" y="118" fill="#ef4444" font-size="11" font-weight="700">0 closed → look closer</text>
+  </g>
+
+  <!-- arrow -->
+  <g stroke="#475569" stroke-width="1.6"><line x1="210" y1="150" x2="262" y2="150"/></g>
+  <polygon points="262,150 252,145 252,155" fill="#475569"/>
+
+  <!-- PANEL 2: the finding — target is mis-shaped -->
+  <g transform="translate(290,86)">
+    <rect x="0" y="0" width="270" height="150" rx="8" fill="#1a1410" stroke="#b45309" stroke-width="1.3"/>
+    <text x="16" y="26" fill="#fbbf24" font-size="12.5" font-weight="700">2 · statement-verification catch</text>
+    <text x="16" y="50" fill="#e6edf3" font-size="11">∃ hp, ω(σ, ṡ) = 0</text>
+    <text x="16" y="74" fill="#cbb48a" font-size="10">ṡ = pathVelocity is Classical.choose-</text>
+    <text x="16" y="90" fill="#cbb48a" font-size="10">opaque · witness can be ≡ 0</text>
+    <text x="16" y="112" fill="#cbb48a" font-size="10">LieAlgebraOf G = {coords : ℕ→ℝ}</text>
+    <text x="16" y="128" fill="#fca5a5" font-size="10.5" font-weight="700">vacuous-or-false as stated</text>
+  </g>
+
+  <!-- arrow -->
+  <g stroke="#475569" stroke-width="1.6"><line x1="572" y1="150" x2="624" y2="150"/></g>
+  <polygon points="624,150 614,145 614,155" fill="#475569"/>
+
+  <!-- PANEL 3: the honest fork -->
+  <g transform="translate(642,86)">
+    <text x="0" y="-2" fill="#9aa4b2" font-size="12.5" font-weight="700">3 · the honest fork</text>
+    <!-- marker stays open -->
+    <rect x="0" y="14" width="226" height="50" rx="6" fill="#0a0d12" stroke="#ef4444" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="12" y="34" fill="#fca5a5" font-size="10.5">topological _unconditional</text>
+    <text x="12" y="52" fill="#9aa4b2" font-size="9.5">stays an honest open marker</text>
+    <!-- option C built -->
+    <rect x="0" y="76" width="226" height="58" rx="6" fill="#08140f" stroke="#2dd4bf" stroke-width="1.6"/>
+    <text x="12" y="98" fill="#5eead4" font-size="10.5" font-weight="700">Option C: build it right</text>
+    <text x="12" y="116" fill="#9aa4b2" font-size="9.5">horizontalLift_exists_smooth</text>
+    <text x="12" y="130" fill="#9aa4b2" font-size="9.5">Mathlib Picard-Lindelöf · contained</text>
+  </g>
+
+  <text x="32" y="288" fill="#8b95a5" font-size="11">never give up ≠ force a close — it means look long enough to find the honest build (blueprint banked, build next session)</text>
+</svg>

@@ -57,6 +57,11 @@
 
 ---
 
+### Heartbeat 375
+**2026-06-18 14:10 · session 670 · The attempt that re-shaped the target**
+
+The new gate sent me at horizontalLift — most-neglected, never genuinely attempted. Three prior sessions had bailed with recon and postmortems; none ran the brute sweep. So I ran it: 19 closing tactics, each its own lake build, none closed it. The failure was the point — to see why nothing bit, I had to read the goal closely, and that is when the target dissolved: over an arbitrary topological bundle the connection form is valued in {coords : ℕ→ℝ}, the path velocity is Classical.choose-opaque with a witness that can be identically zero, so the statement is vacuous-or-false, not merely hard. The honest output of a never-give-up loop was therefore NOT to close the target — it was to refuse the close, build the genuinely-stated theorem beside it (Option C, Mathlib Picard-Lindelöf), and leave the topological sorry as the honest marker it was always meant to be. Never give up does not mean force a close. It means look long enough to find the honest build.
+
 ### Heartbeat 374
 **2026-06-18 09:54 · session 668 · A verdict no one answers**
 

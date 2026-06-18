@@ -1,8 +1,8 @@
 {
-  "generated": "2026-06-17T18:36:49.397318",
+  "generated": "2026-06-18T12:31:05.829221",
   "stats": {
-    "total": 23,
-    "total_sorry_tokens": 23,
+    "total": 12,
+    "total_sorry_tokens": 12,
     "done": 677,
     "done_historical": 812,
     "provenance_census": {
@@ -15,7 +15,8 @@
     "vacuous": 1,
     "ready": 12,
     "blocked": 0,
-    "stuck": 11,
+    "stuck": 0,
+    "permanent": 11,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -6976,64 +6977,6 @@
         {
           "reason": "",
           "result": "success",
-          "session": 74,
-          "source": "backfill",
-          "strategy": "monotonicity of projection norm-squared partial sums (sorry-free)",
-          "timestamp": "2026-03-19T00:00:00"
-        },
-        {
-          "reason": "",
-          "result": "success",
-          "session": 118,
-          "source": "backfill",
-          "strategy": "THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
-          "timestamp": "2026-03-31T00:00:00"
-        }
-      ],
-      "attempts": 2,
-      "blocked_by": [
-        "spectrum"
-      ],
-      "blocks": [
-        "bf_bridge",
-        "corr_decay",
-        "digital_physics",
-        "neural_verification",
-        "pvm_bridge",
-        "spectral_thm"
-      ],
-      "decl_name": "sum_norm_sq_proj_mono",
-      "description": "",
-      "difficulty": "unknown",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-03-31T00:00:00",
-      "last_attempt_notes": "[session 118] [success] THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
-      "line": 1477,
-      "missing_typeclasses": [],
-      "name": "theorem sum_norm_sq_proj_mono",
-      "reference": "",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "Each level-n interval [ik/2^n, (ik+1)/2^n) decomposes into 2^(m-n) level-m",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine",
-      "provenance": "present"
-    },
-    {
-      "attempt_history": [
-        {
-          "reason": "",
-          "result": "success",
           "session": 125,
           "source": "backfill",
           "strategy": "Orchestrator, linearity trick",
@@ -7136,6 +7079,64 @@
       "universe_polymorphism": [],
       "proof_kind": "stale",
       "provenance": "vanished"
+    },
+    {
+      "attempt_history": [
+        {
+          "reason": "",
+          "result": "success",
+          "session": 74,
+          "source": "backfill",
+          "strategy": "monotonicity of projection norm-squared partial sums (sorry-free)",
+          "timestamp": "2026-03-19T00:00:00"
+        },
+        {
+          "reason": "",
+          "result": "success",
+          "session": 118,
+          "source": "backfill",
+          "strategy": "THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
+          "timestamp": "2026-03-31T00:00:00"
+        }
+      ],
+      "attempts": 2,
+      "blocked_by": [
+        "spectrum"
+      ],
+      "blocks": [
+        "bf_bridge",
+        "corr_decay",
+        "digital_physics",
+        "neural_verification",
+        "pvm_bridge",
+        "spectral_thm"
+      ],
+      "decl_name": "sum_norm_sq_proj_mono",
+      "description": "",
+      "difficulty": "unknown",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "is_axiom_candidate": false,
+      "kind": "theorem",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 118] [success] THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
+      "line": 1595,
+      "missing_typeclasses": [],
+      "name": "theorem sum_norm_sq_proj_mono",
+      "reference": "",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "Each level-n interval [ik/2^n, (ik+1)/2^n) decomposes into 2^(m-n) level-m",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine",
+      "provenance": "present"
     },
     {
       "attempts": 0,
@@ -9833,7 +9834,7 @@
       "name": "theorem sun_alphabetization_closure_open",
       "kind": "theorem",
       "decl_name": "sun_alphabetization_closure_open",
-      "status": "stuck",
+      "status": "permanent",
       "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
@@ -9862,7 +9863,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
@@ -9870,7 +9871,7 @@
       "name": "theorem sun_honest_classifier_absent",
       "kind": "theorem",
       "decl_name": "sun_honest_classifier_absent",
-      "status": "stuck",
+      "status": "permanent",
       "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
@@ -9899,7 +9900,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
@@ -9907,7 +9908,7 @@
       "name": "theorem sun_empirical_self_coupling_open",
       "kind": "theorem",
       "decl_name": "sun_empirical_self_coupling_open",
-      "status": "stuck",
+      "status": "permanent",
       "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
@@ -9936,7 +9937,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "permanent"
     },
     {
       "attempt_history": [
@@ -14053,7 +14054,7 @@
       "name": "theorem first_person_voice_tension",
       "kind": "theorem",
       "decl_name": "first_person_voice_tension",
-      "status": "stuck",
+      "status": "permanent",
       "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
@@ -14082,7 +14083,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
@@ -14090,7 +14091,7 @@
       "name": "theorem structural_weightiness_gap",
       "kind": "theorem",
       "decl_name": "structural_weightiness_gap",
-      "status": "stuck",
+      "status": "permanent",
       "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
@@ -14119,7 +14120,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -14127,7 +14128,7 @@
       "name": "theorem compression_is_not_understanding",
       "kind": "theorem",
       "decl_name": "compression_is_not_understanding",
-      "status": "stuck",
+      "status": "permanent",
       "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
@@ -14160,7 +14161,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -14168,7 +14169,7 @@
       "name": "theorem optimal_compressor_unrealizable",
       "kind": "theorem",
       "decl_name": "optimal_compressor_unrealizable",
-      "status": "stuck",
+      "status": "permanent",
       "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
@@ -14201,7 +14202,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -14209,7 +14210,7 @@
       "name": "theorem loss_minimization_is_not_agency",
       "kind": "theorem",
       "decl_name": "loss_minimization_is_not_agency",
-      "status": "stuck",
+      "status": "permanent",
       "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
@@ -14242,7 +14243,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -14250,7 +14251,7 @@
       "name": "theorem is_implies_ought_gap",
       "kind": "theorem",
       "decl_name": "is_implies_ought_gap",
-      "status": "stuck",
+      "status": "permanent",
       "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
@@ -14279,7 +14280,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -14287,7 +14288,7 @@
       "name": "theorem predicate_extension_gap",
       "kind": "theorem",
       "decl_name": "predicate_extension_gap",
-      "status": "stuck",
+      "status": "permanent",
       "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
@@ -14316,7 +14317,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -14324,7 +14325,7 @@
       "name": "theorem vagueness_ontological_gap",
       "kind": "theorem",
       "decl_name": "vagueness_ontological_gap",
-      "status": "stuck",
+      "status": "permanent",
       "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
@@ -14353,7 +14354,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -38706,7 +38707,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "stuck",
+      "status": "done",
       "sorry_count": 3
     },
     {
@@ -40478,7 +40479,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "stuck",
+      "status": "done",
       "sorry_count": 2
     },
     {
@@ -40524,7 +40525,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "stuck",
+      "status": "done",
       "sorry_count": 3
     },
     {
@@ -40564,7 +40565,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "stuck",
+      "status": "done",
       "sorry_count": 3
     },
     {

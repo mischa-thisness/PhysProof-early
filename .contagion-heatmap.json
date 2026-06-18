@@ -11,10 +11,20 @@
       "poisons": []
     },
     {
-      "id": "horizontalLift_exists_unconditional",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "heat": 0.61,
-      "score": 72,
+      "id": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "heat": 0.675,
+      "score": 85,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "heat": 0.62,
+      "score": 74,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -25,6 +35,16 @@
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
       "heat": 0.59,
       "score": 68,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "cpt_preserves_mass_gap",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "heat": 0.585,
+      "score": 67,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -81,47 +101,27 @@
       "poisons": []
     },
     {
-      "id": "uv_stability",
-      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "heat": 0.545,
-      "score": 59,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "heat": 0.495,
-      "score": 49,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "cpt_preserves_mass_gap",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "heat": 0.405,
-      "score": 31,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
       "id": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "heat": 0.34,
-      "score": 18,
+      "heat": 0.43,
+      "score": 36,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [
         "verdictByte"
       ],
       "poisons": []
+    },
+    {
+      "id": "horizontalLift_exists_unconditional",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "heat": 0.37,
+      "score": 24,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
     }
   ],
-  "generated": "2026-06-18T09:58:03.721181"
+  "generated": "2026-06-18T14:11:02.014097"
 }
