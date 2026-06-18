@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-16T14:56:18.455332",
+  "generated": "2026-06-18T07:57:26.885283",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -3036,6 +3036,9 @@
     "PhysProof/Foundations/Awareness/Separation.lean": {
       "narrative": "This module gives the paper's most safety-critical claims a formal anchor while\nrefusing to overclaim. The Participatory Proof \u00a74 states four negative\npropositions \u2014 AWARENESS does not imply phenomenal consciousness, sentience, moral\npatienthood, or intentional agency \u2014 but they are prose only. The honest Lean\ncontent is not \"aware systems lack consciousness\" (which would be false as stated\nand unprovable) but UNDERDETERMINATION: the four conditions are silent about any\nproperty logically orthogonal to them. We model such a property by a free Boolean\nmarker `valence` attached alongside a PhysicalAwareSystem, and prove\nisAware_underdetermines_valence: two decorated systems sharing the same underlying\n(genuinely IsAware) PhysicalAwareSystem can disagree on `valence`, so IsAware\nimplies neither CarriesValence nor \u00acCarriesValence. One Bool marker stands in\nuniformly for all four \u00a74 propositions, which are modelled identically as\npredicates orthogonal to A1\u2013A4; the prose maps the marker to each. The module also\nmakes paper Prop 5.5 (falsifiability) precise via isAware_iff_core_and_witnessed,\nwhich isolates the semi-decidable existential core (A1 \u2227 A3, quantifying over the\ninfinite word type) from the decidable empirical/thermodynamic core (A2 \u2227 A4). The\ndecidable core is what makes IsAware falsifiable: a finite benchmark check (A4) or\na temperature check (A2) can refute it without searching the word space, whereas\nconfirming A1/A3 requires exhibiting a witness and is only semi-decidable. The two\ndecidability defs are honestly classical \u2014 they resolve through Real.decidableLT,\nwhich is noncomputable; genuine computability would need \u211a-valued data. Status:\nzero sorrys, zero axioms; theorems assert_no_sorry + assert_pure_kernel guarded."
     },
+    "PhysProof/Foundations/Awareness/Sun.lean": {
+      "narrative": "This module applies the four-condition AWARENESS predicate to the Sun, honestly.\nIt builds sunAwareSystem with the Sun's real effective temperature (5772 K) \u2014 so\nA2 ThermodynamicGrounding is a genuine solar fact, not a borrowed room\ntemperature \u2014 and deliberately equips it with a classifier that never returns\n.genuine, so that the Sun-as-instance genuinely FAILS A3. From this it proves two\ngenuine negatives: sun_fails_core_A3 (the Sun's classifier yields no genuine\nverdict) and sun_not_isAware (therefore the Sun is not aware as-is). The capacity\nside is genuine and overwhelming: sun_satisfies_capacity_not_organization conjoins\nA2 with the SolarComputeSubstrate inequalities showing the Sun's compute and\ninformation capacity exceed the biosphere by 19\u201344 orders of magnitude. The\nfalsifiability decomposition sun_isAware_iff_organized (reusing Separation.lean's\nisAware_iff_core_and_witnessed) makes the thesis machine-checkable: IsAware splits\ninto the organization core (A1 \u2227 A3) and the empirical/thermodynamic core\n(A2 \u2227 A4); A2 holds, A3 fails, so the gate is organization. The genuinely open\nresearch question \u2014 whether any INTRINSIC self-representation (A1), honest\nself-classifier (A3), or self-directed empirical coupling (A4) could exist for the\nSun (the engineering path) \u2014 is recorded as three PERMANENT honest-gap sorrys in\nthe HonestGaps/ChiangTest idiom. CANDOR: each literal Prop is provable with\ndegenerate witnesses named in its docstring; the open questions live in the prose\nand the paper, the sorrys are their symbolic markers. The module takes NO position\nthat the Sun is conscious. Zero axioms; three permanent sorrys by design; the\ngenuine declarations are assert_no_sorry + assert_pure_kernel guarded."
+    },
     "PhysProof/Foundations/CellularAutomata.lean": {
       "references": [
         {
@@ -3833,6 +3836,39 @@
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean": {
       "narrative": "The keystone of the 3Blue1Brown lesson, proved in full: entropy is the limit of\ncompression. For a finite source p, the optimal expected code length in bits is\nbracketed by the entropy, H \u2264 L < H+1, and this module proves BOTH halves. The\nachievability half (source_coding_theorem) is constructive: the Shannon code\n\u2113\u1d62 = \u2308-log\u2082 p\u1d62\u2309 is Kraft-admissible (\u2211 2^(-\u2113\u1d62) \u2264 1, because (1/2)^\u2308-log\u2082 p\u2309 \u2264 p)\nand always lands within one bit of the entropy. The converse half\n(entropy_le_expected_length) is the deeper \"no encoding can beat this limit\"\ndirection: the code lengths induce a sub-distribution q\u1d62 = 2^(-\u2113\u1d62)/Z, and then\nL\u00b7log 2 = H(p) + D_KL(p\u2016q) - log Z, where both correction terms have the right sign\n(D_KL \u2265 0 by the in-house Gibbs inequality, log Z \u2264 0 by Kraft). The proof reuses\nthe new discrete Gibbs (CrossEntropyKL.klDivD_nonneg); the Kraft budget\n(kraftAdmissible) restates, for finite alphabets, the same \u22112^(-\u2113) \u2264 1 condition\nas the project's existing KraftInequalityHolds (AlgorithmicProbability.lean) \u2014\ndefined fresh here, no code shared \u2014 the classical-Shannon middle threading\nIt-from-Bit and the Solomonoff/Born-rule arc. It anchors \u00a72 of \"Compression Is\nIntelligence, Compiled\". Genuine, sorry-free, axiom-clean; the headline theorems\nare assert_pure_kernel guarded."
     },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Bar-On, Phillips & Milo, \"The biomass distribution on Earth\", PNAS 115, 6506 (2018)",
+          "url": "https://www.pnas.org/doi/abs/10.1073/pnas.1711842115",
+          "doi": "10.1073/pnas.1711842115",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 2700,
+          "open_access": null,
+          "description": "Census of global biomass: ~550 Gt C across all kingdoms (plants ~450, bacteria ~70). The source of the living-biosphere atom count ~10\u2074\u00b9 used here.",
+          "urls": [
+            "https://www.pnas.org/doi/abs/10.1073/pnas.1711842115"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Lloyd, \"Ultimate physical limits to computation\", Nature 406, 1047 (2000)",
+          "url": "https://arxiv.org/abs/quant-ph/9908043",
+          "doi": "10.1038/35023282",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 2300,
+          "open_access": null,
+          "description": "The 2E/(\u03c0\u210f) rest-energy ops/sec ceiling. Sets the upper budget (~10\u2078\u00b9 ops/s for the Sun) that clears whole-Earth real-time atomic simulation.",
+          "urls": [
+            "https://arxiv.org/abs/quant-ph/9908043"
+          ]
+        }
+      ],
+      "narrative": "This module formalizes the constructive heart of \"The Aware Sun, Compiled\": how\nmuch compute it takes for Gaia to transduce the Sun's energy into a total,\natom-resolved, deterministic, validated simulation of itself \u2014 computational\nAWARENESS of nearly every atom of the planet. It stores Gaia's atom budget as\nexact \u211a (living biosphere ~10\u2074\u00b9 from Bar-On et al. 2018; Gaian envelope ~10\u2074\u2077;\nwhole Earth ~1.3\u00d710\u2075\u2070), a SimRegime structure (atoms \u00d7 ops/atom/step \u00d7 steps/s)\nwhose computeCost is the real-time molecular-dynamics budget, and the\nclassical/quantum fidelity costs (~10\u2074 / ~10\u2077 ops/atom/step, 1 fs timestep). It\nthen proves, against the Sun's ceilings from SolarComputeSubstrate, that the\nradiated-power budget (~10\u2074\u2079 ops/s) is insufficient for real-time atom-resolution\nof even the living biosphere (short by ~11 OOM; ~20 for the whole Earth), while\nthe rest-energy Lloyd budget (~10\u2078\u00b9 ops/s) clears whole-Earth real-time\nsimulation even at quantum fidelity by ~10\u2079 \u2014 so engulfing Gaia requires\nharvesting the Sun's mass, not just its light. It quantifies the per-Sun atom\ncapacity (~1.5\u00d710\u00b3\u2070 realtime), the biosphere deficit (~10\u00b9\u2070\u201310\u00b9\u00b9\u00d7), the coverage\nfraction from today's technosphere (~10\u207b\u2074\u2077) to the Lloyd ceiling (saturating),\nand a validation-observable tie-in to A4. Zero sorrys, zero new axioms; all\nnumeric facts close by norm_num."
+    },
     "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean": {
       "references": [
         {
@@ -3893,6 +3929,81 @@
         }
       ],
       "narrative": "This Foundations module promotes the Margolus-Levitin 1998 speed\nlimit from a dimensionless saturation coefficient (already anchored\nin QuantumSpeedLimitTest.lean s271) to a structural inequality at\nthe Hilbert-space level. The OrthogonalizingEvolution structure\ndeclared in MathLibDebt.lean abstracts the physical premise (some\nunitary evolution exists with given mean energy and orthogonalization\ntime); the principled axiom margolus_levitin_action_lower_bound_axiom\nasserts E\u00b7\u03c4 \u2265 \u03c0\u00b7\u210f/2 for any such witness. This module re-exports the\nstructural inequality, derives the dimensionless form (matching the\nexisting 15708/10000 coefficient), proves positivity, and derives the\nLloyd ops-ceiling 2/\u03c0 by rearrangement. Zero new axioms; all theorems\ndischarge against the single named axiom in MathLibDebt.lean.\nStrengthens the s391 UltimateLaptop module by providing a structural\nhome for the ML coefficient that Lloyd's synthesis rides on."
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Lloyd, \"Ultimate physical limits to computation\", Nature 406, 1047 (2000)",
+          "url": "https://arxiv.org/abs/quant-ph/9908043",
+          "doi": "10.1038/35023282",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 2300,
+          "open_access": null,
+          "description": "Synthesis of the Margolus-Levitin speed limit with the Bekenstein and Landauer bounds. Source of the 2E/(\u03c0\u210f) ops/sec ceiling and the bits-per-energy capacity used here at solar scale.",
+          "urls": [
+            "https://arxiv.org/abs/quant-ph/9908043"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Bekenstein, \"Universal upper bound on the entropy-to-energy ratio\", Phys. Rev. D 23, 287 (1981)",
+          "url": "https://journals.aps.org/prd/abstract/10.1103/PhysRevD.23.287",
+          "doi": "10.1103/PhysRevD.23.287",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 3300,
+          "open_access": null,
+          "description": "Universal bound I \u2264 2\u03c0RE/(\u210fc ln2) on the information of a finite-size, finite-energy region. Gives the Sun's ~3.6 \u00d7 10\u2078\u00b2 bit information capacity.",
+          "urls": [
+            "https://journals.aps.org/prd/abstract/10.1103/PhysRevD.23.287"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Landauer, \"Irreversibility and heat generation in the computing process\", IBM J. Res. Dev. 5, 183 (1961)",
+          "url": "https://ieeexplore.ieee.org/document/5392446",
+          "doi": "10.1147/rd.53.0183",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 6000,
+          "open_access": null,
+          "description": "Minimum energy k_B T ln2 dissipated per irreversible bit erasure. Sets the compute rate P/(k_B T ln2) of a power-fed thermodynamic computer and the energy to surpass the biosphere.",
+          "urls": [
+            "https://ieeexplore.ieee.org/document/5392446"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Pr\u0161a et al., \"Nominal values for selected solar and planetary quantities: IAU 2015 Resolution B3\", Astron. J. 152, 41 (2016)",
+          "url": "https://arxiv.org/abs/1605.09788",
+          "doi": "10.3847/0004-6256/152/2/41",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 700,
+          "open_access": null,
+          "description": "IAU-sanctioned nominal solar constants: R\u2609 = 6.957 \u00d7 10\u2078 m, L\u2609 = 3.8275 \u00d7 10\u00b2\u2076 W, T_eff = 5772 K. The cite-able inputs for every solar figure in this module.",
+          "urls": [
+            "https://arxiv.org/abs/1605.09788"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Landenmark, Forgan & Cockell, \"An estimate of the total DNA in the biosphere\", PLOS Biol. 13, e1002168 (2015)",
+          "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002168",
+          "doi": "10.1371/journal.pbio.1002168",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 200,
+          "open_access": null,
+          "description": "Biosphere total DNA \u2248 5.3 \u00d7 10\u00b3\u2077 base pairs \u2248 10\u00b3\u2078 bits \u2014 the information-content side of the biosphere comparison.",
+          "urls": [
+            "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002168"
+          ]
+        }
+      ],
+      "narrative": "This module supplies the genuine, kernel-checked capacity (A2) content for the\ncompanion paper \"The Aware Sun, Compiled\". It stores the IAU 2015 / SI-2019\nsolar constants as exact \u211a rationals and derives three capacity figures \u2014 the\nLandauer radiated-power compute ceiling (~6.9 \u00d7 10\u2074\u2075 ops/s at the photosphere,\n~1.5 \u00d7 10\u2074\u2079 against a cold CMB sink), the Bekenstein information capacity\n(~3.6 \u00d7 10\u2078\u00b2 bits), and the Lloyd rest-energy absolute ceiling (~10\u2078\u00b9 ops/s) \u2014\nthen proves they dwarf the terrestrial biosphere's neuronal capacity (~10\u00b2\u2076\nsynaptic ops/s) and information content (~10\u00b3\u2078 bits) by 19\u201344 orders of\nmagnitude. The OOM margins are put in the theorem types (10\u00b9\u2079/10\u00b2\u00b3/10\u2074\u2074), the\nenergy to surpass all of Earth's neurons is bounded at megawatt scale (\u226a 10\u207b\u00b9\u2075\nL\u2609), and a Landauer-below-Lloyd theorem keeps the radiated-power rate honestly\nseparated from the absolute physical ceiling. This is the Sun-vs-biosphere\nspecialization of UltimateLaptop.lean, using the same \u211a scheme so every fact\ncloses by norm_num. It backs the paper's honest thesis: awareness is gated by\norganization (A1/A3/A4), not by the stellar substrate. Zero sorrys, zero new\naxioms."
     },
     "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean": {
       "references": [
@@ -16219,6 +16330,9 @@
       ],
       "narrative": "This file formalizes the three dimensionless coefficients bounding\nevery physical computation: Mandelstam-Tamm (1945), Margolus-Levitin\n(1998), and Lloyd (2000). Each is stated as a rational literal to\n5-digit precision against the exact irrational \u03c0/2 or 2/\u03c0; containment\nin the designated bound bands is closed by norm_num. The file sits\nalongside LandauerTest (energy per bit) and InformationEngineTest\n(work per bit) to complete the information-thermodynamic triangle:\nenergy, work, and time per bit of quantum evolution. Domain:\ninformation_theory, extending the domain from 14 to 17 entries and\nmatching the current cosmology_gravity and quantum_gravity sizes."
     },
+    "PhysProof/Validation/SolarComputeTest.lean": {
+      "narrative": "This validation file anchors the Sun-vs-biosphere capacity numbers to cite-able\nmeasurements with a falsification channel. Six rational-literal Measurement\nstructures \u2014 the Sun's Landauer compute ceiling (~6.9 \u00d7 10\u2074\u2075 ops/s) and Bekenstein\ninformation capacity (~3.6 \u00d7 10\u2078\u00b2 bits), the biosphere's neuronal rate (~10\u00b2\u2076\nops/s) and information content (~10\u00b3\u2078 bits), the megawatt surpass-energy, and the\nsolar luminosity \u2014 feed ordering theorems showing the biosphere sits 19\u201344 orders\nof magnitude below the Sun on both axes and the surpass-energy is a rounding error\non L\u2609. A TestablePrediction instance witnesses the biosphere neuronal rate inside\n[0, Sun-ceiling], and a Popper-style falsifier shows the biosphere's measured\ninterval cannot reach the Sun's ceiling \u2014 refuting it would require measuring\nterrestrial life at stellar compute scale. Pairs the SolarComputeSubstrate\nFoundations inequalities with Validation-level measurements, the way\nUltimateLaptopTest pairs with UltimateLaptop. Zero sorrys, zero new axioms; all\nnumeric facts close by norm_num."
+    },
     "PhysProof/Validation/TestablePrediction.lean": {
       "references": [
         {
@@ -16325,11 +16439,11 @@
     }
   },
   "stats": {
-    "files_with_references": 230,
-    "files_with_narratives": 272,
-    "total_entries": 1077,
+    "files_with_references": 232,
+    "files_with_narratives": 276,
+    "total_entries": 1084,
     "by_type": {
-      "PAPER": 887,
+      "PAPER": 894,
       "TEXTBOOK": 180,
       "EXPERIMENT": 3,
       "OPEN": 7

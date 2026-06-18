@@ -7005,6 +7005,20 @@ function initMascotInteractions(container) {
   var svgEl = container.querySelector('svg');
   if (!svgEl) return;
 
+  // Idempotent: cancel any prior mascot loops + mousemove listener before
+  // starting new ones. renderGraphView() can run again (e.g. a 30s data push),
+  // and without this each run would spawn a SECOND pair of 60fps rAF loops on
+  // the now-detached old mascot DOM — an unbounded CPU leak. Mirrors the
+  // window._sbAnim / _nodeSpinnerTimer clear-before-start idiom used elsewhere.
+  if (window._mascotRAF) {
+    cancelAnimationFrame(window._mascotRAF.w);
+    cancelAnimationFrame(window._mascotRAF.t);
+  }
+  if (window._mascotMouseHandler) {
+    document.removeEventListener('mousemove', window._mascotMouseHandler);
+  }
+  window._mascotRAF = { w: 0, t: 0 };
+
   // --- Whiskers follow mouse ---
   var wLeft = svgEl.querySelectorAll('.whiskers-left line');
   var wRight = svgEl.querySelectorAll('.whiskers-right line');
@@ -7018,29 +7032,36 @@ function initMascotInteractions(container) {
   });
 
   var mouseX = 0.5, mouseY = 0.5; // normalized 0-1
-  document.addEventListener('mousemove', function(e) {
+  var _lastMX = -1, _lastMY = -1;
+  window._mascotMouseHandler = function(e) {
     mouseX = e.clientX / window.innerWidth;
     mouseY = e.clientY / window.innerHeight;
-  });
+  };
+  document.addEventListener('mousemove', window._mascotMouseHandler);
 
   function updateWhiskers() {
-    var dx = (mouseX - 0.5) * 24;  // -12 to +12 px offset
-    var dy = (mouseY - 0.5) * 14;  // -7 to +7 px offset
-    wLeft.forEach(function(l, i) {
-      if (wlOrig[i]) {
-        l.setAttribute('x2', (wlOrig[i].x2 + dx * 1.2).toFixed(1));
-        l.setAttribute('y2', (wlOrig[i].y2 + dy).toFixed(1));
-      }
-    });
-    wRight.forEach(function(l, i) {
-      if (wrOrig[i]) {
-        l.setAttribute('x2', (wrOrig[i].x2 + dx * 1.2).toFixed(1));
-        l.setAttribute('y2', (wrOrig[i].y2 + dy).toFixed(1));
-      }
-    });
-    requestAnimationFrame(updateWhiskers);
+    // Only touch the DOM when the cursor actually moved — the whiskers are a
+    // pure function of cursor position, so an idle cursor costs ~nothing.
+    if (mouseX !== _lastMX || mouseY !== _lastMY) {
+      _lastMX = mouseX; _lastMY = mouseY;
+      var dx = (mouseX - 0.5) * 24;  // -12 to +12 px offset
+      var dy = (mouseY - 0.5) * 14;  // -7 to +7 px offset
+      wLeft.forEach(function(l, i) {
+        if (wlOrig[i]) {
+          l.setAttribute('x2', (wlOrig[i].x2 + dx * 1.2).toFixed(1));
+          l.setAttribute('y2', (wlOrig[i].y2 + dy).toFixed(1));
+        }
+      });
+      wRight.forEach(function(l, i) {
+        if (wrOrig[i]) {
+          l.setAttribute('x2', (wrOrig[i].x2 + dx * 1.2).toFixed(1));
+          l.setAttribute('y2', (wrOrig[i].y2 + dy).toFixed(1));
+        }
+      });
+    }
+    window._mascotRAF.w = requestAnimationFrame(updateWhiskers);
   }
-  updateWhiskers();
+  window._mascotRAF.w = requestAnimationFrame(updateWhiskers);
 
   // --- Tail sine-wave warp ---
   var tailPaths = svgEl.querySelectorAll('.tail path');
@@ -7068,16 +7089,40 @@ function initMascotInteractions(container) {
   }
 
   var tailBaseX = 460, tailBaseY = 438;
+  var _tailLast = 0;
   function animateTail() {
-    var t = Date.now() / 1000;
-    tailPaths.forEach(function(p, i) {
-      if (tailOrig[i]) {
-        p.setAttribute('d', warpPath(tailOrig[i], t, tailBaseX, tailBaseY));
-      }
-    });
-    requestAnimationFrame(animateTail);
+    // Throttle to ~30fps: the sine warp is slow and the per-frame regex over
+    // each tail path 'd' (warpPath) is the costly part — halving the rate is
+    // imperceptible and halves the work.
+    var now = Date.now();
+    if (now - _tailLast >= 32) {
+      _tailLast = now;
+      var t = now / 1000;
+      tailPaths.forEach(function(p, i) {
+        if (tailOrig[i]) {
+          p.setAttribute('d', warpPath(tailOrig[i], t, tailBaseX, tailBaseY));
+        }
+      });
+    }
+    window._mascotRAF.t = requestAnimationFrame(animateTail);
   }
-  animateTail();
+  window._mascotRAF.t = requestAnimationFrame(animateTail);
+}
+
+// Content signature of the data that drives the graph SVG: per-node id + status
+// + sorry-count, plus node/sorry totals. A data push that changes none of these
+// (the common idle case — only lastSync rotates) yields an identical signature,
+// so the graph can be left fully intact instead of torn down and rebuilt ("blink").
+function _graphDataSignature() {
+  var sdb = (typeof appData !== 'undefined' && appData && appData.state && appData.state.sorry_db) || null;
+  if (!sdb) return '';
+  var ns = sdb.nodes || [];
+  var parts = [];
+  for (var i = 0; i < ns.length; i++) {
+    var n = ns[i];
+    parts.push((n.id || i) + ':' + (n.status || '') + ':' + (n.sorry == null ? '' : n.sorry));
+  }
+  return parts.join('|') + '#' + ns.length + '#' + (sdb.sorrys ? sdb.sorrys.length : 0);
 }
 
 function renderGraph() {
@@ -7094,6 +7139,17 @@ function renderGraph() {
     // Session 308: re-apply filter + search dimming after re-render (renderGraph
     // overwrites the SVG, which drops inline style.opacity set by _applyGraphFilterOpacity).
     try { _applyGraphFilterOpacity(); } catch (_) {}
+    // Record the data signature this SVG reflects, so a subsequent data push with
+    // identical node data can skip the rebuild (see the in-place branch in fetchData).
+    try { window._lastGraphSig = _graphDataSignature(); } catch (_) {}
+    // Honour reduced-motion for SMIL: animation-play-state and the CSS dur hack
+    // do not actually stop animate/animateMotion, so freeze the timeline in JS.
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var _rmSvg = graphEl.querySelector('svg');
+        if (_rmSvg && _rmSvg.pauseAnimations) _rmSvg.pauseAnimations();
+      }
+    } catch (_) {}
   } catch(err) {
     console.error('renderGraph crashed:', err);
     graphEl.innerHTML = '<div style="color:#f66;padding:20px;font-family:monospace">Graph render error: ' + esc(err.message) + '</div>';
@@ -7369,9 +7425,11 @@ function _renderGraphInner(graphEl) {
     + '</linearGradient>'
     // Glitter filter for critical path edges — gentle shimmer
     + '<filter id="glitter-filter" x="-20%" y="-20%" width="140%" height="140%">'
-    + '<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="42" result="noise">'
-    + '<animate attributeName="seed" values="42;99;42" dur="4s" repeatCount="indefinite"/>'
-    + '</feTurbulence>'
+    // Static seed (no <animate>): animating an feTurbulence seed re-rasterizes
+    // the noise field every frame for EVERY element using url(#glitter-filter) —
+    // the most expensive SVG filter primitive there is. A frozen sparkle texture
+    // is visually almost identical at a fraction of the GPU cost.
+    + '<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="42" result="noise"/>'
     + '<feColorMatrix type="saturate" values="0" in="noise" result="mono"/>'
     + '<feComponentTransfer in="mono" result="thresh"><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0.4 0.8 1"/></feComponentTransfer>'
     + '<feComposite in="thresh" in2="SourceGraphic" operator="in" result="sparkles"/>'
@@ -17970,6 +18028,18 @@ function renderCurrentView() {
   if (currentView !== 'graph') {
     var stale = document.getElementById('welcome-card');
     if (stale) stale.remove();
+    // Stop the mascot animation loops when navigating away — the sidebar mascot
+    // and its SVG are destroyed by the next view's render, so the rAF loops would
+    // otherwise keep running on detached nodes until the user returns to /graph.
+    if (window._mascotRAF) {
+      cancelAnimationFrame(window._mascotRAF.w);
+      cancelAnimationFrame(window._mascotRAF.t);
+      window._mascotRAF = null;
+    }
+    if (window._mascotMouseHandler) {
+      document.removeEventListener('mousemove', window._mascotMouseHandler);
+      window._mascotMouseHandler = null;
+    }
   }
   if (currentView === 'graph') {
     // Remove any stale "living-lighthouse" hero panel that may have been
@@ -18383,7 +18453,28 @@ async function fetchData(retries) {
     var contentScrollTop = contentEl ? contentEl.scrollTop : 0;
     renderHeader();
     renderStats();
-    renderCurrentView();
+    // On a data push to the (desktop) graph view, do NOT run the full
+    // renderCurrentView() -> renderGraphView() path: that rebuilds content.innerHTML,
+    // re-fetches the mascot (a fresh rAF set), and re-binds every node handler — the
+    // visible "blink", lost hover/selection, and accumulated work. Instead refresh in
+    // place: keep the shell/controls/legend/mascot DOM and only rebuild the #graph-svg
+    // when the underlying node data actually changed. Mobile (<=1023) still falls
+    // through to the full path so its list view stays fresh (the SVG is display:none).
+    var _isDesktopGraph = false;
+    try { _isDesktopGraph = !(window.matchMedia && window.matchMedia('(max-width: 1023px)').matches); } catch (_) {}
+    if (!isFirstLoad && currentView === 'graph' && _isDesktopGraph && document.querySelector('.graph-wrap')) {
+      if (_graphDataSignature() !== window._lastGraphSig) {
+        var _gw = document.querySelector('.graph-wrap');
+        var _sl = _gw ? _gw.scrollLeft : 0, _st = _gw ? _gw.scrollTop : 0;
+        renderGraph();                            // rebuilds #graph-svg only; updates _lastGraphSig
+        try { initTouchPanZoom(); } catch (_) {}  // re-wire pinch/pan on the fresh svg
+        try { renderLegend(); } catch (_) {}      // done/sorry tallies may have moved
+        if (_gw) { _gw.scrollLeft = _sl; _gw.scrollTop = _st; }
+        if (selectedNode) { try { renderDetail(); } catch (_) {} }
+      }
+    } else {
+      renderCurrentView();
+    }
     if (isFirstLoad) updateToggleIcon();
     // Restore open journal entries — and re-trigger lazy markdown render.
     // Re-rendering resets non-first entries to data-lazy Loading... stubs;
@@ -19277,10 +19368,15 @@ document.addEventListener('visibilitychange', function() {
   if (document.hidden) {
     if (window._claudeSpinnerTimer) { clearInterval(window._claudeSpinnerTimer); window._claudeSpinnerPaused = true; }
     if (window._nodeSpinnerTimer) { clearInterval(window._nodeSpinnerTimer); window._nodeSpinnerPaused = true; }
+    // Freeze SMIL animations in the graph SVG (turbulence seed, particle motion).
+    // Unlike rAF/CSS animations, SMIL is not throttled by the browser on a hidden
+    // tab, so it keeps burning GPU. pauseAnimations() holds the timeline.
+    try { var _gsvgH = document.querySelector('#graph-svg svg'); if (_gsvgH && _gsvgH.pauseAnimations) _gsvgH.pauseAnimations(); } catch (_) {}
     // Stop polling while tab is hidden — saves network + CPU
     clearInterval(_pollTimer);
     window._pollPaused = true;
   } else {
+    try { var _gsvgV = document.querySelector('#graph-svg svg'); if (_gsvgV && _gsvgV.unpauseAnimations) _gsvgV.unpauseAnimations(); } catch (_) {}
     if (window._claudeSpinnerPaused) { window._claudeSpinnerPaused = false; initSpinner(); }
     if (window._nodeSpinnerPaused) {
       window._nodeSpinnerPaused = false;

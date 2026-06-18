@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-16T21:07:48.536204+00:00",
+  "generated": "2026-06-18T13:57:40.332359+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -1331,6 +1331,14 @@
     }
   ],
   "trust_scores": [
+    {
+      "node_id": "awareness_sun",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in awareness_sun]"
+      ]
+    },
     {
       "node_id": "chiang_test",
       "trust_level": 6,
@@ -3729,6 +3737,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "gaia_simulation",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "gap_corr_computation",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4179,6 +4193,18 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "solar_compute_substrate",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "solar_compute_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "source_coding",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4355,9 +4381,9 @@
       "4": 104,
       "5": 1
     },
-    "avg_trust_level": 2.45,
-    "nodes_total": 285,
-    "nodes_at_level_0_1": 163,
-    "nodes_at_level_3_plus": 109
+    "avg_trust_level": 2.44,
+    "nodes_total": 289,
+    "nodes_at_level_0_1": 166,
+    "nodes_at_level_3_plus": 110
   }
 }

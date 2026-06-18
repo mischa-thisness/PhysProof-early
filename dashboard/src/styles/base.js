@@ -99,7 +99,6 @@ body {
 @keyframes node-pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.7; } }
 @keyframes proven-glow { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
 @keyframes node-spin-color { 0% { fill: #FF4444; } 17% { fill: #FF8822; } 33% { fill: #FFCC00; } 50% { fill: #22DD77; } 67% { fill: #3399FF; } 83% { fill: #AA55FF; } 100% { fill: #FF4444; } }
-@keyframes node-glow-rainbow { 0% { stroke: #FF4444; filter: drop-shadow(0 0 43px #FF4444); } 17% { stroke: #FF8822; filter: drop-shadow(0 0 43px #FF8822); } 33% { stroke: #FFCC00; filter: drop-shadow(0 0 43px #FFCC00); } 50% { stroke: #22DD77; filter: drop-shadow(0 0 43px #22DD77); } 67% { stroke: #3399FF; filter: drop-shadow(0 0 43px #3399FF); } 83% { stroke: #AA55FF; filter: drop-shadow(0 0 43px #AA55FF); } 100% { stroke: #FF4444; filter: drop-shadow(0 0 43px #FF4444); } }
 @keyframes rainbow-flow { 0%,100% { opacity: 0.7; } 50% { opacity: 1.0; } }
 
 /* === Logo Tooltip === */
@@ -203,7 +202,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .right-sidebar { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; min-height: 0; }
 .lessons-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--bg2); padding: 12px; overflow-y: auto; flex: 1; min-height: 0; }
 .panel-title { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-.graph-wrap { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); overflow: auto; -webkit-overflow-scrolling: touch; min-height: 0; }
+.graph-wrap { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); overflow: auto; -webkit-overflow-scrolling: touch; min-height: 0; contain: layout style; }
 .graph-wrap::-webkit-scrollbar { width: 4px; height: 4px; }
 .graph-wrap::-webkit-scrollbar-track { background: transparent; }
 .graph-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }

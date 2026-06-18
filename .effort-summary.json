@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-16T21:08:04Z",
+  "generated_at": "2026-06-18T13:57:40Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,10 +8,10 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 20,
+    "total_open": 23,
     "total_attackable": 12,
     "total_fatigued_blocker": 0,
-    "total_permanent": 8,
+    "total_permanent": 11,
     "red": 12,
     "yellow": 0,
     "green": 0,
@@ -609,6 +609,90 @@
       "tags": [
         "honest-open-gap",
         "chiang-reply",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "class": "permanent",
+      "verdict": "N/A",
+      "raw_verdict": "RED",
+      "attempts": 1,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [],
+      "unmet": []
+    },
+    {
+      "name": "theorem sun_alphabetization_closure_open",
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 230,
+      "status": "stuck",
+      "difficulty": "permanent",
+      "tags": [
+        "honest-open-gap",
+        "aware-sun",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "class": "permanent",
+      "verdict": "N/A",
+      "raw_verdict": "RED",
+      "attempts": 1,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [],
+      "unmet": []
+    },
+    {
+      "name": "theorem sun_empirical_self_coupling_open",
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 283,
+      "status": "stuck",
+      "difficulty": "permanent",
+      "tags": [
+        "honest-open-gap",
+        "aware-sun",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "class": "permanent",
+      "verdict": "N/A",
+      "raw_verdict": "RED",
+      "attempts": 1,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [],
+      "unmet": []
+    },
+    {
+      "name": "theorem sun_honest_classifier_absent",
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 257,
+      "status": "stuck",
+      "difficulty": "permanent",
+      "tags": [
+        "honest-open-gap",
+        "aware-sun",
         "paper-admission",
         "permanent-by-design"
       ],

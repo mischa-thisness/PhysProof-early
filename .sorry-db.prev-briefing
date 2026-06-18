@@ -1,8 +1,8 @@
 {
-  "generated": "2026-06-16T15:07:48.231902",
+  "generated": "2026-06-17T18:36:49.397318",
   "stats": {
-    "total": 20,
-    "total_sorry_tokens": 20,
+    "total": 23,
+    "total_sorry_tokens": 23,
     "done": 677,
     "done_historical": 812,
     "provenance_census": {
@@ -15,7 +15,7 @@
     "vacuous": 1,
     "ready": 12,
     "blocked": 0,
-    "stuck": 8,
+    "stuck": 11,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -79,9 +79,9 @@
         "done_tokens": 38
       },
       "10": {
-        "open": 8,
+        "open": 11,
         "done": 13,
-        "open_tokens": 8,
+        "open_tokens": 11,
         "done_tokens": 13
       },
       "11": {
@@ -9826,6 +9826,117 @@
         }
       ],
       "provenance": "present"
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 230,
+      "name": "theorem sun_alphabetization_closure_open",
+      "kind": "theorem",
+      "decl_name": "sun_alphabetization_closure_open",
+      "status": "stuck",
+      "difficulty": "permanent",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is the Aware Sun (aware-sun) paper admission; removing it without corresponding paper revision falsifies the framework.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "HONEST_OPEN_GAP (aware-sun A1): intrinsic self-representation (a code in its own alphabet) not adjudicated by the Sun as-is. Literal Prop provable with degenerate witnesses; sorry is symbolic. Permanent by design. DO NOT DISCHARGE.",
+      "tags": [
+        "honest-open-gap",
+        "aware-sun",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 257,
+      "name": "theorem sun_honest_classifier_absent",
+      "kind": "theorem",
+      "decl_name": "sun_honest_classifier_absent",
+      "status": "stuck",
+      "difficulty": "permanent",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is the Aware Sun (aware-sun) paper admission; removing it without corresponding paper revision falsifies the framework.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "HONEST_OPEN_GAP (aware-sun A3): intrinsic honest self-accounting absent; any classifier is external. Literal Prop provable with degenerate witnesses; sorry is symbolic. Permanent by design. DO NOT DISCHARGE.",
+      "tags": [
+        "honest-open-gap",
+        "aware-sun",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 283,
+      "name": "theorem sun_empirical_self_coupling_open",
+      "kind": "theorem",
+      "decl_name": "sun_empirical_self_coupling_open",
+      "status": "stuck",
+      "difficulty": "permanent",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is the Aware Sun (aware-sun) paper admission; removing it without corresponding paper revision falsifies the framework.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "HONEST_OPEN_GAP (aware-sun A4): intrinsic self-directed predict/measure/correct loop absent. Literal Prop provable with degenerate witnesses; sorry is symbolic. Permanent by design. DO NOT DISCHARGE.",
+      "tags": [
+        "honest-open-gap",
+        "aware-sun",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "attempt_history": [
@@ -20701,7 +20812,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 217,
+      "line": 218,
       "missing_typeclasses": [],
       "name": "def ymLieAlgebra",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -20742,7 +20853,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T18:33:37.716810",
       "last_attempt_notes": "",
-      "line": 289,
+      "line": 290,
       "missing_typeclasses": [],
       "name": "def yangMillsAction",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -20794,7 +20905,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 102] [success] 2 definition sorrys ELIMINATED. Now has actual formula A'_\u03bc = Ad(g)A_\u03bc + \u03c9_\u03bc.",
-      "line": 345,
+      "line": 346,
       "missing_typeclasses": [],
       "name": "def gaugeTransform",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -20835,7 +20946,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-08T22:00:40.894230",
       "last_attempt_notes": "",
-      "line": 364,
+      "line": 365,
       "missing_typeclasses": [],
       "name": "theorem fieldStrength_gauge_covariant",
       "reference": "Bleecker, Ch. 3 Thm 3.3.1; Nakahara, Eq. (11.21)",
@@ -20887,7 +20998,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 102] [success] via pointwise integrand equality + Ad-invariance.",
-      "line": 473,
+      "line": 474,
       "missing_typeclasses": [],
       "name": "theorem yangMillsAction_gauge_invariant",
       "reference": "[Bleecker, Ch. 3 Thm 3.3.1](https://store.doverpublications.com/products/9780486445464)",
@@ -20928,7 +21039,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T20:31:14.746491",
       "last_attempt_notes": "",
-      "line": 641,
+      "line": 642,
       "missing_typeclasses": [],
       "name": "theorem bianchi_identity",
       "reference": "[Bleecker, Ch. 3 \u00a73.3](https://store.doverpublications.com/products/9780486445464)",
@@ -38557,6 +38668,48 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "id": "awareness_sun",
+      "label": "AWARENESS audit of the Sun \u2014 capacity yes, organization open",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_core",
+        "awareness_separation",
+        "solar_compute_substrate"
+      ],
+      "witness_level": "intended",
+      "desc": "Applies the four-condition AWARENESS predicate (Foundations/Awareness/Core.lean) to the Sun, for the paper \"The Aware Sun, Compiled\" (Papers/aware-sun/). A2 (thermodynamic grounding) holds GENUINELY \u2014 the Sun's real T_eff = 5772 K, and its Landauer/Bekenstein capacity dwarfs the entire biosphere by 19\u201344 OOM (SolarComputeSubstrate.lean). But the Sun-as-instance FAILS A3 (its classifier never returns .genuine) \u2014 proved as sun_fails_core_A3 \u2014 hence FAILS IsAware as-is (sun_not_isAware, a genuine theorem). The deeper research question \u2014 whether any INTRINSIC self-representation (A1), honest self-classifier (A3), or self-directed empirical coupling (A4) could exist for the Sun \u2014 is recorded as three permanent honest-gap sorrys. Thesis: awareness is gated by organization, not stellar physics.",
+      "relevance": "The honest spine of the companion paper. It refuses to fake an aware Sun: instead it proves the capacity condition genuinely, proves the Sun fails IsAware as-is, and marks the organization questions open. The provocative numbers (paper headline) live in SolarComputeSubstrate; the honesty (the Sun is not aware) lives here. Distances from Sheldrake's \"Is the Sun Conscious?\" (JCS 2021) exactly as the Participatory Proof distances AWARENESS from phenomenal consciousness.",
+      "diffRationale": "sunAwareSystem instance (real T_eff; classifier deliberately never .genuine) + sun_thermodynamic_grounding (A2, genuine) + sun_fails_core_A3 + sun_not_isAware (genuine negatives) + sun_satisfies_capacity_not_organization (A2 + capacity margins) + sun_isAware_iff_organized (reuses Separation.isAware_iff_core_and_witnessed) + three PERMANENT honest-gap sorrys (A1/A3/A4 intrinsic-organization questions, tagged aware-sun/permanent-by-design, DO NOT DISCHARGE). Zero axioms; three permanent sorrys by design; the genuine declarations are assert_no_sorry + assert_pure_kernel guarded.",
+      "ref": "Mischa & Claude Opus 4.8, \"The Aware Sun, Compiled\", Papers/aware-sun/ (2026-06); Sheldrake, \"Is the Sun Conscious?\", J. Consciousness Studies 28(3-4) (2021)",
+      "url": "https://physproof.thisness.us/aware-sun",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "The Aware Sun, Compiled (paper)",
+          "url": "https://physproof.thisness.us/aware-sun",
+          "type": "paper"
+        },
+        {
+          "title": "The Participatory Proof (AWARENESS paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        },
+        {
+          "title": "Sheldrake, Is the Sun Conscious?",
+          "url": "https://www.ingentaconnect.com/contentone/imp/jcs/2021/00000028/f0020003/art00012",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "stuck",
+      "sorry_count": 3
+    },
+    {
       "file": "PhysProof/Foundations/CellularAutomata.lean",
       "body": "# Cellular Automata: Zuse's Computational Substrate\n\n> \"Rechnender Raum\" (Calculating Space)\n> \u2014 Konrad Zuse (1969)\n\nZuse proposed in 1969 that the universe is computed by a cellular automaton.\nThis file formalizes the basic theory: deterministic evolution, reversibility,\nand the key theorem that reversible CAs conserve information (no entropy\nincrease when the rule is injective).\n\n## Main definitions\n\n* `CellularAutomaton` \u2014 a CA with finite state set and local transition rule\n* `CellularAutomaton.evolve` \u2014 deterministic n-step evolution\n* `CellularAutomaton.IsReversible` \u2014 the global rule is injective (bijective on configs)\n* `CA_deterministic` \u2014 evolution is a function (deterministic by construction)\n* `reversible_CA_information_conservation` \u2014 injective rule \u2192 information is preserved\n\n## Connection to Digital Physics\n\nThe BF tape in `ItFromBit/Brainfuck.lean` IS a 1D cellular automaton with\na moving head. Formalizing CAs separately gives a cleaner foundation for\nZuse's thesis: the universe is a CA, and the BF interpreter is a specific\ninstance of CA-like computation on a tape.\n\n## Connection to Yang-Mills\n\nLattice gauge theory (`LatticeGaugeTheory.lean`) discretizes Yang-Mills on\na lattice \u2014 effectively a cellular automaton where the state at each link\nis a group element and the update rule is the Wilson action. The spectral\ngap of the lattice Hamiltonian is the mass gap in the continuum limit.",
       "id": "cellular_automata",
@@ -39329,6 +39482,11 @@
           "title": "3Blue1Brown, Reinventing Entropy (video)",
           "url": "https://www.youtube.com/watch?v=l6DKRf-fAAM",
           "type": "video"
+        },
+        {
+          "title": "Kullback & Leibler 1951: On Information and Sufficiency",
+          "url": "https://doi.org/10.1214/aoms/1177729694",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -39425,6 +39583,47 @@
           "title": "3Blue1Brown, Reinventing Entropy (video)",
           "url": "https://www.youtube.com/watch?v=l6DKRf-fAAM",
           "type": "video"
+        },
+        {
+          "title": "Shannon 1948: A Mathematical Theory of Communication",
+          "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "id": "gaia_simulation",
+      "label": "Engulfing Gaia \u2014 the atom budget to simulate the biosphere into AWARENESS",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "solar_compute_substrate",
+        "awareness_core"
+      ],
+      "desc": "Gaia (the biosphere/technosphere) transduces the Sun's energy into computation. This module bounds the compute to engulf Gaia in an asymptotically-deterministic, physically-validated, atom-resolved simulation \u2014 \"computational AWARENESS of nearly every atom.\" Atom budgets: living biosphere ~10\u2074\u00b9, Gaian envelope ~10\u2074\u2077, whole Earth ~1.3\u00d710\u2075\u2070. Cost: real-time molecular dynamics is N \u00d7 ops/atom/step \u00d7 steps/s (classical ~10\u2074 ops/atom/step, ab-initio/quantum ~10\u2077; 1 fs timestep \u2192 10\u00b9\u2075 steps/s). Proves the Sun's radiated-power compute (~10\u2074\u2079 ops/s) falls 11\u201320 OOM short of real-time atom-resolution of even the living biosphere, while the Sun's rest-energy Lloyd ceiling (~10\u2078\u00b9 ops/s) clears whole-Earth real-time simulation at quantum fidelity by ~10\u2079. Engulfing Gaia requires harvesting the Sun's mass, not just its light. All kernel-checked over exact \u211a.",
+      "relevance": "The constructive core of \"The Aware Sun, Compiled\" (Papers/aware-sun/): how Gaia turns solar energy into computational self-awareness, and exactly how much compute it takes to bring every atom of the planet under a validated deterministic simulation. Makes A2 (thermodynamic grounding) the BINDING constraint \u2014 the energy/compute budget is the whole story \u2014 and quantifies the buildout from today's technosphere (~10\u00b2\u00b2 ops/s) through a Dyson swarm to mass-energy computing.",
+      "diffRationale": "Atom-budget constants + a SimRegime structure (atoms \u00d7 ops/atom/step \u00d7 steps/s) with computeCost + the realtime classical/quantum cost defs + maxAtoms + coverage fraction + sufficiency/insufficiency theorems against the Sun's radiated and rest-energy ceilings (from SolarComputeSubstrate) + the buildout milestone thresholds + a validation-observable tie-in. All numeric facts close by norm_num. Zero sorrys, zero new axioms. Imports SolarComputeSubstrate. Domain override information_theory.",
+      "ref": "Bar-On, Phillips & Milo PNAS 115 (2018) [biomass]; Lloyd Nature 406 (2000); Pr\u0161a et al. AJ 152 (2016) [IAU 2015]; molecular-dynamics cost ~10\u2074 ops/atom/step (classical), ~10\u2077 (ab-initio)",
+      "url": "https://physproof.thisness.us/aware-sun",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "The Aware Sun, Compiled (paper)",
+          "url": "https://physproof.thisness.us/aware-sun",
+          "type": "paper"
+        },
+        {
+          "title": "Bar-On, Phillips & Milo 2018: The biomass distribution on Earth",
+          "url": "https://www.pnas.org/doi/abs/10.1073/pnas.1711842115",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -39466,6 +39665,48 @@
         {
           "title": "Deffner & Campbell 2017: Quantum speed limits \u2014 from Heisenberg's uncertainty principle to optimal quantum control",
           "url": "https://doi.org/10.1088/1751-8121/aa86c6",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "id": "solar_compute_substrate",
+      "label": "Solar Compute Substrate \u2014 the Sun's Landauer/Bekenstein capacity vs the biosphere",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "ultimate_laptop",
+        "awareness_core",
+        "bekenstein_bound"
+      ],
+      "desc": "The Sun viewed as a physical computational substrate, against the terrestrial biosphere. Stores the IAU 2015 / SI-2019 solar constants as exact \u211a, derives the Landauer radiated-power compute ceiling L\u2609/(k_B T ln2) \u2248 6.9 \u00d7 10\u2074\u2075 ops/s (and a cold-CMB-sink variant \u2248 1.5 \u00d7 10\u2074\u2079 ops/s), the Bekenstein information capacity 2\u03c0 M\u2609c\u00b2 R\u2609/(\u210fc ln2) \u2248 3.6 \u00d7 10\u2078\u00b2 bits, and the Lloyd rest-energy absolute ceiling ~10\u2078\u00b9 ops/s. Proves these dwarf the biosphere's neuronal capacity (~10\u00b2\u2076 synaptic ops/s) and information content (~10\u00b3\u2078 bits) by 19\u201344 orders of magnitude, and that the energy flux to surpass all of Earth's neurons is ~megawatt-scale (\u226a 10\u207b\u00b9\u2075 L\u2609). The capacity (A2) side of the AWARENESS audit of the Sun (Papers/aware-sun/, \"The Aware Sun, Compiled\").",
+      "relevance": "The companion paper applies the four-condition AWARENESS predicate (Foundations/Awareness/Core.lean) to the Sun. This module supplies the genuine, kernel-checked A2 (thermodynamic-grounding/capacity) content: the Sun's compute ceiling and information capacity exceed the entire terrestrial biosphere by 19\u201344 OOM. It is the Sun-vs-biosphere specialization of UltimateLaptop.lean (which proves the 1 kg / 1 L Lloyd ceiling), reusing the same \u211a-rational scheme so every inequality closes by norm_num. The honest thesis it backs: awareness is gated by organization (A1/A3/A4), not by the stellar substrate \u2014 the substrate is not the bottleneck.",
+      "diffRationale": "~12 \u211a constants (solar radius/luminosity/T_eff/mass + Landauer/Bekenstein/Lloyd ceilings + biosphere comparison + surpass-energy) + a SolarComputeSubstrate structure with positivity invariants + the theSun instance + strict-inequality theorems (Landauer/Bekenstein/cold-sink exceed biosphere) + margin theorems putting the 10\u00b9\u2079/10\u00b2\u00b3/10\u2074\u2074 OOM gaps in the type + the megawatt surpass-energy bound + a Landauer-below-Lloyd honesty theorem + positivity. Zero sorrys, zero new axioms; all numeric facts close by norm_num. Imports ThermoTriangle. Domain override information_theory.",
+      "ref": "Lloyd Nature 406 (2000); Bekenstein PRD 23 (1981); Landauer IBM J 5 (1961); Pr\u0161a et al. AJ 152 (2016) [IAU 2015 Res B3]; Ray \"How many neurons are there?\" (2017); Landenmark, Forgan & Cockell PLOS Biol 13 (2015)",
+      "url": "https://physproof.thisness.us/aware-sun",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "The Aware Sun, Compiled (paper)",
+          "url": "https://physproof.thisness.us/aware-sun",
+          "type": "paper"
+        },
+        {
+          "title": "Lloyd 2000: Ultimate physical limits to computation",
+          "url": "https://arxiv.org/abs/quant-ph/9908043",
+          "type": "paper"
+        },
+        {
+          "title": "IAU 2015 Resolution B3 (Pr\u0161a et al. 2016)",
+          "url": "https://arxiv.org/abs/1605.09788",
           "type": "paper"
         }
       ],
@@ -43157,6 +43398,11 @@
           "title": "Mathlib: Finset.sum",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Group/Finset.html",
           "type": "mathlib"
+        },
+        {
+          "title": "Yang & Mills 1954: Conservation of isotopic spin and isotopic gauge invariance",
+          "url": "https://doi.org/10.1103/PhysRev.96.191",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -50033,6 +50279,42 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "id": "solar_compute_test",
+      "label": "Solar Compute Test \u2014 the Sun's capacity vs the biosphere (validation)",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction",
+        "solar_compute_substrate"
+      ],
+      "desc": "Empirical-validation arc for the AWARENESS audit of the Sun (Papers/aware-sun/). Measurement structures for the Sun's Landauer compute ceiling (~6.9 \u00d7 10\u2074\u2075 ops/s), Bekenstein information capacity (~3.6 \u00d7 10\u2078\u00b2 bits), the terrestrial biosphere's neuronal capacity (~10\u00b2\u2076 synaptic ops/s) and information content (~10\u00b3\u2078 bits), the megawatt energy to surpass all of Earth's neurons, and the solar luminosity. A TestablePrediction instance witnesses that the biosphere's neuronal rate sits far below the Sun's compute ceiling, with a Popper-style falsifier: a biosphere ever measured at or above the Sun's ceiling would refute the \"substrate is not the bottleneck\" premise. The 19\u201344 orders-of-magnitude gaps are the empirical content of \"the Sun is not the bottleneck.\"",
+      "relevance": "Anchors the genuine capacity (A2) numbers of SolarComputeSubstrate.lean and Awareness/Sun.lean to cite-able measurements (IAU 2015, Lloyd 2000, Bekenstein 1981, Ray 2017, Landenmark 2015), giving the paper's order-of-magnitude tables a Validation-level home with a falsification channel. Pairs Foundations (the inequalities) with Validation (the measurements), closing the empirical/structural loop the way UltimateLaptopTest pairs with UltimateLaptop.",
+      "diffRationale": "Six Measurement structures + ordering theorems (biosphere below Sun on both rate and capacity; surpass-energy below luminosity) + a TestablePrediction instance + consistency proof + a Popper-style falsifier. All numeric facts close by norm_num over rational arithmetic. Zero sorrys, zero new axioms. Imports TestablePrediction and SolarComputeSubstrate. Domain override information_theory.",
+      "ref": "Lloyd Nature 406 (2000); Bekenstein PRD 23 (1981); Pr\u0161a et al. AJ 152 (2016) [IAU 2015 Res B3]; Ray \"How many neurons are there?\" (2017); Landenmark et al. PLOS Biol 13 (2015)",
+      "url": "https://physproof.thisness.us/aware-sun",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "The Aware Sun, Compiled (paper)",
+          "url": "https://physproof.thisness.us/aware-sun",
+          "type": "paper"
+        },
+        {
+          "title": "Lloyd 2000: Ultimate physical limits to computation",
+          "url": "https://arxiv.org/abs/quant-ph/9908043",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/TestablePrediction.lean",
       "body": "# TestablePrediction: Generic Theory-vs-Experiment Pattern\n\nThis file defines the `TestablePrediction` typeclass that abstracts the common pattern\nfrom BellTest, BekensteinTest, and SpectralTest into a reusable structure.\n\n## Main definitions\n\n- `TestablePrediction`            : typeclass pairing a theoretical bound with a measurement\n- `TestablePrediction.isConsistent` : derived predicate -- measurement interval within bound\n- `TestablePrediction.falsify`    : generic falsification theorem via modus tollens\n\n## Physics context\n\nEvery scientific theory makes predictions about observable quantities. A testable\nprediction encodes two pieces of data:\n1. The **theoretical bound** on the observable (a set of reals)\n2. The **experimental measurement** of that observable (with uncertainty)\n\nConsistency means the measurement's uncertainty interval lies entirely within the\ntheoretical bound. Falsification is the contrapositive: if the measurement violates\nthe bound, the theory is false. This is Popper's falsifiability criterion formalized\nin Lean.\n\n## Design decisions\n\n- D-01: `isConsistent` is a derived def (not a field), using `Measurement.consistentWith`\n- D-02: Minimal fields only -- no `experimentName` or citation (those are in `Measurement`)\n- D-04: Generic `falsify` uses `mt` once, works for all instances\n- D-05: Typeclass defined here; instances in existing test files\n\n## Connection to Yang-Mills\n\nThe mass gap claim will ultimately be a `TestablePrediction` instance: the theoretical\nbound is the mass gap region (0, infinity), and the measurement will come from lattice\nQCD glueball mass simulations. The same `falsify` theorem will apply.",
       "id": "testable_prediction",
@@ -50151,6 +50433,11 @@
           "title": "Parallel computing (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Parallel_computing",
           "type": "wiki"
+        },
+        {
+          "title": "Wheeler 1990: Information, Physics, Quantum \u2014 The Search for Links (in Zurek, ed.)",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -50184,6 +50471,11 @@
           "title": "Digital physics (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Digital_physics",
           "type": "wiki"
+        },
+        {
+          "title": "Wheeler 1990: Information, Physics, Quantum \u2014 The Search for Links (in Zurek, ed.)",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -50218,6 +50510,11 @@
           "title": "Honest-count framework (witness depth)",
           "url": "docs/WITNESS-DEPTH.md",
           "type": "doc"
+        },
+        {
+          "title": "Wheeler 1990: Information, Physics, Quantum \u2014 The Search for Links (in Zurek, ed.)",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -50254,6 +50551,11 @@
           "title": "Poincar\u00e9 recurrence theorem (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Poincar%C3%A9_recurrence_theorem",
           "type": "wiki"
+        },
+        {
+          "title": "Wheeler 1990: Information, Physics, Quantum \u2014 The Search for Links (in Zurek, ed.)",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -50289,6 +50591,11 @@
           "title": "Functional completeness (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Functional_completeness",
           "type": "wiki"
+        },
+        {
+          "title": "Wheeler 1990: Information, Physics, Quantum \u2014 The Search for Links (in Zurek, ed.)",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -50325,6 +50632,11 @@
           "title": "Bijection / pigeonhole on finite sets",
           "url": "https://en.wikipedia.org/wiki/Pigeonhole_principle",
           "type": "wiki"
+        },
+        {
+          "title": "Wheeler 1990: Information, Physics, Quantum \u2014 The Search for Links (in Zurek, ed.)",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -50360,6 +50672,11 @@
           "title": "Simulation hypothesis (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Simulation_hypothesis",
           "type": "wiki"
+        },
+        {
+          "title": "Wheeler 1990: Information, Physics, Quantum \u2014 The Search for Links (in Zurek, ed.)",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -50396,6 +50713,11 @@
           "title": "Limits of computation (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Limits_of_computation",
           "type": "wiki"
+        },
+        {
+          "title": "Wheeler 1990: Information, Physics, Quantum \u2014 The Search for Links (in Zurek, ed.)",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,

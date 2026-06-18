@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-16T15:07:48.549036",
+  "generated": "2026-06-18T07:57:27.030003",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -9521,9 +9521,41 @@
       "signature": "theorem integral_scalarPVMMeasure_smul (E : ProjectionValuedMeasure H) (c : \u2102) (x : H) (f : \u211d \u2192 \u2102) : \u222b t, f t \u2202(scalarPVMMeasure E (c \u2022 x)) = (\u2016c\u2016 * \u2016c\u2016 : \u211d) \u2022 \u222b t, f t \u2202(scalarPVMMeasure E x)",
       "hash": "0da8bf463c137b34"
     },
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_integrable_of_bounded": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1444,
+      "name": "scalarPVMMeasure_integrable_of_bounded",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasure_integrable_of_bounded (E : ProjectionValuedMeasure H) (v : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : AEStronglyMeasurable f (scalarPVMMeasure E v)) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : Integrable f (scalarPVMMeasure E v)",
+      "hash": "92b04bc48a0b7ad8"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_parallelogram_measure": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1460,
+      "name": "scalarPVMMeasure_parallelogram_measure",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasure_parallelogram_measure (E : ProjectionValuedMeasure H) (x y : H) : scalarPVMMeasure E (x + y) + scalarPVMMeasure E (x - y) = (2 : ENNReal) \u2022 (scalarPVMMeasure E x + scalarPVMMeasure E y)",
+      "hash": "c6fbbbffff1c75f4"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::integral_scalarPVMMeasure_parallelogram": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1478,
+      "name": "integral_scalarPVMMeasure_parallelogram",
+      "kind": "theorem",
+      "signature": "theorem integral_scalarPVMMeasure_parallelogram (E : ProjectionValuedMeasure H) (x y : H) (f : \u211d \u2192 \u2102) (h\u2081 : Integrable f (scalarPVMMeasure E (x + y))) (h\u2082 : Integrable f (scalarPVMMeasure E (x - y))) (h\u2083 : Integrable f (scalarPVMMeasure E x)) (h\u2084 : Integrable f (scalarPVMMeasure E y)) : (\u222b t, f t \u2202(scalarPVMMeasure E (x + y))) + (\u222b t, f t \u2202(scalarPVMMeasure E (x - y))) = 2 * ((\u222b t, f t \u2202(scalarPVMMeasure E x)) + (\u222b t, f t \u2202(scalarPVMMeasure E y)))",
+      "hash": "3b6f0d95f9747b67"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::integral_scalarPVMMeasure_parallelogram_of_bounded": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1499,
+      "name": "integral_scalarPVMMeasure_parallelogram_of_bounded",
+      "kind": "theorem",
+      "signature": "theorem integral_scalarPVMMeasure_parallelogram_of_bounded (E : ProjectionValuedMeasure H) (x y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : (\u222b t, f t \u2202(scalarPVMMeasure E (x + y))) + (\u222b t, f t \u2202(scalarPVMMeasure E (x - y))) = 2 * ((\u222b t, f t \u2202(scalarPVMMeasure E x)) + (\u222b t, f t \u2202(scalarPVMMeasure E y)))",
+      "hash": "3b3fa98212d932d8"
+    },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1442,
+      "line": 1515,
       "name": "offDiagIntegral_add",
       "kind": "theorem",
       "signature": "theorem offDiagIntegral_add (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (x y : H) (hf\u2081 : Integrable f (scalarPVMMeasure E (x + y))) (hg\u2081 : Integrable g (scalarPVMMeasure E (x + y))) (hf\u2082 : Integrable f (scalarPVMMeasure E (x - y))) (hg\u2082 : Integrable g (scalarPVMMeasure E (x - y))) (hf\u2083 : Integrable f (scalarPVMMeasure E (x - Complex.I \u2022 y))) (hg\u2083 : Integrable g (scalarPVMMeasure E (x - Complex.I \u2022 y))) (hf\u2084 : Integrable f (scalarPVMMeasure E (x + Complex.I \u2022 y))) (hg\u2084 : Integrable g (scalarPVM",
@@ -9531,15 +9563,31 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_sub": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1461,
+      "line": 1534,
       "name": "offDiagIntegral_sub",
       "kind": "theorem",
       "signature": "theorem offDiagIntegral_sub (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (x y : H) (hf\u2081 : Integrable f (scalarPVMMeasure E (x + y))) (hg\u2081 : Integrable g (scalarPVMMeasure E (x + y))) (hf\u2082 : Integrable f (scalarPVMMeasure E (x - y))) (hg\u2082 : Integrable g (scalarPVMMeasure E (x - y))) (hf\u2083 : Integrable f (scalarPVMMeasure E (x - Complex.I \u2022 y))) (hg\u2083 : Integrable g (scalarPVMMeasure E (x - Complex.I \u2022 y))) (hf\u2084 : Integrable f (scalarPVMMeasure E (x + Complex.I \u2022 y))) (hg\u2084 : Integrable g (scalarPVM",
       "hash": "30a9451cff819df3"
     },
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_add_of_bounded": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1559,
+      "name": "offDiagIntegral_add_of_bounded",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegral_add_of_bounded (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (x y : H) {Cf Cg : \u211d} (hf_meas : Measurable f) (hg_meas : Measurable g) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hg_bdd : \u2200 t, \u2016g t\u2016 \u2264 Cg) : offDiagIntegral E (fun t => f t + g t) x y = offDiagIntegral E f x y + offDiagIntegral E g x y",
+      "hash": "bfea8af1a5bf154a"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_sub_of_bounded": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1580,
+      "name": "offDiagIntegral_sub_of_bounded",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegral_sub_of_bounded (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (x y : H) {Cf Cg : \u211d} (hf_meas : Measurable f) (hg_meas : Measurable g) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hg_bdd : \u2200 t, \u2016g t\u2016 \u2264 Cg) : offDiagIntegral E (fun t => f t - g t) x y = offDiagIntegral E f x y - offDiagIntegral E g x y",
+      "hash": "5493a932d8f75409"
+    },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::sum_norm_sq_proj_mono": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1477,
+      "line": 1595,
       "name": "sum_norm_sq_proj_mono",
       "kind": "theorem",
       "signature": "theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H) (n m : \u2115) (hnm : n \u2264 m) (x : H) : Finset.sum (Finset.range (2 * n * 2^n)) (fun k => let ik",
@@ -9547,7 +9595,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::stepApprox_factored": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1499,
+      "line": 1617,
       "name": "stepApprox_factored",
       "kind": "theorem",
       "signature": "theorem stepApprox_factored (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) (x : H) : (stepApprox E f n) x = (stepApprox E f n) ((E.proj (Ico (-(n : \u211d)) n)).toClm x)",
@@ -9555,7 +9603,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::norm_stepApprox_outer_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1545,
+      "line": 1663,
       "name": "norm_stepApprox_outer_le",
       "kind": "theorem",
       "signature": "theorem norm_stepApprox_outer_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (n m : \u2115) (x : H) : \u2016(stepApprox E f m) x - (stepApprox E f m) ((E.proj (Ico (-(n : \u211d)) n)).toClm x)\u2016 \u2264 C * \u2016x - (E.proj (Ico (-(n : \u211d)) n)).toClm x\u2016",
@@ -9563,7 +9611,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::norm_stepApprox_diff_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1569,
+      "line": 1687,
       "name": "norm_stepApprox_diff_le",
       "kind": "theorem",
       "signature": "theorem norm_stepApprox_diff_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (n m : \u2115) (x : H) : \u2016(stepApprox E f m) x - (stepApprox E f n) x\u2016 \u2264 C * \u2016x - (E.proj (Ico (-(n : \u211d)) n)).toClm x\u2016 + \u2016(stepApprox E f m) ((E.proj (Ico (-(n : \u211d)) n)).toClm x) - (stepApprox E f n) x\u2016",
@@ -12352,6 +12400,126 @@
       "kind": "def",
       "signature": "noncomputable def decidableEmpiricallyAnchored (S : PhysicalAwareSystem) (\u03b5 : \u211d) : Decidable (EmpiricallyAnchored S \u03b5)",
       "hash": "a692950528491763"
+    },
+    "PhysProof/Foundations/Awareness/Sun.lean::sunSubstrate": {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 94,
+      "name": "sunSubstrate",
+      "kind": "def",
+      "signature": "def sunSubstrate : PhysicalSystem where state",
+      "hash": "877c738377b5a899"
+    },
+    "PhysProof/Foundations/Awareness/Sun.lean::sunCharAlphabet": {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 100,
+      "name": "sunCharAlphabet",
+      "kind": "def",
+      "signature": "def sunCharAlphabet : DiscreteAlphabet where sym",
+      "hash": "be75e9f4a7fc0f94"
+    },
+    "PhysProof/Foundations/Awareness/Sun.lean::sunAlphabetizer": {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 108,
+      "name": "sunAlphabetizer",
+      "kind": "def",
+      "signature": "def sunAlphabetizer : Alphabetizer sunSubstrate sunCharAlphabet where interp",
+      "hash": "22b5abcd765d0aa2"
+    },
+    "PhysProof/Foundations/Awareness/Sun.lean::sunClassifier": {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 119,
+      "name": "sunClassifier",
+      "kind": "def",
+      "signature": "def sunClassifier : HonestClassifier sunCharAlphabet where classify",
+      "hash": "f1e0ed8cd09ff7b8"
+    },
+    "PhysProof/Foundations/Awareness/Sun.lean::sunBenchmark": {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 125,
+      "name": "sunBenchmark",
+      "kind": "def",
+      "signature": "def sunBenchmark : EmpiricalBenchmark where experiments",
+      "hash": "ba21519105284afb"
+    },
+    "PhysProof/Foundations/Awareness/Sun.lean::sunAwareSystem": {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 132,
+      "name": "sunAwareSystem",
+      "kind": "def",
+      "signature": "def sunAwareSystem : PhysicalAwareSystem where P",
+      "hash": "2980528de1ea5ea4"
+    },
+    "PhysProof/Foundations/Awareness/Sun.lean::sun_thermodynamic_grounding": {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 148,
+      "name": "sun_thermodynamic_grounding",
+      "kind": "theorem",
+      "signature": "theorem sun_thermodynamic_grounding : ThermodynamicGrounding sunAwareSystem",
+      "hash": "ab5af086e4c3f908"
+    },
+    "PhysProof/Foundations/Awareness/Sun.lean::sun_fails_core_A3": {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 158,
+      "name": "sun_fails_core_A3",
+      "kind": "theorem",
+      "signature": "theorem sun_fails_core_A3 : \u00ac HonestlyClassifies sunAwareSystem",
+      "hash": "c51db9ea87570883"
+    },
+    "PhysProof/Foundations/Awareness/Sun.lean::sun_not_isAware": {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 170,
+      "name": "sun_not_isAware",
+      "kind": "theorem",
+      "signature": "theorem sun_not_isAware (\u03b5 : \u211d) : \u00ac PhysicalAwareSystem.IsAware sunAwareSystem \u03b5 := by rintro \u27e8_, _, hA3, _\u27e9 exact sun_fails_core_A3 hA3 /-! ## The thesis, honestly stated -/ /",
+      "hash": "ec71f0d8c2ed948a"
+    },
+    "PhysProof/Foundations/Awareness/Sun.lean::sun_satisfies_capacity_not_organization": {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 182,
+      "name": "sun_satisfies_capacity_not_organization",
+      "kind": "theorem",
+      "signature": "theorem sun_satisfies_capacity_not_organization : ThermodynamicGrounding sunAwareSystem \u2227 biosphereNeuronalRate_ops_per_s < sunLandauerRate_ops_per_s \u2227 biosphereInfo_bits < sunBekensteinCapacity_bits",
+      "hash": "25db7a8a407c91c8"
+    },
+    "PhysProof/Foundations/Awareness/Sun.lean::sun_isAware_iff_organized": {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 196,
+      "name": "sun_isAware_iff_organized",
+      "kind": "theorem",
+      "signature": "theorem sun_isAware_iff_organized (\u03b5 : \u211d) : PhysicalAwareSystem.IsAware sunAwareSystem \u03b5 \u2194 (AlphabetizationClosure sunAwareSystem \u2227 HonestlyClassifies sunAwareSystem) \u2227 (ThermodynamicGrounding sunAwareSystem \u2227 EmpiricallyAnchored sunAwareSystem \u03b5)",
+      "hash": "8822196cdcad4c02"
+    },
+    "PhysProof/Foundations/Awareness/Sun.lean::sun_alphabetization_closure_open": {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 230,
+      "name": "sun_alphabetization_closure_open",
+      "kind": "theorem",
+      "signature": "theorem sun_alphabetization_closure_open :",
+      "hash": "1b9eebf9386d3219"
+    },
+    "PhysProof/Foundations/Awareness/Sun.lean::sun_honest_classifier_absent": {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 257,
+      "name": "sun_honest_classifier_absent",
+      "kind": "theorem",
+      "signature": "theorem sun_honest_classifier_absent :",
+      "hash": "cb346d3ff1ba3152"
+    },
+    "PhysProof/Foundations/Awareness/Sun.lean::sun_empirical_self_coupling_open": {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 283,
+      "name": "sun_empirical_self_coupling_open",
+      "kind": "theorem",
+      "signature": "theorem sun_empirical_self_coupling_open :",
+      "hash": "64b77b375044644b"
+    },
+    "PhysProof/Foundations/Awareness/Sun.lean::sunPermanentGaps": {
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "line": 294,
+      "name": "sunPermanentGaps",
+      "kind": "def",
+      "signature": "def sunPermanentGaps : List String := [ \"sun_alphabetization_closure_open\"",
+      "hash": "531dcd056382598f"
     },
     "PhysProof/Foundations/CellularAutomata.lean::CellularAutomaton": {
       "file": "PhysProof/Foundations/CellularAutomata.lean",
@@ -15643,7 +15811,7 @@
     },
     "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::crossEntropy": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 81,
+      "line": 82,
       "name": "crossEntropy",
       "kind": "def",
       "signature": "noncomputable def crossEntropy (p q : FinDist \u03b1) : \u211d := - \u2211 i, p.prob i * Real.log (q.prob i) /",
@@ -15651,7 +15819,7 @@
     },
     "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::klDivD": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 86,
+      "line": 87,
       "name": "klDivD",
       "kind": "def",
       "signature": "noncomputable def klDivD (p q : FinDist \u03b1) : \u211d := \u2211 i, p.prob i * Real.log (p.prob i / q.prob i) /",
@@ -15659,7 +15827,7 @@
     },
     "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::klDivD_nonneg": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 94,
+      "line": 95,
       "name": "klDivD_nonneg",
       "kind": "theorem",
       "signature": "theorem klDivD_nonneg (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : 0 \u2264 klDivD p q",
@@ -15667,7 +15835,7 @@
     },
     "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::crossEntropy_eq_H_add_kl": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 121,
+      "line": 122,
       "name": "crossEntropy_eq_H_add_kl",
       "kind": "theorem",
       "signature": "theorem crossEntropy_eq_H_add_kl (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : crossEntropy p q = H p + klDivD p q",
@@ -15675,7 +15843,7 @@
     },
     "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::gibbs_inequality": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 139,
+      "line": 140,
       "name": "gibbs_inequality",
       "kind": "theorem",
       "signature": "theorem gibbs_inequality (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : H p \u2264 crossEntropy p q",
@@ -15683,7 +15851,7 @@
     },
     "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::crossEntropy_self": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 145,
+      "line": 146,
       "name": "crossEntropy_self",
       "kind": "theorem",
       "signature": "theorem crossEntropy_self (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : crossEntropy p p = H p",
@@ -15811,7 +15979,7 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::L": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 90,
+      "line": 91,
       "name": "L",
       "kind": "def",
       "signature": "noncomputable def L (d : FinDist \u03b1) (\u2113 : \u03b1 \u2192 \u2115) : \u211d := \u2211 i, d.prob i * (\u2113 i : \u211d) /",
@@ -15819,7 +15987,7 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::kraftAdmissible": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 95,
+      "line": 96,
       "name": "kraftAdmissible",
       "kind": "def",
       "signature": "def kraftAdmissible (\u2113 : \u03b1 \u2192 \u2115) : Prop := (\u2211 i, (1 / 2 : \u211d) ^ (\u2113 i)) \u2264 1 /",
@@ -15827,7 +15995,7 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::shannonCode": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 98,
+      "line": 99,
       "name": "shannonCode",
       "kind": "def",
       "signature": "noncomputable def shannonCode (d : FinDist \u03b1) (i : \u03b1) : \u2115 := \u2308- Real.logb 2 (d.prob i)\u2309\u208a /",
@@ -15835,7 +16003,7 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::Hb_eq_sum": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 101,
+      "line": 102,
       "name": "Hb_eq_sum",
       "kind": "theorem",
       "signature": "theorem Hb_eq_sum (d : FinDist \u03b1) : Hb d = \u2211 i, d.prob i * (- Real.logb 2 (d.prob i))",
@@ -15843,7 +16011,7 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::shannonCode_kraft_admissible": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 111,
+      "line": 112,
       "name": "shannonCode_kraft_admissible",
       "kind": "theorem",
       "signature": "theorem shannonCode_kraft_admissible (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : kraftAdmissible (shannonCode p)",
@@ -15851,7 +16019,7 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::shannon_length_ge": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 132,
+      "line": 133,
       "name": "shannon_length_ge",
       "kind": "theorem",
       "signature": "theorem shannon_length_ge (p : FinDist \u03b1) : Hb p \u2264 L p (shannonCode p) := by rw [Hb_eq_sum] unfold L refine Finset.sum_le_sum (fun i _ => ?_) refine mul_le_mul_of_nonneg_left ?_ (p.nonneg i) simp only [shannonCode] exact Nat.le_ceil _ /",
@@ -15859,7 +16027,7 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::shannon_length_lt": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 142,
+      "line": 143,
       "name": "shannon_length_lt",
       "kind": "theorem",
       "signature": "theorem shannon_length_lt (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : L p (shannonCode p) < Hb p + 1",
@@ -15867,7 +16035,7 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::source_coding_theorem": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 170,
+      "line": 171,
       "name": "source_coding_theorem",
       "kind": "theorem",
       "signature": "theorem source_coding_theorem (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : \u2203 \u2113 : \u03b1 \u2192 \u2115, kraftAdmissible \u2113 \u2227 Hb p \u2264 L p \u2113 \u2227 L p \u2113 < Hb p + 1",
@@ -15875,11 +16043,451 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::entropy_le_expected_length": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 182,
+      "line": 183,
       "name": "entropy_le_expected_length",
       "kind": "theorem",
       "signature": "theorem entropy_le_expected_length (p : FinDist \u03b1) (\u2113 : \u03b1 \u2192 \u2115) (hadm : kraftAdmissible \u2113) : Hb p \u2264 L p \u2113",
       "hash": "9aa0765abdc9c662"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::livingBiosphere_atoms": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 135,
+      "name": "livingBiosphere_atoms",
+      "kind": "def",
+      "signature": "def livingBiosphere_atoms : \u211a := 10 ^ 41 /",
+      "hash": "eb40b790826ec33c"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaianEnvelope_atoms": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 139,
+      "name": "gaianEnvelope_atoms",
+      "kind": "def",
+      "signature": "def gaianEnvelope_atoms : \u211a := 10 ^ 47 /",
+      "hash": "061e186e3af283b4"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::wholeEarth_atoms": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 142,
+      "name": "wholeEarth_atoms",
+      "kind": "def",
+      "signature": "def wholeEarth_atoms : \u211a := 13 * 10 ^ 49 /-! ## Cost of an atom-resolved real-time simulation -/ /",
+      "hash": "8bff6fc5065cb2f8"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::opsPerAtomStep_classical": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 147,
+      "name": "opsPerAtomStep_classical",
+      "kind": "def",
+      "signature": "def opsPerAtomStep_classical : \u211a := 10 ^ 4 /",
+      "hash": "cbd6ce49cf49262c"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::opsPerAtomStep_quantum": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 150,
+      "name": "opsPerAtomStep_quantum",
+      "kind": "def",
+      "signature": "def opsPerAtomStep_quantum : \u211a := 10 ^ 7 /",
+      "hash": "44583c5c7b68911a"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::stepsPerSec_realtime": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 154,
+      "name": "stepsPerSec_realtime",
+      "kind": "def",
+      "signature": "def stepsPerSec_realtime : \u211a := 10 ^ 15 /",
+      "hash": "321e8fa6d6030131"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::opsPerAtomSec_classical": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 158,
+      "name": "opsPerAtomSec_classical",
+      "kind": "def",
+      "signature": "def opsPerAtomSec_classical : \u211a := opsPerAtomStep_classical * stepsPerSec_realtime /",
+      "hash": "054e75dfb9753848"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::opsPerAtomSec_quantum": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 162,
+      "name": "opsPerAtomSec_quantum",
+      "kind": "def",
+      "signature": "def opsPerAtomSec_quantum : \u211a := opsPerAtomStep_quantum * stepsPerSec_realtime /",
+      "hash": "8498de7bb592df2a"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::technosphere_ops_per_s": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 166,
+      "name": "technosphere_ops_per_s",
+      "kind": "def",
+      "signature": "def technosphere_ops_per_s : \u211a := 10 ^ 22 /-! ## The simulation-regime structure (the three-axis budget law) -/ /",
+      "hash": "45c653337e43cfa2"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::SimRegime": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 173,
+      "name": "SimRegime",
+      "kind": "structure",
+      "signature": "structure SimRegime where /",
+      "hash": "ba78cb9ca1f91514"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::SimRegime.computeCost": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 182,
+      "name": "SimRegime.computeCost",
+      "kind": "def",
+      "signature": "def SimRegime.computeCost (r : SimRegime) : \u211a := r.atoms * r.opsPerAtomStep * r.stepsPerSec /",
+      "hash": "a0ab830547e28e1e"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::SimRegime.feasibleWith": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 186,
+      "name": "SimRegime.feasibleWith",
+      "kind": "def",
+      "signature": "def SimRegime.feasibleWith (r : SimRegime) (R : \u211a) : Prop := r.computeCost \u2264 R /",
+      "hash": "49d45bf77f4aa91f"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaiaRealtimeClassical": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 189,
+      "name": "gaiaRealtimeClassical",
+      "kind": "def",
+      "signature": "def gaiaRealtimeClassical : SimRegime where atoms",
+      "hash": "123f8713ac874430"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaiaRealtimeQuantum": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 196,
+      "name": "gaiaRealtimeQuantum",
+      "kind": "def",
+      "signature": "def gaiaRealtimeQuantum : SimRegime where atoms",
+      "hash": "3107b164f93d758c"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::biosphereRealtimeClassical": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 202,
+      "name": "biosphereRealtimeClassical",
+      "kind": "def",
+      "signature": "def biosphereRealtimeClassical : SimRegime where atoms",
+      "hash": "725cace2eca889e3"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::computeForRealtimeClassical": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 210,
+      "name": "computeForRealtimeClassical",
+      "kind": "def",
+      "signature": "def computeForRealtimeClassical (N : \u211a) : \u211a := N * opsPerAtomSec_classical /",
+      "hash": "d6adc5d809e8d20d"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::maxAtomsRealtimeClassical": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 213,
+      "name": "maxAtomsRealtimeClassical",
+      "kind": "def",
+      "signature": "def maxAtomsRealtimeClassical (R : \u211a) : \u211a := R / opsPerAtomSec_classical /-! ## The honest frontier \u2014 the Sun's radiated budget is insufficient -/ /",
+      "hash": "becf845df85eab42"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::sun_radiated_below_biosphere_realtime": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 220,
+      "name": "sun_radiated_below_biosphere_realtime",
+      "kind": "theorem",
+      "signature": "theorem sun_radiated_below_biosphere_realtime : sunLandauerRate_coldSink_ops_per_s < biosphereRealtimeClassical.computeCost",
+      "hash": "7f4ff2e5d72e6c51"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::sun_radiated_below_wholeEarth_realtime": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 229,
+      "name": "sun_radiated_below_wholeEarth_realtime",
+      "kind": "theorem",
+      "signature": "theorem sun_radiated_below_wholeEarth_realtime : sunLandauerRate_coldSink_ops_per_s < gaiaRealtimeClassical.computeCost",
+      "hash": "173f4704742340eb"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::sun_restEnergy_suffices_wholeEarth_realtime": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 240,
+      "name": "sun_restEnergy_suffices_wholeEarth_realtime",
+      "kind": "theorem",
+      "signature": "theorem sun_restEnergy_suffices_wholeEarth_realtime : gaiaRealtimeClassical.computeCost < sunLloydRestEnergyCeiling_ops_per_s",
+      "hash": "32fc9e4451e44a2c"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::sun_restEnergy_suffices_wholeEarth_quantum": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 250,
+      "name": "sun_restEnergy_suffices_wholeEarth_quantum",
+      "kind": "theorem",
+      "signature": "theorem sun_restEnergy_suffices_wholeEarth_quantum : gaiaRealtimeQuantum.computeCost < sunLloydRestEnergyCeiling_ops_per_s",
+      "hash": "7bac6db2daafd483"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::engulf_gaia_requires_restEnergy": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 259,
+      "name": "engulf_gaia_requires_restEnergy",
+      "kind": "theorem",
+      "signature": "theorem engulf_gaia_requires_restEnergy : \u00ac gaiaRealtimeQuantum.feasibleWith sunLandauerRate_coldSink_ops_per_s \u2227 gaiaRealtimeQuantum.feasibleWith sunLloydRestEnergyCeiling_ops_per_s",
+      "hash": "a330b98645a449e4"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::one_sun_atom_capacity": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 277,
+      "name": "one_sun_atom_capacity",
+      "kind": "theorem",
+      "signature": "theorem one_sun_atom_capacity : 10 ^ 30 \u2264 maxAtomsRealtimeClassical sunLandauerRate_coldSink_ops_per_s \u2227 maxAtomsRealtimeClassical sunLandauerRate_coldSink_ops_per_s < livingBiosphere_atoms",
+      "hash": "f37564e3e2d23612"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::biosphere_realtime_sun_deficit": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 293,
+      "name": "biosphere_realtime_sun_deficit",
+      "kind": "theorem",
+      "signature": "theorem biosphere_realtime_sun_deficit : 10 ^ 10 * sunLandauerRate_coldSink_ops_per_s < biosphereRealtimeClassical.computeCost \u2227 biosphereRealtimeClassical.computeCost < 10 ^ 11 * sunLandauerRate_coldSink_ops_per_s",
+      "hash": "302be39f36217b8e"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::technosphere_coverage_negligible": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 307,
+      "name": "technosphere_coverage_negligible",
+      "kind": "theorem",
+      "signature": "theorem technosphere_coverage_negligible : 10 ^ 46 * maxAtomsRealtimeClassical technosphere_ops_per_s < wholeEarth_atoms",
+      "hash": "2a7a3dbaea8a79db"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::lloyd_budget_engulfs_gaia": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 316,
+      "name": "lloyd_budget_engulfs_gaia",
+      "kind": "theorem",
+      "signature": "theorem lloyd_budget_engulfs_gaia : wholeEarth_atoms \u2264 maxAtomsRealtimeClassical sunLloydRestEnergyCeiling_ops_per_s",
+      "hash": "ed9bb5fa3adb97f5"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::observablesPerAtom": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 328,
+      "name": "observablesPerAtom",
+      "kind": "def",
+      "signature": "def observablesPerAtom : \u211a := 6 /",
+      "hash": "59c7b351a2e61616"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::wholeEarth_validated_observables": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 332,
+      "name": "wholeEarth_validated_observables",
+      "kind": "def",
+      "signature": "def wholeEarth_validated_observables : \u211a := observablesPerAtom * wholeEarth_atoms",
+      "hash": "a5f3061ab6441095"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::wholeEarth_observable_count": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 334,
+      "name": "wholeEarth_observable_count",
+      "kind": "theorem",
+      "signature": "theorem wholeEarth_observable_count : wholeEarth_validated_observables = 78 * 10 ^ 49",
+      "hash": "fc939e96f9e8d16e"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::ultimateLaptop_ops_per_kg": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 359,
+      "name": "ultimateLaptop_ops_per_kg",
+      "kind": "def",
+      "signature": "def ultimateLaptop_ops_per_kg : \u211a := 54258 * 10 ^ 46 /",
+      "hash": "ac632974a387147f"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::computroniumMass_kg": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 363,
+      "name": "computroniumMass_kg",
+      "kind": "def",
+      "signature": "def computroniumMass_kg (R : \u211a) : \u211a := R / ultimateLaptop_ops_per_kg /",
+      "hash": "5afdcc9bfe9bdf6d"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::asteroidBeltMass_kg": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 366,
+      "name": "asteroidBeltMass_kg",
+      "kind": "def",
+      "signature": "def asteroidBeltMass_kg : \u211a := 3 * 10 ^ 21 /",
+      "hash": "4ae3614142322552"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::mercuryMass_kg": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 368,
+      "name": "mercuryMass_kg",
+      "kind": "def",
+      "signature": "def mercuryMass_kg : \u211a := 33 * 10 ^ 22 /",
+      "hash": "6a23d0e2e28f5ea1"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::earthMass_kg": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 370,
+      "name": "earthMass_kg",
+      "kind": "def",
+      "signature": "def earthMass_kg : \u211a := 597 * 10 ^ 22 /",
+      "hash": "30834a73a1f0a9e6"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::dysonSwarmArea_m2": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 374,
+      "name": "dysonSwarmArea_m2",
+      "kind": "def",
+      "signature": "def dysonSwarmArea_m2 : \u211a := 281 * 10 ^ 21 /",
+      "hash": "43b2e5521e5115a7"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::collectorArealDensity_kg_per_m2": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 378,
+      "name": "collectorArealDensity_kg_per_m2",
+      "kind": "def",
+      "signature": "def collectorArealDensity_kg_per_m2 : \u211a := 1 /",
+      "hash": "38c3b9310cee8f4e"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::dysonSwarmMass_kg": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 381,
+      "name": "dysonSwarmMass_kg",
+      "kind": "def",
+      "signature": "def dysonSwarmMass_kg : \u211a := dysonSwarmArea_m2 * collectorArealDensity_kg_per_m2 /",
+      "hash": "ccb51a145106940a"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::dyson_swarm_below_mercury": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 386,
+      "name": "dyson_swarm_below_mercury",
+      "kind": "theorem",
+      "signature": "theorem dyson_swarm_below_mercury : dysonSwarmMass_kg < mercuryMass_kg",
+      "hash": "c1de1e1a15826507"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaia_quantum_computronium_bracket": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 395,
+      "name": "gaia_quantum_computronium_bracket",
+      "kind": "theorem",
+      "signature": "theorem gaia_quantum_computronium_bracket : 10 ^ 21 \u2264 computroniumMass_kg gaiaRealtimeQuantum.computeCost \u2227 computroniumMass_kg gaiaRealtimeQuantum.computeCost < 10 ^ 22",
+      "hash": "da0397ebdabb59d0"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaia_computronium_below_asteroid_belt": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 406,
+      "name": "gaia_computronium_below_asteroid_belt",
+      "kind": "theorem",
+      "signature": "theorem gaia_computronium_below_asteroid_belt : computroniumMass_kg gaiaRealtimeQuantum.computeCost < asteroidBeltMass_kg",
+      "hash": "69bf7deae40972ed"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::material_program_is_planetary": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 417,
+      "name": "material_program_is_planetary",
+      "kind": "theorem",
+      "signature": "theorem material_program_is_planetary : dysonSwarmMass_kg < earthMass_kg \u2227 computroniumMass_kg gaiaRealtimeQuantum.computeCost < earthMass_kg \u2227 10 ^ 8 * computroniumMass_kg gaiaRealtimeQuantum.computeCost < solarMass_kg",
+      "hash": "56cc48bffd52111a"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaia_material_budget": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 439,
+      "name": "gaia_material_budget",
+      "kind": "theorem",
+      "signature": "theorem gaia_material_budget : dysonSwarmMass_kg < mercuryMass_kg \u2227 computroniumMass_kg gaiaRealtimeQuantum.computeCost < asteroidBeltMass_kg \u2227 10 ^ 8 * computroniumMass_kg gaiaRealtimeQuantum.computeCost < solarMass_kg",
+      "hash": "72c561215bbcf036"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::speedOfLight_m_per_s": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 465,
+      "name": "speedOfLight_m_per_s",
+      "kind": "def",
+      "signature": "def speedOfLight_m_per_s : \u211a := 2998 * 10 ^ 5 /",
+      "hash": "f84c9072d7aa3987"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::oneAU_m": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 467,
+      "name": "oneAU_m",
+      "kind": "def",
+      "signature": "def oneAU_m : \u211a := 1496 * 10 ^ 8 /",
+      "hash": "4a57e8021bfda117"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::sunRemainingLifetime_s": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 469,
+      "name": "sunRemainingLifetime_s",
+      "kind": "def",
+      "signature": "def sunRemainingLifetime_s : \u211a := 16 * 10 ^ 16 /",
+      "hash": "597b1e0821803212"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::lightCrossingTime_s": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 472,
+      "name": "lightCrossingTime_s",
+      "kind": "def",
+      "signature": "def lightCrossingTime_s (R : \u211a) : \u211a := R / speedOfLight_m_per_s /",
+      "hash": "64aeada4eca29a74"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::maxGlobalUpdateRate_per_s": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 474,
+      "name": "maxGlobalUpdateRate_per_s",
+      "kind": "def",
+      "signature": "def maxGlobalUpdateRate_per_s (R : \u211a) : \u211a := speedOfLight_m_per_s / R /",
+      "hash": "1c0d2da461b45e46"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::lifetimeOps": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 476,
+      "name": "lifetimeOps",
+      "kind": "def",
+      "signature": "def lifetimeOps (rate : \u211a) : \u211a := rate * sunRemainingLifetime_s /-! ### (1) Reversibility -/ /",
+      "hash": "36ba07df5b4bbd23"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::reversibility_headroom": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 485,
+      "name": "reversibility_headroom",
+      "kind": "theorem",
+      "signature": "theorem reversibility_headroom : 10 ^ 30 * sunLandauerRate_coldSink_ops_per_s < sunLloydRestEnergyCeiling_ops_per_s",
+      "hash": "eae3d27641a8b6df"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::sun_light_crossing_bracket": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 494,
+      "name": "sun_light_crossing_bracket",
+      "kind": "theorem",
+      "signature": "theorem sun_light_crossing_bracket : 2 \u2264 lightCrossingTime_s solarRadius_m \u2227 lightCrossingTime_s solarRadius_m \u2264 3",
+      "hash": "c722d404d0ddd766"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::dyson_swarm_latency_exceeds_900s": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 503,
+      "name": "dyson_swarm_latency_exceeds_900s",
+      "kind": "theorem",
+      "signature": "theorem dyson_swarm_latency_exceeds_900s : 900 < lightCrossingTime_s (2 * oneAU_m)",
+      "hash": "fdc9ee25b161d063"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::swarm_no_subsecond_global_thought": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 511,
+      "name": "swarm_no_subsecond_global_thought",
+      "kind": "theorem",
+      "signature": "theorem swarm_no_subsecond_global_thought : maxGlobalUpdateRate_per_s oneAU_m < 1",
+      "hash": "589de1f706ee6fc8"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::radiated_lifetime_below_one_second_of_gaia": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 523,
+      "name": "radiated_lifetime_below_one_second_of_gaia",
+      "kind": "theorem",
+      "signature": "theorem radiated_lifetime_below_one_second_of_gaia : lifetimeOps sunLandauerRate_coldSink_ops_per_s < gaiaRealtimeQuantum.computeCost",
+      "hash": "86855f9ffae2b4e1"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::the_other_three_budgets": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 534,
+      "name": "the_other_three_budgets",
+      "kind": "theorem",
+      "signature": "theorem the_other_three_budgets : 10 ^ 30 * sunLandauerRate_coldSink_ops_per_s < sunLloydRestEnergyCeiling_ops_per_s \u2227 maxGlobalUpdateRate_per_s oneAU_m < 1 \u2227 lifetimeOps sunLandauerRate_coldSink_ops_per_s < gaiaRealtimeQuantum.computeCost",
+      "hash": "5867107267e451e8"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaia_awareness_budget": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 548,
+      "name": "gaia_awareness_budget",
+      "kind": "theorem",
+      "signature": "theorem gaia_awareness_budget : sunLandauerRate_coldSink_ops_per_s < biosphereRealtimeClassical.computeCost \u2227 gaiaRealtimeQuantum.computeCost < sunLloydRestEnergyCeiling_ops_per_s \u2227 wholeEarth_atoms \u2264 maxAtomsRealtimeClassical sunLloydRestEnergyCeiling_ops_per_s",
+      "hash": "636e1f567d6cd7dc"
     },
     "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean::margolus_levitin_action_lower_bound": {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
@@ -15928,6 +16536,198 @@
       "kind": "theorem",
       "signature": "theorem lloyd_ceiling_from_margolus_levitin_rational : ((15708 : \u211a) / 10000) * ((6366 : \u211a) / 10000) \u2208 Set.Icc ((998 : \u211a) / 1000) ((1002 : \u211a) / 1000)",
       "hash": "af4bf9cfaf466fcb"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::solarRadius_m": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 177,
+      "name": "solarRadius_m",
+      "kind": "def",
+      "signature": "def solarRadius_m : \u211a := 6957 * 10 ^ 5 /",
+      "hash": "fbe1fb8d70445b50"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::solarLuminosity_W": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 180,
+      "name": "solarLuminosity_W",
+      "kind": "def",
+      "signature": "def solarLuminosity_W : \u211a := 38275 * 10 ^ 22 /",
+      "hash": "dc55563767c5ad71"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::solarTeff_K": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 183,
+      "name": "solarTeff_K",
+      "kind": "def",
+      "signature": "def solarTeff_K : \u211a := 5772 /",
+      "hash": "ec49f322236f68b6"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::solarMass_kg": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 186,
+      "name": "solarMass_kg",
+      "kind": "def",
+      "signature": "def solarMass_kg : \u211a := 1989 * 10 ^ 27 /-! ## Derived capacity ceilings (central rationals, Lloyd-scheme truncations) -/ /",
+      "hash": "af54cd9d578dd550"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sunLandauerRate_ops_per_s": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 193,
+      "name": "sunLandauerRate_ops_per_s",
+      "kind": "def",
+      "signature": "def sunLandauerRate_ops_per_s : \u211a := 69 * 10 ^ 44 /",
+      "hash": "c6fad570053f2e3b"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sunLandauerRate_coldSink_ops_per_s": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 198,
+      "name": "sunLandauerRate_coldSink_ops_per_s",
+      "kind": "def",
+      "signature": "def sunLandauerRate_coldSink_ops_per_s : \u211a := 15 * 10 ^ 48 /",
+      "hash": "43a5eac9549f0b8c"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sunBekensteinCapacity_bits": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 202,
+      "name": "sunBekensteinCapacity_bits",
+      "kind": "def",
+      "signature": "def sunBekensteinCapacity_bits : \u211a := 36 * 10 ^ 81 /",
+      "hash": "456f4d2187e75f5c"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sunLloydRestEnergyCeiling_ops_per_s": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 207,
+      "name": "sunLloydRestEnergyCeiling_ops_per_s",
+      "kind": "def",
+      "signature": "def sunLloydRestEnergyCeiling_ops_per_s : \u211a := 108 * 10 ^ 79 /-! ## Biosphere comparison constants (upper brackets \u2014 conservative for us) -/ /",
+      "hash": "8d964eddc06196ef"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::biosphereNeuronalRate_ops_per_s": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 214,
+      "name": "biosphereNeuronalRate_ops_per_s",
+      "kind": "def",
+      "signature": "def biosphereNeuronalRate_ops_per_s : \u211a := 10 ^ 26 /",
+      "hash": "0174e7d76271bf83"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::biosphereInfo_bits": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 218,
+      "name": "biosphereInfo_bits",
+      "kind": "def",
+      "signature": "def biosphereInfo_bits : \u211a := 10 ^ 38 /-! ## The energy-to-surpass-the-biosphere figure -/ /",
+      "hash": "812a038da898ab20"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::energyToSurpassBiosphere_W": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 225,
+      "name": "energyToSurpassBiosphere_W",
+      "kind": "def",
+      "signature": "def energyToSurpassBiosphere_W : \u211a := 55 * 10 ^ 5 /-! ## The solar compute substrate structure -/ /",
+      "hash": "38e85ae62ed8a1a4"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::SolarComputeSubstrate": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 234,
+      "name": "SolarComputeSubstrate",
+      "kind": "structure",
+      "signature": "structure SolarComputeSubstrate where /",
+      "hash": "c76bc834f2b25675"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::theSun": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 253,
+      "name": "theSun",
+      "kind": "def",
+      "signature": "def theSun : SolarComputeSubstrate where mass_kg",
+      "hash": "ca6cb3dd71d16ba9"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sun_landauer_rate_exceeds_biosphere": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 268,
+      "name": "sun_landauer_rate_exceeds_biosphere",
+      "kind": "theorem",
+      "signature": "theorem sun_landauer_rate_exceeds_biosphere : biosphereNeuronalRate_ops_per_s < sunLandauerRate_ops_per_s",
+      "hash": "53ec693d28a6bb81"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sun_bekenstein_capacity_exceeds_biosphere": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 275,
+      "name": "sun_bekenstein_capacity_exceeds_biosphere",
+      "kind": "theorem",
+      "signature": "theorem sun_bekenstein_capacity_exceeds_biosphere : biosphereInfo_bits < sunBekensteinCapacity_bits",
+      "hash": "f7f02915aa393239"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sun_coldSink_rate_exceeds_biosphere": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 282,
+      "name": "sun_coldSink_rate_exceeds_biosphere",
+      "kind": "theorem",
+      "signature": "theorem sun_coldSink_rate_exceeds_biosphere : biosphereNeuronalRate_ops_per_s < sunLandauerRate_coldSink_ops_per_s",
+      "hash": "4d38fae9bd5b24d4"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::coldSink_above_photospheric_rate": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 289,
+      "name": "coldSink_above_photospheric_rate",
+      "kind": "theorem",
+      "signature": "theorem coldSink_above_photospheric_rate : sunLandauerRate_ops_per_s < sunLandauerRate_coldSink_ops_per_s",
+      "hash": "58dd10750323a4bb"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sun_landauer_margin_19_OOM": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 299,
+      "name": "sun_landauer_margin_19_OOM",
+      "kind": "theorem",
+      "signature": "theorem sun_landauer_margin_19_OOM : 10 ^ 19 * biosphereNeuronalRate_ops_per_s \u2264 sunLandauerRate_ops_per_s",
+      "hash": "f22f3b2c91695673"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sun_coldSink_margin_23_OOM": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 305,
+      "name": "sun_coldSink_margin_23_OOM",
+      "kind": "theorem",
+      "signature": "theorem sun_coldSink_margin_23_OOM : 10 ^ 23 * biosphereNeuronalRate_ops_per_s \u2264 sunLandauerRate_coldSink_ops_per_s",
+      "hash": "650a4c8c1a069a24"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sun_bekenstein_margin_44_OOM": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 312,
+      "name": "sun_bekenstein_margin_44_OOM",
+      "kind": "theorem",
+      "signature": "theorem sun_bekenstein_margin_44_OOM : 10 ^ 44 * biosphereInfo_bits \u2264 sunBekensteinCapacity_bits",
+      "hash": "a0551e36e5fea923"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::biosphere_surpass_energy_bound": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 324,
+      "name": "biosphere_surpass_energy_bound",
+      "kind": "theorem",
+      "signature": "theorem biosphere_surpass_energy_bound : 10 ^ 15 * energyToSurpassBiosphere_W < solarLuminosity_W",
+      "hash": "3a54c3af4c4c9aac"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sun_landauer_below_lloyd_ceiling": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 336,
+      "name": "sun_landauer_below_lloyd_ceiling",
+      "kind": "theorem",
+      "signature": "theorem sun_landauer_below_lloyd_ceiling : sunLandauerRate_ops_per_s < sunLloydRestEnergyCeiling_ops_per_s",
+      "hash": "a55773399c8b3922"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::theSun_ceilings_positive": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 344,
+      "name": "theSun_ceilings_positive",
+      "kind": "theorem",
+      "signature": "theorem theSun_ceilings_positive : (0 : \u211a) < theSun.landauer_rate_ops_per_s \u2227 (0 : \u211a) < theSun.bekenstein_capacity_bits",
+      "hash": "4c97ff76aa181e42"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::solar_capacity_dwarfs_biosphere": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 357,
+      "name": "solar_capacity_dwarfs_biosphere",
+      "kind": "theorem",
+      "signature": "theorem solar_capacity_dwarfs_biosphere : biosphereNeuronalRate_ops_per_s < sunLandauerRate_ops_per_s \u2227 biosphereInfo_bits < sunBekensteinCapacity_bits \u2227 10 ^ 19 * biosphereNeuronalRate_ops_per_s \u2264 sunLandauerRate_ops_per_s \u2227 10 ^ 44 * biosphereInfo_bits \u2264 sunBekensteinCapacity_bits \u2227 10 ^ 15 * energyToSurpassBiosphere_W < solarLuminosity_W",
+      "hash": "1f88f8e4a060b8ed"
     },
     "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean::Triangle": {
       "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
@@ -26635,7 +27435,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::YMGaugeGroup": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 198,
+      "line": 199,
       "name": "YMGaugeGroup",
       "kind": "class",
       "signature": "class YMGaugeGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop where /",
@@ -26643,7 +27443,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::ymLieAlgebra": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 217,
+      "line": 218,
       "name": "ymLieAlgebra",
       "kind": "def",
       "signature": "def ymLieAlgebra (G : Type*) [TopologicalSpace G] [Group G] [YMGaugeGroup G] : Type",
@@ -26651,7 +27451,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::GaugeField": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 230,
+      "line": 231,
       "name": "GaugeField",
       "kind": "structure",
       "signature": "structure GaugeField (gAlg : Type*) [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] where /",
@@ -26659,7 +27459,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::fieldStrength": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 241,
+      "line": 242,
       "name": "fieldStrength",
       "kind": "def",
       "signature": "noncomputable def fieldStrength {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (A : GaugeField gAlg) : (Fin 4 \u2192 \u211d) \u2192 (Fin 4 \u2192 Fin 4 \u2192 gAlg)",
@@ -26667,7 +27467,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::fieldStrength_antisymm": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 252,
+      "line": 253,
       "name": "fieldStrength_antisymm",
       "kind": "theorem",
       "signature": "theorem fieldStrength_antisymm {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (bracket_skew : \u2200 a b : gAlg, bracket a b = -bracket b a) (A : GaugeField gAlg) (x : Fin 4 \u2192 \u211d) (mu nu : Fin 4) : fieldStrength bracket A x mu nu = -(fieldStrength bracket A x nu mu)",
@@ -26675,7 +27475,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::yangMillsAction": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 289,
+      "line": 290,
       "name": "yangMillsAction",
       "kind": "def",
       "signature": "noncomputable def yangMillsAction {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (killingForm : gAlg \u2192\u2097[\u211d] gAlg \u2192\u2097[\u211d] \u211d) (g : \u211d) (_hg : 0 < g) (A : GaugeField gAlg) : \u211d",
@@ -26683,7 +27483,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::AdjointRep": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 312,
+      "line": 313,
       "name": "AdjointRep",
       "kind": "structure",
       "signature": "structure AdjointRep (G : Type*) [Group G] (gAlg : Type*) [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] where /",
@@ -26691,7 +27491,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::gaugeTransform": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 345,
+      "line": 346,
       "name": "gaugeTransform",
       "kind": "def",
       "signature": "noncomputable def gaugeTransform {G : Type*} [TopologicalSpace G] [Group G] {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (Ad : AdjointRep G gAlg) (gauge : (Fin 4 \u2192 \u211d) \u2192 G) (gaugeDeriv : (Fin 4 \u2192 \u211d) \u2192 Fin 4 \u2192 gAlg) (A : GaugeField gAlg) (hgd : ContDiff \u211d \u22a4 (fun x : Fin 4 \u2192 \u211d => fun \u03bc : Fin 4 => Ad.toFun (gauge x) (A.toFun x \u03bc) + gaugeDeriv x \u03bc)) : GaugeField gAlg",
@@ -26699,7 +27499,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::fieldStrength_gauge_covariant": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 364,
+      "line": 365,
       "name": "fieldStrength_gauge_covariant",
       "kind": "theorem",
       "signature": "theorem fieldStrength_gauge_covariant {G : Type*} [TopologicalSpace G] [Group G] {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (Ad : AdjointRep G gAlg) (bracket : gAlg \u2192 gAlg \u2192 gAlg) (killingForm : gAlg \u2192\u2097[\u211d] gAlg \u2192\u2097[\u211d] \u211d) (gauge : (Fin 4 \u2192 \u211d) \u2192 G) (gaugeDeriv : (Fin 4 \u2192 \u211d) \u2192 Fin 4 \u2192 gAlg) (A : GaugeField gAlg) (hgd : ContDiff \u211d \u22a4 (fun x : Fin 4 \u2192 \u211d => fun \u03bc : Fin 4 => Ad.toFun (gauge x) (A.toFun x \u03bc) + gaugeDeriv x \u03bc))",
@@ -26707,7 +27507,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::yangMillsAction_gauge_invariant": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 473,
+      "line": 474,
       "name": "yangMillsAction_gauge_invariant",
       "kind": "theorem",
       "signature": "theorem yangMillsAction_gauge_invariant {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] {G : Type*} [TopologicalSpace G] [Group G] (Ad : AdjointRep G gAlg) (bracket : gAlg \u2192 gAlg \u2192 gAlg) (killingForm : gAlg \u2192\u2097[\u211d] gAlg \u2192\u2097[\u211d] \u211d) (hKilling_inv : \u2200 (g\u2080 : G) (X Y : gAlg), (killingForm (Ad.toFun g\u2080 X)) (Ad.toFun g\u2080 Y) = (killingForm X) Y) (g_coupling : \u211d) (hg : 0 < g_coupling) (gauge : (Fin 4 \u2192 \u211d) \u2192 G) (gaugeDeriv : (Fin 4 \u2192 \u211d) \u2192 Fin 4 \u2192 gAlg) (A : GaugeField gAlg) (hgd : ContDiff \u211d \u22a4 (f",
@@ -26715,7 +27515,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::covariantDerivative": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 533,
+      "line": 534,
       "name": "covariantDerivative",
       "kind": "def",
       "signature": "noncomputable def covariantDerivative {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (A : GaugeField gAlg) (omega : (Fin 4 \u2192 \u211d) \u2192 gAlg) : (Fin 4 \u2192 \u211d) \u2192 (Fin 4 \u2192 gAlg)",
@@ -26723,7 +27523,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::isYangMillsSolution": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 542,
+      "line": 543,
       "name": "isYangMillsSolution",
       "kind": "def",
       "signature": "def isYangMillsSolution {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (A : GaugeField gAlg) : Prop",
@@ -26731,7 +27531,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::schwarz_fderiv_apply": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 563,
+      "line": 564,
       "name": "schwarz_fderiv_apply",
       "kind": "theorem",
       "signature": "theorem schwarz_fderiv_apply {E F : Type*} [NormedAddCommGroup E] [NormedSpace \u211d E] [NormedAddCommGroup F] [NormedSpace \u211d F] {f : E \u2192 F} (hf : ContDiff \u211d \u22a4 f) (x v w : E) : fderiv \u211d (fun y => fderiv \u211d f y v) x w = fderiv \u211d (fun y => fderiv \u211d f y w) x v",
@@ -26739,7 +27539,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::BracketLeftAdd": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 600,
+      "line": 601,
       "name": "BracketLeftAdd",
       "kind": "abbrev",
       "signature": "abbrev BracketLeftAdd {gAlg : Type*} [AddCommGroup gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) : Prop",
@@ -26747,7 +27547,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::BracketRightAdd": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 605,
+      "line": 606,
       "name": "BracketRightAdd",
       "kind": "abbrev",
       "signature": "abbrev BracketRightAdd {gAlg : Type*} [AddCommGroup gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) : Prop",
@@ -26755,7 +27555,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::BracketJacobi": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 610,
+      "line": 611,
       "name": "BracketJacobi",
       "kind": "abbrev",
       "signature": "abbrev BracketJacobi {gAlg : Type*} [AddCommGroup gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) : Prop",
@@ -26763,7 +27563,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::BracketSkew": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 616,
+      "line": 617,
       "name": "BracketSkew",
       "kind": "abbrev",
       "signature": "abbrev BracketSkew {gAlg : Type*} [AddCommGroup gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) : Prop",
@@ -26771,7 +27571,7 @@
     },
     "PhysProof/Physics/Classical/YangMillsClassical.lean::bianchi_identity": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 641,
+      "line": 642,
       "name": "bianchi_identity",
       "kind": "theorem",
       "signature": "theorem bianchi_identity {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (_hla : BracketLeftAdd bracket) (_hra : BracketRightAdd bracket) (hJ : BracketJacobi bracket) (hskew : BracketSkew bracket) (bracketCLM : gAlg \u2192L[\u211d] gAlg \u2192L[\u211d] gAlg) (hbracket_eq : \u2200 a b, bracketCLM a b = bracket a b) (A : GaugeField gAlg) (x : Fin 4 \u2192 \u211d) (mu nu rho : Fin 4) : (covariantDerivative bracket A (fun y => fieldStrength bracket A y nu rho) x mu) + (covariantDerivative ",
@@ -44873,6 +45673,102 @@
       "signature": "theorem qsl_long_chain_product_under_1sigma_box : (998 / 1000 : \u211d) \u2264 ((mandelstam_tamm_saturation_coefficient.value : \u211d) - (mandelstam_tamm_saturation_coefficient.uncertainty : \u211d)) * ((lloyd_computation_ceiling_coefficient.value : \u211d) - (lloyd_computation_ceiling_coefficient.uncertainty : \u211d)) \u2227 ((mandelstam_tamm_saturation_coefficient.value : \u211d) + (mandelstam_tamm_saturation_coefficient.uncertainty : \u211d)) * ((lloyd_computation_ceiling_coefficient.value : \u211d) + (lloyd_computation_ceiling_coefficient",
       "hash": "71d0b28dbe0712cf"
     },
+    "PhysProof/Validation/SolarComputeTest.lean::sun_landauer_rate_measurement": {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 144,
+      "name": "sun_landauer_rate_measurement",
+      "kind": "def",
+      "signature": "def sun_landauer_rate_measurement : Measurement where experimentName",
+      "hash": "200e7efe998e8cda"
+    },
+    "PhysProof/Validation/SolarComputeTest.lean::sun_bekenstein_capacity_measurement": {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 156,
+      "name": "sun_bekenstein_capacity_measurement",
+      "kind": "def",
+      "signature": "def sun_bekenstein_capacity_measurement : Measurement where experimentName",
+      "hash": "fe59afb1ded46146"
+    },
+    "PhysProof/Validation/SolarComputeTest.lean::biosphere_neuronal_rate_measurement": {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 168,
+      "name": "biosphere_neuronal_rate_measurement",
+      "kind": "def",
+      "signature": "def biosphere_neuronal_rate_measurement : Measurement where experimentName",
+      "hash": "ebcc6e8dbfc7391d"
+    },
+    "PhysProof/Validation/SolarComputeTest.lean::biosphere_info_measurement": {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 180,
+      "name": "biosphere_info_measurement",
+      "kind": "def",
+      "signature": "def biosphere_info_measurement : Measurement where experimentName",
+      "hash": "c000e5de002b020a"
+    },
+    "PhysProof/Validation/SolarComputeTest.lean::energy_to_surpass_biosphere_measurement": {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 192,
+      "name": "energy_to_surpass_biosphere_measurement",
+      "kind": "def",
+      "signature": "def energy_to_surpass_biosphere_measurement : Measurement where experimentName",
+      "hash": "de25f5341ef07aec"
+    },
+    "PhysProof/Validation/SolarComputeTest.lean::solar_luminosity_measurement": {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 203,
+      "name": "solar_luminosity_measurement",
+      "kind": "def",
+      "signature": "def solar_luminosity_measurement : Measurement where experimentName",
+      "hash": "435d3fed627ce2d0"
+    },
+    "PhysProof/Validation/SolarComputeTest.lean::biosphere_rate_below_sun_ceiling": {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 217,
+      "name": "biosphere_rate_below_sun_ceiling",
+      "kind": "theorem",
+      "signature": "theorem biosphere_rate_below_sun_ceiling : (biosphere_neuronal_rate_measurement.value : \u211d) < (sun_landauer_rate_measurement.value : \u211d)",
+      "hash": "bc6a65180cc78eee"
+    },
+    "PhysProof/Validation/SolarComputeTest.lean::biosphere_info_below_sun_capacity": {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 225,
+      "name": "biosphere_info_below_sun_capacity",
+      "kind": "theorem",
+      "signature": "theorem biosphere_info_below_sun_capacity : (biosphere_info_measurement.value : \u211d) < (sun_bekenstein_capacity_measurement.value : \u211d)",
+      "hash": "700f0e074d617f89"
+    },
+    "PhysProof/Validation/SolarComputeTest.lean::surpass_energy_below_luminosity": {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 233,
+      "name": "surpass_energy_below_luminosity",
+      "kind": "theorem",
+      "signature": "theorem surpass_energy_below_luminosity : (energy_to_surpass_biosphere_measurement.value : \u211d) < (solar_luminosity_measurement.value : \u211d)",
+      "hash": "971587527deac922"
+    },
+    "PhysProof/Validation/SolarComputeTest.lean::biosphere_consistent_below_sun_ceiling": {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 251,
+      "name": "biosphere_consistent_below_sun_ceiling",
+      "kind": "theorem",
+      "signature": "theorem biosphere_consistent_below_sun_ceiling : TestablePrediction.isConsistent (alpha",
+      "hash": "578bcae34b00014c"
+    },
+    "PhysProof/Validation/SolarComputeTest.lean::biosphere_below_sun_compute_ceiling_falsified": {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 265,
+      "name": "biosphere_below_sun_compute_ceiling_falsified",
+      "kind": "theorem",
+      "signature": "theorem biosphere_below_sun_compute_ceiling_falsified : \u00ac (biosphere_neuronal_rate_measurement.consistentWith (Set.Ici ((69 : \u211d) * 10 ^ 44)))",
+      "hash": "8a3b6688df141384"
+    },
+    "PhysProof/Validation/SolarComputeTest.lean::solar_capacity_validation": {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 282,
+      "name": "solar_capacity_validation",
+      "kind": "theorem",
+      "signature": "theorem solar_capacity_validation : (biosphere_neuronal_rate_measurement.value : \u211d) < (sun_landauer_rate_measurement.value : \u211d) \u2227 (biosphere_info_measurement.value : \u211d) < (sun_bekenstein_capacity_measurement.value : \u211d) \u2227 (energy_to_surpass_biosphere_measurement.value : \u211d) < (solar_luminosity_measurement.value : \u211d)",
+      "hash": "8649e668d44a1628"
+    },
     "PhysProof/Validation/TestablePrediction.lean::TestablePrediction": {
       "file": "PhysProof/Validation/TestablePrediction.lean",
       "line": 114,
@@ -44979,7 +45875,7 @@
     },
     "PhysProof/Wheeler/Architecture.lean::serialRun": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 75,
+      "line": 76,
       "name": "serialRun",
       "kind": "def",
       "signature": "def serialRun {S : Type*} (f : S \u2192 S) (n : \u2115) : S \u2192 S := f^[n] /",
@@ -44987,7 +45883,7 @@
     },
     "PhysProof/Wheeler/Architecture.lean::serialRun_add": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 84,
+      "line": 85,
       "name": "serialRun_add",
       "kind": "theorem",
       "signature": "theorem serialRun_add {S : Type*} (f : S \u2192 S) (m n : \u2115) (x : S) : serialRun f (m + n) x = serialRun f m (serialRun f n x)",
@@ -44995,7 +45891,7 @@
     },
     "PhysProof/Wheeler/Architecture.lean::parallelRun": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 94,
+      "line": 95,
       "name": "parallelRun",
       "kind": "def",
       "signature": "def parallelRun {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (f : \u2200 i, S i \u2192 S i) : (\u2200 i, S i) \u2192 (\u2200 i, S i)",
@@ -45003,7 +45899,7 @@
     },
     "PhysProof/Wheeler/Architecture.lean::parallelRun_iterate": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 108,
+      "line": 109,
       "name": "parallelRun_iterate",
       "kind": "theorem",
       "signature": "theorem parallelRun_iterate {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (f : \u2200 i, S i \u2192 S i) (n : \u2115) (s : \u2200 i, S i) (i : \u03b9) : (parallelRun f)^[n] s i = (f i)^[n] (s i)",
@@ -45011,7 +45907,7 @@
     },
     "PhysProof/Wheeler/Architecture.lean::homogeneous_array_card": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 129,
+      "line": 130,
       "name": "homogeneous_array_card",
       "kind": "theorem",
       "signature": "theorem homogeneous_array_card {S : Type*} [Fintype S] (n : \u2115) : Fintype.card (Fin n \u2192 S) = Fintype.card S ^ n",
@@ -45019,7 +45915,7 @@
     },
     "PhysProof/Wheeler/Architecture.lean::heterogeneous_array_card": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 136,
+      "line": 137,
       "name": "heterogeneous_array_card",
       "kind": "theorem",
       "signature": "theorem heterogeneous_array_card {n : \u2115} (S : Fin n \u2192 Type*) [\u2200 i, Fintype (S i)] : Fintype.card (\u2200 i, S i) = \u220f i, Fintype.card (S i)",
@@ -45027,7 +45923,7 @@
     },
     "PhysProof/Wheeler/Architecture.lean::NetworkMachine": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 153,
+      "line": 154,
       "name": "NetworkMachine",
       "kind": "structure",
       "signature": "structure NetworkMachine {\u03b9 : Type*} (S : \u03b9 \u2192 Type*) where /",
@@ -45035,7 +45931,7 @@
     },
     "PhysProof/Wheeler/Architecture.lean::NetworkMachine.globalStep": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 160,
+      "line": 161,
       "name": "NetworkMachine.globalStep",
       "kind": "def",
       "signature": "def NetworkMachine.globalStep {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (M : NetworkMachine S) : (\u2200 i, S i) \u2192 (\u2200 i, S i)",
@@ -45043,7 +45939,7 @@
     },
     "PhysProof/Wheeler/Architecture.lean::NetworkMachine.ofParallel": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 167,
+      "line": 168,
       "name": "NetworkMachine.ofParallel",
       "kind": "def",
       "signature": "def NetworkMachine.ofParallel {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (f : \u2200 i, S i \u2192 S i) : NetworkMachine S",
@@ -45051,7 +45947,7 @@
     },
     "PhysProof/Wheeler/Architecture.lean::ofParallel_globalStep": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 172,
+      "line": 173,
       "name": "ofParallel_globalStep",
       "kind": "theorem",
       "signature": "theorem ofParallel_globalStep {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (f : \u2200 i, S i \u2192 S i) : (NetworkMachine.ofParallel f).globalStep = parallelRun f",
@@ -45059,7 +45955,7 @@
     },
     "PhysProof/Wheeler/Architecture.lean::NetworkMachine.asyncStep": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 185,
+      "line": 186,
       "name": "NetworkMachine.asyncStep",
       "kind": "def",
       "signature": "def NetworkMachine.asyncStep {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} [DecidableEq \u03b9] (M : NetworkMachine S) (i : \u03b9) : (\u2200 j, S j) \u2192 (\u2200 j, S j)",
@@ -45067,7 +45963,7 @@
     },
     "PhysProof/Wheeler/Architecture.lean::NetworkMachine.LocalUpdates": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 193,
+      "line": 194,
       "name": "NetworkMachine.LocalUpdates",
       "kind": "def",
       "signature": "def NetworkMachine.LocalUpdates {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (M : NetworkMachine S) : Prop",
@@ -45075,7 +45971,7 @@
     },
     "PhysProof/Wheeler/Architecture.lean::NetworkMachine.ofParallel_localUpdates": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 199,
+      "line": 200,
       "name": "NetworkMachine.ofParallel_localUpdates",
       "kind": "theorem",
       "signature": "theorem NetworkMachine.ofParallel_localUpdates {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (f : \u2200 i, S i \u2192 S i) : (NetworkMachine.ofParallel f).LocalUpdates",
@@ -45083,7 +45979,7 @@
     },
     "PhysProof/Wheeler/Architecture.lean::NetworkMachine.asyncStep_comm": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 217,
+      "line": 218,
       "name": "NetworkMachine.asyncStep_comm",
       "kind": "theorem",
       "signature": "theorem NetworkMachine.asyncStep_comm {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} [DecidableEq \u03b9] (M : NetworkMachine S) (hM : M.LocalUpdates) {i j : \u03b9} (hij : i \u2260 j) (s : \u2200 k, S k) : M.asyncStep i (M.asyncStep j s) = M.asyncStep j (M.asyncStep i s)",
@@ -45091,7 +45987,7 @@
     },
     "PhysProof/Wheeler/Architecture.lean::NetworkMachine.ofParallel_asyncStep_comm": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 234,
+      "line": 235,
       "name": "NetworkMachine.ofParallel_asyncStep_comm",
       "kind": "theorem",
       "signature": "theorem NetworkMachine.ofParallel_asyncStep_comm {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} [DecidableEq \u03b9] (f : \u2200 i, S i \u2192 S i) {i j : \u03b9} (hij : i \u2260 j) (s : \u2200 k, S k) : (NetworkMachine.ofParallel f).asyncStep i ((NetworkMachine.ofParallel f).asyncStep j s) = (NetworkMachine.ofParallel f).asyncStep j ((NetworkMachine.ofParallel f).asyncStep i s)",
@@ -45099,7 +45995,7 @@
     },
     "PhysProof/Wheeler/Basic.lean::MetaphorId": {
       "file": "PhysProof/Wheeler/Basic.lean",
-      "line": 104,
+      "line": 105,
       "name": "MetaphorId",
       "kind": "abbrev",
       "signature": "abbrev MetaphorId := Fin 48 /",
@@ -45107,7 +46003,7 @@
     },
     "PhysProof/Wheeler/Basic.lean::MetaphorEntry": {
       "file": "PhysProof/Wheeler/Basic.lean",
-      "line": 110,
+      "line": 111,
       "name": "MetaphorEntry",
       "kind": "structure",
       "signature": "structure MetaphorEntry where id : MetaphorId cluster : Cluster status : FormalStatus deriving DecidableEq, Repr /",
@@ -45115,7 +46011,7 @@
     },
     "PhysProof/Wheeler/Basic.lean::entry": {
       "file": "PhysProof/Wheeler/Basic.lean",
-      "line": 117,
+      "line": 118,
       "name": "entry",
       "kind": "def",
       "signature": "def entry (k : MetaphorId) (c : Cluster) (s : FormalStatus) : MetaphorEntry := \u27e8k, c, s\u27e9 /",
@@ -45123,7 +46019,7 @@
     },
     "PhysProof/Wheeler/Basic.lean::card_metaphorId": {
       "file": "PhysProof/Wheeler/Basic.lean",
-      "line": 123,
+      "line": 124,
       "name": "card_metaphorId",
       "kind": "theorem",
       "signature": "theorem card_metaphorId : Fintype.card MetaphorId = 48 := by simp [MetaphorId]",
@@ -45131,7 +46027,7 @@
     },
     "PhysProof/Wheeler/Catalogue.lean::recursive_iteration_semigroup": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 91,
+      "line": 92,
       "name": "recursive_iteration_semigroup",
       "kind": "theorem",
       "signature": "theorem recursive_iteration_semigroup {S : Type*} (f : S \u2192 S) (m n : \u2115) (x : S) : serialRun f (m + n) x = serialRun f m (serialRun f n x)",
@@ -45139,7 +46035,7 @@
     },
     "PhysProof/Wheeler/Catalogue.lean::Memory": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 101,
+      "line": 102,
       "name": "Memory",
       "kind": "structure",
       "signature": "structure Memory (S A : Type*) where /",
@@ -45147,7 +46043,7 @@
     },
     "PhysProof/Wheeler/Catalogue.lean::AdminHierarchy": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 110,
+      "line": 111,
       "name": "AdminHierarchy",
       "kind": "structure",
       "signature": "structure AdminHierarchy (\u03b9 : Type*) where /",
@@ -45155,7 +46051,7 @@
     },
     "PhysProof/Wheeler/Catalogue.lean::classifyMetaphor": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 120,
+      "line": 121,
       "name": "classifyMetaphor",
       "kind": "def",
       "signature": "def classifyMetaphor (i : MetaphorId) : FormalStatus := match i.val with",
@@ -45163,7 +46059,7 @@
     },
     "PhysProof/Wheeler/Catalogue.lean::classifyMetaphor_uses_all_buckets": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 184,
+      "line": 185,
       "name": "classifyMetaphor_uses_all_buckets",
       "kind": "theorem",
       "signature": "theorem classifyMetaphor_uses_all_buckets : Function.Surjective classifyMetaphor := by intro s cases s with | hasKernel => exact \u27e8\u27e80, by norm_num\u27e9, rfl\u27e9",
@@ -45171,7 +46067,7 @@
     },
     "PhysProof/Wheeler/Catalogue.lean::count_hasKernel": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 212,
+      "line": 213,
       "name": "count_hasKernel",
       "kind": "theorem",
       "signature": "theorem count_hasKernel : (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.hasKernel)).card = 17",
@@ -45179,7 +46075,7 @@
     },
     "PhysProof/Wheeler/Catalogue.lean::count_reuseCited": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 217,
+      "line": 218,
       "name": "count_reuseCited",
       "kind": "theorem",
       "signature": "theorem count_reuseCited : (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.reuseCited)).card = 9",
@@ -45187,7 +46083,7 @@
     },
     "PhysProof/Wheeler/Catalogue.lean::count_structuralOnly": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 222,
+      "line": 223,
       "name": "count_structuralOnly",
       "kind": "theorem",
       "signature": "theorem count_structuralOnly : (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.structuralOnly)).card = 11",
@@ -45195,7 +46091,7 @@
     },
     "PhysProof/Wheeler/Catalogue.lean::count_philosophical": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 227,
+      "line": 228,
       "name": "count_philosophical",
       "kind": "theorem",
       "signature": "theorem count_philosophical : (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.philosophical)).card = 11",
@@ -45203,7 +46099,7 @@
     },
     "PhysProof/Wheeler/Catalogue.lean::counts_partition": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 234,
+      "line": 235,
       "name": "counts_partition",
       "kind": "theorem",
       "signature": "theorem counts_partition : (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.hasKernel)).card + (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.reuseCited)).card + (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.structuralOnly)).card + (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.philosophical)).card = Fintype.card MetaphorId",
@@ -45211,7 +46107,7 @@
     },
     "PhysProof/Wheeler/Discreteness.lean::finitism_eventual_periodicity": {
       "file": "PhysProof/Wheeler/Discreteness.lean",
-      "line": 102,
+      "line": 103,
       "name": "finitism_eventual_periodicity",
       "kind": "theorem",
       "signature": "theorem finitism_eventual_periodicity {S : Type*} [Finite S] (g : S \u2192 S) (x : S) : \u2203 m p : \u2115, 0 < p \u2227 g^[m + p] x = g^[m] x",
@@ -45219,7 +46115,7 @@
     },
     "PhysProof/Wheeler/Discreteness.lean::finitism_periodic_of_bijective": {
       "file": "PhysProof/Wheeler/Discreteness.lean",
-      "line": 127,
+      "line": 128,
       "name": "finitism_periodic_of_bijective",
       "kind": "theorem",
       "signature": "theorem finitism_periodic_of_bijective {S : Type*} [Finite S] (g : S \u2192 S) (hg : Function.Injective g) (x : S) : \u2203 p : \u2115, 0 < p \u2227 g^[p] x = x",
@@ -45227,7 +46123,7 @@
     },
     "PhysProof/Wheeler/Discreteness.lean::digital_approximates_analogue": {
       "file": "PhysProof/Wheeler/Discreteness.lean",
-      "line": 149,
+      "line": 150,
       "name": "digital_approximates_analogue",
       "kind": "theorem",
       "signature": "theorem digital_approximates_analogue (x : \u211d) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) : \u2203 q : \u211a, |x - (q : \u211d)| < \u03b5",
@@ -45235,7 +46131,7 @@
     },
     "PhysProof/Wheeler/Discreteness.lean::ca_reversible_conserves_information": {
       "file": "PhysProof/Wheeler/Discreteness.lean",
-      "line": 164,
+      "line": 165,
       "name": "ca_reversible_conserves_information",
       "kind": "theorem",
       "signature": "theorem ca_reversible_conserves_information {S : Type*} [Fintype S] [DecidableEq S] (ca : CellularAutomaton S) (hrev : ca.IsReversible) (n : \u2115) : Function.Injective (ca.evolve \u00b7 n)",
@@ -45243,7 +46139,7 @@
     },
     "PhysProof/Wheeler/Discreteness.lean::ca_evolve_globalRule_comm": {
       "file": "PhysProof/Wheeler/Discreteness.lean",
-      "line": 181,
+      "line": 182,
       "name": "ca_evolve_globalRule_comm",
       "kind": "theorem",
       "signature": "theorem ca_evolve_globalRule_comm {S : Type*} [Fintype S] [DecidableEq S] (ca : CellularAutomaton S) (config : Configuration S) (n : \u2115) : ca.evolve config (n + 1) = ca.globalRule (ca.evolve config n)",
@@ -45251,7 +46147,7 @@
     },
     "PhysProof/Wheeler/InformationReduction.lean::nand": {
       "file": "PhysProof/Wheeler/InformationReduction.lean",
-      "line": 77,
+      "line": 78,
       "name": "nand",
       "kind": "def",
       "signature": "def nand (a b : Bool) : Bool := !(a && b) /",
@@ -45259,7 +46155,7 @@
     },
     "PhysProof/Wheeler/InformationReduction.lean::nand_functional_completeness": {
       "file": "PhysProof/Wheeler/InformationReduction.lean",
-      "line": 93,
+      "line": 94,
       "name": "nand_functional_completeness",
       "kind": "theorem",
       "signature": "theorem nand_functional_completeness : \u2200 a b : Bool, (!a = nand a a) \u2227 ((a && b) = nand (nand a b) (nand a b)) \u2227 ((a || b) = nand (nand a a) (nand b b))",
@@ -45267,7 +46163,7 @@
     },
     "PhysProof/Wheeler/InformationReduction.lean::infoComputationEquiv": {
       "file": "PhysProof/Wheeler/InformationReduction.lean",
-      "line": 107,
+      "line": 108,
       "name": "infoComputationEquiv",
       "kind": "def",
       "signature": "def infoComputationEquiv (n : \u2115) : (Fin n \u2192 Bool) \u2243 Fin (2 ^ n) := (Equiv.arrowCongr (Equiv.refl (Fin n)) finTwoEquiv.symm).trans finFunctionFinEquiv /",
@@ -45275,7 +46171,7 @@
     },
     "PhysProof/Wheeler/InformationReduction.lean::infoComputation_bijective": {
       "file": "PhysProof/Wheeler/InformationReduction.lean",
-      "line": 120,
+      "line": 121,
       "name": "infoComputation_bijective",
       "kind": "theorem",
       "signature": "theorem infoComputation_bijective (n : \u2115) : Function.Bijective (infoComputationEquiv n)",
@@ -45283,7 +46179,7 @@
     },
     "PhysProof/Wheeler/InformationReduction.lean::info_computation_card": {
       "file": "PhysProof/Wheeler/InformationReduction.lean",
-      "line": 128,
+      "line": 129,
       "name": "info_computation_card",
       "kind": "theorem",
       "signature": "theorem info_computation_card (n : \u2115) : Fintype.card (Fin n \u2192 Bool) = 2 ^ n",
@@ -45291,7 +46187,7 @@
     },
     "PhysProof/Wheeler/Reversibility.lean::finite_reversible_trichotomy": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 97,
+      "line": 98,
       "name": "finite_reversible_trichotomy",
       "kind": "theorem",
       "signature": "theorem finite_reversible_trichotomy {S : Type*} [Finite S] (f : S \u2192 S) : (Function.Injective f \u2194 Function.Bijective f) \u2227 (Function.Surjective f \u2194 Function.Bijective f)",
@@ -45299,7 +46195,7 @@
     },
     "PhysProof/Wheeler/Reversibility.lean::fredkin_reversible": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 107,
+      "line": 108,
       "name": "fredkin_reversible",
       "kind": "theorem",
       "signature": "theorem fredkin_reversible : Function.Bijective fredkinGate := fredkinGate_bijective /",
@@ -45307,7 +46203,7 @@
     },
     "PhysProof/Wheeler/Reversibility.lean::toffoli_reversible": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 110,
+      "line": 111,
       "name": "toffoli_reversible",
       "kind": "theorem",
       "signature": "theorem toffoli_reversible : Function.Bijective toffoliGate := toffoliGate_bijective /",
@@ -45315,7 +46211,7 @@
     },
     "PhysProof/Wheeler/Reversibility.lean::fredkin_surjective_via_trichotomy": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 116,
+      "line": 117,
       "name": "fredkin_surjective_via_trichotomy",
       "kind": "theorem",
       "signature": "theorem fredkin_surjective_via_trichotomy : Function.Surjective fredkinGate := (finite_reversible_trichotomy fredkinGate).2.mpr fredkin_reversible /-! ## Synchrony, asynchrony, indeterminism (metaphors 22, 35, 36) -/ /",
@@ -45323,7 +46219,7 @@
     },
     "PhysProof/Wheeler/Reversibility.lean::asyncStep": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 125,
+      "line": 126,
       "name": "asyncStep",
       "kind": "def",
       "signature": "def asyncStep {\u03b9 : Type*} [DecidableEq \u03b9] {S : Type*} (f : \u03b9 \u2192 S \u2192 S) (i : \u03b9) (s : \u03b9 \u2192 S) : \u03b9 \u2192 S",
@@ -45331,7 +46227,7 @@
     },
     "PhysProof/Wheeler/Reversibility.lean::asyncStep_eq_of_ne": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 133,
+      "line": 134,
       "name": "asyncStep_eq_of_ne",
       "kind": "theorem",
       "signature": "theorem asyncStep_eq_of_ne {\u03b9 : Type*} [DecidableEq \u03b9] {S : Type*} (f : \u03b9 \u2192 S \u2192 S) (i j : \u03b9) (s : \u03b9 \u2192 S) (h : j \u2260 i) : asyncStep f i s j = s j",
@@ -45339,7 +46235,7 @@
     },
     "PhysProof/Wheeler/Reversibility.lean::NondetStep": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 141,
+      "line": 142,
       "name": "NondetStep",
       "kind": "def",
       "signature": "def NondetStep (S : Type*) : Type _ := S \u2192 S \u2192 Prop /",
@@ -45347,7 +46243,7 @@
     },
     "PhysProof/Wheeler/Reversibility.lean::Deterministic": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 144,
+      "line": 145,
       "name": "Deterministic",
       "kind": "def",
       "signature": "def Deterministic {S : Type*} (R : NondetStep S) : Prop := \u2200 a b c, R a b \u2192 R a c \u2192 b = c /",
@@ -45355,7 +46251,7 @@
     },
     "PhysProof/Wheeler/Reversibility.lean::funRel": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 148,
+      "line": 149,
       "name": "funRel",
       "kind": "def",
       "signature": "def funRel {S : Type*} (f : S \u2192 S) : NondetStep S := fun a b => f a = b /",
@@ -45363,7 +46259,7 @@
     },
     "PhysProof/Wheeler/Reversibility.lean::funRel_deterministic": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 155,
+      "line": 156,
       "name": "funRel_deterministic",
       "kind": "theorem",
       "signature": "theorem funRel_deterministic {S : Type*} (f : S \u2192 S) : Deterministic (funRel f) := by intro a b c hb hc exact hb.symm.trans hc",
@@ -45371,7 +46267,7 @@
     },
     "PhysProof/Wheeler/Simulation.lean::Simulates": {
       "file": "PhysProof/Wheeler/Simulation.lean",
-      "line": 86,
+      "line": 87,
       "name": "Simulates",
       "kind": "def",
       "signature": "def Simulates {A B : Type*} (h : A \u2192 B) (f : A \u2192 A) (g : B \u2192 B) : Prop := \u2200 a, h (f a) = g (h a) /",
@@ -45379,7 +46275,7 @@
     },
     "PhysProof/Wheeler/Simulation.lean::simulation_preserves_orbits": {
       "file": "PhysProof/Wheeler/Simulation.lean",
-      "line": 99,
+      "line": 100,
       "name": "simulation_preserves_orbits",
       "kind": "theorem",
       "signature": "theorem simulation_preserves_orbits {A B : Type*} (h : A \u2192 B) (f : A \u2192 A) (g : B \u2192 B) (hsim : Simulates h f g) (n : \u2115) (a : A) : h (f^[n] a) = g^[n] (h a)",
@@ -45387,7 +46283,7 @@
     },
     "PhysProof/Wheeler/Simulation.lean::simulation_exists_injective_encoding": {
       "file": "PhysProof/Wheeler/Simulation.lean",
-      "line": 116,
+      "line": 117,
       "name": "simulation_exists_injective_encoding",
       "kind": "theorem",
       "signature": "theorem simulation_exists_injective_encoding {A : Type*} [Countable A] : \u2203 enc : A \u2192 \u2115, Function.Injective enc",
@@ -45395,7 +46291,7 @@
     },
     "PhysProof/Wheeler/Simulation.lean::SelfModel": {
       "file": "PhysProof/Wheeler/Simulation.lean",
-      "line": 130,
+      "line": 131,
       "name": "SelfModel",
       "kind": "structure",
       "signature": "structure SelfModel (S : Type*) where /",
@@ -45403,7 +46299,7 @@
     },
     "PhysProof/Wheeler/Simulation.lean::ProgrammaticProjection": {
       "file": "PhysProof/Wheeler/Simulation.lean",
-      "line": 138,
+      "line": 139,
       "name": "ProgrammaticProjection",
       "kind": "structure",
       "signature": "structure ProgrammaticProjection (Real Apparent : Type*) where /",
@@ -45411,7 +46307,7 @@
     },
     "PhysProof/Wheeler/Simulation.lean::Programmable": {
       "file": "PhysProof/Wheeler/Simulation.lean",
-      "line": 146,
+      "line": 147,
       "name": "Programmable",
       "kind": "structure",
       "signature": "structure Programmable (S I : Type*) where /",
@@ -45419,7 +46315,7 @@
     },
     "PhysProof/Wheeler/Simulation.lean::SelfModel.trivial": {
       "file": "PhysProof/Wheeler/Simulation.lean",
-      "line": 153,
+      "line": 154,
       "name": "SelfModel.trivial",
       "kind": "def",
       "signature": "def SelfModel.trivial (S : Type*) : SelfModel S := \u27e8id\u27e9",
@@ -45427,7 +46323,7 @@
     },
     "PhysProof/Wheeler/Thermodynamics.lean::wheeler_finite_energy_bounds_orthogonalization_time": {
       "file": "PhysProof/Wheeler/Thermodynamics.lean",
-      "line": 97,
+      "line": 98,
       "name": "wheeler_finite_energy_bounds_orthogonalization_time",
       "kind": "theorem",
       "signature": "theorem wheeler_finite_energy_bounds_orthogonalization_time (e : OrthogonalizingEvolution) : piHbarHalfJouleSeconds / e.meanEnergyJoules \u2264 e.durationSeconds",
@@ -45435,7 +46331,7 @@
     },
     "PhysProof/Wheeler/Thermodynamics.lean::wheeler_orthogonalization_time_pos": {
       "file": "PhysProof/Wheeler/Thermodynamics.lean",
-      "line": 108,
+      "line": 109,
       "name": "wheeler_orthogonalization_time_pos",
       "kind": "theorem",
       "signature": "theorem wheeler_orthogonalization_time_pos (e : OrthogonalizingEvolution) : 0 < piHbarHalfJouleSeconds / e.meanEnergyJoules",

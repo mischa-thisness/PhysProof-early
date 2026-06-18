@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-16T20:56:47.383533+00:00",
+  "generated": "2026-06-18T13:57:56.128484+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -3245,6 +3245,34 @@
       "axioms_required": []
     },
     {
+      "name": "sun_landauer_rate_ops_per_second",
+      "display_name": "Sun Landauer compute ceiling (photospheric sink)",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "sun_bekenstein_capacity_bits",
+      "display_name": "Sun Bekenstein information capacity",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "biosphere_neuronal_rate_ops_per_second",
+      "display_name": "Terrestrial biosphere neuronal capacity (upper bracket)",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "biosphere_information_bits",
+      "display_name": "Terrestrial biosphere information content (upper bracket)",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
       "name": "commodity_laptop_2003_ops_per_second",
       "display_name": "2003 commodity laptop ops/sec (Moore's law anchor low)",
       "file": "PhysProof/Validation/UltimateLaptopTest.lean",
@@ -4240,7 +4268,7 @@
   },
   "stats": {
     "total_axioms": 166,
-    "total_experiments": 54,
+    "total_experiments": 58,
     "axioms_with_experiment_coverage": 70,
     "coverage_pct": 42.2,
     "axioms_with_any_usage": 103,

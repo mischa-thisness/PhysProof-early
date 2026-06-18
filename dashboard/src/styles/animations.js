@@ -8,7 +8,7 @@ export const ANIMATION_CSS = `
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  svg animate, svg animateTransform {
+  svg animate, svg animateTransform, svg animateMotion {
     dur: 0.01ms;
   }
 }

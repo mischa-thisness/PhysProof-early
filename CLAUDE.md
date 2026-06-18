@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-16T18:36:52-06:00 -->
+<!-- Last updated: 2026-06-18T07:58:03-06:00 -->
 
 ## Current Project State
 
@@ -329,9 +329,9 @@ Build not verified at session end (.lean files changed after the last verified c
 - Done: 677 (genuine proofs, provenance-verified)
 - Done (historical): 812 — 135 excluded as stale: 106 vanished, 24 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 15
+- Ready: 12
 - Blocked: 0
-- Stuck: 8
+- Stuck: 11
 
 ### Recently Proven
 - `hilbertSchmidt_isCompact` — session 649
@@ -348,14 +348,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       667 sessions
+       668 sessions
 
 ### Next Priority
-1. **Full `renderDetail` section-registry decomposition** — replace the
-   substring-snapshot grouping with a declarative `DETAIL_SECTIONS` registry +
-   `buildDetailCtx`. Design captured in the plan file + memory. Large
-   byte-identical-must-verify migration; do it group-by-group.
-2. **Real-paper generation** for the 27 blank-modal nodes via
-   `generate-papers.py --file` (the "queue" half; the honest fallback covers them now).
-3. The 4 Wightman-axiom nodes + `hardware_in_the_loop` could gain a primary-lit link
+- Do not re-swing the indicator level (done) or the phantoms (`haagKastler`
+  PEmpty.elim; `horizontalLift` charter-Layer-7 FATIGUED).
+- **General-`f` additivity-in-`y`**: with the integral parallelogram law (B3) and
+  the quadratic homogeneity (`integral_scalarPVMMeasure_smul`) both now in hand,
+  the Jordan–von Neumann argument has its two analytic inputs. The residual is the
+  JvN bookkeeping (real polarisation additive from the parallelogram, then ℝ- then
+  ℂ-homogeneity by a density/continuity step). Multi-session; the residual is the
 - …(truncated — see latest journal)
