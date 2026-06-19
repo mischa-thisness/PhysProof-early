@@ -1823,6 +1823,13 @@ var NAMED_PATHWAYS = [
 var GRAPH_LENS = 'phase'; // phase | track | layer | pillar | frontier
 var GRAPH_COLOR_MODE = 'status'; // status | kind | trust | heat | recency
 var GRAPH_OVERLAYS = { sorryDeps: false, criticalPath: false, contagion: false, imports: false, pathway: null };
+// Edge/node animation is OFF by default (s672). The flowing-dash edges + node
+// pulses are continuous (infinite) SVG animations: animating stroke-dashoffset
+// and opacity on ~every edge/node forces the browser to re-rasterise the whole
+// SVG at 60fps (SVG paint is CPU-bound, not GPU-accelerated) — the cause of the
+// laggy/blinking/high-CPU feel. The "Motion" toolbar toggle opts back in; the
+// choice persists in localStorage. Render gates it via the svg.graph-static class.
+var GRAPH_MOTION = (function () { try { return localStorage.getItem('graphMotion') === 'on'; } catch (_) { return false; } })();
 // Set by _renderGraphInner each render: how many contagion edges were actually
 // drawn. renderLegend reads it to show an honest "no active contamination"
 // state when the count is 0 (rather than silently rendering nothing).
@@ -7531,6 +7538,11 @@ function _renderGraphInner(graphEl) {
     + '@keyframes nodeBreath { 0%,100% { opacity:0.7; } 50% { opacity:1; } }'
     + '@keyframes criticalPulse { 0%,100% { opacity:0.3; } 50% { opacity:0.8; } }'
     + '@keyframes heatPulse { 0%,100% { opacity:0.4; } 50% { opacity:0.8; } }'
+    // Motion OFF (default): the svg carries class graph-static, freezing every
+    // edge/node animation to a single near-instant play so nothing repaints. Same
+    // mechanism as the reduced-motion block below, but class-gated + user-toggleable.
+    + '.graph-static * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }'
+    + '.graph-static animateMotion { dur: 0.01s; repeatCount: 1; }'
     + '@media (prefers-reduced-motion: reduce) {'
     + '  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }'
     + '  animateMotion { dur: 0.01s; repeatCount: 1; }'
@@ -7539,7 +7551,7 @@ function _renderGraphInner(graphEl) {
     + '</defs>';
   }
 
-  var svg = '<svg viewBox="0 0 '+W+' '+svgH+'" style="background:var(--bg3);border-radius:8px">'
+  var svg = '<svg class="'+(GRAPH_MOTION ? 'graph-motion' : 'graph-static')+'" viewBox="0 0 '+W+' '+svgH+'" style="background:var(--bg3);border-radius:8px">'
     + SVG_DEFS;
 
   // Band tinted backgrounds (drawn first, behind everything)
@@ -12190,6 +12202,7 @@ function renderGraphControls() {
     html += '<button title="'+c.title+'" onclick="'+handler+'" style="' + btnStyle + 'border:1px solid ' + (act ? c.color : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, ' + c.color + ' 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? c.color : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + (act ? ' ✓' : '') + '</button>';
   });
   html += '<button title="Show proof timeline panel below the graph" onclick="toggleTimeline()" style="' + btnStyle + 'border:1px solid ' + (showTimeline ? 'var(--green)' : 'var(--border)') + ';background:' + (showTimeline ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showTimeline ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (showTimeline ? '700' : '500') + '">' + (showTimeline ? 'Timeline ✓' : 'Timeline') + '</button>';
+  html += '<button title="Animate the dependency edges (flowing lines) and node pulses. Off by default — continuous SVG animation is CPU-heavy and causes flicker on this many nodes. Your choice is remembered." onclick="toggleGraphMotion()" style="' + btnStyle + 'border:1px solid ' + (GRAPH_MOTION ? 'var(--coral)' : 'var(--border)') + ';background:' + (GRAPH_MOTION ? 'color-mix(in srgb, var(--coral) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (GRAPH_MOTION ? 'var(--coral)' : 'var(--text2)') + ';font-weight:' + (GRAPH_MOTION ? '700' : '500') + '">' + (GRAPH_MOTION ? 'Motion ✓' : 'Motion') + '</button>';
   html += '</div>';
   // --- Pathway dropdown ---
   var selectStyle = 'font-size:10px;padding:2px 7px;border-radius:4px;cursor:pointer;font-family:inherit;border:1px solid var(--border);background:var(--bg2);color:var(--text2);line-height:1.3;';
@@ -12478,6 +12491,17 @@ function toggleTimeline() {
     timelineEl.remove();
   }
   renderLegend();
+}
+
+// Motion toggle (s672). Default OFF: edges/nodes are static so the SVG stops
+// repainting (the lag/blink/CPU fix). Toggling flips the graph-static class via a
+// full graph rebuild (cheap — only #graph-svg) and persists the choice. We rebuild
+// rather than hot-swap the class so SMIL <animateMotion> particles re-evaluate too.
+function toggleGraphMotion() {
+  GRAPH_MOTION = !GRAPH_MOTION;
+  try { localStorage.setItem('graphMotion', GRAPH_MOTION ? 'on' : 'off'); } catch (_) {}
+  renderGraph();
+  renderGraphControls();
 }
 
 function toggleGraphColorMode() {
