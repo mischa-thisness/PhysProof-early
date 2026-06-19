@@ -507,6 +507,43 @@ and promotes several nodes by wiring mathematics PhysProof has already proven.
 
 ---
 
+## Execution pass 1 (2026-06-19) — first derivations landed
+
+The first build-verified pass through the fast-win tier. Everything below
+typechecks in the full `lake build` (0 errors, 7212 declarations, all linters
+pass), adds **0 new sorrys and 0 new axioms**, and was emitted to the live feed
+as it landed.
+
+| Target | Tier | What landed | Status |
+|---|---|---|---|
+| **Myrheim-Meyer closed form** | S | Defined the canonical `mmRatio d = d!·(d-2)!/(4·(2d-2)!)` and **derived all five published values** `f(2)=1/4, f(4)=1/60, f(5)=1/224, f(6)=1/840, f(7)=1/3168` from it (`mmRatio_two…seven` + `mm_ratio_dim{2,4,5,6,7}_eq_closed_form`, 11 theorems across `MyrheimMeyerTest.lean` + `MyrheimMeyerHighDimTest.lean`). The values are no longer asserted literals — they are one closed form instantiated. | ✅ built |
+| **Data-hygiene fix (MM estimator)** | — | Fixed the silent two-estimator conflation: the d=2 docstring derived f(2) via the **causal-fraction** formula `Γ(d+1)Γ(d/2)/(4Γ(3d/2))` while d=4..7 used **chain-abundance**; they agree at d=2 (1/4) but diverge at d=4 (1/20 vs 1/60). Now one canonical `mmRatio` (chain-abundance) with an explicit distinguishing NOTE. | ✅ |
+| **BCS gap ratio** | M | New module `Physics/CondensedMatter/BCSGapRatio.lean`: defines `bcsGapRatio := 2π·e^{−γ_E}` and proves `bcsGapRatio ∈ [11/5, 252/65]` from Mathlib's `γ_E ∈ (1/2,2/3)` + `quadratic_le_exp` + `exp_one_lt_d9` + π bounds. Band is wide by necessity (Mathlib's loose γ), honestly documented. Wired into `SuperconductorTest` (`bcs_gap_ratio_matches_derived`): the measured window `[3.50,3.56]` is contained in the derived band. The theoretical bound is now a theorem, not a hand-entered 3.528. | ✅ built + wired |
+| **Tsirelson operator core** | M (partial) | New module `Physics/Quantum/TsirelsonBound.lean`: `norm_le_two_sqrt_two_of_normSq_le_eight` proves any self-adjoint `C` with `‖C·C‖ ≤ 8` has `‖C‖ ≤ 2√2`, via the C\*-identity `IsSelfAdjoint.norm_mul_self`. This is the genuine operator content the existing `BellTheorem.tsirelson_bound` lacked (it had only the arithmetic `2√2=√8`). Remaining brick: the SOS identity `C²=4−[A₀,A₁][B₀,B₁]` (the algebra is verified correct by hand; the noncommutative tactic closure is the next step). | ✅ core built; SOS identity queued |
+
+**Realized this pass:** ~7 node-bounds moved from *asserted* toward *derived*
+(the 5 Myrheim-Meyer ratios + the BCS ratio + the Tsirelson operator step), 2 new
+dashboard nodes (`bcs_gap_ratio`, `tsirelson_operator_bound`; node count
+290 → 292), and 1 correctness/data-hygiene fix. Node graph (`.sorry-db`,
+`.module-import-graph.json`) and audit DB regenerated; graph-audit clean (0
+errors).
+
+**Methodology note (honesty).** A research agent's BCS lower-bound derivation had
+a direction error (the quadratic bound gives the *upper* bound on `e^{−γ}`, not
+the lower); it was caught and corrected before building — the lower edge is routed
+through `e^{γ} < e^1 < 2.7182818286`. Two of the originally-listed "fast wins"
+turned out to be **already done** in the repo (`wire-chsh`: the Bell node already
+composes `chsh_inequality` via `hensen2015_chsh_long_chain`), confirming the
+"verify wiring status before editing" discipline.
+
+**Queued for the next pass (researched, plans grep-verified, not yet built):**
+the full Tsirelson SOS identity; the de Sitter units/log10 bridge; the Holevo
+`χ ≤ log₂ d` wrapper; the `no_cloning` wiring; su(3) `dim = 8` (span half); the
+Higgs VEV `v = (√2 G_F)^{−1/2}` chain; the Rydberg `R∞ = α²m_e c/2h` relation.
+These remain S/M-tier and reachable; they are the content of execution pass 2.
+
+---
+
 ## Appendix: data-hygiene flags surfaced during analysis
 
 1. **Bell file path.** Verified on disk: the live Bell node is

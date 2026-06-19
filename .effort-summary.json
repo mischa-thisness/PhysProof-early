@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-19T04:59:04Z",
+  "generated_at": "2026-06-19T19:47:30Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -12,11 +12,11 @@
     "total_attackable": 12,
     "total_fatigued_blocker": 0,
     "total_permanent": 11,
-    "red": 11,
-    "yellow": 1,
+    "red": 10,
+    "yellow": 2,
     "green": 0,
     "zero_attempts": 0,
-    "with_postmortem": 1
+    "with_postmortem": 2
   },
   "strategy_families": [
     "mathlib-lookup",
@@ -139,39 +139,6 @@
         "strategy families 0/3",
         "probes 0/3",
         "mathlib searches 0/1"
-      ]
-    },
-    {
-      "name": "theorem Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1904,
-      "status": "open",
-      "difficulty": "hard",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 1,
-      "real_attempts": 0,
-      "distinct_families": 1,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "verification": 1
-      },
-      "sessions_touched": [
-        655
-      ],
-      "unmet": [
-        "0 genuine proof attempts (only verification/probe/postmortem logged \u2014 these don't count toward the floor)",
-        "attempts 1/5",
-        "strategy families 1/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
       ]
     },
     {
@@ -411,6 +378,38 @@
       ],
       "unmet": [
         "strategy families 2/3",
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1904,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "YELLOW",
+      "raw_verdict": "YELLOW",
+      "attempts": 21,
+      "real_attempts": 20,
+      "distinct_families": 3,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 3,
+      "postmortem_written": true,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "verification": 1,
+        "decomposition": 1,
+        "brute": 19
+      },
+      "sessions_touched": [
+        655,
+        674
+      ],
+      "unmet": [
         "probes 0/3",
         "mathlib searches 0/1"
       ]

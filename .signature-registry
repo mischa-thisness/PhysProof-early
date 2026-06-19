@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-18T22:58:51.155176",
+  "generated": "2026-06-19T13:47:17.228236",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -25835,7 +25835,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::TrivConnectionData": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 114,
+      "line": 124,
       "name": "TrivConnectionData",
       "kind": "structure",
       "signature": "structure TrivConnectionData (B E : Type*) [NormedAddCommGroup B] [NormedSpace \u211d B] [NormedAddCommGroup E] [NormedSpace \u211d E] where /",
@@ -25843,7 +25843,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::liftField": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 287,
+      "line": 297,
       "name": "liftField",
       "kind": "def",
       "signature": "noncomputable def liftField (D : AbelianTrivConnectionData B E) : \u211d \u2192 E := fun t => -(D.drift t) /",
@@ -25851,7 +25851,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::connFormApply": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 294,
+      "line": 304,
       "name": "connFormApply",
       "kind": "def",
       "signature": "noncomputable def connFormApply (D : AbelianTrivConnectionData B E) (b : B) (vb : B) (vg : E) : E",
@@ -25859,7 +25859,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::connFormApply_liftField": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 304,
+      "line": 314,
       "name": "connFormApply_liftField",
       "kind": "theorem",
       "signature": "theorem connFormApply_liftField (D : AbelianTrivConnectionData B E) (t : \u211d) : D.connFormApply (D.basePath t) (D.baseVel t) (D.liftField t) = 0",
@@ -25867,7 +25867,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::connFormApply_eq_zero_iff": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 311,
+      "line": 321,
       "name": "connFormApply_eq_zero_iff",
       "kind": "theorem",
       "signature": "theorem connFormApply_eq_zero_iff (D : AbelianTrivConnectionData B E) (t : \u211d) (v : E) : D.connFormApply (D.basePath t) (D.baseVel t) v = 0 \u2194 v = D.liftField t",
@@ -25875,7 +25875,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::horizontalLift_chartLocal_of_picardLindelof": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 191,
+      "line": 201,
       "name": "horizontalLift_chartLocal_of_picardLindelof",
       "kind": "theorem",
       "signature": "theorem horizontalLift_chartLocal_of_picardLindelof [CompleteSpace E] (D : TrivConnectionData B E) (g\u2080 : E) (a L K : \u211d\u22650) (hPL : IsPicardLindelof D.liftField (\u27e8(0 : \u211d), by norm_num\u27e9 : Set.Icc (0 : \u211d) 1) g\u2080 a 0 L K) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (D.liftField t (g t)) (Set.Icc (0 : \u211d) 1) t) \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, \u2200 v : E, HasDerivWithinAt g v (Set.Icc (0 : \u211d) 1) t \u2192 D.connFormApply (D.basePath t) (g t) (D.baseVel t) v = 0)",
@@ -25883,7 +25883,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::flatHorizontalLift_constDrift_exists": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 229,
+      "line": 239,
       "name": "flatHorizontalLift_constDrift_exists",
       "kind": "theorem",
       "signature": "theorem flatHorizontalLift_constDrift_exists [CompleteSpace E] (g\u2080 v : E) (hv : \u2016v\u2016 \u2264 1) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g v (Set.Icc (0 : \u211d) 1) t",
@@ -25891,7 +25891,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::AbelianTrivConnectionData": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 269,
+      "line": 279,
       "name": "AbelianTrivConnectionData",
       "kind": "structure",
       "signature": "structure AbelianTrivConnectionData (B E : Type*) [NormedAddCommGroup B] [NormedSpace \u211d B] [NormedAddCommGroup E] [NormedSpace \u211d E] where /",
@@ -25899,7 +25899,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::drift": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 282,
+      "line": 292,
       "name": "drift",
       "kind": "def",
       "signature": "noncomputable def drift (D : AbelianTrivConnectionData B E) : \u211d \u2192 E := fun t => D.gaugePotential (D.basePath t) (D.baseVel t) /",
@@ -25907,7 +25907,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianHorizontalLift_exists": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 346,
+      "line": 356,
       "name": "abelianHorizontalLift_exists",
       "kind": "theorem",
       "signature": "theorem abelianHorizontalLift_exists [CompleteSpace E] (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) (g\u2080 : E) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (D.liftField t) (Set.Icc (0 : \u211d) 1) t) \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, \u2200 v : E, HasDerivWithinAt g v (Set.Icc (0 : \u211d) 1) t \u2192 D.connFormApply (D.basePath t) (D.baseVel t) v = 0)",
@@ -25915,11 +25915,75 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianHorizontalLift_unique": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 395,
+      "line": 403,
       "name": "abelianHorizontalLift_unique",
       "kind": "theorem",
       "signature": "theorem abelianHorizontalLift_unique (D : AbelianTrivConnectionData B E) (f g : \u211d \u2192 E) (hf : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt f (D.liftField t) (Set.Icc (0 : \u211d) 1) t) (hg : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (D.liftField t) (Set.Icc (0 : \u211d) 1) t) (h0 : f 0 = g 0) : Set.EqOn f g (Set.Icc (0 : \u211d) 1)",
       "hash": "200efbc31400e855"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::liftField_continuous": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 461,
+      "name": "liftField_continuous",
+      "kind": "theorem",
+      "signature": "theorem liftField_continuous (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) : Continuous D.liftField",
+      "hash": "c941826ecd1865ef"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::holonomy": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 468,
+      "name": "holonomy",
+      "kind": "def",
+      "signature": "noncomputable def holonomy (D : AbelianTrivConnectionData B E) (s t : \u211d) : E := \u222b x in s..t, D.liftField x @[simp]",
+      "hash": "b6549a0c0fdb5575"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::holonomy_self": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 472,
+      "name": "holonomy_self",
+      "kind": "theorem",
+      "signature": "theorem holonomy_self (D : AbelianTrivConnectionData B E) (t : \u211d) : D.holonomy t t = 0",
+      "hash": "a3b4dd926f9d58f0"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::holonomy_add_adjacent": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 480,
+      "name": "holonomy_add_adjacent",
+      "kind": "theorem",
+      "signature": "theorem holonomy_add_adjacent (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) (a b c : \u211d) : D.holonomy a b + D.holonomy b c = D.holonomy a c",
+      "hash": "2eea0c0ed0b38e39"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianHorizontalLift_eq_holonomy": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 493,
+      "name": "abelianHorizontalLift_eq_holonomy",
+      "kind": "theorem",
+      "signature": "theorem abelianHorizontalLift_eq_holonomy [CompleteSpace E] (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) (g : \u211d \u2192 E) (hg : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (D.liftField t) (Set.Icc (0 : \u211d) 1) t) : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, g t = g 0 + D.holonomy 0 t",
+      "hash": "5e3a256981938846"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::transitionHolonomy": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 520,
+      "name": "transitionHolonomy",
+      "kind": "def",
+      "signature": "noncomputable def transitionHolonomy (D\u2081 D\u2082 : AbelianTrivConnectionData B E) (s t : \u211d) : E",
+      "hash": "c442786a7d12866d"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::transitionHolonomy_cocycle": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 528,
+      "name": "transitionHolonomy_cocycle",
+      "kind": "theorem",
+      "signature": "theorem transitionHolonomy_cocycle (D\u2081 D\u2082 D\u2083 : AbelianTrivConnectionData B E) (s t : \u211d) : transitionHolonomy D\u2081 D\u2082 s t + transitionHolonomy D\u2082 D\u2083 s t = transitionHolonomy D\u2081 D\u2083 s t",
+      "hash": "bfba9965544d00cb"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianLift_transition_law": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 540,
+      "name": "abelianLift_transition_law",
+      "kind": "theorem",
+      "signature": "theorem abelianLift_transition_law [CompleteSpace E] (D\u2081 D\u2082 : AbelianTrivConnectionData B E) (hcont\u2081 : Continuous D\u2081.drift) (hcont\u2082 : Continuous D\u2082.drift) (g\u2081 g\u2082 : \u211d \u2192 E) (hg\u2081 : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g\u2081 (D\u2081.liftField t) (Set.Icc (0 : \u211d) 1) t) (hg\u2082 : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g\u2082 (D\u2082.liftField t) (Set.Icc (0 : \u211d) 1) t) : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, g\u2082 t - g\u2081 t = (g\u2082 0 - g\u2081 0) + transitionHolonomy D\u2081 D\u2082 0 t",
+      "hash": "0e251538e4dbba0b"
     },
     "PhysProof/Geometry/FiberBundle/KillingForm.lean::T3": {
       "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
@@ -27664,6 +27728,54 @@
       "kind": "theorem",
       "signature": "theorem bianchi_identity {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (_hla : BracketLeftAdd bracket) (_hra : BracketRightAdd bracket) (hJ : BracketJacobi bracket) (hskew : BracketSkew bracket) (bracketCLM : gAlg \u2192L[\u211d] gAlg \u2192L[\u211d] gAlg) (hbracket_eq : \u2200 a b, bracketCLM a b = bracket a b) (A : GaugeField gAlg) (x : Fin 4 \u2192 \u211d) (mu nu rho : Fin 4) : (covariantDerivative bracket A (fun y => fieldStrength bracket A y nu rho) x mu) + (covariantDerivative ",
       "hash": "6da28af97ca6f6b7"
+    },
+    "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean::bcsGapRatio": {
+      "file": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+      "line": 65,
+      "name": "bcsGapRatio",
+      "kind": "def",
+      "signature": "noncomputable def bcsGapRatio : \u211d := 2 * Real.pi * Real.exp (-Real.eulerMascheroniConstant) /",
+      "hash": "fa751fd239331b6f"
+    },
+    "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean::bcsGapRatio_mul_exp_eulerMascheroni": {
+      "file": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+      "line": 70,
+      "name": "bcsGapRatio_mul_exp_eulerMascheroni",
+      "kind": "theorem",
+      "signature": "theorem bcsGapRatio_mul_exp_eulerMascheroni : bcsGapRatio * Real.exp Real.eulerMascheroniConstant = 2 * Real.pi",
+      "hash": "e4eb65aa530b822b"
+    },
+    "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean::exp_eulerMascheroni_lower": {
+      "file": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+      "line": 77,
+      "name": "exp_eulerMascheroni_lower",
+      "kind": "theorem",
+      "signature": "theorem exp_eulerMascheroni_lower : (13 : \u211d) / 8 \u2264 Real.exp Real.eulerMascheroniConstant",
+      "hash": "b15a528811b56cf0"
+    },
+    "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean::exp_eulerMascheroni_upper": {
+      "file": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+      "line": 87,
+      "name": "exp_eulerMascheroni_upper",
+      "kind": "theorem",
+      "signature": "theorem exp_eulerMascheroni_upper : Real.exp Real.eulerMascheroniConstant < 2.7182818286",
+      "hash": "94d07a4796bcc9bf"
+    },
+    "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean::bcsGapRatio_pos": {
+      "file": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+      "line": 94,
+      "name": "bcsGapRatio_pos",
+      "kind": "theorem",
+      "signature": "theorem bcsGapRatio_pos : 0 < bcsGapRatio := by unfold bcsGapRatio; positivity /",
+      "hash": "1c01b4fa509020cb"
+    },
+    "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean::bcsGapRatio_mem_band": {
+      "file": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+      "line": 103,
+      "name": "bcsGapRatio_mem_band",
+      "kind": "theorem",
+      "signature": "theorem bcsGapRatio_mem_band : bcsGapRatio \u2208 Set.Icc ((11 : \u211d) / 5) ((252 : \u211d) / 65)",
+      "hash": "68b865c7190b24d0"
     },
     "PhysProof/Physics/CondensedMatter/BandGap.lean::eigenspaceProjectionCLM": {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
@@ -36353,6 +36465,22 @@
       "signature": "theorem hydrogen_hamiltonian_selfadjoint_unconditional (_e_sq : \u211d) (_he : 0 < _e_sq) : \u2203 (H_hilb : Type) (_ : NormedAddCommGroup H_hilb) (_ : InnerProductSpace \u2102 H_hilb) (_ : CompleteSpace H_hilb) (T : UnboundedOperator H_hilb), T.IsSelfAdjoint",
       "hash": "97699b78a04e8470"
     },
+    "PhysProof/Physics/Quantum/TsirelsonBound.lean::sqrt_eight_eq": {
+      "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
+      "line": 54,
+      "name": "sqrt_eight_eq",
+      "kind": "theorem",
+      "signature": "theorem sqrt_eight_eq : Real.sqrt 8 = 2 * Real.sqrt 2 := by rw [show (8 : \u211d) = 2 ^ 2 * 2 by norm_num, Real.sqrt_mul (by positivity) 2, Real.sqrt_sq (by norm_num : (0 : \u211d) \u2264 2)] /",
+      "hash": "c540745b574d18f4"
+    },
+    "PhysProof/Physics/Quantum/TsirelsonBound.lean::norm_le_two_sqrt_two_of_normSq_le_eight": {
+      "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
+      "line": 67,
+      "name": "norm_le_two_sqrt_two_of_normSq_le_eight",
+      "kind": "theorem",
+      "signature": "theorem norm_le_two_sqrt_two_of_normSq_le_eight (C : E) (hC : IsSelfAdjoint C) (h : \u2016C * C\u2016 \u2264 8) : \u2016C\u2016 \u2264 2 * Real.sqrt 2",
+      "hash": "89f27a63a45811fc"
+    },
     "PhysProof/Physics/Quantum/WheelerDeWitt.lean::MinisuperspaceWDW": {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
       "line": 108,
@@ -39603,7 +39731,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::bcs_gap_ratio": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 164,
+      "line": 165,
       "name": "bcs_gap_ratio",
       "kind": "def",
       "signature": "def bcs_gap_ratio : Measurement where experimentName",
@@ -39611,7 +39739,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::london_penetration_al": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 178,
+      "line": 179,
       "name": "london_penetration_al",
       "kind": "def",
       "signature": "def london_penetration_al : Measurement where experimentName",
@@ -39619,7 +39747,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::nb_critical_temp": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 192,
+      "line": 193,
       "name": "nb_critical_temp",
       "kind": "def",
       "signature": "def nb_critical_temp : Measurement where experimentName",
@@ -39627,7 +39755,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::ybco_critical_temp": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 206,
+      "line": 207,
       "name": "ybco_critical_temp",
       "kind": "def",
       "signature": "def ybco_critical_temp : Measurement where experimentName",
@@ -39635,7 +39763,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::bcs_gap_ratio_consistent": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 222,
+      "line": 223,
       "name": "bcs_gap_ratio_consistent",
       "kind": "theorem",
       "signature": "theorem bcs_gap_ratio_consistent : bcs_gap_ratio.consistentWith (Set.Icc (350/100 : \u211d) (356/100))",
@@ -39643,15 +39771,23 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::bcs_gap_ratio_near_universal": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 230,
+      "line": 231,
       "name": "bcs_gap_ratio_near_universal",
       "kind": "theorem",
       "signature": "theorem bcs_gap_ratio_near_universal : (bcs_gap_ratio.value : \u211d) \u2208 Set.Icc (350/100 : \u211d) (356/100)",
       "hash": "8981fa8ef540a444"
     },
+    "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::bcs_gap_ratio_matches_derived": {
+      "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+      "line": 245,
+      "name": "bcs_gap_ratio_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem bcs_gap_ratio_matches_derived : bcsGapRatio \u2208 Set.Icc ((11 : \u211d) / 5) ((252 : \u211d) / 65) \u2227 Set.Icc (350 / 100 : \u211d) (356 / 100) \u2286 Set.Icc ((11 : \u211d) / 5) ((252 : \u211d) / 65) \u2227 (bcs_gap_ratio.value : \u211d) \u2208 Set.Icc ((11 : \u211d) / 5) ((252 : \u211d) / 65)",
+      "hash": "bdfa7c6fb02150e0"
+    },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::nb_is_conventional": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 239,
+      "line": 262,
       "name": "nb_is_conventional",
       "kind": "theorem",
       "signature": "theorem nb_is_conventional : nb_critical_temp.consistentWith (Set.Icc (9 : \u211d) 10)",
@@ -39659,7 +39795,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::ybco_above_nitrogen": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 249,
+      "line": 272,
       "name": "ybco_above_nitrogen",
       "kind": "theorem",
       "signature": "theorem ybco_above_nitrogen : (ybco_critical_temp.value : \u211d) - ybco_critical_temp.uncertainty > 77",
@@ -39667,7 +39803,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::ybco_exceeds_bcs_limit_violates": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 262,
+      "line": 285,
       "name": "ybco_exceeds_bcs_limit_violates",
       "kind": "theorem",
       "signature": "theorem ybco_exceeds_bcs_limit_violates : \u00ac (ybco_critical_temp.consistentWith (Set.Icc (0 : \u211d) 40))",
@@ -39675,7 +39811,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::ybco_exceeds_bcs_limit_falsified": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 271,
+      "line": 294,
       "name": "ybco_exceeds_bcs_limit_falsified",
       "kind": "theorem",
       "signature": "theorem ybco_exceeds_bcs_limit_falsified (T : Prop) (hT : T \u2192 ybco_critical_temp.consistentWith (Set.Icc (0 : \u211d) 40)) : \u00ac T",
@@ -39683,7 +39819,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::high_tc_low_tc_disjoint": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 282,
+      "line": 305,
       "name": "high_tc_low_tc_disjoint",
       "kind": "theorem",
       "signature": "theorem high_tc_low_tc_disjoint : nb_critical_temp.disjointFrom ybco_critical_temp := Measurement.disjointFrom_of_upper_lt_lower nb_critical_temp ybco_critical_temp (by simp [nb_critical_temp, ybco_critical_temp]; norm_num) /-! ## TestablePrediction instance -/ /",
@@ -39691,7 +39827,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::bcsGapRatioTest_consistent": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 298,
+      "line": 321,
       "name": "bcsGapRatioTest_consistent",
       "kind": "theorem",
       "signature": "theorem bcsGapRatioTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -39699,7 +39835,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::superconductor_long_chain_bcs_vs_cuprate": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 340,
+      "line": 363,
       "name": "superconductor_long_chain_bcs_vs_cuprate",
       "kind": "theorem",
       "signature": "theorem superconductor_long_chain_bcs_vs_cuprate : bcs_gap_ratio.consistentWith (Set.Icc (350/100 : \u211d) (356/100)) \u2227 nb_critical_temp.consistentWith (Set.Icc (9 : \u211d) 10) \u2227 (ybco_critical_temp.value : \u211d) - (ybco_critical_temp.uncertainty : \u211d) > 77 \u2227 nb_critical_temp.disjointFrom ybco_critical_temp \u2227 \u00ac ybco_critical_temp.consistentWith (Set.Icc (0 : \u211d) 40)",
@@ -44619,7 +44755,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_ratio_dim5": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 213,
+      "line": 214,
       "name": "mm_ratio_dim5",
       "kind": "def",
       "signature": "def mm_ratio_dim5 : Measurement where experimentName",
@@ -44627,7 +44763,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_ratio_dim6": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 228,
+      "line": 229,
       "name": "mm_ratio_dim6",
       "kind": "def",
       "signature": "def mm_ratio_dim6 : Measurement where experimentName",
@@ -44635,7 +44771,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_ratio_dim7": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 243,
+      "line": 244,
       "name": "mm_ratio_dim7",
       "kind": "def",
       "signature": "def mm_ratio_dim7 : Measurement where experimentName",
@@ -44643,7 +44779,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_ratio_dim5_value": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 256,
+      "line": 257,
       "name": "mm_ratio_dim5_value",
       "kind": "theorem",
       "signature": "theorem mm_ratio_dim5_value : (mm_ratio_dim5.value : \u211d) = 1 / 224 := by simp [mm_ratio_dim5] /",
@@ -44651,7 +44787,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_ratio_dim6_value": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 260,
+      "line": 261,
       "name": "mm_ratio_dim6_value",
       "kind": "theorem",
       "signature": "theorem mm_ratio_dim6_value : (mm_ratio_dim6.value : \u211d) = 1 / 840 := by simp [mm_ratio_dim6] /",
@@ -44659,7 +44795,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_ratio_dim7_value": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 264,
+      "line": 265,
       "name": "mm_ratio_dim7_value",
       "kind": "theorem",
       "signature": "theorem mm_ratio_dim7_value : (mm_ratio_dim7.value : \u211d) = 1 / 3168 := by simp [mm_ratio_dim7] /",
@@ -44667,7 +44803,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_ratio_dim5_positive": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 268,
+      "line": 269,
       "name": "mm_ratio_dim5_positive",
       "kind": "theorem",
       "signature": "theorem mm_ratio_dim5_positive : (0 : \u211d) < (mm_ratio_dim5.value : \u211d) := by simp [mm_ratio_dim5] /",
@@ -44675,7 +44811,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_ratio_dim6_positive": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 272,
+      "line": 273,
       "name": "mm_ratio_dim6_positive",
       "kind": "theorem",
       "signature": "theorem mm_ratio_dim6_positive : (0 : \u211d) < (mm_ratio_dim6.value : \u211d) := by simp [mm_ratio_dim6] /",
@@ -44683,7 +44819,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_ratio_dim7_positive": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 276,
+      "line": 277,
       "name": "mm_ratio_dim7_positive",
       "kind": "theorem",
       "signature": "theorem mm_ratio_dim7_positive : (0 : \u211d) < (mm_ratio_dim7.value : \u211d) := by simp [mm_ratio_dim7] /",
@@ -44691,7 +44827,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_hi_ratio_monotone_5_6": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 280,
+      "line": 281,
       "name": "mm_hi_ratio_monotone_5_6",
       "kind": "theorem",
       "signature": "theorem mm_hi_ratio_monotone_5_6 : (mm_ratio_dim6.value : \u211d) < (mm_ratio_dim5.value : \u211d)",
@@ -44699,7 +44835,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_hi_ratio_monotone_6_7": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 286,
+      "line": 287,
       "name": "mm_hi_ratio_monotone_6_7",
       "kind": "theorem",
       "signature": "theorem mm_hi_ratio_monotone_6_7 : (mm_ratio_dim7.value : \u211d) < (mm_ratio_dim6.value : \u211d)",
@@ -44707,7 +44843,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_hi_ratio_monotone_5_7": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 292,
+      "line": 293,
       "name": "mm_hi_ratio_monotone_5_7",
       "kind": "theorem",
       "signature": "theorem mm_hi_ratio_monotone_5_7 : (mm_ratio_dim7.value : \u211d) < (mm_ratio_dim5.value : \u211d)",
@@ -44715,7 +44851,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mmRatioDim5Test_consistent": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 323,
+      "line": 324,
       "name": "mmRatioDim5Test_consistent",
       "kind": "theorem",
       "signature": "theorem mmRatioDim5Test_consistent : TestablePrediction.isConsistent (alpha",
@@ -44723,7 +44859,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mmRatioDim6Test_consistent": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 329,
+      "line": 330,
       "name": "mmRatioDim6Test_consistent",
       "kind": "theorem",
       "signature": "theorem mmRatioDim6Test_consistent : TestablePrediction.isConsistent (alpha",
@@ -44731,7 +44867,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mmRatioDim7Test_consistent": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 335,
+      "line": 336,
       "name": "mmRatioDim7Test_consistent",
       "kind": "theorem",
       "signature": "theorem mmRatioDim7Test_consistent : TestablePrediction.isConsistent (alpha",
@@ -44739,7 +44875,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_hi_bands_disjoint_5_6": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 354,
+      "line": 355,
       "name": "mm_hi_bands_disjoint_5_6",
       "kind": "theorem",
       "signature": "theorem mm_hi_bands_disjoint_5_6 : Disjoint (Set.Icc (1/250 : \u211d) (1/200)) (Set.Icc (1/1000 : \u211d) (1/800))",
@@ -44747,7 +44883,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_hi_bands_disjoint_6_7": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 365,
+      "line": 366,
       "name": "mm_hi_bands_disjoint_6_7",
       "kind": "theorem",
       "signature": "theorem mm_hi_bands_disjoint_6_7 : Disjoint (Set.Icc (1/1000 : \u211d) (1/800)) (Set.Icc (1/4000 : \u211d) (1/3000))",
@@ -44755,7 +44891,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_hi_bands_disjoint_5_7": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 377,
+      "line": 378,
       "name": "mm_hi_bands_disjoint_5_7",
       "kind": "theorem",
       "signature": "theorem mm_hi_bands_disjoint_5_7 : Disjoint (Set.Icc (1/250 : \u211d) (1/200)) (Set.Icc (1/4000 : \u211d) (1/3000))",
@@ -44763,7 +44899,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_hi_ratio_falsifier": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 399,
+      "line": 400,
       "name": "mm_hi_ratio_falsifier",
       "kind": "theorem",
       "signature": "theorem mm_hi_ratio_falsifier (f_obs : \u211d) (h_above : f_obs > 1 / 224) (f_d : \u211d) (h_eq : f_obs = f_d) (h_below_ceiling : f_d \u2264 1 / 224) : False",
@@ -44771,7 +44907,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_hi_obs_not_both_5_6": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 416,
+      "line": 417,
       "name": "mm_hi_obs_not_both_5_6",
       "kind": "theorem",
       "signature": "theorem mm_hi_obs_not_both_5_6 (f_obs : \u211d) (h5 : f_obs \u2208 Set.Icc (1/250 : \u211d) (1/200)) (h6 : f_obs \u2208 Set.Icc (1/1000 : \u211d) (1/800)) : False",
@@ -44779,7 +44915,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_hi_obs_not_both_6_7": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 427,
+      "line": 428,
       "name": "mm_hi_obs_not_both_6_7",
       "kind": "theorem",
       "signature": "theorem mm_hi_obs_not_both_6_7 (f_obs : \u211d) (h6 : f_obs \u2208 Set.Icc (1/1000 : \u211d) (1/800)) (h7 : f_obs \u2208 Set.Icc (1/4000 : \u211d) (1/3000)) : False",
@@ -44787,15 +44923,63 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_high_dim_long_chain_monotone_disjoint_bundle": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 468,
+      "line": 469,
       "name": "mm_high_dim_long_chain_monotone_disjoint_bundle",
       "kind": "theorem",
       "signature": "theorem mm_high_dim_long_chain_monotone_disjoint_bundle : ((mm_ratio_dim6.value : \u211d) < (mm_ratio_dim5.value : \u211d) \u2227 (mm_ratio_dim7.value : \u211d) < (mm_ratio_dim6.value : \u211d) \u2227 (mm_ratio_dim7.value : \u211d) < (mm_ratio_dim5.value : \u211d)) \u2227 Disjoint (Set.Icc (1/250 : \u211d) (1/200)) (Set.Icc (1/1000 : \u211d) (1/800)) \u2227 Disjoint (Set.Icc (1/1000 : \u211d) (1/800)) (Set.Icc (1/4000 : \u211d) (1/3000)) \u2227 Disjoint (Set.Icc (1/250 : \u211d) (1/200)) (Set.Icc (1/4000 : \u211d) (1/3000))",
       "hash": "689b1fd6d6316bc6"
     },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mmRatio_five": {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+      "line": 494,
+      "name": "mmRatio_five",
+      "kind": "theorem",
+      "signature": "theorem mmRatio_five : mmRatio 5 = 1 / 224 := by norm_num [mmRatio, Nat.factorial] /",
+      "hash": "785039ce22932c4f"
+    },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mmRatio_six": {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+      "line": 498,
+      "name": "mmRatio_six",
+      "kind": "theorem",
+      "signature": "theorem mmRatio_six : mmRatio 6 = 1 / 840 := by norm_num [mmRatio, Nat.factorial] /",
+      "hash": "49cbec13c2b2b597"
+    },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mmRatio_seven": {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+      "line": 502,
+      "name": "mmRatio_seven",
+      "kind": "theorem",
+      "signature": "theorem mmRatio_seven : mmRatio 7 = 1 / 3168 := by norm_num [mmRatio, Nat.factorial] /",
+      "hash": "30483560864db012"
+    },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_ratio_dim5_eq_closed_form": {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+      "line": 506,
+      "name": "mm_ratio_dim5_eq_closed_form",
+      "kind": "theorem",
+      "signature": "theorem mm_ratio_dim5_eq_closed_form : mm_ratio_dim5.value = mmRatio 5 := by simp [mm_ratio_dim5, mmRatio_five] /",
+      "hash": "5df36a760c2581e3"
+    },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_ratio_dim6_eq_closed_form": {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+      "line": 510,
+      "name": "mm_ratio_dim6_eq_closed_form",
+      "kind": "theorem",
+      "signature": "theorem mm_ratio_dim6_eq_closed_form : mm_ratio_dim6.value = mmRatio 6 := by simp [mm_ratio_dim6, mmRatio_six] /",
+      "hash": "a2efc2ca3fa7bc62"
+    },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean::mm_ratio_dim7_eq_closed_form": {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+      "line": 514,
+      "name": "mm_ratio_dim7_eq_closed_form",
+      "kind": "theorem",
+      "signature": "theorem mm_ratio_dim7_eq_closed_form : mm_ratio_dim7.value = mmRatio 7 := by simp [mm_ratio_dim7, mmRatio_seven]",
+      "hash": "ca4ff63e2be7a839"
+    },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_ratio_dim2": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 180,
+      "line": 185,
       "name": "mm_ratio_dim2",
       "kind": "def",
       "signature": "def mm_ratio_dim2 : Measurement where experimentName",
@@ -44803,7 +44987,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_ratio_dim4": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 198,
+      "line": 203,
       "name": "mm_ratio_dim4",
       "kind": "def",
       "signature": "def mm_ratio_dim4 : Measurement where experimentName",
@@ -44811,7 +44995,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_dim_inferred_from_ratio": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 216,
+      "line": 221,
       "name": "mm_dim_inferred_from_ratio",
       "kind": "def",
       "signature": "def mm_dim_inferred_from_ratio : Measurement where experimentName",
@@ -44819,7 +45003,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_ratio_dim2_value": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 229,
+      "line": 234,
       "name": "mm_ratio_dim2_value",
       "kind": "theorem",
       "signature": "theorem mm_ratio_dim2_value : (mm_ratio_dim2.value : \u211d) = 1 / 4 := by simp [mm_ratio_dim2] /",
@@ -44827,7 +45011,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_ratio_dim4_value": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 233,
+      "line": 238,
       "name": "mm_ratio_dim4_value",
       "kind": "theorem",
       "signature": "theorem mm_ratio_dim4_value : (mm_ratio_dim4.value : \u211d) = 1 / 60 := by simp [mm_ratio_dim4] /",
@@ -44835,7 +45019,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_dim_inferred_value": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 237,
+      "line": 242,
       "name": "mm_dim_inferred_value",
       "kind": "theorem",
       "signature": "theorem mm_dim_inferred_value : (mm_dim_inferred_from_ratio.value : \u211d) = 4",
@@ -44843,7 +45027,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_ratio_dim2_positive": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 242,
+      "line": 247,
       "name": "mm_ratio_dim2_positive",
       "kind": "theorem",
       "signature": "theorem mm_ratio_dim2_positive : (0 : \u211d) < (mm_ratio_dim2.value : \u211d) := by simp [mm_ratio_dim2] /",
@@ -44851,7 +45035,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_ratio_dim4_positive": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 246,
+      "line": 251,
       "name": "mm_ratio_dim4_positive",
       "kind": "theorem",
       "signature": "theorem mm_ratio_dim4_positive : (0 : \u211d) < (mm_ratio_dim4.value : \u211d) := by simp [mm_ratio_dim4] /",
@@ -44859,7 +45043,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_ratio_monotone_2_4": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 250,
+      "line": 255,
       "name": "mm_ratio_monotone_2_4",
       "kind": "theorem",
       "signature": "theorem mm_ratio_monotone_2_4 : (mm_ratio_dim4.value : \u211d) < (mm_ratio_dim2.value : \u211d)",
@@ -44867,7 +45051,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mmRatioDim2Test_consistent": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 281,
+      "line": 286,
       "name": "mmRatioDim2Test_consistent",
       "kind": "theorem",
       "signature": "theorem mmRatioDim2Test_consistent : TestablePrediction.isConsistent (alpha",
@@ -44875,7 +45059,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mmRatioDim4Test_consistent": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 287,
+      "line": 292,
       "name": "mmRatioDim4Test_consistent",
       "kind": "theorem",
       "signature": "theorem mmRatioDim4Test_consistent : TestablePrediction.isConsistent (alpha",
@@ -44883,7 +45067,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mmDimInferredTest_consistent": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 293,
+      "line": 298,
       "name": "mmDimInferredTest_consistent",
       "kind": "theorem",
       "signature": "theorem mmDimInferredTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -44891,7 +45075,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_ratio_below_ceiling_dim2": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 309,
+      "line": 314,
       "name": "mm_ratio_below_ceiling_dim2",
       "kind": "theorem",
       "signature": "theorem mm_ratio_below_ceiling_dim2 : (mm_ratio_dim2.value : \u211d) \u2264 1 / 2",
@@ -44899,7 +45083,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_ratio_below_ceiling_dim4": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 315,
+      "line": 320,
       "name": "mm_ratio_below_ceiling_dim4",
       "kind": "theorem",
       "signature": "theorem mm_ratio_below_ceiling_dim4 : (mm_ratio_dim4.value : \u211d) \u2264 1 / 2",
@@ -44907,7 +45091,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_ratio_falsifier": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 328,
+      "line": 333,
       "name": "mm_ratio_falsifier",
       "kind": "theorem",
       "signature": "theorem mm_ratio_falsifier (f_obs : \u211d) (h_above : f_obs > 1 / 2) (f_d : \u211d) (h_eq : f_obs = f_d) (h_below_ceiling : f_d \u2264 1 / 2) : False",
@@ -44915,7 +45099,7 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_ratio_brackets_dim4": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 342,
+      "line": 347,
       "name": "mm_ratio_brackets_dim4",
       "kind": "theorem",
       "signature": "theorem mm_ratio_brackets_dim4 (f_obs : \u211d) (hlow : (1 : \u211d) / 60 \u2264 f_obs) (hhigh : f_obs \u2264 1 / 50) : (mm_ratio_dim4.value : \u211d) \u2264 f_obs \u2227 f_obs < (mm_ratio_dim2.value : \u211d)",
@@ -44923,11 +45107,51 @@
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_long_chain_dimension_inference_bundle": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 414,
+      "line": 419,
       "name": "mm_long_chain_dimension_inference_bundle",
       "kind": "theorem",
       "signature": "theorem mm_long_chain_dimension_inference_bundle : (mm_ratio_dim4.value : \u211d) < (mm_ratio_dim2.value : \u211d) \u2227 (mm_ratio_dim2.value : \u211d) \u2264 (1 / 2 : \u211d) \u2227 (mm_dim_inferred_from_ratio.value : \u211d) - (mm_dim_inferred_from_ratio.uncertainty : \u211d) > 1",
       "hash": "d043489095e66efd"
+    },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mmRatio": {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+      "line": 452,
+      "name": "mmRatio",
+      "kind": "def",
+      "signature": "def mmRatio (d : \u2115) : \u211a := ((d.factorial : \u211a) * ((d - 2).factorial : \u211a)) / (4 * ((2 * d - 2).factorial : \u211a)) /",
+      "hash": "3b0471dbcd29890d"
+    },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mmRatio_two": {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+      "line": 456,
+      "name": "mmRatio_two",
+      "kind": "theorem",
+      "signature": "theorem mmRatio_two : mmRatio 2 = 1 / 4 := by norm_num [mmRatio, Nat.factorial] /",
+      "hash": "8e319a4f4f1e5482"
+    },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mmRatio_four": {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+      "line": 460,
+      "name": "mmRatio_four",
+      "kind": "theorem",
+      "signature": "theorem mmRatio_four : mmRatio 4 = 1 / 60 := by norm_num [mmRatio, Nat.factorial] /",
+      "hash": "43c286d7d0d0b04a"
+    },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_ratio_dim2_eq_closed_form": {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+      "line": 465,
+      "name": "mm_ratio_dim2_eq_closed_form",
+      "kind": "theorem",
+      "signature": "theorem mm_ratio_dim2_eq_closed_form : mm_ratio_dim2.value = mmRatio 2 := by simp [mm_ratio_dim2, mmRatio_two] /",
+      "hash": "49cd662bffd82172"
+    },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean::mm_ratio_dim4_eq_closed_form": {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+      "line": 470,
+      "name": "mm_ratio_dim4_eq_closed_form",
+      "kind": "theorem",
+      "signature": "theorem mm_ratio_dim4_eq_closed_form : mm_ratio_dim4.value = mmRatio 4 := by simp [mm_ratio_dim4, mmRatio_four]",
+      "hash": "e729f6f2ef4a7115"
     },
     "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean::lqg_min_nonzero_spin_label": {
       "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",

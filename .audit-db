@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-18T22:15:11.882656",
+  "generated": "2026-06-19T13:41:26.387174",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 301,
+    "files_audited": 303,
     "files_with_findings": 8,
-    "files_clean": 293,
+    "files_clean": 295,
     "integrity_avg": 95
   },
   "findings": [
@@ -1425,6 +1425,15 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+      "id": "bcs_gap_ratio",
+      "label": "BCS Universal Gap Ratio (derived)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
       "id": "band_gap",
       "label": "Band Gap = Mass Gap",
@@ -1928,6 +1937,15 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
+      "id": "tsirelson_operator_bound",
+      "label": "Tsirelson Bound (operator core)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
       "id": "wheeler_dewitt",
       "label": "Wheeler-DeWitt",
@@ -1969,7 +1987,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-06-18"
+      "auditDate": "2026-06-19"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -2073,7 +2091,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-06-18"
+      "auditDate": "2026-06-19"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

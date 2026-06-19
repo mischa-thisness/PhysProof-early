@@ -1,28 +1,8 @@
 {
-  "generated": "2026-06-18T22:58:53.691327",
+  "generated": "2026-06-19T13:47:19.913056",
   "total_scored": 12,
   "frontier_count": 0,
   "targets": [
-    {
-      "name": "Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1904,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 85,
-      "components": {
-        "base": 85,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
     {
       "name": "uv_stability",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
@@ -189,9 +169,9 @@
       "line": 1478,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 27,
+      "score": 33,
       "components": {
-        "base": 37,
+        "base": 43,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -209,9 +189,29 @@
       "line": 393,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 14,
+      "score": 20,
       "components": {
-        "base": 24,
+        "base": 30,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
+      "name": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1904,
+      "kind": "theorem",
+      "difficulty": "hard",
+      "score": 15,
+      "components": {
+        "base": 25,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -229,9 +229,9 @@
       "line": 1808,
       "kind": "theorem",
       "difficulty": "medium",
-      "score": 3,
+      "score": 9,
       "components": {
-        "base": 13,
+        "base": 19,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,

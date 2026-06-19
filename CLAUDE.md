@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-18T22:59:28-06:00 -->
+<!-- Last updated: 2026-06-19T13:47:54-06:00 -->
 
 ## Current Project State
 
@@ -348,15 +348,12 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       673 sessions
+       674 sessions
 
 ### Next Priority
-- Discharge the general **linear** gauge field over `[0,1]` via Gronwall global
-  existence / interval gluing (the smallness in `IsPicardLindelof.mul_max_le` blocks a
-  single-shot PL discharge) — the s671 #7 brick, now correctly priced as multi-session.
-- **Equivariant patching** of the abelian lift across trivialization overlaps (cocycle
-  condition) toward the bundle-level statement.
-- Wire the smooth/abelian model into `Connection.lean` proper so the topological
-  `horizontalLift_exists_unconditional` marker can eventually be retired honestly
-  (leave it open until then).
-- …(truncated — see latest journal)
+Execution pass 2 (all researched, plans grep-verified, not yet built): the full
+Tsirelson SOS identity; the de Sitter units/log10 bridge (`DeSitterConstraints`
+→ Bousso/CMB); the Holevo `χ ≤ log₂ d` wrapper; the `no_cloning` wiring; su(3)
+`dim = 8` (the span half); the Higgs VEV `v = (√2 G_F)^{−1/2}` chain; the Rydberg
+`R∞ = α²m_e c/2h` relation. Then the L-tier keystones (stat-mech ensemble for the
+Landauer family; the Schwarzschild photon-sphere demonstrator for K3).

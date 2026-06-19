@@ -75,9 +75,19 @@ velocity `(γ'(t), ġ(t))`, which is *exactly* the ODE.
   g-independent layer this is the elementary FTC uniqueness (zero-derivative difference
   is constant), not Gronwall; with existence it gives existence-and-uniqueness of the
   abelian lift on the unit interval.
+* **Abelian holonomy + cocycle patching** (`holonomy`, `holonomy_add_adjacent`,
+  `abelianHorizontalLift_eq_holonomy`, `transitionHolonomy`, `transitionHolonomy_cocycle`,
+  `abelianLift_transition_law`) — the chart-level equivariant-patching layer. The Wilson
+  line `hol(s,t) = ∫ₛᵗ liftField` composes additively along the path (path-composition
+  cocycle), every lift is `g 0 + hol(0,·)` (uniqueness-backed canonical form), and two
+  trivialization-lifts over a common base path differ by the initial offset plus a
+  transition holonomy that satisfies the Čech 1-cocycle condition on triple overlaps and
+  is an explicit coboundary — so the abelian lifts patch with no holonomy obstruction.
+  All axiom-clean (`propext`/`Classical.choice`/`Quot.sound` only).
 * It does **NOT** close `horizontalLift_exists_unconditional` (different,
-  non-smooth types — bare `B × E` chart, no bundle, no equivariant patching across
-  trivializations, no interval gluing beyond what Picard-Lindelöf already provides).
+  non-smooth types — bare `B × E` chart, no bundle; the holonomy patching is chart-level
+  over a *common* base path, not base-chart overlap gluing, and there is no interval gluing
+  beyond what Picard-Lindelöf already provides).
 
 Charter Layer 7 (Differential geometry / principal bundles),
 `docs/YANG-MILLS-CONSTRUCTION.md`.
@@ -353,8 +363,7 @@ theorem abelianHorizontalLift_exists [CompleteSpace E]
         HasDerivWithinAt g v (Set.Icc (0 : ℝ) 1) t →
           D.connFormApply (D.basePath t) (D.baseVel t) v = 0) := by
   -- The lift field is continuous (negation of the continuous drift).
-  have hlf : Continuous D.liftField := by
-    show Continuous (fun t => -(D.drift t)); exact hcont.neg
+  have hlf : Continuous D.liftField := hcont.neg
   -- Conjunct 2 (reused in conjunct 3): FTC-1 gives the within-derivative everywhere,
   -- for the candidate lift `g(t) = g₀ + ∫₀ᵗ liftField`.
   have hderiv : ∀ t : ℝ, HasDerivWithinAt (fun u => g₀ + ∫ x in (0 : ℝ)..u, D.liftField x)
@@ -366,8 +375,7 @@ theorem abelianHorizontalLift_exists [CompleteSpace E]
     exact (h.const_add g₀).hasDerivWithinAt
   refine ⟨fun u => g₀ + ∫ x in (0 : ℝ)..u, D.liftField x, ?_, fun t _ => hderiv t, ?_⟩
   · -- initial condition: ∫₀⁰ = 0.
-    show g₀ + ∫ x in (0 : ℝ)..(0 : ℝ), D.liftField x = g₀
-    rw [intervalIntegral.integral_same, add_zero]
+    simp only [intervalIntegral.integral_same, add_zero]
   · -- conjunct 3: genuine horizontality over the ACTUAL velocity v.
     intro t ht v hv
     have huniq : UniqueDiffWithinAt ℝ (Set.Icc (0 : ℝ) 1) t :=
@@ -417,6 +425,142 @@ theorem abelianHorizontalLift_unique
   rw [h0, sub_self] at hx0
   exact sub_eq_zero.mp hx0
 
+/-! ## Abelian holonomy and cocycle patching across trivialization overlaps
+
+The abelian horizontal lift `g(t) = g₀ + ∫₀ᵗ liftField` has an explicit closed form, so
+its parallel transport is governed by a single **holonomy displacement**
+`hol(s,t) = ∫ₛᵗ liftField = -∫ₛᵗ a` — the abelian `U(1)` Wilson line between two times.
+Two structural laws follow, both elementary (FTC additivity + abelian-group algebra), and
+together they realise the **equivariant patching** of the abelian lift toward the
+bundle-level statement (carry-forward s673 #8):
+
+* **Path-composition cocycle** (`holonomy_add_adjacent`): `hol(a,b) + hol(b,c) = hol(a,c)` —
+  parallel-transport functoriality, the 1-cocycle condition in the *time* direction (the
+  Wilson line composes additively along the path).
+* **Transition / gauge equivariance** across two trivializations of a common base path
+  (`abelianLift_transition_law`): any two horizontal lifts of abelian data `D₁, D₂` differ
+  on `[0,1]` by the initial offset plus the **transition holonomy**
+  `θ₁₂(0,t) = hol₂(0,t) - hol₁(0,t)`. On triple overlaps these transition holonomies satisfy
+  the **Čech 1-cocycle condition** (`transitionHolonomy_cocycle`); being a difference of the
+  0-cochain `D ↦ hol_D(0,t)`, the cocycle is an explicit *coboundary*, so the abelian lifts
+  patch with **no holonomy obstruction**. That the cocycle is exact is the precise statement
+  that abelian parallel transport has a global primitive (the Wilson line) — the same reason
+  the abelian case needs no Picard-Lindelöf.
+
+This stays at the chart level over a common base path and does **not** close the topological
+marker `horizontalLift_exists_unconditional` (no bundle, no base-chart overlap gluing).
+Charter Layer 7.
+
+REFERENCE: Kobayashi & Nomizu, Vol. I §II.3-4 (holonomy of a linear connection);
+  Nakahara §10.5 (`U(1)` Wilson line and the gauge transformation `A ↦ A + dλ`). -/
+
+namespace AbelianTrivConnectionData
+
+/-- Continuity of the abelian lift field from continuity of the drift
+    (`liftField = -drift`). -/
+theorem liftField_continuous (D : AbelianTrivConnectionData B E)
+    (hcont : Continuous D.drift) : Continuous D.liftField :=
+  hcont.neg
+
+/-- The **abelian holonomy displacement** from time `s` to time `t`,
+    `hol(s,t) = ∫ₛᵗ liftField = -∫ₛᵗ a` — the `U(1)` Wilson-line phase accumulated along the
+    base path between the two times (the explicit primitive of abelian parallel transport). -/
+noncomputable def holonomy (D : AbelianTrivConnectionData B E) (s t : ℝ) : E :=
+  ∫ x in s..t, D.liftField x
+
+@[simp]
+theorem holonomy_self (D : AbelianTrivConnectionData B E) (t : ℝ) :
+    D.holonomy t t = 0 := by
+  simp only [holonomy, intervalIntegral.integral_same]
+
+/-- **Path-composition cocycle (parallel-transport functoriality).** The abelian holonomy
+    is additive under concatenation of adjacent path segments: `hol(a,b) + hol(b,c) = hol(a,c)`.
+    This is the 1-cocycle condition in the *time* direction — the abelian Wilson line composes
+    additively along the path. -/
+theorem holonomy_add_adjacent (D : AbelianTrivConnectionData B E)
+    (hcont : Continuous D.drift) (a b c : ℝ) :
+    D.holonomy a b + D.holonomy b c = D.holonomy a c := by
+  have hlf : Continuous D.liftField := D.liftField_continuous hcont
+  simp only [holonomy]
+  exact intervalIntegral.integral_add_adjacent_intervals
+    (hlf.intervalIntegrable a b) (hlf.intervalIntegrable b c)
+
+/-- **Canonical form of every abelian horizontal lift.** Any solution `g` of the abelian
+    horizontal-lift ODE on `[0,1]` (with the within-derivatives `ġ = liftField`) equals its
+    initial value plus the holonomy displacement: `g t = g 0 + hol(0,t)` for `t ∈ [0,1]`. The
+    FTC witness `G u = g 0 + ∫₀ᵘ liftField` solves the same ODE with the same initial value, so
+    `abelianHorizontalLift_unique` identifies `g` with `G` on `[0,1]`. -/
+theorem abelianHorizontalLift_eq_holonomy [CompleteSpace E]
+    (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) (g : ℝ → E)
+    (hg : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      HasDerivWithinAt g (D.liftField t) (Set.Icc (0 : ℝ) 1) t) :
+    ∀ t ∈ Set.Icc (0 : ℝ) 1, g t = g 0 + D.holonomy 0 t := by
+  have hlf : Continuous D.liftField := D.liftField_continuous hcont
+  -- FTC witness with the same initial value, solving the same ODE on [0,1].
+  have hGderiv : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      HasDerivWithinAt (fun u => g 0 + ∫ x in (0 : ℝ)..u, D.liftField x)
+        (D.liftField t) (Set.Icc (0 : ℝ) 1) t := by
+    intro t _
+    have h : HasDerivAt (fun u => ∫ x in (0 : ℝ)..u, D.liftField x) (D.liftField t) t :=
+      intervalIntegral.integral_hasDerivAt_right
+        (hlf.intervalIntegrable 0 t) (hlf.stronglyMeasurableAtFilter _ _) hlf.continuousAt
+    exact (h.const_add (g 0)).hasDerivWithinAt
+  have hG0 : (fun u => g 0 + ∫ x in (0 : ℝ)..u, D.liftField x) 0 = g 0 := by
+    simp only [intervalIntegral.integral_same, add_zero]
+  have heqon : Set.EqOn g (fun u => g 0 + ∫ x in (0 : ℝ)..u, D.liftField x)
+      (Set.Icc (0 : ℝ) 1) :=
+    abelianHorizontalLift_unique D g _ hg hGderiv hG0.symm
+  intro t ht
+  simpa [holonomy] using heqon ht
+
+/-- The **transition holonomy** between two abelian connection data over a common base path:
+    the difference of their holonomy displacements, `θ₁₂(s,t) = hol₂(s,t) - hol₁(s,t)`. On a
+    trivialization overlap this is the accumulated gauge transition relating the two local
+    lifts. -/
+noncomputable def transitionHolonomy
+    (D₁ D₂ : AbelianTrivConnectionData B E) (s t : ℝ) : E :=
+  D₂.holonomy s t - D₁.holonomy s t
+
+/-- **Čech 1-cocycle condition on a triple overlap.** The transition holonomies of three
+    abelian connection data over a common base path satisfy `θ₁₂ + θ₂₃ = θ₁₃`. Being the
+    difference of the 0-cochain `D ↦ hol_D`, the cocycle is an explicit coboundary, so it
+    carries **no obstruction** to patching the local lifts into a global section. -/
+theorem transitionHolonomy_cocycle
+    (D₁ D₂ D₃ : AbelianTrivConnectionData B E) (s t : ℝ) :
+    transitionHolonomy D₁ D₂ s t + transitionHolonomy D₂ D₃ s t
+      = transitionHolonomy D₁ D₃ s t := by
+  simp only [transitionHolonomy]; abel
+
+/-- **Equivariant patching across two trivializations.** Let `D₁, D₂` be abelian connection
+    data over a common base path, and `g₁, g₂` horizontal lifts of `D₁, D₂` respectively on
+    `[0,1]`. Then on `[0,1]` the two lifts differ by the initial offset plus the transition
+    holonomy: `g₂ t - g₁ t = (g₂ 0 - g₁ 0) + θ₁₂(0,t)`. With `transitionHolonomy_cocycle` the
+    triple-overlap consistency needed to glue local lifts holds automatically — the abelian
+    lift has no holonomy obstruction. -/
+theorem abelianLift_transition_law [CompleteSpace E]
+    (D₁ D₂ : AbelianTrivConnectionData B E)
+    (hcont₁ : Continuous D₁.drift) (hcont₂ : Continuous D₂.drift)
+    (g₁ g₂ : ℝ → E)
+    (hg₁ : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      HasDerivWithinAt g₁ (D₁.liftField t) (Set.Icc (0 : ℝ) 1) t)
+    (hg₂ : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      HasDerivWithinAt g₂ (D₂.liftField t) (Set.Icc (0 : ℝ) 1) t) :
+    ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      g₂ t - g₁ t = (g₂ 0 - g₁ 0) + transitionHolonomy D₁ D₂ 0 t := by
+  intro t ht
+  have h1 := D₁.abelianHorizontalLift_eq_holonomy hcont₁ g₁ hg₁ t ht
+  have h2 := D₂.abelianHorizontalLift_eq_holonomy hcont₂ g₂ hg₂ t ht
+  rw [h1, h2]
+  simp only [transitionHolonomy]
+  abel
+
+assert_no_sorry holonomy_add_adjacent
+assert_no_sorry abelianHorizontalLift_eq_holonomy
+assert_no_sorry transitionHolonomy_cocycle
+assert_no_sorry abelianLift_transition_law
+
+end AbelianTrivConnectionData
+
 assert_no_sorry horizontalLift_chartLocal_of_picardLindelof
 assert_no_sorry flatHorizontalLift_constDrift_exists
 assert_no_sorry abelianHorizontalLift_exists
@@ -454,7 +598,7 @@ example (g₀ : ℝ) :
       ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivWithinAt g (-t) (Set.Icc (0 : ℝ) 1) t := by
   obtain ⟨g, hg0, hgderiv, _⟩ := abelianHorizontalLift_exists
     (⟨id, fun t => t, fun _ => (1 : ℝ →L[ℝ] ℝ)⟩ : AbelianTrivConnectionData ℝ ℝ)
-    (by show Continuous (fun t : ℝ => (1 : ℝ →L[ℝ] ℝ) t); exact (1 : ℝ →L[ℝ] ℝ).continuous) g₀
+    (1 : ℝ →L[ℝ] ℝ).continuous g₀
   refine ⟨g, hg0, fun t ht => ?_⟩
   simpa [AbelianTrivConnectionData.liftField, AbelianTrivConnectionData.drift] using hgderiv t ht
 

@@ -191,6 +191,7 @@ PAPER: Surya, "The causal set approach to quantum gravity", Living Rev. Relativ.
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.QuantumGravity.MyrheimMeyerTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -480,5 +481,44 @@ theorem mm_high_dim_long_chain_monotone_disjoint_bundle :
    mm_hi_bands_disjoint_5_7⟩
 
 #check mm_high_dim_long_chain_monotone_disjoint_bundle
+
+/-! ## Closed-form derivation of the high-d values (witness-depth upgrade)
+
+    The d=5,6,7 values — until now asserted rational literals — are each the
+    single canonical chain-abundance estimator `mmRatio` (defined in
+    `MyrheimMeyerTest.lean`) evaluated at the corresponding dimension. This
+    promotes them from hand-entered numbers to instances of one closed form
+    `f(d) = d!·(d-2)!/(4·(2d-2)!)`, matching the d=2,4 entries of the base file. -/
+
+/-- f(5) = 1/224 from the closed form. -/
+theorem mmRatio_five : mmRatio 5 = 1 / 224 := by
+  norm_num [mmRatio, Nat.factorial]
+
+/-- f(6) = 1/840 from the closed form. -/
+theorem mmRatio_six : mmRatio 6 = 1 / 840 := by
+  norm_num [mmRatio, Nat.factorial]
+
+/-- f(7) = 1/3168 from the closed form. -/
+theorem mmRatio_seven : mmRatio 7 = 1 / 3168 := by
+  norm_num [mmRatio, Nat.factorial]
+
+/-- The published d=5 value is the closed form at d=5 — derived, not asserted. -/
+theorem mm_ratio_dim5_eq_closed_form : mm_ratio_dim5.value = mmRatio 5 := by
+  simp [mm_ratio_dim5, mmRatio_five]
+
+/-- The published d=6 value is the closed form at d=6 — derived, not asserted. -/
+theorem mm_ratio_dim6_eq_closed_form : mm_ratio_dim6.value = mmRatio 6 := by
+  simp [mm_ratio_dim6, mmRatio_six]
+
+/-- The published d=7 value is the closed form at d=7 — derived, not asserted. -/
+theorem mm_ratio_dim7_eq_closed_form : mm_ratio_dim7.value = mmRatio 7 := by
+  simp [mm_ratio_dim7, mmRatio_seven]
+
+#check mmRatio_five
+#check mmRatio_six
+#check mmRatio_seven
+#check mm_ratio_dim5_eq_closed_form
+#check mm_ratio_dim6_eq_closed_form
+#check mm_ratio_dim7_eq_closed_form
 
 end PhysProof

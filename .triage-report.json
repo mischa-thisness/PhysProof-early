@@ -1,10 +1,10 @@
 {
-  "generated": "2026-06-18T22:58:53.359255",
+  "generated": "2026-06-19T13:47:19.579395",
   "total_triaged": 12,
   "verdicts": {
     "POISONED": 1,
-    "FATIGUED": 3,
-    "UNKNOWN": 8
+    "FATIGUED": 4,
+    "UNKNOWN": 7
   },
   "results": [
     {
@@ -62,6 +62,26 @@
       "blocks_count": 2
     },
     {
+      "name": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1904,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 22,
+      "verdict": "FATIGUED",
+      "findings": [
+        {
+          "check": "fatigue",
+          "verdict": "FATIGUED",
+          "reason": "22 failed attempts. Reasons: gameable bare existential: \u2203 os, os.hasMassGap \u0394 closable by trivialOSTheory (K=0) from 0<\u0394 alone, _qft/_hqft dead. File deliberately preserves sorry (s573/2026-06-11 audit). Genuine = Wick-rotation forward-tube analytic continuation, charter multi-session. Not a clean win \u2014 pivot.; Genuine decomposition: the only honest close is the Wick-rotation construction \u2014 build os from _qft by analytic continuation of the Wightman 2-pt function into the forward tube (Streater-Wightman \u00a72.4) + match continued decay rate to spectral gap \u0394. Confirmed against live source (Reconstruction.lean:1904 + neighbor Wightman_to_OS:1944 is a disclosed trivialOSTheory stub, so routing through it re-introduces vacuity). Named referent: in-house WickRotation module (distributional analytic continuation + tube theorem), charter Layer 9-adjacent, multi-session. trivialOSTheory close = fraud (Physical Realism Principle).; tactic sweep `rfl`: build not clean \u2014 error: build failed"
+        }
+      ],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
       "name": "cpt_preserves_mass_gap",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
       "line": 1808,
@@ -80,20 +100,6 @@
         "has completeness condition"
       ],
       "blocks_count": 1
-    },
-    {
-      "name": "Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1904,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has completeness condition"
-      ],
-      "blocks_count": 2
     },
     {
       "name": "latticeGapSurvivesContinuumLimit_unconditional",

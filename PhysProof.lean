@@ -159,6 +159,7 @@ import PhysProof.Physics.Quantum.HilbertSpaceQM
 import PhysProof.Physics.Quantum.SchrodingerEquation
 import PhysProof.Physics.Quantum.HarmonicOscillator
 import PhysProof.Physics.Quantum.BellTheorem
+import PhysProof.Physics.Quantum.TsirelsonBound
 
 -- Physics: Cosmology — Quantum Cyclic Universe (Carroll-Diachenko-Dulani 2026, arXiv:2605.30405)
 import PhysProof.Physics.Cosmology.CyclicUniverse.Spectrum
@@ -175,6 +176,7 @@ import PhysProof.Physics.CondensedMatter.CrystalLattice
 import PhysProof.Physics.CondensedMatter.TightBinding
 import PhysProof.Physics.CondensedMatter.BlochTheory
 import PhysProof.Physics.CondensedMatter.BandGap
+import PhysProof.Physics.CondensedMatter.BCSGapRatio
 
 -- Physics: QFT Free Fields & Fock Space
 import PhysProof.Physics.QFT.FreeField.FockSpace

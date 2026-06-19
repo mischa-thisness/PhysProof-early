@@ -145,6 +145,7 @@ TEXTBOOK: Tinkham, "Introduction to Superconductivity", Dover, 2nd ed. (2004)
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
+import PhysProof.Physics.CondensedMatter.BCSGapRatio
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -230,6 +231,28 @@ theorem bcs_gap_ratio_consistent :
 theorem bcs_gap_ratio_near_universal :
     (bcs_gap_ratio.value : ℝ) ∈ Set.Icc (350/100 : ℝ) (356/100) := by
   simp [bcs_gap_ratio]; norm_num
+
+/-- **The measured BCS gap ratio is consistent with the DERIVED closed form
+    `2π·e^{−γ_E}`.** `bcsGapRatio` (in `Physics/CondensedMatter/BCSGapRatio.lean`)
+    is the kernel-derived weak-coupling prediction; it lies in the rational band
+    `[11/5, 252/65]` (`bcsGapRatio_mem_band`), and the measured window
+    `[3.50, 3.56]` is contained in that derived band — so the measurement is
+    consistent with the *derived* constant, not merely with a hand-entered
+    "3.528". The band's width reflects Mathlib's loose `γ_E ∈ (1/2, 2/3)` (see
+    the `BCSGapRatio` docstring), not a proof defect. This realises the
+    cross-reference part of the TestablePrediction scaffold: the theoretical
+    bound is now a theorem, not an assertion. -/
+theorem bcs_gap_ratio_matches_derived :
+    bcsGapRatio ∈ Set.Icc ((11 : ℝ) / 5) ((252 : ℝ) / 65) ∧
+    Set.Icc (350 / 100 : ℝ) (356 / 100) ⊆ Set.Icc ((11 : ℝ) / 5) ((252 : ℝ) / 65) ∧
+    (bcs_gap_ratio.value : ℝ) ∈ Set.Icc ((11 : ℝ) / 5) ((252 : ℝ) / 65) := by
+  refine ⟨bcsGapRatio_mem_band, ?_, ?_⟩
+  · intro x hx
+    rw [Set.mem_Icc] at hx ⊢
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  · have h := bcs_gap_ratio_near_universal
+    rw [Set.mem_Icc] at h ⊢
+    exact ⟨by linarith [h.1], by linarith [h.2]⟩
 
 /-! ## Critical temperature results -/
 

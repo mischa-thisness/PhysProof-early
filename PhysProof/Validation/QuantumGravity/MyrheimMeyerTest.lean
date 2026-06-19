@@ -174,9 +174,14 @@ namespace PhysProof
 /-- The Myrheim-Meyer chain-abundance ratio f(2) = 1/4 for a 2D Minkowski
     sprinkling.
 
-    Derivation: f(d) = Γ(d+1)·Γ(d/2) / (4·Γ(3d/2)) evaluated at d=2 gives
-    Γ(3)·Γ(1) / (4·Γ(3)) = 2·1 / (4·2) = 1/4. The value is an exact rational
-    with zero theoretical uncertainty. -/
+    Derivation (Meyer 1988 chain-abundance normalization, see `mmRatio`):
+    f(d) = d!·(d-2)! / (4·(2d-2)!) evaluated at d=2 gives
+    2!·0! / (4·2!) = 2·1 / (4·2) = 1/4. NOTE: this is the chain-abundance
+    estimator f(d) = ⟨C₂⟩/⟨C₁⟩², distinct from the causal-fraction estimator
+    Γ(d+1)·Γ(d/2)/(4·Γ(3d/2)) in `Pregeometry/Sprinkling.lean`; the two agree
+    at d=2 (both 1/4) but diverge at d=4 (chain-abundance 1/60 vs
+    causal-fraction 1/20). The value is an exact rational with zero
+    theoretical uncertainty. -/
 def mm_ratio_dim2 : Measurement where
   experimentName := "Myrheim-Meyer chain ratio f(2) in 2D"
   source := "Meyer, PhD thesis, MIT (1988); Bombelli-Henson-Sorkin (2009)"
@@ -421,5 +426,54 @@ theorem mm_long_chain_dimension_inference_bundle :
    by simp [mm_dim_inferred_from_ratio]; norm_num⟩
 
 #check mm_long_chain_dimension_inference_bundle
+
+/-! ## The closed-form chain-abundance estimator (witness-depth upgrade)
+
+    Until now each `mm_ratio_dim{2,4}` value was an *asserted* rational literal.
+    Here we define the single canonical Meyer-1988 chain-abundance estimator
+
+      f(d) = d!·(d-2)! / (4·(2d-2)!)   for d ≥ 2
+
+    as a Lean function `mmRatio` and *derive* each published value from it
+    (`mm_ratio_dim{2,4}_eq_closed_form`). This promotes the values from
+    hand-entered literals to instances of one closed form — a witness-depth
+    upgrade (docs/WITNESS-DEPTH.md). It also fixes a data-hygiene hazard: the
+    chain-abundance estimator f(d) = ⟨C₂⟩/⟨C₁⟩² used here (and in
+    `MyrheimMeyerHighDimTest`) is DISTINCT from the causal-fraction /
+    ordering-fraction estimator Γ(d+1)Γ(d/2)/(4Γ(3d/2)) documented in
+    `Pregeometry/Sprinkling.lean`; the two coincide at d=2 (both 1/4) but
+    diverge at d=4 (chain-abundance 1/60 vs causal-fraction 1/20). `mmRatio` is
+    the chain-abundance one, matching every published value in this file and its
+    high-dimensional companion. -/
+
+/-- The Meyer (1988) Myrheim-Meyer **chain-abundance** dimension estimator in
+    closed form: `f(d) = d!·(d-2)!/(4·(2d-2)!)` for `d ≥ 2`. Equivalently
+    `Γ(d+1)·Γ(d-1)/(4·Γ(2d-1))`. This is NOT the causal-fraction estimator. -/
+def mmRatio (d : ℕ) : ℚ :=
+  ((d.factorial : ℚ) * ((d - 2).factorial : ℚ)) / (4 * ((2 * d - 2).factorial : ℚ))
+
+/-- f(2) = 1/4 from the closed form. -/
+theorem mmRatio_two : mmRatio 2 = 1 / 4 := by
+  norm_num [mmRatio, Nat.factorial]
+
+/-- f(4) = 1/60 from the closed form. -/
+theorem mmRatio_four : mmRatio 4 = 1 / 60 := by
+  norm_num [mmRatio, Nat.factorial]
+
+/-- The published d=2 value is the closed form evaluated at d=2 — derived, not
+    asserted. -/
+theorem mm_ratio_dim2_eq_closed_form : mm_ratio_dim2.value = mmRatio 2 := by
+  simp [mm_ratio_dim2, mmRatio_two]
+
+/-- The published d=4 value is the closed form evaluated at d=4 — derived, not
+    asserted. -/
+theorem mm_ratio_dim4_eq_closed_form : mm_ratio_dim4.value = mmRatio 4 := by
+  simp [mm_ratio_dim4, mmRatio_four]
+
+#check mmRatio
+#check mmRatio_two
+#check mmRatio_four
+#check mm_ratio_dim2_eq_closed_form
+#check mm_ratio_dim4_eq_closed_form
 
 end PhysProof

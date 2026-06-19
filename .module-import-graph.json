@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-16T21:20:09.907436+00:00",
+  "generated": "2026-06-19T19:41:41.861180+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -61,6 +61,7 @@
     "PhysProof.Foundations.Awareness.Independence",
     "PhysProof.Foundations.Awareness.PhysProof",
     "PhysProof.Foundations.Awareness.Separation",
+    "PhysProof.Foundations.Awareness.Sun",
     "PhysProof.Foundations.CellularAutomata",
     "PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation",
     "PhysProof.Foundations.ComputableAnalysis.ComputableReal",
@@ -81,7 +82,9 @@
     "PhysProof.Foundations.InformationTheory.CrossEntropyKL",
     "PhysProof.Foundations.InformationTheory.ShannonEntropy",
     "PhysProof.Foundations.InformationTheory.SourceCoding",
+    "PhysProof.Foundations.InformationThermodynamics.GaiaSimulation",
     "PhysProof.Foundations.InformationThermodynamics.MargolusLevitin",
+    "PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate",
     "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle",
     "PhysProof.Foundations.InformationThermodynamics.UltimateLaptop",
     "PhysProof.Foundations.ItFromBit.Brainfuck",
@@ -139,6 +142,7 @@
     "PhysProof.Geometry.FiberBundle.ExteriorDerivative",
     "PhysProof.Geometry.FiberBundle.GaugeQuotient",
     "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+    "PhysProof.Geometry.FiberBundle.HorizontalLiftPicard",
     "PhysProof.Geometry.FiberBundle.KillingForm",
     "PhysProof.Geometry.FiberBundle.PrincipalBundle",
     "PhysProof.Geometry.Riemannian.HodgeStar",
@@ -155,6 +159,7 @@
     "PhysProof.Physics.Classical.Maxwell",
     "PhysProof.Physics.Classical.Noether",
     "PhysProof.Physics.Classical.YangMillsClassical",
+    "PhysProof.Physics.CondensedMatter.BCSGapRatio",
     "PhysProof.Physics.CondensedMatter.BandGap",
     "PhysProof.Physics.CondensedMatter.BlochTheory",
     "PhysProof.Physics.CondensedMatter.CrystalLattice",
@@ -202,6 +207,7 @@
     "PhysProof.Physics.Quantum.HilbertSpaceQM",
     "PhysProof.Physics.Quantum.JacobsonDerivation",
     "PhysProof.Physics.Quantum.SchrodingerEquation",
+    "PhysProof.Physics.Quantum.TsirelsonBound",
     "PhysProof.Physics.Quantum.WheelerDeWitt",
     "PhysProof.Targets.CapstoneVacuityAudit",
     "PhysProof.Targets.ConstructiveProofChain",
@@ -288,6 +294,7 @@
     "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest",
     "PhysProof.Validation.QuantumInfo.TeleportationTest",
     "PhysProof.Validation.QuantumSpeedLimitTest",
+    "PhysProof.Validation.SolarComputeTest",
     "PhysProof.Validation.TestablePrediction",
     "PhysProof.Validation.UltimateLaptopTest",
     "PhysProof.Wheeler.Architecture",
@@ -677,6 +684,22 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Foundations.Awareness.Sun",
+      "to": "PhysProof.Foundations.Awareness.Core"
+    },
+    {
+      "from": "PhysProof.Foundations.Awareness.Sun",
+      "to": "PhysProof.Foundations.Awareness.Separation"
+    },
+    {
+      "from": "PhysProof.Foundations.Awareness.Sun",
+      "to": "PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate"
+    },
+    {
+      "from": "PhysProof.Foundations.Awareness.Sun",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Foundations.CellularAutomata",
       "to": "PhysProof.Foundations.ItFromBit.Brainfuck"
     },
@@ -829,8 +852,16 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Foundations.InformationThermodynamics.GaiaSimulation",
+      "to": "PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate"
+    },
+    {
       "from": "PhysProof.Foundations.InformationThermodynamics.MargolusLevitin",
       "to": "PhysProof.Axioms.MathLibDebt"
+    },
+    {
+      "from": "PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate",
+      "to": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle"
     },
     {
       "from": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle",
@@ -1234,6 +1265,10 @@
     },
     {
       "from": "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+      "to": "PhysProof.Linter"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.HorizontalLiftPicard",
       "to": "PhysProof.Linter"
     },
     {
@@ -2121,6 +2156,10 @@
       "to": "PhysProof.Validation.Falsifiability"
     },
     {
+      "from": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
+      "to": "PhysProof.Physics.CondensedMatter.BCSGapRatio"
+    },
+    {
       "from": "PhysProof.Validation.Consistency",
       "to": "PhysProof.Validation.Measurement"
     },
@@ -2449,6 +2488,10 @@
       "to": "PhysProof.Validation.TestablePrediction"
     },
     {
+      "from": "PhysProof.Validation.QuantumGravity.MyrheimMeyerHighDimTest",
+      "to": "PhysProof.Validation.QuantumGravity.MyrheimMeyerTest"
+    },
+    {
       "from": "PhysProof.Validation.QuantumGravity.MyrheimMeyerTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
@@ -2499,6 +2542,14 @@
     {
       "from": "PhysProof.Validation.QuantumSpeedLimitTest",
       "to": "PhysProof.Validation.TestablePrediction"
+    },
+    {
+      "from": "PhysProof.Validation.SolarComputeTest",
+      "to": "PhysProof.Validation.TestablePrediction"
+    },
+    {
+      "from": "PhysProof.Validation.SolarComputeTest",
+      "to": "PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate"
     },
     {
       "from": "PhysProof.Validation.TestablePrediction",
@@ -2606,14 +2657,14 @@
     }
   ],
   "stats": {
-    "node_count": 296,
-    "edge_count": 576,
-    "external_count": 222,
-    "total_bytes": 9409399,
-    "avg_bytes_per_module": 31788.5,
-    "root_count": 111,
-    "leaf_count": 30,
-    "max_fan_in": 62,
+    "node_count": 303,
+    "edge_count": 587,
+    "external_count": 230,
+    "total_bytes": 9555809,
+    "avg_bytes_per_module": 31537.3,
+    "root_count": 115,
+    "leaf_count": 32,
+    "max_fan_in": 63,
     "max_fan_out": 17,
     "subareas": {
       "Algebra": 6,
@@ -2621,21 +2672,21 @@
       "Axioms": 1,
       "Bridge": 1,
       "Computable": 1,
-      "Foundations": 80,
-      "Geometry": 10,
+      "Foundations": 83,
+      "Geometry": 11,
       "Interactive": 1,
       "root": 1,
       "Mathlib": 6,
-      "Physics": 53,
+      "Physics": 55,
       "Targets": 15,
       "Util": 3,
-      "Validation": 69,
+      "Validation": 70,
       "Wheeler": 8
     },
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        156
+        158
       ],
       [
         "Mathlib",
@@ -2658,6 +2709,10 @@
         7
       ],
       [
+        "Mathlib.Data.Real.Sqrt",
+        6
+      ],
+      [
         "Mathlib.MeasureTheory.Integral.Bochner.Basic",
         6
       ],
@@ -2668,10 +2723,6 @@
       [
         "Mathlib.Logic.Function.Basic",
         6
-      ],
-      [
-        "Mathlib.Data.Real.Sqrt",
-        5
       ],
       [
         "Mathlib.MeasureTheory.Measure.MeasureSpace",
@@ -2734,6 +2785,10 @@
         3
       ],
       [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        3
+      ],
+      [
         "Mathlib.Tactic.NormNum",
         3
       ],
@@ -2747,6 +2802,10 @@
       ],
       [
         "Mathlib.LinearAlgebra.Matrix.Hermitian",
+        3
+      ],
+      [
+        "Mathlib.Analysis.Complex.ExponentialBounds",
         3
       ],
       [
@@ -2784,24 +2843,16 @@
       [
         "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan",
         2
-      ],
-      [
-        "Mathlib.Topology.ContinuousMap.Compact",
-        2
-      ],
-      [
-        "Mathlib.Analysis.InnerProductSpace.Dual",
-        2
       ]
     ],
     "top_fan_in": [
       [
         "PhysProof.Validation.TestablePrediction",
-        62
+        63
       ],
       [
         "PhysProof.Linter",
-        53
+        54
       ],
       [
         "PhysProof.Validation.Falsifiability",
@@ -2809,11 +2860,11 @@
       ],
       [
         "PhysProof.Util.AssertPureKernel",
-        17
+        18
       ],
       [
         "PhysProof.Foundations.Awareness.Core",
-        11
+        12
       ],
       [
         "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
@@ -2977,6 +3028,7 @@
     "PhysProof.Foundations.Awareness.Empirical",
     "PhysProof.Foundations.Awareness.FixedPoint",
     "PhysProof.Foundations.Awareness.Independence",
+    "PhysProof.Foundations.Awareness.Sun",
     "PhysProof.Foundations.ComputableAnalysis.CybenkoLemma1",
     "PhysProof.Foundations.ComputableAnalysis.NeuralGapAxiomAudit",
     "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
@@ -2984,6 +3036,7 @@
     "PhysProof.Foundations.Holography.AreaTheorem",
     "PhysProof.Foundations.Holography.AreaTheoremGW250114",
     "PhysProof.Foundations.Holography.BekensteinBousso",
+    "PhysProof.Foundations.InformationThermodynamics.GaiaSimulation",
     "PhysProof.Foundations.InformationThermodynamics.UltimateLaptop",
     "PhysProof.Foundations.ItFromBit.HardwareInTheLoop",
     "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
@@ -3002,6 +3055,7 @@
     "PhysProof.Geometry.FiberBundle.ConnectionKernelAudit",
     "PhysProof.Geometry.FiberBundle.ExteriorDerivative",
     "PhysProof.Geometry.FiberBundle.GaugeQuotient",
+    "PhysProof.Geometry.FiberBundle.HorizontalLiftPicard",
     "PhysProof.Geometry.FiberBundle.KillingForm",
     "PhysProof.Geometry.Riemannian.HodgeStar",
     "PhysProof.Interactive.Explore",
@@ -3015,6 +3069,7 @@
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
     "PhysProof.Physics.Quantum.HarmonicOscillator",
+    "PhysProof.Physics.Quantum.TsirelsonBound",
     "PhysProof.Targets.CapstoneVacuityAudit",
     "PhysProof.Targets.ConstructiveProofChain",
     "PhysProof.Targets.GrandUnification",
@@ -3061,7 +3116,6 @@
     "PhysProof.Validation.QuantumGravity.ImmirziBarberoTest",
     "PhysProof.Validation.QuantumGravity.LorentzViolationGRBTest",
     "PhysProof.Validation.QuantumGravity.MyrheimMeyerHighDimTest",
-    "PhysProof.Validation.QuantumGravity.MyrheimMeyerTest",
     "PhysProof.Validation.QuantumInfo.AharonovBohmTest",
     "PhysProof.Validation.QuantumInfo.HBTCoherenceTest",
     "PhysProof.Validation.QuantumInfo.HOMDipTest",
@@ -3069,6 +3123,7 @@
     "PhysProof.Validation.QuantumInfo.QuantumAlgorithmBenchmarksTest",
     "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest",
     "PhysProof.Validation.QuantumInfo.TeleportationTest",
+    "PhysProof.Validation.SolarComputeTest",
     "PhysProof.Validation.UltimateLaptopTest",
     "PhysProof.Wheeler.Catalogue"
   ],
@@ -3094,11 +3149,13 @@
     "PhysProof.Mathlib.PermanentPosSemidef",
     "PhysProof.Mathlib.SchurHadamard",
     "PhysProof.Mathlib.ULiftInnerProduct",
+    "PhysProof.Physics.CondensedMatter.BCSGapRatio",
     "PhysProof.Physics.CondensedMatter.CrystalLattice",
     "PhysProof.Physics.Cosmology.CyclicUniverse.Spectrum",
     "PhysProof.Physics.QFT.TwoDimensional.YangMills2D",
     "PhysProof.Physics.Quantum.BellTheorem",
     "PhysProof.Physics.Quantum.HilbertSpaceQM",
+    "PhysProof.Physics.Quantum.TsirelsonBound",
     "PhysProof.Util.AssertNotAxiom",
     "PhysProof.Util.AssertNotVacuous",
     "PhysProof.Util.AssertPureKernel",
