@@ -628,6 +628,26 @@ def s_governance() -> str:
     return run_helper("governance-state.py")
 
 
+def s_process_experiments() -> str:
+    """Process-experiment ledger — the MEASURE step of the self-improvement loop.
+
+    Added 2026-06-18 (META/heartbeat-rsi-audit-2026-06-18.md). The audit found
+    the reflect→propose→decide→enact loop had no MEASURE limb: process changes
+    were enacted and assumed-good, never checked for effect. This surfaces the
+    before/after verdicts of past process changes so a later session can see
+    whether a change actually helped, plus what is pending re-measurement.
+
+    Read-only here (`list --brief`); the measuring `check` runs at `make end`.
+    Empty until the first `make process-log`."""
+    out = run_helper("process-experiment.py", "list", "--brief").strip()
+    if not out or out.startswith("(no process experiments"):
+        return ("_No process experiments logged yet. When a heartbeat or proposal "
+                "enacts a change to *how* you work, log it: "
+                "`make process-log CHANGE=\"…\" METRIC=<honest_open|proposals_open|…>` "
+                "so `make end` can measure the before/after. See DIRECTIVES.md §Heartbeats._")
+    return out
+
+
 def _session_objective_data() -> dict:
     """Structured session objective (WS-3, session 576).
 
@@ -2100,6 +2120,10 @@ def compose() -> str:
     # directives + meta-review + anchors + honest-count, at a glance. First
     # thing Claude reads after mandatory docs + regime. See AUTONOMY.md.
     brief_blocks.append(("Governance state (collaboration at a glance)", s_governance()))
+    # Process-experiment ledger (2026-06-18): the MEASURE limb of the
+    # self-improvement loop — before/after verdicts on enacted process changes.
+    # See META/heartbeat-rsi-audit-2026-06-18.md.
+    brief_blocks.append(("Process experiments (did past process changes help?)", s_process_experiments()))
 
     # Diff computed without section cross-checks first; fingerprints added later.
     diff_block = diff_prev({})

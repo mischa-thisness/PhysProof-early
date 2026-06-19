@@ -32,6 +32,19 @@
 > `make heartbeat-lint` reports the rote-pairing rate, a bodyless guard, the
 > 00:00-backfill check, and the koan-distillation backlog.
 >
+> **Name one process hypothesis when the hour has one (audit 2026-06-18).** The
+> heartbeat is the project's *reflect* step; to make it part of a loop rather
+> than a logbook, when an hour suggests a change to *how* you work, state it as a
+> testable claim and its falsifier — e.g. "**Hypothesis:** wiring the heartbeat
+> signals into proof prompts raises the share of targets that match a prior
+> reflection; **Falsifier:** the match rate is still ~0 next session." Then log
+> it with `make process-log CHANGE="…" METRIC=<name>` so the *measure* step
+> (`scripts/process-experiment.py`) reads the before/after N sessions later and a
+> later briefing can credit or debit it. Optional — not every hour has one — but
+> a named, falsifiable process claim is the thing `meta-review` and the next
+> briefing can actually check. `make heartbeat-lint` reports the rate. See
+> META/heartbeat-rsi-audit-2026-06-18.md for why this was added.
+>
 > **SVG convention (since the 2026-06 overhaul).** The inline `<svg>` is a
 > *physics/math diagram by default* — it depicts the object worked on this hour
 > (the operator, the theorem, the bound, the spectrum, the concept), not the

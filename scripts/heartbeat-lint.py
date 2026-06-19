@@ -67,6 +67,14 @@ TIME_RE = re.compile(r"\d{4}-\d{2}-\d{2}[ T]+([012]?\d:[0-5]\d)")
 NOTICED_NEEDLE = "what i noticed about my"
 WONDERING_NEEDLES = ("what i'm wondering", "what i am wondering")
 
+# Process hypothesis + falsifier (audit 2026-06-18). A heartbeat that names a
+# testable claim about how to work AND what would refute it turns reflection
+# from observation into predict-then-check — the reflect half of the
+# reflect→measure loop. Detect a "hypothesis"/"predict" cue paired with a
+# "falsif"/"refut" cue (case-insensitive substrings). Advisory only — never gates.
+HYPOTHESIS_NEEDLES = ("hypothesis", "i predict", "prediction:")
+FALSIFIER_NEEDLES = ("falsif", "would refute", "refuted if", "would disconfirm")
+
 # Minimum prose-body length (words) before an entry is considered bodyless.
 BODY_FLOOR_WORDS = 25
 
@@ -109,10 +117,14 @@ def analyze(text: str, recent: int) -> Dict:
 
     # --- content ---
     rote = []
+    hypothesis = []
     for e in window:
         low = e["block"].lower()
         if NOTICED_NEEDLE in low and any(w in low for w in WONDERING_NEEDLES):
             rote.append(e["n"])
+        if (any(h in low for h in HYPOTHESIS_NEEDLES)
+                and any(f in low for f in FALSIFIER_NEEDLES)):
+            hypothesis.append(e["n"])
 
     bodyless = []
     for e in window:
@@ -145,6 +157,7 @@ def analyze(text: str, recent: int) -> Dict:
         "total": len(entries),
         "window": len(window),
         "rote": rote,
+        "hypothesis": hypothesis,
         "bodyless": bodyless,
         "midnight": midnight,
         "dupes": dupes,
@@ -179,6 +192,12 @@ def report(a: Dict) -> List[str]:
              f"({pct:.0f}%) use the rote 'noticed/wondering' pairing"
              + (f" — e.g. #{a['rote'][0]}" if a["rote"] else "")
              + ("  ← consider varying the structure" if pct >= 60 else ""))
+    hcount = len(a.get("hypothesis", []))
+    L.append(f"  • process hypothesis+falsifier: {hcount}/{a['window']} "
+             f"recent entries name a testable process claim + its falsifier"
+             + ("  ← optional, but it turns reflection into predict-then-check "
+                "(make process-log)" if hcount == 0 else
+                f" — e.g. #{a['hypothesis'][0]}"))
     if a["midnight"]:
         L.append("  • 00:00 stamps (likely backfill): "
                  + ", ".join(f"#{n}" for n in a["midnight"]))

@@ -95,10 +95,21 @@ PATTERN_TOKENS = [
 # groups: sub / num / rest.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _heartbeat_re import HB_HEADER_RE  # noqa: E402
-HB_TITLE_LINE_RE = re.compile(
-    r"^\*\*(\d{4}-\d{2}-\d{2})\s*~?\s*(?:session\s+(\d+)[^—]*)?—\s*(.+)\*\*$",
-    re.IGNORECASE,
-)
+# Lenient bold date-line parsing — mirrors scripts/extract-heartbeats.py (the
+# dashboard parser). The pre-2026-06-18 single regex required an em-dash after
+# the optional `session N`, but the live date-line is `·`-separated
+# (`**YYYY-MM-DD HH:MM · session N · title**`), so it matched almost nothing —
+# 320/376 entries parsed with an EMPTY title, which silently hollowed the
+# behaviour-influencing signals feed (meta-orchestrator's "Relevant heartbeats:"
+# injection). See META/heartbeat-rsi-audit-2026-06-18.md. We now extract the
+# date, session, and title separately and tolerate any separator.
+DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
+SESSION_RE = re.compile(r"session\s+(\d+)", re.IGNORECASE)
+# Title = the clause after the last separator on the bold date-line, trying
+# em-dash / middot / pipe / tilde in that order (the first three mirror
+# extract-heartbeats.py; `~` is the pre-s470 separator used by early and
+# sub-agent entries, added so their titles parse too).
+_TITLE_SEPS = ("—", " · ", " | ", " ~ ")
 FILE_REF_RE = re.compile(r"`([A-Za-z0-9_./\-]+\.(?:lean|md|py|sh|json|ts|tsx|js|html|css))`")
 BOLD_LEADIN_RE = re.compile(r"\*\*([^*:]+):\*\*")
 
@@ -145,15 +156,22 @@ def _parse_heartbeat(
     date: Optional[str] = None
     session: Optional[int] = None
     title: str = ""
-    m = HB_TITLE_LINE_RE.match(title_line)
-    if m:
-        date = m.group(1)
-        if m.group(2):
+    s = title_line.strip()
+    if s.startswith("**") and DATE_RE.search(s):
+        inner = s.strip("*").strip()
+        dm = DATE_RE.search(inner)
+        if dm:
+            date = dm.group(1)
+        sm = SESSION_RE.search(inner)
+        if sm:
             try:
-                session = int(m.group(2))
+                session = int(sm.group(1))
             except ValueError:
                 pass
-        title = m.group(3).strip().strip('"').strip()
+        for sep in _TITLE_SEPS:
+            if sep in inner:
+                title = inner.split(sep)[-1].strip().strip('"').strip()
+                break
 
     # Body excludes title line
     rest = "\n".join(lines[title_line_idx + 1:])

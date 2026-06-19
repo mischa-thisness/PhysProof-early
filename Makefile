@@ -446,6 +446,28 @@ meta-review:
 heartbeat-signals:
 	@python3 scripts/extract-heartbeat-signals.py
 
+# Process experiments — the MEASURE step of the self-improvement loop
+# (audit 2026-06-18, META/heartbeat-rsi-audit-2026-06-18.md). `log` snapshots a
+# process change + baseline metric; `check` (run at make end) reads the
+# before/after N sessions later and assigns a verdict; `list` shows the ledger.
+.PHONY: process-log process-check process-list
+process-log:
+ifndef CHANGE
+	@echo "Usage: make process-log CHANGE=\"what changed\" METRIC=<honest_open|honest_done|honest_vacuous|honest_stuck|proposals_open|drift_severity|...> [HORIZON=3] [HB=N] [BASELINE=V] [DIRECTION=lower|higher|neutral] [NOTE=...]"
+	@echo "  Built-in metrics auto-read their baseline; a custom METRIC needs BASELINE=."
+else
+	@python3 scripts/process-experiment.py log --change "$(CHANGE)" --metric "$(METRIC)" \
+		$(if $(HORIZON),--horizon $(HORIZON),) $(if $(HB),--heartbeat $(HB),) \
+		$(if $(BASELINE),--baseline $(BASELINE),) $(if $(DIRECTION),--direction $(DIRECTION),) \
+		$(if $(NOTE),--note "$(NOTE)",)
+endif
+
+process-check:
+	@python3 scripts/process-experiment.py check $(ARGS)
+
+process-list:
+	@python3 scripts/process-experiment.py list $(if $(ALL),--all,)
+
 # Aggregator: run the full session-310 governance layer in parallel.
 # Writes .temporal-state.json, .governance-state, proposal queue report,
 # .directive-audit.json, meta-review check, heartbeat signals index.

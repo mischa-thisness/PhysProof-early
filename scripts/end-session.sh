@@ -714,6 +714,23 @@ fi
 if [ "${META_DUE:-0}" -gt 0 ] 2>/dev/null; then
     bash scripts/emit.sh insight "meta_review_drift" "meta-review detected $META_DUE drift finding(s) — see .state/cache/meta-review-close.log" 2>/dev/null || true
 fi
+# Auto-expire stale proposals (audit 2026-06-18). AUTONOMY.md's "30 days of
+# silence = rejection" was never enforced: proposal-queue.py has cmd_expire but
+# no lifecycle script ever called it, so the queue only accreted (25 open, 0
+# expired). Wire it here so the queue self-resolves. Idempotent + non-fatal.
+EXPIRED_OUT=$(python3 scripts/proposal-queue.py expire 2>/dev/null || echo "")
+echo "    Proposal queue: ${EXPIRED_OUT:-(skipped)}"
+if echo "$EXPIRED_OUT" | grep -qE 'expired [1-9]'; then
+    bash scripts/emit.sh insight "proposals_expired" "$EXPIRED_OUT — 30-day silence = rejection per AUTONOMY.md" 2>/dev/null || true
+fi
+# Measure: re-read metrics for any process-experiment whose horizon has elapsed
+# (audit 2026-06-18 — the loop's missing MEASURE limb). Non-fatal; prints the
+# delta for each due experiment so a process change gets a before/after verdict.
+PROCEXP_OUT=$(python3 scripts/process-experiment.py check --brief 2>/dev/null || echo "")
+if [ -n "$PROCEXP_OUT" ]; then
+    echo "    Process experiments:"
+    echo "$PROCEXP_OUT" | sed 's/^/      /'
+fi
 
 # Store vacuous count in .sorry-db for next session's baseline
 python3 -c "

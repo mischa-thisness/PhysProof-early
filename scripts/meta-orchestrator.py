@@ -71,13 +71,34 @@ def load_statement_validation():
 
 
 def load_heartbeat_signals():
-    """Load .heartbeat-signals.json (per-heartbeat structured signals)."""
-    if os.path.exists('.heartbeat-signals.json'):
-        try:
-            return load_json('.heartbeat-signals.json')
-        except Exception:
-            pass
-    return {'heartbeats': []}
+    """Load .heartbeat-signals.json (per-heartbeat structured signals).
+
+    Enriches each entry with a ``prose`` field pulled from heartbeats.json
+    (the full-body extract, keyed by number) when that file is present, so the
+    target matcher can hit a Lean identifier that appears in a heartbeat's
+    reflection — not just in its title or backtick-cited filenames. The signals
+    file itself stays lean (it is git-tracked); the prose lives only in the
+    in-memory view. See META/heartbeat-rsi-audit-2026-06-18.md.
+    """
+    if not os.path.exists('.heartbeat-signals.json'):
+        return {'heartbeats': []}
+    try:
+        signals = load_json('.heartbeat-signals.json')
+    except Exception:
+        return {'heartbeats': []}
+    try:
+        if os.path.exists('heartbeats.json'):
+            full = load_json('heartbeats.json')
+            prose_by_n = {}
+            for e in full.get('entries', []) or []:
+                n = e.get('n')
+                if n is not None:
+                    prose_by_n[n] = e.get('body_md', '') or ''
+            for hb in signals.get('heartbeats', []) or []:
+                hb['prose'] = prose_by_n.get(hb.get('number'), '')
+    except Exception:
+        pass  # prose enrichment is best-effort; title/files_cited still match
+    return signals
 
 
 def load_cascade_downstream():
@@ -223,11 +244,22 @@ def heartbeat_hits_for_target(signals, name, file_path, max_hits=3):
             needles.add(leaf)
     hits = []
     for hb in reversed(hbs):  # newest-first
-        blob_parts = [hb.get('text', '')]
-        blob_parts.extend(hb.get('patterns', []) or [])
-        blob_parts.extend(hb.get('files', []) or [])
-        blob_parts.extend(hb.get('affect', []) or [])
-        blob = ' '.join(str(p) for p in blob_parts).lower()
+        # Match against the fields the signals schema (extract-heartbeat-signals.py)
+        # actually carries — title + files_cited + patterns + sections + affect —
+        # plus the prose body merged in by load_heartbeat_signals() when
+        # heartbeats.json is available. Before 2026-06-18 this read
+        # hb['text']/hb['files'] — keys that never existed in the signals file —
+        # so the blob collapsed to patterns+affect and no Lean target (identifier
+        # or filename stem) could ever match. See META/heartbeat-rsi-audit-2026-06-18.md.
+        blob = hb.get('_blob')
+        if blob is None:
+            blob_parts = [hb.get('title', '') or '', hb.get('prose', '') or '']
+            blob_parts.extend(hb.get('files_cited', []) or [])
+            blob_parts.extend(hb.get('patterns', []) or [])
+            blob_parts.extend(hb.get('sections', []) or [])
+            blob_parts.extend(hb.get('affect', []) or [])
+            blob = ' '.join(str(p) for p in blob_parts).lower()
+            hb['_blob'] = blob  # cache: rebuilt once, reused across targets
         for n in needles:
             if n and len(n) >= 3 and n in blob:
                 hits.append(hb)
