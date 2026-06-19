@@ -85,6 +85,14 @@ tests/node_modules/
 .session-start-sorry-db
 .pillar-progress.json
 .literature-index.json
+# Transient loop state/lock files (2026-06-18 loop-robustness hardening)
+.session-head-sha
+.session-loop.lock
+.session-loop-state.corrupt
+.svg-gate-fail-count
+.push-divergence-count
+.briefing-degraded
+.loop-dormant-alerted
 
 # Process PID files
 .inverter.pid

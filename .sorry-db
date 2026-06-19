@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-18T20:26:02.470206",
+  "generated": "2026-06-18T21:14:11.186397",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -94,66 +94,6 @@
     }
   },
   "sorrys": [
-    {
-      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "file": "",
-      "line": 0,
-      "status": "done",
-      "difficulty": "unknown",
-      "kind": "orphan",
-      "attempt_history": [
-        {
-          "session": 468,
-          "strategy": "honest-unconditional companion (s247 template)",
-          "result": "fail",
-          "reason": "honest open gap \u2014 proper closure requires lcqft_to_hkTheory_recovery bridge and Lorentzian-metric layer on GlobHypSpacetime",
-          "timestamp": "2026-05-23T19:15:37.240781"
-        },
-        {
-          "session": 469,
-          "strategy": "POSTMORTEM: physical-realism-blocked trivial closure",
-          "result": "fail",
-          "reason": "The Sigma type admits a trivial closure with subalg := fun _ => Empty (the empty subalgebra), with isotony and embedding maps via Empty.elim. The closure typechecks and is not detected by any of the four honest-count detectors. HOWEVER per the Physical Realism Principle in CLAUDE.md, a definition that typechecks but does not match the physics is worse than a sorry with the right type signature \u2014 and the empty subalgebra is the canonical example of physically-meaningless content. The honest move is to leave the sorry. Right path: a proper `lcqft_to_hkTheory_recovery` bridge in PhysProof/Physics/QFT/Axioms/HaagKastler.lean that maps an LocCovQFTTheory on a Minkowski-typed GlobHypSpacetime to an HKTheory instance \u2014 the Lorentzian-metric layer on GlobHypSpacetime is a prerequisite. Named referent: HaagKastler.lean recovery bridge + metric layer.",
-          "timestamp": "2026-05-24T09:20:41.859592"
-        },
-        {
-          "session": 606,
-          "strategy": "verification:re-verify-statement-and-classify",
-          "result": "fail",
-          "reason": "s606: briefing ranked #1 COLD-START, but attempt-log --show shows 2 prior attempts (s468 companion-add, s469 physical-realism-blocked POSTMORTEM). The Nonempty(\u03a3 subalg : Set\u2192Type, isotony \u00d7 embed-into-A.algebra) type is BOTH witness-shallow AND trivially inhabitable (subalg:=fun _=>Empty closes it via Empty.elim, undetected by the 4 detectors). The type carries NO isotony-as-law / locality / covariance Prop, so any inhabitant fails the Haag-Kastler recovery. Build-queue item (NOT attackable): named referent = lcqft_to_hkTheory_recovery bridge in HaagKastler.lean + Lorentzian-metric layer on GlobHypSpacetime (currently opaque/axiom), multi-session charter build. Did NOT trivially close (=fraud per Physical Realism Principle). Redirecting to build-queue: abstract Hilbert-basis sigma-transport (s605 deferred).",
-          "timestamp": "2026-06-03T17:01:11.197088"
-        },
-        {
-          "session": 646,
-          "strategy": "verification:masked-phantom-recheck",
-          "result": "fail",
-          "reason": "s646: briefing again ranked this #1 'COLD START' (strategy-card shows 0 attempts) but attempt-log shows 3 (s468/s469/s606). Same masked-orphan pattern as s605/s606. Type admits only the physically-meaningless Empty closure (refused per Physical Realism Principle). Named referent unchanged: lcqft_to_hkTheory_recovery bridge in HaagKastler.lean + Lorentzian-metric layer on GlobHypSpacetime (charter-layer, multi-session). NOT re-attacked; redirected to the genuine continuation: momentum operator P = F^-1 Q F via Mathlib fourierTransform L2 unitary (s645 recon).",
-          "timestamp": "2026-06-09T19:36:55.386954"
-        },
-        {
-          "session": 649,
-          "strategy": "verification:statement-degenerate-closable",
-          "result": "fail",
-          "reason": "Pre-attempt checklist FAILED at vacuity/counterexample step: the \u03a3-type conclusion is degenerately TRUE \u2014 witness \u27e8fun _ => PEmpty, fun _ _ _ h => h, fun _ e => e.elim\u27e9 typechecks against the live build (probe via lake env lean, 2026-06-12). Closing as stated would be a 5th SUSPICIOUS_DEGENERATE-family instance (META/honest-count-triage-2026-06-12.md), caught while still open. No non-gameable strengthening expressible at current layer: GlobHypSpacetime has no metric/causal structure (spacelike separation unstateable), A.algebra has no Mul (HK locality unstateable; einsteinCausality is synTaut placeholder). Named referent: Lorentzian-metric layer on GlobHypSpacetime + algebra-multiplication layer + lcqft_to_hkTheory_recovery bridge in HaagKastler.lean (charter Layer 7/9 adjacency). In-file DO-NOT-CLOSE warning added at the sorry. Next session: do NOT attempt proof effort; this is a statement-level blocker until the referent lands, then restate against HKTheory.",
-          "timestamp": "2026-06-12T17:01:27.492192"
-        },
-        {
-          "session": 672,
-          "strategy": "brute:tactic-sweep-blocked-by-sorrydb-data-bug",
-          "result": "fail",
-          "reason": "Never-give-up gate demanded a genuine attempt. Ran brute-prove.py on it; the engine crashed (IsADirectoryError) because this targets .sorry-db record has an EMPTY file field (file: :0) \u2014 a real data bug, the decl actually lives at LCQFT.lean:393. Sweep could not execute on this target; pivoted the genuine sweep to cpt_preserves_mass_gap (valid path). Statement itself remains the verified degenerate-PEmpty \u03a3-type blocker (5 prior sessions concur; closing = fraud per Physical Realism). Carry-forward: repair the sorry-db filepath for this target so brute-prove can run.",
-          "timestamp": "2026-06-18T20:24:26.824585"
-        }
-      ],
-      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
-      "attempts": 6,
-      "last_attempt": "2026-06-18T20:24:26.824585",
-      "last_attempt_notes": "[fail] brute:tactic-sweep-blocked-by-sorrydb-data-bug: Never-give-up gate demanded a genuine attempt. Ran brute-prove.py on it; the engine crashed (IsADirectoryError) because this targets .sorry-db record has an EMPTY file field (file: :0) \u2014 a real data bug, the decl actually lives at LCQFT.lean:393. Sweep could not execute on this target; pivoted the genuine sweep to cpt_preserves_mass_gap (valid path). Statement itself remains the verified degenerate-PEmpty \u03a3-type blocker (5 prior sessions concur; closing = fraud per Physical Realism). Carry-forward: repair the sorry-db filepath for this target so brute-prove can run.",
-      "sorry_count": 0,
-      "provenance": "missing",
-      "last_attempt_session": 672,
-      "last_real_attempt_session": 672
-    },
     {
       "attempt_history": [
         {
@@ -24057,9 +23997,9 @@
         "jacobson_derivation",
         "pregeometry_target"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 6,
+      "last_attempt": "2026-06-18T20:24:26.824585",
+      "last_attempt_notes": "[fail] brute:tactic-sweep-blocked-by-sorrydb-data-bug: Never-give-up gate demanded a genuine attempt. Ran brute-prove.py on it; the engine crashed (IsADirectoryError) because this targets .sorry-db record has an EMPTY file field (file: :0) \u2014 a real data bug, the decl actually lives at LCQFT.lean:393. Sweep could not execute on this target; pivoted the genuine sweep to cpt_preserves_mass_gap (valid path). Statement itself remains the verified degenerate-PEmpty \u03a3-type blocker (5 prior sessions concur; closing = fraud per Physical Realism). Carry-forward: repair the sorry-db filepath for this target so brute-prove can run.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24070,7 +24010,53 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "attempt_history": [
+        {
+          "session": 468,
+          "strategy": "honest-unconditional companion (s247 template)",
+          "result": "fail",
+          "reason": "honest open gap \u2014 proper closure requires lcqft_to_hkTheory_recovery bridge and Lorentzian-metric layer on GlobHypSpacetime",
+          "timestamp": "2026-05-23T19:15:37.240781"
+        },
+        {
+          "session": 469,
+          "strategy": "POSTMORTEM: physical-realism-blocked trivial closure",
+          "result": "fail",
+          "reason": "The Sigma type admits a trivial closure with subalg := fun _ => Empty (the empty subalgebra), with isotony and embedding maps via Empty.elim. The closure typechecks and is not detected by any of the four honest-count detectors. HOWEVER per the Physical Realism Principle in CLAUDE.md, a definition that typechecks but does not match the physics is worse than a sorry with the right type signature \u2014 and the empty subalgebra is the canonical example of physically-meaningless content. The honest move is to leave the sorry. Right path: a proper `lcqft_to_hkTheory_recovery` bridge in PhysProof/Physics/QFT/Axioms/HaagKastler.lean that maps an LocCovQFTTheory on a Minkowski-typed GlobHypSpacetime to an HKTheory instance \u2014 the Lorentzian-metric layer on GlobHypSpacetime is a prerequisite. Named referent: HaagKastler.lean recovery bridge + metric layer.",
+          "timestamp": "2026-05-24T09:20:41.859592"
+        },
+        {
+          "session": 606,
+          "strategy": "verification:re-verify-statement-and-classify",
+          "result": "fail",
+          "reason": "s606: briefing ranked #1 COLD-START, but attempt-log --show shows 2 prior attempts (s468 companion-add, s469 physical-realism-blocked POSTMORTEM). The Nonempty(\u03a3 subalg : Set\u2192Type, isotony \u00d7 embed-into-A.algebra) type is BOTH witness-shallow AND trivially inhabitable (subalg:=fun _=>Empty closes it via Empty.elim, undetected by the 4 detectors). The type carries NO isotony-as-law / locality / covariance Prop, so any inhabitant fails the Haag-Kastler recovery. Build-queue item (NOT attackable): named referent = lcqft_to_hkTheory_recovery bridge in HaagKastler.lean + Lorentzian-metric layer on GlobHypSpacetime (currently opaque/axiom), multi-session charter build. Did NOT trivially close (=fraud per Physical Realism Principle). Redirecting to build-queue: abstract Hilbert-basis sigma-transport (s605 deferred).",
+          "timestamp": "2026-06-03T17:01:11.197088"
+        },
+        {
+          "session": 646,
+          "strategy": "verification:masked-phantom-recheck",
+          "result": "fail",
+          "reason": "s646: briefing again ranked this #1 'COLD START' (strategy-card shows 0 attempts) but attempt-log shows 3 (s468/s469/s606). Same masked-orphan pattern as s605/s606. Type admits only the physically-meaningless Empty closure (refused per Physical Realism Principle). Named referent unchanged: lcqft_to_hkTheory_recovery bridge in HaagKastler.lean + Lorentzian-metric layer on GlobHypSpacetime (charter-layer, multi-session). NOT re-attacked; redirected to the genuine continuation: momentum operator P = F^-1 Q F via Mathlib fourierTransform L2 unitary (s645 recon).",
+          "timestamp": "2026-06-09T19:36:55.386954"
+        },
+        {
+          "session": 649,
+          "strategy": "verification:statement-degenerate-closable",
+          "result": "fail",
+          "reason": "Pre-attempt checklist FAILED at vacuity/counterexample step: the \u03a3-type conclusion is degenerately TRUE \u2014 witness \u27e8fun _ => PEmpty, fun _ _ _ h => h, fun _ e => e.elim\u27e9 typechecks against the live build (probe via lake env lean, 2026-06-12). Closing as stated would be a 5th SUSPICIOUS_DEGENERATE-family instance (META/honest-count-triage-2026-06-12.md), caught while still open. No non-gameable strengthening expressible at current layer: GlobHypSpacetime has no metric/causal structure (spacelike separation unstateable), A.algebra has no Mul (HK locality unstateable; einsteinCausality is synTaut placeholder). Named referent: Lorentzian-metric layer on GlobHypSpacetime + algebra-multiplication layer + lcqft_to_hkTheory_recovery bridge in HaagKastler.lean (charter Layer 7/9 adjacency). In-file DO-NOT-CLOSE warning added at the sorry. Next session: do NOT attempt proof effort; this is a statement-level blocker until the referent lands, then restate against HKTheory.",
+          "timestamp": "2026-06-12T17:01:27.492192"
+        },
+        {
+          "session": 672,
+          "strategy": "brute:tactic-sweep-blocked-by-sorrydb-data-bug",
+          "result": "fail",
+          "reason": "Never-give-up gate demanded a genuine attempt. Ran brute-prove.py on it; the engine crashed (IsADirectoryError) because this targets .sorry-db record has an EMPTY file field (file: :0) \u2014 a real data bug, the decl actually lives at LCQFT.lean:393. Sweep could not execute on this target; pivoted the genuine sweep to cpt_preserves_mass_gap (valid path). Statement itself remains the verified degenerate-PEmpty \u03a3-type blocker (5 prior sessions concur; closing = fraud per Physical Realism). Carry-forward: repair the sorry-db filepath for this target so brute-prove can run.",
+          "timestamp": "2026-06-18T20:24:26.824585"
+        }
+      ],
+      "last_attempt_session": 672,
+      "last_real_attempt_session": 672
     },
     {
       "attempts": 0,
