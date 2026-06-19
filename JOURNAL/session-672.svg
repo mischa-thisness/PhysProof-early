@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif, system-ui, sans-serif">
+  <rect width="900" height="300" fill="#0b0e14"/>
+
+  <!-- PRINCIPLE: a C1 vector field on a Banach fibre has a unique local integral
+       curve (Picard-Lindelof). The horizontal lift IS that curve: the connection
+       form annihilates its velocity, and the solution is a fixed-point computation. -->
+
+  <text x="24" y="32" font-size="17" fill="#d8e0ea">Horizontal lift — chart-local existence over a Banach fibre</text>
+  <text x="24" y="54" font-size="13" fill="#7a8a9a">a C¹ fibre field ⇒ a unique local integral curve (Mathlib IsPicardLindelof)</text>
+
+  <!-- fibres: vertical guides from base up to the lift -->
+  <g stroke="#222c38" stroke-width="1" stroke-dasharray="3 5">
+    <line x1="110" y1="252" x2="110" y2="150"/>
+    <line x1="240" y1="250" x2="240" y2="132"/>
+    <line x1="370" y1="252" x2="370" y2="124"/>
+    <line x1="500" y1="250" x2="500" y2="110"/>
+    <line x1="600" y1="251" x2="600" y2="100"/>
+  </g>
+
+  <!-- base manifold: axis + path gamma(t) -->
+  <line x1="90" y1="255" x2="630" y2="255" stroke="#3a4656" stroke-width="1.5"/>
+  <path d="M100,252 Q240,238 370,252 T620,250" fill="none" stroke="#5fa8d3" stroke-width="2"/>
+  <circle cx="370" cy="246" r="4" fill="#8fd0ff"/>
+  <text x="100" y="285" font-size="14" fill="#5fa8d3">base path  γ(t) ⊂ M</text>
+
+  <!-- the lift g(t): the integral curve upstairs -->
+  <path d="M110,150 C240,118 380,140 600,100" fill="none" stroke="#e0a45f" stroke-width="2.5"/>
+  <g fill="#f0c07a">
+    <circle cx="110" cy="150" r="3.2"/>
+    <circle cx="240" cy="132" r="3.2"/>
+    <circle cx="370" cy="125" r="3.2"/>
+    <circle cx="500" cy="110" r="3.2"/>
+    <circle cx="600" cy="100" r="3.2"/>
+  </g>
+  <text x="300" y="78" font-size="14" fill="#e0a45f">lift g(t):   ġ = −A(γ)·γ̇ · g</text>
+
+  <!-- transported datum (the bits/computation thread) -->
+  <rect x="360" y="113" width="16" height="11" rx="2" fill="#ffd27f"/>
+  <text x="363" y="122" font-size="9" fill="#0b0e14">10</text>
+  <text x="384" y="123" font-size="13" fill="#cdb892">transported datum</text>
+
+  <!-- horizontality identity -->
+  <text x="96" y="112" font-size="15" fill="#9fb6c8">ω(γ̇, ġ) = 0</text>
+  <text x="96" y="132" font-size="12" fill="#6b7a88">connection annihilates the velocity</text>
+
+  <!-- Picard iteration = the fixed-point computation that builds the lift -->
+  <g fill="none" stroke="#7ec488" stroke-width="1.6">
+    <path d="M840,150 C840,104 706,104 706,150 C706,190 800,190 800,150 C800,120 740,120 740,150 C740,168 776,168 776,150"/>
+  </g>
+  <circle cx="760" cy="150" r="3.6" fill="#aef0b6"/>
+  <text x="652" y="285" font-size="13" fill="#7ec488">Picard iteration → unique fixed point</text>
+  <text x="700" y="78" font-size="12" fill="#6b7a88">existence = convergence</text>
+</svg>
