@@ -70,6 +70,11 @@ velocity `(γ'(t), ġ(t))`, which is *exactly* the ODE.
   the fundamental theorem of calculus* — **no Picard-Lindelöf, no Lipschitz, no
   smallness**. Genuine horizontality is pinned to the actual derivative. For a
   non-constant continuous `a` the lift is genuinely non-affine.
+* `abelianHorizontalLift_unique` — **uniqueness** companion of the abelian existence:
+  any two solutions agreeing at `t = 0` agree on all of `[0,1]` (`Set.EqOn`). At this
+  g-independent layer this is the elementary FTC uniqueness (zero-derivative difference
+  is constant), not Gronwall; with existence it gives existence-and-uniqueness of the
+  abelian lift on the unit interval.
 * It does **NOT** close `horizontalLift_exists_unconditional` (different,
   non-smooth types — bare `B × E` chart, no bundle, no equivariant patching across
   trivializations, no interval gluing beyond what Picard-Lindelöf already provides).
@@ -84,6 +89,7 @@ import Mathlib.Analysis.ODE.PicardLindelof
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
@@ -371,9 +377,50 @@ theorem abelianHorizontalLift_exists [CompleteSpace E]
     rw [hv_eq]
     exact D.connFormApply_liftField t
 
+/-- **Uniqueness of the abelian horizontal lift on `[0,1]`.**
+
+    Any two solutions `f, g : ℝ → E` of the abelian horizontal-lift ODE `ġ = liftField t`
+    (with within-derivatives on `[0,1]`) that agree at the initial time `t = 0` agree on
+    all of `[0,1]`. Together with `abelianHorizontalLift_exists` this gives existence *and*
+    uniqueness of the abelian lift on the unit interval (carry-forward s671 #9).
+
+    Because the abelian lift field `liftField t = -a(t)` is **independent of the fibre
+    point** `g`, uniqueness is the elementary FTC fact "two antiderivatives of the same
+    function with the same initial value coincide": the difference `f - g` has zero
+    within-derivative on `[0,1]`, hence is constant (`constant_of_derivWithin_zero`), hence
+    zero. No Gronwall / Lipschitz machinery is needed at this g-independent layer; the
+    Gronwall route (`ODE_solution_unique_of_mem_Icc_right`) is what will generalise to the
+    non-abelian linear field. Uniqueness is on `[0,1]` only (the lift is not pinned off the
+    interval), so the conclusion is `Set.EqOn` rather than global equality. -/
+theorem abelianHorizontalLift_unique
+    (D : AbelianTrivConnectionData B E) (f g : ℝ → E)
+    (hf : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivWithinAt f (D.liftField t) (Set.Icc (0 : ℝ) 1) t)
+    (hg : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivWithinAt g (D.liftField t) (Set.Icc (0 : ℝ) 1) t)
+    (h0 : f 0 = g 0) :
+    Set.EqOn f g (Set.Icc (0 : ℝ) 1) := by
+  -- The difference is constant on [0,1] because its within-derivative vanishes.
+  have hconst : ∀ x ∈ Set.Icc (0 : ℝ) 1,
+      (fun t => f t - g t) x = (fun t => f t - g t) 0 := by
+    apply constant_of_derivWithin_zero
+    · -- differentiability of the difference on [0,1]
+      intro t ht
+      exact ((hf t ht).sub (hg t ht)).differentiableWithinAt
+    · -- the within-derivative of the difference is 0 on [0,1)
+      intro t ht
+      have ht' : t ∈ Set.Icc (0 : ℝ) 1 := ⟨ht.1, ht.2.le⟩
+      have hd : HasDerivWithinAt (fun t => f t - g t) 0 (Set.Icc (0 : ℝ) 1) t := by
+        simpa using (hf t ht').sub (hg t ht')
+      exact hd.derivWithin (uniqueDiffOn_Icc_zero_one t ht')
+  intro x hx
+  have hx0 := hconst x hx
+  simp only at hx0
+  rw [h0, sub_self] at hx0
+  exact sub_eq_zero.mp hx0
+
 assert_no_sorry horizontalLift_chartLocal_of_picardLindelof
 assert_no_sorry flatHorizontalLift_constDrift_exists
 assert_no_sorry abelianHorizontalLift_exists
+assert_no_sorry abelianHorizontalLift_unique
 
 /-! ## Inline tests (`#check` / `example`) -/
 
@@ -381,6 +428,21 @@ assert_no_sorry abelianHorizontalLift_exists
 #check @horizontalLift_chartLocal_of_picardLindelof
 #check @flatHorizontalLift_constDrift_exists
 #check @abelianHorizontalLift_exists
+#check @abelianHorizontalLift_unique
+
+-- Existence + uniqueness compose into existence-AND-uniqueness of the abelian lift on
+-- `[0,1]`: for any continuous drift there is a lift, and any other lift with the same
+-- initial value agrees with it on `[0,1]`.
+example [CompleteSpace E] (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift)
+    (g₀ : E) :
+    ∃ g : ℝ → E, g 0 = g₀ ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivWithinAt g (D.liftField t) (Set.Icc (0 : ℝ) 1) t) ∧
+      ∀ g' : ℝ → E, g' 0 = g₀ →
+        (∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivWithinAt g' (D.liftField t) (Set.Icc (0 : ℝ) 1) t) →
+        Set.EqOn g' g (Set.Icc (0 : ℝ) 1) := by
+  obtain ⟨g, hg0, hgd, _⟩ := abelianHorizontalLift_exists D hcont g₀
+  exact ⟨g, hg0, hgd, fun g' hg'0 hg'd =>
+    abelianHorizontalLift_unique D g' g hg'd hgd (by rw [hg'0, hg0])⟩
 
 -- Non-vacuity, NON-degenerate AND non-affine (strictly beyond `constDrift`): the abelian
 -- connection with pulled-back drift `a(t) = t` (gauge potential ≡ identity, baseVel = t).
