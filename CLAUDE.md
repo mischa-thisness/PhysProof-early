@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-18T15:23:54-06:00 -->
+<!-- Last updated: 2026-06-18T20:26:41-06:00 -->
 
 ## Current Project State
 
@@ -348,15 +348,7 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       671 sessions
+       672 sessions
 
 ### Next Priority
-- Discharge the Picard-Lindelöf hypothesis internally for the general linear gauge
-  field (operator-norm Lipschitz bound on `A(γ t)(γ' t)` ⇒ an *unconditional*
-  `horizontalLift_chartLocal`), removing the `_of_picardLindelof` conditionality.
-- The abelian / g-independent case by direct FTC integral
-  (`intervalIntegral.integral_hasDerivWithinAt_right`), no PL hypothesis at all.
-- Uniqueness via Gronwall (`ODE_solution_unique_of_mem_Icc`), then equivariant
-  patching across trivializations toward the full Layer-7 retirement of
-  `horizontalLift_ode_existence` + `horizontalLift_ode_uniqueness`.
-- …(truncated — see latest journal)
+(check latest journal)

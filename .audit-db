@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-18T14:55:21.584890",
+  "generated": "2026-06-18T20:00:59.168975",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 300,
+    "files_audited": 301,
     "files_with_findings": 8,
-    "files_clean": 292,
+    "files_clean": 293,
     "integrity_avg": 95
   },
   "findings": [
@@ -1265,6 +1265,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-18"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "id": "horizontal_lift_picard",
+      "label": "Horizontal Lift (smooth, Picard-Lindel\u00f6f)",
+      "phase": 2,
+      "integrity": 90,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-18"
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",

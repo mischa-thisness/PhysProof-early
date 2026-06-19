@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-18T21:23:30Z",
+  "generated_at": "2026-06-19T02:26:14Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -338,41 +338,6 @@
       ]
     },
     {
-      "name": "theorem cpt_preserves_mass_gap",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1808,
-      "status": "open",
-      "difficulty": "medium",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 2,
-      "real_attempts": 0,
-      "distinct_families": 1,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 1,
-        "verification": 1
-      },
-      "sessions_touched": [
-        145,
-        655
-      ],
-      "unmet": [
-        "0 genuine proof attempts (only verification/probe/postmortem logged \u2014 these don't count toward the floor)",
-        "attempts 2/5",
-        "strategy families 1/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
       "name": "theorem latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
       "line": 156,
@@ -406,6 +371,40 @@
         "probes 0/3",
         "mathlib searches 0/1",
         "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem cpt_preserves_mass_gap",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1808,
+      "status": "open",
+      "difficulty": "medium",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 21,
+      "real_attempts": 19,
+      "distinct_families": 2,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 3,
+      "postmortem_written": false,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 1,
+        "verification": 1,
+        "brute": 19
+      },
+      "sessions_touched": [
+        145,
+        655,
+        672
+      ],
+      "unmet": [
+        "strategy families 2/3",
+        "probes 0/3",
+        "mathlib searches 0/1"
       ]
     },
     {

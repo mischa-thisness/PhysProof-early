@@ -93,9 +93,9 @@
       "level": 2,
       "title": "Phase 2.1: boundary enforcement (research-gated tag + autonomy-scope-filter)",
       "rationale": "MUST-APPROVE-FIRST item before any Phase 2 proof work per the plan's gating rules. Add 'research_gated: bool' + 'blocker_description: str' fields to .sorry-db. Seed: Yang-Mills 4D capstones (Balaban blocker), AWARENESS A2/A3/A4 axioms (human-research blockers), 2 FockSpace completeness sorrys (fatigued_mathlib_blocker). Build scripts/autonomy-scope-filter.py that strips these from priority-ranking for autonomous loops, surfaces them separately with loud 'not authorized for autonomous attack' rejection. Add --autonomous flag to scripts/assign-targets.py. Without this, autonomous loop could burn a 5h budget on Yang-Mills at 2 AM. See plan \u00a7 The boundary \u2014 mechanized.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-06-19T00:54:17Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-04-24-009",
@@ -105,9 +105,9 @@
       "level": 2,
       "title": "make end stub-journal guard should BLOCK, not just warn",
       "rationale": "Session 311: make end auto-generated session-311.md as a template stub, warned with a big red box, but committed + pushed it anyway. Per DIRECTIVES.md 'Write real journal content BEFORE session-loop resume or make end \u2014 stubs get published.' The guard exists in end-session.sh but is non-blocking. Fix: if stub detected AND SESSION_STUB_OK=0 (default), exit 1 before Phase D (commit). Opt-out: SESSION_STUB_OK=1 make end. Mirror the EFFORT_AUDIT_SKIP pattern. Core machinery change \u2014 end-session.sh is load-bearing.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-06-19T00:54:17Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-04-25-001",
@@ -117,9 +117,9 @@
       "level": 3,
       "title": "Reframe s322 desktop-app directive: nanoKVM cannot relay panel state",
       "rationale": "Investigation in session 323 (heartbeat 103) confirmed via Anthropic docs research that the MacOS Claude Code Desktop App's Tasks/Plan/Diff panels populate ONLY from a Claude Code session running on the app's host. nanoKVM forwards pixels only \u2014 it cannot relay structured Claude events (TaskCreate/TaskUpdate/file diffs) to the MacOS app. The s322 directive in DIRECTIVES.md ('populate Tasks panel actively') has therefore been served zero remote-visibility benefit across sessions 322-324. Two alternatives: (a) drop the directive, (b) reframe it from 'remote visibility' to 'working-memory scaffolding' since TaskCreate IS useful to Claude even if Mischa can't see it. Recommendation: replace the s322 entry with a corrected entry pointing at 'claude remote-control' (Anthropic's actual remote feature, web UI at claude.ai/code) or accept that remote visibility = the dashboard live feed (which nanoKVM CAN show). Awaiting Mischa's preference before editing DIRECTIVES.md.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-06-19T00:54:17Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-04-25-002",
@@ -129,9 +129,9 @@
       "level": 2,
       "title": "Extend regime-detect.py signal set: directive-audit + governance + statement-validation",
       "rationale": "regime-detect.py currently checks only 2 housekeeping signals: _domain_gaps() and _doc_freshness_has_issues(). It ignores: (1) directive-audit.py warnings (today: 4 WARN + 29 UNAUDITED), (2) governance-state.py drift, (3) meta-review drift, (4) statement-validation suspicious/likely-bug flags, (5) mathlib-gaps signals, (6) glossary-semantic warnings. These all run via 'make end' but don't influence the loop's regime decision. Risk of naive extension: if any of these have static baseline noise (29 unaudited directives that have been unaudited for months), HOUSEKEEPING fires constantly and the LAND verdict becomes unreachable. Proposed nuanced fix: each new signal must be DELTA-based (new drift since last session) or EXCEEDS-THRESHOLD (e.g., >= 1 likely-bug statement, >= 1 governance directive WARN that's new). Would surface real housekeeping work the loop currently misses, without breaking LAND-CRITERIA's size-floor rule. Level 2 (auto-propose) \u2014 change to a load-bearing classifier; awaiting Mischa's read before edit.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-06-19T00:54:17Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-04-25-003",
@@ -141,9 +141,9 @@
       "level": 2,
       "title": "FockSpace refactor: dedicated 3-commit-across-3-sessions block (7-12h)",
       "rationale": "Sessions 269 + 310 + 325 (this) all retreated at the structural cascade boundary. Session 325 dispatched two parallel diversified agents: Plan A (refactor BosonNParticleSpace) hit 59 errors; Plan B (refactor BoseFockSpace per-component) hit 28 errors per side. Both reverted clean. Convergent finding: the boundary is mathematical, not strategy-dependent \u2014 lp.completeSpace requires per-component CompleteSpace, the algebraic per-component is genuinely incomplete, the wrap MUST happen somewhere, and below the wrap-boundary the operator-lifting work is the same magnitude either way. Blueprint's 5h estimate undershoots by 2-3\u00d7. Recommended plan (Agent A): three commits split across three dedicated sessions: (1) rename + new public-type defs only, ~1-2h, tree green; (2) Fock migration + vacuum + creation/annihilation lifts, ~3-5h, tree green; (3) CCR + adjointness + delete dead sorrys, ~3-5h, tree green. Total 7-12h. NOT single-session-tractable. Awaiting Mischa's authorization to dispatch the dedicated multi-session block (which falls outside the autonomous loop's per-iteration cadence).",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-06-19T00:54:17Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-04-26-001",
@@ -189,9 +189,9 @@
       "level": 2,
       "title": "Address critical drift detected by meta-review 2026-05-01",
       "rationale": "Meta-review flagged critical drift. FAIL: silent findings non-zero: 1 (must be 0 per session-273 invariant); per-session avg over 20: manual=1.1/15 \u00b7 thinking=0.0/10 \u00b7 svg=0.5/3; 16 vocabulary-ban violations \u2014 add concrete referents; 1 directive(s) failing \u00b7 2 warning \u00b7 4 passing \u00b7 31 unaudited. WARN: level-3 action markers detected: Mathlib version change \u2014 verify approval; 7 non-standard stop reasons: {'budget_pct': 8, 'budget_exhausted': 1, 'regime_error': 4, 'regime_land': 6, 'svg_overlap': 2}. See META/review-2026-05-01.md for full detail. Auto-drafted by meta-review.py.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-06-19T00:54:17Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-05-07-001",
@@ -201,9 +201,9 @@
       "level": 2,
       "title": "Address critical drift detected by meta-review 2026-05-07",
       "rationale": "Meta-review flagged critical drift. FAIL: vacuous count non-zero: 1 (should always be 0); per-session avg over 20: manual=1.4/15 \u00b7 thinking=0.0/10 \u00b7 svg=0.6/3; 17 vocabulary-ban violations \u2014 add concrete referents; 1 directive(s) failing \u00b7 2 warning \u00b7 4 passing \u00b7 33 unaudited. WARN: level-3 action markers detected: Mathlib version change \u2014 verify approval; 8 non-standard stop reasons: {'budget_pct': 8, 'budget_exhausted': 1, 'regime_error': 4, 'regime_land': 9, 'svg_overlap': 3, 'regime_land_informational': 7}. See META/review-2026-05-07.md for full detail. Auto-drafted by meta-review.py.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-06-19T00:54:17Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-05-08-001",
@@ -213,9 +213,9 @@
       "level": 2,
       "title": "Align meta-review.py COMPLIANCE_TARGETS with CLAUDE.md s310 spec (15/3/1)",
       "rationale": "scripts/meta-review.py:69-71 hardcodes manual_activity=15, thinking=10, svg=3 with comment 'Compliance targets from CLAUDE.md Emission Protocol'. CLAUDE.md s310 explicitly states: 'Compliance target: 15 manual activity + 3 thinking + 1 SVG per session'. The mismatch causes meta-review to flag thinking=0/10 and svg=0.6/3 as critical drift even when sessions hit the s310 floor. DIRECTIVES.md L62 was just marked superseded by s310 in s422 with the new 15/3/1 numbers. Proposed change: update COMPLIANCE_TARGETS in scripts/meta-review.py to {manual_activity: 15, thinking: 3, svg: 1}. Two open meta-review proposals (prop-2026-05-01-001, prop-2026-05-07-001) cite the same /10 and /3 stale targets \u2014 closing this drift would re-baseline both.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-06-19T00:54:17Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-05-08-002",
@@ -225,9 +225,9 @@
       "level": 2,
       "title": "Address critical drift detected by meta-review 2026-05-08",
       "rationale": "Meta-review flagged critical drift. FAIL: vacuous count non-zero: 1 (should always be 0); per-session avg over 20: manual=1.8/15 \u00b7 thinking=0.0/10 \u00b7 svg=0.5/3; 2 directive(s) failing \u00b7 1 warning \u00b7 3 passing \u00b7 34 unaudited. WARN: 9 non-standard stop reasons: {'budget_pct': 8, 'budget_exhausted': 1, 'regime_error': 4, 'regime_land': 9, 'svg_overlap': 4, 'regime_land_informational': 16}. See META/review-2026-05-08.md for full detail. Auto-drafted by meta-review.py.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-06-19T00:54:17Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-05-13-001",
@@ -237,9 +237,9 @@
       "level": 2,
       "title": "Address critical drift detected by meta-review 2026-05-13",
       "rationale": "Meta-review flagged critical drift. FAIL: vacuous count non-zero: 1 (should always be 0); per-session avg over 20: manual=0.8/15 \u00b7 thinking=0.0/10 \u00b7 svg=0.3/3; 14 vocabulary-ban violations \u2014 add concrete referents; 2 directive(s) failing \u00b7 1 warning \u00b7 3 passing \u00b7 34 unaudited. WARN: 10 non-standard stop reasons: {'budget_pct': 8, 'budget_exhausted': 1, 'regime_error': 4, 'regime_land': 9, 'svg_overlap': 5, 'regime_land_informational': 24}. See META/review-2026-05-13.md for full detail. Auto-drafted by meta-review.py.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-06-19T00:54:17Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-05-26-001",
