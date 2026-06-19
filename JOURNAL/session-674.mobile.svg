@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" font-family="ui-sans-serif, system-ui, sans-serif">
+  <rect width="360" height="460" fill="#0b0e14"/>
+
+  <!-- Portrait mobile twin of session-674.svg: abelian holonomy & cocycle patching —
+       the U(1) Wilson line, path-composition additivity, and the triple-overlap Čech
+       cocycle that is automatically a coboundary (no holonomy obstruction). vb width
+       360 = phone column, fonts render ~1:1. -->
+
+  <text x="20" y="34" font-size="16" fill="#d8e0ea">Abelian holonomy</text>
+  <text x="20" y="55" font-size="12.5" fill="#7a8a9a">cocycle patching of the U(1) lift</text>
+
+  <!-- Wilson line -->
+  <text x="20" y="92" font-size="13" fill="#e0a45f">hol(s,t) = &#8747;&#8347;&#7511; (&#8722;a) = g(t) &#8722; g(s)</text>
+  <text x="20" y="112" font-size="11" fill="#6b7a88">the gauge phase accumulated along &#947;</text>
+
+  <!-- path-composition cocycle: a -> b -> c additive -->
+  <line x1="40" y1="170" x2="320" y2="170" stroke="#3a4656" stroke-width="1.4"/>
+  <g fill="#5fa8d3">
+    <circle cx="40" cy="170" r="3.4"/>
+    <circle cx="180" cy="170" r="3.4"/>
+    <circle cx="320" cy="170" r="3.4"/>
+  </g>
+  <text x="34" y="160" font-size="11" fill="#9fb6c8">a</text>
+  <text x="174" y="160" font-size="11" fill="#9fb6c8">b</text>
+  <text x="314" y="160" font-size="11" fill="#9fb6c8">c</text>
+  <path d="M40,188 Q110,206 180,188" fill="none" stroke="#5fa8d3" stroke-width="1.6"/>
+  <path d="M180,188 Q250,206 320,188" fill="none" stroke="#5fa8d3" stroke-width="1.6"/>
+  <text x="20" y="232" font-size="11.5" fill="#9fb6c8">hol(a,b) + hol(b,c) = hol(a,c)</text>
+  <text x="20" y="250" font-size="10.5" fill="#6b7a88">parallel transport composes along the path</text>
+
+  <!-- triple overlap: cocycle = coboundary = no obstruction -->
+  <g transform="translate(180,322)">
+    <circle cx="0" cy="-22" r="34" fill="#1f6feb" fill-opacity="0.10" stroke="#1f6feb" stroke-width="1.4"/>
+    <circle cx="-28" cy="22" r="34" fill="#3fb950" fill-opacity="0.10" stroke="#3fb950" stroke-width="1.4"/>
+    <circle cx="28" cy="22" r="34" fill="#a371f7" fill-opacity="0.10" stroke="#a371f7" stroke-width="1.4"/>
+    <circle cx="0" cy="6" r="13" fill="#0b0e14" stroke="#7ec488" stroke-width="1.4"/>
+    <path d="M-5,6 l3,4 l7,-9" fill="none" stroke="#7ec488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="20" y="300" font-size="12" fill="#7ec488">&#952;&#8321;&#8322; + &#952;&#8322;&#8323; + &#952;&#8323;&#8321; = 0</text>
+
+  <!-- badge -->
+  <rect x="20" y="392" width="320" height="26" rx="5" fill="#10242a" stroke="#1f3a40" stroke-width="1"/>
+  <text x="30" y="409" font-size="10.5" fill="#7ec488">axiom-clean · [propext, choice, Quot.sound]</text>
+
+  <text x="20" y="440" font-size="10.5" fill="#6b7a88">charter Layer 7 · s673 #8 (equivariant patching)</text>
+</svg>

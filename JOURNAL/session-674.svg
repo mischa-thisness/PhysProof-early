@@ -14,16 +14,30 @@
   </defs>
   <rect width="900" height="300" fill="url(#bg674)"/>
 
+  <!-- LAYOUT (x, y, est_width, font_size, content)
+       (30, 30, 540, 16, "session 674 · abelian holonomy & cocycle patching")
+       (30, 48, 780, 11, "the U(1) Wilson line g(t) = g₀ − ∫₀ᵗ a · parallel transport as path-accumulated information · Layer 7")
+       (40, 80, 470, 11, "path-composition cocycle — the Wilson line composes additively along γ")
+       (40, 108, 360, 10, "0110 1001 0110 1100 1011 → phase = bits along the path")
+       (150, 220, 130, 10, "∫ a  (accumulated phase)")
+       (33, 200, 8, 11, "a")  (231, 195, 8, 11, "b")  (426, 140, 8, 11, "c")
+       (110, 288, 56, 9.5, "hol(a,b)")  (305, 288, 56, 9.5, "hol(b,c)")
+       (146, 266, 8, 9, "+")  (342, 266, 56, 9, "= hol(a,c)")
+       (560, 80, 230, 11, "trivialization triple-overlap — θ₁₂+θ₂₃+θ₃₁ = 0")
+       (686, 110, 16, 11, "U₁")  (586, 238, 16, 11, "U₂")  (782, 238, 16, 11, "U₃")
+       (624, 178, 18, 10, "θ₁₂")  (740, 178, 18, 10, "θ₃₁")  (680, 242, 18, 10, "θ₂₃")
+       (560, 278, 320, 10, "coboundary of D ↦ hol_D ⇒ no holonomy obstruction to a global gauge") -->
+
   <!-- title -->
-  <text x="30" y="34" fill="#c9d1d9" font-size="16" font-weight="700">session 674 · abelian holonomy &amp; cocycle patching</text>
-  <text x="30" y="52" fill="#7d8590" font-size="11">the U(1) Wilson line g(t) = g&#8320; &#8722; &#8747;&#8320;&#7511; a&#160;&#160;·&#160;&#160;parallel transport as path-accumulated information&#160;&#160;·&#160;&#160;Layer 7, axiom-clean</text>
+  <text x="30" y="30" fill="#c9d1d9" font-size="16" font-weight="700">session 674 · abelian holonomy &amp; cocycle patching</text>
+  <text x="30" y="48" fill="#7d8590" font-size="11">the U(1) Wilson line g(t) = g&#8320; &#8722; &#8747;&#8320;&#7511; a&#160;&#160;·&#160;&#160;parallel transport as path-accumulated information&#160;&#160;·&#160;&#160;Layer 7, axiom-clean</text>
 
   <!-- LEFT: base path gamma, the abelian lift, holonomy displacement, path-composition -->
   <!-- base path -->
   <path d="M40,210 C120,150 200,250 280,180 C330,140 380,200 430,150" fill="none" stroke="#30363d" stroke-width="2.5"/>
   <!-- accumulated phase region under the path: the integral the Wilson line records -->
   <path d="M40,210 C120,150 200,250 280,180 C330,140 380,200 430,150 L430,235 L40,235 Z" fill="url(#phase674)"/>
-  <text x="150" y="228" fill="#3fb950" font-size="10" opacity="0.8">&#8747; a&#160;&#160;(accumulated phase)</text>
+  <text x="150" y="220" fill="#3fb950" font-size="10" opacity="0.8">&#8747; a&#160;&#160;(accumulated phase)</text>
 
   <!-- split points a, b, c : path-composition cocycle hol(a,b)+hol(b,c)=hol(a,c) -->
   <g>

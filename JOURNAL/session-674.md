@@ -142,3 +142,88 @@ contribution is the operator *core*, not the full bound, and said so; the
 published validation-as-proof manuscript was left intact (its methodology claims
 remain accurate and are now further instantiated), with this work recorded in the
 roadmap doc instead.
+
+---
+
+## Continuation (post-`/clear` loop iteration) — charter Layer-7 abelian holonomy
+
+After a `/clear` + `make loop-start`, a second loop iteration ran in the same
+session 674. (Git note for the record: the `.lean` from this iteration was swept
+into commit `549fcdd08` by the loop's per-iteration committer over the shared
+working tree — the holonomy code is committed and build-clean despite that
+commit's validation-physics message.)
+
+### #1-target due-diligence — `Wightman_massGap_implies_OS_massGap`
+
+The fresh briefing ranked `Wightman_massGap_implies_OS_massGap`
+(`Reconstruction.lean:1904`) #1 — never genuinely attempted, the same ranker that
+kept re-surfacing the `haagKastler` phantom. Per the briefing's own warning ("the
+fresh ranking is exactly when a phantom would hide"), I statement-verified before
+swinging. It is a **verified gameable bare existential**: the conclusion
+`∃ os : OSTheory, os.hasMassGap Δ` is closable by `trivialOSTheory` (zero kernel
+`K = 0`) from `0 < Δ` *alone* — `_qft`/`_hqft` are dead hypotheses. The file's own
+2026-06-11 audit already reverted that `trivialOSTheory` close and preserved the
+`sorry`; re-closing is fraud per the Physical Realism Principle. I ran the genuine
+never-give-up attempt (the 19-tactic `brute-prove.py` sweep — all ✗, as designed:
+no automation constructs the witness) plus a genuine decomposition of the honest
+proof chain, and logged a four-part POSTMORTEM. **Named referent:** an in-house
+`WickRotation` module — analytically continue the Wightman two-point function into
+the forward tube (Streater–Wightman §2.4) and match the continued decay rate to
+the spectral gap Δ (distributional analytic continuation + the tube theorem;
+charter Layer-9-adjacent, multi-session). Verdict: statement-level blocker, **not**
+an attackable one-session sorry. The ranker surfaced a shadow, not a win — the
+answer to the briefing's "one question worth holding."
+
+### What we proved — abelian holonomy + cocycle patching (s673 carry-forward #8)
+
+The attackable pool is dry (every open sorry is a verified statement-blocker or a
+multi-session charter build), so the honest move is charter construction beside the
+walls — the s673 "third door." I extended the abelian horizontal-lift vein
+(`HorizontalLiftPicard.lean`) with the **equivariant-patching layer**, all
+axiom-clean (`#print axioms` = `[propext, Classical.choice, Quot.sound]`) and
+`assert_no_sorry`-guarded:
+
+- `holonomy s t := ∫ₛᵗ liftField` — the abelian `U(1)` **Wilson-line displacement**,
+  the explicit primitive of abelian parallel transport.
+- `holonomy_add_adjacent` — the **path-composition cocycle**: `hol(a,b)+hol(b,c)=hol(a,c)`,
+  parallel-transport functoriality, via `intervalIntegral.integral_add_adjacent_intervals`.
+- `abelianHorizontalLift_eq_holonomy` — **canonical form of every solution**:
+  any lift on `[0,1]` equals `g 0 + hol(0,·)`, proved by identifying it with the FTC
+  witness through `abelianHorizontalLift_unique`.
+- `transitionHolonomy` + `transitionHolonomy_cocycle` — the **Čech 1-cocycle** on a
+  triple overlap, `θ₁₂+θ₂₃+θ₃₁ = 0`; being a difference of the 0-cochain `D ↦ hol_D`,
+  it is an explicit **coboundary** — so the abelian lifts patch with no holonomy
+  obstruction.
+- `abelianLift_transition_law` — **equivariant patching across two trivializations**:
+  two lifts over a common base path differ by the initial offset plus the transition
+  holonomy.
+
+Also made the whole file lint-clean (three pre-existing goal-changing `show`
+tactics → term-mode / `simp` / `change`-free idioms). Full `lake build` green
+(8614 jobs, "All linting checks passed!").
+
+### The insight
+
+The abelian lift's explicit closed form (the Wilson line `g = g₀ − ∫a`) makes
+*both* structural laws elementary: path-composition is interval-integral
+additivity, transition patching is uniqueness-backed canonical-form plus `abel`.
+The Čech cocycle is automatically a *coboundary* precisely **because** abelian
+parallel transport has a global primitive — the same reason the abelian case needs
+no Picard–Lindelöf where the non-abelian (Yang–Mills) case does. Physically: for a
+`U(1)` (electromagnetic) gauge field the Wilson line is the whole story, and there
+is no obstruction to a global gauge; the holonomy obstruction that makes Yang–Mills
+hard lives entirely in the non-abelian commutator.
+
+### Literature (continuation)
+
+- S. Kobayashi & K. Nomizu, *Foundations of Differential Geometry*, Vol. I, §II.3–4
+  (holonomy of a linear connection; the abelian / reducible case).
+- M. Nakahara, *Geometry, Topology and Physics*, §10.5 — the `U(1)` Wilson line
+  `g = exp(−∮A)` and the gauge transformation `A ↦ A + dλ`.
+- R. Bott & L. W. Tu, *Differential Forms in Algebraic Topology* (1982), Ch. II —
+  the Čech–de Rham correspondence (transition cochains, cocycle/coboundary) that the
+  `transitionHolonomy` lemmas instantiate at the holonomy level.
+- K. Osterwalder & R. Schrader, Commun. Math. Phys. **42** (1975), Thm 3.1, and
+  R. Streater & A. Wightman, *PCT, Spin and Statistics*, §2.4 — the Wick-rotation
+  construction named as the genuine content of the open
+  `Wightman_massGap_implies_OS_massGap`.
