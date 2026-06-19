@@ -62,8 +62,11 @@ git_add_tracked() {
     done
 
     # 3. Stage new files in tracked directories
+    # NOTE (s671): keep this list in sync with the "session-owned" keep-list in
+    # the end-session.sh foreign-staged-entries guard — Papers/ and META/ were
+    # added so new files there auto-stage (no manual git add → no foreign-guard drop).
     local tracked_dirs=(PhysProof/ JOURNAL/ scripts/ dashboard/ dashboard-v2/
-                        docs/ tests/ .claude/sessions/ .devlog/)
+                        docs/ tests/ Papers/ META/ .claude/sessions/ .devlog/)
     for d in "${tracked_dirs[@]}"; do
         [ -d "$PROJECT_DIR/$d" ] && git add "$PROJECT_DIR/$d" 2>/dev/null || true
     done

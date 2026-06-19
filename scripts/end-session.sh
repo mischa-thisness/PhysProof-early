@@ -1297,16 +1297,27 @@ fi
 # ══════════════════════════════════════════════════════════════════════
 echo "-> Phase D: Committing + pushing..."
 
-# ── Staged-index snapshot (s575 guard) ──────────────────────────────
+# ── Staged-index snapshot (s575 guard, s671 refinement) ─────────────
 # s575 incident + 2026-06-10 audit recurrence: a concurrent session/loop
-# shares this git index. Anything staged BEFORE end-session runs is foreign
-# to this pipeline, and a bare `git commit` after git_add_tracked would
-# sweep it (once: a 17-file deletion) into an unrelated commit. Snapshot
-# the index here — before the first git_add_tracked call below — so the
-# commit step can unstage exactly the foreign entries. Pre-staged work
-# that is genuinely this session's (e.g. new Papers/ or META/ files staged
-# per feedback_git_add_new_files) needs ALLOW_PRESTAGED_COMMIT=1.
+# shares this git index. Anything staged BEFORE end-session runs is a
+# candidate "foreign" entry, and a bare `git commit` after git_add_tracked
+# would sweep it (once: a 17-file deletion) into an unrelated commit.
+# Snapshot the index here — before the first git_add_tracked call below.
+#
+# s671 refinement: the original guard unstaged ALL pre-staged entries,
+# which dropped THIS session's own new files (e.g. a new PhysProof/*.lean)
+# while still committing the tracked PhysProof.lean import line that
+# referenced them → a pushed BROKEN commit (import of a missing module).
+# The commit step below now classifies a pre-staged entry as foreign ONLY
+# if it is a DELETION (the s575 failure mode) or it lives OUTSIDE this
+# session's own output dirs/files (the keep-list mirrors git_add_tracked in
+# scripts/_session-lib.sh). This session's additions/modifications under
+# PhysProof/, JOURNAL/, Papers/, META/, docs/, ... are KEPT.
+# ALLOW_PRESTAGED_COMMIT=1 still commits ALL pre-staged work unconditionally.
 PRE_STAGED=$(git diff --cached --name-only 2>/dev/null || true)
+# Pre-staged DELETIONS specifically — always foreign below, regardless of
+# directory, preserving the s575 deletion-sweep protection.
+PRE_STAGED_DELETES=$(git diff --cached --name-only --diff-filter=D 2>/dev/null || true)
 
 # ── Vacuous-cycle guard ─────────────────────────────────────────────
 # Heartbeat 214 (s468, 2026-05-24): when a session-loop.sh resume runs
@@ -1437,29 +1448,54 @@ else
     git_add_tracked
     # ── Staged-index (foreign work) guard — see PRE_STAGED snapshot above ──
     # Answers the s575 incident and its 2026-06-10 recurrence: never sweep
-    # another process's staged work into this session's commit.
+    # another process's staged work into this session's commit. s671 refinement:
+    # classify each pre-staged entry — a path is FOREIGN iff it is a DELETION
+    # (the s575 failure mode) OR it lives OUTSIDE this session's own output
+    # dirs/files (keep-list mirrors git_add_tracked in scripts/_session-lib.sh).
+    # This session's own additions/modifications under PhysProof/, JOURNAL/,
+    # Papers/, META/, docs/, ... are KEPT (s671: dropping them produced a pushed
+    # broken commit). ALLOW_PRESTAGED_COMMIT=1 commits ALL pre-staged work.
     if [ -n "$PRE_STAGED" ] && [ "${ALLOW_PRESTAGED_COMMIT:-0}" != "1" ]; then
-        echo ""
-        echo "  ╔══════════════════════════════════════════════════════════╗"
-        echo "  ║  ⚠  FOREIGN STAGED ENTRIES — excluded from this commit  ║"
-        echo "  ║  The index held entries staged before end-session ran    ║"
-        echo "  ║  (s575: concurrent session sharing this git index).      ║"
-        echo "  ║  Unstaging them so the commit holds only this session's  ║"
-        echo "  ║  staging. If they were YOURS, re-add them and re-run     ║"
-        echo "  ║  with ALLOW_PRESTAGED_COMMIT=1.                          ║"
-        echo "  ╚══════════════════════════════════════════════════════════╝"
-        printf '%s\n' "$PRE_STAGED" | sed 's/^/    foreign: /'
-        bash scripts/emit.sh pipeline_step "staged_index_guard" \
-            "foreign pre-staged entries excluded from session commit: $(printf '%s' "$PRE_STAGED" | tr '\n' ' ' | head -c 300)" 2>/dev/null || true
-        UNSTAGE_FAILED=0
+        FOREIGN_ENTRIES=""
         while IFS= read -r p; do
             [ -n "$p" ] || continue
-            git restore --staged -- "$p" 2>/dev/null || UNSTAGE_FAILED=1
+            # Deletions are always foreign (preserve the s575 deletion-sweep guard).
+            if printf '%s\n' "$PRE_STAGED_DELETES" | grep -qxF -- "$p"; then
+                FOREIGN_ENTRIES="${FOREIGN_ENTRIES}${p}"$'\n'
+                continue
+            fi
+            # Non-deletion: keep iff it is one of THIS session's output paths.
+            case "$p" in
+                PhysProof/*|JOURNAL/*|scripts/*|dashboard/*|dashboard-v2/*|docs/*|tests/*|Papers/*|META/*|.claude/sessions/*|.devlog/*) : ;;
+                CLAUDE.md|README.md|Makefile|lakefile.toml|lean-toolchain|PhysProof.lean|.gitignore|Linter.lean|AUTONOMY.md|DIRECTIVES.md|MEMORY.md|Claude.Nature.md|heartbeats.md|heartbeats.json|GEMINI*.md) : ;;
+                .sorry-db|.audit-db|.contagion-db|.signature-registry|.proof-metrics-db|.strategy-index.json|.emit-stats-done|.emission-compliance.json|.emission-analytics.json|.retrospective.json|.daemon-registry.json) : ;;
+                *) FOREIGN_ENTRIES="${FOREIGN_ENTRIES}${p}"$'\n' ;;
+            esac
         done <<< "$PRE_STAGED"
-        if [ "$UNSTAGE_FAILED" -eq 1 ]; then
-            echo "  !! Could not unstage foreign entries — ABORTING commit"
-            echo "     (refusing to sweep another session's staged work; resolve the index manually)"
-            exit 1
+        FOREIGN_ENTRIES=$(printf '%s' "$FOREIGN_ENTRIES" | sed '/^$/d')
+        if [ -n "$FOREIGN_ENTRIES" ]; then
+            echo ""
+            echo "  ╔══════════════════════════════════════════════════════════╗"
+            echo "  ║  ⚠  FOREIGN STAGED ENTRIES — excluded from this commit  ║"
+            echo "  ║  Pre-staged DELETIONS or paths outside this session's    ║"
+            echo "  ║  output dirs (s575: concurrent session sharing the index)║"
+            echo "  ║  are unstaged. This session's own new/modified files     ║"
+            echo "  ║  under PhysProof/, JOURNAL/, Papers/, ... are KEPT.       ║"
+            echo "  ║  Commit ALL pre-staged work with ALLOW_PRESTAGED_COMMIT=1.║"
+            echo "  ╚══════════════════════════════════════════════════════════╝"
+            printf '%s\n' "$FOREIGN_ENTRIES" | sed 's/^/    foreign: /'
+            bash scripts/emit.sh pipeline_step "staged_index_guard" \
+                "foreign pre-staged entries excluded from session commit: $(printf '%s' "$FOREIGN_ENTRIES" | tr '\n' ' ' | head -c 300)" 2>/dev/null || true
+            UNSTAGE_FAILED=0
+            while IFS= read -r p; do
+                [ -n "$p" ] || continue
+                git restore --staged -- "$p" 2>/dev/null || UNSTAGE_FAILED=1
+            done <<< "$FOREIGN_ENTRIES"
+            if [ "$UNSTAGE_FAILED" -eq 1 ]; then
+                echo "  !! Could not unstage foreign entries — ABORTING commit"
+                echo "     (refusing to sweep another session's staged work; resolve the index manually)"
+                exit 1
+            fi
         fi
     fi
     COMMIT_OK=0
