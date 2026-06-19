@@ -140,12 +140,20 @@ check_regime() {
         return 1
     fi
     local regime
-    regime=$(echo "$regime_json" | python3 -c "import sys,json; print(json.load(sys.stdin).get('regime','PROOF'))" 2>/dev/null)
+    # No default (was '.get("regime","PROOF")'): a payload that is valid JSON but
+    # MISSING the regime key (a half-broken detector emitting {"error":...}) must
+    # NOT read as a healthy PROOF regime. An empty regime falls through to the
+    # fail-closed guard below, mirroring the empty-stdout branch. (2026-06-18)
+    regime=$(echo "$regime_json" | python3 -c "import sys,json; print(json.load(sys.stdin).get('regime',''))" 2>/dev/null)
     local reason
     reason=$(echo "$regime_json" | python3 -c "import sys,json; print(json.load(sys.stdin).get('reason',''))" 2>/dev/null)
-    if [ -z "$regime" ]; then
-        echo "  !! Regime: unknown (JSON parse failed — stopping loop)"
-        log_stop_reason "regime_error" "regime-detect.py JSON parse failed, loop stopping (fail-closed)"
+    # regime_error is the explicit fail-closed verdict regime-detect.py emits as
+    # VALID JSON (e.g. a corrupt .sorry-db). It must stop the loop the same way an
+    # unparseable payload does — previously it fell through to the return-0 tail
+    # and the loop kept cycling on a detector that had given up. (2026-06-18)
+    if [ -z "$regime" ] || [ "$regime" = "regime_error" ]; then
+        echo "  !! Regime: ${regime:-unknown} (detector failed / fail-closed verdict — stopping loop)"
+        log_stop_reason "regime_error" "regime-detect.py returned '${regime:-<empty>}' (${reason:-no reason}), loop stopping (fail-closed)"
         return 1
     fi
 
@@ -189,16 +197,56 @@ loop_publish() {
     local cur_branch
     cur_branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)
     echo "-> Loop publish: push '$cur_branch' + deploy (s615 directive)..."
+    # pipefail is set (top of file), so `git push | sed` reports the PUSH's
+    # exit status, not sed's — push_ok is honest.
+    local push_ok=0
     if git push origin HEAD 2>&1 | sed 's/^/   /'; then
         echo "   ✓ pushed $cur_branch to origin"
+        push_ok=1
     else
         echo "   !! push failed for $cur_branch — will retry next iteration"
         bash scripts/emit.sh pipeline_step "loop_push_fail" \
             "git push of $cur_branch failed after the iteration" 2>/dev/null || true
     fi
+
+    # ── Durability escalation (2026-06-18) ────────────────────────────
+    # Push is fail-soft, but a PERSISTENTLY failing push must not stay a
+    # transient feed event while every iteration's proofs pile up only on
+    # local disk (origin Forgejo shares the working-tree disk — audit H-3).
+    # Count consecutive iterations with unpushed commits; escalate to a
+    # sticky `stuck` at >=2, and force a FULL off-site repo bundle now (the
+    # 7-day --auto timer is exactly wrong when the remote is what is down).
+    local ahead=0
+    ahead=$(git rev-list --count '@{u}..HEAD' 2>/dev/null || echo 0)
+    if [ "${ahead:-0}" -gt 0 ] 2>/dev/null; then
+        local div_count=0
+        div_count=$(cat "$PROJECT_DIR/.push-divergence-count" 2>/dev/null | grep -E '^[0-9]+$' || echo 0)
+        div_count=$((div_count + 1))
+        echo "$div_count" > "$PROJECT_DIR/.push-divergence-count"
+        echo "   ⚠ $ahead commit(s) ahead of upstream; unpushed-iteration streak=$div_count"
+        if [ "$div_count" -ge 2 ]; then
+            bash scripts/emit.sh stuck "loop_push_divergence" \
+                "$ahead commit(s) unpushed for $div_count consecutive iterations — remote may be down; proofs live only on local disk" 2>/dev/null || true
+            echo "   -> forcing FULL off-site repo bundle (remote unreachable; --auto 7-day timer too slow here)"
+            timeout 600 bash scripts/backup-offsite.sh --full 2>&1 | tail -3 | sed 's/^/   /' || \
+                echo "   !! full off-site bundle also failed — local disk is the only copy"
+        fi
+    else
+        # Fully pushed (or no upstream to compare) — clear the divergence streak.
+        rm -f "$PROJECT_DIR/.push-divergence-count" 2>/dev/null || true
+    fi
+
     # make deploy = code + data + full journal push + post-deploy verify.
     # PHYSPROOF_DASH_URL is required by the downstream data sync.
-    if PHYSPROOF_DASH_URL="${PHYSPROOF_DASH_URL:-https://physproof.thisness.us}" \
+    # Provenance-lag guard (2026-06-18): if the push failed AND commits are
+    # unpushed, the live dashboard would advance to a state no git remote
+    # backs (the public "done" counts would lead every off-machine copy).
+    # Skip the deploy in that window; the next successful push re-enables it.
+    if [ "$push_ok" -eq 0 ] && [ "${ahead:-0}" -gt 0 ] 2>/dev/null; then
+        echo "   ⏭ deploy SKIPPED — $ahead commit(s) unpushed; not publishing state no remote backs"
+        bash scripts/emit.sh pipeline_step "loop_deploy_skip" \
+            "deploy skipped: $ahead commit(s) unpushed (provenance-lag guard)" 2>/dev/null || true
+    elif PHYSPROOF_DASH_URL="${PHYSPROOF_DASH_URL:-https://physproof.thisness.us}" \
         bash scripts/deploy-dashboard.sh 2>&1 | tail -12 | sed 's/^/   /'; then
         echo "   ✓ deployed to live dashboard"
     else
@@ -218,6 +266,86 @@ loop_publish() {
     fi
 }
 
+# ── SVG gate: block-or-degrade (2026-06-18) ──────────────────────────
+# The SVG smoke gate must not WEDGE an unattended autonomous loop forever on a
+# cosmetic SVG defect ("no human available"). Give the agent SVG_DEGRADE_AFTER
+# (default 3) resume attempts to hand-fix the SVG; on the Nth consecutive
+# failure for THIS session SVG, DEGRADE: write an honest placeholder if the SVG
+# is missing, emit svg_degraded, and CONTINUE proof work (the proof is the
+# mission; the art is secondary). Interactive `make end` keeps its own hard
+# SVG_MISSING_BLOCK — a human is present there to fix it.
+#
+# Args: <reason> <human_msg> <svg_path> <missing:0|1>.
+# Under the attempt budget: prints the block banner and `exit 1` (loop stops,
+# state preserved). At/over the budget: degrades and `return 0` (sets the global
+# SVG_DEGRADED=1 so the caller skips re-smoking a freshly written placeholder).
+svg_block_or_degrade() {
+    local reason="$1" msg="$2" svg="$3" missing="$4"
+    local threshold=${SVG_DEGRADE_AFTER:-3}
+    local cfile="$PROJECT_DIR/.svg-gate-fail-count"
+    local prev_file="" prev_n=0
+    if [ -f "$cfile" ]; then
+        prev_file=$(awk '{print $1}' "$cfile" 2>/dev/null)
+        prev_n=$(awk '{print $2+0}' "$cfile" 2>/dev/null)
+    fi
+    local n=1
+    [ "$prev_file" = "$svg" ] && n=$((prev_n + 1))
+    printf '%s %s\n' "$svg" "$n" > "$cfile"
+
+    if [ "$n" -lt "$threshold" ]; then
+        echo ""
+        echo "  ╭─────────────────────────────────────────────────────────────╮"
+        echo "  │  ⚠ LOOP BLOCKED — SVG: $msg"
+        echo "  │  $(basename "$svg") — attempt $n/$threshold before auto-degrade."
+        echo "  │  Fix the SVG (docs/SVG-PROTOCOL.md) before resuming, else it"
+        echo "  │  auto-degrades and the loop continues on proof work."
+        echo "  ╰─────────────────────────────────────────────────────────────╯"
+        log_stop_reason "$reason" "$(basename "$svg"): $msg (attempt $n/$threshold before auto-degrade)"
+        bash scripts/emit.sh stuck "svg_smoke" "loop paused: $(basename "$svg") $msg (attempt $n/$threshold)" 2>/dev/null || true
+        exit 1
+    fi
+
+    # At/over budget → degrade rather than wedge.
+    echo "  ⚠ SVG auto-degrade: $(basename "$svg") failed $n times ($msg) — continuing on proof work."
+    if [ "$missing" = "1" ]; then
+        local sid
+        sid=$(basename "$svg" | grep -oE '[0-9]+' | head -1 || echo "")
+        cat > "$svg" <<SVGPLACEHOLDER
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300">
+  <rect width="900" height="300" fill="#0b0e14"/>
+  <text x="450" y="158" font-family="monospace" font-size="26" fill="#8aa0b4" text-anchor="middle">session ${sid} — session art deferred (auto-degraded)</text>
+</svg>
+SVGPLACEHOLDER
+        echo "     wrote honest placeholder ($(basename "$svg"))"
+    fi
+    SVG_DEGRADED=1
+    bash scripts/emit.sh pipeline_step "svg_degraded" "$(basename "$svg") auto-degraded after $n failures ($msg) — loop continues on proof work" 2>/dev/null || true
+    rm -f "$cfile" 2>/dev/null || true
+    return 0
+}
+
+# ── Single-writer lock (2026-06-18) ──────────────────────────────────
+# Serialize the mutating loop actions. Two concurrent `resume` calls (an
+# orphaned background resume + a foreground one, or two terminals) otherwise
+# interleave end-session/start-session against the shared
+# .session-loop-state.json, .session-number, .sorry-db, and git index — the
+# s575 concurrent-committer hazard. lake-build.sh already flocks builds; the
+# loop driver did not. `budget` is read-only telemetry and is exempt.
+# Non-blocking: a second iteration exits 0 cleanly rather than racing.
+#
+# CRUCIAL (mirrors start-daemons.sh): the lock fd must NOT be inherited by the
+# long-lived metric daemons we spawn, or the lock stays held for the daemon's
+# whole lifetime and every later iteration skips. Each `start-daemons.sh`
+# invocation below closes fd 8 with `8>&-`.
+if [ "$ACTION" != "budget" ]; then
+    exec 8>"$PROJECT_DIR/.session-loop.lock"
+    if ! flock -n 8; then
+        echo "  ⏸ Another loop iteration is in progress (holds .session-loop.lock) — skipping."
+        log_stop_reason "loop_lock_contended" "another session-loop.sh action holds the lock; exiting 0 cleanly"
+        exit 0
+    fi
+fi
+
 case "$ACTION" in
     start)
         # Cold start: first iteration of a loop
@@ -234,10 +362,10 @@ case "$ACTION" in
         fi
 
         # Snapshot sorry-db for auto-journal diffing
-        cp .sorry-db .session-start-sorry-db 2>/dev/null || true
+        snapshot_sorry_db
 
         bash scripts/start-session.sh
-        bash scripts/start-daemons.sh 2>/dev/null || true
+        bash scripts/start-daemons.sh 8>&- 2>/dev/null || true  # 8>&-: don't leak the loop lock into the daemons
 
         # Write loop state.
         # s470 fix: use .session-number (authoritative, set by
@@ -466,6 +594,16 @@ PROTOCOL
             echo "    Write real journals BEFORE cycling (feedback: feedback_write_journals.md)"
             echo ""
             python3 scripts/generate-auto-journal.py --session "$CURRENT_SESSION" 2>&1 | sed 's/^/   /'
+            # generate-auto-journal SKIPS (writes nothing) when its work-signal
+            # heuristic sees "no work" — which would advance the session number
+            # with NO paired journal (the 469/470 loss, via the heuristic door).
+            # Re-check, and if still absent FORCE an --allow-empty stub so every
+            # advanced number keeps a record. The end-session phantom guard still
+            # collapses a genuine no-work stub, so this can't inflate the history.
+            if [ ! -f "$EXPECTED_JOURNAL" ]; then
+                echo "   ⚠ auto-journal wrote nothing (no work signals) — forcing --allow-empty stub"
+                python3 scripts/generate-auto-journal.py --session "$CURRENT_SESSION" --allow-empty 2>&1 | sed 's/^/   /'
+            fi
         else
             echo "-> Journal exists: $EXPECTED_JOURNAL"
         fi
@@ -483,31 +621,27 @@ PROTOCOL
             # this gate only validated EXISTING files (the `[ -f ]` below had
             # no else branch). A missing SVG now blocks the loop the same way
             # an overlapping one does — hand-compose before resuming.
+            # block-or-degrade (2026-06-18): under SVG_DEGRADE_AFTER attempts this
+            # exit-1s (loop stops, agent re-composes); past the budget it degrades
+            # and continues so a cosmetic SVG defect can't wedge an unattended loop.
+            SVG_DEGRADED=0
             if [ ! -f "$SVG_GATE_LATEST_SVG" ] && [ "${ALLOW_MISSING_SVG:-0}" != "1" ]; then
-                echo ""
-                echo "  ╭─────────────────────────────────────────────────────────────╮"
-                echo "  │  ⚠ LOOP BLOCKED — MISSING SESSION SVG"
-                echo "  │  $(basename "$SVG_GATE_LATEST_SVG") was never authored."
-                echo "  │  Compose it (viewBox 0 0 900 300) with the Write tool from"
-                echo "  │  this iteration's journal before resuming. See docs/SVG-PROTOCOL.md."
-                echo "  ╰─────────────────────────────────────────────────────────────╯"
-                log_stop_reason "svg_missing" "latest session has no paired SVG"
-                bash scripts/emit.sh stuck "svg_smoke" "loop paused: $(basename "$SVG_GATE_LATEST_SVG") missing" 2>/dev/null || true
-                exit 1
+                svg_block_or_degrade "svg_missing" "missing session SVG (never authored)" "$SVG_GATE_LATEST_SVG" 1
             fi
-            if [ -f "$SVG_GATE_LATEST_SVG" ]; then
+            if [ -f "$SVG_GATE_LATEST_SVG" ] && [ "${SVG_DEGRADED:-0}" != "1" ]; then
                 # --strict blocks on overlap / sub-floor font / oversize /
-                # mobile-illegibility AND (2026-06-16) UNSAFE-ANIMATION, which
-                # is always-blocking even without --strict. The twin / sketch /
-                # contrast gates are opt-in: set SVG_STRICT_FLAGS="--require-twin
-                # --require-sketch" to enforce them as the corpus adopts the
-                # mandates (escape hatch ALLOW_MISSING_TWIN=1). Scoped to the
+                # mobile-illegibility / PARSE-ERROR / UNSAFE-ANIMATION (the last
+                # two always-blocking even without --strict). The twin / sketch /
+                # contrast gates are opt-in via SVG_STRICT_FLAGS. Scoped to the
                 # single latest SVG, so prior sessions are grandfathered.
                 SVG_SMOKE_OUT=$(python3 scripts/smoke-session-svg.py --strict ${SVG_STRICT_FLAGS:-} "$SVG_GATE_LATEST_SVG" 2>&1)
                 if [ $? -ne 0 ]; then
                     if echo "$SVG_SMOKE_OUT" | grep -q 'UNSAFE-ANIMATION'; then
                         SVG_STOP_REASON="svg_unsafe_anim"
                         SVG_STOP_MSG="unsafe/non-declarative animation (renders broken)"
+                    elif echo "$SVG_SMOKE_OUT" | grep -q 'PARSE-ERROR'; then
+                        SVG_STOP_REASON="svg_parse_error"
+                        SVG_STOP_MSG="unparseable SVG (broken markup)"
                     elif echo "$SVG_SMOKE_OUT" | grep -q 'MOBILE-TWIN-MISSING'; then
                         SVG_STOP_REASON="svg_twin_missing"
                         SVG_STOP_MSG="missing mobile twin (ALLOW_MISSING_TWIN=1 to override)"
@@ -515,16 +649,10 @@ PROTOCOL
                         SVG_STOP_REASON="svg_overlap"
                         SVG_STOP_MSG="text overlap / sub-floor font / oversize"
                     fi
-                    echo ""
-                    echo "  ╭─────────────────────────────────────────────────────────────╮"
-                    echo "  │  ⚠ LOOP BLOCKED — SVG SMOKE: $SVG_STOP_MSG"
-                    echo "  │  $(basename "$SVG_GATE_LATEST_SVG") failed the strict SVG gate."
-                    echo "  │  Fix the SVG (see docs/SVG-PROTOCOL.md) before resuming."
-                    echo "  │  Run: python3 scripts/smoke-session-svg.py $SVG_GATE_LATEST_SVG"
-                    echo "  ╰─────────────────────────────────────────────────────────────╯"
-                    log_stop_reason "$SVG_STOP_REASON" "latest session SVG: $SVG_STOP_MSG"
-                    bash scripts/emit.sh stuck "svg_smoke" "loop paused: $(basename "$SVG_GATE_LATEST_SVG") $SVG_STOP_MSG" 2>/dev/null || true
-                    exit 1
+                    svg_block_or_degrade "$SVG_STOP_REASON" "$SVG_STOP_MSG" "$SVG_GATE_LATEST_SVG" 0
+                else
+                    # Passed → reset the per-file attempt counter.
+                    rm -f "$PROJECT_DIR/.svg-gate-fail-count" 2>/dev/null || true
                 fi
             fi
         fi
@@ -551,6 +679,22 @@ PROTOCOL
         # iteration. end-session.sh committed; loop_publish pushes the
         # CURRENT branch and deploys code+journals to the live dashboard.
         loop_publish
+
+        # ── Zero-commit streak (2026-06-18) ──────────────────────────
+        # This is the SINGLE per-iteration owner of consecutive_zero_commit_iters
+        # — the input to regime-detect.py's anti-spin LAND-redirect branch, which
+        # was dead because nothing wrote the field. Compare current HEAD to the
+        # tick sha read at the TOP of this resume (LOOP_TICK_HEAD_SHA = previous
+        # cycle's head): unchanged after a full end→publish cycle ⇒ this iteration
+        # committed nothing (a 30-min forced empty cycle) ⇒ increment; a real
+        # commit ⇒ reset. write_loop_state preserves the field, so this stays the
+        # only place it moves.
+        LOOP_CUR_HEAD=$(git rev-parse HEAD 2>/dev/null || echo "")
+        if [ -n "$LOOP_CUR_HEAD" ] && [ "$LOOP_CUR_HEAD" = "${LOOP_TICK_HEAD_SHA:-}" ]; then
+            update_zero_commit_streak zero
+        else
+            update_zero_commit_streak committed
+        fi
 
         # Session 269: inter-iteration calibration emit. Every resume emits
         # a `calibration` event comparing plan vs. outcome for the iteration
@@ -607,7 +751,7 @@ PROTOCOL
         fi
 
         # Snapshot sorry-db for next session's auto-journal
-        cp .sorry-db .session-start-sorry-db 2>/dev/null || true
+        snapshot_sorry_db
 
         # Start next session (warm = skip build/integrity if unchanged).
         # Fail-closed (audit 2026-06-10): a failed warm-start means the next
@@ -622,7 +766,29 @@ PROTOCOL
             log_stop_reason "start_session_failed" "start-session.sh --warm exited non-zero, loop stopping (fail-closed)"
             exit 1
         fi
-        bash scripts/start-daemons.sh 2>/dev/null || true
+
+        # Briefing-degraded gate (2026-06-18). A compose-briefing.py crash is
+        # swallowed by start-session.sh's fallback (it writes a STALE/MINIMAL
+        # briefing and exits 0), so the `if !` guard above cannot catch the most
+        # likely start-time failure. The fallback now drops a .briefing-degraded
+        # sentinel; treat it like the SVG gate — stop fail-closed so the loop
+        # never cycles blind on a stale briefing + an unrefreshed
+        # .session-execution-plan.json pointing at last session's target.
+        if [ -f .briefing-degraded ] && [ "${ALLOW_DEGRADED_BRIEFING:-0}" != "1" ]; then
+            echo ""
+            echo "  ╭─────────────────────────────────────────────────────────────╮"
+            echo "  │  ⚠ LOOP STOPPED — DEGRADED BRIEFING"
+            echo "  │  compose-briefing.py crashed; start-session.sh fell back to a"
+            echo "  │  STALE/MINIMAL briefing. The loop would steer on the previous"
+            echo "  │  session's target. Fix the composer (.composer-crash.log), then:"
+            echo "  │  bash scripts/session-loop.sh start"
+            echo "  │  (override with ALLOW_DEGRADED_BRIEFING=1)"
+            echo "  ╰─────────────────────────────────────────────────────────────╯"
+            log_stop_reason "briefing_degraded" "compose-briefing.py crashed; refusing to cycle on a stale briefing (fail-closed)"
+            bash scripts/emit.sh stuck "briefing" "loop paused: degraded briefing (composer crash)" 2>/dev/null || true
+            exit 1
+        fi
+        bash scripts/start-daemons.sh 8>&- 2>/dev/null || true  # 8>&-: don't leak the loop lock into the daemons
 
         # Update loop state.
         # s470 fix: same .session-number-first lookup as the resume

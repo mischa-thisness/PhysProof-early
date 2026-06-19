@@ -371,8 +371,24 @@ with open(sys.argv[2], 'w') as out:
     # Session vitals
     "$0" --vitals
 
-    # Mark stats as emitted
-    date -Iseconds > "$PROJECT_DIR/.emit-stats-done"
+    # Mark stats as emitted — ONLY if the dashboard is actually reachable
+    # (2026-06-18). Previously this stamp advanced unconditionally even when
+    # PHYSPROOF_DASH_URL was unset or every push failed, so the freshness
+    # watchdog read "delivered" on a fully push-broken daemon and never
+    # self-healed a stale live header. Decouple liveness (process alive) from
+    # delivery (dashboard reachable): if a URL is configured, probe it and stamp
+    # only on a 2xx/3xx; with no URL configured keep the old behavior (nothing
+    # to deliver to, so process-liveness is the only meaningful signal).
+    if [ -n "$DASH_URL" ]; then
+        STATS_HTTP=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "$DASH_URL/api/events" 2>/dev/null || echo 000)
+        if [ "${STATS_HTTP:-000}" -ge 200 ] 2>/dev/null && [ "${STATS_HTTP:-000}" -lt 400 ] 2>/dev/null; then
+            date -Iseconds > "$PROJECT_DIR/.emit-stats-done"
+        else
+            echo "emit.sh --stats: dashboard unreachable (HTTP ${STATS_HTTP}); NOT advancing .emit-stats-done so the freshness watchdog can detect the delivery gap." >&2
+        fi
+    else
+        date -Iseconds > "$PROJECT_DIR/.emit-stats-done"
+    fi
     exit 0
     ;;
 

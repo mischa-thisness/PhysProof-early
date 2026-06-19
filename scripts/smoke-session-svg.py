@@ -952,6 +952,7 @@ def main():
     overlap_count = band_count = font_count = oversize_count = mobile_count = 0
     twin_count = badge_count = caption_count = sketch_count = 0
     dup_count = contrast_count = anim_safe_count = anim_perf_count = 0
+    parse_error_count = 0
     for p in paths:
         path = Path(p)
         if not path.exists():
@@ -995,6 +996,8 @@ def main():
                     contrast_count += 1
                 elif 'UNSAFE-ANIMATION' in f:
                     anim_safe_count += 1
+                elif 'PARSE-ERROR' in f:
+                    parse_error_count += 1
                 elif 'ANIM-OVERBUDGET' in f:
                     anim_perf_count += 1
             if not counts_only:
@@ -1022,11 +1025,14 @@ def main():
             f"(overlap={overlap_count} band={band_count} font={font_count}{extra})"
         )
 
-    # UNSAFE-ANIMATION is ALWAYS blocking (broken/unsafe markup, like a parse
-    # error). Other strict blocks: collisions, sub-floor text, oversize strips,
-    # illegible mobile variants — plus the opt-in --require-* gates. Band-gutter,
-    # honesty-badge, caption, dup, contrast, anim-perf stay advisory.
-    blocking = anim_safe_count
+    # UNSAFE-ANIMATION and PARSE-ERROR are ALWAYS blocking (broken/unsafe markup):
+    # a session canvas that cannot be parsed is at least as broken as one with
+    # unsafe animation, and previously shipped as "clean" because PARSE-ERROR was
+    # emitted as a finding but never counted (2026-06-18). Other strict blocks:
+    # collisions, sub-floor text, oversize strips, illegible mobile variants —
+    # plus the opt-in --require-* gates. Band-gutter, honesty-badge, caption,
+    # dup, contrast, anim-perf stay advisory.
+    blocking = anim_safe_count + parse_error_count
     if strict:
         blocking += overlap_count + font_count + oversize_count + mobile_count
         if require_twin:

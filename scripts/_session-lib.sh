@@ -114,38 +114,112 @@ write_loop_state() {
     # Write session loop state for warm-start optimization.
     # F1.2 — also record HEAD sha + done-count at tick time for
     # empty-cycle gating (META/journal-system-deep-audit-2026-05-27.md).
+    #
+    # Robustness pass (2026-06-18):
+    #   - ATOMIC write (tmp + os.replace). The previous truncate-then-dump
+    #     could leave an empty/half-written JSON on a mid-write kill (rate-limit
+    #     teardown / OOM), which read_loop_state then silently reset to a clean
+    #     zero-state (iteration counter wiped, empty-cycle gating defeated).
+    #   - PRESERVE consecutive_zero_commit_iters across calls. This field is the
+    #     input to regime-detect.py's anti-spin LAND-redirect branch. It is
+    #     UPDATED exactly once per iteration by the session-loop resume branch
+    #     (the single point that knows the iteration boundary — write_loop_state
+    #     is called ~twice per cycle with different iteration numbers, so
+    #     computing the streak here would double-count). We only carry it
+    #     forward unchanged.
     local session_id="$1" build_clean="$2" iteration="${3:-0}"
-    local head_sha done_count
+    local head_sha
     head_sha=$(git rev-parse HEAD 2>/dev/null || echo "")
-    done_count=$(python3 -c "
-import json
+    STATE_SESSION_ID="$session_id" \
+    STATE_BUILD_CLEAN="$build_clean" \
+    STATE_ITERATION="$iteration" \
+    STATE_HEAD_SHA="$head_sha" \
+    python3 - <<'PY' 2>/dev/null || true
+import json, os, time
+path = '.session-loop-state.json'
+head_sha = os.environ.get('STATE_HEAD_SHA', '')
 try:
     d = json.load(open('.sorry-db'))
-    print(sum(1 for s in d.get('sorrys',[]) if s.get('status')=='done'))
+    done_count = sum(1 for s in d.get('sorrys', []) if s.get('status') == 'done')
 except Exception:
-    print(0)
-" 2>/dev/null || echo 0)
-    python3 -c "
-import json, time
+    done_count = 0
+# Carry forward the zero-commit streak (resume branch owns its update).
+prior = {}
+try:
+    prior = json.load(open(path))
+except Exception:
+    prior = {}
 state = {
     'last_end_time': int(time.time()),
-    'last_session_id': '$session_id',
-    'last_build_clean': $( [ "$build_clean" = "true" ] && echo "True" || echo "False" ),
-    'loop_iteration': $iteration,
-    'last_tick_head_sha': '$head_sha',
-    'last_tick_done_count': $done_count,
+    'last_session_id': os.environ.get('STATE_SESSION_ID', ''),
+    'last_build_clean': os.environ.get('STATE_BUILD_CLEAN', '') == 'true',
+    'loop_iteration': int(os.environ.get('STATE_ITERATION', '0') or 0),
+    'last_tick_head_sha': head_sha,
+    'last_tick_done_count': done_count,
+    'consecutive_zero_commit_iters': int(prior.get('consecutive_zero_commit_iters', 0) or 0),
 }
-with open('.session-loop-state.json', 'w') as f:
+tmp = path + '.tmp'
+with open(tmp, 'w') as f:
     json.dump(state, f, indent=2)
-" 2>/dev/null || true
+os.replace(tmp, path)
+PY
+}
+
+# Update the consecutive-zero-commit streak — the input to regime-detect.py's
+# anti-spin LAND-redirect branch. Called ONCE per iteration by the session-loop
+# resume branch, which knows whether THIS iteration moved HEAD past the tick sha
+# recorded at the start of the iteration. zero-commit => increment; a real
+# commit => reset to 0. Atomic, and a no-op if the state file is unreadable.
+# Usage: update_zero_commit_streak <committed|zero>
+update_zero_commit_streak() {
+    local outcome="$1"
+    STREAK_OUTCOME="$outcome" python3 - <<'PY' 2>/dev/null || true
+import json, os
+path = '.session-loop-state.json'
+try:
+    s = json.load(open(path))
+except Exception:
+    raise SystemExit(0)  # nothing to update; preserve whatever is there
+prev = int(s.get('consecutive_zero_commit_iters', 0) or 0)
+s['consecutive_zero_commit_iters'] = (prev + 1) if os.environ.get('STREAK_OUTCOME') == 'zero' else 0
+tmp = path + '.tmp'
+with open(tmp, 'w') as f:
+    json.dump(s, f, indent=2)
+os.replace(tmp, path)
+PY
+}
+
+# Snapshot .sorry-db -> .session-start-sorry-db for the auto-journal diff
+# baseline. Atomic + validated: a torn/partial copy makes generate-auto-journal's
+# load_json() silently return {} (before_done=0 -> inflated net_proved, or an
+# empty diff). cp to a tmp, json-validate, then rename; on failure KEEP the
+# prior snapshot rather than diffing against a corrupt baseline. (2026-06-18)
+snapshot_sorry_db() {
+    [ -f "$PROJECT_DIR/.sorry-db" ] || return 0
+    local tmp="$PROJECT_DIR/.session-start-sorry-db.tmp"
+    cp "$PROJECT_DIR/.sorry-db" "$tmp" 2>/dev/null || return 0
+    if python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$tmp" 2>/dev/null; then
+        mv -f "$tmp" "$PROJECT_DIR/.session-start-sorry-db" 2>/dev/null || rm -f "$tmp"
+    else
+        echo "  !! snapshot_sorry_db: .sorry-db copy did not parse — keeping prior snapshot" >&2
+        rm -f "$tmp"
+    fi
 }
 
 read_loop_state() {
     # Read loop state. Sets global variables: LOOP_LAST_END, LOOP_SESSION_ID,
-    # LOOP_BUILD_CLEAN, LOOP_ITERATION, LOOP_TICK_HEAD_SHA, LOOP_TICK_DONE_COUNT.
+    # LOOP_BUILD_CLEAN, LOOP_ITERATION, LOOP_TICK_HEAD_SHA, LOOP_TICK_DONE_COUNT,
+    # LOOP_ZERO_STREAK.
+    #
+    # Robustness pass (2026-06-18): a MISSING state file is a legitimate
+    # zero-state (first iteration). A PRESENT-but-unparseable file is CORRUPTION
+    # — distinguish them so a torn write (now rare since write_loop_state is
+    # atomic) is surfaced loudly + dropped to a sentinel, not silently reset to
+    # a clean zero-state (which wipes the iteration counter and defeats
+    # empty-cycle gating).
     if [ ! -f "$PROJECT_DIR/.session-loop-state.json" ]; then
         LOOP_LAST_END=0; LOOP_SESSION_ID=""; LOOP_BUILD_CLEAN=false; LOOP_ITERATION=0
-        LOOP_TICK_HEAD_SHA=""; LOOP_TICK_DONE_COUNT=0
+        LOOP_TICK_HEAD_SHA=""; LOOP_TICK_DONE_COUNT=0; LOOP_ZERO_STREAK=0
         return 1
     fi
     eval "$(python3 -c "
@@ -160,10 +234,15 @@ print(f'LOOP_ITERATION={s.get(\"loop_iteration\", 0)}')
 print(f'LOOP_AGE_S={age}')
 print(f'LOOP_TICK_HEAD_SHA={s.get(\"last_tick_head_sha\", \"\")}')
 print(f'LOOP_TICK_DONE_COUNT={s.get(\"last_tick_done_count\", 0)}')
+print(f'LOOP_ZERO_STREAK={s.get(\"consecutive_zero_commit_iters\", 0)}')
 " 2>/dev/null)" || {
+        # Parse failure on a file that EXISTS = corruption. Fail loud.
+        echo "  !! read_loop_state: .session-loop-state.json is present but unparseable (corrupt)." >&2
+        echo "     Defaulting to zero-state; prior loop counters lost. See .session-loop-state.corrupt." >&2
+        cp -f "$PROJECT_DIR/.session-loop-state.json" "$PROJECT_DIR/.session-loop-state.corrupt" 2>/dev/null || true
         LOOP_LAST_END=0; LOOP_SESSION_ID=""; LOOP_BUILD_CLEAN=false; LOOP_ITERATION=0
-        LOOP_TICK_HEAD_SHA=""; LOOP_TICK_DONE_COUNT=0
-        return 1
+        LOOP_TICK_HEAD_SHA=""; LOOP_TICK_DONE_COUNT=0; LOOP_ZERO_STREAK=0
+        return 2
     }
 }
 

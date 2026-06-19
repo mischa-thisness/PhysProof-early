@@ -92,8 +92,22 @@ echo "+==========================================+"
 echo "|   Session End — Full Pipeline            |"
 echo "+==========================================+"
 
-# Journal existence check: warn if no journal for current session
-CURRENT_SID=$(ls -1 JOURNAL/session-*.md 2>/dev/null | wc -l)
+# Journal existence check: warn if no journal for current session.
+# 2026-06-18 fix: use the authoritative .session-number, falling back to the
+# MAX session number on disk — NOT `wc -l` (a COUNT). The count-vs-max bug is
+# the 469/470 lost-journal failure: any gap in the sequence makes count < max,
+# so EXPECTED_JOURNAL pointed at a low, already-existing journal and this check
+# silently passed (false-negative) while the CURRENT session's journal was
+# missing. Mirrors the idiom already used in session-loop.sh / start-session.sh.
+if [ -f .session-number ]; then
+    CURRENT_SID=$(cat .session-number 2>/dev/null | grep -E '^[0-9]+$' | head -1)
+fi
+if [ -z "${CURRENT_SID:-}" ]; then
+    CURRENT_SID=$(ls -1 JOURNAL/session-*.md 2>/dev/null \
+        | sed 's|JOURNAL/session-0*||; s|\.md$||' \
+        | grep -E '^[0-9]+$' | sort -n | tail -1 || echo 0)
+    CURRENT_SID=${CURRENT_SID:-0}
+fi
 EXPECTED_JOURNAL="JOURNAL/session-$(printf '%03d' "$CURRENT_SID").md"
 if [ ! -f "$EXPECTED_JOURNAL" ]; then
     echo ""
@@ -1527,10 +1541,17 @@ else
     }
 fi
 
+# PUSH_OK (2026-06-18): the session_end / proved events fire on a successful
+# LOCAL commit (COMMIT_OK), which announces durability the iteration may not
+# have. Capture whether the push actually reached the remote so the recap can
+# say so — the loud success event should not imply off-machine durability that
+# a failed push didn't deliver.
+PUSH_OK=0
 if [ "$COMMIT_OK" -eq 1 ]; then
     if git push origin main 2>&1; then
         echo "  Forgejo: pushed ($(git rev-parse --short HEAD))"
         emit_pipeline "phase_d" "end: pushed $(git rev-parse --short HEAD) to Forgejo"
+        PUSH_OK=1
     else
         echo "  Forgejo: push failed"
     fi
@@ -1575,7 +1596,11 @@ PID_DASH=$!
 ) > "$TMPDIR_END/sourcehut-sync" &
 PID_SRHT=$!
 
-bash scripts/emit.sh session_end "$SID" "$SESSION_RECAP" 2>/dev/null &
+# Tag the recap with durability (2026-06-18): a non-durable close (committed
+# locally but not pushed to the remote) is marked in the SAME event that
+# announces success, not only in a separate transient push-fail echo.
+DURABILITY_TAG=$([ "${PUSH_OK:-0}" -eq 1 ] && echo "" || echo " · ⚠ UNPUSHED (local only)")
+bash scripts/emit.sh session_end "$SID" "${SESSION_RECAP}${DURABILITY_TAG}" 2>/dev/null &
 PID_EMIT_END=$!
 
 # Universe metrics (Kolmogorov density, bootstrap chain, etc.)
@@ -1727,7 +1752,16 @@ fi
 echo "|                                          |"
 echo "+==========================================+"
 
-# Exit with failure if core integrity steps failed
-if [ "$PHASE_FAILURES" -gt 0 ]; then
+# Exit with failure if core integrity steps failed OR a truth-critical block
+# skipped the commit. Fail-closed (2026-06-18): the autonomous loop's
+# `if ! bash scripts/end-session.sh --warm` guard must FIRE on an integrity /
+# missing-SVG block, not publish a stale HEAD and advance the iteration as
+# "clean". The block branches set COMMIT_OK=0 but previously left the exit code
+# at 0 (only PHASE_FAILURES gated it), so the loop silently swallowed the block
+# — exactly the failure the 2026-06-10 fail-closed audit claimed to have fixed
+# (it fixed a *crashing* end-session, not a *deliberately-blocking* one).
+# VACUOUS / PHANTOM stay exit-0: those are benign expected skips the loop's
+# phantom-reuse + empty-cycle handling already accounts for.
+if [ "$PHASE_FAILURES" -gt 0 ] || [ "${INTEGRITY_BLOCK:-0}" -eq 1 ] || [ "${SVG_MISSING_BLOCK:-0}" -eq 1 ]; then
     exit 1
 fi

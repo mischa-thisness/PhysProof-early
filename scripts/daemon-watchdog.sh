@@ -29,6 +29,32 @@ if [ -f .emit-stats-done ]; then
     age=$(( now - $(stat -c %Y .emit-stats-done 2>/dev/null || echo 0) ))
 fi
 
+# ── Loop dormancy detection (2026-06-18) ─────────────────────────────
+# Give .session-loop-yield a consumer. The autonomous loop keeps no process
+# alive during proof work — liveness depends entirely on the agent re-invoking
+# `session-loop.sh resume`, which re-arms .session-loop-yield each cycle. If the
+# agent stops (crash / context loss / derail onto another task), nothing detects
+# the loop went dormant: the "loop alive" pulse was emitted once at cold start
+# and never refuted. When loop state says a loop is active but the yield sentinel
+# has not been touched for DORMANT_S, emit a one-shot 'loop dormant' alert so the
+# dormancy is at least visible on the feed. A clean `make loop-end` removes both
+# files, so this never false-fires after a normal stop.
+DORMANT_S="${PHYSPROOF_LOOP_DORMANT_S:-3600}"   # 1h with no resume = dormant
+if [ -f .session-loop-state.json ] && [ -f .session-loop-yield ]; then
+    yield_mtime=$(stat -c %Y .session-loop-yield 2>/dev/null || echo "$now")
+    yield_age=$(( now - yield_mtime ))
+    if [ "$yield_age" -ge "$DORMANT_S" ]; then
+        # Alert once per dormancy episode (keyed on the sentinel's mtime: a new
+        # resume re-arms it with a fresh mtime, re-enabling a future alert).
+        alerted_for=$(cat .loop-dormant-alerted 2>/dev/null || echo "")
+        if [ "$alerted_for" != "$yield_mtime" ]; then
+            bash scripts/emit.sh stuck "loop_dormant" \
+                "autonomous loop appears dormant — no 'resume' for ${yield_age}s (>${DORMANT_S}s); re-enter with: bash scripts/session-loop.sh resume \"...\"" 2>/dev/null || true
+            echo "$yield_mtime" > .loop-dormant-alerted 2>/dev/null || true
+        fi
+    fi
+fi
+
 if [ "$age" -lt "$STALE_S" ] && pgrep -u "$USER" -f "emit-sysmetrics\.py" >/dev/null 2>&1; then
     exit 0   # healthy — emit.sh --stats is running and recent
 fi

@@ -74,9 +74,23 @@ if [ -f "$PREV_JOURNAL" ] && grep -q 'Auto-generated: yes' "$PREV_JOURNAL" 2>/de
     # momentarily held 0 `proved` events, so an autonomous loop iteration
     # that landed only sorry-free lemmas was misread as a phantom and had
     # its number reused — orphaning that iteration's session SVG.
-    PREV_JOURNAL_MTIME=$(stat -c%Y "$PREV_JOURNAL" 2>/dev/null || echo 0)
-    COMMITS_SINCE_JOURNAL=$(git log --format=%ct 2>/dev/null \
-        | awk -v t="$PREV_JOURNAL_MTIME" 'BEGIN{n=0} $1>t{n++} END{print n}')
+    # Prefer an exact sha-range boundary (2026-06-18): .session-head-sha records
+    # HEAD at the PREVIOUS session's start, so `<that sha>..HEAD` counts exactly
+    # the commits the previous session made — immune to the 1s
+    # commit-ct-vs-journal-mtime race the awk heuristic had (a real committed
+    # iteration whose journal mtime >= the commit's author-timestamp read as 0
+    # commits-since and got its number wrongly reused). Fall back to the mtime
+    # heuristic only when no recorded sha exists (first run / fresh clone).
+    PREV_HEAD_SHA=$(cat .session-head-sha 2>/dev/null | grep -E '^[0-9a-f]{7,40}$' | head -1 || echo "")
+    if [ -n "$PREV_HEAD_SHA" ] && git cat-file -e "$PREV_HEAD_SHA" 2>/dev/null; then
+        # On error treat as "committed" (echo 1) — the safe direction is to NOT
+        # reuse the number, so a real iteration never loses its slot.
+        COMMITS_SINCE_JOURNAL=$(git rev-list --count "${PREV_HEAD_SHA}..HEAD" 2>/dev/null || echo 1)
+    else
+        PREV_JOURNAL_MTIME=$(stat -c%Y "$PREV_JOURNAL" 2>/dev/null || echo 0)
+        COMMITS_SINCE_JOURNAL=$(git log --format=%ct 2>/dev/null \
+            | awk -v t="$PREV_JOURNAL_MTIME" 'BEGIN{n=0} $1>t{n++} END{print n}')
+    fi
     if [ "$JOURNAL_AGE" -lt 600 ] && [ "${COMMITS_SINCE_JOURNAL:-0}" -eq 0 ]; then
         echo "  ⚠ Phantom-session guard: previous session $PREV_NUM is a fresh auto-stub (age: ${JOURNAL_AGE}s, 0 commits since). Reusing session number $PREV_NUM."
         SESSION_NUM=$PREV_NUM
@@ -125,6 +139,12 @@ fi
 # re-grepping JOURNAL/. The old fallback `date +%y%m%d` produced ghost
 # ids like `session_260422` that polluted cross-session analytics.
 printf '%s\n' "$SESSION_NUM" > .session-number
+
+# Record HEAD at session start (2026-06-18) so the NEXT session's phantom guard
+# can count exactly the commits THIS session makes (sha-range, not a timestamp
+# heuristic). Written after the phantom guard above has already consumed the
+# prior value.
+git rev-parse HEAD > .session-head-sha 2>/dev/null || true
 
 # Emit session_start so analytics can bound this session's events in the
 # activity log without having to infer from briefing targets. Firing this
@@ -780,6 +800,12 @@ export PROJECT_DIR
 if [ "$BUILD_CACHED" = true ]; then export BUILD_CACHED=true; else export BUILD_CACHED=false; fi
 if $WARM_START; then export WARM_START=true; else export WARM_START=false; fi
 
+# Clear any stale briefing-degraded sentinel before composing. A successful
+# compose leaves it cleared; only the fallback handler below re-writes it. The
+# autonomous loop checks this sentinel after start-session and stops fail-closed
+# (a composer crash otherwise exits 0 and the loop cycles on a stale briefing).
+rm -f .briefing-degraded 2>/dev/null || true
+
 python3 scripts/compose-briefing.py 2> >(tee -a .composer-crash.log | sed 's/^/   /' >&2) || {
     # Composer failure strategy (session 310, Tier 5 of audit):
     #   Tier A — if .session-briefing.prev.md exists, reuse it with a loud
@@ -875,6 +901,34 @@ $DOCTOR_REPORT
 MINIMAL
         bash scripts/emit.sh stuck "session_${SESSION_ID}" "compose-briefing.py failed + no prev — minimal shell written" 2 2>/dev/null || true
     fi
+    # Briefing-degraded sentinel (2026-06-18). The composer crashed and we fell
+    # back to a STALE/MINIMAL briefing, but start-session.sh still exits 0 (the
+    # fallback "succeeds"), so the loop's `if ! start-session` guard can't see
+    # it. Drop a sentinel the resume branch checks → fail-closed stop. Also stamp
+    # the machine-readable execution plan `degraded` so a JSON consumer sees the
+    # same staleness the prose banner shows: the plan is NOT regenerated on a
+    # crash (it is written only inside compose()), so it silently retains the
+    # PREVIOUS session's primary target with no banner of its own.
+    {
+        echo "session=$SESSION_ID"
+        echo "crashed_at=$CRASH_TS"
+    } > .briefing-degraded 2>/dev/null || true
+    python3 - "$SESSION_ID" <<'PYDEG' 2>/dev/null || true
+import json, sys, os
+sid = sys.argv[1]
+p = '.session-execution-plan.json'
+if os.path.exists(p):
+    try:
+        d = json.load(open(p))
+    except Exception:
+        d = {}
+    d['degraded'] = True
+    d['degraded_session'] = sid
+    tmp = p + '.tmp'
+    with open(tmp, 'w') as f:
+        json.dump(d, f, indent=2)
+    os.replace(tmp, p)
+PYDEG
 }
 
 BRIEFING_SIZE=$(stat -c%s .session-briefing.md 2>/dev/null || stat -f%z .session-briefing.md 2>/dev/null || echo 0)

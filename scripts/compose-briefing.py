@@ -2294,14 +2294,13 @@ def compose() -> str:
 
 
 def main() -> int:
-    # Preserve previous briefing for diffing
     current = PROJECT_DIR / ".session-briefing.md"
     prev = PROJECT_DIR / ".session-briefing.prev.md"
-    if current.exists():
-        try:
-            shutil.copy2(current, prev)
-        except Exception:
-            pass
+    # NOTE (2026-06-18): the prev.md snapshot is DEFERRED to after the new
+    # briefing is composed + written (see below). The old code copied
+    # current -> prev at the TOP of main(), so a crash during compose()/write
+    # destroyed the last-good briefing — and the start-session.sh fallback
+    # reuses prev.md, so it would then fall back to a clobbered/partial file.
 
     # Build calibration delta from .sorry-db vs .sorry-db.prev-briefing
     # BEFORE composing the briefing (s_calibration_delta reads the output).
@@ -2322,7 +2321,18 @@ def main() -> int:
             pass
 
     text = compose()
-    current.write_text(text, encoding="utf-8")
+    # Snapshot the still-current (previous) briefing to prev.md ONLY now that a
+    # fresh briefing exists in `text`, then write atomically (tmp + os.replace)
+    # so a kill mid-write can never leave a truncated live briefing that still
+    # passes the >20KB size sanity check. (2026-06-18)
+    if current.exists():
+        try:
+            shutil.copy2(current, prev)
+        except Exception:
+            pass
+    tmp = current.parent / (current.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, current)
     size = current.stat().st_size
     section_count = sum(1 for ln in text.splitlines() if ln.startswith("## "))
     print(f"Briefing composed: {size} bytes ({size // 1024}KB)", file=sys.stderr)

@@ -43,6 +43,12 @@ if ! flock -w 30 9; then
     exit 0
 fi
 
+# Reap orphaned registry tmp files (2026-06-18). The four registry writers
+# mkstemp a `.daemon-registry.*.tmp` then os.replace; a SIGKILL between the two
+# leaves an orphan. Under the lock, sweep any older than 5 minutes so they do
+# not accumulate in the repo root across sessions with the occasional kill -9.
+find "$PROJECT_DIR" -maxdepth 1 -name '.daemon-registry.*.tmp' -mmin +5 -delete 2>/dev/null || true
+
 # ── Registry helpers ──────────────────────────────────────────────
 update_registry() {
     local name="$1" pid="$2" interval="$3"

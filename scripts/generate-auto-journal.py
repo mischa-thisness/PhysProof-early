@@ -285,9 +285,15 @@ def _has_meaningful_work(stats, git, events):
     if stats.get('net_proved', 0) > 0:
         return True, f"net_proved={stats['net_proved']}"
 
-    # Git commits in this session that are not pure-bookkeeping
+    # Git commits in this session that are not pure-bookkeeping.
+    # 2026-06-18: narrowed bare `state` -> `state (sync|update|noise|only)`.
+    # The old `state\b` swallowed real commit subjects like "state-space
+    # spectral ..." as housekeeping, mis-classifying a substantive iteration as
+    # no-work (which suppressed its journal). Erring toward "real" is the safe
+    # direction — a wrongly-kept journal is collapsed later by the phantom guard,
+    # a wrongly-dropped one is lost.
     housekeeping_re = re.compile(
-        r'^(ots autopilot cycle|.sorry-db|session-loop|chore|state|loop iter|.*resync|.*sync)\b',
+        r'^(ots autopilot cycle|\.sorry-db|session-loop|chore|state (sync|update|noise|only)|loop iter|.*resync|.*sync)\b',
         re.IGNORECASE,
     )
     real_commits = [
