@@ -54,13 +54,22 @@ velocity `(γ'(t), ġ(t))`, which is *exactly* the ODE.
 ## Honest status (what this does and does NOT do)
 
 * `horizontalLift_chartLocal_of_picardLindelof` — **proved**, but **conditional on a
-  `IsPicardLindelof` hypothesis** (the name discloses this). For the linear gauge
-  field this hypothesis is automatic; discharging it internally (turning this into an
-  unconditional theorem for the full gauge field) is the next brick.
+  `IsPicardLindelof` hypothesis** (the name discloses this). For the general *linear*
+  gauge field discharging this unconditionally over the whole unit interval is genuinely
+  multi-session: Mathlib's `IsPicardLindelof.mul_max_le` field bundles a smallness
+  condition (`L·max ≤ a−r`), which for a linear field `M(t)·g` forces the operator bound
+  `< 1` over `[0,1]` — the unconditional general case needs Gronwall global existence /
+  interval gluing.
 * `flatHorizontalLift_constDrift_exists` — **unconditional** and **non-degenerate**:
   the flat connection with constant fibre drift `v`, whose lift `g(t) = g₀ + t·v`
   genuinely moves. The `IsPicardLindelof` hypothesis is discharged in-house via
   `of_time_independent`.
+* `abelianHorizontalLift_exists` — **unconditional**, **non-degenerate**, and strictly
+  more general than `constDrift`: the abelian / g-independent connection (E-valued gauge
+  potential), whose lift ODE `ġ = -a(t)` is a pure continuous drift solved *directly by
+  the fundamental theorem of calculus* — **no Picard-Lindelöf, no Lipschitz, no
+  smallness**. Genuine horizontality is pinned to the actual derivative. For a
+  non-constant continuous `a` the lift is genuinely non-affine.
 * It does **NOT** close `horizontalLift_exists_unconditional` (different,
   non-smooth types — bare `B × E` chart, no bundle, no equivariant patching across
   trivializations, no interval gluing beyond what Picard-Lindelöf already provides).
@@ -74,6 +83,8 @@ REFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1; Nakahara §10.3.
 import Mathlib.Analysis.ODE.PicardLindelof
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
 
@@ -223,14 +234,167 @@ theorem flatHorizontalLift_constDrift_exists [CompleteSpace E]
   obtain ⟨g, hg0, hgderiv⟩ := hPL.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
   exact ⟨g, by simpa using hg0, fun t ht => by simpa using hgderiv t ht⟩
 
+/-! ## The abelian (g-independent) horizontal lift — unconditional, via FTC
+
+For an **abelian** structure group (`U(1)`, `ℝⁿ`, any torus) in the additive
+exponential chart, the fibre action is a *translation* independent of the fibre point
+`g`. The horizontal-lift ODE then decouples completely:
+
+  `ġ(t) = -a(t)`,   where `a(t) = α(γ(t))(γ'(t)) ∈ E`   (the pulled-back connection),
+
+and is solved *directly* by the fundamental theorem of calculus —
+`g(t) = g₀ - ∫₀ᵗ a` — with **no Picard-Lindelöf, no Lipschitz hypothesis, and no
+smallness condition** (carry-forward s671 #8). This is strictly more general than
+`flatHorizontalLift_constDrift_exists` (the constant-`a` case): here `a` is an arbitrary
+*continuous* drift, so the lift can be genuinely non-affine.
+
+The abelian gauge potential is **`E`-valued** (`α : B → (B →L[ℝ] E)`), not
+`(E →L[ℝ] E)`-valued as in `TrivConnectionData`: a continuous-linear `E →L[ℝ] E` that
+acts on `g` independently of `g` would have to be constant, hence zero — so the abelian
+translation genuinely requires a *different* model. This is honest distinct Layer-7
+mathematics, not a special case of the matrix file. -/
+
+/-- **Abelian (g-independent) trivialized connection data.** In a local trivialization
+    `U × G` with `G` abelian, modelled as `B × E`: a base path `basePath : ℝ → B`, its
+    velocity `baseVel : ℝ → B`, and an `E`-valued gauge potential
+    `gaugePotential : B → (B →L[ℝ] E)`. The `E`-valued (rather than `E →L[ℝ] E`-valued)
+    potential is exactly the abelian-translation structure: the fibre action is a shift
+    independent of the fibre point. -/
+structure AbelianTrivConnectionData (B E : Type*)
+    [NormedAddCommGroup B] [NormedSpace ℝ B]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] where
+  /-- The base path `γ : ℝ → B`. -/
+  basePath : ℝ → B
+  /-- The base-path velocity `γ' : ℝ → B`. -/
+  baseVel : ℝ → B
+  /-- The abelian (`E`-valued) gauge potential `α : B → (B →L[ℝ] E)`. -/
+  gaugePotential : B → (B →L[ℝ] E)
+
+namespace AbelianTrivConnectionData
+
+/-- The pulled-back connection along the path: `a(t) = α(γ(t))(γ'(t)) ∈ E`. -/
+noncomputable def drift (D : AbelianTrivConnectionData B E) : ℝ → E :=
+  fun t => D.gaugePotential (D.basePath t) (D.baseVel t)
+
+/-- The horizontal-lift field `liftField t = -a(t)` — g-independent (abelian).
+    The horizontal-lift ODE is `ġ = liftField t`. -/
+noncomputable def liftField (D : AbelianTrivConnectionData B E) : ℝ → E :=
+  fun t => -(D.drift t)
+
+/-- The abelian connection 1-form evaluated at the chart base point `b` on a tangent
+    vector `(v_b, v_g)`:  `ω(b)(v_b, v_g) = v_g + α(b)(v_b)`. Note the **absence of any
+    `g` argument** — for an abelian group the form is genuinely fibre-point-independent,
+    unlike `TrivConnectionData.connFormApply` whose `(A b v_b) g` term depends on `g`. -/
+noncomputable def connFormApply (D : AbelianTrivConnectionData B E)
+    (b : B) (vb : B) (vg : E) : E :=
+  vg + D.gaugePotential b vb
+
+/-- **Definitional horizontality of the lift field.** The abelian connection form
+    annihilates the lift-field value: `ω(γ'(t), liftField t) = 0`, by `x + (-x) = 0`.
+    This is the bridge identity, not yet a statement about a solution's velocity; the
+    genuine horizontality-of-the-solution claim lives in `abelianHorizontalLift_exists`,
+    where the velocity slot is pinned to the *actual* derivative. -/
+@[simp]
+theorem connFormApply_liftField (D : AbelianTrivConnectionData B E) (t : ℝ) :
+    D.connFormApply (D.basePath t) (D.baseVel t) (D.liftField t) = 0 := by
+  simp only [connFormApply, liftField, drift, neg_add_cancel]
+
+/-- **Horizontality characterisation.** `ω(γ'(t), v) = 0` holds for a candidate velocity
+    `v` **iff** `v` is the horizontal-lift field value. The genuine content "the
+    connection form selects the horizontal velocity". -/
+theorem connFormApply_eq_zero_iff (D : AbelianTrivConnectionData B E) (t : ℝ) (v : E) :
+    D.connFormApply (D.basePath t) (D.baseVel t) v = 0 ↔ v = D.liftField t := by
+  rw [connFormApply, liftField, drift, add_eq_zero_iff_eq_neg]
+
+end AbelianTrivConnectionData
+
+/-- **Unconditional abelian horizontal-lift existence, via the fundamental theorem of
+    calculus.**
+
+    Given abelian trivialized connection data `D` over a (complete) Banach fibre chart
+    `E`, a **continuous** pulled-back drift `a = D.drift`, and an initial fibre point
+    `g₀`, there exists a lift `g : ℝ → E` such that:
+
+    1. `g 0 = g₀`                                          (initial condition);
+    2. `∀ t ∈ [0,1], HasDerivWithinAt g (liftField t) [0,1] t`
+                                                            (`g` solves `ġ = -a(t)`);
+    3. `∀ t ∈ [0,1], ∀ v, HasDerivWithinAt g v [0,1] t → ω(γ'(t), v) = 0`
+                                                            (**genuine horizontality**:
+       the connection form annihilates the *actual* velocity `v`, which is pinned to
+       `liftField t` by derivative-uniqueness on `[0,1]` — NOT the definitional
+       `connFormApply_liftField` tautology, per the s671 lesson).
+
+    The solution is `g(t) = g₀ + ∫₀ᵗ liftField = g₀ - ∫₀ᵗ a`. **Unconditional**: no
+    Picard-Lindelöf, no Lipschitz bound, no smallness — the abelian ODE is a pure drift,
+    so FTC alone suffices. **Non-degenerate / strictly stronger than `constDrift`**: for
+    a non-constant continuous `a` the lift is non-affine (see the inline example
+    `a(t) = t ⟹ g(t) = g₀ - t²/2`).
+
+    Charter Layer 7. Proof: conjuncts 1–2 are FTC-1
+    (`intervalIntegral.integral_hasDerivAt_right` + `HasDerivAt.const_add`); conjunct 3
+    is `uniqueDiffOn_Icc_zero_one` + `HasDerivWithinAt.derivWithin` to identify
+    `v = liftField t`, then `connFormApply_liftField`.
+
+    REFERENCE: Kobayashi & Nomizu, Vol. I, §II.3 (abelian / linear holonomy);
+    Nakahara §10.5 (Wilson line `g = exp(-∮ A)` for `U(1)`). -/
+theorem abelianHorizontalLift_exists [CompleteSpace E]
+    (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) (g₀ : E) :
+    ∃ g : ℝ → E,
+      g 0 = g₀ ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) 1,
+        HasDerivWithinAt g (D.liftField t) (Set.Icc (0 : ℝ) 1) t) ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ v : E,
+        HasDerivWithinAt g v (Set.Icc (0 : ℝ) 1) t →
+          D.connFormApply (D.basePath t) (D.baseVel t) v = 0) := by
+  -- The lift field is continuous (negation of the continuous drift).
+  have hlf : Continuous D.liftField := by
+    show Continuous (fun t => -(D.drift t)); exact hcont.neg
+  -- Conjunct 2 (reused in conjunct 3): FTC-1 gives the within-derivative everywhere,
+  -- for the candidate lift `g(t) = g₀ + ∫₀ᵗ liftField`.
+  have hderiv : ∀ t : ℝ, HasDerivWithinAt (fun u => g₀ + ∫ x in (0 : ℝ)..u, D.liftField x)
+      (D.liftField t) (Set.Icc (0 : ℝ) 1) t := by
+    intro t
+    have h : HasDerivAt (fun u => ∫ x in (0 : ℝ)..u, D.liftField x) (D.liftField t) t :=
+      intervalIntegral.integral_hasDerivAt_right
+        (hlf.intervalIntegrable 0 t) (hlf.stronglyMeasurableAtFilter _ _) hlf.continuousAt
+    exact (h.const_add g₀).hasDerivWithinAt
+  refine ⟨fun u => g₀ + ∫ x in (0 : ℝ)..u, D.liftField x, ?_, fun t _ => hderiv t, ?_⟩
+  · -- initial condition: ∫₀⁰ = 0.
+    show g₀ + ∫ x in (0 : ℝ)..(0 : ℝ), D.liftField x = g₀
+    rw [intervalIntegral.integral_same, add_zero]
+  · -- conjunct 3: genuine horizontality over the ACTUAL velocity v.
+    intro t ht v hv
+    have huniq : UniqueDiffWithinAt ℝ (Set.Icc (0 : ℝ) 1) t :=
+      uniqueDiffOn_Icc_zero_one t ht
+    have hv_eq : v = D.liftField t :=
+      (hv.derivWithin huniq).symm.trans ((hderiv t).derivWithin huniq)
+    rw [hv_eq]
+    exact D.connFormApply_liftField t
+
 assert_no_sorry horizontalLift_chartLocal_of_picardLindelof
 assert_no_sorry flatHorizontalLift_constDrift_exists
+assert_no_sorry abelianHorizontalLift_exists
 
 /-! ## Inline tests (`#check` / `example`) -/
 
 -- The main theorems typecheck with the intended signatures.
 #check @horizontalLift_chartLocal_of_picardLindelof
 #check @flatHorizontalLift_constDrift_exists
+#check @abelianHorizontalLift_exists
+
+-- Non-vacuity, NON-degenerate AND non-affine (strictly beyond `constDrift`): the abelian
+-- connection with pulled-back drift `a(t) = t` (gauge potential ≡ identity, baseVel = t).
+-- The horizontal lift solves `ġ = -t`, i.e. `g(t) = g₀ - t²/2` — genuinely NON-affine,
+-- which the constant-drift case cannot produce. The existence theorem applies (the drift
+-- `t ↦ (1 : ℝ →L ℝ) t = t` is continuous).
+example (g₀ : ℝ) :
+    ∃ g : ℝ → ℝ, g 0 = g₀ ∧
+      ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivWithinAt g (-t) (Set.Icc (0 : ℝ) 1) t := by
+  obtain ⟨g, hg0, hgderiv, _⟩ := abelianHorizontalLift_exists
+    (⟨id, fun t => t, fun _ => (1 : ℝ →L[ℝ] ℝ)⟩ : AbelianTrivConnectionData ℝ ℝ)
+    (by show Continuous (fun t : ℝ => (1 : ℝ →L[ℝ] ℝ) t); exact (1 : ℝ →L[ℝ] ℝ).continuous) g₀
+  refine ⟨g, hg0, fun t ht => ?_⟩
+  simpa [AbelianTrivConnectionData.liftField, AbelianTrivConnectionData.drift] using hgderiv t ht
 
 -- Non-vacuity, NON-degenerate: a genuinely moving lift exists (E = ℝ, drift v = 1).
 example : ∃ g : ℝ → ℝ, g 0 = (0 : ℝ) ∧
