@@ -127,3 +127,112 @@ that is the correct, honest output (the alternative is fraud). No overclaim:
 a new hard analytic result; `uv_stability` remains a charter blocker and is
 documented as such with a named referent. The 2004-Nobel framing in the docstring
 is the textbook physics, accurately attributed.
+
+---
+
+## Continuation (validation-physics derivation — execution pass 2)
+
+A second effort this session executed **pass 2** of the
+`META/derive-all-validation-physics-roadmap-2026-06-18.md` program: lift seven
+validation-node bounds from *asserted literals* to *derived theorems*
+(witness-depth upgrades, `docs/WITNESS-DEPTH.md`). Method as in pass 1 —
+research-parallel (a 7-agent read-only recon workflow grep-verified every Mathlib
+name and flagged traps), build-serial in `main`. **All seven landed; full
+`lake build` green (8614 jobs, 0 errors, all linters pass); every addition is
+sorry-free and `#print axioms`-clean (`[propext, Classical.choice, Quot.sound]`).**
+
+### What we proved (7 derivations)
+
+1. **Tsirelson bound, fully assembled** (`Physics/Quantum/TsirelsonBound.lean`).
+   `chsh_operator_sq` — the Landau (1987) sum-of-squares identity
+   `C² = 4 − [A₀,A₁]·[B₀,B₁]` for dichotomic observables on commuting subsystems,
+   proved via the factorisation `C = (A₀+A₁)B₀ + (A₀−A₁)B₁` + `Commute.mul_mul_mul_comm`;
+   `norm_commutator_le_two`; `norm_selfAdjoint_involution_le_one`; and the assembled
+   `chsh_tsirelson_ceiling : ‖C‖ ≤ 2√2`. This closes the operator core the s674 stub
+   flagged — the roadmap's "highest-value derivation in quantum information."
+2. **de Sitter entropy band, derived** (`Validation/CosmologyGravity/CyclicUniverseTest.lean`).
+   `dS_entropy_log10_band_derived` — `log₁₀` of the Gibbons-Hawking law `S = 3π/(GΛ)`
+   at the measured `Λ` lands in `[120,125]`, lifting a rational bracket
+   `10¹²⁰ ≤ S ≤ 10¹²⁵` (from `3 < π < 3.15`) by `logb` monotonicity. No decimal log
+   evaluated. **Honest scope:** band membership, *not* the exact literal `122`
+   (that is the cosmic-event horizon; pure de Sitter gives `≈122.5` — different
+   horizon).
+3. **Higgs VEV from G_F** (`Validation/ParticlePhysics/HiggsTest.lean`).
+   `higgsVev_derived_mem_band` — `v = (√2 G_F)^{-1/2} ∈ [246,247] GeV` from the
+   measured Fermi constant, via a `√2 ∈ [1.4142,1.4143]` bracket lifted through the
+   nested `Real.sqrt`. The "derived from G_F" prose is now a Lean derivation.
+4. **Rydberg energy from α and m_e** (`Validation/FundamentalConstantsTest.lean`).
+   `rydbergEnergy_derived_consistent` — `Ry = α²·(m_e c²)/2 ∈ (13.6056, 13.6058) eV`
+   from two *independent* measured inputs (`alpha_inverse_codata2022`,
+   `electron_mass_mev`); exact-ℚ `norm_num`. Non-circular: neither input is a Rydberg
+   quantity. Re-derived to `13.605693 eV`.
+5. **Holevo qubit ceiling = log₂ d** (`Validation/InformationTheoryBenchmarksTest.lean`).
+   `holevo_qubit_value_eq_log2_dim` — the asserted `1 bit` ceiling equals
+   `Real.logb 2 2` (log₂ of the qubit Hilbert dimension), the underlying
+   `χ ≤ S(ρ) ≤ log d` bound being the in-house `vonNeumannEntropy_le_log_finrank`.
+   Lightweight (no heavy `DensityOperator`/QuantumInfo import pulled into the leaf).
+6. **No-cloning, made structural** (`Validation/QuantumCloningTest.lean`).
+   `no_perfect_cloning_inner_preserving` — the Wootters-Zurek impossibility of an
+   inner-product-preserving perfect cloner on `ℂ` (`⟨x,y⟩ = 2⟨x,y⟩ ⇒ ⟨1,1⟩=0`,
+   contra). `perfect_cloning_impossible_structural_and_empirical` bundles it with the
+   existing numeric falsifier — lifting `F=1`'s impossibility from data to theorem.
+7. **su(3) dim = 8, the span half** (`Geometry/FiberBundle/Curvature.lean`).
+   `gellMannMatrix_span_eq_traceZero` — the eight Gell-Mann matrices span *exactly*
+   the trace-zero `3×3` complex matrices (`sl(3,ℂ)`): `finrank_span_eq_card` gives the
+   span dim 8, rank-nullity on the surjective trace gives `dim ker = 9−1 = 8`, and
+   equal-finrank-with-containment forces equality. With the existing
+   `gellMannMatrix_linearIndependent` this makes the 8 generators a genuine basis —
+   the gluon count `dim su(3) = 8` is now derived, not the definitional `card (Fin 8)`.
+
+### What worked
+
+- **Research-parallel recon, build-serial.** One read-only 7-agent workflow (two
+  waves of ≤4 to respect rate limits) grep-verified the Mathlib names and surfaced the
+  real traps *before* any edit: the de Sitter `logb`-noncomputability (handled via a
+  rational bracket), the exact-literal-vs-band horizon distinction, the Holevo
+  heavy-import cost (avoided), and the no-cloning axiom-contagion risk (the in-house
+  `ConstructorRetainsAbility.placeholder` route was rejected for a fresh ℂ-concrete
+  lemma). Every agent-supplied numeric bound was re-derived by hand before building.
+- **Verify-before-build paid off.** The su(3) "add span to existing independence"
+  premise looked wrong on a first grep (the coordinate model makes `dim=8`
+  definitional) — but recon found the genuine `gellMannMatrix_linearIndependent` over
+  the concrete `3×3` matrices at `Curvature:2410`, so the span half is real content.
+- **Namespaced-finrank gotcha.** `finrank_top` is unqualified but `finrank_self`,
+  `finrank_matrix` live in `namespace Module`; the rank-nullity chain only closed once
+  qualified and split into per-term `have`s (the combined `rw` silently left
+  `finrank ℂ ℂ` unreduced via an instance mismatch).
+
+### Literature (continuation)
+
+- B. S. Cirel'son, Lett. Math. Phys. **4**, 93 (1980); L. J. Landau, Phys. Lett. A
+  **120**, 54 (1987) — the CHSH-operator SOS identity.
+- G. W. Gibbons & S. W. Hawking, Phys. Rev. D **15**, 2738 (1977); R. Bousso, JHEP
+  **9907**, 004 (1999); Egan & Lineweaver, ApJ **710**, 1825 (2010) — de Sitter
+  horizon entropy and the cosmic entropy budget.
+- W. K. Wootters & W. H. Zurek, Nature **299**, 802 (1982); D. Dieks, Phys. Lett. A
+  **92**, 271 (1982) — the no-cloning theorem.
+- M. Gell-Mann, Phys. Rev. **125**, 1067 (1962) — the eight `su(3)` generators.
+
+### How this connects to the mass gap
+
+`su(3) dim = 8` is the gauge-algebra dimension of QCD — the gluon count — and its
+derivation (span = trace-zero) is a small but genuine brick on the constructive-QFT
+keystone (K1) that the mass-gap road stands on. The other six derivations sit in the
+quantum-info / condensed-matter / cosmology fast-win tiers; the mass gap itself stays
+in the physically-open tier, a permanent typed sorry.
+
+### Sorry status changes (continuation)
+
+No change to the open count (12 open): all seven additions are sorry-free and
+axiom-clean. Net new ≈ 16 genuine theorems across 6 files. Pass-2 queue of the
+roadmap is now fully executed.
+
+### Session audit (continuation)
+
+Honest scope: seven witness-depth upgrades, each build-verified and emitted live, each
+with its honest boundary stated in-module — the de Sitter result is band membership not
+the exact literal (different horizon); the Holevo upgrade derives the *ceiling value*
+(`= log₂ d`) and cites, not re-proves, the entropy bound; the no-cloning lemma is the
+inner-product-preservation instance of Wootters-Zurek, not the full theorem. No
+overclaim; the published `validation-as-proof` manuscript is left intact (its
+methodology is further instantiated, recorded in the roadmap doc).

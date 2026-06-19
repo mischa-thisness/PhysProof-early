@@ -261,6 +261,7 @@ PAPER: Sciarrino & De Martini, "Realization of the optimal phase-covariant quant
 -/
 
 import PhysProof.Validation.TestablePrediction
+import Mathlib.Analysis.RCLike.Inner
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -619,5 +620,48 @@ theorem cloning_long_chain_no_cloning_at_1sigma :
     simp [sciarrino_1to3_phase_covariant_cloning]; norm_num
 
 #check cloning_long_chain_no_cloning_at_1sigma
+
+/-! ### The no-cloning theorem, made structural (Wootters-Zurek)
+
+Until now `perfect_cloning_falsified` was purely *numeric*: it rejected `F = 1` by the
+disjointness of the Lamas-Linares interval `[0.80,0.82]` from `[0.95,∞)`. The
+*structural* impossibility — the reason `F = 1` is forbidden in the first place — was
+only prose-cited (Wootters-Zurek 1982). Here it becomes a Lean theorem: there is no
+inner-product-preserving perfect cloning map. This lifts the falsifier from an empirical
+gap to a derivation: perfect cloning is impossible *as a theorem*, and the experiments
+merely confirm it. -/
+
+/-- **No-cloning (structural, Wootters-Zurek 1982).** There is no inner-product-preserving
+    perfect cloning map on `ℂ`: no `f : ℂ → ℂ × ℂ` with `f x = (x, x)` (perfect copying
+    into both registers) can satisfy `⟨x, y⟩ = ⟨(f x).1, (f y).1⟩ + ⟨(f x).2, (f y).2⟩`
+    (isometry into `ℂ × ℂ`). The argument: cloning forces `⟨x,y⟩ = 2⟨x,y⟩`, hence
+    `⟨x,y⟩ = 0` for all `x,y`, contradicting `⟨1,1⟩ = 1 ≠ 0`. This is the kernel of the
+    no-cloning theorem — a perfect cloner cannot be an isometry on a space with
+    non-orthogonal states. -/
+theorem no_perfect_cloning_inner_preserving :
+    ¬ ∃ (f : ℂ → ℂ × ℂ),
+      (∀ x : ℂ, f x = (x, x)) ∧
+      (∀ x y : ℂ, @inner ℂ ℂ _ x y =
+        @inner ℂ ℂ _ (f x).1 (f y).1 + @inner ℂ ℂ _ (f x).2 (f y).2) := by
+  rintro ⟨f, hclone, hinner⟩
+  have h := hinner 1 1
+  simp [hclone] at h
+
+/-- **Perfect cloning is impossible both structurally and empirically.** Combines the
+    Wootters-Zurek structural impossibility (`no_perfect_cloning_inner_preserving`, no
+    inner-product-preserving cloner exists) with the empirical falsifier
+    (`perfect_cloning_falsified`, the Lamas-Linares interval rules out `F ≥ 0.95`). The
+    `F = 1` ceiling that the Bužek-Hillery `5/6` bound sits below is now forbidden by a
+    theorem, not merely by data. -/
+theorem perfect_cloning_impossible_structural_and_empirical :
+    (¬ ∃ (f : ℂ → ℂ × ℂ),
+        (∀ x : ℂ, f x = (x, x)) ∧
+        (∀ x y : ℂ, @inner ℂ ℂ _ x y =
+          @inner ℂ ℂ _ (f x).1 (f y).1 + @inner ℂ ℂ _ (f x).2 (f y).2)) ∧
+      ¬ (lamas_linares_photon_cloning_fidelity.consistentWith (Set.Ici (95 / 100 : ℝ))) :=
+  ⟨no_perfect_cloning_inner_preserving, perfect_cloning_falsified⟩
+
+#check @no_perfect_cloning_inner_preserving
+#check @perfect_cloning_impossible_structural_and_empirical
 
 end PhysProof

@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-19T13:47:54-06:00 -->
+<!-- Last updated: 2026-06-19T15:04:40-06:00 -->
 
 ## Current Project State
 
@@ -348,12 +348,13 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       674 sessions
+       675 sessions
 
 ### Next Priority
-Execution pass 2 (all researched, plans grep-verified, not yet built): the full
-Tsirelson SOS identity; the de Sitter units/log10 bridge (`DeSitterConstraints`
-→ Bousso/CMB); the Holevo `χ ≤ log₂ d` wrapper; the `no_cloning` wiring; su(3)
-`dim = 8` (the span half); the Higgs VEV `v = (√2 G_F)^{−1/2}` chain; the Rydberg
-`R∞ = α²m_e c/2h` relation. Then the L-tier keystones (stat-mech ensemble for the
-Landauer family; the Schwarzschild photon-sphere demonstrator for K3).
+- The genuine `uv_stability` road: give `BalabanPolymerRepresentation`,
+  `BalabanOscillationBound`, `BalabanLargeFieldSuppression` real (non-opaque)
+  content, then construct `rg_steps` as a defined recursion from the Wilson action
+  via `CouplingRecursion` + `coupling_control` — multi-session.
+- A companion to `coupling_tendsto_zero`: the *rate* statement (`g_k = O(k^{-1/2})`)
+  is immediate from the same linear bound and would sharpen the asymptotic-freedom
+  content if a downstream consumer wants it.

@@ -2424,6 +2424,59 @@ theorem gellMannMatrix_linearIndependent : LinearIndependent ℂ gellMannMatrix 
   intro a
   fin_cases a <;> (apply Complex.ext <;> simp_all <;> linarith)
 
+/-! #### su(3) dimension = 8 — the span half (completing the independence)
+
+`gellMannMatrix_linearIndependent` is one half of "the eight Gell-Mann matrices are a
+basis of `su(3)`'s defining representation"; this block supplies the other half — that
+they *span* the 8-dimensional space of trace-zero `3 × 3` complex matrices (the
+complexified `su(3)` / `sl(3,ℂ)`). The headline `gellMannMatrix_span_eq_traceZero` is a
+genuine derivation of the gluon count `dim su(3) = 8`, no longer the definitional
+`card (Fin 8)`. -/
+
+/-- **The Gell-Mann span has dimension exactly 8.** Eight `ℂ`-linearly independent
+    matrices span an 8-dimensional subspace (`finrank_span_eq_card`). -/
+theorem gellMannMatrix_span_finrank_eq_8 :
+    Module.finrank ℂ (Submodule.span ℂ (Set.range gellMannMatrix)) = 8 := by
+  rw [finrank_span_eq_card gellMannMatrix_linearIndependent]
+  simp
+
+/-- The Gell-Mann span lies inside the trace-zero matrices: every generator is traceless
+    (`gellMannMatrix_traceless`). -/
+theorem gellMannMatrix_span_le_traceZero :
+    Submodule.span ℂ (Set.range gellMannMatrix) ≤
+      LinearMap.ker (Matrix.traceLinearMap (Fin 3) ℂ ℂ) := by
+  rw [Submodule.span_le]
+  rintro _ ⟨a, rfl⟩
+  simp only [SetLike.mem_coe, LinearMap.mem_ker, Matrix.traceLinearMap_apply]
+  exact gellMannMatrix_traceless a
+
+/-- **The trace-zero `3 × 3` complex matrices form an 8-dimensional space** — rank-nullity
+    on the (surjective) trace functional: `dim ker = dim Matrix − dim range = 9 − 1 = 8`. -/
+theorem traceZero_finrank_eq_8 :
+    Module.finrank ℂ (LinearMap.ker (Matrix.traceLinearMap (Fin 3) ℂ ℂ)) = 8 := by
+  have hsurj : Function.Surjective (Matrix.traceLinearMap (Fin 3) ℂ ℂ) := by
+    intro c
+    obtain ⟨M, hM⟩ := Matrix.trace_surjective (n := Fin 3) (R := ℂ) c
+    exact ⟨M, by rw [Matrix.traceLinearMap_apply]; exact hM⟩
+  have hrn := LinearMap.finrank_range_add_finrank_ker (Matrix.traceLinearMap (Fin 3) ℂ ℂ)
+  have hrange : Module.finrank ℂ (LinearMap.range (Matrix.traceLinearMap (Fin 3) ℂ ℂ)) = 1 := by
+    rw [LinearMap.range_eq_top.mpr hsurj, finrank_top]; simp
+  have hmat : Module.finrank ℂ (Matrix (Fin 3) (Fin 3) ℂ) = 9 := by
+    rw [Module.finrank_matrix]; simp
+  rw [hrange, hmat] at hrn
+  omega
+
+/-- **su(3) defining representation has dimension exactly 8.** The eight Gell-Mann matrices
+    span *precisely* the trace-zero `3 × 3` complex matrices (`sl(3,ℂ)`, the complexified
+    `su(3)`) — an 8-dimensional space. With `gellMannMatrix_linearIndependent` this makes the
+    eight generators a genuine basis: the gluon count `dim su(3) = 8` is *derived* (span ≤
+    trace-zero, equal dimension 8), not the definitional `card (Fin 8)`. -/
+theorem gellMannMatrix_span_eq_traceZero :
+    Submodule.span ℂ (Set.range gellMannMatrix)
+      = LinearMap.ker (Matrix.traceLinearMap (Fin 3) ℂ ℂ) :=
+  Submodule.eq_of_le_of_finrank_eq gellMannMatrix_span_le_traceZero
+    (by rw [gellMannMatrix_span_finrank_eq_8, traceZero_finrank_eq_8])
+
 /-! #### Brick 3 — Jacobi via the matrix bridge
 
 The matrix algebra `Matrix (Fin 3) (Fin 3) ℂ` inherits the Jacobi identity

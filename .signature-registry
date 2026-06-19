@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-19T13:47:17.228236",
+  "generated": "2026-06-19T15:04:03.309663",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -25425,9 +25425,41 @@
       "signature": "theorem gellMannMatrix_linearIndependent : LinearIndependent \u2102 gellMannMatrix := by rw [Fintype.linearIndependent_iff] intro c hc rw [\u2190 Matrix.ext_iff] at hc have e01",
       "hash": "3459eb1544febbc6"
     },
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannMatrix_span_finrank_eq_8": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 2438,
+      "name": "gellMannMatrix_span_finrank_eq_8",
+      "kind": "theorem",
+      "signature": "theorem gellMannMatrix_span_finrank_eq_8 : Module.finrank \u2102 (Submodule.span \u2102 (Set.range gellMannMatrix)) = 8",
+      "hash": "aa57072dce6f3595"
+    },
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannMatrix_span_le_traceZero": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 2445,
+      "name": "gellMannMatrix_span_le_traceZero",
+      "kind": "theorem",
+      "signature": "theorem gellMannMatrix_span_le_traceZero : Submodule.span \u2102 (Set.range gellMannMatrix) \u2264 LinearMap.ker (Matrix.traceLinearMap (Fin 3) \u2102 \u2102)",
+      "hash": "0b80c19986830e36"
+    },
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::traceZero_finrank_eq_8": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 2455,
+      "name": "traceZero_finrank_eq_8",
+      "kind": "theorem",
+      "signature": "theorem traceZero_finrank_eq_8 : Module.finrank \u2102 (LinearMap.ker (Matrix.traceLinearMap (Fin 3) \u2102 \u2102)) = 8",
+      "hash": "415cb7680e16ca8b"
+    },
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannMatrix_span_eq_traceZero": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 2474,
+      "name": "gellMannMatrix_span_eq_traceZero",
+      "kind": "theorem",
+      "signature": "theorem gellMannMatrix_span_eq_traceZero : Submodule.span \u2102 (Set.range gellMannMatrix) = LinearMap.ker (Matrix.traceLinearMap (Fin 3) \u2102 \u2102)",
+      "hash": "da66b0abd5353831"
+    },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gMM_doubleBracket": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2450,
+      "line": 2503,
       "name": "gMM_doubleBracket",
       "kind": "theorem",
       "signature": "private theorem gMM_doubleBracket (b c d : Fin 8) : \u2045\u2045gellMannMatrix b, gellMannMatrix c\u2046, gellMannMatrix d\u2046 = (2 * Complex.I) ^ 2 \u2022 \u2211 a : Fin 8, (\u2211 p : Fin 8, (gellMann a p d : \u2102) * (gellMann p b c : \u2102)) \u2022 gellMannMatrix a",
@@ -25435,7 +25467,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gMM_jacobi": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2473,
+      "line": 2526,
       "name": "gMM_jacobi",
       "kind": "theorem",
       "signature": "private theorem gMM_jacobi (i j k : Fin 8) : \u2045\u2045gellMannMatrix i, gellMannMatrix j\u2046, gellMannMatrix k\u2046 + \u2045\u2045gellMannMatrix j, gellMannMatrix k\u2046, gellMannMatrix i\u2046 + \u2045\u2045gellMannMatrix k, gellMannMatrix i\u2046, gellMannMatrix j\u2046 = 0",
@@ -25443,7 +25475,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gMM_jacobi_expand": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2502,
+      "line": 2555,
       "name": "gMM_jacobi_expand",
       "kind": "theorem",
       "signature": "private theorem gMM_jacobi_expand (i j k : Fin 8) : (2 * Complex.I) ^ 2 \u2022 \u2211 a : Fin 8, jacSumC a i j k \u2022 gellMannMatrix a = 0",
@@ -25451,7 +25483,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_satisfiesJacobi": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2531,
+      "line": 2584,
       "name": "gellMann_satisfiesJacobi",
       "kind": "theorem",
       "signature": "theorem gellMann_satisfiesJacobi : SatisfiesJacobi gellMann := by intro a i j k have hjac",
@@ -25459,7 +25491,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::su3ValidSC": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2552,
+      "line": 2605,
       "name": "su3ValidSC",
       "kind": "def",
       "signature": "noncomputable def su3ValidSC : ValidSC 8 := \u27e8gellMann, gellMann_isAntisym, gellMann_satisfiesJacobi\u27e9 /",
@@ -25467,7 +25499,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::validSCFieldStrengthBracket": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2580,
+      "line": 2633,
       "name": "validSCFieldStrengthBracket",
       "kind": "def",
       "signature": "noncomputable def validSCFieldStrengthBracket {n : \u2115} (v : ValidSC n) (A : Fin 4 \u2192 Fin n \u2192 \u211d) (\u03bc \u03bd : Fin 4) : Fin n \u2192 \u211d",
@@ -25475,7 +25507,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::validSCFieldStrengthBracket_antisymm": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2588,
+      "line": 2641,
       "name": "validSCFieldStrengthBracket_antisymm",
       "kind": "theorem",
       "signature": "theorem validSCFieldStrengthBracket_antisymm {n : \u2115} (v : ValidSC n) (A : Fin 4 \u2192 Fin n \u2192 \u211d) (\u03bc \u03bd : Fin 4) : validSCFieldStrengthBracket v A \u03bc \u03bd = - validSCFieldStrengthBracket v A \u03bd \u03bc",
@@ -25483,7 +25515,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::validSCFieldStrengthBracket_diag": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2596,
+      "line": 2649,
       "name": "validSCFieldStrengthBracket_diag",
       "kind": "theorem",
       "signature": "theorem validSCFieldStrengthBracket_diag {n : \u2115} (v : ValidSC n) (A : Fin 4 \u2192 Fin n \u2192 \u211d) (\u03bc : Fin 4) : validSCFieldStrengthBracket v A \u03bc \u03bc = 0",
@@ -25491,7 +25523,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannFieldStrengthBracket": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2606,
+      "line": 2659,
       "name": "gellMannFieldStrengthBracket",
       "kind": "def",
       "signature": "noncomputable def gellMannFieldStrengthBracket (A : Fin 4 \u2192 Fin 8 \u2192 \u211d) (\u03bc \u03bd : Fin 4) : Fin 8 \u2192 \u211d",
@@ -25499,7 +25531,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannFieldStrengthBracket_antisymm": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2611,
+      "line": 2664,
       "name": "gellMannFieldStrengthBracket_antisymm",
       "kind": "theorem",
       "signature": "theorem gellMannFieldStrengthBracket_antisymm (A : Fin 4 \u2192 Fin 8 \u2192 \u211d) (\u03bc \u03bd : Fin 4) : gellMannFieldStrengthBracket A \u03bc \u03bd = - gellMannFieldStrengthBracket A \u03bd \u03bc",
@@ -25507,7 +25539,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannFieldStrengthBracket_diag": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2618,
+      "line": 2671,
       "name": "gellMannFieldStrengthBracket_diag",
       "kind": "theorem",
       "signature": "theorem gellMannFieldStrengthBracket_diag (A : Fin 4 \u2192 Fin 8 \u2192 \u211d) (\u03bc : Fin 4) : gellMannFieldStrengthBracket A \u03bc \u03bc = 0",
@@ -25515,7 +25547,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannFieldStrengthBracket_ne_zero": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2630,
+      "line": 2683,
       "name": "gellMannFieldStrengthBracket_ne_zero",
       "kind": "theorem",
       "signature": "theorem gellMannFieldStrengthBracket_ne_zero : gellMannFieldStrengthBracket (fun \u03bc => if \u03bc = 0 then e8 0 else e8 1) 0 1 \u2260 0",
@@ -32257,9 +32289,17 @@
       "signature": "theorem coupling_control (rec : CouplingRecursion) (\u03b3\u2080 : \u211d) (h\u03b3\u2080 : 0 < \u03b3\u2080) (hg\u2080 : rec.g 0 = \u03b3\u2080) (hsmall : rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080) < rec.b\u2080 / 2) /- Monotonicity: if g_k \u2264 \u03b3\u2080 then the remainder bound at g_k is at most the remainder bound at \u03b3\u2080. This holds when g \u21a6 C_sf\u00b7g\u00b2 + C_lf\u00b7exp(-p\u2080(g)) is monotone on (0, \u03b3\u2080], which is true for small \u03b3\u2080. -/ (hrem_mono : \u2200 k, rec.g k \u2264 \u03b3\u2080 \u2192 rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 (rec.g k)) \u2264 rec.C_sf * \u03b3\u2080 ^ 2 + rec.",
       "hash": "b914df28aeec9459"
     },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::coupling_tendsto_zero": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 557,
+      "name": "coupling_tendsto_zero",
+      "kind": "theorem",
+      "signature": "theorem coupling_tendsto_zero (rec : CouplingRecursion) (\u03b3\u2080 : \u211d) (h\u03b3\u2080 : 0 < \u03b3\u2080) (hg\u2080 : rec.g 0 = \u03b3\u2080) (hsmall : rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080) < rec.b\u2080 / 2) (hrem_mono : \u2200 k, rec.g k \u2264 \u03b3\u2080 \u2192 rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 (rec.g k)) \u2264 rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080)) : Filter.Tendsto rec.g Filter.atTop (nhds 0)",
+      "hash": "40f46d31644b2c07"
+    },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::latticeLinks_at_scale": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 572,
+      "line": 626,
       "name": "latticeLinks_at_scale",
       "kind": "def",
       "signature": "def latticeLinks_at_scale (d : \u2115) (vol : \u211d) (k : \u2115) : \u211d := 4 * vol ^ (d : \u211d) * (2 : \u211d) ^ ((d : \u2124) * (k : \u2124)) /",
@@ -32267,7 +32307,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::linkDecayProduct": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 583,
+      "line": 637,
       "name": "linkDecayProduct",
       "kind": "def",
       "signature": "def linkDecayProduct (d : \u2115) (vol : \u211d) (k : \u2115) : \u211d := latticeLinks_at_scale d vol k * (2 : \u211d) ^ (-(d : \u2124) * (k : \u2124)) /",
@@ -32275,7 +32315,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::linkDecayProduct_independent_of_k": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 598,
+      "line": 652,
       "name": "linkDecayProduct_independent_of_k",
       "kind": "theorem",
       "signature": "theorem linkDecayProduct_independent_of_k (d : \u2115) (vol : \u211d) (k : \u2115) : linkDecayProduct d vol k = 4 * vol ^ (d : \u211d)",
@@ -36467,7 +36507,7 @@
     },
     "PhysProof/Physics/Quantum/TsirelsonBound.lean::sqrt_eight_eq": {
       "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
-      "line": 54,
+      "line": 58,
       "name": "sqrt_eight_eq",
       "kind": "theorem",
       "signature": "theorem sqrt_eight_eq : Real.sqrt 8 = 2 * Real.sqrt 2 := by rw [show (8 : \u211d) = 2 ^ 2 * 2 by norm_num, Real.sqrt_mul (by positivity) 2, Real.sqrt_sq (by norm_num : (0 : \u211d) \u2264 2)] /",
@@ -36475,11 +36515,43 @@
     },
     "PhysProof/Physics/Quantum/TsirelsonBound.lean::norm_le_two_sqrt_two_of_normSq_le_eight": {
       "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
-      "line": 67,
+      "line": 71,
       "name": "norm_le_two_sqrt_two_of_normSq_le_eight",
       "kind": "theorem",
       "signature": "theorem norm_le_two_sqrt_two_of_normSq_le_eight (C : E) (hC : IsSelfAdjoint C) (h : \u2016C * C\u2016 \u2264 8) : \u2016C\u2016 \u2264 2 * Real.sqrt 2",
       "hash": "89f27a63a45811fc"
+    },
+    "PhysProof/Physics/Quantum/TsirelsonBound.lean::chsh_operator_sq": {
+      "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
+      "line": 112,
+      "name": "chsh_operator_sq",
+      "kind": "theorem",
+      "signature": "theorem chsh_operator_sq (a\u2080 a\u2081 b\u2080 b\u2081 : E) (ha\u2080 : a\u2080 * a\u2080 = 1) (ha\u2081 : a\u2081 * a\u2081 = 1) (hb\u2080 : b\u2080 * b\u2080 = 1) (hb\u2081 : b\u2081 * b\u2081 = 1) (h\u2080\u2080 : Commute a\u2080 b\u2080) (h\u2080\u2081 : Commute a\u2080 b\u2081) (h\u2081\u2080 : Commute a\u2081 b\u2080) (h\u2081\u2081 : Commute a\u2081 b\u2081) : (a\u2080 * b\u2080 + a\u2080 * b\u2081 + a\u2081 * b\u2080 - a\u2081 * b\u2081) * (a\u2080 * b\u2080 + a\u2080 * b\u2081 + a\u2081 * b\u2080 - a\u2081 * b\u2081) = 4 - (a\u2080 * a\u2081 - a\u2081 * a\u2080) * (b\u2080 * b\u2081 - b\u2081 * b\u2080)",
+      "hash": "ca50d4e06b888c16"
+    },
+    "PhysProof/Physics/Quantum/TsirelsonBound.lean::norm_commutator_le_two": {
+      "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
+      "line": 176,
+      "name": "norm_commutator_le_two",
+      "kind": "theorem",
+      "signature": "theorem norm_commutator_le_two (x y : E) (hx : \u2016x\u2016 \u2264 1) (hy : \u2016y\u2016 \u2264 1) : \u2016x * y - y * x\u2016 \u2264 2",
+      "hash": "647ead7a84722abf"
+    },
+    "PhysProof/Physics/Quantum/TsirelsonBound.lean::norm_selfAdjoint_involution_le_one": {
+      "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
+      "line": 188,
+      "name": "norm_selfAdjoint_involution_le_one",
+      "kind": "theorem",
+      "signature": "theorem norm_selfAdjoint_involution_le_one [Nontrivial E] (a : E) (ha : IsSelfAdjoint a) (hinv : a * a = 1) : \u2016a\u2016 \u2264 1",
+      "hash": "3e027b0532af2156"
+    },
+    "PhysProof/Physics/Quantum/TsirelsonBound.lean::chsh_tsirelson_ceiling": {
+      "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
+      "line": 203,
+      "name": "chsh_tsirelson_ceiling",
+      "kind": "theorem",
+      "signature": "theorem chsh_tsirelson_ceiling [Nontrivial E] (a\u2080 a\u2081 b\u2080 b\u2081 : E) (sa\u2080 : IsSelfAdjoint a\u2080) (sa\u2081 : IsSelfAdjoint a\u2081) (sb\u2080 : IsSelfAdjoint b\u2080) (sb\u2081 : IsSelfAdjoint b\u2081) (ha\u2080 : a\u2080 * a\u2080 = 1) (ha\u2081 : a\u2081 * a\u2081 = 1) (hb\u2080 : b\u2080 * b\u2080 = 1) (hb\u2081 : b\u2081 * b\u2081 = 1) (h\u2080\u2080 : Commute a\u2080 b\u2080) (h\u2080\u2081 : Commute a\u2080 b\u2081) (h\u2081\u2080 : Commute a\u2081 b\u2080) (h\u2081\u2081 : Commute a\u2081 b\u2081) : \u2016a\u2080 * b\u2080 + a\u2080 * b\u2081 + a\u2081 * b\u2080 - a\u2081 * b\u2081\u2016 \u2264 2 * Real.sqrt 2",
+      "hash": "b67f087d8f2ef104"
     },
     "PhysProof/Physics/Quantum/WheelerDeWitt.lean::MinisuperspaceWDW": {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
@@ -40475,7 +40547,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::de_sitter_entropy_log10": {
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
-      "line": 129,
+      "line": 131,
       "name": "de_sitter_entropy_log10",
       "kind": "def",
       "signature": "def de_sitter_entropy_log10 : Measurement where experimentName",
@@ -40483,7 +40555,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::de_sitter_temperature_log10_eV": {
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
-      "line": 142,
+      "line": 144,
       "name": "de_sitter_temperature_log10_eV",
       "kind": "def",
       "signature": "def de_sitter_temperature_log10_eV : Measurement where experimentName",
@@ -40491,7 +40563,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::observable_universe_entropy_log10": {
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
-      "line": 154,
+      "line": 156,
       "name": "observable_universe_entropy_log10",
       "kind": "def",
       "signature": "def observable_universe_entropy_log10 : Measurement where experimentName",
@@ -40499,7 +40571,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::de_sitter_entropy_huge": {
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
-      "line": 167,
+      "line": 169,
       "name": "de_sitter_entropy_huge",
       "kind": "theorem",
       "signature": "theorem de_sitter_entropy_huge : (100 : \u211d) < (de_sitter_entropy_log10.value : \u211d)",
@@ -40507,7 +40579,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::de_sitter_temperature_subeV": {
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
-      "line": 172,
+      "line": 174,
       "name": "de_sitter_temperature_subeV",
       "kind": "theorem",
       "signature": "theorem de_sitter_temperature_subeV : (de_sitter_temperature_log10_eV.value : \u211d) < 0",
@@ -40515,7 +40587,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::hilbert_dimension_dwarfs_universe": {
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
-      "line": 180,
+      "line": 182,
       "name": "hilbert_dimension_dwarfs_universe",
       "kind": "theorem",
       "signature": "theorem hilbert_dimension_dwarfs_universe : (observable_universe_entropy_log10.value : \u211d) < de_sitter_entropy_log10.value",
@@ -40523,7 +40595,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::cyclic_universe_window_and_de_sitter_scale": {
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
-      "line": 193,
+      "line": 195,
       "name": "cyclic_universe_window_and_de_sitter_scale",
       "kind": "theorem",
       "signature": "theorem cyclic_universe_window_and_de_sitter_scale : ((10 : \u211d) ^ 10 < Real.exp ((10 : \u211d) ^ 66)) \u2227 (observable_universe_entropy_log10.value : \u211d) < de_sitter_entropy_log10.value",
@@ -40531,7 +40603,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::deSitterEntropyTest_consistent": {
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
-      "line": 207,
+      "line": 209,
       "name": "deSitterEntropyTest_consistent",
       "kind": "theorem",
       "signature": "theorem deSitterEntropyTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -40539,7 +40611,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::deSitterTemperatureTest_consistent": {
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
-      "line": 221,
+      "line": 223,
       "name": "deSitterTemperatureTest_consistent",
       "kind": "theorem",
       "signature": "theorem deSitterTemperatureTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -40547,7 +40619,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::universeEntropyTest_consistent": {
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
-      "line": 235,
+      "line": 237,
       "name": "universeEntropyTest_consistent",
       "kind": "theorem",
       "signature": "theorem universeEntropyTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -40555,7 +40627,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::desitter_entropy_grows_as_Lambda_shrinks": {
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
-      "line": 265,
+      "line": 267,
       "name": "desitter_entropy_grows_as_Lambda_shrinks",
       "kind": "theorem",
       "signature": "theorem desitter_entropy_grows_as_Lambda_shrinks : dS_entropy 1 2 < dS_entropy 1 1",
@@ -40563,7 +40635,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::generic_spectrum_is_approximately_commensurable": {
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
-      "line": 273,
+      "line": 275,
       "name": "generic_spectrum_is_approximately_commensurable",
       "kind": "theorem",
       "signature": "theorem generic_spectrum_is_approximately_commensurable : \u2203 (E' : Fin 3 \u2192 \u211d) (\u03c9 : \u211d), Commensurable E' \u03c9 \u2227 \u2200 k, |(![Real.sqrt 2, Real.pi, Real.sqrt 3] : Fin 3 \u2192 \u211d) k - E' k| < (1 / 100 : \u211d)",
@@ -40571,11 +40643,51 @@
     },
     "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::bb_threshold_is_exponential": {
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
-      "line": 283,
+      "line": 285,
       "name": "bb_threshold_is_exponential",
       "kind": "theorem",
       "signature": "theorem bb_threshold_is_exponential (Noo : \u211d) : Noo / (Real.exp (-(10 : \u211d) ^ 66) * 1) = Noo * Real.exp ((10 : \u211d) ^ 66) / 1",
       "hash": "53724c1ce146cc6b"
+    },
+    "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::measuredLambdaPlanck": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 307,
+      "name": "measuredLambdaPlanck",
+      "kind": "def",
+      "signature": "noncomputable def measuredLambdaPlanck : \u211d := 2888 / 10 ^ 125 theorem measuredLambdaPlanck_pos : 0 < measuredLambdaPlanck",
+      "hash": "7965e5f71767843d"
+    },
+    "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::measuredLambdaPlanck_pos": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 309,
+      "name": "measuredLambdaPlanck_pos",
+      "kind": "theorem",
+      "signature": "theorem measuredLambdaPlanck_pos : 0 < measuredLambdaPlanck := by unfold measuredLambdaPlanck; positivity /",
+      "hash": "64bb2a2b91fcd9e5"
+    },
+    "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::dS_entropy_measured_bracket": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 316,
+      "name": "dS_entropy_measured_bracket",
+      "kind": "theorem",
+      "signature": "theorem dS_entropy_measured_bracket : (10 : \u211d) ^ 120 \u2264 dS_entropy 1 measuredLambdaPlanck \u2227 dS_entropy 1 measuredLambdaPlanck \u2264 10 ^ 125",
+      "hash": "e796209f37c79284"
+    },
+    "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::dS_entropy_log10_band_derived": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 333,
+      "name": "dS_entropy_log10_band_derived",
+      "kind": "theorem",
+      "signature": "theorem dS_entropy_log10_band_derived : Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) \u2208 Set.Icc (120 : \u211d) 125",
+      "hash": "5c4fa1d76d4f242a"
+    },
+    "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::de_sitter_entropy_log10_band_is_derived": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 355,
+      "name": "de_sitter_entropy_log10_band_is_derived",
+      "kind": "theorem",
+      "signature": "theorem de_sitter_entropy_log10_band_is_derived : Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) \u2208 Set.Icc (118 : \u211d) 126",
+      "hash": "3c0a9217dbd439d2"
     },
     "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean::gw150914_final_mass": {
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
@@ -40979,7 +41091,7 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::alpha_inverse_codata2022": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 185,
+      "line": 186,
       "name": "alpha_inverse_codata2022",
       "kind": "def",
       "signature": "def alpha_inverse_codata2022 : Measurement where experimentName",
@@ -40987,7 +41099,7 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::alpha_inverse_codata2018": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 198,
+      "line": 199,
       "name": "alpha_inverse_codata2018",
       "kind": "def",
       "signature": "def alpha_inverse_codata2018 : Measurement where experimentName",
@@ -40995,7 +41107,7 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::sin2_theta_w": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 221,
+      "line": 222,
       "name": "sin2_theta_w",
       "kind": "def",
       "signature": "def sin2_theta_w : Measurement where experimentName",
@@ -41003,7 +41115,7 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::proton_electron_mass_ratio": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 236,
+      "line": 237,
       "name": "proton_electron_mass_ratio",
       "kind": "def",
       "signature": "def proton_electron_mass_ratio : Measurement where experimentName",
@@ -41011,7 +41123,7 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::rydberg_constant": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 249,
+      "line": 250,
       "name": "rydberg_constant",
       "kind": "def",
       "signature": "def rydberg_constant : Measurement where experimentName",
@@ -41019,7 +41131,7 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::gravitational_constant_scaled": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 265,
+      "line": 266,
       "name": "gravitational_constant_scaled",
       "kind": "def",
       "signature": "def gravitational_constant_scaled : Measurement where experimentName",
@@ -41027,7 +41139,7 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::proton_charge_radius": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 279,
+      "line": 280,
       "name": "proton_charge_radius",
       "kind": "def",
       "signature": "def proton_charge_radius : Measurement where experimentName",
@@ -41035,7 +41147,7 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::alpha_inverse_2022_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 291,
+      "line": 292,
       "name": "alpha_inverse_2022_consistent",
       "kind": "theorem",
       "signature": "theorem alpha_inverse_2022_consistent : alpha_inverse_codata2022.consistentWith (Set.Icc 137 (13704/100))",
@@ -41043,7 +41155,7 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::alpha_s_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 297,
+      "line": 298,
       "name": "alpha_s_consistent",
       "kind": "theorem",
       "signature": "theorem alpha_s_consistent : alpha_s_mz.consistentWith (Set.Icc (10/100) (13/100))",
@@ -41051,7 +41163,7 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::sin2_theta_w_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 303,
+      "line": 304,
       "name": "sin2_theta_w_consistent",
       "kind": "theorem",
       "signature": "theorem sin2_theta_w_consistent : sin2_theta_w.consistentWith (Set.Icc (22/100) (24/100))",
@@ -41059,7 +41171,7 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::mass_ratio_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 309,
+      "line": 310,
       "name": "mass_ratio_consistent",
       "kind": "theorem",
       "signature": "theorem mass_ratio_consistent : proton_electron_mass_ratio.consistentWith (Set.Icc 1836 1837)",
@@ -41067,7 +41179,7 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::rydberg_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 315,
+      "line": 316,
       "name": "rydberg_consistent",
       "kind": "theorem",
       "signature": "theorem rydberg_consistent : rydberg_constant.consistentWith (Set.Icc 10973731 10973732)",
@@ -41075,7 +41187,7 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::gravitational_constant_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 321,
+      "line": 322,
       "name": "gravitational_constant_consistent",
       "kind": "theorem",
       "signature": "theorem gravitational_constant_consistent : gravitational_constant_scaled.consistentWith (Set.Icc (667/100) (668/100))",
@@ -41083,7 +41195,7 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::alpha_codata_shift_detected": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 339,
+      "line": 340,
       "name": "alpha_codata_shift_detected",
       "kind": "theorem",
       "signature": "theorem alpha_codata_shift_detected : alpha_inverse_codata2018.disjointFrom alpha_inverse_codata2022",
@@ -41091,11 +41203,27 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::codata2022_long_chain_3_constant_1sigma_witness": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 396,
+      "line": 397,
       "name": "codata2022_long_chain_3_constant_1sigma_witness",
       "kind": "theorem",
       "signature": "theorem codata2022_long_chain_3_constant_1sigma_witness : (alpha_inverse_codata2022.value : \u211d) + (alpha_inverse_codata2022.uncertainty : \u211d) \u2264 (137036 / 1000 : \u211d) \u2227 (proton_electron_mass_ratio.value : \u211d) + (proton_electron_mass_ratio.uncertainty : \u211d) \u2264 (1836153 / 1000 : \u211d) \u2227 alpha_inverse_codata2018.disjointFrom alpha_inverse_codata2022",
       "hash": "bc89091bb7d03831"
+    },
+    "PhysProof/Validation/FundamentalConstantsTest.lean::rydbergEnergy_derived_eV": {
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "line": 425,
+      "name": "rydbergEnergy_derived_eV",
+      "kind": "def",
+      "signature": "noncomputable def rydbergEnergy_derived_eV : \u211a := (electron_mass_mev.value * 1000000) / (alpha_inverse_codata2022.value) ^ 2 / 2 /",
+      "hash": "9411ea0408acbca9"
+    },
+    "PhysProof/Validation/FundamentalConstantsTest.lean::rydbergEnergy_derived_consistent": {
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "line": 432,
+      "name": "rydbergEnergy_derived_consistent",
+      "kind": "theorem",
+      "signature": "theorem rydbergEnergy_derived_consistent : (136056 : \u211a) / 10000 < rydbergEnergy_derived_eV \u2227 rydbergEnergy_derived_eV < (136058 : \u211a) / 10000",
+      "hash": "2951db4ef38caaf6"
     },
     "PhysProof/Validation/HeisenbergMetrologyTest.lean::heisenberg_to_sql_ratio_n4": {
       "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
@@ -41379,7 +41507,7 @@
     },
     "PhysProof/Validation/InformationTheoryBenchmarksTest.lean::shannon_hartley_v92": {
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 215,
+      "line": 216,
       "name": "shannon_hartley_v92",
       "kind": "def",
       "signature": "def shannon_hartley_v92 : Measurement where experimentName",
@@ -41387,7 +41515,7 @@
     },
     "PhysProof/Validation/InformationTheoryBenchmarksTest.lean::holevo_qubit_bound": {
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 235,
+      "line": 236,
       "name": "holevo_qubit_bound",
       "kind": "def",
       "signature": "def holevo_qubit_bound : Measurement where experimentName",
@@ -41395,7 +41523,7 @@
     },
     "PhysProof/Validation/InformationTheoryBenchmarksTest.lean::micius_qkd_rate_ratio": {
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 258,
+      "line": 259,
       "name": "micius_qkd_rate_ratio",
       "kind": "def",
       "signature": "def micius_qkd_rate_ratio : Measurement where experimentName",
@@ -41403,7 +41531,7 @@
     },
     "PhysProof/Validation/InformationTheoryBenchmarksTest.lean::shannon_hartley_v92_value": {
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 270,
+      "line": 271,
       "name": "shannon_hartley_v92_value",
       "kind": "theorem",
       "signature": "theorem shannon_hartley_v92_value : (shannon_hartley_v92.value : \u211d) = 106 / 100",
@@ -41411,7 +41539,7 @@
     },
     "PhysProof/Validation/InformationTheoryBenchmarksTest.lean::holevo_qubit_bound_value": {
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 274,
+      "line": 275,
       "name": "holevo_qubit_bound_value",
       "kind": "theorem",
       "signature": "theorem holevo_qubit_bound_value : (holevo_qubit_bound.value : \u211d) = 1",
@@ -41419,7 +41547,7 @@
     },
     "PhysProof/Validation/InformationTheoryBenchmarksTest.lean::micius_qkd_rate_ratio_value": {
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 278,
+      "line": 279,
       "name": "micius_qkd_rate_ratio_value",
       "kind": "theorem",
       "signature": "theorem micius_qkd_rate_ratio_value : (micius_qkd_rate_ratio.value : \u211d) = 12 / 100",
@@ -41427,7 +41555,7 @@
     },
     "PhysProof/Validation/InformationTheoryBenchmarksTest.lean::information_benchmarks_positive": {
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 284,
+      "line": 285,
       "name": "information_benchmarks_positive",
       "kind": "theorem",
       "signature": "theorem information_benchmarks_positive : (0 : \u211d) < (shannon_hartley_v92.value : \u211d) \u2227 (0 : \u211d) < (holevo_qubit_bound.value : \u211d) \u2227 (0 : \u211d) < (micius_qkd_rate_ratio.value : \u211d)",
@@ -41435,7 +41563,7 @@
     },
     "PhysProof/Validation/InformationTheoryBenchmarksTest.lean::shannonHartleyV92Test_consistent": {
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 316,
+      "line": 317,
       "name": "shannonHartleyV92Test_consistent",
       "kind": "theorem",
       "signature": "theorem shannonHartleyV92Test_consistent : TestablePrediction.isConsistent (alpha",
@@ -41443,7 +41571,7 @@
     },
     "PhysProof/Validation/InformationTheoryBenchmarksTest.lean::holevoQubitTest_consistent": {
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 322,
+      "line": 323,
       "name": "holevoQubitTest_consistent",
       "kind": "theorem",
       "signature": "theorem holevoQubitTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -41451,7 +41579,7 @@
     },
     "PhysProof/Validation/InformationTheoryBenchmarksTest.lean::miciusQKDTest_consistent": {
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 328,
+      "line": 329,
       "name": "miciusQKDTest_consistent",
       "kind": "theorem",
       "signature": "theorem miciusQKDTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -41459,7 +41587,7 @@
     },
     "PhysProof/Validation/InformationTheoryBenchmarksTest.lean::holevo_sub_capacity_falsified": {
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 348,
+      "line": 349,
       "name": "holevo_sub_capacity_falsified",
       "kind": "theorem",
       "signature": "theorem holevo_sub_capacity_falsified : \u00ac (holevo_qubit_bound.consistentWith (Set.Icc (0 : \u211d) (1 / 2)))",
@@ -41467,11 +41595,27 @@
     },
     "PhysProof/Validation/InformationTheoryBenchmarksTest.lean::info_theory_benchmarks_long_chain_bundle": {
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 377,
+      "line": 378,
       "name": "info_theory_benchmarks_long_chain_bundle",
       "kind": "theorem",
       "signature": "theorem info_theory_benchmarks_long_chain_bundle : TestablePrediction.isConsistent (alpha",
       "hash": "eca250429ff8061f"
+    },
+    "PhysProof/Validation/InformationTheoryBenchmarksTest.lean::holevo_qubit_ceiling_eq_log2_dim": {
+      "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "line": 404,
+      "name": "holevo_qubit_ceiling_eq_log2_dim",
+      "kind": "theorem",
+      "signature": "theorem holevo_qubit_ceiling_eq_log2_dim : Real.logb 2 2 = 1 := Real.logb_self_eq_one (by norm_num) /",
+      "hash": "cc433671696e9b22"
+    },
+    "PhysProof/Validation/InformationTheoryBenchmarksTest.lean::holevo_qubit_value_eq_log2_dim": {
+      "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "line": 412,
+      "name": "holevo_qubit_value_eq_log2_dim",
+      "kind": "theorem",
+      "signature": "theorem holevo_qubit_value_eq_log2_dim : (holevo_qubit_bound.value : \u211d) = Real.logb 2 2",
+      "hash": "d5603d5092a9f41f"
     },
     "PhysProof/Validation/LandauerTest.lean::landauer_erasure_berut": {
       "file": "PhysProof/Validation/LandauerTest.lean",
@@ -42697,6 +42841,46 @@
       "signature": "theorem higgs_long_chain_electroweak_hierarchy_via_quartic : (higgs_mass_combined.value : \u211d) / (higgs_vev.value : \u211d) \u2208 Set.Icc (505 / 1000 : \u211d) (515 / 1000) \u2227 (80 : \u211d) + 1 < (higgs_mass_combined.value : \u211d) - (higgs_mass_combined.uncertainty : \u211d)",
       "hash": "8bfd55b5d8d7ed1f"
     },
+    "PhysProof/Validation/ParticlePhysics/HiggsTest.lean::fermiConstant_GeVm2": {
+      "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+      "line": 299,
+      "name": "fermiConstant_GeVm2",
+      "kind": "def",
+      "signature": "noncomputable def fermiConstant_GeVm2 : \u211d := 11663787 / 1000000000000 theorem fermiConstant_pos : 0 < fermiConstant_GeVm2",
+      "hash": "d5f6e18eaced9e09"
+    },
+    "PhysProof/Validation/ParticlePhysics/HiggsTest.lean::fermiConstant_pos": {
+      "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+      "line": 301,
+      "name": "fermiConstant_pos",
+      "kind": "theorem",
+      "signature": "theorem fermiConstant_pos : 0 < fermiConstant_GeVm2 := by unfold fermiConstant_GeVm2; norm_num /",
+      "hash": "6a751f8280183ea7"
+    },
+    "PhysProof/Validation/ParticlePhysics/HiggsTest.lean::higgsVev_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+      "line": 306,
+      "name": "higgsVev_derived",
+      "kind": "def",
+      "signature": "noncomputable def higgsVev_derived : \u211d := Real.sqrt (1 / (Real.sqrt 2 * fermiConstant_GeVm2)) /",
+      "hash": "a7a57c7d1905f94c"
+    },
+    "PhysProof/Validation/ParticlePhysics/HiggsTest.lean::higgsVev_derived_mem_band": {
+      "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+      "line": 312,
+      "name": "higgsVev_derived_mem_band",
+      "kind": "theorem",
+      "signature": "theorem higgsVev_derived_mem_band : higgsVev_derived \u2208 Set.Icc (246 : \u211d) 247 := by unfold higgsVev_derived have hgF : (0 : \u211d) < fermiConstant_GeVm2",
+      "hash": "ca81e2652d1d1902"
+    },
+    "PhysProof/Validation/ParticlePhysics/HiggsTest.lean::higgs_vev_matches_fermi_derivation": {
+      "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+      "line": 339,
+      "name": "higgs_vev_matches_fermi_derivation",
+      "kind": "theorem",
+      "signature": "theorem higgs_vev_matches_fermi_derivation : (higgs_vev.value : \u211d) \u2208 Set.Icc (246 : \u211d) 247 \u2227 higgsVev_derived \u2208 Set.Icc (246 : \u211d) 247",
+      "hash": "f19c210b0fc4ddd3"
+    },
     "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean::lamb_shift_2s_2p": {
       "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
       "line": 139,
@@ -43691,7 +43875,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::buzek_hillery_universal_1to2_ceiling": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 286,
+      "line": 287,
       "name": "buzek_hillery_universal_1to2_ceiling",
       "kind": "def",
       "signature": "def buzek_hillery_universal_1to2_ceiling : Measurement where experimentName",
@@ -43699,7 +43883,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::lamas_linares_photon_cloning_fidelity": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 306,
+      "line": 307,
       "name": "lamas_linares_photon_cloning_fidelity",
       "kind": "def",
       "signature": "def lamas_linares_photon_cloning_fidelity : Measurement where experimentName",
@@ -43707,7 +43891,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::cummins_nmr_cloning_fidelity": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 325,
+      "line": 326,
       "name": "cummins_nmr_cloning_fidelity",
       "kind": "def",
       "signature": "def cummins_nmr_cloning_fidelity : Measurement where experimentName",
@@ -43715,7 +43899,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::sciarrino_1to3_phase_covariant_cloning": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 347,
+      "line": 348,
       "name": "sciarrino_1to3_phase_covariant_cloning",
       "kind": "def",
       "signature": "def sciarrino_1to3_phase_covariant_cloning : Measurement where experimentName",
@@ -43723,7 +43907,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::buzek_hillery_universal_1to2_ceiling_value": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 359,
+      "line": 360,
       "name": "buzek_hillery_universal_1to2_ceiling_value",
       "kind": "theorem",
       "signature": "theorem buzek_hillery_universal_1to2_ceiling_value : (buzek_hillery_universal_1to2_ceiling.value : \u211d) = 8333 / 10000",
@@ -43731,7 +43915,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::lamas_linares_photon_cloning_fidelity_value": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 363,
+      "line": 364,
       "name": "lamas_linares_photon_cloning_fidelity_value",
       "kind": "theorem",
       "signature": "theorem lamas_linares_photon_cloning_fidelity_value : (lamas_linares_photon_cloning_fidelity.value : \u211d) = 81 / 100",
@@ -43739,7 +43923,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::cummins_nmr_cloning_fidelity_value": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 367,
+      "line": 368,
       "name": "cummins_nmr_cloning_fidelity_value",
       "kind": "theorem",
       "signature": "theorem cummins_nmr_cloning_fidelity_value : (cummins_nmr_cloning_fidelity.value : \u211d) = 8333 / 10000",
@@ -43747,7 +43931,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::sciarrino_1to3_phase_covariant_cloning_value": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 371,
+      "line": 372,
       "name": "sciarrino_1to3_phase_covariant_cloning_value",
       "kind": "theorem",
       "signature": "theorem sciarrino_1to3_phase_covariant_cloning_value : (sciarrino_1to3_phase_covariant_cloning.value : \u211d) = 833 / 1000",
@@ -43755,7 +43939,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::cloning_fidelities_positive": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 377,
+      "line": 378,
       "name": "cloning_fidelities_positive",
       "kind": "theorem",
       "signature": "theorem cloning_fidelities_positive : (0 : \u211d) < (buzek_hillery_universal_1to2_ceiling.value : \u211d) \u2227 (0 : \u211d) < (lamas_linares_photon_cloning_fidelity.value : \u211d) \u2227 (0 : \u211d) < (cummins_nmr_cloning_fidelity.value : \u211d) \u2227 (0 : \u211d) < (sciarrino_1to3_phase_covariant_cloning.value : \u211d)",
@@ -43763,7 +43947,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::cloning_fidelities_below_unity": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 391,
+      "line": 392,
       "name": "cloning_fidelities_below_unity",
       "kind": "theorem",
       "signature": "theorem cloning_fidelities_below_unity : (buzek_hillery_universal_1to2_ceiling.value : \u211d) < 1 \u2227 (lamas_linares_photon_cloning_fidelity.value : \u211d) < 1 \u2227 (cummins_nmr_cloning_fidelity.value : \u211d) < 1 \u2227 (sciarrino_1to3_phase_covariant_cloning.value : \u211d) < 1",
@@ -43771,7 +43955,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::buzekHilleryCeilingTest_consistent": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 437,
+      "line": 438,
       "name": "buzekHilleryCeilingTest_consistent",
       "kind": "theorem",
       "signature": "theorem buzekHilleryCeilingTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -43779,7 +43963,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::lamasLinaresCloningTest_consistent": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 444,
+      "line": 445,
       "name": "lamasLinaresCloningTest_consistent",
       "kind": "theorem",
       "signature": "theorem lamasLinaresCloningTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -43787,7 +43971,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::cumminsNMRCloningTest_consistent": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 451,
+      "line": 452,
       "name": "cumminsNMRCloningTest_consistent",
       "kind": "theorem",
       "signature": "theorem cumminsNMRCloningTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -43795,7 +43979,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::sciarrinoPhaseCovariantTest_consistent": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 458,
+      "line": 459,
       "name": "sciarrinoPhaseCovariantTest_consistent",
       "kind": "theorem",
       "signature": "theorem sciarrinoPhaseCovariantTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -43803,7 +43987,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::universal_cloning_fidelity_ordering": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 475,
+      "line": 476,
       "name": "universal_cloning_fidelity_ordering",
       "kind": "theorem",
       "signature": "theorem universal_cloning_fidelity_ordering : (7 : \u211d) / 9 < (buzek_hillery_universal_1to2_ceiling.value : \u211d)",
@@ -43811,7 +43995,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::lamas_linares_under_bh_ceiling": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 484,
+      "line": 485,
       "name": "lamas_linares_under_bh_ceiling",
       "kind": "theorem",
       "signature": "theorem lamas_linares_under_bh_ceiling : (lamas_linares_photon_cloning_fidelity.value : \u211d) + lamas_linares_photon_cloning_fidelity.uncertainty < (buzek_hillery_universal_1to2_ceiling.value : \u211d)",
@@ -43819,7 +44003,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::perfect_cloning_falsified": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 506,
+      "line": 507,
       "name": "perfect_cloning_falsified",
       "kind": "theorem",
       "signature": "theorem perfect_cloning_falsified : \u00ac (lamas_linares_photon_cloning_fidelity.consistentWith (Set.Ici (95 / 100 : \u211d)))",
@@ -43827,7 +44011,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::supra_buzek_hillery_falsified": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 522,
+      "line": 523,
       "name": "supra_buzek_hillery_falsified",
       "kind": "theorem",
       "signature": "theorem supra_buzek_hillery_falsified : \u00ac (lamas_linares_photon_cloning_fidelity.consistentWith (Set.Ici (96 / 100 : \u211d)))",
@@ -43835,11 +44019,27 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::cloning_long_chain_no_cloning_at_1sigma": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 600,
+      "line": 601,
       "name": "cloning_long_chain_no_cloning_at_1sigma",
       "kind": "theorem",
       "signature": "theorem cloning_long_chain_no_cloning_at_1sigma : (lamas_linares_photon_cloning_fidelity.value : \u211d) + (lamas_linares_photon_cloning_fidelity.uncertainty : \u211d) \u2264 (buzek_hillery_universal_1to2_ceiling.value : \u211d) \u2227 (buzek_hillery_universal_1to2_ceiling.value : \u211d) + (buzek_hillery_universal_1to2_ceiling.uncertainty : \u211d) < 1 \u2227 (cummins_nmr_cloning_fidelity.value : \u211d) + (cummins_nmr_cloning_fidelity.uncertainty : \u211d) < 1 \u2227 (sciarrino_1to3_phase_covariant_cloning.value : \u211d) + (sciarrino_1to3_phase_covari",
       "hash": "5a25ef74350f4023"
+    },
+    "PhysProof/Validation/QuantumCloningTest.lean::no_perfect_cloning_inner_preserving": {
+      "file": "PhysProof/Validation/QuantumCloningTest.lean",
+      "line": 641,
+      "name": "no_perfect_cloning_inner_preserving",
+      "kind": "theorem",
+      "signature": "theorem no_perfect_cloning_inner_preserving : \u00ac \u2203 (f : \u2102 \u2192 \u2102 \u00d7 \u2102), (\u2200 x : \u2102, f x = (x, x)) \u2227 (\u2200 x y : \u2102, @inner \u2102 \u2102 _ x y = @inner \u2102 \u2102 _ (f x).1 (f y).1 + @inner \u2102 \u2102 _ (f x).2 (f y).2)",
+      "hash": "e153ae95350afabc"
+    },
+    "PhysProof/Validation/QuantumCloningTest.lean::perfect_cloning_impossible_structural_and_empirical": {
+      "file": "PhysProof/Validation/QuantumCloningTest.lean",
+      "line": 656,
+      "name": "perfect_cloning_impossible_structural_and_empirical",
+      "kind": "theorem",
+      "signature": "theorem perfect_cloning_impossible_structural_and_empirical : (\u00ac \u2203 (f : \u2102 \u2192 \u2102 \u00d7 \u2102), (\u2200 x : \u2102, f x = (x, x)) \u2227 (\u2200 x y : \u2102, @inner \u2102 \u2102 _ x y = @inner \u2102 \u2102 _ (f x).1 (f y).1 + @inner \u2102 \u2102 _ (f x).2 (f y).2)) \u2227 \u00ac (lamas_linares_photon_cloning_fidelity.consistentWith (Set.Ici (95 / 100 : \u211d)))",
+      "hash": "5dbac95db213d54c"
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::bekensteinHawkingEntropy": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",

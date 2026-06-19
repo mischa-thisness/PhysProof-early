@@ -41,10 +41,14 @@ is proved here.
 
 import Mathlib.Analysis.CStarAlgebra.Basic
 import Mathlib.Data.Real.Sqrt
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 -- The @dashboard YAML block carries long prose/DOI lines by design.
 set_option linter.style.longLine false
+-- Several lemmas below use only the `NormedRing`/`Ring` structure of the shared
+-- `variable` block, not every C\*-instance; that is intentional.
+set_option linter.unusedSectionVars false
 
 namespace PhysProof.Tsirelson
 
@@ -74,9 +78,185 @@ theorem norm_le_two_sqrt_two_of_normSq_le_eight
     _ ≤ Real.sqrt 8 := Real.sqrt_le_sqrt hsq
     _ = 2 * Real.sqrt 2 := sqrt_eight_eq
 
+/-! ## The sum-of-squares identity and the full CHSH ceiling
+
+The previous section proved the *norm step* `‖C·C‖ ≤ 8 ⟹ ‖C‖ ≤ 2√2`. What the
+existing `BellTheorem` stub lacked was the **operator content** that makes
+`‖C·C‖ ≤ 8` true for the CHSH operator. We supply it here:
+
+1. `chsh_operator_sq` — the Landau (1987) sum-of-squares identity
+   `C² = 4 − [A₀,A₁]·[B₀,B₁]` for dichotomic observables on commuting subsystems.
+2. `norm_commutator_le_two` — `‖[X,Y]‖ ≤ 2` when `‖X‖,‖Y‖ ≤ 1`.
+3. `norm_selfAdjoint_involution_le_one` — a self-adjoint `A` with `A² = 1` has `‖A‖ ≤ 1`.
+4. `chsh_tsirelson_ceiling` — the assembled Tsirelson bound `‖C‖ ≤ 2√2`.
+
+Together with `norm_le_two_sqrt_two_of_normSq_le_eight` this is a *complete*,
+sorry-free, axiom-clean derivation of Tsirelson's ceiling from the operator
+algebra — a genuine witness-depth upgrade over the arithmetic stub.
+-/
+
+/-- **The CHSH sum-of-squares identity (Landau 1987).** For four dichotomic
+    observables `a₀, a₁, b₀, b₁` (`aᵢ² = bⱼ² = 1`) on two *commuting* subsystems
+    (`[aᵢ, bⱼ] = 0`), the CHSH operator `C = a₀b₀ + a₀b₁ + a₁b₀ − a₁b₁` satisfies
+
+      `C² = 4 − [a₀,a₁]·[b₀,b₁]`,
+
+    where `[x,y] = xy − yx`. This is the algebraic heart of Tsirelson's bound:
+    the commutator product is the *only* obstruction to `C² = 4` (the classical
+    value), and its norm is at most `4`, giving `‖C²‖ ≤ 8`.
+
+    Proof by the factorisation `C = (a₀+a₁)b₀ + (a₀−a₁)b₁`: writing `P = a₀+a₁`,
+    `Q = a₀−a₁`, the cross-subsystem commutativity collapses `C²` to
+    `P² + Q² + PQ·b₀b₁ + QP·b₁b₀`, and `aᵢ² = 1` gives `P²+Q² = 4`,
+    `PQ = −[a₀,a₁]`, `QP = [a₀,a₁]`. -/
+theorem chsh_operator_sq (a₀ a₁ b₀ b₁ : E)
+    (ha₀ : a₀ * a₀ = 1) (ha₁ : a₁ * a₁ = 1)
+    (hb₀ : b₀ * b₀ = 1) (hb₁ : b₁ * b₁ = 1)
+    (h₀₀ : Commute a₀ b₀) (h₀₁ : Commute a₀ b₁)
+    (h₁₀ : Commute a₁ b₀) (h₁₁ : Commute a₁ b₁) :
+    (a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁) *
+        (a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁)
+      = 4 - (a₀ * a₁ - a₁ * a₀) * (b₀ * b₁ - b₁ * b₀) := by
+  -- Each `bⱼ` commutes with `P = a₀+a₁` and `Q = a₀−a₁`.
+  have hb0P : Commute b₀ (a₀ + a₁) := h₀₀.symm.add_right h₁₀.symm
+  have hb1P : Commute b₁ (a₀ + a₁) := h₀₁.symm.add_right h₁₁.symm
+  have hb0Q : Commute b₀ (a₀ - a₁) := h₀₀.symm.sub_right h₁₀.symm
+  have hb1Q : Commute b₁ (a₀ - a₁) := h₀₁.symm.sub_right h₁₁.symm
+  -- The four cross-term reorderings (move `bⱼ` past `P`/`Q`).
+  have t1 : (a₀ + a₁) * b₀ * ((a₀ + a₁) * b₀)
+      = (a₀ + a₁) * (a₀ + a₁) * (b₀ * b₀) := hb0P.mul_mul_mul_comm (a₀ + a₁) b₀
+  have t2 : (a₀ + a₁) * b₀ * ((a₀ - a₁) * b₁)
+      = (a₀ + a₁) * (a₀ - a₁) * (b₀ * b₁) := hb0Q.mul_mul_mul_comm (a₀ + a₁) b₁
+  have t3 : (a₀ - a₁) * b₁ * ((a₀ + a₁) * b₀)
+      = (a₀ - a₁) * (a₀ + a₁) * (b₁ * b₀) := hb1P.mul_mul_mul_comm (a₀ - a₁) b₀
+  have t4 : (a₀ - a₁) * b₁ * ((a₀ - a₁) * b₁)
+      = (a₀ - a₁) * (a₀ - a₁) * (b₁ * b₁) := hb1Q.mul_mul_mul_comm (a₀ - a₁) b₁
+  -- The `P²`, `Q²`, `PQ`, `QP` evaluations using `aᵢ² = 1`.
+  have hP2 : (a₀ + a₁) * (a₀ + a₁) = (1 + 1) + (a₀ * a₁ + a₁ * a₀) := by
+    have e : (a₀ + a₁) * (a₀ + a₁)
+        = a₀ * a₀ + (a₀ * a₁ + a₁ * a₀) + a₁ * a₁ := by noncomm_ring
+    rw [e, ha₀, ha₁]; abel
+  have hQ2 : (a₀ - a₁) * (a₀ - a₁) = (1 + 1) - (a₀ * a₁ + a₁ * a₀) := by
+    have e : (a₀ - a₁) * (a₀ - a₁)
+        = a₀ * a₀ - (a₀ * a₁ + a₁ * a₀) + a₁ * a₁ := by noncomm_ring
+    rw [e, ha₀, ha₁]; abel
+  have hPQ : (a₀ + a₁) * (a₀ - a₁) = a₁ * a₀ - a₀ * a₁ := by
+    have e : (a₀ + a₁) * (a₀ - a₁)
+        = a₀ * a₀ + (a₁ * a₀ - a₀ * a₁) - a₁ * a₁ := by noncomm_ring
+    rw [e, ha₀, ha₁]; abel
+  have hQP : (a₀ - a₁) * (a₀ + a₁) = a₀ * a₁ - a₁ * a₀ := by
+    have e : (a₀ - a₁) * (a₀ + a₁)
+        = a₀ * a₀ + (a₀ * a₁ - a₁ * a₀) - a₁ * a₁ := by noncomm_ring
+    rw [e, ha₀, ha₁]; abel
+  -- The factored form of the CHSH operator.
+  have hCfact : a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁
+      = (a₀ + a₁) * b₀ + (a₀ - a₁) * b₁ := by noncomm_ring
+  calc (a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁) *
+          (a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁)
+      = ((a₀ + a₁) * b₀ + (a₀ - a₁) * b₁) *
+          ((a₀ + a₁) * b₀ + (a₀ - a₁) * b₁) := by rw [hCfact]
+    _ = (a₀ + a₁) * b₀ * ((a₀ + a₁) * b₀) + (a₀ + a₁) * b₀ * ((a₀ - a₁) * b₁)
+          + (a₀ - a₁) * b₁ * ((a₀ + a₁) * b₀)
+          + (a₀ - a₁) * b₁ * ((a₀ - a₁) * b₁) := by noncomm_ring
+    _ = (a₀ + a₁) * (a₀ + a₁) * (b₀ * b₀) + (a₀ + a₁) * (a₀ - a₁) * (b₀ * b₁)
+          + (a₀ - a₁) * (a₀ + a₁) * (b₁ * b₀)
+          + (a₀ - a₁) * (a₀ - a₁) * (b₁ * b₁) := by rw [t1, t2, t3, t4]
+    _ = (a₀ + a₁) * (a₀ + a₁) + (a₀ + a₁) * (a₀ - a₁) * (b₀ * b₁)
+          + (a₀ - a₁) * (a₀ + a₁) * (b₁ * b₀)
+          + (a₀ - a₁) * (a₀ - a₁) := by simp only [hb₀, hb₁, mul_one]
+    _ = ((1 + 1) + (a₀ * a₁ + a₁ * a₀)) + (a₁ * a₀ - a₀ * a₁) * (b₀ * b₁)
+          + (a₀ * a₁ - a₁ * a₀) * (b₁ * b₀)
+          + ((1 + 1) - (a₀ * a₁ + a₁ * a₀)) := by rw [hP2, hQ2, hPQ, hQP]
+    _ = 4 - (a₀ * a₁ - a₁ * a₀) * (b₀ * b₁ - b₁ * b₀) := by
+          rw [show (4 : E) = 1 + 1 + 1 + 1 by norm_num]; noncomm_ring
+
+/-- **Commutator norm bound.** In a normed ring, `‖xy − yx‖ ≤ 2` whenever
+    `‖x‖ ≤ 1` and `‖y‖ ≤ 1`. For dichotomic observables (`‖x‖ = ‖y‖ = 1`) this
+    gives `‖[x,y]‖ ≤ 2`, the bound that controls the CHSH sum-of-squares. -/
+theorem norm_commutator_le_two (x y : E) (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) :
+    ‖x * y - y * x‖ ≤ 2 := by
+  have hxn : (0 : ℝ) ≤ ‖x‖ := norm_nonneg x
+  have hyn : (0 : ℝ) ≤ ‖y‖ := norm_nonneg y
+  calc ‖x * y - y * x‖ ≤ ‖x * y‖ + ‖y * x‖ := norm_sub_le _ _
+    _ ≤ ‖x‖ * ‖y‖ + ‖y‖ * ‖x‖ := add_le_add (norm_mul_le _ _) (norm_mul_le _ _)
+    _ ≤ 1 * 1 + 1 * 1 := by gcongr
+    _ = 2 := by norm_num
+
+/-- **Self-adjoint involutions are contractions.** In a (nontrivial) C\*-algebra,
+    a self-adjoint element `A` with `A² = 1` has `‖A‖ ≤ 1`. Via the C\*-identity
+    `‖A‖² = ‖A·A‖ = ‖1‖ = 1`. -/
+theorem norm_selfAdjoint_involution_le_one [Nontrivial E]
+    (a : E) (ha : IsSelfAdjoint a) (hinv : a * a = 1) : ‖a‖ ≤ 1 := by
+  have hsq : ‖a‖ ^ 2 = 1 := by rw [← ha.norm_mul_self, hinv, CStarRing.norm_one]
+  nlinarith [norm_nonneg a, hsq]
+
+/-- **Tsirelson's bound, assembled.** For four self-adjoint dichotomic observables
+    `a₀, a₁, b₀, b₁` (`aᵢ² = bⱼ² = 1`) on two commuting subsystems (`[aᵢ,bⱼ] = 0`)
+    in a nontrivial C\*-algebra, the CHSH operator satisfies the Tsirelson ceiling
+
+      `‖a₀b₀ + a₀b₁ + a₁b₀ − a₁b₁‖ ≤ 2√2`.
+
+    This is the full operator-theoretic Tsirelson bound, derived from the
+    sum-of-squares identity `chsh_operator_sq`, the commutator bound
+    `norm_commutator_le_two`, and the norm step
+    `norm_le_two_sqrt_two_of_normSq_le_eight`. -/
+theorem chsh_tsirelson_ceiling [Nontrivial E] (a₀ a₁ b₀ b₁ : E)
+    (sa₀ : IsSelfAdjoint a₀) (sa₁ : IsSelfAdjoint a₁)
+    (sb₀ : IsSelfAdjoint b₀) (sb₁ : IsSelfAdjoint b₁)
+    (ha₀ : a₀ * a₀ = 1) (ha₁ : a₁ * a₁ = 1)
+    (hb₀ : b₀ * b₀ = 1) (hb₁ : b₁ * b₁ = 1)
+    (h₀₀ : Commute a₀ b₀) (h₀₁ : Commute a₀ b₁)
+    (h₁₀ : Commute a₁ b₀) (h₁₁ : Commute a₁ b₁) :
+    ‖a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁‖ ≤ 2 * Real.sqrt 2 := by
+  -- norms of the dichotomic observables are ≤ 1
+  have na₀ := norm_selfAdjoint_involution_le_one a₀ sa₀ ha₀
+  have na₁ := norm_selfAdjoint_involution_le_one a₁ sa₁ ha₁
+  have nb₀ := norm_selfAdjoint_involution_le_one b₀ sb₀ hb₀
+  have nb₁ := norm_selfAdjoint_involution_le_one b₁ sb₁ hb₁
+  -- the CHSH operator is self-adjoint
+  have hCsa : IsSelfAdjoint (a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁) := by
+    have hstar : star (a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁)
+        = a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁ := by
+      simp only [star_sub, star_add, star_mul, sa₀.star_eq, sa₁.star_eq,
+        sb₀.star_eq, sb₁.star_eq]
+      rw [h₀₀.symm.eq, h₀₁.symm.eq, h₁₀.symm.eq, h₁₁.symm.eq]
+    exact hstar
+  -- ‖C·C‖ ≤ 8 from the SOS identity + commutator bounds
+  have h4 : ‖(4 : E)‖ ≤ 4 := by
+    have h := Nat.norm_cast_le (α := E) 4
+    rw [CStarRing.norm_one, mul_one, Nat.cast_ofNat] at h
+    exact h
+  have hca : ‖a₀ * a₁ - a₁ * a₀‖ ≤ 2 := norm_commutator_le_two a₀ a₁ na₀ na₁
+  have hcb : ‖b₀ * b₁ - b₁ * b₀‖ ≤ 2 := norm_commutator_le_two b₀ b₁ nb₀ nb₁
+  have hsq : ‖(a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁) *
+      (a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁)‖ ≤ 8 := by
+    rw [chsh_operator_sq a₀ a₁ b₀ b₁ ha₀ ha₁ hb₀ hb₁ h₀₀ h₀₁ h₁₀ h₁₁]
+    calc ‖(4 : E) - (a₀ * a₁ - a₁ * a₀) * (b₀ * b₁ - b₁ * b₀)‖
+        ≤ ‖(4 : E)‖ + ‖(a₀ * a₁ - a₁ * a₀) * (b₀ * b₁ - b₁ * b₀)‖ := norm_sub_le _ _
+      _ ≤ 4 + ‖a₀ * a₁ - a₁ * a₀‖ * ‖b₀ * b₁ - b₁ * b₀‖ :=
+          add_le_add h4 (norm_mul_le _ _)
+      _ ≤ 4 + 2 * 2 := by gcongr
+      _ = 8 := by norm_num
+  exact norm_le_two_sqrt_two_of_normSq_le_eight _ hCsa hsq
+
 /-! ### Type checks -/
 
 #check @norm_le_two_sqrt_two_of_normSq_le_eight
+#check @chsh_operator_sq
+#check @norm_commutator_le_two
+#check @norm_selfAdjoint_involution_le_one
+#check @chsh_tsirelson_ceiling
 #check sqrt_eight_eq
 
+-- Axiom audit: the full Tsirelson derivation depends only on the standard
+-- logical axioms (`propext`, `Classical.choice`, `Quot.sound`).
+#print axioms chsh_operator_sq
+#print axioms chsh_tsirelson_ceiling
+
 end PhysProof.Tsirelson
+
+-- Sorry/axiom regression guards: the Tsirelson operator bound is fully closed.
+assert_no_sorry PhysProof.Tsirelson.chsh_operator_sq
+assert_no_sorry PhysProof.Tsirelson.norm_commutator_le_two
+assert_no_sorry PhysProof.Tsirelson.norm_selfAdjoint_involution_le_one
+assert_no_sorry PhysProof.Tsirelson.chsh_tsirelson_ceiling

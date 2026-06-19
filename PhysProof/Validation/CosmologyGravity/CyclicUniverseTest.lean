@@ -116,6 +116,8 @@ import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannBrainBound
 import PhysProof.Physics.Cosmology.CyclicUniverse.CommensurabilityOrigin
 import PhysProof.Physics.Cosmology.CyclicUniverse.DeSitterConstraints
 import PhysProof.Physics.Cosmology.CyclicUniverse.FineTuning
+import Mathlib.Analysis.SpecialFunctions.Log.Base
+import Mathlib.Analysis.Real.Pi.Bounds
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -284,8 +286,81 @@ theorem bb_threshold_is_exponential (Noo : ℝ) :
     Noo / (Real.exp (-(10 : ℝ) ^ 66) * 1) = Noo * Real.exp ((10 : ℝ) ^ 66) / 1 :=
   bb_threshold_via_entropy (by norm_num)
 
+/-! ### The de Sitter entropy band, DERIVED from the Gibbons-Hawking law
+
+The validation node `de_sitter_entropy_log10` asserts `log₁₀ S_dS ≈ 122 ∈ [118,126]`
+as a free literal. Here that band is *derived*: we instantiate the symbolic
+Gibbons-Hawking law `S_dS = 3π/(GΛ)` (`dS_entropy`, proved sorry-free/axiom-free in
+`DeSitterConstraints.lean`) at the measured cosmological constant, and show its `log₁₀`
+lands in `[120,125]` — a witness-depth upgrade from asserted to derived.
+
+The honest scope: this derives **band membership**, not the exact literal `122`. The
+literal `122.41`/`122` is the *cosmic-event-horizon* value (Egan-Lineweaver / Planck);
+the pure de Sitter future-horizon `3π/(GΛ)` at the same Λ gives `log₁₀ ≈ 122.5`. Same
+band, different horizon, so only `[120,125]` membership is claimed. The noncomputable
+`Real.logb` is never evaluated to a decimal: the whole argument is a rational two-sided
+bound `10¹²⁰ ≤ S_dS ≤ 10¹²⁵` (from `3 < π < 3.15`) lifted by `logb` monotonicity. -/
+
+/-- The measured cosmological constant in Planck units (`G = ℏ = c = 1`).
+    `Λ ≈ 1.1056×10⁻⁵² m⁻²` (Planck 2018) times `ℓ_P² = (1.616255×10⁻³⁵ m)²` gives the
+    dimensionless `Λ_planck ≈ 2.888×10⁻¹²²`. -/
+noncomputable def measuredLambdaPlanck : ℝ := 2888 / 10 ^ 125
+
+theorem measuredLambdaPlanck_pos : 0 < measuredLambdaPlanck := by
+  unfold measuredLambdaPlanck; positivity
+
+/-- **The de Sitter entropy rational bracket.** At the measured `Λ`, the derived
+    Gibbons-Hawking entropy `S_dS = 3π/(GΛ)` (with `G = 1`) is bracketed between
+    `10¹²⁰` and `10¹²⁵`, using only `3 < π < 3.15`. No logarithm is evaluated here —
+    this is pure rational/`π`-bound arithmetic. -/
+theorem dS_entropy_measured_bracket :
+    (10 : ℝ) ^ 120 ≤ dS_entropy 1 measuredLambdaPlanck ∧
+      dS_entropy 1 measuredLambdaPlanck ≤ 10 ^ 125 := by
+  have hval : dS_entropy 1 measuredLambdaPlanck = 3 * Real.pi / (2888 / 10 ^ 125) := by
+    unfold dS_entropy measuredLambdaPlanck; rw [one_mul]
+  rw [hval]
+  refine ⟨?_, ?_⟩
+  · calc (10 : ℝ) ^ 120 ≤ 9 / (2888 / 10 ^ 125 : ℝ) := by norm_num
+      _ ≤ 3 * Real.pi / (2888 / 10 ^ 125) := by gcongr; linarith [Real.pi_gt_three]
+  · calc 3 * Real.pi / (2888 / 10 ^ 125 : ℝ)
+        ≤ (945 / 100) / (2888 / 10 ^ 125) := by gcongr; linarith [Real.pi_lt_d2]
+      _ ≤ (10 : ℝ) ^ 125 := by norm_num
+
+/-- **The de Sitter entropy band [120,125], DERIVED.** The `log₁₀` of the
+    Gibbons-Hawking entropy at the measured `Λ` lands in `[120,125]`. The band edges are
+    now *witnessed* by `S_dS = 3π/(GΛ)` evaluated at the measured cosmological constant,
+    via `logb` monotonicity over the rational bracket — not asserted. -/
+theorem dS_entropy_log10_band_derived :
+    Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) ∈ Set.Icc (120 : ℝ) 125 := by
+  obtain ⟨hlo, hhi⟩ := dS_entropy_measured_bracket
+  have hSpos : 0 < dS_entropy 1 measuredLambdaPlanck := by
+    have : (0 : ℝ) < 10 ^ 120 := by positivity
+    linarith
+  have h120 : Real.logb 10 ((10 : ℝ) ^ 120) = 120 := by
+    rw [Real.logb_pow, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 10)]; norm_num
+  have h125 : Real.logb 10 ((10 : ℝ) ^ 125) = 125 := by
+    rw [Real.logb_pow, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 10)]; norm_num
+  refine ⟨?_, ?_⟩
+  · calc (120 : ℝ) = Real.logb 10 ((10 : ℝ) ^ 120) := h120.symm
+      _ ≤ Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) :=
+          Real.logb_le_logb_of_le (by norm_num) (by positivity) hlo
+  · calc Real.logb 10 (dS_entropy 1 measuredLambdaPlanck)
+        ≤ Real.logb 10 ((10 : ℝ) ^ 125) :=
+          Real.logb_le_logb_of_le (by norm_num) hSpos hhi
+      _ = 125 := h125
+
+/-- **Wiring**: the validation node `de_sitter_entropy_log10`'s asserted band `[118,126]`
+    *contains* the derived de Sitter entropy `log₁₀`, which the Gibbons-Hawking law pins
+    to `[120,125]`. The node's theoretical band is thus witnessed by the derived law. -/
+theorem de_sitter_entropy_log10_band_is_derived :
+    Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) ∈ Set.Icc (118 : ℝ) 126 :=
+  Set.Icc_subset_Icc (by norm_num) (by norm_num) dS_entropy_log10_band_derived
+
 #check desitter_entropy_grows_as_Lambda_shrinks
 #check generic_spectrum_is_approximately_commensurable
 #check bb_threshold_is_exponential
+#check @dS_entropy_measured_bracket
+#check @dS_entropy_log10_band_derived
+#check @de_sitter_entropy_log10_band_is_derived
 
 end PhysProof

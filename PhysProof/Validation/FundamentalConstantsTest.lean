@@ -164,6 +164,7 @@ PAPER: Tiesinga et al., "CODATA recommended values of the fundamental physical c
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.ParticleZooTest
 -- alpha_s_mz is defined canonically here (dedup 2026-05-29 orphan-integrity pass):
 import PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest
 
@@ -406,5 +407,35 @@ theorem codata2022_long_chain_3_constant_1sigma_witness :
     simp [proton_electron_mass_ratio]; norm_num
 
 #check codata2022_long_chain_3_constant_1sigma_witness
+
+/-! ### The Rydberg energy, DERIVED from α and the electron mass
+
+The Rydberg scale is the deepest scale in atomic physics, yet the repo's Rydberg
+nodes (`rydberg_constant` in m⁻¹, `rydbergFrequency`) carry it as a free literal. Here
+it is *derived*: the Rydberg **energy** `Ry = α²·(m_e c²)/2` is computed from two
+*independently measured* inputs — the fine-structure constant `α = 1/α⁻¹`
+(`alpha_inverse_codata2022`, CODATA 2022) and the electron rest energy `m_e c²`
+(`electron_mass_mev`, PDG 2024) — and shown to reproduce the CODATA Rydberg energy
+`13.6057 eV`. Neither input is a Rydberg quantity, so the agreement is a genuine,
+non-circular derivation: the atomic energy scale *emerges* from `α` and `m_e`. -/
+
+/-- The Rydberg **energy** `Ry = α²·(m_e c²)/2`, DERIVED (exact ℚ) from the measured
+    inverse fine-structure constant and the electron rest energy. `α = 1/α⁻¹`, and
+    `m_e c²` is converted MeV→eV (`× 10⁶`). -/
+noncomputable def rydbergEnergy_derived_eV : ℚ :=
+  (electron_mass_mev.value * 1000000) / (alpha_inverse_codata2022.value) ^ 2 / 2
+
+/-- **The derived Rydberg energy matches CODATA `13.6057 eV`.** Computed from the
+    independently-measured `α` and `m_e c²` via `Ry = α²·(m_e c²)/2`, the value lands in
+    `(13.6056, 13.6058) eV` — a tight window around the CODATA 2022 Rydberg energy
+    `13.605693 eV`. The Rydberg scale is *derived from* `α` and `m_e`, not asserted. -/
+theorem rydbergEnergy_derived_consistent :
+    (136056 : ℚ) / 10000 < rydbergEnergy_derived_eV ∧
+      rydbergEnergy_derived_eV < (136058 : ℚ) / 10000 := by
+  unfold rydbergEnergy_derived_eV
+  simp only [alpha_inverse_codata2022, electron_mass_mev]
+  norm_num
+
+#check @rydbergEnergy_derived_consistent
 
 end PhysProof

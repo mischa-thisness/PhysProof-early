@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-19T13:28:55.476796",
+  "generated": "2026-06-19T14:07:12.053586",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -25235,7 +25235,7 @@
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "very-hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS construction for state representations or OS reconstruction for Euclidean fields.",
@@ -25249,9 +25249,9 @@
         "continuum",
         "digital_physics"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-06-14T18:14:58.762656",
-      "last_attempt_notes": "[fail] verification:conclusion-probe-for-degeneracy: gameable bare existential: \u2203 os, os.hasMassGap \u0394 closable by trivialOSTheory (K=0) from 0<\u0394 alone, _qft/_hqft dead. File deliberately preserves sorry (s573/2026-06-11 audit). Genuine = Wick-rotation forward-tube analytic continuation, charter multi-session. Not a clean win \u2014 pivot.",
+      "attempts": 22,
+      "last_attempt": "2026-06-19T13:45:31.572344",
+      "last_attempt_notes": "[fail] POSTMORTEM: TRIED: 19-tactic brute sweep (brute-prove.py, all \u2717) + genuine decomposition of the honest proof chain + live-source statement-verify. ERRORED: no error \u2014 no automation constructs the existential witness; the goal \u2203os, os.hasMassGap \u0394 is a verified GAMEABLE bare existential (closable by trivialOSTheory K=0 from 0<\u0394 alone, _qft/_hqft dead \u2014 the trivialOSTheory close was reverted in the 2026-06-11 audit; re-closing = fraud per Physical Realism Principle). WOULD-UNBLOCK: an in-house WickRotation module \u2014 analytically continue the Wightman 2-pt function into the forward tube (Streater-Wightman \u00a72.4) and match the continued decay rate to the spectral gap \u0394; needs distributional analytic continuation + the tube theorem (charter Layer 9-adjacent, multi-session). NEXT-SESSION: do NOT re-attempt as a one-shot; this is a charter build target, not an attackable sorry. Same masked-orphan phantom shape as haagKastler \u2014 the fresh ranker #1 surfaced a shadow, not a win.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -25269,6 +25269,153 @@
           "result": "fail",
           "reason": "gameable bare existential: \u2203 os, os.hasMassGap \u0394 closable by trivialOSTheory (K=0) from 0<\u0394 alone, _qft/_hqft dead. File deliberately preserves sorry (s573/2026-06-11 audit). Genuine = Wick-rotation forward-tube analytic continuation, charter multi-session. Not a clean win \u2014 pivot.",
           "timestamp": "2026-06-14T18:14:58.762656"
+        },
+        {
+          "session": 674,
+          "strategy": "decomposition:wick-rotation-chain-identification",
+          "result": "fail",
+          "reason": "Genuine decomposition: the only honest close is the Wick-rotation construction \u2014 build os from _qft by analytic continuation of the Wightman 2-pt function into the forward tube (Streater-Wightman \u00a72.4) + match continued decay rate to spectral gap \u0394. Confirmed against live source (Reconstruction.lean:1904 + neighbor Wightman_to_OS:1944 is a disclosed trivialOSTheory stub, so routing through it re-introduces vacuity). Named referent: in-house WickRotation module (distributional analytic continuation + tube theorem), charter Layer 9-adjacent, multi-session. trivialOSTheory close = fraud (Physical Realism Principle).",
+          "timestamp": "2026-06-19T13:37:02.456742"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:rfl",
+          "result": "fail",
+          "reason": "tactic sweep `rfl`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:37:27.831076"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:trivial",
+          "result": "fail",
+          "reason": "tactic sweep `trivial`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:37:34.464071"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:decide",
+          "result": "fail",
+          "reason": "tactic sweep `decide`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:37:41.185483"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:simp",
+          "result": "fail",
+          "reason": "tactic sweep `simp`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:37:47.803287"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:simp_all",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:37:54.515474"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:norm_num",
+          "result": "fail",
+          "reason": "tactic sweep `norm_num`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:38:01.147483"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:omega",
+          "result": "fail",
+          "reason": "tactic sweep `omega`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:38:07.881631"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:tauto",
+          "result": "fail",
+          "reason": "tactic sweep `tauto`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:38:14.488840"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:assumption",
+          "result": "fail",
+          "reason": "tactic sweep `assumption`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:38:21.204067"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:constructor",
+          "result": "fail",
+          "reason": "tactic sweep `constructor`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:38:27.848993"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:ring",
+          "result": "fail",
+          "reason": "tactic sweep `ring`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:38:34.359056"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:field_simp",
+          "result": "fail",
+          "reason": "tactic sweep `field_simp`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:38:40.981435"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:positivity",
+          "result": "fail",
+          "reason": "tactic sweep `positivity`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:38:47.691097"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:linarith",
+          "result": "fail",
+          "reason": "tactic sweep `linarith`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:38:54.297186"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:nlinarith",
+          "result": "fail",
+          "reason": "tactic sweep `nlinarith`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:39:01.015859"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:aesop",
+          "result": "fail",
+          "reason": "tactic sweep `aesop`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:39:07.630262"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:exact absurd rfl (by decide)",
+          "result": "fail",
+          "reason": "tactic sweep `exact absurd rfl (by decide)`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:39:14.356088"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:simp_all <;> omega",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all <;> omega`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:39:21.077857"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:aesop (config := .default)",
+          "result": "fail",
+          "reason": "tactic sweep `aesop (config := .default)`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T13:39:27.796852"
+        },
+        {
+          "session": 674,
+          "strategy": "POSTMORTEM",
+          "result": "fail",
+          "reason": "TRIED: 19-tactic brute sweep (brute-prove.py, all \u2717) + genuine decomposition of the honest proof chain + live-source statement-verify. ERRORED: no error \u2014 no automation constructs the existential witness; the goal \u2203os, os.hasMassGap \u0394 is a verified GAMEABLE bare existential (closable by trivialOSTheory K=0 from 0<\u0394 alone, _qft/_hqft dead \u2014 the trivialOSTheory close was reverted in the 2026-06-11 audit; re-closing = fraud per Physical Realism Principle). WOULD-UNBLOCK: an in-house WickRotation module \u2014 analytically continue the Wightman 2-pt function into the forward tube (Streater-Wightman \u00a72.4) and match the continued decay rate to the spectral gap \u0394; needs distributional analytic continuation + the tube theorem (charter Layer 9-adjacent, multi-session). NEXT-SESSION: do NOT re-attempt as a one-shot; this is a charter build target, not an attackable sorry. Same masked-orphan phantom shape as haagKastler \u2014 the fresh ranker #1 surfaced a shadow, not a win.",
+          "timestamp": "2026-06-19T13:45:31.572344"
         }
       ],
       "proof_kind": "open"
@@ -42793,7 +42940,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "body": "# Smooth horizontal-lift existence (chart-local, Picard-Lindel\u00f6f)\n\nThis module builds a **genuinely-stated, genuinely-proved** smooth horizontal-lift\nexistence theorem, sitting *beside* \u2014 and explicitly NOT closing \u2014 the topological\nplaceholder `horizontalLift_exists_unconditional`\n(`Geometry/FiberBundle/Connection.lean`).\n\n## Why a new file, not an in-place discharge\n\nThe topological `_unconditional` marker quantifies over an *arbitrary* topological\nbundle (`[TopologicalSpace P]`, `LieAlgebraOf G = {coords : \u2115 \u2192 \u211d}` with no bracket,\nno norm, no vector-space structure, `pathVelocity_coords` a `Classical.choose`\nprojection). Over that model the horizontality conclusion is vacuous-or-false \u2014\nsession 252/573/576/605/670 established it is *provably unprovable as a theorem in\nplace* and softening it would be dishonest. So that 11-line sorry remains an honest\nopen marker; the real mathematics gets built here, over a genuinely smooth model.\n\n## The smooth model\n\nIn a local trivialization `\u03c0\u207b\u00b9(U) \u2245 U \u00d7 G`, model the base chart by a Banach space\n`B` and the group/fibre chart by a Banach space `E` (the Lie algebra in the\nexponential chart, or the matrix algebra for a matrix group). A connection in the\nchart is a gauge potential `A : B \u2192 (B \u2192L[\u211d] (E \u2192L[\u211d] E))`; pulled back along a path\n`\u03b3` with velocity `\u03b3'`, the horizontal-lift ODE is\n\n  `\u0121(t) = -(A(\u03b3(t)) (\u03b3'(t))) (g(t))`   (the field `liftField`).\n\nThe trivialized connection 1-form is `\u03c9(b,g)(v_b, v_g) = v_g + (A b v_b) g`\n(`connFormApply`); the lift `t \u21a6 (\u03b3(t), g(t))` is horizontal iff `\u03c9` annihilates its\nvelocity `(\u03b3'(t), \u0121(t))`, which is *exactly* the ODE.\n\n## Honest status (what this does and does NOT do)\n\n* `horizontalLift_chartLocal_of_picardLindelof` \u2014 **proved**, but **conditional on a\n  `IsPicardLindelof` hypothesis** (the name discloses this). For the general *linear*\n  gauge field discharging this unconditionally over the whole unit interval is genuinely\n  multi-session: Mathlib's `IsPicardLindelof.mul_max_le` field bundles a smallness\n  condition (`L\u00b7max \u2264 a\u2212r`), which for a linear field `M(t)\u00b7g` forces the operator bound\n  `< 1` over `[0,1]` \u2014 the unconditional general case needs Gronwall global existence /\n  interval gluing.\n* `flatHorizontalLift_constDrift_exists` \u2014 **unconditional** and **non-degenerate**:\n  the flat connection with constant fibre drift `v`, whose lift `g(t) = g\u2080 + t\u00b7v`\n  genuinely moves. The `IsPicardLindelof` hypothesis is discharged in-house via\n  `of_time_independent`.\n* `abelianHorizontalLift_exists` \u2014 **unconditional**, **non-degenerate**, and strictly\n  more general than `constDrift`: the abelian / g-independent connection (E-valued gauge\n  potential), whose lift ODE `\u0121 = -a(t)` is a pure continuous drift solved *directly by\n  the fundamental theorem of calculus* \u2014 **no Picard-Lindel\u00f6f, no Lipschitz, no\n  smallness**. Genuine horizontality is pinned to the actual derivative. For a\n  non-constant continuous `a` the lift is genuinely non-affine.\n* `abelianHorizontalLift_unique` \u2014 **uniqueness** companion of the abelian existence:\n  any two solutions agreeing at `t = 0` agree on all of `[0,1]` (`Set.EqOn`). At this\n  g-independent layer this is the elementary FTC uniqueness (zero-derivative difference\n  is constant), not Gronwall; with existence it gives existence-and-uniqueness of the\n  abelian lift on the unit interval.\n* It does **NOT** close `horizontalLift_exists_unconditional` (different,\n  non-smooth types \u2014 bare `B \u00d7 E` chart, no bundle, no equivariant patching across\n  trivializations, no interval gluing beyond what Picard-Lindel\u00f6f already provides).\n\nCharter Layer 7 (Differential geometry / principal bundles),\n`docs/YANG-MILLS-CONSTRUCTION.md`.\n\nREFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1; Nakahara \u00a710.3.",
+      "body": "# Smooth horizontal-lift existence (chart-local, Picard-Lindel\u00f6f)\n\nThis module builds a **genuinely-stated, genuinely-proved** smooth horizontal-lift\nexistence theorem, sitting *beside* \u2014 and explicitly NOT closing \u2014 the topological\nplaceholder `horizontalLift_exists_unconditional`\n(`Geometry/FiberBundle/Connection.lean`).\n\n## Why a new file, not an in-place discharge\n\nThe topological `_unconditional` marker quantifies over an *arbitrary* topological\nbundle (`[TopologicalSpace P]`, `LieAlgebraOf G = {coords : \u2115 \u2192 \u211d}` with no bracket,\nno norm, no vector-space structure, `pathVelocity_coords` a `Classical.choose`\nprojection). Over that model the horizontality conclusion is vacuous-or-false \u2014\nsession 252/573/576/605/670 established it is *provably unprovable as a theorem in\nplace* and softening it would be dishonest. So that 11-line sorry remains an honest\nopen marker; the real mathematics gets built here, over a genuinely smooth model.\n\n## The smooth model\n\nIn a local trivialization `\u03c0\u207b\u00b9(U) \u2245 U \u00d7 G`, model the base chart by a Banach space\n`B` and the group/fibre chart by a Banach space `E` (the Lie algebra in the\nexponential chart, or the matrix algebra for a matrix group). A connection in the\nchart is a gauge potential `A : B \u2192 (B \u2192L[\u211d] (E \u2192L[\u211d] E))`; pulled back along a path\n`\u03b3` with velocity `\u03b3'`, the horizontal-lift ODE is\n\n  `\u0121(t) = -(A(\u03b3(t)) (\u03b3'(t))) (g(t))`   (the field `liftField`).\n\nThe trivialized connection 1-form is `\u03c9(b,g)(v_b, v_g) = v_g + (A b v_b) g`\n(`connFormApply`); the lift `t \u21a6 (\u03b3(t), g(t))` is horizontal iff `\u03c9` annihilates its\nvelocity `(\u03b3'(t), \u0121(t))`, which is *exactly* the ODE.\n\n## Honest status (what this does and does NOT do)\n\n* `horizontalLift_chartLocal_of_picardLindelof` \u2014 **proved**, but **conditional on a\n  `IsPicardLindelof` hypothesis** (the name discloses this). For the general *linear*\n  gauge field discharging this unconditionally over the whole unit interval is genuinely\n  multi-session: Mathlib's `IsPicardLindelof.mul_max_le` field bundles a smallness\n  condition (`L\u00b7max \u2264 a\u2212r`), which for a linear field `M(t)\u00b7g` forces the operator bound\n  `< 1` over `[0,1]` \u2014 the unconditional general case needs Gronwall global existence /\n  interval gluing.\n* `flatHorizontalLift_constDrift_exists` \u2014 **unconditional** and **non-degenerate**:\n  the flat connection with constant fibre drift `v`, whose lift `g(t) = g\u2080 + t\u00b7v`\n  genuinely moves. The `IsPicardLindelof` hypothesis is discharged in-house via\n  `of_time_independent`.\n* `abelianHorizontalLift_exists` \u2014 **unconditional**, **non-degenerate**, and strictly\n  more general than `constDrift`: the abelian / g-independent connection (E-valued gauge\n  potential), whose lift ODE `\u0121 = -a(t)` is a pure continuous drift solved *directly by\n  the fundamental theorem of calculus* \u2014 **no Picard-Lindel\u00f6f, no Lipschitz, no\n  smallness**. Genuine horizontality is pinned to the actual derivative. For a\n  non-constant continuous `a` the lift is genuinely non-affine.\n* `abelianHorizontalLift_unique` \u2014 **uniqueness** companion of the abelian existence:\n  any two solutions agreeing at `t = 0` agree on all of `[0,1]` (`Set.EqOn`). At this\n  g-independent layer this is the elementary FTC uniqueness (zero-derivative difference\n  is constant), not Gronwall; with existence it gives existence-and-uniqueness of the\n  abelian lift on the unit interval.\n* **Abelian holonomy + cocycle patching** (`holonomy`, `holonomy_add_adjacent`,\n  `abelianHorizontalLift_eq_holonomy`, `transitionHolonomy`, `transitionHolonomy_cocycle`,\n  `abelianLift_transition_law`) \u2014 the chart-level equivariant-patching layer. The Wilson\n  line `hol(s,t) = \u222b\u209b\u1d57 liftField` composes additively along the path (path-composition\n  cocycle), every lift is `g 0 + hol(0,\u00b7)` (uniqueness-backed canonical form), and two\n  trivialization-lifts over a common base path differ by the initial offset plus a\n  transition holonomy that satisfies the \u010cech 1-cocycle condition on triple overlaps and\n  is an explicit coboundary \u2014 so the abelian lifts patch with no holonomy obstruction.\n  All axiom-clean (`propext`/`Classical.choice`/`Quot.sound` only).\n* It does **NOT** close `horizontalLift_exists_unconditional` (different,\n  non-smooth types \u2014 bare `B \u00d7 E` chart, no bundle; the holonomy patching is chart-level\n  over a *common* base path, not base-chart overlap gluing, and there is no interval gluing\n  beyond what Picard-Lindel\u00f6f already provides).\n\nCharter Layer 7 (Differential geometry / principal bundles),\n`docs/YANG-MILLS-CONSTRUCTION.md`.\n\nREFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1; Nakahara \u00a710.3.",
       "id": "horizontal_lift_picard",
       "label": "Horizontal Lift (smooth, Picard-Lindel\u00f6f)",
       "phase": 2,
@@ -43726,6 +43873,26 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+      "id": "bcs_gap_ratio",
+      "label": "BCS Universal Gap Ratio (derived)",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "easy",
+      "blockedBy": [],
+      "blocks": [],
+      "desc": "First-principles derivation of the BCS universal gap-to-Tc ratio 2*Delta(0)/(k_B T_c) = 2*pi*e^{-gamma_E} from the Euler-Mascheroni constant, enclosed in a kernel-checked rational band.",
+      "relevance": "The weak-coupling BCS ratio 3.528 = 2*pi*e^{-gamma_E} is one of the most successful parameter-free predictions in condensed-matter physics. Previously the validation node SuperconductorTest asserted 3.528 as a hand-entered literal; this module instead DEFINES the closed form bcsGapRatio := 2*pi*exp(-gamma_E) and proves it lies in a rational band derived from Mathlib's bounds on gamma_E, pi and exp. A witness-depth upgrade (docs/WITNESS-DEPTH.md): the theoretical bound is now a theorem, not an assertion. The band is wide because Mathlib only pins gamma_E to (1/2, 2/3); that looseness is honestly documented, not a proof defect.",
+      "ref": "Bardeen-Cooper-Schrieffer (Phys. Rev. 108, 1175, 1957); Tinkham, Introduction to Superconductivity",
+      "url": "https://en.wikipedia.org/wiki/BCS_theory",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -46819,6 +46986,26 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
+      "id": "tsirelson_operator_bound",
+      "label": "Tsirelson Bound (operator core)",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blockedBy": [],
+      "blocks": [],
+      "desc": "The operator-theoretic core of Tsirelson's bound \u2014 a genuine C*-algebra norm bound, strengthening the existing arithmetic stub (2*sqrt 2 = sqrt 8) in BellTheorem.",
+      "relevance": "The quantum CHSH ceiling S <= 2*sqrt(2) (Tsirelson 1980) is the maximum quantum violation of the Bell/CHSH inequality. BellTheorem.tsirelson_bound proves only the arithmetic identity 2*sqrt 2 = sqrt 8; this module supplies the genuine operator content via the C*-identity: a self-adjoint operator whose square has norm at most 8 has norm at most 2*sqrt(2). For the CHSH operator C = A0B0+A0B1+A1B0-A1B1 built from +-1 observables on commuting subsystems, the sum-of-squares identity C^2 = 4 - [A0,A1][B0,B1] bounds the commutator product by 4 and hence ||C^2|| <= 8, so ||C|| <= 2*sqrt(2). A witness-depth upgrade for the Bell/CHSH cluster.",
+      "ref": "Tsirelson (Cirel'son), Lett. Math. Phys. 4, 93 (1980); Landau, Phys. Lett. A 120, 54 (1987)",
+      "url": "https://en.wikipedia.org/wiki/Tsirelson%27s_bound",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0

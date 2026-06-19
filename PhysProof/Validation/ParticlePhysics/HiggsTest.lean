@@ -281,4 +281,68 @@ theorem higgs_long_chain_electroweak_hierarchy_via_quartic :
 
 #check higgs_long_chain_electroweak_hierarchy_via_quartic
 
+/-! ### The Higgs VEV, DERIVED from the Fermi constant
+
+The node `higgs_vev` carries `v = 246.22 GeV` with `source := "PDG 2024, derived from
+G_F"` — but the "derived from G_F" is a *prose* claim; nothing in Lean computes `v` from
+`G_F`. Here we close that gap: from the measured Fermi constant `G_F` we *derive*
+`v = (√2 G_F)^{-1/2}` and prove it lands in `[246,247] GeV`, the band containing the
+asserted `higgs_vev`. A witness-depth upgrade: the VEV's value is now produced by the
+electroweak relation, not entered by hand.
+
+No decimal square root is evaluated: the argument bounds `√2 ∈ [1.4142,1.4143]` by
+`norm_num` and lifts to the nested `Real.sqrt` by `le_sqrt_of_sq_le` / `sqrt_le_iff`. -/
+
+/-- Measured Fermi constant `G_F = 1.1663787(6)×10⁻⁵ GeV⁻²` (PDG 2024 / CODATA),
+    as a dimensionless rational in GeV⁻² units. The measured *input* to the VEV
+    derivation. -/
+noncomputable def fermiConstant_GeVm2 : ℝ := 11663787 / 1000000000000
+
+theorem fermiConstant_pos : 0 < fermiConstant_GeVm2 := by
+  unfold fermiConstant_GeVm2; norm_num
+
+/-- **Higgs VEV derived from the Fermi constant.** `v = (√2 G_F)^{-1/2}`
+    (the tree-level electroweak relation). -/
+noncomputable def higgsVev_derived : ℝ :=
+  Real.sqrt (1 / (Real.sqrt 2 * fermiConstant_GeVm2))
+
+/-- **The derived Higgs VEV lands in [246,247] GeV.** Computed from the measured
+    `G_F` via `v = (√2 G_F)^{-1/2}`; the central value is `246.22 GeV`. The band is
+    *derived*, not asserted. -/
+theorem higgsVev_derived_mem_band : higgsVev_derived ∈ Set.Icc (246 : ℝ) 247 := by
+  unfold higgsVev_derived
+  have hgF : (0 : ℝ) < fermiConstant_GeVm2 := fermiConstant_pos
+  have h2pos : (0 : ℝ) < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have hprod : (0 : ℝ) < Real.sqrt 2 * fermiConstant_GeVm2 := mul_pos h2pos hgF
+  -- √2 bracket: 1.4142 ≤ √2 ≤ 1.4143  (1.4142² = 1.99996164 ≤ 2 ≤ 2.00024449 = 1.4143²)
+  have h2lo : (14142 / 10000 : ℝ) ≤ Real.sqrt 2 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2hi : Real.sqrt 2 ≤ 14143 / 10000 := by
+    rw [show (14143 / 10000 : ℝ) = Real.sqrt ((14143 / 10000) ^ 2) from
+      (Real.sqrt_sq (by norm_num)).symm]
+    exact Real.sqrt_le_sqrt (by norm_num)
+  refine ⟨?_, ?_⟩
+  · -- 246 ≤ √(1/(√2·G_F))  ⟸  246² ≤ 1/(√2·G_F)  ⟸  246²·(√2·G_F) ≤ 1
+    apply Real.le_sqrt_of_sq_le
+    rw [le_div_iff₀ hprod]
+    unfold fermiConstant_GeVm2
+    nlinarith [h2hi, hgF, mul_pos h2pos hgF]
+  · -- √(1/(√2·G_F)) ≤ 247  ⟸  1/(√2·G_F) ≤ 247²  ⟸  1 ≤ 247²·(√2·G_F)
+    rw [Real.sqrt_le_iff]
+    refine ⟨by norm_num, ?_⟩
+    rw [div_le_iff₀ hprod]
+    unfold fermiConstant_GeVm2
+    nlinarith [h2lo, hgF, mul_pos h2pos hgF]
+
+/-- **Wiring**: the asserted `higgs_vev` (246.22 GeV) and the VEV *derived* from the
+    measured Fermi constant both lie in `[246,247] GeV` — the node's value is reproduced
+    by the electroweak relation `v = (√2 G_F)^{-1/2}`, not merely asserted. -/
+theorem higgs_vev_matches_fermi_derivation :
+    (higgs_vev.value : ℝ) ∈ Set.Icc (246 : ℝ) 247 ∧
+      higgsVev_derived ∈ Set.Icc (246 : ℝ) 247 := by
+  refine ⟨?_, higgsVev_derived_mem_band⟩
+  simp only [higgs_vev]; norm_num
+
+#check @higgsVev_derived_mem_band
+#check @higgs_vev_matches_fermi_derivation
+
 end PhysProof
