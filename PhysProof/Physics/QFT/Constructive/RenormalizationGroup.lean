@@ -540,6 +540,60 @@ theorem coupling_control (rec : CouplingRecursion)
       exact (inv_le_inv₀ hγ₀ hgn1_pos).mp hinv_ge
     exact ⟨hgn1_le, hinv_bound⟩
 
+/-- **Asymptotic freedom in the limit: the lattice coupling flows to zero.**
+
+The discrete asymptotic-freedom estimate `coupling_control` gives the linear lower
+bound `g_k^{-2} ≥ g₀^{-2} + k·b₀/2` on the inverse squared coupling. Since the one-loop
+coefficient `b₀ = 11N/(48π²) > 0`, the right-hand side diverges, so `g_k^{-2} → ∞` and
+hence `g_k → 0`: the coupling vanishes as the RG scale `k → ∞`. This is the limiting
+form of asymptotic freedom — the physical statement that the SU(N) Yang-Mills coupling
+becomes arbitrarily weak at short distances — extracted from the same `CouplingRecursion`
+smallness hypotheses, with no additional input. Proof: `coupling_control` gives the
+divergent lower bound on `(g_k)⁻²`; invert (`inv_tendsto_atTop`) to get `(g_k)² → 0`, then
+take square roots (`Real.continuous_sqrt`) using `g_k ≥ 0`.
+
+Reference: Balaban, Commun. Math. Phys. 109 (1987), Prop 4.1;
+D. Gross & F. Wilczek (1973); H. D. Politzer (1973). -/
+theorem coupling_tendsto_zero (rec : CouplingRecursion)
+    (γ₀ : ℝ) (hγ₀ : 0 < γ₀)
+    (hg₀ : rec.g 0 = γ₀)
+    (hsmall : rec.C_sf * γ₀ ^ 2 + rec.C_lf * Real.exp (-rec.p₀ γ₀) < rec.b₀ / 2)
+    (hrem_mono : ∀ k, rec.g k ≤ γ₀ →
+      rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p₀ (rec.g k)) ≤
+      rec.C_sf * γ₀ ^ 2 + rec.C_lf * Real.exp (-rec.p₀ γ₀)) :
+    Filter.Tendsto rec.g Filter.atTop (nhds 0) := by
+  have hb₀_pos : 0 < rec.b₀ := rec.hb₀ ▸
+    betaCoefficient_SUN_pos rec.N (by linarith [rec.hN])
+  -- The linear inverse-squared lower bound from coupling_control.
+  have hcc := coupling_control rec γ₀ hγ₀ hg₀ hsmall hrem_mono
+  -- The lower-bound sequence A k = g₀⁻² + k·(b₀/2) diverges to ∞.
+  have hA_top : Filter.Tendsto
+      (fun k : ℕ => (rec.g 0)⁻¹ ^ 2 + (k : ℝ) * (rec.b₀ / 2))
+      Filter.atTop Filter.atTop := by
+    apply Filter.tendsto_atTop_add_const_left Filter.atTop ((rec.g 0)⁻¹ ^ 2)
+    exact Filter.Tendsto.atTop_mul_const' (half_pos hb₀_pos) tendsto_natCast_atTop_atTop
+  -- Hence (g k)⁻² = ((g k)²)⁻¹ → ∞ (dominated below by the divergent A k).
+  have hinvsq_top : Filter.Tendsto (fun k : ℕ => ((rec.g k) ^ 2)⁻¹)
+      Filter.atTop Filter.atTop := by
+    refine tendsto_atTop_mono (fun k => ?_) hA_top
+    have h := hcc k
+    rwa [inv_pow] at h
+  -- Invert: (g k)² → 0.
+  have hsq : Filter.Tendsto (fun k : ℕ => (rec.g k) ^ 2) Filter.atTop (nhds 0) := by
+    have h := hinvsq_top.inv_tendsto_atTop
+    refine Filter.Tendsto.congr (fun k => ?_) h
+    simp only [Pi.inv_apply, inv_inv]
+  -- g k = √((g k)²) → √0 = 0, using g k ≥ 0.
+  have hsqrt : Filter.Tendsto (fun k : ℕ => Real.sqrt ((rec.g k) ^ 2))
+      Filter.atTop (nhds 0) := by
+    have hc : Filter.Tendsto (fun k : ℕ => Real.sqrt ((rec.g k) ^ 2))
+        Filter.atTop (nhds (Real.sqrt 0)) := (Real.continuous_sqrt.tendsto 0).comp hsq
+    rwa [Real.sqrt_zero] at hc
+  refine Filter.Tendsto.congr (fun k => ?_) hsqrt
+  rw [Real.sqrt_sq_eq_abs, abs_of_nonneg (rec.hg_pos k).le]
+
+assert_no_sorry coupling_tendsto_zero
+
 /-! ## The 2^{4k} cancellation lemma (Section 14.2)
 
 In d dimensions, the number of lattice links at RG scale k grows as

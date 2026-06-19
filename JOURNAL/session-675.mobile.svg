@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" font-family="ui-sans-serif, system-ui, sans-serif">
+  <rect width="360" height="460" fill="#0b0e14"/>
+
+  <!-- Portrait mobile twin of session-675.svg: asymptotic freedom — the SU(N) lattice
+       coupling g_k flows to zero as the RG scale k→∞, the limiting form extracted from
+       coupling_control's linear inverse-coupling growth. vb width 360 = phone column. -->
+
+  <text x="20" y="34" font-size="16" fill="#d8e0ea">Asymptotic freedom</text>
+  <text x="20" y="55" font-size="12.5" fill="#7a8a9a">the coupling flows to zero</text>
+
+  <text x="20" y="92" font-size="13" fill="#e0a45f">g&#8342;&#8315;&#178; &#8805; g&#8320;&#8315;&#178; + k&#183;b&#8320;/2</text>
+  <text x="20" y="112" font-size="11" fill="#6b7a88">b&#8320; = 11N/48&#960;&#178; &gt; 0  &#8658;  g&#8342; &#8594; 0</text>
+
+  <!-- coupling flow plot -->
+  <line x1="40" y1="150" x2="40" y2="300" stroke="#3a4656" stroke-width="1.4"/>
+  <line x1="40" y1="300" x2="320" y2="300" stroke="#3a4656" stroke-width="1.4"/>
+  <!-- g_k^{-2} rising -->
+  <line x1="50" y1="292" x2="312" y2="166" stroke="#e0a45f" stroke-width="1.8"/>
+  <text x="180" y="180" font-size="11" fill="#e0a45f">g&#8342;&#8315;&#178; &#8593;</text>
+  <!-- g_k -> 0 -->
+  <path d="M50,168 C130,250 210,290 312,296" fill="none" stroke="#7ec488" stroke-width="2.2"/>
+  <g fill="#7ec488">
+    <circle cx="50" cy="168" r="3"/><circle cx="130" cy="240" r="3"/><circle cx="210" cy="282" r="3"/><circle cx="312" cy="296" r="3"/>
+  </g>
+  <text x="70" y="288" font-size="11.5" fill="#7ec488">g&#8342; &#8594; 0</text>
+  <text x="36" y="318" font-size="10.5" fill="#6b7a88">0</text>
+  <text x="312" y="318" font-size="10.5" fill="#6b7a88">k</text>
+
+  <text x="20" y="350" font-size="12" fill="#9fb6c8">the coupling vanishes at short distances</text>
+  <text x="20" y="368" font-size="10.5" fill="#6b7a88">limiting form of coupling_control (Balaban road)</text>
+
+  <!-- badge -->
+  <rect x="20" y="392" width="320" height="26" rx="5" fill="#10242a" stroke="#1f3a40" stroke-width="1"/>
+  <text x="30" y="409" font-size="10.5" fill="#7ec488">axiom-clean · [propext, choice, Quot.sound]</text>
+
+  <text x="20" y="440" font-size="10.5" fill="#6b7a88">charter · coupling_tendsto_zero (s675)</text>
+</svg>
