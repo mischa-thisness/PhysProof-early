@@ -1014,8 +1014,12 @@ echo ""
 if [ -f .session-briefing.self-audit.md ]; then
     # Heuristic for "non-trivial": any line that starts with ⚠ or 🚨,
     # OR any **WARNING**/**ISSUE** Markdown heading.
+    # Fix (2026-06-18): `grep -c` prints "0" AND exits 1 on no matches, so the
+    # old `|| echo 0` appended a SECOND "0" → AUDIT_FINDINGS="0\n0" → the `-gt`
+    # test below threw "integer expected" on every warm-start. `|| true` keeps
+    # the exit-0 safety without the spurious second value (grep already prints 0).
     AUDIT_FINDINGS=$(grep -cE '^[[:space:]]*(⚠|🚨|\*\*(WARNING|ISSUE|RISK))' \
-                     .session-briefing.self-audit.md 2>/dev/null || echo 0)
+                     .session-briefing.self-audit.md 2>/dev/null || true)
     if [ "${AUDIT_FINDINGS:-0}" -gt 0 ]; then
         echo "  ╔══════════════════════════════════════════════════════════╗"
         echo "  ║  ⚠  BRIEFING SELF-AUDIT: ${AUDIT_FINDINGS} finding(s) — REVIEW BEFORE WORK ║"

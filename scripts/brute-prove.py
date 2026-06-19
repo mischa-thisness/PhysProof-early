@@ -187,14 +187,24 @@ def sweep(target: dict, session: int, tactics: list[str], timeout: int,
     file_path = target.get("file", "")
     decl_line = target.get("line", 0)
     sorry_count = target.get("sorry_count", 1)
-    abs_path = PROJECT_DIR / file_path
     module = module_of(file_path)
 
     res = {"engine": "tactic-sweep", "target": name, "module": module,
            "winner": None, "tried": [], "skipped_reason": None}
 
-    if not abs_path.exists():
-        res["skipped_reason"] = f"file not found: {file_path}"
+    # Empty file path => PROJECT_DIR / "" resolves to PROJECT_DIR (a directory):
+    # .exists() PASSES but .read_text() then crashes with IsADirectoryError
+    # (2026-06-18, hit on a stale/duplicate haagKastler record). An empty path is
+    # a stale/duplicate .sorry-db record (the canonical record for the decl may
+    # carry a 'theorem ' name prefix). Skip with a clear reason, and use is_file()
+    # (not exists()) so a directory can never slip through to read_text().
+    if not file_path:
+        res["skipped_reason"] = (f"target '{name}' has an empty file path in .sorry-db "
+                                 f"(stale/duplicate record?) — cannot sweep")
+        return res
+    abs_path = PROJECT_DIR / file_path
+    if not abs_path.is_file():
+        res["skipped_reason"] = f"not a file: {file_path}"
         return res
     if sorry_count and sorry_count > 1:
         res["skipped_reason"] = (f"{sorry_count} sorrys in decl — single-tactic sweep "
