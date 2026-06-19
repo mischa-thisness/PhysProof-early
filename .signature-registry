@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-18T20:00:58.181711",
+  "generated": "2026-06-18T22:58:51.155176",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -25835,7 +25835,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::TrivConnectionData": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 97,
+      "line": 114,
       "name": "TrivConnectionData",
       "kind": "structure",
       "signature": "structure TrivConnectionData (B E : Type*) [NormedAddCommGroup B] [NormedSpace \u211d B] [NormedAddCommGroup E] [NormedSpace \u211d E] where /",
@@ -25843,39 +25843,39 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::liftField": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 111,
+      "line": 287,
       "name": "liftField",
       "kind": "def",
-      "signature": "noncomputable def liftField (D : TrivConnectionData B E) : \u211d \u2192 E \u2192 E := fun t g => -(D.gaugePotential (D.basePath t) (D.baseVel t) g) /",
-      "hash": "0c8e0a7272e86477"
+      "signature": "noncomputable def liftField (D : AbelianTrivConnectionData B E) : \u211d \u2192 E := fun t => -(D.drift t) /",
+      "hash": "4ae724dc7e6f0b39"
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::connFormApply": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 118,
+      "line": 294,
       "name": "connFormApply",
       "kind": "def",
-      "signature": "noncomputable def connFormApply (D : TrivConnectionData B E) (b : B) (g : E) (vb : B) (vg : E) : E",
-      "hash": "e1a6d35d9b462609"
+      "signature": "noncomputable def connFormApply (D : AbelianTrivConnectionData B E) (b : B) (vb : B) (vg : E) : E",
+      "hash": "af8aacb08ef8c656"
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::connFormApply_liftField": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 130,
+      "line": 304,
       "name": "connFormApply_liftField",
       "kind": "theorem",
-      "signature": "theorem connFormApply_liftField (D : TrivConnectionData B E) (t : \u211d) (g : E) : D.connFormApply (D.basePath t) g (D.baseVel t) (D.liftField t g) = 0",
-      "hash": "f4571cb899d0ce5b"
+      "signature": "theorem connFormApply_liftField (D : AbelianTrivConnectionData B E) (t : \u211d) : D.connFormApply (D.basePath t) (D.baseVel t) (D.liftField t) = 0",
+      "hash": "dd780032d21b5f87"
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::connFormApply_eq_zero_iff": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 138,
+      "line": 311,
       "name": "connFormApply_eq_zero_iff",
       "kind": "theorem",
-      "signature": "theorem connFormApply_eq_zero_iff (D : TrivConnectionData B E) (t : \u211d) (g v : E) : D.connFormApply (D.basePath t) g (D.baseVel t) v = 0 \u2194 v = D.liftField t g",
-      "hash": "c8e63aac45641785"
+      "signature": "theorem connFormApply_eq_zero_iff (D : AbelianTrivConnectionData B E) (t : \u211d) (v : E) : D.connFormApply (D.basePath t) (D.baseVel t) v = 0 \u2194 v = D.liftField t",
+      "hash": "b25c6cd86c66950c"
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::horizontalLift_chartLocal_of_picardLindelof": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 174,
+      "line": 191,
       "name": "horizontalLift_chartLocal_of_picardLindelof",
       "kind": "theorem",
       "signature": "theorem horizontalLift_chartLocal_of_picardLindelof [CompleteSpace E] (D : TrivConnectionData B E) (g\u2080 : E) (a L K : \u211d\u22650) (hPL : IsPicardLindelof D.liftField (\u27e8(0 : \u211d), by norm_num\u27e9 : Set.Icc (0 : \u211d) 1) g\u2080 a 0 L K) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (D.liftField t (g t)) (Set.Icc (0 : \u211d) 1) t) \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, \u2200 v : E, HasDerivWithinAt g v (Set.Icc (0 : \u211d) 1) t \u2192 D.connFormApply (D.basePath t) (g t) (D.baseVel t) v = 0)",
@@ -25883,11 +25883,43 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::flatHorizontalLift_constDrift_exists": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 212,
+      "line": 229,
       "name": "flatHorizontalLift_constDrift_exists",
       "kind": "theorem",
       "signature": "theorem flatHorizontalLift_constDrift_exists [CompleteSpace E] (g\u2080 v : E) (hv : \u2016v\u2016 \u2264 1) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g v (Set.Icc (0 : \u211d) 1) t",
       "hash": "26a5c3bb458bc073"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::AbelianTrivConnectionData": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 269,
+      "name": "AbelianTrivConnectionData",
+      "kind": "structure",
+      "signature": "structure AbelianTrivConnectionData (B E : Type*) [NormedAddCommGroup B] [NormedSpace \u211d B] [NormedAddCommGroup E] [NormedSpace \u211d E] where /",
+      "hash": "b538f253a0e563d7"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::drift": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 282,
+      "name": "drift",
+      "kind": "def",
+      "signature": "noncomputable def drift (D : AbelianTrivConnectionData B E) : \u211d \u2192 E := fun t => D.gaugePotential (D.basePath t) (D.baseVel t) /",
+      "hash": "0801b87a22d93ab9"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianHorizontalLift_exists": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 346,
+      "name": "abelianHorizontalLift_exists",
+      "kind": "theorem",
+      "signature": "theorem abelianHorizontalLift_exists [CompleteSpace E] (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) (g\u2080 : E) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (D.liftField t) (Set.Icc (0 : \u211d) 1) t) \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, \u2200 v : E, HasDerivWithinAt g v (Set.Icc (0 : \u211d) 1) t \u2192 D.connFormApply (D.basePath t) (D.baseVel t) v = 0)",
+      "hash": "9d94f1228579f775"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianHorizontalLift_unique": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 395,
+      "name": "abelianHorizontalLift_unique",
+      "kind": "theorem",
+      "signature": "theorem abelianHorizontalLift_unique (D : AbelianTrivConnectionData B E) (f g : \u211d \u2192 E) (hf : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt f (D.liftField t) (Set.Icc (0 : \u211d) 1) t) (hg : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (D.liftField t) (Set.Icc (0 : \u211d) 1) t) (h0 : f 0 = g 0) : Set.EqOn f g (Set.Icc (0 : \u211d) 1)",
+      "hash": "200efbc31400e855"
     },
     "PhysProof/Geometry/FiberBundle/KillingForm.lean::T3": {
       "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",

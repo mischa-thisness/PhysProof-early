@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-19T02:26:14Z",
+  "generated_at": "2026-06-19T04:59:04Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -15,7 +15,7 @@
     "red": 11,
     "yellow": 1,
     "green": 0,
-    "zero_attempts": 1,
+    "zero_attempts": 0,
     "with_postmortem": 1
   },
   "strategy_families": [
@@ -39,35 +39,6 @@
     "verification"
   ],
   "targets": [
-    {
-      "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 393,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 0,
-      "real_attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "0 genuine proof attempts (only verification/probe/postmortem logged \u2014 these don't count toward the floor)",
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
     {
       "name": "theorem H0_global_sections_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -371,6 +342,43 @@
         "probes 0/3",
         "mathlib searches 0/1",
         "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 393,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 6,
+      "real_attempts": 1,
+      "distinct_families": 2,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 1,
+      "postmortem_written": false,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 2,
+        "verification": 3,
+        "brute": 1
+      },
+      "sessions_touched": [
+        468,
+        469,
+        606,
+        646,
+        649,
+        672
+      ],
+      "unmet": [
+        "strategy families 2/3",
+        "probes 0/3",
+        "mathlib searches 0/1"
       ]
     },
     {

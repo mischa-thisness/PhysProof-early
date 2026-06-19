@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif, system-ui, sans-serif">
+  <rect width="900" height="300" fill="#0b0e14"/>
+
+  <!-- PRINCIPLE: for an abelian structure group the fibre action is a g-independent
+       translation, so the horizontal-lift ODE collapses to a pure drift ġ = −a(t).
+       It is solved DIRECTLY by the fundamental theorem of calculus — g(t) = g₀ − ∫₀ᵗ a —
+       no Picard iteration, no Lipschitz, no smallness. Uniqueness: a g-independent field
+       means the difference of two solutions has zero derivative, hence is constant. -->
+
+  <!-- LAYOUT (x, y, est_width, font_size, content)
+       (24, 30, 800, 17, "Abelian horizontal lift — existence & uniqueness by the FTC")
+       (24, 47, 760, 12, "g-independent drift ⇒ ġ = −a(t): g(t) = g₀ − ∫₀ᵗ a (no Picard/Lipschitz/smallness)")
+       (86, 108, 160, 13, "lift g(t) = g₀ − ∫₀ᵗ a")
+       (40, 124, 22, 12, "g₀")
+       (300, 140, 110, 13, "a(t) = α(γ)·γ̇")
+       (150, 240, 40, 13, "∫₀ᵗ a")
+       (60, 268, 8, 11, "0")  (418, 268, 8, 11, "1")  (444, 268, 8, 11, "t")
+       (70, 290, 150, 13, "ω(γ̇, ġ) = ġ + a = 0")
+       (560, 92, 150, 14, "uniqueness on [0,1]")
+       (512, 154, 30, 11, "g(0)")
+       (600, 200, 250, 12, "f − g has 0 derivative ⇒ constant ⇒ 0")
+       (600, 220, 270, 11, "elementary FTC, not Gronwall (g-independent field)")
+       (572, 257, 300, 11, "axiom-clean · #print axioms = [propext, choice, Quot.sound]")
+       (600, 290, 220, 11, "charter Layer 7 · s671 #8 + #9") -->
+
+  <text x="24" y="30" font-size="17" fill="#d8e0ea">Abelian horizontal lift — existence &amp; uniqueness by the fundamental theorem of calculus</text>
+  <text x="24" y="47" font-size="12" fill="#7a8a9a">g-independent drift  ⇒  ġ = −a(t),  g(t) = g₀ − ∫₀ᵗ a    (no Picard, no Lipschitz, no smallness)</text>
+
+  <!-- ===== LEFT: the FTC integral picture ===== -->
+  <line x1="70" y1="250" x2="430" y2="250" stroke="#3a4656" stroke-width="1.5"/>
+  <line x1="70" y1="250" x2="70" y2="92" stroke="#3a4656" stroke-width="1.5"/>
+  <text x="60" y="268" font-size="11" fill="#6b7a88">0</text>
+  <text x="416" y="268" font-size="11" fill="#6b7a88">1</text>
+  <text x="444" y="268" font-size="11" fill="#6b7a88">t</text>
+
+  <!-- drift a(t): the pulled-back connection -->
+  <path d="M70,214 C170,206 300,176 430,150" fill="none" stroke="#5fa8d3" stroke-width="2"/>
+  <!-- shaded area = ∫₀ᵗ a (the accumulated holonomy) -->
+  <path d="M70,214 C170,206 300,176 430,150 L430,250 L70,250 Z" fill="#5fa8d3" opacity="0.13"/>
+  <text x="150" y="240" font-size="13" fill="#9fb6c8">∫₀ᵗ a</text>
+  <text x="300" y="140" font-size="13" fill="#5fa8d3">a(t) = α(γ)·γ̇</text>
+
+  <!-- lift g(t) = g₀ − ∫₀ᵗ a : the accumulated antiderivative, genuinely non-affine -->
+  <path d="M70,120 C170,128 300,150 430,178" fill="none" stroke="#e0a45f" stroke-width="2.5"/>
+  <g fill="#f0c07a">
+    <circle cx="70" cy="120" r="3.4"/>
+    <circle cx="190" cy="131" r="3.2"/>
+    <circle cx="310" cy="152" r="3.2"/>
+    <circle cx="430" cy="178" r="3.2"/>
+  </g>
+  <text x="86" y="108" font-size="13" fill="#e0a45f">lift  g(t) = g₀ − ∫₀ᵗ a</text>
+  <text x="40" y="124" font-size="12" fill="#cdb892">g₀</text>
+
+  <!-- horizontality identity -->
+  <text x="70" y="290" font-size="13" fill="#9fb6c8">ω(γ̇, ġ) = ġ + a = 0</text>
+
+  <!-- ===== RIGHT: uniqueness on [0,1] ===== -->
+  <text x="560" y="92" font-size="14" fill="#7ec488">uniqueness on [0,1]</text>
+
+  <!-- two candidate solutions, same g(0), converging to one -->
+  <circle cx="540" cy="150" r="4" fill="#aef0b6"/>
+  <text x="512" y="154" font-size="11" fill="#cdb892">g(0)</text>
+  <path d="M540,150 C620,132 690,140 850,150" fill="none" stroke="#7ec488" stroke-width="2.6"/>
+  <path d="M540,150 C620,168 700,160 850,150" fill="none" stroke="#7ec488" stroke-width="1" stroke-dasharray="4 5" opacity="0.8"/>
+  <path d="M540,150 C620,138 700,134 850,150" fill="none" stroke="#7ec488" stroke-width="1" stroke-dasharray="4 5" opacity="0.8"/>
+  <circle cx="850" cy="150" r="3.6" fill="#aef0b6"/>
+  <text x="600" y="200" font-size="12" fill="#9fb6c8">f − g has 0 derivative  ⇒  constant  ⇒  0</text>
+  <text x="600" y="220" font-size="11" fill="#6b7a88">elementary FTC, not Gronwall (g-independent field)</text>
+
+  <!-- axiom-clean badge -->
+  <rect x="560" y="244" width="316" height="26" rx="5" fill="#10242a" stroke="#1f3a40" stroke-width="1"/>
+  <text x="572" y="261" font-size="11" fill="#7ec488">axiom-clean  ·  #print axioms = [propext, choice, Quot.sound]</text>
+
+  <text x="600" y="290" font-size="11" fill="#6b7a88">charter Layer 7 · s671 #8 + #9</text>
+</svg>

@@ -1,28 +1,8 @@
 {
-  "generated": "2026-06-18T20:26:03.498086",
+  "generated": "2026-06-18T22:58:53.691327",
   "total_scored": 12,
   "frontier_count": 0,
   "targets": [
-    {
-      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 393,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 90,
-      "components": {
-        "base": 90,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
     {
       "name": "Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
@@ -212,6 +192,26 @@
       "score": 27,
       "components": {
         "base": 37,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
+      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 393,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 14,
+      "components": {
+        "base": 24,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,

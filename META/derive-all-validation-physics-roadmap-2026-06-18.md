@@ -1,0 +1,546 @@
+# Deriving the Physics Behind Every Validation Node in PhysProof
+
+**A dependency-ordered roadmap from "asserted-literal" to "first-principles-derived"**
+
+Date: 2026-06-18 · Method: 13-cluster + 6-keystone multi-agent analysis of all
+70 `PhysProof/Validation/*.lean` files (224 experiments) + adversarial honesty
+audit. Two clusters (SM-spectrum/EW, discrete-QG) were rate-limited in the first
+pass and backfilled by dedicated agents; their findings are folded in below.
+Tier arithmetic, the Bell file-path flag, and the muon g-2 framing were corrected
+per the audit before this document was committed.
+
+---
+
+## 1. The reframe: what "derive the physics" actually means
+
+Every validation node in PhysProof today — all 224 experiments across 70 files in
+`PhysProof/Validation/` — proves the **same shape of theorem**:
+
+> A hand-typed measured rational (with uncertainty) sits inside a **hand-typed
+> theoretical interval**, closed by `norm_num`/`decide`/`linarith` over the shared
+> `Measurement.consistentWith_Icc` scaffold in
+> `PhysProof/Validation/TestablePrediction.lean`.
+
+This is genuine and valuable — it is **consistency against an asserted bound**.
+But the theoretical bound itself — the QED point value, the GR prediction, the
+LHV ceiling, the Bekenstein coefficient — is **entered by hand**. Nothing computes
+it from a Lagrangian, a metric, or an operator algebra.
+
+**"Building the physics behind a node" means deriving that interval from first
+principles.** In the language of `docs/WITNESS-DEPTH.md`, this is a
+**witness-depth upgrade**: the node is proved today at the *stub* witness level
+(the bound is asserted) and we want it at the *rich* witness level (the bound is a
+theorem). **It adds no new nodes** — it changes what the existing node's
+`theoreticalBound` field *is*: a literal versus a derived quantity the consistency
+theorem then references.
+
+Three concrete examples make the gap precise:
+
+- **Muon g−2** (`Validation/ParticlePhysics/MuonGMinus2Test.lean`). Today:
+  `muon_gminus2_tension` proves the Fermilab interval is **disjoint** from a
+  Standard-Model interval — both literals. *Derived* would mean computing the
+  Schwinger term `α/(2π)` as `F₂(0)` from a renormalized one-loop QED vertex,
+  adding the 5-loop QED + electroweak + hadronic contributions, and *emitting* the
+  SM interval. **Important caveat (audit):** the file's SM literal is the
+  **2020 Theory White Paper data-driven value** (`a_μ = 116591810`), which the
+  2024–25 lattice (BMW) and CMD-3 results, folded into the 2025 White Paper update,
+  have moved substantially toward experiment — the "5σ anomaly" is *not* a stable
+  fact and this node's bound is a candidate for a **data refresh**, not a
+  first-principles derivation target. The genuinely open item here is the
+  **lattice-vs-data-driven hadronic vacuum polarization** determination (§4).
+
+- **Black-hole shadow** (`Validation/CosmologyGravity/BlackHoleShadowTest.lean`).
+  Today: the photon-ring coefficient `√27 ≈ 5.196` is the literal `5196/1000`;
+  the consistency theorem is `norm_num`. *Derived* would mean: from the
+  Schwarzschild Lagrangian and its conserved `(E, L)`, extremize the photon
+  effective potential `V(r) ∝ (1−r_s/r)/r²`, find `r_ph = 3GM/c²`, and prove
+  `b_crit² = 27·(GM/c²)²`. See the K3 §3 note on whether this is reachable as a
+  single-variable calculus theorem on an *explicit* metric or requires the abstract
+  Lorentzian layer.
+
+- **Bell / CHSH** (`Physics/Quantum/BellTheorem.lean` + the Bell validation node).
+  Today is the **best case in the suite**: the classical LHV ceiling `S ≤ 2` is
+  *already* a genuine sorry-free measure-theoretic theorem (`chsh_inequality`). The
+  validation node still re-asserts `Set.Icc 0 2` as a free literal rather than
+  citing the theorem. *Derived* here is mostly **wiring** (S-tier). The Tsirelson
+  quantum ceiling `S ≤ 2√2` is *not* yet derived — `tsirelson_bound` proves only
+  the arithmetic `2√2 = √8`; the operator sum-of-squares supremum argument is
+  M-tier and is the single highest-value upgrade in quantum information.
+
+The discipline this roadmap preserves: **a derived bound is earned by proving the
+original claim, never by softening it.** Where the physics is genuinely open
+(§4), the honest move stays a typed `sorry` — consistent with the project's
+culture.
+
+---
+
+## 2. The leverage map: derivation families
+
+Grouping the 224 nodes by **shared derivation chain** (not by physics domain)
+reveals that the entire suite collapses onto a handful of keystones. Effort and
+openness are properties of the *family*, because nodes in a family rise or fall
+together with their keystone.
+
+| # | Derivation family | Nodes (approx) | Current state | Shared derivation chain | Keystone (§3) | Effort | Phys. open? |
+|---|---|---|---|---|---|---|---|
+| **F1** | Bipartite Bell / LHV bounds | ~6 | 1 derived-but-unwired (`S≤2`), rest assert | measure-theoretic `chsh_inequality` already proven | K4 | **S** | No |
+| **F2** | Operator-algebra QM ceilings (Tsirelson 2√2, Mermin/GHZ, Holevo χ≤log d, superdense, no-cloning, MT/Lloyd QSL) | ~14 | asserted (1 partial) | C\*-identity + SOS / vN-entropy ≤ log d / Robertson | K4 | **M** | No |
+| **F3** | Info-thermo & speed limits (Landauer, Szilard, QSL, Ultimate Laptop, Solar rate, Page-Wootters) | ~25 | 3 partial | discrete Shannon (✓) + **stat-mech ensemble + fluctuation thm** (see caveat) | K4 + stat-mech | **L–XL** | No |
+| **F4** | de Sitter / Gibbons-Hawking + cyclic universe | ~6 | **1 derived, 2 partial** | `S=3π/(GΛ)`, `T=H/2π` proven symbolically; needs units/log10 bridge | K6 (L1) | **S–M** | No |
+| **F5** | Kinematic / group-theory relations (su(3) dim=8, CKM/PMNS unitarity, Jarlskog rephasing, N_ν, mass-shell, subluminality) | ~12 | mixed (some partial) | finite-dim linear algebra / unitary row norms | K1 (Casimir/PW) | **M** | No |
+| **F6** | Quantum-optics single/two-mode (HBT g²(0), HOM visibility, BMV phase) | ~8 | asserted | CCR + number-op moments / beam-splitter unitary | K4 + FockSpace | **M–L** | No |
+| **F7** | Perturbative running couplings (α_s, β₀, asymptotic freedom, sin²θ_W, EW ordering, GUT M_X) | ~10 | 3 partial | β-function from loops → RGE ODE → run | **K2** | **XL** | No |
+| **F8** | Schwarzschild-geodesic GR bounds (√27 shadow, Mercury 43″, PPN γ=β=1, COW phase) | ~10 | asserted | Lorentzian metric → geodesics → effective potential | **K3** | **L–XL** | No |
+| **F9** | GW radiation bounds (GW150914 masses/energy/area, Hulse-Taylor Ṗ, GW170817 chirp, c_g=c) | ~12 | asserted | quadrupole + PN two-body + (merger ⇒ numerical relativity) | **K3** | **XL** | No |
+| **F10** | Atomic / bound-state spectra (Rydberg 1S-2S, Lamb shift, Bohr) | ~5 | 2 partial | Kato-Rellich Coulomb self-adjointness → −1/n² → radiative | **K2** | **XL** | No |
+| **F11** | Renormalized-QED form factors (electron a_e, Lamb radiative) | ~3 | asserted | Dirac vertex → loop integral → dim-reg → F₂(0)=α/2π | **K2** | **XL** | No |
+| **F12** | Early-universe stat-mech (CMB blackbody, BBN Yp/D/Li-7, H0 forward model) | ~8 | asserted | radiation Friedmann + Bose/Fermi integrals + nuclear network | **K3** + stat-mech | **L–XL** | partly (Li-7) |
+| **F13** | Condensed-matter analytic constants (BCS 3.528, Casimir π²/240, Josephson 2e, flux quantum, Debye, Pippard) | ~12 | asserted | Euler-Mascheroni / zeta-reg / condensate-phase winding | **K5** (L1-2) | **L** (3.528 is M) | No |
+| **F14** | Topological Hall quantization (IQHE, graphene half-integer, FQHE e/3, R_K) | ~10 | asserted | Berry curvature → integer Chern → Kubo/TKNN | **K5** (L3-4) | **XL** | No |
+| **F15** | Holographic inequalities (Bekenstein S≤2πRE, Bousso S≤A/4) | ~4 | partial (algebra only) | Casini modular theory OR Hawking QFT-in-CS; Raychaudhuri | **K6** (L5-6)+K3 | **XL** | No |
+| **F16** | **Free-parameter SM constants** (lepton/quark/top masses, m_H, λ, α, α_s, G, CKM/PMNS magnitudes, Jarlskog value, ν masses, Δm², generation count, Ω_Λ value) | **~38** | asserted | **none — these are SM inputs or the cc problem** | — | **OPEN** | **Yes** |
+| **F17** | **Constructive-QCD mass-gap nodes** (proton/neutron/meson masses, 0++ glueball, muon-g2 hadronic) | ~8 | scaffold/conditional | constructive 4-D SU(3) YM + positive mass gap | **K1** (open core) | **OPEN** | **Yes** |
+| **F18** | Metatheory / self-measurement (A1 closure, A3 classifier, mutation rejection, Planck-length def, Holometer null) | ~12 | mixed | *not physics* — computability / framework soundness | — | **S** | No |
+
+**Correction vs first pass.** The SM-spectrum cluster was rate-limited in the
+initial run; its backfill confirmed that **F16 is much larger than first
+estimated** — `ParticleZooTest` alone carries ~13 mass values that are either free
+Yukawa parameters (leptons) or QCD-bound-state values gated behind the mass gap
+(hadrons), plus `QuarkMassTest` (5), the top mass, and α/α_s/G/m_p:m_e/r_p in
+`FundamentalConstantsTest`. The genuinely-open bucket is therefore **~46 nodes
+(~20%)**, not the ~10% the first synthesis reported. This revision lowers the
+"reachable" fraction (§5) and is the single most important honesty correction in
+this document.
+
+---
+
+## 3. Keystone infrastructure build queue (the actual "what would it take")
+
+Six cross-cutting stacks gate essentially everything, in dependency order.
+
+### K0 — Spectral / functional-analysis substrate *(already the most mature)*
+
+`PhysProof/Analysis/UnboundedOperator/` (29 files) carries an **in-house Stone's
+theorem** (Mathlib lacks it), PVM integration, the spectral-measure stack, the
+diagonal/multiplication-operator spectrum arc, and `hilbertSchmidt_isCompact`.
+**What's left:** close the unbounded spectral theorem `T = ∫λ dE(λ)` and the
+C₀-semigroup generator step. **Effort: M.** This single task is a **shared
+dependency** of K1 (OS Hamiltonian `H≥0`), K2 (Coulomb spectrum), and K4
+(Margolus-Levitin axiom retirement) — it is counted **once** here, and the
+"6-month outcomes" below are contingent on it landing first.
+
+### K1 — Constructive 4-D QFT & the Yang-Mills mass-gap stack
+
+**Unlocks:** F17 (open core), F5's su(N) content, the 2D-YM exact solution,
+asymptotic-freedom monotonicity; feeds F7's β₀ and F11/F12's hadronic pieces.
+**Mathlib gives:** Haar measure (but *no* SU(N) characters, Peter-Weyl, or
+Casimir), bounded/compact spectral theory, ODE machinery.
+**Repo already has:** the single most-built keystone — genuine
+`asymptotic_freedom_SUN` (sorry-free, `g→0` via real `Tendsto`),
+`transferMatrix_gap_eq_massGap` for 2D YM, the Kotecky-Preiss criterion
+(`ClusterExpansion.lean`), the Gell-Mann linear-independence table, sorry-free
+Wightman/OS structures, and the honest conditional `YangMillsMassGap` apex.
+**The gap, four kinds:**
+- (A) **Mathematically open:** 4-D SU(N) constructive existence + positive gap =
+  the Clay problem. `uv_stability` is conditional on a `BalabanStructuralPackage`
+  hypothesis **and** carries an open `sorry` in its body even under that
+  hypothesis (the `assert_no_sorry` guard was disabled 2026-06-11 when it reopened)
+  — doubly incomplete, and correctly so. **Stays a sorry.**
+- (B) **Textbook-unbuilt, XL:** a perturbative loop engine (shared with K2) to
+  derive `β₀ = 11N/(48π²)` rather than assert it.
+- (C) **Textbook-unbuilt, L:** SU(N) Peter-Weyl + character orthogonality + the
+  irrep quadratic Casimir (`C₂(adjoint)=N`) — de-asserts the 2D-YM defs.
+- (D) **Textbook-unbuilt, L:** infinite-dim Gaussian/cylindrical measures + Minlos.
+
+**Feasibility: open-problem (core) / hard-but-tractable (periphery).**
+**First bricks:** (1) **su(3) dim = exactly 8** — add the *span* half to the
+existing independence in `Curvature.lean` (S). (2) **Wire** `asymptotic_freedom_SUN`
++ `betaCoefficient_SUN_pos` into `ConstructiveQFTTest`/`QCDTest` (S–M, honesty
+win). (3) **Close** the unbounded spectral theorem (= K0, M). (4) **`Casimir.lean`
++ `PeterWeyl.lean`** — the highest-leverage non-open module (L). **Do not** attack
+`BalabanStructuralPackage`.
+
+### K2 — Perturbative QED / electroweak loop machinery
+
+**Unlocks:** F7, F11, F10, the QED/EW part of muon g−2, and (with the new
+electroweak Higgs-mechanism module below) the SM mass *relations*. **This stack is
+*off* the Yang-Mills charter road** — the charter is constructive/non-perturbative;
+this is a parallel build.
+**Mathlib gives** a strong analytic base: **Γ/Β with full pole structure** (the
+1/ε poles *are* Γ poles), Schwartz/tempered distributions, CliffordAlgebra,
+Picard-Lindelöf for the RGE ODE. **Absent:** Kato-Rellich, Laguerre polynomials,
+polylogs, and *any* Feynman-integral / dim-reg machinery.
+**Repo already has:** genuine one-loop RG running (`runningCouplingInverse`,
+`weinbergAngle_at_GUT` deriving `sin²θ_W=3/8` by `ring`), but β-coefficients are
+*recorded numerals*; `EpsteinGlaser.lean` is a witness-shallow stub;
+`ScalarField.onShellEnergy_sq` (`ω²=p²+m²`) is a reusable seed; Coulomb
+self-adjointness is a conditional-form sorry blocked on Kato-Rellich.
+
+**New finding (SM-spectrum backfill): the electroweak Higgs-mechanism module.**
+The whole electroweak sub-cluster (W, Z, Higgs-mass, top-Yukawa relation, VEV) is
+missing one in-house module: an SU(2)_L×U(1)_Y doublet scalar Φ with covariant
+derivative, potential `V = −μ²|Φ|² + λ|Φ|⁴`, minimization to `v² = μ²/λ`, and
+extraction of the quadratic mass terms. From that **one L-tier module** all of
+`m_W = gv/2`, `m_Z = v√(g²+g′²)/2`, `m_W = m_Z cos θ_W`, `m_H² = 2λv²`, and (with a
+Yukawa term) `m_f = y_f v/√2` fall out as genuine theorems. The repo's only Higgs
+VEV today is the **SU(5) adjoint** (`SymmetryBreaking.gutBreakingVEV`, 24-rep,
+GUT-scale) — wrong field and wrong scale for electroweak masses.
+
+**Feasibility: hard-but-tractable** (electron/EW branches); the muon hadronic
+VP/HLbL component is **open** (§4).
+**First bricks:** (1) numeric constants in `PhysicalConstants.lean` (S). (2)
+Derive β₀ color/Dynkin factors so the recorded SM `b_i` become *assembled*, and
+certify `runningCouplingInverse` against Picard-Lindelöf (M). (3) **The electroweak
+Higgs-mechanism module** → the m_W/m_Z/m_H *relations* (L). (4) `DiracGamma.lean`
++ the dim-reg master integral `∫dᵈk/(k²−Δ)ⁿ` on Mathlib's Γ (M–L, the analytic
+heart of every one-loop amplitude).
+
+### K3 — Lorentzian / GR strong-field geometry
+
+**Unlocks:** F8, F9, F12 (Friedmann), F15 (Raychaudhuri) — the **highest-fan-out**
+keystone, gating five clusters.
+**Mathlib gives** a solid L0: `ContMDiff` manifolds, `TangentSpace`,
+`VectorBundle`, **`IntegralCurve` + Picard-Lindelöf + Grönwall**, a 2025 abstract
+`CovariantDerivative` scaffold, positive-definite `RiemannianMetric`. **Absent in
+any prover:** an *indefinite* (Lorentzian) metric, Levi-Civita for it, Christoffel
+symbols, Riemann/Ricci/scalar/Einstein tensors, the geodesic equation, the field
+equations, and *any* named exact solution.
+**Repo already has:** `JacobsonDerivation.lean` (genuine `SymBilinForm` calculus on
+ℝ⁴, `minkowskiMetric`, `null_determines_tensor`, Einstein eqns *pointwise*),
+`PoincareGroup.lean`, `DeSitterConstraints.lean` (the closest derived cosmology),
+and `HorizontalLiftPicard.lean` (a proven ODE-on-bundle template the geodesic
+equation should mirror).
+**Feasibility: hard-but-tractable** — every layer is textbook geometry; the
+obstruction is scale and the universal absence of Lorentzian geometry in provers.
+
+**Audit-flagged tension to resolve before scheduling.** The √27 photon-ring node
+is described both as "M-tier, reachable *without* the full Lorentzian-manifold
+layer" (a single-variable calculus theorem on an *explicit* Schwarzschild line
+element) and as the *output* of the K3 brick chain
+`LorentzianMetric → LeviCivita → SchwarzschildChart → PhotonSphere`. **These are
+two different routes.** Decide explicitly: either (a) prove √27 directly on a
+hard-coded Schwarzschild metric component as a genuine fast win **decoupled** from
+the abstract layer, or (b) route it through the abstract bundle/connection layer
+for charter-compliance and reuse — in which case it inherits K3's full cost. The
+cited external ~16K-line coordinate pipeline verifies `R_μν=0` *coordinate-wise
+without* an abstract layer, which is evidence the abstract route is **larger**, not
+smaller. Price the abstract Lorentzian-manifold layer as its own multi-month item.
+
+**First bricks:** (1) `LorentzianMetric.lean` — signature `(−,+,+,+)`, inverse
+metric, index raise/lower, causal-character predicate, reusing
+`JacobsonDerivation`'s proven `minkowskiMetric`. (2) `LeviCivita.lean` — Koszul
+uniqueness, Minkowski-flat first. (3) `SchwarzschildChart.lean` — Christoffels,
+`R_μν=0`. (4) `PhotonSphere.lean` → `BlackHoleShadowTest` (per the route decision
+above). (5) `FriedmannReduction.lean` — symbolic Friedmann from `G_μν` on FLRW +
+the units bridge to `DeSitterConstraints` (ships independently of the strong-field
+tower).
+
+### K4 — Quantum-information / operator-algebra derivations
+
+**Unlocks:** F1, F2, F6, and the QM root of F3 (MT/Lloyd). **Best
+effort-to-payoff keystone** — Mathlib's base is unusually strong here.
+**Mathlib gives:** `CStarAlgebra (E →L[ℂ] E)`, the **C\*-identity** `‖x⋆*x‖=‖x‖²`
+and `IsSelfAdjoint.spectralRadius_eq_nnnorm` (the Tsirelson SOS engine),
+`InnerProductSpace.TensorProduct`, Cauchy-Schwarz. **Absent:** concrete Pauli
+matrices, Bell/GHZ vectors, the Tsirelson inequality, quantum Fisher information,
+Haar/Bloch averaging.
+**Repo already has:** the sorry-free `Robertson uncertainty_principle` (the MT
+root), the sorry-free measure-theoretic `chsh_inequality` (`S≤2`), the genuine
+`vonNeumannEntropy_le_log_finrank` (Holevo qubit ceiling), and the
+`QuantumInfoBridge` importing the Lean-QuantumInfo dependency (which proves
+`no_cloning` sorry-free but is **not yet wired** in). **Hygiene item:** that dep is
+an *unpinned local path* with cornerstone sorrys (`fidelity_le_one`, HSW capacity).
+**Feasibility: hard-but-tractable.** *No layer is open physics.*
+**First bricks:** (1) **Tsirelson** `‖C‖≤2√2` via the SOS identity
+`C²=4−[A₀,A₁][B₀,B₁]` + the spectral-radius chain (M, the cleanest assert→derive
+upgrade in the suite). (2) **Wire `no_cloning`** (S). (3) `Pauli.lean` — X/Y/Z +
+Bell singlet + GHZ over `TensorProduct` (M, reusable across Mermin, superdense,
+HOM). (4) Holevo wrapper `χ≤log₂d` (S). (5) MT from Robertson (M).
+
+### K5 — Condensed-matter many-body
+
+**Unlocks:** F13 (analytic constants) and F14 (topological Hall) — splits sharply.
+**Mathlib gives** the BCS analytic core (**`Real.eulerMascheroniConstant`**,
+digamma, `tanh`) and the Casimir number-theory core
+(`riemannZeta_neg_nat_eq_bernoulli` ⇒ ζ(−3)=1/120, Abel summation). **Absent:**
+*all* of the topological layer — no Chern classes, no de Rham/Stokes for forms, no
+winding-number module, no Landau-level spectrum, no index theorem.
+**Repo already has:** the genuine spectral-gap substrate (`HasBandGap`,
+`ssh_has_band_gap`), `BravaisLattice.reciprocalBasis_dual`, the Casimir seed
+`HO_ground_state_energy`; `BlochTheory.lean` **explicitly flags** the Berry
+connection/Chern number as future work.
+**Feasibility: hard-but-tractable.**
+**First bricks:** (1) **`BCSGapRatio.lean`** — `2Δ(0)/k_BT_c = 2e^{γ_E}/π ≈ 3.528`
+on Mathlib's Euler-Mascheroni + tanh (M, the cleanest CM win). (2)
+`CasimirModeSum.lean` — Dirichlet mode quantization + ζ/Abel-Plana →
+`F/A=π²ħc/240d⁴` (L, Mathlib carries the hard part). (3) `JosephsonRelation.lean`
+— condensate-phase ODE + winding → `Φ₀=h/2e` (M). (4) `BerryConnection.lean` —
+define Berry connection/curvature on the existing `BandStructure`, Chern number
+*stated and left sorry'd* (plants the flag without over-claiming the XL TKNN work).
+
+### K6 — Holographic entropy bounds & discrete quantum gravity
+
+**Unlocks:** F4 (cheaply), F15 (with K3), the Solar Bekenstein capacity, A2's
+non-vacuity, and the pregeometry dimension/area nodes.
+**Mathlib gives** the order theory for causal sets, full Γ/Β for Myrheim-Meyer, a
+genuine KL divergence (`mul_log_le_klDiv`, the seed of Casini's argument), and
+`VonNeumannAlgebra.Basic` + `StandardSubspace` (a modular precursor — but no
+modular operator/flow/relative entropy).
+**Repo already has** the **crown jewel** `DeSitterConstraints.lean`
+(`S=3π/(GΛ)`, `T=H/2π`, `S=A/4G` all derived sorry-free by `field_simp+ring`), and
+— per the discrete-QG backfill — three more **genuinely-derived** discrete
+quantities the validation layer merely re-asserts: the **Benincasa-Dowker 2-chain
+action = 6** (`bdAction_2d_chain_example`, a real kernel computation), the
+**spin-½ Casimir = 3/4** (`casimirEigenvalue 1`, genuine def `j(j+2)/4`), and the
+**LQG area gap** (`area_gap`, `areaSpectrum_discrete`, all sorry-free). The
+Myrheim-Meyer/Malament/BD-continuum content is honest opaque-Prop axioms (correctly
+*not* discharged).
+**The gap, three depths:** spatial Poisson point process (L4); the
+Lorentzian-geometry + Raychaudhuri stack (L5 = K3); and Tomita-Takesaki modular
+theory + relative entropy + the Hawking-temperature derivation (L6 — what stands
+between the *asserted* 2π/(1/4) coefficients and Casini/Hawking *derivations*; the
+Barbero-Immirzi γ is downstream of this black-hole-entropy match).
+**Feasibility: hard-but-tractable.** *No core entropy-bound derivation is open
+physics.*
+**First bricks:** (1) **The units/log10 bridge** wiring `DeSitterConstraints` to
+the `BoussoBoundTest`/`CMBTest` log10 literals at measured Λ/H0 (**S, the single
+best effort-to-payoff move in the keystone**). (2) **Wire** the BD-2-chain,
+Casimir, and area-gap values to their existing theorems (S, harvest). (3)
+Myrheim-Meyer 2D fraction + `f(d)` closed form on Mathlib's Γ (M). Defer the
+modular layer until Mathlib's `StandardSubspace` matures.
+
+---
+
+## 4. The physically-open set (cannot be "built" on any timeline)
+
+These are **open problems of physics or mathematics**, not unformalized textbook
+results. The honest move is a typed `sorry` with the type signature preserved —
+exactly as the project already does for `BalabanStructuralPackage`,
+`HonestGaps.lean`, and `ChiangTest.lean`.
+
+**Clay-hard / constructive-QCD (F17):**
+- **4-D SU(N) Yang-Mills constructive existence + positive mass gap** — the Clay
+  problem. `ContinuumMassGap` + `yang_mills_continuum_limit` carry it
+  conditionally; `uv_stability` is conditional on `BalabanStructuralPackage` *and*
+  open in its body (§3, K1).
+- **Proton / neutron / meson masses from first principles** (`ParticleZooTest`,
+  `QCDTest.proton_mass_supports_gap`) — QCD spectrum eigenvalues; the GeV *numbers*
+  exist only via lattice Monte Carlo.
+- **0++ glueball mass = the SU(3) gap** (`GlueballTest`) — `m(0++)>0` in 4-D is
+  unsolved.
+- **Muon g−2 hadronic vacuum polarization / light-by-light** — no closed-form
+  first-principles route; the SM number rests on measured e⁺e⁻ data or lattice
+  numerics. **The live open problem is the lattice-vs-data-driven HVP
+  determination** (BMW vs CMD-3 vs the 2025 White Paper), *not* a stable 5σ
+  anomaly (§1).
+
+**Free parameters of the Standard Model (F16) — no theory predicts these (~38
+nodes, the largest open bucket):**
+- **All lepton and quark mass values** (electron/muon/tau, u/d/s/c/b/top) — free
+  Yukawa couplings; `m_f = y_f v/√2` is the textbook *relation* (derivable, L), the
+  *values* are not. The chiral-PT mass *ratios* (m_d/m_u, m_s/m̂ via GMOR/Leutwyler)
+  are genuinely derivable but need an entire in-house χPT layer (XL).
+- **Higgs mass m_H and self-coupling λ** — free; `m_H²=2λv²` is the relation.
+- **α, α_s, Newton's G, proton charge radius r_p** — measured inputs / QCD-emergent.
+- **CKM/PMNS mixing-angle magnitudes** and the **Jarlskog value** J≈3×10⁻⁵ —
+  products of free Yukawas. *The unitarity row-sums and rephasing-invariance
+  structure ARE derivable (F5, M); only the magnitudes are open.*
+- **Absolute neutrino mass scale, solar splitting Δm²₂₁, the 3-generation count**
+  — free inputs; the oscillation formula and the `N_ν` extraction are derivable.
+
+**Other genuine open problems:**
+- **Cosmological-constant VALUE** `Ω_Λ≈0.68` — the "worst prediction in physics."
+  *The flatness sum rule is S-derivable; the value is open.*
+- **Cosmological lithium-7 problem** (`BBNDeuteriumTest`) — unresolved factor-3
+  discrepancy, honestly encoded today as a disjointness theorem with `pass:false`.
+- **He-4 λ-point T_λ=2.1768 K** (`CondensedMatterClassicsTest`) — a 3D
+  strongly-interacting superfluid critical temperature; QMC-only.
+
+**Adjacent caveats (formalization-open, not closed-form):** the full CMB **H0
+forward model** is a CAMB/CLASS-class Boltzmann code + MCMC fit; **nonperturbative
+hadronic matrix elements** are lattice-dependent.
+
+---
+
+## 5. Tiered effort totals and the fast wins
+
+Bucketing all 224 nodes by the effort of their *family* (a node inherits its
+keystone's tier). **Counts are approximate** — several files carry mixed-tier
+nodes — and are reconciled here to sum to 224 / 100 %.
+
+| Tier | Meaning | ~Nodes | ~Frac | What's in it |
+|---|---|---|---|---|
+| **S** | Days; wiring or one analytic identity | ~30 | 13% | F1 (Bell wiring), F4 (de Sitter units bridge), F18 metatheory, Holevo wrapper, su(3) span, **BD-2-chain/Casimir/area-gap wiring**, no-cloning wiring |
+| **M** | Weeks; one focused module, keystone exists | ~40 | 18% | F2 (Tsirelson, Mermin, MT), F5 (kinematic/group), F6 (HBT, BMV), BCS 3.528, Weinberg-angle running, Higgs VEV from G_F, Rydberg from α, graviton/LIV |
+| **L** | Months; one keystone module first | ~50 | 22% | F3 (stat-mech — see caveat), F8 (Schwarzschild bounds), F12 (Yp, CMB blackbody), F13 (Casimir, Josephson), **electroweak Higgs-mechanism module → m_W/m_Z/m_H relations** |
+| **XL** | Many months–years; large unbuilt stack | ~58 | 26% | F7 (loop engine), F9 (GW radiation), F10/F11 (renormalized QED), F14 (topological Hall), F15 (modular/Raychaudhuri), abstract Lorentzian layer |
+| **OPEN** | Unbounded — no known timeline | ~46 | 21% | F16 (~38: SM free parameters + cc value) + F17 (~8: proton/glueball/muon-hadronic) + Li-7, T_λ, H0 forward model |
+
+Totals: ~224 nodes, ~100 %. **Reachable (S/M/L) ≈ 120 nodes ≈ 54 %** — roughly
+**half** the suite, *not* two-thirds. The XL tier (~26 %) is textbook physics behind
+three large unbuilt stacks; the OPEN tier (~21 %) cannot be derived on any known
+timeline and must stay honest sorrys.
+
+**F3/stat-mech caveat (audit):** Mathlib has **essentially no statistical-mechanics
+infrastructure** — no partition function / Gibbs measure for physical ensembles, no
+fluctuation theorem, no thermodynamic-limit machinery. Landauer's `kT ln 2` from
+first principles needs the canonical ensemble + a free-energy argument, *not just*
+the in-repo Shannon entropy. A rigorous Jarzynski/Crooks fluctuation theorem is
+itself research-grade-to-formalize (no prior art). So F3's "L" label is optimistic:
+it is an L-keystone build **plus** a possibly-XL fluctuation-theorem sub-brick.
+Landauer does **not** close "for free" once Shannon is in hand.
+
+**The fast wins — S/M nodes genuinely derivable now, in leverage order:**
+
+1. **Wire `chsh_inequality` into the Bell node** (S) — `S≤2` is *already proven*;
+   the node just needs to cite it. Pure honesty upgrade, zero new math.
+2. **de Sitter units/log10 bridge** (S) — `S=3π/(GΛ)`, `T=H/2π` *already derived
+   symbolically* in `DeSitterConstraints`; plug in measured Λ/H0. **The single best
+   effort-to-payoff move in the entire suite.**
+3. **Wire the discrete-QG trio** (S) — BD-2-chain action = 6, spin-½ Casimir = 3/4,
+   LQG area gap are *already real theorems* in `Pregeometry/`; shrink the validation
+   `Set.Icc` to the exact proved value.
+4. **Tsirelson `S≤2√2`** (M) — all Mathlib pieces present; one-page SOS argument.
+   *Highest-value derivation in quantum information.*
+5. **su(3) dim = exactly 8** (S); **Holevo `χ≤log₂d`** (S, wrap the genuine
+   vN-entropy theorem); **wire `no_cloning`** (S).
+6. **BCS gap ratio 3.528** (M) — collapses to `2e^{γ_E}/π` on Mathlib's
+   Euler-Mascheroni constant.
+7. **Higgs VEV from G_F** (M) and **Rydberg R∞ from α, m_e** (M) — closed-form
+   chains from already-encoded measurements.
+8. **√27 photon ring** (M, *if* decoupled from the abstract Lorentzian layer per
+   §3) and **MT from Robertson** (M).
+
+These convert **~15–20 nodes** from asserted to derived in the first weeks, no
+keystone older than K0 required.
+
+---
+
+## 6. Recommended sequencing
+
+This harvests existing genuine theorems and the strong-Mathlib keystones (K4, K6)
+**before** opening any XL stack. It extends, not replaces, the
+`docs/YANG-MILLS-CONSTRUCTION.md` charter: every brick is an in-house build, Mathlib
+treated as a peer.
+
+**Month 1 — Pure wiring + the units bridge (S-tier harvest).** de Sitter units
+bridge; wire `chsh_inequality` into Bell; wire the discrete-QG trio
+(BD/Casimir/area-gap); wire `no_cloning` + Holevo wrapper; su(3) dim = 8; wire
+`asymptotic_freedom_SUN` into validation. *Outcome: ~14–16 nodes promoted, zero new
+mathematics — pure honesty consolidation.*
+
+**Months 2–3 — High-Mathlib keystones (K4, then K5 brick 1).** Tsirelson `2√2`;
+`Pauli.lean` (unlocks Mermin/GHZ, superdense); MT from Robertson; BCS gap ratio
+3.528; Josephson `Φ₀=h/2e`; Higgs VEV from G_F; Rydberg from α; close the Weinberg
+running. *Outcome: ~12 more nodes; the operator-algebra cluster and CM analytic
+constants go derived.*
+
+**Months 3–4 — Close K0, open K3 with a demonstrator.** Finish the unbounded
+spectral theorem (K0) — retires the ML axiom, unblocks the OS Hamiltonian. Decide
+the √27 route (§3) and build it; if decoupled, ship it as a fast win, else begin
+`LorentzianMetric → LeviCivita → SchwarzschildChart`. COW neutron phase in parallel.
+
+**Months 4–6 — Stat-mech keystone + Casimir/Myrheim wins.** Build the
+canonical-ensemble layer (gates Landauer + Szilard + Solar rate together — but see
+the F3 caveat: the fluctuation-theorem sub-brick may push past the window).
+`CasimirModeSum.lean`; Myrheim-Meyer 2D + `f(d)`; `FriedmannReduction.lean`
+symbolic; begin the electroweak Higgs-mechanism module.
+
+**First half-year, honestly bounded:** the months-1–3 wiring + M-tier harvest
+reliably derives **~25–30 nodes**. The months-4–6 total depends on the stat-mech
+and Casimir **L-builds landing inside the window** — best case adds ~10–15 more, so
+a traceable first-half-year figure is **~35–45 nodes**, with the back-loaded
+L-builds as the variance source (not ~50–70).
+
+**Long-horizon (XL and open):** K2 perturbative loops (dim-reg master integral →
+Dirac vertex → `F₂(0)=α/2π`); K3 full radiation layer (quadrupole/Peters-Mathews +
+PN two-body — the merger phase stays numerical-relativity territory; honest target
+is inspiral chirp + ringdown QNMs); the abstract Lorentzian-manifold layer as its
+own multi-month item; K5 topological layer (Berry → Chern → TKNN, FQHE at the
+research frontier); K6 modular layer (Tomita-Takesaki, pending Mathlib's
+`StandardSubspace`). **The OPEN set (F16/F17) is never scheduled** — permanent
+typed sorrys, same discipline as `HonestGaps`/`ChiangTest`.
+
+---
+
+## 7. Bottom line — what it would take, quantified
+
+- **~13 % (~30 nodes) are days of work** — almost pure wiring of theorems the repo
+  *already proves* (the Bell LHV ceiling, the de Sitter entropy/temperature laws,
+  the BD-2-chain/Casimir/area-gap discrete quantities, the Holevo ceiling). This is
+  consolidation, not research: it makes already-genuine mathematics *load-bearing*
+  in the validation layer.
+
+- **~18 % (~40) are weeks each** — one focused module apiece on an *existing* or
+  *strong-Mathlib* keystone: Tsirelson, the Pauli/Bell/GHZ algebra, BCS 3.528, the
+  Higgs VEV, the kinematic/group-theory relations. No XL stack required.
+
+- **~22 % (~50) are months each** — gated on *one* keystone module built first but
+  textbook-tractable: the stat-mech ensemble (with the fluctuation-theorem caveat),
+  the Casimir mode sum, the Schwarzschild-geodesic bounds, the electroweak
+  Higgs-mechanism module.
+
+- **~26 % (~58) are the genuine multi-month-to-years frontier** — gated on three
+  large unbuilt stacks: the perturbative loop engine (K2), the Lorentzian-geometry
+  + radiation layer (K3, highest fan-out, **no precedent in any proof assistant**),
+  and the topological/modular theory (K5/K6). Textbook physics throughout — nobody
+  doubts the answers — but each is comparable in scale to the AWARENESS or
+  constructive-QFT arcs.
+
+- **~21 % (~46) are unbounded** — the SM free parameters (all mass values, mixing
+  angles, neutrino masses, generation count, α, G), the cosmological-constant value,
+  the proton/glueball mass gap (= the Clay problem), the muon hadronic contribution,
+  and Li-7/T_λ. **These cannot be built on any known timeline.** Their honest
+  representation is a typed `sorry` that preserves the strength of the statement —
+  and the project already does exactly this.
+
+**In one sentence:** roughly **half of the 224 nodes (~54 %, the S/M/L tiers) is
+reachable with a disciplined in-house build campaign — the first half-year
+realistically derives ~35–45 of them by harvesting existing theorems and the
+high-Mathlib keystones (K0, K4, K5, K6)** — about **a quarter is genuine multi-year
+frontier formalization** behind three large stacks the charter already commits to
+building, and about **a fifth is genuinely open physics that must remain an honest
+`sorry`.** The single most strategic investment is **K3 (Lorentzian geometry)** —
+it gates five clusters and exists nowhere in the proof-assistant world — while the
+single best *first* move is the **de Sitter units bridge**, which costs an afternoon
+and promotes several nodes by wiring mathematics PhysProof has already proven.
+
+---
+
+## Appendix: data-hygiene flags surfaced during analysis
+
+1. **Bell file path.** Verified on disk: the live Bell node is
+   `PhysProof/Validation/ParticlePhysics/BellTest.lean` (18,704 bytes) +
+   `Physics/Quantum/BellTheorem.lean`. There is **no** `QuantumInfo/BellTest.lean`.
+   (The first-pass synthesis stated this inverted; corrected here.)
+
+2. **Myrheim-Meyer estimator conflation.** `Pregeometry/Sprinkling.lean:224`
+   documents the **causal-fraction** estimator `f(d)=Γ(d+1)Γ(d/2)/(4Γ(3d/2))` with
+   `f(2)=1/2`, while `MyrheimMeyerTest.lean` / `MyrheimMeyerHighDimTest.lean`
+   publish the **chain-abundance** estimator `f(d)=d!(d−2)!/(4(2d−2)!)` with
+   `f(2)=1/4`. Two distinct estimators conflated under one name; neither is derived,
+   so nothing currently contradicts, but a future derivation must pick one (the
+   validation literals assume chain-abundance).
+
+3. **`uv_stability` double-incompleteness.** Conditional on a
+   `BalabanStructuralPackage` hypothesis **and** carrying an open `sorry` in its body
+   even under that hypothesis (the `assert_no_sorry` guard was disabled 2026-06-11).
+   Correctly open; flagged so it isn't mistaken for a complete conditional proof.
+
+4. **Muon g−2 SM literal is stale.** `MuonGMinus2Test.lean` compares against the
+   2020 Theory White Paper data-driven SM value; the 2024–25 BMW lattice + CMD-3 +
+   2025 White Paper update have narrowed the discrepancy. This node's bound is a
+   **data-refresh** candidate, and the genuinely open target is the
+   lattice-vs-data-driven HVP determination — not a stable 5σ anomaly.
+
+---
+
+*Generated by a 21-agent analysis workflow (13 cluster analysts + 6 keystone
+deep-dives + synthesis + adversarial audit) with 2 rate-limited clusters backfilled.
+Key repo anchors verified present: `PhysProof/Analysis/UnboundedOperator/` (29
+files), `Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean`,
+`Physics/Quantum/BellTheorem.lean`, `Physics/QFT/Constructive/RenormalizationGroup.lean`,
+`Physics/QFT/TwoDimensional/YangMills2D.lean`, `Geometry/FiberBundle/Curvature.lean`,
+`Foundations/Pregeometry/{BenincasaDowkerAction,SpinNetwork,SU2Irreps,Sprinkling}.lean`,
+`Foundations/InformationTheory/ShannonEntropy.lean`, `docs/YANG-MILLS-CONSTRUCTION.md`,
+`docs/WITNESS-DEPTH.md`.*

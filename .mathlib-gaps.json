@@ -1,9 +1,9 @@
 {
-  "generated": "2026-06-18T20:00:58.292391",
+  "generated": "2026-06-18T22:15:11.163555",
   "stats": {
     "active_gaps": 5,
     "total_file_mentions": 14,
-    "total_blocked_sorrys": 1
+    "total_blocked_sorrys": 2
   },
   "gaps": {
     "symmetric_power_inner_product": {
@@ -57,7 +57,13 @@
           "comment": "diffRationale: Hard. The logical chain (Clausius + Unruh + Bekenstein + Raychaudhuri \u2192 Einstein) is beautiful but requires Lorentzian geometry objects not in Mathlib."
         }
       ],
-      "blocked_sorrys": [],
+      "blocked_sorrys": [
+        {
+          "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+          "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+          "line": 393
+        }
+      ],
       "pr_references": [],
       "workaround": null
     },

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-18T20:26:03.105145",
+  "generated": "2026-06-18T22:58:53.300204",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -23907,6 +23907,100 @@
       "session": 671,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**The abelian case is different in kind, not degree \u2014 and that is what made FTC enough.** For an abelian group the fibre action is a g-independent translation, so the lift ODE collapses to a pure drif",
+      "session": 673,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u0121 = \u2212a(t)",
+        "exp(\u2212ie\u222eA)"
+      ]
+    },
+    {
+      "description": "**Pinning genuine horizontality over the actual derivative** (the s671 lesson reused): conjunct 3 quantifies over `v` with `HasDerivWithinAt g v \u2192 \u03c9(\u03b3',v)=0`, with `v = liftField t` forced by `derivWi",
+      "session": 673,
+      "heading": "What worked",
+      "sorry_refs": [
+        "v",
+        "HasDerivWithinAt g v \u2192 \u03c9(\u03b3',v)=0",
+        "v = liftField t",
+        "derivWithin",
+        "[0,1]",
+        "connFormApply_liftField"
+      ]
+    },
+    {
+      "description": "**`constant_of_derivWithin_zero` consumes the existence output directly** for uniqueness, avoiding the `Ici t`-vs-`Icc 0 1` conversion that the named Gronwall lemma `ODE_solution_unique_of_mem_Icc_rig",
+      "session": 673,
+      "heading": "What worked",
+      "sorry_refs": [
+        "constant_of_derivWithin_zero",
+        "Ici t",
+        "Icc 0 1",
+        "ODE_solution_unique_of_mem_Icc_right"
+      ]
+    },
+    {
+      "description": "**Adversarial statement-verify caught its own false green**: the first 3-lens run reported `all_genuine` while every agent had been rate-limited to null; I rebuilt the synthesis fail-closed and re-ran",
+      "session": 673,
+      "heading": "What worked",
+      "sorry_refs": [
+        "all_genuine"
+      ]
+    },
+    {
+      "description": "**An abelian (g-independent) gauge potential must be `E`-valued, not `(E \u2192L E)`-valued**: a continuous-linear `E \u2192L E` acting independently of `g` is constant, hence zero \u2014 so abelian translation genu",
+      "session": 673,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "E",
+        "(E \u2192L E)",
+        "E \u2192L E",
+        "g",
+        "TrivConnectionData"
+      ]
+    },
+    {
+      "description": "**g-independence demotes ODE uniqueness from Gronwall to elementary FTC**: two antiderivatives of one function with one initial value coincide, via \"zero within-derivative on a convex set \u21d2 constant\" ",
+      "session": 673,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**FTC-1 in within-derivative form for `[0,1]`**: `integral_hasDerivAt_right` (two-sided, from `ContinuousAt`) then `HasDerivAt.const_add g\u2080` then `.hasDerivWithinAt` lands on `Icc 0 1` without any `FT",
+      "session": 673,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "[0,1]",
+        "integral_hasDerivAt_right",
+        "ContinuousAt",
+        "HasDerivAt.const_add g\u2080",
+        ".hasDerivWithinAt",
+        "Icc 0 1",
+        "FTCFilter",
+        "Continuous D.drift"
+      ]
+    },
+    {
+      "description": "Charter Layer 7 now has a **fully unconditional** (no PL hypothesis) horizontal-lift",
+      "session": 673,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The honest scoping of the *non-abelian* linear case (multi-session, Gronwall-gated) is",
+      "session": 673,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The `constant_of_derivWithin_zero` route is a reusable pattern for any g-independent /",
+      "session": 673,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "constant_of_derivWithin_zero"
+      ]
     }
   ],
   "successful_strategies": [
@@ -26083,48 +26177,6 @@
   ],
   "failed_strategies": [
     {
-      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "module": "",
-      "session": 468,
-      "strategy": "honest-unconditional companion (s247 template)",
-      "difficulty": "unknown"
-    },
-    {
-      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "module": "",
-      "session": 469,
-      "strategy": "POSTMORTEM: physical-realism-blocked trivial closure",
-      "difficulty": "unknown"
-    },
-    {
-      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "module": "",
-      "session": 606,
-      "strategy": "verification:re-verify-statement-and-classify",
-      "difficulty": "unknown"
-    },
-    {
-      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "module": "",
-      "session": 646,
-      "strategy": "verification:masked-phantom-recheck",
-      "difficulty": "unknown"
-    },
-    {
-      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "module": "",
-      "session": 649,
-      "strategy": "verification:statement-degenerate-closable",
-      "difficulty": "unknown"
-    },
-    {
-      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "module": "",
-      "session": 672,
-      "strategy": "brute:tactic-sweep-blocked-by-sorrydb-data-bug",
-      "difficulty": "unknown"
-    },
-    {
       "sorry": "simultaneous_diag_commuting_hermitian",
       "module": "Algebra/LieGroup/MatrixLieGroup",
       "session": 85,
@@ -26573,6 +26625,48 @@
       "difficulty": "medium"
     },
     {
+      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "module": "Physics/QFT/Axioms/LCQFT",
+      "session": 468,
+      "strategy": "honest-unconditional companion (s247 template)",
+      "difficulty": "unknown"
+    },
+    {
+      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "module": "Physics/QFT/Axioms/LCQFT",
+      "session": 469,
+      "strategy": "POSTMORTEM: physical-realism-blocked trivial closure",
+      "difficulty": "unknown"
+    },
+    {
+      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "module": "Physics/QFT/Axioms/LCQFT",
+      "session": 606,
+      "strategy": "verification:re-verify-statement-and-classify",
+      "difficulty": "unknown"
+    },
+    {
+      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "module": "Physics/QFT/Axioms/LCQFT",
+      "session": 646,
+      "strategy": "verification:masked-phantom-recheck",
+      "difficulty": "unknown"
+    },
+    {
+      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "module": "Physics/QFT/Axioms/LCQFT",
+      "session": 649,
+      "strategy": "verification:statement-degenerate-closable",
+      "difficulty": "unknown"
+    },
+    {
+      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "module": "Physics/QFT/Axioms/LCQFT",
+      "session": 672,
+      "strategy": "brute:tactic-sweep-blocked-by-sorrydb-data-bug",
+      "difficulty": "unknown"
+    },
+    {
       "sorry": "Wightman_massGap_implies_OS_massGap",
       "module": "Physics/QFT/Axioms/Reconstruction",
       "session": 655,
@@ -26652,26 +26746,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "session_666",
-      "description": "session 666: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "offDiagIntegral_add",
-      "description": "approach: \u222b(f+g)=\u222bf+\u222bg via integral_add (needs Integrable f,g against each of the 4 shifted diagonal measures \u2014 honest explicit hyps), then ring. Completes integrand \u2102-linearity (smul s665 + zero s665 + add)."
-    },
-    {
-      "type": "strategy",
-      "context": "session_668",
-      "description": "session 668: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "offDiagIntegral",
-      "description": "Land the JvN-input bricks: bounded\u2192integrable, measure-level parallelogram, integral parallelogram law, bounded-symbol offDiagIntegral_add. Each standalone-true, feeds the general-f sesquilinearity frontier."
-    },
-    {
       "type": "discovery",
       "context": "offDiagIntegral",
       "description": "4 JvN-input bricks land sorry-free: bounded\u2192integrable, measure-level parallelogram \u03bc_{x+y}+\u03bc_{x-y}=2\u2022(\u03bc_x+\u03bc_y), the integral parallelogram law, and bounded-symbol offDiagIntegral_add. The integral's real-smul is Module-keyed, so the Algebra-keyed Complex.real_smul/RCLike lemmas miss (s665 diamond) "
@@ -26710,6 +26784,31 @@
       "type": "discovery",
       "context": "session_672",
       "description": "Attackable pool DRY (verified): all 12 open sorrys are degenerate-witness statement-blockers (haagKastler/latticeGap/Wightman/horizontalLift_unconditional \u2014 closing=fraud) or charter-multi-session in-house builds (Cech cohomology, Balaban UV-stability, Stone-bridge, Lorentzian-metric layer). No clea"
+    },
+    {
+      "type": "strategy",
+      "context": "session_673",
+      "description": "session 673: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "abelianHorizontalLift_exists",
+      "description": "pool dry \u2192 executing charter Layer-7 in-house construction: unconditional abelian horizontal lift via FTC (carry-forward s671 #8, no Picard-Lindel\u00f6f)"
+    },
+    {
+      "type": "discovery",
+      "context": "AbelianTrivConnectionData",
+      "description": "abelian gauge potential must be E-valued (B\u2192L E), not (E\u2192L E): a g-independent linear E\u2192L E would be constant\u21d20. Genuinely distinct Layer-7 math, not a special case of the matrix file"
+    },
+    {
+      "type": "discovery",
+      "context": "abelianHorizontalLift_exists",
+      "description": "3-lens adversarial verify PASSED (genuine/high all): conjunct-3 horizontality genuinely pins the actual derivative (not an s671 tautology); non-degenerate & strictly > constDrift; abelian connection form faithful to U(1) Wilson line. Charter Layer-7 brick s671#8 landed."
+    },
+    {
+      "type": "strategy",
+      "context": "abelianHorizontalLift_unique",
+      "description": "continuing per directive: uniqueness companion (s671 #9). g-independent field \u21d2 elementary FTC uniqueness (constant_of_derivWithin_zero on the difference), cleaner than Gronwall and consumes the existence output directly"
     }
   ],
   "effectiveness": [
@@ -30836,19 +30935,6 @@
       "verdict": "NEUTRAL"
     },
     {
-      "strategy": "brute:tactic-sweep-blocked-by-sorrydb-data-bug",
-      "win_rate": 0.0,
-      "successes": 0,
-      "failures": 1,
-      "recency": 1.0,
-      "composite": 0.4,
-      "modules": [],
-      "sessions": [
-        672
-      ],
-      "verdict": "NEUTRAL"
-    },
-    {
       "strategy": "brute:trivial",
       "win_rate": 0.0,
       "successes": 0,
@@ -31155,6 +31241,21 @@
       "verdict": "AVOID"
     },
     {
+      "strategy": "brute:tactic-sweep-blocked-by-sorrydb-data-bug",
+      "win_rate": 0.0,
+      "successes": 0,
+      "failures": 1,
+      "recency": 1.0,
+      "composite": 0.4,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        672
+      ],
+      "verdict": "NEUTRAL"
+    },
+    {
       "strategy": "postmortem",
       "win_rate": 0.0,
       "successes": 0,
@@ -31206,19 +31307,6 @@
       "verdict": "NEUTRAL"
     },
     {
-      "strategy": "verification:statement-degenerate-closable",
-      "win_rate": 0.0,
-      "successes": 0,
-      "failures": 1,
-      "recency": 0.966,
-      "composite": 0.386,
-      "modules": [],
-      "sessions": [
-        649
-      ],
-      "verdict": "NEUTRAL"
-    },
-    {
       "strategy": "verification:statement-verify-and-classify",
       "win_rate": 0.0,
       "successes": 0,
@@ -31234,13 +31322,30 @@
       "verdict": "NEUTRAL"
     },
     {
+      "strategy": "verification:statement-degenerate-closable",
+      "win_rate": 0.0,
+      "successes": 0,
+      "failures": 1,
+      "recency": 0.966,
+      "composite": 0.386,
+      "modules": [
+        "Physics"
+      ],
+      "sessions": [
+        649
+      ],
+      "verdict": "NEUTRAL"
+    },
+    {
       "strategy": "verification:masked-phantom-recheck",
       "win_rate": 0.0,
       "successes": 0,
       "failures": 1,
       "recency": 0.961,
       "composite": 0.385,
-      "modules": [],
+      "modules": [
+        "Physics"
+      ],
       "sessions": [
         646
       ],
@@ -31254,7 +31359,8 @@
       "recency": 0.902,
       "composite": 0.361,
       "modules": [
-        "Geometry"
+        "Geometry",
+        "Physics"
       ],
       "sessions": [
         605,
@@ -31308,6 +31414,21 @@
       "verdict": "NEUTRAL"
     },
     {
+      "strategy": "postmortem: structural analysis (nonempty-of-opaque-axiom pattern)",
+      "win_rate": 0.0,
+      "successes": 0,
+      "failures": 5,
+      "recency": 0.698,
+      "composite": 0.279,
+      "modules": [
+        "Foundations"
+      ],
+      "sessions": [
+        469
+      ],
+      "verdict": "AVOID"
+    },
+    {
       "strategy": "honest-unconditional companion (s247 template)",
       "win_rate": 0.0,
       "successes": 0,
@@ -31329,26 +31450,13 @@
       "failures": 1,
       "recency": 0.698,
       "composite": 0.279,
-      "modules": [],
+      "modules": [
+        "Physics"
+      ],
       "sessions": [
         469
       ],
       "verdict": "NEUTRAL"
-    },
-    {
-      "strategy": "postmortem: structural analysis (nonempty-of-opaque-axiom pattern)",
-      "win_rate": 0.0,
-      "successes": 0,
-      "failures": 5,
-      "recency": 0.698,
-      "composite": 0.279,
-      "modules": [
-        "Foundations"
-      ],
-      "sessions": [
-        469
-      ],
-      "verdict": "AVOID"
     },
     {
       "strategy": "postmortem: physical-realism-blocked trivial closure (author-refused)",
@@ -31593,10 +31701,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3277,
+    "journal_insights": 3287,
     "successful_attempts": 310,
     "failed_attempts": 81,
-    "activity_events": 12,
+    "activity_events": 13,
     "effectiveness_scored": 322
   },
   "by_module": {
@@ -33354,6 +33462,36 @@
         {
           "sorry": "cpt_preserves_mass_gap",
           "strategy": "brute:aesop (config := .default)",
+          "session": 672
+        },
+        {
+          "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
+          "strategy": "honest-unconditional companion (s247 template)",
+          "session": 468
+        },
+        {
+          "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
+          "strategy": "POSTMORTEM: physical-realism-blocked trivial closure",
+          "session": 469
+        },
+        {
+          "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
+          "strategy": "verification:re-verify-statement-and-classify",
+          "session": 606
+        },
+        {
+          "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
+          "strategy": "verification:masked-phantom-recheck",
+          "session": 646
+        },
+        {
+          "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
+          "strategy": "verification:statement-degenerate-closable",
+          "session": 649
+        },
+        {
+          "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
+          "strategy": "brute:tactic-sweep-blocked-by-sorrydb-data-bug",
           "session": 672
         },
         {

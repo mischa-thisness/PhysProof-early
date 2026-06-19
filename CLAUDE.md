@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-18T20:26:41-06:00 -->
+<!-- Last updated: 2026-06-18T22:59:28-06:00 -->
 
 ## Current Project State
 
@@ -327,7 +327,7 @@ Build not verified at session end (.lean files changed after the last verified c
 ### Sorry Stats
 - Open: 12
 - Done: 677 (genuine proofs, provenance-verified)
-- Done (historical): 812 — 135 excluded as stale: 106 vanished, 24 missing-file, 5 now-axiom (provenance recount 2026-06-16)
+- Done (historical): 811 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 1 (trivial/True — not real proofs)
 - Ready: 12
 - Blocked: 0
@@ -348,7 +348,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       672 sessions
+       673 sessions
 
 ### Next Priority
-(check latest journal)
+- Discharge the general **linear** gauge field over `[0,1]` via Gronwall global
+  existence / interval gluing (the smallness in `IsPicardLindelof.mul_max_le` blocks a
+  single-shot PL discharge) — the s671 #7 brick, now correctly priced as multi-session.
+- **Equivariant patching** of the abelian lift across trivialization overlaps (cocycle
+  condition) toward the bundle-level statement.
+- Wire the smooth/abelian model into `Connection.lean` proper so the topological
+  `horizontalLift_exists_unconditional` marker can eventually be retired honestly
+  (leave it open until then).
+- …(truncated — see latest journal)
