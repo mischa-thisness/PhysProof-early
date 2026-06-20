@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-19T19:47:30Z",
+  "generated_at": "2026-06-20T02:16:09Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -12,11 +12,11 @@
     "total_attackable": 12,
     "total_fatigued_blocker": 0,
     "total_permanent": 11,
-    "red": 10,
-    "yellow": 2,
+    "red": 9,
+    "yellow": 3,
     "green": 0,
     "zero_attempts": 0,
-    "with_postmortem": 2
+    "with_postmortem": 3
   },
   "strategy_families": [
     "mathlib-lookup",
@@ -210,72 +210,6 @@
       ]
     },
     {
-      "name": "theorem self_verification_chain",
-      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 545,
-      "status": "open",
-      "difficulty": "trivial",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 1,
-      "real_attempts": 0,
-      "distinct_families": 1,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "verification": 1
-      },
-      "sessions_touched": [
-        649
-      ],
-      "unmet": [
-        "0 genuine proof attempts (only verification/probe/postmortem logged \u2014 these don't count toward the floor)",
-        "attempts 1/5",
-        "strategy families 1/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem uv_stability",
-      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 383,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 1,
-      "real_attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {
-        "legacy": 1
-      },
-      "sessions_touched": [
-        648
-      ],
-      "unmet": [
-        "0 genuine proof attempts (only verification/probe/postmortem logged \u2014 these don't count toward the floor)",
-        "attempts 1/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
       "name": "theorem latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
       "line": 156,
@@ -287,25 +221,27 @@
       "class": "attackable",
       "verdict": "RED",
       "raw_verdict": "RED",
-      "attempts": 2,
+      "attempts": 3,
       "real_attempts": 0,
-      "distinct_families": 0,
+      "distinct_families": 1,
       "probes": 0,
       "mathlib_searches": 0,
       "counterexample_attempts": 0,
       "postmortem_written": false,
-      "ladder_max_step": 0,
+      "ladder_max_step": 8,
       "family_counts": {
-        "legacy": 2
+        "legacy": 2,
+        "verification": 1
       },
       "sessions_touched": [
         468,
-        469
+        469,
+        676
       ],
       "unmet": [
         "0 genuine proof attempts (only verification/probe/postmortem logged \u2014 these don't count toward the floor)",
-        "attempts 2/5",
-        "strategy families 0/3",
+        "attempts 3/5",
+        "strategy families 1/3",
         "probes 0/3",
         "mathlib searches 0/1",
         "counterexample attempts 0/1"
@@ -383,11 +319,44 @@
       ]
     },
     {
+      "name": "theorem uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 383,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 21,
+      "real_attempts": 20,
+      "distinct_families": 2,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 3,
+      "postmortem_written": true,
+      "ladder_max_step": 6,
+      "family_counts": {
+        "legacy": 1,
+        "decomposition": 1,
+        "brute": 19
+      },
+      "sessions_touched": [
+        648,
+        675
+      ],
+      "unmet": [
+        "strategy families 2/3",
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
       "line": 1904,
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "very-hard",
       "tags": [],
       "class": "attackable",
       "verdict": "YELLOW",
@@ -408,6 +377,38 @@
       "sessions_touched": [
         655,
         674
+      ],
+      "unmet": [
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem self_verification_chain",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 545,
+      "status": "open",
+      "difficulty": "trivial",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "YELLOW",
+      "raw_verdict": "YELLOW",
+      "attempts": 21,
+      "real_attempts": 20,
+      "distinct_families": 3,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 3,
+      "postmortem_written": false,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "verification": 1,
+        "brute": 19,
+        "decomposition": 1
+      },
+      "sessions_touched": [
+        649,
+        676
       ],
       "unmet": [
         "probes 0/3",

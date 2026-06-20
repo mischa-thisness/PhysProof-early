@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-19T15:04:03.309663",
+  "generated": "2026-06-19T20:15:56.344218",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -32297,9 +32297,25 @@
       "signature": "theorem coupling_tendsto_zero (rec : CouplingRecursion) (\u03b3\u2080 : \u211d) (h\u03b3\u2080 : 0 < \u03b3\u2080) (hg\u2080 : rec.g 0 = \u03b3\u2080) (hsmall : rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080) < rec.b\u2080 / 2) (hrem_mono : \u2200 k, rec.g k \u2264 \u03b3\u2080 \u2192 rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 (rec.g k)) \u2264 rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080)) : Filter.Tendsto rec.g Filter.atTop (nhds 0)",
       "hash": "40f46d31644b2c07"
     },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::coupling_rate_explicit": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 618,
+      "name": "coupling_rate_explicit",
+      "kind": "theorem",
+      "signature": "theorem coupling_rate_explicit (rec : CouplingRecursion) (\u03b3\u2080 : \u211d) (h\u03b3\u2080 : 0 < \u03b3\u2080) (hg\u2080 : rec.g 0 = \u03b3\u2080) (hsmall : rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080) < rec.b\u2080 / 2) (hrem_mono : \u2200 k, rec.g k \u2264 \u03b3\u2080 \u2192 rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 (rec.g k)) \u2264 rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080)) : \u2200 k : \u2115, 1 \u2264 k \u2192 rec.g k \u2264 Real.sqrt (2 / (rec.b\u2080 * (k : \u211d)))",
+      "hash": "c16eab5fea4cfccb"
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::coupling_isBigO_inv_sqrt": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 666,
+      "name": "coupling_isBigO_inv_sqrt",
+      "kind": "theorem",
+      "signature": "theorem coupling_isBigO_inv_sqrt (rec : CouplingRecursion) (\u03b3\u2080 : \u211d) (h\u03b3\u2080 : 0 < \u03b3\u2080) (hg\u2080 : rec.g 0 = \u03b3\u2080) (hsmall : rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080) < rec.b\u2080 / 2) (hrem_mono : \u2200 k, rec.g k \u2264 \u03b3\u2080 \u2192 rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 (rec.g k)) \u2264 rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080)) : (fun k : \u2115 => rec.g k) =O[Filter.atTop] (fun k : \u2115 => (Real.sqrt (k : \u211d))\u207b\u00b9)",
+      "hash": "1586fdf4104e58af"
+    },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::latticeLinks_at_scale": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 626,
+      "line": 730,
       "name": "latticeLinks_at_scale",
       "kind": "def",
       "signature": "def latticeLinks_at_scale (d : \u2115) (vol : \u211d) (k : \u2115) : \u211d := 4 * vol ^ (d : \u211d) * (2 : \u211d) ^ ((d : \u2124) * (k : \u2124)) /",
@@ -32307,7 +32323,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::linkDecayProduct": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 637,
+      "line": 741,
       "name": "linkDecayProduct",
       "kind": "def",
       "signature": "def linkDecayProduct (d : \u2115) (vol : \u211d) (k : \u2115) : \u211d := latticeLinks_at_scale d vol k * (2 : \u211d) ^ (-(d : \u2124) * (k : \u2124)) /",
@@ -32315,7 +32331,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::linkDecayProduct_independent_of_k": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 652,
+      "line": 756,
       "name": "linkDecayProduct_independent_of_k",
       "kind": "theorem",
       "signature": "theorem linkDecayProduct_independent_of_k (d : \u2115) (vol : \u211d) (k : \u2115) : linkDecayProduct d vol k = 4 * vol ^ (d : \u211d)",

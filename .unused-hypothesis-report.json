@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-19T19:47:48.501308+00:00",
+  "generated": "2026-06-20T02:16:27.187773+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -379,6 +379,18 @@
       "total_hypotheses": 4,
       "confidence": "low",
       "proof_preview": "by      have h_approx := _cert.approx_bound x (Set.mem_univ x) 0      have h_lower : gap_fn x 0 \u2265 reluMLP _cert.W\u2081 _cert.b\u2081 _cert.W\u2082 _cert.b\u2082 x 0 - _cert.\u03b5 := b"
+    },
+    {
+      "name": "norm_commutator_le_two",
+      "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
+      "line": 176,
+      "unused": [
+        "hx",
+        "hy"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "proof_preview": "by   have hxn : (0 : \u211d) \u2264 \u2016x\u2016 := norm_nonneg x   have hyn : (0 : \u211d) \u2264 \u2016y\u2016 := norm_nonneg y   calc \u2016x * y - y * x\u2016 \u2264 \u2016x * y\u2016 + \u2016y * x\u2016 := norm_sub_le _ _     _ \u2264"
     },
     {
       "name": "redundancy_scales_linearly",
@@ -1321,10 +1333,10 @@
     }
   ],
   "stats": {
-    "total_findings": 117,
+    "total_findings": 118,
     "findings_with_3plus": 7,
     "high_confidence": 19,
-    "low_confidence": 98,
+    "low_confidence": 99,
     "high_confidence_3plus": 3
   }
 }

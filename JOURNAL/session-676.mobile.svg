@@ -1,0 +1,52 @@
+<svg viewBox="0 0 440 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 676 (mobile) — asymptotic-freedom rate g_k = O(k^-1/2), three witness depths">
+  <!-- LAYOUT
+    (24, 40, 392, 17, "Session 676")
+    (24, 62, 392, 12, "asymptotic freedom, made quantitative")
+    (24, 80, 392, 11, "in-house · axiom-clean · sorry-free")
+    plot panel rect (24,96,392,150); axes x=58 y=224
+    (220, 130, 180, 11, "1/g² grows ∝ k")
+    (220, 148, 180, 11, "⇒ g_k ∝ k^(-1/2)")
+    card1 rect (24,266,392,52): "g_k → 0" / "coupling_tendsto_zero · s675"
+    card2 rect (24,326,392,52): "g_k ≤ √(2/(b₀·k))" / "coupling_rate_explicit · s676"
+    card3 rect (24,386,392,52): "g_k = O(k^(-1/2))" / "coupling_isBigO_inv_sqrt · s676"
+  -->
+  <defs>
+    <linearGradient id="m676" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#11161d"/>
+    </linearGradient>
+    <linearGradient id="mc676" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#58a6ff"/>
+      <stop offset="1" stop-color="#3fb950"/>
+    </linearGradient>
+  </defs>
+  <rect width="440" height="460" fill="url(#m676)"/>
+
+  <text x="24" y="40" fill="#e6edf3" font-family="monospace" font-size="17" font-weight="bold">Session 676</text>
+  <text x="24" y="62" fill="#c9d1d9" font-family="monospace" font-size="12">asymptotic freedom, made quantitative</text>
+  <text x="24" y="80" fill="#9aa3ad" font-family="monospace" font-size="11">in-house · axiom-clean · sorry-free</text>
+
+  <!-- plot -->
+  <rect x="24" y="96" width="392" height="150" rx="6" fill="#0b0f14" stroke="#21262d"/>
+  <line x1="58" y1="224" x2="400" y2="224" stroke="#30363d" stroke-width="1.4"/>
+  <line x1="58" y1="224" x2="58" y2="112" stroke="#30363d" stroke-width="1.4"/>
+  <text x="404" y="228" fill="#9aa3ad" font-family="monospace" font-size="10" text-anchor="end">k →</text>
+  <text x="52" y="120" fill="#9aa3ad" font-family="monospace" font-size="10" text-anchor="end">g</text>
+  <path d="M 62 116 Q 120 198 200 212 T 398 222" fill="none" stroke="url(#mc676)" stroke-width="3"/>
+  <path d="M 62 126 Q 140 206 230 216 T 398 223" fill="none" stroke="#3fb950" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.85"/>
+  <text x="210" y="132" fill="#c9d1d9" font-family="monospace" font-size="11">1/g² grows ∝ k</text>
+  <text x="210" y="150" fill="#c9d1d9" font-family="monospace" font-size="11">⇒ g_k ∝ k^(-1/2)</text>
+
+  <!-- three cards -->
+  <rect x="24" y="266" width="392" height="52" rx="5" fill="#0b0f14" stroke="#1f6feb"/>
+  <text x="38" y="290" fill="#58a6ff" font-family="monospace" font-size="14">g_k → 0</text>
+  <text x="38" y="308" fill="#9aa3ad" font-family="monospace" font-size="10.5">coupling_tendsto_zero · s675 · limit</text>
+
+  <rect x="24" y="326" width="392" height="52" rx="5" fill="#0b0f14" stroke="#2ea043"/>
+  <text x="38" y="350" fill="#3fb950" font-family="monospace" font-size="14">g_k ≤ √(2 / (b₀·k))</text>
+  <text x="38" y="368" fill="#9aa3ad" font-family="monospace" font-size="10.5">coupling_rate_explicit · s676 · exact</text>
+
+  <rect x="24" y="386" width="392" height="52" rx="5" fill="#0b0f14" stroke="#a371f7"/>
+  <text x="38" y="410" fill="#d2a8ff" font-family="monospace" font-size="14">g_k = O(k^(-1/2))</text>
+  <text x="38" y="428" fill="#9aa3ad" font-family="monospace" font-size="10.5">coupling_isBigO_inv_sqrt · s676 · stronger</text>
+</svg>

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-19T15:04:04.910019",
+  "generated": "2026-06-19T20:15:57.944656",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -14672,7 +14672,7 @@
       "kind": "theorem",
       "decl_name": "self_verification_chain",
       "status": "open",
-      "difficulty": "trivial",
+      "difficulty": "easy",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -14685,9 +14685,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-06-12T11:49:44.281015",
-      "last_attempt_notes": "[fail] verification:statement-verify-and-classify: VERDICT: intentionally-open, do NOT attack. Statement is the s647 honest restatement (marquee self-reference capstone). The body is an honest sorry standing for the composite proof: Godel-encode inputs + RM-simulation-correctness (strong typeCheck_rm_simulable) + RM->BF compile + concrete inp pinning once finite-VEnv lands. The in-file 'Degeneracy boundary' note explicitly forbids cheap closure (a constant-output / input-echoing BF program satisfies the literal Prop but proves nothing). Transitively POISONED by sorry'd def verdictByte. Briefing 'trivial' rating is wrong; this is a charter-layer multi-session build. Preserve as honest sorry.",
+      "attempts": 21,
+      "last_attempt": "2026-06-19T20:15:46.988844",
+      "last_attempt_notes": "[fail] decomposition:verdict-byte-chain-trace: Genuine attempt: 19-tactic brute sweep (all build-fail, no automation constructs the BF-program existential) + decomposition of the intended proof. Conclusion \u2203prog,\u2200env decl fuel,\u2203inp bfFuel, bfRunOnInput prog inp bfFuel = some [verdictByte (typeCheck env decl fuel)]. Verified degenerate-closable (constant-output prog while typeCheck is the .outOfFuel stub; also \u2203inp echo-program slack) \u2014 closing that way is fraud per the in-file DO-NOT-CLOSE warning + Physical Realism Principle. Honest closure routes through: godelEncode inputs + STRONG typeCheck_rm_simulable (RM simulation-correctness) + RM\u2192BF compile (TuringComplete.lean) with inp pinned to a concrete (env,decl,fuel) encoding, then strengthen the statement to drop the \u2203inp slack \u2014 blocked on finite-VEnv environments. Named referent: strong Link 2 + finite-VEnv layer. POISONED by sorry-d def verdictByte chain. Statement-level blocker; leave sorry.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -14705,9 +14705,150 @@
           "result": "fail",
           "reason": "VERDICT: intentionally-open, do NOT attack. Statement is the s647 honest restatement (marquee self-reference capstone). The body is an honest sorry standing for the composite proof: Godel-encode inputs + RM-simulation-correctness (strong typeCheck_rm_simulable) + RM->BF compile + concrete inp pinning once finite-VEnv lands. The in-file 'Degeneracy boundary' note explicitly forbids cheap closure (a constant-output / input-echoing BF program satisfies the literal Prop but proves nothing). Transitively POISONED by sorry'd def verdictByte. Briefing 'trivial' rating is wrong; this is a charter-layer multi-session build. Preserve as honest sorry.",
           "timestamp": "2026-06-12T11:49:44.281015"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:rfl",
+          "result": "fail",
+          "reason": "tactic sweep `rfl`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:40.029335"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:trivial",
+          "result": "fail",
+          "reason": "tactic sweep `trivial`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:41.343867"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:decide",
+          "result": "fail",
+          "reason": "tactic sweep `decide`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:42.651184"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:simp",
+          "result": "fail",
+          "reason": "tactic sweep `simp`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:43.959796"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:simp_all",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:45.273064"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:norm_num",
+          "result": "fail",
+          "reason": "tactic sweep `norm_num`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:46.585334"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:omega",
+          "result": "fail",
+          "reason": "tactic sweep `omega`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:47.891097"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:tauto",
+          "result": "fail",
+          "reason": "tactic sweep `tauto`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:49.205455"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:assumption",
+          "result": "fail",
+          "reason": "tactic sweep `assumption`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:50.518625"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:constructor",
+          "result": "fail",
+          "reason": "tactic sweep `constructor`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:51.826406"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:ring",
+          "result": "fail",
+          "reason": "tactic sweep `ring`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:53.146621"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:field_simp",
+          "result": "fail",
+          "reason": "tactic sweep `field_simp`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:54.459070"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:positivity",
+          "result": "fail",
+          "reason": "tactic sweep `positivity`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:55.770528"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:linarith",
+          "result": "fail",
+          "reason": "tactic sweep `linarith`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:57.079393"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:nlinarith",
+          "result": "fail",
+          "reason": "tactic sweep `nlinarith`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:58.382718"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:aesop",
+          "result": "fail",
+          "reason": "tactic sweep `aesop`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:59.687548"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:exact absurd rfl (by decide)",
+          "result": "fail",
+          "reason": "tactic sweep `exact absurd rfl (by decide)`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:15:01.005064"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:simp_all <;> omega",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all <;> omega`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:15:02.309359"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:aesop (config := .default)",
+          "result": "fail",
+          "reason": "tactic sweep `aesop (config := .default)`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:15:03.613399"
+        },
+        {
+          "session": 676,
+          "strategy": "decomposition:verdict-byte-chain-trace",
+          "result": "fail",
+          "reason": "Genuine attempt: 19-tactic brute sweep (all build-fail, no automation constructs the BF-program existential) + decomposition of the intended proof. Conclusion \u2203prog,\u2200env decl fuel,\u2203inp bfFuel, bfRunOnInput prog inp bfFuel = some [verdictByte (typeCheck env decl fuel)]. Verified degenerate-closable (constant-output prog while typeCheck is the .outOfFuel stub; also \u2203inp echo-program slack) \u2014 closing that way is fraud per the in-file DO-NOT-CLOSE warning + Physical Realism Principle. Honest closure routes through: godelEncode inputs + STRONG typeCheck_rm_simulable (RM simulation-correctness) + RM\u2192BF compile (TuringComplete.lean) with inp pinned to a concrete (env,decl,fuel) encoding, then strengthen the statement to drop the \u2203inp slack \u2014 blocked on finite-VEnv environments. Named referent: strong Link 2 + finite-VEnv layer. POISONED by sorry-d def verdictByte chain. Statement-level blocker; leave sorry.",
+          "timestamp": "2026-06-19T20:15:46.988844"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "calibration_source": "auto-calibrate (21 failed attempts)"
     },
     {
       "attempt_history": [
@@ -26618,9 +26759,9 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "attempts": 2,
-      "last_attempt": "2026-05-24T09:20:41.923180",
-      "last_attempt_notes": "[fail] POSTMORTEM: physical-realism-blocked trivial closure (author-refused): The existential admits gapBound := 1, latticeGap := fun _ => 1 trivially. The inline NOTE in the file explicitly REFUSES this constant-witness escape: 'the intent of the theorem is that the lattice gap derived from the physical Wilson action admits the bound, not that some arbitrary function does. Discharging with a constant function would re-introduce the same tautological character that the conditional-form variant exhibits.' Closure requires the genuine Wilson-action transfer-matrix construction (Balaban UV stability, ~1500 pages of analytical work; cluster expansion for infinite-volume gap control). Right path: in-house build queue. Named referent: Wilson-action transfer matrix module + Balaban UV stability + cluster expansion infrastructure (multi-session, charter Layer 11/14 per docs/YANG-MILLS-CONSTRUCTION.md).",
+      "attempts": 3,
+      "last_attempt": "2026-06-19T20:15:47.070196",
+      "last_attempt_notes": "[fail] verification:phantom-touch-not-worked: Not worked this session (phantom touch from a session-start strategy activity event naming the briefing objective). No proof effort applied. Statement remains the verified Balaban-UV-stability / Wilson-action transfer-matrix statement-level blocker (s468/s469); honest closure is charter Layer 11/14, multi-session. This session advanced the adjacent uv_stability road instead (coupling_rate_explicit + coupling_isBigO_inv_sqrt, axiom-clean).",
       "tags": [
         "honest-unconditional"
       ],
@@ -26647,6 +26788,13 @@
           "result": "fail",
           "reason": "The existential admits gapBound := 1, latticeGap := fun _ => 1 trivially. The inline NOTE in the file explicitly REFUSES this constant-witness escape: 'the intent of the theorem is that the lattice gap derived from the physical Wilson action admits the bound, not that some arbitrary function does. Discharging with a constant function would re-introduce the same tautological character that the conditional-form variant exhibits.' Closure requires the genuine Wilson-action transfer-matrix construction (Balaban UV stability, ~1500 pages of analytical work; cluster expansion for infinite-volume gap control). Right path: in-house build queue. Named referent: Wilson-action transfer matrix module + Balaban UV stability + cluster expansion infrastructure (multi-session, charter Layer 11/14 per docs/YANG-MILLS-CONSTRUCTION.md).",
           "timestamp": "2026-05-24T09:20:41.923180"
+        },
+        {
+          "session": 676,
+          "strategy": "verification:phantom-touch-not-worked",
+          "result": "fail",
+          "reason": "Not worked this session (phantom touch from a session-start strategy activity event naming the briefing objective). No proof effort applied. Statement remains the verified Balaban-UV-stability / Wilson-action transfer-matrix statement-level blocker (s468/s469); honest closure is charter Layer 11/14, multi-session. This session advanced the adjacent uv_stability road instead (coupling_rate_explicit + coupling_isBigO_inv_sqrt, axiom-clean).",
+          "timestamp": "2026-06-19T20:15:47.070196"
         }
       ],
       "proof_kind": "open"

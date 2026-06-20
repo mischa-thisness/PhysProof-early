@@ -594,6 +594,110 @@ theorem coupling_tendsto_zero (rec : CouplingRecursion)
 
 assert_no_sorry coupling_tendsto_zero
 
+/-- **Quantitative asymptotic-freedom rate: the lattice coupling decays like
+`k^{-1/2}`.**
+
+`coupling_tendsto_zero` establishes the *qualitative* limit `g_k → 0`. This theorem
+sharpens it to an explicit *rate*: under the same `CouplingRecursion` smallness
+hypotheses, the coupling at RG scale `k ≥ 1` obeys `g_k ≤ √(2 / (b₀ · k))`.
+
+Proof: `coupling_control` gives the linear lower bound
+`g_k⁻² ≥ g₀⁻² + k·(b₀/2) ≥ k·(b₀/2)` (dropping the strictly positive `g₀⁻²`). Since
+both sides are positive for `k ≥ 1`, inverting yields `g_k² ≤ 2/(b₀·k)`, and
+`Real.sqrt` monotonicity together with `g_k ≥ 0` gives the bound. The constant
+`2/(b₀·k)` is the exact algebraic inverse of the lower bound — no slack is introduced
+— so this is the genuine `O(k^{-1/2})` rate, not a weaker over-estimate.
+
+The `1 ≤ k` guard is load-bearing, not cosmetic: at `k = 0` the right-hand side is
+`√(2 / (b₀·0)) = √0 = 0` under Lean's junk-value convention `x/0 = 0`, and the bound
+would read `g₀ ≤ 0`, contradicting `γ₀ > 0`. Excluding `k = 0` is exactly what the
+inversion step (dividing by `k·b₀/2`) also requires.
+
+Reference: Balaban, Commun. Math. Phys. 109 (1987), Prop 4.1;
+D. Gross & F. Wilczek (1973); H. D. Politzer (1973). -/
+theorem coupling_rate_explicit (rec : CouplingRecursion)
+    (γ₀ : ℝ) (hγ₀ : 0 < γ₀)
+    (hg₀ : rec.g 0 = γ₀)
+    (hsmall : rec.C_sf * γ₀ ^ 2 + rec.C_lf * Real.exp (-rec.p₀ γ₀) < rec.b₀ / 2)
+    (hrem_mono : ∀ k, rec.g k ≤ γ₀ →
+      rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p₀ (rec.g k)) ≤
+      rec.C_sf * γ₀ ^ 2 + rec.C_lf * Real.exp (-rec.p₀ γ₀)) :
+    ∀ k : ℕ, 1 ≤ k → rec.g k ≤ Real.sqrt (2 / (rec.b₀ * (k : ℝ))) := by
+  have hb₀_pos : 0 < rec.b₀ := rec.hb₀ ▸
+    betaCoefficient_SUN_pos rec.N (by linarith [rec.hN])
+  have hcc := coupling_control rec γ₀ hγ₀ hg₀ hsmall hrem_mono
+  intro k hk
+  have hk_pos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast (Nat.lt_of_lt_of_le Nat.zero_lt_one hk)
+  have hgk_pos : 0 < rec.g k := rec.hg_pos k
+  have hgksq_pos : 0 < (rec.g k) ^ 2 := by positivity
+  -- Linear lower bound on the inverse-squared coupling, with the positive g₀⁻² dropped.
+  have hg0inv_sq_nonneg : 0 ≤ (rec.g 0)⁻¹ ^ 2 := by positivity
+  have hlin : (k : ℝ) * (rec.b₀ / 2) ≤ ((rec.g k) ^ 2)⁻¹ := by
+    have h := hcc k
+    rw [inv_pow] at h
+    linarith
+  -- Invert: (g k)² ≤ 2/(b₀·k).
+  have hsq_le : (rec.g k) ^ 2 ≤ 2 / (rec.b₀ * (k : ℝ)) := by
+    rw [le_div_iff₀ (mul_pos hb₀_pos hk_pos)]
+    have hmul := mul_le_mul_of_nonneg_left hlin hgksq_pos.le
+    rw [mul_inv_cancel₀ (ne_of_gt hgksq_pos)] at hmul
+    nlinarith [hmul]
+  -- Square roots, using g k ≥ 0.
+  calc rec.g k = Real.sqrt ((rec.g k) ^ 2) := (Real.sqrt_sq hgk_pos.le).symm
+    _ ≤ Real.sqrt (2 / (rec.b₀ * (k : ℝ))) := Real.sqrt_le_sqrt hsq_le
+
+assert_no_sorry coupling_rate_explicit
+
+open Asymptotics in
+/-- **Asymptotic-freedom rate as a big-O bound: `g_k = O(k^{-1/2})`.**
+
+The asymptotic (Landau big-O) form of `coupling_rate_explicit`: the lattice coupling
+is `O(k^{-1/2})` as the RG scale `k → ∞`, with explicit constant `√(2/b₀)`. This is
+strictly stronger than `coupling_tendsto_zero` (which gives only the limit `g_k → 0`
+with no rate), because the comparator `(√k)⁻¹` itself tends to `0` — a big-O bound
+against a vanishing reference encodes decay-at-a-rate, not mere boundedness (the
+weaker `=O[atTop] 1` already follows from `g_k ≤ γ₀`).
+
+Proof: `coupling_rate_explicit` gives `g_k ≤ √(2/(b₀·k)) = √(2/b₀)·(√k)⁻¹` for
+`k ≥ 1`, which is exactly the eventual pointwise bound `IsBigO` requires (with
+constant `√(2/b₀)` and eventual witness `k ≥ 1`).
+
+Reference: Balaban (1987), Prop 4.1; Gross & Wilczek (1973); Politzer (1973). -/
+theorem coupling_isBigO_inv_sqrt (rec : CouplingRecursion)
+    (γ₀ : ℝ) (hγ₀ : 0 < γ₀)
+    (hg₀ : rec.g 0 = γ₀)
+    (hsmall : rec.C_sf * γ₀ ^ 2 + rec.C_lf * Real.exp (-rec.p₀ γ₀) < rec.b₀ / 2)
+    (hrem_mono : ∀ k, rec.g k ≤ γ₀ →
+      rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p₀ (rec.g k)) ≤
+      rec.C_sf * γ₀ ^ 2 + rec.C_lf * Real.exp (-rec.p₀ γ₀)) :
+    (fun k : ℕ => rec.g k) =O[Filter.atTop] (fun k : ℕ => (Real.sqrt (k : ℝ))⁻¹) := by
+  have hb₀_pos : 0 < rec.b₀ := rec.hb₀ ▸
+    betaCoefficient_SUN_pos rec.N (by linarith [rec.hN])
+  have hrate := coupling_rate_explicit rec γ₀ hγ₀ hg₀ hsmall hrem_mono
+  rw [isBigO_iff]
+  refine ⟨Real.sqrt (2 / rec.b₀), ?_⟩
+  rw [Filter.eventually_atTop]
+  refine ⟨1, fun k hk => ?_⟩
+  have hk_pos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast (Nat.lt_of_lt_of_le Nat.zero_lt_one hk)
+  have hgk_nonneg : 0 ≤ rec.g k := (rec.hg_pos k).le
+  have hsqrtk_nonneg : 0 ≤ (Real.sqrt (k : ℝ))⁻¹ := by positivity
+  rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg hgk_nonneg,
+      abs_of_nonneg hsqrtk_nonneg]
+  -- √(2/(b₀·k)) = √(2/b₀)·(√k)⁻¹.
+  have hident : Real.sqrt (2 / (rec.b₀ * (k : ℝ)))
+      = Real.sqrt (2 / rec.b₀) * (Real.sqrt (k : ℝ))⁻¹ := by
+    have hscalar : (2 : ℝ) / (rec.b₀ * (k : ℝ)) = 2 / rec.b₀ * (k : ℝ)⁻¹ := by
+      simp only [div_eq_mul_inv, mul_inv, mul_assoc]
+    rw [hscalar, Real.sqrt_mul (by positivity), Real.sqrt_inv]
+  calc rec.g k ≤ Real.sqrt (2 / (rec.b₀ * (k : ℝ))) := hrate k hk
+    _ = Real.sqrt (2 / rec.b₀) * (Real.sqrt (k : ℝ))⁻¹ := hident
+
+assert_no_sorry coupling_isBigO_inv_sqrt
+
+-- Inline type-level tests for the asymptotic-freedom rate brick (session 676).
+#check @coupling_rate_explicit
+#check @coupling_isBigO_inv_sqrt
+
 /-! ## The 2^{4k} cancellation lemma (Section 14.2)
 
 In d dimensions, the number of lattice links at RG scale k grows as

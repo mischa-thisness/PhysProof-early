@@ -433,6 +433,9 @@ produce compiler errors.
 #check @betaCoefficient_SUN_pos  -- 1 ≤ N → 0 < betaCoefficient_SUN N
 #check @asymptotic_freedom_SUN -- 2 ≤ N → ∃ rg, AsymptoticFreedom rg ∧ ...
 #check @coupling_control       -- CouplingRecursion → ...
+#check @coupling_tendsto_zero  -- ... → Tendsto rec.g atTop (𝓝 0)   (g_k → 0)
+#check @coupling_rate_explicit -- ... → ∀ k ≥ 1, rec.g k ≤ √(2/(b₀·k))   (explicit rate)
+#check @coupling_isBigO_inv_sqrt  -- ... → (fun k => rec.g k) =O[atTop] (fun k => (√k)⁻¹)   (g_k = O(k^-1/2))
 #check @linkDecayProduct_independent_of_k  -- linkDecayProduct d vol k = 4 * vol^d
 
 -- Cluster expansion definitions

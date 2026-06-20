@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-19T15:04:40-06:00 -->
+<!-- Last updated: 2026-06-19T20:16:33-06:00 -->
 
 ## Current Project State
 
@@ -348,13 +348,13 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       675 sessions
+       676 sessions
 
 ### Next Priority
-- The genuine `uv_stability` road: give `BalabanPolymerRepresentation`,
-  `BalabanOscillationBound`, `BalabanLargeFieldSuppression` real (non-opaque)
-  content, then construct `rg_steps` as a defined recursion from the Wilson action
-  via `CouplingRecursion` + `coupling_control` — multi-session.
-- A companion to `coupling_tendsto_zero`: the *rate* statement (`g_k = O(k^{-1/2})`)
-  is immediate from the same linear bound and would sharpen the asymptotic-freedom
-  content if a downstream consumer wants it.
+- **The all-`k` sharper bound** `g_k ≤ √(2/(b₀·k + 2·g₀⁻²))` (keeps the dropped
+  `g₀⁻²`; valid at `k=0` too, same O-class, no `1 ≤ k` guard) — one `le_div_iff₀`
+  away if a downstream consumer wants the `k=0` point.
+- **The genuine `uv_stability` build** (unchanged): give
+  `BalabanPolymerRepresentation`/`OscillationBound`/`LargeFieldSuppression` real
+  content, then construct `rg_steps` as a *defined* recursion via
+  `CouplingRecursion`/`coupling_control` — charter Layer 11–14, multi-session.

@@ -1,10 +1,10 @@
 {
-  "generated": "2026-06-19T13:47:19.579395",
+  "generated": "2026-06-19T20:15:58.563792",
   "total_triaged": 12,
   "verdicts": {
     "POISONED": 1,
-    "FATIGUED": 4,
-    "UNKNOWN": 7
+    "FATIGUED": 6,
+    "UNKNOWN": 5
   },
   "results": [
     {
@@ -13,13 +13,18 @@
       "line": 545,
       "status": "open",
       "difficulty": "trivial",
-      "attempts": 1,
+      "attempts": 21,
       "verdict": "POISONED",
       "findings": [
         {
           "check": "contagion",
           "verdict": "POISONED",
           "reason": "Transitively poisoned by sorry'd def 'verdictByte' (medium severity)"
+        },
+        {
+          "check": "fatigue",
+          "verdict": "FATIGUED",
+          "reason": "21 failed attempts. Reasons: VERDICT: intentionally-open, do NOT attack. Statement is the s647 honest restatement (marquee self-reference capstone). The body is an honest sorry standing for the composite proof: Godel-encode inputs + RM-simulation-correctness (strong typeCheck_rm_simulable) + RM->BF compile + concrete inp pinning once finite-VEnv lands. The in-file 'Degeneracy boundary' note explicitly forbids cheap closure (a constant-output / input-echoing BF program satisfies the literal Prop but proves nothing). Transitively POISONED by sorry'd def verdictByte. Briefing 'trivial' rating is wrong; this is a charter-layer multi-session build. Preserve as honest sorry.; tactic sweep `rfl`: build not clean \u2014 error: build failed; tactic sweep `trivial`: build not clean \u2014 error: build failed"
         }
       ],
       "good_patterns": [],
@@ -66,7 +71,7 @@
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
       "line": 1904,
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "very-hard",
       "attempts": 22,
       "verdict": "FATIGUED",
       "findings": [
@@ -107,9 +112,15 @@
       "line": 156,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 2,
-      "verdict": "UNKNOWN",
-      "findings": [],
+      "attempts": 3,
+      "verdict": "FATIGUED",
+      "findings": [
+        {
+          "check": "fatigue",
+          "verdict": "FATIGUED",
+          "reason": "3 failed attempts. Reasons: honest open gap \u2014 proper closure requires Balaban UV stability (~1500 pages) + Glimm-Jaffe-Spencer cluster expansion + Wilson-action transfer-matrix spectrum infrastructure; The existential admits gapBound := 1, latticeGap := fun _ => 1 trivially. The inline NOTE in the file explicitly REFUSES this constant-witness escape: 'the intent of the theorem is that the lattice gap derived from the physical Wilson action admits the bound, not that some arbitrary function does. Discharging with a constant function would re-introduce the same tautological character that the conditional-form variant exhibits.' Closure requires the genuine Wilson-action transfer-matrix construction (Balaban UV stability, ~1500 pages of analytical work; cluster expansion for infinite-volume gap control). Right path: in-house build queue. Named referent: Wilson-action transfer matrix module + Balaban UV stability + cluster expansion infrastructure (multi-session, charter Layer 11/14 per docs/YANG-MILLS-CONSTRUCTION.md).; Not worked this session (phantom touch from a session-start strategy activity event naming the briefing objective). No proof effort applied. Statement remains the verified Balaban-UV-stability / Wilson-action transfer-matrix statement-level blocker (s468/s469); honest closure is charter Layer 11/14, multi-session. This session advanced the adjacent uv_stability road instead (coupling_rate_explicit + coupling_isBigO_inv_sqrt, axiom-clean)."
+        }
+      ],
       "good_patterns": [],
       "blocks_count": 1
     },
@@ -119,9 +130,15 @@
       "line": 383,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
+      "attempts": 22,
+      "verdict": "FATIGUED",
+      "findings": [
+        {
+          "check": "fatigue",
+          "verdict": "FATIGUED",
+          "reason": "21 failed attempts. Reasons: Genuine decomposition: honest uv_stability = BalabanStructuralPackage \u2192 CouplingRecursion \u2192 (via coupling_control) \u2192 defined rg_steps construction (NOT the gameable g/2^k existential). Blocker: the 3 package fields (BalabanPolymerRepresentation/OscillationBound/LargeFieldSuppression) are OPAQUE placeholder Props carrying no content to extract a CouplingRecursion from \u2014 same statement-blocker class as the file NOTE documents (the chained existential is gameable, so sorry preserved until rg_steps is a defined construction). LANDED a genuine axiom-clean brick on its road this session: coupling_tendsto_zero (g_k\u21920, limiting asymptotic freedom) from the already-proved coupling_control. Named referent: give BalabanPolymerRepresentation/OscillationBound/LargeFieldSuppression real content (Balaban polymer expansion + oscillation bounds), multi-session charter Layer 11-14.; tactic sweep `rfl`: build not clean \u2014 error: build failed; tactic sweep `trivial`: build not clean \u2014 error: build failed"
+        }
+      ],
       "good_patterns": [],
       "blocks_count": 1
     },
