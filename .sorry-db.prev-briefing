@@ -1,8 +1,8 @@
 {
-  "generated": "2026-06-19T19:57:55.588604",
+  "generated": "2026-06-20T15:54:17.419714",
   "stats": {
-    "total": 12,
-    "total_sorry_tokens": 12,
+    "total": 14,
+    "total_sorry_tokens": 14,
     "done": 677,
     "done_historical": 811,
     "provenance_census": {
@@ -13,7 +13,7 @@
       "unverifiable": 0
     },
     "vacuous": 1,
-    "ready": 12,
+    "ready": 14,
     "blocked": 0,
     "stuck": 0,
     "permanent": 11,
@@ -56,9 +56,9 @@
         "done_tokens": 10
       },
       "6": {
-        "open": 1,
+        "open": 3,
         "done": 75,
-        "open_tokens": 1,
+        "open_tokens": 3,
         "done_tokens": 75
       },
       "7": {
@@ -14411,9 +14411,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 1,
-      "last_attempt": "2026-05-24T09:20:41.667987",
-      "last_attempt_notes": "[fail] POSTMORTEM: structural analysis (Nonempty-of-opaque-axiom pattern): The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
+      "attempts": 2,
+      "last_attempt": "2026-06-19T22:12:49.871747",
+      "last_attempt_notes": "[fail] verification:re-confirm-opaque-schema: Re-verified s647/s469 finding: Nonempty of opaque axiom-schema (no body). Undischargeable as typed without a new axiom (s579 AVOID). Named referent: CechSetCohomology.lean/AlexandrovSheaf.lean. Stays open by design.",
       "tags": [
         "honest-unconditional"
       ],
@@ -14433,6 +14433,13 @@
           "result": "fail",
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.667987"
+        },
+        {
+          "session": 676,
+          "strategy": "verification:re-confirm-opaque-schema",
+          "result": "fail",
+          "reason": "Re-verified s647/s469 finding: Nonempty of opaque axiom-schema (no body). Undischargeable as typed without a new axiom (s579 AVOID). Named referent: CechSetCohomology.lean/AlexandrovSheaf.lean. Stays open by design.",
+          "timestamp": "2026-06-19T22:12:49.871747"
         }
       ],
       "proof_kind": "open"
@@ -14499,9 +14506,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 1,
-      "last_attempt": "2026-05-24T09:20:41.795359",
-      "last_attempt_notes": "[fail] POSTMORTEM: structural analysis (Nonempty-of-opaque-axiom pattern): The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
+      "attempts": 2,
+      "last_attempt": "2026-06-19T22:12:49.952493",
+      "last_attempt_notes": "[fail] verification:re-confirm-opaque-schema: Re-verified s647 finding: opaque axiom-schema + in tension with falsifier deliberately-not-proved design. Proving it would undercut paper \u00a76 disclaimer. Stays open by design.",
       "tags": [
         "honest-unconditional"
       ],
@@ -14521,6 +14528,13 @@
           "result": "fail",
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.795359"
+        },
+        {
+          "session": 676,
+          "strategy": "verification:re-confirm-opaque-schema",
+          "result": "fail",
+          "reason": "Re-verified s647 finding: opaque axiom-schema + in tension with falsifier deliberately-not-proved design. Proving it would undercut paper \u00a76 disclaimer. Stays open by design.",
+          "timestamp": "2026-06-19T22:12:49.952493"
         }
       ],
       "proof_kind": "open"
@@ -14672,7 +14686,7 @@
       "kind": "theorem",
       "decl_name": "self_verification_chain",
       "status": "open",
-      "difficulty": "trivial",
+      "difficulty": "medium",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -14685,9 +14699,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-06-12T11:49:44.281015",
-      "last_attempt_notes": "[fail] verification:statement-verify-and-classify: VERDICT: intentionally-open, do NOT attack. Statement is the s647 honest restatement (marquee self-reference capstone). The body is an honest sorry standing for the composite proof: Godel-encode inputs + RM-simulation-correctness (strong typeCheck_rm_simulable) + RM->BF compile + concrete inp pinning once finite-VEnv lands. The in-file 'Degeneracy boundary' note explicitly forbids cheap closure (a constant-output / input-echoing BF program satisfies the literal Prop but proves nothing). Transitively POISONED by sorry'd def verdictByte. Briefing 'trivial' rating is wrong; this is a charter-layer multi-session build. Preserve as honest sorry.",
+      "attempts": 21,
+      "last_attempt": "2026-06-19T20:15:46.988844",
+      "last_attempt_notes": "[fail] decomposition:verdict-byte-chain-trace: Genuine attempt: 19-tactic brute sweep (all build-fail, no automation constructs the BF-program existential) + decomposition of the intended proof. Conclusion \u2203prog,\u2200env decl fuel,\u2203inp bfFuel, bfRunOnInput prog inp bfFuel = some [verdictByte (typeCheck env decl fuel)]. Verified degenerate-closable (constant-output prog while typeCheck is the .outOfFuel stub; also \u2203inp echo-program slack) \u2014 closing that way is fraud per the in-file DO-NOT-CLOSE warning + Physical Realism Principle. Honest closure routes through: godelEncode inputs + STRONG typeCheck_rm_simulable (RM simulation-correctness) + RM\u2192BF compile (TuringComplete.lean) with inp pinned to a concrete (env,decl,fuel) encoding, then strengthen the statement to drop the \u2203inp slack \u2014 blocked on finite-VEnv environments. Named referent: strong Link 2 + finite-VEnv layer. POISONED by sorry-d def verdictByte chain. Statement-level blocker; leave sorry.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -14705,6 +14719,146 @@
           "result": "fail",
           "reason": "VERDICT: intentionally-open, do NOT attack. Statement is the s647 honest restatement (marquee self-reference capstone). The body is an honest sorry standing for the composite proof: Godel-encode inputs + RM-simulation-correctness (strong typeCheck_rm_simulable) + RM->BF compile + concrete inp pinning once finite-VEnv lands. The in-file 'Degeneracy boundary' note explicitly forbids cheap closure (a constant-output / input-echoing BF program satisfies the literal Prop but proves nothing). Transitively POISONED by sorry'd def verdictByte. Briefing 'trivial' rating is wrong; this is a charter-layer multi-session build. Preserve as honest sorry.",
           "timestamp": "2026-06-12T11:49:44.281015"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:rfl",
+          "result": "fail",
+          "reason": "tactic sweep `rfl`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:40.029335"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:trivial",
+          "result": "fail",
+          "reason": "tactic sweep `trivial`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:41.343867"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:decide",
+          "result": "fail",
+          "reason": "tactic sweep `decide`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:42.651184"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:simp",
+          "result": "fail",
+          "reason": "tactic sweep `simp`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:43.959796"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:simp_all",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:45.273064"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:norm_num",
+          "result": "fail",
+          "reason": "tactic sweep `norm_num`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:46.585334"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:omega",
+          "result": "fail",
+          "reason": "tactic sweep `omega`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:47.891097"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:tauto",
+          "result": "fail",
+          "reason": "tactic sweep `tauto`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:49.205455"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:assumption",
+          "result": "fail",
+          "reason": "tactic sweep `assumption`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:50.518625"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:constructor",
+          "result": "fail",
+          "reason": "tactic sweep `constructor`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:51.826406"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:ring",
+          "result": "fail",
+          "reason": "tactic sweep `ring`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:53.146621"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:field_simp",
+          "result": "fail",
+          "reason": "tactic sweep `field_simp`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:54.459070"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:positivity",
+          "result": "fail",
+          "reason": "tactic sweep `positivity`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:55.770528"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:linarith",
+          "result": "fail",
+          "reason": "tactic sweep `linarith`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:57.079393"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:nlinarith",
+          "result": "fail",
+          "reason": "tactic sweep `nlinarith`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:58.382718"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:aesop",
+          "result": "fail",
+          "reason": "tactic sweep `aesop`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:14:59.687548"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:exact absurd rfl (by decide)",
+          "result": "fail",
+          "reason": "tactic sweep `exact absurd rfl (by decide)`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:15:01.005064"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:simp_all <;> omega",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all <;> omega`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:15:02.309359"
+        },
+        {
+          "session": 676,
+          "strategy": "brute:aesop (config := .default)",
+          "result": "fail",
+          "reason": "tactic sweep `aesop (config := .default)`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-06-19T20:15:03.613399"
+        },
+        {
+          "session": 676,
+          "strategy": "decomposition:verdict-byte-chain-trace",
+          "result": "fail",
+          "reason": "Genuine attempt: 19-tactic brute sweep (all build-fail, no automation constructs the BF-program existential) + decomposition of the intended proof. Conclusion \u2203prog,\u2200env decl fuel,\u2203inp bfFuel, bfRunOnInput prog inp bfFuel = some [verdictByte (typeCheck env decl fuel)]. Verified degenerate-closable (constant-output prog while typeCheck is the .outOfFuel stub; also \u2203inp echo-program slack) \u2014 closing that way is fraud per the in-file DO-NOT-CLOSE warning + Physical Realism Principle. Honest closure routes through: godelEncode inputs + STRONG typeCheck_rm_simulable (RM simulation-correctness) + RM\u2192BF compile (TuringComplete.lean) with inp pinned to a concrete (env,decl,fuel) encoding, then strengthen the statement to drop the \u2203inp slack \u2014 blocked on finite-VEnv environments. Named referent: strong Link 2 + finite-VEnv layer. POISONED by sorry-d def verdictByte chain. Statement-level blocker; leave sorry.",
+          "timestamp": "2026-06-19T20:15:46.988844"
         }
       ],
       "proof_kind": "open"
@@ -26618,9 +26772,9 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "attempts": 2,
-      "last_attempt": "2026-05-24T09:20:41.923180",
-      "last_attempt_notes": "[fail] POSTMORTEM: physical-realism-blocked trivial closure (author-refused): The existential admits gapBound := 1, latticeGap := fun _ => 1 trivially. The inline NOTE in the file explicitly REFUSES this constant-witness escape: 'the intent of the theorem is that the lattice gap derived from the physical Wilson action admits the bound, not that some arbitrary function does. Discharging with a constant function would re-introduce the same tautological character that the conditional-form variant exhibits.' Closure requires the genuine Wilson-action transfer-matrix construction (Balaban UV stability, ~1500 pages of analytical work; cluster expansion for infinite-volume gap control). Right path: in-house build queue. Named referent: Wilson-action transfer matrix module + Balaban UV stability + cluster expansion infrastructure (multi-session, charter Layer 11/14 per docs/YANG-MILLS-CONSTRUCTION.md).",
+      "attempts": 3,
+      "last_attempt": "2026-06-19T20:15:47.070196",
+      "last_attempt_notes": "[fail] verification:phantom-touch-not-worked: Not worked this session (phantom touch from a session-start strategy activity event naming the briefing objective). No proof effort applied. Statement remains the verified Balaban-UV-stability / Wilson-action transfer-matrix statement-level blocker (s468/s469); honest closure is charter Layer 11/14, multi-session. This session advanced the adjacent uv_stability road instead (coupling_rate_explicit + coupling_isBigO_inv_sqrt, axiom-clean).",
       "tags": [
         "honest-unconditional"
       ],
@@ -26647,6 +26801,13 @@
           "result": "fail",
           "reason": "The existential admits gapBound := 1, latticeGap := fun _ => 1 trivially. The inline NOTE in the file explicitly REFUSES this constant-witness escape: 'the intent of the theorem is that the lattice gap derived from the physical Wilson action admits the bound, not that some arbitrary function does. Discharging with a constant function would re-introduce the same tautological character that the conditional-form variant exhibits.' Closure requires the genuine Wilson-action transfer-matrix construction (Balaban UV stability, ~1500 pages of analytical work; cluster expansion for infinite-volume gap control). Right path: in-house build queue. Named referent: Wilson-action transfer matrix module + Balaban UV stability + cluster expansion infrastructure (multi-session, charter Layer 11/14 per docs/YANG-MILLS-CONSTRUCTION.md).",
           "timestamp": "2026-05-24T09:20:41.923180"
+        },
+        {
+          "session": 676,
+          "strategy": "verification:phantom-touch-not-worked",
+          "result": "fail",
+          "reason": "Not worked this session (phantom touch from a session-start strategy activity event naming the briefing objective). No proof effort applied. Statement remains the verified Balaban-UV-stability / Wilson-action transfer-matrix statement-level blocker (s468/s469); honest closure is charter Layer 11/14, multi-session. This session advanced the adjacent uv_stability road instead (coupling_rate_explicit + coupling_isBigO_inv_sqrt, axiom-clean).",
+          "timestamp": "2026-06-19T20:15:47.070196"
         }
       ],
       "proof_kind": "open"
@@ -32785,6 +32946,72 @@
       "provenance": "present"
     },
     {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 281,
+      "name": "theorem cut_submodular",
+      "kind": "theorem",
+      "decl_name": "cut_submodular",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "The empty region has no cut.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "holographic_entropy",
+        "qd_density_operator"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 304,
+      "name": "theorem mmi_independent_of_sa_ssa",
+      "kind": "theorem",
+      "decl_name": "mmi_independent_of_sa_ssa",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "**OPEN BRICK 2 (MMI is the content).** Monogamy of mutual information is not implied by subadditivity and strong subadditivity: some four-region entropy vector satisfies SA and SSA but violates MMI. (",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "holographic_entropy",
+        "qd_density_operator"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
       "attempt_history": [
         {
           "reason": "",
@@ -36766,7 +36993,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 132] [success] GUT falsification",
-      "line": 151,
+      "line": 152,
       "missing_typeclasses": [],
       "name": "theorem su5_minimal_falsified",
       "reference": "",
@@ -44271,6 +44498,26 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+      "id": "josephson_relation",
+      "label": "Flux Quantum Phi_0 = h/(2e) (derived)",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "easy",
+      "blockedBy": [],
+      "blocks": [],
+      "desc": "First-principles derivation of superconducting flux quantization Phi = n*h/(2e) from condensate-phase single-valuedness (the winding theorem exp(i*(q/hbar)*Phi)=1 iff (q/hbar)*Phi = 2*pi*n), with the Cooper-pair charge q=2e fixing the 2 in the denominator. The femtoweber numeric value 2.0678 fWb is then enclosed in a kernel-checked rational band from CODATA-exact h and e.",
+      "relevance": "Flux quantization in units h/(2e) is the direct macroscopic signature of Cooper pairing -- the 2e (not e) was the experimental confirmation of BCS pairing (Deaver-Fairbank / Doll-Naebauer 1961). Previously the validation node JosephsonTest asserted 2.0678 fWb as a hand-entered literal in a docstring; this module instead DERIVES the winding structure Phi = n*Phi_0 as a genuine iff from Complex.exp_eq_one_iff, and encloses the SI value of Phi_0 = h/(2e) in a rational band from CODATA-exact constants. A witness-depth upgrade (docs/WITNESS-DEPTH.md): the quantization structure is now a theorem, not an assertion. The DC flux-quantum spacing needs no calculus; the AC Josephson relation V=(hbar/2e)*dphi/dt is the same coupling differentiated in time and is out of scope (needs a phase ODE).",
+      "ref": "Deaver & Fairbank, PRL 7, 43 (1961); Doll & Naebauer, PRL 7, 51 (1961); Tinkham, Introduction to Superconductivity",
+      "url": "https://en.wikipedia.org/wiki/Magnetic_flux_quantum",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
       "body": "# Tight-Binding Hamiltonian\n\nThis file defines the [tight-binding](https://en.wikipedia.org/wiki/Tight_binding)\nHamiltonian on a crystal lattice -- the simplest model that produces\n[band structure](https://en.wikipedia.org/wiki/Electronic_band_structure) and\n[band gaps](https://en.wikipedia.org/wiki/Band_gap).\n\n## Main definitions\n\n* `PhysProof.TightBindingHamiltonian` -- a tight-binding Hamiltonian\n  specified by hopping integrals and on-site energies\n* `PhysProof.sshModel` -- the [SSH model](https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model) with alternating hoppings\n* `PhysProof.TightBindingHamiltonian.toMatrix` -- the Hamiltonian as\n  a Hermitian matrix\n* `PhysProof.TightBindingHamiltonian.toUnboundedOperator` -- wrapped\n  as an UnboundedOperator with domain = top\n\n## Physics context\n\nThe [tight-binding model](https://en.wikipedia.org/wiki/Tight_binding)\napproximates electrons in a crystal as hopping between atomic orbitals\non lattice sites (the [LCAO method](https://en.wikipedia.org/wiki/Linear_combination_of_atomic_orbitals)):\n\n  H = - sum_{<i,j>} t_{ij} |i><j| + sum_i V_i |i><i|\n\nwhere t_{ij} is the hopping amplitude between sites i and j, and V_i\nis the on-site energy at site i. This is a bounded self-adjoint\noperator on C^N (finite-dimensional), making it the simplest nontrivial\ninstance of the spectral gap framework.\n\nThe key insight for PhysProof: a tight-binding Hamiltonian is a\nBOUNDED operator, so it wraps into UnboundedOperator with domain = top.\nIts [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))\n(= band gap) is exactly `HasMassGap` applied to this operator.\n\nThe [Hubbard model](https://en.wikipedia.org/wiki/Hubbard_model)\ngeneralizes tight-binding by adding electron-electron interactions, but\nthe non-interacting case here already captures band gaps.\n\n## Connection to Yang-Mills\n\nThis file bridges finite-dimensional linear algebra to the unbounded\noperator spectral framework used for the\n[Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/).\nThe `toUnboundedOperator` wrapper shows that `HasMassGap` applies\nuniformly from a 2-site SSH chain to infinite-dimensional QFT Hamiltonians.",
       "id": "tight_binding",
@@ -47061,6 +47308,49 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/MandelstamTammConstant.lean",
+      "id": "mandelstam_tamm_constant",
+      "label": "Quantum Speed Limit Coefficients pi/2, 2/pi (derived)",
+      "domain": "quantum",
+      "phase": 10,
+      "difficulty": "easy",
+      "blockedBy": [],
+      "blocks": [],
+      "desc": "Closed-form derivation of the dimensionless quantum-speed-limit saturation coefficients -- the Mandelstam-Tamm / Margolus-Levitin minimum tau*DeltaE/hbar = pi/2 and the Lloyd computation ceiling 2/pi -- each enclosed in a kernel-checked rational band from Mathlib's pi bounds, replacing the hand-typed 1.5708 / 0.6366 literals in QuantumSpeedLimitTest.",
+      "relevance": "The QSL prefactor pi/2 (Mandelstam-Tamm 1945, Margolus-Levitin 1998) and its inverse 2/pi (Lloyd's ultimate-laptop ceiling, 2000) are universal constants of unitary quantum dynamics. Previously the validation node asserted 1.5708 and 0.6366 as hand-entered decimals; this module DEFINES the closed forms pi/2 and 2/pi and proves each lies in a rational band derived from Mathlib's pi_gt_d4 / pi_lt_d4. A witness-depth upgrade (docs/WITNESS-DEPTH.md): the saturation CONSTANT is now a theorem. HONEST SCOPE: this derives the constant, NOT the physical inequality tau*DeltaE >= pi*hbar/2 -- that needs a general Ehrenfest evolution bridge (the in-repo `ehrenfest` is degenerate, only the [A,H]=0 case) plus a fidelity ODE integrated via arcsin, which is multi-session new mathematics left open.",
+      "ref": "Mandelstam & Tamm, J. Phys. USSR 9, 249 (1945); Margolus & Levitin, Physica D 120, 188 (1998); Lloyd, Nature 406, 1047 (2000)",
+      "url": "https://en.wikipedia.org/wiki/Margolus%E2%80%93Levitin_theorem",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "id": "pauli_algebra",
+      "label": "Pauli Matrix Algebra",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blockedBy": [],
+      "blocks": [
+        "mermin_ghz",
+        "tsirelson_operator_bound"
+      ],
+      "desc": "The single-qubit Pauli matrices \u03c3x, \u03c3y, \u03c3z as concrete 2x2 complex matrices, with their full algebra proved in-house \u2014 involutions \u03c3i*\u03c3i=1, the cyclic products \u03c3x\u03c3y=i\u03c3z, the commutators [\u03c3x,\u03c3y]=2i\u03c3z, anticommutation, Hermiticity, and tracelessness.",
+      "relevance": "The Pauli matrices generate the single-qubit observable algebra su(2)/SU(2) and are the building blocks of every two-level quantum system. This module supplies the concrete, computational \u03c3x/\u03c3y/\u03c3z that the Bell/CHSH (Tsirelson) and Mermin/GHZ validation nodes assert constants about \u2014 the path that turns \"the quantum bound is 2\u221a2 / the Mermin value is 4\" from a hardcoded literal into something derivable from matrix algebra. A witness-depth foundation brick (docs/WITNESS-DEPTH.md) for the quantum-information validation cluster, and the concrete substrate for instantiating the abstract C*-algebra Tsirelson ceiling in TsirelsonBound.lean.",
+      "ref": "Pauli, Z. Phys. 43, 601 (1927); Sakurai & Napolitano, Modern Quantum Mechanics, Ch. 3",
+      "url": "https://en.wikipedia.org/wiki/Pauli_matrices",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
       "body": "# Schrodinger Equation\n\nThe Schrodinger equation governs the time evolution of a quantum state:\n\n    i hbar d psi/dt = H psi\n\nwhere H is the Hamiltonian operator (self-adjoint, possibly unbounded).\n\n## Main definitions\n\n- `SchrodingerSolution` : a path psi : R -> H satisfying i hbar d psi/dt = H psi\n- `isStationaryState`   : psi(t) = e^{-iEt/hbar} phi for some energy E\n- `energyEigenvalue`    : H phi = E phi\n- `schrodinger_wavefunction` : special case for L^2(R^3) with H psi = -(hbar^2/2m) Delta psi + V psi\n\n## Sorry status\n\n`schrodinger_unitarity`, `stationary_states_orthogonal`, and `schrodinger_equation`\nare fully proven. `schrodingerWavefunction` now uses Mathlib's Laplacian\n(no more sorry). Remaining proofs (`born_rule_preserved`,\n`hydrogen_hamiltonian_selfadjoint`) are `sorry`-filled with real type signatures.",
       "id": "schrodinger",
@@ -47538,6 +47828,61 @@
       "axiom_count": 4,
       "status": "done",
       "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "id": "holographic_entropy_cone",
+      "label": "Holographic Entropy Cone",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "holographic_entropy",
+        "qd_density_operator"
+      ],
+      "desc": "The discrete (graph min-cut / bit-thread) holographic entropy cone. Subadditivity, strong subadditivity, and monogamy of mutual information are the constraints that cut out realizable entanglement-entropy vectors. This is the genuinely-provable, finite-combinatorial face of holography -- the analogue of the 2D SU(N) exact solution for the Yang-Mills pillar.",
+      "relevance": "The Ryu-Takayanagi dictionary makes entanglement entropy of a boundary region equal to a minimal bulk surface; in the discrete bit-thread / graph model that minimal surface is a graph MIN-CUT. Min-cut = max-flow = entropy is information theory wearing a geometry hat. For at most four boundary regions the holographic entropy cone is cut out exactly by subadditivity + strong subadditivity + monogamy of mutual information (MMI). SA and SSA hold for ALL quantum states; MMI is the special inequality that distinguishes holographic (geometric) states -- so MMI carries the geometric content. This pillar proves the inequalities that follow from submodularity in-house and isolates MMI as the open brick.",
+      "diffRationale": "Hard but tractable -- unlike the continuum RT formula (minimal surfaces in AdS, which needs Riemannian / minimal-surface infrastructure absent from both Mathlib and the project), the DISCRETE cone is finite combinatorics on weighted graphs. SA and SSA are submodularity, provable now. MMI is the genuine multi-session content (Hayden-Headrick-Maloney; bit-thread proof Cui et al.); full graph realization of the cone is Bao-Nezami-Ooguri-Stoica-Sully-Walter.",
+      "ref": "Hayden-Headrick-Maloney (2011); Bao-Nezami-Ooguri-Stoica-Sully-Walter (2015); Cui-Hayden-He-Headrick-Stoica-Walter (2018)",
+      "url": "https://en.wikipedia.org/wiki/Holographic_principle",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Holographic principle (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Holographic_principle",
+          "type": "wiki"
+        },
+        {
+          "title": "Strong subadditivity of quantum entropy (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Strong_subadditivity_of_quantum_entropy",
+          "type": "wiki"
+        },
+        {
+          "title": "Hayden, Headrick, Maloney, Holographic mutual information is monogamous (2011)",
+          "url": "https://arxiv.org/abs/1107.2940",
+          "type": "paper"
+        },
+        {
+          "title": "Bao et al., The Holographic Entropy Cone (2015)",
+          "url": "https://arxiv.org/abs/1505.07839",
+          "type": "paper"
+        },
+        {
+          "title": "Cui et al., Bit Threads and Holographic Monogamy (2018)",
+          "url": "https://arxiv.org/abs/1808.05234",
+          "type": "paper"
+        },
+        {
+          "title": "Holographic Entropy Cone (PhysProof)",
+          "url": "https://physproof.thisness.us/",
+          "type": "dashboard"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",

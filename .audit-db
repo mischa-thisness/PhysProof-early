@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-19T19:57:56.791250",
+  "generated": "2026-06-20T15:54:18.656773",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 303,
+    "files_audited": 307,
     "files_with_findings": 8,
-    "files_clean": 295,
+    "files_clean": 299,
     "integrity_avg": 95
   },
   "findings": [
@@ -1464,6 +1464,15 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+      "id": "josephson_relation",
+      "label": "Flux Quantum Phi_0 = h/(2e) (derived)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
       "id": "tight_binding",
       "label": "Tight Binding",
@@ -1927,6 +1936,24 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/MandelstamTammConstant.lean",
+      "id": "mandelstam_tamm_constant",
+      "label": "Quantum Speed Limit Coefficients pi/2, 2/pi (derived)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "id": "pauli_algebra",
+      "label": "Pauli Matrix Algebra",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
       "id": "schrodinger",
       "label": "Schrodinger Eq.",
@@ -1987,7 +2014,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-06-19"
+      "auditDate": "2026-06-20"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1996,6 +2023,15 @@
       "phase": 6,
       "integrity": 100,
       "findings": 0
+    },
+    {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "id": "holographic_entropy_cone",
+      "label": "Holographic Entropy Cone",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
@@ -2091,7 +2127,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-06-19"
+      "auditDate": "2026-06-20"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

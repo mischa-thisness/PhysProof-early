@@ -6,7 +6,7 @@ difficulty: hard
 blocks:
 blockedBy: holographic_entropy, qd_density_operator
 desc: The discrete (graph min-cut / bit-thread) holographic entropy cone. Subadditivity, strong subadditivity, and monogamy of mutual information are the constraints that cut out realizable entanglement-entropy vectors. This is the genuinely-provable, finite-combinatorial face of holography -- the analogue of the 2D SU(N) exact solution for the Yang-Mills pillar.
-relevance: The Ryu-Takayanagi dictionary makes entanglement entropy of a boundary region equal to a minimal bulk surface; in the discrete bit-thread / graph model that minimal surface is a graph MIN-CUT. Min-cut = max-flow = entropy is information theory wearing a geometry hat. For at most four boundary regions the holographic entropy cone is cut out exactly by subadditivity + strong subadditivity + monogamy of mutual information (MMI). SA and SSA hold for ALL quantum states; MMI is the special inequality that distinguishes holographic (geometric) states -- so MMI carries the geometric content. This pillar proves the inequalities that follow from submodularity in-house and isolates MMI as the open brick.
+relevance: The Ryu-Takayanagi dictionary makes entanglement entropy of a boundary region equal to a minimal bulk surface; in the discrete bit-thread / graph model that minimal surface is a graph MIN-CUT. Min-cut = max-flow = entropy is information theory wearing a geometry hat. For at most four boundary regions the holographic entropy cone is cut out exactly by subadditivity + strong subadditivity + monogamy of mutual information (MMI). SA and SSA hold for ALL quantum states; MMI is the special inequality that distinguishes holographic (geometric) states -- so MMI carries the geometric content. This pillar proves the inequalities that follow from submodularity in-house (graph-cut submodularity, the geometry seed) and, as of session 677, also proves MMI-independence via the GHZ-4 witness, leaving full graph realization of the cone as the remaining build-out.
 diffRationale: Hard but tractable -- unlike the continuum RT formula (minimal surfaces in AdS, which needs Riemannian / minimal-surface infrastructure absent from both Mathlib and the project), the DISCRETE cone is finite combinatorics on weighted graphs. SA and SSA are submodularity, provable now. MMI is the genuine multi-session content (Hayden-Headrick-Maloney; bit-thread proof Cui et al.); full graph realization of the cone is Bao-Nezami-Ooguri-Stoica-Sully-Walter.
 ref: Hayden-Headrick-Maloney (2011); Bao-Nezami-Ooguri-Stoica-Sully-Walter (2015); Cui-Hayden-He-Headrick-Stoica-Walter (2018)
 url: https://en.wikipedia.org/wiki/Holographic_principle
@@ -34,11 +34,14 @@ violated by generic quantum states, so it carries the geometric content.
 This file builds the cone framework in-house, proves SA and SSA from
 submodularity, exhibits a genuine non-trivial witness (the product-state
 entropy vector S(X) = |X|, which is holographic), gives a real finite-graph
-cut function, and isolates the two open bricks: that the graph cut function is
-submodular (the geometry-to-inequality seed) and that MMI is independent of
-SA and SSA (the statement that MMI is genuinely extra content). It does NOT
-claim the Page curve or unitarity of evaporation -- both are open in physics
-and would be vacuous restatements; the honest deliverable is the cone.
+cut function, and (session 677) closes both of its original open bricks: the
+graph cut function IS submodular (the geometry-to-inequality seed, proved by
+per-ordered-pair edge counting) and MMI IS independent of SA and SSA (witnessed
+by the four-party GHZ entropy vector, which satisfies SA + SSA yet violates
+MMI -- so MMI is genuinely extra content). It does NOT claim the Page curve or
+unitarity of evaporation -- both are open in physics and would be vacuous
+restatements; the honest deliverable is the cone, now with both inequality
+seeds proved and the full graph realization of the cone left as build-out.
 -/
 /- REFERENCES
 PAPER: Hayden, Headrick, Maloney, "Holographic mutual information is monogamous", Phys. Rev. D 87 (2013) 046003
@@ -86,11 +89,15 @@ for the physics. The mathematical spine:
 * `cardModel` -- the product-state witness `S(X) = |X|`; proved holographic.
 * `cut`, `cut_nonneg`, `cut_empty` -- a real finite-graph cut function.
 
-Open bricks (honest `sorry`, in-house build targets, NOT vacuous):
+Closed bricks (session 677, both proved sorry-free):
 
-* `cut_submodular` -- the graph cut function is submodular (geometry seed).
-* `mmi_independent_of_sa_ssa` -- MMI is not implied by SA and SSA (MMI is the
-  genuine geometric content; this is the headline open brick).
+* `cut_submodular` -- the graph cut function is submodular (geometry seed): each
+  ordered edge contributes no more to `cut(X∪Y) + cut(X∩Y)` than to
+  `cut(X) + cut(Y)`, proved by lifting to a sum over all ordered vertex pairs.
+* `mmi_independent_of_sa_ssa` -- MMI is not implied by SA and SSA, witnessed by
+  the four-party GHZ entropy vector (`ghzModel`): it satisfies SA and SSA but
+  violates MMI at the disjoint singletons, so MMI carries genuine extra
+  (geometric) content.
 -/
 
 namespace PhysProof.Targets.HolographicEntropyCone
@@ -244,6 +251,20 @@ theorem cardModel_isHolographic (ι : Type*) [DecidableEq ι] :
     IsHolographic (cardModel ι) :=
   ⟨cardModel_submodular ι, cardModel_monogamy ι⟩
 
+/-- The product-state vector also satisfies the Araki-Lieb (triangle) bound
+`|S(A) - S(B)| ≤ S(A ∪ B)`: for cardinalities on disjoint regions this is
+`||A| - |B|| ≤ |A| + |B| = |A ∪ B|`. So `cardModel` lands on every face of the
+cone -- SA, SSA, MMI, and Araki-Lieb. -/
+theorem cardModel_arakiLieb (ι : Type*) [DecidableEq ι] : ArakiLieb (cardModel ι) := by
+  intro A B hAB
+  show |(A.card : ℝ) - (B.card : ℝ)| ≤ ((A ∪ B).card : ℝ)
+  rw [card_union_of_disjoint' hAB]
+  push_cast
+  have hA : (0 : ℝ) ≤ (A.card : ℝ) := by positivity
+  have hB : (0 : ℝ) ≤ (B.card : ℝ) := by positivity
+  rw [abs_le]
+  constructor <;> linarith
+
 /-! ## The geometry side: a finite-graph cut function
 
 In the bit-thread / Ryu-Takayanagi discrete model, a region's entropy is the
@@ -280,8 +301,58 @@ SSA. In-house build target -- not Mathlib-blocked, finite combinatorics.
 NOTE: documented open brick; do not discharge by weakening the statement. -/
 theorem cut_submodular (G : SimpleGraph V) [DecidableRel G.Adj] :
     Submodular (cut G) := by
-  -- TODO: edge double-counting / casework on endpoint membership.
-  sorry
+  -- Lift every cut to a sum over all *ordered vertex pairs*, folding the region
+  -- memberships into the summand so the four cut terms share one index set
+  -- (`univ ×ˢ univ`). Then submodularity is a pointwise fact per ordered pair.
+  have cutEq : ∀ S : Finset V, cut G S
+      = ∑ u, ∑ v, if u ∈ S ∧ v ∉ S then (if G.Adj u v then (1 : ℝ) else 0) else 0 := by
+    intro S
+    unfold cut
+    rw [← Fintype.sum_ite_mem S]
+    refine Finset.sum_congr rfl (fun u _ => ?_)
+    by_cases hu : u ∈ S
+    · simp only [hu, if_true, true_and, ← Finset.mem_compl]
+      rw [Fintype.sum_ite_mem Sᶜ]
+    · simp [hu]
+  intro X Y
+  rw [cutEq (X ∪ Y), cutEq (X ∩ Y), cutEq X, cutEq Y,
+      ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  refine Finset.sum_le_sum (fun u _ => ?_)
+  rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  refine Finset.sum_le_sum (fun v _ => ?_)
+  -- Per ordered pair `(u, v)`: the indicator of "crosses the boundary of `S`"
+  -- is submodular in `S`, and the edge weight is nonnegative. Casework on which
+  -- of `X`, `Y` each endpoint lands in collapses all the `if`s.
+  have hw : (0 : ℝ) ≤ if G.Adj u v then (1 : ℝ) else 0 := by split_ifs <;> norm_num
+  by_cases hux : u ∈ X <;> by_cases huy : u ∈ Y <;>
+    by_cases hvx : v ∈ X <;> by_cases hvy : v ∈ Y <;>
+    simp [hux, huy, hvx, hvy] <;> linarith [hw]
+
+/-- The graph cut function packaged as an `EntropyVector`: it is nonnegative and
+vanishes on the empty region (`cut_nonneg`, `cut_empty`) and -- by
+`cut_submodular` -- submodular. This makes the geometry side of the dictionary
+literal: a finite-graph min-cut **is** an entropy vector. -/
+noncomputable def cutEntropyVector (G : SimpleGraph V) [DecidableRel G.Adj] :
+    EntropyVector V where
+  S := cut G
+  nonneg := cut_nonneg G
+  empty := cut_empty G
+
+/-- **The payoff of `cut_submodular`.** The graph-cut entropy vector satisfies
+subadditivity -- the region entropies of a discrete bit-thread / min-cut model
+obey `S(A∪B) ≤ S(A) + S(B)`, inherited directly from cut submodularity. -/
+theorem cutEntropyVector_subadditivity (G : SimpleGraph V) [DecidableRel G.Adj] :
+    Subadditivity (cutEntropyVector G) :=
+  subadditivity_of_submodular (cutEntropyVector G) (cut_submodular G)
+
+/-- **The payoff of `cut_submodular`, continued.** The graph-cut entropy vector
+satisfies strong subadditivity `S(A∪B∪C) + S(B) ≤ S(A∪B) + S(B∪C)`, again
+inherited from cut submodularity via the in-house bridge. Together with
+`cutEntropyVector_subadditivity` this is the discrete Ryu-Takayanagi statement:
+min-cut region entropies live on the SA + SSA face of the entropy cone. -/
+theorem cutEntropyVector_strongSubadditivity (G : SimpleGraph V) [DecidableRel G.Adj] :
+    StrongSubadditivity (cutEntropyVector G) :=
+  strongSubadditivity_of_submodular (cutEntropyVector G) (cut_submodular G)
 
 end GraphMinCut
 
@@ -295,18 +366,59 @@ both yet violating MMI. This is why MMI carries the geometric content and is
 the real multi-session target (Hayden-Headrick-Maloney; bit-thread proof
 Cui et al.). -/
 
-/-- **OPEN BRICK 2 (MMI is the content).** Monogamy of mutual information is
-not implied by subadditivity and strong subadditivity: some four-region
-entropy vector satisfies SA and SSA but violates MMI. (A generic, non-graph
-entropy vector witnesses this; e.g. a four-party state outside the holographic
-cone.) In-house build target.
-NOTE: documented open brick; do not discharge by weakening the statement. -/
+/-- The four-party GHZ entropy function: `S(X) = 0` exactly when `X` is empty or
+the whole system (the GHZ state is pure, so it and its complement carry no
+entropy), and `S(X) = 1` otherwise. This is the entropy vector of
+`(|0000⟩ + |1111⟩)/√2`, a genuine quantum state — hence it satisfies SA and SSA
+— that lies **outside** the holographic cone, so it violates MMI. -/
+def ghzS (X : Finset (Fin 4)) : ℕ := if X = ∅ ∨ X = Finset.univ then 0 else 1
+
+/-- The GHZ-4 entropy vector as an `EntropyVector`. -/
+def ghzModel : EntropyVector (Fin 4) where
+  S := fun X => (ghzS X : ℝ)
+  nonneg := fun X => by positivity
+  empty := by simp [ghzS]
+
+@[simp] private theorem ghzModel_S (X : Finset (Fin 4)) :
+    ghzModel.S X = (ghzS X : ℝ) := rfl
+
+/-- **OPEN BRICK 2 (MMI is the content)** — now closed by a concrete witness.
+Monogamy of mutual information is not implied by subadditivity and strong
+subadditivity: the four-party GHZ entropy vector satisfies SA and SSA but
+violates MMI (at the disjoint singletons `{0}, {1}, {2}`, MMI would demand
+`1+1+1+1 ≤ 1+1+1`). This is exactly why MMI carries the geometric content of
+the holographic cone — it is genuinely extra (Hayden-Headrick-Maloney). -/
 theorem mmi_independent_of_sa_ssa :
     ∃ E : EntropyVector (Fin 4),
       Subadditivity E ∧ StrongSubadditivity E ∧ ¬ MonogamyMI E := by
-  -- TODO: exhibit a concrete four-region vector (e.g. perfect-tensor / random
-  -- stabilizer entropies) satisfying SA + SSA but failing MMI.
-  sorry
+  -- The GHZ-4 vector. SA and SSA are finite facts over `Finset (Fin 4)` (checked
+  -- at the ℕ level, then cast); MMI fails at the three disjoint singletons.
+  refine ⟨ghzModel, ?_, ?_, ?_⟩
+  · -- Subadditivity
+    intro A B _
+    simp only [ghzModel_S]
+    have hN : ∀ A B : Finset (Fin 4), Disjoint A B → ghzS (A ∪ B) ≤ ghzS A + ghzS B := by
+      decide
+    exact_mod_cast hN A B ‹_›
+  · -- Strong subadditivity
+    intro A B C _ _ _
+    simp only [ghzModel_S]
+    have hN : ∀ A B C : Finset (Fin 4), Disjoint A B → Disjoint B C → Disjoint A C →
+        ghzS (A ∪ B ∪ C) + ghzS B ≤ ghzS (A ∪ B) + ghzS (B ∪ C) := by
+      decide
+    exact_mod_cast hN A B C ‹_› ‹_› ‹_›
+  · -- MMI fails at the disjoint singletons {0}, {1}, {2}
+    intro hmmi
+    have h := hmmi {0} {1} {2} (by decide) (by decide) (by decide)
+    have e0 : ghzS ({0} : Finset (Fin 4)) = 1 := by decide
+    have e1 : ghzS ({1} : Finset (Fin 4)) = 1 := by decide
+    have e2 : ghzS ({2} : Finset (Fin 4)) = 1 := by decide
+    have e012 : ghzS (({0} : Finset (Fin 4)) ∪ {1} ∪ {2}) = 1 := by decide
+    have e01 : ghzS (({0} : Finset (Fin 4)) ∪ {1}) = 1 := by decide
+    have e02 : ghzS (({0} : Finset (Fin 4)) ∪ {2}) = 1 := by decide
+    have e12 : ghzS (({1} : Finset (Fin 4)) ∪ {2}) = 1 := by decide
+    simp only [ghzModel_S, e0, e1, e2, e012, e01, e02, e12, Nat.cast_one] at h
+    norm_num at h
 
 /-! ## Sanity checks (the proved face is genuine and instantiates) -/
 
@@ -319,6 +431,11 @@ assert_no_sorry cardModel_monogamy
 assert_no_sorry cardModel_isHolographic
 assert_no_sorry cut_nonneg
 assert_no_sorry cut_empty
+assert_no_sorry cardModel_arakiLieb
+assert_no_sorry cut_submodular
+assert_no_sorry cutEntropyVector_subadditivity
+assert_no_sorry cutEntropyVector_strongSubadditivity
+assert_no_sorry mmi_independent_of_sa_ssa
 
 #check (cardModel_isHolographic (Fin 3) : IsHolographic (cardModel (Fin 3)))
 

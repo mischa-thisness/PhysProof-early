@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T09:48:55.640195",
+  "generated": "2026-06-20T15:54:17.839799",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -37536,6 +37536,174 @@
       "kind": "theorem",
       "signature": "theorem entanglement_is_geometry_unconditional : \u2203 (S_ent dist : \u211d), 0 \u2264 S_ent \u2227 0 \u2264 dist \u2227 (S_ent = 0 \u2192 dist = 0)",
       "hash": "91116855422e4cc7"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::EntropyVector": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 103,
+      "name": "EntropyVector",
+      "kind": "structure",
+      "signature": "structure EntropyVector (\u03b9 : Type*) [DecidableEq \u03b9] where /",
+      "hash": "b2d823ba831ad30e"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::mutualInfo": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 112,
+      "name": "mutualInfo",
+      "kind": "def",
+      "signature": "def mutualInfo (E : EntropyVector \u03b9) (A B : Finset \u03b9) : \u211d := E.S A + E.S B - E.S (A \u222a B) /",
+      "hash": "6865cedce3ed1779"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::Submodular": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 117,
+      "name": "Submodular",
+      "kind": "def",
+      "signature": "def Submodular (f : Finset \u03b9 \u2192 \u211d) : Prop := \u2200 X Y, f (X \u222a Y) + f (X \u2229 Y) \u2264 f X + f Y /",
+      "hash": "0c8a5c3273121e0f"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::Subadditivity": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 122,
+      "name": "Subadditivity",
+      "kind": "def",
+      "signature": "def Subadditivity (E : EntropyVector \u03b9) : Prop := \u2200 A B, Disjoint A B \u2192 E.S (A \u222a B) \u2264 E.S A + E.S B /",
+      "hash": "33c3696001d72245"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::StrongSubadditivity": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 127,
+      "name": "StrongSubadditivity",
+      "kind": "def",
+      "signature": "def StrongSubadditivity (E : EntropyVector \u03b9) : Prop := \u2200 A B C, Disjoint A B \u2192 Disjoint B C \u2192 Disjoint A C \u2192 E.S (A \u222a B \u222a C) + E.S B \u2264 E.S (A \u222a B) + E.S (B \u222a C) /",
+      "hash": "ce403794b7814928"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::ArakiLieb": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 132,
+      "name": "ArakiLieb",
+      "kind": "def",
+      "signature": "def ArakiLieb (E : EntropyVector \u03b9) : Prop := \u2200 A B, Disjoint A B \u2192 |E.S A - E.S B| \u2264 E.S (A \u222a B) /",
+      "hash": "04aa607002b1c270"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::MonogamyMI": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 140,
+      "name": "MonogamyMI",
+      "kind": "def",
+      "signature": "def MonogamyMI (E : EntropyVector \u03b9) : Prop := \u2200 A B C, Disjoint A B \u2192 Disjoint B C \u2192 Disjoint A C \u2192 E.S A + E.S B + E.S C + E.S (A \u222a B \u222a C) \u2264 E.S (A \u222a B) + E.S (A \u222a C) + E.S (B \u222a C) /",
+      "hash": "a04194e0c11ca8a0"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::IsHolographic": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 148,
+      "name": "IsHolographic",
+      "kind": "def",
+      "signature": "def IsHolographic (E : EntropyVector \u03b9) : Prop := Submodular E.S \u2227 MonogamyMI E /-! ## The bridge: submodularity gives subadditivity and strong subadditivity -/ /",
+      "hash": "8593a67c34703790"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::subadditivity_of_submodular": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 155,
+      "name": "subadditivity_of_submodular",
+      "kind": "theorem",
+      "signature": "theorem subadditivity_of_submodular (E : EntropyVector \u03b9) (h : Submodular E.S) : Subadditivity E",
+      "hash": "7aa13f8ff1c664be"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::strongSubadditivity_of_submodular": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 165,
+      "name": "strongSubadditivity_of_submodular",
+      "kind": "theorem",
+      "signature": "theorem strongSubadditivity_of_submodular (E : EntropyVector \u03b9) (h : Submodular E.S) : StrongSubadditivity E",
+      "hash": "f22372f43b09cca2"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::subadditivity_and_ssa_of_isHolographic": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 188,
+      "name": "subadditivity_and_ssa_of_isHolographic",
+      "kind": "theorem",
+      "signature": "theorem subadditivity_and_ssa_of_isHolographic (E : EntropyVector \u03b9) (h : IsHolographic E) : Subadditivity E \u2227 StrongSubadditivity E",
+      "hash": "ba43bf10d09c685c"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::cardModel": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 200,
+      "name": "cardModel",
+      "kind": "def",
+      "signature": "def cardModel (\u03b9 : Type*) [DecidableEq \u03b9] : EntropyVector \u03b9 where S",
+      "hash": "5f059f4446718a0f"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::card_union_of_disjoint'": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 206,
+      "name": "card_union_of_disjoint'",
+      "kind": "theorem",
+      "signature": "private theorem card_union_of_disjoint' {s t : Finset \u03b9} (h : Disjoint s t) : (s \u222a t).card = s.card + t.card",
+      "hash": "102a7a098533caba"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::cardModel_submodular": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 214,
+      "name": "cardModel_submodular",
+      "kind": "theorem",
+      "signature": "theorem cardModel_submodular (\u03b9 : Type*) [DecidableEq \u03b9] : Submodular (cardModel \u03b9).S",
+      "hash": "ac7776961463495e"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::cardModel_monogamy": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 224,
+      "name": "cardModel_monogamy",
+      "kind": "theorem",
+      "signature": "theorem cardModel_monogamy (\u03b9 : Type*) [DecidableEq \u03b9] : MonogamyMI (cardModel \u03b9)",
+      "hash": "bb797eb59139bdbb"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::cardModel_isHolographic": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 243,
+      "name": "cardModel_isHolographic",
+      "kind": "theorem",
+      "signature": "theorem cardModel_isHolographic (\u03b9 : Type*) [DecidableEq \u03b9] : IsHolographic (cardModel \u03b9)",
+      "hash": "faf68e8d01f47102"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::cut": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 261,
+      "name": "cut",
+      "kind": "def",
+      "signature": "noncomputable def cut (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) : \u211d := \u2211 u \u2208 S, \u2211 v \u2208 S\u1d9c, if G.Adj u v then (1 : \u211d) else 0 /",
+      "hash": "b071e532ab982878"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::cut_nonneg": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 265,
+      "name": "cut_nonneg",
+      "kind": "theorem",
+      "signature": "theorem cut_nonneg (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) : 0 \u2264 cut G S",
+      "hash": "88d2e900d47ba1f5"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::cut_empty": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 272,
+      "name": "cut_empty",
+      "kind": "theorem",
+      "signature": "theorem cut_empty (G : SimpleGraph V) [DecidableRel G.Adj] : cut G \u2205 = 0 := by unfold cut; simp /",
+      "hash": "335b3cecfceed41b"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::cut_submodular": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 281,
+      "name": "cut_submodular",
+      "kind": "theorem",
+      "signature": "theorem cut_submodular (G : SimpleGraph V) [DecidableRel G.Adj] : Submodular (cut G)",
+      "hash": "0781be4874f1c963"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::mmi_independent_of_sa_ssa": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 304,
+      "name": "mmi_independent_of_sa_ssa",
+      "kind": "theorem",
+      "signature": "theorem mmi_independent_of_sa_ssa : \u2203 E : EntropyVector (Fin 4), Subadditivity E \u2227 StrongSubadditivity E \u2227 \u00ac MonogamyMI E",
+      "hash": "db406959048f2f44"
     },
     "PhysProof/Targets/ItFromBitBridge.lean::FiniteSpectrumEmbedsInSpectrum": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",

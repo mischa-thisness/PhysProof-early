@@ -1,15 +1,44 @@
 {
-  "added": [],
-  "deltas": [],
+  "added": [
+    {
+      "difficulty": "unknown",
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "name": "theorem cut_submodular",
+      "priority_score": 0,
+      "status": "open"
+    },
+    {
+      "difficulty": "unknown",
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "name": "theorem mmi_independent_of_sa_ssa",
+      "priority_score": 0,
+      "status": "open"
+    }
+  ],
+  "deltas": [
+    {
+      "difficulty_changed": true,
+      "difficulty_now": "medium",
+      "difficulty_was": "trivial",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "kind": "harder",
+      "name": "theorem self_verification_chain",
+      "priority_score": 0,
+      "source": "unknown",
+      "status_changed": false,
+      "status_now": "open",
+      "status_was": "open"
+    }
+  ],
   "dropped": [],
   "first_run": false,
-  "generated": "2026-06-20T01:58:21Z",
+  "generated": "2026-06-20T21:54:43Z",
   "summary": {
-    "added": 0,
+    "added": 2,
     "clarified": 0,
     "dropped": 0,
     "easier": 0,
-    "harder": 0,
+    "harder": 1,
     "status": 0
   }
 }

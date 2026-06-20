@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-19T20:53:53.841358",
+  "generated": "2026-06-20T16:35:18.970916",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -11710,6 +11710,53 @@
       ],
       "narrative": "The holographic principle -- that information in a region scales with boundary area, not\nvolume -- is the deepest known constraint on spacetime information content. This file\nformalizes three convergent formulations: the Ryu-Takayanagi formula S(A) = Area(gamma_A)/4G\ngiving entanglement entropy from minimal bulk surfaces in AdS/CFT; Bousso's covariant\nentropy bound generalizing Bekenstein to arbitrary light-sheets in any spacetime; and\nCasini's derivation of the Bekenstein bound purely from positivity of relative entropy.\nAll three point to the same conclusion: bulk spacetime geometry is redundant and can be\nreconstructed from boundary data. The file proves RT non-negativity and subadditivity\nfrom the definitions and states the deeper results as typed placeholders."
     },
+    "PhysProof/Targets/HolographicEntropyCone.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Hayden, Headrick, Maloney, \"Holographic mutual information is monogamous\", Phys. Rev. D 87 (2013) 046003",
+          "url": "https://arxiv.org/abs/1107.2940",
+          "doi": "10.1103/PhysRevD.87.046003",
+          "arxiv": "1107.2940",
+          "abstract": null,
+          "cited_by": 400,
+          "open_access": null,
+          "description": "Monogamy of mutual information (MMI) -- the holographic-specific inequality beyond SA and SSA",
+          "urls": [
+            "https://arxiv.org/abs/1107.2940"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Bao, Nezami, Ooguri, Stoica, Sully, Walter, \"The Holographic Entropy Cone\", JHEP 09 (2015) 130",
+          "url": "https://arxiv.org/abs/1505.07839",
+          "doi": "10.1007/JHEP09(2015)130",
+          "arxiv": "1505.07839",
+          "abstract": null,
+          "cited_by": 350,
+          "open_access": null,
+          "description": "The cone for n regions; for n <= 4 it is exactly SA + SSA + MMI, realized by graph min-cut models",
+          "urls": [
+            "https://arxiv.org/abs/1505.07839"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Cui, Hayden, He, Headrick, Stoica, Walter, \"Bit Threads and Holographic Monogamy\", Commun. Math. Phys. 376 (2019) 609",
+          "url": "https://arxiv.org/abs/1808.05234",
+          "doi": "10.1007/s00220-019-03510-8",
+          "arxiv": "1808.05234",
+          "abstract": null,
+          "cited_by": 120,
+          "open_access": null,
+          "description": "Max-flow / min-cut (bit-thread) proof of MMI -- the combinatorial route this pillar targets",
+          "urls": [
+            "https://arxiv.org/abs/1808.05234"
+          ]
+        }
+      ],
+      "narrative": "The holographic entropy cone is the set of entanglement-entropy vectors that\na holographic (geometric) state can produce. In the discrete Ryu-Takayanagi /\nbit-thread picture each region's entropy is a graph MIN-CUT, and the cone is\ncut out -- for at most four boundary regions -- by exactly three families of\nlinear inequalities: subadditivity (SA), strong subadditivity (SSA), and\nmonogamy of mutual information (MMI). SA and SSA hold for every quantum state\nand both follow from a single structural fact: the entropy is a submodular\nset function. MMI is special: it holds for holographic states and can be\nviolated by generic quantum states, so it carries the geometric content.\nThis file builds the cone framework in-house, proves SA and SSA from\nsubmodularity, exhibits a genuine non-trivial witness (the product-state\nentropy vector S(X) = |X|, which is holographic), gives a real finite-graph\ncut function, and (session 677) closes both of its original open bricks: the\ngraph cut function IS submodular (the geometry-to-inequality seed, proved by\nper-ordered-pair edge counting) and MMI IS independent of SA and SSA (witnessed\nby the four-party GHZ entropy vector, which satisfies SA + SSA yet violates\nMMI -- so MMI is genuinely extra content). It does NOT claim the Page curve or\nunitarity of evaporation -- both are open in physics and would be vacuous\nrestatements; the honest deliverable is the cone, now with both inequality\nseeds proved and the full graph realization of the cone left as build-out."
+    },
     "PhysProof/Targets/ItFromBitBridge.lean": {
       "references": [
         {
@@ -16439,11 +16486,11 @@
     }
   },
   "stats": {
-    "files_with_references": 232,
-    "files_with_narratives": 276,
-    "total_entries": 1084,
+    "files_with_references": 233,
+    "files_with_narratives": 277,
+    "total_entries": 1087,
     "by_type": {
-      "PAPER": 894,
+      "PAPER": 897,
       "TEXTBOOK": 180,
       "EXPERIMENT": 3,
       "OPEN": 7

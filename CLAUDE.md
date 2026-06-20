@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-20T09:49:32-06:00 -->
+<!-- Last updated: 2026-06-20T16:35:56-06:00 -->
 
 ## Current Project State
 
@@ -326,8 +326,7 @@ Build not verified at session end (.lean files changed after the last verified c
 
 ### Sorry Stats
 - Open: 12
-- Done: 677 (genuine proofs, provenance-verified)
-- Done (historical): 811 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
+- Done: 813 (genuine proofs, provenance-verified)
 - Vacuous: 1 (trivial/True — not real proofs)
 - Ready: 12
 - Blocked: 0
@@ -348,14 +347,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       676 sessions
+       677 sessions
 
 ### Next Priority
-- **Pass 4 (Arc 2 continuation):** the next M-tier fast wins per roadmap §6 —
-  `Pauli.lean` (X/Y/Z + Bell singlet + GHZ over `TensorProduct`, unlocks
-  Mermin/GHZ + superdense), MT-from-Robertson as the *real* inequality (general
-  Ehrenfest + fidelity ODE, the open companion to this session's constant), and
-  `JosephsonRelation`'s AC relation `V = (ℏ/2e)dφ/dt` (needs a phase ODE).
-- **The all-`k` sharper rate** `g_k ≤ √(2/(b₀·k + 2·g₀⁻²))` (valid at `k=0`, same
-  O-class, no guard) — one `le_div_iff₀` away if a consumer wants the `k=0` point.
+- **The attackable pool is dry; the honest next moves are construction, not
+  closure.** Three real directions: (a) full **graph realization of the n≤4
+  cone** (Bao et al. 2015) — the forward build-out of *this* pillar; (b) the
+  charter QFT blockers (Stone bridge for `cpt`, in-house `WickRotation` for
+  `Wightman→OS`); (c) continue the asserted→derived validation payoff vein, which
+  has a per-session landing rate.
+- **Do NOT re-swing the 12 open markers/blockers as one-session targets.** The 5
+  SheafOfSorries companions need the axiom-schema replaced by a definitional Prop
 - …(truncated — see latest journal)
