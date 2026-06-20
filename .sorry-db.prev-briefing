@@ -1,19 +1,19 @@
 {
-  "generated": "2026-06-20T15:54:17.419714",
+  "generated": "2026-06-20T16:54:14.053950",
   "stats": {
-    "total": 14,
-    "total_sorry_tokens": 14,
-    "done": 677,
-    "done_historical": 811,
+    "total": 12,
+    "total_sorry_tokens": 12,
+    "done": 679,
+    "done_historical": 813,
     "provenance_census": {
-      "present": 678,
+      "present": 680,
       "axiomatized": 5,
       "vanished": 106,
       "missing": 23,
       "unverifiable": 0
     },
     "vacuous": 1,
-    "ready": 14,
+    "ready": 12,
     "blocked": 0,
     "stuck": 0,
     "permanent": 11,
@@ -56,10 +56,10 @@
         "done_tokens": 10
       },
       "6": {
-        "open": 3,
-        "done": 75,
-        "open_tokens": 3,
-        "done_tokens": 75
+        "open": 1,
+        "done": 77,
+        "open_tokens": 1,
+        "done_tokens": 77
       },
       "7": {
         "open": 0,
@@ -14312,7 +14312,7 @@
       "kind": "theorem",
       "decl_name": "H0_global_sections_unconditional",
       "status": "open",
-      "difficulty": "trivial",
+      "difficulty": "medium",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -14323,9 +14323,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 1,
-      "last_attempt": "2026-05-24T09:20:41.534750",
-      "last_attempt_notes": "[fail] POSTMORTEM: structural analysis (Nonempty-of-opaque-axiom pattern): The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
+      "attempts": 2,
+      "last_attempt": "2026-06-20T16:34:59.857787",
+      "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine attempt: replaced sorry with `constructor`, which reduces `Nonempty (H0_global_sections_axiom G classify)` to the goal `H0_global_sections_axiom G classify` \u2014 an opaque axiom-schema (`axiom \u2026 : Prop`, no body, no intro rule). Build fails with unsolved goals (SheafOfSorries.lean:174:54). Confirms the s647 UNDISCHARGEABLE-AS-TYPED diagnosis: no tactic can inhabit an uninterpreted Prop without introducing a new axiom (s579 AVOID pattern). Honest closure = replace the axiom-schema with a definitional Prop from the named in-house build target (PhysProof/CategoryTheory/AlexandrovSheaf.lean ~800 LOC / CechSetCohomology.lean ~1200 LOC, charter Tier 4). Reverted to sorry; marker preserved.",
       "tags": [
         "honest-unconditional"
       ],
@@ -14345,6 +14345,13 @@
           "result": "fail",
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.534750"
+        },
+        {
+          "session": 677,
+          "strategy": "direct:constructor-on-Nonempty-of-opaque-axiom-schema",
+          "result": "fail",
+          "reason": "Genuine attempt: replaced sorry with `constructor`, which reduces `Nonempty (H0_global_sections_axiom G classify)` to the goal `H0_global_sections_axiom G classify` \u2014 an opaque axiom-schema (`axiom \u2026 : Prop`, no body, no intro rule). Build fails with unsolved goals (SheafOfSorries.lean:174:54). Confirms the s647 UNDISCHARGEABLE-AS-TYPED diagnosis: no tactic can inhabit an uninterpreted Prop without introducing a new axiom (s579 AVOID pattern). Honest closure = replace the axiom-schema with a definitional Prop from the named in-house build target (PhysProof/CategoryTheory/AlexandrovSheaf.lean ~800 LOC / CechSetCohomology.lean ~1200 LOC, charter Tier 4). Reverted to sorry; marker preserved.",
+          "timestamp": "2026-06-20T16:34:59.857787"
         }
       ],
       "proof_kind": "open"
@@ -32947,13 +32954,13 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropyCone.lean",
-      "line": 281,
+      "line": 302,
       "name": "theorem cut_submodular",
       "kind": "theorem",
       "decl_name": "cut_submodular",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The empty region has no cut.",
       "strategy": "",
       "reference": "",
@@ -32963,9 +32970,9 @@
         "qd_density_operator"
       ],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-06-20T16:07:33.874765",
+      "last_attempt_notes": "[success] direct:lift-to-univ-double-sum + sum_add_distrib + sum_le_sum + per-pair 16-case sweep: Proved sorry-free (assert_no_sorry passes). cutEq lifts sum_{u\u2208S}sum_{v\u2208S\u1d9c}[Adj] to sum over univ\u00d7univ with membership folded in via Fintype.sum_ite_mem; sum_add_distrib combines the 4 cut terms; Finset.sum_le_sum reduces to per-ordered-pair indicator submodularity; by_cases on 4 memberships + 0\u2264weight closes. Clean build, no unused-arg warnings.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -32976,17 +32983,36 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine",
+      "attempt_history": [
+        {
+          "session": 677,
+          "strategy": "verification:per-edge-16-case-submodularity-confirmed-TRUE",
+          "result": "partial",
+          "reason": "Statement-verified: graph cut is the canonical submodular function; per-edge boolean inequality [(a\u2228b)\u2227\u00ac(c\u2228d)]+[(a\u2227b)\u2227\u00ac(c\u2227d)] \u2264 [a\u2227\u00acc]+[b\u2227\u00acd] holds in all 16 cases. Not vacuous, not false. Proceeding to lift-to-univ + sum_le_sum proof.",
+          "timestamp": "2026-06-20T15:59:08.015594"
+        },
+        {
+          "session": 677,
+          "strategy": "direct:lift-to-univ-double-sum + sum_add_distrib + sum_le_sum + per-pair 16-case sweep",
+          "result": "success",
+          "reason": "Proved sorry-free (assert_no_sorry passes). cutEq lifts sum_{u\u2208S}sum_{v\u2208S\u1d9c}[Adj] to sum over univ\u00d7univ with membership folded in via Fintype.sum_ite_mem; sum_add_distrib combines the 4 cut terms; Finset.sum_le_sum reduces to per-ordered-pair indicator submodularity; by_cases on 4 memberships + 0\u2264weight closes. Clean build, no unused-arg warnings.",
+          "timestamp": "2026-06-20T16:07:33.874765"
+        }
+      ],
+      "last_attempt_session": 677,
+      "last_real_attempt_session": 677,
+      "provenance": "present"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropyCone.lean",
-      "line": 304,
+      "line": 391,
       "name": "theorem mmi_independent_of_sa_ssa",
       "kind": "theorem",
       "decl_name": "mmi_independent_of_sa_ssa",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**OPEN BRICK 2 (MMI is the content).** Monogamy of mutual information is not implied by subadditivity and strong subadditivity: some four-region entropy vector satisfies SA and SSA but violates MMI. (",
       "strategy": "",
       "reference": "",
@@ -32996,9 +33022,9 @@
         "qd_density_operator"
       ],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-06-20T16:15:27.559280",
+      "last_attempt_notes": "[success] direct:GHZ-4-witness + decide-\u2115-shadow + exact_mod_cast: Proved sorry-free & axiom-clean [propext,Classical.choice,Quot.sound]. Witness ghzModel (GHZ-4 entropy: 0 on \u2205/univ, 1 else). SA & SSA proved by decide on the \u2115-valued ghzS over all Finset(Fin 4) (dis)joint tuples, cast via exact_mod_cast. \u00acMMI by specializing to disjoint singletons {0},{1},{2}: MMI would force 4\u22643. assert_no_sorry passes.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -33009,7 +33035,26 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine",
+      "attempt_history": [
+        {
+          "session": 677,
+          "strategy": "verification:GHZ-4-witness-construction-confirmed",
+          "result": "partial",
+          "reason": "Statement TRUE & non-vacuous. Witness: ghzS X = if X\u2208{\u2205,univ} then 0 else 1 (GHZ-4 pure state). Violates MMI at {0},{1},{2} (4\u22643 false). SA/SSA hold by finite case-check over Finset(Fin 4). Implementing via decide at \u2115 level + cast.",
+          "timestamp": "2026-06-20T16:11:13.642185"
+        },
+        {
+          "session": 677,
+          "strategy": "direct:GHZ-4-witness + decide-\u2115-shadow + exact_mod_cast",
+          "result": "success",
+          "reason": "Proved sorry-free & axiom-clean [propext,Classical.choice,Quot.sound]. Witness ghzModel (GHZ-4 entropy: 0 on \u2205/univ, 1 else). SA & SSA proved by decide on the \u2115-valued ghzS over all Finset(Fin 4) (dis)joint tuples, cast via exact_mod_cast. \u00acMMI by specializing to disjoint singletons {0},{1},{2}: MMI would force 4\u22643. assert_no_sorry passes.",
+          "timestamp": "2026-06-20T16:15:27.559280"
+        }
+      ],
+      "last_attempt_session": 677,
+      "last_real_attempt_session": 677,
+      "provenance": "present"
     },
     {
       "attempt_history": [
@@ -47841,7 +47886,7 @@
         "qd_density_operator"
       ],
       "desc": "The discrete (graph min-cut / bit-thread) holographic entropy cone. Subadditivity, strong subadditivity, and monogamy of mutual information are the constraints that cut out realizable entanglement-entropy vectors. This is the genuinely-provable, finite-combinatorial face of holography -- the analogue of the 2D SU(N) exact solution for the Yang-Mills pillar.",
-      "relevance": "The Ryu-Takayanagi dictionary makes entanglement entropy of a boundary region equal to a minimal bulk surface; in the discrete bit-thread / graph model that minimal surface is a graph MIN-CUT. Min-cut = max-flow = entropy is information theory wearing a geometry hat. For at most four boundary regions the holographic entropy cone is cut out exactly by subadditivity + strong subadditivity + monogamy of mutual information (MMI). SA and SSA hold for ALL quantum states; MMI is the special inequality that distinguishes holographic (geometric) states -- so MMI carries the geometric content. This pillar proves the inequalities that follow from submodularity in-house and isolates MMI as the open brick.",
+      "relevance": "The Ryu-Takayanagi dictionary makes entanglement entropy of a boundary region equal to a minimal bulk surface; in the discrete bit-thread / graph model that minimal surface is a graph MIN-CUT. Min-cut = max-flow = entropy is information theory wearing a geometry hat. For at most four boundary regions the holographic entropy cone is cut out exactly by subadditivity + strong subadditivity + monogamy of mutual information (MMI). SA and SSA hold for ALL quantum states; MMI is the special inequality that distinguishes holographic (geometric) states -- so MMI carries the geometric content. This pillar proves the inequalities that follow from submodularity in-house (graph-cut submodularity, the geometry seed) and, as of session 677, also proves MMI-independence via the GHZ-4 witness, leaving full graph realization of the cone as the remaining build-out.",
       "diffRationale": "Hard but tractable -- unlike the continuum RT formula (minimal surfaces in AdS, which needs Riemannian / minimal-surface infrastructure absent from both Mathlib and the project), the DISCRETE cone is finite combinatorics on weighted graphs. SA and SSA are submodularity, provable now. MMI is the genuine multi-session content (Hayden-Headrick-Maloney; bit-thread proof Cui et al.); full graph realization of the cone is Bao-Nezami-Ooguri-Stoica-Sully-Walter.",
       "ref": "Hayden-Headrick-Maloney (2011); Bao-Nezami-Ooguri-Stoica-Sully-Walter (2015); Cui-Hayden-He-Headrick-Stoica-Walter (2018)",
       "url": "https://en.wikipedia.org/wiki/Holographic_principle",
@@ -47881,8 +47926,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 2
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",

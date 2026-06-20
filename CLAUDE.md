@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-20T16:48:25-06:00 -->
+<!-- Last updated: 2026-06-20T17:12:21-06:00 -->
 
 ## Current Project State
 
@@ -348,15 +348,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       677 sessions
+       678 sessions
 
 ### Next Priority
-- **The attackable pool is dry; the honest next moves are construction, not
-  closure.** Three real directions: (a) full **graph realization of the n≤4
-  cone** (Bao et al. 2015) — the forward build-out of *this* pillar; (b) the
-  charter QFT blockers (Stone bridge for `cpt`, in-house `WickRotation` for
-  `Wightman→OS`); (c) continue the asserted→derived validation payoff vein, which
-  has a per-session landing rate.
-- **Do NOT re-swing the 12 open markers/blockers as one-session targets.** The 5
-  SheafOfSorries companions need the axiom-schema replaced by a definitional Prop
+- **The pool is dry of one-session honest closes; the honest road is
+  construction.** Three directions: (a) full **graph realization of the n ≤ 4
+  cone** (Bao et al. 2015) — the forward build-out of this pillar; (b) the
+  asserted→derived **validation-derivation vein** (s676 pass-4 carry-forward:
+  Pauli GHZ/Bell over `TensorProduct`, MT-from-Robertson, AC-Josephson), which has
+  a per-session landing rate; (c) charter QFT bridges (Stone for `cpt`,
+  `WickRotation` for `Wightman→OS`).
+- **Do NOT fake the SheafOfSorries markers.** They need the opaque axiom-schema
 - …(truncated — see latest journal)

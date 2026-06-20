@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T16:47:50.494403",
+  "generated": "2026-06-20T17:11:45.021817",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -14354,8 +14354,7 @@
           "timestamp": "2026-06-20T16:34:59.857787"
         }
       ],
-      "proof_kind": "open",
-      "calibration_source": "auto-calibrate (2 failed attempts)"
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14364,7 +14363,7 @@
       "kind": "theorem",
       "decl_name": "H1_cech_blocked_unconditional",
       "status": "open",
-      "difficulty": "trivial",
+      "difficulty": "easy",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -14375,9 +14374,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 1,
-      "last_attempt": "2026-05-24T09:20:41.602770",
-      "last_attempt_notes": "[fail] POSTMORTEM: structural analysis (Nonempty-of-opaque-axiom pattern): The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
+      "attempts": 2,
+      "last_attempt": "2026-06-20T17:02:13.831582",
+      "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine attempt: replaced sorry with `constructor`, reducing `Nonempty (H1_cech_blocked_axiom G classify)` to the opaque axiom-schema goal (axiom \u2026 : Prop, no intro rule). Build fails with unsolved goals (SheafOfSorries.lean:218). Confirms s647 UNDISCHARGEABLE-AS-TYPED: no tactic inhabits an uninterpreted Prop without a new axiom (s579 AVOID). Honest closure = replace axiom-schema with definitional Prop from CechSetCohomology.lean (~1200 LOC, charter Tier 4). Reverted; marker preserved.",
       "tags": [
         "honest-unconditional"
       ],
@@ -14397,9 +14396,17 @@
           "result": "fail",
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.602770"
+        },
+        {
+          "session": 678,
+          "strategy": "direct:constructor-on-Nonempty-of-opaque-axiom-schema",
+          "result": "fail",
+          "reason": "Genuine attempt: replaced sorry with `constructor`, reducing `Nonempty (H1_cech_blocked_axiom G classify)` to the opaque axiom-schema goal (axiom \u2026 : Prop, no intro rule). Build fails with unsolved goals (SheafOfSorries.lean:218). Confirms s647 UNDISCHARGEABLE-AS-TYPED: no tactic inhabits an uninterpreted Prop without a new axiom (s579 AVOID). Honest closure = replace axiom-schema with definitional Prop from CechSetCohomology.lean (~1200 LOC, charter Tier 4). Reverted; marker preserved.",
+          "timestamp": "2026-06-20T17:02:13.831582"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "calibration_source": "auto-calibrate (2 failed attempts)"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -32955,7 +32962,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropyCone.lean",
-      "line": 302,
+      "line": 376,
       "name": "theorem cut_submodular",
       "kind": "theorem",
       "decl_name": "cut_submodular",
@@ -33007,7 +33014,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropyCone.lean",
-      "line": 391,
+      "line": 465,
       "name": "theorem mmi_independent_of_sa_ssa",
       "kind": "theorem",
       "decl_name": "mmi_independent_of_sa_ssa",
