@@ -4830,3 +4830,42 @@
 [16:35:52] pipeline_step | honesty | counts: 586g / 20s / 73a / 1v (+0 silent-axd, 0 stuck)
 [16:35:53] difficulty_revision | retro:H0_global_sections_unconditional | [auto] Rated easy but 2 failed attempts across 2 sessions -- suggests hard
 [16:35:55] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-813), 0 ready
+[16:36:05] pipeline_step | phase_d | end: pushed d46a7e710 to Forgejo
+[16:36:06] session_end | 677 | 1. **Land the #1 target `cut_submodular`** — the finite-graph cut function is. 0 open, 0 done
+[16:36:06] context |  | 314335/1000000
+[16:36:07] limits |  | 5h:23/100/14632,7d:17/100/8632,ts:1781994967
+[16:36:07] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 5,   "sorrys_open": 12,   "sorrys_done": 813,   "build_status": "clean",   "build_age_s": 25948,   "tokens_per_proof": 92550,   "proof_velocity_h": 7.1,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     12,     12,     12,     12,     12,     0,     12   ],   "session_elapsed_min": 42,   "ts": "2026-06-20T16:36:07" }
+[16:36:30] context |  | 314335/1000000
+[16:36:31] limits |  | 5h:23/100/14608,7d:17/100/8608,ts:1781994991
+[16:36:32] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 5,   "sorrys_open": 12,   "sorrys_done": 813,   "build_status": "clean",   "build_age_s": 25973,   "tokens_per_proof": 92550,   "proof_velocity_h": 7.1,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     12,     12,     12,     12,     12,     0,     12   ],   "session_elapsed_min": 42,   "ts": "2026-06-20T16:36:32" }
+[16:37:34] context |  | 318175/1000000
+[16:37:36] limits |  | 5h:23/100/14544,7d:17/100/8544,ts:1781995056
+[16:37:36] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 5,   "sorrys_open": 12,   "sorrys_done": 813,   "build_status": "clean",   "build_age_s": 26037,   "tokens_per_proof": 92781,   "proof_velocity_h": 7.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     12,     12,     12,     12,     12,     0,     12   ],   "session_elapsed_min": 43,   "ts": "2026-06-20T16:37:36" }
+[16:38:39] context |  | 318175/1000000
+[16:38:41] limits |  | 5h:23/100/14479,7d:17/100/8479,ts:1781995121
+[16:38:41] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 5,   "sorrys_open": 12,   "sorrys_done": 813,   "build_status": "clean",   "build_age_s": 26102,   "tokens_per_proof": 92781,   "proof_velocity_h": 6.8,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     12,     12,     12,     12,     12,     0,     12   ],   "session_elapsed_min": 44,   "ts": "2026-06-20T16:38:41" }
+[16:39:44] context |  | 319016/1000000
+[16:39:45] limits |  | 5h:23/100/14415,7d:17/100/8415,ts:1781995185
+[16:39:46] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 5,   "sorrys_open": 12,   "sorrys_done": 813,   "build_status": "clean",   "build_age_s": 26167,   "tokens_per_proof": 93096,   "proof_velocity_h": 6.7,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     12,     12,     12,     12,     12,     0,     12   ],   "session_elapsed_min": 45,   "ts": "2026-06-20T16:39:46" }
+[16:40:48] context |  | 321893/1000000
+[16:40:49] limits |  | 5h:23/100/14350,7d:17/100/8350,ts:1781995249
+[16:40:50] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 5,   "sorrys_open": 12,   "sorrys_done": 813,   "build_status": "clean",   "build_age_s": 26231,   "tokens_per_proof": 93961,   "proof_velocity_h": 6.5,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     12,     12,     12,     12,     12,     0,     12   ],   "session_elapsed_min": 46,   "ts": "2026-06-20T16:40:50" }
+[16:42:02] pipeline_step | complete | session 677 complete: +-813 proofs, 0 done, 404s
+[16:42:02] pipeline_step | loop_stop | kind=end_session_failed | end-session.sh --warm exited non-zero, loop stopping (fail-closed)
+[16:42:46] context |  | 325017/1000000
+[16:42:48] limits |  | 5h:23/100/14232,7d:17/100/8232,ts:1781995368
+[16:42:48] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 5,   "sorrys_open": 12,   "sorrys_done": 813,   "build_status": "clean",   "build_age_s": 26349,   "tokens_per_proof": 95358,   "proof_velocity_h": 6.2,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     12,     12,     12,     12,     12,     0,     12   ],   "session_elapsed_min": 48,   "ts": "2026-06-20T16:42:48" }
+[16:43:51] context |  | 336656/1000000
+[16:43:52] limits |  | 5h:23/100/14168,7d:17/100/8168,ts:1781995432
+[16:43:52] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 5,   "sorrys_open": 12,   "sorrys_done": 813,   "build_status": "clean",   "build_age_s": 26413,   "tokens_per_proof": 97205,   "proof_velocity_h": 6.1,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     12,     12,     12,     12,     12,     0,     12   ],   "session_elapsed_min": 49,   "ts": "2026-06-20T16:43:52" }
+[16:44:55] context |  | 336656/1000000
+[16:44:56] limits |  | 5h:23/100/14103,7d:18/100/8103,ts:1781995496
+[16:44:57] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 5,   "sorrys_open": 12,   "sorrys_done": 813,   "build_status": "clean",   "build_age_s": 26478,   "tokens_per_proof": 97205,   "proof_velocity_h": 6.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     12,     12,     12,     12,     12,     0,     12   ],   "session_elapsed_min": 50,   "ts": "2026-06-20T16:44:57" }
+[16:45:41] insight | session_677 | accounting reconciliation: end-session floor-guard fired (update-sorry.py inflated headline 677→813 inclusive; scan wanted honest present-count 679). Verified the 134 stale entries (106 vanished+23 missing+5 axiomatized) are IDENTICAL to loop-start = NOT a new regression, then ran the documented honest provenance recount (SORRY_SCAN_ALLOW_DONE_DROP=1) → published done=679 (= 677 prior + 2 this session). The 812↔677 tension the briefing flagged, surfaced not copied forward.
+[16:45:42] pipeline_step | loop_empty_skip | iteration 2 skipped — no work signals
+[16:45:59] context |  | 345622/1000000
+[16:46:00] limits |  | 5h:23/100/14039,7d:18/100/8039,ts:1781995560
+[16:46:01] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 5,   "sorrys_open": 12,   "sorrys_done": 679,   "build_status": "clean",   "build_age_s": 26542,   "tokens_per_proof": 102644,   "proof_velocity_h": 5.8,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     12,     12,     12,     12,     12,     0,     12   ],   "session_elapsed_min": 52,   "ts": "2026-06-20T16:46:01" }
+[16:47:04] context |  | 347477/1000000
+[16:47:05] limits |  | 5h:24/100/13974,7d:18/100/7974,ts:1781995625
+[16:47:06] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 5,   "sorrys_open": 12,   "sorrys_done": 679,   "build_status": "clean",   "build_age_s": 26607,   "tokens_per_proof": 104724,   "proof_velocity_h": 5.7,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     12,     12,     12,     12,     12,     0,     12   ],   "session_elapsed_min": 53,   "ts": "2026-06-20T16:47:06" }
