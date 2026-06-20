@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-20T17:12:21-06:00 -->
+<!-- Last updated: 2026-06-20T17:35:46-06:00 -->
 
 ## Current Project State
 
@@ -348,15 +348,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       678 sessions
+       679 sessions
 
 ### Next Priority
-- **The pool is dry of one-session honest closes; the honest road is
-  construction.** Three directions: (a) full **graph realization of the n ≤ 4
-  cone** (Bao et al. 2015) — the forward build-out of this pillar; (b) the
-  asserted→derived **validation-derivation vein** (s676 pass-4 carry-forward:
-  Pauli GHZ/Bell over `TensorProduct`, MT-from-Robertson, AC-Josephson), which has
-  a per-session landing rate; (c) charter QFT bridges (Stone for `cpt`,
-  `WickRotation` for `Wightman→OS`).
-- **Do NOT fake the SheafOfSorries markers.** They need the opaque axiom-schema
+- **The pool stays dry; construction continues.** Honest directions: (a) full
+  **graph realization of the n ≤ 4 cone** (Bao et al. 2015) — the pillar's forward
+  build-out; (b) the asserted→derived **validation vein** (s676 pass-4: Pauli
+  GHZ/Bell over `TensorProduct`, MT-from-Robertson, AC-Josephson) — a deliberate
+  diversification away from the HEC pillar, which is now well-mined; (c) charter
+  QFT bridges.
+- **Diversify next iteration.** Three consecutive HEC construction sessions have
+  built the abstract theory thoroughly; the next high-value honest move is the
 - …(truncated — see latest journal)

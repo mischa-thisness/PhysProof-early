@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T16:54:14.420488",
+  "generated": "2026-06-20T17:24:11.967698",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -37673,9 +37673,81 @@
       "signature": "theorem cardModel_arakiLieb (\u03b9 : Type*) [DecidableEq \u03b9] : ArakiLieb (cardModel \u03b9) := by intro A B hAB show |(A.card : \u211d) - (B.card : \u211d)| \u2264 ((A \u222a B).card : \u211d) rw [card_union_of_disjoint' hAB] push_cast have hA : (0 : \u211d) \u2264 (A.card : \u211d)",
       "hash": "7ead456eea1efcf7"
     },
+    "PhysProof/Targets/HolographicEntropyCone.lean::EntropyVector.add": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 278,
+      "name": "EntropyVector.add",
+      "kind": "def",
+      "signature": "def EntropyVector.add (E\u2081 E\u2082 : EntropyVector \u03b9) : EntropyVector \u03b9 where S",
+      "hash": "a202b93fcae2bd0b"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::EntropyVector.smul": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 284,
+      "name": "EntropyVector.smul",
+      "kind": "def",
+      "signature": "def EntropyVector.smul (c : \u211d) (hc : 0 \u2264 c) (E : EntropyVector \u03b9) : EntropyVector \u03b9 where S",
+      "hash": "b73841dfca528203"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::EntropyVector.add_S": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 289,
+      "name": "EntropyVector.add_S",
+      "kind": "theorem",
+      "signature": "@[simp] theorem EntropyVector.add_S (E\u2081 E\u2082 : EntropyVector \u03b9) (A : Finset \u03b9) : (E\u2081.add E\u2082).S A = E\u2081.S A + E\u2082.S A",
+      "hash": "3d9dce42f21966b8"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::EntropyVector.smul_S": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 292,
+      "name": "EntropyVector.smul_S",
+      "kind": "theorem",
+      "signature": "@[simp] theorem EntropyVector.smul_S (c : \u211d) (hc : 0 \u2264 c) (E : EntropyVector \u03b9) (A : Finset \u03b9) : (E.smul c hc).S A = c * E.S A",
+      "hash": "01c7bcb9462f4832"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::Submodular.add": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 296,
+      "name": "Submodular.add",
+      "kind": "theorem",
+      "signature": "theorem Submodular.add {f g : Finset \u03b9 \u2192 \u211d} (hf : Submodular f) (hg : Submodular g) : Submodular (fun A => f A + g A)",
+      "hash": "f720a4e66e555f48"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::Submodular.smul": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 305,
+      "name": "Submodular.smul",
+      "kind": "theorem",
+      "signature": "theorem Submodular.smul {c : \u211d} (hc : 0 \u2264 c) {f : Finset \u03b9 \u2192 \u211d} (hf : Submodular f) : Submodular (fun A => c * f A)",
+      "hash": "36e7f580957af967"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::isHolographic_add": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 314,
+      "name": "isHolographic_add",
+      "kind": "theorem",
+      "signature": "theorem isHolographic_add {E\u2081 E\u2082 : EntropyVector \u03b9} (h\u2081 : IsHolographic E\u2081) (h\u2082 : IsHolographic E\u2082) : IsHolographic (E\u2081.add E\u2082)",
+      "hash": "2f5b967543416b33"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::isHolographic_smul": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 325,
+      "name": "isHolographic_smul",
+      "kind": "theorem",
+      "signature": "theorem isHolographic_smul {c : \u211d} (hc : 0 \u2264 c) {E : EntropyVector \u03b9} (h : IsHolographic E) : IsHolographic (E.smul c hc)",
+      "hash": "908dee66b65dbeeb"
+    },
+    "PhysProof/Targets/HolographicEntropyCone.lean::isHolographic_conic_comb": {
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "line": 337,
+      "name": "isHolographic_conic_comb",
+      "kind": "theorem",
+      "signature": "theorem isHolographic_conic_comb {c\u2081 c\u2082 : \u211d} (hc\u2081 : 0 \u2264 c\u2081) (hc\u2082 : 0 \u2264 c\u2082) {E\u2081 E\u2082 : EntropyVector \u03b9} (h\u2081 : IsHolographic E\u2081) (h\u2082 : IsHolographic E\u2082) : IsHolographic ((E\u2081.smul c\u2081 hc\u2081).add (E\u2082.smul c\u2082 hc\u2082))",
+      "hash": "53baf6f7a676ab73"
+    },
     "PhysProof/Targets/HolographicEntropyCone.lean::cut": {
       "file": "PhysProof/Targets/HolographicEntropyCone.lean",
-      "line": 282,
+      "line": 356,
       "name": "cut",
       "kind": "def",
       "signature": "noncomputable def cut (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) : \u211d := \u2211 u \u2208 S, \u2211 v \u2208 S\u1d9c, if G.Adj u v then (1 : \u211d) else 0 /",
@@ -37683,7 +37755,7 @@
     },
     "PhysProof/Targets/HolographicEntropyCone.lean::cut_nonneg": {
       "file": "PhysProof/Targets/HolographicEntropyCone.lean",
-      "line": 286,
+      "line": 360,
       "name": "cut_nonneg",
       "kind": "theorem",
       "signature": "theorem cut_nonneg (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) : 0 \u2264 cut G S",
@@ -37691,7 +37763,7 @@
     },
     "PhysProof/Targets/HolographicEntropyCone.lean::cut_empty": {
       "file": "PhysProof/Targets/HolographicEntropyCone.lean",
-      "line": 293,
+      "line": 367,
       "name": "cut_empty",
       "kind": "theorem",
       "signature": "theorem cut_empty (G : SimpleGraph V) [DecidableRel G.Adj] : cut G \u2205 = 0 := by unfold cut; simp /",
@@ -37699,7 +37771,7 @@
     },
     "PhysProof/Targets/HolographicEntropyCone.lean::cut_submodular": {
       "file": "PhysProof/Targets/HolographicEntropyCone.lean",
-      "line": 302,
+      "line": 376,
       "name": "cut_submodular",
       "kind": "theorem",
       "signature": "theorem cut_submodular (G : SimpleGraph V) [DecidableRel G.Adj] : Submodular (cut G)",
@@ -37707,7 +37779,7 @@
     },
     "PhysProof/Targets/HolographicEntropyCone.lean::cutEntropyVector": {
       "file": "PhysProof/Targets/HolographicEntropyCone.lean",
-      "line": 335,
+      "line": 409,
       "name": "cutEntropyVector",
       "kind": "def",
       "signature": "noncomputable def cutEntropyVector (G : SimpleGraph V) [DecidableRel G.Adj] : EntropyVector V where S",
@@ -37715,7 +37787,7 @@
     },
     "PhysProof/Targets/HolographicEntropyCone.lean::cutEntropyVector_subadditivity": {
       "file": "PhysProof/Targets/HolographicEntropyCone.lean",
-      "line": 344,
+      "line": 418,
       "name": "cutEntropyVector_subadditivity",
       "kind": "theorem",
       "signature": "theorem cutEntropyVector_subadditivity (G : SimpleGraph V) [DecidableRel G.Adj] : Subadditivity (cutEntropyVector G)",
@@ -37723,7 +37795,7 @@
     },
     "PhysProof/Targets/HolographicEntropyCone.lean::cutEntropyVector_strongSubadditivity": {
       "file": "PhysProof/Targets/HolographicEntropyCone.lean",
-      "line": 353,
+      "line": 427,
       "name": "cutEntropyVector_strongSubadditivity",
       "kind": "theorem",
       "signature": "theorem cutEntropyVector_strongSubadditivity (G : SimpleGraph V) [DecidableRel G.Adj] : StrongSubadditivity (cutEntropyVector G)",
@@ -37731,7 +37803,7 @@
     },
     "PhysProof/Targets/HolographicEntropyCone.lean::ghzS": {
       "file": "PhysProof/Targets/HolographicEntropyCone.lean",
-      "line": 374,
+      "line": 448,
       "name": "ghzS",
       "kind": "def",
       "signature": "def ghzS (X : Finset (Fin 4)) : \u2115 := if X = \u2205 \u2228 X = Finset.univ then 0 else 1 /",
@@ -37739,7 +37811,7 @@
     },
     "PhysProof/Targets/HolographicEntropyCone.lean::ghzModel": {
       "file": "PhysProof/Targets/HolographicEntropyCone.lean",
-      "line": 377,
+      "line": 451,
       "name": "ghzModel",
       "kind": "def",
       "signature": "def ghzModel : EntropyVector (Fin 4) where S",
@@ -37747,7 +37819,7 @@
     },
     "PhysProof/Targets/HolographicEntropyCone.lean::ghzModel_S": {
       "file": "PhysProof/Targets/HolographicEntropyCone.lean",
-      "line": 382,
+      "line": 456,
       "name": "ghzModel_S",
       "kind": "theorem",
       "signature": "@[simp] private theorem ghzModel_S (X : Finset (Fin 4)) : ghzModel.S X = (ghzS X : \u211d)",
@@ -37755,7 +37827,7 @@
     },
     "PhysProof/Targets/HolographicEntropyCone.lean::mmi_independent_of_sa_ssa": {
       "file": "PhysProof/Targets/HolographicEntropyCone.lean",
-      "line": 391,
+      "line": 465,
       "name": "mmi_independent_of_sa_ssa",
       "kind": "theorem",
       "signature": "theorem mmi_independent_of_sa_ssa : \u2203 E : EntropyVector (Fin 4), Subadditivity E \u2227 StrongSubadditivity E \u2227 \u00ac MonogamyMI E",
