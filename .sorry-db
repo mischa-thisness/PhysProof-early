@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-19T20:53:55.601977",
+  "generated": "2026-06-20T09:48:57.244174",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -14411,9 +14411,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 1,
-      "last_attempt": "2026-05-24T09:20:41.667987",
-      "last_attempt_notes": "[fail] POSTMORTEM: structural analysis (Nonempty-of-opaque-axiom pattern): The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
+      "attempts": 2,
+      "last_attempt": "2026-06-19T22:12:49.871747",
+      "last_attempt_notes": "[fail] verification:re-confirm-opaque-schema: Re-verified s647/s469 finding: Nonempty of opaque axiom-schema (no body). Undischargeable as typed without a new axiom (s579 AVOID). Named referent: CechSetCohomology.lean/AlexandrovSheaf.lean. Stays open by design.",
       "tags": [
         "honest-unconditional"
       ],
@@ -14433,6 +14433,13 @@
           "result": "fail",
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.667987"
+        },
+        {
+          "session": 676,
+          "strategy": "verification:re-confirm-opaque-schema",
+          "result": "fail",
+          "reason": "Re-verified s647/s469 finding: Nonempty of opaque axiom-schema (no body). Undischargeable as typed without a new axiom (s579 AVOID). Named referent: CechSetCohomology.lean/AlexandrovSheaf.lean. Stays open by design.",
+          "timestamp": "2026-06-19T22:12:49.871747"
         }
       ],
       "proof_kind": "open"
@@ -14499,9 +14506,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 1,
-      "last_attempt": "2026-05-24T09:20:41.795359",
-      "last_attempt_notes": "[fail] POSTMORTEM: structural analysis (Nonempty-of-opaque-axiom pattern): The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
+      "attempts": 2,
+      "last_attempt": "2026-06-19T22:12:49.952493",
+      "last_attempt_notes": "[fail] verification:re-confirm-opaque-schema: Re-verified s647 finding: opaque axiom-schema + in tension with falsifier deliberately-not-proved design. Proving it would undercut paper \u00a76 disclaimer. Stays open by design.",
       "tags": [
         "honest-unconditional"
       ],
@@ -14521,6 +14528,13 @@
           "result": "fail",
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.795359"
+        },
+        {
+          "session": 676,
+          "strategy": "verification:re-confirm-opaque-schema",
+          "result": "fail",
+          "reason": "Re-verified s647 finding: opaque axiom-schema + in tension with falsifier deliberately-not-proved design. Proving it would undercut paper \u00a76 disclaimer. Stays open by design.",
+          "timestamp": "2026-06-19T22:12:49.952493"
         }
       ],
       "proof_kind": "open"
@@ -14847,8 +14861,7 @@
           "timestamp": "2026-06-19T20:15:46.988844"
         }
       ],
-      "proof_kind": "open",
-      "calibration_source": "auto-calibrate (21 failed attempts)"
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -47241,6 +47254,29 @@
       "relevance": "The QSL prefactor pi/2 (Mandelstam-Tamm 1945, Margolus-Levitin 1998) and its inverse 2/pi (Lloyd's ultimate-laptop ceiling, 2000) are universal constants of unitary quantum dynamics. Previously the validation node asserted 1.5708 and 0.6366 as hand-entered decimals; this module DEFINES the closed forms pi/2 and 2/pi and proves each lies in a rational band derived from Mathlib's pi_gt_d4 / pi_lt_d4. A witness-depth upgrade (docs/WITNESS-DEPTH.md): the saturation CONSTANT is now a theorem. HONEST SCOPE: this derives the constant, NOT the physical inequality tau*DeltaE >= pi*hbar/2 -- that needs a general Ehrenfest evolution bridge (the in-repo `ehrenfest` is degenerate, only the [A,H]=0 case) plus a fidelity ODE integrated via arcsin, which is multi-session new mathematics left open.",
       "ref": "Mandelstam & Tamm, J. Phys. USSR 9, 249 (1945); Margolus & Levitin, Physica D 120, 188 (1998); Lloyd, Nature 406, 1047 (2000)",
       "url": "https://en.wikipedia.org/wiki/Margolus%E2%80%93Levitin_theorem",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "id": "pauli_algebra",
+      "label": "Pauli Matrix Algebra",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blockedBy": [],
+      "blocks": [
+        "mermin_ghz",
+        "tsirelson_operator_bound"
+      ],
+      "desc": "The single-qubit Pauli matrices \u03c3x, \u03c3y, \u03c3z as concrete 2x2 complex matrices, with their full algebra proved in-house \u2014 involutions \u03c3i*\u03c3i=1, the cyclic products \u03c3x\u03c3y=i\u03c3z, the commutators [\u03c3x,\u03c3y]=2i\u03c3z, anticommutation, Hermiticity, and tracelessness.",
+      "relevance": "The Pauli matrices generate the single-qubit observable algebra su(2)/SU(2) and are the building blocks of every two-level quantum system. This module supplies the concrete, computational \u03c3x/\u03c3y/\u03c3z that the Bell/CHSH (Tsirelson) and Mermin/GHZ validation nodes assert constants about \u2014 the path that turns \"the quantum bound is 2\u221a2 / the Mermin value is 4\" from a hardcoded literal into something derivable from matrix algebra. A witness-depth foundation brick (docs/WITNESS-DEPTH.md) for the quantum-information validation cluster, and the concrete substrate for instantiating the abstract C*-algebra Tsirelson ceiling in TsirelsonBound.lean.",
+      "ref": "Pauli, Z. Phys. 43, 601 (1927); Sakurai & Napolitano, Modern Quantum Mechanics, Ch. 3",
+      "url": "https://en.wikipedia.org/wiki/Pauli_matrices",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",

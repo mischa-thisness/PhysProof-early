@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-19T20:53:53.987574",
+  "generated": "2026-06-20T09:48:55.640195",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -36529,6 +36529,198 @@
       "signature": "theorem mt_lloyd_product_eq_one : mtSaturationCoefficient * lloydCeilingCoefficient = 1",
       "hash": "2dbb3a04c4aa7d03"
     },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3I": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 79,
+      "name": "\u03c3I",
+      "kind": "def",
+      "signature": "def \u03c3I : Matrix (Fin 2) (Fin 2) \u2102 := !![1, 0; 0, 1] /",
+      "hash": "1415dd3e2be7297d"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3X": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 82,
+      "name": "\u03c3X",
+      "kind": "def",
+      "signature": "def \u03c3X : Matrix (Fin 2) (Fin 2) \u2102 := !![0, 1; 1, 0] /",
+      "hash": "a5f1535259e89992"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Y": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 85,
+      "name": "\u03c3Y",
+      "kind": "def",
+      "signature": "def \u03c3Y : Matrix (Fin 2) (Fin 2) \u2102 := !![0, -Complex.I; Complex.I, 0] /",
+      "hash": "bf9015d43dfd32db"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Z": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 88,
+      "name": "\u03c3Z",
+      "kind": "def",
+      "signature": "def \u03c3Z : Matrix (Fin 2) (Fin 2) \u2102 := !![1, 0; 0, -1] /",
+      "hash": "78ee1072e985f673"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3I_eq_one": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 91,
+      "name": "\u03c3I_eq_one",
+      "kind": "theorem",
+      "signature": "theorem \u03c3I_eq_one : \u03c3I = 1 := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3I]",
+      "hash": "b616b3e5b8b3250d"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3X_mul_\u03c3X": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 99,
+      "name": "\u03c3X_mul_\u03c3X",
+      "kind": "theorem",
+      "signature": "theorem \u03c3X_mul_\u03c3X : \u03c3X * \u03c3X = 1 := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X] /",
+      "hash": "84d2317376524a98"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Y_mul_\u03c3Y": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 103,
+      "name": "\u03c3Y_mul_\u03c3Y",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Y_mul_\u03c3Y : \u03c3Y * \u03c3Y = 1 := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3Y, Complex.I_mul_I] /",
+      "hash": "1ebdbe219d242e63"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Z_mul_\u03c3Z": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 107,
+      "name": "\u03c3Z_mul_\u03c3Z",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Z_mul_\u03c3Z : \u03c3Z * \u03c3Z = 1 := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3Z]",
+      "hash": "f54ec746755cbf47"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3X_mul_\u03c3Y": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 115,
+      "name": "\u03c3X_mul_\u03c3Y",
+      "kind": "theorem",
+      "signature": "theorem \u03c3X_mul_\u03c3Y : \u03c3X * \u03c3Y = Complex.I \u2022 \u03c3Z := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y, \u03c3Z] /",
+      "hash": "2d5d8eb3b3a06222"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Y_mul_\u03c3Z": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 119,
+      "name": "\u03c3Y_mul_\u03c3Z",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Y_mul_\u03c3Z : \u03c3Y * \u03c3Z = Complex.I \u2022 \u03c3X := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y, \u03c3Z] /",
+      "hash": "2dfc4cc1e777eb5d"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Z_mul_\u03c3X": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 123,
+      "name": "\u03c3Z_mul_\u03c3X",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Z_mul_\u03c3X : \u03c3Z * \u03c3X = Complex.I \u2022 \u03c3Y := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y, \u03c3Z] /",
+      "hash": "b3aa77bdafc7bf52"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Y_mul_\u03c3X": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 127,
+      "name": "\u03c3Y_mul_\u03c3X",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Y_mul_\u03c3X : \u03c3Y * \u03c3X = (-Complex.I) \u2022 \u03c3Z := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y, \u03c3Z]",
+      "hash": "1ab1689c54fc1545"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3X_\u03c3Y_commutator": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 136,
+      "name": "\u03c3X_\u03c3Y_commutator",
+      "kind": "theorem",
+      "signature": "theorem \u03c3X_\u03c3Y_commutator : \u03c3X * \u03c3Y - \u03c3Y * \u03c3X = (2 * Complex.I) \u2022 \u03c3Z := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y, \u03c3Z] <;> ring",
+      "hash": "296dc1531275a70c"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3X_\u03c3Y_anticommutator": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 145,
+      "name": "\u03c3X_\u03c3Y_anticommutator",
+      "kind": "theorem",
+      "signature": "theorem \u03c3X_\u03c3Y_anticommutator : \u03c3X * \u03c3Y + \u03c3Y * \u03c3X = 0 := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y] /",
+      "hash": "0f194903e54c97a2"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Y_\u03c3Z_anticommutator": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 149,
+      "name": "\u03c3Y_\u03c3Z_anticommutator",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Y_\u03c3Z_anticommutator : \u03c3Y * \u03c3Z + \u03c3Z * \u03c3Y = 0 := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3Y, \u03c3Z] /",
+      "hash": "5bf03f9007f2cdab"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Z_\u03c3X_anticommutator": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 153,
+      "name": "\u03c3Z_\u03c3X_anticommutator",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Z_\u03c3X_anticommutator : \u03c3Z * \u03c3X + \u03c3X * \u03c3Z = 0 := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3Z, \u03c3X]",
+      "hash": "2e5a370a06301762"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3X_isHermitian": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 161,
+      "name": "\u03c3X_isHermitian",
+      "kind": "theorem",
+      "signature": "theorem \u03c3X_isHermitian : \u03c3X.IsHermitian := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, Matrix.conjTranspose_apply] /",
+      "hash": "5015a0514c8016b3"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Y_isHermitian": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 167,
+      "name": "\u03c3Y_isHermitian",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Y_isHermitian : \u03c3Y.IsHermitian := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3Y, Matrix.conjTranspose_apply, Complex.conj_I] /",
+      "hash": "f83ade62b7eb31b2"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Z_isHermitian": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 172,
+      "name": "\u03c3Z_isHermitian",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Z_isHermitian : \u03c3Z.IsHermitian := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3Z, Matrix.conjTranspose_apply]",
+      "hash": "94299822089ea1d2"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::trace_\u03c3X": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 181,
+      "name": "trace_\u03c3X",
+      "kind": "theorem",
+      "signature": "theorem trace_\u03c3X : Matrix.trace \u03c3X = 0 := by simp [Matrix.trace_fin_two, \u03c3X] /",
+      "hash": "9c65b84baf4be1f9"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::trace_\u03c3Y": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 185,
+      "name": "trace_\u03c3Y",
+      "kind": "theorem",
+      "signature": "theorem trace_\u03c3Y : Matrix.trace \u03c3Y = 0 := by simp [Matrix.trace_fin_two, \u03c3Y] /",
+      "hash": "0570073012357be3"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::trace_\u03c3Z": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 189,
+      "name": "trace_\u03c3Z",
+      "kind": "theorem",
+      "signature": "theorem trace_\u03c3Z : Matrix.trace \u03c3Z = 0 := by simp [Matrix.trace_fin_two, \u03c3Z] /",
+      "hash": "c57af848e14e790d"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::trace_\u03c3I": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 193,
+      "name": "trace_\u03c3I",
+      "kind": "theorem",
+      "signature": "theorem trace_\u03c3I : Matrix.trace \u03c3I = 2 := by rw [\u03c3I_eq_one, Matrix.trace_one, Fintype.card_fin]; norm_num",
+      "hash": "ae55dad8bb39aa6d"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::casimir_spin_half": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 206,
+      "name": "casimir_spin_half",
+      "kind": "theorem",
+      "signature": "theorem casimir_spin_half : \u03c3X * \u03c3X + \u03c3Y * \u03c3Y + \u03c3Z * \u03c3Z = (3 : \u2102) \u2022 (1 : Matrix (Fin 2) (Fin 2) \u2102)",
+      "hash": "85ddf55a605664d5"
+    },
     "PhysProof/Physics/Quantum/SchrodingerEquation.lean::hasDerivAt_clm_apply_const": {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
       "line": 158,
@@ -40825,6 +41017,14 @@
       "signature": "theorem de_sitter_entropy_log10_band_is_derived : Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) \u2208 Set.Icc (118 : \u211d) 126",
       "hash": "3c0a9217dbd439d2"
     },
+    "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::de_sitter_entropy_log10_matches_derived": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 367,
+      "name": "de_sitter_entropy_log10_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem de_sitter_entropy_log10_matches_derived : Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) \u2208 Set.Icc (120 : \u211d) 125 \u2227 Set.Icc (120 : \u211d) 125 \u2286 Set.Icc (118 : \u211d) 126 \u2227 de_sitter_entropy_log10.consistentWith (Set.Icc (118 : \u211d) 126)",
+      "hash": "2d8e786845e22225"
+    },
     "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean::gw150914_final_mass": {
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
       "line": 197,
@@ -43017,13 +43217,13 @@
       "signature": "theorem higgsVev_derived_mem_band : higgsVev_derived \u2208 Set.Icc (246 : \u211d) 247 := by unfold higgsVev_derived have hgF : (0 : \u211d) < fermiConstant_GeVm2",
       "hash": "ca81e2652d1d1902"
     },
-    "PhysProof/Validation/ParticlePhysics/HiggsTest.lean::higgs_vev_matches_fermi_derivation": {
+    "PhysProof/Validation/ParticlePhysics/HiggsTest.lean::higgs_vev_matches_derived": {
       "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
-      "line": 339,
-      "name": "higgs_vev_matches_fermi_derivation",
+      "line": 341,
+      "name": "higgs_vev_matches_derived",
       "kind": "theorem",
-      "signature": "theorem higgs_vev_matches_fermi_derivation : (higgs_vev.value : \u211d) \u2208 Set.Icc (246 : \u211d) 247 \u2227 higgsVev_derived \u2208 Set.Icc (246 : \u211d) 247",
-      "hash": "f19c210b0fc4ddd3"
+      "signature": "theorem higgs_vev_matches_derived : (higgs_vev.value : \u211d) \u2208 Set.Icc (246 : \u211d) 247 \u2227 higgsVev_derived \u2208 Set.Icc (246 : \u211d) 247",
+      "hash": "8922573be06340bb"
     },
     "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean::lamb_shift_2s_2p": {
       "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",

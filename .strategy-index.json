@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-19T20:53:56.171785",
+  "generated": "2026-06-20T09:48:57.922579",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -26405,6 +26405,13 @@
       "difficulty": "unknown"
     },
     {
+      "sorry": "H2_cech_cornucopia_unconditional",
+      "module": "Foundations/Metatheory/SheafOfSorries",
+      "session": 676,
+      "strategy": "verification:re-confirm-opaque-schema",
+      "difficulty": "unknown"
+    },
+    {
       "sorry": "correspondence_falsifier_specified_to_H1_unconditional",
       "module": "Foundations/Metatheory/SheafOfSorries",
       "session": 469,
@@ -26419,151 +26426,158 @@
       "difficulty": "unknown"
     },
     {
+      "sorry": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+      "module": "Foundations/Metatheory/SheafOfSorries",
+      "session": 676,
+      "strategy": "verification:re-confirm-opaque-schema",
+      "difficulty": "unknown"
+    },
+    {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 649,
       "strategy": "verification:statement-verify-and-classify",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:rfl",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:trivial",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:decide",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:simp",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:simp_all",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:norm_num",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:omega",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:tauto",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:assumption",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:constructor",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:ring",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:field_simp",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:positivity",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:linarith",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:nlinarith",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:aesop",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:exact absurd rfl (by decide)",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:simp_all <;> omega",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:aesop (config := .default)",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "decomposition:verdict-byte-chain-trace",
-      "difficulty": "easy"
+      "difficulty": "medium"
     },
     {
       "sorry": "horizontalLift_exists_unconditional",
@@ -27392,6 +27406,11 @@
       "type": "strategy",
       "context": "validation_derivation",
       "description": "Pass 3 landed: 3 M-tier witness-depth upgrades. Two GENUINE (Josephson flux quantum \u03a6\u2080=h/2e as a winding iff; MT/Lloyd QSL constants \u03c0/2 & 2/\u03c0 in derived bands), one PARTIAL with an explicit in-module scope boundary (Weinberg band = running-formula output at recorded couplings, NOT end-to-end). The "
+    },
+    {
+      "type": "strategy",
+      "context": "Pauli.lean",
+      "description": "selected: build PhysProof/Physics/Quantum/Pauli.lean \u2014 concrete X/Y/Z as Matrix(Fin 2)(Fin 2)\u2102 + algebra (\u03c3\u00b2=I, anticommute, \u03c3x\u03c3y=i\u03c3z) + Bell singlet. Genuine in-house finite-dim linear algebra, no ODE. Unlocks Mermin/GHZ asserted\u2192derived."
     }
   ],
   "effectiveness": [
@@ -31518,6 +31537,21 @@
       "verdict": "NEUTRAL"
     },
     {
+      "strategy": "verification:re-confirm-opaque-schema",
+      "win_rate": 0.0,
+      "successes": 0,
+      "failures": 2,
+      "recency": 1.0,
+      "composite": 0.4,
+      "modules": [
+        "Foundations"
+      ],
+      "sessions": [
+        676
+      ],
+      "verdict": "AVOID"
+    },
+    {
       "strategy": "brute:trivial",
       "win_rate": 0.0,
       "successes": 0,
@@ -32384,9 +32418,9 @@
     "curated": 0,
     "journal_insights": 3301,
     "successful_attempts": 310,
-    "failed_attempts": 144,
-    "activity_events": 21,
-    "effectiveness_scored": 326
+    "failed_attempts": 146,
+    "activity_events": 22,
+    "effectiveness_scored": 327
   },
   "by_module": {
     "Algebra/LieGroup": {
@@ -33300,6 +33334,11 @@
           "session": 469
         },
         {
+          "sorry": "H2_cech_cornucopia_unconditional",
+          "strategy": "verification:re-confirm-opaque-schema",
+          "session": 676
+        },
+        {
           "sorry": "correspondence_falsifier_specified_to_H1_unconditional",
           "strategy": "POSTMORTEM: structural analysis (Nonempty-of-opaque-axiom pattern)",
           "session": 469
@@ -33308,6 +33347,11 @@
           "sorry": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
           "strategy": "POSTMORTEM: structural analysis (Nonempty-of-opaque-axiom pattern)",
           "session": 469
+        },
+        {
+          "sorry": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+          "strategy": "verification:re-confirm-opaque-schema",
+          "session": 676
         },
         {
           "sorry": "self_verification_chain",
