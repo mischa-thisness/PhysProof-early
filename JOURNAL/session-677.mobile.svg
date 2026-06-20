@@ -1,0 +1,68 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 677 (mobile) — the asserted-to-derived campaign: 224 validation nodes stacked by derivability, ~54% reachable, ~26% frontier, ~21% permanently-open, 8 derived so far">
+  <!-- LAYOUT (460x820 portrait, body>=14, fine>=11; scale 360/460=0.78)
+    (28, 52, "Session 677")  (28, 84, "the campaign, mapped")
+    (28, 116, "deriving the physics behind")  (28, 138, "every validation node")
+    (28, 172, "asserted [a,b] ──▶ ⊢ theorem")
+    (28, 206, "224 NODES, BY DERIVABILITY")
+    STACK (proportional heights, x28 w404):
+      reachable y220 h184  | frontier y412 h89 | open y509 h71
+    notes y600.. ; principle y654.. ; locator y714 ; footer y760
+  -->
+  <defs>
+    <linearGradient id="bg677m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#11161d"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="820" fill="url(#bg677m)"/>
+
+  <!-- title -->
+  <text x="28" y="52" fill="#e6edf3" font-family="monospace" font-size="30" font-weight="bold">Session 677</text>
+  <text x="28" y="84" fill="#9aa3ad" font-family="monospace" font-size="20">the campaign, mapped</text>
+  <text x="28" y="116" fill="#8b949e" font-family="monospace" font-size="15">deriving the physics behind</text>
+  <text x="28" y="138" fill="#8b949e" font-family="monospace" font-size="15">every validation node</text>
+
+  <!-- mechanism -->
+  <text x="28" y="172" fill="#6e7681" font-family="monospace" font-size="14">asserted <tspan fill="#8b949e">[a,b]</tspan> ──▶ <tspan fill="#3fb950">⊢ theorem</tspan></text>
+
+  <!-- section header -->
+  <text x="28" y="206" fill="#6e7681" font-family="monospace" font-size="13" letter-spacing="0.5">224 NODES, BY DERIVABILITY</text>
+
+  <!-- stacked partition (heights ∝ node fraction 120/58/46) -->
+  <rect x="28" y="220" width="404" height="184" fill="#0b2114" stroke="#2ea043" stroke-width="1.4"/>
+  <rect x="28" y="412" width="404" height="89"  fill="#2b2207" stroke="#bb8009" stroke-width="1.4"/>
+  <rect x="28" y="509" width="404" height="71"  fill="#2d1316" stroke="#da3633" stroke-width="1.4" stroke-dasharray="6 3"/>
+
+  <!-- reachable band -->
+  <text x="48" y="258" fill="#3fb950" font-family="monospace" font-size="22" font-weight="bold">REACHABLE</text>
+  <text x="48" y="286" fill="#7ee19a" font-family="monospace" font-size="16">~120 nodes · 54% · S/M/L</text>
+  <text x="48" y="312" fill="#8b949e" font-family="monospace" font-size="13.5">harvest Mathlib + the repo's</text>
+  <text x="48" y="330" fill="#8b949e" font-family="monospace" font-size="13.5">own proofs · genuinely derivable</text>
+  <text x="48" y="364" fill="#7ee19a" font-family="monospace" font-size="16">8 landed → ⊢ 8 derived</text>
+  <text x="48" y="386" fill="#8b949e" font-family="monospace" font-size="13.5">(7 genuine + 1 partial)</text>
+
+  <!-- frontier band -->
+  <text x="48" y="444" fill="#d29922" font-family="monospace" font-size="20" font-weight="bold">FRONTIER</text>
+  <text x="48" y="470" fill="#e3b964" font-family="monospace" font-size="16">~58 · 26% · XL</text>
+  <text x="48" y="492" fill="#8b949e" font-family="monospace" font-size="13.5">loop engine · Lorentzian geom · modular</text>
+
+  <!-- open band -->
+  <text x="48" y="539" fill="#f85149" font-family="monospace" font-size="20" font-weight="bold">OPEN</text>
+  <text x="48" y="565" fill="#f0837e" font-family="monospace" font-size="16">~46 · 21% · a typed sorry</text>
+
+  <!-- notes: open detail (below stack to keep band legible) -->
+  <text x="28" y="608" fill="#8b949e" font-family="monospace" font-size="13.5">open = SM free parameters · the Λ value ·</text>
+  <text x="28" y="628" fill="#8b949e" font-family="monospace" font-size="13.5">the Clay mass gap — never scheduled, the</text>
+  <text x="28" y="648" fill="#8b949e" font-family="monospace" font-size="13.5">sorry keeps the statement's strength.</text>
+
+  <!-- principle -->
+  <text x="28" y="682" fill="#6e7681" font-family="monospace" font-size="13">a derived bound swaps a hand-typed</text>
+  <text x="28" y="700" fill="#6e7681" font-family="monospace" font-size="13">interval for a theorem; the chip</text>
+  <text x="28" y="718" fill="#6e7681" font-family="monospace" font-size="13">undercounts rather than inflate.</text>
+
+  <!-- locator + footer -->
+  <text x="28" y="752" fill="#6e7681" font-family="monospace" font-size="13">e.g. <tspan data-lean-file="PhysProof/Validation/CondensedMatter/SuperconductorTest.lean" data-lean-line="245" style="cursor:pointer" text-decoration="underline" fill="#8fb4ff">bcs_gap_ratio_matches_derived ↗</tspan></text>
+  <line x1="28" y1="772" x2="432" y2="772" stroke="#21262d" stroke-width="1"/>
+  <text x="28" y="792" fill="#8b949e" font-family="monospace" font-size="12.5">compiled into Papers/validation-as-proof §2.E</text>
+  <text x="28" y="810" fill="#8b949e" font-family="monospace" font-size="12.5">42.2% coverage · build clean · honest by design</text>
+</svg>

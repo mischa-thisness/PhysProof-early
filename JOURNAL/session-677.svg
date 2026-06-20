@@ -1,0 +1,63 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 677 — the asserted-to-derived campaign, mapped: 224 validation nodes partitioned into ~54% reachable, ~26% frontier, ~21% permanently-open, with 8 bounds derived so far">
+  <!-- LAYOUT
+    (36, 40, 540, 20, "Session 677 · the campaign, mapped")
+    (36, 62, 470, 13, "deriving the physics behind every validation node")
+    (560, 62, 300, 12, "asserted [a, b]  ──▶  ⊢ first-principles theorem")
+    (36, 90, 828, 11, "THE 224 VALIDATION NODES, BY DERIVABILITY — names its own ceiling first")
+    (259, 126, 0, 13, "REACHABLE")            (259, 142, 0, 11, "~120 nodes · 54% · S / M / L")
+    (585, 126, 0, 13, "FRONTIER")             (585, 142, 0, 11, "~58 · 26% · XL")
+    (775, 126, 0, 13, "OPEN")                 (775, 142, 0, 11, "~46 · 21% · sorry")
+    (62, 174, 800, 11.5, "REACHABLE harvest Mathlib + the repo's own proofs · 8 landed")
+    (62, 196, 800, 11.5, "FRONTIER perturbative loop engine · Lorentzian geometry · modular")
+    (62, 218, 800, 11.5, "OPEN SM free parameters · the Lambda value · the Clay mass gap")
+    (36, 240, 828, 10.5, "principle: a derived bound swaps a hand-typed interval for a theorem")
+    (36, 258, 828, 10.5, "landed e.g. bcs_gap_ratio_matches_derived + 7 more")
+    (36, 288, 828, 10.5, "this session: the campaign compiled into Papers/validation-as-proof")
+  -->
+  <defs>
+    <linearGradient id="bg677" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#11161d"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg677)"/>
+
+  <!-- title + mechanism glyph -->
+  <text x="36" y="40" fill="#e6edf3" font-family="monospace" font-size="20" font-weight="bold">Session 677 · the campaign, mapped</text>
+  <text x="36" y="62" fill="#9aa3ad" font-family="monospace" font-size="13">deriving the physics behind every validation node</text>
+  <text x="560" y="62" fill="#6e7681" font-family="monospace" font-size="12">asserted <tspan fill="#8b949e">[a, b]</tspan>  ──▶  <tspan fill="#3fb950">⊢ first-principles theorem</tspan></text>
+
+  <!-- section caption -->
+  <text x="36" y="90" fill="#6e7681" font-family="monospace" font-size="11" letter-spacing="0.5">THE 224 VALIDATION NODES, BY DERIVABILITY — names its own ceiling first</text>
+
+  <!-- partition bar (segment widths ∝ node fraction 120 / 58 / 46 of 224) -->
+  <rect x="40"  y="104" width="439" height="46" fill="#0b2114" stroke="#2ea043" stroke-width="1.2"/>
+  <rect x="479" y="104" width="212" height="46" fill="#2b2207" stroke="#bb8009" stroke-width="1.2"/>
+  <rect x="691" y="104" width="168" height="46" fill="#2d1316" stroke="#da3633" stroke-width="1.2" stroke-dasharray="5 3"/>
+
+  <!-- segment labels -->
+  <text x="259" y="126" fill="#3fb950" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">REACHABLE</text>
+  <text x="259" y="142" fill="#7ee19a" font-family="monospace" font-size="11" text-anchor="middle">~120 nodes · 54% · S / M / L</text>
+  <text x="585" y="126" fill="#d29922" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">FRONTIER</text>
+  <text x="585" y="142" fill="#e3b964" font-family="monospace" font-size="11" text-anchor="middle">~58 · 26% · XL</text>
+  <text x="775" y="126" fill="#f85149" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">OPEN</text>
+  <text x="775" y="142" fill="#f0837e" font-family="monospace" font-size="11" text-anchor="middle">~46 · 21% · sorry</text>
+
+  <!-- legend rows (baselines clear of the 225-235 + 278-285 gutters) -->
+  <rect x="40" y="163" width="13" height="13" fill="#0b2114" stroke="#2ea043"/>
+  <text x="62" y="174" fill="#8b949e" font-family="monospace" font-size="11.5"><tspan fill="#3fb950">REACHABLE</tspan>  harvest Mathlib + the repo's own proofs · <tspan fill="#7ee19a">8 landed → ⊢ 8 derived</tspan> (7 genuine + 1 partial)</text>
+
+  <rect x="40" y="185" width="13" height="13" fill="#2b2207" stroke="#bb8009"/>
+  <text x="62" y="196" fill="#8b949e" font-family="monospace" font-size="11.5"><tspan fill="#d29922">FRONTIER</tspan>  perturbative loop engine · Lorentzian geometry (in no prover) · modular theory · textbook, unbuilt</text>
+
+  <rect x="40" y="207" width="13" height="13" fill="#2d1316" stroke="#da3633"/>
+  <text x="62" y="218" fill="#8b949e" font-family="monospace" font-size="11.5"><tspan fill="#f85149">OPEN</tspan>  SM free parameters · the Λ value · the Clay mass gap — never scheduled, a typed sorry that keeps the statement</text>
+
+  <!-- principle + honest locator -->
+  <text x="36" y="240" fill="#6e7681" font-family="monospace" font-size="10.5">principle: a derived bound swaps a hand-typed interval for a theorem the consistency proof references — the chip undercounts (ceilings / exact-equalities tracked under their own names)</text>
+  <text x="36" y="258" fill="#6e7681" font-family="monospace" font-size="10.5">landed e.g. <tspan data-lean-file="PhysProof/Validation/CondensedMatter/SuperconductorTest.lean" data-lean-line="245" style="cursor:pointer" text-decoration="underline" fill="#8fb4ff">bcs_gap_ratio_matches_derived ↗</tspan>  ·  Φ₀=h/2e · QSL π/2,2/π · de Sitter S=3π/GΛ · Higgs v · θ_W (partial)</text>
+
+  <!-- footer -->
+  <line x1="36" y1="272" x2="864" y2="272" stroke="#21262d" stroke-width="1"/>
+  <text x="36" y="288" fill="#8b949e" font-family="monospace" font-size="10.5">this session: the campaign compiled into Papers/validation-as-proof §2.E · 42.2% axiom coverage · build clean · honest by construction</text>
+</svg>
