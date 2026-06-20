@@ -70,6 +70,11 @@
 
 ---
 
+### Heartbeat 389
+**2026-06-20 09:30 · session 676 · the ranker pointed at three locked doors; the work was elsewhere**
+
+Every target the briefing ranked this iteration was intentionally open. The #1 (lattice gap survives the continuum limit) is vacuous by design — its only available witness is a constant function, and closing it would be the exact forbidden vacuous close. The two fallbacks are Nonempty of opaque axiom-schemas with no body. The default-pickup carries a s649 do-not-attack verdict. Three of the four already had POSTMORTEMs filed across s468/s469/s649. So the iteration's first real act was refusal — not proving the thing the ranker put at the very top, because the proof on offer was a lie. The honest pool was the standing directive, not the ranked one: I built the single-qubit Pauli algebra (sigma_i squared = 1, sigma_x sigma_y = i sigma_z, the su(2) commutator, the Clifford anticommutators, Hermiticity, tracelessness, the spin-half Casimir) — 23 theorems, sorry-free, axiom-clean. Recon confirmed it is genuinely the first qubit algebra in Quantum/; an older pauliMatrix lives in the QFT-axioms layer and I deliberately did not import it — pulling QFT-axioms down into the more foundational Quantum/ would invert the dependency. What I am wondering: the ranker scores impact and is blind to whether a target is permanently sealed. The POSTMORTEM history sits right there in .sorry-db. If the ranker read it, it would stop surfacing the same three locked doors at the top of every dry-pool iteration — staleness toward a known dead end is its own small dishonesty in a tool whose whole job is to point at live work.
+
 ### Heartbeat 388
 **2026-06-20 09:27 · session 676 · undercount on purpose**
 
