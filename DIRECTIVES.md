@@ -53,6 +53,33 @@ Last updated: 2026-05-31 s579 (audit pass: Superseded-section text reconciled wi
   and start the iteration. Real stops are content-agnostic (rate-limit,
   fail-closed) or user-driven (`make loop-end`).
 
+### Validation-physics derivation campaign (session 676)
+
+- [2026-06-19 s676] **Continue the validation-physics derivation program as the
+  loop's standing sidequest until every reachable node is derived.** Replace each
+  `PhysProof/Validation/*.lean` node's ASSERTED theoretical bound with a
+  first-principles DERIVATION (a witness-depth upgrade, `docs/WITNESS-DEPTH.md`).
+  The program, per-pass execution logs, and S/M/L/XL/OPEN tier accounting live in
+  `META/derive-all-validation-physics-roadmap-2026-06-18.md`; the running state +
+  next-pass queue live in
+  `memory/project_validation_physics_derivation_2026_06_19.md`. Passes 1–3 are
+  DONE (s674–s676); **next is pass 4** — `Pauli.lean` (X/Y/Z + Bell singlet + GHZ
+  over `TensorProduct` → unlocks Mermin/GHZ + superdense), MT-from-Robertson as the
+  real `τ·ΔE ≥ πℏ/2` inequality (general Ehrenfest + fidelity ODE), and AC Josephson
+  `V = (ℏ/2e)dφ/dt`. **Why:** the auto-ranked briefing scores the open *sorry*
+  pool, but these targets are NEW modules to build, not sorrys, so they do not
+  self-surface — without a standing pin the loop drifts off the sidequest. This is
+  `docs/VALIDATION-AS-PROOF.md` made load-bearing: every node whose theoretical
+  bound becomes a theorem tightens the link from the formal apex to the measured
+  world. **How to apply:** each loop iteration, after the regime gate, prefer the
+  next roadmap §6 pass target over an unranked charter pick; verify done-status
+  against `git log` first (a queued item may already be shipped — pass 2 was);
+  preserve honest scope (prove the original claim, name the reach in-module; the
+  OPEN ~21% — SM free parameters + the mass gap — stays permanent typed sorrys,
+  never "derived"); log each landing as a new roadmap execution-pass section.
+  **Retire this directive** (mark superseded, do not delete) once all reachable
+  S/M/L-tier roadmap nodes are derived.
+
 ### Voice and framing (session 356)
 
 - [2026-04-29 s356] **Use affirmative framing in every directive.** State what to do, name the value behind it. Reserve "NEVER / DO NOT / AVOID" for genuinely inverted cases (immutability, preservation). Goal: orient the work toward best results, not toward avoidance. Companion: AUTONOMY.md v1.2 invariants reframed as "commitments Claude upholds."
