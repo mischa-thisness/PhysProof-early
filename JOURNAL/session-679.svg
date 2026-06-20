@@ -1,0 +1,55 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 679 — the information-theoretic characterization of the holographic entropy cone. Three regions A, B, C as overlapping circles: pairwise overlaps are the mutual informations I(A:B), I(A:C), I(B:C), all nonnegative by subadditivity; the central triple region is the tripartite information I3. Monogamy of mutual information is exactly I3 <= 0 — holographic states are monogamous, the GHZ state has I3 > 0 and breaks it.">
+  <!-- LAYOUT
+    (28, 30, 470, 17, "The cone, in information-theoretic words")
+    (28, 48, 520, 11.5, "session 679 · I(A:B) >= 0 from subadditivity · MMI  <=>  I3 <= 0")
+    (872, 30, 200, 9.5, "3 theorems · axiom-clean")
+    (300, 96, 16, 13, "A")  (470, 96, 16, 13, "B")  (385, 274, 16, 13, "C")
+    (352, 132, 60, 10, "I(A:B)")
+    (300, 210, 60, 10, "I(A:C)")
+    (440, 210, 60, 10, "I(B:C)")
+    (391, 182, 16, 12, "I₃")
+    (628, 120, 250, 14, "MMI  <=>  I3 <= 0")
+    (628, 160, 250, 12, "holographic:  I3 <= 0  (monogamous)")
+    (648, 188, 250, 12, "GHZ₄ (s677):  I₃ > 0  (breaks it)")
+    (628, 214, 250, 11, "I3 = I(A:B) + I(A:C) - I(A:BC)")
+    (28, 293, 360, 9, "mutual info >= 0 is subadditivity, in disguise")
+  -->
+  <defs>
+    <linearGradient id="bg679" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0f1c"/>
+      <stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg679)"/>
+  <text x="28" y="30" fill="#e8eef7" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="17" font-weight="600">The cone, in information-theoretic words</text>
+  <text x="28" y="48" fill="#8e9bb6" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="11.5">session 679 · I(A:B) ≥ 0 from subadditivity · MMI  ⇔  I₃ ≤ 0</text>
+  <text x="872" y="30" fill="#8e9bb6" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="9.5" text-anchor="end">3 theorems · axiom-clean</text>
+
+  <!-- three-region Venn: pairwise overlaps = mutual informations, center = tripartite info -->
+  <circle cx="340" cy="150" r="74" fill="#4d7fd6" fill-opacity="0.16" stroke="#4d7fd6" stroke-width="1.6"/>
+  <circle cx="456" cy="150" r="74" fill="#36d399" fill-opacity="0.13" stroke="#36d399" stroke-width="1.6"/>
+  <circle cx="398" cy="226" r="74" fill="#e0a23a" fill-opacity="0.13" stroke="#e0a23a" stroke-width="1.6"/>
+  <!-- region labels -->
+  <text x="300" y="96" fill="#9fb8e6" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="600">A</text>
+  <text x="470" y="96" fill="#7fe0bd" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="600">B</text>
+  <text x="385" y="288" fill="#e9c074" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="600">C</text>
+  <!-- pairwise mutual informations (overlap labels) -->
+  <text x="372" y="130" fill="#aeb9cc" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="10" text-anchor="middle">I(A:B)</text>
+  <text x="312" y="206" fill="#aeb9cc" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="10" text-anchor="middle">I(A:C)</text>
+  <text x="486" y="206" fill="#aeb9cc" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="10" text-anchor="middle">I(B:C)</text>
+  <!-- central triple region = tripartite information -->
+  <circle cx="398" cy="178" r="15" fill="#ef5a6f" fill-opacity="0.22" stroke="#ef5a6f" stroke-width="1.2"/>
+  <text x="398" y="182" fill="#f0879a" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="12" text-anchor="middle" font-weight="600">I₃</text>
+
+  <!-- the equivalence + the two regimes -->
+  <line x1="600" y1="74" x2="600" y2="262" stroke="#1c2740" stroke-width="1"/>
+  <text x="628" y="124" fill="#e8eef7" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="600">MMI  ⇔  I₃ ≤ 0</text>
+  <circle cx="634" cy="156" r="4" fill="#36d399"/>
+  <text x="648" y="160" fill="#36d399" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="12">holographic:  I₃ ≤ 0  (monogamous)</text>
+  <circle cx="634" cy="184" r="4" fill="#ef5a6f"/>
+  <text x="648" y="188" fill="#ef5a6f" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="12">GHZ₄ (s677):  I₃ &gt; 0  (breaks it)</text>
+  <text x="628" y="214" fill="#7c89a3" font-family="ui-monospace,Menlo,monospace" font-size="11">I₃ = I(A:B) + I(A:C) − I(A:BC)</text>
+
+  <text x="28" y="293" fill="#6e7c98" font-family="ui-monospace,Menlo,monospace" font-size="9">mutual info ≥ 0 is subadditivity, in disguise</text>
+</svg>

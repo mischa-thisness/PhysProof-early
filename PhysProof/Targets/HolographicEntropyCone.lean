@@ -339,6 +339,52 @@ theorem isHolographic_conic_comb {c₁ c₂ : ℝ} (hc₁ : 0 ≤ c₁) (hc₂ :
     IsHolographic ((E₁.smul c₁ hc₁).add (E₂.smul c₂ hc₂)) :=
   isHolographic_add (isHolographic_smul hc₁ h₁) (isHolographic_smul hc₂ h₂)
 
+/-! ## Information-theoretic characterization (the textbook form)
+
+The cone inequalities have standard names in information theory. Subadditivity
+is exactly nonnegativity of mutual information `I(A:B) = S(A)+S(B)-S(A∪B)`, and
+monogamy of mutual information is exactly nonpositivity of the *tripartite
+information* `I₃`. These restatements make the `mutualInfo` definition do real
+work and connect the cone to the form used in the holography literature. -/
+
+/-- Subadditivity is exactly nonnegativity of mutual information. -/
+theorem mutualInfo_nonneg (E : EntropyVector ι) (h : Subadditivity E)
+    {A B : Finset ι} (hAB : Disjoint A B) : 0 ≤ mutualInfo E A B := by
+  have := h A B hAB
+  unfold mutualInfo
+  linarith
+
+/-- Tripartite information `I₃(A:B:C) = S(A)+S(B)+S(C) - S(A∪B) - S(A∪C) -
+S(B∪C) + S(A∪B∪C)`. Monogamy of mutual information is precisely `I₃ ≤ 0`; for
+generic (non-holographic) states `I₃` can be positive. -/
+def tripartiteInfo (E : EntropyVector ι) (A B C : Finset ι) : ℝ :=
+  E.S A + E.S B + E.S C - E.S (A ∪ B) - E.S (A ∪ C) - E.S (B ∪ C) + E.S (A ∪ B ∪ C)
+
+/-- The standard identity `I₃ = I(A:B) + I(A:C) - I(A:B∪C)`: tripartite
+information is the failure of mutual information to be additive over `B, C`. -/
+theorem tripartiteInfo_eq_mutualInfo (E : EntropyVector ι) (A B C : Finset ι) :
+    tripartiteInfo E A B C
+      = mutualInfo E A B + mutualInfo E A C - mutualInfo E A (B ∪ C) := by
+  unfold tripartiteInfo mutualInfo
+  rw [Finset.union_assoc]
+  ring
+
+/-- **MMI is exactly nonpositivity of tripartite information.** This is the form
+in which monogamy is usually stated in the holography literature: holographic
+states have `I₃ ≤ 0` for all pairwise-disjoint regions, and that is what
+distinguishes them. -/
+theorem mmi_iff_tripartite_nonpos (E : EntropyVector ι) :
+    MonogamyMI E ↔ ∀ A B C : Finset ι, Disjoint A B → Disjoint B C → Disjoint A C →
+      tripartiteInfo E A B C ≤ 0 := by
+  unfold MonogamyMI tripartiteInfo
+  constructor
+  · intro h A B C hab hbc hac
+    have := h A B C hab hbc hac
+    linarith
+  · intro h A B C hab hbc hac
+    have := h A B C hab hbc hac
+    linarith
+
 /-! ## The geometry side: a finite-graph cut function
 
 In the bit-thread / Ryu-Takayanagi discrete model, a region's entropy is the
@@ -513,6 +559,9 @@ assert_no_sorry mmi_independent_of_sa_ssa
 assert_no_sorry isHolographic_add
 assert_no_sorry isHolographic_smul
 assert_no_sorry isHolographic_conic_comb
+assert_no_sorry mutualInfo_nonneg
+assert_no_sorry tripartiteInfo_eq_mutualInfo
+assert_no_sorry mmi_iff_tripartite_nonpos
 
 #check (cardModel_isHolographic (Fin 3) : IsHolographic (cardModel (Fin 3)))
 

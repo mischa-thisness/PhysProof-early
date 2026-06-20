@@ -1,0 +1,46 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 679 (mobile) — the information-theoretic characterization of the holographic entropy cone. Three regions A, B, C overlap: pairwise overlaps are mutual informations (all nonnegative by subadditivity), the central triple region is the tripartite information I3. Monogamy of mutual information is exactly I3 <= 0; holographic states are monogamous, the GHZ state has I3 > 0. Three new axiom-clean theorems.">
+  <!-- LAYOUT (460x820 portrait, body>=14, fine>=11)
+    (28, 52, "Session 679")  (28, 84, "the cone, in info words")
+    (28, 116, "I(A:B) >= 0  ·  MMI <=> I3<=0")
+    VENN three circles ~(180,310)(280,310)(230,400) r95; A,B,C labels; overlaps; center I3
+    block y560.. : equivalence + two regimes + identity ; footer y788
+  -->
+  <defs>
+    <linearGradient id="bg679m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#11161d"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="820" fill="url(#bg679m)"/>
+
+  <!-- title -->
+  <text x="28" y="52" fill="#e6edf3" font-family="monospace" font-size="30" font-weight="bold">Session 679</text>
+  <text x="28" y="84" fill="#9aa3ad" font-family="monospace" font-size="20">the cone, in info words</text>
+  <text x="28" y="116" fill="#8b949e" font-family="monospace" font-size="15">I(A:B) &gt;= 0  ·  MMI &lt;=&gt; I3&lt;=0</text>
+
+  <!-- three-region Venn -->
+  <circle cx="180" cy="310" r="95" fill="#58a6ff" fill-opacity="0.16" stroke="#58a6ff" stroke-width="2"/>
+  <circle cx="280" cy="310" r="95" fill="#3fb950" fill-opacity="0.14" stroke="#3fb950" stroke-width="2"/>
+  <circle cx="230" cy="400" r="95" fill="#e0a23a" fill-opacity="0.14" stroke="#e0a23a" stroke-width="2"/>
+  <text x="120" y="250" fill="#9fb8e6" font-family="monospace" font-size="18" font-weight="bold">A</text>
+  <text x="330" y="250" fill="#7fe0bd" font-family="monospace" font-size="18" font-weight="bold">B</text>
+  <text x="222" y="500" fill="#e9c074" font-family="monospace" font-size="18" font-weight="bold">C</text>
+  <text x="190" y="276" fill="#aeb9cc" font-family="monospace" font-size="13">I(A:B)</text>
+  <text x="120" y="400" fill="#aeb9cc" font-family="monospace" font-size="13">I(A:C)</text>
+  <text x="290" y="400" fill="#aeb9cc" font-family="monospace" font-size="13">I(B:C)</text>
+  <circle cx="230" cy="340" r="22" fill="#ef5a6f" fill-opacity="0.22" stroke="#ef5a6f" stroke-width="1.5"/>
+  <text x="218" y="346" fill="#f0879a" font-family="monospace" font-size="17" font-weight="bold">I3</text>
+
+  <!-- equivalence + regimes -->
+  <text x="28" y="576" fill="#e6edf3" font-family="monospace" font-size="20" font-weight="bold">MMI &lt;=&gt; I3 &lt;= 0</text>
+  <circle cx="34" cy="606" r="5" fill="#3fb950"/>
+  <text x="50" y="612" fill="#3fb950" font-family="monospace" font-size="15">holographic: I3 &lt;= 0</text>
+  <circle cx="34" cy="636" r="5" fill="#ef5a6f"/>
+  <text x="50" y="642" fill="#ef5a6f" font-family="monospace" font-size="15">GHZ4 (s677): I3 &gt; 0</text>
+
+  <!-- identity + theorems -->
+  <text x="28" y="688" fill="#8b949e" font-family="monospace" font-size="14">I3 = I(A:B)+I(A:C)-I(A:BC)</text>
+  <text x="28" y="724" fill="#6e7681" font-family="monospace" font-size="13" letter-spacing="0.5">NEW, AXIOM-CLEAN:</text>
+  <text x="28" y="750" fill="#3fb950" font-family="monospace" font-size="14">mmi_iff_tripartite_nonpos</text>
+  <text x="28" y="788" fill="#6e7681" font-family="monospace" font-size="13">mutual info &gt;= 0 = subadditivity</text>
+</svg>
