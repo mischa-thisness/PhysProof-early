@@ -1,63 +1,61 @@
-<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 676 — asymptotic-freedom rate g_k = O(k^-1/2), three witness depths of one fact">
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 676 — pass 3: three validation-node bounds upgraded from hand-typed literals to derived theorems">
   <!-- LAYOUT
-    (36, 44, 560, 20, "Session 676 · asymptotic freedom, made quantitative")
-    (36, 68, 470, 13, "in-house construction · beside the uv_stability wall · axiom-clean · sorry-free")
-    (452, 248, 22, 11, "k →")
-    (64, 116, 10, 11, "g")
-    (250, 150, 130, 11, "1/g²  grows  ∝ k")
-    (250, 168, 150, 11, "⇒  g_k ∝ k^(-1/2)")
-    (500, 120, 230, 14, "three depths of one fact")
-    (514, 151, 70, 12.5, "g_k → 0")
-    (514, 166, 320, 10.5, "coupling_tendsto_zero · s675 · qualitative limit")
-    (514, 195, 160, 12.5, "g_k ≤ √(2 / (b₀·k))")
-    (514, 210, 310, 10.5, "coupling_rate_explicit · s676 · exact constant")
-    (514, 239, 150, 12.5, "g_k = O(k^(-1/2))")
-    (514, 254, 330, 10.5, "coupling_isBigO_inv_sqrt · s676 · strictly stronger")
-    (36, 288, 760, 10.5, "#[propext, Classical.choice, Quot.sound] · 8614/8614 jobs green · 1≤k load-bearing (k=0 ⇒ junk-value falsity)")
+    (36, 42, 620, 20, "Session 676 · the witness-depth ladder, pointed outward")
+    (36, 65, 540, 13, "pass 3 · a hand-typed theoretical bound becomes a theorem · 2 genuine + 1 partial · axiom-clean")
+    (372, 104, 70, 11, "ASSERTED")            (372, 104b, "DERIVED")
+    Row Josephson  (y 116..158)
+    Row MT/Lloyd   (y 166..208)
+    Row Weinberg   (y 216..258)
+    (36, 288, 820, 10.5, "8616/8616 jobs green · #[propext, Classical.choice, Quot.sound] · scope boundaries named in-module, not hidden")
   -->
   <defs>
-    <linearGradient id="bg676" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="bg676b" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0d1117"/>
       <stop offset="1" stop-color="#11161d"/>
     </linearGradient>
-    <linearGradient id="curve676" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#58a6ff"/>
-      <stop offset="1" stop-color="#3fb950"/>
-    </linearGradient>
+    <marker id="ar676" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#6e7681"/>
+    </marker>
   </defs>
-  <rect width="900" height="300" fill="url(#bg676)"/>
+  <rect width="900" height="300" fill="url(#bg676b)"/>
 
   <!-- title -->
-  <text x="36" y="44" fill="#e6edf3" font-family="monospace" font-size="20" font-weight="bold">Session 676 · asymptotic freedom, made quantitative</text>
-  <text x="36" y="68" fill="#9aa3ad" font-family="monospace" font-size="13">in-house construction · beside the uv_stability wall · axiom-clean · sorry-free</text>
+  <text x="36" y="42" fill="#e6edf3" font-family="monospace" font-size="20" font-weight="bold">Session 676 · the witness-depth ladder, pointed outward</text>
+  <text x="36" y="65" fill="#9aa3ad" font-family="monospace" font-size="13">pass 3 · a hand-typed theoretical bound becomes a theorem · 2 genuine + 1 partial · axiom-clean</text>
 
-  <!-- plot panel -->
-  <rect x="36" y="92" width="430" height="176" rx="6" fill="#0b0f14" stroke="#21262d"/>
-  <line x1="70" y1="244" x2="446" y2="244" stroke="#30363d" stroke-width="1.4"/>
-  <line x1="70" y1="244" x2="70" y2="108" stroke="#30363d" stroke-width="1.4"/>
-  <text x="452" y="248" fill="#9aa3ad" font-family="monospace" font-size="11" text-anchor="end">k →</text>
-  <text x="64" y="116" fill="#9aa3ad" font-family="monospace" font-size="11" text-anchor="end">g</text>
-  <!-- decay g ~ 1/sqrt(k) -->
-  <path d="M 74 116 Q 130 214 210 230 T 444 240" fill="none" stroke="url(#curve676)" stroke-width="3"/>
-  <!-- envelope sqrt(2/(b0 k)) -->
-  <path d="M 74 128 Q 150 222 240 234 T 444 241" fill="none" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.85"/>
-  <text x="250" y="150" fill="#c9d1d9" font-family="monospace" font-size="11">1/g²  grows  ∝ k</text>
-  <text x="250" y="168" fill="#c9d1d9" font-family="monospace" font-size="11">⇒  g_k ∝ k^(-1/2)</text>
+  <!-- column headers -->
+  <text x="60" y="100" fill="#6e7681" font-family="monospace" font-size="10.5" letter-spacing="1">ASSERTED  (literal)</text>
+  <text x="486" y="100" fill="#6e7681" font-family="monospace" font-size="10.5" letter-spacing="1">DERIVED  (theorem)</text>
+  <line x1="36" y1="108" x2="864" y2="108" stroke="#21262d" stroke-width="1"/>
 
-  <!-- ladder of three witness depths -->
-  <text x="500" y="120" fill="#e6edf3" font-family="monospace" font-size="14" font-weight="bold">three depths of one fact</text>
+  <!-- Row 1: Josephson -->
+  <text x="36" y="130" fill="#58a6ff" font-family="monospace" font-size="13" font-weight="bold">Josephson Φ₀</text>
+  <text x="60" y="150" fill="#8b949e" font-family="monospace" font-size="12">2.0678 fWb  (docstring number)</text>
+  <line x1="372" y1="140" x2="470" y2="140" stroke="#6e7681" stroke-width="1.4" marker-end="url(#ar676)"/>
+  <text x="486" y="138" fill="#3fb950" font-family="monospace" font-size="12">exp(i·(q/ℏ)Φ)=1  ⇔  Φ = n·h/(2e)</text>
+  <text x="486" y="154" fill="#6e7681" font-family="monospace" font-size="10">condensate_singlevalued_iff · 2e = Cooper pair</text>
+  <rect x="800" y="120" width="58" height="17" rx="8" fill="#0b2e13" stroke="#2ea043"/>
+  <text x="809" y="132" fill="#3fb950" font-family="monospace" font-size="10">genuine</text>
 
-  <rect x="500" y="134" width="368" height="38" rx="5" fill="#0b0f14" stroke="#1f6feb"/>
-  <text x="514" y="151" fill="#58a6ff" font-family="monospace" font-size="12.5">g_k → 0</text>
-  <text x="514" y="166" fill="#9aa3ad" font-family="monospace" font-size="10.5">coupling_tendsto_zero · s675 · qualitative limit</text>
+  <!-- Row 2: MT / Lloyd -->
+  <text x="36" y="182" fill="#58a6ff" font-family="monospace" font-size="13" font-weight="bold">QSL π/2, 2/π</text>
+  <text x="60" y="202" fill="#8b949e" font-family="monospace" font-size="12">1.5708 · 0.6366  (decimals)</text>
+  <line x1="372" y1="192" x2="470" y2="192" stroke="#6e7681" stroke-width="1.4" marker-end="url(#ar676)"/>
+  <text x="486" y="190" fill="#3fb950" font-family="monospace" font-size="12">π/2, 2/π in π-bound bands · (π/2)(2/π)=1</text>
+  <text x="486" y="206" fill="#6e7681" font-family="monospace" font-size="10">MandelstamTammConstant · constant, not the τΔE≥πℏ/2 ineq</text>
+  <rect x="800" y="172" width="58" height="17" rx="8" fill="#0b2e13" stroke="#2ea043"/>
+  <text x="809" y="184" fill="#3fb950" font-family="monospace" font-size="10">genuine</text>
 
-  <rect x="500" y="178" width="368" height="38" rx="5" fill="#0b0f14" stroke="#2ea043"/>
-  <text x="514" y="195" fill="#3fb950" font-family="monospace" font-size="12.5">g_k ≤ √(2 / (b₀·k))</text>
-  <text x="514" y="210" fill="#9aa3ad" font-family="monospace" font-size="10.5">coupling_rate_explicit · s676 · exact constant</text>
+  <!-- Row 3: Weinberg -->
+  <text x="36" y="234" fill="#58a6ff" font-family="monospace" font-size="13" font-weight="bold">Weinberg θ_W</text>
+  <text x="60" y="254" fill="#8b949e" font-family="monospace" font-size="12">[0.22, 0.24]  (free window)</text>
+  <line x1="372" y1="244" x2="470" y2="244" stroke="#6e7681" stroke-width="1.4" marker-end="url(#ar676)"/>
+  <text x="486" y="242" fill="#d29922" font-family="monospace" font-size="12">weinbergAngle_running 59,29.6 ∈ [0.231,0.2315]</text>
+  <text x="486" y="258" fill="#6e7681" font-family="monospace" font-size="10">formula output · GUT limit 3/8 derived · inputs recorded</text>
+  <rect x="804" y="224" width="54" height="17" rx="8" fill="#33260a" stroke="#bb8009"/>
+  <text x="812" y="236" fill="#d29922" font-family="monospace" font-size="10">partial</text>
 
-  <rect x="500" y="222" width="368" height="38" rx="5" fill="#0b0f14" stroke="#a371f7"/>
-  <text x="514" y="239" fill="#d2a8ff" font-family="monospace" font-size="12.5">g_k = O(k^(-1/2))</text>
-  <text x="514" y="254" fill="#9aa3ad" font-family="monospace" font-size="10.5">coupling_isBigO_inv_sqrt · s676 · strictly stronger</text>
-
-  <text x="36" y="288" fill="#8b949e" font-family="monospace" font-size="10.5">#[propext, Classical.choice, Quot.sound] · 8614/8614 jobs green · 1≤k load-bearing (k=0 ⇒ junk-value falsity)</text>
+  <!-- footer -->
+  <line x1="36" y1="272" x2="864" y2="272" stroke="#21262d" stroke-width="1"/>
+  <text x="36" y="288" fill="#8b949e" font-family="monospace" font-size="10.5">8616/8616 jobs green · #[propext, Classical.choice, Quot.sound] · scope boundaries named in-module, not hidden</text>
 </svg>

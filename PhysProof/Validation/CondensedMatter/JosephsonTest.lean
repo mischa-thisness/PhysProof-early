@@ -155,6 +155,7 @@ PAPER: Taylor & Witt, "New International Electrical Reference Standards Based on
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
+import PhysProof.Physics.CondensedMatter.JosephsonRelation
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -263,6 +264,24 @@ theorem flux_quantum_matches_h_over_2e :
   apply Measurement.consistentWith_Icc
   · simp [flux_quantum_deaver_fairbank]; norm_num
   · simp [flux_quantum_deaver_fairbank]; norm_num
+
+/-- **Witness-depth upgrade (derived bound).** The theoretical value `2.0678 fWb`
+    is no longer a hand-typed docstring literal: it is `PhysProof.fluxQuantumFemtoWeber`
+    `= h/(2e)` on CODATA-exact `h`, `e`, *proved* (`fluxQuantumFemtoWeber_mem_band`)
+    to lie in the band `[2.06, 2.08]`, which in turn sits inside the Deaver–Fairbank
+    measured window `[2.04, 2.10]`. The winding *structure* `Φ = n·h/(2e)` is the
+    genuine `iff` `PhysProof.condensate_singlevalued_iff`. Mirrors
+    `bcs_gap_ratio_matches_derived` in `SuperconductorTest`. -/
+theorem flux_quantum_matches_derived :
+    fluxQuantumFemtoWeber ∈ Set.Icc ((206 : ℝ) / 100) ((208 : ℝ) / 100) ∧
+      Set.Icc ((206 : ℝ) / 100) ((208 : ℝ) / 100) ⊆
+        Set.Icc (204 / 100 : ℝ) (210 / 100) ∧
+      flux_quantum_deaver_fairbank.consistentWith
+        (Set.Icc (204 / 100 : ℝ) (210 / 100)) := by
+  refine ⟨fluxQuantumFemtoWeber_mem_band, ?_, flux_quantum_matches_h_over_2e⟩
+  intro x hx
+  rw [Set.mem_Icc] at hx ⊢
+  exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
 
 /-! ## Shapiro step confirms the AC Josephson relation -/
 

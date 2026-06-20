@@ -273,12 +273,25 @@ theorem weinbergAngle_at_GUT (α_inv : ℝ) (hα : α_inv > 0) :
   rw [div_eq_div_iff hden (by norm_num : (8 : ℝ) ≠ 0)]
   ring
 
-/-- Verification at the measured M_Z couplings (α₁⁻¹ = 59.0, α₂⁻¹ = 29.6):
-    the running Weinberg angle lands within 0.001 of the measured
-    sin²θ_W(M_Z) = 0.2312 (the formula gives 88.8/383.8 ≈ 0.2314). -/
-example : 0.231 < weinbergAngle_running 59.0 29.6 ∧
-    weinbergAngle_running 59.0 29.6 < 0.232 := by
-  norm_num [weinbergAngle_running]
+/-- **The running Weinberg angle at the measured M_Z couplings lands in the band
+    `[0.231, 0.2315]`** — the OUTPUT of the in-house `weinbergAngle_running`
+    formula (the same group-theory-weighted formula whose GUT limit `3/8` is
+    derived in `weinbergAngle_at_GUT`), evaluated at `α₁⁻¹ = 59.0, α₂⁻¹ = 29.6`;
+    `88.8/383.8 ≈ 0.23137`, matching the measured `sin²θ_W(M_Z) = 0.23121`.
+
+    **Honest scope.** The input inverse-couplings `59.0, 29.6` and the underlying
+    one-loop β-coefficients are *recorded experimental numerals*, not assembled
+    from Dynkin/Casimir group theory. So this is the running formula's value at
+    measured inputs — **not** an end-to-end first-principles running of `3/8`
+    down to `M_Z` (that requires the K2 perturbative-loop stack: assembled `β₀`
+    color factors + the unification-scale solve, which remain open). The genuine
+    derived content is the *formula's structure* and its `3/8` GUT limit; this
+    theorem lets the validation node cite the formula's output rather than a free
+    literal. -/
+theorem weinbergAngle_running_MZ_band :
+    weinbergAngle_running 59.0 29.6 ∈ Set.Icc ((231 : ℝ) / 1000) ((2315 : ℝ) / 10000) := by
+  rw [Set.mem_Icc]
+  constructor <;> norm_num [weinbergAngle_running]
 
 /-- Consistency with the static tree-level prediction `weinbergAngle_GUT`
     (defined as 3/8 : ℚ in `StandardModelGroup.lean`): at equal couplings the

@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-19T20:16:33-06:00 -->
+<!-- Last updated: 2026-06-19T20:54:30-06:00 -->
 
 ## Current Project State
 
@@ -351,10 +351,11 @@ Build not verified at session end (.lean files changed after the last verified c
        676 sessions
 
 ### Next Priority
-- **The all-`k` sharper bound** `g_k ≤ √(2/(b₀·k + 2·g₀⁻²))` (keeps the dropped
-  `g₀⁻²`; valid at `k=0` too, same O-class, no `1 ≤ k` guard) — one `le_div_iff₀`
-  away if a downstream consumer wants the `k=0` point.
-- **The genuine `uv_stability` build** (unchanged): give
-  `BalabanPolymerRepresentation`/`OscillationBound`/`LargeFieldSuppression` real
-  content, then construct `rg_steps` as a *defined* recursion via
-  `CouplingRecursion`/`coupling_control` — charter Layer 11–14, multi-session.
+- **Pass 4 (Arc 2 continuation):** the next M-tier fast wins per roadmap §6 —
+  `Pauli.lean` (X/Y/Z + Bell singlet + GHZ over `TensorProduct`, unlocks
+  Mermin/GHZ + superdense), MT-from-Robertson as the *real* inequality (general
+  Ehrenfest + fidelity ODE, the open companion to this session's constant), and
+  `JosephsonRelation`'s AC relation `V = (ℏ/2e)dφ/dt` (needs a phase ODE).
+- **The all-`k` sharper rate** `g_k ≤ √(2/(b₀·k + 2·g₀⁻²))` (valid at `k=0`, same
+  O-class, no guard) — one `le_div_iff₀` away if a consumer wants the `k=0` point.
+- …(truncated — see latest journal)

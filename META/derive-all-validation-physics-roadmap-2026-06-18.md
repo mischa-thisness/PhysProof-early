@@ -544,6 +544,49 @@ These remain S/M-tier and reachable; they are the content of execution pass 2.
 
 ---
 
+## Execution pass 2 (2026-06-19, s675) — the queued S/M tier landed
+
+All seven pass-2 items above shipped in commit `f7de44cc2`, build-verified
+(full `lake build`, 8614 jobs, 0 new sorrys, 0 new axioms): the **full Tsirelson
+`‖C‖≤2√2` via the SOS identity** (`Physics/Quantum/TsirelsonBound.lean`,
+`chsh_tsirelson_ceiling`), the **de Sitter entropy band**
+(`CyclicUniverseTest.lean`), the **Higgs VEV from G_F** (`HiggsTest.lean`,
+`higgs_long_chain_electroweak_hierarchy_via_quartic`), the **Rydberg energy from
+α·m_e** (`FundamentalConstantsTest.lean`), the **Holevo qubit ceiling = log₂ d**
+(`InformationTheoryBenchmarksTest.lean`), the **structural no-cloning**
+(`QuantumCloningTest.lean`), and the **su(3) dim = 8 span** (`Curvature.lean`).
+(The "not yet built" note above is the pre-s675 state; pass 2 is complete.)
+
+## Execution pass 3 (2026-06-19) — three M-tier fast wins (CM, QM, GUT)
+
+A second harvest pass, build-verified (full `lake build`, **8616 jobs**, all
+linters pass, **0 new sorrys, 0 new axioms** — all new declarations depend only
+on `[propext, Classical.choice, Quot.sound]`). A 3-investigator read-only recon
+workflow produced executable derivation plans, each then implemented and
+build-gated inline.
+
+| Target | Tier | What landed | Status |
+|---|---|---|---|
+| **Josephson flux quantum Φ₀ = h/(2e)** | M | New module `Physics/CondensedMatter/JosephsonRelation.lean`: `condensate_singlevalued_iff` — the genuine winding `iff` (`exp(i·(q/ℏ)Φ)=1 ↔ (q/ℏ)Φ=2πn`) proved from Mathlib's `Complex.exp_eq_one_iff`; `flux_quantized` (Φ = n·2π/(q/ℏ)); `flux_quantum_cooper_pair` (the `2e` fixes `h/2e`); and `fluxQuantumFemtoWeber_mem_band` (CODATA-exact `h/(2e) ≈ 2.0678 fWb ∈ [2.06,2.08]`). Wired into `JosephsonTest` via `flux_quantum_matches_derived`. The Cooper-pair charge `2e` and quantization *structure* are now theorems, not a docstring literal. | ✅ built + wired |
+| **Mandelstam–Tamm / Lloyd QSL coefficients** | M (constant) | New module `Physics/Quantum/MandelstamTammConstant.lean`: closed forms `mtSaturationCoefficient := π/2` and `lloydCeilingCoefficient := 2/π`, each proved into a kernel-checked band from `Real.pi_gt_d4`/`pi_lt_d4`; exact inverse identity `mt_lloyd_product_eq_one : (π/2)·(2/π)=1`. Wired into `QuantumSpeedLimitTest` (MT, ML, Lloyd all `*_matches_derived`). **Honest scope:** derives the *constant* π/2, NOT the physical inequality `τ·ΔE ≥ πℏ/2` (needs a general Ehrenfest bridge — the in-repo `ehrenfest` is degenerate — + a fidelity ODE; left open). | ✅ built + wired |
+| **Weinberg-angle running band** | M (partial) | Promoted the anonymous `example` in `Physics/GUT/CouplingUnification.lean` to the named `weinbergAngle_running_MZ_band` (`weinbergAngle_running 59.0 29.6 ∈ [0.231,0.2315]`), the output of the in-house running formula whose GUT limit `3/8` is derived (`weinbergAngle_at_GUT`). Wired into `GUTTest` via `weak_mixing_angle_matches_derived`. **Honest scope:** PARTIAL — the input couplings (59.0, 29.6) and β-coefficients are recorded experimental numerals, so this is the formula's value at measured inputs, NOT an end-to-end running of 3/8 down to M_Z (K2 loop stack, open). | ✅ built + wired |
+
+**Realized this pass:** ~7 node-bounds moved from *asserted* toward *derived*
+(flux quantum + winding structure; MT, ML, Lloyd QSL coefficients; the Weinberg
+band), 3 new dashboard modules (`josephson_relation`, `mandelstam_tamm_constant`,
+plus the promoted Weinberg theorem). One genuine gotcha recorded: `ring` cannot
+divide by `Complex.I` (it treats `I` as an opaque atom, unaware of `I²=-1`), so
+`linear_combination -I·hn` fails — cancel `I` explicitly via
+`mul_left_cancel₀ Complex.I_ne_zero` after rewriting the RHS to `I·(2π·n)`.
+
+**Methodology note (honesty).** Two of the three landings carry explicit
+in-module scope boundaries (MT derives the *constant* not the *inequality*;
+Weinberg is a *partial* upgrade at recorded inputs). These are not defects —
+they are the witness-depth ladder applied honestly: a derived bound is earned by
+proving the original claim and naming exactly how far the derivation reaches.
+
+---
+
 ## Appendix: data-hygiene flags surfaced during analysis
 
 1. **Bell file path.** Verified on disk: the live Bell node is

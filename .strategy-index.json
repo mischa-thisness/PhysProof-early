@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-19T20:15:58.503431",
+  "generated": "2026-06-19T20:53:56.171785",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -24045,23 +24045,31 @@
       ]
     },
     {
-      "description": "**\"Name the unstated payoff in the blocker's own file\" (the dry-pool charter",
+      "description": "**The honest-scope-boundary-in-the-same-breath reflex, applied twice.** Arc 1:",
       "session": 676,
       "heading": "What worked",
       "sorry_refs": []
     },
     {
-      "description": "**Perspective-diverse verification bought accidental redundancy.** I ran the",
+      "description": "**Verify-wiring-before-editing caught a phantom target.** The pass-3 recon",
       "session": 676,
       "heading": "What worked",
       "sorry_refs": []
     },
     {
-      "description": "**The honest-boundary-in-the-same-breath reflex caught the `k=0` edge.** The",
+      "description": "**Read-only recon workflow, inline build.** A 3-investigator workflow produced",
       "session": 676,
       "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`ring` cannot divide by `Complex.I`.** It treats `I` as an opaque atom, unaware",
+      "session": 676,
+      "heading": "Proof patterns discovered",
       "sorry_refs": [
-        "k=0"
+        "ring",
+        "Complex.I",
+        "I"
       ]
     },
     {
@@ -24071,24 +24079,16 @@
       "sorry_refs": []
     },
     {
-      "description": "**Split a `\u221a` of a fraction into the big-O constant \u00d7 the comparator by",
+      "description": "**Transcendental constant \u2192 rational band is a reusable template.** `\u03c0/2`, `2/\u03c0`",
       "session": 676,
       "heading": "Proof patterns discovered",
       "sorry_refs": [
-        "\u221a"
+        "\u03c0/2",
+        "2/\u03c0"
       ]
     },
     {
-      "description": "**`Asymptotics.isBigO_iff` + `Filter.eventually_atTop \u27e81, \u2026\u27e9`** is the clean route",
-      "session": 676,
-      "heading": "Proof patterns discovered",
-      "sorry_refs": [
-        "Asymptotics.isBigO_iff",
-        "Filter.eventually_atTop \u27e81, \u2026\u27e9"
-      ]
-    },
-    {
-      "description": "**Lean's junk-value `x/0 = 0` makes the `k=0` instance *false*, not vacuous.** At",
+      "description": "**Lean's junk-value `x/0 = 0` makes the `k=0` rate instance *false*, not vacuous**",
       "session": 676,
       "heading": "Formalization insights",
       "sorry_refs": [
@@ -24097,11 +24097,11 @@
       ]
     },
     {
-      "description": "**`open \u2026 in` is a command combinator and cannot sit between a doc comment and",
+      "description": "**The `Measurement.consistentWith_Icc` scaffold makes witness-depth upgrades",
       "session": 676,
       "heading": "Formalization insights",
       "sorry_refs": [
-        "open \u2026 in"
+        "Measurement.consistentWith_Icc"
       ]
     }
   ],
@@ -26423,147 +26423,147 @@
       "module": "Foundations/Metatheory/Soundness",
       "session": 649,
       "strategy": "verification:statement-verify-and-classify",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:rfl",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:trivial",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:decide",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:simp",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:simp_all",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:norm_num",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:omega",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:tauto",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:assumption",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:constructor",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:ring",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:field_simp",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:positivity",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:linarith",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:nlinarith",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:aesop",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:exact absurd rfl (by decide)",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:simp_all <;> omega",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:aesop (config := .default)",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "decomposition:verdict-byte-chain-trace",
-      "difficulty": "trivial"
+      "difficulty": "easy"
     },
     {
       "sorry": "horizontalLift_exists_unconditional",
@@ -27289,26 +27289,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "offDiagIntegral",
-      "description": "4 JvN-input bricks land sorry-free: bounded\u2192integrable, measure-level parallelogram \u03bc_{x+y}+\u03bc_{x-y}=2\u2022(\u03bc_x+\u03bc_y), the integral parallelogram law, and bounded-symbol offDiagIntegral_add. The integral's real-smul is Module-keyed, so the Algebra-keyed Complex.real_smul/RCLike lemmas miss (s665 diamond) "
-    },
-    {
-      "type": "strategy",
-      "context": "session_671",
-      "description": "session 671: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "horizontalLift_chartLocal_smooth",
-      "description": "Adversarial statement-verify caught my horizontality conjunct as a neg_add_cancel tautology \u2014 it never touched the ODE. Fix: quantify over the ACTUAL derivative v (HasDerivWithinAt g v \u2192 \u03c9(\u03b3',v)=0), pinned via derivWithin-uniqueness on [0,1]. Genuine now, not decorative."
-    },
-    {
-      "type": "strategy",
-      "context": "horizontalLift_chartLocal",
-      "description": "Option C executed: built the genuinely-smooth horizontal-lift theorem in a new file BESIDE the mis-stated topological marker (left open by design), rather than softening the marker."
-    },
-    {
       "type": "strategy",
       "context": "session_672",
       "description": "Objective: prove haagKastler_is_lcqft_on_minkowski_unconditional (regime PROOF, pillar riemann); 5 prior attempts so VERIFY statement first; fallbacks Wightman_massGap_implies_OS_massGap, uv_stability"
@@ -27402,6 +27382,16 @@
       "type": "discovery",
       "context": "RenormalizationGroup",
       "description": "concurrent-session collision: a parallel Claude loop instance landed coupling_rate_explicit + coupling_isBigO_inv_sqrt (the asymptotic-freedom RATE companions I planned for iteration 3), built ON my committed coupling_tendsto_zero, uncommitted in the working tree. My planned coupling_sq_le is now re"
+    },
+    {
+      "type": "discovery",
+      "context": "josephson_relation",
+      "description": "ring can't divide by Complex.I (treats it as an opaque atom, doesn't know I\u00b2=-1) \u2014 linear_combination -I*hn failed; cancel via mul_left_cancel\u2080 Complex.I_ne_zero after rewriting RHS to I\u00b7(2\u03c0\u00b7n). Flux quantization \u03a6=n\u00b7h/(2e) now a genuine iff from exp_eq_one_iff."
+    },
+    {
+      "type": "strategy",
+      "context": "validation_derivation",
+      "description": "Pass 3 landed: 3 M-tier witness-depth upgrades. Two GENUINE (Josephson flux quantum \u03a6\u2080=h/2e as a winding iff; MT/Lloyd QSL constants \u03c0/2 & 2/\u03c0 in derived bands), one PARTIAL with an explicit in-module scope boundary (Weinberg band = running-formula output at recorded couplings, NOT end-to-end). The "
     }
   ],
   "effectiveness": [
@@ -32395,7 +32385,7 @@
     "journal_insights": 3301,
     "successful_attempts": 310,
     "failed_attempts": 144,
-    "activity_events": 23,
+    "activity_events": 21,
     "effectiveness_scored": 326
   },
   "by_module": {

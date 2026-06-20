@@ -98,6 +98,7 @@ PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Physics.GUT.CouplingUnification
 import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
@@ -192,6 +193,35 @@ theorem weakMixingAngleTest_consistent :
   apply Measurement.consistentWith_Icc
   · norm_num [weak_mixing_angle_pdg]
   · norm_num [weak_mixing_angle_pdg]
+
+/-- **Witness-depth upgrade (partial — derived bound).** The node's theoretical
+    window is no longer a free `[0.22, 0.24]` literal: the measured PDG value sits
+    in the tighter band `[0.231, 0.2315]` that is the *output* of the in-house
+    running formula `PhysProof.weinbergAngle_running 59.0 29.6`
+    (`weinbergAngle_running_MZ_band`), whose GUT limit `3/8` is itself derived
+    (`weinbergAngle_at_GUT`). The conjunction records: the derived running value is
+    in the band, the PDG measurement is in the band, and the band refines the
+    declared `[0.22, 0.24]` YAML window.
+
+    **Honest scope.** This is a *partial* upgrade. The running formula's input
+    couplings (59.0, 29.6) and β-coefficients are recorded experimental numerals,
+    so the band is the formula's value at measured inputs — NOT an end-to-end
+    first-principles running of `3/8` down to `M_Z` (K2 perturbative-loop stack,
+    open). See `weinbergAngle_running_MZ_band`. -/
+theorem weak_mixing_angle_matches_derived :
+    weinbergAngle_running 59.0 29.6 ∈
+        Set.Icc ((231 : ℝ) / 1000) ((2315 : ℝ) / 10000) ∧
+      weak_mixing_angle_pdg.consistentWith
+        (Set.Icc ((231 : ℝ) / 1000) ((2315 : ℝ) / 10000)) ∧
+      Set.Icc ((231 : ℝ) / 1000) ((2315 : ℝ) / 10000) ⊆
+        Set.Icc (22 / 100 : ℝ) (24 / 100) := by
+  refine ⟨weinbergAngle_running_MZ_band, ?_, ?_⟩
+  · apply Measurement.consistentWith_Icc
+    · norm_num [weak_mixing_angle_pdg]
+    · norm_num [weak_mixing_angle_pdg]
+  · intro x hx
+    rw [Set.mem_Icc] at hx ⊢
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
 
 #check proton_lifetime_limit
 #check weak_mixing_angle_pdg

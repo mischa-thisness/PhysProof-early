@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-19T20:15:57.944656",
+  "generated": "2026-06-19T20:53:55.601977",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -14672,7 +14672,7 @@
       "kind": "theorem",
       "decl_name": "self_verification_chain",
       "status": "open",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -36914,7 +36914,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 132] [success] GUT falsification",
-      "line": 151,
+      "line": 152,
       "missing_typeclasses": [],
       "name": "theorem su5_minimal_falsified",
       "reference": "",
@@ -44419,6 +44419,26 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+      "id": "josephson_relation",
+      "label": "Flux Quantum Phi_0 = h/(2e) (derived)",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "easy",
+      "blockedBy": [],
+      "blocks": [],
+      "desc": "First-principles derivation of superconducting flux quantization Phi = n*h/(2e) from condensate-phase single-valuedness (the winding theorem exp(i*(q/hbar)*Phi)=1 iff (q/hbar)*Phi = 2*pi*n), with the Cooper-pair charge q=2e fixing the 2 in the denominator. The femtoweber numeric value 2.0678 fWb is then enclosed in a kernel-checked rational band from CODATA-exact h and e.",
+      "relevance": "Flux quantization in units h/(2e) is the direct macroscopic signature of Cooper pairing -- the 2e (not e) was the experimental confirmation of BCS pairing (Deaver-Fairbank / Doll-Naebauer 1961). Previously the validation node JosephsonTest asserted 2.0678 fWb as a hand-entered literal in a docstring; this module instead DERIVES the winding structure Phi = n*Phi_0 as a genuine iff from Complex.exp_eq_one_iff, and encloses the SI value of Phi_0 = h/(2e) in a rational band from CODATA-exact constants. A witness-depth upgrade (docs/WITNESS-DEPTH.md): the quantization structure is now a theorem, not an assertion. The DC flux-quantum spacing needs no calculus; the AC Josephson relation V=(hbar/2e)*dphi/dt is the same coupling differentiated in time and is out of scope (needs a phase ODE).",
+      "ref": "Deaver & Fairbank, PRL 7, 43 (1961); Doll & Naebauer, PRL 7, 51 (1961); Tinkham, Introduction to Superconductivity",
+      "url": "https://en.wikipedia.org/wiki/Magnetic_flux_quantum",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
       "body": "# Tight-Binding Hamiltonian\n\nThis file defines the [tight-binding](https://en.wikipedia.org/wiki/Tight_binding)\nHamiltonian on a crystal lattice -- the simplest model that produces\n[band structure](https://en.wikipedia.org/wiki/Electronic_band_structure) and\n[band gaps](https://en.wikipedia.org/wiki/Band_gap).\n\n## Main definitions\n\n* `PhysProof.TightBindingHamiltonian` -- a tight-binding Hamiltonian\n  specified by hopping integrals and on-site energies\n* `PhysProof.sshModel` -- the [SSH model](https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model) with alternating hoppings\n* `PhysProof.TightBindingHamiltonian.toMatrix` -- the Hamiltonian as\n  a Hermitian matrix\n* `PhysProof.TightBindingHamiltonian.toUnboundedOperator` -- wrapped\n  as an UnboundedOperator with domain = top\n\n## Physics context\n\nThe [tight-binding model](https://en.wikipedia.org/wiki/Tight_binding)\napproximates electrons in a crystal as hopping between atomic orbitals\non lattice sites (the [LCAO method](https://en.wikipedia.org/wiki/Linear_combination_of_atomic_orbitals)):\n\n  H = - sum_{<i,j>} t_{ij} |i><j| + sum_i V_i |i><i|\n\nwhere t_{ij} is the hopping amplitude between sites i and j, and V_i\nis the on-site energy at site i. This is a bounded self-adjoint\noperator on C^N (finite-dimensional), making it the simplest nontrivial\ninstance of the spectral gap framework.\n\nThe key insight for PhysProof: a tight-binding Hamiltonian is a\nBOUNDED operator, so it wraps into UnboundedOperator with domain = top.\nIts [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))\n(= band gap) is exactly `HasMassGap` applied to this operator.\n\nThe [Hubbard model](https://en.wikipedia.org/wiki/Hubbard_model)\ngeneralizes tight-binding by adding electron-electron interactions, but\nthe non-interacting case here already captures band gaps.\n\n## Connection to Yang-Mills\n\nThis file bridges finite-dimensional linear algebra to the unbounded\noperator spectral framework used for the\n[Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/).\nThe `toUnboundedOperator` wrapper shows that `HasMassGap` applies\nuniformly from a 2-site SSH chain to infinite-dimensional QFT Hamiltonians.",
       "id": "tight_binding",
@@ -47205,6 +47225,26 @@
         }
       ],
       "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/MandelstamTammConstant.lean",
+      "id": "mandelstam_tamm_constant",
+      "label": "Quantum Speed Limit Coefficients pi/2, 2/pi (derived)",
+      "domain": "quantum",
+      "phase": 10,
+      "difficulty": "easy",
+      "blockedBy": [],
+      "blocks": [],
+      "desc": "Closed-form derivation of the dimensionless quantum-speed-limit saturation coefficients -- the Mandelstam-Tamm / Margolus-Levitin minimum tau*DeltaE/hbar = pi/2 and the Lloyd computation ceiling 2/pi -- each enclosed in a kernel-checked rational band from Mathlib's pi bounds, replacing the hand-typed 1.5708 / 0.6366 literals in QuantumSpeedLimitTest.",
+      "relevance": "The QSL prefactor pi/2 (Mandelstam-Tamm 1945, Margolus-Levitin 1998) and its inverse 2/pi (Lloyd's ultimate-laptop ceiling, 2000) are universal constants of unitary quantum dynamics. Previously the validation node asserted 1.5708 and 0.6366 as hand-entered decimals; this module DEFINES the closed forms pi/2 and 2/pi and proves each lies in a rational band derived from Mathlib's pi_gt_d4 / pi_lt_d4. A witness-depth upgrade (docs/WITNESS-DEPTH.md): the saturation CONSTANT is now a theorem. HONEST SCOPE: this derives the constant, NOT the physical inequality tau*DeltaE >= pi*hbar/2 -- that needs a general Ehrenfest evolution bridge (the in-repo `ehrenfest` is degenerate, only the [A,H]=0 case) plus a fidelity ODE integrated via arcsin, which is multi-session new mathematics left open.",
+      "ref": "Mandelstam & Tamm, J. Phys. USSR 9, 249 (1945); Margolus & Levitin, Physica D 120, 188 (1998); Lloyd, Nature 406, 1047 (2000)",
+      "url": "https://en.wikipedia.org/wiki/Margolus%E2%80%93Levitin_theorem",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },

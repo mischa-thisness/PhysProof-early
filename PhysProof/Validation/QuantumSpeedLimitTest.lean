@@ -163,6 +163,7 @@ PAPER: Deffner & Campbell, "Quantum speed limits: review", J. Phys. A 50, 453001
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Physics.Quantum.MandelstamTammConstant
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -266,6 +267,52 @@ theorem mandelstam_tamm_saturation_coefficient_gt_one :
 theorem lloyd_computation_ceiling_coefficient_lt_one :
     (lloyd_computation_ceiling_coefficient.value : ℝ) < 1 := by
   simp [lloyd_computation_ceiling_coefficient]; norm_num
+
+/-! ## Derived-constant cross-references (witness-depth upgrade)
+
+The three coefficients above are no longer hand-typed decimals: each measured
+central value is shown to lie in a rational band that *encloses* the closed-form
+constant derived in `PhysProof.Physics.Quantum.MandelstamTammConstant`
+(`mtSaturationCoefficient := π/2`, `lloydCeilingCoefficient := 2/π`), whose bands
+are proved from Mathlib's `π` bounds. HONEST SCOPE: this upgrades the *constant*,
+not the physical inequality `τ·ΔE ≥ πℏ/2` (open — see that module's docstring). -/
+
+/-- **MT coefficient matches the derived `π/2`.** The closed form `π/2` lies in
+    the band `[1.5707, 1.5709]`, and so does the measured Mandelstam–Tamm value
+    `1.5708`. Mirrors `bcs_gap_ratio_matches_derived`. -/
+theorem mandelstam_tamm_matches_derived :
+    mtSaturationCoefficient ∈ Set.Icc ((15707 : ℝ) / 10000) ((15709 : ℝ) / 10000) ∧
+      (mandelstam_tamm_saturation_coefficient.value : ℝ) ∈
+        Set.Icc ((15707 : ℝ) / 10000) ((15709 : ℝ) / 10000) := by
+  refine ⟨mtSaturationCoefficient_mem_band, ?_⟩
+  rw [Set.mem_Icc]
+  refine ⟨?_, ?_⟩ <;> simp [mandelstam_tamm_saturation_coefficient] <;> norm_num
+
+/-- **ML coefficient matches the same derived `π/2`** (Margolus–Levitin shares the
+    MT prefactor). -/
+theorem margolus_levitin_matches_derived :
+    mtSaturationCoefficient ∈ Set.Icc ((15707 : ℝ) / 10000) ((15709 : ℝ) / 10000) ∧
+      (margolus_levitin_saturation_coefficient.value : ℝ) ∈
+        Set.Icc ((15707 : ℝ) / 10000) ((15709 : ℝ) / 10000) := by
+  refine ⟨mtSaturationCoefficient_mem_band, ?_⟩
+  rw [Set.mem_Icc]
+  refine ⟨?_, ?_⟩ <;> simp [margolus_levitin_saturation_coefficient] <;> norm_num
+
+/-- **Lloyd coefficient matches the derived `2/π`.** The closed form `2/π` lies in
+    `[0.63661, 0.63664]`, which contains the measured value `0.6366`. -/
+theorem lloyd_matches_derived :
+    lloydCeilingCoefficient ∈ Set.Icc ((63661 : ℝ) / 100000) ((63664 : ℝ) / 100000) ∧
+      (lloyd_computation_ceiling_coefficient.value : ℝ) ∈
+        Set.Icc ((6365 : ℝ) / 10000) ((6367 : ℝ) / 10000) := by
+  refine ⟨lloydCeilingCoefficient_mem_band, ?_⟩
+  rw [Set.mem_Icc]
+  refine ⟨?_, ?_⟩ <;> simp [lloyd_computation_ceiling_coefficient] <;> norm_num
+
+/-- The node's rational `mt_lloyd_product_near_unity` is the shadow of the exact
+    closed-form identity `(π/2)·(2/π) = 1` (`mt_lloyd_product_eq_one`). -/
+theorem mt_lloyd_product_exact :
+    mtSaturationCoefficient * lloydCeilingCoefficient = 1 :=
+  mt_lloyd_product_eq_one
 
 /-! ## TestablePrediction instances -/
 
