@@ -89,6 +89,32 @@ try:
 except Exception:
     pass
 
+# Validation-physics derivation campaign (DIRECTIVES.md s676): count the
+# validation node-bounds upgraded from ASSERTED to DERIVED — the
+# `*_matches_derived` cross-reference theorems, each wiring one node's
+# theoretical bound to a first-principles derived quantity (a witness-depth
+# upgrade, docs/WITNESS-DEPTH.md). Nested in sorry_db so it round-trips the
+# /api/sync whitelist verbatim (same reliable channel as `session` above — a
+# top-level payload key would be silently dropped). Self-updating: every future
+# pass that adds a `*_matches_derived` theorem ticks the header chip up, with no
+# dashboard edit. Computed live from source, never hand-entered.
+try:
+    import glob as _dg, re as _dre
+    _drx = _dre.compile(r'^\s*theorem\s+(\w+_matches_derived)\b')
+    _ditems = []
+    for _df in sorted(_dg.glob('PhysProof/Validation/**/*.lean', recursive=True)):
+        try:
+            with open(_df) as _dfh:
+                for _dl in _dfh:
+                    _dm = _drx.match(_dl)
+                    if _dm:
+                        _ditems.append({'thm': _dm.group(1), 'file': _df[len('PhysProof/'):]})
+        except Exception:
+            pass
+    sorry_db['derived_bounds'] = {'count': len(_ditems), 'items': _ditems[:40]}
+except Exception:
+    pass
+
 audit_db = {}
 if os.path.isfile('.audit-db'):
     with open('.audit-db') as f:

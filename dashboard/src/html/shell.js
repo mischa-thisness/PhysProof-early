@@ -3905,6 +3905,49 @@ function showStatTip(which) {
         { label: 'CLAUDE.md', fileHint: 'sect; Parallel Session Scaling' }
       ]
     });
+  } else if (which === 'derived') {
+    ensureReportModal('derived-modal');
+    var dvb = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.derived_bounds) || null;
+    if (!dvb) {
+      var _dvz = document.getElementById('derived-modal-body');
+      if (_dvz) _dvz.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Derivation count not yet synced. Run <code>bash scripts/push-dashboard.sh</code>.</div>';
+      openModal('derived-modal');
+      return;
+    }
+    var dvItems = dvb.items || [];
+    var dvRows = dvItems.map(function(it, i) {
+      return { tag: '#' + (i + 1), tagColor: 'var(--green)', primary: '<code>' + esc(it.thm || '?') + '</code>', secondary: esc(it.file || '') };
+    });
+    renderMetricReport('derived-modal', {
+      accentColor: 'var(--green)',
+      header: {
+        title: 'Derived Node-Bounds',
+        valueHtml: '<span style="color:var(--green)">⊢ ' + (dvb.count || 0) + '</span>',
+        subtitle: 'Validation bounds upgraded from an asserted literal to a first-principles theorem.'
+      },
+      hook: 'Every node in <code>PhysProof/Validation/</code> proves the same shape: a measured value sits inside a theoretical bound. Usually that bound is a <em>hand-typed literal</em>. This counts the nodes where the bound is instead a <strong>theorem</strong> — derived from a Lagrangian, an operator algebra, or a closed form — wired to the node by a <code>*_matches_derived</code> cross-reference. A <a href="/glossary#witness-depth" target="_blank">witness-depth</a> upgrade: the bound is earned, not asserted.',
+      glance: [
+        { valueHtml: '⊢ ' + (dvb.count || 0), label: 'Derived', sub: 'node-bounds', color: 'var(--green)' },
+        { valueHtml: 'live', label: 'Source', sub: 'grepped from source', color: 'var(--text2)' }
+      ],
+      definition: '<p>A <strong>derived node-bound</strong> is a validation node whose <code>theoreticalBound</code> is a proved quantity rather than a hand-entered number. The marker is a <code>*_matches_derived</code> theorem proving <em>(derived closed form &isin; band) &and; (measured value &isin; band)</em>, mirroring <code>bcs_gap_ratio_matches_derived</code>. The count is computed live from source by <code>push-dashboard.sh</code> — never hand-entered — and ticks up each derivation pass.</p>',
+      significance: '<p>This is <code>docs/VALIDATION-AS-PROOF.md</code> made measurable: every bound that becomes a theorem tightens the link from the formal apex to the measured world. The campaign is a standing directive (<code>DIRECTIVES.md</code>, s676) running until all reachable S/M/L-tier bounds are derived; the genuinely-open set (Standard-Model free parameters, the mass gap) stays honest sorrys and is never counted here.</p>',
+      formula: {
+        display: 'derived = #{ theorem N_matches_derived : (derived ∈ band) ∧ (measured ∈ band) }',
+        code: '# scripts/push-dashboard.sh\\n# count ^theorem \\\\w+_matches_derived across PhysProof/Validation/'
+      },
+      drilldown: dvRows.length > 0 ? { title: 'Derived bounds (' + dvb.count + ')', rows: dvRows } : { title: 'Derived bounds', rows: [], emptyMsg: 'None synced yet.' },
+      related: [
+        { key: 'validation', label: 'Empirical' },
+        { key: 'proof-kind', label: 'Honest proofs' }
+      ],
+      refs: [
+        { label: 'META/derive-all-validation-physics-roadmap-2026-06-18.md', fileHint: 'the campaign roadmap' },
+        { label: 'docs/VALIDATION-AS-PROOF.md', fileHint: 'why bounds are theorems' },
+        { label: 'docs/WITNESS-DEPTH.md', fileHint: 'asserted vs derived' },
+        { label: 'DIRECTIVES.md', fileHint: 'standing campaign directive (s676)' }
+      ]
+    });
   } else if (which === 'proof-kind') {
     var pkData = intelData && intelData.proof_kind;
     var pkBody = document.getElementById('proof-kind-modal-body');
@@ -6430,6 +6473,20 @@ function renderStats() {
     html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;validation&apos;)" title="Empirical — ' + ttl.join(' · ') + '. Click for the full breakdown, linked to source + papers." style="cursor:pointer">'
       + '<div class="pp-stat-value">' + vPillVal + '</div>'
       + '<div class="pp-stat-label">empirical</div>'
+      + '</div>';
+  }
+
+  // Derived node-bounds (DIRECTIVES.md s676 validation-derivation campaign):
+  // count of validation bounds upgraded ASSERTED -> DERIVED (the
+  // *_matches_derived theorems). Source: db.derived_bounds, computed live by
+  // push-dashboard.sh and nested in sorry_db so it survives the /api/sync
+  // whitelist. Self-updating: ticks up each pass; renders only once > 0.
+  var derivedB = (db && db.derived_bounds) || null;
+  if (derivedB && derivedB.count > 0) {
+    html += sep;
+    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;derived&apos;)" title="Derived node-bounds — validation bounds upgraded from an asserted literal to a first-principles theorem (the witness-depth derivation campaign). Click for the list." style="cursor:pointer">'
+      + '<div class="pp-stat-value" style="color:var(--green)">⊢ ' + derivedB.count + '</div>'
+      + '<div class="pp-stat-label">derived</div>'
       + '</div>';
   }
 
