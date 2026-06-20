@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T16:45:14.920606",
+  "generated": "2026-06-20T16:47:50.494403",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -9811,7 +9811,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
@@ -9847,7 +9848,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
@@ -9883,7 +9885,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "attempt_history": [
@@ -14028,7 +14031,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
@@ -14064,7 +14068,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -14104,7 +14109,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -14144,7 +14150,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -14184,7 +14191,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -14220,7 +14228,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -14256,7 +14265,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -14292,7 +14302,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14301,7 +14312,7 @@
       "kind": "theorem",
       "decl_name": "H0_global_sections_unconditional",
       "status": "open",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -14342,7 +14353,9 @@
           "reason": "Genuine attempt: replaced sorry with `constructor`, which reduces `Nonempty (H0_global_sections_axiom G classify)` to the goal `H0_global_sections_axiom G classify` \u2014 an opaque axiom-schema (`axiom \u2026 : Prop`, no body, no intro rule). Build fails with unsolved goals (SheafOfSorries.lean:174:54). Confirms the s647 UNDISCHARGEABLE-AS-TYPED diagnosis: no tactic can inhabit an uninterpreted Prop without introducing a new axiom (s579 AVOID pattern). Honest closure = replace the axiom-schema with a definitional Prop from the named in-house build target (PhysProof/CategoryTheory/AlexandrovSheaf.lean ~800 LOC / CechSetCohomology.lean ~1200 LOC, charter Tier 4). Reverted to sorry; marker preserved.",
           "timestamp": "2026-06-20T16:34:59.857787"
         }
-      ]
+      ],
+      "proof_kind": "open",
+      "calibration_source": "auto-calibrate (2 failed attempts)"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14385,7 +14398,8 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.602770"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14435,7 +14449,8 @@
           "reason": "Re-verified s647/s469 finding: Nonempty of opaque axiom-schema (no body). Undischargeable as typed without a new axiom (s579 AVOID). Named referent: CechSetCohomology.lean/AlexandrovSheaf.lean. Stays open by design.",
           "timestamp": "2026-06-19T22:12:49.871747"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14478,7 +14493,8 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.731016"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14528,7 +14544,8 @@
           "reason": "Re-verified s647 finding: opaque axiom-schema + in tension with falsifier deliberately-not-proved design. Proving it would undercut paper \u00a76 disclaimer. Stays open by design.",
           "timestamp": "2026-06-19T22:12:49.952493"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -14851,7 +14868,8 @@
           "reason": "Genuine attempt: 19-tactic brute sweep (all build-fail, no automation constructs the BF-program existential) + decomposition of the intended proof. Conclusion \u2203prog,\u2200env decl fuel,\u2203inp bfFuel, bfRunOnInput prog inp bfFuel = some [verdictByte (typeCheck env decl fuel)]. Verified degenerate-closable (constant-output prog while typeCheck is the .outOfFuel stub; also \u2203inp echo-program slack) \u2014 closing that way is fraud per the in-file DO-NOT-CLOSE warning + Physical Realism Principle. Honest closure routes through: godelEncode inputs + STRONG typeCheck_rm_simulable (RM simulation-correctness) + RM\u2192BF compile (TuringComplete.lean) with inp pinned to a concrete (env,decl,fuel) encoding, then strengthen the statement to drop the \u2203inp slack \u2014 blocked on finite-VEnv environments. Named referent: strong Link 2 + finite-VEnv layer. POISONED by sorry-d def verdictByte chain. Statement-level blocker; leave sorry.",
           "timestamp": "2026-06-19T20:15:46.988844"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -18625,7 +18643,8 @@
           "timestamp": "2026-06-18T15:23:07.790863",
           "lines_written": 230
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -23623,7 +23642,8 @@
           "reason": "tactic sweep `aesop (config := .default)`: build not clean \u2014 error: build failed",
           "timestamp": "2026-06-18T20:25:26.417673"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -24195,7 +24215,8 @@
           "reason": "Never-give-up gate demanded a genuine attempt. Ran brute-prove.py on it; the engine crashed (IsADirectoryError) because this targets .sorry-db record has an EMPTY file field (file: :0) \u2014 a real data bug, the decl actually lives at LCQFT.lean:393. Sweep could not execute on this target; pivoted the genuine sweep to cpt_preserves_mass_gap (valid path). Statement itself remains the verified degenerate-PEmpty \u03a3-type blocker (5 prior sessions concur; closing = fraud per Physical Realism). Carry-forward: repair the sorry-db filepath for this target so brute-prove can run.",
           "timestamp": "2026-06-18T20:24:26.824585"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -25558,7 +25579,8 @@
           "reason": "TRIED: 19-tactic brute sweep (brute-prove.py, all \u2717) + genuine decomposition of the honest proof chain + live-source statement-verify. ERRORED: no error \u2014 no automation constructs the existential witness; the goal \u2203os, os.hasMassGap \u0394 is a verified GAMEABLE bare existential (closable by trivialOSTheory K=0 from 0<\u0394 alone, _qft/_hqft dead \u2014 the trivialOSTheory close was reverted in the 2026-06-11 audit; re-closing = fraud per Physical Realism Principle). WOULD-UNBLOCK: an in-house WickRotation module \u2014 analytically continue the Wightman 2-pt function into the forward tube (Streater-Wightman \u00a72.4) and match the continued decay rate to the spectral gap \u0394; needs distributional analytic continuation + the tube theorem (charter Layer 9-adjacent, multi-session). NEXT-SESSION: do NOT re-attempt as a one-shot; this is a charter build target, not an attackable sorry. Same masked-orphan phantom shape as haagKastler \u2014 the fresh ranker #1 surfaced a shadow, not a win.",
           "timestamp": "2026-06-19T13:45:31.572344"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
@@ -26795,7 +26817,8 @@
           "reason": "Not worked this session (phantom touch from a session-start strategy activity event naming the briefing objective). No proof effort applied. Statement remains the verified Balaban-UV-stability / Wilson-action transfer-matrix statement-level blocker (s468/s469); honest closure is charter Layer 11/14, multi-session. This session advanced the adjacent uv_stability road instead (coupling_rate_explicit + coupling_isBigO_inv_sqrt, axiom-clean).",
           "timestamp": "2026-06-19T20:15:47.070196"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -27032,7 +27055,8 @@
           "reason": "TRIED: live-source statement-verify + genuine decomposition (package\u2192CouplingRecursion\u2192rg_steps chain) + 19-tactic brute sweep (all \u2717). ERRORED: no error \u2014 no automation constructs the rg_steps witness; the goal \u2203g\u2080,\u2200g,\u2203rg_steps,... is a VERIFIED gameable existential (file NOTE: chained existential gameable by g/2^k; bsp fields are opaque placeholder Props). Closing as stated = the forbidden vacuous close (s573 ruling). WOULD-UNBLOCK: give BalabanPolymerRepresentation/BalabanOscillationBound/BalabanLargeFieldSuppression real content (Balaban polymer expansion + per-link oscillation bounds), then build rg_steps as a DEFINED construction from the Wilson action via CouplingRecursion + coupling_control. NEXT-SESSION: charter Layer 11-14, multi-session \u2014 NOT a one-shot. POSITIVE: landed a genuine axiom-clean brick on its road this session \u2014 coupling_tendsto_zero (g_k\u21920, the limiting form of asymptotic freedom from the already-proved coupling_control).",
           "timestamp": "2026-06-19T14:21:09.811351"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
@@ -51746,5 +51770,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

@@ -265,6 +265,80 @@ theorem cardModel_arakiLieb (ι : Type*) [DecidableEq ι] : ArakiLieb (cardModel
   rw [abs_le]
   constructor <;> linarith
 
+/-! ## The holographic entropy cone is a convex cone
+
+The set of holographic entropy vectors is closed under addition and under
+nonnegative scaling, so it is genuinely a *convex cone* -- which is what earns
+the file its name. Both `Submodular` and `MonogamyMI` are systems of linear
+inequalities in the entropy values, so they survive any nonnegative linear
+combination. -/
+
+/-- Pointwise sum of two entropy vectors (still nonnegative, still vanishing on
+the empty subsystem). -/
+def EntropyVector.add (E₁ E₂ : EntropyVector ι) : EntropyVector ι where
+  S := fun A => E₁.S A + E₂.S A
+  nonneg := fun A => add_nonneg (E₁.nonneg A) (E₂.nonneg A)
+  empty := by rw [E₁.empty, E₂.empty]; ring
+
+/-- Nonnegative scaling of an entropy vector. -/
+def EntropyVector.smul (c : ℝ) (hc : 0 ≤ c) (E : EntropyVector ι) : EntropyVector ι where
+  S := fun A => c * E.S A
+  nonneg := fun A => mul_nonneg hc (E.nonneg A)
+  empty := by rw [E.empty]; ring
+
+@[simp] theorem EntropyVector.add_S (E₁ E₂ : EntropyVector ι) (A : Finset ι) :
+    (E₁.add E₂).S A = E₁.S A + E₂.S A := rfl
+
+@[simp] theorem EntropyVector.smul_S (c : ℝ) (hc : 0 ≤ c) (E : EntropyVector ι) (A : Finset ι) :
+    (E.smul c hc).S A = c * E.S A := rfl
+
+/-- Submodularity is closed under pointwise addition (add the two inequalities). -/
+theorem Submodular.add {f g : Finset ι → ℝ} (hf : Submodular f) (hg : Submodular g) :
+    Submodular (fun A => f A + g A) := by
+  intro X Y
+  have h1 := hf X Y
+  have h2 := hg X Y
+  show (f (X ∪ Y) + g (X ∪ Y)) + (f (X ∩ Y) + g (X ∩ Y)) ≤ (f X + g X) + (f Y + g Y)
+  linarith
+
+/-- Submodularity is closed under nonnegative scaling. -/
+theorem Submodular.smul {c : ℝ} (hc : 0 ≤ c) {f : Finset ι → ℝ} (hf : Submodular f) :
+    Submodular (fun A => c * f A) := by
+  intro X Y
+  show c * f (X ∪ Y) + c * f (X ∩ Y) ≤ c * f X + c * f Y
+  rw [← mul_add, ← mul_add]
+  exact mul_le_mul_of_nonneg_left (hf X Y) hc
+
+/-- The cone is closed under addition: a sum of holographic vectors is
+holographic. -/
+theorem isHolographic_add {E₁ E₂ : EntropyVector ι}
+    (h₁ : IsHolographic E₁) (h₂ : IsHolographic E₂) : IsHolographic (E₁.add E₂) := by
+  refine ⟨h₁.1.add h₂.1, ?_⟩
+  intro A B C hAB hBC hAC
+  have m1 := h₁.2 A B C hAB hBC hAC
+  have m2 := h₂.2 A B C hAB hBC hAC
+  simp only [EntropyVector.add_S]
+  linarith
+
+/-- The cone is closed under nonnegative scaling: `c • E` is holographic for
+`c ≥ 0`. -/
+theorem isHolographic_smul {c : ℝ} (hc : 0 ≤ c) {E : EntropyVector ι}
+    (h : IsHolographic E) : IsHolographic (E.smul c hc) := by
+  refine ⟨h.1.smul hc, ?_⟩
+  intro A B C hAB hBC hAC
+  have m := h.2 A B C hAB hBC hAC
+  simp only [EntropyVector.smul_S]
+  nlinarith [mul_le_mul_of_nonneg_left m hc]
+
+/-- **The holographic entropy cone is a convex cone.** Any nonnegative
+combination `c₁ • E₁ + c₂ • E₂` of holographic vectors is again holographic.
+This is the structural fact behind the name: the realizable region is cut out by
+linear inequalities (SA, SSA, MMI), so it is closed under conic combination. -/
+theorem isHolographic_conic_comb {c₁ c₂ : ℝ} (hc₁ : 0 ≤ c₁) (hc₂ : 0 ≤ c₂)
+    {E₁ E₂ : EntropyVector ι} (h₁ : IsHolographic E₁) (h₂ : IsHolographic E₂) :
+    IsHolographic ((E₁.smul c₁ hc₁).add (E₂.smul c₂ hc₂)) :=
+  isHolographic_add (isHolographic_smul hc₁ h₁) (isHolographic_smul hc₂ h₂)
+
 /-! ## The geometry side: a finite-graph cut function
 
 In the bit-thread / Ryu-Takayanagi discrete model, a region's entropy is the
@@ -436,6 +510,9 @@ assert_no_sorry cut_submodular
 assert_no_sorry cutEntropyVector_subadditivity
 assert_no_sorry cutEntropyVector_strongSubadditivity
 assert_no_sorry mmi_independent_of_sa_ssa
+assert_no_sorry isHolographic_add
+assert_no_sorry isHolographic_smul
+assert_no_sorry isHolographic_conic_comb
 
 #check (cardModel_isHolographic (Fin 3) : IsHolographic (cardModel (Fin 3)))
 

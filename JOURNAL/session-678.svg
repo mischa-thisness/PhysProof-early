@@ -1,0 +1,65 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 678 — the holographic entropy cone is proved to be a convex cone: the realizable entropy region is cut out by the linear inequalities SA, SSA, MMI, so it is closed under nonnegative combination. Two holographic entropy vectors E1, E2 and their conic combination c1·E1 + c2·E2 all lie inside the same green cone. Seven new axiom-clean theorems.">
+  <!-- LAYOUT
+    (28, 30, 470, 17, "The entropy cone is a cone — convex closure, machine-checked")
+    (28, 48, 500, 11.5, "session 678 · IsHolographic closed under + and nonnegative scaling")
+    (872, 30, 200, 9.5, "7 theorems · axiom-clean")
+    (246, 95, 30, 11, "SA")
+    (300, 168, 36, 10, "SSA")
+    (600, 242, 44, 11, "MMI")
+    (560, 132, 240, 10, "cone = { S : SA ∧ SSA ∧ MMI }")
+    (120, 200, 12, 11, "0")
+    (454, 130, 16, 11, "E₁")
+    (516, 240, 16, 11, "E₂")
+    (672, 176, 150, 11, "c₁·E₁ + c₂·E₂  ✓ inside")
+    (28, 293, 380, 9, "facets linear in S  ⇒  c₁,c₂ ≥ 0 : the combination stays inside")
+  -->
+  <defs>
+    <linearGradient id="bg678" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0f1c"/>
+      <stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+    <linearGradient id="conefill678" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#16432f" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#16432f" stop-opacity="0.15"/>
+    </linearGradient>
+    <filter id="glow678" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg678)"/>
+  <text x="28" y="30" fill="#e8eef7" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="17" font-weight="600">The entropy cone is a cone — convex closure, machine-checked</text>
+  <text x="28" y="48" fill="#8e9bb6" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="11.5">session 678 · IsHolographic closed under + and nonnegative scaling</text>
+  <text x="872" y="30" fill="#8e9bb6" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="9.5" text-anchor="end">7 theorems · axiom-clean</text>
+
+  <!-- the convex cone (apex = zero entropy vector at left, opening right) -->
+  <path d="M150 180 L840 70 L840 280 Z" fill="url(#conefill678)" stroke="#36d399" stroke-width="1.8"/>
+  <line x1="150" y1="180" x2="840" y2="70" stroke="#36d399" stroke-width="1.8"/>
+  <line x1="150" y1="180" x2="840" y2="280" stroke="#36d399" stroke-width="1.8"/>
+  <line x1="150" y1="180" x2="840" y2="175" stroke="#2f7a59" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="246" y="95" fill="#3aa178" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="11">SA</text>
+  <text x="300" y="168" fill="#2f7a59" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="10">SSA</text>
+  <text x="600" y="242" fill="#3aa178" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="11">MMI</text>
+  <text x="560" y="132" fill="#6f8a7f" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="10">cone = { S : SA ∧ SSA ∧ MMI }</text>
+
+  <!-- apex: the zero entropy vector S(empty)=0 -->
+  <circle cx="150" cy="180" r="4" fill="#cdd8ec"/>
+  <text x="120" y="200" fill="#8e9bb6" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="11">0</text>
+
+  <!-- two holographic vectors E1, E2 (generators inside the cone) -->
+  <line x1="150" y1="180" x2="470" y2="140" stroke="#4d7fd6" stroke-width="1.6"/>
+  <line x1="150" y1="180" x2="510" y2="225" stroke="#4d7fd6" stroke-width="1.6"/>
+  <!-- conic-combination parallelogram: E1, E2 -> c1E1+c2E2 (still inside) -->
+  <line x1="470" y1="140" x2="660" y2="180" stroke="#7c89a3" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="510" y1="225" x2="660" y2="180" stroke="#7c89a3" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="150" y1="180" x2="660" y2="180" stroke="#4d7fd6" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <circle cx="470" cy="140" r="5" fill="#4d7fd6"/>
+  <circle cx="510" cy="225" r="5" fill="#4d7fd6"/>
+  <circle cx="660" cy="180" r="6" fill="#36d399" filter="url(#glow678)"/>
+  <text x="454" y="130" fill="#9fb8e6" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="11">E₁</text>
+  <text x="516" y="240" fill="#9fb8e6" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="11">E₂</text>
+  <text x="672" y="176" fill="#36d399" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="11">c₁·E₁ + c₂·E₂  ✓ inside</text>
+
+  <text x="28" y="293" fill="#6e7c98" font-family="ui-monospace,Menlo,monospace" font-size="9">facets linear in S  ⇒  c₁,c₂ ≥ 0 : the combination stays inside</text>
+</svg>

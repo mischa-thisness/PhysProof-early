@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-20T16:35:56-06:00 -->
+<!-- Last updated: 2026-06-20T16:48:25-06:00 -->
 
 ## Current Project State
 
@@ -326,7 +326,8 @@ Build not verified at session end (.lean files changed after the last verified c
 
 ### Sorry Stats
 - Open: 12
-- Done: 813 (genuine proofs, provenance-verified)
+- Done: 679 (genuine proofs, provenance-verified)
+- Done (historical): 813 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 1 (trivial/True — not real proofs)
 - Ready: 12
 - Blocked: 0

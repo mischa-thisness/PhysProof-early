@@ -1,0 +1,66 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 678 (mobile) — the holographic entropy cone is proved to be a convex cone: closed under addition and nonnegative scaling because SA, SSA, MMI are linear inequalities. Two holographic vectors E1, E2 and their conic combination all lie inside the cone. Seven new axiom-clean theorems.">
+  <!-- LAYOUT (460x820 portrait, body>=14, fine>=11)
+    (28, 52, "Session 678")  (28, 84, "the cone is a cone")
+    (28, 116, "convex closure, proved")
+    (28, 150, "IsHolographic: closed under")  (28, 172, "+ and nonneg scaling")
+    CONE apex (230,250) opening down to (70,580)-(390,580)
+      facets: SA left, MMI right, SSA mid-dashed
+      vectors E1 (170,440), E2 (300,470), combo (240,520)
+    theorems y640.. ; footer y788
+  -->
+  <defs>
+    <linearGradient id="bg678m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#11161d"/>
+    </linearGradient>
+    <linearGradient id="cone678m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16432f" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#16432f" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="820" fill="url(#bg678m)"/>
+
+  <!-- title -->
+  <text x="28" y="52" fill="#e6edf3" font-family="monospace" font-size="30" font-weight="bold">Session 678</text>
+  <text x="28" y="84" fill="#9aa3ad" font-family="monospace" font-size="20">the cone is a cone</text>
+  <text x="28" y="116" fill="#8b949e" font-family="monospace" font-size="15">convex closure, proved</text>
+
+  <!-- mechanism -->
+  <text x="28" y="150" fill="#6e7681" font-family="monospace" font-size="14">IsHolographic: closed under</text>
+  <text x="28" y="172" fill="#3fb950" font-family="monospace" font-size="14">+ and nonneg scaling</text>
+
+  <!-- the convex cone (apex top, opening downward) -->
+  <path d="M230 250 L70 580 L390 580 Z" fill="url(#cone678m)" stroke="#3fb950" stroke-width="2"/>
+  <line x1="230" y1="250" x2="70" y2="580" stroke="#3fb950" stroke-width="2"/>
+  <line x1="230" y1="250" x2="390" y2="580" stroke="#3fb950" stroke-width="2"/>
+  <line x1="230" y1="250" x2="230" y2="580" stroke="#2f7a59" stroke-width="1.2" stroke-dasharray="4 5"/>
+  <text x="92" y="556" fill="#4cc77f" font-family="monospace" font-size="14">SA</text>
+  <text x="368" y="556" fill="#4cc77f" font-family="monospace" font-size="14">MMI</text>
+  <text x="238" y="556" fill="#6f8a7f" font-family="monospace" font-size="13">SSA</text>
+
+  <!-- apex: the zero entropy vector -->
+  <circle cx="230" cy="250" r="5" fill="#e6edf3"/>
+  <text x="246" y="246" fill="#8b949e" font-family="monospace" font-size="13">0 = S(empty)</text>
+
+  <!-- two holographic vectors + their conic combination (all inside) -->
+  <line x1="230" y1="250" x2="170" y2="440" stroke="#58a6ff" stroke-width="2"/>
+  <line x1="230" y1="250" x2="300" y2="470" stroke="#58a6ff" stroke-width="2"/>
+  <line x1="170" y1="440" x2="240" y2="520" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <line x1="300" y1="470" x2="240" y2="520" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <circle cx="170" cy="440" r="6" fill="#58a6ff"/>
+  <circle cx="300" cy="470" r="6" fill="#58a6ff"/>
+  <circle cx="240" cy="520" r="7" fill="#3fb950"/>
+  <text x="120" y="436" fill="#9fb8e6" font-family="monospace" font-size="14">E1</text>
+  <text x="312" y="474" fill="#9fb8e6" font-family="monospace" font-size="14">E2</text>
+  <text x="115" y="612" fill="#3fb950" font-family="monospace" font-size="13">c1E1 + c2E2 stays inside</text>
+
+  <!-- new theorems -->
+  <text x="28" y="648" fill="#6e7681" font-family="monospace" font-size="13" letter-spacing="0.5">NEW, AXIOM-CLEAN:</text>
+  <text x="28" y="676" fill="#8b949e" font-family="monospace" font-size="14">isHolographic_add</text>
+  <text x="28" y="700" fill="#8b949e" font-family="monospace" font-size="14">isHolographic_smul</text>
+  <text x="28" y="724" fill="#3fb950" font-family="monospace" font-size="14">isHolographic_conic_comb</text>
+
+  <!-- principle -->
+  <text x="28" y="760" fill="#6e7681" font-family="monospace" font-size="13">SA,SSA,MMI linear in S</text>
+  <text x="28" y="788" fill="#6e7681" font-family="monospace" font-size="13">=&gt; the region is a cone</text>
+</svg>
