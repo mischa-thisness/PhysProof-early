@@ -333,16 +333,18 @@ theorem higgsVev_derived_mem_band : higgsVev_derived ∈ Set.Icc (246 : ℝ) 247
     unfold fermiConstant_GeVm2
     nlinarith [h2lo, hgF, mul_pos h2pos hgF]
 
-/-- **Wiring**: the asserted `higgs_vev` (246.22 GeV) and the VEV *derived* from the
-    measured Fermi constant both lie in `[246,247] GeV` — the node's value is reproduced
-    by the electroweak relation `v = (√2 G_F)^{-1/2}`, not merely asserted. -/
-theorem higgs_vev_matches_fermi_derivation :
+/-- **Wiring (matches-derived idiom).** The asserted `higgs_vev` (246.22 GeV) and the VEV
+    *derived* from the measured Fermi constant both lie in `[246,247] GeV` — the node's value
+    is reproduced by the electroweak relation `v = (√2 G_F)^{-1/2}`, not merely asserted.
+    Named to the campaign's `*_matches_derived` convention so it is counted as a derived
+    node-bound (it was previously `higgs_vev_matches_fermi_derivation`). -/
+theorem higgs_vev_matches_derived :
     (higgs_vev.value : ℝ) ∈ Set.Icc (246 : ℝ) 247 ∧
       higgsVev_derived ∈ Set.Icc (246 : ℝ) 247 := by
   refine ⟨?_, higgsVev_derived_mem_band⟩
   simp only [higgs_vev]; norm_num
 
 #check @higgsVev_derived_mem_band
-#check @higgs_vev_matches_fermi_derivation
+#check @higgs_vev_matches_derived
 
 end PhysProof

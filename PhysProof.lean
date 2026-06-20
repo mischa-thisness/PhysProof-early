@@ -159,6 +159,7 @@ import PhysProof.Physics.Quantum.HilbertSpaceQM
 import PhysProof.Physics.Quantum.SchrodingerEquation
 import PhysProof.Physics.Quantum.HarmonicOscillator
 import PhysProof.Physics.Quantum.BellTheorem
+import PhysProof.Physics.Quantum.Pauli
 import PhysProof.Physics.Quantum.TsirelsonBound
 import PhysProof.Physics.Quantum.MandelstamTammConstant
 

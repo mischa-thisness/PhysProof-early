@@ -356,6 +356,26 @@ theorem de_sitter_entropy_log10_band_is_derived :
     Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) ∈ Set.Icc (118 : ℝ) 126 :=
   Set.Icc_subset_Icc (by norm_num) (by norm_num) dS_entropy_log10_band_derived
 
+/-- **Witness-depth upgrade (derived bound, matches-derived idiom).** The node's
+    theoretical `log₁₀` entropy window `[118,126]` is no longer a free literal: the
+    Gibbons-Hawking law `S_dS = 3π/(GΛ)` (`dS_entropy`), evaluated at the measured `Λ`,
+    *derives* `log₁₀ S_dS ∈ [120,125]` (`dS_entropy_log10_band_derived`); that derived band
+    sits inside the node window; and the measured `de_sitter_entropy_log10` (122 ± 1, Planck
+    2018) is consistent with it. Mirrors `bcs_gap_ratio_matches_derived`. Honest caveat: the
+    band tests `log₁₀` *membership* in `[120,125]` (cosmic-event vs future-horizon differ by
+    ~0.5 in log₁₀; see the module note), not the exact literal 122. -/
+theorem de_sitter_entropy_log10_matches_derived :
+    Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) ∈ Set.Icc (120 : ℝ) 125 ∧
+      Set.Icc (120 : ℝ) 125 ⊆ Set.Icc (118 : ℝ) 126 ∧
+      de_sitter_entropy_log10.consistentWith (Set.Icc (118 : ℝ) 126) := by
+  refine ⟨dS_entropy_log10_band_derived, ?_, ?_⟩
+  · intro x hx
+    rw [Set.mem_Icc] at hx ⊢
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  · apply Measurement.consistentWith_Icc
+    · simp [de_sitter_entropy_log10]; norm_num
+    · simp [de_sitter_entropy_log10]; norm_num
+
 #check desitter_entropy_grows_as_Lambda_shrinks
 #check generic_spectrum_is_approximately_commensurable
 #check bb_threshold_is_exponential
