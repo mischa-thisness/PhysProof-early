@@ -631,6 +631,55 @@ The chip's explainer modal states this scope in full.
 
 ---
 
+## Execution pass 4 (2026-06-20, s676) — the Pauli substrate (F2 keystone, part 1)
+
+Pass 4's first landing is the **single-qubit Pauli algebra** — the concrete
+operator substrate that the F2 quantum-ceilings cluster (Mermin/GHZ, CHSH/
+Tsirelson, superdense) needs before any of *their* constants can move from
+asserted to derived. New module **`PhysProof/Physics/Quantum/Pauli.lean`**
+(sorry-free, axiom-clean — every declaration depends only on `[propext,
+Classical.choice, Quot.sound]`; full `lake build` **8617 jobs**, all linters
+pass).
+
+| Target | Tier | What landed | Status |
+|---|---|---|---|
+| **Pauli matrix algebra** | M (part 1 of Mermin/CHSH) | `σI/σX/σY/σZ` as concrete `Matrix (Fin 2) (Fin 2) ℂ` (`!![…]` literals), with 23 theorems proved from Mathlib matrix multiplication: involutions `σi*σi = 1` (eigenvalues `±1`); the cyclic law `σxσy = i·σz`, `σyσz = i·σx`, `σzσx = i·σy` (the `ε_{ijk}` structure constant made concrete) + reversed `σyσx = −i·σz`; the `su(2)` commutator `[σx,σy] = 2i·σz`; the Clifford anticommutators `{σi,σj} = 0` (i≠j); Hermiticity `σiᴴ = σi` (genuine observables); tracelessness `tr σi = 0`, `tr 1 = 2`; and the spin-½ Casimir `σx²+σy²+σz² = 3·1` (`S² = (3/4)·1 = s(s+1)` for `s=½`, derived from the three involution laws). | ✅ built (substrate; not yet a wired `*_matches_derived`) |
+
+**Honest scope (the part that matters).** This pass lands the **substrate, not
+a wired node-bound** — the `⊢ N derived` chip does **not** tick this pass. The
+F2 ceilings it unlocks (Mermin quantum value `4` vs LHV `2`; CHSH `2√2`) are
+still **asserted `Measurement` literals** in `MerminGHZTest.lean` / `BellTest.lean`,
+because deriving them needs the *next* brick: the 2-/3-qubit tensor
+(`⊗ₖ`/Kronecker) construction — concrete `X⊗Y⊗Y`-style operators, the Bell
+singlet / GHZ state vectors, and an expectation `⟨ψ|M̂|ψ⟩`. The single-qubit
+algebra here is the precondition for all of them, and for instantiating the
+already-proved **abstract** C\*-algebra ceiling `PhysProof.Tsirelson.chsh_tsirelson_ceiling`
+at a concrete Pauli-built CHSH operator. Recorded as part 1 so the campaign
+ledger shows the substrate landing distinctly from the constant-wiring it
+enables — a derived bound is earned by proving the original claim, and the
+original claim here (the Pauli multiplication table) is fully proved; the
+*constants* it feeds are honestly still open.
+
+**Pass 4 part 2 (carry-forward).** Build `Physics/Quantum/PauliTensor.lean` (or
+extend this file): two-qubit `⊗ₖ` observables + cross-subsystem `Commute (A⊗1)
+(1⊗B)` + involution lift `(A⊗1)² = 1`; the Bell singlet `|ψ⁻⟩` and `⟨ψ⁻|Z⊗Z|ψ⁻⟩
+= −1` (derives `BellTheorem.quantumCorrelation_singlet` at θ=0); then instantiate
+`chsh_tsirelson_ceiling` concretely and/or compute `⟨GHZ|M̂|GHZ⟩ = 4` to wire
+`mermin_quantum_value_matches_derived`. The Mermin 8-dim computation is the
+heaviest; the 4×4 singlet correlation is the tractable next step.
+
+**Recon note.** A 2-investigator read-only workflow (in-house consumers +
+Mathlib 2×2-matrix cookbook) confirmed: nothing qubit/Pauli/Bell/GHZ exists in
+`Physics/Quantum/` (this is genuinely first); an unrelated `pauliMatrix : Fin 4 →
+Matrix …` lives in `QFT/Axioms/PoincareGroup.lean` for the SL(2,ℂ)↔Minkowski iso,
+deliberately **not** imported (it would invert the dependency — Quantum/ is more
+foundational than QFT-axioms). Mathlib's `!![…]` `fin_two` lemmas (`mul_fin_two`,
+`one_fin_two`) are default-`simp`, so every proof reduces to `ext i j; fin_cases
+i <;> fin_cases j <;> simp [σ-defs]` (+ `Complex.I_mul_I` for `σy²`, `Complex.conj_I`
+for `σy` Hermiticity).
+
+---
+
 ## Appendix: data-hygiene flags surfaced during analysis
 
 1. **Bell file path.** Verified on disk: the live Bell node is
