@@ -134,6 +134,7 @@ import PhysProof.Analysis.Distribution.OperatorValuedDistribution
 
 -- Analysis: Hilbert-Schmidt & Perron-Frobenius (Constructive QFT infrastructure)
 import PhysProof.Analysis.HilbertSchmidt
+import PhysProof.Analysis.Matrix.KroneckerMulVec
 import PhysProof.Analysis.PerronFrobenius
 
 -- Analysis: Measure theory in-house build queue (charter Layer 3)

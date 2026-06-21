@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T22:14:09.889642",
+  "generated": "2026-06-21T07:32:58.134822",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -1307,6 +1307,9 @@
         }
       ],
       "narrative": "Hilbert-Schmidt operators are bounded operators T on a Hilbert space satisfying\nthe finiteness condition sum_n ||Te_n||^2 < infinity for any orthonormal basis.\nThey form a two-sided *-ideal in B(H), are always compact, and their composition\nis trace class. For the PhysProof constructive QFT pipeline, the transfer matrix\nof lattice gauge theory has a continuous kernel on a compact domain, making it\nHilbert-Schmidt, and compactness then yields a spectral decomposition\nT = sum lambda_n |e_n><e_n|, the starting point for extracting the mass gap as\n-log(lambda_1/lambda_0). Status: the 2026-06-11 audit strengthened the\nIsHilbertSchmidt predicate from a vacuous Fintype form (which was equivalent to\nfinite-dimensionality of H and discriminated nothing about T) to the genuine\nSummable condition, reopening hilbertSchmidt_isCompact as an honest sorry;\nsession 649 (2026-06-12) closed it with the genuine finite-rank approximation\nargument (rank-one operators factoring through the locally compact scalar field,\na tail Cauchy-Schwarz/Bessel estimate, and norm-closedness of compact operators),\naxiom-clean over the three standard logical axioms. Mathlib itself carries no\nHilbert-Schmidt theory, so the file is in-house charter Layer 1 mathematics. The\nspectral decomposition (finite-dimensional setting) and the positive square root\nfactorization T = A^2 via continuous functional calculus remain genuinely proved;\nthe square root enables the Osterwalder-Schrader reconstruction of the physical\nHilbert space."
+    },
+    "PhysProof/Analysis/Matrix/KroneckerMulVec.lean": {
+      "narrative": "Mathlib gives the Kronecker product a full algebra \u2014 it distributes, it respects\nmatrix multiplication (mul_kronecker_mul), it commutes with scalars \u2014 but it has no\nlemma saying how a Kronecker product *acts on a vector*. That gap is exactly what\nblocks evaluating a tensor-product operator on a tensor-product state: the bread\nand butter of multi-qubit quantum information. This file supplies the bridge for\nseparable (product) vectors: applying A\u2297\u2096B to the vector (i,j) \u21a6 a i \u00b7 b j gives\nthe vector (i,j) \u21a6 (A\u00b7a) i \u00b7 (B\u00b7b) j. The proof is a single Fintype.sum_prod_type\nsplit followed by recognising the double sum as a product of sums. It is small, but\nit is the first plank of the analytic-layer infrastructure (matrix-vector and\noperator-norm facts about Kronecker products) that the project's quantum-information\nconstructions need beyond the purely algebraic identities."
     },
     "PhysProof/Analysis/PerronFrobenius.lean": {
       "references": [
@@ -16493,7 +16496,7 @@
   },
   "stats": {
     "files_with_references": 233,
-    "files_with_narratives": 279,
+    "files_with_narratives": 280,
     "total_entries": 1087,
     "by_type": {
       "PAPER": 897,

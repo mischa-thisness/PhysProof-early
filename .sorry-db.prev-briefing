@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T22:05:10.359218",
+  "generated": "2026-06-20T22:28:48.753987",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -14370,7 +14370,7 @@
       "kind": "theorem",
       "decl_name": "H1_cech_blocked_unconditional",
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "very-hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -14439,9 +14439,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 3,
-      "last_attempt": "2026-06-20T17:57:39.545822",
-      "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine attempt: constructor reduces Nonempty(H2_cech_cornucopia_axiom \u2026) to the opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:253). Same UNDISCHARGEABLE-AS-TYPED class as H0/H1 (opaque axiom : Prop, no intro rule; inhabiting it needs a new axiom = s579 AVOID). Honest closure = definitional Prop from CechSetCohomology.lean (charter Tier 4). Reverted; marker preserved.",
+      "attempts": 4,
+      "last_attempt": "2026-06-20T22:09:24.503595",
+      "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine s684 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:253). Undischargeable-as-typed; honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved.",
       "tags": [
         "honest-unconditional"
       ],
@@ -14475,6 +14475,13 @@
           "result": "fail",
           "reason": "Genuine attempt: constructor reduces Nonempty(H2_cech_cornucopia_axiom \u2026) to the opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:253). Same UNDISCHARGEABLE-AS-TYPED class as H0/H1 (opaque axiom : Prop, no intro rule; inhabiting it needs a new axiom = s579 AVOID). Honest closure = definitional Prop from CechSetCohomology.lean (charter Tier 4). Reverted; marker preserved.",
           "timestamp": "2026-06-20T17:57:39.545822"
+        },
+        {
+          "session": 684,
+          "strategy": "direct:constructor-on-Nonempty-of-opaque-axiom-schema",
+          "result": "fail",
+          "reason": "Genuine s684 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:253). Undischargeable-as-typed; honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved.",
+          "timestamp": "2026-06-20T22:09:24.503595"
         }
       ],
       "proof_kind": "open"

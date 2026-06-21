@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T22:05:10.687487",
+  "generated": "2026-06-20T22:28:49.165017",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -36654,8 +36654,40 @@
       "line": 118,
       "name": "YXY_YYX_commute",
       "kind": "theorem",
-      "signature": "theorem YXY_YYX_commute : Commute YXY YYX := by show YXY * YYX = YYX * YXY unfold YXY YYX simp only [\u2190 Matrix.mul_kronecker_mul, \u03c3X_mul_\u03c3Y, \u03c3Y_mul_\u03c3X, \u03c3Y_mul_\u03c3Y, Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul] congr 1 ring assert_no_sorry XYY_sq assert_no_sorry XXX_sq assert_no_sorry XYY_YXY_commute assert_no_sorry YXY_YYX_commute assert_no_sorry mermin_all_versus_nothing",
-      "hash": "993785bf656cfca8"
+      "signature": "theorem YXY_YYX_commute : Commute YXY YYX := by show YXY * YYX = YYX * YXY unfold YXY YYX simp only [\u2190 Matrix.mul_kronecker_mul, \u03c3X_mul_\u03c3Y, \u03c3Y_mul_\u03c3X, \u03c3Y_mul_\u03c3Y, Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul] congr 1 ring /",
+      "hash": "7967dd0c3abbb43e"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::XYY_XXX_commute": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 127,
+      "name": "XYY_XXX_commute",
+      "kind": "theorem",
+      "signature": "theorem XYY_XXX_commute : Commute XYY XXX := by show XYY * XXX = XXX * XYY unfold XYY XXX simp only [\u2190 Matrix.mul_kronecker_mul, \u03c3X_mul_\u03c3X, \u03c3X_mul_\u03c3Y, \u03c3Y_mul_\u03c3X, Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul] congr 1 ring /",
+      "hash": "ebd2b60b807a1c2b"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::YXY_XXX_commute": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 136,
+      "name": "YXY_XXX_commute",
+      "kind": "theorem",
+      "signature": "theorem YXY_XXX_commute : Commute YXY XXX := by show YXY * XXX = XXX * YXY unfold YXY XXX simp only [\u2190 Matrix.mul_kronecker_mul, \u03c3X_mul_\u03c3X, \u03c3X_mul_\u03c3Y, \u03c3Y_mul_\u03c3X, Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul] congr 1 ring /",
+      "hash": "c7bdf747e71000f4"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::YYX_XXX_commute": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 146,
+      "name": "YYX_XXX_commute",
+      "kind": "theorem",
+      "signature": "theorem YYX_XXX_commute : Commute YYX XXX := by show YYX * XXX = XXX * YYX unfold YYX XXX simp only [\u2190 Matrix.mul_kronecker_mul, \u03c3X_mul_\u03c3X, \u03c3X_mul_\u03c3Y, \u03c3Y_mul_\u03c3X, Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul] congr 1 ring /",
+      "hash": "0f483b6aadbbc603"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::mermin_product_eq_neg_one": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 158,
+      "name": "mermin_product_eq_neg_one",
+      "kind": "theorem",
+      "signature": "theorem mermin_product_eq_neg_one : XYY * YXY * YYX * XXX = -1 := by rw [mermin_all_versus_nothing, neg_mul, XXX_sq] assert_no_sorry XYY_sq assert_no_sorry XXX_sq assert_no_sorry XYY_YXY_commute assert_no_sorry YXY_YYX_commute assert_no_sorry XYY_XXX_commute assert_no_sorry YYX_XXX_commute assert_no_sorry mermin_all_versus_nothing assert_no_sorry mermin_product_eq_neg_one",
+      "hash": "3adbbeca246d015d"
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3I": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",

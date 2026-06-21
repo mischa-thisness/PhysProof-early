@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T22:14:11.633744",
+  "generated": "2026-06-21T07:32:59.880868",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -14419,8 +14419,7 @@
           "timestamp": "2026-06-20T21:48:55.213431"
         }
       ],
-      "proof_kind": "open",
-      "calibration_source": "auto-calibrate (attempted in 3 sessions without success)"
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14556,9 +14555,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 3,
-      "last_attempt": "2026-06-20T18:23:49.225799",
-      "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:344). Same UNDISCHARGEABLE-AS-TYPED class (opaque axiom : Prop) + falsifier deliberately-not-proved design tension. Honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved. (5th and last SheafOfSorries marker to receive a genuine honest-fail attempt this run.)",
+      "attempts": 4,
+      "last_attempt": "2026-06-21T07:26:39.344502",
+      "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine s685 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals. Undischargeable-as-typed; honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved.",
       "tags": [
         "honest-unconditional"
       ],
@@ -14592,6 +14591,13 @@
           "result": "fail",
           "reason": "Genuine attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:344). Same UNDISCHARGEABLE-AS-TYPED class (opaque axiom : Prop) + falsifier deliberately-not-proved design tension. Honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved. (5th and last SheafOfSorries marker to receive a genuine honest-fail attempt this run.)",
           "timestamp": "2026-06-20T18:23:49.225799"
+        },
+        {
+          "session": 685,
+          "strategy": "direct:constructor-on-Nonempty-of-opaque-axiom-schema",
+          "result": "fail",
+          "reason": "Genuine s685 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals. Undischargeable-as-typed; honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved.",
+          "timestamp": "2026-06-21T07:26:39.344502"
         }
       ],
       "proof_kind": "open"
@@ -38034,6 +38040,27 @@
           "type": "mathlib"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Analysis/Matrix/KroneckerMulVec.lean",
+      "id": "kronecker_mulvec",
+      "label": "Kronecker\u2013mulVec bridge",
+      "phase": 3,
+      "difficulty": "easy",
+      "blocks": [
+        "mermin_ghz_operator"
+      ],
+      "blockedBy": [],
+      "desc": "The missing bridge between the Kronecker product of matrices and matrix-vector multiplication \u2014 a Kronecker product applied to a product (separable) vector factors into the per-factor matrix-vector products. In-house construction of matrix-analysis infrastructure absent from Mathlib.",
+      "relevance": "Mathlib has the Kronecker product algebra (mul_kronecker_mul, smul_kronecker, \u2026) but no lemma connecting it to mulVec \u2014 so a tensor-product operator acting on a tensor-product state cannot be evaluated factor-by-factor. This lemma supplies that bridge: (A\u2297\u2096B).mulVec (a\u2297b) = (A.mulVec a)\u2297(B.mulVec b). It is the analytic-layer infrastructure needed to compute, e.g., the GHZ-state value of the Mermin operator (each basis ket |0\u27e9,|1\u27e9 is a product vector). A small but load-bearing piece of in-house constructive linear algebra.",
+      "ref": "standard tensor/Kronecker linear algebra; no Mathlib lemma exists as of v4.30",
+      "url": "https://en.wikipedia.org/wiki/Kronecker_product",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0

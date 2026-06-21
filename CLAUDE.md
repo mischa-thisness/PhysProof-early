@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-20T22:14:46-06:00 -->
+<!-- Last updated: 2026-06-21T07:33:35-06:00 -->
 
 ## Current Project State
 
@@ -348,13 +348,11 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       684 sessions
+       685 sessions
 
 ### Next Priority
-- **Pay down one piece of the analytic debt deliberately** — a Kronecker-`mulVec`
-  bridge (`(A ⊗ₖ B).mulVec (a ⊗ᵥ b) = (A.mulVec a) ⊗ᵥ (B.mulVec b)`) would unlock
-  the GHZ state value `M = 4` *and* generalize; or the scoped C*-matrix-norm
-  instance for the `‖C‖ ≤ 2√2` / `‖M‖ ≤ 4` ceilings. Both are multi-session.
-- **The operator-algebra seams in quantum-info are now largely worked out** — the
-  next genuine single-session wins likely lie in a different pillar or in the
-  validation-derivation vein.
+- Back to the proof loop: the analytic-layer debt named in s684 — the
+  Kronecker-`mulVec` bridge and the scoped C*-matrix-norm instance — remains the
+  multi-session frontier.
+- The glossary coverage hard gate now protects the 505-entry set: any future
+  dashboard `glossary#slug` link must resolve to an `<h3 id>` or the gate fails.
