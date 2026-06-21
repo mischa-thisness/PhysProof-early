@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-20T18:09:29-06:00 -->
+<!-- Last updated: 2026-06-20T21:10:40-06:00 -->
 
 ## Current Project State
 
@@ -348,14 +348,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       680 sessions
+       681 sessions
 
 ### Next Priority
-- **Formalize the explicit obstruction** `[A₀,A₁]·[B₀,B₁] = −4·(σY⊗σY)`, giving
-  `C² = 4 + 4·(σY⊗σY)` — needs the Pauli commutator `[σZ,σX] = 2iσY` (assemblable
-  from `σZ_mul_σX` + the anticommutator) + `smul_kronecker`/`sub_kronecker`.
-- **The full concrete ceiling** `‖C_Pauli‖ ≤ 2√2` — multi-session, blocked on the
-  scoped C*-matrix-norm instance; the named referent is `CStarMatrix` /
-  `Matrix.L2OpNorm` + verifying `‖σ‖ = 1`.
-- **Mermin/GHZ** (3-qubit, 8×8) — the next validation-cluster bridge, same Kronecker
-  pattern at higher arity.
+- **The operator-norm ceiling `‖C_Pauli‖ ≤ 2√2`** — instantiate the abstract
+  `chsh_tsirelson_ceiling` at the Pauli operators; needs the scoped C*-matrix-norm
+  (`CStarMatrix` / `Matrix.L2OpNorm`) + `‖σ‖ = 1`. Multi-session.
+- **Mermin/GHZ** (3-qubit, 8×8) — the next validation-cluster bridge, same
+  Kronecker + commutator pattern at higher arity; the GHZ state connects to the
+  s677 MMI witness.
+- **The su(2) bracket is now complete** — a small reusable foundation for any
+  spin-1/2 / SU(2) result.

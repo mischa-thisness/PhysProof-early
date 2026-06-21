@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T17:48:05.393184",
+  "generated": "2026-06-20T18:20:54.216806",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 307,
+    "files_audited": 308,
     "files_with_findings": 8,
-    "files_clean": 299,
+    "files_clean": 300,
     "integrity_avg": 95
   },
   "findings": [
@@ -1949,6 +1949,15 @@
       "id": "pauli_algebra",
       "label": "Pauli Matrix Algebra",
       "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "id": "pauli_chsh",
+      "label": "Pauli CHSH operator (Tsirelson substrate)",
+      "phase": 6,
       "integrity": 100,
       "findings": 0,
       "contagion": 0

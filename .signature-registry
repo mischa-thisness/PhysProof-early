@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T17:48:04.498345",
+  "generated": "2026-06-20T18:20:53.280782",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -36721,6 +36721,118 @@
       "signature": "theorem casimir_spin_half : \u03c3X * \u03c3X + \u03c3Y * \u03c3Y + \u03c3Z * \u03c3Z = (3 : \u2102) \u2022 (1 : Matrix (Fin 2) (Fin 2) \u2102)",
       "hash": "85ddf55a605664d5"
     },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::Op2": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 52,
+      "name": "Op2",
+      "kind": "abbrev",
+      "signature": "abbrev Op2 := Matrix (Fin 2 \u00d7 Fin 2) (Fin 2 \u00d7 Fin 2) \u2102 /",
+      "hash": "3fe5d12aed4e77f3"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::A0": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 55,
+      "name": "A0",
+      "kind": "def",
+      "signature": "noncomputable def A0 : Op2 := \u03c3Z \u2297\u2096 (1 : Matrix (Fin 2) (Fin 2) \u2102) /",
+      "hash": "ad53e8ef2d1a6947"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::A1": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 57,
+      "name": "A1",
+      "kind": "def",
+      "signature": "noncomputable def A1 : Op2 := \u03c3X \u2297\u2096 (1 : Matrix (Fin 2) (Fin 2) \u2102) /",
+      "hash": "f588b6232491f656"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::B0": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 59,
+      "name": "B0",
+      "kind": "def",
+      "signature": "noncomputable def B0 : Op2 := (1 : Matrix (Fin 2) (Fin 2) \u2102) \u2297\u2096 \u03c3Z /",
+      "hash": "6561680f6307c9a0"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::B1": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 61,
+      "name": "B1",
+      "kind": "def",
+      "signature": "noncomputable def B1 : Op2 := (1 : Matrix (Fin 2) (Fin 2) \u2102) \u2297\u2096 \u03c3X /-! ## The observables are dichotomic (self-adjoint involutions) -/ theorem A0_sq : A0 * A0 = 1",
+      "hash": "dfec727cbd933d14"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::A0_sq": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 65,
+      "name": "A0_sq",
+      "kind": "theorem",
+      "signature": "theorem A0_sq : A0 * A0 = 1 := by unfold A0 rw [\u2190 Matrix.mul_kronecker_mul, \u03c3Z_mul_\u03c3Z, mul_one, Matrix.one_kronecker_one] theorem A1_sq : A1 * A1 = 1",
+      "hash": "948b93d1ed06d182"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::A1_sq": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 69,
+      "name": "A1_sq",
+      "kind": "theorem",
+      "signature": "theorem A1_sq : A1 * A1 = 1 := by unfold A1 rw [\u2190 Matrix.mul_kronecker_mul, \u03c3X_mul_\u03c3X, mul_one, Matrix.one_kronecker_one] theorem B0_sq : B0 * B0 = 1",
+      "hash": "5807a0900c25c04e"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::B0_sq": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 73,
+      "name": "B0_sq",
+      "kind": "theorem",
+      "signature": "theorem B0_sq : B0 * B0 = 1 := by unfold B0 rw [\u2190 Matrix.mul_kronecker_mul, \u03c3Z_mul_\u03c3Z, mul_one, Matrix.one_kronecker_one] theorem B1_sq : B1 * B1 = 1",
+      "hash": "54ddfa395dfc5130"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::B1_sq": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 77,
+      "name": "B1_sq",
+      "kind": "theorem",
+      "signature": "theorem B1_sq : B1 * B1 = 1 := by unfold B1 rw [\u2190 Matrix.mul_kronecker_mul, \u03c3X_mul_\u03c3X, mul_one, Matrix.one_kronecker_one] /-! ## Alice's and Bob's observables commute across the tensor factors -/ theorem A0_B0_commute : Commute A0 B0",
+      "hash": "166b46150cf08f81"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::A0_B0_commute": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 83,
+      "name": "A0_B0_commute",
+      "kind": "theorem",
+      "signature": "theorem A0_B0_commute : Commute A0 B0 := by show A0 * B0 = B0 * A0 unfold A0 B0 rw [\u2190 Matrix.mul_kronecker_mul, \u2190 Matrix.mul_kronecker_mul] simp only [mul_one, one_mul] theorem A0_B1_commute : Commute A0 B1",
+      "hash": "84d178be52476a1c"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::A0_B1_commute": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 89,
+      "name": "A0_B1_commute",
+      "kind": "theorem",
+      "signature": "theorem A0_B1_commute : Commute A0 B1 := by show A0 * B1 = B1 * A0 unfold A0 B1 rw [\u2190 Matrix.mul_kronecker_mul, \u2190 Matrix.mul_kronecker_mul] simp only [mul_one, one_mul] theorem A1_B0_commute : Commute A1 B0",
+      "hash": "df5f0cb6febb0e48"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::A1_B0_commute": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 95,
+      "name": "A1_B0_commute",
+      "kind": "theorem",
+      "signature": "theorem A1_B0_commute : Commute A1 B0 := by show A1 * B0 = B0 * A1 unfold A1 B0 rw [\u2190 Matrix.mul_kronecker_mul, \u2190 Matrix.mul_kronecker_mul] simp only [mul_one, one_mul] theorem A1_B1_commute : Commute A1 B1",
+      "hash": "c3b3f3acbafd2978"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::A1_B1_commute": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 101,
+      "name": "A1_B1_commute",
+      "kind": "theorem",
+      "signature": "theorem A1_B1_commute : Commute A1 B1 := by show A1 * B1 = B1 * A1 unfold A1 B1 rw [\u2190 Matrix.mul_kronecker_mul, \u2190 Matrix.mul_kronecker_mul] simp only [mul_one, one_mul] /-! ## The concrete CHSH sum-of-squares identity -/ /",
+      "hash": "83c1ade2904d8ba2"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::pauli_chsh_sq": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 112,
+      "name": "pauli_chsh_sq",
+      "kind": "theorem",
+      "signature": "theorem pauli_chsh_sq : (A0 * B0 + A0 * B1 + A1 * B0 - A1 * B1) * (A0 * B0 + A0 * B1 + A1 * B0 - A1 * B1) = 4 - (A0 * A1 - A1 * A0) * (B0 * B1 - B1 * B0)",
+      "hash": "e327cd8bf214a117"
+    },
     "PhysProof/Physics/Quantum/SchrodingerEquation.lean::hasDerivAt_clm_apply_const": {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
       "line": 158,
@@ -36843,15 +36955,15 @@
     },
     "PhysProof/Physics/Quantum/TsirelsonBound.lean::chsh_operator_sq": {
       "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
-      "line": 112,
+      "line": 115,
       "name": "chsh_operator_sq",
       "kind": "theorem",
-      "signature": "theorem chsh_operator_sq (a\u2080 a\u2081 b\u2080 b\u2081 : E) (ha\u2080 : a\u2080 * a\u2080 = 1) (ha\u2081 : a\u2081 * a\u2081 = 1) (hb\u2080 : b\u2080 * b\u2080 = 1) (hb\u2081 : b\u2081 * b\u2081 = 1) (h\u2080\u2080 : Commute a\u2080 b\u2080) (h\u2080\u2081 : Commute a\u2080 b\u2081) (h\u2081\u2080 : Commute a\u2081 b\u2080) (h\u2081\u2081 : Commute a\u2081 b\u2081) : (a\u2080 * b\u2080 + a\u2080 * b\u2081 + a\u2081 * b\u2080 - a\u2081 * b\u2081) * (a\u2080 * b\u2080 + a\u2080 * b\u2081 + a\u2081 * b\u2080 - a\u2081 * b\u2081) = 4 - (a\u2080 * a\u2081 - a\u2081 * a\u2080) * (b\u2080 * b\u2081 - b\u2081 * b\u2080)",
-      "hash": "ca50d4e06b888c16"
+      "signature": "theorem chsh_operator_sq (a\u2080 a\u2081 b\u2080 b\u2081 : R) (ha\u2080 : a\u2080 * a\u2080 = 1) (ha\u2081 : a\u2081 * a\u2081 = 1) (hb\u2080 : b\u2080 * b\u2080 = 1) (hb\u2081 : b\u2081 * b\u2081 = 1) (h\u2080\u2080 : Commute a\u2080 b\u2080) (h\u2080\u2081 : Commute a\u2080 b\u2081) (h\u2081\u2080 : Commute a\u2081 b\u2080) (h\u2081\u2081 : Commute a\u2081 b\u2081) : (a\u2080 * b\u2080 + a\u2080 * b\u2081 + a\u2081 * b\u2080 - a\u2081 * b\u2081) * (a\u2080 * b\u2080 + a\u2080 * b\u2081 + a\u2081 * b\u2080 - a\u2081 * b\u2081) = 4 - (a\u2080 * a\u2081 - a\u2081 * a\u2080) * (b\u2080 * b\u2081 - b\u2081 * b\u2080)",
+      "hash": "712facd41baa8698"
     },
     "PhysProof/Physics/Quantum/TsirelsonBound.lean::norm_commutator_le_two": {
       "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
-      "line": 176,
+      "line": 181,
       "name": "norm_commutator_le_two",
       "kind": "theorem",
       "signature": "theorem norm_commutator_le_two (x y : E) (hx : \u2016x\u2016 \u2264 1) (hy : \u2016y\u2016 \u2264 1) : \u2016x * y - y * x\u2016 \u2264 2",
@@ -36859,7 +36971,7 @@
     },
     "PhysProof/Physics/Quantum/TsirelsonBound.lean::norm_selfAdjoint_involution_le_one": {
       "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
-      "line": 188,
+      "line": 193,
       "name": "norm_selfAdjoint_involution_le_one",
       "kind": "theorem",
       "signature": "theorem norm_selfAdjoint_involution_le_one [Nontrivial E] (a : E) (ha : IsSelfAdjoint a) (hinv : a * a = 1) : \u2016a\u2016 \u2264 1",
@@ -36867,7 +36979,7 @@
     },
     "PhysProof/Physics/Quantum/TsirelsonBound.lean::chsh_tsirelson_ceiling": {
       "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
-      "line": 203,
+      "line": 208,
       "name": "chsh_tsirelson_ceiling",
       "kind": "theorem",
       "signature": "theorem chsh_tsirelson_ceiling [Nontrivial E] (a\u2080 a\u2081 b\u2080 b\u2081 : E) (sa\u2080 : IsSelfAdjoint a\u2080) (sa\u2081 : IsSelfAdjoint a\u2081) (sb\u2080 : IsSelfAdjoint b\u2080) (sb\u2081 : IsSelfAdjoint b\u2081) (ha\u2080 : a\u2080 * a\u2080 = 1) (ha\u2081 : a\u2081 * a\u2081 = 1) (hb\u2080 : b\u2080 * b\u2080 = 1) (hb\u2081 : b\u2081 * b\u2081 = 1) (h\u2080\u2080 : Commute a\u2080 b\u2080) (h\u2080\u2081 : Commute a\u2080 b\u2081) (h\u2081\u2080 : Commute a\u2081 b\u2080) (h\u2081\u2081 : Commute a\u2081 b\u2081) : \u2016a\u2080 * b\u2080 + a\u2080 * b\u2081 + a\u2081 * b\u2080 - a\u2081 * b\u2081\u2016 \u2264 2 * Real.sqrt 2",

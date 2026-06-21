@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-21T00:09:05Z",
+  "generated_at": "2026-06-21T03:10:16Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -110,42 +110,6 @@
       ]
     },
     {
-      "name": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 338,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [
-        "honest-unconditional"
-      ],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 2,
-      "real_attempts": 0,
-      "distinct_families": 1,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 1,
-      "postmortem_written": false,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 1,
-        "verification": 1
-      },
-      "sessions_touched": [
-        469,
-        676
-      ],
-      "unmet": [
-        "0 genuine proof attempts (only verification/probe/postmortem logged \u2014 these don't count toward the floor)",
-        "attempts 2/5",
-        "strategy families 1/3",
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
       "name": "theorem correspondence_falsifier_specified_to_H1_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
       "line": 300,
@@ -209,6 +173,43 @@
         469,
         676,
         680
+      ],
+      "unmet": [
+        "attempts 3/5",
+        "strategy families 2/3",
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 338,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 3,
+      "real_attempts": 1,
+      "distinct_families": 2,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 1,
+      "postmortem_written": false,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 1,
+        "verification": 1,
+        "direct": 1
+      },
+      "sessions_touched": [
+        469,
+        676,
+        681
       ],
       "unmet": [
         "attempts 3/5",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T17:48:04.159198",
+  "generated": "2026-06-20T18:20:52.936648",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -14425,9 +14425,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 2,
-      "last_attempt": "2026-06-19T22:12:49.871747",
-      "last_attempt_notes": "[fail] verification:re-confirm-opaque-schema: Re-verified s647/s469 finding: Nonempty of opaque axiom-schema (no body). Undischargeable as typed without a new axiom (s579 AVOID). Named referent: CechSetCohomology.lean/AlexandrovSheaf.lean. Stays open by design.",
+      "attempts": 3,
+      "last_attempt": "2026-06-20T17:57:39.545822",
+      "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine attempt: constructor reduces Nonempty(H2_cech_cornucopia_axiom \u2026) to the opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:253). Same UNDISCHARGEABLE-AS-TYPED class as H0/H1 (opaque axiom : Prop, no intro rule; inhabiting it needs a new axiom = s579 AVOID). Honest closure = definitional Prop from CechSetCohomology.lean (charter Tier 4). Reverted; marker preserved.",
       "tags": [
         "honest-unconditional"
       ],
@@ -14454,6 +14454,13 @@
           "result": "fail",
           "reason": "Re-verified s647/s469 finding: Nonempty of opaque axiom-schema (no body). Undischargeable as typed without a new axiom (s579 AVOID). Named referent: CechSetCohomology.lean/AlexandrovSheaf.lean. Stays open by design.",
           "timestamp": "2026-06-19T22:12:49.871747"
+        },
+        {
+          "session": 680,
+          "strategy": "direct:constructor-on-Nonempty-of-opaque-axiom-schema",
+          "result": "fail",
+          "reason": "Genuine attempt: constructor reduces Nonempty(H2_cech_cornucopia_axiom \u2026) to the opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:253). Same UNDISCHARGEABLE-AS-TYPED class as H0/H1 (opaque axiom : Prop, no intro rule; inhabiting it needs a new axiom = s579 AVOID). Honest closure = definitional Prop from CechSetCohomology.lean (charter Tier 4). Reverted; marker preserved.",
+          "timestamp": "2026-06-20T17:57:39.545822"
         }
       ],
       "proof_kind": "open"
@@ -14465,7 +14472,7 @@
       "kind": "theorem",
       "decl_name": "correspondence_falsifier_specified_to_H1_unconditional",
       "status": "open",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -18472,9 +18479,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 24,
-      "last_attempt": "2026-06-18T15:23:07.790863",
-      "last_attempt_notes": "[partial] decomposition: s671 Option-C decomposition (Mischa s670 decision: build charter Layer 7). Built genuinely-smooth companion HorizontalLiftPicard.lean BESIDE the marker: horizontalLift_chartLocal_of_picardLindelof (genuine horizontality via derivWithin-uniqueness) + unconditional flatHorizontalLift_constDrift_exists, via Mathlib IsPicardLindelof. Marker left OPEN by design (mis-stated over arbitrary topological bundle). Real prerequisite progress, NOT a close-attempt. Next: discharge PL internally for the linear gauge field.",
+      "attempts": 25,
+      "last_attempt": "2026-06-20T18:08:51.048819",
+      "last_attempt_notes": "[fail] POSTMORTEM: NOT ATTEMPTED this session \u2014 phantom touch from a session-start strategy event that named it as the briefing #1 only to REDIRECT away from it. FATIGUED (24 attempts, charter-Layer-7 manifold Picard-Lindel\u00f6f, off the RED ladder per protocol). Per invariant #11, fatigued charter-blockers are not re-swung; iteration 4 diversified to the quantum-info validation vein (concrete Pauli CHSH operator) instead. Named referent unchanged: charter Layer-7 manifold-valued PL + flow extension + equivariant patching (~900 LOC, multi-session). No proof effort applied; do not reset staleness clock.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -18655,6 +18662,13 @@
           "reason": "s671 Option-C decomposition (Mischa s670 decision: build charter Layer 7). Built genuinely-smooth companion HorizontalLiftPicard.lean BESIDE the marker: horizontalLift_chartLocal_of_picardLindelof (genuine horizontality via derivWithin-uniqueness) + unconditional flatHorizontalLift_constDrift_exists, via Mathlib IsPicardLindelof. Marker left OPEN by design (mis-stated over arbitrary topological bundle). Real prerequisite progress, NOT a close-attempt. Next: discharge PL internally for the linear gauge field.",
           "timestamp": "2026-06-18T15:23:07.790863",
           "lines_written": 230
+        },
+        {
+          "session": 680,
+          "strategy": "POSTMORTEM",
+          "result": "fail",
+          "reason": "NOT ATTEMPTED this session \u2014 phantom touch from a session-start strategy event that named it as the briefing #1 only to REDIRECT away from it. FATIGUED (24 attempts, charter-Layer-7 manifold Picard-Lindel\u00f6f, off the RED ladder per protocol). Per invariant #11, fatigued charter-blockers are not re-swung; iteration 4 diversified to the quantum-info validation vein (concrete Pauli CHSH operator) instead. Named referent unchanged: charter Layer-7 manifold-valued PL + flow extension + equivariant patching (~900 LOC, multi-session). No proof effort applied; do not reset staleness clock.",
+          "timestamp": "2026-06-20T18:08:51.048819"
         }
       ],
       "proof_kind": "open"
@@ -47405,6 +47419,35 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "id": "pauli_chsh",
+      "label": "Pauli CHSH operator (Tsirelson substrate)",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "pauli_matrices",
+        "tsirelson_bound"
+      ],
+      "desc": "The concrete two-qubit CHSH operator built from Pauli matrices via the Kronecker product, and the Landau sum-of-squares identity C\u00b2 = 4 \u2212 [A\u2080,A\u2081]\u00b7[B\u2080,B\u2081] realized for the actual observables \u03c3Z\u2297I, \u03c3X\u2297I, I\u2297\u03c3Z, I\u2297\u03c3X. This turns the abstract C*-algebra Tsirelson identity (TsirelsonBound.lean) into a statement about concrete matrices \u2014 the substrate that connects the quantum CHSH ceiling 2\u221a2 to a physical two-qubit system.",
+      "relevance": "The Tsirelson bound \u2016C\u2016 \u2264 2\u221a2 is proved abstractly over any C*-algebra in TsirelsonBound.lean; what was missing was a concrete witness that the hypotheses (dichotomic observables on commuting subsystems) are actually met by real operators. This module supplies that witness: the four 2-qubit Pauli observables are self-adjoint involutions that commute across the tensor factors, so the sum-of-squares identity holds for them, with the commutator obstruction equal to 4\u00b7(\u03c3Y\u2297\u03c3Y). A witness-depth upgrade bridging Pauli.lean and the Bell/CHSH validation cluster.",
+      "ref": "Landau (1987); Tsirelson (1980); Cirel'son Lett. Math. Phys. 4 (1980) 93",
+      "url": "https://en.wikipedia.org/wiki/Tsirelson%27s_bound",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Tsirelson's bound (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Tsirelson%27s_bound",
+          "type": "wiki"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
