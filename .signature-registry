@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T21:21:53.068157",
+  "generated": "2026-06-20T21:45:52.813379",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -36529,6 +36529,86 @@
       "signature": "theorem mt_lloyd_product_eq_one : mtSaturationCoefficient * lloydCeilingCoefficient = 1",
       "hash": "2dbb3a04c4aa7d03"
     },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::Op3": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 44,
+      "name": "Op3",
+      "kind": "abbrev",
+      "signature": "abbrev Op3 := Matrix ((Fin 2 \u00d7 Fin 2) \u00d7 Fin 2) ((Fin 2 \u00d7 Fin 2) \u00d7 Fin 2) \u2102 /",
+      "hash": "a965ef7ec8a57547"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::XYY": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 47,
+      "name": "XYY",
+      "kind": "def",
+      "signature": "noncomputable def XYY : Op3 := \u03c3X \u2297\u2096 \u03c3Y \u2297\u2096 \u03c3Y /",
+      "hash": "63125cb6d3334b57"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::YXY": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 49,
+      "name": "YXY",
+      "kind": "def",
+      "signature": "noncomputable def YXY : Op3 := \u03c3Y \u2297\u2096 \u03c3X \u2297\u2096 \u03c3Y /",
+      "hash": "c715b227075fa519"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::YYX": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 51,
+      "name": "YYX",
+      "kind": "def",
+      "signature": "noncomputable def YYX : Op3 := \u03c3Y \u2297\u2096 \u03c3Y \u2297\u2096 \u03c3X /",
+      "hash": "ce90c70b2626b0b6"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::XXX": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 53,
+      "name": "XXX",
+      "kind": "def",
+      "signature": "noncomputable def XXX : Op3 := \u03c3X \u2297\u2096 \u03c3X \u2297\u2096 \u03c3X /-! ## Single-qubit products feeding the three middle/edge slots -/ private theorem qXYY : \u03c3X * \u03c3Y * \u03c3Y = \u03c3X",
+      "hash": "29ca78276727af81"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::qXYY": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 57,
+      "name": "qXYY",
+      "kind": "theorem",
+      "signature": "private theorem qXYY : \u03c3X * \u03c3Y * \u03c3Y = \u03c3X := by rw [mul_assoc, \u03c3Y_mul_\u03c3Y, mul_one] private theorem qYYX : \u03c3Y * \u03c3Y * \u03c3X = \u03c3X",
+      "hash": "5e157533e068c9a6"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::qYYX": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 58,
+      "name": "qYYX",
+      "kind": "theorem",
+      "signature": "private theorem qYYX : \u03c3Y * \u03c3Y * \u03c3X = \u03c3X := by rw [\u03c3Y_mul_\u03c3Y, one_mul] private theorem qYXY : \u03c3Y * \u03c3X * \u03c3Y = (-1 : \u2102) \u2022 \u03c3X",
+      "hash": "0b65e4e885bb5861"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::qYXY": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 59,
+      "name": "qYXY",
+      "kind": "theorem",
+      "signature": "private theorem qYXY : \u03c3Y * \u03c3X * \u03c3Y = (-1 : \u2102) \u2022 \u03c3X := by rw [\u03c3Y_mul_\u03c3X, smul_mul_assoc, \u03c3Z_mul_\u03c3Y, smul_smul, neg_mul_neg, Complex.I_mul_I] /-! ## Each Mermin observable is a dichotomic (\u00b11) observable -/ theorem XYY_sq : XYY * XYY = 1",
+      "hash": "0317e1877a3de8af"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::XYY_sq": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 64,
+      "name": "XYY_sq",
+      "kind": "theorem",
+      "signature": "theorem XYY_sq : XYY * XYY = 1 := by unfold XYY rw [\u2190 Matrix.mul_kronecker_mul, \u2190 Matrix.mul_kronecker_mul] simp only [\u03c3X_mul_\u03c3X, \u03c3Y_mul_\u03c3Y, Matrix.one_kronecker_one] /-! ## The all-versus-nothing GHZ identity -/ /",
+      "hash": "c7c765e4e79d3cbe"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::mermin_all_versus_nothing": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 76,
+      "name": "mermin_all_versus_nothing",
+      "kind": "theorem",
+      "signature": "theorem mermin_all_versus_nothing : XYY * YXY * YYX = -XXX := by unfold XYY YXY YYX XXX simp only [\u2190 Matrix.mul_kronecker_mul, qXYY, qYXY, qYYX] rw [Matrix.kronecker_smul, Matrix.smul_kronecker, neg_one_smul] assert_no_sorry XYY_sq assert_no_sorry mermin_all_versus_nothing",
+      "hash": "63dfcb19e390664c"
+    },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3I": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
       "line": 79,
@@ -36622,12 +36702,20 @@
       "line": 127,
       "name": "\u03c3Y_mul_\u03c3X",
       "kind": "theorem",
-      "signature": "theorem \u03c3Y_mul_\u03c3X : \u03c3Y * \u03c3X = (-Complex.I) \u2022 \u03c3Z := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y, \u03c3Z]",
-      "hash": "1ab1689c54fc1545"
+      "signature": "theorem \u03c3Y_mul_\u03c3X : \u03c3Y * \u03c3X = (-Complex.I) \u2022 \u03c3Z := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y, \u03c3Z] /",
+      "hash": "51f786cbe4649df4"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Z_mul_\u03c3Y": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 131,
+      "name": "\u03c3Z_mul_\u03c3Y",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Z_mul_\u03c3Y : \u03c3Z * \u03c3Y = (-Complex.I) \u2022 \u03c3X := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y, \u03c3Z]",
+      "hash": "fa6ff82a42cfd063"
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3X_\u03c3Y_commutator": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 136,
+      "line": 140,
       "name": "\u03c3X_\u03c3Y_commutator",
       "kind": "theorem",
       "signature": "theorem \u03c3X_\u03c3Y_commutator : \u03c3X * \u03c3Y - \u03c3Y * \u03c3X = (2 * Complex.I) \u2022 \u03c3Z := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y, \u03c3Z] <;> ring /",
@@ -36635,7 +36723,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Y_\u03c3Z_commutator": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 141,
+      "line": 145,
       "name": "\u03c3Y_\u03c3Z_commutator",
       "kind": "theorem",
       "signature": "theorem \u03c3Y_\u03c3Z_commutator : \u03c3Y * \u03c3Z - \u03c3Z * \u03c3Y = (2 * Complex.I) \u2022 \u03c3X := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y, \u03c3Z] <;> ring /",
@@ -36643,7 +36731,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Z_\u03c3X_commutator": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 146,
+      "line": 150,
       "name": "\u03c3Z_\u03c3X_commutator",
       "kind": "theorem",
       "signature": "theorem \u03c3Z_\u03c3X_commutator : \u03c3Z * \u03c3X - \u03c3X * \u03c3Z = (2 * Complex.I) \u2022 \u03c3Y := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y, \u03c3Z] <;> ring_nf <;> simp [Complex.I_sq]",
@@ -36651,7 +36739,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3X_\u03c3Y_anticommutator": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 155,
+      "line": 159,
       "name": "\u03c3X_\u03c3Y_anticommutator",
       "kind": "theorem",
       "signature": "theorem \u03c3X_\u03c3Y_anticommutator : \u03c3X * \u03c3Y + \u03c3Y * \u03c3X = 0 := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y] /",
@@ -36659,7 +36747,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Y_\u03c3Z_anticommutator": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 159,
+      "line": 163,
       "name": "\u03c3Y_\u03c3Z_anticommutator",
       "kind": "theorem",
       "signature": "theorem \u03c3Y_\u03c3Z_anticommutator : \u03c3Y * \u03c3Z + \u03c3Z * \u03c3Y = 0 := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3Y, \u03c3Z] /",
@@ -36667,7 +36755,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Z_\u03c3X_anticommutator": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 163,
+      "line": 167,
       "name": "\u03c3Z_\u03c3X_anticommutator",
       "kind": "theorem",
       "signature": "theorem \u03c3Z_\u03c3X_anticommutator : \u03c3Z * \u03c3X + \u03c3X * \u03c3Z = 0 := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3Z, \u03c3X]",
@@ -36675,7 +36763,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3X_isHermitian": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 171,
+      "line": 175,
       "name": "\u03c3X_isHermitian",
       "kind": "theorem",
       "signature": "theorem \u03c3X_isHermitian : \u03c3X.IsHermitian := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, Matrix.conjTranspose_apply] /",
@@ -36683,7 +36771,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Y_isHermitian": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 177,
+      "line": 181,
       "name": "\u03c3Y_isHermitian",
       "kind": "theorem",
       "signature": "theorem \u03c3Y_isHermitian : \u03c3Y.IsHermitian := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3Y, Matrix.conjTranspose_apply, Complex.conj_I] /",
@@ -36691,7 +36779,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Z_isHermitian": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 182,
+      "line": 186,
       "name": "\u03c3Z_isHermitian",
       "kind": "theorem",
       "signature": "theorem \u03c3Z_isHermitian : \u03c3Z.IsHermitian := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3Z, Matrix.conjTranspose_apply]",
@@ -36699,7 +36787,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::trace_\u03c3X": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 191,
+      "line": 195,
       "name": "trace_\u03c3X",
       "kind": "theorem",
       "signature": "theorem trace_\u03c3X : Matrix.trace \u03c3X = 0 := by simp [Matrix.trace_fin_two, \u03c3X] /",
@@ -36707,7 +36795,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::trace_\u03c3Y": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 195,
+      "line": 199,
       "name": "trace_\u03c3Y",
       "kind": "theorem",
       "signature": "theorem trace_\u03c3Y : Matrix.trace \u03c3Y = 0 := by simp [Matrix.trace_fin_two, \u03c3Y] /",
@@ -36715,7 +36803,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::trace_\u03c3Z": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 199,
+      "line": 203,
       "name": "trace_\u03c3Z",
       "kind": "theorem",
       "signature": "theorem trace_\u03c3Z : Matrix.trace \u03c3Z = 0 := by simp [Matrix.trace_fin_two, \u03c3Z] /",
@@ -36723,7 +36811,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::trace_\u03c3I": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 203,
+      "line": 207,
       "name": "trace_\u03c3I",
       "kind": "theorem",
       "signature": "theorem trace_\u03c3I : Matrix.trace \u03c3I = 2 := by rw [\u03c3I_eq_one, Matrix.trace_one, Fintype.card_fin]; norm_num",
@@ -36731,7 +36819,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::casimir_spin_half": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 216,
+      "line": 220,
       "name": "casimir_spin_half",
       "kind": "theorem",
       "signature": "theorem casimir_spin_half : \u03c3X * \u03c3X + \u03c3Y * \u03c3Y + \u03c3Z * \u03c3Z = (3 : \u2102) \u2022 (1 : Matrix (Fin 2) (Fin 2) \u2102)",

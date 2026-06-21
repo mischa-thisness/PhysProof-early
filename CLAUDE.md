@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-20T21:34:35-06:00 -->
+<!-- Last updated: 2026-06-20T21:53:31-06:00 -->
 
 ## Current Project State
 
@@ -348,13 +348,11 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       682 sessions
+       683 sessions
 
 ### Next Priority
-- **The Mermin operator value** `M = XYY + YXY + YYX − XXX` on the GHZ state
-  (`M|GHZ⟩ = 4|GHZ⟩`) — needs the GHZ state *vector* (8-dim) and the eigenvalue
-  computation; the operator pieces are now in place.
-- **The remaining involutions** (`YXY_sq`, `YYX_sq`, `XXX_sq`) and pairwise
-  commuting — mechanical, if a consumer needs the full joint-measurability.
-- **The C*-matrix-norm ceiling** for both CHSH (`‖C‖ ≤ 2√2`) and Mermin
-  (`‖M‖ ≤ 4`) — still the multi-session piece (scoped C*-matrix-norm).
+- **The Mermin value on the GHZ state** `M|GHZ⟩ = 4|GHZ⟩` — needs the 8-dim GHZ
+  state vector and the per-observable eigenvalue (+1 for XYY/YXY/YYX, −1 for XXX);
+  the operator structure is now complete, so this is the next natural step.
+- **The C*-matrix-norm ceilings** (`‖C‖ ≤ 2√2`, `‖M‖ ≤ 4`) — still the
+  multi-session piece (scoped C*-matrix-norm instance).

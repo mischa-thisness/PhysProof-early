@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T21:21:52.737444",
+  "generated": "2026-06-20T21:45:52.485835",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -14312,7 +14312,7 @@
       "kind": "theorem",
       "decl_name": "H0_global_sections_unconditional",
       "status": "open",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -14323,9 +14323,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 2,
-      "last_attempt": "2026-06-20T16:34:59.857787",
-      "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine attempt: replaced sorry with `constructor`, which reduces `Nonempty (H0_global_sections_axiom G classify)` to the goal `H0_global_sections_axiom G classify` \u2014 an opaque axiom-schema (`axiom \u2026 : Prop`, no body, no intro rule). Build fails with unsolved goals (SheafOfSorries.lean:174:54). Confirms the s647 UNDISCHARGEABLE-AS-TYPED diagnosis: no tactic can inhabit an uninterpreted Prop without introducing a new axiom (s579 AVOID pattern). Honest closure = replace the axiom-schema with a definitional Prop from the named in-house build target (PhysProof/CategoryTheory/AlexandrovSheaf.lean ~800 LOC / CechSetCohomology.lean ~1200 LOC, charter Tier 4). Reverted to sorry; marker preserved.",
+      "attempts": 3,
+      "last_attempt": "2026-06-20T21:25:41.587941",
+      "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine s682 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:174). Undischargeable-as-typed (opaque axiom : Prop); honest closure = definitional Prop (charter Tier 4 CechSetCohomology/AlexandrovSheaf). Reverted; marker preserved.",
       "tags": [
         "honest-unconditional"
       ],
@@ -14352,6 +14352,13 @@
           "result": "fail",
           "reason": "Genuine attempt: replaced sorry with `constructor`, which reduces `Nonempty (H0_global_sections_axiom G classify)` to the goal `H0_global_sections_axiom G classify` \u2014 an opaque axiom-schema (`axiom \u2026 : Prop`, no body, no intro rule). Build fails with unsolved goals (SheafOfSorries.lean:174:54). Confirms the s647 UNDISCHARGEABLE-AS-TYPED diagnosis: no tactic can inhabit an uninterpreted Prop without introducing a new axiom (s579 AVOID pattern). Honest closure = replace the axiom-schema with a definitional Prop from the named in-house build target (PhysProof/CategoryTheory/AlexandrovSheaf.lean ~800 LOC / CechSetCohomology.lean ~1200 LOC, charter Tier 4). Reverted to sorry; marker preserved.",
           "timestamp": "2026-06-20T16:34:59.857787"
+        },
+        {
+          "session": 682,
+          "strategy": "direct:constructor-on-Nonempty-of-opaque-axiom-schema",
+          "result": "fail",
+          "reason": "Genuine s682 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:174). Undischargeable-as-typed (opaque axiom : Prop); honest closure = definitional Prop (charter Tier 4 CechSetCohomology/AlexandrovSheaf). Reverted; marker preserved.",
+          "timestamp": "2026-06-20T21:25:41.587941"
         }
       ],
       "proof_kind": "open"
@@ -47403,6 +47410,39 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "id": "mermin_ghz_operator",
+      "label": "Mermin-GHZ all-versus-nothing identity",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "pauli_algebra"
+      ],
+      "desc": "The three-qubit Mermin observables XYY, YXY, YYX, XXX built from Pauli matrices via the Kronecker product, and the all-versus-nothing GHZ identity (XYY)(YXY)(YYX) = \u2212XXX. This is the algebraic heart of the Greenberger-Horne-Zeilinger contradiction: the product of the three jointly-measurable correlation operators equals minus the fourth, where local realism forces plus.",
+      "relevance": "For three qubits, the Mermin operator M = XYY + YXY + YYX \u2212 XXX reaches the quantum value 4 (vs the local-realistic bound 2). The deterministic \"all-versus-nothing\" form of the GHZ theorem is the operator identity (XYY)(YXY)(YYX) = \u2212XXX: each factor is a +1/\u22121 observable, and the three commute and are jointly measurable, so a local-hidden-variable assignment would make the product of their values equal the value of XXX \u2014 yet quantum mechanically it equals minus it. This module derives that identity on concrete matrices, extending the in-house nonlocality chain (Pauli \u2192 CHSH/Tsirelson \u2192 Mermin/GHZ) to genuine three-party entanglement.",
+      "ref": "Mermin, Phys. Rev. Lett. 65, 1838 (1990); Greenberger-Horne-Zeilinger (1989)",
+      "url": "https://en.wikipedia.org/wiki/GHZ_experiment",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "GHZ experiment (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/GHZ_experiment",
+          "type": "wiki"
+        },
+        {
+          "title": "Mermin, Extreme quantum entanglement in a superposition of macroscopically distinct states (1990)",
+          "url": "https://doi.org/10.1103/PhysRevLett.65.1838",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0

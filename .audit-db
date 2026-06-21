@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T21:21:53.924877",
+  "generated": "2026-06-20T21:45:53.720221",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 308,
+    "files_audited": 309,
     "files_with_findings": 8,
-    "files_clean": 300,
+    "files_clean": 301,
     "integrity_avg": 95
   },
   "findings": [
@@ -1940,6 +1940,15 @@
       "id": "mandelstam_tamm_constant",
       "label": "Quantum Speed Limit Coefficients pi/2, 2/pi (derived)",
       "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "id": "mermin_ghz_operator",
+      "label": "Mermin-GHZ all-versus-nothing identity",
+      "phase": 6,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
