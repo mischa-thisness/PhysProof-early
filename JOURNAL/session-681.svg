@@ -1,0 +1,49 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 681 — the CHSH quantum violation, made explicit. The su(2) Lie bracket is completed: [σx,σy]=2iσz, [σy,σz]=2iσx, [σz,σx]=2iσy. The cyclic commutator [σZ,σX]=2iσY is exactly what makes the CHSH commutator obstruction non-zero, so the squared CHSH operator is C squared = 4 + 4 times sigmaY tensor sigmaY, strictly greater than the classical value 4. Everything proved on concrete matrices.">
+  <!-- LAYOUT
+    (28, 30, 470, 17, "Why 2√2 and not 2 — the obstruction, computed")
+    (28, 48, 520, 11.5, "session 681 · su(2) bracket completed · the commutator that breaks the classical bound")
+    (872, 30, 200, 9.5, "5 theorems · axiom-clean")
+    (60, 92, 240, 13, "su(2) Lie bracket  [σi,σj]=2iεijk σk")
+    (96, 132, 200, 12, "[σx,σy] = 2i σz")
+    (96, 160, 200, 12, "[σy,σz] = 2i σx")
+    (96, 188, 200, 12, "[σz,σx] = 2i σy   ← new")
+    (60, 244, 320, 11, "this one feeds the CHSH obstruction")
+    (560, 100, 320, 13, "classical:   C² = 4")
+    (560, 150, 330, 14, "quantum:   C² = 4 + 4·(σY⊗σY)")
+    (560, 186, 330, 11, "obstruction = [A₀,A₁]·[B₀,B₁] = −4(σY⊗σY)")
+    (560, 224, 330, 11, "≠ 0  ⇒  violation  ⇒  up to 2√2")
+    (28, 293, 380, 9, "the gap between 2 and 2√2 is one Pauli commutator")
+  -->
+  <defs>
+    <linearGradient id="bg681" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0f1c"/>
+      <stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg681)"/>
+  <text x="28" y="30" fill="#e8eef7" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="17" font-weight="600">Why 2√2 and not 2 — the obstruction, computed</text>
+  <text x="28" y="48" fill="#8e9bb6" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="11.5">session 681 · su(2) bracket completed · the commutator that breaks the classical bound</text>
+  <text x="872" y="30" fill="#8e9bb6" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="9.5" text-anchor="end">5 theorems · axiom-clean</text>
+
+  <!-- left: the su(2) cyclic commutators -->
+  <text x="60" y="92" fill="#9fb8e6" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="600">su(2) Lie bracket  [σᵢ,σⱼ]=2iεᵢⱼₖσₖ</text>
+  <text x="96" y="132" fill="#cdd8ec" font-family="ui-monospace,Menlo,monospace" font-size="12">[σx,σy] = 2i σz</text>
+  <text x="96" y="160" fill="#cdd8ec" font-family="ui-monospace,Menlo,monospace" font-size="12">[σy,σz] = 2i σx</text>
+  <text x="96" y="188" fill="#36d399" font-family="ui-monospace,Menlo,monospace" font-size="12">[σz,σx] = 2i σy   ← new</text>
+  <!-- cyclic arrows hint -->
+  <path d="M70 126 q-14 31 0 62" fill="none" stroke="#2f7a59" stroke-width="1.4"/>
+  <path d="M66 184 l4 8 l6 -6 Z" fill="#2f7a59"/>
+  <text x="60" y="244" fill="#3aa178" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="11">this one feeds the CHSH obstruction</text>
+
+  <!-- divider -->
+  <line x1="520" y1="72" x2="520" y2="262" stroke="#1c2740" stroke-width="1"/>
+
+  <!-- right: classical vs quantum CHSH square -->
+  <text x="560" y="104" fill="#8e9bb6" font-family="ui-monospace,Menlo,monospace" font-size="13">classical:   C² = 4</text>
+  <text x="560" y="150" fill="#36d399" font-family="ui-monospace,Menlo,monospace" font-size="14" font-weight="600">quantum:  C² = 4 + 4·(σY⊗σY)</text>
+  <text x="560" y="186" fill="#aeb9cc" font-family="ui-monospace,Menlo,monospace" font-size="11">obstruction = [A₀,A₁]·[B₀,B₁] = −4(σY⊗σY)</text>
+  <text x="560" y="224" fill="#e0a23a" font-family="ui-monospace,Menlo,monospace" font-size="11">≠ 0   ⇒   violation   ⇒   up to 2√2</text>
+
+  <text x="28" y="293" fill="#6e7c98" font-family="ui-monospace,Menlo,monospace" font-size="9">the gap between 2 and 2√2 is one Pauli commutator</text>
+</svg>

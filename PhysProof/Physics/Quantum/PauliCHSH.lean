@@ -117,9 +117,64 @@ theorem pauli_chsh_sq :
     A0_sq A1_sq B0_sq B1_sq
     A0_B0_commute A0_B1_commute A1_B0_commute A1_B1_commute
 
+/-! ## The explicit obstruction: `C² = 4 + 4·(σY⊗σY)`
+
+Evaluating the commutator product `[A₀,A₁]·[B₀,B₁]` concretely (via the su(2)
+commutator `[σZ,σX] = 2iσY`) turns the abstract SOS identity into a fully explicit
+matrix equation. Since `C² = 4 + 4·(σY⊗σY) ≠ 4`, the obstruction is non-zero —
+this is exactly the quantum violation of the classical CHSH value. -/
+
+/-- Kronecker product is left-distributive over subtraction. -/
+private theorem sub_kronecker {l m n p : Type*}
+    (A B : Matrix l m ℂ) (C : Matrix n p ℂ) :
+    (A - B) ⊗ₖ C = A ⊗ₖ C - B ⊗ₖ C := by
+  ext ⟨i, k⟩ ⟨j, l⟩; simp [Matrix.sub_apply, sub_mul]
+
+/-- Kronecker product is right-distributive over subtraction. -/
+private theorem kronecker_sub {l m n p : Type*}
+    (C : Matrix l m ℂ) (A B : Matrix n p ℂ) :
+    C ⊗ₖ (A - B) = C ⊗ₖ A - C ⊗ₖ B := by
+  ext ⟨i, k⟩ ⟨j, l⟩; simp [Matrix.sub_apply, mul_sub]
+
+/-- Alice's commutator: `[A₀,A₁] = 2i·(σY⊗I)`. -/
+theorem A0A1_commutator :
+    A0 * A1 - A1 * A0 = (2 * Complex.I) • (σY ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) := by
+  unfold A0 A1
+  rw [← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul]
+  simp only [mul_one]
+  rw [← sub_kronecker, σZ_σX_commutator, Matrix.smul_kronecker]
+
+/-- Bob's commutator: `[B₀,B₁] = 2i·(I⊗σY)`. -/
+theorem B0B1_commutator :
+    B0 * B1 - B1 * B0 = (2 * Complex.I) • ((1 : Matrix (Fin 2) (Fin 2) ℂ) ⊗ₖ σY) := by
+  unfold B0 B1
+  rw [← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul]
+  simp only [mul_one]
+  rw [← kronecker_sub, σZ_σX_commutator, Matrix.kronecker_smul]
+
+/-- The CHSH commutator obstruction, evaluated: `[A₀,A₁]·[B₀,B₁] = −4·(σY⊗σY)`. -/
+theorem chsh_obstruction :
+    (A0 * A1 - A1 * A0) * (B0 * B1 - B1 * B0) = (-4 : ℂ) • (σY ⊗ₖ σY) := by
+  rw [A0A1_commutator, B0B1_commutator, smul_mul_assoc, mul_smul_comm, smul_smul,
+      ← Matrix.mul_kronecker_mul, mul_one, one_mul]
+  rw [show (2 * Complex.I) * (2 * Complex.I) = (-4 : ℂ) by
+    rw [show (2 * Complex.I) * (2 * Complex.I) = 4 * Complex.I ^ 2 by ring, Complex.I_sq]; ring]
+
+/-- **The explicit Pauli CHSH identity.** `C² = 4 + 4·(σY⊗σY)`: the concrete
+quantum value of the squared CHSH operator, with the non-zero `4·(σY⊗σY)` term the
+exact obstruction to the classical value `C² = 4`. -/
+theorem pauli_chsh_sq_explicit :
+    (A0 * B0 + A0 * B1 + A1 * B0 - A1 * B1)
+        * (A0 * B0 + A0 * B1 + A1 * B0 - A1 * B1)
+      = 4 + (4 : ℂ) • (σY ⊗ₖ σY) := by
+  rw [pauli_chsh_sq, chsh_obstruction, neg_smul, sub_neg_eq_add]
+
 assert_no_sorry A0_sq
 assert_no_sorry A1_B1_commute
 assert_no_sorry pauli_chsh_sq
+assert_no_sorry A0A1_commutator
+assert_no_sorry chsh_obstruction
+assert_no_sorry pauli_chsh_sq_explicit
 
 #check (pauli_chsh_sq :
     (A0 * B0 + A0 * B1 + A1 * B0 - A1 * B1)

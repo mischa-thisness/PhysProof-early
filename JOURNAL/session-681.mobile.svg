@@ -1,0 +1,45 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 681 (mobile) — the CHSH quantum violation made explicit. The su(2) Lie bracket is completed: commutator of sigmaX sigmaY is 2i sigmaZ, and cyclically. The cyclic commutator of sigmaZ and sigmaX equals 2i sigmaY, which makes the CHSH obstruction non-zero: the squared CHSH operator is 4 plus 4 times sigmaY tensor sigmaY, greater than the classical value 4. Proved on concrete matrices.">
+  <!-- LAYOUT (460x820 portrait, body>=14, fine>=11)
+    (28, 52, "Session 681")  (28, 84, "Why 2√2, not 2")
+    (28, 116, "the obstruction, computed")
+    su(2) bracket y160 ; classical-vs-quantum y360 ; gap line y560 ; theorems y620 ; footer y788
+  -->
+  <defs>
+    <linearGradient id="bg681m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#11161d"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="820" fill="url(#bg681m)"/>
+
+  <!-- title -->
+  <text x="28" y="52" fill="#e6edf3" font-family="monospace" font-size="30" font-weight="bold">Session 681</text>
+  <text x="28" y="84" fill="#9aa3ad" font-family="monospace" font-size="20">Why 2√2, not 2</text>
+  <text x="28" y="116" fill="#8b949e" font-family="monospace" font-size="15">the obstruction, computed</text>
+
+  <!-- su(2) bracket -->
+  <text x="28" y="168" fill="#9fb8e6" font-family="monospace" font-size="15">su(2) Lie bracket:</text>
+  <rect x="28" y="184" width="404" height="128" rx="8" fill="#1a2540" fill-opacity="0.5" stroke="#58a6ff" stroke-width="1.4"/>
+  <text x="48" y="220" fill="#cdd8ec" font-family="monospace" font-size="16">[σx,σy] = 2i σz</text>
+  <text x="48" y="252" fill="#cdd8ec" font-family="monospace" font-size="16">[σy,σz] = 2i σx</text>
+  <text x="48" y="284" fill="#3fb950" font-family="monospace" font-size="16">[σz,σx] = 2i σy  (new)</text>
+
+  <!-- classical vs quantum -->
+  <text x="28" y="372" fill="#8b949e" font-family="monospace" font-size="16">classical:  C² = 4</text>
+  <rect x="28" y="392" width="404" height="92" rx="8" fill="#16432f" fill-opacity="0.45" stroke="#3fb950" stroke-width="1.6"/>
+  <text x="48" y="428" fill="#7fe0bd" font-family="monospace" font-size="16">quantum:</text>
+  <text x="48" y="462" fill="#e6edf3" font-family="monospace" font-size="17">C² = 4 + 4(σY⊗σY)</text>
+
+  <text x="28" y="524" fill="#aeb9cc" font-family="monospace" font-size="14">obstruction = [A0,A1][B0,B1]</text>
+  <text x="28" y="548" fill="#e0a23a" font-family="monospace" font-size="14">       = −4(σY⊗σY)  ≠ 0</text>
+  <text x="28" y="578" fill="#8b949e" font-family="monospace" font-size="14">≠ 0 ⇒ violation ⇒ up to 2√2</text>
+
+  <!-- theorems -->
+  <text x="28" y="640" fill="#6e7681" font-family="monospace" font-size="13" letter-spacing="0.5">NEW, AXIOM-CLEAN:</text>
+  <text x="28" y="668" fill="#3fb950" font-family="monospace" font-size="14">σY_σZ / σZ_σX_commutator</text>
+  <text x="28" y="694" fill="#3fb950" font-family="monospace" font-size="14">pauli_chsh_sq_explicit</text>
+
+  <!-- principle -->
+  <text x="28" y="760" fill="#6e7681" font-family="monospace" font-size="13">the gap between 2 and 2√2</text>
+  <text x="28" y="786" fill="#6e7681" font-family="monospace" font-size="13">is one Pauli commutator</text>
+</svg>

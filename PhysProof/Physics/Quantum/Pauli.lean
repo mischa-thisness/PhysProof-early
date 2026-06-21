@@ -136,6 +136,16 @@ theorem σY_mul_σX : σY * σX = (-Complex.I) • σZ := by
 theorem σX_σY_commutator : σX * σY - σY * σX = (2 * Complex.I) • σZ := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [σX, σY, σZ] <;> ring
 
+/-- `[σy, σz] = σy σz − σz σy = 2 i σx`: the cyclic companion of the angular-
+    momentum commutator (`[Sy, Sz] = i Sx`). -/
+theorem σY_σZ_commutator : σY * σZ - σZ * σY = (2 * Complex.I) • σX := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [σX, σY, σZ] <;> ring
+
+/-- `[σz, σx] = σz σx − σx σz = 2 i σy`: the third cyclic commutator, completing
+    the su(2) structure constants `[σi, σj] = 2 i εijk σk`. -/
+theorem σZ_σX_commutator : σZ * σX - σX * σZ = (2 * Complex.I) • σY := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [σX, σY, σZ] <;> ring_nf <;> simp [Complex.I_sq]
+
 -- ─────────────────────────────────────────────────────────────────
 -- Anticommutators: {σi, σj} = 0 for i ≠ j. With σi² = 1 this is the
 -- full Clifford relation {σi, σj} = 2 δij · 1.
