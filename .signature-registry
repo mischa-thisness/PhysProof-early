@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T21:45:52.813379",
+  "generated": "2026-06-20T22:05:10.687487",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -36606,8 +36606,56 @@
       "line": 76,
       "name": "mermin_all_versus_nothing",
       "kind": "theorem",
-      "signature": "theorem mermin_all_versus_nothing : XYY * YXY * YYX = -XXX := by unfold XYY YXY YYX XXX simp only [\u2190 Matrix.mul_kronecker_mul, qXYY, qYXY, qYYX] rw [Matrix.kronecker_smul, Matrix.smul_kronecker, neg_one_smul] assert_no_sorry XYY_sq assert_no_sorry mermin_all_versus_nothing",
-      "hash": "63dfcb19e390664c"
+      "signature": "theorem mermin_all_versus_nothing : XYY * YXY * YYX = -XXX := by unfold XYY YXY YYX XXX simp only [\u2190 Matrix.mul_kronecker_mul, qXYY, qYXY, qYYX] rw [Matrix.kronecker_smul, Matrix.smul_kronecker, neg_one_smul] theorem YXY_sq : YXY * YXY = 1",
+      "hash": "160d4e936fe4a809"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::YXY_sq": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 81,
+      "name": "YXY_sq",
+      "kind": "theorem",
+      "signature": "theorem YXY_sq : YXY * YXY = 1 := by unfold YXY rw [\u2190 Matrix.mul_kronecker_mul, \u2190 Matrix.mul_kronecker_mul] simp only [\u03c3X_mul_\u03c3X, \u03c3Y_mul_\u03c3Y, Matrix.one_kronecker_one] theorem YYX_sq : YYX * YYX = 1",
+      "hash": "e402cd1768e7559a"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::YYX_sq": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 86,
+      "name": "YYX_sq",
+      "kind": "theorem",
+      "signature": "theorem YYX_sq : YYX * YYX = 1 := by unfold YYX rw [\u2190 Matrix.mul_kronecker_mul, \u2190 Matrix.mul_kronecker_mul] simp only [\u03c3X_mul_\u03c3X, \u03c3Y_mul_\u03c3Y, Matrix.one_kronecker_one] theorem XXX_sq : XXX * XXX = 1",
+      "hash": "43772b5bab792f13"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::XXX_sq": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 91,
+      "name": "XXX_sq",
+      "kind": "theorem",
+      "signature": "theorem XXX_sq : XXX * XXX = 1 := by unfold XXX rw [\u2190 Matrix.mul_kronecker_mul, \u2190 Matrix.mul_kronecker_mul] simp only [\u03c3X_mul_\u03c3X, Matrix.one_kronecker_one] /-! ## Joint measurability: the three correlation observables pairwise commute This is the premise the all-versus-nothing argument rests on \u2014 the operators can be assigned simultaneous values. Each commutation comes down to the cancelling of the two `\u00b1i` scalars from the off-diagonal Pauli products (`mul_comm` on `\u2102`). -/ theorem XYY_YXY_comm",
+      "hash": "93c731d78493436a"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::XYY_YXY_commute": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 102,
+      "name": "XYY_YXY_commute",
+      "kind": "theorem",
+      "signature": "theorem XYY_YXY_commute : Commute XYY YXY := by show XYY * YXY = YXY * XYY unfold XYY YXY simp only [\u2190 Matrix.mul_kronecker_mul, \u03c3X_mul_\u03c3Y, \u03c3Y_mul_\u03c3X, \u03c3Y_mul_\u03c3Y, Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul] congr 1 ring theorem XYY_YYX_commute : Commute XYY YYX",
+      "hash": "56d95f1cf6b30aff"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::XYY_YYX_commute": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 110,
+      "name": "XYY_YYX_commute",
+      "kind": "theorem",
+      "signature": "theorem XYY_YYX_commute : Commute XYY YYX := by show XYY * YYX = YYX * XYY unfold XYY YYX simp only [\u2190 Matrix.mul_kronecker_mul, \u03c3X_mul_\u03c3Y, \u03c3Y_mul_\u03c3X, \u03c3Y_mul_\u03c3Y, Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul] congr 1 ring theorem YXY_YYX_commute : Commute YXY YYX",
+      "hash": "d321f2dbcd83fd8b"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::YXY_YYX_commute": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 118,
+      "name": "YXY_YYX_commute",
+      "kind": "theorem",
+      "signature": "theorem YXY_YYX_commute : Commute YXY YYX := by show YXY * YYX = YYX * YXY unfold YXY YYX simp only [\u2190 Matrix.mul_kronecker_mul, \u03c3X_mul_\u03c3Y, \u03c3Y_mul_\u03c3X, \u03c3Y_mul_\u03c3Y, Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul] congr 1 ring assert_no_sorry XYY_sq assert_no_sorry XXX_sq assert_no_sorry XYY_YXY_commute assert_no_sorry YXY_YYX_commute assert_no_sorry mermin_all_versus_nothing",
+      "hash": "993785bf656cfca8"
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3I": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",

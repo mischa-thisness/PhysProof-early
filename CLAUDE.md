@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-20T21:53:31-06:00 -->
+<!-- Last updated: 2026-06-20T22:14:46-06:00 -->
 
 ## Current Project State
 
@@ -348,11 +348,13 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       683 sessions
+       684 sessions
 
 ### Next Priority
-- **The Mermin value on the GHZ state** `M|GHZ⟩ = 4|GHZ⟩` — needs the 8-dim GHZ
-  state vector and the per-observable eigenvalue (+1 for XYY/YXY/YYX, −1 for XXX);
-  the operator structure is now complete, so this is the next natural step.
-- **The C*-matrix-norm ceilings** (`‖C‖ ≤ 2√2`, `‖M‖ ≤ 4`) — still the
-  multi-session piece (scoped C*-matrix-norm instance).
+- **Pay down one piece of the analytic debt deliberately** — a Kronecker-`mulVec`
+  bridge (`(A ⊗ₖ B).mulVec (a ⊗ᵥ b) = (A.mulVec a) ⊗ᵥ (B.mulVec b)`) would unlock
+  the GHZ state value `M = 4` *and* generalize; or the scoped C*-matrix-norm
+  instance for the `‖C‖ ≤ 2√2` / `‖M‖ ≤ 4` ceilings. Both are multi-session.
+- **The operator-algebra seams in quantum-info are now largely worked out** — the
+  next genuine single-session wins likely lie in a different pillar or in the
+  validation-derivation vein.

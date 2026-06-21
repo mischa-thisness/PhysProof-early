@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-21T03:53:08Z",
+  "generated_at": "2026-06-21T04:14:23Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -79,7 +79,7 @@
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
       "line": 172,
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "very-hard",
       "tags": [
         "honest-unconditional"
       ],
@@ -115,7 +115,7 @@
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
       "line": 216,
       "status": "open",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "tags": [
         "honest-unconditional"
       ],
@@ -142,43 +142,6 @@
       "unmet": [
         "attempts 3/5",
         "strategy families 1/3",
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
-      "name": "theorem H2_cech_cornucopia_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 251,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [
-        "honest-unconditional"
-      ],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 3,
-      "real_attempts": 1,
-      "distinct_families": 2,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 1,
-      "postmortem_written": false,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 1,
-        "verification": 1,
-        "direct": 1
-      },
-      "sessions_touched": [
-        469,
-        676,
-        680
-      ],
-      "unmet": [
-        "attempts 3/5",
-        "strategy families 2/3",
         "probes 0/3",
         "mathlib searches 0/1"
       ]
@@ -256,6 +219,44 @@
         "probes 0/3",
         "mathlib searches 0/1",
         "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem H2_cech_cornucopia_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 251,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 4,
+      "real_attempts": 2,
+      "distinct_families": 2,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 1,
+      "postmortem_written": false,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 1,
+        "verification": 1,
+        "direct": 2
+      },
+      "sessions_touched": [
+        469,
+        676,
+        680,
+        684
+      ],
+      "unmet": [
+        "attempts 4/5",
+        "strategy families 2/3",
+        "probes 0/3",
+        "mathlib searches 0/1"
       ]
     },
     {

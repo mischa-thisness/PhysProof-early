@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T21:45:52.485835",
+  "generated": "2026-06-20T22:05:10.359218",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -14312,7 +14312,7 @@
       "kind": "theorem",
       "decl_name": "H0_global_sections_unconditional",
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "very-hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -14370,7 +14370,7 @@
       "kind": "theorem",
       "decl_name": "H1_cech_blocked_unconditional",
       "status": "open",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -14381,9 +14381,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 2,
-      "last_attempt": "2026-06-20T17:02:13.831582",
-      "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine attempt: replaced sorry with `constructor`, reducing `Nonempty (H1_cech_blocked_axiom G classify)` to the opaque axiom-schema goal (axiom \u2026 : Prop, no intro rule). Build fails with unsolved goals (SheafOfSorries.lean:218). Confirms s647 UNDISCHARGEABLE-AS-TYPED: no tactic inhabits an uninterpreted Prop without a new axiom (s579 AVOID). Honest closure = replace axiom-schema with definitional Prop from CechSetCohomology.lean (~1200 LOC, charter Tier 4). Reverted; marker preserved.",
+      "attempts": 3,
+      "last_attempt": "2026-06-20T21:48:55.213431",
+      "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine s683 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:218). Undischargeable-as-typed; honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved.",
       "tags": [
         "honest-unconditional"
       ],
@@ -14410,6 +14410,13 @@
           "result": "fail",
           "reason": "Genuine attempt: replaced sorry with `constructor`, reducing `Nonempty (H1_cech_blocked_axiom G classify)` to the opaque axiom-schema goal (axiom \u2026 : Prop, no intro rule). Build fails with unsolved goals (SheafOfSorries.lean:218). Confirms s647 UNDISCHARGEABLE-AS-TYPED: no tactic inhabits an uninterpreted Prop without a new axiom (s579 AVOID). Honest closure = replace axiom-schema with definitional Prop from CechSetCohomology.lean (~1200 LOC, charter Tier 4). Reverted; marker preserved.",
           "timestamp": "2026-06-20T17:02:13.831582"
+        },
+        {
+          "session": 683,
+          "strategy": "direct:constructor-on-Nonempty-of-opaque-axiom-schema",
+          "result": "fail",
+          "reason": "Genuine s683 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:218). Undischargeable-as-typed; honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved.",
+          "timestamp": "2026-06-20T21:48:55.213431"
         }
       ],
       "proof_kind": "open"
