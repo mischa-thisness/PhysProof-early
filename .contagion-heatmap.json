@@ -3,8 +3,8 @@
     {
       "id": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "heat": 0.455,
-      "score": 41,
+      "heat": 0.47,
+      "score": 44,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -13,15 +13,25 @@
     {
       "id": "Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "heat": 0.445,
-      "score": 39,
+      "heat": 0.46,
+      "score": 42,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
       "poisons": []
     },
     {
-      "id": "H0_global_sections_unconditional",
+      "id": "latticeGapSurvivesContinuumLimit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "heat": 0.42,
+      "score": 34,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "H1_cech_blocked_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
       "heat": 0.415,
       "score": 33,
@@ -31,30 +41,10 @@
       "poisons": []
     },
     {
-      "id": "latticeGapSurvivesContinuumLimit_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "heat": 0.405,
-      "score": 31,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "H1_cech_blocked_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "heat": 0.4,
-      "score": 30,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
       "id": "cpt_preserves_mass_gap",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "heat": 0.4,
-      "score": 30,
+      "heat": 0.415,
+      "score": 33,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -63,8 +53,8 @@
     {
       "id": "correspondence_falsifier_specified_to_H1_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "heat": 0.385,
-      "score": 27,
+      "heat": 0.4,
+      "score": 30,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -73,8 +63,8 @@
     {
       "id": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "heat": 0.385,
-      "score": 27,
+      "heat": 0.4,
+      "score": 30,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -83,8 +73,8 @@
     {
       "id": "uv_stability",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "heat": 0.36,
-      "score": 22,
+      "heat": 0.375,
+      "score": 25,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -92,6 +82,16 @@
     },
     {
       "id": "H2_cech_cornucopia_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "heat": 0.31,
+      "score": 12,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
       "heat": 0.295,
       "score": 9,
@@ -101,10 +101,10 @@
       "poisons": []
     },
     {
-      "id": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+      "id": "H0_global_sections_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "heat": 0.28,
-      "score": 6,
+      "heat": 0.275,
+      "score": 5,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -113,8 +113,8 @@
     {
       "id": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "heat": 0.215,
-      "score": -7,
+      "heat": 0.23,
+      "score": -4,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [
@@ -123,5 +123,5 @@
       "poisons": []
     }
   ],
-  "generated": "2026-06-20T21:10:05.385754"
+  "generated": "2026-06-20T21:34:01.553451"
 }

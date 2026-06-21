@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T18:20:52.936648",
+  "generated": "2026-06-20T21:21:52.737444",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -14534,9 +14534,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 2,
-      "last_attempt": "2026-06-19T22:12:49.952493",
-      "last_attempt_notes": "[fail] verification:re-confirm-opaque-schema: Re-verified s647 finding: opaque axiom-schema + in tension with falsifier deliberately-not-proved design. Proving it would undercut paper \u00a76 disclaimer. Stays open by design.",
+      "attempts": 3,
+      "last_attempt": "2026-06-20T18:23:49.225799",
+      "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:344). Same UNDISCHARGEABLE-AS-TYPED class (opaque axiom : Prop) + falsifier deliberately-not-proved design tension. Honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved. (5th and last SheafOfSorries marker to receive a genuine honest-fail attempt this run.)",
       "tags": [
         "honest-unconditional"
       ],
@@ -14563,6 +14563,13 @@
           "result": "fail",
           "reason": "Re-verified s647 finding: opaque axiom-schema + in tension with falsifier deliberately-not-proved design. Proving it would undercut paper \u00a76 disclaimer. Stays open by design.",
           "timestamp": "2026-06-19T22:12:49.952493"
+        },
+        {
+          "session": 681,
+          "strategy": "direct:constructor-on-Nonempty-of-opaque-axiom-schema",
+          "result": "fail",
+          "reason": "Genuine attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:344). Same UNDISCHARGEABLE-AS-TYPED class (opaque axiom : Prop) + falsifier deliberately-not-proved design tension. Honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved. (5th and last SheafOfSorries marker to receive a genuine honest-fail attempt this run.)",
+          "timestamp": "2026-06-20T18:23:49.225799"
         }
       ],
       "proof_kind": "open"

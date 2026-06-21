@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T18:20:53.280782",
+  "generated": "2026-06-20T21:21:53.068157",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -36630,12 +36630,28 @@
       "line": 136,
       "name": "\u03c3X_\u03c3Y_commutator",
       "kind": "theorem",
-      "signature": "theorem \u03c3X_\u03c3Y_commutator : \u03c3X * \u03c3Y - \u03c3Y * \u03c3X = (2 * Complex.I) \u2022 \u03c3Z := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y, \u03c3Z] <;> ring",
-      "hash": "296dc1531275a70c"
+      "signature": "theorem \u03c3X_\u03c3Y_commutator : \u03c3X * \u03c3Y - \u03c3Y * \u03c3X = (2 * Complex.I) \u2022 \u03c3Z := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y, \u03c3Z] <;> ring /",
+      "hash": "902efa553b250b8c"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Y_\u03c3Z_commutator": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 141,
+      "name": "\u03c3Y_\u03c3Z_commutator",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Y_\u03c3Z_commutator : \u03c3Y * \u03c3Z - \u03c3Z * \u03c3Y = (2 * Complex.I) \u2022 \u03c3X := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y, \u03c3Z] <;> ring /",
+      "hash": "b9b009d58b09a20e"
+    },
+    "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Z_\u03c3X_commutator": {
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "line": 146,
+      "name": "\u03c3Z_\u03c3X_commutator",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Z_\u03c3X_commutator : \u03c3Z * \u03c3X - \u03c3X * \u03c3Z = (2 * Complex.I) \u2022 \u03c3Y := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y, \u03c3Z] <;> ring_nf <;> simp [Complex.I_sq]",
+      "hash": "079e128dfa5dd359"
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3X_\u03c3Y_anticommutator": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 145,
+      "line": 155,
       "name": "\u03c3X_\u03c3Y_anticommutator",
       "kind": "theorem",
       "signature": "theorem \u03c3X_\u03c3Y_anticommutator : \u03c3X * \u03c3Y + \u03c3Y * \u03c3X = 0 := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, \u03c3Y] /",
@@ -36643,7 +36659,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Y_\u03c3Z_anticommutator": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 149,
+      "line": 159,
       "name": "\u03c3Y_\u03c3Z_anticommutator",
       "kind": "theorem",
       "signature": "theorem \u03c3Y_\u03c3Z_anticommutator : \u03c3Y * \u03c3Z + \u03c3Z * \u03c3Y = 0 := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3Y, \u03c3Z] /",
@@ -36651,7 +36667,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Z_\u03c3X_anticommutator": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 153,
+      "line": 163,
       "name": "\u03c3Z_\u03c3X_anticommutator",
       "kind": "theorem",
       "signature": "theorem \u03c3Z_\u03c3X_anticommutator : \u03c3Z * \u03c3X + \u03c3X * \u03c3Z = 0 := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3Z, \u03c3X]",
@@ -36659,7 +36675,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3X_isHermitian": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 161,
+      "line": 171,
       "name": "\u03c3X_isHermitian",
       "kind": "theorem",
       "signature": "theorem \u03c3X_isHermitian : \u03c3X.IsHermitian := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3X, Matrix.conjTranspose_apply] /",
@@ -36667,7 +36683,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Y_isHermitian": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 167,
+      "line": 177,
       "name": "\u03c3Y_isHermitian",
       "kind": "theorem",
       "signature": "theorem \u03c3Y_isHermitian : \u03c3Y.IsHermitian := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3Y, Matrix.conjTranspose_apply, Complex.conj_I] /",
@@ -36675,7 +36691,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3Z_isHermitian": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 172,
+      "line": 182,
       "name": "\u03c3Z_isHermitian",
       "kind": "theorem",
       "signature": "theorem \u03c3Z_isHermitian : \u03c3Z.IsHermitian := by ext i j; fin_cases i <;> fin_cases j <;> simp [\u03c3Z, Matrix.conjTranspose_apply]",
@@ -36683,7 +36699,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::trace_\u03c3X": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 181,
+      "line": 191,
       "name": "trace_\u03c3X",
       "kind": "theorem",
       "signature": "theorem trace_\u03c3X : Matrix.trace \u03c3X = 0 := by simp [Matrix.trace_fin_two, \u03c3X] /",
@@ -36691,7 +36707,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::trace_\u03c3Y": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 185,
+      "line": 195,
       "name": "trace_\u03c3Y",
       "kind": "theorem",
       "signature": "theorem trace_\u03c3Y : Matrix.trace \u03c3Y = 0 := by simp [Matrix.trace_fin_two, \u03c3Y] /",
@@ -36699,7 +36715,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::trace_\u03c3Z": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 189,
+      "line": 199,
       "name": "trace_\u03c3Z",
       "kind": "theorem",
       "signature": "theorem trace_\u03c3Z : Matrix.trace \u03c3Z = 0 := by simp [Matrix.trace_fin_two, \u03c3Z] /",
@@ -36707,7 +36723,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::trace_\u03c3I": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 193,
+      "line": 203,
       "name": "trace_\u03c3I",
       "kind": "theorem",
       "signature": "theorem trace_\u03c3I : Matrix.trace \u03c3I = 2 := by rw [\u03c3I_eq_one, Matrix.trace_one, Fintype.card_fin]; norm_num",
@@ -36715,7 +36731,7 @@
     },
     "PhysProof/Physics/Quantum/Pauli.lean::casimir_spin_half": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
-      "line": 206,
+      "line": 216,
       "name": "casimir_spin_half",
       "kind": "theorem",
       "signature": "theorem casimir_spin_half : \u03c3X * \u03c3X + \u03c3Y * \u03c3Y + \u03c3Z * \u03c3Z = (3 : \u2102) \u2022 (1 : Matrix (Fin 2) (Fin 2) \u2102)",
@@ -36832,6 +36848,54 @@
       "kind": "theorem",
       "signature": "theorem pauli_chsh_sq : (A0 * B0 + A0 * B1 + A1 * B0 - A1 * B1) * (A0 * B0 + A0 * B1 + A1 * B0 - A1 * B1) = 4 - (A0 * A1 - A1 * A0) * (B0 * B1 - B1 * B0)",
       "hash": "e327cd8bf214a117"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::sub_kronecker": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 128,
+      "name": "sub_kronecker",
+      "kind": "theorem",
+      "signature": "private theorem sub_kronecker {l m n p : Type*} (A B : Matrix l m \u2102) (C : Matrix n p \u2102) : (A - B) \u2297\u2096 C = A \u2297\u2096 C - B \u2297\u2096 C",
+      "hash": "8b5ccd76d073c547"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::kronecker_sub": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 134,
+      "name": "kronecker_sub",
+      "kind": "theorem",
+      "signature": "private theorem kronecker_sub {l m n p : Type*} (C : Matrix l m \u2102) (A B : Matrix n p \u2102) : C \u2297\u2096 (A - B) = C \u2297\u2096 A - C \u2297\u2096 B",
+      "hash": "ff2d6d4260856ec8"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::A0A1_commutator": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 140,
+      "name": "A0A1_commutator",
+      "kind": "theorem",
+      "signature": "theorem A0A1_commutator : A0 * A1 - A1 * A0 = (2 * Complex.I) \u2022 (\u03c3Y \u2297\u2096 (1 : Matrix (Fin 2) (Fin 2) \u2102))",
+      "hash": "8953bc897b58d523"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::B0B1_commutator": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 148,
+      "name": "B0B1_commutator",
+      "kind": "theorem",
+      "signature": "theorem B0B1_commutator : B0 * B1 - B1 * B0 = (2 * Complex.I) \u2022 ((1 : Matrix (Fin 2) (Fin 2) \u2102) \u2297\u2096 \u03c3Y)",
+      "hash": "4b442eaca49e7708"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::chsh_obstruction": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 156,
+      "name": "chsh_obstruction",
+      "kind": "theorem",
+      "signature": "theorem chsh_obstruction : (A0 * A1 - A1 * A0) * (B0 * B1 - B1 * B0) = (-4 : \u2102) \u2022 (\u03c3Y \u2297\u2096 \u03c3Y)",
+      "hash": "3d64bb9fd1517a1b"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::pauli_chsh_sq_explicit": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 166,
+      "name": "pauli_chsh_sq_explicit",
+      "kind": "theorem",
+      "signature": "theorem pauli_chsh_sq_explicit : (A0 * B0 + A0 * B1 + A1 * B0 - A1 * B1) * (A0 * B0 + A0 * B1 + A1 * B0 - A1 * B1) = 4 + (4 : \u2102) \u2022 (\u03c3Y \u2297\u2096 \u03c3Y)",
+      "hash": "9033a607c256f0ca"
     },
     "PhysProof/Physics/Quantum/SchrodingerEquation.lean::hasDerivAt_clm_apply_const": {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T21:10:02.553232",
+  "generated": "2026-06-20T21:33:58.720156",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -11243,6 +11243,9 @@
       ],
       "narrative": "Jacobson (1995) showed that Einstein's field equations are an equation of state: they\nfollow from applying the Clausius relation dQ = TdS to every local Rindler horizon, using\nthe Unruh temperature T = hbar*a/(2*pi*c) and the Bekenstein entropy-area law dS = eta*dA.\nCombined with the Raychaudhuri equation for area change under null congruences, the\nClausius relation on ALL null vectors forces R_mu_nu = 8*pi*G*T_mu_nu + f*g_mu_nu. This\nfile formalizes the argument in three layers: Lorentzian bilinear forms with the Minkowski\nmetric, the polarization identity and null-determines-tensor lemma (if B vanishes on all\nnull vectors then B = f*eta), and Jacobson's main theorem reducing the Einstein equations\nto thermodynamics. All three layers are proved sorry-free: the null-orthogonal-vanish\nlemma, the full null-determines-tensor lemma (a ~250-line coordinate proof using\nPythagorean-triple null vectors, session 166), and Jacobson's main theorem\njacobson_einstein_from_thermodynamics. Session 613 retired the GravityIsEquationOfStateHolds\naxiom by defining it as the genuine universally-quantified Jacobson statement and proving it\nfrom that theorem; the only remaining axiom is VerlindeEntropicGravityHolds (no in-house\nproven counterpart \u2014 it needs holographic-screen surface integrals absent from Mathlib)."
     },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean": {
+      "narrative": "The Greenberger-Horne-Zeilinger contradiction is the sharpest form of Bell's\ntheorem: not a statistical inequality but a single deterministic equation that\nlocal realism and quantum mechanics answer with opposite signs. For three\nqubits, the four observables XYY, YXY, YYX (each a product of one \u03c3x and two \u03c3y\nacross the three particles) and XXX commute and are jointly measurable; each has\neigenvalues \u00b11. A local-hidden-variable theory would assign each a definite value\nin {\u00b11}, and since (XYY)(YXY)(YYX) multiplies, qubit by qubit, to XXX with all the\n\u03c3y\u00b2 = 1 cancelling, local realism predicts the product of the three values equals\nthe value of XXX. Quantum mechanics says the operators satisfy (XYY)(YXY)(YYX) =\n\u2212XXX \u2014 the opposite sign \u2014 because \u03c3y\u03c3x\u03c3y = \u2212\u03c3x on the middle qubit. This file\nbuilds the four observables as Kronecker products of the Pauli matrices and proves\nthe operator identity directly, the algebraic all-versus-nothing core of the GHZ\ntheorem on concrete matrices."
+    },
     "PhysProof/Physics/Quantum/PauliCHSH.lean": {
       "narrative": "TsirelsonBound.lean proves the quantum CHSH ceiling \u2016C\u2016 \u2264 2\u221a2 over an abstract\nC*-algebra, with the algebraic heart being the Landau sum-of-squares identity\nC\u00b2 = 4 \u2212 [A\u2080,A\u2081]\u00b7[B\u2080,B\u2081] for dichotomic observables on commuting subsystems. The\nidentity is purely a ring fact, but a theorem about an abstract algebra says\nnothing about any particular physical system until concrete operators satisfying\nits hypotheses are exhibited. This file exhibits them: the four canonical\ntwo-qubit Bell observables \u03c3Z\u2297I, \u03c3X\u2297I, I\u2297\u03c3Z, I\u2297\u03c3X, built from the Pauli matrices\nof Pauli.lean via the Kronecker product. They are self-adjoint involutions\n(squares = identity) that commute across the two tensor factors, so the SOS\nidentity holds for them, and the commutator obstruction evaluates to 4\u00b7(\u03c3Y\u2297\u03c3Y).\nThis is the concrete substrate the abstract bound was always about."
     },
@@ -16490,7 +16493,7 @@
   },
   "stats": {
     "files_with_references": 233,
-    "files_with_narratives": 278,
+    "files_with_narratives": 279,
     "total_entries": 1087,
     "by_type": {
       "PAPER": 897,

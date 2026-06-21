@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-20T21:10:40-06:00 -->
+<!-- Last updated: 2026-06-20T21:34:35-06:00 -->
 
 ## Current Project State
 
@@ -348,14 +348,13 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       681 sessions
+       682 sessions
 
 ### Next Priority
-- **The operator-norm ceiling `‖C_Pauli‖ ≤ 2√2`** — instantiate the abstract
-  `chsh_tsirelson_ceiling` at the Pauli operators; needs the scoped C*-matrix-norm
-  (`CStarMatrix` / `Matrix.L2OpNorm`) + `‖σ‖ = 1`. Multi-session.
-- **Mermin/GHZ** (3-qubit, 8×8) — the next validation-cluster bridge, same
-  Kronecker + commutator pattern at higher arity; the GHZ state connects to the
-  s677 MMI witness.
-- **The su(2) bracket is now complete** — a small reusable foundation for any
-  spin-1/2 / SU(2) result.
+- **The Mermin operator value** `M = XYY + YXY + YYX − XXX` on the GHZ state
+  (`M|GHZ⟩ = 4|GHZ⟩`) — needs the GHZ state *vector* (8-dim) and the eigenvalue
+  computation; the operator pieces are now in place.
+- **The remaining involutions** (`YXY_sq`, `YYX_sq`, `XXX_sq`) and pairwise
+  commuting — mechanical, if a consumer needs the full joint-measurability.
+- **The C*-matrix-norm ceiling** for both CHSH (`‖C‖ ≤ 2√2`) and Mermin
+  (`‖M‖ ≤ 4`) — still the multi-session piece (scoped C*-matrix-norm).
