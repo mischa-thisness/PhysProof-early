@@ -123,10 +123,48 @@ theorem YXY_YYX_commute : Commute YXY YYX := by
   congr 1
   ring
 
+/-- `XXX` commutes with `XYY` — completing all-four joint measurability. -/
+theorem XYY_XXX_commute : Commute XYY XXX := by
+  show XYY * XXX = XXX * XYY
+  unfold XYY XXX
+  simp only [← Matrix.mul_kronecker_mul, σX_mul_σX, σX_mul_σY, σY_mul_σX,
+             Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul]
+  congr 1
+  ring
+
+/-- `XXX` commutes with `YXY`. -/
+theorem YXY_XXX_commute : Commute YXY XXX := by
+  show YXY * XXX = XXX * YXY
+  unfold YXY XXX
+  simp only [← Matrix.mul_kronecker_mul, σX_mul_σX, σX_mul_σY, σY_mul_σX,
+             Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul]
+  congr 1
+  ring
+
+/-- `XXX` commutes with `YYX`. The four Mermin observables are now a fully
+commuting set — jointly measurable, the complete GHZ premise. -/
+theorem YYX_XXX_commute : Commute YYX XXX := by
+  show YYX * XXX = XXX * YYX
+  unfold YYX XXX
+  simp only [← Matrix.mul_kronecker_mul, σX_mul_σX, σX_mul_σY, σY_mul_σX,
+             Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul]
+  congr 1
+  ring
+
+/-- **The symmetric all-versus-nothing form.** The product of all four Mermin
+observables is `−I`: from `(XYY)(YXY)(YYX) = −XXX` and `XXX² = 1`. Classically
+each factor is `±1` so the product of the four *values* would be `+1`; quantum
+mechanically the operators multiply to `−I`. -/
+theorem mermin_product_eq_neg_one : XYY * YXY * YYX * XXX = -1 := by
+  rw [mermin_all_versus_nothing, neg_mul, XXX_sq]
+
 assert_no_sorry XYY_sq
 assert_no_sorry XXX_sq
 assert_no_sorry XYY_YXY_commute
 assert_no_sorry YXY_YYX_commute
+assert_no_sorry XYY_XXX_commute
+assert_no_sorry YYX_XXX_commute
 assert_no_sorry mermin_all_versus_nothing
+assert_no_sorry mermin_product_eq_neg_one
 
 end PhysProof.Quantum.MerminGHZ
