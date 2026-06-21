@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-20T17:35:46-06:00 -->
+<!-- Last updated: 2026-06-20T18:09:29-06:00 -->
 
 ## Current Project State
 
@@ -348,15 +348,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       679 sessions
+       680 sessions
 
 ### Next Priority
-- **The pool stays dry; construction continues.** Honest directions: (a) full
-  **graph realization of the n ≤ 4 cone** (Bao et al. 2015) — the pillar's forward
-  build-out; (b) the asserted→derived **validation vein** (s676 pass-4: Pauli
-  GHZ/Bell over `TensorProduct`, MT-from-Robertson, AC-Josephson) — a deliberate
-  diversification away from the HEC pillar, which is now well-mined; (c) charter
-  QFT bridges.
-- **Diversify next iteration.** Three consecutive HEC construction sessions have
-  built the abstract theory thoroughly; the next high-value honest move is the
-- …(truncated — see latest journal)
+- **Formalize the explicit obstruction** `[A₀,A₁]·[B₀,B₁] = −4·(σY⊗σY)`, giving
+  `C² = 4 + 4·(σY⊗σY)` — needs the Pauli commutator `[σZ,σX] = 2iσY` (assemblable
+  from `σZ_mul_σX` + the anticommutator) + `smul_kronecker`/`sub_kronecker`.
+- **The full concrete ceiling** `‖C_Pauli‖ ≤ 2√2` — multi-session, blocked on the
+  scoped C*-matrix-norm instance; the named referent is `CStarMatrix` /
+  `Matrix.L2OpNorm` + verifying `‖σ‖ = 1`.
+- **Mermin/GHZ** (3-qubit, 8×8) — the next validation-cluster bridge, same Kronecker
+  pattern at higher arity.
