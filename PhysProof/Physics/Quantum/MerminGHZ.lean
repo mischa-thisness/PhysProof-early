@@ -78,7 +78,55 @@ theorem mermin_all_versus_nothing : XYY * YXY * YYX = -XXX := by
   simp only [← Matrix.mul_kronecker_mul, qXYY, qYXY, qYYX]
   rw [Matrix.kronecker_smul, Matrix.smul_kronecker, neg_one_smul]
 
+theorem YXY_sq : YXY * YXY = 1 := by
+  unfold YXY
+  rw [← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul]
+  simp only [σX_mul_σX, σY_mul_σY, Matrix.one_kronecker_one]
+
+theorem YYX_sq : YYX * YYX = 1 := by
+  unfold YYX
+  rw [← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul]
+  simp only [σX_mul_σX, σY_mul_σY, Matrix.one_kronecker_one]
+
+theorem XXX_sq : XXX * XXX = 1 := by
+  unfold XXX
+  rw [← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul]
+  simp only [σX_mul_σX, Matrix.one_kronecker_one]
+
+/-! ## Joint measurability: the three correlation observables pairwise commute
+
+This is the premise the all-versus-nothing argument rests on — the operators can
+be assigned simultaneous values. Each commutation comes down to the cancelling of
+the two `±i` scalars from the off-diagonal Pauli products (`mul_comm` on `ℂ`). -/
+
+theorem XYY_YXY_commute : Commute XYY YXY := by
+  show XYY * YXY = YXY * XYY
+  unfold XYY YXY
+  simp only [← Matrix.mul_kronecker_mul, σX_mul_σY, σY_mul_σX, σY_mul_σY,
+             Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul]
+  congr 1
+  ring
+
+theorem XYY_YYX_commute : Commute XYY YYX := by
+  show XYY * YYX = YYX * XYY
+  unfold XYY YYX
+  simp only [← Matrix.mul_kronecker_mul, σX_mul_σY, σY_mul_σX, σY_mul_σY,
+             Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul]
+  congr 1
+  ring
+
+theorem YXY_YYX_commute : Commute YXY YYX := by
+  show YXY * YYX = YYX * YXY
+  unfold YXY YYX
+  simp only [← Matrix.mul_kronecker_mul, σX_mul_σY, σY_mul_σX, σY_mul_σY,
+             Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul]
+  congr 1
+  ring
+
 assert_no_sorry XYY_sq
+assert_no_sorry XXX_sq
+assert_no_sorry XYY_YXY_commute
+assert_no_sorry YXY_YYX_commute
 assert_no_sorry mermin_all_versus_nothing
 
 end PhysProof.Quantum.MerminGHZ

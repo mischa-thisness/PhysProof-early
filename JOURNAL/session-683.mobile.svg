@@ -1,0 +1,47 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 683 (mobile) — the GHZ premise made rigorous. The four Mermin observables are each ±1 involutions and the three correlation observables pairwise commute, so they are jointly measurable. That joint measurability is what makes the all-versus-nothing contradiction bind. The commutes close because the two plus-or-minus i scalars cancel.">
+  <!-- LAYOUT (460x820 portrait, body>=14, fine>=11)
+    (28, 52, "Session 683")  (28, 84, "the GHZ premise")
+    (28, 116, "jointly measurable")
+    involutions box y150 ; commutes box y360 ; implication y560 ; theorems y660 ; footer y788
+  -->
+  <defs>
+    <linearGradient id="bg683m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#11161d"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="820" fill="url(#bg683m)"/>
+
+  <!-- title -->
+  <text x="28" y="52" fill="#e6edf3" font-family="monospace" font-size="30" font-weight="bold">Session 683</text>
+  <text x="28" y="84" fill="#9aa3ad" font-family="monospace" font-size="20">the GHZ premise</text>
+  <text x="28" y="116" fill="#8b949e" font-family="monospace" font-size="15">jointly measurable</text>
+
+  <!-- involutions -->
+  <text x="28" y="166" fill="#9fb8e6" font-family="monospace" font-size="15">four ±1 observables:</text>
+  <rect x="28" y="182" width="404" height="124" rx="8" fill="#1a2540" fill-opacity="0.5" stroke="#58a6ff" stroke-width="1.4"/>
+  <text x="48" y="216" fill="#cdd8ec" font-family="monospace" font-size="15">XYY² = YXY² = 1</text>
+  <text x="48" y="248" fill="#cdd8ec" font-family="monospace" font-size="15">YYX² = XXX² = 1</text>
+  <text x="48" y="284" fill="#8b949e" font-family="monospace" font-size="13">each squares to identity</text>
+
+  <!-- commutes -->
+  <text x="28" y="356" fill="#7fe0bd" font-family="monospace" font-size="15">and they commute:</text>
+  <rect x="28" y="372" width="404" height="120" rx="8" fill="#16432f" fill-opacity="0.45" stroke="#3fb950" stroke-width="1.6"/>
+  <text x="48" y="406" fill="#cdd8ec" font-family="monospace" font-size="15">[XYY, YXY] = 0</text>
+  <text x="48" y="436" fill="#cdd8ec" font-family="monospace" font-size="15">[XYY, YYX] = 0</text>
+  <text x="48" y="466" fill="#cdd8ec" font-family="monospace" font-size="15">[YXY, YYX] = 0</text>
+
+  <!-- implication -->
+  <text x="28" y="540" fill="#e6edf3" font-family="monospace" font-size="15">⇒ jointly measurable</text>
+  <text x="28" y="568" fill="#aeb9cc" font-family="monospace" font-size="14">⇒ one state values all four</text>
+  <text x="28" y="596" fill="#8b949e" font-family="monospace" font-size="13">(±i scalars cancel: mul_comm)</text>
+
+  <!-- theorems -->
+  <text x="28" y="664" fill="#6e7681" font-family="monospace" font-size="13" letter-spacing="0.5">NEW, AXIOM-CLEAN:</text>
+  <text x="28" y="692" fill="#3fb950" font-family="monospace" font-size="14">YXY_sq, YYX_sq, XXX_sq</text>
+  <text x="28" y="718" fill="#3fb950" font-family="monospace" font-size="14">3 pairwise-commute lemmas</text>
+
+  <!-- principle -->
+  <text x="28" y="762" fill="#6e7681" font-family="monospace" font-size="13">the premise the contradiction</text>
+  <text x="28" y="788" fill="#6e7681" font-family="monospace" font-size="13">rests on, now rigorous</text>
+</svg>
