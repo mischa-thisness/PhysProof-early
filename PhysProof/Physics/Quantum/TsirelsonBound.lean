@@ -95,6 +95,9 @@ sorry-free, axiom-clean derivation of Tsirelson's ceiling from the operator
 algebra — a genuine witness-depth upgrade over the arithmetic stub.
 -/
 
+section ChshAlgebraic
+variable {R : Type*} [Ring R]
+
 /-- **The CHSH sum-of-squares identity (Landau 1987).** For four dichotomic
     observables `a₀, a₁, b₀, b₁` (`aᵢ² = bⱼ² = 1`) on two *commuting* subsystems
     (`[aᵢ, bⱼ] = 0`), the CHSH operator `C = a₀b₀ + a₀b₁ + a₁b₀ − a₁b₁` satisfies
@@ -109,7 +112,7 @@ algebra — a genuine witness-depth upgrade over the arithmetic stub.
     `Q = a₀−a₁`, the cross-subsystem commutativity collapses `C²` to
     `P² + Q² + PQ·b₀b₁ + QP·b₁b₀`, and `aᵢ² = 1` gives `P²+Q² = 4`,
     `PQ = −[a₀,a₁]`, `QP = [a₀,a₁]`. -/
-theorem chsh_operator_sq (a₀ a₁ b₀ b₁ : E)
+theorem chsh_operator_sq (a₀ a₁ b₀ b₁ : R)
     (ha₀ : a₀ * a₀ = 1) (ha₁ : a₁ * a₁ = 1)
     (hb₀ : b₀ * b₀ = 1) (hb₁ : b₁ * b₁ = 1)
     (h₀₀ : Commute a₀ b₀) (h₀₁ : Commute a₀ b₁)
@@ -168,7 +171,9 @@ theorem chsh_operator_sq (a₀ a₁ b₀ b₁ : E)
           + (a₀ * a₁ - a₁ * a₀) * (b₁ * b₀)
           + ((1 + 1) - (a₀ * a₁ + a₁ * a₀)) := by rw [hP2, hQ2, hPQ, hQP]
     _ = 4 - (a₀ * a₁ - a₁ * a₀) * (b₀ * b₁ - b₁ * b₀) := by
-          rw [show (4 : E) = 1 + 1 + 1 + 1 by norm_num]; noncomm_ring
+          rw [show (4 : R) = 1 + 1 + 1 + 1 by norm_num]; noncomm_ring
+
+end ChshAlgebraic
 
 /-- **Commutator norm bound.** In a normed ring, `‖xy − yx‖ ≤ 2` whenever
     `‖x‖ ≤ 1` and `‖y‖ ≤ 1`. For dichotomic observables (`‖x‖ = ‖y‖ = 1`) this

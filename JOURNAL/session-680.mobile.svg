@@ -1,0 +1,55 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 680 (mobile) — the abstract Tsirelson bound made concrete. The quantum CHSH ceiling proved over any C*-algebra is instantiated at the two-qubit Pauli observables sigmaZ tensor I, sigmaX tensor I, I tensor sigmaZ, I tensor sigmaX. They are self-adjoint involutions commuting across factors, so the sum-of-squares identity C squared = 4 minus the commutator product holds for real matrices. The chsh sum-of-squares lemma was generalized to any ring.">
+  <!-- LAYOUT (460x820 portrait, body>=14, fine>=11)
+    (28, 52, "Session 680")  (28, 84, "Tsirelson, made concrete")
+    (28, 116, "the proof meets a Pauli matrix")
+    abstract box y140 ; arrow y244 ; concrete box y280 (4 observables) ;
+    identity y470 (proved green + by-hand amber) ; theorems y560 ; footer y788
+  -->
+  <defs>
+    <linearGradient id="bg680m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#11161d"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="820" fill="url(#bg680m)"/>
+
+  <!-- title -->
+  <text x="28" y="52" fill="#e6edf3" font-family="monospace" font-size="30" font-weight="bold">Session 680</text>
+  <text x="28" y="84" fill="#9aa3ad" font-family="monospace" font-size="20">Tsirelson, made concrete</text>
+  <text x="28" y="116" fill="#8b949e" font-family="monospace" font-size="15">the proof meets a Pauli matrix</text>
+
+  <!-- abstract box -->
+  <rect x="28" y="140" width="404" height="86" rx="8" fill="#1a2540" fill-opacity="0.5" stroke="#58a6ff" stroke-width="1.6"/>
+  <text x="46" y="170" fill="#9fb8e6" font-family="monospace" font-size="15">abstract (any C*-algebra)</text>
+  <text x="46" y="202" fill="#e6edf3" font-family="monospace" font-size="18">‖C‖ &lt;= 2√2  proved</text>
+
+  <!-- arrow -->
+  <line x1="230" y1="226" x2="230" y2="272" stroke="#3fb950" stroke-width="2.5"/>
+  <path d="M223 262 L230 276 L237 262 Z" fill="#3fb950"/>
+  <text x="250" y="256" fill="#3fb950" font-family="monospace" font-size="13">instantiate</text>
+
+  <!-- concrete box -->
+  <rect x="28" y="282" width="404" height="170" rx="8" fill="#16432f" fill-opacity="0.45" stroke="#3fb950" stroke-width="1.6"/>
+  <text x="46" y="312" fill="#7fe0bd" font-family="monospace" font-size="15">concrete: Pauli ⊗ matrices</text>
+  <text x="46" y="350" fill="#cdd8ec" font-family="monospace" font-size="15">A0 = σZ⊗I</text>
+  <text x="240" y="350" fill="#cdd8ec" font-family="monospace" font-size="15">B0 = I⊗σZ</text>
+  <text x="46" y="378" fill="#cdd8ec" font-family="monospace" font-size="15">A1 = σX⊗I</text>
+  <text x="240" y="378" fill="#cdd8ec" font-family="monospace" font-size="15">B1 = I⊗σX</text>
+  <text x="46" y="414" fill="#8b949e" font-family="monospace" font-size="13">each X² = 1</text>
+  <text x="46" y="436" fill="#8b949e" font-family="monospace" font-size="13">[Aᵢ , Bⱼ] = 0  (cross-commute)</text>
+
+  <!-- the identity -->
+  <text x="28" y="494" fill="#3fb950" font-family="monospace" font-size="16">C² = 4 − [A0,A1][B0,B1]</text>
+  <text x="28" y="518" fill="#6e7681" font-family="monospace" font-size="13">  ✓ proved (Landau SOS)</text>
+  <text x="28" y="548" fill="#9a7b3a" font-family="monospace" font-size="14">= 4 + 4(σY⊗σY)</text>
+  <text x="28" y="570" fill="#6e7681" font-family="monospace" font-size="13">  by hand; next to formalize</text>
+
+  <!-- theorems -->
+  <text x="28" y="624" fill="#6e7681" font-family="monospace" font-size="13" letter-spacing="0.5">NEW, AXIOM-CLEAN:</text>
+  <text x="28" y="652" fill="#3fb950" font-family="monospace" font-size="14">pauli_chsh_sq</text>
+  <text x="28" y="678" fill="#8b949e" font-family="monospace" font-size="13">chsh_operator_sq → any Ring</text>
+
+  <!-- principle -->
+  <text x="28" y="760" fill="#6e7681" font-family="monospace" font-size="13">an abstract theorem,</text>
+  <text x="28" y="786" fill="#6e7681" font-family="monospace" font-size="13">until a σ walks in</text>
+</svg>

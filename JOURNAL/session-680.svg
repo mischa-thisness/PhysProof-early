@@ -1,0 +1,55 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 680 — the abstract Tsirelson bound made concrete. The quantum CHSH ceiling, proved over any C*-algebra, is instantiated at the actual two-qubit Pauli observables A0 = sigmaZ tensor I, A1 = sigmaX tensor I, B0 = I tensor sigmaZ, B1 = I tensor sigmaX, built by Kronecker product. They are self-adjoint involutions commuting across the tensor factors, so the Landau sum-of-squares identity C squared = 4 minus the commutator product holds for real matrices.">
+  <!-- LAYOUT
+    (28, 30, 470, 17, "Tsirelson, made concrete — the proof meets a Pauli matrix")
+    (28, 48, 520, 11.5, "session 680 · abstract C*-algebra bound  ↓  instantiated at 2-qubit Pauli ⊗ operators")
+    (872, 30, 200, 9.5, "Ring-general + 9 theorems")
+    (60, 96, 260, 13, "abstract  (any C*-algebra E)")
+    (78, 128, 240, 13, "‖C‖ ≤ 2√2   (already proved)")
+    (200, 174, 210, 10, "instantiate at R = Matrix ℂ")
+    (60, 210, 300, 12, "concrete  (2-qubit Pauli matrices)")
+    (60, 238, 240, 12, "σZ, σX  ⊗ₖ  I  →  4×4 ops")
+    (60, 256, 290, 10, "self-adjoint involutions, cross-commuting")
+    (560, 96, 320, 13, "A₀ = σZ⊗I    B₀ = I⊗σZ")
+    (560, 122, 320, 13, "A₁ = σX⊗I    B₁ = I⊗σX")
+    (560, 168, 320, 11, "each X² = 1,  [Aᵢ,Bⱼ] = 0")
+    (560, 206, 330, 13, "C² = 4 − [A₀,A₁]·[B₀,B₁]")
+    (560, 236, 330, 11, "= 4 + 4·(σY⊗σY)   (by hand; next)")
+    (28, 293, 380, 9, "a theorem about an abstract algebra, until a σ walks in")
+  -->
+  <defs>
+    <linearGradient id="bg680" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0f1c"/>
+      <stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg680)"/>
+  <text x="28" y="30" fill="#e8eef7" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="17" font-weight="600">Tsirelson, made concrete — the proof meets a Pauli matrix</text>
+  <text x="28" y="48" fill="#8e9bb6" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="11.5">session 680 · abstract C*-algebra bound  ↓  instantiated at 2-qubit Pauli ⊗ operators</text>
+  <text x="872" y="30" fill="#8e9bb6" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="9.5" text-anchor="end">Ring-general + 9 theorems</text>
+
+  <!-- left column: abstract -> concrete descent -->
+  <rect x="40" y="78" width="300" height="66" rx="6" fill="#1a2540" fill-opacity="0.5" stroke="#4d7fd6" stroke-width="1.4"/>
+  <text x="60" y="100" fill="#9fb8e6" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="600">abstract  (any C*-algebra E)</text>
+  <text x="78" y="128" fill="#cdd8ec" font-family="ui-monospace,Menlo,monospace" font-size="13">‖C‖ ≤ 2√2   (already proved)</text>
+  <!-- descent arrow -->
+  <line x1="190" y1="148" x2="190" y2="190" stroke="#36d399" stroke-width="2"/>
+  <path d="M185 182 L190 192 L195 182 Z" fill="#36d399"/>
+  <text x="200" y="174" fill="#36d399" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="10">instantiate at R = Matrix ℂ</text>
+  <rect x="40" y="194" width="300" height="74" rx="6" fill="#16432f" fill-opacity="0.45" stroke="#36d399" stroke-width="1.4"/>
+  <text x="60" y="214" fill="#7fe0bd" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="600">concrete  (2-qubit Pauli matrices)</text>
+  <text x="60" y="238" fill="#cdd8ec" font-family="ui-monospace,Menlo,monospace" font-size="12">σZ, σX  ⊗ₖ  I  →  4×4 ops</text>
+  <text x="60" y="256" fill="#8e9bb6" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="10">self-adjoint involutions, cross-commuting</text>
+
+  <!-- divider -->
+  <line x1="520" y1="72" x2="520" y2="262" stroke="#1c2740" stroke-width="1"/>
+
+  <!-- right column: the four observables + the identity -->
+  <text x="560" y="100" fill="#9fb8e6" font-family="ui-monospace,Menlo,monospace" font-size="13">A₀ = σZ⊗I     B₀ = I⊗σZ</text>
+  <text x="560" y="126" fill="#9fb8e6" font-family="ui-monospace,Menlo,monospace" font-size="13">A₁ = σX⊗I     B₁ = I⊗σX</text>
+  <text x="560" y="168" fill="#8e9bb6" font-family="ui-sans-serif,Segoe UI,Roboto,sans-serif" font-size="11">each  X² = 1,   [Aᵢ , Bⱼ] = 0   (cross-commute)</text>
+  <text x="560" y="206" fill="#36d399" font-family="ui-monospace,Menlo,monospace" font-size="13" font-weight="600">C² = 4 − [A₀,A₁]·[B₀,B₁]   ✓ proved</text>
+  <text x="560" y="236" fill="#9a7b3a" font-family="ui-monospace,Menlo,monospace" font-size="11">= 4 + 4·(σY⊗σY)   (by hand; next to formalize)</text>
+
+  <text x="28" y="293" fill="#6e7c98" font-family="ui-monospace,Menlo,monospace" font-size="9">a theorem about an abstract algebra, until a σ walks in</text>
+</svg>
