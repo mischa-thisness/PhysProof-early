@@ -127,6 +127,10 @@ theorem σZ_mul_σX : σZ * σX = Complex.I • σY := by
 theorem σY_mul_σX : σY * σX = (-Complex.I) • σZ := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [σX, σY, σZ]
 
+/-- `σz σy = -i σx` (the reversed product on the y/z pair). -/
+theorem σZ_mul_σY : σZ * σY = (-Complex.I) • σX := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [σX, σY, σZ]
+
 -- ─────────────────────────────────────────────────────────────────
 -- Commutators: [σi, σj] = 2 i σk. The su(2) Lie bracket.
 -- ─────────────────────────────────────────────────────────────────

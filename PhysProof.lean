@@ -162,6 +162,7 @@ import PhysProof.Physics.Quantum.BellTheorem
 import PhysProof.Physics.Quantum.Pauli
 import PhysProof.Physics.Quantum.TsirelsonBound
 import PhysProof.Physics.Quantum.PauliCHSH
+import PhysProof.Physics.Quantum.MerminGHZ
 import PhysProof.Physics.Quantum.MandelstamTammConstant
 
 -- Physics: Cosmology — Quantum Cyclic Universe (Carroll-Diachenko-Dulani 2026, arXiv:2605.30405)

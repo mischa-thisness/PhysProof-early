@@ -1,0 +1,46 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 682 (mobile) — the GHZ all-versus-nothing contradiction, proved on matrices. Three qubits, the Mermin observables XYY, YXY, YYX built from Pauli Kronecker products. Local realism forces their product to be plus XXX; quantum mechanics gives minus XXX, because the middle qubit contributes sigma-y sigma-x sigma-y = minus sigma-x. A single deterministic equation where the theories disagree.">
+  <!-- LAYOUT (460x820 portrait, body>=14, fine>=11)
+    (28, 52, "Session 682")  (28, 84, "All versus nothing")
+    (28, 116, "the GHZ contradiction")
+    observables box y150 ; contradiction y420 ; sign-flip y560 ; theorems y640 ; footer y788
+  -->
+  <defs>
+    <linearGradient id="bg682m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#11161d"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="820" fill="url(#bg682m)"/>
+
+  <!-- title -->
+  <text x="28" y="52" fill="#e6edf3" font-family="monospace" font-size="30" font-weight="bold">Session 682</text>
+  <text x="28" y="84" fill="#9aa3ad" font-family="monospace" font-size="20">All versus nothing</text>
+  <text x="28" y="116" fill="#8b949e" font-family="monospace" font-size="15">the GHZ contradiction</text>
+
+  <!-- observables -->
+  <text x="28" y="166" fill="#9fb8e6" font-family="monospace" font-size="15">three observables (3 qubits):</text>
+  <rect x="28" y="182" width="404" height="128" rx="8" fill="#1a2540" fill-opacity="0.5" stroke="#58a6ff" stroke-width="1.4"/>
+  <text x="48" y="216" fill="#cdd8ec" font-family="monospace" font-size="16">XYY = σx⊗σy⊗σy</text>
+  <text x="48" y="248" fill="#cdd8ec" font-family="monospace" font-size="16">YXY = σy⊗σx⊗σy</text>
+  <text x="48" y="280" fill="#cdd8ec" font-family="monospace" font-size="16">YYX = σy⊗σy⊗σx</text>
+
+  <!-- the contradiction -->
+  <text x="28" y="362" fill="#e6edf3" font-family="monospace" font-size="17">(XYY)(YXY)(YYX) =</text>
+  <text x="28" y="402" fill="#e0a23a" font-family="monospace" font-size="16">local realism:  + XXX</text>
+  <rect x="28" y="420" width="404" height="64" rx="8" fill="#16432f" fill-opacity="0.45" stroke="#3fb950" stroke-width="1.6"/>
+  <text x="48" y="460" fill="#3fb950" font-family="monospace" font-size="18">quantum:  − XXX</text>
+
+  <!-- sign flip -->
+  <text x="28" y="524" fill="#aeb9cc" font-family="monospace" font-size="14">the sign flip is one fact:</text>
+  <text x="28" y="552" fill="#cdd8ec" font-family="monospace" font-size="16">σy σx σy = − σx</text>
+  <text x="28" y="578" fill="#8b949e" font-family="monospace" font-size="13">(the middle qubit)</text>
+
+  <!-- theorems -->
+  <text x="28" y="642" fill="#6e7681" font-family="monospace" font-size="13" letter-spacing="0.5">NEW, AXIOM-CLEAN:</text>
+  <text x="28" y="670" fill="#3fb950" font-family="monospace" font-size="14">mermin_all_versus_nothing</text>
+  <text x="28" y="696" fill="#8b949e" font-family="monospace" font-size="13">+ σZ_mul_σY, XYY_sq</text>
+
+  <!-- principle -->
+  <text x="28" y="762" fill="#6e7681" font-family="monospace" font-size="13">not an inequality —</text>
+  <text x="28" y="788" fill="#6e7681" font-family="monospace" font-size="13">a deterministic equation</text>
+</svg>
