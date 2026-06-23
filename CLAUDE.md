@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-23T12:34:57-06:00 -->
+<!-- Last updated: 2026-06-23T14:46:54-06:00 -->
 
 ## Current Project State
 
@@ -348,14 +348,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       692 sessions
+       693 sessions
 
 ### Next Priority
-- **The Mermin LHV ceiling `M ≤ 2` is still asserted** (`mermin_ghz_lhv_ceiling`).
-  Unlike the quantum ceiling, this is a *classical* combinatorial bound over
-  ±1 local-hidden-variable assignments — different structure, not an operator
-  norm. A genuine (if modest) derivation: the max of `x₁y₂y₃ + y₁x₂y₃ + y₁y₂x₃ −
-  x₁x₂x₃` over `{±1}⁸` is `2` (a finite `decide`/case analysis). Worth scoping.
-- **The validation-derivation vein's clean one-session wins are now exhausted at
-  the F2 ceiling level** (CHSH `≤`, Mermin `=`). The remaining named targets are
+- **The Mermin node is complete** — both ceilings derived. The validation-
+  derivation vein's clean one-session wins at the F2 ceiling level are now fully
+  harvested (CHSH `‖C‖ ≤ 2√2`, Mermin `‖M‖ = 4` and `M ≤ 2`).
+- **Remaining named targets are genuine multi-session builds** (re-priced s692):
+  the general bounded-operator Ehrenfest brick (toward MT-from-Robertson) and the
+  Casimir ζ-seed `riemannZeta (-3) = -1/120` then mode-sum. Either is a deliberate
+  build, not a one-session wiring.
+- **Optional polish:** the bounded-outcome `|·| ≤ 1` Mermin pointwise bound (via a
 - …(truncated — see latest journal)

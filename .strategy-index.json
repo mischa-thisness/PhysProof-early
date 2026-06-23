@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-23T12:34:23.060720",
+  "generated": "2026-06-23T14:46:19.070702",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -24769,6 +24769,82 @@
       "sorry_refs": [
         "Mathlib.Analysis.CStarAlgebra.Matrix"
       ]
+    },
+    {
+      "description": "**Reaching for the lighter tool.** I nearly built a three-party measure-theoretic LHV model (mirroring `chsh_inequality`) before recognizing that the deterministic \u00b11 pointwise bound *is* the standard",
+      "session": 693,
+      "heading": "What worked",
+      "sorry_refs": [
+        "chsh_inequality"
+      ]
+    },
+    {
+      "description": "**Mirroring the in-repo precedent.** `BellTheorem.chsh_pointwise` set the template (group, bound, finite case-split); the Mermin version is its three-party sibling, and reading it first saved designin",
+      "session": 693,
+      "heading": "What worked",
+      "sorry_refs": [
+        "BellTheorem.chsh_pointwise"
+      ]
+    },
+    {
+      "description": "**The finite case-bash held.** Six `rcases` chained with `<;>` over `subst_vars <;> norm_num` dispatched all 64 vertices without manual case management \u2014 the right tactic for a multilinear-on-a-box ex",
+      "session": 693,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rcases",
+        "<;>",
+        "subst_vars <;> norm_num",
+        "\u00b12"
+      ]
+    },
+    {
+      "description": "**Multilinear-on-a-box extremum via vertex bash.** When a multilinear quantity over `{\u00b11}\u207f` has all vertices equal to a known set (here every assignment gives `M = \u00b12`), the bound is a finite `rcases ",
+      "session": 693,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "{\u00b11}\u207f",
+        "M = \u00b12",
+        "rcases <;> subst_vars <;> norm_num",
+        "|\u00b7|\u22641"
+      ]
+    },
+    {
+      "description": "**Honest scoping of the LHV bound.** The deterministic \u00b11 case is the standard, sufficient formulation (Fine's theorem); the bounded-outcome `|\u00b7|\u22641` version gives the same ceiling by multilinearity, b",
+      "session": 693,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "|\u00b7|\u22641",
+        "2\u221a2",
+        "2"
+      ]
+    },
+    {
+      "description": "**Two-tool node completion.** A validation node's two physical bounds can require disjoint machinery \u2014 the quantum ceiling needed C\\*-operator-norm analysis, the classical ceiling needed finite combin",
+      "session": 693,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "`rcases h with h | h` over an `= 1 \u2228 = -1` disjunction, chained `<;>` six times, then `subst_vars`, is the clean idiom for a `{\u00b11}\u2076` case bash; `norm_num` closes each concrete leaf.",
+      "session": 693,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "rcases h with h | h",
+        "= 1 \u2228 = -1",
+        "<;>",
+        "subst_vars",
+        "{\u00b11}\u2076",
+        "norm_num"
+      ]
+    },
+    {
+      "description": "An existential attainment witness (`\u27e81,1,1,1,1,1, \u2026\u27e9`) discharged with one `by norm_num` per conjunct keeps \"the bound is sharp\" honest and cheap.",
+      "session": 693,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u27e81,1,1,1,1,1, \u2026\u27e9",
+        "by norm_num"
+      ]
     }
   ],
   "successful_strategies": [
@@ -28136,6 +28212,11 @@
       "type": "discovery",
       "context": "merminOp \u2016M\u2016=4",
       "description": "Recon: the Mermin ceiling carried as the 'multi-session sibling holdout' is one scope-the-norm away \u2014 AND unlike CHSH it reaches saturation \u2016M\u2016=4 exactly, because the GHZ eigenvector (mermin_ghz_value) is already built. CHSH only got the upper bound."
+    },
+    {
+      "type": "strategy",
+      "context": "session_693",
+      "description": "session 693: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -33195,10 +33276,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3383,
+    "journal_insights": 3391,
     "successful_attempts": 312,
     "failed_attempts": 156,
-    "activity_events": 17,
+    "activity_events": 18,
     "effectiveness_scored": 330
   },
   "by_module": {
