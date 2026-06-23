@@ -45,6 +45,29 @@ that the Sun is conscious. Zero axioms; three permanent sorrys by design; the
 genuine declarations are assert_no_sorry + assert_pure_kernel guarded.
 -/
 
+/- PLAIN
+Think of the Sun as a vast **power plant** and the living Earth as a program that runs on its light. This file asks a budget question: how much computing would it take to simulate every atom of the biosphere in real time? The honest accounting says the sunlight actually reaching Earth falls short by many orders of magnitude — only if you could turn the Sun's *entire mass-energy* into computation would you have enough to engulf the whole planet in a faithful, atom-by-atom simulation. It's a ledger, not a claim: counting the energy bill for "knowing" a planet down to its atoms.
+confidence: 74
+breaks: the power-plant-and-program picture can sound like it's saying the Sun *is* a mind — the file proves the opposite: the bare Sun fails the honest-self-accounting condition (A3), so it is NOT aware. The analogy is about an energy budget, not consciousness.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="20" cy="24" r="9" stroke="var(--amber)"/>
+  <g stroke="var(--amber)" stroke-width="1.3">
+    <line x1="20" y1="9" x2="20" y2="13"/><line x1="20" y1="35" x2="20" y2="39"/>
+    <line x1="5" y1="24" x2="9" y2="24"/><line x1="31" y1="24" x2="35" y2="24"/>
+    <line x1="10" y1="14" x2="13" y2="17"/><line x1="27" y1="31" x2="30" y2="34"/>
+  </g>
+  <path d="M31 26 h12" stroke="var(--text2)"/>
+  <path d="M39 22 l4 4 l-4 4" stroke="var(--text2)"/>
+  <rect x="46" y="18" width="18" height="16" rx="2" stroke="var(--green)"/>
+  <circle cx="50" cy="23" r="1.4" fill="var(--green)" stroke="none"/>
+  <circle cx="55" cy="23" r="1.4" fill="var(--green)" stroke="none"/>
+  <circle cx="50" cy="29" r="1.4" fill="var(--green)" stroke="none"/>
+  <circle cx="55" cy="29" r="1.4" fill="var(--green)" stroke="none"/>
+  <text x="40" y="58" font-size="9" fill="var(--red)" stroke="none" text-anchor="middle">sunlight ≪ needed</text>
+  <line x1="14" y1="64" x2="66" y2="64" stroke="var(--red)" stroke-dasharray="3 3"/>
+</svg>
+-/
+
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Awareness.Separation
 import PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate

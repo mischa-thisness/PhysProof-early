@@ -6567,6 +6567,32 @@ function renderStats() {
     var _hbs = intelData.heartbeats_summary;
     extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;heartbeats&quot;)" title="' + _hbs.count + ' hourly reflections, ' + (_hbs.svg_count || 0) + ' with original SVG art"><div class="pp-stat-value" style="color:var(--coral)">' + _hbs.count + '<span style="font-size:10px;color:var(--text3)"> ♥</span></div><div class="pp-stat-label">heartbeats</div></div>';
   }
+  // Plain-Language Gloss: mean analogy confidence across the glosses the dashboard
+  // surfaces (node /- PLAIN -/ + generated narratives + heartbeats). The honesty
+  // primitive made visible — a low mean honestly means the ideas are hard to
+  // analogize faithfully, not that the work is weak. docs/PLAIN-LANGUAGE-PROTOCOL.md.
+  var _plgVals = [];
+  try {
+    if (refData && refData.files) for (var _pk in refData.files) {
+      var _rp = refData.files[_pk].plain;
+      if (_rp && typeof _rp.confidence === 'number') _plgVals.push(_rp.confidence);
+    }
+    if (narrativeData && narrativeData.files) for (var _pk2 in narrativeData.files) {
+      var _hasRef = refData && refData.files && refData.files[_pk2] && refData.files[_pk2].plain;
+      var _nc = narrativeData.files[_pk2].plain_confidence;
+      if (!_hasRef && typeof _nc === 'number') _plgVals.push(_nc);
+    }
+    if (typeof heartbeatsData !== 'undefined' && heartbeatsData && heartbeatsData.entries) {
+      heartbeatsData.entries.forEach(function(e) {
+        if (e.plg && typeof e.plg.confidence === 'number') _plgVals.push(e.plg.confidence);
+      });
+    }
+  } catch (e) {}
+  if (_plgVals.length) {
+    var _plgMean = Math.round(_plgVals.reduce(function(a, b) { return a + b; }, 0) / _plgVals.length);
+    var _plgColor = _plgMean >= 90 ? 'var(--green)' : _plgMean >= 60 ? 'var(--cyan)' : _plgMean >= 30 ? 'var(--amber)' : 'var(--red)';
+    extraHtml += '<div class="pp-stat" title="Mean confidence across ' + _plgVals.length + ' plain-language glosses the dashboard surfaces (node cards + heartbeats): how faithfully the everyday-objects analogies preserve the real math/physics (90-100 faithful, 60-89 good, 30-59 lossy, 0-29 mnemonic). A low mean honestly means the ideas are hard to analogize, not that the work is weak."><div class="pp-stat-value" style="color:' + _plgColor + '">' + _plgMean + '<span style="font-size:10px;color:var(--text3)">/100</span></div><div class="pp-stat-label">plain-lang</div></div>';
+  }
   // Sessions · velocity · trend — merged (s581): count + cumulative proofs/session +
   // recent direction from the honest-count history. Replaces the old standalone
   // "/ session" pill; the arrow honestly reads flat when sessions add no proofs.
