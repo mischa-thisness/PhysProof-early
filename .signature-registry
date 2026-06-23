@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-22T20:55:04.078599",
+  "generated": "2026-06-23T10:36:49.482636",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -43235,7 +43235,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean::alpha_s_tau": {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 165,
+      "line": 166,
       "name": "alpha_s_tau",
       "kind": "def",
       "signature": "def alpha_s_tau : Measurement where experimentName",
@@ -43243,7 +43243,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean::alpha_s_mz": {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 177,
+      "line": 178,
       "name": "alpha_s_mz",
       "kind": "def",
       "signature": "def alpha_s_mz : Measurement where experimentName",
@@ -43251,7 +43251,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean::alpha_s_1tev": {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 189,
+      "line": 190,
       "name": "alpha_s_1tev",
       "kind": "def",
       "signature": "def alpha_s_1tev : Measurement where experimentName",
@@ -43259,7 +43259,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean::alpha1_inv_mz": {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 203,
+      "line": 204,
       "name": "alpha1_inv_mz",
       "kind": "def",
       "signature": "def alpha1_inv_mz : Measurement where experimentName",
@@ -43267,7 +43267,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean::alpha2_inv_mz": {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 215,
+      "line": 216,
       "name": "alpha2_inv_mz",
       "kind": "def",
       "signature": "def alpha2_inv_mz : Measurement where experimentName",
@@ -43275,7 +43275,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean::asymptotic_freedom_tau_to_z": {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 229,
+      "line": 230,
       "name": "asymptotic_freedom_tau_to_z",
       "kind": "theorem",
       "signature": "theorem asymptotic_freedom_tau_to_z : (alpha_s_mz.value : \u211d) < alpha_s_tau.value",
@@ -43283,7 +43283,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean::asymptotic_freedom_z_to_tev": {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 235,
+      "line": 236,
       "name": "asymptotic_freedom_z_to_tev",
       "kind": "theorem",
       "signature": "theorem asymptotic_freedom_z_to_tev : (alpha_s_1tev.value : \u211d) < alpha_s_mz.value",
@@ -43291,7 +43291,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean::asymptotic_freedom_full": {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 241,
+      "line": 242,
       "name": "asymptotic_freedom_full",
       "kind": "theorem",
       "signature": "theorem asymptotic_freedom_full : (alpha_s_1tev.value : \u211d) < alpha_s_mz.value \u2227 (alpha_s_mz.value : \u211d) < alpha_s_tau.value",
@@ -43299,7 +43299,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean::coupling_ordering_at_mz": {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 252,
+      "line": 253,
       "name": "coupling_ordering_at_mz",
       "kind": "theorem",
       "signature": "theorem coupling_ordering_at_mz : (alpha2_inv_mz.value : \u211d) < alpha1_inv_mz.value",
@@ -43307,7 +43307,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean::asymptoticFreedomTest_consistent": {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 266,
+      "line": 267,
       "name": "asymptoticFreedomTest_consistent",
       "kind": "theorem",
       "signature": "theorem asymptoticFreedomTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -43315,7 +43315,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean::alpha_s_mz_tev_disjoint": {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 278,
+      "line": 279,
       "name": "alpha_s_mz_tev_disjoint",
       "kind": "theorem",
       "signature": "theorem alpha_s_mz_tev_disjoint : alpha_s_1tev.disjointFrom alpha_s_mz",
@@ -43323,7 +43323,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean::alpha_s_tau_mz_disjoint": {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 285,
+      "line": 286,
       "name": "alpha_s_tau_mz_disjoint",
       "kind": "theorem",
       "signature": "theorem alpha_s_tau_mz_disjoint : alpha_s_mz.disjointFrom alpha_s_tau",
@@ -43331,7 +43331,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean::ir_free_theory_falsified": {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 295,
+      "line": 296,
       "name": "ir_free_theory_falsified",
       "kind": "theorem",
       "signature": "theorem ir_free_theory_falsified (T : Prop) (hT : T \u2192 (alpha_s_tau.value : \u211d) \u2264 alpha_s_1tev.value) : \u00ac T",
@@ -43339,7 +43339,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean::strong_coupling_perturbative": {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 304,
+      "line": 305,
       "name": "strong_coupling_perturbative",
       "kind": "theorem",
       "signature": "theorem strong_coupling_perturbative (T : Prop) (hT : T \u2192 alpha_s_mz.consistentWith (Set.Icc (1/2) 1)) : \u00ac T",
@@ -43347,11 +43347,19 @@
     },
     "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean::asymptotic_freedom_long_chain_qcd_running_with_gut_ordering": {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 352,
+      "line": 353,
       "name": "asymptotic_freedom_long_chain_qcd_running_with_gut_ordering",
       "kind": "theorem",
       "signature": "theorem asymptotic_freedom_long_chain_qcd_running_with_gut_ordering : ((alpha_s_1tev.value : \u211d) < alpha_s_mz.value \u2227 (alpha_s_mz.value : \u211d) < alpha_s_tau.value) \u2227 (alpha_s_1tev.disjointFrom alpha_s_mz \u2227 alpha_s_mz.disjointFrom alpha_s_tau) \u2227 (alpha2_inv_mz.value : \u211d) < alpha1_inv_mz.value",
       "hash": "1aaf1c722fb8dcd1"
+    },
+    "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean::asymptotic_freedom_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+      "line": 379,
+      "name": "asymptotic_freedom_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem asymptotic_freedom_matches_derived : ((alpha_s_1tev.value : \u211d) < alpha_s_mz.value \u2227 (alpha_s_mz.value : \u211d) < alpha_s_tau.value) \u2227 (0 : \u211d) < Constructive.betaCoefficient_SUN 3",
+      "hash": "bfce7a8b0999cb50"
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::violates_lhv_of_lower_gt_two": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",

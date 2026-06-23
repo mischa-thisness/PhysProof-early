@@ -317,12 +317,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-23T10:24:31-06:00 -->
+<!-- Last updated: 2026-06-23T11:04:46-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 12
@@ -348,14 +348,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       688 sessions
+       690 sessions
 
 ### Next Priority
-- The clean single-session validation-derivation wins are now largely harvested
-  (F2 quantum-info, CM Josephson, YM running). The remaining named candidates are
-  **multi-session**: CHSH `2√2` (scoped C\*-matrix-norm), MT-from-Robertson
-  (general Ehrenfest + fidelity ODE), Casimir `π²/240` (ζ-regularization, L-tier).
-  The honest next step is one of those *builds*, not another one-session wiring.
-- A `make narrative-audit` pass for other "docstring claims a cross-reference the
-  body doesn't make" cases (like the long-chain overclaim found here) could be a
-  worthwhile honesty sweep.
+- Watch this iteration's close-out deploy land fast; if a future cycle ever
+  needs a full KV re-sync (KV drift), use `FORCE_FULL_LEAN_SYNC=1`.
+- The proof frontier is unchanged: the clean one-session validation-derivation
+  wins are harvested; the remaining named targets — CHSH `2√2` (scoped
+  C\*-matrix-norm), MT-from-Robertson, Casimir `π²/240` — are multi-session
+  builds and are the genuine next proof undertaking.
+- **Operational rule worth keeping:** always run `resume` / `make end`
+  backgrounded (`run_in_background`), never foreground — the cycle exceeds the
+  120 s tool timeout.
