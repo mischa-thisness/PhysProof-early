@@ -32,10 +32,18 @@ the operator identity directly, the algebraic all-versus-nothing core of the GHZ
 theorem on concrete matrices.
 -/
 import PhysProof.Physics.Quantum.Pauli
+import PhysProof.Physics.Quantum.TsirelsonBound
 import Mathlib.LinearAlgebra.Matrix.Kronecker
+import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Util.AssertNoSorry
 
 open scoped Kronecker Matrix
+-- The L2-operator (spectral) norm makes `Op3 = Matrix idx idx ℂ` a genuine
+-- C*-algebra (`Matrix.instL2OpNormedRing` + `Matrix.instCStarRing`); it is the
+-- only matrix norm under which `‖merminOp‖` means the operator norm, hence the
+-- only one for which the quantum Mermin ceiling `‖M‖ ≤ 4` is the physically
+-- correct statement. Mirrors `PauliCHSH.lean` (the CHSH sibling).
+open scoped Matrix.Norms.L2Operator
 open PhysProof.Quantum.Pauli
 
 namespace PhysProof.Quantum.MerminGHZ
@@ -277,6 +285,119 @@ theorem mermin_ghz_value : merminOp *ᵥ ghzState = (4 : ℂ) • ghzState := by
     XYY_mulVec_ghz, YXY_mulVec_ghz, YYX_mulVec_ghz, XXX_mulVec_ghz]
   module
 
+/-! ## The operator-norm ceiling: `‖M‖ = 4` (the quantum Mermin bound)
+
+`mermin_ghz_value` shows the GHZ state *attains* the value `4`. The
+operator-norm ceiling is the complementary, stronger statement that `4` is the
+*maximum* the Mermin parameter reaches over **all** states — the three-qubit
+analogue of the Tsirelson ceiling `‖C‖ ≤ 2√2` for CHSH. Under the L2-operator
+norm, `Op3` is a (nontrivial) C\*-algebra, and:
+
+* **Upper bound** `‖M‖ ≤ 4`: each term `XYY, YXY, YYX, XXX` is a self-adjoint
+  involution (`Xᴴ = X`, `X² = 1`), so each has operator norm `≤ 1`
+  (`Tsirelson.norm_selfAdjoint_involution_le_one`); the triangle inequality then
+  bounds `M = XYY + YXY + YYX − XXX` by `1 + 1 + 1 + 1 = 4`.
+* **Lower bound** `4 ≤ ‖M‖` (saturation): the GHZ state is an eigenvector with
+  eigenvalue `4` (`mermin_ghz_value`), and `‖M v‖ ≤ ‖M‖·‖v‖` forces
+  `4·‖GHZ‖ ≤ ‖M‖·‖GHZ‖`, i.e. `4 ≤ ‖M‖`.
+
+Together these give `‖M‖ = 4` **exactly** — a sharper result than the CHSH
+sibling `PauliCHSH.chsh_pauli_ceiling`, which proves only the upper bound
+`‖C‖ ≤ 2√2` (its saturation needs an explicit maximal eigenvector that the GHZ
+state supplies here for free). This is the kernel-checked operator content
+behind the quantum Mermin bound `[0, 4]` that
+`Validation/QuantumInfo/MerminGHZTest.lean` validates the Pan et al. (2000)
+measurement against. -/
+
+/-- `XYY = σx ⊗ σy ⊗ σy` is Hermitian: the conjugate transpose distributes over
+the (left-associated) Kronecker product, and each Pauli factor is Hermitian. -/
+theorem XYY_isHermitian : XYY.IsHermitian := by
+  change XYYᴴ = XYY
+  unfold XYY
+  rw [Matrix.conjTranspose_kronecker, Matrix.conjTranspose_kronecker,
+      show σXᴴ = σX from σX_isHermitian, show σYᴴ = σY from σY_isHermitian]
+
+/-- `YXY = σy ⊗ σx ⊗ σy` is Hermitian. -/
+theorem YXY_isHermitian : YXY.IsHermitian := by
+  change YXYᴴ = YXY
+  unfold YXY
+  rw [Matrix.conjTranspose_kronecker, Matrix.conjTranspose_kronecker,
+      show σYᴴ = σY from σY_isHermitian, show σXᴴ = σX from σX_isHermitian]
+
+/-- `YYX = σy ⊗ σy ⊗ σx` is Hermitian. -/
+theorem YYX_isHermitian : YYX.IsHermitian := by
+  change YYXᴴ = YYX
+  unfold YYX
+  rw [Matrix.conjTranspose_kronecker, Matrix.conjTranspose_kronecker,
+      show σYᴴ = σY from σY_isHermitian, show σXᴴ = σX from σX_isHermitian]
+
+/-- `XXX = σx ⊗ σx ⊗ σx` is Hermitian. -/
+theorem XXX_isHermitian : XXX.IsHermitian := by
+  change XXXᴴ = XXX
+  unfold XXX
+  rw [Matrix.conjTranspose_kronecker, Matrix.conjTranspose_kronecker,
+      show σXᴴ = σX from σX_isHermitian]
+
+theorem XYY_isSelfAdjoint : IsSelfAdjoint XYY := XYY_isHermitian.isSelfAdjoint
+theorem YXY_isSelfAdjoint : IsSelfAdjoint YXY := YXY_isHermitian.isSelfAdjoint
+theorem YYX_isSelfAdjoint : IsSelfAdjoint YYX := YYX_isHermitian.isSelfAdjoint
+theorem XXX_isSelfAdjoint : IsSelfAdjoint XXX := XXX_isHermitian.isSelfAdjoint
+
+/-- **The Mermin operator-norm ceiling** `‖M‖ ≤ 4`. Each of the four observables
+`XYY, YXY, YYX, XXX` is a self-adjoint involution, hence has operator norm `≤ 1`
+(`Tsirelson.norm_selfAdjoint_involution_le_one`); the triangle inequality bounds
+the Mermin operator `M = XYY + YXY + YYX − XXX` by `4`. The `4` interval endpoint
+in `MerminGHZTest.lean` is therefore the kernel-checked operator-norm ceiling, not
+a hand-typed bound. -/
+theorem norm_merminOp_le_four : ‖merminOp‖ ≤ 4 := by
+  have hXYY : ‖XYY‖ ≤ 1 :=
+    PhysProof.Tsirelson.norm_selfAdjoint_involution_le_one XYY XYY_isSelfAdjoint XYY_sq
+  have hYXY : ‖YXY‖ ≤ 1 :=
+    PhysProof.Tsirelson.norm_selfAdjoint_involution_le_one YXY YXY_isSelfAdjoint YXY_sq
+  have hYYX : ‖YYX‖ ≤ 1 :=
+    PhysProof.Tsirelson.norm_selfAdjoint_involution_le_one YYX YYX_isSelfAdjoint YYX_sq
+  have hXXX : ‖XXX‖ ≤ 1 :=
+    PhysProof.Tsirelson.norm_selfAdjoint_involution_le_one XXX XXX_isSelfAdjoint XXX_sq
+  have htri : ‖merminOp‖ ≤ ‖XYY‖ + ‖YXY‖ + ‖YYX‖ + ‖XXX‖ := by
+    unfold merminOp
+    have h1 : ‖XYY + YXY + YYX - XXX‖ ≤ ‖XYY + YXY + YYX‖ + ‖XXX‖ := norm_sub_le _ _
+    have h2 : ‖XYY + YXY + YYX‖ ≤ ‖XYY + YXY‖ + ‖YYX‖ := norm_add_le _ _
+    have h3 : ‖XYY + YXY‖ ≤ ‖XYY‖ + ‖YXY‖ := norm_add_le _ _
+    linarith
+  linarith
+
+/-- **Saturation of the Mermin ceiling** `4 ≤ ‖M‖`. The GHZ state `|000⟩ − |111⟩`
+is a nonzero eigenvector of `M` with eigenvalue `4` (`mermin_ghz_value`); applying
+`‖M v‖ ≤ ‖M‖·‖v‖` (the L2-operator-norm bound `Matrix.l2_opNorm_mulVec`) at the GHZ
+state and cancelling `‖GHZ‖ > 0` gives the matching lower bound. This is the piece
+the CHSH sibling could *not* supply — there the maximal eigenvector was not built;
+here it is. -/
+theorem four_le_norm_merminOp : (4 : ℝ) ≤ ‖merminOp‖ := by
+  have hne : ghzState ≠ 0 := by
+    intro h
+    have hc := congrFun h ((0, 0), 0)
+    simp [ghzState, vKron, e0, e1] at hc
+  have hvpos :
+      0 < ‖(WithLp.toLp 2 ghzState : EuclideanSpace ℂ ((Fin 2 × Fin 2) × Fin 2))‖ := by
+    rw [norm_pos_iff]
+    simpa [WithLp.toLp_eq_zero] using hne
+  -- `‖M v‖ ≤ ‖M‖·‖v‖` at the GHZ vector `v = toLp 2 |GHZ⟩`; the L2-op-norm lemma
+  -- wraps its LHS in `(EuclideanSpace.equiv _ ℂ).symm` (= `WithLp.toLp 2`, rfl).
+  have key := merminOp.l2_opNorm_mulVec (WithLp.toLp 2 ghzState)
+  simp only [mermin_ghz_value, map_smul, norm_smul, Complex.norm_ofNat,
+    PiLp.coe_symm_continuousLinearEquiv] at key
+  -- key : 4 * ‖toLp 2 |GHZ⟩‖ ≤ ‖merminOp‖ * ‖toLp 2 |GHZ⟩‖
+  exact le_of_mul_le_mul_right key hvpos
+
+/-- **The exact quantum Mermin value** `‖M‖ = 4`. Combining the ceiling
+`norm_merminOp_le_four` with its saturation `four_le_norm_merminOp`: the operator
+norm of the Mermin operator is *exactly* `4`. Equivalently, the GHZ state is a
+norm-attaining (maximal) eigenvector, so the quantum maximum of the Mermin
+parameter is `4` and is reached. This is strictly stronger than the CHSH ceiling
+`chsh_pauli_ceiling` (an inequality only). -/
+theorem norm_merminOp_eq_four : ‖merminOp‖ = 4 :=
+  le_antisymm norm_merminOp_le_four four_le_norm_merminOp
+
 /-! ## The two-qubit Bell singlet (companion to the GHZ state)
 
 The same `vKron` / `kron_mulVec_vKron` machinery built for the three-qubit GHZ
@@ -364,6 +485,11 @@ assert_no_sorry mermin_all_versus_nothing
 assert_no_sorry mermin_product_eq_neg_one
 assert_no_sorry kron_mulVec_vKron
 assert_no_sorry mermin_ghz_value
+assert_no_sorry XYY_isHermitian
+assert_no_sorry XXX_isHermitian
+assert_no_sorry norm_merminOp_le_four
+assert_no_sorry four_le_norm_merminOp
+assert_no_sorry norm_merminOp_eq_four
 assert_no_sorry ZZ_mulVec_singlet
 assert_no_sorry sdc_correction_I
 assert_no_sorry sdc_correction_X

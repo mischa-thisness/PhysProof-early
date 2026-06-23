@@ -99,6 +99,8 @@ visibility keeps a real GHZ source short of the arithmetic limit).
 - `lhv_interval_falsified`         : the measurement is incompatible with the LHV window [0, 2]
 - `lhv_falsified_by_pan`           : any local-realistic theory (M ≤ 2) is refuted
 - `mermin_quantum_classical_gap`   : the quantum ideal 4 doubles the classical ceiling 2
+- `mermin_quantum_value_matches_derived` : the GHZ state attains 4 (eigenvalue, derived)
+- `mermin_ceiling_matches_derived` : the bound's upper endpoint 4 is the operator norm ‖M‖ = 4 (the maximum over all states — the quantum ceiling, derived)
 - `merminGHZTest_consistent`       : TestablePrediction witness (quantum bound)
 
 ## References
@@ -315,6 +317,33 @@ theorem mermin_quantum_value_matches_derived :
   rw [hval]
   exact Quantum.MerminGHZ.mermin_ghz_value
 
+/-! ## Cross-reference: the quantum bound `[0, 4]` is the operator-norm ceiling
+
+The eigenvalue cross-reference above shows the GHZ state *attains* `4`. The
+benchmark validates the Pan et al. measurement against the *interval* `[0, 4]`,
+whose upper endpoint encodes the quantum claim that `4` is the *maximum* the
+Mermin parameter can reach — not merely a value some state attains. Sessions
+680–692 made that endpoint a kernel theorem: under the L2-operator norm the
+Mermin operator has `‖M‖ = 4` exactly (`MerminGHZ.norm_merminOp_eq_four`), the
+three-qubit analogue of the CHSH/Tsirelson `‖C‖ = 2√2` ceiling. -/
+
+open scoped Matrix.Norms.L2Operator
+
+/-- **Cross-reference (the ceiling).** The benchmark's quantum Mermin bound
+`[0, 4]` — its upper endpoint `4`, the maximum quantum mechanics allows — is the
+kernel-checked operator norm of the in-house Mermin operator: `‖M‖ = 4`
+(`MerminGHZ.norm_merminOp_eq_four`). This *strengthens*
+`mermin_quantum_value_matches_derived` (which shows only that the GHZ state
+*attains* `4`): the operator-norm result shows `4` is the maximum over **all**
+states — the genuine quantum ceiling. The interval endpoint `4` is therefore
+*derived* (`‖M‖`), not asserted from Mermin (1990). -/
+theorem mermin_ceiling_matches_derived :
+    ‖Quantum.MerminGHZ.merminOp‖ = (mermin_ghz_qm_ideal.value : ℝ) := by
+  have hval : (mermin_ghz_qm_ideal.value : ℝ) = (4 : ℝ) := by
+    norm_num [mermin_ghz_qm_ideal]
+  rw [hval]
+  exact Quantum.MerminGHZ.norm_merminOp_eq_four
+
 /-! ## TestablePrediction instance -/
 
 /-- Phantom type for the Mermin-GHZ test at the Pan et al. measurement. -/
@@ -350,10 +379,12 @@ theorem merminGHZTest_consistent :
 #check ghzState_ne_zero
 #check mermin_ghz_eigenvalue_unique
 #check mermin_quantum_value_matches_derived
+#check mermin_ceiling_matches_derived
 
 -- The benchmark value 4 is now backed by a kernel-checked operator computation.
 assert_no_sorry ghzState_ne_zero
 assert_no_sorry mermin_ghz_eigenvalue_unique
 assert_no_sorry mermin_quantum_value_matches_derived
+assert_no_sorry mermin_ceiling_matches_derived
 
 end PhysProof
