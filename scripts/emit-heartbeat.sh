@@ -13,6 +13,11 @@
 #              it is what the dashboard card shows.
 #   --session  sets the "· session N ·" middle; auto-read from .session-number
 #              when omitted.
+#   --plg-conf N        Plain-Language Gloss confidence 0-100 (how faithful the
+#                       hour's analogy is). Appends a <!-- plg: conf=N --> marker.
+#                       Required (from #400) unless the body already carries a
+#                       marker or an inline "(analogy confidence N/100)".
+#   --plg-breaks "…"    where the analogy breaks down (required when conf < 60).
 #
 # Examples:
 #   bash scripts/emit-heartbeat.sh 90 --title "the tools were drifting" "The audit clarified that the tools I use to work are themselves drifting."
@@ -87,10 +92,14 @@ shift
 # end-of-session 00:00 backfill placeholders disappear.
 TITLE=""
 SESSION=""
+PLG_CONF=""
+PLG_BREAKS=""
 while [ $# -ge 1 ]; do
     case "$1" in
-        --title)   TITLE="${2:-}"; shift 2 ;;
-        --session) SESSION="${2:-}"; shift 2 ;;
+        --title)      TITLE="${2:-}"; shift 2 ;;
+        --session)    SESSION="${2:-}"; shift 2 ;;
+        --plg-conf)   PLG_CONF="${2:-}"; shift 2 ;;
+        --plg-breaks) PLG_BREAKS="${2:-}"; shift 2 ;;
         *) break ;;
     esac
 done
@@ -105,6 +114,22 @@ fi
 if [ -z "${BODY// }" ]; then
     echo "emit-heartbeat: empty body text — aborting" >&2
     exit 2
+fi
+
+# Plain-Language Gloss marker. If --plg-conf was given and the body doesn't
+# already carry a plg marker or an inline "(analogy confidence N/100)", append
+# a <!-- plg: conf=N breaks="…" --> marker (the analogy itself lives in the
+# prose body). See docs/PLAIN-LANGUAGE-PROTOCOL.md.
+if [ -n "$PLG_CONF" ] && ! printf '%s' "$BODY" | grep -qiE '<!--[[:space:]]*plg:|analogy confidence'; then
+    if [ -n "$PLG_BREAKS" ]; then
+        BODY="${BODY}
+
+<!-- plg: conf=${PLG_CONF} breaks=\"${PLG_BREAKS}\" -->"
+    else
+        BODY="${BODY}
+
+<!-- plg: conf=${PLG_CONF} -->"
+    fi
 fi
 
 if [ ! -f "$NATURE" ]; then

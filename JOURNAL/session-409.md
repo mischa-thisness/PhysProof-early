@@ -124,6 +124,12 @@ which is ~6 lines, not the structural barrier I had feared.
     `le_sub_iff_add_le'` (the two normal-form lemmas for the
     sub-into-add reflective rewrite).
 
+## In plain language
+In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - **The well-definedness step in `extend_to_linear`.** If

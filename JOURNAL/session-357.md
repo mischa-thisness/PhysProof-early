@@ -121,6 +121,12 @@ Sessions 354 (plReluSum + uniformPLApprox scaffolding), 355 (`_one_eq` bridge), 
 
 The shape of the multi-session arc: the scaffolding accumulates without closing the headline yet, but each layer is solid and reusable. The matrix-form encoding (next iteration's natural target) builds on top of this layer.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 The natural next pieces are independent and either could land first:

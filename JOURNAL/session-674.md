@@ -105,6 +105,12 @@ linters pass); **0 new sorrys, 0 new axioms**.
 - Mathlib's `Real.eulerMascheroniConstant` and its `(1/2, 2/3)` bounds
   (`NumberTheory/Harmonic/EulerMascheroni.lean`).
 
+## In plain language
+In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Indirectly but structurally: the roadmap places the Yang-Mills mass gap exactly

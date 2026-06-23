@@ -153,3 +153,9 @@ columns on the left feeding into the central 8-step proof trunk, with
 the convergence point on the right showing the final equality
 `reluMLP yarotskyMLP_… = M² · uniformPLApprox K (|x|/M)` and pointing
 forward to Step C.
+
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

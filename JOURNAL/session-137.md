@@ -95,6 +95,12 @@ Implement all key results from Eriksson's "Master Map" audit paper (viXra:2602.0
 
 Scanner: 132 open, 501 done
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Prove `os1VanishingRate_tendsto_zero`** — Find the right Mathlib lemma for x²·log(1/x) → 0
 2. **Prove `isNonGaussian_implies_isNontrivial`** — Medium, follows from triviality ⟹ all W_n = 0

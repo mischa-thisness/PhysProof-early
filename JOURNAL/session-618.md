@@ -67,6 +67,12 @@ basis-free unbounded `D_max`, more empirical benchmarks.
   no eigenvector), not a global one — it avoids quantifying over all `z` and keeps the
   hypothesis (null level set) exactly where the physics lives.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The discrete diagonal operator (s607) has an exact eigenstate at every energy; its

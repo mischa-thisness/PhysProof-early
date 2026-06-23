@@ -139,6 +139,12 @@ a hand-typed literal. Falsifiability is structural: `chsh_pauli_ceiling`'s
 conclusion is literally `≤ 2 * Real.sqrt 2`; change the endpoint here, in the
 operator theorem, or in the node interval, and a conjunct fails to typecheck.
 
+## In plain language
+In everyday terms: no local hidden-variable theory can reproduce quantum correlations. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Indirect but real: the same C\*-algebra spectral machinery (operator norm =

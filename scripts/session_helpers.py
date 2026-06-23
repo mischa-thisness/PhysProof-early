@@ -157,6 +157,7 @@ REQUIRED_SECTIONS = [
     'Difficulty calibration',
     'Literature',
     'Formalization insights',
+    'In plain language',
     'How this connects to the mass gap',
     'What should happen next',
     'Sorry status changes',
@@ -227,6 +228,34 @@ def validate_journal(filepath):
     print(f'{len(found)}/{len(REQUIRED_SECTIONS)} sections present')
     if missing:
         print('MISSING: ' + ', '.join(missing))
+
+    # Plain-Language Gloss validity (shared rule, scripts/plg_lib.py). Reports
+    # PLG OK / PLG INVALID so end-session.sh and the integrity battery can
+    # surface a missing analogy or confidence rating.
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+        import plg_lib
+        secs = {}
+        cur = None
+        for line in content.split('\n'):
+            m = re.match(r'^##\s+(.+)', line)
+            if m:
+                cur = m.group(1).strip()
+                secs[cur] = []
+            elif cur is not None:
+                secs[cur].append(line)
+        body = None
+        for head, lines in secs.items():
+            if plg_lib.JOURNAL_HEADING.lower() in head.lower():
+                body = '\n'.join(lines).strip()
+                break
+        if body is None:
+            print("PLG INVALID: no '## In plain language' section")
+        else:
+            ok_plg, reasons = plg_lib.validate_plg(plg_lib.parse_journal_plg(body))
+            print('PLG OK' if ok_plg else 'PLG INVALID: ' + '; '.join(reasons))
+    except Exception:
+        pass
 
     unfilled = []
     for pat in PLACEHOLDER_PATTERNS:

@@ -67,6 +67,12 @@ No new theorems proved — this was an audit/fix session.
 - `opaque` in Lean 4 prevents elaborator unfolding of sorry'd type definitions — safer than `def := sorry` for types
 - Agent-dispatched `git rm --cached` may not persist in parent process's index — re-run in main process
 
+## In plain language
+In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Target the Semigroup.lean `generator` inner sorrys (zero_mem', add_mem', smul_mem')
 2. Look at resolventSet_isOpen remaining sorrys in Spectrum.lean

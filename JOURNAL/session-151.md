@@ -62,6 +62,12 @@ Go deep with 6 agents across diverse files: complete the integralDomain chain (S
 
 Scanner: 118 open, 524 done
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Prove `stepApprox_convergence`** (SpectralMeasure.lean) — THE remaining bottleneck. For continuous f, use cauchySeq_stepApprox. For general bounded f, this is the hard case. Unblocks `integralBounded_indicatorBdd_tendsto` and everything downstream.
 2. **Close `spectralUnitaryGroup_inner_continuous`** — the 50-line Pythagorean bound on projected vectors is now tractable with public `cauchySeq_stepApprox_fixed`.

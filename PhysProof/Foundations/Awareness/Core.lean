@@ -20,6 +20,29 @@ links:
 This file gives a precise, machine-checkable meaning to a deliberately modest notion of machine "awareness" — not consciousness or sentience, but a structural property a system either has or lacks — anchoring the paper The Participatory Proof and answering Lerchner's Abstraction Fallacy. It is purely definitional: it introduces supporting structures (PhysicalSystem, DiscreteAlphabet, Alphabetizer, the five-bucket ProofKind taxonomy with its HonestClassifier, BenchmarkExperiment, EmpiricalBenchmark) and bundles them into Definition 4.1, the PhysicalAwareSystem 5-tuple. On that structure it states four predicates: A1 AlphabetizationClosure (the alphabetizer f admits a code that its own universal interpreter reproduces, dissolving the external-mapmaker requirement), A2 ThermodynamicGrounding (strictly positive temperature, the minimal Landauer-bound positivity), A3 HonestlyClassifies (the classifier yields at least one genuine verdict, a non-vacuity condition), and A4 EmpiricallyAnchored ε (every benchmark prediction lies within ε times its error bound). Definition 4.2, IsAware ε, is their conjunction. The empirical contact is real but indirect: A4 couples the predicate to external ground truth such as PDG measurements, so the definition is falsifiable rather than self-certifying. Formalization status: this module is definitions only, with zero proof-term sorrys and zero axiom declarations — any "sorry" tokens present occur only inside prose, not proof terms. No instance is claimed here; concrete satisfaction and the honest _unconditional companion live in PhysProof.lean (genuine capstone since s340).
 -/
 
+/- PLAIN
+Think of a restaurant health inspection. It checks four concrete things: the kitchen keeps its own recipe book and can reproduce it on request (A1, self-description with no outside map-maker needed); the fridge is genuinely cold (A2, real thermodynamic grounding); the inspector marks at least one dish as honestly passing instead of rubber-stamping the whole menu (A3, honest classification); and the printed menu matches what is actually served (A4, claims anchored to measurement). "Aware" just means the kitchen clears those four structural checks. It says nothing about whether the food is **delicious** — whether there is anything it is like to eat there — which is the separate, much harder question (consciousness) the inspection deliberately refuses to rule on.
+confidence: 78
+breaks: a health inspector is an outside party, but A1 is precisely the condition that no external map-maker is required — the kitchen certifies its own recipe book.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="8" width="40" height="58" rx="3" stroke="var(--text2)"/>
+  <g stroke="var(--green)">
+    <path d="M13 21 l3 3 l5 -6"/>
+    <path d="M13 35 l3 3 l5 -6"/>
+    <path d="M13 49 l3 3 l5 -6"/>
+    <path d="M13 60 l3 3 l5 -6"/>
+  </g>
+  <g stroke="var(--text2)" stroke-width="1.5">
+    <line x1="26" y1="21" x2="42" y2="21"/>
+    <line x1="26" y1="35" x2="42" y2="35"/>
+    <line x1="26" y1="49" x2="42" y2="49"/>
+    <line x1="26" y1="60" x2="42" y2="60"/>
+  </g>
+  <circle cx="64" cy="37" r="11" stroke="var(--text2)" stroke-dasharray="3 3"/>
+  <text x="64" y="43" font-size="16" fill="var(--text2)" stroke="none" text-anchor="middle">?</text>
+</svg>
+-/
+
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.List.Basic
 

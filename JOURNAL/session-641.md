@@ -91,6 +91,12 @@ discharge `hreal` with `Complex.conj_ofReal` (via `simp`).
   single `graph`-equality lemma (`ofLinearPMap_graph`) is the entire bridge — the rest is `change` +
   defeq. Building the bridge *once* (s-Closure.lean) pays off every time the two frameworks meet.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Closedness is the precondition for the in-house `spectrum_eq_union` (point ⊔ continuous ⊔ residual).

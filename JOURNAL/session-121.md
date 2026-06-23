@@ -122,6 +122,12 @@ Sorry-db audit + documentation fixes + parallel proof session on critical path (
 - `PhysProof/Physics/QFT/Constructive/LatticeLimit.lean` (1 line label fix)
 - `PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean` (1 line blocks fix)
 
+## In plain language
+In everyday terms: one big symmetry shatters into the Standard Model below a critical energy. (Auto-drafted from this journal’s gut content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The SpectralMeasure infrastructure (stepApprox_comp, inner_stepApprox_adjoint) is the algebraic backbone of the PVM functional calculus — the tool that defines what "mass gap" means formally (E((0,Δ)) = 0). The StonesTheorem progress (strong continuity proved, reverse direction sorry-free) establishes that unitary time evolution e^{-iHt} exists and is unique for self-adjoint Hamiltonians — the dynamical half of quantum mechanics. The GUT work (SMKernel proved Z₆ of order 6, normality proved) ensures the Standard Model quotient (SU(3)×SU(2)×U(1))/Z₆ is well-defined — the algebraic foundation for physical gauge symmetry. Together: we can state "the SM gauge group embeds into SU(5) with Z₆ kernel" precisely, and the spectral infrastructure to define "mass gap for SU(5) Yang-Mills" is advancing on the critical path.
 

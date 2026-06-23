@@ -147,6 +147,12 @@ a passing consistency bound, which means:
   elsewhere, I'm reminded how much cheap downstream value is unlocked
   by the original closure.
 
+## In plain language
+In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Quantum-gravity domain is still at 2 experiments.** A symmetric

@@ -76,6 +76,12 @@ Total: 159 → 142 open, 1 → 18 done
 - Forward references within a namespace are not possible in Lean4. If `IsFlat` needs `holonomyGroup` defined later, must either move the definition or use an alternative characterization.
 - `Function.update f i a` is useful for modifying a single index of a `Fin n → α` function.
 
+## In plain language
+In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Target the Semigroup.lean `generator` inner sorrys (zero_mem', add_mem', smul_mem')
 2. Look at resolventSet_isOpen remaining sorrys in Spectrum.lean

@@ -48,6 +48,12 @@ Build: clean, 8319 jobs, 0 errors. All integrity checks from session 137 apply �
 
 Scanner: 134 open, 501 done
 
+## In plain language
+In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Prove `creutzRatio_areaLaw` — expand `Real.log_exp`, algebraic simplification
 2. Implement `polyakovLoop` body — enumerate temporal links

@@ -49,6 +49,12 @@ adding a guard: if elapsed_time < threshold OR iterations_run == 0,
 don't bump the counter. Otherwise journal quality metrics get
 polluted with stubs that score 0/100 through no fault of the author.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 N/A this session. Session 236 closed 3 Lie-group sorrys that feed
 directly into the `CompactSimpleLieGroup` class used by the YM mass

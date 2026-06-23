@@ -143,3 +143,9 @@ cadence (heartbeat 80) continues to pay.
 ## Commit
 
 - `90027bd5` Dashboard glossary: add #witness-depth entry + fix broken AWARENESS link
+
+## In plain language
+In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

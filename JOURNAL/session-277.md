@@ -131,6 +131,12 @@ of the theorem.
   second is "filling out the directory." The two-session cadence
   is efficient — each session is a clean atomic deliverable.
 
+## In plain language
+In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Decide benchmark-extractor scope.** The two new GW150914

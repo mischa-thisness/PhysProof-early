@@ -111,5 +111,11 @@ Scanner: 119 open, 319 done
 - PhysProof/Foundations/Probability/BornRuleFromBits.lean — born rule
 - PhysProof/Targets/SpectralGapUndecidability.lean — gap detector
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The multiParticle_energy_bound (∑ω≥nm) is THE key inequality for the free scalar mass gap: no spectral contributions in (0,m). The Segal field operator definition connects the abstract Fock space to physical field operators. PerronFrobenius eigenvector extraction is needed for transfer matrix spectral gaps in lattice QCD. Stone's theorem algebraic core connects spectral measures to unitary groups — the bridge between Hamiltonian dynamics and spectral theory. Every proof this session directly serves the Yang-Mills pipeline.

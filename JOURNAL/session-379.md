@@ -107,6 +107,12 @@ The `simp` set on `List.bind_eq_flatMap`, `List.mem_flatMap`,
 that has now appeared in 5+ proofs across the Yarotsky module —
 candidate for refactoring into a single `simp` set or auxiliary tactic.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Same chain as s377/s378. The PL-interpolant approach to

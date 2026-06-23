@@ -10354,6 +10354,47 @@ function sec_mathlib_imports(ctx) {
 
 // --- context group (prose, claim, pipeline, bound) ---
 
+function sec_plain(ctx) {
+  // Plain-Language Gloss card: an everyday-objects analogy for this node, under
+  // the title, above the technical content — the same placement the glossary
+  // uses. Source of truth is a hand-authored Lean /- PLAIN -/ block (refData;
+  // carries the theme-aware metaphor SVG); an LLM-drafted narrative plain
+  // field (narrativeData) is the fallback. Honest blank when neither exists —
+  // the coverage gate (narrative-audit.py) surfaces absence, not the UI.
+  // docs/PLAIN-LANGUAGE-PROTOCOL.md.
+  var n = ctx.n;
+  if (!n || !n.file) return '';
+  var text = '', conf = null, breaks = '', svg = '';
+  if (refData && refData.files) {
+    var rp = refData.files['PhysProof/' + n.file];
+    if (rp && rp.plain && rp.plain.text) {
+      text = rp.plain.text;
+      conf = (rp.plain.confidence !== undefined && rp.plain.confidence !== null) ? rp.plain.confidence : null;
+      breaks = rp.plain.breaks || '';
+      svg = rp.plain.svg || '';
+    }
+  }
+  if (!text && narrativeData && narrativeData.files) {
+    var np = narrativeData.files['PhysProof/' + n.file];
+    if (np && np.plain) {
+      text = np.plain;
+      conf = (np.plain_confidence !== undefined && np.plain_confidence !== null) ? np.plain_confidence : null;
+      breaks = np.plain_breaks || '';
+    }
+  }
+  if (!text) return '';
+  var html = '<div class="plg-card">';
+  if (svg) html += '<div class="plg-svg" aria-hidden="true">' + svg + '</div>';
+  html += '<span class="plg-tag">in plain language</span>';
+  html += '<span class="plg-analogy">' + renderInline(text) + '</span>';
+  html += confidencePlgBadge(conf, breaks);
+  if (breaks && conf !== null && parseInt(conf, 10) < 60) {
+    html += '<span class="plg-breaks">Breaks down where: ' + esc(breaks) + '</span>';
+  }
+  html += '</div>';
+  return html;
+}
+
 function sec_combined_prose(ctx) {
   var n = ctx.n;
   var nref = ctx.nref;
@@ -10913,6 +10954,7 @@ var DETAIL_SECTIONS = [
   // identity
   { id: 'header',                        group: 'identity', order: 10, render: sec_header },
   { id: 'pillar-link',                   group: 'identity', order: 20, render: sec_pillar_link },
+  { id: 'plain',                         group: 'identity', order: 25, render: sec_plain },
   { id: 'meta',                          group: 'identity', order: 30, render: sec_meta },
   { id: 'statement-axiom-warnings-tags', group: 'identity', order: 40, render: sec_statement_axiom_warnings_tags },
   { id: 'missing-typeclasses',           group: 'identity', order: 50, render: sec_missing_typeclasses },
@@ -12931,6 +12973,39 @@ function ppExplainCard(e) {
   return html;
 }
 
+/* === Plain-Language Gloss (PLG) render helpers ===
+   The confidence band thresholds + class names mirror scripts/plg_lib.py
+   (CONFIDENCE_BANDS / BAND_CLASS) — keep them in sync. A PLG is an everyday-
+   objects analogy + a self-rated confidence 0-100 of how faithfully the
+   metaphor preserves the real structure. Used by both the live-feed event card
+   and the node-inspect .plg card (sec_plain). docs/PLAIN-LANGUAGE-PROTOCOL.md. */
+function plgBand(c) {
+  c = parseInt(c, 10);
+  if (!(c >= 0 && c <= 100)) c = 0;
+  if (c >= 90) return { cls: 'plg-conf-faithful', label: 'structurally faithful' };
+  if (c >= 60) return { cls: 'plg-conf-good', label: 'good intuition' };
+  if (c >= 30) return { cls: 'plg-conf-lossy', label: 'evocative but lossy' };
+  return { cls: 'plg-conf-mnemonic', label: 'loose mnemonic' };
+}
+function confidencePlgBadge(conf, breaks) {
+  if (conf === undefined || conf === null || conf === '') return '';
+  var n = parseInt(conf, 10);
+  if (!(n >= 0 && n <= 100)) return '';
+  var b = plgBand(n);
+  var title = b.label + (breaks ? ' — breaks down where: ' + breaks : '');
+  return '<span class="plg-conf ' + b.cls + '" title="' + esc(title) + '">'
+    + n + '/100 · ' + esc(b.label) + '</span>';
+}
+function ppPlainCard(e) {
+  if (!e || !e.analogy) return '';
+  var html = '<div class="plg-card">';
+  html += '<span class="plg-tag">in plain language</span>';
+  html += '<span class="plg-analogy">' + esc(e.analogy) + '</span>';
+  html += confidencePlgBadge(e.analogy_conf, e.analogy_breaks);
+  html += '</div>';
+  return html;
+}
+
 /* === Item 15 (audit Tier 3): pinned "What's hard right now" card ===
    Surface the current hard proof targets at the top of /live so a viewer
    lands on what the project is actually wrestling with, not the latest
@@ -14363,6 +14438,7 @@ function renderLiveView() {
       + '</div>'
       + (explainHtml !== null ? '<div class="event-message">' + explainHtml + '</div>'
           : (e.message && e.type !== 'code' && !isRawBuild ? '<div class="event-message">' + (isEureka ? '<em>' : '') + formatEventMessage(e) + (isEureka ? '</em>' : '') + '</div>' : ''))
+      + ppPlainCard(e)
       + (e.type === 'proved' ? ppProvedMeta(displayTarget, sorrys) : '')
       + (e.type === 'code' && e.message ? '<div class="event-code">' + esc(e.message) + '</div>' : '')
       + (isRawBuild && e.message ? '<details class="event-code-details"><summary style="cursor:pointer;font-size:9px;color:var(--text3);padding:4px 0 2px 26px">build output (' + e.message.split('\\n').length + ' lines)</summary><div class="event-code">' + esc(e.message) + '</div></details>' : '')

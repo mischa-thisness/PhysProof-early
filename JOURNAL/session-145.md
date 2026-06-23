@@ -48,6 +48,12 @@ Fix build errors (stale assert_no_sorry guards) and prove medium-difficulty sorr
 - `isNonGaussian_implies_isNontrivial`: trivial → **very-hard/stuck** (false statement)
 - Scanner: 125 open, 512 done
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Parallel proof session on SpectralMeasure.lean** — top 4 targets (norm_sq_stepApprox_diff_le, integralDomain_dense, stepApprox_convergence, cauchySeq_truncIntegrals) each unblock 6. These are the highest-impact targets remaining.
 2. **SU(n)/SO(n) simplicity** — sun_simple and son_simple block 7 each. Need block embedding infrastructure (SU(2) ↪ SU(n)). Substantial development (~300 lines each).

@@ -107,6 +107,12 @@ Parallel proof session targeting hard sorrys across 12 file-disjoint agents. Max
 - `PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean` (+86/-19)
 - `PhysProof/Targets/SpectralGapUndecidability.lean` (+19/-15)
 
+## In plain language
+In everyday terms: no algorithm can always decide whether the spectral gap exists. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 `massShellRestriction_nonzero` directly advances the free scalar field → Wightman axioms pipeline (Phase 4). The mass shell is where E² = p² + m² — proving nonzero test functions exist there ensures the free field is nontrivial (not the zero theory). `exp_diff_quot_norm_le` in Stone's theorem advances the unitary group → generator correspondence (Phase 1), which gives the Hamiltonian from time translation symmetry. The Schmidt decomposition in Envariance connects to the Born rule derivation (Phase 6D), which is Wheeler's "It from Bit" bridge between quantum mechanics and information.
 

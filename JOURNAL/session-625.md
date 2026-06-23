@@ -73,6 +73,12 @@ pre-proved `coeFn`. The hard *analysis* (this convergence) is now done; the wrap
   tractable: the next attempt is "transcribe the recipe + fix exact forms via the build", not
   "discover the proof". The s624 POSTMORTEM is what made this iteration's commit succeed quickly.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Charter Layer 1 (the unbounded-operator spectral theorem) needs the unbounded self-adjoint operator

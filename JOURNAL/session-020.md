@@ -38,6 +38,12 @@ Ultrawork parallel session targeting Semigroup, Spectrum, SpectralMeasure, Stone
 - `tendsto_nhds_unique` is the canonical way to prove Choose-based linear maps are linear.
 - Convention.lean defs (diagonal matrices, dot products) are decidable — no need for `noncomputable`.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Fill Semigroup.lean `domain_dense` (needs Bochner integral approximate identities)
 2. Close Spectrum.lean `spectrum_eq_union` (closed graph theorem gap)

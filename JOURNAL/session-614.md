@@ -110,6 +110,12 @@ iteration with fresh context, not blocked.
   classifier*: `budget-guard.py` had correct thresholds but no staleness check, so
   a dead daemon would have produced confident, wrong "ok" verdicts.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The continuum multiplication operator realises the literal `{0} ∪ [Δ, M]` spectral

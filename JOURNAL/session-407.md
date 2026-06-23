@@ -80,6 +80,12 @@ The build queue is now connected to the briefing's regime detection.
     (`SignedMeasure.toJordanDecomposition`).
   - `Mathlib.MeasureTheory.VectorMeasure.Decomposition.Hahn`.
 
+## In plain language
+In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - The first `signed_riesz_representation` proof step is the

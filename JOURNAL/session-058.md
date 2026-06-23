@@ -33,6 +33,12 @@
 ## Formalization insights
 The Givens rotation determinant proof doesn't compute the determinant at all. Instead, it uses topology: since GGᵀ = I, det(G)² = 1, so det(G) ∈ {-1, 1}. But {-1, 1} is discrete and ℝ is connected, so the continuous function θ ↦ det(G(θ)) must be constant. Since det(G(0)) = det(I) = 1, we're done. The proof never mentions cofactor expansion, LU decomposition, or any determinant formula. It's a proof about the *existence* of a value, not its *computation*. Topology replaces algebra.
 
+## In plain language
+In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The Givens rotation path t ↦ G_{pq}(tθ) shows each Givens rotation is in the identity component of O(n). Combined with det = 1, every Givens rotation lives in SO(n). Since every element of SO(n) decomposes into Givens rotations, this proves SO(n) is path-connected — a key step for the `CompactSimpleLieGroup` instance. The Yang-Mills mass gap theorem quantifies over all compact simple gauge groups, which requires SO(n) (for n ≥ 3, n ≠ 4) to be such a group.
 

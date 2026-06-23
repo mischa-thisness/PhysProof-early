@@ -79,6 +79,12 @@ All 14 passed at supersession start. 0 CRITICAL, 0 HIGH in automated checks. Not
 - `PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean` — +211/-19 (9 new lemmas)
 - `scripts/axiom-audit.sh` — +45/-11 (false-done cross-reference fix)
 
+## In plain language
+In everyday terms: no algorithm can always decide whether the spectral gap exists. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The SpectralTheorem work is directly on the critical path. The spectral theorem (`T = ∫ λ dE(λ)`) is the mathematical backbone connecting the Hamiltonian to the mass gap: proving the mass gap Δ > 0 requires the spectral measure E to have a gap in its support above 0. Finding that `pushforward_stepApprox_eq` was false and replacing it with correct lemmas about `invBoundedTransformFun` (the inverse bounded transform ψ) is progress toward the correct spectral theorem proof architecture. The bounded transform maps unbounded self-adjoint T to bounded B = T(1+T²)^{-1/2}, and ψ recovers T from B. The 9 new lemmas establish the monotonicity and preimage structure of ψ, which are needed for the spectral measure construction.
 

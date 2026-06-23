@@ -64,6 +64,12 @@ Analyze 85 viXra mathematical physics papers for relevance to PhysProof, then im
 - `schwinger_limit_tendsto`: NEW → open (scaffolded)
 - Scanner: ~140 open, ~600 done (up from 125/501 — new items added)
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Prove `geometric_cauchy_bound`** — pure real analysis, ~50 lines, uses `tsum_geometric_of_lt_one`
 2. **Prove `schwinger_cauchy`** and `schwinger_limit_tendsto` — complete the Cauchy construction chain

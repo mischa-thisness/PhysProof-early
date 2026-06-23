@@ -77,6 +77,12 @@ Carried from session 099 supersession. All 14 passed. Proof metrics now working:
 - `PhysProof/Foundations/ItFromBit/TuringComplete.lean` — +298/-46
 - `PhysProof/Foundations/Pregeometry/ReggeCalculus.lean` — +103/-26
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The GapCorrectness bitmap lemmas directly advance the "It from Bit" bridge: they prove that the BF gap detector program correctly encodes spectral information into a bitmap, which feeds into the chain BF computation → gap detection → mass gap existence. The ReggeCalculus definitions (deficit angle, hinge area) formalize discrete GR — the Regge action S = Σ Aᵢ·δᵢ is the lattice version of the Einstein-Hilbert action, connecting pregeometry to gravity. FockSpace's n=0 sector is the vacuum state — the mass gap is the energy above the vacuum.
 

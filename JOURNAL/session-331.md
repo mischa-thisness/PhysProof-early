@@ -141,6 +141,12 @@ For the mathlib-debt audit (Stream E):
 
 **Parsing bugs in lifecycle scripts can fire the same false alarm 19 times before being investigated.** Stream D's `false_statement_detected` finding: `end-session.sh:446` was using `grep -c LIKELY_BUG` to count likely-bug findings, but the validator's human-readable report always emits the literal header `LIKELY_BUG: 0` (the count separator), so `grep -c` returned 1, the gate compared 1 > 0, and the stuck event fired with "1 likely-bug statement(s)" every session. 19 consecutive sessions logged this stuck event without anyone tracing it. **The lesson:** recurring stuck events that surface in the briefing across many sessions are worth a single dedicated trace pass. The cost is small; the signal is large.
 
+## In plain language
+In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The fermion ladder rungs (Stream B) are direct progress on the Yang-Mills critical path. The 5-pillar attack strategy in `docs/STRATEGY.md` puts FockSpace continuity as load-bearing for the constructive QFT pipeline. The Boson-side closed in s322; the Fermion-side is now 1 session into its own 5-session estimated ladder. When the Fermion side closes, the FockSpace mathlib-debt is fully discharged, and the project enters a new configuration where the bridge from algebraic Fock space to the Hilbert-completion Fock space is sorry-free in both sectors.

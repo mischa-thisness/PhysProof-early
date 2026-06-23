@@ -74,6 +74,12 @@ No Lean formalization this session — but the audit *did* surface something abo
 (b) What was surprising:
 - The dashboard sidebar was always fighting the third party. The CSS hack `filter: invert(0.92) hue-rotate(180deg)` was the residue of that fight — it was *forcing* the iframe to look right. A "quick fix" would extend the fight; the right answer was to stop fighting (pull data via API token, render natively). Pattern: when an integration has a load-bearing visual hack, the integration itself is probably wrong.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Not directly. This was infrastructure + voice work, classified HOUSEKEEPING regime. The connection is indirect: voice and visibility surfaces are *load-bearing infrastructure* for the long-haul project of attacking the Clay Yang-Mills mass gap. Sessions 348+ have shown that the autonomous loop's relationship to its own directives shapes proof velocity. An affirmative register frees attention bandwidth that defensive register reserves for fear-avoidance. For very-very-very-hard problems (Clay-class), bandwidth is the scarce resource.

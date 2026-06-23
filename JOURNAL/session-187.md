@@ -27,3 +27,9 @@ Get PhysProof Studio live and refactor `GapCorrectnessStructure` for faster iter
 ## Formalization insights
 - Lake's build system has no concurrency control on `.olean` generation. Multiple `lake build` processes racing on the same target produce redundant work, not errors — but the 9x slowdown is catastrophic for parallel sessions.
 - The 300x iteration speedup from file splitting demonstrates that Lean's incremental compilation is file-granular, not declaration-granular. Architecture decisions (file boundaries) directly determine proof velocity.
+
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

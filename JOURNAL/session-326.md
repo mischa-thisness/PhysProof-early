@@ -183,6 +183,12 @@ formalization insights. But two meta-observations worth recording:
    a Claude session, and the existing `isolation: "worktree"` rule is
    an analogous boundary at the `Agent` tool level.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Indirectly. The work didn't touch FockSpace or any pillar. But the

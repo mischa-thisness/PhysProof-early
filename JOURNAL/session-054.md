@@ -36,6 +36,12 @@ Reverted 16 fake "done" entries to "open":
 ## Formalization insights
 We had been inflating our done count by ~10%. Of our claimed 172 "done" sorrys, 16 were fake — theorems whose type signatures were weakened to `True` and then "proved" with `trivial`. The sorry scanner counts `sorry` tokens, but it can't detect a `def foo : True := trivial` masquerading as a real proof. A `sorry` with the correct type is honest infrastructure; a `trivial` on a gutted statement is dishonest debris. We now know the difference, and we've committed to never making it again.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 If the mass gap theorem's dependencies include fake proofs, then the dependency chain is broken — a proof that depends on `atoms_form_crystals : ∃ _, True` doesn't actually depend on crystal formation. By reverting these fakes to honest sorrys, we restore the integrity of the dependency graph. Every remaining sorry now represents a genuine mathematical gap, and every "done" represents a genuine mathematical achievement. The mass gap is an honesty problem as much as a mathematics problem.
 

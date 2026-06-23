@@ -37,6 +37,12 @@ No changes. 29 open / 658 done (unchanged for the entire arc).
 
 Plus 7 journal files and 2 heartbeat entries documenting the arc.
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 The bilinear bridge identity in FockSpace.lean:

@@ -92,6 +92,12 @@ From supersession briefing:
 - `scripts/generate-papers.py` (added --new-only flag)
 - `Makefile` (use --new-only for supersession papers)
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The SpectralMeasure proofs (ico_dyadic_disjoint, sum_norm_sq_proj_le, norm_stepApprox_le) are THE foundation for the PVM integration pipeline. The Bessel inequality `Σ‖P_k x‖² ≤ ‖x‖²` is the core convergence estimate that makes spectral integrals well-defined. Without it, the spectral theorem T = ∫ λ dE(λ) can't be constructed, and without the spectral theorem, the Yang-Mills Hamiltonian can't be spectrally decomposed to define the mass gap. Today's proofs nail down the dyadic discretization foundation.
 

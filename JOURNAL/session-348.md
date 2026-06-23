@@ -117,6 +117,12 @@ they need PR-grade reformulation, not autonomous-loop work.
   "STATEMENT" or "ARCHITECTURE-BLOCKED" and route them to a separate
   bucket, these will keep showing up RED.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **`relu_squaring_of_yarotsky_k4`** — natural mechanical next, but

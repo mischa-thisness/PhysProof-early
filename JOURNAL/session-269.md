@@ -96,6 +96,12 @@ Secondary targets, dispatched as parallel agents:
 - Keeping the 2-sorry cap on Agent A. A looser cap would have let the refactor "complete" with weak cascade sorrys and leave a trail of half-proved downstream lemmas. The tight cap forced the honest retreat + path-forward doc. Next session can benefit from the map.
 - Agent F going silent for 17 min after two strategy emits, with no commits and a clean worktree. No way to tell from outside whether it was compiling, iterating on errors, or genuinely hung. The notification model gives binary signal (completed / running); a middle state would help. Mitigation: the 2-sorry-cap + worktree-isolation design limits blast radius.
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Dedicated FockSpace refactor session.** Agent A's 853164ef PATH FORWARD doc is the starting point. Allocate ~5 hours, 3-commit split: (1) rename + introduce `HilbertSymmetricPower` wrapper instance, (2) continuous-extension harness for creation/annihilation via `UniformSpace.Completion.map`, (3) CCR/vacuum downstream rewire. Worth running with 1 agent rather than parallel since state mutations don't parallelize.

@@ -13,6 +13,12 @@ done. Commit 687742ac closed `annihilationComponent_adjoint` via the
 compressed into a single execution pass: Lie group axioms (Gap 6),
 Sylvester (Gap 5), and transferMatrix_contraction (Gap 8).
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ---
 
 ## Act I — Lie-group simplicity via Mathlib-debt axioms (Gap 6)

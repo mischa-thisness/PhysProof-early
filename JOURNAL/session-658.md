@@ -92,6 +92,12 @@ measurement's own window) keeps the prediction genuinely *theoretical* — the G
 parameter-free quantum-mechanical consequence, the analogue of Tsirelson's 2√2. This is the
 distinction the carry-forward insisted on: a real theoretical bound, not just a measurement.
 
+## In plain language
+In everyday terms: no local hidden-variable theory can reproduce quantum correlations. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap / It from Bit
 This channel sits on the It-from-Bit anchor rather than Yang–Mills. The GHZ argument is the sharpest
 "the bit is not pre-encoded" statement in physics: the parity of the four joint measurements is an

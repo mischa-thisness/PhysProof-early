@@ -236,6 +236,12 @@ they're more interested in the continuum limit where all three
 coefficients matter — but it's a direct consequence of the discrete
 definition and shows up in the smallest possible example.
 
+## In plain language
+In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Pregeometry (causal sets, spin networks) is the Yang-Mills mass gap's

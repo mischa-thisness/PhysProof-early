@@ -107,6 +107,12 @@ sorry closure).
   bare `U(0)=id` re-statement). The session is small but every line serves
   the operator.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Stone's theorem turns a symmetric Hamiltonian on a dense analytic-vector

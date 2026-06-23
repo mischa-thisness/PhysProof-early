@@ -69,3 +69,9 @@ Three atomic sessions closed a small themed arc:
 Each session < 30 min wall clock; each commit tree-shippable; each
 built on the previous carry-forward. The natural-completion regime
 continues to accommodate small, honest, non-Lean contributions.
+
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

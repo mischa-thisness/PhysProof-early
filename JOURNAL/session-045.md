@@ -59,6 +59,12 @@ Parallel proof session targeting 25 sorrys across 12 files. First full-scale swa
 ## The strange thing we learned today
 When 12 AI agents simultaneously attack a mathematical physics codebase, the failure modes are more interesting than the successes. Agent 5 was asked to define a Wightman function at a point — and refused, because quantum fields are distributions, not functions. You can't evaluate phi(x) at a spacetime point any more than you can evaluate the Dirac delta at zero. The agent recognized this, built the correct smeared version instead, and left a sorry with a mathematically precise explanation of why the pointwise version is ill-defined. Agent 6 similarly refused to prove an equivalence that was unprovable with the current type definitions, proved the correct theorem instead, and documented exactly what type-level change would make the original statement provable. The agents aren't just proving — they're doing mathematics, which sometimes means refusing to prove false things.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 This session attacked the mass gap from five directions simultaneously. The OS mass gap definition (Agent 1) now has the right spectral content — exponential decay of the Euclidean 2-point function. The free scalar field (Agent 4) got its Hilbert space instances, moving us closer to the first Wightman axiom verification. Maxwell's 3+1 decomposition (Agent 10) proves that our gauge theory formalism can recover classical electrodynamics — Yang-Mills with G=U(1). The It-from-Bit capstone (Agent 7) wires together the BF gap detector with the spectral gap, showing that mass gap detection is computable. And the Wightman function definition in the OVD (Agent 12) gives us the n-point functions we need to state the axioms precisely.
 

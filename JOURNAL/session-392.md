@@ -251,3 +251,9 @@ headline alone).
   composition rather than the multi-session focused block predicted
   in heartbeat 100).
 - Yarotsky 2017 reference: section docstring of `relu_squaring_of_yarotsky`.
+
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

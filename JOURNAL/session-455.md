@@ -77,6 +77,12 @@ the predicate yields a `LieRing` for free. This iteration built the interface an
 one witness (su(2)); the generic theorem is the implementation that makes the
 interface load-bearing.
 
+## In plain language
+In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The gauge group of Yang-Mills is compact simple; its Lie algebra is presented by

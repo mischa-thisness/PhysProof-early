@@ -122,6 +122,12 @@ Updated 6 documentation files: CLAUDE.md (contagion section), AUDIT-PROTOCOL.md
 
 None this session (infrastructure-only).
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. The 3 `@audit` tags in block comments (flagged as warnings) should be

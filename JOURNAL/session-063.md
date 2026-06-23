@@ -66,6 +66,12 @@ The lesson: in dependent type theory, NAMES matter. Not just for humans — for 
 elaborator too. A type annotation that looks redundant to a mathematician is actually
 essential information for the type checker.
 
+## In plain language
+In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 `first_variation_by_parts` is now fully proved — the integration-by-parts step that
 converts the first variation ∫(∂₁L·η + ∂₂L·η') into ∫(∂₁L - d/dt ∂₂L)·η. This is

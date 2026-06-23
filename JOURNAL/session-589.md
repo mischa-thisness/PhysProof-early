@@ -110,6 +110,12 @@ essay + dashboard surfaces (correct but more bookkeeping than the proof itself).
   **8** (2005) — the "no global clock" network is exactly where Lorentz
   covariance becomes the obstruction (cited in the essay §10).
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the bigger picture
 
 Wheeler's metaphor 5 ("the universe as a hierarchical network/computer") is the

@@ -97,6 +97,12 @@ discharges it. The contract is no longer a theorem you cite; it is a typeclass
 the elaborator satisfies. That is the difference between a predicate that
 *describes* an interface and one that *is* one.
 
+## In plain language
+In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The gauge group of Yang-Mills is compact and simple; its Lie algebra is presented

@@ -110,6 +110,12 @@ No new sorrys cleared this session — the session was dedicated to the analysis
 ## Formalization insights
 An `axiom` in Lean is more dangerous than a `sorry`. Both are unproven assumptions, but `sorry` shouts "I'M HERE" with a compiler warning on every build. An `axiom` is silent — it blends in with the legitimate axioms of the system (like `Classical.choice`). If you axiomatize `theorem A : P` and later axiomatize `theorem B : not P` in a different file, you've introduced `False` and the compiler will never tell you. The sorry'd versions would at least show two warnings, one for each hole. Axioms are the stealth bombers of formal verification — powerful when used precisely on well-understood external results, catastrophic when scattered across a codebase to avoid hard work.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The spectral theorem and Stone's theorem ARE on the critical path to the mass gap — they connect the Hamiltonian (a self-adjoint operator) to its spectrum (which determines the mass gap) and to time evolution (which determines the dynamics). Axiomatizing them is a pragmatic choice: we trust Reed & Simon and use the results. But axiomatizing the creation/annihilation operators means we've skipped defining the Fock space dynamics — the very mechanism by which quantum fields create and destroy particles. Without these definitions, the free scalar field construction (Phase 4) is built on air.
 

@@ -271,6 +271,12 @@ requires real Lean-level statements, not Prop-level placeholders.)
 - **Horn-Johnson**, *Matrix Analysis* §4.2 (eigenvalue continuity),
   §4.3 (Weyl's inequality).
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Streams A + B continue session 344's neural-gap-detection pillar.

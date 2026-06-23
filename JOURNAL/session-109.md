@@ -125,6 +125,12 @@ Parallel proof session retrying the 3 agents that hit usage limits in session 10
 - `PhysProof/Foundations/ItFromBit/GapCorrectness.lean` (+145/-16)
 - `PhysProof/Physics/QFT/Axioms/HaagKastler.lean` (+146/-22)
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 `freeScalarField_twoPoint` is the first complete Wightman 2-point function — the Green's function that determines particle propagation. The convention fix (removing star from segalFieldFn) ensures the free field correctly implements the Wightman positivity axiom (W1). The SpectralTheorem restructuring unblocks `ib_resolvent_left_inverse`, which is THE gateway to the full spectral theorem chain that ultimately gives the Hamiltonian's spectral decomposition needed for the mass gap statement. `spectral_gap_implies_exponential_decay` (now proved with the correct statement) establishes that mass gap ↔ exponential clustering — the physical signature that would confirm Yang-Mills confinement.
 

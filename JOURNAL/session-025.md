@@ -35,6 +35,12 @@ No sorrys proved this session — focus was on metadata/tooling consistency.
 - Single incremental `lake build` after comment-only changes: ~664 MB peak, ~15 seconds
 - Oleans survive unclean shutdown — no need to rebuild from scratch after crash
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Fix `antiFundamentalRepSU.map_mul'` (conjTranspose order + WithLp coercion) — 1 sorry from session 024
 2. Continue critical path: `SpectralMeasure.lean` `integralBounded` (PVM bridge bottleneck)

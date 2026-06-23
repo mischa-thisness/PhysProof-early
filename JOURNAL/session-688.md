@@ -81,6 +81,12 @@ theorem via `#print axioms`). Built and verified inline in `main`.
   `RenormalizationGroup` import.
 - `assert_no_sorry asymptotic_freedom_matches_derived`.
 
+## In plain language
+In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Directly on the Yang–Mills pillar. Asymptotic freedom (`β₀ > 0` for SU(N≥2)) is

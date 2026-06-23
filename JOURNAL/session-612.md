@@ -162,6 +162,12 @@ Track B is, to our knowledge, the first machine-checked `σ(M_φ) = essRange φ`
 - **Shared lesson across both tracks:** the honest move was naming the *gap* precisely — Track A in a
   theorem statement (silence vs denial), Track B in the invariant (essential range vs range-closure).
 
+## In plain language
+In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 **Track B is directly on the Yang-Mills road.** The mass gap is the statement that the QCD Hamiltonian's

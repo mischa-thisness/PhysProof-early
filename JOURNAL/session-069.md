@@ -61,6 +61,12 @@ as Hermitian matrix, compute gap as difference of two smallest eigenvalues. 79 n
 
 Scanner: 123 open, 206 done (+4 from session start 202)
 
+## In plain language
+In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. `bianchi_identity` — needs a dedicated session with ~300 lines of fderiv manipulation.
    The approach is clear: factor into helper (expand_covariant_deriv_fieldStrength) + algebraic

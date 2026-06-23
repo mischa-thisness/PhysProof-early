@@ -180,3 +180,9 @@ larger than they were for the simpler step-2 case.
 - Session 319 heartbeat 95 — "deep hard long" hour where step 3 was
   attempted and the dependent-elaboration wall was named.
 - Session 320 heartbeat 100 (this hour) — the lift landing.
+
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

@@ -232,6 +232,12 @@ gap (no `liftAddHom`-style helper for *conjugate*-multilinear maps).
    liftAddHom strategy analysis. Agent R. 49 insertions, 14
    deletions. Annotation only.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **The `liftAddHom` Fock space play**, if budget allows. ~30-min

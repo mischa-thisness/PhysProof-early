@@ -74,6 +74,12 @@ Riesz on the dense domain + bounded-truncation `L²` extraction, a focused multi
   capturing this as a lemma keeps the eventual self-adjointness statement in the clean `M_φ† = M_φ`
   form instead of carrying `φ̄` through every downstream result.
 
+## In plain language
+In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 For a real-valued symbol — a real potential, a real energy observable — self-adjointness should read

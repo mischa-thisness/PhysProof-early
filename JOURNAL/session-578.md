@@ -150,6 +150,12 @@ The genuinely hard work is now isolated in step 2's density requirement.
   s498) plus the `rfl` compatibility lemma meant the directedness agreement
   required no real argument — `subst` + `rfl`.
 
+## In plain language
+In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Stone's theorem is the bridge from a symmetric Hamiltonian to its unitary

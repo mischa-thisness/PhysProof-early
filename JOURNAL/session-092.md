@@ -135,6 +135,12 @@ Scanner: 121 open, 357 done (+11 net this session), 31 newly resolved
 - `PhysProof/Foundations/QuantumDarwinism/Envariance.lean` — +143 lines
 - `PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean` — +13 lines
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 ComputableReal sorry-free completes the computable arithmetic infrastructure needed for FiniteDimSpectral eigenvalue computation — the path from "compute the spectral gap" to "certify it's nonzero." unitary_diag proving the spectral theorem for unitaries unblocks expMap_surjective, which feeds into the Lie group representation theory needed for gauge group formalization. Hille-Yosida forward closed range is the analytical core of semigroup generation — when complete, it establishes that contraction semigroup generators have (0,∞) in their resolvent set, a key input for Stone's theorem and ultimately the quantum dynamics that the mass gap bounds.
 

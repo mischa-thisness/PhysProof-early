@@ -29,6 +29,12 @@ All three priorities from session 012: (1) `resolventSet_isOpen`, (2) mechanical
 - 2 proof skeletons added (`adjoint_dense`, `resolventSet_isOpen`)
 - Tokens: 288 → 282
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Fill `resolventSet_isOpen` algebra sorrys
 2. Fill `adjoint_dense` `WithLp` plumbing

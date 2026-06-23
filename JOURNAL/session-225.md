@@ -55,6 +55,12 @@ the risk-reward didn't favor attempting it this iteration.
 
 No changes. 29 open / 658 done unchanged.
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 Same as session 224's recommendations:

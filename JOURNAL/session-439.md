@@ -67,6 +67,12 @@ Nelson Step-2 general-`t` derivative).
 - **Companion convention scales mechanically.** Adding 11 sorry'd companions across 4 files took ~30 minutes of careful work. The pattern is template-able: identify the axiom-discharged or conditional-form capstone, draft a substantive existential without the opaque wrapper / hypothesis, attach a `sorry` body with retirement plan, register `honest-unconditional` tag.
 - **Inline minimal-instance construction sometimes closes witness-depth gaps directly.** The `state_to_measurement` companion closed via a 12-line `PhysicalAwareSystem` literal — no axiom, no sorry. Worth testing whether other companions admit similar minimal witnesses.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 Three concrete plays:

@@ -44,6 +44,12 @@ meant finding a genuine existence witness for conjunct 1. Using
 (`Nat.Partrec.Code.zero`) did it — both conjuncts are now real claims
 about real data.
 
+## In plain language
+In everyday terms: no algorithm can always decide whether the spectral gap exists. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **FockSpace `UniformSpace.Completion` refactor** (the critical-path

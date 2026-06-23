@@ -75,6 +75,12 @@ Three categories of Pantograph `exact?` false positives identified:
 - `Makefile` (pantograph-audit target)
 - `scripts/start-session.sh` (audit results in briefing)
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The covering family proofs (disjoint, union, partial sum) complete the `tendsto_proj_Ico_to_id` chain: E([-n,n))x → x as n → ∞. This is the convergence that makes `integralBounded_one` work (PVM integral of 1 = identity). Combined with session 118's `sum_norm_sq_proj_mono`, the PVM integration pipeline now has: monotone projection sums ✓, Bessel inequality ✓, step approximation bound ✓, covering convergence ✓. The remaining blocker is `cauchySeq_stepApprox` which needs the diff bound — but the statement bug means we need to fix the bound first.
 

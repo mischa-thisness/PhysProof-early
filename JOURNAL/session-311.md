@@ -239,3 +239,9 @@ a theorem; it's a trust-preserving constraint. Honest.
 See `META/review-2026-04-24.md` for the automated drift report and
 `.proposals.json` for the full audit trail of what was proposed,
 approved, and (in one case) auto-drafted in response to detected drift.
+
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

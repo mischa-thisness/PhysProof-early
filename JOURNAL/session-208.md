@@ -279,6 +279,12 @@ sorry. Respected the distinction between "sorry-token-free" and
   resolution rather than direct reference) but would surface more
   strengthening opportunities.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s darwinism content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 `yang_mills_lattice_mass_gap` is the public face of the lattice

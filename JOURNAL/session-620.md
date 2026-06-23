@@ -71,6 +71,12 @@ is not off-the-shelf). Deliberately scoped for sustained focus, not fragmented.
   the support of the pushforward measure `φ_*μ`. Naming it operator-free makes it reusable for
   any spectral construction built on `essRange`.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 A mass gap is a *gap in a closed spectrum*: the set `{0} ∪ [Δ, ∞)` is closed, and the gap

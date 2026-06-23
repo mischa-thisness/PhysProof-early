@@ -59,6 +59,12 @@ Note: Build was broken at session start (stale assert_no_sorry guards from sessi
 
 Scanner: 118 open (-5 net from session 149), 523 done (+3)
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Make `cauchySeq_stepApprox_fixed` public** in SpectralMeasure.lean — unblocks `spectralUnitaryGroup_inner_continuous` in StonesTheorem
 2. **Prove `integralBounded_indicatorBdd_tendsto`** (SpectralMeasure.lean) — unblocks `integralDomain_dense` guard

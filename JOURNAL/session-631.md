@@ -88,6 +88,12 @@ multi-session *by looking*, not by assertion. It is now named precisely in the
   `x ↦ ⟪g, φ·x⟫` forces `φ̄·g ∈ L²`, by Riesz + truncation" is reusable knowledge that lowers the
   activation energy of the next session, even though no new theorem closed the inclusion.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Self-adjointness is what lets an operator *have* a spectrum (and a mass gap). `M_φ† = M_{φ̄}` is the

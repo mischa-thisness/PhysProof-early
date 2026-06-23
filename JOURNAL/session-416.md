@@ -113,6 +113,12 @@ same pace as the cone construction phase did.
   - `Mathlib.MeasureTheory.VectorMeasure.Basic`:
     `Measure.toSignedMeasure`, signed-measure subtraction.
 
+## In plain language
+In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - **The IsFiniteMeasure derivation.** Standard fact: on compact K,

@@ -73,6 +73,12 @@ the heavy lifting was already banked in s606 made this a clean read-off.
   operators; the spectrum is the essential range, so a gap in the symbol's range becomes
   a gap in the spectrum.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 This is the most direct connection the arc has made to the project's flagship anchor.

@@ -125,6 +125,12 @@ file added 6 new sorry-free theorems:
   files (Page-Wootters, FQHE) are holding me above the
   diminishing-returns floor.
 
+## In plain language
+In everyday terms: a region's information is capped by its boundary area, not its volume. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **FockSpace refactor** — now 8 sessions deferred (266-273).

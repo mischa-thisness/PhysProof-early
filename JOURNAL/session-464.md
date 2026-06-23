@@ -203,6 +203,12 @@ formalization makes legible — a proof can be honest and yet not
 mathematically illuminating. Brick 3b's structural form is what the
 math actually *means*; the case-bash is what verification it survives.
 
+## In plain language
+In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Charter Layer 6 (Lie-group / Lie-algebra foundations for gauge theory)

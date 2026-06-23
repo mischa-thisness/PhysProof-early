@@ -171,6 +171,12 @@ upgrade actually removes the vacuity; it doesn't just hide it.
   of specific predicates — composable, audit-visible,
   upgrade-able to real content.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Attack the remaining 60 HIGH-severity vacuous findings from

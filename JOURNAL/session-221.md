@@ -74,6 +74,12 @@ Categorically the blockers fall into 4 clusters:
    character function uniqueness, smooth structure on bundles,
    Schur test for L²(Haar), etc.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Stop running survey iterations** — use the existing priority

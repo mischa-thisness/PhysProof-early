@@ -63,6 +63,12 @@ all 6 tracked files clean.
   path for "implemented, awaiting closure". Worth surfacing this
   as a governance hygiene task when Mischa is next watching.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Investigate the L5 placeholder** that appeared since s342.

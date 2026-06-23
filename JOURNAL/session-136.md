@@ -49,6 +49,12 @@ Manual observations:
 
 Scanner: 129 open, 501 done (+0 proofs this session, but 2 True→sorry corrections)
 
+## In plain language
+In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **`CPTOperator.preserves_norm`** (`CPTTheorem.lean`:188) — easy, ~10 lines. Use `Θ.antiunitary x x` to get `⟨Θx, Θx⟩ = ⟨x, x⟩`, then `inner_self_eq_norm_sq` on both sides, extract Re, take sqrt. Unblocks: downstream CPT norm arguments.
 2. **`norm_sq_stepApprox_diff_le`** (`SpectralMeasure.lean`:640) — unknown difficulty, unblocks 6. Key blocker for PVM integration.

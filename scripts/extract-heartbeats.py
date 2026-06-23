@@ -68,6 +68,13 @@ OUT = ROOT / "heartbeats.json"
 # sub / num / rest.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _heartbeat_re import HB_HEADER_RE  # noqa: E402
+import plg_lib  # noqa: E402  (Plain-Language Gloss extraction)
+
+# PLG confidence marker — stripped from the displayed body like the haiku
+# comment; the confidence/breaks ride into the structured `plg` field so a card
+# can show a small badge. The prose body remains the analogy carrier.
+PLG_MARKER_RE = re.compile(r"<!--\s*plg:\s*conf=\d{1,3}(?:\s+breaks=\"[^\"]*\")?\s*-->",
+                           re.IGNORECASE)
 # The bold date/title line that usually follows a header. Lenient: we only
 # need the date and the trailing title text; the separator may be —, ·, or |.
 DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
@@ -237,6 +244,14 @@ def parse(text: str) -> list[dict]:
             haiku = re.sub(r"\s*/\s*", " / ", haiku_m.group(1).strip())
         # strip the haiku comment out of the displayed body
         body_no_svg = HAIKU_RE.sub("", body_no_svg)
+        # extract the Plain-Language Gloss confidence/breaks, then strip its
+        # marker from the displayed body (the analogy prose stays).
+        plg = plg_lib.heartbeat_plg(block)
+        plg_field = None
+        if plg:
+            plg_field = {"confidence": plg.get("confidence"),
+                         "breaks": plg.get("breaks")}
+        body_no_svg = PLG_MARKER_RE.sub("", body_no_svg)
         # drop the bold date/title line — date, time, session and title all
         # render from their own structured fields, so leaving it in the body
         # repeated the title under itself on every card.
@@ -255,6 +270,8 @@ def parse(text: str) -> list[dict]:
             "svg": svg,
             "haiku": haiku,
         }
+        if plg_field:
+            entry["plg"] = plg_field
         if svg_mobile:
             entry["svg_mobile"] = svg_mobile
         entries.append(entry)

@@ -273,6 +273,12 @@ axiom promotion.
   existentials where the body is vacuous. Worth refining the audit
   to distinguish `rfl`-on-computation from `rfl`-on-definition.
 
+## In plain language
+In everyday terms: a spike and a spread-out wave are Fourier partners of each other. (Auto-drafted from this journal’s distribution content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The axiom-promotion pattern reshapes how PhysProof can make

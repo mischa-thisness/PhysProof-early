@@ -87,6 +87,12 @@ The plan's per-slice estimate of 23 axioms per iteration was about right; the ac
 
 **The deeper observation.** Over sessions 340-342, the all-pillars-shaped campaign's "compression" against the plan's session estimates is itself a finding: the plan budgeted *real research* for what turns out to be *labeling work*. The remaining real research (filing Mathlib PRs, formalizing residue theorem, formalizing Higgs / β-functions / Berry-Keating bridge) still requires the multi-month scope. The labeling pass exposed this distinction. Future plans should probably budget labeling work and real-research work as separate scope categories, since they have orders-of-magnitude different costs.
 
+## In plain language
+In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 L5 audit complete + 5 pillars SHAPED + TWA 1.89 means: *every axiom in PhysProof has a named referent at known stratification level*. This is the first time in the project's history this is true. The mass-gap headline (`yang_mills_existence_and_mass_gap_unconditional`) is axiom-discharged against `constructive_yang_mills_existence_axiom` (in mathlibDebtItems with the named "Clay Millennium Prize" referent), which means the *exact* gap between "PhysProof's structure" and "the Clay-class result" is named, not silent. The pillar is shaped because the structure is now fully named.

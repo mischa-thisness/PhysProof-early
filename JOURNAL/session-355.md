@@ -62,3 +62,9 @@ exactly.
 * `Yarotsky.relu_squaring_of_yarotsky_k2` (s347 iter 6) — the
   partial that this lemma's general form would subsume once the
   encoding theorem lands.
+
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

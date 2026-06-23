@@ -14,8 +14,23 @@ Usage:
 
 import argparse
 import json
+import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    import plg_lib
+except ImportError:
+    plg_lib = None
+
+# Cognitive / result events that should carry a Plain-Language Gloss (an
+# everyday-objects analogy + a self-rated confidence). Advisory at emit time;
+# coverage is enforced once at session close (emission-compliance.py). See
+# docs/PLAIN-LANGUAGE-PROTOCOL.md.
+PLG_REQUIRED_TYPES = {
+    'proved', 'milestone', 'discovery', 'insight', 'connection', 'counterexample',
+}
 
 # ── Schema definitions ──────────────────────────────────────────────
 # Each type: { required: [fields], optional: [fields], constraints: {field: rule} }
@@ -327,6 +342,25 @@ def validate_event(payload):
                 warnings.append(
                     "insight is SVG-only — add a one-line finding the picture "
                     "depicts, or emit as `figure` (decoration is not cognition)")
+
+    # Plain-Language Gloss advisory (cognitive/result events). Warn — never
+    # error — when a required-type event ships without an analogy, or with an
+    # analogy that fails the shared plg_lib rule (missing confidence, or
+    # confidence < 60 with no 'breaks down where').
+    if event_type in PLG_REQUIRED_TYPES:
+        analogy = str(payload.get('analogy', '')).strip()
+        if not analogy:
+            warnings.append(
+                "no plain-language analogy — add --plg \"<everyday metaphor>\" "
+                "--plg-conf N (or '<formal> || <analogy>'); see "
+                "docs/PLAIN-LANGUAGE-PROTOCOL.md")
+        elif plg_lib is not None:
+            plg = {'text': analogy,
+                   'confidence': payload.get('analogy_conf'),
+                   'breaks': payload.get('analogy_breaks')}
+            ok_plg, reasons = plg_lib.validate_plg(plg)
+            if not ok_plg:
+                warnings.append("analogy gloss incomplete — " + "; ".join(reasons))
 
     # Check constraints
     for field, rules in schema.get('constraints', {}).items():

@@ -107,5 +107,11 @@ Declarations: 1571+
 - `Hamiltonian.lean`: +60/-32 lines
 - `generate-guards.py`: rewritten with contagion-db integration
 
+## In plain language
+In everyday terms: no algorithm can always decide whether the spectral gap exists. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 SpectralMeasure.lean sorry-free is the single biggest milestone this session. The PVM integral operator — the mathematical object that connects self-adjoint operators to their spectral measures — is now fully proved. This is the foundation for the spectral theorem (T = ∫ λ dE(λ)), Stone's theorem (U(t) = e^{-iHt}), and ultimately the mass gap statement (inf{λ > 0 : λ ∈ σ(H)} > 0). With integralDomain_dense and cauchySeq_truncIntegrals proved, the unbounded PVM integral is now a genuine mathematical object, not a sorry'd placeholder. The next critical step is gramSqrt_maps_to_domain in PVMBridge, which completes the bounded transform and enables the spectral theorem.

@@ -146,6 +146,12 @@ exp of the sum = exp of the trace), and get det(exp X) = 1 for traceless X. The 
 when the "obvious" route is blocked, look for the *categorically different* approach
 that uses what you DO have in Mathlib.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s functional_integral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The semigroup integral identity T(t)x - x = ∫₀ᵗ T(s)(Ax) ds is the bridge between
 the infinitesimal (generator A) and the finite (semigroup T(t)). In quantum mechanics,

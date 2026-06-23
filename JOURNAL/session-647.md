@@ -194,6 +194,12 @@ records the model asking to live in exactly that regime. A `sorry` is the honest
 first-person pronoun; the probe is the second opinion the discipline already
 demands.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Not directly — an orthogonal craft lane that moved no Yang-Mills thread (the s646

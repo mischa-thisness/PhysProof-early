@@ -46,6 +46,12 @@ Axiom trace shows `it_from_bit: no sorryAx | CLEAN`. The sorry-db tracked file-l
 - `scan_loop_full_invariance` (zero-tail): partially proved (1 case done, 1 remaining)
 - Scanner count: 125 open → ~124 open (pending rescan)
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Scalar PVM measure infrastructure** — the #1 blocker identified by the statement audit. Unblocks 6+ spectral theorems.
 2. **Fix `constructSpectralPVM_domain_eq`** — confirmed FALSE in statement audit. The bounded transform approach needs restructured `integralBounded`/integralUnbounded.

@@ -177,6 +177,12 @@ Logged via `attempt-log.py` as
   the wrong one; the symptom is an "application type mismatch" on the
   summability argument, not a `rw` failure.
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Bosonic Fock space `F₊(h)` is the state space of a free field; creation and

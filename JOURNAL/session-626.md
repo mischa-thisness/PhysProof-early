@@ -71,6 +71,12 @@ charter Layer 1's unbounded-operator spectral theorem.
   treated as one: the fix is a representation change (`choose`-opaque), not new mathematics. Naming
   it precisely in the s624 POSTMORTEM is what let this iteration solve it in one shot.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The unbounded self-adjoint operator the Yang-Mills Hamiltonian *is* lives on a dense domain; density

@@ -224,6 +224,12 @@ produces tools that flag good content; policy-leads-tooling produces
 policy that's invisible to its own automated enforcement. Today
 restored agreement on a 3-sorry surface.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Indirectly. Today's session didn't move any millimeter on the Yang-Mills

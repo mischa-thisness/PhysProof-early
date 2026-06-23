@@ -63,6 +63,35 @@ Wall-clock cost: ~1-2 seconds.
 Every capstone theorem flagged as conditional-form has an honest `*_unconditional`
 companion (session 247 established this pattern for all 20 flagged theorems).
 
+## Plain-Language Gloss (PLG) Checks
+
+Every generated artifact — session journals, heartbeats, live-feed proof
+emissions, and node-inspect details — carries a Plain-Language Gloss: an
+everyday-objects analogy + a self-rated **confidence 0-100** of how faithfully
+the metaphor preserves the real structure (the *analogy's* fidelity, not the
+proof's). The confidence number is the honesty valve that lets a 100%-coverage
+hard gate coexist with Core Principle 5 ("never fabricate to clear a floor"):
+the gate requires *an analogy + a rating*, never a *high* rating, and below 60 a
+"breaks down where" clause is mandatory. Single source of truth for the rule:
+`scripts/plg_lib.py` (`validate_plg`). Full protocol: `docs/PLAIN-LANGUAGE-PROTOCOL.md`.
+
+| Surface | Gate (hard) | Advisory | Where it fires |
+|---------|-------------|----------|----------------|
+| Journals | `journal-quality.py --plg-gate` (section + valid gloss) | scored in coverage + `--diagnose` | close-out warns; `make plg-gate` blocks |
+| Heartbeats | `heartbeat-lint.py --strict` (PLG from #400 on) | `--check` reports PLG-missing | close-out (#400+) |
+| Emissions | `emission-compliance.py --plg-gate` (cognitive/result events) | `emission-schema.py` warns at emit; summary flag | close-out summary; `make plg-gate` |
+| Node narratives | `narrative-audit.py --plg-gate` (analogy text) | `--plg-summary`; metaphor-SVG ramp | `make plg-gate` (post-backfill) |
+
+`make plg-coverage` (wired into `INTEGRITY_CHECKS`) is the **advisory ramp**:
+it reports analogy + confidence coverage across all surfaces and the confidence
+distribution (`plg-confidence-metric.py`) without blocking, so `make integrity`
+surfaces backfill progress. `make plg-gate` runs every hard gate at once (for CI
+/ post-backfill). The per-node **metaphor SVG** coverage stays advisory until
+backfill reaches 100%, then flips to hard (a metaphor SVG cannot be honestly
+auto-generated, so it is hand-authored in Lean `/- PLAIN -/` blocks).
+`plg-confidence-metric.py` writes `.plg-confidence.json` (mean + band histogram)
+— a low mean is an honest signal that ideas are hard to analogize, not a failure.
+
 ## Truth Audit (Session 311)
 
 Session 311 wired four truth-critical checks into `end-session.sh` that

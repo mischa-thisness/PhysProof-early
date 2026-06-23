@@ -40,6 +40,12 @@ Deep analysis of sorry-db and all Lean source files. Resolve architecture issues
 - Definition-level sorrys (Prop := sorry) are worse than theorem-level sorrys — they make downstream proofs vacuously true
 - The Clay problem statement by Jaffe-Witten does NOT explicitly require a "classical limit" — the gauge structure is encoded in the field content type
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Batch easy sorrys: TightBinding.lean (4 trivial/easy), LatticeGaugeTheory.lean (3 easy), CondensedMatter definitions
 2. Unify dual `hasMassGap` definitions (eigenvalue-based -> spectral/PVM-based)

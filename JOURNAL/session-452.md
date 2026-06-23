@@ -305,6 +305,12 @@ against established machinery.
   error caught it; the lesson stands for any "obvious" follow-on
   corollary: check whether the file already has a stronger version.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Direct path: charter Layer 1 (unbounded-operator spectral theorem)

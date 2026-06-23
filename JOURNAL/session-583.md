@@ -80,6 +80,12 @@ operator's explicit entire vectors sidestep the spectral-theorem circularity ent
 - The diagonal `toFun` must be hand-built (no Mathlib `lp` diagonal-multiplication map);
   finite support ⟹ `Memℓp.of_exponent_ge` lands the scaled vector back in `lp 2`.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The bounded class (s581/s582) was the easy half of Stone reconstruction — bounded generators

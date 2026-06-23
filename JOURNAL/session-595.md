@@ -75,6 +75,12 @@ goal-vs-hypothesis `rw` fix. The recon made the analysis routine.
 - Mathlib `mem_closure_iff_seq_limit` (sequential closure), `lp.norm_apply_le_norm`
   (coordinate bound) — the reused tools.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the bigger picture
 
 This is the first rung of the genuinely analytic part of the arc — not scaffolding

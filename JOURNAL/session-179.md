@@ -41,6 +41,12 @@ Each step is `rfl` because `bfExecOne` pattern-matches definitionally on the ins
 
 **(b) Opaque equivalences are a systemic Mathlib issue.** `equivOfCardEq` uses `Classical.choice` via `Trunc.out` even when a canonical equiv exists (e.g., `Fin n -> Fin n` is canonically `id`). This makes any theorem about the ORDER of `eigenvalues` (as opposed to `eigenvalues0`) unprovable. The workaround -- using `eigenvalues0` directly -- is clean but requires downstream theorems to be reformulated. Session 176's open question ("Why does Mathlib use Classical.choice here?") is now answered: `Trunc.out` is the mechanism, and there's no way around it without an upstream fix.
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The `scanBodyPrefix_run` proof is the first step in the algebraic scan loop chain: `scanBodyPrefix_run` -> `scanBody_postState_single` -> `scanBody_inputBuf_ext` -> `bitmapScanLoop_postState` -> `bitmap_nonzero_tail_eq_canonical` -> `bitmap_nonzero_any_tail`. This chain proves that the 95-character BF gap detector correctly detects spectral gaps in bitmap-encoded spectra, completing the Digital Physics Bootstrap (Pillar 3 of the Living Proof strategy). The bootstrap connects computation (BF) to physics (mass gap) to information (bit output).
 

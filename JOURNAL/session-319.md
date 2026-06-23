@@ -188,6 +188,12 @@ it didn't close the named target. The math is sound and the
 forward-path is named. *This is what stuck-on-named-referent looks like
 when you don't bail.*
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Same as session 318: the FockSpace ladder is on the It-from-Bit pillar

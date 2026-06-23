@@ -134,6 +134,12 @@ running autonomous run.
    cycles steal from budget without producing work. Fixing the
    phantom bug is therefore *also* a budget-efficiency improvement.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Extend `_unconditional` companions to the remaining 15

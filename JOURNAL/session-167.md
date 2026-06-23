@@ -44,6 +44,12 @@ At 550 done / 119 open (82% completion), the remaining sorrys represent a qualit
 **(b) False/deprecated sorry accumulation:**
 The codebase has ~5 sorrys that are known false or deprecated. These should be cleaned up (removed or marked as false-statement in sorry-db) to avoid confusing the sorry count. A "statement bug" sorry is fundamentally different from a "proof gap" sorry.
 
+## In plain language
+In everyday terms: prefix-free codes obey Kraft's inequality — code lengths must leave room. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Clean up false/deprecated sorrys.** Mark `haltSimulation`, `brainfuck_simulates_register_machine`, `kraft_counting_lemma`, `tensorToLinearMap_basis_indep` as false in `sorry-db`. This doesn't change the math but makes the 119 count more honest.

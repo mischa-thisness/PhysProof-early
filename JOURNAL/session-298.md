@@ -109,3 +109,9 @@ catches what human attention doesn't.
 ## Commits
 
 - `461a5863` Refresh stale numeric facts in README.md + docs/SESSION-PROTOCOL.md
+
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

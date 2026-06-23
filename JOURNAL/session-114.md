@@ -80,6 +80,12 @@ Build was clean before bitmap file merge (GUT files verified). GapCorrectnessCom
 - `PhysProof/Physics/GUT/PatiSalam.lean` — 1 sorry eliminated
 - `PhysProof/Physics/GUT/Spin10Model.lean` — stale assert_no_sorry guard removed
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The bitmap proofs complete the GapCorrectnessComputation module — the formal verification that BF programs correctly compute spectral gap detection on encoded spectra. This is the "It from Bit" bridge: a 95-character Brainfuck program can detect whether a quantum field theory has a mass gap, connecting Layer 1 (computation) to Layer 3 (physics). The GUT embedding proofs (inclSM, inclSM_PS, smKernelGenerator) establish that the Standard Model gauge group genuinely embeds into SU(5) and Pati-Salam as group homomorphisms — the algebraic foundation for grand unification.
 

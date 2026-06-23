@@ -230,6 +230,12 @@ The core feature works. The h3 slicing artifact is cosmetic and
 worth fixing in a future session — probably need to slice by the
 full hierarchy or use a line-hash rather than a section-body diff.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Close the two helpers** — `hermiteFunction_agmon_squared` and

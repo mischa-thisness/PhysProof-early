@@ -49,6 +49,12 @@ Bootstrap the full PhysProof project skeleton (Phase 0) and prove initial sorry'
 - `minkowskiMetric_sq_eq_one`: open → done
 - Total: 322 open, 3 done
 
+## In plain language
+In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Prove `adjoint.toFun`** — define T*y via Riesz representation. This unblocks `IsSelfAdjoint.isSymmetric`, `IsSelfAdjoint.isClosed`, and all downstream spectral theory.
 2. **Prove `adjoint.domain_dense`** — show D(T*) is dense (needs closability assumption or weaker statement).

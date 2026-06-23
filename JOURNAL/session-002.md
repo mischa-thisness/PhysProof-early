@@ -26,6 +26,12 @@ Prove `adjoint.toFun` to unblock spectral theory critical path.
 - `adjoint.toFun`: partially resolved — definition correct, linearity sorry'd
 - `adjoint.domain_dense`: still sorry (hard — needs closability theory)
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Prove helper lemma**: `eq_of_inner_eq_on_dense` — if inner(z,x) = inner(w,x) for all x in a dense submodule, then z = w. Proof: inner(z-w, x) = 0 on dense set → z-w ∈ (dense set)⊥ = {0} → z = w.
 2. **Use helper to prove map_add' and map_smul'** in adjoint.toFun

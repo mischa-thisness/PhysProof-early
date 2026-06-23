@@ -276,6 +276,25 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 /* Narrative: primary prose block with subtle left border */
 .detail-narrative { font-size: 10px; line-height: 1.6; color: var(--text); padding: 8px 10px; border-left: 2px solid var(--border3); margin-bottom: 8px; }
 
+/* Plain-Language Gloss (PLG) — shared by the live-feed event card (ppPlainCard)
+   and the node-inspect card (sec_plain). An everyday-objects analogy + a
+   confidence badge whose colour tracks the band (mirrors plg_lib CONFIDENCE_BANDS).
+   Theme-aware: inline metaphor SVGs use stroke="currentColor" + CSS-var accents,
+   so they recolour for light/dark with no JS. docs/PLAIN-LANGUAGE-PROTOCOL.md. */
+.plg-card { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin: 6px 0 8px; padding: 7px 9px; background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--cyan); border-radius: 5px; }
+.plg-svg { flex: 0 0 auto; width: 44px; height: 44px; color: var(--purple); }
+.plg-svg svg { width: 44px; height: 44px; display: block; overflow: visible; }
+.plg-tag { flex: 0 0 auto; font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cyan); }
+.plg-analogy { flex: 1 1 180px; font-size: 10.5px; line-height: 1.55; color: var(--text2); }
+.plg-analogy strong { color: var(--text); font-weight: 600; }
+.plg-analogy code { font-size: 0.9em; }
+.plg-conf { flex: 0 0 auto; font-size: 8.5px; font-weight: 600; padding: 1px 6px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.plg-conf-faithful { color: var(--green); }
+.plg-conf-good { color: var(--cyan); }
+.plg-conf-lossy { color: var(--amber); }
+.plg-conf-mnemonic { color: var(--red); }
+.plg-breaks { flex: 1 1 100%; font-size: 9px; font-style: italic; color: var(--text3); margin-top: 1px; }
+
 /* Description: secondary muted prose */
 .detail-desc { font-size: 10px; line-height: 1.6; color: var(--text2); margin-bottom: 8px; }
 

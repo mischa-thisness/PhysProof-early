@@ -41,6 +41,12 @@ Session 50: broad attack on sorry frontier — retries for GapCorrectness/Compac
 ## Formalization insights
 Schur's Lemma — arguably the most important theorem in representation theory — proved in ~30 lines of Lean4. The key insight: Mathlib already has `Module.End.exists_eigenvalue` for algebraically closed fields, which gives you eigenvalues of endomorphisms for free. The "hard" part of Schur (every intertwining endomorphism over ℂ is scalar) reduces to: get eigenvalue c, show f - c·id has nontrivial kernel, apply the first Schur lemma to conclude f - c·id = 0.
 
+## In plain language
+In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Schur's Lemma is how we decompose representations — it's the tool that tells us the Yang-Mills field has the right number of independent components. The plaquette gauge invariance theorem makes the lattice regularization meaningful. The Stone's theorem lemmas (unitarity of time evolution → self-adjointness of Hamiltonian) are the bridge from dynamics to spectrum. And the finite-dimensional PVM for band gaps is a prototype for the infinite-dimensional spectral measures that define the mass gap.
 

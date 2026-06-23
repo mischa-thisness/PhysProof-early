@@ -23,6 +23,12 @@ Build: clean, 8319 jobs, 0 errors.
 ## Sorry status changes
 No sorry changes — documentation/infrastructure session.
 
+## In plain language
+In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 Focus on AUDIT-ACTIONS.md critical items (C1-C6).
 

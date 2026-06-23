@@ -37,6 +37,12 @@ No proofs to cite.
 
 **(b) The emission infrastructure reveals a design tension:** The live feed is simultaneously a build log (status reporting), a reasoning trace (intelligence exhibition), and a public engagement tool (audience education). These three goals conflict: build logs want completeness, reasoning traces want depth, audience tools want accessibility. The current system optimizes for the first and mandates quotas for the other two, which produces quantity without insight.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The `TimesliceHilbert` Lp refactor directly unblocks the transfer matrix spectral analysis pipeline. The lattice mass gap proof (`lattice_massGap_uniform`) requires eigenvalue analysis of the transfer matrix, which requires `InnerProductSpace` on `TimesliceHilbert`. Once the refactor lands, the entire eigenvalue chain (positivity, Perron-Frobenius gap, continuum limit) becomes accessible. This is infrastructure, not proof, but it's infrastructure that was blocking the critical path.
 

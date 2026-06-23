@@ -32,6 +32,12 @@ Build all computational infrastructure needed to prove `bitmap_nonzero_tail_eq_c
 ## Formalization insights
 The BF program verification exposes a gap between "what cells the program accesses" and "what we can prove about cell access." Phase 6 provably only accesses cells 8-11 (by program structure), but Lean's `bfRun_agreeModInput_noInput` requires FULL tape equality, and `bfRun_tape_far` gives a fuel-based bound that's too conservative. The right abstraction — "pointer stays in [lo, hi]" — isn't formalized. The computational workaround (checking dirty vs clean backgrounds) is pragmatic but doesn't yield a formal proof for all backgrounds.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The bitmap gap detector is the core of the "It from Bit" pipeline: it takes a binary encoding of lattice gauge field configurations and decides whether they exhibit a spectral gap. Proving `bitmap_nonzero_any_tail` (which depends on `bitmap_nonzero_tail_eq_canonical`) establishes that the BF detector is CORRECT for all inputs, not just canonical test cases. This is the formal link between digital computation and the physical mass gap property.
 

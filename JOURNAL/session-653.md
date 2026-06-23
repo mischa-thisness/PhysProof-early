@@ -169,6 +169,12 @@ so the estimate held and the build was tractable in one sitting.
   on `Sym^n` agreeing on generators agree everywhere" — but `span_tprod_eq_top`
   takes `R`, `ι`, `M` as *explicit* arguments; supply them by name.
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 CCR is the algebraic backbone of bosonic free-field second quantization — the

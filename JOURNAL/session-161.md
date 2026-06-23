@@ -39,6 +39,12 @@ Full focus on the two narrowest sorrys: `weighted_stepFun_L2_convergence` (spect
 ## Formalization insights
 The structural proof of `weighted_stepFun_L2_convergence` reveals a tautology hiding inside the problem statement. The weighted sum `∑ ‖f(val_k) - stepFun(f,n)(val_k)‖² * ‖E(I_k)y‖²` IS `‖stepApprox(E, f - stepFun(f,n), n)(y)‖²` by the Pythagorean identity. And `stepApprox(E, f - stepFun(f,n), n) = stepApprox(E,f,n) - stepApprox(E, stepFun(f,n), n)` by linearity. The sum converges to 0 iff the two step approximations converge to the same limit — which is iff `CauchySeq (fun k => stepApprox E f k y)`. The weighted sum formulation looked harder but was actually equivalent. Textbooks state PVM integration convergence via the L2 integral; our formalization shows this is literally the same as CauchySeq in the Hilbert space.
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The CauchySeq for PVM step approximations is the last mathematical domino before the spectral integration pipeline closes. Once proved, the chain completes: stepApprox_convergence → integralBounded → spectral theorem → Stone's theorem → Haag-Kastler axioms → Yang-Mills QFT. The structural reduction this session shows the problem IS about L2 convergence of dyadic step functions against a spectral measure — the mathematical content of quantum measurement precision.
 

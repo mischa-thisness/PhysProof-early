@@ -48,6 +48,12 @@ Scanner: 149 open, 446 done
 ## Files modified
 - `PhysProof/Algebra/LieGroup/CompactSimple.lean` — +68 lines
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The SO(3) simplicity chain (conjugacy → half-turn decomposition → Givens in N → all rotations in N) establishes that SO(3) has no proper normal subgroups. This feeds into the compact simple Lie group classification needed for the GUT phase, where SU(3) simplicity (the QCD gauge group) relies on the same structural arguments at higher rank.
 

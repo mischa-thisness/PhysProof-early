@@ -182,6 +182,12 @@ measurable-f case requires 20th-century measure theory infrastructure
 host yet — and even when it does, the original axiom may need restating
 to avoid the s342-found counterexample.
 
+## In plain language
+In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 If the eigenvalue agent succeeds, integrate + commit. Otherwise, document

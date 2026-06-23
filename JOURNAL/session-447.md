@@ -228,6 +228,12 @@ must reframe its contribution as graph-and-capstone rather than
 first-formalization; §11 needs a 200–300-word PhysLean comparison
 note.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The Yang-Mills pillar paper is the **public face of the mass-gap
 formalization effort.** It does not prove the mass gap (the Clay axiom

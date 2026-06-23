@@ -118,6 +118,12 @@ session 475 starting
 - <svg width="900" height="70" xmlns="http://www.w3.org/2000/svg"><rect width="900" height="70" fill="#0a0d18"/><g transform="translate(20, 35)"><text x
 
 
+## In plain language
+In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 ## What should happen next

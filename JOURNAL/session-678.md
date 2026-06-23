@@ -115,6 +115,12 @@ single forward item is the full graph realization of the n ≤ 4 cone (Bao et al
   targets can leave the gate unsatisfied even after real wins; a genuine
   honest-failing attempt on a marker is the honest way to clear it (heartbeat 390).
 
+## In plain language
+In everyday terms: a region's information is capped by its boundary area, not its volume. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The holographic entropy cone is the discrete, finite-combinatorial toy model for

@@ -123,6 +123,12 @@ hint: `2^K ≥ 1` is needed because omega treats `2^K` as opaque.
 - The naive `rw [show K = (K-1)+1, pow_succ]` cascade described
   above. Worth two attempts to find the `conv_lhs` workaround.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 1. The full toothIter induction for s ≤ K-1 needs an

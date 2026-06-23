@@ -27,6 +27,12 @@ We have 96 proved sorrys. We have a build that passes with 8193 jobs. We have a 
 
 The irony: the *correct* mass gap definition already exists at `SpectralMeasure.lean:181` (using the spectral measure). We built the right tool and then didn't use it in the theorem that matters most. The type system caught every syntax error but couldn't catch a physics error. That's what audits are for.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 This session is about making sure the question is right before we try to answer it. A formally verified proof of a wrong statement is worse than no proof — it gives false confidence. The three bugs in the Wightman axioms mean that even if someone proved `yang_mills_existence_and_mass_gap` as currently stated, it wouldn't prove what Clay and Jaffe-Witten asked for. Fixing the statement — threading `UnboundedOperator` and `SpectralMeasure` through `WightmanTheory` — is the single highest-impact change for the project. It connects every sorry in the spectral theory track (Phases 1A-1E) directly to the theorem statement, making the dependency chain honest.
 

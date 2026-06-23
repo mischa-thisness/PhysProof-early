@@ -126,6 +126,12 @@ Scanner: 126 open, 458 done (+7 net this session)
 - `scripts/deploy-dashboard.sh` — pre-deploy smoke test
 - `CLAUDE.md` — 3 new audit dimensions + known findings
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The SpectralMeasure architecture fix (adding convergence hypothesis to pvmIntegralMap chain) is the most important structural change — it cleanly separates the convergence requirement from the definition, consolidating one sorry at the mathematically honest location (general bounded f convergence). The public API change unblocks SpectralTheorem proofs. SU(2) simplicity feeds into the CompactSimpleLieGroup infrastructure used by the gauge group structure of Yang-Mills. The QuantumInfoBridge being sorry-free means all Lean-QuantumInfo results (SSA, CPTP maps) can now flow into PhysProof's density operator framework.
 

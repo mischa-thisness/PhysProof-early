@@ -44,6 +44,12 @@ Close Adjoint.lean, Spectrum.lean resolventSet_isOpen, Semigroup generator.toFun
 - `set_option maxSynthPendingDepth 8` + `letI IsTopologicalRing` needed for matrix exp instance chain
 - `set_option backward.isDefEq.respectTransparency false` follows Mathlib's MatrixExponential.lean pattern
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Fill Semigroup.lean `domain_dense` (needs Bochner integral approximate identities)
 2. Close the last sorry in Spectrum.lean `spectrum_eq_union` (closed graph theorem gap)

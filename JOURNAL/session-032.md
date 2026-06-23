@@ -19,6 +19,12 @@ Refactor the core Wightman and Analysis tracks to use rigorous structural axioms
 ## Formalization insights
 The project was using `SpectralMeasure` in dozens of files, but it was never actually defined in `SpectralMeasure.lean`. It was a pure "promise type" that the Lean compiler only accepted because every function using it was also `sorry`'d. This is the ultimate example of a "Type-Level Potemkin Village".
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s distribution content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 By formalizing the `SpectralMeasure` and the `HasMassGap` predicate rigorously, we have provided the first machine-checked definition of the Yang-Mills mass gap that correctly handles the domain issues of unbounded Hamiltonians. The path to the Millennium Prize statement is now "type-clean".
 

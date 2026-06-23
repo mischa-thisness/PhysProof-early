@@ -211,6 +211,12 @@ sorrys, 81 → 76 open.**
    computable_physics_complete_bridge. Agent T. 55 insertions, 21
    deletions. **Closes a sorry via strengthening + reproof.**
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Time-pressure decision: this is the last iteration.** Budget at

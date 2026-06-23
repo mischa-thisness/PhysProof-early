@@ -137,6 +137,12 @@ Scanner: 115 open, 366 done (+9 net this session), 40 newly resolved
 - `PhysProof/Foundations/ConstructorTheory/InformationMedium.lean` — +56 lines (no-cloning proved)
 - `PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean` — +66 lines (dominance proved)
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Hille-Yosida forward being sorry-free means we now have a complete proof that contraction semigroup generators have (0,∞) in their resolvent set with the resolvent bound — the analytical backbone of semigroup theory that underlies Stone's theorem. The `StonesTheorem` surjectivity progress directly advances the U(t)=exp(-iHt) ↔ H self-adjoint correspondence needed for quantum dynamics. The `TuringComplete` dispatch infrastructure is the simulation engine connecting BF programs to spectral gap detection — closing the "It from Bit" loop. Solomonoff dominance and quantum no-cloning complete two foundational pillars of the information bridge.
 

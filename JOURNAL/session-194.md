@@ -155,6 +155,12 @@ tracks: (a) the .sorry-db source scan counts `sorry` tokens in .lean files, and
 Bridge-close patterns reduce (a) without affecting (b). Both metrics matter —
 dashboards watch (a), proof chains watch (b).
 
+## In plain language
+In everyday terms: prefix-free codes obey Kraft's inequality — code lengths must leave room. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The spectral theorem cluster is the mathematical backbone connecting QFT Hamiltonians
 to observable mass gaps. `norm_integralBounded_le` is a structural norm bound on

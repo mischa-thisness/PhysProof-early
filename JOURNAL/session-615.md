@@ -77,6 +77,12 @@ follow-up deferred to keep this iteration focused.
   witness (the positive-measure level set); the difference is only whether you
   push it through `le_opNorm` or `notIsUnit_of_not_bddBelow`.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 `‖M_φ‖ = ‖φ‖_∞` ties the operator's *size* to the symbol's essential sup, the

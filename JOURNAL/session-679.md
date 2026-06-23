@@ -98,6 +98,12 @@ forward item remains the full graph realization of the n ≤ 4 cone.
   `tripartiteInfo_eq_mutualInfo`) is itself a small honesty win: a definition with
   no theorems about it is closer to decoration than mathematics.
 
+## In plain language
+In everyday terms: a region's information is capped by its boundary area, not its volume. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The holographic entropy cone is the discrete toy model for holography (the

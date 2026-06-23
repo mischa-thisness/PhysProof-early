@@ -131,5 +131,11 @@ Scanner: 108 open, 308 done (+5 net)
 - `PhysProof/Targets/YangMillsMassGap.lean` — +1 (downstream fix)
 - `PhysProof/Physics/CondensedMatter/BandGap.lean` — +2 (downstream fix)
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The FockSpace creation/annihilation definitions (4 def-sorrys eliminated) directly reduce axiom contagion to the free field theory pipeline — Phase 4 depends on these operators for field construction. The `it_from_bit_bridge` being fully proved (modulo SpectralMeasureSupportsSpectrum) strengthens the Wheeler "It from Bit" connection: if a self-adjoint operator has a mass gap, a BF program can detect it computationally. The noncomputable audit ensures the computation track stays pure — the Lean kernel checking the Yang-Mills statement IS itself a Layer 1 computation, and we now enforce that automatically.

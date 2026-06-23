@@ -117,5 +117,11 @@ Scanner: 108 open, 308 done (unchanged from session 085)
 - 2 `.lean` files — `@audit` tags added for True placeholders
 - 1 `.lean` file — `open Classical` scope narrowed
 
+## In plain language
+In everyday terms: prefix-free codes obey Kraft's inequality — code lengths must leave room. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The project claims physics emerges from computation (Wheeler's "It from Bit"). Having a third of definitions incorrectly labeled as noncomputable undermined that thesis at the code level. Now the computation track (Layer 1) is verified clean, the information bridge (Layer 2) is 53% leaner, and the boundary between computable and noncomputable is honest. The Lean kernel checking `yang_mills_existence_and_mass_gap` IS itself a computation — and the code now reflects that.

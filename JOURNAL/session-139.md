@@ -28,6 +28,12 @@ Build: clean, 8319 jobs, 0 errors, all linting passed (including 2 new linters).
 No sorry status changes this session — focus was on tooling/audit infrastructure.
 Scanner: 134 open, 501 done
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next (from AUDIT-ACTIONS.md)
 1. **C1**: Prove `adjoint` definition — unblocks 34 downstream declarations
 2. **C5**: Fix smoothness True placeholders in `Representations`, `Connection`, `Curvature`

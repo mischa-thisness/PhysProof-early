@@ -70,6 +70,12 @@ The `equivOfCardEq` opacity reveals a deep issue in formalized linear algebra. M
 **(b) What was surprising:**
 The sorry decomposition revealed that `computableEigenvalues_agree` is blocked not by one hard proof but by two independent infrastructure gaps at different levels: one mathematical (Sylvester) and one foundational (choice opacity). Neither can be worked around without upstream changes. This is the formalization equivalent of discovering that a "simple" theorem actually requires two independent lemmas from different mathematical subdisciplines — something a textbook proof would hide with a handwave.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The spectral pipeline advances (weighted L2 convergence + Pythagorean proof) directly serve the Yang-Mills mass gap. The chain: `weighted_stepFun_L2_convergence` → `stepApprox_convergence` → `integralBounded` → spectral theorem for unbounded operators → Stone's theorem → unitary group → Wightman axioms → Haag-Kastler → Yang-Mills QFT formulation → mass gap. Each sorry we narrow in this pipeline brings the formal mass gap statement one step closer to having all its dependencies proved. The Pythagorean identity at the heart of `cauchySeq_stepApprox_measurable_fixed` is literally the mathematical content of "quantum measurements become more precise with finer instruments" — the measurement theory that underpins the spectral gap.
 

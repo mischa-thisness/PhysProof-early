@@ -122,6 +122,12 @@ dynamic) → Tetrahedron.
   (tetrahedron) — so ~4 sessions for the second family, slightly
   longer because it included the cleanup iteration.
 
+## In plain language
+In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Third Triangle family.** Candidates:

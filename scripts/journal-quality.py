@@ -31,6 +31,12 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    import plg_lib
+except ImportError:
+    plg_lib = None
+
 # Template placeholder patterns (from session_helpers.py + TEMPLATE.md)
 PLACEHOLDER_PATTERNS = [
     r'\(Edit with',
@@ -71,6 +77,7 @@ REQUIRED_SLOTS = [
     ['Difficulty calibration'],
     ['Literature'],
     ['Formalization insights'],
+    ['In plain language'],
     ['How this connects'],
     ['What should happen next'],
     ['Sorry status changes'],
@@ -393,15 +400,45 @@ def diagnose(result):
     return gaps
 
 
+def plg_check(filepath):
+    """Validate the journal's '## In plain language' Plain-Language Gloss.
+
+    Returns (ok: bool, reasons: list[str]). Uses the shared plg_lib rule so the
+    confidence-presence requirement never drifts from the other surfaces. A
+    missing section is its own reason (the required-slot coverage already flags
+    absence; this also names it for --diagnose and the --plg-gate exit path).
+    """
+    if plg_lib is None:
+        return True, []  # library unavailable — don't manufacture a failure
+    content = Path(filepath).read_text(errors='replace')
+    sections = extract_sections(content)
+    body = None
+    for head, txt in sections.items():
+        if plg_lib.JOURNAL_HEADING.lower() in head.lower():
+            body = txt
+            break
+    if body is None:
+        return False, ["no '## In plain language' section"]
+    plg = plg_lib.parse_journal_plg(body)
+    return plg_lib.validate_plg(plg)
+
+
 def format_diagnosis(result):
     """Format the --diagnose output for a single journal."""
     name = Path(result['file']).name
+    ok_plg, plg_reasons = plg_check(result['file'])
+    plg_line = None
+    if not ok_plg:
+        plg_line = "    • In plain language (PLG): " + "; ".join(plg_reasons)
     gaps = diagnose(result)
-    if not gaps:
+    if not gaps and plg_line is None:
         return f"  {name}: {result.get('total_score', 0)}/100 — clean, no gaps. ✓"
+    n_issues = len(gaps) + (1 if plg_line else 0)
     lines = [f"  {name}: {result['total_score']}/100 ({result['grade']}) — "
-             f"{len(gaps)} dimension(s) short of max:"]
+             f"{n_issues} item(s) short of max:"]
     lines += [f"    • {g}" for g in gaps]
+    if plg_line:
+        lines.append(plg_line)
     return '\n'.join(lines)
 
 
@@ -414,10 +451,39 @@ def main():
     parser.add_argument('--json', action='store_true', help='JSON output')
     parser.add_argument('--diagnose', action='store_true',
                         help='Print actionable per-dimension gaps + fix hints')
+    parser.add_argument('--plg-gate', action='store_true',
+                        help='Exit 1 if the latest (or given) journal lacks a valid '
+                             'Plain-Language Gloss. For make integrity / CI; the '
+                             'autonomous close-out path stays warn-loud, not blocking.')
     parser.add_argument('--threshold', type=int, default=40, help='Warn below this score')
     args = parser.parse_args()
 
     journal_dir = PROJECT_ROOT / "JOURNAL"
+
+    # --plg-gate: HARD gate for the integrity battery. Validates the In-plain-
+    # language Plain-Language Gloss on the target journal (latest non-excluded
+    # if no file given). Skips banner-marked corrupt/missing stubs.
+    if args.plg_gate:
+        if args.file:
+            target = args.file
+        else:
+            journals = sorted(journal_dir.glob('session-*.md'), key=_session_key)
+            target = None
+            for j in reversed(journals):
+                if not score_journal(j).get('excluded'):
+                    target = str(j)
+                    break
+        if target is None:
+            print("  PLG gate: no non-excluded journal to check")
+            return
+        ok, reasons = plg_check(target)
+        if ok:
+            print(f"  PLG gate: {Path(target).name} — valid Plain-Language Gloss ✓")
+            return
+        print(f"  PLG gate FAILED: {Path(target).name} — " + "; ".join(reasons))
+        print("  Add/fix the '## In plain language' section "
+              "(analogy + 'Analogy confidence: N/100'); see docs/PLAIN-LANGUAGE-PROTOCOL.md")
+        sys.exit(1)
 
     # --diagnose: actionable gap report. With a file, diagnose that file;
     # without, diagnose the most-recent non-excluded journal.

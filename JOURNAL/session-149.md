@@ -76,6 +76,12 @@ Capitalize on session 148's infrastructure (scalarPVMMeasure) by attacking the n
 
 Scanner: 120 open (-3), 520 done (+5)
 
+## In plain language
+In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Prove `norm_sq_truncIntegral_diff`** (SpectralMeasure.lean, easy) — pure complex arithmetic from `inner_truncIntegrals_eq` (proved this session). Unblocks `cauchySeq_truncIntegrals`.
 2. **Prove `cauchySeq_truncIntegrals`** (SpectralMeasure.lean, easy-medium) — monotone bounded sequence from `norm_sq_truncIntegral_diff`. Unblocks 6 downstream.

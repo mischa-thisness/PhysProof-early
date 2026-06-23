@@ -41,6 +41,12 @@ Lean comment-nesting trap with concrete counterexample, fix recipe
   audit-discipline is what keeps the housekeeping iterations from
   expanding into churn.
 
+## In plain language
+In everyday terms: the universe contracts to a bounce and re-expands across aeons. (Auto-drafted from this journal’s cosmology content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **General PL-to-2-layer encoding for `relu_squaring_of_yarotsky`** —

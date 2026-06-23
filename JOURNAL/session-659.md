@@ -90,6 +90,12 @@ treating a genuinely multi-session/structural blocker as a single-iteration targ
 wants a checkmark. Naming the two gaps precisely (one a decision, one calculus-blocked) is the
 defense against both errors.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The mass gap is a spectral statement about `P₀`'s measure `E`. Every CPT / vacuum / one-particle-space
 argument that touches the gap needs `E` to talk to the symmetry group `U(g)` — exactly the connection

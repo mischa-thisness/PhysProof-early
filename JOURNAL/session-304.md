@@ -19,3 +19,9 @@ at minimum useful scope per iteration.
 ## Commits
 
 - `489b80f6` session-303.svg: fix self-introduced warnings
+
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

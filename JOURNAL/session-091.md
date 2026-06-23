@@ -94,6 +94,12 @@ Scanner: ~126 open (pending rescan after make end)
 - `PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean` — vacuous existential fix (211 lines)
 - `PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean` — 2 stale guards commented out
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The ComputableAnalysis module addresses whether Δ (the Yang-Mills mass gap) is a computable number. This session proved the key bridge theorems:
 

@@ -168,6 +168,12 @@ living in `Foundations/Awareness/` territory: A3 (HonestlyClassifies) at
 file granularity. That this is possible without a new theory is itself a
 small confirmation of the framework's structural fitness.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The audit's primary mass-gap connection is **prioritisation**, not
 proof: which files would gain the most from a session's effort, ranked by

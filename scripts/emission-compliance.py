@@ -86,6 +86,13 @@ AUTO_TELEMETRY_TYPES = {
     'pipeline_step', 'lakebuild',
 }
 
+# Cognitive / result events that should carry a Plain-Language Gloss (an
+# everyday-objects analogy). Mirrors PLG_REQUIRED_TYPES in emission-schema.py.
+# docs/PLAIN-LANGUAGE-PROTOCOL.md.
+PLG_REQUIRED_TYPES = {
+    'proved', 'milestone', 'discovery', 'insight', 'connection', 'counterexample',
+}
+
 # Session 614: decoration. Auto-celebration / briefing SVG strips route to
 # `figure` (see emit.sh). They are real feed content but NOT cognition —
 # excluded from the cognitive denominator and never counted as manual.
@@ -220,6 +227,10 @@ def parse_session_events(activity_path, session_idx=None):
                 'message': message,
                 'msg_len': len(message),
                 'has_svg': has_svg,
+                # Plain-Language Gloss present: emit.sh folds the analogy into
+                # the log line as "<formal> || <analogy>" (or it rode in via the
+                # || message shorthand). docs/PLAIN-LANGUAGE-PROTOCOL.md.
+                'has_plg': '||' in message,
                 'is_retro': is_retro,
                 'is_axle': is_axle,
                 'is_watchdog': is_watchdog(event_type, target, message),
@@ -322,7 +333,16 @@ def compute_compliance(events):
     # Session 614 richness signals: a feed of 15 one-word `note` stubs must
     # not out-score 8 deep discoveries. Diversity and richness make that real.
     distinct_cognitive_types = len({e['type'] for e in manual_primary})
-    rich_count = len([e for e in manual if e.get('msg_len', 0) > RICH_MSG_CHARS])
+    # A Plain-Language Gloss adds real substance even in a short message, so a
+    # PLG-bearing event counts as rich regardless of length.
+    rich_count = len([e for e in manual
+                      if e.get('msg_len', 0) > RICH_MSG_CHARS or e.get('has_plg')])
+
+    # Plain-Language Gloss coverage among required cognitive/result types.
+    plg_required = [e for e in manual if e['type'] in PLG_REQUIRED_TYPES]
+    plg_covered = [e for e in plg_required if e.get('has_plg')]
+    plg_missing_evts = [e for e in plg_required if not e.get('has_plg')]
+    plg_coverage = (len(plg_covered) / len(plg_required)) if plg_required else 1.0
 
     # Score: 0-100, rebalanced session 614 to reward VOLUME + RICHNESS +
     # DIVERSITY rather than saturate at ~10 events.
@@ -369,6 +389,10 @@ def compute_compliance(events):
         'thinking_events': thinking_count,
         'distinct_cognitive_types': distinct_cognitive_types,
         'rich_events': rich_count,
+        'plg_required': len(plg_required),
+        'plg_covered': len(plg_covered),
+        'plg_missing': len(plg_missing_evts),
+        'plg_coverage': round(plg_coverage, 3),
         'svg_count': svg_count,
         'build_events': len(build_events),
         'session_events': len(session_events),
@@ -538,6 +562,10 @@ def main():
     parser.add_argument('--json', action='store_true', help='Machine-readable output')
     parser.add_argument('--record', type=int, default=None, metavar='N',
                         help='Record compliance for session N')
+    parser.add_argument('--plg-gate', action='store_true',
+                        help='Exit 1 if any cognitive/result event this session '
+                             'lacks a Plain-Language Gloss. For make integrity; the '
+                             'close-out summary stays advisory (never deadlocks the loop).')
     args = parser.parse_args()
 
     if args.history:
@@ -553,6 +581,18 @@ def main():
 
     last_session = sessions[-1]
     compliance = compute_compliance(last_session['events'])
+
+    if args.plg_gate:
+        c = compliance
+        if c.get('plg_missing', 0) == 0:
+            print(f"  PLG gate: {c.get('plg_covered', 0)}/{c.get('plg_required', 0)} "
+                  f"cognitive/result events carry a plain-language analogy ✓")
+            return
+        print(f"  PLG gate FAILED: {c['plg_missing']} of {c['plg_required']} "
+              f"cognitive/result events shipped without a plain-language analogy.")
+        print("  Emit cognitive events with --plg \"<everyday metaphor>\" --plg-conf N "
+              "(or '<formal> || <analogy>'); see docs/PLAIN-LANGUAGE-PROTOCOL.md")
+        sys.exit(1)
 
     if args.record is not None:
         record_session(compliance, args.record)
@@ -572,9 +612,13 @@ def main():
         floor_flag = ""
         if ratio < COGNITIVE_RATIO_FLOOR:
             floor_flag = f" ⚠ ratio {ratio:.0%} < {COGNITIVE_RATIO_FLOOR:.0%} floor"
+        plg_flag = ""
+        if c.get('plg_required', 0) and c.get('plg_missing', 0):
+            plg_flag = (f" ⚠ {c['plg_missing']}/{c['plg_required']} cognitive events "
+                        f"missing a plain-language analogy")
         print(f"  Emission: {c['activity_score']}/100 ({c['grade']}) | "
               f"ratio {ratio:.0%} | {c['manual_activity']} activity, "
-              f"{c['thinking_events']} thinking, {c['svg_count']} SVG{gap_str}{floor_flag}")
+              f"{c['thinking_events']} thinking, {c['svg_count']} SVG{gap_str}{floor_flag}{plg_flag}")
         return
 
     if args.json:

@@ -123,6 +123,12 @@ rather than work-not-yet-done. The line accounting flips: a sorry is
 1 line of dishonest content, an axiom-discharge is 75 lines of honest
 admission. Lean rewards the second framing structurally.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Courant-Fischer min-max is the spectral-theory backbone for
 finite-dimensional truncations of operators. In the Yang-Mills attack

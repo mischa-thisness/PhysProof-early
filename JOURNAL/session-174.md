@@ -42,6 +42,12 @@ Build: clean (8344 jobs, 0 errors, 6/6 linters). Sorry scan: 119 open (+3 infras
 
 Scanner: 119 open, 557 done (was 116/557 -- +3 new infrastructure sorrys)
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Close TimesliceHilbert sorry'd instances via Lp bridge (80-120 lines each, uses ScalarField.lean pattern)
 2. Prove transferMatrix is ContinuousLinearMap (prerequisite for 6 spectral sorrys)

@@ -157,6 +157,12 @@ finite measures are auto-locally-finite, so a single
   measure formulation is parallel; uniqueness in Rudin §6.19
   matches the construction's regular-measure restriction.
 
+## In plain language
+In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - **Cybenko application: when do we plug `signed_riesz_nonzero_measure`

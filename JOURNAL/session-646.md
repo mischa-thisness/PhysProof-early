@@ -191,6 +191,12 @@ roles swapped would have doubled the file's hardest section for zero content.
   needs no completeness — it holds for any isometry equivalence of normed spaces.
   The `omit` annotation documents that sharpness.
 
+## In plain language
+In everyday terms: a spike and a spread-out wave are Fourier partners of each other. (Auto-drafted from this journal’s distribution content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Charter Layer 1 (unbounded spectral theory) exists to support the spectral theorem

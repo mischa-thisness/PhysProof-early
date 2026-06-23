@@ -93,3 +93,9 @@ pin them, or write a script that compares them.
 ## Commits
 
 - `81737ab5` CLAUDE.md: refresh benchmark counts (163→176, 53→51, s273→s294)
+
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

@@ -54,6 +54,12 @@ No sorry status changes this session.
 - `PhysProof/Physics/CondensedMatter/BandGap.lean` — 1 fix (metadata)
 - `PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean` — build optimization (~130 lines changed)
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The GapCorrectnessComputation file proves that the BF gap detector program correctly computes whether a finite spectrum has a gap. Build time optimization means faster iteration on the It from Bit chain — the computation track that grounds the mass gap in information theory.
 

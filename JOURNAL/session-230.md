@@ -30,3 +30,9 @@ sessions 222-227.
 
 The autonomous loop did what it was asked to do. The work is committed,
 the dashboard is live, the next session has a clear handoff.
+
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

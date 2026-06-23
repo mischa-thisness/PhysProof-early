@@ -53,3 +53,9 @@ pass the upgraded validator cleanly.
 ## Commits
 
 - `e8ea2f33` session-296.svg: final remaining warning cleared
+
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

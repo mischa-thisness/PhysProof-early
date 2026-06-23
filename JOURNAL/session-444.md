@@ -41,3 +41,9 @@ User invoked `make loop-end` after 6 iterations. Final state:
 - Open count: **2 attackable + 3 stuck (paper-§8 permanent)**
 - All 21 conditional-form capstones now have honest unconditional companions
 - 0 silent contagion · 0 silent axiom-discharge · build green throughout
+
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

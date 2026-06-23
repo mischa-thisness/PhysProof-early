@@ -70,6 +70,12 @@ the target point generalized from `(0,y)` to `(a,b)`. One `SetLike.mem_coe` fix.
   discrete `Σ λₖ²|xₖ|²`), self-adjoint, and the unique self-adjoint extension of the
   operator on a core.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the bigger picture
 
 This builds the concrete operator the whole s588→s596 arc has pointed at. `D̄` (the

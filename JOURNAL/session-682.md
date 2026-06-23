@@ -97,6 +97,12 @@ this session's run meet at GHZ.
   unused-tactic linter, it means `simp` already closed some cases — prefer an
   algebraic derivation, or accept that the entrywise route is non-uniform.
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The GHZ all-versus-nothing identity is the most extreme statement of

@@ -106,6 +106,12 @@ instance bookkeeping.
 - `integral_scalarPVMMeasure_parallelogram`: rated EASY, actually MEDIUM — the real-smul cleanup hit the s665 `Module`-vs-`Algebra` instance diamond, three failed finishers before `two_smul`.
 - `offDiagIntegral_add_of_bounded`: rated TRIVIAL, actually TRIVIAL — eight uniform applications of B1, `.aestronglyMeasurable` covering all four measures.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 `scalarPVMMeasure` and the off-diagonal functional calculus are charter Layer 1

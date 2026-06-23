@@ -128,6 +128,12 @@ held; landing the heavy lemma after didn't surprise. Iter-7's
     `ContinuousMap.zero_apply`, `ContinuousMap.smul_apply` (for
     the pointwise-scalar-action equalities `(c • f) x = c * f x`).
 
+## In plain language
+In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - **The splitting lemma for additivity.** For `0 ≤ h ≤ f + g` (with

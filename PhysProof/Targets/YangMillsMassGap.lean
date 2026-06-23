@@ -178,6 +178,23 @@ principal obstruction remains non-perturbative control of the renormalization gr
 in the continuum limit.
 -/
 
+/- PLAIN
+Picture a staircase whose bottom step floats a fixed height above the floor: you cannot rise just a tiny bit, because the smallest possible move already costs that whole **gap**. A Yang-Mills mass gap says exactly this about the strong nuclear force's quantum field — its lightest real particle (a "glueball") costs a minimum, strictly positive amount of energy, with nothing allowed in the empty space just above the vacuum. That floor-to-first-step gap is why the strong force reaches only across a nucleus and then stops, and why you never catch a single quark on its own: pulling two apart costs ever more energy, so they stay locked together, and that locked-up energy is most of the mass of every proton and neutron — most of the mass of ordinary matter. Proving the gap exists (not just assuming it) is the million-dollar problem this file states.
+confidence: 80
+breaks: the staircase suggests a whole ladder of evenly spaced steps, but the theorem only guarantees the FIRST gap above the vacuum — it says nothing about the spacing of the higher spectrum.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="68" x2="70" y2="68" stroke="var(--text2)"/>
+  <line x1="22" y1="44" x2="62" y2="44" stroke="var(--green)" stroke-width="2.6"/>
+  <line x1="26" y1="32" x2="58" y2="32" stroke="var(--text2)"/>
+  <line x1="26" y1="23" x2="58" y2="23" stroke="var(--text2)"/>
+  <g stroke="var(--green)">
+    <line x1="14" y1="67" x2="14" y2="45"/>
+    <path d="M11 49 l3 -4 l3 4"/>
+    <path d="M11 63 l3 4 l3 -4"/>
+  </g>
+</svg>
+-/
+
 import Mathlib
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader

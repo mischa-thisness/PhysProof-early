@@ -39,6 +39,12 @@ The standard Hilbert-Polya argument in textbooks says: "if the Berry-Keating ope
 
 In other words: the Berry-Keating conjecture as typically stated ("there exists a self-adjoint operator whose eigenvalues are the zeta zeros") silently assumes a specific encoding (`s = 1/2 + it`) that makes the bridge to RH trivial. Without that encoding being part of the structure, the bridge doesn't close. Formalization forces you to notice this.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Indirectly -- the `spectralBridge` analysis reveals a pattern that may affect other "bridge" theorems in the codebase: when a structure encodes a correspondence between objects A and B, the direction of the encoding matters. The `ItFromBit` bridge (mass gap -> BF output) may have similar directional dependencies worth auditing.
 

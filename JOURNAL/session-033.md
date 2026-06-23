@@ -39,6 +39,12 @@ Previous session (032, Gemini 3.1 Pro) recommended targeting Phase 2 Geometry an
 ## Formalization insights
 A `sorry` in a Prop definition is fundamentally different from a `sorry` in a function body. When you write `def IsSelfDualBundle ... : Prop := sorry`, the definition is an UNKNOWN proposition — downstream code can't reason about it at all, can't unfold it, can't prove anything about it. It's a logical black hole. But when you write `def IsSelfDualBundle ... : Prop := hodgeStar F = F` where `hodgeStar` is sorry'd, the PROPOSITION has real mathematical content — you know what self-duality MEANS even if the Hodge star isn't computed yet. This distinction let us prove `selfDual_is_yangMills` for real: the proof works by rewriting `*F -> F` (from self-duality) and applying the Bianchi identity. The Hodge star is never computed — we only need its TYPE.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The Wilson plaquette action and plaquette holonomy are the foundation of lattice gauge theory — the primary non-perturbative approach to the Yang-Mills mass gap. By defining `plaquetteHolonomy` as the ordered product of group elements around a square face, and `wilsonAction` as the sum of traces of these holonomies, we've formalized the lattice regularization of Yang-Mills theory. The continuum limit of this action IS the Yang-Mills action `S[A] = int Tr(F wedge *F)`, and the mass gap on the lattice (spectral gap of the transfer matrix) is expected to survive this limit. Meanwhile, the Curvature.lean definitions formalize the CONTINUUM side: the field strength F, the Yang-Mills equation D_A(*F) = 0, and the self-duality condition. These two sides must eventually meet.
 

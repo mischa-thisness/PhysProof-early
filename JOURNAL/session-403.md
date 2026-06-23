@@ -97,6 +97,12 @@ audit itself (17 min). Calibration on target.
 - Stone, M.H. (1932). On one-parameter unitary groups in Hilbert
   space. *Annals of Mathematics*, 33(3), 643-648.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - The remaining 25 L2 axioms still use legacy "Mathlib referent"

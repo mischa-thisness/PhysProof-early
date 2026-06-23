@@ -68,3 +68,9 @@ only via `Claude.Nature.md` live-sync.
 
 - `d386dd75` session-299.svg: consolidate run-panel layouts to single-line to pass stricter validator
 - `0fac978f` Heartbeat 83: the loop's second hour + session-298.svg polish
+
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

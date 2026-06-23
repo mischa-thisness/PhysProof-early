@@ -28,6 +28,12 @@ The main theorem follows from `plv_prepend prog []` with `plv [] = some ([], [])
 ## Formalization insights
 Lean4's `rw` tactic is VERY sensitive to how product types are destructured. `Option.map (fun x => match x with | (a, b) => ...) y` and `Option.map (fun x => (... x.fst, x.snd)) y` are the SAME FUNCTION extensionally, but `rw` treats them as different. The fix is `simp only [List.cons_append]` which normalizes `(mk :: prog) ++ is'` to `mk :: (prog ++ is')`, collapsing the syntactic gap. This extensionality trap consumed 60% of the session's time.
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The Brainfuck parser roundtrip theorem is the first link in the "It from Bit" chain: BF syntax → interpreter → gap detector → correctness → undecidability bridge → mass gap. If a spectral gap exists, a BF program can detect it. Today we proved that the program's textual representation faithfully encodes its AST — the "bit" (the string) and the "it" (the AST) are in perfect correspondence. No information is lost in translation.
 

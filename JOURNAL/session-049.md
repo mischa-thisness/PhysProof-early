@@ -31,6 +31,12 @@ CompactSimple (SU/SO), Schrödinger, and GapCorrectness all hit API 500s — bot
 ## Formalization insights
 The Fenchel-Moreau theorem (Legendre transform involutivity) took three sessions to prove. Session 045 proved the main body by `le_antisymm` but left two auxiliary lemmas. Session 048 tried and failed (API error). Session 049 finally proved both: `legendreTransform_bddAbove` uses supercoercivity of the Lagrangian (physically: kinetic energy grows faster than any linear momentum), and `exists_subgradient` uses the Hahn-Banach theorem to separate a point from the strict epigraph of a convex function. Three sessions, three different mathematical techniques (order theory, analysis, functional analysis), one theorem about classical mechanics.
 
+## In plain language
+In everyday terms: a spike and a spread-out wave are Fourier partners of each other. (Auto-drafted from this journal’s distribution content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The Legendre transform connects Lagrangian and Hamiltonian mechanics — it's how you go from the Yang-Mills action S[A] to the Hamiltonian H that appears in the mass gap condition σ(H) = {0} ∪ [Δ,∞). The plaquette gauge transformation theorem strengthens the lattice strategy — gauge invariance of the Wilson action is what makes the lattice regularization physically meaningful. And the OS reconstruction definitions (HilbertSpace, timeSemigroup, Hamiltonian) are the scaffolding for the Euclidean strategy.
 

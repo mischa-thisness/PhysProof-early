@@ -149,6 +149,12 @@ Scanner: 131 open, 451 done (+13 net this session)
 - `PhysProof/Foundations/Metatheory/VExpr.lean` (+11, -5)
 - `PhysProof/Foundations/Probability/MartinLofRandomness.lean` (+80, -27)
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Semigroup.lean being sorry-free means the full C₀-semigroup + Hille-Yosida + Lumer-Phillips chain is now complete. This is a prerequisite for Stone's theorem (U(t) = e^{-iHt}), which provides the time evolution operator needed by the Wightman axioms. SO(3) simplicity being complete means the compact simple Lie group infrastructure is ready for SU(n) and SO(n) instances, which feed into the gauge group structure of Yang-Mills theory. The BF execution traces strengthen the "It from Bit" computation track. The SpectralMeasure architectural findings clarify the exact fix needed to unblock the remaining critical path: pvmIntegralMap → spectral theorem → Stone's theorem → Wightman axioms → mass gap.
 

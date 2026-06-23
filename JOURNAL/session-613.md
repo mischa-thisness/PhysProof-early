@@ -153,6 +153,12 @@ WebSearch (per the citation directive) grounded the four channels in current wor
   `Set.Icc 1 1000` (instrumental upper edge documented) rather than `Set.Ici`, to
   stay inside the bound-widening checker's rational-literal rule.
 
+## In plain language
+In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Indirectly but structurally. The honesty discipline exercised here — *name the gap

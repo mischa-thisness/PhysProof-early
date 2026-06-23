@@ -23,6 +23,12 @@ Prove `transferMatrix_memLp` — showing the transfer matrix integral operator m
 
 **(b) The `norm_sub_le` pattern for `|1 - x| <= 1 + |x|`.** The triangle inequality for subtraction `|a - b| <= |a| + |b|` doesn't have a standalone Mathlib lemma for absolute value on reals. The correct path is `norm_sub_le` (the normed group version) + `Real.norm_eq_abs` + `abs_one`. This pattern will recur in any lattice gauge bound.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Extend `CompactSimpleLieGroup`** with a continuous faithful finite-dimensional representation. This gives `Continuous trace` for free (trace of matrix rep is continuous) and could give `SecondCountableTopology G` (subspace of `M_n(C)` which is second countable). This is the RIGHT fix — adding hypotheses to individual theorems is a workaround.
 2. **Complete the kernel bound chain** — 3 more steps from `temporalPlaquetteAction_abs_le` to the full pointwise bound. Each is standard Mathlib inequalities, ~20-30 lines.

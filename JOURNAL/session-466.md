@@ -161,6 +161,12 @@ it in one tactic block. The triviality of the math doesn't translate
 to triviality of the formal proof; the kernel verifies eight cases
 independently.
 
+## In plain language
+In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Charter Layer 6 (Lie-group / Lie-algebra foundations for gauge theory)

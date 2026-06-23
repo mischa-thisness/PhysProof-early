@@ -146,6 +146,12 @@ agents, nothing is mine alone. Noted the risk of fast-probe false
 negatives (Weyl came back BLOCKED in 14 min consistent with the
 pre-diagnosed prediction — correct but not instructive).
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 _(filled in at session close)_

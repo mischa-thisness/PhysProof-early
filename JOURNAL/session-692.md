@@ -102,6 +102,12 @@ goal), proving it load-bearing, not decorative. The Pan et al. (2000) `M = 2.83`
 measurement is now validated against a `[0,4]` interval whose upper endpoint is
 a kernel-checked operator norm.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Indirect but real: the in-house nonlocality chain (Pauli → CHSH/Tsirelson →

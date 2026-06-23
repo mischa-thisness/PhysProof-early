@@ -36,6 +36,12 @@ All 17 checks ran at session start:
 
 Scanner: 124 open, 460 done (+2 net this session)
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Expose `integralBounded`'s internal hconv** — THE critical path blocker. Either add a public accessor or restructure so `norm_integralBounded_le` can use `norm_pvmIntegralMap_le` directly.
 2. **SU(n) simplicity for n>=3** — Block embedding strategy using SU(2) (proved) as base case. ~200-400 lines. Mislabeled as trivial, corrected to hard in sorry-db.

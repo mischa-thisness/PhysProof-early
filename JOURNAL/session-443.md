@@ -72,6 +72,12 @@ The faithful embedding is `id`. The volume is the constant `0`.
   the 2-point function, witnessing non-trivial Wightman QFT.
   Clay-grade content; needs genuine YM Euclidean measure.
 
+## In plain language
+In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Try the Taylor-2 bound.** Adapt the s442 helper-extraction

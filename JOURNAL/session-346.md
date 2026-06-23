@@ -205,6 +205,12 @@ The campaign produced 12+ retirement plan docs in `.planning/`:
 4. **Multiple-stream Connection.lean edits need explicit region
    separation** (iters 18-20).
 
+## In plain language
+In everyday terms: prefix-free codes obey Kraft's inequality — code lengths must leave room. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The campaign doesn't directly retire any Yang-Mills mass-gap axiom

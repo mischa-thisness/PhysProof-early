@@ -40,6 +40,12 @@ Total: 169 -> 158 open, 2 -> 13 done
 ## Formalization insights
 - Typeclass diamond fix: when `[NormedAddCommGroup gAlg]` and `[LieRing gAlg]` conflict, replace the `LieRing` with an explicit function parameter. This keeps `NormedAddCommGroup` as the sole source of `+`, `-`, `neg` operations, and the Lie bracket becomes a plain function. For concrete types (like `ℝ`), pass `⁅·, ·⁆` from the `LieRing` instance; for proofs, pass axioms (like `bracket_skew`) as explicit hypotheses.
 
+## In plain language
+In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Target Semigroup.lean generator definition's inner sorrys (zero_mem', the 0 <= t subtype proof)
 2. Look at resolventSet_isOpen remaining sorrys in Spectrum.lean (degenerate case at line 558)

@@ -58,6 +58,12 @@ N/A — maintenance session, no new theorems.
 
 **(c) The `NNReal` constructor change reveals a Lean 4 design tension.** Anonymous constructors `\<a, h\>` and named constructors `NNReal.mk a h` should be definitionally equal, but Lean 4.30's kernel changes mean they don't always unify for pattern matching in `rw`/`simp`. This forced us into `norm_cast` and `change` workarounds. The lesson: prefer `norm_cast` over explicit constructor rewrites for robustness across Lean versions.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Indirectly but critically. The Lean toolchain is the substrate on which the mass gap proof runs. Falling behind on toolchain versions means falling behind on Mathlib lemmas — and Mathlib is where the real infrastructure lives (spectral theory, measure theory, operator algebras). Staying current means new Mathlib lemmas are available for the next sorry attack. The 1,189 Mathlib commits we absorbed include improvements to `CFC`, spectral theory, and operator algebras that directly serve the Yang-Mills pipeline.
 

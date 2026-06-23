@@ -51,6 +51,12 @@
 - Linter hooks can revert uncommitted changes — always commit immediately after verified proofs
 - `WithLp.linearEquiv 2 ℂ (Fin n → ℂ)` bridges EuclideanSpace to raw function type for matrix operations
 
+## In plain language
+In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Fix antiFundamentalRepSU.map_mul' (conjTranspose order + WithLp coercion)
 2. Continue critical path: SpectralMeasure.lean integralBounded (PVM bridge bottleneck)

@@ -141,6 +141,12 @@ What makes this structurally meaningful (not merely decorative):
   13 declarations; a second comparable commit in the same session
   would have diluted the signal. One commit, one closure, cycle.
 
+## In plain language
+In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **FockSpace refactor** — now 10 sessions deferred (266-275).

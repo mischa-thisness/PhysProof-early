@@ -214,6 +214,12 @@ LIGO-Virgo-KAGRA event reporting horizon areas directly.
   spectral gap." *Nature* **528**, 207. The boundary marker for
   digital-physics computability.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - **When does it become honest to start charter Layer 1 work?** The

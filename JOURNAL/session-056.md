@@ -41,6 +41,12 @@ Continue replacing fake proofs with real type signatures. Fix remaining ~31 fake
 ## Sorry status changes
 ~20 fake proofs replaced with real type signatures (honest sorrys). Some sorry counts went UP because real content replaces vacuous True — this is intentional progress. `Encodable LatticeHamiltonianDesc` genuinely proved.
 
+## In plain language
+In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Merge FockSpace agent when it completes
 2. Fix remaining ~10 fake proofs (Curvature True fields, FockSpace True theorems, SchrodingerEquation)

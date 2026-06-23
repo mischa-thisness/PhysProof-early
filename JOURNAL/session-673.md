@@ -77,6 +77,12 @@ no `sorryAx`, no project axioms, no Mathlib-debt. Full build clean (8612 jobs, 0
   (`constant_of_derivWithin_zero`), `Mathlib/Analysis/Calculus/Deriv/Add.lean`
   (`HasDerivAt.const_add`) — the in-house-discharged infrastructure.
 
+## In plain language
+In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Parallel transport of the connection ω around a loop is the **Wilson loop**, the

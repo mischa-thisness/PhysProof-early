@@ -219,6 +219,12 @@ specifically `HilbertSchmidt` + `UnboundedContinuousFunctionalCalculus`.
 That's a Mathlib-version cadence, not a per-session cadence — the same
 pattern heartbeat 117 named.
 
+## In plain language
+In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **`weighted_stepFun_L2_convergence` retirement is now bounded at 150–300

@@ -28,6 +28,12 @@ Launched parallel exploration agents to audit the sorry-db against actual source
 ## The strange thing we learned today
 When you ask an AI to audit a database, it can confidently report catastrophic findings that are completely wrong. The explore agent claimed "87 false positives, 43% accuracy" for the sorry-db — alarming numbers that would have demanded an emergency fix. But spot-checking revealed the agent confused "this FILE contains sorry somewhere" with "this specific DECLARATION still has sorry." The scanner was right all along. The lesson: audit the auditor. Every claimed discrepancy needs verification against the actual design intent of the system being audited.
 
+## In plain language
+In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The Noether regularity sorry we proved is a link in the chain from symmetry to conservation to spectrum. Time-translation invariance → energy conservation → Hamiltonian is well-defined → spectrum of Hamiltonian → mass gap. The regularity hypothesis (C²) is what lets us differentiate the trajectory, compute the energy, and show it's constant. Without smoothness, you can't even ask whether energy is conserved, let alone whether the spectrum has a gap.
 

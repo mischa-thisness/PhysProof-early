@@ -113,3 +113,9 @@ the structural finding so the next attempt arrives with better information.
 - `PhysProof/Mathlib/HilbertTensorProduct.lean` — the infrastructure that
   WOULD close these sorrys after continuity harness lands
 - Session 269 Agent A — the prior cascade data point (22 errors)
+
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

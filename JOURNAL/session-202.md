@@ -195,6 +195,12 @@ approximations.
 2. `328e8b5e` — session 202: prove lintegral_stepFun_eq_sum_scalarPVM
    helper. Agent J. 75 new lines (definitions + theorem), all sorry-free.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Fix `setup-worktree.sh`** to (a) symlink `.lake/packages` from

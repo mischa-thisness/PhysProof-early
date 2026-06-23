@@ -168,6 +168,12 @@ ${AGENT_WORK}
 ## Formalization insights
 (What did formalization reveal? Cover BOTH: (a) what Lean forced us to be more precise about than textbooks — dependent-type constraints, definitional gaps, hidden hypotheses, false generalizations; and (b) what was surprising, counterintuitive, or deeply revealing about this session — why the math is secretly harder/easier/different than it appears.)
 
+## In plain language
+(Explain this session's core result by analogy to everyday objects, for a reader with no Lean and no physics — as concise or verbose as it needs to be. Anchor the metaphor to what was actually proved. See docs/PLAIN-LANGUAGE-PROTOCOL.md.)
+
+Analogy confidence: 30/100
+Breaks down where: placeholder stub — replace with a real analogy and an honest confidence (90–100 faithful · 60–89 good · 30–59 lossy · 0–29 mnemonic).
+
 ## How this connects to the mass gap
 (How does today's work pull the thread toward Yang-Mills? Not "this is important" but HOW — through which intermediary theorems, structures, phenomena. Note the "It from Bit" angle when applicable.)
 

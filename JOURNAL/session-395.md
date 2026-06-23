@@ -64,6 +64,12 @@ drift would persist until next `start-session.sh` runs the freshness
 watchdog and surfaces it. Catching it within the autonomous loop closes
 that gap.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Indirectly. The narrative sections updated this session describe the

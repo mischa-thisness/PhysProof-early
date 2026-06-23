@@ -64,6 +64,12 @@ basis-free unbounded `D_max`; Fock-space transport.
   proof inside elementary order lemmas. Naming the characterisation in the
   hypotheses, not the conclusion, is the same name-the-gate move as elsewhere.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 For the mass-gap band `{0} ∪ [Δ, M]`, `‖M_φ‖ = M` says the operator's strength is

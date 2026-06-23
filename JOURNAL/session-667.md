@@ -97,6 +97,12 @@ verified live (code **and** KV data) at physproof.thisness.us:
   fragments in the narratives (empirical values live in `/api/data` + Validation
   tests, which carry their own provenance). Confirming the absence was the work.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the larger project
 
 The node inspect panel is the project's most information-dense public surface and the

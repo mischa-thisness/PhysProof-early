@@ -33,6 +33,12 @@ Parallel proof swarm — 12 agents, 26 targets across 12 files. Retry after init
 ## The strange thing we learned today
 API outages are spectral gaps in computation. The swarm was running — 12 agents working in parallel, each making progress (14-62 tool calls before death) — and then the API went dark. The agents that committed their work (Agent 8) survived. The agents that didn't (everyone else) left partial, sometimes uncompilable artifacts. The lesson: in distributed computation, checkpoint early. This is why the worktree commit protocol matters.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Three lattice gauge theory definitions landed (Wilson action, gauge invariance, lattice mass gap) — these are the building blocks of the lattice strategy for proving the Yang-Mills mass gap. The bitmap gap detector is now sorry-free, strengthening the It-from-Bit bridge. And the Wightman axiom structure now has vacuum uniqueness, making the theorem statement more complete.
 

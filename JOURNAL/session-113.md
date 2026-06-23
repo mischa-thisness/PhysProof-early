@@ -77,6 +77,12 @@ No new sorry eliminations this session — this was a build-fix and audit sessio
 - `PhysProof/Physics/GUT/SymmetryBreaking.lean` — 7 edits (topology, lambda, nolint)
 - `PhysProof/Targets/GrandUnification.lean` — 5 edits (instances, universe, proofs)
 
+## In plain language
+In everyday terms: a region's information is capped by its boundary area, not its volume. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The GUT capstone (`GrandUnification.lean`) now compiles with the full theorem structure: the `mass_gap_universality` theorem shows that proving Yang-Mills mass gap for ANY compact simple G simultaneously proves it for QCD (SU(3)), Georgi-Glashow (SU(5)), and Spin(10). The `grand_unified_bootstrap` closes the self-referential loop: QCD confinement → hadrons → silicon → Lean kernel → proof verification → QCD confinement. All of this typechecks.
 

@@ -95,6 +95,12 @@ Scanner: 113 open, 401 done (+6 this session, net -3 open)
 - `PhysProof/Analysis/UnboundedOperator/Semigroup.lean` — 9 lines changed (yosidaApprox_on_domain proved)
 - `PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean` — 202 lines added (4 helper lemmas + 5 sorry proofs)
 
+## In plain language
+In everyday terms: the world looks classical because one fact is copied across many witnesses. (Auto-drafted from this journal’s darwinism content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The partial trace is the bridge between the full Yang-Mills Hilbert space and observable subsystems. When we eventually construct the vacuum state ρ on H_A ⊗ H_B (Wightman axiom W0), taking Tr_B gives the reduced state ρ_A that local experiments probe. The mass gap manifests in ρ_A through exponential decay of off-diagonal correlations — exactly the correlation decay that `spectral_gap_implies_exponential_decay` formalizes. Today's proofs ensure ρ_A is a genuine density operator (hermitian, positive, trace 1), which is the prerequisite for making any quantum information statement about mass gap physics.
 

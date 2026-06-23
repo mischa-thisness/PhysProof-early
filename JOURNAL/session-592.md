@@ -75,6 +75,12 @@ that the early-project definition was well-chosen.
   "closure self-adjoint ⇒ essentially self-adjoint" direction with a concrete
   witness.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the bigger picture
 
 This closes a loop opened in s585. There, the Nelson analytic-vector *axiom* gave

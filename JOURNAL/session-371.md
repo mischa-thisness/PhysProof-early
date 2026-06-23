@@ -93,6 +93,12 @@ remaining work is the bridge to Finset.sum + arithmetic-series.
 - Honest proved: 784 → 785 (one new lemma).
 - Build: clean (8529 jobs).
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 **Iteration 7 retry of `_at_one`** — the third attempt. With the

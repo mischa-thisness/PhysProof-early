@@ -97,6 +97,12 @@ strategy card section → briefing composer awareness block.
   hygiene as the loop's signature" claim is being demonstrated
   as I write this.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **General PL-to-2-layer encoding for relu_squaring_of_yarotsky** —

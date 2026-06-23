@@ -59,6 +59,12 @@ Broad attack on remaining 119 sorrys. GapCorrectness sub-lemma (carried from ses
 - `transferMatrix_positive`: open → **done**
 - `hodgeStar_squared_2forms_4d`: new → **done**
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. `gapDetectorUnary_correct` BF trace — 1 sorry from fully sorry-free it_from_bit
 2. Build concrete BoseFockSpace (symmetric tensor algebra)

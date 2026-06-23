@@ -62,6 +62,12 @@ The coercion machinery from ℝ to ℂ in Lean 4 is surprisingly fragile for nor
 makes `rw` and `simp` fail silently. The robust path is `Complex.re_le_norm` which works with
 any coercion form because it's stated as `z.re ≤ ‖z‖` for all `z : ℂ`.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The transfer matrix eigenvalue chain is the CORE spectral theory needed for lattice Yang-Mills.
 The eigenvalue gap `λ₁ < λ₀` directly gives the lattice mass gap via `gap = -(1/a)log(λ₁/λ₀)`.

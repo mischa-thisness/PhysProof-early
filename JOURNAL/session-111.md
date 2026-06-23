@@ -82,6 +82,12 @@ Also `so3_trace_givens12` (medium, ~15 lines) — trace of Givens rotation = 1 +
 ## Files modified
 - `PhysProof/Algebra/LieGroup/CompactSimple.lean` — +100 lines (helper lemmas + proof structure)
 
+## In plain language
+In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 SO(3) simplicity → SU(2) simplicity (via double cover) → SU(n) simplicity for all n ≥ 2 → CompactSimpleLieGroup instances for SU(n), SO(n) → the Yang-Mills mass gap theorem statement quantifies over ALL compact simple gauge groups, so these instances make the quantifier computationally meaningful.
 

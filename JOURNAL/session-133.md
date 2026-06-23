@@ -105,6 +105,12 @@ Manual: Connection True-field reduced from 4 critical to 3 critical (is_horizont
 
 Scanner: 126 open, 469 done (+9 done, +2 open from structural decompositions)
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **SpectralMeasure `stepApprox_convergence`** — THE single consolidated sorry blocking 6+ downstream. For continuous f it's already proved via `cauchySeq_stepApprox`. Strategy: restrict `integralBounded` to require Continuous f explicitly, or prove convergence using uniform approximation on compacts.
 2. **`bosonSymInner` double-quotient lift** — 4-step plan documented, ~100 lines. Unblocks all `FockSpace` instances.

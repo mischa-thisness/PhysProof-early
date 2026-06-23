@@ -78,6 +78,12 @@ The 3 remaining attackable sorrys:
 3. `bits_to_geometry_unconditional` — needs ULift universe-shifted
   CausalSet → LorentzianManifold infrastructure.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Build on Step-2.** Now that `hasDerivAt_expOrbit_general` is

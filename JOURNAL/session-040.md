@@ -26,6 +26,12 @@ Nothing — the target was fully resolved.
 ## Formalization insights
 `Matrix.toEuclideanCLM` is not just a linear equivalence — it's a **star-algebra equivalence** (`≃⋆ₐ[𝕜]`). This means `star (toEuclideanCLM M) = toEuclideanCLM (star M)`, which is exactly `(toEuclideanCLM M)† = toEuclideanCLM (M^*)`. This one typeclass instance encodes the entire Hermitian-to-self-adjoint bridge in a single `map_star` rewrite. The star-algebra framework in Mathlib turns what looks like a multi-step proof (matrix → inner product → adjoint → self-adjoint) into a one-liner. Category theory earns its keep.
 
+## In plain language
+In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The mass gap is defined via spectral properties of a self-adjoint Hamiltonian. This proof shows that `HasMassGap` applies uniformly from a 2-site SSH chain (a 2×2 matrix with band gap `2|t₁ - t₂|`) all the way to infinite-dimensional QFT Hamiltonians. The tight-binding model IS a mass gap problem — the band gap between valence and conduction bands IS a spectral gap. Today we proved the self-adjointness that makes the spectral gap well-defined. Next: `spectrum_eq_eigenvalues` would let us compute the actual band gap.
 

@@ -582,6 +582,39 @@ def generate_journal(session_num, dry_run=False, allow_empty=False):
         sections.append('(no formalization insights recorded)')
     sections.append('')
 
+    # In plain language — auto-drafted analogy from the session's domain.
+    # principle_for() gives a faithful one-line "why" for the domain; tying it
+    # to THIS session's specific result is what a human pass refines, so the
+    # auto-draft rates its confidence honestly low and names the caveat (per
+    # docs/PLAIN-LANGUAGE-PROTOCOL.md — never claim a fidelity it hasn't earned).
+    sections.append('## In plain language\n')
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+        from svg_physics_common import pick_domain, principle_for
+        rep = proved[0] if proved else None
+        if rep is None:
+            inss = events.get('insight', []) or events.get('attempt', [])
+            if inss:
+                rep = {'decl_name': inss[0].get('context', ''),
+                       'description': _event_display(inss[0], 150)}
+        domain = pick_domain(rep)
+        principle = principle_for(domain, rep)
+        sections.append(
+            f'In everyday terms: {principle}. (Auto-drafted from this session’s '
+            f'{domain} work; a human pass refines the metaphor and its confidence.)')
+        sections.append('')
+        sections.append('Analogy confidence: 50/100')
+        sections.append('Breaks down where: machine-drafted from the session’s '
+                        'domain keywords — not yet reviewed for fidelity to the '
+                        'specific result.')
+    except Exception:
+        sections.append('In everyday terms: (auto-session — add a plain-language '
+                        'analogy for this session’s result.)')
+        sections.append('')
+        sections.append('Analogy confidence: 30/100')
+        sections.append('Breaks down where: placeholder — no analogy drafted yet.')
+    sections.append('')
+
     # How this connects to the mass gap — trace the unblock chain
     sections.append('## How this connects to the mass gap\n')
     if proved:

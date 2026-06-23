@@ -81,6 +81,12 @@ frozen at session 273.
   right move is to close cleanly rather than stretch for
   diminishing-returns content.
 
+## In plain language
+In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **FockSpace refactor** — still deferred (17 sessions now).

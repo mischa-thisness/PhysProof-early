@@ -122,6 +122,12 @@ No new external citations. Internal references:
 - `docs/YANG-MILLS-CONSTRUCTION.md` §1 (the file being updated).
 - `AnalyticVector.lean` iters 2-5 (predecessor work).
 
+## In plain language
+In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - **Should the AnalyticVector arc end here?** Six consecutive

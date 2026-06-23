@@ -80,6 +80,12 @@ verify critical code survives worktree cleanup.
   computational implementation of Wheeler's "It from Bit" thesis — physical properties
   (spectral gaps) are encoded as information-processing primitives (BF programs).
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The gap detector correctness chain (bitmap_nonzero_tail_eq_canonical → bitmap_nonzero_any_tail
 → scan_loop_full_invariance) is part of the "It from Bit" foundation: proving that a BF

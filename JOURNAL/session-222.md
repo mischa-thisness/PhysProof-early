@@ -143,6 +143,12 @@ This is the generic-`𝕜` version of `bosonGramPerm_self_re_nonneg`
 (which is for ℂ specifically and was proved in session 219 via
 `Matrix.permanent_nonneg_of_posSemidef`).
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Symmetrization map `S : (Fin n → h) → IterTensor 𝕜 h n`**:

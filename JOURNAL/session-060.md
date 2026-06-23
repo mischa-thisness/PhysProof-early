@@ -59,6 +59,12 @@ Maximum-throughput parallel session: 12 opus agents across 12 independent files,
 ## Formalization insights
 The PrincipalBundle agent didn't just prove theorems — it **corrected the mathematics**. `transition_cocycle` had the wrong multiplication order (g_UV · g_VW should be g_VW · g_UV for left actions). `determined_by_function` claimed gauge transformations are determined by functions M → G, but for non-abelian G this is false — the correct statement uses P → G with conjugation equivariance. The type checker accepted both the wrong and right statements (they're both well-typed), but only the right one is provable. Types catch typos; provability catches mathematical errors.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Noether's theorem connects symmetries to conservation laws — the foundation of gauge theory. The Yang-Mills Lagrangian has SU(N) gauge symmetry, and Noether's theorem gives the conserved color current. The fundamental lemma of calculus of variations is the engine that converts Euler-Lagrange equations into pointwise conditions — needed to derive Yang-Mills field equations from the action. The principal bundle and connection theory provide the geometric framework where gauge fields live.
 

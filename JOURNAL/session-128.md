@@ -56,6 +56,12 @@ Scanner: 148 open, 447 done (+1 this session)
 - `PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean` — +83 lines
 - `PhysProof/Algebra/LieGroup/CompactSimple.lean` — +359 lines
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 `so3_pi_rotations_cover_all_traces` is the penultimate step in the SO(3) simplicity proof. Once `so3_iterate_to_pi_rotation` is proved, SO(3) is formally simple — no proper normal subgroups. This feeds into the compact simple Lie group classification (SU(n) for n≥2, SO(n) for n≥3 n≠4, etc.) which is needed for the GUT phase: the Standard Model gauge group SU(3)×SU(2)×U(1)/Z₆ embeds into SU(5), and the simplicity of SU(3) (QCD) is what makes the Yang-Mills mass gap a well-posed question for the strong force.
 

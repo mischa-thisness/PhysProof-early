@@ -112,6 +112,12 @@ Scanner: 115 + 34 new = ~149 open (pending rescan)
 - `PhysProof.lean` — MODIFIED (added 6 import lines)
 Total: 1256 new lines + 6 modified
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The Computable Physics infrastructure addresses a foundational question: does the Yang-Mills mass gap Δ EXIST as a computable number? The answer is layered:
 

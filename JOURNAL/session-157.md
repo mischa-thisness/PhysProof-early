@@ -45,6 +45,12 @@ The `pushforward_integralBounded_eq` false statement reveals something subtle ab
 
 The `Measurable f` addition to `stepApprox_convergence` is the formalization equivalent of "of course the function is measurable" in every textbook. But Lean's classical logic means *every* function has a measurable hull, and `sorry` can construct non-measurable functions that satisfy all other hypotheses. The type system alone can't enforce measurability — it must be an explicit hypothesis.
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The spectral integral pipeline (stepApprox → integralBounded → integralDomain → spectralMeasure) is the backbone of the entire QFT formalization. Every Wightman axiom, every Haag-Kastler construction, every OS reconstruction theorem depends on being able to integrate functions against PVMs. Session 157's signature fix for `stepApprox_convergence` removes the last known FALSE statement in this pipeline. The remaining gap is purely infrastructure (L² bridge), not correctness. Once proved, this unblocks the full chain: PVM integrals → spectral theorem → Stone's theorem → one-parameter unitary groups → time evolution → mass gap as spectral gap of the Hamiltonian.
 

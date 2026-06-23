@@ -199,6 +199,12 @@ Hilbert-completion refactor is the only honest path.
   partially caught it. The real fix is verify-via-the-actual-consumer
   (in this case, against the arXiv paper), not trust-the-spec.
 
+## In plain language
+In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Execute the `HilbertSymmetricPower` / `HilbertExteriorPower` refactor.**

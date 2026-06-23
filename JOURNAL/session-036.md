@@ -29,6 +29,12 @@ Trivial: `instrListToString gapDetectorBitmapAST`. Same pattern as the unary ver
 ## Formalization insights
 Lean4's `rw` tactic is stubbornly syntactic. `a • (b • z)` and `(a * b) • z` are equal by `smul_smul`, but `rw [smul_smul]` refuses to find the pattern. The `HasDerivAt.sub` combinator produces `HasDerivAt (f - g) ...` where `f - g` is pointwise function subtraction (`Pi.instSub`), but after `unfold`, the goal has `fun y => f y - g y` — propositionally equal, syntactically different. The fix: extract the derivative equation as a `have` using `:= h.deriv` (where `exact` handles the unification that `rw` can't), then `rw` the named equation. This "extract-then-rewrite" pattern is essential for any proof involving `deriv` of composed operations.
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The CCR `[a, a†] = 1` is the algebraic foundation of quantum field theory. Each mode of a free field IS a harmonic oscillator. The Fock space of a free field is built from these oscillators — creation operators add particles, annihilation operators remove them. The mass gap is the energy difference between the vacuum and the first excited state, computed from the spectrum of `H = ω(a†a + 1/2)`. Today we proved the algebraic identity that makes `a†a` (the number operator) well-defined. Without the CCR, you can't count particles, and without counting particles, you can't define the mass gap.
 

@@ -76,6 +76,12 @@ norm corollary, basis-free `D_max`) remain — deferred to keep this iteration d
   principle test: it removes the messy `2π m²gAλsinθ/h²` prefactor and reduces the
   physics claim to "ratio = 1 within systematics", which `consistentWith_Icc_iff` checks.
 
+## In plain language
+In everyday terms: the universe contracts to a bounce and re-expands across aeons. (Auto-drafted from this journal’s cosmology content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Indirectly but on-theme: the COW phase is the one standard observable where Newton's `G`

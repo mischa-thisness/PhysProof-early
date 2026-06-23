@@ -259,6 +259,12 @@ The 3 paper-§8 permanent admissions remain at their s306 state — not
   forms) reduce by `change`. This says the definitions are
   computationally well-formed — `rfl` for each unfold step.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The k-th derivative of `o.expOrbit` is the analytic-vector criterion's

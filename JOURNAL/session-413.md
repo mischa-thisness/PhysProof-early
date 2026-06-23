@@ -128,6 +128,12 @@ needed explicit `exact h_fx_nn`). Iter-14 had two `show` →
   - `Mathlib.Analysis.Normed.Group.Basic`: `Real.norm_eq_abs`,
     `abs_le.mpr` (the bridge from `|x| ≤ M` to two-sided bounds).
 
+## In plain language
+In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - **Operator-norm tightening.** The current bound `2 * ‖φ‖` is loose

@@ -129,6 +129,12 @@ References cited in the chains:
 - **Laughlin / de Picciotto** — Laughlin (PRL 50, 1395, 1983);
   de Picciotto et al. (Nature 389, 162, 1997).
 
+## In plain language
+In everyday terms: no local hidden-variable theory can reproduce quantum correlations. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - The chain-reasoning pattern is now demonstrated across 6/61 Validation

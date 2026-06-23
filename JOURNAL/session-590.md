@@ -67,6 +67,12 @@ question was `decide` performance over `Fin 48`, which was a non-issue.
   (`docs/AUDIT-PROTOCOL.md`, `docs/WITNESS-DEPTH.md`) and the *In-Verse Elephant*
   five-bucket classifier it mirrors (`Foundations/Metatheory/RevElephantTaxonomy.lean`).
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the bigger picture
 
 PhysProof's culture is "honesty is the highest discipline" — distinguishing

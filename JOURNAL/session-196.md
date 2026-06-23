@@ -212,6 +212,12 @@ for transitive-sorry theorems in session 195 and were blocking the build.
   conclude integrability on `(a, ∞)` directly. No need to hand-construct
   dominators.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Hermite functions are the eigenbasis of the 1D harmonic oscillator
 `H = -d²/dx² + x²`. They are the basic building block of bosonic Fock

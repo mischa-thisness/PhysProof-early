@@ -98,6 +98,12 @@ The named lemma's signature pins the form expected by callers.
   - `Mathlib.Topology.ContinuousMap.Ordered`: `ContinuousMap.le_def`
     bridging the partial-order to pointwise statements.
 
+## In plain language
+In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - **Mathlib's `C_c` API.** The exact name of the embedding

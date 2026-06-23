@@ -208,6 +208,7 @@ here as the load-bearing minimum.
 - **[docs/AXIOM-DISCHARGE-PROTOCOL.md](docs/AXIOM-DISCHARGE-PROTOCOL.md)** — How to retire axioms honestly (vs. discharging against themselves)
 - **[docs/WITNESS-DEPTH.md](docs/WITNESS-DEPTH.md)** — The fifth honest-count dimension the four detectors miss: a theorem can be proved at a declared (stub) witness level and unproved at the intended (rich) witness level. Governs the `_unconditional` companion convention for capstones like AWARENESS.
 - **[docs/VALIDATION-AS-PROOF.md](docs/VALIDATION-AS-PROOF.md)** — Why benchmarks in `Validation/` are theorems, not tests. The `TestablePrediction` scaffold (measurement + theoretical bound + consistency proof + falsifier + cross-reference), the coverage-as-proof-quality framing, and the sessions 269–273 triangle discovery as proof that breadth work surfaces structural mathematics.
+- **[docs/PLAIN-LANGUAGE-PROTOCOL.md](docs/PLAIN-LANGUAGE-PROTOCOL.md)** — The Plain-Language Gloss (PLG): every generated journal, heartbeat, live-feed emission, and node-inspect detail carries a required analogical "in plain language" explanation plus a self-rated **confidence 0–100** of how faithfully the metaphor preserves the real structure. The confidence number is the honesty valve that lets a 100%-coverage hard gate coexist with "never fabricate to clear a floor" (a weak analogy scores low and names where it breaks). Single source of truth: `scripts/plg_lib.py`.
 - **[docs/NEXT-LOOP-INSTRUCTIONS.md](docs/NEXT-LOOP-INSTRUCTIONS.md)** — Carry-forward mechanism for autonomous-loop iterations (how briefings surface durable items; not a static target list).
 
 **Reference-only (load when topical):**
@@ -317,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-23T14:46:54-06:00 -->
+<!-- Last updated: 2026-06-23T17:00:56-06:00 -->
 
 ## Current Project State
 

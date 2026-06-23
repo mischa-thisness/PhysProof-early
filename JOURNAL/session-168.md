@@ -59,6 +59,12 @@ Execute 4 targets: (1) clean up false/deprecated sorrys, (2) attempt weighted_st
 **(b) What was surprising:**
 - **The `fderiv_add` pattern matching failure.** In Lean 4, `fderiv_add` rewrites `fderiv (f + g)` but NOT `fderiv (fun y => f y + g y)`, even though they're definitionally equal. This is a fundamental limitation of `rw` (syntactic matching). The workaround is `have` statements with explicit type annotations.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Check agent #2 result (weighted_stepFun_L2_convergence)
 2. Complete fieldStrength_gauge_covariant proof (medium, all hypotheses present)

@@ -35,6 +35,12 @@ Fix the broken build (incorrect `assert_no_sorry` guard) and prove `inclSM_mem_s
 ## Formalization insights
 The `finSumFinEquiv` / `fromBlocks` / `reindex` stack in Mathlib creates a 3-layer indirection for block matrix operations: the mathematical content (block diagonal commutes with block-constant diagonal) is trivial, but Lean needs to unfold `reindex → submatrix → fromBlocks → Sum.elim` and then evaluate `finSumFinEquiv.symm` on concrete indices. The `Fin.addCases` function sits inside `finSumFinEquiv.symm` and uses `dite` with a `Nat.lt` condition — `simp` can decide this on concrete naturals but only if `Fin.addCases` is in the simp set (it's not `@[simp]` by default because the dependent-type version is more complex). This is a Lean4-specific gotcha with no analogue in textbook proofs.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 `inclSM_mem_stabilizer` is step 1 of proving Stab(VEV) = SM gauge group — the foundational result in GUT symmetry breaking. The full chain: VEV stabilizer = SM → SSB produces 12 massive gauge bosons (X,Y leptoquarks) → mass gap in the GUT sector. The remaining sorry `stabilizer_le_inclSM_range` (hard direction: ~150 lines) would complete the stabilizer identification. The FMS mechanism connection: Elitzur's theorem means the "spontaneous breaking" is really about gauge-invariant composite operators, not the VEV itself — this file's `fms_mechanism_statement` placeholder captures that.
 

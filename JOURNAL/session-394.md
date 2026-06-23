@@ -215,6 +215,12 @@ explicit unitary construction, Schur orthogonality) are absent from v4.30.
   someone to *re-read* the type. The proof technique surfaced as soon
   as the type was right.
 
+## In plain language
+In everyday terms: prefix-free codes obey Kraft's inequality — code lengths must leave room. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Indirectly. None of the three retired sorrys are on the YM critical path —

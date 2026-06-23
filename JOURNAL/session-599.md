@@ -61,6 +61,12 @@ iteration that consolidates rather than extends.
   and **II** (1975), X.39 — the number operator on the finite-particle domain, its closure /
   maximal domain, self-adjointness, and discrete spectrum `{0, 1, 2, …}`.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the bigger picture
 
 This is where the abstract unbounded-operator machinery touches physics. The number

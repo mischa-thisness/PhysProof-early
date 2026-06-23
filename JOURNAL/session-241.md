@@ -151,6 +151,12 @@ tautological wrapper (`adjointFieldMap_exists`, zero-content rename).
 The remaining 683 "done" entries are closer to truly-proved now, but
 this is a correction, not a regression.
 
+## In plain language
+In everyday terms: one big symmetry shatters into the Standard Model below a critical energy. (Auto-drafted from this journal’s gut content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Indirectly but usefully. The `@audit severity:critical` tag left over

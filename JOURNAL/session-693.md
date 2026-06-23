@@ -75,6 +75,12 @@ the build (both the `≤ 3` and the `= 3` goals fail — `mermin_lhv_le_two` pro
 ceiling, the Pan et al. (2000) `M = 2.83` measurement is now validated against a
 `2`-vs-`4` window whose *both* endpoints are kernel-checked.
 
+## In plain language
+In everyday terms: no local hidden-variable theory can reproduce quantum correlations. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The in-house nonlocality chain (Pauli → CHSH/Tsirelson → Mermin/GHZ) is the

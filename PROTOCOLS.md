@@ -43,6 +43,23 @@ Yang-Mills construction charter, `docs/YANG-MILLS-CONSTRUCTION.md` §1).
 "Retires when Mathlib gains X" is no longer an acceptable retirement
 plan; the plan must name a PhysProof file and rough LOC.
 
+## Plain-Language Discipline — the Plain-Language Gloss (PLG)
+
+Every generated artifact (session journal, heartbeat, live-feed proof
+emission, node-inspect detail / proof narrative) carries a required
+**analogical "in plain language" explanation** plus a self-rated
+**confidence 0–100** of how faithfully the metaphor preserves the real
+math/physics — length flexible per item. The confidence number is the
+honesty valve: a hard 100%-coverage gate is consistent with "never
+fabricate to clear a floor" (Core Principle 5) precisely because it
+requires *an analogy + a rating*, never a *high* rating. The honest
+response to "I have no faithful metaphor here" is a low score with a
+stated break-down (mandatory below 60), not invented filler. Confidence
+is the *analogy's* fidelity — orthogonal to the proof's `.sorry-db`
+proof_kind. Single source of truth for the scale + validation rule:
+`scripts/plg_lib.py` (`validate_plg`, `parse_*`, `CONFIDENCE_BANDS`).
+Full protocol + per-surface format: `docs/PLAIN-LANGUAGE-PROTOCOL.md`.
+
 ## Blocker Classification
 
 When stuck on a sorry, classify it:

@@ -145,3 +145,9 @@ loop can discover a fourth register naturally.
 ## Commits
 
 - `91248c66` docs/FOCKSPACE-BLUEPRINT.md: pre-plan for the 500-line completion refactor
+
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

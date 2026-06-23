@@ -104,6 +104,12 @@ upstream waits.
 - Jaffe, A., Witten, E. (2000). *Quantum Yang-Mills Theory*. Clay
   Mathematics Institute Millennium Problem statement.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - The audit-update pace of ~5 entries/iteration is sustainable; 4

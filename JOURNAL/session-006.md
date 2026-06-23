@@ -59,6 +59,12 @@ Dashboard full-journal sync + prove norm_shiftByScalar_le + advance spectrum_rea
 - `spectrum_real`: open → **in progress** (2 sorrys: surjectivity, bounded inverse)
 - Net: 315 → 313 open sorrys (3 resolved, 2 new internal sorrys in spectrum_real)
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Close spectrum_real**: Prove surjectivity (closed range from T closed + bounded below) and construct bounded inverse (`LinearMap.mkContinuous`).
 2. **Prove residualSpectrum_empty_of_isSelfAdjoint**: Uses same orthogonal complement pattern.

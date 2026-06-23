@@ -159,6 +159,12 @@ Build: clean (8489 jobs).
   changes (new hypotheses, stronger conclusion). For axiom-discharged,
   the honest path is axiom-reduction, not companion-addition.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **`thermodynamic_limit_preserves_gap_unconditional`** — LIKELY_TRUE

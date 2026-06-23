@@ -123,6 +123,12 @@ verdict (s326 had a fix; s323 had a doc refresh; s312/s313 had
 SVG-only sessions). 327 is journal + heartbeat + SVG only.
 Future-me: this is what zero-commit-correct looks like.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 Three branches, depending on what Mischa does next:

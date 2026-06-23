@@ -220,6 +220,12 @@ Sources:
   *localized and cheap per use*, which is a real argument for leaving the def as-is
   until a third consumer makes the aggregate tax visible.
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The CAR is the algebraic backbone of fermionic free-field second quantization —

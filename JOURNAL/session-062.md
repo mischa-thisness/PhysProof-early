@@ -53,6 +53,12 @@ to Lean's abstract `Matrix.IsHermitian.eigenvalues` requires navigating through
 spectral theory, orthonormal bases, and the full eigenvector decomposition.
 The gap between "obviously +-t" and "formally +-t" is where formalization lives.
 
+## In plain language
+In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 `silicon_has_band_gap` is now PROVED: a concrete 2-site tight-binding model
 has a spectral gap equal to the hopping parameter. This is `HasMassGap` —

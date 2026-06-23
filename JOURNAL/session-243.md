@@ -99,6 +99,12 @@ named (`: OpaqueProp`). Each theorem now surfaces its Mathlib debt via
   any Prop. After: a named opaque predicate. The theorem still
   "proves something"; that something is now audit-visible.
 
+## In plain language
+In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Finish the remaining 38 HIGH findings** in the same pattern.

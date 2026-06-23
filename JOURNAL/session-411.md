@@ -110,6 +110,12 @@ reduce to mechanical glue.
     (`bddPosPart_decomp_well_defined`, `bddPosPart_add`,
     `posPart_sub_negPart`, `posPart_nonneg`, `negPart_nonneg`).
 
+## In plain language
+In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - **The sign-flip lemma** `posPart (-f) = negPart f`. Pointwise:

@@ -115,3 +115,9 @@ the detector story.
   `/api/intelligence` consumer in the dashboard, (c) the 65
   low-confidence unused-hyp findings narrow further as we refine
   the implicit-context list.
+
+## In plain language
+In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

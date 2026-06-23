@@ -163,6 +163,12 @@ Scanner: 114 open, 408 done
 - `CompactSimple.lean` — +191 lines (cos lemma, NSS construction)
 - `MatrixLieGroup.lean` — +7 lines (unitary_diag public)
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Three direct advances: (1) SpectralTheorem convergence framework is the heart of the unbounded spectral theorem — the spectral PVM uniqueness that everything depends on. (2) MassGapFromLattice def-sorry elimination removes cascade risk from the lattice strategy's eigenvalue definitions. (3) Reconstruction's Glimm-Jaffe iteration infrastructure (OS contraction) is the Euclidean path to constructing the Yang-Mills theory — showing the Osterwalder-Schrader semigroup is contractive is step 1 of the reconstruction theorem.
 

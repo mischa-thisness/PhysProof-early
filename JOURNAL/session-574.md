@@ -117,6 +117,12 @@ genuine + 20 specified + 67 axiom-discharged + 1 vacuous) · 3 stuck**.
   of its own alphabet) is the same shape: the fix is to put a real Claude back
   in the loop, by default. See Heartbeat 252.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Indirect but real: the autopilot is the mechanism that drives multi-session

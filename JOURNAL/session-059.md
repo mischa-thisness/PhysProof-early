@@ -31,6 +31,12 @@ Parallel agent session: maximize sorry throughput by launching 4 agents on indep
 ## Formalization insights
 SU(n) compactness — a "textbook fact" — reduces to three Mathlib lemmas composed: unitary matrices have bounded entries, matrices of bounded entries form a compact set, and the defining equations cut out a closed subset. The proof never mentions Heine-Borel, sequences, or covers. It's entirely structural: compact ∩ closed = compact. The deep fact (why unitary matrices have bounded entries) is hidden inside Mathlib's `entry_norm_bound_of_unitary`.
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 SU(n) and SO(n) compactness are prerequisites for the `CompactSimpleLieGroup` instance — which the Yang-Mills mass gap theorem quantifies over ("for ANY compact simple gauge group G..."). With compactness proved, the remaining fields are `connected` (topology) and `simple` (Lie algebra structure). The symplectic form nondegeneracy ensures Hamilton's equations are well-defined — the entire Hamiltonian formulation of classical and quantum mechanics rests on this.
 

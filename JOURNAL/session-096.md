@@ -131,6 +131,12 @@ Create the entire pregeometry sub-phase (6F-6K): 10 new Lean files formalizing W
 | `FockSpace.lean` | +3 | Fix assert_no_sorry |
 | **Total** | 2066 new | 10 new files + 2 modified |
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Pregeometry completes the "It from Bit" story at the deepest level. Previously PhysProof formalized how spectral gaps (the mass gap) are computable by BF programs. Now it formalizes how the SPACETIME in which those spectra exist is itself an information-theoretic construct:
 

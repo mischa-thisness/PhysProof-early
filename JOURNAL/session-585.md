@@ -91,6 +91,12 @@ carries the full Nelson→Stone arc for a concrete unbounded operator. The
 own contribution is the symmetry + dense-analytic hypotheses, which are
 axiom-free and constructive.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The spectral theorem (which defines the mass gap as the bottom of the spectrum)

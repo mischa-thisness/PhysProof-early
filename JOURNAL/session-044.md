@@ -13,6 +13,12 @@ No new sorrys resolved — this was an integrity/cleanup session.
 ## Formalization insights
 In Lean4, `sorry` has a dual life. As a *value*, it's a placeholder that fills any type — a typed hole that the compiler tracks and warns about. As a *type*, it's invisible chaos: `covariance : sorry` means "this field has type sorry", which is `Sort u` for an unknown universe. Lean can't infer the universe, so the entire structure fails to compile — and every downstream definition that mentions the structure also fails. That's how a single `: sorry` in one field of `WightmanTheory` caused 12 cascading errors. The fix was trivial (change it to `: True`), but the lesson is sharp: sorry-the-value is a feature; sorry-the-type is a bug.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 We removed 5 `axiom` declarations (spectral theorem, bounded inverse theorem, Stone's theorem x3) that were permanently postulated into Lean's trusted kernel. With `axiom`, Lean *believes* the statement unconditionally — it can never be disproved, even if the statement is wrong. With `sorry`, Lean *warns* that the statement is unproved — every downstream theorem that depends on it carries the `sorry` taint. For a project that claims to formalize physics from first principles, the difference matters: we want the type checker to tell us exactly what's unfinished, all the way up to `yang_mills_existence_and_mass_gap`. Now it does.
 

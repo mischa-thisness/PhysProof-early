@@ -111,6 +111,12 @@ piece of the quantum-CHSH derivation is the operator-norm step `‖C_Pauli‖ �
 - Scalar-in-`smul` arithmetic over a module: `smul_mul_assoc`, `mul_smul_comm`,
   `smul_smul` collapse `(r•a)(s•b)` to `(rs)•(ab)`, then evaluate the scalar.
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The explicit obstruction is the quantum-information analogue of the gap story:

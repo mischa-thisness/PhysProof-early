@@ -153,6 +153,12 @@ CLAY-adjacent / multi-session.
 - `reflexiveArgs?` must run before `whnf`; arg layouts differ per relation
   (`Eq #[_,a,b]`, `LE.le #[_,_,a,b]`, `Iff #[a,b]`, `HEq #[_,a,_,b]`).
 
+## In plain language
+In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Stone's theorem (Charter Layer 1) reconstructs the self-adjoint generator of a

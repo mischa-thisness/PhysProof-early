@@ -54,6 +54,12 @@ together.
   `ℓ²` version with the `≤ sup` bound (the reverse `≥` is not needed for the
   resolvent).
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the bigger picture
 
 This is the last piece of infrastructure before the full spectrum. The upper bound

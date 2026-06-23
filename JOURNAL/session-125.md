@@ -81,6 +81,12 @@ Scanner: 152 open, 442 done
 - `PhysProof/Analysis/UnboundedOperator/Semigroup.lean` — +203 lines
 - `PhysProof/Algebra/LieGroup/CompactSimple.lean` — +165 lines
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 `stepApprox_stepFun_same_level` is the first domino in the partition refinement chain that makes `cauchySeq_stepApprox_fixed` work. Once that's complete, `cauchySeq_stepApprox` follows (session 122), then `integralBounded_tendsto_stepApprox`, then the full PVM integral, then the spectral theorem T = ∫ λ dE(λ), and finally the mass gap condition Δ = inf{λ > 0 : λ ∈ σ(T)} > 0. Every step in this chain is now either proved or has a clear path.
 

@@ -137,6 +137,12 @@ the s247 convention's 0% win rate on those targets (the AVOID list). The convent
 is for *project-intended placeholders* (a witness-depth gap we mean to close), not
 for results we never intend to formalize.
 
+## In plain language
+In everyday terms: a region's information is capped by its boundary area, not its volume. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Indirect but real: PVMIntegration (the 3843-LOC functional-calculus engine behind

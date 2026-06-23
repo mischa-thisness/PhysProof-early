@@ -98,6 +98,12 @@ structural progress, they're just adding incremental confirmations."*
 Iter 7 is the proof: the natural next step (`take_thresholds_le`)
 needed a Mathlib search the autonomous mode wasn't equipped to do.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 For a future focused session:

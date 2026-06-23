@@ -218,6 +218,12 @@ SpacelikeSeparated reduces 81 → 80.
 2. `824fb768` — session 203: gapDetector_agrees — document FALSE
    statement. Agent K. 48 insertions, 12 deletions. Audit only.
 
+## In plain language
+In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Audit every `placeholder` / `crude estimate` definition.**

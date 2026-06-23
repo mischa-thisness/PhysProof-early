@@ -220,6 +220,12 @@ Commits: 1
 Open sorry count: 76 → 75
 ```
 
+## In plain language
+In everyday terms: erasing one bit of information costs at least kT·ln2 of heat. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 Loop ends here. Finalization: `make end` (auto-cycle), push to

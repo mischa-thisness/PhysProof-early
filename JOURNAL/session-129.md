@@ -108,6 +108,12 @@ Scanner: 144 open, 437 done (+5 net this session)
 - `.sorry-db` (14 stale entries removed, 5 proved, 1 false-done fixed)
 - `.contagion-db`, `.signature-registry` (regenerated after fixes)
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 `stepApprox_refine_one_step` is the mathematical core of PVM integration convergence. With partition refinement proved, the chain stepApprox_stepFun_eq → cauchySeq_stepApprox_fixed → cauchySeq_stepApprox → integralBounded → spectral theorem can now progress. The spectral theorem is the foundation for Stone's theorem (U(t) = e^{-iHt}), which gives the time evolution operator, which is needed for the Wightman axiom verification of the free scalar field — the first complete proof target on the road to Yang-Mills mass gap.
 

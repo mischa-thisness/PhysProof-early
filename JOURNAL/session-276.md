@@ -164,6 +164,12 @@ Two distinct kinds of content landed:
   Ryu-Takayanagi) can extend this triangle or add a fourth vertex
   without paying the arc-opening cost again.
 
+## In plain language
+In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Extend to a holographic Tetrahedron.** Following the session-

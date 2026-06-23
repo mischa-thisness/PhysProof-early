@@ -68,6 +68,12 @@ The remaining 12m39s is mostly C code generation overhead per file, not native_d
 Further optimization would require either file splitting for parallelism or reducing the number
 of native_decide proofs via algebraic replacements.
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The GapCorrectness files verify that a BF program correctly detects spectral gaps — the
 computational core of the "It from Bit" bridge between BF computation and Yang-Mills HasMassGap.

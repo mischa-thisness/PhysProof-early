@@ -54,6 +54,12 @@ the only friction was a section-ordering forward reference.
   the point spectrum of a multiplication operator is the (closure of the) range of
   the multiplier's essential values; here the discrete eigenvalue set `{λₖ}`.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the bigger picture
 
 The full spectrum `σ(D̄) = closure{λₖ}` decomposes as point + continuous. This

@@ -151,6 +151,12 @@ API does the work once the right Mathlib lemma is named. The one under-estimate
   `𝕜 = ℂ`; state the lemma in the readable `Complex.I` and close the residual with
   `rfl`. No need to expose `RCLike.I` in the user-facing statement.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The functional calculus `f(A) = ∫ f dE` is built *diagonally*

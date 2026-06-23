@@ -74,6 +74,12 @@ timeout on the `MemLp.indicator…toLp` term. Both deferred to a dedicated focus
   or a bespoke `eLpNorm`-DCT; a `set`-opaque or `Lp.indicatorConstLp`-based truncation to dodge the
   `whnf` cost) and what to skip (the saturated benchmark space).
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 `σ = {0} ∪ [Δ, M]` being **compact** (closed + bounded) is the precondition for the spectral

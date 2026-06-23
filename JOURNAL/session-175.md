@@ -55,6 +55,12 @@ Build: clean (8344+ jobs, 0 errors). Sorry scan: ~114 open (-5 from session star
 
 Scanner: ~114 open, ~562 done (was 119/557)
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Close `bitmap_nonzero_tail_eq_canonical` (200-300 lines of loop composition — all pieces exist)
 2. Strengthen `SpatialSeparation` in `CorrelationDecay` for physical Lieb-Robinson version

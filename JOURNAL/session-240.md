@@ -163,6 +163,12 @@ is computed at FILE level, not per-theorem. Most of those 47 do not
 actually use the `smooth` field. Still, fixing the placeholder is
 right because the structure's type-level content is now honest.
 
+## In plain language
+In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Indirectly. The Yang-Mills mass gap proof (via `yang_mills_existence_and_mass_gap`)

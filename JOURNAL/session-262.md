@@ -286,6 +286,12 @@ Sorry-free files: 29 → 30
   type. This session adds two more base-dimension abbreviations (Θ,
   T⁻¹) to the eight already present.
 
+## In plain language
+In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Session 261 recommended a 20-line PR; this session did 18 lines

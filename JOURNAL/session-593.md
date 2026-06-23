@@ -79,6 +79,12 @@ along once the operators were proved equal, since `=` transports everything).
 - **E. Nelson**, *Analytic vectors*, Ann. of Math. **70** (1959) — the axiom the
   concrete `N̄` self-adjointness inherits (general symmetric-`T` case).
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the bigger picture
 
 This is the keystone of the s588→s593 unbounded-operator arc. The pieces now form a

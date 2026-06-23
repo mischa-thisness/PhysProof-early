@@ -133,6 +133,12 @@ Each is a small theorem, but the pattern is now reproducible.
   holographic case is the interesting one; the other two are the
   expected-pattern cases.
 
+## In plain language
+In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Fourth Triangle family?** There are candidates — particle-

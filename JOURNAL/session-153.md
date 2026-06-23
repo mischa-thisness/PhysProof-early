@@ -97,6 +97,12 @@ Build: fixed premature `assert_no_sorry` guard, then clean (0 errors, 3250 decla
 
 Scanner: 114 open, 531 done (+6 net, +12 resolved today)
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **`stepApprox_convergence`** (SpectralMeasure.lean) — THE critical path bottleneck. Build the L²(scalarPVMMeasure) bridge: sesquilinear identity + dominated convergence + Riesz lift. ~200 lines. Unblocks `integralBounded_indicatorBdd_tendsto` and 6 downstream. Hard.

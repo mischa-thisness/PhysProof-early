@@ -143,6 +143,12 @@ Declarations: 1397 (up from 1377, +20)
 - PhysProof/Targets/DigitalPhysicsBootstrap.lean — fuel bound update
 - PhysProof/Targets/NeuralVerification.lean — fuel bound update
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Tonight's session completed the PVM integral *-homomorphism — the three properties
 `integralBounded_one` (normalization), `integralBounded_comp` (multiplicativity), and

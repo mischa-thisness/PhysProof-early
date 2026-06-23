@@ -47,6 +47,12 @@ Re-apply session 004 proofs (reverted by linter) and advance Phase 1B/1C.
 - `IsSymmetric.norm_shiftByScalar_le`: new → **open** (detailed sorry with proof recipe)
 - Net: 316 → 315 open sorrys (scanner counts 2 resolved from Adjoint.lean)
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Prove norm_shiftByScalar_le**: The Im computation is the only blocker. Try: after `Complex.sub_im` + `Complex.mul_im`, use `simp only [starRingEnd_apply, Complex.conj_re, Complex.conj_im, inner_self_im]` to clear conj terms and inner self im. Then for `re ⟨x,x⟩ = ‖x‖²`, try `have := @inner_self_eq_norm_sq ℂ H _ (↑x)` and `rw` or `convert`. The rest (Cauchy-Schwarz chain + divide by ‖x‖) is straightforward.
 2. **Prove spectrum_real**: Once norm estimate compiles, the proof needs injectivity (from estimate), dense range (orthogonal complement of range = ker(T-z̄) = {0}), and constructing the bounded inverse.

@@ -95,6 +95,12 @@ Scanner: 149 open, 445 done (+3 this session)
 - `dashboard/src/html/shell.js` — +4/-1 (journal auto-refresh fix)
 - `dashboard/src/api/routes.js` — +1 (pushed_at timestamp)
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 **`hille_yosida_reverse` SORRY-FREE** is a major milestone. This theorem constructs C₀-contraction semigroups from closed operators satisfying the resolvent bound — the mathematical engine that converts axioms about time-translation symmetry (Wightman W2) into a well-defined Hamiltonian H. With Stone's theorem (relating unitary groups to self-adjoint operators) and the spectral theorem (decomposing H), we get the spectral decomposition whose gap IS the mass gap. The semigroup → generator → spectrum pipeline is now fully operational on the reverse direction.
 

@@ -128,6 +128,12 @@ the plumbing is load-bearing.
   reflection notes this more broadly: experiments should be cheap and revert
   cleanly.
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 **Option 1: Tackle the instance rewrite.** Path A above (~50 lines, medium

@@ -90,6 +90,12 @@ conjunct is *not used* — the structural half needs only the cheap two.
   *structural* ones; the structural inclusion drops out for free, and isolating which conjunct carries
   the analysis tells you exactly where the genuine work — and the right context for it — lies.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The structural half confirms the continuous spectrum lives *above the gap* (in `[Δ, ∞)`), consistent

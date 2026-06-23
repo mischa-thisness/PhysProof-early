@@ -27,6 +27,12 @@ Proved all 11 `AddCommGroup Dimension` instance fields. `Dimension` is a 7-field
 ## Sorry status changes
 - `AddCommGroup Dimension` instance (Units.lean:75-89): 11 sorrys → 0 (all `add_assoc`, `zero_add`, `add_zero`, `add_comm`, `neg_add_cancel`, `nsmul_zero`, `nsmul_succ`, `sub_eq_add_neg`, `zsmul_zero'`, `zsmul_succ'`, `zsmul_neg'`)
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Continue spectral proofs: `spectrum_eq_union`, `resolvent_identity`, `resolventSet_isOpen`
 2. Knock out more mechanical sorrys: Representations.lean trivial rep (2), submodule membership (6)

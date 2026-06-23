@@ -96,6 +96,12 @@ Scanner: 107 open, 304 done (estimated — DB updated by make end pipeline)
 - `dashboard/src/{api/routes.js,html/shell.js,styles/base.js}` — curious300 popup
 - `scripts/push-dashboard.sh` — curious300 upload
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 `adjust_angles` is a component of `expMap_surjective` (exp : su(n) → SU(n) is surjective), which proves that every element of SU(n) — the gauge group of QCD — can be reached by exponentiating a Lie algebra element. This is needed for the gauge field theory: the Yang-Mills connection takes values in su(n), and gauge transformations are elements of SU(n). Without surjectivity, there could be gauge transformations unreachable from infinitesimal symmetries, breaking the connection between the Lie algebra (where physics is usually formulated) and the Lie group (where gauge transformations live).
 

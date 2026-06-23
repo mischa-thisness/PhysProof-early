@@ -108,6 +108,12 @@ recovers; the cooked template-literal regex class (\d arriving as d) fixed at
 - An opaque `Prop` + named axiom (`Spin10SpinorAnomalyFreeHolds.placeholder`) is strictly more honest than a true-by-construction table equality: the kernel now shows the debt instead of silently certifying arithmetic on a recorded value.
 - Statement-level vacuity hides in conclusion types, not proof bodies: `∃ r : ℝ, e.measured = r` is provable by `⟨e.measured, rfl⟩` no matter how solemn the docstring, and `FinDist (Fin 1)` being a subsingleton refutes two universally-quantified "permanent" statements.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The inconsistent `spectralPVM_exists_axiom` sat directly on the Yang-Mills road: its import cone includes `SpectralTheorem`, `StonesTheorem`, and the PVM bridge that the mass-gap spectral apparatus rests on. Any theorem in that cone was provable-from-`False` until s648; the restated axiom returns the chapter to the honest in-house spectral construction (s635–s645) it was built to extend. Reopening `uv_stability` (Balaban) and the Wightman↔OS bridges as honest sorrys re-exposes the genuine constructive-QFT frontier that the gaming witnesses had papered over.

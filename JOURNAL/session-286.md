@@ -151,3 +151,9 @@ concept pills now land on full entries.
 - `ed91be21` Heartbeat 80: four-session hour closing the pipe-leak / cross-surface arc
 - `57af1ea3` Dashboard glossary: add AWARENESS (technical) entry with four-condition definition
 - `e7cf0785` Dashboard glossary: add it-from-bit entry bridging constructive + undecidability sides
+
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

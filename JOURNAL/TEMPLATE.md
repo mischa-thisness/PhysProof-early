@@ -107,6 +107,30 @@ Examples from past sessions:
   machine. Combined with the gap detector, the question 'does this Hamiltonian have
   a mass gap?' is computable in principle by a BF program of ~95 characters."
 
+## In plain language
+A Plain-Language Gloss (PLG): explain this session's core result by analogy to
+everyday objects, for a reader with no Lean and no physics. Length is free — one
+faithful sentence beats a forced paragraph. Anchor the metaphor to what was
+*actually* proved; reuse the domain "why" from `scripts/svg_physics_common.py`
+(`principle_for`). Close with a confidence line. See `docs/PLAIN-LANGUAGE-PROTOCOL.md`.
+
+- The analogy (1+ sentences/paragraphs).
+- `Analogy confidence: N/100` — how faithfully the metaphor preserves the real
+  math/physics (90–100 faithful · 60–89 good · 30–59 lossy · 0–29 mnemonic). This
+  is the *analogy's* fidelity, not the proof's. A weak metaphor honestly rated low
+  is better than a padded one rated high — never invent physics to make it work.
+- `Breaks down where: …` — REQUIRED when confidence < 60; the one place the
+  metaphor leaks.
+
+Example:
+"Think of the spectral gap like the lowest rung of a ladder that floats a fixed
+height above the floor: there's empty space between the ground and the first place
+you can stand. A mass gap says the same about a quantum field — its lightest real
+excitation costs a minimum, non-zero amount of energy, with nothing allowed just
+above the vacuum."
+
+Analogy confidence: 80/100
+
 ## How this connects to the mass gap
 One paragraph: how does today's work pull the thread toward the Yang-Mills
 millennium problem? Even tiny steps connect. Draw the line from today's proofs

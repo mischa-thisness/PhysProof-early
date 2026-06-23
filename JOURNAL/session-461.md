@@ -210,6 +210,12 @@ cost of the *wrong* encoding — it is the entropy of stating su(3) without
 telling the kernel it lives inside an associative algebra. Choosing the
 representation is choosing how much the proof has to compute.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Yang-Mills is a gauge theory; a gauge theory is built on a compact simple Lie

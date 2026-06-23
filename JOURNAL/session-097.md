@@ -71,6 +71,12 @@ No Lean sorrys attempted. The session itself calibrated 5 sorry difficulties fro
 - `CLAUDE.md` — 10 documentation drift fixes (file counts, linter list, integrity count, stale numbers)
 - `.sorry-db` — 5 difficulty calibrations applied
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The integrity system is the immune system of the proof. Every sorry that gets marked "done" must survive 14 automated checks before it's trusted. This session found that 11/14 checks are regex-based (evadable) and only 2/14 actually gate (exit non-zero). Strengthening these checks directly protects the 379 proved theorems that form the foundation under the mass gap statement. The new `attempt-log.py` prevents wasting future sessions re-trying failed strategies on the 124 remaining sorrys — each of which is a step toward or a dependency of the Yang-Mills mass gap.
 

@@ -110,6 +110,12 @@ genuine multi-step builds (the adjoint needs its own domain + denseness argument
   operator equation into an a.e.-pointwise one with no integrability bookkeeping, because equal
   integrands give equal integrals regardless of integrability.
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The Yang–Mills Hamiltonian is an unbounded self-adjoint operator, and the **mass gap is a gap in

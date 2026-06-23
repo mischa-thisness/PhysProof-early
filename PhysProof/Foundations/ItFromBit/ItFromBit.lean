@@ -119,6 +119,23 @@ PAPER: [Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST 
 This file is the philosophical capstone of PhysProof's It-from-Bit module, turning John Archibald Wheeler's 1990 thesis that every physical fact ultimately reduces to an information-theoretic yes-or-no answer into a literal Lean theorem. It proves that whether a finite energy spectrum has a spectral gap (a physical property, the it) is logically equivalent to whether a concrete Brainfuck program, the simplest Turing-complete language operating on a tape of bytes, outputs the single byte one (a computation, the bit). The argument composes two results: hasGap_iff_finiteSpectrumHasGap, a fully proved equivalence between the boolean decision procedure hasGap and the propositional FiniteSpectrumHasGap (requiring a ground state at zero, an energy-free band of width at least two, and at least one excited state), and gapDetectorUnary_correct (from GapCorrectness.lean), which certifies that the gap-detector Brainfuck program faithfully computes hasGap on unary-encoded input. The spectral gap is the central observable in the Yang-Mills Millennium Prize Problem (Jaffe and Witten, 2000), placing this informational bottom of the architecture opposite the physical top; Cubitt, Perez-Garcia, and Wolf (2015) sharpen the contrast by proving the general infinite-lattice spectral gap problem undecidable while this finite case stays decidable. Formalization status: the capstone theorem it_from_bit is now fully proved, with zero sorrys and zero local axioms in this file, and its entire dependency chain, including the previously open Brainfuck-tracing correctness lemma, is likewise sorry-free, so It-from-Bit is a complete, kernel-checked theorem.
 -/
 
+/- PLAIN
+Wheeler's slogan "it from bit" says every physical fact bottoms out in a yes-or-no answer. This file makes that literal for one case: asking whether a tiny energy system has a **gap** (a physical "it") is shown to be the *exact same question* as asking whether a short program prints the digit 1 (a computational "bit"). Think of a vending machine with a coin slot and a single lightbulb: feed in the system's energy levels as coins, and the bulb lights up if and only if the system has a gap. The proof builds that machine for real — as a program in Brainfuck, about the simplest programming language there is — and certifies the bulb never lies. So a statement about the physical world and a statement about a running computation are proven to be two faces of one coin.
+confidence: 72
+breaks: the equivalence is airtight only for this finite, decidable case; the general infinite-lattice version is provably undecidable (Cubitt–Perez-Garcia–Wolf 2015) — there the vending-machine bulb cannot exist, so the analogy must not be read as "every physical question is computable."
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="14" width="26" height="52" rx="3" stroke="var(--text2)"/>
+  <circle cx="21" cy="26" r="5" stroke="var(--green)"/>
+  <line x1="14" y1="40" x2="28" y2="40" stroke="var(--text2)"/>
+  <line x1="14" y1="48" x2="28" y2="48" stroke="var(--text2)"/>
+  <line x1="14" y1="56" x2="28" y2="56" stroke="var(--text2)"/>
+  <path d="M38 40 h10" stroke="var(--text2)"/>
+  <path d="M45 36 l4 4 l-4 4" stroke="var(--text2)"/>
+  <circle cx="62" cy="40" r="10" stroke="var(--green)"/>
+  <path d="M62 33 v9 M62 46 v1" stroke="var(--green)" stroke-width="2.2"/>
+</svg>
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof

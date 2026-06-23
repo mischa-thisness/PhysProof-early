@@ -46,6 +46,12 @@ The file reorganization reveals that Lean's single-pass processing model creates
 **(b) What was surprising:**
 The `noInput` predicate needs to handle loop unrolling: when `bfExecOne` encounters `.loop body`, it replaces it with `body ++ [.loop body] ++ rest`. The `noInput` predicate must recursively check loop bodies AND survive this expansion. This means `bfExecOne_preserves_noInput` is more than a simple structural lemma — it must account for the operational semantics of loop unrolling.
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Two parallel advances on the mass gap critical path:
 1. **Spectral pipeline**: `stepApprox_convergence` body is now sorry-free. The remaining bottleneck (`weighted_stepFun_L2_convergence`) is one measure-theoretic lemma away from closing the entire spectral integration pipeline, which feeds into the spectral theorem → Stone's theorem → Wightman axioms → mass gap formulation.

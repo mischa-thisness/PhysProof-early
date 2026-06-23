@@ -115,5 +115,11 @@ Scanner: 124 open, 281 done (+3 net)
 - PhysProof/Foundations/ItFromBit/TuringComplete.lean (compile refinement)
 - PhysProof/Foundations/ItFromBit/GapCorrectness.lean (guard fix)
 
+## In plain language
+In everyday terms: no algorithm can always decide whether the spectral gap exists. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The functionalCalculus_comp proof completes the functional calculus for unbounded self-adjoint operators — the key tool for defining f(T) for measurable f. The PVMBridge algebraic backbone (10 lemmas) reduces the critical path blocker gramSqrt_maps_to_domain to pure topology (density + closedness). Once that falls, boundedTransformClm → spectral theorem → Stone's theorem → Wightman axiom verification. The Encodable/Primcodable instances enable the computability/undecidability statements connecting spectral gaps to Turing machines. The ScalarField mass-shell lemmas (ω_p ≥ m) are exactly the inequality needed for freeScalarField_massGap.

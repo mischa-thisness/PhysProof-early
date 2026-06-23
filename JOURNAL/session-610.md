@@ -89,6 +89,12 @@ These were carried into s611 as a dedicated attack. The continuum-symbol L²(μ)
   `T = H/2π`; C. A. Egan & C. H. Lineweaver, *ApJ* **710**, 1825 (2010) — observable-universe
   entropy; Planck Collaboration, *A&A* **641**, A6 (2020) — Λ / H₀. (Validation inputs.)
 
+## In plain language
+In everyday terms: the universe contracts to a bounce and re-expands across aeons. (Auto-drafted from this journal’s cosmology content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The cyclic-universe Hamiltonian `Ĥ|k⟩ = E_k|k⟩` is the bounded diagonal operator `diagOnBasis`

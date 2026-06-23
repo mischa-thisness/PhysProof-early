@@ -93,6 +93,12 @@ Scanner: 152 open, 442 done (+2 net this session)
 - `PhysProof/Analysis/UnboundedOperator/Semigroup.lean` — +219/-8 lines
 - `PhysProof/Algebra/LieGroup/CompactSimple.lean` — +144/-22 lines
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Strong continuity of the Yosida semigroup (Agent 2) is step 6 of 7 in Hille-Yosida reverse — once complete, we can construct C₀-semigroups from closed operators satisfying resolvent bounds. This is the mathematical engine that converts Wightman axiom W2 (Poincaré covariance) into a well-defined Hamiltonian H generating time evolution U(t) = e^{-iHt}. The spectral theorem then decomposes H, and its spectral gap IS the mass gap.
 

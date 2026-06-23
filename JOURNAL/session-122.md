@@ -101,6 +101,12 @@ Confirms session 120 finding: 0 genuinely auto-provable sorrys remain.
 - `PhysProof/Analysis/UnboundedOperator/Semigroup.lean` — +146 lines (exp_diff_bound + lumer_phillips)
 - `PhysProof/Algebra/LieGroup/CompactSimple.lean` — +115 lines (SO(3) infrastructure)
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The SpectralMeasure `cauchySeq_stepApprox` restructuring is the single most impactful change: it's the bottleneck for defining PVM integration (∫f dE), which is needed for the spectral theorem (T = ∫λ dE(λ)), which gives Stone's theorem (U(t) = e^{-iHt}), which is axiom W4 (dynamics) of Wightman QFT, which is where the Hamiltonian H with mass gap Δ > 0 lives. Every link in this chain was gated on this Cauchy proof.
 

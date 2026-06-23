@@ -78,6 +78,12 @@ From session briefing:
 
 Scanner: 130 open, 504 done (was 133/501)
 
+## In plain language
+In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Fix the 3 statement bugs**: `isNonGaussian_implies_isNontrivial` needs replacement (done — new theorem added), `massGap_equivalence` needs `WickRotation` link hypothesis, `norm_sq_stepApprox_diff_le` needs correct RHS formulation
 2. **AUDIT-ACTIONS C1-C6 remain critical**: adjoint contagion (34 downstream), freeScalarField milestone, FockSpace CompleteSpace instances, SU(3)/SU(5) instances, True placeholder smoothness fields, vacuous axiom structures

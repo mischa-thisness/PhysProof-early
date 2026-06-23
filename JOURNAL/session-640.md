@@ -89,6 +89,12 @@ remain the raw record; the koans are what survived re-reading.
   The koan distillation is the textual analogue of `assert_no_sorry`: a periodic act that moves the
   stretch's truth from scattered hourly notes into one re-readable place.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The middle koan is the load-bearing one for the project: the gapped toy model shows the *shape* of the

@@ -34,6 +34,12 @@ Fix dashboard live events, then prove adjoint linearity and IsSelfAdjoint.isSymm
 - `adjoint.toFun.map_smul'`: **done** (was sorry)
 - `IsSelfAdjoint.isSymmetric`: **done** (was sorry)
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Prove spectrum_real** — key estimate: |Im(z)|·‖x‖ ≤ ‖(T-z)x‖ via Cauchy-Schwarz + symmetry. Then show z ∈ ρ(T) when Im(z) ≠ 0.
 2. **Prove IsSelfAdjoint.isClosed** — T* is closed (graph = orthogonal complement), T = T* → T closed.

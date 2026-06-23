@@ -62,6 +62,12 @@ makes the result easy to use. Iter 2's job wasn't to prove something
 new — it was to make the s384 iter 1 result accessible from one
 point. That's good loop discipline.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 The next major bridge piece is `yarotskyApprox_at_knot K j (hj : j ≤ 2^K)`

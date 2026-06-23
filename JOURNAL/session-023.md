@@ -46,6 +46,12 @@
 - `det_nonsing_inv` gives `Ring.inverse (det A)`, not `(det A)⁻¹` — need `Ring.inverse_one` to finish
 - Orthochronous condition `(Λ₁Λ₂)₀₀ > 0` is genuinely hard — requires Cauchy-Schwarz on the Minkowski inner product
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Fix MulAction proofs (subtype elaboration workaround)
 2. Fix PoincareGroup/PoincareCover semidirect product group laws

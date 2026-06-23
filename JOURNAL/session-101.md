@@ -45,6 +45,12 @@ No sorry count changes (the sorry was reduced in scope, not eliminated).
 ## Files modified
 - `PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean` — +121/-22 (density reduction, integralUnbounded equality, Vandermonde import)
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 This IS the mass gap definition's mathematical foundation. The spectral theorem uniqueness chain: `bounded_integrals_agree_of_represents` → `scalarMeasure_diag_eq_of_represents` → `proj_eq_of_represents` → `spectralMeasure_unique` → `spectral_theorem` (∃! E). Without uniqueness, the mass gap `E((0,Δ)) = 0` depends on which spectral measure you choose — making the Clay Millennium Problem statement ambiguous.
 

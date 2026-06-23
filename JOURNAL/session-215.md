@@ -96,6 +96,12 @@ has all the pieces: `cfcHom` (star-algebra homomorphism from C(spectrum) to
 operators), Riesz-Markov-Kakutani (functional → measure), CFC integration
 (commutativity). No pre-built PVM exists, but assembly is ~200 lines.
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Fix fermion API (10 calls):** Port the agent's `fermionSectorCore` code

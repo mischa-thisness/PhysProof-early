@@ -88,6 +88,12 @@ the upstream API was understood.
     `def continuousMapEquiv [CompactSpace α] : C(α, β) ≃ C_c(α, β)`.
     Used as the lift from `C(K, ℝ)` to `C_c(K, ℝ)`.
 
+## In plain language
+In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - **The Jordan-decomposition reconciliation.** This is the remaining

@@ -137,6 +137,12 @@ Sources:
   binder (flagged by the cosmetic-binder detector). The two coexist; the docstring
   states the subsumption without overclaiming a refactor I didn't do.
 
+## In plain language
+In everyday terms: a spike and a spread-out wave are Fourier partners of each other. (Auto-drafted from this journal’s distribution content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Closedness is the hypothesis the in-house spectral decomposition (`spectrum_eq_union`,

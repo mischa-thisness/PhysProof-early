@@ -138,6 +138,12 @@ deeper reading: the fix moved an untracked-but-existing theorem
 into the tracked-and-counted column, and the tracked column has
 always been the honest one.
 
+## In plain language
+In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 - If a future session adds another §4 / §5 /§6 closure theorem to

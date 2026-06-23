@@ -53,6 +53,12 @@ The `stepApprox_succ` false statement is a perfect example of how formalization 
 **(b) What was surprising:**
 The sorry frontier analysis revealed an unexpected structural constraint: the project has reached a phase where almost all remaining targets form interconnected dependency chains. Only 18/118 sorrys have no blocked_by dependencies, and most of those are in areas (FockSpace, MassGapFromLattice) with deep Mathlib gaps. The project's architecture — where theorems build on each other across files — means that individual sorry elimination becomes harder as the easy targets are exhausted. This is the formalization equivalent of the "last 10% takes 90% of the effort" rule.
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The sorry landscape analysis maps directly to the Yang-Mills mass gap problem. The spectral pipeline (`stepApprox_convergence` -> integralBounded -> spectral theorem -> Stone's theorem -> Haag-Kastler axioms -> Yang-Mills QFT) is the main trunk. The inner CauchySeq sorry in `stepApprox_convergence` is the first domino — without it, the entire spectral integration theory remains sorry'd, which means the functional calculus is sorry'd, which means the spectral theorem for unbounded operators is sorry'd, which means Stone's theorem (linking self-adjoint operators to unitary groups) is sorry'd, which means the Wightman axioms can't fully connect to the Haag-Kastler framework, which means the mass gap formulation has unresolved dependencies. One measure-theoretic lemma stands between us and a clean spectral pipeline.
 

@@ -113,3 +113,9 @@ overwritten when session 220 begins via `make session` or `make loop-start`.
 If you are reading this on the dashboard and see no real session 220
 content, it's because session 220 has not run yet. Check session 219
 for the most recent completed work.
+
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

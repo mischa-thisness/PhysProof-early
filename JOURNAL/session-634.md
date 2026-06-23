@@ -102,6 +102,12 @@ symlinked-`.lake` build): applied via diff-and-cp (confirmed the diff only repla
   boundary (independent rebuild + axiom check). This is the right division of labour for a long
   measure-theory tail.
 
+## In plain language
+In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Self-adjointness is the gate to the spectral theorem — only self-adjoint operators have a spectral

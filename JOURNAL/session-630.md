@@ -94,6 +94,12 @@ real-analysis argument (a multi-session build), not a one-liner off the existing
   (here: symmetry as `∀ (x y : domain), ⟪T x, ↑y⟫ = ⟪↑x, S y⟫`) turns the later API hook-up into a
   definitional one-liner. The cost is zero at proof time and the payoff is immediate reuse.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Self-adjointness is the gate to everything spectral: the Yang–Mills Hamiltonian must be self-adjoint

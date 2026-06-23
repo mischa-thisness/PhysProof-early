@@ -191,6 +191,12 @@ sorrys.
    scalarMeasure_eq sorry. Agent E. 36-line docstring with three
    concrete fix options for blocker (2).
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Build `lintegral_stepFun_eq_sum_scalarPVM` as a 30-line helper**

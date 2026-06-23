@@ -180,6 +180,12 @@ No new external citations. Internal references:
   `mul_le_mul_of_nonneg_right`, `norm_add_le`, `Submodule.add_mem`,
   `LinearMap.map_add` — the named lemmas used in the proof.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - **Should `analyticVectorSet T` be lifted to `Submodule ℂ H`?**

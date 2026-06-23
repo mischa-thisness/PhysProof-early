@@ -77,6 +77,12 @@ priority #1).
   is substantive if it unblocks downstream proof work — it satisfies the
   size-floor rule.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Close `hasDerivAt_expOrbit_general` via the now-imported Mathlib API.**

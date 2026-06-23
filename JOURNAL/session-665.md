@@ -121,6 +121,12 @@ theorems in `PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean` (full
   *looked* like a clean term. Fix: `simp only [offDiagIntegral]` (which beta-reduces)
   then `rw [integral_smul c f]` with explicit args.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The off-diagonal functional calculus `⟨x, f(A) y⟩ = ∫ f dμ_{x,y}` is the layer the

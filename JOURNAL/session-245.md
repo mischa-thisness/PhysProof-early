@@ -38,6 +38,12 @@ should require either elapsed_time > threshold OR iterations_run > 0
 before bumping; otherwise journal quality metrics get polluted with
 auto-stubs that score 0/100 through no fault of the author.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 Session 246 is live (briefing at `.session-briefing.md`). Since

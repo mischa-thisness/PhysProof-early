@@ -118,5 +118,11 @@ Declarations: 1571 (up from 1556, +15)
 - `scripts/emit.sh`: sysmetrics truncation exemption
 - `scripts/emit-sysmetrics.py`: direct curl with DNS resolve
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Three new sorry-free files strengthen the project's foundations. MassGapAsImpossibility now correctly connects the Yang-Mills mass gap to constructor theory's framework of possible/impossible tasks — if a QFT has a mass gap Δ, then exciting the vacuum to energy < Δ is a physically impossible task (states with those energies don't exist in the spectrum). AssociatedBundle's sections equivalence is needed for gauge field connections on the YM bundle. SpectralGapHierarchy completes the chain from QCD confinement through crystals to band gaps, showing mass gaps appear at every scale.

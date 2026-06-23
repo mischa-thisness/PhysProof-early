@@ -128,6 +128,12 @@ Declarations: 1377 (up from 1293, +84 new declarations)
 - PhysProof/Physics/QFT/FreeField/FockSpace.lean — creation operators (+217/-44)
 - PhysProof/Targets/MassGapFromOS.lean — YM Euclidean action (+13/-7)
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The pvmIntegralOp definition chain is now **complete** — no more sorry in the definition
 of the PVM integral operator. This means:

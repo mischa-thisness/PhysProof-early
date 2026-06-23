@@ -121,3 +121,9 @@ boxes on the left (W₁/b₁ top, W₂/b₂ bottom), the Fin-sum form via
 `reluMLP_apply_1d_1d` in the center, the `yarotskyMLPIndexEquiv` bridge
 on the right. The arrow from boxes → Fin-sum → re-indexed product
 shows the structural progression Step B's foundations enable.
+
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

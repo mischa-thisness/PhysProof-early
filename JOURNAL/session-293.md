@@ -131,3 +131,9 @@ the modern exact value. That's a story worth having in the benchmark
 ## Commits
 
 - `710563ee` Validation/JosephsonTest.lean: AC Josephson effect + 60-year K_J convergence
+
+## In plain language
+In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

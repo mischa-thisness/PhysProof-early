@@ -185,6 +185,12 @@ field-level operations.
   Springer 2012, Ch. 7.** Modern treatment connecting analytic
   vectors to deficiency indices.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects
 
 This iteration adds infrastructure for verifying Wightman's

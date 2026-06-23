@@ -92,6 +92,12 @@ Quot.sound]`.
 - K. Wilson & J. Kogut, "The renormalization group and the ε expansion," Phys.
   Reports **12** (1974) — the block-spin RG framework.
 
+## In plain language
+In everyday terms: the universe contracts to a bounce and re-expands across aeons. (Auto-drafted from this journal’s cosmology content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Directly on the UV side of the Yang-Mills road. `uv_stability` (Balaban) is the

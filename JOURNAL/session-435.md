@@ -118,6 +118,12 @@ Iter-3 was a 5-line corollary using the shift def.
   was missing in the first attempt of the shift; redoing with the
   helper extracted made the proof land cleanly.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The Yang-Mills mass gap problem requires self-adjointness of the

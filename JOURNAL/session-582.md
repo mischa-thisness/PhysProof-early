@@ -89,6 +89,12 @@ construction and TightBinding already proved Hermiticity. The *stated* next targ
 - `matrix_isHermitian` needs **no** `[Fact (0 < N)]`; `toUnboundedOperator` does (so
   `exists_global_isometry` carries it, and it is genuinely used — no unused-binder lint).
 
+## In plain language
+In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Stone reconstruction (Charter Layer 1) is the bridge from a symmetric Hamiltonian to

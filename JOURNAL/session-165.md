@@ -59,6 +59,12 @@ Surveyed all 123 open sorrys for provability:
 **(b) What was surprising:**
 - **WellFounded.fix opacity.** Lean 4's equation compiler turns recursive definitions into `WellFounded.fix` applications, which are opaque to the kernel's definitional unfolding. This means `noInput .moveRight` is NOT definitionally equal to `True`, even though the definition clearly says `| _ => True`. The equation lemmas provide propositional (not definitional) equality. This is a fundamental feature of Lean 4's well-founded recursion mechanism, and understanding it is critical for proving properties of recursive definitions.
 
+## In plain language
+In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **`null_determines_tensor`** (JacobsonDerivation.lean) — Medium-hard, 150-250 lines. Standalone proof, no infrastructure dependencies. Strategy: null tetrad coordinate proof.

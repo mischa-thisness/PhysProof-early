@@ -108,3 +108,9 @@ the substrate again.
 * Yarotsky, *Neural Networks* 94 (2017) 103-114, Proposition 2 —
   the deep-MLP construction this scaffolding generalizes the
   2-layer width-blowup form of.
+
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

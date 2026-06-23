@@ -151,6 +151,12 @@ without softening.
   closed by any tactic — the honest record is the axiom, and the `_unconditional`
   sorry is a marker, not a target.
 
+## In plain language
+In everyday terms: a region's information is capped by its boundary area, not its volume. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The holographic entropy cone is to holography what the 2D SU(N) exact solution

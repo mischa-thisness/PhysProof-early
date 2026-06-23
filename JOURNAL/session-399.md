@@ -96,6 +96,12 @@ iterations — iter-1 because it grounds the "no axiom whose
 statement is provable" rule, iter-2 because the "31 L2 axioms"
 claim is a charter-derived metric.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 1. **Should `check-doc-freshness.py` cover `docs/LAND-CRITERIA.md`?**

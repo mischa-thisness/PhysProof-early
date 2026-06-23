@@ -180,6 +180,12 @@ None this iteration — no Lean files touched. The relevant insight
 was process-level: an auto-detector's reported finding count is a
 lower bound on actual drift, not a complete inventory.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects
 
 This session's housekeeping work touches the same drift-detection

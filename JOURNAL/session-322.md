@@ -148,3 +148,9 @@ per the blueprint.
 - Session 321 journal — sym_zero structural inputs + Pattern catalog.
 - Heartbeat 100 — "two haves and a Cauchy–Schwarz away".
 - Heartbeat 102 — named the coercion-display tax as load-bearing.
+
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

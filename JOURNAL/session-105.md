@@ -138,6 +138,12 @@ Scanner: 112 open, 405 done
 - `Semigroup.lean` (+88/-12) — 1 proof
 - **Total: +1111/-350 lines across 8 files**
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The SpectralTheorem resolvent approach is THE critical path: once bounded_integrals_agree is proved, the spectral theorem is complete, unlocking Stone's theorem → Wightman axioms → Yang-Mills mass gap statement. The Semigroup Yosida chain (exp_contraction proved) feeds into Hille-Yosida → semigroup generation, which connects C₀-groups to self-adjoint generators. The OS Cauchy-Schwarz and contraction iteration advance the Euclidean → Minkowski reconstruction path. LCQFT becoming sorry-free completes the background-independent QFT functor, establishing that physics doesn't need fixed spacetime.
 

@@ -300,6 +300,12 @@ names are more informative than opaque sorry terms.
   conjuncts named types. The pattern works whenever a theorem body is a
   partial tuple with some concrete elements.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s gut content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The iter3 closures hit all four pillars of the "Living Proof" roadmap:

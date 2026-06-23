@@ -73,6 +73,12 @@ one.
   symmetric operator on a core, its closure, and the maximal multiplication
   operator coincide; this is that coincidence, formalized for the discrete diagonal.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the bigger picture
 
 This closes the central question of the s588→s597 arc: *what is the self-adjoint

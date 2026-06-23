@@ -71,6 +71,12 @@ and the proof requiring careful PiTensorProduct double induction,
 the safer move was to leave the foundation solid for a future
 session rather than risk a partial/incorrect proof.
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 The next session has a clear playbook:

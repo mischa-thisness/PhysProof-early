@@ -50,6 +50,12 @@ Prove `null_determines_tensor` — the key algebraic lemma for Jacobson's deriva
 **(b) What was surprising:**
 - **Pythagorean triples eliminate the main formalization obstacle.** Textbooks freely use (1/√2)(e₁ + e₂) as a null vector. In Lean, this introduces `Real.sqrt 2`, `Real.sq_sqrt`, and `Real.sqrt_pos` — all correct but adding 10-20 lines of boilerplate per null vector. Pythagorean triples (5,3,4,0) are null by pure arithmetic (25 = 9 + 16), computable by `norm_num`. This is a case where formalization finds a SIMPLER proof than the standard one.
 
+## In plain language
+In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **`sun_center_finite`** (SOConnectivity.lean) — Now clearly rated HARD. Needs either Schur's lemma or direct scalar characterization of center(SU(n)). ~100-200 lines.

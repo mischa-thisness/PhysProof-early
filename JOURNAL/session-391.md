@@ -129,6 +129,12 @@ discharge pattern compose without friction.
 - **Deffner, S. & Campbell, S. (2017).** *Quantum speed limits: review.*
   J. Phys. A **50**, 453001. arXiv:1705.08023.
 
+## In plain language
+In everyday terms: erasing one bit of information costs at least kT·ln2 of heat. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 1. **Black-hole-computer bit count derivation.** The `~3.83 × 10¹⁶`

@@ -119,6 +119,12 @@ Scanner: 122 open, 228 done (+6 net from session start)
 - PhysProof/Analysis/SpectralTheory/PVMBridge.lean — CFC bridge infra (+231/-15)
 - PhysProof/Algebra/LieGroup/CompactSimple.lean — Killing form (+33/-8)
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The spectral theory pipeline — PVM integral → spectral unitary group → Stone's theorem —
 is the mathematical backbone of quantum mechanics. The Hamiltonian H of a QFT generates

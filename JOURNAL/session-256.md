@@ -241,6 +241,12 @@ piece once the uniform-C hypothesis is added upstream.
   for free. The "honest count" is unchanged this session, but the
   "composable mass" of the project grew.
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The thermodynamic limit (`L → ∞`, lattice volume to infinite) is

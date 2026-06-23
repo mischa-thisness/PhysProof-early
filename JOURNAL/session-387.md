@@ -176,6 +176,12 @@ fix took ~2 min once the pattern issue was visible.
   (~150-300 LOC). I landed only the corollary at the discrete knots,
   which is partial. Honest stop: did NOT attempt the full bridge.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 1. The yarotsky-side linearity (`yarotskyApprox K` linear on each

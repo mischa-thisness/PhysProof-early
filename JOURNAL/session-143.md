@@ -36,6 +36,12 @@ No Lean proofs this session — this was an infrastructure/security hardening se
 - No sorry status changes this session (infrastructure-only session)
 - Scanner: 130 open, 507 done
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Activate `sorryInDef` + `barePropField` linters**: Add `@[nolint sorryInDef]` to ~21 known sorry'd definitions and `@[nolint barePropField]` to ~5 known bare-Prop structures, then uncomment the `#lint` line in `PhysProof.lean`
 2. **SpectralMeasure top targets**: `norm_sq_stepApprox_diff_le`, `integralDomain_dense`, `stepApprox_convergence`, `cauchySeq_truncIntegrals` (each unblocks 6)

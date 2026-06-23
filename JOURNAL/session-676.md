@@ -150,6 +150,12 @@ arcs.
   is a *new* `*_matches_derived` theorem proving the derived closed form lands in a
   band that refines the declared window. No existing proof is weakened.
 
+## In plain language
+In everyday terms: one big symmetry shatters into the Standard Model below a critical energy. (Auto-drafted from this journal’s gut content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Arc 1 is the UV side directly: Bałaban's multi-scale RG is tractable *because* the

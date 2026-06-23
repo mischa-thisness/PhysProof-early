@@ -43,6 +43,12 @@ Prove `adjoint_isClosed`, `IsSelfAdjoint.isClosed`, and `IsSymmetric.norm_shiftB
 - `IsSymmetric.inner_apply_self_conj`: new helper, **done** (code verified, needs re-apply)
 - `IsSymmetric.norm_shiftByScalar_le`: **in progress** (compiled through Step 3, Step 4 needs `RCLike.abs_im_le_norm` fix)
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 ### Re-apply proven code to Adjoint.lean (lines 173-227)

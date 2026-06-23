@@ -110,6 +110,12 @@ naming and proving small helpers — they aggregate.
     instance (the algebraic structure on `E →L[𝕜] F` that makes
     `bddPosPartExtCLM φ - φ` a `ContinuousLinearMap` directly).
 
+## In plain language
+In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - **The PositiveLinearMap bridge.** Mathlib's

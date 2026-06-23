@@ -131,6 +131,12 @@ is correct both physically and type-theoretically.
   has not moved the FockSpace blocker, and heartbeats 29–58 are
   correct to continue parking these two sorrys.
 
+## In plain language
+In everyday terms: the universe contracts to a bounce and re-expands across aeons. (Auto-drafted from this journal’s cosmology content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **`quantum_info` is now the smallest domain (7 entries).** Natural

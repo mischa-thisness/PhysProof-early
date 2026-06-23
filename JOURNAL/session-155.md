@@ -52,6 +52,12 @@ All 7 sorrys blocked. Root cause: `TimesliceHilbert` lacks InnerProductSpace (ne
 
 Scanner: 112 open, 540 done (+7 net from session start count of 533)
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Prove `stepApprox_convergence`** — Now that `Measurable f` is in the signature, prove via bounded martingale convergence on dyadic filtration (Mathlib's `Submartingale.exists_ae_tendsto_of_bdd`). Medium.

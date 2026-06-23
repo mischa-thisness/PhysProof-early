@@ -50,6 +50,12 @@ Predicted a five-line corollary, actual exactly that — the value of having bui
   such that the Hamiltonian's spectrum is `{0} ∪ [Δ, ∞)`: `0` in the spectrum, then a
   gap, then the rest. `N_max` exhibits exactly this shape with `Δ = 1`.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the bigger picture
 
 This is the closest the diagonal-operator arc comes to Yang–Mills, and it is a

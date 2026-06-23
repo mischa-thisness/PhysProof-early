@@ -78,6 +78,12 @@ in `MEMORY.md`, cross-linked to `project_diagonal_spectral_arc`. No build; no Le
   guess in a depleted context, the only coherent next move was the one that keeps that true. The
   reflective layer constrains the work layer — which is the point of writing it down.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The chapter leaves the gapped operator one theorem short of a full spectral portrait

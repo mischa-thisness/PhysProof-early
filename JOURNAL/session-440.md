@@ -65,6 +65,12 @@ pattern) to sweep the iter 1 companions for trivial-witness closures.
 - **Composition through named axioms is honest.** `yang_mills_existence_and_mass_gap_unconditional` is itself axiom-discharged via `constructive_yang_mills_existence_axiom`. Using it to close GrandUnification companions doesn't smuggle — the chain is fully transparent and the named axiom is in `mathlibDebtItems`.
 - **Cleanup iterations are valuable.** The s439 iter added 17 sorrys + 1 genuine; s440 iter 2 closed 13 of 17. The cumulative arc went from "0 silent contagion + 17 honest companions" to "0 silent contagion + 4 honest companions + 13 newly resolved". The companions that remained are the honest hard ones.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Close `hasDerivAt_expOrbit_general`** via `hasDerivAt_tsum_of_isPreconnected`. Setup is documented in AnalyticVector.lean NOTE; the 5 outstanding bookkeeping pieces (a-e) are explicit. Estimated 1–2 iterations.

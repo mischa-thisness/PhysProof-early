@@ -34,6 +34,12 @@ Create Lean skeleton files for the 7 missing quantum gravity theorem areas ident
 3. Lean 4's `simp only [defName]` does not unfold `def`s — use `unfold` or `delta` instead
 4. The DASHBOARD-GUIDE.md is essential reading for any session that touches the dashboard or emit protocol — I failed to read it and missed the emit workflow entirely
 
+## In plain language
+In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Sorry status changes
 - **New sorrys:** 2 (bdAction_singleton, bdCoefficient for d≠2)
 - **New True placeholders:** 25 (open physics problems and missing Mathlib infrastructure)

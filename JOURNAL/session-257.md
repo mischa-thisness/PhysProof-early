@@ -220,6 +220,12 @@ predicate is the atomic instance of this uniformity: three lines of Lean
 encode the idea that without a shared bound, no limiting object exists. The
 Clay Institute's million dollars is parked in that subscript-∞.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s functional_integral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The four-step Yang-Mills strategy (finite-lattice gap → infinite-volume limit →

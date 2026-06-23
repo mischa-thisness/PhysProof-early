@@ -32,6 +32,12 @@ No sorrys resolved -- skeleton creation session.
 - Constructive QFT pipeline needs its own sub-namespace
 - HodgeStar theorem returning sorry as type (not Prop) causes build error
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Unify PoincareGroup type names with WightmanAxioms
 2. Start filling sorrys in `PVMBridge.lean` (critical path bottleneck)

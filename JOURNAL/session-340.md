@@ -71,6 +71,12 @@ The plan's session estimates were a 30–50× overcalibration. The error mode: t
 
 The s309/s314 precedent is not a one-off. It is the shape of any axiom whose Lean encoding is weaker than its docstring claim. After s340, the `_axiom` suffix should be a yellow flag in any future audit: read the Lean type carefully before assuming the axiom is irretirable.
 
+## In plain language
+In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Pillar 5 closure unlocks Phase 2 (Yang-Mills mass gap, the long pole) earlier than budgeted. The plan budgeted 9 sessions for Phase 1; iteration 1 closed it. ~8 iterations gained for Phase 2's dispatch waves.

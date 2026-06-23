@@ -61,6 +61,12 @@ Broad attack: GapCorrectness sub-lemmas, MassGapFromOS, Semigroup, EpsteinGlaser
 - Curvature: 6 → 1
 - MassGapFromLattice: 7 → 6
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s distribution content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Complete GapCorrectness sub-lemmas (agent still running)
 2. Prove `sl2c_to_lorentz` (SL(2,C) → SO+(1,3) covering map)

@@ -121,6 +121,12 @@ holding.*
 
 Prepended to `Claude.Nature.md` as part of session close-out.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 - Cold-cycle returns LAND again unless: (a) Mischa provides a

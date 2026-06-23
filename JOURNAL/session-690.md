@@ -95,6 +95,12 @@ helper and everything else are untouched.
 - End-to-end validation is this iteration's own close-out deploy (expected
   fast).
 
+## In plain language
+In everyday terms: no local hidden-variable theory can reproduce quantum correlations. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Only operationally: the autonomous proof loop that produces the Yang–Mills and

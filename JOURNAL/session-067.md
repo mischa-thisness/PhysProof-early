@@ -147,6 +147,12 @@ inconsistent with the physical SU(n), or (b) we need to refine the `simple` fiel
 to require connectedness. Lean caught this: the proof of `center_finite` was
 suspiciously easy because it actually proves `center = ⊥`.
 
+## In plain language
+In everyday terms: no algorithm can always decide whether the spectral gap exists. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Lagrangian.lean being sorry-free means the entire classical mechanics foundation is
 complete: the Euler-Lagrange equations, Hamilton's principle, integration by parts,

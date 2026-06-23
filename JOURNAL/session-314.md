@@ -237,3 +237,9 @@ budget-correct but it does mean the honest-count progress today
 is from the tractable side, not the actually-hardest side. That
 is the trade-off the heartbeat predicted, and tonight's outcome
 is the data point for the prediction.
+
+## In plain language
+In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

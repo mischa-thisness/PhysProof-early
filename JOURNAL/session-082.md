@@ -129,5 +129,11 @@ Scanner: 124 open, 281 done (scanner may undercount — many new proofs in QD fi
 - PhysProof/Physics/Quantum/HarmonicOscillator.lean (1 new lemma)
 - PhysProof/Algebra/LieGroup/Representations.lean (character_conj_class proved)
 
+## In plain language
+In everyday terms: the world looks classical because one fact is copied across many witnesses. (Auto-drafted from this journal’s darwinism content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 gramSqrt_maps_to_domain is THE critical path breakthrough. The bounded transform B_T = T∘√S is now a well-defined bounded CLM on all of H. This directly unblocks: spectralPVM (construct PVM from B_T) → spectral_theorem (T = ∫λdE(λ)) → Stone's theorem (U(t) = e^{-iHt}) → Wightman axiom spectral condition → mass gap definition. The Curvature.lean sorry-free milestone means the gauge theory geometry (principal bundles + connections + curvature) is structurally complete for the Yang-Mills formulation. The QuantumDarwinism proofs (decoherence, envariance, Born rule) strengthen the information-theoretic bridge layer connecting computation to physics.

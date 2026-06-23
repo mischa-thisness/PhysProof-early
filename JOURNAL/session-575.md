@@ -83,6 +83,12 @@ Literature references for proved theorems (fill manually with WebSearch):
 
 - Completed the mechanical-honesty trio: `assert_no_sorry` (body→`sorryAx`) · `assert_not_axiom` (body→named axiom, s573) · `assert_not_vacuous` (statement→`True`
 
+## In plain language
+In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 1 sorrys proved, unblocking 0 downstream declarations.

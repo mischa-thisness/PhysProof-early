@@ -31,6 +31,12 @@ Close `spectrum_real` (the single highest-leverage proof target, stalled session
 - `sub_eq_iff_eq_add` for vector space equations (linarith doesn't work on H-valued terms)
 - Added import `Mathlib.Analysis.InnerProductSpace.Projection.Submodule` for `orthogonal_eq_bot_iff`
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Sorry status changes
 - `spectrum_real` → done (was open, 2 sorry tokens → 0)
 - `residualSpectrum_empty_of_isSelfAdjoint` → done (was open, 1 sorry token → 0)

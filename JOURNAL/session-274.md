@@ -99,6 +99,12 @@ by the two new theorems).
   thing the project's honest-count framework (session 247) is
   designed to produce.
 
+## In plain language
+In everyday terms: erasing one bit of information costs at least kT·ln2 of heat. (Auto-drafted from this journal’s info content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **FockSpace refactor** — now 9 sessions deferred (266-274).

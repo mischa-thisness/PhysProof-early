@@ -435,6 +435,12 @@ function via indicator truncation" pattern.
   rated hard per research, actually MEDIUM — 238 lines via Cholesky +
   Σ_σ Σ_τ ∏_i = N!·permanent identity. Clean structural proof.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The Yang-Mills mass gap problem (Clay $1M Millennium Prize) requires

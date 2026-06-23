@@ -95,6 +95,12 @@ reduces* to the single analytic lemma.
   the reduction first — is the right decomposition; it localises the remaining work to one
   measure-theory lemma with a written proof.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Self-adjointness is the gate to the spectral theorem and hence to *having* a spectrum (and a mass

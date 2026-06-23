@@ -94,6 +94,12 @@ representative/measured values, an independent simulation
 - Notably, a related work surfaced: "Conditional Cosmological Recurrence in Finite Hilbert
   Spaces" (inspirehep 9107785) — adjacent territory worth a future read.
 
+## In plain language
+In everyday terms: the universe contracts to a bounce and re-expands across aeons. (Auto-drafted from this journal’s cosmology content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The cyclic-universe Hamiltonian is the `diagOnBasis` bounded diagonal operator built across

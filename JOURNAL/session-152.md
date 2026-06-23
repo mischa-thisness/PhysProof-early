@@ -82,6 +82,12 @@ Parallel proof session targeting diverse files: SpectralMeasure pipeline (THE bo
 
 Scanner: 119 open, 525 done (+2)
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **`stepApprox_convergence` L² infrastructure**: Build Bochner integral connection between stepApprox and L²(`scalarPVMMeasure`). The measure is proved finite (IsFiniteMeasure). Need dominated convergence for step functions converging a.e. to bounded f. This unblocks `integralBounded_indicatorBdd_tendsto` (~20 lines once available) and 6 downstream sorrys.
 

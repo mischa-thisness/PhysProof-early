@@ -110,6 +110,12 @@ Fix 17 pre-existing build errors (DensityOperator, HardwareInTheLoop, Linter), t
 - `scripts/pantograph-audit.py` (new — full sorry sweep)
 - `Makefile` (pantograph-audit target + --new-only papers)
 
+## In plain language
+In everyday terms: the world looks classical because one fact is copied across many witnesses. (Auto-drafted from this journal’s darwinism content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 `sum_norm_sq_proj_mono` is THE foundation for spectral integration convergence. Without monotonicity of the dyadic projection sums, the step approximations can't be shown to converge (cauchySeq_stepApprox), which means T = ∫ λ dE(λ) can't be constructed, which means the Yang-Mills Hamiltonian can't be spectrally decomposed. Today's proof — together with the Pythagorean partition identity and the integralDomain submodule structure — closes the gap between "PVM exists" and "PVM integration is well-defined." The OS contraction property (Agent 4) is equally important: it's the key estimate that makes the Euclidean time-translation semigroup well-behaved, which is how the Hamiltonian is recovered in the OS reconstruction approach.
 

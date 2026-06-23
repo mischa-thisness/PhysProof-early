@@ -121,6 +121,12 @@ spectral truncation, but is not a formal corollary of the former.
 - `‖Complex.I * (s:ℂ)‖ = |s|` via `norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs`
   (the exact chain already used at the T=0 non-vacuity witness).
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Stone's theorem (Charter Layer 1) reconstructs the self-adjoint generator of a

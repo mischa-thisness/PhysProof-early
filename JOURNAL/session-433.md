@@ -109,6 +109,12 @@ No new external citations. Internal references:
 - AnalyticVector.lean iters 2-10 + iter-1 of new run (predecessor).
 - Mathlib's `tsum_zero`, `smul_zero`, `simp` machinery.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - **Should the `AnalyticOrbit.zero T` extraction be done for

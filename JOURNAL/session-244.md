@@ -85,6 +85,12 @@ via `#print axioms`.
   recording honest: each conjecture now has a named axiom for its
   claim rather than a `True` stub.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Finish the remaining 20 HIGH vacuous findings.** Files:

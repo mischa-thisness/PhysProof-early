@@ -37,6 +37,12 @@ All objectives completed.
 - No sorry status changes (infrastructure session)
 - Scanner: 130 open, 507 done
 
+## In plain language
+In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Parallel proof session on SpectralMeasure** — top 4 targets (norm_sq_stepApprox_diff_le, integralDomain_dense, stepApprox_convergence, cauchySeq_truncIntegrals), each unblocks 6
 2. **`Connection.lean` medium targets** — `pathVelocity`, `parallelTransport_const_loop`

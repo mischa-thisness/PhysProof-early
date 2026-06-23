@@ -134,6 +134,12 @@ built first try.
 - Empirical falsifiability confirmed (Mermin literal `4→3` breaks the
   build).
 
+## In plain language
+In everyday terms: no local hidden-variable theory can reproduce quantum correlations. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Indirectly, via the project's "empirically-certified formal physics"

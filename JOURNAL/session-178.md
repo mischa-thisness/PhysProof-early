@@ -38,6 +38,12 @@ All three were rated MEDIUM and had multi-line proof strategies written out. Act
 
 **(b) The emission redesign reveals a design tension in AI observability.** The live feed serves three masters: build log (completeness), reasoning trace (intelligence), and public engagement (accessibility). The old design mandated quotas per category (6-10 reasoning, 3-5 audience, 5-10 SVGs), producing well-categorized noise. The new design removes quotas and adds event types for the things that actually show intelligence: being wrong (`wrong`), asking questions (`question`), calibrating predictions (`calibration`). One genuine `wrong` event is worth ten decorative SVGs.
 
+## In plain language
+In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The `TimesliceHilbert` Lp refactor directly unblocks the transfer matrix spectral analysis pipeline. With `InnerProductSpace` proved, the next steps are: (1) show `transferMatrix` maps L² → L² (Schur's test), (2) express it as `ContinuousLinearMap`, (3) apply `CFC.log` for the operator logarithm, (4) eigenvalue analysis via Perron-Frobenius. This is the lattice-to-continuum pipeline that connects Wilson's lattice formulation to the Wightman axioms.
 

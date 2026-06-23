@@ -114,6 +114,12 @@ itself remains in muscle memory.
 - Reed-Simon Vol IV, *Analysis of Operators*. Academic Press, 1978.
   Theorem XIII.1 (min-max for self-adjoint operators).
 
+## In plain language
+In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - 8 entries remain in `mathlibDebtItems` after iter-5 (excluding the

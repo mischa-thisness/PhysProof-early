@@ -128,5 +128,11 @@ Scanner: 109 open, 302 done (+5 net done this session)
 - `PhysProof/Targets/YangMillsMassGap.lean` — +3 (signature update for it_from_bit_bridge)
 - `PhysProof/Physics/CondensedMatter/BandGap.lean` — +3 (signature update for it_from_bit_bridge)
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The spectral theorem decomposition (Agent 10) is the most architecturally significant result: `spectral_theorem` is now a structured proof with `pushforwardPVM` and `constructSpectralPVM` sorry-free, blocking only on `bounded_spectral_theorem` from PVMBridge. This makes the critical path dependency crystal clear: **spectralPVM → bounded_spectral_theorem → constructSpectralPVM_represents → spectral_theorem → Stone's theorem → Wightman axioms → mass gap**. Meanwhile, eliminating FockSpace definition sorrys (annihilationComponent, fermionic annihilation) reduces axiom contagion toward the free field construction that demonstrates the mass gap for the simplest case. The von Neumann entropy result (S=0 iff pure) connects quantum Darwinism to the information-theoretic bridge layer, and the It-from-Bit forward direction directly links BF gap detection to the mass gap statement.

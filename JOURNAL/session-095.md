@@ -146,6 +146,12 @@ Scanner: 114 open (-6), 379 done (+8)
 - `PhysProof.lean` — +3 imports
 - `CLAUDE.md` — updated directory structure + phase descriptions
 
+## In plain language
+In everyday terms: no local hidden-variable theory can reproduce quantum correlations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Bell's theorem doesn't directly prove the mass gap — but it proves that the framework in which we seek the mass gap is correct. The Yang-Mills mass gap problem is formulated within quantum field theory, which requires quantum nonlocality (Bell). The lattice approach preserves gauge invariance exactly (Wilson), and the continuum limit recovers Poincaré covariance (OS reconstruction). Without Bell, a critic could claim PhysProof's "It from Bit" is just a hidden variable theory — and LHV theories are experimentally falsified. Bell is the immune system that protects the entire edifice. Meanwhile, the dispatch prefix proofs advance the BF→RM Turing completeness chain (Layer 1), the OS contraction reduction advances reconstruction (Layer 3→Phase 5), and the transferMatrix definition reduces axiom contagion in the constructive QFT pipeline.
 

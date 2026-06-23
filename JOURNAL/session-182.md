@@ -51,6 +51,12 @@
 ## Literature
 No new literature references this session.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. **Prove transferMatrix_memLp sub-goals** — hypotheses now in scope, sub-goal A (AEStronglyMeasurable) first, then sub-goal B (pointwise bound)
 2. **Fix SteinsLemma EquationS88** — modify to avoid ring_nf or normalize consistently with v4.30

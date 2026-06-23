@@ -40,6 +40,12 @@ No sorrys targeted this session — infrastructure/tooling session.
 - Agents can accidentally modify files outside their scope (lakefile.toml). Always verify build after agent runs
 - `@dashboard` format inside Lean block comments `/- ... -/` works perfectly — Lean ignores it, Python parses it
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Deploy dashboard with `make deploy` to push the new API-driven node rendering live
 2. Verify dashboard renders correctly with nodes from .sorry-db

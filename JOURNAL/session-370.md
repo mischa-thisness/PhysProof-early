@@ -65,6 +65,12 @@ the do-block bridge. Iter 6 should close.
 - Honest proved: 783 → 784 (one new lemma).
 - Build: clean (8529 jobs).
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 **Iteration 6:** retry `uniformPLApprox_at_one` with the full toolkit:

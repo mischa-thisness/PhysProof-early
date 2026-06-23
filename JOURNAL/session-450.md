@@ -240,6 +240,12 @@ revision would falsify the framework.
   isNontrivial; only the *content* strengthening (replacing trivial
   vacuum with genuine YM measure) is Clay-class.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The Taylor-2 bound for the analytic-vector evolution (`norm_expOrbit_taylor_bound_at_t`)

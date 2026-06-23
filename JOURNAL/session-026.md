@@ -39,6 +39,12 @@ Set up PhysProof dev environment on Legion (CachyOS, 64GB RAM). Fix antiFundamen
 - Forgejo SSH: hostname `zima-forgejo.thisness.us` resolves to Proxmox host (192.168.8.121), not Forgejo container (192.168.8.126). Use LAN IP directly in SSH config.
 - `push-dashboard.sh` fails silently when payload contains characters outside shell variable range. Always use temp files for large JSON payloads to curl.
 
+## In plain language
+In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Continue critical path: SpectralMeasure.lean `integralBounded` (PVM bridge bottleneck)
 2. Prove easy condensed matter sorrys: `BravaisLattice.position`, `hasIndirectBandGap`, `TightBindingHamiltonian` instances

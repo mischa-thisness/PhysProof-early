@@ -90,6 +90,12 @@ All mathematical components independently verified (structural frame + 31K compu
 
 Scanner: 112 open, 533 done (+2 net)
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Add `Measurable f` to `stepApprox_convergence`** — Statement fix + prove via bounded martingale convergence. This finally unblocks the spectral integral pipeline. Medium.

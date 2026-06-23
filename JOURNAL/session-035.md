@@ -47,6 +47,12 @@ The distinction: **theorems** assert that something IS true (a fact about the ma
 ## Formalization insights
 Converting `axiom` to `noncomputable def ... := sorry` is a type-preserving transformation — both produce an opaque constant of the same type. All downstream code that used the axiom name continues to compile without changes. The only visible difference: the build now shows 8 additional sorry warnings. Those warnings are the honest signal that was previously suppressed.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The 5 axioms we kept — the spectral theorem, Stone's theorem, and the bounded inverse theorem — are the backbone of the Analysis track. The spectral theorem gives `T = ∫ λ dE(λ)`, which defines the mass gap as a property of the spectral measure E. Stone's theorem connects the Hamiltonian to time evolution via `U(t) = e^{iHt}`. The bounded inverse theorem ensures the resolvent `(T - zI)^{-1}` is bounded, enabling spectral decomposition. These are the theorems that the millennium problem USES, not the theorems it PROVES. Axiomatizing them is like saying "assume we have calculus" before doing physics — reasonable.
 

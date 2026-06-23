@@ -120,6 +120,12 @@ Stored in `.wheeler-research.json`.
   theorem — a structural carrier or a plain admission. Manufacturing a theorem there
   would be the exact fraud the honest-count framework exists to prevent.
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Tangentially but really. The subtree reuses the same in-house spectral/thermodynamic

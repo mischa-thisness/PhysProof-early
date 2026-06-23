@@ -26,6 +26,12 @@ This is actually a deep point about formalization: a type signature without a co
 
 In physics, we write `a†|0⟩ = |1⟩` and move on. In Lean, someone has to build `|0⟩` first.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The bounded transform `B = T(I + T²)^{-1/2}` is the key trick that reduces the unbounded spectral theorem (what we need for the mass gap) to the bounded spectral theorem (what Mathlib almost has).
 

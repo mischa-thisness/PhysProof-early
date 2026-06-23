@@ -152,6 +152,12 @@ real Ehrenfest theorem should use `i * [H,A]` as the observable on the RHS (this
 IS self-adjoint when A and H are). Lean caught this subtlety that a physicist
 might miss — the type system reveals that the hypothesis is stronger than intended.
 
+## In plain language
+In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The semigroup generator density proof (Pazy 1.2.4) is directly on the critical
 path: the Hamiltonian of a quantum system generates a C₀-semigroup (or unitary

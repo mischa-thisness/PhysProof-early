@@ -91,6 +91,12 @@ unitary-group candidate is well-defined on the dense analytic subspace. The
 project's habit of one-lemma-per-identity makes a large arc like this legible
 and re-checkable rather than a single opaque mega-proof.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Directly: Stone's theorem is on the spectral-theory backbone (Track A) that

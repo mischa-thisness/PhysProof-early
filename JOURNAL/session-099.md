@@ -78,6 +78,12 @@ All 14 passed at supersession start. Notable:
 - `PhysProof/Foundations/Pregeometry/CausalSet.lean` — +31/-2
 - `PhysProof/Foundations/Pregeometry/ReggeCalculus.lean` — +23/-0
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Three direct connections: (1) `temporalPlaquetteAction` completes the Wilson lattice action for temporal plaquettes — the transfer matrix formulation of lattice gauge theory, which is the primary constructive strategy for the mass gap. (2) The SpectralTheorem uniqueness lemmas (`stepApprox_eq_of_proj_Ico_eq`, `integralBounded_inner_eq_of_stepApprox_eq`) establish that the spectral measure is unique once it exists — needed for the mass gap to be well-defined. (3) `haltSimulation_of_halt` advances the "It from Bit" track — the BF compiler correctness chain that connects computation to physics.
 

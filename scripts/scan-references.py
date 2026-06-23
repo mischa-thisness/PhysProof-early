@@ -14,6 +14,12 @@ import sys
 import glob
 from datetime import datetime
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    import plg_lib
+except ImportError:
+    plg_lib = None
+
 LEAN_DIR = "PhysProof"
 DB_FILE = ".references-db"
 
@@ -22,6 +28,13 @@ REF_BLOCK_RE = re.compile(r'/- REFERENCES\s*\n(.*?)-/', re.DOTALL)
 
 # Regex to match /- NARRATIVE ... -/ blocks
 NARRATIVE_BLOCK_RE = re.compile(r'/- NARRATIVE\s*\n(.*?)-/', re.DOTALL)
+
+# Regex to match /- PLAIN ... -/ blocks — the hand-authored Plain-Language Gloss
+# (everyday-objects analogy + confidence + optional breaks + inline metaphor
+# SVG). This is the source of truth for a node's .plg card and the ONLY source
+# of its metaphor SVG (which cannot be honestly auto-generated). The block is
+# parsed by plg_lib.parse_lean_plg. docs/PLAIN-LANGUAGE-PROTOCOL.md.
+PLAIN_BLOCK_RE = re.compile(r'/- PLAIN\s*\n(.*?)-/', re.DOTALL)
 
 # Regex to match entry start: TYPE: citation text
 ENTRY_START_RE = re.compile(r'^(PAPER|TEXTBOOK|EXPERIMENT|OPEN):\s*(.+)')
@@ -143,6 +156,7 @@ def main():
     results = {}
     total_entries = 0
     narratives_count = 0
+    plain_count = 0
     by_type = {'PAPER': 0, 'TEXTBOOK': 0, 'EXPERIMENT': 0, 'OPEN': 0}
 
     for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=True)):
@@ -168,12 +182,25 @@ def main():
             narrative = narr_match.group(1).strip()
             narratives_count += 1
 
-        if file_refs or narrative:
+        # Extract Plain-Language Gloss block (/- PLAIN -/). Parsed into a
+        # structured {text, confidence, breaks, svg} via plg_lib so the node
+        # card and the coverage gate read a uniform shape.
+        plain = None
+        plain_match = PLAIN_BLOCK_RE.search(content)
+        if plain_match and plg_lib is not None:
+            parsed = plg_lib.parse_lean_plg(plain_match.group(1))
+            if parsed and parsed.get("text"):
+                plain = parsed
+                plain_count += 1
+
+        if file_refs or narrative or plain:
             entry = {}
             if file_refs:
                 entry["references"] = file_refs
             if narrative:
                 entry["narrative"] = narrative
+            if plain:
+                entry["plain"] = plain
             results[filepath] = entry
             total_entries += len(file_refs)
             for ref in file_refs:
@@ -189,6 +216,7 @@ def main():
         "stats": {
             "files_with_references": files_with_refs,
             "files_with_narratives": narratives_count,
+            "files_with_plain": plain_count,
             "total_entries": total_entries,
             "by_type": by_type,
         },
@@ -200,7 +228,7 @@ def main():
         json.dump(db, f, indent=2)
     os.replace(tmp_file, db_file)
 
-    print(f"Scanned {len(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=True))} files, found {total_entries} references in {files_with_refs} files, {narratives_count} narratives")
+    print(f"Scanned {len(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=True))} files, found {total_entries} references in {files_with_refs} files, {narratives_count} narratives, {plain_count} plain-language glosses")
 
 
 if __name__ == '__main__':

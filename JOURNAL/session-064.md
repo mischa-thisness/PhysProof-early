@@ -65,6 +65,12 @@ divergence of the base creates a one-way door: the longer you wait to merge, the
 work you lose. Of 130 worktrees, only 7 (based on current main) merged cleanly. The other
 53 with actual proof work — gone.
 
+## In plain language
+In everyday terms: no algorithm can always decide whether the spectral gap exists. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Three direct connections today: (1) `maxwellAction_eq_yangMills` formally establishes that
 Maxwell's electrodynamics IS Yang-Mills with G = U(1). The mass gap problem asks whether

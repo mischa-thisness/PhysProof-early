@@ -167,5 +167,11 @@ Declarations: 1556 (up from 1397, +159)
 
 Total: ~1,730 lines of new Lean code across 12 files.
 
+## In plain language
+In everyday terms: no algorithm can always decide whether the spectral gap exists. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The sl2c_to_lorentz definition (Agent 10) directly unblocks the Wightman covariance axiom W6 — the most critical remaining contagion chain. The PVMBridge helpers (Agent 3) advance the bounded transform toward the spectral theorem, which feeds Stone's theorem → unitary group representations → Wightman axiom W1. The integralLinearMap definition (Agent 2) is the PVM integral for unbounded functions, needed for the Hamiltonian H = ∫ λ dE(λ) whose spectral gap IS the mass gap. The SU(2)→SO(3) double cover (Agent 11) completes the Lie group topology needed for gauge group classification. BandGap going sorry-free (Agent 8) demonstrates the project can reach complete proofs in condensed matter submodules.

@@ -68,6 +68,12 @@ conditions were proved inline to avoid DecidableEq mismatches.
 Running the agent in an isolated worktree avoided .olean cache thrashing
 with the main tree.
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **bosonSectorCore fields (3 of 5 provable):** `add_left` is trivial

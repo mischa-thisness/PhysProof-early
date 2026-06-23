@@ -77,6 +77,12 @@ summit was the cheapest possible climb from a foundation this complete.
   range of `f`; here the closure of the discrete eigenvalue set) and the resolvent
   `(M_f − z)⁻¹ = M_{1/(f−z)}`, bounded for `z` off the essential range.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the bigger picture
 
 This completes the spectral theory of the concrete unbounded diagonal/number

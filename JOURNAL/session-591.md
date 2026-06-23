@@ -84,6 +84,12 @@ was right *before* the API recon and wrong after; the recon was the whole game.
 - Mathlib's `LinearPMap` / `Submodule.toLinearPMap` (Lean community) — the
   graph-to-partial-map construction reused here.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the bigger picture
 
 This is the missing rung between s588's *point* spectrum and the *full* spectrum.

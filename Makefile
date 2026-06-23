@@ -340,7 +340,7 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness nolint-audit check-bounds honesty-self-test test-bound-widening
+INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
@@ -349,6 +349,33 @@ integrity:
 
 nolint-audit:
 	@bash scripts/nolint-audit.sh --check
+
+# Plain-Language Gloss coverage (docs/PLAIN-LANGUAGE-PROTOCOL.md). ADVISORY
+# RAMP: reports analogy coverage across node narratives / heartbeats / emissions
+# / the latest journal without blocking, so `make integrity` surfaces backfill
+# progress. The HARD gates fire at their natural points — heartbeat-lint
+# --strict (#400+), narrative-audit/journal-quality/emission-compliance
+# --plg-gate. Run `make plg-gate` (post-backfill) to enforce them all at once.
+plg-coverage:
+	@python3 scripts/plg-confidence-metric.py --summary 2>/dev/null || true
+	@python3 scripts/narrative-audit.py --plg-summary 2>/dev/null || true
+	@python3 scripts/heartbeat-lint.py --check 2>/dev/null | grep -oE '[0-9]+ PLG-missing|clean' | head -1 | sed 's/^/  heartbeats: PLG /' || true
+	@python3 scripts/emission-compliance.py --summary 2>/dev/null | grep -oE 'cognitive events missing[^|]*' | sed 's/^/  emissions: /' || true
+	@LATEST=$$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1); \
+	  if python3 scripts/journal-quality.py --plg-gate "$$LATEST" >/dev/null 2>&1; then \
+	    echo "  journal: $$(basename $$LATEST) — In-plain-language gloss ✓"; \
+	  else \
+	    echo "  journal: $$(basename $$LATEST) — In-plain-language gloss missing (backfill pending)"; \
+	  fi
+
+# HARD Plain-Language Gloss gate — all surfaces, exit non-zero on any gap.
+# For CI / post-backfill enforcement (the per-node metaphor SVG stays advisory
+# until SVG backfill reaches 100%, per docs/PLAIN-LANGUAGE-PROTOCOL.md).
+plg-gate:
+	@python3 scripts/narrative-audit.py --plg-gate
+	@python3 scripts/heartbeat-lint.py --strict >/dev/null && echo "  heartbeats: PLG gate ✓"
+	@python3 scripts/emission-compliance.py --plg-gate
+	@LATEST=$$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1); python3 scripts/journal-quality.py --plg-gate "$$LATEST"
 
 # Bound-widening guard: fails when a Validation TestablePrediction interval
 # bound is relaxed across a commit (validation-as-proof methodology, §2.B).

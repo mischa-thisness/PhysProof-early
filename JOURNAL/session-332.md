@@ -77,6 +77,12 @@ most one session stale. The doc-freshness checker is the load-bearing
 mechanism — it's the only signal that surfaces this drift class
 proactively.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Indirectly. Accurate documentation is the substrate on which the

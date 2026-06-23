@@ -52,6 +52,12 @@ derivative `HasDerivAt o.expOrbit ((o.shift).expOrbit t) t` for
   doesn't auto-simp via `expOrbit_zero` because of how Lean unfolds
   the structure projection — the explicit named lemma bridges that.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Same as s434/s435/s436 — charter Layer 1 in-house Yang-Mills

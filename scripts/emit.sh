@@ -405,6 +405,43 @@ TARGET="${2:-}"
 MESSAGE="${3:-}"
 DEPTH="${4:-2}"
 
+# Plain-Language Gloss fields (docs/PLAIN-LANGUAGE-PROTOCOL.md). Cognitive /
+# result events (proved, milestone, discovery, insight, connection,
+# counterexample) carry an everyday-objects analogy + a self-rated confidence
+# 0-100 of how faithfully it preserves the real structure. Author them with
+# flags after the (optional) depth:
+#   emit.sh proved <target> "<formal message>" 1 \
+#       --plg "<everyday analogy>" --plg-conf 75 [--plg-breaks "<where it leaks>"]
+# Shorthand: an "<formal> || <analogy>" message auto-fills the analogy when no
+# --plg is given (reuses the existing || progressive-explain render). emit never
+# blocks on a missing gloss; coverage is enforced once at session close
+# (emission-compliance.py). The fields ride on the event verbatim (the dashboard
+# stores unknown fields unchanged) and the render shows a confidence badge.
+ANALOGY=""
+ANALOGY_CONF=""
+ANALOGY_BREAKS=""
+# If $4 is a flag (not a numeric depth), depth was omitted — default it and
+# start the flag scan at $4; else flags start at $5.
+case "$DEPTH" in
+    --*) DEPTH=2; _PLG_SCAN_FROM=4 ;;
+    *)   _PLG_SCAN_FROM=5 ;;
+esac
+_plg_rest=( "${@:$_PLG_SCAN_FROM}" )
+_plg_i=0
+while [ "$_plg_i" -lt "${#_plg_rest[@]}" ]; do
+    case "${_plg_rest[$_plg_i]}" in
+        --plg)        ANALOGY="${_plg_rest[$((_plg_i+1))]:-}"; _plg_i=$((_plg_i+2)) ;;
+        --plg-conf)   ANALOGY_CONF="${_plg_rest[$((_plg_i+1))]:-}"; _plg_i=$((_plg_i+2)) ;;
+        --plg-breaks) ANALOGY_BREAKS="${_plg_rest[$((_plg_i+1))]:-}"; _plg_i=$((_plg_i+2)) ;;
+        *) _plg_i=$((_plg_i+1)) ;;
+    esac
+done
+# || shorthand: split "<formal> || <analogy>" when no explicit --plg given.
+if [ -z "$ANALOGY" ] && printf '%s' "$MESSAGE" | grep -q '||'; then
+    ANALOGY="${MESSAGE##*||}"
+    ANALOGY="${ANALOGY# }"
+fi
+
 # Sub-agent namespace prefix (session 452): when emit.sh is invoked from a
 # sub-agent (hyperresearch sub-orchestrator, deep-research agent, etc.), the
 # sub-agent's wrapper should `export PHYSPROOF_SUBAGENT=<role-name>`. Insight-
@@ -508,6 +545,21 @@ fi
 # for the dashboard payload built below. (s574 fix — META/ots-forensic-audit-2026-05-27.md T2.1)
 LOG_MESSAGE="${MESSAGE//$'\n'/ }"
 LOG_MESSAGE="${LOG_MESSAGE//$'\r'/ }"
+# Fold the Plain-Language Gloss into the LOCAL log line only (the dashboard
+# payload keeps the clean message + the structured analogy field, so the card
+# renders it once). This lets emission-compliance.py verify PLG coverage from
+# the activity.log it already reads, with no new tracked file. Skip when the
+# analogy already rode in via the "<formal> || <analogy>" message shorthand.
+if [ -n "$ANALOGY" ]; then
+    case "$LOG_MESSAGE" in
+        *"||"*) ;;  # analogy already present in the message
+        *)
+            _LOG_AN="${ANALOGY//$'\n'/ }"; _LOG_AN="${_LOG_AN//$'\r'/ }"
+            LOG_MESSAGE="${LOG_MESSAGE} || ${_LOG_AN}"
+            [ -n "$ANALOGY_CONF" ] && LOG_MESSAGE="${LOG_MESSAGE} (plg ${ANALOGY_CONF}/100)"
+            ;;
+    esac
+fi
 log_activity "$(printf '[%s] %s | %s | %s' "$(date '+%H:%M:%S')" "$EVENT_TYPE" "$TARGET" "$LOG_MESSAGE")"
 
 # ── Build payload and push ───────────────────────────────────────────
@@ -519,7 +571,8 @@ case "$DASH_URL" in https://*) ;; *) exit 0 ;; esac
 GIT_HASH=$(git -C "$PROJECT_DIR" rev-parse --short HEAD 2>/dev/null || echo "")
 BRANCH=$(git -C "$PROJECT_DIR" branch --show-current 2>/dev/null || echo "")
 
-PAYLOAD=$(GIT_HASH="$GIT_HASH" BRANCH="$BRANCH" CHANNEL="$CHANNEL" DEPTH="$DEPTH" python3 -c "
+PAYLOAD=$(GIT_HASH="$GIT_HASH" BRANCH="$BRANCH" CHANNEL="$CHANNEL" DEPTH="$DEPTH" \
+    ANALOGY="$ANALOGY" ANALOGY_CONF="$ANALOGY_CONF" ANALOGY_BREAKS="$ANALOGY_BREAKS" python3 -c "
 import json, sys, os
 from datetime import datetime
 event = {
@@ -532,6 +585,17 @@ event = {
     'channel': os.environ.get('CHANNEL', 'activity'),
     'depth': int(os.environ.get('DEPTH', '2')),
 }
+# Plain-Language Gloss fields — only attach when present, so non-cognitive
+# events stay lean. analogy_conf coerces to int; left out if non-numeric.
+_an = os.environ.get('ANALOGY', '').strip()
+if _an:
+    event['analogy'] = _an
+    _c = os.environ.get('ANALOGY_CONF', '').strip()
+    if _c.isdigit():
+        event['analogy_conf'] = max(0, min(100, int(_c)))
+    _b = os.environ.get('ANALOGY_BREAKS', '').strip()
+    if _b:
+        event['analogy_breaks'] = _b
 print(json.dumps(event))
 " "$EVENT_TYPE" "$TARGET" "$MESSAGE" 2>/dev/null)
 

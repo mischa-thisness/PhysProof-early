@@ -124,6 +124,12 @@ Two near-cascade points that resolved cleanly:
 - `interval_cases j` for the K=0 base case neatly enumerates
   j ∈ {0, 1} via the `j ≤ 2^0 = 1` bound.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 1. Is `yarotskyApprox_at_knot` worth marking `@[simp]`? The j=0,

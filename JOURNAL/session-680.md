@@ -117,6 +117,12 @@ which is the multi-session piece.
   `CStarRing` — the C*-norm is a scoped instance; concrete operator-norm bounds
   need `CStarMatrix` / `open scoped Matrix.L2OpNorm`.
 
+## In plain language
+In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Tsirelson's bound is the quantum-information cousin of the mass-gap story:

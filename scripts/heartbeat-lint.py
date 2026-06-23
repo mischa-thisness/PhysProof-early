@@ -57,6 +57,15 @@ from _heartbeat_re import (  # noqa: E402
     labels as hb_labels,
     count as hb_count,
 )
+import plg_lib  # noqa: E402  (shared Plain-Language Gloss rule)
+
+# Every heartbeat from this number on must carry a Plain-Language Gloss: one
+# plain-language analogy in the prose body + a confidence marker (an inline
+# `(analogy confidence N/100)` or a `<!-- plg: conf=N breaks="…" -->`). The era
+# threshold keeps `--strict` from retroactively tripping on the pre-PLG backlog;
+# the backfill task lowers PLG_REQUIRED_FROM_N to 1 once every entry carries one.
+# Set to (max heartbeat at wiring time) + 1 = 400.
+PLG_REQUIRED_FROM_N = 400
 
 SVG_RE = re.compile(r"<svg\b.*?</svg>", re.IGNORECASE | re.DOTALL)
 COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
@@ -132,6 +141,20 @@ def analyze(text: str, recent: int) -> Dict:
         if words < BODY_FLOOR_WORDS:
             bodyless.append((e["n"], words))
 
+    # Plain-Language Gloss coverage. plg_absent = recent entries without a valid
+    # PLG (advisory meter); plg_missing = those at/after the PLG era that lack one
+    # (strict failures). The marker carries confidence; the prose body is the
+    # analogy carrier, so heartbeat_plg() validates against the whole block.
+    plg_absent = []
+    plg_missing = []
+    for e in window:
+        plg = plg_lib.heartbeat_plg(e["block"])
+        ok = bool(plg) and plg_lib.validate_plg(plg)[0]
+        if not ok:
+            plg_absent.append(e["n"])
+            if e["n"] >= PLG_REQUIRED_FROM_N:
+                plg_missing.append(e["n"])
+
     midnight = [e["n"] for e in window if _stamp_time(e["block"]) == "00:00"]
 
     # --- structure ---
@@ -159,6 +182,8 @@ def analyze(text: str, recent: int) -> Dict:
         "rote": rote,
         "hypothesis": hypothesis,
         "bodyless": bodyless,
+        "plg_absent": plg_absent,
+        "plg_missing": plg_missing,
         "midnight": midnight,
         "dupes": dupes,
         "gaps": gaps,
@@ -211,6 +236,15 @@ def report(a: Dict) -> List[str]:
                  f"{BODY_FLOOR_WORDS} words of prose — {ex}")
     else:
         L.append(f"  • bodyless: none (all ≥ {BODY_FLOOR_WORDS} prose words) ✓")
+    covered = a["window"] - len(a.get("plg_absent", []))
+    if a.get("plg_missing"):
+        ex = ", ".join(f"#{n}" for n in a["plg_missing"])
+        L.append(f"  • PLG MISSING: {len(a['plg_missing'])} entry(ies) at/after "
+                 f"#{PLG_REQUIRED_FROM_N} lack a valid Plain-Language Gloss "
+                 f"(analogy + confidence) — {ex}")
+    else:
+        L.append(f"  • PLG (≥#{PLG_REQUIRED_FROM_N}): none missing ✓ "
+                 f"[{covered}/{a['window']} recent carry a gloss]")
     if a["dupes"]:
         L.append("  • DUPLICATE n: "
                  + ", ".join(f"{n}×{c}" for n, c in sorted(a["dupes"].items())))
@@ -246,7 +280,8 @@ def structural_problem(a: Dict, baseline_distinct_dupes: int = 6) -> bool:
     new_dupes = len(a["dupes"]) > baseline_distinct_dupes
     return bool(new_dupes
                 or a["canonical_count"] != a["bash_count"]
-                or a["bodyless"])
+                or a["bodyless"]
+                or a.get("plg_missing"))
 
 
 def main() -> int:
@@ -271,6 +306,8 @@ def main() -> int:
             flags.append("cross-path mismatch")
         if a["midnight"]:
             flags.append(f"{len(a['midnight'])} 00:00")
+        if a.get("plg_missing"):
+            flags.append(f"{len(a['plg_missing'])} PLG-missing")
         tail = ("; " + ", ".join(flags)) if flags else "; clean"
         print(f"heartbeat-lint: {a['total']} entries, {pct:.0f}% rote, "
               f"koan backlog {a['koan_backlog']}{tail}")

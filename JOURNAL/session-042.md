@@ -17,6 +17,12 @@ The `generate-blueprints.py` script (modified with 834 lines of changes in the s
 
 Rule 1 of PhysProof: **Everything must typecheck.** Automated scripts that modify `.lean` files MUST verify compilation before committing.
 
+## In plain language
+In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Build hygiene IS the mass gap infrastructure. A broken build means zero progress. The 10 minutes spent reverting 6 files preserved the integrity of 104 proven theorems.
 

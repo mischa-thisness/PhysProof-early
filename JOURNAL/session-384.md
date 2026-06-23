@@ -161,6 +161,12 @@ The breakthrough on `_at_knot_le_pred` was a calibration surprise:
 predicted ~50 LOC for the closure step; actual ~12 LOC. The bridge
 stack's cleanliness paid off more than expected.
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 For the next iteration:

@@ -39,6 +39,12 @@ Resolve sorrys across multiple independent files using 7 parallel subagents.
 - Killing form sign: standard convention is κ(X,Y) = 2n·Tr(XY) for su(n), NOT -2n — gives negative definiteness since Tr(X²) ≤ 0 for skew-Hermitian
 - `fderiv_clm_apply` is the key lemma for differentiating CLM application (used in Maxwell Bianchi)
 
+## In plain language
+In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. Close Adjoint.lean (3 sorrys: adjoint def, hellinger_toeplitz, le_adjoint_adjoint)
 2. Close Spectrum.lean resolventSet_isOpen (last sorry in a 95% file)

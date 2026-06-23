@@ -63,6 +63,12 @@ is the build). Deferred to a focused iteration. Then: closability → self-adjoi
   the second is the real analysis. Landing the membership criterion alone is honest partial
   progress, not a stub, because it is a true reusable lemma on its own.
 
+## In plain language
+In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The unbounded multiplication operator is the continuum model of the kind of densely-defined

@@ -122,6 +122,12 @@ group — just diagonal matrices and one 90-degree rotation per pair of coordina
 These generate all of SU(n), but the proof never needs that fact. It only needs that
 these specific matrices are IN SU(n) and that they span ℂ^n from any nonzero vector.
 
+## In plain language
+In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 Parallel transport and holonomy are the geometric heart of gauge theory. The Yang-Mills
 connection is an Ehresmann connection on a principal G-bundle, and the curvature

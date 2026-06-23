@@ -74,4 +74,10 @@ Total: 24 .lean files modified.
 - [02:35:59] proved **dispatchBlock_matching_decBranch**: Statement bug fixed: added regs<256 hypothesis for UInt8 overflow. Remaining sorry trivial via omega.
 - [10:24:16] insight **so3_no_proper_normal_subgroup**: Structural decomposition: monolithic sorry → 2 proved lemmas (det(R-I)=0 via antisymmetry, trace_conj via orthogonal inverse=transpose) + 3 focused he
 
+## In plain language
+In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap

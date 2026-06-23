@@ -55,6 +55,12 @@ Mathlib source carefully — saw the instance, knew it would auto-fire.
     `rieszMeasure_le_of_eq_one` applied to the constant-1 function
     on `Set.univ = isCompact_univ`.
 
+## In plain language
+In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **Iter-22: integral pairing.** Use `RealRMK.integral_rieszMeasure`

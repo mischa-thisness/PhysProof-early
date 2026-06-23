@@ -222,6 +222,12 @@ iteration of the night.
 3. `e49c550c` — session 204 iter 5: audit placeholder-dependent
    statements. Agent O. 44 insertions, 6 deletions. Audit annotation.
 
+## In plain language
+In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **More definition fills.** The pattern is reliable: identify a

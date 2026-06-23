@@ -229,6 +229,12 @@ worked with `T` directly without leaving the matrix-as-LinearMap world.
 **Lesson: when stuck at a bridge, look for an alternate side of the
 same equation rather than forcing the bridge.**
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 `hermitian_eigenvalues₀_continuous` was a Mathlib-debt axiom feeding the

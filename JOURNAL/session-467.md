@@ -215,6 +215,12 @@ The trio of Cartan-direction signatures is now algebraically complete:
   `-(-3/2 · X k)` to `(3/2)·X k`. The `try ring` suffix made the pattern
   robust without per-case dispatch.
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 QCD is an SU(3) gauge theory; its eight gauge bosons are the gluons, and

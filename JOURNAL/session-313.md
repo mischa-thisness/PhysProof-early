@@ -97,3 +97,9 @@ PVM-collapse projector array).
 - `.regime.json`: regime=LAND, confidence=high, attackable=0
 - `JOURNAL/session-312.md` for context (1 hour ago, same verdict)
 - `docs/LAND-CRITERIA.md` (session 308) for the rule
+
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.

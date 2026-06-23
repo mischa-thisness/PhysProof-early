@@ -94,6 +94,12 @@ The plan was 50–100× over-calibrated for *labeling* work but is correctly cal
 
 **The deeper pattern.** Across sessions 340 and 341, the dominant move was *making the honest-count framework expressive enough to capture what's already true*. Session 340: the careful-statement move makes visible that some axioms have Lean types weaker than their docstring claims. Session 341: the frontier-research classification makes visible that some axioms are deliberately deferred research, not removable placeholders. Both moves *increase* visible structure without proving anything new — they correct the framework's resolution. The honest-count framework is at session 341 *more honest about its own gaps* than it was at session 339, which is itself a session-247-style improvement.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Yang-mills SHAPED means: every YM-scope axiom has a named referent (L2 Mathlib-debt with named lemma OR L4 frontier-research with literature handle); every YM-scope unconditional companion is status=done (axiom-discharged against named L2 axioms or proved genuinely); every named blocker in the criteria is in the contribution ledger.

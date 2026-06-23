@@ -133,6 +133,12 @@ Net: +11 proved, +18 new sorrys from 6 new files, -8 net open sorrys
 - `README.md` (source tree, stats, build order, firsts, feasibility)
 - `.sorry-db` (regenerated)
 
+## In plain language
+In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 This session built the **entire constructive QFT pipeline** in Lean types, from lattice to continuum. The chain is now:
 

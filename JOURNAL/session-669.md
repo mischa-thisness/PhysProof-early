@@ -74,6 +74,12 @@ scanner preserves it) had to be mapped before R6 could be trusted to stick.
   version over-ran the span into the next decl's docstring and saw a second "sorry"
   inside a `/-- -/` comment.
 
+## In plain language
+In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Indirectly but materially: the Yang-Mills road is a long chain of hard,

@@ -254,6 +254,12 @@ witness that experimental central values lie in their physical bands.
   `[0, 0.7]` absorb the imprecision. Same logic for Barreiro 2008
   (`1.63 ± 0.02` vs. a more aggressive `1.630 ± 0.006`).
 
+## In plain language
+In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 
 1. **FockSpace refactor — still the dominant carry-forward.** Five

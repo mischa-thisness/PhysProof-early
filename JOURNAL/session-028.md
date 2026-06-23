@@ -25,6 +25,12 @@ But to prove `H = H*` (Hermitian), you need to show that the pattern of bonds is
 
 The proof came down to two facts: `Or.comm` (the logical tautology "A or B iff B or A" — adjacency is symmetric) and `Nat.min_comm` (minimum is commutative — bond type doesn't depend on direction). Two commutativity lemmas, one from logic, one from arithmetic, combining to prove a fact about quantum mechanics. Math is all one thing.
 
+## In plain language
+In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 The SSH model is the simplest system with a spectral gap — a "band gap" between its valence and conduction energy bands. When the two hopping amplitudes t1 and t2 differ, the gap is exactly `2|t1 - t2|`. This band gap IS a mass gap: it's the same `HasMassGap` predicate applied to the tight-binding Hamiltonian wrapped as an `UnboundedOperator`.
 

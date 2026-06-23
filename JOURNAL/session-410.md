@@ -102,6 +102,12 @@ Calibration: rated MEDIUM, actually EASY — MEDIUM target completed in EASY tim
   - `Mathlib.Tactic.LinearCombination`: `linear_combination`
     (used to derive `f₁ + g₂ = g₁ + f₂` from `f₁ - f₂ = g₁ - g₂`).
 
+## In plain language
+In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - **Scalar homogeneity for general c** (`bddPosPartExt φ (c • f) =

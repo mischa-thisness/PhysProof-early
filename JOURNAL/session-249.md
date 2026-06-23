@@ -256,6 +256,12 @@ quantified).
   (the finite MLP parameters). The mass gap, the Hubble constant,
   any computable continuous observable — all digital at the end.
 
+## In plain language
+In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 The scalar UAT is the foundational piece for

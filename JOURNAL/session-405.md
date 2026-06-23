@@ -102,6 +102,12 @@ memory.
 - Hall, B.C. *Lie Groups, Lie Algebras, and Representations*, 2nd ed.
   Springer, 2015. §3 (matrix Lie groups + smooth structure).
 
+## In plain language
+In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## Open questions
 
 - After 17 axiom entries, the per-file LOC clusters are:

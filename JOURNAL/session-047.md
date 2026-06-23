@@ -35,6 +35,12 @@ Only `ScalarField.lean` required changes (2 new sorry'd fields: `hamiltonian_sel
 ## Formalization insights
 Changing four type signatures in one file — with zero changes to any proof — made the difference between a theorem that would win a Millennium Prize and one that wouldn't. The old `energyMomentumOp : Fin 4 → (H →L[ℂ] H)` compiled perfectly, passed all type checks, and looked impressive. But bounded operators can't represent interacting quantum fields (Hellinger-Toeplitz: a symmetric everywhere-defined operator is bounded, but interacting Hamiltonians have unbounded spectrum). The type `H →L[ℂ] H` was too small for the physics. The type `UnboundedOperator H` is right. The entire difference is one import and a few type annotations. Types are theorems.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 This IS the mass gap. The theorem `yang_mills_existence_and_mass_gap` now asks the right question: does there exist a spectral measure E for the Hamiltonian such that E((0,Δ)) = 0 and E([Δ,∞)) ≠ 0? This is exactly what Jaffe and Witten asked for. Every sorry in the spectral theory track (Phases 1A-1E) now flows directly into this theorem through the `SpectralMeasure` and `UnboundedOperator` types. The dependency chain is honest for the first time.
 

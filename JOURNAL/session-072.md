@@ -57,6 +57,12 @@ than individual agent failures.
 
 Scanner: 129 open, 213 done (+1 net from session 071 end)
 
+## In plain language
+In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## What should happen next
 1. `pvmIntegralOp` — direct PVM integral as norm-limit of step functions (unblocks Stone's)
 2. SO(n) connected inductive step — retry (lost to API outage)

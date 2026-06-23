@@ -45,13 +45,12 @@ RETRY_DELAYS = [5, 15]
 SYSTEM_PROMPT = """\
 You are writing scientific narratives for PhysProof, a Lean 4 library that formalizes physics from first principles toward the Yang-Mills existence and mass gap problem.
 
-Write a single paragraph (5-8 sentences, 150-250 words) with this structure:
-1. Accessible hook: one sentence explaining what this formalizes and why it matters (for any reader)
-2. Technical context: proof strategy, which references it follows, key mathematical choices
-3. Experimental/empirical connection: how the formalized theory relates to real-world physics (if applicable)
-4. Formalization status: what's proved vs. sorry'd, and what the gaps mean
+Output EXACTLY these four labeled blocks, in this order, each on its own line(s):
 
-Write in prose, not bullet points. Use plain language for the hook, then increase technical depth. Do not use markdown formatting -- output plain text only."""
+NARRATIVE: <a single paragraph, 5-8 sentences, 150-250 words, with this structure: (1) accessible hook — what this formalizes and why it matters, for any reader; (2) technical context — proof strategy, references followed, key mathematical choices; (3) experimental/empirical connection, if applicable; (4) formalization status — what's proved vs. sorry'd and what the gaps mean. Prose, no bullet points, no markdown.>
+PLAIN: <a Plain-Language Gloss: explain what this file formalizes by ANALOGY to everyday objects, for a reader with no Lean and no physics. 1-4 sentences. Anchor the metaphor to what this file ACTUALLY formalizes — do NOT introduce physics or claims not present in the references/docstrings above. You may bold one key term with **double asterisks**.>
+CONFIDENCE: <an integer 0-100: how faithfully your PLAIN analogy preserves the real math/physics. 90-100 = structurally faithful; 60-89 = good intuition; 30-59 = evocative but lossy; 0-29 = loose mnemonic. Rate honestly — a weak analogy scored low is correct, a forced analogy scored high is not.>
+BREAKS: <one clause naming where the analogy leaks. REQUIRED when CONFIDENCE < 60; otherwise write "none".>"""
 
 
 # ---------------------------------------------------------------------------
@@ -149,6 +148,42 @@ def compute_input_hash(file_refs, sorry_summary):
     """SHA-256 hash of references + sorry summary, truncated to 16 chars."""
     payload = json.dumps({"refs": file_refs, "sorry": sorry_summary}, sort_keys=True)
     return hashlib.sha256(payload.encode()).hexdigest()[:16]
+
+
+def parse_narrative_output(text):
+    """Split the model's labeled output into its four blocks.
+
+    Returns {narrative, plain, plain_confidence, plain_breaks}. Tolerant of a
+    model that omits labels: if no NARRATIVE: label is found, the whole text is
+    the narrative and the PLG fields are left empty (the audit then flags the
+    file as needing a hand-authored /- PLAIN -/ gloss).
+    """
+    import re
+    out = {"narrative": text.strip(), "plain": None,
+           "plain_confidence": None, "plain_breaks": None}
+    if "NARRATIVE:" not in text.upper():
+        return out
+
+    def grab(label, nxt):
+        # label .. up to the next label or end (case-insensitive labels)
+        pat = re.compile(r"(?is)" + label + r"\s*:\s*(.*?)\s*(?:" + nxt + r"\s*:|$)")
+        m = pat.search(text)
+        return m.group(1).strip() if m else ""
+
+    narrative = grab("NARRATIVE", "PLAIN")
+    plain = grab("PLAIN", "CONFIDENCE")
+    conf_raw = grab("CONFIDENCE", "BREAKS")
+    breaks = grab("BREAKS", "$a")  # no following label
+    if narrative:
+        out["narrative"] = narrative
+    if plain:
+        out["plain"] = plain
+    mconf = re.search(r"\d{1,3}", conf_raw or "")
+    if mconf:
+        out["plain_confidence"] = max(0, min(100, int(mconf.group(0))))
+    if breaks and breaks.strip().lower() not in ("none", "n/a", "-"):
+        out["plain_breaks"] = breaks.strip()
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -278,7 +313,11 @@ def main():
 
         # Check cache
         cached = existing_narratives.get("files", {}).get(file_path, {})
-        if cached.get("input_hash") == input_hash and cached.get("narrative"):
+        # Require the `plain` field too, so pre-PLG cache entries regenerate once
+        # to pick up the Plain-Language Gloss. ('plain' present as a key — even
+        # null — means it was generated under the PLG-aware prompt.)
+        if (cached.get("input_hash") == input_hash and cached.get("narrative")
+                and "plain" in cached):
             print(f"  [{idx}/{n_files}] {file_path}... [cached]")
             result_files[file_path] = cached
             stats["files_cached"] += 1
@@ -297,8 +336,12 @@ def main():
 
         try:
             text, tokens = call_claude_cli(user_prompt)
+            parsed = parse_narrative_output(text)
             result_files[file_path] = {
-                "narrative": text,
+                "narrative": parsed["narrative"],
+                "plain": parsed["plain"],
+                "plain_confidence": parsed["plain_confidence"],
+                "plain_breaks": parsed["plain_breaks"],
                 "input_hash": input_hash,
                 "generated_at": datetime.now(timezone.utc).isoformat(),
                 "tokens_used": tokens,

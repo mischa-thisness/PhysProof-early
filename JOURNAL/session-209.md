@@ -323,6 +323,12 @@ Lifting the HKTheory as a hypothesis is the right move: it exits the
 B(H) overestimate trap entirely and acknowledges that the real
 construction needs Borchers 1962's C*-subalgebra framework.
 
+## In plain language
+In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s gut content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Every closure in the Millennium cluster (`yang_mills_3d_mass_gap`,

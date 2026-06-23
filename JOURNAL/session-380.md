@@ -116,6 +116,12 @@ applied verbatim to s380 by substituting the inequality target. The
 template is becoming a stable reusable piece — candidate for further
 abstraction (e.g. a `Yarotsky.threshold_bound` lemma family).
 
+## In plain language
+In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
+
+Analogy confidence: 45/100
+Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+
 ## How this connects to the mass gap
 
 Same chain. The Yarotsky-type PL approximant approach to ReLU MLP
