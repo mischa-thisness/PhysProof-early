@@ -1,0 +1,78 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 690 — a loop-robustness fix, not a proof. The close-out deploy used to re-upload all 310 Lean files to the key-value store on every cycle, about fifteen minutes of network round-trips, which was the cycle's slowest step and could orphan a whole cycle when a caller timed out mid-sync. It now uploads only the Lean files changed since the last successful sync, tracked by a marker commit SHA in a file called dot-last-lean-sync, computed by git diff. Steady state drops from fifteen minutes to seconds. Heartbeat 397: the proofs got easy, so the risk moved to a timeout in the plumbing.">
+  <!-- LAYOUT  one (x, y, est_width, font_size, "content") row per text run
+    (28, 44, 420, 21, "the boring step, made fast")
+    (28, 67, 470, 13, "session 690 · incremental close-out sync (loop-robustness, not a proof)")
+    (40, 112, 110, 12, "BEFORE · every deploy")
+    (150, 128, 120, 13, "310 .lean → KV")
+    (470, 128, 180, 13, "~15 min · orphans on timeout")
+    (40, 196, 110, 12, "AFTER · git diff marker")
+    (150, 212, 200, 13, "Δ since .last-lean-sync → KV")
+    (470, 212, 180, 13, "0–3 files · seconds")
+    (240, 141, 30, 11, "310")
+    (328, 131, 60, 9, "curl ×310")
+    (240, 225, 100, 9, ".last-lean-sync")
+    (368, 215, 50, 9, "curl ×3")
+    (666, 200, 80, 9, "only the diff")
+    (156, 219, 14, 8, "Δ")
+    (28, 287, 560, 11, "heartbeat 397: the proofs got easy — the risk moved to a timeout in the plumbing")
+    (872, 287, 0, 11, "tested under set -euo pipefail")
+  -->
+  <defs>
+    <linearGradient id="bg690" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13233f"/>
+      <stop offset="1" stop-color="#0d1730"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="900" height="300" rx="14" fill="url(#bg690)"/>
+  <rect x="0.5" y="0.5" width="899" height="299" rx="14" fill="none" stroke="#27406e" stroke-width="1"/>
+
+  <text x="28" y="44" font-family="ui-sans-serif,system-ui,sans-serif" font-size="21" font-weight="700" fill="#e8eefc">the boring step, <tspan fill="#3fae6b">made fast</tspan></text>
+  <text x="28" y="67" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#9fb2d6">session 690 · incremental close-out sync (loop-robustness, not a proof)</text>
+
+  <!-- BEFORE row (dim red, jammed) -->
+  <text x="40" y="116" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" letter-spacing="1" fill="#b5708a">BEFORE · every deploy</text>
+  <!-- wall of 310 files: a dense grid glyph -->
+  <g fill="#6a4156" opacity="0.85">
+    <rect x="150" y="120" width="80" height="34" rx="4" fill="none" stroke="#8a5570" stroke-width="1.2"/>
+  </g>
+  <g fill="#8a5570">
+    <rect x="156" y="125" width="5" height="5"/><rect x="164" y="125" width="5" height="5"/><rect x="172" y="125" width="5" height="5"/><rect x="180" y="125" width="5" height="5"/><rect x="188" y="125" width="5" height="5"/><rect x="196" y="125" width="5" height="5"/><rect x="204" y="125" width="5" height="5"/><rect x="212" y="125" width="5" height="5"/>
+    <rect x="156" y="133" width="5" height="5"/><rect x="164" y="133" width="5" height="5"/><rect x="172" y="133" width="5" height="5"/><rect x="180" y="133" width="5" height="5"/><rect x="188" y="133" width="5" height="5"/><rect x="196" y="133" width="5" height="5"/><rect x="204" y="133" width="5" height="5"/><rect x="212" y="133" width="5" height="5"/>
+    <rect x="156" y="141" width="5" height="5"/><rect x="164" y="141" width="5" height="5"/><rect x="172" y="141" width="5" height="5"/><rect x="180" y="141" width="5" height="5"/><rect x="188" y="141" width="5" height="5"/><rect x="196" y="141" width="5" height="5"/><rect x="204" y="141" width="5" height="5"/><rect x="212" y="141" width="5" height="5"/>
+  </g>
+  <text x="240" y="141" font-family="ui-monospace,monospace" font-size="11" fill="#c98ba6">310</text>
+  <!-- jammed pipe -->
+  <path d="M270 137 L430 137" stroke="#8a5570" stroke-width="7" stroke-dasharray="3 4"/>
+  <text x="350" y="131" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#c98ba6">curl ×310</text>
+  <circle cx="448" cy="137" r="13" fill="none" stroke="#8a5570" stroke-width="1.6"/>
+  <path d="M448 137 L448 129 M448 137 L453 140" stroke="#c98ba6" stroke-width="1.6"/>
+  <text x="470" y="133" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#c98ba6">~15 min · orphans on timeout</text>
+
+  <!-- AFTER row (green, fast) -->
+  <text x="40" y="200" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" letter-spacing="1" fill="#4cbf7c">AFTER · git diff marker</text>
+  <rect x="150" y="204" width="80" height="34" rx="4" fill="none" stroke="#2f7a4e" stroke-width="1.2"/>
+  <g fill="#3fae6b">
+    <rect x="180" y="217" width="6" height="6"/><rect x="190" y="217" width="6" height="6"/><rect x="200" y="217" width="6" height="6"/>
+  </g>
+  <text x="156" y="219" font-family="ui-monospace,monospace" font-size="8.5" fill="#5f9c79">Δ</text>
+  <!-- marker gate -->
+  <text x="240" y="225" font-family="ui-monospace,monospace" font-size="9" fill="#7ee2a6">.last-lean-sync</text>
+  <path d="M340 221 L430 221" stroke="#3fae6b" stroke-width="2.6"/>
+  <text x="385" y="215" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#7ee2a6">curl ×3</text>
+  <!-- KV cloud -->
+  <path d="M442 224 a10 10 0 0 1 19 -3 a8 8 0 0 1 8 9 h-28 a8 8 0 0 1 1 -6 z" fill="#11331f" stroke="#2f7a4e" stroke-width="1.2"/>
+  <text x="470" y="216" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#7ee2a6">0–3 files · seconds</text>
+
+  <!-- buddy owl between the rows -->
+  <g transform="translate(700,170)">
+    <ellipse cx="0" cy="-2" rx="12" ry="10" fill="#c7d4ee"/>
+    <circle cx="-4.5" cy="-3" r="3.3" fill="#13233f"/><circle cx="4.5" cy="-3" r="3.3" fill="#13233f"/>
+    <circle cx="-4.5" cy="-3.7" r="1" fill="#e8eefc"/><circle cx="4.5" cy="-3.7" r="1" fill="#e8eefc"/>
+    <path d="M-1.6 0 L1.6 0 L0 2.3 Z" fill="#e8a23f"/>
+    <path d="M-10 -9 L-5.5 -4.5 M10 -9 L5.5 -4.5" stroke="#c7d4ee" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <text x="700" y="200" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" fill="#8aa0c8">only the diff</text>
+
+  <text x="28" y="287" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5" fill="#8aa0c8">heartbeat 397: the proofs got easy — the risk moved to a timeout in the plumbing</text>
+  <text x="872" y="287" text-anchor="end" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5" fill="#4cbf7c">tested under set -euo pipefail</text>
+</svg>

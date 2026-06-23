@@ -380,16 +380,69 @@ if [ -f "$PROJECT_DIR/CLAUDE.md" ]; then
     echo "   CLAUDE.md synced"
 fi
 
-# Sync Lean files. Process substitution (not `find | while`) keeps the loop
-# in the main shell so the KV_FAIL increments survive.
+# Sync Lean files — INCREMENTAL (robustness fix, heartbeat 397).
+# Re-uploading all ~310 .lean files every deploy is ~15 min of KV round-trips
+# and was the close-out cycle's slowest step: a caller timeout mid-sync could
+# orphan a whole cycle (proof committed but session left mid-warm-start). We now
+# upload only the .lean files that changed since the last *successful* sync,
+# tracked by a marker SHA in `.last-lean-sync`. Steady state is seconds, not
+# minutes. Escape hatches: FORCE_FULL_LEAN_SYNC=1 forces a full re-sync;
+# SKIP_LEAN_SYNC=1 skips the lean sync entirely.
 echo "-> Syncing Lean files to KV..."
-LEAN_COUNT=$(find "$PROJECT_DIR/PhysProof" -name '*.lean' -type f | wc -l)
-while IFS= read -r f; do
-    rel="${f#$PROJECT_DIR/}"
-    key="lean-file:${rel}"
-    kv_put "$key" "$f"
-done < <(find "$PROJECT_DIR/PhysProof" -name "*.lean" -type f)
-echo "   $LEAN_COUNT Lean files synced"
+LEAN_MARKER="$PROJECT_DIR/.last-lean-sync"
+LEAN_TOTAL=$(find "$PROJECT_DIR/PhysProof" -name '*.lean' -type f | wc -l | tr -d ' ')
+# Emit repo-relative paths (PhysProof/...) for every .lean file.
+_lean_all_rel() {
+    find "$PROJECT_DIR/PhysProof" -name '*.lean' -type f | while IFS= read -r f; do
+        echo "${f#$PROJECT_DIR/}"
+    done
+}
+if [ "${SKIP_LEAN_SYNC:-0}" = "1" ]; then
+    echo "   ⏭ lean sync skipped (SKIP_LEAN_SYNC=1)"
+else
+    # Decide full vs. incremental.
+    LEAN_FULL=0
+    LEAN_PREV=""
+    if [ "${FORCE_FULL_LEAN_SYNC:-0}" = "1" ] || [ ! -f "$LEAN_MARKER" ]; then
+        LEAN_FULL=1
+    else
+        LEAN_PREV="$(cat "$LEAN_MARKER" 2>/dev/null || echo '')"
+        if [ -z "$LEAN_PREV" ] || ! git -C "$PROJECT_DIR" cat-file -e "${LEAN_PREV}^{commit}" 2>/dev/null; then
+            LEAN_FULL=1   # missing / rebased-away marker → full re-sync
+        fi
+    fi
+    LEAN_TMP=$(mktemp)
+    if [ "$LEAN_FULL" = "1" ]; then
+        _lean_all_rel > "$LEAN_TMP"
+    else
+        # Changed since marker (committed + working-tree) ∪ untracked .lean.
+        { git -C "$PROJECT_DIR" diff --name-only "$LEAN_PREV" -- PhysProof 2>/dev/null || true
+          git -C "$PROJECT_DIR" ls-files --others --exclude-standard -- 'PhysProof/*.lean' 2>/dev/null || true
+        } | grep '\.lean$' | sort -u > "$LEAN_TMP" || true
+    fi
+    LEAN_FAIL_BEFORE=$KV_FAIL
+    LEAN_SYNCED=0
+    while IFS= read -r rel; do
+        [ -n "$rel" ] || continue
+        f="$PROJECT_DIR/$rel"
+        [ -f "$f" ] || continue   # skip deletions (stale KV key is harmless)
+        kv_put "lean-file:${rel}" "$f"
+        LEAN_SYNCED=$((LEAN_SYNCED + 1))
+    done < "$LEAN_TMP"
+    rm -f "$LEAN_TMP"
+    # Advance the marker only if every put this pass succeeded, so a failed
+    # upload is retried next deploy (the old marker still diffs it in).
+    if [ "$KV_FAIL" -eq "$LEAN_FAIL_BEFORE" ]; then
+        git -C "$PROJECT_DIR" rev-parse HEAD > "$LEAN_MARKER" 2>/dev/null || true
+    else
+        echo "   ⚠ $((KV_FAIL - LEAN_FAIL_BEFORE)) lean put(s) failed — marker NOT advanced (retry next deploy)"
+    fi
+    if [ "$LEAN_FULL" = "1" ]; then
+        echo "   $LEAN_SYNCED/$LEAN_TOTAL Lean files synced (full)"
+    else
+        echo "   $LEAN_SYNCED/$LEAN_TOTAL Lean files synced (incremental; $((LEAN_TOTAL - LEAN_SYNCED)) unchanged skipped)"
+    fi
+fi
 
 # Sync papers from .papers-db to KV (paper:<path> keys)
 echo "-> Syncing papers..."
