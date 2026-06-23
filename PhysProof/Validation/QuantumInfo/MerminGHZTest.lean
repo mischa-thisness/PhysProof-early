@@ -101,6 +101,7 @@ visibility keeps a real GHZ source short of the arithmetic limit).
 - `mermin_quantum_classical_gap`   : the quantum ideal 4 doubles the classical ceiling 2
 - `mermin_quantum_value_matches_derived` : the GHZ state attains 4 (eigenvalue, derived)
 - `mermin_ceiling_matches_derived` : the bound's upper endpoint 4 is the operator norm ‖M‖ = 4 (the maximum over all states — the quantum ceiling, derived)
+- `mermin_lhv_ceiling_matches_derived` : the local-realistic ceiling 2 is the sharp max over deterministic ±1 assignments (derived — the classical half of the 2-vs-4 gap)
 - `merminGHZTest_consistent`       : TestablePrediction witness (quantum bound)
 
 ## References
@@ -344,6 +345,42 @@ theorem mermin_ceiling_matches_derived :
   rw [hval]
   exact Quantum.MerminGHZ.norm_merminOp_eq_four
 
+/-! ## Cross-reference: the local-realistic ceiling `2` is derived too
+
+The benchmark's third literal, `mermin_ghz_lhv_ceiling.value = 2`, is the bound
+every local-hidden-variable theory obeys. It too is now backed by a kernel
+theorem rather than asserted from Mermin (1990): for any deterministic local ±1
+assignment the Mermin combination is at most `2` (`MerminGHZ.mermin_lhv_le_two`),
+and `2` is *attained* (`MerminGHZ.mermin_lhv_attains_two`), so `2` is exactly the
+local-realistic maximum. With the quantum ceiling `‖M‖ = 4` above, both endpoints
+of the `2`-versus-`4` GHZ gap that this file's falsifier (`lhv_falsified_by_pan`)
+turns on are now derived. -/
+
+/-- **Cross-reference (the classical ceiling).** The benchmark's local-realistic
+ceiling `mermin_ghz_lhv_ceiling.value = 2` is the sharp maximum of the Mermin
+combination over deterministic local ±1 assignments: it bounds every such
+assignment (left conjunct, `MerminGHZ.mermin_lhv_le_two`) and is attained (right
+conjunct, `MerminGHZ.mermin_lhv_attains_two`). The literal `2` is therefore
+*derived*, not asserted from Mermin (1990) — the local-realistic half of the
+`2`-vs-`4` GHZ gap. -/
+theorem mermin_lhv_ceiling_matches_derived :
+    (∀ x₁ x₂ x₃ y₁ y₂ y₃ : ℝ,
+        (x₁ = 1 ∨ x₁ = -1) → (x₂ = 1 ∨ x₂ = -1) → (x₃ = 1 ∨ x₃ = -1) →
+        (y₁ = 1 ∨ y₁ = -1) → (y₂ = 1 ∨ y₂ = -1) → (y₃ = 1 ∨ y₃ = -1) →
+        x₁ * y₂ * y₃ + y₁ * x₂ * y₃ + y₁ * y₂ * x₃ - x₁ * x₂ * x₃
+          ≤ (mermin_ghz_lhv_ceiling.value : ℝ))
+      ∧ (∃ x₁ x₂ x₃ y₁ y₂ y₃ : ℝ,
+        (x₁ = 1 ∨ x₁ = -1) ∧ (x₂ = 1 ∨ x₂ = -1) ∧ (x₃ = 1 ∨ x₃ = -1) ∧
+        (y₁ = 1 ∨ y₁ = -1) ∧ (y₂ = 1 ∨ y₂ = -1) ∧ (y₃ = 1 ∨ y₃ = -1) ∧
+        x₁ * y₂ * y₃ + y₁ * x₂ * y₃ + y₁ * y₂ * x₃ - x₁ * x₂ * x₃
+          = (mermin_ghz_lhv_ceiling.value : ℝ)) := by
+  have hval : (mermin_ghz_lhv_ceiling.value : ℝ) = (2 : ℝ) := by
+    norm_num [mermin_ghz_lhv_ceiling]
+  rw [hval]
+  exact ⟨fun x₁ x₂ x₃ y₁ y₂ y₃ h1 h2 h3 h4 h5 h6 =>
+      Quantum.MerminGHZ.mermin_lhv_le_two x₁ x₂ x₃ y₁ y₂ y₃ h1 h2 h3 h4 h5 h6,
+    Quantum.MerminGHZ.mermin_lhv_attains_two⟩
+
 /-! ## TestablePrediction instance -/
 
 /-- Phantom type for the Mermin-GHZ test at the Pan et al. measurement. -/
@@ -380,11 +417,13 @@ theorem merminGHZTest_consistent :
 #check mermin_ghz_eigenvalue_unique
 #check mermin_quantum_value_matches_derived
 #check mermin_ceiling_matches_derived
+#check mermin_lhv_ceiling_matches_derived
 
 -- The benchmark value 4 is now backed by a kernel-checked operator computation.
 assert_no_sorry ghzState_ne_zero
 assert_no_sorry mermin_ghz_eigenvalue_unique
 assert_no_sorry mermin_quantum_value_matches_derived
 assert_no_sorry mermin_ceiling_matches_derived
+assert_no_sorry mermin_lhv_ceiling_matches_derived
 
 end PhysProof

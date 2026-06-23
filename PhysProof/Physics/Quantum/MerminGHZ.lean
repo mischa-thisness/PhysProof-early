@@ -398,6 +398,61 @@ parameter is `4` and is reached. This is strictly stronger than the CHSH ceiling
 theorem norm_merminOp_eq_four : ‖merminOp‖ = 4 :=
   le_antisymm norm_merminOp_le_four four_le_norm_merminOp
 
+/-! ## The classical local-hidden-variable ceiling: `M ≤ 2`
+
+The quantum side is done (`‖M‖ = 4`). The *classical* Mermin bound is the
+complementary fact that no local-hidden-variable (local-realistic) theory can
+exceed `2`. In a deterministic local model, party `i` predetermines outcomes
+`xᵢ, yᵢ ∈ {±1}` for its X and Y measurements, independent of the others'
+settings; the Mermin combination is then
+
+  `M = x₁y₂y₃ + y₁x₂y₃ + y₁y₂x₃ − x₁x₂x₃`.
+
+This is the deterministic-LHV pointwise quantity — the integrand of the averaged
+Mermin correlation, exactly analogous to `BellTheorem.chsh_pointwise` for CHSH.
+The GHZ "all-versus-nothing" punchline is sharper than an inequality: for *every*
+±1 assignment `M` is **exactly `±2`** (the four product terms multiply to `+1`,
+forcing an even number of `−1`s, so `M ∈ {−2, 2}`). Hence `|M| ≤ 2`, with `2`
+attained — versus the quantum value `4`, a factor-2 gap that no local theory can
+close. (The general bounded-outcome `|·| ≤ 1` model gives the same ceiling by
+multilinearity; the deterministic ±1 case here is the standard, sufficient
+formulation — Fine's theorem — and is what `MerminGHZTest`'s ceiling `2` encodes.) -/
+
+/-- **The Mermin local-hidden-variable ceiling** `M ≤ 2`. For any deterministic
+local assignment of ±1 outcomes, the Mermin combination
+`x₁y₂y₃ + y₁x₂y₃ + y₁y₂x₃ − x₁x₂x₃` is at most `2` — local realism can never
+reach the quantum value `4`. -/
+theorem mermin_lhv_le_two
+    (x₁ x₂ x₃ y₁ y₂ y₃ : ℝ)
+    (hx₁ : x₁ = 1 ∨ x₁ = -1) (hx₂ : x₂ = 1 ∨ x₂ = -1) (hx₃ : x₃ = 1 ∨ x₃ = -1)
+    (hy₁ : y₁ = 1 ∨ y₁ = -1) (hy₂ : y₂ = 1 ∨ y₂ = -1) (hy₃ : y₃ = 1 ∨ y₃ = -1) :
+    x₁ * y₂ * y₃ + y₁ * x₂ * y₃ + y₁ * y₂ * x₃ - x₁ * x₂ * x₃ ≤ 2 := by
+  rcases hx₁ with h | h <;> rcases hx₂ with h' | h' <;> rcases hx₃ with h'' | h'' <;>
+    rcases hy₁ with k | k <;> rcases hy₂ with k' | k' <;> rcases hy₃ with k'' | k'' <;>
+    subst_vars <;> norm_num
+
+/-- The Mermin combination is also bounded below by `−2`: combined with
+`mermin_lhv_le_two`, every local-realistic value satisfies `|M| ≤ 2`. -/
+theorem mermin_lhv_neg_two_le
+    (x₁ x₂ x₃ y₁ y₂ y₃ : ℝ)
+    (hx₁ : x₁ = 1 ∨ x₁ = -1) (hx₂ : x₂ = 1 ∨ x₂ = -1) (hx₃ : x₃ = 1 ∨ x₃ = -1)
+    (hy₁ : y₁ = 1 ∨ y₁ = -1) (hy₂ : y₂ = 1 ∨ y₂ = -1) (hy₃ : y₃ = 1 ∨ y₃ = -1) :
+    -2 ≤ x₁ * y₂ * y₃ + y₁ * x₂ * y₃ + y₁ * y₂ * x₃ - x₁ * x₂ * x₃ := by
+  rcases hx₁ with h | h <;> rcases hx₂ with h' | h' <;> rcases hx₃ with h'' | h'' <;>
+    rcases hy₁ with k | k <;> rcases hy₂ with k' | k' <;> rcases hy₃ with k'' | k'' <;>
+    subst_vars <;> norm_num
+
+/-- **The Mermin LHV ceiling `2` is sharp** (attained by the all-`+1` assignment):
+`2` is exactly the local-realistic maximum, not a loose bound. So the classical
+ceiling is `2` and the quantum ceiling is `4` — the factor-2 GHZ gap. -/
+theorem mermin_lhv_attains_two :
+    ∃ x₁ x₂ x₃ y₁ y₂ y₃ : ℝ,
+      (x₁ = 1 ∨ x₁ = -1) ∧ (x₂ = 1 ∨ x₂ = -1) ∧ (x₃ = 1 ∨ x₃ = -1) ∧
+      (y₁ = 1 ∨ y₁ = -1) ∧ (y₂ = 1 ∨ y₂ = -1) ∧ (y₃ = 1 ∨ y₃ = -1) ∧
+      x₁ * y₂ * y₃ + y₁ * x₂ * y₃ + y₁ * y₂ * x₃ - x₁ * x₂ * x₃ = 2 :=
+  ⟨1, 1, 1, 1, 1, 1, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num⟩
+
 /-! ## The two-qubit Bell singlet (companion to the GHZ state)
 
 The same `vKron` / `kron_mulVec_vKron` machinery built for the three-qubit GHZ
@@ -490,6 +545,9 @@ assert_no_sorry XXX_isHermitian
 assert_no_sorry norm_merminOp_le_four
 assert_no_sorry four_le_norm_merminOp
 assert_no_sorry norm_merminOp_eq_four
+assert_no_sorry mermin_lhv_le_two
+assert_no_sorry mermin_lhv_neg_two_le
+assert_no_sorry mermin_lhv_attains_two
 assert_no_sorry ZZ_mulVec_singlet
 assert_no_sorry sdc_correction_I
 assert_no_sorry sdc_correction_X

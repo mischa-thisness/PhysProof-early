@@ -1,0 +1,45 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 693 — both Mermin ceilings now derived, by two different tools. A horizontal Mermin M-parameter axis runs from zero to four. The classical local-hidden-variable ceiling at M equals two is now a solid green line labeled M at most two, derived this session by a finite sixty-four-case analysis over plus-minus-one assignments. The quantum ceiling at M equals four is a solid green line labeled norm of M equals four, derived last session by C-star operator-norm machinery. The Pan et al. 2000 three-photon GHZ measurement, M equals 2.83 plus or minus 0.09, sits as a green point between them, violating the classical bound while respecting the quantum one. The shaded band between two and four is the GHZ gap — the region quantum mechanics reaches and local realism cannot, the entire physical content of the all-versus-nothing theorem. The caption notes that the two ceilings required completely different tools: analysis for the quantum bound, finite combinatorics for the classical one, because for any deterministic plus-minus-one assignment the four Mermin product terms multiply to plus one and force the combination to plus or minus two. Axiom-clean, full build 8620 jobs.">
+  <defs>
+    <linearGradient id="bg693" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#11161f"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg693)"/>
+
+  <text x="28" y="44" font-family="ui-sans-serif,system-ui,sans-serif" font-size="21" font-weight="700" fill="#e6edf3">Two ceilings on the same gap — both derived</text>
+  <text x="28" y="67" font-family="ui-monospace,monospace" font-size="13" fill="#8b949e">session 693 · Mermin LHV ceiling M ≤ 2 — asserted → derived (the Mermin node is now complete)</text>
+
+  <!-- M-parameter axis 0 → 4, mapped x = 120 + M*170 -->
+  <line x1="120" y1="150" x2="800" y2="150" stroke="#30363d" stroke-width="2"/>
+  <line x1="120" y1="144" x2="120" y2="156" stroke="#484f58" stroke-width="1.5"/>
+  <text x="120" y="176" font-family="ui-monospace,monospace" font-size="12" fill="#6e7681" text-anchor="middle">0</text>
+  <line x1="290" y1="144" x2="290" y2="156" stroke="#484f58" stroke-width="1.5"/>
+  <text x="290" y="176" font-family="ui-monospace,monospace" font-size="12" fill="#6e7681" text-anchor="middle">1</text>
+
+  <!-- the GHZ gap band between 2 and 4 -->
+  <rect x="460" y="92" width="340" height="116" fill="#2ea04326" />
+  <text x="630" y="86" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="#56d364" text-anchor="middle">the GHZ gap — quantum reaches, local realism cannot</text>
+
+  <!-- classical LHV ceiling at M = 2 (NOW solid green = derived) -->
+  <line x1="460" y1="92" x2="460" y2="190" stroke="#3fb950" stroke-width="3"/>
+  <text x="460" y="210" font-family="ui-monospace,monospace" font-size="12.5" fill="#56d364" text-anchor="middle">M ≤ 2</text>
+  <text x="460" y="226" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#3fb950" text-anchor="middle">classical (LHV) · derived s693</text>
+
+  <!-- Pan et al. 2000 measurement M = 2.83 ± 0.09 -->
+  <line x1="601.4" y1="150" x2="632" y2="150" stroke="#58a6ff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="616.7" cy="150" r="5.5" fill="#58a6ff"/>
+  <text x="616.7" y="128" font-family="ui-monospace,monospace" font-size="11.5" fill="#58a6ff" text-anchor="middle">2.83 ± 0.09</text>
+  <text x="616.7" y="114" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10" fill="#3b7dd8" text-anchor="middle">Pan 2000 (GHZ)</text>
+
+  <!-- quantum ceiling at M = 4 (solid green, derived s692) -->
+  <line x1="800" y1="92" x2="800" y2="190" stroke="#3fb950" stroke-width="3"/>
+  <text x="800" y="210" font-family="ui-monospace,monospace" font-size="12.5" fill="#56d364" text-anchor="middle">‖M‖ = 4</text>
+  <text x="800" y="226" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#3fb950" text-anchor="middle">quantum · derived s692</text>
+
+  <!-- the two tools -->
+  <text x="120" y="262" font-family="ui-monospace,monospace" font-size="12" fill="#8b949e">classical:  ∀ ±1 assignment, x₁y₂y₃+y₁x₂y₃+y₁y₂x₃−x₁x₂x₃ ∈ {−2,2}   (4 terms · product = +1)</text>
+  <text x="120" y="281" font-family="ui-monospace,monospace" font-size="12" fill="#8b949e">quantum:   ‖M‖ = 4   via L2 operator norm + GHZ eigenvector       (s692, C*-machinery)</text>
+
+  <text x="872" y="44" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="#6e7681" text-anchor="end">same node · two ceilings · two disjoint tools</text>
+</svg>
