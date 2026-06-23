@@ -1,0 +1,49 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 688 (mobile) — asymptotic freedom, wired. The measured strong coupling alpha-s falls as energy rises across three scales (tau mass, Z mass, 1 TeV), and this running is conjoined with the proved positive SU(3) one-loop beta coefficient, so the beta function is negative and the coupling runs to zero in the ultraviolet. The experimental fingerprint is now wired to the negative beta function on the Yang-Mills pillar, axiom-clean. Full build 8620 clean.">
+  <!-- LAYOUT  one (x, y, est_width, font_size, "content") row per text run
+    (30, 64, 340, 26, "asymptotic freedom")
+    (30, 100, 380, 17, "α_s runs down as energy rises")
+    (30, 130, 360, 15, "session 688 · Yang–Mills pillar")
+    (40, 250, 200, 15, "α_s(m_τ) ≈ 0.31")
+    (40, 330, 200, 15, "α_s(M_Z) ≈ 0.118")
+    (40, 410, 200, 15, "α_s(1 TeV) ≈ 0.09")
+    (30, 520, 380, 16, "β(g) = −β₀ g³")
+    (30, 556, 380, 13, "β₀ = 11·3/(48π²) > 0   (proved, SU(3))")
+    (30, 640, 380, 14, "measured running ↦ negative β-function")
+    (30, 676, 380, 13, "the docstring claim, now a theorem")
+    (30, 772, 360, 15, "axiom-clean · build 8620 ✓")
+  -->
+  <defs>
+    <linearGradient id="bg688m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13233f"/>
+      <stop offset="1" stop-color="#0d1730"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="460" height="820" rx="18" fill="url(#bg688m)"/>
+  <rect x="0.5" y="0.5" width="459" height="819" rx="18" fill="none" stroke="#23355a"/>
+
+  <text x="30" y="64" font-family="ui-sans-serif,system-ui,sans-serif" font-size="26" font-weight="700" fill="#e8eef7">asymptotic <tspan fill="#36d399">freedom</tspan></text>
+  <text x="30" y="100" font-family="ui-sans-serif,system-ui,sans-serif" font-size="17" fill="#9fb0cc">α_s runs down as energy rises</text>
+  <text x="30" y="130" font-family="ui-monospace,monospace" font-size="15" fill="#36d399">session 688 · Yang–Mills pillar</text>
+  <line x1="30" y1="150" x2="430" y2="150" stroke="#23355a"/>
+
+  <!-- vertical descending curve with 3 points -->
+  <path d="M70 200 C150 280, 200 360, 250 430 S360 540, 410 470" fill="none" stroke="#3fae6b" stroke-width="2.6" opacity="0.5"/>
+  <g font-family="ui-monospace,monospace">
+    <circle cx="250" cy="248" r="6" fill="#7ee2a6"/>
+    <text x="40" y="252" font-size="15" fill="#cdd8ec">α_s(m_τ) ≈ 0.31</text>
+    <circle cx="250" cy="328" r="6" fill="#7ee2a6"/>
+    <text x="40" y="332" font-size="15" fill="#cdd8ec">α_s(M_Z) ≈ 0.118</text>
+    <circle cx="250" cy="408" r="6" fill="#7ee2a6"/>
+    <text x="40" y="412" font-size="15" fill="#cdd8ec">α_s(1 TeV) ≈ 0.09</text>
+  </g>
+
+  <line x1="30" y1="470" x2="430" y2="470" stroke="#23355a"/>
+  <rect x="30" y="494" width="400" height="74" rx="10" fill="#11331f" stroke="#2f7a4e"/>
+  <text x="50" y="526" font-family="ui-monospace,monospace" font-size="18" fill="#7ee2a6">β(g) = −β₀ g³</text>
+  <text x="50" y="556" font-family="ui-monospace,monospace" font-size="13" fill="#5f9c79">β₀ = 11·3/(48π²) > 0   (proved, SU(3))</text>
+
+  <line x1="30" y1="610" x2="430" y2="610" stroke="#23355a"/>
+  <text x="30" y="640" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#9fb0cc">measured running ↦ negative β-function</text>
+  <text x="30" y="676" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#5f9c79">the docstring claim, now a theorem</text>
+  <text x="30" y="772" font-family="ui-monospace,monospace" font-size="15" fill="#36d399">axiom-clean · build 8620 ✓</text>
+</svg>

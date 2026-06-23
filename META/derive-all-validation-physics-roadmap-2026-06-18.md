@@ -751,6 +751,29 @@ no-go numbers, not the operator maximum). The F2 quantum-ceilings cluster (Mermi
 Bell singlet, superdense) is now substantially derived; the CHSH `2√2` ceiling remains
 the one asserted holdout (scoped C\*-matrix-norm, multi-session).
 
+## Execution pass 7 (2026-06-22, s688) — asymptotic freedom, off the Pauli substrate
+
+Deliberate **diversification** away from the F2 quantum-info cluster (heartbeat
+396: the difficulty signal is dead on the Pauli substrate, so target via the
+roadmap, not the ranker). This pass moves to the **Yang–Mills pillar**.
+
+| Target | Tier | What landed | Status |
+|---|---|---|---|
+| **Asymptotic freedom — measured running ↦ negative SU(3) β-function** | M (F-running, YM pillar) | `asymptotic_freedom_matches_derived` in `AsymptoticFreedomTest.lean`: conjoins the measured 3-scale `α_s` decrease (`asymptotic_freedom_full`, τ→M_Z→1 TeV) with the **proved** `0 < Constructive.betaCoefficient_SUN 3` (`= 11·3/(48π²)`, `RenormalizationGroup.lean`, axiom-clean) — the experimental fingerprint wired to the negative one-loop beta function `β(g)=−β₀g³`. Axiom-clean (the `uv_stability` sorry in RG does **not** leak — verified by `#print axioms`). | ✅ built + wired |
+
+**Honesty finding (fixed in passing).** The pre-existing
+`asymptotic_freedom_long_chain_qcd_running_with_gut_ordering` bundle's docstring
+claims it covers "β₀(SU(3)) < 0", but its *body* never references
+`betaCoefficient_SUN` — a docstring overclaim. `asymptotic_freedom_matches_derived`
+supplies the genuine link the long-chain claimed.
+
+**Vein status.** The clean single-session validation-derivation wins are now
+largely harvested: F2 (Mermin/Bell-singlet/superdense), CM (Josephson DC+AC), and
+the YM running. The remaining named candidates are multi-session — CHSH `2√2`
+(scoped C\*-matrix-norm), MT-from-Robertson (Ehrenfest + fidelity ODE), Casimir
+`π²/240` (ζ-regularization, L-tier). The honest next step is one of those builds,
+not another one-session wiring.
+
 ## Appendix: data-hygiene flags surfaced during analysis
 
 1. **Bell file path.** Verified on disk: the live Bell node is

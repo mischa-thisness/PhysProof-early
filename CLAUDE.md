@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-22T20:42:44-06:00 -->
+<!-- Last updated: 2026-06-23T10:24:31-06:00 -->
 
 ## Current Project State
 
@@ -348,14 +348,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       687 sessions
+       688 sessions
 
 ### Next Priority
-- The F2 cluster's last asserted node is CHSH `2√2` — multi-session (scoped
-  C\*-matrix-norm). Do not one-shot it.
-- Other validation-derivation veins remain (the roadmap F-family map). But the
-  difficulty signal is now uninformative on this substrate — every harvest
-  built first try — so target selection should lean on the roadmap / recon,
-  not the ranker's "attackable" score (see heartbeat 396).
-- When the `simp; module` shape finally *stops* closing, that is the honest
-  edge of the substrate; stop there rather than manufacturing difficulty.
+- The clean single-session validation-derivation wins are now largely harvested
+  (F2 quantum-info, CM Josephson, YM running). The remaining named candidates are
+  **multi-session**: CHSH `2√2` (scoped C\*-matrix-norm), MT-from-Robertson
+  (general Ehrenfest + fidelity ODE), Casimir `π²/240` (ζ-regularization, L-tier).
+  The honest next step is one of those *builds*, not another one-session wiring.
+- A `make narrative-audit` pass for other "docstring claims a cross-reference the
+  body doesn't make" cases (like the long-chain overclaim found here) could be a
+  worthwhile honesty sweep.

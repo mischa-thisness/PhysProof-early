@@ -148,6 +148,7 @@ PAPER: Politzer, "Reliable Perturbative Results for Strong Interactions?", Phys.
 
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Physics.QFT.Constructive.RenormalizationGroup
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -360,5 +361,28 @@ theorem asymptotic_freedom_long_chain_qcd_running_with_gut_ordering :
    coupling_ordering_at_mz⟩
 
 #check asymptotic_freedom_long_chain_qcd_running_with_gut_ordering
+
+/-! ## Cross-reference: the measured running IS the negative SU(3) beta function
+
+The measured monotonic decrease of `α_s` across three scales (`τ → M_Z → 1 TeV`)
+is the *experimental fingerprint* of asymptotic freedom; its *theoretical cause* is
+the negative one-loop beta function `β(g) = −β₀ g³` of SU(3) Yang–Mills, whose
+coefficient `β₀ = betaCoefficient_SUN 3 = 11·3/(48π²) > 0` is proved in
+`RenormalizationGroup.lean` (`Constructive.betaCoefficient_SUN_pos`, axiom-clean).
+This theorem conjoins the two — the fifth `TestablePrediction` scaffold part
+(cross-reference) for this file, on the Yang–Mills pillar.
+
+Note: the `asymptotic_freedom_long_chain_*` bundle above claims `β₀(SU(3)) < 0` in
+its docstring but its *body* never references `betaCoefficient_SUN`; this theorem
+supplies the genuine link from the measured running to the proved beta-function
+sign. -/
+theorem asymptotic_freedom_matches_derived :
+    ((alpha_s_1tev.value : ℝ) < alpha_s_mz.value ∧
+     (alpha_s_mz.value : ℝ) < alpha_s_tau.value)
+    ∧ (0 : ℝ) < Constructive.betaCoefficient_SUN 3 :=
+  ⟨asymptotic_freedom_full, Constructive.betaCoefficient_SUN_pos 3 (by norm_num)⟩
+
+#check asymptotic_freedom_matches_derived
+assert_no_sorry asymptotic_freedom_matches_derived
 
 end PhysProof

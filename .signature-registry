@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-22T20:03:03.563090",
+  "generated": "2026-06-22T20:55:04.078599",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -36886,8 +36886,72 @@
       "line": 297,
       "name": "ZZ_mulVec_singlet",
       "kind": "theorem",
-      "signature": "theorem ZZ_mulVec_singlet : (\u03c3Z \u2297\u2096 \u03c3Z) *\u1d65 singletState = (-1 : \u2102) \u2022 singletState := by simp only [singletState, Matrix.mulVec_sub, kron_mulVec_vKron, \u03c3Z_mulVec_e0, \u03c3Z_mulVec_e1, smul_vKron_left, smul_vKron_right, smul_smul] module assert_no_sorry mermin_all_versus_nothing assert_no_sorry mermin_product_eq_neg_one assert_no_sorry kron_mulVec_vKron assert_no_sorry mermin_ghz_value assert_no_sorry ZZ_mulVec_singlet",
-      "hash": "966e04e22588b6a9"
+      "signature": "theorem ZZ_mulVec_singlet : (\u03c3Z \u2297\u2096 \u03c3Z) *\u1d65 singletState = (-1 : \u2102) \u2022 singletState := by simp only [singletState, Matrix.mulVec_sub, kron_mulVec_vKron, \u03c3Z_mulVec_e0, \u03c3Z_mulVec_e1, smul_vKron_left, smul_vKron_right, smul_smul] module /-! ## The Bell basis + superdense-coding corrections Superdense coding (Bennett\u2013Wiesner 1992) sends two classical bits with one qubit: Alice applies one of four local Pauli corrections to her half of the shared pair `|\u03a6\u207a\u27e9 = |00\u27e9 + |11\u27e9`, rotating it to one of the four",
+      "hash": "9112392e043831a2"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::bellPhiPlus": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 313,
+      "name": "bellPhiPlus",
+      "kind": "def",
+      "signature": "def bellPhiPlus : (Fin 2 \u00d7 Fin 2) \u2192 \u2102 := vKron e0 e0 + vKron e1 e1 /",
+      "hash": "8ebb7681d50c169b"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::bellPsiPlus": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 315,
+      "name": "bellPsiPlus",
+      "kind": "def",
+      "signature": "def bellPsiPlus : (Fin 2 \u00d7 Fin 2) \u2192 \u2102 := vKron e0 e1 + vKron e1 e0 /",
+      "hash": "293cea8377dffe01"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::bellPhiMinus": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 317,
+      "name": "bellPhiMinus",
+      "kind": "def",
+      "signature": "def bellPhiMinus : (Fin 2 \u00d7 Fin 2) \u2192 \u2102 := vKron e0 e0 - vKron e1 e1 /",
+      "hash": "2c0643fee36b9f89"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::sdc_correction_I": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 320,
+      "name": "sdc_correction_I",
+      "kind": "theorem",
+      "signature": "theorem sdc_correction_I : ((1 : Matrix (Fin 2) (Fin 2) \u2102) \u2297\u2096 (1 : Matrix (Fin 2) (Fin 2) \u2102)) *\u1d65 bellPhiPlus = bellPhiPlus",
+      "hash": "adb695fd4d5ee616"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::sdc_correction_X": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 326,
+      "name": "sdc_correction_X",
+      "kind": "theorem",
+      "signature": "theorem sdc_correction_X : (\u03c3X \u2297\u2096 (1 : Matrix (Fin 2) (Fin 2) \u2102)) *\u1d65 bellPhiPlus = bellPsiPlus",
+      "hash": "2329b7fb5e0e3fdf"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::sdc_correction_Z": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 333,
+      "name": "sdc_correction_Z",
+      "kind": "theorem",
+      "signature": "theorem sdc_correction_Z : (\u03c3Z \u2297\u2096 (1 : Matrix (Fin 2) (Fin 2) \u2102)) *\u1d65 bellPhiPlus = bellPhiMinus",
+      "hash": "2fd5633fc1cd0c1d"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::sdc_correction_Y": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 341,
+      "name": "sdc_correction_Y",
+      "kind": "theorem",
+      "signature": "theorem sdc_correction_Y : (\u03c3Y \u2297\u2096 (1 : Matrix (Fin 2) (Fin 2) \u2102)) *\u1d65 bellPhiPlus = (-Complex.I) \u2022 singletState",
+      "hash": "4f63f8e076176346"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::bell_basis_pairwise_orthogonal": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 352,
+      "name": "bell_basis_pairwise_orthogonal",
+      "kind": "theorem",
+      "signature": "theorem bell_basis_pairwise_orthogonal : (star bellPhiPlus) \u2b1d\u1d65 bellPsiPlus = 0 \u2227 (star bellPhiPlus) \u2b1d\u1d65 bellPhiMinus = 0 \u2227 (star bellPhiPlus) \u2b1d\u1d65 singletState = 0 \u2227 (star bellPsiPlus) \u2b1d\u1d65 bellPhiMinus = 0 \u2227 (star bellPsiPlus) \u2b1d\u1d65 singletState = 0 \u2227 (star bellPhiMinus) \u2b1d\u1d65 singletState = 0",
+      "hash": "2ee0bf812c55c145"
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3I": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
@@ -47155,7 +47219,7 @@
     },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::barreiro_2008_sdc_capacity": {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 188,
+      "line": 190,
       "name": "barreiro_2008_sdc_capacity",
       "kind": "def",
       "signature": "def barreiro_2008_sdc_capacity : Measurement where experimentName",
@@ -47163,7 +47227,7 @@
     },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::sdc_linear_optics_classical_bound": {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 203,
+      "line": 205,
       "name": "sdc_linear_optics_classical_bound",
       "kind": "def",
       "signature": "def sdc_linear_optics_classical_bound : Measurement where experimentName",
@@ -47171,7 +47235,7 @@
     },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::sdc_quantum_theoretical_maximum": {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 217,
+      "line": 219,
       "name": "sdc_quantum_theoretical_maximum",
       "kind": "def",
       "signature": "def sdc_quantum_theoretical_maximum : Measurement where experimentName",
@@ -47179,7 +47243,7 @@
     },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::barreiro_2008_sdc_capacity_value": {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 230,
+      "line": 232,
       "name": "barreiro_2008_sdc_capacity_value",
       "kind": "theorem",
       "signature": "theorem barreiro_2008_sdc_capacity_value : (barreiro_2008_sdc_capacity.value : \u211d) = 163 / 100",
@@ -47187,7 +47251,7 @@
     },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::sdc_linear_optics_classical_bound_value": {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 235,
+      "line": 237,
       "name": "sdc_linear_optics_classical_bound_value",
       "kind": "theorem",
       "signature": "theorem sdc_linear_optics_classical_bound_value : (sdc_linear_optics_classical_bound.value : \u211d) = 1585 / 1000",
@@ -47195,7 +47259,7 @@
     },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::sdc_quantum_theoretical_maximum_value": {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 240,
+      "line": 242,
       "name": "sdc_quantum_theoretical_maximum_value",
       "kind": "theorem",
       "signature": "theorem sdc_quantum_theoretical_maximum_value : (sdc_quantum_theoretical_maximum.value : \u211d) = 2",
@@ -47203,7 +47267,7 @@
     },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::barreiro_beats_linear_optics_bound": {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 247,
+      "line": 249,
       "name": "barreiro_beats_linear_optics_bound",
       "kind": "theorem",
       "signature": "theorem barreiro_beats_linear_optics_bound : (sdc_linear_optics_classical_bound.value : \u211d) < (barreiro_2008_sdc_capacity.value : \u211d)",
@@ -47211,7 +47275,7 @@
     },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::barreiro_below_quantum_maximum": {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 254,
+      "line": 256,
       "name": "barreiro_below_quantum_maximum",
       "kind": "theorem",
       "signature": "theorem barreiro_below_quantum_maximum : (barreiro_2008_sdc_capacity.value : \u211d) < (sdc_quantum_theoretical_maximum.value : \u211d)",
@@ -47219,7 +47283,7 @@
     },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::linear_optics_below_quantum_maximum": {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 262,
+      "line": 264,
       "name": "linear_optics_below_quantum_maximum",
       "kind": "theorem",
       "signature": "theorem linear_optics_below_quantum_maximum : (sdc_linear_optics_classical_bound.value : \u211d) < (sdc_quantum_theoretical_maximum.value : \u211d)",
@@ -47227,7 +47291,7 @@
     },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::barreiro2008SDCTest_consistent": {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 293,
+      "line": 295,
       "name": "barreiro2008SDCTest_consistent",
       "kind": "theorem",
       "signature": "theorem barreiro2008SDCTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -47235,7 +47299,7 @@
     },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::sdcLinearOpticsBoundTest_consistent": {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 299,
+      "line": 301,
       "name": "sdcLinearOpticsBoundTest_consistent",
       "kind": "theorem",
       "signature": "theorem sdcLinearOpticsBoundTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -47243,7 +47307,7 @@
     },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::sdcQuantumMaxTest_consistent": {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 306,
+      "line": 308,
       "name": "sdcQuantumMaxTest_consistent",
       "kind": "theorem",
       "signature": "theorem sdcQuantumMaxTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -47251,7 +47315,7 @@
     },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::trans_quantum_sdc_rate_falsified": {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 322,
+      "line": 324,
       "name": "trans_quantum_sdc_rate_falsified",
       "kind": "theorem",
       "signature": "theorem trans_quantum_sdc_rate_falsified : \u00ac (barreiro_2008_sdc_capacity.consistentWith (Set.Ici (21/10 : \u211d)))",
@@ -47259,7 +47323,7 @@
     },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::sdc_capacity_hierarchy": {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 340,
+      "line": 342,
       "name": "sdc_capacity_hierarchy",
       "kind": "theorem",
       "signature": "theorem sdc_capacity_hierarchy : (sdc_linear_optics_classical_bound.value : \u211a) < barreiro_2008_sdc_capacity.value \u2227 (barreiro_2008_sdc_capacity.value : \u211a) < sdc_quantum_theoretical_maximum.value",
@@ -47267,11 +47331,27 @@
     },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::barreiro_long_chain_strict_between_bounds": {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 409,
+      "line": 411,
       "name": "barreiro_long_chain_strict_between_bounds",
       "kind": "theorem",
       "signature": "theorem barreiro_long_chain_strict_between_bounds : (sdc_linear_optics_classical_bound.value : \u211d) + (sdc_linear_optics_classical_bound.uncertainty : \u211d) < (barreiro_2008_sdc_capacity.value : \u211d) - (barreiro_2008_sdc_capacity.uncertainty : \u211d) \u2227 (barreiro_2008_sdc_capacity.value : \u211d) + (barreiro_2008_sdc_capacity.uncertainty : \u211d) < (sdc_quantum_theoretical_maximum.value : \u211d)",
       "hash": "d2b9f8680bf26173"
+    },
+    "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::log2_four_eq_two": {
+      "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+      "line": 455,
+      "name": "log2_four_eq_two",
+      "kind": "theorem",
+      "signature": "theorem log2_four_eq_two : Real.logb 2 4 = 2 := by have h2 : Real.log 2 \u2260 0",
+      "hash": "deacf0de70c82b05"
+    },
+    "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::sdc_quantum_max_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+      "line": 467,
+      "name": "sdc_quantum_max_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem sdc_quantum_max_matches_derived : (sdc_quantum_theoretical_maximum.value : \u211d) = Real.logb 2 4 \u2227 ( (star Quantum.MerminGHZ.bellPhiPlus) \u2b1d\u1d65 Quantum.MerminGHZ.bellPsiPlus = 0 \u2227 (star Quantum.MerminGHZ.bellPhiPlus) \u2b1d\u1d65 Quantum.MerminGHZ.bellPhiMinus = 0 \u2227 (star Quantum.MerminGHZ.bellPhiPlus) \u2b1d\u1d65 Quantum.MerminGHZ.singletState = 0 \u2227 (star Quantum.MerminGHZ.bellPsiPlus) \u2b1d\u1d65 Quantum.MerminGHZ.bellPhiMinus = 0 \u2227 (star Quantum.MerminGHZ.bellPsiPlus) \u2b1d\u1d65 Quantum.MerminGHZ.singletState = 0 \u2227 (star Quan",
+      "hash": "d1a44196a4f03082"
     },
     "PhysProof/Validation/QuantumInfo/TeleportationTest.lean::teleportation_fidelity": {
       "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",

@@ -1,0 +1,69 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 688 — asymptotic freedom, wired. The measured strong coupling alpha-s falls as energy rises across three scales (tau mass, Z mass, 1 TeV), and this measured running is conjoined with the proved positive one-loop beta coefficient beta-zero equals eleven times three over forty-eight pi-squared for SU(3), so the beta function beta of g equals minus beta-zero g-cubed is negative and the coupling runs to zero in the ultraviolet. The experimental fingerprint is now wired to the negative beta function on the Yang-Mills pillar, axiom-clean. Full build 8620 clean.">
+  <!-- LAYOUT  one (x, y, est_width, font_size, "content") row per text run
+    (28, 44, 380, 21, "asymptotic freedom, wired")
+    (28, 67, 470, 13, "session 688 · measured α_s running ↦ proved β₀ > 0 (SU(3))")
+    (118, 250, 60, 11, "energy →")
+    (96, 110, 30, 11, "α_s")
+    (170, 100, 90, 11, "α_s(m_τ) ≈ 0.31")
+    (372, 168, 90, 11, "α_s(M_Z) ≈ 0.118")
+    (560, 196, 90, 11, "α_s(1 TeV) ≈ 0.09")
+    (624, 218, 110, 11, "g → 0  (UV)")
+    (560, 96, 320, 14, "β(g) = −β₀ g³")
+    (560, 120, 320, 12, "β₀ = 11·3/(48π²) > 0   (proved, SU(3))")
+    (28, 287, 540, 11, "experimental fingerprint ↦ negative beta function — the docstring claim, now a theorem")
+    (872, 287, 0, 11, "axiom-clean · build 8620 ✓")
+  -->
+  <defs>
+    <linearGradient id="bg688" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13233f"/>
+      <stop offset="1" stop-color="#0d1730"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="900" height="300" rx="14" fill="url(#bg688)"/>
+  <rect x="0.5" y="0.5" width="899" height="299" rx="14" fill="none" stroke="#27406e" stroke-width="1"/>
+
+  <text x="28" y="44" font-family="ui-sans-serif,system-ui,sans-serif" font-size="21" font-weight="700" fill="#e8eefc">asymptotic freedom, <tspan fill="#3fae6b">wired</tspan></text>
+  <text x="28" y="67" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#9fb2d6">session 688 · measured α_s running ↦ proved β₀ &gt; 0 (SU(3))</text>
+
+  <!-- plot axes -->
+  <line x1="120" y1="95" x2="120" y2="240" stroke="#3a5a8c" stroke-width="1.4"/>
+  <line x1="120" y1="240" x2="700" y2="240" stroke="#3a5a8c" stroke-width="1.4"/>
+  <text x="96" y="110" font-family="ui-monospace,monospace" font-size="11" fill="#7f93b8">α_s</text>
+  <text x="124" y="256" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="#7f93b8">energy →</text>
+
+  <!-- descending running-coupling curve (high α_s at low E → 0 in UV) -->
+  <path d="M150 108 C260 150, 320 178, 410 192 S600 214, 690 224" fill="none" stroke="#3fae6b" stroke-width="2.6"/>
+
+  <!-- three measured data points -->
+  <g>
+    <circle cx="180" cy="120" r="5" fill="#7ee2a6" stroke="#0d1730" stroke-width="1"/>
+    <text x="194" y="108" font-family="ui-monospace,monospace" font-size="11" fill="#9fb2d6">α_s(m_τ) ≈ 0.31</text>
+    <circle cx="410" cy="192" r="5" fill="#7ee2a6" stroke="#0d1730" stroke-width="1"/>
+    <text x="372" y="180" font-family="ui-monospace,monospace" font-size="11" fill="#9fb2d6">α_s(M_Z) ≈ 0.118</text>
+    <circle cx="600" cy="214" r="5" fill="#7ee2a6" stroke="#0d1730" stroke-width="1"/>
+    <text x="556" y="204" font-family="ui-monospace,monospace" font-size="11" fill="#9fb2d6">α_s(1 TeV) ≈ 0.09</text>
+  </g>
+  <text x="624" y="218" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="#5f9c79">g → 0  (UV)</text>
+
+  <!-- separator -->
+  <line x1="730" y1="60" x2="730" y2="244" stroke="#27406e" stroke-width="1" stroke-dasharray="2 5"/>
+
+  <!-- the proved cause -->
+  <rect x="748" y="78" width="128" height="64" rx="8" fill="#11331f" stroke="#2f7a4e"/>
+  <text x="812" y="104" text-anchor="middle" font-family="ui-monospace,monospace" font-size="16" fill="#7ee2a6">β(g) = −β₀ g³</text>
+  <text x="812" y="126" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" fill="#5f9c79">β₀ = 11·3/(48π²) &gt; 0</text>
+  <text x="812" y="160" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#8aa0c8">proved · SU(3) · axiom-clean</text>
+  <!-- arrow from cause to curve -->
+  <path d="M748 150 C720 175, 700 200, 660 218" fill="none" stroke="#5f9c79" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+  <!-- verifier owl at the curve's high end -->
+  <g transform="translate(180,120)">
+    <ellipse cx="0" cy="-12" rx="9" ry="7.5" fill="#c7d4ee"/>
+    <circle cx="-3.4" cy="-13" r="2.6" fill="#13233f"/><circle cx="3.4" cy="-13" r="2.6" fill="#13233f"/>
+    <circle cx="-3.4" cy="-13.5" r="0.8" fill="#e8eefc"/><circle cx="3.4" cy="-13.5" r="0.8" fill="#e8eefc"/>
+    <path d="M-1.4 -10.5 L1.4 -10.5 L0 -8.8 Z" fill="#e8a23f"/>
+  </g>
+
+  <text x="28" y="287" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5" fill="#8aa0c8">experimental fingerprint ↦ negative beta function — the docstring claim, now a theorem</text>
+  <text x="872" y="287" text-anchor="end" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5" fill="#4cbf7c">axiom-clean · build 8620 ✓</text>
+</svg>
