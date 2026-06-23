@@ -167,6 +167,7 @@ import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.Quantum.BellTheorem
 import PhysProof.Physics.Quantum.MerminGHZ
+import PhysProof.Physics.Quantum.PauliCHSH
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -487,5 +488,48 @@ theorem singlet_correlation_matches_derived :
 assert_no_sorry singletState_ne_zero
 assert_no_sorry singlet_ZZ_eigenvalue_unique
 assert_no_sorry singlet_correlation_matches_derived
+
+/-! ## Operator-level cross-reference: the Tsirelson ceiling `2√2` is derived
+
+The four loophole-free Bell tests above are validated against the Tsirelson
+interval `[0, 2√2]` (`hensen_consistent_with_qm` & analogues). Until now the
+upper endpoint `2 * Real.sqrt 2` was a **hand-typed literal**: the consistency
+proof `consistent_qm_of_sq_le` only invokes the *arithmetic* identity
+`2√2 = √8` (`tsirelson_bound.1`), which carries no operator/quantum content — it
+would hold for any irrational comparison. Nothing in the node explained *why*
+`2√2` is the quantum ceiling.
+
+`PhysProof.Quantum.PauliCHSH.chsh_pauli_ceiling` now supplies that content: the
+*same* `2 * Real.sqrt 2` is the genuine operator-norm bound of the concrete
+two-qubit CHSH operator `C = σZ⊗I·I⊗σZ + … − σX⊗I·I⊗σX`, derived from the
+sum-of-squares identity `C² = 4 + 4·(σY⊗σY)` and the C\*-identity
+`‖C‖² = ‖C·C‖` (Tsirelson 1980; Landau 1987). The theorem below binds the two
+sides in one kernel-checked statement, realizing part 5 (cross-reference) of the
+`TestablePrediction` scaffold for the Tsirelson ceiling. -/
+
+open scoped Matrix.Norms.L2Operator in
+/-- **Cross-reference (scaffold part 5): the Tsirelson ceiling is derived, not
+asserted.** The interval endpoint `2 * Real.sqrt 2` that `hensen_consistent_with_qm`
+checks Hensen's `S = 2.42 ± 0.20` against is exactly the operator-norm ceiling of
+the concrete Pauli CHSH operator (`PauliCHSH.chsh_pauli_ceiling`), itself the
+specialization of the abstract C\*-algebra bound `Tsirelson.chsh_tsirelson_ceiling`
+to the four self-adjoint dichotomic cross-commuting Pauli observables. So the
+quantum bound the four Bell experiments are validated against is backed by a
+kernel-checked operator computation, not a hand-typed `2√2` literal.
+
+**Honest scope.** This binds the *ceiling endpoint* to the operator upper bound
+`‖C‖ ≤ 2√2`; it does NOT claim the measured value `2.42` is itself an operator
+eigenvalue (the singlet anticorrelation point is the separate
+`singlet_correlation_matches_derived`), nor that the bound is *saturated*
+(`‖C‖ = 2√2`, which holds but needs an explicit maximal eigenvector). Replace
+`2√2` here, in `chsh_pauli_ceiling`, or in the node interval, and one of these
+conjuncts no longer typechecks. -/
+theorem chsh_tsirelson_matches_derived :
+    ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ≤ 2 * Real.sqrt 2
+      ∧ hensen2015.consistentWith (Set.Icc 0 (2 * Real.sqrt 2)) :=
+  ⟨PhysProof.Quantum.PauliCHSH.chsh_pauli_ceiling, hensen_consistent_with_qm⟩
+
+#check chsh_tsirelson_matches_derived
+assert_no_sorry chsh_tsirelson_matches_derived
 
 end PhysProof

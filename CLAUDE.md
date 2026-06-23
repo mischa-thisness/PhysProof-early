@@ -317,12 +317,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-23T11:04:46-06:00 -->
+<!-- Last updated: 2026-06-23T11:49:30-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 12
@@ -348,15 +348,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       690 sessions
+       691 sessions
 
 ### Next Priority
-- Watch this iteration's close-out deploy land fast; if a future cycle ever
-  needs a full KV re-sync (KV drift), use `FORCE_FULL_LEAN_SYNC=1`.
-- The proof frontier is unchanged: the clean one-session validation-derivation
-  wins are harvested; the remaining named targets — CHSH `2√2` (scoped
-  C\*-matrix-norm), MT-from-Robertson, Casimir `π²/240` — are multi-session
-  builds and are the genuine next proof undertaking.
-- **Operational rule worth keeping:** always run `resume` / `make end`
-  backgrounded (`run_in_background`), never foreground — the cycle exceeds the
-  120 s tool timeout.
+- **The sibling holdout: `Mermin ‖M‖ ≤ 4`.** The same scope-the-norm pattern
+  should apply to `MerminGHZ.lean`'s operator (already built for the
+  `M|GHZ⟩=4|GHZ⟩` eigenvalue result, s686). Worth a recon: is the operator-norm
+  ceiling `‖M‖ ≤ 4` a one-`open-scoped`-away instantiation of an abstract
+  Mermin ceiling, or is the abstract ceiling itself unbuilt?
+- **Saturation (`‖chshOp‖ = 2√2`).** The lower bound — that the ceiling is
+  *attained* — needs an explicit maximal eigenvector of `C` (the `+8`
+  eigenvector of `C²`). Honestly a separate result; not claimed this session.
+- …(truncated — see latest journal)

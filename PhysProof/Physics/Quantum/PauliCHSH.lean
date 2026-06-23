@@ -31,6 +31,7 @@ This is the concrete substrate the abstract bound was always about.
 import PhysProof.Physics.Quantum.Pauli
 import PhysProof.Physics.Quantum.TsirelsonBound
 import Mathlib.LinearAlgebra.Matrix.Kronecker
+import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Util.AssertNoSorry
 
 /-!
@@ -44,6 +45,14 @@ abstract `PhysProof.Tsirelson.chsh_operator_sq` specializes to them:
 -/
 
 open scoped Kronecker
+open scoped Matrix
+-- The L2-operator (spectral) norm makes `Matrix n n ℂ` a genuine C*-algebra
+-- (`Matrix.instL2OpNormedRing` + `Matrix.instCStarRing`). This is the *only*
+-- matrix norm under which `‖C‖` means the operator norm — and the only one for
+-- which the abstract Tsirelson ceiling `‖C‖ ≤ 2√2` is the physically-correct
+-- statement. Opening this scope is what lets `chsh_tsirelson_ceiling` fire on
+-- `Op2` (see `chsh_pauli_ceiling` below).
+open scoped Matrix.Norms.L2Operator
 open PhysProof.Quantum.Pauli
 
 namespace PhysProof.Quantum.PauliCHSH
@@ -169,16 +178,98 @@ theorem pauli_chsh_sq_explicit :
       = 4 + (4 : ℂ) • (σY ⊗ₖ σY) := by
   rw [pauli_chsh_sq, chsh_obstruction, neg_smul, sub_neg_eq_add]
 
+/-! ## The observables are self-adjoint (genuine observables)
+
+`chsh_tsirelson_ceiling` needs each observable to be self-adjoint
+(`star A = A`). Under the matrix `StarRing` the star is the conjugate
+transpose, so `IsSelfAdjoint A ↔ A.IsHermitian`. Each `σᵢ ⊗ I` /
+`I ⊗ σᵢ` is Hermitian because the conjugate transpose distributes over
+the Kronecker product (`Matrix.conjTranspose_kronecker`), the Pauli
+matrices are Hermitian (`Pauli.σZ_isHermitian` etc.), and `Iᴴ = I`
+(`Matrix.conjTranspose_one`). -/
+
+theorem A0_isHermitian : A0.IsHermitian := by
+  show A0ᴴ = A0
+  unfold A0
+  rw [Matrix.conjTranspose_kronecker, Matrix.conjTranspose_one,
+      show σZᴴ = σZ from σZ_isHermitian]
+
+theorem A1_isHermitian : A1.IsHermitian := by
+  show A1ᴴ = A1
+  unfold A1
+  rw [Matrix.conjTranspose_kronecker, Matrix.conjTranspose_one,
+      show σXᴴ = σX from σX_isHermitian]
+
+theorem B0_isHermitian : B0.IsHermitian := by
+  show B0ᴴ = B0
+  unfold B0
+  rw [Matrix.conjTranspose_kronecker, Matrix.conjTranspose_one,
+      show σZᴴ = σZ from σZ_isHermitian]
+
+theorem B1_isHermitian : B1.IsHermitian := by
+  show B1ᴴ = B1
+  unfold B1
+  rw [Matrix.conjTranspose_kronecker, Matrix.conjTranspose_one,
+      show σXᴴ = σX from σX_isHermitian]
+
+theorem A0_isSelfAdjoint : IsSelfAdjoint A0 := A0_isHermitian.isSelfAdjoint
+theorem A1_isSelfAdjoint : IsSelfAdjoint A1 := A1_isHermitian.isSelfAdjoint
+theorem B0_isSelfAdjoint : IsSelfAdjoint B0 := B0_isHermitian.isSelfAdjoint
+theorem B1_isSelfAdjoint : IsSelfAdjoint B1 := B1_isHermitian.isSelfAdjoint
+
+/-! ## The assembled Tsirelson ceiling on the concrete Pauli CHSH operator
+
+`chshOp = A₀B₀ + A₀B₁ + A₁B₀ − A₁B₁` is the explicit two-qubit CHSH operator.
+With the L2-operator norm `Op2` is a (nontrivial) C\*-algebra, so the abstract
+`PhysProof.Tsirelson.chsh_tsirelson_ceiling` — built from the sum-of-squares
+identity `chsh_operator_sq` and the C\*-identity `‖C·C‖ = ‖C‖²` — specializes to
+the four Pauli observables. The result is the **genuine operator-norm Tsirelson
+ceiling** `‖chshOp‖ ≤ 2√2`, derived (not asserted) for a concrete physical
+two-qubit system. This is the operator content behind the `[0, 2√2]` interval
+the Bell experiments are validated against (`Validation/.../BellTest.lean`). -/
+
+/-- The concrete two-qubit CHSH operator `C = A₀B₀ + A₀B₁ + A₁B₀ − A₁B₁` built
+from the Pauli observables `σZ⊗I, σX⊗I, I⊗σZ, I⊗σX`. -/
+noncomputable def chshOp : Op2 := A0 * B0 + A0 * B1 + A1 * B0 - A1 * B1
+
+/-- **The Tsirelson ceiling, realized on concrete matrices.** The operator norm
+of the explicit Pauli CHSH operator is at most `2√2`. This instantiates the
+abstract C\*-algebra ceiling `PhysProof.Tsirelson.chsh_tsirelson_ceiling` at the
+four self-adjoint dichotomic cross-commuting observables `A₀,A₁,B₀,B₁`, with the
+L2-operator norm supplying the C\*-structure on `Op2`. The `2√2` is no longer a
+hand-typed interval endpoint: it is the kernel-checked operator-norm bound of a
+genuine two-qubit operator, via the sum-of-squares identity `C² = 4 + 4·(σY⊗σY)`
+(`pauli_chsh_sq_explicit`) and the C\*-identity.
+
+**Honest scope.** This is the *upper* bound `‖chshOp‖ ≤ 2√2` (the ceiling). The
+matching *lower* bound `‖chshOp‖ = 2√2` (saturation — that the bound is attained,
+which it is: `C²` has eigenvalue `8`) needs an explicit maximal eigenvector and
+is a separate result, not claimed here. The ceiling is what the validation node's
+`[0, 2√2]` interval encodes, and that is what is derived. -/
+theorem chsh_pauli_ceiling : ‖chshOp‖ ≤ 2 * Real.sqrt 2 :=
+  PhysProof.Tsirelson.chsh_tsirelson_ceiling A0 A1 B0 B1
+    A0_isSelfAdjoint A1_isSelfAdjoint B0_isSelfAdjoint B1_isSelfAdjoint
+    A0_sq A1_sq B0_sq B1_sq
+    A0_B0_commute A0_B1_commute A1_B0_commute A1_B1_commute
+
 assert_no_sorry A0_sq
 assert_no_sorry A1_B1_commute
 assert_no_sorry pauli_chsh_sq
 assert_no_sorry A0A1_commutator
 assert_no_sorry chsh_obstruction
 assert_no_sorry pauli_chsh_sq_explicit
+assert_no_sorry A0_isSelfAdjoint
+assert_no_sorry B1_isSelfAdjoint
+assert_no_sorry chsh_pauli_ceiling
 
 #check (pauli_chsh_sq :
     (A0 * B0 + A0 * B1 + A1 * B0 - A1 * B1)
         * (A0 * B0 + A0 * B1 + A1 * B0 - A1 * B1)
       = 4 - (A0 * A1 - A1 * A0) * (B0 * B1 - B1 * B0))
+#check (chsh_pauli_ceiling : ‖chshOp‖ ≤ 2 * Real.sqrt 2)
+
+-- Axiom audit: the concrete Tsirelson ceiling depends only on the standard
+-- logical axioms (`propext`, `Classical.choice`, `Quot.sound`).
+#print axioms chsh_pauli_ceiling
 
 end PhysProof.Quantum.PauliCHSH

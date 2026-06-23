@@ -774,6 +774,32 @@ the YM running. The remaining named candidates are multi-session — CHSH `2√2
 `π²/240` (ζ-regularization, L-tier). The honest next step is one of those builds,
 not another one-session wiring.
 
+## Execution pass 8 (2026-06-23, s691) — CHSH `2√2` ceiling asserted→derived (the F2 holdout falls)
+
+The one named F2 holdout — CHSH `2√2`, carried for ten sessions as "scoped
+C\*-matrix-norm, multi-session, do not one-shot" — **landed in a single session.**
+The "multi-session" estimate had gone stale: pass 4 (s676) already built the
+concrete Pauli substrate (`PauliCHSH.lean` — the observables `σZ⊗I, σX⊗I, I⊗σZ,
+I⊗σX`, their involutions `A0_sq..B1_sq`, the four cross-commutes, and the Landau
+SOS identity `C² = 4 + 4·(σY⊗σY)`). What remained was narrow: the C\*-norm itself.
+
+| Target | Tier | What landed | Status |
+|---|---|---|---|
+| **CHSH `‖C‖ ≤ 2√2` ceiling asserted→derived** | M (F2, the holdout) | In `PauliCHSH.lean`: `open scoped Matrix.Norms.L2Operator` (Mathlib's L2-operator-norm C\*-structure on `Matrix n n ℂ` — the only norm under which `‖C‖` is the operator norm); the four `A0/A1/B0/B1_isSelfAdjoint` (via `conjTranspose_kronecker` + Pauli Hermiticity); `chshOp` + **`chsh_pauli_ceiling : ‖chshOp‖ ≤ 2 * Real.sqrt 2`**, a one-line instantiation of the abstract `Tsirelson.chsh_tsirelson_ceiling` (s675) at the four observables. In `BellTest.lean`: `chsh_tsirelson_matches_derived` (`‖chshOp‖ ≤ 2√2 ∧ hensen2015.consistentWith [0,2√2]`), the part-5 cross-reference. All axiom-clean (`[propext, Classical.choice, Quot.sound]`, `#print axioms` confirmed); full build 8620 clean, 0 new sorrys/axioms. | ✅ built + wired |
+
+**The key insight (carry-forward).** The recommended route was **scope-the-norm-onto-the-existing-type**, not transport-through-a-StarAlgEquiv: `open scoped Matrix.Norms.L2Operator` puts a genuine C\*-operator-norm directly on the same `Op2 := Matrix (Fin 2 × Fin 2) … ℂ` the substrate already lived on, so every existing `PauliCHSH` fact (involutions, commutes) reuses **verbatim** — no `toEuclideanCLM`/`ofMatrixStarAlgEquiv` transport. The L2Operator instances fire on `Op2` because they are stated for arbitrary `[Fintype n] [DecidableEq n]`; `Nontrivial Op2` resolves via `Matrix.nonempty`.
+
+**Honest scope.** This is the *upper* bound `‖C‖ ≤ 2√2` (the ceiling). The matching *lower* bound `‖C‖ = 2√2` (saturation — which holds: `C²` has eigenvalue `8`, so the un-rotated `{Z,X}/{Z,X}` operator already attains `2√2` without needing Bob's 45°-rotated `(σZ±σX)/√2`) needs an explicit maximal eigenvector and is **not** claimed. The node's `[0, 2√2]` interval encodes the ceiling, and the ceiling is what is now derived (was: an asserted endpoint, consistency by the arithmetic `2√2 = √8` only — no operator content).
+
+**Vein status (updated).** F2 is now **fully harvested at the ceiling level**:
+Mermin `M=4` (state value, s686), Bell singlet `⟨ZZ⟩=−1` (s686), superdense
+`2 bits` (s687), and now CHSH `2√2` (operator-norm ceiling, s691). The sibling
+**`Mermin ‖M‖ ≤ 4` operator-norm ceiling** is the natural next application of the
+same scope-the-norm pattern (recon: is the abstract Mermin ceiling built, or only
+the eigenvalue?). The other named multi-session targets — **MT-from-Robertson**,
+**Casimir `π²/240`** — should be **re-priced** against the current substrate before
+being re-quoted as multi-session; CHSH shows a "multi-session" label can be stale.
+
 ## Appendix: data-hygiene flags surfaced during analysis
 
 1. **Bell file path.** Verified on disk: the live Bell node is

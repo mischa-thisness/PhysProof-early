@@ -1,0 +1,76 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 691 (mobile) — the CHSH Tsirelson ceiling two-root-two moved from asserted literal to derived operator bound. A vertical CHSH S-parameter axis: at S equals two is the classical local-hidden-variable ceiling (red dashed), at S equals two-root-two is the Tsirelson quantum ceiling now drawn solid green and labeled derived, and at S equals four is the algebraic maximum. The Hensen 2.42 measurement sits between the classical and Tsirelson lines. The derivation: the Pauli CHSH operator squared is four plus four sigma-Y tensor sigma-Y, and the C-star identity gives norm root eight equals two-root-two. The substrate was built in session 676; only the C-star norm, one open-scoped line, was missing. Axiom-clean, build 8620.">
+  <!-- LAYOUT  one (x, y, est_width, font_size, "content") row per text run
+    (30, 64, 320, 26, "the wall was a")
+    (30, 100, 380, 18, "door · 2√2 derived")
+    (30, 130, 360, 15, "session 691 · CHSH Tsirelson")
+    (56, 684, 8, 11, "0")
+    (56, 564, 8, 11, "1")
+    (56, 444, 8, 11, "2")
+    (56, 324, 8, 11, "3")
+    (56, 204, 40, 11, "2√2<4")
+    (96, 204, 200, 13, "4 · algebraic max")
+    (96, 335, 60, 22, "2√2")
+    (96, 360, 240, 14, "‖C‖ ≤ 2√2  derived")
+    (96, 394, 240, 13, "Hensen 2.42 ± 0.20")
+    (96, 444, 200, 14, "classical · S ≤ 2")
+    (30, 730, 380, 15, "C² = 4 + 4·(σY⊗σY)")
+    (30, 758, 380, 15, "‖C‖² = ‖C·C‖ = 8  ⟹  2√2")
+    (30, 800, 380, 13, "substrate built s676 · only the C*-norm was missing")
+  -->
+  <defs>
+    <linearGradient id="bg691m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13233f"/>
+      <stop offset="1" stop-color="#0d1730"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="460" height="820" rx="18" fill="url(#bg691m)"/>
+  <rect x="0.5" y="0.5" width="459" height="819" rx="18" fill="none" stroke="#23355a"/>
+
+  <text x="30" y="64" font-family="ui-sans-serif,system-ui,sans-serif" font-size="26" font-weight="700" fill="#e8eef7">the wall was a</text>
+  <text x="30" y="100" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" fill="#9fb0cc"><tspan fill="#36d399" font-weight="700">door</tspan> · 2√2 derived</text>
+  <text x="30" y="130" font-family="ui-monospace,monospace" font-size="15" fill="#36d399">session 691 · CHSH Tsirelson</text>
+  <line x1="30" y1="150" x2="430" y2="150" stroke="#23355a"/>
+
+  <!-- vertical CHSH S-axis: y 680 (S=0) → 200 (S=4), 120 px/unit, axis at x=70 -->
+  <line x1="70" y1="200" x2="70" y2="680" stroke="#456195" stroke-width="2"/>
+  <!-- quantum-violation band [2, 2√2]: y 440 → 341 -->
+  <rect x="62" y="341" width="16" height="99" fill="#19402a" opacity="0.6"/>
+  <!-- ticks 0..4 -->
+  <g stroke="#456195" stroke-width="1.4">
+    <line x1="66" y1="680" x2="74" y2="680"/><line x1="66" y1="560" x2="74" y2="560"/>
+    <line x1="66" y1="440" x2="74" y2="440"/><line x1="66" y1="320" x2="74" y2="320"/>
+    <line x1="66" y1="200" x2="74" y2="200"/>
+  </g>
+  <g font-family="ui-monospace,monospace" font-size="11" fill="#6f86b2" text-anchor="end">
+    <text x="56" y="684">0</text><text x="56" y="564">1</text><text x="56" y="444">2</text>
+    <text x="56" y="324">3</text><text x="56" y="204">2√2&lt;4</text>
+  </g>
+
+  <!-- algebraic max S=4 -->
+  <line x1="70" y1="200" x2="280" y2="200" stroke="#5a6f9c" stroke-width="1.2"/>
+  <text x="96" y="204" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#6f86b2">4 · algebraic max</text>
+
+  <!-- Tsirelson ceiling S=2√2 (y=341) — DERIVED -->
+  <line x1="70" y1="341" x2="350" y2="341" stroke="#3fae6b" stroke-width="2.6"/>
+  <circle cx="70" cy="341" r="4" fill="#3fae6b"/>
+  <text x="96" y="335" font-family="ui-monospace,monospace" font-size="22" font-weight="700" fill="#7ee2a6">2√2</text>
+  <text x="170" y="335" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#7ee2a6">‖C‖ ≤ 2√2  <tspan fill="#4cbf7c" font-weight="700">derived</tspan></text>
+
+  <!-- Hensen measured S=2.42 (y=390) with 1σ bar -->
+  <line x1="70" y1="366" x2="70" y2="414" stroke="#7ee2a6" stroke-width="1.6"/>
+  <line x1="64" y1="366" x2="76" y2="366" stroke="#7ee2a6" stroke-width="1.4"/>
+  <line x1="64" y1="414" x2="76" y2="414" stroke="#7ee2a6" stroke-width="1.4"/>
+  <circle cx="70" cy="390" r="5" fill="#e8eef7" stroke="#3fae6b" stroke-width="1.6"/>
+  <text x="96" y="394" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#aebfe0">Hensen 2.42 ± 0.20</text>
+
+  <!-- classical LHV ceiling S=2 (y=440) -->
+  <line x1="70" y1="440" x2="300" y2="440" stroke="#c98ba6" stroke-width="1.8" stroke-dasharray="4 4"/>
+  <text x="96" y="458" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#c98ba6">classical · S ≤ 2</text>
+
+  <!-- the operator derivation that earns 2√2 -->
+  <line x1="30" y1="700" x2="430" y2="700" stroke="#23355a"/>
+  <text x="30" y="730" font-family="ui-monospace,monospace" font-size="15" fill="#9fb0cc">C² = 4 + 4·(σY⊗σY)</text>
+  <text x="30" y="758" font-family="ui-monospace,monospace" font-size="14.5" fill="#9fb0cc">‖C‖² = ‖C·C‖ = 8  <tspan fill="#7ee2a6">⟹  2√2</tspan></text>
+  <line x1="30" y1="778" x2="430" y2="778" stroke="#23355a"/>
+  <text x="30" y="800" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#5f9c79">substrate built s676 · only the C*-norm was missing</text>
+</svg>
