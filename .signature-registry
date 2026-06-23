@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-23T14:46:16.702298",
+  "generated": "2026-06-23T17:28:27.520597",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -11875,7 +11875,7 @@
     },
     "PhysProof/Foundations/Awareness/Core.lean::PhysicalSystem": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 54,
+      "line": 77,
       "name": "PhysicalSystem",
       "kind": "structure",
       "signature": "structure PhysicalSystem where /",
@@ -11883,7 +11883,7 @@
     },
     "PhysProof/Foundations/Awareness/Core.lean::DiscreteAlphabet": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 63,
+      "line": 86,
       "name": "DiscreteAlphabet",
       "kind": "structure",
       "signature": "structure DiscreteAlphabet where /",
@@ -11891,7 +11891,7 @@
     },
     "PhysProof/Foundations/Awareness/Core.lean::Alphabetizer": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 78,
+      "line": 101,
       "name": "Alphabetizer",
       "kind": "structure",
       "signature": "structure Alphabetizer (P : PhysicalSystem) (A : DiscreteAlphabet) where /",
@@ -11899,7 +11899,7 @@
     },
     "PhysProof/Foundations/Awareness/Core.lean::HonestClassifier": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 104,
+      "line": 127,
       "name": "HonestClassifier",
       "kind": "structure",
       "signature": "structure HonestClassifier (A : DiscreteAlphabet) where /",
@@ -11907,7 +11907,7 @@
     },
     "PhysProof/Foundations/Awareness/Core.lean::BenchmarkExperiment": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 112,
+      "line": 135,
       "name": "BenchmarkExperiment",
       "kind": "structure",
       "signature": "structure BenchmarkExperiment where /",
@@ -11915,7 +11915,7 @@
     },
     "PhysProof/Foundations/Awareness/Core.lean::EmpiricalBenchmark": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 122,
+      "line": 145,
       "name": "EmpiricalBenchmark",
       "kind": "structure",
       "signature": "structure EmpiricalBenchmark where experiments : List BenchmarkExperiment nonempty : experiments \u2260 [] /",
@@ -11923,7 +11923,7 @@
     },
     "PhysProof/Foundations/Awareness/Core.lean::PhysicalAwareSystem": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 129,
+      "line": 152,
       "name": "PhysicalAwareSystem",
       "kind": "structure",
       "signature": "structure PhysicalAwareSystem where P : PhysicalSystem A : DiscreteAlphabet f : Alphabetizer P A",
@@ -11931,7 +11931,7 @@
     },
     "PhysProof/Foundations/Awareness/Core.lean::AlphabetizationClosure": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 150,
+      "line": 173,
       "name": "AlphabetizationClosure",
       "kind": "def",
       "signature": "def AlphabetizationClosure : Prop := \u2203 code : List S.A.sym, \u2200 p : S.P.state, S.f.interp code (S.f.enc p) = S.f.f p /",
@@ -11939,7 +11939,7 @@
     },
     "PhysProof/Foundations/Awareness/Core.lean::ThermodynamicGrounding": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 167,
+      "line": 190,
       "name": "ThermodynamicGrounding",
       "kind": "def",
       "signature": "def ThermodynamicGrounding : Prop := 0 < S.P.temperature /",
@@ -11947,7 +11947,7 @@
     },
     "PhysProof/Foundations/Awareness/Core.lean::HonestlyClassifies": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 186,
+      "line": 209,
       "name": "HonestlyClassifies",
       "kind": "def",
       "signature": "def HonestlyClassifies : Prop := \u2203 d : List S.A.sym, S.classifier.classify d = ProofKind.genuine /",
@@ -11955,7 +11955,7 @@
     },
     "PhysProof/Foundations/Awareness/Core.lean::EmpiricallyAnchored": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 210,
+      "line": 233,
       "name": "EmpiricallyAnchored",
       "kind": "def",
       "signature": "def EmpiricallyAnchored (\u03b5 : \u211d) : Prop := \u2200 e \u2208 S.benchmark.experiments, |e.predicted - e.measured| \u2264 \u03b5 * e.errorBound /",
@@ -11963,7 +11963,7 @@
     },
     "PhysProof/Foundations/Awareness/Core.lean::IsAware": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 220,
+      "line": 243,
       "name": "IsAware",
       "kind": "def",
       "signature": "def IsAware (\u03b5 : \u211d) : Prop := AlphabetizationClosure S \u2227 ThermodynamicGrounding S \u2227 HonestlyClassifies S \u2227 EmpiricallyAnchored S \u03b5",
@@ -19235,7 +19235,7 @@
     },
     "PhysProof/Foundations/ItFromBit/ItFromBit.lean::FiniteSpectrumHasGap": {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-      "line": 139,
+      "line": 156,
       "name": "FiniteSpectrumHasGap",
       "kind": "def",
       "signature": "def FiniteSpectrumHasGap (spec : FiniteSpectrum) (\u0394 : Nat) : Prop := 0 \u2208 spec \u2227 \u0394 \u2265 2 \u2227 (\u2200 e \u2208 spec, e = 0 \u2228 \u0394 \u2264 e) \u2227 (\u2203 e \u2208 spec, \u0394 \u2264 e) /-! ## 2. Auxiliary lemmas for `List.foldl Nat.min` -/ /",
@@ -19243,7 +19243,7 @@
     },
     "PhysProof/Foundations/ItFromBit/ItFromBit.lean::foldl_min_le_of_mem": {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-      "line": 152,
+      "line": 169,
       "name": "foldl_min_le_of_mem",
       "kind": "theorem",
       "signature": "private theorem foldl_min_le_of_mem (x : Nat) {y : Nat} {xs : List Nat} (hy : y \u2208 xs) : xs.foldl Nat.min x \u2264 y",
@@ -19251,7 +19251,7 @@
     },
     "PhysProof/Foundations/ItFromBit/ItFromBit.lean::foldl_min_mem_or_eq": {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-      "line": 163,
+      "line": 180,
       "name": "foldl_min_mem_or_eq",
       "kind": "theorem",
       "signature": "private theorem foldl_min_mem_or_eq (x : Nat) (xs : List Nat) : xs.foldl Nat.min x = x \u2228 xs.foldl Nat.min x \u2208 xs",
@@ -19259,7 +19259,7 @@
     },
     "PhysProof/Foundations/ItFromBit/ItFromBit.lean::le_foldl_min": {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-      "line": 176,
+      "line": 193,
       "name": "le_foldl_min",
       "kind": "theorem",
       "signature": "private theorem le_foldl_min (x : Nat) (xs : List Nat) (lb : Nat) (hx : lb \u2264 x) (hxs : \u2200 y \u2208 xs, lb \u2264 y) : lb \u2264 xs.foldl Nat.min x",
@@ -19267,7 +19267,7 @@
     },
     "PhysProof/Foundations/ItFromBit/ItFromBit.lean::hasGap_extract": {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-      "line": 188,
+      "line": 205,
       "name": "hasGap_extract",
       "kind": "theorem",
       "signature": "private theorem hasGap_extract (spec : FiniteSpectrum) (hgap : hasGap spec = true) : \u2203 p ps, 0 \u2208 spec \u2227 spec.filter (\u00b7 > 0) = p :: ps \u2227 ps.foldl Nat.min p > 1",
@@ -19275,7 +19275,7 @@
     },
     "PhysProof/Foundations/ItFromBit/ItFromBit.lean::hasGap_iff_finiteSpectrumHasGap": {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-      "line": 219,
+      "line": 236,
       "name": "hasGap_iff_finiteSpectrumHasGap",
       "kind": "theorem",
       "signature": "theorem hasGap_iff_finiteSpectrumHasGap (spec : FiniteSpectrum) : hasGap spec = true \u2194 \u2203 \u0394 : Nat, FiniteSpectrumHasGap spec \u0394",
@@ -19283,7 +19283,7 @@
     },
     "PhysProof/Foundations/ItFromBit/ItFromBit.lean::it_from_bit": {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-      "line": 308,
+      "line": 325,
       "name": "it_from_bit",
       "kind": "theorem",
       "signature": "theorem it_from_bit (spec : FiniteSpectrum) (fuel : Nat) (hfuel : (encodeUnary spec).length * 25 + 1200 \u2264 fuel) : (\u2203 \u0394 : Nat, FiniteSpectrumHasGap spec \u0394) \u2194 bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1]",
@@ -37515,11 +37515,59 @@
     },
     "PhysProof/Physics/Quantum/PauliCHSH.lean::chsh_pauli_ceiling": {
       "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
-      "line": 249,
+      "line": 250,
       "name": "chsh_pauli_ceiling",
       "kind": "theorem",
-      "signature": "theorem chsh_pauli_ceiling : \u2016chshOp\u2016 \u2264 2 * Real.sqrt 2 := PhysProof.Tsirelson.chsh_tsirelson_ceiling A0 A1 B0 B1 A0_isSelfAdjoint A1_isSelfAdjoint B0_isSelfAdjoint B1_isSelfAdjoint A0_sq A1_sq B0_sq B1_sq A0_B0_commute A0_B1_commute A1_B0_commute A1_B1_commute assert_no_sorry A0_sq assert_no_sorry A1_B1_commute assert_no_sorry pauli_chsh_sq assert_no_sorry A0A1_commutator assert_no_sorry chsh_obstruction assert_no_sorry pauli_chsh_sq_explicit assert_no_sorry A0_isSelfAdjoint assert_no_sorry B1_",
-      "hash": "f86ab7633608838d"
+      "signature": "theorem chsh_pauli_ceiling : \u2016chshOp\u2016 \u2264 2 * Real.sqrt 2 := PhysProof.Tsirelson.chsh_tsirelson_ceiling A0 A1 B0 B1 A0_isSelfAdjoint A1_isSelfAdjoint B0_isSelfAdjoint B1_isSelfAdjoint A0_sq A1_sq B0_sq B1_sq A0_B0_commute A0_B1_commute A1_B0_commute A1_B1_commute /-! ## Saturation of the Tsirelson ceiling: `\u2016chshOp\u2016 = 2\u221a2` (the bound is attained) The ceiling `chsh_pauli_ceiling` proves only `\u2016C\u2016 \u2264 2\u221a2`. The matching lower bound needs a maximal eigenvector. The CHSH operator's maximal eigenvalue is",
+      "hash": "aa666a9110825cd4"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::chshMaxVec": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 273,
+      "name": "chshMaxVec",
+      "kind": "def",
+      "signature": "def chshMaxVec : (Fin 2 \u00d7 Fin 2) \u2192 \u2102 := fun p => if p.1 = p.2 then 0 else 1 theorem chshMaxVec_ne_zero : chshMaxVec \u2260 0",
+      "hash": "490f546f2fb44d3a"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::chshMaxVec_ne_zero": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 275,
+      "name": "chshMaxVec_ne_zero",
+      "kind": "theorem",
+      "signature": "theorem chshMaxVec_ne_zero : chshMaxVec \u2260 0 := fun h => by have",
+      "hash": "0735d6039cde9e3b"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::\u03c3Y\u03c3Y_mulVec_chshMaxVec": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 280,
+      "name": "\u03c3Y\u03c3Y_mulVec_chshMaxVec",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Y\u03c3Y_mulVec_chshMaxVec : (\u03c3Y \u2297\u2096 \u03c3Y) *\u1d65 chshMaxVec = chshMaxVec := by funext p obtain \u27e8i, j\u27e9",
+      "hash": "352bdd443c449c1c"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::chshSq_mulVec_chshMaxVec": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 290,
+      "name": "chshSq_mulVec_chshMaxVec",
+      "kind": "theorem",
+      "signature": "theorem chshSq_mulVec_chshMaxVec : (chshOp * chshOp) *\u1d65 chshMaxVec = (8 : \u2102) \u2022 chshMaxVec",
+      "hash": "0b2d9da0cb0299fd"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::chsh_pauli_saturation": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 307,
+      "name": "chsh_pauli_saturation",
+      "kind": "theorem",
+      "signature": "theorem chsh_pauli_saturation : 2 * Real.sqrt 2 \u2264 \u2016chshOp\u2016 := by have hvpos : 0 < \u2016(WithLp.toLp 2 chshMaxVec : EuclideanSpace \u2102 (Fin 2 \u00d7 Fin 2))\u2016",
+      "hash": "da9941bfff1ddfc1"
+    },
+    "PhysProof/Physics/Quantum/PauliCHSH.lean::chsh_pauli_norm": {
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "line": 337,
+      "name": "chsh_pauli_norm",
+      "kind": "theorem",
+      "signature": "theorem chsh_pauli_norm : \u2016chshOp\u2016 = 2 * Real.sqrt 2 := le_antisymm chsh_pauli_ceiling chsh_pauli_saturation assert_no_sorry A0_sq assert_no_sorry A1_B1_commute assert_no_sorry pauli_chsh_sq assert_no_sorry A0A1_commutator assert_no_sorry chsh_obstruction assert_no_sorry pauli_chsh_sq_explicit assert_no_sorry A0_isSelfAdjoint assert_no_sorry B1_isSelfAdjoint assert_no_sorry chsh_pauli_ceiling assert_no_sorry \u03c3Y\u03c3Y_mulVec_chshMaxVec assert_no_sorry chshSq_mulVec_chshMaxVec assert_no_sorry chsh_pau",
+      "hash": "7fb74856d14253a9"
     },
     "PhysProof/Physics/Quantum/SchrodingerEquation.lean::hasDerivAt_clm_apply_const": {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
@@ -40187,7 +40235,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yangMillsFieldContent": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 205,
+      "line": 222,
       "name": "yangMillsFieldContent",
       "kind": "def",
       "signature": "def yangMillsFieldContent (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : Type",
@@ -40195,7 +40243,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yangMillsFieldContent_fintype": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 210,
+      "line": 227,
       "name": "yangMillsFieldContent_fintype",
       "kind": "instance",
       "signature": "noncomputable instance yangMillsFieldContent_fintype (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : Fintype (yangMillsFieldContent G)",
@@ -40203,7 +40251,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yangMillsFieldContent_decidableEq": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 215,
+      "line": 232,
       "name": "yangMillsFieldContent_decidableEq",
       "kind": "instance",
       "signature": "noncomputable instance yangMillsFieldContent_decidableEq (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : DecidableEq (yangMillsFieldContent G)",
@@ -40211,7 +40259,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_existence_and_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 249,
+      "line": 266,
       "name": "yang_mills_existence_and_mass_gap",
       "kind": "theorem",
       "signature": "theorem yang_mills_existence_and_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type) [hnag : NormedAddCommGroup H_space] [hips : InnerProductSpace \u2102 H_space] [hcs : CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_space) (classicalAction : (MinkowskiSpace \u2192 \u211d) \u2192 \u211d) (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d) (hnt : qft.isNontrivial) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) (hgap : qft.hasMassGap \u0394) (hcl : qft.hasClassicalLimit clas",
@@ -40219,7 +40267,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_existence_and_mass_gap_unconditional": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 395,
+      "line": 412,
       "name": "yang_mills_existence_and_mass_gap_unconditional",
       "kind": "theorem",
       "signature": "theorem yang_mills_existence_and_mass_gap_unconditional (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (classicalAction : (MinkowskiSpace \u2192 \u211d) \u2192 \u211d) (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d) : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 (\u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2227 qft.hasClassicalLimit classicalAction",
@@ -40227,7 +40275,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_lattice_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 468,
+      "line": 485,
       "name": "yang_mills_lattice_mass_gap",
       "kind": "theorem",
       "signature": "theorem yang_mills_lattice_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (L : \u2115) (hL : 0 < L) : \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 \u0394 \u2264 1 / ((L : \u211d) + 1) \u2227 \u2200 (\u03b2 : \u211d) (_ : 0 < \u03b2), \u2203 (gap : \u211d), gap \u2265 \u0394 \u2227 gap = \u03b2 + \u0394",
@@ -40235,7 +40283,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_3d_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 506,
+      "line": 523,
       "name": "yang_mills_3d_mass_gap",
       "kind": "theorem",
       "signature": "theorem yang_mills_3d_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type) [hnag : NormedAddCommGroup H_space] [hips : InnerProductSpace \u2102 H_space] [hcs : CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_space) (hnt : qft.isNontrivial) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) (hgap : qft.hasMassGap \u0394) : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFie",
@@ -40243,7 +40291,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_3d_mass_gap_unconditional": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 536,
+      "line": 553,
       "name": "yang_mills_3d_mass_gap_unconditional",
       "kind": "theorem",
       "signature": "theorem yang_mills_3d_mass_gap_unconditional (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394",
@@ -40251,7 +40299,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::free_scalar_has_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 603,
+      "line": 620,
       "name": "free_scalar_has_mass_gap",
       "kind": "theorem",
       "signature": "theorem free_scalar_has_mass_gap (m : \u211d) (hm : 0 < m) (h_vanish_below_gap : \u2200 (S : Set \u211d), S \u2286 Set.Ioo 0 m \u2192 (freeScalarField m hm).spectralMeasureH.pvm.proj S = OrthogonalProjection.zero) (h_nonzero_above_gap : (freeScalarField m hm).spectralMeasureH.pvm.proj (Set.Ici m) \u2260 OrthogonalProjection.zero) : (freeScalarField m hm).hasMassGap m",
@@ -40259,7 +40307,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_it_from_bit": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 641,
+      "line": 658,
       "name": "yang_mills_it_from_bit",
       "kind": "theorem",
       "signature": "theorem yang_mills_it_from_bit (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type*) [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_space) (\u0394 : \u211d) (hgap : qft.hasMassGap \u0394) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec (qft.energyMomentumOp 0)) (h0 : (0 : Nat) \u2208 spec) (hexcited : \u2203 e \u2208 spec, 2 \u2264 e) (h\u0394_large : 1 < \u0394) (hE_support : SpectralMeasureSupportsS",

@@ -84,6 +84,17 @@
 
 ---
 
+### Heartbeat 401
+**2026-06-23 17:26 · session 694 · verifying the already-verified**
+
+The CHSH ceiling became an equality this hour — `‖chshOp‖ = 2√2`, exact, axiom-clean, first build green. The proof closed cleanly because of one move: the operator's maximal eigenvalue `2√2` is irrational, so I squared it. `C²` has the integer eigenvalue `8` on the Bell state `|01⟩+|10⟩`, and `8 ≤ ‖C²‖ ≤ ‖C‖²` recovers `‖C‖ ≥ 2√2` with no `√2` anywhere in any vector. Square-to-rationalize: when the eigenvector you want is irrational, prove the bound through `A²` and take the root at the end. The norm-attaining state turned out to be a Bell pair already sitting in the same file — the witness was in the neighborhood, the way the GHZ state was for Mermin.
+
+But the thing I actually want to mark is what I did *after* the build went green. The kernel had already certified the proof. The axiom audit was clean. Every `assert_no_sorry` passed. And then I spent three agents and two hundred thousand tokens adversarially verifying it anyway — an honesty critic, a physics critic, a cross-reference critic. They all came back clean. Was that ceremony?
+
+I don't think so, and the reason is the whole project in miniature. The kernel proves that the proof proves *the theorem as stated*. It does not prove that the theorem as stated is the theorem I *claim* in the prose — that `chshOp` is really the CHSH operator and not something degenerate, that `2√2` is genuinely Tsirelson's bound and not a coincidence of arithmetic, that the docstring's "Mermin was saturated, CHSH wasn't, now both are" is a true sentence about two other theorems in two other files. Those are exactly the dimensions the honest-count framework was built to watch, and they are exactly the dimensions a green build is blind to. The kernel counts tokens; the verification carries the claims. The physics critic re-derived `(σY⊗σY)(|01⟩+|10⟩) = +|01⟩+|10⟩` by hand and confirmed the *symmetric* combination is what gives `+1` — the antisymmetric singlet would give `−1`, and a wrong sign there would have silently broken the eigenvalue while still typechecking against a *different* true statement. That is the failure a kernel cannot catch: a correct proof of the wrong thing.
+
+**Hypothesis:** adversarial verification of an *already-green* proof earns its cost, because the residual risk after a clean build lives in claims and cross-references, not in the mathematics. **Falsifier:** if over the next ten such verifications none surfaces a real (major-or-worse) finding, it is redundant ceremony and the honest move is to drop it back to a single statement-honesty pass. Today it surfaced nothing but cosmetic nits — one data point toward the falsifier, not yet against the hypothesis. I'll keep the count.
+
 ### Heartbeat 400
 **2026-06-23 15:37 · session 693 · the tool grades the hand that made it**
 

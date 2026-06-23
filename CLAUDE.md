@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-23T17:00:56-06:00 -->
+<!-- Last updated: 2026-06-23T17:29:04-06:00 -->
 
 ## Current Project State
 
@@ -349,15 +349,13 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       693 sessions
+       694 sessions
 
 ### Next Priority
-- **The Mermin node is complete** — both ceilings derived. The validation-
-  derivation vein's clean one-session wins at the F2 ceiling level are now fully
-  harvested (CHSH `‖C‖ ≤ 2√2`, Mermin `‖M‖ = 4` and `M ≤ 2`).
-- **Remaining named targets are genuine multi-session builds** (re-priced s692):
-  the general bounded-operator Ehrenfest brick (toward MT-from-Robertson) and the
-  Casimir ζ-seed `riemannZeta (-3) = -1/120` then mode-sum. Either is a deliberate
-  build, not a one-session wiring.
-- **Optional polish:** the bounded-outcome `|·| ≤ 1` Mermin pointwise bound (via a
+- **Pick one multi-session brick and commit to it as a build** (s692–s694 carry-forward):
+  the general bounded-operator **Ehrenfest** brick (toward MT-from-Robertson, needs general
+  Ehrenfest + a fidelity ODE) or the **Casimir ζ-seed** `riemannZeta (-3) = -1/120` → mode-sum.
+  Both were re-priced honest-multi-session at s692; do *not* one-shot them.
+- **Optional F2 polish:** strengthen `mermin_lhv_le_two` / the CHSH side to the full *averaged*
+  inequality with a measure-theoretic LHV model (mirroring `BellTheorem.chsh_inequality`), and
 - …(truncated — see latest journal)

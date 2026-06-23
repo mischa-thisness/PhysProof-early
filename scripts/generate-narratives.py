@@ -269,6 +269,18 @@ def call_claude_cli(user_prompt):
 
 def main():
     dry_run = "--dry-run" in sys.argv
+    # --limit N: call the API for at most N cache-miss files this run; carry the
+    # rest forward unchanged (the budget-paced loop chunks the 281-file backfill
+    # across sessions). NOTE: the script rewrites the whole .narratives-db from
+    # result_files, so unprocessed files MUST be carried forward, not dropped.
+    limit = None
+    if "--limit" in sys.argv:
+        _i = sys.argv.index("--limit")
+        if _i + 1 < len(sys.argv):
+            try:
+                limit = int(sys.argv[_i + 1])
+            except ValueError:
+                limit = None
 
     # Auth: uses claude CLI which handles its own OAuth
     if not dry_run:
@@ -328,6 +340,15 @@ def main():
         if dry_run:
             print(f"  [dry-run] Would generate narrative for: {file_path}")
             stats["files_generated"] += 1
+            continue
+
+        # --limit reached: carry the existing entry forward unchanged (no API
+        # call, no data loss) so a later run picks it up.
+        if limit is not None and stats["files_generated"] >= limit:
+            if cached:
+                result_files[file_path] = cached
+                if cached.get("narrative"):
+                    stats["files_with_narratives"] += 1
             continue
 
         # Build prompt and call API
