@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-20T22:28:49.165017",
+  "generated": "2026-06-21T07:44:54.161448",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -2968,6 +2968,14 @@
       "kind": "theorem",
       "signature": "theorem continuousKernel_hilbertSchmidtNorm_finite {X : Type*} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X] (\u03bc : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure \u03bc] (K : X \u2192 X \u2192 \u2102) (hK : Continuous (fun p : X \u00d7 X => K p.1 p.2)) : \u2203 (C : \u211d), 0 \u2264 C \u2227 \u2200 (x : X), \u222b (y : X), \u2016K x y\u2016 ^ 2 \u2202\u03bc \u2264 C",
       "hash": "a07fe7d88a1c6855"
+    },
+    "PhysProof/Analysis/Matrix/KroneckerMulVec.lean::mulVec_kronecker_prod": {
+      "file": "PhysProof/Analysis/Matrix/KroneckerMulVec.lean",
+      "line": 40,
+      "name": "mulVec_kronecker_prod",
+      "kind": "theorem",
+      "signature": "theorem mulVec_kronecker_prod {m n : Type*} [Fintype m] [Fintype n] {R : Type*} [CommSemiring R] (A : Matrix m m R) (B : Matrix n n R) (a : m \u2192 R) (b : n \u2192 R) : (A \u2297\u2096 B).mulVec (fun p => a p.1 * b p.2) = fun p => (A.mulVec a) p.1 * (B.mulVec b) p.2",
+      "hash": "d835acaafddde009"
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartSet": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
