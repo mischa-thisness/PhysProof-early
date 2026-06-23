@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-23T11:48:53.719428",
+  "generated": "2026-06-23T12:34:20.728156",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -36563,7 +36563,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::Op3": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 44,
+      "line": 52,
       "name": "Op3",
       "kind": "abbrev",
       "signature": "abbrev Op3 := Matrix ((Fin 2 \u00d7 Fin 2) \u00d7 Fin 2) ((Fin 2 \u00d7 Fin 2) \u00d7 Fin 2) \u2102 /",
@@ -36571,7 +36571,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::XYY": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 47,
+      "line": 55,
       "name": "XYY",
       "kind": "def",
       "signature": "noncomputable def XYY : Op3 := \u03c3X \u2297\u2096 \u03c3Y \u2297\u2096 \u03c3Y /",
@@ -36579,7 +36579,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::YXY": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 49,
+      "line": 57,
       "name": "YXY",
       "kind": "def",
       "signature": "noncomputable def YXY : Op3 := \u03c3Y \u2297\u2096 \u03c3X \u2297\u2096 \u03c3Y /",
@@ -36587,7 +36587,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::YYX": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 51,
+      "line": 59,
       "name": "YYX",
       "kind": "def",
       "signature": "noncomputable def YYX : Op3 := \u03c3Y \u2297\u2096 \u03c3Y \u2297\u2096 \u03c3X /",
@@ -36595,7 +36595,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::XXX": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 53,
+      "line": 61,
       "name": "XXX",
       "kind": "def",
       "signature": "noncomputable def XXX : Op3 := \u03c3X \u2297\u2096 \u03c3X \u2297\u2096 \u03c3X /-! ## Single-qubit products feeding the three middle/edge slots -/ private theorem qXYY : \u03c3X * \u03c3Y * \u03c3Y = \u03c3X",
@@ -36603,7 +36603,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::qXYY": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 57,
+      "line": 65,
       "name": "qXYY",
       "kind": "theorem",
       "signature": "private theorem qXYY : \u03c3X * \u03c3Y * \u03c3Y = \u03c3X := by rw [mul_assoc, \u03c3Y_mul_\u03c3Y, mul_one] private theorem qYYX : \u03c3Y * \u03c3Y * \u03c3X = \u03c3X",
@@ -36611,7 +36611,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::qYYX": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 58,
+      "line": 66,
       "name": "qYYX",
       "kind": "theorem",
       "signature": "private theorem qYYX : \u03c3Y * \u03c3Y * \u03c3X = \u03c3X := by rw [\u03c3Y_mul_\u03c3Y, one_mul] private theorem qYXY : \u03c3Y * \u03c3X * \u03c3Y = (-1 : \u2102) \u2022 \u03c3X",
@@ -36619,7 +36619,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::qYXY": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 59,
+      "line": 67,
       "name": "qYXY",
       "kind": "theorem",
       "signature": "private theorem qYXY : \u03c3Y * \u03c3X * \u03c3Y = (-1 : \u2102) \u2022 \u03c3X := by rw [\u03c3Y_mul_\u03c3X, smul_mul_assoc, \u03c3Z_mul_\u03c3Y, smul_smul, neg_mul_neg, Complex.I_mul_I] /-! ## Each Mermin observable is a dichotomic (\u00b11) observable -/ theorem XYY_sq : XYY * XYY = 1",
@@ -36627,7 +36627,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::XYY_sq": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 64,
+      "line": 72,
       "name": "XYY_sq",
       "kind": "theorem",
       "signature": "theorem XYY_sq : XYY * XYY = 1 := by unfold XYY rw [\u2190 Matrix.mul_kronecker_mul, \u2190 Matrix.mul_kronecker_mul] simp only [\u03c3X_mul_\u03c3X, \u03c3Y_mul_\u03c3Y, Matrix.one_kronecker_one] /-! ## The all-versus-nothing GHZ identity -/ /",
@@ -36635,7 +36635,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::mermin_all_versus_nothing": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 76,
+      "line": 84,
       "name": "mermin_all_versus_nothing",
       "kind": "theorem",
       "signature": "theorem mermin_all_versus_nothing : XYY * YXY * YYX = -XXX := by unfold XYY YXY YYX XXX simp only [\u2190 Matrix.mul_kronecker_mul, qXYY, qYXY, qYYX] rw [Matrix.kronecker_smul, Matrix.smul_kronecker, neg_one_smul] theorem YXY_sq : YXY * YXY = 1",
@@ -36643,7 +36643,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::YXY_sq": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 81,
+      "line": 89,
       "name": "YXY_sq",
       "kind": "theorem",
       "signature": "theorem YXY_sq : YXY * YXY = 1 := by unfold YXY rw [\u2190 Matrix.mul_kronecker_mul, \u2190 Matrix.mul_kronecker_mul] simp only [\u03c3X_mul_\u03c3X, \u03c3Y_mul_\u03c3Y, Matrix.one_kronecker_one] theorem YYX_sq : YYX * YYX = 1",
@@ -36651,7 +36651,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::YYX_sq": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 86,
+      "line": 94,
       "name": "YYX_sq",
       "kind": "theorem",
       "signature": "theorem YYX_sq : YYX * YYX = 1 := by unfold YYX rw [\u2190 Matrix.mul_kronecker_mul, \u2190 Matrix.mul_kronecker_mul] simp only [\u03c3X_mul_\u03c3X, \u03c3Y_mul_\u03c3Y, Matrix.one_kronecker_one] theorem XXX_sq : XXX * XXX = 1",
@@ -36659,7 +36659,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::XXX_sq": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 91,
+      "line": 99,
       "name": "XXX_sq",
       "kind": "theorem",
       "signature": "theorem XXX_sq : XXX * XXX = 1 := by unfold XXX rw [\u2190 Matrix.mul_kronecker_mul, \u2190 Matrix.mul_kronecker_mul] simp only [\u03c3X_mul_\u03c3X, Matrix.one_kronecker_one] /-! ## Joint measurability: the three correlation observables pairwise commute This is the premise the all-versus-nothing argument rests on \u2014 the operators can be assigned simultaneous values. Each commutation comes down to the cancelling of the two `\u00b1i` scalars from the off-diagonal Pauli products (`mul_comm` on `\u2102`). -/ theorem XYY_YXY_comm",
@@ -36667,7 +36667,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::XYY_YXY_commute": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 102,
+      "line": 110,
       "name": "XYY_YXY_commute",
       "kind": "theorem",
       "signature": "theorem XYY_YXY_commute : Commute XYY YXY := by show XYY * YXY = YXY * XYY unfold XYY YXY simp only [\u2190 Matrix.mul_kronecker_mul, \u03c3X_mul_\u03c3Y, \u03c3Y_mul_\u03c3X, \u03c3Y_mul_\u03c3Y, Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul] congr 1 ring theorem XYY_YYX_commute : Commute XYY YYX",
@@ -36675,7 +36675,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::XYY_YYX_commute": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 110,
+      "line": 118,
       "name": "XYY_YYX_commute",
       "kind": "theorem",
       "signature": "theorem XYY_YYX_commute : Commute XYY YYX := by show XYY * YYX = YYX * XYY unfold XYY YYX simp only [\u2190 Matrix.mul_kronecker_mul, \u03c3X_mul_\u03c3Y, \u03c3Y_mul_\u03c3X, \u03c3Y_mul_\u03c3Y, Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul] congr 1 ring theorem YXY_YYX_commute : Commute YXY YYX",
@@ -36683,7 +36683,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::YXY_YYX_commute": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 118,
+      "line": 126,
       "name": "YXY_YYX_commute",
       "kind": "theorem",
       "signature": "theorem YXY_YYX_commute : Commute YXY YYX := by show YXY * YYX = YYX * YXY unfold YXY YYX simp only [\u2190 Matrix.mul_kronecker_mul, \u03c3X_mul_\u03c3Y, \u03c3Y_mul_\u03c3X, \u03c3Y_mul_\u03c3Y, Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul] congr 1 ring /",
@@ -36691,7 +36691,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::XYY_XXX_commute": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 127,
+      "line": 135,
       "name": "XYY_XXX_commute",
       "kind": "theorem",
       "signature": "theorem XYY_XXX_commute : Commute XYY XXX := by show XYY * XXX = XXX * XYY unfold XYY XXX simp only [\u2190 Matrix.mul_kronecker_mul, \u03c3X_mul_\u03c3X, \u03c3X_mul_\u03c3Y, \u03c3Y_mul_\u03c3X, Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul] congr 1 ring /",
@@ -36699,7 +36699,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::YXY_XXX_commute": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 136,
+      "line": 144,
       "name": "YXY_XXX_commute",
       "kind": "theorem",
       "signature": "theorem YXY_XXX_commute : Commute YXY XXX := by show YXY * XXX = XXX * YXY unfold YXY XXX simp only [\u2190 Matrix.mul_kronecker_mul, \u03c3X_mul_\u03c3X, \u03c3X_mul_\u03c3Y, \u03c3Y_mul_\u03c3X, Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul] congr 1 ring /",
@@ -36707,7 +36707,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::YYX_XXX_commute": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 146,
+      "line": 154,
       "name": "YYX_XXX_commute",
       "kind": "theorem",
       "signature": "theorem YYX_XXX_commute : Commute YYX XXX := by show YYX * XXX = XXX * YYX unfold YYX XXX simp only [\u2190 Matrix.mul_kronecker_mul, \u03c3X_mul_\u03c3X, \u03c3X_mul_\u03c3Y, \u03c3Y_mul_\u03c3X, Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul] congr 1 ring /",
@@ -36715,7 +36715,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::mermin_product_eq_neg_one": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 158,
+      "line": 166,
       "name": "mermin_product_eq_neg_one",
       "kind": "theorem",
       "signature": "theorem mermin_product_eq_neg_one : XYY * YXY * YYX * XXX = -1 := by rw [mermin_all_versus_nothing, neg_mul, XXX_sq] /-! ## The vector mixed-product bridge (Kronecker \u2297 matrix-vector) To evaluate a tensor observable like `XYY` on a product state we need the *vector* mixed-product property: a Kronecker product of operators acts on a Kronecker product of vectors factor by factor. Mathlib carries the matrix-`vec` (vectorization) form `kronecker_mulVec_vec` in `Mathlib/LinearAlgebra/Matrix/Vec.lean`",
@@ -36723,7 +36723,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::vKron": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 171,
+      "line": 179,
       "name": "vKron",
       "kind": "def",
       "signature": "def vKron {m n R : Type*} [Mul R] (a : m \u2192 R) (b : n \u2192 R) : m \u00d7 n \u2192 R := fun p => a p.1 * b p.2 @[simp] theorem vKron_apply {m n R : Type*} [Mul R] (a : m \u2192 R) (b : n \u2192 R) (i : m) (j : n) : vKron a b (i, j) = a i * b j",
@@ -36731,7 +36731,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::kron_mulVec_vKron": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 181,
+      "line": 189,
       "name": "kron_mulVec_vKron",
       "kind": "theorem",
       "signature": "theorem kron_mulVec_vKron {l m p q R : Type*} [CommSemiring R] [Fintype m] [Fintype q] (A : Matrix l m R) (B : Matrix p q R) (a : m \u2192 R) (b : q \u2192 R) : (A \u2297\u2096 B) *\u1d65 vKron a b = vKron (A *\u1d65 a) (B *\u1d65 b)",
@@ -36739,7 +36739,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::smul_vKron_left": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 209,
+      "line": 217,
       "name": "smul_vKron_left",
       "kind": "theorem",
       "signature": "@[simp] theorem smul_vKron_left {m n : Type*} (c : \u2102) (a : m \u2192 \u2102) (b : n \u2192 \u2102) : vKron (c \u2022 a) b = c \u2022 vKron a b",
@@ -36747,7 +36747,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::smul_vKron_right": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 214,
+      "line": 222,
       "name": "smul_vKron_right",
       "kind": "theorem",
       "signature": "@[simp] theorem smul_vKron_right {m n : Type*} (c : \u2102) (a : m \u2192 \u2102) (b : n \u2192 \u2102) : vKron a (c \u2022 b) = c \u2022 vKron a b",
@@ -36755,7 +36755,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::e0": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 219,
+      "line": 227,
       "name": "e0",
       "kind": "def",
       "signature": "def e0 : Fin 2 \u2192 \u2102 := ![1, 0] def e1 : Fin 2 \u2192 \u2102",
@@ -36763,7 +36763,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::e1": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 220,
+      "line": 228,
       "name": "e1",
       "kind": "def",
       "signature": "def e1 : Fin 2 \u2192 \u2102 := ![0, 1] theorem \u03c3X_mulVec_e0 : \u03c3X *\u1d65 e0 = e1",
@@ -36771,7 +36771,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::\u03c3X_mulVec_e0": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 222,
+      "line": 230,
       "name": "\u03c3X_mulVec_e0",
       "kind": "theorem",
       "signature": "theorem \u03c3X_mulVec_e0 : \u03c3X *\u1d65 e0 = e1 := by funext i; fin_cases i <;> simp [\u03c3X, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two] theorem \u03c3X_mulVec_e1 : \u03c3X *\u1d65 e1 = e0",
@@ -36779,7 +36779,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::\u03c3X_mulVec_e1": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 224,
+      "line": 232,
       "name": "\u03c3X_mulVec_e1",
       "kind": "theorem",
       "signature": "theorem \u03c3X_mulVec_e1 : \u03c3X *\u1d65 e1 = e0 := by funext i; fin_cases i <;> simp [\u03c3X, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two] theorem \u03c3Y_mulVec_e0 : \u03c3Y *\u1d65 e0 = Complex.I \u2022 e1",
@@ -36787,7 +36787,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::\u03c3Y_mulVec_e0": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 226,
+      "line": 234,
       "name": "\u03c3Y_mulVec_e0",
       "kind": "theorem",
       "signature": "theorem \u03c3Y_mulVec_e0 : \u03c3Y *\u1d65 e0 = Complex.I \u2022 e1 := by funext i; fin_cases i <;> simp [\u03c3Y, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two] theorem \u03c3Y_mulVec_e1 : \u03c3Y *\u1d65 e1 = (-Complex.I) \u2022 e0",
@@ -36795,7 +36795,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::\u03c3Y_mulVec_e1": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 228,
+      "line": 236,
       "name": "\u03c3Y_mulVec_e1",
       "kind": "theorem",
       "signature": "theorem \u03c3Y_mulVec_e1 : \u03c3Y *\u1d65 e1 = (-Complex.I) \u2022 e0 := by funext i; fin_cases i <;> simp [\u03c3Y, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two] theorem \u03c3Z_mulVec_e0 : \u03c3Z *\u1d65 e0 = e0",
@@ -36803,7 +36803,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::\u03c3Z_mulVec_e0": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 230,
+      "line": 238,
       "name": "\u03c3Z_mulVec_e0",
       "kind": "theorem",
       "signature": "theorem \u03c3Z_mulVec_e0 : \u03c3Z *\u1d65 e0 = e0 := by funext i; fin_cases i <;> simp [\u03c3Z, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two] theorem \u03c3Z_mulVec_e1 : \u03c3Z *\u1d65 e1 = (-1 : \u2102) \u2022 e1",
@@ -36811,7 +36811,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::\u03c3Z_mulVec_e1": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 232,
+      "line": 240,
       "name": "\u03c3Z_mulVec_e1",
       "kind": "theorem",
       "signature": "theorem \u03c3Z_mulVec_e1 : \u03c3Z *\u1d65 e1 = (-1 : \u2102) \u2022 e1 := by funext i; fin_cases i <;> simp [\u03c3Z, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two] /",
@@ -36819,7 +36819,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::ghzState": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 237,
+      "line": 245,
       "name": "ghzState",
       "kind": "def",
       "signature": "def ghzState : ((Fin 2 \u00d7 Fin 2) \u00d7 Fin 2) \u2192 \u2102 := vKron (vKron e0 e0) e0 - vKron (vKron e1 e1) e1 /",
@@ -36827,7 +36827,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::merminOp": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 241,
+      "line": 249,
       "name": "merminOp",
       "kind": "def",
       "signature": "noncomputable def merminOp : Op3 := XYY + YXY + YYX - XXX /",
@@ -36835,7 +36835,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::XYY_mulVec_ghz": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 244,
+      "line": 252,
       "name": "XYY_mulVec_ghz",
       "kind": "theorem",
       "signature": "theorem XYY_mulVec_ghz : XYY *\u1d65 ghzState = ghzState := by simp only [ghzState, XYY, Matrix.mulVec_sub, kron_mulVec_vKron, \u03c3X_mulVec_e0, \u03c3X_mulVec_e1, \u03c3Y_mulVec_e0, \u03c3Y_mulVec_e1, smul_vKron_left, smul_vKron_right, smul_smul, neg_mul_neg, Complex.I_mul_I] module /",
@@ -36843,7 +36843,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::YXY_mulVec_ghz": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 251,
+      "line": 259,
       "name": "YXY_mulVec_ghz",
       "kind": "theorem",
       "signature": "theorem YXY_mulVec_ghz : YXY *\u1d65 ghzState = ghzState := by simp only [ghzState, YXY, Matrix.mulVec_sub, kron_mulVec_vKron, \u03c3X_mulVec_e0, \u03c3X_mulVec_e1, \u03c3Y_mulVec_e0, \u03c3Y_mulVec_e1, smul_vKron_left, smul_vKron_right, smul_smul, neg_mul_neg, Complex.I_mul_I] module /",
@@ -36851,7 +36851,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::YYX_mulVec_ghz": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 258,
+      "line": 266,
       "name": "YYX_mulVec_ghz",
       "kind": "theorem",
       "signature": "theorem YYX_mulVec_ghz : YYX *\u1d65 ghzState = ghzState := by simp only [ghzState, YYX, Matrix.mulVec_sub, kron_mulVec_vKron, \u03c3X_mulVec_e0, \u03c3X_mulVec_e1, \u03c3Y_mulVec_e0, \u03c3Y_mulVec_e1, smul_vKron_left, smul_vKron_right, smul_smul, neg_mul_neg, Complex.I_mul_I] module /",
@@ -36859,7 +36859,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::XXX_mulVec_ghz": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 265,
+      "line": 273,
       "name": "XXX_mulVec_ghz",
       "kind": "theorem",
       "signature": "theorem XXX_mulVec_ghz : XXX *\u1d65 ghzState = -ghzState := by simp only [ghzState, XXX, Matrix.mulVec_sub, kron_mulVec_vKron, \u03c3X_mulVec_e0, \u03c3X_mulVec_e1] module /",
@@ -36867,15 +36867,103 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::mermin_ghz_value": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 275,
+      "line": 283,
       "name": "mermin_ghz_value",
       "kind": "theorem",
-      "signature": "theorem mermin_ghz_value : merminOp *\u1d65 ghzState = (4 : \u2102) \u2022 ghzState := by simp only [merminOp, Matrix.add_mulVec, Matrix.sub_mulVec, XYY_mulVec_ghz, YXY_mulVec_ghz, YYX_mulVec_ghz, XXX_mulVec_ghz] module /-! ## The two-qubit Bell singlet (companion to the GHZ state) The same `vKron` / `kron_mulVec_vKron` machinery built for the three-qubit GHZ state derives the two-qubit Bell singlet's perfect anticorrelation. `|\u03c8\u207b\u27e9` is an eigenstate of `\u03c3Z \u2297 \u03c3Z` with eigenvalue `\u22121`, so the joint `Z`-measureme",
-      "hash": "97cb6dd4685697fb"
+      "signature": "theorem mermin_ghz_value : merminOp *\u1d65 ghzState = (4 : \u2102) \u2022 ghzState := by simp only [merminOp, Matrix.add_mulVec, Matrix.sub_mulVec, XYY_mulVec_ghz, YXY_mulVec_ghz, YYX_mulVec_ghz, XXX_mulVec_ghz] module /-! ## The operator-norm ceiling: `\u2016M\u2016 = 4` (the quantum Mermin bound) `mermin_ghz_value` shows the GHZ state *attains* the value `4`. The operator-norm ceiling is the complementary, stronger statement that `4` is the *maximum* the Mermin parameter reaches over **all** states \u2014 the three-qubit ",
+      "hash": "023beb0e07cf53fc"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::XYY_isHermitian": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 314,
+      "name": "XYY_isHermitian",
+      "kind": "theorem",
+      "signature": "theorem XYY_isHermitian : XYY.IsHermitian := by change XYY\u1d34 = XYY unfold XYY rw [Matrix.conjTranspose_kronecker, Matrix.conjTranspose_kronecker, show \u03c3X\u1d34 = \u03c3X from \u03c3X_isHermitian, show \u03c3Y\u1d34 = \u03c3Y from \u03c3Y_isHermitian] /",
+      "hash": "e7604cb47a604c2f"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::YXY_isHermitian": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 321,
+      "name": "YXY_isHermitian",
+      "kind": "theorem",
+      "signature": "theorem YXY_isHermitian : YXY.IsHermitian := by change YXY\u1d34 = YXY unfold YXY rw [Matrix.conjTranspose_kronecker, Matrix.conjTranspose_kronecker, show \u03c3Y\u1d34 = \u03c3Y from \u03c3Y_isHermitian, show \u03c3X\u1d34 = \u03c3X from \u03c3X_isHermitian] /",
+      "hash": "3d033180357c2f30"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::YYX_isHermitian": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 328,
+      "name": "YYX_isHermitian",
+      "kind": "theorem",
+      "signature": "theorem YYX_isHermitian : YYX.IsHermitian := by change YYX\u1d34 = YYX unfold YYX rw [Matrix.conjTranspose_kronecker, Matrix.conjTranspose_kronecker, show \u03c3Y\u1d34 = \u03c3Y from \u03c3Y_isHermitian, show \u03c3X\u1d34 = \u03c3X from \u03c3X_isHermitian] /",
+      "hash": "e97d2fc56d8b8ec9"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::XXX_isHermitian": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 335,
+      "name": "XXX_isHermitian",
+      "kind": "theorem",
+      "signature": "theorem XXX_isHermitian : XXX.IsHermitian := by change XXX\u1d34 = XXX unfold XXX rw [Matrix.conjTranspose_kronecker, Matrix.conjTranspose_kronecker, show \u03c3X\u1d34 = \u03c3X from \u03c3X_isHermitian] theorem XYY_isSelfAdjoint : IsSelfAdjoint XYY",
+      "hash": "9a1a58674e6788da"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::XYY_isSelfAdjoint": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 341,
+      "name": "XYY_isSelfAdjoint",
+      "kind": "theorem",
+      "signature": "theorem XYY_isSelfAdjoint : IsSelfAdjoint XYY := XYY_isHermitian.isSelfAdjoint theorem YXY_isSelfAdjoint : IsSelfAdjoint YXY",
+      "hash": "130b07365cedddd9"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::YXY_isSelfAdjoint": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 342,
+      "name": "YXY_isSelfAdjoint",
+      "kind": "theorem",
+      "signature": "theorem YXY_isSelfAdjoint : IsSelfAdjoint YXY := YXY_isHermitian.isSelfAdjoint theorem YYX_isSelfAdjoint : IsSelfAdjoint YYX",
+      "hash": "df31b939656ac1ef"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::YYX_isSelfAdjoint": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 343,
+      "name": "YYX_isSelfAdjoint",
+      "kind": "theorem",
+      "signature": "theorem YYX_isSelfAdjoint : IsSelfAdjoint YYX := YYX_isHermitian.isSelfAdjoint theorem XXX_isSelfAdjoint : IsSelfAdjoint XXX",
+      "hash": "65101255f15860cc"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::XXX_isSelfAdjoint": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 344,
+      "name": "XXX_isSelfAdjoint",
+      "kind": "theorem",
+      "signature": "theorem XXX_isSelfAdjoint : IsSelfAdjoint XXX := XXX_isHermitian.isSelfAdjoint /",
+      "hash": "19f16afc6cc65c98"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::norm_merminOp_le_four": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 352,
+      "name": "norm_merminOp_le_four",
+      "kind": "theorem",
+      "signature": "theorem norm_merminOp_le_four : \u2016merminOp\u2016 \u2264 4 := by have hXYY : \u2016XYY\u2016 \u2264 1",
+      "hash": "731d6626fb9cd84a"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::four_le_norm_merminOp": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 375,
+      "name": "four_le_norm_merminOp",
+      "kind": "theorem",
+      "signature": "theorem four_le_norm_merminOp : (4 : \u211d) \u2264 \u2016merminOp\u2016 := by have hne : ghzState \u2260 0",
+      "hash": "c0c3ceb5737392fb"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::norm_merminOp_eq_four": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 398,
+      "name": "norm_merminOp_eq_four",
+      "kind": "theorem",
+      "signature": "theorem norm_merminOp_eq_four : \u2016merminOp\u2016 = 4 := le_antisymm norm_merminOp_le_four four_le_norm_merminOp /-! ## The two-qubit Bell singlet (companion to the GHZ state) The same `vKron` / `kron_mulVec_vKron` machinery built for the three-qubit GHZ state derives the two-qubit Bell singlet's perfect anticorrelation. `|\u03c8\u207b\u27e9` is an eigenstate of `\u03c3Z \u2297 \u03c3Z` with eigenvalue `\u22121`, so the joint `Z`-measurement expectation `\u27e8\u03c8\u207b| \u03c3Z\u2297\u03c3Z |\u03c8\u207b\u27e9` is exactly `\u22121` \u2014 perfect anticorrelation, the `\u03b8 = 0` value of `B",
+      "hash": "d8c583d938684637"
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::singletState": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 290,
+      "line": 411,
       "name": "singletState",
       "kind": "def",
       "signature": "def singletState : (Fin 2 \u00d7 Fin 2) \u2192 \u2102 := vKron e0 e1 - vKron e1 e0 /",
@@ -36883,7 +36971,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::ZZ_mulVec_singlet": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 297,
+      "line": 418,
       "name": "ZZ_mulVec_singlet",
       "kind": "theorem",
       "signature": "theorem ZZ_mulVec_singlet : (\u03c3Z \u2297\u2096 \u03c3Z) *\u1d65 singletState = (-1 : \u2102) \u2022 singletState := by simp only [singletState, Matrix.mulVec_sub, kron_mulVec_vKron, \u03c3Z_mulVec_e0, \u03c3Z_mulVec_e1, smul_vKron_left, smul_vKron_right, smul_smul] module /-! ## The Bell basis + superdense-coding corrections Superdense coding (Bennett\u2013Wiesner 1992) sends two classical bits with one qubit: Alice applies one of four local Pauli corrections to her half of the shared pair `|\u03a6\u207a\u27e9 = |00\u27e9 + |11\u27e9`, rotating it to one of the four",
@@ -36891,7 +36979,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::bellPhiPlus": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 313,
+      "line": 434,
       "name": "bellPhiPlus",
       "kind": "def",
       "signature": "def bellPhiPlus : (Fin 2 \u00d7 Fin 2) \u2192 \u2102 := vKron e0 e0 + vKron e1 e1 /",
@@ -36899,7 +36987,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::bellPsiPlus": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 315,
+      "line": 436,
       "name": "bellPsiPlus",
       "kind": "def",
       "signature": "def bellPsiPlus : (Fin 2 \u00d7 Fin 2) \u2192 \u2102 := vKron e0 e1 + vKron e1 e0 /",
@@ -36907,7 +36995,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::bellPhiMinus": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 317,
+      "line": 438,
       "name": "bellPhiMinus",
       "kind": "def",
       "signature": "def bellPhiMinus : (Fin 2 \u00d7 Fin 2) \u2192 \u2102 := vKron e0 e0 - vKron e1 e1 /",
@@ -36915,7 +37003,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::sdc_correction_I": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 320,
+      "line": 441,
       "name": "sdc_correction_I",
       "kind": "theorem",
       "signature": "theorem sdc_correction_I : ((1 : Matrix (Fin 2) (Fin 2) \u2102) \u2297\u2096 (1 : Matrix (Fin 2) (Fin 2) \u2102)) *\u1d65 bellPhiPlus = bellPhiPlus",
@@ -36923,7 +37011,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::sdc_correction_X": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 326,
+      "line": 447,
       "name": "sdc_correction_X",
       "kind": "theorem",
       "signature": "theorem sdc_correction_X : (\u03c3X \u2297\u2096 (1 : Matrix (Fin 2) (Fin 2) \u2102)) *\u1d65 bellPhiPlus = bellPsiPlus",
@@ -36931,7 +37019,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::sdc_correction_Z": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 333,
+      "line": 454,
       "name": "sdc_correction_Z",
       "kind": "theorem",
       "signature": "theorem sdc_correction_Z : (\u03c3Z \u2297\u2096 (1 : Matrix (Fin 2) (Fin 2) \u2102)) *\u1d65 bellPhiPlus = bellPhiMinus",
@@ -36939,7 +37027,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::sdc_correction_Y": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 341,
+      "line": 462,
       "name": "sdc_correction_Y",
       "kind": "theorem",
       "signature": "theorem sdc_correction_Y : (\u03c3Y \u2297\u2096 (1 : Matrix (Fin 2) (Fin 2) \u2102)) *\u1d65 bellPhiPlus = (-Complex.I) \u2022 singletState",
@@ -36947,7 +37035,7 @@
     },
     "PhysProof/Physics/Quantum/MerminGHZ.lean::bell_basis_pairwise_orthogonal": {
       "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
-      "line": 352,
+      "line": 473,
       "name": "bell_basis_pairwise_orthogonal",
       "kind": "theorem",
       "signature": "theorem bell_basis_pairwise_orthogonal : (star bellPhiPlus) \u2b1d\u1d65 bellPsiPlus = 0 \u2227 (star bellPhiPlus) \u2b1d\u1d65 bellPhiMinus = 0 \u2227 (star bellPhiPlus) \u2b1d\u1d65 singletState = 0 \u2227 (star bellPsiPlus) \u2b1d\u1d65 bellPhiMinus = 0 \u2227 (star bellPsiPlus) \u2b1d\u1d65 singletState = 0 \u2227 (star bellPhiMinus) \u2b1d\u1d65 singletState = 0",
@@ -47123,7 +47211,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_ghz_pan_2000": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 167,
+      "line": 169,
       "name": "mermin_ghz_pan_2000",
       "kind": "def",
       "signature": "def mermin_ghz_pan_2000 : Measurement where experimentName",
@@ -47131,7 +47219,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_ghz_qm_ideal": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 181,
+      "line": 183,
       "name": "mermin_ghz_qm_ideal",
       "kind": "def",
       "signature": "def mermin_ghz_qm_ideal : Measurement where experimentName",
@@ -47139,7 +47227,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_ghz_lhv_ceiling": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 196,
+      "line": 198,
       "name": "mermin_ghz_lhv_ceiling",
       "kind": "def",
       "signature": "def mermin_ghz_lhv_ceiling : Measurement where experimentName",
@@ -47147,7 +47235,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_pan_consistent_quantum": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 211,
+      "line": 213,
       "name": "mermin_pan_consistent_quantum",
       "kind": "theorem",
       "signature": "theorem mermin_pan_consistent_quantum : mermin_ghz_pan_2000.consistentWith (Set.Icc (0 : \u211d) 4)",
@@ -47155,7 +47243,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_pan_central_above_2": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 220,
+      "line": 222,
       "name": "mermin_pan_central_above_2",
       "kind": "theorem",
       "signature": "theorem mermin_pan_central_above_2 : (mermin_ghz_pan_2000.value : \u211d) > 2",
@@ -47163,7 +47251,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::lhv_interval_falsified": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 230,
+      "line": 232,
       "name": "lhv_interval_falsified",
       "kind": "theorem",
       "signature": "theorem lhv_interval_falsified : \u00ac (mermin_ghz_pan_2000.consistentWith (Set.Icc (0 : \u211d) 2))",
@@ -47171,7 +47259,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::lhv_falsified_by_pan": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 240,
+      "line": 242,
       "name": "lhv_falsified_by_pan",
       "kind": "theorem",
       "signature": "theorem lhv_falsified_by_pan (T : Prop) (hT : T \u2192 mermin_ghz_pan_2000.consistentWith (Set.Icc (0 : \u211d) 2)) : \u00ac T",
@@ -47179,7 +47267,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_quantum_classical_gap": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 251,
+      "line": 253,
       "name": "mermin_quantum_classical_gap",
       "kind": "theorem",
       "signature": "theorem mermin_quantum_classical_gap : (mermin_ghz_qm_ideal.value : \u211d) - mermin_ghz_lhv_ceiling.value = 2",
@@ -47187,7 +47275,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_pan_disjoint_lhv": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 258,
+      "line": 260,
       "name": "mermin_pan_disjoint_lhv",
       "kind": "theorem",
       "signature": "theorem mermin_pan_disjoint_lhv : mermin_ghz_pan_2000.disjointFrom mermin_ghz_lhv_ceiling",
@@ -47195,7 +47283,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::ghzState_ne_zero": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 280,
+      "line": 282,
       "name": "ghzState_ne_zero",
       "kind": "theorem",
       "signature": "theorem ghzState_ne_zero : Quantum.MerminGHZ.ghzState \u2260 0 := by intro h have hcomp",
@@ -47203,7 +47291,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_ghz_eigenvalue_unique": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 291,
+      "line": 293,
       "name": "mermin_ghz_eigenvalue_unique",
       "kind": "theorem",
       "signature": "theorem mermin_ghz_eigenvalue_unique (c : \u2102) (hc : Quantum.MerminGHZ.merminOp *\u1d65 Quantum.MerminGHZ.ghzState = c \u2022 Quantum.MerminGHZ.ghzState) : c = 4",
@@ -47211,15 +47299,23 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_quantum_value_matches_derived": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 310,
+      "line": 312,
       "name": "mermin_quantum_value_matches_derived",
       "kind": "theorem",
       "signature": "theorem mermin_quantum_value_matches_derived : Quantum.MerminGHZ.merminOp *\u1d65 Quantum.MerminGHZ.ghzState = (mermin_ghz_qm_ideal.value : \u2102) \u2022 Quantum.MerminGHZ.ghzState",
       "hash": "bc84413af97c2c85"
     },
+    "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_ceiling_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "line": 340,
+      "name": "mermin_ceiling_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem mermin_ceiling_matches_derived : \u2016Quantum.MerminGHZ.merminOp\u2016 = (mermin_ghz_qm_ideal.value : \u211d)",
+      "hash": "9de4dddc385741e2"
+    },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::merminGHZTest_consistent": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 330,
+      "line": 359,
       "name": "merminGHZTest_consistent",
       "kind": "theorem",
       "signature": "theorem merminGHZTest_consistent : TestablePrediction.isConsistent (alpha",

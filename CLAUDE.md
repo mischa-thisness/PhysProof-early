@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-23T11:49:30-06:00 -->
+<!-- Last updated: 2026-06-23T12:34:57-06:00 -->
 
 ## Current Project State
 
@@ -348,15 +348,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       691 sessions
+       692 sessions
 
 ### Next Priority
-- **The sibling holdout: `Mermin ‖M‖ ≤ 4`.** The same scope-the-norm pattern
-  should apply to `MerminGHZ.lean`'s operator (already built for the
-  `M|GHZ⟩=4|GHZ⟩` eigenvalue result, s686). Worth a recon: is the operator-norm
-  ceiling `‖M‖ ≤ 4` a one-`open-scoped`-away instantiation of an abstract
-  Mermin ceiling, or is the abstract ceiling itself unbuilt?
-- **Saturation (`‖chshOp‖ = 2√2`).** The lower bound — that the ceiling is
-  *attained* — needs an explicit maximal eigenvector of `C` (the `+8`
-  eigenvector of `C²`). Honestly a separate result; not claimed this session.
+- **The Mermin LHV ceiling `M ≤ 2` is still asserted** (`mermin_ghz_lhv_ceiling`).
+  Unlike the quantum ceiling, this is a *classical* combinatorial bound over
+  ±1 local-hidden-variable assignments — different structure, not an operator
+  norm. A genuine (if modest) derivation: the max of `x₁y₂y₃ + y₁x₂y₃ + y₁y₂x₃ −
+  x₁x₂x₃` over `{±1}⁸` is `2` (a finite `decide`/case analysis). Worth scoping.
+- **The validation-derivation vein's clean one-session wins are now exhausted at
+  the F2 ceiling level** (CHSH `≤`, Mermin `=`). The remaining named targets are
 - …(truncated — see latest journal)
