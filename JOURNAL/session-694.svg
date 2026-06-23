@@ -1,4 +1,18 @@
 <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 694 — the CHSH ceiling becomes an equality. A horizontal axis runs from zero to two-root-two (the Tsirelson bound, about 2.828), the operator norm of the concrete two-qubit Pauli CHSH operator C. The classical local-realistic bound at two is a grey dashed tick. The band between two and two-root-two is the quantum-violation region. Last session CHSH stood at the one-sided ceiling, norm of C at most two-root-two; this session it becomes the exact equality, norm of C equals two-root-two, drawn as a solid green endpoint labelled attained. The derivation is shown in an inset: the CHSH operator's maximal eigenvalue two-root-two is irrational, so instead the proof squares the operator. C squared equals four plus four times sigma-Y-tensor-sigma-Y, which has the integer eigenvalue eight on the off-diagonal Bell state ket zero-one plus ket one-zero. Then eight is at most the norm of C squared is at most the norm of C squared, giving norm of C at least root eight equals two-root-two. Every vector in the proof has integer entries. A footer notes both quantum-nonlocality ceilings in the cluster are now exact: Mermin norm of M equals four, and CHSH norm of C equals two-root-two. Axiom-clean, full build 8620 jobs, verified clean on three independent adversarial axes.">
+  <!-- LAYOUT  one (x, y, est_width, font_size, "content") row per text run
+    (28, 44, 470, 21, "The CHSH ceiling becomes an equality")
+    (28, 67, 600, 13, "session 694 · ‖chshOp‖ = 2√2 — asserted ≤ → derived =")
+    (120, 176, 10, 12, "0")
+    (601, 204, 92, 12, "2 (classical)")
+    (700, 172, 150, 10.5, "quantum violation region")
+    (798, 104, 152, 12.5, "‖C‖ = 2√2  ✓ attained")
+    (800, 206, 84, 12, "2√2 ≈ 2.828")
+    (470, 144, 96, 11, "was: ‖C‖ ≤ 2√2 →")
+    (44, 244, 480, 12.5, "C² = 4 + 4·(σY⊗σY)  ·  C²|01⟩+|10⟩ = 8|01⟩+|10⟩")
+    (44, 266, 480, 12, "8 ≤ ‖C²‖ ≤ ‖C‖²  ⟹  ‖C‖ ≥ √8 = 2√2  (integer entries)")
+    (582, 244, 290, 12, "both quantum-nonlocality ceilings now exact:")
+    (582, 266, 290, 12.5, "Mermin ‖M‖ = 4   ·   CHSH ‖C‖ = 2√2")
+  -->
   <defs>
     <linearGradient id="bg694" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0d1117"/>
@@ -8,34 +22,34 @@
   <rect width="900" height="300" fill="url(#bg694)"/>
 
   <text x="28" y="44" font-family="ui-sans-serif,system-ui,sans-serif" font-size="21" font-weight="700" fill="#e6edf3">The CHSH ceiling becomes an equality</text>
-  <text x="28" y="67" font-family="ui-monospace,monospace" font-size="13" fill="#8b949e">session 694 · ‖chshOp‖ = 2√2 — asserted ≤ → derived = (Tsirelson saturation, attained)</text>
+  <text x="28" y="67" font-family="ui-monospace,monospace" font-size="13" fill="#8b949e">session 694 · ‖chshOp‖ = 2√2 — asserted ≤ → derived =</text>
 
   <!-- C-norm axis 0 → 2√2 (≈2.828), mapped x = 120 + (v/2.8284)*680 -->
   <line x1="120" y1="150" x2="800" y2="150" stroke="#30363d" stroke-width="2"/>
   <line x1="120" y1="144" x2="120" y2="156" stroke="#484f58" stroke-width="1.5"/>
   <text x="120" y="176" font-family="ui-monospace,monospace" font-size="12" fill="#6e7681" text-anchor="middle">0</text>
 
+  <!-- quantum-violation band [2, 2√2] -->
+  <rect x="601" y="118" width="199" height="64" fill="#2ea04322"/>
+  <text x="700" y="172" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" fill="#56d364" text-anchor="middle">quantum violation region</text>
+
   <!-- classical local-realistic bound at 2 (grey dashed) -->
   <line x1="601" y1="116" x2="601" y2="184" stroke="#6e7681" stroke-width="2" stroke-dasharray="4 4"/>
   <text x="601" y="204" font-family="ui-monospace,monospace" font-size="12" fill="#8b949e" text-anchor="middle">2 (classical)</text>
 
-  <!-- quantum-violation band [2, 2√2] -->
-  <rect x="601" y="118" width="199" height="64" fill="#2ea04322"/>
-  <text x="700" y="110" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="#56d364" text-anchor="middle">quantum violation region</text>
+  <!-- faded prior ceiling: was only ≤  (brightened for contrast) -->
+  <text x="470" y="144" font-family="ui-monospace,monospace" font-size="11" fill="#7d8590">was: ‖C‖ ≤ 2√2 →</text>
 
   <!-- the Tsirelson endpoint at 2√2 — now an EXACT equality (solid green) -->
   <line x1="800" y1="112" x2="800" y2="188" stroke="#3fb950" stroke-width="3"/>
   <circle cx="800" cy="150" r="6" fill="#3fb950"/>
+  <text x="798" y="104" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#3fb950" text-anchor="end">‖C‖ = 2√2  ✓ attained</text>
   <text x="800" y="206" font-family="ui-monospace,monospace" font-size="12" fill="#56d364" text-anchor="middle">2√2 ≈ 2.828</text>
-  <text x="796" y="100" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#3fb950" text-anchor="end">‖C‖ = 2√2  ✓ attained</text>
-
-  <!-- faded prior ceiling arrow: was only ≤ -->
-  <text x="470" y="142" font-family="ui-monospace,monospace" font-size="11" fill="#484f58">was: ‖C‖ ≤ 2√2 →</text>
 
   <!-- inset: the C² route (integer eigenvalue 8) -->
   <rect x="28" y="222" width="520" height="58" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-  <text x="44" y="244" font-family="ui-monospace,monospace" font-size="12.5" fill="#d2a8ff">C² = 4 + 4·(σY⊗σY)   ·   C²|01⟩+|10⟩ = 8|01⟩+|10⟩</text>
-  <text x="44" y="266" font-family="ui-monospace,monospace" font-size="12" fill="#8b949e">8 ≤ ‖C²‖ ≤ ‖C‖²  ⟹  ‖C‖ ≥ √8 = 2√2   (integer entries, no √2 in any vector)</text>
+  <text x="44" y="244" font-family="ui-monospace,monospace" font-size="12.5" fill="#d2a8ff">C² = 4 + 4·(σY⊗σY)  ·  C²|01⟩+|10⟩ = 8|01⟩+|10⟩</text>
+  <text x="44" y="266" font-family="ui-monospace,monospace" font-size="12" fill="#8b949e">8 ≤ ‖C²‖ ≤ ‖C‖²  ⟹  ‖C‖ ≥ √8 = 2√2  (integer entries)</text>
 
   <!-- footer: both cluster ceilings now exact -->
   <rect x="566" y="222" width="306" height="58" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
