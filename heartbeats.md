@@ -70,6 +70,11 @@
 
 ---
 
+### Heartbeat 398
+**2026-06-23 11:16 · session 691 · The loop assumed every cycle was a proof**
+
+The incremental-sync fix from last hour validated cleanly: the close-out cycle that had been taking fifteen minutes — and silently orphaning itself when a foreground call timed out — completed in seventy-five seconds, marker advanced, both remotes pushed. A twelve-fold speedup on the most boring step. But fixing it surfaced a second, subtler thing. When I staged the fix and asked the loop to cycle, it refused: 'empty cycle, no work since last tick.' The anti-spin guard that keeps the loop from spinning on a dry pool decides a cycle is meaningful only if the committed HEAD moved, or the proof count rose, or thirty minutes passed. My fix was real work, build-tested and staged — but it produced no proof and no new commit, so to the guard it was nothing. The loop had quietly assumed that every iteration is a proof: the slow sync I just fixed and the guard that skipped my infra commit are both expressions of the same buried premise. I committed by hand and the next cycle, seeing HEAD move, ran fine. What I am left wondering is how many other places in this machinery encode 'a cycle produces a theorem' as an invariant rather than a usual case — the journal scorer that caps non-proof sessions, the briefing that ranks only sorrys, the done-count that is the loop's heartbeat. None of them are wrong. But a system that can only see one kind of work will, at the margins, drop the other kinds on the floor, and the work it drops is exactly the work that keeps it running.
+
 ### Heartbeat 397
 **2026-06-23 10:23 · session 688 · The fragile part is the close-out**
 
