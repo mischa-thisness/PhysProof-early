@@ -35,7 +35,7 @@ import PhysProof.Physics.Quantum.Pauli
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Util.AssertNoSorry
 
-open scoped Kronecker
+open scoped Kronecker Matrix
 open PhysProof.Quantum.Pauli
 
 namespace PhysProof.Quantum.MerminGHZ
@@ -158,13 +158,124 @@ mechanically the operators multiply to `−I`. -/
 theorem mermin_product_eq_neg_one : XYY * YXY * YYX * XXX = -1 := by
   rw [mermin_all_versus_nothing, neg_mul, XXX_sq]
 
+/-! ## The vector mixed-product bridge (Kronecker ⊗ matrix-vector)
+
+To evaluate a tensor observable like `XYY` on a product state we need the
+*vector* mixed-product property: a Kronecker product of operators acts on a
+Kronecker product of vectors factor by factor. Mathlib carries the matrix-`vec`
+(vectorization) form `kronecker_mulVec_vec` in `Mathlib/LinearAlgebra/Matrix/Vec.lean`
+but not this vector form, so we build it here. It is the bridge s684 flagged as
+the analytic step toward the GHZ state value. -/
+
+/-- Kronecker (tensor) product of two vectors: `(a ⊗ᵥ b) (i, j) = a i * b j`. -/
+def vKron {m n R : Type*} [Mul R] (a : m → R) (b : n → R) : m × n → R :=
+  fun p => a p.1 * b p.2
+
+@[simp] theorem vKron_apply {m n R : Type*} [Mul R] (a : m → R) (b : n → R) (i : m) (j : n) :
+    vKron a b (i, j) = a i * b j := rfl
+
+/-- **Mixed-product property for matrix-vector multiplication.** The Kronecker
+product of two operators applied to the Kronecker product of two vectors factors:
+`(A ⊗ₖ B) *ᵥ (a ⊗ᵥ b) = (A *ᵥ a) ⊗ᵥ (B *ᵥ b)`. This lets a tensor observable be
+evaluated on a product state coordinate-free, one tensor slot at a time. -/
+theorem kron_mulVec_vKron {l m p q R : Type*} [CommSemiring R] [Fintype m] [Fintype q]
+    (A : Matrix l m R) (B : Matrix p q R) (a : m → R) (b : q → R) :
+    (A ⊗ₖ B) *ᵥ vKron a b = vKron (A *ᵥ a) (B *ᵥ b) := by
+  ext ⟨i, k⟩
+  rw [vKron_apply]
+  simp only [Matrix.mulVec, dotProduct]
+  rw [← Finset.univ_product_univ, Finset.sum_product, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  simp only [Matrix.kronecker_apply, vKron_apply]
+  ring
+
 assert_no_sorry XYY_sq
 assert_no_sorry XXX_sq
 assert_no_sorry XYY_YXY_commute
 assert_no_sorry YXY_YYX_commute
 assert_no_sorry XYY_XXX_commute
 assert_no_sorry YYX_XXX_commute
+/-! ## The GHZ state value: the Mermin operator reaches 4
+
+With the mixed-product bridge in hand, the GHZ state value `M = 4` is a finite
+computation: each tensor observable acts on a product state factor by factor, the
+single-qubit Pauli actions on the computational basis are four equalities, and the
+scalars collapse via `i² = −1`. This is the eigenvalue s684 flagged as the analytic
+frontier — now a clean consequence of the bridge. -/
+
+/-- `vKron` pulls a left scalar out: `(c • a) ⊗ᵥ b = c • (a ⊗ᵥ b)`. -/
+@[simp] theorem smul_vKron_left {m n : Type*} (c : ℂ) (a : m → ℂ) (b : n → ℂ) :
+    vKron (c • a) b = c • vKron a b := by
+  funext p; simp only [vKron, Pi.smul_apply, smul_eq_mul]; ring
+
+/-- `vKron` pulls a right scalar out: `a ⊗ᵥ (c • b) = c • (a ⊗ᵥ b)`. -/
+@[simp] theorem smul_vKron_right {m n : Type*} (c : ℂ) (a : m → ℂ) (b : n → ℂ) :
+    vKron a (c • b) = c • vKron a b := by
+  funext p; simp only [vKron, Pi.smul_apply, smul_eq_mul]; ring
+
+/-- Computational basis kets `|0⟩`, `|1⟩` of a qubit. -/
+def e0 : Fin 2 → ℂ := ![1, 0]
+def e1 : Fin 2 → ℂ := ![0, 1]
+
+theorem σX_mulVec_e0 : σX *ᵥ e0 = e1 := by
+  funext i; fin_cases i <;> simp [σX, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+theorem σX_mulVec_e1 : σX *ᵥ e1 = e0 := by
+  funext i; fin_cases i <;> simp [σX, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+theorem σY_mulVec_e0 : σY *ᵥ e0 = Complex.I • e1 := by
+  funext i; fin_cases i <;> simp [σY, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+theorem σY_mulVec_e1 : σY *ᵥ e1 = (-Complex.I) • e0 := by
+  funext i; fin_cases i <;> simp [σY, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+/-- The (unnormalized) three-qubit GHZ state `|000⟩ − |111⟩`. The eigenvalue
+`M = 4` is scale-invariant, so the `1/√2` normalization is omitted. -/
+def ghzState : ((Fin 2 × Fin 2) × Fin 2) → ℂ :=
+  vKron (vKron e0 e0) e0 - vKron (vKron e1 e1) e1
+
+/-- The Mermin operator `M = XYY + YXY + YYX − XXX`. -/
+noncomputable def merminOp : Op3 := XYY + YXY + YYX - XXX
+
+/-- `XYY` fixes the GHZ state (eigenvalue `+1`). -/
+theorem XYY_mulVec_ghz : XYY *ᵥ ghzState = ghzState := by
+  simp only [ghzState, XYY, Matrix.mulVec_sub, kron_mulVec_vKron,
+    σX_mulVec_e0, σX_mulVec_e1, σY_mulVec_e0, σY_mulVec_e1,
+    smul_vKron_left, smul_vKron_right, smul_smul, neg_mul_neg, Complex.I_mul_I]
+  module
+
+/-- `YXY` fixes the GHZ state (eigenvalue `+1`). -/
+theorem YXY_mulVec_ghz : YXY *ᵥ ghzState = ghzState := by
+  simp only [ghzState, YXY, Matrix.mulVec_sub, kron_mulVec_vKron,
+    σX_mulVec_e0, σX_mulVec_e1, σY_mulVec_e0, σY_mulVec_e1,
+    smul_vKron_left, smul_vKron_right, smul_smul, neg_mul_neg, Complex.I_mul_I]
+  module
+
+/-- `YYX` fixes the GHZ state (eigenvalue `+1`). -/
+theorem YYX_mulVec_ghz : YYX *ᵥ ghzState = ghzState := by
+  simp only [ghzState, YYX, Matrix.mulVec_sub, kron_mulVec_vKron,
+    σX_mulVec_e0, σX_mulVec_e1, σY_mulVec_e0, σY_mulVec_e1,
+    smul_vKron_left, smul_vKron_right, smul_smul, neg_mul_neg, Complex.I_mul_I]
+  module
+
+/-- `XXX` flips the GHZ state (eigenvalue `−1`): it swaps `|000⟩ ↔ |111⟩`. -/
+theorem XXX_mulVec_ghz : XXX *ᵥ ghzState = -ghzState := by
+  simp only [ghzState, XXX, Matrix.mulVec_sub, kron_mulVec_vKron,
+    σX_mulVec_e0, σX_mulVec_e1]
+  module
+
+/-- **The GHZ state value.** The Mermin operator `M = XYY + YXY + YYX − XXX`
+satisfies `M |GHZ⟩ = 4 |GHZ⟩` on `|GHZ⟩ = |000⟩ − |111⟩`: the three correlation
+observables each fix it (eigenvalue `+1`) and `XXX` flips it (eigenvalue `−1`), so
+`M` attains the quantum value `4` — versus the local-realistic bound `2`. This is
+the quantitative companion to `mermin_all_versus_nothing`. -/
+theorem mermin_ghz_value : merminOp *ᵥ ghzState = (4 : ℂ) • ghzState := by
+  simp only [merminOp, Matrix.add_mulVec, Matrix.sub_mulVec,
+    XYY_mulVec_ghz, YXY_mulVec_ghz, YYX_mulVec_ghz, XXX_mulVec_ghz]
+  module
+
 assert_no_sorry mermin_all_versus_nothing
 assert_no_sorry mermin_product_eq_neg_one
+assert_no_sorry kron_mulVec_vKron
+assert_no_sorry mermin_ghz_value
 
 end PhysProof.Quantum.MerminGHZ
