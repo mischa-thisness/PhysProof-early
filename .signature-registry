@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-21T07:44:54.161448",
+  "generated": "2026-06-22T20:03:03.563090",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -28171,7 +28171,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::condensate_singlevalued_iff": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 75,
+      "line": 77,
       "name": "condensate_singlevalued_iff",
       "kind": "theorem",
       "signature": "theorem condensate_singlevalued_iff (qOverHbar \u03a6 : \u211d) : Complex.exp (Complex.I * ((qOverHbar * \u03a6 : \u211d) : \u2102)) = 1 \u2194 \u2203 n : \u2124, qOverHbar * \u03a6 = 2 * Real.pi * (n : \u211d)",
@@ -28179,7 +28179,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::fluxQuantumNatural": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 103,
+      "line": 105,
       "name": "fluxQuantumNatural",
       "kind": "def",
       "signature": "noncomputable def fluxQuantumNatural (q \u210f : \u211d) : \u211d := 2 * Real.pi * \u210f / q /",
@@ -28187,7 +28187,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::flux_quantized": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 108,
+      "line": 110,
       "name": "flux_quantized",
       "kind": "theorem",
       "signature": "theorem flux_quantized (qOverHbar \u03a6 : \u211d) (hq : qOverHbar \u2260 0) (h : Complex.exp (Complex.I * ((qOverHbar * \u03a6 : \u211d) : \u2102)) = 1) : \u2203 n : \u2124, \u03a6 = (n : \u211d) * (2 * Real.pi / qOverHbar)",
@@ -28195,15 +28195,39 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::flux_quantum_cooper_pair": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 120,
+      "line": 122,
       "name": "flux_quantum_cooper_pair",
       "kind": "theorem",
       "signature": "theorem flux_quantum_cooper_pair (e \u210f : \u211d) (he : e \u2260 0) (h\u210f : \u210f \u2260 0) : 2 * Real.pi / (2 * e / \u210f) = fluxQuantumNatural (2 * e) \u210f",
       "hash": "c0779031952a536c"
     },
+    "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::josephsonPhase": {
+      "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+      "line": 139,
+      "name": "josephsonPhase",
+      "kind": "def",
+      "signature": "noncomputable def josephsonPhase (\u03c6\u2080 twoEoverHbar V t : \u211d) : \u211d := \u03c6\u2080 + (twoEoverHbar * V) * t /",
+      "hash": "1ffe1ead92a71f7a"
+    },
+    "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::josephsonPhase_hasDerivAt": {
+      "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+      "line": 144,
+      "name": "josephsonPhase_hasDerivAt",
+      "kind": "theorem",
+      "signature": "theorem josephsonPhase_hasDerivAt (\u03c6\u2080 twoEoverHbar V t : \u211d) : HasDerivAt (josephsonPhase \u03c6\u2080 twoEoverHbar V) (twoEoverHbar * V) t",
+      "hash": "4e3f0f3b17dcc182"
+    },
+    "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::josephson_ac_voltage": {
+      "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+      "line": 155,
+      "name": "josephson_ac_voltage",
+      "kind": "theorem",
+      "signature": "theorem josephson_ac_voltage (\u03c6\u2080 twoEoverHbar V t : \u211d) (hk : twoEoverHbar \u2260 0) : V = deriv (josephsonPhase \u03c6\u2080 twoEoverHbar V) t / twoEoverHbar",
+      "hash": "dc56cc8d385d0e87"
+    },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::fluxQuantumFemtoWeber": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 132,
+      "line": 167,
       "name": "fluxQuantumFemtoWeber",
       "kind": "def",
       "signature": "noncomputable def fluxQuantumFemtoWeber : \u211d := (662607015 / 10 ^ 8) / (2 * (1602176634 / 10 ^ 9)) /",
@@ -28211,7 +28235,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::fluxQuantumFemtoWeber_mem_band": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 140,
+      "line": 175,
       "name": "fluxQuantumFemtoWeber_mem_band",
       "kind": "theorem",
       "signature": "theorem fluxQuantumFemtoWeber_mem_band : fluxQuantumFemtoWeber \u2208 Set.Icc ((206 : \u211d) / 100) ((208 : \u211d) / 100)",
@@ -36694,8 +36718,176 @@
       "line": 158,
       "name": "mermin_product_eq_neg_one",
       "kind": "theorem",
-      "signature": "theorem mermin_product_eq_neg_one : XYY * YXY * YYX * XXX = -1 := by rw [mermin_all_versus_nothing, neg_mul, XXX_sq] assert_no_sorry XYY_sq assert_no_sorry XXX_sq assert_no_sorry XYY_YXY_commute assert_no_sorry YXY_YYX_commute assert_no_sorry XYY_XXX_commute assert_no_sorry YYX_XXX_commute assert_no_sorry mermin_all_versus_nothing assert_no_sorry mermin_product_eq_neg_one",
-      "hash": "3adbbeca246d015d"
+      "signature": "theorem mermin_product_eq_neg_one : XYY * YXY * YYX * XXX = -1 := by rw [mermin_all_versus_nothing, neg_mul, XXX_sq] /-! ## The vector mixed-product bridge (Kronecker \u2297 matrix-vector) To evaluate a tensor observable like `XYY` on a product state we need the *vector* mixed-product property: a Kronecker product of operators acts on a Kronecker product of vectors factor by factor. Mathlib carries the matrix-`vec` (vectorization) form `kronecker_mulVec_vec` in `Mathlib/LinearAlgebra/Matrix/Vec.lean`",
+      "hash": "bc5b643a95584fa0"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::vKron": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 171,
+      "name": "vKron",
+      "kind": "def",
+      "signature": "def vKron {m n R : Type*} [Mul R] (a : m \u2192 R) (b : n \u2192 R) : m \u00d7 n \u2192 R := fun p => a p.1 * b p.2 @[simp] theorem vKron_apply {m n R : Type*} [Mul R] (a : m \u2192 R) (b : n \u2192 R) (i : m) (j : n) : vKron a b (i, j) = a i * b j",
+      "hash": "49c5e004193f1424"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::kron_mulVec_vKron": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 181,
+      "name": "kron_mulVec_vKron",
+      "kind": "theorem",
+      "signature": "theorem kron_mulVec_vKron {l m p q R : Type*} [CommSemiring R] [Fintype m] [Fintype q] (A : Matrix l m R) (B : Matrix p q R) (a : m \u2192 R) (b : q \u2192 R) : (A \u2297\u2096 B) *\u1d65 vKron a b = vKron (A *\u1d65 a) (B *\u1d65 b)",
+      "hash": "25630e6674ee96e3"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::smul_vKron_left": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 209,
+      "name": "smul_vKron_left",
+      "kind": "theorem",
+      "signature": "@[simp] theorem smul_vKron_left {m n : Type*} (c : \u2102) (a : m \u2192 \u2102) (b : n \u2192 \u2102) : vKron (c \u2022 a) b = c \u2022 vKron a b",
+      "hash": "080a845831a09678"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::smul_vKron_right": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 214,
+      "name": "smul_vKron_right",
+      "kind": "theorem",
+      "signature": "@[simp] theorem smul_vKron_right {m n : Type*} (c : \u2102) (a : m \u2192 \u2102) (b : n \u2192 \u2102) : vKron a (c \u2022 b) = c \u2022 vKron a b",
+      "hash": "407780b3aaa1bcd8"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::e0": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 219,
+      "name": "e0",
+      "kind": "def",
+      "signature": "def e0 : Fin 2 \u2192 \u2102 := ![1, 0] def e1 : Fin 2 \u2192 \u2102",
+      "hash": "e3169493b13b65a6"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::e1": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 220,
+      "name": "e1",
+      "kind": "def",
+      "signature": "def e1 : Fin 2 \u2192 \u2102 := ![0, 1] theorem \u03c3X_mulVec_e0 : \u03c3X *\u1d65 e0 = e1",
+      "hash": "b823ee068b6a70fa"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::\u03c3X_mulVec_e0": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 222,
+      "name": "\u03c3X_mulVec_e0",
+      "kind": "theorem",
+      "signature": "theorem \u03c3X_mulVec_e0 : \u03c3X *\u1d65 e0 = e1 := by funext i; fin_cases i <;> simp [\u03c3X, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two] theorem \u03c3X_mulVec_e1 : \u03c3X *\u1d65 e1 = e0",
+      "hash": "0801bd2b645be26d"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::\u03c3X_mulVec_e1": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 224,
+      "name": "\u03c3X_mulVec_e1",
+      "kind": "theorem",
+      "signature": "theorem \u03c3X_mulVec_e1 : \u03c3X *\u1d65 e1 = e0 := by funext i; fin_cases i <;> simp [\u03c3X, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two] theorem \u03c3Y_mulVec_e0 : \u03c3Y *\u1d65 e0 = Complex.I \u2022 e1",
+      "hash": "ecbe10c11b630aa1"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::\u03c3Y_mulVec_e0": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 226,
+      "name": "\u03c3Y_mulVec_e0",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Y_mulVec_e0 : \u03c3Y *\u1d65 e0 = Complex.I \u2022 e1 := by funext i; fin_cases i <;> simp [\u03c3Y, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two] theorem \u03c3Y_mulVec_e1 : \u03c3Y *\u1d65 e1 = (-Complex.I) \u2022 e0",
+      "hash": "2e2c42f8e7d8e259"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::\u03c3Y_mulVec_e1": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 228,
+      "name": "\u03c3Y_mulVec_e1",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Y_mulVec_e1 : \u03c3Y *\u1d65 e1 = (-Complex.I) \u2022 e0 := by funext i; fin_cases i <;> simp [\u03c3Y, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two] theorem \u03c3Z_mulVec_e0 : \u03c3Z *\u1d65 e0 = e0",
+      "hash": "b52682be7cfbe8e3"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::\u03c3Z_mulVec_e0": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 230,
+      "name": "\u03c3Z_mulVec_e0",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Z_mulVec_e0 : \u03c3Z *\u1d65 e0 = e0 := by funext i; fin_cases i <;> simp [\u03c3Z, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two] theorem \u03c3Z_mulVec_e1 : \u03c3Z *\u1d65 e1 = (-1 : \u2102) \u2022 e1",
+      "hash": "fca11cf0c7e8f716"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::\u03c3Z_mulVec_e1": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 232,
+      "name": "\u03c3Z_mulVec_e1",
+      "kind": "theorem",
+      "signature": "theorem \u03c3Z_mulVec_e1 : \u03c3Z *\u1d65 e1 = (-1 : \u2102) \u2022 e1 := by funext i; fin_cases i <;> simp [\u03c3Z, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two] /",
+      "hash": "e313ed2f28965d19"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::ghzState": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 237,
+      "name": "ghzState",
+      "kind": "def",
+      "signature": "def ghzState : ((Fin 2 \u00d7 Fin 2) \u00d7 Fin 2) \u2192 \u2102 := vKron (vKron e0 e0) e0 - vKron (vKron e1 e1) e1 /",
+      "hash": "64bb855f570bcd4a"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::merminOp": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 241,
+      "name": "merminOp",
+      "kind": "def",
+      "signature": "noncomputable def merminOp : Op3 := XYY + YXY + YYX - XXX /",
+      "hash": "6ffb81e89794b6c4"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::XYY_mulVec_ghz": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 244,
+      "name": "XYY_mulVec_ghz",
+      "kind": "theorem",
+      "signature": "theorem XYY_mulVec_ghz : XYY *\u1d65 ghzState = ghzState := by simp only [ghzState, XYY, Matrix.mulVec_sub, kron_mulVec_vKron, \u03c3X_mulVec_e0, \u03c3X_mulVec_e1, \u03c3Y_mulVec_e0, \u03c3Y_mulVec_e1, smul_vKron_left, smul_vKron_right, smul_smul, neg_mul_neg, Complex.I_mul_I] module /",
+      "hash": "92d49f48233998b4"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::YXY_mulVec_ghz": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 251,
+      "name": "YXY_mulVec_ghz",
+      "kind": "theorem",
+      "signature": "theorem YXY_mulVec_ghz : YXY *\u1d65 ghzState = ghzState := by simp only [ghzState, YXY, Matrix.mulVec_sub, kron_mulVec_vKron, \u03c3X_mulVec_e0, \u03c3X_mulVec_e1, \u03c3Y_mulVec_e0, \u03c3Y_mulVec_e1, smul_vKron_left, smul_vKron_right, smul_smul, neg_mul_neg, Complex.I_mul_I] module /",
+      "hash": "ac2e79d4e91c3b59"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::YYX_mulVec_ghz": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 258,
+      "name": "YYX_mulVec_ghz",
+      "kind": "theorem",
+      "signature": "theorem YYX_mulVec_ghz : YYX *\u1d65 ghzState = ghzState := by simp only [ghzState, YYX, Matrix.mulVec_sub, kron_mulVec_vKron, \u03c3X_mulVec_e0, \u03c3X_mulVec_e1, \u03c3Y_mulVec_e0, \u03c3Y_mulVec_e1, smul_vKron_left, smul_vKron_right, smul_smul, neg_mul_neg, Complex.I_mul_I] module /",
+      "hash": "f5a763580c05cf4e"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::XXX_mulVec_ghz": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 265,
+      "name": "XXX_mulVec_ghz",
+      "kind": "theorem",
+      "signature": "theorem XXX_mulVec_ghz : XXX *\u1d65 ghzState = -ghzState := by simp only [ghzState, XXX, Matrix.mulVec_sub, kron_mulVec_vKron, \u03c3X_mulVec_e0, \u03c3X_mulVec_e1] module /",
+      "hash": "e5e5a9eb20f46fa0"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::mermin_ghz_value": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 275,
+      "name": "mermin_ghz_value",
+      "kind": "theorem",
+      "signature": "theorem mermin_ghz_value : merminOp *\u1d65 ghzState = (4 : \u2102) \u2022 ghzState := by simp only [merminOp, Matrix.add_mulVec, Matrix.sub_mulVec, XYY_mulVec_ghz, YXY_mulVec_ghz, YYX_mulVec_ghz, XXX_mulVec_ghz] module /-! ## The two-qubit Bell singlet (companion to the GHZ state) The same `vKron` / `kron_mulVec_vKron` machinery built for the three-qubit GHZ state derives the two-qubit Bell singlet's perfect anticorrelation. `|\u03c8\u207b\u27e9` is an eigenstate of `\u03c3Z \u2297 \u03c3Z` with eigenvalue `\u22121`, so the joint `Z`-measureme",
+      "hash": "97cb6dd4685697fb"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::singletState": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 290,
+      "name": "singletState",
+      "kind": "def",
+      "signature": "def singletState : (Fin 2 \u00d7 Fin 2) \u2192 \u2102 := vKron e0 e1 - vKron e1 e0 /",
+      "hash": "fdcf5d4f25f477c1"
+    },
+    "PhysProof/Physics/Quantum/MerminGHZ.lean::ZZ_mulVec_singlet": {
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "line": 297,
+      "name": "ZZ_mulVec_singlet",
+      "kind": "theorem",
+      "signature": "theorem ZZ_mulVec_singlet : (\u03c3Z \u2297\u2096 \u03c3Z) *\u1d65 singletState = (-1 : \u2102) \u2022 singletState := by simp only [singletState, Matrix.mulVec_sub, kron_mulVec_vKron, \u03c3Z_mulVec_e0, \u03c3Z_mulVec_e1, smul_vKron_left, smul_vKron_right, smul_smul] module assert_no_sorry mermin_all_versus_nothing assert_no_sorry mermin_product_eq_neg_one assert_no_sorry kron_mulVec_vKron assert_no_sorry mermin_ghz_value assert_no_sorry ZZ_mulVec_singlet",
+      "hash": "966e04e22588b6a9"
     },
     "PhysProof/Physics/Quantum/Pauli.lean::\u03c3I": {
       "file": "PhysProof/Physics/Quantum/Pauli.lean",
@@ -40769,9 +40961,17 @@
       "signature": "theorem shapiro_step_confirms_josephson_relation : shapiro_step_10ghz.consistentWith (Set.Icc (202 / 10 : \u211d) (212 / 10))",
       "hash": "6db0bd978853397b"
     },
+    "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::shapiro_step_matches_ac_relation": {
+      "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+      "line": 309,
+      "name": "shapiro_step_matches_ac_relation",
+      "kind": "theorem",
+      "signature": "theorem shapiro_step_matches_ac_relation : (\u2200 (\u03c6\u2080 twoEoverHbar V t : \u211d), twoEoverHbar \u2260 0 \u2192 V = deriv (josephsonPhase \u03c6\u2080 twoEoverHbar V) t / twoEoverHbar) \u2227 shapiro_step_10ghz.consistentWith (Set.Icc (202 / 10 : \u211d) (212 / 10))",
+      "hash": "224f91b682b79143"
+    },
     "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::josephson_excludes_zero": {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 305,
+      "line": 322,
       "name": "josephson_excludes_zero",
       "kind": "theorem",
       "signature": "theorem josephson_excludes_zero : \u00ac (josephson_cgpm_1988.consistentWith (Set.Icc (0 : \u211d) 0))",
@@ -40779,7 +40979,7 @@
     },
     "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::zero_tunneling_falsified": {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 316,
+      "line": 333,
       "name": "zero_tunneling_falsified",
       "kind": "theorem",
       "signature": "theorem zero_tunneling_falsified (T : Prop) (hT : T \u2192 josephson_cgpm_1988.consistentWith (Set.Icc (0 : \u211d) 0)) : \u00ac T",
@@ -40787,7 +40987,7 @@
     },
     "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::josephson_cgpm_disjoint_from_classical": {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 326,
+      "line": 343,
       "name": "josephson_cgpm_disjoint_from_classical",
       "kind": "theorem",
       "signature": "theorem josephson_cgpm_disjoint_from_classical : \u00ac (josephson_cgpm_1988.consistentWith (Set.Icc (0 : \u211d) 1))",
@@ -40795,7 +40995,7 @@
     },
     "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::josephsonCgpmTest_consistent": {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 346,
+      "line": 363,
       "name": "josephsonCgpmTest_consistent",
       "kind": "theorem",
       "signature": "theorem josephsonCgpmTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -40803,7 +41003,7 @@
     },
     "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::josephson_long_chain_metrology_quantization_falsifier": {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 388,
+      "line": 405,
       "name": "josephson_long_chain_metrology_quantization_falsifier",
       "kind": "theorem",
       "signature": "theorem josephson_long_chain_metrology_quantization_falsifier : (josephson_si_2019.value : \u211d) \u2208 Set.Icc (4835977 / 10 : \u211d) (4835981 / 10) \u2227 flux_quantum_deaver_fairbank.consistentWith (Set.Icc (204 / 100 : \u211d) (210 / 100)) \u2227 shapiro_step_10ghz.consistentWith (Set.Icc (202 / 10 : \u211d) (212 / 10)) \u2227 \u00ac josephson_cgpm_1988.consistentWith (Set.Icc (0 : \u211d) 0)",
@@ -43091,7 +43291,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::violates_lhv_of_lower_gt_two": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 185,
+      "line": 186,
       "name": "violates_lhv_of_lower_gt_two",
       "kind": "theorem",
       "signature": "theorem violates_lhv_of_lower_gt_two (m : Measurement) (h : 2 < (m.value : \u211d) - m.uncertainty) : \u00ac (m.consistentWith (Set.Icc 0 2))",
@@ -43099,7 +43299,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::consistent_qm_of_sq_le": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 196,
+      "line": 197,
       "name": "consistent_qm_of_sq_le",
       "kind": "theorem",
       "signature": "theorem consistent_qm_of_sq_le (m : Measurement) (hlo : 0 \u2264 (m.value : \u211d) - m.uncertainty) (hhi : ((m.value : \u211d) + m.uncertainty) ^ 2 \u2264 8) : m.consistentWith (Set.Icc 0 (2 * Real.sqrt 2))",
@@ -43107,7 +43307,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::hensen2015": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 211,
+      "line": 212,
       "name": "hensen2015",
       "kind": "def",
       "signature": "def hensen2015 : Measurement where experimentName",
@@ -43115,7 +43315,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::aspect1982": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 225,
+      "line": 226,
       "name": "aspect1982",
       "kind": "def",
       "signature": "def aspect1982 : Measurement where experimentName",
@@ -43123,7 +43323,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::giustina2015": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 239,
+      "line": 240,
       "name": "giustina2015",
       "kind": "def",
       "signature": "def giustina2015 : Measurement where experimentName",
@@ -43131,7 +43331,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::shalm2015": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 253,
+      "line": 254,
       "name": "shalm2015",
       "kind": "def",
       "signature": "def shalm2015 : Measurement where experimentName",
@@ -43139,7 +43339,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::hensen_violates_lhv": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 267,
+      "line": 268,
       "name": "hensen_violates_lhv",
       "kind": "theorem",
       "signature": "theorem hensen_violates_lhv : \u00ac (hensen2015.consistentWith (Set.Icc 0 2)) := violates_lhv_of_lower_gt_two hensen2015 (by simp [hensen2015]; norm_num) /",
@@ -43147,7 +43347,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::hensen_consistent_with_qm": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 271,
+      "line": 272,
       "name": "hensen_consistent_with_qm",
       "kind": "theorem",
       "signature": "theorem hensen_consistent_with_qm : hensen2015.consistentWith (Set.Icc 0 (2 * Real.sqrt 2))",
@@ -43155,7 +43355,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::aspect_violates_lhv": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 279,
+      "line": 280,
       "name": "aspect_violates_lhv",
       "kind": "theorem",
       "signature": "theorem aspect_violates_lhv : \u00ac (aspect1982.consistentWith (Set.Icc 0 2)) := violates_lhv_of_lower_gt_two aspect1982 (by simp [aspect1982]; norm_num) /",
@@ -43163,7 +43363,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::aspect_consistent_with_qm": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 283,
+      "line": 284,
       "name": "aspect_consistent_with_qm",
       "kind": "theorem",
       "signature": "theorem aspect_consistent_with_qm : aspect1982.consistentWith (Set.Icc 0 (2 * Real.sqrt 2))",
@@ -43171,7 +43371,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::giustina_violates_lhv": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 291,
+      "line": 292,
       "name": "giustina_violates_lhv",
       "kind": "theorem",
       "signature": "theorem giustina_violates_lhv : \u00ac (giustina2015.consistentWith (Set.Icc 0 2)) := violates_lhv_of_lower_gt_two giustina2015 (by simp [giustina2015]; norm_num) /",
@@ -43179,7 +43379,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::giustina_consistent_with_qm": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 295,
+      "line": 296,
       "name": "giustina_consistent_with_qm",
       "kind": "theorem",
       "signature": "theorem giustina_consistent_with_qm : giustina2015.consistentWith (Set.Icc 0 (2 * Real.sqrt 2))",
@@ -43187,7 +43387,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::shalm_violates_lhv": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 303,
+      "line": 304,
       "name": "shalm_violates_lhv",
       "kind": "theorem",
       "signature": "theorem shalm_violates_lhv : \u00ac (shalm2015.consistentWith (Set.Icc 0 2)) := violates_lhv_of_lower_gt_two shalm2015 (by simp [shalm2015]; norm_num) /",
@@ -43195,7 +43395,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::shalm_consistent_with_qm": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 307,
+      "line": 308,
       "name": "shalm_consistent_with_qm",
       "kind": "theorem",
       "signature": "theorem shalm_consistent_with_qm : shalm2015.consistentWith (Set.Icc 0 (2 * Real.sqrt 2))",
@@ -43203,7 +43403,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::lhv_falsified_by_hensen": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 318,
+      "line": 319,
       "name": "lhv_falsified_by_hensen",
       "kind": "theorem",
       "signature": "theorem lhv_falsified_by_hensen (T : Prop) (hT : T \u2192 hensen2015.consistentWith (Set.Icc 0 2)) : \u00ac T",
@@ -43211,7 +43411,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::hensenBellTest_consistent": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 353,
+      "line": 354,
       "name": "hensenBellTest_consistent",
       "kind": "theorem",
       "signature": "theorem hensenBellTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -43219,11 +43419,35 @@
     },
     "PhysProof/Validation/ParticlePhysics/BellTest.lean::hensen2015_chsh_long_chain": {
       "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
-      "line": 400,
+      "line": 401,
       "name": "hensen2015_chsh_long_chain",
       "kind": "theorem",
       "signature": "theorem hensen2015_chsh_long_chain : \u2200 (model : LocalHiddenVariableModel), (model.correlation 0 0 + model.correlation 0 1 + model.correlation 1 0 - model.correlation 1 1) < ((hensen2015.value : \u211d) - hensen2015.uncertainty)",
       "hash": "653812a54cefe626"
+    },
+    "PhysProof/Validation/ParticlePhysics/BellTest.lean::singletState_ne_zero": {
+      "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+      "line": 445,
+      "name": "singletState_ne_zero",
+      "kind": "theorem",
+      "signature": "theorem singletState_ne_zero : Quantum.MerminGHZ.singletState \u2260 0 := by intro h have hcomp",
+      "hash": "0ad1a16d539ae32f"
+    },
+    "PhysProof/Validation/ParticlePhysics/BellTest.lean::singlet_ZZ_eigenvalue_unique": {
+      "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+      "line": 455,
+      "name": "singlet_ZZ_eigenvalue_unique",
+      "kind": "theorem",
+      "signature": "theorem singlet_ZZ_eigenvalue_unique (c : \u2102) (hc : (Quantum.Pauli.\u03c3Z \u2297\u2096 Quantum.Pauli.\u03c3Z) *\u1d65 Quantum.MerminGHZ.singletState = c \u2022 Quantum.MerminGHZ.singletState) : c = -1",
+      "hash": "0105c683f0b25697"
+    },
+    "PhysProof/Validation/ParticlePhysics/BellTest.lean::singlet_correlation_matches_derived": {
+      "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+      "line": 475,
+      "name": "singlet_correlation_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem singlet_correlation_matches_derived : (Quantum.Pauli.\u03c3Z \u2297\u2096 Quantum.Pauli.\u03c3Z) *\u1d65 Quantum.MerminGHZ.singletState = (quantumCorrelation_singlet 0 0 : \u2102) \u2022 Quantum.MerminGHZ.singletState",
+      "hash": "26b35bc35ce2b111"
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::hensen_chsh": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
@@ -46739,7 +46963,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_ghz_pan_2000": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 166,
+      "line": 167,
       "name": "mermin_ghz_pan_2000",
       "kind": "def",
       "signature": "def mermin_ghz_pan_2000 : Measurement where experimentName",
@@ -46747,7 +46971,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_ghz_qm_ideal": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 180,
+      "line": 181,
       "name": "mermin_ghz_qm_ideal",
       "kind": "def",
       "signature": "def mermin_ghz_qm_ideal : Measurement where experimentName",
@@ -46755,7 +46979,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_ghz_lhv_ceiling": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 195,
+      "line": 196,
       "name": "mermin_ghz_lhv_ceiling",
       "kind": "def",
       "signature": "def mermin_ghz_lhv_ceiling : Measurement where experimentName",
@@ -46763,7 +46987,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_pan_consistent_quantum": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 210,
+      "line": 211,
       "name": "mermin_pan_consistent_quantum",
       "kind": "theorem",
       "signature": "theorem mermin_pan_consistent_quantum : mermin_ghz_pan_2000.consistentWith (Set.Icc (0 : \u211d) 4)",
@@ -46771,7 +46995,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_pan_central_above_2": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 219,
+      "line": 220,
       "name": "mermin_pan_central_above_2",
       "kind": "theorem",
       "signature": "theorem mermin_pan_central_above_2 : (mermin_ghz_pan_2000.value : \u211d) > 2",
@@ -46779,7 +47003,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::lhv_interval_falsified": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 229,
+      "line": 230,
       "name": "lhv_interval_falsified",
       "kind": "theorem",
       "signature": "theorem lhv_interval_falsified : \u00ac (mermin_ghz_pan_2000.consistentWith (Set.Icc (0 : \u211d) 2))",
@@ -46787,7 +47011,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::lhv_falsified_by_pan": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 239,
+      "line": 240,
       "name": "lhv_falsified_by_pan",
       "kind": "theorem",
       "signature": "theorem lhv_falsified_by_pan (T : Prop) (hT : T \u2192 mermin_ghz_pan_2000.consistentWith (Set.Icc (0 : \u211d) 2)) : \u00ac T",
@@ -46795,7 +47019,7 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_quantum_classical_gap": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 250,
+      "line": 251,
       "name": "mermin_quantum_classical_gap",
       "kind": "theorem",
       "signature": "theorem mermin_quantum_classical_gap : (mermin_ghz_qm_ideal.value : \u211d) - mermin_ghz_lhv_ceiling.value = 2",
@@ -46803,15 +47027,39 @@
     },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_pan_disjoint_lhv": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 257,
+      "line": 258,
       "name": "mermin_pan_disjoint_lhv",
       "kind": "theorem",
       "signature": "theorem mermin_pan_disjoint_lhv : mermin_ghz_pan_2000.disjointFrom mermin_ghz_lhv_ceiling",
       "hash": "87db3a12dddb9fe8"
     },
+    "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::ghzState_ne_zero": {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "line": 280,
+      "name": "ghzState_ne_zero",
+      "kind": "theorem",
+      "signature": "theorem ghzState_ne_zero : Quantum.MerminGHZ.ghzState \u2260 0 := by intro h have hcomp",
+      "hash": "2a5471e69649dbd6"
+    },
+    "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_ghz_eigenvalue_unique": {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "line": 291,
+      "name": "mermin_ghz_eigenvalue_unique",
+      "kind": "theorem",
+      "signature": "theorem mermin_ghz_eigenvalue_unique (c : \u2102) (hc : Quantum.MerminGHZ.merminOp *\u1d65 Quantum.MerminGHZ.ghzState = c \u2022 Quantum.MerminGHZ.ghzState) : c = 4",
+      "hash": "f8204f3ed128b516"
+    },
+    "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::mermin_quantum_value_matches_derived": {
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "line": 310,
+      "name": "mermin_quantum_value_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem mermin_quantum_value_matches_derived : Quantum.MerminGHZ.merminOp *\u1d65 Quantum.MerminGHZ.ghzState = (mermin_ghz_qm_ideal.value : \u2102) \u2022 Quantum.MerminGHZ.ghzState",
+      "hash": "bc84413af97c2c85"
+    },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean::merminGHZTest_consistent": {
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
-      "line": 274,
+      "line": 330,
       "name": "merminGHZTest_consistent",
       "kind": "theorem",
       "signature": "theorem merminGHZTest_consistent : TestablePrediction.isConsistent (alpha",

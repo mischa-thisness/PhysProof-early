@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-22T19:51:10-06:00 -->
+<!-- Last updated: 2026-06-22T20:42:44-06:00 -->
 
 ## Current Project State
 
@@ -348,15 +348,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       686 sessions
+       687 sessions
 
 ### Next Priority
-- **MT-from-Robertson** is the remaining named pass-5 candidate but recon
-  flagged it **NEEDS-MULTI-SESSION** (general Ehrenfest + fidelity ODE
-  unbuilt) — do not one-shot it.
-- The CHSH `2√2` ceiling (`BellTest`) stays asserted: it needs the scoped
-  C\*-matrix-norm instance (the recurring multi-session piece).
-- The validation-derivation vein still has tractable single-session wins
-  in the F-family map; keep mining the operator substrate's harvest before
-  declaring the vein exhausted. The lesson (heartbeat 395, reconfirmed
-- …(truncated — see latest journal)
+- The F2 cluster's last asserted node is CHSH `2√2` — multi-session (scoped
+  C\*-matrix-norm). Do not one-shot it.
+- Other validation-derivation veins remain (the roadmap F-family map). But the
+  difficulty signal is now uninformative on this substrate — every harvest
+  built first try — so target selection should lean on the roadmap / recon,
+  not the ranker's "attackable" score (see heartbeat 396).
+- When the `simp; module` shape finally *stops* closing, that is the honest
+  edge of the substrate; stop there rather than manufacturing difficulty.

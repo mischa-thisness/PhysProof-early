@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-22T19:50:34.223795",
+  "generated": "2026-06-22T20:42:07.784177",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -24505,6 +24505,85 @@
         "quantumCorrelation_singlet 0 0",
         "d\u03c6/dt = (2e/\u210f)V"
       ]
+    },
+    {
+      "description": "**The substrate is an engine, not a one-off.** The exact same",
+      "session": 687,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Orthogonality fell to one `simp`.** `(star u) \u2b1d\u1d65 v = 0` for real-entry",
+      "session": 687,
+      "heading": "What worked",
+      "sorry_refs": [
+        "simp",
+        "(star u) \u2b1d\u1d65 v = 0"
+      ]
+    },
+    {
+      "description": "**Empirical falsifiability.** Flipping the literal `value := 2 \u2192 3` breaks",
+      "session": 687,
+      "heading": "What worked",
+      "sorry_refs": [
+        "value := 2 \u2192 3"
+      ]
+    },
+    {
+      "description": "**Hermitian orthogonality on concrete vectors = `star` + `\u2b1d\u1d65` + one `simp`.**",
+      "session": 687,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "star",
+        "\u2b1d\u1d65",
+        "simp"
+      ]
+    },
+    {
+      "description": "**`{I,X,Y,Z}` is a cleaner correction set than `{I,X,Z,XZ}`** \u2014 it reuses",
+      "session": 687,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "{I,X,Y,Z}",
+        "{I,X,Z,XZ}"
+      ]
+    },
+    {
+      "description": "**`Real.logb` lives in `Mathlib.Analysis.SpecialFunctions.Log.Base`**, not a",
+      "session": 687,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Real.logb",
+        "Mathlib.Analysis.SpecialFunctions.Log.Base"
+      ]
+    },
+    {
+      "description": "\"Capacity = log\u2082(distinguishable states)\" is the honest bridge from an information-theoretic benchmark to an operator computation: the *number* (4) is the operator content (4 orthogonal states), and t",
+      "session": 687,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "log\u2082"
+      ]
+    },
+    {
+      "description": "Conjoining the capacity equation with the orthogonality theorem makes the wiring non-vacuous: `value = log\u2082 4` alone is just `2 = 2`, but `value = log\u2082 4 \u2227 (the four states are pairwise orthogonal)` t",
+      "session": 687,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "value = log\u2082 4",
+        "2 = 2",
+        "value = log\u2082 4 \u2227 (the four states are pairwise orthogonal)",
+        "4"
+      ]
+    },
+    {
+      "description": "The Barreiro `1.63` and linear-optics `log\u2082 3` numbers correctly stay rational-literal benchmarks \u2014 they are a *measured* value and a *no-go* bound, not the operator maximum, so deriving them would be",
+      "session": 687,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "1.63",
+        "log\u2082 3"
+      ]
     }
   ],
   "successful_strategies": [
@@ -27790,156 +27869,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_676",
-      "description": "session 676: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_676",
-      "description": "session 676: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "latticeGapSurvivesContinuumLimit_unconditional",
-      "description": "#1 is a verified gameable-existential blocker (file refuses constant-witness; named referent = TransferMatrix.lean defined-eigenvalue export, charter multi-session). Honest move: complete the asymptotic-freedom triple on the YM/Balaban road \u2014 coupling_sq_le (quantitative rate g_k\u00b2 \u2264 2/(k\u00b7b\u2080)), the r"
-    },
-    {
-      "type": "discovery",
-      "context": "RenormalizationGroup",
-      "description": "concurrent-session collision: a parallel Claude loop instance landed coupling_rate_explicit + coupling_isBigO_inv_sqrt (the asymptotic-freedom RATE companions I planned for iteration 3), built ON my committed coupling_tendsto_zero, uncommitted in the working tree. My planned coupling_sq_le is now re"
-    },
-    {
-      "type": "discovery",
-      "context": "josephson_relation",
-      "description": "ring can't divide by Complex.I (treats it as an opaque atom, doesn't know I\u00b2=-1) \u2014 linear_combination -I*hn failed; cancel via mul_left_cancel\u2080 Complex.I_ne_zero after rewriting RHS to I\u00b7(2\u03c0\u00b7n). Flux quantization \u03a6=n\u00b7h/(2e) now a genuine iff from exp_eq_one_iff."
-    },
-    {
-      "type": "strategy",
-      "context": "validation_derivation",
-      "description": "Pass 3 landed: 3 M-tier witness-depth upgrades. Two GENUINE (Josephson flux quantum \u03a6\u2080=h/2e as a winding iff; MT/Lloyd QSL constants \u03c0/2 & 2/\u03c0 in derived bands), one PARTIAL with an explicit in-module scope boundary (Weinberg band = running-formula output at recorded couplings, NOT end-to-end). The "
-    },
-    {
-      "type": "strategy",
-      "context": "Pauli.lean",
-      "description": "selected: build PhysProof/Physics/Quantum/Pauli.lean \u2014 concrete X/Y/Z as Matrix(Fin 2)(Fin 2)\u2102 + algebra (\u03c3\u00b2=I, anticommute, \u03c3x\u03c3y=i\u03c3z) + Bell singlet. Genuine in-house finite-dim linear algebra, no ODE. Unlocks Mermin/GHZ asserted\u2192derived."
-    },
-    {
-      "type": "strategy",
-      "context": "session_677",
-      "description": "session 677: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "cut_submodular",
-      "description": "Objective: prove cut_submodular (regime PROOF, pillar riemann); fallbacks mmi_independent_of_sa_ssa, H0_global_sections_unconditional"
-    },
-    {
-      "type": "strategy",
-      "context": "cut_submodular",
-      "description": "statement-verify FIRST (s670): per-edge boolean cut inequality holds for all 16 membership cases -> TRUE, not vacuous (univ-quantified over X,Y,nonempty G), not false."
-    },
-    {
-      "type": "strategy",
-      "context": "cut_submodular",
-      "description": "approach: lift both sums to univ via Finset.sum_ite_mem; combine 4 cut terms into one double-sum; Finset.sum_le_sum reduces to per-(u,v) indicator inequality; close by by_cases on 4 memberships + 0\u2264weight."
-    },
-    {
-      "type": "discovery",
-      "context": "cut_submodular",
-      "description": "learned: graph cut submodularity = per-ordered-pair fact. Lift sum_{u\u2208S}sum_{v\u2208S\u1d9c} to sum over univ\u00d7univ folding membership into summand; then it's pointwise. Reusable for any boundary-counting set function."
-    },
-    {
-      "type": "strategy",
-      "context": "mmi_independent_of_sa_ssa",
-      "description": "statement-verify+construct: GHZ-4 entropy vector S(X)=0 iff X\u2208{\u2205,univ} else 1. At A={0},B={1},C={2}: MMI wants 4\u22643 (FALSE) \u2192 violates MMI. SA+SSA hold (any SSA LHS=2 forces RHS=2). Prove SA/SSA over Fin4 by decide at \u2115 level, cast to \u211d."
-    },
-    {
-      "type": "pattern",
-      "context": "mmi_independent_of_sa_ssa",
-      "description": "pattern: \u211d-valued finite combinatorial inequalities over Finset(Fin n) \u2192 prove the \u2115-shadow by decide, then exact_mod_cast. Sidesteps real-number undecidability while staying fully kernel-checked."
-    },
-    {
-      "type": "strategy",
-      "context": "session_677",
-      "description": "objective met (cut_submodular + mmi both axiom-clean, full build 8617 jobs clean). Not under-scoping: investigating next fresh targets \u2014 SheafOfSorries _unconditional companions (#3-#5) \u2014 statement-verify before investing."
-    },
-    {
-      "type": "discovery",
-      "context": "H0_global_sections_unconditional",
-      "description": "never-give-up gate \u00d7 dry pool: the gate demands 1 genuine attempt on an OPEN attackable target each session, even after proving 2 others (they leave the attackable set on close). Safe genuine attempt = a Nonempty-opaque-axiom marker (honest fail, no fraud); AVOID brute on gameable existentials (cons"
-    },
-    {
-      "type": "strategy",
-      "context": "session_678",
-      "description": "session 678: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "H1_cech_blocked_unconditional",
-      "description": "ranked #1 'trivial' but UNDISCHARGEABLE AS TYPED (Nonempty of opaque axiom-schema, s647 docstring). Closing=fraud. Make genuine honest-fail attempt to confirm + satisfy never-give-up, then pivot to real construction."
-    },
-    {
-      "type": "strategy",
-      "context": "isHolographic_conic_comb",
-      "description": "prove the file's NAMESAKE: IsHolographic is closed under + and nonneg scaling, so the realizable region is a genuine convex cone. Both Submodular and MonogamyMI are linear inequalities in S \u2192 survive conic combination. Define EntropyVector.add/smul + closure theorems."
-    },
-    {
-      "type": "strategy",
-      "context": "session_679",
-      "description": "session 679: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "mmi_iff_tripartite_nonpos",
-      "description": "prove the textbook MMI form: mutualInfo I(A:B)\u22650 from SA (uses the orphaned mutualInfo def), tripartite info I\u2083 = SA+SB+SC-S(AB)-S(AC)-S(BC)+S(ABC), and MMI \u27fa I\u2083\u22640 + the identity I\u2083 = I(A:B)+I(A:C)-I(A:BC). All linarith/ring."
-    },
-    {
-      "type": "strategy",
-      "context": "session_680",
-      "description": "session 680: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "horizontalLift_exists_unconditional",
-      "description": "ranked #1 but FATIGUED (24 attempts, charter-Layer-7 manifold Picard-Lindelof, off the RED ladder per protocol). Redirecting to validation-vein construction; not re-attempting per invariant #11."
-    },
-    {
-      "type": "strategy",
-      "context": "session_681",
-      "description": "session 681: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "pauli_chsh_sq_explicit",
-      "description": "assembling the explicit CHSH obstruction: [A0,A1]=2i(\u03c3Y\u2297I) via mul_kronecker_mul + the new \u03c3Z_\u03c3X_commutator + smul_kronecker; product \u2192 (2i)\u00b2(\u03c3Y\u2297\u03c3Y) = -4(\u03c3Y\u2297\u03c3Y), so C\u00b2=4+4(\u03c3Y\u2297\u03c3Y)\u22604 \u2014 the quantum violation, concrete."
-    },
-    {
-      "type": "strategy",
-      "context": "session_682",
-      "description": "session 682: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "mermin_all_versus_nothing",
-      "description": "3-qubit GHZ: build XYY/YXY/YYX/XXX as 3-fold Pauli Kroneckers; the all-versus-nothing identity (XYY)(YXY)(YYX)=\u2212XXX reduces (via mul_kronecker_mul) to per-qubit products, the \u22121 from \u03c3y\u03c3x\u03c3y=\u2212\u03c3x on the middle qubit."
-    },
-    {
-      "type": "strategy",
-      "context": "session_683",
-      "description": "session 683: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "YXY_YYX_commute",
-      "description": "joint measurability complete: the 3 Mermin correlation observables pairwise commute \u2014 each commute closes via congr+ring because the two \u00b1i scalars from the off-diagonal Pauli products cancel by mul_comm on \u2102. This is the GHZ premise (simultaneous values assignable) now rigorous."
-    },
-    {
-      "type": "strategy",
-      "context": "session_684",
-      "description": "session 684: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
       "context": "session_685",
       "description": "session 685: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -27972,6 +27901,21 @@
       "type": "pattern",
       "context": "bell_singlet",
       "description": "pattern: the s686 vKron + kron_mulVec_vKron mixed-product bridge is reusable at ANY arity \u2014 3-qubit GHZ (M=4) AND 2-qubit singlet (ZZ=\u22121) both close by 'simp only [..\u03c3-actions, smul_vKron..]; module'. One brick, two nonlocality witnesses."
+    },
+    {
+      "type": "strategy",
+      "context": "session_687",
+      "description": "session 687: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "superdense_coding",
+      "description": "next-iteration target teed up: superdense coding 2 bits/qubit \u2014 derive from orthogonality of the 4 Pauli-corrected Bell states {I,X,Z,XZ}|\u03a6+\u27e9. Reuses s686 vKron substrate (singletState IS |\u03a8\u207b\u27e9). MEDIUM: 4 Bell states + corrections (drop-in mulVec) + Bell-basis orthogonality (needs \u2102\u2074 conjugate inner"
+    },
+    {
+      "type": "discovery",
+      "context": "superdense_coding",
+      "description": "learned: the s686 vKron substrate extends to the FULL Bell basis \u2014 4 Pauli corrections {I,X,Y,Z}\u22971 on |\u03a6+\u27e9 give the 4 Bell states (drop-in mulVec), and Hermitian orthogonality (star u \u2b1d\u1d65 v = 0) closes by one simp over the 4-element \u2102\u2074 sum. The '2 bits' IS log\u2082(4 distinguishable)."
     }
   ],
   "effectiveness": [
@@ -33031,10 +32975,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3352,
+    "journal_insights": 3361,
     "successful_attempts": 312,
     "failed_attempts": 156,
-    "activity_events": 37,
+    "activity_events": 10,
     "effectiveness_scored": 330
   },
   "by_module": {

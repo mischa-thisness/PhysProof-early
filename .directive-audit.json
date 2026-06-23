@@ -1,12 +1,13 @@
 {
   "version": 1,
-  "generated_at": "2026-06-23T01:51:09Z",
+  "generated_at": "2026-06-23T02:42:43Z",
   "sessions_audited": 10,
   "directives_total": 44,
   "counts_by_status": {
     "unaudited": 37,
-    "pass": 5,
-    "warn": 2
+    "fail": 1,
+    "warn": 3,
+    "pass": 3
   },
   "results": [
     {
@@ -39,23 +40,23 @@
     },
     {
       "directive": "[pre-s310, superseded by s310] Emit 15-25 manual activity events + 10 thinking events + 3 SVGs per session. **(SUPERSEDED 2026-05-07 s422: canonical target lives in OPERATIONS.md \u00a7 Emission Protocol \"Session 310 axis split\" \u2014 **15 manual activity + 3 thinking + 1 SVG per session**. The s310 vocabulary halving (17 \u2192 11 primary + 6 deprecated event types) lowered the thinking floor from 10 to 3, and the lifecycle now auto-emits 1 mandatory session-end SVG plus opportunistic briefing/celebration SVGs. Companion: `scripts/meta-review.py` historically hardcoded 15/10/3; check the live file before relying on that count.)**",
-      "status": "pass",
-      "evidence": "~11 manual events/session",
-      "count": 11,
+      "status": "fail",
+      "evidence": "~3 manual events/session (target 15-25)",
+      "count": 2,
       "rule": "audit_emission_count"
     },
     {
       "directive": "[pre-s310] Let `make end` emit `session_end` automatically \u2014 it handles the lifecycle.",
       "status": "warn",
-      "evidence": "12 session_end events \u2014 verify not manual",
-      "count": 12,
+      "evidence": "1 session_end events \u2014 verify not manual",
+      "count": 1,
       "rule": "audit_no_manual_session_end"
     },
     {
       "directive": "[pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.",
-      "status": "pass",
-      "evidence": "~2.9 SVG emissions/session + 624 session SVGs",
-      "count": 2,
+      "status": "warn",
+      "evidence": "~1.0 SVG emissions/session (target 3)",
+      "count": 1,
       "rule": "audit_svg_emissions"
     },
     {

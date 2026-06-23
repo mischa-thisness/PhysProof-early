@@ -299,10 +299,76 @@ theorem ZZ_mulVec_singlet : (σZ ⊗ₖ σZ) *ᵥ singletState = (-1 : ℂ) • 
     σZ_mulVec_e0, σZ_mulVec_e1, smul_vKron_left, smul_vKron_right, smul_smul]
   module
 
+/-! ## The Bell basis + superdense-coding corrections
+
+Superdense coding (Bennett–Wiesner 1992) sends two classical bits with one
+qubit: Alice applies one of four local Pauli corrections to her half of the
+shared pair `|Φ⁺⟩ = |00⟩ + |11⟩`, rotating it to one of the four mutually
+orthogonal Bell states; Bob's Bell-state measurement then resolves
+`log₂ 4 = 2` bits. The four corrections and the Bell-basis orthogonality are
+computed here on concrete vectors, reusing the same `vKron` /
+`kron_mulVec_vKron` machinery. `|Ψ⁻⟩` is `singletState` above. -/
+
+/-- Bell state `|Φ⁺⟩ = |00⟩ + |11⟩` (unnormalized). -/
+def bellPhiPlus : (Fin 2 × Fin 2) → ℂ := vKron e0 e0 + vKron e1 e1
+/-- Bell state `|Ψ⁺⟩ = |01⟩ + |10⟩` (unnormalized). -/
+def bellPsiPlus : (Fin 2 × Fin 2) → ℂ := vKron e0 e1 + vKron e1 e0
+/-- Bell state `|Φ⁻⟩ = |00⟩ − |11⟩` (unnormalized). -/
+def bellPhiMinus : (Fin 2 × Fin 2) → ℂ := vKron e0 e0 - vKron e1 e1
+
+/-- Identity correction fixes `|Φ⁺⟩` (Alice's message `00`). -/
+theorem sdc_correction_I :
+    ((1 : Matrix (Fin 2) (Fin 2) ℂ) ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) *ᵥ bellPhiPlus
+      = bellPhiPlus := by
+  simp only [bellPhiPlus, Matrix.mulVec_add, kron_mulVec_vKron, Matrix.one_mulVec]
+
+/-- `σX` correction rotates `|Φ⁺⟩ → |Ψ⁺⟩` (Alice's message `01`). -/
+theorem sdc_correction_X :
+    (σX ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) *ᵥ bellPhiPlus = bellPsiPlus := by
+  simp only [bellPhiPlus, bellPsiPlus, Matrix.mulVec_add, kron_mulVec_vKron,
+    σX_mulVec_e0, σX_mulVec_e1, Matrix.one_mulVec]
+  module
+
+/-- `σZ` correction rotates `|Φ⁺⟩ → |Φ⁻⟩` (Alice's message `10`). -/
+theorem sdc_correction_Z :
+    (σZ ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) *ᵥ bellPhiPlus = bellPhiMinus := by
+  simp only [bellPhiPlus, bellPhiMinus, Matrix.mulVec_add, kron_mulVec_vKron,
+    σZ_mulVec_e0, σZ_mulVec_e1, Matrix.one_mulVec, smul_vKron_left]
+  module
+
+/-- `σY` correction rotates `|Φ⁺⟩ → −i|Ψ⁻⟩` (Alice's message `11`; the `−i` is a
+global phase, irrelevant to distinguishability). -/
+theorem sdc_correction_Y :
+    (σY ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) *ᵥ bellPhiPlus
+      = (-Complex.I) • singletState := by
+  simp only [bellPhiPlus, singletState, Matrix.mulVec_add, kron_mulVec_vKron,
+    σY_mulVec_e0, σY_mulVec_e1, Matrix.one_mulVec, smul_vKron_left, smul_sub]
+  module
+
+/-- **The four Bell states are pairwise orthogonal** under the Hermitian inner
+product `⟨u,v⟩ = (star u) ⬝ᵥ v`. Hence Bob's Bell-state measurement distinguishes
+all four messages perfectly, giving `log₂ 4 = 2` bits — the operator basis for
+the superdense-coding quantum maximum. -/
+theorem bell_basis_pairwise_orthogonal :
+    (star bellPhiPlus) ⬝ᵥ bellPsiPlus = 0 ∧
+    (star bellPhiPlus) ⬝ᵥ bellPhiMinus = 0 ∧
+    (star bellPhiPlus) ⬝ᵥ singletState = 0 ∧
+    (star bellPsiPlus) ⬝ᵥ bellPhiMinus = 0 ∧
+    (star bellPsiPlus) ⬝ᵥ singletState = 0 ∧
+    (star bellPhiMinus) ⬝ᵥ singletState = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp [bellPhiPlus, bellPsiPlus, bellPhiMinus, singletState, vKron, e0, e1,
+      dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two]
+
 assert_no_sorry mermin_all_versus_nothing
 assert_no_sorry mermin_product_eq_neg_one
 assert_no_sorry kron_mulVec_vKron
 assert_no_sorry mermin_ghz_value
 assert_no_sorry ZZ_mulVec_singlet
+assert_no_sorry sdc_correction_I
+assert_no_sorry sdc_correction_X
+assert_no_sorry sdc_correction_Z
+assert_no_sorry sdc_correction_Y
+assert_no_sorry bell_basis_pairwise_orthogonal
 
 end PhysProof.Quantum.MerminGHZ

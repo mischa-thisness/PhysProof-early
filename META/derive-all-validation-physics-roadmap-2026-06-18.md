@@ -734,6 +734,23 @@ axiom-clean theorems, full build 8620 clean. The CHSH `2√2` ceiling remains as
 (scoped C\*-matrix-norm, multi-session). **MT-from-Robertson** is the remaining
 NEEDS-MULTI-SESSION pass-5 candidate (general Ehrenfest + fidelity ODE unbuilt).
 
+## Execution pass 6 (2026-06-22, s687) — superdense coding 2 bits/qubit asserted→derived
+
+The fourth F2 node, harvested from the same s686 substrate (the Bell singlet
+`singletState` IS one of the four Bell states). Reuses `kron_mulVec_vKron` once more.
+
+| Target | Tier | What landed | Status |
+|---|---|---|---|
+| **Superdense `2 bits/qubit` asserted→derived** | M (F2, the SDC maximum) | In `MerminGHZ.lean`: the Bell basis `bellPhiPlus/PsiPlus/PhiMinus` (+ `singletState=\|Ψ⁻⟩`), the four Pauli corrections `sdc_correction_{I,X,Y,Z}` (`{I,X,Y,Z}⊗1 \|Φ⁺⟩` → the four Bell states), and `bell_basis_pairwise_orthogonal` (6 Hermitian inner products `(star u) ⬝ᵥ v = 0`). In `SuperDenseCodingTest.lean`: `log2_four_eq_two` + `sdc_quantum_max_matches_derived` locking the benchmark literal `sdc_quantum_theoretical_maximum.value = 2` to `log₂ 4`, the `4` backed by the orthogonality. All axiom-clean; falsifiability confirmed (`value:=3` breaks the build). | ✅ built + wired |
+
+**Honest scope.** The `2`-bit *maximum* is now derived as `log₂(4 distinguishable
+Bell states)`, with the `4` realized by four pairwise-orthogonal states reachable via
+local Pauli corrections. The Barreiro experimental value `1.63` and the linear-optics
+`log₂ 3` bound stay rational-literal benchmarks (correctly — they are measured /
+no-go numbers, not the operator maximum). The F2 quantum-ceilings cluster (Mermin,
+Bell singlet, superdense) is now substantially derived; the CHSH `2√2` ceiling remains
+the one asserted holdout (scoped C\*-matrix-norm, multi-session).
+
 ## Appendix: data-hygiene flags surfaced during analysis
 
 1. **Bell file path.** Verified on disk: the live Bell node is

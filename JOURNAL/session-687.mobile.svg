@@ -1,0 +1,75 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 687 (mobile) — superdense coding, derived. Alice applies one of four local Pauli corrections (identity, X, Y, Z) to her half of a shared Bell pair, rotating it to one of four mutually orthogonal Bell states; because the four are pairwise orthogonal, Bob distinguishes all four, so one qubit carries log base 2 of 4 equals 2 classical bits. The benchmark 2 bits per qubit is now derived from the Pauli-Kronecker operator algebra. Seven axiom-clean theorems; full build 8620 clean.">
+  <!-- LAYOUT  one (x, y, est_width, font_size, "content") row per text run
+    (30, 64, 320, 26, "superdense, derived")
+    (30, 100, 380, 17, "2 bits in 1 qubit")
+    (30, 130, 360, 15, "session 687 · 7 axiom-clean")
+    (30, 196, 200, 14, "correction → Bell state")
+    (40, 250, 120, 15, "I → 00")
+    (250, 250, 120, 16, "|Φ⁺⟩")
+    (40, 330, 120, 15, "X → 01")
+    (250, 330, 120, 16, "|Ψ⁺⟩")
+    (40, 410, 120, 15, "Z → 10")
+    (250, 410, 120, 16, "|Φ⁻⟩")
+    (40, 490, 120, 15, "Y → 11")
+    (250, 490, 120, 16, "|Ψ⁻⟩")
+    (30, 590, 380, 14, "⟨Bellᵢ|Bellⱼ⟩ = 0  (6 pairs)")
+    (30, 640, 300, 30, "log₂ 4 = 2")
+    (30, 676, 380, 13, "4 orthogonal ⟹ 4 distinguishable")
+    (30, 740, 380, 14, "the benchmark 2 is now a theorem")
+    (30, 772, 360, 15, "axiom-clean · build 8620 ✓")
+  -->
+  <defs>
+    <linearGradient id="bg687m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13233f"/>
+      <stop offset="1" stop-color="#0d1730"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="460" height="820" rx="18" fill="url(#bg687m)"/>
+  <rect x="0.5" y="0.5" width="459" height="819" rx="18" fill="none" stroke="#23355a"/>
+
+  <text x="30" y="64" font-family="ui-sans-serif,system-ui,sans-serif" font-size="26" font-weight="700" fill="#e8eef7">superdense, <tspan fill="#36d399">derived</tspan></text>
+  <text x="30" y="100" font-family="ui-sans-serif,system-ui,sans-serif" font-size="17" fill="#9fb0cc">2 bits in 1 qubit</text>
+  <text x="30" y="130" font-family="ui-monospace,monospace" font-size="15" fill="#36d399">session 687 · 7 axiom-clean</text>
+  <line x1="30" y1="150" x2="430" y2="150" stroke="#23355a"/>
+
+  <text x="30" y="196" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" letter-spacing="1" fill="#7f93b8">correction → Bell state</text>
+
+  <!-- shared pair -->
+  <circle cx="90" cy="150" r="0" fill="none"/>
+
+  <!-- 4 rows -->
+  <g font-family="ui-monospace,monospace">
+    <rect x="30" y="226" width="150" height="44" rx="8" fill="#16284a" stroke="#2a3f66"/>
+    <text x="105" y="254" text-anchor="middle" font-size="16" fill="#cdd8ec">I → 00</text>
+    <path d="M182 248 L240 248" stroke="#36d399" stroke-width="2.2"/>
+    <rect x="250" y="226" width="180" height="44" rx="8" fill="#11331f" stroke="#2f7a4e"/>
+    <text x="340" y="254" text-anchor="middle" font-size="18" fill="#7ee2a6">|Φ⁺⟩</text>
+
+    <rect x="30" y="306" width="150" height="44" rx="8" fill="#16284a" stroke="#2a3f66"/>
+    <text x="105" y="334" text-anchor="middle" font-size="16" fill="#cdd8ec">X → 01</text>
+    <path d="M182 328 L240 328" stroke="#36d399" stroke-width="2.2"/>
+    <rect x="250" y="306" width="180" height="44" rx="8" fill="#11331f" stroke="#2f7a4e"/>
+    <text x="340" y="334" text-anchor="middle" font-size="18" fill="#7ee2a6">|Ψ⁺⟩</text>
+
+    <rect x="30" y="386" width="150" height="44" rx="8" fill="#16284a" stroke="#2a3f66"/>
+    <text x="105" y="414" text-anchor="middle" font-size="16" fill="#cdd8ec">Z → 10</text>
+    <path d="M182 408 L240 408" stroke="#36d399" stroke-width="2.2"/>
+    <rect x="250" y="386" width="180" height="44" rx="8" fill="#11331f" stroke="#2f7a4e"/>
+    <text x="340" y="414" text-anchor="middle" font-size="18" fill="#7ee2a6">|Φ⁻⟩</text>
+
+    <rect x="30" y="466" width="150" height="44" rx="8" fill="#16284a" stroke="#2a3f66"/>
+    <text x="105" y="494" text-anchor="middle" font-size="16" fill="#cdd8ec">Y → 11</text>
+    <path d="M182 488 L240 488" stroke="#36d399" stroke-width="2.2"/>
+    <rect x="250" y="466" width="180" height="44" rx="8" fill="#11331f" stroke="#2f7a4e"/>
+    <text x="340" y="494" text-anchor="middle" font-size="18" fill="#7ee2a6">|Ψ⁻⟩</text>
+  </g>
+
+  <line x1="30" y1="550" x2="430" y2="550" stroke="#23355a"/>
+  <text x="30" y="590" font-family="ui-monospace,monospace" font-size="14" fill="#9fb0cc">⟨Bellᵢ|Bellⱼ⟩ = 0  (6 pairs)</text>
+  <text x="30" y="650" font-family="ui-monospace,monospace" font-size="30" font-weight="700" fill="#7ee2a6">log₂ 4 = 2</text>
+  <text x="30" y="676" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#5f9c79">4 orthogonal ⟹ 4 distinguishable</text>
+
+  <line x1="30" y1="710" x2="430" y2="710" stroke="#23355a"/>
+  <text x="30" y="740" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#9fb0cc">the benchmark 2 is now a theorem</text>
+  <text x="30" y="772" font-family="ui-monospace,monospace" font-size="15" fill="#36d399">axiom-clean · build 8620 ✓</text>
+</svg>
