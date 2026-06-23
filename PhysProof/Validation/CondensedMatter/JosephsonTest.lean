@@ -295,6 +295,23 @@ theorem shapiro_step_confirms_josephson_relation :
   · simp [shapiro_step_10ghz]; norm_num
   · simp [shapiro_step_10ghz]; norm_num
 
+/-- **Witness-depth upgrade (derived structure).** The AC Josephson relation
+    `V = (ℏ/2e)·dφ/dt` underlying the Shapiro step is no longer a docstring
+    assertion: it is the *theorem* `PhysProof.josephson_ac_voltage` — the phase
+    `φ(t) = φ₀ + (2e/ℏ)·V·t` winds at the constant rate `dφ/dt = (2e/ℏ)·V`
+    (`josephsonPhase_hasDerivAt`), so `V` is recovered as `(ℏ/2e)·dφ/dt`. This
+    theorem conjoins that derived *structure* (for any nonzero coupling `2e/ℏ`)
+    with the measured Shapiro-step consistency. The dimensionful value
+    `20.68 µV = h·(10 GHz)/(2e)` stays a band literal — same honest scope as the
+    DC flux-quantum number (Part B) — but the relation `dφ/dt = (2e/ℏ)·V` that
+    turns a DC voltage into the AC Josephson frequency is now kernel-checked. The
+    AC-side companion to `flux_quantum_matches_derived`. -/
+theorem shapiro_step_matches_ac_relation :
+    (∀ (φ₀ twoEoverHbar V t : ℝ), twoEoverHbar ≠ 0 →
+        V = deriv (josephsonPhase φ₀ twoEoverHbar V) t / twoEoverHbar) ∧
+      shapiro_step_10ghz.consistentWith (Set.Icc (202 / 10 : ℝ) (212 / 10)) :=
+  ⟨josephson_ac_voltage, shapiro_step_confirms_josephson_relation⟩
+
 /-! ## Falsification: no Cooper-pair tunneling -/
 
 /-- The CGPM 1988 measurement does NOT lie in the singleton {0}.

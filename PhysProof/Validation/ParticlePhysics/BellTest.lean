@@ -166,6 +166,7 @@ PAPER: Clauser, Horne, Shimony & Holt, "Proposed Experiment to Test Local Hidden
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.Quantum.BellTheorem
+import PhysProof.Physics.Quantum.MerminGHZ
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -418,5 +419,73 @@ theorem hensen2015_chsh_long_chain :
   linarith
 
 #check hensen2015_chsh_long_chain
+
+/-! ## Operator-level cross-reference: the singlet's perfect anticorrelation
+
+`quantumCorrelation_singlet` (BellTheorem.lean) gives the singlet QM correlation
+as the *formula* `−cos(θ_a − θ_b)`. Sessions 680–686 built the concrete
+Pauli–Kronecker operator algebra (`Physics/Quantum/MerminGHZ.lean`), in which the
+Bell singlet `|ψ⁻⟩ = |01⟩ − |10⟩` is an eigenstate of `σZ ⊗ σZ` with eigenvalue
+`−1` (`MerminGHZ.ZZ_mulVec_singlet`). The theorems below tie that operator
+eigenvalue to the `θ = 0` value of the correlation *formula* — two independent
+in-house representations (operator algebra vs. trigonometric formula) agreeing at
+the perfect-anticorrelation point.
+
+This is a genuine consistency cross-check, not a benchmark derivation: the wire
+target `quantumCorrelation_singlet 0 0` is a theoretical formula value, not a
+measured `Measurement` literal. And it is only the `θ = 0` point — the full
+`−cos(θ_a − θ_b)` curve needs rotated measurement bases, a multi-session
+generalization, and is **not** claimed here. -/
+
+open scoped Matrix Kronecker
+
+/-- The Bell singlet `|01⟩ − |10⟩` is a genuine nonzero vector: its `|01⟩`
+component is `1`. Hence the `σZ ⊗ σZ` eigenvalue `−1` is a real eigenvalue, not
+the degenerate `c • 0 = 0`. -/
+theorem singletState_ne_zero : Quantum.MerminGHZ.singletState ≠ 0 := by
+  intro h
+  have hcomp := congrFun h (0, 1)
+  simp [Quantum.MerminGHZ.singletState, Quantum.MerminGHZ.vKron,
+    Quantum.MerminGHZ.e0, Quantum.MerminGHZ.e1] at hcomp
+
+/-- `−1` is **the** `σZ ⊗ σZ` eigenvalue on the singlet: any scalar `c` with
+`σZ⊗σZ |ψ⁻⟩ = c |ψ⁻⟩` must equal `−1`. Read off the nonzero `|01⟩` component of
+`MerminGHZ.ZZ_mulVec_singlet`. The operator algebra pins the anticorrelation
+value, not a citation. -/
+theorem singlet_ZZ_eigenvalue_unique (c : ℂ)
+    (hc : (Quantum.Pauli.σZ ⊗ₖ Quantum.Pauli.σZ) *ᵥ Quantum.MerminGHZ.singletState
+        = c • Quantum.MerminGHZ.singletState) :
+    c = -1 := by
+  have h1 := Quantum.MerminGHZ.ZZ_mulVec_singlet
+  rw [hc] at h1
+  have hcomp := congrFun h1 (0, 1)
+  have hg : Quantum.MerminGHZ.singletState (0, 1) = 1 := by
+    simp [Quantum.MerminGHZ.singletState, Quantum.MerminGHZ.vKron,
+      Quantum.MerminGHZ.e0, Quantum.MerminGHZ.e1]
+  simp only [Pi.smul_apply, smul_eq_mul, hg, mul_one] at hcomp
+  exact hcomp
+
+/-- **Cross-reference (operator ↦ formula).** The singlet's joint `Z`-correlation,
+computed from the Pauli–Kronecker operator algebra as the `σZ ⊗ σZ` eigenvalue on
+`|ψ⁻⟩`, equals the `θ = 0` value of the QM correlation *formula*
+`quantumCorrelation_singlet` (= `−cos 0 = −1`, perfect anticorrelation). The two
+independent in-house representations agree at the anticorrelation point: replace
+the formula with `+cos` (correlation, not anti-) and this file no longer
+compiles. -/
+theorem singlet_correlation_matches_derived :
+    (Quantum.Pauli.σZ ⊗ₖ Quantum.Pauli.σZ) *ᵥ Quantum.MerminGHZ.singletState
+      = (quantumCorrelation_singlet 0 0 : ℂ) • Quantum.MerminGHZ.singletState := by
+  have hval : (quantumCorrelation_singlet 0 0 : ℂ) = (-1 : ℂ) := by
+    simp [quantumCorrelation_singlet]
+  rw [hval]
+  exact Quantum.MerminGHZ.ZZ_mulVec_singlet
+
+#check singletState_ne_zero
+#check singlet_ZZ_eigenvalue_unique
+#check singlet_correlation_matches_derived
+
+assert_no_sorry singletState_ne_zero
+assert_no_sorry singlet_ZZ_eigenvalue_unique
+assert_no_sorry singlet_correlation_matches_derived
 
 end PhysProof

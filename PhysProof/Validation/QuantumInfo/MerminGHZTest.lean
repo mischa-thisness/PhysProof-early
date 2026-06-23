@@ -147,6 +147,7 @@ PAPER: Greenberger, Horne & Zeilinger, "Going beyond Bell's theorem" (1989)
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
+import PhysProof.Physics.Quantum.MerminGHZ
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -259,6 +260,61 @@ theorem mermin_pan_disjoint_lhv :
   Measurement.disjointFrom_of_upper_lt_lower' mermin_ghz_pan_2000 mermin_ghz_lhv_ceiling
     (by simp [mermin_ghz_pan_2000, mermin_ghz_lhv_ceiling]; norm_num)
 
+/-! ## Cross-reference: the quantum value 4 is derived, not asserted
+
+The benchmark value `mermin_ghz_qm_ideal.value = 4` is no longer a bare
+literal taken from Mermin (1990): it is now *backed* by a kernel-checked
+operator computation. Sessions 680–686 built the concrete Mermin operator
+`M = XYY + YXY + YYX − XXX` as Kronecker products of the Pauli matrices in
+`PhysProof/Physics/Quantum/MerminGHZ.lean` and proved
+`merminOp *ᵥ ghzState = 4 • ghzState` on the GHZ state `|000⟩ − |111⟩`
+(`MerminGHZ.mermin_ghz_value`). The three theorems below are the missing
+fifth part of the `TestablePrediction` scaffold for this file — the
+cross-reference linking the benchmark literal to the derivation. -/
+
+open scoped Matrix
+
+/-- The (unnormalized) GHZ state `|000⟩ − |111⟩` is a genuine nonzero
+vector: its `|000⟩` component is `1`. Hence the Mermin eigenvalue `4` is a
+real eigenvalue, not the degenerate `c • 0 = 0`. -/
+theorem ghzState_ne_zero : Quantum.MerminGHZ.ghzState ≠ 0 := by
+  intro h
+  have hcomp := congrFun h ((0, 0), 0)
+  simp [Quantum.MerminGHZ.ghzState, Quantum.MerminGHZ.vKron,
+    Quantum.MerminGHZ.e0, Quantum.MerminGHZ.e1] at hcomp
+
+/-- `4` is **the** eigenvalue of the Mermin operator on the GHZ state: any
+scalar `c` satisfying `M |GHZ⟩ = c |GHZ⟩` must equal `4`. Read off the
+nonzero `|000⟩` component of `MerminGHZ.mermin_ghz_value`
+(`M |GHZ⟩ = 4 |GHZ⟩`). This is what makes the benchmark value falsifiable:
+the operator computation pins the quantum value, not a citation. -/
+theorem mermin_ghz_eigenvalue_unique (c : ℂ)
+    (hc : Quantum.MerminGHZ.merminOp *ᵥ Quantum.MerminGHZ.ghzState
+        = c • Quantum.MerminGHZ.ghzState) :
+    c = 4 := by
+  have h4 := Quantum.MerminGHZ.mermin_ghz_value
+  rw [hc] at h4
+  have hcomp := congrFun h4 ((0, 0), 0)
+  have hg : Quantum.MerminGHZ.ghzState ((0, 0), 0) = 1 := by
+    simp [Quantum.MerminGHZ.ghzState, Quantum.MerminGHZ.vKron,
+      Quantum.MerminGHZ.e0, Quantum.MerminGHZ.e1]
+  simp only [Pi.smul_apply, smul_eq_mul, hg, mul_one] at hcomp
+  exact hcomp
+
+/-- **Cross-reference (scaffold part 5).** The benchmark's ideal quantum
+value `mermin_ghz_qm_ideal.value = 4`, cast to ℂ, is exactly the unique
+eigenvalue of the in-house Mermin operator on the GHZ state. The dashboard
+literal `4` is therefore *derived* from the Pauli-matrix operator algebra
+(`MerminGHZ.mermin_ghz_value`), not asserted from Mermin (1990): replace the
+literal with any other value and this file no longer compiles. -/
+theorem mermin_quantum_value_matches_derived :
+    Quantum.MerminGHZ.merminOp *ᵥ Quantum.MerminGHZ.ghzState
+      = (mermin_ghz_qm_ideal.value : ℂ) • Quantum.MerminGHZ.ghzState := by
+  have hval : (mermin_ghz_qm_ideal.value : ℂ) = (4 : ℂ) := by
+    norm_num [mermin_ghz_qm_ideal]
+  rw [hval]
+  exact Quantum.MerminGHZ.mermin_ghz_value
+
 /-! ## TestablePrediction instance -/
 
 /-- Phantom type for the Mermin-GHZ test at the Pan et al. measurement. -/
@@ -291,5 +347,13 @@ theorem merminGHZTest_consistent :
 #check mermin_pan_disjoint_lhv
 #check MerminGHZTest
 #check merminGHZTest_consistent
+#check ghzState_ne_zero
+#check mermin_ghz_eigenvalue_unique
+#check mermin_quantum_value_matches_derived
+
+-- The benchmark value 4 is now backed by a kernel-checked operator computation.
+assert_no_sorry ghzState_ne_zero
+assert_no_sorry mermin_ghz_eigenvalue_unique
+assert_no_sorry mermin_quantum_value_matches_derived
 
 end PhysProof

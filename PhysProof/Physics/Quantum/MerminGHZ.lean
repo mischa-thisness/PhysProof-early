@@ -227,6 +227,10 @@ theorem σY_mulVec_e0 : σY *ᵥ e0 = Complex.I • e1 := by
   funext i; fin_cases i <;> simp [σY, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 theorem σY_mulVec_e1 : σY *ᵥ e1 = (-Complex.I) • e0 := by
   funext i; fin_cases i <;> simp [σY, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+theorem σZ_mulVec_e0 : σZ *ᵥ e0 = e0 := by
+  funext i; fin_cases i <;> simp [σZ, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+theorem σZ_mulVec_e1 : σZ *ᵥ e1 = (-1 : ℂ) • e1 := by
+  funext i; fin_cases i <;> simp [σZ, e0, e1, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
 /-- The (unnormalized) three-qubit GHZ state `|000⟩ − |111⟩`. The eigenvalue
 `M = 4` is scale-invariant, so the `1/√2` normalization is omitted. -/
@@ -273,9 +277,32 @@ theorem mermin_ghz_value : merminOp *ᵥ ghzState = (4 : ℂ) • ghzState := by
     XYY_mulVec_ghz, YXY_mulVec_ghz, YYX_mulVec_ghz, XXX_mulVec_ghz]
   module
 
+/-! ## The two-qubit Bell singlet (companion to the GHZ state)
+
+The same `vKron` / `kron_mulVec_vKron` machinery built for the three-qubit GHZ
+state derives the two-qubit Bell singlet's perfect anticorrelation. `|ψ⁻⟩` is an
+eigenstate of `σZ ⊗ σZ` with eigenvalue `−1`, so the joint `Z`-measurement
+expectation `⟨ψ⁻| σZ⊗σZ |ψ⁻⟩` is exactly `−1` — perfect anticorrelation, the
+`θ = 0` value of `BellTheorem.quantumCorrelation_singlet`. -/
+
+/-- The (unnormalized) two-qubit Bell singlet `|01⟩ − |10⟩` on `Fin 2 × Fin 2`.
+The eigenvalue is scale-invariant, so the `1/√2` normalization is omitted. -/
+def singletState : (Fin 2 × Fin 2) → ℂ := vKron e0 e1 - vKron e1 e0
+
+/-- **The singlet is a `σZ ⊗ σZ` eigenstate with eigenvalue `−1`.** Since `σZ`
+flips the sign on `|1⟩` only, `σZ⊗σZ` acts on `|01⟩` and `|10⟩` each by a single
+`−1`, so it fixes `|ψ⁻⟩ = |01⟩ − |10⟩` up to the overall sign `−1`. The joint
+`Z`-correlation `⟨σZ⊗σZ⟩ = −1` is read off this eigenvalue (perfect
+anticorrelation), the operator-level companion to `quantumCorrelation_singlet`. -/
+theorem ZZ_mulVec_singlet : (σZ ⊗ₖ σZ) *ᵥ singletState = (-1 : ℂ) • singletState := by
+  simp only [singletState, Matrix.mulVec_sub, kron_mulVec_vKron,
+    σZ_mulVec_e0, σZ_mulVec_e1, smul_vKron_left, smul_vKron_right, smul_smul]
+  module
+
 assert_no_sorry mermin_all_versus_nothing
 assert_no_sorry mermin_product_eq_neg_one
 assert_no_sorry kron_mulVec_vKron
 assert_no_sorry mermin_ghz_value
+assert_no_sorry ZZ_mulVec_singlet
 
 end PhysProof.Quantum.MerminGHZ

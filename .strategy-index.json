@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-21T07:33:00.579784",
+  "generated": "2026-06-22T19:50:34.223795",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -24421,6 +24421,90 @@
       "session": 685,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "**The recon workflow paid off.** The Bell agent's drop-in plan (\u03c3Z",
+      "session": 686,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Empirical falsifiability test.** For the Mermin wiring, flipping the",
+      "session": 686,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**One brick, three witnesses.** `kron_mulVec_vKron` (the s686 vector",
+      "session": 686,
+      "heading": "What worked",
+      "sorry_refs": [
+        "kron_mulVec_vKron"
+      ]
+    },
+    {
+      "description": "**`*\u1d65` needs `open scoped Matrix`; `\u2297\u2096` needs `open scoped Kronecker`.**",
+      "session": 686,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "*\u1d65",
+        "open scoped Matrix",
+        "\u2297\u2096",
+        "open scoped Kronecker"
+      ]
+    },
+    {
+      "description": "**`BellTheorem` is root-namespace** (no `namespace` decl), so",
+      "session": 686,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "BellTheorem",
+        "namespace"
+      ]
+    },
+    {
+      "description": "**Honesty asymmetry across the three.** Mermin wired to a *measured*",
+      "session": 686,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*theoretical formula* value (`quantumCorrelation_singlet 0 0`) \u2014 a",
+      "session": 686,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "quantumCorrelation_singlet 0 0"
+      ]
+    },
+    {
+      "description": "The fifth `TestablePrediction` scaffold part (the cross-reference theorem) is exactly where \"asserted vs derived\" lives: parts 1\u20134 (measurement / bound / consistency / falsifier) all hold even when th",
+      "session": 686,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "TestablePrediction"
+      ]
+    },
+    {
+      "description": "Eigenvalue-uniqueness via a single nonzero component is a robust, instance-free idiom: `congrFun` on the eigen-equation at an index where the state is `1` collapses `c \u2022 v = \u03bb \u2022 v` to `c = \u03bb` with no ",
+      "session": 686,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "congrFun",
+        "1",
+        "c \u2022 v = \u03bb \u2022 v",
+        "c = \u03bb",
+        "NoZeroSMulDivisors"
+      ]
+    },
+    {
+      "description": "A benchmark can be wired to a *measured literal* (Mermin `4`), a *theoretical formula value* (Bell `quantumCorrelation_singlet 0 0`), or a *relation's structure* (Josephson `d\u03c6/dt = (2e/\u210f)V`) \u2014 three ",
+      "session": 686,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "4",
+        "quantumCorrelation_singlet 0 0",
+        "d\u03c6/dt = (2e/\u210f)V"
+      ]
     }
   ],
   "successful_strategies": [
@@ -27858,6 +27942,36 @@
       "type": "strategy",
       "context": "session_685",
       "description": "session 685: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_686",
+      "description": "session 686: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "MerminGHZ",
+      "description": "s684 logged GHZ M=4 as Mathlib-blocked (no Kronecker\u2194mulVec bridge) \u2014 but Vec.lean HAS kronecker_mulVec_vec; the real gap is just the *vector* mixed-product (A\u2297B)\u00b7(a\u2297b)=(Aa)\u2297(Bb). Building it."
+    },
+    {
+      "type": "strategy",
+      "context": "686",
+      "description": "Objective: wire mermin_quantum_value_matches_derived \u2014 lock MerminGHZTest benchmark literal 4 to the kernel-proved Mermin eigenvalue. regime PROOF, validation-derivation vein. Fallbacks: Bell singlet \u27e8\u03c8\u207b|Z\u2297Z|\u03c8\u207b\u27e9=\u22121, MT-from-Robertson."
+    },
+    {
+      "type": "strategy",
+      "context": "mermin_ghz_test",
+      "description": "approach: import MerminGHZ; prove ghzState\u22600, eigenvalue-uniqueness (4 is THE Mermin eigenvalue via smul_eq_zero), then mermin_quantum_value_matches_derived locking benchmark literal\u2192derived eigenvalue. Genuine: change 4\u21923 and the file won't compile."
+    },
+    {
+      "type": "discovery",
+      "context": "mermin_ghz_test",
+      "description": "learned: completed the TestablePrediction 5-part scaffold for MerminGHZTest \u2014 part 5 (cross-reference theorem) was missing because no core Mermin operator existed until s680-686. asserted\u2192derived: the dashboard '4' is now a theorem, not a citation."
+    },
+    {
+      "type": "pattern",
+      "context": "bell_singlet",
+      "description": "pattern: the s686 vKron + kron_mulVec_vKron mixed-product bridge is reusable at ANY arity \u2014 3-qubit GHZ (M=4) AND 2-qubit singlet (ZZ=\u22121) both close by 'simp only [..\u03c3-actions, smul_vKron..]; module'. One brick, two nonlocality witnesses."
     }
   ],
   "effectiveness": [
@@ -32917,10 +33031,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3342,
+    "journal_insights": 3352,
     "successful_attempts": 312,
     "failed_attempts": 156,
-    "activity_events": 31,
+    "activity_events": 37,
     "effectiveness_scored": 330
   },
   "by_module": {

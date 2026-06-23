@@ -317,7 +317,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-21T07:33:35-06:00 -->
+<!-- Last updated: 2026-06-22T19:51:10-06:00 -->
 
 ## Current Project State
 
@@ -348,11 +348,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       685 sessions
+       686 sessions
 
 ### Next Priority
-- Back to the proof loop: the analytic-layer debt named in s684 — the
-  Kronecker-`mulVec` bridge and the scoped C*-matrix-norm instance — remains the
-  multi-session frontier.
-- The glossary coverage hard gate now protects the 505-entry set: any future
-  dashboard `glossary#slug` link must resolve to an `<h3 id>` or the gate fails.
+- **MT-from-Robertson** is the remaining named pass-5 candidate but recon
+  flagged it **NEEDS-MULTI-SESSION** (general Ehrenfest + fidelity ODE
+  unbuilt) — do not one-shot it.
+- The CHSH `2√2` ceiling (`BellTest`) stays asserted: it needs the scoped
+  C\*-matrix-norm instance (the recurring multi-session piece).
+- The validation-derivation vein still has tractable single-session wins
+  in the F-family map; keep mining the operator substrate's harvest before
+  declaring the vein exhausted. The lesson (heartbeat 395, reconfirmed
+- …(truncated — see latest journal)

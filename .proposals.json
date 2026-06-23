@@ -480,6 +480,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-06-23-001",
+      "created_at": "2026-06-23T01:51:09Z",
+      "expires_at": "2026-07-23T01:51:09Z",
+      "session": 686,
+      "level": 2,
+      "title": "Address moderate drift detected by meta-review 2026-06-23",
+      "rationale": "Meta-review flagged moderate drift. FAIL: vacuous count non-zero: 1 (should always be 0). WARN: anchor regressions: awareness; per-session avg over 20: manual=5.7/15 \u00b7 thinking=0.0/3 \u00b7 svg=1.4/1; 1 vocabulary-ban violation(s) \u2014 verify evidence; 1102 non-standard stop reasons: {'budget_pct': 8, 'budget_exhausted': 1, 'regime_error': 4, 'regime_land': 9, 'svg_overlap': 1090, 'regime_land_informational': 24, 'svg_missing': 1, 'end_session_failed': 5, 'user_loop_end': 1}. See META/review-2026-06-23.md for full detail. Auto-drafted by meta-review.py.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

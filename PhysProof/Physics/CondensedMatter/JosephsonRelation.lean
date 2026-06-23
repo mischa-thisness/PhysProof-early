@@ -56,6 +56,8 @@ content of flux quantization (Deaver–Fairbank, Doll–Näbauer, 1961).
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Add
 
 set_option autoImplicit false
 -- The @dashboard YAML block carries long prose/DOI lines by design.
@@ -121,6 +123,39 @@ theorem flux_quantum_cooper_pair (e ℏ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0)
     2 * Real.pi / (2 * e / ℏ) = fluxQuantumNatural (2 * e) ℏ := by
   rw [fluxQuantumNatural]
   field_simp
+
+/-! ## Part A′ — the AC Josephson relation `V = (ℏ/2e)·dφ/dt` (kinematic)
+
+Part A is the DC / static-winding side (spatial phase coherence ⇒ flux
+quantization). The **AC Josephson relation** is its time-domain companion: under a
+constant DC bias `V`, the condensate phase difference winds *in time* at the rate
+`dφ/dt = (2e/ℏ)·V`, so a DC voltage drives an AC supercurrent. Here `twoEoverHbar`
+is the same coupling `q/ℏ = 2e/ℏ` that drives Part A, now differentiated in `t`
+rather than wound in space. This is the **kinematic** statement (the relation
+between voltage and phase-winding rate), not a derivation from the microscopic
+Josephson Hamiltonian. -/
+
+/-- The Josephson phase under a constant DC voltage `V`: `φ(t) = φ₀ + (2e/ℏ)·V·t`. -/
+noncomputable def josephsonPhase (φ₀ twoEoverHbar V t : ℝ) : ℝ :=
+  φ₀ + (twoEoverHbar * V) * t
+
+/-- **AC Josephson relation (derivative form).** Under constant voltage `V`, the
+    condensate phase winds at the constant rate `dφ/dt = (2e/ℏ)·V`. -/
+theorem josephsonPhase_hasDerivAt (φ₀ twoEoverHbar V t : ℝ) :
+    HasDerivAt (josephsonPhase φ₀ twoEoverHbar V) (twoEoverHbar * V) t := by
+  unfold josephsonPhase
+  have h : HasDerivAt (fun t : ℝ => (twoEoverHbar * V) * t) (twoEoverHbar * V) t := by
+    simpa using (hasDerivAt_id t).const_mul (twoEoverHbar * V)
+  simpa using h.const_add φ₀
+
+/-- **AC Josephson relation (voltage form): `V = (ℏ/2e)·dφ/dt`.** The DC bias is
+    recovered from the phase-winding rate: since `dφ/dt = (2e/ℏ)·V`, dividing by the
+    coupling `2e/ℏ` returns `V`. This is the relation that turns a DC voltage into
+    the AC Josephson frequency `f = (2e/h)·V`. -/
+theorem josephson_ac_voltage (φ₀ twoEoverHbar V t : ℝ) (hk : twoEoverHbar ≠ 0) :
+    V = deriv (josephsonPhase φ₀ twoEoverHbar V) t / twoEoverHbar := by
+  rw [(josephsonPhase_hasDerivAt φ₀ twoEoverHbar V t).deriv,
+    mul_comm twoEoverHbar V, mul_div_assoc, div_self hk, mul_one]
 
 /-! ## Part B — numeric SI landing (CODATA-exact h, e) -/
 

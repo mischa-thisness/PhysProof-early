@@ -680,6 +680,60 @@ for `σy` Hermiticity).
 
 ---
 
+## Execution pass 5 (2026-06-22, s686 cont.) — the Mermin quantum value goes asserted→derived
+
+Pass 4 (s676) landed the Pauli **substrate** but explicitly **did not** tick the
+`⊢ N derived` chip: the F2 ceiling `M = 4` was still an asserted `Measurement`
+literal in `MerminGHZTest.lean`, because deriving it needed the 3-qubit tensor
+construction. Sessions 680–686 built exactly that — concrete `XYY/YXY/YYX/XXX`
+Kronecker operators (`Physics/Quantum/MerminGHZ.lean`), the all-versus-nothing
+identity (s682), joint measurability (s683), the operator GHZ theorem (s684), and
+finally the **state value** `merminOp *ᵥ ghzState = 4 • ghzState` (`mermin_ghz_value`,
+s686). Pass 5 closes the loop: it **wires** that derivation into the validation node.
+
+| Target | Tier | What landed | Status |
+|---|---|---|---|
+| **Mermin quantum value `M = 4` asserted→derived** | M (F2 part 2, the wiring) | Three theorems added to `Validation/QuantumInfo/MerminGHZTest.lean` (axiom-clean — `[propext, Classical.choice, Quot.sound]`): `ghzState_ne_zero` (the GHZ state is a genuine nonzero vector — its `\|000⟩` component is `1`); `mermin_ghz_eigenvalue_unique` (`4` is **the** eigenvalue — any `c` with `M\|GHZ⟩ = c\|GHZ⟩` equals `4`, read off the nonzero `\|000⟩` component); `mermin_quantum_value_matches_derived` (the benchmark literal `mermin_ghz_qm_ideal.value = 4`, cast to ℂ, **is** that unique kernel-derived eigenvalue). This is the missing **part 5** (cross-reference theorem) of the `TestablePrediction` scaffold for this file. | ✅ built + wired |
+
+**Falsifiability — empirically confirmed.** The honesty claim "the dashboard `4`
+is derived, not asserted" was tested by flipping `value := 4` → `value := 3`: the
+build **fails** (`mermin_quantum_value_matches_derived` can no longer prove its
+`hval : (3 : ℂ) = 4` step, and `mermin_quantum_classical_gap` breaks). The literal
+is genuinely locked to the operator computation, not a citation. This is the
+`TestablePrediction` Popper-falsifier property realized at the *derivation* level.
+
+**Second landing (same session) — the Bell singlet's operator-level correlation.**
+A 4-agent read-only recon ranked three pass-5 candidates; the Bell singlet was the
+on-theme continuation (reuses the s686 `vKron`/`kron_mulVec_vKron` bridge directly).
+
+| Target | Tier | What landed | Status |
+|---|---|---|---|
+| **Bell singlet `⟨σZ⊗σZ⟩ = −1` (operator ↦ formula)** | M (F2, the singlet operator) | σZ basis actions (`σZ_mulVec_e0/e1`) + the singlet `singletState = \|01⟩−\|10⟩` + `ZZ_mulVec_singlet` (`(σZ⊗σZ) *ᵥ \|ψ⁻⟩ = −\|ψ⁻⟩`) added to `MerminGHZ.lean`; cross-reference trio in `BellTest.lean` (`singletState_ne_zero`, `singlet_ZZ_eigenvalue_unique`, `singlet_correlation_matches_derived`) tying the σZ⊗σZ eigenvalue to `quantumCorrelation_singlet 0 0 = −cos 0 = −1`. All axiom-clean. This is the **first operator-level singlet correlation** in the repo — `BellTheorem.quantumCorrelation_singlet` was only the `−cos` *formula*. | ✅ built + wired |
+
+**Honest scope of the Bell landing.** The wire target is a theoretical *formula*
+value (`quantumCorrelation_singlet 0 0`), **not** a measured `Measurement` literal,
+so it is a genuine consistency cross-check (operator algebra ↔ trig formula agree at
+the anticorrelation point), not a benchmark derivation — and only the `θ = 0` point;
+the full `−cos(θ_a−θ_b)` curve needs rotated bases (multi-session, **not** claimed).
+
+**Third landing (same session) — the AC Josephson relation.** The recon's
+condensed-matter candidate, landed to complete the DC+AC Josephson pair.
+
+| Target | Tier | What landed | Status |
+|---|---|---|---|
+| **AC Josephson relation `V = (ℏ/2e)·dφ/dt`** | M (F13, the AC structure) | `josephsonPhase φ₀ k V t = φ₀ + (k·V)·t` + `josephsonPhase_hasDerivAt` (`dφ/dt = (2e/ℏ)·V`) + `josephson_ac_voltage` (`V = (ℏ/2e)·dφ/dt`) added to `JosephsonRelation.lean` Part A′; wired into `JosephsonTest.lean` via `shapiro_step_matches_ac_relation` (conjoins the derived AC relation with the Shapiro-step consistency), mirroring `flux_quantum_matches_derived`. All axiom-clean. The AC *structure* `dφ/dt = (2e/ℏ)V` is now a theorem (was a docstring claim). | ✅ built + wired |
+
+**Honest scope of the AC landing.** This is the **kinematic** AC relation (voltage ↔
+phase-winding rate), not a derivation from the microscopic Josephson Hamiltonian; and
+the dimensionful Shapiro value `20.68 µV` stays a band literal (same honest scope as
+the DC flux-quantum number / Part B). Only the relation *structure* is derived.
+
+**Honest scope (overall).** Session landed three F2/F13 nodes asserted→derived (Mermin
+`M = 4`; Bell singlet `⟨σZ⊗σZ⟩ = −1`; AC Josephson `V = (ℏ/2e)dφ/dt`), 10 new
+axiom-clean theorems, full build 8620 clean. The CHSH `2√2` ceiling remains asserted
+(scoped C\*-matrix-norm, multi-session). **MT-from-Robertson** is the remaining
+NEEDS-MULTI-SESSION pass-5 candidate (general Ehrenfest + fidelity ODE unbuilt).
+
 ## Appendix: data-hygiene flags surfaced during analysis
 
 1. **Bell file path.** Verified on disk: the live Bell node is
