@@ -61,9 +61,15 @@ for name in sorted(os.listdir(out_dir)) if os.path.isdir(out_dir) else []:
         errors.append(f"{name}: unreadable ({e})")
         continue
     fpath = g.get("file")
-    if not fpath or fpath not in refs_db:
-        errors.append(f"{name}: file '{fpath}' not in references-db")
+    if not fpath:
+        errors.append(f"{name}: missing 'file' field")
         continue
+    if fpath not in refs_db:
+        # Dashboard-node files with no reference citations are absent from
+        # references-db (the generator's loop never sees them). They are still
+        # valid PLG targets — the audit reads `plain` from narratives-db
+        # directly — so accept them with an empty reference set for the hash.
+        errors.append(f"{name}: '{fpath}' not in references-db (accepted; hash from empty refs)")
     plain = (g.get("plain") or "").strip()
     if not plain:
         skipped_no_plain += 1
@@ -79,7 +85,7 @@ for name in sorted(os.listdir(out_dir)) if os.path.isdir(out_dir) else []:
     if isinstance(breaks, str) and breaks.strip().lower() in ("none", "n/a", "-", ""):
         breaks = None
 
-    full_refs = refs_db[fpath].get("references", [])
+    full_refs = refs_db.get(fpath, {}).get("references", [])
     ihash = compute_input_hash(full_refs, sorry_summary_for_file(sorry_db, fpath))
 
     files[fpath] = {
