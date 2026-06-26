@@ -894,6 +894,100 @@ labels and refined one.
 
 ---
 
+## Execution pass 12 (2026-06-23, s695) — the constant-in-band sweep (5 nodes, off the F2 cluster)
+
+With the F2 quantum-info cluster exhausted at the ceiling level (passes 5–11), this
+pass diversified to a **7-bucket fail-closed recon** over all 70 `Validation/*.lean`
+files (read-only survey + adversarial per-candidate verification). It surfaced — and
+the verify phase *confirmed by live grep* — five genuinely-derivable-this-session
+node bounds, every one the **closed-form-constant-in-asserted-band** idiom
+(`bcs_gap_ratio_matches_derived` / Mandelstam–Tamm precedent): the asserted theoretical
+interval is upgraded from a free literal to a theorem stating it **provably contains the
+governing mathematical constant**, while the underlying physics stays the cited premise.
+All axiom-clean (`[propext, Classical.choice, Quot.sound]`); full build **8620 jobs**, 0
+new sorrys/axioms; every bound checked **load-bearing** (a deliberately-tightened false
+band fails to typecheck).
+
+| Target | Node / file | What landed | Honest scope |
+|---|---|---|---|
+| **BD 2-chain action = 6** | `bd_2d_chain_action` (BenincasaDowkerTest) | `bd_2d_chain_action_matches_derived` — the benchmark `6` is the value *computed* by `bdAction_2d_chain_example` (`∃ C, benincasaDowkerAction C 2 2 = value`), upgrading the prior `6 = 6` self-restatement. The coefficient nodes were already wired; this links the **action value itself**. | the minimal 2-element chain in d=2; the continuum limit is a separate axiom-backed statement |
+| **Graphene Berry phase = π** | `graphene_berry_phase` (GrapheneQHETest) | `graphene_berry_phase_matches_derived` — `π ∈ [3.14, 3.145]` via `Real.pi_gt_d2`/`pi_lt_d4`. | the constant π in band; NOT the Bloch-bundle Berry holonomy (Berry-connection geometry layer unbuilt) |
+| **Shadow coefficient = √27** | `kerr_shadow_diameter_coefficient` (BlackHoleShadowTest) | `kerr_shadow_coefficient_matches_derived` — `√27 ∈ [5.18, 5.21]` via `Real.le_sqrt_of_sq_le` + `Real.sqrt_lt'` (`5.18² = 26.8324 ≤ 27 ≤ 27.1441 = 5.21²`). | the closed-form constant √27 in band; NOT the Schwarzschild geodesic derivation (no Lorentzian layer); Kerr spin-dependence absorbed by band width |
+| **Szilard ceiling = ln 2** | `szilard_theoretical_ceiling` (InformationEngineTest) | `szilard_ceiling_matches_derived` — `ln 2 ∈ [0.692, 0.694]` via `Real.log_two_gt_d9`/`lt_d9`. First theorem to wire the literal to `Real.log 2` (the pre-existing `szilard_ceiling_in_kt_ln2_units` was only `0.693/0.693 = 1`). | the constant ln 2; NOT the Szilard / Sagawa–Ueda inequality `W_ext ≤ kT ln 2` (needs canonical-ensemble + fluctuation-theorem layer) |
+| **Heisenberg/SQL ratio = 1/√N** | `heisenberg_to_sql_ratio_n{4,3}` (HeisenbergMetrologyTest) | Introduced the named GLM law `glmHeisenbergSqlRatio N := 1/√N`; `_n4_matches_derived` proves `1/√4 = 1/2` **exactly** and `_n3_matches_derived` brackets `1/√3 ∈ [0.5773, 0.5775]` (hand-rolled √3 bounds). The √N law is now a Lean object, not a docstring. | the ratio *value* from the law; NOT the GLM Heisenberg-limit inequality `Δφ_HL ≥ 1/N` |
+
+**Methodology note (honesty).** The recon's adversarial verify phase **rejected** a sixth
+candidate (a proposed BD-action wiring) precisely because it detected the live
+`bd_2d_chain_action_matches_derived` edit landed mid-run — confirming the verification
+reads live tree state, not its own proposal. One stale roadmap value was also caught and
+**not** propagated: `ζ(-3) = +1/120` (the pass-9 note wrote `-1/120`; the standard value
+and `riemannZeta_neg_nat_eq_bernoulli` both give `(-1)³·bernoulli(4)/4 = -(-1/30)/4 = +1/120`).
+The Casimir ζ-seed was therefore left for a future build — alone it backs no node (the
+Casimir node validates a force *ratio* ~1.0), so it is a substrate brick, not a node win.
+
+**Vein status (updated).** The single-session validation-derivation pool is now harvested
+across **two** veins: F2 operator-ceilings (exhausted at passes 5–11) **and** the
+constant-in-band idiom (this pass — graphene/shadow/Szilard/Heisenberg/BD). The remaining
+named targets stay genuine multi-session **builds**: the general bounded-operator Ehrenfest
+brick (toward MT-from-Robertson) and the Casimir mode-sum (the ζ-seed is a 1-session brick,
+the force coefficient is not). Next honest step is one of those builds, not another wiring.
+
+---
+
+## Execution pass 13 (2026-06-26, s696) — the general Ehrenfest brick (first brick toward MT-from-Robertson)
+
+The s692/s695 carry-forward said: *pick one multi-session brick and commit to it as a
+build; do not one-shot.* This pass committed to the **general bounded-operator Ehrenfest
+brick** — the first concrete brick toward deriving the Mandelstam–Tamm quantum-speed-limit
+inequality `τ·ΔE ≥ πℏ/2` from the (already-proven) Robertson uncertainty relation. Four new
+axiom-clean theorems landed in `Physics/Quantum/HilbertSpaceQM.lean` (full build **8264 jobs**,
+0 new sorrys; `#print axioms` = `[propext, Classical.choice, Quot.sound]` for all four):
+
+| Theorem | What it states | Status |
+|---|---|---|
+| `timeEvolution_hasDerivAt` | **Propagator Schrödinger equation** `dU/dt = -i·U(t)·H` (operator-valued ODE), via the real-scalar operator-exponential derivative `hasDerivAt_exp_smul_const` on the reparametrisation `exp((-i·s)•H) = exp(s•((-i)•H))`. | ✅ built |
+| `timeEvolution_hasDerivAt_apply` | `d/dt(U(t)ψ) = -i·H·(U(t)ψ)` — the Schrödinger equation `iℏ∂ₜψ = Hψ` for the evolved state. | ✅ built |
+| `ehrenfest_general` | **Ehrenfest's theorem (general, non-degenerate)** `d/dt⟪ψ(t),A ψ(t)⟫ = i·⟪ψ(t),[H,A]ψ(t)⟫`, **no** assumption on `[A,H]` — the genuinely nonzero RHS the degenerate `ehrenfest` could not carry. | ✅ built |
+| `ehrenfest_general_expectation` | Real expectation form `d/dt⟨A⟩_{ψ(t)} = Re(i⟪ψ(t),[H,A]ψ(t)⟫)`, connecting to the project's `expectationValue`. | ✅ built |
+
+**Why the old `ehrenfest` was degenerate (verified, not assumed).** Its hypothesis
+`IsSelfAdjoint (commutator A.op H_op.op)` provably **forces `[A,H] = 0`** (the commutator of
+two bounded self-adjoint operators is skew-adjoint; self-adjoint ∧ skew-adjoint ⟹ zero, via the
+file's own `eq_zero_of_selfAdj_and_skewAdj`). So it only ever stated `d⟨A⟩/dt = 0`. The new
+`ehrenfest_general` is the live derivative law.
+
+**The real blocker was instances, not calculus (carry-forward lesson).** The product-rule /
+chain-rule calculus (`HasDerivAt.inner`, `hasDerivAt_exp_smul_const`, `clm_apply`) was routine.
+The genuine obstruction: this **abstract** `[InnerProductSpace ℂ H]` carries `NormedSpace ℝ H`
+globally (`NormedSpace.complexToReal`, priority 900) **but not** the compatibility
+`IsScalarTower ℝ ℂ H` — so `restrictScalars ℝ` of a ℂ-linear operator (needed to feed
+`HasDerivAt.clm_apply`, which requires the operator over the *derivative* field ℝ) silently
+fails to synthesize. Fixed by hand-supplying two towers (`IsScalarTower ℝ ℂ H` and
+`IsScalarTower ℝ ℂ (H →L[ℂ] H)`) via `IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)`
+(true by construction: `r •_ℝ x = (algebraMap ℝ ℂ r) •_ℂ x`). Mirrors the file's existing
+hand-added `NormedAlgebra ℚ (H →L[ℂ] H)`. **Lesson:** on an abstract ℂ-space, differentiating
+a real-parametrised curve through a ℂ-linear operator needs the ℝ-over-ℂ scalar-tower instances
+supplied locally; `clm_apply`/`scomp`/`comp_hasDerivAt` also mis-place args under higher-order
+point unification — pass them positionally / pin the point (`hasDerivAt_exp_smul_const` over ℝ
+sidesteps `scomp` entirely).
+
+**Honest scope (the part that matters).** This is the **first brick, NOT the node.** It does
+**not** tick the `⊢ N derived` chip: the QSL validation node's bound is still the asserted axiom
+`margolus_levitin_action_lower_bound_axiom` (`MathLibDebt.lean`) — **keep it.** The MT inequality
+`τ·ΔE ≥ πℏ/2` additionally needs (i) a survival-probability cos-lower-bound and (ii) an arcsin
+integration over `d⟨A⟩/dt` — the *next* bricks, not claimed here. What is genuinely done is the
+**evolution law** the MT proof differentiates; `ehrenfest_general` is exactly the
+`d⟨A⟩/dt = (i/ℏ)⟨[H,A]⟩` bridge that the pass-3 `MandelstamTammConstant` docstring named as the
+missing piece ("the in-repo `ehrenfest` is degenerate").
+
+**Re-pricing MT-from-Robertson (s692 carry-forward).** The s692 note priced this as needing
+"general Ehrenfest **+** a fidelity ODE." The general-Ehrenfest half is now **done**. The
+remaining half is the survival-probability / arcsin chain (still multi-session). The Casimir
+ζ-seed (`riemannZeta(-3) = +1/120`, sign reconfirmed this session) stays the alternative
+1-session substrate brick (backs no node) for a future pass.
+
+---
+
 *Generated by a 21-agent analysis workflow (13 cluster analysts + 6 keystone
 deep-dives + synthesis + adversarial audit) with 2 rate-limited clusters backfilled.
 Key repo anchors verified present: `PhysProof/Analysis/UnboundedOperator/` (29

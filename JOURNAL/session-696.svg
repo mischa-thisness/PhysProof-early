@@ -1,0 +1,68 @@
+<svg viewBox="0 0 900 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 696 — the general Ehrenfest brick. Left panel: a plot of the rate of change of a quantum expectation value against time. The old library lemma 'ehrenfest' is drawn as a flat grey line lying exactly on the zero axis, annotated that its hypothesis forces the commutator of A with H to vanish, so the rate is identically zero. The new theorem 'ehrenfest_general' is drawn as a green oscillating sine curve crossing zero, annotated as equal to i times the expectation of the commutator H with A, which is generically nonzero. Right panel: four axiom-clean theorems added to HilbertSpaceQM.lean, each with a green check — timeEvolution_hasDerivAt giving dU/dt equals minus i U H; timeEvolution_hasDerivAt_apply giving the Schrodinger equation for the evolved state; ehrenfest_general, the headline general Ehrenfest law; and ehrenfest_general_expectation, its real expectation-value form. A note records that the real blocker was a missing scalar-tower instance IsScalarTower R C H, not the calculus. Footer: full build 8620 jobs, axioms propext Choice Quot.sound, this is the first brick toward Mandelstam-Tamm from Robertson, not the node itself.">
+  <defs>
+    <style>
+      text { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+      .title { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 11px; fill: #64748b; }
+      .lab { font-size: 12.5px; font-weight: 600; fill: #1e293b; }
+      .mono { font-size: 11px; font-family: 'JetBrains Mono','SF Mono',ui-monospace,monospace; fill: #334155; }
+      .val { font-size: 11px; fill: #475569; }
+      .green { fill: #15803d; }
+      .foot { font-size: 10.5px; fill: #64748b; }
+      .axis { stroke: #cbd5e1; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="344" fill="#f8fafc"/>
+  <text x="34" y="38" class="title">Session 696 — the general Ehrenfest brick</text>
+  <text x="34" y="56" class="sub">the non-degenerate evolution law  ·  d/dt⟨ψ(t),Aψ(t)⟩ = i⟨ψ(t),[H,A]ψ(t)⟩  ·  4 theorems  ·  axiom-clean</text>
+
+  <!-- ===== Left panel: rate-of-change plot ===== -->
+  <rect x="34" y="78" width="430" height="232" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <!-- axes -->
+  <line x1="60" y1="98" x2="60" y2="290" class="axis"/>
+  <line x1="60" y1="200" x2="438" y2="200" class="axis"/>
+  <text x="446" y="204" class="val">t</text>
+  <text x="44" y="104" class="val" transform="rotate(-90 44 104)" text-anchor="end">d⟨A⟩/dt</text>
+
+  <!-- old ehrenfest: identically zero (thick grey on the axis) -->
+  <line x1="60" y1="200" x2="430" y2="200" stroke="#94a3b8" stroke-width="3"/>
+  <text x="66" y="222" class="mono" fill="#64748b">old `ehrenfest`:  hyp ⟹ [A,H]=0 ⟹ ≡ 0</text>
+
+  <!-- new ehrenfest_general: nonzero oscillation -->
+  <path d="M 60 200 Q 106 92 152 200 Q 198 308 245 200 Q 291 92 337 200 Q 383 308 430 200"
+        fill="none" stroke="#16a34a" stroke-width="2.6"/>
+  <circle cx="152" cy="146" r="3.2" fill="#15803d"/>
+  <circle cx="337" cy="146" r="3.2" fill="#15803d"/>
+  <text x="150" y="128" class="mono green" text-anchor="middle">i⟨ψ(t),[H,A]ψ(t)⟩  —  generically ≠ 0</text>
+
+  <!-- ===== Right panel: the four theorems ===== -->
+  <text x="492" y="96" class="lab">4 axiom-clean theorems · HilbertSpaceQM.lean</text>
+
+  <g>
+    <text x="492" y="124" class="green">✓</text>
+    <text x="510" y="124" class="mono">timeEvolution_hasDerivAt</text>
+    <text x="510" y="139" class="val">propagator Schrödinger eq:  dU/dt = −i·U(t)·H</text>
+  </g>
+  <g>
+    <text x="492" y="166" class="green">✓</text>
+    <text x="510" y="166" class="mono">timeEvolution_hasDerivAt_apply</text>
+    <text x="510" y="181" class="val">d/dt(U(t)ψ) = −i·H·(U(t)ψ)</text>
+  </g>
+  <g>
+    <text x="492" y="208" class="green">✓</text>
+    <text x="510" y="208" class="mono" font-weight="700">ehrenfest_general</text>
+    <text x="510" y="223" class="val">d/dt⟨ψ(t),Aψ(t)⟩ = i⟨ψ(t),[H,A]ψ(t)⟩   (no [A,H] hyp)</text>
+  </g>
+  <g>
+    <text x="492" y="250" class="green">✓</text>
+    <text x="510" y="250" class="mono">ehrenfest_general_expectation</text>
+    <text x="510" y="265" class="val">real form:  d/dt⟨A⟩ = Re(i⟨ψ(t),[H,A]ψ(t)⟩)</text>
+  </g>
+
+  <!-- blocker note -->
+  <rect x="486" y="282" width="400" height="30" rx="5" fill="#fef9c3" stroke="#fde047"/>
+  <text x="500" y="301" class="val" fill="#854d0e">blocker was a missing IsScalarTower ℝ ℂ H instance — not the calculus</text>
+
+  <text x="34" y="332" class="foot">full build 8620 jobs · [propext, Classical.choice, Quot.sound] · first brick toward MT-from-Robertson — the QSL node bound stays an honest axiom</text>
+</svg>

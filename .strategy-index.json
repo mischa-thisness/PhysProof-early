@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-23T17:28:29.713958",
+  "generated": "2026-06-26T08:37:48.928652",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -24951,6 +24951,126 @@
       "sorry_refs": [
         "4 + 4"
       ]
+    },
+    {
+      "description": "**Worked: research-parallel, build-serial.** A 7-bucket read-only Workflow",
+      "session": 695,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the verify phase reads live tree state.** It rejected a sixth",
+      "session": 695,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Caught a stale roadmap value before propagating it.** Pass 9 recorded",
+      "session": 695,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*not* built this session: alone it backs no node (the Casimir node validates a",
+      "session": 695,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't over-reach.** The recon found only 5 single-session wins because the",
+      "session": 695,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`linarith` scales a hypothesis by a positive rational constant.** After",
+      "session": 695,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "linarith"
+      ]
+    },
+    {
+      "description": "**`Real.le_sqrt_of_sq_le (h : x\u00b2 \u2264 y) : x \u2264 \u221ay` is the side-goal-free lower-bound lemma.**",
+      "session": 695,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Real.le_sqrt_of_sq_le (h : x\u00b2 \u2264 y) : x \u2264 \u221ay"
+      ]
+    },
+    {
+      "description": "**`Real.sqrt \u2191(n : \u2115)` normalizes with `Nat.cast_ofNat`.** `simp only [glmHeisenbergSqlRatio,",
+      "session": 695,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Real.sqrt \u2191(n : \u2115)",
+        "Nat.cast_ofNat"
+      ]
+    },
+    {
+      "description": "**`*_matches_derived` as a `\u27e8_, _\u27e9` term.** When both the band-membership lemma and the",
+      "session": 695,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "*_matches_derived",
+        "\u27e8_, _\u27e9"
+      ]
+    },
+    {
+      "description": "**The real blocker was instances, not calculus.** I expected the hard part to be",
+      "session": 696,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Deadend: `HasDerivAt.scomp` / `comp_hasDerivAt` mis-place the receiver.** Under",
+      "session": 696,
+      "heading": "What worked",
+      "sorry_refs": [
+        "HasDerivAt.scomp",
+        "comp_hasDerivAt"
+      ]
+    },
+    {
+      "description": "**The recon workflow was half rate-limited \u2014 and it didn't matter.** I launched a",
+      "session": 696,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Two small signature traps, both fixed by reading Mathlib not guessing.**",
+      "session": 696,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`NormedSpace \u211d E` is global for `NormedSpace \u2102 E` (`complexToReal`, pri 900);",
+      "session": 696,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "NormedSpace \u211d E",
+        "NormedSpace \u2102 E",
+        "complexToReal"
+      ]
+    },
+    {
+      "description": "**`scomp` / `comp_hasDerivAt` are unreliable under higher-order point",
+      "session": 696,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "scomp",
+        "comp_hasDerivAt"
+      ]
+    },
+    {
+      "description": "**`HasDerivAt.inner` carries `\ud835\udd5c` explicitly** (`variable (\ud835\udd5c)` in its section):",
+      "session": 696,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "HasDerivAt.inner",
+        "\ud835\udd5c",
+        "variable (\ud835\udd5c)"
+      ]
     }
   ],
   "successful_strategies": [
@@ -28235,16 +28355,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "session_685",
-      "description": "session 685: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_686",
-      "description": "session 686: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
       "type": "discovery",
       "context": "MerminGHZ",
       "description": "s684 logged GHZ M=4 as Mathlib-blocked (no Kronecker\u2194mulVec bridge) \u2014 but Vec.lean HAS kronecker_mulVec_vec; the real gap is just the *vector* mixed-product (A\u2297B)\u00b7(a\u2297b)=(Aa)\u2297(Bb). Building it."
@@ -28338,6 +28448,21 @@
       "type": "discovery",
       "context": "chshSq_mulVec_chshMaxVec",
       "description": "Reusable pattern banked: square-to-rationalize. When a self-adjoint operator's maximal eigenvalue is irrational, prove the norm lower bound through A\u00b2 (which has a rational eigenvalue + integer-entry eigenvector) and recover \u2016A\u2016 via k\u2264\u2016A\u00b2\u2016\u2264\u2016A\u2016\u00b2. Cost: one extra submultiplicativity step; payoff: zero"
+    },
+    {
+      "type": "strategy",
+      "context": "session_695",
+      "description": "session 695: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "ehrenfest_general",
+      "description": "Estimated the general Ehrenfest brick (toward the MT quantum-speed-limit node) as hard calculus. The calculus was routine; the real blocker was that this abstract \u2102-Hilbert space lacks a global IsScalarTower \u211d \u2102 H instance, so restrictScalars/clm_apply over the real time-parameter silently failed. H"
+    },
+    {
+      "type": "discovery",
+      "context": "ehrenfest_general",
+      "description": "Estimated the general Ehrenfest brick (toward the MT quantum-speed-limit node) as hard calculus. The calculus was routine; the real blocker was that this abstract complex Hilbert space lacks a global IsScalarTower R C H instance, so restrictScalars/clm_apply over the real time-parameter silently fai"
     }
   ],
   "effectiveness": [
@@ -33397,10 +33522,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3404,
+    "journal_insights": 3420,
     "successful_attempts": 312,
     "failed_attempts": 156,
-    "activity_events": 21,
+    "activity_events": 22,
     "effectiveness_scored": 330
   },
   "by_module": {

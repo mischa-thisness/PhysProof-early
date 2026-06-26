@@ -324,6 +324,33 @@ theorem szilardCeilingTest_consistent :
   rw [Measurement.consistentWith_Icc_iff]
   refine ⟨?_, ?_⟩ <;> simp [szilard_theoretical_ceiling] <;> norm_num
 
+/-- The Szilard/Sagawa–Ueda per-bit saturation constant `ln 2 ≈ 0.6931` lies inside
+    the node's asserted band `[0.692, 0.694]`. Proved in-repo from Mathlib's
+    nine-digit log-2 bounds (`Real.log_two_gt_d9`, `Real.log_two_lt_d9`). -/
+theorem szilard_ceiling_in_ln2_band :
+    Real.log 2 ∈ Set.Icc (692 / 1000 : ℝ) (694 / 1000) := by
+  rw [Set.mem_Icc]
+  exact ⟨by linarith [Real.log_two_gt_d9], by linarith [Real.log_two_lt_d9]⟩
+
+/-- **Asserted → derived: the theoretical band provably contains ln 2.**
+    The Szilard-ceiling node's band `[0.692, 0.694]` is upgraded from a hand-typed
+    interval to a theorem: the constant `ln 2` (the per-bit maximum `W_ext/kT`) lies
+    inside it (`szilard_ceiling_in_ln2_band`), and the theoretical value `0.693 ± 0.001`
+    is consistent with the same band.
+
+    Honest scope: this derives the *constant* `ln 2` — the witness-depth idiom of
+    `bcs_gap_ratio_matches_derived` / the Mandelstam–Tamm constant. The pre-existing
+    `szilard_ceiling_in_kt_ln2_units` (ThermoTriangle) is only the self-referential
+    normalization `0.693/0.693 = 1` and never references `Real.log 2`; this is the
+    first theorem to wire the literal to the closed form. It does NOT prove the
+    Szilard / Sagawa–Ueda inequality `W_ext ≤ kT ln 2` itself (the generalized-second-law
+    engine derivation, which needs a canonical-ensemble + fluctuation-theorem layer
+    not built in-repo); that enters as the cited premise. -/
+theorem szilard_ceiling_matches_derived :
+    Real.log 2 ∈ Set.Icc (692 / 1000 : ℝ) (694 / 1000) ∧
+      TestablePrediction.isConsistent (alpha := SzilardCeilingTest) :=
+  ⟨szilard_ceiling_in_ln2_band, szilardCeilingTest_consistent⟩
+
 /-! ## Popper-style falsifier -/
 
 /-- **Falsifier.** A Maxwell demon that extracts more work per bit than

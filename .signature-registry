@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-23T17:28:27.520597",
+  "generated": "2026-06-26T08:37:46.626586",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -12411,7 +12411,7 @@
     },
     "PhysProof/Foundations/Awareness/Sun.lean::sunSubstrate": {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
-      "line": 94,
+      "line": 117,
       "name": "sunSubstrate",
       "kind": "def",
       "signature": "def sunSubstrate : PhysicalSystem where state",
@@ -12419,7 +12419,7 @@
     },
     "PhysProof/Foundations/Awareness/Sun.lean::sunCharAlphabet": {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
-      "line": 100,
+      "line": 123,
       "name": "sunCharAlphabet",
       "kind": "def",
       "signature": "def sunCharAlphabet : DiscreteAlphabet where sym",
@@ -12427,7 +12427,7 @@
     },
     "PhysProof/Foundations/Awareness/Sun.lean::sunAlphabetizer": {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
-      "line": 108,
+      "line": 131,
       "name": "sunAlphabetizer",
       "kind": "def",
       "signature": "def sunAlphabetizer : Alphabetizer sunSubstrate sunCharAlphabet where interp",
@@ -12435,7 +12435,7 @@
     },
     "PhysProof/Foundations/Awareness/Sun.lean::sunClassifier": {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
-      "line": 119,
+      "line": 142,
       "name": "sunClassifier",
       "kind": "def",
       "signature": "def sunClassifier : HonestClassifier sunCharAlphabet where classify",
@@ -12443,7 +12443,7 @@
     },
     "PhysProof/Foundations/Awareness/Sun.lean::sunBenchmark": {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
-      "line": 125,
+      "line": 148,
       "name": "sunBenchmark",
       "kind": "def",
       "signature": "def sunBenchmark : EmpiricalBenchmark where experiments",
@@ -12451,7 +12451,7 @@
     },
     "PhysProof/Foundations/Awareness/Sun.lean::sunAwareSystem": {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
-      "line": 132,
+      "line": 155,
       "name": "sunAwareSystem",
       "kind": "def",
       "signature": "def sunAwareSystem : PhysicalAwareSystem where P",
@@ -12459,7 +12459,7 @@
     },
     "PhysProof/Foundations/Awareness/Sun.lean::sun_thermodynamic_grounding": {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
-      "line": 148,
+      "line": 171,
       "name": "sun_thermodynamic_grounding",
       "kind": "theorem",
       "signature": "theorem sun_thermodynamic_grounding : ThermodynamicGrounding sunAwareSystem",
@@ -12467,7 +12467,7 @@
     },
     "PhysProof/Foundations/Awareness/Sun.lean::sun_fails_core_A3": {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
-      "line": 158,
+      "line": 181,
       "name": "sun_fails_core_A3",
       "kind": "theorem",
       "signature": "theorem sun_fails_core_A3 : \u00ac HonestlyClassifies sunAwareSystem",
@@ -12475,7 +12475,7 @@
     },
     "PhysProof/Foundations/Awareness/Sun.lean::sun_not_isAware": {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
-      "line": 170,
+      "line": 193,
       "name": "sun_not_isAware",
       "kind": "theorem",
       "signature": "theorem sun_not_isAware (\u03b5 : \u211d) : \u00ac PhysicalAwareSystem.IsAware sunAwareSystem \u03b5 := by rintro \u27e8_, _, hA3, _\u27e9 exact sun_fails_core_A3 hA3 /-! ## The thesis, honestly stated -/ /",
@@ -12483,7 +12483,7 @@
     },
     "PhysProof/Foundations/Awareness/Sun.lean::sun_satisfies_capacity_not_organization": {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
-      "line": 182,
+      "line": 205,
       "name": "sun_satisfies_capacity_not_organization",
       "kind": "theorem",
       "signature": "theorem sun_satisfies_capacity_not_organization : ThermodynamicGrounding sunAwareSystem \u2227 biosphereNeuronalRate_ops_per_s < sunLandauerRate_ops_per_s \u2227 biosphereInfo_bits < sunBekensteinCapacity_bits",
@@ -12491,7 +12491,7 @@
     },
     "PhysProof/Foundations/Awareness/Sun.lean::sun_isAware_iff_organized": {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
-      "line": 196,
+      "line": 219,
       "name": "sun_isAware_iff_organized",
       "kind": "theorem",
       "signature": "theorem sun_isAware_iff_organized (\u03b5 : \u211d) : PhysicalAwareSystem.IsAware sunAwareSystem \u03b5 \u2194 (AlphabetizationClosure sunAwareSystem \u2227 HonestlyClassifies sunAwareSystem) \u2227 (ThermodynamicGrounding sunAwareSystem \u2227 EmpiricallyAnchored sunAwareSystem \u03b5)",
@@ -12499,7 +12499,7 @@
     },
     "PhysProof/Foundations/Awareness/Sun.lean::sun_alphabetization_closure_open": {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
-      "line": 230,
+      "line": 253,
       "name": "sun_alphabetization_closure_open",
       "kind": "theorem",
       "signature": "theorem sun_alphabetization_closure_open :",
@@ -12507,7 +12507,7 @@
     },
     "PhysProof/Foundations/Awareness/Sun.lean::sun_honest_classifier_absent": {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
-      "line": 257,
+      "line": 280,
       "name": "sun_honest_classifier_absent",
       "kind": "theorem",
       "signature": "theorem sun_honest_classifier_absent :",
@@ -12515,7 +12515,7 @@
     },
     "PhysProof/Foundations/Awareness/Sun.lean::sun_empirical_self_coupling_open": {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
-      "line": 283,
+      "line": 306,
       "name": "sun_empirical_self_coupling_open",
       "kind": "theorem",
       "signature": "theorem sun_empirical_self_coupling_open :",
@@ -12523,7 +12523,7 @@
     },
     "PhysProof/Foundations/Awareness/Sun.lean::sunPermanentGaps": {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
-      "line": 294,
+      "line": 317,
       "name": "sunPermanentGaps",
       "kind": "def",
       "signature": "def sunPermanentGaps : List String := [ \"sun_alphabetization_closure_open\"",
@@ -15867,7 +15867,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::FinDist": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 90,
+      "line": 108,
       "name": "FinDist",
       "kind": "structure",
       "signature": "structure FinDist (\u03b1 : Type*) [Fintype \u03b1] where prob : \u03b1 \u2192 \u211d nonneg : \u2200 i, 0 \u2264 prob i sum_one : \u2211 i, prob i = 1",
@@ -15875,7 +15875,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::prob_le_one": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 98,
+      "line": 116,
       "name": "prob_le_one",
       "kind": "lemma",
       "signature": "lemma prob_le_one (d : FinDist \u03b1) (i : \u03b1) : d.prob i \u2264 1 := by have h",
@@ -15883,7 +15883,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::card_pos": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 103,
+      "line": 121,
       "name": "card_pos",
       "kind": "lemma",
       "signature": "lemma card_pos (d : FinDist \u03b1) : 0 < Fintype.card \u03b1 := by rw [Fintype.card_pos_iff] by_contra h rw [not_nonempty_iff] at h have : \u2211 i, d.prob i = 0",
@@ -15891,7 +15891,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::infoContent": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 114,
+      "line": 132,
       "name": "infoContent",
       "kind": "def",
       "signature": "noncomputable def infoContent (d : FinDist \u03b1) (i : \u03b1) : \u211d := - Real.log (d.prob i) /",
@@ -15899,7 +15899,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::H": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 117,
+      "line": 135,
       "name": "H",
       "kind": "def",
       "signature": "noncomputable def H (d : FinDist \u03b1) : \u211d := \u2211 i, Real.negMulLog (d.prob i) /",
@@ -15907,7 +15907,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::Hb": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 120,
+      "line": 138,
       "name": "Hb",
       "kind": "def",
       "signature": "noncomputable def Hb (d : FinDist \u03b1) : \u211d := H d / Real.log 2 /",
@@ -15915,7 +15915,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::H_eq_expected_surprisal": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 125,
+      "line": 143,
       "name": "H_eq_expected_surprisal",
       "kind": "theorem",
       "signature": "theorem H_eq_expected_surprisal (d : FinDist \u03b1) : H d = \u2211 i, d.prob i * infoContent d i",
@@ -15923,7 +15923,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::H_nonneg": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 132,
+      "line": 150,
       "name": "H_nonneg",
       "kind": "theorem",
       "signature": "theorem H_nonneg (d : FinDist \u03b1) : 0 \u2264 H d := by refine Finset.sum_nonneg (fun i _ => ?_) exact Real.negMulLog_nonneg (d.nonneg i) (d.prob_le_one i) /",
@@ -15931,7 +15931,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::uniformDist": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 137,
+      "line": 155,
       "name": "uniformDist",
       "kind": "def",
       "signature": "noncomputable def uniformDist (\u03b1 : Type*) [Fintype \u03b1] [Nonempty \u03b1] : FinDist \u03b1 where prob",
@@ -15939,7 +15939,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::H_uniform_eq_log_card": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 146,
+      "line": 164,
       "name": "H_uniform_eq_log_card",
       "kind": "theorem",
       "signature": "theorem H_uniform_eq_log_card (\u03b1 : Type*) [Fintype \u03b1] [Nonempty \u03b1] : H (uniformDist \u03b1) = Real.log (Fintype.card \u03b1)",
@@ -15947,7 +15947,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::H_le_log_card": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 161,
+      "line": 179,
       "name": "H_le_log_card",
       "kind": "theorem",
       "signature": "theorem H_le_log_card (d : FinDist \u03b1) : H d \u2264 Real.log (Fintype.card \u03b1) := by have hn : 0 < Fintype.card \u03b1",
@@ -15955,7 +15955,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::uniform_maximizes_entropy": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 188,
+      "line": 206,
       "name": "uniform_maximizes_entropy",
       "kind": "theorem",
       "signature": "theorem uniform_maximizes_entropy (\u03b1 : Type*) [Fintype \u03b1] [Nonempty \u03b1] (d : FinDist \u03b1) : H d \u2264 H (uniformDist \u03b1)",
@@ -15963,7 +15963,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::Hb_nonneg": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 193,
+      "line": 211,
       "name": "Hb_nonneg",
       "kind": "theorem",
       "signature": "theorem Hb_nonneg (d : FinDist \u03b1) : 0 \u2264 Hb d := by unfold Hb exact div_nonneg (H_nonneg d) (Real.log_nonneg (by norm_num)) /",
@@ -15971,7 +15971,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::Hb_le_logb_card": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 198,
+      "line": 216,
       "name": "Hb_le_logb_card",
       "kind": "theorem",
       "signature": "theorem Hb_le_logb_card (d : FinDist \u03b1) : Hb d \u2264 Real.logb 2 (Fintype.card \u03b1) := by unfold Hb Real.logb have hlog2 : 0 < Real.log 2",
@@ -15979,7 +15979,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::fairCoin": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 207,
+      "line": 225,
       "name": "fairCoin",
       "kind": "def",
       "signature": "noncomputable def fairCoin : FinDist Bool where prob",
@@ -36289,6 +36289,46 @@
       "signature": "theorem ehrenfest (A H_op : Observable H) (\u03c8 : QuantumState H) (hevo : \u2200 t, \u2016timeEvolution H_op t \u03c8.1\u2016 = 1) (hcomm : IsSelfAdjoint (commutator A.op H_op.op)) : HasDerivAt (fun t => expectationValue A \u27e8timeEvolution H_op t \u03c8.1, hevo t\u27e9) 0 0 \u2194 expectationValue \u27e8commutator A.op H_op.op, hcomm\u27e9 \u03c8 = 0",
       "hash": "ac40dfaf618ec7ca"
     },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::timeEvolution_hasDerivAt": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 452,
+      "name": "timeEvolution_hasDerivAt",
+      "kind": "theorem",
+      "signature": "theorem timeEvolution_hasDerivAt (H_op : Observable H) (t : \u211d) : HasDerivAt (fun s : \u211d => timeEvolution H_op s) ((-Complex.I) \u2022 (timeEvolution H_op t * H_op.op)) t",
+      "hash": "add118f2fe97f373"
+    },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::hasDerivAt_clm_comp": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 474,
+      "name": "hasDerivAt_clm_comp",
+      "kind": "theorem",
+      "signature": "private theorem hasDerivAt_clm_comp {F G : Type*} [NormedAddCommGroup F] [NormedSpace \u211d F] [NormedSpace \u2102 F] [IsScalarTower \u211d \u2102 F] [NormedAddCommGroup G] [NormedSpace \u211d G] [NormedSpace \u2102 G] [IsScalarTower \u211d \u2102 G] (L : F \u2192L[\u2102] G) {g : \u211d \u2192 F} {g' : F} {t : \u211d} (hg : HasDerivAt g g' t) : HasDerivAt (fun s => L (g s)) (L g') t",
+      "hash": "32e75eb3438912c4"
+    },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::timeEvolution_hasDerivAt_apply": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 484,
+      "name": "timeEvolution_hasDerivAt_apply",
+      "kind": "theorem",
+      "signature": "theorem timeEvolution_hasDerivAt_apply (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : HasDerivAt (fun s : \u211d => timeEvolution H_op s \u03c8.1) ((-Complex.I) \u2022 (H_op.op (timeEvolution H_op t \u03c8.1))) t",
+      "hash": "6e5aaa3e9efd26bd"
+    },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::ehrenfest_general": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 507,
+      "name": "ehrenfest_general",
+      "kind": "theorem",
+      "signature": "theorem ehrenfest_general (A H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : HasDerivAt (fun s : \u211d => inner (\ud835\udd5c",
+      "hash": "00db1bc0c957887b"
+    },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::ehrenfest_general_expectation": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 543,
+      "name": "ehrenfest_general_expectation",
+      "kind": "theorem",
+      "signature": "theorem ehrenfest_general_expectation (A H_op : Observable H) (\u03c8 : QuantumState H) (hevo : \u2200 s, \u2016timeEvolution H_op s \u03c8.1\u2016 = 1) (t : \u211d) : HasDerivAt (fun s : \u211d => expectationValue A \u27e8timeEvolution H_op s \u03c8.1, hevo s\u27e9) (Complex.I * inner (\ud835\udd5c",
+      "hash": "2cbdbcf5ab892b83"
+    },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
       "line": 115,
@@ -41153,9 +41193,17 @@
       "signature": "theorem graphene_berry_phase_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "56fcf599a3ee6731"
     },
+    "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean::graphene_berry_phase_matches_derived": {
+      "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+      "line": 379,
+      "name": "graphene_berry_phase_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem graphene_berry_phase_matches_derived : Real.pi \u2208 Set.Icc (314 / 100 : \u211d) (3145 / 1000) \u2227 TestablePrediction.isConsistent (alpha",
+      "hash": "aec555c40c409369"
+    },
     "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean::graphene_no_integer_nu1": {
       "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
-      "line": 380,
+      "line": 401,
       "name": "graphene_no_integer_nu1",
       "kind": "theorem",
       "signature": "theorem graphene_no_integer_nu1 : \u00ac ((2581280745 / 100000 : \u211d) \u2208 Set.Icc (129064 / 10 : \u211d) (1290641 / 100) \u222a Set.Icc (43021 / 10 : \u211d) (430215 / 100) \u222a Set.Icc (258127 / 100 : \u211d) (258129 / 100))",
@@ -41163,7 +41211,7 @@
     },
     "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean::graphene_plateau_bands_disjoint_2_6": {
       "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
-      "line": 394,
+      "line": 415,
       "name": "graphene_plateau_bands_disjoint_2_6",
       "kind": "theorem",
       "signature": "theorem graphene_plateau_bands_disjoint_2_6 : Disjoint (Set.Icc (129064 / 10 : \u211d) (1290641 / 100)) (Set.Icc (43021 / 10 : \u211d) (430215 / 100))",
@@ -41171,7 +41219,7 @@
     },
     "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean::graphene_plateau_bands_disjoint_6_10": {
       "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
-      "line": 401,
+      "line": 422,
       "name": "graphene_plateau_bands_disjoint_6_10",
       "kind": "theorem",
       "signature": "theorem graphene_plateau_bands_disjoint_6_10 : Disjoint (Set.Icc (43021 / 10 : \u211d) (430215 / 100)) (Set.Icc (258127 / 100 : \u211d) (258129 / 100))",
@@ -41179,7 +41227,7 @@
     },
     "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean::graphene_bilayer_nu4_vs_monolayer_nu2_disjoint": {
       "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
-      "line": 415,
+      "line": 436,
       "name": "graphene_bilayer_nu4_vs_monolayer_nu2_disjoint",
       "kind": "theorem",
       "signature": "theorem graphene_bilayer_nu4_vs_monolayer_nu2_disjoint : (64532 / 10 : \u211d) \u2209 Set.Icc (129064 / 10 : \u211d) (1290641 / 100)",
@@ -41187,7 +41235,7 @@
     },
     "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean::graphene_long_chain_anomalous_qhe_bundle": {
       "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
-      "line": 463,
+      "line": 484,
       "name": "graphene_long_chain_anomalous_qhe_bundle",
       "kind": "theorem",
       "signature": "theorem graphene_long_chain_anomalous_qhe_bundle : ((graphene_rxy_nu10.value : \u211d) < graphene_rxy_nu6.value \u2227 (graphene_rxy_nu6.value : \u211d) < graphene_rxy_nu2.value) \u2227 (\u00ac ((2581280745 / 100000 : \u211d) \u2208 Set.Icc (129064 / 10 : \u211d) (1290641 / 100) \u222a Set.Icc (43021 / 10 : \u211d) (430215 / 100) \u222a Set.Icc (258127 / 100 : \u211d) (258129 / 100))) \u2227 Disjoint (Set.Icc (129064 / 10 : \u211d) (1290641 / 100)) (Set.Icc (43021 / 10 : \u211d) (430215 / 100)) \u2227 Disjoint (Set.Icc (43021 / 10 : \u211d) (430215 / 100)) (Set.Icc (258127 / 100",
@@ -41729,9 +41777,25 @@
       "signature": "theorem kerrShadowCoefficientTest_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "47ca0e02191da172"
     },
+    "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::kerr_shadow_coefficient_in_sqrt27_band": {
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+      "line": 345,
+      "name": "kerr_shadow_coefficient_in_sqrt27_band",
+      "kind": "theorem",
+      "signature": "theorem kerr_shadow_coefficient_in_sqrt27_band : Real.sqrt 27 \u2208 Set.Icc (518 / 100 : \u211d) (521 / 100)",
+      "hash": "a85e1a9c6eed24f3"
+    },
+    "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::kerr_shadow_coefficient_matches_derived": {
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+      "line": 366,
+      "name": "kerr_shadow_coefficient_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem kerr_shadow_coefficient_matches_derived : Real.sqrt 27 \u2208 Set.Icc (518 / 100 : \u211d) (521 / 100) \u2227 TestablePrediction.isConsistent (alpha",
+      "hash": "a2c51069943e641e"
+    },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::m87_hyper_diameter_falsified": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 350,
+      "line": 380,
       "name": "m87_hyper_diameter_falsified",
       "kind": "theorem",
       "signature": "theorem m87_hyper_diameter_falsified : \u00ac (eht_m87_2019_ring_diameter_uas.consistentWith (Set.Ici (100 : \u211d)))",
@@ -41739,7 +41803,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::sgr_a_over_m87_ratio_in_coincidence_band": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 369,
+      "line": 399,
       "name": "sgr_a_over_m87_ratio_in_coincidence_band",
       "kind": "theorem",
       "signature": "theorem sgr_a_over_m87_ratio_in_coincidence_band : (eht_sgr_a_2022_ring_diameter_uas.value : \u211a) / eht_m87_2019_ring_diameter_uas.value \u2208 Set.Icc ((11 : \u211a)/10) (13/10)",
@@ -41747,7 +41811,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::m87_kerr_implied_ratio_long_chain": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 428,
+      "line": 458,
       "name": "m87_kerr_implied_ratio_long_chain",
       "kind": "theorem",
       "signature": "theorem m87_kerr_implied_ratio_long_chain : ((eht_m87_2019_ring_diameter_uas.value : \u211d) + (eht_m87_2019_ring_diameter_uas.uncertainty : \u211d)) \u2264 9 * ((kerr_shadow_diameter_coefficient.value : \u211d) - (kerr_shadow_diameter_coefficient.uncertainty : \u211d))",
@@ -42841,9 +42905,33 @@
       "signature": "theorem heisenbergSQLRatioN3Test_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "43a3aaf5253adb9e"
     },
+    "PhysProof/Validation/HeisenbergMetrologyTest.lean::glmHeisenbergSqlRatio": {
+      "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+      "line": 446,
+      "name": "glmHeisenbergSqlRatio",
+      "kind": "def",
+      "signature": "noncomputable def glmHeisenbergSqlRatio (N : \u2115) : \u211d := 1 / Real.sqrt N /",
+      "hash": "4fcba116b8b77e30"
+    },
+    "PhysProof/Validation/HeisenbergMetrologyTest.lean::heisenberg_to_sql_ratio_n4_matches_derived": {
+      "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+      "line": 457,
+      "name": "heisenberg_to_sql_ratio_n4_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem heisenberg_to_sql_ratio_n4_matches_derived : glmHeisenbergSqlRatio 4 = (heisenberg_to_sql_ratio_n4.value : \u211d)",
+      "hash": "2432875f86eca56e"
+    },
+    "PhysProof/Validation/HeisenbergMetrologyTest.lean::heisenberg_to_sql_ratio_n3_matches_derived": {
+      "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+      "line": 472,
+      "name": "heisenberg_to_sql_ratio_n3_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem heisenberg_to_sql_ratio_n3_matches_derived : glmHeisenbergSqlRatio 3 \u2208 Set.Icc (5773 / 10000 : \u211d) (5775 / 10000) \u2227 TestablePrediction.isConsistent (alpha",
+      "hash": "bcfe4337dfce14c0"
+    },
     "PhysProof/Validation/HeisenbergMetrologyTest.lean::nagataVisibilityTest_consistent": {
       "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
-      "line": 436,
+      "line": 485,
       "name": "nagataVisibilityTest_consistent",
       "kind": "theorem",
       "signature": "theorem nagataVisibilityTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -42851,7 +42939,7 @@
     },
     "PhysProof/Validation/HeisenbergMetrologyTest.lean::nagataSensitivityTest_consistent": {
       "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
-      "line": 443,
+      "line": 492,
       "name": "nagataSensitivityTest_consistent",
       "kind": "theorem",
       "signature": "theorem nagataSensitivityTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -42859,7 +42947,7 @@
     },
     "PhysProof/Validation/HeisenbergMetrologyTest.lean::nagata_strictly_above_sql": {
       "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
-      "line": 455,
+      "line": 504,
       "name": "nagata_strictly_above_sql",
       "kind": "theorem",
       "signature": "theorem nagata_strictly_above_sql : (1 : \u211d) < (nagata_phase_sensitivity_multiple.value : \u211d) - nagata_phase_sensitivity_multiple.uncertainty",
@@ -42867,7 +42955,7 @@
     },
     "PhysProof/Validation/HeisenbergMetrologyTest.lean::nagata_strictly_below_heisenberg": {
       "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
-      "line": 465,
+      "line": 514,
       "name": "nagata_strictly_below_heisenberg",
       "kind": "theorem",
       "signature": "theorem nagata_strictly_below_heisenberg : (nagata_phase_sensitivity_multiple.value : \u211d) + nagata_phase_sensitivity_multiple.uncertainty < 2",
@@ -42875,7 +42963,7 @@
     },
     "PhysProof/Validation/HeisenbergMetrologyTest.lean::nagata_visibility_above_threshold": {
       "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
-      "line": 475,
+      "line": 524,
       "name": "nagata_visibility_above_threshold",
       "kind": "theorem",
       "signature": "theorem nagata_visibility_above_threshold : (7071 / 10000 : \u211d) \u2264 (nagata_four_photon_visibility.value : \u211d) - nagata_four_photon_visibility.uncertainty",
@@ -42883,7 +42971,7 @@
     },
     "PhysProof/Validation/HeisenbergMetrologyTest.lean::supra_heisenberg_falsified": {
       "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
-      "line": 490,
+      "line": 539,
       "name": "supra_heisenberg_falsified",
       "kind": "theorem",
       "signature": "theorem supra_heisenberg_falsified : \u00ac (nagata_phase_sensitivity_multiple.consistentWith (Set.Ici (4 : \u211d)))",
@@ -42891,7 +42979,7 @@
     },
     "PhysProof/Validation/HeisenbergMetrologyTest.lean::perfect_visibility_falsified": {
       "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
-      "line": 510,
+      "line": 559,
       "name": "perfect_visibility_falsified",
       "kind": "theorem",
       "signature": "theorem perfect_visibility_falsified : \u00ac (nagata_four_photon_visibility.consistentWith (Set.Ici (99 / 100 : \u211d)))",
@@ -42899,7 +42987,7 @@
     },
     "PhysProof/Validation/HeisenbergMetrologyTest.lean::nagata_long_chain_quantum_metrology_1sigma_rectangle": {
       "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
-      "line": 592,
+      "line": 641,
       "name": "nagata_long_chain_quantum_metrology_1sigma_rectangle",
       "kind": "theorem",
       "signature": "theorem nagata_long_chain_quantum_metrology_1sigma_rectangle : (1 : \u211d) < (nagata_phase_sensitivity_multiple.value : \u211d) - (nagata_phase_sensitivity_multiple.uncertainty : \u211d) \u2227 (nagata_phase_sensitivity_multiple.value : \u211d) + (nagata_phase_sensitivity_multiple.uncertainty : \u211d) < 2 \u2227 (7071 / 10000 : \u211d) \u2264 (nagata_four_photon_visibility.value : \u211d) - (nagata_four_photon_visibility.uncertainty : \u211d) \u2227 (heisenberg_to_sql_ratio_n4.value : \u211d) = 5 / 10",
@@ -43001,9 +43089,25 @@
       "signature": "theorem szilardCeilingTest_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "df8084a54a1691ec"
     },
+    "PhysProof/Validation/InformationEngineTest.lean::szilard_ceiling_in_ln2_band": {
+      "file": "PhysProof/Validation/InformationEngineTest.lean",
+      "line": 330,
+      "name": "szilard_ceiling_in_ln2_band",
+      "kind": "theorem",
+      "signature": "theorem szilard_ceiling_in_ln2_band : Real.log 2 \u2208 Set.Icc (692 / 1000 : \u211d) (694 / 1000)",
+      "hash": "0f4b9c5b4aa05526"
+    },
+    "PhysProof/Validation/InformationEngineTest.lean::szilard_ceiling_matches_derived": {
+      "file": "PhysProof/Validation/InformationEngineTest.lean",
+      "line": 349,
+      "name": "szilard_ceiling_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem szilard_ceiling_matches_derived : Real.log 2 \u2208 Set.Icc (692 / 1000 : \u211d) (694 / 1000) \u2227 TestablePrediction.isConsistent (alpha",
+      "hash": "c3815092a640474d"
+    },
     "PhysProof/Validation/InformationEngineTest.lean::toyabe_trans_szilard_extraction_falsified": {
       "file": "PhysProof/Validation/InformationEngineTest.lean",
-      "line": 337,
+      "line": 364,
       "name": "toyabe_trans_szilard_extraction_falsified",
       "kind": "theorem",
       "signature": "theorem toyabe_trans_szilard_extraction_falsified : \u00ac (toyabe_info_engine_work_ratio.consistentWith (Set.Ici (8/10 : \u211d)))",
@@ -43011,7 +43115,7 @@
     },
     "PhysProof/Validation/InformationEngineTest.lean::toyabe_koski_in_experimental_demon_band": {
       "file": "PhysProof/Validation/InformationEngineTest.lean",
-      "line": 356,
+      "line": 383,
       "name": "toyabe_koski_in_experimental_demon_band",
       "kind": "theorem",
       "signature": "theorem toyabe_koski_in_experimental_demon_band : toyabe_info_engine_work_ratio.value \u2208 Set.Icc ((2 : \u211a)/10) (5/10) \u2227 koski_set_demon_work_ratio.value \u2208 Set.Icc ((2 : \u211a)/10) (5/10)",
@@ -43019,7 +43123,7 @@
     },
     "PhysProof/Validation/InformationEngineTest.lean::toyabe_long_chain_via_szilard_ceiling": {
       "file": "PhysProof/Validation/InformationEngineTest.lean",
-      "line": 417,
+      "line": 444,
       "name": "toyabe_long_chain_via_szilard_ceiling",
       "kind": "theorem",
       "signature": "theorem toyabe_long_chain_via_szilard_ceiling : (toyabe_info_engine_work_ratio.value : \u211d) + (toyabe_info_engine_work_ratio.uncertainty : \u211d) + (37 / 100) \u2264 (szilard_theoretical_ceiling.value : \u211d) - (szilard_theoretical_ceiling.uncertainty : \u211d)",
@@ -45846,12 +45950,20 @@
       "line": 251,
       "name": "bd_2d_chain_action_value",
       "kind": "theorem",
-      "signature": "theorem bd_2d_chain_action_value : (bd_2d_chain_action.value : \u211d) = 6 := by simp [bd_2d_chain_action] /-! ## TestablePrediction instances Each measurement is paired with a sanity theoretical bound that contains the exact value. Consistency is a `norm_num` computation. -/ inductive BD2DCoeffC0Test : Type inductive BD2DCoeffC1Test : Type inductive BD2DCoeffC2Test : Type inductive BD2DChainActionTest : Type /",
-      "hash": "e0e1e06b0d974e7e"
+      "signature": "theorem bd_2d_chain_action_value : (bd_2d_chain_action.value : \u211d) = 6 := by simp [bd_2d_chain_action] /",
+      "hash": "1f7647503d8bb7da"
+    },
+    "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean::bd_2d_chain_action_matches_derived": {
+      "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+      "line": 269,
+      "name": "bd_2d_chain_action_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem bd_2d_chain_action_matches_derived : \u2203 (C : Type) (_inst1 : CausalSet C) (_inst2 : DecidableEq C) (_inst3 : Fintype C) (_inst4 : DecidableLE C), @benincasaDowkerAction C _inst1 _inst2 _inst3 _inst4 2 2 = (bd_2d_chain_action.value : \u211d)",
+      "hash": "22eb4d2aea22e01d"
     },
     "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean::bd2DCoeffC0Test_consistent": {
       "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
-      "line": 286,
+      "line": 309,
       "name": "bd2DCoeffC0Test_consistent",
       "kind": "theorem",
       "signature": "theorem bd2DCoeffC0Test_consistent : TestablePrediction.isConsistent (alpha",
@@ -45859,7 +45971,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean::bd2DCoeffC1Test_consistent": {
       "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
-      "line": 292,
+      "line": 315,
       "name": "bd2DCoeffC1Test_consistent",
       "kind": "theorem",
       "signature": "theorem bd2DCoeffC1Test_consistent : TestablePrediction.isConsistent (alpha",
@@ -45867,7 +45979,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean::bd2DCoeffC2Test_consistent": {
       "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
-      "line": 298,
+      "line": 321,
       "name": "bd2DCoeffC2Test_consistent",
       "kind": "theorem",
       "signature": "theorem bd2DCoeffC2Test_consistent : TestablePrediction.isConsistent (alpha",
@@ -45875,7 +45987,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean::bd2DChainActionTest_consistent": {
       "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
-      "line": 304,
+      "line": 327,
       "name": "bd2DChainActionTest_consistent",
       "kind": "theorem",
       "signature": "theorem bd2DChainActionTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -45883,7 +45995,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean::bd_chain_example_value_matches_measurement": {
       "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
-      "line": 314,
+      "line": 337,
       "name": "bd_chain_example_value_matches_measurement",
       "kind": "theorem",
       "signature": "theorem bd_chain_example_value_matches_measurement : bd_2d_chain_action.value = (6 : \u211a)",

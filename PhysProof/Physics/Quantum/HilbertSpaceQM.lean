@@ -425,6 +425,134 @@ theorem ehrenfest (A H_op : Observable H) (ψ : QuantumState H)
     rw [hconst]
     exact hasDerivAt_const _ _
 
+/-! ### General Ehrenfest theorem (non-degenerate)
+
+The `ehrenfest` lemma above is, by construction, degenerate: its hypothesis
+`IsSelfAdjoint (commutator A.op H_op.op)` forces `[A, H] = 0` (the commutator of
+two bounded self-adjoint operators is skew-adjoint, and an operator that is both
+self- and skew-adjoint vanishes), so it only ever speaks about the static case
+`d⟨A⟩/dt = 0`.  The results below carry the genuinely *nonzero* right-hand side
+and assume nothing about the commutator: they are the honest general Ehrenfest
+theorem `d⟨A⟩/dt = (i/ℏ)⟨[H, A]⟩`, the operator-level Schrödinger equation it
+rests on, and the expectation-value (real) corollary.  Units: `ℏ = 1`.
+-/
+
+-- The ℝ-module structure on `H` and on the operator algebra is global
+-- (`NormedSpace.complexToReal`), but the ℝ-over-ℂ scalar-tower compatibility is not a
+-- global instance; supply it (true by construction — `r •_ℝ x = (algebraMap ℝ ℂ r) •_ℂ x`).
+private instance : IsScalarTower ℝ ℂ H := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
+private instance : IsScalarTower ℝ ℂ (H →L[ℂ] H) :=
+  IsScalarTower.of_algebraMap_smul fun _ _ => rfl
+
+/-- **Propagator Schrödinger equation.**  The time-evolution operator solves the
+operator-valued ODE `dU/dt = -i · U(t) · H` (equivalently `-i · H · U(t)`, since
+`U(t)` commutes with its generator).  Proved by the chain rule on
+`U(t) = exp((-i·t) • H)`: the operator-exponential derivative
+`hasDerivAt_exp_smul_const` composed with `t ↦ -i·t`. -/
+theorem timeEvolution_hasDerivAt (H_op : Observable H) (t : ℝ) :
+    HasDerivAt (fun s : ℝ => timeEvolution H_op s)
+      ((-Complex.I) • (timeEvolution H_op t * H_op.op)) t := by
+  -- reparametrise `U(s) = exp((-i·s)•H) = exp(s • B)` with real `s` and `B = (-i)•H`,
+  -- so the real-scalar operator-exponential derivative applies directly.
+  have hsmul : ∀ s : ℝ,
+      (-Complex.I * (↑s : ℂ)) • H_op.op = s • ((-Complex.I) • H_op.op) := fun s => by
+    rw [← smul_assoc, Complex.real_smul, mul_comm]
+  have hexp : NormedSpace.exp (t • ((-Complex.I) • H_op.op)) = timeEvolution H_op t := by
+    rw [timeEvolution, hsmul t]
+  have key : (fun s : ℝ => timeEvolution H_op s)
+      = fun s : ℝ => NormedSpace.exp (s • ((-Complex.I) • H_op.op)) := by
+    funext s; rw [timeEvolution, hsmul s]
+  rw [key, show ((-Complex.I) • (timeEvolution H_op t * H_op.op))
+      = NormedSpace.exp (t • ((-Complex.I) • H_op.op)) * ((-Complex.I) • H_op.op) from by
+        rw [hexp, mul_smul_comm]]
+  exact hasDerivAt_exp_smul_const ((-Complex.I) • H_op.op) t
+
+/-- Apply a (ℂ-linear) bounded operator `L` to a real-parametrised differentiable
+curve: `d/dt L(g t) = L(g'(t))`.  The operator is ℂ-linear while the curve is
+differentiated over ℝ, so we `restrictScalars ℝ` the operator to an ℝ-linear map (which
+`HasDerivAt.clm_apply` accepts — it needs the operator over the *derivative* field ℝ). -/
+private theorem hasDerivAt_clm_comp {F G : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [NormedSpace ℂ F] [IsScalarTower ℝ ℂ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedSpace ℂ G] [IsScalarTower ℝ ℂ G]
+    (L : F →L[ℂ] G) {g : ℝ → F} {g' : F} {t : ℝ} (hg : HasDerivAt g g' t) :
+    HasDerivAt (fun s => L (g s)) (L g') t := by
+  have h := (hasDerivAt_const t (L.restrictScalars ℝ)).clm_apply hg
+  simpa using h
+
+/-- `dU/dt` evaluated on a fixed state: `d/dt (U(t)ψ) = -i · H · (U(t)ψ)`.  This is
+the Schrödinger equation `iℏ ∂ₜψ = Hψ` for the evolved state. -/
+theorem timeEvolution_hasDerivAt_apply (H_op : Observable H) (ψ : QuantumState H) (t : ℝ) :
+    HasDerivAt (fun s : ℝ => timeEvolution H_op s ψ.1)
+      ((-Complex.I) • (H_op.op (timeEvolution H_op t ψ.1))) t := by
+  -- `U(t)` commutes with its generator `H`, so `U(t)(Hψ) = H(U(t)ψ)`.
+  have hC : Commute (timeEvolution H_op t) H_op.op := by
+    change Commute (NormedSpace.exp ((-Complex.I * (↑t : ℂ)) • H_op.op)) H_op.op
+    exact ((Commute.refl H_op.op).smul_left (-Complex.I * (↑t : ℂ))).exp_left
+  have hcomm_U : timeEvolution H_op t (H_op.op ψ.1) = H_op.op (timeEvolution H_op t ψ.1) := by
+    simpa [ContinuousLinearMap.mul_apply] using congr_fun (congr_arg DFunLike.coe hC.eq) ψ.1
+  -- differentiate the operator curve, then evaluate at `ψ` via the application CLM
+  have h0 := hasDerivAt_clm_comp (ContinuousLinearMap.apply ℂ H ψ.1)
+    (timeEvolution_hasDerivAt H_op t)
+  simp only [ContinuousLinearMap.apply_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.mul_apply] at h0
+  rwa [hcomm_U] at h0
+
+/-- **Ehrenfest's theorem (general, non-degenerate form).**  For a bounded
+self-adjoint Hamiltonian `H` and bounded observable `A`, the expectation value
+in the Schrödinger-evolved state `ψ(t) = U(t)ψ` obeys
+`d/dt ⟪ψ(t), A ψ(t)⟫ = i · ⟪ψ(t), [H, A] ψ(t)⟫`  (`ℏ = 1`).
+No assumption is made on `[A, H]`; the right-hand side is genuinely nonzero
+whenever `A` fails to commute with `H`.  This is the live derivative law the
+degenerate `ehrenfest` above could not state. -/
+theorem ehrenfest_general (A H_op : Observable H) (ψ : QuantumState H) (t : ℝ) :
+    HasDerivAt
+      (fun s : ℝ => inner (𝕜 := ℂ) (timeEvolution H_op s ψ.1) (A.op (timeEvolution H_op s ψ.1)))
+      (Complex.I * inner (𝕜 := ℂ) (timeEvolution H_op t ψ.1)
+        (commutator H_op.op A.op (timeEvolution H_op t ψ.1))) t := by
+  have h_adjH : ContinuousLinearMap.adjoint H_op.op = H_op.op := by
+    rw [← ContinuousLinearMap.star_eq_adjoint]; exact H_op.isSelfAdj
+  -- the two component curves `s ↦ U(s)ψ` and `s ↦ A(U(s)ψ)`, and their derivatives
+  have hf : HasDerivAt (fun s : ℝ => timeEvolution H_op s ψ.1)
+      ((-Complex.I) • (H_op.op (timeEvolution H_op t ψ.1))) t :=
+    timeEvolution_hasDerivAt_apply H_op ψ t
+  have hAf : HasDerivAt (fun s : ℝ => A.op (timeEvolution H_op s ψ.1))
+      (A.op ((-Complex.I) • (H_op.op (timeEvolution H_op t ψ.1)))) t :=
+    hasDerivAt_clm_comp A.op hf
+  -- the derivative produced by the product rule equals `i⟪ψ(t), [H,A]ψ(t)⟫`
+  have key : Complex.I * inner (𝕜 := ℂ) (timeEvolution H_op t ψ.1)
+        (commutator H_op.op A.op (timeEvolution H_op t ψ.1))
+      = inner (𝕜 := ℂ) (timeEvolution H_op t ψ.1)
+          (A.op ((-Complex.I) • (H_op.op (timeEvolution H_op t ψ.1))))
+        + inner (𝕜 := ℂ) ((-Complex.I) • (H_op.op (timeEvolution H_op t ψ.1)))
+          (A.op (timeEvolution H_op t ψ.1)) := by
+    set U := timeEvolution H_op t ψ.1
+    have hcomm_apply : commutator H_op.op A.op U = H_op.op (A.op U) - A.op (H_op.op U) := by
+      simp only [commutator, ContinuousLinearMap.sub_apply, ContinuousLinearMap.mul_apply]
+    have hHA : inner (𝕜 := ℂ) (H_op.op U) (A.op U) = inner (𝕜 := ℂ) U (H_op.op (A.op U)) := by
+      have h := ContinuousLinearMap.adjoint_inner_left H_op.op (A.op U) U
+      rwa [h_adjH] at h
+    rw [hcomm_apply, inner_sub_right, map_smul, inner_smul_right, inner_smul_left, hHA]
+    simp only [map_neg, Complex.conj_I, neg_neg]
+    ring
+  rw [key]
+  exact hf.inner ℂ hAf
+
+/-- The real expectation-value form of Ehrenfest: `d/dt ⟨A⟩_{ψ(t)} = Re(i⟪ψ(t),[H,A]ψ(t)⟫)`.
+Obtained from `ehrenfest_general` by composing with the (ℝ-linear) real-part map.
+Since `[H, A]` is skew-adjoint, the right-hand side is a real number. -/
+theorem ehrenfest_general_expectation (A H_op : Observable H) (ψ : QuantumState H)
+    (hevo : ∀ s, ‖timeEvolution H_op s ψ.1‖ = 1) (t : ℝ) :
+    HasDerivAt (fun s : ℝ => expectationValue A ⟨timeEvolution H_op s ψ.1, hevo s⟩)
+      (Complex.I * inner (𝕜 := ℂ) (timeEvolution H_op t ψ.1)
+        (commutator H_op.op A.op (timeEvolution H_op t ψ.1))).re t := by
+  have h := (hasDerivAt_const t Complex.reCLM).clm_apply (ehrenfest_general A H_op ψ t)
+  simpa [expectationValue, Complex.reCLM_apply] using h
+
+-- The general Ehrenfest law has the genuine commutator RHS, unlike the degenerate
+-- `ehrenfest` whose hypothesis forces `[A, H] = 0` (so its RHS is always `0`).
+#check @ehrenfest_general
+#check @ehrenfest_general_expectation
+
 end PhysProof
 
 -- ============================================================
@@ -433,5 +561,9 @@ namespace PhysProof
 assert_no_sorry timeEvolution_unitary
 assert_no_sorry uncertainty_principle
 assert_no_sorry ehrenfest
+assert_no_sorry timeEvolution_hasDerivAt
+assert_no_sorry timeEvolution_hasDerivAt_apply
+assert_no_sorry ehrenfest_general
+assert_no_sorry ehrenfest_general_expectation
 end PhysProof
 -- ============================================================

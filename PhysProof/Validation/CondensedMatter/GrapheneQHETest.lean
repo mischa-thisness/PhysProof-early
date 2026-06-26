@@ -362,6 +362,27 @@ theorem graphene_berry_phase_consistent :
   rw [Measurement.consistentWith_Icc_iff]
   refine ⟨?_, ?_⟩ <;> simp [graphene_berry_phase] <;> norm_num
 
+/-- **Asserted → derived: the theoretical band provably contains the constant π.**
+    The graphene Dirac-point Berry-phase node's theoretical band `[3.14, 3.145]` is
+    upgraded from a hand-typed rational interval to a theorem: the mathematical
+    constant `π` lies inside it (`Real.pi_gt_d2` gives `3.14 < π`; `Real.pi_lt_d4`
+    gives `π < 3.1416 < 3.145`), and the measured Shubnikov–de Haas phase shift
+    `3.14159 ± 0.001` is consistent with the same band.
+
+    Honest scope: this certifies the *constant* `π` sits in the asserted band — the
+    witness-depth idiom shared with `bcs_gap_ratio_matches_derived` and the
+    Mandelstam–Tamm constant wiring. It does NOT prove the *physical* claim that a
+    monolayer-graphene Dirac point carries Berry phase exactly `π`; that is the
+    Bloch-bundle holonomy over the Brillouin zone (a Berry-connection geometry layer
+    not built in-repo). The physics enters as the cited theoretical prediction; the
+    number `π` is what is here derived-in-band. -/
+theorem graphene_berry_phase_matches_derived :
+    Real.pi ∈ Set.Icc (314 / 100 : ℝ) (3145 / 1000) ∧
+      TestablePrediction.isConsistent (alpha := GrapheneBerryPhaseTest) := by
+  refine ⟨?_, graphene_berry_phase_consistent⟩
+  rw [Set.mem_Icc]
+  exact ⟨by linarith [Real.pi_gt_d2], by linarith [Real.pi_lt_d4]⟩
+
 /-! ## Falsifiers -/
 
 /-- **No ν = 1 plateau in monolayer graphene.**

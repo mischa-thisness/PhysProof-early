@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-23T17:29:04-06:00 -->
+<!-- Last updated: 2026-06-26T08:38:25-06:00 -->
 
 ## Current Project State
 
@@ -349,13 +349,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       694 sessions
+       696 sessions
 
 ### Next Priority
-- **Pick one multi-session brick and commit to it as a build** (s692–s694 carry-forward):
-  the general bounded-operator **Ehrenfest** brick (toward MT-from-Robertson, needs general
-  Ehrenfest + a fidelity ODE) or the **Casimir ζ-seed** `riemannZeta (-3) = -1/120` → mode-sum.
-  Both were re-priced honest-multi-session at s692; do *not* one-shot them.
-- **Optional F2 polish:** strengthen `mermin_lhv_le_two` / the CHSH side to the full *averaged*
-  inequality with a measure-theoretic LHV model (mirroring `BellTheorem.chsh_inequality`), and
+- **MT-from-Robertson, remaining bricks** (re-priced): the Ehrenfest half is now
+  *done*. The remaining half is (i) a survival-probability cos-lower-bound and (ii)
+  an arcsin integration over `d⟨A⟩/dt`. Still multi-session; do not one-shot.
+- **Alternative substrate brick:** the Casimir ζ-seed `riemannZeta(-3) = +1/120`
+  (sign reconfirmed this session — pass-9's `−1/120` was wrong;
+  `riemannZeta_neg_nat_eq_bernoulli'` + `bernoulli'_four` give `+1/120`). It is a
+  clean 1-session Mathlib wire but **backs no node** (the Casimir node validates a
 - …(truncated — see latest journal)

@@ -1,0 +1,69 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 695 — the constant-in-band sweep. Five validation node-bounds, each drawn as a horizontal band (an asserted rational interval) with the governing mathematical constant proved to sit inside it as a solid green dot. Row one: the graphene Dirac-point Berry phase, band three-point-one-four to three-point-one-four-five, constant pi. Row two: the black-hole shadow coefficient, band five-point-one-eight to five-point-two-one, constant root twenty-seven. Row three: the Szilard engine work ceiling, band zero-point-six-nine-two to zero-point-six-nine-four, constant natural-log-two. Row four: the Heisenberg-to-SQL metrology ratio, the GLM one-over-root-N law evaluated at four photons equals one half exactly. Row five: the Benincasa-Dowker two-chain causal-set action, the literal six now wired to the kernel computation, exact. Each band membership is axiom-clean and load-bearing: a deliberately-tightened false band fails to typecheck. The physics behind each constant stays cited, not derived; only the number becomes a theorem.">
+  <defs>
+    <style>
+      text { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+      .title { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 11px; fill: #64748b; }
+      .lab { font-size: 12.5px; font-weight: 600; fill: #1e293b; }
+      .val { font-size: 11px; fill: #475569; }
+      .foot { font-size: 10.5px; fill: #64748b; }
+    </style>
+    <linearGradient id="bandg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#dcfce7"/>
+      <stop offset="1" stop-color="#bbf7d0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="300" fill="#f8fafc"/>
+  <text x="34" y="38" class="title">Session 695 — the constant-in-band sweep</text>
+  <text x="34" y="56" class="sub">5 validation bounds: asserted interval → theorem "the band provably contains the constant"  ·  axiom-clean  ·  load-bearing</text>
+
+  <!-- Row template: label | band rect with end-ticks | green constant dot | value -->
+  <!-- Row 1: graphene Berry phase = pi -->
+  <text x="34" y="92" class="lab">Graphene Berry phase</text>
+  <rect x="300" y="80" width="300" height="16" rx="3" fill="url(#bandg)" stroke="#86efac"/>
+  <line x1="300" y1="76" x2="300" y2="100" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="600" y1="76" x2="600" y2="100" stroke="#94a3b8" stroke-width="1"/>
+  <circle cx="408" cy="88" r="5.5" fill="#16a34a"/>
+  <text x="300" y="113" class="val">3.14</text>
+  <text x="572" y="113" class="val">3.145</text>
+  <text x="620" y="92" class="lab" fill="#15803d">π = 3.14159…</text>
+
+  <!-- Row 2: shadow = root 27 -->
+  <text x="34" y="135" class="lab">BH shadow coeff.</text>
+  <rect x="300" y="123" width="300" height="16" rx="3" fill="url(#bandg)" stroke="#86efac"/>
+  <line x1="300" y1="119" x2="300" y2="143" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="600" y1="119" x2="600" y2="143" stroke="#94a3b8" stroke-width="1"/>
+  <circle cx="461" cy="131" r="5.5" fill="#16a34a"/>
+  <text x="300" y="156" class="val">5.18</text>
+  <text x="578" y="156" class="val">5.21</text>
+  <text x="620" y="135" class="lab" fill="#15803d">√27 = 5.196…</text>
+
+  <!-- Row 3: Szilard = ln 2 -->
+  <text x="34" y="178" class="lab">Szilard ceiling</text>
+  <rect x="300" y="166" width="300" height="16" rx="3" fill="url(#bandg)" stroke="#86efac"/>
+  <line x1="300" y1="162" x2="300" y2="186" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="600" y1="162" x2="600" y2="186" stroke="#94a3b8" stroke-width="1"/>
+  <circle cx="470" cy="174" r="5.5" fill="#16a34a"/>
+  <text x="300" y="199" class="val">0.692</text>
+  <text x="572" y="199" class="val">0.694</text>
+  <text x="620" y="178" class="lab" fill="#15803d">ln 2 = 0.6931…</text>
+
+  <!-- Row 4: Heisenberg = 1/root N (exact) -->
+  <text x="34" y="221" class="lab">Heisenberg/SQL ratio</text>
+  <rect x="300" y="209" width="300" height="16" rx="3" fill="url(#bandg)" stroke="#86efac"/>
+  <line x1="450" y1="205" x2="450" y2="229" stroke="#16a34a" stroke-width="2"/>
+  <circle cx="450" cy="217" r="5.5" fill="#16a34a"/>
+  <text x="620" y="221" class="lab" fill="#15803d">1/√4 = 1/2  (exact, +N=3 band)</text>
+  <text x="300" y="242" class="val">GLM √N law as an in-repo object: glmHeisenbergSqlRatio N := 1/√N</text>
+
+  <!-- Row 5: BD action = 6 (exact, wired to computation) -->
+  <text x="34" y="264" class="lab">BD 2-chain action</text>
+  <rect x="300" y="252" width="300" height="16" rx="3" fill="url(#bandg)" stroke="#86efac"/>
+  <line x1="450" y1="248" x2="450" y2="272" stroke="#16a34a" stroke-width="2"/>
+  <circle cx="450" cy="260" r="5.5" fill="#16a34a"/>
+  <text x="620" y="264" class="lab" fill="#15803d">6 = benincasaDowkerAction (exact)</text>
+  <text x="300" y="285" class="val">literal 6 wired to bdAction_2d_chain_example (was 6 = 6)</text>
+
+  <text x="34" y="285" class="foot">full build 8620 jobs · [propext, Choice, Quot.sound] · physics stays cited, only the number becomes a theorem</text>
+</svg>

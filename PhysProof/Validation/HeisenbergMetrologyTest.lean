@@ -433,6 +433,55 @@ theorem heisenbergSQLRatioN3Test_consistent :
   rw [Measurement.consistentWith_Icc_iff]
   refine ⟨?_, ?_⟩ <;> simp [heisenberg_to_sql_ratio_n3] <;> norm_num
 
+/-! ## The GLM √N law, as a derived object
+
+    The Giovannetti–Lloyd–Maccone (2004) result is that entanglement-enhanced
+    interferometry reaches the *Heisenberg limit* `Δφ_HL ∝ 1/N`, a factor `√N`
+    sharper than the *standard quantum limit* `Δφ_SQL ∝ 1/√N`. The ratio of the two
+    scaling laws is therefore `Δφ_HL / Δφ_SQL = 1/√N`. We package that law as a Lean
+    definition so the asserted node literals become the law *evaluated*, not free
+    numbers. -/
+
+/-- The GLM Heisenberg-to-SQL precision ratio `1/√N` (dimensionless). -/
+noncomputable def glmHeisenbergSqlRatio (N : ℕ) : ℝ := 1 / Real.sqrt N
+
+/-- **Asserted → derived (N = 4, exact).** The benchmark literal `1/2` for the
+    Heisenberg-to-SQL ratio at `N = 4` photons IS the GLM `√N` law evaluated at
+    `N = 4`: `1/√4 = 1/2` exactly (`√4 = 2`). This upgrades
+    `heisenberg_to_sql_ratio_n4_value` (which only restated the literal) to a wiring
+    against the named scaling law `glmHeisenbergSqlRatio`.
+
+    Honest scope: derives the dimensionless *ratio value* from the `√N` law; it does
+    NOT prove the GLM Heisenberg-limit inequality `Δφ_HL ≥ 1/N` itself (the
+    entanglement-enhanced metrology bound enters as the cited premise). -/
+theorem heisenberg_to_sql_ratio_n4_matches_derived :
+    glmHeisenbergSqlRatio 4 = (heisenberg_to_sql_ratio_n4.value : ℝ) := by
+  rw [heisenberg_to_sql_ratio_n4_value]
+  simp only [glmHeisenbergSqlRatio, Nat.cast_ofNat]
+  rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+  norm_num
+
+/-- **Asserted → derived (N = 3, band).** The benchmark band `[0.5773, 0.5775]` for
+    the Heisenberg-to-SQL ratio at `N = 3` photons brackets the GLM `√N` law evaluated
+    at `N = 3`: `1/√3 ≈ 0.57735` (`glmHeisenbergSqlRatio 3`), and the literal is
+    consistent with the same band. The `√3` bound is hand-rolled from
+    `(1.7320)² = 2.999824 ≤ 3 < 3.00017… = (1.7321)²`.
+
+    Honest scope: same as the `N = 4` wiring — derives the ratio *value* from the law,
+    not the GLM inequality. -/
+theorem heisenberg_to_sql_ratio_n3_matches_derived :
+    glmHeisenbergSqlRatio 3 ∈ Set.Icc (5773 / 10000 : ℝ) (5775 / 10000) ∧
+      TestablePrediction.isConsistent (alpha := HeisenbergSQLRatioN3Test) := by
+  refine ⟨?_, heisenbergSQLRatioN3Test_consistent⟩
+  have hs : (0 : ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
+  have h_lo : (17320 / 10000 : ℝ) ≤ Real.sqrt 3 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h_hi : Real.sqrt 3 ≤ (17321 / 10000 : ℝ) :=
+    le_of_lt ((Real.sqrt_lt' (by norm_num)).mpr (by norm_num))
+  simp only [glmHeisenbergSqlRatio, Nat.cast_ofNat, Set.mem_Icc]
+  constructor
+  · rw [le_div_iff₀ hs]; linarith [h_hi]
+  · rw [div_le_iff₀ hs]; linarith [h_lo]
+
 theorem nagataVisibilityTest_consistent :
     TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
   change nagata_four_photon_visibility.consistentWith

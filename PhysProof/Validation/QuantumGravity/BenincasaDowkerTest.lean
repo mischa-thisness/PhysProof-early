@@ -251,6 +251,29 @@ theorem bd_2d_coeff_c2_value : (bd_2d_coeff_c2.value : ℝ) = 8 := by
 theorem bd_2d_chain_action_value : (bd_2d_chain_action.value : ℝ) = 6 := by
   simp [bd_2d_chain_action]
 
+/-- **Asserted → derived (the missing part-5 cross-reference for the action value).**
+    The benchmark literal `6` for the 2-chain BD action is the value *derived* by
+    the kernel computation `bdAction_2d_chain_example`, not a hand-entered number:
+    there exists a concrete 2-element causal set whose 2D Benincasa–Dowker action
+    `S_BD(C, d = 2, maxK = 2)` equals `bd_2d_chain_action.value`. The coefficient
+    nodes already cite `bdCoefficient2d` (`bd_2d_coeff_c{0,1,2}_matches`); this links
+    the *action value itself* to the proved theorem, upgrading
+    `bd_2d_chain_action_value` (which only restated the literal `6 = 6`) to a
+    genuine witness-depth wiring. The `6` is load-bearing: flipping the literal
+    breaks the rewrite against `bdAction_2d_chain_example`'s `= 6`.
+
+    Honest scope: this is the *minimal 2-element chain in d = 2* (the
+    `bdAction_2d_chain_example` instance); the general continuum limit
+    `bdAction_continuum_limit` is a separate (axiom-backed) statement, not claimed
+    here. -/
+theorem bd_2d_chain_action_matches_derived :
+    ∃ (C : Type) (_inst1 : CausalSet C) (_inst2 : DecidableEq C)
+      (_inst3 : Fintype C) (_inst4 : DecidableLE C),
+      @benincasaDowkerAction C _inst1 _inst2 _inst3 _inst4 2 2
+        = (bd_2d_chain_action.value : ℝ) := by
+  rw [bd_2d_chain_action_value]
+  exact bdAction_2d_chain_example
+
 /-! ## TestablePrediction instances
 
     Each measurement is paired with a sanity theoretical bound that contains
