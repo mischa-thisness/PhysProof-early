@@ -645,8 +645,8 @@ at `x = ψ.1`) equals `‖Hx‖` for every `t` — the evolved state traverses H
 space at a *constant* rate `‖Hx‖ = √⟨H²⟩` (the phase-inclusive speed).  The canonical
 Anandan–Aharonov **projective** speed is `ΔE = ‖(H − ⟨H⟩)x‖` (this file's `stdDev`,
 via `stdDev_eq_norm_shifted`) — the same identity applied to the mean-shifted
-Hamiltonian `H − ⟨H⟩`; that `ΔE` corollary is the next brick toward the speed
-limit. -/
+Hamiltonian `H − ⟨H⟩`; that `ΔE` corollary is `timeEvolution_projective_speed`
+below (s698). -/
 theorem timeEvolution_speed (H_op : Observable H) (x : H) (t : ℝ) :
     ‖(-Complex.I) • (H_op.op (timeEvolution H_op t x))‖ = ‖H_op.op x‖ := by
   have hcomm : H_op.op (timeEvolution H_op t x)

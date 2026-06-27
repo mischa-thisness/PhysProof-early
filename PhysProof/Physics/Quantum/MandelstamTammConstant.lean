@@ -41,10 +41,14 @@ built in `PhysProof/Physics/Quantum/HilbertSpaceQM.lean`: (i) the general Ehrenf
 bridge `d⟨A⟩/dt = i⟨[H,A]⟩` is `ehrenfest_general` (s696) — the in-repo `ehrenfest`
 only covered the commuting case `[A,H]=0`; (ii) the survival amplitude
 `A(t) = ⟪ψ, U(t)ψ⟫`, its evolution law `A'(t) = -i⟪ψ, H U(t)ψ⟫`, and the
-constant-speed identity `‖d/dt(U(t)ψ)‖ = ‖Hψ‖` are `survivalAmplitude_hasDerivAt`
-and `timeEvolution_speed` (s697). What **remains open** is (iii) the
-survival-probability cos-lower-bound `|A(t)|² ≥ cos²(ΔE·t)` for `ΔE·t ≤ π/2` and
-(iv) its `Real.arcsin_one = π/2` integration to `τ·ΔE ≥ π/2`. That is multi-session
+phase-inclusive constant-speed identity `‖d/dt(U(t)ψ)‖ = ‖Hψ‖` are
+`survivalAmplitude_hasDerivAt` and `timeEvolution_speed` (s697); (iii) the
+**projective** constant speed `‖(H−⟨H⟩)U(t)ψ‖ = ΔE` (the Anandan–Aharonov
+Fubini–Study speed, the geodesic-length ingredient) is `timeEvolution_projective_speed`,
+and the survival-probability object `P(t) = |A(t)|² ∈ [0,1]` is `survivalProbability`
++ `survivalProbability_{zero,nonneg,le_one}` (s698). What **remains open** is (iv) the
+survival-probability cos-lower-bound `P(t) ≥ cos²(ΔE·t)` for `ΔE·t ≤ π/2` and
+(v) its `Real.arcsin_one = π/2` integration to `τ·ΔE ≥ π/2`. That is multi-session
 new mathematics (the Robertson root it descends from is the sorry-free
 `uncertainty_principle`). This module is the honest witness-depth upgrade of the
 *constant*, mirroring `BCSGapRatio`.
