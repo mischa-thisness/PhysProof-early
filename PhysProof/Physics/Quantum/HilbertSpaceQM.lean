@@ -743,12 +743,76 @@ theorem survivalProbability_le_one (H_op : Observable H) (ψ : QuantumState H) (
   unfold survivalProbability
   exact pow_le_one₀ (norm_nonneg _) (survivalAmplitude_norm_le_one H_op ψ t)
 
+/-- **Closing transfer for the cos² survival bound** (pure real analysis,
+route-agnostic).  If the Fubini–Study angle `arccos r` of a modulus `r ∈ [-1,1]` is
+at most an angle `θ ∈ [0, π/2]`, then `cos²θ ≤ r²`.  This is the *final* reduction of
+the Mandelstam–Tamm bound: once a future session establishes
+`arccos‖A(t)‖ ≤ ΔE·t` (the projective geodesic ≤ path-length step), instantiating
+`r := ‖A(t)‖` (in `[0,1]` by `survivalAmplitude_norm_le_one`) and `θ := ΔE·t` yields
+`P(t) = ‖A(t)‖² ≥ cos²(ΔE·t)` directly.  Proof: `cos` is antitone on `[0,π]`, so
+`cos θ ≤ cos (arccos r) = r`; with `cos θ ≥ 0` on `[0,π/2]`, squaring preserves the
+inequality (`nlinarith`).  The `θ ≤ π/2` hypothesis is load-bearing — drop it and the
+square step fails for `θ ∈ (π/2, π]` where `cos θ < 0`. -/
+theorem cosSq_le_of_arccos_le {r θ : ℝ} (hr1 : -1 ≤ r) (hr2 : r ≤ 1)
+    (hθ0 : 0 ≤ θ) (hθ : θ ≤ Real.pi / 2) (hang : Real.arccos r ≤ θ) :
+    Real.cos θ ^ 2 ≤ r ^ 2 := by
+  have hθπ : θ ≤ Real.pi := by have := Real.pi_pos; linarith
+  have hmono : Real.cos θ ≤ Real.cos (Real.arccos r) :=
+    Real.cos_le_cos_of_nonneg_of_le_pi (Real.arccos_nonneg r) hθπ hang
+  rw [Real.cos_arccos hr1 hr2] at hmono
+  have hcos0 : 0 ≤ Real.cos θ := Real.cos_nonneg_of_mem_Icc ⟨by linarith, hθ⟩
+  nlinarith [hmono, hcos0]
+
+/-- **Pythagorean split of the survival amplitude.**  Decomposing the evolved state
+`U(t)ψ` into its component along the initial ray and the part orthogonal to it,
+`‖U(t)ψ − A(t)·ψ‖² = 1 − |A(t)|²`.  Geometrically `|A(t)| = cos(FS-angle)` and this
+orthogonal remainder has norm `sin(FS-angle) = √(1 − |A(t)|²)` — the factor that
+appears in the projective derivative inequality `|d‖A‖/dt| ≤ ΔE·√(1 − ‖A‖²)`, the
+analytic heart of the cos² bound still to come.  Proof: `norm_sub_sq` plus
+`⟪U(t)ψ, A(t)·ψ⟫ = A(t)·conj A(t) = |A(t)|²` (real) and the isometry/unit-norm facts. -/
+theorem survivalAmplitude_orthogonal_norm (H_op : Observable H) (ψ : QuantumState H) (t : ℝ) :
+    ‖timeEvolution H_op t ψ.1 - (survivalAmplitude H_op ψ t) • ψ.1‖ ^ 2
+      = 1 - ‖survivalAmplitude H_op ψ t‖ ^ 2 := by
+  have hiso : ‖timeEvolution H_op t ψ.1‖ = 1 := by rw [timeEvolution_isometry, ψ.2]
+  have hcross_re : RCLike.re (inner (𝕜 := ℂ) (timeEvolution H_op t ψ.1)
+        (survivalAmplitude H_op ψ t • ψ.1)) = ‖survivalAmplitude H_op ψ t‖ ^ 2 := by
+    rw [inner_smul_right,
+        show inner (𝕜 := ℂ) (timeEvolution H_op t ψ.1) ψ.1
+          = starRingEnd ℂ (survivalAmplitude H_op ψ t) from by
+          rw [survivalAmplitude, ← inner_conj_symm],
+        RCLike.mul_conj]
+    norm_cast
+  rw [@norm_sub_sq ℂ, hcross_re, hiso, norm_smul, ψ.2]
+  ring
+
+/-- **The mean-shifted velocity is orthogonal to the state:** `⟪(H − ⟨H⟩)ψ, ψ⟫ = 0`.
+Subtracting the mean energy makes `(H − ⟨H⟩)ψ` the component of `Hψ` perpendicular to
+`ψ` — the conserved-energy fact `⟨H − ⟨H⟩⟩ = 0` expressed as a genuine orthogonality.
+This is the support lemma that turns the Cauchy–Schwarz step in the (forthcoming)
+`|d‖A‖/dt| ≤ ΔE·√(1 − ‖A‖²)` bound into the projective `ΔE` factor rather than the
+phase-inclusive `√⟨H²⟩` one. -/
+theorem shifted_velocity_orthogonal (H_op : Observable H) (ψ : QuantumState H) :
+    inner (𝕜 := ℂ) (H_op.op ψ.1 - (↑(expectationValue H_op ψ) : ℂ) • ψ.1) ψ.1 = 0 := by
+  have hreal : inner (𝕜 := ℂ) ψ.1 (H_op.op ψ.1) = (↑(expectationValue H_op ψ) : ℂ) := by
+    apply Complex.ext
+    · simp [expectationValue]
+    · simp [expectationValue_real H_op ψ]
+  have h1 : inner (𝕜 := ℂ) (H_op.op ψ.1) ψ.1 = (↑(expectationValue H_op ψ) : ℂ) := by
+    rw [← inner_conj_symm, hreal, Complex.conj_ofReal]
+  have h2 : inner (𝕜 := ℂ) ψ.1 ψ.1 = (1 : ℂ) := by
+    rw [inner_self_eq_norm_sq_to_K, ψ.2]; norm_num
+  rw [inner_sub_left, inner_smul_left, h1, h2, Complex.conj_ofReal]
+  ring
+
 #check @survivalAmplitude_hasDerivAt
 #check @survivalAmplitude_hasDerivAt_zero
 #check @timeEvolution_speed
 #check @timeEvolution_projective_speed
 #check @survivalAmplitude_norm_le_one
 #check @survivalProbability_le_one
+#check @cosSq_le_of_arccos_le
+#check @survivalAmplitude_orthogonal_norm
+#check @shifted_velocity_orthogonal
 
 end PhysProof
 
@@ -773,5 +837,8 @@ assert_no_sorry survivalAmplitude_norm_le_one
 assert_no_sorry survivalProbability_zero
 assert_no_sorry survivalProbability_nonneg
 assert_no_sorry survivalProbability_le_one
+assert_no_sorry cosSq_le_of_arccos_le
+assert_no_sorry survivalAmplitude_orthogonal_norm
+assert_no_sorry shifted_velocity_orthogonal
 end PhysProof
 -- ============================================================
