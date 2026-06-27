@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-26T21:23:03-06:00 -->
+<!-- Last updated: 2026-06-26T22:00:14-06:00 -->
 
 ## Current Project State
 
@@ -349,16 +349,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       698 sessions
+       699 sessions
 
 ### Next Priority
-The recon produced a precise cos²-bound brick ladder. This session cleared the two
-*ends* of it (the substrate and the closing reduction); what remains is the connected
-analytic middle. In order:
-
-1. ✅ **DONE this session — the closing reduction** `cosSq_le_of_arccos_le` and the
-   substrate `survivalAmplitude_orthogonal_norm` (the `√(1−‖A‖²)` factor) +
-   `shifted_velocity_orthogonal` (the projective-`ΔE` orthogonality). The cos² bound is
-   now fenced on both sides; only the analytic interior is open.
-2. **(optional, small) `fubiniStudyAngle` def + boundary lemmas**:
+1. **The Gronwall/arccos integration** (the genuine multi-session piece): from
+   `survivalProbability_hasDerivAt` + `survivalProbability_deriv_abs_le`, integrate to
+   `arccos √P(t) ≤ ΔE·t` (equivalently `arccos‖A(t)‖ ≤ ΔE·t`). The obstruction is the
+   non-differentiability of `arccos`/`√·` at `P = 1` (`t = 0`); the honest route is
+   `image_le_of_liminf_slope_right_le_deriv_boundary` (no differentiability needed at the
+   degenerate endpoint) or a first-lobe/`eventually` argument. **Multi-session; do not
+   one-shot.**
 - …(truncated — see latest journal)

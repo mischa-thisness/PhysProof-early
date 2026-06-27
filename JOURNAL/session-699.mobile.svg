@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  (24, 48, 170, 22, "Session 699")
+  (24, 78, 380, 15, "The Mandelstam-Tamm rate inequality")
+  (336, 44, 44, 12, "PROVED")
+  (24, 120, 410, 14, "Speed limit on forgetting")
+  (40, 150, 60, 13, "2 DeltaE")
+  (210, 360, 60, 13, "P = 1/2")
+  (60, 360, 60, 13, "frozen")
+  (372, 360, 60, 13, "frozen")
+  (150, 250, 220, 13, "fastest at half-survival")
+  (24, 430, 410, 14, "Why the spread, not the size")
+  (24, 462, 410, 13, "A'(t) = -i <psi, H U(t)psi>")
+  (24, 492, 410, 13, "split H = (H-<H>) + <H>")
+  (24, 522, 410, 13, "the <H> part is purely imaginary")
+  (24, 552, 410, 13, "so it drops from dP/dt = 2 Re(A' conj A)")
+  (24, 582, 410, 13, "fluctuation _|_ psi  =>  DeltaE sqrt(1-P)")
+  (24, 650, 410, 14, "The mean energy is a pure phase the")
+  (24, 670, 410, 14, "real inner product cannot see, so the")
+  (24, 690, 410, 14, "rate is set by the spread DeltaE.")
+  (24, 740, 410, 13, "|dP/dt| <= 2 DeltaE sqrt(P(1-P))")
+  (24, 770, 410, 13, "the analytic heart, one lemma from the node")
+  (24, 798, 300, 12, "HilbertSpaceQM.lean:838  ·  s699")
+-->
+<defs>
+  <linearGradient id="menv" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#2e8b6b" stop-opacity="0.30"/>
+    <stop offset="100%" stop-color="#2e8b6b" stop-opacity="0.03"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="460" height="820" fill="#070b14"/>
+
+<text x="24" y="48" font-size="22" font-style="italic" fill="#eaf0ff">Session 699</text>
+<text x="24" y="78" font-size="15" fill="#8aa0c4">The Mandelstam–Tamm rate inequality</text>
+<rect x="324" y="30" width="84" height="22" rx="11" fill="#0f3326" stroke="#3fae7e"/>
+<text x="336" y="45" font-size="12" font-weight="700" fill="#7ce6b4">PROVED</text>
+
+<!-- speed envelope -->
+<text x="24" y="120" font-size="14" fill="#9fb4d8">Speed limit on forgetting</text>
+<path d="M70,350 Q 230,170 390,350 Z" fill="url(#menv)"/>
+<line x1="70" y1="350" x2="390" y2="350" stroke="#52688f"/>
+<line x1="70" y1="350" x2="70" y2="160" stroke="#52688f"/>
+<text x="40" y="150" font-size="13" fill="#8aa0c4">2ΔE</text>
+<path d="M70,350 Q 230,170 390,350" fill="none" stroke="#7ce6b4" stroke-width="2.4"/>
+<line x1="230" y1="350" x2="230" y2="200" stroke="#2c456f" stroke-dasharray="3 3"/>
+<circle cx="230" cy="200" r="3.4" fill="#7ce6b4"/>
+<text x="150" y="250" font-size="13" fill="#7ce6b4">fastest at half-survival</text>
+<text x="206" y="372" font-size="13" fill="#8aa0c4">P = ½</text>
+<text x="60" y="372" font-size="13" fill="#e0796b">frozen</text>
+<text x="350" y="372" font-size="13" fill="#e0796b">frozen</text>
+
+<!-- reasoning -->
+<text x="24" y="430" font-size="14" fill="#9fb4d8">Why the spread, not the size</text>
+<text x="24" y="462" font-size="13" fill="#cfe0ff">A'(t) = −i⟪ψ, H·U(t)ψ⟫</text>
+<text x="24" y="492" font-size="13" fill="#cfe0ff">split  H = (H−⟨H⟩) + ⟨H⟩</text>
+<text x="24" y="522" font-size="13" fill="#cfe0ff">the ⟨H⟩ part is purely imaginary</text>
+<text x="24" y="552" font-size="13" fill="#cfe0ff">drops from  dP/dt = 2·Re(A'·conj A)</text>
+<text x="24" y="582" font-size="13" fill="#7ce6b4">fluctuation ⟂ ψ  ⇒  ΔE·√(1−P)</text>
+
+<!-- principle -->
+<text x="24" y="650" font-size="14" font-style="italic" fill="#b9c8e6">The mean energy is a pure phase the</text>
+<text x="24" y="670" font-size="14" font-style="italic" fill="#b9c8e6">real inner product cannot see, so the</text>
+<text x="24" y="690" font-size="14" font-style="italic" fill="#b9c8e6">rate is set by the spread ΔE.</text>
+
+<!-- exact statement -->
+<text x="24" y="740" font-size="13" fill="#d7e2f5">|dP/dt| ≤ 2·ΔE·√(P(1−P))</text>
+<text x="24" y="770" font-size="13" fill="#8aa0c4">the analytic heart · one lemma from the node</text>
+<text x="24" y="798" font-size="12" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+  data-lean-file="PhysProof/Physics/Quantum/HilbertSpaceQM.lean" data-lean-line="838">HilbertSpaceQM.lean:838  ·  s699</text>
+</svg>

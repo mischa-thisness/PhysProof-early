@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-26T21:22:25.730145",
+  "generated": "2026-06-26T21:59:35.770864",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -36464,6 +36464,22 @@
       "kind": "theorem",
       "signature": "theorem shifted_velocity_orthogonal (H_op : Observable H) (\u03c8 : QuantumState H) : inner (\ud835\udd5c",
       "hash": "b0389cc159c10cdd"
+    },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalProbability_hasDerivAt": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 814,
+      "name": "survivalProbability_hasDerivAt",
+      "kind": "theorem",
+      "signature": "theorem survivalProbability_hasDerivAt (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : HasDerivAt (survivalProbability H_op \u03c8) (2 * inner (\ud835\udd5c",
+      "hash": "15b1d24472fe12cd"
+    },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalProbability_deriv_abs_le": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 838,
+      "name": "survivalProbability_deriv_abs_le",
+      "kind": "theorem",
+      "signature": "theorem survivalProbability_deriv_abs_le (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : |2 * inner (\ud835\udd5c",
+      "hash": "b99472a4546a1302"
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",

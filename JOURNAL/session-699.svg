@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 26, 470, 15, "Session 699 · The Mandelstam-Tamm rate inequality")
+  (40, 44, 430, 10, "The survival probability cannot change faster than the energy spread allows")
+  (752, 25, 40, 11, "PROVED")
+  (40, 78, 300, 10, "Speed limit on forgetting:  |dP/dt| <= 2 DeltaE sqrt(P(1-P))")
+  (28, 96, 30, 9, "2 DeltaE")
+  (300, 214, 40, 9, "P = 1/2")
+  (96, 214, 60, 9, "frozen")
+  (372, 214, 60, 9, "frozen")
+  (250, 120, 200, 9, "fastest change at half-survival")
+  (520, 92, 360, 11, "Why the SPREAD, not the size:")
+  (520, 116, 360, 11, "A'(t) = -i <psi, H U(t)psi>,  split H = (H-<H>) + <H>")
+  (520, 140, 360, 11, "the <H> part is -i<H>|A|^2 : purely imaginary")
+  (520, 162, 360, 11, "so it drops from  dP/dt = 2 Re(A' conj A)")
+  (520, 184, 360, 11, "fluctuation (H-<H>)psi _|_ psi  =>  DeltaE sqrt(1-P)")
+  (40, 236, 660, 11, "The mean energy is a pure phase the real inner product cannot see.")
+  (40, 264, 420, 11, "|dP/dt| <= 2 DeltaE sqrt(P(1-P))   (Bhattacharyya 1983)")
+  (520, 264, 150, 10, "HilbertSpaceQM.lean:838")
+  (40, 290, 420, 9, "session 699 · the analytic heart · one lemma from the QSL node")
+-->
+<defs>
+  <linearGradient id="env" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#2e8b6b" stop-opacity="0.30"/>
+    <stop offset="100%" stop-color="#2e8b6b" stop-opacity="0.03"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="900" height="300" fill="#070b14"/>
+
+<!-- title band -->
+<text x="40" y="26" font-size="15" font-style="italic" fill="#eaf0ff">Session 699 · The Mandelstam–Tamm rate inequality</text>
+<text x="40" y="44" font-size="10" fill="#8aa0c4">The survival probability cannot change faster than the energy spread allows</text>
+<rect x="740" y="11" width="74" height="22" rx="11" fill="#0f3326" stroke="#3fae7e"/>
+<text x="752" y="25" font-size="11" font-weight="700" fill="#7ce6b4">PROVED</text>
+
+<!-- ===== LEFT: the speed envelope sqrt(P(1-P)), peak at P=1/2 ===== -->
+<text x="40" y="78" font-size="10" fill="#9fb4d8">Speed limit on forgetting:  |dP/dt| ≤ 2·ΔE·√(P(1−P))</text>
+<path d="M70,205 Q 250,92 430,205 L430,205 Z" fill="url(#env)"/>
+<line x1="70" y1="205" x2="430" y2="205" stroke="#52688f"/>
+<line x1="70" y1="205" x2="70" y2="92" stroke="#52688f"/>
+<text x="28" y="96" font-size="9" fill="#8aa0c4">2ΔE</text>
+<!-- the envelope curve -->
+<path d="M70,205 Q 250,92 430,205" fill="none" stroke="#7ce6b4" stroke-width="2.2"/>
+<line x1="250" y1="205" x2="250" y2="110" stroke="#2c456f" stroke-dasharray="3 3"/>
+<circle cx="250" cy="110" r="3" fill="#7ce6b4"/>
+<text x="250" y="120" font-size="9" fill="#7ce6b4">fastest change at half-survival</text>
+<text x="288" y="214" font-size="9" fill="#8aa0c4">P = ½</text>
+<text x="96" y="214" font-size="9" fill="#e0796b">frozen</text>
+<text x="402" y="214" font-size="9" fill="#e0796b">frozen</text>
+
+<!-- ===== RIGHT: why the spread, not the size ===== -->
+<text x="520" y="92" font-size="11" fill="#9fb4d8">Why the spread, not the size:</text>
+<text x="520" y="116" font-size="11" fill="#cfe0ff">A'(t) = −i⟪ψ, H·U(t)ψ⟫,   split  H = (H−⟨H⟩) + ⟨H⟩</text>
+<text x="520" y="140" font-size="11" fill="#cfe0ff">the ⟨H⟩ part is −i⟨H⟩|A|² :  purely imaginary</text>
+<text x="520" y="162" font-size="11" fill="#cfe0ff">drops from   dP/dt = 2·Re(A'·conj A)</text>
+<text x="520" y="184" font-size="11" fill="#7ce6b4">fluctuation (H−⟨H⟩)ψ ⟂ ψ   ⇒   ΔE·√(1−P)</text>
+
+<!-- principle caption -->
+<text x="40" y="236" font-size="11" font-style="italic" fill="#b9c8e6">The mean energy is a pure phase the real inner product cannot see — so the rate is set by the spread.</text>
+
+<!-- metrics footer -->
+<text x="40" y="264" font-size="11" fill="#d7e2f5">|dP/dt| ≤ 2·ΔE·√(P(1−P))   (Bhattacharyya 1983)</text>
+<text x="520" y="264" font-size="10" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+  data-lean-file="PhysProof/Physics/Quantum/HilbertSpaceQM.lean" data-lean-line="838">HilbertSpaceQM.lean:838 ↗</text>
+
+<!-- attribution -->
+<text x="40" y="290" font-size="9" font-style="italic" fill="#6f86ad">session 699 · the analytic heart · one lemma from the QSL node</text>
+</svg>
