@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 26, 505, 15, "Session 698 · The constant projective speed of a quantum state")
+  (40, 44, 390, 10, "Nine axiom-clean bricks on the Mandelstam-Tamm road · DeltaE = energy spread")
+  (752, 25, 40, 11, "PROVED")
+  (40, 78, 200, 10, "Projective motion on the state sphere")
+  (210, 92, 30, 9, "psi(0)")
+  (256, 100, 30, 9, "psi(t)")
+  (214, 120, 40, 9, "DeltaE*t")
+  (104, 192, 100, 9, "rate = DeltaE, constant")
+  (488, 78, 175, 10, "Survival probability  P(t) = |A(t)|^2")
+  (470, 88, 8, 9, "1")
+  (792, 92, 38, 9, "P <= 1")
+  (556, 150, 120, 9, "cos^2(DeltaE*t)  OPEN")
+  (618, 194, 44, 8, "pi/2DeltaE")
+  (856, 184, 8, 9, "t")
+  (40, 214, 655, 11, "Subtract the mean energy and the leftover fixes a constant rate the state's direction must turn.")
+  (40, 252, 385, 11, "||(H-<H>)U(t)psi|| = DeltaE (constant in t)  ·  P(t) in [cos^2(DeltaE*t), 1]")
+  (40, 271, 140, 10, "HilbertSpaceQM.lean:680")
+  (40, 294, 400, 9, "session 698 · 9 axiom-clean bricks toward  tau*DeltaE >= pi h-bar / 2")
+-->
+<defs>
+  <radialGradient id="sph" cx="40%" cy="35%" r="75%">
+    <stop offset="0%" stop-color="#1b2740"/>
+    <stop offset="100%" stop-color="#0a0f1c"/>
+  </radialGradient>
+  <linearGradient id="lobe" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#2e8b6b" stop-opacity="0.28"/>
+    <stop offset="100%" stop-color="#2e8b6b" stop-opacity="0.04"/>
+  </linearGradient>
+  <marker id="ar" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+    <path d="M0,0 L6,3 L0,6 z" fill="#cfe0ff"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="900" height="300" fill="#070b14"/>
+
+<!-- title band -->
+<text x="40" y="26" font-size="15" font-style="italic" fill="#eaf0ff">Session 698 · The constant projective speed of a quantum state</text>
+<text x="40" y="44" font-size="10" fill="#8aa0c4">Nine axiom-clean bricks on the Mandelstam–Tamm road · ΔE = energy spread</text>
+<!-- honesty badge: headline theorem timeEvolution_projective_speed is genuine -->
+<rect x="740" y="11" width="74" height="22" rx="11" fill="#0f3326" stroke="#3fae7e"/>
+<text x="752" y="25" font-size="11" font-weight="700" fill="#7ce6b4">PROVED</text>
+
+<!-- ============ LEFT PANEL: projective sphere ============ -->
+<text x="40" y="78" font-size="10" fill="#9fb4d8">Projective motion on the state sphere</text>
+<circle cx="200" cy="142" r="58" fill="url(#sph)" stroke="#36507e" stroke-width="1"/>
+<ellipse cx="200" cy="142" rx="58" ry="18" fill="none" stroke="#2c456f" stroke-width="0.8"/>
+<!-- great-circle the ray sweeps (constant rate) -->
+<path d="M200,84 A 58 58 0 0 1 248,100" fill="none" stroke="#7ce6b4" stroke-width="2"/>
+<!-- psi(0) and psi(t) state vectors -->
+<line x1="200" y1="142" x2="200" y2="84" stroke="#cfe0ff" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="200" y1="142" x2="248" y2="100" stroke="#cfe0ff" stroke-width="1.6" marker-end="url(#ar)">
+  <animateTransform attributeName="transform" type="rotate" from="0 200 142" to="18 200 142"
+    dur="3.2s" repeatCount="indefinite" additive="sum"
+    keyTimes="0;0.5;1" values="0 200 142;18 200 142;0 200 142"/>
+</line>
+<circle cx="200" cy="142" r="2.4" fill="#cfe0ff"/>
+<text x="210" y="92" font-size="9" fill="#cfe0ff">ψ(0)</text>
+<text x="256" y="100" font-size="9" fill="#cfe0ff">ψ(t)</text>
+<text x="214" y="120" font-size="9" fill="#7ce6b4">ΔE·t</text>
+<text x="104" y="192" font-size="9" fill="#8aa0c4">rate = ΔE, constant</text>
+
+<!-- ============ RIGHT PANEL: survival probability ============ -->
+<text x="488" y="78" font-size="10" fill="#9fb4d8">Survival probability  P(t) = |A(t)|²</text>
+<!-- first-lobe shading [0, pi/2DeltaE] -->
+<path d="M490,84 L490,180 L636,180 Z" fill="url(#lobe)"/>
+<!-- axes -->
+<line x1="490" y1="84" x2="490" y2="180" stroke="#52688f" stroke-width="1"/>
+<line x1="490" y1="180" x2="852" y2="180" stroke="#52688f" stroke-width="1"/>
+<!-- P = 1 ceiling (proved upper bound) -->
+<line x1="490" y1="84" x2="852" y2="84" stroke="#3fae7e" stroke-width="1" stroke-dasharray="1 0" opacity="0.55"/>
+<text x="470" y="88" font-size="9" fill="#7ce6b4">1</text>
+<text x="792" y="92" font-size="9" fill="#7ce6b4">P ≤ 1</text>
+<!-- cos^2(DeltaE t): the OPEN lower bound, drawn dashed -->
+<path d="M490,84 Q 565,96 636,180" fill="none" stroke="#e0796b" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="556" y="150" font-size="9" fill="#e0796b">cos²(ΔE·t)  OPEN</text>
+<!-- a representative P(t) staying inside the band -->
+<path d="M490,84 Q 580,150 700,168 T 852,150" fill="none" stroke="#cfe0ff" stroke-width="1.8"/>
+<!-- first-lobe tick -->
+<line x1="636" y1="178" x2="636" y2="184" stroke="#52688f"/>
+<text x="618" y="194" font-size="8" fill="#8aa0c4">π/2ΔE</text>
+<text x="856" y="184" font-size="9" fill="#8aa0c4">t</text>
+
+<!-- principle caption (the why) -->
+<text x="40" y="214" font-size="11" fill="#b9c8e6" font-style="italic">Subtract the mean energy and the leftover fixes a constant rate the state's direction must turn.</text>
+
+<!-- metrics footer: one physics-result line -->
+<text x="40" y="252" font-size="11" fill="#d7e2f5">‖(H−⟨H⟩)·U(t)ψ‖ = ΔE  (constant in t)   ·   P(t) ∈ [cos²(ΔE·t), 1]</text>
+<!-- in-app Lean source link -->
+<text x="40" y="271" font-size="10" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+  data-lean-file="PhysProof/Physics/Quantum/HilbertSpaceQM.lean" data-lean-line="680">HilbertSpaceQM.lean:680 ↗</text>
+
+<!-- attribution -->
+<text x="40" y="294" font-size="9" font-style="italic" fill="#6f86ad">session 698 · 9 axiom-clean bricks toward  τ·ΔE ≥ πℏ/2</text>
+</svg>

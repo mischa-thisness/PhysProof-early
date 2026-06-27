@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  (24, 48, 170, 22, "Session 698")
+  (24, 78, 360, 15, "The constant projective speed of a quantum state")
+  (336, 44, 44, 12, "PROVED")
+  (24, 116, 380, 14, "Projective motion on the state sphere")
+  (236, 196, 36, 13, "psi(0)")
+  (300, 220, 36, 13, "psi(t)")
+  (250, 250, 50, 13, "DeltaE*t")
+  (120, 372, 230, 13, "ray turns at constant rate DeltaE")
+  (24, 430, 380, 14, "Survival probability  P(t) = |A(t)|^2")
+  (60, 470, 40, 13, "P <= 1")
+  (150, 560, 200, 13, "cos^2(DeltaE*t)  OPEN")
+  (24, 666, 410, 14, "Subtract the mean energy: the leftover")
+  (24, 686, 410, 14, "fixes a constant rate the state's")
+  (24, 706, 410, 14, "direction must turn, the speed limit.")
+  (24, 748, 410, 13, "||(H-<H>)U(t)psi|| = DeltaE   (constant)")
+  (24, 770, 410, 13, "P(t) in [cos^2(DeltaE*t), 1]")
+  (24, 798, 300, 12, "HilbertSpaceQM.lean:680  ·  s698")
+-->
+<defs>
+  <radialGradient id="msph" cx="40%" cy="35%" r="75%">
+    <stop offset="0%" stop-color="#1b2740"/><stop offset="100%" stop-color="#0a0f1c"/>
+  </radialGradient>
+  <linearGradient id="mlobe" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#2e8b6b" stop-opacity="0.30"/>
+    <stop offset="100%" stop-color="#2e8b6b" stop-opacity="0.04"/>
+  </linearGradient>
+  <marker id="mar" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
+    <path d="M0,0 L7,3.5 L0,7 z" fill="#cfe0ff"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="460" height="820" fill="#070b14"/>
+
+<!-- title -->
+<text x="24" y="48" font-size="22" font-style="italic" fill="#eaf0ff">Session 698</text>
+<text x="24" y="78" font-size="15" fill="#8aa0c4">The constant projective speed of a quantum state</text>
+<rect x="324" y="30" width="84" height="22" rx="11" fill="#0f3326" stroke="#3fae7e"/>
+<text x="336" y="45" font-size="12" font-weight="700" fill="#7ce6b4">PROVED</text>
+
+<!-- section 1: sphere -->
+<text x="24" y="116" font-size="14" fill="#9fb4d8">Projective motion on the state sphere</text>
+<circle cx="230" cy="248" r="96" fill="url(#msph)" stroke="#36507e"/>
+<ellipse cx="230" cy="248" rx="96" ry="30" fill="none" stroke="#2c456f"/>
+<path d="M230,152 A 96 96 0 0 1 310,180" fill="none" stroke="#7ce6b4" stroke-width="2.4"/>
+<line x1="230" y1="248" x2="230" y2="152" stroke="#cfe0ff" stroke-width="2" marker-end="url(#mar)"/>
+<line x1="230" y1="248" x2="310" y2="180" stroke="#cfe0ff" stroke-width="2" marker-end="url(#mar)">
+  <animateTransform attributeName="transform" type="rotate" dur="3.4s" repeatCount="indefinite"
+    additive="sum" keyTimes="0;0.5;1" values="0 230 248;16 230 248;0 230 248"/>
+</line>
+<circle cx="230" cy="248" r="3.4" fill="#cfe0ff"/>
+<text x="236" y="196" font-size="13" fill="#cfe0ff">ψ(0)</text>
+<text x="300" y="220" font-size="13" fill="#cfe0ff">ψ(t)</text>
+<text x="250" y="250" font-size="13" fill="#7ce6b4">ΔE·t</text>
+<text x="120" y="372" font-size="13" fill="#8aa0c4">ray turns at constant rate ΔE</text>
+
+<!-- section 2: survival probability -->
+<text x="24" y="430" font-size="14" fill="#9fb4d8">Survival probability  P(t) = |A(t)|²</text>
+<path d="M70,452 L70,560 L250,560 Z" fill="url(#mlobe)"/>
+<line x1="70" y1="452" x2="70" y2="560" stroke="#52688f"/>
+<line x1="70" y1="560" x2="424" y2="560" stroke="#52688f"/>
+<line x1="70" y1="452" x2="424" y2="452" stroke="#3fae7e" opacity="0.55"/>
+<text x="60" y="470" font-size="13" fill="#7ce6b4">P ≤ 1</text>
+<path d="M70,452 Q 165,468 250,560" fill="none" stroke="#e0796b" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M70,452 Q 200,540 300,548 T 424,520" fill="none" stroke="#cfe0ff" stroke-width="2.2"/>
+<line x1="250" y1="556" x2="250" y2="566" stroke="#52688f"/>
+<text x="216" y="582" font-size="12" fill="#8aa0c4">π/2ΔE</text>
+<text x="430" y="566" font-size="13" fill="#8aa0c4">t</text>
+<text x="150" y="560" font-size="13" fill="#e0796b">cos²(ΔE·t)  OPEN</text>
+
+<!-- principle caption (wrapped) -->
+<text x="24" y="666" font-size="14" font-style="italic" fill="#b9c8e6">Subtract the mean energy: the leftover</text>
+<text x="24" y="686" font-size="14" font-style="italic" fill="#b9c8e6">fixes a constant rate the state's</text>
+<text x="24" y="706" font-size="14" font-style="italic" fill="#b9c8e6">direction must turn — the speed limit.</text>
+
+<!-- exact statement -->
+<text x="24" y="748" font-size="13" fill="#d7e2f5">‖(H−⟨H⟩)U(t)ψ‖ = ΔE   (constant)</text>
+<text x="24" y="770" font-size="13" fill="#d7e2f5">P(t) ∈ [cos²(ΔE·t), 1]</text>
+<text x="24" y="798" font-size="12" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+  data-lean-file="PhysProof/Physics/Quantum/HilbertSpaceQM.lean" data-lean-line="680">HilbertSpaceQM.lean:680  ·  s698</text>
+</svg>

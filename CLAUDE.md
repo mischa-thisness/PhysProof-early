@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-26T20:26:08-06:00 -->
+<!-- Last updated: 2026-06-26T21:23:03-06:00 -->
 
 ## Current Project State
 
@@ -349,14 +349,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       697 sessions
+       698 sessions
 
 ### Next Priority
-1. **The cos² survival bound `|A(t)|² ≥ cos²(ΔE·t)` for `ΔE·t ≤ π/2`** — the larger
-   of the two remaining MT pieces. Two routes now have substrate: (a) integrate
-   `survivalAmplitude_hasDerivAt` using the constant-speed identity to bound the
-   Fubini–Study angle's rate by `ΔE` (geometric); (b) write `A(t)` as the energy
-   distribution's characteristic function via a spectral measure and apply the
-   Bhattacharyya second-moment inequality (analytic). Route (a) reuses
-   `timeEvolution_speed` directly. Genuinely multi-session — **do not one-shot.**
+The recon produced a precise cos²-bound brick ladder. This session cleared the two
+*ends* of it (the substrate and the closing reduction); what remains is the connected
+analytic middle. In order:
+
+1. ✅ **DONE this session — the closing reduction** `cosSq_le_of_arccos_le` and the
+   substrate `survivalAmplitude_orthogonal_norm` (the `√(1−‖A‖²)` factor) +
+   `shifted_velocity_orthogonal` (the projective-`ΔE` orthogonality). The cos² bound is
+   now fenced on both sides; only the analytic interior is open.
+2. **(optional, small) `fubiniStudyAngle` def + boundary lemmas**:
 - …(truncated — see latest journal)

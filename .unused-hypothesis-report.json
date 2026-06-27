@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-27T02:26:02.148477+00:00",
+  "generated": "2026-06-27T03:22:56.901141+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -684,6 +684,17 @@
       "proof_preview": "by   refine \u27e81, 0, 0, 0, 0, ?_\u27e9   intro x _ i      show |reluMLP 0 0 0 0 x i - ((0 : C((Fin n \u2192 \u211d), \u211d)) : (Fin n \u2192 \u211d) \u2192 \u211d) x| \u2264 \u03b5   simp [reluMLP, relu]   linar"
     },
     {
+      "name": "cosSq_le_of_arccos_le",
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 756,
+      "unused": [
+        "h\u03b80"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "proof_preview": "by   have h\u03b8\u03c0 : \u03b8 \u2264 Real.pi := by have := Real.pi_pos; linarith   have hmono : Real.cos \u03b8 \u2264 Real.cos (Real.arccos r) :=     Real.cos_le_cos_of_nonneg_of_le_pi ("
+    },
+    {
       "name": "courantFischerValue_ge_top",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
       "line": 1314,
@@ -1356,10 +1367,10 @@
     }
   ],
   "stats": {
-    "total_findings": 120,
+    "total_findings": 121,
     "findings_with_3plus": 7,
     "high_confidence": 19,
-    "low_confidence": 101,
+    "low_confidence": 102,
     "high_confidence_3plus": 3
   }
 }

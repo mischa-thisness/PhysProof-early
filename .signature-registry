@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-26T20:25:30.312291",
+  "generated": "2026-06-26T21:22:25.730145",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -36393,6 +36393,78 @@
       "signature": "theorem timeEvolution_speed (H_op : Observable H) (x : H) (t : \u211d) : \u2016(-Complex.I) \u2022 (H_op.op (timeEvolution H_op t x))\u2016 = \u2016H_op.op x\u2016",
       "hash": "3e969da6fefabb5f"
     },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::timeEvolution_projective_speed": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 680,
+      "name": "timeEvolution_projective_speed",
+      "kind": "theorem",
+      "signature": "theorem timeEvolution_projective_speed (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : \u2016H_op.op (timeEvolution H_op t \u03c8.1) - (\u2191(expectationValue H_op \u03c8) : \u2102) \u2022 timeEvolution H_op t \u03c8.1\u2016 = stdDev H_op \u03c8",
+      "hash": "2f5421a0e03f386c"
+    },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalAmplitude_norm_le_one": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 709,
+      "name": "survivalAmplitude_norm_le_one",
+      "kind": "theorem",
+      "signature": "theorem survivalAmplitude_norm_le_one (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : \u2016survivalAmplitude H_op \u03c8 t\u2016 \u2264 1",
+      "hash": "8f0263d2321f5e98"
+    },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalProbability": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 720,
+      "name": "survivalProbability",
+      "kind": "def",
+      "signature": "noncomputable def survivalProbability (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : \u211d := \u2016survivalAmplitude H_op \u03c8 t\u2016 ^ 2 /",
+      "hash": "222b38d7a377a149"
+    },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalProbability_zero": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 724,
+      "name": "survivalProbability_zero",
+      "kind": "theorem",
+      "signature": "theorem survivalProbability_zero (H_op : Observable H) (\u03c8 : QuantumState H) : survivalProbability H_op \u03c8 0 = 1",
+      "hash": "60a8cd30c1590565"
+    },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalProbability_nonneg": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 733,
+      "name": "survivalProbability_nonneg",
+      "kind": "theorem",
+      "signature": "theorem survivalProbability_nonneg (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : 0 \u2264 survivalProbability H_op \u03c8 t",
+      "hash": "d98ad85d64ac53ed"
+    },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalProbability_le_one": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 741,
+      "name": "survivalProbability_le_one",
+      "kind": "theorem",
+      "signature": "theorem survivalProbability_le_one (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : survivalProbability H_op \u03c8 t \u2264 1",
+      "hash": "645ed173bbc22901"
+    },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::cosSq_le_of_arccos_le": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 756,
+      "name": "cosSq_le_of_arccos_le",
+      "kind": "theorem",
+      "signature": "theorem cosSq_le_of_arccos_le {r \u03b8 : \u211d} (hr1 : -1 \u2264 r) (hr2 : r \u2264 1) (h\u03b80 : 0 \u2264 \u03b8) (h\u03b8 : \u03b8 \u2264 Real.pi / 2) (hang : Real.arccos r \u2264 \u03b8) : Real.cos \u03b8 ^ 2 \u2264 r ^ 2",
+      "hash": "8637266ec22eee0a"
+    },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalAmplitude_orthogonal_norm": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 773,
+      "name": "survivalAmplitude_orthogonal_norm",
+      "kind": "theorem",
+      "signature": "theorem survivalAmplitude_orthogonal_norm (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : \u2016timeEvolution H_op t \u03c8.1 - (survivalAmplitude H_op \u03c8 t) \u2022 \u03c8.1\u2016 ^ 2 = 1 - \u2016survivalAmplitude H_op \u03c8 t\u2016 ^ 2",
+      "hash": "bc4b61587cdb3cfb"
+    },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::shifted_velocity_orthogonal": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 794,
+      "name": "shifted_velocity_orthogonal",
+      "kind": "theorem",
+      "signature": "theorem shifted_velocity_orthogonal (H_op : Observable H) (\u03c8 : QuantumState H) : inner (\ud835\udd5c",
+      "hash": "b0389cc159c10cdd"
+    },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
       "line": 115,
@@ -36611,7 +36683,7 @@
     },
     "PhysProof/Physics/Quantum/MandelstamTammConstant.lean::mtSaturationCoefficient": {
       "file": "PhysProof/Physics/Quantum/MandelstamTammConstant.lean",
-      "line": 72,
+      "line": 76,
       "name": "mtSaturationCoefficient",
       "kind": "def",
       "signature": "noncomputable def mtSaturationCoefficient : \u211d := Real.pi / 2 /",
@@ -36619,7 +36691,7 @@
     },
     "PhysProof/Physics/Quantum/MandelstamTammConstant.lean::lloydCeilingCoefficient": {
       "file": "PhysProof/Physics/Quantum/MandelstamTammConstant.lean",
-      "line": 76,
+      "line": 80,
       "name": "lloydCeilingCoefficient",
       "kind": "def",
       "signature": "noncomputable def lloydCeilingCoefficient : \u211d := 2 / Real.pi /",
@@ -36627,7 +36699,7 @@
     },
     "PhysProof/Physics/Quantum/MandelstamTammConstant.lean::mtSaturationCoefficient_mem_band": {
       "file": "PhysProof/Physics/Quantum/MandelstamTammConstant.lean",
-      "line": 81,
+      "line": 85,
       "name": "mtSaturationCoefficient_mem_band",
       "kind": "theorem",
       "signature": "theorem mtSaturationCoefficient_mem_band : mtSaturationCoefficient \u2208 Set.Icc ((15707 : \u211d) / 10000) ((15709 : \u211d) / 10000)",
@@ -36635,7 +36707,7 @@
     },
     "PhysProof/Physics/Quantum/MandelstamTammConstant.lean::mtSaturationCoefficient_gt_one": {
       "file": "PhysProof/Physics/Quantum/MandelstamTammConstant.lean",
-      "line": 89,
+      "line": 93,
       "name": "mtSaturationCoefficient_gt_one",
       "kind": "theorem",
       "signature": "theorem mtSaturationCoefficient_gt_one : (1 : \u211d) < mtSaturationCoefficient := by unfold mtSaturationCoefficient; linarith [Real.pi_gt_three] /",
@@ -36643,7 +36715,7 @@
     },
     "PhysProof/Physics/Quantum/MandelstamTammConstant.lean::lloydCeilingCoefficient_mem_band": {
       "file": "PhysProof/Physics/Quantum/MandelstamTammConstant.lean",
-      "line": 95,
+      "line": 99,
       "name": "lloydCeilingCoefficient_mem_band",
       "kind": "theorem",
       "signature": "theorem lloydCeilingCoefficient_mem_band : lloydCeilingCoefficient \u2208 Set.Icc ((63661 : \u211d) / 100000) ((63664 : \u211d) / 100000)",
@@ -36651,7 +36723,7 @@
     },
     "PhysProof/Physics/Quantum/MandelstamTammConstant.lean::lloydCeilingCoefficient_lt_one": {
       "file": "PhysProof/Physics/Quantum/MandelstamTammConstant.lean",
-      "line": 104,
+      "line": 108,
       "name": "lloydCeilingCoefficient_lt_one",
       "kind": "theorem",
       "signature": "theorem lloydCeilingCoefficient_lt_one : lloydCeilingCoefficient < 1 := by unfold lloydCeilingCoefficient rw [div_lt_one Real.pi_pos]; linarith [Real.pi_gt_three] /",
@@ -36659,7 +36731,7 @@
     },
     "PhysProof/Physics/Quantum/MandelstamTammConstant.lean::mt_lloyd_product_eq_one": {
       "file": "PhysProof/Physics/Quantum/MandelstamTammConstant.lean",
-      "line": 111,
+      "line": 115,
       "name": "mt_lloyd_product_eq_one",
       "kind": "theorem",
       "signature": "theorem mt_lloyd_product_eq_one : mtSaturationCoefficient * lloydCeilingCoefficient = 1",
