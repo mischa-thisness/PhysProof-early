@@ -700,10 +700,55 @@ theorem timeEvolution_projective_speed (H_op : Observable H) (ψ : QuantumState 
   rw [hshift, timeEvolution_isometry]
   exact (stdDev_eq_norm_shifted H_op ψ).symm
 
+/-- **The survival amplitude is a contraction:** `|A(t)| ≤ 1`.  The overlap of a
+unit state with its unitary evolute never exceeds `1` — Cauchy–Schwarz
+(`norm_inner_le_norm`) bounds `|⟪ψ, U(t)ψ⟫|` by `‖ψ‖·‖U(t)ψ‖`, and both factors are
+`1` (`ψ` is a unit vector; `U(t)` is an isometry).  This is what makes the
+Fubini–Study angle `arccos|A(t)|` the MT bound integrates well-defined, and it bounds
+the survival probability into `[0, 1]`. -/
+theorem survivalAmplitude_norm_le_one (H_op : Observable H) (ψ : QuantumState H) (t : ℝ) :
+    ‖survivalAmplitude H_op ψ t‖ ≤ 1 := by
+  unfold survivalAmplitude
+  calc ‖inner (𝕜 := ℂ) ψ.1 (timeEvolution H_op t ψ.1)‖
+      ≤ ‖ψ.1‖ * ‖timeEvolution H_op t ψ.1‖ := norm_inner_le_norm _ _
+    _ = 1 := by rw [timeEvolution_isometry, ψ.2]; ring
+
+/-- The **survival probability** `P(t) = |A(t)|²`: the probability of finding the
+system back in its initial state at time `t`.  This is the quantity the
+Mandelstam–Tamm quantum-speed-limit bounds from below by `cos²(ΔE·t)` (for
+`ΔE·t ≤ π/2`); `survivalAmplitude` is its amplitude. -/
+noncomputable def survivalProbability (H_op : Observable H) (ψ : QuantumState H) (t : ℝ) : ℝ :=
+  ‖survivalAmplitude H_op ψ t‖ ^ 2
+
+/-- The survival probability starts at `1`: `P(0) = |A(0)|² = 1`. -/
+theorem survivalProbability_zero (H_op : Observable H) (ψ : QuantumState H) :
+    survivalProbability H_op ψ 0 = 1 := by
+  unfold survivalProbability
+  rw [survivalAmplitude_zero]
+  simp
+
+/-- The survival probability is nonnegative: `0 ≤ P(t)` (it is a squared modulus).
+With `survivalProbability_le_one` this brackets `P(t) ∈ [0, 1]` — the band the
+Mandelstam–Tamm `cos²(ΔE·t)` lower bound lives inside. -/
+theorem survivalProbability_nonneg (H_op : Observable H) (ψ : QuantumState H) (t : ℝ) :
+    0 ≤ survivalProbability H_op ψ t := by
+  unfold survivalProbability
+  positivity
+
+/-- The survival probability is a genuine probability: `P(t) ≤ 1` (from `|A(t)| ≤ 1`).
+The Mandelstam–Tamm bound `P(t) ≥ cos²(ΔE·t)` squeezes it from below; this is the
+matching upper bound. -/
+theorem survivalProbability_le_one (H_op : Observable H) (ψ : QuantumState H) (t : ℝ) :
+    survivalProbability H_op ψ t ≤ 1 := by
+  unfold survivalProbability
+  exact pow_le_one₀ (norm_nonneg _) (survivalAmplitude_norm_le_one H_op ψ t)
+
 #check @survivalAmplitude_hasDerivAt
 #check @survivalAmplitude_hasDerivAt_zero
 #check @timeEvolution_speed
 #check @timeEvolution_projective_speed
+#check @survivalAmplitude_norm_le_one
+#check @survivalProbability_le_one
 
 end PhysProof
 
@@ -724,5 +769,9 @@ assert_no_sorry timeEvolution_inner_map
 assert_no_sorry timeEvolution_isometry
 assert_no_sorry timeEvolution_speed
 assert_no_sorry timeEvolution_projective_speed
+assert_no_sorry survivalAmplitude_norm_le_one
+assert_no_sorry survivalProbability_zero
+assert_no_sorry survivalProbability_nonneg
+assert_no_sorry survivalProbability_le_one
 end PhysProof
 -- ============================================================
