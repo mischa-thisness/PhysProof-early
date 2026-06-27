@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-26T08:37:48.928652",
+  "generated": "2026-06-26T20:00:08.936823",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -28355,86 +28355,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "MerminGHZ",
-      "description": "s684 logged GHZ M=4 as Mathlib-blocked (no Kronecker\u2194mulVec bridge) \u2014 but Vec.lean HAS kronecker_mulVec_vec; the real gap is just the *vector* mixed-product (A\u2297B)\u00b7(a\u2297b)=(Aa)\u2297(Bb). Building it."
-    },
-    {
-      "type": "strategy",
-      "context": "686",
-      "description": "Objective: wire mermin_quantum_value_matches_derived \u2014 lock MerminGHZTest benchmark literal 4 to the kernel-proved Mermin eigenvalue. regime PROOF, validation-derivation vein. Fallbacks: Bell singlet \u27e8\u03c8\u207b|Z\u2297Z|\u03c8\u207b\u27e9=\u22121, MT-from-Robertson."
-    },
-    {
-      "type": "strategy",
-      "context": "mermin_ghz_test",
-      "description": "approach: import MerminGHZ; prove ghzState\u22600, eigenvalue-uniqueness (4 is THE Mermin eigenvalue via smul_eq_zero), then mermin_quantum_value_matches_derived locking benchmark literal\u2192derived eigenvalue. Genuine: change 4\u21923 and the file won't compile."
-    },
-    {
-      "type": "discovery",
-      "context": "mermin_ghz_test",
-      "description": "learned: completed the TestablePrediction 5-part scaffold for MerminGHZTest \u2014 part 5 (cross-reference theorem) was missing because no core Mermin operator existed until s680-686. asserted\u2192derived: the dashboard '4' is now a theorem, not a citation."
-    },
-    {
-      "type": "pattern",
-      "context": "bell_singlet",
-      "description": "pattern: the s686 vKron + kron_mulVec_vKron mixed-product bridge is reusable at ANY arity \u2014 3-qubit GHZ (M=4) AND 2-qubit singlet (ZZ=\u22121) both close by 'simp only [..\u03c3-actions, smul_vKron..]; module'. One brick, two nonlocality witnesses."
-    },
-    {
-      "type": "strategy",
-      "context": "session_687",
-      "description": "session 687: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "superdense_coding",
-      "description": "next-iteration target teed up: superdense coding 2 bits/qubit \u2014 derive from orthogonality of the 4 Pauli-corrected Bell states {I,X,Z,XZ}|\u03a6+\u27e9. Reuses s686 vKron substrate (singletState IS |\u03a8\u207b\u27e9). MEDIUM: 4 Bell states + corrections (drop-in mulVec) + Bell-basis orthogonality (needs \u2102\u2074 conjugate inner"
-    },
-    {
-      "type": "discovery",
-      "context": "superdense_coding",
-      "description": "learned: the s686 vKron substrate extends to the FULL Bell basis \u2014 4 Pauli corrections {I,X,Y,Z}\u22971 on |\u03a6+\u27e9 give the 4 Bell states (drop-in mulVec), and Hermitian orthogonality (star u \u2b1d\u1d65 v = 0) closes by one simp over the 4-element \u2102\u2074 sum. The '2 bits' IS log\u2082(4 distinguishable)."
-    },
-    {
-      "type": "strategy",
-      "context": "session_688",
-      "description": "session 688: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "asymptotic_freedom_test",
-      "description": "iter 12 diversifies to the Yang-Mills pillar: wire the measured \u03b1_s 3-scale running to the PROVED \u03b2\u2080>0 for SU(3) (betaCoefficient_SUN_pos). Fixes a docstring overclaim \u2014 the long-chain bundle says '\u03b2\u2080(SU(3))<0' but never references betaCoefficient_SUN."
-    },
-    {
-      "type": "strategy",
-      "context": "session_691",
-      "description": "session 691: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "chsh_pauli_ceiling",
-      "description": "CHSH 2sqrt2 'multi-session holdout' was 80% built: PauliCHSH.lean already had the Pauli observables + SOS identity; only the C*-norm (open scoped Matrix.Norms.L2Operator) + 4 IsSelfAdjoint lemmas were missing to fire the abstract chsh_tsirelson_ceiling. Door installed, not a wall."
-    },
-    {
-      "type": "strategy",
-      "context": "validation_derivation",
-      "description": "F2 quantum-info cluster now fully harvested at the ceiling level (Mermin M=4, Bell ZZ=-1, superdense 2bits, CHSH 2sqrt2). Next: same scope-the-norm pattern for Mermin ||M||<=4; re-price MT-from-Robertson + Casimir."
-    },
-    {
-      "type": "strategy",
-      "context": "session_692",
-      "description": "session 692: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "merminOp \u2016M\u2016=4",
-      "description": "Recon: the Mermin ceiling carried as the 'multi-session sibling holdout' is one scope-the-norm away \u2014 AND unlike CHSH it reaches saturation \u2016M\u2016=4 exactly, because the GHZ eigenvector (mermin_ghz_value) is already built. CHSH only got the upper bound."
-    },
-    {
-      "type": "strategy",
-      "context": "session_693",
-      "description": "session 693: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
       "type": "strategy",
       "context": "session_694",
       "description": "session 694: briefing ingested; specific strategy events to follow as work begins"
@@ -28463,6 +28383,11 @@
       "type": "discovery",
       "context": "ehrenfest_general",
       "description": "Estimated the general Ehrenfest brick (toward the MT quantum-speed-limit node) as hard calculus. The calculus was routine; the real blocker was that this abstract complex Hilbert space lacks a global IsScalarTower R C H instance, so restrictScalars/clm_apply over the real time-parameter silently fai"
+    },
+    {
+      "type": "strategy",
+      "context": "session_697",
+      "description": "session 697: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -33525,7 +33450,7 @@
     "journal_insights": 3420,
     "successful_attempts": 312,
     "failed_attempts": 156,
-    "activity_events": 22,
+    "activity_events": 7,
     "effectiveness_scored": 330
   },
   "by_module": {

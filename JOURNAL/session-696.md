@@ -207,6 +207,45 @@ registered sorry. The QSL node bound remains the asserted
   usage). Ehrenfest recon done inline by reading the files — not on the agents'
   critical path.
 
+## Addendum — Plain-Language Gloss node-narrative backfill COMPLETE (289/289)
+
+A second thread of this session finished the **Plain-Language Gloss (PLG)**
+node-narrative backfill that the serial `claude`-CLI loop left at 97/281 when it
+died mid-run in s694. Every dashboard node card now carries an everyday-objects
+analogy plus an honest self-rated confidence: `narrative-audit --plg-gate` reports
+**"every node file has an analogy ✓ (289/289)"** (was 191 lacking).
+
+**Method (faster *and* better than the serial loop).** The 184 remaining files were
+authored by a parallel Workflow — one agent per file, each *reading the real Lean
+source* rather than the serial loop's references-plus-docstring-only input, writing a
+durable `scratchpad/plg-out/<idx>.json`; then `scripts/plg-merge-narratives.py` (new)
+folds them into `.narratives-db` with an `input_hash` recomputed exactly like
+`generate-narratives.py` (cache-compatible — a later generator run treats them as
+done). `scripts/plg-prep-manifest.py` (new) builds the per-index work inputs. The 8
+dashboard-node files absent from `.references-db` (Pauli, Tsirelson, BCS gap ratio,
+Josephson flux quantum, Mandelstam–Tamm, horizontal-lift Picard, COW neutron,
+Aharonov–Bohm) were hand-authored from their docstrings (the merge now accepts
+non-refs-db files).
+
+**The honest numbers.** Node-narrative confidence mean **74.0** (median 73, min 55,
+max 88) — all in the *good*/*lossy* bands, **0** inflated to "faithful", **0** files
+with confidence < 60 missing a mandatory "breaks" clause. The agents correctly flagged
+both where each metaphor leaks and where a file uses placeholder axioms vs. real proofs.
+
+**Process lesson.** ~16 concurrent agents tripped a *transient server-side* rate-limit
+("not your usage limit"); self-limiting to **chunks of 8** with a barrier between waves
+cleared it with zero failures. The throttle bounded instantaneous *width*, not total
+work. Committed `c14aa5c8c` (`.narratives-db` is gitignored → `git add -f`), pushed to
+both remotes, dashboard synced live. **Remaining (advisory, non-gating):** per-node
+metaphor *SVGs* — 284 node cards are text-only.
+
+In plain language: the dashboard's "explain it like I'm five" placards were two-thirds
+hung when the one-at-a-time hanger quit; this thread sent a crew in to finish all of
+them at once, each reading the actual exhibit, and the placards say out loud where the
+simple picture stops being true. (Analogy confidence: 80/100 — captures the coverage
+and the honesty valve, but understates that the real gain was source-grounded glosses,
+not just speed.)
+
 ## Literature / reference
 
 - **Ehrenfest, P.** "Bemerkung über die angenäherte Gültigkeit der klassischen
