@@ -7,7 +7,7 @@ difficulty: easy
 blockedBy:
 blocks:
 desc: Closed-form derivation of the dimensionless quantum-speed-limit saturation coefficients -- the Mandelstam-Tamm / Margolus-Levitin minimum tau*DeltaE/hbar = pi/2 and the Lloyd computation ceiling 2/pi -- each enclosed in a kernel-checked rational band from Mathlib's pi bounds, replacing the hand-typed 1.5708 / 0.6366 literals in QuantumSpeedLimitTest.
-relevance: The QSL prefactor pi/2 (Mandelstam-Tamm 1945, Margolus-Levitin 1998) and its inverse 2/pi (Lloyd's ultimate-laptop ceiling, 2000) are universal constants of unitary quantum dynamics. Previously the validation node asserted 1.5708 and 0.6366 as hand-entered decimals; this module DEFINES the closed forms pi/2 and 2/pi and proves each lies in a rational band derived from Mathlib's pi_gt_d4 / pi_lt_d4. A witness-depth upgrade (docs/WITNESS-DEPTH.md): the saturation CONSTANT is now a theorem. HONEST SCOPE: this derives the constant, NOT the physical inequality tau*DeltaE >= pi*hbar/2 -- that needs a general Ehrenfest evolution bridge (the in-repo `ehrenfest` is degenerate, only the [A,H]=0 case) plus a fidelity ODE integrated via arcsin, which is multi-session new mathematics left open.
+relevance: The QSL prefactor pi/2 (Mandelstam-Tamm 1945, Margolus-Levitin 1998) and its inverse 2/pi (Lloyd's ultimate-laptop ceiling, 2000) are universal constants of unitary quantum dynamics. Previously the validation node asserted 1.5708 and 0.6366 as hand-entered decimals; this module DEFINES the closed forms pi/2 and 2/pi and proves each lies in a rational band derived from Mathlib's pi_gt_d4 / pi_lt_d4. A witness-depth upgrade (docs/WITNESS-DEPTH.md): the saturation CONSTANT is now a theorem. HONEST SCOPE: this derives the constant, NOT the physical inequality tau*DeltaE >= pi*hbar/2 -- that needs the survival-probability cos-lower-bound plus its arcsin integration. The two earlier-named substrate pieces are now built in HilbertSpaceQM.lean (s696 ehrenfest_general, the general evolution bridge; s697 the survival amplitude A(t)=<psi,U(t)psi> + the constant-speed identity); the remaining cos^2 bound is multi-session new mathematics left open.
 ref: Mandelstam & Tamm, J. Phys. USSR 9, 249 (1945); Margolus & Levitin, Physica D 120, 188 (1998); Lloyd, Nature 406, 1047 (2000)
 url: https://en.wikipedia.org/wiki/Margolus%E2%80%93Levitin_theorem
 integrity: 100
@@ -36,14 +36,18 @@ identity (`mt_lloyd_product_eq_one`).
 ## What is derived vs. open (honest)
 
 The **dimensionless saturation constant** `π/2` is derived here. The **physical
-inequality** `τ·ΔE ≥ πℏ/2` itself is *not*: it would require (i) a general
-Ehrenfest bridge `d⟨A⟩/dt = (i/ℏ)⟨[H,A]⟩` — the in-repo `ehrenfest` only covers
-the commuting case `[A,H]=0` — and (ii) a fidelity differential inequality
-integrated via `Real.arcsin_one = π/2`. That is multi-session new mathematics and
-remains an open target (see `PhysProof/Physics/Quantum/HilbertSpaceQM.lean`,
-`uncertainty_principle`, the Robertson root from which the full bound descends).
-This module is the honest witness-depth upgrade of the *constant*, mirroring
-`BCSGapRatio`.
+inequality** `τ·ΔE ≥ πℏ/2` itself is *not*. Two of its substrate pieces are now
+built in `PhysProof/Physics/Quantum/HilbertSpaceQM.lean`: (i) the general Ehrenfest
+bridge `d⟨A⟩/dt = i⟨[H,A]⟩` is `ehrenfest_general` (s696) — the in-repo `ehrenfest`
+only covered the commuting case `[A,H]=0`; (ii) the survival amplitude
+`A(t) = ⟪ψ, U(t)ψ⟫`, its evolution law `A'(t) = -i⟪ψ, H U(t)ψ⟫`, and the
+constant-speed identity `‖d/dt(U(t)ψ)‖ = ‖Hψ‖` are `survivalAmplitude_hasDerivAt`
+and `timeEvolution_speed` (s697). What **remains open** is (iii) the
+survival-probability cos-lower-bound `|A(t)|² ≥ cos²(ΔE·t)` for `ΔE·t ≤ π/2` and
+(iv) its `Real.arcsin_one = π/2` integration to `τ·ΔE ≥ π/2`. That is multi-session
+new mathematics (the Robertson root it descends from is the sorry-free
+`uncertainty_principle`). This module is the honest witness-depth upgrade of the
+*constant*, mirroring `BCSGapRatio`.
 
 ## References
 * L. Mandelstam, I. Tamm, *The uncertainty relation between energy and time in

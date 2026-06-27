@@ -318,12 +318,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-26T20:00:45-06:00 -->
+<!-- Last updated: 2026-06-26T20:26:08-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 12
@@ -349,14 +349,14 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       696 sessions
+       697 sessions
 
 ### Next Priority
-- **MT-from-Robertson, remaining bricks** (re-priced): the Ehrenfest half is now
-  *done*. The remaining half is (i) a survival-probability cos-lower-bound and (ii)
-  an arcsin integration over `d⟨A⟩/dt`. Still multi-session; do not one-shot.
-- **Alternative substrate brick:** the Casimir ζ-seed `riemannZeta(-3) = +1/120`
-  (sign reconfirmed this session — pass-9's `−1/120` was wrong;
-  `riemannZeta_neg_nat_eq_bernoulli'` + `bernoulli'_four` give `+1/120`). It is a
-  clean 1-session Mathlib wire but **backs no node** (the Casimir node validates a
+1. **The cos² survival bound `|A(t)|² ≥ cos²(ΔE·t)` for `ΔE·t ≤ π/2`** — the larger
+   of the two remaining MT pieces. Two routes now have substrate: (a) integrate
+   `survivalAmplitude_hasDerivAt` using the constant-speed identity to bound the
+   Fubini–Study angle's rate by `ΔE` (geometric); (b) write `A(t)` as the energy
+   distribution's characteristic function via a spectral measure and apply the
+   Bhattacharyya second-moment inequality (analytic). Route (a) reuses
+   `timeEvolution_speed` directly. Genuinely multi-session — **do not one-shot.**
 - …(truncated — see latest journal)

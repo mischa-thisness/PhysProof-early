@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-26T20:00:08.261969",
+  "generated": "2026-06-26T20:25:31.919515",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -47446,7 +47446,7 @@
       "blockedBy": [],
       "blocks": [],
       "desc": "Closed-form derivation of the dimensionless quantum-speed-limit saturation coefficients -- the Mandelstam-Tamm / Margolus-Levitin minimum tau*DeltaE/hbar = pi/2 and the Lloyd computation ceiling 2/pi -- each enclosed in a kernel-checked rational band from Mathlib's pi bounds, replacing the hand-typed 1.5708 / 0.6366 literals in QuantumSpeedLimitTest.",
-      "relevance": "The QSL prefactor pi/2 (Mandelstam-Tamm 1945, Margolus-Levitin 1998) and its inverse 2/pi (Lloyd's ultimate-laptop ceiling, 2000) are universal constants of unitary quantum dynamics. Previously the validation node asserted 1.5708 and 0.6366 as hand-entered decimals; this module DEFINES the closed forms pi/2 and 2/pi and proves each lies in a rational band derived from Mathlib's pi_gt_d4 / pi_lt_d4. A witness-depth upgrade (docs/WITNESS-DEPTH.md): the saturation CONSTANT is now a theorem. HONEST SCOPE: this derives the constant, NOT the physical inequality tau*DeltaE >= pi*hbar/2 -- that needs a general Ehrenfest evolution bridge (the in-repo `ehrenfest` is degenerate, only the [A,H]=0 case) plus a fidelity ODE integrated via arcsin, which is multi-session new mathematics left open.",
+      "relevance": "The QSL prefactor pi/2 (Mandelstam-Tamm 1945, Margolus-Levitin 1998) and its inverse 2/pi (Lloyd's ultimate-laptop ceiling, 2000) are universal constants of unitary quantum dynamics. Previously the validation node asserted 1.5708 and 0.6366 as hand-entered decimals; this module DEFINES the closed forms pi/2 and 2/pi and proves each lies in a rational band derived from Mathlib's pi_gt_d4 / pi_lt_d4. A witness-depth upgrade (docs/WITNESS-DEPTH.md): the saturation CONSTANT is now a theorem. HONEST SCOPE: this derives the constant, NOT the physical inequality tau*DeltaE >= pi*hbar/2 -- that needs the survival-probability cos-lower-bound plus its arcsin integration. The two earlier-named substrate pieces are now built in HilbertSpaceQM.lean (s696 ehrenfest_general, the general evolution bridge; s697 the survival amplitude A(t)=<psi,U(t)psi> + the constant-speed identity); the remaining cos^2 bound is multi-session new mathematics left open.",
       "ref": "Mandelstam & Tamm, J. Phys. USSR 9, 249 (1945); Margolus & Levitin, Physica D 120, 188 (1998); Lloyd, Nature 406, 1047 (2000)",
       "url": "https://en.wikipedia.org/wiki/Margolus%E2%80%93Levitin_theorem",
       "integrity": "100",

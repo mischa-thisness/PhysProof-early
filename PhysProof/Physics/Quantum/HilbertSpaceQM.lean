@@ -553,6 +553,116 @@ theorem ehrenfest_general_expectation (A H_op : Observable H) (ψ : QuantumState
 #check @ehrenfest_general
 #check @ehrenfest_general_expectation
 
+/-! ### Survival amplitude and the Mandelstam–Tamm evolution speed
+
+The Mandelstam–Tamm quantum-speed-limit inequality `τ·ΔE ≥ πℏ/2` is proved by
+differentiating the **survival amplitude** `A(t) = ⟪ψ, U(t)ψ⟫` — the overlap of the
+time-evolved state with the initial state — and bounding how fast its modulus can
+decay.  The results below construct that amplitude as a Lean object, prove its
+evolution law `A'(t) = -i⟪ψ, H U(t)ψ⟫` (the `ehrenfest_general` companion with the
+*fixed* state `ψ` frozen in the conjugate-linear first slot), the initial slope
+`A'(0) = -i⟨H⟩`, and the **Anandan–Aharonov constant-speed identity**
+`‖d/dt(U(t)ψ)‖ = ‖Hψ‖` — the evolved state traverses Hilbert space at a constant
+rate fixed by the energy spread.  Units: `ℏ = 1`.
+
+HONEST SCOPE: these are the *substrate bricks* for the survival-probability
+cos-lower-bound, **not** the Mandelstam–Tamm inequality itself and **not** the
+validation node.  The quantum-speed-limit node's bound stays the asserted axiom
+`margolus_levitin_action_lower_bound_axiom` (`MathLibDebt.lean`).  The remaining
+work toward `τ·ΔE ≥ π/2` is the cos² bound `|A(t)|² ≥ cos²(ΔE·t)` for `ΔE·t ≤ π/2`
+and the `arcsin` integration.  (The companion node `MandelstamTammConstant` derives
+the saturation *constant* `π/2`; the general Ehrenfest bridge its docstring once
+named as the missing first piece is now `ehrenfest_general`, s696.) -/
+
+/-- The **survival amplitude** `A(t) = ⟪ψ, U(t)ψ⟫`: the overlap of the time-evolved
+state with the initial state.  Its modulus-squared `|A(t)|²` is the survival
+probability that the Mandelstam–Tamm bound governs. -/
+noncomputable def survivalAmplitude (H_op : Observable H) (ψ : QuantumState H) (t : ℝ) : ℂ :=
+  inner (𝕜 := ℂ) ψ.1 (timeEvolution H_op t ψ.1)
+
+/-- `U(0) = 1`: time evolution by zero is the identity (the operator exponential of `0`). -/
+private lemma timeEvolution_zero (H_op : Observable H) : timeEvolution H_op 0 = 1 := by
+  unfold timeEvolution
+  simp [NormedSpace.exp_zero]
+
+/-- The survival amplitude starts at `1`: `A(0) = ⟪ψ, ψ⟫ = ‖ψ‖² = 1`. -/
+theorem survivalAmplitude_zero (H_op : Observable H) (ψ : QuantumState H) :
+    survivalAmplitude H_op ψ 0 = 1 := by
+  unfold survivalAmplitude
+  rw [timeEvolution_zero, ContinuousLinearMap.one_apply, inner_self_eq_norm_sq_to_K, ψ.2]
+  norm_num
+
+/-- **Survival-amplitude evolution law.**  `d/dt ⟪ψ, U(t)ψ⟫ = -i⟪ψ, H U(t)ψ⟫`.  Only
+the second factor is differentiated — the fixed initial state `ψ` sits in the
+conjugate-linear first slot — the survival-amplitude companion of `ehrenfest_general`
+(an independent product-rule derivation, not a special case, with the initial state
+held fixed in the first slot).  This is the derivative the MT bound integrates. -/
+theorem survivalAmplitude_hasDerivAt (H_op : Observable H) (ψ : QuantumState H) (t : ℝ) :
+    HasDerivAt (survivalAmplitude H_op ψ)
+      (-Complex.I * inner (𝕜 := ℂ) ψ.1 (H_op.op (timeEvolution H_op t ψ.1))) t := by
+  have hf : HasDerivAt (fun _ : ℝ => ψ.1) 0 t := hasDerivAt_const t ψ.1
+  have hg : HasDerivAt (fun s : ℝ => timeEvolution H_op s ψ.1)
+      ((-Complex.I) • (H_op.op (timeEvolution H_op t ψ.1))) t :=
+    timeEvolution_hasDerivAt_apply H_op ψ t
+  have h := hf.inner ℂ hg
+  simpa only [survivalAmplitude, inner_smul_right, inner_zero_left, add_zero] using h
+
+/-- The **initial slope** of the survival amplitude is `-i⟨H⟩`: `A'(0) = -i·⟨H⟩_ψ`.
+A corollary of `survivalAmplitude_hasDerivAt` at `t = 0` with the reality of
+`⟪ψ, Hψ⟫` (so it equals `⟨H⟩` as a complex number). -/
+theorem survivalAmplitude_hasDerivAt_zero (H_op : Observable H) (ψ : QuantumState H) :
+    HasDerivAt (survivalAmplitude H_op ψ)
+      (-Complex.I * (expectationValue H_op ψ : ℂ)) 0 := by
+  have h := survivalAmplitude_hasDerivAt H_op ψ 0
+  rw [timeEvolution_zero] at h
+  simp only [ContinuousLinearMap.one_apply] at h
+  have hreal : inner (𝕜 := ℂ) ψ.1 (H_op.op ψ.1) = (expectationValue H_op ψ : ℂ) := by
+    apply Complex.ext
+    · simp [expectationValue]
+    · simp [expectationValue_real H_op ψ]
+  rwa [hreal] at h
+
+/-- Time evolution preserves inner products: `⟪U(t)x, U(t)y⟫ = ⟪x, y⟫` (it is
+unitary, `U(t)†U(t) = 1`). -/
+theorem timeEvolution_inner_map (H_op : Observable H) (t : ℝ) (x y : H) :
+    inner (𝕜 := ℂ) (timeEvolution H_op t x) (timeEvolution H_op t y)
+      = inner (𝕜 := ℂ) x y := by
+  have hkey : (timeEvolution H_op t).adjoint (timeEvolution H_op t x) = x := by
+    have h := congr_fun (congr_arg DFunLike.coe (timeEvolution_unitary H_op t)) x
+    simpa [ContinuousLinearMap.mul_apply] using h
+  rw [← ContinuousLinearMap.adjoint_inner_left (timeEvolution H_op t) y
+        (timeEvolution H_op t x), hkey]
+
+/-- Time evolution is an isometry: `‖U(t)x‖ = ‖x‖`. -/
+theorem timeEvolution_isometry (H_op : Observable H) (t : ℝ) (x : H) :
+    ‖timeEvolution H_op t x‖ = ‖x‖ := by
+  rw [norm_eq_sqrt_re_inner (𝕜 := ℂ) (timeEvolution H_op t x),
+      norm_eq_sqrt_re_inner (𝕜 := ℂ) x, timeEvolution_inner_map]
+
+/-- **Constant evolution speed.**  For any state vector `x`, the norm of the velocity
+`d/dt(U(t)x) = -i·H·U(t)x` (the derivative from `timeEvolution_hasDerivAt_apply`,
+at `x = ψ.1`) equals `‖Hx‖` for every `t` — the evolved state traverses Hilbert
+space at a *constant* rate `‖Hx‖ = √⟨H²⟩` (the phase-inclusive speed).  The canonical
+Anandan–Aharonov **projective** speed is `ΔE = ‖(H − ⟨H⟩)x‖` (this file's `stdDev`,
+via `stdDev_eq_norm_shifted`) — the same identity applied to the mean-shifted
+Hamiltonian `H − ⟨H⟩`; that `ΔE` corollary is the next brick toward the speed
+limit. -/
+theorem timeEvolution_speed (H_op : Observable H) (x : H) (t : ℝ) :
+    ‖(-Complex.I) • (H_op.op (timeEvolution H_op t x))‖ = ‖H_op.op x‖ := by
+  have hcomm : H_op.op (timeEvolution H_op t x)
+      = timeEvolution H_op t (H_op.op x) := by
+    have hC : Commute (timeEvolution H_op t) H_op.op := by
+      change Commute (NormedSpace.exp ((-Complex.I * (↑t : ℂ)) • H_op.op)) H_op.op
+      exact ((Commute.refl H_op.op).smul_left (-Complex.I * (↑t : ℂ))).exp_left
+    simpa [ContinuousLinearMap.mul_apply] using
+      (congr_fun (congr_arg DFunLike.coe hC.eq) x).symm
+  rw [hcomm, norm_smul, timeEvolution_isometry]
+  simp [Complex.norm_I]
+
+#check @survivalAmplitude_hasDerivAt
+#check @survivalAmplitude_hasDerivAt_zero
+#check @timeEvolution_speed
+
 end PhysProof
 
 -- ============================================================
@@ -565,5 +675,11 @@ assert_no_sorry timeEvolution_hasDerivAt
 assert_no_sorry timeEvolution_hasDerivAt_apply
 assert_no_sorry ehrenfest_general
 assert_no_sorry ehrenfest_general_expectation
+assert_no_sorry survivalAmplitude_zero
+assert_no_sorry survivalAmplitude_hasDerivAt
+assert_no_sorry survivalAmplitude_hasDerivAt_zero
+assert_no_sorry timeEvolution_inner_map
+assert_no_sorry timeEvolution_isometry
+assert_no_sorry timeEvolution_speed
 end PhysProof
 -- ============================================================
