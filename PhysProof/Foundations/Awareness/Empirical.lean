@@ -47,6 +47,27 @@ windows — "right ballpark," not "PhysProof predicts the value." Status: zero
 sorrys, zero axioms; results assert_no_sorry + assert_pure_kernel guarded.
 -/
 
+/- PLAIN
+Think of a **scorecard** that holds the project's physics outputs up against real lab measurements. Each row is a measured number — a PDG/CODATA value with its error bar — that has to land inside the **window** the theory allows. Eight rows are deliberately wide sanity windows, just checking the answer is in the right ballpark. One row is the genuine catch: a hydrogen 1S-2S frequency the project **derives** from scratch lands almost dead-center on the Parthey 2011 measurement, agreeing to about five parts in ten thousand. That single tracking prediction is what turns condition A4 from an empty "0 equals 0" into real empirical coupling.
+confidence: 85
+breaks: The drawing shows five rows for nine entries, so the one-genuine-vs-eight-ballpark honesty scope is conveyed only by the lone centered green window rather than by exact count.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="14" y1="12" x2="14" y2="68" stroke="var(--text2)"/>
+  <line x1="22" y1="18" x2="64" y2="18" stroke="var(--text2)"/>
+  <circle cx="34" cy="18" r="2" stroke="var(--text2)"/>
+  <line x1="20" y1="30" x2="60" y2="30" stroke="var(--text2)"/>
+  <circle cx="50" cy="30" r="2" stroke="var(--text2)"/>
+  <line x1="38" y1="42" x2="50" y2="42" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="38" y1="39" x2="38" y2="45" stroke="var(--green)"/>
+  <line x1="50" y1="39" x2="50" y2="45" stroke="var(--green)"/>
+  <circle cx="44" cy="42" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="24" y1="54" x2="66" y2="54" stroke="var(--text2)"/>
+  <circle cx="33" cy="54" r="2" stroke="var(--text2)"/>
+  <line x1="22" y1="66" x2="58" y2="66" stroke="var(--text2)"/>
+  <circle cx="46" cy="66" r="2" stroke="var(--text2)"/>
+</svg>
+-/
+
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Awareness.PhysProof
 import PhysProof.Validation.ParticlePhysics.SpectralTest

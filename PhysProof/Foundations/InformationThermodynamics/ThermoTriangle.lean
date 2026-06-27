@@ -19,6 +19,25 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Imagine three different vending machines — one charges you a coin to **erase** a note, one pays you a coin when you reveal a secret, and one sets the minimum time a turnstile takes to flip. You discover all three are calibrated to the exact same coin: a tiny chunk of heat per bit of information. This file is the receipt that pins the three machines together as corners of one triangle around that shared coin, proving the bookkeeping is consistent. The two thermodynamic corners lock onto the coin exactly; the timing corner (drawn amber) rhymes with it but runs on a different, motion-based clock rather than a heat-coin.
+confidence: 76
+breaks: the central single coin suggests all three share kT ln 2, but side 3 (Mandelstam-Tamm) is the dimensionally-distinct action quantum πℏ/(2ΔE), not a heat-coin — the amber timing vertex flags this but the shared-coin image still over-unifies it.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <polygon points="40,12 16,60 64,60" stroke="var(--text2)"/>
+  <line x1="40" y1="16" x2="40" y2="33" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="20" y1="57" x2="34" y2="48" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="60" y1="57" x2="46" y2="48" stroke="var(--amber)" stroke-width="2.2"/>
+  <circle cx="40" cy="42" r="8" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="40" cy="42" r="4.5" stroke="var(--green)"/>
+  <circle cx="40" cy="12" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="16" cy="60" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="64" cy="60" r="4" stroke="var(--amber)"/>
+  <line x1="64" y1="60" x2="64" y2="57" stroke="var(--amber)"/>
+  <line x1="64" y1="60" x2="66.5" y2="60.5" stroke="var(--amber)"/>
+</svg>
+-/
 /-
 # Information-Thermodynamic Triangle
 

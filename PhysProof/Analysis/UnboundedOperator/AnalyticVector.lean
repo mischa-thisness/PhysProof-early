@@ -56,6 +56,25 @@ states under the lattice approximation and the Schwartz space S(ℝ⁴) under th
 continuum action. Both routes feed into the Layer-9 Wightman-axiom verification.
 -/
 
+/- PLAIN
+Imagine you can only push a heavy door from a handful of standing spots, and you want to prove that, taken together, those pushes add up to one smooth, reversible swing rather than something that jams. This file defines what a **good standing spot** is — a place where you can push, push again, and push again, each nudge staying controlled so the motion never blows up — and sets up the rule that **enough good spots, spread densely, guarantee the whole door swings cleanly**. That clean global swing is written here as a stated assumption with a step-by-step plan to actually prove it — drawn as a dashed arc because it is not yet a finished proof.
+confidence: 67
+breaks: The door captures controlled repeated application extending to a clean global motion, but loses self-adjointness vs. mere symmetry, the complex-analytic radius of convergence, and why this specifically licenses unitary quantum time evolution and a spectral mass gap.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="10,60 18,52 24,46 29,43" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="10" cy="60" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="29" cy="43" r="2.6" stroke="var(--text2)"/>
+  <line x1="29" y1="43" x2="62" y2="43" stroke="var(--green)" stroke-width="2.6"/>
+  <circle cx="60" cy="43" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M62 43 A 33 33 0 0 0 47 14" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <line x1="29" y1="43" x2="47" y2="14" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <circle cx="16" cy="70" r="1.7" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="26" cy="71" r="1.7" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="36" cy="70" r="1.7" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="46" cy="71" r="1.7" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 import PhysProof.Analysis.UnboundedOperator.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.SpecificLimits.Basic

@@ -56,6 +56,29 @@ with entries bounded by `R`.
 This module proves, unconditionally, that a ReLU neural network can approximate the spectral gap of any bounded Hermitian matrix to within ε — the capstone neural_extends_bf_gap_detection_unconditional — turning a hand-built Brainfuck gap detector into a learned, certified one and bridging "It from Bit" computation to spectral physics. The strategy extends the spectral gap from the Hermitian submanifold to all of ℝ^(n×n) by entry-wise symmetrization (symmetrizeMatrix, shown Hermitian, identity-on-Hermitian, and continuous), applies the multivariate Universal Approximation Theorem (Cybenko 1989) on the compact cube boundedCube via universal_approximation_certified_unconditional, then transfers the error bound back through gapExtended_of_isHermitian. Continuity of the gap rests on eigenvalue continuity (Weyl 1912 / Bhatia Thm VI.2.1). Crucially, sessions 344–347 retired SLICES of the supporting axiom by genuine proof: hermitian_smallest_eigenvalue_continuous and hermitian_largest_eigenvalue_continuous via Courant–Fischer Rayleigh iInf/iSup, hermitian_eigenvalues₀_continuous_n3_middle via trace decomposition, and hermitian_eigenvalues₀_continuous_n4_k1/k2 via Newton–Girard/Vieta plus the quadratic formula, yielding spectralGapMatrix_continuous_for_n_le_4. Formalization status: the file is sorry-free — zero real sorry proof-terms (every "sorry" token sits in a docstring or an assert_no_sorry regression guard). It carries exactly one local axiom, hermitian_eigenvalues₀_continuous, which is now structurally redundant for n ≤ 4 (those branches are pure-kernel) and live only in the n ≥ 5 fallback inside spectralGapMatrix_continuous_unconditional.
 -/
 
+/- PLAIN
+Imagine a machine that, shown the blueprint of any balanced see-saw, reads off the **gap between its two lowest resting positions** — and you want to prove a flexible, trainable gadget (a neural network) can learn to report that gap to any accuracy you demand. This file proves exactly that, leaning on the everyday fact that **nudging the see-saw a little only nudges its resting positions a little** (eigenvalues move smoothly when the matrix moves), so a smooth-enough target can always be matched by the network.
+confidence: 72
+breaks: A see-saw's 'resting positions' are not literally a matrix's eigenvalues; the mechanical-equilibrium picture is a loose stand-in for the Rayleigh-quotient spectrum, and the epsilon-tolerance and Weyl continuity are only suggested, not quantified.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="8" cy="30" r="2.6" stroke="var(--text2)"/>
+  <circle cx="8" cy="50" r="2.6" stroke="var(--text2)"/>
+  <line x1="10.3" y1="31" x2="19" y2="39" stroke="var(--text2)"/>
+  <line x1="10.3" y1="49" x2="19" y2="41" stroke="var(--text2)"/>
+  <circle cx="22" cy="40" r="3.2" stroke="var(--amber)"/>
+  <line x1="25" y1="40" x2="41" y2="40" stroke="var(--text2)"/>
+  <line x1="44" y1="14" x2="44" y2="66" stroke="var(--text2)"/>
+  <line x1="44" y1="20" x2="53" y2="20" stroke="var(--text2)"/>
+  <line x1="44" y1="32" x2="53" y2="32" stroke="var(--text2)"/>
+  <line x1="44" y1="47" x2="58" y2="47" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="44" y1="60" x2="58" y2="60" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="64" y1="47" x2="64" y2="60" stroke="var(--green)"/>
+  <polyline points="61,50 64,47 67,50" stroke="var(--green)"/>
+  <polyline points="61,57 64,60 67,57" stroke="var(--green)"/>
+  <line x1="44" y1="62.6" x2="55" y2="62.6" stroke="var(--amber)" stroke-dasharray="2 2"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Weyl 1912
   doi: 10.1007/BF01456804

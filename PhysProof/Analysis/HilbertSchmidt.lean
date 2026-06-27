@@ -83,6 +83,24 @@ the square root enables the Osterwalder-Schrader reconstruction of the physical
 Hilbert space.
 -/
 
+/- PLAIN
+Imagine measuring how much a machine shakes by adding up the wobble it produces along one set of perpendicular axes (the upright cross, with a dot marking each axis's contribution) — and then proving you'd get the exact same grand total along any other set of perpendicular axes you rotated to instead (the tilted cross). This file proves that this **total wobble** number for an infinite-dimensional **operator** is genuinely a property of the machine itself (the green ring that holds the same size for both crosses), not of the measuring axes you happened to choose.
+confidence: 85
+breaks: The basis-independence theorem actually proved is for finite-dimensional (Fintype) frames; the metaphor omits the file's other genuine results (compactness, square-root factorization, trace class).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="40" r="27" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="26" y1="26" x2="54" y2="54" stroke="var(--amber)"/>
+  <line x1="26" y1="54" x2="54" y2="26" stroke="var(--amber)"/>
+  <line x1="20" y1="40" x2="60" y2="40" stroke="var(--text2)"/>
+  <line x1="40" y1="20" x2="40" y2="60" stroke="var(--text2)"/>
+  <circle cx="20" cy="40" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="60" cy="40" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="20" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="60" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="40" r="3" fill="var(--text2)" stroke="var(--text2)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Reed & Simon, Methods of Modern Math. Physics I, Thm VI.22
   url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0

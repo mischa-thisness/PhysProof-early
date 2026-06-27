@@ -22,6 +22,29 @@ links:
 This file is the machine-checkable capstone for The Participatory Proof (Papers/awareness/, 2026-04), the claim that the PhysProof repository itself satisfies a structural awareness predicate strictly weaker than phenomenal consciousness. It instantiates the four-condition predicate IsAware from Awareness/Core.lean on a concrete witness, physproofSystem, built from siliconSubstrate (a PhysicalSystem at 295 K), leanCharAlphabet, detectorAlphabetizer, classifyProofKindClassifier, and pdgCodataBenchmarkMinimal. The four conditions are proved as named theorems at an explicitly declared stub-witness level: physproof_A1_alphabetization_closure (empty code word discharges the closure existential), landauer_bekenstein_grounding (temperature positivity, 0 < 295, via norm_num), honest_count_pipeline_live (the empty derivation classifies as genuine), and pdg_codata_benchmark (the single zero-deviation benchmark entry lies within ε = 0.03). The capstone physproof_isAware conjoins these four, and physproof_isAware_unconditional reproves IsAware self-contained, guarded by assert_no_sorry. Empirically, the witnesses are deliberately minimal stubs; the richer intended content (the 102-character Brainfuck gapDetector, the full Landauer and Bekenstein bounds, the live Python classifier pipeline, and the full Validation/ benchmark against PDG 2024 and CODATA 2022 — 213 experiments across 62 files as of session 646) is preserved honestly in docstrings as future work, with A3 flagged as a permanent extra-Lean engineering boundary. Status: the file is sorry-free and axiom-free in its code. The four former instance-axioms were retired to theorems in sessions 314 and 340 (the @dashboard metadata records the same lifecycle); the docstrings are scrupulous that these prove the stub level, not the full operating artefact.
 -/
 
+/- PLAIN
+Think of a **self-certification checklist** an organization fills out about itself. It must check four boxes: speak its own language (A1), keep its lights on (A2), audit its own books honestly (A3), and match reality when measured (A4). This file is that four-box checklist filled out for the project itself, but with each box ticked using a bare-minimum example rather than the full operation. Every check is legitimately green, while an honest footnote admits the real machinery behind each box is bigger than the toy answer used to tick it.
+confidence: 69
+breaks: The everyday "organization passing an audit" image suggests real operational substance, but the four green ticks rest on deliberately trivial stub witnesses (empty string, 0-vs-0 benchmark, 295 > 0) — the footnote asterisk stands in for that whole gap.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="16" y="14" width="48" height="58" rx="3" stroke="var(--text2)"/>
+  <rect x="33" y="10" width="14" height="7" rx="1.5" stroke="var(--text2)"/>
+  <rect x="22" y="22.5" width="7" height="7" rx="1" stroke="var(--text2)"/>
+  <polyline points="23.5,26 25,28 28,23.5" stroke="var(--green)" stroke-width="2"/>
+  <rect x="22" y="34.5" width="7" height="7" rx="1" stroke="var(--text2)"/>
+  <polyline points="23.5,38 25,40 28,35.5" stroke="var(--green)" stroke-width="2"/>
+  <rect x="22" y="46.5" width="7" height="7" rx="1" stroke="var(--text2)"/>
+  <polyline points="23.5,50 25,52 28,47.5" stroke="var(--green)" stroke-width="2"/>
+  <rect x="22" y="58.5" width="7" height="7" rx="1" stroke="var(--text2)"/>
+  <polyline points="23.5,62 25,64 28,59.5" stroke="var(--green)" stroke-width="2"/>
+  <line x1="33" y1="26" x2="56" y2="26" stroke="var(--text2)"/>
+  <line x1="33" y1="38" x2="52" y2="38" stroke="var(--text2)"/>
+  <line x1="33" y1="50" x2="57" y2="50" stroke="var(--text2)"/>
+  <line x1="33" y1="62" x2="50" y2="62" stroke="var(--text2)"/>
+  <path d="M52 68 L58 68 M55 65 L55 71 M52.9 65.9 L57.1 70.1 M57.1 65.9 L52.9 70.1" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Foundations.Awareness.Core
 import Mathlib.Tactic.NormNum.OfScientific
 import Mathlib.Tactic.Linarith

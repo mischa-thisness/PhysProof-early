@@ -27,6 +27,23 @@ spin network vertices, and the triangle inequality determines which trivalent
 intertwiners are admissible -- the fundamental selection rule for spin foam models.
 -/
 
+/- PLAIN
+Think of each spin label as a kind of **building block** that comes in sizes 1, 2, 3, and up, and a strict rule for which three blocks may meet at a joint: no block can be longer than the other two laid end to end, like the sides of a triangle. The file proves the bookkeeping that when you combine two blocks every smaller piece is accounted for with **none left over** — exactly the grammar that lets these blocks be stitched into a network describing the shape of space. The deepest combining rule (the amber bridge) is still assumed, not yet proved.
+confidence: 71
+breaks: Shows the triangle-rule joint and block sizes but not that the blocks are symmetry-action representations, nor the dimension-counting bookkeeping that is the actually-proved theorem; the deep combining isomorphism (amber bridge) remains an axiom.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <polygon points="16,22 64,22 40,68" stroke="var(--text2)"/>
+  <line x1="40" y1="40" x2="17" y2="23" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="40" y1="40" x2="63" y2="23" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="40" y1="40" x2="40" y2="66" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="40" cy="40" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="16" cy="22" r="2.5" stroke="var(--green)"/>
+  <circle cx="64" cy="22" r="4" stroke="var(--green)"/>
+  <circle cx="40" cy="68" r="5.5" stroke="var(--green)"/>
+  <path d="M16 22 Q 40 8 64 22" stroke="var(--amber)" stroke-dasharray="3 3"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Hall, Lie Groups, Lie Algebras, and Representations (2nd ed.), Springer 2015
   url: https://doi.org/10.1007/978-3-319-13467-3

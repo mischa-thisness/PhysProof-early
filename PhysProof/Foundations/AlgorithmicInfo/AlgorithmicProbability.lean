@@ -72,6 +72,24 @@ lower bound on the probability of this physical fact.
   4th ed. Springer. Chapter 4.
 -/
 
+/- PLAIN
+Imagine guessing what a mystery machine will print by betting on every instruction-tape that could produce it, but staking far more on the short, simple tapes than the long, fiddly ones — this file makes that staking rule precise and proves it never gets badly out-bet by any **rule-following predictor**. The shortest tape carries the biggest stake: it's a mathematical way of saying the simplest explanation deserves the most credence.
+confidence: 76
+breaks: The drawing shows stakes shrinking with tape length, but the dominance guarantee (no computable predictor out-bets the prior) is assumed via a structural field rather than depicted as proven, and the physics-probability link stays conjectural.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="9" y="16" width="12" height="5" rx="1" stroke="var(--text2)"/>
+  <circle cx="30" cy="18.5" r="5" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="34" y1="21" x2="61" y2="38" stroke="var(--green)" stroke-width="2.4"/>
+  <rect x="9" y="37" width="20" height="5" rx="1" stroke="var(--text2)"/>
+  <circle cx="37" cy="39.5" r="3" stroke="var(--text2)"/>
+  <line x1="40" y1="40" x2="61" y2="40" stroke="var(--text2)"/>
+  <rect x="9" y="58" width="28" height="5" rx="1" stroke="var(--text2)"/>
+  <circle cx="44" cy="60.5" r="1.9" stroke="var(--text2)"/>
+  <line x1="46" y1="60" x2="62" y2="43" stroke="var(--text2)"/>
+  <circle cx="66" cy="40" r="4.5" stroke="var(--text2)"/>
+</svg>
+-/
+
 import PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.InformationTheory.Coding.KraftMcMillan

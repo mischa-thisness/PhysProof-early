@@ -69,6 +69,26 @@ of Cubitt-Perez-Garcia-Wolf shows that no such program can work for
 gap detector is provably correct.
 -/
 
+/- PLAIN
+Imagine a tiny machine that reads a row of light switches packed into a small strip and answers one question with a single clean yes-or-no bit: is there a noticeable empty stretch between the switches that are on? This file builds that machine out of the simplest possible instructions — it lights one switch at the bottom for **yes** — and proves that when you write the machine down as text and read it back, you get **exactly** the same machine, no detail lost in translation.
+confidence: 70
+breaks: The drawing shows the gap-detection yes-bit but not the parse round-trip proof, and glosses the bit-packing and divmod bit-extraction plus why only finite spectra make the question decidable.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="12" width="64" height="14" rx="2" stroke="var(--text2)"/>
+  <circle cx="13" cy="19" r="2.6" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="24" cy="19" r="2.6" stroke="var(--text2)"/>
+  <circle cx="35" cy="19" r="2.6" stroke="var(--text2)"/>
+  <circle cx="46" cy="19" r="2.6" stroke="var(--text2)"/>
+  <circle cx="57" cy="19" r="2.6" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="68" cy="19" r="2.6" fill="var(--text2)" stroke="var(--text2)"/>
+  <path d="M19 29 L19 32 L51 32 L51 29" stroke="var(--amber)" stroke-width="2"/>
+  <line x1="40" y1="32" x2="40" y2="48" stroke="var(--text2)"/>
+  <polyline points="36,44 40,49 44,44" stroke="var(--text2)"/>
+  <circle cx="40" cy="60" r="8" stroke="var(--green)" stroke-width="2.2"/>
+  <polyline points="36,60 39,63 45,55" stroke="var(--green)" stroke-width="2"/>
+</svg>
+-/
+
 import PhysProof.Foundations.ItFromBit.Brainfuck
 import PhysProof.Foundations.ItFromBit.Interpreter
 import Mathlib.Util.AssertNoSorry

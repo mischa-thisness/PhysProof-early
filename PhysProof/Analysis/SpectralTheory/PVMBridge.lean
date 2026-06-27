@@ -58,6 +58,29 @@ which is a bounded self-adjoint operator with norm(B) <= 1. Apply THIS
 file's bounded spectral theorem to B, then lift back to T.
 -/
 
+/- PLAIN
+Imagine a measuring tape (the operator) that can read off any length: this file shows you can equivalently replace it with a complete set of labeled bins, one for every possible reading, so that dropping an object into the **spectral** bins and adding up reconstructs exactly the original tape's measurement. It also proves the tape's readings can never fall outside a fixed range, and sets up a trick for shrinking an infinitely long tape down to a finite one so the same binning argument still works.
+confidence: 77
+breaks: the bins are non-commuting projection operators and a single quantum state spreads across many bins at once; the reconstruction is an operator-valued integral, not an arithmetic sum into one bin.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="14" x2="68" y2="14" stroke="var(--text2)"/>
+  <line x1="24" y1="14" x2="24" y2="10" stroke="var(--text2)"/>
+  <line x1="40" y1="14" x2="40" y2="9" stroke="var(--text2)"/>
+  <line x1="56" y1="14" x2="56" y2="10" stroke="var(--text2)"/>
+  <path d="M12 9 L8 9 L8 19 L12 19" stroke="var(--green)"/>
+  <path d="M68 9 L72 9 L72 19 L68 19" stroke="var(--green)"/>
+  <line x1="40" y1="20" x2="40" y2="35" stroke="var(--amber)"/>
+  <polyline points="37,32 40,35 43,32" stroke="var(--amber)"/>
+  <circle cx="40" cy="25" r="2" fill="var(--amber)" stroke="var(--amber)"/>
+  <path d="M20 38 L20 50 L30 50 L30 38" stroke="var(--text2)"/>
+  <path d="M35 38 L35 50 L45 50 L45 38" stroke="var(--text2)"/>
+  <path d="M50 38 L50 50 L60 50 L60 38" stroke="var(--text2)"/>
+  <line x1="10" y1="64" x2="42" y2="64" stroke="var(--green)"/>
+  <polyline points="46,60 52,64 46,68" stroke="var(--green)"/>
+  <line x1="56" y1="64" x2="70" y2="64" stroke="var(--green)" stroke-width="2.4"/>
+</svg>
+-/
+
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint

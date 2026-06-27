@@ -19,6 +19,27 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Think of the Sun as the biggest possible computer you could ever build (the bright disc), and this file writes down its spec sheet — top **clock speed**, maximum **storage**, and the least energy each calculation must burn — all from the Sun's officially measured size, brightness, and temperature. Even **all the DNA** in every living thing on Earth (the tiny speck beside it) holds a vanishingly small amount of information next to what this stellar computer could in principle hold.
+confidence: 84
+breaks: The spec-sheet framing reads as a buildable machine, but these are absolute physical ceilings no real device approaches; a drawn size gap can't literally show a 44-order-of-magnitude difference.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="30" cy="40" r="16" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="30" y1="23" x2="30" y2="16" stroke="var(--green)"/>
+  <line x1="17.9" y1="27.9" x2="13" y2="23" stroke="var(--green)"/>
+  <line x1="42.1" y1="27.9" x2="47" y2="23" stroke="var(--green)"/>
+  <line x1="13" y1="40" x2="6" y2="40" stroke="var(--green)"/>
+  <line x1="17.9" y1="52.1" x2="13" y2="57" stroke="var(--green)"/>
+  <line x1="23" y1="35" x2="37" y2="35" stroke="var(--green)" stroke-width="1.2"/>
+  <line x1="23" y1="40" x2="35" y2="40" stroke="var(--green)" stroke-width="1.2"/>
+  <line x1="23" y1="45" x2="32" y2="45" stroke="var(--green)" stroke-width="1.2"/>
+  <line x1="45" y1="48" x2="57" y2="54" stroke="var(--text2)" stroke-width="1.1" stroke-dasharray="2 2"/>
+  <circle cx="63" cy="56" r="2.3" stroke="var(--text2)"/>
+  <line x1="63" y1="58" x2="63" y2="66" stroke="var(--text2)"/>
+  <path d="M63 61 q4 -1 5 -4" stroke="var(--text2)"/>
+</svg>
+-/
 /-
 # Solar Compute Substrate — the Sun's capacity, against the biosphere
 

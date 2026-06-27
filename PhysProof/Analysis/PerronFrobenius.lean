@@ -75,6 +75,23 @@ not yet formalized; transferKernel_pos records only the pointwise positivity of 
 kernel.
 -/
 
+/- PLAIN
+Imagine plucking a guitar string: of all the ways it can vibrate, **one mode rings loudest and most stably** while fainter overtones stay quieter, and this file proves that such a dominant mode genuinely exists and can be pinned down exactly for a well-behaved "stretching" operation. The proof chases a sequence of guesses that get louder and louder, then shows the guesses settle onto that one true loudest note rather than wandering off forever.
+confidence: 78
+breaks: A real plucked string has finitely many modes that converge trivially; the actual theorem lives in infinite dimensions, where compactness is precisely what stops the climbing guesses from escaping to no limit.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="38" x2="12" y2="50" stroke="var(--text2)"/>
+  <line x1="68" y1="38" x2="68" y2="50" stroke="var(--text2)"/>
+  <line x1="12" y1="44" x2="68" y2="44" stroke="var(--text2)"/>
+  <path d="M12 44 Q40 4 68 44" stroke="var(--green)" stroke-width="2.4"/>
+  <path d="M12 44 Q26 34 40 44 Q54 54 68 44" stroke="var(--amber)" stroke-width="1.3"/>
+  <circle cx="22" cy="39" r="1.5" stroke="var(--text2)"/>
+  <circle cx="29" cy="34" r="1.7" stroke="var(--text2)"/>
+  <circle cx="35" cy="29" r="2" stroke="var(--text2)"/>
+  <circle cx="40" cy="24" r="2.8" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Reed & Simon, Vol IV, Thm XIII.43
   url: https://doi.org/10.6028/nbs.ir.81-1645

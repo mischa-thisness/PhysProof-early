@@ -52,6 +52,26 @@ producing better approximations at each step.
 - Bishop & Bridges, Constructive Analysis (1985)
 -/
 
+/- PLAIN
+This file builds numbers the way a **good-enough ruler** works: instead of storing the "true" length of something all at once, it keeps a recipe that, on demand, hands you a measurement bracket guaranteed to contain the true value to within one tick — and you can always ask for a finer ruler, so the brackets shrink and close in on the real answer. It then checks the obvious bookkeeping: that adding two such recipes, multiplying them, or flipping their sign still yields an honest recipe whose error you can keep under control.
+confidence: 87
+breaks: Shrinking brackets capture the Cauchy rate and the limit, but the arithmetic bookkeeping (add/mul/neg) and the lone noncomputable toReal crossing are only hinted at, not drawn.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="62" x2="72" y2="62" stroke="var(--text2)"/>
+  <line x1="20" y1="62" x2="20" y2="56" stroke="var(--text2)"/>
+  <line x1="38" y1="62" x2="38" y2="56" stroke="var(--text2)"/>
+  <line x1="50" y1="62" x2="50" y2="57" stroke="var(--text2)"/>
+  <line x1="56" y1="62" x2="56" y2="58" stroke="var(--text2)"/>
+  <line x1="52" y1="18" x2="52" y2="62" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <line x1="28" y1="46" x2="62" y2="46" stroke="var(--green)" stroke-width="2"/>
+  <circle cx="44" cy="46" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="40" y1="37" x2="60" y2="37" stroke="var(--green)" stroke-width="2"/>
+  <circle cx="49" cy="37" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="47" y1="28" x2="57" y2="28" stroke="var(--green)" stroke-width="2"/>
+  <circle cx="51" cy="28" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Weihrauch, Computable Analysis: An Introduction
   url: https://doi.org/10.1007/978-3-642-56999-9

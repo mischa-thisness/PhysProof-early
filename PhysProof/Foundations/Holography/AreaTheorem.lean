@@ -19,6 +19,22 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Imagine two balls of dough squashed together into one larger ball — the new ball's surface always ends up bigger than the two original surfaces added together, never smaller. This file checks exactly that "surfaces only grow when things merge" rule for two **black holes** that LIGO actually watched collide, confirming the merged hole's area measure (62.2²) strictly beats the two smaller areas combined (36² + 29²). Here each disk's radius tracks its mass, so its area literally stands for mass-squared, and the final green horizon clears the dashed "just barely equal" threshold by about 1.8×.
+confidence: 80
+breaks: The drawing shows ordinary disk-area growth; it can't convey WHY horizons must grow — spacetime causal structure and the null energy condition that make area behave like entropy.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="16" cy="26" r="8.7" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="16" cy="54" r="7" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="13" y1="40" x2="19" y2="40" stroke="var(--text2)"/>
+  <line x1="16" y1="37" x2="16" y2="43" stroke="var(--text2)"/>
+  <line x1="28" y1="40" x2="40" y2="40" stroke="var(--text2)"/>
+  <polyline points="36,36 40,40 36,44" stroke="var(--text2)"/>
+  <circle cx="58" cy="40" r="15" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="58" cy="40" r="11.1" stroke="var(--amber)" stroke-dasharray="3 3"/>
+</svg>
+-/
 /-
 # Hawking Area Theorem — GW150914 witness
 

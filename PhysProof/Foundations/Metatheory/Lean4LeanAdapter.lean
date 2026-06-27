@@ -79,6 +79,23 @@ When Lean4Lean v4.30 lands:
    should reference only Lean4Lean + Lean kernel axioms.
 -/
 
+/- PLAIN
+This file is like a **certificate of calibration** for the ruler everyone in the workshop measures with: instead of just trusting the ruler, it points at the separate effort to check that the ruler itself is accurate. The folder is already labeled and clipped to the ruler — the heading is written and the conversion that connects the two sides is in place — but the calibration pages themselves are not yet filed inside.
+confidence: 72
+breaks: The calibration-certificate image suggests a verification already on file; really this is an empty interface stub that only names the Lean4Lean connection — the genuine soundness proof lives upstream and is not imported or re-proved here.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="14" y="8" width="52" height="9" rx="1.5" stroke="var(--text2)"/>
+  <line x1="24" y1="8" x2="24" y2="12" stroke="var(--text2)"/>
+  <line x1="36" y1="8" x2="36" y2="12" stroke="var(--text2)"/>
+  <line x1="48" y1="8" x2="48" y2="12" stroke="var(--text2)"/>
+  <line x1="60" y1="8" x2="60" y2="12" stroke="var(--text2)"/>
+  <line x1="40" y1="17" x2="32" y2="31" stroke="var(--green)" stroke-width="2.4"/>
+  <rect x="24" y="31" width="16" height="6" rx="1" stroke="var(--green)"/>
+  <rect x="22" y="37" width="36" height="24" rx="2" stroke="var(--amber)"/>
+  <rect x="28" y="43" width="24" height="12" rx="1.5" stroke="var(--amber)" stroke-dasharray="3 3"/>
+</svg>
+-/
+
 import PhysProof.Foundations.Metatheory.VExpr
 import Mathlib.Util.AssertNoSorry
 

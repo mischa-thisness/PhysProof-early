@@ -59,6 +59,26 @@ forming the middle link in the chain from abstract Hilbert-space spectral theory
 rational-arithmetic predictions that a BF program can output.
 -/
 
+/- PLAIN
+Imagine writing down not just your best guess for a measurement (the **center tick**) but also a guaranteed **margin** — a bracket you promise the true value sits inside, wherever exactly it falls (the dot). This file proves the bookkeeping rules for how those margins grow when you scale or multiply measurements, so a combined answer's margin (the wider bracket below) is never an underestimate. Those rules are proven correct, so a computer can trust them.
+confidence: 87
+breaks: The drawing shows margins combining generically; it doesn't distinguish add (r1+r2) from scale-by-|q| from the interval-product bound, nor depict the true value being noncomputable.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="16" y1="26" x2="60" y2="26" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="16" y1="21" x2="16" y2="31" stroke="var(--green)"/>
+  <line x1="60" y1="21" x2="60" y2="31" stroke="var(--green)"/>
+  <line x1="38" y1="18" x2="38" y2="34" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="47" cy="26" r="2.6" fill="var(--amber)" stroke="var(--amber)"/>
+  <line x1="38" y1="37" x2="38" y2="46" stroke="var(--text2)"/>
+  <polyline points="35,43 38,46 41,43" stroke="var(--text2)"/>
+  <line x1="10" y1="58" x2="66" y2="58" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="10" y1="53" x2="10" y2="63" stroke="var(--green)"/>
+  <line x1="66" y1="53" x2="66" y2="63" stroke="var(--green)"/>
+  <line x1="38" y1="50" x2="38" y2="66" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="50" cy="58" r="2.6" fill="var(--amber)" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Tucker, "Validated Numerics: A Short Introduction to Rigorous Computations" (2011)
   url: https://doi.org/10.1515/9781400838974

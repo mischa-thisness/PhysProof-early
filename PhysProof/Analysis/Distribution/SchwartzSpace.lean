@@ -49,6 +49,24 @@ Every quantum field in the Wightman framework is tested against Schwartz
 functions, making S(ℝ⁴) the universal test function space for QFT.
 -/
 
+/- PLAIN
+Think of Schwartz functions as a collection of perfectly smooth, gently fading bumps — shapes that taper off so quickly toward the edges that they essentially vanish at infinity. This file proves the simplest housekeeping fact about that collection: if you **add** two such fading bumps together, you always get another fading bump back (shown in green), and the addition behaves as tidily as ordinary arithmetic — order doesn't matter, there's a "zero," and every bump has an opposite.
+confidence: 84
+breaks: The drawing shows only closure under addition; it omits the defining faster-than-any-polynomial decay of all derivatives, and the file's actual central result is density in Lp, not the additive-group fact pictured.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="4" y1="44" x2="22" y2="44" stroke="var(--text2)"/>
+  <path d="M4 44 C8 44 9 26 13 26 C17 26 18 44 22 44" stroke="var(--text2)"/>
+  <line x1="25" y1="38" x2="31" y2="38" stroke="var(--text2)"/>
+  <line x1="28" y1="35" x2="28" y2="41" stroke="var(--text2)"/>
+  <line x1="34" y1="44" x2="52" y2="44" stroke="var(--text2)"/>
+  <path d="M34 44 C38 44 39 26 43 26 C47 26 48 44 52 44" stroke="var(--text2)"/>
+  <line x1="56" y1="36" x2="62" y2="36" stroke="var(--text2)"/>
+  <line x1="56" y1="41" x2="62" y2="41" stroke="var(--text2)"/>
+  <line x1="62" y1="46" x2="78" y2="46" stroke="var(--green)"/>
+  <path d="M62 46 C66 46 67 22 70 22 C73 22 74 46 78 46" stroke="var(--green)" stroke-width="2.4"/>
+</svg>
+-/
+
 import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic

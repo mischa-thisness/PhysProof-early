@@ -33,6 +33,26 @@ the load-bearing step of the "It from Bit" bootstrap: the physical machine
 that runs Lean IS the witness that the gap exists.
 -/
 
+/- PLAIN
+Imagine checking that a tiny pocket calculator gives the right answer not by trusting its design but by actually pressing the buttons for every possible input and watching the screen confirm each result. Here the "calculator" is a minimal Brainfuck program, and this file presses **every one of its 256 button combinations** — then traces the program step by step and watches the screen agree, every single time.
+confidence: 78
+breaks: the 3x3 button pad stands in for all 256 inputs, and the metaphor hides that the checking is symbolic kernel evaluation deciding a spectral-gap question, not physical button-pressing.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="20" y="10" width="40" height="60" rx="4" stroke="var(--text2)"/>
+  <rect x="26" y="16" width="28" height="13" rx="2" stroke="var(--green)"/>
+  <polyline points="31 22 35 26 49 18" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="30" cy="40" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="40" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="50" cy="40" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="30" cy="50" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="50" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="50" cy="50" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="30" cy="60" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="60" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="50" cy="60" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: GapDetector.lean lines 484-504 (scan loop body)
   url: https://doi.org/10.5040/9781350875371

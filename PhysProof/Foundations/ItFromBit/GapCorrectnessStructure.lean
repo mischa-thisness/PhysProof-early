@@ -33,6 +33,30 @@ bf_gap_correctness, which is the critical-path node for the entire It-from-Bit
 bootstrap.
 -/
 
+/- PLAIN
+Imagine proving that a tiny vending machine — whichever of thousands of coins you feed it, and wherever you start — always leaves its inner dials (the row of memory cells) in **exactly** the right configuration, and checking every one of those 7,936 coin-and-position combinations so there's no doubt. This file does that for a tiny program: one inner step always lands the active cell on the **exact** expected value, and those steps are then chained, byte after byte, to certify the whole scan never goes wrong.
+confidence: 80
+breaks: the vending-machine dials don't capture the bi-infinite tape (distant cells must stay zero) or the adversarial worst-case-tail equivalence behind "exact state".
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="3" y1="14" x2="10" y2="14" stroke="var(--text2)"/>
+  <polyline points="7,11 10,14 7,17" stroke="var(--text2)"/>
+  <rect x="13" y="8" width="11" height="12" rx="1" stroke="var(--text2)"/>
+  <rect x="25" y="8" width="11" height="12" rx="1" stroke="var(--text2)"/>
+  <rect x="37" y="8" width="11" height="12" rx="1" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="49" y="8" width="11" height="12" rx="1" stroke="var(--text2)"/>
+  <rect x="61" y="8" width="11" height="12" rx="1" stroke="var(--text2)"/>
+  <rect x="9" y="42" width="26" height="26" rx="1" stroke="var(--green)"/>
+  <line x1="22" y1="42" x2="22" y2="68" stroke="var(--green)"/>
+  <line x1="9" y1="55" x2="35" y2="55" stroke="var(--green)"/>
+  <polyline points="12,52 15,55 20,46" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="45" cy="58" r="3" stroke="var(--text2)"/>
+  <line x1="48" y1="58" x2="54" y2="58" stroke="var(--text2)"/>
+  <circle cx="57" cy="58" r="3" stroke="var(--text2)"/>
+  <line x1="60" y1="58" x2="65" y2="58" stroke="var(--green)"/>
+  <circle cx="69" cy="58" r="4" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: GapDetector.lean lines 484-504 (scan loop body)
   url: https://doi.org/10.5040/9781350875371

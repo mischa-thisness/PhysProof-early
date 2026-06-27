@@ -53,6 +53,26 @@ programs faithfully track register machine execution step by step, establishing 
 simulate any computation and therefore, in principle, compute the Yang-Mills mass gap.
 -/
 
+/- PLAIN
+Imagine you have instructions written for a simple counting machine — boxes you can add a pebble to, take a pebble from, or check if empty — and you need to rewrite those exact instructions in a tiny toy language that only knows a few moves along a strip of tape. This file is the **translator** that does that rewriting: it turns each counting-box operation into tape moves on a head sliding across cells, so the toy-language program runs on the very same data the original counting machine kept in its boxes — the whole point being that nothing is lost in translation.
+confidence: 76
+breaks: This file is only the code-generator plus tiny native_decide spot-checks; the general 'does precisely the same thing' simulation invariant is actually proved next door in TuringComplete.lean, not here.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="22" width="20" height="14" rx="2" stroke="var(--text2)"/>
+  <rect x="6" y="44" width="20" height="14" rx="2" stroke="var(--text2)"/>
+  <circle cx="12" cy="29" r="1.8" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="18" cy="29" r="1.8" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="14" cy="51" r="1.8" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="30" y1="40" x2="42" y2="40" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="38,36 42,40 38,44" stroke="var(--green)" stroke-width="2.4"/>
+  <rect x="46" y="34" width="28" height="12" stroke="var(--text2)"/>
+  <line x1="53" y1="34" x2="53" y2="46" stroke="var(--text2)"/>
+  <line x1="60" y1="34" x2="60" y2="46" stroke="var(--text2)"/>
+  <line x1="67" y1="34" x2="67" y2="46" stroke="var(--text2)"/>
+  <polygon points="46.5,26 52.5,26 49.5,31" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Boehm, "On a certain class of programs" (1964)
   url: https://doi.org/10.1007/BF01939537

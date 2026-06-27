@@ -30,6 +30,25 @@ It also carries the BF input-insensitivity infrastructure that lets the
 main proof treat the BF program as a pure function of its bytecode.
 -/
 
+/- PLAIN
+Imagine a vending machine, and you want to be sure that no matter which button gets jammed first and whatever junk gets stuffed in after it, the machine still hands back exactly the snack it should. This file lays out all **7,936** jam-and-junk combinations as a grid, checks every one of them one by one, and confirms they all funnel down to the same correct snack — the answer never changes.
+confidence: 77
+breaks: The snack hides what is actually checked — that the Brainfuck program's output stays bit-identical to its canonical run — and why a finite case space makes the kernel's brute-force evaluation a valid proof.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="12" y="8" width="56" height="24" rx="2" stroke="var(--text2)"/>
+  <line x1="26" y1="8" x2="26" y2="32" stroke="var(--text2)"/>
+  <line x1="40" y1="8" x2="40" y2="32" stroke="var(--text2)"/>
+  <line x1="54" y1="8" x2="54" y2="32" stroke="var(--text2)"/>
+  <line x1="12" y1="20" x2="68" y2="20" stroke="var(--text2)"/>
+  <polyline points="16,14 18,17 22,11" stroke="var(--green)"/>
+  <polyline points="44,26 46,29 50,23" stroke="var(--green)"/>
+  <line x1="28" y1="32" x2="36" y2="44" stroke="var(--text2)"/>
+  <line x1="52" y1="32" x2="44" y2="44" stroke="var(--text2)"/>
+  <rect x="32" y="44" width="16" height="20" rx="2" stroke="var(--green)"/>
+  <polyline points="35,53 39,59 46,48" stroke="var(--green)" stroke-width="2.4"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: GapDetector.lean lines 484-504 (scan loop body)
   url: https://doi.org/10.5040/9781350875371

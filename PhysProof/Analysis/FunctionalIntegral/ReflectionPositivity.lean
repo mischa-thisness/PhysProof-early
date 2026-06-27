@@ -62,6 +62,21 @@ GNS-like quotient construction, and the Hamiltonian is the generator
 of tau-translations on this space.
 -/
 
+/- PLAIN
+Imagine folding a symmetric inkblot along its center line and checking that the two halves line up — reflection positivity is the rule that says a physical theory must "match itself across the fold" in time. The vertical fold here is the instant of time-reflection θ(τ,x)=(−τ,x); the right half is a positive-time configuration f and the left half is its mirror image θf. Only theories that pass this mirror test — a non-negativity check on the paired halves — can be turned from a static statistical picture into a real, moving quantum world. This file builds the **mirror test** and shows how passing it lets you assemble the proper space of physical states.
+confidence: 60
+breaks: the fold-and-match picture reads as literal geometric congruence of halves, losing that the 'match' is a ≥0 positivity condition on an inner product, with a quotient by zero-norm directions (amber) before completion.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="40" y1="8" x2="40" y2="72" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="40,12 54,24 47,40 55,56 40,68" stroke="var(--green)"/>
+  <polyline points="40,12 26,24 33,40 25,56 40,68" stroke="var(--text2)"/>
+  <line x1="26" y1="24" x2="54" y2="24" stroke="var(--text2)"/>
+  <line x1="25" y1="56" x2="55" y2="56" stroke="var(--text2)"/>
+  <circle cx="40" cy="40" r="3.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="50" cy="47" r="2.4" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2

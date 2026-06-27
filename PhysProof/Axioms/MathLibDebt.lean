@@ -50,6 +50,25 @@ charter Layers 1, 4, 10, 11. We construct each in turn — see the
 charter §3 priority order.
 -/
 
+/- PLAIN
+Think of this file as a **renovation punch-list** for a house being built entirely by its own crew: it doesn't lay a single brick itself, it just writes down — room by room, with cost estimates and which contractor will do it — every piece of plumbing and wiring the building still owes itself. A few lines are already ticked off (work the crew finished and signed). The rest are sorted into two boxes: "we know exactly how to build this, just haven't yet" and "nobody anywhere knows how to build this part yet."
+confidence: 84
+breaks: The list is a static name-registry read by #print axioms, not a board whose items are physically ticked; retired entries keep their names for tooling continuity.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="14" y="14" width="52" height="56" rx="3" stroke="var(--text2)"/>
+  <rect x="32" y="9" width="16" height="9" rx="2" stroke="var(--text2)"/>
+  <rect x="21" y="26" width="7" height="7" rx="1" stroke="var(--green)"/>
+  <polyline points="22.5,29.5 24,31.5 27,27" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="33" y1="29.5" x2="58" y2="29.5" stroke="var(--text2)"/>
+  <rect x="21" y="38" width="7" height="7" rx="1" stroke="var(--amber)"/>
+  <line x1="33" y1="41.5" x2="58" y2="41.5" stroke="var(--text2)"/>
+  <rect x="21" y="50" width="7" height="7" rx="1" stroke="var(--amber)"/>
+  <line x1="33" y1="53.5" x2="55" y2="53.5" stroke="var(--text2)"/>
+  <rect x="21" y="61" width="7" height="7" rx="1" stroke="var(--red)"/>
+  <line x1="33" y1="64.5" x2="51" y2="64.5" stroke="var(--text2)"/>
+</svg>
+-/
+
 /-
   # PhysProof: In-House Build Queue (a.k.a. Mathlib-Debt Registry)
 

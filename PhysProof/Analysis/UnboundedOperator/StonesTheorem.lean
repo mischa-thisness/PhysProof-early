@@ -81,6 +81,24 @@ correlations: ‖U(t)ψ - ψ_vac⟨ψ_vac, ψ⟩‖ decays like e^{-Δ|t|}, whic
 the physical manifestation of massive particles.
 -/
 
+/- PLAIN
+Imagine every smooth way of continuously turning a system so that nothing is ever lost or duplicated; this file proves that each such continuous turning-in-time has exactly one underlying **speed dial** — a single fixed rule that sets how fast and in what direction things rotate at every instant — and that the dial and the motion determine each other completely, both forward and backward in time. The **generator** is that speed dial: knowing it tells you the whole history of the motion in both directions.
+confidence: 71
+breaks: A finite dial has no counterpart to the unbounded generator and its subtle domain (it only exists where the difference-quotient limit converges) on an infinite-dimensional Hilbert space.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="20" cy="40" r="11" stroke="var(--green)"/>
+  <line x1="20" y1="40" x2="26" y2="32" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="14.5" y1="30.5" x2="12.8" y2="28.5" stroke="var(--text2)"/>
+  <line x1="25.5" y1="30.5" x2="27.2" y2="28.5" stroke="var(--text2)"/>
+  <line x1="33" y1="40" x2="46" y2="40" stroke="var(--text2)"/>
+  <polyline points="42,37 46,40 42,43" stroke="var(--text2)"/>
+  <polyline points="37,37 33,40 37,43" stroke="var(--text2)"/>
+  <circle cx="61" cy="40" r="12" stroke="var(--text2)"/>
+  <circle cx="61" cy="28" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <polyline points="69.8,38.5 73,42 76.2,38.5" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol I
   url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0

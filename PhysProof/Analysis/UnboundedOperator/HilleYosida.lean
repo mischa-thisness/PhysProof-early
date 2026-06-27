@@ -65,6 +65,24 @@ a contraction semigroup exp(-tH) in imaginary time, and these generation theorem
 ensure the semigroup is well-defined from the operator's spectral properties.
 -/
 
+/- PLAIN
+Imagine you know the rule for how fast something changes at this instant, and you want to guarantee you can roll the whole movie forward smoothly without it blowing up. This file pins down the **exact** test on that instantaneous rule that tells you a smooth, well-behaved forward evolution actually exists — one that stays under its own ceiling instead of running away. It is like a **certificate** stamped on the engine that says "yes, this can run the clock forward," ruling out the path that would explode upward.
+confidence: 78
+breaks: The real certificate is a precise resolvent norm bound (closed, densely defined, ||R(r,A)|| <= 1/r on a half-plane), not a vague won't-explode condition, and the generator's unbounded/dense nature is not drawn.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="52" x2="12" y2="12" stroke="var(--text2)"/>
+  <line x1="12" y1="52" x2="72" y2="52" stroke="var(--text2)"/>
+  <polyline points="68,49 72,52 68,55" stroke="var(--text2)"/>
+  <line x1="12" y1="24" x2="66" y2="24" stroke="var(--text2)" stroke-dasharray="3 3"/>
+  <circle cx="14" cy="40" r="2" fill="var(--text2)" stroke="var(--text2)"/>
+  <path d="M14 40 Q40 46 64 47" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="59,44 64,47 59,50" stroke="var(--green)"/>
+  <path d="M14 40 Q26 30 36 12" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <circle cx="62" cy="16" r="7" stroke="var(--green)"/>
+  <polyline points="58,16 61,19 66,12" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Engel & Nagel, One-Parameter Semigroups for Linear Evolution Equations, Ch. II
   url: https://doi.org/10.1007/b97696

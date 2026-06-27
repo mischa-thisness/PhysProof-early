@@ -59,6 +59,27 @@ ensures that Fourier transforms exist, which is needed for the
 spectral condition (positive energy).
 -/
 
+/- PLAIN
+Think of a **distribution** as a measuring device that only ever reports *averages*: you can't ask "how tall is this spike at exactly one point," but you can ask "what's its weighted average against a smooth, gently-fading probe," and the dial always settles on one clean number. This file builds two such devices — one that turns ordinary (even fast-growing) functions into these averagers, and one that takes a "rate of change" by cleverly handing the derivative over to the smooth probe instead of the spiky thing being measured.
+confidence: 80
+breaks: The gauge dial stands in for the integral pairing, and the SVG omits the module's Fourier-transform half entirely.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="6" y1="52" x2="40" y2="52" stroke="var(--text2)"/>
+  <path d="M8 52 C 15 52 18 24 23 24 C 28 24 31 52 38 52" stroke="var(--text2)"/>
+  <line x1="23" y1="52" x2="23" y2="13" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="23" cy="12" r="2.4" stroke="var(--green)"/>
+  <path d="M23 15 C 30 16 33 28 32 40" stroke="var(--green)" stroke-width="1.4"/>
+  <circle cx="32" cy="40" r="1.8" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="42" y1="44" x2="50" y2="44" stroke="var(--text2)"/>
+  <line x1="47" y1="41.5" x2="50" y2="44" stroke="var(--text2)"/>
+  <line x1="47" y1="46.5" x2="50" y2="44" stroke="var(--text2)"/>
+  <circle cx="63" cy="44" r="12" stroke="var(--text2)"/>
+  <line x1="63" y1="44" x2="70.5" y2="37" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="63" cy="44" r="1.8" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="63" y1="32" x2="63" y2="35" stroke="var(--text2)"/>
+</svg>
+-/
+
 import PhysProof.Analysis.Distribution.SchwartzSpace
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Analysis.Normed.Module.Dual

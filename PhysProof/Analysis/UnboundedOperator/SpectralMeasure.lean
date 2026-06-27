@@ -49,6 +49,25 @@ completeness E(R) = I. The scalar measure mu_y(S) = <y, E(S)y> connects PVMs
 to ordinary measures, enabling integration theory via PVMIntegration.lean.
 -/
 
+/- PLAIN
+Imagine measuring a quantity that can take any value on an endless ruler — and wanting to build new gauges out of it (its square, its energy) even when the readings run off to infinity. This file shows how to do that by **slicing the infinite ruler into tidy unit-length bins**, reading the gauge at each bin's edge to build a **staircase approximation**, and proving that as the bins shrink and the ruler lengthens that patchwork staircase settles down onto one exact, well-defined instrument (the smooth curve it was tracing all along).
+confidence: 77
+breaks: the staircase-onto-curve image shows number-line refinement but hides that each reading is an orthogonal projection on a Hilbert space and that convergence is controlled by a Pythagorean norm identity, not pointwise function approximation.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="6" y1="60" x2="74" y2="60" stroke="var(--text2)"/>
+  <polyline points="11,56 6,60 11,64" stroke="var(--amber)"/>
+  <polyline points="69,56 74,60 69,64" stroke="var(--amber)"/>
+  <line x1="20" y1="56" x2="20" y2="64" stroke="var(--text2)"/>
+  <line x1="36" y1="56" x2="36" y2="64" stroke="var(--text2)"/>
+  <line x1="52" y1="56" x2="52" y2="64" stroke="var(--text2)"/>
+  <polyline points="8,48 20,48 20,41 36,41 36,35 52,35 52,38 68,38" stroke="var(--amber)"/>
+  <path d="M 8 48 Q 38 25 68 42" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="20" cy="41" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="36" cy="35" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="52" cy="36" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Reed & Simon Vol. I, Thm VII.2 (Borel functional calculus)
   url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0

@@ -65,6 +65,23 @@ The impossibility formulation connects to:
   Clay Mathematics Institute Millennium Problem Description.
 -/
 
+/- PLAIN
+Imagine a vending machine that physically *cannot* dispense any item priced between zero and one dollar — not because it's out of stock, but because the coin mechanism forbids those amounts entirely. Read the picture as the universe's energy line: the vacuum sits at zero (an allowed slot, green), real particles sit at the gap energy and above (allowed, green), and just above the vacuum there is a **forbidden band** with no slot at all (the crossed-out zone). This file restates a famous unsolved physics problem as exactly that kind of **impossibility** — the task of exciting the vacuum into the band is forbidden. And the proof carefully separates a machine rigged to refuse those prices *by design* from one that genuinely refuses them because of how its real internal mechanism is wired.
+confidence: 76
+breaks: The crossed-out band reads as one flat prohibition and cannot show the honest split between a gap forbidden by definition (spectralEnergies, a tautology) versus one forbidden as a derived theorem from the Hamiltonian's spectral measure (spectralSupport), nor the separately-assumed vacuum occupancy.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="58" x2="72" y2="58" stroke="var(--text2)"/>
+  <polyline points="66,54 72,58 66,62" stroke="var(--text2)"/>
+  <circle cx="13" cy="58" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M15 59 L15 63 L39 63 L39 59" stroke="var(--amber)"/>
+  <circle cx="27" cy="44" r="9" stroke="var(--amber)"/>
+  <line x1="20.6" y1="50.4" x2="33.4" y2="37.6" stroke="var(--amber)"/>
+  <line x1="41" y1="51" x2="41" y2="65" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="50" cy="58" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="61" cy="58" r="3" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 import PhysProof.Foundations.ConstructorTheory.Task
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Data.Real.Basic

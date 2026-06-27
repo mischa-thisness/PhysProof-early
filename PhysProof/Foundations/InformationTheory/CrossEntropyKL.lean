@@ -44,6 +44,22 @@ assert_pure_kernel guarded; the honest precondition (q has full support) is a re
 hypothesis, not a smuggled conclusion.
 -/
 
+/- PLAIN
+Imagine packing your luggage using a sizing guide written for *someone else's* wardrobe — you always waste some space, and you waste the least only when the guide happens to match your own clothes. This file proves exactly that for **information**: the bits you must spend to describe real data split into a fixed floor (the data's own true unpredictability, the entropy) plus a waste stacked on top that is **never negative** and collapses to zero only when your predictive model matches the data. Describing real data with a slightly-wrong model always costs at least that floor.
+confidence: 82
+breaks: The two-bar floor-plus-waste split faithfully shows H(p,q)=H(p)+D_KL with D_KL≥0, but not the logarithmic, summed-per-symbol structure that produces those quantities.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="68" x2="66" y2="68" stroke="var(--text2)"/>
+  <line x1="14" y1="40" x2="62" y2="40" stroke="var(--text2)" stroke-dasharray="3 3"/>
+  <rect x="18" y="40" width="12" height="28" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="50" y="40" width="12" height="28" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="50" y="24" width="12" height="16" fill="var(--amber)" stroke="var(--amber)"/>
+  <line x1="68" y1="24" x2="68" y2="40" stroke="var(--amber)"/>
+  <line x1="65" y1="24" x2="71" y2="24" stroke="var(--amber)"/>
+  <line x1="65" y1="40" x2="71" y2="40" stroke="var(--amber)"/>
+</svg>
+-/
+
 /-
 # Cross-entropy and KL divergence (in-house, discrete)
 

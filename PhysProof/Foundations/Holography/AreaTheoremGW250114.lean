@@ -18,6 +18,21 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Picture two black-hole horizons (the two small rings on the left) colliding and merging into a single larger horizon (the big green ring on the right), with an iron one-way rule—the upward arrow—that the combined horizon area can only ever grow, never shrink. This file checks that **area theorem** rule against GW250114, the sharpest black-hole collision ever recorded, confirming the merged black hole's horizon (~400,000 km²) is indeed bigger than the two originals added together (~240,000 km²).
+confidence: 80
+breaks: The drawing shows the area growing but cannot convey *why* it is irreversible—that comes from spacetime geometry and the null energy condition, not from any size or tension preference, so it can read as a mere size comparison.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="16" cy="27" r="8" stroke="var(--text2)"/>
+  <circle cx="16" cy="49" r="7" stroke="var(--text2)"/>
+  <line x1="28" y1="40" x2="38" y2="40" stroke="var(--text2)"/>
+  <polyline points="34,36 38,40 34,44" stroke="var(--text2)"/>
+  <circle cx="57" cy="40" r="17" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="57" y1="50" x2="57" y2="31" stroke="var(--green)" stroke-width="2.2"/>
+  <polyline points="52,36 57,31 62,36" stroke="var(--green)" stroke-width="2.2"/>
+</svg>
+-/
 /-
 # Hawking Area Theorem — GW250114 witness
 

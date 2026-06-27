@@ -24,6 +24,28 @@ auditDate: 2026-04-23
 This module records, in machine-checkable form, three limits that the companion paper "The In-Verse Elephant, Compiled" (§8) openly admits the PhysProof awareness scaffolding does not and cannot close — a rare case where the deliberate absence of a proof is itself the point. It imports the AWARENESS Core predicate and states each admitted gap as a theorem whose body is left open. The first, is_implies_ought_gap, says empirical anchoring (the A4 condition, EmpiricallyAnchored) never yields a non-question-begging moral-judgment benchmark, echoing Hume's is-ought problem. The second, predicate_extension_gap, encodes Williamson's Vagueness (1994) claim that an intensional predicate over an alphabet does not uniquely fix its classical Boolean extension (restated in s646: the original crisp-biconditional typing provably forced uniqueness — the opposite direction — so the current typing makes the underdetermination explicit via a determinate/borderline partition). The third, vagueness_ontological_gap, follows Whitehead (via Segall) in denying that every benchmark experiment admits a crisp real-valued measured quantity, leaving A4's tolerance condition undefined for ontologically fuzzy phenomena. The empirical touchpoint is real but negative: these gaps mark exactly where laboratory benchmarks like the PDG/CODATA anchoring cannot reach. Crucially, the file uses typed sorry rather than axiom by design, so the missing proofs stay visible in the dashboard rather than being silently postulated. Verified status: zero axioms and three sorrys, on is_implies_ought_gap, predicate_extension_gap, and vagueness_ontological_gap. CANDOR (source audit 2026-06-11, s646): the literal typed Props are NOT open formal problems — is_implies_ought_gap closes with degenerate witnesses (moral_output := fun _ => True plus a length-extended benchmark), vagueness_ontological_gap closes by the rfl-witness on e.measured because BenchmarkExperiment.measured is already a crisp real, and the restated predicate_extension_gap is classically provable by flipping a model at the borderline case. The machine-checkable content of this module is the typed SHAPE of each admission plus this disclosure; the gaps themselves live in what the types cannot express, and the sorrys are their symbolic permanent markers (the s573 vacuous-existential-sorry trap, here named in-module rather than hidden). The module's stated policy is DO NOT DISCHARGE — these are permanent by design; discharging one would remove the marker without closing the gap and would falsify the paper's admission. A small acknowledgedGaps list and an rfl example guard that all three remain on record.
 -/
 
+/- PLAIN
+Imagine a meticulous lab notebook whose last three entries are left blank on purpose, each one stamped with exactly why it must stay blank — "we cannot derive *ought* from *is* here," "knowing a rule doesn't pin down every borderline case," "some things have no sharp number to measure." The file writes those three **admissions** into the code itself, and a standing rule forbids anyone from ever filling the blanks in, because the blank *is* the honest statement.
+confidence: 77
+breaks: The sealed 'blanks' read as a missing proof, but the real limit is that the formal vocabulary cannot even express 'ought', borderline structure, or ontic vagueness — the literal Props are technically provable with degenerate witnesses, so the gap lives in what the type cannot say.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="16" y="10" width="48" height="60" rx="2" stroke="var(--green)"/>
+  <line x1="25" y1="12" x2="25" y2="68" stroke="var(--text2)"/>
+  <circle cx="29" cy="26" r="1.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="33" y1="26" x2="51" y2="26" stroke="var(--amber)"/>
+  <circle cx="57" cy="26" r="4" stroke="var(--amber)"/>
+  <line x1="54.6" y1="28.4" x2="59.4" y2="23.6" stroke="var(--amber)"/>
+  <circle cx="29" cy="42" r="1.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="33" y1="42" x2="51" y2="42" stroke="var(--amber)"/>
+  <circle cx="57" cy="42" r="4" stroke="var(--amber)"/>
+  <line x1="54.6" y1="44.4" x2="59.4" y2="39.6" stroke="var(--amber)"/>
+  <circle cx="29" cy="58" r="1.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="33" y1="58" x2="51" y2="58" stroke="var(--amber)"/>
+  <circle cx="57" cy="58" r="4" stroke="var(--amber)"/>
+  <line x1="54.6" y1="60.4" x2="59.4" y2="55.6" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Foundations.Awareness.Core
 
 /-!

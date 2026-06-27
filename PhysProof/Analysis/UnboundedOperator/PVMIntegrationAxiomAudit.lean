@@ -51,6 +51,25 @@ so it MUST carry the axiom. It is a bridge for callers who already hold the
 measurable object, not a continuous-route result.
 -/
 
+/- PLAIN
+Think of a factory conveyor with a scanner gate stamping each product "contains no peanuts." This file is the automated allergen check that re-runs every time the line moves: every certified item passes the gate with a green check, but if a peanut-containing ingredient ever sneaks back into the recipe, the whole line **halts** instead of shipping a false label. It guards one specific claim — that a particular way of doing the calculation never secretly leans on a shortcut assumption it claims to avoid — and deliberately leaves one honestly-labeled "does contain it" item flagged and untouched.
+confidence: 77
+breaks: The factory/allergen picture captures the fail-closed audit mechanism but not the actual math — projection-valued-measure integration, continuous functional calculus, and what the weighted_stepFun_L2_convergence axiom is — which the "peanut" stands in for opaquely.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="6" y1="58" x2="74" y2="58" stroke="var(--text2)"/>
+  <circle cx="11" cy="62" r="3" stroke="var(--text2)"/>
+  <circle cx="69" cy="62" r="3" stroke="var(--text2)"/>
+  <path d="M26 58 L26 16 L54 16 L54 58" stroke="var(--text2)"/>
+  <circle cx="40" cy="11" r="3" stroke="var(--red)"/>
+  <line x1="28" y1="34" x2="52" y2="34" stroke="var(--green)" stroke-width="2.4"/>
+  <rect x="33" y="42" width="14" height="12" rx="1.5" stroke="var(--green)"/>
+  <polyline points="36 48 39 51 44 44" stroke="var(--green)" stroke-width="2.2"/>
+  <rect x="9" y="43" width="12" height="11" rx="1.5" stroke="var(--amber)"/>
+  <line x1="15" y1="46" x2="15" y2="50" stroke="var(--amber)" stroke-width="2.2"/>
+  <circle cx="15" cy="52.5" r="0.7" fill="var(--amber)" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import PhysProof.Util.AssertNotAxiom
 

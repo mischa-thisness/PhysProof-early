@@ -54,6 +54,27 @@ requires proving fuel monotonicity of bfRun (if the interpreter produces output 
 produces the same output at any fuel >= n), a standard interpreter property.
 -/
 
+/- PLAIN
+Imagine a recipe on paper that says "if you follow these steps, a light turns on." This file proves that any real kitchen which actually meets the recipe's requirements really will make the **light** turn on, exactly as the recipe predicts on paper. The single arrow runs one way: the gap between "what the plan says happens" and "what the real machine does" closes, so whenever the idealized calculation flags a result, the physical device flags the very same result.
+confidence: 80
+breaks: The arrow is one-directional (abstract detection ⇒ hardware detection) and rests on a precise fuel-bounded "meets the spec" hypothesis, not a casual notion of a kitchen loosely following a recipe.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="7" y="22" width="20" height="34" stroke="var(--text2)"/>
+  <line x1="11" y1="31" x2="23" y2="31" stroke="var(--text2)"/>
+  <line x1="11" y1="37" x2="23" y2="37" stroke="var(--text2)"/>
+  <line x1="11" y1="43" x2="19" y2="43" stroke="var(--text2)"/>
+  <circle cx="17" cy="50" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="30" y1="39" x2="44" y2="39" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="40,35 44,39 40,43" stroke="var(--green)" stroke-width="2.4"/>
+  <rect x="48" y="30" width="22" height="22" stroke="var(--text2)"/>
+  <line x1="48" y1="36" x2="45" y2="36" stroke="var(--text2)"/>
+  <line x1="48" y1="46" x2="45" y2="46" stroke="var(--text2)"/>
+  <line x1="70" y1="36" x2="73" y2="36" stroke="var(--text2)"/>
+  <line x1="70" y1="46" x2="73" y2="46" stroke="var(--text2)"/>
+  <circle cx="59" cy="41" r="4" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Wheeler, "Information, Physics, Quantum: The Search for Links" in Complexity, Entropy and the Physics of Information (1990)
   url: https://philpapers.org/rec/WHEIFB

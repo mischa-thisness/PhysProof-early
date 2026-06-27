@@ -57,6 +57,25 @@ the interpolation mechanism. The file depends on CertifiedApproximation.lean for
 certificate type and FiniteDimSpectral.lean for the computable eigenvalue infrastructure.
 -/
 
+/- PLAIN
+Imagine sketching any smooth hill out of enough short straight rulers (bent-line ReLU pieces, the way a child traces a curve) — this file writes that promise down precisely, then adds a way to **certify**, with guaranteed error bars, that the sketch really stays above a chosen line rather than merely looking like it does. The catch it openly flags (the dashed amber piece): it trusts that a good-enough sketch *exists* without yet showing how to draw every piece from scratch.
+confidence: 74
+breaks: The rulers capture ReLU piecewise-linear nets but the drawing hides the compact-domain and continuity hypotheses plus the interval-bound-propagation machinery, and reads the open existence claim as one missing piece rather than the whole construction being deferred.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 10 54 Q 40 16 70 49" stroke="var(--text2)"/>
+  <polyline points="10,54 22,42 34,33 46,34" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="46" y1="34" x2="58" y2="44" stroke="var(--amber)" stroke-dasharray="3 2.5" stroke-width="2.2"/>
+  <polyline points="58,44 70,49" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="22" cy="42" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="34" cy="33" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="58" cy="44" r="2" fill="var(--amber)" stroke="var(--amber)"/>
+  <line x1="8" y1="62" x2="72" y2="62" stroke="var(--text2)"/>
+  <line x1="40" y1="61" x2="40" y2="34" stroke="var(--green)" stroke-width="2"/>
+  <line x1="36" y1="34" x2="44" y2="34" stroke="var(--green)"/>
+  <line x1="36" y1="61" x2="44" y2="61" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Cybenko, Math. Control Signals Systems 2 (1989) 303-314
   url: https://doi.org/10.1007/s00498-008-0029-9

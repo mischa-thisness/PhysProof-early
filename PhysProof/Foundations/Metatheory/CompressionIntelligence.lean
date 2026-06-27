@@ -69,6 +69,28 @@ zero axioms; three permanent sorrys by design; the substantive sorry-free
 declarations are assert_no_sorry + assert_pure_kernel guarded.
 -/
 
+/- PLAIN
+Imagine sorting a famous YouTuber's eight bold statements into five labeled trays — "we proved this," "the math is real but the story around it isn't," "this is just a name we gave it," "the data agrees but it's not proven," and "honestly, still an open question." This file does exactly that for the claim that **compression is intelligence**: four hard math facts about squeezing information down to its smallest size land in the green proved tray, while three statements (that good compression means real understanding, that a perfect compressor is buildable, and that minimizing error makes something an agent) are deliberately parked in the red open-question tray rather than faking an answer.
+confidence: 84
+breaks: the colored trays look like neutral filing, but they hide that the green tray holds genuine theorems while the red tray's gaps are deliberate permanent admissions (not pending work) and the slogan-tray is true only because the sorter was defined that way.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="12" r="4.5" stroke="var(--text2)"/>
+  <polygon points="38,9.5 38,14.5 43,12" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="38" y1="15" x2="11" y2="53" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="39" y1="16" x2="25.5" y2="53" stroke="var(--text2)"/>
+  <line x1="40" y1="16.5" x2="40.5" y2="53" stroke="var(--text2)"/>
+  <line x1="41" y1="16" x2="55.5" y2="53" stroke="var(--amber)"/>
+  <line x1="42" y1="15" x2="70" y2="53" stroke="var(--red)"/>
+  <polyline points="5,54 5,70 16,70 16,54" stroke="var(--green)"/>
+  <polyline points="20,54 20,70 31,70 31,54" stroke="var(--text2)"/>
+  <polyline points="35,54 35,70 46,70 46,54" stroke="var(--text2)"/>
+  <polyline points="50,54 50,70 61,70 61,54" stroke="var(--amber)"/>
+  <polyline points="65,54 65,70 76,70 76,54" stroke="var(--red)"/>
+  <polyline points="7.5,62.5 10,66 13.5,59.5" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="70.5" cy="63" r="3.2" stroke="var(--red)" stroke-dasharray="2 2"/>
+</svg>
+-/
+
 import PhysProof.Foundations.InformationTheory.ShannonEntropy
 import PhysProof.Foundations.InformationTheory.CrossEntropyKL
 import PhysProof.Foundations.InformationTheory.SourceCoding

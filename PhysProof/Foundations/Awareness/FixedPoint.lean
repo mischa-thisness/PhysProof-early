@@ -20,6 +20,23 @@ links:
 This module pins down a slippery phrase from The Participatory Proof: the claim that PhysProof's "alphabetizer" is a fixed point of its own action. Version 1 of the paper used that phrase loosely, and a V1.2 audit noticed it conflates two genuinely different classical results. Representability (the s-m-n theorem / admissible numbering of Kleene 1938) says the alphabetizer has a code in its own alphabet, which AlphabetizationClosure in Core.lean already formalizes; Kleene's Second Recursion Theorem says every computable operator on codes has a fixed code. To keep these honestly distinct, the file defines a new predicate HasKleeneFixedPoint S, stating that for every operator F on code-lists that is itself computed by some code of the system (the ComputedByCode hypothesis, added in session 647 — SRT's computability hypothesis rendered in-system) there exists a code c whose interpreter behaviour matches that of F c, separate from the A1 representability claim. The session-647 audit showed the earlier unrestricted quantification over ALL operators was a misformalization of SRT: classically, any interpreter with two behaviourally distinct codes admits a non-computable operator with no fixed point, so the unrestricted predicate would have forced the interpreter to be behaviourally code-constant — true only of the stub witness, and unprovable at the intended level. Two theorems then establish it for physproofSystem: physproof_alphabetizer_has_kleene_fixed_point_unconditional, proved by taking c = [] and rfl, and physproof_alphabetizer_has_kleene_fixed_point, which simply reuses it. This is pure metatheoretic scaffolding with no direct experimental coupling. Critically, the proof holds only at the DECLARED witness level, where the stub interpreter returns [] for all inputs; the INTENDED level (the real Brainfuck gap-detector routed through Mathlib's Nat.Partrec.Code.fixed_point₂ via the ItFromBit bridge) remains open future work. The file contains zero proof-term sorrys and zero axioms; the former physproof_alphabetizer_kleene_srt_axiom was retired in session 314, and assert_pure_kernel plus assert_no_sorry guard both theorems.
 -/
 
+/- PLAIN
+Imagine a labeling machine that prints a sticker for every part in a workshop — and the theorem here says there is always a sticker the machine can print **for itself**, one that loops back to describe the very machine doing the printing. This file pins down that "a thing can name and rebuild itself" guarantee, the formal license behind a system referring to its own description. The self-portrait on that sticker is still only a rough sketch here: the loop closes at a stub level, while the fully drawn machine is left as open work.
+confidence: 64
+breaks: The drawing implies a concrete self-printing machine, but the proof is a trivial stub fixed point (c = []) discharged via an invoked recursion theorem, not a constructed self-printer.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="14" y="30" width="24" height="26" rx="2" stroke="var(--text2)"/>
+  <line x1="18" y1="37" x2="34" y2="37" stroke="var(--text2)"/>
+  <line x1="38" y1="44" x2="44" y2="44" stroke="var(--green)"/>
+  <rect x="44" y="36" width="22" height="16" rx="1.5" stroke="var(--green)"/>
+  <rect x="48" y="39" width="10" height="10" rx="1" stroke="var(--amber)" stroke-dasharray="2.4 2.4"/>
+  <circle cx="53" cy="44" r="1.4" fill="var(--amber)" stroke="var(--amber)"/>
+  <polyline points="55,36 55,18 26,18 26,30" stroke="var(--green)" stroke-width="2"/>
+  <line x1="23" y1="27" x2="26" y2="30" stroke="var(--green)"/>
+  <line x1="29" y1="27" x2="26" y2="30" stroke="var(--green)"/>
+</svg>
+-/
+
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Awareness.PhysProof
 import Mathlib.Util.AssertNoSorry

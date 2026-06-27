@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-26T22:00:14-06:00 -->
+<!-- Last updated: 2026-06-27T13:37:58-06:00 -->
 
 ## Current Project State
 
@@ -349,14 +349,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       699 sessions
+       700 sessions
 
 ### Next Priority
-1. **The Gronwall/arccos integration** (the genuine multi-session piece): from
-   `survivalProbability_hasDerivAt` + `survivalProbability_deriv_abs_le`, integrate to
-   `arccos √P(t) ≤ ΔE·t` (equivalently `arccos‖A(t)‖ ≤ ΔE·t`). The obstruction is the
-   non-differentiability of `arccos`/`√·` at `P = 1` (`t = 0`); the honest route is
-   `image_le_of_liminf_slope_right_le_deriv_boundary` (no differentiability needed at the
-   degenerate endpoint) or a first-lobe/`eventually` argument. **Multi-session; do not
-   one-shot.**
+- **The MT chapter is closed; do not re-open it for polish.** The substrate
+  (`survivalAmplitude`, `survivalProbability`, the rate inequality, the geodesic bound,
+  the cos² bound, the QSL) is complete and axiom-clean.
+- **The honest next validation-derivation target is the Casimir ζ-seed**
+  `riemannZeta(-3) = +1/120` (the sign reconfirmed at s699: pass-9's `−1/120` was wrong;
+  `riemannZeta_neg_nat_eq_bernoulli'` + `bernoulli'_four` give `+1/120`). One-session
+  Mathlib wire, but it backs *no* node (the Casimir node validates a force ratio) — name
+  it substrate, not a node win.
 - …(truncated — see latest journal)

@@ -59,6 +59,26 @@ error introduced when a truncated finite-dimensional Hamiltonian approximates an
 operator, connecting finite computation to the full continuum theory.
 -/
 
+/- PLAIN
+Imagine tuning a radio by repeatedly narrowing in on a station — you keep splitting the dial in half, checking whether the tone you want sits in the upper or lower half, then halving again, until it is pinned down as precisely as you like. This file does exactly that for the **special tones (eigenvalues)** hidden inside a grid of numbers, and it is careful enough that a computer can produce each one to any precision you ask for — including the size of the smallest **gap** between the two lowest tones.
+confidence: 79
+breaks: The "upper or lower half" check is really a sign-change count of leading-principal-minor determinants (Sturm/Sylvester), and the step where the narrowed point IS a true eigenvalue (and the gap is real) rests on a Mathlib-debt axiom, not a finished proof.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="14" y1="14" x2="66" y2="14" stroke="var(--text2)"/>
+  <line x1="14" y1="11" x2="14" y2="17" stroke="var(--text2)"/>
+  <line x1="66" y1="11" x2="66" y2="17" stroke="var(--text2)"/>
+  <line x1="40" y1="11" x2="40" y2="17" stroke="var(--text2)"/>
+  <line x1="14" y1="28" x2="40" y2="28" stroke="var(--text2)"/>
+  <line x1="27" y1="25" x2="27" y2="31" stroke="var(--text2)"/>
+  <line x1="27" y1="40" x2="40" y2="40" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="33" y1="41" x2="30" y2="58" stroke="var(--green)" stroke-width="2"/>
+  <line x1="12" y1="62" x2="68" y2="62" stroke="var(--text2)"/>
+  <circle cx="30" cy="62" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="46" cy="62" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M30 55 L30 52 L46 52 L46 55" stroke="var(--amber)" stroke-width="2"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Yap, Fundamental Problems of Algorithmic Algebra (2000), Ch. 6
   url: https://doi.org/10.5860/choice.38-1000

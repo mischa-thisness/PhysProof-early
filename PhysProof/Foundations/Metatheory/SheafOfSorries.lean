@@ -25,6 +25,23 @@ auditDate: 2026-04-23
 This module asks a strange and beautiful question: if you treat a proof library's own honesty record as a geometric object, what is its "shape"? It compiles sections 5-6 of the companion paper The In-Verse Elephant, Compiled, which reads the module-level import graph as an Alexandrov site, the proof-kind classifier as a presheaf over it, and the cohomology groups H0, H1, H2 as global sections, Blocked obstructions, and Cornucopia (incompatible gluings) respectively. The Lean scaffolding lands concretely: Module, the ModuleDAG structure (vertices, import edges, direct acyclicity), the ImportLE preorder via Relation.ReflTransGen, the ClassifierRestriction abbreviation, and the SheafOfSorriesAgenda record collecting the claims for future promotion. The three cohomological propositions and two scientific falsifiers (specified-bucket nonempty should force nontrivial H1; axiomDischarged nonempty should force nontrivial H2) are stated as five axioms, deliberately the honest idiom for "declared, not discharged" — the paper's section 6 explicitly frames all of this as a research direction, not theorems. There is no experimental physics here; it is self-referential meta-mathematics over the project's own corpus, with the GUT embedding choice (SU(5)/Spin(10)/Pati-Salam) named as the canonical H2 obstruction. Formalization status: this file carries five axiom declarations and five real proof-term sorrys, the latter all in the *_unconditional companions (H0/H1/H2 plus the two falsifiers) added in session 468 per the witness-depth convention. A session-647 audit corrected the companions' status: each concludes Nonempty of an opaque axiom-schema, so they are undischargeable as typed — no AlexandrovSheaf/CechSetCohomology build can inhabit an uninterpreted constant without a new axiom (the s579 AVOID pattern) — and the two falsifier companions' universal claims additionally contradict the falsifiers' own deliberately-able-to-fail design. The companions are retained as honest markers (they are referenced across session records); the real promotion path is to replace the axiom-schemas with definitional Props, then restate or delete the companions. The skeleton compiles and is kernel-checkable; the cohomological content remains, by design, conjectural and open.
 -/
 
+/- PLAIN
+Imagine a library where every book is stamped **fully verified**, **verified but leaning on an assumption**, or **unfinished**, and you ask whether those stamps fit together consistently across the whole building — or whether some shelves quietly disagree with their neighbors. This file sets up the bookkeeping skeleton for measuring exactly that kind of seam, but it carefully writes the questions down as open conjectures rather than pretending to have answered them.
+confidence: 58
+breaks: The shelf of stamped books shows label-consistency but not the actual engine — sheaf/Cech cohomology over the module-import graph — that turns 'seams between shelves' into precise H0/H1/H2.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="10" y="16" width="34" height="12" rx="1.5" stroke="var(--text2)"/>
+  <rect x="10" y="32" width="34" height="12" rx="1.5" stroke="var(--text2)"/>
+  <rect x="10" y="48" width="34" height="12" rx="1.5" stroke="var(--text2)"/>
+  <polyline points="33,22 36,25 41,19" stroke="var(--green)" stroke-width="2"/>
+  <line x1="34" y1="38" x2="41" y2="38" stroke="var(--amber)" stroke-width="2"/>
+  <circle cx="37" cy="54" r="2.4" stroke="var(--red)"/>
+  <path d="M46 17 Q50 17 50 26 Q50 37 53 38 Q50 39 50 50 Q50 59 46 59" stroke="var(--text2)"/>
+  <path d="M59 28 Q59 21 65 21 Q71 21 71 28 Q71 33 66 34 L66 38" stroke="var(--amber)" stroke-width="2"/>
+  <circle cx="66" cy="43" r="1.8" fill="var(--amber)" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Metatheory.RevElephantTaxonomy
 

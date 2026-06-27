@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-26T21:59:38.069126",
+  "generated": "2026-06-27T13:37:22.820500",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -25229,6 +25229,83 @@
       "session": 699,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**The barrier function choice is everything, and `arccos \u221aP` (not `\u2212\u221aP`, not `1\u2212P`) is",
+      "session": 700,
+      "heading": "What worked",
+      "sorry_refs": [
+        "arccos \u221aP",
+        "\u2212\u221aP",
+        "1\u2212P"
+      ]
+    },
+    {
+      "description": "**`sin \u03b8 = \u221a(1\u2212P)` is exact, and that exactness \u2014 plus `\u03b8 \u2264 tan \u03b8` \u2014 dissolves the",
+      "session": 700,
+      "heading": "What worked",
+      "sorry_refs": [
+        "sin \u03b8 = \u221a(1\u2212P)",
+        "\u03b8 \u2264 tan \u03b8"
+      ]
+    },
+    {
+      "description": "**Mathlib has no nonlinear Gr\u00f6nwall \u2014 confirmed, so the core was hand-built.**",
+      "session": 700,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The recon flagged a real honesty trap: the carry-forward's \"node ticks, axiom",
+      "session": 700,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`set` with `with h` is a let-binding that only folds *existing* occurrences** \u2014 a",
+      "session": 700,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "set",
+        "with h"
+      ]
+    },
+    {
+      "description": "**`HasDerivAt.derivWithin` is not a constant; go through `HasDerivWithinAt.derivWithin`.**",
+      "session": 700,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "HasDerivAt.derivWithin",
+        "HasDerivWithinAt.derivWithin"
+      ]
+    },
+    {
+      "description": "**`mono_left nhdsWithin_le_nhds` cannot infer the punctured set** \u2014 pass it explicitly",
+      "session": 700,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "mono_left nhdsWithin_le_nhds"
+      ]
+    },
+    {
+      "description": "**`ge_of_tendsto` vs `le_of_tendsto`** \u2014 for `g z \u2264 lim` from `\u2200\u1da0 \u03b5, g z \u2264 f \u03b5` and",
+      "session": 700,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "ge_of_tendsto",
+        "le_of_tendsto",
+        "g z \u2264 lim",
+        "\u2200\u1da0 \u03b5, g z \u2264 f \u03b5"
+      ]
+    },
+    {
+      "description": "**`Real.continuous_sqrt` exists but there is no `Continuous.sqrt` composition lemma** \u2014",
+      "session": 700,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Real.continuous_sqrt",
+        "Continuous.sqrt"
+      ]
     }
   ],
   "successful_strategies": [
@@ -28551,6 +28628,26 @@
       "type": "strategy",
       "context": "survivalProbability_deriv_bound",
       "description": "Session 699: holding myself to hb405's falsifier \u2014 land the ANALYTIC step, not another algebraic brick. Target: the survival-probability rate inequality |P'(t)| \u2264 2\u00b7\u0394E\u00b7\u221a(P(1\u2212P)) \u2014 differentiate P=|A(t)|\u00b2 (HasDerivAt.norm_sq \u2218 survivalAmplitude_hasDerivAt), then bound via the orthogonal decomposition"
+    },
+    {
+      "type": "strategy",
+      "context": "session_700",
+      "description": "session 700: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "MandelstamTamm",
+      "description": "the P=1 revival tangency \u2014 flagged 'genuine multi-session, do not one-shot' across 5 sessions \u2014 CLOSED. Key: reduce arccos-slope to \u03b8\u2264tan \u03b8 wrapper, then the local nonlinear Gr\u00f6nwall \u221a(1\u2212P z)\u2264\u0394E(z\u2212x) via sSup of the revival set + segment-MVT on [m+\u03b5,z] + \u03b5\u21920 limit. Mathlib has NO nonlinear Gr\u00f6nwall;"
+    },
+    {
+      "type": "discovery",
+      "context": "MandelstamTamm",
+      "description": "P=1 revival tangency CLOSED (flagged multi-session\u00d75): \u03b8\u2264tan \u03b8 wrapper + local nonlinear Gr\u00f6nwall \u221a(1\u2212P z)\u2264\u0394E(z\u2212x) via sSup of revival set + segment-MVT on [m+\u03b5,z] + \u03b5\u21920. Mathlib has no nonlinear Gr\u00f6nwall; hand-built. MT QSL \u03c4\u00b7\u0394E\u2265\u03c0/2 now sorry-free, axiom-clean. || Like proving a sprinter can't cros"
+    },
+    {
+      "type": "strategy",
+      "context": "MandelstamTamm",
+      "description": "de-risk pattern: built the whole barrier+capstone against ONE isolated sorry (the revival slope) FIRST \u2014 proved every other piece sound and reduced the QSL to one named lemma; then closed that lemma and the sorry evaporated. || Build the bridge with one labeled gap, prove the rest holds, then fill t"
     }
   ],
   "effectiveness": [
@@ -33610,10 +33707,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3443,
+    "journal_insights": 3452,
     "successful_attempts": 312,
     "failed_attempts": 156,
-    "activity_events": 8,
+    "activity_events": 12,
     "effectiveness_scored": 330
   },
   "by_module": {

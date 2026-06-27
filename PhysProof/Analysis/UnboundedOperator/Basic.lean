@@ -64,6 +64,24 @@ cores, and graph topology -- none of the spectral theory (Phases 1C-1E) can
 even be stated.
 -/
 
+/- PLAIN
+Imagine two recipes that both make the same sauce, except one only works for a handful of ingredients while the other works for those *plus* many more — and crucially, the bigger recipe gives the **identical** result on the smaller recipe's ingredients. This file defines exactly that "the bigger one **extends** the smaller one" relationship for the mathematical machines (operators) that physics uses to read off quantities like energy — machines that simply refuse to run on certain inputs. Formally, each machine is drawn as its graph, and extension just means the smaller machine's graph sits inside the bigger one's: same line, shorter reach.
+confidence: 84
+breaks: The metaphor omits that each domain must be dense and the map linear, and that the 'line' is really a submodule of H×H, not a literal curve.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="14" y1="14" x2="14" y2="60" stroke="var(--text2)"/>
+  <line x1="14" y1="60" x2="70" y2="60" stroke="var(--text2)"/>
+  <line x1="14" y1="60" x2="66" y2="18" stroke="var(--text2)"/>
+  <line x1="14" y1="60" x2="40" y2="39" stroke="var(--green)" stroke-width="2.6"/>
+  <circle cx="14" cy="60" r="2.4" stroke="var(--text2)"/>
+  <circle cx="40" cy="39" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="66" cy="18" r="2.4" stroke="var(--text2)"/>
+  <line x1="40" y1="39" x2="40" y2="60" stroke="var(--text2)" stroke-width="1"/>
+  <line x1="14" y1="66" x2="40" y2="66" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="40" y1="66" x2="66" y2="66" stroke="var(--text2)"/>
+</svg>
+-/
+
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Topology.Algebra.Module.Basic

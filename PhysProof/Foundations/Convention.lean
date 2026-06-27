@@ -56,6 +56,23 @@ a consistent convention is essential for the correct sign of the mass
 gap and the positivity of the Hamiltonian.
 -/
 
+/- PLAIN
+This file is like agreeing, before a group builds a model together, on which way is "up" and which way is "down" — a choice that doesn't change the building but must be made once so every later piece fits. It picks one of two standard ways physicists write **spacetime distances**: along the metric's diagonal the time direction's entry gets a single **minus** sign while the three space directions each get a **plus**, so that no two parts of the library accidentally measure with flipped rulers.
+confidence: 86
+breaks: The up/down picture understates that the choice is between two metric signatures and hides why the sign propagates into the Yang-Mills action and mass-shell signs.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="12" y="12" width="56" height="56" rx="3" stroke="var(--text2)"/>
+  <circle cx="19" cy="19" r="8" stroke="var(--green)"/>
+  <line x1="14" y1="19" x2="24" y2="19" stroke="var(--green)" stroke-width="2.6"/>
+  <line x1="28" y1="33" x2="38" y2="33" stroke="var(--text2)"/>
+  <line x1="33" y1="28" x2="33" y2="38" stroke="var(--text2)"/>
+  <line x1="42" y1="47" x2="52" y2="47" stroke="var(--text2)"/>
+  <line x1="47" y1="42" x2="47" y2="52" stroke="var(--text2)"/>
+  <line x1="56" y1="61" x2="66" y2="61" stroke="var(--text2)"/>
+  <line x1="61" y1="56" x2="61" y2="66" stroke="var(--text2)"/>
+</svg>
+-/
+
 import Mathlib
 
 /- REFERENCES

@@ -47,6 +47,22 @@ results feed into the CompactSimpleLieGroup classification, which gates access t
 the mass gap theorem for both the SU(n) and SO(n) families.
 -/
 
+/- PLAIN
+Think of a number like 12 that breaks into smaller factors versus a prime like 7 that does not. This file shows that the groups describing rotations in space and certain quantum symmetries are the **primes of symmetry**: they form one indivisible block that cannot be cleanly broken into smaller symmetry pieces. It also flags the one famous oddball — four-dimensional rotations — that *does* split into two, much like noting an exception to an otherwise clean rule.
+confidence: 76
+breaks: Prime/factoring captures 'no proper normal subgroups' but drops the continuous Lie-group and Lie-algebra machinery and blurs the algebraic PSU(n) case into the geometric SO(n) case.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="25" y1="11" x2="25" y2="20" stroke="var(--text2)" />
+  <line x1="21" y1="20" x2="29" y2="20" stroke="var(--text2)" />
+  <rect x="12" y="22" width="26" height="26" rx="6" stroke="var(--green)" stroke-width="2.2" />
+  <circle cx="25" cy="35" r="4.6" fill="var(--green)" stroke="var(--green)" />
+  <rect x="46" y="44" width="24" height="24" rx="5" stroke="var(--amber)" />
+  <polyline points="58,44 54,51 62,57 56,68" stroke="var(--amber)" stroke-width="1.8" />
+  <circle cx="52" cy="57" r="2.2" stroke="var(--amber)" />
+  <circle cx="64" cy="55" r="2.2" stroke="var(--amber)" />
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Hall, Lie Groups, Cor. 3.47
   url: https://doi.org/10.1007/978-0-387-21554-9_1

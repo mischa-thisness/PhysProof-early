@@ -64,6 +64,25 @@ this spectrum -- the resolvent identity and its norm estimates control how
 the spectrum can be approximated and computed.
 -/
 
+/- PLAIN
+Think of a self-adjoint operator as a giant tuning dial, and its **spectrum** as the exact set of "notes" the dial can actually sound. This file proves that the set of allowed notes is sealed-off (closed) — no allowed note sits right on the edge of a forbidden one — and it carefully labels a tricky borderline category of almost-but-not-quite-reachable notes (the residual spectrum). The openness proof works like nudging a clean dial setting just slightly: if one setting plays cleanly, every setting close enough also plays cleanly, by summing smaller and smaller correction terms. For the Yang-Mills Hamiltonian the hoped-for picture is one lone reachable note at zero, then a whole reachable band beyond a forbidden gap.
+confidence: 77
+breaks: The dial-of-notes image blurs the resolvent set (where the dial plays cleanly) with the spectrum itself, and the 'borderline note' has no honest everyday counterpart for residual spectrum's injective-but-not-dense-range condition.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 28 24 A 13 13 0 0 1 52 24" stroke="var(--text2)"/>
+  <circle cx="40" cy="24" r="1.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="40" y1="24" x2="49" y2="15" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="49" cy="15" r="1.9" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="31" cy="15" r="1.7" stroke="var(--amber)"/>
+  <line x1="8" y1="52" x2="72" y2="52" stroke="var(--text2)"/>
+  <circle cx="18" cy="52" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="30" cy="52" r="6.5" stroke="var(--green)" stroke-dasharray="2 2.4"/>
+  <circle cx="30" cy="52" r="1.5" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="44" cy="52" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="44" y1="52" x2="70" y2="52" stroke="var(--green)" stroke-width="2.8"/>
+</svg>
+-/
+
 import PhysProof.Analysis.UnboundedOperator.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule

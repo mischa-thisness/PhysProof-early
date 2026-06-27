@@ -19,6 +19,28 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Imagine everything you could possibly know about what's inside a sealed box is written entirely on its **surface**, never hidden inside — and the surface holds a fixed number of tiny tiles, so a bigger surface can carry more of the story but never more than its tile-count allows. This file checks the arithmetic of that surprising rule across three kinds of box — an ordinary body, a **black hole** (whose surface is packed exactly full), and an expanding patch of cosmos (whose surface sits almost empty). All three obey the very same conversion factor of one-quarter tile per unit of area, and the check confirms the real universe is using only a vanishingly small fraction of its available tiles.
+confidence: 76
+breaks: The painted-tiles picture captures area-not-volume scaling, saturation, and headroom, but hides that the bound governs light-sheet entropy in Planck-area units (S = A times one-quarter), and the module only witnesses the three regimes as a structural Triangle by reference, not as a derivation of the bounds.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <polygon points="40,7 7,69 70,69" stroke="var(--text2)"/>
+  <line x1="40" y1="17" x2="40" y2="33" stroke="var(--text2)"/>
+  <line x1="20" y1="57" x2="34" y2="43" stroke="var(--text2)"/>
+  <line x1="60" y1="58" x2="46" y2="43" stroke="var(--text2)"/>
+  <rect x="36" y="9" width="8" height="8" stroke="var(--text2)"/>
+  <rect x="8" y="55" width="12" height="12" stroke="var(--text2)"/>
+  <line x1="14" y1="55" x2="14" y2="67" stroke="var(--text2)"/>
+  <line x1="8" y1="61" x2="20" y2="61" stroke="var(--text2)"/>
+  <circle cx="11" cy="64" r="1.8" fill="var(--amber)" stroke="var(--amber)"/>
+  <rect x="60" y="57" width="9" height="9" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="40" r="7" stroke="var(--text2)"/>
+  <line x1="40" y1="33" x2="40" y2="47" stroke="var(--text2)"/>
+  <line x1="33" y1="40" x2="47" y2="40" stroke="var(--text2)"/>
+  <path d="M40 40 L40 33 A7 7 0 0 1 47 40 Z" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 /-
 # Bekenstein-Bousso Holographic Triangle
 

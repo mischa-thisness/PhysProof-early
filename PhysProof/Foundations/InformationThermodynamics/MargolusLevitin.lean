@@ -19,6 +19,25 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Think of flipping a switch: no matter how cleverly built, a switch needs a minimum amount of "push" (energy) and time to swing cleanly from its on-state into a perfectly different, **distinguishable** off-state (drawn here as a quarter-turn to a perpendicular direction) — and you can't dip below that floor. This file writes down that **speed limit** for the universe's tiniest switches and shows it sets the absolute fastest rate any computer could ever run.
+confidence: 80
+breaks: the switch's "push" reads as mechanical force, but the real quantity is mean energy above the ground state, and the floor itself is asserted via a principled axiom (the unbuilt Stone's-theorem path), not yet proved from scratch.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="20" cy="58" r="2.2" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="20" y1="58" x2="54" y2="58" stroke="var(--text2)"/>
+  <polyline points="50,55 54,58 50,61" stroke="var(--text2)"/>
+  <line x1="20" y1="58" x2="20" y2="24" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="17,28 20,24 23,28" stroke="var(--green)" stroke-width="2.4"/>
+  <path d="M28 58 L28 50 L20 50" stroke="var(--text2)"/>
+  <path d="M54 58 A34 34 0 0 0 20 24" stroke="var(--green)"/>
+  <line x1="12" y1="72" x2="68" y2="72" stroke="var(--amber)" stroke-width="2.4"/>
+  <line x1="22" y1="72" x2="18" y2="76" stroke="var(--amber)"/>
+  <line x1="40" y1="72" x2="36" y2="76" stroke="var(--amber)"/>
+  <line x1="58" y1="72" x2="54" y2="76" stroke="var(--amber)"/>
+</svg>
+-/
 /-
 # Margolus-Levitin Bound (Structural Foundations)
 

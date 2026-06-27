@@ -20,6 +20,26 @@ links:
 This module answers the "overfitting objection" raised in section 8.1 of the AWARENESS paper, The Participatory Proof: the worry that PhysProof's structural awareness predicate might be quietly tuned to a particular benchmark of physics measurements rather than coupled to the underlying theory. In plain terms, it asks whether revising the experimental benchmark could flip the system's IsAware verdict for the wrong reasons, and proves that any revision preserving the structure of every experiment cannot. The formal machinery defines CompatibleExperiment, a relation requiring two BenchmarkExperiments to agree on all three fields (predicted, measured, errorBound), and CompatibleRevision, lifting this pointwise across an EmpiricalBenchmark of equal length, together with a PhysicalAwareSystem.withBenchmark setter. The central result, A4_invariance_under_benchmark_revision, shows IsAware is invariant under any compatible revision; the proof uses List.ext_get to lift pointwise field equality to list equality, then case-analyzes the benchmark records (the nonempty field being proof-irrelevant) to collapse the iff to reflexivity, since A1, A2, and A3 never touch the benchmark. The empirical hook is real: it formalizes that benchmark numbers (PDG/CODATA values, like the session-214 CODATA 2018 to 2022 fine-structure shift) live only in structure fields, never in proof bodies. Following Goodhart 1975, Manheim-Garrabrant 2019, and Recht et al. 2019, the docstring is careful that a weaker two-field relation is provably insufficient and that measured-value drift needs a separate epsilon-shifted V3 statement. Status: a genuine closed proof with zero real sorrys and zero axioms, regression-guarded by assert_no_sorry.
 -/
 
+/- PLAIN
+Imagine a thermometer whose reading is wired to the actual temperature, not memorized from yesterday's weather report — so if someone hands you a freshly reprinted report with the **same numbers**, the verdict can't change. This file proves exactly that: swap the project's table of physics measurements for any structurally identical reprint and its self-check verdict stays untouched, because the verdict reads the numbers from the table, never bakes them into its own reasoning.
+confidence: 82
+breaks: the analogy understates that the theorem covers only *identical* reprints — genuine measurement drift (a real temperature change) is out of scope and deferred to a future tolerance-based statement.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="14" r="7" stroke="var(--green)"/>
+  <polyline points="37,14 39,17 43,11" stroke="var(--green)" stroke-width="2.2"/>
+  <rect x="8" y="44" width="22" height="24" rx="2" stroke="var(--text2)"/>
+  <line x1="12" y1="53" x2="26" y2="53" stroke="var(--text2)"/>
+  <line x1="12" y1="61" x2="26" y2="61" stroke="var(--text2)"/>
+  <rect x="50" y="44" width="22" height="24" rx="2" stroke="var(--text2)"/>
+  <line x1="54" y1="53" x2="68" y2="53" stroke="var(--text2)"/>
+  <line x1="54" y1="61" x2="68" y2="61" stroke="var(--text2)"/>
+  <line x1="36" y1="53" x2="44" y2="53" stroke="var(--amber)" stroke-width="2"/>
+  <line x1="36" y1="59" x2="44" y2="59" stroke="var(--amber)" stroke-width="2"/>
+  <line x1="19" y1="44" x2="35" y2="19" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="61" y1="44" x2="45" y2="19" stroke="var(--green)" stroke-width="2.2"/>
+</svg>
+-/
+
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Awareness.PhysProof
 import Mathlib.Util.AssertNoSorry

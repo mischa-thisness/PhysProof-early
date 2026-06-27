@@ -44,6 +44,26 @@ Intelligence, Compiled". Genuine, sorry-free, axiom-clean; the headline theorems
 are assert_pure_kernel guarded.
 -/
 
+/- PLAIN
+Imagine packing belongings into boxes whose sizes you choose: rare items get roomy boxes while frequent ones get snug ones (the tall and short bars), but your total box-space is capped. This file proves there is an exact **minimum** total that any honest packing needs — the green floor (the entropy H) — and gives a concrete recipe, the Shannon code, that always lands within one box of that ideal (the amber ceiling, one bit up), while proving no clever scheme can ever dip below the floor.
+confidence: 80
+breaks: the boxes-and-floor image shows the H ≤ L < H+1 sandwich and rare→long codewords, but hides that the budget is the Kraft sum ∑ 2^(-ℓ) ≤ 1, that lengths are ⌈-log₂ p⌉, and that L is a frequency-weighted average, not a literal box count.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="62" x2="50" y2="62" stroke="var(--text2)"/>
+  <rect x="10" y="50" width="7" height="12" stroke="var(--text2)"/>
+  <rect x="20" y="44" width="7" height="18" stroke="var(--text2)"/>
+  <rect x="30" y="36" width="7" height="26" stroke="var(--text2)"/>
+  <rect x="40" y="24" width="7" height="38" stroke="var(--text2)"/>
+  <line x1="62" y1="20" x2="62" y2="64" stroke="var(--text2)"/>
+  <line x1="57" y1="48" x2="73" y2="48" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="57" y1="32" x2="73" y2="32" stroke="var(--amber)"/>
+  <circle cx="66" cy="42" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="77" y1="32" x2="77" y2="48" stroke="var(--amber)"/>
+  <line x1="75" y1="32" x2="77" y2="32" stroke="var(--amber)"/>
+  <line x1="75" y1="48" x2="77" y2="48" stroke="var(--amber)"/>
+</svg>
+-/
+
 /-
 # Shannon's noiseless source-coding theorem (in-house, bits)
 

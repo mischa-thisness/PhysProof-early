@@ -63,6 +63,24 @@ This domain requirement is essential for defining Wightman functions
 <Omega, phi(f_1) ... phi(f_n) Omega>.
 -/
 
+/- PLAIN
+A quantum field is like a microphone that's too sensitive to report the sound at a single sharp instant — raw, that reading is an infinite spike with no usable value. You first **smear** it against a smooth window (a test function) spread over a little patch of time, and only then does a finite reading come out on the dial. This file pins down exactly that rule, and sets up the bookkeeping — including a "mirror-image" adjoint version of the same reading — for combining several such readings against a quietest-possible background state.
+confidence: 73
+breaks: The dial shows a single number, but smearing actually yields an unbounded operator on Hilbert space, and the common dense invariant domain that products and the vacuum must share is not depicted.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="50" x2="44" y2="50" stroke="var(--text2)"/>
+  <circle cx="8" cy="50" r="2" fill="var(--text2)" stroke="var(--text2)"/>
+  <polyline points="25,50 26,12 27,50" stroke="var(--amber)"/>
+  <path d="M10,50 Q 26,8 42,50" stroke="var(--green)" stroke-width="2.3"/>
+  <path d="M14,50 Q 26,63 38,50" stroke="var(--text2)" stroke-width="1.1"/>
+  <line x1="45" y1="32" x2="54" y2="32" stroke="var(--text2)"/>
+  <polyline points="51,29 54,32 51,35" stroke="var(--text2)"/>
+  <path d="M58,40 A 10,10 0 0 1 78,40" stroke="var(--text2)"/>
+  <line x1="68" y1="40" x2="74" y2="33" stroke="var(--green)" stroke-width="2.3"/>
+  <circle cx="68" cy="40" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 import PhysProof.Analysis.Distribution.TemperedDistribution
 import PhysProof.Analysis.UnboundedOperator.Basic
 import Mathlib.Util.AssertNoSorry

@@ -86,6 +86,24 @@ undecidability result (arXiv:1502.04573) possible, since their encoding of the h
 into lattice Hamiltonians relies on computational universality.
 -/
 
+/- PLAIN
+Imagine proving that a vending machine built from nothing but a row of slots and a single coin chute can, with the right sequence of nudges, do everything a full office computer can. This file checks, line by line, that a **toy programming language** with only a handful of moves really does carry out each step of a more familiar little computer exactly right — one loop pass per step — including the fussy guarantee that dropping a token into one slot never disturbs any of the other slots.
+confidence: 84
+breaks: The drawing shows one slot, one loop-pass and the don't-disturb-the-neighbors guarantee, but not the fuel induction composing many steps or why a register machine captures ALL computation.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="50" width="12" height="16" stroke="var(--text2)"/>
+  <rect x="21.5" y="50" width="12" height="16" stroke="var(--text2)"/>
+  <rect x="35" y="50" width="12" height="16" stroke="var(--text2)"/>
+  <rect x="48.5" y="50" width="12" height="16" stroke="var(--green)" stroke-width="2.4"/>
+  <rect x="62" y="50" width="12" height="16" stroke="var(--text2)"/>
+  <path d="M54.5 10.5 A8.5 8.5 0 1 1 61.9 23.2" stroke="var(--green)"/>
+  <polyline points="59.5 20.4 61.9 23.4 63.6 19" stroke="var(--green)"/>
+  <line x1="54.5" y1="28" x2="54.5" y2="49" stroke="var(--green)"/>
+  <polyline points="51.5 46.5 54.5 50 57.5 46.5" stroke="var(--green)"/>
+  <circle cx="54.5" cy="58.5" r="3" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Standard compiler correctness
   url: https://doi.org/10.26226/morressier.604907f41a80aac83ca25d46

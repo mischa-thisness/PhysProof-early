@@ -26,6 +26,25 @@ it is the first plank of the analytic-layer infrastructure (matrix-vector and
 operator-norm facts about Kronecker products) that the project's quantum-information
 constructions need beyond the purely algebraic identities.
 -/
+
+/- PLAIN
+Imagine two separate machines, each turning its own dial, and a giant combined machine that turns both dials at once. This file proves you get the same answer two ways: run the single **combined machine**, or run each small machine on its own dial and then **glue** the two results together. It is the bookkeeping rule that lets you understand a big interleaved system by understanding its independent parts one at a time.
+confidence: 80
+breaks: Metaphor hides that the rule only holds for separable (unentangled) product inputs, and that the machines act linearly, not as arbitrary dial-turners.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="9" cy="40" r="3" stroke="var(--text2)"/>
+  <line x1="11" y1="38" x2="31" y2="22" stroke="var(--text2)"/>
+  <rect x="30" y="9" width="20" height="12" rx="1.5" stroke="var(--text2)"/>
+  <line x1="50" y1="21" x2="62" y2="37" stroke="var(--text2)"/>
+  <line x1="11" y1="42" x2="31" y2="60" stroke="var(--text2)"/>
+  <rect x="31" y="52" width="15" height="9" rx="1.5" stroke="var(--text2)"/>
+  <rect x="31" y="64" width="15" height="9" rx="1.5" stroke="var(--text2)"/>
+  <line x1="46" y1="62" x2="62" y2="43" stroke="var(--text2)"/>
+  <circle cx="68" cy="40" r="7" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="63.2" y1="35.2" x2="72.8" y2="44.8" stroke="var(--green)"/>
+  <line x1="72.8" y1="35.2" x2="63.2" y2="44.8" stroke="var(--green)"/>
+</svg>
+-/
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Util.AssertNoSorry
 

@@ -1,62 +1,62 @@
 {
-  "generated": "2026-06-27T04:00:08.699420+00:00",
+  "generated": "2026-06-27T19:37:53.319395+00:00",
   "total_axioms": 166,
   "total_findings": 72,
   "findings": [
     {
       "theorem": "killingForm_negative_definite",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 325,
+      "line": 347,
       "axiom": "KillingFormNegativeDefinite.placeholder",
-      "axiom_location": "PhysProof/Algebra/LieGroup/CompactSimple.lean:310",
+      "axiom_location": "PhysProof/Algebra/LieGroup/CompactSimple.lean:332",
       "proof_preview": "KillingFormNegativeDefinite.placeholder G"
     },
     {
       "theorem": "simply_connected",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1230,
+      "line": 1248,
       "axiom": "su_n_simply_connected_axiom",
-      "axiom_location": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1227",
+      "axiom_location": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1245",
       "proof_preview": "su_n_simply_connected_axiom n _hn"
     },
     {
       "theorem": "psu_simple",
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2776,
+      "line": 2792,
       "axiom": "psu_simple_axiom",
-      "axiom_location": "PhysProof/Algebra/LieGroup/SOConnectivity.lean:2763",
+      "axiom_location": "PhysProof/Algebra/LieGroup/SOConnectivity.lean:2779",
       "proof_preview": "psu_simple_axiom n hn"
     },
     {
       "theorem": "son_simple",
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3161,
+      "line": 3177,
       "axiom": "son_simple_axiom",
-      "axiom_location": "PhysProof/Algebra/LieGroup/SOConnectivity.lean:3151",
+      "axiom_location": "PhysProof/Algebra/LieGroup/SOConnectivity.lean:3167",
       "proof_preview": "son_simple_axiom n hn"
     },
     {
       "theorem": "clebschGordanDecomp_unconditional",
       "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-      "line": 353,
+      "line": 370,
       "axiom": "clebschGordan_equivariant_iso_inhabited_axiom",
-      "axiom_location": "PhysProof/Algebra/LieGroup/SU2Irreps.lean:333",
+      "axiom_location": "PhysProof/Algebra/LieGroup/SU2Irreps.lean:350",
       "proof_preview": "clebschGordan_equivariant_iso_inhabited_axiom j1 j2"
     },
     {
       "theorem": "cameron_martin_withDensity",
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 787,
+      "line": 804,
       "axiom": "cameron_martin_withDensity_axiom",
-      "axiom_location": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:769",
+      "axiom_location": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:786",
       "proof_preview": "cameron_martin_withDensity_axiom \u03bc k"
     },
     {
       "theorem": "spectralPVM_exists",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 414,
+      "line": 437,
       "axiom": "spectralPVM_exists_axiom",
-      "axiom_location": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean:399",
+      "axiom_location": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean:422",
       "proof_preview": "spectralPVM_exists_axiom T"
     },
     {
@@ -64,63 +64,63 @@
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
       "line": 341,
       "axiom": "nelson_analytic_vector_ess_self_adjoint_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:220",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:239",
       "proof_preview": "nelson_analytic_vector_ess_self_adjoint_axiom (diagOp lam)     (diagOp_isSymmetric lam) (diagOp_hasDenseAnalyticVectors lam)"
     },
     {
       "theorem": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4049,
+      "line": 4068,
       "axiom": "integralBounded_indicatorBdd_tendsto_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4034",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4053",
       "proof_preview": "integralBounded_indicatorBdd_tendsto_axiom E f hf_meas x"
     },
     {
       "theorem": "constructSpectralPVM_domain_scalarMeasure",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 765,
+      "line": 783,
       "axiom": "constructSpectralPVM_domain_scalarMeasure_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:746",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:764",
       "proof_preview": "constructSpectralPVM_domain_scalarMeasure_axiom T hsa"
     },
     {
       "theorem": "spectral_theorem",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2630,
+      "line": 2648,
       "axiom": "spectral_theorem_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:2611",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:2629",
       "proof_preview": "spectral_theorem_axiom T hsa"
     },
     {
       "theorem": "tendsto_product_tfc",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2864,
+      "line": 2882,
       "axiom": "tendsto_product_tfc_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:2851",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:2869",
       "proof_preview": "tendsto_product_tfc_axiom (hf_meas := hf_meas) (hg_meas := hg_meas) E f g x hx"
     },
     {
       "theorem": "bisectLimit_is_eigenvalue",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 579,
+      "line": 599,
       "axiom": "bisectLimit_is_eigenvalue_axiom",
-      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:569",
+      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:589",
       "proof_preview": "bisectLimit_is_eigenvalue_axiom H hn i"
     },
     {
       "theorem": "bisectNth_converges_to_ith",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 608,
+      "line": 628,
       "axiom": "bisectNth_converges_to_ith_axiom",
-      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:594",
+      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:614",
       "proof_preview": "bisectNth_converges_to_ith_axiom H hn i eigenvalues_sorted     hsorted hspec hcount"
     },
     {
       "theorem": "margolus_levitin_action_lower_bound",
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
-      "line": 175,
+      "line": 194,
       "axiom": "margolus_levitin_action_lower_bound_axiom",
-      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1341",
+      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1360",
       "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
     },
     {

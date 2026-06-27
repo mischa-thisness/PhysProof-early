@@ -78,6 +78,24 @@ further enables defining e^{-iHt} (time evolution) and e^{-βH} (partition
 function), both essential for constructive QFT approaches.
 -/
 
+/- PLAIN
+Imagine a perfectly accurate paint-mixing recipe: every color you can make is split into exact amounts of a few pure pigments. This file proves a quantum observable works the same way — its measurement breaks down into **pure outcomes plus how much weight each one carries** (the projection-valued measure E), giving back the operator as T = ∫ λ dE(λ). Crucially, that recipe always **exists and is the only one possible**: no two different mixes can build the same observable.
+confidence: 71
+breaks: Discrete pigment bars suggest a finite list of outcomes; the real theorem handles a continuous spectrum of infinite-dimensional projections on an unbounded operator, where the domain and convergence subtleties — the actual difficulty — have no paint-mixing counterpart.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="14" r="7" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="40" y1="21" x2="17.5" y2="50" stroke="var(--text2)"/>
+  <line x1="40" y1="21" x2="30.5" y2="42" stroke="var(--text2)"/>
+  <line x1="40" y1="21" x2="43.5" y2="52" stroke="var(--text2)"/>
+  <line x1="40" y1="21" x2="56.5" y2="46" stroke="var(--text2)"/>
+  <line x1="10" y1="62" x2="66" y2="62" stroke="var(--text2)"/>
+  <rect x="14" y="50" width="7" height="12" stroke="var(--green)"/>
+  <rect x="27" y="42" width="7" height="20" stroke="var(--green)"/>
+  <rect x="40" y="52" width="7" height="10" stroke="var(--green)"/>
+  <rect x="53" y="46" width="7" height="16" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol I
   url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0

@@ -70,6 +70,25 @@ spectral gap of the transfer matrix equals the mass gap, and exponential
 clustering corresponds to confinement (the Wilson area law).
 -/
 
+/- PLAIN
+Imagine ringing a bell that needs a hard minimum push before it can hum at all — a **gap** between rest and its first note. In such a system a nudge in one corner barely stirs a far corner, and the influence fades sharply with distance. A bell that hums at the faintest touch instead lets ripples reach across the whole thing, dropping off only gently. This file writes down that clean either/or: a firm minimum cost means quick local fading, while no minimum means slow, far-reaching influence.
+confidence: 71
+breaks: The bell picture shows the gap-vs-decay either/or but elides 'connected correlations' (subtracting off the disconnected average) and the exact exponential-vs-power-law split that is the theorem's heart.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="6" y1="58" x2="20" y2="58" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="6" y1="32" x2="20" y2="32" stroke="var(--text2)"/>
+  <line x1="13" y1="35" x2="13" y2="55" stroke="var(--green)"/>
+  <polyline points="10,39 13,35 16,39" stroke="var(--green)"/>
+  <polyline points="10,51 13,55 16,51" stroke="var(--green)"/>
+  <line x1="26" y1="70" x2="76" y2="70" stroke="var(--text2)"/>
+  <circle cx="28" cy="28" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <polyline points="28,28 35,46 43,57 53,63 63,67 74,69" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="28,34 40,38 52,43 64,47 74,50" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <circle cx="74" cy="68" r="1.8" stroke="var(--text2)"/>
+  <circle cx="74" cy="50" r="1.8" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.InnerProductSpace.LinearMap

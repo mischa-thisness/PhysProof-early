@@ -48,6 +48,21 @@ Ad-invariant bilinear form on a simple Lie algebra.
 * `fundamentalRep` -- the standard matrix representation
 -/
 
+/- PLAIN
+Think of a symmetry — like the ways you can rotate a globe — and a rule-book saying how every object in a room must turn whenever you spin that globe. This file writes down those **rule-books** (called representations); it proves that a certain summary number (the **character**, the trace of the turn) stays the same no matter how you spin or relabel the room, and it sets up the specific rule-book that the three **colors** of quarks obey — three objects carried around by the symmetry, with one unchanging number sitting at the center.
+confidence: 70
+breaks: Shows the conjugation-invariant character and the 3-color rep, but not irreducibility / Schur's lemma (no smallest self-contained sub-room), which is the deeper structural payload.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <polygon points="40 18 22 50 58 50" stroke="var(--text2)"/>
+  <path d="M 54 16 A 26 26 0 1 1 26 16" stroke="var(--text2)"/>
+  <polyline points="22 19 26 16 30 20" stroke="var(--text2)"/>
+  <circle cx="40" cy="18" r="4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="22" cy="50" r="4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="58" cy="50" r="4" fill="var(--green)" stroke="var(--green)"/>
+  <polygon points="40 33 46 40 40 47 34 40" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 import Mathlib
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
 import PhysProof.Algebra.LieGroup.CompactSimple

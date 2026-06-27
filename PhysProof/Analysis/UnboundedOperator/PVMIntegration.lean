@@ -47,6 +47,25 @@ approximations form a Cauchy sequence for general bounded measurable f -- is the
 irreducible analytical bottleneck of the spectral theory pipeline.
 -/
 
+/- PLAIN
+Imagine sorting a huge pile of coins into bins by value, where the bins are the possible outcomes of a measurement. This file builds each operator as a **rough staircase** over those bins, then makes the steps infinitely fine so the staircase settles onto the true smooth curve. With that machinery it proves **scaling-then-scaling** the bins — say double each bin's label, then triple it — gives exactly the same result as scaling once by six, no matter how you slice the pile.
+confidence: 70
+breaks: The drawing shows the staircase-to-smooth-limit approximation but not the multiplicativity (2×3=6) directly, and the bins are really projection operators on an infinite-dimensional Hilbert space.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="64" x2="72" y2="64" stroke="var(--text2)"/>
+  <line x1="22" y1="64" x2="22" y2="59" stroke="var(--text2)"/>
+  <line x1="34" y1="64" x2="34" y2="59" stroke="var(--text2)"/>
+  <line x1="46" y1="64" x2="46" y2="59" stroke="var(--text2)"/>
+  <line x1="58" y1="64" x2="58" y2="59" stroke="var(--text2)"/>
+  <circle cx="15" cy="61" r="1.6" stroke="var(--text2)"/>
+  <circle cx="40" cy="61" r="1.6" stroke="var(--text2)"/>
+  <circle cx="65" cy="61" r="1.6" stroke="var(--text2)"/>
+  <polyline points="12,57 22,57 22,48 34,48 34,40 46,40 46,31 58,31 58,23 70,23" stroke="var(--green)" stroke-width="2.4"/>
+  <path d="M 12 56 C 30 50 50 30 70 21" stroke="var(--amber)"/>
+  <circle cx="70" cy="22" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Reed & Simon Vol. I, Thm VII.2 (spectral integral convergence)
   url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0

@@ -77,6 +77,24 @@ approach to Yang-Mills.
 -- STATUS: DEFERRED — requires OS reconstruction to be further along.
 -/
 
+/- PLAIN
+Imagine reading a car's exact speedometer at every instant and reconstructing the whole **journey** by adding up those readings — and, conversely, watching the journey and recovering the speedometer at any moment. This file proves that a system's moment-to-moment rate of change (the generator) and its full unfolding-over-time (the semigroup) are two faithful views of the same thing, tied together by integrating the rate back into the path. It also pins down which "rate" rules are well-behaved enough that the whole trip stays under a fixed speed limit and never runs away.
+confidence: 74
+breaks: the single-car scalar speedometer hides that the generator is an unbounded operator on an infinite-dimensional Hilbert space, defined only on a dense domain, and the speed-limit caps a dissipativity-plus-range condition, not a literal speed.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 34 A12 12 0 0 1 30 34" stroke="var(--text2)"/>
+  <circle cx="18" cy="34" r="1.8" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="18" y1="34" x2="25" y2="25" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="34" y1="34" x2="46" y2="34" stroke="var(--text2)"/>
+  <polyline points="37,31 34,34 37,37" stroke="var(--text2)"/>
+  <polyline points="43,31 46,34 43,37" stroke="var(--text2)"/>
+  <line x1="52" y1="60" x2="77" y2="60" stroke="var(--text2)"/>
+  <line x1="52" y1="60" x2="52" y2="30" stroke="var(--text2)"/>
+  <path d="M52 57 C58 41 65 37 77 36" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="51" y1="32" x2="78" y2="32" stroke="var(--amber)" stroke-dasharray="3 2.6"/>
+</svg>
+-/
+
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.Normed.Algebra.Exponential

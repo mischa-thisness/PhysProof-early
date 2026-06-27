@@ -40,6 +40,26 @@ which is noncomputable; genuine computability would need ℚ-valued data. Status
 zero sorrys, zero axioms; theorems assert_no_sorry + assert_pure_kernel guarded.
 -/
 
+/- PLAIN
+Imagine a checklist that certifies a building meets fire code. Pass it and you still learn nothing about whether the building is painted amber or left bare, because paint was never on the checklist. This file proves, rigorously, that AWARENESS is exactly that kind of **checklist**: two buildings with identical physics earn the same green tick yet differ in the orthogonal trait, so the predicate stays **silent** about traits like consciousness instead of pretending to rule them out. It also separates the items you can fail on the spot with a quick measurement (the thermometer) from the ones you can only confirm by hunting for an example (the magnifying glass).
+confidence: 80
+breaks: the paint-color picture captures orthogonality and silence well but blurs the falsifiability split between decidable refutation (thermometer) and merely semi-decidable confirmation (magnifier).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="14" y="10" width="16" height="16" rx="2" fill="var(--amber)" stroke="var(--amber)"/>
+  <rect x="50" y="10" width="16" height="16" rx="2" stroke="var(--amber)"/>
+  <polyline points="18,18 21,22 27,13" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="54,18 57,22 63,13" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="36" y1="16" x2="44" y2="16" stroke="var(--text2)"/>
+  <line x1="36" y1="20" x2="44" y2="20" stroke="var(--text2)"/>
+  <line x1="22" y1="62" x2="22" y2="46" stroke="var(--green)"/>
+  <circle cx="22" cy="66" r="5" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="24" y1="52" x2="27" y2="52" stroke="var(--text2)"/>
+  <line x1="24" y1="58" x2="27" y2="58" stroke="var(--text2)"/>
+  <circle cx="52" cy="58" r="8" stroke="var(--amber)"/>
+  <line x1="58" y1="64" x2="66" y2="72" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Awareness.PhysProof
 import Mathlib.Util.AssertNoSorry

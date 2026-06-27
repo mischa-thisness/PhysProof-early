@@ -70,6 +70,25 @@ quantum field theory Hamiltonians is one of the major open challenges in
 constructive QFT.
 -/
 
+/- PLAIN
+Think of an operator as a **machine** that reshapes vectors, and its **adjoint** as the mirror-image machine seen from the other side of a measurement (the reflection axis down the middle). This file proves a catch: any such machine that is well-behaved AND accepts every possible input is secretly tame (bounded) — so the genuinely wild machines physics actually needs (position, momentum, energy) must keep a **gate** on the door, politely refusing some inputs and only accepting vectors from a restricted menu.
+confidence: 76
+breaks: the mirror-and-gate image captures restricted domains but loses what symmetric, boundedness, and the T ⊆ T** double-mirror containment precisely mean.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="44" y1="12" x2="44" y2="68" stroke="var(--text2)"/>
+  <rect x="26" y="31" width="14" height="18" rx="1.5" stroke="var(--green)"/>
+  <rect x="48" y="31" width="14" height="18" rx="1.5" stroke="var(--text2)"/>
+  <line x1="40" y1="40" x2="48" y2="40" stroke="var(--text2)"/>
+  <line x1="18" y1="22" x2="18" y2="58" stroke="var(--text2)"/>
+  <circle cx="8" cy="28" r="2.4" stroke="var(--text2)"/>
+  <circle cx="8" cy="40" r="2.4" stroke="var(--text2)"/>
+  <circle cx="8" cy="53" r="2.4" stroke="var(--text2)"/>
+  <line x1="10" y1="28" x2="26" y2="35" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="10" y1="40" x2="26" y2="41" stroke="var(--green)" stroke-width="2.2"/>
+  <polyline points="10,53 17,52 12,60" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Analysis.UnboundedOperator.Basic
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.InnerProductSpace.ProdL2

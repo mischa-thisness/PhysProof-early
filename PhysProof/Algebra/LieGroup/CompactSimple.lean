@@ -66,6 +66,28 @@ Grand unified theories (GUTs) use larger compact simple groups.
 The Yang-Mills mass gap problem requires a compact simple gauge group.
 -/
 
+/- PLAIN
+Think of all the perfectly symmetric "spinning" objects in mathematics — the ways you can rotate something continuously without breaking it — and imagine a finite **periodic table** of the indivisible ones: four endless families that trail off forever, plus exactly five rare exceptions, and nothing else. This file genuinely builds the two smallest, most physical entries (SU(2) and SU(3), the weak and strong forces) out of concrete rotation matrices, checking by hand that they spin cleanly (no stretching, no flipping) and cannot be split into smaller independent symmetries. The four-family table and the five exceptions are stated as the classification, not rebuilt from scratch here.
+confidence: 75
+breaks: the four-family table and five exceptions are carried by a named classification axiom (stated, not proved), and "cannot be split" is genuinely established only for the small matrix cases SU(2)/SU(3)/SO(n), not the exceptionals.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="15" cy="15" r="9" stroke="var(--green)"/>
+  <path d="M26 14 A 11 11 0 1 1 12 7" stroke="var(--green)"/>
+  <polyline points="8,6 12,7 11,11" stroke="var(--green)"/>
+  <circle cx="15" cy="35" r="5" stroke="var(--green)"/>
+  <rect x="34" y="8" width="30" height="4" stroke="var(--text2)"/>
+  <rect x="34" y="18" width="30" height="4" stroke="var(--text2)"/>
+  <rect x="34" y="28" width="30" height="4" stroke="var(--text2)"/>
+  <rect x="34" y="38" width="30" height="4" stroke="var(--text2)"/>
+  <polyline points="67,18 73,23 67,28" stroke="var(--text2)"/>
+  <rect x="8" y="58" width="9" height="9" stroke="var(--amber)"/>
+  <rect x="21" y="58" width="9" height="9" stroke="var(--amber)"/>
+  <rect x="34" y="58" width="9" height="9" stroke="var(--amber)"/>
+  <rect x="47" y="58" width="9" height="9" stroke="var(--amber)"/>
+  <rect x="60" y="58" width="9" height="9" stroke="var(--amber)"/>
+</svg>
+-/
+
 import Mathlib
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
 import PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup

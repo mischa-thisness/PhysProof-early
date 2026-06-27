@@ -57,6 +57,26 @@ is a group element and the update rule is the Wilson action. The spectral
 gap of the lattice Hamiltonian is the mass gap in the continuum limit.
 -/
 
+/- PLAIN
+Imagine a long row of cells where, each tick, every cell takes a new value decided only by a fixed rule reading its left, center, and right neighbors — and yet, from that one tiny local rule, the strip can compute anything a computer can. This file lays down the **grid-and-rule** vocabulary for those self-updating rows, and proves that when the rule is *reversible* you can always run it backward to recover the past, so no information is ever lost. It is the same idea behind the old dream that the universe itself might be one giant computing grid.
+confidence: 80
+breaks: The file formalizes 1D CA definitions plus the reversible=injective information-conservation theorem; computational universality is only cited (Wolfram, Toffoli), not proved here.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="10" y="14" width="12" height="12" stroke="var(--text2)"/>
+  <rect x="22" y="14" width="12" height="12" stroke="var(--text2)"/>
+  <rect x="34" y="14" width="12" height="12" stroke="var(--text2)"/>
+  <rect x="46" y="14" width="12" height="12" stroke="var(--text2)"/>
+  <rect x="58" y="14" width="12" height="12" stroke="var(--text2)"/>
+  <line x1="28" y1="26" x2="40" y2="46" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="40" y1="26" x2="40" y2="46" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="52" y1="26" x2="40" y2="46" stroke="var(--green)" stroke-width="2.2"/>
+  <rect x="34" y="46" width="12" height="12" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M 62 50 C 73 45, 73 33, 62 28" stroke="var(--green)"/>
+  <line x1="62" y1="28" x2="58" y2="32" stroke="var(--green)"/>
+  <line x1="62" y1="28" x2="66" y2="32" stroke="var(--green)"/>
+</svg>
+-/
+
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Logic.Function.Basic
 import Mathlib.Data.Set.Function

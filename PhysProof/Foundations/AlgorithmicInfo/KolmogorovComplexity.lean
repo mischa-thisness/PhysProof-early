@@ -66,6 +66,27 @@ is hard.
   and Its Applications. 4th ed. Springer.
 -/
 
+/- PLAIN
+Imagine measuring how "interesting" a picture is not by its size on disk but by the **shortest set of instructions** you'd have to phone a friend to redraw it exactly: a checkerboard takes one short sentence, but a photo of TV static takes as many words as it has dots. This file pins down that shortest-instruction length as a precise mathematical quantity, and proves that the answer **barely changes** no matter which language you phone your instructions in — a different language only adds a fixed-size constant of overhead.
+confidence: 85
+breaks: the picture hides that this shortest length is provably impossible to compute in general, and 'barely changes' really means 'agrees only up to a fixed additive constant' (the amber slack).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="18" width="22" height="8" rx="2" stroke="var(--green)"/>
+  <line x1="13.3" y1="18" x2="13.3" y2="26" stroke="var(--green)"/>
+  <line x1="20.6" y1="18" x2="20.6" y2="26" stroke="var(--green)"/>
+  <polyline points="6,29 6,31 28,31 28,29" stroke="var(--green)" stroke-width="1.2"/>
+  <line x1="28" y1="22" x2="50" y2="34" stroke="var(--text2)"/>
+  <rect x="6" y="56" width="22" height="8" rx="2" stroke="var(--text2)"/>
+  <line x1="13.3" y1="56" x2="13.3" y2="64" stroke="var(--text2)"/>
+  <line x1="20.6" y1="56" x2="20.6" y2="64" stroke="var(--text2)"/>
+  <rect x="28" y="56" width="6" height="8" rx="1" stroke="var(--amber)"/>
+  <line x1="34" y1="60" x2="50" y2="46" stroke="var(--text2)"/>
+  <rect x="52" y="30" width="22" height="22" stroke="var(--text2)"/>
+  <rect x="52" y="30" width="11" height="11" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="63" y="41" width="11" height="11" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 import PhysProof.Foundations.ItFromBit.GapDetector
 import PhysProof.Foundations.ItFromBit.Brainfuck
 import PhysProof.Foundations.ItFromBit.ItFromBit

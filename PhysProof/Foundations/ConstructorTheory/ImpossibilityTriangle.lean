@@ -22,6 +22,23 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Imagine a rulebook that defines the world not by listing what moves are made, but by stamping certain moves **impossible** — like a board game whose identity lives in its forbidden moves rather than its allowed ones. This file collects three such 'you can never do this' rules (the headline one: you cannot make a perfect photocopy of an unknown quantum state) and snaps them together as three corners of one triangle, each corner wearing the same kind of 'forbidden' stamp.
+confidence: 80
+breaks: The board-game gloss treats impossibility as a rule layered atop allowed moves, whereas constructor theory makes impossibility the fundamental explanatory primitive replacing dynamical laws; also the amber corner (no-signaling) is a type-symbol placeholder, not yet a formalized witness.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="40" y1="16" x2="16" y2="60" stroke="var(--green)"/>
+  <line x1="16" y1="60" x2="64" y2="60" stroke="var(--green)"/>
+  <line x1="64" y1="60" x2="40" y2="16" stroke="var(--green)"/>
+  <circle cx="40" cy="16" r="9" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="33.6" y1="9.6" x2="46.4" y2="22.4" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="16" cy="60" r="9" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="9.6" y1="53.6" x2="22.4" y2="66.4" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="64" cy="60" r="9" stroke="var(--amber)" stroke-width="2.2"/>
+  <line x1="57.6" y1="53.6" x2="70.4" y2="66.4" stroke="var(--amber)" stroke-width="2.2"/>
+</svg>
+-/
 /-
 # Constructor Impossibility Triangle — No-Cloning / No-Signaling / Mass Gap
 

@@ -40,6 +40,23 @@ Status: zero sorrys, zero axioms; every named result is assert_no_sorry and
 assert_pure_kernel guarded.
 -/
 
+/- PLAIN
+Imagine a four-legged stool where someone insists **every leg is doing real work**. To prove it, you saw off one leg at a time and show the stool tips over each time, so no leg is just decoration. This file builds four such broken stools, each missing exactly one of the **four conditions** for awareness (A1–A4), and demonstrates that you genuinely cannot reconstruct the missing one from the other three — the four-way conjunction is irredundant.
+confidence: 86
+breaks: Physical support/load is not the same as logical non-implication, and a tipping stool cannot show that irredundancy is weaker than completeness.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="66" x2="72" y2="66" stroke="var(--text2)"/>
+  <polygon points="16,29 60,33 60,39 16,35" stroke="var(--text2)"/>
+  <line x1="20" y1="35" x2="19" y2="66" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="33" y1="37" x2="33" y2="66" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="47" y1="38" x2="49" y2="66" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="58" y1="39" x2="58" y2="49" stroke="var(--amber)"/>
+  <line x1="54" y1="66" x2="62" y2="66" stroke="var(--amber)"/>
+  <line x1="67" y1="42" x2="67" y2="53" stroke="var(--amber)"/>
+  <polyline points="64,50 67,53 70,50" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Awareness.A4Invariance
 import Mathlib.Tactic.NormNum

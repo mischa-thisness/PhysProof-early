@@ -62,6 +62,28 @@ program that answers it -- connecting the
 to concrete computation.
 -/
 
+/- PLAIN
+Imagine the running program and its rulebook drawn as two parallel tracks: the top track is the toy language's **interpreter** actually executing, step by step, and the bottom track is the precise mathematical rule for what each command must do. This file proves that for every step the two tracks line up exactly—a rung tying each executed move to its matching rule—so the machine can never improvise a step the semantics doesn't sanction.
+confidence: 82
+breaks: the drawing shows one finite fixed run, whereas the theorem is a step-for-step bisimulation that must hold for *every* program and input, not a single traced sequence.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="16,24 33,24 50,24 67,24" stroke="var(--text2)"/>
+  <circle cx="16" cy="24" r="3.2" stroke="var(--text2)"/>
+  <circle cx="33" cy="24" r="3.2" stroke="var(--text2)"/>
+  <circle cx="50" cy="24" r="3.2" stroke="var(--text2)"/>
+  <circle cx="67" cy="24" r="3.2" stroke="var(--text2)"/>
+  <polyline points="16,56 33,56 50,56 67,56" stroke="var(--text2)"/>
+  <rect x="13" y="53" width="6" height="6" stroke="var(--text2)"/>
+  <rect x="30" y="53" width="6" height="6" stroke="var(--text2)"/>
+  <rect x="47" y="53" width="6" height="6" stroke="var(--text2)"/>
+  <rect x="64" y="53" width="6" height="6" stroke="var(--text2)"/>
+  <line x1="16" y1="27.2" x2="16" y2="52.8" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="33" y1="27.2" x2="33" y2="52.8" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="50" y1="27.2" x2="50" y2="52.8" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="67" y1="27.2" x2="67" y2="52.8" stroke="var(--green)" stroke-width="2.2"/>
+</svg>
+-/
+
 import PhysProof.Foundations.ItFromBit.Brainfuck
 
 /- REFERENCES

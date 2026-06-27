@@ -46,6 +46,24 @@ representation is essential for computing the Yang-Mills action S[A] = Tr(F ^ *F
 where the trace is literally the matrix trace in the defining representation.
 -/
 
+/- PLAIN
+This file builds the **rulebook for a family of rotations** — the matrices that count as legal turns of a quantum system (the group SU(n), with SU(2) the home of quantum spin). The group is a smooth curved surface, and right at the identity sits a flat space of **generators** (its Lie algebra). The file proves that a **'growing' operation, the matrix exponential, always carries a generator back onto the surface**, so every grown rotation stays legal — then measures the family's exact size (dimension n²−1) and shape (the cyclic bracket relations T₁→T₂→T₃ and a negative-definite **Killing** ruler).
+confidence: 80
+breaks: The picture shows nothing of why the generators must be skew-Hermitian and traceless (so that det e^X = 1), and this file does NOT actually prove the SU(2)-to-SO(3) double cover that the usual spin story invokes.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="44" r="22" stroke="var(--green)"/>
+  <line x1="14" y1="22" x2="66" y2="22" stroke="var(--text2)"/>
+  <line x1="40" y1="22" x2="58" y2="22" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="40" cy="22" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M58 22 Q64 28 54 28" stroke="var(--green)"/>
+  <polyline points="57,25 54,28 51,26" stroke="var(--green)"/>
+  <polygon points="32,46 44,46 38,56" stroke="var(--text2)"/>
+  <circle cx="32" cy="46" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="44" cy="46" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="38" cy="56" r="2" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: [Bröcker-tom Dieck, Theorem III.1.1](https://link.springer.com/book/10.1007/978-3-662-12918-0)
   url: https://link.springer.com/book/10.1007/978-3-662-12918-0

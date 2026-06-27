@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 26, 520, 15, "Session 700 · The Mandelstam-Tamm quantum speed limit")
+  (40, 44, 470, 10, "No quantum state orthogonalizes faster than tau = pi/(2 DeltaE)")
+  (812, 25, 48, 11, "PROVED")
+  (66, 70, 30, 9, "P = 1")
+  (66, 206, 30, 9, "P = 0")
+  (250, 232, 200, 9, "DeltaE * t  ->   (Fubini-Study angle)")
+  (250, 120, 170, 9, "P(t) >= cos^2(DeltaE * t)  (proved lower bound)")
+  (150, 250, 220, 9, "below the curve: forbidden before tau")
+  (430, 222, 120, 9, "tau = pi/(2 DeltaE):  first orthogonality")
+  (560, 86, 320, 11, "The chain (all sorry-free, axiom-clean):")
+  (560, 110, 320, 10, "|dP/dt| <= 2 DeltaE sqrt(P(1-P))      (s699 rate)")
+  (560, 132, 320, 10, "=> arccos sqrt(P(t)) <= DeltaE * t      (geodesic)")
+  (560, 154, 320, 10, "=> P(t) >= cos^2(DeltaE * t)            (survival)")
+  (560, 176, 320, 10, "=> tau * DeltaE >= pi/2                 (the QSL)")
+  (560, 206, 320, 10, "revival P=1 nub: hand-built nonlinear Gronwall")
+  (560, 224, 320, 10, "(sSup of revival set + segment-MVT + eps->0)")
+  (40, 276, 470, 9, "MT variance bound != Margolus-Levitin mean-energy axiom (NOT retired)")
+  (560, 276, 300, 9, "HilbertSpaceQM.lean · orthogonalization_time_bound")
+-->
+<defs>
+  <linearGradient id="forbid" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#c0392b" stop-opacity="0.05"/>
+    <stop offset="100%" stop-color="#c0392b" stop-opacity="0.22"/>
+  </linearGradient>
+  <linearGradient id="allow" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#2e8b6b" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#2e8b6b" stop-opacity="0.04"/>
+  </linearGradient>
+</defs>
+
+<rect x="0" y="0" width="900" height="300" fill="#fbfbfa"/>
+
+<!-- title + subtitle -->
+<text x="40" y="26" font-size="15" font-weight="700" fill="#1a1a1a">Session 700 · The Mandelstam–Tamm quantum speed limit</text>
+<text x="40" y="44" font-size="10" fill="#555">No quantum state orthogonalizes faster than &#964; = &#960;/(2&#916;E)</text>
+
+<!-- PROVED badge -->
+<rect x="806" y="14" width="58" height="20" rx="4" fill="#2e8b6b"/>
+<text x="835" y="28" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">PROVED</text>
+
+<!-- ===== plot panel (left) ===== -->
+<!-- axes -->
+<line x1="70" y1="70" x2="70" y2="210" stroke="#999" stroke-width="1"/>
+<line x1="70" y1="210" x2="500" y2="210" stroke="#999" stroke-width="1"/>
+<text x="64" y="73" font-size="9" fill="#777" text-anchor="end">P=1</text>
+<text x="64" y="213" font-size="9" fill="#777" text-anchor="end">P=0</text>
+
+<!-- allowed region: P >= cos^2 (between curve and top P=1) -->
+<path d="M70,70 L120,75.33 L170,90.5 L220,113.21 L270,140 L320,166.79 L370,189.5 L420,204.67 L470,210 L470,70 Z"
+      fill="url(#allow)"/>
+<!-- forbidden region: below the cos^2 curve, before tau -->
+<path d="M70,70 L120,75.33 L170,90.5 L220,113.21 L270,140 L320,166.79 L370,189.5 L420,204.67 L470,210 L70,210 Z"
+      fill="url(#forbid)"/>
+
+<!-- cos^2(DeltaE t) proved lower bound -->
+<path d="M70,70 L120,75.33 L170,90.5 L220,113.21 L270,140 L320,166.79 L370,189.5 L420,204.67 L470,210"
+      fill="none" stroke="#2e8b6b" stroke-width="2.5"/>
+
+<!-- orthogonalization-time wall -->
+<line x1="470" y1="60" x2="470" y2="210" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="470" cy="210" r="3.5" fill="#c0392b"/>
+<text x="476" y="64" font-size="9" fill="#c0392b">&#964; = &#960;/(2&#916;E)</text>
+
+<!-- labels in plot -->
+<text x="250" y="118" font-size="9" fill="#1f6b52" font-weight="600">P(t) &#8805; cos&#178;(&#916;E&#183;t)</text>
+<text x="150" y="250" font-size="9" fill="#a13226">below the curve: forbidden before &#964;</text>
+<text x="200" y="232" font-size="9" fill="#777">&#916;E&#183;t  (Fubini&#8211;Study angle) &#8594;</text>
+
+<!-- ===== chain panel (right) ===== -->
+<line x1="548" y1="64" x2="548" y2="244" stroke="#e2e2dd" stroke-width="1"/>
+<text x="560" y="86" font-size="11" font-weight="700" fill="#1a1a1a">The chain (all sorry-free, axiom-clean):</text>
+<text x="560" y="110" font-size="10" fill="#333">|dP/dt| &#8804; 2&#916;E&#8730;(P(1&#8722;P))      <tspan fill="#999">(s699 rate)</tspan></text>
+<text x="560" y="132" font-size="10" fill="#333">&#8658; arccos&#8730;P(t) &#8804; &#916;E&#183;t      <tspan fill="#999">(geodesic)</tspan></text>
+<text x="560" y="154" font-size="10" fill="#333">&#8658; P(t) &#8805; cos&#178;(&#916;E&#183;t)        <tspan fill="#999">(survival)</tspan></text>
+<text x="560" y="176" font-size="10" fill="#1f6b52" font-weight="700">&#8658; &#964;&#183;&#916;E &#8805; &#960;/2                 (the QSL)</text>
+<text x="560" y="206" font-size="10" fill="#333">revival P=1 nub: hand-built nonlinear Gr&#246;nwall</text>
+<text x="560" y="224" font-size="10" fill="#777">(sSup of revival set + segment-MVT + &#949;&#8594;0)</text>
+
+<!-- footers -->
+<text x="40" y="276" font-size="9" fill="#a13226">MT variance bound &#8800; Margolus&#8211;Levitin mean-energy axiom (NOT retired)</text>
+<text x="560" y="276" font-size="9" fill="#777">HilbertSpaceQM.lean · orthogonalization_time_bound</text>
+<text x="40" y="292" font-size="9" fill="#aaa">session 700 · the 6-session MT-from-Robertson arc (s692&#8594;s700) closes</text>
+</svg>

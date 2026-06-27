@@ -24,6 +24,26 @@ auditDate: 2026-05-26
 /- NARRATIVE
 This file formalizes the Courant-Fischer min-max theorem, the classical result that the eigenvalues of a self-adjoint operator on a finite-dimensional Hilbert space are exactly the infima, over subspaces of a given dimension, of the maximum Rayleigh quotient inside that subspace. This is the variational characterization of spectra that underlies how physicists actually compute energy levels: every excited state is a constrained minimization, and the eigenvalue is the best achievable energy on a subspace orthogonal to the lower states. The formalization follows Reed and Simon Volume IV (Theorem XIII.1) and Bhatia's Matrix Analysis (Theorem III.1.2). It defines courantFischerValue as the iInf-over-(k+1)-dimensional-subspaces of the iSup of Rayleigh quotient, then proves the intermediate-k case Mathlib lacks (Mathlib only supplies the k=0 and k=finrank-1 boundaries). The base case courant_fischer_min_max_base collapses one-dimensional subspaces via Rayleigh scale-invariance; the step courant_fischer_min_max_step uses a Path-C eigenvectorBasis bypass, proving the two-sided inequality through courantFischerValue_le_top and courantFischerValue_ge_top, built from orthonormal eigenbasis diagonalization sub-helpers. The empirical link is indirect but real: this discharges the spectral-truncation eigenvalue bounds feeding the Yang-Mills mass-gap road, charter Layer 1. Status: fully proved, zero sorrys and zero axioms, verified by build and by the assert_no_sorry guards on both base and step. The trailing comment block merely records abandoned induction strategies; the proof itself is complete.
 -/
+
+/- PLAIN
+Imagine finding the lowest note a vibrating object can sound. You could test every string one at a time and keep the quietest, or you could sort the strings into the smallest possible bundles, take each bundle's loudest string, and then keep the quietest bundle. This file proves that when each bundle holds just **one** string — so a bundle's 'loudest' is simply that string — the two procedures return exactly the same note: the obvious sanity check that anchors a much bigger ladder of such comparisons.
+confidence: 77
+breaks: The vibrating-strings picture dramatizes the Rayleigh quotient as pitch; the real content is an order-theoretic inf-of-sup = inf identity over subspaces (the sup collapses because each 1-dim bundle has a single direction), not anything acoustic.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="62" x2="70" y2="62" stroke="var(--text2)"/>
+  <line x1="18" y1="62" x2="18" y2="30" stroke="var(--text2)"/>
+  <circle cx="18" cy="28" r="2.4" stroke="var(--text2)"/>
+  <line x1="30" y1="62" x2="30" y2="22" stroke="var(--text2)"/>
+  <circle cx="30" cy="20" r="2.4" stroke="var(--text2)"/>
+  <line x1="42" y1="62" x2="42" y2="50" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="42" cy="48" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="54" y1="62" x2="54" y2="34" stroke="var(--text2)"/>
+  <circle cx="54" cy="32" r="2.4" stroke="var(--text2)"/>
+  <line x1="66" y1="62" x2="66" y2="26" stroke="var(--text2)"/>
+  <circle cx="66" cy="24" r="2.4" stroke="var(--text2)"/>
+  <polygon points="42,67 38,73 46,73" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic

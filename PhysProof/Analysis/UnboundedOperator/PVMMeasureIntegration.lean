@@ -64,6 +64,26 @@ cases are fully proved; the contribution is purely compositional, enabling the
 downstream uniqueness theorem without re-deriving Mathlib's integration theory.
 -/
 
+/- PLAIN
+Imagine a stained-glass window where each pane catches a fraction of the incoming light; this file proves that the brightness each pane lets through behaves like an ordinary, well-defined **measure** — you can add the panes up region by region, and the running totals always come out consistent and finite. That lets you rebuild the whole window's effect by summing the brightness piece by piece, the way you'd add up areas on a map.
+confidence: 70
+breaks: The panes are really non-commuting orthogonal projections and the brightness is the squared norm ‖E(S)x‖² (a Born-rule quantum probability), not literal light; finiteness and uniqueness of the measure are asserted by the framing, not depicted.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="30" y1="3" x2="35" y2="10" stroke="var(--amber)"/>
+  <line x1="50" y1="3" x2="45" y2="10" stroke="var(--amber)"/>
+  <rect x="12" y="12" width="56" height="40" stroke="var(--text2)"/>
+  <line x1="26" y1="12" x2="26" y2="52" stroke="var(--text2)"/>
+  <line x1="40" y1="12" x2="40" y2="52" stroke="var(--text2)"/>
+  <line x1="54" y1="12" x2="54" y2="52" stroke="var(--text2)"/>
+  <rect x="14" y="38" width="10" height="14" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="28" y="22" width="10" height="30" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="42" y="42" width="10" height="10" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="56" y="30" width="10" height="22" fill="var(--green)" stroke="var(--green)"/>
+  <polyline points="12,72 12,70 26,70 26,64 40,64 40,62 54,62 54,57 68,57" stroke="var(--green)"/>
+  <circle cx="68" cy="57" r="2" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics I: Functional Analysis, Academic Press (1980)
   url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics

@@ -63,6 +63,26 @@ a concrete proof strategy.
   soundness guarantees cannot be introduced by the verified checker
 -/
 
+/- PLAIN
+Imagine a strict **inspector** who stamps each document in a building as valid, then asks whether that very stamping job could be written out as a simple step-by-step recipe a tiny toy machine could follow — so the building's own records would end up describing the inspector who approved them. This file writes down the rules the inspector obeys (borrowing their proofs from a trusted source) and gives every document a unique ID number, but the closing claim that the toy machine reproduces the inspector's **exact** verdict is honestly left unfinished — the dashed loop that never quite snaps shut.
+confidence: 67
+breaks: The dashed amber loop ('toy machine reproduces the verdict') is exactly the open `self_verification_chain` sorry, and the green stamp softens that the metatheorems are imported as axioms, not re-proved here.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="20" width="20" height="24" rx="2" stroke="var(--text2)"/>
+  <polyline points="12,32 16,37 23,27" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="24" cy="24" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="29" y1="32" x2="47" y2="32" stroke="var(--text2)"/>
+  <polyline points="43,29 48,32 43,35" stroke="var(--text2)"/>
+  <rect x="49" y="22" width="23" height="22" rx="2" stroke="var(--text2)"/>
+  <circle cx="60" cy="28" r="3" stroke="var(--text2)"/>
+  <rect x="52" y="36" width="5" height="5" stroke="var(--text2)"/>
+  <rect x="58" y="36" width="5" height="5" stroke="var(--text2)"/>
+  <rect x="64" y="36" width="5" height="5" stroke="var(--text2)"/>
+  <path d="M60 22 C 54 4, 24 4, 16 19" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <polyline points="13,15 16,20 20,16" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Foundations.Metatheory.VExpr
 import PhysProof.Foundations.Metatheory.Lean4LeanAdapter
 import PhysProof.Foundations.ItFromBit.TuringComplete

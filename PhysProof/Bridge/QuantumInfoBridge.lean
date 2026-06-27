@@ -41,6 +41,22 @@ exists yet. The lakefile dependency makes that future import possible.
 * `correlationBound_decreasing` -- correlation bound decreases with distance
 -/
 
+/- PLAIN
+Think of a quiet pond where a dropped pebble's ripples die out within a hand's width instead of spreading across the whole surface; this file links the **stiffness** (the mass **gap**) that makes ripples die out quickly to how little two distant patches of water can know about each other. It writes down, in machine-checkable form, the dictionary connecting that gap to how information is shared across a boundary, and it proves the core piece, that the correlation bound really does shrink with distance, so the two ways of describing the same system line up. The actual hookup to a quantum-information library is scaffolded but not yet built.
+confidence: 66
+breaks: The decaying ripples faithfully capture the proved e^(-Delta r) correlation bound, but the PVM/POVM sharp-projection structure and genuinely quantum (non-classical) entanglement are drawn as ordinary classical shared water-information.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="16" cy="22" r="2.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="16" y1="25" x2="16" y2="41" stroke="var(--text2)"/>
+  <line x1="8" y1="46" x2="72" y2="46" stroke="var(--text2)"/>
+  <polyline points="16,46 20,40 24,46 28,50.5 32,46 35,43.5 38,46 41,47 44,46.5 47,46" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="49" y1="43" x2="49" y2="49" stroke="var(--amber)" stroke-width="1.2"/>
+  <circle cx="24" cy="62" r="3.6" stroke="var(--text2)"/>
+  <circle cx="58" cy="62" r="3" stroke="var(--text2)"/>
+  <line x1="27.5" y1="62" x2="55" y2="62" stroke="var(--amber)" stroke-dasharray="2 3"/>
+</svg>
+-/
+
 /-
   # PhysProof-QuantumInfo Bridge (interface scaffold)
 

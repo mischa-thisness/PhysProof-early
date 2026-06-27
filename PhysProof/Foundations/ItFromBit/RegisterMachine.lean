@@ -51,6 +51,27 @@ This file defines a [register machine](https://en.wikipedia.org/wiki/Register_ma
   Entscheidungsproblem"
 -/
 
+/- PLAIN
+This file builds a toy computer out of pure math: a fixed list of instructions (the rulebook, with a pointer marking the step now running) plus a row of numbered boxes that each hold a whole number, where "computing" just means following the instructions to add, subtract, and move numbers between boxes. It's like writing down the exact rulebook for an **idealized adding machine** so precisely that a proof-checker can confirm, step by step, that the active instruction does exactly what the rules say to the box it touches.
+confidence: 86
+breaks: Shows straight-line incrementing; hides the fuel bound and the conditional decrement-or-branch control flow that actually makes the machine Turing-complete.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="24" y="8" width="32" height="26" rx="2" stroke="var(--text2)"/>
+  <line x1="29" y1="15" x2="51" y2="15" stroke="var(--text2)"/>
+  <line x1="29" y1="21" x2="51" y2="21" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="29" y1="27" x2="51" y2="27" stroke="var(--text2)"/>
+  <polygon points="16,18 23,21 16,24" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="40" y1="35" x2="40" y2="48" stroke="var(--green)" stroke-width="2"/>
+  <polygon points="36,48 44,48 40,54" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="13" y="54" width="16" height="15" rx="1.5" stroke="var(--text2)"/>
+  <rect x="32" y="54" width="16" height="15" rx="1.5" stroke="var(--green)"/>
+  <rect x="51" y="54" width="16" height="15" rx="1.5" stroke="var(--text2)"/>
+  <line x1="17" y1="64" x2="25" y2="64" stroke="var(--text2)"/>
+  <line x1="36" y1="59" x2="44" y2="59" stroke="var(--green)"/>
+  <line x1="55" y1="66" x2="63" y2="66" stroke="var(--text2)"/>
+</svg>
+-/
+
 import PhysProof.Foundations.ItFromBit.Brainfuck
 import PhysProof.Foundations.ItFromBit.Interpreter
 import Mathlib.Util.AssertNoSorry

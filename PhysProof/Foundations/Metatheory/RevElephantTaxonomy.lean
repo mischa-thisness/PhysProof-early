@@ -24,6 +24,29 @@ auditDate: 2026-04-23
 This module compiles the central thesis of the companion paper "The In-Verse Elephant, Compiled" into kernel-checkable Lean: it states that the five honest-count proof-kind buckets PhysProof uses to grade its own work line up one-for-one with the four phenomena Curt Jaimungal named in his Reverse Elephant plenary, plus a fifth (Phantom) the paper adds in reply. Concretely it defines an inductive Phenomenon (anamorphosis, blocked, cornucopia, diagonalisation, phantom) and a function classifyPhenomenon : ProofKind to Phenomenon mapping genuine to anamorphosis, specified to blocked, axiomDischarged to cornucopia, vacuous to diagonalisation, and unclassified to phantom. Five rfl theorems (anamorphosis_exhibit through phantom_exhibit) and the omnibus five_to_four_correspondence prove the map is surjective, injective, and Phantom-extended. The module is candid that this is a tautology of construction: classifyPhenomenon is defined to make the bijection hold, so the bijection carries no surprise; the genuine content lives in the exhibit docstrings, which cite concrete witnesses like spectral_gap_implies_exponential_decay, yang_mills_existence_and_mass_gap, the GUT embeddings, and the Searle boundary documented on the theorem honest_count_pipeline_live (formerly the axiom honest_count_pipeline_live_axiom, retired session 340; the extra-Lean engineering boundary is preserved in its docstring). The empirical touch is indirect, through those cited physics theorems rather than this scaffolding. As to status, I verified the file is genuinely sorry-free and axiom-free: every "sorry" occurrence sits inside a comment or docstring, no axiom declarations exist, and the only nontrivial proof closes honestly by case analysis.
 -/
 
+/- PLAIN
+Imagine five everyday words for "the same thing seen wrong" — a stretched portrait, a hidden corner, an overflowing horn, a splitting mirror, and a ghost added in reply — and you build a labeling machine that pairs each one-to-one with its own bin, then prove the sorting always lands where you arranged it to. The catch, stated honestly, is that you designed the bins and the labels to match, so the proof is really a **tidy filing system** rather than a discovery — it shows the matching is consistent, not that the original story about the world was true.
+confidence: 80
+breaks: The bijection drawing cannot show that the real weight lives in the exhibit docstrings' cross-module citations, nor the precise 'tautology of construction' subtlety.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="15" cy="14" r="3.5" stroke="var(--green)"/>
+  <circle cx="15" cy="28" r="3.5" stroke="var(--green)"/>
+  <circle cx="15" cy="42" r="3.5" stroke="var(--green)"/>
+  <circle cx="15" cy="56" r="3.5" stroke="var(--green)"/>
+  <circle cx="15" cy="70" r="3.5" stroke="var(--amber)"/>
+  <line x1="19" y1="14" x2="54" y2="14" stroke="var(--green)" stroke-width="2"/>
+  <line x1="19" y1="28" x2="54" y2="28" stroke="var(--green)" stroke-width="2"/>
+  <line x1="19" y1="42" x2="54" y2="42" stroke="var(--green)" stroke-width="2"/>
+  <line x1="19" y1="56" x2="54" y2="56" stroke="var(--green)" stroke-width="2"/>
+  <line x1="19" y1="70" x2="54" y2="70" stroke="var(--amber)" stroke-dasharray="3 2.5"/>
+  <rect x="54.5" y="10" width="13" height="8" rx="1" stroke="var(--text2)"/>
+  <rect x="54.5" y="24" width="13" height="8" rx="1" stroke="var(--text2)"/>
+  <rect x="54.5" y="38" width="13" height="8" rx="1" stroke="var(--text2)"/>
+  <rect x="54.5" y="52" width="13" height="8" rx="1" stroke="var(--text2)"/>
+  <rect x="54.5" y="66" width="13" height="8" rx="1" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Foundations.Awareness.Core
 
 /-!

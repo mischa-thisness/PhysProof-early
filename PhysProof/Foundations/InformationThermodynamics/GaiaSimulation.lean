@@ -18,6 +18,25 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Imagine asking whether the electricity from a single lightbulb could power a video game that renders every grain of sand on a beach, moment by moment, then checking the math and finding the bulb's light falls trillions of times short, while burning the bulb's entire substance as fuel would just barely do the job. This file does that bookkeeping for **Gaia**: it counts the atoms in Earth's living world (the dotted line each budget must reach) and proves that the Sun's ordinary sunlight (the short bar) can't simulate them in real time, but the Sun's total mass-as-energy (the tall bar) just clears the bar.
+confidence: 83
+breaks: The two bars now carry the radiated-light vs rest-energy distinction, but the metaphor still omits the classical-vs-quantum fidelity cost and the real-time 1 fs timestep basis that fix the exact thresholds.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="14" cy="13" r="5" stroke="var(--text2)"/>
+  <line x1="8" y1="7" x2="5" y2="4" stroke="var(--amber)"/>
+  <line x1="14" y1="6" x2="14" y2="2" stroke="var(--amber)"/>
+  <line x1="20" y1="7" x2="23" y2="4" stroke="var(--amber)"/>
+  <line x1="20" y1="30" x2="72" y2="30" stroke="var(--text2)"/>
+  <circle cx="24" cy="30" r="1.6" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="45" cy="30" r="1.6" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="68" cy="30" r="1.6" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="20" y1="66" x2="72" y2="66" stroke="var(--text2)"/>
+  <rect x="28" y="44" width="12" height="22" stroke="var(--amber)"/>
+  <rect x="50" y="18" width="12" height="48" stroke="var(--green)" stroke-width="2.2"/>
+</svg>
+-/
 /-
 # Engulfing Gaia — the atom budget for computational AWARENESS
 

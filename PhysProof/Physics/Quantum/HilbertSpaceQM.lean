@@ -906,6 +906,354 @@ theorem survivalProbability_deriv_abs_le (H_op : Observable H) (ψ : QuantumStat
 #check @survivalProbability_hasDerivAt
 #check @survivalProbability_deriv_abs_le
 
+-- ============================================================
+-- Mandelstam–Tamm quantum speed limit: integrating the rate inequality
+-- (Gröwall / arccos comparison) to the survival bound `P(t) ≥ cos²(ΔE·t)`
+-- and the orthogonalization-time bound `τ·ΔE ≥ π/2`.
+-- ============================================================
+
+open Filter Topology Set in
+/-- The energy spread is nonnegative (it is a norm via `stdDev_eq_norm_shifted`). -/
+theorem stdDev_nonneg (A : Observable H) (ψ : QuantumState H) : 0 ≤ stdDev A ψ :=
+  Real.sqrt_nonneg _
+
+open Filter Topology Set in
+/-- `P(t)` is continuous (it has a derivative everywhere by
+`survivalProbability_hasDerivAt`). -/
+theorem survivalProbability_continuous (H_op : Observable H) (ψ : QuantumState H) :
+    Continuous (survivalProbability H_op ψ) :=
+  continuous_iff_continuousAt.2 fun t => (survivalProbability_hasDerivAt H_op ψ t).continuousAt
+
+open Filter Topology Set in
+/-- **Interior derivative of the Fubini–Study angle.**  On the open lobe `0 < P(t) < 1`,
+the angle `θ(t) = arccos √P(t)` is differentiable and its rate is bounded by the energy
+spread, `|θ'(t)| ≤ ΔE`.  Chain rule (`hasDerivAt_arccos` ∘ `HasDerivAt.sqrt` ∘
+`survivalProbability_hasDerivAt`) gives `θ'(t) = −P'(t)/(2√(P(1−P)))`; the rate inequality
+`survivalProbability_deriv_abs_le` (`|P'| ≤ 2ΔE√(P(1−P))`) then pins `|θ'| ≤ ΔE`.  This is the
+smooth-interior half of the boundary estimate the Mandelstam–Tamm fencing argument needs. -/
+theorem survivalAngle_hasDerivAt_lobe (H_op : Observable H) (ψ : QuantumState H) (t : ℝ)
+    (hpos : 0 < survivalProbability H_op ψ t) (hlt : survivalProbability H_op ψ t < 1) :
+    ∃ d : ℝ, HasDerivAt (fun s => Real.arccos (Real.sqrt (survivalProbability H_op ψ s))) d t
+      ∧ |d| ≤ stdDev H_op ψ := by
+  set P := survivalProbability H_op ψ with hPdef
+  set D := 2 * inner (𝕜 := ℝ) (survivalAmplitude H_op ψ t)
+        (-Complex.I * inner (𝕜 := ℂ) ψ.1 (H_op.op (timeEvolution H_op t ψ.1))) with hDdef
+  have hP : HasDerivAt P D t := survivalProbability_hasDerivAt H_op ψ t
+  have hPt_ne : P t ≠ 0 := ne_of_gt hpos
+  have hsqrt : HasDerivAt (fun s => Real.sqrt (P s)) (D / (2 * Real.sqrt (P t))) t :=
+    hP.sqrt hPt_ne
+  have hsPt_pos : 0 < Real.sqrt (P t) := Real.sqrt_pos.mpr hpos
+  have hsPt_ne1 : Real.sqrt (P t) ≠ 1 := by
+    intro h
+    have : P t = 1 := by
+      have := Real.sq_sqrt hpos.le
+      rw [h] at this; simpa using this.symm
+    linarith
+  have hsPt_ne_neg1 : Real.sqrt (P t) ≠ -1 := by
+    have := hsPt_pos; intro h; rw [h] at this; linarith
+  have harccos : HasDerivAt Real.arccos
+      (-(1 / Real.sqrt (1 - (Real.sqrt (P t)) ^ 2))) (Real.sqrt (P t)) :=
+    Real.hasDerivAt_arccos hsPt_ne_neg1 hsPt_ne1
+  have hcomp := harccos.comp t hsqrt
+  have hsq : (Real.sqrt (P t)) ^ 2 = P t := Real.sq_sqrt hpos.le
+  have h1mP_pos : 0 < 1 - P t := by linarith
+  have hs1mP_pos : 0 < Real.sqrt (1 - P t) := Real.sqrt_pos.mpr h1mP_pos
+  refine ⟨-(1 / Real.sqrt (1 - (Real.sqrt (P t)) ^ 2)) * (D / (2 * Real.sqrt (P t))), ?_, ?_⟩
+  · simpa [Function.comp] using hcomp
+  · rw [hsq]
+    have hbound : |D| ≤ 2 * stdDev H_op ψ * Real.sqrt (P t * (1 - P t)) := by
+      have := survivalProbability_deriv_abs_le H_op ψ t
+      simpa [hDdef, hPdef] using this
+    have hsplit : Real.sqrt (P t * (1 - P t)) = Real.sqrt (P t) * Real.sqrt (1 - P t) :=
+      Real.sqrt_mul hpos.le _
+    have habs : |(-(1 / Real.sqrt (1 - P t)) * (D / (2 * Real.sqrt (P t))))|
+        = |D| / (2 * Real.sqrt (P t) * Real.sqrt (1 - P t)) := by
+      rw [abs_mul, abs_neg, abs_div, abs_div]
+      rw [abs_of_pos hs1mP_pos, abs_of_pos (by positivity : (0:ℝ) < 2 * Real.sqrt (P t))]
+      rw [abs_one]
+      field_simp
+    rw [habs]
+    rw [div_le_iff₀ (by positivity)]
+    calc |D| ≤ 2 * stdDev H_op ψ * Real.sqrt (P t * (1 - P t)) := hbound
+      _ = stdDev H_op ψ * (2 * Real.sqrt (P t) * Real.sqrt (1 - P t)) := by
+          rw [hsplit]; ring
+
+open Filter Topology Set in
+/-- **Local nonlinear Grönwall at a revival point** (the analytic core).  From a time `x`
+where the survival probability has fully revived (`P(x) = 1`), the orthogonal-component norm
+`√(1 − P(z)) = sin θ(z)` grows no faster than `ΔE·(z − x)`.  Mathlib has no nonlinear
+(Osgood/Bihari) Grönwall, so this is proved directly: back up to the last revival
+`m = sSup {s ∈ [x,z] : P s = 1}` (closed, so `P m = 1`), on `(m, z]` the function `√(1−P)` is
+differentiable with `|derivative| ≤ ΔE` (the rate inequality divided by `2√(1−P)`), and a
+segment mean-value bound on `[m+ε, z]` followed by `ε → 0⁺` gives `√(1−P(z)) ≤ ΔE·(z−m) ≤
+ΔE·(z−x)`.  This is the piece that the smooth interior brick cannot reach — `√(1−P)` (equally,
+`arccos √P`) is the non-differentiable endpoint exactly where `P = 1`. -/
+theorem sqrt_one_sub_survivalProbability_le (H_op : Observable H) (ψ : QuantumState H) {x z : ℝ}
+    (hP1 : survivalProbability H_op ψ x = 1) (hxz : x ≤ z) :
+    Real.sqrt (1 - survivalProbability H_op ψ z) ≤ stdDev H_op ψ * (z - x) := by
+  set P := survivalProbability H_op ψ with hPdef
+  set ΔE := stdDev H_op ψ with hΔE
+  have hΔE0 : 0 ≤ ΔE := stdDev_nonneg H_op ψ
+  set g : ℝ → ℝ := fun s => Real.sqrt (1 - P s) with hg_def
+  have hP_cont : Continuous P := survivalProbability_continuous H_op ψ
+  have hg_cont : Continuous g := Real.continuous_sqrt.comp (continuous_const.sub hP_cont)
+  have hg_brick : ∀ s, P s < 1 → ∃ d, HasDerivAt g d s ∧ |d| ≤ ΔE := by
+    intro s hs
+    have hPs_nn : 0 ≤ P s := survivalProbability_nonneg H_op ψ s
+    have h1mP_pos : 0 < 1 - P s := by linarith
+    have hP_d : HasDerivAt P
+        (2 * inner (𝕜 := ℝ) (survivalAmplitude H_op ψ s)
+          (-Complex.I * inner (𝕜 := ℂ) ψ.1 (H_op.op (timeEvolution H_op s ψ.1)))) s :=
+      survivalProbability_hasDerivAt H_op ψ s
+    set D := 2 * inner (𝕜 := ℝ) (survivalAmplitude H_op ψ s)
+          (-Complex.I * inner (𝕜 := ℂ) ψ.1 (H_op.op (timeEvolution H_op s ψ.1))) with hD
+    have hbound : |D| ≤ 2 * ΔE * Real.sqrt (P s * (1 - P s)) :=
+      survivalProbability_deriv_abs_le H_op ψ s
+    have h1mP_d : HasDerivAt (fun u => 1 - P u) (-D) s := by
+      simpa using (hasDerivAt_const s (1:ℝ)).sub hP_d
+    have hg_d : HasDerivAt g (-D / (2 * Real.sqrt (1 - P s))) s :=
+      h1mP_d.sqrt (ne_of_gt h1mP_pos)
+    refine ⟨-D / (2 * Real.sqrt (1 - P s)), hg_d, ?_⟩
+    have hs1mP_pos : 0 < Real.sqrt (1 - P s) := Real.sqrt_pos.mpr h1mP_pos
+    have hsplit : Real.sqrt (P s * (1 - P s)) = Real.sqrt (P s) * Real.sqrt (1 - P s) :=
+      Real.sqrt_mul hPs_nn _
+    have hsqrtPs_le : Real.sqrt (P s) ≤ 1 := by
+      rw [show (1:ℝ) = Real.sqrt 1 from Real.sqrt_one.symm]
+      exact Real.sqrt_le_sqrt (survivalProbability_le_one H_op ψ s)
+    rw [abs_div, abs_neg, abs_of_pos (by positivity : (0:ℝ) < 2 * Real.sqrt (1 - P s))]
+    rw [div_le_iff₀ (by positivity)]
+    calc |D| ≤ 2 * ΔE * Real.sqrt (P s * (1 - P s)) := hbound
+      _ = 2 * ΔE * (Real.sqrt (P s) * Real.sqrt (1 - P s)) := by rw [hsplit]
+      _ ≤ 2 * ΔE * (1 * Real.sqrt (1 - P s)) := by gcongr
+      _ = ΔE * (2 * Real.sqrt (1 - P s)) := by ring
+  rcases eq_or_lt_of_le hxz with rfl | hxz'
+  · rw [hP1]; simp
+  · set S := Icc x z ∩ {s | P s = 1} with hS_def
+    have hSne : S.Nonempty := ⟨x, ⟨left_mem_Icc.mpr hxz, hP1⟩⟩
+    have hSclosed : IsClosed S := isClosed_Icc.inter (isClosed_eq hP_cont continuous_const)
+    have hSbdd : BddAbove S := bddAbove_Icc.mono inter_subset_left
+    set m := sSup S with hm_def
+    have hmS : m ∈ S := hSclosed.csSup_mem hSne hSbdd
+    have hxm : x ≤ m := hmS.1.1
+    have hmz : m ≤ z := hmS.1.2
+    have hPm : P m = 1 := hmS.2
+    have hgm : g m = 0 := by show Real.sqrt (1 - P m) = 0; rw [hPm, sub_self, Real.sqrt_zero]
+    have hPlt_on : ∀ s, m < s → s ≤ z → P s < 1 := by
+      intro s hms hsz
+      rcases lt_or_eq_of_le (survivalProbability_le_one H_op ψ s) with h | h
+      · exact h
+      · exact absurd (le_csSup hSbdd ⟨⟨le_trans hxm hms.le, hsz⟩, h⟩) (by linarith)
+    rcases eq_or_lt_of_le hmz with hmeqz | hmz'
+    · show Real.sqrt (1 - P z) ≤ ΔE * (z - x)
+      have hPz1 : P z = 1 := by rw [← hmeqz]; exact hPm
+      rw [hPz1, sub_self, Real.sqrt_zero]
+      exact mul_nonneg hΔE0 (by linarith)
+    · have hbound_eps : ∀ ε, 0 < ε → ε < z - m →
+          g z ≤ g (m + ε) + ΔE * (z - (m + ε)) := by
+        intro ε hε hεz
+        have hmε_z : m + ε ≤ z := by linarith
+        have hmε_lt_z : m + ε < z := by linarith
+        have huniq : UniqueDiffOn ℝ (Icc (m + ε) z) := uniqueDiffOn_Icc hmε_lt_z
+        have hPlt_seg : ∀ s ∈ Icc (m + ε) z, P s < 1 := fun s hs =>
+          hPlt_on s (by linarith [hs.1]) hs.2
+        have hDiff : DifferentiableOn ℝ g (Icc (m + ε) z) := by
+          intro s hs
+          obtain ⟨d, hd, _⟩ := hg_brick s (hPlt_seg s hs)
+          exact hd.differentiableAt.differentiableWithinAt
+        have hbd : ∀ s ∈ Ico (m + ε) z, ‖derivWithin g (Icc (m + ε) z) s‖ ≤ ΔE := by
+          intro s hs
+          obtain ⟨d, hd, hdle⟩ := hg_brick s (hPlt_seg s (Ico_subset_Icc_self hs))
+          rw [(hd.hasDerivWithinAt).derivWithin (huniq s (Ico_subset_Icc_self hs)),
+            Real.norm_eq_abs]
+          exact hdle
+        have hmvt := norm_image_sub_le_of_norm_deriv_le_segment hDiff hbd z
+          (right_mem_Icc.mpr hmε_z)
+        rw [Real.norm_eq_abs] at hmvt
+        have : g z - g (m + ε) ≤ ΔE * (z - (m + ε)) := (le_abs_self _).trans hmvt
+        linarith
+      have hlim : Tendsto (fun ε => g (m + ε) + ΔE * (z - (m + ε))) (𝓝[>] 0)
+          (𝓝 (ΔE * (z - m))) := by
+        have h1 : Tendsto (fun ε => g (m + ε)) (𝓝[>] (0:ℝ)) (𝓝 (g m)) := by
+          have hc : Continuous (fun ε => g (m + ε)) :=
+            hg_cont.comp (continuous_const.add continuous_id)
+          have := (hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0:ℝ)))
+          simpa using this
+        have h2 : Tendsto (fun ε => ΔE * (z - (m + ε))) (𝓝[>] (0:ℝ))
+            (𝓝 (ΔE * (z - m))) := by
+          have hc : Continuous (fun ε : ℝ => ΔE * (z - (m + ε))) := by fun_prop
+          have := (hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0:ℝ)))
+          simpa using this
+        rw [hgm] at h1
+        have := h1.add h2
+        rwa [zero_add] at this
+      have hev : ∀ᶠ ε in 𝓝[>] (0:ℝ), g z ≤ g (m + ε) + ΔE * (z - (m + ε)) := by
+        have hzm : (0:ℝ) < z - m := by linarith
+        have hp : ∀ᶠ ε in 𝓝[>] (0:ℝ), (0:ℝ) < ε := eventually_mem_nhdsWithin
+        have hq : ∀ᶠ ε in 𝓝[>] (0:ℝ), ε < z - m :=
+          (eventually_of_mem (Iio_mem_nhds hzm) fun ε h => h).filter_mono nhdsWithin_le_nhds
+        filter_upwards [hp, hq] with ε hε hεz using hbound_eps ε hε hεz
+      have hgz_le : g z ≤ ΔE * (z - m) := ge_of_tendsto hlim hev
+      show Real.sqrt (1 - P z) ≤ ΔE * (z - x)
+      calc Real.sqrt (1 - P z) = g z := rfl
+        _ ≤ ΔE * (z - m) := hgz_le
+        _ ≤ ΔE * (z - x) := by apply mul_le_mul_of_nonneg_left (by linarith) hΔE0
+
+open Filter Topology Set in
+/-- **Boundary estimate at a revival point** (`P = 1`).  Where the survival probability has
+fully revived, the right-hand lower Dini slope of the Fubini–Study angle `θ = arccos √P` is
+still bounded by the energy spread `ΔE`.  `arccos √·` is non-differentiable exactly here, so
+this is reduced to the local Grönwall via `θ ≤ tan θ` (`Real.le_tan`) and
+`tan(arccos √P z) = √(1 − P z)/√(P z)` (`Real.tan_arccos`): near `x` the modulus `√P → 1`, so
+`θ(z) ≤ √(1−P z)/√(P z) ≤ ΔE(z−x)/√(P z)` and the slope tends below any `r > ΔE`. -/
+theorem survivalAngle_right_slope_le_at_one (H_op : Observable H) (ψ : QuantumState H) (x : ℝ)
+    (hP1 : survivalProbability H_op ψ x = 1) (r : ℝ) (hr : stdDev H_op ψ < r) :
+    ∃ᶠ z in 𝓝[>] x,
+      slope (fun s => Real.arccos (Real.sqrt (survivalProbability H_op ψ s))) x z < r := by
+  set P := survivalProbability H_op ψ with hPdef
+  set ΔE := stdDev H_op ψ with hΔE
+  have hr0 : 0 < r := lt_of_le_of_lt (stdDev_nonneg H_op ψ) hr
+  have hsqrtP_cont : Continuous (fun s => Real.sqrt (P s)) :=
+    Real.continuous_sqrt.comp (survivalProbability_continuous H_op ψ)
+  have htend : Tendsto (fun s => Real.sqrt (P s)) (𝓝 x) (𝓝 1) := by
+    have hval : Real.sqrt (P x) = 1 := by rw [hP1, Real.sqrt_one]
+    have hc := hsqrtP_cont.continuousAt (x := x)
+    rw [← hval]
+    exact hc.tendsto
+  have hΔEr : ΔE / r < 1 := by rw [div_lt_one hr0]; exact hr
+  have hev1 : ∀ᶠ s in 𝓝 x, ΔE / r < Real.sqrt (P s) := htend.eventually_const_lt hΔEr
+  have hev2 : ∀ᶠ s in 𝓝 x, (0 : ℝ) < Real.sqrt (P s) :=
+    htend.eventually_const_lt (by positivity)
+  apply Filter.Eventually.frequently
+  have hev1' := hev1.filter_mono (nhdsWithin_le_nhds (s := Ioi x))
+  have hev2' := hev2.filter_mono (nhdsWithin_le_nhds (s := Ioi x))
+  have hevz : ∀ᶠ z in 𝓝[>] x, x < z := eventually_mem_nhdsWithin
+  filter_upwards [hev1', hev2', hevz] with z hz1 hz2 hzx
+  have hzx0 : 0 < z - x := by linarith
+  have hsPz_pos : 0 < Real.sqrt (P z) := hz2
+  have hfz_lt : Real.arccos (Real.sqrt (P z)) < Real.pi / 2 := by
+    rw [Real.arccos_lt_pi_div_two]; exact hsPz_pos
+  have hfz_nonneg : 0 ≤ Real.arccos (Real.sqrt (P z)) := Real.arccos_nonneg _
+  have htan : Real.arccos (Real.sqrt (P z)) ≤ Real.sqrt (1 - P z) / Real.sqrt (P z) := by
+    have h := Real.le_tan hfz_nonneg hfz_lt
+    rw [Real.tan_arccos] at h
+    rwa [Real.sq_sqrt (survivalProbability_nonneg H_op ψ z)] at h
+  have hfx0 : Real.arccos (Real.sqrt (P x)) = 0 := by
+    rw [hP1, Real.sqrt_one, Real.arccos_one]
+  have hgron : Real.sqrt (1 - P z) ≤ ΔE * (z - x) :=
+    sqrt_one_sub_survivalProbability_le H_op ψ hP1 hzx.le
+  rw [slope_def_field]
+  simp only [hfx0, sub_zero]
+  rw [div_lt_iff₀ hzx0]
+  have hstep : Real.arccos (Real.sqrt (P z)) * Real.sqrt (P z) ≤ ΔE * (z - x) := by
+    calc Real.arccos (Real.sqrt (P z)) * Real.sqrt (P z)
+        ≤ (Real.sqrt (1 - P z) / Real.sqrt (P z)) * Real.sqrt (P z) :=
+          mul_le_mul_of_nonneg_right htan hsPz_pos.le
+      _ = Real.sqrt (1 - P z) := by field_simp
+      _ ≤ ΔE * (z - x) := hgron
+  have hΔE_lt : ΔE < r * Real.sqrt (P z) := by
+    have h := (div_lt_iff₀ hr0).mp hz1
+    linarith
+  have hchain : Real.arccos (Real.sqrt (P z)) * Real.sqrt (P z)
+      < (r * (z - x)) * Real.sqrt (P z) := by
+    calc Real.arccos (Real.sqrt (P z)) * Real.sqrt (P z)
+        ≤ ΔE * (z - x) := hstep
+      _ < (r * Real.sqrt (P z)) * (z - x) := mul_lt_mul_of_pos_right hΔE_lt hzx0
+      _ = (r * (z - x)) * Real.sqrt (P z) := by ring
+  exact lt_of_mul_lt_mul_right hchain hsPz_pos.le
+
+open Filter Topology Set in
+/-- **Mandelstam–Tamm geodesic bound** — the projective distance integral of the rate
+inequality.  The Fubini–Study angle `arccos ‖A(t)‖ = arccos √P(t)` between the initial state
+and its evolute never exceeds the energy spread times elapsed time, `arccos √P(t) ≤ ΔE·t` for
+`t ≥ 0`.  Proof: the fencing theorem `image_le_of_liminf_slope_right_le_deriv_boundary` against
+the straight barrier `B(t) = ΔE·t`, whose right-slope hypothesis `liminf-slope θ ≤ ΔE` is
+verified by the value of `P`: the orthogonal floor `P = 0` (θ at its ceiling `π/2`, slope `≤ 0`),
+the revival `P = 1` (`survivalAngle_right_slope_le_at_one`), and the smooth interior `0 < P < 1`
+(`survivalAngle_hasDerivAt_lobe`, `|θ'| ≤ ΔE`). -/
+theorem arccos_survivalProbability_le (H_op : Observable H) (ψ : QuantumState H) {t : ℝ}
+    (ht : 0 ≤ t) :
+    Real.arccos (Real.sqrt (survivalProbability H_op ψ t)) ≤ stdDev H_op ψ * t := by
+  set f : ℝ → ℝ := fun s => Real.arccos (Real.sqrt (survivalProbability H_op ψ s)) with hf_def
+  set ΔE := stdDev H_op ψ with hΔE
+  have key : ∀ ⦃x⦄, x ∈ Icc 0 t → f x ≤ ΔE * x := by
+    apply image_le_of_liminf_slope_right_le_deriv_boundary
+        (f := f) (B := fun s => ΔE * s) (B' := fun _ => ΔE)
+    · exact (Real.continuous_arccos.comp
+        (Real.continuous_sqrt.comp (survivalProbability_continuous H_op ψ))).continuousOn
+    · simp only [hf_def, survivalProbability_zero, Real.sqrt_one, Real.arccos_one, mul_zero,
+        le_refl]
+    · exact (continuous_const.mul continuous_id).continuousOn
+    · intro x _
+      simpa using (((hasDerivAt_id x).const_mul ΔE).hasDerivWithinAt :
+        HasDerivWithinAt _ _ (Ici x) x)
+    · intro x _ r hr
+      rcases eq_or_lt_of_le (survivalProbability_nonneg H_op ψ x) with hP0 | hPpos
+      · apply Filter.Eventually.frequently
+        apply eventually_nhdsWithin_of_forall
+        intro z hz
+        have hzx : x < z := hz
+        rw [slope_def_field]
+        have hfx : f x = Real.pi / 2 := by
+          simp only [hf_def, ← hP0, Real.sqrt_zero, Real.arccos_zero]
+        have hfz_le : f z ≤ Real.pi / 2 := by
+          simp only [hf_def]
+          rw [show Real.pi / 2 = Real.arccos 0 from (Real.arccos_zero).symm]
+          exact Real.arccos_le_arccos (Real.sqrt_nonneg _)
+        have hnum : f z - f x ≤ 0 := by rw [hfx]; linarith
+        have hden : 0 < z - x := by linarith
+        have hquot : (f z - f x) / (z - x) ≤ 0 := div_nonpos_iff.mpr (Or.inr ⟨hnum, hden.le⟩)
+        have hr0 : 0 ≤ ΔE := stdDev_nonneg H_op ψ
+        linarith [hr, hquot]
+      · rcases eq_or_lt_of_le (survivalProbability_le_one H_op ψ x) with hP1 | hPlt
+        · exact survivalAngle_right_slope_le_at_one H_op ψ x hP1 r hr
+        · obtain ⟨d, hd, hdle⟩ := survivalAngle_hasDerivAt_lobe H_op ψ x hPpos hPlt
+          have hdr : d < r := lt_of_le_of_lt ((le_abs_self d).trans hdle) hr
+          exact (hd.hasDerivWithinAt).liminf_right_slope_le hdr
+  have := key (Set.right_mem_Icc.mpr ht)
+  simpa [hf_def] using this
+
+open Filter Topology Set in
+/-- **Mandelstam–Tamm survival bound** `P(t) ≥ cos²(ΔE·t)` for `ΔE·t ≤ π/2`: the survival
+probability stays above the squared cosine of the geodesic angle the energy spread permits.
+Immediate from the geodesic bound `arccos √P(t) ≤ ΔE·t` and the closing transfer
+`cosSq_le_of_arccos_le`. -/
+theorem survivalProbability_ge_cosSq (H_op : Observable H) (ψ : QuantumState H) {t : ℝ}
+    (ht : 0 ≤ t) (htπ : stdDev H_op ψ * t ≤ Real.pi / 2) :
+    Real.cos (stdDev H_op ψ * t) ^ 2 ≤ survivalProbability H_op ψ t := by
+  have hgeo := arccos_survivalProbability_le H_op ψ ht
+  have hPnn := survivalProbability_nonneg H_op ψ t
+  have hr2 : Real.sqrt (survivalProbability H_op ψ t) ≤ 1 := by
+    rw [show (1 : ℝ) = Real.sqrt 1 from Real.sqrt_one.symm]
+    exact Real.sqrt_le_sqrt (survivalProbability_le_one H_op ψ t)
+  have h0θ : 0 ≤ stdDev H_op ψ * t := mul_nonneg (stdDev_nonneg H_op ψ) ht
+  have hcs := cosSq_le_of_arccos_le (r := Real.sqrt (survivalProbability H_op ψ t))
+    (θ := stdDev H_op ψ * t)
+    (by have := Real.sqrt_nonneg (survivalProbability H_op ψ t); linarith) hr2 h0θ htπ hgeo
+  rwa [Real.sq_sqrt hPnn] at hcs
+
+open Filter Topology Set in
+/-- **The Mandelstam–Tamm quantum speed limit** `τ·ΔE ≥ π/2`: a state needs at least
+`π/(2·ΔE)` to reach an orthogonal (perfectly distinguishable) state.  If the survival
+probability vanishes at time `τ` (`P(τ) = 0`, orthogonality), then `π/2 ≤ ΔE·τ`.  Proof: the
+geodesic bound at `τ` reads `arccos √0 = arccos 0 = π/2 ≤ ΔE·τ`.
+
+This is the energy-*variance* (Mandelstam–Tamm 1945) form of the quantum speed limit, distinct
+from the energy-*mean* (Margolus–Levitin) bound `⟨E⟩·τ ≥ π/2` carried separately as the asserted
+`margolus_levitin_action_lower_bound_axiom`; the two are independent inequalities. -/
+theorem orthogonalization_time_bound (H_op : Observable H) (ψ : QuantumState H) {τ : ℝ}
+    (hτ : 0 ≤ τ) (horth : survivalProbability H_op ψ τ = 0) :
+    Real.pi / 2 ≤ stdDev H_op ψ * τ := by
+  have hgeo := arccos_survivalProbability_le H_op ψ hτ
+  rwa [horth, Real.sqrt_zero, Real.arccos_zero] at hgeo
+
+#check @stdDev_nonneg
+#check @survivalAngle_hasDerivAt_lobe
+#check @sqrt_one_sub_survivalProbability_le
+#check @survivalAngle_right_slope_le_at_one
+#check @arccos_survivalProbability_le
+#check @survivalProbability_ge_cosSq
+#check @orthogonalization_time_bound
+
 end PhysProof
 
 -- ============================================================
@@ -934,5 +1282,13 @@ assert_no_sorry survivalAmplitude_orthogonal_norm
 assert_no_sorry shifted_velocity_orthogonal
 assert_no_sorry survivalProbability_hasDerivAt
 assert_no_sorry survivalProbability_deriv_abs_le
+assert_no_sorry stdDev_nonneg
+assert_no_sorry survivalProbability_continuous
+assert_no_sorry survivalAngle_hasDerivAt_lobe
+assert_no_sorry sqrt_one_sub_survivalProbability_le
+assert_no_sorry survivalAngle_right_slope_le_at_one
+assert_no_sorry arccos_survivalProbability_le
+assert_no_sorry survivalProbability_ge_cosSq
+assert_no_sorry orthogonalization_time_bound
 end PhysProof
 -- ============================================================

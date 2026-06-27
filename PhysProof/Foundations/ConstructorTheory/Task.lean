@@ -72,6 +72,27 @@ impossibility, which may be more tractable.
   arXiv:2505.08692.
 -/
 
+/- PLAIN
+Think of this file as defining the rules of a board game before anyone plays: it writes down what counts as a **task** (a single "from this position, you may move to that position" pair), what counts as a **reusable tool** that performs such a move and snaps back to ready so it can do it again without wearing out, and the plain verdict "this move is allowed" (green) versus "this move is forbidden" (red). It makes no clever plays yet — it just pins down the pieces and the legal-move vocabulary so later files can prove which combinations of moves are truly possible.
+confidence: 79
+breaks: The drawing shows allowed-vs-forbidden moves and a reusable tool, but it cannot depict the file's real theorem content (task composition is associative = a category) nor that "forbidden" is a deep counterfactual physical law rather than a rulebook convention.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="30" y="7" width="18" height="12" rx="2" stroke="var(--text2)"/>
+  <path d="M 50 9 C 60 6 60 18 50 17" stroke="var(--green)"/>
+  <polyline points="47,14 50,17 50,12" stroke="var(--green)"/>
+  <line x1="38" y1="19" x2="34" y2="39" stroke="var(--text2)"/>
+  <circle cx="13" cy="42" r="5" stroke="var(--text2)"/>
+  <line x1="19" y1="42" x2="50" y2="42" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="46,38 52,42 46,46" stroke="var(--green)"/>
+  <circle cx="58" cy="42" r="5" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="13" cy="64" r="5" stroke="var(--text2)"/>
+  <line x1="19" y1="64" x2="50" y2="64" stroke="var(--red)"/>
+  <circle cx="58" cy="64" r="5" stroke="var(--red)"/>
+  <line x1="30" y1="60" x2="38" y2="68" stroke="var(--red)"/>
+  <line x1="38" y1="60" x2="30" y2="68" stroke="var(--red)"/>
+</svg>
+-/
+
 import Mathlib.Data.Set.Basic
 import Mathlib.Order.Defs.PartialOrder
 import PhysProof.Linter

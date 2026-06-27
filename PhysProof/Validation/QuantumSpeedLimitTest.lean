@@ -164,6 +164,7 @@ PAPER: Deffner & Campbell, "Quantum speed limits: review", J. Phys. A 50, 453001
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.Quantum.MandelstamTammConstant
+import PhysProof.Physics.Quantum.HilbertSpaceQM
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -487,6 +488,33 @@ theorem qsl_long_chain_product_under_1sigma_box :
   · norm_num -- 1.5707 × 0.6365 ≥ 0.998
   · norm_num -- 1.5709 × 0.6367 ≤ 1.002
 
+/-! ## The MT inequality is now a derived theorem, not just a published constant -/
+
+/-- **The Mandelstam–Tamm inequality is a derived operator theorem (s700).**  The
+    dimensionless coefficient `π/2 ≈ 1.5708` published above is the *value* that
+    `τ · ΔE / ℏ` saturates; the underlying operator inequality `τ · ΔE ≥ π/2`
+    (natural units `ℏ = 1`) — no quantum state orthogonalizes faster than
+    `π/(2 ΔE)` — is now `orthogonalization_time_bound` in
+    `PhysProof/Physics/Quantum/HilbertSpaceQM.lean`, proved **sorry-free** from the
+    survival-probability geometry: the Mandelstam–Tamm rate inequality
+    `|dP/dt| ≤ 2 ΔE √(P(1−P))` integrated (a Grönwall/`arccos`-comparison fencing
+    argument) to the Fubini–Study geodesic bound `arccos √P(t) ≤ ΔE · t`, evaluated at
+    an orthogonalization time `P(τ) = 0` where `arccos √0 = π/2`.  This pins the
+    published coefficient to a genuine theorem about the energy *variance* `ΔE = stdDev`.
+
+    **Scope note (honest).** This is the energy-*variance* (Mandelstam–Tamm 1945) bound.
+    The energy-*mean* (Margolus–Levitin 1998) coefficient also published here as `π/2`
+    rides on a distinct spectral argument and remains asserted as
+    `margolus_levitin_action_lower_bound_axiom`; the variance derivation does **not**
+    retire it — they are independent inequalities. -/
+theorem mandelstam_tamm_inequality_derived
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (H_op : Observable H) (ψ : QuantumState H) {τ : ℝ}
+    (hτ : 0 ≤ τ) (horth : survivalProbability H_op ψ τ = 0) :
+    Real.pi / 2 ≤ stdDev H_op ψ * τ :=
+  orthogonalization_time_bound H_op ψ hτ horth
+
 #check qsl_long_chain_product_under_1sigma_box
+#check @mandelstam_tamm_inequality_derived
 
 end PhysProof

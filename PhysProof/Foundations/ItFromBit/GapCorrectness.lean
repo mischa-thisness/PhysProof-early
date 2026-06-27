@@ -94,6 +94,13 @@ This file contains only the logical assembly — it builds fast even when the
 computation file's cache is stale.
 -/
 
+/- PLAIN
+Imagine writing a recipe so simple it fits on a napkin, then mathematically proving it bakes exactly the same cake as the official cookbook — for every valid set of ingredients within a fixed pantry. This file does that for a tiny program that checks whether an energy ladder has a **gap**: a present ground rung, a missing next rung, then a higher rung above. The green equals sign is the theorem — the napkin program and the textbook definition `hasGap` always agree, as long as the energy numbers stay small enough to fit in one byte (the amber pantry).
+confidence: 80
+breaks: The recipe-equals-cookbook picture hides that the agreement is proved only inside the bounded single-byte regime and via Hoare-style loop invariants, not for arbitrary spectra.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="70" height="62" rx="4" stroke="var(--amber)" stroke-dasharray="4 3" /><rect x="12" y="17" width="20" height="18" rx="2" stroke="var(--text2)" /><line x1="16" y1="23" x2="28" y2="23" stroke="var(--text2)" /><line x1="16" y1="28" x2="24" y2="28" stroke="var(--text2)" /><rect x="48" y="17" width="20" height="18" rx="2" stroke="var(--text2)" /><line x1="52" y1="23" x2="64" y2="23" stroke="var(--text2)" /><line x1="52" y1="28" x2="60" y2="28" stroke="var(--text2)" /><line x1="36" y1="23" x2="44" y2="23" stroke="var(--green)" stroke-width="2.6" /><line x1="36" y1="29" x2="44" y2="29" stroke="var(--green)" stroke-width="2.6" /><line x1="30" y1="63" x2="50" y2="63" stroke="var(--green)" stroke-width="2.6" /><line x1="33" y1="55" x2="47" y2="55" stroke="var(--text2)" stroke-dasharray="3 3" /><line x1="30" y1="47" x2="50" y2="47" stroke="var(--green)" stroke-width="2.6" /></svg>
+-/
+
 import PhysProof.Foundations.ItFromBit.GapCorrectnessComputation
 import PhysProof.Foundations.ItFromBit.GapCorrectnessFrames
 import PhysProof.Foundations.ItFromBit.GapCorrectnessStructure

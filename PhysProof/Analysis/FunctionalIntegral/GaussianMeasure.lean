@@ -57,6 +57,23 @@ The Cameron-Martin theorem characterises which translations preserve absolute
 continuity -- essential for understanding symmetries of the path integral.
 -/
 
+/- PLAIN
+Picture a dartboard where darts cluster near the bullseye in concentric bell-curve rings — this file builds that same haze, but over a space whose 'points' are entire shapes (functions) instead of single spots, and shows that nudging the whole haze sideways by an **allowed** amount still describes the **same** kind of cloud, just reweighted. The proven core is the exact reweighting recipe and the fact that it conserves total probability (the haze always sums to 100%); the sideways nudge itself rests on one Cameron–Martin identity still carried as an upstream axiom.
+confidence: 80
+breaks: A flat dartboard hides that the haze lives over an infinite-dimensional function space, where only special Cameron–Martin shifts keep the two clouds comparable (Feldman–Hájek) and the reweighting identity itself is still an axiom.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="22" cy="40" r="16" stroke="var(--green)" stroke-width="1.1"/>
+  <circle cx="22" cy="40" r="11" stroke="var(--green)"/>
+  <circle cx="22" cy="40" r="6" stroke="var(--green)"/>
+  <circle cx="22" cy="40" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="40" y1="40" x2="54" y2="40" stroke="var(--amber)" stroke-width="2"/>
+  <polyline points="50,36 54,40 50,44" stroke="var(--amber)"/>
+  <circle cx="62" cy="40" r="11" stroke="var(--amber)" stroke-dasharray="3 2.5"/>
+  <circle cx="62" cy="40" r="6" stroke="var(--amber)" stroke-dasharray="3 2.5"/>
+  <circle cx="62" cy="40" r="2" fill="var(--amber)" stroke="var(--amber)"/>
+</svg>
+-/
+
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Integral.Bochner.Basic

@@ -17,6 +17,28 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Think of asking not "how fast is today's fastest laptop?" but "how fast could *any* machine ever possibly be, even one built from pure physics with no wasted atoms?" This file writes down those **absolute speed and memory ceilings**. A computer is like a clock whose ticks cost energy, so more energy buys faster ticks and a bigger box buys more stored bits, but neither can ever rise past the single hard ceiling the laws of physics set above both.
+confidence: 78
+breaks: the clock-tick image captures the Margolus-Levitin rate bound but glosses what counts as a quantum "operation" (state orthogonalization) and the entropy/area scaling behind the Bekenstein memory ceiling.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="13" x2="72" y2="13" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <line x1="24" y1="31" x2="24" y2="15" stroke="var(--text2)"/>
+  <line x1="61" y1="30" x2="61" y2="15" stroke="var(--text2)"/>
+  <circle cx="24" cy="44" r="13" stroke="var(--green)"/>
+  <circle cx="24" cy="44" r="1.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="24" y1="44" x2="24" y2="34" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="24" y1="44" x2="31" y2="48" stroke="var(--green)"/>
+  <line x1="35" y1="44" x2="37" y2="44" stroke="var(--text2)"/>
+  <line x1="24" y1="55" x2="24" y2="57" stroke="var(--text2)"/>
+  <polyline points="22,70 26,63 23,63 27,57" stroke="var(--text2)"/>
+  <rect x="50" y="30" width="22" height="28" rx="2" stroke="var(--green)"/>
+  <line x1="54" y1="38" x2="68" y2="38" stroke="var(--text2)"/>
+  <line x1="54" y1="45" x2="68" y2="45" stroke="var(--text2)"/>
+  <line x1="54" y1="52" x2="68" y2="52" stroke="var(--text2)"/>
+</svg>
+-/
 /-
 # Ultimate Laptop — Seth Lloyd's Computational-Capacity Synthesis
 

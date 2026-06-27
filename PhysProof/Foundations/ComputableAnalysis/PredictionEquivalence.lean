@@ -70,6 +70,28 @@ formalizes Wheeler's "It from Bit" closure at the deepest level -- physics predi
 physics predicting physics, with the fixed point guaranteed by Landauer and Bekenstein.
 -/
 
+/- PLAIN
+Imagine asking "how far apart are these two musical notes?" — the true answer might be an endless decimal, but a tuner's needle gives you a reading like 0.314 ± 0.001 that's as precise as you need, and the tuner is a real gadget that draws power to do it. This file proves that **every** such physics prediction works that way: a finite recipe pins the spectral gap to any precision you ask for, and running that recipe is itself a physical act that costs a little energy.
+confidence: 78
+breaks: The tuner hides that only the structural pipeline and the error bound are proved (true eigenvalue convergence is still deferred), and "any precision" holds only for finite-dimensional rational-entry Hamiltonians, not literally every physical system.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="10" cy="24" r="2" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="9" y1="24" x2="29" y2="24" stroke="var(--text2)"/>
+  <circle cx="10" cy="56" r="2" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="9" y1="56" x2="29" y2="56" stroke="var(--text2)"/>
+  <line x1="19" y1="27" x2="19" y2="53" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="16,30 19,26 22,30" stroke="var(--green)"/>
+  <polyline points="16,50 19,54 22,50" stroke="var(--green)"/>
+  <path d="M 40 58 A 16 16 0 0 1 72 58" stroke="var(--text2)"/>
+  <line x1="40" y1="58" x2="72" y2="58" stroke="var(--text2)"/>
+  <line x1="56" y1="58" x2="64" y2="47" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="56" cy="58" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="62" y1="45" x2="65" y2="41" stroke="var(--amber)"/>
+  <line x1="68" y1="49" x2="71" y2="45" stroke="var(--amber)"/>
+  <polyline points="57,61 52,70 56,70 51,77" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Wheeler, "It from Bit" in Sakharov Memorial Lectures on Physics (1990)
   url: https://philpapers.org/rec/WHEIFB

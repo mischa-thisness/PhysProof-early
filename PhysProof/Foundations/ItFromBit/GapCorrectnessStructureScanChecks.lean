@@ -32,6 +32,25 @@ the ~16-min native_decide pass every time the human edits a tactic proof
 elsewhere in the gap-correctness chain.
 -/
 
+/- PLAIN
+Imagine certifying a tiny vending machine by feeding it every possible coin and writing down exactly which **indicator lights** change each time — doing this so exhaustively that you can afterward treat the machine as a sealed, trusted part. This file does that for one repeating step of a tiny program: it runs every relevant input against every starting configuration and records precisely how each numbered **memory cell** ends up, so the rest of the proof can cite that step as a black box without re-checking it.
+confidence: 85
+breaks: The vending-machine image undersells that this is an exhaustive machine-checked computation over all four (c8,c9) configurations (not spot-testing) and hides the ~16-min kernel-evaluation cost that motivated splitting the checks into their own file.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="36" cy="6" r="2.8" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="29" cy="9" r="2.8" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="43" cy="9" r="2.8" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="36" cy="13" r="2.8" fill="var(--text2)" stroke="var(--text2)"/>
+  <rect x="28" y="16" width="16" height="5" rx="1.4" stroke="var(--text2)"/>
+  <rect x="15" y="22" width="42" height="40" rx="4" stroke="var(--text2)"/>
+  <circle cx="24" cy="47" r="3" stroke="var(--text2)"/>
+  <circle cx="33" cy="47" r="3" stroke="var(--text2)"/>
+  <circle cx="42" cy="47" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="51" cy="47" r="3" stroke="var(--text2)"/>
+  <polyline points="55,56 61,63 72,50" stroke="var(--green)" stroke-width="2.6"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: GapDetector.lean lines 484-504 (scan loop body)
   url: https://doi.org/10.5040/9781350875371

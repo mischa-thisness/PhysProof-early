@@ -63,6 +63,25 @@ computational substrate: if such a gap exists, a BF program can detect it
 gap detector -> correctness -> It from Bit -> bridge to `HasMassGap`.
 -/
 
+/- PLAIN
+This file proves that if you write a recipe out in longhand and then read it back, you get exactly the recipe you started with — no word lost or garbled in the round trip. The "recipe" here is a program in **Brainfuck**, a toy language with only eight possible instructions: the green stack on the left is the program, the page in the middle is its written-out source text, and the guarantee is that printing the program to text and parsing that text back is a perfect there-and-back-again that lands you on the very same program.
+confidence: 88
+breaks: The loop shows only the proven print-then-parse direction; it omits the module's small-step semantics and determinism and the un-proved parse-then-print direction.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="30" width="16" height="6" rx="1" stroke="var(--green)"/>
+  <rect x="8" y="38" width="16" height="6" rx="1" stroke="var(--green)"/>
+  <rect x="8" y="46" width="16" height="6" rx="1" stroke="var(--green)"/>
+  <rect x="52" y="30" width="20" height="22" rx="1.5" stroke="var(--text2)"/>
+  <line x1="56" y1="37" x2="68" y2="37" stroke="var(--text2)"/>
+  <line x1="56" y1="41" x2="68" y2="41" stroke="var(--text2)"/>
+  <line x1="56" y1="45" x2="64" y2="45" stroke="var(--text2)"/>
+  <path d="M 24 33 C 34 20, 44 20, 52 33" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="47,30 52,33 47,37" stroke="var(--green)" stroke-width="2.4"/>
+  <path d="M 52 50 C 44 63, 34 63, 24 50" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="29,47 24,50 29,54" stroke="var(--green)" stroke-width="2.4"/>
+</svg>
+-/
+
 import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES

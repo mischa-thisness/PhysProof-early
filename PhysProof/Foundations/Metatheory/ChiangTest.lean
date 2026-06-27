@@ -64,6 +64,27 @@ three substantive sorry-free declarations are assert_no_sorry +
 assert_pure_kernel guarded.
 -/
 
+/- PLAIN
+Imagine a restaurant that posts a sign saying "we don't serve dessert," and then a famous critic writes a scathing review attacking its desserts—this file is a tidy review card showing that six of the critic's eight complaints hit dishes the kitchen never claimed to make (quietly checked off), while honestly **flagging** the two complaints that actually land and refusing to paper over them.
+confidence: 66
+breaks: The card is admittedly defined to produce its own tallies (tautology of construction), and the two amber flags are symbolic markers rather than genuinely-unprovable statements—a restaurant-review picture can't carry that nuance.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="14" y="12" width="52" height="56" rx="4" stroke="var(--text2)"/>
+  <circle cx="40" cy="23" r="6" stroke="var(--text2)"/>
+  <line x1="35.8" y1="27.2" x2="44.2" y2="18.8" stroke="var(--text2)"/>
+  <polyline points="22,38 24,40.5 28.5,35" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="35,38 37,40.5 41.5,35" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="48,38 50,40.5 54.5,35" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="22,49 24,51.5 28.5,44" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="35,49 37,51.5 41.5,44" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="48,49 50,51.5 54.5,44" stroke="var(--green)" stroke-width="2"/>
+  <line x1="33" y1="57" x2="33" y2="64" stroke="var(--amber)"/>
+  <polygon points="33,57 41,59 33,61" stroke="var(--amber)" fill="none"/>
+  <line x1="47" y1="57" x2="47" y2="64" stroke="var(--amber)"/>
+  <polygon points="47,57 55,59 47,61" stroke="var(--amber)" fill="none"/>
+</svg>
+-/
+
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Awareness.Separation
 import Mathlib.Util.AssertNoSorry

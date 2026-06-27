@@ -60,6 +60,27 @@ contagion: 0
   year: 2025
   lab: "PhysProof (computed)"
 -/
+
+/- PLAIN
+This file is like a pocket calculator that doesn't just *describe* arithmetic but actually presses the buttons: it takes the textbook recipe for an atom's energy **rungs** (the hydrogen levels that crowd together as they climb toward escape) and a few other simple quantum systems, and grinds them down to **exact fractions** the computer can print, then checks each printed number against the same ruler used for real lab measurements. The trick is swapping slippery never-ending decimals for tidy fractions, so the machine can finish the sum and watch the answer land inside the measured bracket without losing track of how much it rounded.
+confidence: 84
+breaks: The convergent ladder is the closed-form Bohr formula only; it hides that most of the surrounding quantum machinery is genuinely uncomputable, not merely awkward to print.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="60" x2="30" y2="60" stroke="var(--green)" stroke-width="2.6"/>
+  <line x1="13" y1="36" x2="30" y2="36" stroke="var(--text2)"/>
+  <line x1="15" y1="27" x2="30" y2="27" stroke="var(--text2)"/>
+  <line x1="16" y1="21" x2="30" y2="21" stroke="var(--text2)"/>
+  <line x1="17" y1="17" x2="30" y2="17" stroke="var(--text2)"/>
+  <path d="M30 60 Q41 56 47 44" stroke="var(--text2)"/>
+  <line x1="52" y1="33" x2="64" y2="33" stroke="var(--green)"/>
+  <line x1="49" y1="40" x2="67" y2="40" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="52" y1="47" x2="64" y2="47" stroke="var(--green)"/>
+  <line x1="58" y1="49" x2="58" y2="57" stroke="var(--text2)"/>
+  <path d="M49 58 L45 58 L45 70 L49 70" stroke="var(--text2)"/>
+  <path d="M67 58 L71 58 L71 70 L67 70" stroke="var(--text2)"/>
+  <circle cx="58" cy="64" r="3" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 # Computable Physics: Hydrogen Spectrum and Beyond
 
 This file bridges the computable/noncomputable gap in PhysProof. While most

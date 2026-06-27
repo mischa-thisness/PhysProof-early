@@ -30,6 +30,26 @@ the loop-invariant proof in GapCorrectnessStructure needs to treat the scan
 loop as a black box setting cell 10 on nonzero input.
 -/
 
+/- PLAIN
+Imagine checking that a tiny robot moving along a row of numbered boxes only ever changes the box it's standing on, never reaching over to disturb its neighbors — so after it finishes, you know the boxes it never stepped on still hold exactly what they started with. This file proves that **frame condition** for one pass of a small text-processing program, both by reasoning about each move and by exhaustively re-running it at every possible value to confirm the untouched boxes really stayed put.
+confidence: 88
+breaks: The two amber dots stand in for the indirect 0-and-255 argument: distant cells are inferred never-visited because they survive both extremes, not from literally watching every step.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="42" width="11" height="13" stroke="var(--green)"/>
+  <rect x="21" y="42" width="11" height="13" stroke="var(--green)"/>
+  <rect x="34" y="42" width="11" height="13" stroke="var(--text2)"/>
+  <rect x="47" y="42" width="11" height="13" stroke="var(--green)"/>
+  <rect x="60" y="42" width="11" height="13" stroke="var(--green)"/>
+  <circle cx="39.5" cy="31" r="2.6" stroke="var(--text2)"/>
+  <polygon points="35,34 44,34 39.5,40.5" stroke="var(--text2)"/>
+  <polyline points="23.5,49 25.5,51.5 28.5,46.5" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="49.5,49 51.5,51.5 54.5,46.5" stroke="var(--green)" stroke-width="2"/>
+  <line x1="11.5" y1="61" x2="15.5" y2="61" stroke="var(--amber)"/>
+  <circle cx="10" cy="61" r="1.6" fill="var(--amber)" stroke="var(--amber)"/>
+  <circle cx="17" cy="61" r="1.6" fill="var(--amber)" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: GapDetector.lean lines 484-504 (scan loop body)
   url: https://doi.org/10.5040/9781350875371

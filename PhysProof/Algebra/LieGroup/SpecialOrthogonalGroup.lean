@@ -38,6 +38,21 @@ This infrastructure feeds into the CompactSimpleLieGroup classification needed f
 the Yang-Mills mass gap theorem.
 -/
 
+/- PLAIN
+Think of every way you can spin a globe about an axis so it still looks like the same globe in the same spot — no stretching, no flipping it inside out, just turning, with the poles staying fixed and the equator sweeping around. This file writes down, in a form a computer can check line by line, the complete rulebook for those **rotations** in any number of dimensions, and confirms the rulebook has no missing pages.
+confidence: 80
+breaks: Shows only a 3D globe-spin: the general-n dimensions and the SU(2) to SO(3) double cover (the file's main proof, and the origin of spin) are not depicted.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="40" y1="18" x2="40" y2="66" stroke="var(--text2)"/>
+  <circle cx="40" cy="42" r="18" stroke="var(--green)" stroke-width="2.2"/>
+  <path d="M22 42 A 18 6 0 0 0 58 42" stroke="var(--text2)" stroke-dasharray="3 3"/>
+  <path d="M40 24 A 6 18 0 0 1 40 60" stroke="var(--text2)"/>
+  <path d="M22 42 A 18 6 0 0 1 58 42" stroke="var(--green)" stroke-width="2.2"/>
+  <polyline points="54 45 58 42 55 38" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="40" cy="24" r="2" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1-3
   url: https://doi.org/10.1007/978-3-319-13467-3

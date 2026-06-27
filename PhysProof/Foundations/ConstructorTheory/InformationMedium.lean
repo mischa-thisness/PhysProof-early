@@ -61,6 +61,29 @@ to classical bits, enabling "It from Bit."
   Proc. R. Soc. A 471(2174): 20140540.
 -/
 
+/- PLAIN
+This file checks that any box of clearly labeled, countable tokens — like a tray of distinct fridge magnets or a finite alphabet of letters — qualifies as a working **information medium**: you can always tell two tokens apart, and (the green branch) you can always split one into two exact copies. That copy-anything property is exactly what ordinary classical stuff has, and what quantum particles famously don't — their copy step (the amber path) is crossed out: no-cloning.
+confidence: 78
+breaks: the box-of-magnets picture conveys distinguishability and copyability but hides the constructor-theoretic core (information defined by which transformations count as possible tasks) and the Fintype+DecidableEq encoding doing the real work.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="22" y="6" width="36" height="14" rx="2" stroke="var(--text2)"/>
+  <circle cx="30" cy="13" r="2.6" stroke="var(--text2)"/>
+  <circle cx="40" cy="13" r="2" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="47" y1="13" x2="52" y2="13" stroke="var(--text2)"/>
+  <circle cx="16" cy="34" r="4" stroke="var(--green)"/>
+  <line x1="16" y1="38" x2="16" y2="46" stroke="var(--green)"/>
+  <line x1="16" y1="46" x2="10" y2="52" stroke="var(--green)"/>
+  <line x1="16" y1="46" x2="22" y2="52" stroke="var(--green)"/>
+  <circle cx="10" cy="58" r="4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="22" cy="58" r="4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="58" cy="34" r="4" stroke="var(--amber)"/>
+  <line x1="58" y1="38" x2="58" y2="48" stroke="var(--amber)"/>
+  <circle cx="58" cy="56" r="4" stroke="var(--amber)"/>
+  <line x1="51" y1="44" x2="65" y2="58" stroke="var(--red)"/>
+  <line x1="65" y1="44" x2="51" y2="58" stroke="var(--red)"/>
+</svg>
+-/
+
 import PhysProof.Foundations.ConstructorTheory.Task
 import PhysProof.Foundations.ItFromBit.GapDetector
 import Mathlib.Data.Fintype.Basic
