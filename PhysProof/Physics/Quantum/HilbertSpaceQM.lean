@@ -659,9 +659,51 @@ theorem timeEvolution_speed (H_op : Observable H) (x : H) (t : ℝ) :
   rw [hcomm, norm_smul, timeEvolution_isometry]
   simp [Complex.norm_I]
 
+/-- **Constant projective (Anandan–Aharonov) speed.**  The rate at which the *ray*
+`[U(t)ψ]` moves in projective Hilbert space under the Fubini–Study metric — the
+norm of the velocity component orthogonal to the current state — is the energy
+spread `ΔE = stdDev H ψ`, and it is *constant* in `t`.  Concretely
+`‖(H − ⟨H⟩)·U(t)ψ‖ = ΔE`.
+
+Proof: the mean-shifted Hamiltonian `H − ⟨H⟩·1` commutes with the propagator
+`U(t)` (because `H` does), so the shifted velocity at time `t` is `U(t)` applied to
+the shifted *initial* state; isometry then carries its norm back to `t = 0`, where
+`stdDev_eq_norm_shifted` identifies it with `ΔE`.  (The mean `⟨H⟩` is conserved, so
+the shift may legitimately be taken in the initial state for every `t`.)
+
+This is the *projective* companion of `timeEvolution_speed`: that lemma's
+*phase-inclusive* speed is `‖Hψ‖ = √⟨H²⟩`, whereas this one is the gauge-invariant
+`ΔE = √(⟨H²⟩ − ⟨H⟩²)` — the same identity applied to `H − ⟨H⟩` instead of `H`.  It is
+the geodesic-length ingredient of the Mandelstam–Tamm cos² survival bound: the
+Fubini–Study arc length the state sweeps out up to time `t` is `∫₀ᵗ ΔE = ΔE·t`, and
+`arccos|A(t)| ≤ ΔE·t` is the remaining (multi-session) analytic step.  Units: `ℏ = 1`. -/
+theorem timeEvolution_projective_speed (H_op : Observable H) (ψ : QuantumState H) (t : ℝ) :
+    ‖H_op.op (timeEvolution H_op t ψ.1)
+        - (↑(expectationValue H_op ψ) : ℂ) • timeEvolution H_op t ψ.1‖
+      = stdDev H_op ψ := by
+  -- `H` commutes with its own propagator `U(t)` (same Commute.exp_left lever as
+  -- `timeEvolution_speed`), so it passes through `U(t)`.
+  have hcomm : H_op.op (timeEvolution H_op t ψ.1)
+      = timeEvolution H_op t (H_op.op ψ.1) := by
+    have hC : Commute (timeEvolution H_op t) H_op.op := by
+      change Commute (NormedSpace.exp ((-Complex.I * (↑t : ℂ)) • H_op.op)) H_op.op
+      exact ((Commute.refl H_op.op).smul_left (-Complex.I * (↑t : ℂ))).exp_left
+    simpa [ContinuousLinearMap.mul_apply] using
+      (congr_fun (congr_arg DFunLike.coe hC.eq) ψ.1).symm
+  -- the mean-shifted velocity at time `t` is `U(t)` applied to the mean-shifted
+  -- *initial* state — `U(t)` is ℂ-linear, so it distributes over the `(H − ⟨H⟩)` shift.
+  have hshift : H_op.op (timeEvolution H_op t ψ.1)
+        - (↑(expectationValue H_op ψ) : ℂ) • timeEvolution H_op t ψ.1
+      = timeEvolution H_op t
+          (H_op.op ψ.1 - (↑(expectationValue H_op ψ) : ℂ) • ψ.1) := by
+    rw [map_sub, map_smul, hcomm]
+  rw [hshift, timeEvolution_isometry]
+  exact (stdDev_eq_norm_shifted H_op ψ).symm
+
 #check @survivalAmplitude_hasDerivAt
 #check @survivalAmplitude_hasDerivAt_zero
 #check @timeEvolution_speed
+#check @timeEvolution_projective_speed
 
 end PhysProof
 
@@ -681,5 +723,6 @@ assert_no_sorry survivalAmplitude_hasDerivAt_zero
 assert_no_sorry timeEvolution_inner_map
 assert_no_sorry timeEvolution_isometry
 assert_no_sorry timeEvolution_speed
+assert_no_sorry timeEvolution_projective_speed
 end PhysProof
 -- ============================================================
