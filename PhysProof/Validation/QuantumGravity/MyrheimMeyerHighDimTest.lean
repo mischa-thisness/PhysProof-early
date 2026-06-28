@@ -19,6 +19,30 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Imagine sprinkling confetti at random into rooms of different shapes, then computing a single 'shape number' from how often one fleck sits downstream of another. The **Myrheim-Meyer ratio** is exactly that recipe, and it yields a distinct numerical fingerprint for a 5-, 6-, or 7-dimensional room. This file pins those three fingerprints (1/224, 1/840, 1/3168) and proves they land in three separate, non-overlapping bands on the number line — so one reading can never be mistaken between two room shapes.
+confidence: 70
+breaks: The confetti-and-downstream-chain recipe is prose background; the file machine-checks only the three rational fingerprints, their strict ordering, and that their bands do not overlap — not the sprinkling-to-ratio derivation, and the band spacing is not drawn to scale.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="15" y1="16" x2="23" y2="24" stroke="var(--amber)"/>
+  <circle cx="15" cy="16" r="1.8" fill="var(--amber)" stroke="var(--amber)"/>
+  <circle cx="23" cy="24" r="1.8" fill="var(--amber)" stroke="var(--amber)"/>
+  <line x1="33" y1="16" x2="41" y2="24" stroke="var(--amber)"/>
+  <circle cx="33" cy="16" r="1.8" fill="var(--amber)" stroke="var(--amber)"/>
+  <circle cx="41" cy="24" r="1.8" fill="var(--amber)" stroke="var(--amber)"/>
+  <line x1="51" y1="16" x2="59" y2="24" stroke="var(--amber)"/>
+  <circle cx="51" cy="16" r="1.8" fill="var(--amber)" stroke="var(--amber)"/>
+  <circle cx="59" cy="24" r="1.8" fill="var(--amber)" stroke="var(--amber)"/>
+  <line x1="21" y1="27" x2="19" y2="62" stroke="var(--text2)" stroke-width="1.1"/>
+  <line x1="39" y1="27" x2="37" y2="62" stroke="var(--text2)" stroke-width="1.1"/>
+  <line x1="57" y1="27" x2="55" y2="62" stroke="var(--text2)" stroke-width="1.1"/>
+  <line x1="10" y1="66" x2="68" y2="66" stroke="var(--text2)"/>
+  <line x1="13" y1="66" x2="25" y2="66" stroke="var(--green)" stroke-width="3.4"/>
+  <line x1="31" y1="66" x2="43" y2="66" stroke="var(--green)" stroke-width="3.4"/>
+  <line x1="49" y1="66" x2="61" y2="66" stroke="var(--green)" stroke-width="3.4"/>
+</svg>
+-/
 /- @experiment
 - name: mm_ratio_dim5
   display_name: "Myrheim-Meyer chain ratio f(5) (5D Minkowski sprinkling)"

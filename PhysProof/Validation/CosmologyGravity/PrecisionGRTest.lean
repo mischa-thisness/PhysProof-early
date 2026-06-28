@@ -72,6 +72,25 @@ contagion: 0
   year: 2017
   lab: "LIGO-Virgo / Fermi / INTEGRAL"
 -/
+
+/- PLAIN
+Imagine four error bars, each from a separate lab, all aimed at the same value that Einstein's theory says is exactly **1** (the green line down the middle). Each bar is a measured reading plus a small give-or-take margin, and this file mechanically checks that the line at 1 passes through every margin — from a wide bar good to five decimals (the **PPN parameters**) down to an absurdly thin one good to fifteen decimals (the speed of gravity from a neutron-star collision). It also proves the flip side: a theory claiming gravity travels at nine-tenths the speed of light (the red bar off to the side) falls clear of the line and flatly contradicts the most precise measurement.
+confidence: 80
+breaks: The bar widths are schematic, not to scale (a 15-decimal margin can't honestly be drawn beside a 5-decimal one), and the single shared target flattens the four distinct effects each test probes (light-bending, equivalence principle, orbital decay, wave speed).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="50" y1="10" x2="50" y2="58" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="37" y1="17" x2="63" y2="17" stroke="var(--text2)"/>
+  <circle cx="50.8" cy="17" r="2" stroke="var(--green)"/>
+  <line x1="41" y1="28" x2="59" y2="28" stroke="var(--text2)"/>
+  <circle cx="50.8" cy="28" r="2" stroke="var(--green)"/>
+  <line x1="45" y1="39" x2="55" y2="39" stroke="var(--text2)"/>
+  <circle cx="50.8" cy="39" r="2" stroke="var(--green)"/>
+  <line x1="48.4" y1="50" x2="51.6" y2="50" stroke="var(--text2)"/>
+  <circle cx="50.6" cy="50" r="2" stroke="var(--green)"/>
+  <line x1="12" y1="64" x2="26" y2="64" stroke="var(--red)"/>
+  <circle cx="19" cy="64" r="2.2" fill="var(--red)" stroke="var(--red)"/>
+</svg>
+-/
 # Precision Tests of General Relativity
 
 Four published measurements that pass GR at vastly different scales:

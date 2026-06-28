@@ -72,6 +72,28 @@ links:
   year: 2026
   lab: "PhysProof (self-measurement)"
 -/
+
+/- PLAIN
+Imagine a machine that, on startup, runs a self-check: it reads four of its own gauges — a status length, an internal temperature, a count of how it sorts its work, and an error tolerance — and confirms each needle sits inside the maker's safe band. This file is exactly that self-test for PhysProof's own **AWARENESS** scorecard: four numbers about itself, each proven to land within its allowed range, plus one more proof that they all stay inside even when nudged to the very edge of their measurement wobble.
+confidence: 74
+breaks: the four gauges are stub-level placeholder numbers about a formal structural predicate, not physical instrument readings, and 'AWARENESS' here is a defined four-condition property, not consciousness.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="8" r="3" stroke="var(--text2)"/>
+  <line x1="12" y1="11" x2="12" y2="64" stroke="var(--text2)"/>
+  <rect x="18" y="12" width="46" height="8" rx="2" stroke="var(--text2)"/>
+  <rect x="18" y="28" width="46" height="8" rx="2" stroke="var(--text2)"/>
+  <rect x="18" y="44" width="46" height="8" rx="2" stroke="var(--text2)"/>
+  <rect x="18" y="60" width="46" height="8" rx="2" stroke="var(--text2)"/>
+  <line x1="21" y1="16" x2="31" y2="16" stroke="var(--amber)" stroke-width="2"/>
+  <line x1="37" y1="32" x2="47" y2="32" stroke="var(--amber)" stroke-width="2"/>
+  <line x1="25" y1="48" x2="35" y2="48" stroke="var(--amber)" stroke-width="2"/>
+  <line x1="28" y1="64" x2="38" y2="64" stroke="var(--amber)" stroke-width="2"/>
+  <circle cx="26" cy="16" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="42" cy="32" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="30" cy="48" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="33" cy="64" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 # AWARENESS Witness Self-Measurements
 
 Four decidable self-measurements exercising each of the paper's four

@@ -137,6 +137,25 @@ of the COMPUTATION. It is the minimum cost per bit of the universe's
 type-checking of its own physical laws.
 -/
 
+/- PLAIN
+Imagine a board-game rulebook that, surprisingly, contains exactly five legal moves (the five dots on the loop), and a referee who checks whether any game was played fairly by doing nothing but apply those five. This file writes down that five-move rulebook — the **type checker** behind every Lean proof — tags each move with a matching physical event like a collision or a measurement, and then notes that the referee checking this very proof is itself just one more turn of the same five moves, the loop closing on itself. The solidly proved part (the green check) is that a tiny computer program can correctly detect a 'gap' in such a game; the physical-event tag is only a hand-written label (shown amber), and the rest is the loop noticing it is made of itself.
+confidence: 63
+breaks: The physical-event tags are only string labels in the file (drawn amber), not a proof that physics reduces to the five moves, and the board-game image drops the Brainfuck-computability and Landauer kT ln 2 energy-cost machinery that actually carries the self-referential argument.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 46.84 21.2 A 20 20 0 1 1 33.16 21.2" stroke="var(--text2)"/>
+  <polyline points="31,20.6 33.16,21.2 33.9,24" stroke="var(--text2)"/>
+  <circle cx="51.76" cy="23.82" r="2.6" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="59.02" cy="46.18" r="2.6" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="40" cy="60" r="2.6" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="20.98" cy="46.18" r="2.6" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="28.24" cy="23.82" r="2.6" fill="var(--text2)" stroke="var(--text2)"/>
+  <polyline points="32,40 37,46 49,32" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="59.02" y1="46.18" x2="68" y2="52" stroke="var(--amber)" stroke-dasharray="3 2.5"/>
+  <line x1="69" y1="51.5" x2="75" y2="56.5" stroke="var(--amber)"/>
+  <line x1="75" y1="51.5" x2="69" y2="56.5" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Linter
 import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Foundations.ItFromBit.TuringComplete

@@ -19,6 +19,22 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Normally electric charge comes in whole indivisible pieces, like a coin you cannot break. This file is a verified ledger noting that in a special cold, magnetized sheet of electrons, measured charges come out as a clean third or a quarter of that smallest coin — and it checks each recorded number lands in its expected range, that every fraction really is less than one whole, and that a reading of half a coin would break the rule. It pins down arithmetic facts about these **fractional-charge** measurements, not the deep reason the crowd of electrons lets a third of a coin exist.
+confidence: 68
+breaks: The coin image suggests one electron is literally sliced, but the fractional charge is an emergent many-body property; and the green wedges show exact fractions, not the measured value-plus-uncertainty bands the file actually range-checks.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="24" cy="26" r="12" stroke="var(--text2)"/>
+  <path d="M24 26 L24 14 A12 12 0 0 1 34.4 32 Z" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="56" cy="26" r="12" stroke="var(--text2)"/>
+  <path d="M56 26 L56 14 A12 12 0 0 1 68 26 Z" fill="var(--green)" stroke="var(--green)"/>
+  <polyline points="37 8 40 12 46 5" stroke="var(--green)" stroke-width="2"/>
+  <circle cx="40" cy="60" r="11" stroke="var(--red)"/>
+  <path d="M40 60 L40 49 A11 11 0 0 1 40 71 Z" fill="var(--red)" stroke="var(--red)"/>
+  <line x1="31" y1="69" x2="49" y2="51" stroke="var(--red)" stroke-width="2.2"/>
+</svg>
+-/
 /- @experiment
 - name: depicciotto_1997_fqhe_quasiparticle_charge_third
   display_name: "de Picciotto 1997 FQHE quasiparticle charge at ν = 1/3 (e*/e ≈ 1/3)"

@@ -55,6 +55,25 @@ links:
   year: 1962
   lab: "Theoretical (group structure)"
 -/
+
+/- PLAIN
+Think of a quality inspector with a clipboard checking a shipment of parts: each measured number — the proton's weight, the strength of the strong force, the count of eight gluons — is confirmed to fall inside the window the theory stamps on the box, and the file even spells out which out-of-range reading would mean the theory shipped the wrong part. It is a careful fact-checking ledger of real lab numbers against allowed ranges, including a strictly-positive **proton mass** and a gluon count that lands exactly on eight. What it does not do is build the part from scratch — the deep question of *why* the gap exists stays open.
+confidence: 74
+breaks: The drawing shows passing range-checks faithfully but cannot signal that the headline 'proton mass = manifestation of the Yang-Mills gap' is motivating prose, not a proved theorem, nor that the exact-8 dot is a group-theory fact dressed as a measurement.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="16" y="9" width="48" height="62" rx="3" stroke="var(--text2)"/>
+  <rect x="33" y="6" width="14" height="6" rx="1.5" stroke="var(--text2)"/>
+  <line x1="22" y1="26" x2="58" y2="26" stroke="var(--text2)"/>
+  <line x1="29" y1="26" x2="38" y2="26" stroke="var(--green)" stroke-width="2.6"/>
+  <line x1="22" y1="40" x2="58" y2="40" stroke="var(--text2)"/>
+  <line x1="35" y1="40" x2="45" y2="40" stroke="var(--green)" stroke-width="2.6"/>
+  <line x1="22" y1="54" x2="58" y2="54" stroke="var(--text2)"/>
+  <circle cx="40" cy="54" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <polyline points="50,18 53,21 59,14" stroke="var(--green)" stroke-width="2"/>
+  <circle cx="66" cy="54" r="2.4" stroke="var(--amber)"/>
+  <path d="M22 64 Q40 71 58 64" stroke="var(--red)" stroke-dasharray="3 3"/>
+</svg>
+-/
 # QCD and Mass Gap Experimental Validation
 
 This file connects PDG data on the strong force to the Yang-Mills mass gap track.

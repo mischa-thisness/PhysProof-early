@@ -44,6 +44,27 @@ contagion: 0
   year: 2001
   lab: "Theory"
 -/
+
+/- PLAIN
+Imagine two referees marking on a ruler the height of a tiny ledge between two shelves that an older theory insisted sat at exactly the same level: one referee reads 1057.845 MHz, the other computes 1057.833, and this file checks that their error-bar windows genuinely overlap (the shared green box), that both land inside an agreed range, and that neither could possibly be the old theory's crossed-out flat zero far to the left. The real construct is the **Lamb shift** validated as two `Measurement` intervals whose overlap confirms QED and whose distance from zero formally refutes Dirac degeneracy.
+confidence: 77
+breaks: Faithful to the interval-overlap and far-from-zero arithmetic the file proves, but hides the physical origin (electron self-energy + vacuum polarization) and draws the QED prediction as just another error bar though it is a cited external computation, not measured here.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="70" x2="74" y2="70" stroke="var(--text2)"/>
+  <line x1="14" y1="66" x2="14" y2="74" stroke="var(--red)"/>
+  <line x1="11" y1="60" x2="17" y2="66" stroke="var(--red)"/>
+  <line x1="17" y1="60" x2="11" y2="66" stroke="var(--red)"/>
+  <line x1="16" y1="52" x2="42" y2="52" stroke="var(--text2)"/>
+  <polyline points="38,49 42,52 38,55" stroke="var(--text2)"/>
+  <line x1="44" y1="30" x2="68" y2="30" stroke="var(--text2)"/>
+  <line x1="44" y1="26" x2="44" y2="34" stroke="var(--text2)"/>
+  <line x1="68" y1="26" x2="68" y2="34" stroke="var(--text2)"/>
+  <line x1="40" y1="44" x2="60" y2="44" stroke="var(--text2)"/>
+  <line x1="40" y1="40" x2="40" y2="48" stroke="var(--text2)"/>
+  <line x1="60" y1="40" x2="60" y2="48" stroke="var(--text2)"/>
+  <rect x="44" y="26" width="16" height="22" stroke="var(--green)"/>
+</svg>
+-/
 # Hydrogen Lamb Shift Validation
 
 The Lamb shift is the energy difference between the 2S_{1/2} and 2P_{1/2}

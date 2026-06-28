@@ -42,6 +42,25 @@ links:
   year: 2024
   lab: "PDG"
 -/
+
+/- PLAIN
+Imagine a watchmaker who guaranteed every clock would stop within a year, but you set thousands running and after a thousand years none has stopped — flat proof the guarantee was false. This file records that exact mismatch for the proton: an early grand-unified theory (**minimal SU(5)**) promised protons would crumble in roughly 10^31 years (the crossed-out mark on the left), while the giant Super-Kamiokande water tank has watched and seen none decay out past 2.4 x 10^34 years (the proton sailing past the green wall on the right), and the Lean math checks that those two numbers simply cannot both be true. It also files the measured 'weak mixing angle' inside the narrow band the surviving theories allow, like confirming a part's size falls within spec.
+confidence: 76
+breaks: It paints the Super-K bound as direct observation of survival when it is a statistical 90% CL lower limit, and it drops the weak-mixing-angle running-formula witness-depth upgrade entirely.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="30" x2="72" y2="30" stroke="var(--text2)"/>
+  <line x1="18" y1="26" x2="24" y2="34" stroke="var(--red)"/>
+  <line x1="24" y1="26" x2="18" y2="34" stroke="var(--red)"/>
+  <line x1="54" y1="21" x2="54" y2="39" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="28" y1="30" x2="51" y2="30" stroke="var(--green)"/>
+  <polyline points="47,26 52,30 47,34" stroke="var(--green)"/>
+  <circle cx="63" cy="30" r="4.5" stroke="var(--green)"/>
+  <line x1="24" y1="56" x2="24" y2="66" stroke="var(--text2)"/>
+  <line x1="56" y1="56" x2="56" y2="66" stroke="var(--text2)"/>
+  <line x1="24" y1="61" x2="56" y2="61" stroke="var(--text2)"/>
+  <circle cx="40" cy="61" r="3.2" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 # GUT Experimental Validation
 
 ## Main definitions

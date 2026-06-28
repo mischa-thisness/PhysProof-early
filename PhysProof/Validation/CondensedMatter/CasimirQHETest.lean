@@ -76,6 +76,25 @@ contagion: 0
   year: 2020
   lab: "LKB Paris"
 -/
+
+/- PLAIN
+Think of a referee's checklist where every recorded lab number — the tiny pull between two close metal plates, an electrical resistance that locks onto an exact value — comes stamped with the range theory says it should fall in, and the referee verifies each reading lands inside its bracket. This file is exactly that checklist, written so a computer can re-check it: it stores four real measurements with their tolerances and machine-confirms every value sits where the prediction says — the Hall dot landing dead-center on exact quantization, and one Casimir experiment's bracket pulled tighter than an earlier one's, beating it for precision. The bracket-checking is the **TestablePrediction** scaffold.
+confidence: 74
+breaks: The brackets-and-dots image faithfully captures the interval-membership proofs but not the physics: the file confirms recorded numbers sit in predicted bands, it does not derive the Casimir force or Hall quantization (those meanings live only in the labels and docstrings).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="17,15 13,15 13,25 17,25" stroke="var(--amber)"/>
+  <polyline points="57,15 61,15 61,25 57,25" stroke="var(--amber)"/>
+  <circle cx="44" cy="20" r="2.4" fill="var(--amber)" stroke="var(--amber)"/>
+  <polyline points="27,35 23,35 23,45 27,45" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="51,35 55,35 55,45 51,45" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="38" cy="40" r="2.8" fill="var(--green)" stroke="var(--green)"/>
+  <polyline points="35,55 31,55 31,65 35,65" stroke="var(--text2)"/>
+  <polyline points="45,55 49,55 49,65 45,65" stroke="var(--text2)"/>
+  <line x1="40" y1="56" x2="40" y2="64" stroke="var(--text2)" stroke-width="1"/>
+  <circle cx="40" cy="60" r="2.8" fill="var(--green)" stroke="var(--green)"/>
+  <polyline points="62,9 66,14 74,5" stroke="var(--green)" stroke-width="2.4"/>
+</svg>
+-/
 # Casimir Effect and Quantum Hall Effect Validation
 
 Vacuum energy measurements and exact quantization — validating spectral gap

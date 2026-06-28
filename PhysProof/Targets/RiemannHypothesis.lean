@@ -87,6 +87,26 @@ hence all zeros lie on the critical line. This file does not prove RH -- it form
 the type-level connection between spectral theory and the zeta zeros.
 -/
 
+/- PLAIN
+Imagine claiming that a mystery list of numbers is really the set of pure tones a single perfectly-tuned tuning fork would ring at — find that fork, and the numbers all fall onto one neat line automatically. This file writes that claim down precisely enough for a computer to check, defining the hypothetical instrument (a **Berry-Keating operator**) and proving the easy direction: if such a fork exists, its tones must sit exactly on the line the Riemann Hypothesis predicts (real part 1/2). The hard part — that the fork actually exists — is left as an openly-stamped assumption (an axiom), never claimed as a solution to the Riemann Hypothesis.
+confidence: 70
+breaks: The neatly-aligned tones suggest self-adjointness alone forces the critical line, but the proved easy direction actually needs an extra critical-line reconstruction hypothesis, and the picture omits the s = 1/2 + it substitution and the GUE statistical evidence.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="56" y1="12" x2="56" y2="70" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="56" cy="20" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="56" cy="32" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="56" cy="44" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="56" cy="56" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="56" cy="66" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="15" y1="24" x2="15" y2="45" stroke="var(--amber)"/>
+  <line x1="25" y1="24" x2="25" y2="45" stroke="var(--amber)"/>
+  <path d="M15 45 C15 53 25 53 25 45" stroke="var(--amber)"/>
+  <line x1="20" y1="51" x2="20" y2="66" stroke="var(--amber)"/>
+  <path d="M31 22 Q38 33 31 44" stroke="var(--text2)"/>
+  <path d="M35 18 Q46 33 35 48" stroke="var(--text2)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Berry & Keating, "H = xp and the Riemann zeros", Nonlinearity 12 (1999) 295-301
   url: https://doi.org/10.1088/0951-7715/12/4/301

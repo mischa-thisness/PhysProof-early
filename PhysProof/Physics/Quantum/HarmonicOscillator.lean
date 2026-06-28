@@ -79,6 +79,26 @@ Note: `hermiteFunction_orthonormal` is PROVED modulo `creation_annihilation_L2_a
   `coherentState_eigenstate` is FULLY PROVED modulo the two sorry'd lemmas above.
 -/
 
+/- PLAIN
+Picture a ladder whose rungs are evenly spaced steps of energy a tiny vibrating system can hold, plus two machines: a **raising** one that bumps it up a rung and a **lowering** one that bumps it down. This file builds those **ladder operators** rigorously, proves the lowering machine does nothing once you hit the bottom rung, and shows that bottom rung still floats above zero -- the system keeps a little energy and never fully stops jiggling. It also proves the wave-shape sitting on each rung is perfectly distinct from every other, with no two overlapping, and singles out the most classical-looking wobble (the orderly light a laser makes) as the one state the lowering machine merely rescales instead of stepping down.
+confidence: 72
+breaks: The discrete-ladder picture hides the continuous Gaussian-times-polynomial wavefunctions, shows 'no overlap' as visibly separate rungs rather than the L2 orthonormality integral it really is, and does not depict the coherent state itself.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="12" r="2.8" stroke="var(--amber)"/>
+  <line x1="26" y1="22" x2="54" y2="22" stroke="var(--green)"/>
+  <line x1="26" y1="34" x2="54" y2="34" stroke="var(--green)"/>
+  <line x1="26" y1="46" x2="54" y2="46" stroke="var(--green)"/>
+  <line x1="26" y1="58" x2="54" y2="58" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="16" y1="72" x2="64" y2="72" stroke="var(--text2)"/>
+  <line x1="61" y1="60" x2="61" y2="20" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="57,24 61,20 65,24" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="19" y1="20" x2="19" y2="56" stroke="var(--green)"/>
+  <polyline points="15,52 19,56 23,52" stroke="var(--green)"/>
+  <circle cx="19" cy="61" r="2.2" stroke="var(--text2)"/>
+  <path d="M37 58 L43 58 M40 58 L40 72 M37 72 L43 72" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Sakurai, Modern Quantum Mechanics
   url: https://doi.org/10.1017/9781108587280

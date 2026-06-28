@@ -19,6 +19,23 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Picture two tiny masses, each smeared across two places at once and hung a quarter-millimeter apart: if the faint gravitational tug between them locks the pair into a shared quantum link, gravity must be doing something quantum. This file writes down the proposed lab recipe — speck-sized masses held steady for two seconds — and, just as importantly, bakes the honest fine print straight into the math: a 2025 result shows the same linkage could appear with nothing quantum going on (the dashed alternative), so the link alone isn't proof. It records a real, falsifiable test of **gravitationally-induced entanglement** without ever claiming the experiment has been run.
+confidence: 64
+breaks: A drawn line between two masses reads as generic correlation, but entanglement is a strictly stronger quantum link that line-art cannot distinguish from the classical case — the very distinction the 2025 caveat turns on.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="16" cy="26" r="4" stroke="var(--text2)"/>
+  <circle cx="16" cy="52" r="4" stroke="var(--text2)"/>
+  <line x1="16" y1="30" x2="16" y2="48" stroke="var(--text2)"/>
+  <circle cx="64" cy="26" r="4" stroke="var(--text2)"/>
+  <circle cx="64" cy="52" r="4" stroke="var(--text2)"/>
+  <line x1="64" y1="30" x2="64" y2="48" stroke="var(--text2)"/>
+  <path d="M21 39 Q31 29 40 39 T59 39" stroke="var(--green)" stroke-width="2.2"/>
+  <path d="M21 45 Q40 64 59 45" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <circle cx="40" cy="55" r="2.4" fill="var(--amber)" stroke="var(--amber)"/>
+</svg>
+-/
 /- @experiment
 - name: bmv_test_mass
   display_name: "BMV test mass (Bose et al. 2017 PROPOSAL — not yet performed)"

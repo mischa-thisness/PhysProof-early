@@ -18,6 +18,25 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Imagine reading a noisy bathroom scale: average more readings and your guess sharpens, but only slowly — roughly one-over-the-square-root-of-the-number-of-readings. This file is a checked **scorecard** for a sharper quantum trick — the **NOON-state** interferometer, where entangled photons let a measured phase converge faster. Each row pins a predicted precision **band** (green) and verifies that a measured value with its error bar (amber) lands inside it; the bands narrow as more photons are used, and 1/√4 is shown to equal exactly 1/2.
+confidence: 76
+breaks: The narrowing green bands hint at a proved precision-scaling law, but the file only checks measured values fall inside pre-stated bands and computes the 1/√N ratio value — it does not prove the Heisenberg 1/N bound, and the scale-averaging image omits how entanglement actually produces the faster convergence.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="14" x2="12" y2="68" stroke="var(--text2)"/>
+  <rect x="20" y="20" width="44" height="9" rx="2" stroke="var(--green)"/>
+  <line x1="34" y1="24.5" x2="46" y2="24.5" stroke="var(--amber)" stroke-width="2"/>
+  <circle cx="40" cy="24.5" r="2.4" fill="var(--amber)" stroke="var(--amber)"/>
+  <rect x="27" y="38" width="30" height="9" rx="2" stroke="var(--green)"/>
+  <line x1="39" y1="42.5" x2="49" y2="42.5" stroke="var(--amber)" stroke-width="2"/>
+  <circle cx="44" cy="42.5" r="2.4" fill="var(--amber)" stroke="var(--amber)"/>
+  <rect x="33" y="56" width="18" height="9" rx="2" stroke="var(--green)"/>
+  <line x1="38" y1="60.5" x2="46" y2="60.5" stroke="var(--amber)" stroke-width="2"/>
+  <circle cx="42" cy="60.5" r="2.2" fill="var(--amber)" stroke="var(--amber)"/>
+  <polyline points="54,60 57,63 63,55" stroke="var(--green)" stroke-width="2"/>
+</svg>
+-/
 /- @experiment
 - name: heisenberg_to_sql_ratio_n4
   display_name: "Heisenberg/SQL phase-uncertainty ratio at N=4 photons (1/2)"

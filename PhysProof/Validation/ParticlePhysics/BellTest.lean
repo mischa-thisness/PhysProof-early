@@ -73,6 +73,24 @@ contagion: 0
   year: 2015
   lab: "NIST"
 -/
+
+/- PLAIN
+Picture two fences across a field: a low one at height 2, the highest any old-fashioned 'hidden bookkeeping' explanation of the world could reach, and a taller one at about 2.83, the quantum ceiling known as the **Tsirelson bound**. This file files away four real lab measurements — each a dot with an error bar, like '2.42, give or take 0.20' — and proves on paper that every single one floats clear of the low fence yet stays under the tall one, so nature beats the classical story but obeys the quantum one. To dodge the awkward irrational height 2√2, it compares squared heights instead, turning a messy comparison into plain arithmetic a machine can double-check.
+confidence: 78
+breaks: The fences capture the two numeric bounds and the data-with-tolerances faithfully, but lose why they exist — the low one is a theorem over every local-hidden-variable model, the high one an operator-norm bound — and the squaring trick is only named, not drawn.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="18" x2="72" y2="18" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="8" y1="54" x2="72" y2="54" stroke="var(--red)"/>
+  <line x1="20" y1="22.6" x2="20" y2="24.6" stroke="var(--amber)"/>
+  <line x1="36" y1="27.1" x2="36" y2="44.5" stroke="var(--amber)"/>
+  <line x1="52" y1="34.1" x2="52" y2="42.7" stroke="var(--amber)"/>
+  <line x1="66" y1="34.0" x2="66" y2="41.8" stroke="var(--amber)"/>
+  <circle cx="20" cy="23.6" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="36" cy="35.8" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="52" cy="38.4" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="66" cy="37.9" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 # Experimental Bell Test Validation
 
 This file connects real published experimental data from four Bell test experiments

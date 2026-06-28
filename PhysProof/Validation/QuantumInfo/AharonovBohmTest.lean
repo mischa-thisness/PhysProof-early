@@ -18,6 +18,24 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+An electron beam split into two paths around a tightly shielded magnet — through space where the magnetic force is exactly zero — recombines marked by having looped the flux, its quantum phase shifted purely by what the loop enclosed and shown as a displaced interference fringe. It is like two hikers circling opposite ways around a fenced-off field they never set foot in, yet returning able to tell the field was there. This file records Tonomura's loophole-free confirmation as a benchmark, proving the measured-over-predicted **phase ratio** (about 1.0) lies in a band, with a falsifier that rules out any 'the potential is not physically real' theory.
+confidence: 76
+breaks: The split-beam-and-fringe image captures topology-over-local-force but loses that this is the abelian prototype of the non-abelian Wilson loop central to Yang-Mills, and the observed 0/pi quantization in h/2e fluxons.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="40" r="2.5" fill="var(--text2)" stroke="var(--text2)"/>
+  <path d="M14 40 Q42 13 66 40" stroke="var(--green)" stroke-width="2.3"/>
+  <path d="M14 40 Q42 67 66 40" stroke="var(--green)" stroke-width="2.3"/>
+  <circle cx="42" cy="40" r="9" stroke="var(--text2)"/>
+  <circle cx="42" cy="40" r="4.5" stroke="var(--text2)"/>
+  <circle cx="42" cy="40" r="1.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="69" y1="28" x2="69" y2="52" stroke="var(--text2)"/>
+  <line x1="71" y1="34" x2="77" y2="34" stroke="var(--text2)"/>
+  <line x1="71" y1="40" x2="77" y2="40" stroke="var(--green)" stroke-width="2.3"/>
+  <line x1="71" y1="46" x2="77" y2="46" stroke="var(--text2)"/>
+</svg>
+-/
 /- @experiment
 - name: aharonov_bohm_phase_ratio
   display_name: "Aharonov-Bohm relative phase: measured/predicted (Tonomura 1986)"

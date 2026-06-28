@@ -57,6 +57,27 @@ external citations and the `assert_no_sorry` regression guards.
 This file is the continuity harness for bosonic Fock space, the Hilbert-space arena where free quantum fields live: creation and annihilation operators add or remove a particle, and to make the free-field theory rigorous one must show these operators are bounded continuous linear maps so they extend cleanly from the algebraic symmetric tensor algebra to its Hilbert completion. The formalization follows Reed and Simon's Methods of Modern Mathematical Physics Vol. II, Ch. X.7, with the standard square-root-of-(n+1) growth bound on the bosonic creation operator, and uses Mathlib's UniformSpace.Completion infrastructure together with the project's in-house HilbertTensorProduct wrapper. Crucially, this is a legacy compatibility shim: as the @dashboard block and session-329 docstring record, the actual content (creationComponent_bounded, annihilationComponent_bounded, the continuous-linear-map upgrades creationComponentL and annihilationComponentL, the equivalence lemmas creation_bounded_of_annihilation_bounded and annihilation_bounded_of_creation_bounded, and the new Hilbert-completion lifts creationH and annihilationH) was inlined into FockSpace.lean to break a circular dependency, and this file now re-exports those names. Empirically, these bounds underwrite the second-quantized free field that anchors every measurable QFT prediction downstream. As to status, the file contains zero proof-term sorrys and zero axiom declarations; its body is only typed example/#check sanity tests against the migrated definitions plus two assert_no_sorry regression guards. The word "sorry" appears solely inside prose and the guard tactic names, never as an admitted proof.
 -/
 
+/- PLAIN
+Picture a stack of identical marbles: one machine drops a marble on top and another lifts one off. This file certifies that those add-one and remove-one machines never jolt the stack by more than a predictable, **bounded** amount — the gauge alongside the stack measures that guaranteed limit — so they keep working smoothly even as the stack grows toward infinity rather than only on small finite piles. That controlled behavior is exactly what lets the **creation and annihilation operators** of a quantum field be defined cleanly on the full, completed space.
+confidence: 70
+breaks: Marbles capture the add-one/remove-one and bounded-growth picture but lose the complex-inner-product Hilbert completion and symmetric-tensor structure, and hide that this file is now a thin alias re-exporting proofs that live in FockSpace.lean.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="26" y1="64" x2="46" y2="64" stroke="var(--text2)"/>
+  <circle cx="36" cy="58" r="5" stroke="var(--text2)"/>
+  <circle cx="36" cy="49" r="5" stroke="var(--text2)"/>
+  <circle cx="36" cy="40" r="5" stroke="var(--text2)"/>
+  <circle cx="36" cy="31" r="5" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="36" y1="9" x2="36" y2="22" stroke="var(--green)" stroke-width="2.2"/>
+  <polyline points="32,18 36,23 40,18" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="44" y1="44" x2="58" y2="30" stroke="var(--text2)"/>
+  <polyline points="53,31 58,30 57,35" stroke="var(--text2)"/>
+  <circle cx="61" cy="27" r="4" stroke="var(--text2)"/>
+  <line x1="24" y1="31" x2="24" y2="58" stroke="var(--green)"/>
+  <line x1="24" y1="31" x2="29" y2="31" stroke="var(--green)"/>
+  <line x1="24" y1="58" x2="29" y2="58" stroke="var(--green)"/>
+</svg>
+-/
+
 import Mathlib
 import PhysProof.Mathlib.HilbertTensorProduct
 import PhysProof.Physics.QFT.FreeField.FockSpace

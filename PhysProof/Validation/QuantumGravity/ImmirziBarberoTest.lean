@@ -19,6 +19,26 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Imagine two trusted recipes that both claim to compute the one correct amount of an unlisted ingredient, yet one marks **about 0.124** and the other **about 0.238** on the dial — and the stated wiggle-room around each number is so tiny that the two ranges never touch, leaving a clear gap between them. This file writes both readings down as official **measurements**, checks that each really sits inside its own claimed range, and then proves with a one-line inequality that the two ranges share no number at all, so at most one recipe can be right.
+confidence: 80
+breaks: The picture loses that γ is a free theoretical constant fixed by entropy-matching (not a measured quantity), and that the left band (Dreyer) is already superseded rather than a co-equal live reading.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="6" y1="58" x2="74" y2="58" stroke="var(--text2)"/>
+  <line x1="14" y1="40" x2="27" y2="40" stroke="var(--amber)"/>
+  <line x1="14" y1="35" x2="14" y2="45" stroke="var(--amber)"/>
+  <line x1="27" y1="35" x2="27" y2="45" stroke="var(--amber)"/>
+  <circle cx="20.5" cy="40" r="2.4" fill="var(--amber)" stroke="var(--amber)"/>
+  <line x1="51" y1="40" x2="66" y2="40" stroke="var(--text2)"/>
+  <line x1="51" y1="35" x2="51" y2="45" stroke="var(--text2)"/>
+  <line x1="66" y1="35" x2="66" y2="45" stroke="var(--text2)"/>
+  <circle cx="58.5" cy="40" r="2.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="30" y1="40" x2="48" y2="40" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="34,36 30,40 34,44" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="44,36 48,40 44,44" stroke="var(--green)" stroke-width="2.4"/>
+</svg>
+-/
 /- @experiment
 - name: immirzi_dreyer_2003
   display_name: "Immirzi-Barbero γ (Dreyer 2003, quasinormal modes, superseded)"

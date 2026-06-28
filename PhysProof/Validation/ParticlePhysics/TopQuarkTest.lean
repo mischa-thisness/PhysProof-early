@@ -57,6 +57,26 @@ contagion: 0
   year: 2024
   lab: "PDG"
 -/
+
+/- PLAIN
+Picture three different laboratories each weighing the same unusually heavy object and writing the result as an exact fraction with a small give-or-take margin. This file records those three weigh-ins (CMS, ATLAS, and the PDG world average) and proves, with no rounding fudge, that their margins line up on a single value, that the object really is heavier than a known lighter one (the W boson), and that any catalog claiming it weighs less than a set threshold must be wrong. It is essentially a tamper-proof receipt for the **top quark** mass — the heaviest known fundamental particle — checked so tightly that a computer agrees the numbers line up. Every statement here is fully verified.
+confidence: 77
+breaks: The error-bar image suggests a statistical combination of measurements, but these are exact rational interval bounds verified by arithmetic; it also drops the Yukawa-near-unity physics and the electroweak-naturalness window.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="58" x2="72" y2="58" stroke="var(--text2)"/>
+  <line x1="54" y1="14" x2="54" y2="58" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="44" y1="20" x2="64" y2="20" stroke="var(--text2)"/>
+  <circle cx="54" cy="20" r="1.8" stroke="var(--text2)"/>
+  <line x1="42" y1="30" x2="66" y2="30" stroke="var(--text2)"/>
+  <circle cx="54" cy="30" r="1.8" stroke="var(--text2)"/>
+  <line x1="46" y1="40" x2="62" y2="40" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="54" cy="40" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="54" cy="58" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="28" cy="58" r="3" stroke="var(--text2)"/>
+  <line x1="9" y1="54" x2="15" y2="62" stroke="var(--red)"/>
+  <line x1="15" y1="54" x2="9" y2="62" stroke="var(--red)"/>
+</svg>
+-/
 # Top Quark Mass Validation
 
 The top quark is the heaviest fundamental particle in the Standard Model, with

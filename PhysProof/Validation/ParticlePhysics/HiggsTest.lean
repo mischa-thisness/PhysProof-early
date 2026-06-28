@@ -49,6 +49,29 @@ contagion: 0
   year: 2024
   lab: "PDG"
 -/
+
+/- PLAIN
+Think of this as a fact-checked lab logbook for the Higgs particle. It records two measured numbers — the particle's weight and a background "electroweak" level called the **VEV** — and proves simple arithmetic facts about them: each falls inside its expected range, the weight is the lighter of the two, and two rival theories get crossed out because their predicted weights miss the recorded one. The neatest entry doesn't take the VEV on faith: it recomputes the VEV from a different measured constant (the Fermi constant) and checks that the asserted number and the derived number agree, like a recipe that verifies one ingredient amount by deriving it from another.
+confidence: 77
+breaks: The logbook image captures the recorded numbers, range checks and cross-derivation but drops the physics meaning — the VEV as the electroweak symmetry-breaking scale and what falsifying technicolor / a fourth generation actually says about nature.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="12" y="10" width="56" height="60" rx="3" stroke="var(--text2)"/>
+  <rect x="33" y="6" width="14" height="6" rx="2" stroke="var(--text2)"/>
+  <line x1="20" y1="24" x2="60" y2="24" stroke="var(--text2)"/>
+  <circle cx="34" cy="24" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="48" cy="24" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="39" y1="22.4" x2="43" y2="22.4" stroke="var(--green)"/>
+  <line x1="39" y1="25.6" x2="43" y2="25.6" stroke="var(--green)"/>
+  <circle cx="22" cy="40" r="2.5" stroke="var(--text2)"/>
+  <polyline points="24,38 36,30 46,26" stroke="var(--green)" stroke-width="2"/>
+  <line x1="20" y1="42" x2="56" y2="42" stroke="var(--text2)"/>
+  <circle cx="31" cy="42" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="31" y1="54" x2="37" y2="60" stroke="var(--red)"/>
+  <line x1="37" y1="54" x2="31" y2="60" stroke="var(--red)"/>
+  <line x1="45" y1="54" x2="51" y2="60" stroke="var(--red)"/>
+  <line x1="51" y1="54" x2="45" y2="60" stroke="var(--red)"/>
+</svg>
+-/
 # Higgs Boson Mass Validation
 
 CERN LHC measurement of the Higgs boson mass, validating the spontaneous

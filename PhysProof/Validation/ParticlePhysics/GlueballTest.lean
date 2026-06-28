@@ -88,6 +88,29 @@ contagion: 0
   year: 2024
   lab: "PDG"
 -/
+
+/- PLAIN
+Think of a reference card that records the measured weights of a family of otherwise-invisible particles — the lightest one being the very thing this whole project is trying to show isn't weightless — and then mechanically double-checks every claim you'd make from that card: that the lightest weight sits genuinely above zero, that the family stacks lightest-to-heaviest with non-overlapping error bars, and that a key ratio falls inside the expected band. The card here is a set of **lattice QCD** glueball masses fed in from outside, and the checker is a proof assistant that won't accept a single comparison unless the arithmetic actually holds.
+confidence: 78
+breaks: The error-bar card shows the file checking relations among already-measured numbers, but hides that nothing here derives or predicts the masses — the physics making 1.71 GeV the mass gap lives in the cited lattice papers.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="9" y="9" width="62" height="62" rx="4" stroke="var(--text2)"/>
+  <line x1="19" y1="20" x2="19" y2="60" stroke="var(--text2)"/>
+  <line x1="19" y1="54" x2="26" y2="54" stroke="var(--green)"/>
+  <polyline points="23,52 26,54 23,56" stroke="var(--green)"/>
+  <line x1="26" y1="54" x2="36" y2="54" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="26" y1="51" x2="26" y2="57" stroke="var(--green)"/>
+  <line x1="36" y1="51" x2="36" y2="57" stroke="var(--green)"/>
+  <circle cx="31" cy="54" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="46" y1="42" x2="54" y2="42" stroke="var(--text2)"/>
+  <circle cx="50" cy="42" r="1.8" stroke="var(--text2)"/>
+  <line x1="56" y1="30" x2="64" y2="30" stroke="var(--text2)"/>
+  <circle cx="60" cy="30" r="1.8" stroke="var(--text2)"/>
+  <polyline points="53,61 57,65 64,55" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="40" y1="3" x2="40" y2="9" stroke="var(--amber)"/>
+  <polyline points="37,6 40,9 43,6" stroke="var(--amber)"/>
+</svg>
+-/
 # Lattice QCD Glueball Mass Spectrum
 
 The glueball spectrum computed from first principles on the lattice. The lightest

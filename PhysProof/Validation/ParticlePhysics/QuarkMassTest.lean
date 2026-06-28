@@ -84,6 +84,25 @@ contagion: 0
   year: 2024
   lab: "PDG"
 -/
+
+/- PLAIN
+Think of a jeweller's reference tray of five standard weights, arranged lightest to heaviest, each stamped with its measured value and the scale's wobble. This file is the certified inspection card for that tray: it doesn't just list the **quark masses**, it formally proves they line up in the right order, that the jump from the light weights to the heavy ones is huge, that two key size-ratios sit inside their expected windows, and that the lightest weight's measured band lands entirely to the right of zero so 'it weighs nothing' is provably ruled out.
+confidence: 72
+breaks: Stamped weights read as literal masses, but these are scheme-dependent (MS-bar) renormalized parameters; and the two ratio-windows are only implied by the weights' relative sizes, not drawn.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="6" y1="62" x2="76" y2="62" stroke="var(--text2)"/>
+  <line x1="7" y1="60" x2="11" y2="64" stroke="var(--red)"/>
+  <line x1="11" y1="60" x2="7" y2="64" stroke="var(--red)"/>
+  <circle cx="20" cy="59" r="3" stroke="var(--green)"/>
+  <circle cx="30" cy="58" r="4" stroke="var(--text2)"/>
+  <circle cx="41" cy="57" r="5" stroke="var(--text2)"/>
+  <circle cx="57" cy="55" r="7" stroke="var(--text2)"/>
+  <circle cx="71" cy="54" r="8" stroke="var(--text2)"/>
+  <line x1="16" y1="66" x2="24" y2="66" stroke="var(--green)"/>
+  <line x1="16" y1="64" x2="16" y2="68" stroke="var(--green)"/>
+  <line x1="24" y1="64" x2="24" y2="68" stroke="var(--green)"/>
+</svg>
+-/
 # Quark Mass Spectrum Validation
 
 PDG 2024 quark masses — the building blocks of QCD. Encodes all five

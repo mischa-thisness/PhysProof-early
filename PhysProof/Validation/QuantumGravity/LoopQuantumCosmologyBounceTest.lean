@@ -69,6 +69,22 @@ strictly below the Planck density). Domain: quantum_gravity, continuing
 session 262's expansion of the under-represented domain.
 -/
 
+/- PLAIN
+Picture the early universe as a ball that falls but never quite touches the floor: instead of crashing all the way down to a single point, the cosmos squeezes to a smallest size and springs back up. The **red floor** is the forbidden maximum (Planck) density; the **green dot** at the bottom of the arc is the densest the universe ever gets — about 40% of that maximum, with an amber gap of clearance left over. This file writes down three measured numbers from that picture — the bounce density, the size of the smallest possible patch of area, and the exact instant of rebound — and a **proof-checker** (the green check) confirms each number lands inside the range physicists predicted, and that the rebound never reaches the forbidden floor.
+confidence: 72
+breaks: The drawing implies the 40% bounce value is derived from first principles, but the file only checks published central values sit inside chosen rational intervals — it does not derive ρ_c from the Barbero-Immirzi parameter.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 14 Q22 48 40 51 Q58 48 66 14" stroke="var(--text2)"/>
+  <line x1="12" y1="63" x2="68" y2="63" stroke="var(--red)" stroke-width="2"/>
+  <line x1="12" y1="60" x2="12" y2="66" stroke="var(--red)"/>
+  <line x1="68" y1="60" x2="68" y2="66" stroke="var(--red)"/>
+  <line x1="40" y1="55" x2="40" y2="61" stroke="var(--amber)"/>
+  <polyline points="37.5,57.5 40,55 42.5,57.5" stroke="var(--amber)"/>
+  <circle cx="40" cy="51" r="3.6" fill="var(--green)" stroke="var(--green)"/>
+  <polyline points="34,22 38,27 46,18" stroke="var(--green)" stroke-width="2"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Ashtekar, Pawlowski & Singh, "Quantum Nature of the Big Bang", Phys. Rev. Lett. 96, 141301 (2006)
   url: https://arxiv.org/abs/gr-qc/0602086

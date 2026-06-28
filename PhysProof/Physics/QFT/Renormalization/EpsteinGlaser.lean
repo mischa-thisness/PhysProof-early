@@ -65,6 +65,25 @@ sd(T) - 4n + 1 derivatives of delta functions at the diagonal.
 * `timeOrderedProduct` -- inductively defined T-products (Bogoliubov construction)
 -/
 
+/- PLAIN
+Imagine a detailed street map with one spot smudged out — the single junction where all the roads cross. You can re-ink that missing crossing so it matches the streets around it, and there may be a few equally valid ways to draw it — a small cluster of choices, and that freedom is exactly the handful of numbers physicists pin down in experiments. This file sets up that "fill in the blank carefully instead of crossing out infinities" picture of **renormalization**, defining when one event can causally reach another (the green link) and how sharp the smudge is.
+confidence: 55
+breaks: The map-smudge image conveys the idea, but the file's renormalization proofs are placeholder stubs (the identity map as its own extension, plus the zero T-product), so the careful re-inking is named and typed, not yet carried out in Lean.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="40" x2="72" y2="40" stroke="var(--text2)"/>
+  <line x1="40" y1="8" x2="40" y2="72" stroke="var(--text2)"/>
+  <line x1="16" y1="16" x2="64" y2="64" stroke="var(--text2)"/>
+  <circle cx="16" cy="62" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="30" cy="52" r="2.4" stroke="var(--green)"/>
+  <line x1="18" y1="60.3" x2="27.8" y2="53.6" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="24.6,52.4 27.8,53.6 26.8,56.8" stroke="var(--green)"/>
+  <circle cx="40" cy="40" r="9" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <circle cx="40" cy="40" r="2.2" fill="var(--amber)" stroke="var(--amber)"/>
+  <circle cx="45" cy="36" r="1.6" stroke="var(--amber)"/>
+  <circle cx="45" cy="44" r="1.6" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Epstein & Glaser 1973
   url: https://doi.org/10.1016/0246-0211(73)90022-4

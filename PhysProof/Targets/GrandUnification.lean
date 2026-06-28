@@ -62,6 +62,28 @@ they formalize what "grand unified proof" means.
 This is the capstone file of PhysProof, asserting that the Yang-Mills mass gap, grand unification, and information-theoretic self-reference cohere as one mathematical framework across three levels: physical unification embeds the Standard Model group into compact simple groups SU(5) and Spin(10); methodological unification quantifies the gap over every CompactSimpleLieGroup G; philosophical unification closes the bootstrap where the verifying Lean kernel is itself a Bekenstein-bounded physical computation. The conditional-form headlines grand_unified_proof_su5, grand_unified_proof_spin10, mass_gap_universality, and grand_unified_bootstrap take the Clay Millennium mass gap as a hypothesis and assemble it with proved facts (anomaly_cancels_su5, the Baez-Huerta commutative diagram, su5_dim, spinor_dim_formula, and — since the s647 audit strengthened the bootstrap's formerly trivial-witness conjuncts 1 and 3 — the genuine it_from_bit detector-correctness theorem and the full SU(3) Wightman mass-gap existential). A bridge suEquiv/suHomeomorph transfers the in-house CompactSimpleLieGroup instance to Mathlib's specialUnitaryGroup, fully proving all fields including noSmallSubgroups and yielding instCompactSimpleSU3/SU5. References: Jaffe & Witten (2000), Georgi & Glashow (1974), Baez & Huerta (2010), Wheeler (1990). Empirically, conjuncts pin down testable structure (anomaly cancellation, the 24 SU(5) gauge bosons, the right-handed-neutrino-filling 16). Status, current: the file is entirely sorry-free. Every theorem, including the four honest _unconditional companions (su5, spin10, mass_gap_universality, bootstrap), closes with a real proof term, discharging the mass-gap conjuncts through yang_mills_existence_and_mass_gap_unconditional. Exactly one local axiom remains, BekensteinVerificationBoundHolds.placeholder, an opaque stand-in for an unformalized Bekenstein verification bound; six declarations carry assert_no_sorry regression guards. Since the s647 audit the Spin(10) anomaly conjunct is the opaque Prop Spin10SpinorAnomalyFreeHolds, carried by the named build-queue axiom Spin10SpinorAnomalyFreeHolds.placeholder declared in AnomalyCancellation.lean — replacing a previous conjunct that was true by construction of a recorded table value and carried no kernel content.
 -/
 
+/- PLAIN
+Think of this file as the **capstone** of a great arch: a single keystone block whose only job is to lock three already-built sections together — that all the forces fit inside one symmetry group, that one theorem covers every such group at once, and that the computer checking the proof is itself a physical object obeying those very laws (the small looping arrow). The keystone is cut to exact measure (the type signatures pin down precisely what 'grand unified proof' means), and most of the joints are genuinely solid, but the one supporting stone underneath — the million-dollar Yang-Mills mass gap — is either assumed as a hypothesis or signed in as a clearly-labelled IOU, never actually quarried (the dashed foundation slab).
+confidence: 72
+breaks: The dashed slab conflates a merely-stated hypothesis with a named-axiom IOU, and a two-legged arch cannot show that its three sections are distinct KINDS of unification (physical / methodological / philosophical).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="68" x2="70" y2="68" stroke="var(--text2)"/>
+  <line x1="14" y1="50" x2="14" y2="68" stroke="var(--text2)"/>
+  <line x1="22" y1="50" x2="22" y2="68" stroke="var(--text2)"/>
+  <line x1="66" y1="50" x2="66" y2="68" stroke="var(--text2)"/>
+  <line x1="58" y1="50" x2="58" y2="68" stroke="var(--text2)"/>
+  <path d="M 14 50 A 26 26 0 0 1 66 50" stroke="var(--text2)"/>
+  <path d="M 22 50 A 18 18 0 0 1 58 50" stroke="var(--text2)"/>
+  <line x1="27" y1="37" x2="22" y2="32" stroke="var(--text2)"/>
+  <line x1="53" y1="37" x2="58" y2="32" stroke="var(--text2)"/>
+  <polygon points="33,25 47,25 45,33 35,33" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M 45 53 A 5 5 0 1 1 40 49" stroke="var(--amber)"/>
+  <line x1="40" y1="49" x2="42.4" y2="49.8" stroke="var(--amber)"/>
+  <line x1="40" y1="49" x2="40.4" y2="46.6" stroke="var(--amber)"/>
+  <rect x="20" y="70" width="40" height="8" stroke="var(--amber)" stroke-dasharray="3 2.5"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Jaffe & Witten (2000); Georgi & Glashow (1974); Baez & Huerta (2010)
   url: https://doi.org/10.1103/physrevlett.37.398

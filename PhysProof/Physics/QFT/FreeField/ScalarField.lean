@@ -128,6 +128,25 @@ The on-shell energy ω_p = √(‖p‖² + m²) has comprehensive proved propert
 - `massShellRestriction` — the mass shell restriction as an L² element
 -/
 
+/- PLAIN
+This file is the rulebook for the simplest imaginable quantum instrument — one that plays a single kind of note and only ever adds or removes whole copies of it. It proves the clean parts: above an empty vacuum, every allowed energy sits on a ladder that starts no lower than a fixed minimum heft m, leaving a forbidden **mass gap** below it that energy can never dip into, and a basic two-note reading equals a tidy overlap count of the input signals. The trickier rules — how the instrument behaves when you move or spin the whole laboratory — are still written down as assumptions to be earned later, so the headline 'gap equals m' result is stated as a recipe that waits on those pieces.
+confidence: 68
+breaks: The discrete level-ticks read as a quantized ladder, but the real spectrum above m is a continuum [m,∞), and the picture cannot show the continuum of momentum states or the line between the proved energy-floor backbone and the still-conditional 'gap equals m' headline.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="24" y1="70" x2="24" y2="12" stroke="var(--text2)"/>
+  <polyline points="20,18 24,12 28,18" stroke="var(--text2)"/>
+  <circle cx="24" cy="66" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="24" y1="46" x2="46" y2="46" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="24" y1="38" x2="42" y2="38" stroke="var(--green)"/>
+  <line x1="24" y1="30" x2="44" y2="30" stroke="var(--green)"/>
+  <line x1="24" y1="22" x2="42" y2="22" stroke="var(--green)"/>
+  <polyline points="16,46 12,46 12,66 16,66" stroke="var(--amber)"/>
+  <polygon points="58,26 63,31 58,36 53,31" stroke="var(--amber)"/>
+  <path d="M 65 21 A 8 8 0 1 1 58 13" stroke="var(--amber)"/>
+  <polyline points="54,14 58,12 59,17" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II
   url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0

@@ -34,6 +34,24 @@ axiom by defining it as the genuine universally-quantified Jacobson statement an
 from that theorem; the only remaining axiom is VerlindeEntropicGravityHolds (no in-house
 proven counterpart — it needs holographic-screen surface integrals absent from Mathlib).
 -/
+
+/- PLAIN
+Imagine a stretchy sheet laid over a plain background grid (the metric), and you only ever test how much it gives along the two special slanted directions where a forward push and a sideways pull exactly cancel — the light-cone diagonals. The proved core here shows that if the sheet never budges along any of those balanced directions (each diagonal reads a clean zero), then it can only be stretching like the plain grid itself, scaled by **one overall number**. That single algebraic fact is what lets you squeeze Einstein's gravity equation out of nothing but heat-and-entropy bookkeeping on tiny horizons. The file calls that step **null-determines-tensor**.
+confidence: 65
+breaks: The X reads as a flat 2D light cone, but the real null set is a 3D cone in 4D Lorentzian spacetime, and the drawing shows only the algebraic core — the assumed Clausius/Unruh/Bekenstein thermodynamic chain (the hypothesis, not a derived fact) is not depicted.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="20" y="20" width="40" height="40" stroke="var(--text2)"/>
+  <line x1="40" y1="20" x2="40" y2="60" stroke="var(--text2)"/>
+  <line x1="20" y1="40" x2="60" y2="40" stroke="var(--text2)"/>
+  <line x1="20" y1="20" x2="60" y2="60" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="60" y1="20" x2="20" y2="60" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="20" cy="20" r="2.8" stroke="var(--green)"/>
+  <circle cx="60" cy="60" r="2.8" stroke="var(--green)"/>
+  <circle cx="60" cy="20" r="2.8" stroke="var(--green)"/>
+  <circle cx="20" cy="60" r="2.8" stroke="var(--green)"/>
+  <circle cx="40" cy="40" r="4" stroke="var(--amber)"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Padmanabhan, Rep. Prog. Phys. 73 (2010) 046901, Section 3.2
   url: https://doi.org/10.1088/0034-4885/73/4/046901

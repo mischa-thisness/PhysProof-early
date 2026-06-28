@@ -74,6 +74,28 @@ contagion: 0
   year: 2018
   lab: "Planck"
 -/
+
+/- PLAIN
+Two independently-built rulers — one read from the cosmic afterglow, one from the local distance ladder — measure the same cosmic stretch rate, yet when you lay both readings with their error bars on one number line, the two green bands never touch. The bracket between them is the proved roughly 4 km/s/Mpc gap, so no single honest H0 can satisfy both. That is exactly the famous **Hubble tension**. This file records the readings as exact values and proves, by plain arithmetic, that the intervals are separated, and also that a universe with no afterglow or a convenient split-the-difference answer would contradict the data.
+confidence: 85
+breaks: The two bands depict only the Hubble-tension disjointness; the file's other proved content (CMB positivity, dark-energy dominance, the two falsification chains) is not shown, and the icons only gesture at the independent CMB-vs-distance-ladder methods.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="6" y1="54" x2="74" y2="54" stroke="var(--text2)"/>
+  <circle cx="23" cy="29" r="3.2" stroke="var(--text2)"/>
+  <polygon points="56,26 59,29 56,32 53,29" stroke="var(--text2)"/>
+  <line x1="16" y1="54" x2="30" y2="54" stroke="var(--green)" stroke-width="2.8"/>
+  <line x1="16" y1="50" x2="16" y2="58" stroke="var(--green)"/>
+  <line x1="30" y1="50" x2="30" y2="58" stroke="var(--green)"/>
+  <circle cx="23" cy="54" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="46" y1="54" x2="66" y2="54" stroke="var(--green)" stroke-width="2.8"/>
+  <line x1="46" y1="50" x2="46" y2="58" stroke="var(--green)"/>
+  <line x1="66" y1="50" x2="66" y2="58" stroke="var(--green)"/>
+  <circle cx="56" cy="54" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="30" y1="44" x2="46" y2="44" stroke="var(--green)"/>
+  <line x1="30" y1="44" x2="30" y2="51" stroke="var(--green)"/>
+  <line x1="46" y1="44" x2="46" y2="51" stroke="var(--green)"/>
+</svg>
+-/
 # CMB and Cosmological Validation
 
 Planck satellite measurements of the cosmic microwave background temperature

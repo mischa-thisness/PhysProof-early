@@ -101,6 +101,23 @@ The self-referential loop closes: BF detects gaps → NNs approximate
 gaps → Lean verifies NNs → Lean's kernel is BF-simulable → BF detects gaps.
 -/
 
+/- PLAIN
+Imagine tracing a smooth curve (the thin neutral line) by connecting a row of dots with straight segments (the bold green path): place the dots close enough and the jagged tracer never strays more than a hair from the true curve. This file proves exactly that, and shows the connect-the-dots tracer is itself a small **neural network** (a ReLU MLP), so such a network can copy any continuous rule to any precision you ask for. The amber box adds the second half: a way to wrap the output in guaranteed worst-case bounds, the start of certifying that an energy gap stays above zero.
+confidence: 75
+breaks: the connect-the-dots picture captures the genuinely-proved approximation and bounding theorems, but omits that the spectral-gap and Yang-Mills gap-detector capstones in this file are conditional-form (they assume their hard content as hypotheses) and close unconditionally only downstream over Mathlib-debt axioms.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 14 56 Q 20 36 30 30 Q 40 24 46 40 Q 52 52 62 22" stroke="var(--text2)"/>
+  <polyline points="14,56 30,30 46,40 62,22" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="14" cy="56" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="30" cy="30" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="46" cy="40" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="62" cy="22" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="54" y="12" width="18" height="20" rx="1.5" stroke="var(--amber)"/>
+  <line x1="47" y1="12" x2="54" y2="12" stroke="var(--amber)"/>
+  <line x1="47" y1="32" x2="54" y2="32" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Targets.DigitalPhysicsBootstrap
 import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration

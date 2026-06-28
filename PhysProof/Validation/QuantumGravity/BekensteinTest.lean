@@ -46,6 +46,24 @@ contagion: 0
   year: 2019
   lab: "EHT"
 -/
+
+/- PLAIN
+A water glass has a maximum it can hold, and a black hole is the one object in the universe that fills its glass to the exact brim, not a drop under. This file does the bookkeeping that proves it: it shows the formula for a black hole's stored information, the **Bekenstein-Hawking entropy** 4*pi*M^2, lands precisely on the theoretical maximum (the rim), with the messy pi factor cancelling cleanly on both sides, and ties that arithmetic to the real measured masses of the black holes at the center of our galaxy (Sgr A*) and galaxy M87.
+confidence: 77
+breaks: The brim-full glass shows exact saturation but hides that the capacity is horizon entropy in Planck units, and the two green dots stand for masses the EHT measured, not an experimental check of the saturation, which is a universal algebraic identity.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="12" r="5.5" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="40" y1="17.5" x2="40" y2="24" stroke="var(--text2)"/>
+  <line x1="23" y1="24" x2="28" y2="62" stroke="var(--text2)"/>
+  <line x1="57" y1="24" x2="52" y2="62" stroke="var(--text2)"/>
+  <line x1="28" y1="62" x2="52" y2="62" stroke="var(--text2)"/>
+  <line x1="22" y1="24" x2="58" y2="24" stroke="var(--text2)"/>
+  <polygon points="24.5,24 55.5,24 52,61 28,61" fill="var(--green)" fill-opacity="0.2" stroke="none"/>
+  <line x1="24" y1="24" x2="56" y2="24" stroke="var(--green)" stroke-width="2.6"/>
+  <circle cx="35" cy="54" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="45" cy="54" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 # Bekenstein Bound Validation: Black Hole Entropy
 
 This file connects the Bekenstein bound from `BekensteinBound.lean` to real astrophysical

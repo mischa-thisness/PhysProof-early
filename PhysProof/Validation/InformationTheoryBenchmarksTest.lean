@@ -19,6 +19,25 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Picture three speed-limit signs posted on three very different roads, plus a radar reading clocked on each; this file is the certificate stamping that every reading sits at or under its posted limit. The three roads are a phone line carrying modem data (reading right near its limit), a single quantum bit carrying classical bits (reading sitting exactly on its limit — saturated), and a satellite handing down a secret key (reading far below). It even sanity-checks the signs themselves: it proves you couldn't post an absurdly low limit, because the measured value already blows past it, so each **TestablePrediction** bound is a real constraint, not an empty gesture.
+confidence: 75
+breaks: The three aligned ceiling ticks read as one generic 'limit', hiding that they are physically distinct (Gaussian-channel capacity, per-qubit Holevo log2 d, QKD secure-key rate) and omitting the log2 d derivation of the qubit bound.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="20" x2="66" y2="20" stroke="var(--text2)"/>
+  <line x1="12" y1="40" x2="66" y2="40" stroke="var(--text2)"/>
+  <line x1="12" y1="60" x2="66" y2="60" stroke="var(--text2)"/>
+  <line x1="60" y1="14" x2="60" y2="26" stroke="var(--text2)"/>
+  <line x1="60" y1="34" x2="60" y2="46" stroke="var(--text2)"/>
+  <line x1="60" y1="54" x2="60" y2="66" stroke="var(--text2)"/>
+  <circle cx="51" cy="20" r="3.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="59" cy="40" r="3.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="18" cy="60" r="3.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="36" y1="34" x2="36" y2="46" stroke="var(--amber)"/>
+  <line x1="32" y1="44" x2="40" y2="36" stroke="var(--amber)"/>
+</svg>
+-/
 /- @experiment
 - name: shannon_hartley_v92
   display_name: "V.92 modem throughput / Shannon-Hartley limit (3 kHz, ~50 dB SNR)"

@@ -43,6 +43,24 @@ unitarity of evaporation -- both are open in physics and would be vacuous
 restatements; the honest deliverable is the cone, now with both inequality
 seeds proved and the full graph realization of the cone left as build-out.
 -/
+
+/- PLAIN
+Imagine sorting objects into groups and charting how 'tangled' each group is; any honest tangledness-chart must obey a rulebook of fairness inequalities. This file shows that two of those rules flow from one tidy overlap-discount principle -- the fencing to enclose two overlapping yards plus their shared patch never beats fencing each yard alone (that principle is called **submodular**) -- and even gives a literal fence-counting model on a graph that obeys it. It then exhibits a special 'everyone-flips-the-same-coin' arrangement that keeps the first two rules but breaks a third rule unique to the kind of tangledness geometry produces, proving that third rule is genuinely extra.
+confidence: 66
+breaks: Fenced yards capture submodularity but lose that these are quantum entanglement entropies and that the broken third rule (monogamy) encodes spacetime geometry via the Ryu-Takayanagi min-cut = max-flow dictionary.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="24" width="34" height="30" rx="3" stroke="var(--green)" stroke-width="2.2"/>
+  <rect x="26" y="38" width="34" height="28" rx="3" stroke="var(--green)" stroke-width="2.2"/>
+  <rect x="26" y="38" width="14" height="16" stroke="var(--amber)" stroke-width="1.6"/>
+  <circle cx="16" cy="34" r="1.8" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="50" cy="57" r="1.8" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="66" cy="16" r="9" stroke="var(--amber)" stroke-width="2"/>
+  <line x1="61" y1="13.5" x2="71" y2="13.5" stroke="var(--amber)"/>
+  <line x1="61" y1="18.5" x2="71" y2="18.5" stroke="var(--amber)"/>
+  <line x1="41" y1="31" x2="48" y2="27" stroke="var(--red)" stroke-width="2.4"/>
+  <line x1="52" y1="25" x2="59" y2="21" stroke="var(--red)" stroke-width="2.4"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Hayden, Headrick, Maloney, "Holographic mutual information is monogamous", Phys. Rev. D 87 (2013) 046003
   url: https://arxiv.org/abs/1107.2940

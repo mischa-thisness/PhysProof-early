@@ -97,6 +97,29 @@ axiom. The millennium-adjacent content -- genuine YM Schwinger functions with ge
 exponential decay -- remains open.
 -/
 
+/- PLAIN
+Imagine building the entire assembly line for a watch, from raw stock through to a ticking finished piece, then running the whole line end to end to prove every station connects. This file does exactly that for the **Euclidean (Osterwalder-Schrader) recipe** that would turn Yang-Mills into a quantum theory with a mass gap, but the part fed through the line is a blank disc with no gears, the trivial empty theory, so the line runs flawlessly while the watch it produces doesn't tick. Every joint in the machinery checks out (the green stations); supplying the real gears, the genuine Yang-Mills measure whose echoes actually fade with distance, is the hard open problem left untouched.
+confidence: 71
+breaks: The watch hides what the stations actually verify (reflection positivity, exponential decay) and blurs the vacuous-S2 closure and the conditional-on-axiom reconstruction into one 'doesn't tick'.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="6" y1="62" x2="74" y2="62" stroke="var(--text2)"/>
+  <circle cx="10" cy="62" r="3" stroke="var(--text2)"/>
+  <circle cx="70" cy="62" r="3" stroke="var(--text2)"/>
+  <circle cx="14" cy="53" r="4" stroke="var(--amber)"/>
+  <line x1="28" y1="43" x2="28" y2="59" stroke="var(--text2)"/>
+  <line x1="42" y1="43" x2="42" y2="59" stroke="var(--text2)"/>
+  <line x1="56" y1="43" x2="56" y2="59" stroke="var(--text2)"/>
+  <circle cx="28" cy="40" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="42" cy="40" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="56" cy="40" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="31" y1="40" x2="39" y2="40" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="45" y1="40" x2="53" y2="40" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="66" cy="50" r="6" stroke="var(--amber)"/>
+  <line x1="66" y1="44" x2="66" y2="41" stroke="var(--amber)"/>
+  <circle cx="66" cy="50" r="1.2" fill="var(--amber)" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: [Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)
   url: https://doi.org/10.1201/9781315275826

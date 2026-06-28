@@ -66,6 +66,26 @@ but did not close the gap.
 * Jaffe & Witten, Clay Millennium Problem Statement — THE target
 -/
 
+/- PLAIN
+Think of a skyscraper's status board: every stage of the build is stacked floor by floor — foundation, frame, wiring — each tagged 'done' (filled in), 'half-built' (just an outline), or 'nobody knows how yet,' with arrows showing which floor must finish before the next can rise. This file is exactly that board for the ten-stage plan to settle the **Yang-Mills mass gap**, and a computer double-checks that the board is internally consistent: ten stages, every arrow points backward, nothing depends on a floor that comes later. The board is honest paperwork, not the building — only the bottom two floors are finished, while the prize flying its flag at the dashed top stays wide open.
+confidence: 80
+breaks: The build metaphor implies the open floors are routine scheduled work, whereas they are an unsolved Clay Millennium Problem with no known method; and the machine check only verifies the board's shape (acyclic, in-range, counts), not the physics it names.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="70" x2="68" y2="70" stroke="var(--text2)" />
+  <rect x="25" y="60" width="30" height="8" fill="var(--green)" stroke="var(--green)" />
+  <rect x="25" y="50" width="30" height="8" fill="var(--green)" stroke="var(--green)" />
+  <rect x="25" y="40" width="30" height="8" stroke="var(--amber)" />
+  <rect x="25" y="30" width="30" height="8" stroke="var(--amber)" />
+  <rect x="25" y="20" width="30" height="8" stroke="var(--red)" stroke-dasharray="3 2.5" />
+  <line x1="40" y1="20" x2="40" y2="9" stroke="var(--red)" />
+  <polygon points="40,9 48,12.5 40,16" stroke="var(--red)" />
+  <line x1="21" y1="30" x2="21" y2="38" stroke="var(--text2)" />
+  <polyline points="18.5,35 21,38.5 23.5,35" stroke="var(--text2)" />
+  <line x1="21" y1="50" x2="21" y2="58" stroke="var(--text2)" />
+  <polyline points="18.5,55 21,58.5 23.5,55" stroke="var(--text2)" />
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Eriksson 2602.0117v2
   url: https://vixra.org/abs/2602.0117v2

@@ -19,6 +19,27 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Imagine a thick stack of photographs that, sitting frozen as one pile, shows no motion whatsoever — but sort the photos by the tiny clock printed in each corner and run them through a film strip, and a movie springs to life. The same picture looks dead-still to someone inside it and like an unfolding film to someone reading the clock from outside; the famous two-photon experiment measured exactly this, and the file just writes its three measured numbers down as exact fractions and machine-checks that each lands inside the window the theory predicts. It even sets a tripwire: a measured 'movie sharpness' below 0.2 would break the whole **Page-Wootters** idea.
+confidence: 70
+breaks: The flip-book is sorted by an ordinary external clock, whereas Page-Wootters insists there is NO absolute time — the motion is purely entanglement-conditional — and the file only range-checks the lab's three numbers, it does not derive the mechanism itself.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="14" width="18" height="13" stroke="var(--text2)"/>
+  <rect x="9" y="17" width="18" height="13" stroke="var(--text2)"/>
+  <rect x="12" y="20" width="18" height="13" stroke="var(--text2)"/>
+  <circle cx="20" cy="54" r="7" stroke="var(--text2)"/>
+  <line x1="20" y1="54" x2="20" y2="49" stroke="var(--text2)"/>
+  <line x1="20" y1="54" x2="24" y2="56" stroke="var(--text2)"/>
+  <line x1="32" y1="26" x2="42" y2="26" stroke="var(--text2)"/>
+  <polyline points="38,23 42,26 38,29" stroke="var(--text2)"/>
+  <rect x="44" y="16" width="32" height="20" stroke="var(--text2)"/>
+  <line x1="54" y1="16" x2="54" y2="36" stroke="var(--text2)"/>
+  <line x1="65" y1="16" x2="65" y2="36" stroke="var(--text2)"/>
+  <polyline points="45,33 49,21 54,33 59,21 65,33 70,21 75,33" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="42,64 52,64 56,70 60,64 76,64" stroke="var(--amber)"/>
+</svg>
+-/
 /- @experiment
 - name: moreva_2014_external_visibility
   display_name: "Moreva 2014 Page-Wootters external-observer visibility"

@@ -63,6 +63,29 @@ intervals. This module makes a fundamentally different epistemic claim from "exp
 matches theory" -- it tests experimental reproducibility itself.
 -/
 
+/- PLAIN
+Imagine three labs each weighing the same bag of flour with their own scales, each reporting a range like "between 2.26 and 2.46 kilos." This file checks, with a machine-verified guarantee, whether two such ranges **overlap** — sharing at least one real value, so the measurements agree (the two green bars meeting at a single shared point) — or sit completely apart with a clean gap between them (a genuine disagreement, or two truly different things, like the amber bars split by a wall). The core helper is literally an **interval-overlap** test, and the file runs it across four real physics datasets: three quantum Bell experiments that should agree, plus the W/Z masses, the running strong coupling, and the glueball spectrum that should stay cleanly separated.
+confidence: 84
+breaks: The flour-scale image captures interval overlap and the shared-point witness, but loses why disjointness is the *desired* result for distinct particles and running coupling rather than a measurement error, and it omits each dataset's physics meaning.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="66" x2="72" y2="66" stroke="var(--text2)"/>
+  <line x1="16" y1="22" x2="46" y2="22" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="16" y1="18" x2="16" y2="26" stroke="var(--green)"/>
+  <line x1="46" y1="18" x2="46" y2="26" stroke="var(--green)"/>
+  <line x1="34" y1="34" x2="62" y2="34" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="34" y1="30" x2="34" y2="38" stroke="var(--green)"/>
+  <line x1="62" y1="30" x2="62" y2="38" stroke="var(--green)"/>
+  <circle cx="40" cy="28" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="12" y1="52" x2="34" y2="52" stroke="var(--amber)" stroke-width="2.4"/>
+  <line x1="12" y1="48" x2="12" y2="56" stroke="var(--amber)"/>
+  <line x1="34" y1="48" x2="34" y2="56" stroke="var(--amber)"/>
+  <line x1="46" y1="52" x2="68" y2="52" stroke="var(--amber)" stroke-width="2.4"/>
+  <line x1="46" y1="48" x2="46" y2="56" stroke="var(--amber)"/>
+  <line x1="68" y1="48" x2="68" y2="56" stroke="var(--amber)"/>
+  <line x1="40" y1="45" x2="40" y2="59" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Taylor, "An Introduction to Error Analysis", University Science Books, 2nd ed. (1997)
   url: https://www.uscibooks.com/taylornb.htm

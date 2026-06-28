@@ -14,6 +14,28 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Every question you can put to a single quantum bit is built from just three basic 'measuring dials', the **Pauli matrices** — drawn here as three dials at the corners of a triangle. This file writes those three little 2x2 grids of numbers down concretely and proves their complete multiplication table by hand: each dial undoes itself when applied twice, and following the green cycle, any two dials in sequence produce the third — with a quarter-turn twist (the amber arrow, standing in for the factor i). No two of them quite commute. These checked rules are the Lego bricks that the Bell/CHSH and Mermin/GHZ quantum-bound results are later snapped together from.
+confidence: 76
+breaks: 'Measuring dials' plus a cyclic triangle lose non-commutativity and the SU(2) double-cover of rotations; the amber quarter-turn only loosely encodes the factor i, and the involutions, Hermiticity and tracelessness are not depicted.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="15" r="7" stroke="var(--green)"/>
+  <line x1="40" y1="15" x2="44" y2="10" stroke="var(--text2)"/>
+  <circle cx="63" cy="59" r="7" stroke="var(--green)"/>
+  <line x1="63" y1="59" x2="67" y2="54" stroke="var(--text2)"/>
+  <circle cx="17" cy="59" r="7" stroke="var(--green)"/>
+  <line x1="17" y1="59" x2="21" y2="54" stroke="var(--text2)"/>
+  <path d="M48 20 Q63 30 62 51" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="59 47 62 52 65 47" stroke="var(--green)" stroke-width="2"/>
+  <path d="M57 64 Q40 73 23 64" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="27 60 22 64 27 68" stroke="var(--green)" stroke-width="2"/>
+  <path d="M18 51 Q17 30 32 20" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="28 21 33 19 33 25" stroke="var(--green)" stroke-width="2"/>
+  <path d="M36 45 A7 7 0 0 1 43 38" stroke="var(--amber)"/>
+  <polyline points="40 37 43 38 44 41" stroke="var(--amber)"/>
+</svg>
+-/
 /-
 # The Pauli matrix algebra
 

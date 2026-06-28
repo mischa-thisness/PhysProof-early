@@ -89,6 +89,29 @@ allow a proof. This is the deepest tension in the project: the general
 problem is undecidable, but specific instances can be resolved.
 -/
 
+/- PLAIN
+Picture a machine that promises to tell you whether a **wallpaper pattern**, tiled out to infinity, ever leaves a permanent step between its two lowest tiles. This file shows you can secretly hide a running computer program -- a loop that may never stop -- inside the pattern's tiling rules, so the step appears exactly when the program never finishes. Since no universal method can foresee whether any program halts, no universal method can foresee whether the **spectral gap** survives either, even though every finite swatch is perfectly checkable.
+confidence: 72
+breaks: The green 'step' is the energy difference between the two lowest quantum states (an eigenvalue property), not a feature actually visible in a wallpaper, and this file axiomatizes the program-to-Hamiltonian encoding drawn as the amber loop.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="6" width="40" height="34" rx="2" stroke="var(--text2)"/>
+  <line x1="19" y1="6" x2="19" y2="40" stroke="var(--text2)"/>
+  <line x1="33" y1="6" x2="33" y2="40" stroke="var(--text2)"/>
+  <line x1="6" y1="17" x2="46" y2="17" stroke="var(--text2)"/>
+  <line x1="6" y1="29" x2="46" y2="29" stroke="var(--text2)"/>
+  <path d="M30 23 A5 5 0 1 1 26 18" stroke="var(--amber)"/>
+  <polyline points="23.5 19, 26 18, 27 20.5" stroke="var(--amber)"/>
+  <circle cx="51" cy="23" r="1.3" stroke="var(--text2)"/>
+  <circle cx="56" cy="23" r="1.3" stroke="var(--text2)"/>
+  <line x1="14" y1="54" x2="50" y2="54" stroke="var(--green)"/>
+  <line x1="14" y1="66" x2="50" y2="66" stroke="var(--green)"/>
+  <line x1="20" y1="54" x2="20" y2="66" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="42" cy="60" r="6" stroke="var(--text2)"/>
+  <line x1="46.2" y1="64.2" x2="51" y2="69" stroke="var(--text2)"/>
+  <line x1="38" y1="64" x2="46" y2="56" stroke="var(--red)" stroke-width="2"/>
+</svg>
+-/
+
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Foundations.ItFromBit.TuringComplete
 import PhysProof.Foundations.ItFromBit.ItFromBit

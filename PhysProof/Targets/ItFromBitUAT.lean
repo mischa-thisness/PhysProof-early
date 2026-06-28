@@ -107,6 +107,23 @@ library: continuous physics (mass gaps, Hubble constants, any computable
 observable) is universally approximable by finite digital programs.
 -/
 
+/- PLAIN
+Imagine you can match any smoothly hand-drawn curve as closely as you like by gluing together enough short straight folds, and that the entire folded shape is captured by a short list of numbers plus a fixed recipe for assembling them. This file proves exactly that for physics readouts: any continuous measurement over a fixed range is, to whatever accuracy you demand, reproduced by such a finite numerical kit — a **DigitalEncoding** — run through one deterministic decode step. The tiny leftover gap between the smooth quantity and its folded copy can be pushed below any tolerance you name. So a continuous quantity like a mass gap or the Hubble constant is, at any chosen precision, nothing more than a finite string of numbers fed through a recipe.
+confidence: 77
+breaks: The green markers are genuine real-valued weights (only a literal bit-string once a precision is fixed) and the folds are specifically ONE affine-ReLU-affine layer; a static gap-at-one-point cannot show the sup-norm density holding for every continuous observable at once.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 10 46 C 22 16 30 16 40 36 C 48 50 58 24 72 30" stroke="var(--text2)"/>
+  <polyline points="10,46 18,26 26,18 34,24 40,36 46,46 52,38 60,26 68,28 72,30" stroke="var(--green)" stroke-width="2.2"/>
+  <rect x="24.4" y="16.4" width="3.2" height="3.2" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="38.4" y="34.4" width="3.2" height="3.2" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="50.4" y="36.4" width="3.2" height="3.2" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="58.4" y="24.4" width="3.2" height="3.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="46" y1="40" x2="46" y2="46" stroke="var(--amber)"/>
+  <line x1="44" y1="40" x2="48" y2="40" stroke="var(--amber)"/>
+  <line x1="44" y1="46" x2="48" y2="46" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Wheeler 1990
   url: https://philpapers.org/rec/WHEIFB

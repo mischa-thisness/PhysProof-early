@@ -73,6 +73,30 @@ non-perturbatively. [Balaban's 14 papers](https://en.wikipedia.org/wiki/Lattice_
 (1984-1989) made the most progress toward this goal.
 -/
 
+/- PLAIN
+Imagine chopping space and time into a fine grid of dots, then describing one 'tick' of time as a stamping rule — a **transfer matrix** — that re-prints the pattern of fields slightly fainter each tick. This file builds that grid, checks the stamping rule is well-behaved (it never amplifies, only fades), and proves the arithmetic that if the second-faintest pattern fades strictly faster than the brightest, there is a smallest non-zero 'energy' — the mass gap, drawn here as the green rung-gap between two fade-rates. What it does not do is prove that this fading-gap survives once the grid is made infinitely fine; that millennium-prize step is written in as an assumption (the dashed arrow), not earned.
+confidence: 72
+breaks: The fading-stamp picture drops the L²/Haar-integral operator structure of the real transfer matrix and visually treats the never-amplify and continuum-survival steps as settled when they are carried by an axiom and conditional-form hypotheses.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="8" x2="24" y2="8" stroke="var(--text2)"/>
+  <line x1="8" y1="16" x2="24" y2="16" stroke="var(--text2)"/>
+  <line x1="8" y1="24" x2="24" y2="24" stroke="var(--text2)"/>
+  <line x1="8" y1="8" x2="8" y2="24" stroke="var(--text2)"/>
+  <line x1="16" y1="8" x2="16" y2="24" stroke="var(--text2)"/>
+  <line x1="24" y1="8" x2="24" y2="24" stroke="var(--text2)"/>
+  <line x1="34" y1="26" x2="34" y2="10" stroke="var(--text2)"/>
+  <line x1="42" y1="26" x2="42" y2="15" stroke="var(--text2)"/>
+  <line x1="50" y1="26" x2="50" y2="20" stroke="var(--text2)"/>
+  <line x1="8" y1="38" x2="56" y2="38" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <polyline points="51,34 56,38 51,42" stroke="var(--amber)"/>
+  <line x1="44" y1="66" x2="74" y2="66" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="44" y1="50" x2="74" y2="50" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="59" y1="52" x2="59" y2="64" stroke="var(--green)"/>
+  <polyline points="56,55 59,52 62,55" stroke="var(--green)"/>
+  <polyline points="56,61 59,64 62,61" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Wilson, Confinement of quarks, Phys. Rev. D 10 (1974)
   url: https://doi.org/10.1103/PhysRevD.10.2445

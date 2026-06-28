@@ -61,6 +61,29 @@ contagion: 0
   year: 2010
   lab: "Egan-Lineweaver"
 -/
+
+/- PLAIN
+Picture a library so vast that the number of different books it could ever shelve towers over every book that has actually been printed. This file writes down three measured numbers — how big the universe's full **de Sitter entropy** ('could-hold' shelf capacity) is, how cold its horizon is, and how much stuff we can actually see — checks each one falls inside its allowed range, proves the 'could-hold' number dwarfs the 'actually-printed' one, and then re-computes that towering number straight from a physics formula instead of just trusting the figure someone typed in.
+confidence: 67
+breaks: Bar heights flatten that these are log10 exponents (real gap ~18 orders of magnitude, and one scale is negative), and the picture drops the cyclic-universe and Boltzmann-Brain physics that motivates the comparison.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="70" x2="50" y2="70" stroke="var(--text2)"/>
+  <rect x="12" y="12" width="14" height="58" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="12" y1="31" x2="26" y2="31" stroke="var(--green)" stroke-width="1.1"/>
+  <line x1="12" y1="50" x2="26" y2="50" stroke="var(--green)" stroke-width="1.1"/>
+  <line x1="15" y1="7" x2="23" y2="7" stroke="var(--green)"/>
+  <circle cx="19" cy="4" r="1.3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="19" cy="10" r="1.3" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="34" y="54" width="12" height="16" stroke="var(--text2)"/>
+  <line x1="34" y1="62" x2="46" y2="62" stroke="var(--text2)" stroke-width="1.1"/>
+  <line x1="58" y1="19" x2="75" y2="19" stroke="var(--text2)"/>
+  <circle cx="66" cy="19" r="1.7" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="58" y1="40" x2="75" y2="40" stroke="var(--text2)"/>
+  <circle cx="70" cy="40" r="1.7" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="58" y1="61" x2="75" y2="61" stroke="var(--text2)"/>
+  <circle cx="61" cy="61" r="1.7" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 # Quantum Cyclic Universe Validation
 
 Empirical grounding for the Carroll-Diachenko-Dulani (2026) finite-dimensional quantum

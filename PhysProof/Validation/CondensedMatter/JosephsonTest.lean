@@ -71,6 +71,27 @@ contagion: 0
   year: 1963
   lab: "Arthur D. Little"
 -/
+
+/- PLAIN
+Think of a perfectly reliable converter that turns a voltage into a frequency at one fixed rate with no hidden fees — the **Josephson constant** K_J = 2e/h. Picture that rate as one tall reference line, with four lab readings taken across sixty years drawn as stacked horizontal error bars: every bar straddles the same line, and the modern exact value (the green dot now stamped as the official definition of the volt) lands right on it. Meanwhile any "no conversion happens" theory — rate exactly zero — sits far off to the side, outside every measured window. It is careful bookkeeping confirming the old hand-measured rate still brackets today's defined constant.
+confidence: 74
+breaks: The error-bar bookkeeping image captures the interval consistency and the zero-falsifier, but not that the rate is a macroscopic quantum effect (Cooper-pair tunneling, flux and phase winding) nor the CODATA-derived witness-depth upgrades the file also checks.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="54" y1="12" x2="54" y2="64" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="46" y1="20" x2="62" y2="20" stroke="var(--text2)"/>
+  <line x1="46" y1="17" x2="46" y2="23" stroke="var(--text2)"/>
+  <line x1="62" y1="17" x2="62" y2="23" stroke="var(--text2)"/>
+  <line x1="44" y1="32" x2="64" y2="32" stroke="var(--text2)"/>
+  <line x1="44" y1="29" x2="44" y2="35" stroke="var(--text2)"/>
+  <line x1="64" y1="29" x2="64" y2="35" stroke="var(--text2)"/>
+  <line x1="47" y1="44" x2="61" y2="44" stroke="var(--text2)"/>
+  <line x1="47" y1="41" x2="47" y2="47" stroke="var(--text2)"/>
+  <line x1="61" y1="41" x2="61" y2="47" stroke="var(--text2)"/>
+  <circle cx="54" cy="55" r="3.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="13" cy="38" r="5" stroke="var(--red)"/>
+  <line x1="9.5" y1="41.5" x2="16.5" y2="34.5" stroke="var(--red)"/>
+</svg>
+-/
 # Josephson Effect Validation
 
 The AC Josephson effect: Cooper pairs tunneling across a superconductor-

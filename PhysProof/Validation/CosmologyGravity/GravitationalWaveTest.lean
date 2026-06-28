@@ -127,6 +127,23 @@ contagion: 0
   year: 2025
   lab: "LIGO"
 -/
+
+/- PLAIN
+Picture weighing two lumps of clay — 36 and 29 grams — pressing them together, then weighing the result at 62 grams: three grams went missing as a puff that drifted off. This file is a notarized **ledger** that records exactly those before-and-after weights from real black-hole collisions LIGO heard — two holes spiralling into one — then checks the books balance within the scale's stated error margin, that the missing weight is genuinely positive, and that the 'puff' (gravitational waves) raced off at exactly light speed. It is careful bookkeeping confirming the numbers hang together, not a derivation of why gravity works.
+confidence: 76
+breaks: The merging-lumps drawing shows the conservation balance but not that the file only checks published LIGO numbers overlap their GR error bands — it derives neither general relativity, light-speed propagation, nor the Poincare-invariance link it merely annotates.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="14" cy="26" r="6" stroke="var(--text2)"/>
+  <circle cx="14" cy="46" r="5" stroke="var(--text2)"/>
+  <line x1="20" y1="28" x2="30" y2="34" stroke="var(--text2)"/>
+  <line x1="18" y1="45" x2="30" y2="42" stroke="var(--text2)"/>
+  <circle cx="40" cy="38" r="11" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M 54 30 A 8 8 0 0 1 54 46" stroke="var(--green)"/>
+  <path d="M 58 26 A 12 12 0 0 1 58 50" stroke="var(--green)"/>
+  <path d="M 62 22 A 16 16 0 0 1 62 54" stroke="var(--green)"/>
+  <circle cx="60" cy="14" r="2.6" fill="var(--amber)" stroke="var(--amber)"/>
+</svg>
+-/
 # Gravitational Wave Validation
 
 LIGO/Virgo observations confirming gravitational wave propagation at the speed

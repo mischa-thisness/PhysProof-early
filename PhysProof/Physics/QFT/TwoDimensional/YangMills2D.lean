@@ -90,6 +90,25 @@ exact solvability means the mass gap can be proved strictly positive without any
 sorry, benchmarking the general 4D proof strategy.
 -/
 
+/- PLAIN
+Imagine a staircase where the ground floor is the empty, restful state of the field and every higher step is a possible excitation. The key fact, proved here exactly, is that the very first step up is never a gentle ramp: there is always a **fixed minimum height** you must climb to leave the ground floor, and that height is the **mass gap**, equal to the coupling strength squared (times N/2 for the larger groups). The file also adds up infinitely many fainter and fainter higher steps and shows the total stays finite, approaching a ceiling.
+confidence: 70
+breaks: The staircase steps shrink to evoke the convergent eigenvalue echoes, but the real energy levels (Casimir j(j+1)) actually grow with each excitation and are labeled by irreducible representations the image omits.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="10,66 26,66 26,50 40,50 40,41 52,41 52,35 62,35 62,31 70,31 70,29 76,29" stroke="var(--text2)"/>
+  <circle cx="14" cy="66" r="2.6" stroke="var(--text2)"/>
+  <line x1="21" y1="66" x2="21" y2="50" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="21" y1="50" x2="24" y2="50" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="21" y1="66" x2="24" y2="66" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="26" cy="50" r="2.8" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="41" r="2.2" stroke="var(--text2)"/>
+  <circle cx="52" cy="35" r="1.8" stroke="var(--text2)"/>
+  <circle cx="62" cy="31" r="1.5" stroke="var(--text2)"/>
+  <circle cx="70" cy="29" r="1.2" stroke="var(--text2)"/>
+  <line x1="64" y1="27" x2="78" y2="27" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 # Enrichment metadata audit (session 647): the previous auto-enrichment had
 # attached wrong scholarly metadata to several keys below (a lithium-ion

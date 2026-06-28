@@ -19,6 +19,25 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Imagine a coin hidden under one of two cups: if a friend whispers which cup it is under, that single bit of knowledge lets you cash in a prize from the game — but never more than a fixed jackpot. This file records two real lab experiments (a jiggling microscopic bead and a single electron) that each turned their tip into roughly 40% of that maximum, alongside the textbook jackpot value itself, and checks by exact arithmetic that nobody walked away with more than the rules of this **Szilard engine** allow.
+confidence: 70
+breaks: The green ceiling reads as a proved rule, but the file only checks the measured numbers fall under the cited Szilard bound and that the bound equals ln 2 — the Sagawa-Ueda inequality itself is an imported premise, not derived here.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 39 Q12 35 16 39" stroke="var(--text2)"/>
+  <path d="M11 35 Q14 32 17 35" stroke="var(--text2)"/>
+  <path d="M9 47 L11 60 L21 60 L23 47" stroke="var(--text2)"/>
+  <path d="M26 47 L28 60 L38 60 L40 47" stroke="var(--text2)"/>
+  <circle cx="33" cy="55" r="2.6" fill="var(--text2)" stroke="var(--text2)"/>
+  <polyline points="41,53 48,53" stroke="var(--text2)"/>
+  <path d="M45 50 L48 53 L45 56" stroke="var(--text2)"/>
+  <line x1="42" y1="16" x2="72" y2="16" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="42" y1="66" x2="72" y2="66" stroke="var(--text2)"/>
+  <line x1="52" y1="66" x2="52" y2="47" stroke="var(--amber)" stroke-width="4"/>
+  <line x1="63" y1="66" x2="63" y2="45" stroke="var(--amber)" stroke-width="4"/>
+</svg>
+-/
 /- @experiment
 - name: toyabe_info_engine_work_ratio
   display_name: "Toyabe info-to-energy (colloidal Brownian particle, W/kT)"

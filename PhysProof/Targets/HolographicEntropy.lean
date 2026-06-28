@@ -28,6 +28,23 @@ All three point to the same conclusion: bulk spacetime geometry is redundant and
 reconstructed from boundary data. The file proves RT non-negativity and subadditivity
 from the definitions and states the deeper results as typed placeholders.
 -/
+
+/- PLAIN
+Imagine deciding how much you could ever know about a sealed room by running a ruler along its walls instead of sampling the air inside -- the **Ryu-Takayanagi** rule sets that 'wall-area number' equal to the boundary area divided by a fixed constant. This file proves two bookkeeping facts about that number: it can never be negative, and the number for two rooms knocked together is never bigger than the two rooms' numbers added up. The famous claim that the walls really do cap everything inside -- that the interior (the faint dashed echo) is just a redundant copy of its surface -- is written down here as a clearly labeled placeholder, not yet established.
+confidence: 70
+breaks: The ruler nods at non-negativity but does not show subadditivity, and the single dashed echo collapses four distinct still-open results (Bousso, Casini, holographic principle, ER=EPR) that live only as opaque-axiom placeholders, not proofs.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="16" y="20" width="48" height="44" rx="2" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="16" y1="14" x2="64" y2="14" stroke="var(--green)"/>
+  <line x1="22" y1="11" x2="22" y2="17" stroke="var(--green)"/>
+  <line x1="34" y1="11" x2="34" y2="17" stroke="var(--green)"/>
+  <line x1="46" y1="11" x2="46" y2="17" stroke="var(--green)"/>
+  <line x1="58" y1="11" x2="58" y2="17" stroke="var(--green)"/>
+  <rect x="30" y="36" width="20" height="18" rx="2" stroke="var(--amber)" stroke-dasharray="3 2.5"/>
+  <line x1="26" y1="20" x2="32" y2="36" stroke="var(--amber)" stroke-dasharray="3 2.5"/>
+  <line x1="54" y1="20" x2="48" y2="36" stroke="var(--amber)" stroke-dasharray="3 2.5"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Ryu, Takayanagi, "Holographic Derivation of Entanglement Entropy from the anti-de Sitter Space/Conformal Field Theory Correspondence", Phys. Rev. Lett. 96 (2006) 181602
   url: https://arxiv.org/abs/hep-th/0603001

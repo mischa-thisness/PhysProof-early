@@ -60,6 +60,27 @@ contagion: 0
   year: 2004
   lab: "PhysProof (LQG literature value)"
 -/
+
+/- PLAIN
+Loop quantum gravity says a surface's area can't shrink smoothly down to nothing — it comes in smallest indivisible patches, like a wall you can only build from bricks of one fixed minimum size. This file pins down that smallest brick (the spin-1/2 thread, whose **area quantum** factor works out to exactly 3/4 sitting under a square root) and records the calibration dial γ ≈ 0.2375 that black-hole accounting forces, then double-checks that every one of these numbers still agrees with the formal definitions they were copied from.
+confidence: 70
+breaks: Identical green bricks hide that a real area is a sum of √(j(j+2)/4) over edges of different spins, and the amber γ dial is a transcendental free parameter, not a literal knob reading.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="12" width="38" height="40" stroke="var(--text2)"/>
+  <line x1="8" y1="22" x2="46" y2="22" stroke="var(--text2)"/>
+  <line x1="8" y1="32" x2="46" y2="32" stroke="var(--text2)"/>
+  <line x1="8" y1="42" x2="46" y2="42" stroke="var(--text2)"/>
+  <line x1="20" y1="12" x2="20" y2="22" stroke="var(--text2)"/>
+  <line x1="33" y1="12" x2="33" y2="22" stroke="var(--text2)"/>
+  <line x1="27" y1="22" x2="27" y2="32" stroke="var(--text2)"/>
+  <line x1="33" y1="42" x2="33" y2="52" stroke="var(--text2)"/>
+  <rect x="9" y="43" width="11" height="8" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="64" cy="36" r="11" stroke="var(--amber)"/>
+  <line x1="64" y1="36" x2="57" y2="42" stroke="var(--amber)" stroke-width="2.4"/>
+  <circle cx="64" cy="36" r="1.6" fill="var(--amber)" stroke="var(--amber)"/>
+  <line x1="64" y1="25" x2="64" y2="28" stroke="var(--amber)"/>
+</svg>
+-/
 # LQG Spin Network — Area Quantization Self-Measurement
 
 Three decidable self-measurements exposing the minimal-spin content of

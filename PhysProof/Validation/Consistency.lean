@@ -56,6 +56,22 @@ which all 25+ experimental validation files in PhysProof build their theory-vs-e
 comparisons.
 -/
 
+/- PLAIN
+Picture a tape measure reading '2 cm, give or take 1', which really stakes out the band from 1 to 3, and a manufacturer's spec saying the part must fall between 0 and 5. This file's **consistentWith** predicate is the precise statement that your whole give-or-take band sits inside the allowed window (the green bar nested in the outer frame), and it shows that checking this needs only two comparisons of endpoints (the inward chevrons). A companion notion catches the opposite case, when two readings' bands don't overlap at all (the two bars with a gap below), so no single true value could satisfy both.
+confidence: 89
+breaks: the band-in-window image conveys interval containment but hides that the bounds are real-number sets and that the reduction to two inequalities is a Mathlib closed-interval lemma, not arithmetic intuition.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="14" width="64" height="16" rx="2.5" stroke="var(--text2)"/>
+  <rect x="26" y="18" width="28" height="8" rx="1.5" fill="var(--green)" stroke="var(--green)"/>
+  <polyline points="14,19 18,22 14,25" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="66,19 62,22 66,25" stroke="var(--green)" stroke-width="2"/>
+  <rect x="8" y="54" width="24" height="9" rx="1.5" stroke="var(--amber)"/>
+  <rect x="48" y="54" width="24" height="9" rx="1.5" stroke="var(--amber)"/>
+  <polyline points="39,55 36,58.5 39,62" stroke="var(--amber)" stroke-width="2"/>
+  <polyline points="41,55 44,58.5 41,62" stroke="var(--amber)" stroke-width="2"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Taylor, "An Introduction to Error Analysis", University Science Books, 2nd ed. (1997)
   url: https://www.uscibooks.com/taylornb.htm

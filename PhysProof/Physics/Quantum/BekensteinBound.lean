@@ -82,6 +82,24 @@ it is a mathematical consequence of quantum mechanics.
 - Bousso, R. (1999). "A Covariant Entropy Conjecture." JHEP 07: 004.
 -/
 
+/- PLAIN
+The **Bekenstein bound** is like the ceiling clearance printed on a storage unit telling you the absolute most you could ever cram inside: the green ceiling sits above the floor whenever you've rented any real space (it is always more than nothing), and it slopes upward as the room grows bigger or you pour in more energy. This file nails down that the ceiling formula 2πRE is positive and rises smoothly with size and energy, and it wires the abstract 'list of energy levels' to that ceiling. It is honest, though, that it has only checked the ceiling's shape — the boxes stacked inside are drawn in amber because it has not yet proved that any particular pile of stuff actually fits under the cap.
+confidence: 70
+breaks: The single rising ceiling conflates the two independent growth axes (radius R and energy E), and like any storage image it can suggest the file enforces the fit on real contents when the binding inequality n ≤ 2πRE is only defined, never proved for any instance.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="62" x2="68" y2="62" stroke="var(--text2)"/>
+  <line x1="12" y1="62" x2="12" y2="44" stroke="var(--text2)"/>
+  <line x1="68" y1="62" x2="68" y2="30" stroke="var(--text2)"/>
+  <line x1="12" y1="44" x2="68" y2="30" stroke="var(--green)" stroke-width="2.6"/>
+  <polyline points="52,28 66,14" stroke="var(--green)"/>
+  <line x1="66" y1="14" x2="60.5" y2="15.5" stroke="var(--green)"/>
+  <line x1="66" y1="14" x2="64.5" y2="19.5" stroke="var(--green)"/>
+  <rect x="18" y="52" width="9" height="10" stroke="var(--amber)"/>
+  <rect x="30" y="54" width="9" height="8" stroke="var(--amber)"/>
+  <rect x="42" y="50" width="9" height="12" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 # Enrichment metadata audit (session 647): the previous auto-enrichment had
 # attached wrong scholarly metadata to several keys below (an econometrics

@@ -31,6 +31,29 @@ builds the four observables as Kronecker products of the Pauli matrices and prov
 the operator identity directly, the algebraic all-versus-nothing core of the GHZ
 theorem on concrete matrices.
 -/
+
+/- PLAIN
+Imagine three sealed boxes, each with a dial that can read +1 or −1, and a fixed recipe that multiplies the three readings and checks them against a fourth box. If every box had secretly decided its answers in advance, the arithmetic would always settle on the **plus** sign. This file proves, written as matrices (the **Mermin-GHZ identity**), that the quantum rule lands on exactly the opposite — **minus** — sign, and that the gap between the everyday 'pre-decided' ceiling and the quantum maximum is precisely a factor of two.
+confidence: 74
+breaks: The dial picture cannot show why the quantum observables have no joint hidden values (their noncommutativity), nor that 4 is the exact operator-norm maximum over all states, not only the GHZ one.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="7" width="15" height="13" stroke="var(--text2)"/>
+  <rect x="33" y="7" width="15" height="13" stroke="var(--text2)"/>
+  <rect x="60" y="7" width="15" height="13" stroke="var(--text2)"/>
+  <line x1="13.5" y1="17" x2="16.5" y2="10" stroke="var(--text2)"/>
+  <line x1="40.5" y1="17" x2="37.5" y2="10" stroke="var(--text2)"/>
+  <line x1="67.5" y1="17" x2="70.5" y2="10" stroke="var(--text2)"/>
+  <line x1="13.5" y1="20" x2="39" y2="37" stroke="var(--text2)"/>
+  <line x1="40.5" y1="20" x2="40" y2="37" stroke="var(--text2)"/>
+  <line x1="67.5" y1="20" x2="41" y2="37" stroke="var(--text2)"/>
+  <circle cx="40" cy="40" r="3.6" stroke="var(--text2)"/>
+  <line x1="37.5" y1="42.5" x2="22" y2="54" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="12" y1="62" x2="30" y2="62" stroke="var(--green)" stroke-width="2.8"/>
+  <line x1="42.5" y1="42.5" x2="58" y2="54" stroke="var(--red)"/>
+  <line x1="52" y1="63" x2="68" y2="63" stroke="var(--red)"/>
+  <line x1="60" y1="55" x2="60" y2="71" stroke="var(--red)"/>
+</svg>
+-/
 import PhysProof.Physics.Quantum.Pauli
 import PhysProof.Physics.Quantum.TsirelsonBound
 import Mathlib.LinearAlgebra.Matrix.Kronecker

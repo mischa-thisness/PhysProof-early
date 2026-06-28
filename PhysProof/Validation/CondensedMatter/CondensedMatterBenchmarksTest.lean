@@ -18,6 +18,24 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Think of a standards vault holding certified reference plates. Two of them -- the Josephson and von Klitzing constants -- were officially declared exact in 2019 (the two sealed green plates up top), so 'checking' them against their band just confirms the number already stamped on the side. The third, the **BCS gap ratio**, is a real spot-check on a number line: ordinary superconductors like tin land inside a labeled tolerance window (the green point inside the brackets), while an oddball high-temperature material reading near 6 falls outside it (the red point, crossed out), and the file proves that mismatch.
+confidence: 78
+breaks: The number-line image captures the bookkeeping faithfully -- a value sitting inside or outside a declared interval -- but loses the physics, since the file only encodes rational inequalities, not why K_J equals 2e/h, what a superconducting gap is, or why cuprates exceed the BCS band.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="19" y="11" width="12" height="9" rx="1.5" stroke="var(--green)"/>
+  <rect x="37" y="11" width="12" height="9" rx="1.5" stroke="var(--green)"/>
+  <circle cx="25" cy="15.5" r="1.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="43" cy="15.5" r="1.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="8" y1="50" x2="74" y2="50" stroke="var(--text2)"/>
+  <polyline points="31,41 25,41 25,59 31,59" stroke="var(--green)"/>
+  <polyline points="39,41 45,41 45,59 39,59" stroke="var(--green)"/>
+  <circle cx="35" cy="50" r="3.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="63" cy="50" r="4" stroke="var(--red)"/>
+  <line x1="60.2" y1="52.8" x2="65.8" y2="47.2" stroke="var(--red)"/>
+</svg>
+-/
 /- @experiment
 - name: josephson_constant_KJ_2019
   display_name: "Josephson constant K_J (2019 SI definition, exact)"

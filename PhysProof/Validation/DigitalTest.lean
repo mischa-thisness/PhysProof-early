@@ -44,6 +44,26 @@ links:
   year: 2016
   lab: "Fermilab"
 -/
+
+/- PLAIN
+Think of two lab readings pinned to a corkboard. The first is the official ruler-mark for the smallest meaningful length (the **Planck length**): the file checks that this mark falls inside the expected slot on the wall — a real pass. The second is a sensitive detector's report that it heard no "static" from a supposedly grainy spacetime. The file is upfront that this no-static check is really just confirming the detector read zero against its own zero — a loop that closes on itself, more a calibration than a contest.
+confidence: 80
+breaks: the self-loop and corkboard convey the genuine-pass vs self-referential-calibration split but lose what the Holometer physically is (paired 40 m interferometers probing Planck-scale holographic shear noise) and the It-from-Bit motivation.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="10" width="64" height="58" rx="3" stroke="var(--text2)"/>
+  <circle cx="28" cy="10" r="1.8" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="52" cy="10" r="1.8" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="16" y1="28" x2="64" y2="28" stroke="var(--text2)"/>
+  <line x1="32" y1="22" x2="32" y2="34" stroke="var(--text2)"/>
+  <line x1="52" y1="22" x2="52" y2="34" stroke="var(--text2)"/>
+  <circle cx="42" cy="28" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="20" y1="52" x2="60" y2="52" stroke="var(--amber)"/>
+  <line x1="20" y1="47" x2="20" y2="57" stroke="var(--amber)"/>
+  <line x1="60" y1="47" x2="60" y2="57" stroke="var(--amber)"/>
+  <circle cx="40" cy="52" r="2.6" fill="var(--amber)" stroke="var(--amber)"/>
+  <path d="M60 57 C 63 66, 17 66, 20 57" stroke="var(--amber)"/>
+</svg>
+-/
 # Digital Physics & Spacetime Noise Validation
 
 ## Main definitions

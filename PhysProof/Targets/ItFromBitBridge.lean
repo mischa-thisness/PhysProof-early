@@ -86,6 +86,29 @@ and Q-reverse is fundamental: embedding (N -> R) is easier than approximation
 This bridge is the formal content of "physics emerges from information."
 -/
 
+/- PLAIN
+Imagine checking whether an empty 'no-go' band of heights sits just above the floor of a staircase. A **coarse ruler** marked only at whole numbers can confirm the band looks clear at its marks but may step right over something hiding between them; a **fine ruler** with marks packed everywhere (the rational numbers) can pin down whether anything truly sits in the band. This file proves both halves of that intuition for the **mass gap** of a quantum operator: a genuinely empty band forces every coarse reading to show it, and enough agreeing fine readings force the band to be genuinely empty.
+confidence: 70
+breaks: Rulers omit the projection-valued spectral measure actually being read, and that the reverse (fine-ruler) direction leans on one explicit documented axiom rather than a full proof.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="28" y1="62" x2="52" y2="62" stroke="var(--text2)"/>
+  <line x1="28" y1="42" x2="52" y2="42" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="40" cy="62" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="34" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="14" y1="16" x2="14" y2="64" stroke="var(--text2)"/>
+  <line x1="8" y1="62" x2="14" y2="62" stroke="var(--text2)"/>
+  <line x1="8" y1="38" x2="14" y2="38" stroke="var(--text2)"/>
+  <line x1="8" y1="18" x2="14" y2="18" stroke="var(--text2)"/>
+  <line x1="66" y1="16" x2="66" y2="64" stroke="var(--amber)"/>
+  <line x1="66" y1="61" x2="71" y2="61" stroke="var(--amber)"/>
+  <line x1="66" y1="55" x2="71" y2="55" stroke="var(--amber)"/>
+  <line x1="66" y1="49" x2="71" y2="49" stroke="var(--amber)"/>
+  <line x1="66" y1="43" x2="71" y2="43" stroke="var(--amber)"/>
+  <line x1="66" y1="33" x2="71" y2="33" stroke="var(--amber)"/>
+  <line x1="66" y1="23" x2="71" y2="23" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Reed & Simon Vol I, Thm VII.2 (spectrum = support of spectral measure)
   url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0

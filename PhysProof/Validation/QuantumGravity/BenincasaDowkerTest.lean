@@ -73,6 +73,28 @@ contagion: 0
   year: 2026
   lab: "PhysProof (causal-set self-measurement)"
 -/
+
+/- PLAIN
+Imagine a published reference table giving the exact whole-number 'assembly rules' (2, -8, 8) for a shape built from dots linked by before-and-after arrows, plus the fact that the smallest such shape comes out to a size of 6. This file copies those four numbers into a tidy logbook, stamps each with a comfortable 'should land between here and here' range, and then mechanically checks that every entry sits inside its range and matches the figure the library had already worked out — the underlying object being a **causal set**. It is the project taking its own measurements and filing them, so any later typo or drift in those numbers gets caught.
+confidence: 71
+breaks: The dots-and-arrow chain plus ranged logbook capture the bookkeeping faithfully but lose that these integers encode a discrete stand-in for spacetime curvature (a discrete Einstein-Hilbert action) and that the 'size 6' is a proved kernel computation, not just a tally.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="15" cy="18" r="3" stroke="var(--green)"/>
+  <circle cx="15" cy="60" r="3" stroke="var(--green)"/>
+  <line x1="15" y1="56" x2="15" y2="22" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="12,26 15,21 18,26" stroke="var(--green)"/>
+  <line x1="38" y1="22" x2="70" y2="22" stroke="var(--amber)"/>
+  <circle cx="52" cy="22" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="38" y1="36" x2="70" y2="36" stroke="var(--amber)"/>
+  <circle cx="46" cy="36" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="38" y1="50" x2="70" y2="50" stroke="var(--amber)"/>
+  <circle cx="60" cy="50" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="40" y1="64" x2="70" y2="64" stroke="var(--amber)"/>
+  <line x1="40" y1="61" x2="40" y2="67" stroke="var(--amber)"/>
+  <line x1="70" y1="61" x2="70" y2="67" stroke="var(--amber)"/>
+  <circle cx="55" cy="64" r="3.2" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 # Benincasa-Dowker Action — 2-Chain Self-Measurement
 
 Four decidable self-measurements exposing the numeric content of session 254's

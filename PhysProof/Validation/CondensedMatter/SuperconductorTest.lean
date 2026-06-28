@@ -71,6 +71,25 @@ contagion: 0
   year: 1987
   lab: "University of Houston"
 -/
+
+/- PLAIN
+Picture a ruler with an 'allowed' zone painted on it. This file takes four measured superconductor numbers — a universal **gap ratio** of 3.53 and three temperatures — and proves each lands inside its zone, except the high-temperature YBCO crystal, which is proved to sit pointedly outside the simpler textbook ceiling and so breaks the simpler theory. It also shows the painted zone for the gap ratio comes from a derived formula (the wider band above it) rather than a copied-in number, and that the conventional and high-temperature materials occupy non-overlapping bands on the ruler.
+confidence: 73
+breaks: The painted-zone ruler captures the interval and falsification checks but not what a superconducting gap ratio physically is, and the wider derived band looks loose only because Mathlib's Euler-Mascheroni constant is coarsely bracketed.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="6" y1="62" x2="74" y2="62" stroke="var(--text2)"/>
+  <line x1="16" y1="62" x2="16" y2="57" stroke="var(--text2)"/>
+  <line x1="40" y1="62" x2="40" y2="57" stroke="var(--text2)"/>
+  <line x1="64" y1="62" x2="64" y2="57" stroke="var(--text2)"/>
+  <path d="M8 38 L8 34 L38 34 L38 38" stroke="var(--amber)"/>
+  <rect x="12" y="40" width="22" height="14" rx="1.5" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="23" cy="47" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="44" y="40" width="14" height="14" rx="1.5" stroke="var(--red)"/>
+  <line x1="58" y1="47" x2="64" y2="47" stroke="var(--red)"/>
+  <polyline points="61 44 65 47 61 50" stroke="var(--red)"/>
+  <circle cx="69" cy="47" r="3" fill="var(--red)" stroke="var(--red)"/>
+</svg>
+-/
 # Superconductor BCS Validation
 
 BCS gap ratio and critical temperature measurements for conventional and

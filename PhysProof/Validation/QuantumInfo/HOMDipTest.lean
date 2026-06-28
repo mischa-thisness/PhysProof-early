@@ -58,6 +58,25 @@ contagion: 0
   year: 1987
   lab: "(theoretical)"
 -/
+
+/- PLAIN
+Imagine logging a marksman's accuracy scores from 1987 and again in 2022, each written with its margin of error, then proving three things on a single number line: both score-bands sit above a 'no non-quantum trick could reach this' line at one-half, the newer band sits entirely higher than the old one with no overlap, and each band fits inside the window you claimed for it. That is exactly what this file does for the **Hong-Ou-Mandel visibility** — the degree to which two identical photons refuse to land in separate detectors — taking the published numbers as given and machine-checking the comparisons. Clearing that one-half ceiling is precisely what turns the experiment into a falsification of any classical explanation.
+confidence: 78
+breaks: The number line shows the proved interval comparisons but not the beam-splitter optics behind why indistinguishable photons bunch or why classical light caps at one-half, and the modern band's tiny true width is drawn schematically, not to scale.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="16" y1="74" x2="16" y2="8" stroke="var(--text2)"/>
+  <line x1="10" y1="9" x2="74" y2="9" stroke="var(--text2)" stroke-dasharray="2 3"/>
+  <line x1="10" y1="42" x2="74" y2="42" stroke="var(--red)" stroke-dasharray="3 3"/>
+  <line x1="36" y1="18" x2="36" y2="24" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="31" y1="18" x2="41" y2="18" stroke="var(--green)"/>
+  <line x1="31" y1="24" x2="41" y2="24" stroke="var(--green)"/>
+  <circle cx="36" cy="21" r="1.8" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="56" y1="9" x2="56" y2="14" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="51" y1="9" x2="61" y2="9" stroke="var(--green)"/>
+  <line x1="51" y1="14" x2="61" y2="14" stroke="var(--green)"/>
+  <circle cx="56" cy="11.5" r="1.8" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 # Hong-Ou-Mandel Two-Photon Interference
 
 When two indistinguishable photons enter opposite input ports of a

@@ -59,6 +59,26 @@ contagion: 0
   year: 2003
   lab: "PhysProof (dimension inference self-measurement)"
 -/
+
+/- PLAIN
+Imagine a scatter of dots where some are linked into cause-and-effect chains (the green run of three), and you want to guess whether they fill a line, a tabletop, or a whole room. This file pins down the exact bookkeeping numbers for that guess — a **chain ratio** of 1/4 for a flat 2D space and 1/60 for 4D — and proves a hard ceiling: if the ratio ever climbs past 1/2 (the amber bar), the dots cannot live in flat spacetime of any dimension at all. The measured ratio (green dot) sits safely below that ceiling.
+confidence: 70
+breaks: The gauge hints at a smooth invert-the-ratio-to-read-dimension dial, but the file only certifies the two discrete rational benchmarks plus the 1/2 ceiling inequality, not the continuous inversion.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="14" cy="16" r="1.8" stroke="var(--text2)"/>
+  <circle cx="34" cy="12" r="1.8" stroke="var(--text2)"/>
+  <circle cx="48" cy="22" r="1.8" stroke="var(--text2)"/>
+  <circle cx="20" cy="63" r="1.8" stroke="var(--text2)"/>
+  <line x1="14" y1="42" x2="28" y2="50" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="28" y1="50" x2="44" y2="36" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="14" cy="42" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="28" cy="50" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="44" cy="36" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="66" y1="14" x2="66" y2="70" stroke="var(--text2)"/>
+  <line x1="59" y1="26" x2="73" y2="26" stroke="var(--amber)" stroke-width="2"/>
+  <circle cx="66" cy="58" r="2.8" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 # Myrheim-Meyer Dimension Estimator — Chain Abundance Ratio
 
 Three decidable self-measurements exposing the rational closed-form values of

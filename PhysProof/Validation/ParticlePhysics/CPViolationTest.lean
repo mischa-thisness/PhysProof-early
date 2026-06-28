@@ -71,6 +71,24 @@ contagion: 0
   year: 2024
   lab: "PDG"
 -/
+
+/- PLAIN
+Picture three lanes of traffic where cars almost always stay put; once in a while one drifts sideways, and the bigger the jump the rarer it gets. This file writes down the measured drift-frequencies between quark types — three bars that step down in the expected order, with the first two bracketed because they nearly fill up to one, exactly as a tidy mixing chart should. It also pins down a tiny number, the **Jarlskog invariant**, proving it sits genuinely above zero (so nature treats matter and antimatter slightly differently) yet sits far below the amber level that would be needed to explain why the universe ended up made of matter rather than nothing.
+confidence: 60
+breaks: the bars are not to scale and unitarity is really a sum of squares, while J is a complex quantum phase in a unitary 3x3 matrix, not a literal 'above-zero height' or directional preference
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="64" x2="72" y2="64" stroke="var(--text2)"/>
+  <line x1="20" y1="64" x2="20" y2="15" stroke="var(--green)" stroke-width="3"/>
+  <line x1="34" y1="64" x2="34" y2="37" stroke="var(--green)" stroke-width="3"/>
+  <line x1="46" y1="64" x2="46" y2="54" stroke="var(--green)" stroke-width="3"/>
+  <line x1="14" y1="10" x2="40" y2="10" stroke="var(--green)"/>
+  <line x1="14" y1="10" x2="14" y2="14" stroke="var(--green)"/>
+  <line x1="40" y1="10" x2="40" y2="14" stroke="var(--green)"/>
+  <line x1="62" y1="60" x2="62" y2="22" stroke="var(--amber)"/>
+  <line x1="56" y1="22" x2="68" y2="22" stroke="var(--amber)"/>
+  <circle cx="62" cy="60" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 # CP Violation and CKM Matrix Validation
 
 CKM matrix elements and the Jarlskog invariant from PDG 2024. These encode

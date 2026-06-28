@@ -47,6 +47,27 @@ links:
   year: 2026
   lab: "PhysProof mutation test"
 -/
+
+/- PLAIN
+Before you trust a scale's overload alarm, you deliberately stack weights you know are too heavy and confirm the buzzer sounds. This file does that for physics numbers: it feeds the checker four mistakes a tired typist would make -- a shifted Z mass, swapped digits, MeV mislabeled as GeV, a negative mass -- and **proves** each one lands outside its accepted band, so the alarm fires every time. The fifth test is the honest twist: it stacks a weight that *should* be flagged but slips **inside** the band, formally showing one acceptable range is too generous and needs tightening.
+confidence: 83
+breaks: The 'buzzer' is a kernel-checked logical impossibility (a value provably outside an interval), not an instrument reading, and the band drawn is a real CODATA/PDG fit, not an arbitrary scale setting.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M31 26 C31 16 49 16 49 26 L51 30 L29 30 Z" stroke="var(--green)"/>
+  <circle cx="40" cy="15" r="1.5" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="31.5" r="1.4" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M25 19 Q21 23 25 27" stroke="var(--green)"/>
+  <path d="M55 19 Q59 23 55 27" stroke="var(--green)"/>
+  <line x1="8" y1="54" x2="72" y2="54" stroke="var(--text2)"/>
+  <line x1="28" y1="49" x2="28" y2="59" stroke="var(--text2)"/>
+  <line x1="52" y1="49" x2="52" y2="59" stroke="var(--text2)"/>
+  <circle cx="12" cy="54" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="20" cy="54" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="60" cy="54" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="68" cy="54" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="54" r="2.8" fill="var(--amber)" stroke="var(--amber)"/>
+</svg>
+-/
 # Mutation Testing: Specification Strength Validation
 
 This file implements mutation testing for PhysProof's experimental validation

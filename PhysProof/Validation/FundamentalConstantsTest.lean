@@ -114,6 +114,26 @@ links:
   year: 2025
   lab: "CODATA"
 -/
+
+/- PLAIN
+Think of this file as a notarized almanac of nature's most carefully measured numbers — the fine-structure constant, Newton's gravity, the proton-to-electron mass ratio — each written down to the digit with its official 2022 error bar, and each stamped with a proof that it sits inside the range physics expects. Laid on a number line, the **fine-structure constant**'s 2018 and 2022 error bars sit side by side with a clear gap between them — a stamped proof that the value genuinely moved by more than measurement noise. And two unrelated entries, α and the electron's rest energy, converge to rebuild the hydrogen-atom energy scale from scratch rather than copying it in.
+confidence: 80
+breaks: The number-line gap shows the two error bars are disjoint but not the 3.1-sigma statistical weight, and the seal certifies a human-chosen tolerance band, not physical correctness.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="20" x2="72" y2="20" stroke="var(--text2)"/>
+  <line x1="14" y1="20" x2="31" y2="20" stroke="var(--text2)" stroke-width="2.6"/>
+  <circle cx="22" cy="20" r="2" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="41" y1="20" x2="58" y2="20" stroke="var(--green)" stroke-width="2.6"/>
+  <circle cx="50" cy="20" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="16" cy="48" r="2.4" stroke="var(--text2)"/>
+  <circle cx="16" cy="64" r="2.4" stroke="var(--text2)"/>
+  <line x1="19" y1="49" x2="49" y2="56" stroke="var(--green)"/>
+  <line x1="19" y1="63" x2="49" y2="56" stroke="var(--green)"/>
+  <circle cx="53" cy="56" r="3.3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="64" cy="40" r="7" stroke="var(--amber)"/>
+  <polyline points="60,40 63,43 68,36" stroke="var(--amber)"/>
+</svg>
+-/
 # CODATA 2022 Fundamental Constants
 
 Encoding of 8 fundamental physical constants from the CODATA 2022 adjustment

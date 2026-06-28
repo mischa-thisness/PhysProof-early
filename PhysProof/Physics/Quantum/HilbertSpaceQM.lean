@@ -50,6 +50,26 @@ This file is **sorry-free**. All theorems are fully proven:
 `timeEvolution_unitary`, and `ehrenfest`.
 -/
 
+/- PLAIN
+Picture every possible state of a quantum system as an arrow of exactly length one, pointing somewhere in a vast space of directions (the circle); this file pins down that picture, calling each such arrow a **QuantumState** and each fair measuring rule a self-adjoint **Observable**. It proves that the readings such a rule can give are always ordinary real numbers, that two perpendicular rules can never both be made perfectly sharp at once (squeeze one spread narrow and its partner must widen — the uncertainty principle is an exact tradeoff), and that letting time pass spins the arrow around the circle without ever stretching or shrinking it. It also honestly flags that one early statement of the 'how-averages-change-over-time' law was secretly trivial, and supplies the genuinely non-trivial version alongside.
+confidence: 70
+breaks: The two unequal spread-bars suggest a tradeoff but not the exact half-times-|commutator-expectation| bound; 'spin without stretch' hides the skew-adjoint generator, and a circle of unit arrows doesn't show why outcomes land on the real line.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="40" r="23" stroke="var(--text2)"/>
+  <circle cx="40" cy="40" r="1.8" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="40" y1="40" x2="58.5" y2="27" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="53.8,25.8 58.5,27 56.6,31.3" stroke="var(--green)"/>
+  <path d="M 22 18.6 A 28 28 0 0 1 37.6 12.1" stroke="var(--green)"/>
+  <polyline points="33.6,12.4 37.6,12.1 36.3,15.9" stroke="var(--green)"/>
+  <line x1="24" y1="55" x2="44" y2="55" stroke="var(--amber)"/>
+  <line x1="24" y1="52" x2="24" y2="58" stroke="var(--amber)"/>
+  <line x1="44" y1="52" x2="44" y2="58" stroke="var(--amber)"/>
+  <line x1="50" y1="48" x2="50" y2="58" stroke="var(--amber)"/>
+  <line x1="47.5" y1="48" x2="52.5" y2="48" stroke="var(--amber)"/>
+  <line x1="47.5" y1="58" x2="52.5" y2="58" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: von Neumann, Mathematical Foundations of Quantum Mechanics
   url: https://doi.org/10.1515/9781400889921

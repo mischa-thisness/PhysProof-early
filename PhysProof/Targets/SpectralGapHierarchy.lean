@@ -72,6 +72,28 @@ semiconductors enable transistors; transistors enable Lean 4; Lean 4
 verifies `HasMassGap`. Both ends are the same predicate.
 -/
 
+/- PLAIN
+Picture an energy gap: a minimum jump you must make to leave the bottom rung and reach anything higher. This file writes down the gap that locks quarks inside protons and the gap that lets a silicon chip flip on and off as the exact same **spectral gap** — the matter built by the first kind of gap is what builds the computers running on the second. It also records that while any single such gap can be checked, there is no general recipe that decides whether an arbitrary one exists.
+confidence: 70
+breaks: the bridging arrow looks like a derivation, but the QCD-to-crystal link is forwarded as an assumption or scaled from a toy model, not proved through nuclear and condensed-matter physics.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M35 13 C35 8 46 8 46 14 C46 19 40 18 40 22" stroke="var(--amber)"/>
+  <circle cx="40" cy="26" r="1" fill="var(--amber)" stroke="var(--amber)"/>
+  <line x1="8" y1="42" x2="30" y2="42" stroke="var(--text2)"/>
+  <line x1="8" y1="60" x2="30" y2="60" stroke="var(--text2)"/>
+  <line x1="19" y1="44" x2="19" y2="58" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="16,47 19,44 22,47" stroke="var(--green)"/>
+  <polyline points="16,55 19,58 22,55" stroke="var(--green)"/>
+  <line x1="50" y1="42" x2="72" y2="42" stroke="var(--text2)"/>
+  <line x1="50" y1="60" x2="72" y2="60" stroke="var(--text2)"/>
+  <line x1="61" y1="44" x2="61" y2="58" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="58,47 61,44 64,47" stroke="var(--green)"/>
+  <polyline points="58,55 61,58 64,55" stroke="var(--green)"/>
+  <line x1="31" y1="51" x2="47" y2="51" stroke="var(--amber)"/>
+  <polyline points="44,48 47,51 44,54" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Physics.CondensedMatter.BandGap
 import PhysProof.Targets.SpectralGapUndecidability
 import Mathlib.Util.AssertNoSorry

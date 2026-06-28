@@ -72,6 +72,26 @@ no floating-point approximation is ever needed. The Lean file IS the database: e
 number is traceable to a published paper via its citation fields.
 -/
 
+/- PLAIN
+Think of a **Measurement** as a tagged ruler reading like "2.42 give or take 0.20" that comes stapled to the paper it was published in: the central value (the dot) sits exactly in the middle of a range whose end-caps mark the wiggle room, and the citation card travels with it as one object. The file proves the schoolbook rules for combining such readings: when you add or even subtract two of them the wiggle rooms pile up, and scaling by a factor stretches the wiggle room by that factor's size, always with a guarantee that the true value stays inside the combined range.
+confidence: 84
+breaks: the ruler image hides that values are exact rationals (not decimals) and that the proved propagation adds uncertainties linearly, not in the quadrature/Gaussian sense an experimentalist usually assumes.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="29" y="9" width="22" height="18" rx="2" stroke="var(--text2)"/>
+  <line x1="36" y1="9" x2="44" y2="9" stroke="var(--text2)" stroke-width="2.6"/>
+  <line x1="33" y1="15" x2="47" y2="15" stroke="var(--text2)"/>
+  <line x1="33" y1="19" x2="45" y2="19" stroke="var(--text2)"/>
+  <line x1="33" y1="23" x2="42" y2="23" stroke="var(--text2)"/>
+  <line x1="40" y1="27" x2="40" y2="43" stroke="var(--text2)"/>
+  <line x1="12" y1="52" x2="68" y2="52" stroke="var(--text2)"/>
+  <line x1="20" y1="52" x2="60" y2="52" stroke="var(--amber)" stroke-width="2.4"/>
+  <line x1="20" y1="46" x2="20" y2="58" stroke="var(--amber)" stroke-width="2.4"/>
+  <line x1="60" y1="46" x2="60" y2="58" stroke="var(--amber)" stroke-width="2.4"/>
+  <line x1="40" y1="45" x2="40" y2="59" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="40" cy="52" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Taylor, "An Introduction to Error Analysis", University Science Books, 2nd ed. (1997)
   url: https://www.uscibooks.com/taylornb.htm

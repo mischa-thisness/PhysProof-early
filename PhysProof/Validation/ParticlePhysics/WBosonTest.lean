@@ -47,6 +47,29 @@ contagion: 0
   year: 2024
   lab: "LEP/PDG"
 -/
+
+/- PLAIN
+Picture weighing two coins so carefully that you record each not as one number but as a tiny bracket on a scale, to be honest about the scale's wobble. This file writes down the measured weights of two particles that way and then proves airtight facts about the brackets: that they never overlap (so the particles are truly different, separated by a clear gap), that the lighter one is the expected fraction of the heavier, and that a rival earlier claim lands off the trusted range and is struck out. The recorded weights-with-margins are **Measurement intervals**, and the proofs are just careful comparisons of those brackets.
+confidence: 77
+breaks: The coin-on-a-scale image captures the interval comparisons but not why the W/Z ratio is physically meaningful — the Weinberg angle and SU(2)xU(1) breaking that make m_W over m_Z a Standard Model prediction rather than an arbitrary fraction.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="56" x2="72" y2="56" stroke="var(--text2)"/>
+  <line x1="12" y1="52" x2="12" y2="60" stroke="var(--green)"/>
+  <line x1="24" y1="52" x2="24" y2="60" stroke="var(--green)"/>
+  <line x1="12" y1="56" x2="24" y2="56" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="18" cy="56" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="56" y1="52" x2="56" y2="60" stroke="var(--green)"/>
+  <line x1="68" y1="52" x2="68" y2="60" stroke="var(--green)"/>
+  <line x1="56" y1="56" x2="68" y2="56" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="62" cy="56" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <polyline points="24,61 24,67 24,64 56,64 56,67 56,61" stroke="var(--text2)"/>
+  <line x1="28" y1="41" x2="28" y2="47" stroke="var(--amber)"/>
+  <line x1="34" y1="41" x2="34" y2="47" stroke="var(--amber)"/>
+  <line x1="28" y1="44" x2="34" y2="44" stroke="var(--amber)"/>
+  <line x1="29" y1="42" x2="33" y2="46" stroke="var(--red)"/>
+  <line x1="33" y1="42" x2="29" y2="46" stroke="var(--red)"/>
+</svg>
+-/
 # W Boson Mass Validation
 
 CMS precision measurement of the W boson mass, validating the electroweak sector.

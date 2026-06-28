@@ -60,6 +60,26 @@ contagion: 0
   year: 2017
   lab: "LIGO-Virgo / GW170817"
 -/
+
+/- PLAIN
+Picture three measuring gauges of wildly different sizes, each a dot (a reading) with a short bar through it (its error wobble): a planet's tiny orbital drift, a faint hum picked up by timing distant cosmic clocks, and the mass of two colliding stars. Behind each gauge sits a painted band labeled "what Einstein's gravity predicts," and this file is the careful check that every needle, wobble and all, lands inside its green band, plus a fourth check showing the old pre-Einstein band sits too far to the side to ever catch the planet's needle. The real construct is a **Measurement** (a value with an uncertainty) checked for containment in a predicted interval, every check confirmed by exact arithmetic.
+confidence: 80
+breaks: The painted bands are published GR numbers typed in by hand, not derived here, so the picture can suggest the file computes the predictions when it only checks that recorded readings fall inside recorded windows; it also drops the physics meaning of chirp mass or a Hellings-Downs correlation.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="22" y="13" width="30" height="6" rx="2" stroke="var(--green)"/>
+  <line x1="36" y1="16" x2="44" y2="16" stroke="var(--text2)"/>
+  <circle cx="40" cy="16" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="4" y="13" width="12" height="6" rx="2" stroke="var(--red)"/>
+  <rect x="16" y="33" width="48" height="6" rx="2" stroke="var(--green)"/>
+  <line x1="27" y1="36" x2="41" y2="36" stroke="var(--amber)"/>
+  <line x1="27" y1="34" x2="27" y2="38" stroke="var(--amber)"/>
+  <line x1="41" y1="34" x2="41" y2="38" stroke="var(--amber)"/>
+  <circle cx="34" cy="36" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="26" y="53" width="34" height="6" rx="2" stroke="var(--green)"/>
+  <line x1="40" y1="56" x2="48" y2="56" stroke="var(--text2)"/>
+  <circle cx="44" cy="56" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 # Classical GR + Pulsar Timing Array Tests
 
 Three independent measurements at vastly different scales:

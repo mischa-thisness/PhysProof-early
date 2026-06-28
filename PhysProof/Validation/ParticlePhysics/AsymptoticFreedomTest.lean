@@ -88,6 +88,24 @@ contagion: 0
   year: 2024
   lab: "LEP/PDG"
 -/
+
+/- PLAIN
+Think of the strong nuclear force as a rubber band between quarks: the closer they get (the higher the collision energy), the looser the band — counterintuitively the force gets weaker, not stronger. This file writes down three real lab readings of that looseness at three rising energies (tau decays, the Z boson, and 1 TeV jets at CERN) and proves they fall in strictly decreasing order, with their error bars cleanly separated so the downward trend can't be a measurement fluke. The plot here is exactly that: three measured points stepping down as energy climbs, each capped by its own non-overlapping uncertainty bar. It also bolts the measured trend onto its theoretical cause — a quantity called the **beta function**, proved to have the right sign elsewhere in the project — and rules out the opposite, force-grows-with-energy story (the dashed line).
+confidence: 80
+breaks: The rubber-band image inverts the elastic intuition (a real band pulls harder when stretched), and the plot shows only three discrete measured points with disjoint error bars, not the continuous renormalization-group running curve.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="14" y1="8" x2="14" y2="70" stroke="var(--text2)" stroke-width="1.2"/>
+  <line x1="14" y1="70" x2="74" y2="70" stroke="var(--text2)" stroke-width="1.2"/>
+  <line x1="26" y1="54" x2="62" y2="20" stroke="var(--amber)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M22 15 L30 15 M26 15 L26 29 M22 29 L30 29" stroke="var(--green)" stroke-width="1.4"/>
+  <path d="M40 31 L48 31 M44 31 L44 41 M40 41 L48 41" stroke="var(--green)" stroke-width="1.4"/>
+  <path d="M58 47 L66 47 M62 47 L62 57 M58 57 L66 57" stroke="var(--green)" stroke-width="1.4"/>
+  <polyline points="26,22 44,36 62,52" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="26" cy="22" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="44" cy="36" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="62" cy="52" r="3" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 # Asymptotic Freedom and Running Coupling Validation
 
 The running of α_s across energy scales, confirming asymptotic freedom

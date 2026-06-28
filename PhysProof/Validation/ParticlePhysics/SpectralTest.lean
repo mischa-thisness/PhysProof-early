@@ -45,6 +45,24 @@ contagion: 0
   year: 2011
   lab: "MPQ Garching"
 -/
+
+/- PLAIN
+Imagine a recipe that predicts the exact musical pitch a hydrogen atom hums when its electron jumps between two rungs of an energy ladder, using a single tuning number. This file checks that century-old recipe (the **Rydberg formula**) against the sharpest pitch measurement ever made -- accurate to fifteen digits -- and proves the simple recipe lands within a thousandth of the real note, the tiny remaining gap fully explained by the fact that the proton isn't infinitely heavy. It also writes down, as exact fractions, what counts as the recipe being broken, so any rival theory predicting the wrong pitch is automatically ruled out.
+confidence: 76
+breaks: The 'pitch/hum' image conveys spectral frequency, but the file's results are exact rational-arithmetic and interval-containment proofs, not an empirical fit, and the within-a-thousandth claim is a formal inequality rather than a measured agreement.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="14" x2="40" y2="14" stroke="var(--text2)"/>
+  <line x1="8" y1="26" x2="40" y2="26" stroke="var(--text2)"/>
+  <line x1="8" y1="62" x2="40" y2="62" stroke="var(--text2)"/>
+  <line x1="18" y1="60" x2="18" y2="29" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="14,33 18,28 22,33" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="18" cy="62" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="18" cy="26" r="2.4" stroke="var(--green)"/>
+  <polyline points="42,26 47,20 52,32 57,20 62,32 67,20 72,26" stroke="var(--green)" stroke-width="2"/>
+  <line x1="74" y1="23" x2="78" y2="23" stroke="var(--amber)"/>
+  <line x1="74" y1="29" x2="78" y2="29" stroke="var(--amber)"/>
+</svg>
+-/
 # Experimental Hydrogen Spectral Line Validation
 
 This file connects real published spectral data to PhysProof's Rydberg formula

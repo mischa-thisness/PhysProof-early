@@ -27,6 +27,24 @@ emergent spacetime). The self-referential closure is that the Lean kernel type-c
 this proof is itself a physical process in the emergent spacetime whose emergence the
 proof establishes -- Wheeler's participatory universe made formal.
 -/
+
+/- PLAIN
+Picture a master blueprint that promises to turn a handful of yes/no answers into an entire building -- spacetime and everything in it -- yet stamps each page 'certified' by pointing at an IOU instead of actually laying the structure. Beside the unbuilt promise sits one honest, stripped-down piece that meets its section's exact wording by laying a single literal brick: a true claim with almost nothing real inside. This file is that blueprint for Wheeler's **It-from-Bit** idea, that the universe is woven from pure information, with every page kept consistent but the genuine construction still owed.
+confidence: 70
+breaks: The blueprint-IOU-single-brick image captures the promise-vs-construction honesty but drops the real physics: the causal-set to geometry to gravity to matter chain and the self-referential bootstrap (the proof-checker is itself a physical process in the spacetime it derives).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="9" cy="20" r="3" stroke="var(--text2)"/>
+  <circle cx="9" cy="32" r="3" stroke="var(--text2)"/>
+  <line x1="14" y1="26" x2="30" y2="26" stroke="var(--text2)"/>
+  <polyline points="26,22 31,26 26,30" stroke="var(--text2)"/>
+  <polyline points="38,30 55,14 72,30" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <rect x="40" y="30" width="30" height="30" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <rect x="48" y="51" width="10" height="6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="22" cy="58" r="8" stroke="var(--amber)"/>
+  <line x1="18" y1="58" x2="21" y2="61" stroke="var(--amber)"/>
+  <line x1="21" y1="61" x2="27" y2="53" stroke="var(--amber)"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Wheeler, "Information, Physics, Quantum: The Search for Links", in Complexity, Entropy, and the Physics of Information (1990) 3-28
   url: https://philpapers.org/rec/WHEIFB

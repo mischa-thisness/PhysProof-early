@@ -18,6 +18,26 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Picture a kitchen-sink drain whose swirling water crosses a ring it can never swim back across, a stand-in for a black hole's edge; Steinhauer's lab found such a drain hisses with warmth at almost exactly the temperature a real black hole is predicted to glow, and this file records that order-of-magnitude match. It also runs a cosmic speed-limit check on gravity's ripples: if the carrier of gravity had any weight at all, fast ripples would outrun slow ones, and the measured wiggle-room pins that weight to a thin sliver right next to zero. The careful part is the **dashed** bridge: the file writes down, as an explicit unproven assumption, the leap from "the sink behaves like a black hole" to "this really is a black hole" — so nobody mistakes the **analog** lookalike for the genuine article.
+confidence: 71
+breaks: The drain conveys the sonic-horizon analogy but loses the entangled quantum thermal spectrum, and the graviton channel is a dispersion formula plus interval-membership and logical-bridge theorems, not a physical simulation.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="8 16 13 10 18 22 23 10 28 22 33 10 38 22 43 13 48 17" stroke="var(--green)"/>
+  <line x1="54" y1="13" x2="70" y2="13" stroke="var(--text2)"/>
+  <circle cx="54" cy="13" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="58" y1="10" x2="58" y2="16" stroke="var(--amber)"/>
+  <circle cx="22" cy="48" r="13" stroke="var(--green)"/>
+  <path d="M 22 38 A 9 9 0 1 1 13 48 A 6 6 0 1 0 22 44 A 3 3 0 1 1 19 48" stroke="var(--text2)"/>
+  <path d="M 9 31 q 2 -3 4 0 q 2 3 4 0" stroke="var(--green)"/>
+  <path d="M 28 30 q 2 -3 4 0 q 2 3 4 0" stroke="var(--green)"/>
+  <line x1="36" y1="50" x2="50" y2="51" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <polyline points="46 47 51 51 46 55" stroke="var(--amber)"/>
+  <circle cx="62" cy="52" r="8" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="62" cy="52" r="10.5" stroke="var(--amber)" stroke-dasharray="3 3"/>
+</svg>
+-/
 /- @experiment
 - name: graviton_mass_upper_limit
   display_name: "Graviton mass 90% CL upper limit (LIGO-Virgo)"

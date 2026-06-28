@@ -45,6 +45,28 @@ contagion: 0
   year: 2020
   lab: "Theory (White Paper)"
 -/
+
+/- PLAIN
+Two teams measure the same faint wobble of a spinning particle — one with a real experiment, one with a pen-and-paper calculation — and each reports a number with a small give-or-take bar around it. Picture the two bars stacked on a value axis: the experiment's bar sits entirely above the theory's bar, with clear daylight between them. This file checks, with mechanical certainty, that the two bars are **disjoint** — even at their most generous edges they never touch, which is precisely what it means to say 'the experiment and the theory disagree.' It also confirms the measured wobble is positive, lands in the expected size range, and rules out the old 'no wobble at all' guess.
+confidence: 80
+breaks: the green gap depicts only the proved 1-sigma interval disjointness, not the headline 5-sigma significance (prose only), and the two bars are asserted published numbers rather than a from-QFT derivation of a_mu
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="10" x2="12" y2="70" stroke="var(--text2)"/>
+  <line x1="32" y1="46" x2="32" y2="62" stroke="var(--text2)"/>
+  <line x1="27" y1="46" x2="37" y2="46" stroke="var(--text2)"/>
+  <line x1="27" y1="62" x2="37" y2="62" stroke="var(--text2)"/>
+  <circle cx="32" cy="54" r="2.5" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="56" y1="20" x2="56" y2="36" stroke="var(--text2)"/>
+  <line x1="51" y1="20" x2="61" y2="20" stroke="var(--text2)"/>
+  <line x1="51" y1="36" x2="61" y2="36" stroke="var(--text2)"/>
+  <circle cx="56" cy="28" r="2.5" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="38" y1="36" x2="62" y2="36" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="38" y1="46" x2="62" y2="46" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="50" y1="37" x2="50" y2="45" stroke="var(--green)"/>
+  <polyline points="47,40 50,37 53,40" stroke="var(--green)"/>
+  <polyline points="47,42 50,45 53,42" stroke="var(--green)"/>
+</svg>
+-/
 # Muon g-2 Anomaly Validation
 
 The muon anomalous magnetic moment a_mu is one of the most precisely measured

@@ -203,6 +203,25 @@ links:
   year: 2024
   lab: "PDG"
 -/
+
+/- PLAIN
+Think of a museum reference shelf where every specimen — electron, proton, pion, Z boson — sits in a labeled drawer with its measured weight on an official tag (a value with a small ± error bar), and a notary has formally signed off that each weight lands inside its expected window. The file does exactly that: it pins down 16 measured particle quantities as exact **Measurement** records and proves, with no gaps, both that each value sits inside its predicted interval and that the drawers stack in the right order (neutron heavier than proton, electron lighter than muon lighter than tau).
+confidence: 82
+breaks: The drawing shows each value certified inside its window and the orderings, but the physics that justifies the windows (QCD binding, electroweak fits, isospin splitting) lives in the docstrings, not in the proofs — which only check numbers against hand-chosen intervals.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="70" x2="12" y2="12" stroke="var(--text2)"/>
+  <polyline points="8,17 12,11 16,17" stroke="var(--text2)"/>
+  <polyline points="22,28 22,24 66,24 66,28" stroke="var(--text2)"/>
+  <polyline points="22,46 22,42 54,42 54,46" stroke="var(--text2)"/>
+  <polyline points="22,64 22,60 42,60 42,64" stroke="var(--text2)"/>
+  <line x1="52" y1="24" x2="60" y2="24" stroke="var(--green)"/>
+  <circle cx="56" cy="24" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="36" y1="42" x2="44" y2="42" stroke="var(--green)"/>
+  <circle cx="40" cy="42" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="24" y1="60" x2="32" y2="60" stroke="var(--green)"/>
+  <circle cx="28" cy="60" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 # Particle Zoo: PDG 2024 Mass Spectrum
 
 Complete encoding of 13 particle masses, 1 width, and 2 lifetimes from the

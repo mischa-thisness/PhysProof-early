@@ -14,6 +14,23 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+There is a universal speed limit on how fast any quantum system can morph into a completely different state, and the limit carries a fixed dimensionless number, pi/2 — like every car in a class sharing the same redline on the dial. This file pins that number, and its flip-side 2/pi (the ultimate ceiling on computing speed), as the **exact constants** pi/2 and 2/pi caught inside tight guaranteed brackets, the two meeting at a shared unit pivot since their product is exactly 1. It is candid that it captures only the number on the gauge, not the physical speed-limit law itself — the open road past the sign — which needs machinery it deliberately leaves open.
+confidence: 72
+breaks: A dial and redline suggest a measured speed and an upper cap, but the module derives only the dimensionless constant (a minimum-time saturation bound), not any dynamics or the physical inequality tau*DeltaE >= pi*hbar/2; the open dashed road stands in for that left-open law.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 14 52 A 26 26 0 0 1 66 52" stroke="var(--text2)"/>
+  <circle cx="40" cy="52" r="2.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="40" y1="52" x2="55" y2="34" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="56.7" y1="34.7" x2="59.5" y2="31.9" stroke="var(--green)"/>
+  <line x1="54.1" y1="32.6" x2="56.5" y2="29.3" stroke="var(--green)"/>
+  <line x1="40" y1="52" x2="24" y2="36" stroke="var(--green)"/>
+  <circle cx="21.6" cy="33.6" r="2.6" stroke="var(--green)"/>
+  <path d="M 22 68 L 56 68" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <polyline points="52,64 58,68 52,72" stroke="var(--amber)"/>
+</svg>
+-/
 /-
 # Quantum-speed-limit saturation coefficients, derived
 

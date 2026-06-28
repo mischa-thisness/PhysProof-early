@@ -64,6 +64,24 @@ proves that Wheeler's "bits" cannot be pre-existing classical values but must be
 measurement outcomes, defending the It from Bit thesis against naive hidden-variable
 interpretations.
 -/
+
+/- PLAIN
+Imagine two friends locked in separate sealed rooms, each handed a question and allowed only a cheat-sheet they agreed on in advance (the dashed link between the rooms). No matter how clever that shared script is, a referee's scoreboard for how well their answers line up can never climb past the **2** ceiling -- that wall is the **CHSH inequality**. Real entangled particles, however, run the score all the way up to 2*sqrt(2), the green bar breaking through the ceiling, which proves the pre-agreed cheat-sheet story simply cannot be the whole truth about the world.
+confidence: 78
+breaks: The scoreboard reads as one game's tally, but the 2 ceiling caps a statistical average of correlations (an integral of bounded plus-or-minus-1 outcomes over many runs), and 'sealed rooms' stands in for spacelike locality, not a literal wall.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="8" width="18" height="16" stroke="var(--text2)"/>
+  <circle cx="15" cy="16" r="3" stroke="var(--text2)"/>
+  <rect x="56" y="8" width="18" height="16" stroke="var(--text2)"/>
+  <circle cx="65" cy="16" r="3" stroke="var(--text2)"/>
+  <line x1="24" y1="16" x2="56" y2="16" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <line x1="28" y1="70" x2="52" y2="70" stroke="var(--text2)"/>
+  <line x1="26" y1="48" x2="54" y2="48" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <line x1="40" y1="70" x2="40" y2="33" stroke="var(--green)" stroke-width="3"/>
+  <line x1="40" y1="33" x2="35" y2="39" stroke="var(--green)" stroke-width="3"/>
+  <line x1="40" y1="33" x2="45" y2="39" stroke="var(--green)" stroke-width="3"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Bell, "On the Einstein Podolsky Rosen Paradox", Physics Physique Fizika 1 (1964) 195-200
   url: https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195

@@ -36,6 +36,26 @@ foo uses bar` collects the axioms `foo` transitively depends on and throws if
 "axiom-free route" sentence in the codebase.
 -/
 
+/- PLAIN
+This is a label-checker for proofs: you state "this result no longer relies on assumption X," and the **assert_not_axiom** command refuses to compile the whole project the moment that result quietly starts leaning on X again. It works like a strict allergy check on a recipe — starting from the finished dish it fans out through every ingredient the item depends on, and if the forbidden one shows up anywhere down the chain it stops the line instead of letting the dish out the door, while a clean branch passes.
+confidence: 85
+breaks: the tree depicts a transitive dependency scan but the nodes are logical axioms traced by Lean's collectAxioms, not literal recipe ingredients, and the file holds no physics content (it is pure build infrastructure).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="10" r="4" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="38" y1="13" x2="26" y2="26" stroke="var(--text2)"/>
+  <line x1="42" y1="13" x2="54" y2="26" stroke="var(--text2)"/>
+  <circle cx="24" cy="29" r="3.4" stroke="var(--text2)"/>
+  <circle cx="56" cy="29" r="3.4" stroke="var(--text2)"/>
+  <line x1="24" y1="32.4" x2="24" y2="46" stroke="var(--red)" stroke-width="2.4"/>
+  <line x1="56" y1="32.4" x2="56" y2="45" stroke="var(--green)"/>
+  <circle cx="24" cy="50" r="3.4" fill="var(--red)" stroke="var(--red)"/>
+  <line x1="24" y1="53.4" x2="24" y2="58" stroke="var(--red)"/>
+  <circle cx="24" cy="64" r="6" stroke="var(--red)"/>
+  <line x1="20" y1="60" x2="28" y2="68" stroke="var(--red)"/>
+  <polyline points="51,48 55,52 61,43" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: de Moura & Ullrich, "The Lean 4 Theorem Prover and Programming Language", CADE 28 (2021)
   url: https://doi.org/10.1007/978-3-030-79876-5_37

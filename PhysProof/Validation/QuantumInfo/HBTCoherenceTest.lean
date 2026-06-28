@@ -19,6 +19,25 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Imagine standing at a doorway counting how often two photons arrive in the very same instant, divided by what pure chance would give. This file pins down three reference numbers for that ratio — called **g²(0)** — and proves they line up in order along a single scale: ordinary lamp light arrives in clumps (2, twice as likely as chance), laser light arrives at the plain random rate (1, the classical floor), and a single-photon diamond emitter almost never sends two at once (0.07, well below 1), like a turnstile that physically can't let two people through together. It also proves that a negative count is flat-out impossible.
+confidence: 74
+breaks: The turnstile/clump image captures bunching vs antibunching, but the file only encodes and orders the published g²(0) literals and proves the below-1 crossing; it never derives them from the photon-number operators, and 'plain random rate' hides the Poisson/Cauchy-Schwarz structure that makes 1 the classical floor.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="60" x2="72" y2="60" stroke="var(--text2)"/>
+  <line x1="40" y1="22" x2="40" y2="60" stroke="var(--amber)"/>
+  <circle cx="11" cy="30" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="18" cy="30" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="25" cy="30" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="14" cy="60" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="60" r="2.6" stroke="var(--amber)"/>
+  <circle cx="68" cy="60" r="3" stroke="var(--text2)"/>
+  <circle cx="58" cy="30" r="2" stroke="var(--text2)"/>
+  <circle cx="62" cy="32" r="2" stroke="var(--text2)"/>
+  <circle cx="66" cy="30" r="2" stroke="var(--text2)"/>
+</svg>
+-/
 /- @experiment
 - name: hbt_thermal_g2_zero
   display_name: "HBT thermal-light g²(0) = 2 (Glauber 1963)"

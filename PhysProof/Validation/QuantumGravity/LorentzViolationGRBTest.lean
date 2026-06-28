@@ -18,6 +18,25 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Picture two colors of light leaving the same cosmic explosion and racing side by side across billions of light-years to one detector. If a quantum-gravity effect made **higher-energy light travel a sliver slower**, the bluer ray would lag behind by the finish line. This file writes down exactly that rule, proves the lag shrinks to nothing as the quantum-gravity energy scale grows huge, and records that no lag was resolved in light from a record-breaking gamma-ray burst, so the slowdown, if real, must be incredibly tiny. That non-detection becomes a firm floor under the quantum-gravity scale, near the Planck mass.
+confidence: 80
+breaks: The drawn sliver-gap between the two waves can be misread as an observed lag, whereas the real content is a non-detection that only bounds the slowdown from above (a one-sided floor on E_QG).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="40" r="3.5" stroke="var(--text2)"/>
+  <line x1="12" y1="36.5" x2="12" y2="31" stroke="var(--text2)"/>
+  <line x1="12" y1="43.5" x2="12" y2="49" stroke="var(--text2)"/>
+  <line x1="9.5" y1="37.5" x2="6" y2="34.5" stroke="var(--text2)"/>
+  <line x1="9.5" y1="42.5" x2="6" y2="45.5" stroke="var(--text2)"/>
+  <polyline points="17,32 26,27 35,37 44,27 53,37 62,32" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="17,50 21,46 26,54 30,46 35,54 39,46 44,54 48,46 53,54 57,47 60,50" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <line x1="63" y1="22" x2="63" y2="58" stroke="var(--green)" stroke-width="2"/>
+  <rect x="65" y="34" width="7" height="12" rx="1.5" stroke="var(--text2)"/>
+  <circle cx="62" cy="32" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="60" cy="50" r="2.4" fill="var(--amber)" stroke="var(--amber)"/>
+</svg>
+-/
 /- @experiment
 - name: grb221009a_photon_energy
   display_name: "GRB 221009A high-energy photon (LHAASO 2023)"

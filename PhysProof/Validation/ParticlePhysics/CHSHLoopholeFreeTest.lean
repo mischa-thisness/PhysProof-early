@@ -73,6 +73,24 @@ contagion: 0
   year: 2023
   lab: "ETH Zurich"
 -/
+
+/- PLAIN
+Picture a single ruled line marking a legal limit of 2 — the most any **local-hidden-variable** theory could ever score on a Bell test. Four different labs, using three completely different kinds of hardware (electron spins, photons, and superconducting chips), each measure a range that sits **entirely to the right** of that line, never touching it. This file is the tamper-proof receipt book: it mechanically checks that every measured interval, even at its low edge, lands strictly past the classical ceiling of 2 and below the quantum cap near 2.83. The real construct is a set of **TestablePrediction** interval checks proving each measured band falls inside the window (2, 2.83].
+confidence: 78
+breaks: The line at 2 and the cap near 2.83 are drawn as bare thresholds; why those numbers separate local realism from quantum mechanics is Bell's theorem, cited context, not content this file formalizes.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="28" y1="12" x2="28" y2="70" stroke="var(--amber)" stroke-width="2"/>
+  <line x1="72" y1="12" x2="72" y2="70" stroke="var(--text2)"/>
+  <line x1="39.7" y1="20" x2="60.9" y2="20" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="50.3" cy="20" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="42.8" y1="34" x2="52.4" y2="34" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="47.6" cy="34" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="41.8" y1="48" x2="52.4" y2="48" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="47.1" cy="48" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="31.5" y1="62" x2="33.2" y2="62" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="32.3" cy="62" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 # Loophole-Free CHSH Benchmarks
 
 Three 2015 experiments encoded as `TestablePrediction` instances with the LHV-

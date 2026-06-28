@@ -54,6 +54,26 @@ links:
   year: 1975
   lab: "N/A"
 -/
+
+/- PLAIN
+Think of a brand-new calculator you trust only after punching in sums whose answers you already know from the back of the textbook: if it returns 4 for two-plus-two every time, you start believing it on the hard problems. This file does that for the **Yang-Mills pipeline**, feeding the project's formulas the standard textbook inputs (the gauge groups SU(2) and SU(3)) and confirming each one lines up with the long-known answer key, every check rubber-stamped by Lean's logic engine. A couple of those checks are structural identities rather than plain arithmetic, and passing them all still does not settle the open 4D mass gap.
+confidence: 78
+breaks: The answer-key arithmetic image understates that some checks are structural identities (curvature tied to the Killing form) and that passing every check does not establish the still-open 4D mass gap.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="11" cy="34" r="3" stroke="var(--text2)"/>
+  <circle cx="11" cy="46" r="3" stroke="var(--text2)"/>
+  <line x1="14" y1="34" x2="27" y2="37" stroke="var(--text2)"/>
+  <line x1="14" y1="46" x2="27" y2="43" stroke="var(--text2)"/>
+  <rect x="27" y="29" width="22" height="22" rx="2" stroke="var(--text2)"/>
+  <line x1="49" y1="36" x2="57" y2="31" stroke="var(--text2)"/>
+  <line x1="49" y1="40" x2="57" y2="40" stroke="var(--text2)"/>
+  <line x1="49" y1="44" x2="57" y2="50" stroke="var(--text2)"/>
+  <line x1="58" y1="25" x2="58" y2="56" stroke="var(--text2)"/>
+  <polyline points="59,31 62,34 69,27" stroke="var(--green)" stroke-width="2.2"/>
+  <polyline points="59,40 62,43 69,36" stroke="var(--green)" stroke-width="2.2"/>
+  <polyline points="59,50 62,53 69,46" stroke="var(--amber)" stroke-width="2.2"/>
+</svg>
+-/
 # Constructive QFT Validation: Eriksson Benchmarks
 
 This file provides compile-time validation of the constructive QFT pipeline

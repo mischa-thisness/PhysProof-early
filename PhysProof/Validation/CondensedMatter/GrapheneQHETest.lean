@@ -17,6 +17,24 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Think of a measuring dial that, for a sheet of pure graphene, only ever settles on three fixed readings -- the exact number 25812.80745 ohms divided by 2, by 6, or by 10 -- and never on the plain divide-by-1 reading that ordinary materials show. This file pins each of those three resistances (plus the Dirac-point twist measured near pi, a half-turn) to its published lab value, proves the allowed readings never overlap, and proves that landing on the forbidden divide-by-1 value would rule out the graphene story -- a built-in tripwire, the **falsifier**. The everyday picture is exact arithmetic on a short list of allowed dial marks.
+confidence: 75
+breaks: The dial captures the three fixed allowed readings, the forbidden one, and the half-turn twist, but not why graphene picks those values -- massless Dirac fermions and a Berry phase pi -- which the file cites but does not derive (it only checks pi lands in the band).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 12 52 A 28 28 0 0 1 68 52" stroke="var(--text2)"/>
+  <circle cx="40" cy="52" r="2.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="40" y1="52" x2="33" y2="25" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="33" cy="25" r="3.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="16" cy="38" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="54" cy="28" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="67" cy="45" r="3.4" stroke="var(--red)"/>
+  <line x1="64.6" y1="47.4" x2="69.4" y2="42.6" stroke="var(--red)"/>
+  <path d="M 33 68 A 7 7 0 0 1 47 68" stroke="var(--amber)"/>
+  <polyline points="45,69.6 47,68 46,65.4" stroke="var(--amber)"/>
+</svg>
+-/
 /- @experiment
 - name: graphene_rxy_nu2
   display_name: "Graphene Hall resistance at ν = 2 (N = 0 plateau)"

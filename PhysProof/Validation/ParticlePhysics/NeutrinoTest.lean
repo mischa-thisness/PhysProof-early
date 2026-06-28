@@ -61,6 +61,28 @@ contagion: 0
   year: 2006
   lab: "LEP"
 -/
+
+/- PLAIN
+Think of three lab readouts pinned to a corkboard — a featherlight scale reading, a 'these two differ' stamp, and a headcount — each as a labeled **Measurement** card next to the range it must fall inside to keep the theory honest. This file proves, by plain arithmetic, that each reading lands in its allowed band: the mass is tiny, the split is non-zero, and the headcount is three (not four — the fourth slot stays empty). It is careful bookkeeping with a referee — every card gets a green check, and nothing is left unproven.
+confidence: 78
+breaks: The corkboard captures the record-plus-interval-check bookkeeping faithfully but hides the physics it points to — why a tiny mass signals the seesaw mechanism, or why anomaly cancellation forces exactly three generations.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="8" width="64" height="64" rx="3" stroke="var(--text2)"/>
+  <rect x="14" y="16" width="52" height="12" rx="1.5" stroke="var(--text2)"/>
+  <rect x="14" y="34" width="52" height="12" rx="1.5" stroke="var(--text2)"/>
+  <rect x="14" y="52" width="52" height="12" rx="1.5" stroke="var(--text2)"/>
+  <polyline points="18,22 20,24 24,19" stroke="var(--green)"/>
+  <polyline points="18,40 20,42 24,37" stroke="var(--green)"/>
+  <polyline points="18,58 20,60 24,55" stroke="var(--green)"/>
+  <line x1="40" y1="22" x2="62" y2="22" stroke="var(--text2)"/>
+  <line x1="40" y1="40" x2="62" y2="40" stroke="var(--text2)"/>
+  <line x1="40" y1="58" x2="56" y2="58" stroke="var(--text2)"/>
+  <circle cx="45" cy="22" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="50" cy="40" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="48" cy="58" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="63" cy="58" r="2.2" stroke="var(--amber)"/>
+</svg>
+-/
 # Neutrino Mass and LEP Generation Count
 
 KATRIN direct neutrino mass measurement and LEP Z-pole constraints

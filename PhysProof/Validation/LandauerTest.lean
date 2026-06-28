@@ -49,6 +49,27 @@ contagion: 0
   year: 2014
   lab: "Simon Fraser"
 -/
+
+/- PLAIN
+Picture a rule that says tearing one page out of a notebook must always release at least a fixed minimum pinch of heat. Two labs measured that pinch with great care, and this file checks their readings against the rule's floor — the green line. Each measurement's error bar reaches that line, the cost stays above zero, and the more careful lab (the shorter bar) landed nearer the mark. The **Landauer bound** is encoded as the number 1, so the whole exercise becomes comparing measured ranges to that one line.
+confidence: 76
+breaks: The drawing shows ranges meeting a line but cannot show that the file only checks 1-sigma compatibility rather than deriving the floor; and 'pinch of heat' hides that the real cost scales as kT for ideal complete erasure.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="9,12 22,12 22,24 19,22 16,25 13,22 9,24 9,12" stroke="var(--text2)"/>
+  <line x1="12" y1="15" x2="19" y2="15" stroke="var(--text2)"/>
+  <path d="M14 11 q -2 -2.5 0 -4.5 q 2 -2 0 -4" stroke="var(--amber)"/>
+  <line x1="26" y1="40" x2="74" y2="40" stroke="var(--green)" stroke-width="2.6"/>
+  <line x1="26" y1="62" x2="74" y2="62" stroke="var(--text2)" stroke-width="1"/>
+  <line x1="40" y1="30" x2="40" y2="49" stroke="var(--amber)"/>
+  <line x1="36" y1="30" x2="44" y2="30" stroke="var(--amber)"/>
+  <line x1="36" y1="49" x2="44" y2="49" stroke="var(--amber)"/>
+  <circle cx="40" cy="37" r="2.6" fill="var(--amber)" stroke="var(--amber)"/>
+  <line x1="58" y1="34" x2="58" y2="47" stroke="var(--amber)"/>
+  <line x1="54.5" y1="34" x2="61.5" y2="34" stroke="var(--amber)"/>
+  <line x1="54.5" y1="47" x2="61.5" y2="47" stroke="var(--amber)"/>
+  <circle cx="58" cy="42" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 # Landauer Erasure Experimental Validation
 
 Direct measurement of the thermodynamic cost of information erasure,

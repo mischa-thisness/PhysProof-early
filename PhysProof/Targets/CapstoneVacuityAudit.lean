@@ -40,6 +40,24 @@ compile error. The companion `assert_no_sorry` / `assert_not_axiom` guards live
 with their own subsystems; this one guards statement strength.
 -/
 
+/- PLAIN
+Imagine a quality inspector who, before letting any flagship contract leave the building, doesn't read the signature but checks that the contract still **says something** — stamping the ones whose terms are intact and rejecting any one quietly blanked down to "I promise that something exists." This file runs exactly that check, at compile time, on the project's four headline results: it fails the whole build if any of their conclusions has been silently softened into a do-nothing statement. The honesty seal is the **assert_not_vacuous** command, and the file's only job is to keep passing it.
+confidence: 80
+breaks: A 'blank page' suggests an empty conclusion, but a vacuous statement can be symbol-rich yet content-free (True, a reflexive a R a, a forced-witness exists x, x = c); the seal also guards only these four named theorems, not the whole library.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="9" y="15" width="27" height="48" rx="2.5" stroke="var(--text2)" />
+  <line x1="14" y1="27" x2="31" y2="27" stroke="var(--green)" />
+  <line x1="14" y1="35" x2="29" y2="35" stroke="var(--green)" />
+  <line x1="14" y1="43" x2="31" y2="43" stroke="var(--green)" />
+  <circle cx="22" cy="54" r="6" stroke="var(--green)" />
+  <polyline points="19,54 21.5,56.5 26,50.5" stroke="var(--green)" stroke-width="2" />
+  <rect x="44" y="15" width="27" height="48" rx="2.5" stroke="var(--text2)" />
+  <line x1="49" y1="33" x2="66" y2="33" stroke="var(--amber)" />
+  <line x1="51" y1="46" x2="64" y2="59" stroke="var(--red)" />
+  <line x1="64" y1="46" x2="51" y2="59" stroke="var(--red)" />
+</svg>
+-/
+
 import PhysProof.Util.AssertNotVacuous
 import PhysProof.Foundations.Awareness.PhysProof
 import PhysProof.Targets.DigitalPhysicsBootstrap

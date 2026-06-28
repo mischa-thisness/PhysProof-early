@@ -14,6 +14,24 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Quantum physics can break a famous fairness inequality, but only up to a hard ceiling of 2√2 ≈ 2.83 — just above the classical limit of 2. This file proves the operator-level reason, not just the arithmetic: picture the 'score' as the **side of a square whose area is capped at 8**. The C*-rule that a thing's square has a predictable size (‖C·C‖ = ‖C‖²) turns that area cap into a cap on the side, the score itself: ‖C‖ ≤ √8 = 2√2. It strengthens an older stub that only checked the bare number 2√2 = √8.
+confidence: 72
+breaks: The square's area cap of 8 is itself the deep result (the sum-of-squares identity C² = 4 − [A0,A1][B0,B1] bounding a commutator product); the picture treats 8 as given and hides that C is a self-adjoint operator, not a number.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="10" y="30" width="28" height="28" stroke="var(--green)"/>
+  <line x1="10" y1="58" x2="38" y2="30" stroke="var(--text2)"/>
+  <polyline points="10,61 10,64 38,64 38,61" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="38" y1="31" x2="49" y2="28" stroke="var(--text2)"/>
+  <line x1="56" y1="64" x2="56" y2="22" stroke="var(--text2)"/>
+  <line x1="49" y1="46" x2="63" y2="46" stroke="var(--text2)"/>
+  <line x1="47" y1="28" x2="66" y2="28" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="56" y1="64" x2="56" y2="46" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="56" y1="46" x2="56" y2="28" stroke="var(--amber)" stroke-width="2.2"/>
+  <polyline points="52,33 56,28 60,33" stroke="var(--amber)" stroke-width="2.2"/>
+</svg>
+-/
 /-
 # Tsirelson's bound: the operator-theoretic core
 

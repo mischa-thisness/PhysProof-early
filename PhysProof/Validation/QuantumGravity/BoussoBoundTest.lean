@@ -19,6 +19,22 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Picture a stadium with a legal occupancy limit posted along its boundary wall, plus an inventory clipboard recording how full it actually is. This file is the clipboard: it writes down the universe's measured crowd — its total entropy — against the boundary's posted **occupancy ceiling** (the Bousso bound, S ≤ A/4), then double-checks the arithmetic that the crowd sits roughly eighteen powers of ten under the cap, while noting that a black hole is the one guest that fills its own limit exactly, sitting flush against the ceiling.
+confidence: 73
+breaks: The posted cap is itself proved elsewhere (Flanagan-Marolf-Wald), not in this file, which only checks the published numbers are mutually consistent; and entropy is a log of microstates, not literally a head count.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="16" x2="70" y2="16" stroke="var(--amber)" stroke-width="2.2"/>
+  <line x1="10" y1="70" x2="70" y2="70" stroke="var(--text2)"/>
+  <rect x="22" y="62" width="12" height="8" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="46" y="22" width="12" height="48" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="52" cy="16" r="5" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="15" y1="18" x2="15" y2="60" stroke="var(--text2)"/>
+  <polyline points="12,23 15,18 18,23" stroke="var(--text2)"/>
+  <polyline points="12,55 15,60 18,55" stroke="var(--text2)"/>
+</svg>
+-/
 /- @experiment
 - name: universe_entropy_egan_lineweaver_log10
   display_name: "Universe entropy (Egan-Lineweaver 2010), log10 in k_B nats"

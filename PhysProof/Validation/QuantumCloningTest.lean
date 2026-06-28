@@ -19,6 +19,28 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Think of a photocopier that, by a law of nature, can never make a flawless copy of a page whose contents it does not already know — the best possible machine still smudges, and there is a hard ceiling of about five parts in six on how faithful the smudge can be. The green line is that ceiling; three real lab attempts (with light, with magnetic spins, with a triple copier) rest right at or just under it, exactly where they should. Above the ceiling the perfect copy is struck out in red: this file proves outright that a flawless copier simply cannot exist. That impossibility proof is the small but genuine **no-cloning** kernel; the rest is faithful bookkeeping, confronting measured numbers against allowed ranges.
+confidence: 72
+breaks: The photocopier image evokes a physical copier, whereas the Lean content is mostly rational fidelity numbers checked against intervals plus a one-line inner-product impossibility over the complex numbers — not the full Hilbert-space cloning machinery nor the optimality proof of the five-parts-in-six bound.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="68" x2="72" y2="68" stroke="var(--text2)"/>
+  <rect x="9" y="46" width="12" height="20" stroke="var(--text2)"/>
+  <line x1="12" y1="53" x2="18" y2="53" stroke="var(--text2)"/>
+  <line x1="12" y1="59" x2="18" y2="59" stroke="var(--text2)"/>
+  <line x1="22" y1="55" x2="40" y2="32" stroke="var(--amber)"/>
+  <line x1="40" y1="32" x2="35" y2="33" stroke="var(--amber)"/>
+  <line x1="40" y1="32" x2="37.5" y2="37" stroke="var(--amber)"/>
+  <line x1="30" y1="28" x2="72" y2="28" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="42" cy="32" r="2.8" fill="var(--amber)" stroke="var(--amber)"/>
+  <circle cx="52" cy="28" r="2.8" fill="var(--amber)" stroke="var(--amber)"/>
+  <circle cx="62" cy="28" r="2.8" fill="var(--amber)" stroke="var(--amber)"/>
+  <line x1="30" y1="13" x2="60" y2="13" stroke="var(--red)" stroke-dasharray="3 3"/>
+  <circle cx="66" cy="13" r="4" stroke="var(--red)"/>
+  <line x1="63" y1="16" x2="69" y2="10" stroke="var(--red)"/>
+</svg>
+-/
 /- @experiment
 - name: buzek_hillery_universal_1to2_ceiling
   display_name: "Bužek-Hillery 1->2 universal cloning ceiling F = 5/6 ≈ 0.8333"

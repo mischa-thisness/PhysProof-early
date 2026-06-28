@@ -18,6 +18,27 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Send a single neutron along two routes at once — one path slightly higher than the other in Earth's gravity — then recombine them, and they arrive subtly out of step: a wave-interference shift caused by gravity tugging on a quantum wave. This file records the famous COW measurement of that shift as a benchmark. The measured-over-predicted phase ratio (about 0.992) is proven to sit inside a narrow acceptance band around 1, with a built-in **falsifier** that fires if the equivalence principle failed for a quantum object by more than a few percent.
+confidence: 78
+breaks: The interferometer rhombus shows one neutron split over two heights, but the picture cannot convey that this is the rare observable where Newton's G and Planck's h appear together.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="9" cy="29" r="2.8" stroke="var(--text2)"/>
+  <polyline points="9,29 40,16 70,29" stroke="var(--text2)"/>
+  <polyline points="9,29 40,42 70,29" stroke="var(--text2)"/>
+  <line x1="40" y1="16" x2="40" y2="42" stroke="var(--text2)" stroke-dasharray="2 2"/>
+  <line x1="22" y1="15" x2="22" y2="22" stroke="var(--text2)"/>
+  <polyline points="19.5,19.5 22,23 24.5,19.5" stroke="var(--text2)"/>
+  <circle cx="70" cy="29" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="14" y1="62" x2="70" y2="62" stroke="var(--text2)"/>
+  <line x1="46" y1="62" x2="62" y2="62" stroke="var(--green)" stroke-width="3.2"/>
+  <circle cx="54" cy="62" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="16" y1="62" x2="30" y2="62" stroke="var(--red)" stroke-width="3.2"/>
+  <line x1="18" y1="58" x2="28" y2="66" stroke="var(--red)"/>
+  <line x1="28" y1="58" x2="18" y2="66" stroke="var(--red)"/>
+</svg>
+-/
 /- @experiment
 - name: cow_neutron_gravitational_phase_ratio
   display_name: "COW neutron gravitational phase: measured/predicted (Littrell 1997)"

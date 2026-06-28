@@ -19,6 +19,25 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+This file is like a quality-control log that pins the world's two black-hole **photographs** — the Event Horizon Telescope's M87* and Sgr A* photon rings — next to Einstein's predicted ring size and checks, with mathematical certainty, that each measured ring lands inside the allowed range. It even proves the textbook **shadow coefficient** √27 (about 5.196) genuinely sits inside the demanded band, and writes down a tripwire: if anyone ever measured M87*'s ring wider than 100 microarcseconds, the whole Kerr prediction would be declared broken.
+confidence: 78
+breaks: The inside-the-band checks are arithmetic containment of fixed rational literals, not a re-derivation of the shadow size from the Schwarzschild metric — only the √27 marker is genuinely re-proved, the ring sizes enter as cited measured inputs.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="24" cy="22" r="11" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="24" cy="22" r="4.5" stroke="var(--text2)"/>
+  <circle cx="55" cy="23" r="12" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="55" cy="23" r="5" stroke="var(--text2)"/>
+  <line x1="8" y1="60" x2="60" y2="60" stroke="var(--text2)"/>
+  <line x1="8" y1="55" x2="8" y2="65" stroke="var(--text2)"/>
+  <line x1="60" y1="55" x2="60" y2="65" stroke="var(--text2)"/>
+  <circle cx="34" cy="60" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="72" y1="52" x2="72" y2="68" stroke="var(--red)"/>
+  <line x1="69" y1="49" x2="75" y2="55" stroke="var(--red)"/>
+  <line x1="75" y1="49" x2="69" y2="55" stroke="var(--red)"/>
+</svg>
+-/
 /- @experiment
 - name: eht_m87_2019_ring_diameter_uas
   display_name: "EHT 2019 M87* ring angular diameter (42 ± 3 μas)"

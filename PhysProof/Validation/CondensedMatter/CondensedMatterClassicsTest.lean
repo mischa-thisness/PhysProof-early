@@ -18,6 +18,29 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Think of a quality inspector with a precise ruler and a spec sheet: for five famous experiments, each measured number comes with an error bar, and the file proves — by exact arithmetic, no rounding — that the number plus-or-minus its error bar sits **entirely inside** the wider window the theory allows. It also proves certain windows never overlap, the way a part stamped for the 2-Kelvin bin provably cannot land in the 330-Kelvin bin. Nothing here is guessed; each check is a closed proof with no gaps.
+confidence: 80
+breaks: The nested-interval image captures the consistency and disjointness proofs exactly but flattens the physics — it says nothing about why these particular windows (lambda point, quantum-Hall plateau, BKT jump, BCS coherence) are the physically meaningful ones.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="26" x2="56" y2="26" stroke="var(--text2)"/>
+  <line x1="10" y1="22" x2="10" y2="30" stroke="var(--text2)"/>
+  <line x1="56" y1="22" x2="56" y2="30" stroke="var(--text2)"/>
+  <line x1="24" y1="26" x2="42" y2="26" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="24" y1="23" x2="24" y2="29" stroke="var(--green)"/>
+  <line x1="42" y1="23" x2="42" y2="29" stroke="var(--green)"/>
+  <circle cx="33" cy="26" r="1.9" fill="var(--green)" stroke="var(--green)"/>
+  <polyline points="61,26 65,30 72,20" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="12" y1="54" x2="32" y2="54" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="12" y1="51" x2="12" y2="57" stroke="var(--green)"/>
+  <line x1="32" y1="51" x2="32" y2="57" stroke="var(--green)"/>
+  <line x1="40" y1="49" x2="40" y2="59" stroke="var(--amber)"/>
+  <line x1="48" y1="54" x2="68" y2="54" stroke="var(--text2)" stroke-width="2.4"/>
+  <line x1="48" y1="51" x2="48" y2="57" stroke="var(--text2)"/>
+  <line x1="68" y1="51" x2="68" y2="57" stroke="var(--text2)"/>
+</svg>
+-/
 /- @experiment
 - name: helium4_lambda_temperature
   display_name: "Superfluid helium-4 lambda transition temperature T_lambda"

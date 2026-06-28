@@ -43,6 +43,24 @@ the statement against a future "simplification" that quietly weakens the
 conclusion to something trivially true.
 -/
 
+/- PLAIN
+Imagine a proofreader who ignores whether your essay's argument is finished and reads only the **headline** under a magnifying glass, flagging any title that secretly says nothing — like "a thing equals itself" or "something exists." That is what the `assert_not_vacuous` command does to a theorem: it inspects only the **claim** being made, not the proof beneath it, and halts the build if that claim is empty (true no matter what), so a half-finished proof can't slip through behind a headline that promised nothing.
+confidence: 80
+breaks: The drawing shows only the reflexive `a = a` catch and the read-the-headline-not-the-proof idea; it cannot depict that the check is purely syntactic and openly misses the harder semantic emptiness it admits it cannot see.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="6" width="64" height="68" rx="4" stroke="var(--text2)"/>
+  <line x1="18" y1="50" x2="52" y2="50" stroke="var(--text2)"/>
+  <line x1="18" y1="58" x2="48" y2="58" stroke="var(--text2)"/>
+  <line x1="18" y1="66" x2="52" y2="66" stroke="var(--text2)"/>
+  <circle cx="24" cy="22" r="2.4" fill="var(--red)" stroke="var(--red)"/>
+  <line x1="28.5" y1="20" x2="34" y2="20" stroke="var(--red)"/>
+  <line x1="28.5" y1="24" x2="34" y2="24" stroke="var(--red)"/>
+  <circle cx="39" cy="22" r="2.4" fill="var(--red)" stroke="var(--red)"/>
+  <circle cx="31" cy="22" r="13" stroke="var(--green)" stroke-width="2"/>
+  <line x1="40.2" y1="31.2" x2="52" y2="43" stroke="var(--green)" stroke-width="2.4"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: de Moura & Ullrich, "The Lean 4 Theorem Prover and Programming Language", CADE 28 (2021)
   url: https://doi.org/10.1007/978-3-030-79876-5_37

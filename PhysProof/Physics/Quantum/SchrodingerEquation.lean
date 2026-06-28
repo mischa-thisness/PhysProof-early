@@ -49,6 +49,26 @@ are fully proven. `schrodingerWavefunction` now uses Mathlib's Laplacian
 `hydrogen_hamiltonian_selfadjoint`) are `sorry`-filled with real type signatures.
 -/
 
+/- PLAIN
+This file pins down the rule for how a quantum state turns as time passes — the **time-evolution operator** e^(−iHt) of the Schrodinger equation. Picture a clock hand that spins at a steady rate but never grows or shrinks: the file rigorously proves that this turning preserves the hand's length (probability is conserved, the green circle) and that two hands spinning at different rates stay locked at a right angle (states of distinct energy are orthogonal). The one clock it cannot yet build from scratch is the hydrogen atom, where the singular pull of the nucleus funnels the machinery to a point — so that case is left as an honest, dashed placeholder.
+confidence: 72
+breaks: The spinning-clock image fits the genuine abstract theorems but hides that Born-rule conservation here is FED the integration-by-parts physics as a hypothesis rather than derived, and the hydrogen clock is an unbuilt (vacuously-stated) placeholder, not a finished mechanism.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="30" cy="37" r="19" stroke="var(--green)"/>
+  <circle cx="30" cy="37" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="30" y1="37" x2="42" y2="25" stroke="var(--green)" stroke-width="2.6"/>
+  <line x1="30" y1="37" x2="41" y2="48" stroke="var(--green)" stroke-width="1.8"/>
+  <polyline points="34.2,32.8 38.5,37 34.2,41.2" stroke="var(--text2)"/>
+  <path d="M 16 19 A 18 18 0 0 1 44 15" stroke="var(--text2)" stroke-width="1.4"/>
+  <polyline points="41,11 45,15 40,17" stroke="var(--text2)" stroke-width="1.4"/>
+  <circle cx="63" cy="61" r="10" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <line x1="57" y1="54" x2="63" y2="61" stroke="var(--amber)" stroke-width="1.8"/>
+  <line x1="69" y1="54" x2="63" y2="61" stroke="var(--amber)" stroke-width="1.8"/>
+  <line x1="63" y1="61" x2="63" y2="69" stroke="var(--amber)" stroke-width="1.8"/>
+  <circle cx="63" cy="61" r="2" fill="var(--amber)" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II
   url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0

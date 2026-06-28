@@ -58,6 +58,27 @@ contagion: 0
   year: 2022
   lab: "EHT"
 -/
+
+/- PLAIN
+Imagine a manufacturer's spec sheet that says a part should measure between 38 and 46 millimetres; you take a real part, lay it on a number line, draw its error bar to either side, and check the whole band lands inside the printed range. This file does exactly that for two telescope photographs of black holes: it records each measured shadow size with its uncertainty as a **Measurement** and proves, by arithmetic the computer rechecks, that the band sits inside the window general relativity predicts — while a rival theory predicting a tiny shadow lands well outside that window and is ruled out.
+confidence: 82
+breaks: The GR window is drawn as a fixed neutral bracket because it is imported as a cited EHT number, not derived from the Kerr metric; only the band-fits-inside-window arithmetic is actually proved.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="16" r="10" stroke="var(--text2)"/>
+  <circle cx="40" cy="16" r="4.5" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="40" y1="27" x2="40" y2="54" stroke="var(--text2)"/>
+  <line x1="6" y1="60" x2="74" y2="60" stroke="var(--text2)"/>
+  <polyline points="24,60 24,47 64,47 64,60" stroke="var(--text2)"/>
+  <line x1="33" y1="60" x2="47" y2="60" stroke="var(--green)" stroke-width="2.6"/>
+  <line x1="33" y1="56" x2="33" y2="64" stroke="var(--green)"/>
+  <line x1="47" y1="56" x2="47" y2="64" stroke="var(--green)"/>
+  <line x1="8" y1="60" x2="16" y2="60" stroke="var(--red)" stroke-width="2.6"/>
+  <line x1="8" y1="57" x2="8" y2="63" stroke="var(--red)"/>
+  <line x1="16" y1="57" x2="16" y2="63" stroke="var(--red)"/>
+  <line x1="9" y1="48" x2="15" y2="54" stroke="var(--red)"/>
+  <line x1="15" y1="48" x2="9" y2="54" stroke="var(--red)"/>
+</svg>
+-/
 # Black Hole Shadow Validation
 
 Event Horizon Telescope measurements of black hole shadows for M87* (2019)

@@ -45,6 +45,22 @@ contagion: 0
   year: 2019
   lab: "Theory"
 -/
+
+/- PLAIN
+Picture two ultra-precise kitchen scales weighing the very same coin, each printing a reading with a tiny certified margin of error — drawn here as two short error bars on a number line. This file checks, by exact arithmetic, that the two margins don't quite overlap (a real near-miss, the amber gap between the bars), that both readings still sit inside one wider 'acceptable' band, and that neither reading is zero (the ruled-out mark at the far left) — the quantity being weighed is the electron's **anomalous magnetic moment**. The everyday move is just comparing number-ranges; the file itself does no quantum physics.
+confidence: 74
+breaks: The scales-and-bars picture nails the proved interval disjointness, containment, and nonzero checks, but hides that one reading is a 12,672-diagram QED computation and the other a Penning-trap measurement, and that their near-miss is the still-open alpha tension.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="46" x2="72" y2="46" stroke="var(--text2)"/>
+  <circle cx="8" cy="46" r="2.6" stroke="var(--red)"/>
+  <rect x="22" y="32" width="38" height="28" rx="3" stroke="var(--text2)"/>
+  <path d="M27 42 V50 M27 46 H37 M37 42 V50" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="32" cy="46" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M43 46 H53 M43 42 V50 M53 42 V50" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="48" cy="46" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M37.5 43 L40 46 L37.5 49 M43.5 43 L41 46 L43.5 49" stroke="var(--amber)"/>
+</svg>
+-/
 # Electron g-2 Precision Test
 
 The electron anomalous magnetic moment a_e = (g-2)/2 is the most precisely

@@ -28,6 +28,27 @@ of Pauli.lean via the Kronecker product. They are self-adjoint involutions
 identity holds for them, and the commutator obstruction evaluates to 4·(σY⊗σY).
 This is the concrete substrate the abstract bound was always about.
 -/
+
+/- PLAIN
+Picture two distant players, each holding two simple yes/no measuring gadgets, who play a coordination game; a classical rulebook caps their combined score at 2, while quantum gadgets push it higher — but only up to a strict ceiling of about 2.83 (= 2√2), never past it. This file builds those quantum gadgets out of the standard **Pauli matrix** building blocks and, by exact arithmetic on small grids of numbers, proves the best achievable score rises past the classical cap and lands **precisely on the ceiling**, not a hair above or below.
+confidence: 76
+breaks: the single "score" the bar shows is really an operator norm (the maximum over all quantum states) and each "gadget" is a 4x4 Pauli matrix, so the per-round game picture is a simplification of the exact spectral statement.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="16" r="4" stroke="var(--text2)"/>
+  <rect x="4" y="27" width="6" height="6" stroke="var(--text2)"/>
+  <rect x="13" y="27" width="6" height="6" stroke="var(--text2)"/>
+  <circle cx="68" cy="16" r="4" stroke="var(--text2)"/>
+  <rect x="61" y="27" width="6" height="6" stroke="var(--text2)"/>
+  <rect x="70" y="27" width="6" height="6" stroke="var(--text2)"/>
+  <line x1="11" y1="34" x2="33" y2="64" stroke="var(--text2)"/>
+  <line x1="69" y1="34" x2="47" y2="64" stroke="var(--text2)"/>
+  <line x1="30" y1="66" x2="50" y2="66" stroke="var(--text2)"/>
+  <line x1="31" y1="37" x2="49" y2="37" stroke="var(--amber)" stroke-dasharray="3 2"/>
+  <line x1="40" y1="66" x2="40" y2="22" stroke="var(--green)" stroke-width="2.8"/>
+  <line x1="31" y1="22" x2="49" y2="22" stroke="var(--green)"/>
+  <circle cx="40" cy="22" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 import PhysProof.Physics.Quantum.Pauli
 import PhysProof.Physics.Quantum.TsirelsonBound
 import Mathlib.LinearAlgebra.Matrix.Kronecker

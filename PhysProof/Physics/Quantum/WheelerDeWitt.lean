@@ -19,6 +19,22 @@ links:
 /- NARRATIVE
 The Wheeler-DeWitt equation HΨ = 0 is the Schrodinger equation of the universe, but the Hamiltonian constraint H = 0 means there is no external time parameter, posing the deepest "It from Bit" challenge for cosmology: time must emerge from within the wave function rather than being imposed from outside. This file formalizes the minisuperspace reduction to FLRW cosmology, where the WDW equation becomes the ODE (-d²/da² + U(a))Ψ(a) = 0. The MinisuperspaceWDW structure carries the cosmological constant and spatial curvature, with MinisuperspaceWDW.potential defining U(a) = k·a² − (Λ/3)·a⁴; the WheelerDeWittEquation structure binds real mathematical content — differentiability via hamiltonianConstraint, the pointwise iteratedDeriv 2 condition via potential_equation, and IntegrableOn-based normalizability. References include DeWitt (1967), Hartle-Hawking (1983), Page-Wootters (1983), and Isham (1992). On formalization status: there are zero sorry proof-terms. Three minisuperspace lemmas are genuinely proved — flat_potential_eq, potential_at_zero, and deSitter_turning_point (the de Sitter turning point at a² = 3/Λ). The three deeper conceptual bridges — wdw_vs_stone, page_wootters_mechanism, and hartle_hawking_no_boundary — are stated as opaque Props (WdwVsStoneHolds, PageWoottersMechanismHolds, HartleHawkingNoBoundaryHolds) and discharged honestly through three named local axioms, not sorrys, so they surface visibly under #print axioms. Four assert_no_sorry regression guards confirm the sorry-free status.
 -/
+
+/- PLAIN
+Picture the size of the whole universe as a bead sitting on a curved track whose shape is fixed by two dials: how stretchy space is and how curved it is. This file writes down the exact shape of that track for the **Wheeler-DeWitt equation**, U(a) = k·a² − (Λ/3)·a⁴, and checks a few honest facts (the two green marks): the track is level right at the start, and for a stretchy universe it crosses level again at one special size, a turning point. The famous claim it is named for — that a universe with no outside clock can still feel time pass — is the dashed clock floating off to the side: a clearly-labeled placeholder, an IOU rather than a finished proof.
+confidence: 60
+breaks: the bead-on-a-track is classical intuition, whereas the real wave function is a complex quantum amplitude obeying a second-order constraint, not a particle rolling — and the dashed-clock "time without an outside clock" idea is only a labeled axiom here, not something the file proves.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="55" x2="70" y2="55" stroke="var(--text2)"/>
+  <path d="M12 55 C 19 32 26 21 32 21 C 39 21 49 43 54 55 C 58 63 62 68 66 72" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="32" cy="17.5" r="3.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="12" cy="55" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="54" cy="55" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="63" cy="16" r="7" stroke="var(--amber)" stroke-dasharray="2.5 2.5"/>
+  <line x1="63" y1="16" x2="63" y2="10" stroke="var(--amber)"/>
+  <line x1="63" y1="16" x2="67" y2="18" stroke="var(--amber)"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: DeWitt, "Quantum Theory of Gravity. I. The Canonical Theory", Phys. Rev. 160 (1967) 1113-1148
   url: https://doi.org/10.1103/PhysRev.160.1113

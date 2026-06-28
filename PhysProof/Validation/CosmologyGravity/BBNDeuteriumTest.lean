@@ -79,6 +79,25 @@ contagion: 0
   year: 2010
   lab: "VLT/UVES (metal-poor halo stars)"
 -/
+
+/- PLAIN
+Imagine a single dial that sets how much of several ingredients should come out of one cosmic oven. This file is the audit sheet that checks the universe's actual amounts of three light elements against what that one dial — the baryon density read off the early-universe afterglow — predicts. For **deuterium** and **helium** the predicted and observed ranges overlap, so they sit right on target; but **lithium** comes out about three times too low, its predicted and observed ranges leaving a clean gap. The sheet proves those two lithium numbers simply cannot both be right, recording the mismatch honestly instead of fudging it.
+confidence: 78
+breaks: The single dial is really fixed at two cosmic epochs (3 minutes vs 380 000 years), and the green 'overlap' for deuterium is a 2σ-in-quadrature agreement, not the literal interval touching the bars show.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="13" r="7" stroke="var(--text2)"/>
+  <line x1="40" y1="13" x2="45" y2="9" stroke="var(--text2)"/>
+  <line x1="40" y1="20" x2="40" y2="70" stroke="var(--text2)"/>
+  <line x1="20" y1="33" x2="44" y2="33" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="36" y1="37" x2="60" y2="37" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="22" y1="47" x2="45" y2="47" stroke="var(--green)"/>
+  <line x1="37" y1="51" x2="59" y2="51" stroke="var(--green)"/>
+  <line x1="15" y1="63" x2="31" y2="63" stroke="var(--red)"/>
+  <line x1="31" y1="61" x2="31" y2="65" stroke="var(--red)"/>
+  <line x1="47" y1="67" x2="63" y2="67" stroke="var(--red)"/>
+  <line x1="47" y1="65" x2="47" y2="69" stroke="var(--red)"/>
+</svg>
+-/
 # BBN Primordial Deuterium and the Lithium Problem
 
 Big Bang Nucleosynthesis (BBN) predicts the primordial light-element abundances
