@@ -22,6 +22,27 @@ auditDate: 2026-06-02
 This file formalizes a cluster of John Wheeler's "universe as a computer" metaphors — programmability, simulation, self-models, and mind — and asks an honest question: of these evocative ideas, which actually have a provable mathematical kernel, and which are only philosophy? The two genuine theorems both concern simulation. simulation_preserves_orbits proves that if a map h intertwines a single step of two dynamical systems (a semiconjugacy, captured by the definition Simulates: h (f a) = g (h a)), then by induction it intertwines every number of steps, h (f^[n] a) = g^[n] (h a) — so a faithful one-step simulation reproduces the entire trajectory, the precise reading of Wheeler's metaphor 19 ("simulated with arbitrarily great accuracy"). simulation_exists_injective_encoding shows any Countable state space injects into ℕ, the existence half of the Church-Turing-Deutsch reading (following Deutsch 1985 and Bostrom 2003 per the @dashboard metadata). The empirical reach is deliberately limited: as the docstrings' explicit FORMALIZATION GAP notes state, neither theorem constructs a simulation map for physical law nor asserts physics is computable — that remains the Church-Turing-Deutsch conjecture, not a result here. The mind-involving metaphors (18, 20, 26, 29, 43) get only honest structural carriers — SelfModel, ProgrammaticProjection, Programmable — which define notions without claiming our world instantiates them, cross-referencing AWARENESS condition A1 rather than fabricating theorems. The file is fully proved with zero open sorrys and zero axioms; both theorems pass assert_pure_kernel guards, confirming they rest on classical logic alone with no project axiom.
 -/
 
+/- PLAIN
+Picture two windup music boxes side by side, their cranks joined rung by rung like a ladder: if the bottom rung faithfully carries one turn of the first crank into the matching turn of the second, then cranking any number of turns keeps both songs in perfect lockstep forever — that lockstep-by-induction is exactly what the **simulation** theorem proves, that matching one step forces matching every step. A second result just says any collection you can list one item at a time can be given unique numbered tags. The file is careful to add only these two honest results and to leave the dreamier "the universe is a mind" metaphors as named placeholders, never pretending to prove them.
+confidence: 72
+breaks: the ladder shows only the simulation-lockstep theorem; it omits the second (countable-state to injective-ℕ-encoding) result and the file's central honesty move — that the self-model and mind metaphors get only definitional carriers, and that nothing here claims the actual universe is computable.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="17" y1="24" x2="37" y2="24" stroke="var(--text2)"/>
+  <line x1="43" y1="24" x2="63" y2="24" stroke="var(--text2)"/>
+  <line x1="17" y1="56" x2="37" y2="56" stroke="var(--text2)"/>
+  <line x1="43" y1="56" x2="63" y2="56" stroke="var(--text2)"/>
+  <circle cx="14" cy="24" r="3" stroke="var(--text2)"/>
+  <circle cx="40" cy="24" r="3" stroke="var(--text2)"/>
+  <circle cx="66" cy="24" r="3" stroke="var(--text2)"/>
+  <circle cx="14" cy="56" r="3" stroke="var(--text2)"/>
+  <circle cx="40" cy="56" r="3" stroke="var(--text2)"/>
+  <circle cx="66" cy="56" r="3" stroke="var(--text2)"/>
+  <line x1="14" y1="27" x2="14" y2="53" stroke="var(--green)" stroke-width="2.6"/>
+  <line x1="40" y1="27" x2="40" y2="53" stroke="var(--green)"/>
+  <line x1="66" y1="27" x2="66" y2="53" stroke="var(--green)"/>
+</svg>
+-/
+
 import PhysProof.Wheeler.Basic
 import Mathlib.Logic.Function.Iterate
 import Mathlib.Logic.Function.Basic

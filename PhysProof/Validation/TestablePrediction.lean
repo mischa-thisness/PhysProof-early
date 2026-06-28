@@ -67,6 +67,24 @@ instance, with theoretical bound (0, infinity) and measurement from the lattice 
 glueball spectrum.
 -/
 
+/- PLAIN
+Think of a forecast that says "tomorrow will be between these two limits" — the green brackets — and a thermometer reading of "15, give or take 1," drawn as a dot with error bars. This file builds a reusable form that staples any such predicted **range** to any **measurement-with-error-bars** and checks whether the whole give-or-take window sits inside the predicted range. The amber reading fits cleanly inside, so the theory survives; the red reading pokes its window past the bracket, so the rule called **falsify** automatically declares that forecast wrong. The clever part: one short proof runs this check for every experiment in the project at once, so each new test inherits the wrongness-check for free.
+confidence: 80
+breaks: The two example readings can't show that ONE generic typeclass theorem (modus tollens / contrapositive) does the check for all experiments at once, and 'fits inside' is exact set-interval containment, not casual visual overlap.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="19,24 12,24 12,56 19,56" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="61,24 68,24 68,56 61,56" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="30" y1="33" x2="46" y2="33" stroke="var(--amber)"/>
+  <line x1="30" y1="29" x2="30" y2="37" stroke="var(--amber)"/>
+  <line x1="46" y1="29" x2="46" y2="37" stroke="var(--amber)"/>
+  <circle cx="38" cy="33" r="2" fill="var(--amber)" stroke="var(--amber)"/>
+  <line x1="53" y1="48" x2="75" y2="48" stroke="var(--red)"/>
+  <line x1="53" y1="44" x2="53" y2="52" stroke="var(--red)"/>
+  <line x1="75" y1="44" x2="75" y2="52" stroke="var(--red)"/>
+  <circle cx="64" cy="48" r="2" fill="var(--red)" stroke="var(--red)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Popper, "The Logic of Scientific Discovery", Routledge (1959)
   url: https://doi.org/10.4324/9780203994627

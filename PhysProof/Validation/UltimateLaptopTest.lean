@@ -18,6 +18,24 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Picture a tall tape measure whose top mark sits at the physical ceiling for computation. Near the base you record two real objects — a short 2003 computer and a taller 2025 one (the newer one really is taller, machine-checked). The top mark is Lloyd's **theoretical ceiling** from his physics paper. The file writes down all three numbers and proves each recorded height sits far below the top, with a vast skipped distance between the recorded marks and the ceiling. It even bakes in a tripwire just above the mark: if anyone ever measured something up there, the rule says the underlying physics would be proven wrong.
+confidence: 77
+breaks: The top mark reads like a derived physical limit, but the file only stores the ceiling 5.4258×10⁵⁰ as a cited numeric literal and proves arithmetic comparisons — it never derives 2mc²/(πℏ) from quantum mechanics.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="22" y1="74" x2="22" y2="14" stroke="var(--text2)"/>
+  <line x1="16" y1="74" x2="54" y2="74" stroke="var(--text2)"/>
+  <line x1="18" y1="60" x2="22" y2="60" stroke="var(--text2)"/>
+  <line x1="18" y1="48" x2="22" y2="48" stroke="var(--text2)"/>
+  <polyline points="22,44 17,40 27,36 17,32 27,28 22,24" stroke="var(--text2)"/>
+  <line x1="14" y1="14" x2="48" y2="14" stroke="var(--amber)" stroke-width="2.4"/>
+  <circle cx="22" cy="14" r="2.6" fill="var(--amber)" stroke="var(--amber)"/>
+  <rect x="30" y="67" width="6" height="7" stroke="var(--green)"/>
+  <rect x="40" y="58" width="6" height="16" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="14" y1="9" x2="40" y2="9" stroke="var(--red)" stroke-dasharray="2 2"/>
+</svg>
+-/
 /- @experiment
 - name: commodity_laptop_2003_ops_per_second
   display_name: "2003 commodity laptop ops/sec (Moore's law anchor low)"

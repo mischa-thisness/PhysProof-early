@@ -21,6 +21,28 @@ auditDate: 2026-06-02
 John Wheeler's "It from Bit" speculation came with a list of forty-eight metaphors casting the universe as a computer, and the honest question is how many of these admit real mathematics versus pure poetry. This capstone of the Wheeler subtree answers that with an auditable verdict rather than a slogan. The central definition, classifyMetaphor : MetaphorId -> FormalStatus, assigns each of the forty-eight entries one of four honest statuses: hasKernel for genuine new sorry-free theorems (e.g. metaphor 5 to NetworkMachine.asyncStep_comm, 46 to finitism_eventual_periodicity), reuseCited for existing PhysProof theorems (28 to reversible_CA_information_conservation, 47 to the Bekenstein bound), structuralOnly for carrier defs like Memory and AdminHierarchy, and philosophical for entries with no tractable formal core. Following the RevElephantTaxonomy "tautology of construction" framing, the map is a curatorial judgment compiled to Lean; the load-bearing content is the per-metaphor anchors, not the keyword theorem. classifyMetaphor_uses_all_buckets proves the classification is surjective (every bucket non-empty), and count_hasKernel, count_reuseCited, count_structuralOnly, count_philosophical plus counts_partition pin the exact 17/9/11/11 tally by kernel decide, machine-checking the prose. The empirical reach is indirect, through cited physics theorems (Landauer, Bekenstein, Lloyd). The file is fully proved with zero open sorrys and zero axioms; the three textual "sorry" matches are prose, and assert_pure_kernel guards certify classical-logic-only, project-axiom-free proofs.
 -/
 
+/- PLAIN
+Imagine a quality-control inspector working down a list of forty-eight slogans about "the universe is a computer," pressing one of four honest stamps onto each and dropping it into the matching bin: this one has a real proof behind it (green), this one reuses a proof we already have, this one is just a labeled empty box, and this one is frankly only poetry (amber). A separate tally machine then certifies that all four bins actually got used and counts exactly how many landed in each (17, 9, 11, and 11), so nobody can later claim the pile is all triumphs or all hand-waving. The point of the **classifyMetaphor** sorter is the refusal to pretend a slogan is more than it is.
+confidence: 73
+breaks: The four non-empty bins capture the surjectivity check, but the drawing cannot show the exact 17/9/11/11 counts or that the real content is the named theorem anchored behind each "genuine" stamp rather than the sorter itself.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="7" y1="9" x2="29" y2="9" stroke="var(--text2)"/>
+  <line x1="7" y1="14" x2="29" y2="14" stroke="var(--text2)"/>
+  <line x1="7" y1="19" x2="25" y2="19" stroke="var(--text2)"/>
+  <rect x="41" y="7" width="17" height="9" rx="1.5" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="49.5" y1="16" x2="49.5" y2="30" stroke="var(--green)"/>
+  <polyline points="46,26 49.5,30 53,26" stroke="var(--green)"/>
+  <rect x="6" y="46" width="14" height="20" stroke="var(--green)"/>
+  <rect x="23" y="46" width="14" height="20" stroke="var(--text2)"/>
+  <rect x="40" y="46" width="14" height="20" stroke="var(--text2)"/>
+  <rect x="57" y="46" width="14" height="20" stroke="var(--amber)"/>
+  <circle cx="13" cy="57" r="3.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="30" cy="57" r="2.6" stroke="var(--text2)"/>
+  <circle cx="47" cy="57" r="2.6" stroke="var(--text2)"/>
+  <circle cx="64" cy="57" r="3" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Wheeler.Basic
 import PhysProof.Wheeler.Architecture
 import PhysProof.Wheeler.InformationReduction

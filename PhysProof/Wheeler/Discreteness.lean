@@ -22,6 +22,25 @@ auditDate: 2026-06-02
 This module gives mathematical teeth to John Wheeler's speculation that the universe might be "totally finitistic — finite everywhere and in every way," a digital computer, a cellular automaton, or a lattice. The load-bearing result, finitism_eventual_periodicity, proves that any deterministic step map g on a finite state space has an eventually-periodic orbit from every start: by Mathlib's pigeonhole (Finite.exists_ne_map_eq_of_infinite over the iterate sequence), the system must revisit a state and then cycle forever. Its companion finitism_periodic_of_bijective strengthens this for reversible (injective) dynamics to purely periodic orbits with no transient tail — the discrete shadow of the Poincaré recurrence theorem, proved by cancelling the injective iterate. The module also proves digital_approximates_analogue (every real sits within any epsilon of a rational, via exists_rat_near, the honest core of metaphor 15), re-exports the CellularAutomata module's reversible_CA_information_conservation as ca_reversible_conserves_information, and adds ca_evolve_globalRule_comm by induction — deliberately replacing that module's vacuous synTaut-flagged CA_deterministic with a lemma that actually says one evolution step equals one global-rule application. The empirical connection is honestly bounded: the docstrings flag that finiteness of physical state space is metaphor 46 itself (assumed, not settled), that approximability is not identity, and that the abstract lattice carries no Lorentz-invariant-spacetime commitment. Verified status: zero real sorrys (the only "sorry" token sits in a comment), zero axioms, all five theorems genuinely proved, with four assert_pure_kernel guards confirming classical-logic-only kernels.
 -/
 
+/- PLAIN
+Imagine a board game with a fixed, finite number of possible positions, where each turn's rule deterministically picks the next position. Starting anywhere, you wander for a while, but sooner or later you must land on a position you have already seen, and from then on the game loops forever around that cycle. If the rule is reversible, the loop even returns to the exact starting position, leaving no lead-in tail. That clockwork inevitability is the heart of **finitism_eventual_periodicity** and its reversible Poincaré-recurrence companion: a finite, deterministic universe cannot keep inventing genuinely new states forever.
+confidence: 82
+breaks: The loop picture assumes the finite state count the module only assumes (not proves) for the physical universe; real quantum dynamics is infinite-dimensional, where recurrence is at best approximate and astronomically slow.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="16" cy="14" r="3" stroke="var(--text2)"/>
+  <line x1="18.5" y1="15.5" x2="47" y2="22" stroke="var(--text2)"/>
+  <circle cx="50" cy="24" r="3.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="66" cy="44" r="3.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="50" cy="64" r="3.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="34" cy="44" r="3.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="52.5" y1="27" x2="63.5" y2="41" stroke="var(--green)" stroke-width="2"/>
+  <line x1="63.5" y1="47" x2="52.5" y2="61" stroke="var(--green)" stroke-width="2"/>
+  <line x1="47.5" y1="61" x2="36.5" y2="47" stroke="var(--green)" stroke-width="2"/>
+  <line x1="36.5" y1="41" x2="47.5" y2="27" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="47,31.7 47.5,27 43.1,28.6" stroke="var(--green)" stroke-width="2.4"/>
+</svg>
+-/
+
 import PhysProof.Wheeler.Basic
 import PhysProof.Foundations.CellularAutomata
 import Mathlib.Logic.Function.Iterate

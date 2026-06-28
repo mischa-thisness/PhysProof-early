@@ -19,6 +19,26 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Think of three lab report cards, each pairing a real experimental reading with the band of values theory says it may fall in: how many search steps a quantum computer needs (2), how sharply it can measure a phase (an exponent near 0.85), and how pure an input ingredient must be for an error-cleanup recipe to work (95% against an 85.85% floor). The file mechanically stamps each reading as a dot sitting inside its allowed green window, and adds one **falsifier** showing that a claim of beating the minimum search-step count lands outside its window, which is impossible. It is an inspector checking measurements against spec windows, every check done as exact arithmetic rather than rounding.
+confidence: 76
+breaks: The window-versus-reading image captures the interval-membership arithmetic exactly but loses why each band is what it is: the quadratic search speedup, the Heisenberg precision limit, and the distillation convergence threshold that make these laws, not arbitrary manufacturing tolerances.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="14" y1="18" x2="66" y2="18" stroke="var(--text2)" stroke-width="1.1"/>
+  <line x1="38" y1="18" x2="42" y2="18" stroke="var(--green)" stroke-width="3"/>
+  <circle cx="40" cy="18" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="14" y1="34" x2="66" y2="34" stroke="var(--text2)" stroke-width="1.1"/>
+  <line x1="28" y1="34" x2="62" y2="34" stroke="var(--green)" stroke-width="3"/>
+  <circle cx="52" cy="34" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="14" y1="50" x2="66" y2="50" stroke="var(--text2)" stroke-width="1.1"/>
+  <line x1="42" y1="50" x2="62" y2="50" stroke="var(--green)" stroke-width="3"/>
+  <circle cx="56" cy="50" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="14" y1="66" x2="66" y2="66" stroke="var(--text2)" stroke-width="1.1"/>
+  <line x1="14" y1="66" x2="30" y2="66" stroke="var(--red)" stroke-width="3"/>
+  <circle cx="50" cy="66" r="2.6" fill="var(--red)" stroke="var(--red)"/>
+</svg>
+-/
 /- @experiment
 - name: grover_3qubit_iterations
   display_name: "Grover 3-qubit optimal iteration count (IonQ 2017)"

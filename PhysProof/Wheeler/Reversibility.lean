@@ -22,6 +22,28 @@ auditDate: 2026-06-02
 This module formalizes four of Wheeler's "universe as computer" metaphors — mechanism/determinism/reversibility (16), the synchronous clock (22), asynchronous update (35), and statistical indeterminism (36) — turning loose physical slogans into checkable mathematics. Its load-bearing kernel is finite_reversible_trichotomy: on a finite state space a self-map f is injective iff bijective iff surjective, proved cleanly via Mathlib's Finite.injective_iff_surjective. This is the discrete shadow of quantum unitarity and classical Liouville flow — a finite deterministic dynamics that never merges states never loses any either, so reversibility-as-no-information-loss automatically equals reversibility-as-invertibility and reversibility-as-full-reachability. The file then reuses genuinely proved gates from ReversibleComputation: fredkin_reversible and toffoli_reversible re-export fredkinGate_bijective/toffoliGate_bijective, and fredkin_surjective_via_trichotomy ties the gate to the new kernel. Metaphors 22/35/36 are captured structurally — asyncStep with its lemma asyncStep_eq_of_ne (only the scheduled node changes), and the transition relation NondetStep with funRel_deterministic showing determinism is exactly functionality, following Fredkin–Toffoli's "Conservative Logic" (1982). The empirical touchpoint is honest and bounded: the trichotomy needs Finite, whereas physical reversibility (unitarity) lives on infinite-dimensional Hilbert space where injective need not imply surjective (the shift map counterexample), so this is an explicitly flagged idealization, and the 22/35/36 carriers define notions without asserting which one the universe is. Status: the file is fully proved — zero real sorrys, zero axioms — with four assert_pure_kernel guards confirming the kernels rest on classical logic alone with no project axioms.
 -/
 
+/- PLAIN
+Picture a row of numbered chairs with a fixed rule that reshuffles everyone among them, all inside a box that says 'finitely many chairs'. The central fact, the **finite reversibility trichotomy**, is that within that box 'no two people ever land on the same chair' automatically forces 'every chair stays occupied' and 'you can always run the shuffle backwards' — these three are the same thing, the pigeonhole principle in disguise. The file proves this, then checks it on real reversible logic gates and adds tidy descriptions of updating one chair at a time versus all at once, and of rules that branch instead of deciding.
+confidence: 80
+breaks: The drawing captures only the finite-trichotomy kernel (metaphor 16); it omits the async-update and branching-relation carriers (35/36) and cannot show that erasing the finite box breaks the equivalence.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="9" width="68" height="62" rx="4" stroke="var(--text2)"/>
+  <circle cx="18" cy="24" r="3.2" stroke="var(--text2)"/>
+  <circle cx="34" cy="24" r="3.2" stroke="var(--text2)"/>
+  <circle cx="50" cy="24" r="3.2" stroke="var(--text2)"/>
+  <circle cx="66" cy="24" r="3.2" stroke="var(--text2)"/>
+  <line x1="18" y1="27" x2="34" y2="53" stroke="var(--green)"/>
+  <line x1="34" y1="27" x2="66" y2="53" stroke="var(--green)"/>
+  <line x1="50" y1="27" x2="18" y2="53" stroke="var(--green)"/>
+  <line x1="66" y1="27" x2="50" y2="53" stroke="var(--green)"/>
+  <circle cx="18" cy="56" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="34" cy="56" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="50" cy="56" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="66" cy="56" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M66 60 C60 68 24 68 18 60" stroke="var(--green)"/>
+</svg>
+-/
+
 import PhysProof.Wheeler.Basic
 import PhysProof.Foundations.ReversibleComputation
 import Mathlib.Data.Fintype.Pigeonhole

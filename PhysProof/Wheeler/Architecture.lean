@@ -22,6 +22,26 @@ auditDate: 2026-06-02
 This file formalizes the first cluster of Wheeler's "universe as a computer" metaphors (1-7 and 13), which ask what KIND of computer the cosmos might resemble: a serial Turing tape, a parallel array of sub-computers, a network with no global clock, or a finite/homogeneous/heterogeneous collection. Rather than claiming the universe IS any such machine, it gives each metaphor a precise mathematical referent. A serial computer is the n-fold iteration of a step map f, and serialRun_add records the iteration semigroup law (m+n steps factor as n then m). A parallel array updates each site independently, and parallelRun_iterate proves the global n-step evolution factors componentwise with no cross-talk. Finite arrays get exact state counts via homogeneous_array_card (card S ^ n) and heterogeneous_array_card (∏ card Sᵢ). The network case is carried by the NetworkMachine structure, whose genuine content is asyncStep_comm: under LocalUpdates, asynchronous single-node steps at distinct nodes commute (the diamond property), so a local network is schedule-independent despite having no global clock, with ofParallel_asyncStep_comm and ofParallel_localUpdates as non-vacuous witnesses. The empirical bite is deferred by design: metaphor 7's "infinite power" is honestly answered not here but by the finite-energy operation-rate ceiling in Thermodynamics.lean. Formally the file is sorry-free and axiom-free; the only "sorry" token sits in a comment asserting that absence, and seven assert_pure_kernel guards certify the kernels rest on classical logic alone.
 -/
 
+/- PLAIN
+Imagine asking "what sort of machine is the universe?" and pinning each candidate down exactly. A row of n on/off switches has precisely 2^n possible settings (the finite-array count); a bank of independent cash registers, each ringing up its own line, ends the day exactly as if each had run alone (no cross-talk); and if two workers in separate rooms each flip their own switch, it makes no difference who goes first — both orders land on the very same final state. That last fact about a clockless **network machine** is the file's genuine payoff: local updates make the firing order irrelevant, so the machine is deterministic with no shared clock.
+confidence: 82
+breaks: The switches-and-workers picture conveys the proven models but omits the file's honest caveat that none of it asserts the universe IS such a machine, and the order-independence holds only for local updates — a node reading a neighbour's freshly-changed state breaks the commutation.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="16" y="10" width="18" height="8" rx="4" stroke="var(--text2)"/>
+  <circle cx="30" cy="14" r="2.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <rect x="46" y="10" width="18" height="8" rx="4" stroke="var(--text2)"/>
+  <circle cx="50" cy="14" r="2.4" stroke="var(--text2)"/>
+  <circle cx="40" cy="32" r="3" stroke="var(--text2)"/>
+  <line x1="38" y1="34" x2="25" y2="45" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="42" y1="34" x2="55" y2="45" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="23" cy="47" r="3" stroke="var(--text2)"/>
+  <circle cx="57" cy="47" r="3" stroke="var(--text2)"/>
+  <line x1="24" y1="49" x2="38" y2="60" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="56" y1="49" x2="42" y2="60" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="40" cy="62" r="3.6" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 import PhysProof.Wheeler.Basic
 import Mathlib.Logic.Function.Iterate
 import Mathlib.Data.Fintype.Pi

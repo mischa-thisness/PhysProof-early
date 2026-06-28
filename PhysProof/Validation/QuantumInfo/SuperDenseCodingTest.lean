@@ -18,6 +18,26 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Imagine you and a friend each tore off half of a matching ticket stub in advance; later you mail only your half, but by flipping it one of four ways first you let your friend read off two letters instead of one. This file is the **record book** for that trick, drawn here as a rising scale of bits-per-qubit: it pins three exact marks in order — the cheap-equipment limit (1.585), the best lab result (1.63) sitting just above it, and the hard ceiling no one can beat (2) — and proves they line up that way, with a standing rule that any reported result above the ceiling is automatically thrown out as impossible.
+confidence: 80
+breaks: The rising scale and ticket halves dramatize the protocol, but the file only kernel-proves the numeric ordering 1.585 < 1.63 < 2 plus the rate-above-2 falsifier and the log2(4)=2 cross-reference; the actual two-bits-from-one-qubit mechanism is cited prose, not formalized here.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="16" y1="66" x2="16" y2="18" stroke="var(--text2)"/>
+  <line x1="12" y1="62" x2="20" y2="62" stroke="var(--text2)"/>
+  <line x1="12" y1="46" x2="20" y2="46" stroke="var(--amber)"/>
+  <line x1="10" y1="20" x2="46" y2="20" stroke="var(--text2)" stroke-width="2.4"/>
+  <line x1="30" y1="60" x2="30" y2="44" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="26,48 30,43 34,48" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="30" cy="40" r="3.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="24" y1="8" x2="34" y2="16" stroke="var(--red)"/>
+  <line x1="34" y1="8" x2="24" y2="16" stroke="var(--red)"/>
+  <rect x="50" y="56" width="8" height="9" rx="1" stroke="var(--text2)"/>
+  <rect x="64" y="56" width="8" height="9" rx="1" stroke="var(--text2)"/>
+  <line x1="58" y1="60.5" x2="64" y2="60.5" stroke="var(--text2)" stroke-dasharray="2 2"/>
+</svg>
+-/
 /- @experiment
 - name: barreiro_2008_sdc_capacity
   display_name: "Barreiro 2008 superdense coding capacity via hyperentanglement"

@@ -18,6 +18,27 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+This file is a certified spec sheet that places two numbers on one vertical scale — how much computing the Sun could in principle do, marked high at the top, and how much all of Earth's neurons and DNA together add up to, a tiny dot near the bottom — then checks by exact arithmetic that the planet's tally is a vanishingly small sliver, the way an ocean dwarfs a teaspoon. That top mark, the Sun's **Landauer compute ceiling**, is an upper limit on how much number-crunching a sun-hot machine could grind out, and every comparison just confirms the biosphere sits far, far beneath it. It even draws, in advance, the dashed line a future measurement would have to climb past to overturn the claim.
+confidence: 78
+breaks: The vertical scale and dashed ceiling capture the size gap and the falsifier, but not that the Sun's ceiling is a derived thermodynamic (Landauer) and holographic (Bekenstein) physical bound rather than just a large number, nor the two distinct axes (ops/s rate vs bits capacity).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="22" y1="16" x2="22" y2="66" stroke="var(--text2)"/>
+  <line x1="19" y1="28" x2="25" y2="28" stroke="var(--text2)"/>
+  <line x1="19" y1="40" x2="25" y2="40" stroke="var(--text2)"/>
+  <line x1="19" y1="52" x2="25" y2="52" stroke="var(--text2)"/>
+  <circle cx="22" cy="16" r="4.5" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="22" y1="9.5" x2="22" y2="5.5" stroke="var(--green)"/>
+  <line x1="15.5" y1="16" x2="11.5" y2="16" stroke="var(--green)"/>
+  <line x1="18.5" y1="12.5" x2="16" y2="10" stroke="var(--green)"/>
+  <line x1="25.5" y1="12.5" x2="28" y2="10" stroke="var(--green)"/>
+  <circle cx="22" cy="64" r="1.8" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="30" y1="16" x2="70" y2="16" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <polyline points="60,24 64,20 68,24" stroke="var(--amber)"/>
+  <line x1="64" y1="20" x2="64" y2="42" stroke="var(--amber)"/>
+</svg>
+-/
 /- @experiment
 - name: sun_landauer_rate_ops_per_second
   display_name: "Sun Landauer compute ceiling (photospheric sink)"

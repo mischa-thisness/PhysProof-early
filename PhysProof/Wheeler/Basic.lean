@@ -22,6 +22,26 @@ auditDate: 2026-06-02
 This file is the structural spine for PhysProof's formalization of John Wheeler's c.1980 list "The Universe as a Computer: Possible Meanings of the Metaphor," which enumerates forty-eight readings of the slogan that physical reality is computational, ranging from sober serial/parallel/network machine models through Landauer thermodynamics and cellular-automaton discreteness to frankly philosophical provocations. Rather than encode any physics, the module supplies the carriers the per-cluster theorem files and the Catalogue omnibus hang on, and it does so as an explicit instance of the project's honest-count discipline: the inductive FormalStatus enum sorts each metaphor into hasKernel (a new sorry-free theorem captures a genuine kernel), reuseCited (an existing sorry-free PhysProof theorem already does), structuralOnly (a labeled definition with no nonvacuous claim), or philosophical (no tractable formal core, addressed in prose only). It defines the seven-way Cluster enum, the index type MetaphorId as Fin 48, the MetaphorEntry structure bundling id, cluster, and status, and the entry constructor. The single proposition, card_metaphorId, proves Fintype.card MetaphorId = 48 by simp — deliberately a Fintype cardinality check rather than a vacuous rfl on a literal. There is no experimental content here; the empirical and physical theorems live downstream, and the docstrings stress that assigning a status is a curatorial judgment, not a theorem. Formalization status: zero sorrys and zero axioms; the three "sorry" tokens grep finds are all docstring prose. The file is honestly complete as scaffolding.
 -/
 
+/- PLAIN
+Think of a museum building a wing of card-catalogue drawers for 48 numbered exhibits: this file is the empty cabinet and the colored honesty tags, not the exhibits themselves. It lays out forty-eight labeled drawers (the **MetaphorId** index), seven themed rooms to group them, and a tag on each drawer that reads either "we have a real proof," "another room already proves it," "we only labeled it," or "this is just philosophy." The one thing it actually checks is that the cabinet holds exactly 48 drawers, no more and no fewer.
+confidence: 80
+breaks: The drawn grid is schematic — a few sample drawers and four tag colors, not literally 48 drawers or 7 rooms; and the cabinet image undersells that the four tags are truth-in-labeling buckets and that the count is proved by a cardinality argument rather than by restating 48.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="12" y="14" width="56" height="52" rx="1.5" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="30.67" y1="14" x2="30.67" y2="66" stroke="var(--text2)"/>
+  <line x1="49.33" y1="14" x2="49.33" y2="66" stroke="var(--text2)"/>
+  <line x1="12" y1="31.33" x2="68" y2="31.33" stroke="var(--text2)"/>
+  <line x1="12" y1="48.67" x2="68" y2="48.67" stroke="var(--text2)"/>
+  <line x1="17.3" y1="40" x2="25.3" y2="40" stroke="var(--text2)"/>
+  <line x1="36" y1="40" x2="44" y2="40" stroke="var(--text2)"/>
+  <line x1="54.7" y1="40" x2="62.7" y2="40" stroke="var(--text2)"/>
+  <circle cx="21.3" cy="22.7" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="58.7" cy="22.7" r="3" stroke="var(--green)"/>
+  <circle cx="21.3" cy="57.3" r="3" stroke="var(--amber)"/>
+  <circle cx="58.7" cy="57.3" r="3" stroke="var(--red)"/>
+</svg>
+-/
+
 import Mathlib.Data.Fin.Basic
 import Mathlib.Data.Fintype.Card
 import Mathlib.Logic.Function.Basic

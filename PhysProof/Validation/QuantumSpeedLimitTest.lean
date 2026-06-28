@@ -18,6 +18,24 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Think of a cosmic speedometer whose needle is pinned against a hard ceiling that no machine anywhere in the universe can push past — not even the machine reading its own dial. This file writes down three such universal limit numbers (the **quantum speed limit** coefficients π/2, π/2, and 2/π) to four decimals and double-checks the arithmetic: that two of the three sit at the very same mark, and that the third is the exact reciprocal-times-two of the first, so the two factors multiply to land on 1. It also plants the red flag a future experiment could trip — a reading below the limit would mean someone's report, or the rulebook, is wrong.
+confidence: 75
+breaks: The gauge shows the limit as a fully enforced wall, but the file mainly records the three coefficients and cross-checks their identities (MT=ML, product=1) plus a falsifier; the physical inequality is a separate derivation and the Margolus-Levitin version stays an axiom.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 10 56 A 30 30 0 0 1 70 56" stroke="var(--text2)"/>
+  <line x1="33" y1="25" x2="47" y2="25" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="38" cy="25" r="1.7" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="42" cy="25" r="1.7" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="40" y1="53" x2="40" y2="27" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="40" y1="53" x2="62" y2="42" stroke="var(--amber)" stroke-width="2"/>
+  <circle cx="66" cy="41" r="2.2" fill="var(--amber)" stroke="var(--amber)"/>
+  <circle cx="40" cy="56" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="15" y1="56" x2="15" y2="45" stroke="var(--red)"/>
+  <polygon points="15,45 24,48 15,51" fill="var(--red)" stroke="var(--red)"/>
+</svg>
+-/
 /- @experiment
 - name: mandelstam_tamm_saturation_coefficient
   display_name: "Mandelstam-Tamm speed-limit coefficient (τ·ΔE / ℏ min = π/2)"

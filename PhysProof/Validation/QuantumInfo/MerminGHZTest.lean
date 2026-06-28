@@ -18,6 +18,26 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Picture three coins flipped in three sealed, distant rooms, with a referee keeping one running tally of how the coins line up. If each coin had secretly decided heads-or-tails before leaving home, that tally can never climb past the classical fence at 2, no matter how the coins conspire; quantum entanglement pushes the same tally all the way to a ceiling of 4, and the real **Mermin-GHZ** experiment clocked 2.83 — comfortably over the fence and just under the ceiling. This file is the machine-checked referee's slip: it confirms the measured marker clears the classical wall, lands inside the quantum range, and that both walls (2 and 4) are computed from the actual operators rather than just quoted.
+confidence: 75
+breaks: The coin-and-gauge image flattens M into one averaged tally and hides that it mixes different Pauli-X vs Pauli-Y settings per particle and the GHZ all-versus-nothing single-shot contradiction.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="22" cy="12" r="3.2" stroke="var(--text2)"/>
+  <circle cx="40" cy="12" r="3.2" stroke="var(--text2)"/>
+  <circle cx="58" cy="12" r="3.2" stroke="var(--text2)"/>
+  <line x1="24" y1="15" x2="38" y2="27" stroke="var(--text2)"/>
+  <line x1="40" y1="15.2" x2="40" y2="26" stroke="var(--text2)"/>
+  <line x1="56" y1="15" x2="42" y2="27" stroke="var(--text2)"/>
+  <polygon points="40,26 44,30 40,34 36,30" stroke="var(--text2)"/>
+  <line x1="40" y1="34" x2="52" y2="56" stroke="var(--green)"/>
+  <line x1="10" y1="60" x2="70" y2="60" stroke="var(--text2)"/>
+  <line x1="40" y1="52" x2="40" y2="68" stroke="var(--red)" stroke-width="2.2"/>
+  <line x1="70" y1="53" x2="70" y2="67" stroke="var(--amber)" stroke-width="2.2"/>
+  <circle cx="52" cy="60" r="3.6" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 /- @experiment
 - name: mermin_ghz_pan_2000
   display_name: "Mermin parameter M (Pan et al. three-photon GHZ, 2000)"

@@ -22,6 +22,25 @@ auditDate: 2026-06-02
 This file formalizes the physical refutation of Wheeler's metaphor 7 — the picture of the universe as a computer of "infinite power and sophistication" — by showing that any finite-energy quantum system has a hard, finite ceiling on how fast it can compute. The accessible point is simple: to take a distinguishable computational "next step," a system must evolve into a state orthogonal to its starting one, and quantum mechanics charges a minimum time for that. The genuine new kernel, theorem wheeler_finite_energy_bounds_orthogonalization_time, states that for any OrthogonalizingEvolution the duration is at least piHbarHalfJouleSeconds divided by the mean energy, i.e. the Margolus–Levitin bound τ ≥ πℏ/(2⟨E⟩); a companion, wheeler_orthogonalization_time_pos, records that this minimum time is strictly positive, so the operation rate 2⟨E⟩/(πℏ) is finite. The proof is a short derivation (div_le_iff₀ plus linarith) from the project's margolus_levitin_action_lower_bound, following Margolus–Levitin (1998), Landauer (1961), Bekenstein (1981), and Lloyd's computational-capacity work. The empirical thread is real: Landauer's kT ln 2 erasure floor (confirmed by Bérut 2012, Jun 2014) and the Bekenstein/holographic memory bound are reuse-cited from ThermoTriangle and BekensteinBousso rather than re-proved here. On status, the file contains zero sorrys and zero local axiom declarations; both theorems are honestly proved but inherit the named physical axiom margolus_levitin_action_lower_bound_axiom (axiom-discharged, not sorry'd, and guarded by assert_no_sorry), which marks the Stone's-theorem/spectral-calculus gap for unbounded Hamiltonians. The stated formalization gap is that it presumes rather than derives Margolus–Levitin and bounds only orthogonalizing steps.
 -/
 
+/- PLAIN
+Think of a clock whose ticks are the only moments where something genuinely new can happen — each tick a quarter-turn into a state that is perpendicular, and so perfectly distinguishable, from where it started. Every tick costs a minimum amount of time set by how much energy you have to spend. This file proves, via the **Margolus–Levitin bound**, that no matter how cleverly it is built, a machine running on finite energy can tick only so fast: there is no finite-energy clock that strikes infinitely many distinct times per second, refuting the dream of a computer of 'infinite power.'
+confidence: 74
+breaks: the 'tick'/quarter-turn really stands for a quantum state becoming orthogonal, so the bound limits only those distinguishing steps and not every physical process — and Margolus–Levitin is assumed as a named axiom rather than derived from first principles.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="40" r="26" stroke="var(--text2)"/>
+  <circle cx="40" cy="40" r="1.8" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="40" y1="40" x2="40" y2="18" stroke="var(--text2)"/>
+  <circle cx="40" cy="15" r="2.2" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="40" y1="40" x2="62" y2="40" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="64" cy="40" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M40 24 A16 16 0 0 1 56 40" stroke="var(--green)"/>
+  <line x1="40" y1="66" x2="40" y2="61" stroke="var(--text2)"/>
+  <line x1="14" y1="40" x2="19" y2="40" stroke="var(--text2)"/>
+  <line x1="49" y1="22" x2="55" y2="28" stroke="var(--amber)"/>
+  <line x1="55" y1="22" x2="49" y2="28" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Wheeler.Basic
 import PhysProof.Foundations.InformationThermodynamics.MargolusLevitin
 import Mathlib.Util.AssertNoSorry

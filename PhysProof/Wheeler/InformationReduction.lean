@@ -22,6 +22,28 @@ auditDate: 2026-06-02
 This file formalizes the honest finite shadow of Wheeler's most reductionist "it from bit" metaphors — the conjectures that the universe might collapse to pure Boolean logic, to a single great computation, or that information and computation are fundamentally indistinguishable — by isolating exactly what mathematics can certify and refusing to overclaim the rest. For metaphor 25 (reduce to logic), nand_functional_completeness proves by exhaustive decide over Bool that the single NAND connective (Sheffer 1913) defines NOT, AND, and OR, so one rule generates all Boolean logic. For metaphor 34 (information equals computation), def infoComputationEquiv builds an explicit bijection between bit-strings Fin n to Bool and computational selectors Fin (2^n), composing Equiv.arrowCongr with finTwoEquiv and finFunctionFinEquiv, the standard binary encoding; infoComputation_bijective certifies it is a bijection and info_computation_card shows n bits index exactly 2^n states, reusing homogeneous_array_card from Architecture.lean. It cites the project's existing sorry-free KolmogorovComplexity.invariance_theorem for metaphors 8–9 rather than duplicating it. There is no direct experimental coupling — this is structural meta-physics, and the docstrings are scrupulous that functional completeness is a fact about the two-element Boolean algebra, not physical law, and that equinumerosity of encodings is necessary but nowhere near sufficient for Wheeler's ontological identity claim. The status is fully proved: zero sorrys, zero axioms, with three assert_pure_kernel guards verifying classical logic alone and no project axiom dependency.
 -/
 
+/- PLAIN
+Picture a row of bit-switches, each up or down: the whole row has exactly 2^n possible settings, and this file proves you can tag every setting with a single number. So the switch pattern ('information') and the number it names ('which of 2^n outcomes to pick') are just two readings of one object — the green two-way arrow. It also proves that one gate, the **NAND**, is enough to wire up every logical operation: NOT, AND, and OR all fan out from it, the honest grain of truth behind 'the universe might reduce to pure logic.' What it does not claim is that this makes information and physics literally the same thing (the dashed amber link); it only shows the two sets are the same size.
+confidence: 80
+breaks: the switch picture makes 'information is computation' feel physical, but only equinumerosity of finite encodings is proved — necessary, not sufficient, for Wheeler's ontological identity claim (the dashed amber link).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="9" width="9" height="9" fill="var(--text2)" stroke="var(--text2)"/>
+  <rect x="17" y="9" width="9" height="9" stroke="var(--text2)"/>
+  <rect x="28" y="9" width="9" height="9" fill="var(--text2)" stroke="var(--text2)"/>
+  <path d="M44 9.5 L40 13.5 L44 17.5 M40 13.5 L56 13.5 M52 9.5 L56 13.5 L52 17.5" stroke="var(--green)" stroke-width="2"/>
+  <circle cx="64" cy="13.5" r="6" stroke="var(--green)"/>
+  <circle cx="64" cy="13.5" r="1.7" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M26 46 L37 46 A10 10 0 0 1 37 66 L26 66 Z" stroke="var(--green)" stroke-width="2"/>
+  <circle cx="49.4" cy="56" r="2.3" stroke="var(--green)"/>
+  <path d="M16 51 L26 51 M16 61 L26 61" stroke="var(--text2)"/>
+  <path d="M51.7 56 L58 56 M58 56 L66 47 M58 56 L66 56 M58 56 L66 65" stroke="var(--green)"/>
+  <circle cx="68.5" cy="47" r="2.3" stroke="var(--text2)"/>
+  <circle cx="68.5" cy="56" r="2.3" stroke="var(--text2)"/>
+  <circle cx="68.5" cy="65" r="2.3" stroke="var(--text2)"/>
+  <line x1="69" y1="9" x2="77" y2="3" stroke="var(--amber)" stroke-dasharray="2.5 2.2"/>
+</svg>
+-/
+
 import PhysProof.Wheeler.Basic
 import PhysProof.Wheeler.Architecture
 import Mathlib.Data.Bool.Basic

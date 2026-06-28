@@ -61,6 +61,23 @@ contagion: 0
   year: 2019
   lab: "Google"
 -/
+
+/- PLAIN
+Think of a referee's scorecard laid out on a number line: the satellite **teleportation fidelity** of 0.80 (give or take 0.01) is verified to land past the 0.667 gate that any cheat-free classical method can't beat, yet short of the perfect-score gate at 1. The file files three real experiments as data cards and certifies, by exact fraction arithmetic, that the whole measured error bar sits between those two gates — strictly inside the quantum-advantage bracket.
+confidence: 78
+breaks: The drawing shows the exact interval check faithfully, but the file never derives that clearing 0.667 implies genuine entanglement or the Born rule -- that physical reading is cited from the papers, not proved in Lean.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="54" x2="74" y2="54" stroke="var(--text2)"/>
+  <line x1="8" y1="50" x2="8" y2="58" stroke="var(--text2)"/>
+  <line x1="46" y1="45" x2="46" y2="63" stroke="var(--amber)"/>
+  <line x1="74" y1="45" x2="74" y2="63" stroke="var(--amber)"/>
+  <line x1="56" y1="47" x2="66" y2="47" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="56" y1="43" x2="56" y2="51" stroke="var(--green)"/>
+  <line x1="66" y1="43" x2="66" y2="51" stroke="var(--green)"/>
+  <circle cx="61" cy="47" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <polyline points="57,28 61,32 67,23" stroke="var(--green)" stroke-width="2.4"/>
+</svg>
+-/
 # Quantum Teleportation Fidelity Validation
 
 Satellite-based quantum teleportation confirming Born rule predictions
