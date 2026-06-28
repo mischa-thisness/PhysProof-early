@@ -163,6 +163,7 @@ PAPER: Jarlskog, "Commutator of the Quark Mass Matrices", Phys. Rev. Lett. 55, 1
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
+import Mathlib.LinearAlgebra.UnitaryGroup
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -335,6 +336,59 @@ theorem ckmUnitarityTest_consistent :
   · simp [ckm_row1_sum_sq]; norm_num
   · simp [ckm_row1_sum_sq]; norm_num
 
+/-! ## Asserted → derived: first-row unitarity is a structural fixed-point -/
+
+/-- **The CKM first-row unitarity constant is `1` — derived, not asserted.**
+    For *every* `3×3` unitary matrix `U` (the structural form of the CKM
+    matrix in the three-generation Standard Model), the squared-magnitude
+    sum of the first row is exactly `1`:
+    `∑ⱼ ‖U₀ⱼ‖² = 1`. Read off the `(0,0)` entry of `U · Uᴴ = 1`
+    (`Matrix.mem_unitaryGroup_iff`): `(U Uᴴ)₀₀ = ∑ₖ U₀ₖ · conj(U₀ₖ)
+    = ∑ₖ ‖U₀ₖ‖²` and `1₀₀ = 1`.
+
+    This is the genuine content behind the `ckm_row1_sum_sq` node's band:
+    the unitarity fixed-point `1` is a theorem about unitary matrices, not a
+    hand-typed literal. The omitted `|V_ub|² ≈ 1.5·10⁻⁵` is why the measured
+    two-term partial sum sits just below `1`. -/
+theorem unitary_row1_normsq_sum (U : Matrix.unitaryGroup (Fin 3) ℂ) :
+    (∑ j, ‖(U : Matrix (Fin 3) (Fin 3) ℂ) 0 j‖ ^ 2) = 1 := by
+  have h : (U : Matrix (Fin 3) (Fin 3) ℂ) * star (U : Matrix (Fin 3) (Fin 3) ℂ) = 1 :=
+    Matrix.mem_unitaryGroup_iff.mp U.2
+  have h00 := congrFun (congrFun h 0) 0
+  rw [Matrix.mul_apply, Matrix.one_apply_eq] at h00
+  have key : (((∑ j, ‖(U : Matrix (Fin 3) (Fin 3) ℂ) 0 j‖ ^ 2 : ℝ)) : ℂ) = 1 := by
+    rw [Complex.ofReal_sum, ← h00]
+    refine Finset.sum_congr rfl (fun k _ => ?_)
+    rw [Matrix.star_apply, Complex.ofReal_pow]
+    exact (Complex.mul_conj' ((U : Matrix (Fin 3) (Fin 3) ℂ) 0 k)).symm
+  exact_mod_cast key
+
+/-- **Witness-depth upgrade** (constant-in-band idiom, witness-depth ladder
+    per `docs/WITNESS-DEPTH.md`). The `CKMUnitarityTest` band `[0.99, 1.01]`
+    was a free literal; this theorem grounds it in the *derived* unitarity
+    fixed-point `1`:
+
+    1. **Derived structure** (`unitary_row1_normsq_sum`): the first-row
+       squared-magnitude sum of every `3×3` unitary matrix is exactly `1`.
+    2. **Constant in band**: that derived `1` lies inside the node's
+       theoretical band `[0.99, 1.01]`.
+    3. **Measured consistency** (`ckmUnitarityTest_consistent`): the measured
+       two-term partial sum `|V_ud|² + |V_us|² ≈ 0.99998` is consistent with
+       the band.
+
+    **Honest scope.** This derives the *structure* — three-generation CKM
+    unitarity forces the first-row norm-squared sum to `1`. It does NOT
+    derive the individual magnitudes `|V_ud|, |V_us|, |V_ub|` or the Jarlskog
+    value, which are free Yukawa-sector parameters of the Standard Model and
+    remain OPEN. Mirrors `graphene_berry_phase_matches_derived` (a derived
+    math constant placed in a measured band). -/
+theorem ckm_unitarity_row1_matches_derived :
+    (∀ U : Matrix.unitaryGroup (Fin 3) ℂ,
+        (∑ j, ‖(U : Matrix (Fin 3) (Fin 3) ℂ) 0 j‖ ^ 2) = 1) ∧
+      (1 : ℝ) ∈ Set.Icc (99/100 : ℝ) (101/100) ∧
+      TestablePrediction.isConsistent (alpha := CKMUnitarityTest) :=
+  ⟨unitary_row1_normsq_sum, by rw [Set.mem_Icc]; norm_num, ckmUnitarityTest_consistent⟩
+
 /-! ## Type checks -/
 
 #check ckm_vud
@@ -350,6 +404,8 @@ theorem ckmUnitarityTest_consistent :
 #check cp_conservation_falsified_by_jarlskog
 #check CKMUnitarityTest
 #check ckmUnitarityTest_consistent
+#check unitary_row1_normsq_sum
+#check ckm_unitarity_row1_matches_derived
 
 /-! ## Long-chain reasoning: CKM hierarchy + unitarity + CP-violation + suppression -/
 

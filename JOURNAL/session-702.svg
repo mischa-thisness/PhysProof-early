@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg702" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#111a33"/>
+    </linearGradient>
+    <linearGradient id="green702" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg702)"/>
+
+  <!-- title -->
+  <text x="32" y="42" fill="#e6edf6" font-size="21" font-weight="700">Session 702 · the &#8220;dry pool&#8221; was a stale label</text>
+  <text x="32" y="66" fill="#7d8aa5" font-size="13">a full-suite recon re-priced 70 validation nodes &#8212; two fresh derivations the prior veins never reached</text>
+
+  <!-- recon sweep row: 70 nodes, 2 hits, 1 trap -->
+  <text x="32" y="100" fill="#9aa6c2" font-size="12">recon sweep · 7 clusters</text>
+  <g>
+    <!-- dim node dots (most OPEN / already-harvested) -->
+    <g fill="#2b3a5c">
+      <!-- 5 rows x 14 dots = 70 -->
+      <g id="r0"></g>
+    </g>
+  </g>
+  <!-- generate a tidy grid of dim dots -->
+  <g fill="#2b3a5c">
+    <g transform="translate(32,112)">
+      <g>
+        <!-- row 1 -->
+        <g> <circle cx="0" cy="0" r="3.2"/><circle cx="20" cy="0" r="3.2"/><circle cx="40" cy="0" r="3.2"/><circle cx="60" cy="0" r="3.2"/><circle cx="80" cy="0" r="3.2"/><circle cx="100" cy="0" r="3.2"/><circle cx="120" cy="0" r="3.2"/><circle cx="140" cy="0" r="3.2"/><circle cx="160" cy="0" r="3.2"/><circle cx="180" cy="0" r="3.2"/><circle cx="200" cy="0" r="3.2"/><circle cx="220" cy="0" r="3.2"/><circle cx="240" cy="0" r="3.2"/><circle cx="260" cy="0" r="3.2"/></g>
+      </g>
+    </g>
+  </g>
+
+  <!-- two derived node panels -->
+  <g transform="translate(32,150)">
+    <rect width="392" height="118" rx="10" fill="#0e1730" stroke="#10b981" stroke-width="1.5"/>
+    <text x="18" y="30" fill="#34d399" font-size="13" font-weight="700">GROVER &#183; optimal-iteration count</text>
+    <text x="18" y="64" fill="#e6edf6" font-size="22" font-weight="700">&#8970;(&#960;/4)&#8730;8&#8971; = &#8970;&#960;/&#8730;2&#8971; = 2</text>
+    <text x="18" y="90" fill="#8aa0c8" font-size="11.5">prose-cited YAML formula &#8594; machine-checked</text>
+    <text x="18" y="108" fill="#5f6f93" font-size="11">discriminating: &#8970;(&#960;/4)&#8730;16&#8971; = 3 &#8800; 2 &#183; axiom-clean</text>
+  </g>
+
+  <g transform="translate(444,150)">
+    <rect width="424" height="118" rx="10" fill="#0e1730" stroke="#10b981" stroke-width="1.5"/>
+    <text x="18" y="30" fill="#34d399" font-size="13" font-weight="700">CKM &#183; first-row unitarity (new F5 idiom)</text>
+    <text x="18" y="64" fill="#e6edf6" font-size="22" font-weight="700">&#8721;&#8323; &#8741;U&#8320;&#8332;&#8741;&#178; = 1</text>
+    <text x="18" y="90" fill="#8aa0c8" font-size="11.5">read off (U&#183;U&#7488;)&#8320;&#8320;=1 &#183; derived fixed-point in band</text>
+    <text x="18" y="108" fill="#5f6f93" font-size="11">magnitudes |V&#7522;&#7503;|,|V&#7512;&#8347;|,|V&#7512;&#7517;| + Jarlskog stay OPEN</text>
+  </g>
+
+  <!-- caught-trap + build badge -->
+  <g transform="translate(32,124)">
+    <circle cx="300" cy="-8" r="4.2" fill="#22c55e"/><circle cx="320" cy="-8" r="4.2" fill="#22c55e"/>
+    <text x="334" y="-4" fill="#86efac" font-size="11">2 derived</text>
+    <circle cx="430" cy="-8" r="4.2" fill="#ef4444"/>
+    <text x="442" y="-4" fill="#fca5a5" font-size="11">1 trap caught: &#947;&#7522; = ln2/(&#960;&#8730;3) &#8776; 0.127 &#8800; 0.2375</text>
+  </g>
+
+  <text x="868" y="42" text-anchor="end" fill="#10b981" font-size="12" font-weight="700">build 8620 &#10003; &#183; 0 sorrys &#183; 0 axioms</text>
+</svg>

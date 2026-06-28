@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-27T13:37:58-06:00 -->
+<!-- Last updated: 2026-06-28T08:16:54-06:00 -->
 
 ## Current Project State
 
@@ -349,15 +349,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       700 sessions
+       702 sessions
 
 ### Next Priority
-- **The MT chapter is closed; do not re-open it for polish.** The substrate
-  (`survivalAmplitude`, `survivalProbability`, the rate inequality, the geodesic bound,
-  the cos² bound, the QSL) is complete and axiom-clean.
-- **The honest next validation-derivation target is the Casimir ζ-seed**
-  `riemannZeta(-3) = +1/120` (the sign reconfirmed at s699: pass-9's `−1/120` was wrong;
-  `riemannZeta_neg_nat_eq_bernoulli'` + `bernoulli'_four` give `+1/120`). One-session
-  Mathlib wire, but it backs *no* node (the Casimir node validates a force ratio) — name
-  it substrate, not a node win.
+- **The next single-session fallback is named, not guessed:** Schwarzschild Bousso
+  saturation `S_BH = A/4` (the recon's runner-up #3) — needs a `schwarzschildHorizonArea`
+  def added to `BekensteinTest.lean` and a cross-module import; genuine area-law
+  content, lower confidence (degenerate `[1,1]` band).
+- **Re-run the recon, not the carry-forward, when the pool reads "dry"** — the F5
+  kinematic-structure idiom is brand new; CKM is its first node, and there may be
+  siblings (PMNS unitarity, mass-shell `ω²=p²+m²` via `onShellEnergy_sq`).
 - …(truncated — see latest journal)

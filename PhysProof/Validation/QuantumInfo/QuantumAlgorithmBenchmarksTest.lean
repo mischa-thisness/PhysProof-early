@@ -406,6 +406,37 @@ theorem grover_sub_optimal_iterations_falsified :
       grover_3qubit_iterations.uncertainty) ≤ 1 := hd.2
   simp [grover_3qubit_iterations] at hub
 
+/-! ## Asserted → derived: the Grover optimal-count formula, machine-checked -/
+
+/-- **Witness-depth upgrade** (constant-in-band idiom, witness-depth ladder
+    per `docs/WITNESS-DEPTH.md`). The asserted optimal Grover iteration count
+    `2` (Figgatt et al. 2017; band `[2, 2]`) is the floor of the Grover/BBBV
+    optimal-count formula `⌊(π/4)·√(N/M)⌋` at `N = 8, M = 1`:
+    `⌊(π/4)·√8⌋ = ⌊π/√2⌋ = ⌊2.2214…⌋ = 2` — a genuine computation over the
+    transcendental `π` and `√2`, no longer a hand-typed free literal. The
+    node's `theory_bound_name` (`floor((π/4)√(N/M)) = 2`) was prose-cited in
+    the YAML; this theorem makes it kernel-checked.
+
+    **Honest scope.** This derives the *value* of the cited Grover (1996) /
+    Bennett–Bernstein–Brassard–Vazirani (1997) optimal-iteration formula —
+    NOT Grover-algorithm correctness, the success-probability saturation, or
+    the BBBV `Ω(√N)` lower bound (those remain prose-cited above). Mirrors the
+    `mandelstam_tamm_matches_derived` (π/2 in band, QSL cited) and
+    `bd_2d_chain_action_matches_derived` (integer 6 = kernel-computed BD
+    action) idiom: the asserted integer becomes a derived transcendental
+    quantity, the consistency cross-reference of the `TestablePrediction`
+    scaffold's part 5. -/
+theorem grover_3qubit_iterations_matches_derived :
+    (grover_3qubit_iterations.value : ℝ) = ((⌊(Real.pi / 4) * Real.sqrt 8⌋ : ℤ) : ℝ) := by
+  have hfloor : ⌊(Real.pi / 4) * Real.sqrt 8⌋ = 2 := by
+    rw [Int.floor_eq_iff]
+    have h8 : Real.sqrt 8 ^ 2 = 8 := Real.sq_sqrt (by norm_num)
+    have hnn : 0 ≤ Real.sqrt 8 := Real.sqrt_nonneg 8
+    constructor
+    · push_cast; nlinarith [h8, hnn, Real.pi_gt_three, Real.pi_lt_d2]
+    · push_cast; nlinarith [h8, hnn, Real.pi_gt_three, Real.pi_lt_d2]
+  rw [grover_3qubit_iterations_value, hfloor]; norm_num
+
 /-! ## Type checks -/
 
 #check grover_3qubit_iterations
@@ -422,5 +453,6 @@ theorem grover_sub_optimal_iterations_falsified :
 #check heisenbergScalingTest_consistent
 #check magicStateFidelityTest_consistent
 #check grover_sub_optimal_iterations_falsified
+#check grover_3qubit_iterations_matches_derived
 
 end PhysProof
