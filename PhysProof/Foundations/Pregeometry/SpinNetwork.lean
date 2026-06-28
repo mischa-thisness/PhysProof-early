@@ -30,6 +30,28 @@ and area gap positivity. The volume operator (nonzero only at vertices with vale
 and connections to Regge calculus via triangulation duality are stated as typed
 placeholders pending deeper representation theory infrastructure.
 -/
+
+/- PLAIN
+Picture a fishnet where every strand is stamped with a whole number. To measure the 'size' of a cut across the net you add up a fixed function of the stamps along the cut, so an empty cut that misses every strand has size zero, and any cut touching even one strand has at least a certain minimum size. This file formalizes that net as a **spin network** and proves that minimum 'area gap' is genuinely real and positive, while honestly leaving the grander claims — that this is how the whole smooth fabric of space works — written down as named placeholders rather than finished proofs.
+confidence: 66
+breaks: The 'stamp' hides that strand labels are SU(2) irreps and the cut's size is an operator eigenvalue built from the Casimir j(j+2)/4, not a literal count or thickness.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="16" y1="24" x2="42" y2="16" stroke="var(--text2)"/>
+  <line x1="42" y1="16" x2="64" y2="30" stroke="var(--text2)"/>
+  <line x1="16" y1="24" x2="28" y2="46" stroke="var(--text2)"/>
+  <line x1="28" y1="46" x2="56" y2="52" stroke="var(--text2)"/>
+  <line x1="42" y1="16" x2="28" y2="46" stroke="var(--text2)"/>
+  <circle cx="16" cy="24" r="2.4" stroke="var(--text2)"/>
+  <circle cx="42" cy="16" r="2.4" stroke="var(--text2)"/>
+  <circle cx="64" cy="30" r="2.4" stroke="var(--text2)"/>
+  <circle cx="28" cy="46" r="2.4" stroke="var(--text2)"/>
+  <circle cx="56" cy="52" r="2.4" stroke="var(--text2)"/>
+  <line x1="34" y1="6" x2="18" y2="58" stroke="var(--green)" stroke-width="2.2" stroke-dasharray="3 3"/>
+  <circle cx="30" cy="20" r="3.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="60" y1="66" x2="73" y2="60" stroke="var(--green)" stroke-width="1.6" stroke-dasharray="2 3"/>
+  <circle cx="56" cy="52" r="7" stroke="var(--amber)" stroke-dasharray="2 3"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Rovelli & Smolin, "Spin Networks and Quantum Gravity", Phys. Rev. D 52 (1995) 5743
   url: https://arxiv.org/abs/gr-qc/9505006

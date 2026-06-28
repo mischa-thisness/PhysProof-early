@@ -72,6 +72,25 @@ Euclidean formulation is how lattice QCD computations extract masses.
 * Reed & Simon, *Methods of Modern Math. Physics II*, Ch. X
 -/
 
+/- PLAIN
+Picture tapping an object and watching the ripple die away. This file's one fully-proven result guarantees the ripple's size stays under a fixed exponential ceiling (the solid green curve), and the steepness of that ceiling is set by the lightest particle's mass - heavier means a faster drop. That fade rate is literally the recipe lattice-QCD experiments use to weigh particles. The fading thing, the **Schwinger function**, is the imaginary-time twin of the real-time wobble (drawn dashed below) that physicists usually measure; the file also states - but does not yet prove - that the two descriptions are one and the same.
+confidence: 70
+breaks: The green ceiling is one-sided (the proven result bounds the magnitude, not the curve's shape), imaginary-time tau is drawn as an everyday horizontal distance, and the real-time twin's equivalence is only stated, not proven.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="14" y1="56" x2="72" y2="56" stroke="var(--text2)"/>
+  <line x1="14" y1="56" x2="14" y2="18" stroke="var(--text2)"/>
+  <circle cx="14" cy="15" r="2.6" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="9" y1="11" x2="12" y2="14" stroke="var(--text2)"/>
+  <line x1="19" y1="11" x2="16" y2="14" stroke="var(--text2)"/>
+  <polyline points="16,24 20,42 24,53 28,42 32,36 36,42 40,47 44,42 48,40 52,42 56,43 62,42 68,42" stroke="var(--text2)"/>
+  <path d="M16 24 C 28 34, 44 39, 70 42" stroke="var(--green)" stroke-width="2.6"/>
+  <polyline points="22,70 28,66 34,70 40,66 46,70 52,66 58,70" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <line x1="40" y1="47" x2="40" y2="63" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <polyline points="37,50 40,47 43,50" stroke="var(--amber)"/>
+  <polyline points="37,60 40,63 43,60" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Osterwalder & Schrader, Axioms for Euclidean Green's functions I, Comm. Math. Phys. 31 (1973)
   url: https://doi.org/10.1007/BF01645738

@@ -72,6 +72,25 @@ renormalizability.
 -- STATUS: DEFERRED — Requires QFT path integral formalism (Phase 4/5).
 -/
 
+/- PLAIN
+Imagine a perfectly balanced spinning top: because nothing about it changes as you turn it, something stays exactly constant -- its spin. This file proves, with full rigor, the deep rule behind that everyday fact -- that whenever a system looks the same after some smooth shift (sliding it sideways, waiting a moment, rotating it), a matching quantity (momentum, energy, angular momentum) never changes as it moves. The **Noether charge** is the bookkeeping number this symmetry keeps frozen -- a flat line through time -- and the proof checks that its rate of change is exactly zero along every allowed path.
+confidence: 78
+breaks: the spinning top and flat line cannot show the real content -- the exact cancellation between the momentum-derivative term and the chain-rule term that the Euler-Lagrange equation forces.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 32 16 A 9 4.5 0 1 1 47 14" stroke="var(--green)" stroke-width="2.2"/>
+  <polyline points="44 12 47 14 46 17" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="40" cy="21" r="2.4" stroke="var(--text2)"/>
+  <line x1="40" y1="23" x2="40" y2="33" stroke="var(--text2)"/>
+  <polygon points="31 33 49 33 40 56" stroke="var(--text2)"/>
+  <circle cx="40" cy="57" r="1.6" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="15" y1="70" x2="66" y2="70" stroke="var(--text2)"/>
+  <line x1="18" y1="64" x2="63" y2="64" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="24" cy="64" r="1.5" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="64" r="1.5" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="56" cy="64" r="1.5" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Noether, Invariante Variationsprobleme, Nachr. d. Koenig. Gesellsch. d. Wiss. zu Goettingen (1918)
   url: https://doi.org/10.1007/978-3-642-39990-9_13

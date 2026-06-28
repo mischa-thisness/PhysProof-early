@@ -73,6 +73,13 @@ of positive-time test functions), not `PUnit`. All dependent definitions
 carry honest types with `sorry` proofs.
 -/
 
+/- PLAIN
+Imagine you hold a clear photographic negative that is easy to handle (the tractable Euclidean correlations, left, where the 2-point function decays away) and you want to print the real, full-color photo of the particle theory (right). This file builds the part of the darkroom that turns the negative's data into a genuine **ruler** for measuring quantum states — the **reflection-positivity** inner product — and proves that ruler passes a basic triangle-inequality sanity check (**Cauchy-Schwarz**), drawn solid green with its tick marks and a check. The last step, actually printing the photo by rotating imaginary time into real time, is the one honest open gap: the dashed amber leap to the still-blank frame and its hoped-for particle.
+confidence: 63
+breaks: The dashed photo-print hop reads as a routine mechanical step, but it is the genuinely hard unsolved analytic continuation plus spectral mass-gap transfer, and the ruler/photo picture omits the Hamiltonian and time-translation semigroup entirely.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="20" height="24" stroke="var(--text2)"/><path d="M 9 17 C 13 18, 15 28, 23 31" stroke="var(--text2)" stroke-width="1.3"/><line x1="26" y1="24" x2="40" y2="24" stroke="var(--green)" stroke-width="2.4"/><path d="M 40 24 C 44 12, 52 12, 56 22" stroke="var(--amber)" stroke-dasharray="3 2.5"/><polyline points="53,19 56,22 54,25" stroke="var(--amber)"/><rect x="56" y="10" width="18" height="26" stroke="var(--amber)" stroke-dasharray="3 2.5"/><circle cx="65" cy="23" r="3" stroke="var(--amber)"/><line x1="16" y1="56" x2="56" y2="56" stroke="var(--green)" stroke-width="2.4"/><line x1="22" y1="56" x2="22" y2="51" stroke="var(--green)"/><line x1="30" y1="56" x2="30" y2="51" stroke="var(--green)"/><line x1="38" y1="56" x2="38" y2="51" stroke="var(--green)"/><line x1="46" y1="56" x2="46" y2="51" stroke="var(--green)"/><line x1="54" y1="56" x2="54" y2="51" stroke="var(--green)"/><polyline points="60,54 64,58 70,49" stroke="var(--green)" stroke-width="2.4"/></svg>
+-/
+
 /- REFERENCES
 PAPER: Osterwalder & Schrader 1973
   url: https://doi.org/10.1007/BF01645738

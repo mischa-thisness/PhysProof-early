@@ -31,6 +31,29 @@ Mathlib-gap backport required by PhysProof downstream. See narrative for context
 This file plugs a specific Mathlib gap: the non-negativity of the permanent of a positive-semidefinite matrix over an RCLike scalar field. The determinant analogue is the classical Schur lemma -- Mathlib has it -- and it underpins the fermionic Fock space inner product (antisymmetric tensors, Gram determinants). The permanent version is the bosonic analogue: the inner product on n-boson states is the permanent of the Gram matrix G_ij = <f_i, g_j>, and the permanent of a PSD matrix must be non-negative for the boson sector to carry a true inner product structure rather than just a bilinear form. The proof follows the "path C" strategy sketched in Bapat's textbook (Thm 2.6.4): express the permanent as a sum over permutations, factor each term through Cauchy-Schwarz on the Gram vectors, and bound the resulting polynomial. Without this file, the boson-sector FockSpace would have to use a weaker quadratic-form-only structure, losing the full inner product needed for n-particle wavefunction reasoning.
 -/
 
+/- PLAIN
+Imagine a spreadsheet recording how much each of several fuzzy objects overlaps with the others. The **permanent** is what you get by, for every possible way of pairing each row to a distinct column (the connecting lines), multiplying the chosen overlaps and adding up all those products -- like the familiar determinant but with every minus sign flipped to plus. This file proves that whenever the spreadsheet is built from genuine overlaps (a positive-semidefinite matrix), that grand total can never dip below the zero line -- the guarantee a later 'many-particle' (bosonic) overlap count needs to behave like a real measurement.
+confidence: 78
+breaks: Over complex entries 'never below the zero line' is really 'real part >= 0 and imaginary part = 0' (a partial order, not a single number line), and the bosonic-Fock-space payoff is only hinted.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="16" cy="20" r="2.4" stroke="var(--text2)"/>
+  <circle cx="16" cy="40" r="2.4" stroke="var(--text2)"/>
+  <circle cx="16" cy="60" r="2.4" stroke="var(--text2)"/>
+  <circle cx="40" cy="20" r="2.4" stroke="var(--text2)"/>
+  <circle cx="40" cy="40" r="2.4" stroke="var(--text2)"/>
+  <circle cx="40" cy="60" r="2.4" stroke="var(--text2)"/>
+  <line x1="18.2" y1="21" x2="37.8" y2="39" stroke="var(--text2)"/>
+  <line x1="18.2" y1="41" x2="37.8" y2="59" stroke="var(--text2)"/>
+  <line x1="18.4" y1="58.6" x2="37.8" y2="21.4" stroke="var(--text2)"/>
+  <line x1="24" y1="9" x2="32" y2="9" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="28" y1="5" x2="28" y2="13" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="52" y1="58" x2="74" y2="58" stroke="var(--text2)"/>
+  <line x1="63" y1="58" x2="63" y2="30" stroke="var(--green)" stroke-width="2.6"/>
+  <polyline points="59,34 63,29 67,34" stroke="var(--green)" stroke-width="2.6"/>
+  <line x1="59" y1="65" x2="67" y2="65" stroke="var(--red)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Marcus & Minc, "Permanents", Amer. Math. Monthly 72, 577 (1965)
   url: https://doi.org/10.2307/2313846

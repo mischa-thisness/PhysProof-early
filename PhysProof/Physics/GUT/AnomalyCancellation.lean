@@ -96,6 +96,27 @@ A(16) = 0 as the named build-queue axiom Spin10SpinorAnomalyFreeHolds.placeholde
 (the Spin-group representation theory needed to derive it is not yet built).
 -/
 
+/- PLAIN
+Think of each kind of particle as an entry in a ledger, where a deep rule of symmetry fixes how much each entry is worth; the theory is only allowed to exist if all the entries add up to exactly zero. This file checks that the books balance for grand unification: the two bundles of particles in the SU(5) scheme weigh -1 and +1, so the scale sits perfectly level and they cancel, and a separate column of electric-charge-like numbers also sums to zero — what physicists call **anomaly cancellation**. The harder cousin (the elegant single-bundle Spin(10) scheme) is held as a recorded entry the file trusts rather than re-derives, with that debt openly flagged.
+confidence: 70
+breaks: the balance image makes the -1 and +1 look like freely chosen weights, but they are fixed group-theory invariants (cubic Casimirs) recorded from the literature — and the dashed Spin(10) entry is held by an axiom, not weighed here
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="40" y1="24" x2="40" y2="55" stroke="var(--text2)"/>
+  <line x1="33" y1="55" x2="47" y2="55" stroke="var(--text2)"/>
+  <line x1="15" y1="24" x2="65" y2="24" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="40" cy="24" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="15" y1="24" x2="15" y2="37" stroke="var(--text2)"/>
+  <path d="M 9 37 Q 15 45 21 37" stroke="var(--text2)"/>
+  <line x1="12" y1="33" x2="18" y2="33" stroke="var(--text2)"/>
+  <line x1="65" y1="24" x2="65" y2="37" stroke="var(--text2)"/>
+  <path d="M 59 37 Q 65 45 71 37" stroke="var(--text2)"/>
+  <line x1="65" y1="30" x2="65" y2="36" stroke="var(--text2)"/>
+  <line x1="62" y1="33" x2="68" y2="33" stroke="var(--text2)"/>
+  <rect x="29" y="62" width="22" height="13" rx="2" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <circle cx="40" cy="68.5" r="2.4" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Adler, "Axial-Vector Vertex in Spinor Electrodynamics", Phys. Rev. 177 (1969) 2426
   url: https://doi.org/10.1103/PhysRev.177.2426

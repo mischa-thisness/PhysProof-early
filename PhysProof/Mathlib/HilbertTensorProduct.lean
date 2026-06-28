@@ -64,6 +64,27 @@ architectural story explicit.
 This module builds the correct mathematical home for the n-particle states of a quantum Fock space: when you have a quantum field with infinitely many possible modes, the naive algebraic tensor power of single-particle states is not a complete space, so limits of physically reasonable sequences can fall outside it; the standard cure, going back to Reed and Simon's Methods of Modern Mathematical Physics Vol. II Ch. X.7, is to take the Hilbert completion. The file introduces two type-level wrappers, HilbertSymmetricPower (bosonic) and HilbertExteriorPower (fermionic), each defined as UniformSpace.Completion of an arbitrary uniform space, and equips them with instances HilbertSymmetricPower.instCompleteSpace, instNormedAddCommGroup, and instInnerProductSpace (and the exterior analogues), every one delegated to a genuine Mathlib lemma such as UniformSpace.Completion.completeSpace via inferInstance. It follows Reed-Simon, Bratteli-Robinson Vol. II §5.2.1, and Folland §4.2. The empirical through-line is indirect: these completed sectors are the spaces on which the free scalar field L²(ℝ³, dΩ_m) and its Fock tower are eventually built, the arena of particle counting. Crucially, the file is honest about scope: it contains zero proof-term sorrys and zero axioms (the word "sorry" appears only in docstrings citing two unclosed instances in FockSpace.lean), and it explicitly states it does not yet close those sorrys, since doing so needs a 500-plus-line downstream refactor; it is the clean architectural entry point for that future work, not a completion of it.
 -/
 
+/- PLAIN
+Think of the rational numbers as a ruler with invisible pinholes: you can write a sequence of fractions creeping toward the square root of two, yet that limit point itself is missing, so the ruler has gaps. This file does the same gap-filling for the space of many-particle quantum states, taking the rough algebraic version and forming its **completion** — adding the missing limit points so that every convergent sequence of states actually lands somewhere solid. It wraps that completed space under two names, one for boson-like and one for fermion-like states (the two filled tracks), and certifies each is now gap-free with off-the-shelf machinery. It only points at the two still-open completeness holes downstream (the two hollow circles); it does not yet fill them.
+confidence: 70
+breaks: The two tracks look identical, hiding the bosonic-symmetric versus fermionic-antisymmetric inner-product difference, and the ruler image drops that this module is only a wrapper certifying completeness, not the symmetry structure itself.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="22" x2="50" y2="22" stroke="var(--text2)"/>
+  <circle cx="14" cy="22" r="2" stroke="var(--text2)"/>
+  <circle cx="26" cy="22" r="1.6" stroke="var(--text2)"/>
+  <circle cx="36" cy="22" r="1.2" stroke="var(--text2)"/>
+  <circle cx="50" cy="22" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="8" y1="40" x2="50" y2="40" stroke="var(--text2)"/>
+  <circle cx="14" cy="40" r="2" stroke="var(--text2)"/>
+  <circle cx="26" cy="40" r="1.6" stroke="var(--text2)"/>
+  <circle cx="36" cy="40" r="1.2" stroke="var(--text2)"/>
+  <circle cx="50" cy="40" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="55" y1="31" x2="61" y2="55" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <circle cx="60" cy="62" r="3" stroke="var(--amber)"/>
+  <circle cx="70" cy="62" r="3" stroke="var(--amber)"/>
+</svg>
+-/
+
 /-
   # Hilbert Tensor Product
 

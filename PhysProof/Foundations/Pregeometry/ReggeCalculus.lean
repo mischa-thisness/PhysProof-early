@@ -28,6 +28,24 @@ the role of plaquette holonomies, and the Regge action parallels the Wilson acti
 proved results include flat-mesh-zero-action, action additivity over disjoint hinge sets,
 and the hinge area formula for the 2D case.
 -/
+
+/- PLAIN
+Imagine wrapping a ball in flat paper triangles, the way a disco ball or geodesic dome is built from flat panels. The flat panels can never lie perfectly flush against the smooth curve they chase, so at every corner where panels meet there is a little wedge of leftover angle that won't close up — that gap (the **deficit angle**) is exactly how much the surface bends right there. This file is the bookkeeping for that idea: it works out each triangle's area from its edge lengths and adds up area-times-gap over the whole shape (the Regge action), and proves that a perfectly flat tiling has zero total bending. The promise that refining the panels really recovers Einstein's smooth curve is stated here only as a placeholder, not proved.
+confidence: 70
+breaks: The drawing shows 2D panels with a planar corner-gap, whereas real Regge hinges are codimension-2 faces carrying 4D spacetime curvature, and the amber smooth curve's 'converges to Einstein' claim is an opaque axiom-placeholder, not a proved limit.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M15 56 Q35 73 55 60" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <line x1="40" y1="24" x2="15" y2="56" stroke="var(--text2)"/>
+  <line x1="40" y1="24" x2="24" y2="62" stroke="var(--text2)"/>
+  <line x1="40" y1="24" x2="35" y2="65" stroke="var(--text2)"/>
+  <line x1="40" y1="24" x2="46" y2="64" stroke="var(--text2)"/>
+  <line x1="40" y1="24" x2="55" y2="60" stroke="var(--text2)"/>
+  <polyline points="15,56 24,62 35,65 46,64 55,60" stroke="var(--text2)"/>
+  <line x1="40" y1="24" x2="66" y2="48" stroke="var(--green)" stroke-width="2.4"/>
+  <path d="M45 36 A13 13 0 0 1 49.5 32.8" stroke="var(--green)"/>
+  <circle cx="40" cy="24" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Regge, Nuovo Cimento 19 (1961) 558-571
   url: https://doi.org/10.1007/bf02733251

@@ -19,6 +19,28 @@ links:
 ---
 -/
 
+/- PLAIN
+Take a film of a physics experiment and apply three flips at once: swap every particle for its antiparticle (C), mirror the picture left-to-right across the centre line (P), and run the reel backward (T). This file's machinery is an **antiunitary involution** — a single reversal you undo simply by doing it twice (the looping double-arrow over the top). The claim is that for any well-behaved relativistic quantum theory the triple-flipped film is indistinguishable from the original, and that this is forced by the rules rather than a lucky accident. One concrete payoff: a particle and its antiparticle must weigh exactly the same — the balance stays level, the way a glove and its mirror image are the same size.
+confidence: 70
+breaks: A film flip and a level balance can't show antiunitarity — that time reversal conjugates complex amplitudes, not just reverses order — and the 'forced by the rules' reading overstates a headline still resting on two open analytic-continuation axioms plus one spectral-window sorry.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="40" y1="14" x2="40" y2="44" stroke="var(--text2)"/>
+  <path d="M 20,29 Q 40,9 60,29" stroke="var(--green)" stroke-width="2.2"/>
+  <polyline points="23.5,26 20,29.2 16.5,26.5" stroke="var(--green)"/>
+  <polyline points="56.5,26 60,29.2 63.5,26.5" stroke="var(--green)"/>
+  <circle cx="20" cy="33" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="60" cy="33" r="3.4" stroke="var(--green)"/>
+  <polyline points="24,33 31,33 28.5,30.5 31,33 28.5,35.5" stroke="var(--green)"/>
+  <polyline points="56,33 49,33 51.5,30.5 49,33 51.5,35.5" stroke="var(--green)"/>
+  <line x1="22" y1="54" x2="58" y2="54" stroke="var(--amber)" stroke-width="2"/>
+  <polygon points="40,54 36,62 44,62" stroke="var(--amber)"/>
+  <line x1="22" y1="54" x2="22" y2="59" stroke="var(--amber)"/>
+  <line x1="18" y1="59" x2="26" y2="59" stroke="var(--amber)"/>
+  <line x1="58" y1="54" x2="58" y2="59" stroke="var(--amber)"/>
+  <line x1="54" y1="59" x2="62" y2="59" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import Mathlib.Util.AssertNoSorry
 

@@ -59,6 +59,23 @@ has IRREVERSIBLE steps — steps where information is necessarily erased.
 - Bennett, C.H. (2003). "Notes on Landauer's Principle." Studies HPS 34(3): 501-510.
 -/
 
+/- PLAIN
+Picture a little machine that rearranges three coins: a **control** coin decides whether the other two get swapped, and a second design just flips one coin depending on the others. The point genuinely proved here is that these machines (the **Fredkin** and Toffoli gates) can always be run backward — do the swap twice and the coins return exactly where they started, and the total number of heads never changes — so no information is ever lost. That 'always undoable' quality is what would let such a machine compute without wasting energy, unlike a machine that erases and forgets. The bigger promise that *any* computation can be made reversible is only sketched here, not fully built.
+confidence: 74
+breaks: The coin-swap drawing faithfully shows the Fredkin gate's control, reversibility (involution), and head-count conservation, but the dashed amber ring only gestures at Bennett's 'any computation is reversible' claim — closed in the file with a trivial placeholder — and the quantum-unitarity bridge is omitted entirely.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="44" r="31" stroke="var(--amber)" stroke-dasharray="3 4"/>
+  <circle cx="40" cy="20" r="4.5" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="40" y1="24.5" x2="40" y2="33" stroke="var(--text2)" stroke-dasharray="2 2.5"/>
+  <circle cx="22" cy="46" r="5" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="58" cy="46" r="5" stroke="var(--text2)"/>
+  <path d="M27 44 C36 33 44 33 53 44" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="48,42 53,44 50,39" stroke="var(--green)" stroke-width="2"/>
+  <path d="M53 48 C44 59 36 59 27 48" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="32,49 27,48 30,53" stroke="var(--green)" stroke-width="2"/>
+</svg>
+-/
+
 import Mathlib.Logic.Function.Basic
 import Mathlib.Data.Bool.Basic
 import Mathlib.Tactic

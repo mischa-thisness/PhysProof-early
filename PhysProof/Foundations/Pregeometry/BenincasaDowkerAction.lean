@@ -27,6 +27,29 @@ exact 2D BD coefficients (C_0=2, C_1=-8, C_2=8), the general-dimension coefficie
 the Glaser closed-form formula (Dowker-Glaser 2013, Glaser 2014), and the full
 Benincasa-Dowker action with its continuum limit statement.
 -/
+
+/- PLAIN
+Picture spacetime as a scattering of dots where some dots can **reach** others, like stepping-stones you may only cross in one direction. This file sets up a recipe that counts the short hops sitting between each pair of stones and tallies them with alternating plus-and-minus weights, so the **bumpiness** (curvature) of the whole landscape is meant to be read off from counting alone. It proves the honest sanity check that an empty patch with no stones and no hops scores exactly zero — while the headline claim, that the weighted count really reconstructs curvature in the smooth limit, is stated here but not yet proved.
+confidence: 80
+breaks: the dashed arc only gestures at curvature; how the alternating coefficients conspire to recover scalar R in the continuum limit — the open part this file defines but does not prove — isn't visually captured.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 12 Q40 3 64 12" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <line x1="18" y1="58" x2="40" y2="44" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="40" y1="44" x2="30" y2="24" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="60" y1="52" x2="56" y2="24" stroke="var(--text2)"/>
+  <line x1="18" y1="58" x2="60" y2="52" stroke="var(--text2)"/>
+  <polyline points="34,50 37,45 31,46" stroke="var(--green)"/>
+  <line x1="22" y1="60" x2="28" y2="60" stroke="var(--green)"/>
+  <line x1="25" y1="57" x2="25" y2="63" stroke="var(--green)"/>
+  <line x1="20" y1="33" x2="26" y2="33" stroke="var(--green)"/>
+  <circle cx="18" cy="58" r="2.6" stroke="var(--text2)"/>
+  <circle cx="40" cy="44" r="2.6" stroke="var(--text2)"/>
+  <circle cx="60" cy="52" r="2.6" stroke="var(--text2)"/>
+  <circle cx="30" cy="24" r="2.6" stroke="var(--text2)"/>
+  <circle cx="56" cy="24" r="2.6" stroke="var(--text2)"/>
+  <circle cx="68" cy="66" r="3" stroke="var(--green)"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Benincasa & Dowker, "The Scalar Curvature of a Causal Set", Phys. Rev. Lett. 104 (2010) 181301
   url: https://arxiv.org/abs/1001.2725

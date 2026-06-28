@@ -27,6 +27,28 @@ The file also formalizes Wheeler's "Negative Twenty Questions" thought experimen
 capturing the participatory nature of reality, and the theorem that bit count (number
 of causal relations) determines dimension via the scaling n^{1+1/d}.
 -/
+
+/- PLAIN
+Imagine a city made only of street corners and the links between them — no map, no 'north,' no 'up.' You can still guess whether it is a flat grid or a tall, layered place by counting how many corners sit within a few blocks' reach: a flat town's count grows like an area, a denser one grows faster. This file writes down exactly that count-and-read-off-the-**dimension** recipe (plus a version that watches how a random wanderer's stroll spreads out from a corner), and it proves small sanity checks like 'your own corner always counts' and 'a walker who never moves explores zero dimensions.' The headline idea — that such a place can look four-dimensional from afar yet two-dimensional up close — is only named here as an honest placeholder, not actually proven.
+confidence: 70
+breaks: Undirected 'streets' hide the directed causal relations; the drawing drops the exact log-ratio and t^(-d_s/2) scaling laws and omits Wheeler's separately-proved 2^n bit-count theorem.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="32" cy="42" r="22" stroke="var(--text2)"/>
+  <line x1="30" y1="43" x2="16" y2="46" stroke="var(--text2)"/>
+  <line x1="33" y1="40" x2="47" y2="25" stroke="var(--text2)"/>
+  <line x1="34" y1="44" x2="50" y2="52" stroke="var(--text2)"/>
+  <line x1="30" y1="44" x2="23" y2="58" stroke="var(--text2)"/>
+  <circle cx="14" cy="46" r="2.4" stroke="var(--text2)"/>
+  <circle cx="48" cy="23" r="2.4" stroke="var(--text2)"/>
+  <circle cx="52" cy="53" r="2.4" stroke="var(--text2)"/>
+  <circle cx="22" cy="60" r="2.4" stroke="var(--text2)"/>
+  <polyline points="32,42 36,37 32,31 39,29 45,33" stroke="var(--amber)" stroke-width="2"/>
+  <circle cx="45" cy="33" r="2" fill="var(--amber)" stroke="var(--amber)"/>
+  <circle cx="32" cy="42" r="4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="64" cy="63" r="11" stroke="var(--red)" stroke-dasharray="3 3"/>
+  <circle cx="64" cy="63" r="4.5" stroke="var(--red)" stroke-dasharray="3 3"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Ambjorn, Jurkiewicz, Loll, Phys. Rev. Lett. 95 (2005) 171301
   url: https://doi.org/10.1103/physrevlett.95.171301

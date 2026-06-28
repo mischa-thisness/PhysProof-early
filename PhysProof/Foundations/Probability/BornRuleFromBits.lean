@@ -108,6 +108,25 @@ for the quantum mechanics infrastructure and AlgorithmicProbability.lean for the
 prior, and blocks the digital_physics capstone theorem.
 -/
 
+/- PLAIN
+The **Born rule** is the rule that turns a quantum wave into the odds of each thing you might see when you look at it. This file proves a leash on those odds: the chance the rule assigns to any outcome can never be more than a fixed multiple of how likely a very short computer program is to print that outcome -- so simple-to-describe results set a ceiling the quantum odds cannot climb past. It is like proving a casino's payouts can never exceed a budget fixed by how compressible each result is, rather than re-deriving the whole payout table from scratch. The dashed route -- actually deriving the odds from the bits -- is named but not yet walked.
+confidence: 72
+breaks: The ceiling only binds IF the quantum odds are already assumed computable, and 'short program' compresses the Solomonoff prior's weighted sum over ALL programs; the drawing shows the proven bound, not the still-open derivation.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="66" x2="72" y2="66" stroke="var(--text2)"/>
+  <polyline points="9,62 13,55 17,62 21,55 25,62" stroke="var(--text2)"/>
+  <rect x="31" y="44" width="11" height="22" stroke="var(--green)"/>
+  <line x1="27" y1="37" x2="46" y2="37" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="51" y1="30" x2="51" y2="42" stroke="var(--text2)"/>
+  <line x1="54" y1="32" x2="63" y2="32" stroke="var(--text2)"/>
+  <line x1="54" y1="36" x2="60" y2="36" stroke="var(--text2)"/>
+  <line x1="54" y1="40" x2="64" y2="40" stroke="var(--text2)"/>
+  <line x1="51" y1="36" x2="46" y2="37" stroke="var(--text2)"/>
+  <path d="M 56 44 Q 50 60 41 63" stroke="var(--amber)" stroke-dasharray="3 2.5"/>
+  <polyline points="37,60 41,63 44,59" stroke="var(--amber)"/>
+</svg>
+-/
+
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Topology.Algebra.InfiniteSum.Basic

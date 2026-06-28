@@ -123,6 +123,26 @@ tensor powers, so the n-particle sector instances are sorry'd, but the Fock spac
 type itself is concrete (backed by Mathlib's lp spaces).
 -/
 
+/- PLAIN
+Picture a tower where floor n has rooms for exactly n identical tenants, sitting on an empty ground floor (the **vacuum**): stacked together they hold any number of occupants at once. A 'creation' move (the arrow up) checks one tenant in and bumps the whole arrangement up a floor; an 'annihilation' move (the arrow down) checks one out and down a floor. Boson tenants may crowd into a single room while fermion tenants can never share (the Pauli rule, c-dagger(f) squared = 0). This file assembles the whole tower as one tidy address and proves the exact bookkeeping for how 'check in then out' differs from 'check out then in.'
+confidence: 70
+breaks: Tenants in rooms are discrete occupants, but the real floors are symmetric/exterior tensor powers of superposed amplitudes, and the in-then-out bookkeeping is proved exactly only on finite-particle states, not all of Fock space.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="28" y="56" width="24" height="12" stroke="var(--text2)"/>
+  <rect x="28" y="42" width="24" height="12" stroke="var(--text2)"/>
+  <rect x="28" y="28" width="24" height="12" stroke="var(--text2)"/>
+  <circle cx="40" cy="48" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="37" cy="34" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="43" cy="34" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="18" y1="66" x2="18" y2="24" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="14,29 18,24 22,29" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="62" y1="28" x2="62" y2="66" stroke="var(--text2)"/>
+  <polyline points="58,61 62,66 66,61" stroke="var(--text2)"/>
+  <line x1="32" y1="22" x2="38" y2="22" stroke="var(--amber)"/>
+  <line x1="42" y1="22" x2="48" y2="22" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Reed & Simon Vol. II, Ch. X.7
   url: https://doi.org/10.21236/ada280091

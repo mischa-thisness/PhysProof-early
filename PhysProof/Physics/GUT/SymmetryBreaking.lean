@@ -83,6 +83,28 @@ GUT-breaking VEV, and establishes that the stabilizer subgroup is the Standard M
 gauge group.
 -/
 
+/- PLAIN
+Picture a tray with 5 slots: 3 painted one color, 2 another. This file pins down exactly which reshuffles leave that coloring untouched — only mixing kept **inside** the 3-slot block or **inside** the 2-slot block survives, plus one overall twist dial; any swap *across* the color boundary is forbidden (it provably cancels). It then proves the surviving symmetries are precisely the **Standard Model gauge group**. So the big symmetry that treats all five slots as interchangeable cracks open into the smaller, familiar pattern of the three everyday forces.
+confidence: 70
+breaks: Slots suggest discrete permutations, but the real symmetries are continuous unitary rotations; the picture hides the Z6 quotient and the Elitzur/FMS caveat (file axioms) that this breaking is not literally spontaneous.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="46" width="66" height="18" rx="3" stroke="var(--text2)"/>
+  <rect x="10" y="50" width="9" height="9" rx="1.5" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="21" y="50" width="9" height="9" rx="1.5" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="32" y="50" width="9" height="9" rx="1.5" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="48" y="50" width="9" height="9" rx="1.5" fill="var(--amber)" stroke="var(--amber)"/>
+  <rect x="59" y="50" width="9" height="9" rx="1.5" fill="var(--amber)" stroke="var(--amber)"/>
+  <path d="M 14.5 49 Q 25.5 33 36.5 49" stroke="var(--green)" stroke-width="2.2"/>
+  <path d="M 52.5 49 Q 58 39 63.5 49" stroke="var(--amber)"/>
+  <path d="M 37 49 Q 44.5 41 52 49" stroke="var(--text2)"/>
+  <line x1="42.5" y1="42" x2="46.5" y2="46" stroke="var(--text2)"/>
+  <line x1="46.5" y1="42" x2="42.5" y2="46" stroke="var(--text2)"/>
+  <circle cx="40" cy="16" r="7" stroke="var(--text2)"/>
+  <path d="M 44 11 A 6 6 0 1 1 34 12" stroke="var(--green)"/>
+  <polyline points="41 10 44 11 43.5 14" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Georgi & Glashow (1974)
   url: https://doi.org/10.22215/etd/2024-16314

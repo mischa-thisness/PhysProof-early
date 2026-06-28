@@ -61,6 +61,27 @@ answer every other fragment would give. Objectivity = redundancy.
   Classical Features in Quantum Darwinism." Nature Communications 6: 7908.
 -/
 
+/- PLAIN
+Imagine a breaking-news story photocopied onto many flyers scattered across town: pick up any single flyer and you learn nearly the whole story, so the truth is **objective** precisely because it is copied so many times. This file pins that down. It measures how much of the original story each scattered copy carries (the **mutual information**), counts how many independent copies exist (the **redundancy**), and proves that the number of redundant copies grows in step with how big the environment is. It also proves a balance law: a fragment and everything it leaves out together always account for the full original.
+confidence: 70
+breaks: The flyer renders the copied content as plain classical text, hiding that the mutual information mixes quantum with classical correlations, that the entropies are axiomatized oracle inputs rather than derived, and that the 'copies appear generically' result is conditional on an unproved Haar-concentration premise (the lone amber copy).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="32" y="33" width="16" height="15" rx="1.5" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="35" y1="39" x2="45" y2="39" stroke="var(--green)" stroke-width="1.2"/>
+  <line x1="35" y1="43" x2="43" y2="43" stroke="var(--green)" stroke-width="1.2"/>
+  <line x1="40" y1="33" x2="38" y2="14" stroke="var(--text2)"/>
+  <line x1="48" y1="38" x2="62" y2="22" stroke="var(--text2)"/>
+  <line x1="48" y1="43" x2="62" y2="53" stroke="var(--text2)"/>
+  <line x1="40" y1="48" x2="38" y2="66" stroke="var(--text2)"/>
+  <line x1="32" y1="41" x2="16" y2="40" stroke="var(--text2)"/>
+  <rect x="33" y="6" width="10" height="7" rx="1" stroke="var(--green)"/>
+  <rect x="62" y="18" width="10" height="7" rx="1" stroke="var(--green)"/>
+  <rect x="62" y="50" width="10" height="7" rx="1" stroke="var(--green)"/>
+  <rect x="6" y="36" width="10" height="7" rx="1" stroke="var(--green)"/>
+  <rect x="33" y="66" width="10" height="7" rx="1" stroke="var(--amber)"/>
+</svg>
+-/
+
 import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.DensityOperator
 import PhysProof.Foundations.QuantumDarwinism.Einselection

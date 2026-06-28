@@ -66,6 +66,24 @@ The bracket parameter keeps `NormedAddCommGroup` as the sole source of
 algebraic operations.
 -/
 
+/- PLAIN
+Imagine describing a woven cloth by numbering its threads: you are free to start counting from any thread you like, and this file proves that such a relabeling (a **gauge transformation**) carries the visible weave-pattern along unchanged in shape and leaves the cloth's total tension (the Yang-Mills action) exactly the same. It also proves an automatic bookkeeping law (the Bianchi identity) saying the twists around any tiny loop of threads always balance to zero. These are the consistency rules every gauge theory of nature, including the forces holding nuclei together, must obey.
+confidence: 66
+breaks: The woven-cloth picture conveys relabeling-invariance and the loop-balance bookkeeping but drops the non-abelian Lie-bracket structure, the flat-space placeholder algebra, and that this is the classical action, not the quantized mass-gap problem.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="14" y="26" width="34" height="34" rx="2" stroke="var(--text2)"/>
+  <line x1="25.3" y1="26" x2="25.3" y2="60" stroke="var(--text2)"/>
+  <line x1="36.7" y1="26" x2="36.7" y2="60" stroke="var(--text2)"/>
+  <line x1="14" y1="37.3" x2="48" y2="37.3" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="14" y1="48.7" x2="48" y2="48.7" stroke="var(--green)" stroke-width="2.4"/>
+  <path d="M16 21 Q31 9 46 19" stroke="var(--text2)"/>
+  <polyline points="41 15.5 46.5 19 42 22.5" stroke="var(--text2)"/>
+  <circle cx="62" cy="44" r="9" stroke="var(--green)"/>
+  <path d="M62 38.5 A5.5 5.5 0 1 1 56.7 46" stroke="var(--green)"/>
+  <polyline points="54.5 43.5 56.7 46.3 59.4 44.6" stroke="var(--green)"/>
+</svg>
+-/
+
 /- @dashboard
 id: ym_equations
 label: Yang-Mills Equations

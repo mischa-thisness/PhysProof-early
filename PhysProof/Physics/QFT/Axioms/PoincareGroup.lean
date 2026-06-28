@@ -69,6 +69,13 @@ The universal cover uses SL(2,C) rather than SO+(1,3) because half-integer spin
 representations require the double cover, connecting to the spin-statistics theorem.
 -/
 
+/- PLAIN
+This file builds the complete rulebook of rigid motions of spacetime — every way to slide it (translations) and tilt or turn it (Lorentz transformations) without distorting any measuring frame — and proves these moves combine into one consistent group, where order matters like socks before shoes. It also constructs the **double cover** SL(2,C): a finer set of controls that wraps twice around the visible moves, so you must turn it all the way around twice to return to the start. A closing section lays a smooth, continuous path showing that a full spacetime flip can be reached without any jump once the controls are allowed complex settings.
+confidence: 70
+breaks: The preserved quantity is the indefinite Minkowski metric, not ordinary length, and the file builds the cover map plus one continuous path to minus-I but does not prove the 720-degree spinor topology or construct any actual unitary representation.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="40" r="22" stroke="var(--amber)"/><circle cx="40" cy="40" r="12.5" stroke="var(--text2)"/><polyline points="59,41 62,44 65,41" stroke="var(--amber)"/><line x1="26" y1="30" x2="32" y2="34" stroke="var(--amber)"/><polygon points="46.1,42.2 37.8,46.1 33.9,37.8 42.2,33.9" stroke="var(--green)"/><line x1="38" y1="42" x2="28" y2="52" stroke="var(--green)"/><polyline points="31.5,51.5 28,52 30,55" stroke="var(--green)"/><path d="M40 27.5 C58 31, 58 49, 40 52.5" stroke="var(--green)" stroke-width="2.4"/><circle cx="40" cy="27.5" r="2.4" fill="var(--green)" stroke="var(--green)"/><circle cx="40" cy="52.5" r="2.4" stroke="var(--text2)"/></svg>
+-/
+
 /- REFERENCES
 PAPER: [Weinberg, The Quantum Theory of Fields, Vol 1](https://doi.org/10.1017/CBO9781139644167)
   url: https://doi.org/10.1017/CBO9781139644167

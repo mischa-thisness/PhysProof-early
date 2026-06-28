@@ -29,6 +29,29 @@ amplitudes reproduce exp(i*S_Regge) for large spins. The partition function, cos
 constant regularization via quantum groups SU_q(2), and the compositional sewing property
 connecting to TQFT are also formalized as structural declarations.
 -/
+
+/- PLAIN
+A spinfoam is like a flip-book whose every page is a little bead-and-string diagram, and the whole flip-book records how one diagram morphs into another — a "movie" of geometry itself. This file carefully builds the flip-book's skeleton: which beads connect, which patches are bordered by which strings, and a spin number painted on each patch (the **spinfoam** and its 2-complex — the solid green frame). The deep rules for **scoring** each frame — the Barrett-Crane and EPRL vertex amplitudes, and the check that a huge, blurry flip-book looks like ordinary curved spacetime — are written down as honest IOUs (the amber dashed mark) rather than actually worked out.
+confidence: 62
+breaks: the flip-book suggests the frame-scoring physics is settled, when the seven amplitude/limit/partition claims are placeholder axioms and the real substance is the unformalized Spin(4)/SL(2,C) representation theory.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="24" y="14" width="40" height="40" rx="2" stroke="var(--text2)"/>
+  <rect x="19" y="19" width="40" height="40" rx="2" stroke="var(--text2)"/>
+  <rect x="14" y="24" width="40" height="40" rx="2" stroke="var(--green)" stroke-width="2"/>
+  <line x1="24" y1="36" x2="44" y2="34" stroke="var(--green)"/>
+  <line x1="44" y1="34" x2="45" y2="54" stroke="var(--green)"/>
+  <line x1="45" y1="54" x2="25" y2="55" stroke="var(--green)"/>
+  <line x1="25" y1="55" x2="24" y2="36" stroke="var(--green)"/>
+  <line x1="24" y1="36" x2="45" y2="54" stroke="var(--green)"/>
+  <circle cx="24" cy="36" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="44" cy="34" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="45" cy="54" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="25" cy="55" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <polygon points="31,44 35,48 31,52 27,48" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="44" cy="34" r="6" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <path d="M16,71 H40 M36,68 L40,71 L36,74" stroke="var(--text2)"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Barrett & Crane, "Relativistic spin networks and quantum gravity"
   url: https://arxiv.org/abs/gr-qc/9709028

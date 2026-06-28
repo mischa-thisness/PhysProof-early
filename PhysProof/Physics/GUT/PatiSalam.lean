@@ -73,6 +73,27 @@ Baez-Huerta commutative diagram of GUT embeddings that is the algebraic backbone
 of the grand unification target.
 -/
 
+/- PLAIN
+The Standard Model sorts quarks into three "colors"; the Pati-Salam picture adds a **fourth color** -- the lepton -- so each trio of quarks fills out a tidy quartet of four, and this file packs those four into one bigger symmetry box. It then proves that exactly three different ways of relabeling the smaller model collapse to the very same point in the bigger one -- a precise three-fold redundancy, like three notches on a combination dial that all open the lock and no others do.
+confidence: 70
+breaks: The dial-and-color image captures the fourth-color quartet and the exact three-fold (Z3) kernel but drops the continuous matrix-group geometry and the deeper Spin(6) x Spin(4) identification, which the file only asserts via an axiom rather than proving (the amber dashed arrow).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="28" cy="40" r="20" stroke="var(--text2)"/>
+  <polygon points="28,20 10.7,50 45.3,50" stroke="var(--green)"/>
+  <circle cx="28" cy="20" r="3.5" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="10.7" cy="50" r="3.5" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="45.3" cy="50" r="3.5" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="28" cy="40" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="54" y="8" width="24" height="24" rx="3" stroke="var(--text2)"/>
+  <circle cx="60" cy="14" r="3.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="72" cy="14" r="3.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="60" cy="26" r="3.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="72" cy="26" r="3.2" fill="var(--amber)" stroke="var(--amber)"/>
+  <line x1="50" y1="58" x2="68" y2="69" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <polyline points="61,69 68,69 67,62" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Baez & Huerta, Theorem 2
   url: https://doi.org/10.2307/j.cttq955w.10

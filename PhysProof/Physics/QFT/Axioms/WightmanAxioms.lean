@@ -24,6 +24,30 @@ links:
 ---
 -/
 
+/- PLAIN
+Think of this file as the official rulebook a candidate "quantum field theory" must pass to count as mathematically legitimate: **seven boxes to tick** on one clipboard (a space of states, a unique empty-of-particles vacuum, the right symmetries, no negative energy, fields that stay neutral when far apart), written so a computer can check any proposed theory against them. The file mainly writes that **WightmanTheory** checklist itself and proves a few small bookkeeping facts on top — the green ticks — like "an empty product of fields just reads off the vacuum's size, which is 1." One earlier entry (the red cross) claimed something the rulebook does not actually guarantee, was caught with a counterexample, and was replaced by the honestly-correct version. No box is ever ticked by an actual constructed theory.
+confidence: 70
+breaks: The clipboard hides that ticking a box rigorously rests on deep operator-valued-distribution math (plus a hard-coded non-abelian Haar constant), and that no concrete theory is ever built to tick one.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="18" y="9" width="44" height="63" rx="3" stroke="var(--text2)" />
+  <rect x="34" y="5" width="12" height="7" rx="2" stroke="var(--text2)" />
+  <rect x="25" y="17" width="6" height="6" rx="1" stroke="var(--text2)" />
+  <line x1="34" y1="20" x2="55" y2="20" stroke="var(--text2)" stroke-width="1.2" />
+  <rect x="25" y="24.5" width="6" height="6" rx="1" stroke="var(--green)" />
+  <polyline points="26,27.6 27.7,29.4 30,25.8" stroke="var(--green)" stroke-width="2" />
+  <rect x="25" y="32" width="6" height="6" rx="1" stroke="var(--text2)" />
+  <line x1="34" y1="35" x2="55" y2="35" stroke="var(--text2)" stroke-width="1.2" />
+  <rect x="25" y="39.5" width="6" height="6" rx="1" stroke="var(--red)" />
+  <line x1="26" y1="40.5" x2="30" y2="44.5" stroke="var(--red)" stroke-width="2" />
+  <line x1="30" y1="40.5" x2="26" y2="44.5" stroke="var(--red)" stroke-width="2" />
+  <rect x="25" y="47" width="6" height="6" rx="1" stroke="var(--text2)" />
+  <line x1="34" y1="50" x2="55" y2="50" stroke="var(--text2)" stroke-width="1.2" />
+  <rect x="25" y="54.5" width="6" height="6" rx="1" stroke="var(--green)" />
+  <polyline points="26,57.6 27.7,59.4 30,55.8" stroke="var(--green)" stroke-width="2" />
+  <rect x="25" y="62" width="6" height="6" rx="1" stroke="var(--text2)" />
+</svg>
+-/
+
 /- @dashboard
 id: short_distance
 label: Short-Distance Agreement

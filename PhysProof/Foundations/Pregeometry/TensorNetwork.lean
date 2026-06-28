@@ -29,6 +29,26 @@ and HaPPYCode with its holographic entropy formula S(A) = |minimal cut| * log(ch
 bond dimension chi plays the role of exp(Area/4G) -- the discrete Bekenstein bound --
 making tensor networks the bridge between quantum information and emergent spacetime.
 -/
+
+/- PLAIN
+Picture a knitted mesh of beads joined by threads, where each thread's thickness — its **bond dimension** — sets how much information can flow along it. To weigh the 'information content' of a patch of mesh (the left beads), you find the cheapest bundle of threads you'd have to snip to cut that patch free, scored by thread thickness — the green snip line here. This file builds the mesh as a graph and defines that snip-cost formula, mirroring how a region's surface, not its bulk, limits what it can store. The one fully-proved statement is just that the formula equals its own definition; that the snip-cost truly matches a quantum state's entanglement or a real surface area (the amber boundary) is only posited, not proven.
+confidence: 65
+breaks: The scissors-and-mesh picture faithfully captures the graph and the minimal-cut formula that IS defined, but the file only posits — via named axioms (perfect-tensor, bond=Bekenstein, area law), not a proof — that this snip-cost equals a quantum state's entanglement entropy or a real surface area.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="18" y1="26" x2="18" y2="52" stroke="var(--text2)" stroke-width="1.3"/>
+  <line x1="18" y1="26" x2="52" y2="18" stroke="var(--text2)" stroke-width="2.6"/>
+  <line x1="18" y1="26" x2="52" y2="46" stroke="var(--text2)" stroke-width="2.6"/>
+  <line x1="18" y1="52" x2="52" y2="46" stroke="var(--text2)" stroke-width="2.6"/>
+  <line x1="18" y1="52" x2="52" y2="70" stroke="var(--text2)" stroke-width="2.6"/>
+  <circle cx="18" cy="26" r="3.2" stroke="var(--text2)"/>
+  <circle cx="18" cy="52" r="3.2" stroke="var(--text2)"/>
+  <circle cx="52" cy="18" r="3" stroke="var(--text2)"/>
+  <circle cx="52" cy="46" r="3" stroke="var(--text2)"/>
+  <circle cx="52" cy="70" r="3" stroke="var(--text2)"/>
+  <polyline points="35,8 31,24 38,40 31,56 36,76" stroke="var(--green)" stroke-width="2.4"/>
+  <path d="M66 14 Q74 40 66 72" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="3 3"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Swingle, "Entanglement Renormalization and Holography", Phys. Rev. D 86 (2012) 065007
   url: https://arxiv.org/abs/0905.1317

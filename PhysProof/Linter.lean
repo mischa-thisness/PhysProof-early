@@ -37,6 +37,26 @@ existed; they now cause hard compile errors instead of being merely reported
 by offline scripts, closing the "merge-and-hope" loophole.
 -/
 
+/- PLAIN
+Picture a quality inspector with a magnifying glass at the factory door, opening every sealed box before it ships. The **vacuousDecl** check rejects boxes stamped 'theorem' that are actually empty inside (their claim collapses to the always-true 'True'); the **sorryInDef** check rejects a part stamped 'finished' that secretly has a hole, because everything built on top of it inherits that hole; and the **barePropField** check rejects a form with a blank slot anyone could fill with 'no requirement at all'. Crucially, the inspector drops a hard barrier and stops the whole line on a violation instead of just filing a memo, so a hollow proof can never quietly leave the building.
+confidence: 80
+breaks: The conveyor image doesn't convey that these checks run inside the Lean type checker at compile time, nor the bare-Prop-vs-caller-filled-relation nuance the real linter preserves.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="6" y1="64" x2="74" y2="64" stroke="var(--text2)"/>
+  <circle cx="12" cy="68" r="2" stroke="var(--text2)"/>
+  <circle cx="68" cy="68" r="2" stroke="var(--text2)"/>
+  <rect x="10" y="52" width="13" height="12" stroke="var(--amber)"/>
+  <rect x="29" y="52" width="13" height="12" stroke="var(--amber)"/>
+  <circle cx="35.5" cy="58" r="2.6" stroke="var(--amber)"/>
+  <rect x="48" y="52" width="13" height="12" stroke="var(--amber)"/>
+  <line x1="51" y1="58" x2="58" y2="58" stroke="var(--amber)"/>
+  <line x1="66" y1="40" x2="66" y2="64" stroke="var(--red)" stroke-width="2.4"/>
+  <circle cx="66" cy="36" r="3" fill="var(--red)" stroke="var(--red)"/>
+  <circle cx="24" cy="24" r="8" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="30" y1="30" x2="37" y2="37" stroke="var(--green)" stroke-width="2.4"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Avigad, Theorem Proving in Lean 4 (online textbook, 2024)
   url: https://leanprover.github.io/theorem_proving_in_lean4/

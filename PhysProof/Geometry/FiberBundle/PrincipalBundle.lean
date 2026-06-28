@@ -63,6 +63,28 @@ than a custom right action structure. This integrates better with Mathlib's exis
 group action infrastructure.
 -/
 
+/- PLAIN
+Imagine a map of spacetime (the bottom line) where above every location sits an identical rotatable dial whose face has no zero mark printed on it: you can rotate it, but there is no built-in starting position. This file's **principal bundle** captures exactly that picture -- it proves that any two settings of a dial are joined by exactly one rotation (the torsor property, the green dial with its single connecting turn), that the rotation-translations between overlapping regions stack up consistently (the cocycle condition), and that you can paint a single agreed zero mark across the whole map (the amber line linking the dials) if and only if the whole assembly of dials is globally untwisted.
+confidence: 70
+breaks: the dial image fits an abelian rotation and loses the non-abelian conjugation law (g·phi·g⁻¹) gauge transformations actually obey, and it hides the continuity/topology that makes 'globally untwisted' a topological fact rather than mere bookkeeping.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="66" x2="72" y2="66" stroke="var(--text2)"/>
+  <line x1="20" y1="66" x2="20" y2="50" stroke="var(--text2)"/>
+  <line x1="42" y1="66" x2="42" y2="42" stroke="var(--text2)"/>
+  <line x1="64" y1="66" x2="64" y2="50" stroke="var(--text2)"/>
+  <circle cx="20" cy="44" r="6" stroke="var(--text2)"/>
+  <circle cx="64" cy="44" r="6" stroke="var(--text2)"/>
+  <circle cx="42" cy="33" r="9" stroke="var(--green)" stroke-width="2"/>
+  <circle cx="42" cy="33" r="1.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="42" y1="33" x2="37" y2="27" stroke="var(--green)" stroke-width="2"/>
+  <line x1="42" y1="33" x2="49" y2="31" stroke="var(--green)" stroke-width="2"/>
+  <path d="M37 27 A8 8 0 0 1 49 31" stroke="var(--green)"/>
+  <line x1="20" y1="38" x2="20" y2="35" stroke="var(--amber)"/>
+  <line x1="64" y1="38" x2="64" y2="35" stroke="var(--amber)"/>
+  <polyline points="20,35 42,22 64,35" stroke="var(--amber)"/>
+</svg>
+-/
+
 import Mathlib
 import Mathlib.Util.AssertNoSorry
 

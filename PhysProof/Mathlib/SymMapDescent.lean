@@ -58,6 +58,13 @@ Mathlib-debt axiom. The proof has three structural pieces:
    mk' (avg a) = 0 ⟹ (n!) • mk' a = 0 ⟹ mk' a = 0` (since `n! ≠ 0` in `ℂ`).
 -/
 
+/- PLAIN
+Imagine spelling a word by laying letter-tiles in a row, then sweeping them into a bag where the order is forgotten — that jumbled bag is a **symmetric tensor**. This file writes down a precise "un-sweep" recipe (a left inverse) and, once it divides out every way the tiles could have been shuffled, proves the green return arrow: two genuinely different rows never collapse to the same bag. So forgetting the order loses nothing you couldn't reconstruct — exactly the bookkeeping that identical particles need.
+confidence: 72
+breaks: The bag image hides that the un-sweep is a *linear* map and that injectivity only holds after cancelling the nonzero n!-permutation-count scalar in ℂ; the bag's role as the home of identical bosons stays implicit.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="7" width="11" height="10" stroke="var(--text2)"/><rect x="33" y="7" width="11" height="10" stroke="var(--text2)"/><rect x="48" y="7" width="11" height="10" stroke="var(--text2)"/><line x1="42" y1="19" x2="42" y2="37" stroke="var(--text2)"/><polyline points="37,33 42,38 47,33" stroke="var(--text2)"/><path d="M 33 43 Q 42 49 51 43" stroke="var(--amber)"/><path d="M 33 47 Q 42 41 51 47" stroke="var(--amber)"/><path d="M 31 45 Q 25 60 32 70 Q 42 76 52 70 Q 59 60 53 45" stroke="var(--text2)"/><circle cx="39" cy="58" r="3" stroke="var(--text2)"/><circle cx="47" cy="62" r="3" stroke="var(--text2)"/><circle cx="43" cy="53" r="3" stroke="var(--text2)"/><path d="M 30 56 Q 10 48 13 22" stroke="var(--green)" stroke-width="2.4"/><polyline points="9,27 13,20 18,25" stroke="var(--green)" stroke-width="2.4"/></svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness, Academic Press (1975)
   url: https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness

@@ -45,6 +45,24 @@ formal link from a QuantumBitSource's born_rule statistics to LHV correlations i
 yet stated and remains an honest strengthening target.
 -/
 
+/- PLAIN
+Imagine asking whether a coin's heads-or-tails was secretly stamped inside it before the flip, a hidden answer just waiting to be read out. This file formalizes the verdict that the world's coin carries no such stamp: the everyday, agreed-upon outcome (its **classical reality**) is genuinely produced by the act of measuring, then copied onto many witnesses, not read off a pre-written slip. It ties a no-hidden-stamp result (Bell's theorem) to a picture where shared agreement comes from spreading copies of the record around (quantum Darwinism).
+confidence: 68
+breaks: The fanned copy-lines read as a derived spreading mechanism, but the file proves only the Bell no-stamp obstruction and bundles the decoherence-and-redundancy stages as structure fields, not as a derived quantum-to-classical pipeline.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 11 23 Q 24 11 37 23" stroke="var(--text2)"/>
+  <circle cx="24" cy="40" r="15" stroke="var(--green)" stroke-width="2.4"/>
+  <rect x="17" y="33" width="14" height="14" stroke="var(--red)"/>
+  <line x1="17" y1="47" x2="31" y2="33" stroke="var(--red)"/>
+  <line x1="38" y1="40" x2="58" y2="18" stroke="var(--green)"/>
+  <line x1="39" y1="40" x2="65" y2="40" stroke="var(--green)"/>
+  <line x1="38" y1="40" x2="58" y2="62" stroke="var(--green)"/>
+  <circle cx="61" cy="16" r="3.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="68" cy="40" r="3.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="61" cy="64" r="3.6" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Bell, "On the Einstein Podolsky Rosen Paradox", Physics 1 (1964) 195-200
   url: https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195

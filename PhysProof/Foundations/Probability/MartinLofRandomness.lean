@@ -76,6 +76,28 @@ quantum mechanics.
 This file formalizes Martin-Lof randomness, the rigorous computational meaning of a "truly random" infinite bit sequence, and links it to quantum measurement outcomes. A sequence (modeled as InfSequence, an ℕ → Bool function) is random if it passes every effective statistical test; the file encodes a test as the MLTest structure (nested levels with a combinatorial coverBound expressing measure ≤ 2^-m via prefixesAt cardinalities) and defines MLRandom and the effective refinement EffectiveMLTest / EffectiveMLRandom. A pivotal honesty discovery is recorded: plain MLRandom is vacuously false, proved in mlrandom_false using singletonTest (the test {s} is admissible because MLTest omits computable-enumerability), so the correct notion carries a codeBound. The Schnorr-theorem backward direction, incompressible_implies_effective_random, is genuinely proved via effective_test_failure_gives_K_bound plus an omega contradiction, resting on real Kolmogorov complexity (K_bits over encodeBoolListAsBytes) and a Kraft counting argument (compressible_at_length_bounded, kraft_counting_restricted) using K_bits injectivity for universal interpreters. The empirical thread is Bridge 10, spectral_gap_is_compressible, tying the BF gap detector's 1-bit hasGap output to compressible-versus-incompressible structure in quantum spectra, the "It from Bit" synthesis. References include Martin-Lof (1966), Schnorr (1971), Li & Vitanyi (2019), and Nies & Scholz (2019). Formalization status: the file is fully proved, containing zero sorry proof-terms and zero local axiom declarations; the only literal "sorry" text appears in explanatory comments.
 -/
 
+/- PLAIN
+A run of coin flips counts as **truly random** exactly when no computer program can describe it more briefly than just listing every flip — like a photo of TV static (top) that a zip program cannot shrink at all, unlike a striped pattern (bottom) it crushes down to "repeat black-white." This file builds that idea (Martin-Lof randomness = incompressibility) and proves one half of the famous link between them, while honestly flagging (the ruled-out marker) that a too-loose version of the definition accidentally rejects every sequence, so a stricter "the test must be computable" version is the real one.
+confidence: 71
+breaks: The zip image hides the load-bearing 'the test must be computable' condition and presents randomness = incompressibility as a settled two-way fact, whereas only the incompressible-to-random direction is actually proved here.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="12" width="26" height="14" rx="1.5" stroke="var(--text2)"/>
+  <polyline points="9,23 12,16 15,22 18,15 21,23 24,17 27,22 30,16" stroke="var(--green)" stroke-width="1.4"/>
+  <line x1="34" y1="19" x2="44" y2="19" stroke="var(--text2)"/>
+  <polyline points="41,16 44,19 41,22" stroke="var(--text2)"/>
+  <rect x="47" y="12" width="26" height="14" rx="1.5" stroke="var(--green)" stroke-width="2.4"/>
+  <rect x="6" y="44" width="26" height="14" rx="1.5" stroke="var(--text2)"/>
+  <line x1="12" y1="46" x2="12" y2="56" stroke="var(--text2)"/>
+  <line x1="18" y1="46" x2="18" y2="56" stroke="var(--text2)"/>
+  <line x1="24" y1="46" x2="24" y2="56" stroke="var(--text2)"/>
+  <line x1="34" y1="51" x2="44" y2="51" stroke="var(--text2)"/>
+  <polyline points="41,48 44,51 41,54" stroke="var(--text2)"/>
+  <rect x="47" y="47" width="9" height="8" rx="1.5" stroke="var(--text2)"/>
+  <circle cx="67" cy="51" r="5" stroke="var(--amber)"/>
+  <line x1="63.5" y1="54.5" x2="70.5" y2="47.5" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity
 import PhysProof.Foundations.ItFromBit.GapDetector
 import Mathlib.Data.Set.Card

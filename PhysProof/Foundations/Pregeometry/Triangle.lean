@@ -19,6 +19,25 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Picture a triangle whose three corners each name the smallest indivisible building block of a different recipe for chopping space and time into pieces — causal sets, spin networks, and loop quantum cosmology, like three brands of construction toy that each have a tiniest brick you cannot cut in half. This file proves all three corners sit on or above a one-unit floor line — each minimum block is at least one unit in its own scale — then adds a fourth corner, a tuning parameter that dips below the floor, to show it is a different kind of thing than a smallest **minimum quantum**, turning the triangle into a tetrahedron.
+confidence: 76
+breaks: The three corners look interchangeable, hiding that causal sets, spin networks, and LQC are deeply different theories, and the shared 'at least one unit' floor is partly a choice of units rather than one derived law.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="46" x2="72" y2="46" stroke="var(--text2)" stroke-dasharray="3 2"/>
+  <line x1="40" y1="12" x2="40" y2="64" stroke="var(--amber)" stroke-width="1.3" stroke-dasharray="2 2"/>
+  <line x1="18" y1="22" x2="40" y2="64" stroke="var(--amber)" stroke-width="1.3" stroke-dasharray="2 2"/>
+  <line x1="60" y1="34" x2="40" y2="64" stroke="var(--amber)" stroke-width="1.3" stroke-dasharray="2 2"/>
+  <line x1="40" y1="12" x2="18" y2="22" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="18" y1="22" x2="60" y2="34" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="60" y1="34" x2="40" y2="12" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="40" cy="12" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="18" cy="22" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="60" cy="34" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="64" r="3.4" fill="var(--amber)" stroke="var(--amber)"/>
+</svg>
+-/
 /-
 # Pregeometry Triangle — Discrete-Minimum Discretizations
 

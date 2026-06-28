@@ -21,6 +21,22 @@ contagion: 0
 /- NARRATIVE
 This module formalizes the punchline of Carroll, Diachenko, and Dulani's 2026 quantum cyclic-universe proposal (arXiv:2605.30405, §IV): the argument that such a recurrent cosmology need not be dominated by Boltzmann Brains, the thermal-fluctuation observers that plague ergodic eternal universes. The physical loophole is that a commensurable energy spectrum makes the wavefunction exactly periodic on a short timescale T_* = 2π/ω, so ordinary observers — one batch per low-entropy bang — vastly outnumber Boltzmann Brains as long as the period is not absurdly long. Comparing the BB production rate Γ_BB ~ e^(-10^66) against ordinary observers yields the admissible window 10^10 yr ≤ T_* ≤ e^(10^66). The first theorem, bb_window_nonempty, proves this window is non-degenerate, that 10^10 < e^(10^66), by invoking Real.add_one_lt_exp at x = 10^66 together with a power-monotonicity step. The capstone, quantum_cyclic_universe_periodic_and_BB_safe, assumes only the paper's single fine-tuning premise Commensurable E ω and derives a four-way conjunction: exact periodicity of psi, exact recurrence of the quantum-Boltzmann entropy SQB each period, a positive finite period via period_pos, and the non-empty avoidance window. Each conjunct is genuinely derived from the periodicity lemmas in the imported BoltzmannEntropy module, not repackaged as a hypothesis. The file is fully proved with zero real sorrys and zero axioms — the two "sorry" tokens appear only in prose — and assert_no_sorry guards both theorems. The origin of commensurability and the de Sitter map remain open, exactly as in the paper.
 -/
+
+/- PLAIN
+Imagine a music box whose notes are tuned so the whole melody snaps back to its starting note after one short loop instead of wandering forever — that exact looping is what keeps the universe minting **ordinary observers** on a tidy schedule, faster than it can cough up random thermal flukes. The drawing's circle is that loop, and the small wave inside it is the rise and fall of disorder repeating cleanly each turn. This file checks two things: that there is genuine room between *loop short enough* and *loop long enough* (a gap so vast it's like setting a single step beside a tower whose height is a number with billions of billions of digits), and that one **tuning assumption** forces the whole melody, disorder and all, to repeat. Why that tuning should hold stays open — the amber arrow feeding the loop.
+confidence: 76
+breaks: The loop + window faithfully show exact periodicity, entropy recurrence, and the non-degenerate gap, but the picture still glosses the Boltzmann-Brain head-count argument that fixes the window's edges.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="26" cy="27" r="13" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="31,11 25,14 30,18" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="16,30 21,22 26,30 31,22 36,30" stroke="var(--text2)"/>
+  <line x1="52" y1="12" x2="40" y2="22" stroke="var(--amber)" stroke-dasharray="3 2.5"/>
+  <polyline points="44,21 40,22 42,26" stroke="var(--amber)"/>
+  <line x1="18" y1="70" x2="66" y2="70" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="18" y1="70" x2="18" y2="64" stroke="var(--text2)"/>
+  <line x1="66" y1="70" x2="66" y2="46" stroke="var(--green)" stroke-width="2.4"/>
+</svg>
+-/
 /-
 Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the Apache 2.0 license.

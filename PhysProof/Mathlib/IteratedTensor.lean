@@ -46,6 +46,26 @@ what Fock space needs. This module is the upstream prerequisite for
 `FockSpace.lean`.
 -/
 
+/- PLAIN
+Think of an overlap-ruler that measures how much two objects coincide. This file stacks n copies of a space into one combined object and keeps that ruler working on the whole stack. Then it blends together every reordering of the stack — one even blend for particles that crowd together (bosons), an alternating-sign blend for particles that refuse to share (fermions) — and proves the blended object's overlap with itself is never negative, exactly like a real length squared. That guaranteed non-negativity is the positivity the multi-particle **Fock space** of quantum field theory needs.
+confidence: 70
+breaks: The comb/ruler picture omits that the positivity is actually carried by Gram permanent/determinant identities (and the n! factor), and the boson/fermion 'crowd vs refuse' labels are borrowed QFT intuition, not physics this file proves.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="9" width="15" height="7" stroke="var(--text2)"/>
+  <rect x="6" y="18" width="15" height="7" stroke="var(--text2)"/>
+  <rect x="6" y="27" width="15" height="7" stroke="var(--text2)"/>
+  <path d="M5 11 C 0 16, 0 28, 5 33" stroke="var(--text2)"/>
+  <polyline points="2 29 5 33 9 31" stroke="var(--text2)"/>
+  <line x1="22" y1="20" x2="33" y2="20" stroke="var(--text2)"/>
+  <polyline points="35 14 40 7 45 14 50 7 55 14 60 7 65 14" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="35 28 40 22 45 34 50 22 55 34 60 22 65 28" stroke="var(--green)" stroke-width="2"/>
+  <line x1="12" y1="68" x2="70" y2="68" stroke="var(--text2)"/>
+  <line x1="16" y1="64" x2="16" y2="72" stroke="var(--text2)"/>
+  <rect x="16" y="52" width="15" height="16" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="16" cy="68" r="2" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness, Academic Press (1975)
   url: https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness

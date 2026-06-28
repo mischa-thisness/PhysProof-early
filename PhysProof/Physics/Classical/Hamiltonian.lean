@@ -65,6 +65,23 @@ here, then promoting Poisson brackets to commutators.
 -- STATUS: DEFERRED — Hamiltonian.lean is SORRY-FREE. Poisson brackets are a separate feature, not a fix.
 -/
 
+/- PLAIN
+The Legendre transform is like re-describing a hill not by its heights but by its slopes: for each steepness you tilt a ruler to that angle, rest it on the hill, and record the single highest point it touches. Do this for every angle, then do the whole thing twice, and you recover the original hill — but only if the hill bulges outward (is convex), which the file proves precisely. This is the **Legendre transform** that lets physicists swap between the velocity story of motion (Lagrangian) and the momentum story (Hamiltonian), and the file shows those two stories describe the very same path.
+confidence: 70
+breaks: The tilted-ruler picture captures the Legendre transform and its convex double-recovery, but hides the supercoercivity hypothesis the proofs require and shows nothing of the file's other results — symplectic non-degeneracy and energy conservation along the flow.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="66" x2="72" y2="66" stroke="var(--text2)"/>
+  <line x1="12" y1="66" x2="12" y2="16" stroke="var(--text2)"/>
+  <path d="M 12 60 Q 40 4 68 60" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="22" y1="32" x2="58" y2="32" stroke="var(--text2)"/>
+  <line x1="12" y1="53" x2="40" y2="25" stroke="var(--text2)"/>
+  <line x1="40" y1="25" x2="68" y2="53" stroke="var(--text2)"/>
+  <circle cx="40" cy="32" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="26" cy="39" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="54" cy="39" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Arnold, Mathematical Methods of Classical Mechanics
   url: https://doi.org/10.1007/978-1-4757-2063-1

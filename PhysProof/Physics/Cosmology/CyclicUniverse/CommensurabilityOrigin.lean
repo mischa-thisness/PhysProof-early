@@ -21,6 +21,28 @@ contagion: 0
 /- NARRATIVE
 Carroll, Diachenko, and Dulani's quantum cyclic universe (arXiv:2605.30405) recurs exactly only when its energy spectrum is commensurable, and the authors candidly confess they have no derivation of why nature should oblige — a puzzle that smells of cosmological fine-tuning, kin to the apparent specialness of a small positive de Sitter cosmological constant. This module argues, rigorously, that the smell is misleading: it does not derive commensurability, but shows the requirement is far softer than it looks. The centerpiece theorem commensurable_dense proves that for any finite spectrum E and any tolerance ε greater than zero, rounding each E_k to the nearest integer multiple of the fiducial scale ω equal to ε yields a genuinely commensurable spectrum within ε of E, the error bounded by ε/2 via Mathlib's abs_sub_round (made explicit in commensurable_approx_error). Two companions frame the dichotomy: commensurable_iff_hoSubset restates commensurability as being a subset of a simple-harmonic-oscillator spectrum (Iff.rfl on the definition), and commensurable_imp_rational_ratios reads rational energy ratios off the definition, complementing the necessity result no_period_of_irrational. Empirically, the upshot is that at any finite measurement resolution every spectrum already counts as commensurable; the fine-tuning lives only in the measure-zero, unfalsifiable demand for exact rational ratios, much as no observation could certify an exactly tuned constant. The file is fully proved: zero sorry proof-terms and zero axiom declarations, with all four theorems guarded by assert_no_sorry. The irreducible open part — a dynamical derivation of commensurability — is explicitly disclaimed, not closed.
 -/
+
+/- PLAIN
+Imagine tuning a choir so every voice lands on a whole-number multiple of one base note — only then does the whole song loop back perfectly. Picture each pitch as a rung that must sit on an evenly spaced ladder. It looks miraculous that the universe's 'notes' would line up this way, but this file proves you can **nudge** any set of pitches by an unhearably tiny amount onto the nearest rung, so the apparent miracle is really just the difference between 'exactly in tune' and 'in tune as far as anyone could ever measure.'
+confidence: 84
+breaks: The ladder-and-nudge picture nails the rounding-to-a-common-unit density argument but glosses the quantum energy-spectrum and exact-recurrence physics, and cannot show that the genuinely open part — why the spectrum is commensurable dynamically — stays unproved.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="13" y1="70" x2="13" y2="10" stroke="var(--text2)"/>
+  <line x1="17" y1="60" x2="60" y2="60" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="17" y1="46" x2="60" y2="46" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="17" y1="32" x2="60" y2="32" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="17" y1="18" x2="60" y2="18" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="34" cy="55" r="2.6" stroke="var(--text2)"/>
+  <line x1="34" y1="55" x2="34" y2="60" stroke="var(--amber)" stroke-width="2.2"/>
+  <circle cx="34" cy="60" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="44" cy="38" r="2.6" stroke="var(--text2)"/>
+  <line x1="44" y1="38" x2="44" y2="32" stroke="var(--amber)" stroke-width="2.2"/>
+  <circle cx="44" cy="32" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="52" cy="22" r="2.6" stroke="var(--text2)"/>
+  <line x1="52" y1="22" x2="52" y2="18" stroke="var(--amber)" stroke-width="2.2"/>
+  <circle cx="52" cy="18" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 /-
 Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the Apache 2.0 license.

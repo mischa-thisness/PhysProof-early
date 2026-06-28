@@ -60,6 +60,28 @@ loops C, the theory exhibits confinement with string tension sigma.
 * `LatticeMassGap` -- spectral gap of the transfer matrix
 -/
 
+/- PLAIN
+Picture spacetime as a wire mesh of tiny squares, with a little adjustable dial on every edge. Walk the four edges around one square **in order** and combine the dials to read the field strength there; the **Wilson action** adds up how far each square sits from 'perfectly untwisted.' The file proves that re-labeling every corner of the mesh (a gauge change) leaves all these square-readings untouched — that is the solid green square, with arrows marking the ordered walk. Watching how the readings shrink as the loops grow tests whether quarks are permanently trapped, while the true mass-gap reading (the dashed amber square) is set up here but deferred to the transfer-matrix step.
+confidence: 72
+breaks: Edge dials look independent, but the link elements do not commute — the order of the four-edge walk genuinely matters (the arrows only hint at it); the area-law confinement test is described in words, not drawn.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="14" y1="14" x2="14" y2="66" stroke="var(--text2)"/>
+  <line x1="40" y1="14" x2="40" y2="66" stroke="var(--text2)"/>
+  <line x1="66" y1="14" x2="66" y2="66" stroke="var(--text2)"/>
+  <line x1="14" y1="14" x2="66" y2="14" stroke="var(--text2)"/>
+  <line x1="14" y1="40" x2="66" y2="40" stroke="var(--text2)"/>
+  <line x1="14" y1="66" x2="66" y2="66" stroke="var(--text2)"/>
+  <rect x="14" y="14" width="26" height="26" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="30,11.4 34,14 30,16.6" stroke="var(--green)"/>
+  <polyline points="37.4,30 40,34 42.6,30" stroke="var(--green)"/>
+  <circle cx="27" cy="14" r="2.3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="27" r="2.3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="27" cy="40" r="2.3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="14" cy="27" r="2.3" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="40" y="40" width="26" height="26" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="3 3"/>
+</svg>
+-/
+
 /- @dashboard
 id: wilson
 label: Wilson Action

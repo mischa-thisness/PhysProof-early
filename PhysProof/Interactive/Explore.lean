@@ -49,6 +49,30 @@ PhysProof delivers without first learning tactic mode. The design follows the
 type system itself is the primary documentation surface.
 -/
 
+/- PLAIN
+Think of this file as the **guided-tour desk** of a science museum: it builds no new exhibit of its own, it just walks you past the ones already in the building -- pressing a button so the gap detector blurts out "true" or "false," reading the placard on the measured Z-boson mass, and pointing at the framed statement of Noether's theorem on the wall. Each stop is a real, machine-checked Lean type, not just a sign someone wrote. The route ends at two blank fill-in cards (the example templates) so a visitor can pin up their own measurement and have it checked on the spot.
+confidence: 82
+breaks: The museum image still undersells that pressing the button is verified computation and every placard is a kernel-checked type, not a demo that merely looks right.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="5" y="22" width="8" height="12" stroke="var(--text2)"/>
+  <circle cx="9" cy="18" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <polyline points="12,16 30,16 48,16 66,16" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="18" cy="16" r="1.8" stroke="var(--text2)"/>
+  <circle cx="44" cy="16" r="1.8" stroke="var(--text2)"/>
+  <circle cx="65" cy="16" r="1.8" stroke="var(--text2)"/>
+  <circle cx="18" cy="44" r="6" stroke="var(--text2)"/>
+  <circle cx="18" cy="44" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="37" y="38" width="14" height="11" stroke="var(--text2)"/>
+  <line x1="40" y1="46" x2="48" y2="46" stroke="var(--green)" stroke-width="2.2"/>
+  <rect x="58" y="37" width="14" height="13" stroke="var(--text2)"/>
+  <polyline points="61,44 64,47 70,40" stroke="var(--green)" stroke-width="2.2"/>
+  <rect x="28" y="60" width="12" height="12" stroke="var(--amber)"/>
+  <rect x="46" y="60" width="12" height="12" stroke="var(--amber)"/>
+  <line x1="31" y1="66" x2="37" y2="66" stroke="var(--amber)"/>
+  <line x1="34" y1="63" x2="34" y2="69" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, Springer CADE 28 (2021)
   url: https://doi.org/10.1007/978-3-030-79876-5_37

@@ -74,6 +74,24 @@ proton decay at rate proportional to M_GUT^{-4}. This file constructs the explic
 embedding, proves kernel Z_6, and defines the fermion representations.
 -/
 
+/- PLAIN
+Picture three small rotation-machines, one for each of the Standard Model's forces, bolted onto the diagonal corners of one larger five-dial machine; this file proves the bolting is done exactly right, so the big machine still spins cleanly (its 'volume' is preserved and no motion is lost), and that six seemingly different settings of the little machines leave the big one perfectly still and so must be counted as one and the same. That six-fold identification, the **Z_6 quotient**, is the precise sense in which the entire Standard Model slots without distortion inside the single unified SU(5) symmetry.
+confidence: 70
+breaks: The two green blocks show the SU(3) and SU(2) machines but the U(1) hypercharge dial and its specifically tuned phase powers (alpha to the -2 and +3) aren't drawn, and the fermion multiplets (5-bar, 10) and proton-decay live in the file only as dimension counts, not depicted here.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="10" width="38" height="38" rx="1.5" stroke="var(--text2)"/>
+  <rect x="6" y="10" width="23" height="23" stroke="var(--green)" stroke-width="2.4"/>
+  <rect x="29" y="33" width="15" height="15" stroke="var(--green)" stroke-width="2.4"/>
+  <path d="M 22 21.5 A 5.5 5.5 0 1 1 16.5 27" stroke="var(--green)"/>
+  <polyline points="15.4,25.5 16.5,27 17.6,25.5" stroke="var(--green)"/>
+  <polygon points="74,30 68,40.4 56,40.4 50,30 56,19.6 68,19.6" stroke="var(--text2)"/>
+  <line x1="74" y1="30" x2="62" y2="30" stroke="var(--text2)" stroke-width="1"/>
+  <line x1="56" y1="40.4" x2="62" y2="30" stroke="var(--text2)" stroke-width="1"/>
+  <line x1="56" y1="19.6" x2="62" y2="30" stroke="var(--text2)" stroke-width="1"/>
+  <circle cx="62" cy="30" r="2.8" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Baez & Huerta, §3.1
   url: https://doi.org/10.2307/j.cttq955w.10

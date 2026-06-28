@@ -21,6 +21,23 @@ contagion: 0
 /- NARRATIVE
 This file formalizes the kinematic core of a 2026 proposal by Carroll, Diachenko, and Dulani for a quantum cyclic universe — the idea that the entire cosmos can be modeled as a single abstract vector in a finite-dimensional Hilbert space evolving unitarily, so that under the right spectral condition its history repeats exactly rather than merely recurring approximately. Following arXiv:2605.30405v1 §II, the universe's Hamiltonian is diagonal in its energy eigenbasis, and the Schrodinger solution becomes a superposition of energy eigenstates with linearly advancing phases. The formalization works in energy-eigenbasis coordinates: the noncomputable definition psi assigns to amplitudes α and energies E the time-evolved coordinate vector whose k-th component is α_k times exp(-i E_k t), reusing the diagonal-operator picture built across sessions 588-609 where the Hamiltonian is diagOnBasis. It also defines period ω = 2π/ω and the Commensurable predicate, the non-generic assumption (all energies integer multiples of one fiducial scale) that upgrades Poincare recurrence to exact periodicity. The central proved result, norm_psi, shows energy-eigenbasis populations are time-independent (each component's modulus equals ‖α_k‖, via Complex.norm_exp_ofReal_mul_I), which honestly captures the paper's remark that nontrivial coarse-grained entropy dynamics require macrostates not diagonal in the energy basis. Supporting lemmas psi_zero and period_pos round it out. The module is fully proved with zero sorrys and zero axioms, guarded by three assert_no_sorry regression checks.
 -/
+
+/- PLAIN
+Picture a bundle of clock hands of fixed lengths, all pinned at one center and each spinning at its own steady rate. This file builds that picture for a whole-universe model: each **amplitude** is a hand's length and each energy sets its spin rate, and the one thing proved is that the hands only turn — their lengths never change, so the snapshot of lengths looks the same forever. The dashed loop is the gear-meshing rule (all spin rates being whole-number multiples of one base rate) that would make the entire arrangement eventually snap back to its exact starting pose — written down here, not yet proved.
+confidence: 74
+breaks: Hands are complex amplitudes (the real observable populations are squared lengths), and the dashed snap-back loop is only defined here, not proved in this file.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="44" r="2" stroke="var(--text2)"/>
+  <line x1="40" y1="44" x2="28" y2="30" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="40" y1="44" x2="66" y2="34" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="40" y1="44" x2="32" y2="66" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="28" cy="30" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="66" cy="34" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="32" cy="66" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M 40 14 A 30 30 0 1 1 13 56" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <polyline points="42,10 47,15 43,19" stroke="var(--amber)"/>
+</svg>
+-/
 /-
 Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the Apache 2.0 license.

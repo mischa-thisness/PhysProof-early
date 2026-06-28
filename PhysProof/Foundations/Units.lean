@@ -55,6 +55,27 @@ laws (associativity, commutativity, inverses) fully proved. The simp lemmas
 for component access are registered for automation.
 -/
 
+/- PLAIN
+Think of every measurement as carrying a little luggage tag with **seven slots** -- one each for length, mass, time, electricity, temperature, amount, and brightness -- and a small whole number on each slot saying how many times that unit appears. This file proves these tags follow clean bookkeeping rules: multiply two measurements and you add their tags slot by slot, divide and you subtract, and the whole tag system behaves like a tidy **group** in which every operation can be exactly undone -- the two-way arrow below the tag. The point is to make it impossible to accidentally add a distance to a duration, the way a physicist's quick units check catches a wrong formula on the back of an envelope.
+confidence: 80
+breaks: The tag shows the seven-slot exponent bookkeeping and its reversibility, but not the real-number value carried alongside each tag, nor the Yang-Mills payoff (a dimensionless action, an energy-dimensioned mass gap).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="26" y1="18" x2="15" y2="10" stroke="var(--text2)"/>
+  <circle cx="27" cy="21" r="2.2" stroke="var(--text2)"/>
+  <polygon points="30,14 56,14 56,60 22,60 22,26 30,14" stroke="var(--green)"/>
+  <line x1="28" y1="30" x2="49" y2="30" stroke="var(--green)"/>
+  <line x1="28" y1="34" x2="44" y2="34" stroke="var(--green)"/>
+  <line x1="28" y1="38" x2="51" y2="38" stroke="var(--green)"/>
+  <line x1="28" y1="42" x2="40" y2="42" stroke="var(--green)"/>
+  <line x1="28" y1="46" x2="47" y2="46" stroke="var(--green)"/>
+  <line x1="28" y1="50" x2="43" y2="50" stroke="var(--green)"/>
+  <line x1="28" y1="54" x2="49" y2="54" stroke="var(--green)"/>
+  <line x1="26" y1="70" x2="54" y2="70" stroke="var(--green)"/>
+  <polyline points="30,67 26,70 30,73" stroke="var(--green)"/>
+  <polyline points="50,67 54,70 50,73" stroke="var(--green)"/>
+</svg>
+-/
+
 import Mathlib
 
 /- REFERENCES

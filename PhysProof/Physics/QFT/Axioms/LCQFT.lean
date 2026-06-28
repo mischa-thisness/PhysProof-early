@@ -29,6 +29,29 @@ proved results include the recovery of Haag-Kastler on Minkowski, automatic Poin
 covariance from functoriality, and the relative Cauchy evolution mechanism that derives
 the stress-energy tensor from the response of observables to metric perturbations.
 -/
+
+/- PLAIN
+Picture a universal rulebook that, handed any **plot of land** of any shape, hands back exactly which moves are allowed there — and promises that when a small plot is embedded inside a larger one, the small plot's moves **carry over** consistently into the larger one's rulebook. This file builds that rulebook (a functor from spacetimes to observable-algebras) and proves the carry-over behaves for doing-nothing and for stacking two embeddings — the four corners of the diagram commute. What stays open is the full proof that the **flat plot** rebuilds the familiar fixed-stage theory in detail; it cannot even be stated honestly until the rulebook learns a notion of distance and of who can causally reach whom.
+confidence: 72
+breaks: The plot-of-land image keeps the functorial carry-over but drops the Lorentzian causal structure (spacelike separation, Cauchy surfaces) the file only stubs with placeholder predicates, and the rulebooks carry no algebra multiplication yet, so Einstein-causality is a placeholder rather than real commutativity.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <polygon points="9,11 23,9 25,22 11,24" stroke="var(--text2)"/>
+  <polygon points="7,42 31,40 33,61 9,64" stroke="var(--text2)"/>
+  <polygon points="12,46 22,45 23,55 13,56" stroke="var(--text2)"/>
+  <line x1="16" y1="26" x2="16" y2="38" stroke="var(--text2)"/>
+  <polyline points="13,35 16,39 19,35" stroke="var(--text2)"/>
+  <circle cx="61" cy="16" r="6" stroke="var(--text2)"/>
+  <circle cx="61" cy="51" r="7" stroke="var(--text2)"/>
+  <line x1="27" y1="16" x2="54" y2="16" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="34" y1="51" x2="53" y2="51" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="61" y1="23" x2="61" y2="43" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="58,40 61,44 64,40" stroke="var(--green)" stroke-width="2.4"/>
+  <rect x="44" y="66" width="13" height="11" stroke="var(--amber)" stroke-dasharray="3 2"/>
+  <line x1="44" y1="71.5" x2="57" y2="71.5" stroke="var(--amber)" stroke-dasharray="3 2"/>
+  <line x1="50.5" y1="66" x2="50.5" y2="77" stroke="var(--amber)" stroke-dasharray="3 2"/>
+  <path d="M58 68 Q66 62 61 58" stroke="var(--amber)" stroke-dasharray="3 2"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Brunetti-Fredenhagen-Verch (2003), Def 2.1
   url: https://doi.org/10.1007/s00220-003-0815-7

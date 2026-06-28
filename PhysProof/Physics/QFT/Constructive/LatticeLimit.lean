@@ -52,6 +52,26 @@ gap >= Delta. This file states the key theorem connecting lattice gap bounds to 
 continuum Yang-Mills mass gap, formalizing the primary Millennium Prize strategy.
 -/
 
+/- PLAIN
+Imagine zooming in on a photo with finer and finer pixels and asking whether a thin gap between two objects stays visible or smears away to nothing. Here the two horizontal lines are two energy levels of a quantum gauge transfer matrix, the green bracket is the **mass gap** between them, and the columns are spacetime cells that grow ever finer as the lattice spacing shrinks toward zero. The file easily proves the bookkeeping step — if every zoom level keeps the gap at least some fixed green floor, the gap never reaches zero. But the real promise, that the gap truly holds a fixed size no matter how fine the grid gets, is the amber dashed continuation left as an honest blank that the file deliberately refuses to fill with a fake answer.
+confidence: 70
+breaks: The picture can't show that the amber open continuation is a roughly 1500-page Balaban RG plus cluster-expansion problem, not merely a sharper photo.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="58" x2="72" y2="58" stroke="var(--text2)"/>
+  <line x1="10" y1="30" x2="58" y2="30" stroke="var(--text2)"/>
+  <line x1="16" y1="32" x2="16" y2="56" stroke="var(--text2)" stroke-width="1"/>
+  <line x1="26" y1="32" x2="26" y2="56" stroke="var(--text2)" stroke-width="1"/>
+  <line x1="35" y1="32" x2="35" y2="56" stroke="var(--text2)" stroke-width="1"/>
+  <line x1="43" y1="32" x2="43" y2="56" stroke="var(--text2)" stroke-width="1"/>
+  <line x1="50" y1="32" x2="50" y2="56" stroke="var(--text2)" stroke-width="1"/>
+  <line x1="10" y1="30" x2="10" y2="58" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="7" y1="30" x2="13" y2="30" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="7" y1="58" x2="13" y2="58" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="58,30 66,36 72,42" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <circle cx="72" cy="42" r="3" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View, Ch. 19
   url: https://doi.org/10.1007/978-1-4612-4728-9

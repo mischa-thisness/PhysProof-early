@@ -21,6 +21,22 @@ contagion: 0
 /- NARRATIVE
 This file formalizes the quantum Boltzmann entropy of a cyclic universe and the striking fact that its low-entropy excursion — the crunch, bounce, and bang — repeats exactly once per cosmic period, following section III of Carroll, Diachenko, and Dulani's 2026 paper (arXiv:2605.30405). Coarse-graining splits Hilbert space into macrostate subspaces; the formalization records each orthogonal projector's energy-basis matrix in a Coarsegraining structure carrying Hermiticity (herm) and the completeness relation sum of projectors equals identity (complete). It defines the macrostate quadratic form qform, the Born probability pa as its real part on the evolving state psi, and the entropy SQB as the sum of p_a times log d_a. The central theorem qform_complete collapses the macrostate sum via completeness to the squared norm, yielding pa_sum, Born normalisation that probabilities total the conserved energy-basis populations. qform_isReal gives reality from Hermiticity; SQB_nonneg gives nonnegativity via log_dim_nonneg; SQB_zero_of_concentrated encodes the Quantum Past Hypothesis — a state concentrated in a single one-dimensional macrostate has zero entropy, with the other macrostates free to have dimension greater than one — while SQB_zero_of_minimal records the degenerate fully-fine-grained limit where the entropy functional vanishes identically for every state. The cosmological heart, pa_periodic and SQB_periodic, derives exact period-T_* recurrence directly from psi_periodic on a commensurable spectrum, for general non-energy-aligned macrostates. The empirical hook is the paper's Figure 1: one enormous entropy excursion per cycle as a phenomenological model of cosmic history. Every theorem is genuinely proved with zero sorrys and zero axioms, guarded by eight assert_no_sorry regression checks.
 -/
+
+/- PLAIN
+Imagine sorting a deck of cards into bins by suit, then measuring how "shuffled" the deck looks; this file proves that if the deck cycles through the exact same sequence of shuffles forever, its "messiness score" traces the very same rising-and-falling curve every cycle and drops back to the very same low floor at the very same moment each time. And a deck collapsed entirely into one **single-card bin** scores the lowest possible messiness of all — the universe's clean starting point, the bounce at the entropy floor.
+confidence: 74
+breaks: The card bins are disjoint classical piles, but the real macrostates are overlapping quantum subspaces weighted by Born probabilities and log-dimensions log d_a; and "same shuffle every cycle" silently hides the commensurable-spectrum condition that makes the recurrence exact rather than approximate.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="60" x2="74" y2="60" stroke="var(--text2)" />
+  <line x1="26" y1="12" x2="55" y2="12" stroke="var(--text2)" />
+  <line x1="26" y1="10" x2="26" y2="14" stroke="var(--text2)" />
+  <line x1="55" y1="10" x2="55" y2="14" stroke="var(--text2)" />
+  <polyline points="12,60 26,20 41,60 55,20 70,60" stroke="var(--green)" stroke-width="2.4" />
+  <circle cx="12" cy="60" r="2.6" fill="var(--green)" stroke="var(--green)" />
+  <circle cx="41" cy="60" r="2.6" fill="var(--green)" stroke="var(--green)" />
+  <circle cx="70" cy="60" r="2.6" fill="var(--green)" stroke="var(--green)" />
+</svg>
+-/
 /-
 Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the Apache 2.0 license.

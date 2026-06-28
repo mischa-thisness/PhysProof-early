@@ -27,6 +27,24 @@ contagion: 0
 /- NARRATIVE
 This file gives a type-level name to a recurring shape the project kept stumbling on: across four corners of physics, three different measurements turn out to converge on one shared number, like three roads meeting at a single town. It abstracts that "Triangle" pattern into a Lean record, TriangleFamily, carrying three vertex types, a shared Role type, three projection functions, and a unity predicate forcing all three canonical witnesses to project to the same value. Following the cospan idiom of Mac Lane's Categories for the Working Mathematician and the project's TRIANGLE-PATTERN memo, it derives commonRole and the projection lemmas rho1/2/3_eq_commonRole, bundled as all_projections_eq_commonRole. Three concrete instances tie the scaffold to real physics: infoThermoFamilyAbstract pins the Landauer/Szilard fixed point Real.log 2, holographicFamilyAbstract pins the Bekenstein-Bousso entropy constant 1/4, and pregeometricFamilyAbstractAtMin pins the minimum quantum 1; infoThermo_holographic_pregeometric_throughlines_distinct proves these three through-lines are genuinely separate reals using Mathlib's Real.log_two_gt_d9/lt_d9 bounds. The file is fully proved with zero real sorrys and zero axioms — the five textual "sorry" mentions all describe a vacuous placeholder that session 573 deliberately removed, replacing it with the honestly statable triangleFamily_sameRole_commonRole_heq. The stronger uniqueness-up-to-permutation claim is openly declared an OPEN prose research question, not a Lean theorem, because it is not cleanly statable without category-theoretic cospan machinery the structure does not yet carry.
 -/
+
+/- PLAIN
+Picture three different recipes — one measured in cups, one in grams, one in spoonfuls — that, once converted, all make exactly the same number of muffins; like three roads meeting at one town, this file builds a reusable label, a **TriangleFamily**, for "three separate ingredients that always add up to one shared answer." It then files three real examples under that label (their shared answers being roughly 0.69, a quarter, and one) and proves those three answers really are different numbers, so the label can tell its examples apart. Whether two such triangles count as the same once you reorder their corners is left an honest open question. An earlier empty-promise version of one statement was thrown out and replaced with a smaller claim the file can actually back up.
+confidence: 80
+breaks: the muffin image reads the three shared numbers as literal counts rather than physics fixed points (Landauer log 2, Bekenstein 1/4), and the single drawn triangle shows the converge-to-one shape but not the proof that the three families' answers differ.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="12" r="3.4" stroke="var(--text2)"/>
+  <circle cx="14" cy="60" r="3.4" stroke="var(--text2)"/>
+  <circle cx="66" cy="60" r="3.4" stroke="var(--text2)"/>
+  <line x1="40" y1="15.4" x2="40" y2="37.3" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="16.8" y1="58" x2="36.3" y2="44.6" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="63.2" y1="58" x2="43.7" y2="44.6" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="40" cy="42" r="4.5" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M 17 63 Q 40 78 63 63" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <polyline points="21,60 16.5,63 21,66" stroke="var(--amber)"/>
+  <polyline points="59,60 63.5,63 59,66" stroke="var(--amber)"/>
+</svg>
+-/
 /-!
 # Triangle Pattern — Meta-theoretic Abstraction
 

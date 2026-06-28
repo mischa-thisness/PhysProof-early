@@ -78,6 +78,25 @@ running under the renormalization group is constrained by its dimension -- all e
 type system defined in Units.lean and instantiated here. The file is entirely sorry-free.
 -/
 
+/- PLAIN
+Think of this file as setting the **ruler and clock** before any measuring begins: instead of meters and seconds, it picks a tidy "house" unit system where the two deepest speed-and-quantum dials are both turned to "1," so later calculations stay clean. The only thing it actually insists on is that these dials point in the positive direction, not their exact factory readings.
+confidence: 82
+breaks: the two dials suggest exact numeric readings, but the file deliberately discards the SI numbers and keeps only positivity plus the set-to-one convention.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 13 38 A 11 11 0 0 1 35 38" stroke="var(--text2)"/>
+  <circle cx="24" cy="38" r="2" stroke="var(--text2)"/>
+  <line x1="24" y1="38" x2="24" y2="27" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="24" y1="21" x2="24" y2="24" stroke="var(--green)"/>
+  <path d="M 45 38 A 11 11 0 0 1 67 38" stroke="var(--text2)"/>
+  <circle cx="56" cy="38" r="2" stroke="var(--text2)"/>
+  <line x1="56" y1="38" x2="56" y2="27" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="56" y1="21" x2="56" y2="24" stroke="var(--green)"/>
+  <line x1="14" y1="64" x2="60" y2="64" stroke="var(--text2)"/>
+  <circle cx="14" cy="64" r="2" stroke="var(--text2)"/>
+  <polyline points="56 60 62 64 56 68" stroke="var(--green)" stroke-width="2.4"/>
+</svg>
+-/
+
 import Mathlib
 import PhysProof.Foundations.Units
 

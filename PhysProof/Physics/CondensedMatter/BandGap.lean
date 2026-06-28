@@ -78,6 +78,25 @@ The [SSH model](https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeg
 protected band gap. It serves as the concrete test case for `HasBandGap`.
 -/
 
+/- PLAIN
+Picture the energies an electron can have inside a crystal as rungs on a ladder — each rung is one eigenvalue of the crystal's matrix. A band gap is a stretch where the rungs are simply missing, so no electron can rest there; that empty stretch (the green span) is what lets a semiconductor switch on and off. This file shows the very same yardstick for spotting such a gap, a predicate it calls **HasMassGap**, is the one physicists invoke for the deep Yang-Mills mass gap, just pointed at a different machine. It builds that yardstick out of a matrix's eigenvectors and checks that a simple polymer-chain model and a two-atom silicon stand-in each really do have a gap.
+confidence: 70
+breaks: The ladder faithfully shows one machine's spectral gap, but the node's milestone — band gap = mass gap — is a definitional choice (same predicate by construction, not a derived equivalence), and the silicon case is a two-site stand-in, neither of which the single ladder depicts.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="26" y1="8" x2="26" y2="72" stroke="var(--text2)"/>
+  <line x1="54" y1="8" x2="54" y2="72" stroke="var(--text2)"/>
+  <line x1="26" y1="14" x2="54" y2="14" stroke="var(--text2)"/>
+  <line x1="26" y1="20" x2="54" y2="20" stroke="var(--text2)"/>
+  <line x1="26" y1="26" x2="54" y2="26" stroke="var(--text2)"/>
+  <line x1="26" y1="54" x2="54" y2="54" stroke="var(--text2)"/>
+  <line x1="26" y1="60" x2="54" y2="60" stroke="var(--text2)"/>
+  <line x1="26" y1="66" x2="54" y2="66" stroke="var(--text2)"/>
+  <line x1="40" y1="29" x2="40" y2="51" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="37,32 40,29 43,32" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="37,48 40,51 43,48" stroke="var(--green)" stroke-width="2.4"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Ashcroft & Mermin, Solid State Physics
   url: https://doi.org/10.1126/science.197.4305.753-a

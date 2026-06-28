@@ -78,6 +78,26 @@ They become contentful only when the placeholder layer is replaced per
 `docs/YANG-MILLS-CONSTRUCTION.md`. (Tag added in the session 646 honesty audit.)
 -/
 
+/- PLAIN
+Imagine carrying a little compass around a small loop on a hilly field: if it comes back pointing somewhere new, the ground was curved there, and the amount it rotated is exactly the **curvature** this file describes — what physicists call the field strength. The intended story is that this rotation ignores purely up-and-down wiggles and transforms consistently when you switch viewpoint, and that it feeds the recipe for the field's stored energy. Honestly, though, the energy-and-twist machinery here is still a stand-in that returns zero, so the rotation it actually computes is trivial and the headline energy and instanton results are empty placeholders. **Only** the bookkeeping of how the gauge directions multiply — the su(2) and su(3) bracket tables — is genuinely worked out.
+confidence: 63
+breaks: The compass-loop picture is the right idea of curvature, but the file's curvature uses a zero-bracket placeholder so the rotation it computes is identically trivial; only the separate su(2) and su(3) bracket tables (the green grid) are real, non-zero content.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 66 Q22 56 40 63 Q56 70 74 60" stroke="var(--text2)"/>
+  <ellipse cx="33" cy="46" rx="16" ry="8" stroke="var(--text2)"/>
+  <polyline points="46,42 50,46 45,50" stroke="var(--text2)"/>
+  <circle cx="33" cy="38" r="2.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="33" y1="38" x2="46" y2="22" stroke="var(--text2)"/>
+  <polyline points="41,21 46,22 45,27" stroke="var(--text2)"/>
+  <line x1="33" y1="38" x2="22" y2="22" stroke="var(--amber)" stroke-width="2"/>
+  <polyline points="23,27 22,22 27,21" stroke="var(--amber)" stroke-width="2"/>
+  <path d="M44 19 A 14 14 0 0 0 24 19" stroke="var(--amber)"/>
+  <rect x="56" y="6" width="18" height="18" rx="2" stroke="var(--green)"/>
+  <line x1="65" y1="6" x2="65" y2="24" stroke="var(--green)"/>
+  <line x1="56" y1="15" x2="74" y2="15" stroke="var(--green)"/>
+</svg>
+-/
+
 import Mathlib
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.Connection

@@ -69,6 +69,24 @@ the infinite-volume limit via compactness of probability measures, proves the OS
 axioms survive, and establishes that uniform gap bounds propagate to the limiting theory.
 -/
 
+/- PLAIN
+Imagine measuring an echo in a series of rooms, each one larger than the last. Each larger room's reading sits closer to a single line, and because the differences between successive box sizes shrink **exponentially**, the readings settle on one definite answer for an imagined infinitely large hall. This file proves exactly that convergence for a lattice physics model, and shows that a 'gap' you measured in every finite room is still present in the infinite one. The largest, infinite room is drawn dashed: its full construction still leans on assumed analytical steps rather than ones proved here.
+confidence: 72
+breaks: The echo image shows the gap surviving but hides that the full infinite-volume theory (kernel extraction, clustering, temperedness) rests on three named Mathlib-debt axioms and that the headline gap-survival theorems are conditional-form, not yet built from the decay hypothesis.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="6" y1="22" x2="78" y2="22" stroke="var(--green)" stroke-width="2.2"/>
+  <rect x="8" y="52" width="10" height="12" stroke="var(--text2)"/>
+  <rect x="22" y="46" width="14" height="18" stroke="var(--text2)"/>
+  <rect x="40" y="40" width="18" height="24" stroke="var(--text2)"/>
+  <rect x="62" y="34" width="16" height="30" stroke="var(--amber)" stroke-dasharray="3 2.5"/>
+  <polyline points="13,40 29,30 49,25 70,22.5" stroke="var(--text2)"/>
+  <circle cx="13" cy="40" r="2.2" stroke="var(--text2)"/>
+  <circle cx="29" cy="30" r="2.2" stroke="var(--text2)"/>
+  <circle cx="49" cy="25" r="2.2" stroke="var(--text2)"/>
+  <circle cx="70" cy="22.5" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Glimm & Jaffe, Quantum Physics, Thm 18.1.1
   url: https://doi.org/10.1007/978-1-4612-4728-9

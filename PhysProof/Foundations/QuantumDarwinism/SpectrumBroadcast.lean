@@ -67,6 +67,26 @@ is COMPLETE: the pointer state is as real as any classical fact can be.
 - Korbicz, J.K. (2021). "Roads to Objectivity." Quantum 5: 571.
 -/
 
+/- PLAIN
+Imagine a fact about an object gets stamped onto many separate witness slips scattered through its surroundings, each slip clearly legible and all saying the same thing, so any number of people can read a slip and agree on the fact without ever touching the object. This file pins down exactly that broadcast arrangement — distinct possible states leave environment records that are sharply distinguishable, the **spectrum broadcast structure** — and builds a number called quantum discord that gauges how much of the leftover correlation is irreducibly un-classical, with a proof that this number can never dip below zero.
+confidence: 72
+breaks: The slips capture redundant, distinguishable records and the discord-above-zero floor, but hide that discord is built from von Neumann entropy plus a supremum over measurements, and that the SBS↔QD equivalence's converse is only an axiom, not proved here.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="40" r="5" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="37" y1="37" x2="17" y2="18" stroke="var(--text2)"/>
+  <line x1="43" y1="37" x2="62" y2="18" stroke="var(--text2)"/>
+  <line x1="44" y1="42" x2="62" y2="56" stroke="var(--text2)"/>
+  <rect x="6" y="10" width="16" height="11" rx="1.5" stroke="var(--text2)"/>
+  <rect x="54" y="10" width="16" height="11" rx="1.5" stroke="var(--text2)"/>
+  <rect x="54" y="52" width="16" height="11" rx="1.5" stroke="var(--text2)"/>
+  <line x1="9" y1="15.5" x2="19" y2="15.5" stroke="var(--green)" stroke-width="2"/>
+  <line x1="57" y1="15.5" x2="67" y2="15.5" stroke="var(--green)" stroke-width="2"/>
+  <line x1="57" y1="57.5" x2="67" y2="57.5" stroke="var(--green)" stroke-width="2"/>
+  <line x1="8" y1="70" x2="24" y2="70" stroke="var(--green)"/>
+  <line x1="16" y1="70" x2="16" y2="56" stroke="var(--amber)" stroke-width="2.2"/>
+</svg>
+-/
+
 import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.Redundancy
 import Mathlib.Util.AssertNoSorry

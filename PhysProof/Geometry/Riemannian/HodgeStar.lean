@@ -64,6 +64,28 @@ curvature 2-form. The Yang-Mills equation is d_A *F = 0. In 4 dimensions,
 * maps 2-forms to 2-forms (self-duality), which is central to instantons.
 -/
 
+/- PLAIN
+Imagine **n** labeled drawers and a rule that, given any handful you've opened (the green pair on the left), names exactly which of the leftover drawers complete the set (the pair on the right), attaching a small plus-or-minus tag for bookkeeping. The **Hodge star** is that complement-naming rule for geometric quantities called forms, and the file's main theorem proves that applying it twice — the round-trip loop — returns you to the original handful, up to that sign. In the special four-drawer case with two drawers chosen, the sign works out to exactly plus one, so the round trip is perfect.
+confidence: 66
+breaks: The drawers keep the complement-and-sign-then-back skeleton but drop the metric and volume form that fix the signs, the orientation and antisymmetry of forms, and the codifferential / Yang-Mills-action payoff the operator exists to serve.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="12" width="12" height="15" rx="1.5" stroke="var(--green)"/>
+  <rect x="20" y="12" width="12" height="15" rx="1.5" stroke="var(--green)"/>
+  <rect x="48" y="12" width="12" height="15" rx="1.5" stroke="var(--text2)"/>
+  <rect x="62" y="12" width="12" height="15" rx="1.5" stroke="var(--text2)"/>
+  <line x1="9" y1="16" x2="15" y2="16" stroke="var(--green)"/>
+  <line x1="23" y1="16" x2="29" y2="16" stroke="var(--green)"/>
+  <line x1="51" y1="16" x2="57" y2="16" stroke="var(--text2)"/>
+  <line x1="65" y1="16" x2="71" y2="16" stroke="var(--text2)"/>
+  <path d="M 33 17 Q 40 7 47 17" stroke="var(--green)"/>
+  <polyline points="44,13.5 47,17 44,20.5" stroke="var(--green)"/>
+  <path d="M 47 22 Q 40 32 33 22" stroke="var(--green)"/>
+  <polyline points="36,18.5 33,22 36,25.5" stroke="var(--green)"/>
+  <line x1="37" y1="19.5" x2="43" y2="19.5" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="40" y1="16.5" x2="40" y2="22.5" stroke="var(--green)" stroke-width="2.2"/>
+</svg>
+-/
+
 import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
 import Mathlib.Analysis.InnerProductSpace.Basic

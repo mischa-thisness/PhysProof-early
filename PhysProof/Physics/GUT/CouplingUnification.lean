@@ -79,6 +79,25 @@ the one-loop beta coefficients, the running coupling solutions, and the unificat
 condition, connecting to the existing RG infrastructure in RenormalizationGroup.lean.
 -/
 
+/- PLAIN
+The strengths of nature's three non-gravity forces aren't fixed numbers: as you zoom to higher and higher energies they drift along three sloped lines that lean toward one another, like three differently-priced items whose prices creep together over the years. This file writes the drift rates as plain fractions and the exact rule for the drift, then checks the bookkeeping. One famous mixing ratio, the **Weinberg angle**, is the angle the lines make where they nearly meet: it is proved to be exactly 3/8 at that far-off meeting point and to sit right on the measured value back at ordinary energies.
+confidence: 80
+breaks: The drawn line slopes and starting heights are copied-in measured numerals, and the lines 'meeting' is a stated condition (amber), not a proved convergence.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="14" y1="10" x2="14" y2="66" stroke="var(--text2)"/>
+  <line x1="14" y1="66" x2="72" y2="66" stroke="var(--text2)"/>
+  <polyline points="67,63 72,66 67,69" stroke="var(--text2)"/>
+  <line x1="14" y1="14" x2="59" y2="45" stroke="var(--text2)"/>
+  <line x1="14" y1="40" x2="61" y2="43" stroke="var(--text2)"/>
+  <line x1="14" y1="62" x2="60" y2="46" stroke="var(--text2)"/>
+  <circle cx="14" cy="14" r="2" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="14" cy="40" r="2" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="14" cy="62" r="2" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="60" cy="44.5" r="5" stroke="var(--amber)"/>
+  <path d="M 51.7 39 A 10 10 0 0 0 50.6 48" stroke="var(--green)" stroke-width="2.4"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Georgi, Quinn & Weinberg, "Hierarchy of Interactions in Unified Gauge Theories", PRL 33 (1974) 451
   url: https://doi.org/10.1103/PhysRevLett.33.451

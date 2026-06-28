@@ -85,6 +85,29 @@ theory.
 The `OSTheory` fields all carry real mathematical content (no `True` placeholders).
 -/
 
+/- PLAIN
+This file writes down a strict rulebook -- the **Osterwalder-Schrader axioms** -- that any well-behaved theory of imaginary-time physics must obey, the way a building inspector's checklist names every requirement a sound structure has to meet, ticking off each rule. It also pins down what it means for such a theory to have a 'mass gap': the link between two points fades exponentially as you pull them apart in time, like the ripples between two stones dropped in a pond feeling each other less and less with distance. The only fully worked example here is the empty 'no-particles' theory, which passes every rule trivially, so the file states the rules and one blank example rather than building a real particle theory.
+confidence: 70
+breaks: The checklist-and-ripples picture shows the decay but not reflection positivity -- the mirror move (tau to -tau) whose job is to rebuild a quantum Hilbert space -- nor the Wick rotation that turns oscillating real-time physics into the decaying Euclidean picture.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="7" y="9" width="22" height="27" rx="2.5" stroke="var(--text2)"/>
+  <rect x="14" y="7" width="8" height="4" rx="1" stroke="var(--text2)"/>
+  <polyline points="11,17 13,19 16,15" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="11,24 13,26 16,22" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="11,31 13,33 16,29" stroke="var(--green)" stroke-width="2"/>
+  <line x1="19" y1="17" x2="26" y2="17" stroke="var(--text2)"/>
+  <line x1="19" y1="24" x2="26" y2="24" stroke="var(--text2)"/>
+  <line x1="19" y1="31" x2="26" y2="31" stroke="var(--text2)"/>
+  <circle cx="44" cy="18" r="6" stroke="var(--amber)" stroke-dasharray="3 2.5"/>
+  <line x1="34" y1="66" x2="77" y2="66" stroke="var(--text2)"/>
+  <path d="M38 46 C 47 64, 54 66, 76 66" stroke="var(--green)" stroke-width="2"/>
+  <circle cx="38" cy="66" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="48" y1="66" x2="48" y2="58" stroke="var(--text2)"/>
+  <line x1="58" y1="66" x2="58" y2="63" stroke="var(--text2)"/>
+  <circle cx="74" cy="66" r="2.2" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Osterwalder & Schrader, Axioms for Euclidean Green's functions I, Comm. Math. Phys. 31 (1973)
   url: https://doi.org/10.1007/BF01645738

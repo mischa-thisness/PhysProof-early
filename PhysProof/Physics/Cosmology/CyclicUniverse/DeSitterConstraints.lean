@@ -22,6 +22,22 @@ contagion: 0
 /- NARRATIVE
 Our universe appears to be hurtling toward an empty de Sitter state whose tiny cosmological constant is one of physics' deepest puzzles, and this module asks what any quantum theory of such a universe must reproduce thermodynamically. It attacks the open "spacetime map" problem of Carroll, Diachenko and Dulani (arXiv:2605.30405, §V), who sketch a conjectural de Sitter interpretation of their cyclic universe but admit they have no map from the Hilbert-space state to a semiclassical spacetime. Rather than supply that map, the file fixes the boundary data the map must hit. In natural units a DeSitterPatch carries Hubble rate H and Newton constant G; entropy_eq_area_div_four and entropy_eq establish the Gibbons-Hawking (1977) horizon law S = A/4 = π/(GH²), entropy_eq_via_Lambda rewrites it as S = 3π/(GΛ), and temperature_eq plus entropy_temperature_product give T = H/2π and S·T = 1/(2GH). Two genuine consequences follow: dS_entropy_strictAnti and dS_dimension_strictAnti prove entropy and the Banks-Fischler Hilbert dimension D = e^S are strictly decreasing in Λ, so the measured Λ ~ 10⁻¹²² forces S_dS ~ 10¹²² and an astronomically large D; dimension_determined_by_Lambda pins D = e^{3π/(GΛ)} as a function of (G, Λ), recasting the cosmological-constant problem. Status: the module is fully proved with zero sorrys and zero axioms, every theorem closed by rfl, field_simp, or monotonicity lemmas, with assert_no_sorry guards; the underlying state-to-spacetime map remains honestly open and is not claimed here.
 -/
+
+/- PLAIN
+Imagine you cannot yet draw the blueprint for a sealed room, but you have nailed down exactly what temperature it must hold and how much it can store, because both numbers are fixed the moment you measure how slowly the room is expanding. This file does that for an empty, ever-expanding universe: it never builds the **de Sitter** spacetime itself (the inner blueprint stays a dashed outline), but it locks in the required entropy, temperature, and storage capacity that any honest construction would have to match — and proves the slower the expansion, the vastly larger the room.
+confidence: 70
+breaks: The 'storage capacity' image flattens the quantum-gravity Hilbert dimension D = e^S into ordinary shelf space, and the actual state-to-spacetime map is deliberately left unbuilt.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="50" cy="40" r="22" stroke="var(--green)" stroke-width="2.2"/>
+  <rect x="42" y="33" width="16" height="14" rx="1.5" stroke="var(--amber)" stroke-dasharray="3 2.6"/>
+  <circle cx="14" cy="58" r="7" stroke="var(--text2)"/>
+  <line x1="21" y1="53" x2="30" y2="46" stroke="var(--text2)"/>
+  <polyline points="27.5,45 30.5,46 29.5,49" stroke="var(--text2)"/>
+  <line x1="74" y1="22" x2="74" y2="42" stroke="var(--text2)"/>
+  <line x1="74" y1="41" x2="74" y2="30" stroke="var(--green)" stroke-width="2.6"/>
+  <circle cx="74" cy="45" r="3" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 /-
 Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the Apache 2.0 license.

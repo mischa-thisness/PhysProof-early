@@ -79,6 +79,25 @@ horizontal lifts (parallel transport), and flatness, providing the differential-
 geometric foundation for the gauge theory pipeline.
 -/
 
+/- PLAIN
+A connection is a rulebook for carrying a little pointer along a path across a curved surface while twisting it as little as possible — and the **holonomy** is how much the pointer ends up rotated when you walk it all the way around a loop and back to your starting spot. This file writes down that rulebook for gauge fields, splits every nudge of the pointer into a **slide-along-the-surface** part (green) and a **spin-in-place** part (amber), and proves that walking around a loop that never actually moves leaves the pointer untouched. The one thing it does not yet prove from scratch is that the transported path always exists for an arbitrary route (the dashed loop) — that step waits on calculus machinery the project still has to build.
+confidence: 70
+breaks: The rotated-pointer holonomy is only genuinely proved trivial for a non-moving loop; the file's adjoint action is an identity placeholder with no real derivatives, so the general twisting the picture implies isn't actually computed yet.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="44" cy="32" rx="20" ry="15" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <polyline points="57,20 62,23 58,26" stroke="var(--amber)"/>
+  <circle cx="44" cy="47" r="2.2" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="44" y1="47" x2="58" y2="40" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="53,39 58,40 55,44" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="44" y1="47" x2="52" y2="33" stroke="var(--amber)"/>
+  <polyline points="48,34 52,33 54,37" stroke="var(--amber)"/>
+  <path d="M 58 40 A 16 16 0 0 0 52 33" stroke="var(--amber)"/>
+  <line x1="12" y1="68" x2="26" y2="68" stroke="var(--green)"/>
+  <line x1="26" y1="68" x2="26" y2="58" stroke="var(--amber)"/>
+  <line x1="12" y1="68" x2="26" y2="58" stroke="var(--text2)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: [Kobayashi-Nomizu Vol. I, §I.4](https://doi.org/10.1002/9781118165584)
   url: https://doi.org/10.1002/9781118165584

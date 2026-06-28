@@ -61,6 +61,30 @@ The matter fields in gauge theory are sections of associated bundles:
 - G = G, V = g (adjoint): the gauge field itself
 -/
 
+/- PLAIN
+Picture the color of paint on a curved wall. You can describe it two ways: list the color at each point of the wall (a **section**), or attach a rule to a scaffold standing over the wall that says how the color twists as you slide up the scaffold (an **equivariant map**). This file proves that, once you fix one reference rung on the scaffold, those two descriptions carry exactly the same information — you can convert each into the other and back with nothing gained or lost. A few supporting pieces (the scaffold's full space, the frame record, the sliding-derivative) are still rough sketches: the right shape, but not yet the full machinery.
+confidence: 68
+breaks: Paint-on-wall hides the representation twist rho(g) behind the word 'equivariant' and the freeness/transitivity that make the single reference scaffold well-defined.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M7 54 Q20 42 34 50" stroke="var(--text2)"/>
+  <circle cx="11" cy="51" r="1.7" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="20.5" cy="46.5" r="1.7" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="30" cy="48.7" r="1.7" fill="var(--text2)" stroke="var(--text2)"/>
+  <line x1="37" y1="38" x2="48" y2="38" stroke="var(--green)" stroke-width="2.2"/>
+  <polyline points="45,35.5 48,38 45,40.5" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="48" y1="43" x2="37" y2="43" stroke="var(--green)" stroke-width="2.2"/>
+  <polyline points="40,40.5 37,43 40,45.5" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="60" y1="18" x2="60" y2="62" stroke="var(--text2)"/>
+  <circle cx="60" cy="65" r="1.6" stroke="var(--text2)"/>
+  <line x1="56" y1="30" x2="64" y2="30" stroke="var(--text2)"/>
+  <line x1="56" y1="50" x2="64" y2="50" stroke="var(--text2)"/>
+  <circle cx="60" cy="40" r="2.4" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M67 50 C72 44 72 36 67 30" stroke="var(--text2)"/>
+  <polyline points="65,32 67,29.5 69,32" stroke="var(--text2)"/>
+  <rect x="53" y="12" width="15" height="12" rx="1.5" stroke="var(--amber)" stroke-dasharray="3 2.5"/>
+</svg>
+-/
+
 import Mathlib
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.Connection

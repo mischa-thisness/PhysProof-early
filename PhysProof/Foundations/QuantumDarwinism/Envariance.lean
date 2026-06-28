@@ -90,6 +90,26 @@ Darwinism circle. This file blocks born_rule_from_bits, strengthening the "proba
 from computation" story at the heart of "It from Bit."
 -/
 
+/- PLAIN
+Picture an entangled quantum pair as marbles, where each system-marble (top) is tied by a string to exactly one partner-marble in the environment (bottom), and every pairing carries a weight. This file proves you can always untangle any such state into these neat one-to-one pairs whose weights square-sum to one (the **Schmidt decomposition**). Then it shows that if you shuffle the system-marbles and perfectly cancel the shuffle by rearranging their partners — leaving nothing observable changed — the only consistent way to assign odds is the **square** of each weight: the **Born rule**.
+confidence: 66
+breaks: The marbles show pairings, weights, and a cancellable swap, but hide that the Born rule only follows after granting Zurek's envariance + fine-graining as explicit hypotheses, and drop the complex amplitudes and the reduced-density-operator spectral machinery behind the untangling.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="20" y1="20" x2="20" y2="60" stroke="var(--text2)"/>
+  <line x1="60" y1="20" x2="60" y2="60" stroke="var(--text2)"/>
+  <line x1="40" y1="20" x2="40" y2="60" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="20" cy="16" r="4" stroke="var(--text2)"/>
+  <circle cx="60" cy="16" r="4" stroke="var(--text2)"/>
+  <circle cx="40" cy="16" r="4" stroke="var(--green)" fill="var(--green)"/>
+  <circle cx="20" cy="64" r="4" stroke="var(--text2)"/>
+  <circle cx="60" cy="64" r="4" stroke="var(--text2)"/>
+  <circle cx="40" cy="64" r="4" stroke="var(--green)" fill="var(--green)"/>
+  <rect x="45" y="36" width="9" height="9" stroke="var(--green)"/>
+  <path d="M23 13 Q40 2 57 13" stroke="var(--amber)"/>
+  <path d="M23 67 Q40 78 57 67" stroke="var(--amber)"/>
+</svg>
+-/
+
 import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.DensityOperator
 import PhysProof.Foundations.QuantumDarwinism.Einselection

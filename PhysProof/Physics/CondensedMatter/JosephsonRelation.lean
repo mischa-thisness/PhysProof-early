@@ -14,6 +14,24 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Spin a hand around a clock face and it must land where a whole number of full turns leaves it — never half a turn. A superconducting ring behaves the same way: its quantum 'phase' has to close up after winding around the loop, which forces the magnetic flux threaded through the ring to come only in **whole multiples** of one tiny fixed amount, h/2e — a ladder of allowed levels with nothing in between. This file proves that whole-number-only structure as a genuine if-and-only-if, and brackets the size of that single flux quantum from exact physical constants.
+confidence: 76
+breaks: The discrete ladder shows quantization but not why the quantum is h/2e specifically (the 2 = Cooper-pair charge), and the time-varying AC Josephson relation V=(hbar/2e)dphi/dt is not depicted.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="22" cy="40" rx="9" ry="17" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="6" y1="40" x2="42" y2="40" stroke="var(--text2)"/>
+  <polyline points="36,36 42,40 36,44" stroke="var(--text2)"/>
+  <path d="M 24 17 A 6 6 0 1 1 18 17" stroke="var(--green)"/>
+  <polyline points="16,14 18,17 21,15" stroke="var(--green)"/>
+  <line x1="54" y1="16" x2="54" y2="66" stroke="var(--text2)"/>
+  <line x1="54" y1="22" x2="72" y2="22" stroke="var(--green)"/>
+  <line x1="54" y1="37" x2="72" y2="37" stroke="var(--green)"/>
+  <line x1="54" y1="52" x2="72" y2="52" stroke="var(--green)"/>
+  <polyline points="72,33 74,33 74,41 72,41" stroke="var(--amber)"/>
+</svg>
+-/
 /-
 # The superconducting flux quantum, derived
 

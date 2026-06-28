@@ -84,6 +84,23 @@ redundantly encoded in the environment (Redundancy.lean) and ultimately observed
 classical reality (SpectrumBroadcast.lean).
 -/
 
+/- PLAIN
+Imagine pressing writing onto a stack of carbon-paper copies: a plain letter like 'A' or 'B' prints cleanly onto every sheet, but a smudged blend of 'A-and-B' can't be copied at all — pressing it just smears ink across the sheets so no single sheet holds the blend. This file proves the surrounding world acts like that carbon paper: only certain **pointer states** get faithfully imprinted onto the environment, copy after copy, so they look definite and classical, while genuine superpositions smear into the environment and wash out — which is why a measurement lands on one outcome instead of a blur.
+confidence: 70
+breaks: Carbon copies are independent classical imprints, whereas the real 'smear' is quantum entanglement killing the off-diagonal coherences; the drawing also omits the predictability-sieve entropy = 0 quantification on pointer states.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="26" y="20" width="30" height="38" rx="2" stroke="var(--text2)"/>
+  <rect x="20" y="26" width="30" height="38" rx="2" stroke="var(--text2)"/>
+  <rect x="14" y="32" width="30" height="38" rx="2" stroke="var(--text2)"/>
+  <circle cx="41" cy="39" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="35" cy="45" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="29" cy="51" r="3.6" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M 18 61 q 3 -4 6 0 q 3 4 6 0 q 3 -4 6 0" stroke="var(--amber)" stroke-width="1.2"/>
+  <line x1="41" y1="8" x2="41" y2="17" stroke="var(--text2)"/>
+  <polyline points="37,13 41,17 45,13" stroke="var(--text2)"/>
+</svg>
+-/
+
 import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.DensityOperator
 import Mathlib.Util.AssertNoSorry

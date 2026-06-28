@@ -62,6 +62,23 @@ here -- action, stationarity, Euler-Lagrange -- carries over directly.
 -- STATUS: DEFERRED — Requires WickRotation.lean and FunctionalIntegral infrastructure (Phase 4).
 -/
 
+/- PLAIN
+Stretch a string between two fixed pins, then look for the one resting shape where nudging the middle ever so slightly, while keeping the pins put, doesn't change a certain running tally at all, like settling into the exact spot in a valley where the floor is level. This file proves that this no-change-under-a-nudge condition (**stationary action**) is precisely the same as the path obeying one local rule, the Euler-Lagrange equation, at every single point along its length, and it builds the bump-function and integration-by-parts tools needed to nail the equivalence down completely.
+confidence: 73
+breaks: The valley floor suggests a lowest point, but stationary action only means a level spot (it can be a saddle or maximum, not a minimum), the single drawn nudge stands in for the condition holding under every endpoint-fixed variation, and the 'tally' is really an integral accumulated along the whole path, not a height.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="31" x2="12" y2="38" stroke="var(--text2)"/>
+  <line x1="68" y1="31" x2="68" y2="38" stroke="var(--text2)"/>
+  <circle cx="12" cy="38" r="3" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="68" cy="38" r="3" fill="var(--text2)" stroke="var(--text2)"/>
+  <path d="M12 38 Q40 66 68 38" stroke="var(--green)" stroke-width="2.4"/>
+  <path d="M12 38 Q40 52 68 38" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <line x1="40" y1="51" x2="40" y2="46" stroke="var(--amber)"/>
+  <polyline points="37 48.5 40 45.5 43 48.5" stroke="var(--amber)"/>
+  <line x1="33" y1="53" x2="47" y2="53" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Arnold, Mathematical Methods of Classical Mechanics
   url: https://doi.org/10.1007/978-1-4757-2063-1

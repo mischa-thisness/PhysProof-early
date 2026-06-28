@@ -67,6 +67,25 @@ with a non-abelian group?
 -- STATUS: DEFERRED — Requires fiber bundle holonomy from Connection.lean (Phase 2).
 -/
 
+/- PLAIN
+Imagine every point in space carrying a tiny spinnable clock dial (the **U(1) gauge** symmetry); this file shows that the entire rulebook of electricity, magnetism, and light is the simplest member of a much larger family of rulebooks—the one where spinning one dial never tangles with spinning another, which is exactly why two light beams cross and pass straight through each other without interacting. From that single fact it rederives Maxwell's familiar laws: the field as a difference of slopes, the guarantee that re-zeroing every dial leaves real measurements untouched, and the split of one compact equation into Gauss's law and Ampère's law—each checked line by line.
+confidence: 70
+breaks: The clock-dial picture captures the abelian gauge phase but hides the spacetime-tensor and Minkowski-metric structure (field-tensor antisymmetry, the signature sign-flip) that actually carries the proven physics.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="16" cy="22" r="7.5" stroke="var(--text2)"/>
+  <line x1="16" y1="22" x2="20.5" y2="17.5" stroke="var(--text2)"/>
+  <circle cx="64" cy="22" r="7.5" stroke="var(--text2)"/>
+  <line x1="64" y1="22" x2="62" y2="28.5" stroke="var(--text2)"/>
+  <circle cx="40" cy="20" r="8.5" stroke="var(--green)"/>
+  <line x1="40" y1="20" x2="46.5" y2="20" stroke="var(--green)" stroke-width="2.2"/>
+  <path d="M 49 10 A 10 10 0 0 1 52 18" stroke="var(--green)"/>
+  <polyline points="54 15 52 18 49 17" stroke="var(--green)"/>
+  <line x1="12" y1="50" x2="68" y2="70" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="12" y1="70" x2="68" y2="50" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="40" cy="60" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Maxwell, A Dynamical Theory of the Electromagnetic Field, Phil. Trans. Roy. Soc. 155 (1865)
   url: https://doi.org/10.1098/rstl.1865.0008

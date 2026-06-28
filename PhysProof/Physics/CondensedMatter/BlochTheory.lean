@@ -72,6 +72,25 @@ step toward the Yang-Mills mass gap — both involve showing the
 spectrum of a Hamiltonian has a gap above the ground state.
 -/
 
+/- PLAIN
+Picture a tall bookshelf where books can only rest on fixed shelves, never floating between them — and between two particular shelves there is a guaranteed empty band of height with nothing in it. This file pins down exactly that: electrons in a repeating crystal get sorted into stacked energy shelves (the bands), each one gently rising and dipping as you slide sideways along the crystal's momentum **k**. A **band gap** is the formal statement that the lowest point of the upper shelf still sits a clear distance Δ above the highest point of the shelf below, so no electron can occupy the forbidden in-between. When that empty band holds for every k, the material insulates; the same kind of unreachable gap, scaled up, is what the project chases in the Yang-Mills problem.
+confidence: 78
+breaks: Pictures only the bands-and-gap half; it omits the actual Bloch wave form psi_k = e^{ik.r} u_k, and draws the shelves as rigid levels rather than continuous dispersion bands.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="8" x2="12" y2="72" stroke="var(--text2)"/>
+  <polyline points="9,12 12,8 15,12" stroke="var(--text2)"/>
+  <path d="M14,22 Q40,19 72,22" stroke="var(--text2)"/>
+  <path d="M14,30 Q22,39 30,38 Q50,33 72,29" stroke="var(--text2)"/>
+  <line x1="14" y1="38" x2="72" y2="38" stroke="var(--text2)" stroke-dasharray="3 3"/>
+  <line x1="14" y1="50" x2="72" y2="50" stroke="var(--text2)" stroke-dasharray="3 3"/>
+  <path d="M14,57 Q40,57 52,50 Q60,54 72,57" stroke="var(--text2)"/>
+  <path d="M14,66 Q40,69 72,66" stroke="var(--text2)"/>
+  <line x1="40" y1="38" x2="40" y2="50" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="37,41 40,38 43,41" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="37,47 40,50 43,47" stroke="var(--green)" stroke-width="2.4"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Ashcroft & Mermin, Solid State Physics
   url: https://doi.org/10.1126/science.197.4305.753-a

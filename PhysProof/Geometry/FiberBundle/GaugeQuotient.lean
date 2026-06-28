@@ -60,6 +60,28 @@ reducible connections, Donaldson invariants) but this file focuses on the algebr
 quotient construction.
 -/
 
+/- PLAIN
+Imagine a filing system where, instead of keeping every handwritten copy of a memo, you staple together all the copies that say the same thing in different handwriting and file the whole bundle as one folder; from then on every rule you write can only point at the folder, never at an individual copy. This file builds that filing system for physics: it collapses all the field descriptions that mean the same thing (related by a **gauge transformation**) into single folders, so any observable you later define can only see the folder and can never accidentally depend on which copy you happened to grab.
+confidence: 80
+breaks: The folder image shows only the algebraic collapse into equivalence classes; it hides what 'same description' means physically (a gauge transformation) and the hard, singular, infinite-dimensional moduli geometry the file leaves as future work (amber mark).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="22" cy="30" rx="15" ry="12" stroke="var(--text2)"/>
+  <circle cx="15" cy="25" r="2" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="27" cy="23" r="2" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="20" cy="37" r="2" fill="var(--text2)" stroke="var(--text2)"/>
+  <path d="M15 25 Q21 19 27 23" stroke="var(--text2)"/>
+  <path d="M27 23 Q30 32 20 37" stroke="var(--text2)"/>
+  <path d="M20 37 Q12 31 15 25" stroke="var(--text2)"/>
+  <polygon points="10,38 13,41 10,44 7,41" stroke="var(--amber)"/>
+  <line x1="38" y1="31" x2="47" y2="41" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="43,40 48,42 46,37" stroke="var(--green)"/>
+  <circle cx="53" cy="45" r="5" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="60" y="13" width="15" height="11" rx="1.5" stroke="var(--text2)"/>
+  <line x1="62" y1="24" x2="56" y2="41" stroke="var(--green)"/>
+  <polyline points="56,36 56,41 61,40" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Donaldson & Kronheimer, The Geometry of 4-Manifolds, Ch. 4
   url: https://doi.org/10.1093/oso/9780198535539.001.0001

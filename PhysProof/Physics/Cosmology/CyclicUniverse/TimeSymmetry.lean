@@ -21,6 +21,23 @@ contagion: 0
 /- NARRATIVE
 This file formalizes a striking idea from modern cosmology: that a quantum universe can pass through a bounce — a crunch that becomes a bang — with its entropy curve perfectly mirror-symmetric about the moment of minimum entropy, so observers on either side see an arrow of time pointing away from the bounce. It captures the sufficiency half of the bounce symmetry in section IV of Carroll, Diachenko, and Dulani (arXiv:2605.30405, 2026), eqs. (21)-(25). The strategy works in the paper's natural real gauge, where amplitudes are chosen real by absorbing phases and macrostate projectors have real entries. Three short lemmas carry it: psi_neg shows time reversal conjugates the state, psi(-t) = conj psi(t), since reversing time flips every phase; qform_conj shows a real-entry projector's quadratic form conjugates with its argument; and pa_even then gives p_a(-t) = p_a(t), feeding the capstone SQB_even, which proves S_QB(-t) = S_QB(t). The mechanics are Mathlib-standard: map_mul, Complex.conj_ofReal, conj_I, map_sum, and Complex.conj_re. The empirical hook is real: S_QB models the quantum Boltzmann entropy whose low-entropy minimum is read as the physical bounce. The file is fully proved with zero sorrys and zero axioms, guarded by four assert_no_sorry checks. The general necessity direction, requiring Fourier-mode independence per eq. (25), is honestly left as documented physics and deliberately not claimed here.
 -/
+
+/- PLAIN
+Imagine filming a marble that rolls down into the bottom of a smooth bowl and back up the other side: play the film backward and it looks identical, because the lowest point is a perfect mirror line. This file proves that a quantum universe's disorder curve (its **Boltzmann entropy**) has exactly that mirror symmetry around the lowest-disorder instant — the bounce — once you write the universe's recipe with plain real numbers instead of spinning ones. Two instants equally far from the bounce sit at the same height on the curve, and whichever side of the bounce you live on, your arrow of time points the same way: away from the bottom of the bowl.
+confidence: 70
+breaks: The bowl-and-marble picture reads the curve as a physical trajectory, but it is the entropy-vs-time curve; it also hides that the real machinery is complex-conjugation of amplitudes and that only the real-gauge sufficiency half is proved (necessity = the amber open extension).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 10 20 Q 40 80 70 20" stroke="var(--text2)"/>
+  <line x1="40" y1="10" x2="40" y2="54" stroke="var(--green)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <line x1="25" y1="42.5" x2="55" y2="42.5" stroke="var(--green)" stroke-dasharray="2 3"/>
+  <circle cx="25" cy="42.5" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="55" cy="42.5" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="50" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M 17 22 L 10 20 L 14 27" stroke="var(--green)" stroke-width="2"/>
+  <path d="M 63 22 L 70 20 L 66 27" stroke="var(--green)" stroke-width="2"/>
+  <path d="M 70 20 Q 75 15 78 11" stroke="var(--amber)" stroke-dasharray="2 3"/>
+</svg>
+-/
 /-
 Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the Apache 2.0 license.

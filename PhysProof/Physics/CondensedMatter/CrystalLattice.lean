@@ -68,6 +68,25 @@ and `BlochTheory.lean`, which establish band gaps as instances of the
 same `HasMassGap` predicate used for Yang-Mills.
 -/
 
+/- PLAIN
+A crystal is like wallpaper whose pattern repeats forever in fixed steps (the grey lattice dots), and this file pins down both the repeating **step-vectors** and a matched second set of **measuring rulers** — the **reciprocal lattice** — built so each ruler reads exactly one unit along its own step direction and zero along every other (the green arrows meeting at a right angle). The hard part proved here is that these two grids really are perfectly matched partners (the b·a = 2π·δ duality), guaranteed by the fact that the original step-vectors all point in genuinely different directions. The file also carves space into the patch nearest the center point (the amber square) — the region closer to home than to any neighboring grid point, like dividing a map into the area nearest each post office.
+confidence: 70
+breaks: Real and reciprocal space share one set of axes here (true only for a square lattice); the 2π normalization and the on-diagonal 'reads exactly one' case aren't shown, and the inner-product/invertibility proof has no visual counterpart.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="42" r="2.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="66" cy="42" r="2.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="14" cy="42" r="2.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="40" cy="16" r="2.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="40" cy="68" r="2.4" fill="var(--text2)" stroke="var(--text2)"/>
+  <rect x="27" y="29" width="26" height="26" stroke="var(--amber)"/>
+  <line x1="40" y1="42" x2="63" y2="42" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="59,39 63,42 59,45" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="40" y1="42" x2="40" y2="19" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="37,23 40,19 43,23" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="47,42 47,35 40,35" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Ashcroft & Mermin, Solid State Physics
   url: https://doi.org/10.1126/science.197.4305.753-a

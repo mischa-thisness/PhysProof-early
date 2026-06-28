@@ -95,6 +95,26 @@ Charter Layer 7 (Differential geometry / principal bundles),
 REFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1; Nakahara §10.3.
 -/
 
+/- PLAIN
+Imagine carrying a spirit-level along a winding mountain trail (the green path), never twisting it by hand — at every step it tilts only as much as the slope underneath forces it to (the green frame ticks, leaning a little more at each point). This file proves that such a no-cheating way of carrying a reference frame along a path always exists and is unique, by feeding the rule for 'how the frame must turn here' into a standard existence-and-uniqueness theorem for step-by-step processes (**Picard-Lindelöf**). It builds this honestly beside an older topological placeholder — the dashed amber loop left open — that it pointedly refuses to pretend it has closed.
+confidence: 70
+breaks: The flat trail-and-level picture hides that the real object is a connection one-form on a fiber bundle over a Banach space, and 'tilts only as slope forces' is horizontality pinned to the actual derivWithin velocity on [0,1], not a literal spirit level.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 12 64 C 22 52 30 60 40 46 C 50 34 58 40 68 28" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="12" cy="64" r="3" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="19" cy="58" r="1.5" stroke="var(--text2)"/>
+  <circle cx="33" cy="53" r="1.5" stroke="var(--text2)"/>
+  <circle cx="47" cy="40" r="1.5" stroke="var(--text2)"/>
+  <circle cx="57" cy="36" r="1.5" stroke="var(--text2)"/>
+  <line x1="19" y1="58" x2="20" y2="50" stroke="var(--green)"/>
+  <line x1="33" y1="53" x2="35.5" y2="45.5" stroke="var(--green)"/>
+  <line x1="47" y1="40" x2="51" y2="33" stroke="var(--green)"/>
+  <line x1="57" y1="36" x2="62.5" y2="30" stroke="var(--green)"/>
+  <path d="M 50 72 C 56 66 62 72 67 66" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <circle cx="67" cy="66" r="2.4" stroke="var(--amber)"/>
+</svg>
+-/
+
 import Mathlib.Analysis.ODE.PicardLindelof
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import Mathlib.Analysis.Calculus.Deriv.Basic

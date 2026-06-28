@@ -88,6 +88,28 @@ that connection explicit and formalizable, blocking the Soundness.lean module wh
 metatheoretic soundness statement lives.
 -/
 
+/- PLAIN
+Imagine a library that keeps its own card catalog, where one card records how many books sit on the shelves — and that catalog is itself shelved among those very books. This file is that card for **Lean's own rulebook**: it defines a tiny, fully-checked fact about how many basic definitions a finished workspace holds, written in the very system whose definitions it counts.
+confidence: 70
+breaks: The drawing shows "prove the count is right," but the file mostly ports type definitions and only DEFINES the count (VEnv.size via Set.ncard) plus a trivial totality fact — no theorem pins the count to a specific value.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="15" y1="30" x2="53" y2="30" stroke="var(--text2)"/>
+  <rect x="18" y="19" width="3.6" height="11" stroke="var(--text2)"/>
+  <rect x="25" y="21" width="3.6" height="9" stroke="var(--text2)"/>
+  <rect x="32" y="17" width="3.6" height="13" stroke="var(--text2)"/>
+  <rect x="39" y="22" width="3.6" height="8" stroke="var(--text2)"/>
+  <rect x="46" y="20" width="3.6" height="10" stroke="var(--text2)"/>
+  <rect x="16" y="46" width="36" height="20" stroke="var(--green)"/>
+  <line x1="23" y1="51" x2="23" y2="61" stroke="var(--green)"/>
+  <line x1="29" y1="51" x2="29" y2="61" stroke="var(--green)"/>
+  <line x1="35" y1="51" x2="35" y2="61" stroke="var(--green)"/>
+  <line x1="41" y1="51" x2="41" y2="61" stroke="var(--green)"/>
+  <line x1="20" y1="62" x2="44" y2="50" stroke="var(--green)"/>
+  <path d="M 52 50 C 63 47 63 33 53 30" stroke="var(--amber)"/>
+  <polyline points="56,28 53,30 55,33" stroke="var(--amber)"/>
+</svg>
+-/
+
 import PhysProof.Linter
 import Mathlib.Data.Set.Card
 

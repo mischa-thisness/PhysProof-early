@@ -29,6 +29,24 @@ predictions from asymptotic safety, Horava-Lifshitz gravity, and causal sets, su
 a universal short-distance structure of quantum spacetime. The file defines FoliatedMesh,
 the CDT action, and states the key simulation results as typed placeholders.
 -/
+
+/- PLAIN
+Imagine building a model of curved spacetime out of tiny identical triangular tiles, but with one strict rule: every tile must respect the flow of time, so you can only glue a tile to its immediate time-neighbors (the stacked horizontal slices) and never scramble past from future. This file writes down the **rulebook** for such a tile-mosaic of the universe and proves two simple bookkeeping facts about how the "cost" of any given mosaic is tallied (the green tiles), while only recording (not re-deriving) the striking computer-experiment finding, shown through the magnifier, that mosaics built this way grow into realistic 4D universes that look thinner, almost only 2-dimensional, when you zoom in very close.
+confidence: 70
+breaks: The single magnified mosaic hides that CDT is a quantum sum over ALL such mosaics (a path integral), and the magnifier's 'looks thinner' depicts the spectral (diffusion-based) dimension running to ~2, not literal thinness.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="22" x2="50" y2="22" stroke="var(--text2)"/>
+  <line x1="8" y1="42" x2="50" y2="42" stroke="var(--text2)"/>
+  <line x1="8" y1="62" x2="50" y2="62" stroke="var(--text2)"/>
+  <polygon points="24,22 17,42 31,42" stroke="var(--green)" stroke-width="2.2"/>
+  <polygon points="31,22 45,22 38,42" stroke="var(--text2)"/>
+  <polygon points="24,42 17,62 31,62" stroke="var(--green)" stroke-width="2.2"/>
+  <polygon points="31,42 45,42 38,62" stroke="var(--text2)"/>
+  <circle cx="60" cy="30" r="9" stroke="var(--amber)"/>
+  <line x1="55" y1="30" x2="65" y2="30" stroke="var(--amber)"/>
+  <line x1="66" y1="37" x2="73" y2="44" stroke="var(--amber)"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Ambjorn, Jurkiewicz, Loll, "Non-perturbative Lorentzian path integral for gravity"
   url: https://arxiv.org/abs/hep-th/0002050

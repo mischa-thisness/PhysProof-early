@@ -99,6 +99,25 @@ UV stability via rigorous multi-scale RG, but the mass gap itself remains unprov
 This file defines the block-spin RG, one-loop beta function, and asymptotic freedom.
 -/
 
+/- PLAIN
+Imagine repeatedly squinting at a detailed mosaic and lumping nearby tiles into single averaged **blocks** — each time you do, the rule for how strongly two neighboring blocks tug on each other (the bond between them) changes. This file proves that for one family of such rules the tug keeps weakening, fading toward zero as you zoom all the way in to the finest tiles (the block-spin flow with **asymptotic freedom**), and even pins down how fast it fades. What it leaves open is the much harder reverse question — what happens when you zoom out far enough that the tug grows strong.
+confidence: 73
+breaks: the bond-between-blocks image captures coarse-graining and the fading coupling, but drops that the tug IS the SU(N) gauge coupling, and the amber open bond is specifically Balaban's conditional UV-stability sorry, not merely a generic 'strong coupling'.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="5" y="29" width="10" height="10" stroke="var(--text2)"/>
+  <rect x="21" y="29" width="10" height="10" stroke="var(--text2)"/>
+  <line x1="15" y1="34" x2="21" y2="34" stroke="var(--amber)" stroke-width="2.6" stroke-dasharray="2 2"/>
+  <rect x="37" y="30.5" width="7" height="7" stroke="var(--text2)"/>
+  <rect x="49" y="30.5" width="7" height="7" stroke="var(--text2)"/>
+  <line x1="44" y1="34" x2="49" y2="34" stroke="var(--green)" stroke-width="2"/>
+  <rect x="60" y="31.5" width="5.5" height="5.5" stroke="var(--text2)"/>
+  <rect x="70" y="31.5" width="5.5" height="5.5" stroke="var(--text2)"/>
+  <line x1="65.5" y1="34.25" x2="70" y2="34.25" stroke="var(--green)" stroke-width="1"/>
+  <line x1="6" y1="52" x2="73" y2="52" stroke="var(--text2)"/>
+  <polyline points="68,49 73,52 68,55" stroke="var(--text2)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Gross & Wilczek (1973); Collins, Renormalization, Ch. 7
   url: https://doi.org/10.1017/cbo9780511622656

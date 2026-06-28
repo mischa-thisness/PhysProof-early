@@ -76,6 +76,30 @@ reconciling with several continuous symmetries." PhysProof's response:
 * Montvay & Munster, Quantum Fields on a Lattice — comprehensive textbook
 -/
 
+/- PLAIN
+Draw a circle on graph paper: on coarse squares it looks blocky, with only 90-degree corners, but as you shrink the squares it becomes smoothly round — and you can measure the blockiness shrinking to nothing. That is what this file proves about a spacetime **lattice**: the grid breaks smooth rotations, yet the breaking rate provably vanishes as the grid spacing goes to zero. One special structure — **gauge invariance**, the green dot at the center — stays exactly the same at every grid size.
+confidence: 72
+breaks: The graph-paper image shows the proved rate-to-zero but omits the logarithmic correction, glosses how gauge invariance stays exact, and the smooth right circle hides that the final grid-limit-to-full-Poincare step is an axiom placeholder, not a theorem.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="16" y1="26" x2="16" y2="54" stroke="var(--text2)"/>
+  <line x1="30" y1="26" x2="30" y2="54" stroke="var(--text2)"/>
+  <line x1="9" y1="33" x2="37" y2="33" stroke="var(--text2)"/>
+  <line x1="9" y1="47" x2="37" y2="47" stroke="var(--text2)"/>
+  <polygon points="19,30 27,30 27,34 31,34 31,46 27,46 27,50 19,50 19,46 15,46 15,34 19,34" stroke="var(--amber)"/>
+  <circle cx="23" cy="40" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="40" y1="40" x2="47" y2="40" stroke="var(--text2)"/>
+  <polyline points="44,37 47,40 44,43" stroke="var(--text2)"/>
+  <line x1="54" y1="31" x2="54" y2="49" stroke="var(--text2)"/>
+  <line x1="60" y1="31" x2="60" y2="49" stroke="var(--text2)"/>
+  <line x1="66" y1="31" x2="66" y2="49" stroke="var(--text2)"/>
+  <line x1="51" y1="34" x2="69" y2="34" stroke="var(--text2)"/>
+  <line x1="51" y1="40" x2="69" y2="40" stroke="var(--text2)"/>
+  <line x1="51" y1="46" x2="69" y2="46" stroke="var(--text2)"/>
+  <circle cx="60" cy="40" r="11" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="60" cy="40" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Wilson 1974
   url: https://doi.org/10.1103/PhysRevD.10.2445

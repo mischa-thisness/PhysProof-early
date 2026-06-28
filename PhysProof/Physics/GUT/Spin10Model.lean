@@ -82,6 +82,13 @@ This file axiomatizes Spin(10), defines the spinor representation, and states th
 commutative diagram theorem.
 -/
 
+/- PLAIN
+Picture a set of nesting gift boxes: the Standard Model box fits inside the SU(5) box, which fits inside the big **Spin(10)** box, and there are two routes inward that the file declares always end up in the exact same place. One special drawer inside holds a four-by-four grid of exactly sixteen slots (2⁴ = 16) for one family of particles — and the highlighted sixteenth slot, the one that demands a right-handed neutrino, is what makes the set fit snugly. What this file genuinely checks, though, is mostly the slot-counting (3+3+3+3+1+1+1+1 = 16, and 45 boxes of machinery); the boxes themselves and the promise that both routes agree are taken on trust.
+confidence: 80
+breaks: Nesting boxes suggest set containment, but the real relations are group embeddings (homomorphisms); the 4×4 grid shows the proved count 2⁴=16, not the 10+5bar+1 branching substructure.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="12" width="52" height="52" rx="3" stroke="var(--text2)"/><rect x="22" y="20" width="36" height="36" rx="2" stroke="var(--text2)"/><rect x="30" y="28" width="20" height="20" stroke="var(--green)" stroke-width="2"/><line x1="35" y1="28" x2="35" y2="48" stroke="var(--green)"/><line x1="40" y1="28" x2="40" y2="48" stroke="var(--green)"/><line x1="45" y1="28" x2="45" y2="48" stroke="var(--green)"/><line x1="30" y1="33" x2="50" y2="33" stroke="var(--green)"/><line x1="30" y1="38" x2="50" y2="38" stroke="var(--green)"/><line x1="30" y1="43" x2="50" y2="43" stroke="var(--green)"/><rect x="45" y="43" width="5" height="5" fill="var(--amber)" stroke="var(--amber)"/><polyline points="50,33 60,22 66,38" stroke="var(--amber)"/><polyline points="50,43 60,54 66,38" stroke="var(--amber)"/><circle cx="66" cy="38" r="2.6" fill="var(--amber)" stroke="var(--amber)"/></svg>
+-/
+
 /- REFERENCES
 PAPER: Baez & Huerta, Theorem 3 (Levi Conant Prize 2013)
   url: https://doi.org/10.2307/j.cttq955w.10

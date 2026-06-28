@@ -74,6 +74,27 @@ The `toUnboundedOperator` wrapper shows that `HasMassGap` applies
 uniformly from a 2-site SSH chain to infinite-dimensional QFT Hamiltonians.
 -/
 
+/- PLAIN
+Picture electrons as marbles hopping along a row of evenly spaced cups, where a bookkeeping table records how easily a marble jumps from each cup to its neighbors. In the **SSH model** the jumps alternate strong-weak-strong-weak, and when the two jump strengths differ, the marbles' allowed energies split into two bands with a forbidden gap between them — exactly why some materials carry current and others block it. The file proves that this small, tidy table behaves like a genuine physical observable (it is its own mirror image, conjugate-flipped) and that the very same gap-detecting machinery built for far harder problems clicks onto it unchanged.
+confidence: 70
+breaks: The classical marbles miss that the real object is a quantum amplitude on a Hermitian matrix and miss the SSH gap's topological character; the drawing shows the band gap but not the file's actual payoff — wrapping a finite bounded operator into the unbounded-operator spectral framework.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="22" r="3" stroke="var(--text2)"/>
+  <circle cx="30" cy="22" r="3" stroke="var(--text2)"/>
+  <circle cx="50" cy="22" r="3" stroke="var(--text2)"/>
+  <circle cx="68" cy="22" r="3" stroke="var(--text2)"/>
+  <circle cx="12" cy="22" r="1.3" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="15" y1="22" x2="27" y2="22" stroke="var(--green)" stroke-width="2.8"/>
+  <line x1="33" y1="22" x2="47" y2="22" stroke="var(--amber)" stroke-width="1.3"/>
+  <line x1="53" y1="22" x2="65" y2="22" stroke="var(--green)" stroke-width="2.8"/>
+  <rect x="24" y="42" width="34" height="5" rx="1.5" fill="var(--green)" stroke="var(--green)"/>
+  <rect x="24" y="64" width="34" height="5" rx="1.5" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="16" y1="47" x2="16" y2="64" stroke="var(--amber)"/>
+  <line x1="13" y1="47" x2="19" y2="47" stroke="var(--amber)"/>
+  <line x1="13" y1="64" x2="19" y2="64" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 TEXTBOOK: Ashcroft & Mermin, Solid State Physics
   url: https://doi.org/10.1126/science.197.4305.753-a

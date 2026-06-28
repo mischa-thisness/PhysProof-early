@@ -27,6 +27,24 @@ parametric family of transition rules indexed by coupling constants t_0, t_1, t_
 This is the causal set analog of the path integral, providing the "sum over histories"
 for causal set quantum gravity.
 -/
+
+/- PLAIN
+Imagine building a family tree where you add one person at a time. Each newcomer (the green node on top) must pick which existing members count as their **ancestors** — with two fairness rules: you can only be influenced by people actually in your ancestral line (so the spacelike cousin off to the side gets no link), and the tree's shape mustn't depend on the order you happened to write names down. This file proves that adding one new person on top always leaves a consistent, properly-nested tree (the green growth step), while leaving the big claim — that those two fairness rules pin down exactly one family of tree-building recipes — written down (the dashed amber ring) but not yet proven.
+confidence: 72
+breaks: The drawing captures one-at-a-time growth, ancestor-picking, and proved-vs-open, but loses the *probabilistic* weight on each transition and that "ancestor" means causal/spacetime past, not genealogy.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="40" y1="16" x2="29" y2="37" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="40" y1="16" x2="51" y2="37" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="40" cy="13" r="4" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="28" y1="43" x2="39" y2="63" stroke="var(--text2)"/>
+  <line x1="52" y1="43" x2="41" y2="63" stroke="var(--text2)"/>
+  <circle cx="28" cy="40" r="3.2" stroke="var(--text2)"/>
+  <circle cx="52" cy="40" r="3.2" stroke="var(--text2)"/>
+  <circle cx="13" cy="40" r="3.2" stroke="var(--text2)"/>
+  <circle cx="40" cy="66" r="3.2" stroke="var(--text2)"/>
+  <circle cx="66" cy="14" r="5" stroke="var(--amber)" stroke-dasharray="3 3"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Rideout & Sorkin, "A classical sequential growth dynamics for causal sets"
   url: https://arxiv.org/abs/gr-qc/9904062

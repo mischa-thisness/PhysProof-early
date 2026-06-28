@@ -57,6 +57,28 @@ but did not complete the mass gap. This remains the frontier.
 * `ContinuumMassGap` -- the mass gap Delta survives the limit
 -/
 
+/- PLAIN
+Imagine photographing a fence through a camera whose pixels keep getting finer and finer (the grid ticks crowding together to the right), and asking whether the smallest visible gap in the fence settles on a real, positive width (the green points climbing toward a level line) rather than blurring away to nothing as the pixels vanish. This file sets up exactly that bookkeeping for the **continuum limit** of a grid-based theory of forces: it names the shrinking grid, the gap measured at each grid size, and the demand that those gaps converge to a strictly positive number (the dashed line). But it only writes down the question and a placeholder answer (the open marker at the vanishing-spacing end) — proving the gap truly survives is the famous open million-dollar problem the file leaves untouched.
+confidence: 64
+breaks: The plot shows gaps converging to a positive line, but hides that the headline theorem only ASSUMES that survival (or fills a constant stand-in gap of 1), proving nothing about the real Yang-Mills gap, and it drops the gauge-theory, asymptotic-freedom, and RG physics entirely.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="62" x2="73" y2="62" stroke="var(--text2)"/>
+  <line x1="14" y1="62" x2="14" y2="68" stroke="var(--text2)"/>
+  <line x1="30" y1="62" x2="30" y2="68" stroke="var(--text2)"/>
+  <line x1="44" y1="62" x2="44" y2="68" stroke="var(--text2)"/>
+  <line x1="56" y1="62" x2="56" y2="68" stroke="var(--text2)"/>
+  <line x1="66" y1="62" x2="66" y2="68" stroke="var(--text2)"/>
+  <line x1="10" y1="32" x2="73" y2="32" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <polyline points="14,48 30,40 44,35 56,33 66,32" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="14" cy="48" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="30" cy="40" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="44" cy="35" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="56" cy="33" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="66" cy="32" r="2.6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="73" cy="32" r="3" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Balaban 1984-1989 (series)
   url: https://doi.org/10.1007/BF01215223

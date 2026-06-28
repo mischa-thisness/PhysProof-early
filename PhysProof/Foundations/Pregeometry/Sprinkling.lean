@@ -27,6 +27,24 @@ Myrheim-Meyer dimension estimator recovers the spacetime dimension from the frac
 causally related pairs, with f(d) = Gamma(d+1)*Gamma(d/2)/(4*Gamma(3d/2)). Sprinkling is
 essential for extracting predictions and proving the BD action's continuum limit.
 -/
+
+/- PLAIN
+Imagine scattering poppy seeds at random across a tilted sheet, then for every pair asking whether a marble could roll downhill from one seed to the other. This file's **sprinkling** does the spacetime version: it drops points into a curved background and inherits a 'comes-before' order from it (the green arrow), and the genuine proofs check that this order behaves sensibly — every seed relates to itself, the relation chains along, two seeds that each precede the other must be one seed, no two seeds share a spot, and any patch holds only finitely many seeds. What it does not yet derive — only writes down as named assumptions (the dashed amber patch) — is how many seeds land in a region on average and how to read the sheet's dimension off the fraction of related pairs.
+confidence: 72
+breaks: the 'marble rolls downhill' arrow flattens lightcone causality into a single slope, and the dashed-patch headline claims (average count per region, dimension from related-pair fraction) are named axioms, not proved.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <polygon points="16,36 58,24 68,50 26,60" stroke="var(--text2)"/>
+  <circle cx="24" cy="46" r="1.8" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="60" cy="36" r="1.8" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="44" cy="52" r="1.8" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="34" cy="42" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="54" cy="44" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="35.5" y1="42" x2="52" y2="44" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="52.5" y1="44" x2="47.5" y2="41.8" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="52.5" y1="44" x2="47.5" y2="46.4" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="42" cy="53" r="9" stroke="var(--amber)" stroke-dasharray="3 3"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Bombelli, Lee, Meyer, Sorkin, "Space-time as a causal set", Phys. Rev. Lett. 59 (1987) 521
   url: https://doi.org/10.1103/PhysRevLett.59.521

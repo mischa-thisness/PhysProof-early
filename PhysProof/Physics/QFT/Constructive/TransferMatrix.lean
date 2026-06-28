@@ -63,6 +63,27 @@ multiplication operator) parts. The factorization T = A^dagger A is essential fo
 Osterwalder-Schrader reconstruction of the physical Hilbert space.
 -/
 
+/- PLAIN
+Think of the **transfer matrix** as a single inked stencil (the green block) that stamps a snapshot of the field forward by one tick of time. Press it in a loop N_t times and the combined imprint reproduces the system's whole history — that closed loop is exactly Z = Tr(T^{N_t}). This file proves the stencil's ink is always positive and symmetric front-to-back, and that on a finite grid pressing it never leaves a negative shadow. How quickly the stamped pattern fades with each press (the shrinking amber bars) is what physicists read off as the energy gap between the lowest and next-lowest states.
+confidence: 72
+breaks: The shrinking-bar 'energy gap' reading is motivation not a theorem here, and the loop's clean square-root (T = A∘A) is a Mathlib-debt axiom in the genuinely infinite-dimensional case; the green stamp lives on the raw function space, not the true L² Hilbert space.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="56" x2="70" y2="56" stroke="var(--text2)"/>
+  <rect x="9" y="34" width="11" height="22" rx="2" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="11.5" y1="45" x2="17.5" y2="45" stroke="var(--green)"/>
+  <line x1="14.5" y1="42" x2="14.5" y2="48" stroke="var(--green)"/>
+  <line x1="31" y1="56" x2="31" y2="38" stroke="var(--amber)" stroke-width="2.2"/>
+  <line x1="48" y1="56" x2="48" y2="43" stroke="var(--amber)" stroke-width="2.2"/>
+  <line x1="64" y1="56" x2="64" y2="48" stroke="var(--amber)" stroke-width="2.2"/>
+  <line x1="34" y1="51" x2="44" y2="51" stroke="var(--text2)"/>
+  <polyline points="44,48 47,51 44,54" stroke="var(--text2)"/>
+  <line x1="51" y1="52" x2="60" y2="52" stroke="var(--text2)"/>
+  <polyline points="60,49 63,52 60,55" stroke="var(--text2)"/>
+  <path d="M64 46 C64 14 16 14 14 32" stroke="var(--text2)"/>
+  <polyline points="11,28 14,33 18,29" stroke="var(--text2)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: [Kogut, Rev. Mod. Phys. 51, Section IV.A](https://scholar.google.com/scholar?q=Kogut%2C%20Rev.%20Mod.%20Phys.%2051%2C%20Section%20IV.A)
   url: https://scholar.google.com/scholar?q=Kogut%2C%20Rev.%20Mod.%20Phys.%2051%2C%20Section%20IV.A

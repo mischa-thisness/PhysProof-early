@@ -52,6 +52,24 @@ nontrivial topology for non-Abelian G.
 * `GaugeEquivalent` -- two connections related by a gauge transformation
 -/
 
+/- PLAIN
+A gauge transformation is like re-choosing which way counts as "up" at every spot of a field (the little arrows on the globe) without moving any real object, and this file shows those relabelings stack and undo like ordinary rotations (a **group**), with every set of descriptions that secretly mean the same situation gathered into one "orbit." The catch it states — the Gribov problem — is like trying to wrap one seamless map around an entire globe: locally fine everywhere, but for a twisty (non-abelian) field the seam always tears, so no single continuous choice works across the whole thing at once.
+confidence: 70
+breaks: The rotation picture hides that the gauge group is an infinite-dimensional space of field-valued relabelings, and the torn-seam image omits that the file only states the Gribov obstruction (and the inverse's continuity) as documented axioms rather than proving them.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="36" cy="42" r="24" stroke="var(--text2)"/>
+  <path d="M 40.5 14 A 4.5 4.5 0 1 0 36 9.5" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="33.5 10.5 36 9.5 36 12" stroke="var(--green)" stroke-width="2"/>
+  <line x1="60" y1="42" x2="70" y2="42" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="66.5 39 70 42 66.5 45" stroke="var(--green)" stroke-width="2"/>
+  <line x1="18" y1="57" x2="10" y2="64" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="13.5 62 10 64 12 67" stroke="var(--green)" stroke-width="2"/>
+  <path d="M 36 18 C 23 26 22 34 23 40" stroke="var(--amber)"/>
+  <path d="M 23 46 C 23 54 27 60 36 66" stroke="var(--amber)"/>
+  <polyline points="26 40 20 43 26 46" stroke="var(--red)" stroke-width="2"/>
+</svg>
+-/
+
 import Mathlib
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.Connection

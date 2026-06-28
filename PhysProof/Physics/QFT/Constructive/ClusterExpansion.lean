@@ -68,6 +68,28 @@ We follow Brydges' presentation using polymer models:
 * Glimm & Jaffe, *Quantum Physics*, Ch. 18
 -/
 
+/- PLAIN
+Imagine tracking the total racket in a crowded room by grouping people into small chattering clusters and showing each cluster's contribution fades fast as the cluster grows, so the grand total stays under a fixed budget. This file sets up exactly that bookkeeping for a lattice field theory: connected clumps called **polymers**, each with a size and a weight, plus a budget rule (the Kotecky-Preiss condition) guaranteeing that when the weights shrink fast enough the running total — the **pressure** — stays bounded and shrinks further as the coupling weakens. It proves the ledger balances, but deliberately stops at the ledger: it uses a stand-in unit distance and never reaches an actual measured particle mass.
+confidence: 66
+breaks: the bars-under-a-budget picture shows the bounded, decaying pressure sum but omits the incompatibility-graph/connected-cluster combinatorics and, like the prose, hides that the bound is only on the activity sum (not log Z or true large-separation decay) with a placeholder unit distance, so it never reaches a real spectral mass gap.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="18" x2="66" y2="18" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="8" y1="62" x2="72" y2="62" stroke="var(--text2)"/>
+  <line x1="16" y1="62" x2="16" y2="26" stroke="var(--green)" stroke-width="2.6"/>
+  <line x1="27" y1="62" x2="27" y2="35" stroke="var(--green)" stroke-width="2.6"/>
+  <line x1="38" y1="62" x2="38" y2="43" stroke="var(--green)" stroke-width="2.6"/>
+  <line x1="49" y1="62" x2="49" y2="50" stroke="var(--green)" stroke-width="2.6"/>
+  <line x1="60" y1="62" x2="60" y2="55" stroke="var(--green)" stroke-width="2.6"/>
+  <circle cx="16" cy="24" r="1.8" stroke="var(--text2)"/>
+  <circle cx="27" cy="33" r="2.3" stroke="var(--text2)"/>
+  <circle cx="38" cy="41" r="2.9" stroke="var(--text2)"/>
+  <circle cx="49" cy="48" r="3.5" stroke="var(--text2)"/>
+  <circle cx="60" cy="53" r="4.1" stroke="var(--text2)"/>
+  <line x1="63" y1="58" x2="75" y2="58" stroke="var(--amber)"/>
+  <polyline points="71,55 75,58 71,61" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Glimm, Jaffe & Spencer 1975
   url: https://doi.org/10.1007/BF01609397

@@ -21,6 +21,25 @@ links:
 /- NARRATIVE
 Causal set theory is the most minimal pregeometric proposal for quantum gravity: spacetime is nothing more than a locally finite partial order, where the order relation encodes causality and local finiteness encodes Planck-scale discreteness. This matters because, by the Hawking-King-McCarthy and Malament (1977) theorems, the causal order alone fixes a spacetime's conformal geometry, and adding element-counting volume recovers the full Lorentzian metric. The file defines the class CausalSet (a Countable, LocallyFiniteOrder PartialOrder built on Mathlib's Finset.Icc), plus causalInterval, causalVolume, IsLink, IsChain, IsAntichain, causalPast, and causalFuture, following Bombelli-Lee-Meyer-Sorkin (1987) and Surya's 2019 review. The empirical hook is sharp: the Bekenstein bound becomes the statement that causal sets are locally finite — recorded as the statement-only axiom bekenstein_constrains_causet_size over the opaque Prop BekensteinConstrainsCausetSize (the 2026-06-11 audit retired an earlier theorem-shaped version that proved only positivity of exp(2piRE)) — and the It-from-Bit reading is that each relation x ≤ y is one bit whose totality is the spacetime. On status: the file is sorry-free. Every theorem is genuinely proved, including causalVolume_mono, causalVolume_self, isChain_singleton, isAntichain_singleton, the causalInterval membership lemmas, and the past/future monotonicity lemmas. Two honest local axioms remain, order_plus_number_eq_geometry (asserting the opaque placeholder Prop CausalSetDeterminesGeometry, the Malament-plus-counting credo) and bekenstein_constrains_causet_size (asserting BekensteinConstrainsCausetSize, the cardinality bound for embedded regions); both are deliberately opaque rather than defeq to True so the audit flags them as Mathlib-debt, to be discharged once Lorentzian differential geometry lands in Mathlib.
 -/
+
+/- PLAIN
+Imagine reducing all of spacetime to a web of events where the only fact kept is "this one happened early enough to have caused that one" — no rulers, no clocks, just a tangle of befores and afters. This file writes down the rules for such a **web of events**, where two events can be ordered one-before-the-other, or be unrelated **peers** that sit on neither side of each other. A built-in rule says that between any two ordered events only **finitely many** events can lie, so the structure is genuinely grainy rather than smooth.
+confidence: 84
+breaks: It shows the order and the graininess but not the deeper payoff — that counting these dots plus their order is conjectured to rebuild the smooth spacetime metric, which the file leaves as an open axiom.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="16" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="38" y1="19" x2="24" y2="37" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="42" y1="19" x2="56" y2="37" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="22" cy="40" r="3" stroke="var(--green)"/>
+  <circle cx="58" cy="40" r="3" stroke="var(--green)"/>
+  <line x1="25" y1="40" x2="55" y2="40" stroke="var(--text2)" stroke-dasharray="3 3"/>
+  <line x1="24" y1="43" x2="38" y2="61" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="56" y1="43" x2="42" y2="61" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="40" cy="64" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="12" cy="26" r="2.4" stroke="var(--text2)"/>
+  <circle cx="70" cy="56" r="2.4" stroke="var(--text2)"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Bombelli, Lee, Meyer, Sorkin, "Space-time as a causal set", Phys. Rev. Lett. 59 (1987) 521-524
   url: https://doi.org/10.1103/PhysRevLett.59.521

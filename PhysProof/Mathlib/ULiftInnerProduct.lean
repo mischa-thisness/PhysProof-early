@@ -27,6 +27,27 @@ Mathlib-gap backport required by PhysProof downstream. See narrative for context
 This file provides the InnerProductSpace instance on Lean's universe-lift type ULift E, which Mathlib v4.30 curiously omits even though it supplies ULift.module, ULift.normedSpace, and ULift.seminormedAddCommGroup. The missing instance blocks universe-polymorphic inner-product constructions in PhysProof, most visibly the iterated tensor power in IteratedTensor.lean, which needs to traverse universe levels to stack Hilbert spaces recursively. The construction is trivial (the inner product on ULift E is literally <x.down, y.down>, and conjugate-symmetry and positivity follow from the underlying E's instance) but the absence from Mathlib is a hard stop without this shim. The instance is scoped to the PhysProof namespace to avoid shadowing a future upstream Mathlib version.
 -/
 
+/- PLAIN
+Lean's `ULift` is like a labelled shipping crate that lets a small parcel ride the same conveyor belt as bigger ones, without altering the parcel inside. The library already knew how to add and rescale these crated parcels, but not how to measure the **angle and length** between two of them — the **inner product**. This file simply says: to compare two crates, reach in, take out the parcels, and measure between them — so all the geometry carries over unchanged.
+confidence: 80
+breaks: the 'bigger crate' image suggests the wrapper adds size or content, whereas ULift only relabels the type's universe level and changes nothing whatsoever about the inner-product geometry.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="6" y1="68" x2="74" y2="68" stroke="var(--text2)"/>
+  <circle cx="11" cy="71" r="2.2" stroke="var(--text2)"/>
+  <circle cx="69" cy="71" r="2.2" stroke="var(--text2)"/>
+  <rect x="14" y="40" width="20" height="26" rx="1.5" stroke="var(--text2)"/>
+  <rect x="46" y="40" width="20" height="26" rx="1.5" stroke="var(--text2)"/>
+  <line x1="20" y1="60" x2="28" y2="46" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="60" y1="60" x2="52" y2="46" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="28" y1="44" x2="28" y2="32" stroke="var(--text2)" stroke-dasharray="2 2"/>
+  <line x1="52" y1="44" x2="52" y2="32" stroke="var(--text2)" stroke-dasharray="2 2"/>
+  <line x1="40" y1="10" x2="28" y2="30" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="40" y1="10" x2="52" y2="30" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="40" cy="10" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M 34.8 18.6 Q 40 22 45.2 18.6" stroke="var(--green)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Lean Mathlib, Analysis.InnerProductSpace.Basic (module)
   url: https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html

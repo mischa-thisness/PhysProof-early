@@ -14,6 +14,22 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- PLAIN
+Every conventional superconductor, whatever it is made of, shows the same fixed ratio between two of its key numbers — about 3.53, drawn here as a tall green bar roughly three-and-a-half times a short one — like finding that every tree, whatever its height, keeps its trunk and its noon shadow in the exact same proportion. This file writes that ratio down not as a hand-typed decimal but as the **exact formula** 2 pi e^(−gamma_E) built from famous mathematical constants, and proves the true value is guaranteed to land inside a checked numerical band: the green dot on the line, caught between the two amber brackets.
+confidence: 78
+breaks: The proportion-and-band image hides WHY the ratio is universal (the weak-coupling gap equation) and that the band is amber-wide only because Mathlib pins gamma_E loosely to (1/2, 2/3).
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="20" y1="41" x2="42" y2="41" stroke="var(--text2)"/>
+  <line x1="27" y1="40" x2="27" y2="12" stroke="var(--green)" stroke-width="2.6"/>
+  <line x1="37" y1="40" x2="37" y2="32" stroke="var(--text2)" stroke-width="2.6"/>
+  <line x1="8" y1="60" x2="72" y2="60" stroke="var(--text2)"/>
+  <polyline points="21 55 18 55 18 65 21 65" stroke="var(--amber)" stroke-width="2"/>
+  <polyline points="61 55 64 55 64 65 61 65" stroke="var(--amber)" stroke-width="2"/>
+  <line x1="50" y1="64" x2="58" y2="64" stroke="var(--green)"/>
+  <circle cx="54" cy="60" r="3" fill="var(--green)" stroke="var(--green)"/>
+</svg>
+-/
 /-
 # The BCS universal gap ratio, derived
 

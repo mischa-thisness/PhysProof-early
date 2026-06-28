@@ -89,6 +89,21 @@ sufficiently nice properties yields Wightman fields.
   massGap_information_bridge): fully proved
 -/
 
+/- PLAIN
+Picture every region of space as a room with its own cabinet of measuring instruments, with the rule that a bigger room's cabinet can do everything a smaller room's cabinet can -- so the small cabinet sits nested inside the big one, a **net of local algebras**. Rooms too far apart to signal each other hold instruments that never interfere, and a 'mass gap' shows up as a reading shared between two distant rooms fading off exponentially the farther apart the rooms sit. The file builds this catalogue of rooms-and-cabinets and proves those fading-correlation bookkeeping facts.
+confidence: 70
+breaks: The cabinet image hides that the observables are noncommuting quantum operators (C*-algebra), and that the headline construction of the room-net from an underlying field theory is assumed as two axioms here, not actually built.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="18" width="28" height="34" rx="2" stroke="var(--green)"/>
+  <rect x="13" y="30" width="16" height="18" rx="1.5" stroke="var(--green)"/>
+  <circle cx="21" cy="39" r="2" stroke="var(--text2)"/>
+  <circle cx="30" cy="24" r="2" stroke="var(--text2)"/>
+  <rect x="56" y="22" width="18" height="26" rx="2" stroke="var(--green)"/>
+  <circle cx="65" cy="35" r="2" stroke="var(--text2)"/>
+  <polyline points="37,26 41,33 45,39 49,43 52,46 56,47.5" stroke="var(--amber)" stroke-width="2.2"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Haag & Kastler 1964
   url: https://doi.org/10.1063/1.1704187

@@ -83,6 +83,28 @@ types, the bridge maintains both representations -- basis-free for physics reaso
 matrix-based for computation -- with sorry'd isomorphism theorems connecting them when needed.
 -/
 
+/- PLAIN
+Imagine the same city drawn two ways: one map (left) marks places by landmarks with no fixed grid; the other (right) lays a numbered street grid over everything. They describe the same city, and this file is the **translation guide** between them -- so a hard-won fact proved on the grid map (here, that lumping parts of a system together never conjures information out of nowhere) can be trusted on the landmark map too. For now the guide is built in one direction only (the green arrow); the dashed return, the landmark-side version of that fact, is still being finished in a neighboring file.
+confidence: 70
+breaks: The two-maps image drops the actual quantum content -- density operators, von Neumann entropy, completely-positive channels -- and flattens strong subadditivity (non-negative conditional mutual information) into a slogan about not conjuring information.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="20" width="26" height="40" rx="3" stroke="var(--text2)"/>
+  <circle cx="13" cy="30" r="1.8" stroke="var(--text2)"/>
+  <circle cx="24" cy="38" r="1.8" stroke="var(--text2)"/>
+  <circle cx="16" cy="50" r="2.6" stroke="var(--amber)"/>
+  <rect x="48" y="20" width="26" height="40" rx="3" stroke="var(--text2)"/>
+  <line x1="57" y1="20" x2="57" y2="60" stroke="var(--text2)" stroke-width="1"/>
+  <line x1="66" y1="20" x2="66" y2="60" stroke="var(--text2)" stroke-width="1"/>
+  <line x1="48" y1="33" x2="74" y2="33" stroke="var(--text2)" stroke-width="1"/>
+  <line x1="48" y1="47" x2="74" y2="47" stroke="var(--text2)" stroke-width="1"/>
+  <circle cx="57" cy="33" r="2.8" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="34" y1="28" x2="45" y2="28" stroke="var(--green)" stroke-width="2.2"/>
+  <polyline points="41,25 45,28 41,31" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="46" y1="52" x2="35" y2="52" stroke="var(--amber)" stroke-dasharray="3 2.5"/>
+  <polyline points="39,49 35,52 39,55" stroke="var(--amber)"/>
+</svg>
+-/
+
 /- REFERENCES
 PAPER: Reed & Simon Vol I, Section VI.5
   url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0

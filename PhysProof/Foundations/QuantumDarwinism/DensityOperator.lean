@@ -75,6 +75,24 @@ The implementation leverages Lean-QuantumInfo's MState type for matrix-based ent
 computations while maintaining PhysProof's basis-free DensityOperator for physics.
 -/
 
+/- PLAIN
+A **density operator** is a summary sheet recording everything you could ever predict about a quantum object — including when it is secretly entangled with its surroundings and you can only peek at your own (green) half. **Tracing out** the surroundings is dropping a cover over the hidden half and rewriting the odds for the part you can still see. The **von Neumann entropy** boils the whole summary down to one needle reading of how much you don't know: zero when the state is perfectly sharp, largest when every outcome is equally likely. The file also states **strong subadditivity**, a fairness rule saying the uncertainties of overlapping pieces of a three-part system can't conspire freely.
+confidence: 68
+breaks: The odds-summary-sheet picture is classical probability — it loses quantum interference and coherence and the negative conditional entropy of entangled states, and it hides that strong subadditivity is transferred via a named bridging axiom rather than reproved here.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="20" cy="20" r="6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="26" y1="20" x2="38" y2="20" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="44" cy="20" r="6" stroke="var(--text2)"/>
+  <rect x="37" y="11" width="15" height="18" stroke="var(--amber)"/>
+  <path d="M 10 62 A 14 14 0 0 1 38 62" stroke="var(--text2)"/>
+  <circle cx="24" cy="62" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="24" y1="62" x2="33" y2="53" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="56" cy="56" r="6" stroke="var(--amber)"/>
+  <circle cx="66" cy="56" r="6" stroke="var(--amber)"/>
+  <circle cx="61" cy="63" r="6" stroke="var(--amber)"/>
+</svg>
+-/
+
 import Mathlib
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import Mathlib.Util.AssertNoSorry

@@ -26,6 +26,27 @@ Malament's theorem (1977) -- that causal isomorphism implies conformal isometry 
 provides the mathematical foundation. Together with volume counting, this gives the
 "order + number = geometry" principle that underlies the entire pregeometry program.
 -/
+
+/- PLAIN
+Picture a giant chart that records only which historical events could have influenced which others -- pure before-and-after arrows, with no dates or distances. Causal set theory bets that this bare order skeleton (plus a head-count of events) is enough to rebuild the full smooth shape of spacetime. This file writes down the rulebook for slotting such a chart into a continuous causal space (drawn here as a light cone) so every arrow lines up -- a **faithful embedding**, the green order-chain threading the cone. It also pins up three celebrated claims about that rebuild, but records the hardest ones as labeled IOUs (the amber rings) rather than actually proving them here.
+confidence: 64
+breaks: The cone stands in for a full Lorentzian manifold, and the volume/head-count half of faithfulness is neither drawn nor enforced in the actual definition -- only the order-preserving half is real.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="38" y1="66" x2="16" y2="20" stroke="var(--text2)"/>
+  <line x1="38" y1="66" x2="60" y2="20" stroke="var(--text2)"/>
+  <path d="M16 20 Q38 12 60 20" stroke="var(--text2)"/>
+  <line x1="38" y1="58" x2="35" y2="47" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="35" y1="47" x2="40" y2="36" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="40" y1="36" x2="38" y2="25" stroke="var(--green)" stroke-width="2.4"/>
+  <circle cx="38" cy="58" r="2.8" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="35" cy="47" r="2.8" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="40" cy="36" r="2.8" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="38" cy="25" r="2.8" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="70" cy="26" r="3.4" stroke="var(--amber)"/>
+  <circle cx="70" cy="42" r="3.4" stroke="var(--amber)"/>
+  <circle cx="70" cy="58" r="3.4" stroke="var(--amber)"/>
+</svg>
+-/
 /- REFERENCES
 PAPER: Malament, "The class of continuous timelike curves determines the topology of spacetime", J. Math. Phys. 18 (1977) 1399-1404
   url: https://doi.org/10.1063/1.523436
