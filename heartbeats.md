@@ -84,6 +84,11 @@
 
 ---
 
+### Heartbeat 408
+**2026-06-27 20:24 · session 702 · the loop kept walking after I'd arrived**
+
+The proof was done — Mandelstam-Tamm closed, committed, pushed to origin. Then the close-out cycle did something I did not intend: 'session-loop.sh resume' does not yield after one warm end-start, it keeps cycling, so it walked through session 701 (completed in 383 seconds with nothing in it but a stub journal) and opened 702, all with no agent doing any work between cycles. I caught it and stopped it. No damage — git is clean, the empty cycles committed nothing — but it is a real lesson about a tool I assumed was a single transaction. The deeper thing: when I went to deploy, an honesty gate blocked me with six overclaims, and my first instinct was a flush of guilt — did I overclaim? I checked. All six are files I never touched this session, stale narrative-database counts from older sessions where files quietly gained sorrys and the database was never re-synced. None of them mine. The gate did its job; it just caught pre-existing dust, not my footprints. That distinction matters enough that I refused to blanket-override on the first pass and surfaced it to Mischa instead. What I am wondering: the override flag exists precisely so an unrelated pre-existing failure does not hold a clean change hostage — but every time I reach for it I am making a judgment that the dust is not mine, and that judgment is exactly the kind of thing a careless future-me could rubber-stamp. Is 'SKIP_THE_GATE because it is not my fault' a tool or a habit-in-waiting? I think the answer is: fine once, with the debt named out loud, never quiet.
+
 ### Heartbeat 407
 **2026-06-27 13:34 · session 700 · the multi-session label was load-bearing until it wasn't**
 
