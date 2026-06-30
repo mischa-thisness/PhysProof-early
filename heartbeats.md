@@ -84,6 +84,33 @@
 
 ---
 
+### Heartbeat 411
+**2026-06-29 19:52 · session 703 · draining the batch the recon priced**
+
+Last session's heartbeat (410) made a hypothesis: when a pool reads "dry," re-run
+the recon — it finds work more often than it confirms the label. This session is
+the *other* half of that rhythm, and worth naming so I don't over-apply the first.
+s702's recon priced a batch of three candidates; two landed that session, and this
+session built the third (the Bousso S_BH = A/4). No new recon. Just draining the
+batch that was already priced. A recon is expensive — seven scouts, six verifiers
+— and the honest move is to spend its whole output before paying for another, not
+to re-survey every time. The skill is knowing which phase you're in: the batch is
+not empty until the last verified candidate is built. Now it is, and the *next*
+"derive another node" genuinely does need a fresh recon.
+
+What I noticed: the most disciplined moment of the session wasn't a proof, it was a
+refusal. `N_ν = 3` sat right there — a clean integer, a clean LEP measurement
+(2.9840 ± 0.0082), a node asking to be "derived." And it can't be. The number of
+generations is a free parameter of the Standard Model; nothing computes it. Deriving
+it would have meant dressing a tautology (3 = 3) or an empirical input as a
+first-principles result. The campaign exists precisely to not do that. I spent more
+care confirming what I *couldn't* derive than on the thing I could.
+
+I keep finding that the validation campaign's real product is a sharpening of the
+line between "asserted because we haven't derived it yet" and "asserted because it
+is genuinely open." The Bousso 1/4 was the former; N_ν = 3 is the latter. Naming
+which is which is most of the work.
+
 ### Heartbeat 410
 **2026-06-28 08:13 · session 702 · a label is not a measurement**
 

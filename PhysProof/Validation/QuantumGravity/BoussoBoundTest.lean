@@ -204,6 +204,7 @@ PAPER: Bekenstein, "Black holes and entropy", Phys. Rev. D 7, 2333 (1973)
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.QuantumGravity.BekensteinTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -467,6 +468,36 @@ theorem schwarzschild_exactly_saturates_bousso :
     (schwarzschild_bousso_saturation_ratio.value : ℝ) = 1 := by
   simp [schwarzschild_bousso_saturation_ratio]
 
+/-! ## Asserted → derived: the saturation ratio is the area law, not a literal -/
+
+/-- **Witness-depth upgrade** (witness-depth ladder per `docs/WITNESS-DEPTH.md`).
+    The node's saturation ratio `1` was a hand-typed literal
+    (`schwarzschild_exactly_saturates_bousso` is `simp` on `value := 1`). This
+    theorem grounds it in the genuine Schwarzschild geometry: for any black hole
+    of mass `M ≠ 0`,
+
+    `S_BH / (A/4) = (4πM²) / (16πM² / 4) = (4πM²)/(4πM²) = 1`,
+
+    where `S_BH = bekensteinHawkingEntropy M = 4πM²` and the horizon area
+    `A = schwarzschildHorizonArea M = 4π(2M)² = 16πM²` are *independent*
+    Schwarzschild quantities (entropy law vs. sphere-area-at-`R_s`). Their
+    quotient collapses to `1` only via the Bousso/Bekenstein-Hawking `1/4`
+    coefficient (`bekensteinHawking_eq_area_div_four`); the `M ≠ 0` hypothesis
+    is the genuine domain (a zero-mass "black hole" has no horizon).
+
+    **Honest scope.** This derives the *structural* saturation identity
+    `S_BH = A/4` (the holographic `1/4`) — NOT the empirical Egan–Lineweaver
+    cosmic-entropy / horizon-bound `log10` numbers (the other three nodes of
+    this file), which stay rational-literal benchmarks (a ΛCDM forward model is
+    OPEN). Mirrors `bd_2d_chain_action_matches_derived` (a derived value
+    replacing an asserted one). -/
+theorem schwarzschild_bousso_saturation_ratio_matches_derived (M : ℝ) (hM : M ≠ 0) :
+    (schwarzschild_bousso_saturation_ratio.value : ℝ)
+      = bekensteinHawkingEntropy M / (schwarzschildHorizonArea M / 4) := by
+  rw [schwarzschild_exactly_saturates_bousso, ← bekensteinHawking_eq_area_div_four, div_self]
+  unfold bekensteinHawkingEntropy
+  exact mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero) (pow_ne_zero 2 hM)
+
 /-! ## Type checks -/
 
 #check universe_entropy_egan_lineweaver_log10
@@ -487,6 +518,7 @@ theorem schwarzschild_exactly_saturates_bousso :
 #check schwarzschildBoussoSaturationTest_consistent
 #check bousso_falsifier_universe_entropy
 #check schwarzschild_exactly_saturates_bousso
+#check schwarzschild_bousso_saturation_ratio_matches_derived
 
 /-! ## Long-chain reasoning: 4-measurement witness for Bousso + SMBH dominance -/
 

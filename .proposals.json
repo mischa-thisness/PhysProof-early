@@ -321,9 +321,9 @@
       "level": 2,
       "title": "Wire PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean into the default build (PhysProof.lean)",
       "rationale": "s575 proved the full exponential-orbit isometry \u2016U(s)x\u2016=\u2016x\u2016 (norm_expOrbit_unitary) plus 2 of 3 Stone hypotheses (strong continuity, group identity), non-degeneracy, the (1-1)\u1d4f binomial collapse, and a finite-regime validation \u2014 26 sorry-free lemmas now locked with assert_no_sorry guards. But AnalyticVector is orphaned from PhysProof.lean (hb 259): the default lake build never compiles it, so these theorems are uncounted in headline numbers and their regression guards never fire on the default build. All 26 were verified via the explicit module target (lake-build.sh PhysProof.Analysis.UnboundedOperator.AnalyticVector, 2402 jobs green). Proposal: add the import to PhysProof.lean so the isometry chain counts and is build-guarded. CAVEAT (Mischa decision per hb 259): wiring shifts headline honest counts and the file carries the nelson_analytic_vector_ess_self_adjoint_axiom + other in-progress scaffolding; check its open-sorry contribution before importing. See META/orphaned-modules-audit-2026-05-29.md and the s575 ST-A3 tracker partial note.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-06-30T02:05:09Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-05-31-001",

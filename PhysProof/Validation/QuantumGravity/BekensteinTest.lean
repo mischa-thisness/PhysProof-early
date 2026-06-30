@@ -190,6 +190,27 @@ noncomputable def bekensteinHawkingEntropy (M : ℝ) : ℝ := 4 * Real.pi * M ^ 
     not even light can escape. -/
 noncomputable def schwarzschildRadius (M : ℝ) : ℝ := 2 * M
 
+/-- The **horizon area** of a Schwarzschild black hole of mass `M`: the area
+    of the event-horizon sphere of radius `R_s = 2M`,
+    `A = 4π R_s² = 4π(2M)² = 16π M²` (natural units `G = c = 1`).
+
+    Built from `schwarzschildRadius` so the `A/4 = S_BH` saturation collapse
+    is a genuine geometric identity, not a coincidence of two hand-typed
+    coefficients. Used by `schwarzschild_bousso_saturation_ratio_matches_derived`
+    in `BoussoBoundTest.lean`. -/
+noncomputable def schwarzschildHorizonArea (M : ℝ) : ℝ :=
+  4 * Real.pi * (schwarzschildRadius M) ^ 2
+
+/-- **The holographic 1/4, derived.** A Schwarzschild horizon's area over four
+    equals its Bekenstein-Hawking entropy: `A/4 = 16πM²/4 = 4πM² = S_BH`. The
+    three independent Schwarzschild quantities — sphere area `16πM²`, entropy
+    `4πM²`, and the Bekenstein bound `2π R_s M` (`bekenstein_saturation`) — all
+    collapse to `4πM²`; that coincidence *is* the Bousso/Bekenstein-Hawking
+    coefficient `1/4`. Pure `unfold; ring`. -/
+theorem bekensteinHawking_eq_area_div_four (M : ℝ) :
+    bekensteinHawkingEntropy M = schwarzschildHorizonArea M / 4 := by
+  unfold bekensteinHawkingEntropy schwarzschildHorizonArea schwarzschildRadius; ring
+
 /-! ## Generic reusable lemmas: Bekenstein saturation -/
 
 /-- **Core saturation theorem:** The Bekenstein bound at Schwarzschild radius equals
@@ -361,6 +382,8 @@ theorem bekenstein_falsifies_excess_entropy (T : Prop) (M : ℝ)
 
 #check bekensteinHawkingEntropy
 #check schwarzschildRadius
+#check schwarzschildHorizonArea
+#check bekensteinHawking_eq_area_div_four
 #check bekenstein_saturation
 #check bh_entropy_le_bekenstein
 #check bh_entropy_saturates_bekenstein

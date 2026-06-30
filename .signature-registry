@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-28T08:16:15.271550",
+  "generated": "2026-06-29T20:04:29.825967",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -45958,12 +45958,28 @@
       "line": 191,
       "name": "schwarzschildRadius",
       "kind": "def",
-      "signature": "noncomputable def schwarzschildRadius (M : \u211d) : \u211d := 2 * M /-! ## Generic reusable lemmas: Bekenstein saturation -/ /",
-      "hash": "8573fd3f86d57bb9"
+      "signature": "noncomputable def schwarzschildRadius (M : \u211d) : \u211d := 2 * M /",
+      "hash": "d3de6a7379c0af58"
+    },
+    "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::schwarzschildHorizonArea": {
+      "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+      "line": 201,
+      "name": "schwarzschildHorizonArea",
+      "kind": "def",
+      "signature": "noncomputable def schwarzschildHorizonArea (M : \u211d) : \u211d := 4 * Real.pi * (schwarzschildRadius M) ^ 2 /",
+      "hash": "3190eb4609462530"
+    },
+    "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::bekensteinHawking_eq_area_div_four": {
+      "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+      "line": 210,
+      "name": "bekensteinHawking_eq_area_div_four",
+      "kind": "theorem",
+      "signature": "theorem bekensteinHawking_eq_area_div_four (M : \u211d) : bekensteinHawkingEntropy M = schwarzschildHorizonArea M / 4",
+      "hash": "1a065aded5068e4f"
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::bekenstein_saturation": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 203,
+      "line": 224,
       "name": "bekenstein_saturation",
       "kind": "theorem",
       "signature": "theorem bekenstein_saturation (M : \u211d) : bekensteinBound (2 * M) M = 4 * Real.pi * M ^ 2",
@@ -45971,7 +45987,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::bh_entropy_le_bekenstein": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 215,
+      "line": 236,
       "name": "bh_entropy_le_bekenstein",
       "kind": "theorem",
       "signature": "theorem bh_entropy_le_bekenstein (M : \u211d) : bekensteinHawkingEntropy M \u2264 bekensteinBound (2 * M) M",
@@ -45979,7 +45995,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::bh_entropy_saturates_bekenstein": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 227,
+      "line": 248,
       "name": "bh_entropy_saturates_bekenstein",
       "kind": "theorem",
       "signature": "theorem bh_entropy_saturates_bekenstein (M : \u211d) : bekensteinHawkingEntropy M = bekensteinBound (schwarzschildRadius M) M",
@@ -45987,7 +46003,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::bekensteinHawkingEntropy_nonneg": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 232,
+      "line": 253,
       "name": "bekensteinHawkingEntropy_nonneg",
       "kind": "theorem",
       "signature": "theorem bekensteinHawkingEntropy_nonneg (M : \u211d) : 0 \u2264 bekensteinHawkingEntropy M",
@@ -45995,7 +46011,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::bekensteinHawkingEntropy_pos": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 242,
+      "line": 263,
       "name": "bekensteinHawkingEntropy_pos",
       "kind": "theorem",
       "signature": "theorem bekensteinHawkingEntropy_pos (M : \u211d) (hM : 0 < M) : 0 < bekensteinHawkingEntropy M",
@@ -46003,7 +46019,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::sgrA_mass": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 259,
+      "line": 280,
       "name": "sgrA_mass",
       "kind": "def",
       "signature": "def sgrA_mass : Measurement where experimentName",
@@ -46011,7 +46027,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::m87_mass": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 277,
+      "line": 298,
       "name": "m87_mass",
       "kind": "def",
       "signature": "def m87_mass : Measurement where experimentName",
@@ -46019,7 +46035,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::sgrA_mass_positive": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 291,
+      "line": 312,
       "name": "sgrA_mass_positive",
       "kind": "theorem",
       "signature": "theorem sgrA_mass_positive : (0 : \u211d) < (sgrA_mass.value : \u211d) - sgrA_mass.uncertainty := by simp [sgrA_mass]; norm_num /",
@@ -46027,7 +46043,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::m87_mass_positive": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 296,
+      "line": 317,
       "name": "m87_mass_positive",
       "kind": "theorem",
       "signature": "theorem m87_mass_positive : (0 : \u211d) < (m87_mass.value : \u211d) - m87_mass.uncertainty := by simp [m87_mass]; norm_num /",
@@ -46035,7 +46051,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::sgrA_entropy_saturates": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 304,
+      "line": 325,
       "name": "sgrA_entropy_saturates",
       "kind": "theorem",
       "signature": "theorem sgrA_entropy_saturates : bekensteinHawkingEntropy (sgrA_mass.value : \u211d) = bekensteinBound (schwarzschildRadius (sgrA_mass.value : \u211d)) (sgrA_mass.value : \u211d)",
@@ -46043,7 +46059,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::m87_entropy_saturates": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 314,
+      "line": 335,
       "name": "m87_entropy_saturates",
       "kind": "theorem",
       "signature": "theorem m87_entropy_saturates : bekensteinHawkingEntropy (m87_mass.value : \u211d) = bekensteinBound (schwarzschildRadius (m87_mass.value : \u211d)) (m87_mass.value : \u211d)",
@@ -46051,7 +46067,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::sgrA_bekenstein_pos": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 320,
+      "line": 341,
       "name": "sgrA_bekenstein_pos",
       "kind": "theorem",
       "signature": "theorem sgrA_bekenstein_pos : 0 < bekensteinBound (schwarzschildRadius (sgrA_mass.value : \u211d)) (sgrA_mass.value : \u211d)",
@@ -46059,7 +46075,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::m87_bekenstein_pos": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 326,
+      "line": 347,
       "name": "m87_bekenstein_pos",
       "kind": "theorem",
       "signature": "theorem m87_bekenstein_pos : 0 < bekensteinBound (schwarzschildRadius (m87_mass.value : \u211d)) (m87_mass.value : \u211d)",
@@ -46067,7 +46083,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::bekenstein_falsifies_supersaturation": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 341,
+      "line": 362,
       "name": "bekenstein_falsifies_supersaturation",
       "kind": "theorem",
       "signature": "theorem bekenstein_falsifies_supersaturation (T : Prop) (M : \u211d) (hT : T \u2192 bekensteinBound (schwarzschildRadius M) M < bekensteinHawkingEntropy M) : \u00ac T",
@@ -46075,7 +46091,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::bekenstein_falsifies_excess_entropy": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 353,
+      "line": 374,
       "name": "bekenstein_falsifies_excess_entropy",
       "kind": "theorem",
       "signature": "theorem bekenstein_falsifies_excess_entropy (T : Prop) (M : \u211d) (hT : T \u2192 bekensteinBound (2 * M) M < 4 * Real.pi * M ^ 2) : \u00ac T",
@@ -46083,7 +46099,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::sgrABekensteinTest_consistent": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 400,
+      "line": 423,
       "name": "sgrABekensteinTest_consistent",
       "kind": "theorem",
       "signature": "theorem sgrABekensteinTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -46091,7 +46107,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BekensteinTest.lean::m87_entropy_long_chain_via_saturation": {
       "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
-      "line": 444,
+      "line": 467,
       "name": "m87_entropy_long_chain_via_saturation",
       "kind": "theorem",
       "signature": "theorem m87_entropy_long_chain_via_saturation : bekensteinHawkingEntropy ((m87_mass.value : \u211d) - m87_mass.uncertainty) \u2264 bekensteinHawkingEntropy (m87_mass.value : \u211d)",
@@ -46235,7 +46251,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::universe_entropy_egan_lineweaver_log10": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 225,
+      "line": 226,
       "name": "universe_entropy_egan_lineweaver_log10",
       "kind": "def",
       "signature": "def universe_entropy_egan_lineweaver_log10 : Measurement where experimentName",
@@ -46243,7 +46259,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::cosmic_horizon_bousso_bound_log10": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 241,
+      "line": 242,
       "name": "cosmic_horizon_bousso_bound_log10",
       "kind": "def",
       "signature": "def cosmic_horizon_bousso_bound_log10 : Measurement where experimentName",
@@ -46251,7 +46267,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::smbh_entropy_dominance_fraction": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 256,
+      "line": 257,
       "name": "smbh_entropy_dominance_fraction",
       "kind": "def",
       "signature": "def smbh_entropy_dominance_fraction : Measurement where experimentName",
@@ -46259,7 +46275,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::schwarzschild_bousso_saturation_ratio": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 272,
+      "line": 273,
       "name": "schwarzschild_bousso_saturation_ratio",
       "kind": "def",
       "signature": "def schwarzschild_bousso_saturation_ratio : Measurement where experimentName",
@@ -46267,7 +46283,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::universe_entropy_egan_lineweaver_log10_value": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 286,
+      "line": 287,
       "name": "universe_entropy_egan_lineweaver_log10_value",
       "kind": "theorem",
       "signature": "theorem universe_entropy_egan_lineweaver_log10_value : (universe_entropy_egan_lineweaver_log10.value : \u211d) = 10449 / 100",
@@ -46275,7 +46291,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::cosmic_horizon_bousso_bound_log10_value": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 292,
+      "line": 293,
       "name": "cosmic_horizon_bousso_bound_log10_value",
       "kind": "theorem",
       "signature": "theorem cosmic_horizon_bousso_bound_log10_value : (cosmic_horizon_bousso_bound_log10.value : \u211d) = 12241 / 100",
@@ -46283,7 +46299,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::smbh_entropy_dominance_fraction_value": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 297,
+      "line": 298,
       "name": "smbh_entropy_dominance_fraction_value",
       "kind": "theorem",
       "signature": "theorem smbh_entropy_dominance_fraction_value : (smbh_entropy_dominance_fraction.value : \u211d) = 993 / 1000",
@@ -46291,7 +46307,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::schwarzschild_bousso_saturation_ratio_value": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 302,
+      "line": 303,
       "name": "schwarzschild_bousso_saturation_ratio_value",
       "kind": "theorem",
       "signature": "theorem schwarzschild_bousso_saturation_ratio_value : (schwarzschild_bousso_saturation_ratio.value : \u211d) = 1",
@@ -46299,7 +46315,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::universe_entropy_below_cosmic_horizon_bound": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 317,
+      "line": 318,
       "name": "universe_entropy_below_cosmic_horizon_bound",
       "kind": "theorem",
       "signature": "theorem universe_entropy_below_cosmic_horizon_bound : (universe_entropy_egan_lineweaver_log10.value : \u211d) + (universe_entropy_egan_lineweaver_log10.uncertainty : \u211d) < (cosmic_horizon_bousso_bound_log10.value : \u211d) - (cosmic_horizon_bousso_bound_log10.uncertainty : \u211d)",
@@ -46307,7 +46323,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::bousso_saturation_margin_at_least_17": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 330,
+      "line": 331,
       "name": "bousso_saturation_margin_at_least_17",
       "kind": "theorem",
       "signature": "theorem bousso_saturation_margin_at_least_17 : (cosmic_horizon_bousso_bound_log10.value : \u211d) - (universe_entropy_egan_lineweaver_log10.value : \u211d) \u2265 17",
@@ -46315,7 +46331,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::smbh_dominance_above_point_nine": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 342,
+      "line": 343,
       "name": "smbh_dominance_above_point_nine",
       "kind": "theorem",
       "signature": "theorem smbh_dominance_above_point_nine : (smbh_entropy_dominance_fraction.value : \u211d) > 0.9",
@@ -46323,7 +46339,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::bousso_measurements_nonneg": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 349,
+      "line": 350,
       "name": "bousso_measurements_nonneg",
       "kind": "theorem",
       "signature": "theorem bousso_measurements_nonneg : (0 : \u211d) \u2264 (universe_entropy_egan_lineweaver_log10.value : \u211d) \u2227 (0 : \u211d) \u2264 (cosmic_horizon_bousso_bound_log10.value : \u211d) \u2227 (0 : \u211d) \u2264 (smbh_entropy_dominance_fraction.value : \u211d) \u2227 (0 : \u211d) \u2264 (schwarzschild_bousso_saturation_ratio.value : \u211d)",
@@ -46331,7 +46347,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::universeEntropyEganLineweaverTest_consistent": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 401,
+      "line": 402,
       "name": "universeEntropyEganLineweaverTest_consistent",
       "kind": "theorem",
       "signature": "theorem universeEntropyEganLineweaverTest_consistent : universe_entropy_egan_lineweaver_log10.interval \u2286 Set.Icc 100 125",
@@ -46339,7 +46355,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::cosmicHorizonBoussoBoundTest_consistent": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 411,
+      "line": 412,
       "name": "cosmicHorizonBoussoBoundTest_consistent",
       "kind": "theorem",
       "signature": "theorem cosmicHorizonBoussoBoundTest_consistent : cosmic_horizon_bousso_bound_log10.interval \u2286 Set.Icc 120 125",
@@ -46347,7 +46363,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::smbhEntropyDominanceTest_consistent": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 421,
+      "line": 422,
       "name": "smbhEntropyDominanceTest_consistent",
       "kind": "theorem",
       "signature": "theorem smbhEntropyDominanceTest_consistent : smbh_entropy_dominance_fraction.interval \u2286 Set.Icc (9/10) 1",
@@ -46355,7 +46371,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::schwarzschildBoussoSaturationTest_consistent": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 431,
+      "line": 432,
       "name": "schwarzschildBoussoSaturationTest_consistent",
       "kind": "theorem",
       "signature": "theorem schwarzschildBoussoSaturationTest_consistent : schwarzschild_bousso_saturation_ratio.interval \u2286 Set.Icc 1 1",
@@ -46363,7 +46379,7 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::bousso_falsifier_universe_entropy": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 448,
+      "line": 449,
       "name": "bousso_falsifier_universe_entropy",
       "kind": "theorem",
       "signature": "theorem bousso_falsifier_universe_entropy (T : Prop) (hT : T \u2192 (universe_entropy_egan_lineweaver_log10.value : \u211d) + (universe_entropy_egan_lineweaver_log10.uncertainty : \u211d) > (123 : \u211d)) : \u00ac T",
@@ -46371,15 +46387,23 @@
     },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::schwarzschild_exactly_saturates_bousso": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 466,
+      "line": 467,
       "name": "schwarzschild_exactly_saturates_bousso",
       "kind": "theorem",
       "signature": "theorem schwarzschild_exactly_saturates_bousso : (schwarzschild_bousso_saturation_ratio.value : \u211d) = 1",
       "hash": "522d3543a7c32582"
     },
+    "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::schwarzschild_bousso_saturation_ratio_matches_derived": {
+      "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+      "line": 494,
+      "name": "schwarzschild_bousso_saturation_ratio_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem schwarzschild_bousso_saturation_ratio_matches_derived (M : \u211d) (hM : M \u2260 0) : (schwarzschild_bousso_saturation_ratio.value : \u211d) = bekensteinHawkingEntropy M / (schwarzschildHorizonArea M / 4)",
+      "hash": "b6b1b78057dad2f4"
+    },
     "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean::bousso_long_chain_4_measurement_1sigma_witness": {
       "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
-      "line": 536,
+      "line": 568,
       "name": "bousso_long_chain_4_measurement_1sigma_witness",
       "kind": "theorem",
       "signature": "theorem bousso_long_chain_4_measurement_1sigma_witness : (universe_entropy_egan_lineweaver_log10.value : \u211d) + (universe_entropy_egan_lineweaver_log10.uncertainty : \u211d) < (cosmic_horizon_bousso_bound_log10.value : \u211d) - (cosmic_horizon_bousso_bound_log10.uncertainty : \u211d) \u2227 (smbh_entropy_dominance_fraction.value : \u211d) - (smbh_entropy_dominance_fraction.uncertainty : \u211d) > (98 / 100 : \u211d) \u2227 (schwarzschild_bousso_saturation_ratio.value : \u211d) = 1",

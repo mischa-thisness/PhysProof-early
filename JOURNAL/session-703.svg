@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <radialGradient id="bh703" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="0.72" stop-color="#0a0f1f"/>
+      <stop offset="0.86" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </radialGradient>
+    <linearGradient id="bg703" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#0f1830"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg703)"/>
+
+  <text x="32" y="42" fill="#e6edf6" font-size="21" font-weight="700">Session 703 · the holographic 1/4, derived</text>
+  <text x="32" y="66" fill="#7d8aa5" font-size="13">a Schwarzschild horizon saturates the Bousso bound exactly — and the &#8220;1&#8221; is now the area law, not a literal</text>
+
+  <!-- black hole disk with horizon ring -->
+  <g transform="translate(150,190)">
+    <circle cx="0" cy="0" r="74" fill="url(#bh703)"/>
+    <circle cx="0" cy="0" r="74" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.9"/>
+    <text x="0" y="4" text-anchor="middle" fill="#fde68a" font-size="12">horizon</text>
+    <text x="0" y="20" text-anchor="middle" fill="#fde68a" font-size="12">R&#8347; = 2M</text>
+  </g>
+
+  <!-- the collapse chain -->
+  <g transform="translate(280,120)">
+    <rect width="588" height="150" rx="10" fill="#0e1730" stroke="#10b981" stroke-width="1.5"/>
+    <text x="22" y="38" fill="#93c5fd" font-size="15">area  A = 4&#960; R&#8347;&#178; = 4&#960;(2M)&#178; = <tspan fill="#e6edf6" font-weight="700">16&#960;M&#178;</tspan></text>
+    <text x="22" y="68" fill="#f0abfc" font-size="15">entropy  S&#8331;&#8336; = <tspan fill="#e6edf6" font-weight="700">4&#960;M&#178;</tspan>  (Bekenstein&#8211;Hawking)</text>
+    <line x1="22" y1="82" x2="566" y2="82" stroke="#2b3a5c" stroke-width="1"/>
+    <text x="22" y="110" fill="#34d399" font-size="17" font-weight="700">S&#8331;&#8336; / (A/4) = 4&#960;M&#178; / 4&#960;M&#178; = 1</text>
+    <text x="22" y="134" fill="#5f6f93" font-size="11.5">two independent quantities collapse through the 1/4 &#183; for any M &#8800; 0 &#183; axiom-clean</text>
+  </g>
+
+  <!-- rejected sibling + build badge -->
+  <g transform="translate(280,90)">
+    <circle cx="0" cy="-6" r="4.2" fill="#ef4444"/>
+    <text x="12" y="-2" fill="#fca5a5" font-size="11">rejected: N&#7515; = 3 is a free SM parameter (generation count) &#8212; genuinely OPEN, not derivable</text>
+  </g>
+
+  <text x="868" y="42" text-anchor="end" fill="#10b981" font-size="12" font-weight="700">build 8620 &#10003; &#183; 0 sorrys &#183; 0 axioms</text>
+</svg>

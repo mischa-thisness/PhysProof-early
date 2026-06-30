@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-28T08:16:54-06:00 -->
+<!-- Last updated: 2026-06-29T20:05:10-06:00 -->
 
 ## Current Project State
 
@@ -349,14 +349,13 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       702 sessions
+       703 sessions
 
 ### Next Priority
-- **The next single-session fallback is named, not guessed:** Schwarzschild Bousso
-  saturation `S_BH = A/4` (the recon's runner-up #3) — needs a `schwarzschildHorizonArea`
-  def added to `BekensteinTest.lean` and a cross-module import; genuine area-law
-  content, lower confidence (degenerate `[1,1]` band).
-- **Re-run the recon, not the carry-forward, when the pool reads "dry"** — the F5
-  kinematic-structure idiom is brand new; CKM is its first node, and there may be
-  siblings (PMNS unitarity, mass-shell `ω²=p²+m²` via `onShellEnergy_sq`).
-- …(truncated — see latest journal)
+- **The s702 recon's candidate list is now fully built** (Grover, CKM, Bousso). A
+  genuinely-new single-session node needs a *fresh* recon pass over the suite — the
+  next "derive another node" should start there, not from a stale candidate list.
+- The Egan–Lineweaver cosmic-entropy `log10` nodes in this same file stay literal
+  (a ΛCDM forward model is OPEN); do not try to "derive" those.
+- The genuine multi-session builds are unchanged: Casimir mode-sum, the ML
+  mean-energy QSL, the stat-mech / Lorentzian / loop-engine keystones.
