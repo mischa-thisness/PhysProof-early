@@ -56,7 +56,7 @@ violates a bound, conclude the theory is false.
 
 /- PLAIN
 This file is the **falsifies** rule: a label stuck on the everyday move "you promised the package would fit in the mailbox, it doesn't fit, so your promise was wrong." If a theory swears a measurement will land inside an allowed range (the band drawn on the left) and the measured value with its error bar falls outside it (the reading on the right), the upward inference fires and the theory is stamped false. A worked toy example (a reading of 3, error band 2.9-to-3.1, that can't fit inside the allowed band 0-to-2) walks the whole refutation through start to finish.
-confidence: 88
+confidence: 85
 breaks: The mailbox/package picture nails the contrapositive but glosses that 'fits' means interval containment with a measurement error band, and that the engine is general modus tollens, not this one toy refutation.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="8" y1="46" x2="62" y2="46" stroke="var(--text2)"/>

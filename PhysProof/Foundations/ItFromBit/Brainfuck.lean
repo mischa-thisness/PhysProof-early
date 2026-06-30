@@ -65,7 +65,7 @@ gap detector -> correctness -> It from Bit -> bridge to `HasMassGap`.
 
 /- PLAIN
 This file proves that if you write a recipe out in longhand and then read it back, you get exactly the recipe you started with — no word lost or garbled in the round trip. The "recipe" here is a program in **Brainfuck**, a toy language with only eight possible instructions: the green stack on the left is the program, the page in the middle is its written-out source text, and the guarantee is that printing the program to text and parsing that text back is a perfect there-and-back-again that lands you on the very same program.
-confidence: 88
+confidence: 80
 breaks: The loop shows only the proven print-then-parse direction; it omits the module's small-step semantics and determinism and the un-proved parse-then-print direction.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <rect x="8" y="30" width="16" height="6" rx="1" stroke="var(--green)"/>

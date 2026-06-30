@@ -42,7 +42,7 @@ assert_pure_kernel guarded.
 
 /- PLAIN
 Imagine a four-legged stool where someone insists **every leg is doing real work**. To prove it, you saw off one leg at a time and show the stool tips over each time, so no leg is just decoration. This file builds four such broken stools, each missing exactly one of the **four conditions** for awareness (A1–A4), and demonstrates that you genuinely cannot reconstruct the missing one from the other three — the four-way conjunction is irredundant.
-confidence: 86
+confidence: 82
 breaks: Physical support/load is not the same as logical non-implication, and a tipping stool cannot show that irredundancy is weaker than completeness.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="12" y1="66" x2="72" y2="66" stroke="var(--text2)"/>

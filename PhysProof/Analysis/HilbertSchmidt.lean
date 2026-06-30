@@ -85,7 +85,7 @@ Hilbert space.
 
 /- PLAIN
 Imagine measuring how much a machine shakes by adding up the wobble it produces along one set of perpendicular axes (the upright cross, with a dot marking each axis's contribution) — and then proving you'd get the exact same grand total along any other set of perpendicular axes you rotated to instead (the tilted cross). This file proves that this **total wobble** number for an infinite-dimensional **operator** is genuinely a property of the machine itself (the green ring that holds the same size for both crosses), not of the measuring axes you happened to choose.
-confidence: 85
+confidence: 76
 breaks: The basis-independence theorem actually proved is for finite-dimensional (Fintype) frames; the metaphor omits the file's other genuine results (compactness, square-root factorization, trace class).
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="40" cy="40" r="27" stroke="var(--green)" stroke-width="2.4"/>

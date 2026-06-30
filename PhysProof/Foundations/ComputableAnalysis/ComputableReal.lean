@@ -54,7 +54,7 @@ producing better approximations at each step.
 
 /- PLAIN
 This file builds numbers the way a **good-enough ruler** works: instead of storing the "true" length of something all at once, it keeps a recipe that, on demand, hands you a measurement bracket guaranteed to contain the true value to within one tick — and you can always ask for a finer ruler, so the brackets shrink and close in on the real answer. It then checks the obvious bookkeeping: that adding two such recipes, multiplying them, or flipping their sign still yields an honest recipe whose error you can keep under control.
-confidence: 87
+confidence: 84
 breaks: Shrinking brackets capture the Cauchy rate and the limit, but the arithmetic bookkeeping (add/mul/neg) and the lone noncomputable toReal crossing are only hinted at, not drawn.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="8" y1="62" x2="72" y2="62" stroke="var(--text2)"/>

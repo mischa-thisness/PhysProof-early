@@ -51,7 +51,7 @@ functions, making S(ℝ⁴) the universal test function space for QFT.
 
 /- PLAIN
 Think of Schwartz functions as a collection of perfectly smooth, gently fading bumps — shapes that taper off so quickly toward the edges that they essentially vanish at infinity. This file proves the simplest housekeeping fact about that collection: if you **add** two such fading bumps together, you always get another fading bump back (shown in green), and the addition behaves as tidily as ordinary arithmetic — order doesn't matter, there's a "zero," and every bump has an opposite.
-confidence: 84
+confidence: 74
 breaks: The drawing shows only closure under addition; it omits the defining faster-than-any-polynomial decay of all derivatives, and the file's actual central result is density in Lp, not the additive-group fact pictured.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="4" y1="44" x2="22" y2="44" stroke="var(--text2)"/>

@@ -61,7 +61,7 @@ rational-arithmetic predictions that a BF program can output.
 
 /- PLAIN
 Imagine writing down not just your best guess for a measurement (the **center tick**) but also a guaranteed **margin** — a bracket you promise the true value sits inside, wherever exactly it falls (the dot). This file proves the bookkeeping rules for how those margins grow when you scale or multiply measurements, so a combined answer's margin (the wider bracket below) is never an underestimate. Those rules are proven correct, so a computer can trust them.
-confidence: 87
+confidence: 83
 breaks: The drawing shows margins combining generically; it doesn't distinguish add (r1+r2) from scale-by-|q| from the interval-product bound, nor depict the true value being noncomputable.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="16" y1="26" x2="60" y2="26" stroke="var(--green)" stroke-width="2.4"/>

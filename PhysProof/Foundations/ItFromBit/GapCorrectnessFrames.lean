@@ -32,7 +32,7 @@ loop as a black box setting cell 10 on nonzero input.
 
 /- PLAIN
 Imagine checking that a tiny robot moving along a row of numbered boxes only ever changes the box it's standing on, never reaching over to disturb its neighbors — so after it finishes, you know the boxes it never stepped on still hold exactly what they started with. This file proves that **frame condition** for one pass of a small text-processing program, both by reasoning about each move and by exhaustively re-running it at every possible value to confirm the untouched boxes really stayed put.
-confidence: 88
+confidence: 85
 breaks: The two amber dots stand in for the indirect 0-and-255 argument: distant cells are inferred never-visited because they survive both extremes, not from literally watching every step.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <rect x="8" y="42" width="11" height="13" stroke="var(--green)"/>

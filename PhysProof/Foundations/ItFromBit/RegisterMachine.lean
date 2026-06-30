@@ -53,7 +53,7 @@ This file defines a [register machine](https://en.wikipedia.org/wiki/Register_ma
 
 /- PLAIN
 This file builds a toy computer out of pure math: a fixed list of instructions (the rulebook, with a pointer marking the step now running) plus a row of numbered boxes that each hold a whole number, where "computing" just means following the instructions to add, subtract, and move numbers between boxes. It's like writing down the exact rulebook for an **idealized adding machine** so precisely that a proof-checker can confirm, step by step, that the active instruction does exactly what the rules say to the box it touches.
-confidence: 86
+confidence: 83
 breaks: Shows straight-line incrementing; hides the fuel bound and the conditional decrement-or-branch control flow that actually makes the machine Turing-complete.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <rect x="24" y="8" width="32" height="26" rx="2" stroke="var(--text2)"/>

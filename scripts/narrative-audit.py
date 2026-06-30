@@ -56,7 +56,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lean_comments import strip_comments_and_strings  # noqa: E402
 
 NUM_WORDS = {
-    "zero": 0, "no": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+    "zero": 0, "no": 0, "single": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
     "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
 }
 _NUM_ALT = r"\d+|" + "|".join(k for k in NUM_WORDS if k != "no")
@@ -66,8 +66,11 @@ _NUM_ALT = r"\d+|" + "|".join(k for k in NUM_WORDS if k != "no")
 # three sorrys" bind "three" to "sorrys" (the "zero…sorr" path has 3 intervening
 # words and is rejected) rather than the nearest-leftmost number. `\baxioms?\b`
 # (not bare "axiom") excludes "axiomatic" / "axiomatized" prose.
-_SORRY_N = re.compile(rf"\b({_NUM_ALT})\s+(?:[\w'\-]+\s+){{0,2}}?sorr(?:y|ies|ys)\b", re.I)
-_AXIOM_N = re.compile(rf"\b({_NUM_ALT})\s+(?:[\w'\-]+\s+){{0,2}}?axioms?\b", re.I)
+_SORRY_N = re.compile(rf"\b({_NUM_ALT})\s+(?:[\w'\-]+\s+){{0,2}}?[`'\"*_]?sorr(?:y|ies|ys)\b", re.I)
+_AXIOM_N = re.compile(rf"\b({_NUM_ALT})\s+(?:[\w'\-]+\s+){{0,2}}?[`'\"*_]?axioms?\b", re.I)
+# (optional ``[`'"*_]?`` before the target word: lets the count bind through
+# markdown/code punctuation — "three `sorry`s", "two **axioms**" — so the real
+# count is read instead of falling through to a zero-phrase, 2026-06-29.)
 # Zero-ish phrasings without a leading number word.
 # "axiom-clean"/"sorry-clean" are the project's OWN preferred phrasing for a
 # zero-local-axiom / zero-sorry file (4+ live narratives use "axiom-clean"). They
@@ -134,6 +137,12 @@ def _excluded(narr: str, m: "re.Match", kind: str) -> bool:
         if wb and wb.group(1) in _DOMAIN_WORDS:
             return True
         if re.match(r"\s+[A-Z0-9]", narr[m.end():m.end() + 5]):  # "axioms W0-W7"
+            return True
+        # "satisfying/obeying/defining N axioms" = the mathematical defining
+        # CONDITIONS of a structure (e.g. a connection form's two axioms), not
+        # local `axiom` declarations. You satisfy a math axiom; you don't satisfy
+        # a Lean `axiom` decl. (2026-06-29)
+        if re.search(r"\b(satisf|obey|defin|fulfil|impos)\w*\s+(?:[\w'\-]+\s+){0,3}?$", pre):
             return True
     return False
 
