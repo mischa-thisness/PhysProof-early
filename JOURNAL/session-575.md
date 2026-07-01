@@ -84,10 +84,8 @@ Literature references for proved theorems (fill manually with WebSearch):
 - Completed the mechanical-honesty trio: `assert_no_sorry` (body→`sorryAx`) · `assert_not_axiom` (body→named axiom, s573) · `assert_not_vacuous` (statement→`True`
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session proved that quantum time-evolution is a rigid turn, never a stretch: as the state vector e^{isT}x sweeps forward in time, its length stays exactly fixed, like a clock's hand swinging around the dial without ever growing or shrinking. The proof multiplies the exponential's infinite power series out into a grid of cross-terms and shows that every term which would lengthen the vector is exactly matched by a partner that shortens it (a binomial cancellation), so only the original length survives. The rest of the session pressed tamper-proof seals onto dozens of already-finished proofs, so nobody can later quietly swap a completed box for an unfinished one.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

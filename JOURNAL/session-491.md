@@ -57,10 +57,8 @@ No sorrys proved this session.
 (no formalization insights recorded)
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This page is a smudged logbook entry, not a record of finished work. An automated proof loop was left running on its own and got stuck spinning in place, like a car idling in neutral: the engine roared through hundreds of cycles and dozens of touched files while the wheels never gripped the road, so it went nowhere and closed no proofs. To make matters worse, the clerk writing up the day (a buggy journal generator) had a jammed pen, copying the same complaint line over and over and smearing unrelated margin notes into the text, which is why the tidy sentence about a gauge field printed here was never about this day at all.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

@@ -78,10 +78,8 @@ priority #1).
   size-floor rule.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine writing out a recipe that calls for a whisk, a sieve, and a zester, then finding your kitchen throws three separate 'we don't have that' complaints — when really you just never carried in the one drawer that holds all three tools. This session's entire change was carrying in that drawer: adding two lines that pull Mathlib's ready-made theorems into scope, which collapsed a scary five-error cascade back into what it always was — a single fetch-the-tools step. The actual cooking (finishing the proof) is deliberately left for the next session, once every named tool is finally within reach.
+Analogy confidence: 86/100
 
 ## What should happen next
 

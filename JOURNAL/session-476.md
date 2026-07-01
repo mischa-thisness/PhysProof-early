@@ -59,10 +59,9 @@ No sorrys proved this session.
 
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
+This was a housekeeping session that logged the running tally of finished proofs ticking up by three rather than proving anything new itself. The one piece of real mathematics it recorded landing is the Courant-Fischer eigenvalue bound: picture a set of measuring rods of different lengths (a system's energy levels), and a fixed procedure that, for each chosen bundle of rods, reports the longest one and then picks the bundle that keeps that longest rod as short as possible. This result certifies the length that procedure hands back can never exceed the single longest rod in the whole set, so the top energy level is a guaranteed ceiling.
 Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Breaks down where: The session is a mostly-empty auto-generated log that proved nothing new; this metaphor faithfully captures only the one Courant-Fischer bound it tallied, not the session as a whole.
 
 ## How this connects to the mass gap
 

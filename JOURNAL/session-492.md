@@ -57,10 +57,8 @@ No sorrys proved this session.
 - meta-review detected 1 drift finding(s) — see /tmp/meta-review-close.log
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Like a photocopier that jammed mid-run and spat out smeared pages: this session's automatic write-up got scrambled, printing the same complaint line over and over and letting stray celebration-sticker graphics bleed into the text. No new result was proved or locked in that day; the page is kept in the binder only so the numbering stays unbroken, while the real record of the day's automated tinkering lives in the raw logbook and the commit history.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

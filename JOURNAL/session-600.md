@@ -55,10 +55,8 @@ explicit-`T` / `def`-vs-`rw` elaboration.
   operator the spectrum is the closure of the multiplier's range.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the operator's spectrum as a plot of land whose fence is sealed all the way around, so it owns every point on its own boundary (that is the spectrum being a closed set). You already know a scatter of survey stakes standing inside the plot (the eigenvalues, all provably in the spectrum). Because the fence is sealed, wherever those stakes crowd toward a spot, that limiting spot must lie inside the plot too, so the entire filled-in cluster of stakes (their closure) is contained in the land. This session pins down only the 'the plot is at least this big' direction; showing the plot is exactly the filled-in stakes and nothing more is the harder remaining half.
+Analogy confidence: 82/100
 
 ## How this connects to the bigger picture
 

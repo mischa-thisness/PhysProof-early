@@ -57,10 +57,8 @@ No sorrys proved this session.
 - meta-review detected 1 drift finding(s) — see /tmp/meta-review-close.log
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This page is like a smeared carbon-copy receipt that the office kept only so the receipt numbers stay in order: the printer jammed, so scraps of earlier receipts bled across it and nothing legible about an actual purchase remains. No proof was rung up that session, and the talk of a 'gauge field' twisting around a loop is just smudge dragged in from another page's ink, not anything this slip really recorded. The true log of what happened those hours lives in the activity ledger and the commit history, not on this ruined stub.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

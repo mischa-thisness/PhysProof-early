@@ -211,10 +211,8 @@ telling the kernel it lives inside an associative algebra. Choosing the
 representation is choosing how much the proof has to compute.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session takes eight specific building blocks (the Gell-Mann matrices) that encode the symmetry behind the strong nuclear force and rebuilds them out of plain 3-by-3 grids of numbers. Every triple of blocks has to obey a consistency law; checking it on the old symbolic description meant grinding through thousands of separate cases by hand, but once the blocks are made of number grids the law comes for free, because the ordinary rule for multiplying grids already guarantees it. It is like discovering that a set of hand-carved parts you had been laboriously testing for fit are actually standard interlocking bricks: the snap-together guarantee is baked into the material, so you stop re-checking it piece by piece.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

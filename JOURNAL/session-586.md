@@ -33,10 +33,9 @@ No sorrys proved this session.
 (no formalization insights recorded)
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was an automated night-shift stock-take, not a build session: no proof was finished, so nothing new was actually constructed. The clerk just walked the shelves of unfinished jobs and re-tagged the biggest one out front — threading a path up onto a twisting spool so it rides along without ever slipping sideways (the horizontal lift of a connection that the session flagged as the next thing to attempt).
+Analogy confidence: 37/100
+Breaks down where: The session completed zero proofs, so the twisting-spool picture describes an unfinished target that was merely re-listed, not any math the session actually formalized.
 
 ## How this connects to the mass gap
 

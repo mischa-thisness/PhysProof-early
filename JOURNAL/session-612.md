@@ -163,10 +163,8 @@ Track B is, to our knowledge, the first machine-checked `σ(M_φ) = essRange φ`
   theorem statement (silence vs denial), Track B in the invariant (essential range vs range-closure).
 
 ## In plain language
-In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session ran two unrelated jobs under one number. Track B is like a tinted window whose shade varies from spot to spot: shining light through it simply multiplies each ray by the local tint, and the tints you can never 'divide back out' turn out to be exactly the ones that cover a real patch of glass -- a scratch-thin fleck of some rare color doesn't count. That set of stuck tints is the operator's spectrum, and here it forms one solid band of values, which is the shape a mass gap needs (a floor, a gap, then a continuum). Track A stress-tested the project's four-part 'awareness' checklist like a four-legged stool: each leg was shown to be load-bearing by kicking it out and watching the stool wobble (no condition is redundant), and a miscalibrated gauge in the fourth leg -- a self-test tuned so strict that nothing real could ever pass -- was caught and re-set against real physics measurements.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

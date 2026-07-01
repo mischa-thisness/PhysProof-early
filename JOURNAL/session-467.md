@@ -216,10 +216,8 @@ The trio of Cartan-direction signatures is now algebraically complete:
   robust without per-case dispatch.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a three-spoked Mercedes emblem laid flat, with a pair of little paddles clipped to each of the three evenly-spaced spokes. Two master dials at the hub can be turned, and this session works out exactly how far each dial swivels every pair of paddles — some pairs a full click, others a half-click or one-and-a-half. Crucially, when you fold each pair of paddles into each other, the result always points straight back down that pair's own spoke, and the three spokes come out evenly spaced a third of a turn apart — the eightfold-way star made exact. A final check confirms the two hub dials never fight each other: turning one and then the other lands you in the same place as doing it in reverse.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

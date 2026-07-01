@@ -92,10 +92,8 @@ project's habit of one-lemma-per-identity makes a large arc like this legible
 and re-checkable rather than a single opaque mega-proof.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session checks that one particular way of running a quantum system's clock forward — evolving each state by exp(tH) — never stretches or shrinks it, the way turning a rigid sculpture on a turntable moves every point yet changes no distance between them. Because you can't grab the whole motion at once, it is built from an endless series of small building blocks (the terms Hⁿx/n!, like the slices of a Taylor expansion), and the work is a long itemized ledger of pairwise identities proving that every cross-term between slices tallies up so the total length coming out exactly equals the length going in. Each line of that ledger is proved as its own tiny lemma and stacked upward, keeping the whole rigidity check auditable instead of collapsing it into one opaque calculation.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

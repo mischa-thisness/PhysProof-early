@@ -121,10 +121,8 @@ Stored in `.wheeler-research.json`.
   would be the exact fraud the honest-count framework exists to prevent.
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture 48 slogans claiming 'the universe is a computer' laid out on a jeweler's appraisal bench. For each one this session decides what it really is: it machines a genuine working gear that provably turns (16 slogans earn real theorems — for instance 'a machine with only finitely many settings must eventually loop back to a setting it already held,' the way a clock with a fixed number of positions has to come back around), reuses a gear already cut in an earlier drawer (9), mounts an honest empty display case that names what it would hold but has no mechanism yet (12), or tags it 'decoration only, no gear here' rather than gluing in a fake one (11). The whole point is the appraiser's refusal to stamp a working-gear certificate on a piece that is really just a poem.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

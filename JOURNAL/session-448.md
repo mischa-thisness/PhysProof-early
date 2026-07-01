@@ -130,10 +130,8 @@ References cited in the chains:
   de Picciotto et al. (Nature 389, 162, 1997).
 
 ## In plain language
-In everyday terms: no local hidden-variable theory can reproduce quantum correlations. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a wall of lab-measurement tags (each a number with an error bar) and a master rulebook of already-proven laws. Before this session most tags carried only a penciled promise "agrees with the book" but no actual thread tying them to a specific page. The session forged six real chains — each a short run of named links — clipping a measured number, step by labeled step, to a named rule in the rulebook, and instead of just saying "agrees" each chain reports the exact clearance: this reading sits a fixed amount above a forbidden limit, or this whole error-bar interval nests snugly inside that one. The same clip-and-measure recipe is repeated across six different shelves of the lab (Bell, black-hole entropy, information engines, quantum-gravity area gaps, black-hole shadows, fractional charge).
+Analogy confidence: 80/100
 
 ## Open questions
 

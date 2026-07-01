@@ -68,10 +68,8 @@ Nelson Step-2 general-`t` derivative).
 - **Inline minimal-instance construction sometimes closes witness-depth gaps directly.** The `state_to_measurement` companion closed via a 12-line `PhysicalAwareSystem` literal — no axiom, no sorry. Worth testing whether other companions admit similar minimal witnesses.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a workshop whose master checklist is supposed to say which cabinets are truly finished versus which are only standing because a temporary brace is propping them up. This session did three tidy-up jobs. It recalibrated an over-sensitive smoke alarm that kept shrieking whenever it merely spotted the word 'sorry' printed on a nearby label instead of actual smoke, taking its false alarms from five down to zero. It stuck an honest 'still unfinished' tag on eleven cabinets that had been signed off while a hidden brace held them upright, so the checklist stops overstating how much real work is done. And it genuinely finished one cabinet for real by assembling a small working example rather than leaving a placeholder.
+Analogy confidence: 83/100
 
 ## What should happen next
 

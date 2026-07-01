@@ -222,10 +222,8 @@ rate on first dispatch.
   `docs/PROOF-PATTERNS.md` (TODO).
 
 ## In plain language
-In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session ran like a furniture workshop that split one big job across seven craftspeople in seven separate rooms at once, then reassembled the parts on a shared bench. Two of the parts are genuinely new: one measures the exact lengths and right-angles between the axes of a symmetry crystal (the Killing form — one axis comes out three times as long as another, and two axes sit perfectly square), and the other computes the first real, non-zero twist a Yang-Mills field can carry, where every earlier stand-in part always read flat zero. The rest of the day was honest labeling — pinning small 'not-fully-built-yet' tags on pieces that only look finished. At reassembly one piece didn't quite seat and had to be filed down to fit (a type mismatch that only showed up once the whole cabinet was clamped together).
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

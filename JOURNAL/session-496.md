@@ -57,10 +57,8 @@ No sorrys proved this session.
 (no formalization insights recorded)
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This entry records no physics at all — it is a corrupt stub left behind when the journal-writing script jammed in a loop. Picture an answering machine that recorded its own "tape full" warning beep, then on the next pass recorded that beep on top of itself, and again, and again, until the whole tape is nothing but the machine complaining about itself and none of the day's real calls survive. That is literally this file: ten identical "journal below standard" complaints stacked on top of each other, with the session's actual work lost to the bug instead of written down.
+Analogy confidence: 70/100
 
 ## How this connects to the mass gap
 

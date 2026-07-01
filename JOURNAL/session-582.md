@@ -90,10 +90,8 @@ construction and TightBinding already proved Hermiticity. The *stated* next targ
   `exists_global_isometry` carries it, and it is genuinely used — no unused-binder lint).
 
 ## In plain language
-In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a row of atoms on a lattice, with a table listing how strongly each neighboring pair is linked; because that table is perfectly balanced (the link from A to B mirrors the link from B to A), feeding it into the time-evolution crank turns the whole pattern of electron amplitudes like a rigid rotation of a globe — the arrangement shifts and mixes, but no distance between states is ever stretched or squashed. This session builds the first such crank driven by a genuinely rich lattice sounding many distinct tones at once, rather than a do-nothing or single-note one, proving the general rotation machinery fires on a real physical model.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

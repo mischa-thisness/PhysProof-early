@@ -209,10 +209,8 @@ not a single big proof but an infrastructure brick whose downstream
 applications scale linearly.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session works from a fixed rulebook for eight building blocks — the algebra behind quantum chromodynamics — that says, for any two blocks you combine, exactly which block or blend comes back out. Most of the hour verifies particular entries of that rulebook by hand and then proves that three of the eight blocks form a self-contained set: combine any two of the three and you never get a block from outside the trio, like a small drawer of magnets whose pieces only ever click onto other pieces from the same drawer (that self-contained trio is the up-down-quark symmetry sitting inside the larger theory). A separate check simply tallies the blocks and confirms there are exactly eight, matching the eight gluons physicists count in experiments.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

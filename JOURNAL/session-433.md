@@ -110,10 +110,8 @@ No new external citations. Internal references:
 - Mathlib's `tsum_zero`, `smul_zero`, `simp` machinery.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a cupboard where an earlier proof only promised, in passing, 'somewhere in here sits an empty jar.' This session takes that empty jar out, prints a label on it, and stands it on its own shelf so any later recipe can grab it by name instead of rummaging through the old proof. It then records the obvious companion fact: leave the empty jar on the stove for any length of time and it stays empty — start with nothing, let it evolve forward, and you still have nothing.
+Analogy confidence: 74/100
 
 ## Open questions
 

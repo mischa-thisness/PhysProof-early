@@ -78,10 +78,8 @@ while leaving the documents inaccurate.
   `docs/LAND-CRITERIA.md`).
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of the placards posted around a museum, each printed with "247 artifacts on display." After a few new pieces quietly entered the collection last week, those signs no longer match the real inventory. This session was the docent walking the halls with the master inventory list, spotting the seven placards whose numbers had drifted, and correcting each one so every sign again agrees with what is actually in the cases. No new artifacts were acquired this trip — only the labels were re-synced to the truth.
+Analogy confidence: 90/100
 
 ## Open questions
 

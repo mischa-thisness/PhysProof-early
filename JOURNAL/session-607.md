@@ -87,10 +87,8 @@ mechanical (lemma namespace, `starRingEnd_apply`, `CompleteSpace`, coercion-norm
   ([spectral theorem](https://en.wikipedia.org/wiki/Spectral_theorem)).
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a graphic-equalizer board where each channel is scaled by its own dial — that is the diagonal operator. Taking the operator's mathematical mirror image (the adjoint) hands back the exact same board, except every dial's number is replaced by its reflection across the real axis (the complex conjugate). The board matches its own mirror image precisely when every dial is set to a plain real number with no imaginary twist — and only then are all the values you can read off the board (its spectrum) ordinary real numbers, which is the fingerprint of a genuine physical measurement.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

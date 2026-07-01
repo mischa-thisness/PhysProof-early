@@ -82,10 +82,8 @@ deferred rather than rushed into a half-finished sorry.
   [Normal operator, Wikipedia](https://en.wikipedia.org/wiki/Normal_operator).
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a graphic equalizer on a stereo. A sound wave doesn't arrive pre-sorted into frequency bands, but the equalizer first splits it into separate channels, lets you turn each channel's own volume knob by its own amount, then reassembles the result. This session builds exactly that operation for an abstract space of vectors: a chosen orthonormal basis is the equalizer that splits any vector into coordinates, each coordinate is scaled by its own factor, and the pieces are recombined. Because the split-and-reassemble step preserves total energy (it is length-preserving), the guarantee 'no single knob is turned past M-fold' automatically caps the whole operation's gain at M — the size limit is carried across for free.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 

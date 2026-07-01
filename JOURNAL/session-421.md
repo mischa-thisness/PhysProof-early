@@ -114,10 +114,8 @@ records both for future reference.
   generalization.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture an invisible landscape of hills (positive) and pits (negative) spread over a field — a signed measure. A ReLU ramp is a tilted straightedge dropped onto that field: it ignores everything on the low side of its edge line and, past the edge, weighs the ground more heavily the farther out you go. The discriminatory property this session records says that if you try every possible tilt and position of the straightedge and every single one totals exactly zero, then the landscape must have been perfectly flat all along — the ramps together can never miss a real bump. The session writes this down as a named, citation-backed assumption (not yet a full proof) that later plugs into 'neural nets can approximate any smooth shape', and checks two easy facts: the ramp's reading changes smoothly as you slide the point you weigh, and at the origin it just reads the ramp's own offset.
+Analogy confidence: 85/100
 
 ## Open questions
 

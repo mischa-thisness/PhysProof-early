@@ -159,10 +159,8 @@ No new citations. Internal references:
   (the field signatures we matched).
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Earlier sessions had verified three rules about a special collection of vectors: that the zero vector belongs, that adding two members yields another member, and that rescaling a member yields a member. This session staples those three inspection slips into a single official "this is a subspace" certificate, so downstream proofs can hand the whole collection around as one certified unit instead of re-checking each rule every time they use it. The one fiddly moment was getting the rescaling slip to fit the certificate's standard form, which needed a small rewording of how the rule was stated.
+Analogy confidence: 80/100
 
 ## Open questions
 

@@ -81,10 +81,8 @@ operator's explicit entire vectors sidestep the spectral-theorem circularity ent
   finite support ⟹ `Memℓp.of_exponent_ge` lands the scaled vector back in `lp 2`.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Before hauling gear up an unclimbed cliff, this session sent two scouts ahead to draw the exact route instead of starting the climb tired at dusk. They checked that every handhold really exists by matching each move to a page in the standard climbing guide (each construction step to a specific Mathlib lemma at file:line), discovered that the overhang everyone had dreaded is already spanned by an existing bridge (the feared "finite combinations dense in the space" step is solved off-the-shelf), and pinned down that the single genuinely hard stretch lies elsewhere (bounding how fast the operator can stretch a vector under repeated application). Nobody climbed today; the whole deliverable is the drawn map, handed to a fresh team so they can make the ascent cleanly.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

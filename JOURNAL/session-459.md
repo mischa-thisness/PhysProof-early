@@ -96,10 +96,8 @@ bridge (define the eight generators as 3×3 matrices, inherit Jacobi from the
 matrix commutator), a multi-iteration construction noted for later.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The rules for combining su(3)'s eight generators (the gluons of the strong force) live in a big combination chart of numbers. This session checked, exhaustively and by hand, that the chart is internally consistent: take any three generators, combine them the three cyclic ways around, and the leftover pieces must cancel to exactly zero — the balance condition (Jacobi) that certifies the chart is a genuine algebra and not an arbitrary table. The main win was speed of lookup: instead of a phone book where every consultation meant flipping through a 27-entry nested list, they added tabbed dividers keyed on the first index so each of the thousands of lookups took a couple of flips — a roughly fivefold speedup that was the difference between the check finishing and running out of time.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

@@ -123,10 +123,8 @@ No new external citations. Internal references:
 - `AnalyticVector.lean` iters 2-5 (predecessor work).
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Two teams had each stuck their own label on the exact same shelf — one written in the official catalog format, the other a hand-scribbled tag — both meaning 'these vectors fill the whole space.' This session stapled a slip certifying that the two labels point to the identical shelf; it costs nothing to certify because they were always the same shelf, so future clerks can quote whichever label their paperwork happens to use. It also updated the building's directory to record where that shelf sits and which boxes still need to be filed there.
+Analogy confidence: 80/100
 
 ## Open questions
 

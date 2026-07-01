@@ -108,10 +108,8 @@ sorry closure).
   the operator.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the time-evolution operator as a machine that slowly turns a whole bundle of arrows as the clock ticks. This session proves the machine is perfectly rigid on a well-behaved family of arrows: it swivels each one without ever stretching or shrinking it, so every arrow keeps its exact length. It then stamps that length-preserving guarantee onto the machine as a certified, snap-on part, the exact component a later step needs to bolt the machine onto the full space of arrows and realize genuine unitary time evolution.
+Analogy confidence: 78/100
 
 ## How this connects to the mass gap
 

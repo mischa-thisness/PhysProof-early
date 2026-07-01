@@ -57,10 +57,9 @@ No sorrys proved this session.
 (no formalization insights recorded)
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a page in a workshop's bound logbook that a jammed copier smeared: ink from neighboring pages bled across it, leaving half-sentences and stray diagrams that belong to no single day's work. Rather than tear it out and renumber the whole binder, the shop stamped it 'damaged, see the master ledger' and left it in place. This journal is that smeared page, an auto-generated stub from a stretch when the journal-writing tool itself was broken, so the gauge-theory phrasing in it is bleed-through and not a record of anything this session actually did (which was no new proofs); the true log lives in the activity file and the commit history.
+Analogy confidence: 58/100
+Breaks down where: It describes the file's corrupt-stub status, not a physics result: this session recorded no real mathematics, so there is nothing substantive for a metaphor to preserve.
 
 ## How this connects to the mass gap
 

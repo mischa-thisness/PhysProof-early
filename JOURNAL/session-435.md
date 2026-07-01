@@ -119,10 +119,8 @@ Iter-3 was a 5-line corollary using the shift def.
   helper extracted made the proof land cleanly.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture an infinite stack of ever-thinner coins whose combined height stays finite as long as you build inside a marked safe zone. This session proves that if you lift off the bottom coin and slide every remaining coin down one slot, the reindexed stack still has a finite height — as long as you stay within half of the original safe zone — and it packages that shifted stack as a reusable object in its own right. That peel-and-shift is exactly the move for measuring how fast the total height changes as you slide along (the derivative), which is the piece the project needs to turn this orbit into a steady clock — a one-parameter group — on the road to self-adjointness of the Yang-Mills Hamiltonian.
+Analogy confidence: 72/100
 
 ## How this connects to the mass gap
 

@@ -118,10 +118,8 @@ No new external citations. Internal references:
 - Mathlib's `HasSum.add`, `HasSum.tsum_eq`, `smul_add`.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture two separate audio tracks and one echo effect you dial in with a knob t. This session proved that mixing the two tracks together and then running the echo produces exactly the same output as running the echo on each track by itself and then mixing the results — the effect distributes cleanly over the mix. The one caveat, matching the math's "t inside both radii of convergence," is that the knob has to stay within each track's safe range for the guarantee to hold.
+Analogy confidence: 80/100
 
 ## Open questions
 

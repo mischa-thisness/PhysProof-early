@@ -63,10 +63,9 @@ No sorrys proved this session.
 
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a photocopier that jammed mid-run and printed several different sheets on top of one another: the cover page shows the wrong session number, sticky-note complaints about earlier pages are stamped over the text, and strips of decorative letterhead have smeared across the paragraphs. Nobody actually did new bench work while the copier spun — it just kept spitting out blank, near-identical cycle sheets — so this page is filed only to keep the numbering unbroken, with the true record kept in a separate logbook.
+Analogy confidence: 50/100
+Breaks down where: There is no genuine formalization work here to picture — the file is a flagged corrupt auto-generated stub from the empty-autopilot-cycle period, so the metaphor describes the broken artifact rather than any real math or physics.
 
 ## How this connects to the mass gap
 

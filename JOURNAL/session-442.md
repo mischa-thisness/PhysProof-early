@@ -79,10 +79,8 @@ The 3 remaining attackable sorrys:
   CausalSet → LorentzianManifold infrastructure.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a tall stack of shelves where each shelf adds a smaller and smaller amount to a grand total, and how much each shelf contributes is scaled by how far you have turned a dial. This session proves that to find how fast the total changes as you nudge the dial, you may take the slope of each shelf one at a time and add those slopes back up — and the resulting stack of slopes is exactly the original shelves shifted down by one, each moved to where its neighbor used to sit. That shortcut is only legal because the shelf contributions shrink fast enough (and the dial stays within a safe range), so the never-ending stack behaves as tidily as a finite one.
+Analogy confidence: 80/100
 
 ## What should happen next
 

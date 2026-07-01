@@ -107,10 +107,8 @@ proof of the hard iso-uniqueness claim, which remains open (see below).
   without categorical machinery.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+An auditor works through a stack of "job done" stamps and finds one printed on a blank page: it certifies that "some rearrangement exists" without naming any, so it looks official but proves nothing. The auditor tears it up and replaces it with a real, small certificate — since two parts were each cut to match the same master template, they must match each other. A second, far bigger job gets an honest "can't be finished yet, we're missing the right tool" tag instead of a forged completion stamp. Almost nothing moved on the finished counter, but two fake certificates were kept out of the record.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

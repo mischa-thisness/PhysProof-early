@@ -306,10 +306,8 @@ against established machinery.
   corollary: check whether the file already has a stronger version.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The exponential 'orbit' of an analytic vector is an infinite sum of ever-shrinking terms, like a tower built from stacked layers each thinner than the one below (the tⁿ/n! contributions). This session laid the bookkeeping around that tower: reading it starting from the k-th layer up is itself a valid tower whose layers are the original ones from position k onward, but with a 'stable zone' half as wide at each step up (radius r/2ᵏ); its actual height never exceeds the summed thicknesses of the individual layers; and stopping after only N layers lands arbitrarily close to the full height, with the leftover top shrinking to nothing. These are the reusable pieces the later closability proof stacks together, not the finished tower itself.
+Analogy confidence: 78/100
 
 ## How this connects to the mass gap
 

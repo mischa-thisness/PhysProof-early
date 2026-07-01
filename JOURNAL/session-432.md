@@ -136,10 +136,8 @@ No new external citations. Internal references:
   `norm_pow`, `RCLike.norm_natCast`.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a walk stitched together from infinitely many little steps, each pointing in its own direction. This session proves the plain fact that the straight-line distance from where you started to where you finish can never be longer than the total amount of ground you actually covered, step by step. And because each step is dramatically shorter than the one before it (the step lengths are divided by ever-bigger factorials), that grand total of ground covered adds up to a single finite number — so however the directions twist and turn, you always end up within a fixed, computable radius of home.
+Analogy confidence: 88/100
 
 ## Open questions
 

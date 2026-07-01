@@ -57,10 +57,8 @@ No sorrys proved this session.
 (no formalization insights recorded)
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a factory robot that keeps clocking in and stamping full shifts on its timesheet while actually standing idle, no parts ever made. This session was the maintenance check that caught the timesheet spinning on empty: it added a governor that notices the run of blank shifts and stops the robot from stamping fake ones, so the log records only real work. No new mathematics was proved here; the win was making the machine's own activity record honest again.
+Analogy confidence: 60/100
 
 ## How this connects to the mass gap
 

@@ -74,10 +74,8 @@ the heavy lifting was already banked in s606 made this a clean read-off.
   a gap in the spectrum.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the operator's diagonal entries as pegs pinned on a board, with a clear moat of width Δ drawn around the center: every peg sits either exactly at the center or out past the moat, never inside the ring. The full spectrum is those pegs plus every spot where pegs crowd infinitely close together (their limit points). The load-bearing everyday fact is that if you fence off the allowed zone with a solid, closed boundary and all the pegs start inside it, then any place the pegs pile up is inside it too — you cannot accumulate against a solid wall and end up on its far side. So the moat stays empty even after you fill in all the crowding spots, leaving exactly the mass-gap shape: a ground value at the center, a clear empty ring, then everything else.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

@@ -74,10 +74,8 @@ one.
   operator coincide; this is that coincidence, formalized for the discrete diagonal.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a giant mixing board with one slider per audio channel, where slider k simply multiplies channel k by a fixed gain λₖ, and you only accept inputs whose output stays at finite loudness. Two people described this same board differently: one wrote out the full gain chart directly ("multiply channel k by λₖ, for every allowed input"), the other described it only indirectly as "the natural completion of the little demo where you're allowed to touch finitely many sliders at a time." This session proves the two descriptions are the exact same board — every full setting is just the limit of settings that adjust finitely many sliders — and that matching them up is pure bookkeeping needing no extra assumption, even though separately confirming the board is perfectly balanced (self-adjoint) still leans on one deeper analytic fact.
+Analogy confidence: 79/100
 
 ## How this connects to the bigger picture
 

@@ -57,10 +57,8 @@ No sorrys proved this session.
 - meta-review detected 1 drift finding(s) — see /tmp/meta-review-close.log
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This is a maintenance day, not a discovery: no new theorem was proved, and the automatic logbook that was supposed to record it jammed like a photocopier — printing the same complaint ten times over and smearing an unrelated gauge-theory doodle across the page. The entry survives in the binder only to keep the page numbers running in order; the real record of the day (an autopilot loop caught spinning uselessly on empty, being cleaned up) was filed in a separate log elsewhere.
+Analogy confidence: 70/100
 
 ## How this connects to the mass gap
 

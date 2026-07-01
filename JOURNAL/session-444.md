@@ -43,7 +43,5 @@ User invoked `make loop-end` after 6 iterations. Final state:
 - 0 silent contagion · 0 silent axiom-discharge · build green throughout
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The team had already built one careful gadget that reads a curve's slope at each instant, like a speedometer working out a car's speed from its changing position. This session showed that to get the slope-of-the-slope (acceleration), you don't build a second gadget: you aim the same instrument at a shifted copy of the curve and it hands back the next derivative for about ten lines of work instead of a hundred and fifty. The catch is range, since each time you stack the reading this way it stays trustworthy over a stretch of road only half as long as the one before.
+Analogy confidence: 86/100

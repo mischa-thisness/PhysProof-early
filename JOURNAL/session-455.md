@@ -78,10 +78,8 @@ one witness (su(2)); the generic theorem is the implementation that makes the
 interface load-bearing.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Structure constants are a small combining-table for three perpendicular ways to spin an object (roll, pitch, yaw): each entry records which net spin you get by doing one spin and then another. The Jacobi condition is the consistency test that guarantees this table is coherent — nest any three spins in a cycle and the leftover twists must cancel exactly to zero. This session wrote that cancellation test down as a reusable, checkable rule, then confirmed the standard rotation table (su(2)'s cross-product signs) passes it by exhaustively trying all 81 combinations of the three axes.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

@@ -63,10 +63,8 @@ No sorrys proved this session.
 
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This entry is what a washing machine's log looks like when it gets stuck repeating its spin cycle with no clothes inside: the autopilot kept starting and restarting, stamping a fresh page each time (the same 'below standard' complaint printed over and over, error payloads bleeding into the text) while doing almost no real washing. The genuine work of the period wasn't a new proof but a mechanic opening the panel — a forensic audit that caught the loop churning around an empty drum (many start signals, essentially zero finished proofs) and drew up a repair plan so an empty cycle trips a stop instead of silently spinning forever.
+Analogy confidence: 72/100
 
 ## How this connects to the mass gap
 

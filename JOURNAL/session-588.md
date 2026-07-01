@@ -138,10 +138,8 @@ session a doomed attempt — the same "name the gate / name the obstruction"
 discipline that paid off in s580.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a long rack of independent kitchen scales, one per direction, each stamped with its own fixed multiplier on the dial. Put a weight on a single scale and the machine hands it back unchanged except scaled by that scale's number — so the only inputs that come out as clean scaled copies of themselves are the single-scale ones, and the set of allowed multipliers is just the list of numbers stamped on the dials, read straight off without any heavy solving. This session proved exactly that for such a machine, and for the counting version whose dials read 0, 1, 2, 3, ..., it showed the ground setting is 0, the next rung up is 1, and the step between them is exactly one — no bigger, no smaller.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

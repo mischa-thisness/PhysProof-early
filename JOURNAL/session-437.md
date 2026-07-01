@@ -53,10 +53,8 @@ derivative `HasDerivAt o.expOrbit ((o.shift).expOrbit t) t` for
   the structure projection — the explicit named lemma bridges that.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a flipbook whose frames are the terms of a sequence: reading it "at the very start" shows the first picture. The "shifted" flipbook is the same book with the cover torn off so it now opens on the second picture, so reading the shifted book at its very start just hands you the original's second frame. This session proved exactly that one-line fact and pinned it to the workbench as a pre-filled lookup slip (a `@[simp]` tag), so every later calculation that stumbles onto "the shifted book's opening frame" instantly swaps in "the second frame of the original" without re-deriving it.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

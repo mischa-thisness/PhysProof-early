@@ -76,10 +76,8 @@ goal-vs-hypothesis `rw` fix. The recon made the analysis routine.
   (coordinate bound) — the reused tools.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a mixing board with countless independent channels, where channel k simply multiplies its input by its own fixed knob-setting. This session proves the board behaves sensibly in the limit: if you slide every input fader down toward silence, every output must fade to silence too, with no channel secretly leaving a leftover tone. You verify this one channel at a time, because each channel only scales by a fixed number, so an input fading to zero drags its own output to zero. The other win is honesty about tooling: an expensive blanket certificate had been vouching for this obvious fact, and it was dropped for a direct check, like realizing you don't need a structural engineer's sign-off to confirm a door swings shut flush when you can just push it and watch the gap close.
+Analogy confidence: 80/100
 
 ## How this connects to the bigger picture
 

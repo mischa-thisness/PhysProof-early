@@ -162,10 +162,8 @@ to triviality of the formal proof; the kernel verifies eight cases
 independently.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the eight generators of su(3) as knobs on a control panel where most pairs interfere — nudging one throws off the reading of another. This session pinned down the largest set of knobs you can turn together without any of them disturbing the others: exactly two, the diagonal ones T3 and T8. It proved both halves — that those two never interfere with each other (iter 13), and that any knob leaving the first one undisturbed must already be a blend of just those two (iter 14) — which is exactly why every particle state in this symmetry needs precisely two labels to name it (its rank-2 fingerprint).
+Analogy confidence: 81/100
 
 ## How this connects to the mass gap
 

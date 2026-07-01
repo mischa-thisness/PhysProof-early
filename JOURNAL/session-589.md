@@ -111,10 +111,8 @@ essay + dashboard surfaces (correct but more bookkeeping than the proof itself).
   covariance becomes the obstruction (cited in the essay §10).
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a street of mailboxes where each resident only ever flips the flag on their own box, deciding purely from what their own box already shows. If two residents on different boxes each go make their flip, it makes no difference who acts first — the final pattern of raised and lowered flags is identical either way. This session proved exactly that 'diamond' property for a clockless network computer: when every node updates only its own coordinate and reads only its own coordinate, the steps at two distinct nodes commute, so the whole system reaches the same answer no matter what order the nodes fire in.
+Analogy confidence: 90/100
 
 ## How this connects to the bigger picture
 

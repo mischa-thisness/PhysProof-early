@@ -78,10 +78,8 @@ summit was the cheapest possible climb from a foundation this complete.
   `(M_f − z)⁻¹ = M_{1/(f−z)}`, bounded for `z` off the essential range.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a mixing board with an endless row of independent volume knobs, each locked to its own fixed gain; the operator just scales every input channel by its own knob. To run the machine backwards after nudging every knob down by a test value z, you divide each channel by (its knob minus z) — a clean, bounded reversal exactly when z stays clear of all the knob settings, but one that blows up the instant z lands on (or even drifts toward) any knob, because that channel's divisor collapses to zero. So the machine's set of trouble values — its spectrum — is precisely the knob settings together with the values they cluster toward, and for the occupation-number version the knobs read 0, 1, 2, 3, …, making the trouble values exactly those whole numbers, lowest at 0 with a clean step of 1 up to the next.
+Analogy confidence: 85/100
 
 ## How this connects to the bigger picture
 

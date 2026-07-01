@@ -57,10 +57,9 @@ No sorrys proved this session.
 (no formalization insights recorded)
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a photocopier that jammed mid-run and spat out a page that just repeats the same 'below standard' warning line over and over, with scraps of other documents smeared across it. This journal is that jammed page: it is kept in the binder only so the page numbers stay in sequence. Nothing new was worked out that day — zero proofs were closed — and whatever real activity happened is logged on other sheets, not this one.
+Analogy confidence: 55/100
+Breaks down where: The journal is a corrupt auto-generated stub with no real proof content, so the metaphor describes the broken printout, not any actual session result — the day's genuine work (a forensic autopilot-cycle audit) lives only in activity.log and the git history.
 
 ## How this connects to the mass gap
 

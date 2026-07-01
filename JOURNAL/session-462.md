@@ -162,10 +162,8 @@ object; the bridge theorem is the proof that the codes agree, which is what
 makes a transcription bug in either one impossible to hide.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine two independently made descriptions of the same set of building blocks: one is a printed lookup table of numbers, the other is a box of eight physical tiles. This session proved that combining any two tiles by a fixed rule always produces exactly the mix the lookup table predicts, checked tile-pair by tile-pair across every combination. Because the table and the tiles were drawn up separately, showing they agree everywhere means a copying typo can't hide in either one, the way cross-checking a receipt against a handwritten ledger catches a slipped digit.
+Analogy confidence: 78/100
 
 ## How this connects to the mass gap
 

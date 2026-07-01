@@ -57,10 +57,9 @@ No sorrys proved this session.
 (no formalization insights recorded)
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The day's biggest thread built an in-house machine that takes any smooth dial-setting — a continuous function over a measuring instrument's range of possible readings — and blends it into a single fixed-strength gadget (a bounded operator), then checked the machine obeys the arithmetic you'd expect: two dial-settings added together produce the two gadgets added together, the 'always-one' setting produces the do-nothing gadget, and feeding it steadily finer approximate settings converges to the exact one. Two smaller threads ran alongside it: one sorted a grid of pairwise terms into a same-label diagonal pile and a cross-label off-diagonal pile and showed the running total doesn't change when you swap the two labels, and the other stacked three different physics stories so each collapses onto one shared through-line.
+Analogy confidence: 55/100
+Breaks down where: Reconstructed from git, not the journal (this entry is a flagged corrupt stub); the session was genuinely three unrelated arcs plus loop-tooling rather than one story, and the 'three stories collapse to one through-line' picture is only a loose gloss of the Triangle meta-theorem.
 
 ## How this connects to the mass gap
 

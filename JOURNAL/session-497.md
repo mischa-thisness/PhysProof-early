@@ -57,10 +57,9 @@ No sorrys proved this session.
 (no formalization insights recorded)
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session's logbook page is like a notebook sheet that jammed in a broken photocopier: the machine choked and printed its own "page unreadable" error over the notes, so the sheet mostly just repeats that complaint instead of recording any work. No results were entered that day — zero proofs landed — and the page is kept in the binder only to keep the numbering in order, while the day's real scribbles are filed separately in the activity log and git history.
+Analogy confidence: 55/100
+Breaks down where: The session recorded no proofs and the journal is a known corrupt generator stub, so the metaphor honestly describes the garbled logbook page itself — there is no session physics or mathematics for any analogy to preserve.
 
 ## How this connects to the mass gap
 

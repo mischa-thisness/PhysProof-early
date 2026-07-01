@@ -105,10 +105,8 @@ No new external citations. Internal references:
 - Mathlib's `HasSum.const_smul`, `smul_comm`, `HasSum.tsum_eq`.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a machine that carries a quantity forward through time, like a signal fading through an amplifier. This session proved that feeding in a scaled-up copy of the input (twice as much, or any complex factor c) and running the machine gives exactly the same result as running the machine first and then scaling the output by that same factor c: the time-process and the scaling knob commute. Together with the previous session's result that two inputs added together evolve to the sum of their separate evolutions, the evolution map is now known to be a straight-line, proportional transformation, respecting both scaling and adding with no cross-terms or distortion.
+Analogy confidence: 80/100
 
 ## Open questions
 

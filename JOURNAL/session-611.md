@@ -95,10 +95,8 @@ representative/measured values, an independent simulation
   Spaces" (inspirehep 9107785) — adjacent territory worth a future read.
 
 ## In plain language
-In everyday terms: the universe contracts to a bounce and re-expands across aeons. (Auto-drafted from this journal’s cosmology content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a shelf of metronomes ticking at different rates: they only clap back into a shared beat if their rates are 'commensurable' — related by whole-number ratios. The session's central result proves you can always retune each metronome by an arbitrarily tiny nudge so the whole shelf regains such a common beat, by snapping every rate to the nearest multiple of one small base tick. Alongside this it pins down the fixed house rules any bounce-cosmology must obey (a de Sitter thermostat whose entropy and temperature are locked the moment you set a single dial) and treats the universe's orderly beginning as the one tidiest-possible starting arrangement — while deliberately fencing off and labelling three genuinely unsolved puzzles instead of painting over them.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

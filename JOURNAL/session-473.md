@@ -13,7 +13,5 @@
 > missing file.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This is a blank spacer page slipped into a bound logbook where an entry went missing: nobody wrote the log for that day, but the page is left in and stamped "no entry filed" so the page numbers stay in order and the automatic indexer that reads the book doesn't jam on a gap. It records no experiment or result of its own — its whole job is to hold the slot so the shelf stays continuous.
+Analogy confidence: 87/100

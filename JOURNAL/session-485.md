@@ -57,10 +57,8 @@ No sorrys proved this session.
 (no formalization insights recorded)
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This page is not a record of new mathematics but a jammed photocopier's output: an autopilot run that proved nothing, whose logbook accidentally copied its own "this page is below standard" reject stamp over and over instead of any real content, and even let stray decorative artwork smear across the text. A later cleanup crew traced the paper jam, stamped the garbled pages as spoiled, and kept them in the binder only so the page numbers stay in order. The earlier gauge-field metaphor here was a caption a machine guessed from stray words in the margin, not from anything this run actually did.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

@@ -51,10 +51,8 @@ Predicted a ~15-line one-lemma polish, actual matched, modulo the recurring
   closedness is what turns `closure ℕ` into `ℕ`.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture marbles glued exactly one inch apart along an endless tape measure, and that tape laid flat on a table. Because every marble sits a full inch from its neighbors, no swarm of marbles can ever bunch up against some in-between spot, so the set of marble positions already contains every point that marbles could crowd toward — it is "closed," leaving nothing to add. This session nails that no-bunching fact by fitting three rulers snugly one inside the next — whole numbers inside the real number line inside the flat plane, each fit leak-proof — which lets the earlier hedged answer "the marble spots, plus wherever they might pile up" collapse to just "the marble spots," pinning the number operator's allowed energy levels to precisely 0, 1, 2, 3, and so on.
+Analogy confidence: 82/100
 
 ## How this connects to the bigger picture
 

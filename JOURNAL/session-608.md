@@ -81,10 +81,8 @@ pinned before writing.
   and the spectrum is its closure.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a mixing board with one volume slider per track, each fixed at its own level; the operator simply plays every track back scaled by its slider, so a single track fed in alone comes out only louder or softer and never blended into the others (these lone tracks are the eigenstates, and each slider's level is its eigenvalue). The complete list of levels you can read straight off the sliders is the point spectrum. But if the settings crowd ever closer to some level without any single slider landing exactly on it, that limit level still counts as part of the board's overall response even though no track is set there — the one extra point where the full spectrum reaches past the actual eigenvalues.
+Analogy confidence: 86/100
 
 ## How this connects to the mass gap
 

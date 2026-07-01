@@ -90,10 +90,8 @@ These were carried into s611 as a dedicated attack. The continuum-symbol L²(μ)
   entropy; Planck Collaboration, *A&A* **641**, A6 (2020) — Λ / H₀. (Validation inputs.)
 
 ## In plain language
-In everyday terms: the universe contracts to a bounce and re-expands across aeons. (Auto-drafted from this journal’s cosmology content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a rack of spinning clock hands, each turning at a different speed. If every hand's turning time is a whole-number multiple of one shared beat, the whole assembly clicks back to its exact starting arrangement after a single finite grand cycle — and any pattern you trace from the hands' positions (here, the universe's entropy curve) redraws itself identically each time around. The session proves this both ways: shared-beat hands guarantee an exact repeat, but if even one hand's speed is an irrational fraction of the others, the arrangement never lands back exactly, so no repeat can exist. It also checks the bookkeeping — the fractions of time spent in each configuration add up to a full whole — and that there is a comfortable stretch of the cycle before any freak coincidence could recur.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 

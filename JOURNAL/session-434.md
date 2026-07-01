@@ -237,10 +237,8 @@ Axiom-discharge silent count: 0. Conditional-form: 20 (unchanged).
 Vacuous: 1 (unchanged).
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a curve traced by adding up infinitely many ever-shrinking nudges — a first nudge proportional to the clock t, a second to t squared, a third to t cubed, and so on. This session proves two things about that curve near its starting point: it never jumps (dial the clock back toward zero and the position slides smoothly home to the start), and it leaves the gate at one definite initial speed, namely Tx, set entirely by the first nudge. The whole trick is to bundle all the higher-order nudges into one leftover lump and show that lump shrinks like the clock itself (enough for no-jumps) or like the clock squared (enough to pin down the starting speed), so it is swamped by the leading term.
+Analogy confidence: 80/100
 
 ## What should happen next
 

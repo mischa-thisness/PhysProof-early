@@ -156,10 +156,8 @@ No new external citations. Internal references:
   (introduced iter-2 s423).
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine building a shape by laying down an endless string of nudges, one after another, where each nudge points some direction and each is much shorter than the last (a factorial in the denominator makes them shrink faster than the operator's reach can grow them). This session proves that this never-ending zig-zag actually settles at one definite spot instead of drifting off forever. The trick: throw away every nudge's direction and just add up their lengths like measuring out ribbon end to end — if the total ribbon is finite, the wandering path has to come to rest. And that pile of lengths lines up exactly with a slightly-shorter version of the walk already known to add up, so the whole thing lands.
+Analogy confidence: 86/100
 
 ## Open questions
 

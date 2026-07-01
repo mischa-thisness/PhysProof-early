@@ -119,10 +119,8 @@ session 475 starting
 
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a stretchy rubber sheet that gives a different 'stretch reading' depending on which way you pull it; the sheet's natural stretch strengths are the eigenvalues, and each pulling direction's reading is the Rayleigh quotient. This session builds a recipe (the Courant-Fischer min-max theorem) for pinning down the k-th-strongest natural stretch without hunting the directions one by one: survey every possible flat 'slice' of directions of a chosen size, note the strongest reading forced inside each slice, and the answer is the slice whose worst-case reading is as small as possible. The proof gets there by locating the single strongest direction, clipping it away, and running the very same measurement on the leftover directions that sit at right angles to it.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 

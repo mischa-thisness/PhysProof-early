@@ -55,10 +55,8 @@ together.
   resolvent).
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture an endlessly long audio mixing board with one volume knob per channel, each knob k multiplying that channel's signal by its own factor c_k. This session builds that board as a proper piece of equipment and shows that if no knob is turned past a ceiling setting M, one single inequality delivers two guarantees at once: any incoming signal with finite total energy comes back out still carrying finite energy, and the board's overall amplification never exceeds that loudest single knob. It is the reusable part the larger proof needs later, when the knobs get set to 1/(lambda_k - z) to run a diagonal operator in reverse.
+Analogy confidence: 85/100
 
 ## How this connects to the bigger picture
 

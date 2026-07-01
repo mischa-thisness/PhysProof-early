@@ -57,10 +57,8 @@ No sorrys proved this session.
 - meta-review detected 1 drift finding(s) — see /tmp/meta-review-close.log
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a numbered receipt book where one stub jammed in the printer: the page is kept so the numbering never skips, but it records no actual purchase. This session closed no proofs at all — its work was bookkeeping, running audits and flagging that a few earlier diary entries had printed below standard — so the entry is really a placeholder that keeps the session count unbroken rather than a record of new mathematics. The old 'carrying a frame around a loop' gauge picture was a mislabel auto-guessed from stray keywords; there is no gauge work here to picture.
+Analogy confidence: 70/100
 
 ## How this connects to the mass gap
 

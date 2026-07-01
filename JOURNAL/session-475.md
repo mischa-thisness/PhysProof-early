@@ -47,10 +47,9 @@ No sorrys proved this session.
 
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a vibrating drumhead that can only ring at a fixed ladder of pitches — its eigenvalues — capped by one highest note. The Courant-Fischer recipe pins down each pitch by searching over whole families of allowed vibration patterns and taking the best-of-the-worst-case within each family. This session locks in one rung of that recipe: the guarantee that the pitch the search selects can never climb above the drum's true top note.
+Analogy confidence: 55/100
+Breaks down where: Covers only the Courant-Fischer eigenvalue bound; the session also advanced a Stone's-theorem step (ST-A8) and is otherwise a thin auto-generated stub, so one metaphor cannot carry all of it.
 
 ## How this connects to the mass gap
 

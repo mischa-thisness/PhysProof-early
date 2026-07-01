@@ -181,10 +181,8 @@ was process-level: an auto-detector's reported finding count is a
 lower bound on actual drift, not a complete inventory.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a shop where a barcode scanner is meant to catch shelf tags whose prices no longer match the master price list. The scanner only recognizes tags printed in one exact format, so it flagged a single wrong tag while three others — one with a little squiggle before the number, one worded slightly differently, one for an item the scanner had no rule for at all — sailed straight past. The real work of this session was walking the aisles by hand, comparing every tag to the master list, and re-stickering all four, then pinning up a note that one old store-policy sign had been replaced and a request to teach the scanner its blind spots.
+Analogy confidence: 86/100
 
 ## How this connects
 

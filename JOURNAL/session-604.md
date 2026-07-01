@@ -51,10 +51,8 @@ Predicted a five-line corollary, actual exactly that — the value of having bui
   gap, then the rest. `N_max` exhibits exactly this shape with `Δ = 1`.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of every reading this operator can ever produce as the steps of a staircase: the bottom step rests on the floor (the value 0), the next step sits a full unit higher (the value 1), and the rest march up in even single steps. This session confirmed that the band between the floor and that first step is genuinely solid empty air — no hidden half-step or secret ledge tucked anywhere in the gap — by leaning on the just-established fact that these steps are the complete list of every level the operator can land on, not merely the officially catalogued ones. That clean empty gap right above the ground floor is the same shape a physicist's 'mass gap' takes: a lowest state, then a forbidden band, then everything above it.
+Analogy confidence: 82/100
 
 ## How this connects to the bigger picture
 

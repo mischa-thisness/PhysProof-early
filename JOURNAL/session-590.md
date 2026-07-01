@@ -68,10 +68,8 @@ question was `decide` performance over `Fin 48`, which was a non-issue.
   five-bucket classifier it mirrors (`Foundations/Metatheory/RevElephantTaxonomy.lean`).
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a drawer of 48 buttons already sorted into four labeled jars, with the tally "17, 9, 11, 11" scribbled on a tag. Until now that tag was just handwriting you had to trust. This session bolted an automatic bead-counter onto each jar that recounts every button, plus a checksum that insists the four jar-totals add back up to exactly 48 — no button missing, none counted twice — so the tag now refuses to print if a single count is off. The clever part is that the jars are sorting the project's own proofs by how honest each one is, so the counter is honesty-checking the honesty tally itself.
+Analogy confidence: 88/100
 
 ## How this connects to the bigger picture
 

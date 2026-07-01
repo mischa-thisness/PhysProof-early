@@ -130,10 +130,8 @@ type") paid off here: the unbounded operator discharges the *same* named
 hypothesis the bounded one did, so the capstone wiring was copy-shaped.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture an endless rack of volume dials, one per audio channel, where channel number n is cranked up by a factor of n — so there is no single loudest dial anywhere on the rack, and the gain keeps climbing forever with no ceiling. That runaway is what makes this operator 'unbounded.' The session's key move is that any actual recording you feed in lights up only finitely many channels, so for that one recording there IS a hard ceiling on the gain — even though the rack as a whole has none — and that ceiling still holds when you crank the dials over and over (D, then D², then D³, …). That per-recording ceiling is exactly what lets you run the whole rack as one smooth, continuous turn through time (the e^{isD} evolution), which is the first time the project has managed that for a rack with no global ceiling at all.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

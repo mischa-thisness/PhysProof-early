@@ -204,10 +204,8 @@ mathematically illuminating. Brick 3b's structural form is what the
 math actually *means*; the case-bash is what verification it survives.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+There is a consistency rule (the Jacobi identity) that a multiplication table has to obey, and the old proof checked it the brute way — re-adding all 4,096 rows of the table by hand, like auditing a ledger line by line. This session noticed the same numbers already live in a set of eight distinct measuring blocks (the Gell-Mann matrices) whose own combine-and-subtract operation is guaranteed to satisfy that rule automatically. Because no block is just a stack of the others (they are independent), the guaranteed consistency copies straight back onto every entry of the abstract table, so the entire hand-checked ledger could be thrown out and replaced by one short structural argument.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

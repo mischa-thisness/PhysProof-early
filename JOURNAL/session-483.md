@@ -57,10 +57,9 @@ No sorrys proved this session.
 (no formalization insights recorded)
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This page is a salvaged placeholder, not a genuine logbook entry: a jammed printer — a broken journal-generator — smeared its own error slips across the sheet and stamped it with the wrong day, so the 'goal' line and the 'nothing proved' tally can't be trusted, and the real record of this stretch of work was filed away in the master activity log instead. The gauge-theory picture the machine reached for wasn't drawn from anything actually finished here; it was scraped from the 'try this next' to-do list at the bottom of the page, so it points at a door still unopened rather than a room that got built.
+Analogy confidence: 35/100
+Breaks down where: Source journal is a corrupt auto-generated stub (2026-05-26 generator bug); there is no verified per-session result to be faithful to, so the analogy describes the corruption itself, not any physics the session proved.
 
 ## How this connects to the mass gap
 

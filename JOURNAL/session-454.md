@@ -99,10 +99,8 @@ object is recognised as a Lie algebra" (s454, the `LieAlgebra ℝ Su2` instance)
 second is what lets Mathlib's machinery apply.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine you had already measured a custom gear and confirmed it meets every tolerance on the spec sheet, but those measurements sat in a folder no machine in the workshop could read. This session filed that gear into the shop's official parts catalog under the standard 'Lie algebra' listing, so every tool on the floor now recognizes it and can pick it up automatically — no new measuring, just the paperwork that turns a proven part into a usable one. Because the default catalog slot for 'three-number gears' was already occupied by a plainer, non-twisting version, they had to open a fresh dedicated bin (the Su2 carrier) so the machines grab the genuine non-commuting gear and not the bland one.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

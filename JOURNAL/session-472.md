@@ -13,7 +13,5 @@
 > missing file.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Nothing was proved in this session — the file is a blank, numbered page bound into a ledger to fill a slot where an entry was never actually written, like the "this page intentionally left blank" filler in a manual or a reserved placard left on an empty chair so the seating chart has no holes. It exists only so the run of session numbers stays unbroken and the tools that flip through them don't stumble over a missing page.
+Analogy confidence: 90/100

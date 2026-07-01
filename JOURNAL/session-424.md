@@ -160,10 +160,8 @@ No new external citations consulted. Internal references:
 - Mathlib's `Summable.mul_left` for series-rescaling.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a shelf of "well-behaved" recordings, where well-behaved means that when you feed one through the same echo box over and over, the combined loudness of all its echoes stays finite instead of blowing up, holding together up to some feedback setting r. This session proves that turning the volume knob on such a recording (multiplying it by any fixed number) leaves it just as well-behaved, with the exact same feedback threshold r: the knob's factor scales every echo by the same amount and pulls straight out of the running total, so it can never push the sum over the edge. It is one of three shelf-stays-a-shelf checks (leave it at silence, turn the knob, mix two together) that together would certify the well-behaved set as a proper subspace.
+Analogy confidence: 76/100
 
 ## Open questions
 

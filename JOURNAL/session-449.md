@@ -27,10 +27,8 @@
 ## Formalization insights
 
 ## In plain language
-In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a museum wall where each physics experiment hangs in its own frame, showing the measured number beside the range the theory allows. This session strung labeled cords between frames to tie related ones into ladders: five quark-mass frames threaded into one rung-by-rung ladder from lightest to heaviest, four gravity-precision tests into another, information-capacity and graphene-Hall measurements into others, each ladder checked so its rungs stay in the right order and no frame gets reused across two ladders. By day's end 45 of 61 such ladders were assembled and cross-linked.
+Analogy confidence: 70/100
 
 ## How this connects to the mass gap
 

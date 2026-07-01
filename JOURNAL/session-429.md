@@ -128,10 +128,8 @@ No new external citations. Internal references:
   `RCLike.norm_natCast` (transitively from iter-7).
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+To predict where a moving object will be, you can add up an endless ladder of ever-smaller corrections: its starting spot, plus a term for how fast it is going, plus a smaller term for how that speed is changing, plus tinier and tinier refinements. This session wrote down that running total as the object's whole motion path and proved the sum actually settles to a real answer, as long as you don't peer too far ahead in time (staying inside a safe window). As a sanity check it showed that at the very first instant every correction term but the first is zero, so the recipe simply hands back the object's original position — no time elapsed means nothing has moved.
+Analogy confidence: 78/100
 
 ## Open questions
 

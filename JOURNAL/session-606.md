@@ -108,10 +108,8 @@ Total: ~5 build cycles, all fixes mechanical (coercion forms, lemma-name swaps,
   generalizes well beyond the discrete case — the natural next target.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a mixing board where each slider independently stretches or shrinks its own channel by a fixed factor. This session proved that the machine's full menu of stretch factors — its spectrum — is exactly the set of numbers printed on the sliders, together with any value the sliders crowd up toward but never quite reach. It then showed that if you rebuild the very same machine on a rotated set of channels, reading the slider settings off the rebuilt board gives the identical menu: the collection of gains is a property of the machine itself, not of how you happened to label its axes.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 

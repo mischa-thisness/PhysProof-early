@@ -62,10 +62,8 @@ iteration that consolidates rather than extends.
   maximal domain, self-adjointness, and discrete spectrum `{0, 1, 2, …}`.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session finishes building a coin-counting machine and proves exactly how it behaves. Feed it any jar it is rated to hold and it always reports a whole number of coins — 0, 1, 2, 3, never 1.5 — with the emptiest jar reading 0 and the very next possible reading exactly 1, so the smallest step up is precisely one coin and there are no fractions in between. That is the physics: the number operator counts quanta, and its readings being exactly the counting numbers with a unit gap is what it means for occupation number to come in indivisible whole units.
+Analogy confidence: 80/100
 
 ## How this connects to the bigger picture
 

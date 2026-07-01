@@ -92,10 +92,8 @@ own contribution is the symmetry + dense-analytic hypotheses, which are
 axiom-free and constructive.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The number operator starts life only half-specified: it is written down for a sparse but everywhere-reaching set of tidy states (the finite-support vectors), like an instruction sheet filled in at scattered sample points that still touch every corner of the room. Nelson's test asks whether the rule stays smooth and predictable when you apply it over and over to those clean samples — whether you can safely run the clock forward on them without anything blowing up — and if so, there is exactly one honest way to finish the instruction sheet for every remaining state, with no ambiguous loose ends. This session showed the operator passes that test, so its partial definition locks in a single, unambiguous full operator, which is precisely the well-posedness the later spectral and time-evolution machinery relies on.
+Analogy confidence: 75/100
 
 ## How this connects to the mass gap
 

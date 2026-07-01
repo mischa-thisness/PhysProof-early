@@ -106,10 +106,8 @@ machine. Adding `su(3)` is now reduced to supplying the Gell-Mann table and one
 `SatisfiesJacobi` proof.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a fixed exchange chart for a set of tokens: for any two tokens it tells you the net token you get by combining them, and swapping the order flips the sign (B-then-C is the opposite of C-then-B). The Lie-algebra Jacobi identity is the rule that if you pick any three tokens, combine two and then combine that result with the third, and add up all three cyclic rotations, the total cancels to exactly nothing. This session built a general machine: check one arithmetic balance condition on the chart itself, and that single check guarantees the three-way cancellation for every possible triple — the su(2) chart is then just one entry you can feed in. Most of the labor was re-stacking a four-deep pile of summation tallies so the matching terms line up to cancel.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

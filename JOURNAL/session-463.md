@@ -142,10 +142,8 @@ lives on a ring acting on itself, where `smul_eq_mul` resolves all instance
 ambiguity.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The session proved that eight specific 3x3 number grids — the Gell-Mann matrices physicists use for the strong force — are genuinely independent building blocks: no one grid can be rebuilt by scaling and stacking the other seven, so together they form a complete, non-redundant set that spans every traceless grid. The proof pins each grid down at a particular cell where it, and it alone, is forced to be nonzero — much like telling eight overlapping rubber stamps apart by finding, for each one, a spot on the page only that stamp could have inked. A side-lesson: switching the mixing rule from real to complex scalars made the same fact fall out cleanly, because complex-times-complex is just ordinary multiplication with no hidden bookkeeping ambiguity.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

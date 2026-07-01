@@ -76,10 +76,8 @@ that the early-project definition was well-chosen.
   witness.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the operator as a partly-drawn dot-to-dot sketch: a scatter of input-output points on paper. Taking its "closure" means inking in exactly the missing points that the existing dots are creeping toward, producing the tightest fully-joined outline that still runs through every original dot. This session proves that outline is the smallest one possible (any other complete outline drawn through the same dots must also contain it), that re-inking an already-complete outline adds nothing, and — the payoff — where the project had previously only promised "somewhere there exists a smallest complete, well-balanced version of this operator," it now hands over that exact object: here it is, it is the filled-in outline.
+Analogy confidence: 74/100
 
 ## How this connects to the bigger picture
 

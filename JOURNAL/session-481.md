@@ -57,10 +57,8 @@ No sorrys proved this session.
 (no formalization insights recorded)
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This journal is a misprint, not a result. Like a photocopier that jammed and churned out pages of its own error message instead of the document, the session's automatic write-up recursively echoed its own quality complaints; underneath the garble no new mathematics was done and zero theorems were closed. The page is kept only the way a bound ledger keeps a spoiled leaf in place so the page numbers still line up.
+Analogy confidence: 70/100
 
 ## How this connects to the mass gap
 

@@ -241,10 +241,8 @@ revision would falsify the framework.
   vacuum with genuine YM measure) is Clay-class.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session cleared the last three items off a repair list, and the striking part is that each one had already been solved on a sticky note left by an earlier session, so the work was reading the note and doing exactly what it said. The largest fix bounds how far a curving path drifts from the straight line of its own tangent: it proves the gap can never grow faster than a fixed multiple of the step-size squared, the way a gently bending road stays close to 'straight ahead' over a short distance. A second fix corrected a claim that had asked two quantities to agree at points that don't actually exist, then closed it in one line by pointing at a known no-go result. The third ruled out a hollow 'empty box' outcome by showing one measured quantity comes out genuinely greater than zero.
+Analogy confidence: 78/100
 
 ## How this connects to the mass gap
 

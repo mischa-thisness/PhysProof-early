@@ -80,10 +80,8 @@ along once the operators were proved equal, since `=` transports everything).
   concrete `N̄` self-adjointness inherits (general symmetric-`T` case).
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture an operator as an oddly shaped object first sketched on only a small patch of paper (its "core"); to use it in physics you must fill that sketch out to its complete, closed-up form. Two recipes each promise "the tightest closed completion that still contains the original sketch": one is a pure existence guarantee (an earlier theorem says such a completion exists but never hands you the object), the other builds the completion by hand (the "closure"). This session shows each completion fits inside the other, so by mutual tightness they must be one and the same drawing — which lets the hand-built version inherit the perfect self-matching balance ("self-adjointness") that only the abstract one had been promised. Cashed out on the particle-counting "number operator," this turns an anonymous "some balanced operator exists" into a concrete, named, balanced object the rest of the machinery can finally pick up and use.
+Analogy confidence: 75/100
 
 ## How this connects to the bigger picture
 

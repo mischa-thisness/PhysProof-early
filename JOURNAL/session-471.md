@@ -13,7 +13,5 @@
 > missing file.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a numbered logbook in which page 471 was never actually filled in. Instead of leaving a hole that would make the binder gape at the wrong spot and confuse anyone counting pages, someone slips in a pre-printed card reading "page 471 — nothing was written here; if you need details, check the daily log." No new work is recorded; the card just keeps the page numbers unbroken so the filing system, and every tool that expects a page 471 to exist, keeps running smoothly.
+Analogy confidence: 90/100

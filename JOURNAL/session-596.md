@@ -71,10 +71,8 @@ the target point generalized from `(0,y)` to `(a,b)`. One `SetLike.mem_coe` fix.
   operator on a core.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a graphic equalizer with one slider per frequency band, where band k is permanently fixed to multiply its channel by a set gain λₖ — and those gains grow without bound as you climb the bands, so not every input signal is allowed. Feeding a signal in and reading the scaled output is the operator D_max, and its 'maximal domain' is exactly the set of inputs whose output still has finite total loudness. The session proves this equalizer is 'closed': if you feed in allowed signals whose inputs and outputs both settle toward a limit, that limiting input-output pair is itself legal — no gap at the boundary — and that the smallest such device you could build from pure test tones already fits inside it.
+Analogy confidence: 82/100
 
 ## How this connects to the bigger picture
 

@@ -229,10 +229,8 @@ first-formalization; §11 needs a 200–300-word PhysLean comparison
 note.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session laid no new stone in the proof; instead it produced the illustrated guidebook and wall-map for the whole Yang-Mills mass-gap effort — the printed visitor's tour of a half-built cathedral. The guide doesn't finish the building (the keystone arch, the one open Clay axiom, is still missing), but it charts every stone already set, labels every remaining gap, and marks exactly where the final capstone must go, turning a private construction site into something any outside inspector can walk. Crucially, before the captions were printed, surveyors walked the actual structure and corrected the draft's guesses — fixing mislabeled rooms and recounting the pillars in this wing from a wrong 240 down to the real 109 — so the guide describes the building that exists rather than the architect's memory of it.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 The Yang-Mills pillar paper is the **public face of the mass-gap

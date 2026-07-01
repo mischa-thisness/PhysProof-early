@@ -85,10 +85,8 @@ was right *before* the API recon and wrong after; the recon was the whole game.
   graph-to-partial-map construction reused here.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a rule plotted as dots on graph paper: for each allowed input you have marked where it lands. 'Closing' the rule means also inking in every point the dots pile up against at their edges, completing the sketch to include its own boundary. That completed sketch counts as a genuine rule only if it still passes the vertical-line test — no single input ending up over two different marks — and that 'no double values' guarantee is precisely the 'closable' condition this session hinges on. The work built the machinery to actually construct that boundary-completed rule, and rather than drawing the edge-filling from scratch it reused a ready-made tool (Mathlib's partial-map builder) that performs the delicate join for you.
+Analogy confidence: 80/100
 
 ## How this connects to the bigger picture
 

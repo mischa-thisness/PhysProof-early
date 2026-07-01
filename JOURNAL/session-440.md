@@ -66,10 +66,8 @@ pattern) to sweep the iter 1 companions for trivial-witness closures.
 - **Cleanup iterations are valuable.** The s439 iter added 17 sorrys + 1 genuine; s440 iter 2 closed 13 of 17. The cumulative arc went from "0 silent contagion + 17 honest companions" to "0 silent contagion + 4 honest companions + 13 newly resolved". The companions that remained are the honest hard ones.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a binder of paired forms: each headline claim comes clipped to a companion sign-off slip, and in an earlier pass seventeen of those slips were deliberately left blank so the real claims could be dealt with first. This session worked back through the binder and completed thirteen of the easy slips — the ones that only needed a trivial entry (writing a 0 in a box, or stamping "see the already-signed master document" to lean on a claim that was signed off elsewhere). The four slips that genuinely required new work — including one snagged because two of its boxes are printed at incompatible sizes and won't line up — were left blank and flagged as the honest hard cases still to do.
+Analogy confidence: 80/100
 
 ## What should happen next
 

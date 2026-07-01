@@ -186,10 +186,8 @@ field-level operations.
   vectors to deficiency indices.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a stretching rule that only works reliably on certain tame starting points, not on everything. Call a point tame if, when you apply the rule over and over (once, twice, three times...), the successive results grow slowly enough that a factorial-dampened running total of their sizes settles to a finite number — like a bouncing ball whose rebounds shrink fast enough that the total distance travelled is finite. This session built the bookkeeping structure for such tame points (the list of successive results, its shrink-rate guarantee, and its convergence radius) and stated, as a named not-yet-proven rule, Nelson's classic fact: if tame points are sprinkled densely everywhere, then the partial rule snaps into exactly one fully-defined, self-consistent completion.
+Analogy confidence: 78/100
 
 ## How this connects
 

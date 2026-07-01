@@ -57,10 +57,8 @@ No sorrys proved this session.
 (no formalization insights recorded)
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This logbook page is like a photocopier that jammed mid-run and kept printing its own 'LOW TONER' warning across the sheet over and over, while smudges of ink from the picture on the facing page bled into the text — so a librarian stamped it 'damaged, see the real ledger' and filed it only to keep the page numbers in sequence. No new result was recorded here: the session proved nothing (the open and finished tallies never moved), and the page is a snapshot of an automated writer looping on its own error message rather than any physics. The real record for this stretch lives in the activity log and the commit history, exactly as the warning stamp on top of the page says.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

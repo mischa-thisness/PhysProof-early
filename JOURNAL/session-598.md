@@ -55,10 +55,8 @@ the only friction was a section-ordering forward reference.
   the multiplier's essential values; here the discrete eigenvalue set `{λₖ}`.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a mixing board where every channel has its own fixed volume knob: channel k always multiplies its signal by the preset factor λₖ, and the channels never bleed into one another. The board's 'characteristic' scaling factors — the ones for which some pure single-channel signal comes out merely rescaled — are exactly the numbers printed on the knobs, {λₖ}, and nothing else: no mix of channels ever conjures a new one. This session proved that this list stays exactly the same whether you use only the handful of channels you can hold down at once (the small 'core' board) or the full infinite board (the 'maximal' one) — widening the board never adds a new characteristic factor.
+Analogy confidence: 80/100
 
 ## How this connects to the bigger picture
 

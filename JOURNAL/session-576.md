@@ -146,10 +146,8 @@ pass.**
   algebra statement whose *proof body* is the template we re-derived.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session proved the "clock-adding" law for a quantum system's time evolution: running the system for a stretch of time s and then a further stretch t lands it in exactly the same state as running it once for the combined time s+t — the operator version of the everyday fact that e^s times e^t equals e^(s+t). Because the usual textbook proof of that identity doesn't cover the unruly (unbounded) operator here, they rebuilt it by hand — expand each power of (s+t) the way you expand a binomial, lay all the resulting terms out on an endless two-dimensional grid, show the whole grid still adds up to a finite total, then re-add the terms along the diagonals to recognize it as the two separate time-runs multiplied together. It's like confirming that a multiplication table gives the same grand total whether you add it up row by row or diagonal by diagonal — but only after checking the entries shrink fast enough that the order of adding can't change the answer.
+Analogy confidence: 86/100
 
 ## How this connects to the mass gap
 

@@ -67,10 +67,8 @@ subtype/coercion handling on the extracted eigenvector.
   point spectrum and its behaviour under extension.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the operator as a lookup table pairing each input vector with its output. The "core" operator D is a short table filled in only for simple, finite entries; its self-adjoint closure D̄ is the completed table that adds many more rows. This session shows that every row already in the short table is copied verbatim into the completed one — including each special "resonant" row where the output is just the input scaled by a number λ (an eigenvalue) — so none of those λ values can be lost when you finish filling the table in. A companion fact: once a table is already complete, running the completion step again adds nothing, the way re-sealing an already-sealed envelope leaves it exactly as it was.
+Analogy confidence: 82/100
 
 ## How this connects to the bigger picture
 

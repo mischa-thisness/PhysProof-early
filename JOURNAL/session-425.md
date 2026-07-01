@@ -181,10 +181,8 @@ No new external citations. Internal references:
   `LinearMap.map_add` — the named lemmas used in the proof.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture each well-behaved vector as a cordless device that keeps running only within a certain distance of its charging pad — its "safe radius." This session proves that if you tape two such devices together, the combined gadget still runs, but only within the smaller of the two safe radii — the overlap zone where both were still getting power (you can't promise coverage out where one of them has already died). Together with the earlier results that a dead device (zero) and a rescaled device also stay in the family, this shows these vectors form a self-contained club: add them or scale them and you never step outside it.
+Analogy confidence: 80/100
 
 ## Open questions
 

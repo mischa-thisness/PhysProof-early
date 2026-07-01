@@ -69,10 +69,8 @@ preceded by a `rw` of `(o.shift).expOrbit_zero`.
   smoothly.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the function as a stack of index cards in a holder, one card per term of its power series. Finding its rate of change is like sliding every card up one slot and tossing the bottom card away, and reading the value "right at the start" then just means looking at whichever card is now on top. This session built no new machinery: it merely re-worded an old note, "the starting slope is the second card," into the equivalent "the starting slope is the top card after you slide the stack up by one" — so the wording matches the bigger sliding-stack tool they plan to assemble next.
+Analogy confidence: 78/100
 
 ## How this connects to the mass gap
 

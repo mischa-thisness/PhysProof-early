@@ -242,10 +242,8 @@ not propagate." This drove the s469 closing observation: the propagating
 fix is structural (pre-commit hook), not documentary.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session was less a discovery and more a marathon shift working down a long punch-list: thirty small fix-it jobs — oiling the workshop tools (helper scripts), relabeling boxes (docs and paper-metadata refreshes), and hanging a new status gauge on the wall (dashboard widgets) — with only one genuinely new blueprint drawn (the ImpossibilityTriangle proof file). Three times the foreman leaned in with a course-correction: do the repairs yourself instead of just tuning the workshop, a job isn't finished until it's out on the showroom floor where people can see it and not just stacked in the back room, and keep working while there's daylight rather than knocking off the moment the pile looks tidy.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

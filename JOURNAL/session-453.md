@@ -122,10 +122,8 @@ by 2, and `Real` division is noncomputable. This matches Mathlib's own noncomput
 real-valued definitions and is not a defect.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s gut content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture three interlocking gears. The old code had them mounted so loosely that spinning any two never nudged a third — every combination produced no motion at all, which quietly made the whole gauge field trivial. This session rebuilt the gearing for real: it writes down exactly how spinning gear X against gear Y drives the others (a fixed table of meshing ratios — the structure constants), and proves the honest facts you'd expect — spinning a gear against itself does nothing, swapping which one you turn first reverses the resulting motion, combining gears e0 and e1 genuinely spins e2 (a proven non-zero result), and the whole train obeys a three-way self-consistency law (the Jacobi identity). Because it is exactly this gear-on-gear coupling that makes Yang-Mills more than plain electromagnetism, the session laid the smallest honest brick beneath the mass-gap machinery.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

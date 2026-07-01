@@ -260,10 +260,8 @@ The 3 paper-§8 permanent admissions remain at their s306 state — not
   computationally well-formed — `rfl` for each unfold step.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a smoothly moving object: you measure its speed, then how fast that speed is changing, then how fast that change is changing, and so on. This session proved you can keep taking 'the change of the change of the change...' forever without ever hitting a snag, and that each new rate is the very same kind of smooth motion as the one before, just nudged one step along -- like opening a Russian nesting doll and finding an identically-shaped doll inside every single time. The one catch: each level of nesting is only guaranteed inside a window half as wide as the previous one, so the dolls keep shrinking even though they never run out.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 

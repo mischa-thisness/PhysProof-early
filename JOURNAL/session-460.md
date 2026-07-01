@@ -50,10 +50,8 @@ attackable-pool-empty session.
 n/a — documentation maintenance.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Like a shop whose master stock ledger had already been corrected to 714 items, but several price posters around the store still advertised 715 — and their grand-total banner (804) no longer added up to the itemized shelves. This session walked the floor and re-lettered every stale poster to match the ledger, and recomputed the total banner (803) so the parts actually sum to the whole again. No new goods arrived; the work was making every public sign agree with the one true count.
+Analogy confidence: 90/100
 
 ## How this connects to the mass gap
 

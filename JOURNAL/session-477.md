@@ -60,10 +60,9 @@ No sorrys proved this session.
 
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture resting flat panels of various sizes on a warped, springy surface and, for each panel, hunting the steepest uphill slope reachable within it. The whole surface has one steepest slope of all — its top eigenvalue. The session's celebrated brick, courantFischerValue_le_top, is the plain fact that no panel's best local slope can beat the surface's global steepest slope: a maximum taken over a restricted set of directions always stays under that ceiling.
+Analogy confidence: 55/100
+Breaks down where: Captures only the session's one concrete math anchor (the Courant-Fischer eigenvalue bound); by its own summary the session proved nothing new, spending most of its time on rate-limit stalls and journal-quality bookkeeping, so no single metaphor represents the whole session faithfully.
 
 ## How this connects to the mass gap
 

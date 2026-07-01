@@ -138,10 +138,8 @@ is for *project-intended placeholders* (a witness-depth gap we mean to close), n
 for results we never intend to formalize.
 
 ## In plain language
-In everyday terms: a region's information is capped by its boundary area, not its volume. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session was a quality inspector's sweep through the project's worst-rated storerooms. Some crates were stamped "holds 20 units of information" but, opened up, contained only a slip reading "a number equals itself" — pure filler; the inspector either repacked them with the real count of possible contents, or, where an honest refill needed shelving that doesn't exist yet, at least rewrote the outside label so nobody is fooled by the stamp alone. The harder and more valuable call was the restraint: refusing to staple fresh "we'll manufacture this from scratch someday" IOU tags onto crates already honestly marked as store-bought textbook goods — those tags would have faked an intention the project never had.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

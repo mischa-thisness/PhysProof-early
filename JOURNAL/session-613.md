@@ -154,10 +154,8 @@ WebSearch (per the citation directive) grounded the four channels in current wor
   stay inside the bound-widening checker's rational-literal rule.
 
 ## In plain language
-In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session kept the project's lab notebook like a scrupulous scientist filing paperwork: experiments nobody has actually run yet — such as the proposed test of whether gravity can entangle two tiny suspended weights — go into a 'blueprints, not results' folder with their design specs stamped 'proposed', never a made-up reading with invented error bars, and even the one-sided limits from real sky and detector data are logged as honest fences rather than pinned-down values. It then audited the famous shortcut 'if the two weights become entangled, gravity must be quantum' and found it works like a lock everyone assumed only one special key could open — until an ordinary classical key was shown to open it too, so springing the lock no longer proves you used the special key; the honest version now carries a stamped rider, 'valid only if this extra sharing-rule condition holds'. Finally it converted one entry in the physics rulebook from an IOU taken on faith into a paid receipt, deriving gravity-as-an-equation-of-state from a proof the library already owned.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

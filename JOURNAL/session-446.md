@@ -102,10 +102,8 @@ sequence (geometric-times-polynomial, etc.).
   because they implicitly use the witness without naming it.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session works on a guaranteed error bar for approximating a curving path by a straight-line estimate near a point: take a step of size h and the true position is provably no farther off than a fixed multiple of h-squared, a step-squared wobble budget that shrinks fast as the step gets small. The main advance stitches that per-point wobble bound across an endless series of terms, and the key lesson is bookkeeping: when totting up an infinite column of such error terms, don't add them row by row while re-checking the running subtotal each time, cite one master receipt (a known geometric-times-polynomial budget) that certifies the whole endless column stays under a fixed ceiling in a single stroke.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

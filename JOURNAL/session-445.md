@@ -137,10 +137,8 @@ geometric. This is the same bridge Mathlib uses for derivatives of analytic seri
 abstraction sits below `FormalMultilinearSeries`.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+When a square's side grows from t to t+h, the tidy straight-line guess for the extra area is the two thin edge strips, but the true extra area also has a little corner tile of size h-squared that the guess quietly misses. This session nailed down a firm ceiling on that missed leftover for any power t-to-the-n, showing the gap between t^n and its linear estimate never exceeds a set amount that shrinks like the square of the small step h. And it built that ceiling rung by rung on a ladder (proof by induction), where each new rung reuses the leftover from the rung below plus one fixed extra tile.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

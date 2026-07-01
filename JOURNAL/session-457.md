@@ -98,10 +98,8 @@ the elaborator satisfies. That is the difference between a predicate that
 *describes* an interface and one that *is* one.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a chart that lists, for every pair of directions you can push, exactly what combined push results — a mixing table. This session built an automatic certification machine: staple to that table two passed inspection stamps (swapping the two inputs flips the sign, and a bookkeeping rule for nested combinations holds), drop the stapled packet in, and the machine hands back a fully guaranteed algebraic gadget with no further hand-assembly. The weak-force table su(2) was run through as a live test, and the quark-force table su(3) is now reduced to just earning those same two stamps.
+Analogy confidence: 76/100
 
 ## How this connects to the mass gap
 

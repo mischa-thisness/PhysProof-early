@@ -118,10 +118,8 @@ genuine + 20 specified + 67 axiom-discharged + 1 vacuous) · 3 stuck**.
   in the loop, by default. See Heartbeat 252.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a factory's overnight robot arm that was supposed to keep assembling parts while everyone slept — except the arm had been quietly unplugged, so the conveyor kept cycling empty trays past an empty station about 45 times an hour, its counter happily ticking up while nothing was actually built. This session plugged a real worker back into that station by default (and made a missing worker trip an alarm instead of cycling in silence), unjammed a label printer that had been smearing one shipment's ink across every line of the shipping log, and then walked the whole warehouse re-printing the wall signs, inventory tallies, and catalog so every posted number matched what was truly on the shelves. No new products were built this shift — the point was to make the machine that builds them actually run, and to make every posted count honest.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

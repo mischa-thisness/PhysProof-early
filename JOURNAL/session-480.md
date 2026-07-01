@@ -63,10 +63,9 @@ No sorrys proved this session.
 
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a factory's automatic night-shift logbook whose pen jammed: it scribbled the same complaint line over and over, smeared ink across the page where diagrams should be, and stamped the wrong shift number at the top. You can still tell three finished parts were dropped into the bin that night, but the written account of how they were made is unreadable — the page is kept in the binder only so the page numbers stay in order. This journal is exactly that jammed log, produced by a broken auto-writer and preserved for numbering continuity rather than for its content.
+Analogy confidence: 33/100
+Breaks down where: The session's actual three proofs were never recorded here, so no metaphor can capture the mathematics; this pictures only the corrupt logbook artifact, not any real result.
 
 ## How this connects to the mass gap
 

@@ -154,10 +154,8 @@ CLAY-adjacent / multi-session.
   (`Eq #[_,a,b]`, `LE.le #[_,_,a,b]`, `Iff #[a,b]`, `HEq #[_,a,_,b]`).
 
 ## In plain language
-In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session did two things. First, it showed that a "gentle" operation — one with a speed-governor that can never kick a vector more than a fixed factor per step — can always be wound into a smooth, reversible rotation over time, because each capped kick is further tamed by dividing by a fast-growing factorial, so the compounded motion always settles to a finite total; and it proved this rotation exists for every starting point at once, for the whole space. Second, it sharpened a lie-detector that flags statements secretly saying nothing — like a contract clause reading "the price equals the price" — and that detector immediately caught a real heading that promised "this dimension count is correct" while its fine print only said "X equals X", forcing it to state the fact it had claimed.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

@@ -169,10 +169,8 @@ file granularity. That this is possible without a new theory is itself a
 small confirmation of the framework's structural fitness.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a 232-house neighborhood being graded by a team of eight home inspectors who split the work, each scoring their share of houses on the same eight-point checklist (foundation, wiring, plumbing, and so on). Before anyone starts, the inspectors agree on the scores for a handful of sample houses, so everyone grades on the same curve instead of drifting apart, and whenever a room is ambiguous they mark it down rather than up. The finished scorecards then get pinned to each front door, so anyone clicking on a house instantly sees its rating and the reasons behind it. No house was renovated in this pass; it was pure inspection, mapping out which homes most need work in a later season.
+Analogy confidence: 86/100
 
 ## How this connects to the mass gap
 The audit's primary mass-gap connection is **prioritisation**, not

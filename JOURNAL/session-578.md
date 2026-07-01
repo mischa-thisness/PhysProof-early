@@ -151,10 +151,8 @@ The genuinely hard work is now isolated in step 2's density requirement.
   required no real argument — `subst` + `rfl`.
 
 ## In plain language
-In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture surveyors who have each drawn an accurate map of a growing series of nested districts — a small one, a larger one that contains it, a larger one still — and wherever two of their maps overlap they agree exactly. This session stitches all those local maps into one seamless master map of the whole combined territory, carrying a single legend instead of one per surveyor (the earlier work had proved the map trustworthy on each district separately, but Stone's theorem needs a single map over their union). It then checks that the master map preserves every distance perfectly, and shows that if the districts eventually blanket the entire region — the one fact left as an open assumption — the map extends cleanly to cover everywhere.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

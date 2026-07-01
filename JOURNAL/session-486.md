@@ -57,10 +57,8 @@ No sorrys proved this session.
 (no formalization insights recorded)
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Nothing mathematical was actually built here: the automatic journal-writer jammed like a photocopier stuck on one sheet, spitting out the same "section incomplete" slip over and over instead of a real report, and even its title slid a few numbers out of register. No proofs were filed this session; the entry survives only as a numbered placeholder on the shelf, marking a stretch where the logging machine, not the physics, was the thing that ran.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

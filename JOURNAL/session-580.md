@@ -122,10 +122,8 @@ spectral truncation, but is not a formal corollary of the former.
   (the exact chain already used at the T=0 non-vacuity witness).
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+An earlier session had finished a machine that stretches a partly-built gadget until it covers the whole workshop, but it runs only when fed one specific grade of a certain part, and there are two grades that look nearly identical on the label, the cheaper of which won't actually turn it. This session stopped scribbling 'needs the part' as a loose note and instead stamped the exact required grade onto the intake socket itself, proved that what the machine reads at that socket is precisely that grade and nothing weaker, and then ran the whole assembly end to end on a toy gadget where the right grade is trivially on hand. Now the finicky distinction can no longer be quietly swapped for the easier, wrong one, and the single genuinely hard-to-source grade of part is a clearly labeled back-order instead of a vague gap.
+Analogy confidence: 72/100
 
 ## How this connects to the mass gap
 

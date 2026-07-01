@@ -177,10 +177,8 @@ modification is < N minutes old. Captured as a future improvement; not
 in scope this session.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tallying a long receipt whose items shrink fast as you read down: however far you stop, the running subtotal never tops the final grand total. This session proved exactly that for an infinite power-series 'receipt' (its terms are ‖seqₙ‖·‖t‖ⁿ⁄n!), then added a shelving trick — instead of measuring each case at its exact value, price them all at one fixed halfway mark, so a single ceiling height fits every smaller case under the same shelf. That one uniform ceiling is the bound Nelson's theorem needs to promote a symmetric operator into a well-behaved time-evolution 'clock,' one rung on the ladder toward the Yang-Mills mass gap. (Alongside this, the session also wired plumbing scripts, but the math heart is these sum bounds.)
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

@@ -73,10 +73,8 @@ The faithful embedding is `id`. The volume is the constant `0`.
   Clay-grade content; needs genuine YM Euclidean measure.
 
 ## In plain language
-In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of bolting two machine parts together on an assembly jig: they were the right shape, but their spec-plates carried mismatched 'which-tier' stamps, so the jig refused the fit until the worker hand-stamped the exact matching tier code onto one part. With that stamp fixed, the proof took the easy structural route: it showed the discrete causal-web 'fits inside a spacetime' by handing the very same set back to itself through the identity map, so the fit is genuine but trivial. The hard physics -- actually reconstructing a smooth spacetime from the density of the causal web -- isn't done here; it stays parked in a separately assumed rule.
+Analogy confidence: 72/100
 
 ## What should happen next
 

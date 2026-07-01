@@ -100,10 +100,8 @@ to document the rescaling plainly (the section docstring does) so a reader is
 not misled into expecting the textbook numerals.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session writes down the combination chart for the eight basic 'directions' of the strong force (the gluons) — a table saying which direction you get when you pair up any two of them. Two everyday tricks keep the chart clean: they fill in only the top half and get the bottom half for free by flipping every sign (if pairing A-then-B gives +C, then B-then-A must give −C), and they re-measure one of the eight rulers in units √3 longer so all the ugly √3 fractions turn into tidy halves and whole numbers — the same object on a friendlier scale, like relabelling a recipe from '0.87 cups' to 'half a bigger scoop' so the arithmetic stays clean. Finally they spot-check one cell — pair direction 1 with direction 2, get direction 3 — to confirm the whole table was copied down correctly.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 
