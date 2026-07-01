@@ -134,10 +134,8 @@ the bridge the conclusion needs. Neither is closable without either fraud (a) or
 gaps. The ranking pipeline scores open sorrys; it cannot see "the next true lemma that isn't a sorry yet."
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a set of fair, well-balanced measuring dials. Because each dial is balanced (the operator is symmetric), its needle can only land on the real numbers printed along the ruler, never on some impossible off-the-ruler ghost value (eigenvalues are real). When two different readings come up, the hidden settings that produce them point in directions exactly perpendicular to one another (eigenvectors for distinct eigenvalues are orthogonal). And the yes/no filters that ask "is the reading inside this band?" can be stacked in any order, so band A then band B keeps the same survivors as B then A (spectral projections commute); a dial with no stuck notches simply slides smoothly across its whole range (purely continuous spectrum).
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 The Yang–Mills mass gap is defined spectrally: `σ(P₀) = {0} ∪ [Δ,∞)` with `Δ > 0`. Every concrete result

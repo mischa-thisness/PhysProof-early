@@ -111,10 +111,8 @@ genuine multi-step builds (the adjoint needs its own domain + denseness argument
   integrands give equal integrals regardless of integrability.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a translucent filter laid over a photograph, where each spot of the filter carries its own fixed brightness factor; applying this session's operator just multiplies the photo's value at every point by the local factor sitting over it. Only photos that still have finite total "energy" after filtering are let in — a filter that spikes to enormous values somewhere would blow certain photos out of bounds, so the operator lives on that restricted (yet densely-packed) collection of admissible photos. And when the filter's factors are ordinary real numbers with no color-twist, comparing "filtered photo A against photo B" reads exactly the same as "A against filtered B" — that left-right interchangeability is the plain-language face of the operator being symmetric, which is the precondition for it later modeling a genuine physical observable with real measured values.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

@@ -96,10 +96,8 @@ helper and everything else are untouched.
   fast).
 
 ## In plain language
-In everyday terms: no local hidden-variable theory can reproduce quantum correlations. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine backing up a 310-folder filing cabinet to an off-site vault. The old routine photocopied every folder, all 310, on every trip — fifteen slow minutes during which a dropped phone call could leave the whole errand half-done. The fix keeps a sticky note marking exactly which folders were last filed away safely, and on each trip copies only the handful changed since then — usually none, so the errand finishes in seconds. The clincher: that sticky note only advances after every copy has actually landed, so if one folder's copy fails it stays on next trip's to-do list and gets retried, never silently lost.
+Analogy confidence: 91/100
 
 ## How this connects to the mass gap
 

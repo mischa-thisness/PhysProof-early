@@ -107,10 +107,8 @@ set fact replaces the three cases. The membership half is two positive-measure i
   toy model and the gapless position operator are the same theorem, two symbols apart.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a tuning dial whose printed marks read 0 and then jump straight to a threshold Δ, leaving the whole band between them blank — the instrument can sound silence (0) or any pitch at or above Δ, but nothing in between. The session built exactly such a dial as a precise mathematical operator and proved its set of reachable settings (its spectrum) is just the printed marks, which by construction skip the (0, Δ) band: a clean, machine-checked spectral gap. The slick step was noticing that every printed mark already sits inside one fixed labelled strip, so any forbidden number is automatically too far from that strip to ever be hit — replacing three separate checks with a single distance measurement. The caveat the session insists on: the real Yang–Mills instrument is not a simple printed dial, so this pins down what a gap is, not how to prove the hard one exists.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

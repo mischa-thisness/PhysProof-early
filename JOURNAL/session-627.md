@@ -65,10 +65,8 @@ treatment; flagged, not started.
   independent of the `whnf`-prone `toLp` machinery.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a bank of volume knobs, one per pitch, that amplify an incoming sound by a fixed amount at each frequency. A track is "allowed in" only if, after this amplification, its total energy still comes out finite. This session proves that turning every knob down can only let more tracks in: if one amplifier is no louder than another at every pitch, then anything the louder amplifier kept under budget, the gentler one keeps under budget too. So a smaller multiplier has the more forgiving — strictly larger — set of acceptable inputs.
+Analogy confidence: 86/100
 
 ## How this connects to the mass gap
 

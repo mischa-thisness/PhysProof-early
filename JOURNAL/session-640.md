@@ -90,10 +90,8 @@ remain the raw record; the koans are what survived re-reading.
   stretch's truth from scattered hourly notes into one re-readable place.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a captain who has just finished a long leg of a voyage. Instead of immediately setting sail again, she sits with a month of hourly logbook scribbles, reads them all back, and copies out the three lessons that kept recurring onto clean index cards pinned above the chart table. No new water was crossed this stop — the work was consolidating scattered daily notes into a few durable, re-readable cards at the natural break between legs, so the next voyage starts from clear ground.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 

@@ -64,10 +64,8 @@ is the build). Deferred to a focused iteration. Then: closability → self-adjoi
   progress, not a stub, because it is a true reusable lemma on its own.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture multiplying a sound recording by a volume curve that says, instant by instant, how much to amplify it. Some recordings, run through a curve that spikes toward infinity, blow up into infinite total energy — those are out of bounds, and the rest make up the operator's allowed set (its domain). This session settled two bookkeeping facts about that set: two volume curves that agree everywhere except on a negligible scattering of instants allow exactly the same recordings, so only the curve's almost-everywhere shape matters; and any recording whose amplified loudness stays under a fixed multiple of its original loudness is automatically allowed, so capping the curve at a ceiling always yields an allowed recording. That last fact is the "the capped versions are inside the set" half of the still-unfinished proof that allowed recordings can approximate any recording whatsoever.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 

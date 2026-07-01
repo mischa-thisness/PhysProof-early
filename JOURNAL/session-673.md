@@ -78,10 +78,8 @@ no `sorryAx`, no project axioms, no Mathlib-debt. Full build clean (8612 jobs, 0
   (`HasDerivAt.const_add`) — the in-house-discharged infrastructure.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture walking a marked trail while turning a dial, where each trail post tells you how far to nudge the dial — and crucially the posted amount depends only on where you are standing, not on how far the dial has already turned. Then your final reading is just the starting reading plus the running tally of every nudge you passed, a plain sum (the integral) with no need to simulate step by step. This session proves that running tally always gives a valid answer (existence) and that two walkers who start at the same reading and obey the same posts must finish identically (uniqueness). The shortcut only works because the instructions ignore the dial's current position; if a nudge's effect changed depending on the dial's setting — like stacking three-dimensional rotations, where order matters — you'd have to grind through it carefully instead of just adding, which is the harder non-abelian case the session deliberately left for later.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

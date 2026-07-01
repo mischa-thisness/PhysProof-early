@@ -91,10 +91,8 @@ conjunct is *not used* — the structural half needs only the cheap two.
   the analysis tells you exactly where the genuine work — and the right context for it — lies.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture sorting measured energies into a bin where an earlier result already established that every value sits either at one lone 'resting' point pinned at zero or somewhere in the open-ended band running from Delta upward. This session handled the spread-out (continuous) energies: since by definition they are never that single pinned-at-zero value, they must all land in the band at Delta and above. The tidy part is the bookkeeping — a value only earns the 'continuous' label if it ticks three separate boxes, yet proving it lands in the band needed just two of them (it isn't the pinned value, and the operator fails to reach every target). The hard third box, that the value fills its space densely, was deliberately left untouched, because that analytic check is only needed for the reverse claim that every value in the band is actually realized.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

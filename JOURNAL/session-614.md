@@ -111,10 +111,8 @@ iteration with fresh context, not blocked.
   a dead daemon would have produced confident, wrong "ok" verdicts.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a mixing board where every point of a signal has its own fixed volume knob, set by a profile phi; the operator just plays each part of the signal through its own knob. The 'reverse' version of the board (the adjoint) is the same setup with every knob's phase mirrored -- its complex conjugate -- and when all the knobs are plain real volumes with no phase twist, the board is identical to its own reverse, which makes it an honest measuring instrument (a self-adjoint observable). The only readings such a board can ever register are the real volume levels its knobs actually take, which is why the operator's spectrum stays on the real line.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 

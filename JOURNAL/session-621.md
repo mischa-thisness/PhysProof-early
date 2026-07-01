@@ -68,10 +68,8 @@ as a `LinearPMap` on `D_φ`, **closability**, **self-adjointness** for real `φ`
   `= ⊤` recovery lemma is what certifies the unbounded definition is consistent with the bounded one.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a stereo whose volume dial is set differently for every pitch — some pitches barely nudged, others cranked up enormously; that location-by-location cranking is what multiplying a signal by the function phi does. If some pitch is cranked too hard the output blows past finite total energy and is no longer a usable signal, so this operator simply doesn't accept every input. This session catalogs exactly which input signals survive the cranking — stay at finite energy — and proves the catalog is self-consistent: add two survivors together or turn one down and you still have a survivor (the domain is a subspace). It also shows that if the dial is capped at some fixed maximum everywhere, every signal survives and the catalog becomes the entire collection — recovering the ordinary bounded case exactly.
+Analogy confidence: 81/100
 
 ## How this connects to the mass gap
 

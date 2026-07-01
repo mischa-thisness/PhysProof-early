@@ -72,10 +72,8 @@ is not off-the-shelf). Deliberately scoped for sustained focus, not fragmented.
   any spectral construction built on `essRange`.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture flinging paint at a target where almost every drop lands somewhere; the "essential range" is the patch of the target the paint actually covers, ignoring a negligible scatter of stray specks. This session proves that patch is closed, meaning it has no pinhole gaps along its edge: any spot you can crowd right up against with real, non-negligible hits genuinely belongs to it. The proof works by showing the bare zone outside is wide-open territory rather than scattered dots: if a small circle around some spot catches essentially no paint, then a slightly smaller circle around every nearby spot sits entirely inside that bare circle, so bareness always spreads as a region. And because the multiplication operator's spectrum is exactly this covered patch, the operator's spectrum inherits the same no-pinhole closedness for free.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 

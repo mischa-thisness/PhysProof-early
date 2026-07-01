@@ -135,10 +135,8 @@ built first try.
   build).
 
 ## In plain language
-In everyday terms: no local hidden-variable theory can reproduce quantum correlations. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Three numbers had simply been written by hand onto the project's spec sheet — the Mermin score of 4, a quantum pair's perfect -1 anticorrelation, and the Josephson voltage-versus-frequency relation. This session re-derived each one straight from the underlying gear-work of the quantum operators, like clipping a meter onto a wire to confirm it really carries the voltage printed on its label instead of trusting the sticker. It even checks the seal is tight: scratch out the 4 and write 3, and the machinery refuses to agree — so each printed number is now genuinely pinned to what the math produces, not just asserted next to it.
+Analogy confidence: 86/100
 
 ## How this connects to the mass gap
 

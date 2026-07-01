@@ -82,10 +82,8 @@ theorem via `#print axioms`). Built and verified inline in `main`.
 - `assert_no_sorry asymptotic_freedom_matches_derived`.
 
 ## In plain language
-In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture testing how tightly a knot grips at three steadily increasing tensions and recording that the grip loosens each time — that is the experimental log of the strong force weakening as you probe quarks at higher energies. Separately, you had already proven from the rope's own construction that a single structural number carries the sign that forces any such knot to loosen under tension (the positive coefficient that flips the force's response negative). This session does one short stitch: it staples the recorded loosening directly onto that proven cause, so the measured trend is now formally certified to come from the proven sign rather than merely sitting beside it in the same file.
+Analogy confidence: 78/100
 
 ## How this connects to the mass gap
 

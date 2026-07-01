@@ -76,10 +76,8 @@ frontier still has Leggett-Garg, quantum Zeno, Kochen-Specker (all uncovered).
   to the project's Yang-Mills anchor: the gauge-invariant loop observable, measured.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture two hikers walking around opposite sides of a fenced-off whirlpool in a river. The water along both footpaths is perfectly still, so neither hiker feels any current the whole way around (the magnetic field is exactly zero where the electron actually travels). Yet because a hidden swirl is sealed inside the fence, when the two meet on the far side their stopwatches are out of step by an amount fixed entirely by how much swirl is penned up, not by anything they felt en route. This session pins down a real lab version of that out-of-step reading (Tonomura's shielded-flux experiment), certifies it matches the predicted amount to within a few percent, and proves that a "you felt nothing, so nothing happened" account is flatly ruled out by the data.
+Analogy confidence: 77/100
 
 ## How this connects to the mass gap
 

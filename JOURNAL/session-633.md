@@ -96,10 +96,8 @@ reduces* to the single analytic lemma.
   measure-theory lemma with a written proof.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a graphic-equalizer board that scales each frequency of a sound by its own fixed dial setting φ — that is the operator M_φ. Its "mirror" board (the adjoint) is the same set of dials but phase-flipped, i.e. set to the conjugate φ̄; when every dial is a plain real volume knob with no phase twist, the mirror board is bit-for-bit identical to the original, and that identity is exactly what "self-adjoint" means here. The session's real find was that the only thing still left to nail down is not how the board acts but which incoming sounds it is even allowed to handle without their total energy blowing up to infinity — proving that this one list of admissible inputs is the same for the board and its mirror is the entire remaining job.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

@@ -99,10 +99,8 @@ forward item remains the full graph realization of the n ≤ 4 cone.
   no theorems about it is closer to decoration than mathematics.
 
 ## In plain language
-In everyday terms: a region's information is capped by its boundary area, not its volume. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture three overlapping clubs and the rumors circulating in each. 'Mutual information' is how much rumor two clubs hold in common, and this session re-proves that this overlap can never be negative; it then defines a three-club quantity and shows that 'monogamous' sharing (that quantity staying at or below zero) is the case where rumors spread in tight pairs rather than leaking equally across all three. None of these facts were newly discovered — the underlying inequalities were already proven — so the real work was relabeling each one with the standard textbook names the field uses, like renaming the rooms on a floor plan you already drew to match what everyone in the building actually calls them.
+Analogy confidence: 74/100
 
 ## How this connects to the mass gap
 

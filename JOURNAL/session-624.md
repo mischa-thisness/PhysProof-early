@@ -75,10 +75,8 @@ timeout on the `MemLp.indicator…toLp` term. Both deferred to a dedicated focus
   `whnf` cost) and what to skip (the saturated benchmark space).
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a giant mixing board with one volume knob per channel, each preset to a value the recipe φ dictates; the operator just turns every channel's gain up or down by its own knob. The "spectrum" is the collection of settings the board actually relies on — throwing away a negligible handful of channels you essentially never feed signal into. This session proved that if no knob is cranked past level M (apart from those negligible channels), the whole panel of used settings sits inside the level-M band, and that band is closed with no missing edge — a tidy, bounded dial range (compact). That tidiness is exactly the precondition the downstream spectral toolkit needs.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

@@ -76,10 +76,8 @@ ceiling, the Pan et al. (2000) `M = 2.83` measurement is now validated against a
 `2`-vs-`4` window whose *both* endpoints are kernel-checked.
 
 ## In plain language
-In everyday terms: no local hidden-variable theory can reproduce quantum correlations. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture three players who each fill out two cards in advance, every card showing just heads or tails (+1 or -1), and they cannot change a card once the game starts. A referee scores their cards with one fixed formula that multiplies the answers together in four set combinations, and the session proved -- by literally checking all 64 ways the six cards could be filled -- that this score can never beat 2, and that 2 really is reachable. Quantum particles playing the very same game score 4 (the result from the previous session), and because no pre-agreed stack of cards can push past 2, the gap between 2 and 4 is exactly the room in which 'the particles were just following a hidden script written ahead of time' gets ruled out.
+Analogy confidence: 83/100
 
 ## How this connects to the mass gap
 

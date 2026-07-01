@@ -79,10 +79,8 @@ in `MEMORY.md`, cross-linked to `project_diagonal_spectral_arc`. No build; no Le
   reflective layer constrains the work layer — which is the point of writing it down.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a long hiking trail walked in legs, where each leg is taken by a fresh person who never saw the earlier stretch and inherits only the notes left behind. At dusk this hiker recognizes the rest of the route is real bridge-building work, not a quick stroll, and probing a hoped-for shortcut shows it just loops back to the same hard mountain pass. So rather than bushwhack in the dark and risk a wrong turn, they pin a careful note to the map — here is exactly where the trail stalls, here is the one bridge that has to be built, here are the traps — and make camp, leaving a clean hand-off instead of a tired blunder.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

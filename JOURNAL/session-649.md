@@ -223,10 +223,8 @@ characterization of nonneg tsums.
   proof is ~115 lines and not ~400.
 
 ## In plain language
-In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a transformation as a giant photograph whose total amount of detail, summed across infinitely many fine features, is finite (that finiteness is the "Hilbert-Schmidt" condition). The session proved that any such transformation can be reproduced to any accuracy you like by keeping only finitely many of its features at a time, because the detail you discard each round — the tail — can always be shrunk toward zero. Since every finite-feature version is simple and well-behaved, and the leftover detail vanishes in the limit, the full transformation inherits that good behavior: it is "compact," essentially as tame as a finite picture. As a side ingredient the session also built the infinite-sum version of the rule that the overlap of two such pictures can't exceed the product of their individual sizes (Cauchy-Schwarz).
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

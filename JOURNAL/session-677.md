@@ -152,10 +152,8 @@ without softening.
   sorry is a marker, not a target.
 
 ## In plain language
-In everyday terms: a region's information is capped by its boundary area, not its volume. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a map of towns joined by roads; draw a border that puts some towns inside and the rest outside, and the session's "cut" simply counts the roads crossing that border. The first result is a diminishing-returns rule: merging two bordered regions never costs more crossing-roads than the two separate borders did (cut(X∪Y) + cut(X∩Y) ≤ cut(X) + cut(Y)), and from that one counting fact two universal "fairness" laws about how regions can share information fall out for free. The twist is a third law — that information can't be shared three-ways too generously — which does NOT follow from counting alone: they hand-built a specific four-corner gadget that obeys the first two laws but breaks the third, proving the third carries genuinely extra geometric content.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

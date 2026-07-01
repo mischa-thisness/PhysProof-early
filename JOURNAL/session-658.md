@@ -93,10 +93,8 @@ parameter-free quantum-mechanical consequence, the analogue of Tsirelson's 2√2
 distinction the carry-forward insisted on: a real theoretical bound, not just a measurement.
 
 ## In plain language
-In everyday terms: no local hidden-variable theory can reproduce quantum correlations. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture two rulers laid side by side, each marked with a "still-allowed" zone. The local-hidden-variable rulebook permits readings only up to the 2 mark; the quantum rulebook stretches the allowed zone all the way to the 4 mark. The experiment with three entangled photons (Pan et al. 2000) reads 2.83, and even its measurement-error band — from 2.74 to 2.92 — sits entirely past the classical 2 mark yet comfortably below the quantum 4 mark. This session machine-checked exactly that fit: the whole band slides inside the quantum zone (the consistency theorem) while its lowest edge already clears the classical lid (the falsifier), so no local-hidden-variable account can hold.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap / It from Bit
 This channel sits on the It-from-Bit anchor rather than Yang–Mills. The GHZ argument is the sharpest

@@ -152,10 +152,8 @@ API does the work once the right Mathlib lemma is named. The one under-estimate
   `rfl`. No need to expose `RCLike.I` in the user-facing statement.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a scale that can only weigh single objects, giving one plain non-negative number and never a relationship between two things. To learn how two ingredients pair up — a quantity that also carries a direction, like a clock hand pointing at some angle — you weigh four mixtures: the two added together, one subtracted from the other, and two more after giving one ingredient a quarter-turn; a fixed recipe then folds those four plain weights into the full directional cross-relationship. This session showed that the system's directly-readable spectral weights (squared lengths of states projected onto an energy band) already pin down the richer complex pairing between any two distinct states, and that this pairing flips to its mirror image when you swap the two states and adds up cleanly across non-overlapping energy bands.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 

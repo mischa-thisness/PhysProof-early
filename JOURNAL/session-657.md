@@ -91,10 +91,8 @@ the derived layer has commutativity (`proj_commute`, s655), binary additivity, a
 ~one `proj_finite_sum`/`proj_inter` invocation plus set-algebra, and none reaches back to a new axiom.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a prism that splits a beam into color bands, with a tinted filter assigned to each band: the filter for band S passes exactly the part of the beam whose color lands in S. This session proved two bookkeeping rules for those filters. First, if two bands don't overlap, the single filter for the combined band passes exactly what the two separate filters pass added together. Second, the filter for 'every color except band S' is just a clear pane with the S-filter subtracted out -- the whole minus the part.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 The mass gap is `σ(P₀) = {0} ∪ [Δ,∞)`, a statement about where the Hamiltonian's spectral measure

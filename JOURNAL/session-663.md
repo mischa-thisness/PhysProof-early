@@ -120,10 +120,8 @@ diagonal `scalarPVMMeasure` uses. Today proves the `m_iUnion'` field exists
   uses. Worth noting before pricing the wrapper as trivial.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of slicing a long measuring strip into countlessly many non-overlapping pieces and taking a reading on each, so the pieces always total the reading for the whole strip — that adds-up-perfectly rule is what makes something a proper measure. Here the reading is a complex number built by one fixed recipe (subtract the second of four readings, then add a quarter-turn twist of the third and fourth) out of four ordinary positive length-like readings that were already known to total correctly piece-by-piece. The session showed that because each of those four already adds up across infinitely many slices, the combined complex reading inherits the same total-up-perfectly behavior automatically, with no fresh checking — turning the slice-by-slice spectral readings into one bona fide complex measure.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

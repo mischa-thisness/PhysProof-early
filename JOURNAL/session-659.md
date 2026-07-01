@@ -91,10 +91,8 @@ wants a checkmark. Naming the two gaps precisely (one a decision, one calculus-b
 defense against both errors.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a crew told they must build a whole footbridge across a river before two buildings can be wired together — then they actually walk down to the bank and find the bridge already standing, built in an earlier job and forgotten. This session was that walk-down: re-inspecting a task long priced as "build the spans from scratch" and discovering only two small pieces remain — deciding exactly where to bolt the walkway onto each building (a call for the site owner, not the crew) and fitting one last connector that needs a specialized tool not yet delivered to the site. Rather than fake a finished bridge to look productive, the crew files an accurate survey and routes the placement decision up to the owner.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 The mass gap is a spectral statement about `P₀`'s measure `E`. Every CPT / vacuum / one-particle-space

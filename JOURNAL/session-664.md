@@ -149,10 +149,8 @@ theory and the representation are the next arc.
   unfolds to `measureOf' = offDiagSetFn E x y`.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a rule that, for any stretch of a tuning dial, tells you how strongly two signals overlap inside that stretch. Until now that was just a recipe on paper. This session forged it into a certified measuring jug for the whole number line: an official gauge that assigns an amount to any region and obeys three rules — an empty region holds nothing, any region outside the jug's legitimate markings is forced to read exactly zero (no fudging that away), and slicing a region into infinitely many non-overlapping pieces makes the slice-readings add back up to the whole. Once you own a certified jug, you can finally pour functions through it and integrate; before, the integral had nothing real to measure against.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

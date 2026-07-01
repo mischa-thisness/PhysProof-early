@@ -75,10 +75,8 @@ scanner preserves it) had to be mapped before R6 could be trusted to stick.
   inside a `/-- -/` comment.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session fixed the project's own work habits rather than any physics proof. Picture a chore chart on the fridge that only ever suggested "tackle the hardest jobs, never give up" with nobody enforcing it; the rebuild swaps it for a kitchen door that won't open until you've actually scrubbed the pot that has sat dirtiest the longest, and it can tell a real scrubbing from someone who merely glanced at the pot and scribbled "looked at it" on the chart. It also adds a tireless helper that tries every key on the keyring against a stuck lock and, when none turns it, puts every key back exactly where it was so nothing is disturbed. Finally it recounts how many jobs are genuinely still open (12) by setting aside the 11 that are deliberately, permanently left undone.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 

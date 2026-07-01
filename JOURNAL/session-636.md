@@ -95,10 +95,8 @@ Mathlib spellings before committing to the proof, then the two-direction `essRan
   re-done. The cost of the s635 abstraction is amortised across every instance from here on.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of the position operator as an endless tape measure laid along a number line: asking "where is the particle?" can return any real reading at all, with no skipped marks and no specially favored ones. The proof works by checking which readings the tape genuinely covers — pour ink along the line and every real number sits inside its own little inked stretch (so it counts as reachable), while any point sitting even slightly off the line stays a fixed distance away and never gets inked (so it is excluded). The result is one perfectly unbroken band of allowed readings — the exact opposite of a ruler with only a few notched positions and gaps between them.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 

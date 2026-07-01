@@ -69,10 +69,8 @@ statement-verification result, not a proof.
   retrofitting the existing bundle.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine being handed a task to prove you can always trace a continuous route across a map, then discovering the "map" is a blank sheet listing only place-names — no roads, distances, or scale. With so little pinned down, the task is trivially "done" under one reading (point anywhere and call it a route) and flatly impossible under another, so no honest answer exists at all. The standard route-finding tools also need a properly surveyed map to grip, and this sheet gives them nothing to work with. The session's real result was catching that the question itself was under-specified, and choosing to draft a fully surveyed map beside it rather than pretend the blank one could be solved.
+Analogy confidence: 78/100
 
 ## How this connects to the mass gap
 

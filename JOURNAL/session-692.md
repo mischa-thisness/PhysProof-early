@@ -103,10 +103,8 @@ measurement is now validated against a `[0,4]` interval whose upper endpoint is
 a kernel-checked operator norm.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture four people pulling on the same rope, each able to pull with a strength of at most 1. No matter how they coordinate, their combined pull can never top 4 — that "the team total can't beat the sum of each person's cap" step is the triangle inequality. This session proved not only that 4 is an unbeatable ceiling but that it is actually reached: there is one special line-up (the GHZ arrangement) where all four pull in perfect unison and the total hits exactly 4, so the maximum strength of this combined "Mermin" tug is pinned to be precisely 4 — a sharper result than the earlier two-person (CHSH) case, where only the "can't exceed" half had been nailed down. A real lab measurement of about 2.83 then sits comfortably inside the proven 0-to-4 range.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

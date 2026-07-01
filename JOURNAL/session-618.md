@@ -68,10 +68,8 @@ basis-free unbounded `D_max`, more empirical benchmarks.
   hypothesis (null level set) exactly where the physics lives.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This operator works like a long dimmer wall where every point along the wall is painted a slightly different brightness, and no single brightness is shared across any stretch of real width. A "pure mode" (eigenvector) would need a whole stretch of the wall held at one exact brightness, so that the operator just rescales it by a single number everywhere — but because each brightness value occupies only a vanishingly thin sliver of the wall (a null level set), no such uniform stretch exists, and so there are no pure modes at all. Every brightness still belongs to the operator's full range of behaviour; you simply can never pin one down cleanly, only crowd arbitrarily close to it with an ever-thinner sliver.
+Analogy confidence: 81/100
 
 ## How this connects to the mass gap
 

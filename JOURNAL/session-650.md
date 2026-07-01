@@ -178,10 +178,8 @@ Logged via `attempt-log.py` as
   summability argument, not a `rw` failure.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture two paired machines wired into a single balance: one loads an item, the other unloads it, and the bookkeeping rule says weighing the loaded item on the left should always read exactly the same as weighing the unloaded item on the right. The catch is that each scale was built to quietly show zero whenever an item exceeds its capacity instead of flagging an error, so the supposedly-always-true balance silently breaks the moment some item overloads one scale into that zero reading. This session found one such overloading item, proved the blanket rule false, scrapped it, and replaced it with the honest version that holds only as long as both items stay within the scales' weighing range.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

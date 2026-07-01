@@ -142,10 +142,8 @@ Full build clean (8605 jobs).
   is the actual remaining work for the CAR discharge.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture two warranty cards, each stamped "holds no matter how much you load it." The first card covers a stack of plates that can grow arbitrarily tall — pile on enough and it topples, so the blanket promise is simply false; the session tore that card up and reissued it to cover only "stacks up to N plates," the honest finite case. The second card covers a slot that admits at most one coin, so it physically cannot be overloaded and its blanket promise is genuinely true — that card was double-checked and kept. The deciding question for each was whether the load has a ceiling: the unbounded bosonic creation operators break the always-true claim, while the one-coin-per-slot fermionic operators (Pauli exclusion caps them) keep theirs safe.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

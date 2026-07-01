@@ -103,10 +103,8 @@ symlinked-`.lake` build): applied via diff-and-cp (confirmed the diff only repla
   measure-theory tail.
 
 ## In plain language
-In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a graphic equalizer that boosts or cuts a recorded signal by a fixed amount at every point, like a bank of volume knobs whose settings are the function phi. The operator's "adjoint" is the same equalizer with every knob's value mirror-flipped (complex-conjugated); when each knob is set to a plain real gain — no phase twist — the equalizer is identical to its own mirror image, and that's exactly what self-adjoint means and what lets you read off its full set of response frequencies (the spectral theorem). The hard part proved this session is that the symmetry still holds when the knobs can be cranked arbitrarily loud, which forces careful bookkeeping: you only admit input signals whose boosted version still has finite total energy, and you verify that bound by checking it on louder and louder capped slices and seeing the totals stay in check.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

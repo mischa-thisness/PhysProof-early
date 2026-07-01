@@ -96,10 +96,8 @@ no oleans).
 - Empirical falsifiability confirmed (`value := 2 → 3` breaks the build).
 
 ## In plain language
-In everyday terms: no local hidden-variable theory can reproduce quantum correlations. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a dial that two friends set up together and then split, each keeping one of the matched twins. Alice rotates her dial to one of four labelled notches and hands it back; because the pair was prepared together beforehand, each notch leaves the joint setting in a configuration that cannot be confused with the other three. This session proves those four settings really are mutually unmistakable (pairwise orthogonal) and that cleanly choosing among four options is worth exactly two yes/no answers — log₂ 4 = 2 — so the channel's headline '2 bits per qubit' is computed from the count of distinguishable settings rather than just declared. Flip the '4' or the '2' and the bookkeeping no longer balances, which is how the proof shows the number is load-bearing.
+Analogy confidence: 76/100
 
 ## How this connects to the mass gap
 

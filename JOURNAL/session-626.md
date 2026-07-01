@@ -72,10 +72,8 @@ charter Layer 1's unbounded-operator spectral theorem.
   it precisely in the s624 POSTMORTEM is what let this iteration solve it in one shot.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a graphic-equalizer amplifier whose gain knob is set to a different level at every point along a signal, with some spots cranked impossibly high. Feeding a normal finite-energy signal f through it gives the boosted output phi times f, and where the gain spikes that output's energy runs to infinity and falls outside the space, so the amplifier only truly accepts signals that stay finite-energy after boosting; that admissible set is the operator's domain. This session proved that admissible set is dense: any signal at all can be approached as closely as you like by muting the slivers sitting under the most extreme gain settings and then progressively raising that cutoff, so the trimmed copy converges back to the original.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 

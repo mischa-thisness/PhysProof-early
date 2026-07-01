@@ -148,10 +148,8 @@ work was easier than thought, not harder).
   generic `Measure` API already closes it before reaching for `proj_*`.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a sound-level meter that reports how much power a recording carries in each band of pitches: the recording is the state x, and the meter's reading across bands is the measure μ_x. This session pins down two rules for how that meter responds when you adjust the recording rather than the band you inspect. First, turn the volume up by a factor c and the power in every band rises by c² — power grows as the square of the amplitude, the same quadratic signature as the Born rule. Second, a balance rule: take two recordings, and the meter on their sum plus the meter on their difference always equals twice the meter on each alone (the parallelogram law) — and because both rules hold band-by-band identically, the genuinely new content lives in how the meter answers to the recording, not to which band you pick.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

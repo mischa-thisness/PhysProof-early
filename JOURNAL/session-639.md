@@ -97,10 +97,8 @@ with `φ · 1_S =ᵐ 0` (symbol zero on `S`), domain membership via `memLp_congr
   plus atom analysis.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a long strip painted with a continuum of shades, one shade at each position, where the operator's value at a spot is just whatever shade is painted there. A shade counts as a true "named color" of the strip only if a whole block of it — not a single hairline width — is painted that exact shade. This session proved the toy operator's strip is painted solid with one shade (call it "0") across a finite block, so that lone named color is the ground state, while every other shade above a threshold Δ shows up only at a single isolated point and so fails to qualify. The strip therefore has exactly one named color, then a clean empty gap of width Δ, then an unbroken gradient — the same vacuum-plus-gap-plus-continuum shape the mass gap asserts.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 

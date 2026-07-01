@@ -112,10 +112,8 @@ piece of the quantum-CHSH derivation is the operator-norm step `‖C_Pauli‖ �
   `smul_smul` collapse `(r•a)(s•b)` to `(rs)•(ab)`, then evaluate the scalar.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture two distant players each holding a pair of measurement dials, scored on how often they coordinate in a fairness game. The dials are like turning a cube about different axes: 'turn about X then about Z' lands you somewhere different than 'turn about Z then about X' — the order genuinely matters. This session first pinned down exactly how much those three turns refuse to swap (the three rotation rules of spin), then fed that mismatch into the game's scoreboard: any classical strategy caps the squared score at exactly 4, and the session computed the precise leftover term — and proved it is genuinely nonzero — that this order-mismatch hands the quantum players, which is why their ceiling (2√2) beats the classical 2.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

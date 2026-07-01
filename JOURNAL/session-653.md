@@ -170,10 +170,8 @@ so the estimate held and the build was tractable in one sitting.
   takes `R`, `ι`, `M` as *explicit* arguments; supply them by name.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a coat-check with two clerks: one hangs a coat on the rack (the creation operator a†), the other pulls one down (the annihilation operator a). Hang-then-grab leaves the rack in a different state than grab-then-hang, and the difference is exactly one coat — because the grabber may pull the very coat just hung, and how often that happens is set by how closely the two coats match (the overlap ⟨f,g⟩); every other coat cancels out term by term. The project had earlier asserted this 'the two orders differ by one' rule as a blanket law, but that law is false when the rack can hold unboundedly many coats; this session proved it honestly for the case where only finitely many coats are ever on the rack.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

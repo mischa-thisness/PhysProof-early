@@ -76,10 +76,8 @@ theorems.
   slot needs no special handling beyond naming the conjugation.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a totaling machine with two input trays: drop a list of contributions in the left tray and another in the right, and it reads out a single number. This session proved the machine obeys the bookkeeping rules you'd expect of an honest till — merge two lists in either tray and the totals add up, scale a list and the readout scales to match — with one deliberate quirk: the left tray applies a mirror-flip the right tray does not, and swapping the trays mirror-flips the readout. You can also split the weighting recipe it runs into pieces and add the partial totals. The real win was the shortcut: once each single line-item is priced by one fixed reference rule, all of this well-behaved arithmetic follows automatically, with no item-by-item checking.
+Analogy confidence: 72/100
 
 ## How this connects to the mass gap
 

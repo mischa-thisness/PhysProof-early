@@ -84,10 +84,8 @@ tail-end reach in a `cost_aware` cycle.
   (s628) paid off immediately here.
 
 ## In plain language
-In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a graphic-equalizer amplifier with one gain knob per frequency band, where the knob for band x multiplies that band by a factor φ(x). If every knob is capped below some ceiling (a bounded symbol), the amplifier safely accepts any recording you feed it — its set of allowed inputs is everything. If some knobs can be cranked up without limit (an unbounded symbol), it only accepts recordings quiet enough in those bands not to blow out, so its set of allowed inputs shrinks to the well-behaved ones. This session proved that the powerful uncapped amplifier, on the occasions when all its knobs happen to sit below a ceiling, behaves identically to the everyday capped amplifier on every recording — confirming the big machine is a genuine extension of the small one, not a rival device sitting beside it.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

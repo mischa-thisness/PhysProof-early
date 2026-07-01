@@ -151,10 +151,8 @@ arcs.
   band that refines the declared window. No existing proof is weakened.
 
 ## In plain language
-In everyday terms: one big symmetry shatters into the Standard Model below a critical energy. (Auto-drafted from this journal’s gut content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a set of product labels whose expected weights had been penciled in by hand. This session re-derived three of those numbers — a magnetic flux unit, two quantum-speed constants, and a mixing angle — so each one now prints straight out of a calculation of its ingredients rather than being trusted because someone wrote it down, even though the figure on the label is unchanged. In parallel, a vague note that said 'this knob's setting fades as you turn the dial up' was sharpened into 'it fades at least as fast as one-over-the-square-root of the dial position' — trading a hand-wave for a measured fade curve. The whole session is one move done twice: upgrading how firmly a number or a trend is established, without ever changing what is being claimed.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

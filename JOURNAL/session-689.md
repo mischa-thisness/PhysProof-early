@@ -36,10 +36,8 @@
 (What did formalization reveal? Cover BOTH: (a) what Lean forced us to be more precise about than textbooks — dependent-type constraints, definitional gaps, hidden hypotheses, false generalizations; and (b) what was surprising, counterintuitive, or deeply revealing about this session — why the math is secretly harder/easier/different than it appears.)
 
 ## In plain language
-In everyday terms: a region's information is capped by its boundary area, not its volume. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Several quantum facts that used to be just printed on the box as known results — that one shared entangled particle can carry two bits (superdense coding), that a certain three-particle measurement maxes out at 4 (Mermin/GHZ), that a Josephson junction's voltage tracks how fast its phase winds — got re-grounded by actually computing them from the underlying parts. It is like a cake recipe that claims 'serves 8': instead of trusting the printed number, the session measures the pan and the slice size and counts the slices itself. The headline piece, superdense coding, shows that nudging your half of a shared pair in one of four distinct ways produces four signals that can never be mistaken for one another, and four cleanly distinguishable signals is exactly log₂ 4 = 2 bits.
+Analogy confidence: 70/100
 
 ## How this connects to the mass gap
 (How does today's work pull the thread toward Yang-Mills? Not "this is important" but HOW — through which intermediary theorems, structures, phenomena. Note the "It from Bit" angle when applicable.)

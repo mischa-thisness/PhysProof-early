@@ -78,10 +78,8 @@ follow-up deferred to keep this iteration focused.
   push it through `le_opNorm` or `notIsUnit_of_not_bddBelow`.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+A multiplication operator is like a long row of volume knobs — one per spot along a track — that scales any signal you feed through it knob-by-knob according to the setting at each spot. This session nails down the lower half of the rule that the whole row's loudest possible amplification equals its single highest knob setting (ignoring a few freak knobs on a zero-width sliver): to prove the row really can reach a given loudness, you play a test tone confined to exactly the stretch where the knobs are cranked up that high, and that concentrated tone necessarily comes out amplified by at least that much.
+Analogy confidence: 86/100
 
 ## How this connects to the mass gap
 

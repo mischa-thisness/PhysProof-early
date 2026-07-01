@@ -122,10 +122,8 @@ theorems in `PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean` (full
   then `rw [integral_smul c f]` with explicit args.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The integration tool on hand is like a kitchen scale that can only read non-negative weights — it can never report a signed or rotating quantity, yet the relationship we want between two quantum states x and y is genuinely complex (it has a direction, not just a size). So the session weighs four separate mixtures on that positive-only scale — the blend x+y, the blend x−y, and two quarter-turn blends x±iy — and recombines the four honest readings with rotating signs, the polarisation trick that rebuilds a signed, complex total out of four purely positive measurements. The keystone theorem then checks the books: on every simple yes-or-no band (the set S), this reconstructed reading exactly equals the value you'd get by consulting the spectral projection E(S) directly, so the rebuilt complex integral provably is the real thing and not just a clever bookkeeping fiction.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

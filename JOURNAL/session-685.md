@@ -103,10 +103,8 @@ backslash-doubling reused from `assemble.py`.
   post-deploy check passed; live verified at 505 entries with the `sec-lean` section.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a sprawling technical manual whose readers kept tripping over unexplained jargon. This session added 77 new entries to the glossary at the back, growing it from 428 to 505, each card pairing a simple illustrated caption with a precise definition of a Lean/Mathlib term. A second proofreader checked every card against the real tools and caught 16 that fibbed about what a word does (claiming a dead tactic still works, or that a method needs less than it really does), and a mechanical inspector verified the colors, the brackets, and that every "see also" pointed at a page that actually exists before any card was glued in.
+Analogy confidence: 90/100
 
 ## How this connects to the mass gap
 

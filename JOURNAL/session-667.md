@@ -98,10 +98,8 @@ verified live (code **and** KV data) at physproof.thisness.us:
   tests, which carry their own provenance). Confirming the absence was the work.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This is housekeeping on the museum's exhibit placards rather than the artifacts themselves. It straightens labels whose text had been mounted past the edge of the frame so the description spilled out unreadable, gives each volume of a multi-volume encyclopedia its own catalog card instead of filing them all under one, swaps the "exhibit coming soon" signs on empty display cases for the real description already on file, consolidates five near-identical "see also" signposts into one master template, and folds the dense technical footnotes into a single pull-out flap so a visitor sees the main display first. The guiding rule throughout: a freshly painted sign is not the same as a correct one, so every label was checked against what the case actually holds before being hung.
+Analogy confidence: 81/100
 
 ## How this connects to the larger project
 

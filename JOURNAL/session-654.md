@@ -221,10 +221,8 @@ Sources:
   until a third consumer makes the aggregate tax visible.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a coat-check where every hook holds at most one coat (that one-coat-per-hook rule is the Pauli exclusion that defines fermions). Two clerks work it: one hangs a coat, one takes one down. This session proves a balancing law that had previously just been assumed: doing the hang and the take in both orders and adding the two results always equals a fixed overlap tally between the two coats, no matter how many coats are already on the racks. The proof works because each single hang or take is capped in size (a hook can never overflow), so the operation never swamps the count — unlike the previous session's boson version, where a hook could hold unlimited coats and the same law only balanced if you started with a finite pile.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

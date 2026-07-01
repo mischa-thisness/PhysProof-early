@@ -106,10 +106,8 @@ linters pass); **0 new sorrys, 0 new axioms**.
   (`NumberTheory/Harmonic/EulerMascheroni.lean`).
 
 ## In plain language
-In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a lab notebook where several key numbers had simply been hand-copied in — "3.528", "1/60" — trusted but never re-derived. This session replaced those copied entries with the rules that actually generate them: a single factorial formula that regenerates a whole column of dimension estimates, and the recipe 2π·e^{−γ} that places the superconductor gap ratio inside a guaranteed range instead of standing as one lone trusted digit. It is like swapping a sticky-note answer for the working formula that recomputes it on demand, so the number can be checked rather than taken on faith. A second stretch then tracked a running total accumulated step-by-step along a path, proving that going A→B then B→C adds up to exactly the same as A→C and that a closed loop leaves no leftover — the bookkeeping behind electromagnetic parallel transport.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

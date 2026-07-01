@@ -140,10 +140,8 @@ conclusion is literally `≤ 2 * Real.sqrt 2`; change the endpoint here, in the
 operator theorem, or in the node interval, and a conjunct fails to typecheck.
 
 ## In plain language
-In everyday terms: no local hidden-variable theory can reproduce quantum correlations. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a scoreboard that adds three quantum measurement-pairs and subtracts a fourth: classical strategies can never push it past 2, but quantum ones can do better. To find exactly how much better, you square the whole scoring gadget instead of tallying it directly — the square collapses into a fixed 4 plus a single wobble term that can add at most another 4, so the squared score tops out at 8. The score itself therefore can't exceed √8 ≈ 2.83, the hard Tsirelson ceiling, which this session computed as the genuine size of a concrete two-qubit device rather than quoting it as a hand-typed number.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

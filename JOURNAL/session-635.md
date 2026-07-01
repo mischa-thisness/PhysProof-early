@@ -129,10 +129,8 @@ types, build-locked) → two small helpers → the two inclusions, building afte
   bottleneck *and* the maths is genuinely new. s634 and s635, same file family, opposite calls.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a tinting machine that takes any photo and, pixel by pixel, scales each spot's brightness by a fixed map of multipliers — some spots amplified, others dimmed. This session proves that the machine's "spectrum" — the set of scale values you cannot cleanly undo by subtracting-then-dividing — is exactly the inventory of multipliers the map actually uses somewhere, ignoring vanishingly small specks. If a value never appears on the map and stays clear of the ones that do, you can perfectly reverse it; if it does appear, you can find a patch where reversing it blows up, so it belongs to the inventory. The new reach here is that this still holds even when the multipliers grow without bound.
+Analogy confidence: 86/100
 
 ## How this connects to the mass gap
 

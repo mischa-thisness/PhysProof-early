@@ -89,10 +89,8 @@ multi-session *by looking*, not by assertion. It is now named precisely in the
   activation energy of the next session, even though no new theorem closed the inclusion.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the inner product as a two-pan balance, and multiplying a function by the symbol φ as hanging an extra weight on the left pan. This session showed you can always slide that weight over to the right pan provided you swap it for its mirror-image twin, the complex conjugate φ̄ — and it nailed the easy direction: the mirror-twin scaling fits inside the operator's official balancing partner (its adjoint), for every φ, not just the symmetric ones. It then carefully sized up, without yet building, the harder reverse claim that nothing bigger than that mirror twin can serve as the partner.
+Analogy confidence: 74/100
 
 ## How this connects to the mass gap
 

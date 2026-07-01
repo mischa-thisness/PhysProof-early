@@ -73,7 +73,5 @@ concurrency hazard the day's hardening was built for, and worth flagging.
 _Auto-generated: no_
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session was less like building a new machine and more like a careful shift handover at a workshop whose power tools had just been refurbished. The worker first runs each overhauled tool through a clean test-start to confirm the refit broke nothing, then walks the job queue and finds every pending job is either impossible to do honestly with the parts on hand or a months-long rebuild — no quick wins. The one job that could be done turns out to have already been finished by the previous shift, so rather than redoing it the worker inspects that finished work bolt-by-bolt, confirms it is solid and properly bolted into the frame, and logs the bay as clean. Zero new machines built, but the honest, useful result was the inspection.
+Analogy confidence: 82/100

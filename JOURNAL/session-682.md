@@ -98,10 +98,8 @@ this session's run meet at GHZ.
   algebraic derivation, or accept that the entrywise route is non-uniform.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture three coins laid in a row, each of which you can read in one of two ways. A common-sense bookkeeping — where every coin's answer is fixed in advance — insists that three particular combined readings must come out exactly equal to a fourth reading. But the real algebra of how the middle coin's two readings sandwich together flips its sign, so the genuine product lands on the exact negative of what the bookkeeping demanded. That one minus sign is the entire disagreement between 'the answers were settled beforehand' and quantum mechanics.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

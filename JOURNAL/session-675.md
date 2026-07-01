@@ -93,10 +93,8 @@ Quot.sound]`.
   Reports **12** (1974) — the block-spin RG framework.
 
 ## In plain language
-In everyday terms: the universe contracts to a bounce and re-expands across aeons. (Auto-drafted from this journal’s cosmology content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the strong force that binds quarks as glue, and track its stickiness with a dial. An earlier theorem proved that a companion gauge -- one divided by the stickiness, then squared -- clicks up by at least a fixed notch at every zoom-in step, like a ratchet wheel that only turns one way and never stops, so it runs off toward infinity. This session simply turns the handle the last, previously-unstated time: if that gauge climbs without bound, the stickiness it inverts has to shrink to nothing -- so the closer you look, the weaker the glue (asymptotic freedom, the reason quarks rattle around freely at short range). A second batch of work shares the spirit: seven physics numbers that had been written in as trusted sticker-prices get recomputed from their underlying recipes, so the labels are now earned rather than just asserted.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

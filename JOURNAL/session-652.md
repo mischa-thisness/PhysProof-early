@@ -202,10 +202,8 @@ about *the project's own machinery*:
   to run every time.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a courier who every five seconds hauls a full copy of an entire filing cabinet to your desk, even though only the single 'incoming mail' tray ever changes between trips. This session taught the courier to carry just that one tray each visit and to re-fetch the whole cabinet only when a tag on the door confirms the archive really changed -- about 93% less to lug around. Two smaller fixes rode along: an empty picture frame that had been stretched to cover a whole wall (hiding the list of items mounted behind it) was shrunk back to its true size, and one master switch was wired so that every painted 'press here' sign now also answers to a keyboard, not just a finger.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 

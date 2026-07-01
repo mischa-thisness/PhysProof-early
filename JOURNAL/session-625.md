@@ -74,10 +74,8 @@ pre-proved `coeFn`. The hard *analysis* (this convergence) is now done; the wrap
   "discover the proof". The s624 POSTMORTEM is what made this iteration's commit succeed quickly.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a bucket holding a fixed amount of sand — that fixed amount is the function's total energy. Spread it along a workbench so that the stretch where the operator's multiplier grows huge holds only the thinnest scatterings. Now sweep away every grain sitting past a threshold on how big the multiplier is allowed to get; as you push that threshold higher and higher, the amount you sweep away dwindles to nothing. So the trimmed-down piles (functions cut off below each threshold) creep arbitrarily close to the whole bucket — which is exactly why the well-behaved truncations fill in, or are dense among, all functions.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

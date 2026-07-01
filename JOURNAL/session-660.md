@@ -139,10 +139,8 @@ were all honestly classified as out-of-scope, not bailed mid-proof:
   `hfc.const_smul c` without massaging.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session checked two parts of the measurement machinery. First, the chance of finding a state inside some region can be read two ways — as the area of the state's shadow cast onto that region, or as how far the state leans into that region's direction — and the session proved these always give the identical number, because such shadows are flat and look the same from both sides (casting the shadow twice does nothing new, and it reads equally from front or back). Second, it showed that the device which turns a function-recipe into an operator behaves like an honest scale: double the recipe and the output doubles, subtract one recipe from another and the outputs subtract, so the converter respects all the basic arithmetic.
+Analogy confidence: 78/100
 
 ## How this connects to the mass gap
 

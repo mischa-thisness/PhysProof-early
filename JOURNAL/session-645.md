@@ -138,10 +138,8 @@ Sources:
   states the subsumption without overclaiming a refactor I didn't do.
 
 ## In plain language
-In everyday terms: a spike and a spread-out wave are Fourier partners of each other. (Auto-drafted from this journal’s distribution content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a mixing board with one fixed gain knob per channel: feed in any signal and it multiplies that signal, point by point, by a preset factor. "Closed" means the board never springs a surprise at the edge — if a run of input signals settles toward a final input, and their amplified outputs also settle toward something, then that something is exactly what the board would have produced from the final input; no limiting pair slips out of the input-output ledger. The session proved this no-escape property holds even when the knobs also rotate the signal's phase (complex factors), not just raise and lower its volume (real factors), where the older symmetry shortcut for proving it no longer applies.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

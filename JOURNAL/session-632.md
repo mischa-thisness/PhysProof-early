@@ -75,10 +75,8 @@ Riesz on the dense domain + bounded-truncation `L²` extraction, a focused multi
   form instead of carrying `φ̄` through every downstream result.
 
 ## In plain language
-In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+A multiplication operator scales a signal point-by-point by a factor that varies along the way, like a corridor of tinted glass filters where each pane both dims the light (its magnitude) and shifts its color (its phase). The operator's "domain" is the set of light patterns that still fit a fixed total-brightness budget after passing through. This session proved that swapping every pane for its mirror twin — same dimming, opposite color shift (conjugation) — leaves that admissible set exactly unchanged, because the brightness budget cares only about the dimming, never the tint. So when the filters are plain untinted glass (a real symbol) the operator equals its own mirror image, which is the clean shape of self-adjointness.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

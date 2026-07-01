@@ -87,10 +87,8 @@ construction).
   coefficients, which is all commutation requires.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture four toggle switches that each have only two positions, up (+1) or down (−1), so flipping any one of them twice lands you right back where you started — nailing down that two-position fact for the last three switches is half of what this session did. The other half: it showed that three of the switches sit on independent dials you can read all at once, in any order, without one reading jostling another. Establishing that those three can be read together is the missing ingredient that turns the previous session's wiring rule — that the three readings always multiply out to the exact opposite of the fourth — into a flat contradiction for any theory insisting each switch quietly held a fixed position the whole time.
+Analogy confidence: 70/100
 
 ## How this connects to the mass gap
 

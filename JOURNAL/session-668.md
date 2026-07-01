@@ -107,10 +107,8 @@ instance bookkeeping.
 - `offDiagIntegral_add_of_bounded`: rated TRIVIAL, actually TRIVIAL — eight uniform applications of B1, `.aestronglyMeasurable` covering all four measures.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture two quantum states as the two sides of a parallelogram, and their sum and difference as its two diagonals. There is an old geometry rule — the parallelogram law — that ties the diagonals to the sides: square the lengths of the two diagonals, add them, and you get exactly twice the sum of the squared sides. This session nailed down that length-bookkeeping rule for the measuring tools that record only magnitudes (first for the spectral measures themselves, then for their weighted running totals), because once the lengths are known to obey the rule you can later run it backwards to recover the hidden angle — the complex phase relating the two states — that magnitude-only measurements appear to throw away.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 

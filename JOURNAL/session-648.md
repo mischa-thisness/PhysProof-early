@@ -109,10 +109,8 @@ recovers; the cooked template-literal regex class (\d arriving as d) fixed at
 - Statement-level vacuity hides in conclusion types, not proof bodies: `∃ r : ℝ, e.measured = r` is provable by `⟨e.measured, rfl⟩` no matter how solemn the docstring, and `FinDist (Fin 1)` being a subsingleton refutes two universally-quantified "permanent" statements.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a building inspector working through a 227-item punch list for the whole structure. The most dangerous find was a rubber "CERTIFIED SAFE" stamp with a printing flaw that marked every fixture as sound no matter its real state — so an entire wing of rooms leaning on it had never truly been checked, and even a plainly broken fixture would "pass" (the false axiom that forced every operator to equal the identity, from which any falsehood followed). Worse, the inspector's own scanner couldn't read labels printed in a certain font, silently skipping about 840 items (the detectors blind to private/lemma declaration forms). This session reground the scanner's lens, re-walked the building, fixed the forging stamp, and honestly re-tagged many "PASSED" items back to "still broken" — deliberately lowering the pass count because the old one was inflated.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

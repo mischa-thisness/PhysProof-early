@@ -90,10 +90,8 @@ rather than a clean single-iteration win.
   the frontier sits (heartbeat 393).
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture four dials wired to the same three-part machine, each landing on either +1 or -1. This session proved the four dials never disturb one another, so you can read all of them at once in any order (they "commute") -- which means any careful bookkeeper expects their four readings to multiply to +1. But the machine's wiring forces the four readings, chained together, to flip the sign to -1 instead, an equation that no fixed set of dial positions can satisfy: that single impossible bookkeeping line is exactly why the classical and quantum accounts can't both be true. The one piece still missing is the conversion chart that turns this dial-level identity into the final pointer position on the machine's master gauge (reading the number 4 off the actual quantum state).
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

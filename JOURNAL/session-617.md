@@ -77,10 +77,8 @@ norm corollary, basis-free `D_max`) remain — deferred to keep this iteration d
   physics claim to "ratio = 1 within systematics", which `consistentWith_Icc_iff` checks.
 
 ## In plain language
-In everyday terms: the universe contracts to a bounce and re-expands across aeons. (Auto-drafted from this journal’s cosmology content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This is like checking a kitchen scale against a known reference weight, except the thing being weighed is how hard gravity tugs on a single neutron travelling as a quantum wave. Theory predicts one amount of gravitational nudge; the experiment reads off another, and the session records their reading-to-true ratio (0.992) and confirms it sits inside a stamped tolerance window [0.98, 1.02] — the band within which gravity treats the quantum particle exactly as Newton says it should. It also pins a fail mark: any scale off by 5% or more (ratio at or below 0.95) would have been caught and rejected, so passing the test is a real verdict, not a gimme.
+Analogy confidence: 76/100
 
 ## How this connects to the mass gap
 

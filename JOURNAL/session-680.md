@@ -118,10 +118,8 @@ which is the multi-session piece.
   need `CStarMatrix` / `open scoped Matrix.L2OpNorm`.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+A general rule had already been proven: take four toggle-switches that each flip back to their starting position when applied twice, wire them together, and the whole contraption always obeys one fixed bookkeeping equation. That rule had been mistakenly filed in a cabinet labeled 'specialized hardware only,' even though its proof is just ordinary arithmetic, so this session moved it to the all-purpose cabinet where it belongs. It then assembled four real switches out of actual parts (the Pauli matrices, wired as left-side and right-side pairs so the two sides never interfere with each other), checked that each one truly flips back when doubled, and confirmed the bookkeeping equation holds for these concrete switches, turning the abstract law into a worked example built from honest moving parts.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

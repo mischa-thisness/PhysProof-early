@@ -192,10 +192,8 @@ roles swapped would have doubled the file's hardest section for zero content.
   The `omit` annotation documents that sharpness.
 
 ## In plain language
-In everyday terms: a spike and a spread-out wave are Fourier partners of each other. (Auto-drafted from this journal’s distribution content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture two dials on two very different-looking machines, linked by a perfectly faithful gearbox that relabels every setting without ever stretching or squashing anything (it preserves every distance and angle, like a rigid rotation that never changes an object's weight). Because the translation is distortion-free, the complete range of readings one dial can show must exactly match the other's range, even when the second dial has no markings you can read off it directly. This session built that distortion-free gearbox for the abstract operators of quantum mechanics, then used it to read the momentum operator's full range of values (the entire number line, smoothly filled with no single locked-in settings) straight off the already-readable position operator, because the Fourier transform is exactly such a faithful relabeling that links the two.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 

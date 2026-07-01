@@ -121,10 +121,8 @@ The full project builds clean (8612 jobs, 0 errors, 0 warnings on the new file);
   the in-house-discharged infrastructure.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture walking a marked trail across a hillside while balancing a tray: at each step the slope spells out exactly how much you must tilt the tray so it never wobbles on its own. This session proves that, given how the tray starts out, such a no-wobble way to carry it along the whole trail actually exists — the same step-by-step guarantee that lets a GPS trace a definite route from a starting point plus a turn-by-turn rule that depends on where you currently are. The team's adversary also caught a counterfeit version of the 'no wobble' rule that was secretly true no matter how clumsily you carried the tray, and replaced it with one that genuinely pins down the tray's real motion.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

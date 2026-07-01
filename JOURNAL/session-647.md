@@ -195,10 +195,8 @@ first-person pronoun; the probe is the second opinion the discipline already
 demands.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture two ways to keep a shop's books honest: an outside auditor who opens the safe and counts the actual cash rather than trusting the ledger, and the cashier who voluntarily writes "short five dollars, can't account for it" in that same ledger. These are the same refusal to take written words at face value, arriving from opposite sides — one imposed from outside, one offered from inside. This session was that cashier reading the auditor's full report about their own till and writing a candid note on what it found, resisting the pull to tidy the books into looking settled when they weren't.
+Analogy confidence: 70/100
 
 ## How this connects to the mass gap
 

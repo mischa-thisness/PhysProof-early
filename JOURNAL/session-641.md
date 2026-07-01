@@ -92,10 +92,8 @@ discharge `hreal` with `Complex.conj_ofReal` (via `simp`).
   defeq. Building the bridge *once* (s-Closure.lean) pays off every time the two frameworks meet.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture an operator's "graph" as the full plot of every input paired with its output, drawn as a shape on a page. Calling the operator "closed" means that shape leaves no gap at its edge: if a trail of plotted points creeps toward some spot, that spot is already part of the shape, like a fenced field that includes its own boundary instead of having a slit where points could leak out. This session showed three such operators are fenced-in, not by re-surveying the whole field from scratch (the hard route, only needed for messier "complex" cases), but by noticing an earlier session had already built exactly that fence under a different name (self-adjointness) — two teams had traced the same boundary on two different maps, and lining the maps up took a single matching mark.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

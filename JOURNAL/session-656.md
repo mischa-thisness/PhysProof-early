@@ -102,10 +102,8 @@ its false members from its sound member (boundedness). The honesty discipline's 
 being willing to point the detectors at one's own asserted axioms, not only at proof bodies.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session built an inspector for a kind of unbacked promise. The project's existing fraud-checkers work by opening up a claim and reading the worked-out proof inside it — but an 'axiom' is a sealed sticker that just says 'true, trust me,' with nothing inside to read, so those checkers walked right past it for four sessions running. The new tool instead reads the wording printed on the sticker and trips an alarm on one specific risky phrase: 'this rule holds for EVERY input' stamped on a gadget that was cheaply patched to simply switch off (output zero) whenever it meets an input it wasn't built for — a patch that can quietly break the 'every' promise on exactly those edge inputs. It only waves the gadget through if a separate 'never overloads' tag is also attached; otherwise it demands a stress-test before anyone trusts that sticker.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 The Yang-Mills construction rests on the free-field Fock-space layer, where the creation/annihilation

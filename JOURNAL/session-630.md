@@ -95,10 +95,8 @@ real-analysis argument (a multi-session build), not a one-liner off the existing
   definitional one-liner. The cost is zero at proof time and the payoff is immediate reuse.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+An inner product is like a fair handshake that scores how much two signals overlap, and the operator M_φ here simply rescales a signal point-by-point by a fixed real dial. This session showed the dial can slide from one hand of the handshake to the other without changing the score — the operator is “symmetric” — which means M_φ fits neatly inside its mirror-twin adjoint M_φ†. But that is only one of the two matching conditions for full self-adjointness: confirming the twin is exactly the same size, and not secretly defined on more signals, is the harder half left for a later session.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

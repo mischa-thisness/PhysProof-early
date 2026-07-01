@@ -110,10 +110,8 @@ carrying the *in-house* `IsSelfAdjoint` predicate (previously only the Mathlib
 multiplication operator — reusable far beyond the position and gapped instances.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+An operator's spectrum is the complete list of readings a measuring instrument is allowed to show. This session pinned down two such lists exactly. The 'gapped' instrument permits only a single fixed reading at the very bottom, then nothing at all until a threshold value, above which every reading up to infinity is allowed - a dial with one notch at zero, a dead band, then a smooth scale starting at the threshold; the position instrument, by contrast, accepts every point on an endless ruler with no single value singled out. The session also wired up a translator so that a 'this instrument is properly balanced' certificate issued in one math library's paperwork is accepted, unchanged, as the in-house library's certificate, so the balancing only has to be checked once.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

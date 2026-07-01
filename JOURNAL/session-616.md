@@ -65,10 +65,8 @@ basis-free unbounded `D_max`; Fock-space transport.
   hypotheses, not the conclusion, is the same name-the-gate move as elsewhere.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a giant mixing board where a fixed knob φ(x) sets the gain at every point x of an incoming signal. This session pins down exactly how hard the whole board can ever push a signal: that maximum amplification equals the single tallest knob setting — ignoring any knob that touches only a vanishingly thin sliver too small to register. The exact value was bolted together from two earlier facts — the board can never beat its tallest knob, yet it can get arbitrarily close to it — by squeezing the gap between those two bounds down to nothing.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 

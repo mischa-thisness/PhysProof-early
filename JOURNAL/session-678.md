@@ -116,10 +116,8 @@ single forward item is the full graph realization of the n ≤ 4 cone (Bao et al
   honest-failing attempt on a marker is the honest way to clear it (heartbeat 390).
 
 ## In plain language
-In everyday terms: a region's information is capped by its boundary area, not its volume. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a pantry of recipes where every dietary rule is a plain "this much of X stays under that much of Y" limit that scales straight with portion size. This session proves that if two recipes each obey all the rules, then pouring them together in any amounts — and enlarging a single recipe by any nonnegative factor — still obeys every rule. So the whole collection of allowed recipes fans out from the empty plate as one smooth wedge with no dents: a convex cone. The point is that the file long called this region a "cone" but never showed it was cone-shaped; now the name is earned, because linear rules survive every blend and every stretch.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

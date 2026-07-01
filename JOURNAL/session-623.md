@@ -74,10 +74,8 @@ All axiom-clean `[propext, Classical.choice, Quot.sound]`; `assert_no_sorry`; bo
   mathematics, but real Mathlib plumbing (UI + tightness) deserving focus.
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the function you want to recreate as a recipe, but you can only work with the portions where a companion gauge reads below some cutoff n. This session proved that as you steadily raise the cutoff, every spot on the recipe eventually clears it, so the partial portions you keep build up to the whole thing; and it confirmed that each 'gauge-below-n' region is a properly marked-off, measurable area. Those are two of the three ingredients a standard limit theorem needs to conclude the operator's domain is dense, and with the third (a size cap) already on the shelf, every ingredient is now on the counter and only the final mixing step (the dominated-convergence assembly) remains.
+Analogy confidence: 78/100
 
 ## How this connects to the mass gap
 
