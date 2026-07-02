@@ -69,10 +69,8 @@ Running the agent in an isolated worktree avoided .olean cache thrashing
 with the main tree.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session built the ruler for measuring the overlap between two bundles of identical bosons. The snag: the standard measuring jig only accepts inputs that behave the same way in every slot, but this ruler needs its first slot handled in mirror image. So the session used a mirror trick — reflect the awkward input into its mirror image, run that through the jig (which now accepts it), then reflect the answer back. Because reflecting twice lands you exactly where you started, the detour returns the honest measurement rather than a distorted one.
+Analogy confidence: 80/100
 
 ## What should happen next
 

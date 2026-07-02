@@ -106,7 +106,5 @@ without adding value.
 - `fcc6a90f` CLAUDE.md: add Cross-Surface Linting (Session 290) section
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The workshop already owned a handy gauge (a glossary consistency-checker that flags when a label and the shelf it points to have quietly drifted apart), but the gauge sat in a back drawer, found only by rummaging. This session pinned a labeled index card for it onto the master tool board that every worker must read on arrival, slotting it in date order beside the two tool cards already there. Nothing new was built or measured; a useful tool was simply moved from 'discover by luck' to 'listed on the wall.'
+Analogy confidence: 88/100

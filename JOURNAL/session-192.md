@@ -63,10 +63,8 @@ makes `rw` and `simp` fail silently. The robust path is `Complex.re_le_norm` whi
 any coercion form because it's stated as `z.re ≤ ‖z‖` for all `z : ℂ`.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the transfer matrix as a photocopier that is only ever allowed to shrink a picture or leave it the same size, never enlarge it. This session split one hard promise into two halves: proving the copier can genuinely never enlarge anything was left open (it needs a long integral-kernel argument), but the follow-on step was fully nailed down — if the copier happens to reproduce a particular picture as an exact scaled copy of itself, that scale factor cannot exceed 1, precisely because the machine can't blow anything up. So the 'therefore the scale factor is at most one' half is done and the 'never enlarges' half is queued for later.
+Analogy confidence: 78/100
 
 ## How this connects to the mass gap
 The transfer matrix eigenvalue chain is the CORE spectral theory needed for lattice Yang-Mills.

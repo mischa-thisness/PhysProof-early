@@ -63,9 +63,9 @@ No sorrys proved this session.
 
 
 ## In plain language
-Think of an office photocopier left to auto-print the night's work summary: a paper jam made it spit out the same "page below standard" warning line over and over, streak toner across the boxes where the charts should have been, and print the wrong job number at the top. The real work went fine that night — three finished pieces genuinely got made and filed (the proof count ticked 719 to 722) — but this particular printout is unreadable, so it stays in the folder only to keep the page numbers in order. The true record lives in the raw activity log and the git history, not on this smudged sheet.
-Analogy confidence: 45/100
-Breaks down where: The metaphor faithfully captures the corrupt-printout artifact but cannot convey the session's actual three proofs, which were never recorded in this file.
+Picture a night-shift photocopier set to auto-print the day's work summary: a paper jam makes it repeat the same 'page below standard' warning line down the sheet, smears toner across the boxes where the charts should be, and stamps the wrong job number at the top. The underlying work that night was actually fine — three finished proofs were genuinely completed and filed, nudging the count from 719 to 722 — but this particular sheet came out unreadable and is kept in the binder only so the page numbers stay in sequence. The trustworthy record is the raw activity log and the commit history, not this smudged printout.
+Analogy confidence: 50/100
+Breaks down where: The metaphor faithfully captures the corrupt-printout artifact but cannot convey the session's three actual proofs, which were never recorded in this file.
 
 ## How this connects to the mass gap
 

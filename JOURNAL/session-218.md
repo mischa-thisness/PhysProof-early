@@ -43,10 +43,8 @@ Recovered via git cherry-pick of commit 8e082433. Lesson reinforced:
 agents modifying the same file MUST be sequenced, not parallelized.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a machine that takes a dial setting recorded over time and builds one combined tally from it. This session proved the machine plays fair with addition: feed it two recordings added together and you get exactly the same tally as tallying each recording separately and summing the two results. The proof works by approximating every recording as a staircase of flat steps (staircases obviously add step-by-step), then showing that as the steps are made finer both routes settle onto the identical final tally.
+Analogy confidence: 80/100
 
 ## What should happen next
 

@@ -129,10 +129,8 @@ the plumbing is load-bearing.
   cleanly.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session works with a many-particle state pictured as a bag of identical marbles where the order you put them in never matters. It proved three bookkeeping rules: the creation operator simply drops one more marble into the bag; the annihilation operator tries to pull a marble back out, tallying every marble it could grab, each weighted by how well the incoming one overlaps it; and the overlap between two bags equals a permanent — the same all-pairings tally as a determinant but with every minus sign flipped to plus, because identical bosons never cancel. It then assumed the rule for computing that tally one marble at a time (fix what the new marble pairs with, then tally the rest), but could not finish proving the two operators are exact mirror-images, because two containers holding literally the same contents wear different labels and the sorting machinery refuses to treat them as the same container.
+Analogy confidence: 82/100
 
 ## What should happen next
 

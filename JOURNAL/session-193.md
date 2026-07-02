@@ -87,10 +87,8 @@ dyadic over integer grids for better convergence — created a ripple of false s
 took 38 sessions (155 to 193) to fully clean up.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a repair shop's job board covered in sticky notes of open tasks. Some notes had long ago been discovered to describe impossible or empty jobs — a part that doesn't exist, a note with nothing written on it — yet they stayed pinned up "for the record," making the board look busier than it was; one blank note was even cross-referenced as a prerequisite for ten other jobs though nobody actually needed it. This session tore down seven such dead notes (after checking that no real job pointed at them) so the count reflects only genuine open work, and confirmed that two remaining hard jobs are stuck waiting on a specialized tool the shop doesn't yet own.
+Analogy confidence: 81/100
 
 ## How this connects to the mass gap
 The transfer matrix contraction bound `||T psi|| <= ||psi||` is prerequisite for the lattice

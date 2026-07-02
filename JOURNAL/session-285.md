@@ -71,7 +71,5 @@ built on the previous carry-forward. The natural-completion regime
 continues to accommodate small, honest, non-Lean contributions.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+After fixing one dripping pipe joint last time, this session was the plumber walking through every room of the house to inspect the rest of the plumbing. Each background task's connections were checked: some faucets do fork off short jobs, but they all shut their taps within a second and leave nothing running open, so none of them dribbles the way the one already-fixed joint did. No new repair was made; the point was to confirm the whole house is sealed and cross the leaky-pipe worry off the list for good.
+Analogy confidence: 86/100

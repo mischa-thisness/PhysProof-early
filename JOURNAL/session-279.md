@@ -123,10 +123,8 @@ dynamic) → Tetrahedron.
   longer because it included the cleanup iteration.
 
 ## In plain language
-In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture three photos of black holes pinned to a corkboard, each an example of the same packing rule: you can't stuff more information into a region than its surface allows, always at the same fixed one-quarter ratio. Flat on the board the three photos make a triangle; this session added a fourth photo, LIGO's GW150914 black hole born from a violent merger rather than sitting still, and folded the flat triangle up into a pyramid so the original three still form one face and the new dynamic case caps it off. The proof just checks the pieces fit: all four corners are real, positive measurements obeying the same rule, and you can still read the original triangle straight off one side of the pyramid.
+Analogy confidence: 84/100
 
 ## What should happen next
 

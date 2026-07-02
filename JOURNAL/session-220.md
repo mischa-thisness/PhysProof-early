@@ -115,7 +115,5 @@ content, it's because session 220 has not run yet. Check session 219
 for the most recent completed work.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This isn't a record of work done — it's the shift-handover note pinned to the workshop wall at the end of the previous shift, before anyone has picked up a tool. It sorts the pending repair jobs into three trays: ones fixable right now with tools already on the bench (the boson and fermion positivity proofs), ones that first need a new jig built (the big spectral-theorem existence job), and ones stuck waiting on a part from the supplier (items blocked on upstream Mathlib). It also leaves reminders about which shortcuts saved time last shift and how many jobs still owe a proper fix rather than a temporary patch.
+Analogy confidence: 82/100

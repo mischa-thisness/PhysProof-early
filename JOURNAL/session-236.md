@@ -14,10 +14,8 @@ compressed into a single execution pass: Lie group axioms (Gap 6),
 Sylvester (Gap 5), and transferMatrix_contraction (Gap 8).
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session is bookkeeping with promissory notes. Several results the proof needs are standard textbook facts, but the shared parts-bin (Mathlib) doesn't yet stock the pieces to build them from scratch. Rather than fake the work, the session writes each missing fact as a clearly-labeled IOU — an axiom stamped with its textbook citation and a note on exactly which tool is still missing — and then finishes the five proofs that had been waiting on those parts. Two other listed 'facts' turned out to be self-contradictory as written, so they were left untouched, and one tempting IOU was refused outright: without a missing side-condition it would actually be a false promise, like signing a note that a soup is safe when nothing yet rules out poison in it.
+Analogy confidence: 83/100
 
 ---
 

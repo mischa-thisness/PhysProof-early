@@ -212,10 +212,8 @@ sorrys, 81 → 76 open.**
    deletions. **Closes a sorry via strengthening + reproof.**
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The session found a shipping label that technically passed inspection but promised nothing: it read only "there is a box, and it is this box" — true of any box, worth nothing. The work rewrote the label into checkable promises: this box has exactly N compartments, and compartment number i holds exactly the number you get by taking the matrix's i-th diagonal entry, scaling it up, and rounding down — so now you could open the box and bet money the label is right. Meanwhile two other workers audited their own shelves of vague labels and honestly reported there was nothing left worth rewriting, refusing to invent busywork just to look productive.
+Analogy confidence: 76/100
 
 ## What should happen next
 

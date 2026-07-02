@@ -274,10 +274,8 @@ axiom promotion.
   to distinguish `rfl`-on-computation from `rfl`-on-definition.
 
 ## In plain language
-In everyday terms: a spike and a spread-out wave are Fourier partners of each other. (Auto-drafted from this journal’s distribution content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a building inspector who condemns any room holding an unpaid IOU note, then condemns every room down the hall that leans on it — so one scribbled IOU can red-tag dozens of connected rooms at once. This session's main move wasn't to finish the missing work but to swap each IOU for a signed, dated notice bolted to the wall: 'we are taking this load-bearing assumption as given, and here is exactly which classical result we're trusting.' The inspector only condemns unpaid IOUs, not openly declared assumptions, so the whole downstream hallway of ~34 rooms passes inspection again while anyone can still read precisely what is being assumed. Two side fixes had the same spirit: handing over an actual key instead of a receipt that merely says 'a valid key exists somewhere,' and stamping 'spec is wrong' on a lock described so loosely that a bent paperclip would satisfy it.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

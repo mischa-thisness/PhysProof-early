@@ -39,10 +39,8 @@ Fix 25 build errors in GapCorrectnessStructure.lean caused by Lean 4.30 + Mathli
 **(c) `generalizing` in `induction` doesn't generalize downstream variables that don't syntactically depend on the generalized ones.** With `induction fuel generalizing prog s`, the variables `r : BFState` and `i : Int` are NOT generalized (they don't depend on prog/s). But `hr` and `hi` ARE (they reference prog/s). So the IH takes `(prog s : _) (hr : ...) (hi : ...)` — 4 args, not 6.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was repair work, not new discovery. Picture a workshop the morning after the tool manufacturer quietly redesigned everything: one wrench got renamed, a power strip that had been silently feeding electricity to a whole row of benches (the `ring` tactic, reachable only through a long daisy-chain of extension cords) was unplugged, and a gauge started misreading on negative numbers. Twenty-five things stopped working at once, so instead of fixing them one by one, the mechanic first traced every fault back to just four underlying causes, tried each fix on a small spare bench before touching the big machine that takes 25 minutes to warm up, and along the way found two old wiring mistakes that a blown fuse had been hiding all along.
+Analogy confidence: 81/100
 
 ## What should happen next
 1. **Confirm full build passes** (pending ~25 min rebuild)

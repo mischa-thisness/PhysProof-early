@@ -261,10 +261,8 @@ both repos (PhysProof, Lean-QuantumInfo) mirrored and smoke-tested.
   real-valued helpers.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture proving that a long, endlessly wiggling ribbon uses only a finite amount of fabric: instead of measuring every wiggle out to infinity, you show the ribbon always tucks beneath a bell-shaped tent whose fabric you have already tallied and know is finite -- since the ribbon never pokes through the tent, it too must use only finite fabric. The ribbon here is the overlap of two shapes (a wave pattern and its own slope), and a standard rule caps that overlap by the two shapes' sizes multiplied together, each of which slips under its own bell tent. The previous session had merely posted an IOU that this fabric was finite; this session pays the IOU back by doing the actual measurement.
+Analogy confidence: 83/100
 
 ## How this connects to the mass gap
 

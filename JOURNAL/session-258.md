@@ -191,10 +191,8 @@ becomes essentially a docstring annotation on an already-proved fact.
   weakening the predicate.
 
 ## In plain language
-In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture three IOU slips pinned to a board, each reading "trust me, this step is done" — really just promises standing in for the work rather than the work itself. This session tore up all three and pinned real, itemized receipts in their place. The hardest slip covered a self-inspection checklist that could only pass if at least one item got stamped "verified genuine," but the rubber stamp had been rigged to ink "not reviewed" on everything, so the check could never clear; the honest repair was to let the stamp actually print "genuine" on the simplest blank form — fixing the broken tool instead of quietly crossing the requirement off the list. A second slip covered the rule that a certain "volume dial" reads exactly zero whenever fewer than four cables meet at a junction.
+Analogy confidence: 74/100
 
 ## What should happen next
 

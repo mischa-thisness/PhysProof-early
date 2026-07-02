@@ -144,10 +144,8 @@ references:
   (fundamental constants).
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a mail-sorting machine that routes each letter by reading the first part of its address. Two address prefixes were missing from its lookup table, so 22 letters kept dropping into the catch-all "unsorted" bin even though they plainly belonged to the "particle physics" city. This session added those two prefixes to the table, and the machine re-routed all 22 into the right bin in one pass. No new mail was written and the total letter count stayed the same — only the bin counts changed, so the tally finally reflects what was actually in the pile.
+Analogy confidence: 91/100
 
 ## What should happen next
 

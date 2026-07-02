@@ -33,10 +33,8 @@ Build all computational infrastructure needed to prove `bitmap_nonzero_tail_eq_c
 The BF program verification exposes a gap between "what cells the program accesses" and "what we can prove about cell access." Phase 6 provably only accesses cells 8-11 (by program structure), but Lean's `bfRun_agreeModInput_noInput` requires FULL tape equality, and `bfRun_tape_far` gives a fuel-based bound that's too conservative. The right abstraction — "pointer stays in [lo, hi]" — isn't formalized. The computational workaround (checking dirty vs clean backgrounds) is pragmatic but doesn't yield a formal proof for all backgrounds.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a mechanical tape-reader, like a music box driven by a punched paper strip, where the last 31 slots hold the input pattern and a handful of front slots are a scratch pad the machine scribbles its arithmetic on. This session confirmed, by literally cranking the machine through thousands of specific strips, that wherever you punch a single hole in the tail it produces the same reading as one reference strip, and that the final read peeks only at three particular slots and ignores the scratch pad. What it could not yet establish is that same fact by pure argument rather than case-by-case cranking: the general reasoning assumes a wiped-clean scratch pad, but the machine's own division work leaves those front slots dirty, so the clean-slate proof and the machine's actual state don't line up yet.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 The bitmap gap detector is the core of the "It from Bit" pipeline: it takes a binary encoding of lattice gauge field configurations and decides whether they exhibit a spectral gap. Proving `bitmap_nonzero_any_tail` (which depends on `bitmap_nonzero_tail_eq_canonical`) establishes that the BF detector is CORRECT for all inputs, not just canonical test cases. This is the formal link between digital computation and the physical mass gap property.

@@ -142,7 +142,5 @@ on a single drift. The cadence is not saturating — it's compounding.
 - `9fa7b2d6` Add glossary semantic-link linter (make glossary-semantic)
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a building directory where every listing has a name printed on its plaque and an arrow pointing to a room. The old inspection only confirmed each arrow led to a room that actually exists; this session added a checker that also reads the plaque's name and compares it against the name of the room the arrow leads to, so a plaque reading 'Witness Depth' that points into the 'Proof Kind' room now trips an alarm even though that room is perfectly real. It only fires when both the plaque and the destination are proper room names (slug-shaped labels), and it rings louder when the misdirected name really does belong to some other room in the building — leaving vaguer, hand-lettered signage for a human to catch.
+Analogy confidence: 87/100

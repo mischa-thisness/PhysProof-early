@@ -172,10 +172,8 @@ upgrade actually removes the vacuity; it doesn't just hide it.
   upgrade-able to real content.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session proved no new math; it was a bookkeeping-honesty pass on the ledger of unpaid promises. Picture a stack of contracts where several blanks had been signed with a meaningless squiggle that any pen could make, so the file looked complete but committed to nothing (a structure field typed only `: Prop`, satisfiable by a throwaway `True`). The work replaced each squiggle with a specific, labeled IOU slip that names exactly what is still owed and gets stamped where an auditor flipping through the file will count it. The stack of visible IOUs deliberately grew from 8 to 13: the ledger now looks worse precisely because it stopped hiding debts, one contract that was just a photocopy of another with the names swapped was thrown out, and one that merely claimed 'a solution exists' was rewritten to actually hand over the solution.
+Analogy confidence: 85/100
 
 ## What should happen next
 

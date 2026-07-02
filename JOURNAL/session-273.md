@@ -126,10 +126,8 @@ file added 6 new sorry-free theorems:
   diminishing-returns floor.
 
 ## In plain language
-In everyday terms: a region's information is capped by its boundary area, not its volume. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a flip-book animation that already exists all at once as one static stack of pages: nothing on any single page ever moves, and the closed book as a whole never changes. Yet a cartoon character drawn inside, whose state is tied to a page-number 'clock,' lives through a flowing story — turn to a higher page and more has happened. Time isn't a separate ingredient here; it's just the correlation between the character and the page count. This session formalized exactly that picture (Page-Wootters, as measured by Moreva 2014): the very same quantum state looks stationary to an outside observer holding the whole book, yet an inside observer synced to a clock subsystem sees it evolve — and both descriptions are provably true at once.
+Analogy confidence: 76/100
 
 ## What should happen next
 

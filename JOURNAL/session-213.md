@@ -123,10 +123,8 @@ Updated 6 documentation files: CLAUDE.md (contagion section), AUDIT-PROTOCOL.md
 None this session (infrastructure-only).
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a safety inspector's clipboard whose job is to tally hazards, where three counting glitches got fixed. First, warning tags handwritten in lowercase ("danger") never matched the tally boxes stenciled in capitals ("DANGER"), so the worst hazards were silently counted as zero — the fix stamps every label into capitals before counting, turning a hidden "0 critical" back into the real "1 critical, 2 high". Second, when a measuring gauge errored out and scribbled "?" instead of a reading, that "?" was being filed into the permanent logbook as if it were a genuine number — now blank readings are thrown out and 16 pieces of accumulated junk were erased. Third, a contamination report only counted the items sitting right next to a leak (33) while ignoring everything further down the same pipes (139), so both the nearby count and the full downstream count are now shown side by side.
+Analogy confidence: 83/100
 
 ## What should happen next
 

@@ -221,10 +221,8 @@ encode the idea that without a shared bound, no limiting object exists. The
 Clay Institute's million dollars is parked in that subscript-∞.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s functional_integral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a growing line of warehouses, one for each finite chunk of space, where every warehouse certifies that its crates stay under "some size limit" -- but the actual number is hidden inside the vague phrase "a limit exists." Warehouse by warehouse that is harmless, yet to pack them all onto one endless cargo ship you need proof that a single size limit caps every warehouse at once; otherwise the hidden limits could quietly balloon (10, then 100, then 1000...) and no ship could ever hold them. This session rewrote the certificate so the size number is printed plainly on the outside, then demanded that the very same number hold for the whole infinite line -- and that one shared cap is exactly what lets the infinite object exist, which for Yang-Mills is the difference between a mass gap that merely shows up in each finite box and one that survives all the way out to the real, unbounded world.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 

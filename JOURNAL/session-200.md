@@ -219,10 +219,8 @@ future PVM-measure integration argument would have to stand.
    (indicator + simpleFun). 149 insertions, new file + import. Agent D.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture working out the area under a bar chart drawn along a number line. This session proved the two rules for doing exactly that when the widths are read off a special ruler (the scalar projection-valued measure): first, that a single flat bar of height 1 sitting over an interval has area equal to the ruler's reading of that interval's width; then, that a whole row of scaled bars has total area equal to the sum of each bar's height times its measured width. The catch of the night was that three separate workers had each stalled on different jobs for lack of exactly this add-up-the-bars rule, so a fourth built it once as a shared tool the others can now stand on.
+Analogy confidence: 85/100
 
 ## What should happen next
 

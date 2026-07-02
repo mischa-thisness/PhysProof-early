@@ -131,7 +131,5 @@ not about introducing new categories.
 - `3b763dcd` Validation/HOMDipTest.lean: Hong-Ou-Mandel two-photon interference + classical falsifier
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture two identical marbles rolled into opposite mouths of a Y-shaped junction where the quantum rule makes them leave paired down the same branch, so a tally of 'they came out separately' sinks toward zero — how deep that dip goes is the number physicists call visibility. This session wrote down three measured dip-depths as marked bands on a ruler: a 1987 reading near 0.83, a modern on-chip reading near 0.99, and the hard 0.5 line that ordinary non-quantum light can never cross. It then had the machine check that both real readings sit entirely above the 0.5 line — ruling out any classical explanation — and that the old and new bands do not overlap, showing the hardware genuinely sharpened over the intervening 35 years.
+Analogy confidence: 80/100

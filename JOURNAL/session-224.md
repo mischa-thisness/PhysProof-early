@@ -86,10 +86,8 @@ solidifying the foundation with simp lemmas over attempting a risky
 No changes. 29 open / 658 done unchanged.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a coin-sorting tray that pours a jumbled pile into one standard arrangement. This session sorted no new coins; it wrote down and pinned to the wall three house rules everyone already knew held for that tray - an empty tray sorts to empty, sorting two piles poured together equals sorting each and pooling the results, and sorting a doubled pile just doubles the sorted output - so that from now on the workshop applies them automatically instead of re-deriving them by hand each time. It also sketched on paper the full plan for the bigger sorting guarantee still to be proved later.
+Analogy confidence: 74/100
 
 ## What should happen next
 

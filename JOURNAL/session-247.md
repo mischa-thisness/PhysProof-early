@@ -135,10 +135,8 @@ running autonomous run.
    phantom bug is therefore *also* a budget-efficiency improvement.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a workshop with a big scoreboard bragging "686 finished pieces." This session was an inventory audit, not a build day: instead of trusting the labels, someone pried open every crate and found that some "finished" items were really just order slips that assumed the piece already existed, and others counted as done only because a clerk had rubber-stamped them. The scoreboard gets repainted to separate the genuinely finished pieces (653) from those promissory slips, and an honest "not built yet - IOU" tag is stapled to the 20 showpiece crates - including the flagship Yang-Mills trophy - so the front window stops pretending they are complete. No new piece was built all session; the whole point was making the count tell the truth.
+Analogy confidence: 87/100
 
 ## What should happen next
 

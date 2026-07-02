@@ -233,10 +233,8 @@ gap (no `liftAddHom`-style helper for *conjugate*-multilinear maps).
    deletions. Annotation only.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session took a promise that had gone hollow — a warranty card that merely said "a number will show up on the display," which is true of any junk reading at all — and rewrote it into a real one: the number the scale shows is genuinely this object's measured spectral gap, and if you let enough decimal places settle it is guaranteed to land within the tolerance you asked for. The proof is the everyday move of dialing in more digits: crank the readout far enough and its built-in error shrinks below any margin you name. The takeaway was that the honest fix for a hollow promise is to pin it to the actual quantity and then show the pinned version holds, not to quietly delete the promise.
+Analogy confidence: 80/100
 
 ## What should happen next
 

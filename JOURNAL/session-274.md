@@ -100,10 +100,8 @@ by the two new theorems).
   designed to produce.
 
 ## In plain language
-In everyday terms: erasing one bit of information costs at least kT·ln2 of heat. (Auto-drafted from this journal’s info content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a chart already on the wall that pins together three ways of measuring how fast a quantum clock can tick per bit of information. This session didn't build a new instrument; it just added two verified height-marks to the same measuring stick: a lab reading (Moreva's experiment, 0.85) sits below the theoretical ceiling (1), which in turn sits below the pure speed-limit number (about 1.57). The whole contribution is two checked "shorter-than" notches confirming the smaller value nests inside the larger one.
+Analogy confidence: 75/100
 
 ## What should happen next
 

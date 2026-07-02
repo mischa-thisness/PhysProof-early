@@ -111,7 +111,5 @@ catches what human attention doesn't.
 - `461a5863` Refresh stale numeric facts in README.md + docs/SESSION-PROTOCOL.md
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of the project's docs as price tags on shop shelves that are supposed to match the numbers ringing up at the register. A tag-scanner built last week to catch one mislabeled item is now walked down five aisles, and it beeps on three tags whose printed prices no longer match the till — including one that had been wrong for months because nobody reads the fine print. The clerk reprints those three plus a few neighboring tags the scanner doesn't yet check, so every shelf again tells the truth about what's inside.
+Analogy confidence: 88/100

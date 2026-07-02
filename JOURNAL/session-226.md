@@ -72,10 +72,8 @@ the safer move was to leave the foundation solid for a future
 session rather than risk a partial/incorrect proof.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a workshop that spent five shifts bolting together a tall rack out of stacked identical brackets, where the whole point is a final inspection confirming no shelf comes out with a negative length. This last short shift added no new parts: it pinned a progress card to the half-built rack — first three assembly steps ticked off, last two marked still-to-do — and wrote out exact bolt-by-bolt instructions so the next crew can attach the final two brackets and run the no-negative-length check without re-surveying the whole structure.
+Analogy confidence: 73/100
 
 ## What should happen next
 

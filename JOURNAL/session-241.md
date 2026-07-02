@@ -152,10 +152,8 @@ The remaining 683 "done" entries are closer to truly-proved now, but
 this is a correction, not a regression.
 
 ## In plain language
-In everyday terms: one big symmetry shatters into the Standard Model below a critical energy. (Auto-drafted from this journal’s gut content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture an automated shelf-scanner in a library that had started cataloguing the handwritten sticky notes taped between the books as if they were books themselves, padding the catalogue with titles that don't exist and then feeding those phantoms into machinery that jammed. This session taught the scanner to cover each sticky note with a blank label of exactly the same size, so it skips the notes without shifting where any real book sits on the shelf. It also tore up a duplicate catalogue card that merely pointed to another card, and rewrote one vague card ("there exists some book") into a precise one naming the actual title, then corrected the shelf-count that the phantoms had inflated.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

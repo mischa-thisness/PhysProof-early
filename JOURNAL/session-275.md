@@ -142,10 +142,8 @@ What makes this structurally meaningful (not merely decorative):
   would have diluted the signal. One commit, one closure, cycle.
 
 ## In plain language
-In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture three survey stakes already driven into the ground and roped together into a flat triangle — three separate physics measurements that all pin down the same energy-versus-time trade-off. This session raised a fourth stake above them and tied it in, turning the flat triangle into a pyramid (a tetrahedron). Because the pyramid is defined as 'that triangle plus one apex,' you can always drop straight back down to the original, unchanged triangular floor for free, and the four corner heights were checked to line up in one tidy order while each of the pyramid's four triangular sides was confirmed to be a proper triangle. Nothing new was measured — the fourth corner just reuses a stake that was already there — so this is re-shaping and tidying what was already proved, not discovering anything new.
+Analogy confidence: 82/100
 
 ## What should happen next
 

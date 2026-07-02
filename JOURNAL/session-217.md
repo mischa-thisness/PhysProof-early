@@ -112,10 +112,8 @@ stepApprox E f n + stepApprox E g n`. Uses `add_smul` +
   universe-polymorphic iterated tensor product with IPS)
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a tray of five cups painted in a fixed two-tone pattern — three cups one shade, two the other. Before it is painted you can rearrange all five cups any way you like; once the pattern is fixed, the only rearrangements that leave the picture unchanged are those that reshuffle the three matching cups among themselves and the two others among themselves. This session proved the hard half of exactly this fact for the group SU(5): every symmetry that leaves the fixed 'paint job' (the grand-unified vacuum value diag(-1/3,-1/3,-1/3,1/2,1/2)) untouched must be one of those block-preserving moves, with nothing sneaky slipping through — which is precisely the Standard Model's SU(3)×SU(2)×U(1) symmetry surviving inside the larger unified group.
+Analogy confidence: 72/100
 
 ## How this connects to the mass gap
 

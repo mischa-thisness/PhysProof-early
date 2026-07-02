@@ -134,10 +134,8 @@ Each is a small theorem, but the pattern is now reproducible.
   expected-pattern cases.
 
 ## In plain language
-In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Three different labs each hand you a measuring stick — one for causal-set spacetime, one for spin-network geometry, one for a bouncing-cosmology model — and although each is marked in its own units, every stick bottoms out at a smallest indivisible notch no finer than one unit. This session builds a single labeled display case that mounts all three sticks side by side and proves that shared "there is a smallest notch" fact for the whole trio at once. The real move isn't the proof (which is short) but the reuse: this display case is the third one assembled from the same blueprint already used for two other physics topics, so the blueprint is now a proper repeatable template rather than a lucky one-off.
+Analogy confidence: 82/100
 
 ## What should happen next
 

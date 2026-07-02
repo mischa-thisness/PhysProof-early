@@ -114,7 +114,5 @@ it in after a few clean runs.
 - `4989f104` Add doc-freshness linter (make doc-freshness)
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session built a price-tag scanner for the project's own paperwork. Printed documents (like the project README) quote numbers — "176 experiments," "681 genuine proofs" — the way a shelf label quotes a price, and those numbers quietly go stale as the master ledger updates. The new tool reads each printed figure, walks to the correct column of the authoritative register that owns that fact, and beeps whenever the tag no longer matches the till. It even comes with calibration cards — a deliberately-wrong tag and a known-good tag — that you re-scan every time to prove the scanner itself is still honest, plus the hard-won rule that a "genuine" price and a "done" price live in different columns and must never be checked against each other.
+Analogy confidence: 86/100

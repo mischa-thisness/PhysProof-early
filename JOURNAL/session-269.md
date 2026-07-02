@@ -97,10 +97,8 @@ Secondary targets, dispatched as parallel agents:
 - Agent F going silent for 17 min after two strategy emits, with no commits and a clean worktree. No way to tell from outside whether it was compiling, iterating on errors, or genuinely hung. The notification model gives binary signal (completed / running); a middle state would help. Mitigation: the 2-sorry-cap + worktree-isolation design limits blast radius.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The main job was to check whether a certain space of quantum states is "complete" — like asking whether an infinitely long staircase actually has a top landing, or whether the steps just crowd closer and closer toward a landing that was never built. The session confirmed the landing is genuinely missing, and rather than nailing up a flimsy fake platform, it drew a detailed construction plan for building it in a later sitting. Alongside that it tore an unusable page out of the rulebook — a "theorem" whose conditions secretly demanded a number be both bigger than zero and not bigger than zero, so it could never fire — and clipped several new prediction-versus-lab-measurement spot checks (graphene Hall plateaus, quantum-algorithm counts, causal-set dimension estimates) into the calibration binder.
+Analogy confidence: 80/100
 
 ## What should happen next
 

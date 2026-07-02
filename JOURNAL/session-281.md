@@ -125,10 +125,8 @@ sits below theoretical bound" intuition.
   down.
 
 ## In plain language
-In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture three matching tripod-tents, each a triangle of three poles bundling three related physics benchmarks that share one job: nature's smallest allowed unit is at least one notch long. Two of the tents had already had an apex pole raised over the triangle, turning the flat base into a peaked tetrahedron; the third was still just a flat triangle. This session raised the missing apex on that third tent so the whole set matches -- and the new apex is a real measured calibration number (the Barbero-Immirzi value, about 0.24, a short pole next to the three base legs) that pins the abstract discrete-spacetime framework to an actual black-hole-entropy measurement.
+Analogy confidence: 70/100
 
 ## What should happen next
 

@@ -272,10 +272,8 @@ spectral gaps and a Lean kernel typechecking Wightman axioms share a
 common substrate. I am sure the project is right to notice.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Like a home inspector who walks a finished house without driving a single new nail: this session read the whole 171-file library and all 198 prior logbook entries end to end, then wrote up what it saw. It noticed that a mirror at the end of one hallway had once fooled the count into thinking there were twice as many finished rooms (an automated prover that kept 'proving' each open problem by quietly pointing at a copy of itself), that roughly one blueprint in eight described a room that couldn't physically be built, and that a mail-forwarding rule had been silently dropping notices into an empty box for weeks. Nothing new was constructed here; the value was the honest walkthrough report.
+Analogy confidence: 72/100
 
 ---
 

@@ -135,7 +135,5 @@ for the next.
 - `622fabc7` Dashboard glossary: add Kolmogorov complexity K entry
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session added a dictionary entry for Kolmogorov complexity: the idea of measuring a thing by the shortest set of instructions that can rebuild it, like asking for the briefest recipe that yields exactly this cake. You can never be sure you have the very shortest recipe (finding it is provably impossible), but the moment you write down a working 95-word recipe you have proven the shortest is no longer than 95 words -- which is precisely how the entry pins the it-from-bit gap detector at K <= 95 by exhibiting a 95-character program. And it doesn't matter whether the recipe is in English or French: switching cookbooks only adds a fixed translation preface, never changing the length by more than a constant.
+Analogy confidence: 86/100

@@ -221,10 +221,8 @@ Open sorry count: 76 → 75
 ```
 
 ## In plain language
-In everyday terms: erasing one bit of information costs at least kT·ln2 of heat. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session took a claim that had said only "some physics prediction exists" — as empty as a receipt reading "you bought something" — and replaced it with a real one: pick a genuine physical quantity (the spectral gap of a system's energy operator) and you can pin its true value down with a plain fraction to within any tolerance you name, like reading a length off a ruler whose tick-marks can be made as fine as you please, with the gap between your fraction-reading and the truth guaranteed never to exceed the stated margin. A finite string of digits (the "Bit") thereby captures a real physical measurement (the "It"). And rather than re-derive this from scratch, the proof snaps onto a part built two steps earlier in the same night, like fitting an already-finished component into a new assembly.
+Analogy confidence: 83/100
 
 ## What should happen next
 

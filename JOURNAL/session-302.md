@@ -70,7 +70,5 @@ only via `Claude.Nature.md` live-sync.
 - `0fac978f` Heartbeat 83: the loop's second hour + session-298.svg polish
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was an end-of-day tidy-up, not building anything new. Two of the workshop's wall diagrams had crooked, overlapping labels that failed the shop's tidiness inspection, so their sprawling multi-line panels were re-laid into neat single rows until all eight complaints cleared. Then the worker jotted an honest logbook entry admitting the afternoon's second half had more sweeping-up than actual building.
+Analogy confidence: 82/100

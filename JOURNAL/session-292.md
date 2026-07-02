@@ -108,7 +108,5 @@ designing a new integration path.
 - `245769e9` Makefile: wire glossary-semantic into integrity suite
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a workshop's closing-time inspection board that already holds 21 gauges, each one verifying a single thing before the shop shuts for the night. An earlier session had built a new gauge that checks whether every glossary term's filing code still matches its printed label. This session simply bolted that gauge onto the board — a one-line change — so it now fires automatically alongside the other 21 (making 22) every time the shop closes, instead of sitting on a shelf waiting to be picked up by hand.
+Analogy confidence: 88/100

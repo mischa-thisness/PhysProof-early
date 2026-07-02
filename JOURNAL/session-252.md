@@ -229,10 +229,8 @@ based on principled analysis. Build restored.
    discharge when toolchains align.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the library as a building held up by temporary props, where each prop is an assumption (an axiom) taken on faith rather than proven. A crew of six workers was sent out, each to swap one prop for a permanent load-bearing beam, but none succeeded; instead of faking the job, each honestly wrote down the exact specialized part they would need and left the prop standing. The real payoff was correct relabeling: four props the work order had marked 'quick swap, do today' turned out on close inspection to need a full structural rebuild, so their tags were fixed to 'major renovation.' The session also undid damage from the previous crew, who while repainting had knocked out genuine support beams (dropped code imports) and stuck 'inspected, safe' stickers on beams that were still cracked.
+Analogy confidence: 83/100
 
 ## What should happen next
 

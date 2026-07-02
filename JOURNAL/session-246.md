@@ -45,10 +45,8 @@ meant finding a genuine existence witness for conjunct 1. Using
 about real data.
 
 ## In plain language
-In everyday terms: no algorithm can always decide whether the spectral gap exists. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a safety-inspection form with two boxes that both must be ticked before the door is signed off. The second box already required a real test that had been genuinely performed. The first box, though, carried a pre-printed sticker reading "always OK" — it passed without checking anything. This session peeled off that fake sticker and replaced it with a real check that only clears if you actually hand over one specific working example (produced by feeding a concrete program into an existing assumption). Because it was the very last rubber-stamp box left in the whole building, the site-wide inspection finally came back with zero outstanding issues.
+Analogy confidence: 82/100
 
 ## What should happen next
 

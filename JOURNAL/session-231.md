@@ -124,10 +124,8 @@ bridge deck is at a different elevation than either bank. The bridge is sound;
 the ramps are missing.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a crew that spent ten workdays prefabricating a footbridge in the shop — every plank sound, every joint tight, and it passes every test as long as the two banks are set at the same height on the workbench. This session tried to install that span across the real river and found the deck sits at a different elevation than the banks it must join: the two ends are keyed to incompatible level-tiers (Lean's type universes), so it can't be bolted in even though nothing about the bridge is actually wrong. The result isn't a new theorem but a diagnosis — the remaining job is re-leveling the ramps (a roughly 300-line universe refactor), not re-engineering the span.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 

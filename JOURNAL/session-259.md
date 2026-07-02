@@ -102,10 +102,8 @@ given the downstream edits).
   session" was wrong when no proved events happened in between.
 
 ## In plain language
-In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a set of stacking measuring cups holding 1/2, 1/4, 1/8, ... of a liter: you can keep adding cups so the running total creeps arbitrarily close to a full liter, yet no cup and no finite stack ever holds exactly one liter — the 'one liter' mark lives outside the collection, so the set has a hole. This session tried every tool in the drawer to show the two spaces secretly did contain their limit points, and instead pinned down the exact leaking stack that proves they don't, meaning the sets would have to be rebuilt from scratch as larger gap-free versions. The honest outcome was no new proof: it carefully wrote down why the two spaces can't be closed with today's tools and marked them as needing that bigger rebuild rather than claiming a win.
+Analogy confidence: 80/100
 
 ## What should happen next
 

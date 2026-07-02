@@ -166,10 +166,8 @@ histogram shifted exactly as planned: `quantum_info` 7→10, `quantum_gravity`
   *which* value is "correct."
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a quality-inspection bench where each experiment's published number is dropped into a go/no-go gauge cut from theory. This session built three such benches. The first takes three labs' Bell-test scores and confirms every one cleared the "2" line that no hidden-variable world can cross, so all three genuinely broke the classical ceiling. The second lays three rival measurements of the same physics constant side by side and proves their reported ranges never overlap — like three tape measures of one fence post whose error bars don't touch, so at most one can be right. The third checks a shape-counting estimate against the known readings for flat 2-D and 4-D space; each bench is a tiny machine-checked certificate that the recorded value sits exactly where its theory allows and outside where a rival explanation would land it.
+Analogy confidence: 83/100
 
 ## What should happen next
 

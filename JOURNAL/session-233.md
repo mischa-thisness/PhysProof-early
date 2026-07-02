@@ -197,7 +197,5 @@ injectively to the respective quotient. Session 234+ should consolidate
 these into a single Mathlib PR if the underlying algebra is tackled.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of measuring the 'size' of a quantum state the way a scale weighs a bag of interchangeable marbles: because the marbles can't be told apart, you first tip them into a standard tray (the symmetrizing step for bosons, or an alternating-sign version for fermions) and then read the weight. This session verified that the scale is honest — it reads zero only when the tray is genuinely empty, never for a real handful — so any two distinct states always have distinct, nonzero 'lengths.' The one way that could go wrong is if pouring the marbles into the tray secretly lost some, collapsing a real handful into nothing; the two new 'debt' axioms are exactly the assumption that the pour never loses anything — a standard but not-yet-machine-checked fact of multilinear algebra.
+Analogy confidence: 74/100

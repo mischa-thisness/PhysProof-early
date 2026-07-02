@@ -301,10 +301,8 @@ names are more informative than opaque sorry terms.
   partial tuple with some concrete elements.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s gut content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a stack of contracts, each with one crucial clause left blank and hidden in the fine print. This session went through them and rewrote every blank as an explicit "IF the supplier delivers part X, THEN we deliver product Y" clause on the front page, so the missing ingredient becomes a labeled assumption anyone can see rather than a buried hand-wave. Most of the rewrites just hand back exactly what was supplied (honest relabeling, no new content), but one contract does real work: given only a modest input, it follows a chain of already-established rules to reach a genuinely stronger conclusion, the way a known conversion table lets you compute an actual answer instead of merely restating the question.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

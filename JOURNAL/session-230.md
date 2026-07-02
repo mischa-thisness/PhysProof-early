@@ -32,7 +32,5 @@ The autonomous loop did what it was asked to do. The work is committed,
 the dashboard is live, the next session has a clear handoff.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This arc built a tower by repeatedly wrapping one copy of a space inside the next, and its real trick is keeping a working tape measure on the whole tower rather than just one layer. Off-the-shelf math libraries shipped a ruler for a single wrap but none for arbitrarily many, so this work bundled the box, its shape, and its tape measure into one matched kit that copies itself at every wrapping step — guaranteeing an n-layer tower always comes with a ruler that still measures overlaps correctly. That ruler-that-survives-stacking is exactly the ingredient the multi-particle Fock space of quantum field theory needs.
+Analogy confidence: 72/100

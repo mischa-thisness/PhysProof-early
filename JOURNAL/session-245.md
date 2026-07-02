@@ -39,10 +39,8 @@ before bumping; otherwise journal quality metrics get polluted with
 auto-stubs that score 0/100 through no fault of the author.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This entry is a blank page torn off the calendar: the automated loop clicked its day-counter forward to 245 before anyone actually sat down to work, so no proof happened here at all. Worse, the notes auto-printed on the page were accidentally carried over from the day before (session 244's real work). The lesson is a simple rule for the counter, like a deli ticket dispenser that should not advance to the next number until a customer actually takes a slip: don't stamp a new session until some work has actually been done.
+Analogy confidence: 86/100
 
 ## What should happen next
 

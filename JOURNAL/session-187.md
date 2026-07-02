@@ -29,7 +29,5 @@ Get PhysProof Studio live and refactor `GapCorrectnessStructure` for faster iter
 - The 300x iteration speedup from file splitting demonstrates that Lean's incremental compilation is file-granular, not declaration-granular. Architecture decisions (file boundaries) directly determine proof velocity.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of one giant laminated recipe sheet: change a single recipe and you have to reprint the whole sheet. This session cut the sheet into separate recipe cards, so editing a quick recipe no longer forces a reprint of everything, and it moved the one dish that takes sixteen minutes to bake (the heavy computational proofs) onto its own card, so tweaking anything else stops re-baking it. The trap they hit: when several cooks all grabbed the shared cards and started baking that slow dish at the same time, with no ticket system to hold them back, the kitchen ran nine identical bakes instead of one.
+Analogy confidence: 80/100

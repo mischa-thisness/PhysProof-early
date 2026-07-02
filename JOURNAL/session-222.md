@@ -144,10 +144,8 @@ This is the generic-`𝕜` version of `bosonGramPerm_self_re_nonneg`
 `Matrix.permanent_nonneg_of_posSemidef`).
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture comparing two gift baskets, each with the same numbered slots filled with items. To score how alike two baskets are, you multiply the similarity of the slot-1 items, the slot-2 items, and so on, so the whole-basket match is the product of the slot-by-slot matches. Because the items are interchangeable, you also add up this score across every way of re-pairing the slots. This session proves that a whole table of such basket-versus-basket scores can never dip below zero, because each score is secretly the squared length of one real combined object, and nothing real has a negative length.
+Analogy confidence: 78/100
 
 ## What should happen next
 

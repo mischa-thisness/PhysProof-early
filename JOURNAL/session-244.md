@@ -86,10 +86,8 @@ via `#print axioms`.
   claim rather than a `True` stub.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a ledger where dozens of unpaid bills had each been rubber-stamped 'PAID IN FULL' even though no money ever changed hands. This session took five more of those false stamps (forty across three sessions) and replaced each with a properly itemized IOU that names exactly which debt is still owed and to whom, so an auditor reads the honest outstanding balance instead of a lie. Nothing was actually paid off here; the work was relabeling dishonest receipts as truthful promissory notes, one bill at a time so each names its own specific debt rather than being lumped into a single vague total.
+Analogy confidence: 86/100
 
 ## What should happen next
 

@@ -219,10 +219,8 @@ SpacelikeSeparated reduces 81 → 80.
    statement. Agent K. 48 insertions, 12 deletions. Audit only.
 
 ## In plain language
-In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The session had to certify that two regions of spacetime are 'out of earshot' — that neither can influence the other — but the map it was working from has no tape measure yet (no metric to gauge distances or light-cones). So instead of leaving the box unchecked or fudging it 'true', it checked the one thing it honestly could: that the two regions share no ground at all, like confirming two neighborhoods don't share a single street. Not sharing any street is a real requirement for being out of earshot (overlapping neighborhoods obviously can hear each other), but it's a weaker test — two adjacent neighborhoods with no shared street could still be within shouting range. Locking in this strictly-necessary-but-modest rule keeps every later conclusion sound while the full out-of-earshot check waits on a tape measure nobody has built yet.
+Analogy confidence: 80/100
 
 ## What should happen next
 

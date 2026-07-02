@@ -194,10 +194,8 @@ htrace_bound thread + journal together.
 ---
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session proved nothing new; it tightened the fine print on claims already on the books. The main win: a rule stating that a certain machine always shrinks distances (a 'contraction') was missing a clause capping one of its inputs, and without that clause someone could feed in an absurd value that technically obeys the rule yet makes the machine expand instead — like a discount coupon that forgot to print 'purchase required,' so an empty cart 'qualifies.' They stapled that missing clause onto the coupon and onto the five other documents that quote it, closing the loophole without redoing the underlying proof. Separately, a task marked '98% finished' turned out to hinge on a step already disproven by a concrete counterexample, and a plan to reword a garbled claim stalled on a labeling mismatch that ran deeper than it looked.
+Analogy confidence: 80/100
 
 ## What should happen next
 

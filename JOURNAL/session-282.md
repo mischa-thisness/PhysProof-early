@@ -82,10 +82,8 @@ frozen at session 273.
   diminishing-returns content.
 
 ## In plain language
-In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session invented no new machinery. It is like a librarian who, after several new shelves were quietly installed over past weeks, finally walks to the front entrance and rewrites the wall directory so it lists every new section instead of a months-old snapshot. The books already existed; the one small act was refreshing the map that everyone reads on the way in, so future visitors see the true, complete layout of the building.
+Analogy confidence: 88/100
 
 ## What should happen next
 

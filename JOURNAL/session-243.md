@@ -100,10 +100,8 @@ named (`: OpaqueProp`). Each theorem now surfaces its Mathlib debt via
   "proves something"; that something is now audit-visible.
 
 ## In plain language
-In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a ledger where 32 entries had been rubber-stamped "settled" with a stamp so generic it told an auditor nothing (like writing "1 = 1"). This session peeled off each blank stamp and replaced it with a specific, signed IOU that names exactly what is still owed and to whom. No debt was actually paid — the balance is identical before and after — but now anyone reading the books can see precisely which outstanding promise each line rests on, instead of a wall of meaningless checkmarks. It deliberately kept 32 separate IOUs rather than merging them into one lump sum, so every entry discloses its own particular obligation.
+Analogy confidence: 82/100
 
 ## What should happen next
 

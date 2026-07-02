@@ -132,10 +132,8 @@ of the theorem.
   is efficient — each session is a clean atomic deliverable.
 
 ## In plain language
-In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a ratchet that can only turn one way: a black hole's horizon (its 'surface') is allowed to grow but never to shrink. This session takes the real LIGO recording of two black holes of 36 and 29 solar masses spiraling into one of about 62, and checks that the merged surface is bigger than the two original surfaces added together. Because a horizon's area grows like the mass squared, the check is just arithmetic on those weights: 62.2-squared (about 3869) beats 36-squared plus 29-squared (2137) — a one-line confirmation that the area ratchet held during a collision astronomers actually watched.
+Analogy confidence: 86/100
 
 ## What should happen next
 

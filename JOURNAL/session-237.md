@@ -50,10 +50,8 @@ don't bump the counter. Otherwise journal quality metrics get
 polluted with stubs that score 0/100 through no fault of the author.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Like a shop's time clock that accidentally prints a fresh, blank timesheet the instant the last worker clocks out: the sheet gets filed and numbered, but nobody actually worked those hours. The chores stamped on it — sweeping, restocking — were really finished on earlier shifts and only appear here because the logbook was still catching up when the new sheet printed. The honest entry for this shift is zero, and the fix is to not print a sheet when no one clocked any time.
+Analogy confidence: 88/100
 
 ## How this connects to the mass gap
 N/A this session. Session 236 closed 3 Lie-group sorrys that feed

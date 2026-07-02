@@ -164,10 +164,8 @@ actually use the `smooth` field. Still, fixing the placeholder is
 right because the structure's type-level content is now honest.
 
 ## In plain language
-In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a stack of contracts where six clauses had been quietly rubber-stamped "already satisfied" in invisible ink, so no auditor flipping through the ledger could see any obligation was still owed. This session scraped off each invisible stamp and pinned a signed, dated IOU on the public board in its place: the same promise is still outstanding, but now it shows up plainly in every review instead of hiding in the fine print. Two other bills that are genuinely unpaid (the FockSpace completeness gaps) were deliberately left marked as unpaid rather than forged with a "paid" stamp, because faking those would be lying about the books.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

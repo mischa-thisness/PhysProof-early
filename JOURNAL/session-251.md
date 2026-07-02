@@ -147,10 +147,8 @@ negatives (Weyl came back BLOCKED in 14 min consistent with the
 pre-diagnosed prediction — correct but not instructive).
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session was a stock-take, not new construction. Picture a warehouse whose inventory had been tallied just by trusting the labels on sealed boxes; the auditors opened the boxes stamped 'done' to see what was really inside. Several held only an IOU note standing in for the goods (a theorem leaning on an axiom that just restates its own conclusion): three turned out to genuinely contain the item once inspected and were relabeled truly complete, two got an honest 'still owed' tag, and one box holding nothing but a photocopy of its own label was thrown out. The headline shelf-count barely moved, but afterward every label matched its real contents.
+Analogy confidence: 82/100
 
 ## What should happen next
 

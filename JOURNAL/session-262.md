@@ -287,10 +287,8 @@ Sorry-free files: 29 → 30
   T⁻¹) to the eight already present.
 
 ## In plain language
-In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session did two tidying chores in the project's measurement cabinet, not new proof work. First it added two missing labels to the drawer of physical units, a 'kelvin' tag for temperature and a 'hertz' tag for frequency, along with the bookkeeping rule that 'cycles per second' is just the flip of 'seconds' so the two cancel. Second, it copied four numbers that had already been proven correct in a locked recipe elsewhere (the causal-set counting constants 2, -8, 8 and their running total 6) onto a lab checklist stamped with acceptable ranges, then stapled each checklist entry back to the original proof, so that if anyone ever edits those numbers the staple tears and the mismatch trips an alarm the next time the whole thing is rebuilt.
+Analogy confidence: 85/100
 
 ## What should happen next
 

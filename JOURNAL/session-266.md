@@ -132,10 +132,8 @@ is correct both physically and type-theoretically.
   correct to continue parking these two sorrys.
 
 ## In plain language
-In everyday terms: the universe contracts to a bounce and re-expands across aeons. (Auto-drafted from this journal’s cosmology content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a quality-control bench where a measured part only passes if it drops cleanly into a go/no-go gauge — a slot stamped with an allowed min and max. This session bolts on four new gauges, each fed by a different precision instrument: a spacecraft radio-ranging reading, a laser bounced off the Moon, a spinning-pulsar clock, and the near-simultaneous arrival of light and gravity waves from a neutron-star collision. Every reading clicks inside its tolerance band and gets a machine-checked pass stamp — from a slot as wide as a hair to one that splits a hair a thousand-trillion ways. A fifth gauge is a rejection template: any rival gravity theory claiming its waves crawl at only 90% of light speed simply will not fit, and is thrown out on the collision evidence.
+Analogy confidence: 86/100
 
 ## What should happen next
 

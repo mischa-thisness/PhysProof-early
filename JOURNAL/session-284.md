@@ -156,7 +156,5 @@ output. The fence is as load-bearing as the field.
   stdio to /dev/null
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a supervisor who tells his crew, "call me on the shared office phone when the job's done, and I'll only mark it finished once that line goes silent." The lead worker finishes and hangs up, but two helpers he'd sent off to run long errands were still holding extensions of that same phone line off the hook, so the supervisor's "line busy" light stayed lit and he sat waiting for 23 minutes on a job that had actually ended. The fix was to hand those two helpers their own separate phone lines before sending them out, so the shared line falls quiet the instant the lead worker hangs up. Here the shared phone is a Unix pipe, the helpers are two background daemons that inherited it, and giving them their own lines is redirecting their input and output to /dev/null.
+Analogy confidence: 82/100

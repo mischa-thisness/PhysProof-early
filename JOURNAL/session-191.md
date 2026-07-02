@@ -69,10 +69,8 @@ Further optimization would require either file splitting for parallelism or redu
 of native_decide proofs via algebraic replacements.
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracking a scratchpad by stacking sticky notes: every edit adds a note reading 'everything as before, but cell 5 now holds 3', so after 600 edits you must peel through 600 notes to read a single value — which is why the automated correctness checks took about 45 minutes. This session kept that stack of notes as the official, easy-to-audit description of how the scratchpad works, but told the machine to actually run on a single erasable whiteboard it overwrites in place; because both give identical values, every existing check still passes untouched and the run dropped to roughly 13 minutes. It also threw out two leftover proof stubs that a more general result had already made unnecessary.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 The GapCorrectness files verify that a BF program correctly detects spectral gaps — the

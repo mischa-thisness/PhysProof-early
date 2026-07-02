@@ -196,10 +196,8 @@ approximations.
    helper. Agent J. 75 new lines (definitions + theorem), all sorry-free.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture measuring the area under a hill by tiling it with a row of rectangular blocks — a staircase — whose widths you keep halving so the steps hug the curve ever more tightly. This session added a clean, reusable recipe for those staircase tiles and proved that summing them gives exactly the value the official measuring rule assigns. It also caught an old margin note claiming a different staircase "equals the exact area": that note was written before the tiles were re-cut onto a new grid, and on the new grid the staircase is only a rough over/under-estimate, not the exact value — an error that sat unnoticed for 85 sessions because it lived inside an unfinished section nobody re-measured.
+Analogy confidence: 77/100
 
 ## What should happen next
 

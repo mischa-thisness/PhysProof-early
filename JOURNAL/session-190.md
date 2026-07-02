@@ -81,10 +81,8 @@ verify critical code survives worktree cleanup.
   (spectral gaps) are encoded as information-processing primitives (BF programs).
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the little Brainfuck program as a cook working at a counter of numbered mixing bowls, running one fixed recipe to answer a single yes/no question about whatever ingredients the diner brought in. To do its scratch arithmetic the cook makes a mess in the first eight bowls, but always scrubs them spotless before the final steps. For two sessions the team assumed those scratch bowls still held leftover batter and burned their effort proving the later steps somehow worked around the mess; this session's breakthrough was to just look inside the bowls and find them already clean, so no frame condition was needed and any nonzero starting input lands on the exact same finished dish. They nailed it down by literally inspecting every bowl on the counter for all 256 possible starting values.
+Analogy confidence: 81/100
 
 ## How this connects to the mass gap
 The gap detector correctness chain (bitmap_nonzero_tail_eq_canonical → bitmap_nonzero_any_tail

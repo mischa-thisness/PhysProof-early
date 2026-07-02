@@ -98,7 +98,5 @@ Integrity audit confirms prior work is consistent; no change
 needed. Journal + SVG persist the audit outcome.
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session was a proofreading pass over the dashboard's glossary, treated like the cross-references in an encyclopedia: the check pulled out every entry's anchor tag and every "see also" link, then confirmed that each link lands on a real entry and that no entry is left stranded with nothing pointing to it. All 28 links matched all 28 entries with no dead ends and no orphans, so nothing new was written — the pass just certified that the existing web of references holds together.
+Analogy confidence: 88/100

@@ -56,10 +56,8 @@ the risk-reward didn't favor attempting it this iteration.
 No changes. 29 open / 658 done unchanged.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture measuring how much a combined patch overlaps with itself after each piece is first run through the same fixed stamping press (that press is symMap). This session proved two bookkeeping rules for that measurement. If the patch is built by laying piece a beside piece b, the overlap splits into a neat four-square grid — a-with-a, a-with-b, b-with-a, b-with-b — exactly the area model you draw when expanding (a+b) times (a+b). And if you scale one piece by a factor before stamping, the overlap scales by that factor times its mirror-image, i.e. the factor's magnitude squared; these distributive and scaling laws are the reusable pieces a later step assembles into a positivity proof.
+Analogy confidence: 74/100
 
 ## What should happen next
 

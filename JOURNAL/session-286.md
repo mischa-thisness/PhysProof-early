@@ -153,7 +153,5 @@ concept pills now land on full entries.
 - `e7cf0785` Dashboard glossary: add it-from-bit entry bridging constructive + undecidability sides
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a museum whose wall plaques name three star exhibits and invite you to 'look it up in the guidebook' for each one, except two of those guidebook pages had been left blank, so a visitor following the cross-reference hit a dead end. This session wrote the two missing pages: one defining AWARENESS by its four conditions, one defining 'It from Bit' with both its buildable side and its undecidable side, so that every clickable term on the wall now lands on a real entry. No new physics was proved; the work was making the same word mean the same thing across the plaques, the guidebook, and the published papers.
+Analogy confidence: 88/100

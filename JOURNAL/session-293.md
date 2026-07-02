@@ -133,7 +133,5 @@ the modern exact value. That's a story worth having in the benchmark
 - `710563ee` Validation/JosephsonTest.lean: AC Josephson effect + 60-year K_J convergence
 
 ## In plain language
-In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session files four lab measurements of superconductor tunneling, spread across 60 years, as machine-checked receipts. Each theorem is like confirming that the number stamped on a factory spec sheet falls inside the error bars of the tape measure that was used: the older, fuzzier 1988 reading of a key electrical constant brackets the exact modern value, a 1961 flux measurement brackets the textbook figure, and a predicted voltage step lands inside its measured window. The last theorem is the mirror image, a lock that refuses any theory claiming zero tunneling, because the value zero sits outside every measured window.
+Analogy confidence: 85/100

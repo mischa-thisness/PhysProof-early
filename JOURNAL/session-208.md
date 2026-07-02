@@ -280,10 +280,8 @@ sorry. Respected the distinction between "sorry-token-free" and
   strengthening opportunities.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s darwinism content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Four of the library's guarantees were like a vending machine that promises "drop in a coin and a snack comes out" but hands you the very same candy bar no matter which coin you insert — the coin (the theorem's input, such as a computation's step count, a lattice's size, or a coupling strength) was never actually consulted, so the promise was hollow and trivially satisfiable. This session rewired each machine by adding a rule that forces the snack to acknowledge the coin (enough fuel to cover the computation's steps, a mass-gap capped by the lattice size, a flow that starts exactly at the given coupling), then checked that each rewired machine still delivers — turning four empty promises into ones that genuinely respond to what you feed in.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

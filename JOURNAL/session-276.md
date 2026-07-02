@@ -165,10 +165,8 @@ Two distinct kinds of content landed:
   without paying the arc-opening cost again.
 
 ## In plain language
-In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a hard cap on how much clutter fits inside a region, a cap set by the size of its boundary rather than by the room inside. The session first showed that the whole universe's actual clutter (its entropy, mostly from supermassive black holes) sits about seventeen orders of magnitude under the largest such cap, the cosmic horizon, like a colossal stadium holding only a handful of people; because these quantities are astronomically large, each was recorded by its digit-count (log10) so the comparison stays simple arithmetic. Then it built a single gauge object showing that three different ways of reading this same cap, ordinary weak gravity, a black hole's edge, and any tilted light-sheet, all print the same 1/4 conversion factor, like three differently-styled measuring tapes that nonetheless agree on the scale, while honestly noting that one tape is marked in units of mass and the other two in plain ratios rather than pretending all three match.
+Analogy confidence: 80/100
 
 ## What should happen next
 

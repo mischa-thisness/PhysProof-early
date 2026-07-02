@@ -316,7 +316,5 @@ dispatched; all produced usable results.
 - Session 249 journal: scalar UAT proof infrastructure.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of settling a large invoice where you pay every line you can in exact cash and, for the one expensive part you cannot yet cover, you pin a signed IOU in its place that names the exact item, states plainly that it is genuinely owed, and stays visible on the ledger for anyone to check. This session did that for 15 capstone theorems: each was split into cases, the easy and degenerate ones (empty domains, single points, one dimension) were proved outright in full, and the single genuinely hard case in each was handed to a clearly-labeled placeholder axiom that names the textbook result (Cybenko universal approximation, Stone's theorem, CPT, Osterwalder-Schrader reconstruction, the Yang-Mills mass gap) it is standing in for. The building stands and every borrowed piece is openly stamped, so anyone reading the ledger can see which joints are held by cash and which by a promise.
+Analogy confidence: 80/100

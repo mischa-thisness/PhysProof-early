@@ -107,10 +107,8 @@ closure straightforward.
 Total: 29 open | 658 done | 0 stuck
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture two toy factories that each snap the same n identical blocks into one combined piece, but using incompatible jigs. This session built and verified the adapter plate that lets a piece assembled the standard way (Mathlib's tensor product) be recognized as the exact same piece in the in-house design, plus two special assembly modes: a shuffle mode where the finished piece looks identical no matter what order the blocks went in (how identical bosons combine) and a signed-shuffle mode where swapping any two blocks flips a plus/minus tag on the whole thing (how identical fermions combine). It also proved that measuring any such piece against itself always gives a non-negative reading, the guarantee that these combinations behave like genuine lengths. No block-assembly was fully finished, but the final adapter piece needed to finish them was completed.
+Analogy confidence: 78/100
 
 ## What should happen next
 

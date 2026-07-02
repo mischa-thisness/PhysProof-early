@@ -231,10 +231,8 @@ worth fixing in a future session — probably need to slice by the
 full hierarchy or use a line-hash rather than a section-body diff.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The quantum harmonic oscillator's energy states form an endless ladder of wave shapes, and this session certified that no rung's wave ever pokes above a slowly-rising roof — one that climbs only as fast as the square root of the rung number, like promising every step of an infinite staircase stays under a gently sloping ceiling. The trick was assembly-kit style: the one genuinely hard measurement (how tall a single wave can get) was bagged and labeled as a separate 'finish later' part, so the rest of the guarantee could be bolted together with the plain arithmetic pieces that already fit — leaving a structure that stands on its own with just one clearly-marked component still to be machined.
+Analogy confidence: 81/100
 
 ## What should happen next
 

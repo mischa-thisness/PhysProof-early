@@ -255,10 +255,8 @@ witness that experimental central values lie in their physical bands.
   (`1.63 ± 0.02` vs. a more aggressive `1.630 ± 0.006`).
 
 ## In plain language
-In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session works like a lab inspector filing three checklists for three information-processing machines: a Maxwell's-demon engine that turns knowledge into work, a quantum clock racing against a fundamental speed limit, and a superdense-coding channel that crams extra bits down one line. For each machine it writes down the published measured reading, the theoretical red-line it must not cross, and then certifies that the reading really does sit inside the allowed band and that the machines rank in the expected order (each real device below its ideal ceiling). The quiet punchline is that all three red-lines — energy per bit, work per bit, and time per bit — are set by one and the same underlying exchange rate, like three different utility meters whose caps all trace back to a single master rate card.
+Analogy confidence: 83/100
 
 ## What should happen next
 

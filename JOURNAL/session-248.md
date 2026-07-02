@@ -232,10 +232,8 @@ narrative — the proofs are single commits and trivially revertable.
    *tractable* targets; for these, "log attempts" would be grinding.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture 20 shipping crates, each stenciled with a grand product name like "Hydrogen Atom, Fully Assembled." Read the actual packing slip inside, though, and many only require "one working part of any kind" — far less than the bold label promises. This session went crate by crate: for the 4 whose slips could be honestly filled with a generic spare part already sitting on the shelf (the free scalar field), it packed them and taped on a note reading "the label promises more than this slip demands — the full build is still missing." The other 16 were left open because their slips genuinely call for parts nobody has manufactured yet.
+Analogy confidence: 81/100
 
 ## What should happen next
 

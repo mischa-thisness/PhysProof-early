@@ -324,10 +324,8 @@ B(H) overestimate trap entirely and acknowledges that the real
 construction needs Borchers 1962's C*-subalgebra framework.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s gut content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session was bookkeeping, not a breakthrough. Picture a cookbook full of recipes that each end with "now add the sauce nobody in the kitchen knows how to make yet" — those missing sauces are famous unsolved problems (the Yang-Mills mass gap, the CPT theorem, the Berry-Keating conjecture) and gaps in the shared pantry. Rather than fake the sauce, each of 23 recipes was rewritten to list it as an assumed, already-provided ingredient at the top, and then every remaining step that CAN actually be carried out was written out in full — so the day someone truly learns to make the sauce, a single substitution finishes dozens of dishes at once. The cook deliberately refused to "close" any recipe whose only leftover step was to hand the assumed jar back as the finished dish, since relabeling the question as its own answer is cheating rather than cooking.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

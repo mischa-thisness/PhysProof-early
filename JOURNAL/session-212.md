@@ -19,10 +19,8 @@ infrastructure is already ahead of the field -- but the wires aren't
 connected.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session built nothing new — it was an inspection day. Picture a building inspector walking a nearly-finished house with two checklists: one asks whether every switch labeled 'kitchen light' actually powers the kitchen light (does each proof do what its name claims?), the other asks whether the wired house matches the real-world blueprint (do the theorems line up with physical measurements?). The inspection found honest-but-hollow spots — most strikingly a headline switch wired straight back to itself, so flipping it only confirms it is flipped (the flagship mass-gap theorem that quietly assumes its own conclusion) — plus sensors that were installed but never connected to the meter that reads real data (the empirical-coverage wires stuck at zero). The take-away is a prioritized punch-list of connections to make, not any finished repairs.
+Analogy confidence: 85/100
 
 ---
 

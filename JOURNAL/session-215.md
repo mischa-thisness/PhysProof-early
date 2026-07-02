@@ -97,10 +97,8 @@ operators), Riesz-Markov-Kakutani (functional → measure), CFC integration
 (commutativity). No pre-built PVM exists, but assembly is ~200 lines.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session builds a rule for scoring how much two whole clusters of particles overlap, assembled from a grid of pairwise overlap scores between the individual particles in each cluster — like rating how well two dinner parties mesh by first tabulating how well each guest from one party gets along with each guest from the other. For a cluster of interchangeable bosons you total every possible guest-pairing (a "permanent"); for fermions you use a signed total (a "determinant") that flips whenever two guests swap seats, which is exactly the no-two-alike exclusion rule. The session nailed down the housekeeping properties this scoring must obey — merging two guest lists adds their scores, rescaling one list rescales the score, and reading the two parties in the opposite order gives the mirror-image score — and mapped out (but did not yet finish) the argument that a cluster scored against itself can never come out negative, by stacking guaranteed-nonnegative building blocks.
+Analogy confidence: 82/100
 
 ## What should happen next
 

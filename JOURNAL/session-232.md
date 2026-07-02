@@ -86,10 +86,8 @@ The lesson: **check if the direct PSD form is proved before building the bridge.
 This avoids the full bilinear bridge (which requires `span_induction₂` on both arguments).
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of measuring the squared length of an arrow you have built by gluing together several component arrows, one per particle. The rule for that length reads off a table showing how much every pair of components overlaps. This session verified that the rule never reports a negative length, no matter which combination of particle-arrows you assemble, for the two ways nature stacks identical particles: bosons, where reordering the components changes nothing, and fermions, where swapping two of them flips a sign so a repeat cancels to zero. Proving that a squared length is never negative is exactly what certifies these particle spaces come with an honest ruler, a genuine inner-product geometry.
+Analogy confidence: 80/100
 
 ## What should happen next
 

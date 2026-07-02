@@ -192,10 +192,8 @@ sorrys.
    concrete fix options for blocker (2).
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session repaired nothing; its worth was re-inspecting a claim everyone thought was one fix away from done, and finding a second broken part nobody had checked. The claim was that two measuring schemes which give the same reading on every neatly-shaped region must be identical everywhere. But the rulebook only pins down how the schemes behave on tidy regions, so two schemes can match on every well-behaved shape and still disagree on infinitely jagged ones — like two rulers that report the same length for any straight object yet diverge on a fractal edge. The takeaway: calling one obstacle 'removed' does not mean the road is clear, because a single stuck claim can hide several independent broken pieces, and each pass has to re-check the whole requirement rather than just the last-named flaw.
+Analogy confidence: 80/100
 
 ## What should happen next
 

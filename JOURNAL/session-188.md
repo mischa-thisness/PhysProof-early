@@ -45,10 +45,8 @@ The scan loop proof revealed that UInt8 arithmetic in Lean 4.30 (now BitVec-base
 The circularity in `bitmap_nonzero_tail_eq_canonical` (it rewrites the RHS to the answer, then needs to prove the LHS equals the answer — which is the parent theorem's statement) is a common trap in proof engineering: reducing A to B where B is equivalent to A.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session verified a tiny tape-reading machine — a Brainfuck program that steps along a strip of memory cells hunting for any non-blank byte, like a mail carrier walking a row of mailboxes while clicking a hand-tally counter down one notch at each stop. The main new proof shows, by reasoning from the shortest row up to a row of any length, that once the counter clicks to zero the machine always halts in exactly the predicted state with the right cell flagged. The rest of the session patched three snags in how the single-byte counter's wrap-around arithmetic and the machine's fixed step-budget were bookkept.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 The GapCorrectnessStructure file formalizes a BF program that detects spectral gap signatures in binary data — the "It from Bit" component of the Yang-Mills strategy. `bitmapScanLoop_postState` proves the scan loop correctly identifies nonzero bytes in the tail, which feeds into the gap detector's decision logic. Once `bitmap_nonzero_any_tail` is proved (strategy now clear), the full gap detector correctness theorem chain resolves, connecting digital physics verification to the lattice gauge theory pipeline.

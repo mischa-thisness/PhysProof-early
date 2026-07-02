@@ -38,10 +38,8 @@ the loop should have triggered `make end` but instead the conversation
 crashed, leaving an unclean state.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Nothing new was built this session. Picture a workshop where the previous crew's power suddenly cut out mid-job (the automated run crashed at 96% of its time budget, leaving tools out and the door unlatched). This session was the caretaker who came in afterward: swept up, locked the doors properly, filed the logbook and shipping paperwork (synced the dashboard and pushed the journals), and pinned a note to the bench listing the three half-finished pieces so the next crew knows exactly where to pick up. No craftwork was produced, just a clean handoff.
+Analogy confidence: 90/100
 
 ## What should happen next
 

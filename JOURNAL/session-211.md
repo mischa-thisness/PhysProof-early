@@ -16,10 +16,8 @@ mode is permanently eliminated, and the spectral cluster's root blocker
 is now a named axiom dependency instead of an anonymous `sorryAx`.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session fixed how the project keeps its books on unfinished proofs, in two moves. First, picture a food-safety inspector certifying a dish as "nut-free": the old checker only read the front label and the listed ingredient names, but a supplier's ingredient could secretly contain nuts, so the fix makes the inspector trace every ingredient all the way back through its supply chain — and use each supplier's full legal name, not a first name two suppliers might share — which caught three hidden contaminations the label-reader had missed. Second, instead of leaving an anonymous blank scrap that says only "still owed" (which makes every recipe that touches it look equally suspect), a genuinely-borrowed classical result gets written up as a signed IOU that names exactly what is assumed and where it comes from, so auditors can see precisely what is on loan and the dishes built on top stop being flagged as tainted.
+Analogy confidence: 80/100
 
 ---
 

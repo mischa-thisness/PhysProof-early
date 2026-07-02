@@ -97,7 +97,5 @@ a small ritual worth keeping.
 - `dfb23f58` docs/ARC-289-299-RETROSPECTIVE.md: eleven-iteration autonomous-loop template
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+After finishing a long hike that wound through eleven separate stops, this session added no new trail — it sat down to draw the map. Rather than leaving eleven day-by-day diaries for the next hiker to piece together, it distilled the whole route into a handful of named landmarks and a short list of directions, so whoever walks it next can follow the shape of the path instead of rediscovering every turn.
+Analogy confidence: 87/100

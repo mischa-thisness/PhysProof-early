@@ -213,10 +213,8 @@ for transitive-sorry theorems in session 195 and were blocking the build.
   dominators.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The Hermite functions here are the standard vibration shapes of a spring — the quantum harmonic oscillator — bell-shaped ripples that fade away at both ends. One result posts a speed limit on each ripple: wherever you put your finger on the curve, its steepness can never climb above a fixed ceiling (one that grows with the mode number). The other (the Agmon inequality) is a tent-pole rule: a curve's tallest peak is capped by how much total fabric it carries times how steeply its walls are allowed to lean, so you can't pitch a tall skinny spike without paying for it in either overall size or overall steepness. The session nailed the speed limit and framed up the tent-pole rule's scaffolding, leaving two interior beams to install later.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 Hermite functions are the eigenbasis of the 1D harmonic oscillator

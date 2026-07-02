@@ -202,7 +202,5 @@ unchanged from their original module docstrings.
   Bekenstein triangle attribution
 
 ## In plain language
-In everyday terms: a region's information is capped by its boundary area, not its volume. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session fixed labels, not physics. Picture a museum with four signs describing the same collection: the wall plaque, the printed brochure, the audio-guide script, and the curator's master list. Reading the master list beside the plaque exposed that one exhibit ('Bekenstein') had for years been filed under the wrong themed room, so the session corrected that label on every sign and added a new overview placard explaining how three sibling rooms each rally around one shared motif (a common constant) — while carefully noting the placard only groups the rooms, it does not merge their contents or prove they are the same thing.
+Analogy confidence: 85/100

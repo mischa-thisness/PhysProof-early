@@ -257,10 +257,8 @@ quantified).
   any computable continuous observable — all digital at the end.
 
 ## In plain language
-In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracing a curvy coastline with a chain of short straight rulers laid end to end: pin a ruler-end to the real coast at each of N evenly spaced marks, and the resulting zig-zag of straight segments hugs the true curve — and the finer you space the marks, the tighter it hugs, to within any tolerance you name. This session proved you can assemble exactly that tracing out of nothing but simple bent-ramp pieces: each ReLU unit is a ruler that lies flat and then folds upward at a hinge, and two opposite folds glued together make one clean straight slope. That is the machine-learning 'universal approximation' fact — every continuous curve on a stretch of coast is reachable by a finite stack of these fold-pieces — nailed down in Lean with an explicit recipe for where to put the folds and how big to make them.
+Analogy confidence: 90/100
 
 ## How this connects to the mass gap
 

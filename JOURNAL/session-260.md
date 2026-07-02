@@ -130,10 +130,8 @@ Hartle-Hawking) or genuinely Mathlib-blocked (both FockSpace items).
 The autonomous loop is *density-limited*, not time-limited.
 
 ## In plain language
-In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Like an orchard picker who fills the whole basket with low apples in the first hour, then finds every remaining apple needs a tall ladder nobody has built yet: the day's harvest was set by how much ripe fruit hung within arm's reach, not by how many hours were left on the clock. This session picked nothing new. It just tidied the shed at closing time (sweep the floor, file the day's logs, ship the paperwork) and screwed the one missing label back onto a bin so the safety inspector's no-defects checklist could actually be signed off, without adding a single new apple.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

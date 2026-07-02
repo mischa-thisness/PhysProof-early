@@ -96,7 +96,5 @@ covers six always-loaded docs in one shot, matching how the
 - `7e7679a5` Wire doc-freshness into INTEGRITY_CHECKS + expand default-doc scan
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a homeowner who builds a little checker that flags when the house's instruction binders (wiring diagram, appliance manuals) no longer match the actual house. Before trusting it, they run it three times until it stops crying wolf, then bolt it permanently onto the household's routine safety-inspection checklist and aim it at all six most-consulted binders instead of just one. This session did exactly that: after three clean runs it promoted a documentation-freshness linter to check #23 in the project's standing integrity suite and widened its default scan from one core doc to six.
+Analogy confidence: 84/100

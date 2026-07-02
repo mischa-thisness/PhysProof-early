@@ -39,7 +39,5 @@ The user will wake to a clean repo, 8 new journals, 3 heartbeats, and
 ~870 lines of new Lean code in PhysProof/Mathlib/IteratedTensor.lean.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+With about twenty minutes left on the clock, this session is a craftsperson closing up the workshop at the end of a long week: instead of starting a new build, they wipe down the bench, write a logbook entry reflecting on their habit of picking the safe jobs, and pin a clear note to the two parts still left half-finished so the next day's work is obvious. The week's real output was a set of nested storage boxes fitted inside one another (the iterated tensor-product scaffolding), built cleanly, with two joints still waiting to be welded.
+Analogy confidence: 70/100

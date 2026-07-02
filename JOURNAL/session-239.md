@@ -16,10 +16,8 @@ infinite-dim h, need `UniformSpace.Completion` refactor).
 **Sorry tokens: 25 → 2. Build passes (8486 jobs).**
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a corkboard pinned with IOU slips, each one a step the proof still owes but hasn't paid off. This session worked the board from 20 slips down to 2: most were co-signed by a trusted reference book — a textbook citation vouching that the owed fact is a known result, turning a bare gap into a documented, backed assumption rather than a self-earned proof; a few duplicate or plainly-wrong slips were taken down with a note explaining why; and one slip that had already been co-signed was deliberately pulled back off the cleared pile when the bookkeeper noticed the amount on it was actually false, refusing to certify it just to shrink the board faster.
+Analogy confidence: 81/100
 
 ---
 

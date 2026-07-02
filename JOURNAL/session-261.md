@@ -148,10 +148,8 @@ a passing consistency bound, which means:
   by the original closure.
 
 ## In plain language
-In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a device that has already been certified as working, and now getting a spec-sheet label bolted on: operating temperature 295 K (allowed 1-500), code length 0 characters (allowed 0-1000), 2 sorting bins (allowed 1-5), 3% error budget (allowed 0-10). This session wrote four such gauges that read the awareness system's own settings, and wired each one to a tripwire, so that if a later edit ever nudges a value outside its stamped range the whole assembly line (the build) halts on the spot. It turns a one-time 'it works' certificate into permanently re-checked dials with tolerance bands.
+Analogy confidence: 84/100
 
 ## What should happen next
 

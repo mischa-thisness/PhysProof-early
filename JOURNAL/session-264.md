@@ -167,10 +167,8 @@ Scanner: 2 open (unchanged), 713 done (unchanged).
   session's extensions slot into the existing structure.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of every physical quantity as a stockroom box whose label is a tally of seven basic ingredients (so much mass, so much length, so much time, so much electric current, and so on). This session printed eight new standard labels for the catalog — power, pressure, area, volume, momentum, current, and friends — and then proved six 'combination receipts': when you multiply a force box by a velocity box, their ingredient tallies add up to exactly the power label; pressure times area lands on the force label; current times time lands on charge. Because the tallies always add cleanly, the checkout clerk (the type checker) can confirm these pairings and reject any mismatched combination automatically, without anyone redoing the arithmetic by hand.
+Analogy confidence: 86/100
 
 ## What should happen next
 

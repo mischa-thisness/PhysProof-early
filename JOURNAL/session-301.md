@@ -102,7 +102,5 @@ address.
 - `a750ee40` session-300.svg: fix text overlap + band-gutter warnings against stricter validator
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of the session's diagram as a bulletin board of pinned cards and captions, and a house inspector who just tightened the rules about spacing. One tall card's caption had slipped down into a margin strip that is now supposed to stay text-free, a footer note was sitting right on top of the row of labels beneath it, and a couple of captions were too wide for their newly narrowed slots. The fix nudges the short card taller so its label rides up out of the forbidden strip, slides the footer note lower into clear space, and trims the wordy captions to fit — after which the inspector, who had raised seven complaints, finds nothing left to flag.
+Analogy confidence: 88/100

@@ -246,10 +246,8 @@ they are structural claims the formalization makes explicit.
   empirically: 15 warnings → 0 in QuantumAlgorithmBenchmarksTest.
 
 ## In plain language
-In everyday terms: the universe contracts to a bounce and re-expands across aeons. (Auto-drafted from this journal’s cosmology content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a warehouse whose tracker claimed 71% of its tools were 'in active use' by scanning checkout sheets for each tool's name — but it matched too loosely, crediting any common name like 'wrench' wherever it appeared and reading a few lines past each entry, so it counted connections that weren't real. This session tightened the rule to require either the full serial number or the short name only on sheets from that tool's own department, and the honest figure fell to 34%; most of the rest turned out to be tools deliberately stocked for future jobs, not sloppy bookkeeping. A small side task also added a three-item checklist confirming published loop-quantum-cosmology bounce numbers, like the 0.41 critical-density ratio that can never reach the Planck density.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

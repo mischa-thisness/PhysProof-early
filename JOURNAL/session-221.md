@@ -75,10 +75,8 @@ Categorically the blockers fall into 4 clusters:
    Schur test for L²(Haar), etc.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+A mechanic spends the day going down a list of 29 unfinished repair jobs and, for each one, confirms exactly why it can't proceed: this one needs a part the supplier doesn't stock yet, that one needs a specialty tool nobody owns, and a couple turn out to be impossible as written because the requested fix contradicts how the engine actually works. No car leaves fixed, but every stuck job gets sorted into four bins by which missing part or tool it's waiting on, so the day's real product is an honest parts-order list rather than a repair.
+Analogy confidence: 82/100
 
 ## What should happen next
 

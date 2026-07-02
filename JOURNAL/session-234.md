@@ -86,7 +86,5 @@ References carried forward from session 233:
 - Minc, H. (1978). *Permanents*. Addison-Wesley (permanent Laplace).
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a repair shop that spends the whole day fixing nothing and instead walks the floor tagging every one of its 26 broken machines by why it's still down: this one needs a specialized tool the shop hasn't bought yet (a missing piece of the Mathlib toolbox), that one just needs a long tedious rebuild (a 200-line proof), and a couple are cracked beyond opening so they must be rebuilt from a new frame rather than pried apart (claims that are mathematically false as currently written). One machine got pried at and then set back down, because the real fix would run far past the day's hours. The day closes by confirming every machine already on the floor still powers on cleanly, pinning up a work order that says which job to grab first, and jotting the trick that worked yesterday onto a note for tomorrow.
+Analogy confidence: 80/100

@@ -55,7 +55,5 @@ pass the upgraded validator cleanly.
 - `e8ea2f33` session-296.svg: final remaining warning cleared
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of tidying a batch of illustrated posters before they go to print. On one poster a caption's italic subtitle had slipped down into the thin strip along the bottom that is reserved for the page number and credits, and the print-shop's proofreading tool flags any text that spills into that strip. The fix was simply to re-flow the caption from three lines down to two, lifting the subtitle back up out of the reserved band so the poster clears the check -- the last of four posters cleaned up in this small run.
+Analogy confidence: 91/100

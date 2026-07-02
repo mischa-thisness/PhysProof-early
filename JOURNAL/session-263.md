@@ -235,10 +235,8 @@ Pass/fail: 106 pass / 2 fail → 109 pass / 2 fail
   counts.
 
 ## In plain language
-In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session added three entries to a calibration log for loop quantum gravity, the way a lab pins expected readings onto a spec sheet with tolerance bands. Each entry records one number — the smallest allowed 'grain' of area, a fixed 3/4 ratio baked into it, and a tuning constant (0.2375, give or take 0.001) that makes the theory's black-hole entropy bookkeeping balance — alongside the range it must fall inside and a wire back to the formula that produces it. Because every recorded value is re-derived and checked against its formula whenever the library is rebuilt, if someone later edits a formula so a number drifts out of its band, the checklist trips and flags it, like a smoke detector wired to the recipe rather than to the finished dish. No new physics is claimed here; the work is pinning known numbers down so they can never silently change.
+Analogy confidence: 81/100
 
 ## What should happen next
 

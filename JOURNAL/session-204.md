@@ -223,10 +223,8 @@ iteration of the night.
    statements. Agent O. 44 insertions, 6 deletions. Audit annotation.
 
 ## In plain language
-In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session is honest bookkeeping in a parts workshop. For one component — a valid map between two spacetimes — the team couldn't yet write the full inspection test, so they posted a checklist of conditions any valid map MUST pass: a real gatekeeper's list where concrete examples get admitted or turned away, stamped 'necessary, but not the whole test.' For a famous entropy inequality they wrote it down as a trusted rule already proven in a neighboring workshop's manual, while openly flagging that the adapter cable to bolt it into their own machine hasn't been built yet. And a shelf-audit of the whole warehouse caught a box labeled 'contains the exact tool for the job' that, opened up, never actually uses the tool inside — an empty promise, tagged for repair.
+Analogy confidence: 80/100
 
 ## What should happen next
 

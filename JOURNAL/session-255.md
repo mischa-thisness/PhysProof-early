@@ -160,10 +160,8 @@ Build: clean (8489 jobs).
   the honest path is axiom-reduction, not companion-addition.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine four boxes on a to-do list that had been checked off on a technicality: one was certified 'this bridge carries traffic' after only ever rolling a single toy car across it (a finite case handed back as if it were the infinite limit), and another 'passed' by being fed a self-contradictory question it could simply dodge. This session built nothing new; it un-checked those four boxes, rewrote each task so it demands the real thing (a bridge tested with actual trucks, all the way out to the true limit), honestly stamped them 'not done yet' with notes on how to finish, and pinned the old shortcut versions nearby as footnotes. The takeaway was a rule for what counts as an honest un-done task: the question must be answerable at all, not already trivially answered, and actually solvable with the tools on hand.
+Analogy confidence: 82/100
 
 ## What should happen next
 

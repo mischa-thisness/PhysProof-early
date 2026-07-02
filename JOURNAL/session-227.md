@@ -73,10 +73,8 @@ But the GAP HAS NARROWED: closing `bosonSym_re_inner_nonneg` and
 (~150 lines for boson + ~150 for fermion) instead of new mathematics.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture stringing one bead into each slot of a bracelet, where every bead can itself point in any direction: that composite is an elementary tensor. This session finishes the machinery for two flavors of bracelet -- a bosonic one where you add up every reordering of the beads so order stops mattering, and a fermionic one where each reordering carries a plus-or-minus sign so two identical beads cancel out (the Pauli exclusion pattern). It then proves that the overlap between two bracelets equals a grid of the bead-by-bead overlaps combined across all matchings (an unsigned sum for bosons, a signed one for fermions), and, crucially, that any bracelet's overlap with itself -- its squared length -- can never come out negative, exactly as a genuine length must behave.
+Analogy confidence: 74/100
 
 ## What should happen next (definitive playbook for next session)
 

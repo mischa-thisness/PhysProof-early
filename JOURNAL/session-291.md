@@ -147,7 +147,5 @@ loop can discover a fourth register naturally.
 - `91248c66` docs/FOCKSPACE-BLUEPRINT.md: pre-plan for the 500-line completion refactor
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session didn't do the renovation — it wrote the work order for one that can't start until a free weekend arrives. Like an architect who walks a kitchen that can't be rebuilt yet and pins a full plan to the fridge: here is exactly why the current wall is structurally wrong and can't just be nudged, which materials are already sitting in the garage, the precise four-step demolition-and-rebuild sequence, and where the plumbing is likely to fight back. Nothing was torn out or bolted in; the payoff is that whoever finally has the time picks up a hammer on step one instead of spending an hour re-measuring everything.
+Analogy confidence: 82/100

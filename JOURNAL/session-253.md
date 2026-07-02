@@ -184,10 +184,8 @@ the base case carries an inductive constructor rather than a
 vacuous terminal. Same information, different structure.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a workshop wall papered with IOU notes, each one a fact the library leans on but hasn't yet proven. Six workers split the afternoon: one fully pays off an IOU (a genuine proof of the Hermite lower bound), another tears down a fat lump-sum note and replaces it with the same debt itemized down to a single precisely-worded slip, a third rewrites a vague note into the sharpest one sentence that names exactly what's still owed, and a fourth builds a universal power-adapter so five more notes can be settled with a one-click plug the instant the matching part ships from a supplier upstream. Meanwhile the foreman recalibrates an over-sensitive smoke alarm that kept false-alarming and untangles the jam of everyone hammering the same bench at once. The thread through all of it: an IOU itemized to the penny is more honest than a fat round-number guess, even before you can pay it.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

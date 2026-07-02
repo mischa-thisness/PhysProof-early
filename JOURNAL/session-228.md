@@ -38,10 +38,8 @@ No changes. 29 open / 658 done (unchanged for the entire arc).
 Plus 7 journal files and 2 heartbeat entries documenting the arc.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a week-long workshop project that built a set of jigs for gluing identical panels together in two disciplined ways: a symmetric stack where it makes no difference which panel sits where (that's how bosons combine), and an alternating stack where swapping any two panels flips the whole assembly's sign (that's how fermions combine), plus measuring gauges that check how much any two finished stacks overlap. This session was the last day of that project: no new jigs cut, just sweeping the shop, labeling everything, emitting a celebratory sketch, and pinning up a note describing the single remaining assembly step. The toolkit does not yet build the finished cabinet (the Fock-space positivity proof stays open), but it turns that final step from invention into routine carpentry.
+Analogy confidence: 77/100
 
 ## What should happen next
 

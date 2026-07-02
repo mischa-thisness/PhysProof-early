@@ -95,10 +95,8 @@ iteration. What changed:
   through the strategy index.
 
 ## In plain language
-In everyday terms: a region's information is capped by its boundary area, not its volume. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a lab with a strict rule: every instrument reading goes in one labeled records cabinet, while the theory notebooks hold only reasoning. Two black-hole mass readings from the LIGO GW150914 detection (about 36 and 29 solar masses) had been taped inside a theory notebook, because that is where they were first needed, so the automatic inventory clerk who only counts the records cabinet never tallied them. This session moved those two readings into the cabinet, left a sticky note in the notebook pointing to their new home, and re-ran the inventory so the count rose by two. No new science was done, just the filing put right.
+Analogy confidence: 90/100
 
 ## What should happen next
 

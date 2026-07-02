@@ -200,10 +200,8 @@ Hilbert-completion refactor is the only honest path.
   (in this case, against the arXiv paper), not trust-the-spec.
 
 ## In plain language
-In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a shelf meant to hold every tower you can build from finitely many blocks, and a claim that the shelf has no gaps: any run of towers that crowd closer and closer already has its destination sitting on the shelf. This session found the claim is simply false — you can add a slightly smaller block at each step so the towers home in on a target that would need infinitely many blocks, which no finite tower can be, so that destination is missing from the shelf. After ten sessions of filing this under 'waiting on a missing tool,' five crews attacking from opposite ends agreed the real fix is to build a bigger shelf that also stocks the limiting towers (the mathematical 'completion') before the no-gaps claim can even be stated truthfully.
+Analogy confidence: 85/100
 
 ## What should happen next
 

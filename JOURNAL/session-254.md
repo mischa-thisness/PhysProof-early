@@ -237,10 +237,8 @@ coefficients matter — but it's a direct consequence of the discrete
 definition and shows up in the smallest possible example.
 
 ## In plain language
-In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session pinned down two exact numbers on the tiniest possible building blocks of a grainy spacetime. The first result is like weighing a pouch of pebbles where the smallest allowed pebble has a fixed weight and none can weigh less than nothing: as long as the pouch holds even one genuine pebble, the whole pouch must weigh at least that one pebble — so a patch of area can never shrink below a smallest 'grain' of area. The second is a scorekeeping rule played on a two-bead chain: you tally every allowed pair of positions (including a position paired with itself), and because nothing ever sits strictly between two positions on so short a chain, each pair simply earns the base score of 2 while the longer-reach scoring rules earn zero — three qualifying pairs make exactly 6.
+Analogy confidence: 78/100
 
 ## How this connects to the mass gap
 

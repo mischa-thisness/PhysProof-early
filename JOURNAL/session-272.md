@@ -200,10 +200,8 @@ files:
   reuse this shape.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a quality inspector holding blueprints that stamp an allowed range on each part. This session took nine famous physics measurements — the size of a black hole's shadow ring, the fraction of an electron's charge seen in a Hall-effect device, and the 'clumpiness' of photons from thermal, laser, and single-atom light — and checked with machine-verified certainty that every measured value, error bar and all, lands inside the range its theory permits. It also proved that different categories fall into non-overlapping bins, like a ruler with separate labelled bands for quantum, ordinary, and classical light, and it wrote down exactly which reading would prove each theory wrong.
+Analogy confidence: 87/100
 
 ## What should happen next
 

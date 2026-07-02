@@ -436,10 +436,8 @@ function via indicator truncation" pattern.
   Σ_σ Σ_τ ∏_i = N!·permanent identity. Clean structural proof.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a physical quantity like energy as a complicated sound, and its "spectral measure" as an equalizer readout showing how much of that sound sits at each pitch. This session proved that readout is unique: two equalizers that rebuild the exact same sound must show identical bars, so the breakdown is never ambiguous. The trick that made it tractable was showing you only need the two readouts to agree on every plain "from A up to B" slider range, and that alone forces them to match on every possible band, sparing you the full messy comparison. A few of the missing tools were still stamped as trusted assumptions rather than built from scratch, but the reasoning stacked on top of them was carried out in full.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

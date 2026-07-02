@@ -156,10 +156,8 @@ Bridge-close patterns reduce (a) without affecting (b). Both metrics matter —
 dashboards watch (a), proof chains watch (b).
 
 ## In plain language
-In everyday terms: prefix-free codes obey Kraft's inequality — code lengths must leave room. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Building this proof is like assembling flat-pack furniture: one step called for a specific connector, and instead of fabricating it the session found the identical part already sitting in a labeled bin from an earlier kit (the public helper cauchySeq_stepApprox_measurable) and simply bolted it in — so the "TODO: make this part" note vanished from the plans. But the whole workshop is still waiting on one backordered raw material (weighted_stepFun_L2_convergence) that this connector, and every other cabinet in the cluster, ultimately depends on, so the checklist now reads cleaner even though the deep supply gap is unchanged. The session also threw out three parts that turned out to be cut to the wrong measurements.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 The spectral theorem cluster is the mathematical backbone connecting QFT Hamiltonians

@@ -95,7 +95,5 @@ pin them, or write a script that compares them.
 - `81737ab5` CLAUDE.md: refresh benchmark counts (163→176, 53→51, s273→s294)
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a museum with a plaque at the entrance reading "163 exhibits across 53 rooms." Over months the curators quietly added displays until the museum actually held 176 exhibits in 51 rooms, but nobody repainted the plaque, and since the sign was still perfectly legible and grammatical no automatic spot-check ever flagged it. This session walked the galleries, recounted every exhibit, and repainted the plaque to match reality, then jotted down the idea of a small counter at the door that would automatically compare the posted number against the true tally.
+Analogy confidence: 88/100

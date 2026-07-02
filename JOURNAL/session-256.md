@@ -242,10 +242,8 @@ piece once the uniform-C hypothesis is added upstream.
   "composable mass" of the project grew.
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture building one enormous photograph by stitching together a sequence of ever-larger prints, where every print already shares the same five good habits: its tones sum to one, its mirror-image halves match, its patterns stay symmetric when shuffled, and so on. This session proved that all five habits survive the stitch into the infinitely large panorama. But a sixth habit, that brightness fades to nothing past a fixed distance from any point (the 'mass gap'), only carries over if one single fade-rate ruler holds for every print size; the recipe as written lets that ruler stretch without bound as the prints grow, so the fade can wash out in the limit, which is exactly where the proof stalls.
+Analogy confidence: 74/100
 
 ## How this connects to the mass gap
 
