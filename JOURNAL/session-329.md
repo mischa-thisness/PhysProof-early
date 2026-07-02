@@ -179,10 +179,8 @@ proved both roles work in tandem — neither would have closed
 the arc alone.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session finished rebuilding the ledger that tracks how many particles a quantum field holds. Picture a ledger that until now only recorded plain whole-number tallies of particles — a scattered set of dots with gaps between them; the work "filled in the gaps" (mathematicians call it completion) to get the full space, including the limiting, infinitely-blended states that live in those gaps. The two machines that add a particle (creation) or remove one (annihilation) had only been wired up on the gappy version; because they operate smoothly, each extends in exactly one way to every filled-in point, and the rules already checked on the sparse points — like "try to remove a particle from the empty state and you get nothing" or the fermion law that no two particles can share a slot — automatically carry over to the whole completed space.
+Analogy confidence: 80/100
 
 ## What should happen next
 

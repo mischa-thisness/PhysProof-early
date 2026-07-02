@@ -150,7 +150,5 @@ per the blueprint.
 - Heartbeat 102 — named the coercion-display tax as load-bearing.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a row of nested boxes, one for each possible number of particles: an empty box, a one-particle box, a two-particle box, and so on up the shelf. This session proves that the two basic moves — 'add a particle' and 'take one away' — are gentle handlers: starting from any box, neither move can inflate the contents by more than a single fixed factor. That was shown by climbing the shelf one box at a time (an induction), where each rung's bound feeds the next. And because 'add' and 'take away' are mirror images of the same operation, once the adding move is shown to be gentle the removing move comes out gentle for free. The one snag was the empty box: the ruler needed to measure it only existed back in the workshop, so the piece had to be carried there to be measured rather than sized up in the hallway.
+Analogy confidence: 80/100

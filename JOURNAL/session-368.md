@@ -104,10 +104,8 @@ than proving knot identities at every `j`, prove `plReluSum_at_subinterval`
 - Build: clean (8529 jobs).
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a river rising against a bank lined with floodgates, each with its sill set at a different height; once the water climbs past a sill, that gate adds flow in proportion to how far above the sill the water now stands. This lemma covers the stretch below the lowest sill: no gate has opened, so the only flow is the base channel, which grows in simple proportion to the water level. The total is then exactly the base rate times the height — a dead-straight line, with every gate contributing precisely zero.
+Analogy confidence: 87/100
 
 ## What should happen next
 

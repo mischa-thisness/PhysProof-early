@@ -57,9 +57,9 @@ No sorrys proved this session.
 (no formalization insights recorded)
 
 ## In plain language
-This page is a salvaged placeholder, not a genuine logbook entry: a jammed printer — a broken journal-generator — smeared its own error slips across the sheet and stamped it with the wrong day, so the 'goal' line and the 'nothing proved' tally can't be trusted, and the real record of this stretch of work was filed away in the master activity log instead. The gauge-theory picture the machine reached for wasn't drawn from anything actually finished here; it was scraped from the 'try this next' to-do list at the bottom of the page, so it points at a door still unopened rather than a room that got built.
-Analogy confidence: 35/100
-Breaks down where: Source journal is a corrupt auto-generated stub (2026-05-26 generator bug); there is no verified per-session result to be faithful to, so the analogy describes the corruption itself, not any physics the session proved.
+Picture a workshop where a whole day of tidying and rearranging happened — dozens of drawers opened, sorted, and shut again — but nothing new was actually built or finished. The clipboard meant to record the day jammed in a faulty label-printer, which smeared its own error-tape across the sheet, stamped it with the wrong date, and reprinted old complaints about earlier days' paperwork instead of logging the day's real events. So this page is a garbled printout to be ignored, not a genuine logbook entry; the true record of the day sits in the master ledger (the activity log) and the stack of receipts (the git history).
+Analogy confidence: 55/100
+Breaks down where: The source journal is a corrupt auto-generated stub with zero proofs, so there is no per-session physics result to be faithful to — the analogy describes the logging failure and the file-churn, not any mathematics the session established.
 
 ## How this connects to the mass gap
 

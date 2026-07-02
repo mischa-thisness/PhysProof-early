@@ -42,10 +42,8 @@ Lean comment-nesting trap with concrete counterexample, fix recipe
   expanding into churn.
 
 ## In plain language
-In everyday terms: the universe contracts to a bounce and re-expands across aeons. (Auto-drafted from this journal’s cosmology content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Lean's comment markers /- and -/ work like a pair of brackets that can nest inside each other, so anything between them is treated as a note and ignored. The trap this session pinned down: writing a measurement like '+0.7/-0.6' in prose accidentally types an opening bracket with no matching close, and the code editor silently swallows everything after it until it finds a stray '-/' to pair with — like leaving a parenthesis open in a sentence so the reader keeps waiting for the other half that never comes. The fix is to write the error as '±0.65' instead, removing the rogue bracket entirely. This session's whole job was to tack that warning onto the workshop's 'things that bite you' board (docs/GOTCHAS.md) so the next person gets a one-line fix instead of an hour of head-scratching.
+Analogy confidence: 89/100
 
 ## What should happen next
 

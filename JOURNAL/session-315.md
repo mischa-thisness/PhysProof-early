@@ -166,7 +166,5 @@ is correctly in `main` and the build is clean.
   `PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean`
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture two matched machines: one clips an extra particle onto the field, its mirror-twin pops one off, and each is the exact reflection of the other. The open question was whether either machine has a guaranteed safety cap on how much it can stretch whatever you feed in. The session didn't yet pin down that cap, but it bolted the two machines into a single mechanism and proved that whatever cap you establish for one automatically becomes the cap for its twin. So two separate hard measurements collapse into one: clock either lever and the other's ceiling comes for free.
+Analogy confidence: 80/100

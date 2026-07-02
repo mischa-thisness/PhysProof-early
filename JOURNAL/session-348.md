@@ -118,10 +118,8 @@ they need PR-grade reformulation, not autonomous-loop work.
   bucket, these will keep showing up RED.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracing a smoothly curved arch (the parabola y = x²) with a run of straight wooden planks laid end to end, pinned to the true curve at evenly spaced nails — here five nails at 0, a quarter, a half, three-quarters, and the end. Each plank is built by stacking hinged flaps that lie flat until a threshold and then tilt up (that is what a ReLU unit is), and this session bolts together an eight-flap version and proves the resulting zigzag outline never strays from the real arch by more than a guaranteed tiny gap. It also shows the cost of this flat, side-by-side layout: every time you want to halve the gap by adding a finer set of nails, you have to quadruple the number of flaps — whereas a stacked, layered build would only need one more layer for the same sharpening.
+Analogy confidence: 84/100
 
 ## What should happen next
 

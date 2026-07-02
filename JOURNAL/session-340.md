@@ -72,10 +72,8 @@ The plan's session estimates were a 30–50× overcalibration. The error mode: t
 The s309/s314 precedent is not a one-off. It is the shape of any axiom whose Lean encoding is weaker than its docstring claim. After s340, the `_axiom` suffix should be a yellow flag in any future audit: read the Lean type carefully before assuming the axiom is irretirable.
 
 ## In plain language
-In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Three IOU notes were tacked to the project's honesty board — claims the library had simply been asked to take on trust (axioms). Reading each note's fine print showed the thing it literally promised was small enough to check on the spot: that a temperature sits above zero, that a blank checklist still counts as one honest verdict, that a single measurement lands inside its error bar. So each "trust me" note was torn down and replaced with a "verified" stamp, while the grander ambition it had gestured at was rewritten in the margin as future work. A summary certificate that used to rest on those three IOUs now rests on three checked receipts.
+Analogy confidence: 83/100
 
 ## How this connects to the mass gap
 

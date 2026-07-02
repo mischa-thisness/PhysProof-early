@@ -98,10 +98,8 @@ strategy card section → briefing composer awareness block.
   as I write this.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session was housekeeping for the project's to-do bins, not new mathematics. Picture a repair shop whose intake clerk drops each broken item into one of three bins: 'never fix, by shop policy,' 'too worn to tackle right now,' and 'fix it.' The clerk realized some items sitting in the 'fix it' bin can't actually be worked on, because their order slip is filled out wrong: it asks to repair something that isn't really broken, or describes an impossible job. So a fourth bin was added, 'send back to rewrite the order slip,' and every downstream tally sheet and daily report was updated to count that bin, so the shop stops wasting effort trying to fix items whose paperwork is the real problem.
+Analogy confidence: 87/100
 
 ## What should happen next
 

@@ -97,10 +97,8 @@ architectural advance, not a stalled run.
 - Build: clean (8529 jobs).
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture building a bendy ruler out of many hinged straight strips (each strip a ReLU that stays flat, then tilts up once you pass its own peg), joined at evenly-spaced breakpoints so the whole thing traces a target curve. This session was trying to prove that such a ruler, read at its far end (the point x = 1), lands exactly on 1 — which comes down to adding a tidy ladder of evenly-spaced fractions to one clean total. The tabletop arithmetic of summing that ladder kept slipping on a units-conversion snag, so this tenth attempt was rolled back, even though the ten-session run as a whole had already bolted twelve solid, separately-checked pieces onto the ruler around this one remaining gap.
+Analogy confidence: 78/100
 
 ## What should happen next
 

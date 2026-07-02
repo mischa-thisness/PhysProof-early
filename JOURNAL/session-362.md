@@ -102,7 +102,5 @@ AM-GM bound's proof structure in the center, and the K-progression
 strip on the right (K=0 lit / K=1, 2 grayed / variable-K dashed).
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture laying a single straight ruler across a bowl-shaped curve (the parabola y = x^2) from one rim to the other -- the crudest possible tracing of the curve. The ruler touches the curve at both ends but sags away from it in the middle, and this session proves that widest gap is never more than M^2/4. The proof is a fact any gardener knows: if you cut a length M into two pieces and multiply them, the product is biggest when the two pieces are equal (a square encloses more than any other rectangle of the same half-perimeter). Here the two pieces are the distances |x| and M - |x|, and their largest possible product, M^2/4, is exactly the worst-case sag between ruler and curve.
+Analogy confidence: 88/100

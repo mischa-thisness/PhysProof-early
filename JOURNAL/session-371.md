@@ -94,10 +94,8 @@ remaining work is the bridge to Finset.sum + arithmetic-series.
 - Build: clean (8529 jobs).
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session builds a fan out of many simple hinge pieces (ReLU units), each hinge folding at its own crease along a paper strip of length 1. It proves one small bookkeeping fact the larger proof needs: every crease position — the evenly spaced marks at 1/2^K, 2/2^K, up to (2^K-1)/2^K — really does land on the strip, never falling before its start (0) or past its end (1). It is the 'all the tick marks are actually on the ruler' check, pulled out as a reusable stand-alone lemma so later proofs can grab it directly instead of re-deriving it inline.
+Analogy confidence: 80/100
 
 ## What should happen next
 

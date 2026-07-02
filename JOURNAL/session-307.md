@@ -139,10 +139,8 @@ into the tracked-and-counted column, and the tracked column has
 always been the honest one.
 
 ## In plain language
-In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a coat rack where you deliberately hung exactly one coat on each peg: of course every coat has a peg and every peg a coat — you arranged it that way, so the tidy match proves nothing on its own. Act I of this session pins a clear note to the rack saying 'these pairings hold because of how we hung them, not because we discovered anything — the real story is which specific coat sits on each peg,' so no reader mistakes the neat arrangement for a hard-won result. Act II is pure cloakroom bookkeeping: one coat had been hung but never entered in the ledger, so the session logs it — nudging the 'unlogged items' counter back to zero and the recorded total up by one, with no new coats added, only honest tallying.
+Analogy confidence: 83/100
 
 ## What should happen next
 

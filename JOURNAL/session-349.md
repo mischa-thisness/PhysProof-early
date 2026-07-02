@@ -64,10 +64,8 @@ all 6 tracked files clean.
   as a governance hygiene task when Mischa is next watching.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Like a shopkeeper walking the aisles to fix price tags and the chalkboard specials that still showed last month's numbers: this session proved no new mathematics: it went through three public-facing project documents whose tallies had frozen six sessions earlier and rewrote every stale figure (proof counts, axiom counts, session and heartbeat numbers) to match the current ledger. It also erased a sign reading 'nothing left to tackle,' which had quietly become false once new open problems reappeared, so the posted state would stop misleading anyone who read it.
+Analogy confidence: 88/100
 
 ## What should happen next
 

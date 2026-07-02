@@ -134,10 +134,8 @@ per plan.
   paper/awareness/).
 
 ## In plain language
-In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a paper that describes five kinds of visual illusion in plain words, and a labeled sorting rack with four bins that this project already uses to grade its proofs. This session translated each of the paper's five word-descriptions into a machine-checkable tag and dropped it onto its matching bin — the fit is guaranteed because the tags were cut to match the bins, so the sort states the correspondence rather than discovering it. And where the paper openly admits three questions it cannot answer, this session pinned honest 'left empty on purpose' notes to those slots instead of slipping in a filler card, so anyone checking the rack sees the three gaps plainly.
+Analogy confidence: 74/100
 
 ## What should happen next
 

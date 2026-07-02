@@ -124,10 +124,8 @@ rather than work-not-yet-done. The line accounting flips: a sorry is
 admission. Lean rewards the second framing structurally.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Pinning down a particular eigenvalue of a self-adjoint operator is like locating one specific rung on a ladder of how hard a spring pushes back: you sort the vectors into rooms of a fixed size, note the springiest vector in each room, then pick the room whose springiest vector is the gentlest — that smallest-of-the-largest value lands exactly on a real rung (this is the Courant-Fischer min-max). This session didn't yet have the tools to run that room game for a middle rung (the kit only covered the very top and very bottom rungs), so instead of leaving a silent blank in the books it wrote a signed, dated IOU — 'this value is a genuine eigenvalue, construction owed later' — filed it in the debt ledger, and settled the theorem against that IOU. The everyday point: a hidden gap became an openly labeled promise that any auditor flipping through the books can spot and, eventually, redeem.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 Courant-Fischer min-max is the spectral-theory backbone for

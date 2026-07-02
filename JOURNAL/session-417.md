@@ -56,10 +56,8 @@ Mathlib source carefully — saw the instance, knew it would auto-fire.
     on `Set.univ = isCompact_univ`.
 
 ## In plain language
-In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the positive and negative parts of a signed functional as two rain barrels catching weight across a fenced-in yard. This session showed each barrel can only ever hold a finite amount of water, never an endless flood, by borrowing a ready-made rule that any barrel sitting on a bounded plot fills to a limited level. With that no-overflow guarantee now automatic, a downstream construction that used to demand a written 'these barrels stay finite' certificate could drop that clause entirely and lean on the built-in guarantee instead.
+Analogy confidence: 80/100
 
 ## What should happen next
 

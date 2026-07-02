@@ -109,10 +109,8 @@ much cheaper.
 - Build: clean (8529 jobs).
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the approximation as a connect-the-dots drawing: a base ruler laid down at a fixed slant, with a stack of bent-hinge pieces (each ReLU term stays flat, then kinks upward at its own peg) added on top. This session proves you can trace the whole shape without ever lifting your pen — every hinge is itself unbroken, and gluing one more unbroken hinge onto an already-unbroken path keeps the whole thing unbroken, checked one hinge at a time down the list. That no-lifting-the-pen property is the tool the campaign needs later: two such drawings that pass through the very same pegs and go straight between them are forced to be the identical drawing.
+Analogy confidence: 88/100
 
 ## What should happen next
 

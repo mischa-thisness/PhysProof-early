@@ -81,10 +81,8 @@ critically.
 None. Pure script alignment.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a shop door that states its closing rule in three places: a sign taped to the glass, the printed staff handbook, and the automatic lock that physically bars the door. Management changed the rule to "stay open late," but only the handbook got rewritten; the taped sign still read "closes at 5" and the timer lock still snapped shut at 5. This session rewrote the sign and reset the lock so all three finally agree with the handbook's new rule.
+Analogy confidence: 86/100
 
 ## Open questions
 

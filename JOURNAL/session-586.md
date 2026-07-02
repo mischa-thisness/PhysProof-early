@@ -33,9 +33,9 @@ No sorrys proved this session.
 (no formalization insights recorded)
 
 ## In plain language
-This was an automated night-shift stock-take, not a build session: no proof was finished, so nothing new was actually constructed. The clerk just walked the shelves of unfinished jobs and re-tagged the biggest one out front — threading a path up onto a twisting spool so it rides along without ever slipping sideways (the horizontal lift of a connection that the session flagged as the next thing to attempt).
-Analogy confidence: 37/100
-Breaks down where: The session completed zero proofs, so the twisting-spool picture describes an unfinished target that was merely re-listed, not any math the session actually formalized.
+Nothing was built this session: it was an automated overnight inventory pass, like a shop clerk walking the aisles of half-finished jobs, counting them, and pinning the biggest unfinished ticket to the front of the queue. That ticket asks to show a 'horizontal lift' exists — given a route chalked on the flat floor and one starting spot on the spiral parking ramp above it, prove there is exactly one way to retrace that floor route up the ramp, rising straight overhead at every step and never sliding sideways. The session only re-tagged this job as next; it laid no track.
+Analogy confidence: 47/100
+Breaks down where: Zero proofs were completed, so the spiral-ramp picture describes a target that was merely re-listed for later, not any math this session actually formalized.
 
 ## How this connects to the mass gap
 

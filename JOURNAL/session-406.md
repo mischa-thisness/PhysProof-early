@@ -115,10 +115,8 @@ itself remains in muscle memory.
   Theorem XIII.1 (min-max for self-adjoint operators).
 
 ## In plain language
-In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a workshop that currently runs on a handful of tools borrowed from a neighbor rather than built in-house (the axioms it hasn't yet proved). This session was a planning day, not a building day: no tool was actually forged. Instead, for each borrowed tool the worker pinned up a detailed build order — which raw stock to cut and roughly how many board-feet it would take to make an in-house replacement — and noticed that one planned workbench would let them hand back two borrowed tools at once. By day's end 22 of the 30 borrowed tools had a written build plan on the wall.
+Analogy confidence: 84/100
 
 ## Open questions
 

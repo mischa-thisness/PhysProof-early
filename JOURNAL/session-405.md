@@ -103,10 +103,8 @@ memory.
   Springer, 2015. §3 (matrix Lie groups + smooth structure).
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a building inspector walking through a house where several unfinished sections are propped up by temporary IOU supports (the project's unproven axioms). This session raised no walls; instead the inspector wrote a detailed work order for six of those props — which materials to order and roughly how many boards each would take to swap the temporary support for a permanent one. Midway he noticed that pouring a single shared foundation slab would let three separate propped-up rooms be finished at once, so that one modest piece of groundwork unlocks far more than its size suggests. The session's output is exactly those work orders and that shared-slab realization — planning and estimates, not any actual construction.
+Analogy confidence: 81/100
 
 ## Open questions
 

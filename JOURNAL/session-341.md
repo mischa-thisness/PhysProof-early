@@ -95,10 +95,8 @@ The plan was 50–100× over-calibrated for *labeling* work but is correctly cal
 **The deeper pattern.** Across sessions 340 and 341, the dominant move was *making the honest-count framework expressive enough to capture what's already true*. Session 340: the careful-statement move makes visible that some axioms have Lean types weaker than their docstring claims. Session 341: the frontier-research classification makes visible that some axioms are deliberately deferred research, not removable placeholders. Both moves *increase* visible structure without proving anything new — they correct the framework's resolution. The honest-count framework is at session 341 *more honest about its own gaps* than it was at session 339, which is itself a session-247-style improvement.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a filing cabinet full of "not finished" folders standing in for the project's unproved assumptions. Before this session every folder went in one of two drawers: "waiting on a shop tool we've already ordered" or "blank placeholder, throw it out." This session added a third drawer labelled "waiting on a scientific result nobody has yet, and here is the exact paper that would supply it," then moved 36 folders that had been mis-filed as blank placeholders into it, stamping each with its literature citation. Nothing inside the folders actually got finished, but every open folder now honestly states what it is waiting on and points to the paper that would close it, turning a heap of unexplained gaps into a fully-labelled to-do list.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

@@ -151,10 +151,8 @@ fact that nobody upstreamed it yet is one of those quiet
 one) eventually surfaces.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture n left gloves and n right gloves. The quantity this session put a ceiling on is a grand total: over every possible way to pair each left glove with a right glove, multiply together how well each pair matches, then add up the results across all pairings, of which there are n-factorial. The lemma proves the total can never exceed the number of pairings (n!) times the combined sizes of every glove, because no single pair matches better than the product of the two gloves' own sizes (Cauchy-Schwarz) and reshuffling who-pairs-with-whom only relabels the same set of sizes.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 

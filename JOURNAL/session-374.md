@@ -129,7 +129,5 @@ trivial proof. The variable-K `_at_one` shown as a dashed target
 ahead, awaiting concentrated arithmetic.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This module assembles a curve out of many short straight ramp pieces laid over a grid that splits the interval [0,1] into 2^K equal steps, so a finer grid means more and shorter ramps. This session checks the three coarsest settings — one step, two steps, and four steps (K=0,1,2) — and confirms that when you walk all the way to the right edge at y=1, the stacked ramp pieces add up to exactly the full height 1, like connected wheelchair-ramp sections that meet the top landing precisely no matter how many pieces you cut them into. These three spot-checks are warm-ups before proving that same right-edge fact for every grid resolution at once, which still waits on one summing-up-the-pieces arithmetic step.
+Analogy confidence: 78/100

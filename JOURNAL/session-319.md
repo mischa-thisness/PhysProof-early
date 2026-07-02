@@ -189,10 +189,8 @@ forward-path is named. *This is what stuck-on-named-referent looks like
 when you don't bail.*
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a shelf where you slide a new book f into the leftmost slot in front of an existing run g_0, g_1, ..., g_n. The one fact this session actually nailed down (a 9-line helper) is a bookkeeping identity: if you now pull out some book past the front — the (j+1)-th — and close the gap by renumbering, you get exactly the same shelf as leaving your new book f up front and instead pulling the j-th book out of the original run. That relabeling rung is one step of a ladder toward proving a Pythagorean-style accounting for adding-then-removing a particle (norm squared splits cleanly into two pieces), but the full ladder stalled because Lean kept mis-typing the very act of sliding a book into that front slot.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

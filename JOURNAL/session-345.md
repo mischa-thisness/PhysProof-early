@@ -272,10 +272,8 @@ requires real Lean-level statements, not Prop-level placeholders.)
   §4.3 (Weyl's inequality).
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session sent five independent workers into five separate rooms of the same house, each careful not to touch another's wall, then walked the whole place afterward to confirm nothing came loose (a clean rebuild). Two of them showed that as you slowly tune a stringed instrument, its highest and lowest resonant notes, and the gap between them, drift smoothly instead of jumping (the eigenvalues of a matrix vary continuously as its entries change). A third re-derived most of a sweeping 'these networks can imitate any shape' claim that had merely been assumed, leaving one clearly-labeled gap to fill later, while a fourth cracked one enormous physics theorem into four named sub-pieces so each can be attacked on its own. The last ripped out a hollow placeholder part that only looked like a result and bolted in a small but genuine one.
+Analogy confidence: 66/100
 
 ## How this connects to the mass gap
 

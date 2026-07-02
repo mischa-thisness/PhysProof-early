@@ -123,7 +123,5 @@ on the right. The arrow from boxes → Fin-sum → re-indexed product
 shows the structural progression Step B's foundations enable.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture approximating a smooth curved ramp (the parabola x-squared) out of a row of little straight door-wedges, each one flat until its own trip-point and then tilting up at a fixed slope. This session writes out the exact parts-list for those wedges as four number-tables -- where each wedge trips (the thresholds), which way it leans (the plus/minus signs), and how tall it stands (the slopes) -- and proves that the whole assembled ReLU network's output is nothing more than the running total of every individual wedge's contribution. It also builds a tidy relabeling that pairs each wedge's (position-slot, up-or-down) tag with a single ticket number, so the two ways of counting the same wedges always agree.
+Analogy confidence: 84/100

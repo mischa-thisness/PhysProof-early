@@ -94,10 +94,8 @@ trigger the same trap.
   surfacing in `docs/GOTCHAS.md` next iteration.
 
 ## In plain language
-In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session adds three inspection cards to a growing certification binder. Each card records a real number measured by a published experiment — the tiny extra wobble in Mercury's orbit, the faint gravitational-wave hum picked up across the galaxy, and the combined mass of two colliding neutron stars — writes beside it the tolerance band the theory is allowed to occupy, and stamps a machine-checked confirmation that the measurement lands inside that band. Each card also carries a tripwire spelling out exactly which reading would have broken the theory, so the pass can't be a toothless rubber-stamp. The whole session is really about filing three such cards, at wildly different scales, into a catalogue that already holds dozens.
+Analogy confidence: 80/100
 
 ## What should happen next
 

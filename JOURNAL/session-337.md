@@ -122,10 +122,8 @@ holding.*
 Prepended to `Claude.Nature.md` as part of session close-out.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Before locking up an empty workshop, a foreman checks three gauges that were each built by a different person and measure the place in unrelated ways — a task board, a stockroom ledger, and a scan for leftover half-finished parts. All three independently read "nothing genuine left to do." Because instruments that don't talk to each other still agree, he trusts that the empty board is honest and not a hidden backlog, so he closes up cleanly rather than inventing busywork to look productive.
+Analogy confidence: 82/100
 
 ## What should happen next
 

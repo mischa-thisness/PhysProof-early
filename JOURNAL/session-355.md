@@ -64,7 +64,5 @@ exactly.
   encoding theorem lands.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracing a smooth arch (the parabola y = x^2) with a chain of straight rulers hinged end to end; each 'level' of the construction adds more hinges so the chain hugs the arch twice as tightly. There is a general recipe that says where the hinges go at any level, and separately someone had already bent one chain by hand for the first level. This session checks that the recipe, dialed to its first notch, folds the chain into exactly the same shape as the hand-made one: a gentle straight ramp plus a single one-way hinge (a ReLU, flat until the halfway mark then rising) that kicks in at the midpoint.
+Analogy confidence: 82/100

@@ -241,7 +241,5 @@ See `META/review-2026-04-24.md` for the automated drift report and
 approved, and (in one case) auto-drafted in response to detected drift.
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session proved no new math; instead it outfitted the project's own workshop with instruments. Picture a mechanic who, rather than fixing a car, trims the pre-shift briefing binder down by nearly half, mounts a checklist-checker that verifies each standing shop rule was actually followed, files scattered diary notes into a tidy searchable index, pins up a 'blind-alley' map so the crew stops re-walking known dead ends, wires a creep-alarm that beeps when today's work strays from what was announced, and installs a scheduled inspector who every twenty jobs walks the floor looking for quality that has drifted off-spec. On its very first walk-through the inspector flagged three real problems and opened a ticket to fix them.
+Analogy confidence: 82/100

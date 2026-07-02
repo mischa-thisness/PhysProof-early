@@ -183,10 +183,8 @@ host yet — and even when it does, the original axiom may need restating
 to avoid the s342-found counterexample.
 
 ## In plain language
-In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine tracing a smooth, gently-curving ramp with a staircase built of ever-narrower steps. Because the ramp never jumps and only runs across a fenced-in stretch, you can always pick a single step-width small enough that every step-top hugs the ramp to within a hair — the same tightness holds everywhere at once, not just in patches. This session proves that when you square each little step-vs-ramp gap and add them all up, weighting each by how much 'stuff' rests on that step (with the total stuff capped), the whole mismatch drops below any tolerance you name once the steps get fine enough — and it does so using only 19th-century calculus, no heavier measure-theory machinery. The catch (left open) is that the trick relies on the ramp being smooth; a curve with a sudden jump would still need the heavier tools.
+Analogy confidence: 83/100
 
 ## What should happen next
 

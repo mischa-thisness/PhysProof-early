@@ -94,10 +94,8 @@ the moment it activates).
 - Build: clean (8529 jobs).
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a rising reservoir behind a wall of floodgates, each gate set at a different lip height. A gate stays shut while the water level y sits below its lip and contributes nothing; once the water climbs past the lip it opens and passes flow proportional to how far the level has risen above it (y minus that gate's height), scaled by the gate's width. This session proved the bookkeeping identity that the total outflow equals a steady baseline trickle (slope0 times y) plus only the flows from gates the water has already reached — you can throw away every still-shut gate from the tally, because at the instant a gate first opens its overflow is exactly zero, so nothing jumps.
+Analogy confidence: 85/100
 
 ## What should happen next
 

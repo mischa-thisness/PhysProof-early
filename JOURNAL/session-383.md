@@ -99,10 +99,8 @@ Iter 7 is the proof: the natural next step (`take_thresholds_le`)
 needed a Mathlib search the autonomous mode wasn't equipped to do.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a roll of identical blank tickets fed through a stamping machine that prints a fixed step-width plus a running serial number on each one. This session proved a simple bookkeeping fact about that roll: if you only want the first j tickets (or everything after the first j), it makes no difference whether you stamp the whole roll and then tear it, or tear the blanks first and then stamp them — the pieces come out identical, because tearing and stamping never interfere. The session then tried to prove that the first j torn-off tickets all carry serial numbers below j, but couldn't find the right off-the-shelf rule for how tearing lines up with the number sequence, and honestly stopped rather than fake the missing step.
+Analogy confidence: 82/100
 
 ## What should happen next
 

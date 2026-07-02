@@ -105,10 +105,8 @@ the cross-power simplification.
   is structurally correct, not just typecheckable.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracing a smoothly curved ramp (the parabola y²) with a row of straight boards laid end to end, one board per notch of a ruler marked at even halvings of the interval. This session pins down the exact tilt and starting height of each board — tilt (2j+1)/2^K, height offset −j(j+1)/4^K — and confirms that every board angles up by the same fixed extra amount (2/2^K) compared to the one before it. That constant upward kick is exactly what one more toggle switch (a ReLU) adds the moment the input crosses its threshold, so the boards fan open like a folding carpenter's ruler where each hinge bends by an identical notch.
+Analogy confidence: 86/100
 
 ## Open questions
 

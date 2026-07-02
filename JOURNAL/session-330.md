@@ -225,10 +225,8 @@ policy that's invisible to its own automated enforcement. Today
 restored agreement on a 3-sorry surface.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+No new math this session — it was housekeeping, like a librarian tidying up after a big reshelving. The work corrected the card-catalog entries that still described the old shelf layout so they matched what was actually on the shelves now, and it reprogrammed the returns scanner to recognize the 'reference-only, never checked out' stickers on three books, so it would stop beeping them as 'missing a due-date stamp.' Nothing was written or moved; two records were simply made to tell the truth again.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

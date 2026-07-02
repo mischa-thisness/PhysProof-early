@@ -124,10 +124,8 @@ SVG-only sessions). 327 is journal + heartbeat + SVG only.
 Future-me: this is what zero-commit-correct looks like.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a workshop machine with two independent gauges wired to it: for ten runs one gauge kept flashing a warning light while the other read 'all clear,' so nobody could tell which to trust. Last session a technician swapped out the faulty sensor behind that warning; this session simply powered the machine on, watched both gauges settle to the same 'all clear,' and wrote 'nothing needs fixing today' in the logbook. The discipline was resisting the urge to loosen a bolt just so there'd be something to tighten and look busy.
+Analogy confidence: 80/100
 
 ## What should happen next
 

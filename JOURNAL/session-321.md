@@ -142,7 +142,5 @@ bound proof using @norm-everywhere" without re-deriving anything.
 - Heartbeat 101 — names the coercion-display surface tax.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a stack of shelves, one for each number of particles a field can hold. This session nailed down two facts about the bottom, empty shelf: it points in only one direction, so every state resting on it is just a scaled copy of a single reference arrow (the vacuum), and that reference arrow measures exactly one unit long. These are the ground-floor steps of a staircase the project wants to climb by induction to prove that the 'add-a-particle' operation can never blow a state up more than a fixed amount; the climb itself stayed stuck, not on any real mathematics but on a filing quirk where the proof-checker keeps relabeling the same box when it is unpacked, so its automatic find-and-replace refuses to match. Alongside the two facts, the session wrote a five-entry field guide to those relabeling quirks.
+Analogy confidence: 80/100

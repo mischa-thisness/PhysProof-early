@@ -232,10 +232,8 @@ axiom and reuse it.
   literally pays for.
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Asked to summit a peak nobody has climbed in seventy years in a single afternoon, the honest guide declines to fake a photo at the top and instead does the real nearby work: it hammers two solid footholds into the rock and replaces one 'trust me, this ledge holds' sticky-note with an actual load-tested bolt, dropping the number of unbolted ledges on the route from 15 to 14. The first foothold proves a plain fact — if a whole drawer is empty, every compartment inside it must be empty too. The second stretches a clean, guaranteed guardrail curve over an error gap that shrinks toward nothing as you approach the edge. The guide also draws the full expedition map for the multi-year climb, honestly marked with a low chance of reaching the summit and a high chance the trail and gear will still be worth it.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

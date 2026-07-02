@@ -85,10 +85,8 @@ vacuous 1, stuck 3).
   `MeasureTheory.Submartingale.ae_tendsto_limitProcess`.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Years ago someone tacked a house rule to the workshop wall: to locate any point on a ruler, keep marking the nearest tick to its left and zoom in, and that tick will eventually sit exactly on your point. This session showed the rule is simply false — the ticks only ever land on the ruler's labeled fractions, so a gauge that reads '1' only at labeled fractions and '0' everywhere else will forever report the tick as on while the real point, sitting between labels like almost every point does, reads off. Since nobody in the shop had ever actually relied on that pinned note — it was pure leftover scaffolding — the session took it down, leaving in place the correct, milder rule that only promises the zoom-in trick works for smooth, gap-free measurements.
+Analogy confidence: 88/100
 
 ## Open questions
 

@@ -129,10 +129,8 @@ held; landing the heavy lemma after didn't surprise. Iter-7's
     the pointwise-scalar-action equalities `(c • f) x = c * f x`).
 
 ## In plain language
-In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of the functional as a scoring meter, and for each target profile f (a non-negative height curve) build its best-from-below score by fitting every shorter non-negative shape that stays under f — like sand poured beneath a lid — and keeping the highest meter reading any such shape earns. This session nails down four common-sense rules for that best-from-below score: it is never negative (the empty shape always fits and reads zero, so you can never do worse), it can never exceed the meter's sensitivity times how tall f is, raising the lid to a taller profile only admits more shapes so the best score can only climb, and stretching the lid to c times its height stretches the best score by the same factor c. Proving that two lids side by side add up — that the best score under f + g equals the best under f plus the best under g — was left for a later session, because it needs a trickier way to slice one shape cleanly into two pieces.
+Analogy confidence: 82/100
 
 ## Open questions
 

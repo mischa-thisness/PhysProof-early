@@ -117,7 +117,5 @@ For Mischa, on next return:
   housekeeping cleanup.
 
 ## In plain language
-In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a museum whose printed guidebook, wall plaques, and lobby brochures all quote the same room and exhibit counts. A big renovation just retired one exhibit, so every sign that names a number went stale. This session was the docent walking the halls with a checklist that flags any sign whose figure disagrees with the master inventory — sixteen flagged spots — and correcting each one in a single pass so the printed materials match the building again. No new exhibits were added and no math was proved; it was pure relabeling to keep the counts honest, after which the shift ended at a clean stopping point.
+Analogy confidence: 87/100

@@ -207,7 +207,5 @@ See `.regime.json` for the persisted classification and
 `docs/LAND-CRITERIA.md` for the rule that governs it.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a repair-shop worker arriving for a shift and checking the job board before touching anything: three tickets are stamped "do not touch — permanent display," two more read "needs the full day and special tools we don't have today," and nothing else is workable — and the wall clock already shows the shift nearly over. Instead of inventing make-work to look busy, the worker writes "nothing safe to start today, and here's why for each ticket" in the logbook and clocks out. The valuable output of this session isn't a repair; it's that honest, itemized logbook entry proving the shop's new intake rule correctly told the worker to stand down.
+Analogy confidence: 81/100

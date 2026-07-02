@@ -78,10 +78,8 @@ mechanism — it's the only signal that surfaces this drift class
 proactively.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+No mathematics was proved this session; it was a bookkeeping sweep. Picture a shop where the price of one item was changed yesterday at the register, but the old figure still hangs on the front-window sign, the shelf label, and the printed flyer. Here someone walks the store once and rewrites all ten stale numbers so every posted tag agrees with the true count on the till, and rewrites the sentence around each number too, not just the digit, so no sign contradicts another. When they finish, every quoted figure across all the notices matches reality again.
+Analogy confidence: 86/100
 
 ## How this connects to the mass gap
 

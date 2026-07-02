@@ -97,10 +97,8 @@ statement is provable" rule, iter-2 because the "31 L2 axioms"
 claim is a charter-derived metric.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a pantry with a tally sheet on the door reading "32 jars," plus a few sticky notes around the kitchen that also quote "32." Last time, one jar got used up, so the true count dropped to 31 — but the door sheet and one of the sticky notes still said 32. This session did no cooking; it just walked through and corrected each stale label to 31 so every posted number matches what is actually on the shelf, then checked the rest of the kitchen to confirm no other "32" notes were hiding. It also glanced at the remaining jars to see whether any could be made from scratch in-house, and concluded they still need real work rather than a quick refill.
+Analogy confidence: 84/100
 
 ## Open questions
 

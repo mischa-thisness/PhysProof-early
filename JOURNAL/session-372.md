@@ -135,7 +135,5 @@ cascades on the side, the unfinished `_at_one` and downstream
 The autonomous-loop discipline visible in the rhythm.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracing the smooth arc of a parabola with a carpenter's folding ruler: instead of a true curve you lay down a chain of straight segments that bend at hinges, and each extra hinge lets the zigzag hug the curve more tightly. That is exactly how this module builds an approximation of the squaring function y = x^2 out of simple bent (ReLU) pieces. This particular session nailed down one plain bookkeeping fact about the ruler: if you slice the unit interval into 2^K equal notches, the ruler carries exactly 2^K - 1 interior hinges, proved by just unfolding the list of fold-points and counting them.
+Analogy confidence: 85/100

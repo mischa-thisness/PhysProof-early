@@ -125,10 +125,8 @@ which is ~6 lines, not the structural barrier I had feared.
     sub-into-add reflective rewrite).
 
 ## In plain language
-In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a wobbly ceiling whose height at each spot is given by a profile f, and imagine you score points by piling stuff up to but never above that ceiling; the value phi-plus(f) is the best score the ceiling allows. This session proves the scores add cleanly: raise the ceiling to f+g and the best score equals the best under f plus the best under g. The subtle half is a trimming trick — take any pile that fits under the raised ceiling f+g and slice it horizontally at the height of the f-ceiling; the bottom slice fits under f, the top slice fits exactly under g, and since a pile's score is just the sum of its two slices' scores, the combined best can be no more than the two separate bests.
+Analogy confidence: 80/100
 
 ## Open questions
 

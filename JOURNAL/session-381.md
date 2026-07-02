@@ -117,10 +117,8 @@ the displayed closed-form, but the proof is the same length as K=2
 mechanism.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracing the smooth curved ramp of the parabola y = x² with a folding carpenter's rule made of straight segments joined by hinges. Each ReLU term is one hinge that lets the rule bend a little more steeply upward at a fixed spot, so the more hinges you add the more tightly the folded rule hugs the curve. This session writes down the exact bend pattern for the case with seven evenly spaced hinges (at 1/8, 2/8, ..., 7/8) and checks that at four of those hinge points the folded rule touches the true curve precisely, with no gap.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 

@@ -127,10 +127,8 @@ For hermitian_eigenvalues₀_continuous (Agent 4):
 **The classifier-vs-source-of-truth pattern strikes again.** Agent 4's meta-fix to axiom-stratification.py is the THIRD instance this week of a classifier silently disagreeing with the source-of-truth (s330 sorry-doc-audit + HONEST_OPEN_GAP marker; s331 statement-validation false-detector trigger; s333 axiom-stratification not parsing mathlibDebtItems). Three instances make a pattern: every classifier in the project should have an explicit source-of-truth pointer, and the `_sorry_classify.py` / `mathlibDebtItems` consolidation strategy should be applied uniformly.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of the project's axioms as IOUs — claims it borrows on trust instead of paying for with a full proof. This session sent four teams to settle four specific IOUs. Three succeeded, turning borrowed assumptions into fully-owned, verified facts (one team proved that the fermionic creation and annihilation operators can never push a state past a fixed size limit); notably two teams independently discovered they both needed the same missing part, and because one bought it on credit while the other machined it from scratch, combining their work left zero new debt behind. The fourth team couldn't settle its IOU, but caught the accounting ledger filing a dozen debts under the wrong heading and corrected the books.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

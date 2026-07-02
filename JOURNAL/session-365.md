@@ -58,10 +58,8 @@ is linear on each subinterval (relus active for `i ≤ j`, inactive for `i > j`)
 - Build: clean.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracing the smooth curve of a skateboard ramp (the parabola y = x squared) with straight wooden planks laid end to end. One long plank across the whole span leaves a fat gap under its middle; cut to two planks, then four, and each halving of the spans makes the planks hug the curve so much tighter that the widest remaining gap shrinks fourfold every time you double the plank count (a quarter of M-squared, then a sixteenth, then a sixty-fourth). On any single plank the gap is fattest exactly at its midpoint, and it can be no larger than a little rectangle whose two sides are the distances from your spot to the plank's two ends — a product that is biggest when those distances are equal, i.e. dead center. This session laid the four-plank case and confirmed the same halve-and-cap pattern holds, locking in the template before generalizing to any number of planks.
+Analogy confidence: 86/100
 
 ## What should happen next
 

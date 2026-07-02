@@ -86,7 +86,5 @@ bail/pad/land rule is holding.
   3 tooling fixes, 1 heartbeat, 3 journals, 3 SVGs, 1 scope doc.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was a hardware-store scouting trip, not a build. Before starting a big project you check which parts are already on the shelf and which you'll have to machine yourself. The plan was to send a helper to walk the aisles, but the store's phone line was jammed (the agent's 529 overload), so the walk was done in person: some parts turned out to be stocked (Mathlib already carries the permanent and tensor-size gauges) but two crucial fittings were missing entirely (no size-cap on the permanent, no ruler on the symmetric-power space). The trip ended with a five-step shopping-and-assembly list taped to the workbench for the next full work session.
+Analogy confidence: 83/100

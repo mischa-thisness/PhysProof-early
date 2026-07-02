@@ -111,10 +111,8 @@ For confirming-instances work, the closed forms are the right
 instrument; for the variable-K generalization, they're not enough.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracing a smooth curved arch (the parabola y = x²) using a chain of short straight rulers laid end to end — a connect-the-dots stand-in for the curve. Where two rulers meet, at the evenly spaced peg marks 1/4, 1/2, and 3/4, the ruler-chain should touch the true arch exactly. This session took a pocket calculator to three of those joints by hand and confirmed each lands dead on the arch (1/16, 1/4, 9/16), spot-checking a few pegs before committing to the harder proof that every peg does.
+Analogy confidence: 87/100
 
 ## How this connects to the mass gap
 

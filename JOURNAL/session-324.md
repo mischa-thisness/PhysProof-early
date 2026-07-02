@@ -138,10 +138,8 @@ verdict reaches its own downstream branch. The classifier was always
 right; the gate was lying about what it was hearing.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a status dial that points to one of three labeled positions — 'keep proving' (0), 'tidy up' (1), or 'wrap for the day' (2). A gatekeeper had been wired to treat any position except the first as a broken dial and slam an emergency-stop, so both 'tidy up' and 'wrap for the day' got misread as a fault. This session rewired the gatekeeper to actually read which of the three positions the dial shows, routing each to its own door instead of the panic exit. It also wrote down a standing rule: when a machine reports its state twice, once as a stamped label and once as a scribbled note beside it, believe the stamped label.
+Analogy confidence: 83/100
 
 ## How this connects to the mass gap
 

@@ -111,10 +111,8 @@ naming and proving small helpers — they aggregate.
     `bddPosPartExtCLM φ - φ` a `ContinuousLinearMap` directly).
 
 ## In plain language
-In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a scoring machine that rates any item and can hand back either credits or penalties. This session splits it cleanly into two machines that only ever return non-negative scores: a best-credit machine that, for any item, keeps whichever portion earns the most and reports that amount, and a leftover-penalty machine that captures the rest. The work shows that subtracting the second from the first rebuilds the original scorer exactly, that neither new machine can ever return a negative number, and that feeding a bigger item into the credit machine never lowers its reading.
+Analogy confidence: 80/100
 
 ## Open questions
 

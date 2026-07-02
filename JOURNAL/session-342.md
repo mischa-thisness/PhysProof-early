@@ -88,10 +88,8 @@ The plan's per-slice estimate of 23 axioms per iteration was about right; the ac
 **The deeper observation.** Over sessions 340-342, the all-pillars-shaped campaign's "compression" against the plan's session estimates is itself a finding: the plan budgeted *real research* for what turns out to be *labeling work*. The remaining real research (filing Mathlib PRs, formalizing residue theorem, formalizing Higgs / β-functions / Berry-Keating bridge) still requires the multi-month scope. The labeling pass exposed this distinction. Future plans should probably budget labeling work and real-research work as separate scope categories, since they have orders-of-magnitude different costs.
 
 ## In plain language
-In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a warehouse holding 27 unlabeled "IOU" boxes, each one an assumption the project leans on but hasn't yet proven. This session went box by box and stuck a proper tag on every one: "waiting on a standard-library part" (with the catalog reference of the missing piece), "waiting on a research result" (with the exact paper and page to cite), or "waiting on an internal remodel." It also repaired the sorting machine, whose two rules were in the wrong order so parts-shelf boxes kept dropping into the generic "unsorted" bin. No new proof was written here; the payoff is that every IOU now names exactly what it is waiting for instead of sitting unlabeled.
+Analogy confidence: 87/100
 
 ## How this connects to the mass gap
 

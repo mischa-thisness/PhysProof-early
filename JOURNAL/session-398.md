@@ -119,10 +119,8 @@ No pivot needed.
   beyond the charter's authoring session.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a workshop's "still-owed" ledger, where each line is a part the shop is trusting will turn up rather than one it can point to on the bench. This session found a line that only demanded that *some* spacer fit a slot — and a perfectly valid spacer (a plain zero-thickness shim) was already sitting labeled in the same drawer. Slotting it in settled the requirement outright, so the line was struck from the ledger of outstanding trusts (32 owed parts down to 31). The reason it had lingered was a note about a fancier machined replacement planned for later, which this particular line never actually needed.
+Analogy confidence: 84/100
 
 ## Open questions
 

@@ -21,7 +21,5 @@ at minimum useful scope per iteration.
 - `489b80f6` session-303.svg: fix self-introduced warnings
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session proved no new math; it was tidying a printed wall chart. Two labels had crept on top of each other — a column of stacked boxes ran into the row beneath it, and the bottom row's text bumped into its neighbor — so the work nudged those labels apart with a handful of tiny position tweaks until everything read cleanly. Then it re-checked that every chart in the recent batch passes the layout inspector, the way you'd hold each poster up to the light to confirm no words overlap.
+Analogy confidence: 90/100

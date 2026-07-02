@@ -123,10 +123,8 @@ available" from "nothing to do" is a small piece of governance
 infrastructure that paid off today.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a shop whose printed shelf-labels still show last week's stock counts even though two more items were quietly restocked a few days ago. This session was the clerk walking the aisles with the current inventory sheet and correcting six stale signs across three notice-boards so the posted numbers ('771 items on shelves, 686 verified, 0 still to check') finally match what's actually on the racks. No new merchandise was made and no proof was touched — the whole job was making the store's own signage honest about its contents again.
+Analogy confidence: 86/100
 
 ## How this connects to the mass gap
 

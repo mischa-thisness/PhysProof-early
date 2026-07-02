@@ -99,7 +99,5 @@ PVM-collapse projector array).
 - `docs/LAND-CRITERIA.md` (session 308) for the rule
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Nothing new was built here, on purpose. It is like turning the ignition key on a car whose dashboard 'jobs pending' light is already off: the light stays off — the very same reading it gave a few minutes earlier on the unchanged car — and that repeat is exactly the result worth having, because it shows the automatic 'is there any work to do?' indicator is steady and reliable, not flickering at random. The one lesson jotted down for next time: since the fuel tank was already 97% spent, a two-second glance at the gauge before turning the key would have saved the minute wasted firing up the engine only to confirm there was nowhere to drive.
+Analogy confidence: 80/100

@@ -118,7 +118,5 @@ new Lean content. The s362 SVG remains the most recent
 session-end artifact.)
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracing the smooth arc of a parabola (the curve y = x squared) using only straight ruler segments hinged end to end: at each finer level you double the number of hinge points and shave off a tiny triangular sliver of error, so the zigzag hugs the true curve ever more tightly (Yarotsky's ReLU-squaring construction). The very same zigzag can be described two ways: peel off one triangular tooth at a time (the clean recursion), or stack up a pile of straight ramps (the sum-of-ReLU form). This session laid no new track at all: it was a surveyor's afternoon, comparing two possible routes to prove the zigzag stays inside a guaranteed error band, costing out how much work each route would take, and recommending which one to build across the next several iterations.
+Analogy confidence: 80/100

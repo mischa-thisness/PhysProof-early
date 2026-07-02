@@ -140,10 +140,8 @@ normalization vary by the surrounding context. An abstract context
 removes the variability.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture approximating a smoothly curved skate ramp shaped like y = x² by stacking many simple hinge-shaped pieces (ReLU units), each lying flat until its own kink and then rising — together they trace a many-segment straight-line stand-in for the curve, and the more hinges you add (larger K), the tighter the fit. This session proves that however many hinges you stack, the trace lands exactly on the ramp's top corner: height 1 at x = 1. The proof adds up the little rises each hinge contributes at that corner, and they collapse via the schoolbook staircase sum 1+2+...+n = n(n+1)/2 down to precisely 1.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 

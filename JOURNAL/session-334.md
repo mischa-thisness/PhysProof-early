@@ -79,10 +79,8 @@ substantive proof/axiom session may need a manual inspection pass
 even when the classifier reports clean.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+A car's dashboard only lights up for the sensors it is wired to — oil, fuel, tire pressure — so it can flash "all clear" while something it was never wired to watch quietly drifts out of date. Here the automated freshness checker gave exactly that all-clear, but a manual walk-around found the project's own spec sheet still listing "133 axioms" when the true tally was 130 (three had recently been converted from assumptions into proved statements). The session simply corrected that stale number by hand, and recorded the real lesson: every time you start tracking a new kind of thing, you have to run a fresh wire to the dashboard, or it stays invisible to the warning lights.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

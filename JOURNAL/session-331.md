@@ -142,10 +142,8 @@ For the mathlib-debt audit (Stream E):
 **Parsing bugs in lifecycle scripts can fire the same false alarm 19 times before being investigated.** Stream D's `false_statement_detected` finding: `end-session.sh:446` was using `grep -c LIKELY_BUG` to count likely-bug findings, but the validator's human-readable report always emits the literal header `LIKELY_BUG: 0` (the count separator), so `grep -c` returned 1, the gate compared 1 > 0, and the stuck event fired with "1 likely-bug statement(s)" every session. 19 consecutive sessions logged this stuck event without anyone tracing it. **The lesson:** recurring stuck events that surface in the briefing across many sessions are worth a single dedicated trace pass. The cost is small; the signal is large.
 
 ## In plain language
-In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session ran like a five-person crew each sent off with a separate, self-contained job and reassembled at the end. Two members built new parts: one showed that a fermion 'volume' (a Gram determinant of overlaps) can never exceed the side-lengths multiplied together times a counting factor, the way a box's volume can't beat its edges multiplied out; the other checked textbook quantum-optics predictions against real lab measurements, like comparing a recipe's promised yield to what actually came out of the oven. Two more fixed faulty tools, including a tally that for nineteen sessions had miscounted a report's header line as a defect, like a smoke alarm set off by the words 'SMOKE: 0' printed on its own casing. The last two came back empty-handed but honest, drawing a precise map of which locked doors still have no key and exactly why.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

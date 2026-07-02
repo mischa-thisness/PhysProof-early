@@ -99,10 +99,8 @@ The named lemma's signature pins the form expected by callers.
     bridging the partial-order to pointwise statements.
 
 ## In plain language
-In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture two pumps you have already built and bench-tested — a forward one and a reverse one — each proven to push water in exact proportion to what you feed in and to only ever raise the pressure as the input rises, never drop it. This session builds no new pump; it bolts a standardized flange onto each so they snap into the intake port of an off-the-shelf metering machine (Mathlib's measure-builder) that accepts only that exact fitting. A small gauge lemma is added on the side, confirming that 'the whole pump is non-negative' means the same thing as 'it never runs negative at any single point.'
+Analogy confidence: 72/100
 
 ## Open questions
 

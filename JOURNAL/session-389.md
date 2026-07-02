@@ -124,10 +124,8 @@ hint: `2^K ≥ 1` is needed because omega treats `2^K` as opaque.
   above. Worth two attempts to find the `conv_lhs` workaround.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The 'tooth' function is a symmetric A-frame roof: it climbs in a straight line to a peak over the midpoint, then descends in a straight line back down. This session sliced the floor under the roof into a row of equally spaced narrow planks and proved that any plank lying entirely on the left slope sits beneath the plain rising board (height 2y), while any plank lying entirely on the right slope sits beneath the plain falling board (height 2 - 2y) -- so above each narrow plank the roofline is one straight slat, never a bend. This nails down the roof one plank at a time as the setup for later stacking many such peaks into a fine sawtooth.
+Analogy confidence: 89/100
 
 ## Open questions
 

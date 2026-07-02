@@ -18,10 +18,8 @@
 ## Formalization insights
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture approximating a gently curving ramp by laying down a fan of triangular tent-shaped ridges — the more refinement layers K you add the tighter the fit, and layer K contributes exactly 2^K − 1 ridges. This session did the bookkeeping around that construction: it counted the ridges, showed that adding up their heights one-by-one as a running list gives the same total as tossing them into an unordered bag and summing, and verified the combined height at one specific fold-point (the right edge, y=1) for the first few small stacks. The general closed formula for that fold-point height at any K — a variable-length arithmetic running-total — stayed just out of reach and was left honestly open.
+Analogy confidence: 78/100
 
 ## How this connects to the mass gap
 

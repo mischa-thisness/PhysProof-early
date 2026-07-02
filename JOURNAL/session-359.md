@@ -131,7 +131,5 @@ The pos-neg ReLU pairs above each knot are the hidden units that Step B
 will assemble into matrix form via `Fin (2·2ᴷ) ≃ Fin (2ᴷ) × Fin 2`.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture approximating a smooth curve with a zigzag line built from many little V-shaped notches, each notch made from a matched pair of up-and-down ramps (ReLU units) planted at an evenly spaced kink point. The previous session kept these notches in a loose, unnumbered pile (a list); this session sorts the very same pile into a numbered rack — slot 0, slot 1, ..., up to slot 2^K−2, one notch per position — and proves the numbered arrangement adds up to exactly the same zigzag as the loose pile. The renumbering changes nothing about the total; it just seats each notch in a labeled slot so a later step can drop them straight into the fixed grid of a neural network's weight table.
+Analogy confidence: 80/100

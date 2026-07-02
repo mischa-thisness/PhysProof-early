@@ -66,10 +66,8 @@ the do-block bridge. Iter 6 should close.
 - Build: clean (8529 jobs).
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a tall water tank with a row of overflow spouts drilled at different heights up its side; each spout stays dry until the water rises past its own lip, then pours in proportion to how far the level sits above it. A ReLU sum is exactly this stack of threshold-triggered spouts, and this session nails down the cleanest corner case: when the water level is above every spout, all of them pour at once, so the grand total is just the plain sum of each spout's contribution with no dry, switched-off spouts to bookkeep. It is the mirror image of the earlier result where the level sat below every spout and nothing poured at all, and together with the mixed case it completes the three-rung below/split/above ladder.
+Analogy confidence: 82/100
 
 ## What should happen next
 

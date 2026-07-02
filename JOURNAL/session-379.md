@@ -108,10 +108,8 @@ that has now appeared in 5+ proofs across the Yarotsky module —
 candidate for refactoring into a single `simp` set or auxiliary tactic.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture approximating a smoothly curving ramp (the parabola x²) with a folding carpenter's rule built from straight segments hinged at evenly spaced marks, where each hinge only begins bending the rule once you slide past its mark. This session checks the very first mark just past the start: since none of the later hinges have engaged yet, the folded rule sits exactly on the true curve there — and it proves that this exact touch holds at that first mark no matter how finely you subdivide the rule (any number of hinges).
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

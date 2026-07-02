@@ -215,10 +215,8 @@ LIGO-Virgo-KAGRA event reporting horizon areas directly.
   digital-physics computability.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s holography content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Two everyday moves. First, the project signs a workshop pledge: instead of waiting for a hardware store (Mathlib) to stock the specialized tools the Yang-Mills proof needs, it commits to forging every one of them itself, and writes an ordered parts-list of which tool to build next. Second, it lays one real measured brick from a black-hole collision: like a ratchet that only clicks forward, a black hole's horizon area can grow but never shrink, so the session checks that the two black holes in event GW250114 went from a combined 240,000 km² of horizon to 400,000 km² — never the other way — straight from the LIGO data.
+Analogy confidence: 80/100
 
 ## Open questions
 

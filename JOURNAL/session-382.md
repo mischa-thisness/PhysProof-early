@@ -92,10 +92,8 @@ What was surprising: the `rfl` in the bridge `(do let a ← l; pure (↑a))`
 differs. Lean's definitional unfolding reaches both forms.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a tray of labeled tags produced by a wordy step-by-step procedure: "go through the numbers 0 up to 2^K minus 2, and for each one attach a coordinate label." This session proves that the identical tray of tags is exactly what you'd get from the far simpler instruction "feed those same numbers through one stamping machine." No tag is added, removed, or changed — it just certifies that the long procedural recipe and the one-line stamp-each-item recipe fill the same tray. That equivalence is what makes it easy afterward to reason about grabbing the first few tags or setting the last few aside.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

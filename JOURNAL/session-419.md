@@ -158,10 +158,8 @@ finite measures are auto-locally-finite, so a single
   matches the construction's regular-measure restriction.
 
 ## In plain language
-In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a black-box scoring machine sitting over a map: hand it any smoothly-varying overlay (a temperature chart across the region) and it returns a single number. This session proved that every such machine is secretly nothing more than a fixed weighting chart painted on the map — bright zones that add and shaded debt-zones that subtract — and its score is just each overlay value multiplied by the local weight and summed across the whole region (bright total minus debt total). It also proved the weighting chart is the only one that fits: no two different charts can ever produce the same score on every possible overlay, so the scoring rule and its weighting chart are two names for one and the same object.
+Analogy confidence: 80/100
 
 ## Open questions
 

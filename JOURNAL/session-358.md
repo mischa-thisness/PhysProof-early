@@ -216,10 +216,8 @@ explicit attention to elaboration order" — the math is the same, but the
   parameterization, not the mathematics.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracing a smooth curved ramp (the parabola x-squared) using a row of flat rulers, each hinged so it lies flat until a marked point on the track and then tilts upward past it — that hinge behavior is exactly what a ReLU unit does. Earlier sessions built these fans of hinged rulers by hand for 2, 4, and 8 rulers, checking each size on its own. This session wrote one master blueprint that stamps out a fan of any size at once — one central pair of rulers plus a row of hinges spaced evenly along the track, doubling as you demand a finer trace — and proved that this single recipe reproduces exactly the same shapes the hand-built fans had, so no size ever has to be assembled by hand again.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 

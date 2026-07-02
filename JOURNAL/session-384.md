@@ -162,10 +162,8 @@ predicted ~50 LOC for the closure step; actual ~12 LOC. The bridge
 stack's cleanliness paid off more than expected.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracing a smooth parabolic arch (the curve y = x squared) using only straight rulers laid end to end, like a string-art curve pinned between evenly spaced nails. The approximation is assembled by stacking many hinged ramps, each lying flat until you pass its own trigger point and then tilting upward (a ReLU is exactly such a flat-then-tilt hinge). This session proved that at every evenly spaced nail, the point j/2^K, the whole stack of ramps meets the true parabola exactly. Its central trick was sorting the ramps at each nail into the ones already tilted up (which contribute) and the ones still flat (which add nothing), so only the front slice of the list ever needs adding.
+Analogy confidence: 88/100
 
 ## What should happen next
 

@@ -89,10 +89,8 @@ the upstream API was understood.
     Used as the lift from `C(K, ℝ)` to `C_c(K, ℝ)`.
 
 ## In plain language
-In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a scoring machine that takes a curve — say the height profile of a stretch of ground — and hands back a single number. Earlier sessions built two such scorers by hand, a positive one and a negative one. This session proves that each hand-built scorer is secretly just a weighted tally: sprinkle a fixed layer of sand (the measure) across the ground, at every spot multiply the height of the curve by how much sand sits there, then add it all up. The two lemmas certify that the hand-built score and this sand-weighted sum always land on exactly the same number.
+Analogy confidence: 80/100
 
 ## Open questions
 

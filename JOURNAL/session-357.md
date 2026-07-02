@@ -122,10 +122,8 @@ Sessions 354 (plReluSum + uniformPLApprox scaffolding), 355 (`_one_eq` bridge), 
 The shape of the multi-session arc: the scaffolding accumulates without closing the headline yet, but each layer is solid and reusable. The matrix-form encoding (next iteration's natural target) builds on top of this layer.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a ReLU as a hinged flap that lies flat on the floor until it reaches its own tipping point, then rises at a fixed angle — a doorstop wedge. The zigzag ramp that traces out the curve of x squared is like a carpenter's folding rule bent into a staircase of straight segments. This session proves an exact identity: that whole folded rule can be rebuilt, piece for piece, by laying down a fixed stack of these hinged flaps (one pair tipping up leftward and rightward at each breakpoint) and adding their heights — and that shrinking the blueprint by a scale factor M just resizes every flap uniformly, so the scale slides cleanly through. It then checks the assembly by hand on the one-breakpoint and two-breakpoint versions.
+Analogy confidence: 82/100
 
 ## What should happen next
 

@@ -63,10 +63,8 @@ new — it was to make the s384 iter 1 result accessible from one
 point. That's good loop discipline.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracing a curved arch (the parabola y = x²) with a row of evenly spaced pegs and straight strings stretched between them, where each peg is nailed exactly onto the arch so the string meets the true curve precisely at every peg even though it runs straight in between. This session proves that every peg — from the very first to the very last — sits exactly on the arch, and it does so by stitching two earlier guarantees (one covering all the pegs up to the last one, one covering the final peg) into a single 'pick any peg you like and it lands on the curve' statement.
+Analogy confidence: 85/100
 
 ## What should happen next
 

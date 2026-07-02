@@ -117,7 +117,5 @@ the detector story.
   the implicit-context list.
 
 ## In plain language
-In everyday terms: measurement picks one branch with probability equal to its amplitude squared. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+A tidy-up afternoon in a big workshop, three chores. First they fixed the tally on the front-door inventory sign so it matched what was actually on the shelves. Then they walked every room and drew the building's real wiring diagram — a page listing which room's outlets feed from which fuse box (218 rooms, 428 wires between them) — turning an earlier promise that "a blueprint exists" into an actual blueprint pinned to the wall. Finally they recalibrated an over-eager smoke alarm that kept shrieking at kettle steam: now it only counts as a real alarm when it can actually see the smoke, and quietly logs the steam cases as probably-nothing.
+Analogy confidence: 80/100

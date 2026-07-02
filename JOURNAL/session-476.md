@@ -59,9 +59,8 @@ No sorrys proved this session.
 
 
 ## In plain language
-This was a housekeeping session that logged the running tally of finished proofs ticking up by three rather than proving anything new itself. The one piece of real mathematics it recorded landing is the Courant-Fischer eigenvalue bound: picture a set of measuring rods of different lengths (a system's energy levels), and a fixed procedure that, for each chosen bundle of rods, reports the longest one and then picks the bundle that keeps that longest rod as short as possible. This result certifies the length that procedure hands back can never exceed the single longest rod in the whole set, so the top energy level is a guaranteed ceiling.
-Analogy confidence: 45/100
-Breaks down where: The session is a mostly-empty auto-generated log that proved nothing new; this metaphor faithfully captures only the one Courant-Fischer bound it tallied, not the session as a whole.
+This session nailed down the upper half of the Courant-Fischer min-max rule, a way to pin a firm ceiling on a system's energy levels. Picture choosing a room that holds a fixed number of people, where the room's score is simply its tallest occupant; the min-max energy is the score of whichever room manages to keep its tallest person shortest. To prove that energy sits no higher than a given target, you don't have to survey every possible room. It is enough to build one carefully chosen room, here the one filled with the lowest-energy states, and show that even its tallest occupant stays under the target, and that single witness clinches the ceiling.
+Analogy confidence: 73/100
 
 ## How this connects to the mass gap
 

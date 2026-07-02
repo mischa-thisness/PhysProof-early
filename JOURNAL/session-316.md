@@ -107,7 +107,5 @@ without new evidence would be padding; landing here is honest.
   Gram-permanent computation away.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a workshop where every unsolved problem gets an index card, and behind each card sits a stack of notes describing every attempt to crack it: what tool you tried, on what day, and why it failed. Once a month you re-file the whole card box from scratch — and the filing routine had a flaw: it copied over the number stamped on the front of each card ("tried 9 times") but quietly threw the note stack in the bin, so all the hard-won detail about what had already been tried vanished. This session was a single small fix to the re-filing routine so it now carries the note stacks over intact, instead of just the tally on the front. The bigger problems the cards refer to stayed unsolved; the win was making sure their history stops evaporating.
+Analogy confidence: 90/100

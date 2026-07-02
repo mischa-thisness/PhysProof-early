@@ -109,10 +109,8 @@ because the visual vocabulary (basin attractor / trajectory points /
 escape directions) is now established. Recurring rituals get cheaper.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a shopkeeper who each morning runs three separate gauges before deciding to restock: the till, the stock shelves, and the pending-orders book. This morning all three read "shelves full, no deliveries due," so the honest move is to lock up early rather than shuffle boxes around to look busy. What makes it worth noting is that this is the third quiet morning in a row on the same three gauges: one quiet day could be luck, but three matching readings show the lull is a real season and not a fluke, and the closing-up routine now takes far less time because it has become familiar.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

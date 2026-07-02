@@ -189,7 +189,5 @@ parallel session `deb78a05`; scanner fix `8550f603`; doc refresh
   held-out test) remains live.
 
 ## In plain language
-In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+A benchmark here is like a calibration certificate carrying three numbers: the value predicted, the value actually measured, and the allowed margin of error. The session found that the old "these two certificates count as the same revision" rule only checked that two of the three numbers matched and left the measured reading free — so you could swap in a certificate that flips a device from passing to failing. The fix demands all three numbers agree, which makes the two certificates literally the same document up to reshuffling their line items; once they are identical, any system that passes one automatically passes the other. The honesty baked in: this says nothing about certificates whose measured readings genuinely drift a little apart — that stronger, non-trivial claim is deliberately left for later.
+Analogy confidence: 84/100

@@ -239,7 +239,5 @@ is the trade-off the heartbeat predicted, and tonight's outcome
 is the data point for the prediction.
 
 ## In plain language
-In everyday terms: a system that maps onto a stable description of itself has a fixed point. (Auto-drafted from this journal’s awareness content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session found two entries in the project's ledger that were being taken on faith (axioms) even though a working proof stating exactly the same thing already sat elsewhere in the library — like two IOUs written for money that had, in fact, already been deposited in another account. It tore up both IOUs and pointed the references at the real deposits, so the project now rests on two fewer bare assumptions while reaching all the same conclusions. Separately, for a genuinely hard construction it could not finish (completeness of a Fock space), it framed the empty scaffolding with clearly-labeled gaps — like building a doorway and taping a 'wall goes here' note across the opening — so a later session inherits an obvious, clean place to build.
+Analogy confidence: 80/100

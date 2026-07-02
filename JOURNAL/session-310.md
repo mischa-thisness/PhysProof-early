@@ -115,7 +115,5 @@ the structural finding so the next attempt arrives with better information.
 - Session 269 Agent A — the prior cascade data point (22 errors)
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The fractions have invisible gaps: you can march toward the square root of two by ever-better fractions yet never land on one, so as a "complete" number system the fractions fall short. The honest repair is to pour in all the missing limit points, turning the fractions into the full real line — and this session tried exactly that gap-filling swap for the particle-count spaces of a quantum field. But every tool built to act on the old fractions-only space jammed against the new filled-in space: twenty-five fittings clashed, because a gadget shaped to hand you back a fraction cannot hand you back an arbitrary real, and there is no honest way to force a real back down onto a fraction. So the crew reverted the swap and logged the real lesson: before those creation and annihilation tools can cross to the completed space, you must first certify that each one only ever stretches its input by a bounded amount — a separate, harder proof that is the true gate.
+Analogy confidence: 80/100

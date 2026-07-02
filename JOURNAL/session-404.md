@@ -105,10 +105,8 @@ upstream waits.
   Mathematics Institute Millennium Problem statement.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+No bricks were laid this session — it was a day spent drawing up itemized work orders. Picture a general contractor who, instead of pouring concrete, sits down and writes detailed build specs for six outstanding jobs: each job is an IOU the project took on (an assumption it uses now but has promised to justify from scratch later), and for every one the contractor names exactly which new blueprints to draft, how many bricks each will cost, and where it slots into the overall construction schedule. Two of the six get flagged as multi-year megaprojects rather than a weekend's work (the giant undecidability paper and the Clay-Prize Yang-Mills job). The ledger of what's owed becomes more honest and precise — the debt is itemized rather than repaid.
+Analogy confidence: 87/100
 
 ## Open questions
 

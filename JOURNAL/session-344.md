@@ -230,10 +230,8 @@ worked with `T` directly without leaving the matrix-as-LinearMap world.
 same equation rather than forcing the bridge.**
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture walking a full loop around the rim of a bowl, and at every spot on the rim a dial reads how much the surface pushes back in that direction; the lowest reading anywhere on the loop is the smallest eigenvalue. This session proved that if you gently reshape the bowl (nudge the matrix entries), that lowest reading also shifts only gently, never dropping in a sudden jump. The one subtlety they had to handle: the scaled dial jams at the exact center of the bowl (a 0/0 divide-by-nothing), so they read the raw un-scaled push instead, which stays smooth everywhere, and only compared the two versions out on the rim where they agree.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 

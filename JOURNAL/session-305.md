@@ -87,10 +87,8 @@ bailing — the memory rule's new shape permits it.
 - `d2cbcb0f` session 305: revise loop-stop memory rule + update arc retrospective
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session rewrote the workshop's closing-time rule. The old rule said keep working until the fuel gauge reads 85 percent empty; the new one distinguishes three ways a shift can end — quitting mid-task out of tiredness (banned), puttering with busywork just to run out the clock (banned), and cleanly clocking out once the real job is done and the tools are put away (allowed). The session then applied its own new rule: it clocked out early, at about 60 percent of the tank, because its one genuine task — updating the shop's logbook of past lessons — was finished and inventing extra chores would only be padding.
+Analogy confidence: 84/100
 
 ## What should happen next
 

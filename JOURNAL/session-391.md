@@ -130,10 +130,8 @@ discharge pattern compose without friction.
   J. Phys. A **50**, 453001. arXiv:1705.08023.
 
 ## In plain language
-In everyday terms: erasing one bit of information costs at least kT·ln2 of heat. (Auto-drafted from this journal’s measurement content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a music box built from a fixed lump of matter. How fast its cylinder can spin — its operations per second — is capped only by how much energy is wound into the spring, while how many separate pins it can hold — its memory in bits — is capped by how big the box is. Seth Lloyd's limits, formalized here, say a 1 kg box tops out near 5x10^50 turns per second; crush that same box down into a black hole and the spring still drives it just as fast, but the pins get squeezed almost on top of each other, so the storage collapses (from ~10^31 pins to ~10^16). Real computers — a 2003 desktop, a 2025 laptop chip — are ever-faster music boxes still trillions of times short of that ultimate cylinder, and the session also pins down the shortest possible time any single pin can take to flip.
+Analogy confidence: 78/100
 
 ## Open questions
 

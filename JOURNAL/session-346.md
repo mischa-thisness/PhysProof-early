@@ -206,10 +206,8 @@ The campaign produced 12+ retirement plan docs in `.planning/`:
    separation** (iters 18-20).
 
 ## In plain language
-In everyday terms: prefix-free codes obey Kraft's inequality — code lengths must leave room. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the library keeping a ledger of IOUs — facts it borrows on faith instead of proving outright. Over twenty passes this session worked down that ledger, genuinely paying off five of them (each borrowed promise turned into a proved, self-standing fact) and re-lettering a dozen more into tidy labeled slots that will be easier to settle later. The pivotal moment was catching a counterfeit payment: one worker tried to clear a debt with a slip that merely said 'this thing equals itself' — a hollow note that hid the debt instead of settling it — and a supervisor spotted it by reading the fine print and tore it up.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

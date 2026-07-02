@@ -103,10 +103,8 @@ Calibration: rated MEDIUM, actually EASY — MEDIUM target completed in EASY tim
     (used to derive `f₁ + g₂ = g₁ + f₂` from `f₁ - f₂ = g₁ - g₂`).
 
 ## In plain language
-In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture any rolling landscape measured against sea level. This session builds two companion maps: a 'hills' map that keeps the ground wherever it rises above sea level and flattens everything else to zero, and a 'depths' map that records how far the ground dips below sea level as a positive depth, flattening the dry land to zero — and it proves that subtracting the depths map from the hills map rebuilds the original landscape exactly. It also proves a bookkeeping fact: if you appraise a landscape's worth as its hills-worth minus its depths-worth, you get the same number no matter which valid pair of above-and-below shapes you chose, as long as those two pieces subtract back to the same landscape.
+Analogy confidence: 82/100
 
 ## Open questions
 

@@ -81,10 +81,8 @@ The build queue is now connected to the briefing's regime detection.
   - `Mathlib.MeasureTheory.VectorMeasure.Decomposition.Hahn`.
 
 ## In plain language
-In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a machine that, handed any continuous height-map draped over a region, returns a single score. The signed Riesz theorem this file sets up promises that every such well-behaved (bounded, linear) scoring machine is secretly doing one simple thing: at each spot it multiplies the map's height by a fixed local weight and adds up the results — where that weight is a ledger of credits (positive) in some places and debits (negative) in others spread across the terrain, i.e. a signed measure. This session drew the blueprint rather than the finished proof: it wrote the exact statement plus a step-by-step plan to sort that ledger into a pure-credit pile and a pure-debit pile (the Hahn–Jordan split), tally each with the already-proven positive-only rule, then subtract.
+Analogy confidence: 82/100
 
 ## Open questions
 

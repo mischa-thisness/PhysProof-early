@@ -120,10 +120,8 @@ Calibration: easier than predicted.
     finalize the algebraic rearrangement.
 
 ## In plain language
-In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture sorting a bank statement into two piles — money-in and money-out — and running a meter over each pile to tally its size. This session proved that if you multiply every entry by the same factor, the meter's overall total scales by exactly that factor. The delicate case is a negative factor: flipping every credit into a debit and every debit into a credit makes the two piles trade places, yet because the meter treats the piles symmetrically, the tally still scales cleanly by the size of the factor with the minus sign carried through — the pile-swap under negation is the whole trick.
+Analogy confidence: 80/100
 
 ## Open questions
 

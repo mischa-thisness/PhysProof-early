@@ -216,10 +216,8 @@ explicit unitary construction, Schur orthogonality) are absent from v4.30.
   as the type was right.
 
 ## In plain language
-In everyday terms: prefix-free codes obey Kraft's inequality — code lengths must leave room. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session cooked up almost no new results; it fixed three recipes whose written instructions had drifted from what the dish actually needs. One recipe said 'add some flour' when the cake only works with a precisely weighed amount, so anyone's guess counted as following it — tightening the wording to demand the exact measure made the recipe bake correctly on its own (the Kraft coding bound, which then proved outright). Another promised only that 'the cake will have a number of layers,' which is true of any cake and so promises nothing, and was rewritten to name the specific layer count you must actually hit (an eigenvalue that genuinely exists, not just a renaming). The third called for an ingredient no shop stocks, so rather than pretend it was on the shelf the cookbook honestly stamps it 'special-order, supplier cited' — an openly named borrowed assumption instead of a hidden gap.
+Analogy confidence: 77/100
 
 ## How this connects to the mass gap
 

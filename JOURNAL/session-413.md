@@ -129,10 +129,8 @@ needed explicit `exact h_fx_nn`). Iter-14 had two `show` →
     `abs_le.mpr` (the bridge from `|x| ≤ M` to two-sided bounds).
 
 ## In plain language
-In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of the original functional as a bank statement that folds deposits and withdrawals into one net figure. This session builds the deposits-only tally — the largest running credit you can squeeze out of any shape of activity — and certifies three things about it: it can never balloon past roughly twice the account's overall sensitivity times the size of what you feed it (boundedness), it adds up honestly, so the deposits of two activities combined equal the deposits of the combined activity (a certified linear adder), and it never reports a negative total when every entry you hand it is itself an inflow (positivity). Those three checks turn the deposits column into a genuine, well-behaved meter — the first half of cleanly splitting a signed account into its separate plus and minus parts.
+Analogy confidence: 80/100
 
 ## Open questions
 

@@ -220,10 +220,8 @@ That's a Mathlib-version cadence, not a per-session cadence — the same
 pattern heartbeat 117 named.
 
 ## In plain language
-In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of the whole proof as a building held up by a set of borrowed support props — the axioms, things trusted rather than built up brick by brick from the ground. This session took inventory of those props: two turned out to be holding up nothing at all, so they were pulled (dropping the prop count from 130 to 128) without making the building one bit sturdier, because nobody was leaning on them. A four-person crew then tried to swap four genuinely load-bearing props for permanent brick columns (real proofs), but found the bricks they needed haven't been manufactured yet by the supplier upstream, so they carefully labelled exactly which brick is missing and left the props standing.
+Analogy confidence: 84/100
 
 ## What should happen next
 

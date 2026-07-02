@@ -155,7 +155,5 @@ the convergence point on the right showing the final equality
 forward to Step C.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture approximating the curve y = x² by driving a row of evenly spaced pegs into a board and stretching straight lines between neighboring pegs — a connect-the-dots outline that hugs the parabola. Now picture a little machine wired up from a fixed panel of switches (the four weight tables of a ReLU neural net). This session proves that when the switches are set exactly as specified, the machine traces the identical connect-the-dots outline, peg for peg. Most of the labor is a decoding step: the switch panel stores its settings in a scrambled slot order, so three helper lemmas first read off which peg and which of its two ramp units each numbered slot actually controls before the machine's output and the outline can be shown equal.
+Analogy confidence: 80/100

@@ -246,10 +246,8 @@ pool's effective attackable rate is ~25 %, not 100 %. This is data
 for future briefing prioritisation.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session builds a bell-shaped cloud of probability (a Gaussian) sitting in a many-directioned space, pinned down by its center point and by how it stretches and tilts along each direction. The catch: the off-the-shelf cloud-builder only accepts that stretch-and-tilt shape written out as a spreadsheet grid of numbers, but here it arrives as an abstract stretching machine. The work is laying down a set of perpendicular measuring rulers (an orthonormal basis), reading the machine's stretch along each pair of rulers to fill in the spreadsheet, building the cloud from that grid, and then confirming the cloud's numerical fingerprint (its characteristic function) matches the expected closed-form formula — the same rulers get read once to build and once to check.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

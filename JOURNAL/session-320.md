@@ -182,7 +182,5 @@ larger than they were for the simpler step-2 case.
 - Session 320 heartbeat 100 (this hour) — the lift landing.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a quantum state as a bin of identical marbles: one machine drops an extra marble in (the creation operator), another scoops one out (annihilation). This session pinned down an exact weighing rule tying the three together — the squared weight of the bin after a marble is added equals the weight of the marble you dropped in times the bin's weight, plus the squared weight of the bin after a marble is scooped out. The harder feat was the 'lift': the rule was first checked only on tidy single-tower bins, then a domino-style induction carried it to every bin no matter how the marbles were mixed together — the load-bearing step toward proving the adding-machine can never blow a bin's weight up without bound.
+Analogy confidence: 74/100

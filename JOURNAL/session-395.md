@@ -65,10 +65,8 @@ watchdog and surfaces it. Catching it within the autonomous loop closes
 that gap.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a company whose official headcount just changed, and that number is printed in the annual report, the lobby plaque, and the About-us page. An automated checker walked the building and flagged eight spots still showing the old figures, and this session simply went around correcting each one so every document tells the same story. No new product was built and no new math was proved here — it was pure bookkeeping, quoting the counts from the previous session's real work accurately everywhere they appear.
+Analogy confidence: 86/100
 
 ## How this connects to the mass gap
 

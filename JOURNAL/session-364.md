@@ -100,7 +100,5 @@ shown side-by-side. The pattern visually generalizes — with K
 subintervals, each a quadratic factored at the boundaries.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracing a curved skate ramp (the parabola x-squared) with just a couple of straight boards laid end to end. Each board touches the curve at its ends but sags away from it in between, and the gap is always widest right in the middle of the span, like a straight string pulled across a shallow bowl. This session proves that with two boards the worst gap never exceeds one-sixteenth of the ramp's size: at any point the gap equals the distance to one board-end times the distance to the other, and that product peaks exactly when you're halfway between them (equal distances give the largest product).
+Analogy confidence: 83/100

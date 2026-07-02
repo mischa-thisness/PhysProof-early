@@ -91,10 +91,8 @@ attempts.
 - This session 366-373: 9 sorry-free lemmas, ~140 LOC.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a cash register that prints a receipt tape, spitting out one line item at a time as a loop runs. This session doesn't add up the total yet — it just proves that the machine-printed tape holds exactly the same entries as a tidy spreadsheet column, where each amount sits in its own numbered row (row 1, 2, 3, up to 2^K - 1). Copying the raw tape into that clean numbered column is the whole job here, so the next step can add everything up with ordinary column arithmetic (and confirm it comes to exactly one whole) instead of wrestling with the printer's tape.
+Analogy confidence: 79/100
 
 ## What should happen next
 

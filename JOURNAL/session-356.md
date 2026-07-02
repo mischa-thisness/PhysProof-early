@@ -75,10 +75,8 @@ No Lean formalization this session — but the audit *did* surface something abo
 - The dashboard sidebar was always fighting the third party. The CSS hack `filter: invert(0.92) hue-rotate(180deg)` was the residue of that fight — it was *forcing* the iframe to look right. A "quick fix" would extend the fight; the right answer was to stop fighting (pull data via API token, render natively). Pattern: when an integration has a load-bearing visual hack, the integration itself is probably wrong.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Two housekeeping jobs, no math this session. First, it rewrote the project's rulebook from warning signs into instructions — swapping "DON'T leave the tools out" for "return each tool to its place," the same rule but now pointing you at the task instead of the hazard (even the strictest rule, "never fake a proof," became the plainly-stated commitment "honesty is non-negotiable"). Second, it tore out a warped, fogged-up window that had been fighting to display a neighbor's bulletin board and installed a clean pane built to fit, so the 124 sticky-notes the user had pinned across the project's pages finally show up instead of a blank frame.
+Analogy confidence: 88/100
 
 ## How this connects to the mass gap
 

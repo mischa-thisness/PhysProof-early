@@ -110,7 +110,5 @@ the substrate again.
   2-layer width-blowup form of.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+To trace a curved arch (the parabola y = x²) using only straight pieces, you lay down one starting ramp and then add a series of hinges at evenly-spaced marks along it; each hinge tips the line upward by a fixed amount once you pass its mark, so the more hinges you add the more closely the resulting zig-zag of segments hugs the curve. This session built the general hinge-kit: a recipe that takes a base slope plus a list of (bend-amount, position) pairs and folds them into the bent polyline for any number of hinges at once — replacing three separately hand-built fixed-size versions with one formula indexed by how fine you want the mesh. A quick check confirmed that with no interior hinges the recipe just returns the plain starting ramp. (Each hinge is one ReLU term; the base ramp is the leading slope; the evenly-spaced marks are the knots j/2^k.)
+Analogy confidence: 85/100

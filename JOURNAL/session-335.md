@@ -201,10 +201,8 @@ values change between runs, the fixture text changes too — exactly
 the desired behavior.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a warehouse where every printed shelf label has to match the master inventory sheet. Until now the auditor only cross-checked a few grand totals; this session taught it to also verify the per-aisle subtotals (how many items sit at each shelf level) and a running average across the whole floor. It also added a 'close enough' rule for the average, so a label reading 'about 2.35' isn't flagged when the sheet actually says 2.34 (honest rounding), while a real mismatch like 2.55 still trips the alarm.
+Analogy confidence: 82/100
 
 ## Reference
 

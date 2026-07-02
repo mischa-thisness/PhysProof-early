@@ -117,10 +117,8 @@ template is becoming a stable reusable piece — candidate for further
 abstraction (e.g. a `Yarotsky.threshold_bound` lemma family).
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracing a smooth bowl-shaped curve — the parabola y = x² — by hammering evenly spaced nails along the floor and pulling taut strings from nail to nail, so the zig-zag of straight strings mimics the curve (a connect-the-dots sketch). Each string segment tilts a little more than the last, and this session adds up every one of those tilts running left to right up to the second-to-last nail, then shows the running total lands exactly on the true curve's height at that nail. Earlier sessions had already checked the two far ends; this one pins the nail just inside the right edge, and proves it for any fineness of nail-spacing rather than one fixed grid.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 

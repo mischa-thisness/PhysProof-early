@@ -85,10 +85,8 @@ partials: `reluMLP_apply_1d_1d`. Three commits in iter 3.
   produce.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a mailroom that auto-sorts parcels into bins by scanning the label. One overly broad rule dumped every parcel whose label started with a certain word straight into the "no return address, probably junk" bin — but this particular parcel actually carried a real return address (a citation to a known reference book). The session moved that parcel into the proper "legitimate order, awaiting supplier" bin and rewrote the sorting rule to read the actual address list instead of guessing from the label prefix. As a bonus, it took a fiddly paragraph of assembly instructions that three earlier kits had each copied out by hand and printed it once on a reusable instruction card, so future kits just point to the card.
+Analogy confidence: 85/100
 
 ## What should happen next
 

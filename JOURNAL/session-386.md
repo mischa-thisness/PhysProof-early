@@ -125,10 +125,8 @@ Two near-cascade points that resolved cleanly:
   j ∈ {0, 1} via the `j ≤ 2^0 = 1` bound.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture sketching the smooth parabola y = x-squared using only straight segments strung between pegs spaced along a ruler. This session proves that if you place the pegs at evenly-spaced marks and keep doubling their number round after round by a fixed halving rule, every single peg lands exactly on the true parabola: the jagged straight-segment sketch kisses the smooth curve with zero error at each mark, even though between marks it just chords straight across the gap. The proof verifies this peg by peg, doubling the number of marks each round.
+Analogy confidence: 80/100
 
 ## Open questions
 

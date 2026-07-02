@@ -98,10 +98,8 @@ audit itself (17 min). Calibration on target.
   space. *Annals of Mathematics*, 33(3), 643-648.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a workshop wall pinned with IOU slips, each one a promise to eventually build a machine part the shop is currently using on borrowed faith. This session built no machinery at all; it rewrote five of the slips so that instead of reading 'I'll settle this when the hardware store finally stocks the part,' each now names the exact workbench where the part will be milled in-house and a rough tally of hours it will take. The stack of promises is exactly as tall as before, but five of them went from wishful to costed-and-addressed.
+Analogy confidence: 84/100
 
 ## Open questions
 

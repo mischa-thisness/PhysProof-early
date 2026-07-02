@@ -124,10 +124,8 @@ once the shape was right.
   the m=1 case in the right form.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracing a smooth parabola arch by hammering pins into it and stretching taut straight strings between the pins, so the chain of straight strings hugs the curve. This session checks the very coarsest sketch of that curve — the one-fold approximation — and proves it is exactly two straight segments: a gentle rise of slope 1/2 up to the halfway pin, then a steeper slope 3/2 on to the end. It also proves both segments touch the true parabola exactly at the three pins (heights 0, 1/4, 1). It is the base case confirming the string-and-pins recipe reproduces the curve's known heights before scaling up to finer, many-folded sketches.
+Analogy confidence: 80/100
 
 ## Open questions
 

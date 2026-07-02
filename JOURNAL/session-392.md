@@ -253,7 +253,5 @@ headline alone).
 - Yarotsky 2017 reference: section docstring of `relu_squaring_of_yarotsky`.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tracing a smooth stone archway (the parabola x-squared) with a chain of tiny straight sticks laid end to end. Two workshops built that chain by completely different methods: one by folding a strip in half again and again to stamp out ever-finer zigzag teeth, the other by piling up a stack of plain straight ramps. This session proves that on every little segment the two chains land in exactly the same place, so they are secretly the same object. And because each doubling of the sticks quarters the gap between the zigzag and the true arch, adding more of them (a wider neural network) pins the parabola down to within a guaranteed, shrinking error.
+Analogy confidence: 88/100

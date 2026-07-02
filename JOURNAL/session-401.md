@@ -82,10 +82,8 @@ TRIVIAL (survey, no proof attempts). ~30k tokens.
 None. Pure axiom-landscape audit.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session is like going through a filing cabinet of 133 IOUs — each one a fact the library currently takes on faith instead of proving — and sorting every slip into labeled folders by the reason it can't be paid off yet: this batch needs a part that hasn't been built, that batch is a permanent keepsake you're meant never to cash, another is waiting on a delivery from an outside supplier. After sorting all of them, the auditor confirms not a single IOU can be settled today, so the real product is the labeling itself — turning a slow rummage into a quick lookup the next time one of these becomes payable. It also double-checks that an earlier lucky payoff was a genuine one-off, not the first of a common type.
+Analogy confidence: 85/100
 
 ## Open questions
 

@@ -177,10 +177,8 @@ fix took ~2 min once the pattern issue was visible.
   which is partial. Honest stop: did NOT attempt the full bridge.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture approximating the parabola y = x-squared by stacking a pile of hinged ramps, each of which lies dead flat until you pass its kink point and then tilts by a fixed amount. This session proved that between any two neighboring kink points, every ramp in the pile is either already fully tilted or still completely flat -- none of them bends in the middle of that stretch -- so the stacked total is a perfectly straight segment there, like connecting marked fence posts with a taut ruler. It also checked that the ramp-sum lands exactly on the true parabola at each post; straight-between-posts plus lands-on-every-post is one of the two matching halves needed to show that two such dot-to-dot drawings hitting the same posts must be the identical picture.
+Analogy confidence: 82/100
 
 ## Open questions
 

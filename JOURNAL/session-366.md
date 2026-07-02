@@ -77,10 +77,8 @@ instance of this pattern.
 - Build: clean (8529 jobs).
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session builds a bumpy stand-in for the smooth parabola y = x-squared by laying down a row of hinged ramps (ReLU units), each of which lies flat on the floor until you walk past its own hinge point and only then tilts up to add height. The lemma proves that right at the starting line (x = 0) every hinge still sits ahead of you, so all the ramps are flat and the total height is exactly zero — the piecewise stand-in touches the ground at the origin precisely where the true parabola starts. It nails down the leftmost pin of the folding contraption so the rest of the ramp ladder can be pinned to the real curve.
+Analogy confidence: 88/100
 
 ## What should happen next
 

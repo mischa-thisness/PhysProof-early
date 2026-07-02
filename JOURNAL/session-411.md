@@ -111,10 +111,8 @@ reduce to mechanical glue.
     `posPart_sub_negPart`, `posPart_nonneg`, `negPart_nonneg`).
 
 ## In plain language
-In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine an appraiser who only knows how to put a price on things of positive worth — assets. To let him handle a mixed ledger that also carries debts, you write every entry as what's owed to you minus what you owe, price the credit pile and the debit pile separately, and subtract. This session builds exactly that extension and proves that merging two ledgers is consistent: the appraised total of the combined book equals the sum of the two separate appraisals — even though merging lets some credits and debits cancel, because any way of splitting a balance into credit-minus-debit lands on the same appraised value.
+Analogy confidence: 80/100
 
 ## Open questions
 

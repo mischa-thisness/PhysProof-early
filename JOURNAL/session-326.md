@@ -184,10 +184,8 @@ formalization insights. But two meta-observations worth recording:
    an analogous boundary at the `Agent` tool level.
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture an office assistant whose job is to phone a colleague each day to dictate a fresh summary of the day's work. When the assistant happens to be working inside a locked building, the security desk blocks every outgoing call as a suspicious loop — so for ten days straight it dialed, sat on hold for three minutes, got hung up on, and scrawled 'call failed' in the complaint book, all while quietly handing visitors yesterday's summary anyway. This session taught it one new habit: before dialing, glance at the door sign to check whether you're inside the locked building; if you are, skip the doomed call, hand over the last good summary stamped 'reheated, not fresh,' and leave the complaint book untouched.
+Analogy confidence: 87/100
 
 ## How this connects to the mass gap
 

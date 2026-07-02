@@ -63,9 +63,9 @@ No sorrys proved this session.
 
 
 ## In plain language
-Picture a factory's automatic night-shift logbook whose pen jammed: it scribbled the same complaint line over and over, smeared ink across the page where diagrams should be, and stamped the wrong shift number at the top. You can still tell three finished parts were dropped into the bin that night, but the written account of how they were made is unreadable — the page is kept in the binder only so the page numbers stay in order. This journal is exactly that jammed log, produced by a broken auto-writer and preserved for numbering continuity rather than for its content.
-Analogy confidence: 33/100
-Breaks down where: The session's actual three proofs were never recorded here, so no metaphor can capture the mathematics; this pictures only the corrupt logbook artifact, not any real result.
+Think of an office photocopier left to auto-print the night's work summary: a paper jam made it spit out the same "page below standard" warning line over and over, streak toner across the boxes where the charts should have been, and print the wrong job number at the top. The real work went fine that night — three finished pieces genuinely got made and filed (the proof count ticked 719 to 722) — but this particular printout is unreadable, so it stays in the folder only to keep the page numbers in order. The true record lives in the raw activity log and the git history, not on this smudged sheet.
+Analogy confidence: 45/100
+Breaks down where: The metaphor faithfully captures the corrupt-printout artifact but cannot convey the session's actual three proofs, which were never recorded in this file.
 
 ## How this connects to the mass gap
 

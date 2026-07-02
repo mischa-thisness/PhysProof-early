@@ -158,10 +158,8 @@ Lean projects benefit. Worth surfacing to Mischa as a strategic
 decision.
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a ruler marked only at fractions: you can creep closer and closer to a spot like the square root of two, but there is a pinprick gap exactly where it should sit, because the fraction-marks never quite land there. This session tried to prove that the project's particle-counting space has no such gaps, but it does — it was built out of those bare marks (an algebraic construction) instead of the gap-filled version the textbook actually uses, so the claim is false unless you rebuild the space to pour the missing limit-points back in. Two separate crews were sent in with different tools to patch it, and both got stuck at the same crumbling ledge — which is how you learn the ledge is bedrock, not a wrong turn.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 

@@ -114,10 +114,8 @@ same pace as the cone construction phase did.
     `Measure.toSignedMeasure`, signed-measure subtraction.
 
 ## In plain language
-In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a rule that reads any smooth landscape laid over a region and hands back a single number. This session does the accountant's work of turning that rule into an actual map of stuff sitting on the terrain: it first fits an adapter so the rule will accept the exact shape a standard measuring tool demands (functions that fade to zero outside a bounded patch), then runs that tool twice to build two separate ledgers — a deposits pile and a withdrawals pile, each assigning a definite nonnegative amount to every sub-region — and finally subtracts the withdrawals map from the deposits map to get one net ledger that can read positive over some places and negative over others.
+Analogy confidence: 80/100
 
 ## Open questions
 
