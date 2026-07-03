@@ -30,10 +30,8 @@ Neumann series proof nearly complete. R_w = (1-S)⁻¹∘R₀ constructed. Surje
 - Tokens: 282 → 266 (-16)
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a machine you can run in reverse (invert) at one setting of a dial. The headline result proves that this reversibility doesn't sit on a knife's edge: nudge the dial a little and the machine is still reversible, so the region of good settings is an open cushion with no sharp boundary. The proof builds the reversed machine for a nudged setting by taking the one you already have and stacking a series of ever-smaller correction pieces that add up to the exact undo (a Neumann series). Two side tasks running in parallel separately certify that three rotation-generators are perfectly anti-symmetric and balanced (sum-to-zero along the diagonal), and that a quantum measurement always reads out an ordinary real number.
+Analogy confidence: 74/100
 
 ## What should happen next
 1. Fill resolventSet_isOpen remaining sorrys

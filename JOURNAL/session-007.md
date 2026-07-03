@@ -16,7 +16,5 @@
 (no session log was recorded)
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This entry is a blank, pre-numbered page in a bound lab notebook. Someone penciled a heading at the top — roughly, 'show that a certain stretch-and-map operation can always be reversed in a controlled way' — but then hit a five-day jam and never wrote anything underneath it, so the real write-up ended up a couple of pages later. The page is kept only so the surrounding page numbers stay in order.
+Analogy confidence: 82/100

@@ -24,7 +24,5 @@
 - Tokens: 289 (was 293)
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture feeding a whole rack of candidate tuning values into a machine and asking just two yes/no questions about each one: does the machine crush some nonzero input all the way down to nothing, and can its outputs reach essentially every target? Those two answers file every value into exactly one of three labeled drawers — eigenvalue, continuous, or residual — with nothing left over and nothing sitting in two drawers at once (spectrum_eq_union). The session also nailed down a bookkeeping rule for the machine's undo operation: undoing it at setting z versus setting w always differs by one predictable correction term, and a flipped sign in that rule got caught and fixed (resolvent_identity).
+Analogy confidence: 78/100

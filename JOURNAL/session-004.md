@@ -44,10 +44,8 @@ Prove `adjoint_isClosed`, `IsSelfAdjoint.isClosed`, and `IsSymmetric.norm_shiftB
 - `IsSymmetric.norm_shiftByScalar_le`: **in progress** (compiled through Step 3, Step 4 needs `RCLike.abs_im_le_norm` fix)
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of an operator's adjoint as a rulebook that certifies which input-output pairs count as legitimate. A pair is admitted only if it clears a balance check for every possible test vector: two smoothly-varying gauges must read exactly equal, and each such check carves out a region that keeps its own boundary. Since a legitimate pair has to pass all the checks at once, the set of legitimate pairs is the overlap of these boundary-keeping regions, so it keeps its edges too: any converging run of legitimate pairs lands on another legitimate pair. That no-frayed-edges property is exactly what it means for the adjoint to be a closed operator, and a self-adjoint operator inherits it because its own ledger of pairs coincides with its adjoint's.
+Analogy confidence: 81/100
 
 ## What should happen next
 

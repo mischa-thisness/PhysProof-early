@@ -27,10 +27,8 @@ Prove `adjoint.toFun` to unblock spectral theory critical path.
 - `adjoint.domain_dense`: still sorry (hard — needs closability theory)
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The adjoint of an operator is never described directly; instead you only know its readings on a balance scale — how the mystery vector weighs against every reference weight (the inner products). This session defined the adjoint by simply reaching into the pantry and naming the one object whose weighings match all those prescribed readings, which is exactly what the one-line `choose` does. The snag left open is proving that no two different objects can share every reading: to be sure the readings pin down a unique object you first need a rich enough (dense) set of reference weights to test against — a checking rule that had to be built by hand because it wasn't on Mathlib's shelf.
+Analogy confidence: 78/100
 
 ## What should happen next
 1. **Prove helper lemma**: `eq_of_inner_eq_on_dense` — if inner(z,x) = inner(w,x) for all x in a dense submodule, then z = w. Proof: inner(z-w, x) = 0 on dense set → z-w ∈ (dense set)⊥ = {0} → z = w.

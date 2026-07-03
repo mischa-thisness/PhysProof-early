@@ -60,10 +60,8 @@ Dashboard full-journal sync + prove norm_shiftByScalar_le + advance spectrum_rea
 - Net: 315 → 313 open sorrys (3 resolved, 2 new internal sorrys in spectrum_real)
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+A self-adjoint operator is like a perfectly balanced pan scale: weigh anything with it and you get an honest reading with no phantom sideways lean of its own. This session nails down the guardrail that keeps such a scale honest — if you deliberately add a fixed sideways twist to the mechanism (a complex offset with a nonzero imaginary part), the scale can never settle back to a true zero; there is always a leftover deflection at least as large as the twist you added. Because that leftover can never disappear, the twisted scale is always reversible (invertible), and that is exactly the machinery showing an honest scale's real readings all lie flat along the ordinary number line, never drifting off into imaginary territory.
+Analogy confidence: 82/100
 
 ## What should happen next
 1. **Close spectrum_real**: Prove surjectivity (closed range from T closed + bounded below) and construct bounded inverse (`LinearMap.mkContinuous`).

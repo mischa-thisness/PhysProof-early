@@ -28,10 +28,8 @@ Proved all 11 `AddCommGroup Dimension` instance fields. `Dimension` is a 7-field
 - `AddCommGroup Dimension` instance (Units.lean:75-89): 11 sorrys → 0 (all `add_assoc`, `zero_add`, `add_zero`, `add_comm`, `neg_add_cancel`, `nsmul_zero`, `nsmul_succ`, `sub_eq_add_neg`, `zsmul_zero'`, `zsmul_succ'`, `zsmul_neg'`)
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Every physical unit can be written as a row of seven little dials — one each for length, mass, time, electric current, temperature, amount, and brightness — with each dial set to a whole-number exponent (so a speed reads +1 on the length dial and -1 on the time dial). Combining two units just adds the dials slot by slot. This session checks all the bookkeeping laws for that row of dials: the order you combine tags in doesn't matter, a blank tag changes nothing, and every tag has an exact opposite that cancels it back to blank. The fiddly part was the ledger's proof that the arithmetic came out right even when a dial's count was written in an awkward negative form, which had to be rewritten into its plain form before the numbers would line up.
+Analogy confidence: 88/100
 
 ## What should happen next
 1. Continue spectral proofs: `spectrum_eq_union`, `resolvent_identity`, `resolventSet_isOpen`

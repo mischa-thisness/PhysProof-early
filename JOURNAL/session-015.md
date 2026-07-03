@@ -41,10 +41,8 @@ Total: 169 -> 158 open, 2 -> 13 done
 - Typeclass diamond fix: when `[NormedAddCommGroup gAlg]` and `[LieRing gAlg]` conflict, replace the `LieRing` with an explicit function parameter. This keeps `NormedAddCommGroup` as the sole source of `+`, `-`, `neg` operations, and the Lie bracket becomes a plain function. For concrete types (like `ℝ`), pass `⁅·, ·⁆` from the `LieRing` instance; for proofs, pass axioms (like `bracket_skew`) as explicit hypotheses.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was a tidy-up session that filled in blank entries on the library's reference sheet. It pinned the fundamental physical constants to the value 1 by choosing 'natural units' — like relabeling your ruler and clock so one chosen length and one chosen tick each read exactly 'one', which makes the arithmetic trivial and lets you confirm at a glance that each entry sits above zero. It also wrote out two small lookup gadgets: a sign-scorer that returns +1, -1, or 0 depending on whether four index labels are in even order, odd order, or contain a repeat (like flagging whether a four-item list is a clean shuffle or has a duplicate), and a rule that reads the three magnetic-field numbers straight out of fixed slots in a table. Finally it untangled a bookkeeping clash where two rulebooks each insisted on their own definition of 'minus' for the same objects, resolved by letting one rulebook own the arithmetic and handing the other operation in by hand.
+Analogy confidence: 72/100
 
 ## What should happen next
 1. Target Semigroup.lean generator definition's inner sorrys (zero_mem', the 0 <= t subtype proof)

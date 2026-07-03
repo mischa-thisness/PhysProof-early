@@ -15,7 +15,5 @@
 (no record)
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Like a single missing page in an otherwise intact ship's logbook: the dated entries on either side are complete, so we know a day passed between them, but the page for that day itself is blank. A librarian later slipped a labeled marker into the gap, not to record what happened, but simply to keep the page numbers running in order.
+Analogy confidence: 70/100

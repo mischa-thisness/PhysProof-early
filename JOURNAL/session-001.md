@@ -50,10 +50,8 @@ Bootstrap the full PhysProof project skeleton (Phase 0) and prove initial sorry'
 - Total: 322 open, 3 done
 
 ## In plain language
-In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session was like framing out an entire house in one day: three work crews raised the walls of 35 empty rooms (the skeleton Lean files), each room holding a sticky-note placeholder (a `sorry`) where the finished proof will eventually go. Only three small rooms actually got furnished and signed off this day — two facts about how a spacetime measuring-ruler behaves (it reads the same read backwards as forwards, and applying it twice undoes itself) and one about closed sets. Crucially, some rooms cannot be finished until the one beneath them is built first: the plumbing for the 'adjoint' has to be laid before the 'self-adjoint' and 'spectral' rooms stacked above it can be completed, which is why most of the house was left framed but empty.
+Analogy confidence: 80/100
 
 ## What should happen next
 1. **Prove `adjoint.toFun`** — define T*y via Riesz representation. This unblocks `IsSelfAdjoint.isSymmetric`, `IsSelfAdjoint.isClosed`, and all downstream spectral theory.

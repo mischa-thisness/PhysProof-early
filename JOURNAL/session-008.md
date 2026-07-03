@@ -16,7 +16,5 @@
 (no session log was recorded)
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a meeting-minutes binder where one page holds only the printed date and yesterday's agenda item photocopied at the top, with the notes area left completely blank because the meeting stalled and nobody wrote anything down. The page stays in the binder purely so the numbering runs unbroken, while the discussion it was meant to capture actually got written up two meetings later. This entry is exactly that empty placeholder page: the goal line is copied from the previous session and no work was recorded here.
+Analogy confidence: 88/100

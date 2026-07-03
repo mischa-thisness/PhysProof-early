@@ -77,10 +77,8 @@ Total: 159 → 142 open, 1 → 18 done
 - `Function.update f i a` is useful for modifying a single index of a `Fin n → α` function.
 
 ## In plain language
-In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a big reference binder with 17 entries left blank, but each blank pre-labeled with the exact kind of thing that must go there: this one wants a formula, that one a set of points in space, another a lookup grid. This session went slot by slot and wrote a concrete entry into each blank that fit its label -- a coordinate rule for a spinning symmetry, a diamond-shaped region for a cause-and-effect neighborhood, a mirror-flip for reversing time. A couple of slots rejected the obvious entry because it was the wrong size to fit the labeled hole, so a same-kind entry of the correct size was swapped in instead.
+Analogy confidence: 80/100
 
 ## What should happen next
 1. Target the Semigroup.lean `generator` inner sorrys (zero_mem', add_mem', smul_mem')

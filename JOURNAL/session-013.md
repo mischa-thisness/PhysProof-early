@@ -30,10 +30,8 @@ All three priorities from session 012: (1) `resolventSet_isOpen`, (2) mechanical
 - Tokens: 288 → 282
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session tightened proof machinery in three separate corners. First, matrix symmetry groups (think of the set of allowed rotations of a perfectly symmetric object) were shown to be self-contained: combine two allowed rotations and you still land on an allowed one, and because the object has only finitely many parts, a move that undoes another from one side automatically undoes it from the other, so you never have to check both directions. Second, the collection of dial settings at which an operator can be inverted was shown to have breathing room around every good setting: if you can solve the system at one setting, you can still solve it at nearby settings by adding an endless series of ever-shrinking correction terms, like a fading echo whose pieces sum to one finite fix. Third, the region where a companion operator is defined was shown to fill its space so completely that no gaps are left over.
+Analogy confidence: 70/100
 
 ## What should happen next
 1. Fill `resolventSet_isOpen` algebra sorrys

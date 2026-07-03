@@ -32,10 +32,8 @@ Close `spectrum_real` (the single highest-leverage proof target, stalled session
 - Added import `Mathlib.Analysis.InnerProductSpace.Projection.Submodule` for `orthogonal_eq_bot_iff`
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+A self-adjoint operator is like a perfectly balanced two-pan scale, and this session proves such a scale can only ever settle on genuine real-number weights — never a fictional "sideways" or imaginary reading. The proof works by showing that if you nudge the target off the real number line by any amount, the mechanism can always be smoothly unwound (an inverse whose size is capped at 1 divided by how far off the line you pushed), so no off-line value can ever register. A companion result rules out blurry blind spots on the line itself: every real target is either hit exactly or approached arbitrarily closely, so the scale's reach leaves no dense gaps.
+Analogy confidence: 80/100
 
 ## Sorry status changes
 - `spectrum_real` → done (was open, 2 sorry tokens → 0)

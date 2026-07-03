@@ -48,10 +48,8 @@ Re-apply session 004 proofs (reverted by linter) and advance Phase 1B/1C.
 - Net: 316 → 315 open sorrys (scanner counts 2 resolved from Adjoint.lean)
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the operator as a curve traced through all its matched input-and-output points — its "graph." This session proves that if you fill in every missing point by taking limits of nearby ones (closing the curve), the completed curve never doubles back to send a single input to two different outputs, so it still passes the vertical-line test of a genuine function (that is "closable"), and it coincides exactly with the curve of the operator's paired partner, the adjoint. A separate pair of helpers shows that when such a symmetric operator's output is weighed against its own input on the balance, the reading always lands as a plain real number with no leftover imaginary tilt.
+Analogy confidence: 80/100
 
 ## What should happen next
 1. **Prove norm_shiftByScalar_le**: The Im computation is the only blocker. Try: after `Complex.sub_im` + `Complex.mul_im`, use `simp only [starRingEnd_apply, Complex.conj_re, Complex.conj_im, inner_self_im]` to clear conj terms and inner self im. Then for `re ⟨x,x⟩ = ‖x‖²`, try `have := @inner_self_eq_norm_sq ℂ H _ (↑x)` and `rw` or `convert`. The rest (Cauchy-Schwarz chain + divide by ‖x‖) is straightforward.

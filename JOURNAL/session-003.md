@@ -35,10 +35,8 @@ Fix dashboard live events, then prove adjoint linearity and IsSelfAdjoint.isSymm
 - `IsSelfAdjoint.isSymmetric`: **done** (was sorry)
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+An operator's adjoint is a partner shape you can never inspect head-on; you only ever learn it edge-on, through the shadows it casts onto test directions (inner products). Because those test directions form a dense set — shadows taken from every conceivable angle — two partner shapes that cast identical shadows everywhere must be literally the same object. The session uses this 'same shadows means same object' rule to show the partnering operation plays fair: the partner of two shapes superimposed equals their two partners superimposed, and the partner of a shape scaled up is just its partner scaled up. It finishes by showing that a shape which is its own partner casts perfectly matched shadows either way between any two directions.
+Analogy confidence: 73/100
 
 ## What should happen next
 1. **Prove spectrum_real** — key estimate: |Im(z)|·‖x‖ ≤ ‖(T-z)x‖ via Cauchy-Schwarz + symmetry. Then show z ∈ ρ(T) when Im(z) ≠ 0.
