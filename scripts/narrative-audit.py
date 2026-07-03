@@ -118,11 +118,21 @@ _PAST_CTX = re.compile(
     r"\b(stale|previously|formerly|outdated|no longer|used to|contrary|"
     r"claim(?:ed|ing)|retir(?:ed|es|ing)|once (?:carried|had|held)|"
     r"prior|old narrative|earlier (?:narrative|version)|was|were)\b", re.I)
+# "All N declarations carrying `sorry` are marked done / now discharged" is a
+# RESOLVED-count claim: it asserts 0 open sorrys, not N open. Mapping it to 0
+# (rather than skipping it) keeps both directions checked — a clean file reads
+# clean, while "all done" prose over a file that still carries tokens is an
+# OVERCLAIM. Anchored right after the sorry token so "N sorrys remain; work is
+# done elsewhere" cannot bind. (2026-07-03)
+_RESOLVED_POST = re.compile(
+    r"^[`'\"\)\]\s]*(?:are|is|were|was|have\s+been|has\s+been)?\s*(?:all\s+)?"
+    r"(?:now\s+|already\s+)?(?:marked\s+|being\s+)?"
+    r"(?:done|discharged|proved|proven|closed|resolved|retired)\b", re.I)
 # "axiom" is overloaded in physics/math prose: the WIGHTMAN axioms, LEAN's
 # standard axioms, the FIELD/GROUP axioms — none are local `axiom` declarations.
 _DOMAIN_WORDS = {
     "standard", "wightman", "haag", "kastler", "peano", "zfc", "euclid",
-    "kolmogorov", "osterwalder", "group", "field", "ring", "probability",
+    "kolmogorov", "osterwalder", "os", "group", "field", "ring", "probability",
     "order", "lean", "lean's", "kernel", "dirac", "eilenberg",
 }
 
@@ -131,7 +141,19 @@ def _excluded(narr: str, m: "re.Match", kind: str) -> bool:
     pre = narr[max(0, m.start() - 45):m.start()].lower()
     if _PAST_CTX.search(pre):
         return True
+    if kind == "sorry":
+        # "five are sorry-free": the count binds to DECLARATIONS, not sorrys —
+        # the sorry-status claim is the "-free" suffix (0 open), which the
+        # _SORRY_ZERO fallback then reads correctly. (2026-07-03)
+        if re.match(r"-\s*(?:free|clean)\b", narr[m.end():m.end() + 8], re.I):
+            return True
     if kind == "axiom":
+        # "rules out / checks against / locks against N axioms" — meta-tooling
+        # prose describing what a guard REJECTS, not axioms the file declares.
+        # (2026-07-03; AssertPureKernel tripped this)
+        if re.search(r"\b(rul\w*|forbid\w*|exclud\w*|check\w*|lock\w*|permit\w*|"
+                     r"allow\w*|reject\w*)\s+(?:[\w'\-]+\s+){0,3}?$", pre):
+            return True
         seg = narr[m.start():m.end()].lower()
         wb = re.search(r"(\w+'?s?)\s+axioms?\b", seg)        # word right before "axiom"
         if wb and wb.group(1) in _DOMAIN_WORDS:
@@ -144,13 +166,24 @@ def _excluded(narr: str, m: "re.Match", kind: str) -> bool:
         # a Lean `axiom` decl. (2026-06-29)
         if re.search(r"\b(satisf|obey|defin|fulfil|impos)\w*\s+(?:[\w'\-]+\s+){0,3}?$", pre):
             return True
+        # "N axioms constraining/governing/characterizing X" — axioms as the
+        # mathematical CONDITIONS a structure obeys (e.g. Rideout–Sorkin's two
+        # physical axioms), not local `axiom` declarations; a Lean-decl claim
+        # says "declares/carries/introduces N axioms". (2026-07-03)
+        if re.match(r"[`'\"*_]?\s*(?:constrain|govern|characteri[sz]|specif|"
+                    r"pin(?:ning|s)?\s+down|restrict)\w*",
+                    narr[m.end():m.end() + 30], re.I):
+            return True
     return False
 
 
 def _first_claim(regex: "re.Pattern", narr: str, kind: str) -> Optional[int]:
     for m in regex.finditer(narr):
-        if not _excluded(narr, m, kind):
-            return _num(m.group(1))
+        if _excluded(narr, m, kind):
+            continue
+        if kind == "sorry" and _RESOLVED_POST.match(narr[m.end():m.end() + 60]):
+            return 0  # "all N sorrys are done/discharged" claims 0 open
+        return _num(m.group(1))
     return None
 
 
