@@ -138,6 +138,30 @@ theorem Measurement.intervals_overlap (m₁ m₂ : Measurement)
     exact ⟨(m₁.value : ℝ) - m₁.uncertainty,
       ⟨le_refl _, by linarith⟩, ⟨le_of_lt hle, by linarith⟩⟩
 
+/-- **Overlap is exactly non-disjointness (s704).** The module's two central
+    notions — the overlap witness used by the Bell-test theorems below and the
+    `disjointFrom` predicate used by the tension detectors — are formally
+    complementary: an overlap witness exists iff the measurements are not
+    disjoint. Upgrades the prose duality (see module header) to a theorem. -/
+theorem Measurement.overlap_iff_not_disjointFrom (m₁ m₂ : Measurement) :
+    (∃ x : ℝ, x ∈ m₁.interval ∧ x ∈ m₂.interval) ↔ ¬ m₁.disjointFrom m₂ := by
+  rw [Measurement.disjointFrom, Set.not_disjoint_iff]
+
+/-- **Bound-level overlap characterization (s704).** Overlap holds exactly when
+    each measurement's lower edge is at most the other's upper edge — the
+    converse direction of `intervals_overlap` above, making the sufficient
+    condition an exact dichotomy. -/
+theorem Measurement.overlap_iff_bounds (m₁ m₂ : Measurement) :
+    (∃ x : ℝ, x ∈ m₁.interval ∧ x ∈ m₂.interval) ↔
+      ((m₁.value : ℝ) - m₁.uncertainty ≤ (m₂.value : ℝ) + m₂.uncertainty ∧
+       (m₂.value : ℝ) - m₂.uncertainty ≤ (m₁.value : ℝ) + m₁.uncertainty) := by
+  constructor
+  · rintro ⟨x, hx₁, hx₂⟩
+    simp only [Measurement.interval, Set.mem_Icc] at hx₁ hx₂
+    constructor <;> linarith [hx₁.1, hx₁.2, hx₂.1, hx₂.2]
+  · rintro ⟨h, h'⟩
+    exact Measurement.intervals_overlap m₁ m₂ h h'
+
 /-- Hensen 2015 and Giustina 2015 intervals overlap.
     Hensen: [2.22, 2.62], Giustina: [2.26, 2.46]. Overlap: [2.26, 2.46]. -/
 theorem bell_hensen_giustina_overlap :
@@ -181,23 +205,50 @@ theorem w_z_distinct_particles :
 
 /-! ## Asymptotic freedom cross-validation -/
 
+/-- The extremal α_s pair (1 TeV vs τ mass) is disjoint — the third pair the
+    "pairwise" claim below needs (s704): `0.0876 + 0.0047 = 0.0923 < 0.316 =
+    0.330 − 0.014`. The adjacent pairs were proved in AsymptoticFreedomTest;
+    this completes the triple. -/
+theorem alpha_s_1tev_tau_disjoint :
+    alpha_s_1tev.disjointFrom alpha_s_tau :=
+  Measurement.disjointFrom_of_upper_lt_lower _ _
+    (by simp [alpha_s_1tev, alpha_s_tau]; norm_num)
+
 /-- The three α_s measurements at different energy scales have pairwise
     disjoint intervals, confirming monotone decrease (asymptotic freedom)
-    even accounting for measurement uncertainties. -/
+    even accounting for measurement uncertainties.
+
+    All THREE pairs since s704 — the docstring said "pairwise" while only the
+    two adjacent pairs were proved; the extremal `1 TeV / τ` pair
+    (`alpha_s_1tev_tau_disjoint`) completes it. -/
 theorem alpha_s_running_fully_resolved :
     alpha_s_1tev.disjointFrom alpha_s_mz ∧
-    alpha_s_mz.disjointFrom alpha_s_tau :=
-  ⟨alpha_s_mz_tev_disjoint, alpha_s_tau_mz_disjoint⟩
+    alpha_s_mz.disjointFrom alpha_s_tau ∧
+    alpha_s_1tev.disjointFrom alpha_s_tau :=
+  ⟨alpha_s_mz_tev_disjoint, alpha_s_tau_mz_disjoint, alpha_s_1tev_tau_disjoint⟩
 
 /-! ## Glueball spectrum internal consistency -/
 
+/-- The extremal glueball pair (0++ vs 0−+) is disjoint — the third pair the
+    "no pair overlaps" claim below needs (s704): `1.710 + 0.050 = 1.760 <
+    2.525 = 2.560 − 0.035`. -/
+theorem glueball_0pp_0mp_disjoint :
+    glueball_0pp.disjointFrom glueball_0mp :=
+  Measurement.disjointFrom_of_upper_lt_lower _ _
+    (by simp [glueball_0pp, glueball_0mp]; norm_num)
+
 /-- The entire glueball mass spectrum is ordered with disjoint intervals:
     0++ < 2++ < 0-+. No pair of glueball states has overlapping mass
-    intervals, confirming the spectrum is well-resolved. -/
+    intervals, confirming the spectrum is well-resolved.
+
+    All THREE pairs since s704 — the docstring said "no pair" while only the
+    two adjacent pairs were proved; the extremal `0++/0−+` pair
+    (`glueball_0pp_0mp_disjoint`) completes it. -/
 theorem glueball_spectrum_resolved :
     glueball_0pp.disjointFrom glueball_2pp ∧
-    glueball_2pp.disjointFrom glueball_0mp :=
-  ⟨glueball_0pp_2pp_disjoint, glueball_2pp_0mp_disjoint⟩
+    glueball_2pp.disjointFrom glueball_0mp ∧
+    glueball_0pp.disjointFrom glueball_0mp :=
+  ⟨glueball_0pp_2pp_disjoint, glueball_2pp_0mp_disjoint, glueball_0pp_0mp_disjoint⟩
 
 /-! ## Type checks -/
 
@@ -260,9 +311,11 @@ theorem crossvalidation_long_chain_4_domain_meta_witness :
      (∃ x : ℝ, x ∈ giustina2015.interval ∧ x ∈ shalm2015.interval)) ∧
     w_boson_mass_cms.disjointFrom z_boson_mass_pdg ∧
     (alpha_s_1tev.disjointFrom alpha_s_mz ∧
-     alpha_s_mz.disjointFrom alpha_s_tau) ∧
+     alpha_s_mz.disjointFrom alpha_s_tau ∧
+     alpha_s_1tev.disjointFrom alpha_s_tau) ∧
     (glueball_0pp.disjointFrom glueball_2pp ∧
-     glueball_2pp.disjointFrom glueball_0mp) :=
+     glueball_2pp.disjointFrom glueball_0mp ∧
+     glueball_0pp.disjointFrom glueball_0mp) :=
   ⟨bell_2015_pairwise_consistent,
    w_z_distinct_particles,
    alpha_s_running_fully_resolved,
