@@ -163,7 +163,9 @@ structure Measurement where
 /-- The measurement interval as a closed interval in R.
 
 Maps the rational value v +- u to the real interval [v - u, v + u].
-This is `noncomputable` because `Set.Icc` over `R` involves classical logic.
+This is `noncomputable` because it builds a `Set ℝ` from real-number
+arithmetic (Mathlib's ℝ instances are noncomputable), not because of
+`Set.Icc` itself.
 
 ## Physics context
 The interval represents the range of values consistent with the measurement.
@@ -332,16 +334,20 @@ example : Measurement := {
   dimension := Dimension.dimensionless
 }
 
-/-- A measurement with zero uncertainty has a singleton interval. -/
-example : Measurement := {
-  experimentName := "exact measurement"
-  source := "test source"
-  doi := ""
-  year := 2024
-  value := 42
-  uncertainty := 0
-  uncertainty_nonneg := le_refl 0
-  dimension := Dimension.energy
-}
+/-- A measurement with zero uncertainty has a singleton interval — and the
+    example now proves it: the interval of the exact measurement below is
+    `{42}` (s704 upgrade; the docstring previously claimed this without
+    the proof). -/
+example :
+    ({ experimentName := "exact measurement"
+       source := "test source"
+       doi := ""
+       year := 2024
+       value := 42
+       uncertainty := 0
+       uncertainty_nonneg := le_refl 0
+       dimension := Dimension.energy : Measurement }).interval = {(42 : ℝ)} := by
+  unfold Measurement.interval
+  norm_num
 
 end PhysProof

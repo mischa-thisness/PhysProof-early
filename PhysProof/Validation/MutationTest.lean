@@ -76,7 +76,7 @@ wrong values) and formally prove that the framework correctly rejects them.
 
 ## Mutation strategy
 
-1. **Value shift**: Shift measured value by 10x uncertainty
+1. **Value shift**: Gross value shift (an order-10-GeV transcription error, thousands of sigma)
 2. **Digit transposition**: Swap adjacent digits (common transcription error)
 3. **Unit error**: Use value in wrong units (e.g., MeV instead of GeV)
 4. **Sign flip**: Negate a quantity that should be positive
@@ -201,6 +201,22 @@ theorem alpha_mutant_rejected :
   push_cast at this
   linarith [this.2]
 
+/-- **Disclosed passing mutant (s704 honesty companion).** The digit-transposition
+    mutant is rejected only by the *tight* CODATA 1σ band used above. Against the
+    framework's canonical α⁻¹ bound `Set.Icc 137 (13704/100)`
+    (`alpha_inverse_2022_consistent` in FundamentalConstantsTest — the very file
+    this module imports), the transposed value PASSES: a ~4×10⁻⁹ relative
+    transcription error is invisible to a band ~10⁶ times wider than the
+    measurement uncertainty. This is the same finding class as the disclosed
+    `alpha_s_5sigma_still_passes` below — interval containment against wide
+    bands is a weak mutation killer — previously reported for α_s but not for
+    this mutant. -/
+theorem alpha_transposed_passes_canonical_band :
+    alpha_inverse_mutant.consistentWith (Set.Icc (137 : ℝ) (13704/100)) :=
+  Measurement.consistentWith_Icc _ _ _
+    (by simp [alpha_inverse_mutant]; push_cast; norm_num)
+    (by simp [alpha_inverse_mutant]; push_cast; norm_num)
+
 /-! ## Mutant 3: Unit confusion (MeV vs GeV for proton mass)
 
 What if someone entered the proton mass in MeV (938.27) into a field
@@ -279,19 +295,23 @@ theorem alpha_s_5sigma_still_passes :
 
 /-! ## Summary: Mutation test results
 
-| Mutant | Type | Expected | Actual | Verdict |
-|--------|------|----------|--------|---------|
-| Z mass 100 GeV | Value shift | REJECT | REJECT | PASS |
-| alpha^{-1} transposed | Digit swap | REJECT | REJECT | PASS |
-| Proton 938 GeV | Unit confusion | REJECT | REJECT | PASS |
-| Electron negative | Sign flip | REJECT | REJECT | PASS |
-| alpha_s 5-sigma | Stale data | REJECT | ACCEPT | FINDING |
+| Mutant | Type | Band tested | Expected | Actual | Verdict |
+|--------|------|-------------|----------|--------|---------|
+| Z mass 100 GeV | Value shift | EW fit [88, 95] | REJECT | REJECT | PASS |
+| alpha^{-1} transposed | Digit swap | CODATA 1σ (this file) | REJECT | REJECT | PASS |
+| alpha^{-1} transposed | Digit swap | canonical [137, 137.04] | REJECT | ACCEPT | FINDING |
+| Proton 938 GeV | Unit confusion | PDG [0.9, 1.0] | REJECT | REJECT | PASS |
+| Electron negative | Sign flip | positive mass | REJECT | REJECT | PASS |
+| alpha_s 5-sigma | Stale data | wide [0.10, 0.13] | REJECT | ACCEPT | FINDING |
 
-The alpha_s finding demonstrates that mutation testing catches specification
-weaknesses that interval containment alone cannot detect. -/
+The alpha_s and canonical-band-alpha findings demonstrate that mutation testing
+catches specification weaknesses that interval containment alone cannot detect:
+a mutant is only as caught as the band it is tested against is tight
+(`alpha_transposed_passes_canonical_band`, disclosed s704). -/
 
 #check z_mass_mutant_rejected
 #check alpha_mutant_rejected
+#check alpha_transposed_passes_canonical_band
 #check proton_unit_mutant_rejected
 #check negative_electron_rejected
 #check alpha_s_5sigma_still_passes

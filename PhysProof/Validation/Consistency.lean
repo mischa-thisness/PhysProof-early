@@ -52,7 +52,7 @@ inequalities (lo <= v-u and v+u <= hi) closable by norm_num, reducing physics
 consistency proofs to mechanical arithmetic. The file also defines interval disjointness
 for detecting experimental tensions (e.g., the Hubble tension) and proves that disjoint
 measurements admit no common value. These predicates form the foundation layer upon
-which all 25+ experimental validation files in PhysProof build their theory-vs-experiment
+which the experimental validation files in PhysProof build their theory-vs-experiment
 comparisons.
 -/
 
@@ -192,8 +192,8 @@ theorem Measurement.disjointFrom_of_upper_lt_lower' (m₁ m₂ : Measurement)
   simp [Measurement.interval, Set.mem_Icc] at hx₁ hx₂
   linarith
 
-/-- Two disjoint measurements cannot both be consistent with any Icc bound
-    that fits inside their gap. This captures "no common model" — no single
+/-- Disjoint measurements share no common value: no real number lies in both
+    uncertainty intervals. This captures "no common model" — no single
     theoretical value can explain both measurements simultaneously. -/
 theorem Measurement.no_common_value_of_disjoint (m₁ m₂ : Measurement)
     (hd : m₁.disjointFrom m₂) :
