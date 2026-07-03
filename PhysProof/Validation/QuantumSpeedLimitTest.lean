@@ -379,13 +379,17 @@ theorem lloydComputationCoefficientTest_consistent :
 
 /-! ## Popper-style falsifier -/
 
-/-- **Falsifier.** An experimental measurement of `τ · ΔE / ℏ < 1` for
+/-- **Falsifier (coarse).** An experimental measurement of `τ · ΔE / ℏ < 1` for
     a quantum state orthogonalization would falsify the Mandelstam-Tamm
     bound (which requires `τ · ΔE / ℏ ≥ π/2 ≈ 1.5708 > 1`). The
     central value (1.5708 ± 0.0001) sits strictly above 1, so a
     sub-MT measurement (`τΔE/ℏ ∈ (-∞, 1]`, intersected via Iic 1)
     would invalidate either the experimental report or the
-    quantum-mechanical derivation of MT. -/
+    quantum-mechanical derivation of MT.
+
+    This is the coarse threshold-1 version; the falsifier at the
+    *advertised* `π/2` threshold is
+    `sub_mandelstam_tamm_evolution_falsified_tight` below (s704). -/
 theorem sub_mandelstam_tamm_evolution_falsified :
     ¬ (mandelstam_tamm_saturation_coefficient.consistentWith (Set.Iic (1 : ℝ))) := by
   intro h
@@ -395,6 +399,49 @@ theorem sub_mandelstam_tamm_evolution_falsified :
   have hin : (mandelstam_tamm_saturation_coefficient.value : ℝ) ∈ Set.Iic (1 : ℝ) :=
     h hval
   simp [Set.mem_Iic, mandelstam_tamm_saturation_coefficient] at hin
+  norm_num at hin
+
+/-- **Falsifier (tight, at the derived `π/2` threshold — s704).** The header
+    advertises the MT falsifier as "τ·ΔE < πℏ/2 would violate MT"; the coarse
+    falsifier above implements only threshold `1`. This is the advertised
+    statement verbatim: the MT-coefficient measurement is NOT consistent with
+    the strictly-sub-`π/2` region `Set.Iio mtSaturationCoefficient`. Witness:
+    the interval's upper edge `1.5709 = value + uncertainty` is `≥ π/2` by the
+    derived band `mtSaturationCoefficient_mem_band` (from Mathlib's `π` bounds),
+    so the interval cannot sit strictly below `π/2`. -/
+theorem sub_mandelstam_tamm_evolution_falsified_tight :
+    ¬ (mandelstam_tamm_saturation_coefficient.consistentWith
+        (Set.Iio mtSaturationCoefficient)) := by
+  intro h
+  have h0 : (0 : ℝ) ≤ (mandelstam_tamm_saturation_coefficient.uncertainty : ℝ) := by
+    exact_mod_cast mandelstam_tamm_saturation_coefficient.uncertainty_nonneg
+  have hedge : ((mandelstam_tamm_saturation_coefficient.value : ℝ) +
+      (mandelstam_tamm_saturation_coefficient.uncertainty : ℝ)) ∈
+      mandelstam_tamm_saturation_coefficient.interval := by
+    unfold Measurement.interval
+    rw [Set.mem_Icc]
+    constructor <;> linarith
+  have hin := h hedge
+  rw [Set.mem_Iio] at hin
+  have hsum : (mandelstam_tamm_saturation_coefficient.value : ℝ) +
+      (mandelstam_tamm_saturation_coefficient.uncertainty : ℝ) = 15709 / 10000 := by
+    simp [mandelstam_tamm_saturation_coefficient]
+    norm_num
+  rw [hsum] at hin
+  have hband := mtSaturationCoefficient_mem_band
+  rw [Set.mem_Icc] at hband
+  linarith [hband.2]
+
+/-- Rational shadow of the tight falsifier: the measurement is not consistent
+    with `Set.Iio (15707/10000)` either (the lower edge of the derived band),
+    mirroring the coarse falsifier's proof shape at the sharp rational edge. -/
+theorem sub_mandelstam_tamm_evolution_falsified_rational :
+    ¬ (mandelstam_tamm_saturation_coefficient.consistentWith
+        (Set.Iio ((15707 : ℝ) / 10000))) := by
+  intro h
+  have hin := h mandelstam_tamm_saturation_coefficient.value_mem_interval
+  rw [Set.mem_Iio] at hin
+  simp [mandelstam_tamm_saturation_coefficient] at hin
   norm_num at hin
 
 /-! ## Cross-reference: saturation bounds lie in their canonical bands -/
@@ -436,6 +483,8 @@ theorem qsl_coefficients_in_pi_bands :
 #check margolusLevitinCoefficientTest_consistent
 #check lloydComputationCoefficientTest_consistent
 #check sub_mandelstam_tamm_evolution_falsified
+#check sub_mandelstam_tamm_evolution_falsified_tight
+#check sub_mandelstam_tamm_evolution_falsified_rational
 #check qsl_coefficients_in_pi_bands
 
 /-! ## Long-chain reasoning: MT × Lloyd product survives the 1σ box -/
