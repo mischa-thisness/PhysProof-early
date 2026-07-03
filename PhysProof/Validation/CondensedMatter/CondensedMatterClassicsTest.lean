@@ -436,6 +436,30 @@ theorem aluminum_coherence_length_positive :
     (0 : ℝ) < (aluminum_coherence_length.value : ℝ) := by
   simp [aluminum_coherence_length]
 
+/-! ## Derived-constant cross-reference (witness-depth upgrade, s704)
+
+Since the 2019 SI redefinition both `h = 6.62607015×10⁻³⁴ J·s` and
+`e = 1.602176634×10⁻¹⁹ C` are *exact*, so the von Klitzing constant
+`R_K = h/e²` is the exact rational `662607015×10¹⁴ / 1602176634² Ω
+≈ 25812.8074593 Ω` — no measurement uncertainty on the theory side at all. -/
+
+/-- **The 1980 discovery value is consistent with the SI-exact `R_K = h/e²`.**
+    The exact rational `h/e² = 662607015×10¹⁴/1602176634²` lies inside the
+    1σ interval of the original von Klitzing–Dorda–Pepper measurement
+    `25812.8 ± 0.2 Ω` (the deviation is `≈ 0.0075 Ω`, 27× inside the band).
+    Load-bearing: shifting the 1980 literal by 1 Ω (or tightening its
+    uncertainty below `0.0075`) breaks this lock.
+
+    **Honest scope:** this derives the *theory-side constant* from the two
+    SI-exact literals and checks the historical measurement against it; the
+    1980 value itself stays an external empirical input, and the quantum-Hall
+    *mechanism* (why Hall plateaus sit at `h/(νe²)`) is not derived here. -/
+theorem von_klitzing_1980_matches_si_exact :
+    ((662607015 * 10 ^ 14 : ℝ) / 1602176634 ^ 2) ∈ von_klitzing_1980_original.interval := by
+  unfold Measurement.interval
+  rw [Set.mem_Icc]
+  constructor <;> · simp only [von_klitzing_1980_original]; push_cast; norm_num
+
 /-! ## TestablePrediction instances -/
 
 inductive Helium4LambdaTest : Type
@@ -571,6 +595,7 @@ theorem helium_copper_temperature_scales_disjoint :
 #check aluminum_coherence_length_value
 #check helium4_lambda_temperature_positive
 #check von_klitzing_1980_original_positive
+#check von_klitzing_1980_matches_si_exact
 #check debye_temperature_copper_positive
 #check bkt_universal_jump_temperature_positive
 #check aluminum_coherence_length_positive
