@@ -98,10 +98,8 @@ Build: fixed premature `assert_no_sorry` guard, then clean (0 errors, 3250 decla
 Scanner: 114 open, 531 done (+6 net, +12 resolved today)
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of Brainfuck as a toy machine with only eight buttons and a single bead sliding along a wire of numbered slots. The last thing needed to certify that this toy can imitate any computer was a bookkeeping guarantee: that carrying out one step in a slot leaves every other slot's bead exactly where it was. This session supplied that small guarantee, and like nudging the first domino it toppled a whole waiting row of consequences, so the eight-button toy is now proven to reproduce any register machine.
+Analogy confidence: 66/100
 
 ## What should happen next
 

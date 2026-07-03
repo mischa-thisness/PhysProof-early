@@ -75,10 +75,8 @@ Manual: schwingerDysonCondition and HasDynkinType no longer sorry-Props — remo
 Scanner: 123 open (-1), 515 done (+2)
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Mostly a proofreading-and-repair day, not a discovery day. Acting on a prior inspection's punch-list, four crews corrected the project's own descriptions: one built a reusable weighing scale that carves any region into non-overlapping pieces and guarantees the pieces' weights always sum to the weight of the whole (the flagship tool the rest of the work leans on); another fixed a spec that used a whole-number ruler where a finely-marked one was needed, since a coarse ruler can be held against a length to check it fits but you need fine gradations to fill the length in; a third crossed out a blueprint note that was flatly wrong and wrote the correct one in its place; the last swapped three 'to-be-determined' sticky notes for actual specifications. The lesson of the day was that getting the labels right mattered more than any single new calculation.
+Analogy confidence: 74/100
 
 ## What should happen next
 1. **Use `scalarPVMMeasure` to prove `integralDomain_dense`** (`SpectralMeasure.lean`:2862) — now that μ_x exists as a Measure, the truncation argument E({|f|≤N})x → x becomes standard measure theory. Medium difficulty, ~50 lines.

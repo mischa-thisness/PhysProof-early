@@ -35,10 +35,8 @@ Create Lean skeleton files for the 7 missing quantum gravity theorem areas ident
 4. The DASHBOARD-GUIDE.md is essential reading for any session that touches the dashboard or emit protocol — I failed to read it and missed the emit workflow entirely
 
 ## In plain language
-In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a crew framing out seven new rooms of a house: they nail up labeled studs, doorframes, and wiring conduits (the type signatures and definitions) so that later crews can hang the actual doors and fixtures (the proofs). Most rooms are still bare shells for now (the placeholders and sorrys), though a few small brackets are already bolted in (the roughly twenty lemmas proved on the spot). The blueprint these rooms follow pictures spacetime not as one smooth sheet but as a countable web of grains linked by cause-and-effect, where even area comes only in whole discrete lumps. The rest of the session was building-inspector housekeeping: fixing mislabeled room-to-room connections on the site map and restoring the link that syncs the plans to the public noticeboard.
+Analogy confidence: 78/100
 
 ## Sorry status changes
 - **New sorrys:** 2 (bdAction_singleton, bdCoefficient for d≠2)

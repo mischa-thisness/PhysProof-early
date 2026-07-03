@@ -59,10 +59,8 @@ N/A — maintenance session, no new theorems.
 **(c) The `NNReal` constructor change reveals a Lean 4 design tension.** Anonymous constructors `\<a, h\>` and named constructors `NNReal.mk a h` should be definitionally equal, but Lean 4.30's kernel changes mean they don't always unify for pattern matching in `rw`/`simp`. This forced us into `norm_cast` and `change` workarounds. The lesson: prefer `norm_cast` over explicit constructor rewrites for robustness across Lean versions.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session swapped out the shared parts-catalog that every proof in the workshop orders its components from — the underlying Mathlib library and Lean toolchain — for a newer edition carrying 1,189 revisions at once, then walked past all 568 finished machines to confirm each still runs unchanged. Most parts kept the same shape, but a handful had been renamed or repackaged in the new catalog, so about 15 fittings across the shop were re-labeled to match. In one back room (the SteinsLemma assembly), 4 delicate pieces whose old snap-together connectors no longer fit the new packaging were left temporarily unbolted with a note to finish later. Nothing new was built — the entire job was keeping the standing inventory intact while the foundation beneath it was replaced, so that the newer catalog's better parts are on hand for the next real build.
+Analogy confidence: 83/100
 
 ## How this connects to the mass gap
 Indirectly but critically. The Lean toolchain is the substrate on which the mass gap proof runs. Falling behind on toolchain versions means falling behind on Mathlib lemmas — and Mathlib is where the real infrastructure lives (spectral theory, measure theory, operator algebras). Staying current means new Mathlib lemmas are available for the next sorry attack. The 1,189 Mathlib commits we absorbed include improvements to `CFC`, spectral theory, and operator algebras that directly serve the Yang-Mills pipeline.

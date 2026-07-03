@@ -77,10 +77,8 @@ Capitalize on session 148's infrastructure (scalarPVMMeasure) by attacking the n
 Scanner: 120 open (-3), 520 done (+5)
 
 ## In plain language
-In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+An operation that can blow up to infinity can't be applied to every input, so you first fence off the inputs it's allowed to touch — the ones where the answer stays finite. This session's headline result showed that even though most inputs are fenced out, the allowed ones sit arbitrarily close to every input: like weighing an enormous pile of sand with scoops that each max out at some weight, you keep raising the cap and the portions you can actually weigh creep right up to the whole pile. The session's deepest side-discovery: while one 'the portions really do converge' step was still an unpaid IOU, the machine that builds the operator gives the exact same answer no matter which future argument eventually settles that IOU — like a recipe step that says 'rest until done' producing the identical dish regardless of which timer you trusted to call it done.
+Analogy confidence: 70/100
 
 ## What should happen next
 1. **Prove `norm_sq_truncIntegral_diff`** (SpectralMeasure.lean, easy) — pure complex arithmetic from `inner_truncIntegrals_eq` (proved this session). Unblocks `cauchySeq_truncIntegrals`.

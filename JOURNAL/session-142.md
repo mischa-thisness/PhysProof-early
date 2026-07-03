@@ -76,10 +76,8 @@ Manual observations: The C6 restructuring may affect vacuous axiom counts — re
 Scanner: 130 open, 507 done (+3 this session), 172 sorry tokens (was 182, -10)
 
 ## In plain language
-In everyday terms: one big symmetry shatters into the Standard Model below a critical energy. (Auto-drafted from this journal’s gut content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+A day spent not adding new rooms but inspecting the building already standing. One cracked support beam in the basement had been silently weakening the 34 rooms stacked on top of it, so the crew swapped it for a beam whose load rating is stamped right on it. Several "this wall is sound" certificates that anyone could rubber-stamp without checking were replaced by real engineering specs listing the actual materials and dimensions. And where two hardware catalogs listed the same bolt under different part numbers, they machined an adapter so a bolt from either catalog fits the same hole.
+Analogy confidence: 82/100
 
 ## What should happen next
 1. **SpectralMeasure targets** (top 4, each unblocks 6): `norm_sq_stepApprox_diff_le` (statement bug — needs correct RHS), `integralDomain_dense`, `stepApprox_convergence`, `cauchySeq_truncIntegrals`. These are the highest-impact sorrys by dependency score.

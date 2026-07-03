@@ -24,10 +24,8 @@ Prove `transferMatrix_memLp` — showing the transfer matrix integral operator m
 **(b) The `norm_sub_le` pattern for `|1 - x| <= 1 + |x|`.** The triangle inequality for subtraction `|a - b| <= |a| + |b|` doesn't have a standalone Mathlib lemma for absolute value on reals. The correct path is `norm_sub_le` (the normed group version) + `Real.norm_eq_abs` + `abs_one`. This pattern will recur in any lattice gauge bound.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a recipe card that promises: put in a reasonable dish and you get back a reasonable dish (the transfer operator that should send square-summable functions to square-summable functions). The session set out to certify that promise and found the card is missing two required lines — that the key seasoning (the group's 'trace') has to be an ordinary bounded one, and that the kitchen is a standard, measurable one. Leave those unsaid and someone could stir in an infinitely strong dose, so the output overflows and the promise is actually false as written; the stuck step was never a hard calculation, just an impossible one until the missing lines are added back. The one clean thing proved along the way: if every dash of seasoning is capped at strength M, the whole dish's intensity stays under a fixed ceiling.
+Analogy confidence: 80/100
 
 ## What should happen next
 1. **Extend `CompactSimpleLieGroup`** with a continuous faithful finite-dimensional representation. This gives `Continuous trace` for free (trace of matrix rep is continuous) and could give `SecondCountableTopology G` (subspace of `M_n(C)` which is second countable). This is the RIGHT fix — adding hypotheses to individual theorems is a workaround.

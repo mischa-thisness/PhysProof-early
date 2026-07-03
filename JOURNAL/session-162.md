@@ -27,10 +27,8 @@
 ## Formalization insights
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session added a stack of new fact-check cards to the project — each one a little balance scale that weighs a physics prediction (electron g−2, top-quark mass, Lamb shift, W-boson mass, quark masses…) against the number a real experiment actually measured. The bulk of the work was then pinning those new cards onto the project's big wall-map: giving each one a labeled spot in the layout and running strings to the topics it checks, so the dashboard's dependency diagram places them in the right room with the right arrows instead of leaving them floating loose.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 

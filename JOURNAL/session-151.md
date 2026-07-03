@@ -63,10 +63,8 @@ Go deep with 6 agents across diverse files: complete the integralDomain chain (S
 Scanner: 118 open, 524 done
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session is like a handyman spending a day inspecting six different appliances around a house. On two of them the fix was just installing a missing part: a Gaussian 'moment-generating' gear that finally let a formula settle to exactly 1, and a single honest bolt (an extra stated assumption) that finished the Yang-Mills wiring in one turn. On the rest, the real find wasn't a repair but a bad instruction in the manual: one page told you to prove a fact by quietly assuming that very fact (a circular note), and another told you to make a runaway loop come to a stop that it provably can never reach. The day's worth was sorting every job into one of three bins — needs a new part built, needs a rethought plan, or simply can't be done — which is more useful than the two clean fixes alone.
+Analogy confidence: 80/100
 
 ## What should happen next
 1. **Prove `stepApprox_convergence`** (SpectralMeasure.lean) — THE remaining bottleneck. For continuous f, use cauchySeq_stepApprox. For general bounded f, this is the hard case. Unblocks `integralBounded_indicatorBdd_tendsto` and everything downstream.

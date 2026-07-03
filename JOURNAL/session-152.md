@@ -83,10 +83,8 @@ Parallel proof session targeting diverse files: SpectralMeasure pipeline (THE bo
 Scanner: 119 open, 525 done (+2)
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture six builders each handed a blueprint to construct one part of a house at the same time. Three of them discover the blueprint itself is wrong before laying a single brick: one section is literally impossible to build as drawn, another is missing key measurements, and a third was labelled 'quick job' when it is actually load-bearing. The other two, whose blueprints checked out, finish their sections cleanly. The session's real lesson is that catching a flawed blueprint early saves days of pouring concrete for nothing, and that as the house nears completion the only jobs left are the ones whose plans still need fixing.
+Analogy confidence: 78/100
 
 ## What should happen next
 1. **`stepApprox_convergence` L² infrastructure**: Build Bochner integral connection between stepApprox and L²(`scalarPVMMeasure`). The measure is proved finite (IsFiniteMeasure). Need dominated convergence for step functions converging a.e. to bounded f. This unblocks `integralBounded_indicatorBdd_tendsto` (~20 lines once available) and 6 downstream sorrys.

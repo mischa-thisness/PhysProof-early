@@ -36,9 +36,7 @@ Total: 0 .lean files modified.
 (no highlight events in activity log)
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Mostly a tidying day: after breaking a few oversized reference binders into smaller folders, the session reprinted all the tables of contents and index cards so they pointed at the new folders again, and stashed a backed-up copy of the instruction manuals in the safe (put the docs under version control). The one bit of real mathematics finished was a cataloging rule from symmetry theory — proving that every distinct symmetry pattern in the collection is pinned down by a single 'tallest' label, its highest weight, the way each book in a library is fixed by exactly one call number.
+Analogy confidence: 63/100
 
 ## How this connects to the mass gap

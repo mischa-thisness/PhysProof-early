@@ -47,10 +47,8 @@ Axiom trace shows `it_from_bit: no sorryAx | CLEAN`. The sorry-db tracked file-l
 - Scanner count: 125 open → ~124 open (pending rescan)
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The heart of this session is a one-way tripwire: as a tiny program scans a stream of bytes one at a time, a single memory cell acts as a latch that flips from 0 to 1 the moment it meets any nonzero byte and — like a mousetrap that stays sprung or a sticker you can't un-peel — never flips back, and the proof pins down exactly this once-on-stays-on behavior. It also caught that the claim as first written was self-contradictory (it compared the latch against itself), rewrote it, then proved it — and a parallel sweep of the project's other unproven claims found roughly one in eight were mis-worded before anyone even tried to prove them, like re-reading the label on every box to check it matches the contents inside.
+Analogy confidence: 80/100
 
 ## What should happen next
 1. **Scalar PVM measure infrastructure** — the #1 blocker identified by the statement audit. Unblocks 6+ spectral theorems.

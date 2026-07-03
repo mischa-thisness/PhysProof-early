@@ -24,7 +24,5 @@ Fix build errors and prove sorrys in the gap correctness and lattice mass gap pi
 - `spectralGapMatrix_continuous`: rated hard, actually mathlib-blocker — no amount of effort suffices without upstream Weyl inequality support
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was a three-chore maintenance session. First it double-checked that a tape-reading machine, after nudging its read head one cell along, leaves the tape marked exactly as expected — like confirming a label-printer advances one notch and stamps the right character. Second it proved that the 'transfer' table, which carries a lattice's state from one slice to the next, has a bounded total weight, so its output can never blow up. Third it wanted to show that gently jiggling that table only shifts its natural frequencies a little, but the right measuring gauge for that (a Weyl inequality) isn't in the standard toolbox, so that job was labelled 'needs a tool we don't have yet' and set aside.
+Analogy confidence: 74/100

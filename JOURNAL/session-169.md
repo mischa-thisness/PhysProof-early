@@ -29,10 +29,8 @@ No new sorrys proved this session. Focus was on agent results and deployment.
 - **`PatiSalam` Z₃ kernel** — No infrastructure exists (unlike `GeorgiGlashow` which had `SMKernel`, order computation, kernel equality). Building from scratch is substantial.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session sent helper crews to test a jammed door rather than to build anything new. One crew spent the day trying every tool to force one particular lock — the claim that a chain of staircase-shaped approximations eventually settles onto a single answer — and reported back that the lock is genuinely stuck for a deep reason: you need that settled answer to even define the machine that is supposed to produce it, like needing the key that is locked inside the box. They also found their rough measuring tape keeps successive guesses a fixed distance apart instead of pinching them together toward zero, so no amount of clever fitting closes the gap; only a heavier, purpose-built toolkit (measure theory) can. A second crew was sent to a different door, and while nothing was actually opened this session, the map of which doors are truly barred got sharper.
+Analogy confidence: 72/100
 
 ## What should happen next
 

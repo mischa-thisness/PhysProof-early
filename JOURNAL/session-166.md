@@ -51,10 +51,8 @@ Prove `null_determines_tensor` — the key algebraic lemma for Jacobson's deriva
 - **Pythagorean triples eliminate the main formalization obstacle.** Textbooks freely use (1/√2)(e₁ + e₂) as a null vector. In Lean, this introduces `Real.sqrt 2`, `Real.sq_sqrt`, and `Real.sqrt_pos` — all correct but adding 10-20 lines of boilerplate per null vector. Pythagorean triples (5,3,4,0) are null by pure arithmetic (25 = 9 + 16), computable by `norm_num`. This is a case where formalization finds a SIMPLER proof than the standard one.
 
 ## In plain language
-In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the spacetime metric as a standard master mixing board, with one fader for every pair of directions. Now hand someone an unknown board B and let them test it only by feeding in a handful of special 'light-cone' signals — the directions where the master board reads zero. The theorem proved here says: if every one of those light-cone signals comes out silent on the unknown board too, then all its cross-channel faders must sit at zero and its remaining faders must be locked together, so the whole board can only be the standard one turned up or down by a single master-volume knob (B = f·η). The clever move was choosing test signals with whole-number settings like (5,3,4,0) — since 25 = 9 + 16 — instead of awkward √2 ones, so every check reduces to plain integer arithmetic.
+Analogy confidence: 80/100
 
 ## What should happen next
 

@@ -43,10 +43,8 @@ Build: clean (8344 jobs, 0 errors, 6/6 linters). Sorry scan: 119 open (+3 infras
 Scanner: 119 open, 557 done (was 116/557 -- +3 new infrastructure sorrys)
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session installed measuring tools in a new workroom rather than building anything final. Picture kitting out a fresh carpentry shop for a space of field arrangements: you mount a tape measure and a set square that gauge the 'size' and the 'alignment' of two configurations by averaging over every way the field can be laid out (the L2 norm and inner product), while pinning up three signed IOUs promising the tape measure has no hidden gaps (completeness). Alongside that, a power tool that had been beeping 'cut done' without actually cutting the wood was rewired, and a blank blueprint label was swapped for its real dimension.
+Analogy confidence: 71/100
 
 ## What should happen next
 1. Close TimesliceHilbert sorry'd instances via Lp bridge (80-120 lines each, uses ScalarField.lean pattern)

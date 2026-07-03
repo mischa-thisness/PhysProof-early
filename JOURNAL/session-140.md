@@ -24,10 +24,8 @@ Build: clean, 8319 jobs, 0 errors.
 No sorry changes — documentation/infrastructure session.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a factory's quality-control line that already runs a bank of automatic inspection stations on every item before it ships. This session bolted on three more stations — one that checks citations are valid, one that checks a config file's formatting, one that checks the proof chain hangs together end to end — raising the line from 18 stations to 21. Then it walked the whole building updating every binder, wall chart, and clipboard so the posted station count matched the line. No product was actually built or repaired; the work was adding inspectors and making all the paperwork agree on how many there now are.
+Analogy confidence: 87/100
 
 ## What should happen next
 Focus on AUDIT-ACTIONS.md critical items (C1-C6).

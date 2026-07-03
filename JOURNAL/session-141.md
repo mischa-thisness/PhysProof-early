@@ -79,10 +79,8 @@ From session briefing:
 Scanner: 130 open, 504 done (was 133/501)
 
 ## In plain language
-In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a night shift where a dozen locksmiths each grab one stuck lock from a big bin and try to cut a working key. A few succeed and hand back opened locks, but the more valuable discovery is that three of the locks have no keyhole at all: they were mislabeled as fixable, so no key could ever open them, and catching that spares everyone from filing keys for them in future shifts. Most of the crew runs out of daylight partway through and has to down tools, yet the foreman rescues one nearly-finished key by swapping a single wrong file for the right one.
+Analogy confidence: 80/100
 
 ## What should happen next
 1. **Fix the 3 statement bugs**: `isNonGaussian_implies_isNontrivial` needs replacement (done — new theorem added), `massGap_equivalence` needs `WickRotation` link hypothesis, `norm_sq_stepApprox_diff_le` needs correct RHS formulation

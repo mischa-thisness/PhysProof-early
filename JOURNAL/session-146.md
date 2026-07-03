@@ -38,10 +38,8 @@ No new Lean proofs this session — infrastructure/linting audit and hardening.
 - Scanner: 125 open, 512 done
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of the code library as a workshop with an automated inspection line at the exit, where every part must pass a row of stations before it ships. This session doubled the number of always-on inspection stations from three to six, fixed the ten defective parts the newly-added stations flagged, and posted a signed waiver list naming the handful of odd-but-intentional parts inspectors are allowed to wave through so they stop tripping false alarms. It also caught a latent design flaw: a mounting bracket (the SU(n)/SO(n) group instance) that the assembly robot could never snap on by itself — workers had been fitting it by hand every time without noticing the robot was quietly failing.
+Analogy confidence: 82/100
 
 ## What should happen next
 1. **Parallel proof session on `SpectralMeasure.lean`** — top 4 targets each unblock 6

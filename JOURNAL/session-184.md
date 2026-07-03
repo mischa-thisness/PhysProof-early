@@ -25,7 +25,5 @@ Mixed session: dashboard infrastructure (AS7341 sensor, inverter daemon), spectr
 - `scanBody_inputBuf_ext`: rated medium, actually easy — structure extensionality is mechanical
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was a mixed cleanup day with two small tidy-up jobs finished and one big job only started. The first job showed that if you keep stacking thinner and thinner measured slices onto a scale, the reading climbs but never crosses a marked line, so the whole stack has a guaranteed maximum weight. The second showed that two filled-in order forms count as the exact same form precisely when every labeled box on them matches. Alongside these the session laid new workshop plumbing (a color-light sensor and live dashboard feeds) and began, but did not finish, the much larger mass-gap job.
+Analogy confidence: 70/100

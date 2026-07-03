@@ -38,10 +38,8 @@ All objectives completed.
 - Scanner: 130 open, 507 done
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session installed two new inspection gates on the assembly line so the build now jams to a halt the instant anyone adds an unfinished part (a placeholder-filled definition) or a labeled-but-hollow box (a Prop field padded out with a trivial filler). Parts already on the line before the inspectors arrived were issued pre-approved exemption stickers, and a tally sheet records exactly how many stickers exist so any freshly-added one stands out as new debt rather than old. The catch discovered mid-work: each inspector only recognizes its exemption stickers at doorways where its rulebook has actually been posted, so twenty files had to have that rulebook pinned up before the gates would run at all.
+Analogy confidence: 84/100
 
 ## What should happen next
 1. **Parallel proof session on SpectralMeasure** — top 4 targets (norm_sq_stepApprox_diff_le, integralDomain_dense, stepApprox_convergence, cauchySeq_truncIntegrals), each unblocks 6

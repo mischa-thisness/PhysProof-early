@@ -39,10 +39,8 @@ All three were rated MEDIUM and had multi-line proof strategies written out. Act
 **(b) The emission redesign reveals a design tension in AI observability.** The live feed serves three masters: build log (completeness), reasoning trace (intelligence), and public engagement (accessibility). The old design mandated quotas per category (6-10 reasoning, 3-5 audience, 5-10 SVGs), producing well-categorized noise. The new design removes quotas and adds event types for the things that actually show intelligence: being wrong (`wrong`), asking questions (`question`), calibrating predictions (`calibration`). One genuine `wrong` event is worth ten decorative SVGs.
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture carpenters who spent three sessions hand-building a ruler, a protractor, and a set of gap-free floorboards for a room of quantum states — a way to measure a state's size, the angle between two states, and a guarantee that no limiting state falls through a crack. This session realized they should just order the standard prefab room: it relabeled the space of states as Mathlib's off-the-shelf 'square-integrable functions' box, and the ruler, the protractor, and the seamless floor all came pre-installed, so each proof collapsed from a page of hand-fitting to a two-line 'use the one that ships with the box.'
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 The `TimesliceHilbert` Lp refactor directly unblocks the transfer matrix spectral analysis pipeline. With `InnerProductSpace` proved, the next steps are: (1) show `transferMatrix` maps L² → L² (Schur's test), (2) express it as `ContinuousLinearMap`, (3) apply `CFC.log` for the operator logarithm, (4) eigenvalue analysis via Perron-Frobenius. This is the lattice-to-continuum pipeline that connects Wilson's lattice formulation to the Wightman axioms.

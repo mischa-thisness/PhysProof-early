@@ -96,10 +96,8 @@ Implement all key results from Eriksson's "Master Map" audit paper (viXra:2602.0
 Scanner: 132 open, 501 done
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+An outside auditor's paper had laid out a long checklist of independent sub-claims that any full Yang-Mills mass-gap construction must satisfy, and this session worked down that list, machine-checking each item on its own — the way a building inspector signs off the foundation, the beams, and the joints separately instead of trusting the whole structure at once. A few items are small self-contained checks: a fully-solvable 2-dimensional practice model that confirms the measuring tools read true before the real building goes up, and the fact that in exactly four dimensions the growing number of lattice links cancels the shrinking pull of each one, like a staircase whose steps get wider by precisely as much as they get shorter so the overall run stays dead level. Others verify that a positive mass gap forces the vacuum's ripples to fade with distance, tying that gap to how information is spread across the field.
+Analogy confidence: 70/100
 
 ## What should happen next
 1. **Prove `os1VanishingRate_tendsto_zero`** — Find the right Mathlib lemma for x²·log(1/x) → 0

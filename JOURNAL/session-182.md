@@ -52,10 +52,8 @@
 No new literature references this session.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+A five-person crew swept through the building all at once. Their biggest find was a hidden crack in a load-bearing beam that never showed up on the safety checklist (a sorry buried inside a definition, silently weakening everything built on top of it); they swapped it for a clearly-labeled steel brace, so the assumption now appears on the blueprint for anyone to see. They also caught a recipe card that could never actually be cooked because two ingredients were missing from its list, added them, and re-stamped all 13 pages that cited it. Finally they freed a couple of bolts that had seized up after a parts-supplier switched their fittings, and crossed several to-do items off the board that turned out to be either already done or never real tasks at all.
+Analogy confidence: 80/100
 
 ## What should happen next
 1. **Prove transferMatrix_memLp sub-goals** — hypotheses now in scope, sub-goal A (AEStronglyMeasurable) first, then sub-goal B (pointwise bound)

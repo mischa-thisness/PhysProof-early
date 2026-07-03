@@ -56,10 +56,8 @@ Build: clean (8344+ jobs, 0 errors). Sorry scan: ~114 open (-5 from session star
 Scanner: ~114 open, ~562 done (was 119/557)
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a proof library as a big building where several walls are still stamped 'placeholder — finish later.' Six repair workers are sent out at once, each to a different room, to replace a different one of those placeholders with a proper finished wall. Five succeed; the standout, while fitting a part in the physics wing, notices the original blueprint was wrong — a connector that was supposed to fasten three pieces together actually fastened nothing, so the claim it supported was false — and redraws it correctly before sealing the wall. The session's win is breadth plus that one blueprint correction, not any single deep result.
+Analogy confidence: 72/100
 
 ## What should happen next
 1. Close `bitmap_nonzero_tail_eq_canonical` (200-300 lines of loop composition — all pieces exist)

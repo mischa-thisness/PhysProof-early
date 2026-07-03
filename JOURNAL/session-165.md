@@ -60,10 +60,8 @@ Surveyed all 123 open sorrys for provability:
 - **WellFounded.fix opacity.** Lean 4's equation compiler turns recursive definitions into `WellFounded.fix` applications, which are opaque to the kernel's definitional unfolding. This means `noInput .moveRight` is NOT definitionally equal to `True`, even though the definition clearly says `| _ => True`. The equation lemmas provide propositional (not definitional) equality. This is a fundamental feature of Lean 4's well-founded recursion mechanism, and understanding it is critical for proving properties of recursive definitions.
 
 ## In plain language
-In everyday terms: spacetime is a discrete web of cause and effect, not a smooth backdrop. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session was less physics than proofreading the fine print on three claims, and two turned out to be quietly false. One certificate read 'any group of at most one person weighs nothing' — but a group of exactly one person does have weight — so it was rewritten to say 'a truly empty group weighs nothing.' Another promised 'the machine's output matches the reference at some dial setting,' which a lazy machine satisfies by simply outputting nothing at the lowest setting; it was tightened to 'at every setting, whenever the reference gives an answer the machine gives the same one.' The third claim was a recipe written as a loop that refers back to itself, so you can't just glance at it — you have to unfold it one instruction at a time using its own step-by-step rules before it will yield its answer.
+Analogy confidence: 78/100
 
 ## What should happen next
 

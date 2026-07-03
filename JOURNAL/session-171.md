@@ -20,10 +20,8 @@
 ## Formalization insights
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine describing the twist of a curved surface using a set of reference axes you are free to re-orient however you like at each spot on the map. A gauge transformation is just spinning those local axes. This session proved two matching facts: when you spin the axes, the recorded twist of the field spins right along with them, staying the same object seen from a turned frame (that is F' = Ad(g)F, the field strength transforming covariantly), while the total energy you tally up from all that twisting comes out to the exact same number no matter which axes you picked (the Yang-Mills action is gauge-invariant). The labels are free to turn, but the physics they measure does not budge.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 

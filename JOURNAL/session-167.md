@@ -45,10 +45,8 @@ At 550 done / 119 open (82% completion), the remaining sorrys represent a qualit
 The codebase has ~5 sorrys that are known false or deprecated. These should be cleaned up (removed or marked as false-statement in sorry-db) to avoid confusing the sorry count. A "statement bug" sorry is fundamentally different from a "proof gap" sorry.
 
 ## In plain language
-In everyday terms: prefix-free codes obey Kraft's inequality — code lengths must leave room. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a repair shop that has already fixed 550 of 669 broken items and now faces the last 119. This session mended nothing new; instead the mechanic walked the whole shelf and sorted the leftovers into labeled bins by WHY each is stuck: 'needs a part we don't stock yet' (missing infrastructure), 'waiting on the supplier' (gaps in the shared Mathlib toolkit), 'needs a true specialist' (genuinely very hard), and 'not actually repairable, the item was mislabeled or broken by design' (false or deprecated claims). The lesson chalked on the wall: unlike the quick early wins, most of what's left can't be fixed with more elbow grease, you first have to build the missing tools and stock the missing parts.
+Analogy confidence: 82/100
 
 ## What should happen next
 

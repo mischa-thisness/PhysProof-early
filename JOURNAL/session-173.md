@@ -71,10 +71,8 @@ None this session (dashboard focus).
 - `CLAUDE.md` (added STRATEGY.md reference)
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+A well-made tuning fork or taut string can only ring at honest, real pitches — that is exactly the guarantee a self-adjoint operator gives: its eigenvalues are always real numbers. Berry and Keating's bet is that somewhere there is one special instrument whose complete list of natural pitches is precisely the mysterious set of Riemann zeta zeros; if that instrument exists, then because a real instrument's pitches are all genuine reals, every zero is forced to sit on a single line. This session drafted the blueprint for that instrument as a new Lean structure — leaving the two load-bearing 'it really rings that way' links as openly marked open conjectures — and redrew the project's wall-map so the trail visibly forks toward both the Yang-Mills summit and this Riemann one.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 The RH Berry-Keating node connects spectral theory (the Yang-Mills critical path) to number theory, creating a "spectral bridge" visible on the dependency graph. The same unbounded operator infrastructure that's needed for the mass gap (spectral theorem, Stone's theorem) would also enable the Berry-Keating formulation. The critical path now branches: `spectral_thm` leads to BOTH `ym_mass_gap` AND `riemann_hypothesis`.

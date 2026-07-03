@@ -49,10 +49,8 @@ Fix build errors (stale assert_no_sorry guards) and prove medium-difficulty sorr
 - Scanner: 125 open, 512 done
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Most of this session was about proving that infinite piles actually settle to a finite answer. The 2D gauge theory's partition function is an endless sum, and we showed each successive term shrinks fast enough that the whole tower has a finite height — like coins whose diameters keep halving so quickly the stack tops out. The Schwinger functions are measurements taken in bigger and bigger boxes, and we proved those readings crowd together ever more tightly, so they pin down one stable infinite-volume value; the string tension was likewise defined as the number a shrinking ladder of ratios approaches. One claimed shortcut turned out to be a wrong turn on the map, and the session honestly marked it a dead end instead of forcing it.
+Analogy confidence: 80/100
 
 ## What should happen next
 1. **Parallel proof session on SpectralMeasure.lean** — top 4 targets (norm_sq_stepApprox_diff_le, integralDomain_dense, stepApprox_convergence, cauchySeq_truncIntegrals) each unblock 6. These are the highest-impact targets remaining.

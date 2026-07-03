@@ -91,10 +91,8 @@ All mathematical components independently verified (structural frame + 31K compu
 Scanner: 112 open, 533 done (+2 net)
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+A crew of eight inspectors sweeps the project's blueprints at once, less to build anything new than to catch bad rules. One finds a load-bearing claim that read 'if this bridge is solid, then that unrelated bridge across the country is solid too' — nonsense — and rewrites it to promise only that a matching bridge exists. Another spots a brick-stacking formula that silently topples unless the bricks are pre-cut to fit, and flags 'measure the bricks first' as a missing precondition. A third notices the rulebook for combining two rotations forgot the page saying 'doing move A then move B equals the single combined move,' and pens it back in.
+Analogy confidence: 74/100
 
 ## What should happen next
 

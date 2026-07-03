@@ -47,10 +47,8 @@ The file reorganization reveals that Lean's single-pass processing model creates
 The `noInput` predicate needs to handle loop unrolling: when `bfExecOne` encounters `.loop body`, it replaces it with `body ++ [.loop body] ++ rest`. The `noInput` predicate must recursively check loop bodies AND survive this expansion. This means `bfExecOne_preserves_noInput` is more than a simple structural lemma — it must account for the operational semantics of loop unrolling.
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Two tidy-up wins. First, picture flat-pack furniture whose manual told you to bolt a shelf onto a frame you hadn't built yet: the furniture was always assemblable, so just reshuffling the manual's pages so every step uses only parts made earlier turned an 'impossible' step trivial without changing a single piece of wood — that is exactly the file reorder that made one obstruction vanish by moving 1318 lines of helper definitions above the step that calls them. Second, they proved that a machine which never reads a certain input drawer dispenses the identical result no matter what junk you leave in that drawer: for little programs that never consult fresh input, the output depends only on the working scratch-tape, never on the leftover contents of the unused input buffer.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 Two parallel advances on the mass gap critical path:

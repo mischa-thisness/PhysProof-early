@@ -53,10 +53,8 @@ All 7 sorrys blocked. Root cause: `TimesliceHilbert` lacks InnerProductSpace (ne
 Scanner: 112 open, 540 done (+7 net from session start count of 533)
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a quantum observable as a sculpture you can inspect, and a spacetime symmetry (a rotation, shift, or boost) as walking to a new vantage point around it. This session built the recipe for measuring from another angle — step to the new viewpoint, make the measurement, then step back — and proved that the empty room (the vacuum) looks identical from every viewpoint, and stays unchanged as time passes. The formalization also surfaced a quiet gap: a move that merely keeps every distance intact guarantees you never blur two things together, but on its own it does not hand you a way back; only the group law — that undoing a step g is the same as taking the opposite step g-inverse — supplies the return route the construction needs.
+Analogy confidence: 82/100
 
 ## What should happen next
 

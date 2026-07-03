@@ -29,10 +29,8 @@ No sorry status changes this session — focus was on tooling/audit infrastructu
 Scanner: 134 open, 501 done
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session installs automated quality inspectors along the project's assembly line. Two are gauges wired straight into the machine (compile-time Lean checks): one catches a part stamped "finished" that is actually hollow inside — an unproven placeholder smuggled into a definition, which pretends the thing exists instead of honestly leaving an IOU — while the other flags parts shipped with a blank spec label. Four more are handheld checklists (scripts) that cross-check the parts list against the master blueprint, tally how many parts carry a source citation, and validate their tags, all fired by one "run every check" button. Finally an audit sorts every flagged defect onto a triage corkboard, from fix-first to fix-later, so the crew knows what to repair next.
+Analogy confidence: 86/100
 
 ## What should happen next (from AUDIT-ACTIONS.md)
 1. **C1**: Prove `adjoint` definition — unblocks 34 downstream declarations

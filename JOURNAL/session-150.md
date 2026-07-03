@@ -60,10 +60,8 @@ Note: Build was broken at session start (stale assert_no_sorry guards from sessi
 Scanner: 118 open (-5 net from session 149), 523 done (+3)
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture building up a measurement by adding a chain of straight steps, where every new step points in a fresh direction exactly at right angles to all the earlier ones. Because the steps are perpendicular, the many-dimensional Pythagorean theorem says the total straight-line distance-squared is just the running sum of the individual step-lengths-squared, so once a fixed ceiling caps that total distance the steps you keep adding are forced to shrink toward nothing — and your position stops drifting and locks onto one definite point. That is exactly the move the session made: successive truncated spectral integrals add orthogonal pieces (the squared-length identity), the total length is bounded, so the tail shrinks and the approximating sequence converges to a well-defined operator; a companion result also caps the operator's gain so its output can never be longer than a fixed multiple of its input.
+Analogy confidence: 80/100
 
 ## What should happen next
 1. **Make `cauchySeq_stepApprox_fixed` public** in SpectralMeasure.lean — unblocks `spectralUnitaryGroup_inner_continuous` in StonesTheorem

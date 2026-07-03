@@ -37,10 +37,8 @@ No Lean proofs this session — this was an infrastructure/security hardening se
 - Scanner: 130 open, 507 done
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session was a building-wide safety inspection rather than new construction: a crew swept every room of the project (142 files), fitted the public entrance with screens that neutralize anything a visitor tries to smuggle in (escaping dashboard inputs against XSS) plus a turnstile capping how many people can push through per minute (request rate limiting), and adopted a photocopy-the-ledger-before-you-edit-it rule so a botched write to a critical record can always be rolled back (the sorry-db backup-then-replace pattern). The one job they couldn't finish was wiring in new smoke detectors, because this alarm panel has no quiet warning setting: every one of the roughly two dozen already-known small fires would blare as a full emergency until each is individually tagged as known-and-tolerated (the linters that lack a warning-only mode and need per-case exemptions first).
+Analogy confidence: 83/100
 
 ## What should happen next
 1. **Activate `sorryInDef` + `barePropField` linters**: Add `@[nolint sorryInDef]` to ~21 known sorry'd definitions and `@[nolint barePropField]` to ~5 known bare-Prop structures, then uncomment the `#lint` line in `PhysProof.lean`

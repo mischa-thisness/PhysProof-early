@@ -22,10 +22,8 @@
 ## Formalization insights
 
 ## In plain language
-In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a librarian walking the entire collection and clipping a short description card plus a "further reading" slip onto every one of the ~91 books, so the library's catalog finally has an entry for all of them instead of blank gaps. Along the way she corrects one card that pointed to the wrong shelf and updates the master shelving list so the newly arrived volumes are accounted for. No new books were written this pass — the point was to label the shelves and make the catalog complete.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 
