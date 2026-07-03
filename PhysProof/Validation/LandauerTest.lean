@@ -139,6 +139,7 @@ PAPER: Landauer, "Irreversibility and Heat Generation in the Computing Process",
 -/
 
 import PhysProof.Validation.TestablePrediction
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -221,6 +222,55 @@ theorem landauer_bound_nontrivial :
   · norm_num [landauer_erasure_jun]
   · norm_num [landauer_erasure_berut]
 
+/-! ## Derived-encoding cross-reference (witness-depth upgrade, s704)
+
+The Bérut record stores `1.02 ± 0.07` in units of kT ln 2, converted from the
+paper's raw `(0.71 ± 0.05) kT` by dividing by ln 2 — exactly the step where the
+session-647 kT-vs-kT-ln-2 slip occurred (see the `landauer_erasure_berut`
+docstring). Until s704 that conversion lived only in prose; the theorem below
+machine-checks it against Mathlib's 9-digit `Real.log 2` bounds. -/
+
+/-- **The Bérut kT → kT ln 2 encoding is machine-checked.** The stored value
+    `1.02` and uncertainty `0.07` are the correct roundings of the paper's raw
+    `0.71 kT` and `0.05 kT` divided by `ln 2`: both sit within half an ulp
+    (`1/200 = 0.005`) of the exact quotients
+    `0.71/ln 2 = 1.02431…` and `0.05/ln 2 = 0.07213…`.
+
+    **Load-bearing falsifiability:** the statement projects
+    `landauer_erasure_berut.value`/`.uncertainty`, so re-introducing the s647
+    slip (storing `0.71` directly) breaks the build — `|0.71/ln 2 − 0.71| ≈ 0.314`,
+    sixty-three times the `1/200` tolerance (flip-checked in scratch, s704).
+
+    **Honest scope:** this derives the unit *conversion*, not the measurement —
+    `0.71 kT` itself stays an external empirical input (Bérut 2012, Nature 483). -/
+theorem berut_encoding_matches_derived :
+    |(71 / 100 : ℝ) / Real.log 2 - (landauer_erasure_berut.value : ℝ)| < 1 / 200 ∧
+    |(5 / 100 : ℝ) / Real.log 2 - (landauer_erasure_berut.uncertainty : ℝ)| < 1 / 200 := by
+  have hl := Real.log_two_gt_d9
+  have hu := Real.log_two_lt_d9
+  have hpos : (0 : ℝ) < Real.log 2 := lt_trans (by norm_num) hl
+  constructor
+  · rw [abs_lt]
+    constructor
+    · rw [lt_sub_iff_add_lt, lt_div_iff₀ hpos]
+      simp only [landauer_erasure_berut]
+      push_cast
+      nlinarith
+    · rw [sub_lt_iff_lt_add, div_lt_iff₀ hpos]
+      simp only [landauer_erasure_berut]
+      push_cast
+      nlinarith
+  · rw [abs_lt]
+    constructor
+    · rw [lt_sub_iff_add_lt, lt_div_iff₀ hpos]
+      simp only [landauer_erasure_berut]
+      push_cast
+      nlinarith
+    · rw [sub_lt_iff_lt_add, div_lt_iff₀ hpos]
+      simp only [landauer_erasure_berut]
+      push_cast
+      nlinarith
+
 /-! ## TestablePrediction instances -/
 
 inductive LandauerTest : Type
@@ -264,6 +314,7 @@ theorem landauerBerutTest_consistent :
 #check LandauerBerutTest
 #check landauerTest_consistent
 #check landauerBerutTest_consistent
+#check berut_encoding_matches_derived
 
 /-! ## Long-chain reasoning: both measurements bracket the Landauer limit -/
 

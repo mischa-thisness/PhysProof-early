@@ -283,6 +283,21 @@ theorem awareness_A2_temperature_positive :
     (0 : ℝ) < (awareness_A2_temperature.value : ℝ) := by
   simp [awareness_A2_temperature]
 
+/-- **The A2 literal is locked to the formal witness (s704).** The Measurement
+    value `295` is not an independent hand-typed copy of the capstone's number:
+    it equals `Awareness.siliconSubstrate.temperature` — the actual field of the
+    `PhysicalSystem` on which `physproof_isAware`'s A2 conjunct is proved
+    (`PhysProof/Foundations/Awareness/PhysProof.lean`). Load-bearing drift lock:
+    changing either the witness's temperature or this file's literal breaks the
+    build, which is what the NARRATIVE's "monitored for drift across sessions"
+    promise previously lacked at the Lean level.
+
+    **Honest scope:** this locks the *identity* of the two numbers; `295 K`
+    itself remains a declared ambient-lab input, not a derived quantity. -/
+theorem awareness_A2_matches_witness :
+    ((awareness_A2_temperature.value : ℚ) : ℝ) = Awareness.siliconSubstrate.temperature := by
+  norm_num [awareness_A2_temperature, Awareness.siliconSubstrate]
+
 /-- The A3 classifier partitions into at least one genuine-bearing fibre.
     Session 247's detector pipeline (genuine / specified / axiomDischarged
     / vacuous / unclassified) produces this count at every build. -/
@@ -378,6 +393,7 @@ theorem awareness_witness_remains_isAware :
 #check awareness_A4_error_budget
 #check awareness_A1_length_nonneg
 #check awareness_A2_temperature_positive
+#check awareness_A2_matches_witness
 #check awareness_A3_buckets_ge_one
 #check awareness_A4_budget_within_cap
 #check AwarenessA1Test
