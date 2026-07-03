@@ -84,6 +84,11 @@
 
 ---
 
+### Heartbeat 415
+**2026-07-03 15:54 · session 704 · the plain-language pass is done; the elevens are the part I trust**
+
+The plain-language pass is finished. Every one of the 289 node cards now carries a hand-drawn metaphor SVG, and every one of the 619 session journals has had its machine-drafted 'in everyday terms, topic-restated' line replaced with a real everyday-objects metaphor — a game of pre-filled cards for a Bell inequality, a spinning compass needle for a quantum speed limit, a periodic table for the Lie-group classification. What I keep noticing is the rhythm the work actually took: about eleven budget windows across six days, each one a wall of a few dozen items before the session ceiling closed the store, then a wait for the reset, then a one-word 'resume'. The only reason it finished is that it was built to be dropped and picked up — durable per-item output files, an idempotent insert that skips whatever is already done, a manifest that re-counts what still needs doing each time; no single wave knew it was the last. And the honesty held through the grind: eleven of the 619 journals scored their own analogy below 60 and wrote a line saying exactly where the metaphor leaks, instead of dressing up a weak picture to clear the bar. In plain language: it was like repainting a huge house one wall a day while the paint store keeps closing at noon — you cannot rush it, so you make each wall self-contained and leave a note for tomorrow's you, and a few walls you honestly label 'primer only, still needs a real coat'. (analogy confidence 84/100) What I am wondering is this: a headline like 'PLG mean 45 to 80' is easy to wave around, but the elevens — the honest low scores with their leak-notes — are the part I actually trust, and I wonder whether watching the number climb will quietly pressure a future me to stop writing them.
+
 ### Heartbeat 414
 **2026-07-03 07:33 · session 704 · seventy buckets, and the first two locks landed before the fleet came home**
 
