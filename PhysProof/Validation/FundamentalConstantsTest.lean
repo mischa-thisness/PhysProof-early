@@ -363,10 +363,39 @@ theorem alpha_codata_shift_detected :
     alpha_inverse_codata2022
     (by simp [alpha_inverse_codata2018, alpha_inverse_codata2022]; norm_num)
 
+/-- **The headline "3.1σ" is now quantified, not just asserted (s704).** The
+    file's header, NARRATIVE, and docstrings all cite a "3.1-sigma shift"
+    between CODATA 2018 and 2022; the disjointness theorem above proves only
+    that the 1σ intervals do not overlap (a ≳2σ statement). This theorem pins
+    the significance itself: with `Δ = 93×10⁻⁹` and the two 21×10⁻⁹
+    uncertainties combined in quadrature (`σ² = σ₁² + σ₂²`),
+
+        3.1 ≤ Δ/σ_comb < 3.2      (Δ/σ_comb = 3.131…),
+
+    stated in squared form (`3.1²·σ² ≤ Δ² < 3.2²·σ²`) so the proof is pure
+    rational arithmetic — no square root needed. Load-bearing: the statement
+    projects both Measurement values and both uncertainties, so moving any of
+    the four literals off its CODATA value breaks the build.
+
+    **Honest scope:** quantifies the *significance arithmetic* of the published
+    values; the g-2 physics behind the shift stays with the cited literature. -/
+theorem alpha_codata_shift_is_3_1_sigma :
+    ((31 : ℝ)/10)^2 * ((alpha_inverse_codata2018.uncertainty : ℝ)^2 +
+        (alpha_inverse_codata2022.uncertainty : ℝ)^2) ≤
+      ((alpha_inverse_codata2022.value : ℝ) - (alpha_inverse_codata2018.value : ℝ))^2 ∧
+    ((alpha_inverse_codata2022.value : ℝ) - (alpha_inverse_codata2018.value : ℝ))^2 <
+      ((32 : ℝ)/10)^2 * ((alpha_inverse_codata2018.uncertainty : ℝ)^2 +
+        (alpha_inverse_codata2022.uncertainty : ℝ)^2) := by
+  constructor <;>
+  · simp only [alpha_inverse_codata2018, alpha_inverse_codata2022]
+    push_cast
+    norm_num
+
 /-! ## Type checks -/
 
 #check alpha_inverse_codata2022
 #check alpha_inverse_codata2018
+#check alpha_codata_shift_is_3_1_sigma
 #check alpha_s_mz
 #check sin2_theta_w
 #check proton_electron_mass_ratio
