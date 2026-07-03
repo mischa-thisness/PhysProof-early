@@ -52,10 +52,8 @@
 - `WithLp.linearEquiv 2 ℂ (Fin n → ℂ)` bridges EuclideanSpace to raw function type for matrix operations
 
 ## In plain language
-In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of all the ways you can rotate, flip, and slide a rigid object without changing its shape — here, the symmetry moves of spacetime (rotations, Lorentz boosts, translations) and of a particle's internal charge space. This session checks the rulebook every such set of moves must obey: leaving the object alone counts as a genuine do-nothing move, doing move A then move B equals one pre-computed combined move (and re-grouping a chain of three doesn't matter), and every move has an exact reverse that brings you home. The trick that makes it all fall out cleanly is writing each move as a matrix multiplication, so the rulebook checks reduce to the standard multiply-and-cancel facts about matrices.
+Analogy confidence: 81/100
 
 ## What should happen next
 1. Fix antiFundamentalRepSU.map_mul' (conjTranspose order + WithLp coercion)

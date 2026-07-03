@@ -18,10 +18,8 @@ We have identified the core blockers in the `ItFromBit` track (specifically the 
 If an AI agent runs a bash script that launches a `curl` request in the background (using `&`), the AI's execution environment will likely kill the subprocess before the TLS handshake finishes. The `emit.sh` script was succeeding locally but failing to push to the dashboard simply because it was trying to be "non-blocking". Sometimes, slowing down by 100ms to run synchronously is the only way to actually communicate.
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session swapped hand-machined parts for stamped, take-it-on-trust ones. Rather than forging from scratch the quantum field's particle-adding and particle-removing machinery and the 'transformer' that steps an unbounded operator down into the safe, measurable range where the spectral theorem can read it, the session installed each as a code-certified assumption — an axiom — openly labeled 'assumed to spec' instead of an unfinished blank (a sorry) the machine kept choking on. It is like framing a whole house with certified beams stamped 'per standard code' rather than casting every beam on site: the structure gets wired together fast, with each trusted joint visibly marked so no one mistakes a stamped assumption for a load test you actually ran.
+Analogy confidence: 72/100
 
 ## How this connects to the mass gap
 By pivoting from purely bottom-up functional analysis (which is currently blocked by missing Mathlib infrastructure) to a top-down axiomatic approach, we intend to establish the formal structural scaffolding for the Yang-Mills mass gap faster. Proving things *assuming* the spectral theorem connects the end-goal directly to the prerequisites, ensuring we don't build analytical towers that fail to integrate topologically later.

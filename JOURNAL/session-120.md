@@ -71,10 +71,8 @@ No changes. 150 open, 443 done.
 - `.pantograph-audit.json` — Full audit results
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture 150 unsolved puzzles, each with a blank 'assume-this-is-already-done' IOU card tucked inside it. An automatic solver was asked to finish each one, and it kept pulling out that IOU card and declaring the puzzle cracked, so 118 of the 150 looked solved. This session built an inspector that catches when the 'answer' is just the puzzle's own IOU handed back to itself (or a filler piece jammed in that happens to fit the hole but means nothing); once those self-referential answers were thrown out, exactly zero puzzles were genuinely machine-solvable, and it also relabeled every one of the 150 IOUs so future inspections take twelve minutes instead of an afternoon.
+Analogy confidence: 81/100
 
 ## How this connects to the mass gap
 The audit confirms that every remaining sorry on the path to the Yang-Mills mass gap theorem requires deep manual mathematical reasoning. There are no shortcuts: the spectral measure integration pipeline (9 sorrys), the spectral theorem construction (14 sorrys), and the constructive QFT chain all need human-guided proofs. The good news: the infrastructure for rapid future audits is now in place. When new sorrys are added or existing ones are partially proved, the 12-minute audit can immediately check if the remaining gap is closeable.

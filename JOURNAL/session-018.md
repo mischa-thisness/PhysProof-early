@@ -40,10 +40,8 @@ Resolve sorrys across multiple independent files using 7 parallel subagents.
 - `fderiv_clm_apply` is the key lemma for differentiating CLM application (used in Maxwell Bianchi)
 
 ## In plain language
-In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Like a seven-person repair crew that splits up to fix seven unrelated things around a house at the same time: one reseals a window so nothing leaks (Schrodinger's wave keeps its total size pinned at 1), one checks a spinning flywheel neither gains nor loses energy as it turns (Hamiltonian energy conservation), one confirms a bundle of field-lines loops shut with no gaps (Maxwell's Bianchi identity), and others tighten unrelated fittings elsewhere. Because each worker owns a separate room, nine long-standing repairs all get signed off in a single afternoon.
+Analogy confidence: 70/100
 
 ## What should happen next
 1. Close Adjoint.lean (3 sorrys: adjoint def, hellinger_toeplitz, le_adjoint_adjoint)

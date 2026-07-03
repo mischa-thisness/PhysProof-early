@@ -83,10 +83,8 @@ Also `so3_trace_givens12` (medium, ~15 lines) — trace of Givens rotation = 1 +
 - `PhysProof/Algebra/LieGroup/CompactSimple.lean` — +100 lines (helper lemmas + proof structure)
 
 ## In plain language
-In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture spinning a globe any which way: no matter how you turn it, there is always one line straight through it — a pair of poles — that lands exactly where it started. This session proved that fact (every 3-D rotation keeps some axis fixed) and that the amount of turn you see doesn't change if you walk around and watch the same spin from a different side. From these two facts it laid out the skeleton of a bigger claim: the collection of all 3-D rotations is indivisible — you can't scoop out a smaller self-contained family of spins that survives being viewed from every angle, because plain half-turns can be combined to rebuild every possible rotation.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 SO(3) simplicity → SU(2) simplicity (via double cover) → SU(n) simplicity for all n ≥ 2 → CompactSimpleLieGroup instances for SU(n), SO(n) → the Yang-Mills mass gap theorem statement quantifies over ALL compact simple gauge groups, so these instances make the quantifier computationally meaningful.

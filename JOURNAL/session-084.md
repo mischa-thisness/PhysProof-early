@@ -97,10 +97,8 @@ Scanner: 107 open, 304 done (estimated — DB updated by make end pipeline)
 - `scripts/push-dashboard.sh` — curious300 upload
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a row of clock hands, each pinned to point some direction around its dial (the unit-circle numbers), arranged so that all their turns stacked together land you back on the exact starting mark (their product is 1). The session's headline result reads off each hand's angle and then winds one hand back by a whole number of complete 360-degree laps — which leaves it pointing the same way — so that now the angle readings add up to exactly zero. A companion result concerns a machine that peels one item off a stack sorted into numbered layers: it proves the peeler always drops you down exactly one floor of the staircase (from level n+1 to level n) and never scrambles the layers — the bookkeeping that lets a fermion-annihilation operator lower the particle count by precisely one.
+Analogy confidence: 83/100
 
 ## How this connects to the mass gap
 `adjust_angles` is a component of `expMap_surjective` (exp : su(n) → SU(n) is surjective), which proves that every element of SU(n) — the gauge group of QCD — can be reached by exponentiating a Lie algebra element. This is needed for the gauge field theory: the Yang-Mills connection takes values in su(n), and gauge transformations are elements of SU(n). Without surjectivity, there could be gauge transformations unreachable from infinitesimal symmetries, breaking the connection between the Lie algebra (where physics is usually formulated) and the Lie group (where gauge transformations live).

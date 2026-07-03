@@ -57,10 +57,8 @@ Scanner: 148 open, 447 done (+1 this session)
 - `PhysProof/Algebra/LieGroup/CompactSimple.lean` — +359 lines
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a globe you can spin any which way; the complete set of all its possible turns is the group SO(3). Now imagine a rulebook of permitted spins that is closed in a particular way: whenever a spin is allowed, that same spin performed from every re-oriented vantage point is allowed too. This session proves that if such a rulebook permits even one 180-degree half-turn, it is forced to permit every possible turn of the globe — re-doing that single flip from different viewpoints and then stacking flips together reaches all of them, so there is no self-contained 'partial' rulebook that contains a half-turn yet stops short of the whole. That is exactly what it means for the rotation group to be simple, with no proper closed sub-collection of moves.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 `so3_pi_rotations_cover_all_traces` is the penultimate step in the SO(3) simplicity proof. Once `so3_iterate_to_pi_rotation` is proved, SO(3) is formally simple — no proper normal subgroups. This feeds into the compact simple Lie group classification (SU(n) for n≥2, SO(n) for n≥3 n≠4, etc.) which is needed for the GUT phase: the Standard Model gauge group SU(3)×SU(2)×U(1)/Z₆ embeds into SU(5), and the simplicity of SU(3) (QCD) is what makes the Yang-Mills mass gap a well-posed question for the strong force.

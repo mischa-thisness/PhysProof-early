@@ -132,10 +132,8 @@ Create the entire pregeometry sub-phase (6F-6K): 10 new Lean files formalizing W
 | **Total** | 2066 new | 10 new files + 2 modified |
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session builds spacetime from scratch out of nothing but a shoebox of index cards, each saying only "this event happened before that one" — a stack of ordered before/after slips (a causal set), with just enough cards in any interval to count them (locally finite). From that bare ordering it sets out to recover distances and shape (geometry read off from the sorting), measures how curved a surface is the way a tiler spots a dome by the wedge-shaped gaps left when flat triangular tiles meet at a corner (Regge deficit angles), and weighs how much a region can "know" by finding the narrowest place to snip a mesh of connecting threads (entropy as a minimum cut). The pleasant surprise: the very filing-system rule for those before/after cards is already a standard off-the-shelf bracket in the toolbox (Mathlib's locally-finite partial order), so no custom cabinet had to be built.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 Pregeometry completes the "It from Bit" story at the deepest level. Previously PhysProof formalized how spectral gaps (the mass gap) are computable by BF programs. Now it formalizes how the SPACETIME in which those spectra exist is itself an information-theoretic construct:

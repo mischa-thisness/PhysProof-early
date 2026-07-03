@@ -67,10 +67,8 @@ elaborator too. A type annotation that looks redundant to a mathematician is act
 essential information for the type checker.
 
 ## In plain language
-In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The headline result finishes the integration-by-parts move at the heart of the calculus of variations: sliding a derivative off the little wiggle you add to a path and onto the momentum factor sitting beside it, the way you can hand the job of stirring from one hand to the other only if both hands keep moving smoothly. This session's real labor was the fine print of that hand-off, checking that the momentum's rate of change never jumps (continuity) and that the leftover piece can genuinely be summed across the whole time interval (integrability), so the swap is actually legal. A second fix patches a bookkeeping rule for the Hodge star: its sign-flip formula only applies to a single-grade form, like a discount that is valid only when every item in the basket is the same kind, never a mixed cart.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 `first_variation_by_parts` is now fully proved — the integration-by-parts step that

@@ -28,10 +28,8 @@ We have 96 proved sorrys. We have a build that passes with 8193 jobs. We have a 
 The irony: the *correct* mass gap definition already exists at `SpectralMeasure.lean:181` (using the spectral measure). We built the right tool and then didn't use it in the theorem that matters most. The type system caught every syntax error but couldn't catch a physics error. That's what audits are for.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session was a home inspection, not construction: four inspectors walked the codebase asking yes/no safety questions — are the axioms sound, does anything leak, are any wires crossed? — and everything came back clean. The real find was that the project's flagship blueprint, the Yang-Mills mass-gap theorem, was written to measure the wrong thing. Like a spell-checker that confirms every word is spelled correctly while missing that the sentence states a false fact, the type system had certified all the syntax but could not see that the statement used a ruler too short for the job (bounded instead of unbounded operators) and hunted for evenly spaced ladder rungs (eigenvalues) in what is really a smooth ramp (continuous spectrum). No walls were moved, but the plan was caught describing the wrong house.
+Analogy confidence: 85/100
 
 ## How this connects to the mass gap
 This session is about making sure the question is right before we try to answer it. A formally verified proof of a wrong statement is worse than no proof — it gives false confidence. The three bugs in the Wightman axioms mean that even if someone proved `yang_mills_existence_and_mass_gap` as currently stated, it wouldn't prove what Clay and Jaffe-Witten asked for. Fixing the statement — threading `UnboundedOperator` and `SpectralMeasure` through `WightmanTheory` — is the single highest-impact change for the project. It connects every sorry in the spectral theory track (Phases 1A-1E) directly to the theorem statement, making the dependency chain honest.

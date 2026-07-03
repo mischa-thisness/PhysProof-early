@@ -37,10 +37,8 @@ All 17 checks ran at session start:
 Scanner: 124 open, 460 done (+2 net this session)
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session did two small measurement checks plus some workshop tidying. First it confirmed that a weighed value — the proton's mass, read off with a tiny plus-or-minus error band — sits entirely above the zero mark, the way you'd verify that a scale's reading and its wobble both stay in positive territory. Second it tested a warranty-style prediction: an old theory promised the proton would fall apart within about 10^31 years, but experiments have already watched protons survive far longer than that, so the prediction gets stamped 'disproven.' Alongside these, it re-stickered the to-do list's difficulty tags — catching jobs mislabeled 'easy' that were really hard (or even impossible) — so tomorrow's worker reaches for the right tools instead of chasing a dead end.
+Analogy confidence: 84/100
 
 ## What should happen next
 1. **Expose `integralBounded`'s internal hconv** — THE critical path blocker. Either add a public accessor or restructure so `norm_integralBounded_le` can use `norm_pvmIntegralMap_le` directly.

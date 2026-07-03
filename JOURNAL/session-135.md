@@ -65,10 +65,8 @@ Analyze 85 viXra mathematical physics papers for relevance to PhysProof, then im
 - Scanner: ~140 open, ~600 done (up from 125/501 — new items added)
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The session's centerpiece takes the machine that nudges the lattice gauge field forward by one tick of time and shows it splits cleanly into a three-layer sandwich: two identical outer slices (a half-dose of the potential energy, exp(-beta*V/2), applied at each end) with a kinetic 'filling' stirring things in between. Because the two outer slices are exactly the same, the sandwich looks identical when you flip it over, and that mirror symmetry is precisely what forces the operation to never assign a negative weight to any configuration (reflection positivity, proved by rewriting each field as filling times slice). A second thread shows that as you tile the system over ever-larger regions, each region's readings stay under one fixed ceiling, so their eventual limit stays under that same ceiling too.
+Analogy confidence: 80/100
 
 ## What should happen next
 1. **Prove `geometric_cauchy_bound`** — pure real analysis, ~50 lines, uses `tsum_geometric_of_lt_one`

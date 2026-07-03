@@ -131,10 +131,8 @@ Scanner: 120 open, 371 done (+5 net this session), 45 newly resolved
 - `MartinLofRandomness.lean` — +203 lines (MLTest fix + forward Schnorr)
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Eight workers each tightened a different bolt on the same big machine at once. The centerpiece result shows that a whole family of ever-wigglier quantum wave-shapes always stays tucked under one envelope that fades to nothing toward the edges — however many bumps a shape grows, it never pokes out the top. Along the way three of the workers noticed that some of the rulebooks they were checking against were secretly blank — a lock that every key opened, and a fuel gauge set impossibly low — so before signing off they rewrote each rulebook to actually say what it was supposed to.
+Analogy confidence: 64/100
 
 ## How this connects to the mass gap
 The Gaussian envelope completing the Hermite function infrastructure means the harmonic oscillator Fock space chain is getting closer to fully proved — each mode of the free field IS a harmonic oscillator, so `creation_annihilation_L2_adjoint` being fully proved is direct progress toward the free scalar field mass gap. The `SpectralTheorem` bounded transform roundtrip identities (φ∘ψ=id, ψ∘φ=id) are the change-of-variables core needed for the spectral theorem T=∫λdE(λ), which is the mathematical foundation of quantum observables. The Stone's theorem surjectivity completions advance the U(t)=exp(-iHt) correspondence. Kolmogorov invariance and Schnorr's theorem strengthen the "probability from computation" layer connecting algorithmic information to the Born rule.

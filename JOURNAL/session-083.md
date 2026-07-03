@@ -129,10 +129,8 @@ Scanner: 109 open, 302 done (+5 net done this session)
 - `PhysProof/Physics/CondensedMatter/BandGap.lean` — +3 (signature update for it_from_bit_bridge)
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a repair crew splitting up to work on ten stuck parts of one big machine at once. One mechanic finishes a clean job — showing that a quantum system carries zero uncertainty exactly when it sits in a single definite state, the way a balanced scale reads zero only when nothing at all is tipping it. Others can't finish their monster parts in one go, so they saw each into smaller, separately-fixable sub-pieces (the spectral theorem, the exponential map onto the rotation group) and label the bolts still to tighten. And a few discover their part was cut to the wrong blueprint — a real-valued gadget where the physics demands a complex-valued one — and flag the mis-spec instead of forcing a bad fit.
+Analogy confidence: 71/100
 
 ## How this connects to the mass gap
 The spectral theorem decomposition (Agent 10) is the most architecturally significant result: `spectral_theorem` is now a structured proof with `pushforwardPVM` and `constructSpectralPVM` sorry-free, blocking only on `bounded_spectral_theorem` from PVMBridge. This makes the critical path dependency crystal clear: **spectralPVM → bounded_spectral_theorem → constructSpectralPVM_represents → spectral_theorem → Stone's theorem → Wightman axioms → mass gap**. Meanwhile, eliminating FockSpace definition sorrys (annihilationComponent, fermionic annihilation) reduces axiom contagion toward the free field construction that demonstrates the mass gap for the simplest case. The von Neumann entropy result (S=0 iff pure) connects quantum Darwinism to the information-theoretic bridge layer, and the It-from-Bit forward direction directly links BF gap detection to the mass gap statement.

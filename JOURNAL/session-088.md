@@ -112,10 +112,8 @@ Scanner: 119 open, 319 done
 - PhysProof/Targets/SpectralGapUndecidability.lean — gap detector
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a night shift at a big repair shop. First the foreman walks the floor with the maintenance logbook and reconciles it against the actual machines: crossing out a dozen entries that were just margin scribbles rather than real fixes, and correcting fifty-odd tickets whose stated locations had drifted because parts had been moved around. Then eight repair crews each take a different broken machine and close its ticket in parallel — one re-threads a spool so it seats in its frame, one proves a load-bearing beam holds the full stack, one crew catches a genuine wiring fault where a sorting machine was reading from the very same bin it was writing into (jamming the line) and re-routes it, and two machines come off the floor fully repaired. It is breadth work: one crew, many small independent fixes in a single night, plus one real defect found.
+Analogy confidence: 73/100
 
 ## How this connects to the mass gap
 The multiParticle_energy_bound (∑ω≥nm) is THE key inequality for the free scalar mass gap: no spectral contributions in (0,m). The Segal field operator definition connects the abstract Fock space to physical field operators. PerronFrobenius eigenvector extraction is needed for transfer matrix spectral gaps in lattice QCD. Stone's theorem algebraic core connects spectral measures to unitary groups — the bridge between Hamiltonian dynamics and spectral theory. Every proof this session directly serves the Yang-Mills pipeline.

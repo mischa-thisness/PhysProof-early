@@ -46,10 +46,8 @@ Session 51: broad swarm across 8 files — retries for GapCorrectness/CompactSim
 The Heisenberg uncertainty principle — arguably the most famous equation in physics after E=mc² — proved in ~50 lines of Lean4. The proof is pure linear algebra: the commutator expectation decomposes as ⟨u,v⟩ - conj(⟨u,v⟩) where u = (A-⟨A⟩)ψ and v = (B-⟨B⟩)ψ, then |z - z̄| ≤ 2|z| and Cauchy-Schwarz give ΔA·ΔB ≥ ½|⟨[A,B]⟩|. The uncertainty principle isn't mysterious — it's the triangle inequality applied to inner products of shifted operators. The mystery is only in the physics interpretation, not in the mathematics.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session's centerpiece nails down why you can't measure a particle's position and its speed both perfectly sharp at once. Picture each measurement as an arrow: once you re-center each arrow on its own average reading, an everyday fact about arrows kicks in — the product of two arrows' lengths can never dip below the size of their overlapping shadow (Cauchy-Schwarz). That overlap is fixed by how much the order of the two measurements matters, the way stacking two spins on a top in a different order leaves it tilted differently; if the order matters at all, the product of the two measurement fuzzinesses has a hard floor it can't fall through. The proof shows the famous uncertainty principle is really just the triangle-inequality-for-arrows dressed in physics.
+Analogy confidence: 78/100
 
 ## How this connects to the mass gap
 The Schrödinger equation (iℏ∂ψ/∂t = Hψ) is the non-relativistic version of the dynamics that, in QFT, becomes the Wightman axiom W2 (unitary representation of the Poincaré group). The uncertainty principle constrains the joint measurability of energy and time — the mass gap Δ means you can't create a particle faster than ℏ/Δ. The harmonic oscillator's zero-point energy (H|0⟩ = ω/2 |0⟩) is the simplest mass gap: even in the vacuum, there's energy ω/2, and the first excited state is at 3ω/2, giving gap Δ = ω. And the gauge transformation group structure is exactly what makes Yang-Mills different from the free field — the gap comes from the non-abelian gauge symmetry.

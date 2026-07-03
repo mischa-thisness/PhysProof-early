@@ -38,10 +38,8 @@ Exploit newly-concrete BoseFockSpace for Phase 4 work. Prove Pauli commutators. 
 The Pauli matrices had the wrong sign convention. T_a was defined as iσ_a/2 but the docstrings said σ_a/(2i) = -iσ_a/2. With the wrong sign, [T₁,T₂] = -T₃ instead of +T₃. The agent discovered this when the proof failed — the commutator gave the negative of the expected result. Fixing the sign made all three proofs go through. Types caught the error that comments couldn't: a wrong sign in a definition is invisible to human review but immediately visible to the type checker.
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Spin a boxy object about three axes — pitch, roll, and yaw. A tiny pitch then a tiny roll doesn't land where roll-then-pitch lands; the mismatch left over is exactly a tiny turn about the third axis. This session proved that three-way "the leftover twist is always the missing third axis" rule for the su(2) generators (the algebra behind rotations and the weak force's spin), and in doing so caught a gear installed backwards — a flipped sign the written label hid, exposed the moment the crank was turned and the object spun the wrong way.
+Analogy confidence: 84/100
 
 ## How this connects to the mass gap
 The 𝔰𝔲(2) structure constants [Tₐ, Tᵦ] = εₐᵦ꜀T꜀ are the simplest non-abelian case — SU(2) is the gauge group of the weak force. The Yang-Mills mass gap asks the same question for SU(3), whose structure constants fₐᵦ꜀ generate the color force. The creation/annihilation operators on Fock space are how we build the free field — the first Wightman theory that demonstrably has a mass gap. And the curvature equivariance R_g*F = Ad(g⁻¹)F is what makes the Yang-Mills action gauge-invariant.

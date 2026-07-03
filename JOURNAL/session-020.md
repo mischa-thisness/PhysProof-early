@@ -39,10 +39,8 @@ Ultrawork parallel session targeting Semigroup, Spectrum, SpectralMeasure, Stone
 - Convention.lean defs (diagonal matrices, dot products) are decidable — no need for `noncomputable`.
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was a mixed maintenance session — several small, unrelated fixes across the library rather than one big theorem. The headline piece, Maxwell gauge invariance, says the physical field you actually measure doesn't change when you re-choose the arbitrary reference point of the potential (like re-setting where a map calls 'sea level'); it holds because measuring a smooth surface's twist in either order gives the same answer, so the adjustment cancels out. A second piece proves that two operators pairing the exact same inputs with the exact same outputs must be one and the same machine. A third shows that any position on a clock face — any point on the unit circle — can be reached by some rotation.
+Analogy confidence: 62/100
 
 ## What should happen next
 1. Fill Semigroup.lean `domain_dense` (needs Bochner integral approximate identities)

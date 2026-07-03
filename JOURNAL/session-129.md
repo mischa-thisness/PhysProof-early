@@ -109,10 +109,8 @@ Scanner: 144 open, 437 done (+5 net this session)
 - `.contagion-db`, `.signature-registry` (regenerated after fixes)
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture estimating the area under a curve by laying a staircase of rectangles across a strip, then sharpening the estimate by splitting every step into two half-width steps. This session's headline proof shows that one such splitting always stays consistent: each wide step's contribution equals its two half-steps added back together, so the staircases keep agreeing as they get finer and settle onto one definite answer. That answer is the spectral integral being built to turn an energy operator into a time-evolution clock further down the road; the rest of the session was tidying the workshop (throwing out an unused tool, re-checking the inventory logs) around that one load-bearing brick.
+Analogy confidence: 78/100
 
 ## How this connects to the mass gap
 `stepApprox_refine_one_step` is the mathematical core of PVM integration convergence. With partition refinement proved, the chain stepApprox_stepFun_eq → cauchySeq_stepApprox_fixed → cauchySeq_stepApprox → integralBounded → spectral theorem can now progress. The spectral theorem is the foundation for Stone's theorem (U(t) = e^{-iHt}), which gives the time evolution operator, which is needed for the Wightman axiom verification of the free scalar field — the first complete proof target on the road to Yang-Mills mass gap.

@@ -26,10 +26,8 @@ But to prove `H = H*` (Hermitian), you need to show that the pattern of bonds is
 The proof came down to two facts: `Or.comm` (the logical tautology "A or B iff B or A" — adjacency is symmetric) and `Nat.min_comm` (minimum is commutative — bond type doesn't depend on direction). Two commutativity lemmas, one from logic, one from arithmetic, combining to prove a fact about quantum mechanics. Math is all one thing.
 
 ## In plain language
-In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a beaded necklace where the beads are joined by alternating thick and thin threads (thick-thin-thick-thin) — that's the SSH chain of atoms with strong and weak bonds. To prove the necklace is balanced (the physicist's word is Hermitian), you only need to notice that the thread between bead 3 and bead 4 is the very same thread whether you call it '3-to-4' or '4-to-3' — a knot doesn't care which end you started tying from. This session pinned down plain, checkable recipes for a handful of such objects: where each bead sits (add up the basis steps), the necklace's alternating bond pattern, and — on the grid side — walking a test marker once around a closed loop of a wire mesh, multiplying the little turn-instruction on each wire segment together, and reading off one summary number (the Wilson loop).
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 The SSH model is the simplest system with a spectral gap — a "band gap" between its valence and conduction energy bands. When the two hopping amplitudes t1 and t2 differ, the gap is exactly `2|t1 - t2|`. This band gap IS a mass gap: it's the same `HasMassGap` predicate applied to the tight-binding Hamiltonian wrapped as an `UnboundedOperator`.

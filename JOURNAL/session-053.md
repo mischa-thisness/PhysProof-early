@@ -60,10 +60,8 @@ Broad attack on remaining 119 sorrys. GapCorrectness sub-lemma (carried from ses
 - `hodgeStar_squared_2forms_4d`: new → **done**
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was a nine-person renovation crew fanning out across a large half-built house, each finishing a different unfinished room in one sitting. One worker checked that a quick tally-sheet shortcut gives exactly the same count as the full rulebook (the gap detector proved to match its specification), while others sealed small gaps in six other rooms. The headline job was prying four decorative "INSPECTED - OK" stamps off empty doorways and replacing them with real, load-bearing fittings: the Osterwalder-Schrader entries that had merely asserted "true" now state the actual physics conditions, like reflection positivity, that they were pretending to certify.
+Analogy confidence: 70/100
 
 ## What should happen next
 1. `gapDetectorUnary_correct` BF trace — 1 sorry from fully sorry-free it_from_bit

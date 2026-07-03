@@ -62,10 +62,8 @@ Broad attack: GapCorrectness sub-lemmas, MassGapFromOS, Semigroup, EpsteinGlaser
 - MassGapFromLattice: 7 → 6
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s distribution content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session was like a repair crew moving through many half-built cabinets in one workshop at once. Several cabinets had fake cardboard panels painted to look finished (the placeholder statements that trivially said "True"); the crew tore those out and installed real wood cut to the exact right size and shape, even where the hinges still needed hanging (honest type signatures with a few gaps left). One whole cabinet got finished completely (EpsteinGlaser became sorry-free), most got the majority of their panels swapped for real parts, and the handful of panels needing special-order hardware were left clearly labeled as unfinished (the genuinely Millennium-hard pieces). One recurring check across the work was confirming that fitting two properly-aligned pieces together, or flipping one over, always leaves the joint properly aligned (the Lorentz orthochronous-closure lemmas).
+Analogy confidence: 70/100
 
 ## What should happen next
 1. Complete GapCorrectness sub-lemmas (agent still running)

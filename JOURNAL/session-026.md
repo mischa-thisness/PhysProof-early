@@ -40,10 +40,8 @@ Set up PhysProof dev environment on Legion (CachyOS, 64GB RAM). Fix antiFundamen
 - `push-dashboard.sh` fails silently when payload contains characters outside shell variable range. Always use temp files for large JSON payloads to curl.
 
 ## In plain language
-In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The headline fix was about building the right kind of mirror-image for a set of stackable moves (matrices). Think of choreography where "do move A, then move B" is itself a move. A good mirror-partner reflects each gesture on its own, so the mirror of "A then B" is still "mirror-A then mirror-B" — same order, choreography preserved (this is entry-wise conjugation, a homomorphism). The earlier broken attempt used a mirror that also swapped everyone's left-and-right roles (conjugate transpose): fine for a single move, but it secretly runs any two-step combo backwards, so "A then B" comes out as "B then A" — which is why the promise that the mirror respects stacking was provably false, not merely hard. The session also nailed down a vacuum state (a resting position with zero energy and unit length), a plain either-there-is-a-gap-or-there-isn't case split, and a check that reflecting time twice lands you exactly back where you started.
+Analogy confidence: 76/100
 
 ## What should happen next
 1. Continue critical path: SpectralMeasure.lean `integralBounded` (PVM bridge bottleneck)

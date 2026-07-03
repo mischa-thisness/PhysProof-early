@@ -111,10 +111,8 @@ Fix 17 pre-existing build errors (DensityOperator, HardwareInTheLoop, Linter), t
 - `Makefile` (pantograph-audit target + --new-only papers)
 
 ## In plain language
-In everyday terms: the world looks classical because one fact is copied across many witnesses. (Auto-drafted from this journal’s darwinism content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture sorting a beam of white light through a prism into wavelength bins and measuring how much brightness each bin catches. The keystone proof of this session shows that as you split the bins into ever-finer slices, the total brightness captured only ever climbs and never dips — because the slices sit at right angles to one another, so their catches add up like the squared sides of a right triangle (Pythagoras). That guaranteed upward climb is exactly what forces the finer-and-finer approximations to settle onto one answer, which is what lets you finally sum all the slices into a single operator — the spectral integral the Yang-Mills Hamiltonian is built from. Four more unrelated proofs (a rotation's trace, the Standard Model fitting inside the larger SU(5) symmetry, a shrink-not-grow bound on Euclidean-time evolution, and a semigroup convergence) were knocked out alongside it in the same five-worker parallel wave.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 `sum_norm_sq_proj_mono` is THE foundation for spectral integration convergence. Without monotonicity of the dyadic projection sums, the step approximations can't be shown to converge (cauchySeq_stepApprox), which means T = ∫ λ dE(λ) can't be constructed, which means the Yang-Mills Hamiltonian can't be spectrally decomposed. Today's proof — together with the Pythagorean partition identity and the integralDomain submodule structure — closes the gap between "PVM exists" and "PVM integration is well-defined." The OS contraction property (Agent 4) is equally important: it's the key estimate that makes the Euclidean time-translation semigroup well-behaved, which is how the Hamiltonian is recovered in the OS reconstruction approach.

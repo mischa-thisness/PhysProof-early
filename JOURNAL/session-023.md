@@ -47,10 +47,8 @@
 - Orthochronous condition `(Λ₁Λ₂)₀₀ > 0` is genuinely hard — requires Cauchy-Schwarz on the Minkowski inner product
 
 ## In plain language
-In everyday terms: a field is infinitely many coupled oscillators; particles are its modes. (Auto-drafted from this journal’s qft content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the allowed ways to reorient a block of spacetime — tilts and relativistic boosts — that keep a special spacetime measuring-stick reading the same length and never swap 'forward in time' for 'backward.' This session checked that these moves form a proper toolbox obeying the rules of a symmetry set: chaining two allowed moves yields another allowed move, every move has an undo that is itself allowed, there is a leave-it-alone move, and regrouping a chain of moves never changes the outcome — plus each move keeps the volume and handedness fixed. It also tossed out a hand-built part (SL2C) and bolted in a standard off-the-shelf equivalent from the parts catalog, wiping out seven loose ends at once.
+Analogy confidence: 80/100
 
 ## What should happen next
 1. Fix MulAction proofs (subtype elaboration workaround)

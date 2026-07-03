@@ -24,10 +24,8 @@ Scanner: 115 open, 327 done (unchanged)
 - PhysProof/Targets/SpectralGapUndecidability.lean — stale guard fix
 
 ## In plain language
-In everyday terms: no algorithm can always decide whether the spectral gap exists. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a mechanic who, late at night, chalks out two repair plans on the garage whiteboard for the two toughest jobs on the lot, then clocks out before picking up a single wrench because the shift ran out of hours. The one thing actually done was re-stamping an out-of-date inspection sticker on one part so the automated checklist stopped wrongly flagging it — a housekeeping touch, not a repair.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 `simultaneous_diag` unblocks `unitary_diag` → `expMap_surjective` → SU(n) connected → compact simple Lie group structure. `spectral_theorem` is THE bridge between Hamiltonians and spectral measures. Both are critical path.

@@ -118,10 +118,8 @@ Scanner: 108 open, 308 done (unchanged from session 085)
 - 1 `.lean` file — `open Classical` scope narrowed
 
 ## In plain language
-In everyday terms: prefix-free codes obey Kraft's inequality — code lengths must leave room. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a warehouse where about a third of the crates were stamped "FRAGILE — hand-carry only" out of habit, even though most held sturdy goods a forklift could move just fine. This session walked the aisles and peeled the wrong stickers off — 374 stamped crates down to 261 — leaving the warning only on the genuinely delicate ones (the real numbers that need division, the true dead-ends). Along the way it caught the clipboard used to tally which crates had proper contents-labels: it had been miscounting, making a well-documented warehouse look nearly bare (3.5%), and once fixed the real figure was 99%. The point matters because the whole warehouse is supposed to run on the forklift — the project's claim that physics is something a machine can actually carry out — so falsely flagging a third of it as un-machineable quietly undercut the thesis.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 The project claims physics emerges from computation (Wheeler's "It from Bit"). Having a third of definitions incorrectly labeled as noncomputable undermined that thesis at the code level. Now the computation track (Layer 1) is verified clean, the information bridge (Layer 2) is 53% leaner, and the boundary between computable and noncomputable is honest. The Lean kernel checking `yang_mills_existence_and_mass_gap` IS itself a computation — and the code now reflects that.

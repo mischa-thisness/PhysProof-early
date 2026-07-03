@@ -120,10 +120,8 @@ Scanner: 122 open, 228 done (+6 net from session start)
 - PhysProof/Algebra/LieGroup/CompactSimple.lean — Killing form (+33/-8)
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of a bank of pitch filters, one per narrow band of energies: the spectral measure hands each band a sieve that catches only the part of a signal living in that band. To build the integral operator that averages a function f against those sieves, you slice the energy axis into fine strips, scale whatever each strip catches by the value of f there, and stack the pieces back together — and because the strips catch perpendicular, non-overlapping parts, the stacked total stays bounded in size exactly the way the legs of a right triangle add up under Pythagoras. This session poured the concrete for that slice-scale-stack recipe, then showed the matching family of time-evolution operators U(t) winds like a clock (winding for s then t equals winding for s+t, with U(0) the do-nothing turn), and finally plugged the whole rig into a ready-made functional calculator so that other functions of the operator come for free.
+Analogy confidence: 74/100
 
 ## How this connects to the mass gap
 The spectral theory pipeline — PVM integral → spectral unitary group → Stone's theorem —

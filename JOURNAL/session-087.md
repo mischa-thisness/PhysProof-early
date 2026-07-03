@@ -134,10 +134,8 @@ Net: +11 proved, +18 new sorrys from 6 new files, -8 net open sorrys
 - `.sorry-db` (regenerated)
 
 ## In plain language
-In everyday terms: a positive functional is secretly integration against a measure. (Auto-drafted from this journal’s measure content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of building a long factory conveyor line that carries raw material (a discrete lattice of spacetime) all the way to a finished product (the Yang-Mills mass gap), where each of six new stations reshapes the part and hands it to the next: a compactness press, a largest-eigenvalue sorter, a cluster-decay filter, an infinite-volume stretcher, a rotation that swaps the Euclidean and Minkowski jigs, and a zoom lens that shows the coupling fading to nothing as you look closer. This session first bolted down every station's frame and its labeled in/out slots so the parts fit together, then set six workers loose in parallel — each on their own station so no one bumped elbows — to wire up the internal mechanisms. Most stations now run, a couple are left as clearly marked 'under construction' bays with the blueprints pinned inside, and the showpiece is the zoom lens: proving the coupling really does shrink toward zero as the lattice spacing does.
+Analogy confidence: 74/100
 
 ## How this connects to the mass gap
 This session built the **entire constructive QFT pipeline** in Lean types, from lattice to continuum. The chain is now:

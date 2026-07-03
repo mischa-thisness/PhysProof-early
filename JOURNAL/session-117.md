@@ -93,10 +93,8 @@ From supersession briefing:
 - `Makefile` (use --new-only for supersession papers)
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The load-bearing work this session builds the measuring ruler for a quantum operator's spectrum. Picture chopping a number line into non-overlapping half-open segments that can always be split in half again (the 'dyadic' ticks of a ruler that keep subdividing by twos), then approximating a smooth quantity with a staircase assembled from those segments. The central guarantee proved, the Bessel inequality, works like sending a beam of light through a prism into separate color bands: add up the brightness of every band and you never get back more light than the original beam carried, so the staircase can only stay honest and settle down as the ticks get finer. This is the groundwork that eventually lets an operator be rebuilt from its spectrum weighted by these bands, the step needed to pin down a Yang-Mills mass gap. A smaller fix caught a bookkeeping slip in a particle-physics symmetry, two dials set to the same value that instead had to be a number and its reciprocal so their product stays exactly 1, an error that stayed invisible until someone actually carried out the multiplication.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 The SpectralMeasure proofs (ico_dyadic_disjoint, sum_norm_sq_proj_le, norm_stepApprox_le) are THE foundation for the PVM integration pipeline. The Bessel inequality `Σ‖P_k x‖² ≤ ‖x‖²` is the core convergence estimate that makes spectral integrals well-defined. Without it, the spectral theorem T = ∫ λ dE(λ) can't be constructed, and without the spectral theorem, the Yang-Mills Hamiltonian can't be spectrally decomposed to define the mass gap. Today's proofs nail down the dyadic discretization foundation.

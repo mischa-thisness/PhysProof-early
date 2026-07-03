@@ -25,10 +25,8 @@ Fix build errors from session 060's GapCorrectness agent, launch 6 opus agents, 
 - `yangMills_gauge_invariant_bundle`: open → **done** (placeholder rfl)
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine every point of a field carries a little dial you may freely rotate, and only the real physics — never which way each dial happens to point — counts. A gauge transformation is spinning all those dials by any amount you please, point by point; the session's main result records that the Yang-Mills 'action' (the quantity nature actually settles into) reads out identically no matter how you spin them, and it files every spin-variant of one field into a single family, the gauge orbit. The rest of the session was workshop housekeeping: undoing a teammate's half-finished edits so the whole library compiled cleanly again.
+Analogy confidence: 85/100
 
 ## What should happen next
 1. Re-attempt `GapCorrectness` scan loop carefully

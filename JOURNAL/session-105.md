@@ -139,10 +139,8 @@ Scanner: 112 open, 405 done
 - **Total: +1111/-350 lines across 8 files**
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was a twelve-person repair crew turned loose on one large building at once, each handed a separate, non-overlapping room so their fixes never collided (file-disjoint agents, conflict-free merges). Several finished: one wing was sealed completely watertight (a file made sorry-free), a shock-absorbing joint was shown never to amplify a jolt (the contraction-semigroup bound), and a staircase's step-to-step spacing was pinned down (the Hermite derivative-neighbor formula) — while five workers ran out of daylight before finishing anything. Twice a worker found a plank everyone had trusted was actually rotten (a theorem that turned out false), and chasing that rot led to a sounder, more natural support beam right beside it (the reduced-density / Gram bridge replacing a false tensor identity). The twelve rooms belong to unrelated trades — plumbing, wiring, framing — so no single picture captures every fix; the honest through-line is the coordinated, collision-free division of labor.
+Analogy confidence: 60/100
 
 ## How this connects to the mass gap
 The SpectralTheorem resolvent approach is THE critical path: once bounded_integrals_agree is proved, the spectral theorem is complete, unlocking Stone's theorem → Wightman axioms → Yang-Mills mass gap statement. The Semigroup Yosida chain (exp_contraction proved) feeds into Hille-Yosida → semigroup generation, which connects C₀-groups to self-adjoint generators. The OS Cauchy-Schwarz and contraction iteration advance the Euclidean → Minkowski reconstruction path. LCQFT becoming sorry-free completes the background-independent QFT functor, establishing that physics doesn't need fixed spacetime.

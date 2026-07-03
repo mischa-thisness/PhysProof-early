@@ -68,10 +68,8 @@ No new theorems proved — this was an audit/fix session.
 - Agent-dispatched `git rm --cached` may not persist in parent process's index — re-run in main process
 
 ## In plain language
-In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session built nothing new — it was a maintenance day where a handyman walks the whole workshop fixing things that were subtly wrong rather than adding a room. A wiring diagram found connected backwards gets re-drawn (a spectrum-support condition that had its complement flipped), unfinished placeholder blocks are swapped for solid bricks that are glued shut so no one can pry them open by accident (type-level stubs turned from `sorry` into `opaque`), a mislabeled storage jar is relabeled (an inner-product docstring saying 'linear' where it should say 'conjugate-linear'), leaky plumbing is sealed (scripts that let shell text leak into Python), and boxes of junk are hauled to the curb (dead scripts, stray files, and stale git worktrees).
+Analogy confidence: 78/100
 
 ## What should happen next
 1. Target the Semigroup.lean `generator` inner sorrys (zero_mem', add_mem', smul_mem')

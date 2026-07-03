@@ -33,10 +33,8 @@ No sorrys resolved -- skeleton creation session.
 - HodgeStar theorem returning sorry as type (not Prop) causes build error
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session was like framing out an entire building before any finishing work: the team put up twelve new rooms (files) across six new wings (directories), each fitted with clearly labeled but empty shelves (typed sorry placeholders) that state exactly what shape of contents will eventually sit there, while nothing was actually stocked yet. Every shelf holds a 'to be filled in later' tag rather than a real proof, and much of the effort went into relabeling rooms and giving each wing its own address prefix (namespaces) so that two boxes wouldn't accidentally share the same name.
+Analogy confidence: 87/100
 
 ## What should happen next
 1. Unify PoincareGroup type names with WightmanAxioms

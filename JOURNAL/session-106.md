@@ -153,10 +153,8 @@ Scanner: 114 open, 410 done (was 112 open, 405 done)
 - Total: +1537 lines across 12 files
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture twelve restorers turned loose on the same sprawling mansion, each assigned a different room so nobody bumps into anyone else. One finishes wiring a room, another patches half a ceiling and tapes a clearly-labeled note over the gap it left for next time, and a couple discover the original blueprints put a load-bearing wall in the wrong place. Because the rooms never overlap, all twelve people's work can be stapled back into the house at once without anything clashing: the mansion isn't finished, but a dozen non-conflicting pieces are closer to done and two long-standing drawing errors finally got caught.
+Analogy confidence: 64/100
 
 ## How this connects to the mass gap
 The SpectralTheorem resolvent chain is THE critical path to Yang-Mills: resolvent uniqueness → spectral measure uniqueness → spectral theorem → PVM → Wightman axioms → mass gap statement. Today's decomposition of `resolvent_integralBounded_agree` into a proved uniqueness argument + a focused leaf sorry moves us closer. The Semigroup Yosida chain (exp_cauchy proved) feeds into Stone's theorem which provides the Hamiltonian formulation. ScalarField's upgraded fieldMap means the free field — our first complete test case — now has physically correct structure for the first time.

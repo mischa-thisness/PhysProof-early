@@ -76,10 +76,8 @@ Three categories of Pantograph `exact?` false positives identified:
 - `scripts/start-session.sh` (audit results in briefing)
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture tiling an endlessly long hallway floor with identical one-foot tiles, one laid down starting at each whole-number mark. This session nailed three facts about that tiling: no two tiles overlap, the tiles together leave no bare floor anywhere, and the run of tiles from the minus-n mark to the plus-n mark covers exactly that stretch and nothing beyond it. Those three facts are what let an ever-widening window [-n, n) close in on the entire floor, which is the convergence the spectral-measure machinery needs. (The session also caught a bug elsewhere: a shortcut error-bound it had been leaning on only holds when the function being measured is smooth, not when it jumps around arbitrarily.)
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 The covering family proofs (disjoint, union, partial sum) complete the `tendsto_proj_Ico_to_id` chain: E([-n,n))x → x as n → ∞. This is the convergence that makes `integralBounded_one` work (PVM integral of 1 = identity). Combined with session 118's `sum_norm_sq_proj_mono`, the PVM integration pipeline now has: monotone projection sums ✓, Bessel inequality ✓, step approximation bound ✓, covering convergence ✓. The remaining blocker is `cauchySeq_stepApprox` which needs the diff bound — but the statement bug means we need to fix the bound first.

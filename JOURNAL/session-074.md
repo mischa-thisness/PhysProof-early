@@ -129,10 +129,8 @@ Declarations: 1377 (up from 1293, +84 new declarations)
 - PhysProof/Targets/MassGapFromOS.lean — YM Euclidean action (+13/-7)
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+To turn a spread-out spectrum into a single usable operator, the session builds the integral ∫ f dE the way you'd estimate the area under a hill by laying rectangular blocks over it: slice the energy axis into thin strips, drop one block per strip, then repeat with finer and finer strips. The critical-path win proves these running block-totals never drift apart — each finer pass shifts the total by an ever-shrinking amount that stays capped by the object's fixed overall size — so the estimates home in on one definite answer instead of wandering off. That settled limit is now a genuine, hole-free tool the rest of the spectral machinery can stand on. (The same session also, in parallel, laid separate groundwork on continuity, square-root, rotation-group, and field-operator fronts.)
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 The pvmIntegralOp definition chain is now **complete** — no more sorry in the definition

@@ -123,10 +123,8 @@ Sorry-db audit + documentation fixes + parallel proof session on critical path (
 - `PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean` (1 line blocks fix)
 
 ## In plain language
-In everyday terms: one big symmetry shatters into the Standard Model below a critical energy. (Auto-drafted from this journal’s gut content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Much of this session was carpentry on a measuring tool: to apply a smooth setting to a quantum operator, the team approximates it with a staircase built from non-overlapping bins, where each bin has a sorter that catches only what falls in its own range. The key fact proved is that two different bins never grab the same item, so sorting by one bin and then a disjoint one leaves nothing behind — which is exactly what lets the staircases multiply cleanly and lets the tool be built up rung by rung. A separate thread confirmed that the Standard Model's symmetry group carries a built-in six-fold redundancy (a set of exactly six settings that all amount to 'do nothing'), and checked that this redundancy slots correctly inside the larger SU(5) symmetry as the identity.
+Analogy confidence: 70/100
 
 ## How this connects to the mass gap
 The SpectralMeasure infrastructure (stepApprox_comp, inner_stepApprox_adjoint) is the algebraic backbone of the PVM functional calculus — the tool that defines what "mass gap" means formally (E((0,Δ)) = 0). The StonesTheorem progress (strong continuity proved, reverse direction sorry-free) establishes that unitary time evolution e^{-iHt} exists and is unique for self-adjoint Hamiltonians — the dynamical half of quantum mechanics. The GUT work (SMKernel proved Z₆ of order 6, normality proved) ensures the Standard Model quotient (SU(3)×SU(2)×U(1))/Z₆ is well-defined — the algebraic foundation for physical gauge symmetry. Together: we can state "the SM gauge group embeds into SU(5) with Z₆ kernel" precisely, and the spectral infrastructure to define "mass gap for SU(5) Yang-Mills" is advancing on the critical path.

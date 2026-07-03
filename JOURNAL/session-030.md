@@ -14,10 +14,8 @@ Conduct a complete architectural audit of the project, establish my own strategi
 ## The strange thing we learned today
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Like a stand-in site foreman taking over a stalled construction project: this session walked the whole building, wrote up room-by-room inspection reports, and changed the plan from finishing individual rooms (which kept stalling on materials that hadn't arrived) to erecting the entire scaffolding frame first and filling the rooms in later. It also flagged that some earlier walls had been welded shut so no one could reopen them to work behind, and recommended labeled temporary panels you can pop out and revisit instead. No new walls were actually built this session — it was a survey and a change of blueprint.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 By pivoting from purely bottom-up functional analysis (which is currently blocked by missing Mathlib infrastructure) to a top-down axiomatic approach, we intend to establish the formal structural scaffolding for the Yang-Mills mass gap faster. Proving things *assuming* the spectral theorem connects the end-goal directly to the prerequisites, ensuring we don't build analytical towers that fail to integrate topologically later.

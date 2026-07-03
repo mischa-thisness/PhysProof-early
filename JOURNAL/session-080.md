@@ -153,10 +153,8 @@ Scanner: 105 open, 278 done (+11 net this session)
 - 7 files with stale guard removal
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a repair shop where ten workers each restore a different part of one big machine in a single afternoon. First they fix the shop's own broken equipment — a stamping jig that kept punching duplicate holes and a dashboard gauge that had quietly stopped reading. Then each worker fits a piece: one builds a translator that turns one machine's instruction cards into another's punch-tape, one proves a spin-gadget keeps every spacetime distance and every volume exactly fixed no matter how you turn it, and one confirms two identical parts can never be forced into the same slot. Two 'finished' parts get flagged as fakes — they'd pass any inspection because their spec secretly asks for nothing at all, so passing proves nothing.
+Analogy confidence: 70/100
 
 ## How this connects to the mass gap
 The SpectralTheorem progress (`tendsto_product_tfc`) advances the critical path — the functional calculus product convergence is needed for the spectral theorem proof, which feeds into the bounded transform approach for unbounded self-adjoint operators. The PoincareGroup completions (metric preservation + det) fill in the SL(2,ℂ)→SO⁺(1,3) covering map needed for Wightman axiom covariance (W6). The `compile` implementation eliminates a contagion chain that was poisoning the It from Bit bridge to HasMassGap. The ymOSTheory completion gives a working (if trivial) OS theory satisfying all axioms — the template for the real YM construction.

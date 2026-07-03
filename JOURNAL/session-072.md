@@ -58,10 +58,8 @@ than individual agent failures.
 Scanner: 129 open, 213 done (+1 net from session 071 end)
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This parallel session was two separate repair jobs on the proof scaffolding. First, a gauge transformation is like relabeling every signpost on a map, and the worry is whether the relabeled map still obeys the road rules; the fix hinged on noticing that a signpost's reading depends only on which way you're facing, not on which corner you stand on, so the relabeling can't break the rules. Second, an operator was rebuilt from its table of push-here-feel-there responses, but the rebuild came out as its own mirror image (the adjoint) rather than the real thing, and spotting the flip and reversing it recovered the true operator. Four other workers were dispatched on separate errands but got cut off by a power outage before any of them returned.
+Analogy confidence: 70/100
 
 ## What should happen next
 1. `pvmIntegralOp` — direct PVM integral as norm-limit of step functions (unblocks Stone's)

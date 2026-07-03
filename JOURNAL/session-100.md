@@ -78,10 +78,9 @@ Carried from session 099 supersession. All 14 passed. Proof metrics now working:
 - `PhysProof/Foundations/Pregeometry/ReggeCalculus.lean` — +103/-26
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was a five-bench workshop where each craftsperson worked a different, unrelated piece. At the busiest bench, someone verified a checklist encoder: a tiny program writes a strip of on/off switches, one per energy level, marking which levels have a spectral 'gap' — and the proofs confirm, switch by switch and byte by byte, that reading switch 0, switch 1, switch 2 and so on really does recover the right yes/no answer, with higher levels spilling onto a second strip once you pass switch 8. At another bench, someone measured curvature the way you'd tape flat paper triangles around a shared corner and record how far they fall short of lying flat — a full turn minus the angles that actually meet there — that shortfall being the 'deficit angle,' zero exactly when the surface is flat. The other three benches only laid out their tools (an empty-vacuum inner product, one step of a Turing machine, a lattice transfer operator) without finishing the part.
+Analogy confidence: 58/100
+Breaks down where: No single idea unifies the five threads; the metaphor faithfully renders only the two finished pieces (bit-extraction and Regge deficit angle) and glosses the three unfinished, unrelated ones.
 
 ## How this connects to the mass gap
 The GapCorrectness bitmap lemmas directly advance the "It from Bit" bridge: they prove that the BF gap detector program correctly encodes spectral information into a bitmap, which feeds into the chain BF computation → gap detection → mass gap existence. The ReggeCalculus definitions (deficit angle, hinge area) formalize discrete GR — the Regge action S = Σ Aᵢ·δᵢ is the lattice version of the Einstein-Hilbert action, connecting pregeometry to gravity. FockSpace's n=0 sector is the vacuum state — the mass gap is the energy above the vacuum.

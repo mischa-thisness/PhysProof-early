@@ -102,10 +102,8 @@ Confirms session 120 finding: 0 genuinely auto-provable sorrys remain.
 - `PhysProof/Algebra/LieGroup/CompactSimple.lean` — +115 lines (SO(3) infrastructure)
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The session's headline result is like proving that a smooth ramp can be reliably traced by staircases: as you lay down more and finer steps, successive staircases stop disagreeing and settle onto one shape. The trick was to split the mismatch between any two staircases into two easy pieces — the part sticking out past a fixed window frame, which is negligible because almost all of the ramp already sits inside the frame, and the part inside the frame, where the two staircases differ only by hair-thin step heights since the ramp rises so gently over any short stretch. Pinning down this 'the staircases converge' fact is the hinge that lets you add a function up step-by-step (the integral against a spectral measure) that the whole mass-gap argument downstream stands on.
+Analogy confidence: 75/100
 
 ## How this connects to the mass gap
 The SpectralMeasure `cauchySeq_stepApprox` restructuring is the single most impactful change: it's the bottleneck for defining PVM integration (∫f dE), which is needed for the spectral theorem (T = ∫λ dE(λ)), which gives Stone's theorem (U(t) = e^{-iHt}), which is axiom W4 (dynamics) of Wightman QFT, which is where the Hamiltonian H with mass gap Δ > 0 lives. Every link in this chain was gated on this Cauchy proof.

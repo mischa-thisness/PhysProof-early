@@ -35,10 +35,8 @@ Lean4's higher-order unification cannot decompose `Prod.mk (f t) (g t)` back int
 Also: `ContDiff.differentiable` now takes `(hn : n ≠ 0)` where `n : WithTop ℕ∞` (not `ℕ∞`), reflecting Mathlib's recent analyticity refactor. Use `NeZero.ne 2` instead of `le_rfl` or `by norm_num`.
 
 ## In plain language
-In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a wind-up toy whose gears are built exactly the same at every instant — its rulebook never once mentions what time it is. This session proves that whenever the rulebook is that time-blind, a particular running tally (the energy, bookkept as momentum-times-speed minus the rulebook's own value) holds perfectly steady as the toy runs, its rate of change pinned to exactly zero. The finicky part finished here was confirming that the tally's moving parts vary smoothly enough for 'rate of change' to even be defined — like checking a bank balance never leaps between transactions, so you can honestly certify the ledger stays flat.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 Noether's theorem is the bridge between symmetry and physics. Energy conservation — the specific instance we proved — comes from time-translation invariance of the Lagrangian. In Yang-Mills theory, gauge invariance (a much richer symmetry) produces conserved color charges via the same mechanism. The quantum version (Ward identities) constrains the structure of the quantum theory. A formally verified Noether theorem for classical mechanics is the foundation: if we can prove symmetry → conservation in the classical limit, we have the template for the quantum version that constrains the mass gap.

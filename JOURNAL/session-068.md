@@ -123,10 +123,8 @@ These generate all of SU(n), but the proof never needs that fact. It only needs 
 these specific matrices are IN SU(n) and that they span ℂ^n from any nonzero vector.
 
 ## In plain language
-In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture carrying an arrow all the way around a loop on a globe, always nudging it to stay as straight ahead as the curved ground allows: when you get back to the start the arrow has quietly rotated, and that leftover twist (the holonomy) is an exact fingerprint of how curved the surface was. This session made that leftover twist computable — feed in a path and a rule for staying straight, and out comes one definite rotation. Alongside it, two smaller results: a proof that a particular quarter-turn move — swap two coordinate axes and flip one's sign — is a clean reversible rotation that undoes itself when applied twice, and a proof that an infinite sum of ever-shrinking terms lands on a finite total, the way a stack of ever-thinner sheets still has a definite height.
+Analogy confidence: 74/100
 
 ## How this connects to the mass gap
 Parallel transport and holonomy are the geometric heart of gauge theory. The Yang-Mills

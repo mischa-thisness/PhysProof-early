@@ -119,10 +119,8 @@ Declarations: 1571 (up from 1556, +15)
 - `scripts/emit-sysmetrics.py`: direct curl with DNS resolve
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a repair shop that sends twelve mechanics out at once, each handed one item off a broken-appliance list. Seven finish their fixes and hand back working parts; five never get started because the shop runs out of bench time for the day. The most valuable discovery isn't a repair at all: several mechanics find a few tickets ask for something impossible — like cutting a key for a lock that was never installed — so they mark those as badly written rather than fake a fix. One genuine fix shows the flavor of the work: a mass gap behaves like a vending machine with a price floor, so any request to buy an item priced below the minimum simply returns nothing, because no such item exists to dispense.
+Analogy confidence: 70/100
 
 ## How this connects to the mass gap
 Three new sorry-free files strengthen the project's foundations. MassGapAsImpossibility now correctly connects the Yang-Mills mass gap to constructor theory's framework of possible/impossible tasks — if a QFT has a mass gap Δ, then exciting the vacuum to energy < Δ is a physically impossible task (states with those energies don't exist in the spectrum). AssociatedBundle's sections equivalence is needed for gauge field connections on the YM bundle. SpectralGapHierarchy completes the chain from QCD confinement through crystals to band gaps, showing mass gaps appear at every scale.

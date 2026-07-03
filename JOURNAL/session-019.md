@@ -45,10 +45,8 @@ Close Adjoint.lean, Spectrum.lean resolventSet_isOpen, Semigroup generator.toFun
 - `set_option backward.isDefEq.respectTransparency false` follows Mathlib's MatrixExponential.lean pattern
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was less a single discovery than a workshop day finishing several half-built tools for the 'machines' (operators) that quantum states pass through. One check confirms that taking a machine's mirror-image twice lands you back on (and covering) the original machine; another shows that if a machine's input-to-output chart never jumps, it must already be smooth on its own, so you get continuity for free; a third confirms that the dial-settings where the machine can be safely run in reverse form an open zone, so nudging the dial a hair never breaks the reversal; and a last one verifies that exponentiating a pure-rotation instruction always yields a length-preserving rotation. Each was a small bolt tightened so the larger apparatus can be assembled later.
+Analogy confidence: 78/100
 
 ## What should happen next
 1. Fill Semigroup.lean `domain_dense` (needs Bochner integral approximate identities)

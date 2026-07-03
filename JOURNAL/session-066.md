@@ -153,10 +153,8 @@ IS self-adjoint when A and H are). Lean caught this subtlety that a physicist
 might miss — the type system reveals that the hypothesis is stronger than intended.
 
 ## In plain language
-In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session was a five-station repair shop where each worker mended a different broken part of the physics machinery. One showed that a measurement's average reading stays frozen in time whenever its gadget never clashes with the energy dial, leaning on a see-saw fact: something that is both perfectly balanced and, at the same time, its own exact opposite tilt can only be sitting flat at zero. Another proved the total odds of all possible outcomes stay pinned at 100% as the system evolves. A third averaged a signal over an ever-shrinking sliver of time and showed the average always slides back onto the original signal, filling a gap the larger spectral machinery depends on.
+Analogy confidence: 65/100
 
 ## How this connects to the mass gap
 The semigroup generator density proof (Pazy 1.2.4) is directly on the critical

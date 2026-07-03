@@ -116,10 +116,8 @@ Scanner: 124 open, 281 done (+3 net)
 - PhysProof/Foundations/ItFromBit/GapCorrectness.lean (guard fix)
 
 ## In plain language
-In everyday terms: no algorithm can always decide whether the spectral gap exists. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a ten-person crew spending a day on a half-finished bridge, each working a different span. The headline weld: one worker proved that running a signal through a two-stage tuning rig — adjust once, then adjust again — always equals one combined adjustment applied in a single pass (the composition law for the operator's 'equalizer', i.e. the functional calculus). A second team bolted down ten prefabricated support beams so the one remaining span now needs only its road surface poured — pure paving, no more steelwork. Two other teams swapped an uncountable filing system (complex-number entries) for a countable one (pairs of fractions) so a cataloguing machine could list every case, and confirmed that a vibrating field mode's energy never dips below its resting value.
+Analogy confidence: 65/100
 
 ## How this connects to the mass gap
 The functionalCalculus_comp proof completes the functional calculus for unbounded self-adjoint operators — the key tool for defining f(T) for measurable f. The PVMBridge algebraic backbone (10 lemmas) reduces the critical path blocker gramSqrt_maps_to_domain to pure topology (density + closedness). Once that falls, boundedTransformClm → spectral theorem → Stone's theorem → Wightman axiom verification. The Encodable/Primcodable instances enable the computability/undecidability statements connecting spectral gaps to Turing machines. The ScalarField mass-shell lemmas (ω_p ≥ m) are exactly the inequality needed for freeScalarField_massGap.

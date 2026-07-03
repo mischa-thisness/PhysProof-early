@@ -50,10 +50,8 @@ Manual observations:
 Scanner: 129 open, 501 done (+0 proofs this session, but 2 True→sorry corrections)
 
 ## In plain language
-In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session was a building inspector walking a filing cabinet of "work complete" certificates. Several were rubber-stamped done but were actually blank forms, so the inspector tore each one up and pinned an honest IOU in its place that spells out exactly what job still has to be finished (for the CPT certificate: that flipping space and time turns a shift one way into the same shift the other way, which is what forces a particle and its antiparticle to weigh exactly the same). One certificate for a claim that didn't even belong in this drawer was thrown out entirely, and an order that had requested the whole warehouse was trimmed down to just the few parts the job actually uses.
+Analogy confidence: 80/100
 
 ## What should happen next
 1. **`CPTOperator.preserves_norm`** (`CPTTheorem.lean`:188) — easy, ~10 lines. Use `Θ.antiunitary x x` to get `⟨Θx, Θx⟩ = ⟨x, x⟩`, then `inner_self_eq_norm_sq` on both sides, extract Re, take sqrt. Unblocks: downstream CPT norm arguments.

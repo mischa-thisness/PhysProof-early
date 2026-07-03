@@ -92,10 +92,8 @@ All 14 integrity checks passed (from supersession):
 - 35 Lean files across all tracks — added STATUS verdicts to gemini-suggest comments (+39 comment lines)
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+A home inspector (a second AI, Gemini) walked through the house and left 39 sticky-notes flagging cracks and "code violations," but didn't know the building's history. So the owner went note-by-note, checking each against the original blueprints and permit records: some flags were real and fixed on the spot (a broken door latch), some were half-right (a room really is unfinished — but framed-in on purpose, waiting on materials that don't exist yet), and some were misreadings (the flagged "violation" is actually to-code). The owner also had to repair the one thing the inspector broke while measuring — bumping a support beam, which here was a stray comment that snapped the parser. The lesson: an outside inspector sees the structure perfectly but not the intent, so every flag gets cross-checked against your own records before you accept it.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 Gemini's audit independently confirmed what 107 sessions of work have established: the FockSpace → ScalarField → WightmanAxioms pipeline (Phase 3/4) and the PVMBridge → SpectralTheorem → StonesTheorem pipeline (Phase 1) are the two critical paths to the Yang-Mills mass gap statement. The Gemini collaboration validated that our Mathlib integration strategy is on the right track (all suggested paths exist) while correctly identifying the same bottlenecks our sorry-db tracks. The cross-AI reconciliation adds confidence that the project's architecture is sound even when scrutinized by an independent AI system with different training.

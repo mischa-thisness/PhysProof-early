@@ -41,10 +41,8 @@ No sorrys targeted this session — infrastructure/tooling session.
 - `@dashboard` format inside Lean block comments `/- ... -/` works perfectly — Lean ignores it, Python parses it
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a library whose catalog used to be one long master list typed by hand at the front desk, so every time a book changed the list had to be re-typed to match. This session stuck a small index card on each book itself describing what it is, and built a scanner that walks the shelves reading those cards to assemble the catalog automatically. The front desk now only decides where each entry sits on the display board (its position), while what each entry says comes straight from the card on the book, so the two can never drift apart.
+Analogy confidence: 82/100
 
 ## What should happen next
 1. Deploy dashboard with `make deploy` to push the new API-driven node rendering live

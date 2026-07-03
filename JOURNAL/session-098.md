@@ -80,10 +80,8 @@ All 14 passed at supersession start. 0 CRITICAL, 0 HIGH in automated checks. Not
 - `scripts/axiom-audit.sh` — +45/-11 (false-done cross-reference fix)
 
 ## In plain language
-In everyday terms: no algorithm can always decide whether the spectral gap exists. (Auto-drafted from this journal’s pregeometry content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Some quantum operators have no ceiling, like a highway whose mileposts run off to infinity. A standard trick squashes that endless road through a lens onto a short strip between -1 and +1 so it fits in one view, with a matching lens to un-squash it back. This session's headline was catching that an entry on the to-do list was simply false: it claimed that repeatedly zooming into the squashed strip keeps resolving finer detail the way zooming on the real highway does, but once you split the strip into its left and right halves there is nothing left to resolve, because the whole infinite road is already packed inside. The fix was to throw out the bogus formula and replace it with nine small facts that are each genuinely true about the squashing lens: it never flips the order of two points, it keeps a point's sign, and its zoom-preimages are just two half-lines.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 The SpectralTheorem work is directly on the critical path. The spectral theorem (`T = ∫ λ dE(λ)`) is the mathematical backbone connecting the Hamiltonian to the mass gap: proving the mass gap Δ > 0 requires the spectral measure E to have a gap in its support above 0. Finding that `pushforward_stepApprox_eq` was false and replacing it with correct lemmas about `invBoundedTransformFun` (the inverse bounded transform ψ) is progress toward the correct spectral theorem proof architecture. The bounded transform maps unbounded self-adjoint T to bounded B = T(1+T²)^{-1/2}, and ψ recovers T from B. The 9 new lemmas establish the monotonicity and preimage structure of ψ, which are needed for the spectral measure construction.

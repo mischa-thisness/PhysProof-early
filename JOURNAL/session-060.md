@@ -60,10 +60,8 @@ Maximum-throughput parallel session: 12 opus agents across 12 independent files,
 The PrincipalBundle agent didn't just prove theorems — it **corrected the mathematics**. `transition_cocycle` had the wrong multiplication order (g_UV · g_VW should be g_VW · g_UV for left actions). `determined_by_function` claimed gauge transformations are determined by functions M → G, but for non-abelian G this is false — the correct statement uses P → G with conjugation equivariance. The type checker accepted both the wrong and right statements (they're both well-typed), but only the right one is provable. Types catch typos; provability catches mathematical errors.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Twelve repair crews were sent into twelve separate rooms of the same house at once — a conservation-law hinge fixed in one room, a gauge-symmetry doorframe in another — and because the rooms shared no walls, none of them bumped into each other. Two crews noticed the original blueprint itself was drawn wrong (a bracket bolted on in the wrong order, a door assigned to the wrong wall) and corrected the drawing, not just the part, because a mislabeled plan can look tidy on paper yet be impossible to actually build. One crew also pinned down the rule that a surface reading perfectly flat under every ruler you could lay across it must genuinely be flat everywhere.
+Analogy confidence: 70/100
 
 ## How this connects to the mass gap
 Noether's theorem connects symmetries to conservation laws — the foundation of gauge theory. The Yang-Mills Lagrangian has SU(N) gauge symmetry, and Noether's theorem gives the conserved color current. The fundamental lemma of calculus of variations is the engine that converts Euler-Lagrange equations into pointwise conditions — needed to derive Yang-Mills field equations from the action. The principal bundle and connection theory provide the geometric framework where gauge fields live.

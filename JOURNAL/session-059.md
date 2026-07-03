@@ -32,10 +32,8 @@ Parallel agent session: maximize sorry throughput by launching 4 agents on indep
 SU(n) compactness — a "textbook fact" — reduces to three Mathlib lemmas composed: unitary matrices have bounded entries, matrices of bounded entries form a compact set, and the defining equations cut out a closed subset. The proof never mentions Heine-Borel, sequences, or covers. It's entirely structural: compact ∩ closed = compact. The deep fact (why unitary matrices have bounded entries) is hidden inside Mathlib's `entry_norm_bound_of_unitary`.
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This parallel session closed several unrelated proofs at once; its headline shows that the rotation-like matrix groups SU(n) and SO(n) are 'compact.' Picture every possible matrix as a point in a vast space: because a unitary matrix can never have an entry bigger than 1, all of them fit inside a finite box that is already sealed shut, with no way to escape to infinity. The equations that pick out the group then trace a solid, closed outline inside that box, and a solid outline cut from an already-sealed box is itself sealed. So a 'textbook fact' about an infinite family of matrices reduces to one everyday rule assembled from three off-the-shelf pieces: a closed region inside a bounded, sealed box is compact.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 SU(n) and SO(n) compactness are prerequisites for the `CompactSimpleLieGroup` instance — which the Yang-Mills mass gap theorem quantifies over ("for ANY compact simple gauge group G..."). With compactness proved, the remaining fields are `connected` (topology) and `simple` (Lie algebra structure). The symplectic form nondegeneracy ensures Hamilton's equations are well-defined — the entire Hamiltonian formulation of classical and quantum mechanics rests on this.

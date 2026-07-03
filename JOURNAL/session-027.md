@@ -41,10 +41,8 @@ Deep analysis of sorry-db and all Lean source files. Resolve architecture issues
 - The Clay problem statement by Jaffe-Witten does NOT explicitly require a "classical limit" — the gauge structure is encoded in the field content type
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a safety inspection form where two of the boxes came pre-stamped "OK" no matter what — so signing off the whole form proved nothing, since anything built on top passed for free. This session erased those two rubber-stamp boxes and wrote real pass conditions in their place: one box now demands the system actually settle to a genuine lowest resting point and not be an empty shell (the classical-limit condition), and the other demands that two switches placed far apart truly cannot affect each other (the locality/microcausality axiom for spacelike-separated fields). It also fixed a cross-reference where two manuals cited each other backwards (the inverted PVMBridge import), and sorted a pile of 70 unlabeled to-do items by difficulty.
+Analogy confidence: 82/100
 
 ## What should happen next
 1. Batch easy sorrys: TightBinding.lean (4 trivial/easy), LatticeGaugeTheory.lean (3 easy), CondensedMatter definitions

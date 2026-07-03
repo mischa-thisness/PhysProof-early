@@ -127,10 +127,8 @@ Scanner: 126 open, 458 done (+7 net this session)
 - `CLAUDE.md` — 3 new audit dimensions + known findings
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was an eight-person repair crew, each patching a different room of the same building in one afternoon. The headline fix: three separate pipes were each leaking at the same kind of joint (three unproven convergence steps buried inside one definition), so rather than patch each pipe the crew installed a single shut-off valve upstream — now the whole run depends on one clearly-stated assumption at the source instead of three scattered gaps you could forget about. A second crew showed the symmetry group SU(2), which wraps exactly twice around the rotation group SO(3) like a keyring looped twice through the same ring, cannot be split into smaller symmetry pieces: since SO(3) is already unsplittable and a smoothly-connected object can't have a tiny finite chunk snipped off, SU(2) inherits that unbreakability.
+Analogy confidence: 73/100
 
 ## How this connects to the mass gap
 The SpectralMeasure architecture fix (adding convergence hypothesis to pvmIntegralMap chain) is the most important structural change — it cleanly separates the convergence requirement from the definition, consolidating one sorry at the mathematically honest location (general bounded f convergence). The public API change unblocks SpectralTheorem proofs. SU(2) simplicity feeds into the CompactSimpleLieGroup infrastructure used by the gauge group structure of Yang-Mills. The QuantumInfoBridge being sorry-free means all Lean-QuantumInfo results (SSA, CPTP maps) can now flow into PhysProof's density operator framework.

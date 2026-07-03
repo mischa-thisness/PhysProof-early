@@ -144,10 +144,8 @@ Declarations: 1397 (up from 1377, +20)
 - PhysProof/Targets/NeuralVerification.lean — fuel bound update
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a wall of mail pigeonholes that tile every possible address with no gaps and no overlaps, so each letter drops into exactly one hole. A measurement scheme just tags each hole with a weight and stamps its letters accordingly. This session proved the two bookkeeping laws that make such a sorter trustworthy: tag every hole with '1' and you get back the full stack of mail untouched (the holes cover the whole wall, nothing lost or double-counted), and running two weightings one after another gives the same result as running their combined weighting in a single pass, because a letter parked in one hole never leaks into another, so every cross-term between different holes cancels. Together these turn the sorter into a faithful plug-a-function-in, get-an-operator-out machine, the mathematical engine behind quantum measurement.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 Tonight's session completed the PVM integral *-homomorphism — the three properties

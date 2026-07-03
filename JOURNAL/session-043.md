@@ -13,10 +13,8 @@ The sorry-db is now accurate, but the 34 build errors from session 042 remain un
 The scanner's comment tracker was broken by arithmetic. Line 120 of `BandGap.lean` contains `+/- sqrt(...)` inside a line comment (`-- Eigenvalues: E_pm(k) = +/- sqrt(...)`). The old scanner counted `/- ` substrings in the whole line before checking if the line was a comment — so the plus-or-minus sign opened a phantom block comment that swallowed 40 lines of real code, hiding `silicon_has_band_gap` entirely. The fix: a character-level lexer that respects Lean's rule that `/-` opens a block comment and `--` starts a line comment, with `/-` taking priority (so `/--` is a docstring, not `/ ` + line comment).
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a stock clerk walking the aisles of a warehouse, ticking each item off against a ledger, and using a shorthand tag that means "this shelf is just a handwritten note — skip it." A stray "plus-or-minus" mark scribbled inside one genuine note looked exactly like that skip-tag, so the clerk skipped forty shelves in one stroke and recorded them all as "accounted for" — including one part that was actually missing. This session rebuilt the clerk to read shelf-tags one character at a time, so a scribble in a note can never again be mistaken for a real skip-instruction, then re-took the whole inventory so the ledger (the sorry database of which theorems are proved) finally matches what is really on the shelves (the Lean source files).
+Analogy confidence: 86/100
 
 ## How this connects to the mass gap
 We can't prove what we can't see. If the sorry-db says `silicon_has_band_gap` is done when it isn't, we'll never work on it. A band gap IS a mass gap for a crystal Hamiltonian — the spectral gap between valence and conduction bands is exactly the structure we need for Yang-Mills. Getting the tooling right means every session from now on targets the right sorrys.

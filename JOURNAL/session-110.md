@@ -122,10 +122,8 @@ Parallel proof session continuing the push from sessions 108-109. Targeting the 
 - `PhysProof/Targets/MassGapFromOS.lean` (temperedness proof)
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the operator (T−zI) as a machine that stretches and shifts a vector, and the 'resolvent' R(z) as the matching reverse-gear built to undo it. This session's centerpiece finally proved the reverse-gear is honest: run a vector through the machine and then back through R(z) and you land exactly where you started (a left inverse) — the single locked door that had been blocking the whole spectral-theory hallway leading to the Yang-Mills mass gap. The hard step leaned on a budget argument: the vector's weight is parcelled out across an endless shelf of projection-boxes whose contents sum to one fixed total, so the boxes far down the shelf must fade to nearly empty, which forces a stubborn leftover term to collapse to zero.
+Analogy confidence: 72/100
 
 ## How this connects to the mass gap
 **ib_resolvent_left_inverse is THE critical proof.** It establishes that the bounded transform R(z) = (T-zI)⁻¹ is a left inverse of (T-zI) on D(T), which is the foundation for: bounded_integrals_agree → scalarMeasure_eq → constructSpectralPVM_inner_eq → spectral_theorem → Stone's theorem → Wightman axiom W3 spectral condition → mass gap as spectral property. Every proof in the spectral chain was blocked on this one sorry. Now the chain can advance.

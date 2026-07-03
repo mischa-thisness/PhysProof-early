@@ -108,10 +108,8 @@ Declarations: 1571+
 - `generate-guards.py`: rewritten with contagion-db integration
 
 ## In plain language
-In everyday terms: no algorithm can always decide whether the spectral gap exists. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture rebuilding a physical quantity the way you'd total a huge pile of mixed coins by weighing them into a long row of narrow weight-bins and tallying bin by bin, using ever-finer bins for more resolution. This session's headline milestone finished proving two guarantees about that tallying scheme (the spectral integral of an operator against its measure): the running tallies eventually lock onto a single final number instead of drifting forever, because each fresh batch you fold in sits at right angles to the total so far, and the Pythagorean rule then forces the still-uncounted remainder to shrink toward zero; and the collection of starting inputs you can tally this way is dense, so essentially any input can be approximated as closely as you like. Around this core win, nine parallel agents chipped smaller proofs into neighboring modules (resolvents that commute, a tensor-product embedding, a mass shell's tame growth), but the spectral-integral operator becoming a genuine object instead of a placeholder is the load-bearing result.
+Analogy confidence: 74/100
 
 ## How this connects to the mass gap
 SpectralMeasure.lean sorry-free is the single biggest milestone this session. The PVM integral operator — the mathematical object that connects self-adjoint operators to their spectral measures — is now fully proved. This is the foundation for the spectral theorem (T = ∫ λ dE(λ)), Stone's theorem (U(t) = e^{-iHt}), and ultimately the mass gap statement (inf{λ > 0 : λ ∈ σ(H)} > 0). With integralDomain_dense and cauchySeq_truncIntegrals proved, the unbounded PVM integral is now a genuine mathematical object, not a sorry'd placeholder. The next critical step is gramSqrt_maps_to_domain in PVMBridge, which completes the bounded transform and enables the spectral theorem.

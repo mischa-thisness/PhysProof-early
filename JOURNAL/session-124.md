@@ -94,10 +94,8 @@ Scanner: 152 open, 442 done (+2 net this session)
 - `PhysProof/Algebra/LieGroup/CompactSimple.lean` — +144/-22 lines
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session was three parallel workshop tasks. One built a part of the machine that turns a static description of a physical system into a smoothly running clock: the proof shows the clock's hands sweep continuously as time advances, never jumping (strong continuity of the semigroup, step 6 of 7 of Hille-Yosida). Another showed that a jagged staircase approximation of a smooth curve settles onto one definite value, using the trick that you only need to check the curve where the signal actually rings — its support band [-N,N] — instead of everywhere. The third proved that every half-turn of a sphere is really the same half-turn seen from a rotated vantage point, so they can all be lined up against a single reference half-turn (every pi-rotation in SO(3) is conjugate to a fixed one).
+Analogy confidence: 70/100
 
 ## How this connects to the mass gap
 Strong continuity of the Yosida semigroup (Agent 2) is step 6 of 7 in Hille-Yosida reverse — once complete, we can construct C₀-semigroups from closed operators satisfying resolvent bounds. This is the mathematical engine that converts Wightman axiom W2 (Poincaré covariance) into a well-defined Hamiltonian H generating time evolution U(t) = e^{-iHt}. The spectral theorem then decomposes H, and its spectral gap IS the mass gap.

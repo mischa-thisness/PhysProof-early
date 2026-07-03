@@ -113,10 +113,8 @@ Scanner: 152 open, 441 done (+1 this session)
 - `PhysProof/Physics/GUT/GeorgiGlashow.lean` — +95 lines (SM/Z₆ ↪ SU(5))
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was four workers at four separate benches. One builds a smooth ramp by stacking ever-finer staircases and checking that the step-heights settle down as the steps shrink (the spectral step-approximation). A second assembles a continuously running conveyor of time from nothing but its instantaneous speed rule (rebuilding the flow from its generator). A third shows that a rotation carrying a particular fingerprint number (trace -1) must be an exact half-turn — do it twice and you land back where you started — by measuring that the rotation and its mirror-flip differ by exactly zero, so it is perfectly symmetric. The fourth proves the Standard Model slots faithfully into the larger SU(5) symmetry by counting instead of computing: the set of things that could get squashed together fits in a six-slot tray, six distinct items are already known to sit inside, so those six are the whole of it and nothing distinct is glued to one.
+Analogy confidence: 72/100
 
 ## How this connects to the mass gap
 The SpectralMeasure work (Agent 1) directly builds the PVM integral that defines the spectral theorem T = ∫ λ dE(λ) — the mathematical language in which "mass gap" is expressed. The Hille-Yosida reverse (Agent 2) constructs C₀-semigroups from generators, which is how Wightman axiom W2 (time evolution) produces the Hamiltonian whose spectrum we need. The Georgi-Glashow result (Agent 4) embeds the Standard Model into SU(5), connecting our Yang-Mills mass gap to grand unification — the mass gap for SU(3) QCD becomes a special case of the gap for the unified gauge group.

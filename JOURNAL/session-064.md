@@ -66,10 +66,8 @@ work you lose. Of 130 worktrees, only 7 (based on current main) merged cleanly. 
 53 with actual proof work — gone.
 
 ## In plain language
-In everyday terms: no algorithm can always decide whether the spectral gap exists. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was a cleanup day after a workshop pile-up. Picture a crew of carpenters who each took a photocopy of the same half-finished cabinet home and built one custom drawer, while back at the shop the master cabinet kept being remodeled — shelves moved, walls renumbered. When everyone returned, only the drawers cut against today's version of the cabinet actually slid into place; dozens of perfectly good drawers built from last week's plans no longer fit the changed frame and had to be scrapped, even though each drawer was flawless on its own. Amid the sorting, a handful of finished parts did refit cleanly — including one showing that plain electromagnetism is just the simplest special case of the bigger Yang-Mills frame. The lesson stamped on the day: refit each finished part the same day you make it, because the cabinet around it keeps shifting into a shape your part was never cut for.
+Analogy confidence: 71/100
 
 ## How this connects to the mass gap
 Three direct connections today: (1) `maxwellAction_eq_yangMills` formally establishes that

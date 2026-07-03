@@ -147,10 +147,8 @@ when the "obvious" route is blocked, look for the *categorically different* appr
 that uses what you DO have in Mathlib.
 
 ## In plain language
-In everyday terms: the spectrum has a strictly positive mass gap — no massless excitations. (Auto-drafted from this journal’s functional_integral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+To show that a certain reshaping leaves a shape's volume unchanged — its determinant equals one — the usual measuring tool was missing from the kit, so the session first turned the shape until it stood square on its own natural axes, where the reshaping simply scales each axis by one clean factor. Multiplying those per-axis factors gives the whole volume change, and they cancel to exactly one precisely because the scalings add up to zero. That 'stand it on its corners, then multiply' trick is the afternoon's centerpiece, joined by four smaller repairs — including a running-total identity that ties a system's instantaneous push to its steadily accumulated motion.
+Analogy confidence: 74/100
 
 ## How this connects to the mass gap
 The semigroup integral identity T(t)x - x = ∫₀ᵗ T(s)(Ax) ds is the bridge between

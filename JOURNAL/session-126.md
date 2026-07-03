@@ -96,10 +96,8 @@ Scanner: 149 open, 445 done (+3 this session)
 - `dashboard/src/api/routes.js` — +1 (pushed_at timestamp)
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The headline result winds a machine forward in time. Hand Lean only the rulebook for how a physical system nudges itself over the very next instant — plus a stability check that this rulebook can never let the system blow up — and the Hille-Yosida reverse theorem reconstructs the entire smooth, forever-running motion picture, guaranteed never to amplify (that is the time-evolution engine behind the Hamiltonian). A second thread does what you do with a globe: any pin stuck anywhere on the sphere can be swung to sit exactly on a chosen axis using just two successive turns of the globe, which proves any two such pins are interchangeable (SO(3) rotations are conjugate).
+Analogy confidence: 78/100
 
 ## How this connects to the mass gap
 **`hille_yosida_reverse` SORRY-FREE** is a major milestone. This theorem constructs C₀-contraction semigroups from closed operators satisfying the resolvent bound — the mathematical engine that converts axioms about time-translation symmetry (Wightman W2) into a well-defined Hamiltonian H. With Stone's theorem (relating unitary groups to self-adjoint operators) and the spectral theorem (decomposing H), we get the spectral decomposition whose gap IS the mass gap. The semigroup → generator → spectrum pipeline is now fully operational on the reverse direction.

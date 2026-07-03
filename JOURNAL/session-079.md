@@ -186,10 +186,8 @@ Agent sorry changes:
 - `JOURNAL/session-079.md`: this journal
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a crew of eight sent through a large building at once, each repairing a different room, while the site manager first fixes the inspection ledger: several rooms had been ticked 'done' when hidden faults still remained underneath, and a faulty counting pen kept scrawling the tallies wrong. The standout moment came when one worker found that two sets of fittings that had never quite seated together could be aligned so they matched exactly, and that single alignment finally let four repairs that had been jammed for twenty prior visits drop into place.
+Analogy confidence: 70/100
 
 ## How this connects to the mass gap
 Three critical path advances. (1) PVMBridge: the bounded transform B = T∘√S is now proved self-adjoint (B* = B) and T commutes with √S on D(T) — the algebraic backbone for connecting unbounded operators to their spectral measures. Once gramSqrt_maps_to_domain is proved, the bounded transform is complete, directly enabling the spectral theorem T = ∫ λ dE(λ). (2) SpectralTheorem: 7 new lemmas establish the convergence infrastructure for the functional calculus, including the key inner product orthogonality and Cauchy sequence results. functionalCalculus_comp is now within reach. (3) PoincareGroup: sl2cToLorentzMatrix is now proved to be a group homomorphism (mul) landing in the orthochronous Lorentz group — this feeds into the Wightman axiom W6 covariance condition. Additionally, the FockSpace diamond resolution unblocks the creation/annihilation operator pipeline needed for the free field construction (Phase 4), and Lumer-Phillips completes the semigroup generation theory connecting Hamiltonians to time evolution.

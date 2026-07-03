@@ -36,10 +36,8 @@ No sorrys proved this session — focus was on metadata/tooling consistency.
 - Oleans survive unclean shutdown — no need to rebuild from scratch after crash
 
 ## In plain language
-In everyday terms: this pushes the boundary of what has been rigorously proved. (Auto-drafted from this journal’s frontier content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of each source file as a folder with a standardized index card stapled to the front, listing twelve fields including a 'related reading' line of web links. This was a filing-clerk tidy-up, not new mathematics: it went through 44 cards and struck out 47 places where the same web address had been written twice, and filled in the blank 'related reading' line on 10 cards that had been left empty, so all 65 cards end up with the same twelve fields and no repeats. Nothing was proved; the crash note is just the clerk learning not to run two heavy machines on one desk at the same time.
+Analogy confidence: 86/100
 
 ## What should happen next
 1. Fix `antiFundamentalRepSU.map_mul'` (conjTranspose order + WithLp coercion) — 1 sorry from session 024

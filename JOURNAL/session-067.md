@@ -148,10 +148,8 @@ to require connectedness. Lean caught this: the proof of `center_finite` was
 suspiciously easy because it actually proves `center = ⊥`.
 
 ## In plain language
-In everyday terms: no algorithm can always decide whether the spectral gap exists. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The headline result formalizes the "first variation" of the action — the exact rule for how a physical path's total score changes when you nudge it slightly. Picture a hiker's route across hilly terrain scored by total effort: this formula is the precise bookkeeping that says, for any tiny detour, exactly how much the score goes up or down. The path nature actually takes is the one where every small wiggle changes the score by zero to first order — the way the floor of a valley is the spot where a step in any direction leaves your height unchanged — and proving this completes the whole calculus-of-variations toolkit. In parallel, four other workers tightened separate structural bolts: a symmetry group's center collapsing to a single point, the SU(n) fundamental representation having no hidden sub-pieces, and gap-checking on a finite lattice being fully decidable.
+Analogy confidence: 83/100
 
 ## How this connects to the mass gap
 Lagrangian.lean being sorry-free means the entire classical mechanics foundation is

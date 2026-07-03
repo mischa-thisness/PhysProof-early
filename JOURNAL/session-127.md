@@ -49,10 +49,8 @@ Scanner: 149 open, 446 done
 - `PhysProof/Algebra/LieGroup/CompactSimple.lean` — +68 lines
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture spinning a globe on its stand. A "half-turn" flips it exactly 180 degrees around some axis. This session proved a neat piece of playground geometry: flip the globe 180 degrees around one axis, then flip it again around a second axis tilted by angle a, and the combined effect is a single clean spin of exactly twice that tilt (2a) around a third axis. Because you can set the tilt to anything, any collection of flips that contains even one fixed 180-degree flip is forced to also contain a spin of every possible angle, so there is no way to carve out a small self-contained group of rotations. That is the sense in which the rotation group SO(3) is simple: one non-trivial symmetry drags all the others in with it.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 The SO(3) simplicity chain (conjugacy → half-turn decomposition → Givens in N → all rotations in N) establishes that SO(3) has no proper normal subgroups. This feeds into the compact simple Lie group classification needed for the GUT phase, where SU(3) simplicity (the QCD gauge group) relies on the same structural arguments at higher rank.

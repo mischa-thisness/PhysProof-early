@@ -151,10 +151,8 @@ Maximum-throughput parallel session targeting 12 files across all project layers
 - `GapCorrectness.lean` (+409/-31)
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a repair crew of twelve fanning out across a big building, each assigned a different room. A few finish outright: one seals the last leak so its room is completely watertight (ReggeCalculus becomes sorry-free), another coaxes a long-jammed mechanism to click for the first time (the first working creation/annihilation relation on the vacuum). Just as valuable, several inspectors report that the blueprints they were handed cannot be built as drawn — a measurement scheme that would dump all the weight into just two bins, and an entropy inequality that is simply false as written — so those pages get flagged for redrawing instead of forced to fit. Catching an impossible blueprint counts here as much as finishing a good room.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 The SpectralTheorem agent's identification of 3 false sorrys is crucial — it means the pushforward-based spectral PVM construction must be redesigned or abandoned. The viable Vandermonde path through `bounded_integrals_agree_of_represents` is the new critical chain. Meanwhile, the FockSpace CCR vacuum proof is the first algebraic relation connecting creation/annihilation operators to inner products — this is the foundation for computing the free field mass gap. The GapCorrectness bitmap proof advances the computational bridge: a BF program correctly detecting spectral gaps connects Wheeler's "bit" to the physical "it."

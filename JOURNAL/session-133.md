@@ -106,10 +106,8 @@ Manual: Connection True-field reduced from 4 critical to 3 critical (is_horizont
 Scanner: 126 open, 469 done (+9 done, +2 open from structural decompositions)
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+A repair workshop where a dozen mechanics each pull a different broken machine off the shelf for one shift. A few get fully rebuilt and put back into service (the Einstein-equations-from-heat overhaul, two spectral-integral gear assemblies, the strong-subadditivity part borrowed from a neighbouring shop). Several jobs are too big for one shift, so the mechanic dismantles the work into clearly labelled sub-parts with fitting instructions pinned on for the next crew. And a handful discover that a machine's 'repaired' tag was fake — it was never truly fixed, or its work order described a device that can't physically exist — so they honestly cross out the tag and mark it broken again. The shift's worth lies as much in that honest re-tagging as in the finished repairs.
+Analogy confidence: 77/100
 
 ## What should happen next
 1. **SpectralMeasure `stepApprox_convergence`** — THE single consolidated sorry blocking 6+ downstream. For continuous f it's already proved via `cauchySeq_stepApprox`. Strategy: restrict `integralBounded` to require Continuous f explicitly, or prove convergence using uniform approximation on compacts.

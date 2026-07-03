@@ -75,9 +75,7 @@ Total: 24 .lean files modified.
 - [10:24:16] insight **so3_no_proper_normal_subgroup**: Structural decomposition: monolithic sorry → 2 proved lemmas (det(R-I)=0 via antisymmetry, trace_conj via orthogonal inverse=transpose) + 3 focused he
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The headline result proves that a certain 'undo' operation (the resolvent) exactly reverses its matching operation on an infinite-dimensional machine: push a signal through the machine, run it back through the reverse machine, and you land on precisely the original signal with no leftover residue (a left inverse). That reverse machine is assembled by stacking infinitely many thin filters, each catching one 'note' of the signal (the spectral projections); the crux was proving the far-out filters catch vanishingly little, so the endless stack of pieces reassembles the whole exactly instead of drifting. The same session also showed that 3-D rotations form an unbreakable whole — you cannot carve out a smaller self-contained sub-family of rotations (SO(3) has no proper normal subgroup).
+Analogy confidence: 72/100
 
 ## How this connects to the mass gap

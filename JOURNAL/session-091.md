@@ -95,10 +95,8 @@ Scanner: ~126 open (pending rescan after make end)
 - `PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean` — 2 stale guards commented out
 
 ## In plain language
-In everyday terms: a real number is a stream of rationals with a shrinking certified error. (Auto-drafted from this journal’s computable content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture every number written the way a machinist marks a part: a value with a stamped tolerance, like a rod that is 30 mm give or take 0.2 mm. This session proved the arithmetic rules for those tagged measurements — multiply two of them and the tolerances stack up in a bounded way (a rectangle's area slop is its two edges' slop combined), and a quantity is certified positive the moment even its worst-case low end, value minus tolerance, still clears zero. It also pinned down the other half: a computable real is a machine that, asked for ever-finer precision, keeps handing back a fraction inside a shrinking guaranteed margin, and the session proved that as the margin closes those fractions really do lock onto one exact real number.
+Analogy confidence: 86/100
 
 ## How this connects to the mass gap
 The ComputableAnalysis module addresses whether Δ (the Yang-Mills mass gap) is a computable number. This session proved the key bridge theorems:

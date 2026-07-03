@@ -34,10 +34,8 @@ Nothing — the target was fully resolved.
 `linear_combination` requires `CommSemiring`, so it doesn't work for vector-space equalities. For module/vector space algebraic rearrangements, the combination `sub_sub_sub_comm` (the four-term rearrangement `a - b - (c - d) = (a - c) - (b - d)`) plus `sub_eq_zero` (convert equality to zero-difference) is the go-to pattern. It's the module analogue of `ring` — one level of abstraction lower than `linear_combination`.
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a small music box with a fixed number of metal tines, each tuned to one specific pitch. This session proved that the complete list of pitches the box can ever ring out (the operator's 'spectrum') is exactly the set of pitches its tines are tuned to (the matrix's eigenvalues) — nothing extra, nothing hidden. One easy half shows each tine's pitch really does sound; the harder half shows any pitch you can hear must belong to some tine, leaning on the fact that in a box with only finitely many tines, a striker that never blurs two tines into the same sound must also be able to reach every tine — so a pitch with no tine behind it could never sound at all.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 `spectrum_eq_eigenvalues` is the finite-dimensional specialization of THE question: what is the spectrum of the Hamiltonian? For the Yang-Mills mass gap, we need `σ(H) = {0} ∪ [Δ, ∞)` for an infinite-dimensional H. Today we proved it for the finite-dimensional case: `σ(H) = {eigenvalues}` for a tight-binding Hamiltonian on `ℂ^N`. The SSH model's eigenvalues give bands `E±(k) = ±√(t₁² + t₂² + 2t₁t₂ cos k)`, and the band gap `2|t₁ - t₂|` IS a mass gap. We now have the complete chain: matrix → CLM → UnboundedOperator → self-adjoint → spectrum = eigenvalues. The only missing piece for `ssh_has_band_gap` is computing the actual eigenvalues.

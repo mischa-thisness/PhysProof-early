@@ -42,10 +42,8 @@ Continue replacing fake proofs with real type signatures. Fix remaining ~31 fake
 ~20 fake proofs replaced with real type signatures (honest sorrys). Some sorry counts went UP because real content replaces vacuous True — this is intentional progress. `Encodable LatticeHamiltonianDesc` genuinely proved.
 
 ## In plain language
-In everyday terms: the symmetry's building blocks form a rigid, balanced root pattern. (Auto-drafted from this journal’s lie content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Imagine a building where dozens of rooms had been signed off with a rubber stamp that just read "OK" but actually attested to nothing. This session went back through those hollow stamps and, on each one, wrote out the real, specific claim it was supposed to certify (this beam carries this load, this door swings this way, these two keys open the same lock), so that a stamp now either honestly reads "still to be inspected" or, in a few rooms, becomes a genuine signed-off certificate. The tally of open items actually went up, because swapping a fake "OK" for an honest "not yet checked" is progress, not backsliding.
+Analogy confidence: 78/100
 
 ## What should happen next
 1. Merge FockSpace agent when it completes

@@ -126,10 +126,8 @@ Parallel proof session retrying the 3 agents that hit usage limits in session 10
 - `PhysProof/Physics/QFT/Axioms/HaagKastler.lean` (+146/-22)
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Twelve repair workers each grabbed a different broken item from one big pile and worked in parallel; most got their piece fixed, and every repaired part slotted back together without clashing. The most telling moment came when three of them, following the printed instructions, found the instructions themselves were wrong — one specified a counter that silently resets to zero the instant it passes 256, another described a 'distance' rule that wasn't actually wired to the thing it was supposed to limit — so they corrected the blueprint instead of forcing a bad part into place. That is the whole point of this kind of careful checking: a flawed plan only reveals itself when you try to build exactly to it.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 `freeScalarField_twoPoint` is the first complete Wightman 2-point function — the Green's function that determines particle propagation. The convention fix (removing star from segalFieldFn) ensures the free field correctly implements the Wightman positivity axiom (W1). The SpectralTheorem restructuring unblocks `ib_resolvent_left_inverse`, which is THE gateway to the full spectral theorem chain that ultimately gives the Hamiltonian's spectral decomposition needed for the mass gap statement. `spectral_gap_implies_exponential_decay` (now proved with the correct statement) establishes that mass gap ↔ exponential clustering — the physical signature that would confirm Yang-Mills confinement.

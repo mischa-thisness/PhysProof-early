@@ -46,10 +46,8 @@ No sorry count changes (the sorry was reduced in scope, not eliminated).
 - `PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean` — +121/-22 (density reduction, integralUnbounded equality, Vandermonde import)
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture the operator as a mystery pile of sand spread along a ruler, and a spectral measure as one bookkeeper's complete tally of how much sand sits at each mark. This session showed that any two bookkeepers who both correctly describe the same pile must agree: first by proving both tallies reproduce the pile's overall weighted balance (the integral of the identity equals the operator itself), then by noting you only need them to match at a densely-packed set of check-marks (the operator's domain) — because each tally varies smoothly, agreement on those closely-spaced marks forces agreement everywhere. The still-open final step is showing that matching every statistical moment of the pile (its total weight, its center of balance, its spread, and all higher powers) pins down exactly how much sand sits at each individual mark, the way a bar chart can be rebuilt from a full list of its moments.
+Analogy confidence: 78/100
 
 ## How this connects to the mass gap
 This IS the mass gap definition's mathematical foundation. The spectral theorem uniqueness chain: `bounded_integrals_agree_of_represents` → `scalarMeasure_diag_eq_of_represents` → `proj_eq_of_represents` → `spectralMeasure_unique` → `spectral_theorem` (∃! E). Without uniqueness, the mass gap `E((0,Δ)) = 0` depends on which spectral measure you choose — making the Clay Millennium Problem statement ambiguous.

@@ -34,10 +34,8 @@ Replace fake proofs (True conclusions, PUnit types) with real type signatures. N
 `DynkinType.dim (.A 2) = 8` proves by `rfl`. The number of gluons in QCD — 8 — is a definitional equality in Lean4. The Dynkin classification encodes the root system of SU(3) as type A₂, and the dimension function computes 2·(2+2) = 8 by definition. There are exactly 8 gluons because the rank-2 root system of type A has dimension n²+2n = 8 when n=2. This is a genuine proof — not a sorry, not a True placeholder, but a computation that the kernel verifies.
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a drawer of warranty cards where several read only "this item is guaranteed" with no product, term, or condition filled in — technically stamped, but promising nothing. This session rewrote those blank cards to spell out the real guarantee (exactly what is covered, and under what conditions), even though most still wait for the actual repair to be carried out. Rewriting the card adds no finished work — the signature line stays blank — yet one card turned out to describe something already done and got its final stamp (the 8-gluon count, true by definition), while the rest now honestly say what they promise instead of saying nothing.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 The spectral theorem now says what it should: T = ∫ λ dE(λ), uniquely. This is THE theorem that makes the mass gap definition meaningful — without it, "spectrum of H" is undefined. The OS reconstruction now wires through the real Hilbert space from ReflectionPositivity, making the Euclidean strategy genuine. And the 2-point function statement connects the free scalar field to its propagator, which is the simplest case of the correlator whose exponential decay defines the mass gap.

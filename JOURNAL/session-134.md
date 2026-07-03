@@ -63,10 +63,8 @@ Two-part session: (1) integrate formalization insights from session 133 — add 
 Scanner: 126 open, 473 done (+4 done, -1 removed)
 
 ## In plain language
-In everyday terms: in its own eigenbasis the operator is just a diagonal matrix. (Auto-drafted from this journal’s operator content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This session's main job was hiring a new building inspector for the project's quality checks: one who walks through the assembled parts and spots 'requirements' that turn out to be blank forms — labels claiming a safety rule is enforced with nothing actually written on them, so any signature would pass (it found 9 rooms holding 25 such empty forms, invisible to all 17 earlier inspectors). Alongside that, a crew of 12 helpers was sent out to tighten loose bolts across the building — a few got their bolts snug (small proofs closed, like confirming one gadget adds and scales the way it should) — but half the crew got locked out at the door by a daily entry limit and finished nothing.
+Analogy confidence: 80/100
 
 ## What should happen next
 1. **Scalar PVM measure construction** — THE root cause blocking all SpectralMeasure progress. Construct μ_{x,y}(S) = ⟨x, E(S)y⟩ as `MeasureTheory.Measure`.

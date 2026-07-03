@@ -140,10 +140,8 @@ and "for all t" implicitly means "for all intervals containing t." Lean caught
 this — a physicist would have never noticed.
 
 ## In plain language
-In everyday terms: the system flows along closed orbits that preserve phase-space area. (Auto-drafted from this journal’s classical content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a round lazy-Susan tray on a table: because the tray looks identical no matter what angle you turn it to, nothing about its shape favors one orientation over another, so once you give it a spin it keeps that spin on its own. This session proved exactly that link for a physical system — because the rules of motion don't change when you rotate everything, a specific spin-measure (angular momentum) stays fixed forever. The proof is a careful calculation showing the rate-of-change of that spin-measure works out to precisely zero, by expanding it with a product rule and then cancelling the pieces using the system's equations of motion.
+Analogy confidence: 82/100
 
 ## How this connects to the mass gap
 Noether's theorem is the bridge from symmetry to conservation laws. In Yang-Mills

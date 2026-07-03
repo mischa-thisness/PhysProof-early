@@ -96,10 +96,8 @@ Scanner: 113 open, 401 done (+6 this session, net -3 open)
 - `PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean` — 202 lines added (4 helper lemmas + 5 sorry proofs)
 
 ## In plain language
-In everyday terms: the world looks classical because one fact is copied across many witnesses. (Auto-drafted from this journal’s darwinism content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Picture a spreadsheet listing the joint odds for a pair of coupled dice, A and B. To read off die A's odds by itself, you collapse the table, summing across all of die B's outcomes in each row. This session proves that this 'sum-away-the-other-system' step always leaves a legitimate stand-alone description of A: every entry stays non-negative (positivity), the table stays internally consistent (hermitian symmetry), and the numbers still total exactly one (unit trace) -- so the leftover piece is a bona fide state in its own right, whether you sum away B or A.
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
 The partial trace is the bridge between the full Yang-Mills Hilbert space and observable subsystems. When we eventually construct the vacuum state ρ on H_A ⊗ H_B (Wightman axiom W0), taking Tr_B gives the reduced state ρ_A that local experiments probe. The mass gap manifests in ρ_A through exponential decay of off-diagonal correlations — exactly the correlation decay that `spectral_gap_implies_exponential_decay` formalizes. Today's proofs ensure ρ_A is a genuine density operator (hermitian, positive, trace 1), which is the prerequisite for making any quantum information statement about mass gap physics.

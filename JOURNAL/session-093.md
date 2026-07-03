@@ -138,10 +138,8 @@ Scanner: 115 open, 366 done (+9 net this session), 40 newly resolved
 - `PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean` — +66 lines (dominance proved)
 
 ## In plain language
-In everyday terms: physical law runs on an underlying computation — 'it' from 'bit'. (Auto-drafted from this journal’s itfrombit content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was a maintenance sweep: eight workers fanned out across different rooms of the same building, each patching one specific leak. Several sealed cracks that had been propped open for a while — finishing off the integrability estimates, closing a semigroup argument so a whole load-bearing wall no longer needs a brace, and wiring together the little dispatch mechanism that lets a Brainfuck tape mimic a register machine. The sharpest finds, though, were three workers who, sent to 'prove' something, discovered the assignment itself was broken and reported the question as faulty instead of faking an answer: one was a riddle with no real constraint, so any answer trivially 'solves' it; another was a 'copy this state exactly' task that, worked through honestly, secretly demands that 1 equal 2.
+Analogy confidence: 64/100
 
 ## How this connects to the mass gap
 Hille-Yosida forward being sorry-free means we now have a complete proof that contraction semigroup generators have (0,∞) in their resolvent set with the resolvent bound — the analytical backbone of semigroup theory that underlies Stone's theorem. The `StonesTheorem` surjectivity progress directly advances the U(t)=exp(-iHt) ↔ H self-adjoint correspondence needed for quantum dynamics. The `TuringComplete` dispatch infrastructure is the simulation engine connecting BF programs to spectral gap detection — closing the "It from Bit" loop. Solomonoff dominance and quantum no-cloning complete two foundational pillars of the information bridge.

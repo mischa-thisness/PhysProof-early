@@ -130,10 +130,8 @@ Scanner: 124 open, 281 done (scanner may undercount — many new proofs in QD fi
 - PhysProof/Algebra/LieGroup/Representations.lean (character_conj_class proved)
 
 ## In plain language
-In everyday terms: the world looks classical because one fact is copied across many witnesses. (Auto-drafted from this journal’s darwinism content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was an overnight batch where ten workers each finished a separate piece, and the keystone was proving that a fussy machine's required setup step never fails. Picture a delicate machine (an unbounded operator) that only accepts parts from an approved bin (its domain): the session proved a preprocessing step always drops parts into that bin, by showing that any target part can be crept up on using parts already approved, that the machine's readings on those approaching parts stay tightly bunched together (thanks to a strict size cap), and that because the machine never lurches (its graph is closed), the limiting part must be approved too. A second thread explained why the everyday world looks solid and classical: one fact gets stamped redundantly into many independent scraps of the surrounding environment, so like a rumor that many separate witnesses all repeat word-for-word, it reads as an objective fact rather than a fragile quantum guess.
+Analogy confidence: 66/100
 
 ## How this connects to the mass gap
 gramSqrt_maps_to_domain is THE critical path breakthrough. The bounded transform B_T = T∘√S is now a well-defined bounded CLM on all of H. This directly unblocks: spectralPVM (construct PVM from B_T) → spectral_theorem (T = ∫λdE(λ)) → Stone's theorem (U(t) = e^{-iHt}) → Wightman axiom spectral condition → mass gap definition. The Curvature.lean sorry-free milestone means the gauge theory geometry (principal bundles + connections + curvature) is structurally complete for the Yang-Mills formulation. The QuantumDarwinism proofs (decoherence, envariance, Born rule) strengthen the information-theoretic bridge layer connecting computation to physics.

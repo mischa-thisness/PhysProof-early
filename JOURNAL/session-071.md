@@ -90,10 +90,8 @@ Scanner: 130 open, 212 done (+3 net from session start 209)
 - PhysProof/Physics/Quantum/HarmonicOscillator.lean — three-term recurrence (+52)
 
 ## In plain language
-In everyday terms: energy levels sit in a discrete ladder with a gap above the ground state. (Auto-drafted from this journal’s spectral content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+Think of this as five workers wrestling separate stubborn puzzles at once. The one that finally fell — after three sessions of trying — was proving that a ledger of 8 labeled slots, arranged as two blocks of 4, stays perfectly balanced when you swap the two blocks and flip the sign of the single 'time' column: like folding a sheet of stamps along a mirror line and confirming every stamp lands exactly on its partner, where the whole difficulty was tracking which slot maps to which. Several of the still-open puzzles were each sawn from one tangled knot into clearly-labeled smaller knots, so the next shift knows precisely which thread to pull.
+Analogy confidence: 66/100
 
 ## How this connects to the mass gap
 The OS reconstruction theorem (Osterwalder-Schrader → Wightman) is the bridge between

@@ -42,10 +42,8 @@ Session 50: broad attack on sorry frontier — retries for GapCorrectness/Compac
 Schur's Lemma — arguably the most important theorem in representation theory — proved in ~30 lines of Lean4. The key insight: Mathlib already has `Module.End.exists_eigenvalue` for algebraically closed fields, which gives you eigenvalues of endomorphisms for free. The "hard" part of Schur (every intertwining endomorphism over ℂ is scalar) reduces to: get eigenvalue c, show f - c·id has nontrivial kernel, apply the first Schur lemma to conclude f - c·id = 0.
 
 ## In plain language
-In everyday terms: allowed energies form bands; a gap and a winding number label the phase. (Auto-drafted from this journal’s condensed content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+The session's crown result is Schur's Lemma: picture two perfectly symmetric snowflakes that can't be cut into smaller symmetric pieces (irreducible representations). Any symmetry-respecting way to overlay one onto the other is forced to be exactly one of two things — throw everything away (the zero map) or match it point-for-point with nothing left over (a perfect one-to-one pairing); and any symmetry-respecting reshaping of a single such snowflake can only shrink or enlarge it by one uniform factor, never bend or distort it (a scalar multiple of the identity). The rest of the session bolted supporting fixtures onto the same spectral machinery: linking a clock's steady ticking (unitary time evolution) to the fixed energy dial behind it (a symmetric generator), and sorting a crystal's allowed energies into separated bands with a gap between them.
+Analogy confidence: 72/100
 
 ## How this connects to the mass gap
 Schur's Lemma is how we decompose representations — it's the tool that tells us the Yang-Mills field has the right number of independent components. The plaquette gauge invariance theorem makes the lattice regularization meaningful. The Stone's theorem lemmas (unitarity of time evolution → self-adjointness of Hamiltonian) are the bridge from dynamics to spectrum. And the finite-dimensional PVM for band gaps is a prototype for the infinite-dimensional spectral measures that define the mass gap.

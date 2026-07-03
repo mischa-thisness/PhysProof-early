@@ -62,10 +62,8 @@ as Hermitian matrix, compute gap as difference of two smallest eigenvalues. 79 n
 Scanner: 123 open, 206 done (+4 from session start 202)
 
 ## In plain language
-In everyday terms: carrying a frame around a loop rotates it — that twist is the field. (Auto-drafted from this journal’s gauge content; a human pass refines the metaphor and raises the confidence.)
-
-Analogy confidence: 45/100
-Breaks down where: machine-drafted from this journal’s domain keywords — not yet reviewed for fidelity to the session’s specific result.
+This was a repair crew, not a single build. The team first peeled off twelve mislabeled "all clear — nothing missing here" inspection stickers that had been stuck on the wrong parts, or on parts sealed away out of sight. Then five workers each filled a different empty slot in the machine in parallel: one showed that smearing a moving object over a hair-thin sliver of time settles it firmly inside the allowed toolbox (the dense domain); another built a filing drawer's contents by clipping the papers down to a fixed window; a third rebuilt a lattice machine's energy dial from its transfer gears and read its smallest gap as the step between the two lowest notches. One worker's slot was too abstract to fill honestly and was left openly empty.
+Analogy confidence: 62/100
 
 ## What should happen next
 1. `bianchi_identity` — needs a dedicated session with ~300 lines of fderiv manipulation.
