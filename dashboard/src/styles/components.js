@@ -89,7 +89,7 @@ export const COMPONENT_CSS = `
 
   .graph-list-phase {
     padding: 8px 12px;
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -124,7 +124,7 @@ export const COMPONENT_CSS = `
     flex: 1;
   }
   .graph-list-status {
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 600;
     flex-shrink: 0;
   }
@@ -216,12 +216,17 @@ export const COMPONENT_CSS = `
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--amber);
     background: none;
     border: 1px solid var(--border);
     border-radius: 7px;
-    padding: 3px 10px;
+    padding: 3px 14px;
+    /* 44px tap height (mobile-audit TAP). This is one standalone toggle, not the
+       row of stat pills the user asked to keep compact in s584b, so the WCAG
+       floor is appropriate here without reviving the "bulky" concern. */
+    min-height: 44px;
+    box-sizing: border-box;
     cursor: pointer;
     font-family: inherit;
   }

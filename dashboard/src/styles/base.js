@@ -969,7 +969,11 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* Hypothesis annotation edge-toggle is a 24px hover-only desktop control that
      opens a 320-360px panel over a 768px tablet — hide through the whole tablet
      tier, not just phone (was previously only hidden <=599). */
-  .hyp-panel-toggle { display: none !important; }
+  /* Hypothesis annotation sidebar: its toggle is hidden on phone/tablet, so the
+     panel can never be opened here — hide the panel itself too, otherwise its
+     off-screen (right:-320px) header link + label still count against the
+     mobile audit as an unreachable sub-44px tap / sub-12px font. (mobile-audit) */
+  .hyp-panel-toggle, .hyp-panel { display: none !important; }
   /* Footer glossary link is absolutely centered and collides with the credit
      line at tablet widths; it stays reachable from the More menu. */
   .wheeler-fierce-row a[href="/glossary"] { display: none !important; }
@@ -982,7 +986,10 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   .pp-header-left { gap: 6px !important; width: 100%; }
   .pp-header-title { margin-top: 2px !important; margin-left: 0 !important; }
   .pp-header h1 { font-size: 20px !important; flex-wrap: wrap; }
-  .pp-subtitle { font-size: 11px !important; }
+  /* Subtitle → 12px legibility floor on phone (mobile-audit FONT). The inline
+     prose links inside it (computational / "it from bit") and .strachey-dots
+     inherit this, so bumping the container lifts all four flagged tiny fonts. */
+  .pp-subtitle { font-size: 12px !important; }
 
   /* Hide nav links, search, and nav bar on phone — bottom tab bar replaces them */
   .pp-header-nav { display: none !important; }
@@ -1030,11 +1037,13 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
      content width, so the label + ratio % clipped at the viewport edge and the
      s584 wrap rule above never engaged. Let the label ellipsis if still tight. */
   .pp-stat-clickable:has(.pp-progress) .pp-stat-label { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  /* Value dominant, label subordinate. Label kept at the s579 ~10px readability floor
-     (it sits inline with the value, so it doesn't add pill height). */
+  /* Value dominant, label subordinate. Label lifted to the 12px phone legibility
+     floor (mobile-audit FONT). It stays below the 13px value and sits inline with
+     it, so it still doesn't add pill height; the label ellipsis (below) keeps it
+     from clipping at 320px. */
   .pp-stat-value { font-size: 13px !important; line-height: 1.1; }
-  .pp-stat-label { font-size: 10px !important; line-height: 1.1; }
-  .pp-stat-label span { font-size: 10px !important; }
+  .pp-stat-label { font-size: 12px !important; line-height: 1.1; }
+  .pp-stat-label span { font-size: 12px !important; }
   .pp-stat-clickable .pp-progress { align-items: center; gap: 5px; }
   .pp-progress-bar { width: 44px !important; }
   /* Separators stay gone — the pill borders ARE the separation now. */
@@ -1196,10 +1205,16 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   .logo-wrap svg { width: 40px !important; height: 58px !important; }
 
   /* sr.ht + README links carry desktop-tuned absolute positions (left:87px / left:132px)
-     that float into dead space beside the 40px phone logo — reset both to inline flow and
-     lift to the 10px legibility floor. (audit s584 VIS-02) */
-  a[href*="sr.ht"][style*="position:absolute"] { position: static !important; display: block; font-size: 10px !important; }
-  a[onclick*="loadReadme"] { position: static !important; display: inline-block; font-size: 10px !important; }
+     that float into dead space beside the 40px phone logo — reset both to inline flow,
+     lift to the 12px legibility floor, and give each a 44px tap height (transparent
+     padding, so the hit area grows without visual bulk). (audit s584 VIS-02 + mobile-audit TAP) */
+  a[href*="sr.ht"][style*="position:absolute"],
+  a[onclick*="loadReadme"] {
+    position: static !important;
+    display: inline-flex !important; align-items: center; justify-content: center;
+    min-height: 44px; min-width: 44px; box-sizing: border-box;
+    font-size: 12px !important;
+  }
 
   /* Hide footer on phone — saves vertical space */
   #footer { display: none !important; }
@@ -1240,6 +1255,47 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
      scrollable content are never hidden behind the bar on notched phones.
      (#footer is display:none on phone, so it needs no reservation.) */
   body { padding-bottom: var(--tabbar-h); }
+
+  /* ── mobile-audit: comfortable tap targets + 12px font floor ──
+     Header meta-links and the welcome-card buttons rendered below the WCAG
+     tap minimum and below the 12px phone legibility floor. Bumped here, phone-
+     only. Where a control carries a visible border/fill (the CLAUDE.md /
+     Claude.Nature gradient pills, the welcome buttons) the 44px comes from real
+     padding; where it's plain text (title, sr.ht, README) the extra hit area is
+     transparent, so the target grows without visual bulk. Inline prose links in
+     the subtitle (computational / "it from bit") are WCAG-2.5.5-exempt as text
+     runs, so they get the font bump only — their tap size is left to the line. */
+  a[onclick*="claude-md-modal"],
+  #claude-nature-link {
+    display: inline-flex !important; align-items: center;
+    min-height: 44px; box-sizing: border-box;
+    font-size: 12px !important;
+  }
+  /* The gradient text lives in the inner span; it inherits the 12px above, but
+     pin it so the -webkit-text-fill gradient span can't fall back to 9px. */
+  a[onclick*="claude-md-modal"] span,
+  #claude-nature-link #claude-nature-label { font-size: 12px !important; }
+  /* Keep the "new since last visit" dot small — it is decoration, not text. */
+  #claude-nature-new-dot { font-size: 0 !important; }
+
+  /* Wordmark: a real tap target for the root-file link, hit area only (no visual
+     change — the 20px wordmark just gets vertical padding to reach 44px). */
+  .pp-header h1 > a:first-child {
+    display: inline-flex; align-items: center;
+    min-height: 44px; box-sizing: border-box;
+  }
+
+  /* Welcome-card buttons (Watch live / Search): 12px text, 44px tall. */
+  .welcome-card-action {
+    font-size: 12px !important;
+    min-height: 44px; box-sizing: border-box;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 6px 14px !important;
+  }
+
+  /* Remaining sub-12px chrome fonts flagged by the audit. */
+  .pp-progress-pct { font-size: 12px !important; }
+  .detail-empty { font-size: 12px !important; }
 }
 
 .hyp-panel-toggle {
@@ -1292,6 +1348,10 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   left: 16px;
   z-index: 200;
   padding: 8px 16px;
+  min-height: 44px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
   background: var(--bg1);
   color: var(--text);
   border: 2px solid var(--amber);
