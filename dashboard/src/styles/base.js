@@ -1296,6 +1296,46 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* Remaining sub-12px chrome fonts flagged by the audit. */
   .pp-progress-pct { font-size: 12px !important; }
   .detail-empty { font-size: 12px !important; }
+
+  /* ── mobile-audit: SPA-view small text + controls (other pages) ──
+     The dense desktop chrome across the live feed / sorrys / axiom-simulator
+     views renders down to 8-10px and its pill/sort controls to ~20px on phone.
+     Lift readable text to the 12px floor and interactive controls to a 44px tap.
+     !important because several of these are set in per-view inline <style> or
+     style="…" blocks (shell.js) that would otherwise win the cascade. Phone-only. */
+  /* Live feed */
+  .feed-title, .feed-ctx-title, .feed-ctx-pct, .event-type, .event-session-sep,
+  .thread-count, .thread-label, .hardnow-count, .hardnow-note, .hardnow-chip,
+  .plg-conf { font-size: 12px !important; }
+  .feed-lens-pill {
+    font-size: 12px !important;
+    min-height: 44px; box-sizing: border-box; padding: 4px 14px;
+    display: inline-flex; align-items: center;
+  }
+  .thread-bar { min-height: 44px; box-sizing: border-box; }
+  /* Sorrys view */
+  .sorry-card-file, .sorry-card-badge, .sorry-filter-label { font-size: 12px !important; }
+  /* Axiom-discharge simulator */
+  .ax-sort-btn {
+    font-size: 12px !important;
+    min-height: 44px; box-sizing: border-box;
+    display: inline-flex; align-items: center;
+  }
+  .ax-row { min-height: 44px !important; box-sizing: border-box; }
+  /* The feed "Live proof activity" header is a role=button (opens the session
+     briefing) — give it a real tap height. */
+  .feed-title-block { min-height: 44px; box-sizing: border-box; }
+  .empty { font-size: 12px !important; }
+
+  /* Surface views (falsifiers / lessons / awareness-live / honest-history) render
+     their body text with inline font-size on bare <div>/<span>/<code>/<p>, so a
+     class rule can't reach them. They mount into #content, which on phone holds
+     one surface at a time — the feed and graph list use classes (handled above),
+     so scoping a phone-only floor to inline 9-11px text under #content lifts these
+     reading surfaces to 12px without a desktop-shared JS change. */
+  #content [style*="font-size:9px"],
+  #content [style*="font-size:10px"],
+  #content [style*="font-size:11px"] { font-size: 12px !important; }
 }
 
 .hyp-panel-toggle {
