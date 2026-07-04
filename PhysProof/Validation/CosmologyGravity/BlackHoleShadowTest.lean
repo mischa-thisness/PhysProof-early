@@ -387,6 +387,25 @@ theorem kerr_shadow_coefficient_matches_derived :
       TestablePrediction.isConsistent (alpha := KerrShadowCoefficientTest) :=
   ⟨kerr_shadow_coefficient_in_sqrt27_band, kerrShadowCoefficientTest_consistent⟩
 
+/-- **Tightened √27 bracket at the measurement's own 1σ width (s704).** The
+    band lemma above brackets the shadow-radius coefficient `√27 = 5.19615…`
+    at width `0.03`; this tightens to `[5.191, 5.201]` — inside the
+    measurement's `5.196 ± 0.005` interval — via
+    `5.191² = 26.946481 ≤ 27 < 27.050401 = 5.201²`.
+
+    Same honest scope as `kerr_shadow_coefficient_matches_derived`: band
+    membership of the closed-form constant (a tightening of coverage already
+    claimed for this node, NOT a new derivation, and NOT a null-geodesic
+    derivation of `√27` from the metric — that physical input stays cited).
+    `√27` is the shadow *radius* coefficient in `b_crit = √27·GM/c²`; the
+    node's "diameter" naming refers to the observable `2·b_crit`. -/
+theorem kerr_shadow_coefficient_in_measured_sigma_band :
+    Real.sqrt 27 ∈ Set.Icc (5191 / 1000 : ℝ) (5201 / 1000) := by
+  rw [Set.mem_Icc]
+  refine ⟨Real.le_sqrt_of_sq_le (by norm_num), le_of_lt ?_⟩
+  rw [Real.sqrt_lt' (by norm_num)]
+  norm_num
+
 /-! ## Popper-style falsifier -/
 
 /-- **Falsifier.** A measurement of M87*'s ring diameter exceeding
