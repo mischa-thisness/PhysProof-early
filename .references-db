@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-29T20:04:29.684074",
+  "generated": "2026-07-04T07:44:28.767547",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -14698,7 +14698,7 @@
           ]
         }
       ],
-      "narrative": "This file defines the central predicate for experimental validation in PhysProof:\nconsistentWith, which states that a measurement's uncertainty interval [v-u, v+u] is\nentirely contained in a theoretical bound. The key workhorse lemma\nconsistentWith_Icc_iff decomposes interval-bound consistency into two scalar\ninequalities (lo <= v-u and v+u <= hi) closable by norm_num, reducing physics\nconsistency proofs to mechanical arithmetic. The file also defines interval disjointness\nfor detecting experimental tensions (e.g., the Hubble tension) and proves that disjoint\nmeasurements admit no common value. These predicates form the foundation layer upon\nwhich all 25+ experimental validation files in PhysProof build their theory-vs-experiment\ncomparisons.",
+      "narrative": "This file defines the central predicate for experimental validation in PhysProof:\nconsistentWith, which states that a measurement's uncertainty interval [v-u, v+u] is\nentirely contained in a theoretical bound. The key workhorse lemma\nconsistentWith_Icc_iff decomposes interval-bound consistency into two scalar\ninequalities (lo <= v-u and v+u <= hi) closable by norm_num, reducing physics\nconsistency proofs to mechanical arithmetic. The file also defines interval disjointness\nfor detecting experimental tensions (e.g., the Hubble tension) and proves that disjoint\nmeasurements admit no common value. These predicates form the foundation layer upon\nwhich the experimental validation files in PhysProof build their theory-vs-experiment\ncomparisons.",
       "plain": {
         "text": "Picture a tape measure reading '2 cm, give or take 1', which really stakes out the band from 1 to 3, and a manufacturer's spec saying the part must fall between 0 and 5. This file's **consistentWith** predicate is the precise statement that your whole give-or-take band sits inside the allowed window (the green bar nested in the outer frame), and it shows that checking this needs only two comparisons of endpoints (the inward chevrons). A companion notion catches the opposite case, when two readings' bands don't overlap at all (the two bars with a gap below), so no single true value could satisfy both.",
         "confidence": 89,

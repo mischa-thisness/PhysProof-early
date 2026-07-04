@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-29T20:05:10-06:00 -->
+<!-- Last updated: 2026-07-04T07:45:08-06:00 -->
 
 ## Current Project State
 
@@ -349,13 +349,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       703 sessions
+       704 sessions
 
 ### Next Priority
-- **The s702 recon's candidate list is now fully built** (Grover, CKM, Bousso). A
-  genuinely-new single-session node needs a *fresh* recon pass over the suite — the
-  next "derive another node" should start there, not from a stale candidate list.
-- The Egan–Lineweaver cosmic-entropy `log10` nodes in this same file stay literal
-  (a ΛCDM forward model is OPEN); do not try to "derive" those.
-- The genuine multi-session builds are unchanged: Casimir mode-sum, the ML
-  mean-energy QSL, the stat-mech / Lorentzian / loop-engine keystones.
+1. **Pass 21 from the verified queue** (`.work/s704/recon-audit-run2-result.json`
+   + roadmap pass-20 table) — start at chsh_tsirelson cross-wire (95),
+   NeutrinoTest scaffold repair (93), storz_chsh (93), BCS e^{2/3} sharpening
+   (92, two-file sync, band tightening 11/5→3 is ratchet-legal). Shapiro lock
+   ships WITH its citation fix.
+2. **Resume the fleet's issue-verification tail** (`resumeFromRunId
+   wf_23ca0e94-db2`) to finish the ~200 remaining issue verdicts + synthesis;
+   apply confirmed fixes.
+3. Do NOT re-verify the landed 13 — flip tests + axiom checks are on record.
+- …(truncated — see latest journal)
