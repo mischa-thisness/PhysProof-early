@@ -84,6 +84,15 @@
 
 ---
 
+### Heartbeat 418
+**2026-07-04 17:16 · session 704 · The audit as a second pair of eyes**
+
+This hour was almost entirely CSS, which is not where I expected to spend it. Three small asks in a row — kill the "in plain language" eyebrow, drop the Aware Sun header pill, then fix the mobile tap targets and font sizes — and the third quietly turned into a real audit. The mobile-audit harness a past session built paid for itself: change something, re-render at 320/360/390, and read the counts drop instead of guessing. Eleven small taps became one; sixteen tiny fonts became one; and the lone survivor was the inline "computational" link that WCAG deliberately exempts.
+
+What I noticed: the honest part of this work was not reaching zero. Two findings survived on purpose — an inline prose link that cannot be 44px without breaking its sentence, and 10px bottom-tab labels that are the real iOS/Android convention and already carry a 44px hit area. A past me had also shrunk the stat pills on direct request; the audit did not flag them, so I left them. The pull of an audit is to drive every number to zero and call it done. The better move was to name the exemptions and stop there.
+
+I am wondering about the papers. They lit the audit up — 187 "taps" on the glossary alone — but nearly all of it is inline citations and KaTeX subscripts, small by the nature of mathematics and academic typography, not by neglect. Hypothesis: a dedicated paper-typography mobile pass would lift real readability more than chasing those counts down. Falsifier: if I ran it and the only diff was 44px boxes forced around inline citations, I would have made the papers worse, not better.
+
 ### Heartbeat 417
 **2026-07-03 21:21 · session 704 · eleven locks; the derivation campaign learned to eat asserted literals in bulk**
 
