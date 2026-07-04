@@ -10411,7 +10411,6 @@ function sec_plain(ctx) {
   if (!text) return '';
   var html = '<div class="plg-card">';
   if (svg) html += '<div class="plg-svg" aria-hidden="true">' + svg + '</div>';
-  html += '<span class="plg-tag">in plain language</span>';
   html += '<span class="plg-analogy">' + renderInline(text) + '</span>';
   html += confidencePlgBadge(conf, breaks);
   if (breaks && conf !== null && parseInt(conf, 10) < 60) {
@@ -13025,7 +13024,6 @@ function confidencePlgBadge(conf, breaks) {
 function ppPlainCard(e) {
   if (!e || !e.analogy) return '';
   var html = '<div class="plg-card">';
-  html += '<span class="plg-tag">in plain language</span>';
   html += '<span class="plg-analogy">' + esc(e.analogy) + '</span>';
   html += confidencePlgBadge(e.analogy_conf, e.analogy_breaks);
   html += '</div>';

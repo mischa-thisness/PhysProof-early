@@ -284,7 +284,6 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .plg-card { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin: 6px 0 8px; padding: 7px 9px; background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--cyan); border-radius: 5px; }
 .plg-svg { flex: 0 0 auto; width: 44px; height: 44px; color: var(--purple); }
 .plg-svg svg { width: 44px; height: 44px; display: block; overflow: visible; }
-.plg-tag { flex: 0 0 auto; font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cyan); }
 .plg-analogy { flex: 1 1 180px; font-size: 10.5px; line-height: 1.55; color: var(--text2); }
 .plg-analogy strong { color: var(--text); font-weight: 600; }
 .plg-analogy code { font-size: 0.9em; }
