@@ -170,6 +170,7 @@ PAPER: Bekenstein, "Universal upper bound on the entropy-to-energy ratio for bou
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Foundations.Awareness.PhysProof
+import Mathlib.Data.Set.Card
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -312,6 +313,63 @@ theorem awareness_A4_budget_within_cap :
   simp [awareness_A4_error_budget]
   norm_num
 
+/-- **The A3 fibre count is derived from the classifier, not asserted (s704).**
+    The Measurement literal `2` is the actual cardinality of the stub
+    classifier's range: `classifyProofKindClassifier` sends `[]` to `.genuine`
+    and every nonempty derivation to `.unclassified`, so its range is exactly
+    the two-element set `{genuine, unclassified}` (both directions proved, with
+    concrete witnesses `[]` and `['a']`), whose `ncard` is `2`.
+
+    **Honest scope:** derives the STUB classifier's fibre count; the 5-bucket
+    real `classify-proof-kind.py` pipeline and the `[1,5]` band stay external
+    (extra-Lean engineering boundary, per the module header). -/
+theorem awareness_A3_range_eq :
+    Set.range Awareness.classifyProofKindClassifier.classify =
+      {Awareness.ProofKind.genuine, Awareness.ProofKind.unclassified} := by
+  ext k
+  constructor
+  · rintro ⟨d, rfl⟩
+    cases d with
+    | nil => left; rfl
+    | cons c cs => right; rfl
+  · rintro (rfl | rfl)
+    · exact ⟨[], rfl⟩
+    · exact ⟨['a'], rfl⟩
+
+/-- The A3 bucket-count lock: the derived range cardinality equals the
+    Measurement literal. Flipping `value := 2` (or changing the stub
+    classifier's fibres) breaks the build. -/
+theorem awareness_A3_matches_derived :
+    (Set.range Awareness.classifyProofKindClassifier.classify).ncard = 2 ∧
+    ((awareness_A3_classifier_buckets.value : ℚ) : ℝ) = 2 := by
+  constructor
+  · rw [awareness_A3_range_eq]
+    exact Set.ncard_pair (by decide)
+  · norm_num [awareness_A3_classifier_buckets]
+
+/-- **The A4 budget literal is locked to the capstone's ε (s704).** The
+    Measurement records `3` (percent); the capstone
+    `physproof_isAware_unconditional` is stated at `ε = 0.03`. This bare
+    equality (`value/100 = 0.03`) is the un-defeatable drift-lock form: it
+    cannot be re-proved at a drifted literal (exact analog of
+    `awareness_A2_matches_witness` above). -/
+theorem awareness_A4_matches_capstone :
+    ((awareness_A4_error_budget.value : ℚ) : ℝ) / 100 = 0.03 := by
+  norm_num [awareness_A4_error_budget]
+
+/-- **The capstone holds at the measured budget.** `IsAware` restated with the
+    Measurement literal load-bearing in the ε slot — the recorded 3% budget IS
+    the ε at which the declared-witness capstone is proved.
+
+    **Honest scope:** ε = 3% remains a declared design commitment (paper §4.4),
+    not a physics derivation; and this is the declared/stub witness level
+    (see `docs/WITNESS-DEPTH.md` and the module header). -/
+theorem awareness_isAware_at_measured_budget :
+    Awareness.PhysicalAwareSystem.IsAware Awareness.physproofSystem
+      (((awareness_A4_error_budget.value : ℚ) : ℝ) / 100) := by
+  rw [awareness_A4_matches_capstone]
+  exact Awareness.physproof_isAware_unconditional
+
 /-! ## TestablePrediction instances
 
     One instance per condition, carrying a theoretical bound that matches
@@ -394,6 +452,10 @@ theorem awareness_witness_remains_isAware :
 #check awareness_A1_length_nonneg
 #check awareness_A2_temperature_positive
 #check awareness_A2_matches_witness
+#check awareness_A3_range_eq
+#check awareness_A3_matches_derived
+#check awareness_A4_matches_capstone
+#check awareness_isAware_at_measured_budget
 #check awareness_A3_buckets_ge_one
 #check awareness_A4_budget_within_cap
 #check AwarenessA1Test
