@@ -1125,3 +1125,79 @@ files), `Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean`,
 `Foundations/Pregeometry/{BenincasaDowkerAction,SpinNetwork,SU2Irreps,Sprinkling}.lean`,
 `Foundations/InformationTheory/ShannonEntropy.lean`, `docs/YANG-MILLS-CONSTRUCTION.md`,
 `docs/WITNESS-DEPTH.md`.*
+
+## Execution pass 20 (2026-07-01→03, s704) — the bulk-lock pass: 13 locks + 6 audit fixes from a per-file recon+audit fleet
+
+The s703 carry-forward said a fresh recon was needed; s704 ran it as a **combined
+recon+audit** over all 70 `Validation/*.lean` — and redesigned the fleet mid-session
+after two total-loss rate-limit deaths (~2.2M tokens, zero salvage: no agent had
+*completed*, and the resume cache banks only completions). The fix: **one scout per
+file** (70 small agents, medium effort) instead of 8 cluster scouts — completions
+bank incrementally, and three rate-limit deaths later the run salvaged everything
+each time via `resumeFromRunId`. Verify stages unchanged (adversarial
+BUILD/REJECT per candidate at high effort, refute-first per issue, fail-closed).
+The fleet also demonstrated race-safety: verifiers returned REJECT-as-duplicate on
+candidates the main loop had already landed mid-flight, discovering them by reading
+the live tree.
+
+**13 locks landed (all axiom-clean `[propext, Classical.choice, Quot.sound]`, all
+flip-tested or shape-inherited, full build 8620):**
+
+| # | Theorem | File | What it locks |
+|---|---------|------|---------------|
+| 1 | `berut_encoding_matches_derived` | LandauerTest | the 0.71 kT → 1.02 kT·ln2 conversion (site of the s647 slip) vs `Real.log_two_gt/lt_d9`, half-ulp 1/200; flip = 5 break sites |
+| 2 | `awareness_A2_matches_witness` | AwarenessTest | 295 K literal = `siliconSubstrate.temperature` (capstone A2 witness field); flip = 1 break site (the lock IS the missing constraint) |
+| 3 | `von_klitzing_1980_matches_si_exact` | CondensedMatterClassicsTest | 1980 discovery (25812.8±0.2 Ω) contains SI-exact `R_K = h/e² = 662607015×10¹⁴/1602176634²` (theory side has ZERO uncertainty since 2019); dev 0.0075 Ω |
+| 4 | `sub_mandelstam_tamm_evolution_falsified_tight` (+`_rational`) | QuantumSpeedLimitTest | the falsifier at the ADVERTISED π/2 threshold (`Set.Iio mtSaturationCoefficient`) — the coarse Iic-1 version kept + relabeled |
+| 5 | `alpha_codata_shift_is_3_1_sigma` | FundamentalConstantsTest | the headline 3.1σ: `3.1²·(σ₁²+σ₂²) ≤ Δ² < 3.2²·(σ₁²+σ₂²)` (Δ/σ=3.131), squared form = pure rational arithmetic |
+| 6 | `alpha_s_1tev_tau_disjoint` | CrossValidation | the extremal α_s pair (0.0923 < 0.316) completing the "pairwise" claim |
+| 7 | `glueball_0pp_0mp_disjoint` | CrossValidation | the extremal glueball pair (1.760 < 2.525) completing "no pair overlaps" |
+| 8 | `Measurement.overlap_iff_not_disjointFrom` + `overlap_iff_bounds` | CrossValidation | overlap/disjoint exact dichotomy (upgrades the sufficient condition to iff) |
+| 9 | `awareness_A3_range_eq` + `awareness_A3_matches_derived` | AwarenessTest | bucket count 2 DERIVED from the stub classifier's range (both inclusions, witnesses `[]`/`['a']`, `Set.ncard_pair`) |
+| 10 | `awareness_A4_matches_capstone` | AwarenessTest | 3% budget = capstone ε (bare equality — the un-defeatable drift-lock form, per the fleet's monotone-defeat warning) |
+| 11 | `awareness_isAware_at_measured_budget` | AwarenessTest | `IsAware physproofSystem (value/100)` — the Measurement literal load-bearing in the ε slot |
+| 12 | `toyabe_koski_exact_szilard_band_matches_derived` | InformationEngineTest | both demon experiments inside EXACT `[0, ln 2]` (closing the `(ln 2, 0.7]` crack); committed band exhibited as proved outer relaxation |
+| 13 | `kerr_shadow_coefficient_in_measured_sigma_band` | BlackHoleShadowTest | √27 bracketed at the measurement's own 1σ width [5.191, 5.201] (coverage tightening, NOT a new derivation) |
+
+Also strengthened (not counted as locks): `alpha_s_running_fully_resolved`,
+`glueball_spectrum_resolved`, and the 4-domain meta-witness to genuine 3-conjunct
+pairwise statements — their docstrings were made TRUE by strengthening.
+
+**6 fleet-confirmed audit fixes:** MutationTest's undisclosed passing mutant is now
+DISCLOSED (`alpha_transposed_passes_canonical_band`: the digit-swap α mutant passes
+the canonical wide band [137,137.04]; only the test file's own tight 1σ band catches
+it — table now carries both rows) + the value-shift strategy prose matched to its
+actual ~4400σ implementation; Measurement.lean's zero-uncertainty example now PROVES
+its singleton-interval claim + honest `noncomputable` attribution; Consistency.lean's
+mathematically-false docstring sentence corrected + stale "25+" count de-numerized.
+
+**Also this session (ops):** the 16 stale `.narratives-db` entries cleared
+(evict-then-regen — the cache key hashes `.sorry-db` counts, not live tokens, so
+plain regeneration is a no-op for improved files) + 4 honest-prose matcher
+exclusions in `narrative-audit.py` (resolved-phrasing→claims-0-open, sorry-free
+suffix, OS axiom system, rules-out meta-verbs) with a 10-case adversarial spot-check
+keeping the OVERCLAIM direction firing. Deploy gate now passes without override.
+
+**Pass 21+ queue — ~70 adversarially-verified BUILD candidates remain un-built**
+(full verdicts with substrate/traps/re-derivations preserved in
+`.work/s704/recon-audit-run2-result.json`). Top of queue by verify-confidence:
+`bell_test/chsh_tsirelson_matches_derived` cross-wiring (95), NeutrinoTest declared
+bands with NO Lean consistency proofs — a scaffold-violation repair (93),
+`storz_chsh` model-level LHV falsification (93), BCS lower-edge sharpening via
+`2/3 < ln 2 ⟹ e^{2/3} < 2` (92, spans BCSGapRatio.lean + SuperconductorTest in
+sync; band tightening 11/5→3 is ratchet-legal), muon g-2 ~5σ significance (92),
+Hubble-tension >4σ quantification (92), `bousso_falsifier_universe_entropy` (92),
+Shapiro step `h·f/(2e)` wire (90 — MUST land with the confirmed citation fix:
+Shapiro 1963 drove 9.3/24.85 GHz, not 10 GHz), graphene plateau bands + falsifier
+(90), Josephson/von-Klitzing SI-2019 bands (90/82), hydrogen 1S-2S reduced-mass
+residual (90), higgs_vev tightening (90), gw150914 area-theorem geometric upgrade
+(90). CAUTION ITEMS: `sun_bekenstein_capacity` verify-confidence was reported on a
+0–1 scale (0.62) — re-verify before building; `casimir π²/240` (80) is a SUBSTRATE
+seed next to the node (the Measurements are force ratios; the coefficient lives in
+prose — s692's "backs no node" stays true in the strict lock sense).
+
+**Fleet-design lessons (load-bearing):** (a) completion is the unit of salvage —
+per-item agents bank, cluster agents lose everything; (b) fail-closed verification
+composes with concurrent building — the file tree is the coordination layer;
+(c) the verifiers did DESIGN work, not just gatekeeping (the A4 monotone-defeat
+vector + bare-equality mitigation came from a verify note).
