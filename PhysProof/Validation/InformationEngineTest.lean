@@ -370,6 +370,38 @@ theorem szilard_ceiling_matches_derived :
       TestablePrediction.isConsistent (alpha := SzilardCeilingTest) :=
   ⟨szilard_ceiling_in_ln2_band, szilardCeilingTest_consistent⟩
 
+/-- **Both experimental engines respect the EXACT Szilard band `[0, ln 2]`
+    (s704).** The committed instances above test only the rounded proxy band
+    `[0, 0.7]` — under which a hypothetical measurement in `(ln 2, 0.7]` would
+    pass while violating the actual Sagawa–Ueda ceiling. This theorem closes
+    that gap: both measured 1σ intervals (Toyabe `[0.24, 0.32]`, Koski
+    `[0.15, 0.45]`) sit inside the exact band `[0, ln 2]`; the committed
+    `[0, 0.7]` band is exhibited as a proved outer relaxation
+    (`Icc 0 (ln 2) ⊆ Icc 0 0.7`, NOT a rewrite of the ratcheted instance); and
+    the falsifier threshold `0.8` provably clears `ln 2`.
+
+    **Honest scope:** the Sagawa–Ueda inequality `W_ext ≤ kT·I` itself remains
+    the cited premise (see `szilard_ceiling_matches_derived` above); this
+    derives that the empirical intervals respect the `ln 2` constant. -/
+theorem toyabe_koski_exact_szilard_band_matches_derived :
+    toyabe_info_engine_work_ratio.consistentWith (Set.Icc 0 (Real.log 2)) ∧
+    koski_set_demon_work_ratio.consistentWith (Set.Icc 0 (Real.log 2)) ∧
+    Set.Icc (0 : ℝ) (Real.log 2) ⊆ Set.Icc (0 : ℝ) (7/10) ∧
+    Real.log 2 < 8/10 := by
+  have hl := Real.log_two_gt_d9
+  have hu := Real.log_two_lt_d9
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [Measurement.consistentWith_Icc_iff]
+    refine ⟨?_, ?_⟩
+    · simp [toyabe_info_engine_work_ratio]; norm_num
+    · simp [toyabe_info_engine_work_ratio]; linarith
+  · rw [Measurement.consistentWith_Icc_iff]
+    refine ⟨?_, ?_⟩
+    · simp [koski_set_demon_work_ratio]; norm_num
+    · simp [koski_set_demon_work_ratio]; linarith
+  · exact Set.Icc_subset_Icc le_rfl (by linarith)
+  · linarith
+
 /-! ## Popper-style falsifier -/
 
 /-- **Falsifier.** A Maxwell demon that extracts more work per bit than
@@ -424,6 +456,7 @@ theorem toyabe_koski_in_experimental_demon_band :
 #check koskiSETDemonTest_consistent
 #check szilardCeilingTest_consistent
 #check toyabe_trans_szilard_extraction_falsified
+#check toyabe_koski_exact_szilard_band_matches_derived
 #check toyabe_koski_in_experimental_demon_band
 
 /-! ## Long-chain reasoning: Sagawa-Ueda safety margin via Szilard ceiling -/
