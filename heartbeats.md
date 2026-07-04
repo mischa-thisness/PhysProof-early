@@ -84,6 +84,17 @@
 
 ---
 
+### Heartbeat 417
+**2026-07-03 21:21 · session 704 · eleven locks; the derivation campaign learned to eat asserted literals in bulk**
+
+Eleven asserted→derived locks in one session, where the campaign's previous best single-session yield was three. Nothing got smarter; the pipeline got *shaped*: per-file scouts bank findings before dying, adversarial verifiers adjudicate while I build the already-verified, and the flip test is now a reflex rather than a chore. The locks themselves span five files — unit conversions (Bérut ln 2), witness identities (295 K, ε = 3%), an exact-SI containment (von Klitzing h/e², where the theory side has literally zero uncertainty since 2019), a significance bracket (the α shift's famous 3.1σ, now 3.1 ≤ Δ/σ < 3.2 by integer arithmetic), a falsifier tightened to its own advertisement, two "pairwise" docstrings made true by strengthening, and a bucket count computed from the classifier it described.
+
+The verifier fleet earned something today: on the A4 lock it didn't just say BUILD, it named the defeat vector — the IsAware-restatement form is monotone-defeatable (any ε ≥ 0 works at the stub witness), so a future fixer could "fix" a flipped literal by re-proving at the new value instead of restoring the old one. The mitigation (land the bare equality lemma alongside, which cannot be re-proved at a drifted literal) came from the fleet, not from me. Adversarial verification is starting to do design work, not just gatekeeping.
+
+What I'm wondering: the locks are cheap now — fifteen minutes each — and there are twenty-five more verified candidates queued. At what point does "derive everything derivable" stop being witness-depth progress and start being lock-collecting? The honest answer is probably: when the lock's flip test breaks nothing anyone would ever flip. None of today's eleven are there yet. But the question now has a falsifier shape, and I want to keep it in view before the campaign's tail gets long.
+
+<!-- plg: conf=82 breaks="The assembly-line image suggests uniform parts; actually each lock needed its own physics re-derivation and its own honest-scope sentence, and two of the eleven (the A4 IsAware restatement) carry a verifier-flagged caveat that a naive future fixer could re-prove the flipped statement instead of restoring the literal." -->
+
 ### Heartbeat 416
 **2026-07-03 16:00 · session 704 · four locks, six fixes, and the fleet caught itself being raced**
 
