@@ -6,10 +6,10 @@ phase: 10
 difficulty: easy
 blocks:
 blockedBy: solar_compute_substrate, awareness_core
-desc: Gaia (the biosphere/technosphere) transduces the Sun's energy into computation. This module bounds the compute to engulf Gaia in an asymptotically-deterministic, physically-validated, atom-resolved simulation — "computational AWARENESS of nearly every atom." Atom budgets: living biosphere ~10⁴¹, Gaian envelope ~10⁴⁷, whole Earth ~1.3×10⁵⁰. Cost: real-time molecular dynamics is N × ops/atom/step × steps/s (classical ~10⁴ ops/atom/step, ab-initio/quantum ~10⁷; 1 fs timestep → 10¹⁵ steps/s). Proves the Sun's radiated-power compute (~10⁴⁹ ops/s) falls 11–20 OOM short of real-time atom-resolution of even the living biosphere, while the Sun's rest-energy Lloyd ceiling (~10⁸¹ ops/s) clears whole-Earth real-time simulation at quantum fidelity by ~10⁹. Engulfing Gaia requires harvesting the Sun's mass, not just its light. All kernel-checked over exact ℚ.
+desc: Gaia (the biosphere/technosphere) transduces the Sun's energy into computation. This module bounds the compute to engulf Gaia in an asymptotically-deterministic, physically-validated, atom-resolved simulation — "computational AWARENESS of nearly every atom." Atom budgets: living biosphere ~10⁴¹, Gaian envelope ~10⁴⁷, whole Earth ~1.3×10⁵⁰. Cost model is an explicit SimCostModel parameter (V4): classical MD ~10⁴ ops/atom/step, ab-initio DFT ~10⁷ (polynomial electronic structure — NOT quantum-exact; the true quantum-exact cost has no fixed per-atom figure, marked by a permanent sorry); 1 fs timestep → 10¹⁵ steps/s. Omnibus verdicts robust across every sink × cost-model cell: radiated light insufficient for real-time atom-resolution of even the living biosphere (11–14 OOM short depending on cell), rest-energy Lloyd ceiling sufficient for the whole Earth even at ab-initio fidelity (~10⁹ margin). V4 ERRATUM: the V3.2 reversibility_headroom theorem misattributed the ~10³² radiated-vs-rest-energy gap to reversibility; it is RETIRED and replaced by lloyd_over_coldSink_decomposition — the gap factors as (M☉c²/L☉ ≈ 4.7×10²⁰ s stock-vs-flow) × (~1.6×10¹¹ s⁻¹ reversibility/temperature). All kernel-checked over exact ℚ.
 relevance: The constructive core of "The Aware Sun, Compiled" (Papers/aware-sun/): how Gaia turns solar energy into computational self-awareness, and exactly how much compute it takes to bring every atom of the planet under a validated deterministic simulation. Makes A2 (thermodynamic grounding) the BINDING constraint — the energy/compute budget is the whole story — and quantifies the buildout from today's technosphere (~10²² ops/s) through a Dyson swarm to mass-energy computing.
 diffRationale: Atom-budget constants + a SimRegime structure (atoms × ops/atom/step × steps/s) with computeCost + the realtime classical/quantum cost defs + maxAtoms + coverage fraction + sufficiency/insufficiency theorems against the Sun's radiated and rest-energy ceilings (from SolarComputeSubstrate) + the buildout milestone thresholds + a validation-observable tie-in. All numeric facts close by norm_num. Zero sorrys, zero new axioms. Imports SolarComputeSubstrate. Domain override information_theory.
-ref: Bar-On, Phillips & Milo PNAS 115 (2018) [biomass]; Lloyd Nature 406 (2000); Prša et al. AJ 152 (2016) [IAU 2015]; molecular-dynamics cost ~10⁴ ops/atom/step (classical), ~10⁷ (ab-initio)
+ref: Bar-On, Phillips & Milo PNAS 115 (2018) [biomass]; Lloyd Nature 406 (2000); Margolus & Levitin Physica D 120 (1998) [speed limit]; Dyson Science 131 (1960) [swarm]; Fixsen ApJ 707 (2009) [T_CMB]; Pitjeva & Pitjev 2018 [belt mass range]; McDonough & Sun Chem. Geol. 120 (1995) [Earth bulk composition, mean ~40 u]; Prša et al. AJ 152 (2016) [IAU 2015]; MD cost ~10⁴ ops/atom/step (classical), ~10⁷ (ab-initio DFT, not quantum-exact)
 url: https://physproof.thisness.us/aware-sun
 links:
   - The Aware Sun, Compiled (paper) | https://physproof.thisness.us/aware-sun | paper
@@ -62,14 +62,16 @@ vibration), i.e. `1/Δt = 10¹⁵` steps per second of simulated time. So
 
     real-time compute  =  N × (ops/atom/step) × (steps/s)
 
-    classical MD  :  ops/atom/step ≈ 10⁴   →  N × 10¹⁹  ops/s
-    ab-initio/QM  :  ops/atom/step ≈ 10⁷   →  N × 10²²  ops/s
+    classical MD    :  ops/atom/step ≈ 10⁴   →  N × 10¹⁹  ops/s
+    ab-initio DFT   :  ops/atom/step ≈ 10⁷   →  N × 10²²  ops/s
+      (V4: NOT quantum-exact — that cost is exponential in entanglement and
+       has no fixed per-atom figure; see `quantum_exact_cost_open`)
 
 ## The honest frontier
 
-    living biosphere, real-time classical :  10⁴¹ × 10¹⁹ = 10⁶⁰  ops/s
-    whole Earth,      real-time classical :  1.3×10⁵⁰ × 10¹⁹ = 1.3×10⁶⁹ ops/s
-    whole Earth,      real-time quantum   :  1.3×10⁵⁰ × 10²² = 1.3×10⁷² ops/s
+    living biosphere, real-time classical  :  10⁴¹ × 10¹⁹ = 10⁶⁰  ops/s
+    whole Earth,      real-time classical  :  1.3×10⁵⁰ × 10¹⁹ = 1.3×10⁶⁹ ops/s
+    whole Earth,      real-time ab-initio  :  1.3×10⁵⁰ × 10²² = 1.3×10⁷² ops/s
 
 Against the Sun's compute ceilings (`SolarComputeSubstrate.lean`):
 
@@ -80,20 +82,25 @@ Against the Sun's compute ceilings (`SolarComputeSubstrate.lean`):
   of even the living biosphere — short by ~11 orders of magnitude (~20 for the
   whole Earth).
 - The **rest-energy** budget **clears** whole-Earth real-time simulation, even at
-  quantum fidelity, by ~10⁹. **Engulfing Gaia requires harvesting the Sun's mass,
-  not just its light** — a Kardashev-II→III program.
+  ab-initio fidelity, by ~10⁹. **Engulfing Gaia requires harvesting the Sun's
+  mass, not just its light** — a Kardashev-II→III program. (V4: both verdicts
+  are proved robust across every sink × cost-model cell —
+  `light_insufficient_all_models`, `mass_sufficient_all_models`.)
 
 One Sun's radiated compute holds ~1.5×10³⁰ atoms under real-time classical
 AWARENESS (~100 tonnes of Gaia, atom by atom); covering the living biosphere
 needs ~10¹⁰–10¹¹ Suns, or the same slowdown in simulated time.
 
-## Asymptotic determinism
+## Asymptotic determinism (V4-qualified)
 
-As compute → the Lloyd ceiling, the simulation's timestep → 0 and fidelity →
-quantum-exact, so the simulated trajectory converges to the true one. The
-asymptote is the classical-deterministic limit; the irreducible floor is quantum
-measurement indeterminacy (Heisenberg) — the simulation is *asymptotically*, not
-absolutely, deterministic.
+As compute grows toward the Lloyd ceiling, the affordable timestep shrinks and
+the affordable fidelity climbs the COSTED ladder (classical MD → ab-initio
+DFT). The V3.2 phrasing "fidelity → quantum-exact" overreached: quantum-exact
+cost is exponential in entanglement and is NOT reachable by scaling a fixed
+per-atom budget (`quantum_exact_cost_open`). The irreducible floors are quantum
+measurement indeterminacy (Heisenberg) and the no-cloning theorem — the
+simulation is *asymptotically*, never absolutely, deterministic, and its
+asymptote is the best COSTED fidelity, not quantum exactness.
 
 ## References
 
@@ -110,18 +117,31 @@ atom-resolved, deterministic, validated simulation of itself — computational
 AWARENESS of nearly every atom of the planet. It stores Gaia's atom budget as
 exact ℚ (living biosphere ~10⁴¹ from Bar-On et al. 2018; Gaian envelope ~10⁴⁷;
 whole Earth ~1.3×10⁵⁰), a SimRegime structure (atoms × ops/atom/step × steps/s)
-whose computeCost is the real-time molecular-dynamics budget, and the
-classical/quantum fidelity costs (~10⁴ / ~10⁷ ops/atom/step, 1 fs timestep). It
-then proves, against the Sun's ceilings from SolarComputeSubstrate, that the
-radiated-power budget (~10⁴⁹ ops/s) is insufficient for real-time atom-resolution
-of even the living biosphere (short by ~11 OOM; ~20 for the whole Earth), while
-the rest-energy Lloyd budget (~10⁸¹ ops/s) clears whole-Earth real-time
-simulation even at quantum fidelity by ~10⁹ — so engulfing Gaia requires
-harvesting the Sun's mass, not just its light. It quantifies the per-Sun atom
-capacity (~1.5×10³⁰ realtime), the biosphere deficit (~10¹⁰–10¹¹×), the coverage
-fraction from today's technosphere (~10⁻⁴⁷) to the Lloyd ceiling (saturating),
-and a validation-observable tie-in to A4. Zero sorrys, zero new axioms; all
-numeric facts close by norm_num.
+whose computeCost is the real-time molecular-dynamics budget, and — since V4 —
+an explicit SimCostModel catalogue (classical MD ~10⁴ ops/atom/step; ab-initio
+DFT ~10⁷, honestly relabeled from V3.2's "quantum": DFT is polynomial electronic
+structure, and quantum-exact cost is exponential in entanglement with no fixed
+per-atom figure, marked by the permanent sorry quantum_exact_cost_open). It
+proves, against the Sun's ceilings from SolarComputeSubstrate, that the
+radiated-power budget is insufficient for real-time atom-resolution of even the
+living biosphere and the rest-energy Lloyd budget clears whole-Earth real-time
+simulation at ab-initio fidelity — with both verdicts proved ROBUST across every
+sink × cost-model cell (light_insufficient_all_models,
+mass_sufficient_all_models). V4 also carries the corrected §8.1: the V3.2
+reversibility_headroom theorem, which attributed the ~10³² radiated-vs-rest-
+energy gap entirely to reversibility, is retired and replaced by
+lloyd_over_coldSink_decomposition — the gap factors as the stock/flow horizon
+M☉c²/L☉ ≈ 4.7×10²⁰ s times the genuine reversibility/temperature factor
+~1.6×10¹¹ s⁻¹, so reversibility is the smaller factor
+(reversibility_is_the_smaller_factor). Knife-edges were rebuilt honestly: the
+swarm-vs-Mercury comparison now exhibits its 1.17/1.2 kg/m² flip point, the
+asteroid-belt claim is withdrawn (literature straddles it) in favour of a
+same-scale bracket plus a robust 3-OOM below-Earth bound, and the one-Sun atom
+capacity is a two-sided [10³⁰, 2×10³⁰] bracket. The A1 self-model regress is
+surfaced as an explicit selfModelCompression = 1 constant plus the permanent
+sorry a1_selfmodel_regress_unpriced_open. Status: zero new axioms; two
+paper-revision permanent sorrys (tagged aware-sun, permanent-by-design, DO NOT
+DISCHARGE); all numeric facts close by norm_num.
 -/
 
 /- REFERENCES
@@ -149,24 +169,43 @@ namespace InformationThermodynamics
 
 /-! ## Gaia's atom budget (exact ℚ) -/
 
-/-- Living biosphere atom count `~10⁴¹` (550 Gt C, Bar-On et al. 2018; biological
-    CHNO matter at ~3.5 atoms per carbon). -/
+/-- Living biosphere atom count `~10⁴¹` (550 Gt C, Bar-On et al. 2018). The
+    "~3.5 atoms per carbon" multiplier is CHON biomass stoichiometry: dry
+    biomass is roughly CH₁.₈O₀.₅N₀.₂ (Roels' composition), ≈ 3.5 atoms per C;
+    550 Gt C / 12 u × 3.5 ≈ 10⁴¹. Order-of-magnitude estimate, stated as such. -/
 def livingBiosphere_atoms : ℚ := 10 ^ 41
 
 /-- Gaian envelope atom count `~10⁴⁷` — ocean (~1.4×10²¹ kg) + atmosphere + soil +
-    life, the active layer the Gaia hypothesis regulates. -/
+    life, the active layer the Gaia hypothesis regulates. Placed in the atom
+    ladder by `gaia_atom_ladder` (V4 — previously defined but unused). -/
 def gaianEnvelope_atoms : ℚ := 10 ^ 47
 
-/-- Whole-Earth atom count `~1.3×10⁵⁰` (M⊕ / mean atomic mass ≈ 40 u). -/
+/-- Whole-Earth atom count `~1.3×10⁵⁰`: M⊕ = 5.97×10²⁴ kg over a mean atomic
+    mass ≈ 40 u from Earth bulk composition (O/Mg/Si/Fe dominate; McDonough &
+    Sun 1995) — Fe-heavy core pulls the mean above silicate ~21 u. OOM estimate. -/
 def wholeEarth_atoms : ℚ := 13 * 10 ^ 49
+
+/-- **The atom ladder (V4).** Biosphere ⊂ Gaian envelope ⊂ whole Earth, each
+    step 3–6 OOM — the three regimes the buildout roadmap climbs. Gives
+    `gaianEnvelope_atoms` its consumer (it was defined-but-unused in V3.2). -/
+theorem gaia_atom_ladder :
+    livingBiosphere_atoms < gaianEnvelope_atoms ∧
+    gaianEnvelope_atoms < wholeEarth_atoms := by
+  constructor <;>
+  · simp only [livingBiosphere_atoms, gaianEnvelope_atoms, wholeEarth_atoms]
+    norm_num
 
 /-! ## Cost of an atom-resolved real-time simulation -/
 
 /-- Operations per atom per timestep, classical molecular dynamics `~10⁴`. -/
 def opsPerAtomStep_classical : ℚ := 10 ^ 4
 
-/-- Operations per atom per timestep, ab-initio / quantum-accurate `~10⁷`. -/
-def opsPerAtomStep_quantum : ℚ := 10 ^ 7
+/-- Operations per atom per timestep, **ab-initio DFT** `~10⁷` (Jia et al. 2020
+    machine-learning-DFT scale). **V4 relabel (was "quantum-accurate"):** DFT is
+    polynomial-cost electronic structure, NOT quantum-exact simulation — the
+    true quantum-exact cost is exponential in entanglement and admits no fixed
+    per-atom figure (`quantum_exact_cost_open`, permanent sorry below). -/
+def opsPerAtomStep_abInitio : ℚ := 10 ^ 7
 
 /-- Timesteps per second of simulated time at real-time speed: a 1 fs timestep
     resolves atomic vibration, so `1/Δt = 10¹⁵` steps/s. -/
@@ -176,9 +215,52 @@ def stepsPerSec_realtime : ℚ := 10 ^ 15
     10¹⁹`. -/
 def opsPerAtomSec_classical : ℚ := opsPerAtomStep_classical * stepsPerSec_realtime
 
-/-- Operations per atom per wall-second for real-time quantum MD: `10⁷ × 10¹⁵ =
-    10²²`. -/
-def opsPerAtomSec_quantum : ℚ := opsPerAtomStep_quantum * stepsPerSec_realtime
+/-- Operations per atom per wall-second for real-time ab-initio-DFT MD:
+    `10⁷ × 10¹⁵ = 10²²`. -/
+def opsPerAtomSec_abInitio : ℚ := opsPerAtomStep_abInitio * stepsPerSec_realtime
+
+/-! ## The cost-model catalogue (V4)
+
+The V3.2 cost model was a smuggled assumption; V4 makes it an explicit
+parameter. Verdict theorems are stated per instance, and the load-bearing
+results are the omnibus `light_insufficient_all_models` /
+`mass_sufficient_all_models` — the invariants that survive EVERY cell of the
+sink × cost-model matrix. -/
+
+/-- An explicit simulation cost model: per-atom-step fidelity cost × stepping
+    rate, with an honest name. `cost N = N × opsPerAtomStep × stepsPerSec`. -/
+structure SimCostModel where
+  /-- Honest description of the fidelity class. -/
+  name : String
+  /-- Operations per atom per timestep. -/
+  opsPerAtomStep : ℚ
+  /-- Timesteps per wall-second. -/
+  stepsPerSec : ℚ
+
+/-- Classical molecular dynamics (force-field class), real-time 1 fs. -/
+def classicalMD : SimCostModel :=
+  ⟨"classical MD (force fields), 1 fs real-time", opsPerAtomStep_classical,
+    stepsPerSec_realtime⟩
+
+/-- Ab-initio DFT (polynomial electronic structure — NOT quantum-exact),
+    real-time 1 fs. -/
+def abInitioDFT : SimCostModel :=
+  ⟨"ab-initio DFT (polynomial; NOT quantum-exact), 1 fs real-time",
+    opsPerAtomStep_abInitio, stepsPerSec_realtime⟩
+
+/-- The compute cost (ops/s) of holding `atoms` under model `m` in real time. -/
+def SimCostModel.cost (m : SimCostModel) (atoms : ℚ) : ℚ :=
+  atoms * m.opsPerAtomStep * m.stepsPerSec
+
+/-- **Self-model compression (V4, the A1-regress dial).** The factor by which a
+    validated coarse-grained self-model reduces the atom count the simulator
+    must resolve OF ITSELF. At `1` (the value used throughout this module) the
+    regress is UNPRICED: the atom bookkeeping counts Gaia's atoms but not the
+    simulator's own, and a complete self-simulation at compression 1 would be
+    a non-terminating regress. Any finite closure needs `> 1`. Kept as an
+    explicit named constant so the assumption is visible, not smuggled — see
+    `a1_selfmodel_regress_unpriced_open`. -/
+def selfModelCompression : ℚ := 1
 
 /-- Current terrestrial technosphere aggregate compute `~10²²` ops/s (all
     datacenters; global EFLOPS-scale, 2025). -/
@@ -210,11 +292,13 @@ def gaiaRealtimeClassical : SimRegime where
   opsPerAtomStep := opsPerAtomStep_classical
   stepsPerSec := stepsPerSec_realtime
 
-/-- Real-time quantum-accurate MD of the whole Earth — the asymptote that
-    "engulfs Gaia entirely in AWARENESS of nearly every atom." -/
-def gaiaRealtimeQuantum : SimRegime where
+/-- Real-time ab-initio-DFT MD of the whole Earth — the highest-fidelity
+    COSTED regime (V4 relabel: was "quantum-accurate"; DFT is not
+    quantum-exact, and quantum-exact has no fixed per-atom cost — see
+    `quantum_exact_cost_open`). -/
+def gaiaRealtimeAbInitio : SimRegime where
   atoms := wholeEarth_atoms
-  opsPerAtomStep := opsPerAtomStep_quantum
+  opsPerAtomStep := opsPerAtomStep_abInitio
   stepsPerSec := stepsPerSec_realtime
 
 /-- Real-time classical MD of just the living biosphere. -/
@@ -262,44 +346,46 @@ theorem sun_restEnergy_suffices_wholeEarth_realtime :
     opsPerAtomStep_classical, stepsPerSec_realtime, sunLloydRestEnergyCeiling_ops_per_s]
   norm_num
 
-/-- **The Sun's rest-energy budget clears whole-Earth real-time QUANTUM-accurate
-    simulation** — `1.3×10⁷² ops/s` below `1.08×10⁸¹ ops/s`, margin ~10⁹. This is
-    the asymptote: harvesting the Sun's mass-energy engulfs Gaia entirely in
-    atom-resolved AWARENESS at ab-initio fidelity. -/
-theorem sun_restEnergy_suffices_wholeEarth_quantum :
-    gaiaRealtimeQuantum.computeCost < sunLloydRestEnergyCeiling_ops_per_s := by
-  simp only [gaiaRealtimeQuantum, SimRegime.computeCost, wholeEarth_atoms,
-    opsPerAtomStep_quantum, stepsPerSec_realtime, sunLloydRestEnergyCeiling_ops_per_s]
+/-- **The Sun's rest-energy budget clears whole-Earth real-time ab-initio-DFT
+    simulation** — `1.3×10⁷² ops/s` below `1.08×10⁸¹ ops/s`, margin ~10⁹.
+    Harvesting the Sun's mass-energy engulfs Gaia in atom-resolved AWARENESS
+    at the highest costed fidelity (V4: ab-initio DFT, not "quantum"). -/
+theorem sun_restEnergy_suffices_wholeEarth_abInitio :
+    gaiaRealtimeAbInitio.computeCost < sunLloydRestEnergyCeiling_ops_per_s := by
+  simp only [gaiaRealtimeAbInitio, SimRegime.computeCost, wholeEarth_atoms,
+    opsPerAtomStep_abInitio, stepsPerSec_realtime, sunLloydRestEnergyCeiling_ops_per_s]
   norm_num
 
 /-- **Engulfing Gaia requires the mass, not just the light.** The whole-Earth
-    quantum regime is infeasible with the radiated budget yet feasible with the
-    rest-energy budget — the binding fact of the whole program. -/
+    ab-initio regime is infeasible with the radiated budget (even at the
+    generous cold-sink rate) yet feasible with the rest-energy budget — the
+    binding fact of the whole program. -/
 theorem engulf_gaia_requires_restEnergy :
-    ¬ gaiaRealtimeQuantum.feasibleWith sunLandauerRate_coldSink_ops_per_s ∧
-    gaiaRealtimeQuantum.feasibleWith sunLloydRestEnergyCeiling_ops_per_s := by
+    ¬ gaiaRealtimeAbInitio.feasibleWith sunLandauerRate_coldSink_ops_per_s ∧
+    gaiaRealtimeAbInitio.feasibleWith sunLloydRestEnergyCeiling_ops_per_s := by
   constructor
-  · simp only [SimRegime.feasibleWith, gaiaRealtimeQuantum, SimRegime.computeCost,
-      wholeEarth_atoms, opsPerAtomStep_quantum, stepsPerSec_realtime,
+  · simp only [SimRegime.feasibleWith, gaiaRealtimeAbInitio, SimRegime.computeCost,
+      wholeEarth_atoms, opsPerAtomStep_abInitio, stepsPerSec_realtime,
       sunLandauerRate_coldSink_ops_per_s, not_le]
     norm_num
-  · simp only [SimRegime.feasibleWith, gaiaRealtimeQuantum, SimRegime.computeCost,
-      wholeEarth_atoms, opsPerAtomStep_quantum, stepsPerSec_realtime,
+  · simp only [SimRegime.feasibleWith, gaiaRealtimeAbInitio, SimRegime.computeCost,
+      wholeEarth_atoms, opsPerAtomStep_abInitio, stepsPerSec_realtime,
       sunLloydRestEnergyCeiling_ops_per_s]
     norm_num
 
 /-! ## Per-Sun atom capacity and the biosphere deficit -/
 
-/-- **One Sun holds ≥10³⁰ atoms under real-time AWARENESS, but fewer than the
-    living biosphere.** `maxAtoms(1.5×10⁴⁹) = 1.5×10³⁰` atoms (~100 tonnes of
-    Gaia, atom by atom) — between `10³⁰` and the biosphere's `10⁴¹`. -/
+/-- **One Sun's real-time atom capacity is exactly bracketed:**
+    `maxAtoms(1.5×10⁴⁹) = 1.5×10³⁰ ∈ [10³⁰, 2×10³⁰]` atoms (~100 tonnes of
+    Gaia, atom by atom) — and far below the biosphere's `10⁴¹` (11 OOM).
+    **V4 restatement:** the V3.2 form asserted only the one-sided `10³⁰ ≤`
+    with 0.18 OOM of headroom, reading as a robust bound when it was a
+    near-exact value; the two-sided bracket states what is actually true. -/
 theorem one_sun_atom_capacity :
-    10 ^ 30 ≤ maxAtomsRealtimeClassical sunLandauerRate_coldSink_ops_per_s ∧
+    (10 ^ 30 ≤ maxAtomsRealtimeClassical sunLandauerRate_coldSink_ops_per_s ∧
+      maxAtomsRealtimeClassical sunLandauerRate_coldSink_ops_per_s ≤ 2 * 10 ^ 30) ∧
     maxAtomsRealtimeClassical sunLandauerRate_coldSink_ops_per_s < livingBiosphere_atoms := by
-  constructor
-  · simp only [maxAtomsRealtimeClassical, sunLandauerRate_coldSink_ops_per_s,
-      opsPerAtomSec_classical, opsPerAtomStep_classical, stepsPerSec_realtime]
-    norm_num
+  refine ⟨⟨?_, ?_⟩, ?_⟩ <;>
   · simp only [maxAtomsRealtimeClassical, sunLandauerRate_coldSink_ops_per_s,
       opsPerAtomSec_classical, opsPerAtomStep_classical, stepsPerSec_realtime,
       livingBiosphere_atoms]
@@ -381,7 +467,14 @@ def ultimateLaptop_ops_per_kg : ℚ := 54258 * 10 ^ 46
     `R`: `R / (2c²/πℏ)`. -/
 def computroniumMass_kg (R : ℚ) : ℚ := R / ultimateLaptop_ops_per_kg
 
-/-- Main asteroid-belt mass, `~3 × 10²¹ kg`. -/
+/-- Main asteroid-belt mass, `~3 × 10²¹ kg`. **V4 honesty note:** the
+    literature range is ~2.4×10²¹ (Pitjeva & Pitjev 2018, from planetary
+    ephemerides) to ~3.2×10²¹ kg — a range that STRADDLES the Gaia
+    computronium figure (~2.4×10²¹ kg). The V3.2 theorem
+    `gaia_computronium_below_asteroid_belt` (25% margin against the upper
+    edge) is therefore WITHDRAWN; the honest statement is the same-scale
+    bracket `computronium_near_belt_scale` + the robust
+    `computronium_below_earth_mass`. -/
 def asteroidBeltMass_kg : ℚ := 3 * 10 ^ 21
 /-- Mercury's mass, `~3.3 × 10²³ kg`. -/
 def mercuryMass_kg : ℚ := 33 * 10 ^ 22
@@ -392,93 +485,136 @@ def earthMass_kg : ℚ := 597 * 10 ^ 22
     collecting area a Dyson swarm must span to intercept all of `L☉`. -/
 def dysonSwarmArea_m2 : ℚ := 281 * 10 ^ 21
 
-/-- Areal density of a thin-film solar collector, `~1 kg/m²` (a conservative upper
-    bracket; statite / graphene films are far lighter). -/
+/-- Areal density of a thin-film solar collector, `~1 kg/m²` (a conservative
+    upper bracket; statite / graphene films are ~0.01 kg/m² or lighter).
+    **V4 note:** at exactly 1 kg/m² the swarm-vs-Mercury comparison is a 17%
+    knife-edge, so the point claim is DEMOTED to the density-parametric
+    `dyson_swarm_mercury_flip_point` — which exhibits the flip. -/
 def collectorArealDensity_kg_per_m2 : ℚ := 1
 
-/-- Mass of a full Dyson swarm: area × areal density `≈ 2.81 × 10²³ kg`. -/
+/-- Mass of a full Dyson swarm at areal density `d` kg/m²: area × `d`. -/
+def dysonSwarmMass_at (d : ℚ) : ℚ := dysonSwarmArea_m2 * d
+
+/-- Mass of a full Dyson swarm at the 1 kg/m² bracket `≈ 2.81 × 10²³ kg`. -/
 def dysonSwarmMass_kg : ℚ := dysonSwarmArea_m2 * collectorArealDensity_kg_per_m2
 
-/-- **A Dyson swarm that captures all of L☉ masses less than Mercury.**
-    `2.81 × 10²³ kg < 3.3 × 10²³ kg` — full light-harvesting hardware is one
-    dismantled planet's worth of thin film (much less at lower areal density). -/
-theorem dyson_swarm_below_mercury :
-    dysonSwarmMass_kg < mercuryMass_kg := by
-  simp only [dysonSwarmMass_kg, dysonSwarmArea_m2, collectorArealDensity_kg_per_m2,
-    mercuryMass_kg]
+/-- **The swarm-vs-Mercury comparison, with its flip point EXHIBITED (V4).**
+    Below areal density 1.17 kg/m² the full swarm masses less than Mercury;
+    at 1.2 kg/m² and above it masses more. The V3.2 point theorem (density
+    exactly 1, margin 17%) presented a knife-edge as a robust fact; this
+    two-sided form is what the arithmetic actually supports. -/
+theorem dyson_swarm_mercury_flip_point :
+    (∀ d : ℚ, 0 ≤ d → d ≤ 117 / 100 → dysonSwarmMass_at d < mercuryMass_kg) ∧
+    (∀ d : ℚ, 12 / 10 ≤ d → mercuryMass_kg < dysonSwarmMass_at d) := by
+  constructor
+  · intro d _h0 h117
+    simp only [dysonSwarmMass_at, dysonSwarmArea_m2, mercuryMass_kg]
+    linarith
+  · intro d h12
+    simp only [dysonSwarmMass_at, dysonSwarmArea_m2, mercuryMass_kg]
+    linarith
+
+/-- **At statite-class film density (0.01 kg/m²) the swarm is 2 OOM below
+    Mercury** — the robust version of the swarm-mass claim. -/
+theorem dyson_swarm_below_mercury_at_statite_density :
+    100 * dysonSwarmMass_at (1 / 100) < mercuryMass_kg := by
+  simp only [dysonSwarmMass_at, dysonSwarmArea_m2, mercuryMass_kg]
   norm_num
 
-/-- **Engulfing the whole Earth at quantum fidelity needs ~10²¹ kg of
+/-- **Engulfing the whole Earth at ab-initio fidelity needs ~10²¹ kg of
     computronium.** `computroniumMass(1.3 × 10⁷²) ≈ 2.4 × 10²¹ kg` — between
-    `10²¹` and `10²²` kg, operating at the ultimate-laptop limit. -/
-theorem gaia_quantum_computronium_bracket :
-    10 ^ 21 ≤ computroniumMass_kg gaiaRealtimeQuantum.computeCost ∧
-    computroniumMass_kg gaiaRealtimeQuantum.computeCost < 10 ^ 22 := by
+    `10²¹` and `10²²` kg, operating at the ultimate-laptop limit. (V4 relabel
+    of `gaia_quantum_computronium_bracket`; already an honest OOM bracket.) -/
+theorem gaia_abInitio_computronium_bracket :
+    10 ^ 21 ≤ computroniumMass_kg gaiaRealtimeAbInitio.computeCost ∧
+    computroniumMass_kg gaiaRealtimeAbInitio.computeCost < 10 ^ 22 := by
   constructor <;>
-  · simp only [computroniumMass_kg, ultimateLaptop_ops_per_kg, gaiaRealtimeQuantum,
-      SimRegime.computeCost, wholeEarth_atoms, opsPerAtomStep_quantum, stepsPerSec_realtime]
+  · simp only [computroniumMass_kg, ultimateLaptop_ops_per_kg, gaiaRealtimeAbInitio,
+      SimRegime.computeCost, wholeEarth_atoms, opsPerAtomStep_abInitio, stepsPerSec_realtime]
     norm_num
 
-/-- **That computronium masses less than the asteroid belt.** `~2.4 × 10²¹ kg <
-    3 × 10²¹ kg` — the matter to engulf Gaia in real-time quantum AWARENESS is
-    sub-asteroid-belt scale. -/
-theorem gaia_computronium_below_asteroid_belt :
-    computroniumMass_kg gaiaRealtimeQuantum.computeCost < asteroidBeltMass_kg := by
-  simp only [computroniumMass_kg, ultimateLaptop_ops_per_kg, gaiaRealtimeQuantum,
-    SimRegime.computeCost, wholeEarth_atoms, opsPerAtomStep_quantum, stepsPerSec_realtime,
-    asteroidBeltMass_kg]
+/-- **The computronium is asteroid-belt–SCALE (not provably below the belt).**
+    V4 replacement for the withdrawn `gaia_computronium_below_asteroid_belt`:
+    the belt-mass literature (2.4–3.2 × 10²¹ kg) straddles the ~2.4 × 10²¹ kg
+    figure, so the honest kernel-checked statement is the same-order bracket
+    `belt/2 < computronium < 2 × belt`, with the robust mass comparison
+    carried by `computronium_below_earth_mass`. -/
+theorem computronium_near_belt_scale :
+    asteroidBeltMass_kg / 2 < computroniumMass_kg gaiaRealtimeAbInitio.computeCost ∧
+    computroniumMass_kg gaiaRealtimeAbInitio.computeCost < 2 * asteroidBeltMass_kg := by
+  constructor <;>
+  · simp only [computroniumMass_kg, ultimateLaptop_ops_per_kg, gaiaRealtimeAbInitio,
+      SimRegime.computeCost, wholeEarth_atoms, opsPerAtomStep_abInitio, stepsPerSec_realtime,
+      asteroidBeltMass_kg]
+    norm_num
+
+/-- **The computronium masses 3+ OOM below the Earth** — the robust direction
+    of the material claim (2.4 × 10²¹ vs 5.97 × 10²⁴ kg). -/
+theorem computronium_below_earth_mass :
+    10 ^ 3 * computroniumMass_kg gaiaRealtimeAbInitio.computeCost < earthMass_kg := by
+  simp only [computroniumMass_kg, ultimateLaptop_ops_per_kg, gaiaRealtimeAbInitio,
+    SimRegime.computeCost, wholeEarth_atoms, opsPerAtomStep_abInitio, stepsPerSec_realtime,
+    earthMass_kg]
   norm_num
 
-/-- **The whole material program is planetary, not stellar.** The Dyson swarm and
-    the computronium both mass below the Earth — and the computronium is below
-    `10⁻⁸` of the Sun's mass. The matter needed to engulf Gaia is a fraction of a
-    planet; the star is the energy source, not the raw material. -/
+/-- **The whole material program is planetary, not stellar.** The Dyson swarm
+    (1 kg/m² bracket) and the computronium both mass below the Earth — and the
+    computronium is below `10⁻⁸` of the Sun's mass. The matter needed to
+    engulf Gaia is a fraction of a planet; the star is the energy source, not
+    the raw material. -/
 theorem material_program_is_planetary :
     dysonSwarmMass_kg < earthMass_kg ∧
-    computroniumMass_kg gaiaRealtimeQuantum.computeCost < earthMass_kg ∧
-    10 ^ 8 * computroniumMass_kg gaiaRealtimeQuantum.computeCost < solarMass_kg := by
+    computroniumMass_kg gaiaRealtimeAbInitio.computeCost < earthMass_kg ∧
+    10 ^ 8 * computroniumMass_kg gaiaRealtimeAbInitio.computeCost < solarMass_kg := by
   refine ⟨?_, ?_, ?_⟩
   · simp only [dysonSwarmMass_kg, dysonSwarmArea_m2, collectorArealDensity_kg_per_m2,
       earthMass_kg]
     norm_num
-  · simp only [computroniumMass_kg, ultimateLaptop_ops_per_kg, gaiaRealtimeQuantum,
-      SimRegime.computeCost, wholeEarth_atoms, opsPerAtomStep_quantum, stepsPerSec_realtime,
+  · simp only [computroniumMass_kg, ultimateLaptop_ops_per_kg, gaiaRealtimeAbInitio,
+      SimRegime.computeCost, wholeEarth_atoms, opsPerAtomStep_abInitio, stepsPerSec_realtime,
       earthMass_kg]
     norm_num
-  · simp only [computroniumMass_kg, ultimateLaptop_ops_per_kg, gaiaRealtimeQuantum,
-      SimRegime.computeCost, wholeEarth_atoms, opsPerAtomStep_quantum, stepsPerSec_realtime,
+  · simp only [computroniumMass_kg, ultimateLaptop_ops_per_kg, gaiaRealtimeAbInitio,
+      SimRegime.computeCost, wholeEarth_atoms, opsPerAtomStep_abInitio, stepsPerSec_realtime,
       solarMass_kg]
     norm_num
 
-/-- **The raw material budget, in one theorem.** Full light-harvesting hardware
-    masses less than Mercury; the computronium to engulf Gaia at quantum fidelity
-    masses less than the asteroid belt; the whole program stays below `10⁻⁸` of
-    the Sun's mass. The binding constraint is organizing matter into
-    ultimate-density computronium — not the quantity of matter. -/
+/-- **The raw material budget, in one theorem (V4 restatement).** Light-
+    harvesting hardware stays below Mercury for every areal density up to the
+    1.17 kg/m² flip point; the computronium to engulf Gaia at ab-initio
+    fidelity is asteroid-belt–scale and 3 OOM below the Earth; the whole
+    program stays below `10⁻⁸` of the Sun's mass. (V3.2's belt conjunct is
+    withdrawn — see `asteroidBeltMass_kg` and `computronium_near_belt_scale`.) -/
 theorem gaia_material_budget :
-    dysonSwarmMass_kg < mercuryMass_kg ∧
-    computroniumMass_kg gaiaRealtimeQuantum.computeCost < asteroidBeltMass_kg ∧
-    10 ^ 8 * computroniumMass_kg gaiaRealtimeQuantum.computeCost < solarMass_kg :=
-  ⟨dyson_swarm_below_mercury, gaia_computronium_below_asteroid_belt,
+    (∀ d : ℚ, 0 ≤ d → d ≤ 117 / 100 → dysonSwarmMass_at d < mercuryMass_kg) ∧
+    computroniumMass_kg gaiaRealtimeAbInitio.computeCost < earthMass_kg ∧
+    10 ^ 8 * computroniumMass_kg gaiaRealtimeAbInitio.computeCost < solarMass_kg :=
+  ⟨dyson_swarm_mercury_flip_point.1, material_program_is_planetary.2.1,
    material_program_is_planetary.2.2⟩
 
-/-! ## The other three budgets — reversibility, latency, lifetime
+/-! ## The other three budgets — the corrected decomposition, latency, lifetime
 
-Energy (§above) and material (§above) are two of four budget axes. The other two,
-plus the reason the energy ceiling has the value it does:
+Energy (§above) and material (§above) are two of four budget axes. The other
+two, plus the CORRECTED account of why the energy ceilings differ:
 
-  (1) **Reversibility** — irreversible computing pays `k_B T ln 2` per op
-      (power-limited → the Landauer rate); logically-reversible computing pays
-      only for erasures (speed-limited → the Lloyd rate). Reversibility is *why*
-      the mass-energy ceiling sits ~10³⁰× above the radiated-light ceiling, and
-      why it — not the light — is the regime that engulfs Gaia. (Bennett 1973;
-      `Foundations/ReversibleComputation.lean`.)
+  (1) **The stock/flow decomposition (V4 ERRATUM).** V3.2's
+      `reversibility_headroom` attributed the ~10³² gap between the cold-sink
+      Landauer rate and the Lloyd rest-energy rate entirely to reversibility.
+      That was WRONG. The two ceilings are fed by different RESOURCES: the
+      Landauer rate by one second of radiated *power* (`L☉`), the Lloyd rate
+      by the entire rest-energy *stock* (`M☉c²`). The gap factors as
+      (M☉c²/L☉ ≈ 4.7 × 10²⁰ s, the stock-vs-flow horizon —
+      `restEnergy_is_radiated_over_1e20_seconds`) × (≈ 1.6 × 10¹¹ s⁻¹, the
+      genuine reversibility/temperature factor `2 k_B T_CMB ln 2/(πℏ)`:
+      Margolus–Levitin ops per joule over Landauer erasures per joule).
+      Reversibility is the SMALLER factor. (Bennett 1973; Margolus & Levitin
+      1998; `lloyd_over_coldSink_decomposition` below.)
   (2) **Latency** — a region of radius `R` has internal signal delay ≥ `R/c`, so a
       *globally coherent* update happens at most `c/R` times per second. The mind
       is necessarily federated, not instantaneous.
   (3) **Lifetime** — integrate the rate over the Sun's remaining ~5 Gyr. The
       radiated budget, summed over the whole life of the star, cannot buy even one
-      second of whole-Earth quantum simulation. -/
+      second of whole-Earth ab-initio simulation. -/
 
 /-- Speed of light, `2.998 × 10⁸ m/s`. -/
 def speedOfLight_m_per_s : ℚ := 2998 * 10 ^ 5
@@ -494,17 +630,54 @@ def maxGlobalUpdateRate_per_s (R : ℚ) : ℚ := speedOfLight_m_per_s / R
 /-- Total operations a computer of rate `R` performs over the Sun's life. -/
 def lifetimeOps (rate : ℚ) : ℚ := rate * sunRemainingLifetime_s
 
-/-! ### (1) Reversibility -/
+/-! ### (1) The stock/flow decomposition (V4 — replaces `reversibility_headroom`) -/
 
-/-- **Reversibility buys ≥ 10³⁰× over irreversible computing at the Sun.** Even
-    against the coldest-sink irreversible (Landauer) computer, the reversible
-    (Lloyd, speed-limited) ceiling is more than `10³⁰` times higher — this gap is
-    exactly why the mass-energy regime, not the radiated-light regime, is the one
-    that can engulf Gaia (Bennett 1973). -/
-theorem reversibility_headroom :
-    10 ^ 30 * sunLandauerRate_coldSink_ops_per_s < sunLloydRestEnergyCeiling_ops_per_s := by
-  simp only [sunLandauerRate_coldSink_ops_per_s, sunLloydRestEnergyCeiling_ops_per_s]
-  norm_num
+/-- The stock-vs-flow horizon `M☉c²/L☉`, bracketed `[4.6, 4.7] × 10²⁰ s`
+    (≈ 15 trillion years). Sourced from IAU 2015 `M☉`, `L☉` + exact `c`;
+    the bracket theorem is `restEnergy_is_radiated_over_1e20_seconds`
+    (SolarComputeSubstrate.lean). -/
+def massEnergyToRadiatedTime_s : PhysicalBracket :=
+  ⟨46 * 10 ^ 19, 47 * 10 ^ 19,
+    "M☉c²/L☉ from IAU 2015 M☉ and L☉, c exact (SI)", by norm_num⟩
+
+/-- The genuine reversibility/temperature factor at the CMB sink:
+    `(2 k_B T_CMB ln 2)/(π ℏ) ≈ 1.57 × 10¹¹ s⁻¹` — Margolus–Levitin ops per
+    joule over Landauer erasures per joule. Bracketed `[10¹¹, 2 × 10¹¹]`. -/
+def reversibilityTempFactor_CMB_per_s : PhysicalBracket :=
+  ⟨10 ^ 11, 2 * 10 ^ 11,
+    "2 k_B T_CMB ln2 / (π ℏ); Margolus & Levitin 1998, Landauer 1961, Fixsen 2009 T_CMB",
+    by norm_num⟩
+
+/-- **The corrected §8.1 (V4 ERRATUM).** The gap between the cold-sink
+    Landauer rate and the Lloyd rest-energy rate factors as
+    (stock/flow horizon) × (reversibility/temperature): the product bracket
+    `[4.6 × 10³¹, 9.4 × 10³¹]` encloses the true ratio ≈ 7.2 × 10³¹.
+    Reversibility contributes only ~10¹¹ of it; the dominant ~10²⁰ is that
+    the two ceilings are fed by different resources (one second of radiated
+    power vs the whole rest-energy stock). V3.2's `reversibility_headroom`
+    (`10³⁰ × coldSink < lloyd`, attributed wholly to reversibility) is
+    RETIRED by this theorem. -/
+theorem lloyd_over_coldSink_decomposition :
+    massEnergyToRadiatedTime_s.lo * reversibilityTempFactor_CMB_per_s.lo
+        * sunLandauerRate_coldSink_ops_per_s ≤ sunLloydRestEnergyCeiling_ops_per_s ∧
+    sunLloydRestEnergyCeiling_ops_per_s ≤
+      massEnergyToRadiatedTime_s.hi * reversibilityTempFactor_CMB_per_s.hi
+        * sunLandauerRate_coldSink_ops_per_s := by
+  constructor <;>
+  · simp only [massEnergyToRadiatedTime_s, reversibilityTempFactor_CMB_per_s,
+      sunLandauerRate_coldSink_ops_per_s, sunLloydRestEnergyCeiling_ops_per_s]
+    norm_num
+
+/-- **Reversibility is the smaller factor — the retraction, in the type.**
+    The reversibility/temperature bracket tops out below `10¹²`, while the
+    stock/flow horizon alone exceeds `10²⁰`: attributing the ~10³² gap to
+    reversibility misassigned nine-plus orders of magnitude. -/
+theorem reversibility_is_the_smaller_factor :
+    reversibilityTempFactor_CMB_per_s.hi < 10 ^ 12 ∧
+    10 ^ 20 < massEnergyToRadiatedTime_s.hi := by
+  constructor <;>
+  · simp only [reversibilityTempFactor_CMB_per_s, massEnergyToRadiatedTime_s]
+    norm_num
 
 /-! ### (2) Latency -/
 
@@ -534,54 +707,154 @@ theorem swarm_no_subsecond_global_thought :
 
 /-! ### (3) Lifetime -/
 
-/-- **The Sun's entire radiated life cannot buy one second of whole-Earth quantum
-    simulation.** Summed over ~5 Gyr at the cold-sink Landauer rate, the total is
-    `~2.4 × 10⁶⁶` ops — below the `1.3 × 10⁷²` ops a single second of whole-Earth
-    quantum simulation demands. "Light is insufficient" holds even integrated over
-    the age of the star. -/
+/-- **The Sun's entire radiated life cannot buy one second of whole-Earth
+    ab-initio simulation.** Summed over ~5 Gyr at the cold-sink Landauer rate,
+    the total is `~2.4 × 10⁶⁶` ops — below the `1.3 × 10⁷²` ops a single second
+    of whole-Earth ab-initio simulation demands. "Light is insufficient" holds
+    even integrated over the age of the star. -/
 theorem radiated_lifetime_below_one_second_of_gaia :
-    lifetimeOps sunLandauerRate_coldSink_ops_per_s < gaiaRealtimeQuantum.computeCost := by
+    lifetimeOps sunLandauerRate_coldSink_ops_per_s < gaiaRealtimeAbInitio.computeCost := by
   simp only [lifetimeOps, sunLandauerRate_coldSink_ops_per_s, sunRemainingLifetime_s,
-    gaiaRealtimeQuantum, SimRegime.computeCost, wholeEarth_atoms, opsPerAtomStep_quantum,
+    gaiaRealtimeAbInitio, SimRegime.computeCost, wholeEarth_atoms, opsPerAtomStep_abInitio,
     stepsPerSec_realtime]
   norm_num
 
-/-- **The other three budgets, in one theorem.** Reversibility opens a ≥10³⁰× gap
-    (so the Lloyd regime, not the light, engulfs Gaia); a 1 AU mind cannot think
-    globally faster than once per second (latency); and the Sun's whole radiated
-    life cannot buy one second of whole-Earth quantum simulation (lifetime). -/
+/-- **The other three budgets, in one theorem (V4 restatement).** The
+    radiated-vs-rest-energy gap factors as stock/flow × reversibility (the
+    corrected decomposition — reversibility is the smaller factor); a 1 AU
+    mind cannot think globally faster than once per second (latency); and the
+    Sun's whole radiated life cannot buy one second of whole-Earth ab-initio
+    simulation (lifetime). -/
 theorem the_other_three_budgets :
-    10 ^ 30 * sunLandauerRate_coldSink_ops_per_s < sunLloydRestEnergyCeiling_ops_per_s ∧
+    (massEnergyToRadiatedTime_s.lo * reversibilityTempFactor_CMB_per_s.lo
+        * sunLandauerRate_coldSink_ops_per_s ≤ sunLloydRestEnergyCeiling_ops_per_s) ∧
     maxGlobalUpdateRate_per_s oneAU_m < 1 ∧
-    lifetimeOps sunLandauerRate_coldSink_ops_per_s < gaiaRealtimeQuantum.computeCost :=
-  ⟨reversibility_headroom, swarm_no_subsecond_global_thought,
+    lifetimeOps sunLandauerRate_coldSink_ops_per_s < gaiaRealtimeAbInitio.computeCost :=
+  ⟨lloyd_over_coldSink_decomposition.1, swarm_no_subsecond_global_thought,
    radiated_lifetime_below_one_second_of_gaia⟩
+
+/-! ## The verdict matrix (V4): omnibus invariants across every sink × cost cell
+
+The V3.2 "11–20 OOM" headline silently depended on which sink and which cost
+model a theorem happened to pick. The load-bearing V4 results are the two
+invariants that survive EVERY cell of the (photospheric | cold-CMB) ×
+(classicalMD | abInitioDFT) matrix. -/
+
+/-- **Radiated light is insufficient in EVERY cell.** Even the most generous
+    sink (cold CMB) with the cheapest cost model (classical MD) falls short of
+    real-time atom-resolution of just the living biosphere — and a fortiori
+    every other cell fails. The per-cell shortfalls span 11–14 OOM. -/
+theorem light_insufficient_all_models :
+    sunLandauerRate_coldSink_ops_per_s < classicalMD.cost livingBiosphere_atoms ∧
+    sunLandauerRate_coldSink_ops_per_s < abInitioDFT.cost livingBiosphere_atoms ∧
+    sunLandauerRate_ops_per_s < classicalMD.cost livingBiosphere_atoms ∧
+    sunLandauerRate_ops_per_s < abInitioDFT.cost livingBiosphere_atoms := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+  · simp only [classicalMD, abInitioDFT, SimCostModel.cost, livingBiosphere_atoms,
+      opsPerAtomStep_classical, opsPerAtomStep_abInitio, stepsPerSec_realtime,
+      sunLandauerRate_coldSink_ops_per_s, sunLandauerRate_ops_per_s]
+    norm_num
+
+/-- **The rest-energy budget is sufficient in EVERY costed cell** — the whole
+    Earth clears the Lloyd ceiling under both cost models (margins 10⁹–10¹²).
+    Together with `light_insufficient_all_models`, this is the paper's honest
+    verdict: the conclusion does not depend on the sink or cost-model choice. -/
+theorem mass_sufficient_all_models :
+    classicalMD.cost wholeEarth_atoms < sunLloydRestEnergyCeiling_ops_per_s ∧
+    abInitioDFT.cost wholeEarth_atoms < sunLloydRestEnergyCeiling_ops_per_s := by
+  constructor <;>
+  · simp only [classicalMD, abInitioDFT, SimCostModel.cost, wholeEarth_atoms,
+      opsPerAtomStep_classical, opsPerAtomStep_abInitio, stepsPerSec_realtime,
+      sunLloydRestEnergyCeiling_ops_per_s]
+    norm_num
+
+/-! ## Permanent honest gaps (V4 — paper-revision admissions)
+
+Two admissions land with the V4 paper revision, in the `Sun.lean` /
+`ChiangTest.lean` permanent-sorry idiom: the literal Props are provable with
+degenerate witnesses (named in each docstring); the sorrys are symbolic
+markers for questions the typed vocabulary cannot express. -/
+
+/-- **Quantum-exact simulation has no fixed per-atom cost. PERMANENT honest-gap
+    sorry.**
+
+    The shape: is there an honest `SimCostModel` beyond the two costed ones?
+    The REAL question this marks: quantum-exact simulation of `N` atoms costs
+    exponentially in entanglement entropy, so NO `SimCostModel` (whose `cost`
+    is linear in atoms at fixed ops/atom/step) can represent it — the V3.2
+    "quantum" label on the 10⁷ figure was a category error, corrected by the
+    V4 relabel to ab-initio DFT.
+
+    CANDOR: the literal Prop closes with the degenerate witness
+    `⟨"x", 0, 0⟩`. The typed vocabulary cannot express "exponential in
+    entanglement"; the question lives in this prose and paper §6.1. The
+    `sorry` is its symbolic permanent marker.
+
+    DO NOT DISCHARGE — this sorry marks the fidelity boundary, not a TODO. -/
+theorem quantum_exact_cost_open :
+    ∃ m : SimCostModel, m.name ≠ classicalMD.name ∧ m.name ≠ abInitioDFT.name := by
+  sorry
+  -- HONEST_OPEN_GAP (aware-sun V4, quantum-exact cost). Permanent sorry. Do not discharge.
+  -- No fixed ops/atom/step exists for quantum-exact simulation (exponential in
+  -- entanglement); SimCostModel's linear cost law cannot carry it.
+  -- NOTE: literal Prop provable with a degenerate witness; the sorry is symbolic.
+
+/-- **The A1 self-model regress is unpriced. PERMANENT honest-gap sorry.**
+
+    The shape: does a compression factor `> 1` exist? The REAL question this
+    marks: the atom bookkeeping throughout this module counts Gaia's atoms but
+    NOT the simulator's own atoms. A complete self-simulation at
+    `selfModelCompression = 1` (the value used everywhere here) is a
+    non-terminating regress; termination requires a validated coarse-grained
+    self-model with compression `> 1`, which no theorem in this module prices.
+
+    CANDOR: the literal Prop closes with `⟨2, by norm_num⟩`. The typed
+    vocabulary cannot express "the simulator's own atoms"; the question lives
+    in this prose and paper §5/§6.1. The `sorry` is its symbolic marker.
+
+    DO NOT DISCHARGE — this sorry marks the regress, not arithmetic. -/
+theorem a1_selfmodel_regress_unpriced_open :
+    ∃ compression : ℚ, 1 < compression := by
+  sorry
+  -- HONEST_OPEN_GAP (aware-sun V4, A1 regress). Permanent sorry. Do not discharge.
+  -- The atom budget excludes the simulator's own atoms; closure needs
+  -- compression > 1 that nothing here prices.
+  -- NOTE: literal Prop provable with a degenerate witness; the sorry is symbolic.
 
 /-! ## Synthesis -/
 
 /-- **The Gaia-AWARENESS budget, in one theorem.** Real-time atom-resolution of
     Gaia is (1) impossible with the Sun's radiated light — even for the living
-    biosphere; (2) possible with the Sun's rest-energy, even at quantum fidelity
-    for the whole Earth; and (3) negligibly covered by today's technosphere. The
-    program is a climb from light-harvesting to mass-harvesting. -/
+    biosphere; (2) possible with the Sun's rest-energy, even at ab-initio
+    fidelity for the whole Earth; and (3) negligibly covered by today's
+    technosphere. The program is a climb from light-harvesting to
+    mass-harvesting. -/
 theorem gaia_awareness_budget :
     sunLandauerRate_coldSink_ops_per_s < biosphereRealtimeClassical.computeCost ∧
-    gaiaRealtimeQuantum.computeCost < sunLloydRestEnergyCeiling_ops_per_s ∧
+    gaiaRealtimeAbInitio.computeCost < sunLloydRestEnergyCeiling_ops_per_s ∧
     wholeEarth_atoms ≤ maxAtomsRealtimeClassical sunLloydRestEnergyCeiling_ops_per_s :=
   ⟨sun_radiated_below_biosphere_realtime,
-   sun_restEnergy_suffices_wholeEarth_quantum,
+   sun_restEnergy_suffices_wholeEarth_abInitio,
    lloyd_budget_engulfs_gaia⟩
 
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
-#check gaiaRealtimeQuantum
+#check gaiaRealtimeAbInitio
 #check sun_radiated_below_biosphere_realtime
-#check sun_restEnergy_suffices_wholeEarth_quantum
+#check sun_restEnergy_suffices_wholeEarth_abInitio
 #check engulf_gaia_requires_restEnergy
 #check one_sun_atom_capacity
 #check biosphere_realtime_sun_deficit
 #check lloyd_budget_engulfs_gaia
 #check gaia_awareness_budget
+#check lloyd_over_coldSink_decomposition
+#check light_insufficient_all_models
+#check mass_sufficient_all_models
+example : classicalMD.cost livingBiosphere_atoms = 10 ^ 60 := by
+  simp only [classicalMD, SimCostModel.cost, livingBiosphere_atoms,
+    opsPerAtomStep_classical, stepsPerSec_realtime]
+  norm_num
+example : gaia_atom_ladder.1 = gaia_atom_ladder.1 := rfl
 
 end InformationThermodynamics
 end PhysProof

@@ -206,17 +206,152 @@ def solarTeff_K : ℚ := 5772
 /-- Solar mass `M☉ ≈ 1.989 × 10³⁰ kg` (`M☉ = GM☉/G`, IAU 2015 `GM☉`). -/
 def solarMass_kg : ℚ := 1989 * 10 ^ 27
 
+/-- Sun rest energy `E = M☉c² ≈ 1.788 × 10⁴⁷ J` (M☉ above; c = 299792458 m/s,
+    SI exact). V4: previously this figure lived only in comments; the
+    stock/flow decomposition (`restEnergy_is_radiated_over_1e20_seconds`)
+    needs it as a term. -/
+def sunRestEnergy_J : ℚ := 1788 * 10 ^ 44
+
+/-! ## Source-tagged rational brackets (V4 provenance discipline)
+
+Every V4 constant that is an estimate rather than a defined value carries a
+`PhysicalBracket`: a rational interval plus an un-droppable source string.
+Bracket direction is always chosen AGAINST the claim that consumes it. -/
+
+/-- A physical constant as a source-tagged rational bracket. A point value is
+    `lo = hi`. The `source` field makes provenance part of the term, not the
+    comment. -/
+structure PhysicalBracket where
+  /-- Lower edge. -/
+  lo : ℚ
+  /-- Upper edge. -/
+  hi : ℚ
+  /-- Citable source of the bracket. -/
+  source : String
+  /-- Well-formedness. -/
+  wf : lo ≤ hi
+
+namespace PhysicalBracket
+
+/-- Bracket membership. -/
+def mem (c : PhysicalBracket) (q : ℚ) : Prop := c.lo ≤ q ∧ q ≤ c.hi
+
+/-- The bracket as a real interval (for `Set.Icc` consumers). -/
+noncomputable def toIcc (c : PhysicalBracket) : Set ℝ := Set.Icc (c.lo : ℝ) (c.hi : ℝ)
+
+end PhysicalBracket
+
+/-- Photospheric sink temperature (point bracket — a defined nominal value). -/
+def sinkTemperature_photosphere : PhysicalBracket :=
+  ⟨5772, 5772, "IAU 2015 Res B3 nominal solar effective temperature", by norm_num⟩
+
+/-- CMB sink temperature. **Radiator-area caveat (V4):** 2.7255 K is the
+    coldest sink physically available, but a real Dyson/Matrioshka radiator
+    dumping `L☉` at CMB temperature needs an enormous re-radiating area — its
+    achievable shell temperature is set by that area, not by the CMB. The
+    cold-sink rate is therefore an idealized UPPER bracket on the radiated
+    ceiling, not an operating point; every theorem that uses it says so. -/
+def sinkTemperature_CMB : PhysicalBracket :=
+  ⟨2725 / 1000, 2726 / 1000, "Fixsen 2009, ApJ 707:916 — T_CMB = 2.7255 ± 0.0006 K", by norm_num⟩
+
+/-! ## Typed budgets: power (flow) vs energy (stock) — V4
+
+The V3.2 `reversibility_headroom` error compared a per-second radiated-power
+ceiling to a total-rest-energy ceiling as if they differed only by
+reversibility. V4 types the two resources differently: a `PowerBudget` (W,
+a flow) and an `EnergyBudget` (J, a stock), bridged ONLY by an explicit time
+horizon. Comparing the two ceilings now forces the `M☉c²/L☉ ≈ 4.7 × 10²⁰ s`
+horizon into the open — the misattribution is unstateable. -/
+
+/-- A power budget: energy per unit time (W). Radiated (Landauer) ceilings
+    are fed by this. -/
+structure PowerBudget where
+  /-- Power in watts. -/
+  watts : ℚ
+  /-- Positivity. -/
+  watts_pos : 0 < watts
+
+/-- An energy budget: a finite stock (J). Rest-energy (Lloyd/Margolus–Levitin)
+    ceilings are fed by this. -/
+structure EnergyBudget where
+  /-- Energy in joules. -/
+  joules : ℚ
+  /-- Positivity. -/
+  joules_pos : 0 < joules
+
+/-- **The only bridge between the two resource types**: a power budget
+    integrated over an explicit horizon of `t_s` seconds is an energy budget.
+    Any flow-vs-stock comparison must pass through here and thereby name its
+    horizon. -/
+def PowerBudget.overHorizon (p : PowerBudget) (t_s : ℚ) (ht : 0 < t_s) :
+    EnergyBudget :=
+  ⟨p.watts * t_s, mul_pos p.watts_pos ht⟩
+
+/-- The Sun's radiated-power budget: `L☉`. -/
+def sunRadiatedPower : PowerBudget :=
+  ⟨solarLuminosity_W, by norm_num [solarLuminosity_W]⟩
+
+/-- The Sun's rest-energy stock: `M☉c²`. -/
+def sunRestEnergyStock : EnergyBudget :=
+  ⟨sunRestEnergy_J, by norm_num [sunRestEnergy_J]⟩
+
+/-- **The stock/flow horizon is ~4.7 × 10²⁰ s (≈ 15 trillion years).** The
+    Sun's rest-energy stock equals its radiated flow integrated over a horizon
+    bracketed in `[4.6 × 10²⁰, 4.7 × 10²⁰]` s — the `M☉c²/L☉` timescale. This
+    is the resource-type factor of the corrected §8.1 decomposition
+    (`lloyd_over_coldSink_decomposition` in `GaiaSimulation.lean`): most of
+    the gap between the radiated and rest-energy compute ceilings is THIS
+    factor, not reversibility. -/
+theorem restEnergy_is_radiated_over_1e20_seconds :
+    (sunRadiatedPower.overHorizon (46 * 10 ^ 19) (by norm_num)).joules
+      ≤ sunRestEnergyStock.joules ∧
+    sunRestEnergyStock.joules
+      ≤ (sunRadiatedPower.overHorizon (47 * 10 ^ 19) (by norm_num)).joules := by
+  constructor <;>
+  · simp only [PowerBudget.overHorizon, sunRadiatedPower, sunRestEnergyStock,
+      solarLuminosity_W, sunRestEnergy_J]
+    norm_num
+
 /-! ## Derived capacity ceilings (central rationals, Lloyd-scheme truncations) -/
 
 /-- **Sun's Landauer radiated-power compute ceiling at the photosphere:**
     `L☉ / (k_B · T_eff · ln 2) ≈ 6.9 × 10⁴⁵` bit-ops/s. Conservative lower
-    bracket of the headline `10⁴⁵–10⁴⁹ ops/s` range. -/
+    bracket of the headline `10⁴⁵–10⁴⁹ ops/s` range.
+
+    **Sink policy (V4).** Two rates are derived from the same `L☉`, differing
+    only in sink temperature (`sink_rate_ratio_bracket`: ratio ≈ 2118 =
+    T_photo/T_CMB). POLICY: capacity / exceeds-biosphere theorems use THIS
+    (photospheric) rate — the smallest, pessimal for "the Sun exceeds X";
+    light-insufficiency theorems use the cold-sink rate — the largest, most
+    generous to the Sun, pessimal for "the light is insufficient". Every
+    downstream theorem names which rate it uses. V3.2 applied this policy
+    correctly but silently; V4 states it. -/
 def sunLandauerRate_ops_per_s : ℚ := 69 * 10 ^ 44
 
-/-- **Sun's Landauer compute ceiling against a cold CMB sink** (`T = 2.725 K`):
-    `L☉ / (k_B · 2.725 · ln 2) ≈ 1.5 × 10⁴⁹` bit-ops/s. The upper bracket of the
-    headline range; matches Matrioshka-brain / Dyson-sphere estimates. -/
+/-- **Sun's Landauer compute ceiling against a cold CMB sink**
+    (`T = 2.7255 K`, Fixsen 2009): `L☉ / (k_B · T_CMB · ln 2) ≈ 1.5 × 10⁴⁹`
+    bit-ops/s. The upper bracket of the headline range; matches
+    Matrioshka-brain / Dyson-swarm estimates (Dyson 1960; modern Matrioshka
+    treatments).
+
+    **Radiator-area caveat (V4).** An idealized UPPER bracket, not an
+    operating point: dumping `L☉` of waste heat at CMB temperature needs a
+    re-radiating area so large that any real shell's temperature is set by
+    its area, not by the CMB (see `sinkTemperature_CMB`). Used ONLY where
+    generosity to the Sun makes the theorem harder (light-insufficiency
+    direction) — see the sink policy on `sunLandauerRate_ops_per_s`. -/
 def sunLandauerRate_coldSink_ops_per_s : ℚ := 15 * 10 ^ 48
+
+/-- **The two sink rates differ by exactly the temperature ratio** —
+    `T_photo/T_CMB = 5772/2.7255 ≈ 2118`, bracketed here in `[2000, 2200]`.
+    The V3.2 surface presented `6.9 × 10⁴⁵` in one file and `1.5 × 10⁴⁹` in
+    another without relating them; this theorem is the missing relation. -/
+theorem sink_rate_ratio_bracket :
+    2000 * sunLandauerRate_ops_per_s ≤ sunLandauerRate_coldSink_ops_per_s ∧
+    sunLandauerRate_coldSink_ops_per_s ≤ 2200 * sunLandauerRate_ops_per_s := by
+  constructor <;>
+  · simp only [sunLandauerRate_ops_per_s, sunLandauerRate_coldSink_ops_per_s]
+    norm_num
 
 /-- **Sun's Bekenstein information capacity:**
     `2π · M☉c² · R☉ / (ℏc · ln 2) ≈ 3.6 × 10⁸²` bits. -/
