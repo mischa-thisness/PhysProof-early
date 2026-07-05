@@ -284,8 +284,19 @@ def check_surfaces(pinned: dict) -> list[dict]:
             lineno = line_of_offset(text, start)
             if lineno - last_line_reported < 8:
                 continue
-            if open_re.search(window):
+            # Normalize LaTeX control sequences so "7 \emph{open}" and
+            # "7 <em>open</em>" both count as the six-bucket form.
+            win_norm = re.sub(r"\\[a-zA-Z]+\{?|[{}]|</?[a-z]+>", "", window)
+            if open_re.search(window) or open_re.search(win_norm):
                 continue  # six-bucket form present — OK
+            if re.search(r"(?i)erratum|V4\.0 annotation|never jointly added up", window):
+                # An annotated erratum entry legitimately QUOTES the wrong
+                # decomposition in order to correct it — informational only.
+                findings.append({"file": surf, "line": lineno, "severity": "info",
+                                 "kind": "missing-open-bucket",
+                                 "msg": "erratum-annotated historical decomposition (OK)"})
+                last_line_reported = lineno
+                continue
             last_line_reported = lineno
             if str(total) in window:
                 msg = (f"decomposition omits the {open_n}-open bucket: listed buckets sum to "
