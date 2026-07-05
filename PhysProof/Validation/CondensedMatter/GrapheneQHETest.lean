@@ -540,7 +540,13 @@ theorem graphene_half_integer_below (R : ℝ) (hR : 0 < R) (N : ℕ) :
     `graphene_no_integer_nu1` checks. (The three-band theorem stays: it is
     what the committed `TestablePrediction` bands reference.) Proof: each
     family member is strictly below `R_K` (`graphene_half_integer_below`),
-    so none equals it. -/
+    so none equals it.
+
+    **Structure-only (rider-class):** the proof is value-independent — it
+    holds verbatim for ANY positive base value, so it prices no literal; a
+    flip test on the `25812.80745` would be vacuous. The committed R_K
+    bands are pinned by `graphene_no_integer_nu1` and the `mem_band`
+    theorems; this theorem contributes the ∀N *structure*. -/
 theorem graphene_no_integer_nu1_derived :
     (2581280745 / 100000 : ℝ) ∉
       Set.range (fun N : ℕ => (2581280745 / 100000 : ℝ) / (4 * (N : ℝ) + 2)) := by
@@ -551,7 +557,9 @@ theorem graphene_no_integer_nu1_derived :
 
 /-- **Antitone plateau family (pass 21):** higher Landau index ⇒ strictly
     lower Hall resistance, for the WHOLE family — generalizing the
-    three-point `graphene_plateau_ordering` to every pair `M < N`. -/
+    three-point `graphene_plateau_ordering` to every pair `M < N`.
+    **Structure-only (rider-class):** value-independent, same scope note as
+    `graphene_no_integer_nu1_derived`. -/
 theorem graphene_plateau_family_antitone (M N : ℕ) (h : M < N) :
     (2581280745 / 100000 : ℝ) / (4 * (N : ℝ) + 2) <
       (2581280745 / 100000 : ℝ) / (4 * (M : ℝ) + 2) := by

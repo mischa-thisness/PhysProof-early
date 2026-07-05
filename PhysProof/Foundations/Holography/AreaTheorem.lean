@@ -298,7 +298,9 @@ theorem area_theorem_falsifier (T : Prop)
     **Honest scope:** Schwarzschild (non-spinning) horizon areas at the
     published central masses; the true GW150914 remnant is a Kerr BH whose
     area carries a spin correction — the mass-squared comparison is the
-    standard leading-order statement (as in Abbott et al. 2016 §V). -/
+    leading-order Schwarzschild statement underlying the first genuine
+    area-theorem test on GW150914 (Isi, Farr, Giesler & Chatziioannou,
+    PRL 127, 011103, 2021 — this module's cited PAPER). -/
 theorem gw150914_horizon_area_theorem_matches_derived :
     schwarzschildHorizonArea (gw150914_final_mass.value : ℝ) >
       schwarzschildHorizonArea (gw150914_primary_initial_mass.value : ℝ) +

@@ -423,7 +423,7 @@ theorem chsh_long_chain_four_experiment_QM_window :
     simp [shalm_chsh]; norm_num
   · -- Giustina upper = 2.36 + 0.10 = 2.46 ≤ 2.83
     simp [giustina_chsh]; norm_num
-  · -- Storz upper = 2.0747 + 0.0025 = 2.0772 ≤ 2.83
+  · -- Storz upper = 2.0747 + 0.0033 = 2.0780 ≤ 2.83
     simp [storz_chsh]; norm_num
 
 #check chsh_long_chain_four_experiment_QM_window

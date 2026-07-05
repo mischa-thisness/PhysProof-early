@@ -384,8 +384,15 @@ theorem landauer_long_chain_jun_and_berut_bracket_limit :
     that rule lived only in the instance docstring and NARRATIVE — nothing
     broke if the `93/100` literal and the `7/100` uncertainty drifted apart.
     Conjuncts: (1) `93/100 = 1 − σ_Bérut` exactly; (2) `σ_Jun ≤ σ_Bérut`
-    certifies Bérut's is the *larger* σ, as the rule requires. Flip either
-    the band literal or either uncertainty and this lock breaks.
+    certifies Bérut's is the *larger* σ, as the rule requires.
+
+    **Load-bearing scope (stated precisely):** the `93/100` here is this
+    statement's own copy of the edge, not projected from the instances'
+    `theoreticalBound` — so the lock breaks if Bérut's σ drifts, or if this
+    copy of the edge is edited, or (conjunct 2) if Jun's σ grows past
+    Bérut's; editing only the instances' `Set.Icc` literal would NOT break
+    it. The instance-side literal remains guarded by the bound-widening
+    ratchet hook rather than by this theorem.
 
     The dimensional normalization behind the "1" (why the limit is `1` in
     `kT ln 2` units for every temperature) is the companion lock

@@ -70,8 +70,8 @@ breaks: the green gap depicts the proved 1-sigma interval disjointness; the head
 # Muon g-2 Anomaly Validation
 
 The muon anomalous magnetic moment a_mu is one of the most precisely measured
-quantities in particle physics. The Fermilab Muon g-2 experiment (2023) measures
-a_mu = 116592059(22) x 10^{-11}, while the Standard Model prediction from the
+quantities in particle physics. The 2023 experimental world average (BNL+FNAL, reported with the Fermilab
+Run-1+2+3 result in PRL 131, 161802) is a_mu = 116592059(22) x 10^{-11}, while the Standard Model prediction from the
 2020 Theory White Paper gives a_mu = 116591810(43) x 10^{-11}. The 1-sigma
 intervals are DISJOINT, and the significance is proved to lie in [5.1, 5.2)
 combined-sigma (`muon_gminus2_five_sigma_derived`) — a >5 sigma tension and
@@ -99,7 +99,7 @@ possible new physics.
 /- NARRATIVE
 This file encodes the muon anomalous magnetic moment a_mu -- one of the most precisely
 measured quantities in particle physics and the site of a potential 5-sigma discrepancy
-with the Standard Model. The Fermilab Muon g-2 experiment (2023) measures a_mu =
+with the Standard Model. The 2023 experimental world average (BNL+FNAL, PRL 131, 161802) is a_mu =
 116592059(22) x 10^{-11}, while the 2020 Theory White Paper SM prediction gives a_mu =
 116591810(43) x 10^{-11}. The file proves these 1-sigma intervals are disjoint, formally
 establishing the muon g-2 anomaly -- the measured value lies entirely above the SM

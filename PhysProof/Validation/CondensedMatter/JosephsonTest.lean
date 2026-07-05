@@ -116,7 +116,7 @@ SI 2019 redefinition of the volt is built on exactly this relation.
 - `josephson_cgpm_consistent_with_exact`   : pre-SI-2019 CGPM window contains the SI 2019 exact value
 - `josephson_si_in_cgpm_window`            : the SI 2019 central value lies in CGPM's interval
 - `flux_quantum_matches_h_over_2e`         : Deaver-Fairbank interval [2.04, 2.10] contains theoretical 2.0678
-- `shapiro_step_confirms_josephson_relation` : 10 GHz -> 20.68 microV theoretical, measured 20.7 +- 0.5
+- `shapiro_step_confirms_josephson_relation` : 10 GHz -> 20.68 microV theoretical; recorded 20.7 +- 0.5 (idealized-drive value, see citation correction)
 - `zero_tunneling_falsified`               : any theory predicting K_J = 0 (no Cooper-pair tunneling) is falsified
 - `josephson_eras_disjoint_from_zero`      : CGPM 1988 interval disjoint from {0}
 - `josephsonCgpmTest_consistent`           : TestablePrediction consistency
@@ -139,9 +139,11 @@ to an exactly defined constant (SI 2019: 483597.848 GHz/V), and this
 file proves their formal consistency: the 1988 recommendation's window
 [483597.7, 483598.1] contains the modern exact value. The Deaver-Fairbank
 1961 direct observation of flux quantization (Phi_0 = 2.07 +- 0.03 fWb)
-is proved consistent with the theoretical h/(2e) = 2.0678 fWb. Shapiro's
-1963 demonstration of quantized voltage steps at V = nhf/(2e) is
-validated against the theoretical 20.68 microV prediction at 10 GHz.
+is proved consistent with the theoretical h/(2e) = 2.0678 fWb. Shapiro's 1963 step discovery
+(drives ~9.3/24.85 GHz) is represented by an idealized 10 GHz point:
+V_1 = h*f/(2e) = 20.68 microV, proved in-band by shapiro_step_matches_derived
+(the 10 GHz / 20.7 microV figures are an idealized-drive convention, not a
+1963 datum — see the pass-21 citation correction at shapiro_step_10ghz).
 The file also formally falsifies any theory predicting no Cooper-pair
 tunneling (K_J = 0): the CGPM measurement's interval does not contain
 0, so any such theory is refuted. Connects the condensed-matter

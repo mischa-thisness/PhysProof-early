@@ -257,9 +257,11 @@ theorem hubble_no_common_value :
     stated in squared form (`4.8²·σ_c² ≤ Δ² < 4.9²·σ_c²`) so the proof is
     pure rational arithmetic — no square root (idiom of
     `alpha_codata_shift_is_3_1_sigma` / `muon_gminus2_five_sigma_derived`).
-    In particular the ">4σ" prose is implied, and "5σ" would be FALSE
-    (25·σ_c² = 34.33 > Δ² = 32.2624) — the bracket keeps the claim honest in
-    both directions. Load-bearing: the statement projects both Measurement
+    In particular the ">4σ" prose is implied, and a "5σ" claim on these two
+    encoded literals would be FALSE (25·σ_c² = 34.33 > Δ² = 32.2624) — the
+    bracket keeps the claim honest in both directions. (Riess et al. 2022's
+    own "5σ" headline uses a slightly different baseline/rounding; on the
+    two central values encoded here, the quadrature significance is 4.85σ.) Load-bearing: the statement projects both Measurement
     values and both uncertainties; moving any of the four published literals
     breaks the build.
 

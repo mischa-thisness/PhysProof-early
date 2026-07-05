@@ -486,7 +486,12 @@ theorem landauerBound_pos (n : ℕ) (hn : 0 < n) (T : ℝ) (hT : 0 < T) :
 
     **Honest scope:** derives the *normalization* (why the limit is `1` in
     these units), not Landauer's principle itself — the principle remains the
-    empirical bridge documented at `landauerBound`. -/
+    empirical bridge documented at `landauerBound`. **Tautology of
+    construction** (per the In-Verse-Elephant precedent): `landauerBound` is
+    *defined* as `n·T·ln 2`, so this reduces to `div_self` on the definition —
+    a definitional-normalization lock, weaker than the `*_matches_derived`
+    class that matches a derived value against an independently committed
+    literal. -/
 theorem landauer_unit_matches_derived (T : ℝ) (hT : 0 < T) :
     landauerBound 1 T hT / (T * Real.log 2) = 1 := by
   unfold landauerBound
