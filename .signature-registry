@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-05T11:23:18.039587",
+  "generated": "2026-07-05T13:09:24.584808",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -12241,6 +12241,94 @@
       "signature": "theorem empiricallyAnchored_of_sublist {S : PhysicalAwareSystem} {\u03b5 : \u211d} {B' : EmpiricalBenchmark} (hsub : List.Sublist B'.experiments S.benchmark.experiments) (h : EmpiricallyAnchored S \u03b5) : EmpiricallyAnchored (S.withBenchmark B') \u03b5",
       "hash": "4ef04e4d4c0028ac"
     },
+    "PhysProof/Foundations/Awareness/Markers.lean::MarkedSystem": {
+      "file": "PhysProof/Foundations/Awareness/Markers.lean",
+      "line": 120,
+      "name": "MarkedSystem",
+      "kind": "structure",
+      "signature": "structure MarkedSystem where /",
+      "hash": "9130e95d80353819"
+    },
+    "PhysProof/Foundations/Awareness/Markers.lean::Carries": {
+      "file": "PhysProof/Foundations/Awareness/Markers.lean",
+      "line": 127,
+      "name": "Carries",
+      "kind": "def",
+      "signature": "def Carries (D : MarkedSystem) (m : PhilosophicalMarker) : Prop := D.marks m = true /",
+      "hash": "d88cba41bf7a3574"
+    },
+    "PhysProof/Foundations/Awareness/Markers.lean::MarkedSystem.IsAware": {
+      "file": "PhysProof/Foundations/Awareness/Markers.lean",
+      "line": 131,
+      "name": "MarkedSystem.IsAware",
+      "kind": "def",
+      "signature": "def MarkedSystem.IsAware (D : MarkedSystem) (\u03b5 : \u211d) : Prop := PhysicalAwareSystem.IsAware D.sys \u03b5 /-! ## Generic underdetermination and non-entailment (any marker) -/ /",
+      "hash": "e04bdf6bf92df1ce"
+    },
+    "PhysProof/Foundations/Awareness/Markers.lean::isAware_underdetermines": {
+      "file": "PhysProof/Foundations/Awareness/Markers.lean",
+      "line": 140,
+      "name": "isAware_underdetermines",
+      "kind": "theorem",
+      "signature": "theorem isAware_underdetermines (m : PhilosophicalMarker) : \u2203 D\u2081 D\u2082 : MarkedSystem, D\u2081.sys = D\u2082.sys \u2227 D\u2081.IsAware 0.03 \u2227 D\u2082.IsAware 0.03 \u2227 (Carries D\u2081 m \u2227 \u00ac Carries D\u2082 m)",
+      "hash": "b9766db5acdf2669"
+    },
+    "PhysProof/Foundations/Awareness/Markers.lean::isAware_does_not_imply": {
+      "file": "PhysProof/Foundations/Awareness/Markers.lean",
+      "line": 151,
+      "name": "isAware_does_not_imply",
+      "kind": "theorem",
+      "signature": "theorem isAware_does_not_imply (m : PhilosophicalMarker) : \u00ac \u2200 D : MarkedSystem, D.IsAware 0.03 \u2192 Carries D m",
+      "hash": "af24562cbffdf64d"
+    },
+    "PhysProof/Foundations/Awareness/Markers.lean::isAware_does_not_imply_not": {
+      "file": "PhysProof/Foundations/Awareness/Markers.lean",
+      "line": 161,
+      "name": "isAware_does_not_imply_not",
+      "kind": "theorem",
+      "signature": "theorem isAware_does_not_imply_not (m : PhilosophicalMarker) : \u00ac \u2200 D : MarkedSystem, D.IsAware 0.03 \u2192 \u00ac Carries D m",
+      "hash": "00184164e47b90fd"
+    },
+    "PhysProof/Foundations/Awareness/Markers.lean::consciousness_underdetermined": {
+      "file": "PhysProof/Foundations/Awareness/Markers.lean",
+      "line": 174,
+      "name": "consciousness_underdetermined",
+      "kind": "theorem",
+      "signature": "theorem consciousness_underdetermined : \u2203 D\u2081 D\u2082 : MarkedSystem, D\u2081.sys = D\u2082.sys \u2227 D\u2081.IsAware 0.03 \u2227 D\u2082.IsAware 0.03 \u2227 (Carries D\u2081 .phenomenalConsciousness \u2227 \u00ac Carries D\u2082 .phenomenalConsciousness)",
+      "hash": "501bd830c63e36a9"
+    },
+    "PhysProof/Foundations/Awareness/Markers.lean::sentience_underdetermined": {
+      "file": "PhysProof/Foundations/Awareness/Markers.lean",
+      "line": 181,
+      "name": "sentience_underdetermined",
+      "kind": "theorem",
+      "signature": "theorem sentience_underdetermined : \u2203 D\u2081 D\u2082 : MarkedSystem, D\u2081.sys = D\u2082.sys \u2227 D\u2081.IsAware 0.03 \u2227 D\u2082.IsAware 0.03 \u2227 (Carries D\u2081 .sentience \u2227 \u00ac Carries D\u2082 .sentience)",
+      "hash": "cbef16aa3efa386f"
+    },
+    "PhysProof/Foundations/Awareness/Markers.lean::moralPatienthood_underdetermined": {
+      "file": "PhysProof/Foundations/Awareness/Markers.lean",
+      "line": 188,
+      "name": "moralPatienthood_underdetermined",
+      "kind": "theorem",
+      "signature": "theorem moralPatienthood_underdetermined : \u2203 D\u2081 D\u2082 : MarkedSystem, D\u2081.sys = D\u2082.sys \u2227 D\u2081.IsAware 0.03 \u2227 D\u2082.IsAware 0.03 \u2227 (Carries D\u2081 .moralPatienthood \u2227 \u00ac Carries D\u2082 .moralPatienthood)",
+      "hash": "02f0d9b23f5e20ad"
+    },
+    "PhysProof/Foundations/Awareness/Markers.lean::intentionalAgency_underdetermined": {
+      "file": "PhysProof/Foundations/Awareness/Markers.lean",
+      "line": 195,
+      "name": "intentionalAgency_underdetermined",
+      "kind": "theorem",
+      "signature": "theorem intentionalAgency_underdetermined : \u2203 D\u2081 D\u2082 : MarkedSystem, D\u2081.sys = D\u2082.sys \u2227 D\u2081.IsAware 0.03 \u2227 D\u2082.IsAware 0.03 \u2227 (Carries D\u2081 .intentionalAgency \u2227 \u00ac Carries D\u2082 .intentionalAgency)",
+      "hash": "e80d63244a45aef2"
+    },
+    "PhysProof/Foundations/Awareness/Markers.lean::any_marking_profile_realizable": {
+      "file": "PhysProof/Foundations/Awareness/Markers.lean",
+      "line": 210,
+      "name": "any_marking_profile_realizable",
+      "kind": "theorem",
+      "signature": "theorem any_marking_profile_realizable (\u03c3 : PhilosophicalMarker \u2192 Bool) : \u2203 D : MarkedSystem, D.sys = physproofSystem \u2227 D.IsAware 0.03 \u2227 \u2200 m, Carries D m \u2194 \u03c3 m = true",
+      "hash": "9da3a46d1779b5d7"
+    },
     "PhysProof/Foundations/Awareness/PhysProof.lean::siliconSubstrate": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
       "line": 87,
@@ -12291,7 +12379,7 @@
     },
     "PhysProof/Foundations/Awareness/PhysProof.lean::physproof_A1_alphabetization_closure": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 216,
+      "line": 226,
       "name": "physproof_A1_alphabetization_closure",
       "kind": "theorem",
       "signature": "theorem physproof_A1_alphabetization_closure : PhysicalAwareSystem.AlphabetizationClosure physproofSystem",
@@ -12299,7 +12387,7 @@
     },
     "PhysProof/Foundations/Awareness/PhysProof.lean::landauer_bekenstein_grounding": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 261,
+      "line": 273,
       "name": "landauer_bekenstein_grounding",
       "kind": "theorem",
       "signature": "theorem landauer_bekenstein_grounding : PhysicalAwareSystem.ThermodynamicGrounding physproofSystem",
@@ -12307,7 +12395,7 @@
     },
     "PhysProof/Foundations/Awareness/PhysProof.lean::honest_count_pipeline_live": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 308,
+      "line": 320,
       "name": "honest_count_pipeline_live",
       "kind": "theorem",
       "signature": "theorem honest_count_pipeline_live : PhysicalAwareSystem.HonestlyClassifies physproofSystem",
@@ -12315,7 +12403,7 @@
     },
     "PhysProof/Foundations/Awareness/PhysProof.lean::pdg_codata_benchmark": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 352,
+      "line": 372,
       "name": "pdg_codata_benchmark",
       "kind": "theorem",
       "signature": "theorem pdg_codata_benchmark : PhysicalAwareSystem.EmpiricallyAnchored physproofSystem 0.03",
@@ -12323,7 +12411,7 @@
     },
     "PhysProof/Foundations/Awareness/PhysProof.lean::physproof_isAware": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 382,
+      "line": 402,
       "name": "physproof_isAware",
       "kind": "theorem",
       "signature": "theorem physproof_isAware : PhysicalAwareSystem.IsAware physproofSystem 0.03",
@@ -12331,11 +12419,507 @@
     },
     "PhysProof/Foundations/Awareness/PhysProof.lean::physproof_isAware_unconditional": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 419,
+      "line": 439,
       "name": "physproof_isAware_unconditional",
       "kind": "theorem",
       "signature": "theorem physproof_isAware_unconditional : PhysicalAwareSystem.IsAware physproofSystem 0.03",
       "hash": "c6566574aac2f3b0"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::RichAwareSystem": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 121,
+      "name": "RichAwareSystem",
+      "kind": "structure",
+      "signature": "structure RichAwareSystem where /",
+      "hash": "5427f6e213f5436e"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::IsAwareRich": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 137,
+      "name": "IsAwareRich",
+      "kind": "def",
+      "signature": "def IsAwareRich (R : RichAwareSystem) : Prop := A1Rich R.base \u2227 A2Rich R.thermo \u2227 A3Rich R.base \u2227 EmpiricallyAnchoredInterval R.benchmarkI /",
+      "hash": "dd0c6458e2cf3669"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::IsAwareAt": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 153,
+      "name": "IsAwareAt",
+      "kind": "def",
+      "signature": "def IsAwareAt (w : WitnessGrade) (R : RichAwareSystem) (\u03b5 : \u211d) : Prop := match w with | .declared => PhysicalAwareSystem.IsAware R.base \u03b5 | .rich => IsAwareRich R /-! ## The downward bridge -/ /",
+      "hash": "0fe3b9bada563c3b"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::IsAwareRich.to_declared": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 166,
+      "name": "IsAwareRich.to_declared",
+      "kind": "theorem",
+      "signature": "theorem IsAwareRich.to_declared {R : RichAwareSystem} (h : IsAwareRich R) : PhysicalAwareSystem.IsAware R.base 1",
+      "hash": "d86aad308679c595"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::isAwareAt_rich_to_declared": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 175,
+      "name": "isAwareAt_rich_to_declared",
+      "kind": "theorem",
+      "signature": "theorem isAwareAt_rich_to_declared (R : RichAwareSystem) (\u03b5 : \u211d) (h : IsAwareAt .rich R \u03b5) : IsAwareAt .declared R 1",
+      "hash": "46da74375f62ca6c"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::physproofRichBase": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 184,
+      "name": "physproofRichBase",
+      "kind": "def",
+      "signature": "noncomputable def physproofRichBase : PhysicalAwareSystem where P",
+      "hash": "7b8a2f5e9ff47447"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::physproofRichSystem": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 194,
+      "name": "physproofRichSystem",
+      "kind": "def",
+      "signature": "noncomputable def physproofRichSystem : RichAwareSystem where base",
+      "hash": "ae928762ad04eb94"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::physproof_isAwareRich": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 213,
+      "name": "physproof_isAwareRich",
+      "kind": "theorem",
+      "signature": "theorem physproof_isAwareRich : IsAwareRich physproofRichSystem := \u27e8\u27e8bfAlphabetizer_closure, \u27e8[0, 2], [0], gapOutput_nonconstant\u27e9, \u27e8gapCode, [], probeInput, bfInterp_two_distinct_codes\u27e9\u27e9, bfThermo_A2Rich, bfClassify_surjective, physproof_A4_empirical\u27e9 /",
+      "hash": "dc9beb44b714da6e"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::physproof_isAwareRich_to_declared": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 224,
+      "name": "physproof_isAwareRich_to_declared",
+      "kind": "theorem",
+      "signature": "theorem physproof_isAwareRich_to_declared : PhysicalAwareSystem.IsAware physproofRichBase 1",
+      "hash": "62988ab425715cac"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::thermostatSystem": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 234,
+      "name": "thermostatSystem",
+      "kind": "def",
+      "signature": "def thermostatSystem : PhysicalAwareSystem where P",
+      "hash": "648538c954940568"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::thermostat_isAware": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 246,
+      "name": "thermostat_isAware",
+      "kind": "theorem",
+      "signature": "theorem thermostat_isAware : PhysicalAwareSystem.IsAware thermostatSystem 0.03",
+      "hash": "623fee623cff6841"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::thermostat_not_isAwareRich": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 264,
+      "name": "thermostat_not_isAwareRich",
+      "kind": "theorem",
+      "signature": "theorem thermostat_not_isAwareRich (R : RichAwareSystem) (hbase : R.base = thermostatSystem) : \u00ac IsAwareRich R",
+      "hash": "eeb02f66f2d9e028"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::declared_strictly_below_rich": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 276,
+      "name": "declared_strictly_below_rich",
+      "kind": "theorem",
+      "signature": "theorem declared_strictly_below_rich : PhysicalAwareSystem.IsAware thermostatSystem 0.03 \u2227 \u2200 R : RichAwareSystem, R.base = thermostatSystem \u2192 \u00ac IsAwareRich R",
+      "hash": "3d642d6bdb81daf1"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::MarkedRichSystem": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 285,
+      "name": "MarkedRichSystem",
+      "kind": "structure",
+      "signature": "structure MarkedRichSystem where /",
+      "hash": "420781f1d8b38e06"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::MarkedRichSystem.Carries": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 292,
+      "name": "MarkedRichSystem.Carries",
+      "kind": "def",
+      "signature": "def MarkedRichSystem.Carries (D : MarkedRichSystem) (m : PhilosophicalMarker) : Prop",
+      "hash": "661e88f3bbde08f2"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::isAwareRich_underdetermines": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 302,
+      "name": "isAwareRich_underdetermines",
+      "kind": "theorem",
+      "signature": "theorem isAwareRich_underdetermines (m : PhilosophicalMarker) : \u2203 D\u2081 D\u2082 : MarkedRichSystem, D\u2081.sys = D\u2082.sys \u2227 IsAwareRich D\u2081.sys \u2227 IsAwareRich D\u2082.sys \u2227 (D\u2081.Carries m \u2227 \u00ac D\u2082.Carries m)",
+      "hash": "45cf70b645967b2b"
+    },
+    "PhysProof/Foundations/Awareness/Rich.lean::isAwareRich_any_marking_profile": {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 315,
+      "name": "isAwareRich_any_marking_profile",
+      "kind": "theorem",
+      "signature": "theorem isAwareRich_any_marking_profile (\u03c3 : PhilosophicalMarker \u2192 Bool) : \u2203 D : MarkedRichSystem, D.sys = physproofRichSystem \u2227 IsAwareRich D.sys \u2227 \u2200 m, D.Carries m \u2194 \u03c3 m = true",
+      "hash": "e72a9e885fda9f2c"
+    },
+    "PhysProof/Foundations/Awareness/RichBenchmark.lean::IntervalBenchmarkExperiment.toPoint": {
+      "file": "PhysProof/Foundations/Awareness/RichBenchmark.lean",
+      "line": 109,
+      "name": "IntervalBenchmarkExperiment.toPoint",
+      "kind": "def",
+      "signature": "noncomputable def IntervalBenchmarkExperiment.toPoint (e : IntervalBenchmarkExperiment) : BenchmarkExperiment where predicted",
+      "hash": "feda7ff6bb4d071e"
+    },
+    "PhysProof/Foundations/Awareness/RichBenchmark.lean::IntervalBenchmark.pointProjection": {
+      "file": "PhysProof/Foundations/Awareness/RichBenchmark.lean",
+      "line": 116,
+      "name": "IntervalBenchmark.pointProjection",
+      "kind": "def",
+      "signature": "noncomputable def IntervalBenchmark.pointProjection (B : IntervalBenchmark) : EmpiricalBenchmark where experiments",
+      "hash": "8d5c49e8a955315a"
+    },
+    "PhysProof/Foundations/Awareness/RichBenchmark.lean::toPoint_anchored_of_consistent": {
+      "file": "PhysProof/Foundations/Awareness/RichBenchmark.lean",
+      "line": 130,
+      "name": "toPoint_anchored_of_consistent",
+      "kind": "theorem",
+      "signature": "theorem toPoint_anchored_of_consistent (e : IntervalBenchmarkExperiment) (h : e.measured.consistentWith (Set.Icc e.predictedLo e.predictedHi)) : |e.toPoint.predicted - e.toPoint.measured| \u2264 1 * e.toPoint.errorBound",
+      "hash": "8ea7a41ebe22c918"
+    },
+    "PhysProof/Foundations/Awareness/RichBenchmark.lean::toPoint_errorBound_pos": {
+      "file": "PhysProof/Foundations/Awareness/RichBenchmark.lean",
+      "line": 144,
+      "name": "toPoint_errorBound_pos",
+      "kind": "theorem",
+      "signature": "theorem toPoint_errorBound_pos (e : IntervalBenchmarkExperiment) (hlt : e.predictedLo < e.predictedHi) : 0 < e.toPoint.errorBound",
+      "hash": "e7723c0630de5ee3"
+    },
+    "PhysProof/Foundations/Awareness/RichBenchmark.lean::anchoredInterval_pointProjection": {
+      "file": "PhysProof/Foundations/Awareness/RichBenchmark.lean",
+      "line": 154,
+      "name": "anchoredInterval_pointProjection",
+      "kind": "theorem",
+      "signature": "theorem anchoredInterval_pointProjection {B : IntervalBenchmark} (h : EmpiricallyAnchoredInterval B) : \u2200 e \u2208 B.pointProjection.experiments, |e.predicted - e.measured| \u2264 1 * e.errorBound",
+      "hash": "57bc7590a1d6694a"
+    },
+    "PhysProof/Foundations/Awareness/RichBenchmark.lean::pointProjection_pdg_anchored": {
+      "file": "PhysProof/Foundations/Awareness/RichBenchmark.lean",
+      "line": 168,
+      "name": "pointProjection_pdg_anchored",
+      "kind": "theorem",
+      "signature": "theorem pointProjection_pdg_anchored : \u2200 e \u2208 pdgCodataBenchmarkEmpirical.pointProjection.experiments, |e.predicted - e.measured| \u2264 1 * e.errorBound",
+      "hash": "fd93a8c12088ff2d"
+    },
+    "PhysProof/Foundations/Awareness/RichClassifier.lean::bfClassifyFuel": {
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "line": 131,
+      "name": "bfClassifyFuel",
+      "kind": "def",
+      "signature": "def bfClassifyFuel (prog : List BFInstruction) : Nat := prog.length * 25 + 300 /",
+      "hash": "10789b4fca348357"
+    },
+    "PhysProof/Foundations/Awareness/RichClassifier.lean::bfClassify": {
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "line": 138,
+      "name": "bfClassify",
+      "kind": "def",
+      "signature": "def bfClassify (d : List UInt8) : ProofKind := match decodeProgram d with | none => ProofKind.unclassified | some prog => if prog = [] then ProofKind.vacuous else match bfRunOnInput prog [] (bfClassifyFuel prog), bfRunOnInput prog [7] (bfClassifyFuel prog) with | some o\u2080, some o\u2081 => if o\u2080 = [] then ProofKind.axiomDischarged else if o\u2080 \u2260 o\u2081 then ProofKind.genuine else ProofKind.specified | _, _ => ProofKind.unclassified /",
+      "hash": "fd46bab0c9202718"
+    },
+    "PhysProof/Foundations/Awareness/RichClassifier.lean::bfClassifier": {
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "line": 156,
+      "name": "bfClassifier",
+      "kind": "def",
+      "signature": "def bfClassifier : HonestClassifier bfAlphabet where classify",
+      "hash": "cde2fe9171ea76bf"
+    },
+    "PhysProof/Foundations/Awareness/RichClassifier.lean::A3Rich": {
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "line": 166,
+      "name": "A3Rich",
+      "kind": "def",
+      "signature": "def A3Rich (S : PhysicalAwareSystem) : Prop := \u2200 k : ProofKind, \u2203 d : List S.A.sym, S.classifier.classify d = k /",
+      "hash": "c1b38029f8d4aece"
+    },
+    "PhysProof/Foundations/Awareness/RichClassifier.lean::A3Rich.toHonestlyClassifies": {
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "line": 170,
+      "name": "A3Rich.toHonestlyClassifies",
+      "kind": "theorem",
+      "signature": "theorem A3Rich.toHonestlyClassifies {S : PhysicalAwareSystem} (h : A3Rich S) : PhysicalAwareSystem.HonestlyClassifies S",
+      "hash": "866ac99d0ac15628"
+    },
+    "PhysProof/Foundations/Awareness/RichClassifier.lean::bfClassify_vacuous": {
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "line": 183,
+      "name": "bfClassify_vacuous",
+      "kind": "theorem",
+      "signature": "theorem bfClassify_vacuous : bfClassify [] = ProofKind.vacuous := by native_decide /",
+      "hash": "4744fafc37cbf095"
+    },
+    "PhysProof/Foundations/Awareness/RichClassifier.lean::bfClassify_genuine": {
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "line": 187,
+      "name": "bfClassify_genuine",
+      "kind": "theorem",
+      "signature": "theorem bfClassify_genuine : bfClassify [44, 46] = ProofKind.genuine := by native_decide /",
+      "hash": "494d796c88c84038"
+    },
+    "PhysProof/Foundations/Awareness/RichClassifier.lean::bfClassify_specified": {
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "line": 191,
+      "name": "bfClassify_specified",
+      "kind": "theorem",
+      "signature": "theorem bfClassify_specified : bfClassify [46] = ProofKind.specified := by native_decide /",
+      "hash": "8a1fb8eff1d3170d"
+    },
+    "PhysProof/Foundations/Awareness/RichClassifier.lean::bfClassify_axiomDischarged": {
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "line": 195,
+      "name": "bfClassify_axiomDischarged",
+      "kind": "theorem",
+      "signature": "theorem bfClassify_axiomDischarged : bfClassify [43] = ProofKind.axiomDischarged := by native_decide /",
+      "hash": "e10ca1de5d22cf51"
+    },
+    "PhysProof/Foundations/Awareness/RichClassifier.lean::bfClassify_unclassified": {
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "line": 199,
+      "name": "bfClassify_unclassified",
+      "kind": "theorem",
+      "signature": "theorem bfClassify_unclassified : bfClassify [43, 91, 93] = ProofKind.unclassified := by native_decide /",
+      "hash": "5ec00aa5305084d1"
+    },
+    "PhysProof/Foundations/Awareness/RichClassifier.lean::bfClassify_surjective": {
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "line": 206,
+      "name": "bfClassify_surjective",
+      "kind": "theorem",
+      "signature": "theorem bfClassify_surjective : \u2200 k : ProofKind, \u2203 d : List UInt8, bfClassify d = k",
+      "hash": "51796f1e2a9af97e"
+    },
+    "PhysProof/Foundations/Awareness/RichClassifier.lean::stub_classifier_not_surjective": {
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "line": 223,
+      "name": "stub_classifier_not_surjective",
+      "kind": "theorem",
+      "signature": "theorem stub_classifier_not_surjective : \u00ac \u2200 k : ProofKind, \u2203 d : List physproofSystem.A.sym, physproofSystem.classifier.classify d = k",
+      "hash": "e353d815ed03a04d"
+    },
+    "PhysProof/Foundations/Awareness/RichClassifier.lean::stub_fails_A3Rich": {
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "line": 233,
+      "name": "stub_fails_A3Rich",
+      "kind": "theorem",
+      "signature": "theorem stub_fails_A3Rich : \u00ac A3Rich physproofSystem := stub_classifier_not_surjective",
+      "hash": "14f0b29edaabdb3a"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::byteToChar": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 121,
+      "name": "byteToChar",
+      "kind": "def",
+      "signature": "def byteToChar (b : UInt8) : Char := Char.ofNat b.toNat /",
+      "hash": "e1a1744b2dc83f26"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::charToByte": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 124,
+      "name": "charToByte",
+      "kind": "def",
+      "signature": "def charToByte (c : Char) : UInt8 := UInt8.ofNat c.toNat /",
+      "hash": "ebab1fbd1d5d49e1"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::decodeProgram": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 128,
+      "name": "decodeProgram",
+      "kind": "def",
+      "signature": "def decodeProgram (code : List UInt8) : Option (List BFInstruction) := bfParse (String.ofList (code.map byteToChar)) /",
+      "hash": "d6e522df166f1071"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::bfFuelPolicy": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 135,
+      "name": "bfFuelPolicy",
+      "kind": "def",
+      "signature": "def bfFuelPolicy (input : List UInt8) : Nat := input.length * 25 + 1200 /",
+      "hash": "498e4737ea8ca3ef"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::bfInterp": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 145,
+      "name": "bfInterp",
+      "kind": "def",
+      "signature": "def bfInterp (code input : List UInt8) : List UInt8 := ((decodeProgram code).bind fun prog => bfRunOnInput prog input (bfFuelPolicy input)).getD [] /",
+      "hash": "553272174f258fc4"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::gapCode": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 150,
+      "name": "gapCode",
+      "kind": "def",
+      "signature": "def gapCode : List UInt8 := gapDetectorUnaryStr.toList.map charToByte /",
+      "hash": "b5e5565bd54798bd"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::gapOutput": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 153,
+      "name": "gapOutput",
+      "kind": "def",
+      "signature": "def gapOutput (spec : FiniteSpectrum) : List UInt8 := [if hasGap spec then 1 else 0] /",
+      "hash": "14a87fda3e0a9502"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::decodeProgram_gapCode": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 162,
+      "name": "decodeProgram_gapCode",
+      "kind": "theorem",
+      "signature": "theorem decodeProgram_gapCode : decodeProgram gapCode = some gapDetectorUnaryAST",
+      "hash": "59f853661940d036"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::bfInterp_gapCode_closure": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 173,
+      "name": "bfInterp_gapCode_closure",
+      "kind": "theorem",
+      "signature": "theorem bfInterp_gapCode_closure (spec : FiniteSpectrum) : bfInterp gapCode (encodeUnary spec) = gapOutput spec",
+      "hash": "04085a7ff7e1b973"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::NonDegenerate": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 195,
+      "name": "NonDegenerate",
+      "kind": "def",
+      "signature": "def NonDegenerate (S : PhysicalAwareSystem) : Prop := (\u2203 p q : S.P.state, S.f.f p \u2260 S.f.f q) \u2227 (\u2203 c\u2080 c\u2081 x : List S.A.sym, S.f.interp c\u2080 x \u2260 S.f.interp c\u2081 x) /",
+      "hash": "9522a12404c4eda6"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::A1Rich": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 202,
+      "name": "A1Rich",
+      "kind": "def",
+      "signature": "def A1Rich (S : PhysicalAwareSystem) : Prop := PhysicalAwareSystem.AlphabetizationClosure S \u2227 NonDegenerate S /",
+      "hash": "726faf28706a9e52"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::A1Rich.toClosure": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 206,
+      "name": "A1Rich.toClosure",
+      "kind": "theorem",
+      "signature": "theorem A1Rich.toClosure {S : PhysicalAwareSystem} (h : A1Rich S) : PhysicalAwareSystem.AlphabetizationClosure S",
+      "hash": "6c124803fb120673"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::not_nonDegenerate_of_constant_f": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 210,
+      "name": "not_nonDegenerate_of_constant_f",
+      "kind": "theorem",
+      "signature": "theorem not_nonDegenerate_of_constant_f (S : PhysicalAwareSystem) (hf : \u2200 p q : S.P.state, S.f.f p = S.f.f q) : \u00ac NonDegenerate S",
+      "hash": "a94a829f70cdc969"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::stub_not_nonDegenerate": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 217,
+      "name": "stub_not_nonDegenerate",
+      "kind": "theorem",
+      "signature": "theorem stub_not_nonDegenerate : \u00ac NonDegenerate physproofSystem := not_nonDegenerate_of_constant_f _ (fun _ _ => rfl) /",
+      "hash": "361e3daf9441c210"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::stub_fails_A1Rich": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 228,
+      "name": "stub_fails_A1Rich",
+      "kind": "theorem",
+      "signature": "theorem stub_fails_A1Rich : \u00ac A1Rich physproofSystem := fun h => stub_not_nonDegenerate h.2 /-! ## The BF substrate satisfies both non-degeneracy conjuncts -/ /",
+      "hash": "170c28facb4482d5"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::probeInput": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 235,
+      "name": "probeInput",
+      "kind": "def",
+      "signature": "def probeInput : List UInt8 := encodeUnary [0, 2] /",
+      "hash": "2b376c9210b9eedf"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::gapOutput_nonconstant": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 239,
+      "name": "gapOutput_nonconstant",
+      "kind": "theorem",
+      "signature": "theorem gapOutput_nonconstant : gapOutput [0, 2] \u2260 gapOutput [0] := by decide /",
+      "hash": "e6dbee8f692c658a"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::bfInterp_empty_probe": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 246,
+      "name": "bfInterp_empty_probe",
+      "kind": "theorem",
+      "signature": "theorem bfInterp_empty_probe : bfInterp [] probeInput = [] := by native_decide /",
+      "hash": "1b09989b86d001a2"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::bfInterp_gapCode_probe": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 250,
+      "name": "bfInterp_gapCode_probe",
+      "kind": "theorem",
+      "signature": "theorem bfInterp_gapCode_probe : bfInterp gapCode probeInput = [1] := by have h",
+      "hash": "2bed06a228797268"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::bfInterp_two_distinct_codes": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 259,
+      "name": "bfInterp_two_distinct_codes",
+      "kind": "theorem",
+      "signature": "theorem bfInterp_two_distinct_codes : bfInterp gapCode probeInput \u2260 bfInterp [] probeInput",
+      "hash": "a157b0ed62a4370b"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::bfSubstrate": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 269,
+      "name": "bfSubstrate",
+      "kind": "def",
+      "signature": "def bfSubstrate : PhysicalSystem where state",
+      "hash": "acd03b41e85e8aa3"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::bfAlphabet": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 276,
+      "name": "bfAlphabet",
+      "kind": "def",
+      "signature": "def bfAlphabet : DiscreteAlphabet where sym",
+      "hash": "de53fb3d1d79b32a"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::bfAlphabetizer": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 283,
+      "name": "bfAlphabetizer",
+      "kind": "def",
+      "signature": "def bfAlphabetizer : Alphabetizer bfSubstrate bfAlphabet where interp",
+      "hash": "e07d9cc779ed7a9f"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::bfAlphabetizer_closure": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 291,
+      "name": "bfAlphabetizer_closure",
+      "kind": "theorem",
+      "signature": "theorem bfAlphabetizer_closure : \u2203 code : List UInt8, \u2200 spec : FiniteSpectrum, bfAlphabetizer.interp code (bfAlphabetizer.enc spec) = bfAlphabetizer.f spec",
+      "hash": "1452e922a9cacb66"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::srtDiagonal": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 301,
+      "name": "srtDiagonal",
+      "kind": "def",
+      "signature": "def srtDiagonal (c : List UInt8) : List UInt8 := if bfInterp c probeInput = [] then gapCode else [] /",
+      "hash": "316e07c6d1e02990"
+    },
+    "PhysProof/Foundations/Awareness/RichWitness.lean::bf_unrestrictedSRT_false": {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 316,
+      "name": "bf_unrestrictedSRT_false",
+      "kind": "theorem",
+      "signature": "theorem bf_unrestrictedSRT_false : \u00ac \u2200 F : List UInt8 \u2192 List UInt8, \u2203 c : List UInt8, \u2200 input : List UInt8, bfInterp c input = bfInterp (F c) input",
+      "hash": "8c482a52f818d662"
     },
     "PhysProof/Foundations/Awareness/Separation.lean::DecoratedSystem": {
       "file": "PhysProof/Foundations/Awareness/Separation.lean",
@@ -12528,6 +13112,150 @@
       "kind": "def",
       "signature": "def sunPermanentGaps : List String := [ \"sun_alphabetization_closure_open\"",
       "hash": "531dcd056382598f"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::kB_J_per_K": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 111,
+      "name": "kB_J_per_K",
+      "kind": "def",
+      "signature": "def kB_J_per_K : \u211a := 1380649 / 10 ^ 29 /",
+      "hash": "0e475f55849df6bd"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::ln2_lb": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 115,
+      "name": "ln2_lb",
+      "kind": "def",
+      "signature": "def ln2_lb : \u211a := 6931471803 / 10 ^ 10 /",
+      "hash": "1a1121a5a258aada"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::ln2_ub": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 120,
+      "name": "ln2_ub",
+      "kind": "def",
+      "signature": "def ln2_ub : \u211a := 6931471808 / 10 ^ 10 /",
+      "hash": "8a230fc6b5b78b04"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::ln2_lb_lt_log_two": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 123,
+      "name": "ln2_lb_lt_log_two",
+      "kind": "theorem",
+      "signature": "theorem ln2_lb_lt_log_two : ((ln2_lb : \u211a) : \u211d) < Real.log 2 := by have h",
+      "hash": "42d47af84f8ee10b"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::log_two_lt_ln2_ub": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 129,
+      "name": "log_two_lt_ln2_ub",
+      "kind": "theorem",
+      "signature": "theorem log_two_lt_ln2_ub : Real.log 2 < ((ln2_ub : \u211a) : \u211d) := by have h",
+      "hash": "2d19c7b6eb37d4fe"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::bekensteinCoef_lb_bits_per_kg_m": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 141,
+      "name": "bekensteinCoef_lb_bits_per_kg_m",
+      "kind": "def",
+      "signature": "def bekensteinCoef_lb_bits_per_kg_m : \u211a := 25 * 10 ^ 42 /-! ## The thermodynamic dossier (side-structure \u2014 `PhysicalSystem` untouched) -/ /",
+      "hash": "eb215463cb04f009"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::ThermoAccounting": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 156,
+      "name": "ThermoAccounting",
+      "kind": "structure",
+      "signature": "structure ThermoAccounting (P : PhysicalSystem) where /",
+      "hash": "43873de4e3eaee14"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::LandauerAccounted": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 180,
+      "name": "LandauerAccounted",
+      "kind": "def",
+      "signature": "def LandauerAccounted {P : PhysicalSystem} (T : ThermoAccounting P) : Prop := 0 < T.temperature_K \u2227 0 < T.erasuresPerStep \u2227 kB_J_per_K * T.temperature_K * ln2_ub \u2264 T.energyPerErasure_J /",
+      "hash": "8485e63569bb2529"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::WithinBekenstein": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 187,
+      "name": "WithinBekenstein",
+      "kind": "def",
+      "signature": "def WithinBekenstein {P : PhysicalSystem} (T : ThermoAccounting P) : Prop := 0 < T.radius_m \u2227 0 < T.mass_kg \u2227 T.storedBits \u2264 bekensteinCoef_lb_bits_per_kg_m * T.mass_kg * T.radius_m /",
+      "hash": "2e5a826787b71e37"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::A2Rich": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 192,
+      "name": "A2Rich",
+      "kind": "def",
+      "signature": "def A2Rich {P : PhysicalSystem} (T : ThermoAccounting P) : Prop := LandauerAccounted T \u2227 WithinBekenstein T /",
+      "hash": "27ffcd8c170e972a"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::LandauerAccounted.toGrounding": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 197,
+      "name": "LandauerAccounted.toGrounding",
+      "kind": "theorem",
+      "signature": "theorem LandauerAccounted.toGrounding {P : PhysicalSystem} {T : ThermoAccounting P} (h : LandauerAccounted T) : 0 < P.temperature",
+      "hash": "c60fc00b96f7de55"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::LandauerAccounted.real_bound": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 205,
+      "name": "LandauerAccounted.real_bound",
+      "kind": "theorem",
+      "signature": "theorem LandauerAccounted.real_bound {P : PhysicalSystem} {T : ThermoAccounting P} (h : LandauerAccounted T) : (kB_J_per_K : \u211d) * (T.temperature_K : \u211d) * Real.log 2 \u2264 (T.energyPerErasure_J : \u211d)",
+      "hash": "d5aac67476a2c742"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::bfThermo": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 231,
+      "name": "bfThermo",
+      "kind": "def",
+      "signature": "def bfThermo : ThermoAccounting bfSubstrate where temperature_K",
+      "hash": "dd55a8394d529e2f"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::bfThermo_landauer": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 242,
+      "name": "bfThermo_landauer",
+      "kind": "theorem",
+      "signature": "theorem bfThermo_landauer : LandauerAccounted bfThermo := by refine \u27e8by norm_num [bfThermo], by norm_num [bfThermo], ?_\u27e9 show kB_J_per_K * (295 : \u211a) * ln2_ub \u2264 1 / 10 ^ 15 norm_num [kB_J_per_K, ln2_ub] /",
+      "hash": "2f910fe6faf6ff28"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::bfThermo_bekenstein": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 249,
+      "name": "bfThermo_bekenstein",
+      "kind": "theorem",
+      "signature": "theorem bfThermo_bekenstein : WithinBekenstein bfThermo := by refine \u27e8by norm_num [bfThermo], by norm_num [bfThermo], ?_\u27e9 show (10 ^ 12 : \u211a) \u2264 bekensteinCoef_lb_bits_per_kg_m * 1 * (1 / 10) norm_num [bekensteinCoef_lb_bits_per_kg_m] /",
+      "hash": "ea78dd6b0a054b51"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::bfThermo_A2Rich": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 255,
+      "name": "bfThermo_A2Rich",
+      "kind": "theorem",
+      "signature": "theorem bfThermo_A2Rich : A2Rich bfThermo := \u27e8bfThermo_landauer, bfThermo_bekenstein\u27e9 /-! ## Falsifiability probe: the predicate has teeth -/ /",
+      "hash": "cf92b153a758a446"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::subLandauerAccounting": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 264,
+      "name": "subLandauerAccounting",
+      "kind": "def",
+      "signature": "def subLandauerAccounting : ThermoAccounting bfSubstrate where temperature_K",
+      "hash": "5cb9b5bff80eae78"
+    },
+    "PhysProof/Foundations/Awareness/Thermo.lean::subLandauer_fails": {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "line": 275,
+      "name": "subLandauer_fails",
+      "kind": "theorem",
+      "signature": "theorem subLandauer_fails : \u00ac LandauerAccounted subLandauerAccounting := by rintro \u27e8-, -, h\u27e9 rw [show subLandauerAccounting.energyPerErasure_J = 1 / 10 ^ 22 from rfl, show subLandauerAccounting.temperature_K = 295 from rfl] at h norm_num [kB_J_per_K, ln2_ub] at h",
+      "hash": "f3c46e0d5a6754d2"
     },
     "PhysProof/Foundations/CellularAutomata.lean::CellularAutomaton": {
       "file": "PhysProof/Foundations/CellularAutomata.lean",
@@ -16067,7 +16795,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::livingBiosphere_atoms": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 154,
+      "line": 176,
       "name": "livingBiosphere_atoms",
       "kind": "def",
       "signature": "def livingBiosphere_atoms : \u211a := 10 ^ 41 /",
@@ -16075,7 +16803,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaianEnvelope_atoms": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 158,
+      "line": 181,
       "name": "gaianEnvelope_atoms",
       "kind": "def",
       "signature": "def gaianEnvelope_atoms : \u211a := 10 ^ 47 /",
@@ -16083,31 +16811,39 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::wholeEarth_atoms": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 161,
+      "line": 186,
       "name": "wholeEarth_atoms",
       "kind": "def",
-      "signature": "def wholeEarth_atoms : \u211a := 13 * 10 ^ 49 /-! ## Cost of an atom-resolved real-time simulation -/ /",
-      "hash": "8bff6fc5065cb2f8"
+      "signature": "def wholeEarth_atoms : \u211a := 13 * 10 ^ 49 /",
+      "hash": "780e7cfa70355735"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaia_atom_ladder": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 191,
+      "name": "gaia_atom_ladder",
+      "kind": "theorem",
+      "signature": "theorem gaia_atom_ladder : livingBiosphere_atoms < gaianEnvelope_atoms \u2227 gaianEnvelope_atoms < wholeEarth_atoms",
+      "hash": "80e2c44a45c57c25"
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::opsPerAtomStep_classical": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 166,
+      "line": 201,
       "name": "opsPerAtomStep_classical",
       "kind": "def",
       "signature": "def opsPerAtomStep_classical : \u211a := 10 ^ 4 /",
       "hash": "cbd6ce49cf49262c"
     },
-    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::opsPerAtomStep_quantum": {
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::opsPerAtomStep_abInitio": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 169,
-      "name": "opsPerAtomStep_quantum",
+      "line": 208,
+      "name": "opsPerAtomStep_abInitio",
       "kind": "def",
-      "signature": "def opsPerAtomStep_quantum : \u211a := 10 ^ 7 /",
-      "hash": "44583c5c7b68911a"
+      "signature": "def opsPerAtomStep_abInitio : \u211a := 10 ^ 7 /",
+      "hash": "1b8b0e48ac2c4468"
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::stepsPerSec_realtime": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 173,
+      "line": 212,
       "name": "stepsPerSec_realtime",
       "kind": "def",
       "signature": "def stepsPerSec_realtime : \u211a := 10 ^ 15 /",
@@ -16115,23 +16851,63 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::opsPerAtomSec_classical": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 177,
+      "line": 216,
       "name": "opsPerAtomSec_classical",
       "kind": "def",
       "signature": "def opsPerAtomSec_classical : \u211a := opsPerAtomStep_classical * stepsPerSec_realtime /",
       "hash": "054e75dfb9753848"
     },
-    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::opsPerAtomSec_quantum": {
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::opsPerAtomSec_abInitio": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 181,
-      "name": "opsPerAtomSec_quantum",
+      "line": 220,
+      "name": "opsPerAtomSec_abInitio",
       "kind": "def",
-      "signature": "def opsPerAtomSec_quantum : \u211a := opsPerAtomStep_quantum * stepsPerSec_realtime /",
-      "hash": "8498de7bb592df2a"
+      "signature": "def opsPerAtomSec_abInitio : \u211a := opsPerAtomStep_abInitio * stepsPerSec_realtime /-! ## The cost-model catalogue (V4) The V3.2 cost model was a smuggled assumption; V4 makes it an explicit parameter. Verdict theorems are stated per instance, and the load-bearing results are the omnibus `light_insufficient_all_models` / `mass_sufficient_all_models` \u2014 the invariants that survive EVERY cell of the sink \u00d7 cost-model matrix. -/ /",
+      "hash": "53cb66bf36e4bca2"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::SimCostModel": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 232,
+      "name": "SimCostModel",
+      "kind": "structure",
+      "signature": "structure SimCostModel where /",
+      "hash": "6e44caa9c5ba54bf"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::classicalMD": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 241,
+      "name": "classicalMD",
+      "kind": "def",
+      "signature": "def classicalMD : SimCostModel := \u27e8\"classical MD (force fields), 1 fs real-time\", opsPerAtomStep_classical, stepsPerSec_realtime\u27e9 /",
+      "hash": "df3ccccd11809e00"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::abInitioDFT": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 247,
+      "name": "abInitioDFT",
+      "kind": "def",
+      "signature": "def abInitioDFT : SimCostModel := \u27e8\"ab-initio DFT (polynomial; NOT quantum-exact), 1 fs real-time\", opsPerAtomStep_abInitio, stepsPerSec_realtime\u27e9 /",
+      "hash": "8a87c1dec74dda8c"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::SimCostModel.cost": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 252,
+      "name": "SimCostModel.cost",
+      "kind": "def",
+      "signature": "def SimCostModel.cost (m : SimCostModel) (atoms : \u211a) : \u211a := atoms * m.opsPerAtomStep * m.stepsPerSec /",
+      "hash": "934a872904eb9390"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::selfModelCompression": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 263,
+      "name": "selfModelCompression",
+      "kind": "def",
+      "signature": "def selfModelCompression : \u211a := 1 /",
+      "hash": "8b980acf4b590c15"
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::technosphere_ops_per_s": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 185,
+      "line": 267,
       "name": "technosphere_ops_per_s",
       "kind": "def",
       "signature": "def technosphere_ops_per_s : \u211a := 10 ^ 22 /-! ## The simulation-regime structure (the three-axis budget law) -/ /",
@@ -16139,7 +16915,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::SimRegime": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 192,
+      "line": 274,
       "name": "SimRegime",
       "kind": "structure",
       "signature": "structure SimRegime where /",
@@ -16147,7 +16923,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::SimRegime.computeCost": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 201,
+      "line": 283,
       "name": "SimRegime.computeCost",
       "kind": "def",
       "signature": "def SimRegime.computeCost (r : SimRegime) : \u211a := r.atoms * r.opsPerAtomStep * r.stepsPerSec /",
@@ -16155,7 +16931,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::SimRegime.feasibleWith": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 205,
+      "line": 287,
       "name": "SimRegime.feasibleWith",
       "kind": "def",
       "signature": "def SimRegime.feasibleWith (r : SimRegime) (R : \u211a) : Prop := r.computeCost \u2264 R /",
@@ -16163,23 +16939,23 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaiaRealtimeClassical": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 208,
+      "line": 290,
       "name": "gaiaRealtimeClassical",
       "kind": "def",
       "signature": "def gaiaRealtimeClassical : SimRegime where atoms",
       "hash": "123f8713ac874430"
     },
-    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaiaRealtimeQuantum": {
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaiaRealtimeAbInitio": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 215,
-      "name": "gaiaRealtimeQuantum",
+      "line": 299,
+      "name": "gaiaRealtimeAbInitio",
       "kind": "def",
-      "signature": "def gaiaRealtimeQuantum : SimRegime where atoms",
-      "hash": "3107b164f93d758c"
+      "signature": "def gaiaRealtimeAbInitio : SimRegime where atoms",
+      "hash": "8eaae6a60ddd591a"
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::biosphereRealtimeClassical": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 221,
+      "line": 305,
       "name": "biosphereRealtimeClassical",
       "kind": "def",
       "signature": "def biosphereRealtimeClassical : SimRegime where atoms",
@@ -16187,7 +16963,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::computeForRealtimeClassical": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 229,
+      "line": 313,
       "name": "computeForRealtimeClassical",
       "kind": "def",
       "signature": "def computeForRealtimeClassical (N : \u211a) : \u211a := N * opsPerAtomSec_classical /",
@@ -16195,7 +16971,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::maxAtomsRealtimeClassical": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 232,
+      "line": 316,
       "name": "maxAtomsRealtimeClassical",
       "kind": "def",
       "signature": "def maxAtomsRealtimeClassical (R : \u211a) : \u211a := R / opsPerAtomSec_classical /-! ## The honest frontier \u2014 the Sun's radiated budget is insufficient -/ /",
@@ -16203,7 +16979,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::sun_radiated_below_biosphere_realtime": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 239,
+      "line": 323,
       "name": "sun_radiated_below_biosphere_realtime",
       "kind": "theorem",
       "signature": "theorem sun_radiated_below_biosphere_realtime : sunLandauerRate_coldSink_ops_per_s < biosphereRealtimeClassical.computeCost",
@@ -16211,7 +16987,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::sun_radiated_below_wholeEarth_realtime": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 248,
+      "line": 332,
       "name": "sun_radiated_below_wholeEarth_realtime",
       "kind": "theorem",
       "signature": "theorem sun_radiated_below_wholeEarth_realtime : sunLandauerRate_coldSink_ops_per_s < gaiaRealtimeClassical.computeCost",
@@ -16219,39 +16995,39 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::sun_restEnergy_suffices_wholeEarth_realtime": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 259,
+      "line": 343,
       "name": "sun_restEnergy_suffices_wholeEarth_realtime",
       "kind": "theorem",
       "signature": "theorem sun_restEnergy_suffices_wholeEarth_realtime : gaiaRealtimeClassical.computeCost < sunLloydRestEnergyCeiling_ops_per_s",
       "hash": "32fc9e4451e44a2c"
     },
-    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::sun_restEnergy_suffices_wholeEarth_quantum": {
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::sun_restEnergy_suffices_wholeEarth_abInitio": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 269,
-      "name": "sun_restEnergy_suffices_wholeEarth_quantum",
+      "line": 353,
+      "name": "sun_restEnergy_suffices_wholeEarth_abInitio",
       "kind": "theorem",
-      "signature": "theorem sun_restEnergy_suffices_wholeEarth_quantum : gaiaRealtimeQuantum.computeCost < sunLloydRestEnergyCeiling_ops_per_s",
-      "hash": "7bac6db2daafd483"
+      "signature": "theorem sun_restEnergy_suffices_wholeEarth_abInitio : gaiaRealtimeAbInitio.computeCost < sunLloydRestEnergyCeiling_ops_per_s",
+      "hash": "b12ce83d5e0118be"
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::engulf_gaia_requires_restEnergy": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 278,
+      "line": 363,
       "name": "engulf_gaia_requires_restEnergy",
       "kind": "theorem",
-      "signature": "theorem engulf_gaia_requires_restEnergy : \u00ac gaiaRealtimeQuantum.feasibleWith sunLandauerRate_coldSink_ops_per_s \u2227 gaiaRealtimeQuantum.feasibleWith sunLloydRestEnergyCeiling_ops_per_s",
-      "hash": "a330b98645a449e4"
+      "signature": "theorem engulf_gaia_requires_restEnergy : \u00ac gaiaRealtimeAbInitio.feasibleWith sunLandauerRate_coldSink_ops_per_s \u2227 gaiaRealtimeAbInitio.feasibleWith sunLloydRestEnergyCeiling_ops_per_s",
+      "hash": "dcb45f2e6d8c4164"
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::one_sun_atom_capacity": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 296,
+      "line": 384,
       "name": "one_sun_atom_capacity",
       "kind": "theorem",
-      "signature": "theorem one_sun_atom_capacity : 10 ^ 30 \u2264 maxAtomsRealtimeClassical sunLandauerRate_coldSink_ops_per_s \u2227 maxAtomsRealtimeClassical sunLandauerRate_coldSink_ops_per_s < livingBiosphere_atoms",
-      "hash": "f37564e3e2d23612"
+      "signature": "theorem one_sun_atom_capacity : (10 ^ 30 \u2264 maxAtomsRealtimeClassical sunLandauerRate_coldSink_ops_per_s \u2227 maxAtomsRealtimeClassical sunLandauerRate_coldSink_ops_per_s \u2264 2 * 10 ^ 30) \u2227 maxAtomsRealtimeClassical sunLandauerRate_coldSink_ops_per_s < livingBiosphere_atoms",
+      "hash": "47671c72dd419388"
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::biosphere_realtime_sun_deficit": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 312,
+      "line": 398,
       "name": "biosphere_realtime_sun_deficit",
       "kind": "theorem",
       "signature": "theorem biosphere_realtime_sun_deficit : 10 ^ 10 * sunLandauerRate_coldSink_ops_per_s < biosphereRealtimeClassical.computeCost \u2227 biosphereRealtimeClassical.computeCost < 10 ^ 11 * sunLandauerRate_coldSink_ops_per_s",
@@ -16259,7 +17035,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::technosphere_coverage_negligible": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 326,
+      "line": 412,
       "name": "technosphere_coverage_negligible",
       "kind": "theorem",
       "signature": "theorem technosphere_coverage_negligible : 10 ^ 46 * maxAtomsRealtimeClassical technosphere_ops_per_s < wholeEarth_atoms",
@@ -16267,7 +17043,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::lloyd_budget_engulfs_gaia": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 335,
+      "line": 421,
       "name": "lloyd_budget_engulfs_gaia",
       "kind": "theorem",
       "signature": "theorem lloyd_budget_engulfs_gaia : wholeEarth_atoms \u2264 maxAtomsRealtimeClassical sunLloydRestEnergyCeiling_ops_per_s",
@@ -16275,7 +17051,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::observablesPerAtom": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 347,
+      "line": 433,
       "name": "observablesPerAtom",
       "kind": "def",
       "signature": "def observablesPerAtom : \u211a := 6 /",
@@ -16283,7 +17059,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::wholeEarth_validated_observables": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 351,
+      "line": 437,
       "name": "wholeEarth_validated_observables",
       "kind": "def",
       "signature": "def wholeEarth_validated_observables : \u211a := observablesPerAtom * wholeEarth_atoms",
@@ -16291,7 +17067,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::wholeEarth_observable_count": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 353,
+      "line": 439,
       "name": "wholeEarth_observable_count",
       "kind": "theorem",
       "signature": "theorem wholeEarth_observable_count : wholeEarth_validated_observables = 78 * 10 ^ 49",
@@ -16299,7 +17075,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::ultimateLaptop_ops_per_kg": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 378,
+      "line": 464,
       "name": "ultimateLaptop_ops_per_kg",
       "kind": "def",
       "signature": "def ultimateLaptop_ops_per_kg : \u211a := 54258 * 10 ^ 46 /",
@@ -16307,7 +17083,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::computroniumMass_kg": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 382,
+      "line": 468,
       "name": "computroniumMass_kg",
       "kind": "def",
       "signature": "def computroniumMass_kg (R : \u211a) : \u211a := R / ultimateLaptop_ops_per_kg /",
@@ -16315,7 +17091,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::asteroidBeltMass_kg": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 385,
+      "line": 478,
       "name": "asteroidBeltMass_kg",
       "kind": "def",
       "signature": "def asteroidBeltMass_kg : \u211a := 3 * 10 ^ 21 /",
@@ -16323,7 +17099,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::mercuryMass_kg": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 387,
+      "line": 480,
       "name": "mercuryMass_kg",
       "kind": "def",
       "signature": "def mercuryMass_kg : \u211a := 33 * 10 ^ 22 /",
@@ -16331,7 +17107,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::earthMass_kg": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 389,
+      "line": 482,
       "name": "earthMass_kg",
       "kind": "def",
       "signature": "def earthMass_kg : \u211a := 597 * 10 ^ 22 /",
@@ -16339,7 +17115,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::dysonSwarmArea_m2": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 393,
+      "line": 486,
       "name": "dysonSwarmArea_m2",
       "kind": "def",
       "signature": "def dysonSwarmArea_m2 : \u211a := 281 * 10 ^ 21 /",
@@ -16347,63 +17123,87 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::collectorArealDensity_kg_per_m2": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 397,
+      "line": 493,
       "name": "collectorArealDensity_kg_per_m2",
       "kind": "def",
       "signature": "def collectorArealDensity_kg_per_m2 : \u211a := 1 /",
       "hash": "38c3b9310cee8f4e"
     },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::dysonSwarmMass_at": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 496,
+      "name": "dysonSwarmMass_at",
+      "kind": "def",
+      "signature": "def dysonSwarmMass_at (d : \u211a) : \u211a := dysonSwarmArea_m2 * d /",
+      "hash": "4b8741ed9a25a6be"
+    },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::dysonSwarmMass_kg": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 400,
+      "line": 499,
       "name": "dysonSwarmMass_kg",
       "kind": "def",
       "signature": "def dysonSwarmMass_kg : \u211a := dysonSwarmArea_m2 * collectorArealDensity_kg_per_m2 /",
       "hash": "ccb51a145106940a"
     },
-    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::dyson_swarm_below_mercury": {
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::dyson_swarm_mercury_flip_point": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 405,
-      "name": "dyson_swarm_below_mercury",
+      "line": 506,
+      "name": "dyson_swarm_mercury_flip_point",
       "kind": "theorem",
-      "signature": "theorem dyson_swarm_below_mercury : dysonSwarmMass_kg < mercuryMass_kg",
-      "hash": "c1de1e1a15826507"
+      "signature": "theorem dyson_swarm_mercury_flip_point : (\u2200 d : \u211a, 0 \u2264 d \u2192 d \u2264 117 / 100 \u2192 dysonSwarmMass_at d < mercuryMass_kg) \u2227 (\u2200 d : \u211a, 12 / 10 \u2264 d \u2192 mercuryMass_kg < dysonSwarmMass_at d)",
+      "hash": "0b9926c38bed6487"
     },
-    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaia_quantum_computronium_bracket": {
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::dyson_swarm_below_mercury_at_statite_density": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 414,
-      "name": "gaia_quantum_computronium_bracket",
+      "line": 519,
+      "name": "dyson_swarm_below_mercury_at_statite_density",
       "kind": "theorem",
-      "signature": "theorem gaia_quantum_computronium_bracket : 10 ^ 21 \u2264 computroniumMass_kg gaiaRealtimeQuantum.computeCost \u2227 computroniumMass_kg gaiaRealtimeQuantum.computeCost < 10 ^ 22",
-      "hash": "da0397ebdabb59d0"
+      "signature": "theorem dyson_swarm_below_mercury_at_statite_density : 100 * dysonSwarmMass_at (1 / 100) < mercuryMass_kg",
+      "hash": "04efd7c5bfa340ba"
     },
-    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaia_computronium_below_asteroid_belt": {
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaia_abInitio_computronium_bracket": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 425,
-      "name": "gaia_computronium_below_asteroid_belt",
+      "line": 528,
+      "name": "gaia_abInitio_computronium_bracket",
       "kind": "theorem",
-      "signature": "theorem gaia_computronium_below_asteroid_belt : computroniumMass_kg gaiaRealtimeQuantum.computeCost < asteroidBeltMass_kg",
-      "hash": "69bf7deae40972ed"
+      "signature": "theorem gaia_abInitio_computronium_bracket : 10 ^ 21 \u2264 computroniumMass_kg gaiaRealtimeAbInitio.computeCost \u2227 computroniumMass_kg gaiaRealtimeAbInitio.computeCost < 10 ^ 22",
+      "hash": "80b7b4bc0c2e8f42"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::computronium_near_belt_scale": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 542,
+      "name": "computronium_near_belt_scale",
+      "kind": "theorem",
+      "signature": "theorem computronium_near_belt_scale : asteroidBeltMass_kg / 2 < computroniumMass_kg gaiaRealtimeAbInitio.computeCost \u2227 computroniumMass_kg gaiaRealtimeAbInitio.computeCost < 2 * asteroidBeltMass_kg",
+      "hash": "11302a6f885b9c42"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::computronium_below_earth_mass": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 553,
+      "name": "computronium_below_earth_mass",
+      "kind": "theorem",
+      "signature": "theorem computronium_below_earth_mass : 10 ^ 3 * computroniumMass_kg gaiaRealtimeAbInitio.computeCost < earthMass_kg",
+      "hash": "a3783628e9a88964"
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::material_program_is_planetary": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 436,
+      "line": 565,
       "name": "material_program_is_planetary",
       "kind": "theorem",
-      "signature": "theorem material_program_is_planetary : dysonSwarmMass_kg < earthMass_kg \u2227 computroniumMass_kg gaiaRealtimeQuantum.computeCost < earthMass_kg \u2227 10 ^ 8 * computroniumMass_kg gaiaRealtimeQuantum.computeCost < solarMass_kg",
-      "hash": "56cc48bffd52111a"
+      "signature": "theorem material_program_is_planetary : dysonSwarmMass_kg < earthMass_kg \u2227 computroniumMass_kg gaiaRealtimeAbInitio.computeCost < earthMass_kg \u2227 10 ^ 8 * computroniumMass_kg gaiaRealtimeAbInitio.computeCost < solarMass_kg",
+      "hash": "36b342af1d2f9916"
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaia_material_budget": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 458,
+      "line": 588,
       "name": "gaia_material_budget",
       "kind": "theorem",
-      "signature": "theorem gaia_material_budget : dysonSwarmMass_kg < mercuryMass_kg \u2227 computroniumMass_kg gaiaRealtimeQuantum.computeCost < asteroidBeltMass_kg \u2227 10 ^ 8 * computroniumMass_kg gaiaRealtimeQuantum.computeCost < solarMass_kg",
-      "hash": "72c561215bbcf036"
+      "signature": "theorem gaia_material_budget : (\u2200 d : \u211a, 0 \u2264 d \u2192 d \u2264 117 / 100 \u2192 dysonSwarmMass_at d < mercuryMass_kg) \u2227 computroniumMass_kg gaiaRealtimeAbInitio.computeCost < earthMass_kg \u2227 10 ^ 8 * computroniumMass_kg gaiaRealtimeAbInitio.computeCost < solarMass_kg",
+      "hash": "93123d048abfc538"
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::speedOfLight_m_per_s": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 484,
+      "line": 620,
       "name": "speedOfLight_m_per_s",
       "kind": "def",
       "signature": "def speedOfLight_m_per_s : \u211a := 2998 * 10 ^ 5 /",
@@ -16411,7 +17211,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::oneAU_m": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 486,
+      "line": 622,
       "name": "oneAU_m",
       "kind": "def",
       "signature": "def oneAU_m : \u211a := 1496 * 10 ^ 8 /",
@@ -16419,7 +17219,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::sunRemainingLifetime_s": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 488,
+      "line": 624,
       "name": "sunRemainingLifetime_s",
       "kind": "def",
       "signature": "def sunRemainingLifetime_s : \u211a := 16 * 10 ^ 16 /",
@@ -16427,7 +17227,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::lightCrossingTime_s": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 491,
+      "line": 627,
       "name": "lightCrossingTime_s",
       "kind": "def",
       "signature": "def lightCrossingTime_s (R : \u211a) : \u211a := R / speedOfLight_m_per_s /",
@@ -16435,7 +17235,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::maxGlobalUpdateRate_per_s": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 493,
+      "line": 629,
       "name": "maxGlobalUpdateRate_per_s",
       "kind": "def",
       "signature": "def maxGlobalUpdateRate_per_s (R : \u211a) : \u211a := speedOfLight_m_per_s / R /",
@@ -16443,23 +17243,47 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::lifetimeOps": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 495,
+      "line": 631,
       "name": "lifetimeOps",
       "kind": "def",
-      "signature": "def lifetimeOps (rate : \u211a) : \u211a := rate * sunRemainingLifetime_s /-! ### (1) Reversibility -/ /",
-      "hash": "36ba07df5b4bbd23"
+      "signature": "def lifetimeOps (rate : \u211a) : \u211a := rate * sunRemainingLifetime_s /-! ### (1) The stock/flow decomposition (V4 \u2014 replaces `reversibility_headroom`) -/ /",
+      "hash": "d6fbf8463bdc5093"
     },
-    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::reversibility_headroom": {
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::massEnergyToRadiatedTime_s": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 504,
-      "name": "reversibility_headroom",
+      "line": 639,
+      "name": "massEnergyToRadiatedTime_s",
+      "kind": "def",
+      "signature": "def massEnergyToRadiatedTime_s : PhysicalBracket := \u27e846 * 10 ^ 19, 47 * 10 ^ 19, \"M\u2609c\u00b2/L\u2609 from IAU 2015 M\u2609 and L\u2609, c exact (SI)\", by norm_num\u27e9 /",
+      "hash": "83388b7bea1f14aa"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::reversibilityTempFactor_CMB_per_s": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 646,
+      "name": "reversibilityTempFactor_CMB_per_s",
+      "kind": "def",
+      "signature": "def reversibilityTempFactor_CMB_per_s : PhysicalBracket := \u27e810 ^ 11, 2 * 10 ^ 11, \"2 k_B T_CMB ln2 / (\u03c0 \u210f); Margolus & Levitin 1998, Landauer 1961, Fixsen 2009 T_CMB\", by norm_num\u27e9 /",
+      "hash": "7adaf83dc5a87ed4"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::lloyd_over_coldSink_decomposition": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 660,
+      "name": "lloyd_over_coldSink_decomposition",
       "kind": "theorem",
-      "signature": "theorem reversibility_headroom : 10 ^ 30 * sunLandauerRate_coldSink_ops_per_s < sunLloydRestEnergyCeiling_ops_per_s",
-      "hash": "eae3d27641a8b6df"
+      "signature": "theorem lloyd_over_coldSink_decomposition : massEnergyToRadiatedTime_s.lo * reversibilityTempFactor_CMB_per_s.lo * sunLandauerRate_coldSink_ops_per_s \u2264 sunLloydRestEnergyCeiling_ops_per_s \u2227 sunLloydRestEnergyCeiling_ops_per_s \u2264 massEnergyToRadiatedTime_s.hi * reversibilityTempFactor_CMB_per_s.hi * sunLandauerRate_coldSink_ops_per_s",
+      "hash": "36500cb886c66e79"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::reversibility_is_the_smaller_factor": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 675,
+      "name": "reversibility_is_the_smaller_factor",
+      "kind": "theorem",
+      "signature": "theorem reversibility_is_the_smaller_factor : reversibilityTempFactor_CMB_per_s.hi < 10 ^ 12 \u2227 10 ^ 20 < massEnergyToRadiatedTime_s.hi",
+      "hash": "40b420ece58b091c"
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::sun_light_crossing_bracket": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 513,
+      "line": 686,
       "name": "sun_light_crossing_bracket",
       "kind": "theorem",
       "signature": "theorem sun_light_crossing_bracket : 2 \u2264 lightCrossingTime_s solarRadius_m \u2227 lightCrossingTime_s solarRadius_m \u2264 3",
@@ -16467,7 +17291,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::dyson_swarm_latency_exceeds_900s": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 522,
+      "line": 695,
       "name": "dyson_swarm_latency_exceeds_900s",
       "kind": "theorem",
       "signature": "theorem dyson_swarm_latency_exceeds_900s : 900 < lightCrossingTime_s (2 * oneAU_m)",
@@ -16475,7 +17299,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::swarm_no_subsecond_global_thought": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 530,
+      "line": 703,
       "name": "swarm_no_subsecond_global_thought",
       "kind": "theorem",
       "signature": "theorem swarm_no_subsecond_global_thought : maxGlobalUpdateRate_per_s oneAU_m < 1",
@@ -16483,27 +17307,59 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::radiated_lifetime_below_one_second_of_gaia": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 542,
+      "line": 715,
       "name": "radiated_lifetime_below_one_second_of_gaia",
       "kind": "theorem",
-      "signature": "theorem radiated_lifetime_below_one_second_of_gaia : lifetimeOps sunLandauerRate_coldSink_ops_per_s < gaiaRealtimeQuantum.computeCost",
-      "hash": "86855f9ffae2b4e1"
+      "signature": "theorem radiated_lifetime_below_one_second_of_gaia : lifetimeOps sunLandauerRate_coldSink_ops_per_s < gaiaRealtimeAbInitio.computeCost",
+      "hash": "4075a5198e2f6515"
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::the_other_three_budgets": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 553,
+      "line": 728,
       "name": "the_other_three_budgets",
       "kind": "theorem",
-      "signature": "theorem the_other_three_budgets : 10 ^ 30 * sunLandauerRate_coldSink_ops_per_s < sunLloydRestEnergyCeiling_ops_per_s \u2227 maxGlobalUpdateRate_per_s oneAU_m < 1 \u2227 lifetimeOps sunLandauerRate_coldSink_ops_per_s < gaiaRealtimeQuantum.computeCost",
-      "hash": "5867107267e451e8"
+      "signature": "theorem the_other_three_budgets : (massEnergyToRadiatedTime_s.lo * reversibilityTempFactor_CMB_per_s.lo * sunLandauerRate_coldSink_ops_per_s \u2264 sunLloydRestEnergyCeiling_ops_per_s) \u2227 maxGlobalUpdateRate_per_s oneAU_m < 1 \u2227 lifetimeOps sunLandauerRate_coldSink_ops_per_s < gaiaRealtimeAbInitio.computeCost",
+      "hash": "58f8e514dd5756c2"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::light_insufficient_all_models": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 747,
+      "name": "light_insufficient_all_models",
+      "kind": "theorem",
+      "signature": "theorem light_insufficient_all_models : sunLandauerRate_coldSink_ops_per_s < classicalMD.cost livingBiosphere_atoms \u2227 sunLandauerRate_coldSink_ops_per_s < abInitioDFT.cost livingBiosphere_atoms \u2227 sunLandauerRate_ops_per_s < classicalMD.cost livingBiosphere_atoms \u2227 sunLandauerRate_ops_per_s < abInitioDFT.cost livingBiosphere_atoms",
+      "hash": "9aa4ce464caf641e"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::mass_sufficient_all_models": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 762,
+      "name": "mass_sufficient_all_models",
+      "kind": "theorem",
+      "signature": "theorem mass_sufficient_all_models :",
+      "hash": "1ae46c9fcd5fc554"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::quantum_exact_cost_open": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 794,
+      "name": "quantum_exact_cost_open",
+      "kind": "theorem",
+      "signature": "theorem quantum_exact_cost_open : \u2203 m : SimCostModel, m.name \u2260 classicalMD.name \u2227 m.name \u2260 abInitioDFT.name",
+      "hash": "1c34d026d424b6bc"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::a1_selfmodel_regress_unpriced_open": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 816,
+      "name": "a1_selfmodel_regress_unpriced_open",
+      "kind": "theorem",
+      "signature": "theorem a1_selfmodel_regress_unpriced_open : \u2203 compression : \u211a, 1 < compression",
+      "hash": "81d9b68bf11d5bde"
     },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::gaia_awareness_budget": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 567,
+      "line": 832,
       "name": "gaia_awareness_budget",
       "kind": "theorem",
-      "signature": "theorem gaia_awareness_budget : sunLandauerRate_coldSink_ops_per_s < biosphereRealtimeClassical.computeCost \u2227 gaiaRealtimeQuantum.computeCost < sunLloydRestEnergyCeiling_ops_per_s \u2227 wholeEarth_atoms \u2264 maxAtomsRealtimeClassical sunLloydRestEnergyCeiling_ops_per_s",
-      "hash": "636e1f567d6cd7dc"
+      "signature": "theorem gaia_awareness_budget : sunLandauerRate_coldSink_ops_per_s < biosphereRealtimeClassical.computeCost \u2227 gaiaRealtimeAbInitio.computeCost < sunLloydRestEnergyCeiling_ops_per_s \u2227 wholeEarth_atoms \u2264 maxAtomsRealtimeClassical sunLloydRestEnergyCeiling_ops_per_s",
+      "hash": "52b7323b909fda7a"
     },
     "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean::margolus_levitin_action_lower_bound": {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
@@ -16582,12 +17438,108 @@
       "line": 207,
       "name": "solarMass_kg",
       "kind": "def",
-      "signature": "def solarMass_kg : \u211a := 1989 * 10 ^ 27 /-! ## Derived capacity ceilings (central rationals, Lloyd-scheme truncations) -/ /",
-      "hash": "af54cd9d578dd550"
+      "signature": "def solarMass_kg : \u211a := 1989 * 10 ^ 27 /",
+      "hash": "088d318af22d7c75"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sunRestEnergy_J": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 213,
+      "name": "sunRestEnergy_J",
+      "kind": "def",
+      "signature": "def sunRestEnergy_J : \u211a := 1788 * 10 ^ 44 /-! ## Source-tagged rational brackets (V4 provenance discipline) Every V4 constant that is an estimate rather than a defined value carries a `PhysicalBracket`: a rational interval plus an un-droppable source string. Bracket direction is always chosen AGAINST the claim that consumes it. -/ /",
+      "hash": "90f162e9f51304d6"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::PhysicalBracket": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 224,
+      "name": "PhysicalBracket",
+      "kind": "structure",
+      "signature": "structure PhysicalBracket where /",
+      "hash": "39067ce81f31f580"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::mem": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 237,
+      "name": "mem",
+      "kind": "def",
+      "signature": "def mem (c : PhysicalBracket) (q : \u211a) : Prop := c.lo \u2264 q \u2227 q \u2264 c.hi /",
+      "hash": "651351e24d7e423e"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::toIcc": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 240,
+      "name": "toIcc",
+      "kind": "def",
+      "signature": "noncomputable def toIcc (c : PhysicalBracket) : Set \u211d := Set.Icc (c.lo : \u211d) (c.hi : \u211d)",
+      "hash": "083f51b7ffa76ded"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sinkTemperature_photosphere": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 245,
+      "name": "sinkTemperature_photosphere",
+      "kind": "def",
+      "signature": "def sinkTemperature_photosphere : PhysicalBracket := \u27e85772, 5772, \"IAU 2015 Res B3 nominal solar effective temperature\", by norm_num\u27e9 /",
+      "hash": "fb8297f8905ad4a1"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sinkTemperature_CMB": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 254,
+      "name": "sinkTemperature_CMB",
+      "kind": "def",
+      "signature": "def sinkTemperature_CMB : PhysicalBracket := \u27e82725 / 1000, 2726 / 1000, \"Fixsen 2009, ApJ 707:916 \u2014 T_CMB = 2.7255 \u00b1 0.0006 K\", by norm_num\u27e9 /-! ## Typed budgets: power (flow) vs energy (stock) \u2014 V4 The V3.2 `reversibility_headroom` error compared a per-second radiated-power ceiling to a total-rest-energy ceiling as if they differed only by reversibility. V4 types the two resources differently: a `PowerBudget` (W, a flow) and an `EnergyBudget` (J, a stock), bridged ONLY by an explicit time horiz",
+      "hash": "1a35e30fb3a31d7f"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::PowerBudget": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 268,
+      "name": "PowerBudget",
+      "kind": "structure",
+      "signature": "structure PowerBudget where /",
+      "hash": "1310a3583c54064c"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::EnergyBudget": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 276,
+      "name": "EnergyBudget",
+      "kind": "structure",
+      "signature": "structure EnergyBudget where /",
+      "hash": "5b569663493a3171"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::PowerBudget.overHorizon": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 286,
+      "name": "PowerBudget.overHorizon",
+      "kind": "def",
+      "signature": "def PowerBudget.overHorizon (p : PowerBudget) (t_s : \u211a) (ht : 0 < t_s) : EnergyBudget",
+      "hash": "0d0eacd43fb225e7"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sunRadiatedPower": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 291,
+      "name": "sunRadiatedPower",
+      "kind": "def",
+      "signature": "def sunRadiatedPower : PowerBudget := \u27e8solarLuminosity_W, by norm_num [solarLuminosity_W]\u27e9 /",
+      "hash": "3e35f542d48087d3"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sunRestEnergyStock": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 295,
+      "name": "sunRestEnergyStock",
+      "kind": "def",
+      "signature": "def sunRestEnergyStock : EnergyBudget := \u27e8sunRestEnergy_J, by norm_num [sunRestEnergy_J]\u27e9 /",
+      "hash": "dc79060ca488d075"
+    },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::restEnergy_is_radiated_over_1e20_seconds": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 305,
+      "name": "restEnergy_is_radiated_over_1e20_seconds",
+      "kind": "theorem",
+      "signature": "theorem restEnergy_is_radiated_over_1e20_seconds : (sunRadiatedPower.overHorizon (46 * 10 ^ 19) (by norm_num)).joules \u2264 sunRestEnergyStock.joules \u2227 sunRestEnergyStock.joules \u2264 (sunRadiatedPower.overHorizon (47 * 10 ^ 19) (by norm_num)).joules",
+      "hash": "de12e82ec67b4aba"
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sunLandauerRate_ops_per_s": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 214,
+      "line": 329,
       "name": "sunLandauerRate_ops_per_s",
       "kind": "def",
       "signature": "def sunLandauerRate_ops_per_s : \u211a := 69 * 10 ^ 44 /",
@@ -16595,15 +17547,23 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sunLandauerRate_coldSink_ops_per_s": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 219,
+      "line": 343,
       "name": "sunLandauerRate_coldSink_ops_per_s",
       "kind": "def",
       "signature": "def sunLandauerRate_coldSink_ops_per_s : \u211a := 15 * 10 ^ 48 /",
       "hash": "43a5eac9549f0b8c"
     },
+    "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sink_rate_ratio_bracket": {
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "line": 349,
+      "name": "sink_rate_ratio_bracket",
+      "kind": "theorem",
+      "signature": "theorem sink_rate_ratio_bracket : 2000 * sunLandauerRate_ops_per_s \u2264 sunLandauerRate_coldSink_ops_per_s \u2227 sunLandauerRate_coldSink_ops_per_s \u2264 2200 * sunLandauerRate_ops_per_s",
+      "hash": "631651bdcb1a94f1"
+    },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sunBekensteinCapacity_bits": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 223,
+      "line": 358,
       "name": "sunBekensteinCapacity_bits",
       "kind": "def",
       "signature": "def sunBekensteinCapacity_bits : \u211a := 36 * 10 ^ 81 /",
@@ -16611,7 +17571,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sunLloydRestEnergyCeiling_ops_per_s": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 228,
+      "line": 363,
       "name": "sunLloydRestEnergyCeiling_ops_per_s",
       "kind": "def",
       "signature": "def sunLloydRestEnergyCeiling_ops_per_s : \u211a := 108 * 10 ^ 79 /-! ## Biosphere comparison constants (upper brackets \u2014 conservative for us) -/ /",
@@ -16619,7 +17579,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::biosphereNeuronalRate_ops_per_s": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 235,
+      "line": 370,
       "name": "biosphereNeuronalRate_ops_per_s",
       "kind": "def",
       "signature": "def biosphereNeuronalRate_ops_per_s : \u211a := 10 ^ 26 /",
@@ -16627,7 +17587,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::biosphereInfo_bits": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 239,
+      "line": 374,
       "name": "biosphereInfo_bits",
       "kind": "def",
       "signature": "def biosphereInfo_bits : \u211a := 10 ^ 38 /-! ## The energy-to-surpass-the-biosphere figure -/ /",
@@ -16635,7 +17595,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::energyToSurpassBiosphere_W": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 246,
+      "line": 381,
       "name": "energyToSurpassBiosphere_W",
       "kind": "def",
       "signature": "def energyToSurpassBiosphere_W : \u211a := 55 * 10 ^ 5 /-! ## The solar compute substrate structure -/ /",
@@ -16643,7 +17603,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::SolarComputeSubstrate": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 255,
+      "line": 390,
       "name": "SolarComputeSubstrate",
       "kind": "structure",
       "signature": "structure SolarComputeSubstrate where /",
@@ -16651,7 +17611,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::theSun": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 274,
+      "line": 409,
       "name": "theSun",
       "kind": "def",
       "signature": "def theSun : SolarComputeSubstrate where mass_kg",
@@ -16659,7 +17619,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sun_landauer_rate_exceeds_biosphere": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 289,
+      "line": 424,
       "name": "sun_landauer_rate_exceeds_biosphere",
       "kind": "theorem",
       "signature": "theorem sun_landauer_rate_exceeds_biosphere : biosphereNeuronalRate_ops_per_s < sunLandauerRate_ops_per_s",
@@ -16667,7 +17627,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sun_bekenstein_capacity_exceeds_biosphere": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 296,
+      "line": 431,
       "name": "sun_bekenstein_capacity_exceeds_biosphere",
       "kind": "theorem",
       "signature": "theorem sun_bekenstein_capacity_exceeds_biosphere : biosphereInfo_bits < sunBekensteinCapacity_bits",
@@ -16675,7 +17635,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sun_coldSink_rate_exceeds_biosphere": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 303,
+      "line": 438,
       "name": "sun_coldSink_rate_exceeds_biosphere",
       "kind": "theorem",
       "signature": "theorem sun_coldSink_rate_exceeds_biosphere : biosphereNeuronalRate_ops_per_s < sunLandauerRate_coldSink_ops_per_s",
@@ -16683,7 +17643,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::coldSink_above_photospheric_rate": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 310,
+      "line": 445,
       "name": "coldSink_above_photospheric_rate",
       "kind": "theorem",
       "signature": "theorem coldSink_above_photospheric_rate : sunLandauerRate_ops_per_s < sunLandauerRate_coldSink_ops_per_s",
@@ -16691,7 +17651,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sun_landauer_margin_19_OOM": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 320,
+      "line": 455,
       "name": "sun_landauer_margin_19_OOM",
       "kind": "theorem",
       "signature": "theorem sun_landauer_margin_19_OOM : 10 ^ 19 * biosphereNeuronalRate_ops_per_s \u2264 sunLandauerRate_ops_per_s",
@@ -16699,7 +17659,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sun_coldSink_margin_23_OOM": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 326,
+      "line": 461,
       "name": "sun_coldSink_margin_23_OOM",
       "kind": "theorem",
       "signature": "theorem sun_coldSink_margin_23_OOM : 10 ^ 23 * biosphereNeuronalRate_ops_per_s \u2264 sunLandauerRate_coldSink_ops_per_s",
@@ -16707,7 +17667,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sun_bekenstein_margin_44_OOM": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 333,
+      "line": 468,
       "name": "sun_bekenstein_margin_44_OOM",
       "kind": "theorem",
       "signature": "theorem sun_bekenstein_margin_44_OOM : 10 ^ 44 * biosphereInfo_bits \u2264 sunBekensteinCapacity_bits",
@@ -16715,7 +17675,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::biosphere_surpass_energy_bound": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 345,
+      "line": 480,
       "name": "biosphere_surpass_energy_bound",
       "kind": "theorem",
       "signature": "theorem biosphere_surpass_energy_bound : 10 ^ 15 * energyToSurpassBiosphere_W < solarLuminosity_W",
@@ -16723,7 +17683,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::sun_landauer_below_lloyd_ceiling": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 357,
+      "line": 492,
       "name": "sun_landauer_below_lloyd_ceiling",
       "kind": "theorem",
       "signature": "theorem sun_landauer_below_lloyd_ceiling : sunLandauerRate_ops_per_s < sunLloydRestEnergyCeiling_ops_per_s",
@@ -16731,7 +17691,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::theSun_ceilings_positive": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 365,
+      "line": 500,
       "name": "theSun_ceilings_positive",
       "kind": "theorem",
       "signature": "theorem theSun_ceilings_positive : (0 : \u211a) < theSun.landauer_rate_ops_per_s \u2227 (0 : \u211a) < theSun.bekenstein_capacity_bits",
@@ -16739,7 +17699,7 @@
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean::solar_capacity_dwarfs_biosphere": {
       "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
-      "line": 378,
+      "line": 513,
       "name": "solar_capacity_dwarfs_biosphere",
       "kind": "theorem",
       "signature": "theorem solar_capacity_dwarfs_biosphere : biosphereNeuronalRate_ops_per_s < sunLandauerRate_ops_per_s \u2227 biosphereInfo_bits < sunBekensteinCapacity_bits \u2227 10 ^ 19 * biosphereNeuronalRate_ops_per_s \u2264 sunLandauerRate_ops_per_s \u2227 10 ^ 44 * biosphereInfo_bits \u2264 sunBekensteinCapacity_bits \u2227 10 ^ 15 * energyToSurpassBiosphere_W < solarLuminosity_W",
@@ -48683,7 +49643,7 @@
     },
     "PhysProof/Validation/SolarComputeTest.lean::sun_bekenstein_capacity_measurement": {
       "file": "PhysProof/Validation/SolarComputeTest.lean",
-      "line": 177,
+      "line": 181,
       "name": "sun_bekenstein_capacity_measurement",
       "kind": "def",
       "signature": "def sun_bekenstein_capacity_measurement : Measurement where experimentName",
@@ -48691,7 +49651,7 @@
     },
     "PhysProof/Validation/SolarComputeTest.lean::biosphere_neuronal_rate_measurement": {
       "file": "PhysProof/Validation/SolarComputeTest.lean",
-      "line": 189,
+      "line": 199,
       "name": "biosphere_neuronal_rate_measurement",
       "kind": "def",
       "signature": "def biosphere_neuronal_rate_measurement : Measurement where experimentName",
@@ -48699,7 +49659,7 @@
     },
     "PhysProof/Validation/SolarComputeTest.lean::biosphere_info_measurement": {
       "file": "PhysProof/Validation/SolarComputeTest.lean",
-      "line": 201,
+      "line": 212,
       "name": "biosphere_info_measurement",
       "kind": "def",
       "signature": "def biosphere_info_measurement : Measurement where experimentName",
@@ -48707,7 +49667,7 @@
     },
     "PhysProof/Validation/SolarComputeTest.lean::energy_to_surpass_biosphere_measurement": {
       "file": "PhysProof/Validation/SolarComputeTest.lean",
-      "line": 213,
+      "line": 225,
       "name": "energy_to_surpass_biosphere_measurement",
       "kind": "def",
       "signature": "def energy_to_surpass_biosphere_measurement : Measurement where experimentName",
@@ -48715,7 +49675,7 @@
     },
     "PhysProof/Validation/SolarComputeTest.lean::solar_luminosity_measurement": {
       "file": "PhysProof/Validation/SolarComputeTest.lean",
-      "line": 224,
+      "line": 237,
       "name": "solar_luminosity_measurement",
       "kind": "def",
       "signature": "def solar_luminosity_measurement : Measurement where experimentName",
@@ -48723,7 +49683,7 @@
     },
     "PhysProof/Validation/SolarComputeTest.lean::biosphere_rate_below_sun_ceiling": {
       "file": "PhysProof/Validation/SolarComputeTest.lean",
-      "line": 238,
+      "line": 252,
       "name": "biosphere_rate_below_sun_ceiling",
       "kind": "theorem",
       "signature": "theorem biosphere_rate_below_sun_ceiling : (biosphere_neuronal_rate_measurement.value : \u211d) < (sun_landauer_rate_measurement.value : \u211d)",
@@ -48731,7 +49691,7 @@
     },
     "PhysProof/Validation/SolarComputeTest.lean::biosphere_info_below_sun_capacity": {
       "file": "PhysProof/Validation/SolarComputeTest.lean",
-      "line": 246,
+      "line": 260,
       "name": "biosphere_info_below_sun_capacity",
       "kind": "theorem",
       "signature": "theorem biosphere_info_below_sun_capacity : (biosphere_info_measurement.value : \u211d) < (sun_bekenstein_capacity_measurement.value : \u211d)",
@@ -48739,7 +49699,7 @@
     },
     "PhysProof/Validation/SolarComputeTest.lean::surpass_energy_below_luminosity": {
       "file": "PhysProof/Validation/SolarComputeTest.lean",
-      "line": 254,
+      "line": 268,
       "name": "surpass_energy_below_luminosity",
       "kind": "theorem",
       "signature": "theorem surpass_energy_below_luminosity : (energy_to_surpass_biosphere_measurement.value : \u211d) < (solar_luminosity_measurement.value : \u211d)",
@@ -48747,15 +49707,47 @@
     },
     "PhysProof/Validation/SolarComputeTest.lean::biosphere_consistent_below_sun_ceiling": {
       "file": "PhysProof/Validation/SolarComputeTest.lean",
-      "line": 272,
+      "line": 286,
       "name": "biosphere_consistent_below_sun_ceiling",
       "kind": "theorem",
       "signature": "theorem biosphere_consistent_below_sun_ceiling : TestablePrediction.isConsistent (alpha",
       "hash": "578bcae34b00014c"
     },
+    "PhysProof/Validation/SolarComputeTest.lean::sun_ceiling_locked_to_foundation": {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 305,
+      "name": "sun_ceiling_locked_to_foundation",
+      "kind": "theorem",
+      "signature": "theorem sun_ceiling_locked_to_foundation : (sun_landauer_rate_measurement.value : \u211a) = InformationThermodynamics.sunLandauerRate_ops_per_s",
+      "hash": "7e62e969a034826c"
+    },
+    "PhysProof/Validation/SolarComputeTest.lean::biosphere_rate_locked_to_foundation": {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 312,
+      "name": "biosphere_rate_locked_to_foundation",
+      "kind": "theorem",
+      "signature": "theorem biosphere_rate_locked_to_foundation : (biosphere_neuronal_rate_measurement.value : \u211a) = InformationThermodynamics.biosphereNeuronalRate_ops_per_s",
+      "hash": "c732ea3093b6e38a"
+    },
+    "PhysProof/Validation/SolarComputeTest.lean::sun_margin_falsifiable_on_source": {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 325,
+      "name": "sun_margin_falsifiable_on_source",
+      "kind": "theorem",
+      "signature": "theorem sun_margin_falsifiable_on_source (rate : \u211a) (hbound : rate \u2264 10 ^ 28) : 10 ^ 17 * rate \u2264 InformationThermodynamics.sunLandauerRate_ops_per_s",
+      "hash": "c77655ee76eba42c"
+    },
+    "PhysProof/Validation/SolarComputeTest.lean::current_biosphere_passes_falsifier": {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 335,
+      "name": "current_biosphere_passes_falsifier",
+      "kind": "theorem",
+      "signature": "theorem current_biosphere_passes_falsifier : 10 ^ 17 * InformationThermodynamics.biosphereNeuronalRate_ops_per_s \u2264 InformationThermodynamics.sunLandauerRate_ops_per_s",
+      "hash": "345d0b77c21611e5"
+    },
     "PhysProof/Validation/SolarComputeTest.lean::biosphere_below_sun_compute_ceiling_falsified": {
       "file": "PhysProof/Validation/SolarComputeTest.lean",
-      "line": 286,
+      "line": 344,
       "name": "biosphere_below_sun_compute_ceiling_falsified",
       "kind": "theorem",
       "signature": "theorem biosphere_below_sun_compute_ceiling_falsified : \u00ac (biosphere_neuronal_rate_measurement.consistentWith (Set.Ici ((69 : \u211d) * 10 ^ 44)))",
@@ -48763,7 +49755,7 @@
     },
     "PhysProof/Validation/SolarComputeTest.lean::solar_capacity_validation": {
       "file": "PhysProof/Validation/SolarComputeTest.lean",
-      "line": 303,
+      "line": 361,
       "name": "solar_capacity_validation",
       "kind": "theorem",
       "signature": "theorem solar_capacity_validation : (biosphere_neuronal_rate_measurement.value : \u211d) < (sun_landauer_rate_measurement.value : \u211d) \u2227 (biosphere_info_measurement.value : \u211d) < (sun_bekenstein_capacity_measurement.value : \u211d) \u2227 (energy_to_surpass_biosphere_measurement.value : \u211d) < (solar_luminosity_measurement.value : \u211d)",

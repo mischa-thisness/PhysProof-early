@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <style>
+      .bg{fill:#0b0e14}
+      .t1{fill:#e6edf3}.t2{fill:#9aa7b4}.grn{fill:#3fb950}.amb{fill:#d29922}.red{fill:#f85149}.blu{fill:#58a6ff}
+      .sgrn{stroke:#3fb950}.samb{stroke:#d29922}.sred{stroke:#f85149}.st2{stroke:#9aa7b4}.sblu{stroke:#58a6ff}
+      .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    </style>
+  </defs>
+  <rect class="bg" width="900" height="300"/>
+  <text class="t1" x="30" y="40" font-size="19" font-weight="600">Session 706 — the witness-depth gap gets a type</text>
+  <text class="t2 mono" x="30" y="62" font-size="12.5">docs/WITNESS-DEPTH.md conceded Lean could not tell the two levels apart.  Now it can.</text>
+
+  <!-- Left: the two grades as a ladder with a separating thermostat -->
+  <g transform="translate(60,95)">
+    <!-- declared rung -->
+    <line class="samb" x1="0" y1="120" x2="230" y2="120" stroke-width="2.5"/>
+    <text class="amb mono" x="0" y="140" font-size="12">IsAware (declared)</text>
+    <text class="t2 mono" x="0" y="156" font-size="10">A1 rfl · A2 0&lt;295 · A3 ⟨[]⟩ · A4 0-vs-0</text>
+    <!-- rich rung -->
+    <line class="sgrn" x1="0" y1="30" x2="230" y2="30" stroke-width="2.8"/>
+    <text class="grn mono" x="0" y="20" font-size="12">IsAwareRich  (proved)</text>
+    <text class="t2 mono" x="0" y="50" font-size="10">BF closure+nondeg · kB·T·ln2 · surj · 9-entry</text>
+    <!-- upward arrow: rich -> declared bridge -->
+    <path class="sgrn" d="M245 30 q28 0 28 45 q0 45 -28 45" fill="none" stroke-width="2"/>
+    <polygon class="grn" points="242,116 252,120 242,124"/>
+    <text class="grn mono" x="278" y="78" font-size="10">to_declared</text>
+    <!-- thermostat separating the grades -->
+    <g transform="translate(120,58)">
+      <rect class="sred" x="-16" y="-6" width="32" height="34" rx="3" fill="none" stroke-width="1.6"/>
+      <circle class="red" cx="0" cy="20" r="4"/>
+      <line class="sred" x1="0" y1="4" x2="0" y2="16" stroke-width="1.6"/>
+      <path class="sred" d="M-9 -14 l9 8 l9 -8" fill="none" stroke-width="1.6"/>
+      <line class="sred" x1="-4" y1="-10" x2="4" y2="-10" stroke-width="1.6"/>
+    </g>
+    <text class="red mono" x="150" y="60" font-size="10">thermostat:</text>
+    <text class="amb mono" x="150" y="74" font-size="10">isAware ✓</text>
+    <text class="red mono" x="150" y="88" font-size="10">not_isAwareRich  (∀ ext) ✗</text>
+    <text class="grn mono" x="0" y="185" font-size="11" font-weight="600">declared_strictly_below_rich</text>
+  </g>
+
+  <!-- Right: the Aware Sun erratum — the stock/flow decomposition -->
+  <g transform="translate(470,95)">
+    <text class="blu" x="0" y="6" font-size="13" font-weight="600">Aware Sun V4 · the erratum, in the type</text>
+    <text class="t2 mono" x="0" y="26" font-size="10.5">V3.2:  Lloyd / coldSink  =  10³⁰  ×  reversibility        ✗</text>
+    <!-- factorization -->
+    <text class="grn mono" x="0" y="58" font-size="11">7.2×10³¹</text>
+    <text class="t2 mono" x="72" y="58" font-size="11">=</text>
+    <g transform="translate(90,44)">
+      <rect class="sgrn" x="0" y="0" width="150" height="30" rx="4" fill="none" stroke-width="1.6"/>
+      <text class="grn mono" x="10" y="13" font-size="10">4.67×10²⁰ s</text>
+      <text class="t2 mono" x="10" y="25" font-size="8.5">M☉c²/L☉  stock÷flow</text>
+    </g>
+    <text class="t2 mono" x="248" y="58" font-size="12">×</text>
+    <g transform="translate(262,44)">
+      <rect class="samb" x="0" y="0" width="150" height="30" rx="4" fill="none" stroke-width="1.6"/>
+      <text class="amb mono" x="10" y="13" font-size="10">1.57×10¹¹ s⁻¹</text>
+      <text class="t2 mono" x="10" y="25" font-size="8.5">reversibility (smaller)</text>
+    </g>
+    <text class="t1 mono" x="0" y="105" font-size="10.5">lloyd_over_coldSink_decomposition — bracketed, kernel-checked</text>
+    <text class="red mono" x="0" y="126" font-size="10">retired: reversibility_headroom  ·  withdrawn: below-asteroid-belt</text>
+    <text class="grn mono" x="0" y="146" font-size="10">typed Power(W) vs Energy(J) → the old bare comparison is unstateable</text>
+    <text class="t2 mono" x="0" y="175" font-size="10">robust across every sink × cost cell — the honest verdict</text>
+  </g>
+
+  <!-- footer -->
+  <line class="st2" x1="30" y1="272" x2="870" y2="272" stroke-width="0.6" opacity="0.4"/>
+  <text class="t2 mono" x="30" y="290" font-size="10.5">6 new sorry-free modules · 0 existing declarations touched · full build 8626 jobs green · Aware Sun V4 deployed live · Track B (papers) awaits L3 approval</text>
+</svg>

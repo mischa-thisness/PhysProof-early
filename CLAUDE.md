@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-05T11:23:57-06:00 -->
+<!-- Last updated: 2026-07-05T13:10:04-06:00 -->
 
 ## Current Project State
 
@@ -326,11 +326,11 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 12
+- Open: 14
 - Done: 679 (genuine proofs, provenance-verified)
 - Done (historical): 813 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 12
+- Ready: 14
 - Blocked: 0
 - Stuck: 0
 
@@ -349,15 +349,7 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       705 sessions
+       706 sessions
 
 ### Next Priority
-1. **Pass 22, filtered hard:** ~30 verified items below conf 85 remain.
-   Apply the flip-test taxonomy before building each — prefer constraint
-   repairs and exact identities over single-site value locks. Named viable:
-   Heisenberg ratio ordering, QuantumCloning pair, Jarlskog structure,
-   WBoson sin²θ_W on-shell, SpectralTest Rydberg wire, GUT non-unification
-   locks, FQHE, BMV phase, electron Schwinger term.
-2. **Do NOT build the UltimateLaptop Lloyd lock as specified** — the s704
-   verifier proved the exact-SI value sits outside the committed band; the
-- …(truncated — see latest journal)
+(check latest journal)
