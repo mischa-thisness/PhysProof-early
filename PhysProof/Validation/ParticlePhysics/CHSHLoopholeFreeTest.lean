@@ -143,6 +143,7 @@ PAPER: Storz et al., "Loophole-free Bell inequality violation with superconducti
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Physics.Quantum.BellTheorem
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -419,5 +420,78 @@ theorem chsh_long_chain_four_experiment_QM_window :
     simp [storz_chsh]; norm_num
 
 #check chsh_long_chain_four_experiment_QM_window
+
+/-! ## Model-level LHV falsification (pass 21): the bound `2` is derived,
+not asserted
+
+The falsifiers above (`storz_falsifies_lhv` & siblings) reject the *literal
+interval* `Set.Icc 0 2` by rational arithmetic — the `2` is a hand-typed
+constant in those statements. The three theorems below upgrade the strongest
+experiments to the *model level*, following the `hensen2015_chsh_long_chain`
+template (BellTest.lean): the `2` becomes the **derived** upper bound of
+`PhysProof.chsh_inequality` (the genuine measure-theoretic CHSH derivation
+over an arbitrary `LocalHiddenVariableModel`), so every LHV model's CHSH
+combination sits strictly below each experiment's 1σ floor. The Measurement
+literals stay external empirical inputs; only the bound `2` changes
+provenance from asserted to derived. -/
+
+/-- **Every LHV model lies strictly below Storz's 1σ floor** (2.0714).
+
+    The tightest margin of the four (~0.07), but backed by p < 10⁻¹⁰⁸ over
+    ~1.07 million trials. Chain: `chsh_inequality` (S ≤ 2 for any LHV model,
+    measure-theoretic) → Storz lower edge 2.0747 − 0.0033 = 2.0714 > 2. -/
+theorem storz_chsh_long_chain :
+    ∀ (model : LocalHiddenVariableModel),
+      (model.correlation 0 0 + model.correlation 0 1 +
+       model.correlation 1 0 - model.correlation 1 1) <
+      ((storz_chsh.value : ℝ) - storz_chsh.uncertainty) := by
+  intro model
+  have hchsh := chsh_inequality model
+  have hS_upper :
+      model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1 ≤ 2 :=
+    (abs_le.mp hchsh).2
+  have hStorz_lower :
+      (2 : ℝ) < ((storz_chsh.value : ℝ) - storz_chsh.uncertainty) :=
+    all_four_lhv_violations.2.2.2
+  linarith
+
+/-- **Every LHV model lies strictly below Shalm's 1σ floor** (2.28). -/
+theorem shalm_chsh_long_chain :
+    ∀ (model : LocalHiddenVariableModel),
+      (model.correlation 0 0 + model.correlation 0 1 +
+       model.correlation 1 0 - model.correlation 1 1) <
+      ((shalm_chsh.value : ℝ) - shalm_chsh.uncertainty) := by
+  intro model
+  have hchsh := chsh_inequality model
+  have hS_upper :
+      model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1 ≤ 2 :=
+    (abs_le.mp hchsh).2
+  have hShalm_lower :
+      (2 : ℝ) < ((shalm_chsh.value : ℝ) - shalm_chsh.uncertainty) :=
+    all_four_lhv_violations.2.1
+  linarith
+
+/-- **Every LHV model lies strictly below Giustina's 1σ floor** (2.26). -/
+theorem giustina_chsh_long_chain :
+    ∀ (model : LocalHiddenVariableModel),
+      (model.correlation 0 0 + model.correlation 0 1 +
+       model.correlation 1 0 - model.correlation 1 1) <
+      ((giustina_chsh.value : ℝ) - giustina_chsh.uncertainty) := by
+  intro model
+  have hchsh := chsh_inequality model
+  have hS_upper :
+      model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1 ≤ 2 :=
+    (abs_le.mp hchsh).2
+  have hGiustina_lower :
+      (2 : ℝ) < ((giustina_chsh.value : ℝ) - giustina_chsh.uncertainty) :=
+    all_four_lhv_violations.2.2.1
+  linarith
+
+#check storz_chsh_long_chain
+#check shalm_chsh_long_chain
+#check giustina_chsh_long_chain
 
 end PhysProof
