@@ -58,18 +58,18 @@ contagion: 0
   year: 1961
   lab: "Stanford"
 - name: shapiro_step_10ghz
-  display_name: "Shapiro step voltage at 10 GHz microwave"
+  display_name: "Shapiro step voltage at idealized 10 GHz drive"
   lean_def: shapiro_step_10ghz
   value: 20.7
   uncertainty: 0.5
   unit: "microV"
   theory_bound: "[20.2, 21.2]"
-  theory_bound_name: "h·(10 GHz)/(2e) = 20.68 microV"
+  theory_bound_name: "h·(10 GHz)/(2e) = 20.68 microV (derived: shapiroStepMicroVolt)"
   pass: true
-  reference: "Shapiro, PRL 11, 80 (1963)"
+  reference: "Shapiro, PRL 11, 80 (1963) — step discovery (drives ≈9.3/24.85 GHz); 10 GHz point idealized"
   doi: "10.1103/PhysRevLett.11.80"
   year: 1963
-  lab: "Arthur D. Little"
+  lab: "idealized standard-drive point (step discovery: Arthur D. Little)"
 -/
 
 /- PLAIN
@@ -462,7 +462,11 @@ theorem josephsonCgpmTest_consistent :
 #check josephson_cgpm_consistent_with_exact
 #check josephson_si_in_cgpm_window
 #check flux_quantum_matches_h_over_2e
+#check flux_quantum_matches_derived
 #check shapiro_step_confirms_josephson_relation
+#check shapiro_step_matches_ac_relation
+#check shapiro_step_matches_derived
+#check josephson_constant_matches_derived
 #check josephson_excludes_zero
 #check zero_tunneling_falsified
 #check josephson_cgpm_disjoint_from_classical

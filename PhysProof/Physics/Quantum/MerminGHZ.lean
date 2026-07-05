@@ -324,10 +324,10 @@ norm, `Op3` is a (nontrivial) C\*-algebra, and:
   eigenvalue `4` (`mermin_ghz_value`), and `‖M v‖ ≤ ‖M‖·‖v‖` forces
   `4·‖GHZ‖ ≤ ‖M‖·‖GHZ‖`, i.e. `4 ≤ ‖M‖`.
 
-Together these give `‖M‖ = 4` **exactly** — a sharper result than the CHSH
-sibling `PauliCHSH.chsh_pauli_ceiling`, which proves only the upper bound
-`‖C‖ ≤ 2√2` (its saturation needs an explicit maximal eigenvector that the GHZ
-state supplies here for free). This is the kernel-checked operator content
+Together these give `‖M‖ = 4` **exactly** — the same exact-norm result as the
+CHSH sibling `PauliCHSH.chsh_pauli_norm` (`‖C‖ = 2√2`, equality since s694 via
+the `|Ψ⁺⟩` eigenvector of `C²`; here the GHZ state supplies the maximal
+eigenvector for free). This is the kernel-checked operator content
 behind the quantum Mermin bound `[0, 4]` that
 `Validation/QuantumInfo/MerminGHZTest.lean` validates the Pan et al. (2000)
 measurement against. -/
@@ -392,9 +392,9 @@ theorem norm_merminOp_le_four : ‖merminOp‖ ≤ 4 := by
 /-- **Saturation of the Mermin ceiling** `4 ≤ ‖M‖`. The GHZ state `|000⟩ − |111⟩`
 is a nonzero eigenvector of `M` with eigenvalue `4` (`mermin_ghz_value`); applying
 `‖M v‖ ≤ ‖M‖·‖v‖` (the L2-operator-norm bound `Matrix.l2_opNorm_mulVec`) at the GHZ
-state and cancelling `‖GHZ‖ > 0` gives the matching lower bound. This is the piece
-the CHSH sibling could *not* supply — there the maximal eigenvector was not built;
-here it is. -/
+state and cancelling `‖GHZ‖ > 0` gives the matching lower bound. The CHSH sibling gained the analogous
+piece in s694 (`chsh_pauli_saturation`, via the `|Ψ⁺⟩` eigenvector of `C²`);
+here the GHZ state supplies it directly. -/
 theorem four_le_norm_merminOp : (4 : ℝ) ≤ ‖merminOp‖ := by
   have hne : ghzState ≠ 0 := by
     intro h
@@ -416,8 +416,8 @@ theorem four_le_norm_merminOp : (4 : ℝ) ≤ ‖merminOp‖ := by
 `norm_merminOp_le_four` with its saturation `four_le_norm_merminOp`: the operator
 norm of the Mermin operator is *exactly* `4`. Equivalently, the GHZ state is a
 norm-attaining (maximal) eigenvector, so the quantum maximum of the Mermin
-parameter is `4` and is reached. This is strictly stronger than the CHSH ceiling
-`chsh_pauli_ceiling` (an inequality only). -/
+parameter is `4` and is reached. The exact-norm companion of the CHSH
+result `chsh_pauli_norm` (`‖C‖ = 2√2`, s694). -/
 theorem norm_merminOp_eq_four : ‖merminOp‖ = 4 :=
   le_antisymm norm_merminOp_le_four four_le_norm_merminOp
 

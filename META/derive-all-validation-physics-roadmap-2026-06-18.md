@@ -1201,3 +1201,100 @@ per-item agents bank, cluster agents lose everything; (b) fail-closed verificati
 composes with concurrent building — the file tree is the coordination layer;
 (c) the verifiers did DESIGN work, not just gatekeeping (the A4 monotone-defeat
 vector + bare-equality mitigation came from a verify note).
+
+## Execution pass 21 (2026-07-05, s705) — the verified-queue drain: 24 locks + 2 bug fixes + 1 citation fix across 16 files
+
+Worked straight from the s704 adversarially-verified queue
+(`.work/s704/recon-audit-run2-result.json`), reconciled against the live tree
+first (11 of 76 items were already landed by s704 — the name-grep check gave
+one false OPEN: the Kerr √27 1σ tightening landed under a different name;
+per-file reads are the reliable stale-check). Build-serial in main; flip
+tests on the literal locks (all multi-site breaks); ratchet respected
+throughout (the bound-widening hook verified the BCS tightening legal).
+
+**The 24 locks.**
+1. `chsh_tsirelson_matches_derived` upgraded `≤` → `=` (BellTest): the
+   Tsirelson interval endpoint is now EXACTLY `‖chshOp‖` via s694's
+   `chsh_pauli_norm`; the stale "not saturated" disclaimer retired.
+2-3. NeutrinoTest scaffold repair: `katrin_seesaw_band_consistent` ([0,2] eV)
+   + `delta_m21_solar_band_consistent` ([6,9]×10⁻⁵ eV²) + two
+   TestablePrediction instances — the file's two YAML-only `pass: true`
+   flags are now kernel-backed (band edges honestly scoped as underived, F16).
+4-6. `storz/shalm/giustina_chsh_long_chain`: the LHV bound `2` in the
+   falsifiers changes provenance from asserted literal to DERIVED
+   (measure-theoretic `chsh_inequality`), per the hensen template.
+7. `muon_gminus2_five_sigma_derived`: 5.1 ≤ Δ/σ_c < 5.2 (squared-quadrature
+   idiom; exceeds the 5σ discovery convention; prose updated).
+8. `hubble_tension_ge_four_sigma`: 4.8 ≤ Δ/σ_c < 4.9 — implies the ">4σ"
+   docstring AND certifies "5σ" would be false (two-sided honesty).
+9-10. Shapiro step derived + K_J derived (JosephsonRelation +
+   JosephsonTest): `shapiroStepMicroVolt = 10·Φ₀[fWb]` proved in
+   [20.6,20.8] ⊆ [20.2,21.2]; `josephsonConstantGHzPerVolt =
+   2·1602176634·10⁵/662607015` in the SI nominal band + CGPM window; PLUS
+   the exact reciprocal `K_J·Φ₀ = 10⁶` — flip test showed a 9th-digit
+   drift in `h` passes every band but breaks the exactness (the strongest
+   lock class found this session). **Shipped WITH the citation fix**:
+   `shapiro_step_10ghz` no longer attributes the 20.7 µV / 10 GHz point to
+   Shapiro 1963 (actual drives ≈9.3/24.85 GHz); reworded as an idealized
+   standard drive with the 1963 paper cited for step discovery.
+11. BCS band tightened `[11/5, 252/65]` → `[3, 252/65]` (3-file sync):
+   new bricks `exp_two_thirds_lt_two` ((e^{2/3})³ = e² < 8) +
+   `exp_eulerMascheroni_upper_sharp` (e^γ < 2) in BCSGapRatio;
+   SuperconductorTest lock synced; `bcs_weak_coupling_band_matches_derived`
+   in CondensedMatterBenchmarksTest — the [3,4] band now provably contains
+   2π·e^{−γ_E} and the cuprate falsifier excludes the derived constant.
+12-13. `josephson_KJ_band_matches_derived` + `von_klitzing_RK_band_matches_derived`
+   (CondensedMatterBenchmarksTest): both SI-exact bands now contain the
+   derived 2e/h and h/e²; both Measurement literals shown to be truncations.
+14. `landauer_band_lower_edge_matches_derived`: the 93/100 edge IS the
+   documented rule "1 − the larger σ" (plus σ_Jun ≤ σ_Bérut conjunct).
+15. `landauer_unit_matches_derived` (DigitalPhysicsBootstrap, Targets-side
+   to respect layer ordering): the node's "1" is the one-bit landauerBound
+   in kT·ln2 units, for every T.
+16-18. GrapheneQHE: `graphene_half_integer_below` (generic R/(4N+2) < R) +
+   `graphene_no_integer_nu1_derived` (ν=1 excluded for EVERY Landau index,
+   the header's actual claim) + `graphene_plateau_family_antitone`.
+19-23. PrecisionGR interval family: `gr_prediction_mem_{ppn_gamma,ppn_beta,
+   gw_speed}_interval` + **the honest negation**
+   `gr_prediction_not_mem_hulse_taylor_1sigma` + `_mem_hulse_taylor_2sigma`.
+   Kernel-checking the prose PROVED IT FALSE for Hulse-Taylor
+   (|0.9983−1| = 0.0017 > 0.0016 = σ, a ~1.06σ miss); prose corrected in
+   all three surfaces. The falsifiability apparatus caught our own
+   overclaim — validation-as-proof working as designed.
+24. `gw150914_horizon_area_theorem_matches_derived` (AreaTheorem): the
+   Hawking inequality on DERIVED areas 16πM² (s703 substrate), not
+   hand-squared masses; Schwarzschild-vs-Kerr caveat named.
+   Plus: `chsh_four_experiment_bands_below_tsirelson` — caught + fixed the
+   long-chain docstring overclaim (the 2.83 rational cap is ABOVE 2√2, so
+   "≤ 2.83" never established sub-Tsirelson; the four edges are now proved
+   ≤ 2√2 itself). Plus graviton strict-subluminality dichotomy + the
+   v=c-with-mass falsifier (structure riders, labeled as such).
+
+**The 2 bug fixes.** (a) ElectronGMinus2Test carried a 1000× uncertainty
+bug — denominators 10¹⁷ vs the values' 10¹⁴ (YAML was right, Lean wasn't);
+fixed, then the honest significance landed: `electron_ae_tension_exceeds_3sigma`
+(3.86σ; a "4σ" claim is FALSE: 10404 < 11168) + 2σ disjointness; "~4σ"
+prose corrected. (b) BoussoBoundTest falsifier crack closed:
+`bousso_falsifier_universe_entropy_tight` moves the threshold from the free
+literal 123 to the bound Measurement's own 1σ lower edge (122.31), proved
+via contrapositive of the consistency theorem.
+
+**Flip-test log:** NeutrinoTest 7.53→9.53 (3 sites), muon σ 22→62 (bracket
+site), Hubble 73.04→70.04 (4 sites), JosephsonRelation h 9th digit (exact
+reciprocal only — the band-transparent flip), PrecisionGR 0.9983→0.9985
+(4 sites). All reverted clean. Lesson: VERIFY the sed applied before
+trusting a 0-error flip result (one silent no-op sed nearly passed as a
+"flip test passed").
+
+**Remaining queue (pass 22):** ~30 verified BUILD items below conf 85 —
+increasingly single-site value locks (hb 417's lock-collecting zone; apply
+the flip-test taxonomy filter hard). Named holdouts: UltimateLaptopTest
+Lloyd ceiling (verify found the exact-SI value sits OUTSIDE the committed
+band's lower edge by 1.3e46 — the Measurement is fine, the derived-lock
+plan needs redesign; do NOT force it), Heisenberg ratio ordering (85),
+QuantumCloning pair (85), Jarlskog/CKM structure (85), WBoson sin²θ_W
+on-shell (85), SpectralTest Rydberg wire (85), CyclicUniverse coherence
+(85), GUT non-unification locks (85/80), muon TestablePrediction band
+(82), FQHE (80), BMV phase (80), electron Schwinger leading order (80).
+The M-tier γ_E n=16 harmonic enclosure (BCS band → [3.40,3.70]) stays the
+named next-level BCS build.

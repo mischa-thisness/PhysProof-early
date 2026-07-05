@@ -148,10 +148,13 @@ For ν = 10: R_xy = 2581.280745 Ω.
 
 ### The falsifier
 
-The `graphene_no_integer_nu1` theorem witnesses that the Hall plateau at
-ν = 1 — i.e., at R_xy = R_K = 25812.80745 Ω — cannot lie in the graphene
-half-integer band `{R_K / (4(N + 1/2)) : N ∈ ℕ}`. In other words, a
-measurement of R_xy = R_K = 25812.80745 Ω in a graphene monolayer sample
+The Hall plateau at ν = 1 — i.e., at R_xy = R_K = 25812.80745 Ω — cannot
+lie in the graphene half-integer family `{R_K / (4(N + 1/2)) : N ∈ ℕ}`.
+The **full-family** exclusion (every Landau index N) is
+`graphene_no_integer_nu1_derived` (pass 21, `Set.range` form);
+`graphene_no_integer_nu1` is the finite companion excluding R_K from the
+three committed `TestablePrediction` bands (ν = 2, 6, 10). In other words,
+a measurement of R_xy = R_K = 25812.80745 Ω in a graphene monolayer sample
 falsifies the claim that the sample is actually monolayer graphene (or
 falsifies the Dirac-fermion theory). This is Popper-style: a specific
 positive experimental outcome that the theory forbids.

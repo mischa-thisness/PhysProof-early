@@ -6,9 +6,9 @@ phase: 10
 difficulty: easy
 blocks:
 blockedBy: measurement, consistency, testable_prediction, bell_test
-desc: Three 2015 loophole-free CHSH experiments encoded as TestablePredictions that S > 2 (LHV-falsification side of the Bell inequality), complementing BellTest.lean (which tests the Tsirelson side).
+desc: Four loophole-free CHSH experiments (Hensen/Shalm/Giustina 2015 + Storz 2023) encoded as TestablePredictions that S > 2 (LHV-falsification side of the Bell inequality), with the classical bound 2 DERIVED model-level (chsh_inequality long chains, pass 21) and all four 1-sigma upper edges proved below the true Tsirelson bound 2*sqrt(2) itself.
 relevance: BellTest.lean showed each 2015 Bell test sits inside the Tsirelson bound [0, 2*sqrt(2)]. This file adds the complementary empirical content: the published central-minus-one-sigma S-value exceeds the LHV bound 2 by a margin that no local hidden variable theory can reproduce. Hensen (NV centers, Delft), Shalm (photons, NIST), and Giustina (photons, Vienna) jointly falsified local realism in 2015 using three distinct physical platforms. Domain quantum_info grows from 7 to 10 benchmarks.
-diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency proofs + three falsifier theorems, all closed by norm_num on rational arithmetic.
+diffRationale: Four Measurement structures + four TestablePrediction instances + consistency proofs + falsifier theorems (norm_num on rational arithmetic), plus the pass-21 model-level layer: storz/shalm/giustina_chsh_long_chain derive the LHV bound 2 from the measure-theoretic chsh_inequality, and chsh_four_experiment_bands_below_tsirelson proves each 1-sigma upper edge <= 2*sqrt(2) (the exact bound, not the 2.83 rational proxy).
 ref: Hensen et al. (2015), Shalm et al. (2015), Giustina et al. (2015), CHSH (1969)
 url: https://en.wikipedia.org/wiki/Loophole-free_Bell_test
 links:
@@ -75,9 +75,9 @@ contagion: 0
 -/
 
 /- PLAIN
-Picture a single ruled line marking a legal limit of 2 — the most any **local-hidden-variable** theory could ever score on a Bell test. Four different labs, using three completely different kinds of hardware (electron spins, photons, and superconducting chips), each measure a range that sits **entirely to the right** of that line, never touching it. This file is the tamper-proof receipt book: it mechanically checks that every measured interval, even at its low edge, lands strictly past the classical ceiling of 2 and below the quantum cap near 2.83. The real construct is a set of **TestablePrediction** interval checks proving each measured band falls inside the window (2, 2.83].
-confidence: 78
-breaks: The line at 2 and the cap near 2.83 are drawn as bare thresholds; why those numbers separate local realism from quantum mechanics is Bell's theorem, cited context, not content this file formalizes.
+Picture a single ruled line marking a legal limit of 2 — the most any **local-hidden-variable** theory could ever score on a Bell test. Four different labs, using three completely different kinds of hardware (electron spins, photons, and superconducting chips), each measure a range that sits **entirely to the right** of that line, never touching it. This file is the tamper-proof receipt book: it mechanically checks that every measured interval, even at its low edge, lands strictly past the classical ceiling of 2 — and since pass 21 the ceiling is no longer a bare threshold: every local-hidden-variable model's score is DERIVED to sit below each lab's low edge (the in-repo measure-theoretic Bell inequality), and each band's high edge is proved below the exact quantum cap 2*sqrt(2), not a rounded 2.83.
+confidence: 80
+breaks: The receipt-book image undersells the two derivations (the model-level LHV chains and the exact Tsirelson cap are theorems in and behind this file, not just thresholds); what remains cited context is WHY quantum mechanics itself tops out at 2*sqrt(2) for arbitrary observables — the abstract C*-algebra proof lives in TsirelsonBound.lean, instantiated here only through the Pauli operator.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="28" y1="12" x2="28" y2="70" stroke="var(--amber)" stroke-width="2"/>
   <line x1="72" y1="12" x2="72" y2="70" stroke="var(--text2)"/>
@@ -93,8 +93,12 @@ breaks: The line at 2 and the cap near 2.83 are drawn as bare thresholds; why th
 -/
 # Loophole-Free CHSH Benchmarks
 
-Three 2015 experiments encoded as `TestablePrediction` instances with the LHV-
-falsification bound `Set.Ioi 2`, complementing `BellTest.lean`.
+Four loophole-free experiments (three 2015 + Storz 2023) encoded as
+`TestablePrediction` instances with the LHV-falsification bound `Set.Ioi 2`,
+complementing `BellTest.lean`. Since pass 21 the classical bound `2` is
+derived model-level (`*_chsh_long_chain`) and the four 1σ upper edges are
+proved below the exact Tsirelson bound `2√2`
+(`chsh_four_experiment_bands_below_tsirelson`).
 -/
 
 /- NARRATIVE
