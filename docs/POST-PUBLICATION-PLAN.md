@@ -27,15 +27,16 @@ of arXiv version-state.
 
 ## Currently-pending publications
 
-Established session 469; table last refreshed session 646 (2026-06-10):
+Established session 469; table last refreshed session 707 (2026-07-05):
 
 | Paper | Version | arXiv status | Last revision |
 |-------|---------|--------------|----------------|
-| awareness | V3.1 | not yet deposited; LIVE at /awareness | 2026-06-04 (s613; V3 audit-strengthening s612, V3.1 adds the Chiang §3.5 objection) |
-| in-verse-elephant | V1.2.1 | not yet deposited; LIVE at /in-verse | 2026-06-10 (s646 erratum pass; no stats re-run) |
+| awareness | V4.0 | not yet deposited; LIVE at /awareness | 2026-07-05 (s707 corrective+strengthening: strictness retraction, six-bucket counts erratum, ladder-first §5 citing the s706 rich-witness Lean layer, surface unification V3.2/V3.3→V4.0) |
+| in-verse-elephant | V1.3 | not yet deposited; LIVE at /in-verse | 2026-07-05 (s707 consistency patch: six-bucket erratum + version-citation fix) |
 | yang-mills | V1 | LIVE at /yang-mills | 2026-05-10 (s447) |
 | bootstrap / gup / riemann | predraft | none | 2026-05-11 (s447) |
-| chiang-reply | V1.1 | not yet deposited; LIVE at /chiang-reply | 2026-06-04 (s613) |
+| chiang-reply | V1.3 | not yet deposited; LIVE at /chiang-reply | 2026-07-05 (s707 consistency patch synchronized with awareness V4.0) |
+| aware-sun | V4.0 | HTML-only; LIVE at /aware-sun | 2026-07-05 (s706 corrective revision: reversibility decomposition erratum, knife-edge restatements, belt claim withdrawn) |
 | quantum-cyclic-universe | V2 | HTML-only (no LaTeX source); LIVE at /cyclic-universe | 2026-06-03 (s611) |
 | compression-intelligence | V1.0 | not yet deposited; LIVE at /compression-intelligence | 2026-06-08 (s614) |
 | validation-as-proof | unversioned HTML methodology paper | LIVE at /validation-as-proof | 2026-06-04 (s613 figures refresh; first published 2026-05-20 — predates this doc, omitted at establishment) |
