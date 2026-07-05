@@ -240,6 +240,52 @@ theorem josephsonConstant_mul_fluxQuantum :
   unfold josephsonConstantGHzPerVolt fluxQuantumFemtoWeber
   norm_num
 
+/-- The von Klitzing constant `R_K = h/e²` in ohms, from the CODATA-2018
+    *defined* values. Unit collapse: `h/e² = (662607015·10⁻⁴² J·s)/
+    (1602176634·10⁻²⁸ C)² = 662607015·10¹⁴/1602176634² Ω`. Numerically
+    `≈ 25812.8074593 Ω`. Same exact-rational idiom (and the same inline
+    expression) as `von_klitzing_1980_matches_si_exact`
+    (`CondensedMatterClassicsTest`) and `von_klitzing_RK_band_matches_derived`
+    (`CondensedMatterBenchmarksTest`); named here so the quantum-metrology
+    identities below can bind it. Exact arithmetic on SI literals, **not** a
+    first-principles derivation of `e` or `h`. -/
+noncomputable def vonKlitzingConstantOhm : ℝ :=
+  662607015 * 10 ^ 14 / 1602176634 ^ 2
+
+/-- **The second exact quantum-metrology identity: `K_J²·R_K = 4/h`**
+    (pass 22, the hb-419 shared-literal sweep). In the file's scaled units
+    the exact statement is `K_J[GHz/V]²·R_K[Ω] = 4·10²⁴/662607015` — the
+    pure-SI identity `(2e/h)²·(h/e²) = 4/h` times the unit residue
+    `(10⁹)²·10⁻¹⁸ = 1`... collapsed: `(2·1602176634·10⁵/662607015)²·
+    (662607015·10¹⁴/1602176634²) = 4·10²⁴/662607015` exactly. Together with
+    `josephsonConstant_mul_fluxQuantum` (`K_J·Φ₀ = 10⁶`) the three
+    metrology constants `K_J`, `Φ₀`, `R_K` now form a **closed exact
+    triangle over the two SI literals `e`, `h`**: a drift in any one
+    definition breaks two identities, even when every band still passes
+    (the s705 flip test showed a 9th-digit drift in `h` is band-invisible
+    but exactness-fatal). -/
+theorem josephsonConstant_sq_mul_vonKlitzing :
+    josephsonConstantGHzPerVolt ^ 2 * vonKlitzingConstantOhm
+      = 4 * 10 ^ 24 / 662607015 := by
+  unfold josephsonConstantGHzPerVolt vonKlitzingConstantOhm
+  norm_num
+
+/-- **The triangle closes: `Φ₀²·(K_J²·R_K) · (unit residue) = R_K/...`** —
+    stated in the most useful composed form: `Φ₀ · K_J = 10⁶` and
+    `K_J²·R_K = 4·10²⁴/h-literal` jointly determine
+    `R_K = (h-literal expression)` with no independent freedom. Concretely:
+    the quotient identity `vonKlitzingConstantOhm =
+    (4·10²⁴/662607015) / josephsonConstantGHzPerVolt²` — `R_K` is *not* an
+    independent constant given `K_J`; it is pinned exactly. -/
+theorem vonKlitzing_determined_by_josephson :
+    vonKlitzingConstantOhm
+      = (4 * 10 ^ 24 / 662607015) / josephsonConstantGHzPerVolt ^ 2 := by
+  have hne : josephsonConstantGHzPerVolt ^ 2 ≠ 0 := by
+    unfold josephsonConstantGHzPerVolt
+    positivity
+  rw [← josephsonConstant_sq_mul_vonKlitzing, mul_comm, mul_div_assoc,
+    div_self hne, mul_one]
+
 /-! ### Type checks -/
 
 #check condensate_singlevalued_iff
@@ -248,6 +294,8 @@ theorem josephsonConstant_mul_fluxQuantum :
 #check shapiroStepMicroVolt_mem_band
 #check josephsonConstantGHzPerVolt_mem_band
 #check josephsonConstant_mul_fluxQuantum
+#check josephsonConstant_sq_mul_vonKlitzing
+#check vonKlitzing_determined_by_josephson
 
 -- Axiom-cleanliness: only the standard `propext`/`Classical.choice`/`Quot.sound`.
 #print axioms condensate_singlevalued_iff
@@ -256,5 +304,7 @@ theorem josephsonConstant_mul_fluxQuantum :
 #print axioms shapiroStepMicroVolt_mem_band
 #print axioms josephsonConstantGHzPerVolt_mem_band
 #print axioms josephsonConstant_mul_fluxQuantum
+#print axioms josephsonConstant_sq_mul_vonKlitzing
+#print axioms vonKlitzing_determined_by_josephson
 
 end PhysProof
