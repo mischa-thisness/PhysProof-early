@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-05T11:23:20.910316",
+  "generated": "2026-07-05T14:20:17.041266",
   "total_scored": 12,
   "frontier_count": 0,
   "targets": [
@@ -72,26 +72,6 @@
       "score": 50,
       "components": {
         "base": 60,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
-      "name": "H0_global_sections_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 189,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 46,
-      "components": {
-        "base": 56,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -224,14 +204,34 @@
       "triage_verdict": "POISONED"
     },
     {
+      "name": "H0_global_sections_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 189,
+      "kind": "theorem",
+      "difficulty": "very-hard",
+      "score": 4,
+      "components": {
+        "base": 14,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
       "name": "correspondence_falsifier_specified_to_H1_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
       "line": 317,
       "kind": "theorem",
-      "difficulty": "medium",
-      "score": -7,
+      "difficulty": "very-hard",
+      "score": 4,
       "components": {
-        "base": 3,
+        "base": 14,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,

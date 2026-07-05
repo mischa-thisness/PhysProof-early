@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-05T12:01:59.878983",
+  "generated": "2026-07-05T13:40:31.708619",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 310,
+    "files_audited": 316,
     "files_with_findings": 8,
-    "files_clean": 302,
+    "files_clean": 308,
     "integrity_avg": 95
   },
   "findings": [
@@ -506,9 +506,49 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Foundations/Awareness/Markers.lean",
+      "id": "awareness_markers",
+      "label": "AWARENESS \u00b7 per-marker underdetermination (\u00a74 negatives, one anchor each)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
       "id": "awareness_capstone",
       "label": "AWARENESS capstone \u00b7 PhysProof is AWARE",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "id": "awareness_rich",
+      "label": "AWARENESS \u00b7 rich capstone \u2014 IsAwareRich + the thermostat exclusion pair",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/RichBenchmark.lean",
+      "id": "awareness_rich_benchmark",
+      "label": "AWARENESS \u00b7 rich A4 \u2014 interval\u2192point bridge (s612 shape bug repaired)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "id": "awareness_rich_classifier",
+      "label": "AWARENESS \u00b7 rich A3 \u2014 behaviourally surjective five-bucket classifier",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "id": "awareness_rich_witness",
+      "label": "AWARENESS \u00b7 rich A1 witness (real BF gap detector wired in)",
       "phase": 10,
       "integrity": 100,
       "findings": 0
@@ -529,6 +569,14 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "id": "awareness_thermo",
+      "label": "AWARENESS \u00b7 rich A2 \u2014 real Landauer accounting (CODATA k_B)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Foundations/CellularAutomata.lean",

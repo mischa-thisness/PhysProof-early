@@ -1,8 +1,8 @@
 {
-  "generated": "2026-07-05T10:20:32.695979",
+  "generated": "2026-07-05T13:40:30.405997",
   "stats": {
-    "total": 12,
-    "total_sorry_tokens": 12,
+    "total": 14,
+    "total_sorry_tokens": 14,
     "done": 679,
     "done_historical": 813,
     "provenance_census": {
@@ -13,7 +13,7 @@
       "unverifiable": 0
     },
     "vacuous": 1,
-    "ready": 12,
+    "ready": 14,
     "blocked": 0,
     "stuck": 0,
     "permanent": 11,
@@ -80,9 +80,9 @@
         "done_tokens": 38
       },
       "10": {
-        "open": 11,
+        "open": 13,
         "done": 13,
-        "open_tokens": 11,
+        "open_tokens": 13,
         "done_tokens": 13
       },
       "11": {
@@ -9728,7 +9728,7 @@
     },
     {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 419,
+      "line": 439,
       "name": "theorem physproof_isAware_unconditional",
       "kind": "theorem",
       "decl_name": "physproof_isAware_unconditional",
@@ -11405,6 +11405,72 @@
       "universe_polymorphism": [],
       "proof_kind": "genuine",
       "provenance": "present"
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 794,
+      "name": "theorem quantum_exact_cost_open",
+      "kind": "theorem",
+      "decl_name": "quantum_exact_cost_open",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "solar_compute_substrate"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "line": 816,
+      "name": "theorem a1_selfmodel_regress_unpriced_open",
+      "kind": "theorem",
+      "decl_name": "a1_selfmodel_regress_unpriced_open",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "solar_compute_substrate"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
@@ -14493,7 +14559,7 @@
       "kind": "theorem",
       "decl_name": "correspondence_falsifier_specified_to_H1_unconditional",
       "status": "open",
-      "difficulty": "medium",
+      "difficulty": "very-hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -14504,9 +14570,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 2,
-      "last_attempt": "2026-06-20T17:29:18.709654",
-      "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine attempt: constructor reduces Nonempty(correspondence_falsifier_specified_to_H1 \u2026) to the opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:306). Doubly undischargeable: (1) opaque axiom-schema, no inhabitant without a new axiom (s579 AVOID); (2) closing the universal falsifier claim would undercut the paper \u00a76 honest disclaimer (the falsifier direction is deliberately NOT proved). Honest closure = definitional Prop with visible falsifiability (charter Tier 4). Reverted; marker preserved.",
+      "attempts": 22,
+      "last_attempt": "2026-07-05T11:08:48.073956",
+      "last_attempt_notes": "[fail] brute:19-tactic-sweep-summary: s705 genuine attempt (new strategy family for this target \u2014 prior: s469 POSTMORTEM structural, s679 direct:constructor). Full brute-prove.py sweep: 19 closing tactics (rfl/trivial/decide/simp/simp_all/norm_num/omega/tauto/assumption/constructor/ring/field_simp/positivity/linarith/nlinarith/aesop/...), each its own lake build \u2014 ALL failed, as the s469/s679 diagnosis predicts: the goal is Nonempty(correspondence_falsifier_specified_to_H1_axiom G classify) where the parent is an OPAQUE axiom-schema (axiom ... : Prop, no body, no intro rule); no tactic inhabits an uninterpreted Prop without a new axiom (s579 AVOID). Honest closure unchanged: replace the axiom-schema with a definitional Prop from the charter Tier-4 build (CechSetCohomology.lean ~1200 LOC / AlexandrovSheaf.lean ~800 LOC), in tension with the paper-\u00a76 falsifier deliberately-not-proved design. Target stays open by design until that build lands.",
       "tags": [
         "honest-unconditional"
       ],
@@ -14533,6 +14599,146 @@
           "result": "fail",
           "reason": "Genuine attempt: constructor reduces Nonempty(correspondence_falsifier_specified_to_H1 \u2026) to the opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:306). Doubly undischargeable: (1) opaque axiom-schema, no inhabitant without a new axiom (s579 AVOID); (2) closing the universal falsifier claim would undercut the paper \u00a76 honest disclaimer (the falsifier direction is deliberately NOT proved). Honest closure = definitional Prop with visible falsifiability (charter Tier 4). Reverted; marker preserved.",
           "timestamp": "2026-06-20T17:29:18.709654"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:rfl",
+          "result": "fail",
+          "reason": "tactic sweep `rfl`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:07.475333"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:trivial",
+          "result": "fail",
+          "reason": "tactic sweep `trivial`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:08.657789"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:decide",
+          "result": "fail",
+          "reason": "tactic sweep `decide`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:09.845822"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:simp",
+          "result": "fail",
+          "reason": "tactic sweep `simp`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:11.034035"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:simp_all",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:12.228270"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:norm_num",
+          "result": "fail",
+          "reason": "tactic sweep `norm_num`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:13.411213"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:omega",
+          "result": "fail",
+          "reason": "tactic sweep `omega`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:14.593680"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:tauto",
+          "result": "fail",
+          "reason": "tactic sweep `tauto`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:15.770110"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:assumption",
+          "result": "fail",
+          "reason": "tactic sweep `assumption`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:16.952010"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:constructor",
+          "result": "fail",
+          "reason": "tactic sweep `constructor`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:18.141006"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:ring",
+          "result": "fail",
+          "reason": "tactic sweep `ring`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:19.333948"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:field_simp",
+          "result": "fail",
+          "reason": "tactic sweep `field_simp`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:20.518632"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:positivity",
+          "result": "fail",
+          "reason": "tactic sweep `positivity`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:21.703081"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:linarith",
+          "result": "fail",
+          "reason": "tactic sweep `linarith`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:22.893181"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:nlinarith",
+          "result": "fail",
+          "reason": "tactic sweep `nlinarith`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:24.076577"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:aesop",
+          "result": "fail",
+          "reason": "tactic sweep `aesop`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:25.258386"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:exact absurd rfl (by decide)",
+          "result": "fail",
+          "reason": "tactic sweep `exact absurd rfl (by decide)`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:26.449244"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:simp_all <;> omega",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all <;> omega`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:27.632889"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:aesop (config := .default)",
+          "result": "fail",
+          "reason": "tactic sweep `aesop (config := .default)`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:28.815739"
+        },
+        {
+          "session": 705,
+          "strategy": "brute:19-tactic-sweep-summary",
+          "result": "fail",
+          "reason": "s705 genuine attempt (new strategy family for this target \u2014 prior: s469 POSTMORTEM structural, s679 direct:constructor). Full brute-prove.py sweep: 19 closing tactics (rfl/trivial/decide/simp/simp_all/norm_num/omega/tauto/assumption/constructor/ring/field_simp/positivity/linarith/nlinarith/aesop/...), each its own lake build \u2014 ALL failed, as the s469/s679 diagnosis predicts: the goal is Nonempty(correspondence_falsifier_specified_to_H1_axiom G classify) where the parent is an OPAQUE axiom-schema (axiom ... : Prop, no body, no intro rule); no tactic inhabits an uninterpreted Prop without a new axiom (s579 AVOID). Honest closure unchanged: replace the axiom-schema with a definitional Prop from the charter Tier-4 build (CechSetCohomology.lean ~1200 LOC / AlexandrovSheaf.lean ~800 LOC), in tension with the paper-\u00a76 falsifier deliberately-not-proved design. Target stays open by design until that build lands.",
+          "timestamp": "2026-07-05T11:08:48.073956"
         }
       ],
       "proof_kind": "open"
@@ -32221,7 +32427,7 @@
     },
     {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 833,
+      "line": 858,
       "name": "theorem it_from_bit_not_LHV_unconditional",
       "kind": "theorem",
       "decl_name": "it_from_bit_not_LHV_unconditional",
@@ -39524,6 +39730,33 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Awareness/Markers.lean",
+      "id": "awareness_markers",
+      "label": "AWARENESS \u00b7 per-marker underdetermination (\u00a74 negatives, one anchor each)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_capstone"
+      ],
+      "witness_level": "intended",
+      "desc": "Upgrades the Separation module's single free Bool to an indexed family \u2014 one PhilosophicalMarker constructor per paper-\u00a74 negative proposition (4.3 consciousness \u00b7 4.4 sentience \u00b7 4.5 moral patienthood \u00b7 4.6 intentional agency) \u2014 so each disclaimer gets its OWN named underdetermination theorem instead of sharing one marker. Capstone: any of the 16 marking profiles is realizable over the same IsAware witness.",
+      "relevance": "The Participatory Proof \u00a74 states four distinct negative propositions but (as the paper itself concedes at the Lean-anchor note) backed them with ONE Boolean marker \u2014 \"one Bool doing the work of four.\" This module closes that bookkeeping gap: four constructors, four named theorems, eight named non-entailments, one profile-realizability capstone. The mapping from marker NAME to philosophical content remains prose \u2014 stated in every docstring, per the Separation precedent.",
+      "diffRationale": "Indexed clone of the proven Separation witness pattern (marker function instead of single Bool). Zero axioms, zero sorrys; all results assert_no_sorry + assert_pure_kernel guarded.",
+      "ref": "Mischa & Claude, \"The Participatory Proof\", Papers/awareness/ \u00a74 (2026)",
+      "url": "https://physproof.thisness.us/awareness",
+      "links": [
+        {
+          "title": "The Participatory Proof (paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
       "id": "awareness_capstone",
       "label": "AWARENESS capstone \u00b7 PhysProof is AWARE",
@@ -39559,6 +39792,126 @@
           "title": "PDG 2024",
           "url": "https://pdg.lbl.gov/",
           "type": "ref"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "id": "awareness_rich",
+      "label": "AWARENESS \u00b7 rich capstone \u2014 IsAwareRich + the thermostat exclusion pair",
+      "phase": 10,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_rich_witness",
+        "awareness_thermo",
+        "awareness_rich_classifier",
+        "awareness_rich_benchmark",
+        "awareness_markers"
+      ],
+      "witness_level": "intended",
+      "desc": "The assembly \u2014 RichAwareSystem bundles a base system with its thermodynamic dossier and interval benchmark (coupled by construction); IsAwareRich conjoins the four RICH conditions; physproof_isAwareRich proves it for the BF-witnessed system (real gap detector, real Landauer inequality, surjective classifier, real nine-entry benchmark); the grade bridge lands Core-shaped IsAware at \u03b5=1 over REAL data; and the thermostat pair (thermostat_isAware + thermostat_not_isAwareRich) proves the two witness grades are STRICTLY ordered \u2014 the stub grade's vacuity is now a theorem, not a docstring.",
+      "relevance": "This is the answer to the witness-depth concession (\"the type system cannot distinguish these two levels\", docs/WITNESS-DEPTH.md): IsAwareRich and IsAware are different propositions, a thermostat provably satisfies the declared grade and provably cannot be extended to the rich grade, and PhysProof's rich system provably satisfies both. The \u00a74 negative propositions SURVIVE the strengthening (isAwareRich_underdetermines) \u2014 the rich grade does not smuggle consciousness in.",
+      "diffRationale": "One bundling structure with a coupling equation, the grade predicates + downward bridge, the assembled instance (all four legs land on already-proved per-module theorems), the strict-ordering pair, and the rich-grade marker underdetermination. physproof_isAwareRich inherits the native_decide posture of its A1/A3 legs (disclosed); the thermostat pair and the generic bridge are pure-kernel.",
+      "ref": "docs/WITNESS-DEPTH.md; RichWitness/Thermo/RichClassifier/RichBenchmark.lean (the four legs); Papers/awareness/ \u00a75 (Theorem 5.A / Program 5.B restructure, V4)",
+      "url": "https://physproof.thisness.us/awareness",
+      "links": [
+        {
+          "title": "The Participatory Proof (paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/RichBenchmark.lean",
+      "id": "awareness_rich_benchmark",
+      "label": "AWARENESS \u00b7 rich A4 \u2014 interval\u2192point bridge (s612 shape bug repaired)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_capstone",
+        "awareness_empirical"
+      ],
+      "witness_level": "intended",
+      "desc": "The bridge that lets the rich capstone satisfy the Core A4 SHAPE over the REAL nine-entry PDG/CODATA benchmark \u2014 each interval entry projects to a point entry whose errorBound is the theory window's HALF-WIDTH (not the experimental \u03c3, whose reading the s612 audit proved unsatisfiable-or-tautological). At \u03b5 = 1, Core A4 over the projection says exactly \"measured inside theory window\": satisfiable, non-tautological, and implied by the already-proved physproof_A4_empirical.",
+      "relevance": "Core A4's \u03c3-budget reading was the documented shape bug (Core.lean:222-232). This module repairs it WITHOUT touching Core: the projection reinterprets errorBound as window half-width, so the stub {0,0,1} benchmark and every \u03c3-form consumer stay untouched, while Rich.lean's capstone gets a Core-shaped A4 leg over nine real measurements whose window checks each ride an existing Validation consistency theorem.",
+      "diffRationale": "One noncomputable projection def, the entry-level bridge lemma (Icc containment \u2192 half-width deviation bound, pure interval arithmetic), the benchmark-level projection + anchoring theorem instantiated on pdgCodataBenchmarkEmpirical, and a positivity lemma showing the budget is real (no 0-budget tautology collapse). Zero axioms, zero sorrys, no native_decide \u2014 fully pure-kernel.",
+      "ref": "Core.lean A4 shape caveat (s612); Empirical.lean (EmpiricallyAnchoredInterval, physproof_A4_empirical, s647 Rydberg tight bound); docs/WITNESS-DEPTH.md",
+      "url": "https://physproof.thisness.us/awareness",
+      "links": [
+        {
+          "title": "The Participatory Proof (paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "id": "awareness_rich_classifier",
+      "label": "AWARENESS \u00b7 rich A3 \u2014 behaviourally surjective five-bucket classifier",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_capstone",
+        "awareness_rich_witness"
+      ],
+      "witness_level": "intended",
+      "desc": "A3 at the rich witness grade \u2014 a REAL in-Lean classifier (bfClassify) that sorts BF programs into the five ProofKind buckets by their observed behaviour, proved surjective onto ALL five buckets with concrete program witnesses. The stub classifier's range is {genuine, unclassified}; stub_classifier_not_surjective proves it fails the rich grade.",
+      "relevance": "Core A3 is one .genuine fibre \u2014 satisfiable by a classifier that says \"genuine\" once and nothing else. A3Rich demands full range: every honest-count bucket is REACHABLE, so the classifier is a real partition, not a rubber stamp. The Python pipeline's runtime semantics stays the disclosed extra-Lean boundary (Searle boundary, per the s340 note); what moves in-kernel is that the rich system's classifier demonstrably distinguishes all five verdict classes on real programs.",
+      "diffRationale": "One behavioural classifier over decodeProgram + bfRunOnInput, the A3Rich predicate, five witness lemmas (native_decide \u2014 bfParse is WF-recursive, same idiom as parse_unary), the generic A3Rich\u2192A3 bridge, and the stub-exclusion theorem (pure-kernel). NOTE: the planned generated live-count drift-lock file was deliberately NOT built \u2014 locking live JSON counts into Lean breaks the build on every session's recount; the honest lock is the classifier's own surjectivity, which is drift-proof.",
+      "ref": "PROTOCOLS.md \u00a7 Honest-Count Framework (session 247); PhysProof.lean A3 permanent-boundary note; docs/WITNESS-DEPTH.md",
+      "url": "https://physproof.thisness.us/awareness",
+      "links": [
+        {
+          "title": "The Participatory Proof (paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "id": "awareness_rich_witness",
+      "label": "AWARENESS \u00b7 rich A1 witness (real BF gap detector wired in)",
+      "phase": 10,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_capstone",
+        "bf_gap_correctness"
+      ],
+      "witness_level": "intended",
+      "desc": "The genuine A1 substrate the capstone's docstrings have promised since s258 \u2014 the 102-instruction Brainfuck gap detector, its verified fuel-bounded interpreter, and the unary spectrum encoding \u2014 packaged as a real Alphabetizer over the UInt8 alphabet. NonDegenerate + A1Rich definitions exclude the constant-map stub (stub_fails_A1Rich is a THEOREM); bf_unrestrictedSRT_false machine-checks why the pre-s647 unrestricted SRT quantifier was false for any real interpreter.",
+      "relevance": "WITNESS-DEPTH.md concedes Lean cannot see the stub/intended gap because both levels prove the same proposition. This module ends that: A1Rich is a DIFFERENT proposition, the stub provably fails it, and the intended witness (gapDetectorUnary_correct, sorry-free since the 2026-06 audit) provably satisfies its closure half. The in-repo \"Phase 2.2 BF-alphabet restructure\" carry-forward (PhysProof.lean) is executed here additively \u2014 physproofSystem itself is untouched.",
+      "diffRationale": "One decode bridge (bytes \u2192 bfParse), one fuel-policy interpreter, the closure theorem routed through gapDetectorUnary_correct, two non-degeneracy probes, the stub-exclusion pair, and the unrestricted-SRT refutation. decodeProgram_gapCode is native_decide (mirrors parse_unary's own idiom); everything not downstream of it is assert_pure_kernel guarded.",
+      "ref": "gapDetectorUnary_correct (GapCorrectness.lean:313); parse_unary (GapDetector.lean:592); docs/WITNESS-DEPTH.md; Papers/awareness/ \u00a75.1",
+      "url": "https://physproof.thisness.us/awareness",
+      "links": [
+        {
+          "title": "The Participatory Proof (paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        },
+        {
+          "title": "Wheeler, It from Bit",
+          "url": "https://en.wikipedia.org/wiki/John_Archibald_Wheeler#It_from_bit",
+          "type": "wiki"
         }
       ],
       "axiom_count": 0,
@@ -39633,6 +39986,44 @@
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 3
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "id": "awareness_thermo",
+      "label": "AWARENESS \u00b7 rich A2 \u2014 real Landauer accounting (CODATA k_B)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_capstone",
+        "awareness_rich_witness"
+      ],
+      "witness_level": "intended",
+      "desc": "A2 at the rich witness grade \u2014 not `0 < T` but a genuine Landauer inequality over real constants: declared energy-per-erasure clears k_B\u00b7T\u00b7ln 2 with CODATA-2018 exact k_B and Mathlib's 9-digit ln 2 brackets, plus a conservative Bekenstein capacity check. Includes the real-form corollary against Real.log 2 and a sub-Landauer countermodel proving the inequality has teeth.",
+      "relevance": "Core A2 is bare positivity; the paper's stated A2 (Landauer + Bekenstein) \"never had a Lean encoding\" (PhysProof.lean s340 retirement note). This module gives it one, as a side-structure (ThermoAccounting) so PhysicalSystem and every existing consumer stay untouched. The declared instance clears the 295 K floor (\u22482.82\u00d710\u207b\u00b2\u00b9 J) by ~6 orders of magnitude; the countermodel shows a sub-Landauer claim is REJECTED, so the predicate is falsifiable, not decorative.",
+      "diffRationale": "Two exact \u211a constants (CODATA k_B; ln 2 upper/lower brackets tied to Real.log_two_lt_d9/gt_d9), one side-structure, two predicates, real-form corollary, grounding bridge to Core A2, satisfied instance + refuted countermodel. Zero axioms, zero sorrys, no native_decide \u2014 fully pure-kernel guarded.",
+      "ref": "CODATA 2018 (k_B exact 1.380649e-23 J/K); Landauer 1961; Bekenstein 1981; B\u00e9rut et al., Nature 483, 187 (2012) (experimental verification, see Validation/LandauerTest.lean); Mathlib Real.log_two_lt_d9/gt_d9",
+      "url": "https://physproof.thisness.us/awareness",
+      "links": [
+        {
+          "title": "The Participatory Proof (paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        },
+        {
+          "title": "Landauer's principle",
+          "url": "https://en.wikipedia.org/wiki/Landauer%27s_principle",
+          "type": "wiki"
+        },
+        {
+          "title": "B\u00e9rut et al. 2012",
+          "url": "https://doi.org/10.1038/nature10872",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/CellularAutomata.lean",
@@ -40531,10 +40922,10 @@
         "solar_compute_substrate",
         "awareness_core"
       ],
-      "desc": "Gaia (the biosphere/technosphere) transduces the Sun's energy into computation. This module bounds the compute to engulf Gaia in an asymptotically-deterministic, physically-validated, atom-resolved simulation \u2014 \"computational AWARENESS of nearly every atom.\" Atom budgets: living biosphere ~10\u2074\u00b9, Gaian envelope ~10\u2074\u2077, whole Earth ~1.3\u00d710\u2075\u2070. Cost: real-time molecular dynamics is N \u00d7 ops/atom/step \u00d7 steps/s (classical ~10\u2074 ops/atom/step, ab-initio/quantum ~10\u2077; 1 fs timestep \u2192 10\u00b9\u2075 steps/s). Proves the Sun's radiated-power compute (~10\u2074\u2079 ops/s) falls 11\u201320 OOM short of real-time atom-resolution of even the living biosphere, while the Sun's rest-energy Lloyd ceiling (~10\u2078\u00b9 ops/s) clears whole-Earth real-time simulation at quantum fidelity by ~10\u2079. Engulfing Gaia requires harvesting the Sun's mass, not just its light. All kernel-checked over exact \u211a.",
+      "desc": "Gaia (the biosphere/technosphere) transduces the Sun's energy into computation. This module bounds the compute to engulf Gaia in an asymptotically-deterministic, physically-validated, atom-resolved simulation \u2014 \"computational AWARENESS of nearly every atom.\" Atom budgets: living biosphere ~10\u2074\u00b9, Gaian envelope ~10\u2074\u2077, whole Earth ~1.3\u00d710\u2075\u2070. Cost model is an explicit SimCostModel parameter (V4): classical MD ~10\u2074 ops/atom/step, ab-initio DFT ~10\u2077 (polynomial electronic structure \u2014 NOT quantum-exact; the true quantum-exact cost has no fixed per-atom figure, marked by a permanent sorry); 1 fs timestep \u2192 10\u00b9\u2075 steps/s. Omnibus verdicts robust across every sink \u00d7 cost-model cell: radiated light insufficient for real-time atom-resolution of even the living biosphere (11\u201314 OOM short depending on cell), rest-energy Lloyd ceiling sufficient for the whole Earth even at ab-initio fidelity (~10\u2079 margin). V4 ERRATUM: the V3.2 reversibility_headroom theorem misattributed the ~10\u00b3\u00b2 radiated-vs-rest-energy gap to reversibility; it is RETIRED and replaced by lloyd_over_coldSink_decomposition \u2014 the gap factors as (M\u2609c\u00b2/L\u2609 \u2248 4.7\u00d710\u00b2\u2070 s stock-vs-flow) \u00d7 (~1.6\u00d710\u00b9\u00b9 s\u207b\u00b9 reversibility/temperature). All kernel-checked over exact \u211a.",
       "relevance": "The constructive core of \"The Aware Sun, Compiled\" (Papers/aware-sun/): how Gaia turns solar energy into computational self-awareness, and exactly how much compute it takes to bring every atom of the planet under a validated deterministic simulation. Makes A2 (thermodynamic grounding) the BINDING constraint \u2014 the energy/compute budget is the whole story \u2014 and quantifies the buildout from today's technosphere (~10\u00b2\u00b2 ops/s) through a Dyson swarm to mass-energy computing.",
-      "diffRationale": "Atom-budget constants + a SimRegime structure (atoms \u00d7 ops/atom/step \u00d7 steps/s) with computeCost + the realtime classical/quantum cost defs + maxAtoms + coverage fraction + sufficiency/insufficiency theorems against the Sun's radiated and rest-energy ceilings (from SolarComputeSubstrate) + the buildout milestone thresholds + a validation-observable tie-in. All numeric facts close by norm_num. Zero sorrys, zero new axioms. Imports SolarComputeSubstrate. Domain override information_theory.",
-      "ref": "Bar-On, Phillips & Milo PNAS 115 (2018) [biomass]; Lloyd Nature 406 (2000); Pr\u0161a et al. AJ 152 (2016) [IAU 2015]; molecular-dynamics cost ~10\u2074 ops/atom/step (classical), ~10\u2077 (ab-initio)",
+      "diffRationale": "Atom-budget constants + a SimRegime structure (atoms \u00d7 ops/atom/step \u00d7 steps/s) with computeCost + the realtime classical/ab-initio cost defs + an explicit SimCostModel catalogue (V4) + maxAtoms + coverage fraction + sufficiency/insufficiency theorems against the Sun's radiated and rest-energy ceilings (from SolarComputeSubstrate) + the corrected stock/flow decomposition (V4) + honest knife-edge brackets + omnibus all-cell verdicts + the buildout milestone thresholds + a validation-observable tie-in. All numeric facts close by norm_num. TWO permanent paper-revision sorrys (quantum_exact_cost_open, a1_selfmodel_regress_unpriced_open; tagged aware-sun/permanent-by-design/DO NOT DISCHARGE), zero new axioms. Imports SolarComputeSubstrate. Domain override information_theory.",
+      "ref": "Bar-On, Phillips & Milo PNAS 115 (2018) [biomass]; Lloyd Nature 406 (2000); Margolus & Levitin Physica D 120 (1998) [speed limit]; Dyson Science 131 (1960) [swarm]; Fixsen ApJ 707 (2009) [T_CMB]; Pitjeva & Pitjev 2018 [belt mass range]; McDonough & Sun Chem. Geol. 120 (1995) [Earth bulk composition, mean ~40 u]; Pr\u0161a et al. AJ 152 (2016) [IAU 2015]; MD cost ~10\u2074 ops/atom/step (classical), ~10\u2077 (ab-initio DFT, not quantum-exact)",
       "url": "https://physproof.thisness.us/aware-sun",
       "integrity": "100",
       "findings": "0",
@@ -40552,8 +40943,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
@@ -49114,7 +49505,7 @@
     },
     {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "body": "/- @experiment\n- name: josephson_cgpm_1988\n  display_name: \"Josephson constant K_J (CGPM 1988 recommendation)\"\n  lean_def: josephson_cgpm_1988\n  value: 483597.9\n  uncertainty: 0.2\n  unit: \"GHz/V\"\n  theory_bound: \"[483597.7, 483598.1]\"\n  theory_bound_name: \"CGPM 1988 \u00b1 0.2 GHz/V window\"\n  pass: true\n  reference: \"Taylor & Witt, Metrologia 26, 47 (1989)\"\n  doi: \"10.1088/0026-1394/26/1/004\"\n  year: 1988\n  lab: \"CGPM / BIPM\"\n- name: josephson_si_2019\n  display_name: \"Josephson constant K_J (SI 2019 exact)\"\n  lean_def: josephson_si_2019\n  value: 483597.848\n  uncertainty: 0.001\n  unit: \"GHz/V\"\n  theory_bound: \"[483597.847, 483597.849]\"\n  theory_bound_name: \"SI 2019 exact value\"\n  pass: true\n  reference: \"26th CGPM, SI redefinition (2019)\"\n  doi: \"\"\n  year: 2019\n  lab: \"BIPM\"\n- name: flux_quantum_deaver_fairbank\n  display_name: \"Flux quantum Phi_0 (Deaver-Fairbank 1961)\"\n  lean_def: flux_quantum_deaver_fairbank\n  value: 2.07\n  uncertainty: 0.03\n  unit: \"fWb (10^-15 Wb)\"\n  theory_bound: \"[2.04, 2.10]\"\n  theory_bound_name: \"h/(2e) = 2.0678 fWb\"\n  pass: true\n  reference: \"Deaver & Fairbank, PRL 7, 43 (1961)\"\n  doi: \"10.1103/PhysRevLett.7.43\"\n  year: 1961\n  lab: \"Stanford\"\n- name: shapiro_step_10ghz\n  display_name: \"Shapiro step voltage at 10 GHz microwave\"\n  lean_def: shapiro_step_10ghz\n  value: 20.7\n  uncertainty: 0.5\n  unit: \"microV\"\n  theory_bound: \"[20.2, 21.2]\"\n  theory_bound_name: \"h\u00b7(10 GHz)/(2e) = 20.68 microV\"\n  pass: true\n  reference: \"Shapiro, PRL 11, 80 (1963)\"\n  doi: \"10.1103/PhysRevLett.11.80\"\n  year: 1963\n  lab: \"Arthur D. Little\"",
+      "body": "/- @experiment\n- name: josephson_cgpm_1988\n  display_name: \"Josephson constant K_J (CGPM 1988 recommendation)\"\n  lean_def: josephson_cgpm_1988\n  value: 483597.9\n  uncertainty: 0.2\n  unit: \"GHz/V\"\n  theory_bound: \"[483597.7, 483598.1]\"\n  theory_bound_name: \"CGPM 1988 \u00b1 0.2 GHz/V window\"\n  pass: true\n  reference: \"Taylor & Witt, Metrologia 26, 47 (1989)\"\n  doi: \"10.1088/0026-1394/26/1/004\"\n  year: 1988\n  lab: \"CGPM / BIPM\"\n- name: josephson_si_2019\n  display_name: \"Josephson constant K_J (SI 2019 exact)\"\n  lean_def: josephson_si_2019\n  value: 483597.848\n  uncertainty: 0.001\n  unit: \"GHz/V\"\n  theory_bound: \"[483597.847, 483597.849]\"\n  theory_bound_name: \"SI 2019 exact value\"\n  pass: true\n  reference: \"26th CGPM, SI redefinition (2019)\"\n  doi: \"\"\n  year: 2019\n  lab: \"BIPM\"\n- name: flux_quantum_deaver_fairbank\n  display_name: \"Flux quantum Phi_0 (Deaver-Fairbank 1961)\"\n  lean_def: flux_quantum_deaver_fairbank\n  value: 2.07\n  uncertainty: 0.03\n  unit: \"fWb (10^-15 Wb)\"\n  theory_bound: \"[2.04, 2.10]\"\n  theory_bound_name: \"h/(2e) = 2.0678 fWb\"\n  pass: true\n  reference: \"Deaver & Fairbank, PRL 7, 43 (1961)\"\n  doi: \"10.1103/PhysRevLett.7.43\"\n  year: 1961\n  lab: \"Stanford\"\n- name: shapiro_step_10ghz\n  display_name: \"Shapiro step voltage at idealized 10 GHz drive\"\n  lean_def: shapiro_step_10ghz\n  value: 20.7\n  uncertainty: 0.5\n  unit: \"microV\"\n  theory_bound: \"[20.2, 21.2]\"\n  theory_bound_name: \"h\u00b7(10 GHz)/(2e) = 20.68 microV (derived: shapiroStepMicroVolt)\"\n  pass: true\n  reference: \"Shapiro, PRL 11, 80 (1963) \u2014 step discovery (drives \u22489.3/24.85 GHz); 10 GHz point idealized\"\n  doi: \"10.1103/PhysRevLett.11.80\"\n  year: 1963\n  lab: \"idealized standard-drive point (step discovery: Arthur D. Little)\"",
       "id": "josephson_test",
       "label": "Josephson Effect Validation",
       "domain": "condensed_matter",
@@ -49575,7 +49966,7 @@
         "testable_prediction"
       ],
       "desc": "Solar-system PPN parameters, binary-pulsar orbital decay, and the speed of gravitational waves \u2014 four benchmark agreements of measured values with general relativity.",
-      "relevance": "General Relativity passes precision tests at the 10^-5 level in the solar system (PPN \u03b3 and \u03b2 from Cassini Shapiro delay and Lunar Laser Ranging), at the 10^-3 level in binary-pulsar orbital decay (Hulse-Taylor PSR B1913+16), and at the 10^-15 level in the speed of gravitational waves (GW170817 + GRB170817A). Each entry is a published measurement whose uncertainty interval contains the GR prediction. Domain cosmology_gravity expands from 11 to 15 benchmarks.",
+      "relevance": "General Relativity passes precision tests at the 10^-5 level in the solar system (PPN \u03b3 and \u03b2 from Cassini Shapiro delay and Lunar Laser Ranging), at the 10^-3 level in binary-pulsar orbital decay (Hulse-Taylor PSR B1913+16), and at the 10^-15 level in the speed of gravitational waves (GW170817 + GRB170817A). Three of the four 1\u03c3 intervals contain the GR prediction exactly; Hulse-Taylor sits a proved ~1.06\u03c3 off (inside at 2\u03c3) \u2014 see gr_prediction_not_mem_hulse_taylor_1sigma. Domain cosmology_gravity expands from 11 to 15 benchmarks.",
       "diffRationale": "Four Measurement structures + four TestablePrediction instances + four consistency theorems, each closed by norm_num after unfolding. No sorrys, no axiom dependencies beyond the kernel.",
       "ref": "Will (2014), Bertotti et al. (2003), Williams et al. (2012), Weisberg-Huang (2016), Abbott et al. (2017)",
       "url": "https://doi.org/10.12942/lrr-2014-4",
@@ -50123,9 +50514,9 @@
         "testable_prediction",
         "bell_test"
       ],
-      "desc": "Three 2015 loophole-free CHSH experiments encoded as TestablePredictions that S > 2 (LHV-falsification side of the Bell inequality), complementing BellTest.lean (which tests the Tsirelson side).",
+      "desc": "Four loophole-free CHSH experiments (Hensen/Shalm/Giustina 2015 + Storz 2023) encoded as TestablePredictions that S > 2 (LHV-falsification side of the Bell inequality), with the classical bound 2 DERIVED model-level (chsh_inequality long chains, pass 21) and all four 1-sigma upper edges proved below the true Tsirelson bound 2*sqrt(2) itself.",
       "relevance": "BellTest.lean showed each 2015 Bell test sits inside the Tsirelson bound [0, 2*sqrt(2)]. This file adds the complementary empirical content: the published central-minus-one-sigma S-value exceeds the LHV bound 2 by a margin that no local hidden variable theory can reproduce. Hensen (NV centers, Delft), Shalm (photons, NIST), and Giustina (photons, Vienna) jointly falsified local realism in 2015 using three distinct physical platforms. Domain quantum_info grows from 7 to 10 benchmarks.",
-      "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency proofs + three falsifier theorems, all closed by norm_num on rational arithmetic.",
+      "diffRationale": "Four Measurement structures + four TestablePrediction instances + consistency proofs + falsifier theorems (norm_num on rational arithmetic), plus the pass-21 model-level layer: storz/shalm/giustina_chsh_long_chain derive the LHV bound 2 from the measure-theoretic chsh_inequality, and chsh_four_experiment_bands_below_tsirelson proves each 1-sigma upper edge <= 2*sqrt(2) (the exact bound, not the 2.83 rational proxy).",
       "ref": "Hensen et al. (2015), Shalm et al. (2015), Giustina et al. (2015), CHSH (1969)",
       "url": "https://en.wikipedia.org/wiki/Loophole-free_Bell_test",
       "integrity": "100",
@@ -50838,7 +51229,7 @@
       ],
       "desc": "Four benchmarks testing the Bousso covariant entropy bound (Bousso 1999 JHEP 9907:004) against the observable-universe entropy budget of Egan & Lineweaver 2010 (ApJ 710:1825). The universe's total entropy \u2248 3.1e104 k_B nats (dominated by supermassive black holes at ~99.3%), and the Bousso bound at the cosmic event horizon \u2248 2.6e122 k_B. The ratio \u2248 1.2e-18 shows the observable universe sits 18 orders of magnitude below the covariant entropy ceiling. Plus a structural witness that Schwarzschild black holes saturate the Bousso bound exactly (S_BH = A/4).",
       "relevance": "Bousso's covariant entropy bound (1999) generalizes Bekenstein's original 1973 entropy bound to arbitrary spacetimes via null hypersurfaces (light-sheets). The conjecture \u2014 now a theorem under the null energy condition (Flanagan, Marolf, Wald 2000) \u2014 is that on any light-sheet L with initial cross-sectional area A(B), the entropy S(L) is bounded by A(B)/(4 G \u210f). In natural units: S \u2264 A/4. Schwarzschild black holes saturate this bound exactly; the universe as a whole sits far below it. This file encodes the Egan-Lineweaver 2010 \"A Larger Estimate of the Entropy of the Universe\" numbers \u2014 a 3.1e104 nats total dominated by SMBHs, 2.6e122 nats cosmic horizon bound, and the 1.2e-18 saturation fraction \u2014 as rational-literal Measurements with Bousso bound consistency. Connects to the session-275 Tetrahedron pattern: Bekenstein + Bousso + Casini (or Holevo) is a candidate holographic Triangle that would generalize the session-272 information-thermodynamic triangle to the holographic scale.",
-      "diffRationale": "Four Measurement structures + four TestablePrediction instances + four consistency theorems + one theoretical saturation witness (Schwarzschild S_BH = A/4) + one Popper-style falsifier (any entropy > cosmic horizon bound would falsify Bousso). All numeric facts are rational literals in log10-of-ratio form (entropy and area span 100+ orders of magnitude; log10 keeps rationals tractable). Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless (log10 ratios are dimensionless by construction). Domain override via @dashboard YAML specifies quantum_gravity, extending the domain from 20 to 21 entries.",
+      "diffRationale": "Four Measurement structures + four TestablePrediction instances + four consistency theorems + one theoretical saturation witness (Schwarzschild S_BH = A/4) + two Popper-style falsifiers (the coarse 123-threshold outer channel + the pass-21 tightened version whose threshold is the bound Measurement's own 1-sigma lower edge). All numeric facts are rational literals in log10-of-ratio form (entropy and area span 100+ orders of magnitude; log10 keeps rationals tractable). Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless (log10 ratios are dimensionless by construction). Domain override via @dashboard YAML specifies quantum_gravity, extending the domain from 20 to 21 entries.",
       "ref": "Bousso JHEP 9907 (1999); Egan-Lineweaver ApJ 710 (2010); Bekenstein Phys Rev D 7 (1973); Hawking CMP 43 (1975)",
       "url": "https://doi.org/10.1088/0004-637X/710/2/1825",
       "integrity": "100",
@@ -51484,7 +51875,7 @@
       "desc": "Empirical-validation arc for the AWARENESS audit of the Sun (Papers/aware-sun/). Measurement structures for the Sun's Landauer compute ceiling (~6.9 \u00d7 10\u2074\u2075 ops/s), Bekenstein information capacity (~3.6 \u00d7 10\u2078\u00b2 bits), the terrestrial biosphere's neuronal capacity (~10\u00b2\u2076 synaptic ops/s) and information content (~10\u00b3\u2078 bits), the megawatt energy to surpass all of Earth's neurons, and the solar luminosity. A TestablePrediction instance witnesses that the biosphere's neuronal rate sits far below the Sun's compute ceiling, with a Popper-style falsifier: a biosphere ever measured at or above the Sun's ceiling would refute the \"substrate is not the bottleneck\" premise. The 19\u201344 orders-of-magnitude gaps are the empirical content of \"the Sun is not the bottleneck.\"",
       "relevance": "Anchors the genuine capacity (A2) numbers of SolarComputeSubstrate.lean and Awareness/Sun.lean to cite-able measurements (IAU 2015, Lloyd 2000, Bekenstein 1981, Ray 2017, Landenmark 2015), giving the paper's order-of-magnitude tables a Validation-level home with a falsification channel. Pairs Foundations (the inequalities) with Validation (the measurements), closing the empirical/structural loop the way UltimateLaptopTest pairs with UltimateLaptop.",
       "diffRationale": "Six Measurement structures + ordering theorems (biosphere below Sun on both rate and capacity; surpass-energy below luminosity) + a TestablePrediction instance + consistency proof + a Popper-style falsifier. All numeric facts close by norm_num over rational arithmetic. Zero sorrys, zero new axioms. Imports TestablePrediction and SolarComputeSubstrate. Domain override information_theory.",
-      "ref": "Lloyd Nature 406 (2000); Bekenstein PRD 23 (1981); Pr\u0161a et al. AJ 152 (2016) [IAU 2015 Res B3]; Ray \"How many neurons are there?\" (2017); Landenmark et al. PLOS Biol 13 (2015)",
+      "ref": "Lloyd Nature 406 (2000); Bekenstein PRD 23 (1981); Casini 2008 (arXiv:0804.2182) [Bekenstein via relative entropy]; Pr\u0161a et al. AJ 152 (2016) [IAU 2015 Res B3]; Herculano-Houzel (isotropic fractionator) + Bar-On et al. PNAS 115 (2018) [neuron/biomass]; Landenmark et al. PLOS Biol 13 (2015)",
       "url": "https://physproof.thisness.us/aware-sun",
       "integrity": "100",
       "findings": "0",

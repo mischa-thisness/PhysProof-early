@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-05T17:23:50.539516+00:00",
+  "generated": "2026-07-05T20:21:05.438033+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -796,7 +796,7 @@
     {
       "name": "energy_ratio",
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "line": 229,
+      "line": 230,
       "unused": [
         "hR"
       ],
@@ -1289,6 +1289,17 @@
       "proof_preview": "by   intro x hx            unfold ReflPos.timeTranslateTestFn at hx   simp only [neg_neg] at hx   have hsupp := hf _ hx      rw [ReflPos.positiveTimeHalfSpace, "
     },
     {
+      "name": "toPoint_errorBound_pos",
+      "file": "PhysProof/Foundations/Awareness/RichBenchmark.lean",
+      "line": 144,
+      "unused": [
+        "hlt"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "proof_preview": "by   simp only [IntervalBenchmarkExperiment.toPoint]   linarith"
+    },
+    {
       "name": "tooth_eq_left",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
       "line": 1109,
@@ -1389,10 +1400,10 @@
     }
   ],
   "stats": {
-    "total_findings": 123,
+    "total_findings": 124,
     "findings_with_3plus": 7,
     "high_confidence": 19,
-    "low_confidence": 104,
+    "low_confidence": 105,
     "high_confidence_3plus": 3
   }
 }

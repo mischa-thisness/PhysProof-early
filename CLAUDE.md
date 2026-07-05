@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-05T13:10:04-06:00 -->
+<!-- Last updated: 2026-07-05T14:21:12-06:00 -->
 
 ## Current Project State
 
@@ -326,11 +326,11 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 14
+- Open: 12
 - Done: 679 (genuine proofs, provenance-verified)
 - Done (historical): 813 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 14
+- Ready: 12
 - Blocked: 0
 - Stuck: 0
 
@@ -349,7 +349,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       706 sessions
+       707 sessions
 
 ### Next Priority
-(check latest journal)
+1. **Pass 23 only under the hb 417 filter** — the tail is single-site value
+   locks; the one genuine derivation is Buzek–Hillery achievability
+   (M-tier). Do not build the Lloyd lock as specified (redesign needed).
+2. **The admission-tagging lint:** in-file `HONEST_OPEN_GAP` marker without
+   `.sorry-db` permanent tags = one-line integrity check; would have
+   prevented this session's misroute. Small housekeeping item.
+3. **The prose-vs-source auditor** (hb 420) keeps accumulating evidence:
+   three citation-defect catches in three sessions, all found by adversarial
+- …(truncated — see latest journal)
