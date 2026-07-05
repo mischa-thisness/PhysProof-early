@@ -1,22 +1,14 @@
 {
-  "generated": "2026-07-05T13:09:26.345265",
+  "generated": "2026-07-05T13:40:30.405997",
   "stats": {
-    "total": 14,
-    "total_sorry_tokens": 14,
-    "done": 679,
-    "done_historical": 813,
-    "provenance_census": {
-      "present": 680,
-      "axiomatized": 5,
-      "vanished": 106,
-      "missing": 23,
-      "unverifiable": 0
-    },
+    "total": 12,
+    "total_sorry_tokens": 12,
+    "done": 813,
     "vacuous": 1,
-    "ready": 14,
+    "ready": 12,
     "blocked": 0,
     "stuck": 0,
-    "permanent": 11,
+    "permanent": 13,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -11412,7 +11404,7 @@
       "name": "theorem quantum_exact_cost_open",
       "kind": "theorem",
       "decl_name": "quantum_exact_cost_open",
-      "status": "open",
+      "status": "permanent",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
@@ -11424,10 +11416,15 @@
         "solar_compute_substrate"
       ],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": [],
+      "attempts": 1,
+      "last_attempt": "2026-07-05T13:46:03.507892",
+      "last_attempt_notes": "[fail] verification:statement-verify-and-classify: s707 statement verification BEFORE attack (the briefing made this the #1 objective): the target is NOT attackable \u2014 it is a s706 V4 paper-revision PERMANENT admission. In-file evidence: section header 'Permanent honest gaps (V4 \u2014 paper-revision admissions)', docstring 'DO NOT DISCHARGE \u2014 this sorry marks the fidelity boundary, not a TODO', trailing HONEST_OPEN_GAP comment, and an explicit CANDOR note that the literal Prop closes with the degenerate witness \u27e8\"x\",0,0\u27e9 (so proving it as stated = the forbidden hollow close; the sorry is symbolic). Root cause of the misroute: s706 never applied the .sorry-db tags. Repaired this session (tags + status=permanent). Same treatment for the sibling a1_selfmodel_regress_unpriced_open. No proof effort applied \u2014 attacking a do-not-discharge admission would falsify the framework per CLAUDE.md invariant 2.",
+      "tags": [
+        "honest-open-gap",
+        "aware-sun",
+        "paper-admission",
+        "permanent-by-design"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -11437,7 +11434,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "attempt_history": [
+        {
+          "session": 707,
+          "strategy": "verification:statement-verify-and-classify",
+          "result": "fail",
+          "reason": "s707 statement verification BEFORE attack (the briefing made this the #1 objective): the target is NOT attackable \u2014 it is a s706 V4 paper-revision PERMANENT admission. In-file evidence: section header 'Permanent honest gaps (V4 \u2014 paper-revision admissions)', docstring 'DO NOT DISCHARGE \u2014 this sorry marks the fidelity boundary, not a TODO', trailing HONEST_OPEN_GAP comment, and an explicit CANDOR note that the literal Prop closes with the degenerate witness \u27e8\"x\",0,0\u27e9 (so proving it as stated = the forbidden hollow close; the sorry is symbolic). Root cause of the misroute: s706 never applied the .sorry-db tags. Repaired this session (tags + status=permanent). Same treatment for the sibling a1_selfmodel_regress_unpriced_open. No proof effort applied \u2014 attacking a do-not-discharge admission would falsify the framework per CLAUDE.md invariant 2.",
+          "timestamp": "2026-07-05T13:46:03.507892"
+        }
+      ],
+      "last_attempt_session": 707
     },
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
@@ -11445,7 +11452,7 @@
       "name": "theorem a1_selfmodel_regress_unpriced_open",
       "kind": "theorem",
       "decl_name": "a1_selfmodel_regress_unpriced_open",
-      "status": "open",
+      "status": "permanent",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
@@ -11458,9 +11465,14 @@
       ],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": [],
+      "last_attempt": "2026-07-05T13:45:46.348492",
+      "last_attempt_notes": "s707 classification repair: s706 V4 paper-revision PERMANENT admission (in-file HONEST_OPEN_GAP + DO-NOT-DISCHARGE markers) missing its .sorry-db tags \u2014 classifier routed it attackable. Literal Prop degenerately provable (\u27e82, by norm_num\u27e9 per docstring); the sorry marks the unpriced A1 self-model regress (simulator's own atoms excluded from the budget). Same class as sun_*_open.",
+      "tags": [
+        "honest-open-gap",
+        "aware-sun",
+        "paper-admission",
+        "permanent-by-design"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -52306,8 +52318,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
