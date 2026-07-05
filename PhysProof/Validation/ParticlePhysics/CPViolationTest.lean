@@ -389,6 +389,70 @@ theorem ckm_unitarity_row1_matches_derived :
       TestablePrediction.isConsistent (alpha := CKMUnitarityTest) :=
   ⟨unitary_row1_normsq_sum, by rw [Set.mem_Icc]; norm_num, ckmUnitarityTest_consistent⟩
 
+/-! ## Pass 22: the Kobayashi–Maskawa three-generation necessity, kinematic core
+
+The file has always CITED Kobayashi–Maskawa 1973 ("CP violation requires 3+
+generations") and asserted "J ≠ 0 is the CP-violation condition" in prose;
+until pass 22 nothing in the repo proved the structural half. The theorem
+below is that half: for **every** `2×2` unitary mixing matrix, the
+rephasing-invariant quartet — the two-generation Jarlskog combination
+`Im(V_ud·V_cs·V*_us·V*_cd)` — vanishes identically. A measured `J > 0`
+(this file's `jarlskog_invariant`, ~20σ from zero) is therefore *impossible*
+in a two-generation quark sector. -/
+
+/-- **The two-generation Jarlskog invariant vanishes identically.** For every
+    `U ∈ U(2)`, `Im(U₀₀·U₁₁·conj U₀₁·conj U₁₀) = 0`: row orthogonality
+    `(U·Uᴴ)₀₁ = 0` gives `U₀₀·conj U₁₀ = −U₀₁·conj U₁₁`, so the quartet
+    collapses to `−|U₀₁|²·|U₁₁|²` — a real number. This is the kinematic core
+    of Kobayashi–Maskawa 1973: with two generations there is no rephasing-
+    invariant CP-violating phase; the KM phase needs `n ≥ 3`. -/
+theorem two_generation_jarlskog_vanishes (U : Matrix.unitaryGroup (Fin 2) ℂ) :
+    ((U : Matrix (Fin 2) (Fin 2) ℂ) 0 0 * (U : Matrix (Fin 2) (Fin 2) ℂ) 1 1 *
+      star ((U : Matrix (Fin 2) (Fin 2) ℂ) 0 1) *
+      star ((U : Matrix (Fin 2) (Fin 2) ℂ) 1 0)).im = 0 := by
+  set M : Matrix (Fin 2) (Fin 2) ℂ := (U : Matrix (Fin 2) (Fin 2) ℂ) with hM
+  have h : M * star M = 1 := Matrix.mem_unitaryGroup_iff.mp U.2
+  have h01 := congrFun (congrFun h 0) 1
+  rw [Matrix.mul_apply, Fin.sum_univ_two] at h01
+  rw [show ((1 : Matrix (Fin 2) (Fin 2) ℂ) 0 1) = 0 from
+    Matrix.one_apply_ne (by decide)] at h01
+  simp only [Matrix.star_apply] at h01
+  -- h01 : M 0 0 * star (M 1 0) + M 0 1 * star (M 1 1) = 0
+  have h2 : M 0 0 * star (M 1 0) = -(M 0 1 * star (M 1 1)) := by
+    linear_combination h01
+  have key : M 0 0 * M 1 1 * star (M 0 1) * star (M 1 0)
+      = -((Complex.normSq (M 0 1) : ℂ) * (Complex.normSq (M 1 1) : ℂ)) := by
+    calc M 0 0 * M 1 1 * star (M 0 1) * star (M 1 0)
+        = (M 0 0 * star (M 1 0)) * (M 1 1 * star (M 0 1)) := by ring
+      _ = -(M 0 1 * star (M 1 1)) * (M 1 1 * star (M 0 1)) := by rw [h2]
+      _ = -((M 0 1 * star (M 0 1)) * (M 1 1 * star (M 1 1))) := by ring
+      _ = -((Complex.normSq (M 0 1) : ℂ) * (Complex.normSq (M 1 1) : ℂ)) := by
+          simp only [Complex.star_def, Complex.mul_conj]
+  rw [key, ← Complex.ofReal_mul]
+  simp
+
+/-- **Three generations are REQUIRED for the measured CP violation (pass 22).**
+    Conjunction of the two kernel-checked halves of the Kobayashi–Maskawa
+    argument: (1) *structure* — in any two-generation quark sector the
+    Jarlskog combination is identically zero (`two_generation_jarlskog_vanishes`,
+    for every `U ∈ U(2)`); (2) *measurement* — the observed Jarlskog invariant
+    is strictly positive (`jarlskog_positive`, `J = (3.08 ± 0.15)×10⁻⁵`).
+    Together: the measured quark mixing cannot live in a two-generation
+    sector — the 1973 KM prediction of a third generation, as a
+    kernel-checked incompatibility.
+
+    **Honest scope.** The structural half is exact for all of `U(2)`. The
+    *value* of `J` in the three-generation sector remains a measured Yukawa
+    free parameter (OPEN) — this lock derives the necessity argument's
+    kinematic core, not the CKM phase itself. -/
+theorem three_generations_required_matches_derived :
+    (∀ U : Matrix.unitaryGroup (Fin 2) ℂ,
+        ((U : Matrix (Fin 2) (Fin 2) ℂ) 0 0 * (U : Matrix (Fin 2) (Fin 2) ℂ) 1 1 *
+          star ((U : Matrix (Fin 2) (Fin 2) ℂ) 0 1) *
+          star ((U : Matrix (Fin 2) (Fin 2) ℂ) 1 0)).im = 0) ∧
+    (0 : ℝ) < (jarlskog_invariant.value : ℝ) :=
+  ⟨two_generation_jarlskog_vanishes, jarlskog_positive⟩
+
 /-! ## Type checks -/
 
 #check ckm_vud
@@ -406,6 +470,8 @@ theorem ckm_unitarity_row1_matches_derived :
 #check ckmUnitarityTest_consistent
 #check unitary_row1_normsq_sum
 #check ckm_unitarity_row1_matches_derived
+#check two_generation_jarlskog_vanishes
+#check three_generations_required_matches_derived
 
 /-! ## Long-chain reasoning: CKM hierarchy + unitarity + CP-violation + suppression -/
 
