@@ -121,6 +121,7 @@ PAPER: CDF Collaboration, "High-precision measurement of the W boson mass", Scie
 
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.ParticlePhysics.GUTTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -170,10 +171,17 @@ theorem w_lighter_than_z :
     (w_boson_mass_cms.value : ℝ) < z_boson_mass_pdg.value := by
   simp [w_boson_mass_cms, z_boson_mass_pdg]; norm_num
 
-/-- The ratio m_W/m_Z is consistent with cos θ_W ≈ 0.8815.
-    SM predicts m_W/m_Z = cos θ_W. With sin²θ_W = 0.23121,
-    cos θ_W = √(1 - 0.23121) ≈ 0.8768. The measured ratio should
-    be in [0.87, 0.89]. -/
+/-- The ratio m_W/m_Z lies in the sanity band [0.87, 0.89].
+
+    **Scheme note (corrected pass 22).** An earlier docstring justified this
+    band from the MS-bar value `sin²θ_W = 0.23121` — a scheme conflation:
+    `√(1 − 0.23121) ≈ 0.8768`, while the measured ratio is `0.88126`. The
+    ON-SHELL scheme *defines* `sin²θ_W := 1 − m_W²/m_Z²`, and the measured
+    masses give `0.22338` (see `sin_sq_thetaW_onshell_in_band` below); the
+    ~0.008 gap to the MS-bar `0.23121` is genuine scheme/radiative physics
+    (`thetaW_scheme_gap_in_band`), not an inconsistency. The wide [0.87,
+    0.89] band absorbs both schemes, which is why the conflation went
+    unnoticed. -/
 theorem w_z_ratio_consistent :
     (w_boson_mass_cms.value : ℝ) / z_boson_mass_pdg.value ∈ Set.Icc (87/100 : ℝ) (89/100) := by
   simp [w_boson_mass_cms, z_boson_mass_pdg]
@@ -269,8 +277,9 @@ theorem zBosonMassTest_consistent :
        gauge-boson masses are formally disjoint at 1σ — gap ≥ 10.8 GeV.
 
     2. **m_W / m_Z = cos θ_W band** (`w_z_ratio_consistent`): ratio
-       in `[0.87, 0.89]` — Weinberg angle cos θ_W consistent with
-       sin²θ_W ≈ 0.231.
+       in `[0.87, 0.89]` — the on-shell Weinberg relation `m_W/m_Z = cos θ_W`
+       at `sin²θ_W^{on-shell} = 0.2234` (see `sin_sq_thetaW_onshell_in_band`;
+       the MS-bar 0.23121 differs by genuine scheme physics).
 
     3. **CDF II anomaly inconsistency** (`cdf_anomaly_inconsistent`):
        CMS 2024 measurement excludes the CDF II value `[80.42, 80.45]`
@@ -287,5 +296,52 @@ theorem w_z_long_chain_electroweak_precision_with_cdf_tension :
    cdf_anomaly_inconsistent⟩
 
 #check w_z_long_chain_electroweak_precision_with_cdf_tension
+
+/-! ## Pass 22: the on-shell weak mixing angle, derived from the masses
+
+The on-shell renormalization scheme *defines* `sin²θ_W := 1 − m_W²/m_Z²`
+(Sirlin 1980). Applied to this file's CMS-2024/PDG-2024 mass literals that
+definition is exact rational kinematics — the same fixed-point pricing idiom
+as CKM row unitarity (pass 18). The MS-bar value `0.23121` (GUTTest's
+`weak_mixing_angle_pdg`) is a DIFFERENT scheme; the ~0.008 gap between the
+two is genuine radiative-correction physics, bracketed below, not error. -/
+
+/-- **The on-shell weak mixing angle from the measured masses:**
+    `sin²θ_W^{on-shell} := 1 − (m_W/m_Z)²` evaluated at the CMS-2024 W mass
+    and PDG-2024 Z mass. Numerically `0.2233835…` — a *defined* kinematic
+    combination of two Measurement literals, not a fit. -/
+noncomputable def sin_sq_thetaW_onshell : ℝ :=
+  1 - ((w_boson_mass_cms.value : ℝ) / z_boson_mass_pdg.value) ^ 2
+
+/-- **The on-shell angle lands in the kernel-checked band
+    `[0.22337, 0.22339]`** — exact rational arithmetic on the two mass
+    literals (margins ≈ 1.4×10⁻⁵ / 6.5×10⁻⁶). Load-bearing on both masses:
+    shifting `m_W` by even its own 9.9 MeV uncertainty moves the value by
+    ≈ 1.9×10⁻⁴, far outside the band. -/
+theorem sin_sq_thetaW_onshell_in_band :
+    sin_sq_thetaW_onshell ∈ Set.Icc (22337/100000 : ℝ) (22339/100000) := by
+  unfold sin_sq_thetaW_onshell
+  simp only [w_boson_mass_cms, z_boson_mass_pdg]
+  rw [Set.mem_Icc]
+  constructor <;> push_cast <;> norm_num
+
+/-- **The MS-bar / on-shell scheme gap is bracketed: `0.007 < Δ < 0.009`.**
+    `weak_mixing_angle_pdg` (GUTTest, MS-bar `0.23121`) minus the on-shell
+    kinematic value is `0.00783…` — the genuine radiative-correction
+    difference between the two renormalization schemes, now a theorem
+    instead of a silent conflation. **Honest scope:** brackets the gap's
+    *size* from the encoded literals; *deriving* it (electroweak loop
+    corrections) stays open. -/
+theorem thetaW_scheme_gap_in_band :
+    (weak_mixing_angle_pdg.value : ℝ) - sin_sq_thetaW_onshell ∈
+      Set.Icc (7/1000 : ℝ) (9/1000) := by
+  unfold sin_sq_thetaW_onshell
+  simp only [w_boson_mass_cms, z_boson_mass_pdg, weak_mixing_angle_pdg]
+  rw [Set.mem_Icc]
+  constructor <;> push_cast <;> norm_num
+
+#check sin_sq_thetaW_onshell
+#check sin_sq_thetaW_onshell_in_band
+#check thetaW_scheme_gap_in_band
 
 end PhysProof
