@@ -381,13 +381,16 @@ theorem all_four_lhv_violations :
        loophole-free experiment violates the classical CHSH LHV bound.
 
     2. **Tsirelson rational upper cap** (this theorem): each of the four
-       1σ upper edges is at most `2.83`, the rational cap above the
-       irrational Tsirelson bound `2√2 ≈ 2.8284`.
+       1σ upper edges is at most `2.83`, a rational cap sitting slightly
+       ABOVE the irrational Tsirelson bound `2√2 ≈ 2.8284` — so this
+       conjunct alone does NOT establish "sub-Tsirelson"; the genuine
+       `≤ 2√2` statement is `chsh_four_experiment_bands_below_tsirelson`
+       (pass 21, below).
 
     3. **Composition**: every loophole-free experiment's 1σ band sits
-       strictly inside the *classical-to-Tsirelson window* `(2, 2.83]`:
-       super-classical (violating LHV) AND sub-Tsirelson (respecting
-       quantum mechanics).
+       strictly inside the window `(2, 2.83]` — super-classical (violating
+       LHV) and, per the pass-21 strengthening, genuinely sub-Tsirelson
+       (`≤ 2√2`, respecting quantum mechanics).
 
     ### Why the long chain matters
 
@@ -493,5 +496,40 @@ theorem giustina_chsh_long_chain :
 #check storz_chsh_long_chain
 #check shalm_chsh_long_chain
 #check giustina_chsh_long_chain
+
+/-! ## Pass 21: the four bands sit below the TRUE Tsirelson bound, not a proxy -/
+
+/-- Helper: `x ≤ 2√2` from `x² ≤ 8` (for `x ≥ 0`), via `2√2 = √8`
+    (`tsirelson_bound.1`). -/
+private lemma le_two_sqrt_two_of_sq_le {x : ℝ} (hx : 0 ≤ x) (h : x ^ 2 ≤ 8) :
+    x ≤ 2 * Real.sqrt 2 := by
+  rw [tsirelson_bound.1]
+  exact le_trans (le_of_eq (Real.sqrt_sq hx).symm) (Real.sqrt_le_sqrt h)
+
+/-- **The four 1σ upper edges sit below the true Tsirelson bound `2√2`**
+    (pass 21). The long-chain theorem above caps the edges at the *rational
+    proxy* `2.83` — but `2.83 > 2√2 = 2.8284…`, so "≤ 2.83" does NOT
+    establish the docstring's "sub-Tsirelson" claim. This theorem proves the
+    strictly stronger statement against the irrational bound itself
+    (each `edge² ≤ 8`: `2.62² = 6.8644`, `2.46² = 6.0516`, `2.46²`,
+    `2.0780² ≈ 4.318`). Combined with `chsh_pauli_norm` (`‖chshOp‖ = 2√2`,
+    see BellTest), the cap the four experiments respect is the exact operator
+    norm, not a hand-rounded literal. -/
+theorem chsh_four_experiment_bands_below_tsirelson :
+    (hensen_chsh.value : ℝ) + hensen_chsh.uncertainty ≤ 2 * Real.sqrt 2 ∧
+    (shalm_chsh.value : ℝ) + shalm_chsh.uncertainty ≤ 2 * Real.sqrt 2 ∧
+    (giustina_chsh.value : ℝ) + giustina_chsh.uncertainty ≤ 2 * Real.sqrt 2 ∧
+    (storz_chsh.value : ℝ) + storz_chsh.uncertainty ≤ 2 * Real.sqrt 2 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · exact le_two_sqrt_two_of_sq_le
+      (by simp [hensen_chsh]; norm_num) (by simp [hensen_chsh]; norm_num)
+  · exact le_two_sqrt_two_of_sq_le
+      (by simp [shalm_chsh]; norm_num) (by simp [shalm_chsh]; norm_num)
+  · exact le_two_sqrt_two_of_sq_le
+      (by simp [giustina_chsh]; norm_num) (by simp [giustina_chsh]; norm_num)
+  · exact le_two_sqrt_two_of_sq_le
+      (by simp [storz_chsh]; norm_num) (by simp [storz_chsh]; norm_num)
+
+#check chsh_four_experiment_bands_below_tsirelson
 
 end PhysProof

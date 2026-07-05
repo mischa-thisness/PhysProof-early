@@ -243,6 +243,33 @@ theorem graviton_falsifier_superluminal (T : Prop) (E m_g : ℝ) (hE : 0 < E)
   have hle := gravitonDispersion_le_one E m_g hE
   linarith
 
+/-- **Strict subluminality of a genuinely massive graviton (pass 21 rider).**
+    `gravitonDispersion_le_one` proves only `v ≤ c`; the physically sharper
+    dichotomy is that a *massive* graviton is **strictly** slower:
+    `m_g ≠ 0 ⟹ m_g²/(2E²) > 0 ⟹ v < 1`. Together with
+    `gravitonDispersion_massless` (`m_g = 0 ⟹ v = 1`) the model's
+    mass/speed dichotomy is exact. Structure-only rider: it prices no band
+    constant and is not a `*_matches_derived` campaign lock. -/
+theorem gravitonDispersion_lt_one (E m_g : ℝ) (hE : 0 < E) (hm : m_g ≠ 0) :
+    gravitonDispersion E m_g < 1 := by
+  unfold gravitonDispersion
+  have hden : 0 < 2 * E ^ 2 := by positivity
+  have hnum : 0 < m_g ^ 2 :=
+    lt_of_le_of_ne (sq_nonneg m_g) (Ne.symm (pow_ne_zero 2 hm))
+  have hfrac : 0 < m_g ^ 2 / (2 * E ^ 2) := div_pos hnum hden
+  linarith
+
+/-- **Sharpened falsifier (pass 21 rider):** any theory implying a massive
+    graviton propagating at *exactly* `v = c` is refuted — the previous
+    falsifier fired only on `v > 1`, leaving the `v = 1 ∧ m_g ≠ 0` case
+    unpunished. -/
+theorem massive_graviton_at_lightspeed_falsified (T : Prop) (E m_g : ℝ)
+    (hE : 0 < E)
+    (hT : T → m_g ≠ 0 ∧ gravitonDispersion E m_g = 1) : ¬ T := by
+  intro ht
+  obtain ⟨hm, heq⟩ := hT ht
+  exact absurd heq (ne_of_lt (gravitonDispersion_lt_one E m_g hE hm))
+
 /-- **Cross-reference: graviton mass bound and speed of gravity are companions.**
     The massless-graviton GR prediction underlies both the GW dispersion bound
     here and the GW170817 result `c_g = c` (`speed_of_gravity`). Reuses
@@ -350,6 +377,8 @@ assert_no_sorry gravitonDispersion_le_one
 assert_no_sorry gravitonDispersion_massless
 assert_no_sorry gravitonMassTest_consistent
 assert_no_sorry graviton_falsifier_superluminal
+assert_no_sorry gravitonDispersion_lt_one
+assert_no_sorry massive_graviton_at_lightspeed_falsified
 assert_no_sorry analogHawkingTest_consistent
 assert_no_sorry analog_hawking_requires_bridge_to_spacetime
 assert_no_sorry analog_does_not_prove_spacetime_hawking

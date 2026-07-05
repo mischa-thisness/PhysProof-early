@@ -126,6 +126,7 @@ PAPER: Isi, Farr, Giesler, Chatziioannou, "Testing the black-hole area law with 
 -/
 
 import PhysProof.Validation.CosmologyGravity.GravitationalWaveTest
+import PhysProof.Validation.QuantumGravity.BekensteinTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -281,8 +282,34 @@ theorem area_theorem_falsifier (T : Prop)
   have := gw150914_final_area_exceeds_initial_sum
   linarith
 
+/-! ## Pass 21: the area theorem on DERIVED horizon areas -/
+
+/-- **The GW150914 area-theorem inequality on the derived geometric areas**
+    (pass 21). `gw150914_final_area_exceeds_initial_sum` above is the raw
+    mass-squared inequality `62.2² > 36² + 29²` — the area proportionality
+    `A = 16πM²` was only prose. This theorem states the Hawking inequality on
+    `schwarzschildHorizonArea` itself (the s703 substrate,
+    `= 4π(2M)² = 16πM²` in `G = c = 1` units): the final horizon's *area*
+    strictly exceeds the sum of the two initial horizons' *areas*. Reduces to
+    `16π·(M_f² − M_1² − M_2²) > 0`, i.e. `π > 0` times the proved
+    mass-squared gap `1731.84`. Load-bearing on all three mass literals
+    (e.g. `M_f = 46` would break it: `46² = 2116 < 2137`).
+
+    **Honest scope:** Schwarzschild (non-spinning) horizon areas at the
+    published central masses; the true GW150914 remnant is a Kerr BH whose
+    area carries a spin correction — the mass-squared comparison is the
+    standard leading-order statement (as in Abbott et al. 2016 §V). -/
+theorem gw150914_horizon_area_theorem_matches_derived :
+    schwarzschildHorizonArea (gw150914_final_mass.value : ℝ) >
+      schwarzschildHorizonArea (gw150914_primary_initial_mass.value : ℝ) +
+      schwarzschildHorizonArea (gw150914_secondary_initial_mass.value : ℝ) := by
+  unfold schwarzschildHorizonArea schwarzschildRadius
+  have h := gw150914_final_area_exceeds_initial_sum
+  nlinarith [Real.pi_pos, h]
+
 /-! ## Type checks -/
 
+#check gw150914_horizon_area_theorem_matches_derived
 #check gw150914_primary_initial_mass
 #check gw150914_secondary_initial_mass
 #check gw150914_primary_initial_mass_value
