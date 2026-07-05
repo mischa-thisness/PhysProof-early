@@ -1298,3 +1298,72 @@ on-shell (85), SpectralTest Rydberg wire (85), CyclicUniverse coherence
 (82), FQHE (80), BMV phase (80), electron Schwinger leading order (80).
 The M-tier γ_E n=16 harmonic enclosure (BCS band → [3.40,3.70]) stays the
 named next-level BCS build.
+
+## Execution pass 22 (2026-07-05, s707) — the filtered drain: 12 locks + 1 classification repair + 3 caught falsehoods
+
+Session opened on a misrouted objective: the briefing's #1 and fallback-1
+(`quantum_exact_cost_open`, `a1_selfmodel_regress_unpriced_open`) turned out
+to be s706's V4 paper-revision PERMANENT admissions whose `.sorry-db` tags
+were never applied — the exact GOTCHAS PhysProof-5 classifier regression.
+Statement verification caught it before any attack; both tagged
+permanent-by-design; attackable pool restored to 12. Then pass 22 proper,
+filtered hard by the flip-test taxonomy (exact identities, structure
+derivations, constraint repairs; single-site value locks skipped):
+
+1. **The quantum-metrology exact triangle closes** (JosephsonRelation):
+   `vonKlitzingConstantOhm` named + `K_J²·R_K = 4·10²⁴/662607015` EXACT +
+   `R_K` provably determined by `K_J`. With s705's `K_J·Φ₀ = 10⁶`: three
+   constants, two SI literals, three exact identities — flip test: a
+   9th-digit `e` drift breaks 4 sites while every band passes. The hb-419
+   shared-literal sweep's first delivery.
+2. **Kobayashi–Maskawa three-generation necessity, kinematic core**
+   (CPViolationTest): `two_generation_jarlskog_vanishes` — for EVERY
+   `U ∈ U(2)` the rephasing-invariant quartet has zero imaginary part
+   (row-orthogonality collapse to `−|U₀₁|²|U₁₁|²`); conjoined with the
+   measured `J > 0` in `three_generations_required_matches_derived`. The
+   1973 argument the file had cited as prose for 60+ sessions.
+3. **Werner universal-cloning law priced** (QuantumCloningTest):
+   `wernerUniversalFidelity (N) = (2N+1)/(3N)` + exact instances (5/6,
+   7/9) + strict antitonicity for all pairs + the derived lock; **caught
+   falsehood #1**: the REFERENCES excerpt quoted the formula as
+   `(N+1)/(2N+1)` (gives 3/5 at N=2, not 5/6) — fixed. Optimality
+   honestly open (multi-session symmetric-subspace build).
+4. **Tensor-product no-cloning** (same file): `no_perfect_cloning_tensor`
+   — the genuine Wootters–Zurek linearity-vs-quadratic argument on the
+   vKron substrate; the existing direct-sum obstruction re-scoped from
+   "the kernel of no-cloning" to the honest sibling it is.
+5. **On-shell weak mixing angle derived** (WBosonTest):
+   `sin_sq_thetaW_onshell = 1 − (m_W/m_Z)² ∈ [0.22337, 0.22339]` exact;
+   **caught falsehood #2**: the ratio-band docstring justified [0.87,0.89]
+   from the MS-BAR 0.23121 — a scheme conflation (√(1−0.23121)=0.8768 vs
+   measured 0.88126); the ~0.008 MS-bar/on-shell gap is now a bracketed
+   THEOREM (`thetaW_scheme_gap_in_band`, [0.007, 0.009]) instead of a
+   silent confusion; two docstring sites corrected.
+6. **Schwinger term derived** (ElectronGMinus2Test): `α/(2π)` at
+   CODATA-2022 α ∈ (0.0011614, 0.0011615) via d4 π-bounds +
+   `|a_e^{Fan2023} − α/2π| < 2×10⁻⁶` — one-loop QED reproduces the most
+   precise measurement in physics to 0.16%, residual honestly priced as
+   the unformalized 2–5-loop content. The file's first derived lock.
+7. **Rydberg frequency wired** (SpectralTest): the 16-digit free literal
+   now bracketed by the derived `Ry = α²m_ec²/2` (FCT) through the
+   SI-exact `e/h`; direct product reproduces it to ~3×10⁸ Hz (10⁻⁷
+   relative); honest scope: the chain pins 5–6 digits of 16.
+8. **GLM √N law antitonicity** (HeisenbergMetrologyTest): strict for every
+   photon-number pair; the file's literal-vs-literal comparison is now a
+   law-instance shadow.
+
+**Never-give-up gate:** genuine constructor attempt on
+`H0_global_sections_unconditional` (rotation pickup, honest fail at the
+opaque axiom-schema, logged, reverted).
+
+**Ops note:** bare `scripts/sorry-scan.sh` fail-closes on the published-done
+813→679 baseline (the provenance-recount guard) — the lifecycle invocation
+handles it; the pre-commit hook's warn is cosmetic. Worth a one-line baseline
+handling fix in a housekeeping session.
+
+**Remaining queue (pass 23):** the sub-filter tail — FQHE (80), BMV phase
+(80), GUT non-unification pair (85/80), CyclicUniverse coherence (85), muon
+TestablePrediction band (82), Buzek–Hillery achievability (72, M-tier, the
+one genuinely new derivation left), UltimateLaptop Lloyd lock (REDESIGN
+required — do not build as specified). Most are single-site value locks;
+apply hb 417's stopping question honestly before building any.

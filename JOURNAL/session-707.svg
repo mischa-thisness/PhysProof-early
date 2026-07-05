@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <!-- LAYOUT viewport=desktop canvas=900x300
+    (32,40,620,20,"Session 707 · the metrology triangle closes")
+    (32,62,600,12,"subtitle")
+    triangle: vertices KJ(150,110) Phi0(60,225) RK(240,225); labels above/below vertices
+    (118,100,64,13,"K_J = 2e/h")
+    (20,245,86,12,"Phi0 = h/2e")
+    (206,245,80,12,"R_K = h/e^2")
+    edge labels: (105,180,70,11 rot) left edge KJ*Phi0=10^6; (195,180,70,11) right edge KJ^2*RK=4/h; (105,238,90,10) bottom implied
+    center (150,196,40,11,"e, h")
+    (135,200,30,11,"e , h")
+    (55,165,90,10,"K_J·Φ₀ = 10⁶")
+    (176,165,95,10,"K_J²·R_K = 4/h")
+    (103,219,95,10,"R_K pinned by K_J")
+    (310,112,250,12,"three identities, two shared literals")
+    (310,132,260,11,"9th-digit drift in e breaks 4 sites -")
+    (310,148,260,11,"every band still passes. exactness sees it.")
+    (310,182,260,12,"Kobayashi-Maskawa 1973, kernel-checked")
+    (310,202,270,11,"2-generation Jarlskog = 0 (all of U(2))")
+    (310,218,270,11,"measured J > 0 => a third family must exist")
+    right card x=612..872 y=86..236:
+    (628,110,180,13,"three falsehoods caught")
+    (628,132,220,11,"- the session objective itself: two")
+    (628,147,220,11,"  untagged permanent admissions")
+    (628,166,230,11,"- a REFERENCES formula: (N+1)/(2N+1)")
+    (628,181,220,11,"  gives 3/5 at N=2, not 5/6 - fixed")
+    (628,200,230,11,"- a scheme conflation: MS-bar 0.23121")
+    (628,215,220,11,"  justifying an on-shell 0.2234 band")
+    (32,268,830,12,"footer counts")
+    (32,288,830,10.5,"footer flavor")
+  -->
+  <defs>
+    <linearGradient id="bg707" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#101a34"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg707)"/>
+
+  <text x="32" y="40" fill="#e6edf6" font-size="20" font-weight="700">Session 707 · the metrology triangle closes</text>
+  <text x="32" y="62" fill="#7d8aa5" font-size="12">pass 22: twelve locks, three caught falsehoods — and the volt, the flux quantum, and the ohm become <tspan fill="#a7f3d0">one exact figure</tspan></text>
+
+  <!-- the triangle -->
+  <g stroke="#4ade80" stroke-width="2">
+    <line x1="150" y1="115" x2="62" y2="222"/>
+    <line x1="150" y1="115" x2="238" y2="222"/>
+    <line x1="62" y1="225" x2="238" y2="225"/>
+  </g>
+  <circle cx="150" cy="112" r="4" fill="#4ade80"/>
+  <circle cx="60" cy="225" r="4" fill="#4ade80"/>
+  <circle cx="240" cy="225" r="4" fill="#4ade80"/>
+  <text x="150" y="100" fill="#e6edf6" font-size="13" text-anchor="middle" font-weight="700">K_J = 2e/h</text>
+  <text x="52" y="248" fill="#e6edf6" font-size="12" text-anchor="middle">&#934;&#8320; = h/2e</text>
+  <text x="244" y="248" fill="#e6edf6" font-size="12" text-anchor="middle">R_K = h/e&#178;</text>
+  <text x="150" y="200" fill="#fbbf24" font-size="11" text-anchor="middle">e , h</text>
+  <text x="88" y="165" fill="#7d8aa5" font-size="10" text-anchor="middle" transform="rotate(-51 88 165)">K_J&#183;&#934;&#8320; = 10&#8310;</text>
+  <text x="214" y="165" fill="#7d8aa5" font-size="10" text-anchor="middle" transform="rotate(51 214 165)">K_J&#178;&#183;R_K = 4/h</text>
+  <text x="150" y="219" fill="#7d8aa5" font-size="10" text-anchor="middle">R_K pinned by K_J</text>
+
+  <!-- middle notes -->
+  <text x="310" y="112" fill="#c7d2e8" font-size="12" font-weight="700">three identities, two shared literals</text>
+  <text x="310" y="132" fill="#c7d2e8" font-size="11">a 9th-digit drift in e breaks <tspan fill="#fbbf24">4 sites</tspan> —</text>
+  <text x="310" y="148" fill="#c7d2e8" font-size="11">every band still passes. <tspan fill="#4ade80">exactness sees it.</tspan></text>
+
+  <text x="310" y="182" fill="#c7d2e8" font-size="12" font-weight="700">Kobayashi&#8211;Maskawa 1973, kernel-checked</text>
+  <text x="310" y="202" fill="#c7d2e8" font-size="11">2-generation Jarlskog &#8801; 0 (all of U(2))</text>
+  <text x="310" y="218" fill="#c7d2e8" font-size="11">measured J &gt; 0 &#8658; <tspan fill="#4ade80">a third family must exist</tspan></text>
+
+  <!-- right card: the catches -->
+  <g>
+    <rect x="612" y="86" width="260" height="142" rx="8" fill="#0e1730" stroke="#2b3a5c"/>
+    <text x="628" y="110" fill="#e6edf6" font-size="13" font-weight="700">three falsehoods caught</text>
+    <text x="628" y="132" fill="#fbbf24" font-size="11">&#183; the session objective itself: two</text>
+    <text x="628" y="147" fill="#fbbf24" font-size="11">&#160;&#160;untagged permanent admissions</text>
+    <text x="628" y="166" fill="#fbbf24" font-size="11">&#183; a REFERENCES formula: (N+1)/(2N+1)</text>
+    <text x="628" y="181" fill="#fbbf24" font-size="11">&#160;&#160;gives 3/5 at N=2, not 5/6 &#8212; fixed</text>
+    <text x="628" y="200" fill="#fbbf24" font-size="11">&#183; a scheme conflation: MS-bar 0.23121</text>
+    <text x="628" y="215" fill="#fbbf24" font-size="11">&#160;&#160;justifying an on-shell 0.2234 band</text>
+    </g>
+
+  <text x="32" y="268" fill="#c7d2e8" font-size="12">12 locks &#183; 7 files &#183; classification repair (attackable pool 14&#8594;12) &#183; Schwinger &#945;/2&#960; matches Fan 2023 to 0.16% &#183; Rydberg literal wired to &#945;&#178;m_ec&#178;/2</text>
+  <text x="32" y="288" fill="#6b7a99" font-size="10.5">on-shell sin&#178;&#952;_W = 0.22338 derived &#183; scheme gap [0.007,0.009] a theorem &#183; Werner (2N+1)/(3N) priced &#183; tensor no-cloning &#183; GLM &#8730;N antitone &#183; H0 gate attempt logged</text>
+</svg>
