@@ -429,7 +429,9 @@ def eOverH_HzPerEV : ℚ := 1602176634 * 10 ^ 14 / 662607015
     `e/h`; (3) the derived energy is in that band
     (`rydbergEnergy_derived_consistent`, from measured `α` and `m_e c²`);
     (4) the *direct* product `Ry_derived · e/h` reproduces the literal to
-    `< 2.5×10¹⁰ Hz` (actual residual ≈ 3×10⁸ Hz, i.e. ~10⁻⁷ relative).
+    `< 2.5×10¹⁰ Hz` (actual residual ≈ 4.5×10⁶ Hz, i.e. ~1.4×10⁻⁹ relative;
+    the proved bound carries ~5600× slack — tightening it is ratchet-legal
+    future work).
 
     **Honest scope:** the derivation pins the literal at ~10⁻⁵ relative
     precision (limited by the `α²`-band width) — 5–6 significant digits of

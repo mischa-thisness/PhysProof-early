@@ -55,26 +55,14 @@ def find_sorry(db, name):
     sys.exit(1)
 
 def recount_stats(db):
-    sorrys = db.get('sorrys', [])
-    # 'permanent' = permanent-by-design admission — an intentional open gap, not open
-    # work; excluded from the open headline, counted separately (audit 2026-06-18).
-    open_entries = [s for s in sorrys if s.get('status') not in ('done', 'vacuous', 'permanent')]
-    done_entries = [s for s in sorrys if s.get('status') == 'done']
-    vacuous_entries = [s for s in done_entries if s.get('vacuous')]
-    genuine_done = [s for s in done_entries if not s.get('vacuous')]
-    old_stats = db.get('stats', {})
-    db['stats'] = {
-        'total': len(open_entries),
-        'total_sorry_tokens': sum(s.get('sorry_count', 1) for s in open_entries),
-        'done': len(genuine_done),
-        'vacuous': len(vacuous_entries),
-        'ready': len([s for s in sorrys if s.get('status') in ('open', 'ready')]),
-        'blocked': len([s for s in sorrys if s.get('status') == 'blocked']),
-        'stuck': len([s for s in sorrys if s.get('status') == 'stuck']),
-        'permanent': len([s for s in sorrys if s.get('status') == 'permanent']),
-        'in_progress': len([s for s in sorrys if s.get('status') == 'in-progress']),
-        'phases': old_stats.get('phases', {}),
-    }
+    # s707 fix: this file carried a LEGACY inline recount that ignored the
+    # per-entry provenance tags, so any update-sorry.py write silently
+    # reverted the honest published done-count (679) to the raw historical
+    # count (813) and dropped the done_historical/provenance_census keys —
+    # exactly the corruption class _sorry_stats.py's docstring warns about.
+    # Delegate to the ONE canonical recount.
+    from _sorry_stats import recount_stats as _canonical_recount
+    _canonical_recount(db)
 
 def main():
     parser = argparse.ArgumentParser(description='Update .sorry-db entries')

@@ -270,13 +270,15 @@ theorem josephsonConstant_sq_mul_vonKlitzing :
   unfold josephsonConstantGHzPerVolt vonKlitzingConstantOhm
   norm_num
 
-/-- **The triangle closes: `Φ₀²·(K_J²·R_K) · (unit residue) = R_K/...`** —
-    stated in the most useful composed form: `Φ₀ · K_J = 10⁶` and
-    `K_J²·R_K = 4·10²⁴/h-literal` jointly determine
-    `R_K = (h-literal expression)` with no independent freedom. Concretely:
-    the quotient identity `vonKlitzingConstantOhm =
-    (4·10²⁴/662607015) / josephsonConstantGHzPerVolt²` — `R_K` is *not* an
-    independent constant given `K_J`; it is pinned exactly. -/
+/-- **`R_K` is pinned exactly by `K_J`:** the quotient identity
+    `vonKlitzingConstantOhm = (4·10²⁴/662607015) / josephsonConstantGHzPerVolt²`
+    — an algebraic rearrangement of `josephsonConstant_sq_mul_vonKlitzing`
+    (division justified by `K_J² ≠ 0`). Given the `K_J` definition, `R_K` has
+    no independent freedom. Note the cross-file `R_K` copies
+    (`CondensedMatterClassicsTest`, `CondensedMatterBenchmarksTest`) are
+    textual duplicates of the same rational, not references to this def —
+    the exact identities guard THIS def's literals; the copies are guarded
+    by their own band locks. -/
 theorem vonKlitzing_determined_by_josephson :
     vonKlitzingConstantOhm
       = (4 * 10 ^ 24 / 662607015) / josephsonConstantGHzPerVolt ^ 2 := by

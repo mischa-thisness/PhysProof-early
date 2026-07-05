@@ -779,7 +779,11 @@ substrate: **no linear map clones**, because `ψ ↦ ψ ⊗ ψ` is quadratic. -/
     `(e₀+e₁)⊗(e₀+e₁)`, and the two differ at the cross index `(0,1)`
     (`0 ≠ 1`). Quantum evolution is linear; perfect cloning is quadratic —
     the genuine kernel of the no-cloning theorem, on the same `vKron`
-    substrate as the Bell/GHZ/superdense derivations. -/
+    substrate as the Bell/GHZ/superdense derivations. (Quantifies over all
+    vectors, not just unit states — refuting slightly more maps than a
+    physical cloner needs; the unit-sphere restriction follows by the same
+    two-basis-vector argument since `e₀`, `e₁`, and `(e₀+e₁)/√2` are all
+    normalizable witnesses.) -/
 theorem no_perfect_cloning_tensor :
     ¬ ∃ L : (Fin 2 → ℂ) →ₗ[ℂ] (Fin 2 × Fin 2 → ℂ),
       ∀ ψ : Fin 2 → ℂ, L ψ = Quantum.MerminGHZ.vKron ψ ψ := by

@@ -437,9 +437,10 @@ theorem two_generation_jarlskog_vanishes (U : Matrix.unitaryGroup (Fin 2) ℂ) :
     Jarlskog combination is identically zero (`two_generation_jarlskog_vanishes`,
     for every `U ∈ U(2)`); (2) *measurement* — the observed Jarlskog invariant
     is strictly positive (`jarlskog_positive`, `J = (3.08 ± 0.15)×10⁻⁵`).
-    Together: the measured quark mixing cannot live in a two-generation
-    sector — the 1973 KM prediction of a third generation, as a
-    kernel-checked incompatibility.
+    Together, as the third conjunct's kernel-checked incompatibility: **no**
+    two-generation quartet's imaginary part equals the measured Jarlskog
+    value — the measured quark mixing cannot live in a two-generation
+    sector, the 1973 KM prediction of a third generation.
 
     **Honest scope.** The structural half is exact for all of `U(2)`. The
     *value* of `J` in the three-generation sector remains a measured Yukawa
@@ -450,8 +451,15 @@ theorem three_generations_required_matches_derived :
         ((U : Matrix (Fin 2) (Fin 2) ℂ) 0 0 * (U : Matrix (Fin 2) (Fin 2) ℂ) 1 1 *
           star ((U : Matrix (Fin 2) (Fin 2) ℂ) 0 1) *
           star ((U : Matrix (Fin 2) (Fin 2) ℂ) 1 0)).im = 0) ∧
-    (0 : ℝ) < (jarlskog_invariant.value : ℝ) :=
-  ⟨two_generation_jarlskog_vanishes, jarlskog_positive⟩
+    (0 : ℝ) < (jarlskog_invariant.value : ℝ) ∧
+    (∀ U : Matrix.unitaryGroup (Fin 2) ℂ,
+        ((U : Matrix (Fin 2) (Fin 2) ℂ) 0 0 * (U : Matrix (Fin 2) (Fin 2) ℂ) 1 1 *
+          star ((U : Matrix (Fin 2) (Fin 2) ℂ) 0 1) *
+          star ((U : Matrix (Fin 2) (Fin 2) ℂ) 1 0)).im ≠
+          (jarlskog_invariant.value : ℝ)) :=
+  ⟨two_generation_jarlskog_vanishes, jarlskog_positive, fun U => by
+    rw [two_generation_jarlskog_vanishes U]
+    exact ne_of_lt jarlskog_positive⟩
 
 /-! ## Type checks -/
 

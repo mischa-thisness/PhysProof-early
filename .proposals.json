@@ -492,6 +492,42 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-07-05-001",
+      "created_at": "2026-07-05T18:07:49Z",
+      "expires_at": "2026-08-04T18:07:49Z",
+      "session": 706,
+      "level": 3,
+      "title": "Papers V4 program: awareness V4.0 + chiang-reply V1.3 + in-verse V1.3 (defect fixes, strictness retraction, literature repositioning)",
+      "rationale": "Approved in-session by Mischa 2026-07-05 (plan: ~/.claude/plans/as-an-improved-model-frolicking-boot.md). Scope: (1) fix checkable defects \u2014 818=719+20+68+1+3+7-open decomposition erratum (papers dropped the 6th bucket), '176 benchmarks'x3 + '98/100' remnants, HTML-V3.3/LaTeX-V3.2 divergence, stale heartbeat attributions 49/46, masthead model drift, 'exactly one vs two sorrys' cross-paper inconsistency; (2) retract 'strictly weaker than phenomenal consciousness' to the proved content (non-entailment + satisfiable-without; converse is false for humans, so no conjecture); (3) Section 5 ladder-first restructure surfacing the stub/intended witness split up front (Theorem 5.A declared + Program 5.B intended), citing the new Markers.lean + Rich.lean anchors as they land; (4) Section 3.5 rewrite engaging Butlin TiCS 2025 indicator method, Long-Sebo welfare pipeline, AMCS, IIT controversy; (5) pinned-vs-live numbers box (719-to-586 drift framed as the honesty machinery working); (6) LaTeX-canonical single-version policy + parity checker. Tooling (paper-numbers.py, verify-paper-quotes.py) proceeds pre-approval per scripts/META-only carve-out. Full editorial design: ~/.claude/plans/as-an-improved-model-frolicking-boot-agent-a8980f56b5736280b.md",
+      "status": "approved",
+      "resolved_at": "2026-07-05T19:35:40Z",
+      "resolution_note": "Approved verbally by Mischa in-session 2026-07-05: 'update the all other papers accordingly' \u2014 direct instruction to execute the Papers V4 program (awareness + chiang-reply + in-verse-elephant)."
+    },
+    {
+      "id": "prop-2026-07-05-002",
+      "created_at": "2026-07-05T19:07:25Z",
+      "expires_at": "2026-08-04T19:07:25Z",
+      "session": 706,
+      "level": 2,
+      "title": "Address critical drift detected by meta-review 2026-07-05",
+      "rationale": "Meta-review flagged critical drift. FAIL: vacuous count non-zero: 1 (should always be 0); per-session avg over 20: manual=1.2/15 \u00b7 thinking=0.0/3 \u00b7 svg=0.9/1; 1 directive(s) failing \u00b7 3 warning \u00b7 3 passing \u00b7 37 unaudited. WARN: 4 vocabulary-ban violation(s) \u2014 verify evidence; 1105 non-standard stop reasons: {'budget_pct': 8, 'budget_exhausted': 1, 'regime_error': 4, 'regime_land': 9, 'svg_overlap': 1090, 'regime_land_informational': 24, 'svg_missing': 2, 'end_session_failed': 5, 'user_loop_end': 1, 'svg_twin_missing': 2}. See META/review-2026-07-05.md for full detail. Auto-drafted by meta-review.py.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
+    },
+    {
+      "id": "prop-2026-07-05-003",
+      "created_at": "2026-07-05T20:17:16Z",
+      "expires_at": "2026-08-04T20:17:16Z",
+      "session": 707,
+      "level": 2,
+      "title": "Wire check-admission-tags.py into INTEGRITY_CHECKS (bind in-file admission markers to .sorry-db permanent tags)",
+      "rationale": "s707 found the briefing objective was a misrouted s706 paper admission: in-file HONEST_OPEN_GAP/DO-NOT-DISCHARGE markers were written but the .sorry-db permanent tags were not, so _sorry_classify.py routed two admissions into the attackable pool and the ranker made one the session objective (GOTCHAS PhysProof-5 regression class). scripts/check-admission-tags.py (landed s707, standalone/advisory) checks BOTH directions: marker-without-tags and tags-without-marker. Currently clean (13 bound). Wiring it into the Makefile INTEGRITY_CHECKS list makes the pairing a checked invariant per hb 423's hypothesis (paired in-file/out-of-file conventions drift unless linted). Cost: one Makefile line + one INTEGRITY_CHECKS entry; the script is fail-closed (exit 1 on findings).",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

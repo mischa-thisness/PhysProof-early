@@ -696,9 +696,10 @@ theorem glmHeisenbergSqlRatio_strictAnti {m n : ℕ} (hm : 0 < m) (h : m < n) :
 
 /-- **The law-level instance behind `heisenberg_ratio_decreasing`:**
     `glm(4) < glm(3)` — the `m = 3, n = 4` case of the antitonicity. Combined
-    with the existing exact lock at `N = 4` (`heisenberg_ratio_n4_matches_derived`,
+    with the existing exact lock at `N = 4` (`heisenberg_to_sql_ratio_n4_matches_derived`,
     `glm(4) = 1/2` = the literal) and the band lock at `N = 3`
-    (`glm(3) ∈ [0.5773, 0.5775]` containing the literal), the file's
+    (`heisenberg_to_sql_ratio_n3_matches_derived`,
+    `glm(3) ∈ [0.5773, 0.5775]` containing the literal), the file's
     literal-vs-literal comparison is now the rendering shadow of this law
     instance. **Honest scope:** the literal comparison remains a 4-digit
     rendering shadow — the `N = 3` connection runs through a band, not an

@@ -60,15 +60,17 @@ MS-bar/on-shell scheme gap is bracketed as a theorem
 **Schwinger's one-loop term derived (ElectronGMinus2Test.lean).**
 `α/(2π)` at the CODATA-2022 α lands in `(0.0011614, 0.0011615)` via the d4
 π-bounds, and reproduces Fan 2023's `a_e` — the most precise measurement in
-physics — to `< 2×10⁻⁶` (0.16%). The residual ≈1.76×10⁻⁶ is priced as
+physics — to `< 2×10⁻⁶` (0.15% actual residual; 0.17% proved bound). The
+residual ≈1.76×10⁻⁶ is priced as
 exactly the unformalized two-through-five-loop QED content. The file's first
 derived lock.
 
 **Rydberg frequency wired (SpectralTest.lean).** The 16-digit free literal
 is now bracketed by the derived `Ry = α²·(m_e c²)/2` (FundamentalConstantsTest)
 mapped through the SI-exact `e/h`; the direct product reproduces the literal
-to ~3×10⁸ Hz (10⁻⁷ relative). Honest scope: the chain pins 5–6 of the 16
-digits — the α²-band is the precision limit.
+to ≈4.5×10⁶ Hz (1.4×10⁻⁹ relative — corrected from my own first estimate of
+3×10⁸ by the verification fleet's exact recomputation). Honest scope: the
+proved *band* pins 5–6 of the 16 digits — the α²-band is the precision limit.
 
 **GLM √N law antitonicity (HeisenbergMetrologyTest.lean).**
 `glmHeisenbergSqlRatio_strictAnti`: more photons ⟹ strictly smaller
@@ -88,10 +90,16 @@ is now a law-instance shadow.
   derivation left in the queue is Buzek–Hillery achievability (M-tier, the
   explicit 3-qubit cloner state). The UltimateLaptop Lloyd lock still needs a
   REDESIGN (s704 verifier: derived value sits outside the committed band).
-- **Ops:** bare `scripts/sorry-scan.sh` fail-closes on the 813→679
-  published-done baseline (provenance-recount guard); the lifecycle
-  invocation handles it, so the pre-commit hook's warning is cosmetic — but
-  a baseline-handling line in the bare path would silence the recurring warn.
+- **Ops — root-caused by the verification fleet (and mine):** the
+  session-long sorry-scan guard warnings were NOT cosmetic — my
+  classification-repair commit had regenerated `.sorry-db` stats through
+  `update-sorry.py`'s *legacy inline recount*, silently reverting the
+  honest published done-count 679 → 813 and deleting the
+  `done_historical`/`provenance_census` keys (the exact corruption class
+  `_sorry_stats.py`'s docstring warns about). Fixed this session:
+  `update-sorry.py::recount_stats` now delegates to the canonical
+  `_sorry_stats.recount_stats`; stats restored (done = 679); the scan guard
+  passes clean.
 
 ## What worked / what didn't
 
@@ -235,8 +243,19 @@ charter's own derived constants as they land.
    highest-leverage standing investment.
 4. **The genuine multi-session builds are unchanged:** Casimir mode-sum, ML
    mean-energy QSL, charter keystones.
-5. Triage the s707 verification-fleet findings (running at close; apply
-   next session if any land after close-out).
+5. ~~Triage the s707 verification-fleet findings~~ — DONE in-session: 11
+   findings (2 major — both the update-sorry.py stats corruption, converged
+   on by two critics independently — 4 minor, 5 notes), ALL applied: the
+   stats-recount delegation fix + restoration; the KM lock strengthened with
+   the genuine incompatibility conjunct (∀ U ∈ U(2), quartet ≠ measured J);
+   the Rydberg residual figure corrected (4.5×10⁶ not 3×10⁸ — my own
+   fluency-fabricated estimate, the hb-420 class again); 0.16% → 0.15%
+   (twice); the π-sensitivity "three orders" overclaim rescoped to the
+   honest "a third of the band width"; a garbled docstring header; two
+   wrong cross-reference names; a scope sentence on unnormalized cloning
+   witnesses. Also landed: `scripts/check-admission-tags.py` (both-direction
+   marker/tag binding, currently clean over 13 admissions) + L2 proposal
+   prop-2026-07-05-003 to wire it into INTEGRITY_CHECKS.
 
 ## Open questions
 

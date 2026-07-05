@@ -357,7 +357,8 @@ noncomputable def alphaCODATA2022 : ℝ :=
 
 /-- **Schwinger's one-loop term lands in `(0.0011614, 0.0011615)`** —
     `α/(2π)` at the CODATA-2022 `α`, bracketed via the d4 π bounds
-    (π-sensitivity ≈ 3.7×10⁻⁸, three orders below the band width). -/
+    (π-sensitivity ≈ 3.7×10⁻⁸ — about a third of the 10⁻⁷ band width; the
+    d4 bounds clear the tight lower edge by ≈ 4.4×10⁻⁸). -/
 theorem schwinger_term_in_band :
     (11614 / 10 ^ 7 : ℝ) < alphaCODATA2022 / (2 * Real.pi) ∧
     alphaCODATA2022 / (2 * Real.pi) < 11615 / 10 ^ 7 := by
@@ -374,7 +375,8 @@ theorem schwinger_term_in_band :
     nlinarith [Real.pi_gt_d4]
 
 /-- **One-loop QED reproduces the most precise measurement in physics to
-    0.16%:** `|a_e^{Fan 2023} − α/(2π)| < 2×10⁻⁶`. The residual
+    0.15%:** `|a_e^{Fan 2023} − α/(2π)| < 2×10⁻⁶` (the proved bound is 0.17%
+    relative; the actual residual is 0.15%). The residual
     (≈ 1.76×10⁻⁶) is the genuine higher-order QED content — two- through
     five-loop terms, 12672 Feynman diagrams at 10th order (Aoyama et al.),
     NOT formalized here; this lock prices exactly the one-loop reach.
