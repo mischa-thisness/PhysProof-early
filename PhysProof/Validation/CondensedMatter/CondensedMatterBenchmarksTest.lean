@@ -194,6 +194,7 @@ PAPER: Josephson, "Possible new effects in superconductive tunnelling", Phys. Le
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.CondensedMatter.BCSGapRatio
+import PhysProof.Physics.CondensedMatter.JosephsonRelation
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -410,5 +411,52 @@ theorem bcs_weak_coupling_band_matches_derived :
     constructor <;> norm_num
 
 #check bcs_weak_coupling_band_matches_derived
+
+/-! ## Pass 21: the two SI-exact metrology bands, kernel-backed by `2e/h` and
+`h/e²` -/
+
+/-- **The `JosephsonKJTest` band `[483597.8483, 483597.8485]` contains the
+    DERIVED `K_J = 2e/h`** (pass 21). Until now the consistency theorem only
+    checked the hand-entered literal `483597.8484` against a band centered on
+    itself; the defining relation `2e/h` appeared nowhere in this file's Lean.
+    `josephsonConstantGHzPerVolt` (JosephsonRelation.lean) is the exact
+    rational `2·1602176634·10⁵/662607015 = 483597.848416983…` — note the
+    Measurement literal `.8484` is a *truncation* of the exact value (diff
+    ≈ 1.7×10⁻⁵), so both conjuncts are band membership, never equality.
+
+    **Honest scope:** exact arithmetic on SI-*defined* `e`, `h`. -/
+theorem josephson_KJ_band_matches_derived :
+    josephsonConstantGHzPerVolt ∈
+      Set.Icc (4835978483 / 10000 : ℝ) (4835978485 / 10000) ∧
+    (josephson_constant_KJ_2019.value : ℝ) ∈
+      Set.Icc (4835978483 / 10000 : ℝ) (4835978485 / 10000) := by
+  constructor
+  · unfold josephsonConstantGHzPerVolt
+    constructor <;> norm_num
+  · constructor <;> simp [josephson_constant_KJ_2019] <;> norm_num
+
+/-- **The `VonKlitzingRKTest` band `[25812.8074, 25812.8075]` contains the
+    DERIVED `R_K = h/e²`** (pass 21). The exact rational
+    `662607015·10¹⁴/1602176634² = 25812.8074593045… Ω` (the same SI-exact
+    expression as `von_klitzing_1980_matches_si_exact` in
+    `CondensedMatterClassicsTest`) sits inside the band with margins
+    ≈ 6×10⁻⁵/4×10⁻⁵ — load-bearing at the band's 10⁻⁴ resolution. The
+    Measurement literal `25812.80745` is again a truncation (9.3×10⁻⁶ below
+    exact): membership, never equality.
+
+    **Honest scope:** exact arithmetic on SI-*defined* `e`, `h`; the quantum
+    Hall physics (why Hall resistance quantizes at `h/(νe²)`) stays with the
+    cited literature and `GrapheneQHETest`. -/
+theorem von_klitzing_RK_band_matches_derived :
+    ((662607015 * 10 ^ 14 : ℝ) / 1602176634 ^ 2) ∈
+      Set.Icc (258128074 / 10000 : ℝ) (258128075 / 10000) ∧
+    (von_klitzing_constant_RK_2019.value : ℝ) ∈
+      Set.Icc (258128074 / 10000 : ℝ) (258128075 / 10000) := by
+  constructor
+  · constructor <;> norm_num
+  · constructor <;> simp [von_klitzing_constant_RK_2019] <;> norm_num
+
+#check josephson_KJ_band_matches_derived
+#check von_klitzing_RK_band_matches_derived
 
 end PhysProof

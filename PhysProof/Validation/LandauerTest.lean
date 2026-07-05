@@ -377,4 +377,29 @@ theorem landauer_long_chain_jun_and_berut_bracket_limit :
 
 #check landauer_long_chain_jun_and_berut_bracket_limit
 
+/-! ## Pass 21: the band-construction rule is a theorem, not prose -/
+
+/-- **The `93/100` band lower edge is DERIVED from the documented rule**
+    (pass 21): "lower edge = 1 minus the larger 1σ (Bérut's 0.07)". Until now
+    that rule lived only in the instance docstring and NARRATIVE — nothing
+    broke if the `93/100` literal and the `7/100` uncertainty drifted apart.
+    Conjuncts: (1) `93/100 = 1 − σ_Bérut` exactly; (2) `σ_Jun ≤ σ_Bérut`
+    certifies Bérut's is the *larger* σ, as the rule requires. Flip either
+    the band literal or either uncertainty and this lock breaks.
+
+    The dimensional normalization behind the "1" (why the limit is `1` in
+    `kT ln 2` units for every temperature) is the companion lock
+    `landauer_unit_matches_derived` next to `landauerBound` in
+    `Targets/DigitalPhysicsBootstrap.lean` (kept there to respect the
+    Validation-does-not-import-Targets layer ordering). -/
+theorem landauer_band_lower_edge_matches_derived :
+    (93 / 100 : ℝ) = 1 - (landauer_erasure_berut.uncertainty : ℝ) ∧
+    (landauer_erasure_jun.uncertainty : ℝ) ≤
+      (landauer_erasure_berut.uncertainty : ℝ) := by
+  constructor
+  · simp [landauer_erasure_berut]; norm_num
+  · simp [landauer_erasure_berut, landauer_erasure_jun]; norm_num
+
+#check landauer_band_lower_edge_matches_derived
+
 end PhysProof

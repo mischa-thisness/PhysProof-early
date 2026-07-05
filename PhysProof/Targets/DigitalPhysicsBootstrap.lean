@@ -474,6 +474,26 @@ theorem landauerBound_pos (n : ℕ) (hn : 0 < n) (T : ℝ) (hT : 0 < T) :
   have hlog2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
   positivity
 
+/-- **The Landauer validation node's "1" is this bound's one-bit
+    normalization** (pass 21). `Validation/LandauerTest.lean` states its
+    theoretical limit as the bare literal `1` "in units of `kT ln 2`" — this
+    lock derives that normalization: for every temperature `T > 0`, the
+    one-bit `landauerBound` divided by `T·ln 2` is exactly `1`
+    (saturation-ratio-collapse idiom, cf. the s703 Bousso `S_BH = A/4` lock).
+    Kept here rather than in the Validation file to respect the
+    Validation-does-not-import-Targets layer ordering; cited from
+    `landauer_band_lower_edge_matches_derived` there.
+
+    **Honest scope:** derives the *normalization* (why the limit is `1` in
+    these units), not Landauer's principle itself — the principle remains the
+    empirical bridge documented at `landauerBound`. -/
+theorem landauer_unit_matches_derived (T : ℝ) (hT : 0 < T) :
+    landauerBound 1 T hT / (T * Real.log 2) = 1 := by
+  unfold landauerBound
+  have hlog2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
+  rw [Nat.cast_one, one_mul]
+  exact div_self (by positivity)
+
 /-- **The Landauer Bridge**: a kernel computation of `n` steps on a
 physical substrate at temperature `T > 0` requires energy at least
 `landauerBound n T`.
