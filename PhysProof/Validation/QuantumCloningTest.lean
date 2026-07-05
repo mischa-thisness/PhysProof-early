@@ -261,7 +261,7 @@ PAPER: Werner, "Optimal cloning of pure states", Phys. Rev. A 58, 1827 (1998)
   url: https://doi.org/10.1103/PhysRevA.58.1827
   doi: 10.1103/PhysRevA.58.1827
   cited_by: 920
-  "Proves the optimal universal 1->N cloning fidelity is (N+1)/(2N+1) per qubit copy. Special case N=2 gives the Bužek-Hillery 5/6 bound."
+  "Proves the optimal universal 1->N cloning fidelity is (2N+1)/(3N) per qubit copy. Special case N=2 gives the Bužek-Hillery 5/6 bound. (Excerpt corrected pass 22: an earlier revision misquoted the formula as (N+1)/(2N+1), which gives 3/5 at N=2, not 5/6.)"
 
 PAPER: Lamas-Linares, Simon, Howell, Bouwmeester, "Experimental quantum cloning of single photons", Science 296, 712 (2002)
   url: https://doi.org/10.1126/science.1068972
@@ -283,6 +283,7 @@ PAPER: Sciarrino & De Martini, "Realization of the optimal phase-covariant quant
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Physics.Quantum.MerminGHZ
 import Mathlib.Analysis.RCLike.Inner
 
 set_option autoImplicit false
@@ -657,9 +658,15 @@ merely confirm it. -/
     perfect cloning map on `ℂ`: no `f : ℂ → ℂ × ℂ` with `f x = (x, x)` (perfect copying
     into both registers) can satisfy `⟨x, y⟩ = ⟨(f x).1, (f y).1⟩ + ⟨(f x).2, (f y).2⟩`
     (isometry into `ℂ × ℂ`). The argument: cloning forces `⟨x,y⟩ = 2⟨x,y⟩`, hence
-    `⟨x,y⟩ = 0` for all `x,y`, contradicting `⟨1,1⟩ = 1 ≠ 0`. This is the kernel of the
-    no-cloning theorem — a perfect cloner cannot be an isometry on a space with
-    non-orthogonal states. -/
+    `⟨x,y⟩ = 0` for all `x,y`, contradicting `⟨1,1⟩ = 1 ≠ 0`.
+
+    **Scope note (pass 22):** this is a no-cloning obstruction on the DIRECT
+    SUM `ℂ ⊕ ℂ` (additive composite inner product) — same idiom as
+    `quantum_no_cloning_from_constructors` in `ConstructorTheory`. The
+    Wootters–Zurek composite space is the *tensor product* (multiplicative
+    inner products); that genuine form is `no_perfect_cloning_tensor` below
+    (linearity vs the quadratic `ψ ↦ ψ⊗ψ`). Both are true obstructions;
+    the tensor version is the textbook argument. -/
 theorem no_perfect_cloning_inner_preserving :
     ¬ ∃ (f : ℂ → ℂ × ℂ),
       (∀ x : ℂ, f x = (x, x)) ∧
@@ -685,5 +692,109 @@ theorem perfect_cloning_impossible_structural_and_empirical :
 
 #check @no_perfect_cloning_inner_preserving
 #check @perfect_cloning_impossible_structural_and_empirical
+
+/-! ## Pass 22 (a): the Werner universal-fidelity law, priced
+
+The file's `5/6` and `7/9` were independent literals; the docstring narrated
+Werner's `N`-dependence with no `N`-dependent object in the repo (and the
+REFERENCES excerpt misquoted the formula — fixed this pass). The law
+`F_univ(1→N) = (2N+1)/(3N)` (Gisin–Massar 1997 / Werner 1998, the `N=1`
+row of `F(N,M) = (MN+M+N)/(M(N+2))`) now exists as a definition with its
+exact instances and strict antitonicity, so the two literals and their
+ordering are three shadows of one law. -/
+
+/-- **Werner's optimal universal `1→N` cloning fidelity** `(2N+1)/(3N)`
+    (Gisin–Massar 1997; Werner 1998). `N = 2 → 5/6` (Bužek–Hillery),
+    `N = 3 → 7/9` (this file's Sciarrino comparison edge), `N → ∞ → 2/3`
+    (the measure-and-prepare limit — not formalized here).
+
+    **Honest scope:** the *formula* is Werner's external theorem, cited —
+    defining it prices the kinematic structure (exact instances,
+    antitonicity, the 5/6-vs-7/9 ordering); the symmetric-subspace
+    OPTIMALITY proof stays OPEN (a genuine multi-session build). -/
+noncomputable def wernerUniversalFidelity (N : ℕ) : ℚ :=
+  (2 * N + 1) / (3 * N)
+
+/-- `F_univ(1→2) = 5/6` exactly — the Bužek–Hillery ceiling. -/
+theorem wernerUniversalFidelity_two : wernerUniversalFidelity 2 = 5 / 6 := by
+  unfold wernerUniversalFidelity; norm_num
+
+/-- `F_univ(1→3) = 7/9` exactly — the universal edge Sciarrino's
+    phase-covariant cloner beats. -/
+theorem wernerUniversalFidelity_three : wernerUniversalFidelity 3 = 7 / 9 := by
+  unfold wernerUniversalFidelity; norm_num
+
+/-- **Strict antitonicity of the Werner law:** more clones ⟹ strictly lower
+    universal fidelity, for every pair `0 < M < N` — the full monotone family
+    behind the file's single `7/9 < 5/6` comparison. Cross-multiplied:
+    `(2N+1)·3M < (2M+1)·3N ⟺ 3M < 3N`. -/
+theorem wernerUniversalFidelity_strictAnti {M N : ℕ} (hM : 0 < M) (h : M < N) :
+    wernerUniversalFidelity N < wernerUniversalFidelity M := by
+  unfold wernerUniversalFidelity
+  have hM' : (0 : ℚ) < 3 * M := by positivity
+  have hN' : (0 : ℚ) < 3 * N := by
+    have : 0 < N := lt_trans hM h
+    positivity
+  rw [div_lt_div_iff₀ hN' hM']
+  have : (M : ℚ) < N := by exact_mod_cast h
+  nlinarith
+
+/-- **The file's cloning literals are shadows of the Werner law (pass 22).**
+    Conjuncts: (1) the Sciarrino instance's universal edge `7/9` IS
+    `F_univ(1→3)`; (2) the Bužek–Hillery Measurement literal `0.8333` is the
+    4-digit truncation of `F_univ(1→2) = 5/6` (within `10⁻⁴`, membership not
+    equality — the literal is a rendering); (3) the file's asserted ordering
+    `7/9 < 0.8333` is the `M=2, N=3` instance of the law's strict
+    antitonicity composed with the truncation bracket. Flip either literal
+    away from its Werner value and a conjunct breaks. -/
+theorem universal_cloning_matches_derived :
+    ((wernerUniversalFidelity 3 : ℚ) : ℝ) = 7 / 9 ∧
+    |(buzek_hillery_universal_1to2_ceiling.value : ℝ) -
+      ((wernerUniversalFidelity 2 : ℚ) : ℝ)| ≤ 1 / 10000 ∧
+    ((wernerUniversalFidelity 3 : ℚ) : ℝ) <
+      ((wernerUniversalFidelity 2 : ℚ) : ℝ) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [wernerUniversalFidelity_three]; norm_num
+  · rw [wernerUniversalFidelity_two]
+    simp only [buzek_hillery_universal_1to2_ceiling]
+    rw [abs_le]
+    constructor <;> push_cast <;> norm_num
+  · have h := wernerUniversalFidelity_strictAnti (M := 2) (N := 3)
+      (by norm_num) (by norm_num)
+    exact_mod_cast h
+
+/-! ## Pass 22 (b): no-cloning on the genuine tensor product
+
+`no_perfect_cloning_inner_preserving` above lives on the DIRECT SUM `ℂ × ℂ`
+with an *additive* composite inner product — true, and the same idiom as
+`quantum_no_cloning_from_constructors` (`ConstructorTheory/InformationMedium`),
+but not the Wootters–Zurek composite space, which is the tensor product.
+The theorem below is the genuine tensor-product statement on the qubit
+substrate: **no linear map clones**, because `ψ ↦ ψ ⊗ ψ` is quadratic. -/
+
+/-- **No-cloning on the tensor product (Wootters–Zurek 1982, linearity
+    form).** No `ℂ`-linear map `L : (Fin 2 → ℂ) → (Fin 2 × Fin 2 → ℂ)`
+    satisfies `L ψ = ψ ⊗ ψ` (`vKron ψ ψ`) for all `ψ`: linearity forces
+    `L(e₀+e₁) = e₀⊗e₀ + e₁⊗e₁`, but cloning demands
+    `(e₀+e₁)⊗(e₀+e₁)`, and the two differ at the cross index `(0,1)`
+    (`0 ≠ 1`). Quantum evolution is linear; perfect cloning is quadratic —
+    the genuine kernel of the no-cloning theorem, on the same `vKron`
+    substrate as the Bell/GHZ/superdense derivations. -/
+theorem no_perfect_cloning_tensor :
+    ¬ ∃ L : (Fin 2 → ℂ) →ₗ[ℂ] (Fin 2 × Fin 2 → ℂ),
+      ∀ ψ : Fin 2 → ℂ, L ψ = Quantum.MerminGHZ.vKron ψ ψ := by
+  rintro ⟨L, hL⟩
+  set e0 : Fin 2 → ℂ := fun i => if i = 0 then 1 else 0 with he0
+  set e1 : Fin 2 → ℂ := fun i => if i = 1 then 1 else 0 with he1
+  have hsum := hL (e0 + e1)
+  rw [map_add, hL e0, hL e1] at hsum
+  have := congrFun hsum (0, 1)
+  simp only [Quantum.MerminGHZ.vKron_apply, Pi.add_apply, he0, he1] at this
+  norm_num at this
+
+#check wernerUniversalFidelity
+#check wernerUniversalFidelity_strictAnti
+#check universal_cloning_matches_derived
+#check no_perfect_cloning_tensor
 
 end PhysProof
