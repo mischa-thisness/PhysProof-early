@@ -193,6 +193,7 @@ PAPER: Josephson, "Possible new effects in superconductive tunnelling", Phys. Le
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Physics.CondensedMatter.BCSGapRatio
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -379,5 +380,35 @@ theorem pre2019_KJ_excluded :
 #check high_tc_cuprate_strong_coupling_falsified
 #check cuprate_bcs_band_disjoint
 #check pre2019_KJ_excluded
+
+/-! ## Pass 21: the [3, 4] weak-coupling band is load-bearing, not asserted -/
+
+/-- **The BCS weak-coupling band `[3, 4]` now contains the DERIVED closed
+    form** `bcsGapRatio = 2π·e^{−γ_E} ≈ 3.528` (pass 21). Until now this
+    file's `theoreticalBound := Set.Icc 3 4` was an asserted band: the tin
+    consistency proof was `norm_num` on the measurement literal, and the
+    closed form `2π·e^{−γ_E}` appeared only in prose. Conjuncts:
+    (1) the kernel-derived `bcsGapRatio` lies in `[3, 4]` (lower edge from
+    the pass-21 `e^{2/3} < 2` sharpening in `BCSGapRatio.lean`; upper from
+    `252/65 < 4`); (2) the tin measurement's central value lies in the same
+    band; (3) the cuprate window `[5.8, 6.2]` is disjoint from `[3, 4]` —
+    combined with (1), the strong-coupling falsifier now excludes the
+    *derived* constant, not just the asserted band.
+
+    **Honest scope:** the [3, 4] band edges themselves remain a conventional
+    "weak-coupling" window; what is derived is that the parameter-free BCS
+    constant provably lands inside it. -/
+theorem bcs_weak_coupling_band_matches_derived :
+    bcsGapRatio ∈ Set.Icc (3 : ℝ) 4 ∧
+    (bcs_ratio_tin.value : ℝ) ∈ Set.Icc (3 : ℝ) 4 ∧
+    Disjoint (Set.Icc (58 / 10 : ℝ) (62 / 10)) (Set.Icc (3 : ℝ) 4) := by
+  refine ⟨?_, ?_, cuprate_bcs_band_disjoint⟩
+  · have h := bcsGapRatio_mem_band
+    rw [Set.mem_Icc] at h ⊢
+    exact ⟨h.1, by linarith [h.2]⟩
+  · rw [bcs_ratio_tin_value]
+    constructor <;> norm_num
+
+#check bcs_weak_coupling_band_matches_derived
 
 end PhysProof

@@ -48,14 +48,15 @@ Mathlib currently proves only the loose bound `1/2 < γ_E < 2/3`
 (`Real.one_half_lt_eulerMascheroniConstant`,
 `Real.eulerMascheroniConstant_lt_two_thirds`). Because `e^{−γ}` is decreasing in
 `γ`, that ~0.167-wide window is the sole bottleneck and forces a wide provable
-band, `[11/5, 252/65] ≈ [2.20, 3.88]`. The band genuinely *contains* the true
-value `2π·e^{−γ} ≈ 3.52775` and the measured experimental window `[3.50, 3.56]`,
-so the wiring into `SuperconductorTest` goes through — but it is not tight to two
-decimals. A tighter band would require an in-house higher-precision γ enclosure
-(a higher truncation of `harmonic n − log n`), which is deferred. π and e
-contribute negligible error here; the loose lower edge comes from upper-bounding
-`e^{γ}` by `e^1 < 2.7182818286` (the clean route that uses only confirmed Mathlib
-lemmas; sharpening to `e^{2/3} < 2` would tighten the lower edge to 3).
+band, `[3, 252/65] ≈ [3.00, 3.88]` (lower edge tightened `11/5 → 3` in pass 21
+via `exp_two_thirds_lt_two`, the sharpening an earlier revision of this note
+deferred). The band genuinely *contains* the true value `2π·e^{−γ} ≈ 3.52775`
+and the measured experimental window `[3.50, 3.56]`, so the wiring into
+`SuperconductorTest` goes through — but it is not tight to two decimals. A
+tighter band would require an in-house higher-precision γ enclosure (a higher
+truncation of `harmonic n − log n`, e.g. the n=16 sandwich giving
+`γ ∈ (0.546, 0.608)` and a `[3.40, 3.70]` band), which remains deferred. π and
+e contribute negligible error here.
 
 ## References
 * J. Bardeen, L. N. Cooper, J. R. Schrieffer, *Theory of Superconductivity*,
@@ -106,27 +107,57 @@ theorem exp_eulerMascheroni_upper :
     Real.exp_lt_exp.mpr (by linarith [Real.eulerMascheroniConstant_lt_two_thirds])
   linarith [h1, Real.exp_one_lt_d9]
 
+/-- **`e^{2/3} < 2`** — the sharpening the module docstring deferred (pass 21).
+    Cube route: `(e^{2/3})³ = e² = (e¹)² < 2.7182818286² < 8 = 2³`, and the
+    cube is strictly monotone on positives, so `e^{2/3} < 2`. -/
+theorem exp_two_thirds_lt_two : Real.exp ((2 : ℝ) / 3) < 2 := by
+  have hcube : Real.exp ((2 : ℝ) / 3) ^ 3 = Real.exp 2 := by
+    rw [← Real.exp_nat_mul]; norm_num
+  have hsq : Real.exp (2 : ℝ) = Real.exp 1 ^ 2 := by
+    rw [← Real.exp_nat_mul]; norm_num
+  have he2 : Real.exp (2 : ℝ) < 8 := by
+    rw [hsq]
+    nlinarith [Real.exp_one_lt_d9, Real.exp_pos 1]
+  by_contra h
+  push_neg at h
+  have ha : (0 : ℝ) < Real.exp ((2 : ℝ) / 3) := Real.exp_pos _
+  have hsq' : (4 : ℝ) ≤ Real.exp ((2 : ℝ) / 3) ^ 2 := by nlinarith [h]
+  have hcube' : (8 : ℝ) ≤ Real.exp ((2 : ℝ) / 3) ^ 3 := by nlinarith [h, hsq']
+  rw [hcube] at hcube'
+  linarith
+
+/-- **Sharp upper bound `e^{γ} < 2`** (pass 21): from `γ < 2/3` and
+    `exp_two_thirds_lt_two`. Tightens the band lower edge from `11/5` to `3`. -/
+theorem exp_eulerMascheroni_upper_sharp :
+    Real.exp Real.eulerMascheroniConstant < 2 := by
+  have h1 : Real.exp Real.eulerMascheroniConstant < Real.exp ((2 : ℝ) / 3) :=
+    Real.exp_lt_exp.mpr Real.eulerMascheroniConstant_lt_two_thirds
+  linarith [exp_two_thirds_lt_two]
+
 /-- The derived ratio is positive. -/
 theorem bcsGapRatio_pos : 0 < bcsGapRatio := by
   unfold bcsGapRatio; positivity
 
 /-- **The BCS universal ratio lies in the kernel-checked band
-    `[11/5, 252/65] ≈ [2.20, 3.88]`.** This band contains the true value
-    `2π·e^{−γ} ≈ 3.52775` and the experimental window `[3.50, 3.56]`. Its width
-    is set by Mathlib's loose `γ ∈ (1/2, 2/3)`; see the module docstring. The
-    derivation is genuine: `bcsGapRatio` is the closed form `2π·e^{−γ_E}`, and
-    the band is proved from Mathlib's bounds on `γ_E`, `π`, and `exp`. -/
+    `[3, 252/65] ≈ [3.00, 3.88]`.** This band contains the true value
+    `2π·e^{−γ} ≈ 3.52775` and the experimental window `[3.50, 3.56]`. The
+    lower edge was tightened from `11/5` to `3` in pass 21 via
+    `exp_eulerMascheroni_upper_sharp` (`e^{γ} < 2`, so `b = 2π/e^{γ} > π > 3`)
+    — tightening only, ratchet-legal. The residual width is set by Mathlib's
+    loose `γ ∈ (1/2, 2/3)`; see the module docstring. The derivation is
+    genuine: `bcsGapRatio` is the closed form `2π·e^{−γ_E}`, and the band is
+    proved from Mathlib's bounds on `γ_E`, `π`, and `exp`. -/
 theorem bcsGapRatio_mem_band :
-    bcsGapRatio ∈ Set.Icc ((11 : ℝ) / 5) ((252 : ℝ) / 65) := by
+    bcsGapRatio ∈ Set.Icc ((3 : ℝ)) ((252 : ℝ) / 65) := by
   have key := bcsGapRatio_mul_exp_eulerMascheroni
   have hElb := exp_eulerMascheroni_lower
-  have hEub := exp_eulerMascheroni_upper
+  have hEub := exp_eulerMascheroni_upper_sharp
   have hEpos : 0 < Real.exp Real.eulerMascheroniConstant := Real.exp_pos _
   have hbpos := bcsGapRatio_pos
   have hπlb : (3 : ℝ) < Real.pi := Real.pi_gt_three
   have hπub : Real.pi < 3.15 := Real.pi_lt_d2
   constructor
-  · -- lower edge: e^{γ} < 2.718… and b·e^{γ} = 2π > 6 ⟹ b > 11/5
+  · -- lower edge: e^{γ} < 2 and b·e^{γ} = 2π > 6 ⟹ b > 3
     nlinarith [key, mul_lt_mul_of_pos_left hEub hbpos, hπlb]
   · -- upper edge: e^{γ} ≥ 13/8 and b·e^{γ} = 2π < 6.3 ⟹ b < 252/65
     nlinarith [key, mul_le_mul_of_nonneg_left hElb hbpos.le, hπub]

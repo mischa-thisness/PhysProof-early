@@ -254,17 +254,18 @@ theorem bcs_gap_ratio_near_universal :
 /-- **The measured BCS gap ratio is consistent with the DERIVED closed form
     `2π·e^{−γ_E}`.** `bcsGapRatio` (in `Physics/CondensedMatter/BCSGapRatio.lean`)
     is the kernel-derived weak-coupling prediction; it lies in the rational band
-    `[11/5, 252/65]` (`bcsGapRatio_mem_band`), and the measured window
-    `[3.50, 3.56]` is contained in that derived band — so the measurement is
-    consistent with the *derived* constant, not merely with a hand-entered
-    "3.528". The band's width reflects Mathlib's loose `γ_E ∈ (1/2, 2/3)` (see
-    the `BCSGapRatio` docstring), not a proof defect. This realises the
-    cross-reference part of the TestablePrediction scaffold: the theoretical
-    bound is now a theorem, not an assertion. -/
+    `[3, 252/65]` (`bcsGapRatio_mem_band` — lower edge tightened `11/5 → 3` in
+    pass 21 via `e^{2/3} < 2`, tightening only, ratchet-legal), and the measured
+    window `[3.50, 3.56]` is contained in that derived band — so the measurement
+    is consistent with the *derived* constant, not merely with a hand-entered
+    "3.528". The band's residual width reflects Mathlib's loose
+    `γ_E ∈ (1/2, 2/3)` (see the `BCSGapRatio` docstring), not a proof defect.
+    This realises the cross-reference part of the TestablePrediction scaffold:
+    the theoretical bound is now a theorem, not an assertion. -/
 theorem bcs_gap_ratio_matches_derived :
-    bcsGapRatio ∈ Set.Icc ((11 : ℝ) / 5) ((252 : ℝ) / 65) ∧
-    Set.Icc (350 / 100 : ℝ) (356 / 100) ⊆ Set.Icc ((11 : ℝ) / 5) ((252 : ℝ) / 65) ∧
-    (bcs_gap_ratio.value : ℝ) ∈ Set.Icc ((11 : ℝ) / 5) ((252 : ℝ) / 65) := by
+    bcsGapRatio ∈ Set.Icc ((3 : ℝ)) ((252 : ℝ) / 65) ∧
+    Set.Icc (350 / 100 : ℝ) (356 / 100) ⊆ Set.Icc ((3 : ℝ)) ((252 : ℝ) / 65) ∧
+    (bcs_gap_ratio.value : ℝ) ∈ Set.Icc ((3 : ℝ)) ((252 : ℝ) / 65) := by
   refine ⟨bcsGapRatio_mem_band, ?_, ?_⟩
   · intro x hx
     rw [Set.mem_Icc] at hx ⊢
