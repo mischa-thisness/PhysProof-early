@@ -148,6 +148,7 @@ PAPER: Bohr, "On the Constitution of Atoms and Molecules", Phil. Mag. 26, 1 (191
 
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.FundamentalConstantsTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -407,5 +408,53 @@ theorem hydrogen1S2STest_consistent :
 #check Hydrogen1S2STest
 #check @TestablePrediction.isConsistent (alpha := Hydrogen1S2STest)
 #check hydrogen1S2STest_consistent
+
+/-! ## Pass 22: the Rydberg frequency wired to the derived Rydberg energy
+
+`rydbergFrequency.value = 3 289 841 960 250 800 Hz` was a free literal —
+`FundamentalConstantsTest` explicitly flags it as such. The energy-side
+derivation `Ry = α²·(m_e c²)/2` already exists there
+(`rydbergEnergy_derived_eV`, proved in `(13.6056, 13.6058)` eV); the wire
+below converts it to frequency through the SI-*exact* `e/h` and brackets
+this file's literal. All arithmetic is exact ℚ. -/
+
+/-- The SI-exact eV→Hz conversion `e/h = 1602176634·10¹⁴/662607015 Hz/eV`
+    (`≈ 2.41799×10¹⁴`), from the 2019-SI defined values of `e` and `h` —
+    the same shared literals as the Josephson/von-Klitzing exact triangle. -/
+def eOverH_HzPerEV : ℚ := 1602176634 * 10 ^ 14 / 662607015
+
+/-- **The Rydberg frequency literal is the derived Rydberg energy in
+    frequency units (pass 22).** Conjuncts: (1–2) the literal lies inside
+    the derived-energy band `(13.6056, 13.6058)` eV mapped through the exact
+    `e/h`; (3) the derived energy is in that band
+    (`rydbergEnergy_derived_consistent`, from measured `α` and `m_e c²`);
+    (4) the *direct* product `Ry_derived · e/h` reproduces the literal to
+    `< 2.5×10¹⁰ Hz` (actual residual ≈ 3×10⁸ Hz, i.e. ~10⁻⁷ relative).
+
+    **Honest scope:** the derivation pins the literal at ~10⁻⁵ relative
+    precision (limited by the `α²`-band width) — 5–6 significant digits of
+    a 16-digit CODATA literal; the remaining digits rest on the cited
+    CODATA adjustment, not on this chain. -/
+theorem rydbergFrequency_matches_derived :
+    (136056 : ℚ) / 10000 * eOverH_HzPerEV < rydbergFrequency.value ∧
+    rydbergFrequency.value < (136058 : ℚ) / 10000 * eOverH_HzPerEV ∧
+    ((136056 : ℚ) / 10000 < rydbergEnergy_derived_eV ∧
+      rydbergEnergy_derived_eV < (136058 : ℚ) / 10000) ∧
+    |rydbergEnergy_derived_eV * eOverH_HzPerEV - rydbergFrequency.value| <
+      25 * 10 ^ 9 := by
+  refine ⟨?_, ?_, rydbergEnergy_derived_consistent, ?_⟩
+  · unfold eOverH_HzPerEV
+    simp only [rydbergFrequency]
+    norm_num
+  · unfold eOverH_HzPerEV
+    simp only [rydbergFrequency]
+    norm_num
+  · unfold eOverH_HzPerEV rydbergEnergy_derived_eV
+    simp only [rydbergFrequency, alpha_inverse_codata2022, electron_mass_mev]
+    rw [abs_lt]
+    constructor <;> norm_num
+
+#check eOverH_HzPerEV
+#check rydbergFrequency_matches_derived
 
 end PhysProof

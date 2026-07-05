@@ -673,4 +673,42 @@ theorem nagata_long_chain_quantum_metrology_1sigma_rectangle :
 
 #check nagata_long_chain_quantum_metrology_1sigma_rectangle
 
+/-! ## Pass 22: the GLM √N law gets its monotonicity — the literal comparison
+becomes the law's shadow
+
+`heisenberg_ratio_decreasing` compares two 4-digit rational renderings by
+`norm_num`; the physics claim "more photons ⟹ smaller HL/SQL ratio" lived
+only in its docstring. The law object `glmHeisenbergSqlRatio` now carries
+strict antitonicity for EVERY pair, and the `N = 3,4` corollary connects the
+law to the literal comparison through the existing `_matches_derived` locks. -/
+
+/-- **Strict antitonicity of the GLM ratio law:** for `0 < m < n`,
+    `1/√n < 1/√m` — more photons, strictly smaller Heisenberg-to-SQL ratio,
+    for the whole family (not just the file's `N = 3, 4` pair). -/
+theorem glmHeisenbergSqlRatio_strictAnti {m n : ℕ} (hm : 0 < m) (h : m < n) :
+    glmHeisenbergSqlRatio n < glmHeisenbergSqlRatio m := by
+  unfold glmHeisenbergSqlRatio
+  have hm' : (0 : ℝ) < Real.sqrt m := Real.sqrt_pos.mpr (by exact_mod_cast hm)
+  have hsqrt : Real.sqrt m < Real.sqrt n := by
+    apply Real.sqrt_lt_sqrt (by positivity)
+    exact_mod_cast h
+  exact one_div_lt_one_div_of_lt hm' hsqrt
+
+/-- **The law-level instance behind `heisenberg_ratio_decreasing`:**
+    `glm(4) < glm(3)` — the `m = 3, n = 4` case of the antitonicity. Combined
+    with the existing exact lock at `N = 4` (`heisenberg_ratio_n4_matches_derived`,
+    `glm(4) = 1/2` = the literal) and the band lock at `N = 3`
+    (`glm(3) ∈ [0.5773, 0.5775]` containing the literal), the file's
+    literal-vs-literal comparison is now the rendering shadow of this law
+    instance. **Honest scope:** the literal comparison remains a 4-digit
+    rendering shadow — the `N = 3` connection runs through a band, not an
+    equality; and the GLM Heisenberg-limit inequality itself stays the cited
+    premise. -/
+theorem glm_ratio_4_lt_3 :
+    glmHeisenbergSqlRatio 4 < glmHeisenbergSqlRatio 3 :=
+  glmHeisenbergSqlRatio_strictAnti (by norm_num) (by norm_num)
+
+#check glmHeisenbergSqlRatio_strictAnti
+#check glm_ratio_4_lt_3
+
 end PhysProof
