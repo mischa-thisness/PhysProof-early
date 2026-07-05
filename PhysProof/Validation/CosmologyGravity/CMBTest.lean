@@ -231,7 +231,8 @@ theorem dark_energy_dominates :
     central values differ, but that the entire uncertainty bands are separated.
 
     Planck: [66.82, 67.90], SH0ES: [72.00, 74.08]. Gap = 72.00 - 67.90 = 4.10.
-    This is a >4σ discrepancy, one of the biggest open problems in cosmology. -/
+    This is a >4σ discrepancy (proved: `hubble_tension_ge_four_sigma` pins it
+    to [4.8, 4.9) combined-σ), one of the biggest open problems in cosmology. -/
 theorem hubble_tension_disjoint :
     hubble_planck.disjointFrom hubble_shoes := by
   apply Measurement.disjointFrom_of_upper_lt_lower
@@ -243,6 +244,42 @@ theorem hubble_tension_disjoint :
 theorem hubble_no_common_value :
     ¬∃ x : ℝ, x ∈ hubble_planck.interval ∧ x ∈ hubble_shoes.interval :=
   Measurement.no_common_value_of_disjoint _ _ hubble_tension_disjoint
+
+/-- **The docstring ">4σ" is now quantified, not just asserted (pass 21).**
+    `hubble_tension_disjoint` above (and the long-chain theorem below) cite a
+    "> 4σ" tension but prove only 1σ-band disjointness with a ≥ 4 km/s/Mpc
+    gap. This theorem pins the significance itself: with `Δ = 73.04 − 67.36
+    = 5.68` and the two uncertainties (0.54 Planck, 1.04 SH0ES) combined in
+    quadrature (`σ_c² = σ₁² + σ₂²`),
+
+        4.8 ≤ Δ/σ_c < 4.9      (Δ/σ_c = 5.68/1.1718… = 4.847…),
+
+    stated in squared form (`4.8²·σ_c² ≤ Δ² < 4.9²·σ_c²`) so the proof is
+    pure rational arithmetic — no square root (idiom of
+    `alpha_codata_shift_is_3_1_sigma` / `muon_gminus2_five_sigma_derived`).
+    In particular the ">4σ" prose is implied, and "5σ" would be FALSE
+    (25·σ_c² = 34.33 > Δ² = 32.2624) — the bracket keeps the claim honest in
+    both directions. Load-bearing: the statement projects both Measurement
+    values and both uncertainties; moving any of the four published literals
+    breaks the build.
+
+    **Honest scope:** significance arithmetic of the encoded 2018/2022
+    literals. The in-quadrature combination assumes independent Gaussian
+    uncertainties — the standard convention for two fully independent
+    pipelines (CMB fit vs local distance ladder), named here explicitly.
+    Whether the tension signals new physics or systematics stays with the
+    cited literature. -/
+theorem hubble_tension_ge_four_sigma :
+    ((48 : ℝ)/10)^2 * ((hubble_planck.uncertainty : ℝ)^2 +
+        (hubble_shoes.uncertainty : ℝ)^2) ≤
+      ((hubble_shoes.value : ℝ) - (hubble_planck.value : ℝ))^2 ∧
+    ((hubble_shoes.value : ℝ) - (hubble_planck.value : ℝ))^2 <
+      ((49 : ℝ)/10)^2 * ((hubble_planck.uncertainty : ℝ)^2 +
+        (hubble_shoes.uncertainty : ℝ)^2) := by
+  constructor <;>
+  · simp only [hubble_planck, hubble_shoes]
+    push_cast
+    norm_num
 
 /-! ## Falsification chains -/
 
@@ -345,7 +382,8 @@ theorem darkEnergyTest_consistent :
 
     3. **Hubble gap** (this theorem): `72.00 − 67.90 = 4.10 km/s/Mpc` —
        the 1σ bands of Planck and SH0ES are *strictly disjoint* with
-       a gap ≥ 4 km/s/Mpc, a > 4σ measurement-level tension.
+       a gap ≥ 4 km/s/Mpc, a > 4σ measurement-level tension (significance
+       pinned to [4.8, 4.9) combined-σ in `hubble_tension_ge_four_sigma`).
 
     4. **Dark-energy anchor** (`dark_energy_density`): `Ω_Λ = 0.6847 ± 0.0073`.
        1σ lower edge `0.6774 > 0.5` — dark energy dominates at the worst
@@ -384,5 +422,6 @@ theorem cmb_long_chain_hubble_tension_with_dark_energy_anchor :
     simp [cmb_temperature]; norm_num
 
 #check cmb_long_chain_hubble_tension_with_dark_energy_anchor
+#check hubble_tension_ge_four_sigma
 
 end PhysProof
