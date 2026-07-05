@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-05T10:48:45.446888",
+  "generated": "2026-07-05T10:57:29.436652",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -32198,7 +32198,7 @@
     },
     {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 833,
+      "line": 853,
       "name": "theorem it_from_bit_not_LHV_unconditional",
       "kind": "theorem",
       "decl_name": "it_from_bit_not_LHV_unconditional",
@@ -49552,7 +49552,7 @@
         "testable_prediction"
       ],
       "desc": "Solar-system PPN parameters, binary-pulsar orbital decay, and the speed of gravitational waves \u2014 four benchmark agreements of measured values with general relativity.",
-      "relevance": "General Relativity passes precision tests at the 10^-5 level in the solar system (PPN \u03b3 and \u03b2 from Cassini Shapiro delay and Lunar Laser Ranging), at the 10^-3 level in binary-pulsar orbital decay (Hulse-Taylor PSR B1913+16), and at the 10^-15 level in the speed of gravitational waves (GW170817 + GRB170817A). Each entry is a published measurement whose uncertainty interval contains the GR prediction. Domain cosmology_gravity expands from 11 to 15 benchmarks.",
+      "relevance": "General Relativity passes precision tests at the 10^-5 level in the solar system (PPN \u03b3 and \u03b2 from Cassini Shapiro delay and Lunar Laser Ranging), at the 10^-3 level in binary-pulsar orbital decay (Hulse-Taylor PSR B1913+16), and at the 10^-15 level in the speed of gravitational waves (GW170817 + GRB170817A). Three of the four 1\u03c3 intervals contain the GR prediction exactly; Hulse-Taylor sits a proved ~1.06\u03c3 off (inside at 2\u03c3) \u2014 see gr_prediction_not_mem_hulse_taylor_1sigma. Domain cosmology_gravity expands from 11 to 15 benchmarks.",
       "diffRationale": "Four Measurement structures + four TestablePrediction instances + four consistency theorems, each closed by norm_num after unfolding. No sorrys, no axiom dependencies beyond the kernel.",
       "ref": "Will (2014), Bertotti et al. (2003), Williams et al. (2012), Weisberg-Huang (2016), Abbott et al. (2017)",
       "url": "https://doi.org/10.12942/lrr-2014-4",

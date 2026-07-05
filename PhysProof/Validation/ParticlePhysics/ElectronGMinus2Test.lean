@@ -87,7 +87,7 @@ one-loop result gives a_e = alpha/(2*pi) ~ 0.00116. The 5th-order QED
 calculation involves 12672 Feynman diagrams and agrees with experiment to
 0.13 parts per trillion — the most precise agreement in all of science.
 
-The slight ~4-sigma tension between measured and predicted values arises
+The slight tension (proved >3σ; ≈3.9σ in quadrature — electron_ae_tension_exceeds_3sigma) arises
 from the fine-structure constant discrepancy: alpha from Cs atoms
 (Parker et al. 2018) vs alpha from Rb atoms (Morel et al. 2020) differ
 at the ~5-sigma level. This is an active area of investigation.
@@ -157,7 +157,7 @@ def electron_ae_measured : Measurement where
   doi := "10.1103/PhysRevLett.130.071801"
   year := 2023
   value := 115965218059 / 100000000000000       -- 0.00115965218059
-  uncertainty := 13 / 100000000000000000         -- 0.00000000000013
+  uncertainty := 13 / 100000000000000         -- 0.00000000000013
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
@@ -172,7 +172,7 @@ def electron_ae_qed : Measurement where
   doi := "10.3390/atoms7010028"
   year := 2019
   value := 115965218161 / 100000000000000       -- 0.00115965218161
-  uncertainty := 23 / 100000000000000000         -- 0.00000000000023
+  uncertainty := 23 / 100000000000000         -- 0.00000000000023
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
@@ -188,7 +188,7 @@ theorem electron_ae_positive :
 /-- The 1-sigma measurement intervals of Fan et al. (2023) and Aoyama et al. (2019) are
     DISJOINT. The measured value ...8059 and QED prediction ...8161 differ by 102 in the
     last four digits, while the combined 1-sigma uncertainties span only 13 + 23 = 36.
-    This ~4-sigma tension is the "alpha tension" — it may indicate new physics or a
+    This ≈3.9σ tension (proved >3σ: electron_ae_tension_exceeds_3sigma) is the "alpha tension" — it may indicate new physics or a
     discrepancy between Cs and Rb determinations of the fine-structure constant.
 
     Concretely: measured upper = ...8059 + 13 = ...8072, QED lower = ...8161 - 23 = ...8138.
@@ -197,6 +197,41 @@ theorem electron_ae_qed_tension :
     electron_ae_measured.disjointFrom electron_ae_qed := by
   apply Measurement.disjointFrom_of_upper_lt_lower
   simp [electron_ae_measured, electron_ae_qed]; norm_num
+
+/-- **Uncertainty-literal correction + the "~4σ" honestly bracketed (pass 21).**
+    Two things happened here. (1) *Bug fix:* the two uncertainty literals
+    carried denominator `10¹⁷` instead of `10¹⁴` — recording σ values 1000×
+    smaller than the cited `(13)` and `(23)` in units of the value's last
+    displayed digit (the YAML block was correct; the Lean literal was not).
+    Any σ-count statement against the buggy literals would have been
+    physically wrong. (2) *Significance lock:* with the corrected literals,
+    the tension in quadrature is `Δ/σ_c = 102/√698 = 3.861σ` — so the
+    docstrings' "~4-sigma" is honest only as ">3σ"; this theorem proves
+    exactly that (`Δ² > 9·σ_c²`, squared form, pure rational arithmetic —
+    idiom of `muon_gminus2_five_sigma_derived`). Deliberately NOT named
+    `4sigma`: `Δ² > 16·σ_c²` is FALSE (10404 < 11168).
+
+    **Honest scope:** significance arithmetic of the encoded 2023/2019
+    literals, quadrature assuming independent Gaussian errors; the α-tension
+    physics (Cs vs Rb fine-structure inputs) stays with the literature. -/
+theorem electron_ae_tension_exceeds_3sigma :
+    ((electron_ae_qed.value : ℝ) - (electron_ae_measured.value : ℝ))^2 >
+      9 * ((electron_ae_measured.uncertainty : ℝ)^2 +
+        (electron_ae_qed.uncertainty : ℝ)^2) := by
+  simp only [electron_ae_measured, electron_ae_qed]
+  push_cast
+  norm_num
+
+/-- **2σ-interval disjointness** — strengthening the 1σ lock above: even at
+    two combined standard deviations the Fan 2023 and Aoyama 2019 intervals
+    do not touch (`8059 + 2·13 = 8085 < 8115 = 8161 − 2·23`, in units of
+    10⁻¹⁴ on the last digits). -/
+theorem electron_ae_qed_tension_2sigma :
+    (electron_ae_measured.value : ℝ) + 2 * electron_ae_measured.uncertainty <
+      (electron_ae_qed.value : ℝ) - 2 * electron_ae_qed.uncertainty := by
+  simp only [electron_ae_measured, electron_ae_qed]
+  push_cast
+  norm_num
 
 /-- Despite the 1-sigma tension, both the measured and predicted values are consistent
     with a wide QED prediction window [0.001159, 0.001160]. This confirms that QED
@@ -274,7 +309,7 @@ theorem electronGMinus2Test_consistent :
 
     1. **Cs/Rb α-tension** (`electron_ae_qed_tension`): measured Fan
        2023 a_e and the QED prediction have *disjoint* 1σ intervals
-       — the ~4σ tension is real at the measurement-band level.
+       — the ≈3.9σ tension is real at the measurement-band level.
 
     2. **QED-scale containment of measurement** (`electron_ae_consistent_with_qed_bound`):
        Fan a_e falls in the wide QED window `[0.001159, 0.001160]`.
@@ -301,5 +336,7 @@ theorem electron_ae_long_chain_QED_with_tension_bundle :
    electron_ae_falsifies_classical⟩
 
 #check electron_ae_long_chain_QED_with_tension_bundle
+#check electron_ae_tension_exceeds_3sigma
+#check electron_ae_qed_tension_2sigma
 
 end PhysProof

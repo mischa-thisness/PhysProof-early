@@ -456,6 +456,30 @@ theorem bousso_falsifier_universe_entropy (T : Prop)
   push_cast at this
   linarith
 
+/-- **Tightened Popper falsifier (pass 21): the threshold is the bound
+    itself, not a round number.** The falsifier above fires only when the
+    entropy's upper edge exceeds the free literal `123` — but the file's own
+    bound Measurement has 1σ lower edge `122.41 − 0.10 = 122.31`, so an
+    entropy reading in `(122.31, 123]` would violate the file's stated Bousso
+    bound while slipping past the `123` falsifier. This version closes that
+    crack: the threshold is the bound Measurement's **own 1σ lower edge**,
+    making the falsifier load-bearing against the file's two literals (the
+    `123` version stays as the coarse outer channel; tightening a falsifier
+    is ratchet-legal, widening is not). Proved via the contrapositive of
+    `universe_entropy_below_cosmic_horizon_bound`, so the logical link
+    between falsifier and consistency theorem is explicit.
+
+    **Honest scope:** a strengthening/wiring upgrade linking two Measurement
+    literals — not a physics derivation, and not `*_matches_derived`. -/
+theorem bousso_falsifier_universe_entropy_tight (T : Prop)
+    (hT : T → (universe_entropy_egan_lineweaver_log10.value : ℝ) +
+               (universe_entropy_egan_lineweaver_log10.uncertainty : ℝ) >
+               (cosmic_horizon_bousso_bound_log10.value : ℝ) -
+               (cosmic_horizon_bousso_bound_log10.uncertainty : ℝ)) : ¬ T := by
+  intro ht
+  exact absurd universe_entropy_below_cosmic_horizon_bound
+    (not_lt.mpr (le_of_lt (hT ht)))
+
 /-! ## Schwarzschild saturation identity -/
 
 /-- **Saturation witness (theoretical).** The Schwarzschild
@@ -517,6 +541,7 @@ theorem schwarzschild_bousso_saturation_ratio_matches_derived (M : ℝ) (hM : M 
 #check smbhEntropyDominanceTest_consistent
 #check schwarzschildBoussoSaturationTest_consistent
 #check bousso_falsifier_universe_entropy
+#check bousso_falsifier_universe_entropy_tight
 #check schwarzschild_exactly_saturates_bousso
 #check schwarzschild_bousso_saturation_ratio_matches_derived
 
