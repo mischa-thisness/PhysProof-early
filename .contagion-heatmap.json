@@ -1,10 +1,30 @@
 {
   "nodes": [
     {
+      "id": "horizontalLift_exists_unconditional",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "heat": 0.55,
+      "score": 60,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
       "id": "Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "heat": 0.505,
-      "score": 51,
+      "heat": 0.52,
+      "score": 54,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "latticeGapSurvivesContinuumLimit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "heat": 0.51,
+      "score": 52,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -21,30 +41,30 @@
       "poisons": []
     },
     {
-      "id": "latticeGapSurvivesContinuumLimit_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "heat": 0.465,
-      "score": 43,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "correspondence_falsifier_specified_to_H1_unconditional",
+      "id": "H0_global_sections_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "heat": 0.445,
-      "score": 39,
+      "heat": 0.48,
+      "score": 46,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
       "poisons": []
     },
     {
-      "id": "horizontalLift_exists_unconditional",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "heat": 0.445,
-      "score": 39,
+      "id": "H1_cech_blocked_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "heat": 0.48,
+      "score": 46,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "heat": 0.45,
+      "score": 40,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -61,52 +81,10 @@
       "poisons": []
     },
     {
-      "id": "uv_stability",
-      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "heat": 0.42,
-      "score": 34,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "H0_global_sections_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "heat": 0.345,
-      "score": 19,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "H1_cech_blocked_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "heat": 0.33,
-      "score": 16,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "self_verification_chain",
-      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "heat": 0.275,
-      "score": 5,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [
-        "verdictByte"
-      ],
-      "poisons": []
-    },
-    {
       "id": "H2_cech_cornucopia_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "heat": 0.265,
-      "score": 3,
+      "heat": 0.43,
+      "score": 36,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -115,13 +93,35 @@
     {
       "id": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "heat": 0.25,
-      "score": 0,
+      "heat": 0.43,
+      "score": 36,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "self_verification_chain",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "heat": 0.32,
+      "score": 14,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [
+        "verdictByte"
+      ],
+      "poisons": []
+    },
+    {
+      "id": "correspondence_falsifier_specified_to_H1_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "heat": 0.215,
+      "score": -7,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
       "poisons": []
     }
   ],
-  "generated": "2026-07-04T07:44:31.732811"
+  "generated": "2026-07-05T11:23:20.911314"
 }

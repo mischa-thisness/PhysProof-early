@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-monospace,Menlo,monospace">
+  <!-- LAYOUT viewport=mobile canvas=460x820 scale~0.78 body>=14 fine>=11
+    (24,46,412,22,"Session 705")
+    (24,74,412,15,"twenty-four receipts, one honest near-miss")
+    (24,100,412,12,"subtitle 2 lines")
+    chart: GR line x=300 y=150..450; rows y=180,250,320,390; 1sigma=60px
+    bars: gamma [295,415]@180 beta [272,392]@250 gw [240,360]@320 ht [176,296]@390
+    row labels above bars at y-22 font 14
+    near-miss note (24,432,412,12)
+    axis ticks y=470: -2s@180 -1s@240 0@300 +1s@360 (font 11)
+    card y=500..660: KJ*Phi0 exact, font 15/12
+    footer (24,700..790) font 12/11
+  -->
+  <defs>
+    <linearGradient id="bgm705" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#101a34"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="820" fill="url(#bgm705)"/>
+
+  <text x="24" y="46" fill="#e6edf6" font-size="22" font-weight="700">Session 705</text>
+  <text x="24" y="74" fill="#e6edf6" font-size="15" font-weight="600">twenty-four receipts, one honest near-miss</text>
+  <text x="24" y="100" fill="#7d8aa5" font-size="12">each experiment in its own error bars &#8212; three contain</text>
+  <text x="24" y="116" fill="#7d8aa5" font-size="12">Einstein's line; the fourth provably misses by 0.06&#963;</text>
+
+  <!-- GR line -->
+  <line x1="300" y1="150" x2="300" y2="450" stroke="#a7f3d0" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="306" y="162" fill="#a7f3d0" font-size="12">GR = 1</text>
+
+  <!-- gamma -->
+  <text x="24" y="162" fill="#c7d2e8" font-size="14">Cassini PPN &#947;</text>
+  <g stroke="#4ade80" stroke-width="2.6">
+    <line x1="295" y1="180" x2="415" y2="180"/>
+    <line x1="295" y1="172" x2="295" y2="188"/>
+    <line x1="415" y1="172" x2="415" y2="188"/>
+  </g>
+  <circle cx="355" cy="180" r="4" fill="#4ade80"/>
+
+  <!-- beta -->
+  <text x="24" y="232" fill="#c7d2e8" font-size="14">LLR PPN &#946;</text>
+  <g stroke="#4ade80" stroke-width="2.6">
+    <line x1="272" y1="250" x2="392" y2="250"/>
+    <line x1="272" y1="242" x2="272" y2="258"/>
+    <line x1="392" y1="242" x2="392" y2="258"/>
+  </g>
+  <circle cx="332" cy="250" r="4" fill="#4ade80"/>
+
+  <!-- gw -->
+  <text x="24" y="302" fill="#c7d2e8" font-size="14">GW170817 v/c</text>
+  <g stroke="#4ade80" stroke-width="2.6">
+    <line x1="240" y1="320" x2="360" y2="320"/>
+    <line x1="240" y1="312" x2="240" y2="328"/>
+    <line x1="360" y1="312" x2="360" y2="328"/>
+  </g>
+  <circle cx="300" cy="320" r="4" fill="#4ade80"/>
+
+  <!-- Hulse-Taylor -->
+  <text x="24" y="372" fill="#fbbf24" font-size="14">Hulse&#8211;Taylor &#7768;_b</text>
+  <g stroke="#fbbf24" stroke-width="2.6">
+    <line x1="176" y1="390" x2="296" y2="390"/>
+    <line x1="176" y1="382" x2="176" y2="398"/>
+    <line x1="296" y1="382" x2="296" y2="398"/>
+  </g>
+  <circle cx="236" cy="390" r="4" fill="#fbbf24"/>
+  <text x="24" y="432" fill="#fbbf24" font-size="12">the 1&#963; edge stops at 0.9999 &#8212; a 0.06&#963; miss,</text>
+  <text x="24" y="448" fill="#fbbf24" font-size="12">proved and stated, not smoothed over</text>
+
+  <!-- axis -->
+  <g fill="#6b7a99" font-size="11" text-anchor="middle">
+    <text x="180" y="474">&#8722;2&#963;</text>
+    <text x="240" y="474">&#8722;1&#963;</text>
+    <text x="300" y="474">0</text>
+    <text x="360" y="474">+1&#963;</text>
+  </g>
+
+  <!-- exact-reciprocal card -->
+  <rect x="24" y="500" width="412" height="164" rx="10" fill="#0e1730" stroke="#2b3a5c"/>
+  <text x="42" y="530" fill="#e6edf6" font-size="15" font-weight="700">the strongest lock class</text>
+  <text x="42" y="558" fill="#a7f3d0" font-size="16">K_J &#183; &#934;&#8320; = 10&#8310;  (exact)</text>
+  <text x="42" y="582" fill="#7d8aa5" font-size="12">(2e/h)&#183;(h/2e): shared literals, proven reciprocal</text>
+  <text x="42" y="610" fill="#c7d2e8" font-size="12">flip test: a 9th-digit drift in h passes</text>
+  <text x="42" y="628" fill="#c7d2e8" font-size="12">every band in the repo &#8212; and breaks this</text>
+  <text x="42" y="646" fill="#c7d2e8" font-size="12">identity. <tspan fill="#4ade80">exactness sees what bands miss.</tspan></text>
+
+  <!-- footer -->
+  <text x="24" y="704" fill="#c7d2e8" font-size="12">24 locks &#183; 2 bug fixes &#183; 1 citation fix &#183; 16 files</text>
+  <text x="24" y="724" fill="#6b7a99" font-size="11">electron g-2 &#963; was 1000&#215; too small &#8212; fixed, then &gt;3&#963; proved</text>
+  <text x="24" y="742" fill="#6b7a99" font-size="11">Shapiro 1963 drove &#8776;9.3/24.85 GHz, never 10 &#8212; label fixed</text>
+  <text x="24" y="760" fill="#6b7a99" font-size="11">muon 5.1&#8804;&#916;/&#963;&#8804;5.2 &#183; Hubble 4.8&#8804;&#916;/&#963;&#8804;4.9 (5&#963; refuted)</text>
+  <text x="24" y="778" fill="#6b7a99" font-size="11">four CHSH bands &#8804; 2&#8730;2 itself &#183; BCS floor 2.2&#8594;3 &#183; all flips multi-site</text>
+</svg>

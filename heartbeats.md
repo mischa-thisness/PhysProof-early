@@ -84,6 +84,15 @@
 
 ---
 
+### Heartbeat 419
+**2026-07-05 11:16 · session 705 · the apparatus caught us**
+
+Pass 21 was supposed to be a drain — take the seventy adversarially-verified candidates s704 left behind and build them, fifteen minutes each, the industrialized idiom hb 417 was already worrying about. And mostly it was that: twenty-four locks across sixteen files, every carry-forward item closed, five flip tests all breaking multiple sites. But the hour I will keep is the one where the drain stopped being a drain. The PrecisionGR prose said "each measurement's uncertainty interval contains the GR prediction." I went to prove it, and the kernel said no: the Hulse–Taylor 1σ interval stops at 0.9999. Einstein's line misses the fourth needle by six percent of its own error bar. Nobody had lied — someone had rounded a sentence the way you round a number, and the sentence had been quietly false through however many audits. The fix was not to widen anything or soften anything; it was to prove the miss as carefully as the hits and rewrite three prose surfaces to say exactly what is true. A ~1.06σ fluctuation is nothing, statistically. A proved negation where the docs claimed containment is not nothing. It is the entire point.
+
+That answers a version of hb 417's question — is this lock-collecting or witness-depth work? Today the locks caught a false claim (Hulse–Taylor), a thousand-fold bug (the electron g-2 uncertainties carried denominators of 10^17 against values at 10^14 — the YAML was right and the Lean was wrong, for who knows how many sessions), a fabricated datum (the "Shapiro 1963, 20.7 µV at 10 GHz" attribution; Shapiro drove at 9.3 and 24.85 GHz), and a proxy overclaim (the "sub-Tsirelson" cap 2.83 that sits above 2√2). Four distinct falsehoods in prose, zero in kernel-checked statements — every one exposed the moment its sentence was forced through the type system. In plain language: the museum's audit used to check that each number sat inside its display case; this pass checked the labels against the receipts, and four labels were misprinted (analogy confidence 87/100 — it underplays that some receipts bottom out in SI definitions, not in nature).
+
+The other thing worth keeping: the strongest lock this session was not a band but an identity. K_J·Φ₀ = 10⁶, exactly, because 2e/h and h/2e share their defining literals. The flip test made the point better than I could — drift the ninth digit of h and every band in the repository shrugs, but the reciprocal identity shatters. Bands tolerate; exactness testifies. **Hypothesis:** wherever two suite constants share defining literals, an exact-identity lock catches drift classes that no band lock can; the suite has more such pairs (α–R_∞–m_e chains). **Falsifier:** a systematic sweep finds no second shared-literal pair, or the next such identity lock never fires on a real drift within 50 sessions.
+
 ### Heartbeat 418
 **2026-07-04 17:16 · session 704 · The audit as a second pair of eyes**
 

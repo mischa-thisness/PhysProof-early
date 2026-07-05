@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-05T10:57:29.436652",
+  "generated": "2026-07-05T11:23:19.850491",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -9811,7 +9811,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
@@ -9847,7 +9848,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
@@ -9883,7 +9885,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "attempt_history": [
@@ -14028,7 +14031,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
@@ -14064,7 +14068,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -14104,7 +14109,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -14144,7 +14150,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -14184,7 +14191,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -14220,7 +14228,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -14256,7 +14265,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -14292,7 +14302,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14349,7 +14360,8 @@
           "reason": "Genuine s682 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:174). Undischargeable-as-typed (opaque axiom : Prop); honest closure = definitional Prop (charter Tier 4 CechSetCohomology/AlexandrovSheaf). Reverted; marker preserved.",
           "timestamp": "2026-06-20T21:25:41.587941"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14406,7 +14418,8 @@
           "reason": "Genuine s683 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:218). Undischargeable-as-typed; honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved.",
           "timestamp": "2026-06-20T21:48:55.213431"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14470,7 +14483,8 @@
           "reason": "Genuine s684 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:253). Undischargeable-as-typed; honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved.",
           "timestamp": "2026-06-20T22:09:24.503595"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14479,7 +14493,7 @@
       "kind": "theorem",
       "decl_name": "correspondence_falsifier_specified_to_H1_unconditional",
       "status": "open",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -14490,9 +14504,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 2,
-      "last_attempt": "2026-06-20T17:29:18.709654",
-      "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine attempt: constructor reduces Nonempty(correspondence_falsifier_specified_to_H1 \u2026) to the opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:306). Doubly undischargeable: (1) opaque axiom-schema, no inhabitant without a new axiom (s579 AVOID); (2) closing the universal falsifier claim would undercut the paper \u00a76 honest disclaimer (the falsifier direction is deliberately NOT proved). Honest closure = definitional Prop with visible falsifiability (charter Tier 4). Reverted; marker preserved.",
+      "attempts": 22,
+      "last_attempt": "2026-07-05T11:08:48.073956",
+      "last_attempt_notes": "[fail] brute:19-tactic-sweep-summary: s705 genuine attempt (new strategy family for this target \u2014 prior: s469 POSTMORTEM structural, s679 direct:constructor). Full brute-prove.py sweep: 19 closing tactics (rfl/trivial/decide/simp/simp_all/norm_num/omega/tauto/assumption/constructor/ring/field_simp/positivity/linarith/nlinarith/aesop/...), each its own lake build \u2014 ALL failed, as the s469/s679 diagnosis predicts: the goal is Nonempty(correspondence_falsifier_specified_to_H1_axiom G classify) where the parent is an OPAQUE axiom-schema (axiom ... : Prop, no body, no intro rule); no tactic inhabits an uninterpreted Prop without a new axiom (s579 AVOID). Honest closure unchanged: replace the axiom-schema with a definitional Prop from the charter Tier-4 build (CechSetCohomology.lean ~1200 LOC / AlexandrovSheaf.lean ~800 LOC), in tension with the paper-\u00a76 falsifier deliberately-not-proved design. Target stays open by design until that build lands.",
       "tags": [
         "honest-unconditional"
       ],
@@ -14519,8 +14533,150 @@
           "result": "fail",
           "reason": "Genuine attempt: constructor reduces Nonempty(correspondence_falsifier_specified_to_H1 \u2026) to the opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:306). Doubly undischargeable: (1) opaque axiom-schema, no inhabitant without a new axiom (s579 AVOID); (2) closing the universal falsifier claim would undercut the paper \u00a76 honest disclaimer (the falsifier direction is deliberately NOT proved). Honest closure = definitional Prop with visible falsifiability (charter Tier 4). Reverted; marker preserved.",
           "timestamp": "2026-06-20T17:29:18.709654"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:rfl",
+          "result": "fail",
+          "reason": "tactic sweep `rfl`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:07.475333"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:trivial",
+          "result": "fail",
+          "reason": "tactic sweep `trivial`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:08.657789"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:decide",
+          "result": "fail",
+          "reason": "tactic sweep `decide`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:09.845822"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:simp",
+          "result": "fail",
+          "reason": "tactic sweep `simp`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:11.034035"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:simp_all",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:12.228270"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:norm_num",
+          "result": "fail",
+          "reason": "tactic sweep `norm_num`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:13.411213"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:omega",
+          "result": "fail",
+          "reason": "tactic sweep `omega`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:14.593680"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:tauto",
+          "result": "fail",
+          "reason": "tactic sweep `tauto`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:15.770110"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:assumption",
+          "result": "fail",
+          "reason": "tactic sweep `assumption`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:16.952010"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:constructor",
+          "result": "fail",
+          "reason": "tactic sweep `constructor`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:18.141006"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:ring",
+          "result": "fail",
+          "reason": "tactic sweep `ring`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:19.333948"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:field_simp",
+          "result": "fail",
+          "reason": "tactic sweep `field_simp`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:20.518632"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:positivity",
+          "result": "fail",
+          "reason": "tactic sweep `positivity`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:21.703081"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:linarith",
+          "result": "fail",
+          "reason": "tactic sweep `linarith`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:22.893181"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:nlinarith",
+          "result": "fail",
+          "reason": "tactic sweep `nlinarith`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:24.076577"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:aesop",
+          "result": "fail",
+          "reason": "tactic sweep `aesop`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:25.258386"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:exact absurd rfl (by decide)",
+          "result": "fail",
+          "reason": "tactic sweep `exact absurd rfl (by decide)`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:26.449244"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:simp_all <;> omega",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all <;> omega`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:27.632889"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:aesop (config := .default)",
+          "result": "fail",
+          "reason": "tactic sweep `aesop (config := .default)`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T11:07:28.815739"
+        },
+        {
+          "session": 705,
+          "strategy": "brute:19-tactic-sweep-summary",
+          "result": "fail",
+          "reason": "s705 genuine attempt (new strategy family for this target \u2014 prior: s469 POSTMORTEM structural, s679 direct:constructor). Full brute-prove.py sweep: 19 closing tactics (rfl/trivial/decide/simp/simp_all/norm_num/omega/tauto/assumption/constructor/ring/field_simp/positivity/linarith/nlinarith/aesop/...), each its own lake build \u2014 ALL failed, as the s469/s679 diagnosis predicts: the goal is Nonempty(correspondence_falsifier_specified_to_H1_axiom G classify) where the parent is an OPAQUE axiom-schema (axiom ... : Prop, no body, no intro rule); no tactic inhabits an uninterpreted Prop without a new axiom (s579 AVOID). Honest closure unchanged: replace the axiom-schema with a definitional Prop from the charter Tier-4 build (CechSetCohomology.lean ~1200 LOC / AlexandrovSheaf.lean ~800 LOC), in tension with the paper-\u00a76 falsifier deliberately-not-proved design. Target stays open by design until that build lands.",
+          "timestamp": "2026-07-05T11:08:48.073956"
         }
-      ]
+      ],
+      "proof_kind": "open",
+      "calibration_source": "auto-calibrate (attempted in 4 sessions without success)"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14584,7 +14740,8 @@
           "reason": "Genuine s685 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals. Undischargeable-as-typed; honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved.",
           "timestamp": "2026-06-21T07:26:39.344502"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -14907,7 +15064,8 @@
           "reason": "Genuine attempt: 19-tactic brute sweep (all build-fail, no automation constructs the BF-program existential) + decomposition of the intended proof. Conclusion \u2203prog,\u2200env decl fuel,\u2203inp bfFuel, bfRunOnInput prog inp bfFuel = some [verdictByte (typeCheck env decl fuel)]. Verified degenerate-closable (constant-output prog while typeCheck is the .outOfFuel stub; also \u2203inp echo-program slack) \u2014 closing that way is fraud per the in-file DO-NOT-CLOSE warning + Physical Realism Principle. Honest closure routes through: godelEncode inputs + STRONG typeCheck_rm_simulable (RM simulation-correctness) + RM\u2192BF compile (TuringComplete.lean) with inp pinned to a concrete (env,decl,fuel) encoding, then strengthen the statement to drop the \u2203inp slack \u2014 blocked on finite-VEnv environments. Named referent: strong Link 2 + finite-VEnv layer. POISONED by sorry-d def verdictByte chain. Statement-level blocker; leave sorry.",
           "timestamp": "2026-06-19T20:15:46.988844"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -18688,7 +18846,8 @@
           "reason": "NOT ATTEMPTED this session \u2014 phantom touch from a session-start strategy event that named it as the briefing #1 only to REDIRECT away from it. FATIGUED (24 attempts, charter-Layer-7 manifold Picard-Lindel\u00f6f, off the RED ladder per protocol). Per invariant #11, fatigued charter-blockers are not re-swung; iteration 4 diversified to the quantum-info validation vein (concrete Pauli CHSH operator) instead. Named referent unchanged: charter Layer-7 manifold-valued PL + flow extension + equivariant patching (~900 LOC, multi-session). No proof effort applied; do not reset staleness clock.",
           "timestamp": "2026-06-20T18:08:51.048819"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -23686,7 +23845,8 @@
           "reason": "tactic sweep `aesop (config := .default)`: build not clean \u2014 error: build failed",
           "timestamp": "2026-06-18T20:25:26.417673"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -24258,7 +24418,8 @@
           "reason": "Never-give-up gate demanded a genuine attempt. Ran brute-prove.py on it; the engine crashed (IsADirectoryError) because this targets .sorry-db record has an EMPTY file field (file: :0) \u2014 a real data bug, the decl actually lives at LCQFT.lean:393. Sweep could not execute on this target; pivoted the genuine sweep to cpt_preserves_mass_gap (valid path). Statement itself remains the verified degenerate-PEmpty \u03a3-type blocker (5 prior sessions concur; closing = fraud per Physical Realism). Carry-forward: repair the sorry-db filepath for this target so brute-prove can run.",
           "timestamp": "2026-06-18T20:24:26.824585"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -25621,7 +25782,8 @@
           "reason": "TRIED: 19-tactic brute sweep (brute-prove.py, all \u2717) + genuine decomposition of the honest proof chain + live-source statement-verify. ERRORED: no error \u2014 no automation constructs the existential witness; the goal \u2203os, os.hasMassGap \u0394 is a verified GAMEABLE bare existential (closable by trivialOSTheory K=0 from 0<\u0394 alone, _qft/_hqft dead \u2014 the trivialOSTheory close was reverted in the 2026-06-11 audit; re-closing = fraud per Physical Realism Principle). WOULD-UNBLOCK: an in-house WickRotation module \u2014 analytically continue the Wightman 2-pt function into the forward tube (Streater-Wightman \u00a72.4) and match the continued decay rate to the spectral gap \u0394; needs distributional analytic continuation + the tube theorem (charter Layer 9-adjacent, multi-session). NEXT-SESSION: do NOT re-attempt as a one-shot; this is a charter build target, not an attackable sorry. Same masked-orphan phantom shape as haagKastler \u2014 the fresh ranker #1 surfaced a shadow, not a win.",
           "timestamp": "2026-06-19T13:45:31.572344"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
@@ -26858,7 +27020,8 @@
           "reason": "Not worked this session (phantom touch from a session-start strategy activity event naming the briefing objective). No proof effort applied. Statement remains the verified Balaban-UV-stability / Wilson-action transfer-matrix statement-level blocker (s468/s469); honest closure is charter Layer 11/14, multi-session. This session advanced the adjacent uv_stability road instead (coupling_rate_explicit + coupling_isBigO_inv_sqrt, axiom-clean).",
           "timestamp": "2026-06-19T20:15:47.070196"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -27095,7 +27258,8 @@
           "reason": "TRIED: live-source statement-verify + genuine decomposition (package\u2192CouplingRecursion\u2192rg_steps chain) + 19-tactic brute sweep (all \u2717). ERRORED: no error \u2014 no automation constructs the rg_steps witness; the goal \u2203g\u2080,\u2200g,\u2203rg_steps,... is a VERIFIED gameable existential (file NOTE: chained existential gameable by g/2^k; bsp fields are opaque placeholder Props). Closing as stated = the forbidden vacuous close (s573 ruling). WOULD-UNBLOCK: give BalabanPolymerRepresentation/BalabanOscillationBound/BalabanLargeFieldSuppression real content (Balaban polymer expansion + per-link oscillation bounds), then build rg_steps as a DEFINED construction from the Wilson action via CouplingRecursion + coupling_control. NEXT-SESSION: charter Layer 11-14, multi-session \u2014 NOT a one-shot. POSITIVE: landed a genuine axiom-clean brick on its road this session \u2014 coupling_tendsto_zero (g_k\u21920, the limiting form of asymptotic freedom from the already-proved coupling_control).",
           "timestamp": "2026-06-19T14:21:09.811351"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
@@ -32198,7 +32362,7 @@
     },
     {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 853,
+      "line": 858,
       "name": "theorem it_from_bit_not_LHV_unconditional",
       "kind": "theorem",
       "decl_name": "it_from_bit_not_LHV_unconditional",
@@ -49091,7 +49255,7 @@
     },
     {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "body": "/- @experiment\n- name: josephson_cgpm_1988\n  display_name: \"Josephson constant K_J (CGPM 1988 recommendation)\"\n  lean_def: josephson_cgpm_1988\n  value: 483597.9\n  uncertainty: 0.2\n  unit: \"GHz/V\"\n  theory_bound: \"[483597.7, 483598.1]\"\n  theory_bound_name: \"CGPM 1988 \u00b1 0.2 GHz/V window\"\n  pass: true\n  reference: \"Taylor & Witt, Metrologia 26, 47 (1989)\"\n  doi: \"10.1088/0026-1394/26/1/004\"\n  year: 1988\n  lab: \"CGPM / BIPM\"\n- name: josephson_si_2019\n  display_name: \"Josephson constant K_J (SI 2019 exact)\"\n  lean_def: josephson_si_2019\n  value: 483597.848\n  uncertainty: 0.001\n  unit: \"GHz/V\"\n  theory_bound: \"[483597.847, 483597.849]\"\n  theory_bound_name: \"SI 2019 exact value\"\n  pass: true\n  reference: \"26th CGPM, SI redefinition (2019)\"\n  doi: \"\"\n  year: 2019\n  lab: \"BIPM\"\n- name: flux_quantum_deaver_fairbank\n  display_name: \"Flux quantum Phi_0 (Deaver-Fairbank 1961)\"\n  lean_def: flux_quantum_deaver_fairbank\n  value: 2.07\n  uncertainty: 0.03\n  unit: \"fWb (10^-15 Wb)\"\n  theory_bound: \"[2.04, 2.10]\"\n  theory_bound_name: \"h/(2e) = 2.0678 fWb\"\n  pass: true\n  reference: \"Deaver & Fairbank, PRL 7, 43 (1961)\"\n  doi: \"10.1103/PhysRevLett.7.43\"\n  year: 1961\n  lab: \"Stanford\"\n- name: shapiro_step_10ghz\n  display_name: \"Shapiro step voltage at 10 GHz microwave\"\n  lean_def: shapiro_step_10ghz\n  value: 20.7\n  uncertainty: 0.5\n  unit: \"microV\"\n  theory_bound: \"[20.2, 21.2]\"\n  theory_bound_name: \"h\u00b7(10 GHz)/(2e) = 20.68 microV\"\n  pass: true\n  reference: \"Shapiro, PRL 11, 80 (1963)\"\n  doi: \"10.1103/PhysRevLett.11.80\"\n  year: 1963\n  lab: \"Arthur D. Little\"",
+      "body": "/- @experiment\n- name: josephson_cgpm_1988\n  display_name: \"Josephson constant K_J (CGPM 1988 recommendation)\"\n  lean_def: josephson_cgpm_1988\n  value: 483597.9\n  uncertainty: 0.2\n  unit: \"GHz/V\"\n  theory_bound: \"[483597.7, 483598.1]\"\n  theory_bound_name: \"CGPM 1988 \u00b1 0.2 GHz/V window\"\n  pass: true\n  reference: \"Taylor & Witt, Metrologia 26, 47 (1989)\"\n  doi: \"10.1088/0026-1394/26/1/004\"\n  year: 1988\n  lab: \"CGPM / BIPM\"\n- name: josephson_si_2019\n  display_name: \"Josephson constant K_J (SI 2019 exact)\"\n  lean_def: josephson_si_2019\n  value: 483597.848\n  uncertainty: 0.001\n  unit: \"GHz/V\"\n  theory_bound: \"[483597.847, 483597.849]\"\n  theory_bound_name: \"SI 2019 exact value\"\n  pass: true\n  reference: \"26th CGPM, SI redefinition (2019)\"\n  doi: \"\"\n  year: 2019\n  lab: \"BIPM\"\n- name: flux_quantum_deaver_fairbank\n  display_name: \"Flux quantum Phi_0 (Deaver-Fairbank 1961)\"\n  lean_def: flux_quantum_deaver_fairbank\n  value: 2.07\n  uncertainty: 0.03\n  unit: \"fWb (10^-15 Wb)\"\n  theory_bound: \"[2.04, 2.10]\"\n  theory_bound_name: \"h/(2e) = 2.0678 fWb\"\n  pass: true\n  reference: \"Deaver & Fairbank, PRL 7, 43 (1961)\"\n  doi: \"10.1103/PhysRevLett.7.43\"\n  year: 1961\n  lab: \"Stanford\"\n- name: shapiro_step_10ghz\n  display_name: \"Shapiro step voltage at idealized 10 GHz drive\"\n  lean_def: shapiro_step_10ghz\n  value: 20.7\n  uncertainty: 0.5\n  unit: \"microV\"\n  theory_bound: \"[20.2, 21.2]\"\n  theory_bound_name: \"h\u00b7(10 GHz)/(2e) = 20.68 microV (derived: shapiroStepMicroVolt)\"\n  pass: true\n  reference: \"Shapiro, PRL 11, 80 (1963) \u2014 step discovery (drives \u22489.3/24.85 GHz); 10 GHz point idealized\"\n  doi: \"10.1103/PhysRevLett.11.80\"\n  year: 1963\n  lab: \"idealized standard-drive point (step discovery: Arthur D. Little)\"",
       "id": "josephson_test",
       "label": "Josephson Effect Validation",
       "domain": "condensed_matter",
@@ -50100,9 +50264,9 @@
         "testable_prediction",
         "bell_test"
       ],
-      "desc": "Three 2015 loophole-free CHSH experiments encoded as TestablePredictions that S > 2 (LHV-falsification side of the Bell inequality), complementing BellTest.lean (which tests the Tsirelson side).",
+      "desc": "Four loophole-free CHSH experiments (Hensen/Shalm/Giustina 2015 + Storz 2023) encoded as TestablePredictions that S > 2 (LHV-falsification side of the Bell inequality), with the classical bound 2 DERIVED model-level (chsh_inequality long chains, pass 21) and all four 1-sigma upper edges proved below the true Tsirelson bound 2*sqrt(2) itself.",
       "relevance": "BellTest.lean showed each 2015 Bell test sits inside the Tsirelson bound [0, 2*sqrt(2)]. This file adds the complementary empirical content: the published central-minus-one-sigma S-value exceeds the LHV bound 2 by a margin that no local hidden variable theory can reproduce. Hensen (NV centers, Delft), Shalm (photons, NIST), and Giustina (photons, Vienna) jointly falsified local realism in 2015 using three distinct physical platforms. Domain quantum_info grows from 7 to 10 benchmarks.",
-      "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency proofs + three falsifier theorems, all closed by norm_num on rational arithmetic.",
+      "diffRationale": "Four Measurement structures + four TestablePrediction instances + consistency proofs + falsifier theorems (norm_num on rational arithmetic), plus the pass-21 model-level layer: storz/shalm/giustina_chsh_long_chain derive the LHV bound 2 from the measure-theoretic chsh_inequality, and chsh_four_experiment_bands_below_tsirelson proves each 1-sigma upper edge <= 2*sqrt(2) (the exact bound, not the 2.83 rational proxy).",
       "ref": "Hensen et al. (2015), Shalm et al. (2015), Giustina et al. (2015), CHSH (1969)",
       "url": "https://en.wikipedia.org/wiki/Loophole-free_Bell_test",
       "integrity": "100",
@@ -50815,7 +50979,7 @@
       ],
       "desc": "Four benchmarks testing the Bousso covariant entropy bound (Bousso 1999 JHEP 9907:004) against the observable-universe entropy budget of Egan & Lineweaver 2010 (ApJ 710:1825). The universe's total entropy \u2248 3.1e104 k_B nats (dominated by supermassive black holes at ~99.3%), and the Bousso bound at the cosmic event horizon \u2248 2.6e122 k_B. The ratio \u2248 1.2e-18 shows the observable universe sits 18 orders of magnitude below the covariant entropy ceiling. Plus a structural witness that Schwarzschild black holes saturate the Bousso bound exactly (S_BH = A/4).",
       "relevance": "Bousso's covariant entropy bound (1999) generalizes Bekenstein's original 1973 entropy bound to arbitrary spacetimes via null hypersurfaces (light-sheets). The conjecture \u2014 now a theorem under the null energy condition (Flanagan, Marolf, Wald 2000) \u2014 is that on any light-sheet L with initial cross-sectional area A(B), the entropy S(L) is bounded by A(B)/(4 G \u210f). In natural units: S \u2264 A/4. Schwarzschild black holes saturate this bound exactly; the universe as a whole sits far below it. This file encodes the Egan-Lineweaver 2010 \"A Larger Estimate of the Entropy of the Universe\" numbers \u2014 a 3.1e104 nats total dominated by SMBHs, 2.6e122 nats cosmic horizon bound, and the 1.2e-18 saturation fraction \u2014 as rational-literal Measurements with Bousso bound consistency. Connects to the session-275 Tetrahedron pattern: Bekenstein + Bousso + Casini (or Holevo) is a candidate holographic Triangle that would generalize the session-272 information-thermodynamic triangle to the holographic scale.",
-      "diffRationale": "Four Measurement structures + four TestablePrediction instances + four consistency theorems + one theoretical saturation witness (Schwarzschild S_BH = A/4) + one Popper-style falsifier (any entropy > cosmic horizon bound would falsify Bousso). All numeric facts are rational literals in log10-of-ratio form (entropy and area span 100+ orders of magnitude; log10 keeps rationals tractable). Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless (log10 ratios are dimensionless by construction). Domain override via @dashboard YAML specifies quantum_gravity, extending the domain from 20 to 21 entries.",
+      "diffRationale": "Four Measurement structures + four TestablePrediction instances + four consistency theorems + one theoretical saturation witness (Schwarzschild S_BH = A/4) + two Popper-style falsifiers (the coarse 123-threshold outer channel + the pass-21 tightened version whose threshold is the bound Measurement's own 1-sigma lower edge). All numeric facts are rational literals in log10-of-ratio form (entropy and area span 100+ orders of magnitude; log10 keeps rationals tractable). Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless (log10 ratios are dimensionless by construction). Domain override via @dashboard YAML specifies quantum_gravity, extending the domain from 20 to 21 entries.",
       "ref": "Bousso JHEP 9907 (1999); Egan-Lineweaver ApJ 710 (2010); Bekenstein Phys Rev D 7 (1973); Hawking CMP 43 (1975)",
       "url": "https://doi.org/10.1088/0004-637X/710/2/1825",
       "integrity": "100",
@@ -51892,5 +52056,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

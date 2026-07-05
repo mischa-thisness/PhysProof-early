@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-04T13:45:01.263167+00:00",
+  "generated": "2026-07-05T17:23:50.539516+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -904,6 +904,17 @@
       "proof_preview": "by   unfold gravitonDispersion   have hden : 0 < 2 * E ^ 2 := by positivity   have hfrac : 0 \u2264 m_g ^ 2 / (2 * E ^ 2) := div_nonneg (sq_nonneg m_g) (le_of_lt hde"
     },
     {
+      "name": "gravitonDispersion_lt_one",
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 253,
+      "unused": [
+        "hE"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "proof_preview": "by   unfold gravitonDispersion   have hden : 0 < 2 * E ^ 2 := by positivity   have hnum : 0 < m_g ^ 2 :=     lt_of_le_of_ne (sq_nonneg m_g) (Ne.symm (pow_ne_zer"
+    },
+    {
       "name": "hasMassGap_of_dirichletFormLink",
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
       "line": 1387,
@@ -1378,10 +1389,10 @@
     }
   ],
   "stats": {
-    "total_findings": 122,
+    "total_findings": 123,
     "findings_with_3plus": 7,
     "high_confidence": 19,
-    "low_confidence": 103,
+    "low_confidence": 104,
     "high_confidence_3plus": 3
   }
 }

@@ -1,17 +1,57 @@
 {
-  "generated": "2026-07-04T07:44:31.732277",
+  "generated": "2026-07-05T11:23:20.910316",
   "total_scored": 12,
   "frontier_count": 0,
   "targets": [
+    {
+      "name": "horizontalLift_exists_unconditional",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1497,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 60,
+      "components": {
+        "base": 70,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
     {
       "name": "Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
       "line": 1911,
       "kind": "theorem",
       "difficulty": "very-hard",
-      "score": 51,
+      "score": 54,
       "components": {
-        "base": 61,
+        "base": 64,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
+      "name": "latticeGapSurvivesContinuumLimit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "line": 176,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 52,
+      "components": {
+        "base": 62,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -44,14 +84,14 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "latticeGapSurvivesContinuumLimit_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 176,
+      "name": "H0_global_sections_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 189,
       "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 43,
+      "difficulty": "very-hard",
+      "score": 46,
       "components": {
-        "base": 53,
+        "base": 56,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -64,34 +104,34 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "correspondence_falsifier_specified_to_H1_unconditional",
+      "name": "H1_cech_blocked_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 317,
+      "line": 233,
       "kind": "theorem",
-      "difficulty": "medium",
-      "score": 39,
+      "difficulty": "very-hard",
+      "score": 46,
       "components": {
-        "base": 39,
+        "base": 56,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
-        "triage_adjustment": 0,
+        "triage_adjustment": -10,
         "cascade_estimate": 0
       },
       "is_frontier": false,
       "cascade_count": 0,
       "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
+      "triage_verdict": "FATIGUED"
     },
     {
-      "name": "horizontalLift_exists_unconditional",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1497,
+      "name": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 402,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 39,
+      "score": 40,
       "components": {
-        "base": 49,
+        "base": 50,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -124,94 +164,14 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "uv_stability",
-      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 402,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 34,
-      "components": {
-        "base": 44,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
-      "name": "H0_global_sections_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 189,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 19,
-      "components": {
-        "base": 29,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
-      "name": "H1_cech_blocked_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 233,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 16,
-      "components": {
-        "base": 26,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
-      "name": "self_verification_chain",
-      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 565,
-      "kind": "theorem",
-      "difficulty": "medium",
-      "score": 5,
-      "components": {
-        "base": 40,
-        "contagion_frontier": 0,
-        "poison_penalty": -20,
-        "sketch_progress": 0,
-        "triage_adjustment": -15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "POISONED"
-    },
-    {
       "name": "H2_cech_cornucopia_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
       "line": 268,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 3,
+      "score": 36,
       "components": {
-        "base": 13,
+        "base": 46,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -229,9 +189,49 @@
       "line": 355,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 0,
+      "score": 36,
       "components": {
-        "base": 10,
+        "base": 46,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
+      "name": "self_verification_chain",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 565,
+      "kind": "theorem",
+      "difficulty": "medium",
+      "score": 14,
+      "components": {
+        "base": 49,
+        "contagion_frontier": 0,
+        "poison_penalty": -20,
+        "sketch_progress": 0,
+        "triage_adjustment": -15,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "POISONED"
+    },
+    {
+      "name": "correspondence_falsifier_specified_to_H1_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 317,
+      "kind": "theorem",
+      "difficulty": "medium",
+      "score": -7,
+      "components": {
+        "base": 3,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
