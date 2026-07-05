@@ -7,7 +7,7 @@ difficulty: easy
 blocks:
 blockedBy: measurement, consistency, testable_prediction
 desc: Solar-system PPN parameters, binary-pulsar orbital decay, and the speed of gravitational waves — four benchmark agreements of measured values with general relativity.
-relevance: General Relativity passes precision tests at the 10^-5 level in the solar system (PPN γ and β from Cassini Shapiro delay and Lunar Laser Ranging), at the 10^-3 level in binary-pulsar orbital decay (Hulse-Taylor PSR B1913+16), and at the 10^-15 level in the speed of gravitational waves (GW170817 + GRB170817A). Each entry is a published measurement whose uncertainty interval contains the GR prediction. Domain cosmology_gravity expands from 11 to 15 benchmarks.
+relevance: General Relativity passes precision tests at the 10^-5 level in the solar system (PPN γ and β from Cassini Shapiro delay and Lunar Laser Ranging), at the 10^-3 level in binary-pulsar orbital decay (Hulse-Taylor PSR B1913+16), and at the 10^-15 level in the speed of gravitational waves (GW170817 + GRB170817A). Three of the four 1σ intervals contain the GR prediction exactly; Hulse-Taylor sits a proved ~1.06σ off (inside at 2σ) — see gr_prediction_not_mem_hulse_taylor_1sigma. Domain cosmology_gravity expands from 11 to 15 benchmarks.
 diffRationale: Four Measurement structures + four TestablePrediction instances + four consistency theorems, each closed by norm_num after unfolding. No sorrys, no axiom dependencies beyond the kernel.
 ref: Will (2014), Bertotti et al. (2003), Williams et al. (2012), Weisberg-Huang (2016), Abbott et al. (2017)
 url: https://doi.org/10.12942/lrr-2014-4
@@ -74,9 +74,9 @@ contagion: 0
 -/
 
 /- PLAIN
-Imagine four error bars, each from a separate lab, all aimed at the same value that Einstein's theory says is exactly **1** (the green line down the middle). Each bar is a measured reading plus a small give-or-take margin, and this file mechanically checks that the line at 1 passes through every margin — from a wide bar good to five decimals (the **PPN parameters**) down to an absurdly thin one good to fifteen decimals (the speed of gravity from a neutron-star collision). It also proves the flip side: a theory claiming gravity travels at nine-tenths the speed of light (the red bar off to the side) falls clear of the line and flatly contradicts the most precise measurement.
-confidence: 80
-breaks: The bar widths are schematic, not to scale (a 15-decimal margin can't honestly be drawn beside a 5-decimal one), and the single shared target flattens the four distinct effects each test probes (light-bending, equivalence principle, orbital decay, wave speed).
+Imagine four error bars, each from a separate lab, all aimed at the same value that Einstein's theory says is exactly **1** (the green line down the middle). Each bar is a measured reading plus a small give-or-take margin, and this file mechanically checks where the line at 1 falls: it passes through three of the four margins — from a bar good to five decimals (the **PPN parameters**) down to an absurdly thin one good to fifteen decimals (the speed of gravity from a neutron-star collision) — while the fourth bar (the binary-pulsar decay rate) stops a hair's width short, missing the line by six percent of its own margin; doubling that margin catches the line comfortably. The file proves the near-miss as carefully as the hits. It also proves the flip side: a theory claiming gravity travels at nine-tenths the speed of light (the red bar off to the side) falls clear of the line and flatly contradicts the most precise measurement.
+confidence: 78
+breaks: The bar widths are schematic, not to scale (a 15-decimal margin can't honestly be drawn beside a 5-decimal one), the drawn bars can't show the Hulse-Taylor hair's-width miss at this resolution, and the single shared target flattens the four distinct effects each test probes (light-bending, equivalence principle, orbital decay, wave speed).
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="50" y1="10" x2="50" y2="58" stroke="var(--green)" stroke-width="2.4"/>
   <line x1="37" y1="17" x2="63" y2="17" stroke="var(--text2)"/>
@@ -139,9 +139,12 @@ general relativity at hugely different scales: PPN γ and β constrain the
 solar system at the 10^-5 level, the Hulse-Taylor binary pulsar constrains
 strong-field orbital decay at the 10^-3 level, and GW170817's electromagnetic
 counterpart constrains the speed of gravitational waves at the 10^-15 level.
-Each measurement's published uncertainty interval contains the GR prediction,
-so each TestablePrediction consistency reduces to a one-line norm_num on
-rational arithmetic. Extends the domain from 11 to 15 benchmarks.
+Three of the four published 1σ intervals contain the GR prediction exactly
+(proved: gr_prediction_mem_*); Hulse-Taylor's does NOT — GR sits a proved
+~1.06σ off, inside at 2σ (gr_prediction_not_mem_hulse_taylor_1sigma /
+_mem_hulse_taylor_2sigma) — an ordinary fluctuation, stated precisely. Each
+TestablePrediction consistency reduces to a one-line norm_num on rational
+arithmetic. Extends the domain from 11 to 15 benchmarks.
 -/
 
 /- REFERENCES
@@ -365,5 +368,65 @@ theorem precision_gr_long_chain_4_test_bundle :
    slow_gravity_falsified⟩
 
 #check precision_gr_long_chain_4_test_bundle
+
+/-! ## Pass 21: "the interval contains the GR prediction" — proved where
+true, honestly negated where false
+
+The module prose claimed *each* measurement's uncertainty interval contains
+the GR prediction `1`. Checking it in the kernel shows the claim is true for
+three of the four — and **false for Hulse–Taylor at 1σ**: `|0.9983 − 1| =
+0.0017 > 0.0016 = σ`. GR sits just outside the 1σ band (a perfectly ordinary
+~1.06σ fluctuation), inside at 2σ. The theorems below record exactly that,
+and the module prose has been corrected to match. This is honesty repair —
+measurement-side arithmetic, not a theory-side derivation. -/
+
+/-- The GR prediction `γ = 1` lies inside Cassini's 1σ interval. -/
+theorem gr_prediction_mem_ppn_gamma_interval :
+    (1 : ℝ) ∈ ppn_gamma.interval := by
+  simp only [Measurement.interval, Set.mem_Icc, ppn_gamma]
+  constructor <;> norm_num
+
+/-- The GR prediction `β = 1` lies inside the LLR 1σ interval. -/
+theorem gr_prediction_mem_ppn_beta_interval :
+    (1 : ℝ) ∈ ppn_beta.interval := by
+  simp only [Measurement.interval, Set.mem_Icc, ppn_beta]
+  constructor <;> norm_num
+
+/-- The GR prediction `v_GW/c = 1` lies inside the GW170817 1σ interval. -/
+theorem gr_prediction_mem_gw_speed_interval :
+    (1 : ℝ) ∈ gw_speed_ratio.interval := by
+  simp only [Measurement.interval, Set.mem_Icc, gw_speed_ratio]
+  constructor <;> norm_num
+
+/-- **Honest negation:** the GR prediction `1` does NOT lie inside the
+    Hulse–Taylor 1σ interval — `0.9983 + 0.0016 = 0.9999 < 1`. The prior
+    module prose claimed all four intervals contain `1`; this theorem is the
+    counterexample that forced the correction. Load-bearing: nudging the
+    `0.9983` literal up to `0.9984` (or widening `σ` to `0.0017`) makes this
+    fail. -/
+theorem gr_prediction_not_mem_hulse_taylor_1sigma :
+    (1 : ℝ) ∉ hulse_taylor_ratio.interval := by
+  simp only [Measurement.interval, Set.mem_Icc, hulse_taylor_ratio]
+  push_neg
+  intro _
+  norm_num
+
+/-- At 2σ the Hulse–Taylor interval does contain the GR prediction:
+    `1 ∈ [0.9983 − 0.0032, 0.9983 + 0.0032]`. Together with the 1σ negation
+    above: GR sits between 1σ and 2σ from the measured decay-rate ratio —
+    an ordinary statistical fluctuation, stated precisely instead of
+    over-claimed. -/
+theorem gr_prediction_mem_hulse_taylor_2sigma :
+    (1 : ℝ) ∈ Set.Icc
+      ((hulse_taylor_ratio.value : ℝ) - 2 * hulse_taylor_ratio.uncertainty)
+      ((hulse_taylor_ratio.value : ℝ) + 2 * hulse_taylor_ratio.uncertainty) := by
+  simp only [Set.mem_Icc, hulse_taylor_ratio]
+  constructor <;> norm_num
+
+#check gr_prediction_mem_ppn_gamma_interval
+#check gr_prediction_mem_ppn_beta_interval
+#check gr_prediction_mem_gw_speed_interval
+#check gr_prediction_not_mem_hulse_taylor_1sigma
+#check gr_prediction_mem_hulse_taylor_2sigma
 
 end PhysProof

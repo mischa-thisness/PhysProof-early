@@ -519,4 +519,46 @@ theorem graphene_long_chain_anomalous_qhe_bundle :
 
 #check graphene_long_chain_anomalous_qhe_bundle
 
+/-! ## Pass 21: the ν = 1 exclusion for EVERY Landau index, not three bands -/
+
+/-- Every half-integer graphene plateau sits strictly below `R` (for any
+    positive `R`): `R/(4N+2) < R` since `4N+2 ≥ 2 > 1`. The generic
+    structural fact behind the ν = 1 exclusion and the plateau ordering. -/
+theorem graphene_half_integer_below (R : ℝ) (hR : 0 < R) (N : ℕ) :
+    R / (4 * (N : ℝ) + 2) < R := by
+  apply div_lt_self hR
+  have hN : (0 : ℝ) ≤ (N : ℝ) := Nat.cast_nonneg N
+  linarith
+
+/-- **The module header's actual claim, derived (pass 21):** the von
+    Klitzing resistance `R_K = 25812.80745 Ω` lies in NO member of the full
+    graphene half-integer family — i.e. `R_K ∉ range (N ↦ R_K/(4N+2))` for
+    **every** Landau index `N`, not just the three finite bands
+    `graphene_no_integer_nu1` checks. (The three-band theorem stays: it is
+    what the committed `TestablePrediction` bands reference.) Proof: each
+    family member is strictly below `R_K` (`graphene_half_integer_below`),
+    so none equals it. -/
+theorem graphene_no_integer_nu1_derived :
+    (2581280745 / 100000 : ℝ) ∉
+      Set.range (fun N : ℕ => (2581280745 / 100000 : ℝ) / (4 * (N : ℝ) + 2)) := by
+  rintro ⟨N, hN⟩
+  dsimp only at hN
+  have h := graphene_half_integer_below (2581280745 / 100000 : ℝ) (by norm_num) N
+  exact absurd hN (ne_of_lt h)
+
+/-- **Antitone plateau family (pass 21):** higher Landau index ⇒ strictly
+    lower Hall resistance, for the WHOLE family — generalizing the
+    three-point `graphene_plateau_ordering` to every pair `M < N`. -/
+theorem graphene_plateau_family_antitone (M N : ℕ) (h : M < N) :
+    (2581280745 / 100000 : ℝ) / (4 * (N : ℝ) + 2) <
+      (2581280745 / 100000 : ℝ) / (4 * (M : ℝ) + 2) := by
+  have hMN : (M : ℝ) < (N : ℝ) := by exact_mod_cast h
+  have hM : (0 : ℝ) < 4 * (M : ℝ) + 2 := by positivity
+  apply div_lt_div_of_pos_left (by norm_num) hM
+  linarith
+
+#check graphene_half_integer_below
+#check graphene_no_integer_nu1_derived
+#check graphene_plateau_family_antitone
+
 end PhysProof
