@@ -517,35 +517,40 @@ proof `consistent_qm_of_sq_le` only invokes the *arithmetic* identity
 would hold for any irrational comparison. Nothing in the node explained *why*
 `2√2` is the quantum ceiling.
 
-`PhysProof.Quantum.PauliCHSH.chsh_pauli_ceiling` now supplies that content: the
-*same* `2 * Real.sqrt 2` is the genuine operator-norm bound of the concrete
-two-qubit CHSH operator `C = σZ⊗I·I⊗σZ + … − σX⊗I·I⊗σX`, derived from the
-sum-of-squares identity `C² = 4 + 4·(σY⊗σY)` and the C\*-identity
-`‖C‖² = ‖C·C‖` (Tsirelson 1980; Landau 1987). The theorem below binds the two
-sides in one kernel-checked statement, realizing part 5 (cross-reference) of the
-`TestablePrediction` scaffold for the Tsirelson ceiling. -/
+`PhysProof.Quantum.PauliCHSH.chsh_pauli_norm` now supplies that content: the
+*same* `2 * Real.sqrt 2` is **exactly** the operator norm of the concrete
+two-qubit CHSH operator `C = σZ⊗I·I⊗σZ + … − σX⊗I·I⊗σX` — the ceiling from
+the sum-of-squares identity `C² = 4 + 4·(σY⊗σY)` and the C\*-identity
+`‖C‖² = ‖C·C‖` (Tsirelson 1980; Landau 1987), and the saturation from the
+explicit `+8` eigenvector `|Ψ⁺⟩` of `C²` (`chsh_pauli_saturation`, session
+694). The theorem below binds the two sides in one kernel-checked statement,
+realizing part 5 (cross-reference) of the `TestablePrediction` scaffold for
+the Tsirelson ceiling. -/
 
 open scoped Matrix.Norms.L2Operator in
 /-- **Cross-reference (scaffold part 5): the Tsirelson ceiling is derived, not
-asserted.** The interval endpoint `2 * Real.sqrt 2` that `hensen_consistent_with_qm`
-checks Hensen's `S = 2.42 ± 0.20` against is exactly the operator-norm ceiling of
-the concrete Pauli CHSH operator (`PauliCHSH.chsh_pauli_ceiling`), itself the
-specialization of the abstract C\*-algebra bound `Tsirelson.chsh_tsirelson_ceiling`
-to the four self-adjoint dichotomic cross-commuting Pauli observables. So the
-quantum bound the four Bell experiments are validated against is backed by a
-kernel-checked operator computation, not a hand-typed `2√2` literal.
+asserted — and it is EXACT.** The interval endpoint `2 * Real.sqrt 2` that
+`hensen_consistent_with_qm` checks Hensen's `S = 2.42 ± 0.20` against is
+**equal to** the operator norm of the concrete Pauli CHSH operator
+(`PauliCHSH.chsh_pauli_norm`): the ceiling is the specialization of the abstract
+C\*-algebra bound `Tsirelson.chsh_tsirelson_ceiling` to the four self-adjoint
+dichotomic cross-commuting Pauli observables, and the saturation is witnessed by
+the Bell state `|Ψ⁺⟩` (the `+8` eigenvector of `C²`, `chsh_pauli_saturation`).
+So the quantum bound the four Bell experiments are validated against is the
+exact norm of a kernel-checked operator computation, not a hand-typed `2√2`
+literal — pass-21 upgrade of the session-691 `≤`-form lock.
 
-**Honest scope.** This binds the *ceiling endpoint* to the operator upper bound
-`‖C‖ ≤ 2√2`; it does NOT claim the measured value `2.42` is itself an operator
+**Honest scope.** This binds the *interval endpoint* to the exact operator norm
+`‖C‖ = 2√2`; it does NOT claim the measured value `2.42` is itself an operator
 eigenvalue (the singlet anticorrelation point is the separate
-`singlet_correlation_matches_derived`), nor that the bound is *saturated*
-(`‖C‖ = 2√2`, which holds but needs an explicit maximal eigenvector). Replace
-`2√2` here, in `chsh_pauli_ceiling`, or in the node interval, and one of these
-conjuncts no longer typechecks. -/
+`singlet_correlation_matches_derived`). The saturating state `|Ψ⁺⟩` is an
+idealization the experiments approximate, never reach. Replace `2√2` here, in
+`chsh_pauli_norm`, or in the node interval, and one of these conjuncts no
+longer typechecks. -/
 theorem chsh_tsirelson_matches_derived :
-    ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ≤ 2 * Real.sqrt 2
+    ‖PhysProof.Quantum.PauliCHSH.chshOp‖ = 2 * Real.sqrt 2
       ∧ hensen2015.consistentWith (Set.Icc 0 (2 * Real.sqrt 2)) :=
-  ⟨PhysProof.Quantum.PauliCHSH.chsh_pauli_ceiling, hensen_consistent_with_qm⟩
+  ⟨PhysProof.Quantum.PauliCHSH.chsh_pauli_norm, hensen_consistent_with_qm⟩
 
 #check chsh_tsirelson_matches_derived
 assert_no_sorry chsh_tsirelson_matches_derived
