@@ -134,6 +134,7 @@ PAPER: Schwinger, "On Quantum-Electrodynamics and the Magnetic Moment of the Ele
 
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.FundamentalConstantsTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -338,5 +339,58 @@ theorem electron_ae_long_chain_QED_with_tension_bundle :
 #check electron_ae_long_chain_QED_with_tension_bundle
 #check electron_ae_tension_exceeds_3sigma
 #check electron_ae_qed_tension_2sigma
+
+/-! ## Pass 22: the Schwinger term, derived — the file's first `_derived` lock
+
+`a_e = α/(2π) ≈ 0.00116` (Schwinger 1948) had appeared in this file only as
+prose. The two theorems below make it load-bearing: the one-loop QED
+prediction, evaluated at the CODATA-2022 fine-structure constant (imported
+from `FundamentalConstantsTest`), lands in a kernel-checked band and
+reproduces the Fan 2023 measurement to `< 2×10⁻⁶` (0.16% relative). -/
+
+/-- The CODATA-2022 fine-structure constant as the exact reciprocal of the
+    `alpha_inverse_codata2022` Measurement literal: `α = 1/137.035999177`.
+    Exact rational; the α-literal itself is a measured CODATA value (not
+    SI-exact). -/
+noncomputable def alphaCODATA2022 : ℝ :=
+  1 / (alpha_inverse_codata2022.value : ℝ)
+
+/-- **Schwinger's one-loop term lands in `(0.0011614, 0.0011615)`** —
+    `α/(2π)` at the CODATA-2022 `α`, bracketed via the d4 π bounds
+    (π-sensitivity ≈ 3.7×10⁻⁸, three orders below the band width). -/
+theorem schwinger_term_in_band :
+    (11614 / 10 ^ 7 : ℝ) < alphaCODATA2022 / (2 * Real.pi) ∧
+    alphaCODATA2022 / (2 * Real.pi) < 11615 / 10 ^ 7 := by
+  have hα : alphaCODATA2022 = 10 ^ 9 / 137035999177 := by
+    unfold alphaCODATA2022
+    simp only [alpha_inverse_codata2022]
+    push_cast
+    norm_num
+  have hπpos : (0 : ℝ) < 2 * Real.pi := by positivity
+  constructor
+  · rw [lt_div_iff₀ hπpos, hα]
+    nlinarith [Real.pi_lt_d4]
+  · rw [div_lt_iff₀ hπpos, hα]
+    nlinarith [Real.pi_gt_d4]
+
+/-- **One-loop QED reproduces the most precise measurement in physics to
+    0.16%:** `|a_e^{Fan 2023} − α/(2π)| < 2×10⁻⁶`. The residual
+    (≈ 1.76×10⁻⁶) is the genuine higher-order QED content — two- through
+    five-loop terms, 12672 Feynman diagrams at 10th order (Aoyama et al.),
+    NOT formalized here; this lock prices exactly the one-loop reach.
+    Flipping the measured literal or the α literal breaks it. -/
+theorem schwinger_term_matches_measured :
+    |(electron_ae_measured.value : ℝ) - alphaCODATA2022 / (2 * Real.pi)| <
+      2 / 10 ^ 6 := by
+  have h := schwinger_term_in_band
+  rw [abs_lt]
+  have hval : (electron_ae_measured.value : ℝ) = 115965218059 / 100000000000000 := by
+    simp [electron_ae_measured]
+  rw [hval]
+  constructor <;> linarith [h.1, h.2]
+
+#check alphaCODATA2022
+#check schwinger_term_in_band
+#check schwinger_term_matches_measured
 
 end PhysProof
