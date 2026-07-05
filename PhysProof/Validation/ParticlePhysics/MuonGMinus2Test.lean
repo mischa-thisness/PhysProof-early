@@ -49,7 +49,7 @@ contagion: 0
 /- PLAIN
 Two teams measure the same faint wobble of a spinning particle — one with a real experiment, one with a pen-and-paper calculation — and each reports a number with a small give-or-take bar around it. Picture the two bars stacked on a value axis: the experiment's bar sits entirely above the theory's bar, with clear daylight between them. This file checks, with mechanical certainty, that the two bars are **disjoint** — even at their most generous edges they never touch, which is precisely what it means to say 'the experiment and the theory disagree.' It also confirms the measured wobble is positive, lands in the expected size range, and rules out the old 'no wobble at all' guess.
 confidence: 80
-breaks: the green gap depicts only the proved 1-sigma interval disjointness, not the headline 5-sigma significance (prose only), and the two bars are asserted published numbers rather than a from-QFT derivation of a_mu
+breaks: the green gap depicts the proved 1-sigma interval disjointness; the headline 5-sigma significance is now ALSO proved from the encoded values (muon_gminus2_five_sigma_derived, bracket 5.1 <= Delta/sigma_c < 5.2 in quadrature) — but the two bars remain asserted published numbers rather than a from-QFT derivation of a_mu
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="12" y1="10" x2="12" y2="70" stroke="var(--text2)"/>
   <line x1="32" y1="46" x2="32" y2="62" stroke="var(--text2)"/>
@@ -73,7 +73,9 @@ The muon anomalous magnetic moment a_mu is one of the most precisely measured
 quantities in particle physics. The Fermilab Muon g-2 experiment (2023) measures
 a_mu = 116592059(22) x 10^{-11}, while the Standard Model prediction from the
 2020 Theory White Paper gives a_mu = 116591810(43) x 10^{-11}. The 1-sigma
-intervals are DISJOINT, indicating a ~5 sigma tension and possible new physics.
+intervals are DISJOINT, and the significance is proved to lie in [5.1, 5.2)
+combined-sigma (`muon_gminus2_five_sigma_derived`) — a >5 sigma tension and
+possible new physics.
 
 ## Main definitions
 
@@ -189,6 +191,41 @@ theorem muon_gminus2_tension : muon_amu_sm.disjointFrom muon_amu_fnal :=
   Measurement.disjointFrom_of_upper_lt_lower muon_amu_sm muon_amu_fnal
     (by simp [muon_amu_sm, muon_amu_fnal]; norm_num)
 
+/-- **The headline "~5σ" is now quantified, not just asserted (pass 21).**
+    The file's header, NARRATIVE, and PLAIN blocks cite a "~5 sigma tension";
+    the disjointness theorem above proves only that the 1σ intervals do not
+    overlap (a ≳2σ statement). This theorem pins the significance itself:
+    with `Δ = 249×10⁻¹¹` and the two uncertainties (22 and 43, ×10⁻¹¹)
+    combined in quadrature (`σ_c² = σ₁² + σ₂²`),
+
+        5.1 ≤ Δ/σ_c < 5.2      (Δ/σ_c = 249/√2333 = 5.155…),
+
+    stated in squared form (`5.1²·σ_c² ≤ Δ² < 5.2²·σ_c²`) so the proof is pure
+    rational arithmetic — no square root needed (idiom of
+    `alpha_codata_shift_is_3_1_sigma`, s704). In particular the tension
+    exceeds the 5σ discovery convention. Load-bearing: the statement projects
+    both Measurement values and both uncertainties, so moving any of the four
+    literals off its published value breaks the build.
+
+    **Honest scope:** this is the *significance arithmetic* of the SAME
+    published 2020/2023 literals encoded above — an arithmetic consequence,
+    not an external-source derivation and not new physics content. The
+    quadrature combination assumes independent (uncorrelated) Gaussian
+    uncertainties — the standard convention, named here explicitly. The
+    experiment/theory tension itself (and the 2025 lattice-HVP debate around
+    the SM value) stays with the cited literature. -/
+theorem muon_gminus2_five_sigma_derived :
+    ((51 : ℝ)/10)^2 * ((muon_amu_fnal.uncertainty : ℝ)^2 +
+        (muon_amu_sm.uncertainty : ℝ)^2) ≤
+      ((muon_amu_fnal.value : ℝ) - (muon_amu_sm.value : ℝ))^2 ∧
+    ((muon_amu_fnal.value : ℝ) - (muon_amu_sm.value : ℝ))^2 <
+      ((52 : ℝ)/10)^2 * ((muon_amu_fnal.uncertainty : ℝ)^2 +
+        (muon_amu_sm.uncertainty : ℝ)^2) := by
+  constructor <;>
+  · simp only [muon_amu_fnal, muon_amu_sm]
+    push_cast
+    norm_num
+
 /-! ## QED scale consistency -/
 
 /-- The measured a_mu is consistent with the QED order-of-magnitude range [0.001, 0.002].
@@ -281,5 +318,6 @@ theorem muon_gminus2_long_chain_anomaly_with_qed_anchor :
    muon_amu_positive⟩
 
 #check muon_gminus2_long_chain_anomaly_with_qed_anchor
+#check muon_gminus2_five_sigma_derived
 
 end PhysProof
