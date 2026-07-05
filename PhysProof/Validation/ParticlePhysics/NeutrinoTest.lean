@@ -210,6 +210,46 @@ theorem not_four_generations :
   simp [neutrino_generations_lep] at this
   linarith [this.2]
 
+/-! ## Scaffold repair (pass 21): the two remaining `pass: true` YAML bands,
+kernel-backed
+
+The `@experiment` block above declares `theory_bound "[0, 2]"` for
+`neutrino_mass_katrin` and `"[6, 9]"` for `delta_m21_squared`, both flagged
+`pass: true` — but until pass 21 the file carried **no Lean consistency proof
+for either band** (`neutrino_mass_tiny` proves `< 1` against a different bound;
+`neutrino_mass_splitting_positive` proves positivity only). The dashboard's
+green checks for these two rows rested on YAML alone. The two theorems below
+close that gap so all three `pass: true` flags in this file are kernel-backed. -/
+
+/-- **KATRIN measurement lies inside the declared seesaw band `[0, 2]` eV.**
+    Kernel-backs the `pass: true` flag of the `neutrino_mass_katrin`
+    `@experiment` row (band stated exactly as committed — never wider).
+
+    **Honest scope: scaffold repair, not a derivation.** The `[0, 2]` band
+    edge is a representative seesaw-scale expectation, NOT derived here — the
+    seesaw prediction `m_ν ~ y²v²/M_R` depends on the unknown Majorana scale
+    `M_R` (open, roadmap F16). What is proved: the 90%-CL upper bound
+    `0.45 eV` (zero-width Measurement) sits inside the committed band. -/
+theorem katrin_seesaw_band_consistent :
+    neutrino_mass_katrin.consistentWith (Set.Icc 0 2) := by
+  apply Measurement.consistentWith_Icc
+  · simp [neutrino_mass_katrin]; norm_num
+  · simp [neutrino_mass_katrin]; norm_num
+
+/-- **The solar mass-squared splitting lies inside the declared oscillation
+    band `[6, 9]` (units 10⁻⁵ eV²).** Kernel-backs the `pass: true` flag of
+    the `delta_m21_squared` `@experiment` row (band exactly as committed).
+
+    **Honest scope: scaffold repair, not a derivation.** The `[6, 9]` band is
+    the solar-oscillation global-fit window, NOT derived from an oscillation
+    model here — the Δm²₂₁ value itself is an SM free parameter (open,
+    roadmap F16). What is proved: `[7.53 − 0.18, 7.53 + 0.18] ⊆ [6, 9]`. -/
+theorem delta_m21_solar_band_consistent :
+    delta_m21_squared.consistentWith (Set.Icc 6 9) := by
+  apply Measurement.consistentWith_Icc
+  · simp [delta_m21_squared]; norm_num
+  · simp [delta_m21_squared]; norm_num
+
 /-! ## TestablePrediction instances -/
 
 inductive NeutrinoGenerationTest : Type
@@ -223,6 +263,30 @@ theorem neutrinoGenerationTest_consistent :
     TestablePrediction.isConsistent (alpha := NeutrinoGenerationTest) :=
   three_generations
 
+inductive NeutrinoKatrinSeesawTest : Type
+
+/-- Test: the KATRIN mass bound vs the seesaw-scale band `[0, 2]` eV
+    (mirrors the `neutrino_mass_katrin` `@experiment` row). -/
+noncomputable instance : TestablePrediction NeutrinoKatrinSeesawTest where
+  theoreticalBound := Set.Icc 0 2
+  measurement := neutrino_mass_katrin
+
+theorem neutrinoKatrinSeesawTest_consistent :
+    TestablePrediction.isConsistent (alpha := NeutrinoKatrinSeesawTest) :=
+  katrin_seesaw_band_consistent
+
+inductive NeutrinoDeltaM21SolarTest : Type
+
+/-- Test: the solar splitting vs the oscillation window `[6, 9]` × 10⁻⁵ eV²
+    (mirrors the `delta_m21_squared` `@experiment` row). -/
+noncomputable instance : TestablePrediction NeutrinoDeltaM21SolarTest where
+  theoreticalBound := Set.Icc 6 9
+  measurement := delta_m21_squared
+
+theorem neutrinoDeltaM21SolarTest_consistent :
+    TestablePrediction.isConsistent (alpha := NeutrinoDeltaM21SolarTest) :=
+  delta_m21_solar_band_consistent
+
 #check neutrino_mass_katrin
 #check delta_m21_squared
 #check neutrino_generations_lep
@@ -232,6 +296,10 @@ theorem neutrinoGenerationTest_consistent :
 #check not_four_generations
 #check NeutrinoGenerationTest
 #check neutrinoGenerationTest_consistent
+#check katrin_seesaw_band_consistent
+#check delta_m21_solar_band_consistent
+#check neutrinoKatrinSeesawTest_consistent
+#check neutrinoDeltaM21SolarTest_consistent
 
 /-! ## Long-chain reasoning: neutrino mass + splitting + 3-generation bundle -/
 
