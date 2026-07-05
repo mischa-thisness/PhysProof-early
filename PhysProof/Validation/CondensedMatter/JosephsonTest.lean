@@ -235,14 +235,23 @@ def flux_quantum_deaver_fairbank : Measurement where
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless -- flux in scaled units (fWb)
 
-/-- Shapiro step voltage at 10 GHz microwave drive.
+/-- Shapiro step voltage at an **idealized standard 10 GHz** microwave drive.
     The AC Josephson effect predicts V_n = n · h · f / (2e) for integer n,
-    giving V_1 = h · 10 GHz / (2e) ≈ 20.68 microV at 10 GHz.
-    Measured value 20.7 +- 0.5 microV.
-    Reference: Shapiro, PRL 11, 80 (1963). -/
+    giving V_1 = h · 10 GHz / (2e) ≈ 20.68 microV at 10 GHz. The recorded
+    20.7 ± 0.5 microV is that idealized-drive value with an illustrative
+    tolerance, NOT a datum from the cited discovery paper.
+
+    **Citation correction (pass 21).** Shapiro's actual 1963 experiment drove
+    at ≈ 9.3 GHz and ≈ 24.85 GHz, not 10 GHz — the prior docstring's "Measured
+    value 20.7 ± 0.5 microV … Shapiro (1963)" misattributed an idealized
+    textbook point to the paper. Shapiro PRL 11, 80 (1963) is cited as the
+    *discovery of the steps*; the 10 GHz figure is a representative modern
+    drive frequency at which V₁ = h·f/(2e) is evaluated
+    (`PhysProof.shapiroStepMicroVolt`, proved in-band by
+    `shapiro_step_matches_derived` below). -/
 def shapiro_step_10ghz : Measurement where
-  experimentName := "Shapiro step voltage at 10 GHz microwave"
-  source := "Shapiro, PRL 11, 80 (1963)"
+  experimentName := "Shapiro step voltage at idealized 10 GHz drive"
+  source := "Shapiro, PRL 11, 80 (1963) — step discovery (X-band ≈9.3 GHz); 10 GHz point idealized"
   doi := "10.1103/PhysRevLett.11.80"
   year := 1963
   value := 207 / 10 -- 20.7 microV
@@ -271,6 +280,36 @@ theorem josephson_si_in_cgpm_window :
     (josephson_si_2019.value : ℝ) ∈
       Set.Icc (4835977 / 10 : ℝ) (4835981 / 10) := by
   simp [josephson_si_2019]; norm_num
+
+/-- **Witness-depth upgrade (pass 21): `K_J = 2e/h` is computed, not
+    hand-typed.** The file's PLAIN gloss and NARRATIVE sell the point that the
+    SI-2019 Josephson constant is *exact by definition* — yet until pass 21
+    nothing in the repo ever computed `2e/h`; the `483597.848` was a hand-typed
+    Measurement literal. `PhysProof.josephsonConstantGHzPerVolt` (in
+    `JosephsonRelation.lean`, next to its DC sibling `fluxQuantumFemtoWeber`)
+    is the exact rational `2·1602176634·10⁵/662607015 = 483597.84842… GHz/V`.
+    This lock conjoins: (1) the derived value sits in the SI-2019 nominal band
+    `[483597.847, 483597.849]` — note the file's `.848` literal is a
+    *truncation* of the exact value, so the lock is band membership, never
+    equality; (2) the derived value sits in the CGPM 1988 window; (3) the
+    Measurement literal sits in the same window (`josephson_si_in_cgpm_window`).
+    The exact reciprocal identity `K_J·Φ₀ = 10⁶` (scaled units) is
+    `josephsonConstant_mul_fluxQuantum` — the DC and AC metrology constants in
+    this file are now provably reciprocal, not independently asserted.
+
+    **Honest scope:** exact arithmetic on SI-*defined* `e`, `h` — not a
+    first-principles derivation of either constant. -/
+theorem josephson_constant_matches_derived :
+    josephsonConstantGHzPerVolt ∈
+      Set.Icc ((483597847 : ℝ) / 1000) ((483597849 : ℝ) / 1000) ∧
+    josephsonConstantGHzPerVolt ∈
+      Set.Icc (4835977 / 10 : ℝ) (4835981 / 10) ∧
+    (josephson_si_2019.value : ℝ) ∈
+      Set.Icc (4835977 / 10 : ℝ) (4835981 / 10) := by
+  refine ⟨josephsonConstantGHzPerVolt_mem_band, ?_, josephson_si_in_cgpm_window⟩
+  have h := josephsonConstantGHzPerVolt_mem_band
+  rw [Set.mem_Icc] at h ⊢
+  exact ⟨by linarith [h.1], by linarith [h.2]⟩
 
 /-! ## Flux quantum agrees with theoretical h/(2e) -/
 
@@ -322,16 +361,41 @@ theorem shapiro_step_confirms_josephson_relation :
     `φ(t) = φ₀ + (2e/ℏ)·V·t` winds at the constant rate `dφ/dt = (2e/ℏ)·V`
     (`josephsonPhase_hasDerivAt`), so `V` is recovered as `(ℏ/2e)·dφ/dt`. This
     theorem conjoins that derived *structure* (for any nonzero coupling `2e/ℏ`)
-    with the measured Shapiro-step consistency. The dimensionful value
-    `20.68 µV = h·(10 GHz)/(2e)` stays a band literal — same honest scope as the
-    DC flux-quantum number (Part B) — but the relation `dφ/dt = (2e/ℏ)·V` that
-    turns a DC voltage into the AC Josephson frequency is now kernel-checked. The
-    AC-side companion to `flux_quantum_matches_derived`. -/
+    with the measured Shapiro-step consistency. The relation `dφ/dt = (2e/ℏ)·V`
+    that turns a DC voltage into the AC Josephson frequency is kernel-checked;
+    the dimensionful value `20.68 µV = h·(10 GHz)/(2e)`, which this docstring
+    used to leave "as a band literal", is now ALSO derived — see
+    `shapiro_step_matches_derived` below (pass 21). The AC-side companion to
+    `flux_quantum_matches_derived`. -/
 theorem shapiro_step_matches_ac_relation :
     (∀ (φ₀ twoEoverHbar V t : ℝ), twoEoverHbar ≠ 0 →
         V = deriv (josephsonPhase φ₀ twoEoverHbar V) t / twoEoverHbar) ∧
       shapiro_step_10ghz.consistentWith (Set.Icc (202 / 10 : ℝ) (212 / 10)) :=
   ⟨josephson_ac_voltage, shapiro_step_confirms_josephson_relation⟩
+
+/-- **Witness-depth upgrade (pass 21): the Shapiro-step *number* is derived.**
+    The dimensionful `20.68 µV` that `shapiro_step_matches_ac_relation`
+    honestly left "as a band literal" is now computed:
+    `PhysProof.shapiroStepMicroVolt = 10 · fluxQuantumFemtoWeber = f·Φ₀` at the
+    idealized standard drive `f = 10 GHz` on CODATA-exact `h`, `e` — the exact
+    mirror of `flux_quantum_matches_derived` on the AC side. Conjuncts:
+    (1) the derived step `20.678… µV` sits in the kernel-checked band
+    `[20.6, 20.8]`; (2) that band sits inside the recorded window
+    `[20.2, 21.2]`; (3) the Measurement is consistent with the same window.
+
+    **Honest scope:** CODATA-exact arithmetic × a *chosen* representative
+    drive frequency (see the `shapiro_step_10ghz` docstring's citation
+    correction — Shapiro 1963 drove at ≈9.3/24.85 GHz, so this number is an
+    idealized-drive prediction, not the 1963 datum). -/
+theorem shapiro_step_matches_derived :
+    shapiroStepMicroVolt ∈ Set.Icc ((206 : ℝ) / 10) ((208 : ℝ) / 10) ∧
+      Set.Icc ((206 : ℝ) / 10) ((208 : ℝ) / 10) ⊆
+        Set.Icc (202 / 10 : ℝ) (212 / 10) ∧
+      shapiro_step_10ghz.consistentWith (Set.Icc (202 / 10 : ℝ) (212 / 10)) := by
+  refine ⟨shapiroStepMicroVolt_mem_band, ?_, shapiro_step_confirms_josephson_relation⟩
+  intro x hx
+  rw [Set.mem_Icc] at hx ⊢
+  exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
 
 /-! ## Falsification: no Cooper-pair tunneling -/
 

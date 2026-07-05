@@ -195,15 +195,66 @@ theorem fluxQuantumFemtoWeber_mem_band :
   unfold fluxQuantumFemtoWeber
   constructor <;> norm_num
 
+/-- The Shapiro step voltage `V₁ = f·Φ₀ = h·f/(2e)` at an idealized standard
+    `f = 10 GHz` drive, in microvolt units. Unit collapse (stated once, so the
+    three hidden powers of ten are auditable):
+    `V₁ = 10¹⁰ Hz · (Φ₀[fWb]·10⁻¹⁵ Wb) = Φ₀[fWb]·10⁻⁵ V = 10·Φ₀[fWb] µV`.
+    Numerically `≈ 20.678 µV`. Exact arithmetic on CODATA-exact `h`, `e` times
+    a *chosen* drive frequency — not a first-principles derivation, and not
+    Shapiro's own 1963 drive (he used X-band ≈ 9.3 GHz; see `JosephsonTest`). -/
+noncomputable def shapiroStepMicroVolt : ℝ :=
+  10 * fluxQuantumFemtoWeber
+
+/-- **The idealized 10-GHz Shapiro step lies in the kernel-checked band
+    `[20.6, 20.8]` µV** — ten times the flux-quantum band, landed by the same
+    CODATA-exact arithmetic as `fluxQuantumFemtoWeber_mem_band`. -/
+theorem shapiroStepMicroVolt_mem_band :
+    shapiroStepMicroVolt ∈ Set.Icc ((206 : ℝ) / 10) ((208 : ℝ) / 10) := by
+  unfold shapiroStepMicroVolt fluxQuantumFemtoWeber
+  constructor <;> norm_num
+
+/-- The Josephson constant `K_J = 2e/h` in GHz/V units, from the CODATA-2018
+    *defined* values. Unit collapse: `2e/h = 2·(1602176634·10⁻²⁸ C)/(662607015·10⁻⁴² J·s)
+    = 2·1602176634·10¹⁴/662607015 Hz/V`; dividing by `10⁹` for GHz/V leaves
+    exponent `10⁵`. Numerically `≈ 483597.8484 GHz/V`. Exact arithmetic on SI
+    literals, **not** a first-principles derivation of `e` or `h`. -/
+noncomputable def josephsonConstantGHzPerVolt : ℝ :=
+  2 * 1602176634 * 10 ^ 5 / 662607015
+
+/-- **`K_J` lies in the SI-2019 nominal band `[483597.847, 483597.849]` GHz/V.**
+    The derived value `483597.84842…` shows the file-level `483597.848` literal
+    is a truncation — membership, never equality. -/
+theorem josephsonConstantGHzPerVolt_mem_band :
+    josephsonConstantGHzPerVolt ∈
+      Set.Icc ((483597847 : ℝ) / 1000) ((483597849 : ℝ) / 1000) := by
+  unfold josephsonConstantGHzPerVolt
+  constructor <;> norm_num
+
+/-- **Exact reciprocal identity `K_J · Φ₀ = 10⁶`** (in the file's scaled units
+    GHz/V × fWb; the pure-SI statement is `(2e/h)·(h/2e) = 1`, and the `10⁶`
+    is the residue of the two unit scalings `10⁹·10⁻¹⁵`). Exact in rational
+    arithmetic — the two independently-defined constants are provably
+    reciprocal, so a drift in either def breaks this identity. -/
+theorem josephsonConstant_mul_fluxQuantum :
+    josephsonConstantGHzPerVolt * fluxQuantumFemtoWeber = 10 ^ 6 := by
+  unfold josephsonConstantGHzPerVolt fluxQuantumFemtoWeber
+  norm_num
+
 /-! ### Type checks -/
 
 #check condensate_singlevalued_iff
 #check flux_quantized
 #check fluxQuantumFemtoWeber_mem_band
+#check shapiroStepMicroVolt_mem_band
+#check josephsonConstantGHzPerVolt_mem_band
+#check josephsonConstant_mul_fluxQuantum
 
 -- Axiom-cleanliness: only the standard `propext`/`Classical.choice`/`Quot.sound`.
 #print axioms condensate_singlevalued_iff
 #print axioms flux_quantized
 #print axioms fluxQuantumFemtoWeber_mem_band
+#print axioms shapiroStepMicroVolt_mem_band
+#print axioms josephsonConstantGHzPerVolt_mem_band
+#print axioms josephsonConstant_mul_fluxQuantum
 
 end PhysProof
