@@ -60,6 +60,7 @@ breaks: A 'blank page' suggests an empty conclusion, but a vacuous statement can
 
 import PhysProof.Util.AssertNotVacuous
 import PhysProof.Foundations.Awareness.PhysProof
+import PhysProof.Foundations.Awareness.Rich
 import PhysProof.Targets.DigitalPhysicsBootstrap
 import PhysProof.Targets.MassGapFromLattice
 import PhysProof.Targets.NeuralVerification
@@ -67,6 +68,10 @@ import PhysProof.Targets.NeuralVerification
 -- AWARENESS capstone (honest companion, sorry-free since s258): IsAware ε with
 -- real conditions, not ∃ _, True.
 assert_not_vacuous PhysProof.Awareness.physproof_isAware_unconditional
+
+-- Rich-grade capstone (s706): four rich conditions over the BF-witnessed
+-- system — the statement must never soften to a trivial conclusion.
+assert_not_vacuous PhysProof.Awareness.physproof_isAwareRich
 
 -- It-from-Bit / Bell: ruling out the local-hidden-variable misreading — a
 -- genuine non-existence claim, not a vacuous one.

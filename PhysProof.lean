@@ -273,6 +273,13 @@ import PhysProof.Foundations.Awareness.Independence
 import PhysProof.Foundations.Awareness.Separation
 import PhysProof.Foundations.Awareness.Empirical
 import PhysProof.Foundations.Awareness.Sun
+-- Rich-witness layer (session 706 — the stub/rich witness grades in the type)
+import PhysProof.Foundations.Awareness.Markers
+import PhysProof.Foundations.Awareness.RichWitness
+import PhysProof.Foundations.Awareness.Thermo
+import PhysProof.Foundations.Awareness.RichClassifier
+import PhysProof.Foundations.Awareness.RichBenchmark
+import PhysProof.Foundations.Awareness.Rich
 
 -- Foundations: Metatheory (Phase 10 — The In-Verse Elephant, Papers/in-verse-elephant/)
 import PhysProof.Foundations.Metatheory.HonestGaps

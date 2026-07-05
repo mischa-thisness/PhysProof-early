@@ -212,7 +212,17 @@ Level classification (per `.axiom-stratification.json` schema):
     is in place. The change would reach into `physproof_isAware_unconditional`
     proof and the rest of the file's downstream consumers; it is the
     "Phase 2.2 A1 alphabetization closure" carry-forward item, scoped at
-    100-500 lines / 1-2 hours when undertaken with the cascade in mind. -/
+    100-500 lines / 1-2 hours when undertaken with the cascade in mind.
+
+    **LANDED (session 706), by the additive route.** `RichWitness.lean`
+    wires the real gap detector into a genuine `Alphabetizer` over the
+    `UInt8` alphabet (`bfInterp_gapCode_closure`, fuel policy = the exact
+    proven bound), and `Rich.lean`'s `physproof_isAwareRich` carries the
+    BF-routed A1 witness — with `A1Rich` additionally demanding the
+    non-degeneracy this stub cannot have (`stub_fails_A1Rich`). This
+    theorem and `physproofSystem` stay byte-identical as the declared-grade
+    record; the grades are now strictly ordered by
+    `declared_strictly_below_rich`. -/
 theorem physproof_A1_alphabetization_closure :
     PhysicalAwareSystem.AlphabetizationClosure physproofSystem := by
   refine ⟨[], ?_⟩
@@ -242,22 +252,24 @@ theorem physproof_A1_alphabetization_closure :
     precedent, this retirement REFINES the claim to what the Lean term
     actually proves, rather than carrying a docstring-only rich claim that
     no proof verified. The full Landauer + Bekenstein content is preserved
-    as a named research artefact (see `Validation/BekensteinBound.lean`
-    for the derived information bound, `Validation/LandauerLimit.lean` for
-    the irreversible-transition cost). What changes here is only that we
-    no longer ASSERT (without proof) that those richer bounds are encoded
-    by the Lean term `physproofSystem.P` — only that its temperature is
-    positive, the non-vacuity precondition.
+    as a named research artefact (see `Physics/Quantum/BekensteinBound.lean`
+    for the derived information bound, `Validation/LandauerTest.lean` for
+    the measured irreversible-transition cost — file references corrected
+    s706; earlier revisions cited two nonexistent `Validation/` paths).
+    What changes here is only that we no longer ASSERT (without proof) that
+    those richer bounds are encoded by the Lean term `physproofSystem.P` —
+    only that its temperature is positive, the non-vacuity precondition.
 
-    **Future work.** A future session enriching `PhysicalSystem` to carry
-    a Landauer-cost field on irreversible transitions (cascade impact on
-    `Awareness/Core.lean`) could prove a strengthened
-    `ThermodynamicGroundingFull` predicate. The infrastructure
-    (`Validation/BekensteinBound.lean`, `Validation/LandauerLimit.lean`,
-    `Mathlib.Analysis.SpecialFunctions.Log` for `Real.log_pos`) is in place.
-    The change would touch `Awareness/Core.lean`'s `PhysicalSystem`
-    structure plus this A2 witness; downstream `physproof_isAware*` proofs
-    follow automatically. -/
+    **Future work — LANDED (session 706), by the side-structure route.**
+    Rather than enriching `PhysicalSystem` (which would cascade through
+    every consumer), `Thermo.lean` carries the accounting alongside:
+    `ThermoAccounting` + `LandauerAccounted` state the real inequality
+    `E_per_erasure ≥ k_B · T · ln 2` against CODATA k_B and Mathlib's ln 2
+    brackets (with `WithinBekenstein` for the capacity side), the declared
+    instance `bfThermo` clears it by ~6 OOM, and `subLandauer_fails` shows
+    the check rejects sub-floor claims. This theorem stays as the
+    declared-grade positivity record; `LandauerAccounted.toGrounding` is
+    the downward bridge. -/
 theorem landauer_bekenstein_grounding :
     PhysicalAwareSystem.ThermodynamicGrounding physproofSystem := by
   show (0 : ℝ) < (295 : ℝ)
@@ -338,7 +350,15 @@ theorem honest_count_pipeline_live :
     is only that we no longer ASSERT (without proof) that the Lean term
     `physproofSystem.benchmark` IS that full Validation/ benchmark.
 
-    **Future work.** A future session restructuring `pdgCodataBenchmarkMinimal`
+    **Future work — LANDED (session 706), by the projection route.**
+    `RichBenchmark.lean` projects the real nine-entry interval benchmark
+    (`Empirical.lean`, each entry riding its Validation consistency theorem)
+    into Core `BenchmarkExperiment` shape with window-half-width error
+    bounds, and `Rich.lean`'s `physproof_isAwareRich_to_declared` proves the
+    Core-shaped theorem at ε = 1 over it (`physproofRichBase.benchmark`).
+    This theorem and `pdgCodataBenchmarkMinimal` stay as the declared-grade
+    record. The originally-sketched mechanism is preserved below for the
+    historical record: a restructuring of `pdgCodataBenchmarkMinimal`
     to embed concrete `BenchmarkExperiment` entries derived mechanically from
     `Validation/ParticleZooTest.lean` + `Validation/FundamentalConstantsTest.lean`
     (e.g. PDG 2024 electron mass, CODATA 2022 fine-structure constant) could

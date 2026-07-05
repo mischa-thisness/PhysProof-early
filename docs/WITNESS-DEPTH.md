@@ -33,12 +33,17 @@ each field is fixed. The *value* you put in each field has wide latitude.
   real Bekenstein budget), a rich alphabet (the Lean 4 lexicon), a real
   alphabetizer (the parser/elaborator backed by the Brainfuck gap
   detector), a real classifier (the live honest-count pipeline), a real
-  benchmark (the 184+-experiment `Validation/` benchmark). At this level
+  benchmark (the `Validation/` benchmark — 224 experiments live as of
+  s706; 199 at the papers' pinned commit c7d74337). At this level
   A1–A4 are nontrivial claims, and some of them are open.
 
-The type system cannot distinguish these two levels. A proof that
-typechecks at the declared witness level and a proof that typechecks at
-the intended witness level are, to Lean, the same proof.
+**Historical statement (through session 705):** the type system cannot
+distinguish these two levels — a proof that typechecks at the declared
+witness level and a proof that typechecks at the intended witness level
+are, to Lean, the same proof. **Session 706 repealed this for AWARENESS**
+by making the levels *different propositions*: see "The grades in the
+type" below. The historical statement remains true for any capstone that
+has not yet built its rich-grade predicates.
 
 ## Why the four detectors miss it
 
@@ -120,22 +125,59 @@ the declared witness *is* the intended witness, and there is no gap. It is
 a flag that says: **when a capstone involves witnesses the type system
 can't pin down, "proved" is not the whole story.**
 
+## The grades in the type (session 706)
+
+The rich-witness layer (`Awareness/{Markers, RichWitness, Thermo,
+RichClassifier, RichBenchmark, Rich}.lean`) ended the "Lean sees one
+proposition" era for the AWARENESS capstone by making the declared and
+intended levels **different propositions with a proved strict ordering**:
+
+- **Rich predicates.** `A1Rich` (closure **and** non-degeneracy — the
+  constant-map stub provably fails it), `A2Rich` (the real Landauer
+  inequality vs CODATA k_B + a Bekenstein bracket, with a refuted
+  sub-Landauer countermodel), `A3Rich` (classifier surjective onto all
+  five `ProofKind` buckets — the stub's two-bucket range provably fails),
+  and the interval-anchored A4 over the real nine-entry benchmark
+  (`Empirical.lean`), bridged into Core shape by `RichBenchmark.lean`'s
+  half-width projection (which also repairs the s612 A4 shape bug).
+- **The capstone.** `physproof_isAwareRich` proves the conjunction for
+  the BF-witnessed system — the 102-instruction gap detector running
+  through the real fuel-bounded interpreter, per
+  `gapDetectorUnary_correct`. The downward bridge
+  `IsAwareRich.to_declared` lands Core-shaped `IsAware` at ε = 1 over
+  the projected real benchmark.
+- **The strict ordering.** `thermostat_isAware` +
+  `thermostat_not_isAwareRich` (∀-quantified over all rich extensions)
+  exhibit one system separating the grades — the s612 "degenerate
+  witness" verdict is now a positive theorem, and
+  `declared_strictly_below_rich` is the type-level form of this
+  document's central claim.
+- **What survives unchanged.** The §4 negatives hold at the rich grade
+  (`isAwareRich_underdetermines`); the A3 live-pipeline boundary, the
+  Putnam-adversarial gap, and the Partrec/SRT embedding (now *provably*
+  obstructed for the unrestricted form — `bf_unrestrictedSRT_false`)
+  remain open and documented. The rich A1/A3 legs ride disclosed
+  `native_decide` (the `parse_unary` idiom); the thermostat pair and the
+  grade bridge are pure-kernel.
+
 ## Ongoing instances
 
-Active witness-depth pairings, all in
-`PhysProof/Foundations/Awareness/PhysProof.lean`:
+Active witness-depth pairings:
 
-| Declared-witness capstone | Axiom-free unconditional |
+| Declared-witness capstone | Rich-grade / unconditional counterpart |
 |---|---|
-| `physproof_isAware` | `physproof_isAware_unconditional` |
+| `physproof_isAware` | `physproof_isAware_unconditional` (same proposition, s258) |
+| `physproof_isAware` (stub grade) | `physproof_isAwareRich` (rich grade, s706 — strictly above, `declared_strictly_below_rich`) |
 
-Both are now genuine at the declared (stub) witness level; the
-intended-witness gaps live in the witness theorems' "Future work"
-docstrings (see the `_unconditional` companion section above).
+The stub pair is genuine at the declared witness level; the rich capstone
+is genuine at the intended witness level for A1/A2/A3-surjectivity/A4-interval,
+with the remaining intended content (live pipeline, Putnam-adversarial
+robustness, SRT embedding) named as open in `Rich.lean`'s NARRATIVE.
 
 Candidate future instances — any theorem whose statement involves
 quantification over the `physproofSystem` fields should be checked for
-witness-depth honesty.
+witness-depth honesty; the s706 pattern (rich predicates + separating
+countermodel + downward bridge) is the template for closing such gaps.
 
 ## References
 
