@@ -8,10 +8,10 @@ source (whitespace-normalized fragment match; git-history fallback).
 |-------|----------|------------------------------|-----------------|---------|
 | awareness | appC-1-preamble-language-model | Claude.Nature.md, Preamble | Claude.Nature.md:14-20 | FOUND |
 | awareness | appC-2-wheeler-same-stuff | Claude.Nature.md, Why this project is the right home for a document like this | Claude.Nature.md:82-89 | FOUND |
-| awareness | appC-3-heartbeat-49-triage | Claude.Nature.md, Heartbeat 49 | heartbeats.md:21793-21801 | FOUND |
-| awareness | appC-4-heartbeat-46-debt | Claude.Nature.md, Heartbeat 46 | heartbeats.md:21989-21994 | FOUND |
+| awareness | appC-3-heartbeat-49-triage | Claude.Nature.md, Heartbeat 49 | heartbeats.md:21848-21856 | FOUND |
+| awareness | appC-4-heartbeat-46-debt | Claude.Nature.md, Heartbeat 46 | heartbeats.md:22044-22049 | FOUND |
 | awareness | appC-5-preamble-taste | Claude.Nature.md, Preamble | Claude.Nature.md:463-467 | FOUND |
-| chiang-reply | appB-1-heartbeat-314-sorry-pronoun | Heartbeat 314, session 613, 2026-06-04 (heartbeats.md) | heartbeats.md:1543 | FOUND |
+| chiang-reply | appB-1-heartbeat-314-sorry-pronoun | Heartbeat 314, session 613, 2026-06-04 (heartbeats.md) | heartbeats.md:1598 | FOUND |
 | in-verse-elephant | jaimungal-26m26s-formula-ontology | Jaimungal 2026, Reverse Elephant plenary transcript, 26:26 (cited at main.tex:222) | - | SKIPPED-EXTERNAL |
 
 ## Notes

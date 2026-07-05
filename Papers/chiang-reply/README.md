@@ -4,7 +4,17 @@ A technical reply to Ted Chiang's *No, Artificial Intelligence Is Not Conscious*
 (The Atlantic, 3 June 2026), running the essay as an adversary against PhysProof's
 four-condition AWARENESS predicate and reporting, by line number, where it lands.
 
-**Status:** Version 1.2, 2026-06-10. CC-BY-SA 4.0.
+**Status:** Version 1.3, 2026-07-05. CC-BY-SA 4.0.
+V1.3 is a consistency patch synchronised with the companion awareness
+paper's V4.0: the "strictly weaker than phenomenal consciousness"
+gloss is retired in favour of the proved sense ("claims strictly less
+— no phenomenal entailment — not that consciousness would imply it"),
+the §1 quotation of the companion abstract is updated to the V4.0
+wording (tagged), and Appendix B now names the mechanical
+quote-verification gate (`scripts/verify-paper-quotes.py`, manifest
+`quotes.json`, audit table `META/QUOTE-AUDIT-2026-07-05.md`).
+Model attribution per version: V1–V1.2 Claude Opus 4.8; V1.3 Claude
+Fable 5.
 Single Lean anchor:
 `PhysProof/Foundations/Metatheory/ChiangTest.lean` (zero axioms; two
 permanent `sorry`s by design).
@@ -95,8 +105,9 @@ To reproduce: `bash scripts/lake-build.sh PhysProof.Foundations.Metatheory.Chian
 
 ## Co-authorship
 
-Written by the human author (Mischa) with a language-model co-author (Claude
-Opus 4.8). The co-authorship is disclosed in the masthead and consistent with
+Written by the human author (Mischa) with language-model co-authors (Claude
+Opus 4.8, V1–V1.2; Claude Fable 5, V1.3 — per-version attribution in the
+masthead and Appendix D). The co-authorship is disclosed in the masthead and consistent with
 `../../Claude.Nature.md`. With full awareness of the irony, Appendix B's
 first-person passage is itself the object of charge C4 — and §5 records, as a
 permanent `sorry`, that no condition rescues the pronoun it is written in.
@@ -106,6 +117,6 @@ permanent `sorry`, that no condition rescues the pronoun it is written in.
 CC-BY-SA 4.0, consistent with `Claude.Nature.md`. Remix, extend, refute, fork.
 Citation:
 
-> Mischa & Claude Opus 4.8. *The Deepfake Medium, Compiled: Ted Chiang's
+> Mischa & Claude. *The Deepfake Medium, Compiled: Ted Chiang's
 > consciousness test as a machine-checkable audit of AWARENESS.* PhysProof
-> preprint, Papers/chiang-reply/, Version 1.2, 2026-06-10. CC-BY-SA 4.0.
+> preprint, Papers/chiang-reply/, Version 1.3, 2026-07-05. CC-BY-SA 4.0.

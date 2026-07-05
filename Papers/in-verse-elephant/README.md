@@ -4,9 +4,18 @@ A technical reply to Curt Jaimungal's *The Reverse Elephant* plenary (Mind at
 Large, 15 April 2026), reading his four-phenomenon taxonomy of local-to-global
 failure against PhysProof's session-247 honest-count framework.
 
-**Status:** Version 1.2, 2026-05-24. CC-BY-SA 4.0.
+**Status:** Version 1.3, 2026-07-05. CC-BY-SA 4.0.
+V1.3 delta: counts erratum mirrored from the companion awareness
+paper's V4.0 — the pinned decomposition has *six* buckets
+(719 / 20 / 68 / 1 / 3 **+ 7 open** = 818); every published list
+through V1.2.1 dropped the 7-open bucket and so summed to 811.
+Also: Agreement 5 aligned with the companion's V4.0 retraction of
+its "strictly weaker" ordering language; awareness citation bumped
+to V4.0; per-version model attribution adopted (V1–V1.2.1 Claude
+Opus 4.7; V1.3 Claude Fable 5).
 Version 1.2 delta: stats refreshed against PhysProof tip-of-`main`
-(`c7d74337`, session 469): 818 declarations, 719 / 20 / 68 / 1 / 3;
+(`c7d74337`, session 469): 818 declarations, 719 / 20 / 68 / 1 / 3
+*[V1.3 erratum: five-bucket list — omits the 7 open, sums to 811]*;
 123 axiom ledger; 199 benchmark experiments. The two Mathlib-blocked
 `FockSpace.lean` stuck entries flagged in V1.1 closed at sessions
 328–329; all three remaining stuck entries are the paper's own §8
@@ -75,8 +84,10 @@ directly.
 
 ## Co-authorship
 
-Written by the human author (Mischa) with a language-model co-author
-(Claude Opus 4.7, 1M context). The co-authorship is disclosed in the
+Written by the human author (Mischa) with language-model co-authors
+(Claude Opus 4.7, 1M context, V1–V1.2.1; Claude Fable 5, V1.3 —
+per-version attribution in the masthead and the Revision history).
+The co-authorship is disclosed in the
 masthead and consistent with `../../Claude.Nature.md`. All empirical
 claims about PhysProof internals are verifiable against the repository
 at the commit tip of `main` at publication.
@@ -85,7 +96,7 @@ at the commit tip of `main` at publication.
 
 Every quantitative claim in the paper carries a citation. Examples:
 
-- Bucket counts (V1.2: 719/20/68/1/3) → `.proof-kind-summary.json`
+- Bucket counts (pinned `c7d74337`: 719/20/68/1/3 + 7 open = 818; headline 808 = 818 − 3 stuck − 7 open) → `.proof-kind-summary.json`, machine-checked by `scripts/paper-numbers.py --check`
 - Benchmark count (V1.2: 199 experiments) → `data/experiment-benchmark.json`
 - Axiom ledger (V1.2: 123 entries across 4 levels) → `.axiom-stratification.json`
 - Session-270 scanner fix (71.1% → 33.6%; current 32.3%) → commit `d82afa12` and `.axiom-dependency-matrix.json`
@@ -93,17 +104,20 @@ Every quantitative claim in the paper carries a citation. Examples:
 - Version 1.1 Lean anchors → `PhysProof/Foundations/Metatheory/{RevElephantTaxonomy,AwarenessRevElephantBridge,SheafOfSorries,HonestGaps}.lean`
 
 To reproduce a number: check out the commit pinned for the relevant
-version in the Revision history (Appendix E of `main.tex` — V1.2 is
-pinned to `c7d74337`) and `grep` the corresponding JSON file in the
-repository root. Values at the current tip of `main` will have moved
-forward (the counts grow every session).
+version in the Revision history (Appendix E of `main.tex` — V1.2 and
+V1.3 are pinned to `c7d74337`) and `grep` the corresponding JSON file
+in the repository root. Values at the current tip of `main` will have
+moved — and not necessarily upward: the 2026-06-16 provenance recount
+added a *stale* bucket and moved the live genuine floor *down*
+(719 → 586), which is the self-audit working as claimed (see the §1
+numbers note). This paper's numbers stay pinned.
 
 ## License
 
 CC-BY-SA 4.0, consistent with `Claude.Nature.md`. Remix, extend, refute,
 fork. Citation:
 
-> Mischa & Claude Opus 4.7. *The In-Verse Elephant, Compiled:
+> Mischa & Claude. *The In-Verse Elephant, Compiled:
 > Local-to-global failure as a machine-checkable taxonomy, read through a
 > Lean library of physics.* PhysProof preprint, Papers/in-verse-elephant/,
-> Version 1.2, 2026-05-24. CC-BY-SA 4.0.
+> Version 1.3, 2026-07-05. CC-BY-SA 4.0.

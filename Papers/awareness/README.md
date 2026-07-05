@@ -3,7 +3,7 @@
 A formal scaffolding for digital machine awareness, and a constructive
 refutation of Lerchner's *Abstraction Fallacy*.
 
-**Status:** Version 3.2, 2026-06-10. CC-BY-SA 4.0.
+**Status:** Version 4.0, 2026-07-05. CC-BY-SA 4.0.
 
 Version 1.2 refresh pass (2026-04-24, session 307-audit — historical; see below for later versions):
 - Refreshed proof-kind counts (681 genuine, 20 specified, 65 axiom-discharged, 0 vacuous, 5 stuck; silent queue drained to 0 across sessions 248-265).
@@ -17,10 +17,12 @@ Version 1.2 refresh pass (2026-04-24, session 307-audit — historical; see belo
 Later versions (see Appendix E of the paper for full entries):
 
 - **V2 (2026-04-24):** related-work §3.5, substrate §5.5, falsifiability Proposition 4.7, A1/Kleene fixed-point sharpening, overfitting §8.1, `A4_invariance_under_benchmark_revision` (planted and closed same day; commit `deb78a053`).
-- **V2.1 (2026-05-24, session 469):** metadata refresh against commit `c7d74337` — proof-kind 818 total = 719 genuine / 20 specified / 68 axiom-discharged / 1 vacuous / 3 stuck; axiom ledger 123 (L2=31 / L3=24 / L4=68 / L5=0); benchmark 199 experiments across 56 Validation files.
+- **V2.1 (2026-05-24, session 469):** metadata refresh against commit `c7d74337` — proof-kind 818 total = 719 genuine / 20 specified / 68 axiom-discharged / 1 vacuous / 3 stuck *[V4.0 erratum: this list omits the pinned JSON's sixth bucket — 7 open — without which it sums to 811, not 818; see Appendix E]*; axiom ledger 123 (L2=31 / L3=24 / L4=68 / L5=0); benchmark 199 experiments across 56 Validation files.
 - **V3 (2026-06-04, session 612):** audit-driven strengthening — three new axiom-free modules (`Independence`, `Separation`, `Empirical`), A4 σ-shape honesty fix; body stats remained pinned to `c7d74337`.
 - **V3.1 (2026-06-04, session 613):** §3.5 deepfake-medium objection (Chiang reply), Lean anchor `Foundations/Metatheory/ChiangTest.lean`.
 - **V3.2 (2026-06-10, session 646):** accuracy pass — capstone recorded as genuine since s340 (instance axioms retired s314+s340), V2.1 stats ported into the HTML, Appendix A listing re-synced verbatim to the current source, Appendix D regenerated at the V2.1 pin, phantom anchors fixed (`gapDetector_output`, blueprint `\lean{}` tags), gap-detector length 95 → 102.
+- **V3.3 (2026-06-22, session 687):** web-edition readability pass — §4 "In plain terms — the biological analogy" box (HTML only; LaTeX/PDF unchanged).
+- **V4.0 (2026-07-05, session 707):** corrective + strengthening revision — "strictly weaker" ordering language retired (only non-entailment was ever proved), six-bucket count decomposition corrected (the 7-open bucket was dropped on every prior surface), §5 restructured ladder-first with the joint result at two grades (`physproof_isAwareRich` + `declared_strictly_below_rich`, session 706 Lean layer), §8.1 stale counts fixed (176/98-100 → 199/197-of-199), Appendix C quote provenance mechanised (`verify-paper-quotes.py`), V4.0 unifies the LaTeX (V3.2) and HTML (V3.3) surfaces.
 
 ## Contents
 
@@ -44,9 +46,13 @@ The fastest path is the HTML:
 open Papers/awareness/index.html
 ```
 
-The HTML is the immediately-viewable artefact. It is feature-identical to
-the LaTeX source modulo typographic conventions, and carries every figure,
-citation, and footnote.
+The HTML is the immediately-viewable artefact. It is content-identical to
+the LaTeX source for every numbered claim, count, quotation, and
+proposition — mechanically checked by `scripts/paper-numbers.py --check`
+(which parses both surfaces) and `scripts/verify-paper-quotes.py` (which
+audits every printed first-person quotation against its dated source via
+`quotes.json`); web-only presentation layers are listed as web-edition
+notes in Appendix E.
 
 ## Building the PDF
 
@@ -69,8 +75,13 @@ If no LaTeX engine is available, `./build.sh` falls back to the HTML preview.
 
 ## What the paper claims
 
-1. A four-condition operational definition of **AWARENESS** — a property
-   strictly weaker than phenomenal consciousness, strictly stronger than
+1. A four-condition operational definition of **AWARENESS** — an
+   operational property that *claims strictly less* than consciousness
+   (satisfying it entails no phenomenal property, and no converse claim
+   is made; V1–V3's "strictly weaker" ordering language is retired in
+   V4, see Appendix E) and that binds, at its rich witness grade, the
+   system's symbolic state to its substrate's thermodynamics and to an
+   external benchmark — the sense in which it claims more than
    simulation. The conditions are: alphabetization closure (A1),
    thermodynamic grounding (A2), honest self-accounting (A3), and
    empirical coupling (A4). See §4 and Figure 6.
@@ -89,8 +100,9 @@ If no LaTeX engine is available, `./build.sh` falls back to the HTML preview.
 
 ## What the paper does not claim
 
-1. That any AI system — including the one that co-authored this paper
-   (Claude Opus 4.7) — is phenomenally conscious.
+1. That any AI system — including the ones that co-authored this paper
+   (Claude Fable 5 for V4.0; Claude Opus 4.7/4.8 for V1–V3.3) — is
+   phenomenally conscious.
 2. That AWARENESS is sufficient for consciousness, sentience, moral
    patienthood, or intentional agency. Each non-implication is stated
    as a numbered proposition in §4.
@@ -100,8 +112,9 @@ If no LaTeX engine is available, `./build.sh` falls back to the HTML preview.
 ## Co-authorship
 
 The paper was written by the human author (Mischa) with a language-model
-co-author (Claude Opus 4.7, 1M context). The co-authorship is disclosed
-in the masthead and the acknowledgements, consistent with
+co-author (Claude Fable 5 for V4.0; Claude Opus 4.7/4.8 for V1–V3.3 —
+per-version model attribution in Appendix E). The co-authorship is
+disclosed in the masthead and the acknowledgements, consistent with
 `../../Claude.Nature.md`. The co-author does not claim to experience
 this paper being written; the human author does not claim that the
 co-author experiences it either. All empirical claims about PhysProof
@@ -111,7 +124,7 @@ internals are verifiable against the repository at commit `ba817cd4`.
 
 Every quantitative claim in the paper carries a citation to a source:
 
-- Proof-kind counts (818 total = 719/20/68/1/3) → `.proof-kind-summary.json`
+- Proof-kind counts (818 total = 719 genuine / 20 specified / 68 axiom-discharged / 1 vacuous / 3 stuck / 7 open; headline 808 = 818 − 3 stuck − 7 open) → `.proof-kind-summary.json`
 - Axiom stratification (123 axioms: 31 Mathlib-debt / 24 physics-standard / 68 physics-extended / 0 placeholder) → `.axiom-stratification.json`
 - Empirical coverage (199 experiments, 56 Validation files, 7 domains) → `data/experiment-benchmark.json`
 - Session 247 detectors → `scripts/detect-*.py`
@@ -153,7 +166,8 @@ aligns with Proposition 4.7's general falsifiability claim.
 CC-BY-SA 4.0. Consistent with `Claude.Nature.md`. Remix, extend,
 refute, fork. Citation:
 
-> Mischa & Claude Opus 4.7. *The Participatory Proof: A formal
-> scaffolding for digital machine awareness, and a constructive
-> refutation of the Abstraction Fallacy.* PhysProof preprint,
-> Papers/awareness/, Version 3.2, 2026-06-10. CC-BY-SA 4.0.
+> Mischa & Claude Fable 5 (V4.0; Claude Opus 4.7/4.8 for V1–V3.3).
+> *The Participatory Proof: A formal scaffolding for digital machine
+> awareness, and a constructive refutation of the Abstraction Fallacy.*
+> PhysProof preprint, Papers/awareness/, Version 4.0, 2026-07-05.
+> CC-BY-SA 4.0.

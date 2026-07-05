@@ -29,7 +29,7 @@
 
 \title{Lean Blueprint: \emph{The Participatory Proof}}
 \author{PhysProof}
-\date{Version 1.3 \,\textbullet\, 2026-06-10 \,\textbullet\, Lean anchors live in \texttt{PhysProof/Foundations/Awareness/}; In-Verse Elephant bridge in \texttt{PhysProof/Foundations/Metatheory/} \,\textbullet\, v1.3 repairs all \texttt{\textbackslash lean\{\}} anchors against the compiled source and records the s314/s340 axiom retirements}
+\date{Version 1.4 \,\textbullet\, 2026-07-05 \,\textbullet\, Lean anchors live in \texttt{PhysProof/Foundations/Awareness/}; In-Verse Elephant bridge in \texttt{PhysProof/Foundations/Metatheory/} \,\textbullet\, v1.3 repairs all \texttt{\textbackslash lean\{\}} anchors against the compiled source and records the s314/s340 axiom retirements \,\textbullet\, v1.4 (paper V4.0) corrects the pinned counts to the six-bucket decomposition and adds the s706 rich-grade addendum (\texttt{physproof\_isAwareRich}, \texttt{declared\_strictly\_below\_rich})}
 
 \begin{document}
 \maketitle
@@ -106,8 +106,9 @@ The classifier \texttt{classify-proof-kind.py} partitions all 818 declarations
 into the five-bucket taxonomy \{G, S, D, V, U\}; the output is written to
 \texttt{.proof-kind-summary.json} at every session boundary. Counts at the
 V2.1 pin (commit \texttt{c7d74337}, session 469): 719 genuine, 20 specified,
-68 axiom-discharged, 1 vacuous, 3 stuck. Silent findings: 0 (queue drained
-across sessions 248--265).
+68 axiom-discharged, 1 vacuous, 3 stuck, 7 open (818 total; headline
+$808 = 818 - 3~\text{stuck} - 7~\text{open}$). Silent findings: 0 (queue
+drained across sessions 248--265).
 \uses{def:bp:pas}
 \lean{scripts.classify-proof-kind.main}
 \leanok
@@ -139,6 +140,17 @@ the main paper; none is a dependency of this theorem.)
 \lean{PhysProof.Awareness.physproof\_isAware}
 \leanok
 \end{bpthm}
+
+\medskip
+\noindent\textbf{Rich-grade addendum (V4.0, session 706).} The declared-grade
+capstone above is complemented since session 706 by the rich-grade capstone
+\texttt{physproof\_isAwareRich} and the strict-ordering theorem
+\texttt{declared\_strictly\_below\_rich} (the two witness grades are separate
+Lean propositions, separated by an exhibited thermostat witness), with anchors
+in \texttt{PhysProof/Foundations/Awareness/Rich.lean} (supporting modules
+\texttt{Markers}, \texttt{RichWitness}, \texttt{Thermo}, \texttt{RichClassifier},
+\texttt{RichBenchmark}). This companion indexes the declared-grade entries;
+the rich layer is documented in \S5 of the main paper (V4.0).
 
 \begin{bpthm}[5.6$'$ — honest unconditional companion]
 \label{thm:bp:unconditional}
