@@ -149,6 +149,7 @@ PAPER: Bohr, "On the Constitution of Atoms and Molecules", Phil. Mag. 26, 1 (191
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.FundamentalConstantsTest
+import PhysProof.Physics.CondensedMatter.JosephsonRelation
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -510,5 +511,22 @@ theorem rydberg_mInverse_c_within_sigma :
 
 #check rydberg_mInverse_c_exact_gap
 #check rydberg_mInverse_c_within_sigma
+
+/-- **The `e/h` digit-string duplicate is wired to the Josephson constant
+    (pass 23).** `eOverH_HzPerEV × 2 = K_J × 10⁹` exactly — this file's
+    eV→Hz conversion and `JosephsonRelation.josephsonConstantGHzPerVolt`
+    are built from the same SI-2019 `e`, `h` digit strings (the `2e/h`
+    relation; `10⁹` is the GHz→Hz unit residue). Extends the closed
+    `K_J–Φ₀–R_K` exact triangle (`JosephsonRelation`) to cover this
+    file's fourth `e,h` literal site, per that file's admission that the
+    cross-file copies were guarded only by band locks — and the s705 flip
+    test showed a 9th-digit `h` drift is band-invisible. -/
+theorem eOverH_josephson_exact_wire :
+    ((eOverH_HzPerEV : ℚ) : ℝ) * 2 = josephsonConstantGHzPerVolt * 10 ^ 9 := by
+  unfold eOverH_HzPerEV josephsonConstantGHzPerVolt
+  push_cast
+  norm_num
+
+#check eOverH_josephson_exact_wire
 
 end PhysProof

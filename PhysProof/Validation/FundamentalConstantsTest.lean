@@ -460,7 +460,9 @@ theorem codata2022_long_chain_3_constant_1sigma_witness :
 /-! ### The Rydberg energy, DERIVED from α and the electron mass
 
 The Rydberg scale is the deepest scale in atomic physics. The repo's
-`rydberg_constant` node (m⁻¹) still carries it as a free literal;
+`rydberg_constant` node (m⁻¹) is exactly pinned to the Hz literal since
+pass 23 (`rydberg_mInverse_c_exact_gap`, `SpectralTest` — the 2018→2022
+epoch gap as an exact rational identity);
 `rydbergFrequency` has been bracketed by this section's derived energy through
 the SI-exact `e/h` since pass 22 (`rydbergFrequency_matches_derived`,
 `SpectralTest`). Here
@@ -489,5 +491,42 @@ theorem rydbergEnergy_derived_consistent :
   norm_num
 
 #check @rydbergEnergy_derived_consistent
+
+/-! ### Pass 23: the proton-mass CODATA chain, locked exactly across two files
+
+`proton_electron_mass_ratio` (this file, CODATA 2022) and the
+`electron_mass_mev` / `proton_mass_mev` literals (`ParticleZooTest`, PDG
+2024) encode one constraint of the CODATA joint adjustment in three
+literals across two files — until now with no kernel link. The residual
+`ratio × m_e − m_p` is an exact rational; locking it as an equality makes
+any single-literal drift (a PDG-2026 refresh touching one file but not
+the other, a digit typo) a build break, where every band in both files
+would shrug. -/
+
+/-- **Exact cross-file proton-mass chain residual (pass 23).**
+    `(m_p/m_e) × m_e − m_p = 3789027/10¹⁶` exactly — a `3.8×10⁻¹⁰ MeV`
+    residual (`4×10⁻¹³` relative) between the CODATA-2022 mass ratio and
+    the PDG-2024 MeV literals. Pure rational arithmetic. Flip test: any
+    change to ANY of the three literals breaks this equality. -/
+theorem proton_mass_chain_exact_gap :
+    proton_electron_mass_ratio.value * electron_mass_mev.value
+      - proton_mass_mev.value = 3789027 / 10 ^ 16 := by
+  simp only [proton_electron_mass_ratio, electron_mass_mev, proton_mass_mev]
+  norm_num
+
+/-- **The chain closes within σ** — the exact residual is `0.0013σ` of the
+    proton-mass uncertainty: the three literals are mutually consistent
+    records of the CODATA joint adjustment (the physics claim; the exact
+    form above is the drift lock). -/
+theorem proton_mass_chain_within_sigma :
+    |proton_electron_mass_ratio.value * electron_mass_mev.value
+      - proton_mass_mev.value| < proton_mass_mev.uncertainty := by
+  rw [proton_mass_chain_exact_gap]
+  simp only [proton_mass_mev]
+  rw [abs_lt]
+  constructor <;> norm_num
+
+#check @proton_mass_chain_exact_gap
+#check @proton_mass_chain_within_sigma
 
 end PhysProof

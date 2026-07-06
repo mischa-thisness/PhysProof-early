@@ -195,6 +195,7 @@ PAPER: Josephson, "Possible new effects in superconductive tunnelling", Phys. Le
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.CondensedMatter.BCSGapRatio
 import PhysProof.Physics.CondensedMatter.JosephsonRelation
+import PhysProof.Validation.CondensedMatter.GrapheneQHETest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -458,5 +459,58 @@ theorem von_klitzing_RK_band_matches_derived :
 
 #check josephson_KJ_band_matches_derived
 #check von_klitzing_RK_band_matches_derived
+
+/-! ### Pass 23: shared-literal exact locks (graphene plateaus + floor pins)
+
+Two more members of the hb-419 exact-identity family. The graphene QHE
+plateau literals (`GrapheneQHETest`) are R_K-pinned *by construction* but
+were stored as unlinked digit-string duplicates in a different file; and
+the pass-21 band locks on `R_K`/`K_J` leave the last digit free (a
+`25812.80746` drift passes the band — the SI-exact value is
+`25812.8074593…`, so the literal is the exact 5-decimal floor). -/
+
+/-- **The graphene plateau literals are exact fractions of `R_K`
+    (pass 23).** QHE universality `R_xy = R_K/ν`: the `ν = 2` and
+    `ν = 10` plateau literals satisfy `2×R_xy(2) = 10×R_xy(10) = R_K`
+    EXACTLY (they are digit-string descendants of the same von-Klitzing
+    constant); the `ν = 6` literal is a 6-digit truncation, locked as a
+    band (`|6×R_xy(6) − R_K| < 0.03` — exact `R_K/6 = 4302.134575` vs the
+    stored `4302.13`). **Honest classification:** first two conjuncts
+    exact-rational, third band-only. Flip vector: a provenance cleanup
+    replacing the pinned plateau values with raw 2005 measured values, or
+    an `R_K` digit refactor that misses the graphene copies. -/
+theorem graphene_plateaus_pin_RK :
+    2 * graphene_rxy_nu2.value = von_klitzing_constant_RK_2019.value ∧
+    10 * graphene_rxy_nu10.value = von_klitzing_constant_RK_2019.value ∧
+    |6 * graphene_rxy_nu6.value - von_klitzing_constant_RK_2019.value| < 3 / 100 := by
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [graphene_rxy_nu2, von_klitzing_constant_RK_2019]; norm_num
+  · simp only [graphene_rxy_nu10, von_klitzing_constant_RK_2019]; norm_num
+  · simp only [graphene_rxy_nu6, von_klitzing_constant_RK_2019]
+    rw [abs_lt]
+    constructor <;> norm_num
+
+/-- **The `R_K` Measurement literal is the exact 5-decimal floor of the
+    SI-exact value (pass 23).** `25812.80745 ≤ h/e² < 25812.80745 + 10⁻⁵`
+    — pins the 10th digit that the pass-21 band leaves free (typo-class
+    drift only; `R_K` is SI-frozen). -/
+theorem von_klitzing_RK_literal_is_floor :
+    (von_klitzing_constant_RK_2019.value : ℝ) ≤ vonKlitzingConstantOhm ∧
+    vonKlitzingConstantOhm < (von_klitzing_constant_RK_2019.value : ℝ) + 1 / 10 ^ 5 := by
+  unfold vonKlitzingConstantOhm
+  constructor <;> · simp only [von_klitzing_constant_RK_2019]; push_cast; norm_num
+
+/-- **The `K_J` Measurement literal is the exact 4-decimal floor of the
+    SI-exact value (pass 23).** `483597.8484 ≤ 2e/h [GHz/V] <
+    483597.8484 + 10⁻⁴` — same floor-pin class as `R_K` above. -/
+theorem josephson_KJ_literal_is_floor :
+    (josephson_constant_KJ_2019.value : ℝ) ≤ josephsonConstantGHzPerVolt ∧
+    josephsonConstantGHzPerVolt < (josephson_constant_KJ_2019.value : ℝ) + 1 / 10 ^ 4 := by
+  unfold josephsonConstantGHzPerVolt
+  constructor <;> · simp only [josephson_constant_KJ_2019]; push_cast; norm_num
+
+#check graphene_plateaus_pin_RK
+#check von_klitzing_RK_literal_is_floor
+#check josephson_KJ_literal_is_floor
 
 end PhysProof

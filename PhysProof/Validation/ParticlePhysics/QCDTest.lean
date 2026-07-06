@@ -130,6 +130,7 @@ PAPER: Yang & Mills, "Conservation of Isotopic Spin and Isotopic Gauge Invarianc
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.ParticleZooTest
 import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
@@ -270,6 +271,40 @@ theorem su3_dimension_popper_falsifier (n : ℕ)
   simp only [Set.mem_Ioo]
   push_cast at hmem
   refine ⟨by linarith [hmem.1], by linarith [hmem.2]⟩
+
+/-! ### Pass 23: the two-file proton-mass duplicate, locked exactly
+
+This file's `proton_mass_pdg` (6-decimal MeV) and `ParticleZooTest`'s
+`proton_mass_mev` (8-decimal MeV) are the SAME PDG constant stored twice —
+the suite's only cross-file duplicate of a *measured* (non-SI-frozen)
+constant found by the s708 shared-literal sweep. PDG mass tables DO get
+revised; a PDG-2026 refresh of one file without the other is a realistic
+drift no band catches (this file's only prior constraint was positivity).
+The truncation delta is an exact rational: locked below. -/
+
+/-- **Exact two-file truncation delta (pass 23).** The 8-decimal and
+    6-decimal encodings of the PDG proton mass differ by exactly
+    `1/6250000 MeV = 1.6×10⁻⁷ MeV` — the truncation gap of one constant
+    stored at two precisions in two files. Flip test: any drift in either
+    literal breaks this equality. -/
+theorem proton_mass_pdg_truncation_exact :
+    proton_mass_mev.value - proton_mass_pdg.value = 1 / 6250000 := by
+  simp only [proton_mass_mev, proton_mass_pdg]
+  norm_num
+
+/-- **The duplicate is within joint uncertainty** — the truncation gap is
+    far below the combined σ of the two records (the consistency reading;
+    the exact form above is the drift lock). -/
+theorem proton_mass_pdg_within_sigma :
+    |proton_mass_mev.value - proton_mass_pdg.value| <
+      proton_mass_mev.uncertainty + proton_mass_pdg.uncertainty := by
+  rw [proton_mass_pdg_truncation_exact]
+  simp only [proton_mass_mev, proton_mass_pdg]
+  rw [abs_lt]
+  constructor <;> norm_num
+
+#check @proton_mass_pdg_truncation_exact
+#check @proton_mass_pdg_within_sigma
 
 end PhysProof
 
