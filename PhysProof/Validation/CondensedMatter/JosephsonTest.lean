@@ -313,6 +313,32 @@ theorem josephson_constant_matches_derived :
   rw [Set.mem_Icc] at h ⊢
   exact ⟨by linarith [h.1], by linarith [h.2]⟩
 
+/-- **Exact-identity lock (pass 25): the SI-2019 Measurement literal encloses the
+    DERIVED Josephson constant.** The derived `josephsonConstantGHzPerVolt = 2e/h`
+    (exact rational on SI-2019 `e`, `h`) lies inside the band
+    `[josephson_si_2019.value − uncertainty, value + uncertainty]` built from the
+    Measurement's OWN fields (value `483597.848`, uncertainty `0.001`), not from
+    hand-typed literals. Where `josephson_constant_matches_derived` pins the band
+    to the fixed literals `[483597.847, 483597.849]`, this lock ties the derived
+    constant directly to the `josephson_si_2019` Measurement: any drift of that
+    Measurement's `value` — or deflation of its `uncertainty` to a band excluding
+    the exact `483597.84842…` — breaks the lock. The hb-419 shared-literal class:
+    the derived AC-metrology constant and the encoded SI-2019 datum are provably
+    the same number to the encoded precision.
+
+    **Honest scope:** exact arithmetic on SI-*defined* `e`, `h`; the lock is
+    one-sided on `uncertainty` (fatal to `value` drift and to uncertainty
+    deflation, silent under uncertainty inflation). -/
+theorem josephson_si_literal_encloses_derived :
+    josephsonConstantGHzPerVolt ∈
+      Set.Icc ((josephson_si_2019.value : ℝ) - josephson_si_2019.uncertainty)
+              ((josephson_si_2019.value : ℝ) + josephson_si_2019.uncertainty) := by
+  have h := josephsonConstantGHzPerVolt_mem_band
+  rw [Set.mem_Icc] at h ⊢
+  constructor
+  · simp only [josephson_si_2019]; push_cast; linarith [h.1]
+  · simp only [josephson_si_2019]; push_cast; linarith [h.2]
+
 /-! ## Flux quantum agrees with theoretical h/(2e) -/
 
 /-- The Deaver-Fairbank 1961 flux-quantum measurement interval
@@ -469,6 +495,7 @@ theorem josephsonCgpmTest_consistent :
 #check shapiro_step_matches_ac_relation
 #check shapiro_step_matches_derived
 #check josephson_constant_matches_derived
+#check josephson_si_literal_encloses_derived
 #check josephson_excludes_zero
 #check zero_tunneling_falsified
 #check josephson_cgpm_disjoint_from_classical
