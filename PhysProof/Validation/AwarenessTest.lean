@@ -424,6 +424,33 @@ theorem awarenessA2Test_consistent :
   rw [Measurement.consistentWith_Icc_iff]
   refine ⟨?_, ?_⟩ <;> simp [awareness_A2_temperature] <;> norm_num
 
+/-- **The A2 measurement also lands in the paper's *open* bound (0, 500] K (pass 25).**
+    The ratchet-visible `theoreticalBound` for `AwarenessA2Test` is the closed
+    surrogate `Set.Icc 1 500` (kept unchanged so `scripts/check-bound-widening.py`
+    continues to track the A2 bound — that gate parses `Set.Icc` only). This
+    companion certifies the docstring / Participatory-Proof §4.2 claim directly:
+    the substrate-temperature interval sits inside the *open-below* bound
+    `Set.Ioc 0 500`, i.e. strictly above the unphysical `T = 0`
+    (Landauer-nonvacuity) — WITHOUT widening or hiding the tracked Icc bound.
+
+    **Why a companion rather than a bound-swap (fleet RESTATE):** replacing the
+    instance's `Set.Icc 1 500` with `Set.Ioc 0 500` would be a net honesty LOSS —
+    it widens the falsifier by `(0,1)` K, removes A2 from the `Set.Icc`-only
+    ratchet, and contradicts the published paper module (which documents the
+    closed `1 K` surrogate). This additive form gets the open-bound witness with
+    none of those costs.
+
+    **Honest scope:** DERIVED — the strict lower `0 < value − uncertainty` is a
+    kernel fact about the recorded substrate temperature. The `(0, 500]` band
+    itself is the ASSERTED paper bound; the temperature stays a declared
+    ambient-lab input, not a physics derivation. -/
+theorem awarenessA2Test_consistent_paper_bound :
+    awareness_A2_temperature.consistentWith (Set.Ioc 0 500) := by
+  show awareness_A2_temperature.interval ⊆ Set.Ioc 0 500
+  rw [Measurement.interval,
+      Set.Icc_subset_Ioc_iff awareness_A2_temperature.interval_nonempty]
+  refine ⟨?_, ?_⟩ <;> simp [awareness_A2_temperature] <;> norm_num
+
 theorem awarenessA3Test_consistent :
     TestablePrediction.isConsistent (alpha := AwarenessA3Test) := by
   change awareness_A3_classifier_buckets.consistentWith (Set.Icc 1 5)
@@ -435,6 +462,38 @@ theorem awarenessA4Test_consistent :
   change awareness_A4_error_budget.consistentWith (Set.Icc 0 10)
   rw [Measurement.consistentWith_Icc_iff]
   refine ⟨?_, ?_⟩ <;> simp [awareness_A4_error_budget] <;> norm_num
+
+/-- **The A3 band's upper endpoint IS the Lean taxonomy cardinality (pass 25).**
+    The `AwarenessA3Test` theoretical band is `Set.Icc 1 5` (above); its upper
+    endpoint `5` is not a free-floating literal but the number of constructors of
+    `Awareness.ProofKind` (genuine / specified / axiomDischarged / vacuous /
+    unclassified). This two-conjunct lock ties the two together — conjunct 1
+    DERIVES the taxonomy cardinality; conjunct 2 anchors the actual A3 instance
+    band by `rfl` (so editing either the inductive or the band breaks it; the bare
+    `ncard = 5` alone would be decorative as a "band lock", the fleet's RESTATE).
+
+    - **DERIVED:** `(Set.univ : Set ProofKind).ncard = 5` — from the inductive via
+      a proof-local `Fintype` instance, `Set.ncard_univ`, `Nat.card_eq_fintype_card`.
+    - **CITED:** the paper §4.3 five-bucket honest-count taxonomy this mirrors.
+    - **OUT OF SCOPE (extra-Lean):** the external `classify-proof-kind.py` pipeline
+      and the paper's six-bucket *count* decomposition — the V4.0 erratum's 6th
+      `open` bucket is a count category, NOT a `ProofKind` constructor, so it does
+      not appear here. -/
+theorem awareness_A3_band_matches_taxonomy :
+    (Set.univ : Set Awareness.ProofKind).ncard = 5 ∧
+    TestablePrediction.theoreticalBound (alpha := AwarenessA3Test) = Set.Icc 1 5 := by
+  refine ⟨?_, rfl⟩
+  have huniv : (Set.univ : Set Awareness.ProofKind) =
+      {Awareness.ProofKind.genuine, Awareness.ProofKind.specified,
+       Awareness.ProofKind.axiomDischarged, Awareness.ProofKind.vacuous,
+       Awareness.ProofKind.unclassified} := by
+    ext k; cases k <;> simp
+  rw [huniv,
+      Set.ncard_insert_of_notMem (by simp),
+      Set.ncard_insert_of_notMem (by simp),
+      Set.ncard_insert_of_notMem (by simp),
+      Set.ncard_insert_of_notMem (by simp),
+      Set.ncard_singleton]
 
 /-! ## Connection to the capstone -/
 
@@ -466,6 +525,8 @@ theorem awareness_witness_remains_isAware :
 #check awarenessA2Test_consistent
 #check awarenessA3Test_consistent
 #check awarenessA4Test_consistent
+#check awarenessA2Test_consistent_paper_bound
+#check awareness_A3_band_matches_taxonomy
 #check awareness_witness_remains_isAware
 
 /-! ## Long-chain reasoning: all four AWARENESS conditions hold at 1σ worst corner -/
