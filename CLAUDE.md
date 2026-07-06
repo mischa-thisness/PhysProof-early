@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-05T20:23:00-06:00 -->
+<!-- Last updated: 2026-07-06T15:43:39-06:00 -->
 
 ## Current Project State
 
@@ -349,15 +349,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       708 sessions
+       709 sessions
 
 ### Next Priority
-1. **The queue is EMPTY — do not invent a pass 24 from it.** Either re-run the
-   full-suite recon fresh (the s702 lesson: dry-pool labels go stale) or
-   commit to the multi-session builds: Casimir mode-sum (K-tier), ML
-   mean-energy QSL, BCS n=16 γ-enclosure, or **cloning optimality**
-   (symmetric-subspace) — which now has its substrate (`BuzekHillery.lean`)
-   and is the natural continuation of this session's centerpiece.
-2. **The admission-tagging lint wiring** waits on `prop-2026-07-05-003`
-   (L2-gated, open). When approved, it is a one-line `INTEGRITY_CHECKS` add.
+- **Pass 25 from the banked queue** (verify done-status against the tree first).
+  Top: `gw250114_area_increase_1sigma` (90), `josephson_si_literal_encloses_derived`
+  (88), the untheoremed `m87_bh_mass` YAML row (88), `hubbleShoesTest` missing
+  instance (88), BBN He-4 encode + 2σ (86), Nelson-Kosterlitz jump (85 —
+  **tighten the band** per the verifier's defeat vector), de Sitter T=H/2π (82),
+  Moore-Read e/4 (70).
+- **OR continue the cloning-optimality build** — the CPTP/Choi layer, the
+  optimality theorem's prerequisite.
 - …(truncated — see latest journal)

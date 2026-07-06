@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-05T20:22:21.308679",
+  "generated": "2026-07-06T15:42:58.908154",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -36491,7 +36491,7 @@
     },
     "PhysProof/Physics/Quantum/BuzekHillery.lean::bhOutput": {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
-      "line": 125,
+      "line": 129,
       "name": "bhOutput",
       "kind": "def",
       "signature": "noncomputable def bhOutput (\u03b1 \u03b2 : \u2102) : Fin 2 \u2192 Fin 2 \u2192 Fin 2 \u2192 \u2102 := ![![![2 * \u03b1, 0], ![\u03b2, \u03b1]], ![![\u03b2, \u03b1], ![0, 2 * \u03b2]]] /",
@@ -36499,7 +36499,7 @@
     },
     "PhysProof/Physics/Quantum/BuzekHillery.lean::cloneA": {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
-      "line": 131,
+      "line": 135,
       "name": "cloneA",
       "kind": "def",
       "signature": "noncomputable def cloneA (\u03b1 \u03b2 : \u2102) : Matrix (Fin 2) (Fin 2) \u2102 := Matrix.of fun i j => (1 / 6 : \u2102) * \u2211 b : Fin 2, \u2211 m : Fin 2, bhOutput \u03b1 \u03b2 i b m * (starRingEnd \u2102) (bhOutput \u03b1 \u03b2 j b m) /",
@@ -36507,7 +36507,7 @@
     },
     "PhysProof/Physics/Quantum/BuzekHillery.lean::cloneB": {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
-      "line": 137,
+      "line": 141,
       "name": "cloneB",
       "kind": "def",
       "signature": "noncomputable def cloneB (\u03b1 \u03b2 : \u2102) : Matrix (Fin 2) (Fin 2) \u2102 := Matrix.of fun i j => (1 / 6 : \u2102) * \u2211 a : Fin 2, \u2211 m : Fin 2, bhOutput \u03b1 \u03b2 a i m * (starRingEnd \u2102) (bhOutput \u03b1 \u03b2 a j m) /",
@@ -36515,7 +36515,7 @@
     },
     "PhysProof/Physics/Quantum/BuzekHillery.lean::inputProjector": {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
-      "line": 143,
+      "line": 147,
       "name": "inputProjector",
       "kind": "def",
       "signature": "noncomputable def inputProjector (\u03b1 \u03b2 : \u2102) : Matrix (Fin 2) (Fin 2) \u2102 := Matrix.of fun i j => ![\u03b1, \u03b2] i * (starRingEnd \u2102) (![\u03b1, \u03b2] j) /-! ## Entry sanity probes (Core Principle 6) -/ example (\u03b1 \u03b2 : \u2102) : bhOutput \u03b1 \u03b2 0 0 0 = 2 * \u03b1",
@@ -36523,7 +36523,7 @@
     },
     "PhysProof/Physics/Quantum/BuzekHillery.lean::unit_input_bridge": {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
-      "line": 157,
+      "line": 161,
       "name": "unit_input_bridge",
       "kind": "theorem",
       "signature": "theorem unit_input_bridge {\u03b1 \u03b2 : \u2102} (h : Complex.normSq \u03b1 + Complex.normSq \u03b2 = 1) : \u03b1 * (starRingEnd \u2102) \u03b1 + \u03b2 * (starRingEnd \u2102) \u03b2 = 1",
@@ -36531,7 +36531,7 @@
     },
     "PhysProof/Physics/Quantum/BuzekHillery.lean::cloneA_eq": {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
-      "line": 169,
+      "line": 173,
       "name": "cloneA_eq",
       "kind": "theorem",
       "signature": "theorem cloneA_eq {\u03b1 \u03b2 : \u2102} (h : Complex.normSq \u03b1 + Complex.normSq \u03b2 = 1) : cloneA \u03b1 \u03b2 = (2 / 3 : \u2102) \u2022 inputProjector \u03b1 \u03b2 + (1 / 6 : \u2102) \u2022 1",
@@ -36539,7 +36539,7 @@
     },
     "PhysProof/Physics/Quantum/BuzekHillery.lean::cloneB_eq": {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
-      "line": 182,
+      "line": 186,
       "name": "cloneB_eq",
       "kind": "theorem",
       "signature": "theorem cloneB_eq {\u03b1 \u03b2 : \u2102} (h : Complex.normSq \u03b1 + Complex.normSq \u03b2 = 1) : cloneB \u03b1 \u03b2 = (2 / 3 : \u2102) \u2022 inputProjector \u03b1 \u03b2 + (1 / 6 : \u2102) \u2022 1",
@@ -36547,7 +36547,7 @@
     },
     "PhysProof/Physics/Quantum/BuzekHillery.lean::cloneA_eq_cloneB": {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
-      "line": 195,
+      "line": 199,
       "name": "cloneA_eq_cloneB",
       "kind": "theorem",
       "signature": "theorem cloneA_eq_cloneB (\u03b1 \u03b2 : \u2102) : cloneA \u03b1 \u03b2 = cloneB \u03b1 \u03b2 := by ext i j fin_cases i <;> fin_cases j <;> simp [cloneA, cloneB, bhOutput, Fin.sum_univ_two, Complex.conj_ofNat] <;> ring /-! ## Fidelity: exactly 5/6, for every input -/ /",
@@ -36555,7 +36555,7 @@
     },
     "PhysProof/Physics/Quantum/BuzekHillery.lean::fidelityA_polynomial": {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
-      "line": 207,
+      "line": 211,
       "name": "fidelityA_polynomial",
       "kind": "theorem",
       "signature": "theorem fidelityA_polynomial (\u03b1 \u03b2 : \u2102) : (\u2211 i : Fin 2, \u2211 j : Fin 2, (starRingEnd \u2102) (![\u03b1, \u03b2] i) * cloneA \u03b1 \u03b2 i j * ![\u03b1, \u03b2] j) = (5 / 6 : \u2102) * (\u03b1 * (starRingEnd \u2102) \u03b1 + \u03b2 * (starRingEnd \u2102) \u03b2) ^ 2",
@@ -36563,7 +36563,7 @@
     },
     "PhysProof/Physics/Quantum/BuzekHillery.lean::cloneA_fidelity": {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
-      "line": 219,
+      "line": 223,
       "name": "cloneA_fidelity",
       "kind": "theorem",
       "signature": "theorem cloneA_fidelity {\u03b1 \u03b2 : \u2102} (h : Complex.normSq \u03b1 + Complex.normSq \u03b2 = 1) : (\u2211 i : Fin 2, \u2211 j : Fin 2, (starRingEnd \u2102) (![\u03b1, \u03b2] i) * cloneA \u03b1 \u03b2 i j * ![\u03b1, \u03b2] j) = 5 / 6",
@@ -36571,7 +36571,7 @@
     },
     "PhysProof/Physics/Quantum/BuzekHillery.lean::cloneB_fidelity": {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
-      "line": 228,
+      "line": 232,
       "name": "cloneB_fidelity",
       "kind": "theorem",
       "signature": "theorem cloneB_fidelity {\u03b1 \u03b2 : \u2102} (h : Complex.normSq \u03b1 + Complex.normSq \u03b2 = 1) : (\u2211 i : Fin 2, \u2211 j : Fin 2, (starRingEnd \u2102) (![\u03b1, \u03b2] i) * cloneB \u03b1 \u03b2 i j * ![\u03b1, \u03b2] j) = 5 / 6",
@@ -36579,7 +36579,7 @@
     },
     "PhysProof/Physics/Quantum/BuzekHillery.lean::bhOutput_inner_map": {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
-      "line": 244,
+      "line": 248,
       "name": "bhOutput_inner_map",
       "kind": "theorem",
       "signature": "theorem bhOutput_inner_map (\u03b1 \u03b2 \u03b1' \u03b2' : \u2102) : (\u2211 a : Fin 2, \u2211 b : Fin 2, \u2211 m : Fin 2, (starRingEnd \u2102) (bhOutput \u03b1 \u03b2 a b m) * bhOutput \u03b1' \u03b2' a b m) = 6 * ((starRingEnd \u2102) \u03b1 * \u03b1' + (starRingEnd \u2102) \u03b2 * \u03b2')",
@@ -36587,7 +36587,7 @@
     },
     "PhysProof/Physics/Quantum/BuzekHillery.lean::bhOutput_norm": {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
-      "line": 254,
+      "line": 258,
       "name": "bhOutput_norm",
       "kind": "theorem",
       "signature": "theorem bhOutput_norm {\u03b1 \u03b2 : \u2102} (h : Complex.normSq \u03b1 + Complex.normSq \u03b2 = 1) : (\u2211 a : Fin 2, \u2211 b : Fin 2, \u2211 m : Fin 2, (starRingEnd \u2102) (bhOutput \u03b1 \u03b2 a b m) * bhOutput \u03b1 \u03b2 a b m) = 6",
@@ -36595,7 +36595,7 @@
     },
     "PhysProof/Physics/Quantum/BuzekHillery.lean::cloneA_trace": {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
-      "line": 265,
+      "line": 269,
       "name": "cloneA_trace",
       "kind": "theorem",
       "signature": "theorem cloneA_trace {\u03b1 \u03b2 : \u2102} (h : Complex.normSq \u03b1 + Complex.normSq \u03b2 = 1) : (cloneA \u03b1 \u03b2).trace = 1",
@@ -36603,11 +36603,203 @@
     },
     "PhysProof/Physics/Quantum/BuzekHillery.lean::cloneA_isHermitian": {
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
-      "line": 277,
+      "line": 281,
       "name": "cloneA_isHermitian",
       "kind": "theorem",
       "signature": "theorem cloneA_isHermitian (\u03b1 \u03b2 : \u2102) : (cloneA \u03b1 \u03b2).IsHermitian := by rw [Matrix.IsHermitian] ext i j fin_cases i <;> fin_cases j <;> simp [Matrix.conjTranspose_apply, cloneA, bhOutput, Fin.sum_univ_two, Complex.conj_ofNat, mul_comm] <;> ring /-! ## Type checks -/",
       "hash": "1cc8c0296beae5bd"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::swapOp": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 110,
+      "name": "swapOp",
+      "kind": "def",
+      "signature": "def swapOp : Matrix (Fin 2 \u00d7 Fin 2) (Fin 2 \u00d7 Fin 2) \u2102 := Matrix.of fun p q => if p.1 = q.2 \u2227 p.2 = q.1 then 1 else 0 /",
+      "hash": "0603865b80c10c6e"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::symProj": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 115,
+      "name": "symProj",
+      "kind": "def",
+      "signature": "noncomputable def symProj : Matrix (Fin 2 \u00d7 Fin 2) (Fin 2 \u00d7 Fin 2) \u2102 := (1 / 2 : \u2102) \u2022 (1 + swapOp) /",
+      "hash": "b5525ac59eeaf237"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::antiProj": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 120,
+      "name": "antiProj",
+      "kind": "def",
+      "signature": "noncomputable def antiProj : Matrix (Fin 2 \u00d7 Fin 2) (Fin 2 \u00d7 Fin 2) \u2102 := (1 / 2 : \u2102) \u2022 (1 - swapOp) /-! ## Entry sanity probes (Core Principle 6) -/ example : swapOp ((0 : Fin 2), (1 : Fin 2)) ((1 : Fin 2), (0 : Fin 2)) = 1",
+      "hash": "6e5ff2dfec1df6c7"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::swapOp_mul_self": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 135,
+      "name": "swapOp_mul_self",
+      "kind": "theorem",
+      "signature": "theorem swapOp_mul_self : swapOp * swapOp = 1 := by ext \u27e8i, j\u27e9 \u27e8k, l\u27e9 fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> simp [swapOp, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two] /",
+      "hash": "c7cb148887b44530"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::swapOp_isHermitian": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 142,
+      "name": "swapOp_isHermitian",
+      "kind": "theorem",
+      "signature": "theorem swapOp_isHermitian : swapOp.IsHermitian := by rw [Matrix.IsHermitian] ext \u27e8i, j\u27e9 \u27e8k, l\u27e9 fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> simp [swapOp, Matrix.conjTranspose_apply] /",
+      "hash": "d39d6eda10344a6c"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::swapOp_trace": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 151,
+      "name": "swapOp_trace",
+      "kind": "theorem",
+      "signature": "theorem swapOp_trace : swapOp.trace = 2 := by rw [Matrix.trace, Fintype.sum_prod_type] norm_num [Matrix.diag_apply, swapOp, Fin.sum_univ_two, -Finset.sum_boole] /-! ## The projector algebra -/ /",
+      "hash": "20a47d9ed60c28f3"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::symProj_add_antiProj": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 159,
+      "name": "symProj_add_antiProj",
+      "kind": "theorem",
+      "signature": "theorem symProj_add_antiProj : symProj + antiProj = 1 := by ext \u27e8i, j\u27e9 \u27e8k, l\u27e9 fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> simp [symProj, antiProj, swapOp] <;> norm_num /",
+      "hash": "8e14014285cbdea4"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::symProj_idempotent": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 166,
+      "name": "symProj_idempotent",
+      "kind": "theorem",
+      "signature": "theorem symProj_idempotent : symProj * symProj = symProj := by ext \u27e8i, j\u27e9 \u27e8k, l\u27e9 fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> simp [symProj, swapOp, Matrix.mul_apply, Matrix.one_apply, Fintype.sum_prod_type, Fin.sum_univ_two] <;> norm_num /",
+      "hash": "124e5217cf700dd5"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::antiProj_idempotent": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 174,
+      "name": "antiProj_idempotent",
+      "kind": "theorem",
+      "signature": "theorem antiProj_idempotent : antiProj * antiProj = antiProj := by ext \u27e8i, j\u27e9 \u27e8k, l\u27e9 fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> simp [antiProj, swapOp, Matrix.mul_apply, Matrix.one_apply, Fintype.sum_prod_type, Fin.sum_univ_two] <;> norm_num /",
+      "hash": "01c45846e9cef413"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::symProj_mul_antiProj": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 182,
+      "name": "symProj_mul_antiProj",
+      "kind": "theorem",
+      "signature": "theorem symProj_mul_antiProj : symProj * antiProj = 0 := by ext \u27e8i, j\u27e9 \u27e8k, l\u27e9 fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> simp [symProj, antiProj, swapOp, Matrix.mul_apply, Matrix.one_apply, Fintype.sum_prod_type, Fin.sum_univ_two] /",
+      "hash": "91d14980fe35d19f"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::symProj_isHermitian": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 190,
+      "name": "symProj_isHermitian",
+      "kind": "theorem",
+      "signature": "theorem symProj_isHermitian : symProj.IsHermitian := by rw [Matrix.IsHermitian] ext \u27e8i, j\u27e9 \u27e8k, l\u27e9 fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> simp [symProj, swapOp, Matrix.conjTranspose_apply] <;> norm_num /",
+      "hash": "883f07b4294c2bfd"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::symProj_trace": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 199,
+      "name": "symProj_trace",
+      "kind": "theorem",
+      "signature": "theorem symProj_trace : symProj.trace = 3 := by unfold symProj rw [Matrix.trace_smul, Matrix.trace_add, Matrix.trace_one, swapOp_trace] norm_num /",
+      "hash": "1abde2fd1f714c1e"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::antiProj_trace": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 206,
+      "name": "antiProj_trace",
+      "kind": "theorem",
+      "signature": "theorem antiProj_trace : antiProj.trace = 1 := by unfold antiProj rw [Matrix.trace_smul, Matrix.trace_sub, Matrix.trace_one, swapOp_trace] norm_num /-! ## The Bu\u017eek-Hillery two-clone joint state -/ /",
+      "hash": "f0b0127fc033790b"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::cloneAB": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 219,
+      "name": "cloneAB",
+      "kind": "def",
+      "signature": "noncomputable def cloneAB (\u03b1 \u03b2 : \u2102) : Matrix (Fin 2 \u00d7 Fin 2) (Fin 2 \u00d7 Fin 2) \u2102",
+      "hash": "3bede8424fc6cf7c"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::bhOutput_clone_symm": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 227,
+      "name": "bhOutput_clone_symm",
+      "kind": "theorem",
+      "signature": "theorem bhOutput_clone_symm (\u03b1 \u03b2 : \u2102) (i j m : Fin 2) : bhOutput \u03b1 \u03b2 i j m = bhOutput \u03b1 \u03b2 j i m",
+      "hash": "aa7e18263ff2563f"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::swapOp_mul_cloneAB": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 235,
+      "name": "swapOp_mul_cloneAB",
+      "kind": "theorem",
+      "signature": "theorem swapOp_mul_cloneAB (\u03b1 \u03b2 : \u2102) : swapOp * cloneAB \u03b1 \u03b2 = cloneAB \u03b1 \u03b2 := by ext \u27e8i, j\u27e9 \u27e8k, l\u27e9 simp only [Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two, swapOp, cloneAB, Matrix.of_apply] fin_cases i <;> fin_cases j <;> simp [bhOutput_clone_symm \u03b1 \u03b2] /",
+      "hash": "359de9a65fe3ee69"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::cloneAB_mul_swapOp": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 243,
+      "name": "cloneAB_mul_swapOp",
+      "kind": "theorem",
+      "signature": "theorem cloneAB_mul_swapOp (\u03b1 \u03b2 : \u2102) : cloneAB \u03b1 \u03b2 * swapOp = cloneAB \u03b1 \u03b2 := by ext \u27e8i, j\u27e9 \u27e8k, l\u27e9 simp only [Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two, swapOp, cloneAB, Matrix.of_apply] fin_cases k <;> fin_cases l <;> simp [bhOutput_clone_symm \u03b1 \u03b2] /",
+      "hash": "4a74f4b5b3a3c15a"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::symProj_mul_cloneAB": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 253,
+      "name": "symProj_mul_cloneAB",
+      "kind": "theorem",
+      "signature": "theorem symProj_mul_cloneAB (\u03b1 \u03b2 : \u2102) : symProj * cloneAB \u03b1 \u03b2 = cloneAB \u03b1 \u03b2 := by unfold symProj rw [Matrix.smul_mul, add_mul, one_mul, swapOp_mul_cloneAB] rw [show cloneAB \u03b1 \u03b2 + cloneAB \u03b1 \u03b2 = (2 : \u2102) \u2022 cloneAB \u03b1 \u03b2 from (two_smul \u2102 _).symm] rw [smul_smul] norm_num /",
+      "hash": "8a52a58ea66c35a7"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::cloneAB_mul_symProj": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 262,
+      "name": "cloneAB_mul_symProj",
+      "kind": "theorem",
+      "signature": "theorem cloneAB_mul_symProj (\u03b1 \u03b2 : \u2102) : cloneAB \u03b1 \u03b2 * symProj = cloneAB \u03b1 \u03b2 := by unfold symProj rw [Matrix.mul_smul, mul_add, mul_one, cloneAB_mul_swapOp] rw [show cloneAB \u03b1 \u03b2 + cloneAB \u03b1 \u03b2 = (2 : \u2102) \u2022 cloneAB \u03b1 \u03b2 from (two_smul \u2102 _).symm] rw [smul_smul] norm_num /",
+      "hash": "750cd780446c0f8d"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::antiProj_mul_cloneAB": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 272,
+      "name": "antiProj_mul_cloneAB",
+      "kind": "theorem",
+      "signature": "theorem antiProj_mul_cloneAB (\u03b1 \u03b2 : \u2102) : antiProj * cloneAB \u03b1 \u03b2 = 0 := by unfold antiProj rw [Matrix.smul_mul, sub_mul, one_mul, swapOp_mul_cloneAB, sub_self, smul_zero] /-! ## Marginal consistency with the achievability module -/ /",
+      "hash": "35ba045609813e8c"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::cloneAB_marginal_fst": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 282,
+      "name": "cloneAB_marginal_fst",
+      "kind": "theorem",
+      "signature": "theorem cloneAB_marginal_fst (\u03b1 \u03b2 : \u2102) (i k : Fin 2) : \u2211 b : Fin 2, cloneAB \u03b1 \u03b2 (i, b) (k, b) = cloneA \u03b1 \u03b2 i k",
+      "hash": "43806d6752c20ea5"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::cloneAB_marginal_snd": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 289,
+      "name": "cloneAB_marginal_snd",
+      "kind": "theorem",
+      "signature": "theorem cloneAB_marginal_snd (\u03b1 \u03b2 : \u2102) (j l : Fin 2) : \u2211 a : Fin 2, cloneAB \u03b1 \u03b2 (a, j) (a, l) = cloneB \u03b1 \u03b2 j l",
+      "hash": "05b46fc9ac3ba6ca"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::cloneAB_trace": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 297,
+      "name": "cloneAB_trace",
+      "kind": "theorem",
+      "signature": "theorem cloneAB_trace {\u03b1 \u03b2 : \u2102} (h : Complex.normSq \u03b1 + Complex.normSq \u03b2 = 1) : (cloneAB \u03b1 \u03b2).trace = 1",
+      "hash": "b64cd6e4d8ea0e7e"
+    },
+    "PhysProof/Physics/Quantum/CloningOptimality.lean::cloneAB_isHermitian": {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "line": 307,
+      "name": "cloneAB_isHermitian",
+      "kind": "theorem",
+      "signature": "theorem cloneAB_isHermitian (\u03b1 \u03b2 : \u2102) : (cloneAB \u03b1 \u03b2).IsHermitian := by rw [Matrix.IsHermitian] ext \u27e8i, j\u27e9 \u27e8k, l\u27e9 fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> simp [Matrix.conjTranspose_apply, cloneAB, bhOutput, Fin.sum_univ_two, Complex.conj_ofNat, mul_comm] /-! ## Type checks -/",
+      "hash": "4353786e04c6a73d"
     },
     "PhysProof/Physics/Quantum/HarmonicOscillator.lean::HO_Hilbert": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
@@ -42019,7 +42211,7 @@
     },
     "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::casimir_force_lamoreaux": {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 167,
+      "line": 168,
       "name": "casimir_force_lamoreaux",
       "kind": "def",
       "signature": "def casimir_force_lamoreaux : Measurement where experimentName",
@@ -42027,7 +42219,7 @@
     },
     "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::casimir_force_decca": {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 181,
+      "line": 182,
       "name": "casimir_force_decca",
       "kind": "def",
       "signature": "def casimir_force_decca : Measurement where experimentName",
@@ -42035,7 +42227,7 @@
     },
     "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::qhe_resistance": {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 198,
+      "line": 199,
       "name": "qhe_resistance",
       "kind": "def",
       "signature": "def qhe_resistance : Measurement where experimentName",
@@ -42043,7 +42235,7 @@
     },
     "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::qhe_alpha_inverse": {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 211,
+      "line": 212,
       "name": "qhe_alpha_inverse",
       "kind": "def",
       "signature": "def qhe_alpha_inverse : Measurement where experimentName",
@@ -42051,7 +42243,7 @@
     },
     "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::casimir_matches_qft": {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 224,
+      "line": 225,
       "name": "casimir_matches_qft",
       "kind": "theorem",
       "signature": "theorem casimir_matches_qft : casimir_force_decca.consistentWith (Set.Icc (99/100) (101/100))",
@@ -42059,7 +42251,7 @@
     },
     "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::qhe_exactly_quantized": {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 231,
+      "line": 232,
       "name": "qhe_exactly_quantized",
       "kind": "theorem",
       "signature": "theorem qhe_exactly_quantized : (qhe_resistance.value : \u211d) = 1",
@@ -42067,7 +42259,7 @@
     },
     "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::decca_more_precise": {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 236,
+      "line": 237,
       "name": "decca_more_precise",
       "kind": "theorem",
       "signature": "theorem decca_more_precise : (casimir_force_decca.uncertainty : \u211d) < casimir_force_lamoreaux.uncertainty",
@@ -42075,7 +42267,7 @@
     },
     "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::casimirEffectTest_consistent": {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 249,
+      "line": 250,
       "name": "casimirEffectTest_consistent",
       "kind": "theorem",
       "signature": "theorem casimirEffectTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -42083,15 +42275,31 @@
     },
     "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::qheTest_consistent": {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 263,
+      "line": 264,
       "name": "qheTest_consistent",
       "kind": "theorem",
       "signature": "theorem qheTest_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "f49793d7af6c73d6"
     },
+    "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::qhe_alpha_shares_codata2018_literal": {
+      "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+      "line": 296,
+      "name": "qhe_alpha_shares_codata2018_literal",
+      "kind": "theorem",
+      "signature": "theorem qhe_alpha_shares_codata2018_literal : qhe_alpha_inverse.value = alpha_inverse_codata2018.value \u2227 qhe_alpha_inverse.uncertainty = alpha_inverse_codata2018.uncertainty",
+      "hash": "272987075d9e1051"
+    },
+    "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::morel_value_outside_qhe_alpha_band": {
+      "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+      "line": 315,
+      "name": "morel_value_outside_qhe_alpha_band",
+      "kind": "theorem",
+      "signature": "theorem morel_value_outside_qhe_alpha_band : (137035999206 / 1000000000 : \u211d) \u2209 Set.Icc ((qhe_alpha_inverse.value : \u211d) - qhe_alpha_inverse.uncertainty) ((qhe_alpha_inverse.value : \u211d) + qhe_alpha_inverse.uncertainty)",
+      "hash": "c688289f9818b835"
+    },
     "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::casimir_qhe_long_chain_precision_progression": {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 298,
+      "line": 353,
       "name": "casimir_qhe_long_chain_precision_progression",
       "kind": "theorem",
       "signature": "theorem casimir_qhe_long_chain_precision_progression : casimir_force_decca.consistentWith (Set.Icc (99/100 : \u211d) (101/100)) \u2227 (qhe_resistance.value : \u211d) = 1 \u2227 (casimir_force_decca.uncertainty : \u211d) < (casimir_force_lamoreaux.uncertainty : \u211d)",
@@ -43283,7 +43491,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::eht_m87_2019_ring_diameter_uas": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 226,
+      "line": 227,
       "name": "eht_m87_2019_ring_diameter_uas",
       "kind": "def",
       "signature": "def eht_m87_2019_ring_diameter_uas : Measurement where experimentName",
@@ -43291,7 +43499,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::eht_sgr_a_2022_ring_diameter_uas": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 241,
+      "line": 242,
       "name": "eht_sgr_a_2022_ring_diameter_uas",
       "kind": "def",
       "signature": "def eht_sgr_a_2022_ring_diameter_uas : Measurement where experimentName",
@@ -43299,7 +43507,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::kerr_shadow_diameter_coefficient": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 257,
+      "line": 258,
       "name": "kerr_shadow_diameter_coefficient",
       "kind": "def",
       "signature": "def kerr_shadow_diameter_coefficient : Measurement where experimentName",
@@ -43307,7 +43515,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::eht_m87_2019_ring_diameter_uas_value": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 270,
+      "line": 271,
       "name": "eht_m87_2019_ring_diameter_uas_value",
       "kind": "theorem",
       "signature": "theorem eht_m87_2019_ring_diameter_uas_value : (eht_m87_2019_ring_diameter_uas.value : \u211d) = 42",
@@ -43315,7 +43523,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::eht_sgr_a_2022_ring_diameter_uas_value": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 275,
+      "line": 276,
       "name": "eht_sgr_a_2022_ring_diameter_uas_value",
       "kind": "theorem",
       "signature": "theorem eht_sgr_a_2022_ring_diameter_uas_value : (eht_sgr_a_2022_ring_diameter_uas.value : \u211d) = 518 / 10",
@@ -43323,7 +43531,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::kerr_shadow_diameter_coefficient_value": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 280,
+      "line": 281,
       "name": "kerr_shadow_diameter_coefficient_value",
       "kind": "theorem",
       "signature": "theorem kerr_shadow_diameter_coefficient_value : (kerr_shadow_diameter_coefficient.value : \u211d) = 5196 / 1000",
@@ -43331,7 +43539,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::m87_smaller_than_sgr_a_in_uas": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 290,
+      "line": 291,
       "name": "m87_smaller_than_sgr_a_in_uas",
       "kind": "theorem",
       "signature": "theorem m87_smaller_than_sgr_a_in_uas : (eht_m87_2019_ring_diameter_uas.value : \u211d) < (eht_sgr_a_2022_ring_diameter_uas.value : \u211d)",
@@ -43339,7 +43547,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::kerr_coefficient_in_physical_band": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 298,
+      "line": 299,
       "name": "kerr_coefficient_in_physical_band",
       "kind": "theorem",
       "signature": "theorem kerr_coefficient_in_physical_band : (5 : \u211d) \u2264 (kerr_shadow_diameter_coefficient.value : \u211d) \u2227 (kerr_shadow_diameter_coefficient.value : \u211d) \u2264 6",
@@ -43347,7 +43555,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::eht_measurements_positive": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 306,
+      "line": 307,
       "name": "eht_measurements_positive",
       "kind": "theorem",
       "signature": "theorem eht_measurements_positive : (0 : \u211d) < (eht_m87_2019_ring_diameter_uas.value : \u211d) \u2227 (0 : \u211d) < (eht_sgr_a_2022_ring_diameter_uas.value : \u211d)",
@@ -43355,7 +43563,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::ehtM872019Test_consistent": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 341,
+      "line": 342,
       "name": "ehtM872019Test_consistent",
       "kind": "theorem",
       "signature": "theorem ehtM872019Test_consistent : TestablePrediction.isConsistent (alpha",
@@ -43363,7 +43571,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::ehtSgrA2022Test_consistent": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 347,
+      "line": 348,
       "name": "ehtSgrA2022Test_consistent",
       "kind": "theorem",
       "signature": "theorem ehtSgrA2022Test_consistent : TestablePrediction.isConsistent (alpha",
@@ -43371,7 +43579,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::kerrShadowCoefficientTest_consistent": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 353,
+      "line": 354,
       "name": "kerrShadowCoefficientTest_consistent",
       "kind": "theorem",
       "signature": "theorem kerrShadowCoefficientTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -43379,7 +43587,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::kerr_shadow_coefficient_in_sqrt27_band": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 364,
+      "line": 365,
       "name": "kerr_shadow_coefficient_in_sqrt27_band",
       "kind": "theorem",
       "signature": "theorem kerr_shadow_coefficient_in_sqrt27_band : Real.sqrt 27 \u2208 Set.Icc (518 / 100 : \u211d) (521 / 100)",
@@ -43387,7 +43595,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::kerr_shadow_coefficient_matches_derived": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 385,
+      "line": 386,
       "name": "kerr_shadow_coefficient_matches_derived",
       "kind": "theorem",
       "signature": "theorem kerr_shadow_coefficient_matches_derived : Real.sqrt 27 \u2208 Set.Icc (518 / 100 : \u211d) (521 / 100) \u2227 TestablePrediction.isConsistent (alpha",
@@ -43395,7 +43603,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::kerr_shadow_coefficient_in_measured_sigma_band": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 402,
+      "line": 403,
       "name": "kerr_shadow_coefficient_in_measured_sigma_band",
       "kind": "theorem",
       "signature": "theorem kerr_shadow_coefficient_in_measured_sigma_band : Real.sqrt 27 \u2208 Set.Icc (5191 / 1000 : \u211d) (5201 / 1000)",
@@ -43403,7 +43611,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::m87_hyper_diameter_falsified": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 418,
+      "line": 419,
       "name": "m87_hyper_diameter_falsified",
       "kind": "theorem",
       "signature": "theorem m87_hyper_diameter_falsified : \u00ac (eht_m87_2019_ring_diameter_uas.consistentWith (Set.Ici (100 : \u211d)))",
@@ -43411,7 +43619,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::sgr_a_over_m87_ratio_in_coincidence_band": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 437,
+      "line": 438,
       "name": "sgr_a_over_m87_ratio_in_coincidence_band",
       "kind": "theorem",
       "signature": "theorem sgr_a_over_m87_ratio_in_coincidence_band : (eht_sgr_a_2022_ring_diameter_uas.value : \u211a) / eht_m87_2019_ring_diameter_uas.value \u2208 Set.Icc ((11 : \u211a)/10) (13/10)",
@@ -43419,11 +43627,19 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::m87_kerr_implied_ratio_long_chain": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 496,
+      "line": 497,
       "name": "m87_kerr_implied_ratio_long_chain",
       "kind": "theorem",
       "signature": "theorem m87_kerr_implied_ratio_long_chain : ((eht_m87_2019_ring_diameter_uas.value : \u211d) + (eht_m87_2019_ring_diameter_uas.uncertainty : \u211d)) \u2264 9 * ((kerr_shadow_diameter_coefficient.value : \u211d) - (kerr_shadow_diameter_coefficient.uncertainty : \u211d))",
       "hash": "80daf038585daa5c"
+    },
+    "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::eht_shadow_shared_literal_co_lock": {
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+      "line": 545,
+      "name": "eht_shadow_shared_literal_co_lock",
+      "kind": "theorem",
+      "signature": "theorem eht_shadow_shared_literal_co_lock : m87_shadow_diameter.value = eht_m87_2019_ring_diameter_uas.value \u2227 m87_shadow_diameter.uncertainty = eht_m87_2019_ring_diameter_uas.uncertainty \u2227 sgra_shadow_diameter.value = eht_sgr_a_2022_ring_diameter_uas.value \u2227 sgra_shadow_diameter.uncertainty = eht_sgr_a_2022_ring_diameter_uas.uncertainty",
+      "hash": "a5cb06e44140d8ba"
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean::m87_shadow_diameter": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
@@ -43729,9 +43945,89 @@
       "signature": "theorem newtonian_mercury_falsified : \u00ac (mercury_perihelion_residual.consistentWith (Set.Icc 0 (30 : \u211a)))",
       "hash": "43553e19afeed4ee"
     },
+    "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean::sunGravParam_m3_s2": {
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "line": 336,
+      "name": "sunGravParam_m3_s2",
+      "kind": "def",
+      "signature": "def sunGravParam_m3_s2 : \u211a := 132712440018 * 10 ^ 9 /",
+      "hash": "e67cdfb0f1c64689"
+    },
+    "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean::mercurySemiMajorAxis_m": {
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "line": 339,
+      "name": "mercurySemiMajorAxis_m",
+      "kind": "def",
+      "signature": "def mercurySemiMajorAxis_m : \u211a := 5790905 * 10 ^ 4 /",
+      "hash": "b6631a3b70de48a8"
+    },
+    "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean::mercuryEccentricity": {
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "line": 342,
+      "name": "mercuryEccentricity",
+      "kind": "def",
+      "signature": "def mercuryEccentricity : \u211a := 2056306 / 10 ^ 7 /",
+      "hash": "d9271db2bf39ee09"
+    },
+    "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean::mercuryPeriod_days": {
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "line": 345,
+      "name": "mercuryPeriod_days",
+      "kind": "def",
+      "signature": "def mercuryPeriod_days : \u211a := 879691 / 10 ^ 4 /",
+      "hash": "d8a8787e8a01ae3b"
+    },
+    "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean::speedOfLight_m_s": {
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "line": 348,
+      "name": "speedOfLight_m_s",
+      "kind": "def",
+      "signature": "def speedOfLight_m_s : \u211a := 299792458 /",
+      "hash": "b6e9ad49076b83f7"
+    },
+    "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean::julianCentury_days": {
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "line": 351,
+      "name": "julianCentury_days",
+      "kind": "def",
+      "signature": "def julianCentury_days : \u211a := 36525 /",
+      "hash": "63f16938190a9950"
+    },
+    "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean::mercuryGRPrecession_arcsec_per_century": {
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "line": 357,
+      "name": "mercuryGRPrecession_arcsec_per_century",
+      "kind": "def",
+      "signature": "noncomputable def mercuryGRPrecession_arcsec_per_century : \u211a := 3888000 * sunGravParam_m3_s2 / (speedOfLight_m_s ^ 2 * mercurySemiMajorAxis_m * (1 - mercuryEccentricity ^ 2)) * (julianCentury_days / mercuryPeriod_days) /",
+      "hash": "8ac61a26fbcb6397"
+    },
+    "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean::mercuryGRPrecession_enclosure": {
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "line": 369,
+      "name": "mercuryGRPrecession_enclosure",
+      "kind": "theorem",
+      "signature": "theorem mercuryGRPrecession_enclosure : (4298 / 100 : \u211a) < mercuryGRPrecession_arcsec_per_century \u2227 mercuryGRPrecession_arcsec_per_century < 42981 / 1000",
+      "hash": "0ba52b656ee709f2"
+    },
+    "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean::mercuryGRPrecession_in_asserted_band": {
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "line": 382,
+      "name": "mercuryGRPrecession_in_asserted_band",
+      "kind": "theorem",
+      "signature": "theorem mercuryGRPrecession_in_asserted_band : (mercuryGRPrecession_arcsec_per_century : \u211d) \u2208 Set.Icc (425 / 10 : \u211d) (435 / 10)",
+      "hash": "3ee7ad6063cb8a85"
+    },
+    "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean::mercuryGRPrecession_matches_measured": {
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "line": 406,
+      "name": "mercuryGRPrecession_matches_measured",
+      "kind": "theorem",
+      "signature": "theorem mercuryGRPrecession_matches_measured : |(mercuryGRPrecession_arcsec_per_century : \u211d) - (mercury_perihelion_residual.value : \u211d)| < (mercury_perihelion_residual.uncertainty : \u211d)",
+      "hash": "7376437da4e46f7d"
+    },
     "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean::classical_and_pta_long_chain_cross_era_bundle": {
       "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
-      "line": 308,
+      "line": 432,
       "name": "classical_and_pta_long_chain_cross_era_bundle",
       "kind": "theorem",
       "signature": "theorem classical_and_pta_long_chain_cross_era_bundle : TestablePrediction.isConsistent (alpha",
@@ -45659,7 +45955,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::storz_chsh": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 204,
+      "line": 205,
       "name": "storz_chsh",
       "kind": "def",
       "signature": "def storz_chsh : Measurement where experimentName",
@@ -45667,7 +45963,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::hensenCHSHTest_consistent": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 248,
+      "line": 249,
       "name": "hensenCHSHTest_consistent",
       "kind": "theorem",
       "signature": "theorem hensenCHSHTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -45675,7 +45971,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::shalmCHSHTest_consistent": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 256,
+      "line": 257,
       "name": "shalmCHSHTest_consistent",
       "kind": "theorem",
       "signature": "theorem shalmCHSHTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -45683,7 +45979,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::giustinaCHSHTest_consistent": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 264,
+      "line": 265,
       "name": "giustinaCHSHTest_consistent",
       "kind": "theorem",
       "signature": "theorem giustinaCHSHTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -45691,7 +45987,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::storzCHSHTest_consistent": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 276,
+      "line": 277,
       "name": "storzCHSHTest_consistent",
       "kind": "theorem",
       "signature": "theorem storzCHSHTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -45699,7 +45995,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::hensen_falsifies_lhv": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 287,
+      "line": 288,
       "name": "hensen_falsifies_lhv",
       "kind": "theorem",
       "signature": "theorem hensen_falsifies_lhv : \u00ac (hensen_chsh.consistentWith (Set.Icc 0 2))",
@@ -45707,7 +46003,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::shalm_falsifies_lhv": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 296,
+      "line": 297,
       "name": "shalm_falsifies_lhv",
       "kind": "theorem",
       "signature": "theorem shalm_falsifies_lhv : \u00ac (shalm_chsh.consistentWith (Set.Icc 0 2))",
@@ -45715,7 +46011,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::giustina_falsifies_lhv": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 305,
+      "line": 306,
       "name": "giustina_falsifies_lhv",
       "kind": "theorem",
       "signature": "theorem giustina_falsifies_lhv : \u00ac (giustina_chsh.consistentWith (Set.Icc 0 2))",
@@ -45723,7 +46019,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::storz_falsifies_lhv": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 316,
+      "line": 317,
       "name": "storz_falsifies_lhv",
       "kind": "theorem",
       "signature": "theorem storz_falsifies_lhv : \u00ac (storz_chsh.consistentWith (Set.Icc 0 2))",
@@ -45731,7 +46027,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::hensen_chsh_value": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 325,
+      "line": 326,
       "name": "hensen_chsh_value",
       "kind": "theorem",
       "signature": "theorem hensen_chsh_value : (hensen_chsh.value : \u211d) = 242 / 100 := by simp [hensen_chsh] theorem shalm_chsh_value : (shalm_chsh.value : \u211d) = 237 / 100",
@@ -45739,7 +46035,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::shalm_chsh_value": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 328,
+      "line": 329,
       "name": "shalm_chsh_value",
       "kind": "theorem",
       "signature": "theorem shalm_chsh_value : (shalm_chsh.value : \u211d) = 237 / 100 := by simp [shalm_chsh] theorem giustina_chsh_value : (giustina_chsh.value : \u211d) = 236 / 100",
@@ -45747,7 +46043,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::giustina_chsh_value": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 331,
+      "line": 332,
       "name": "giustina_chsh_value",
       "kind": "theorem",
       "signature": "theorem giustina_chsh_value : (giustina_chsh.value : \u211d) = 236 / 100 := by simp [giustina_chsh] theorem storz_chsh_value : (storz_chsh.value : \u211d) = 20747 / 10000",
@@ -45755,7 +46051,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::storz_chsh_value": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 334,
+      "line": 335,
       "name": "storz_chsh_value",
       "kind": "theorem",
       "signature": "theorem storz_chsh_value : (storz_chsh.value : \u211d) = 20747 / 10000 := by simp [storz_chsh] /",
@@ -45763,7 +46059,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::all_four_lhv_violations": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 345,
+      "line": 347,
       "name": "all_four_lhv_violations",
       "kind": "theorem",
       "signature": "theorem all_four_lhv_violations : (2 : \u211d) < (hensen_chsh.value : \u211d) - hensen_chsh.uncertainty \u2227 (2 : \u211d) < (shalm_chsh.value : \u211d) - shalm_chsh.uncertainty \u2227 (2 : \u211d) < (giustina_chsh.value : \u211d) - giustina_chsh.uncertainty \u2227 (2 : \u211d) < (storz_chsh.value : \u211d) - storz_chsh.uncertainty",
@@ -45771,7 +46067,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::chsh_long_chain_four_experiment_QM_window": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 410,
+      "line": 412,
       "name": "chsh_long_chain_four_experiment_QM_window",
       "kind": "theorem",
       "signature": "theorem chsh_long_chain_four_experiment_QM_window : (hensen_chsh.value : \u211d) + (hensen_chsh.uncertainty : \u211d) \u2264 (283 / 100 : \u211d) \u2227 (shalm_chsh.value : \u211d) + (shalm_chsh.uncertainty : \u211d) \u2264 (283 / 100 : \u211d) \u2227 (giustina_chsh.value : \u211d) + (giustina_chsh.uncertainty : \u211d) \u2264 (283 / 100 : \u211d) \u2227 (storz_chsh.value : \u211d) + (storz_chsh.uncertainty : \u211d) \u2264 (283 / 100 : \u211d)",
@@ -45779,7 +46075,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::storz_chsh_long_chain": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 450,
+      "line": 452,
       "name": "storz_chsh_long_chain",
       "kind": "theorem",
       "signature": "theorem storz_chsh_long_chain : \u2200 (model : LocalHiddenVariableModel), (model.correlation 0 0 + model.correlation 0 1 + model.correlation 1 0 - model.correlation 1 1) < ((storz_chsh.value : \u211d) - storz_chsh.uncertainty)",
@@ -45787,7 +46083,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::shalm_chsh_long_chain": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 467,
+      "line": 469,
       "name": "shalm_chsh_long_chain",
       "kind": "theorem",
       "signature": "theorem shalm_chsh_long_chain : \u2200 (model : LocalHiddenVariableModel), (model.correlation 0 0 + model.correlation 0 1 + model.correlation 1 0 - model.correlation 1 1) < ((shalm_chsh.value : \u211d) - shalm_chsh.uncertainty)",
@@ -45795,7 +46091,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::giustina_chsh_long_chain": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 484,
+      "line": 486,
       "name": "giustina_chsh_long_chain",
       "kind": "theorem",
       "signature": "theorem giustina_chsh_long_chain : \u2200 (model : LocalHiddenVariableModel), (model.correlation 0 0 + model.correlation 0 1 + model.correlation 1 0 - model.correlation 1 1) < ((giustina_chsh.value : \u211d) - giustina_chsh.uncertainty)",
@@ -45803,7 +46099,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::le_two_sqrt_two_of_sq_le": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 508,
+      "line": 510,
       "name": "le_two_sqrt_two_of_sq_le",
       "kind": "lemma",
       "signature": "private lemma le_two_sqrt_two_of_sq_le {x : \u211d} (hx : 0 \u2264 x) (h : x ^ 2 \u2264 8) : x \u2264 2 * Real.sqrt 2",
@@ -45811,7 +46107,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean::chsh_four_experiment_bands_below_tsirelson": {
       "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
-      "line": 522,
+      "line": 524,
       "name": "chsh_four_experiment_bands_below_tsirelson",
       "kind": "theorem",
       "signature": "theorem chsh_four_experiment_bands_below_tsirelson : (hensen_chsh.value : \u211d) + hensen_chsh.uncertainty \u2264 2 * Real.sqrt 2 \u2227 (shalm_chsh.value : \u211d) + shalm_chsh.uncertainty \u2264 2 * Real.sqrt 2 \u2227 (giustina_chsh.value : \u211d) + giustina_chsh.uncertainty \u2264 2 * Real.sqrt 2 \u2227 (storz_chsh.value : \u211d) + storz_chsh.uncertainty \u2264 2 * Real.sqrt 2",
@@ -47763,7 +48059,7 @@
     },
     "PhysProof/Validation/QuantumCloningTest.lean::buzek_hillery_achievability_matches_derived": {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
-      "line": 833,
+      "line": 837,
       "name": "buzek_hillery_achievability_matches_derived",
       "kind": "theorem",
       "signature": "theorem buzek_hillery_achievability_matches_derived : (\u2200 \u03b1 \u03b2 : \u2102, Complex.normSq \u03b1 + Complex.normSq \u03b2 = 1 \u2192 (\u2211 i : Fin 2, \u2211 j : Fin 2, (starRingEnd \u2102) (![\u03b1, \u03b2] i) * Quantum.BuzekHillery.cloneA \u03b1 \u03b2 i j * ![\u03b1, \u03b2] j) = 5 / 6 \u2227 (\u2211 i : Fin 2, \u2211 j : Fin 2, (starRingEnd \u2102) (![\u03b1, \u03b2] i) * Quantum.BuzekHillery.cloneB \u03b1 \u03b2 i j * ![\u03b1, \u03b2] j) = 5 / 6) \u2227 ((wernerUniversalFidelity 2 : \u211a) : \u211d) = 5 / 6 \u2227 |(buzek_hillery_universal_1to2_ceiling.value : \u211d) - 5 / 6| \u2264 1 / 10000",

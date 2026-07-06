@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-05T19:14:11.472328",
+  "generated": "2026-07-06T10:11:04.575841",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 316,
+    "files_audited": 317,
     "files_with_findings": 8,
-    "files_clean": 308,
+    "files_clean": 309,
     "integrity_avg": 95
   },
   "findings": [
@@ -1965,6 +1965,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
+      "id": "buzek_hillery_cloner",
+      "label": "Bu\u017eek-Hillery Universal Cloner \u2014 5/6 Achieved",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
       "id": "harmonic_osc",
       "label": "Harmonic Oscillator",
@@ -2089,7 +2098,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-07-05"
+      "auditDate": "2026-07-06"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -2202,7 +2211,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-07-05"
+      "auditDate": "2026-07-06"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

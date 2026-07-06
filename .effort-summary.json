@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-06T02:22:36Z",
+  "generated_at": "2026-07-06T21:43:14Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -16,7 +16,7 @@
     "yellow": 3,
     "green": 0,
     "zero_attempts": 0,
-    "with_postmortem": 3
+    "with_postmortem": 4
   },
   "strategy_families": [
     "mathlib-lookup",
@@ -189,43 +189,6 @@
       ]
     },
     {
-      "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 416,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 6,
-      "real_attempts": 1,
-      "distinct_families": 2,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 1,
-      "postmortem_written": false,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 2,
-        "verification": 3,
-        "brute": 1
-      },
-      "sessions_touched": [
-        468,
-        469,
-        606,
-        646,
-        649,
-        672
-      ],
-      "unmet": [
-        "strategy families 2/3",
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
       "name": "theorem cpt_preserves_mass_gap",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
       "line": 1830,
@@ -358,6 +321,44 @@
         469,
         676,
         708
+      ],
+      "unmet": [
+        "strategy families 2/3",
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 416,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 26,
+      "real_attempts": 21,
+      "distinct_families": 2,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 4,
+      "postmortem_written": true,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 2,
+        "verification": 3,
+        "brute": 21
+      },
+      "sessions_touched": [
+        468,
+        469,
+        606,
+        646,
+        649,
+        672,
+        709
       ],
       "unmet": [
         "strategy families 2/3",

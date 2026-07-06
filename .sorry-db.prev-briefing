@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-05T19:14:10.180662",
+  "generated": "2026-07-06T10:11:03.260110",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -11408,7 +11408,7 @@
     },
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 794,
+      "line": 798,
       "name": "theorem quantum_exact_cost_open",
       "kind": "theorem",
       "decl_name": "quantum_exact_cost_open",
@@ -11455,7 +11455,7 @@
     },
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
-      "line": 816,
+      "line": 820,
       "name": "theorem a1_selfmodel_regress_unpriced_open",
       "kind": "theorem",
       "decl_name": "a1_selfmodel_regress_unpriced_open",
@@ -27074,9 +27074,9 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "attempts": 3,
-      "last_attempt": "2026-06-19T20:15:47.070196",
-      "last_attempt_notes": "[fail] verification:phantom-touch-not-worked: Not worked this session (phantom touch from a session-start strategy activity event naming the briefing objective). No proof effort applied. Statement remains the verified Balaban-UV-stability / Wilson-action transfer-matrix statement-level blocker (s468/s469); honest closure is charter Layer 11/14, multi-session. This session advanced the adjacent uv_stability road instead (coupling_rate_explicit + coupling_isBigO_inv_sqrt, axiom-clean).",
+      "attempts": 23,
+      "last_attempt": "2026-07-05T19:26:25.984119",
+      "last_attempt_notes": "[fail] brute:19-tactic-sweep-first-genuine-attempt: s708 never-give-up gate \u2014 FIRST genuine attempt on this target (prior 3 entries were companion-add/POSTMORTEM/phantom-touch bails). Full brute-prove.py sweep: 19 closing tactics, each its own lake build \u2014 none closed the nested existential (notably aesop did NOT find the author-refused constant-witness escape: the \u2203 gapBound, 0<gapBound \u2227 \u2203 latticeGap, (\u2200 a>0, gapBound \u2264 latticeGap a) \u2227 (\u2200 a>0, 0<latticeGap a) shape requires inventing fun _ => 1, which no sweep tactic constructs). Statement re-verified pre-attempt: degenerately closable by hand (gapBound:=1, latticeGap:=fun _=>1) but the in-file NOTE REFUSES that escape \u2014 closing it = re-introducing the conditional-form tautology (fraud per Physical Realism). Honest closure unchanged: Wilson-action transfer-matrix spectrum + Balaban UV stability + cluster expansion (charter Layer 11/14, multi-session). Reverted (brute-prove auto-revert); sorry + markers preserved.",
       "tags": [
         "honest-unconditional"
       ],
@@ -27110,6 +27110,146 @@
           "result": "fail",
           "reason": "Not worked this session (phantom touch from a session-start strategy activity event naming the briefing objective). No proof effort applied. Statement remains the verified Balaban-UV-stability / Wilson-action transfer-matrix statement-level blocker (s468/s469); honest closure is charter Layer 11/14, multi-session. This session advanced the adjacent uv_stability road instead (coupling_rate_explicit + coupling_isBigO_inv_sqrt, axiom-clean).",
           "timestamp": "2026-06-19T20:15:47.070196"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:rfl",
+          "result": "fail",
+          "reason": "tactic sweep `rfl`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:18.316386"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:trivial",
+          "result": "fail",
+          "reason": "tactic sweep `trivial`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:20.126802"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:decide",
+          "result": "fail",
+          "reason": "tactic sweep `decide`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:21.934251"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:simp",
+          "result": "fail",
+          "reason": "tactic sweep `simp`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:23.745625"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:simp_all",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:25.677235"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:norm_num",
+          "result": "fail",
+          "reason": "tactic sweep `norm_num`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:27.488071"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:omega",
+          "result": "fail",
+          "reason": "tactic sweep `omega`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:29.309746"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:tauto",
+          "result": "fail",
+          "reason": "tactic sweep `tauto`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:31.117535"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:assumption",
+          "result": "fail",
+          "reason": "tactic sweep `assumption`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:33.040024"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:constructor",
+          "result": "fail",
+          "reason": "tactic sweep `constructor`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:34.846226"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:ring",
+          "result": "fail",
+          "reason": "tactic sweep `ring`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:36.653774"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:field_simp",
+          "result": "fail",
+          "reason": "tactic sweep `field_simp`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:38.462467"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:positivity",
+          "result": "fail",
+          "reason": "tactic sweep `positivity`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:40.371830"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:linarith",
+          "result": "fail",
+          "reason": "tactic sweep `linarith`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:42.277756"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:nlinarith",
+          "result": "fail",
+          "reason": "tactic sweep `nlinarith`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:44.080667"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:aesop",
+          "result": "fail",
+          "reason": "tactic sweep `aesop`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:45.881793"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:exact absurd rfl (by decide)",
+          "result": "fail",
+          "reason": "tactic sweep `exact absurd rfl (by decide)`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:47.784747"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:simp_all <;> omega",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all <;> omega`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:49.599262"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:aesop (config := .default)",
+          "result": "fail",
+          "reason": "tactic sweep `aesop (config := .default)`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-05T19:25:51.512752"
+        },
+        {
+          "session": 708,
+          "strategy": "brute:19-tactic-sweep-first-genuine-attempt",
+          "result": "fail",
+          "reason": "s708 never-give-up gate \u2014 FIRST genuine attempt on this target (prior 3 entries were companion-add/POSTMORTEM/phantom-touch bails). Full brute-prove.py sweep: 19 closing tactics, each its own lake build \u2014 none closed the nested existential (notably aesop did NOT find the author-refused constant-witness escape: the \u2203 gapBound, 0<gapBound \u2227 \u2203 latticeGap, (\u2200 a>0, gapBound \u2264 latticeGap a) \u2227 (\u2200 a>0, 0<latticeGap a) shape requires inventing fun _ => 1, which no sweep tactic constructs). Statement re-verified pre-attempt: degenerately closable by hand (gapBound:=1, latticeGap:=fun _=>1) but the in-file NOTE REFUSES that escape \u2014 closing it = re-introducing the conditional-form tautology (fraud per Physical Realism). Honest closure unchanged: Wilson-action transfer-matrix spectrum + Balaban UV stability + cluster expansion (charter Layer 11/14, multi-session). Reverted (brute-prove auto-revert); sorry + markers preserved.",
+          "timestamp": "2026-07-05T19:26:25.984119"
         }
       ],
       "proof_kind": "open"
@@ -37380,7 +37520,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 132] [success] QCD validation",
-      "line": 186,
+      "line": 187,
       "missing_typeclasses": [],
       "name": "theorem proton_mass_supports_gap",
       "reference": "",
@@ -45452,7 +45592,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
-      "body": "# Gauge Coupling Unification\n\n## The one-loop running\n\nThe three Standard Model gauge couplings run according to:\n\n    d(1/\u03b1\u1d62)/d(ln \u03bc) = b\u1d62/(2\u03c0)     (equivalently d\u03b1\u1d62/d(ln \u03bc) = -(b\u1d62/2\u03c0)\u00b7\u03b1\u1d62\u00b2)\n\nwhere the one-loop \u03b2-function coefficients for the SM (with N_gen = 3\ngenerations and N_H = 1 Higgs doublet) are:\n\n    b\u2081 = -4/3 \u00b7 N_gen - 1/10 \u00b7 N_H = -4 - 1/10 = -41/10\n    b\u2082 = 22/3 - 4/3 \u00b7 N_gen - 1/6 \u00b7 N_H = 22/3 - 4 - 1/6 = 19/6\n    b\u2083 = 11 - 4/3 \u00b7 N_gen = 11 - 4 = 7\n\n(Sign convention: b\u1d62 > 0 means asymptotic freedom.)\n\n## The unification condition\n\nAt the GUT scale M_GUT, all three couplings meet:\n    \u03b1\u2081(M_GUT) = \u03b1\u2082(M_GUT) = \u03b1\u2083(M_GUT) = \u03b1_GUT\n\nThe GUT normalization of U(1)_Y includes a factor 5/3:\n    \u03b1\u2081 = (5/3) \u03b1'   where \u03b1' = g'\u00b2/(4\u03c0)\n\nWith this normalization, the SM couplings nearly converge at\n\u223c 10\u00b9\u2075\u207b\u00b9\u2076 GeV. In the MSSM (minimal supersymmetric SM), they\nconverge precisely \u2014 this was historically the strongest evidence\nfor SUSY GUTs.\n\n## Predictions\n\n1. **Weinberg angle:** sin\u00b2\u03b8_W = 3/8 at M_GUT, running down to \u2248 0.231 at M_Z\n2. **GUT scale:** M_GUT \u2248 2 \u00d7 10\u00b9\u2076 GeV (from intersection of couplings)\n3. **Proton lifetime:** \u03c4_p \u221d M_GUT\u2074 / \u03b1_GUT\u00b2 \u223c 10\u00b3\u2074\u207b\u00b3\u2075 years (SUSY SU(5))\n\n## Main definitions\n\n* `betaCoeff_SM` \u2014 one-loop \u03b2-function coefficients (b\u2081, b\u2082, b\u2083)\n* `runningCoupling` \u2014 solution of the one-loop RG equation\n* `unification_condition` \u2014 \u03b1\u2081(M) = \u03b1\u2082(M) = \u03b1\u2083(M)\n* `weinbergAngle_running` \u2014 sin\u00b2\u03b8_W(\u03bc) from the running couplings\n\n## References\n\n* Georgi, Quinn & Weinberg, *PRL* 33 (1974) \u2014 first GUT RG analysis\n* Dimopoulos, Raby & Wilczek, *Phys. Rev. D* 24 (1981) \u2014 SUSY unification\n* Langacker & Luo, *Phys. Rev. D* 44 (1991) \u2014 precision unification analysis",
+      "body": "# Gauge Coupling Unification\n\n## The one-loop running\n\nThe three Standard Model gauge couplings run according to:\n\n    d(1/\u03b1\u1d62)/d(ln \u03bc) = b\u1d62/(2\u03c0)     (equivalently d\u03b1\u1d62/d(ln \u03bc) = -(b\u1d62/2\u03c0)\u00b7\u03b1\u1d62\u00b2)\n\nwhere the one-loop \u03b2-function coefficients for the SM (with N_gen = 3\ngenerations and N_H = 1 Higgs doublet) are:\n\n    b\u2081 = -4/3 \u00b7 N_gen - 1/10 \u00b7 N_H = -4 - 1/10 = -41/10\n    b\u2082 = 22/3 - 4/3 \u00b7 N_gen - 1/6 \u00b7 N_H = 22/3 - 4 - 1/6 = 19/6\n    b\u2083 = 11 - 4/3 \u00b7 N_gen = 11 - 4 = 7\n\n(Sign convention: b\u1d62 > 0 means asymptotic freedom.)\n\n## The unification condition\n\nAt the GUT scale M_GUT, all three couplings meet:\n    \u03b1\u2081(M_GUT) = \u03b1\u2082(M_GUT) = \u03b1\u2083(M_GUT) = \u03b1_GUT\n\nThe GUT normalization of U(1)_Y includes a factor 5/3:\n    \u03b1\u2081 = (5/3) \u03b1'   where \u03b1' = g'\u00b2/(4\u03c0)\n\nWith this normalization, the SM couplings nearly converge at\n\u223c 10\u00b9\u2075\u207b\u00b9\u2076 GeV \u2014 and provably never meet exactly\n(`sm_couplings_do_not_unify`, crossing scales off by > 25%,\n`sm_crossing_scales_disagree`). In the MSSM (minimal supersymmetric\nSM) the crossing scales agree to better than 0.5% in the RG log-scale\nvariable `log(M/M_Z)/(2\u03c0)` (~17% in mass units \u2014 the log is the natural\nRG coordinate; `mssm_crossing_scales_agree`; exact one-loop coincidence at the\nrounded inputs is still false, `mssm_couplings_do_not_unify_exactly`)\n\u2014 this asymmetry was historically the strongest evidence for SUSY\nGUTs, and is now kernel-checked.\n\n## Predictions\n\n1. **Weinberg angle:** sin\u00b2\u03b8_W = 3/8 at M_GUT, running down to \u2248 0.231 at M_Z\n2. **GUT scale:** M_GUT \u2248 2 \u00d7 10\u00b9\u2076 GeV (from intersection of couplings)\n3. **Proton lifetime:** \u03c4_p \u221d M_GUT\u2074 / \u03b1_GUT\u00b2 \u223c 10\u00b3\u2074\u207b\u00b3\u2075 years (SUSY SU(5))\n\n## Main definitions\n\n* `betaCoeff_SM` \u2014 one-loop \u03b2-function coefficients (b\u2081, b\u2082, b\u2083)\n* `runningCoupling` \u2014 solution of the one-loop RG equation\n* `unification_condition` \u2014 \u03b1\u2081(M) = \u03b1\u2082(M) = \u03b1\u2083(M)\n* `weinbergAngle_running` \u2014 sin\u00b2\u03b8_W(\u03bc) from the running couplings\n\n## References\n\n* Georgi, Quinn & Weinberg, *PRL* 33 (1974) \u2014 first GUT RG analysis\n* Dimopoulos, Raby & Wilczek, *Phys. Rev. D* 24 (1981) \u2014 SUSY unification\n* Langacker & Luo, *Phys. Rev. D* 44 (1991) \u2014 precision unification analysis",
       "id": "gut_coupling",
       "label": "Coupling Unification",
       "phase": 8,
@@ -47637,6 +47777,28 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
+      "id": "buzek_hillery_cloner",
+      "label": "Bu\u017eek-Hillery Universal Cloner \u2014 5/6 Achieved",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blockedBy": [],
+      "blocks": [
+        "quantum_cloning_test"
+      ],
+      "desc": "The explicit Bu\u017eek-Hillery 1\u21922 universal cloning machine as a concrete three-qubit amplitude table, with both clone reduced density matrices computed by hand-rolled partial trace and proved equal to the shrinking-factor form (2/3)|\u03c8\u27e9\u27e8\u03c8| + (1/6)\u00b71 \u2014 hence clone fidelity exactly 5/6 for EVERY unit input. The achievability half of the optimal-cloning theorem, kernel-checked.",
+      "relevance": "The no-cloning theorem forbids perfect copying; Bu\u017eek-Hillery 1996 constructed the machine that copies as well as quantum mechanics allows \u2014 fidelity 5/6, universally. QuantumCloningTest.lean asserts that ceiling as a Measurement literal and prices Werner's (2N+1)/(3N) law; this module supplies the missing witness-depth half \u2014 an explicit state whose two clones PROVABLY carry fidelity 5/6 with an arbitrary input, so the \"5/6 is achievable\" claim is a theorem, not a citation. Optimality (no universal cloner exceeds 5/6, Werner 1998 / Bru\u00df-Ekert-Macchiavello 1998) remains an honestly-open multi-session build; achievability is what this module closes.",
+      "ref": "Bu\u017eek & Hillery, PRA 54, 1844 (1996); Werner, PRA 58, 1827 (1998); Scarani, Iblisdir, Gisin, Ac\u00edn, Rev. Mod. Phys. 77, 1225 (2005)",
+      "url": "https://doi.org/10.1103/PhysRevA.54.1844",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -50982,7 +51144,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "body": "/- @experiment\n- name: rydbergFrequency\n  display_name: \"Rydberg frequency R_inf * c (CODATA 2018)\"\n  lean_def: rydbergFrequency\n  value: 3289841960250800\n  uncertainty: 2400\n  unit: \"Hz\"\n  theory_bound: \"[3289841957000000, 3289841963000000]\"\n  theory_bound_name: \"CODATA Rydberg constant\"\n  pass: true\n  reference: \"CODATA 2018, Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)\"\n  doi: \"10.1103/RevModPhys.93.025010\"\n  year: 2018\n  lab: \"CODATA\"\n- name: hydrogen_1s_2s\n  display_name: \"Hydrogen 1S-2S transition (Parthey 2011)\"\n  lean_def: hydrogen_1s_2s\n  value: 2466061413187018\n  uncertainty: 11\n  unit: \"Hz\"\n  theory_bound: \"[2465000000000000, 2468000000000000]\"\n  theory_bound_name: \"Rydberg prediction interval\"\n  pass: true\n  reference: \"Parthey et al., Phys. Rev. Lett. 107, 203001 (2011)\"\n  doi: \"10.1103/PhysRevLett.107.203001\"\n  year: 2011\n  lab: \"MPQ Garching\"",
+      "body": "/- @experiment\n- name: rydbergFrequency\n  display_name: \"Rydberg frequency R_inf * c (CODATA 2018)\"\n  lean_def: rydbergFrequency\n  value: 3289841960250800\n  uncertainty: 6400\n  unit: \"Hz\"\n  theory_bound: \"[3289841957000000, 3289841963000000]\"\n  theory_bound_name: \"CODATA Rydberg constant\"\n  pass: true\n  reference: \"CODATA 2018, Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)\"\n  doi: \"10.1103/RevModPhys.93.025010\"\n  year: 2018\n  lab: \"CODATA\"\n- name: hydrogen_1s_2s\n  display_name: \"Hydrogen 1S-2S transition (Parthey 2011)\"\n  lean_def: hydrogen_1s_2s\n  value: 2466061413187018\n  uncertainty: 11\n  unit: \"Hz\"\n  theory_bound: \"[2465000000000000, 2468000000000000]\"\n  theory_bound_name: \"Rydberg prediction interval\"\n  pass: true\n  reference: \"Parthey et al., Phys. Rev. Lett. 107, 203001 (2011)\"\n  doi: \"10.1103/PhysRevLett.107.203001\"\n  year: 2011\n  lab: \"MPQ Garching\"",
       "id": "spectral_test",
       "label": "Spectral Test",
       "domain": "particle_physics",
