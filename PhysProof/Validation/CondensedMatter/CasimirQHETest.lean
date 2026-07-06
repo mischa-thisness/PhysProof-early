@@ -242,17 +242,18 @@ theorem decca_more_precise :
 
 inductive CasimirEffectTest : Type
 
-/-- Test: Casimir force matches QFT. Theoretical bound: [0.9, 1.1]. -/
+/-- Test: Casimir force matches QFT. Theoretical bound: [0.99, 1.01] (Decca YAML
+    row; the same band already proved by `casimir_matches_qft`). Retargeted in
+    pass 25 from Lamoreaux's loose [0.9, 1.1] — a surface alignment removing a 10×
+    advertised-vs-proved mismatch, NOT new empirical content. -/
 noncomputable instance : TestablePrediction CasimirEffectTest where
-  theoreticalBound := Set.Icc (9/10) (11/10)
+  theoreticalBound := Set.Icc (99/100) (101/100)
   measurement := casimir_force_decca
 
 theorem casimirEffectTest_consistent :
     TestablePrediction.isConsistent (alpha := CasimirEffectTest) := by
-  change casimir_force_decca.consistentWith (Set.Icc (9/10) (11/10))
-  apply Measurement.consistentWith_Icc
-  · simp [casimir_force_decca]; norm_num
-  · simp [casimir_force_decca]; norm_num
+  change casimir_force_decca.consistentWith (Set.Icc (99/100) (101/100))
+  exact casimir_matches_qft
 
 inductive QHETest : Type
 
