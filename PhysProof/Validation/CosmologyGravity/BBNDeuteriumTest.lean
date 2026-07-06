@@ -252,6 +252,22 @@ def bbn_helium4_observed : Measurement where
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
+/-- Standard-BBN-predicted helium-4 mass fraction Yp = 0.24709 ± 0.00017 at the
+    Planck baryon density Ω_b h² = 0.02237 (Pitrou et al. 2018) — quoted verbatim
+    in this file's REFERENCES block and now encoded as a Measurement. The SBBN
+    prediction is far more precise than the observation (σ_pred ≈ σ_obs / 20), so
+    the concordance below is observation-dominated.
+    Reference: Pitrou, Coc, Uzan & Vangioni, Phys. Rep. 754, 1 (2018). -/
+def bbn_helium4_predicted : Measurement where
+  experimentName := "SBBN-predicted helium-4 Yp at Planck Ω_b (Pitrou 2018)"
+  source := "Pitrou, Coc, Uzan & Vangioni, Phys. Rep. 754, 1 (2018)"
+  doi := "10.1016/j.physrep.2018.04.005"
+  year := 2018
+  value := 24709 / 100000 -- 0.24709
+  uncertainty := 17 / 100000 -- ± 0.00017
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
 /-- Observed primordial lithium-7, 10¹⁰(⁷Li/H) = 1.6 ± 0.3 (Spite plateau).
     Reference: Sbordone et al., A&A 522, A26 (2010). -/
 def bbn_lithium7_observed : Measurement where
@@ -307,6 +323,25 @@ theorem bbn_deuterium_within_2sigma :
              + ((bbn_deuterium_predicted.uncertainty : ℝ)) ^ 2) := by
   norm_num [bbn_deuterium_observed, bbn_deuterium_predicted]
 
+/-- **Honest negation (pass 25): the deuterium concordance is a 2σ statement, not
+    a 1σ one.** Although `bbn_deuterium_within_2sigma` certifies agreement in
+    quadrature, the observed and SBBN-predicted deuterium 1σ *intervals* are
+    DISJOINT: the predicted upper edge `2.459 + 0.036 = 2.495` is strictly below
+    the observed lower edge `2.527 − 0.030 = 2.497`. So the "~1.4σ mild tension"
+    the file's prose describes is real at the 1σ-interval level, while the 2σ
+    quadrature agreement still holds — the pair reads: tension at 1σ, concordance
+    at 2σ.
+
+    **Honest scope:** a 1σ-interval disjointness is statistically routine (a
+    ~1.45σ gap, p ≈ 0.15); this is NOT the significant tension the lithium-7
+    disjointness (`bbn_lithium7_disjoint`, factor ~3) represents. The argument
+    order is `predicted.disjointFrom observed` because the prediction lies *below*
+    the observation. -/
+theorem bbn_deuterium_1sigma_disjoint :
+    bbn_deuterium_predicted.disjointFrom bbn_deuterium_observed := by
+  apply Measurement.disjointFrom_of_upper_lt_lower
+  norm_num [bbn_deuterium_predicted, bbn_deuterium_observed]
+
 /-- Phantom label for the deuterium concordance prediction. -/
 inductive BBNDeuteriumTest : Type
 
@@ -344,6 +379,24 @@ theorem bbnHelium4Test_consistent :
   apply Measurement.consistentWith_Icc
   · norm_num [bbn_helium4_observed]
   · norm_num [bbn_helium4_observed]
+
+/-- **Helium-4 SBBN concordance within 2σ (pass 25).** The observed Yp
+    (Aver 2021, `0.2453 ± 0.0034`) and the Standard-BBN prediction
+    (Pitrou 2018, `bbn_helium4_predicted = 0.24709 ± 0.00017`) agree in
+    quadrature — squared central-value gap ≤ 4× summed squared uncertainties, no
+    square root: `(0.2453 − 0.24709)² = 0.00179² ≈ 3.2×10⁻⁶` vs
+    `4(0.0034² + 0.00017²) ≈ 4.64×10⁻⁵`, so the gap is ~0.53σ. Mirrors
+    `bbn_deuterium_within_2sigma`, giving BBN a second concordance channel
+    alongside deuterium.
+
+    **Honest scope:** observation-dominated (σ_obs ≈ 20 σ_pred), so the check
+    certifies concordance largely independently of the prediction's precision —
+    it is not a precision-theory triumph. -/
+theorem bbn_helium4_within_2sigma :
+    ((bbn_helium4_observed.value : ℝ) - (bbn_helium4_predicted.value : ℝ)) ^ 2
+      ≤ 4 * (((bbn_helium4_observed.uncertainty : ℝ)) ^ 2
+             + ((bbn_helium4_predicted.uncertainty : ℝ)) ^ 2) := by
+  norm_num [bbn_helium4_observed, bbn_helium4_predicted]
 
 /-! ## The cosmological lithium-7 problem (honest disjointness) -/
 
@@ -437,11 +490,14 @@ theorem bbn_long_chain_concordance_and_lithium_problem :
 #check bbn_deuterium_predicted
 #check bbn_baryon_density
 #check bbn_helium4_observed
+#check bbn_helium4_predicted
 #check bbn_lithium7_observed
 #check bbn_lithium7_predicted
 #check bbn_deuterium_observed_positive
 #check bbn_baryon_density_positive
 #check bbn_deuterium_within_2sigma
+#check bbn_deuterium_1sigma_disjoint
+#check bbn_helium4_within_2sigma
 #check BBNDeuteriumTest
 #check bbnDeuteriumTest_consistent
 #check BBNHelium4Test
