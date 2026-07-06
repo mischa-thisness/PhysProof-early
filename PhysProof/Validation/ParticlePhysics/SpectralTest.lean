@@ -22,7 +22,7 @@ contagion: 0
   display_name: "Rydberg frequency R_inf * c (CODATA 2018)"
   lean_def: rydbergFrequency
   value: 3289841960250800
-  uncertainty: 2400
+  uncertainty: 6400
   unit: "Hz"
   theory_bound: "[3289841957000000, 3289841963000000]"
   theory_bound_name: "CODATA Rydberg constant"
@@ -77,7 +77,7 @@ constant (as a frequency) and the 1S-2S measurement, then prove:
 
 ## Main definitions
 
-- `rydbergFrequency`         : R_inf * c = 3289841960250800 +- 2400 Hz (CODATA 2018)
+- `rydbergFrequency`         : R_inf * c = 3289841960250800 +- 6400 Hz (CODATA 2018)
 - `hydrogen_1s_2s`           : nu = 2466061413187018 +- 11 Hz (Parthey 2011)
 - `rydbergTransition`        : transition frequency formula R * (1/n1^2 - 1/n2^2)
 - `energy_ratio`             : generic energy level ratio (n1/n2)^2
@@ -161,16 +161,25 @@ namespace PhysProof
 
 /-! ## Measurement definitions -/
 
-/-- Rydberg frequency: R_inf * c = 3289841960250800 +- 2400 Hz.
+/-- Rydberg frequency: R_inf * c = 3289841960250800 +- 6400 Hz.
 
-    The Rydberg constant R_inf = 10973731.568157 +- 0.000012 m^-1 (CODATA 2018)
-    multiplied by c = 299792458 m/s (exact by definition of the metre).
+    The verbatim CODATA-2018 concise-form value for the Rydberg frequency
+    `c*R_inf = 3.2898419602508(64) x 10^15 Hz` (Tiesinga et al. 2021,
+    Table). The uncertainty 6400 Hz is the concise form's `(64)`; it agrees
+    with direct propagation from the CODATA-2018 Rydberg constant
+    `R_inf = 10973731.568160(21) m^-1`: `c * 0.000021 = 6296 Hz ~ 6400 Hz`.
 
-    R_inf * c = 10973731.568157 * 299792458 = 3289841960250800 Hz (to integer Hz).
-
-    The uncertainty of 2400 Hz is propagated from the R_inf uncertainty:
-    delta(R_inf * c) = c * delta(R_inf) = 299792458 * 0.000012 * 299792458/10973731.568157
-    which rounds to approximately 2400 Hz.
+    **Docstring corrected session 708 (prose-vs-source audit, 5th catch in
+    the hb-420 series).** The previous revision claimed
+    `10973731.568157 * 299792458 = 3289841960250800 "to integer Hz"` — false
+    with its own inputs (the true product is `3289841960249981.56 Hz`,
+    `818.44 Hz` BELOW this literal, because `...157` is the CODATA-**2022**
+    R_inf while this literal is the CODATA-**2018** table value; the gap is
+    the 2018->2022 R_inf shift). It also stated the uncertainty as 2400 Hz
+    via a dimensionally garbled propagation formula (which evaluates to
+    ~98 kHz); no CODATA epoch gives 2400 Hz. The exact cross-epoch gap is
+    now kernel-checked in `rydberg_mInverse_c_exact_gap` /
+    `rydberg_mInverse_c_within_sigma` below.
 
     This is the Rydberg constant expressed as a frequency, the natural form for
     comparing against spectroscopic measurements. -/
@@ -179,8 +188,8 @@ def rydbergFrequency : Measurement where
   source := "CODATA 2018, Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)"
   doi := "10.1103/RevModPhys.93.025010"
   year := 2018
-  value := 3289841960250800   -- Hz (R_inf * c, to nearest Hz)
-  uncertainty := 2400          -- Hz (propagated from R_inf uncertainty)
+  value := 3289841960250800   -- Hz (CODATA 2018 concise form 3.2898419602508e15)
+  uncertainty := 6400          -- Hz (concise-form (64); was 2400, a source error — fixed s708)
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless  -- frequency in Hz, treated as dimensionless number
 
@@ -458,5 +467,48 @@ theorem rydbergFrequency_matches_derived :
 
 #check eOverH_HzPerEV
 #check rydbergFrequency_matches_derived
+
+/-! ## Pass 23: the m⁻¹ ↔ Hz shared-literal wire (exact-gap identity)
+
+`FundamentalConstantsTest.rydberg_constant` (CODATA **2022**,
+`10973731.568157 m⁻¹`) and this file's `rydbergFrequency` (CODATA **2018**
+table value, Hz) are the same physical constant stored in two files, two
+units, and two adjustment epochs — previously with NO kernel link between
+them (`FundamentalConstantsTest` flags the m⁻¹ node as a free literal).
+Per the hb-419 exact-identity program: bands tolerate drift, exactness
+testifies. The gap between the two literals is an exact rational —
+`818.440094 Hz`, the 2018→2022 R_∞ shift — and is locked below as an exact
+equality, so a drift in the 9th digit of EITHER literal breaks the build
+even though every band in both files would shrug. -/
+
+/-- **Exact cross-file, cross-epoch gap (pass 23).** The CODATA-2022
+    `rydberg_constant` literal (m⁻¹, `FundamentalConstantsTest`) times the
+    SI-exact `c` differs from this file's CODATA-2018 `rydbergFrequency`
+    literal (Hz) by EXACTLY `409220047/500000 = 818.440094 Hz` — the
+    2018→2022 Rydberg-constant shift expressed in frequency units. Pure
+    rational arithmetic; `norm_num` closes it. Flip test: any change to
+    either 16-digit literal (or to `c`) breaks this identity, while the
+    surrounding bands (±3×10⁶ Hz theory band here, ±10⁻⁵ relative in the
+    pass-22 wire) tolerate 9th-digit drift. -/
+theorem rydberg_mInverse_c_exact_gap :
+    rydbergFrequency.value - rydberg_constant.value * 299792458 =
+      409220047 / 500000 := by
+  simp only [rydbergFrequency, rydberg_constant]
+  norm_num
+
+/-- **The two epochs agree within the 2018 uncertainty.** The exact gap
+    `818.44 Hz` is well inside the CODATA-2018 concise-form uncertainty
+    `6400 Hz` — the 2018→2022 shift is a ~0.13σ move, i.e. the two
+    literals are mutually consistent measurements of one constant. -/
+theorem rydberg_mInverse_c_within_sigma :
+    |rydbergFrequency.value - rydberg_constant.value * 299792458| <
+      rydbergFrequency.uncertainty := by
+  rw [rydberg_mInverse_c_exact_gap]
+  simp only [rydbergFrequency]
+  rw [abs_lt]
+  constructor <;> norm_num
+
+#check rydberg_mInverse_c_exact_gap
+#check rydberg_mInverse_c_within_sigma
 
 end PhysProof
