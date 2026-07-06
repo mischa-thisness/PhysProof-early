@@ -348,6 +348,36 @@ theorem darkEnergyTest_consistent :
   · simp [dark_energy_density]; norm_num
   · simp [dark_energy_density]; norm_num
 
+/-! ## SH0ES local-ladder Hubble constant (pass 25) -/
+
+inductive HubbleShoesTest : Type
+
+/-- SH0ES H₀ test: concordance cosmology predicts H₀ ∈ [60, 75]. -/
+noncomputable instance : TestablePrediction HubbleShoesTest where
+  theoreticalBound := Set.Icc 60 75
+  measurement := hubble_shoes
+
+/-- The SH0ES local-distance-ladder Hubble constant (73.04 ± 1.04 km/s/Mpc,
+    1σ band [72.00, 74.08]) lies entirely inside the concordance window [60, 75].
+
+    **Honest scope.** The bound [60, 75] is an ASSERTED, hand-picked
+    concordance/ΛCDM window (the same literal as the Planck sibling
+    `hubblePlanckTest_consistent`), NOT a DERIVED theory value — so this is NOT
+    independent confirmation that concordance cosmology "validates" SH0ES. What is
+    DERIVED is pure interval arithmetic on the CITED 2022 Riess et al. literals:
+    `60 ≤ 73.04 − 1.04` and `73.04 + 1.04 ≤ 75`. It does NOT dissolve the Hubble
+    tension: the tension (`hubble_tension_disjoint` in this file) is that the
+    Planck band and the SH0ES band are disjoint from EACH OTHER — both
+    individually fitting inside the wide [60, 75] window is fully compatible with
+    them being mutually inconsistent. Load-bearing edge: the upper leg
+    74.08 ≤ 75 (slack 0.92); the lower leg 72.00 ≥ 60 is loose. -/
+theorem hubbleShoesTest_consistent :
+    TestablePrediction.isConsistent (alpha := HubbleShoesTest) := by
+  change hubble_shoes.consistentWith (Set.Icc 60 75)
+  apply Measurement.consistentWith_Icc
+  · simp [hubble_shoes]; norm_num
+  · simp [hubble_shoes]; norm_num
+
 /-! ## Type checks -/
 
 #check cmb_temperature
@@ -367,6 +397,8 @@ theorem darkEnergyTest_consistent :
 #check hubblePlanckTest_consistent
 #check DarkEnergyTest
 #check darkEnergyTest_consistent
+#check HubbleShoesTest
+#check hubbleShoesTest_consistent
 
 /-! ## Long-chain reasoning: Hubble tension at 4σ-band level with dark-energy anchor -/
 
