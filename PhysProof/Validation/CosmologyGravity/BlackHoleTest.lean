@@ -214,6 +214,24 @@ theorem m87_shadow_consistent_with_gr :
   · simp [m87_shadow_diameter]; norm_num
   · simp [m87_shadow_diameter]; norm_num
 
+/-- **M87* dynamical-mass window kernel-backing (pass 25).** The `m87_bh_mass`
+    `@experiment` row declares `theory_bound "[4, 10]"` with `pass: true`, but —
+    unlike the three other `@experiment` entries in this file — carried NO in-file
+    theorem. This closes that gap: the EHT mass `6.5 ± 0.7 × 10⁹ M_⊙` has 1σ
+    interval `[5.8, 7.2] ⊆ [4, 10]`, so the dashboard's pass flag is now kernel-
+    backed rather than an unchecked YAML annotation.
+
+    **Honest scope:** the `[4, 10] × 10⁹ M_⊙` window is a pre-EHT dynamical-mass
+    bracket, not a derived Kerr prediction; this is a containment check against a
+    cited bracket. Note the gas-dynamics estimate (~3.5 × 10⁹ M_⊙) actually sits
+    *below* the window's lower edge, so the row's `theory_bound_name`
+    ("Stellar dynamics + gas dynamics") overstates gas-dynamics coverage. -/
+theorem m87_bh_mass_consistent_with_dynamics_window :
+    m87_bh_mass.consistentWith (Set.Icc (4 : ℝ) 10) := by
+  apply Measurement.consistentWith_Icc
+  · simp [m87_bh_mass]; norm_num
+  · simp [m87_bh_mass]; norm_num
+
 /-- Sgr A* shadow consistent with GR prediction.
     For Sgr A* at distance D = 8.277 kpc with M = 4.0 x 10^6 M_sun,
     GR predicts a shadow diameter of approximately 47-56 μas.
@@ -289,6 +307,7 @@ theorem m87ShadowTest_consistent :
 #check m87_shadow_positive
 #check m87_bh_mass_positive
 #check m87_shadow_consistent_with_gr
+#check m87_bh_mass_consistent_with_dynamics_window
 #check sgra_shadow_consistent_with_gr
 #check m87_sgra_independent
 #check modified_gravity_no_shadow_violates
