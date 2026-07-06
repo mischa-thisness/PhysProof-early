@@ -345,6 +345,28 @@ theorem gw150914_mass_positive :
     (0 : ℝ) < (gw150914_final_mass.value : ℝ) - gw150914_final_mass.uncertainty := by
   simp [gw150914_final_mass]; norm_num
 
+/-- **GW250114 horizon-area increase survives 1σ-corner arithmetic (Hawking area
+    theorem).** The remnant horizon area exceeds the pre-merger total even at the
+    most adverse 1σ corners: the final area's 1σ *lower* edge
+    (`400000 − 40000 = 360000 km²`) still strictly exceeds the initial total's 1σ
+    *upper* edge (`240000 + 24000 = 264000 km²`). This strengthens the
+    central-value witness `gw250114_final_area_exceeds_initial` (in
+    `Foundations/Holography/AreaTheoremGW250114.lean`, `400000 > 240000`) to a
+    statement robust to the encoded uncertainties, so the area monotonicity
+    `A_final ≥ A_initial` holds across the full 1σ band, not just at the reported
+    central values.
+
+    **Honest scope:** the ±24000 / ±40000 half-widths are the project's
+    conservative encodings of the LVK paper's "< 10 %" credible-interval language
+    (see the `gw250114_*_area` docstrings), NOT published Gaussian 1σ values, and
+    the corner arithmetic ignores the correlation between the two area estimates.
+    The lock certifies interval-corner robustness of the area increase, not a
+    formal 1σ statistical significance. -/
+theorem gw250114_area_increase_1sigma :
+    (gw250114_initial_total_area.value : ℝ) + gw250114_initial_total_area.uncertainty <
+      (gw250114_final_area.value : ℝ) - gw250114_final_area.uncertainty := by
+  simp [gw250114_initial_total_area, gw250114_final_area]; norm_num
+
 /-! ## TestablePrediction instance -/
 
 inductive GravitySpeedTest : Type
@@ -369,6 +391,7 @@ theorem gravitySpeedTest_consistent :
 #check gravity_speed_equals_c
 #check energy_was_radiated
 #check gw150914_mass_positive
+#check gw250114_area_increase_1sigma
 #check GravitySpeedTest
 #check gravitySpeedTest_consistent
 
