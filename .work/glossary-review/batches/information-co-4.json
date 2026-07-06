@@ -1,0 +1,36 @@
+{
+ "id": "information-co-4",
+ "section": "Information & computation",
+ "terms": [
+  {
+   "slug": "source-coding-theorem",
+   "heading": "noiseless source-coding theorem",
+   "definition": "The two halves are the achievability bound $H \\le L converse $H \\le L$ (no code beats it). In PhysProof/Foundations/InformationTheory/SourceCoding.lean these are source_coding_theorem (achievability, built by exhibiting the Shannon code) and entropy_le_expected_length (the converse / limit). Both carry assert_no_sorry and assert_pure_kernel guards in the file (verified), so they are genuine kernel-checked theorems; the converse is proved in-house via a Gibbs / KL-divergence nonnegativity argument over the code-length sub-distribution. This module is the classical anchor behind the compression-is-intelligence paper, alongside the Kraft inequality.",
+   "prior": "Intuitively, Shannon's source-coding theorem says entropy is the exact floor on how few bits per symbol any lossless code can use: no scheme beats $H$ on average, and a simple scheme gets within one bit of it. Entropy stops being a vague \"amount of information\" and becomes a hard engineering limit you can hit but not break."
+  },
+  {
+   "slug": "shannon-code",
+   "heading": "Shannon code",
+   "definition": "For a finite distribution it assigns length $\\ell(i) = \\lceil -\\log_2 p_i \\rceil$, giving the bracket $H \\le L source-coding theorem. In PhysProof/Foundations/InformationTheory/SourceCoding.lean, shannonCode is a noncomputable def (it goes through real-valued $\\log$ and $\\lceil\\cdot\\rceil$), and shannonCode_kraft_admissible \u2014 the proof that it really is a prefix-free code, i.e. satisfies the Kraft inequality \u2014 carries both assert_no_sorry and assert_pure_kernel guards in the file (verified). The two length brackets shannon_length_ge / shannon_length_lt are likewise sorry-free.",
+   "prior": "Intuitively, the Shannon code spends $\\lceil -\\log_2 p \\rceil$ bits on a symbol of probability $p$ \u2014 almost exactly its surprisal. Frequent symbols (large $p$) get short codewords, rare ones get long codewords, which is why it lands close to the entropy floor."
+  },
+  {
+   "slug": "universal-interpreter",
+   "heading": "universal Turing machine / universal interpreter",
+   "definition": "It is the $U$ in Kolmogorov complexity $K_U(x) = \\min\\{|p| : U(p) = x\\}$; the invariance theorem shows the choice of $U$ only shifts $K$ by an additive constant. In PhysProof, PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean models this as a structure UniversalInterpreter with a single field eval : \u2115 \u2192 Option (List UInt8) (a partial function: none means \"diverges\"). The concrete instance bfInterpreter is, honestly, a conservative placeholder \u2014 its eval returns none for all inputs, documented in-file as standing in for a real Brainfuck decoder; the invariance and simulation results are stated against the abstract structure, not this stub. Status: see file.",
+   "prior": "Intuitively, a universal machine is one program-runner that can simulate every other program, given that program's code as input. It matters because \"the shortest description of $x$\" only makes sense relative to some fixed runner \u2014 the universal machine is the single yardstick everyone agrees to measure against."
+  },
+  {
+   "slug": "kolmogorov-invariance",
+   "heading": "invariance theorem (Kolmogorov)",
+   "definition": "Formally, for universal $U_1, U_2$ there is a constant $c$ with $|K_{U_1}(x) - K_{U_2}(x)| \\le c$ for all $x$ (Li & Vit\u00e1nyi 2019, \u00a72.1). In PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean, invariance_theorem and the simulation lemma kolmogorov_simulate_le it chains through both carry assert_no_sorry guards (verified). One honest caveat lives in the same file: the companion K_not_computable proves only that $K$ is not a function of string length alone, NOT full uncomputability (a halting reduction is not yet formalized \u2014 the in-file note flags this, session 646). The constant here is the canonical up-to-$O(1)$ bound.",
+   "prior": "Intuitively, the language you measure complexity in does not really matter. If you and I pick two different universal machines, our complexity values $K(x)$ for any string agree up to a single fixed additive constant \u2014 the cost of writing one machine's interpreter inside the other. So $K$ is a property of the string, not of your taste in programming languages."
+  },
+  {
+   "slug": "asymptotic-additive-constant",
+   "heading": "asymptotic additive constant (up to $O(1)$)",
+   "definition": "Precisely, $f(x) = g(x) + O(1)$ means there is a constant $c$ with $|f(x) - g(x)| \\le c$ for all $x$. This is the exact sense in which Kolmogorov complexity is machine-independent: the invariance theorem bounds the difference between any two universal machines' $K$ values by a single such $c$. The constant absorbs one-time costs (writing one interpreter inside another) but cannot absorb anything that scales with the data \u2014 which is why $K(x)$ is treated as well-defined \"up to $O(1)$\" and written without naming the machine.",
+   "prior": "Intuitively, saying two quantities agree \"up to an additive constant\" means they never differ by more than some fixed, bounded amount \u2014 a gap that does not grow as the inputs grow. At scale the constant washes out, so for asymptotic purposes the two quantities are interchangeable."
+  }
+ ]
+}

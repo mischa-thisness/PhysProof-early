@@ -1,0 +1,36 @@
+{
+ "id": "physical-found-8",
+ "section": "Physical foundations",
+ "terms": [
+  {
+   "slug": "fundamental-constants",
+   "heading": "Fundamental constants ($c$, $\\\\hbar$, $G$, $k_B$)",
+   "definition": "Their values: the speed of light $c = 299\\,792\\,458$ m/s (exact, by definition), the reduced Planck constant $\\hbar \\approx 1.055\\times 10^{-34}$ J\u00b7s, Newton's gravitational constant $G \\approx 6.674\\times 10^{-11}$ m$^3$ kg$^{-1}$ s$^{-2}$, and Boltzmann's constant $k_B \\approx 1.381\\times 10^{-23}$ J/K. Combined, they fix the Planck units; their recommended values come from CODATA; $k_B$ sets the energy scale of the Landauer bound $k_B T \\ln 2$ and the Bekenstein bound. In PhysProof these constants enter the Validation/ benchmarks where formalized predictions are checked against measured ground truth.",
+   "prior": "Intuitively, these four numbers are the dials of the universe. $c$ is the cosmic speed limit, $\\hbar$ is the smallest meaningful chunk of \u201caction\u201d (the quantum graininess), $G$ tells you how strongly mass curves spacetime, and $k_B$ converts temperature into energy. Almost every formula in physics is built from some product of them."
+  },
+  {
+   "slug": "hidden-variable-theory",
+   "heading": "Local hidden-variable theory",
+   "definition": "Formally, a local hidden-variable model assigns measurement outcomes as functions $A(a, \\lambda)$, $B(b, \\lambda)$ of the local setting and a shared hidden variable $\\lambda$ \u2014 with the locality demand that Alice's outcome not depend on Bob's setting. Bell's theorem proves any such model obeys the CHSH inequality $|S| \\le 2$, which quantum mechanics (and experiment) violates up to $2\\sqrt{2}$. PhysProof formalizes this refutation: the It-from-Bit capstone rules out the local-hidden-variable misreading of \u201cit from bit,\u201d so information-theoretic emergence is not a return to classical determinism.",
+   "prior": "Intuitively, this is the common-sense picture quantum mechanics seems to violate: that particles secretly carry definite, pre-set values for everything you might measure (the \u201chidden variables\u201d), and that nothing one particle does can instantly affect a distant one (\u201clocal\u201d). It is the idea that measurement just reveals what was already there. Bell's theorem shows nature does not work this way."
+  },
+  {
+   "slug": "sigma-significance",
+   "heading": "Standard deviation / sigma ($\\\\sigma$) significance",
+   "definition": "For a Gaussian, $\\sigma$ is the width parameter; a deviation of $n\\sigma$ has a probability that falls off steeply with $n$ ($\\approx 0.3\\%$ beyond $3\\sigma$ two-sided, $\\approx 6\\times 10^{-7}$ beyond $5\\sigma$). So a $3.1\\sigma$ discrepancy between a prediction and a measurement is notable \u2014 worth watching \u2014 but below the conventional $5\\sigma$ discovery bar. In PhysProof this is how a testable prediction reports agreement: the deviation between a formalized prediction and the PDG/CODATA measured value is expressed as a multiple of the quoted experimental $\\sigma$.",
+   "prior": "Intuitively, $\\sigma$ (sigma) is the typical \u201cwobble\u201d in a measurement \u2014 one standard deviation of spread around the average. Physicists quote how far a result sits from expectation in units of $\\sigma$: one or two sigma is unremarkable noise, three sigma is intriguing, and only at five sigma do they declare a discovery."
+  },
+  {
+   "slug": "variational-principle",
+   "heading": "Variational / minimal-surface principle",
+   "definition": "Formally, you extremize a functional \u2014 most often the action $S = \\int L\\, dt$ \u2014 by demanding $\\delta S = 0$, which yields the Euler\u2013Lagrange equations as the equations of motion. The same calculus-of-variations machinery finds geodesics, minimal surfaces, and \u2014 in holographic entropy \u2014 the Ryu\u2013Takayanagi minimal surface whose area gives the entanglement entropy. The Cheeger constant is likewise a minimization (the cheapest cut of a graph or manifold), and the path-integral action reweights this principle quantum-mechanically by summing over all paths.",
+   "prior": "Intuitively, a huge amount of physics can be restated as \u201cnature picks the configuration that makes some quantity as small (or as extreme) as possible.\u201d Light takes the fastest path, a soap film takes the least area, a hanging chain takes the shape of least energy. A variational principle is the recipe for finding that special configuration."
+  },
+  {
+   "slug": "falsifiability",
+   "heading": "Falsifiability / Popper",
+   "definition": "In PhysProof this principle is built into the structure of a claim rather than left to rhetoric: a testable prediction carries an explicit falsifier \u2014 the precise measurement, with its tolerance, that would refute the formalized statement. This makes \u201cwhat would prove this wrong?\u201d a named field, not an afterthought. The same spirit runs through the Born rule derivation (an empirical, checkable probability law) and the project's calibration discipline, where predicted error budgets are themselves tested against outcomes.",
+   "prior": "Intuitively, Karl Popper's criterion says a claim earns the label \u201cscientific\u201d only if there is some conceivable observation that would prove it wrong. \u201cAll swans are white\u201d is scientific (one black swan refutes it); \u201cinvisible undetectable fairies exist\u201d is not, because nothing could ever count against it. Real science sticks its neck out."
+  }
+ ]
+}

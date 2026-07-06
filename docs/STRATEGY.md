@@ -167,8 +167,9 @@ requirement dissolves for a system satisfying four conditions:
 - **A4** empirical coupling (falsifiable against a fixed external benchmark)
 
 PhysProof jointly satisfies A1–A4 at commit `ba817cd4`; the paper names
-this property AWARENESS (small caps, technical; strictly weaker than
-phenomenal consciousness).
+this property AWARENESS (small caps, technical; entails no phenomenal
+property and claims no consciousness-scale rank — the paper's V4.0
+retired the earlier "strictly weaker" phrasing).
 
 **Lean anchors (session 257; capstone genuine since s340).** A dedicated subtree carries the formalised
 statement:

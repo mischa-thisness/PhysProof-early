@@ -1,0 +1,36 @@
+{
+ "id": "mathematical-f-2",
+ "section": "Mathematical foundations",
+ "terms": [
+  {
+   "slug": "linear-operator",
+   "heading": "linear operator",
+   "definition": "Formally $T : V \\to W$ is linear when $T(a x + b y) = a\\,T x + b\\,T y$ for all scalars $a, b$ and vectors $x, y$. In finite dimensions it is just a matrix; in the infinite-dimensional Hilbert spaces of quantum theory it may be bounded or unbounded, and its adjoint and self-adjointness become central (see self-adjoint operator). PhysProof's unbounded operators live in PhysProof/Analysis/UnboundedOperator/ \u2014 e.g. Adjoint.lean, which is sorry-free and axiom-free (verified: its only occurrences of \"sorry\" are in assert_no_sorry regression guards on adjoint, hellinger_toeplitz, and le_adjoint_adjoint).",
+   "prior": "Intuitively, a linear operator is a map between vector spaces that plays nicely with the two operations you are allowed: it sends sums to sums and scaled vectors to scaled vectors. Geometrically it stretches, rotates, projects, or shears \u2014 but never bends straight lines."
+  },
+  {
+   "slug": "determinant",
+   "heading": "determinant",
+   "definition": "For an $n \\times n$ matrix $A$, $\\det A$ is the signed volume of the image of the unit cube; $\\det A = 0$ iff $A$ is singular. This gives the classical route to spectra: the eigenvalues of $T$ are the roots of the characteristic polynomial $\\det(T - \\lambda I) = 0$. In infinite dimensions the determinant no longer exists in general, so the spectrum is defined directly through failure of $T - \\lambda$ to have a bounded inverse \u2014 the generalization PhysProof uses for its unbounded operators. Mathlib supplies Matrix.det for the finite case.",
+   "prior": "Intuitively, the determinant boils a square matrix down to one number that measures how the map scales volume \u2014 and, crucially, it is zero exactly when the map squashes space flat, i.e. when the matrix is non-invertible."
+  },
+  {
+   "slug": "eigenvalue-eigenvector",
+   "heading": "eigenvalue / eigenvector",
+   "definition": "Formally $v \\ne 0$ is an eigenvector of $T$ with eigenvalue $\\lambda$ when $T v = \\lambda v$; in finite dimensions the eigenvalues are the roots of $\\det(T - \\lambda I) = 0$, while in infinite dimensions they form the point spectrum $\\sigma_p(T)$. Choosing an eigenvector basis gives diagonalization; a gap between the lowest eigenvalue and the next is a mass gap. PhysProof reads eigenvalues straight off the diagonal of its number operator in PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean \u2014 sorry-free and axiom-free (verified: \"sorry\" appears only in comments and assert_no_sorry guards on diagOnBasis_hasEigenvalue and friends). That eigenvalues of a symmetric operator are real is IsSymmetric.pointSpectrum_subset_real in Spectrum.lean, itself protected by an assert_no_sorry guard.",
+   "prior": "Intuitively, most directions get rotated when an operator acts, but a few special directions are merely stretched or shrunk. Such a direction is an eigenvector, and the stretch factor is its eigenvalue. For the Hamiltonian of a quantum system, the eigenvalues are exactly the allowed energies."
+  },
+  {
+   "slug": "matrix-diagonalization",
+   "heading": "matrix diagonalization",
+   "definition": "Formally $T$ is diagonalizable when $T = P D P^{-1}$ with $D$ diagonal (its entries the eigenvalues) and the columns of $P$ an eigenvector basis; for self-adjoint operators the basis can be taken orthonormal. The infinite-dimensional upgrade is the spectral theorem, and operators that are already diagonal in a chosen basis are the diagonal / multiplication operators. Diagonalization is also what makes quantities like the von Neumann entropy computable \u2014 you read it off the eigenvalues of the density matrix.",
+   "prior": "Intuitively, if you rewrite an operator in a coordinate system built from its own eigenvectors, it stops mixing the axes together and becomes a plain diagonal list of stretch factors. In that basis the operator is as simple as multiplication, one axis at a time."
+  },
+  {
+   "slug": "trace",
+   "heading": "trace",
+   "definition": "For an $n \\times n$ matrix, $\\operatorname{tr}(A) = \\sum_i A_{ii}$, and because $\\operatorname{tr}(AB) = \\operatorname{tr}(BA)$ the value is invariant under change of basis; consequently it equals the sum of the eigenvalues. The trace anchors several quantities in this project: a density matrix is normalized by $\\operatorname{tr}(\\rho) = 1$, the von Neumann entropy is $-\\operatorname{tr}(\\rho \\log \\rho)$, and the Killing form of a Lie algebra is a trace of composed adjoint actions. Mathlib provides Matrix.trace.",
+   "prior": "Intuitively, the trace just adds up the numbers running down the main diagonal of a square matrix. Remarkably, that sum does not depend on which basis you wrote the matrix in \u2014 it is an intrinsic property of the operator."
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+[
+ {
+  "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+  "line": 1194,
+  "title": "massGap_implies_clustering_implies_recovery is definitional reflexivity dressed as a physics implication chain",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The docstring claims this theorem 'chains the three implications' mass gap -> exponential clustering -> split property -> Petz recovery. But all three substantive hypotheses are unused (underscored: _hk : HKTheory, _hclust : ExponentialClustering m η, _hC : 0 < C), and the conclusion petzRecoveryBound m C r ≤ C * Real.exp (-2*m*r) is definitionally x ≤ x because petzRecoveryBound m C r is literally defined as C * Real.exp (-2*m*r) (line 1119-1120). The proof exposes this via `change` then closes with le_refl. The theorem is sorry-free, guarded by assert_no_sorry (line 1313), and counted as a genuine done proof, yet carries zero content. None of the four scanners flag it (verified absent from .conditional-form-report.json / .triage-report.json).",
+  "evidence": "change C * Real.exp (-2 * m * r) ≤ C * Real.exp (-2 * m * r)\n  exact le_refl _",
+  "proposed_solution": "Either restate so the recovery bound is derived from the clustering hypothesis (e.g. conclude petzRecoveryBound Δ C r ≤ C * (η r)^2-style bound via clustering_squared_bound, actually consuming _hclust), or rename/demote to a definitional unfolding lemma (petzRecoveryBound_def) and strip the implication-chain docstring.",
+  "verifier_note": "Verified: petzRecoveryBound m C r is literally defined as C*exp(-2mr) (lines 1119-1120) so the conclusion is x ≤ x closed by change+le_refl with all three hypotheses underscored/unused, while the docstring sells a three-step physics implication chain; sorry-free, assert_no_sorry'd (line 1313), and absent from both scanner reports — a vacuous close oversold by its docstring, exactly what the project's principle 5 forbids."
+ },
+ {
+  "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+  "line": 1789,
+  "title": "cpt_preserves_mass_gap never uses the mass gap: unused Δ/_hgap/_hΘ_vacuum/_hΘ_intertwines, conclusion is hypothesis-application plus an existing lemma",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The theorem is named cpt_preserves_mass_gap and its docstring claims 'Θ maps the one-particle space to itself' for vectors 'in the spectral subspace [Δ, Δ+ε]'. The type proves only Θ.toFun v ∈ qft.commonDomain ∧ ‖Θ.toFun v‖ = ‖v‖, where the first conjunct is the hypothesis hΘ_domain applied to (v, hv) and the second is the pre-existing structure lemma CPTOperator.preserves_norm. The mass gap Δ, _hgap, the vacuum-fixing hypothesis, and the intertwining hypothesis are all unused; nothing about spectral subspaces or the gap appears in the conclusion. The name and docstring overclaim relative to the type (checklist: name/docstring overclaim + unused load-bearing hypotheses).",
+  "evidence": "(Δ : ℝ) (_hgap : qft.hasMassGap Δ)\n    ...\n    ⟨hΘ_domain v hv, Θ.preserves_norm v⟩",
+  "proposed_solution": "Rename to something honest (e.g. cptOperator_preserves_domain_and_norm) and drop the unused binders, or strengthen the conclusion to actually state spectral-subspace preservation (requires the spectral measure of P₀) and leave a documented sorry."
+ },
+ {
+  "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+  "line": 96,
+  "title": "REFERENCES blocks carry fabricated/mismatched citation metadata (lithium-ion battery DOI for Hall's Lie groups book; econometrics abstract for Casini 2008)",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The machine-readable REFERENCES block attaches wildly wrong enrichment metadata: 'PAPER: Hall, Prop. 6.26' carries doi 10.4050/jahs.11.2.11 with an abstract about 'Electrolyte additives ... for improved and next-generation lithium-ion cells'; 'Witten (1991), Section 2' carries bioRxiv doi 10.1101/692681 plus an unrelated Vafa-Witten arXiv abstract; 'Douglas & Kazakov (1993)' carries an Oxford Dictionary of National Biography DOI (10.1093/odnb/...). Same pattern in BekensteinBound.lean lines 93-99 ('Casini 2008' carries doi 10.37186/swrks/2.1/7, arxiv 1805.03807, and an econometrics structural-change abstract). These blocks feed the dashboard reference panels, so wrong scholarly attributions are published — a citation-integrity defect in a project whose brand is auditability. The top-of-file 'Eriksson ... arXiv:2602.0117v2' also has a malformed post-2015 arXiv id (4-digit suffix).",
+  "evidence": "PAPER: Hall, Prop. 6.26\n  url: https://doi.org/10.4050/jahs.11.2.11\n  doi: 10.4050/jahs.11.2.11\n  abstract: Electrolyte additives are a promising route to stable solution chemistries...",
+  "proposed_solution": "Add a sanity pass to the reference-enrichment pipeline (title/abstract similarity check against the PAPER: key before accepting a DOI match), strip the obviously-wrong url/doi/abstract/cited_by fields from these blocks, and re-run the enrichment with verification."
+ },
+ {
+  "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+  "line": 1045,
+  "title": "haarKurtosis_ne_gaussian is hard-coded numerology (2/1 ≠ 3) presented as a Haar-measure kurtosis theorem",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The docstring claims 'The kurtosis of |tr U| under Haar measure on SU(N) is NOT 3 ... This group-theoretic fact is the ultimate reason Yang-Mills theory cannot be Gaussian.' But fourthHaarMoment_SUN is defined as the literal constant 2 ignoring N (def fourthHaarMoment_SUN (_N : ℕ) : ℝ := 2), the second moment is the hard-coded literal (1:ℝ)^2 rather than any formalized Haar moment, and _hN : 2 ≤ N is unused, so the statement also 'holds' for N = 0, 1 where the physics claim is different. The theorem content is 2/1 ≠ 3, closed by simp. No Haar measure appears anywhere in the statement.",
+  "evidence": "theorem haarKurtosis_ne_gaussian (N : ℕ) (_hN : 2 ≤ N) :\n    fourthHaarMoment_SUN N / (1 : ℝ) ^ 2 ≠ 3 := by\n  simp [fourthHaarMoment_SUN]",
+  "proposed_solution": "Mark the def and theorem docstrings as value-level bookkeeping of a known Weingarten-calculus constant (not a proved Haar-integral statement), or restate against an actual Haar-moment integral once SU(N) Haar integration lands in-house."
+ }
+]

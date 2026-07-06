@@ -1,0 +1,36 @@
+{
+ "id": "physical-found-4",
+ "section": "Physical foundations",
+ "terms": [
+  {
+   "slug": "curvature-2form",
+   "heading": "Curvature 2-form",
+   "definition": "Formally, the curvature of a connection is the Lie-algebra-valued 2-form $F = d\\omega + \\tfrac{1}{2}[\\omega,\\omega]$, locally $F = dA + A\\wedge A$ \u2014 the non-abelian field strength. It is horizontal and equivariant, and satisfies the Bianchi identity $d_\\omega F = 0$. Anchored in PhysProof/Geometry/FiberBundle/Curvature.lean: the file is code-sorry-free (every declaration is guarded by assert_no_sorry) and carries exactly one local axiom, LieAlgValued2FormIsSmooth.placeholder (an opaque smoothness Prop, pending in-house smooth-manifold infrastructure). Honest caveat: the bundle-curvature layer uses placeholder types (zero bracket, identity Hodge star), so those identities are trivial; the separate GaugeLieAlgebra section supplies genuine, kernel-checked $\\mathfrak{su}(2)$ and $\\mathfrak{su}(3)$ structure-constant brackets.",
+   "prior": "Intuitively, curvature measures how much you fail to come back to where you started after parallel-transporting a vector around a tiny closed loop \u2014 walk a small square on a sphere and your arrow comes back rotated. For a gauge field that rotation, per unit area, is the field strength."
+  },
+  {
+   "slug": "su-n",
+   "heading": "SU(N) \u2014 special unitary group",
+   "definition": "Formally, $SU(N) = \\{\\,U \\in \\mathbb{C}^{N\\times N} : U^\\dagger U = I,\\ \\det U = 1\\,\\}$, a compact Lie group of dimension $N^2 - 1$; its representations organize particle multiplets, and it embeds into the Standard Model gauge group and the GUT group $SU(5)$. PhysProof builds on Mathlib\u2019s Matrix.specialUnitaryGroup; the $SU(5)$ specialization lives in PhysProof/Physics/GUT/StandardModelGroup.lean and GeorgiGlashow.lean. Honest status (grep-verified 2026-06-16): both files are code-sorry-free with zero axioms \u2014 the often-cited \u201c1 sorry\u201d is a stale reading of the auto-generated regression-guard comment. The dimension fact $5^2 - 1 = 24$ and the $\\mathbb{Z}_6$-kernel order are genuine proofs. See also the SU(2) spin-j irreps.",
+   "prior": "Intuitively, $SU(N)$ is the set of $N\\times N$ complex \u201crotations\u201d that preserve length and have determinant 1 \u2014 the same way ordinary rotations preserve length but here in a complex state space. These are the symmetries behind the strong force (color $SU(3)$) and weak isospin ($SU(2)$)."
+  },
+  {
+   "slug": "spin-group-spinor",
+   "heading": "Spin(n) group and spinor representation",
+   "definition": "Formally, $\\mathrm{Spin}(n)$ is the simply-connected double cover of $SO(n)$, built from the even Clifford algebra; its spinor representation carries the half-integer spin that fermions exhibit. In grand unification, the $\\mathbf{16}$ spinor of $\\mathrm{Spin}(10)$ holds exactly one generation. Anchored in PhysProof/Physics/GUT/Spin10Model.lean. Honest status (grep-verified): $\\mathrm{Spin}(10)$ is axiomatized as an opaque compact simple Lie group \u2014 the file carries 6 axioms (Spin10 : Type, its group/topology/CompactSimpleLieGroup instances, and the inclusion homomorphisms inclSU5_Spin10, inclPS_Spin10) and is code-sorry-free; the full Clifford-algebra construction is a build-queue target. The theorems present are dimension/decomposition facts ($45$ gauge bosons, $16 = 10 + \\bar 5 + 1$). Do not read this as $\\mathrm{Spin}(10)$ being proved from first principles.",
+   "prior": "Intuitively, $\\mathrm{Spin}(n)$ is the \u201cdouble cover\u201d of the rotation group: a full $360^\\circ$ turn does not bring a spinor back to itself \u2014 it flips its sign, and only a $720^\\circ$ turn restores it. Spinors are the objects that transform this way, and one full generation of matter fits into a single spinor representation."
+  },
+  {
+   "slug": "group-representation",
+   "heading": "Representation (of a group)",
+   "definition": "Formally, a representation of a group $G$ on a vector space $V$ is a homomorphism $\\rho : G \\to GL(V)$ (for Lie groups, smooth and inducing a Lie-algebra map $d\\rho$). Particle generations are assignments of fields to specific fundamental / antifundamental / adjoint reps of the gauge group. Representation machinery appears across the GUT files, e.g. PhysProof/Physics/GUT/GeorgiGlashow.lean, which defines $SU(5)$ reps such as fiveBarRep and proves dimension facts ($\\binom{5}{2}=10$, the $\\mathbf{24}$ adjoint decomposition). Honest status (grep-verified): GeorgiGlashow.lean is code-sorry-free with zero axioms \u2014 the often-quoted \u201c1 sorry\u201d is a stale reading of the regression-guard comment. See also SU(2) spin-j irreps and SU(N).",
+   "prior": "Intuitively, a representation is a way to make an abstract symmetry group act concretely as matrices on a vector space \u2014 it tells you exactly how each symmetry shuffles the components of a state. The list of representations a theory uses is the list of slots its particles can occupy."
+  },
+  {
+   "slug": "fundamental-adjoint-rep",
+   "heading": "Fundamental / antifundamental / adjoint representation",
+   "definition": "Formally, for $G \\subseteq GL(N,\\mathbb{C})$ the fundamental rep is $V = \\mathbb{C}^N$, the antifundamental is its conjugate $\\bar V$, and the adjoint is $\\mathfrak{g}$ under $g \\cdot X = gXg^{-1}$ (dimension $N^2-1$ for $SU(N)$). These label the Standard Model particle content and the $SU(5)$ multiplets $\\mathbf{5},\\,\\bar{\\mathbf{5}},\\,\\mathbf{10},\\,\\mathbf{24}$. Anchored in PhysProof/Physics/GUT/GeorgiGlashow.lean (code-sorry-free, 0 axioms \u2014 verified) and PhysProof/Physics/GUT/AnomalyCancellation.lean, which proves $SU(5)$ anomaly cancellation $1 + (-1) = 0$; the latter is code-sorry-free but carries one local axiom (Spin10SpinorAnomalyFreeHolds.placeholder) for the $\\mathrm{Spin}(10)$ spinor case. See also representation.",
+   "prior": "Intuitively, the fundamental representation is the group acting the \u201cobvious\u201d way \u2014 as $N\\times N$ matrices on $N$-component vectors (quarks live here). The adjoint representation is the group acting on its own generators, which is exactly where the gauge bosons sit; the antifundamental is the conjugate, carrying opposite charge (antiquarks)."
+  }
+ ]
+}

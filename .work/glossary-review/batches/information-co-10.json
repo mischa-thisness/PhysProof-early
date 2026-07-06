@@ -1,0 +1,12 @@
+{
+ "id": "information-co-10",
+ "section": "Information & computation",
+ "terms": [
+  {
+   "slug": "curry-howard",
+   "heading": "Curry\u2013Howard correspondence",
+   "definition": "The Curry\u2013Howard correspondence identifies logical propositions with types and their proofs with terms (programs) inhabiting those types: implication is a function type, conjunction a product, the existential a dependent pair. Lean 4 is built on this identity, so PhysProof\u2019s theorems are programs the kernel type-checks \u2014 and a sorry is exactly an unfilled hole in a program. Related to type theory and the propositions-as-types view of it from bit.",
+   "prior": "Intuitively, \u201cpropositions are types, proofs are programs\u201d: proving a theorem and writing a correctly-typed program are literally the same activity. This is why a proof assistant is also a programming language."
+  }
+ ]
+}

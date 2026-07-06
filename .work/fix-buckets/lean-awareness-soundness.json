@@ -1,0 +1,103 @@
+[
+ {
+  "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
+  "line": 80,
+  "title": "HasKleeneFixedPoint quantifies over ALL operators F (not computable ones) — false for any non-degenerate interpreter, so the documented intended-level retirement path is mathematically impossible",
+  "severity": "high",
+  "severity_revised": "medium",
+  "category": "correctness",
+  "description": "Kleene's SRT holds only for computable operators on codes. The def quantifies over arbitrary F : List sym → List sym. Classically, for any interpreter with two extensionally distinct code behaviours B(c₀) ≠ B(c₁), the (non-computable) operator F c := if B(c) = B(c₀) then c₁ else c₀ has no fixed point, so HasKleeneFixedPoint S forces the interpreter to be behaviourally constant in its code argument. The current proofs are honest only because the stub interp is constant []. But the docstrings promise an INTENDED witness level via 'Mathlib's Nat.Partrec.Code.fixed_point₂ via the ItFromBit compiler bridge' — that theorem requires computability of F and cannot prove this statement for a real universal interpreter; the carry-forward work item is unprovable as typed.",
+  "evidence": "def HasKleeneFixedPoint (S : PhysicalAwareSystem) : Prop :=\n  ∀ F : List S.A.sym → List S.A.sym,\n    ∃ c : List S.A.sym, ∀ input : List S.A.sym,\n      S.f.interp c input = S.f.interp (F c) input",
+  "proposed_solution": "Restrict the quantifier to a computability-bounded class (e.g. F factoring through a Nat.Partrec.Code embedding of the alphabetizer, or an explicit 'Computable' side structure), so the predicate matches SRT and the fixed_point₂ retirement path becomes possible; update both theorems' witness-depth notes.",
+  "verifier_note": "Math verified: with classical decidability the operator F c := if B(c)=B(c₀) then c₁ else c₀ has no fixed point whenever two codes differ behaviorally, so HasKleeneFixedPoint S is equivalent to 'the interpreter is behaviorally code-constant' — false for any real universal interpreter — and the dashboard header (line 9) plus docstrings (lines 59-64, 97-104) do promise an intended-level retirement via Nat.Partrec.Code.fixed_point₂ that requires computable F and is impossible as typed; downgraded one level because the current stub-level proofs are honest and explicitly flagged (witness-depth notes), so the damage today is a misformalized SRT predicate and an unprovable carry-forward item, not a false or dishonest theorem."
+ },
+ {
+  "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+  "line": 463,
+  "title": "self_verification_chain: conclusion provable by the empty BF program, two of three 'chain links' unused, docstring claims a sorry that does not exist",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The flagship 'self-verification chain' theorem concludes only '∃ prog inp bfFuel output, bfRunOnInput prog inp bfFuel = some output' — already proven outright three declarations earlier by ⟨[], [], 0, [], rfl⟩ (verified_typeCheck_bf_simulable). The hypotheses h_sound and h_itfrombit are never used; h_bf is applied at one arbitrary instance. The docstring claims 'If any link were wrong, the loop would fail' and 'The `sorry` here is the conjunction of all the sorry'd links in the chain' — but the body has no sorry, and the conclusion is insensitive to every link, so the theorem verifies nothing about the chain. This is the conditional-form pattern (hypothesis h_bf literally contains the conclusion) on a marquee self-reference claim, and it is not in .conditional-form-report.json.",
+  "evidence": "-- The `sorry` here is the conjunction of all the sorry'd links in the chain. … ∃ (prog : List BFInstruction) (inp : List UInt8) (bfFuel : Nat) (output : List UInt8), bfRunOnInput prog inp bfFuel = some output := by",
+  "proposed_solution": "Either strengthen the conclusion to the real composite claim (BF output decodes to the typeCheck verdict on the It-from-Bit declarations, using all three hypotheses) with an honest sorry, or demote this to a documented `example`/remove it; fix the stale 'The sorry here…' docstring either way.",
+  "verifier_note": "All four sub-claims verified at Soundness.lean:441-489: the body is obtain/exact with NO sorry despite the docstring's 'The sorry here is the conjunction of all the sorry'd links', h_sound and h_itfrombit are never used, the conclusion is exactly verified_typeCheck_bf_simulable's trivially-witnessed claim (⟨[], [], 0, [], rfl⟩, line 433), and self_verification_chain is absent from .conditional-form-report.json; the conditional-form shape was previously noted in .file-confidence-shards/B.md:125-128 but the actively false docstring and the detector miss remain unaddressed, so this is not 'already handled'."
+ },
+ {
+  "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+  "line": 371,
+  "title": "typeCheck_rm_simulable / verified_typeCheck_bf_simulable: names claim simulation of typeCheck; types prove only that something halts, independent of every binder",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "Both theorem statements never mention typeCheck: typeCheck_rm_simulable proves '∃ rm, ∀ env decl fuel, ∃ states, rmRun rm … = some finalState' (witnessed by a one-instruction halt machine) and verified_typeCheck_bf_simulable proves the empty-program version; the (env, decl, fuel) binders are unused and the conclusions are constants in them. The docstrings DO disclose the weakness ('This is a WEAK statement'), but the names — which are what flow into the dashboard, the recently-proven lists, and the kernel_simulable_by_bf narrative — assert a simulability relation between typeCheck and RM/BF that the types do not state at any strength.",
+  "evidence": "theorem verified_typeCheck_bf_simulable :\n    ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),\n    ∃ (prog : List BFInstruction) … bfRunOnInput prog inp bfFuel = some output … exact ⟨[], [], 0, [], rfl⟩",
+  "proposed_solution": "Rename to something honest (e.g. rm_halting_exists / bf_halting_exists) and add *_unconditional companions stating the genuine simulation-correctness claims (decodeResult finalState = typeCheck env decl fuel) as documented sorrys, per the project's own witness-depth convention."
+ },
+ {
+  "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+  "line": 254,
+  "title": "IsDefEq.uniq axiom asserts type uniqueness at a knowingly wrong universe (sort (.param 0)) — documented discharge path cannot ever validate it",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The axiom concludes 'IsDefEq env n ctx α β (VExpr.sort (.param 0))' and its own comment admits 'the universe level in the conclusion is a placeholder. The actual statement says α ≡ β at their common sort'. An axiom with a statement known not to match the upstream theorem can never be discharged by the named adapter route (Lean4Lean's IsDefEq.uniq proves a different proposition), and meanwhile downstream code may use the artificially-specific 'sort (.param 0)' form to derive conclusions the real metatheory does not license (e.g. in environments with zero universe parameters, where param 0 is out of scope).",
+  "evidence": "IsDefEq env n ctx α β (VExpr.sort (.param 0))\n    -- Note: the universe level in the conclusion is a placeholder.",
+  "proposed_solution": "Restate the axiom with the existentially quantified common sort ('∃ u, HasType env n ctx α (.sort u) ∧ HasType … β (.sort u) ∧ IsDefEq … α β (.sort u)') matching the upstream statement, so the discharge path is actually executable."
+ },
+ {
+  "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+  "line": 169,
+  "title": "Five s468 _unconditional companions assert Nonempty of OPAQUE axiom-Props for all inputs — undischargeable in principle, despite docstrings promising concrete LOC build targets",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "H0/H1/H2_…_unconditional and the two falsifier companions each state 'Nonempty (Hk_…_axiom G classify)' universally over all DAGs and classifiers, where the Hk axioms are opaque Prop-valued constants with no definition. No amount of building AlexandrovSheaf.lean (~800 LOC) or CechSetCohomology.lean (~1200 LOC) can inhabit an uninterpreted constant — discharge would require new axioms, so the promised retirement paths are fake intent (exactly the s579 'AVOID' companion pattern in META/hardening-dossier-s579.md). Worse, the falsifier companions assert the falsifier propositions hold in EVERY instance, while the original axioms' docstrings say they are 'deliberately NOT proved' because the correspondence is supposed to be able to fail — the companion semantics contradict the falsifier semantics.",
+  "evidence": "theorem H0_global_sections_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) : Nonempty (H0_global_sections_axiom G classify) := by sorry",
+  "proposed_solution": "Delete the five companions (the axioms alone are the honest 'stated, not attempted' idiom per the module's design), or replace the opaque axiom-schemas with definitional Props that a future cohomology build could actually inhabit; record the change in .sorry-db."
+ },
+ {
+  "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+  "line": 382,
+  "title": "Stale pre-s340 'axiom-discharged / sorry-bodied' claims persist in dashboard metadata and docstrings across four Awareness files",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "Multiple dashboard-facing texts still describe the retired axiom architecture: PhysProof.lean's physproof_isAware_unconditional docstring says the artefact 'still discharges the conditional capstone physproof_isAware via the four instance-specific axioms above' (no axioms remain in the file since s340) and its @dashboard desc says 'discharged against four named axioms … _unconditional companion whose body is sorry' (sorry-free since s258); Core.lean's module docstring (lines 38-41) says the companion is 'axiom-discharged against four named side-axioms … with a `sorry` body'; FixedPoint.lean's @dashboard desc/diffRationale still list 'one instance-specific axiom + one conditional theorem (axiom-discharged)'; A4Invariance.lean's @dashboard diffRationale says 'one sorry-bodied invariance theorem' and its relevance says 'The sorry is tagged pre-registered-test-set' though the theorem is closed. These blocks feed the live dashboard nodes, so the published description of the project's flagship capstone misstates its honest-count status in both directions.",
+  "evidence": "\"still discharges the conditional capstone `physproof_isAware` via the four instance-specific axioms above\" (PhysProof.lean 384-386); \"plus an honest `*_unconditional` companion with a `sorry` body\" (Core.lean 40-41); \"a `sorry`-bodied invariance theorem\" (A4Invariance.lean @dashboard diffRationale)",
+  "proposed_solution": "Sweep the four files' @dashboard blocks and docstrings to the post-s340 reality (genuine stub-level theorems, no instance axioms, sorry-free companions); the narrative-audit drift checker should be extended to cover @dashboard desc fields, not only NARRATIVE blocks."
+ },
+ {
+  "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
+  "line": 183,
+  "title": "Diagonalisation exhibit's load-bearing citation points at honest_count_pipeline_live_axiom, which was retired in s340 and no longer exists",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "The module's own reading guide says the load-bearing content is the exhibit citations, not the rfl bijection. Yet the .vacuous bucket's canonical exhibit (diagonalisation_exhibit, plus the header table at line 44, the 'What this module does NOT do' section at line 69, and the NARRATIVE) cites 'the Searle-boundary axiom honest_count_pipeline_live_axiom in Foundations/Awareness/PhysProof.lean, which cannot be retired' — but that axiom WAS retired to the theorem honest_count_pipeline_live in session 340 (PhysProof.lean line 250 documents the retirement). The declared canonical witness of the Diagonalisation phenomenon is a dangling reference, and the 'cannot be retired / PERMANENT by design' claim is factually contradicted elsewhere in the same library.",
+  "evidence": "\"is the Searle-boundary axiom `honest_count_pipeline_live_axiom` in `Foundations/Awareness/PhysProof.lean`, which cannot be retired\" — vs PhysProof.lean:250 \"**What was retired.** The previous `honest_count_pipeline_live_axiom`\"",
+  "proposed_solution": "Update the exhibit docstring, header table, and NARRATIVE to cite the surviving artefact (the documented permanent extra-Lean engineering boundary in honest_count_pipeline_live's docstring), or pick a new canonical .vacuous exhibit; reconcile the 'permanent axiom' framing with the s340 retirement."
+ },
+ {
+  "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
+  "line": 96,
+  "title": "REFERENCES blocks carry corrupted enrichment: wrong abstracts, DOIs, and arXiv IDs attached to the project's key metatheory citations",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The auto-enriched REFERENCES block attaches the abstract of an unrelated LiDAR semantic-segmentation paper (arXiv 2407.07171) and DOI 10.29327/5416256 to 'Carneiro 2024, Lean4Lean (arXiv:2403.14064)'; 'Carneiro 2019' (the Lean type-theory thesis) gets an atmospheric-chemistry DOI (10.5194/acp-2019-578-rc1) and a Hasofer-Lind reliability-index abstract; Coquand & Abel 2020 gets a 1992 Cambridge book-chapter DOI. Soundness.lean (lines 71-85) repeats the LiDAR mismatch and attributes a 2012 finite-tape-Turing arXiv abstract and a Brill DOI to Church 1936. These blocks feed the dashboard's public reference display (enrich-references.py pipeline), so the project's foundational citations render with someone else's metadata.",
+  "evidence": "PAPER: Carneiro 2024 … arxiv: 2407.07171v3  abstract: The costly and time-consuming annotation process to produce large training sets for modelling semantic LiDAR segmentation methods…",
+  "proposed_solution": "Strip the bogus doi/arxiv/abstract/open_access fields from the REFERENCES blocks in VExpr.lean and Soundness.lean (keep the correct urls), and add a sanity check to enrich-references.py that rejects Crossref/S2 matches whose titles do not fuzzy-match the citation line."
+ },
+ {
+  "file": "PhysProof/Foundations/Awareness/Empirical.lean",
+  "line": 158,
+  "title": "rydberg_relative_agreement docstring and dashboard desc assert 5.4e-4 agreement; the Lean theorem proves only the 3% bound",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The headline empirical claim is stated in the docstring and @dashboard desc as 'agree to a relative 5.4e-4' / 'tracks the Parthey 2011 measurement to 5.4e-4', but the theorem's type proves only |pred − meas| ≤ (3/100)·value. The 5.4e-4 figure is prose-only and not machine-checked, in a module whose whole point is moving A4 from vacuous to kernel-checked empirical content. Mild name/docstring-vs-type drift, flagged because this is the designated 'genuine empirical core' of the AWARENESS capstone.",
+  "evidence": "\"agree to a relative `5.4e-4`, comfortably inside the paper's 3% budget\" — vs the type: |rydbergPrediction_1s_2s - hydrogen_1s_2s.value| ≤ (3 / 100) * hydrogen_1s_2s.value",
+  "proposed_solution": "Tighten the proved bound to the actual relative deviation (e.g. ≤ (6/10000)·value, provable by the same norm_num route) or add a second theorem proving the 5.4e-4-level bound, so the advertised number is kernel-checked."
+ }
+]

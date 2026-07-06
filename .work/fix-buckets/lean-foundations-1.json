@@ -1,0 +1,71 @@
+[
+ {
+  "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+  "line": 180,
+  "title": "Flagship 'Theorem 9' mass_gap_as_impossible_task has uninstantiable (contradictory) hypotheses — vacuously true",
+  "severity": "high",
+  "severity_revised": "medium",
+  "category": "honesty",
+  "description": "The theorem requires both `_hΔ : 0 < Δ` and `lowEnergyAttribute Δ = ∅`. But `lowEnergyAttribute Δ = {s | 0 < s.energy ∧ s.energy < Δ}` over the unconstrained `EnergyState` (any real energy) is nonempty for every Δ > 0 (witness ⟨Δ/2⟩), so the hypothesis pair can never be instantiated and the theorem is vacuously true. The file's own later docstring (line 342: 'lowEnergyAttribute Δ is always nonempty for Δ > 0') proves the vacuity, yet the module docstring counts this among 'All five theorems in the file... fully proved'. The docstring also claims 'if and only if' while the type is one implication.",
+  "evidence": "theorem mass_gap_as_impossible_task (Δ : ℝ) (_hΔ : 0 < Δ) :\n    (lowEnergyAttribute Δ = ∅) →\n    (vacuumExcitationTask Δ).IsImpossible",
+  "proposed_solution": "Either drop `_hΔ` (so the Δ ≤ 0 instantiations exist) and rename/re-document honestly, or restate over `PhysicalEnergyState` where the emptiness hypothesis is satisfiable for Δ > 0; update the module docstring to stop counting it as a contentful proof.",
+  "verifier_note": "Vacuity confirmed: witness ⟨Δ/2⟩ makes lowEnergyAttribute Δ nonempty for every Δ>0, so the hypothesis pair (0<Δ, lowEnergyAttribute Δ=∅) is uninstantiable, and the docstring's 'if and only if' overclaims the one-directional type; however the file explicitly documents this exact vacuity (bridge docstring, lines 340-347) and ships the non-vacuous PhysicalEnergyState bridge as the intended content, so the residual defect is the stale flagship docstring and the gratuitous unused _hΔ rather than hidden vacuity — severity revised down one level."
+ },
+ {
+  "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+  "line": 364,
+  "title": "Bridge theorem hasMassGap_implies_vacuumExcitation_impossible never uses the mass-gap hypothesis — conclusion is a tautology of spectralEnergies' definition",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "`_hgap : HasMassGap T hsa E Δ` is underscore-unused, and the conclusion `(physicalVacuumExcitationTask Δ (spectralEnergies Δ)).IsImpossible` holds for EVERY Δ and every operator because `spectralEnergies Δ := {e | ¬(0 < e ∧ e < Δ)}` excludes the gap by definition. The advertised bridge from the spectral-measure HasMassGap to constructor theory is decorative: neither T, hsa, E, nor the gap property appears in the proof (`physicalExcitation_impossible Δ (spectralEnergies Δ) ...`). The name and the 'Bridge Theorem' docstring claim an implication whose antecedent does no work.",
+  "evidence": "(E : SpectralMeasure T hsa) (Δ : ℝ) (_hgap : HasMassGap T hsa E Δ) :\n    (physicalVacuumExcitationTask Δ (spectralEnergies Δ)).IsImpossible",
+  "proposed_solution": "Define the allowed-energy set FROM the spectral measure (e.g. the support of E) and use `hgap` to prove that set excludes (0, Δ); or rename/re-document the theorem as a definitional restatement and add an honest `_unconditional`-style sorry for the real bridge.",
+  "verifier_note": "Confirmed tautology: spectralEnergies Δ := {e | ¬(0<e ∧ e<Δ)} is defined independently of T/hsa/E, and the proof body uses only zero_mem_spectralEnergies + spectralEnergies_no_gap, so the conclusion holds for every Δ with no operator and no gap; the unused _hgap is pure decoration, and the file's NARRATIVE block misdescribes the proof as deriving the exclusion from the spectral measure — the advertised spectral-to-constructor bridge does not exist in the type."
+ },
+ {
+  "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
+  "line": 266,
+  "title": "born_rule_from_algorithmic_probability ('Theorem 12') contains no algorithmic-probability content — repackages its own hypothesis",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The docstring claims consistency 'p(x) ≤ C · M(x)' between the Born rule and the Solomonoff prior, but the type mentions no interpreter, no Solomonoff prior, and no constant: from hypothesis `∑ normSq = 1` it concludes `(∀ i, 0 ≤ normSq) ∧ (∑ normSq = 1)` — the second conjunct is the hypothesis verbatim and the first is `Complex.normSq_nonneg`. The binder `hn : 0 < n` is also unused. It is guarded by `assert_no_sorry` and counted as done, but the name 'Born rule FROM algorithmic probability' claims strictly more than the type proves.",
+  "evidence": "(∑ i, Complex.normSq (amplitudes i) = 1) →\n    (∀ i, 0 ≤ Complex.normSq (amplitudes i)) ∧\n    (∑ i, Complex.normSq (amplitudes i) = 1) := by",
+  "proposed_solution": "State the actual consistency claim (∃ C > 0, ∀ i, normSq (amplitudes i) ≤ C * solomonoffPrior U (encode i)) under a dominance hypothesis, leaving a documented sorry if unproved; or rename to born_probabilities_well_defined and strip the overclaiming docstring.",
+  "verifier_note": "Confirmed conditional-form repackaging: the conclusion is (normSq_nonneg ∧ hypothesis-verbatim), hn is unused, and no interpreter/Solomonoff prior/constant C appears anywhere in the type despite the docstring's p(x) ≤ C·M(x) claim — the Caveats section admits 'consistency, not derivation' but the type is not even a consistency statement, just well-definedness of Born probabilities, counted done under assert_no_sorry."
+ },
+ {
+  "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
+  "line": 305,
+  "title": "solomonoff_bounds_born_probability ('Bridge 9') proves no bound between the two quantities in its name",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The conclusion is a three-way conjunction of (a) normSq nonnegativity, (b) solomonoffPrior nonnegativity, and (c) the normalization hypothesis `hnorm` repackaged. No inequality relating Born probability to the Solomonoff prior is stated, despite the name 'bounds' and the docstring sentence 'the Solomonoff prior provides a universal upper bound on any computable probability assignment — including the Born rule'. The third conjunct's comment '(enabling comparison)' restates only the Born side. The docstring does admit the full theorem 'requires the Solomonoff dominance theorem', but the name and lead claim remain stronger than the type.",
+  "evidence": "(∀ i, 0 ≤ Complex.normSq (amplitudes i)) ∧\n    (∀ i, 0 ≤ solomonoffPrior U (encode i)) ∧\n    (∑ i, Complex.normSq (amplitudes i) = 1) := by",
+  "proposed_solution": "Rename (e.g. born_and_solomonoff_nonneg) or strengthen the conclusion to an actual comparison via solomonoff_dominance applied to an encoding-induced ComputableMeasure."
+ },
+ {
+  "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+  "line": 728,
+  "title": "spectral_gap_is_compressible is vacuous: '∃ answer, hasGap spec = answer ∧ (answer = true ∨ answer = false)' holds for any Bool function",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The 'Bridge 10' docstring claims the gap question is 'the COMPRESSIBLE part of the spectrum' connecting Martin-Löf randomness to the BF gap detector, but the type asserts only that `hasGap spec` is a Bool equal to itself and is true-or-false — provable for any function into Bool with `⟨hasGap spec, rfl, by cases ...⟩`. No K_bits, no compression, no randomness notion appears. Unlike the file's other documented vacuities (mlrandom_implies_incompressible), this one is not flagged as vacuous anywhere.",
+  "evidence": "∃ (answer : Bool), hasGap spec = answer ∧\n    (answer = true ∨ answer = false) := by\n  exact ⟨hasGap spec, rfl, by cases hasGap spec <;> simp⟩",
+  "proposed_solution": "State a real compressibility claim, e.g. K_bits U [gap-bit encoding] ≤ c for a constant independent of spec (the 1-bit output bound), or mark the theorem as a documentation tautology and remove the 'theorem' framing from the bridge docstring."
+ },
+ {
+  "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+  "line": 268,
+  "title": "K_not_computable name overclaims: the statement is 'K is not a function of string length uniformly in U', not non-computability",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The theorem refutes `∃ f : ℕ → ℕ, ∀ U x, K_U(x) = f x.length` using a purpose-built interpreter where K([0])=1 and K([1])=0. No computability notion appears; f is an arbitrary function and the quantification over all interpreters (including non-universal auxInterp) does the work. The comment block above (lines 230–233) honestly explains the true non-computability needs a halting/Berry argument and calls this 'the weaker but still important fact', but the declaration itself has no docstring and the exported name says non-computability.",
+  "evidence": "theorem K_not_computable :\n    ¬ ∃ (f : ℕ → ℕ), ∀ (U : UniversalInterpreter) (x : List UInt8),\n      kolmogorovComplexity U x = f x.length := by",
+  "proposed_solution": "Rename to K_not_function_of_length (or similar) and attach the existing honest explanation as the declaration's docstring; keep K_not_computable as a documented open target if the real theorem is intended."
+ }
+]

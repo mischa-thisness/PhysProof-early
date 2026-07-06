@@ -1,0 +1,36 @@
+{
+ "id": "physics-inform-2",
+ "section": "Physics & information theory (extended)",
+ "terms": [
+  {
+   "slug": "renormalization-group",
+   "heading": "renormalization group / asymptotic freedom",
+   "definition": "Block-spin RG coarse-grains short-distance degrees of freedom and tracks how the coupling \"runs\" with scale. For 4-D Yang-Mills the coupling runs to zero at short distance (asymptotic freedom) \u2014 the property (with the 2^(4k) link cancellation, \"why d=4 works\") that makes the continuum limit controllable.",
+   "prior": "Intuitively, if you keep zooming out and blurring the fine details of a theory, the strength of its interactions changes with the scale you look at. For 4-D Yang-Mills this \"running\" coupling shrinks toward zero at short distances \u2014 asymptotic freedom \u2014 which is exactly what makes the small-scale limit tame enough to control."
+  },
+  {
+   "slug": "constructor-theory",
+   "heading": "constructor theory",
+   "definition": "Deutsch & Marletto's reframing of physics in terms of which tasks are possible vs impossible, rather than trajectories and initial conditions. PhysProof restates the mass gap as an impossibility (\"creating a sub-\u0394 particle from the vacuum is an impossible task\") and uses copyability to distinguish classical from quantum information media.",
+   "prior": ""
+  },
+  {
+   "slug": "brainfuck",
+   "heading": "Brainfuck / BF",
+   "definition": "A minimal 8-symbol Turing-complete language. PhysProof's 102-character BF program decides whether a finite spectrum has a gap (its Kolmogorov complexity is bounded: K(hasGap) \u2264 95), making it the concrete witness for it from bit and for A1 of AWARENESS.",
+   "prior": ""
+  },
+  {
+   "slug": "solomonoff",
+   "heading": "Solomonoff prior",
+   "definition": "The universal prior over computable hypotheses: a string's probability is summed over the programs that output it, weighted by 2 to the minus their length \u2014 short descriptions are more probable. PhysProof proves its dominance over computable measures (solomonoff_dominance) and uses it as one route to the Born rule.",
+   "prior": "Intuitively, the Solomonoff prior formalizes Occam's razor: a hypothesis is more likely the shorter the program that generates it, and you give every generating program a vote weighted by $2$ to the minus its length. Short, simple explanations dominate, which is why it can stand in for an idealized universal learner."
+  },
+  {
+   "slug": "kraft",
+   "heading": "Kraft inequality",
+   "definition": "The constraint that, for any prefix-free code, the sum over codewords of 2 to the minus their length is \u2264 1. The combinatorial backbone of the algorithmic-probability bounds (it makes the Solomonoff sum a sub-probability) and of Kolmogorov coding arguments.",
+   "prior": "Intuitively, Kraft's inequality is a budget rule for codes: short codewords are \"expensive\" because they block off many longer ones, and you can only spend so much total budget before two codewords collide. Summing $2^{-\\text{length}}$ over a valid prefix-free code can never exceed $1$."
+  }
+ ]
+}

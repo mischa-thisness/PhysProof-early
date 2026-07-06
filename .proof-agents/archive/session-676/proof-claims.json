@@ -1,0 +1,207 @@
+{
+  "generated": "2026-06-18T08:36:16.025877",
+  "status": "planned",
+  "agent_count": 3,
+  "total_targets": 12,
+  "skipped_count": 0,
+  "skipped": [],
+  "agents": {
+    "agent-1": {
+      "files": [
+        "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+        "PhysProof/Foundations/Metatheory/SheafOfSorries.lean"
+      ],
+      "total_score": 401,
+      "targets": [
+        {
+          "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+          "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+          "line": 393,
+          "score": 90,
+          "difficulty": "unknown",
+          "kind": "theorem",
+          "verdict": "UNKNOWN",
+          "status": "pending",
+          "result_status": null,
+          "result_strategy": null,
+          "result_reason": null
+        },
+        {
+          "name": "H2_cech_cornucopia_unconditional",
+          "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+          "line": 251,
+          "score": 64,
+          "difficulty": "unknown",
+          "kind": "theorem",
+          "verdict": "UNKNOWN",
+          "status": "pending",
+          "result_status": null,
+          "result_strategy": null,
+          "result_reason": null
+        },
+        {
+          "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+          "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+          "line": 338,
+          "score": 64,
+          "difficulty": "unknown",
+          "kind": "theorem",
+          "verdict": "UNKNOWN",
+          "status": "pending",
+          "result_status": null,
+          "result_strategy": null,
+          "result_reason": null
+        },
+        {
+          "name": "H0_global_sections_unconditional",
+          "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+          "line": 172,
+          "score": 61,
+          "difficulty": "trivial",
+          "kind": "theorem",
+          "verdict": "UNKNOWN",
+          "status": "pending",
+          "result_status": null,
+          "result_strategy": null,
+          "result_reason": null
+        },
+        {
+          "name": "H1_cech_blocked_unconditional",
+          "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+          "line": 216,
+          "score": 61,
+          "difficulty": "trivial",
+          "kind": "theorem",
+          "verdict": "UNKNOWN",
+          "status": "pending",
+          "result_status": null,
+          "result_strategy": null,
+          "result_reason": null
+        },
+        {
+          "name": "correspondence_falsifier_specified_to_H1_unconditional",
+          "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+          "line": 300,
+          "score": 61,
+          "difficulty": "trivial",
+          "kind": "theorem",
+          "verdict": "UNKNOWN",
+          "status": "pending",
+          "result_status": null,
+          "result_strategy": null,
+          "result_reason": null
+        }
+      ],
+      "dispatched_at": null,
+      "completed_at": null,
+      "branch": null,
+      "build_ok": null
+    },
+    "agent-2": {
+      "files": [
+        "PhysProof/Geometry/FiberBundle/Connection.lean",
+        "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+        "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean"
+      ],
+      "total_score": 162,
+      "targets": [
+        {
+          "name": "horizontalLift_exists_unconditional",
+          "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+          "line": 1471,
+          "score": 72,
+          "difficulty": "unknown",
+          "kind": "theorem",
+          "verdict": "FATIGUED",
+          "status": "pending",
+          "result_status": null,
+          "result_strategy": null,
+          "result_reason": null
+        },
+        {
+          "name": "uv_stability",
+          "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+          "line": 383,
+          "score": 59,
+          "difficulty": "unknown",
+          "kind": "theorem",
+          "verdict": "UNKNOWN",
+          "status": "pending",
+          "result_status": null,
+          "result_strategy": null,
+          "result_reason": null
+        },
+        {
+          "name": "cpt_preserves_mass_gap",
+          "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+          "line": 1808,
+          "score": 31,
+          "difficulty": "medium",
+          "kind": "theorem",
+          "verdict": "UNKNOWN",
+          "status": "pending",
+          "result_status": null,
+          "result_strategy": null,
+          "result_reason": null
+        }
+      ],
+      "dispatched_at": null,
+      "completed_at": null,
+      "branch": null,
+      "build_ok": null
+    },
+    "agent-3": {
+      "files": [
+        "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+        "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+        "PhysProof/Foundations/Metatheory/Soundness.lean"
+      ],
+      "total_score": 135,
+      "targets": [
+        {
+          "name": "latticeGapSurvivesContinuumLimit_unconditional",
+          "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+          "line": 156,
+          "score": 68,
+          "difficulty": "unknown",
+          "kind": "theorem",
+          "verdict": "UNKNOWN",
+          "status": "pending",
+          "result_status": null,
+          "result_strategy": null,
+          "result_reason": null
+        },
+        {
+          "name": "Wightman_massGap_implies_OS_massGap",
+          "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+          "line": 1904,
+          "score": 49,
+          "difficulty": "hard",
+          "kind": "theorem",
+          "verdict": "UNKNOWN",
+          "status": "pending",
+          "result_status": null,
+          "result_strategy": null,
+          "result_reason": null
+        },
+        {
+          "name": "self_verification_chain",
+          "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+          "line": 545,
+          "score": 18,
+          "difficulty": "trivial",
+          "kind": "theorem",
+          "verdict": "POISONED",
+          "status": "pending",
+          "result_status": null,
+          "result_strategy": null,
+          "result_reason": null
+        }
+      ],
+      "dispatched_at": null,
+      "completed_at": null,
+      "branch": null,
+      "build_ok": null
+    }
+  }
+}

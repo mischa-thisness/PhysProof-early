@@ -1,0 +1,36 @@
+{
+ "id": "mathematical-f-10",
+ "section": "Mathematical foundations",
+ "terms": [
+  {
+   "slug": "riesz-representation",
+   "heading": "Riesz representation theorem",
+   "definition": "Precisely: for any continuous linear functional $\\varphi$ on a Hilbert space $H$ there is a unique $v \\in H$ with $\\varphi(x) = \\langle v, x\\rangle$ for all $x$, and $\\|\\varphi\\| = \\|v\\|$. PhysProof uses it to construct the adjoint domain $D(T^*)$: the map $x \\mapsto \\langle Tx, y\\rangle$ is a bounded functional, so Riesz hands back the vector $T^*y$. This is done in PhysProof/Analysis/UnboundedOperator/Adjoint.lean, which has no sorry proof-terms or local axioms \u2014 its key declarations (adjoint, hellinger_toeplitz, le_adjoint_adjoint) carry assert_no_sorry guards. The same theorem is the intended final step of the spectral program: turning the sesquilinear form $(x,y)\\mapsto \\langle x, f(A)y\\rangle$ back into the operator $f(A)$ \u2014 the terminal $f(A)$ capstone (Next-Priority #3), which remains open. See CFC and the adjoint / self-adjointness entries.",
+   "prior": "Intuitively, on a Hilbert space there is no abstract way to be a continuous linear functional \u2014 every one of them is secretly \"take the inner product with this one fixed vector.\" Measuring a vector against a number-valued rule is the same as measuring it against another vector. This is the move that turns a form back into an operator."
+  },
+  {
+   "slug": "distribution",
+   "heading": "Distribution (generalized function)",
+   "definition": "Formally a distribution is a continuous linear functional on a space of test functions (e.g. smooth compactly-supported $\\phi$), with derivatives defined by pushing the derivative onto the test function: $\\langle T', \\phi\\rangle = -\\langle T, \\phi'\\rangle$. This is the natural home for quantum fields: in the Wightman axioms the field $\\phi(x)$ is not a function but an operator-valued distribution, because pointwise products of fields are too singular. The same language sits underneath the ladder operators and the correlation functions that OS-reconstruction rebuilds. Distributions generalize measures (every measure is a distribution, but not conversely). PhysProof does not yet have a standalone distribution-theory module; the concept is carried implicitly through the Wightman and functional-integral layers.",
+   "prior": "Intuitively, a distribution is an object that is too singular to be an ordinary function but still makes perfect sense once you stop asking for its value at a point and instead ask only how it integrates against smooth, well-behaved test functions. The Dirac delta $\\delta$ is the poster child: there is no function equal to $+\\infty$ at $0$ and $0$ elsewhere, yet $\\int \\delta(x)\\,\\phi(x)\\,dx = \\phi(0)$ is a clean, useful rule."
+  },
+  {
+   "slug": "group",
+   "heading": "Group",
+   "definition": "Formally a group is a set $G$ with an associative binary operation, an identity element $e$ (with $eg = ge = g$), and an inverse $g^{-1}$ for every $g$ (with $g g^{-1} = e$). Groups are the foundation of gauge theory: a Yang-Mills theory is built on a symmetry group $G$ acting at every point of spacetime. Specializing to continuous symmetry gives a Lie group; the gauge groups of physics are the compact simple Lie groups like $SU(N)$. Realizing group elements as matrices is the subject of representation theory, and grand unification (the GUT program) is a story about which big group contains the Standard Model\u2019s $SU(3)\\times SU(2)\\times U(1)$.",
+   "prior": "Intuitively, a group is the abstract mathematics of symmetry: a collection of \"moves\" you can do (rotate, reflect, shuffle) where any two moves combine into another move, doing nothing counts as a move, and every move can be undone. The rotations of a square and the integers under addition are both groups."
+  },
+  {
+   "slug": "lie-group-algebra",
+   "heading": "Lie group / Lie algebra",
+   "definition": "Formally a Lie group is a group that is also a smooth manifold with smooth multiplication and inversion; its Lie algebra $\\mathfrak{g}$ is the tangent space at the identity, equipped with the bracket $[X,Y]$ measuring the failure of two infinitesimal moves to commute. The exponential map $\\exp: \\mathfrak{g} \\to G$ reconstructs (locally) the group from the algebra. PhysProof formalizes the $SU(2)$ representation theory in PhysProof/Algebra/LieGroup/SU2Irreps.lean (spin labels, dimension formula $2j+1$, Casimir eigenvalues, triangle-admissibility, and Clebsch-Gordan structure). The dimension/Casimir/triangle theorems are genuinely proved (the file has no sorry proof-terms); the Clebsch-Gordan equivariant-isomorphism step is carried by a named axiom (clebschGordan_equivariant_iso_inhabited_axiom) against which the clebschGordanDecomp_unconditional companion is discharged (axiom-discharged, ",
+   "prior": "Intuitively, a Lie group is a symmetry group you can do continuously \u2014 like all rotations of a sphere, which form a smooth surface of possibilities rather than a finite list. Its Lie algebra is the \"velocity space\" at the identity: the infinitesimal symmetries, the directions you can start moving in. The group is the manifold; the algebra is its tangent plane at the do-nothing point."
+  },
+  {
+   "slug": "representation-theory",
+   "heading": "Representation / irreducible representation",
+   "definition": "Formally a representation of a group $G$ on a vector space $V$ is a homomorphism $\\rho: G \\to GL(V)$ (it respects composition: $\\rho(gh) = \\rho(g)\\rho(h)$); it is irreducible if the only $\\rho$-invariant subspaces are $\\{0\\}$ and $V$. For a compact Lie group these come in a discrete catalogue \u2014 for $SU(2)$ the irreducibles are the spin-$j$ representations of dimension $2j+1$. Representation theory is how particles get organized (multiplets are irreducibles), how the 2D Yang-Mills exact solution sums over irreducibles, and how the grand-unification program fits the Standard Model fermions into single large irreducibles of $SU(5)$ or $Spin(10)$.",
+   "prior": "Intuitively, a representation makes an abstract symmetry concrete by realizing each group element as a matrix acting on vectors \u2014 so \"rotate\" becomes an actual rotation matrix you can multiply. An irreducible representation is one that cannot be broken into smaller pieces: there is no proper subspace the group leaves alone. Irreducibles are the atoms; every representation is built from them."
+  }
+ ]
+}

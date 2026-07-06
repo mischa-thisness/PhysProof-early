@@ -1,0 +1,36 @@
+{
+ "id": "physics-5",
+ "section": "Physics",
+ "terms": [
+  {
+   "slug": "ultimate-laptop",
+   "heading": "ultimate laptop (Lloyd)",
+   "definition": "Seth Lloyd's 2000 synthesis of the physical limits to computation: a 1-kg, 1-litre device using all of its rest energy can perform at most $2mc^2/(\\pi\\hbar) \\approx 5.4\\times10^{50}$ logical operations per second on at most \\${\\sim}10^{31}$ bits. It bundles three bounds \u2014 the Margolus-Levitin speed limit (energy limits speed), the Bekenstein bound (entropy limits memory), and Landauer's cost (erasure costs energy) \u2014 into one envelope. Compressed to its Schwarzschild radius the same kilogram is a fully serial black-hole computer with the same op-rate but far fewer bits. PhysProof's Foundations/InformationThermodynamics/UltimateLaptop.lean carries the canonical numeric witness sorry-free and axiom-free (all facts close by norm_num on the 1-kg / 1-L instance).",
+   "prior": ""
+  },
+  {
+   "slug": "wick-rotation",
+   "heading": "Wick rotation",
+   "definition": "The analytic continuation from real (Minkowski) time $t$ to imaginary time $\\tau$ via $t \\to -i\\tau$, converting the oscillatory path integral $\\int e^{iS}$ into the convergent Euclidean integral $\\int e^{-S_E}$. It is the inverse direction of OS reconstruction: Wick rotation goes Minkowski\u2192Euclidean; OS reconstruction comes back. Crucially for the mass gap, the Euclidean two-point function decays as $e^{-\\Delta\\tau}$, turning a hard spectral condition into a tractable correlation-decay estimate \u2014 the load-bearing move of the constructive-QFT pipeline. Scaffolded in Physics/QFT/Constructive/ (the two-point compatibility step is a named placeholder axiom).",
+   "prior": "Intuitively, Wick rotation is a mathematical trick that tilts time onto an imaginary axis, turning a wildly oscillating quantum integral into a calmly converging one. It's the same trade physicists make to borrow the tools of statistical mechanics, and it converts a hard energy-gap question into an easier \"how fast do correlations decay\" question."
+  },
+  {
+   "slug": "observable-selfadjoint",
+   "heading": "Observable / self-adjoint operator / expectation value",
+   "definition": "An observable on a Hilbert space $H$ is a self-adjoint operator $A = A^{\\dagger}$, whose spectrum is real. For a normalized state $\\psi$ the expectation value is the Born average $\\langle A\\rangle_\\psi = \\langle \\psi, A\\psi\\rangle$, which is itself real. In PhysProof PhysProof/Physics/Quantum/HilbertSpaceQM.lean is sorry-free and declares no axioms: expectationValue_real, spectrum_real, the Robertson uncertainty principle, timeEvolution_unitary, and ehrenfest are all proved, with three assert_no_sorry regression guards. (It works with bounded operators; unbounded observables like the Hamiltonian live in the UnboundedOperator module where Stone's theorem applies.) See also density matrix and the Born rule.",
+   "prior": "Intuitively, every quantity you can measure in quantum mechanics \u2014 energy, position, spin \u2014 is encoded by a special kind of matrix called a self-adjoint operator. \"Self-adjoint\" is the rule that guarantees the measurement outcomes (its eigenvalues) are real numbers, never imaginary ones. The average value you'd get over many measurements of a system in a state is its expectation value."
+  },
+  {
+   "slug": "vacuum-state",
+   "heading": "Vacuum state",
+   "definition": "Formally the vacuum $\\Omega$ is a unit vector ($\\lVert\\Omega\\rVert = 1$) that is invariant under the Poincare symmetry of spacetime and sits at the bottom of the energy spectrum. In PhysProof the WightmanTheory structure in PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean carries the vacuum directly: its vacuum, vacuum_norm ($\\lVert\\Omega\\rVert = 1$), and Poincare-invariance fields are part of the structure. The file is sorry-free and declares no axioms (verified by grep). Related: Wightman axioms, Fock space, creation/annihilation operators.",
+   "prior": "Intuitively, the vacuum is the \"nothing here\" state \u2014 the unique lowest-energy state with no particles in it. Every other state of the theory is built by acting creation operators on the vacuum, and the mass gap is the energy jump from the vacuum up to the first state that does contain a particle."
+  },
+  {
+   "slug": "uncertainty-principle",
+   "heading": "Heisenberg uncertainty principle",
+   "definition": "In its Robertson form, for two observables $A, B$ in a state $\\psi$ the standard deviations obey $\\Delta A \\cdot \\Delta B \\ge \\tfrac{1}{2}\\lvert\\langle [A,B]\\rangle\\rvert$, where $[A,B] = AB - BA$ is the commutator: observables that fail to commute cannot both be sharp. PhysProof proves this as uncertainty_principle in PhysProof/Physics/Quantum/HilbertSpaceQM.lean (geometric proof via mean-shifted operator norms + Cauchy\u2013Schwarz); it carries an assert_no_sorry guard and the whole file is sorry-free with no axioms (verified). See also ladder operators and the number operator.",
+   "prior": "Intuitively, some pairs of quantities \u2014 like position and momentum \u2014 can't both be pinned down at once. The more sharply you know one, the fuzzier the other must be. The principle puts a hard floor on how small the product of the two uncertainties can get."
+  }
+ ]
+}

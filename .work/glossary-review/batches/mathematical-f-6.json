@@ -1,0 +1,36 @@
+{
+ "id": "mathematical-f-6",
+ "section": "Mathematical foundations",
+ "terms": [
+  {
+   "slug": "spectral-theorem",
+   "heading": "spectral theorem",
+   "definition": "Formally, a self-adjoint operator $T$ is represented as $T = \\int_{\\sigma(T)} \\lambda \\, dE(\\lambda)$, an integral against a projection-valued measure $E$ supported on its real spectrum. This yields the continuous functional calculus $f(T) = \\int f(\\lambda)\\, dE(\\lambda)$, generalizing matrix diagonalization $A = Q \\Lambda Q^{-1}$ to the unbounded, continuous-spectrum setting. It is the load-bearing theorem behind quantum measurement and the energy spectrum that gives a mass gap. PhysProof builds the PVM and functional-calculus machinery toward this result rather than stating it in a single anchor file.",
+   "prior": "Intuitively, the spectral theorem says every self-adjoint operator can be diagonalized \u2014 even in infinite dimensions. The operator is entirely captured by its spectrum (its possible values) together with the projections onto the corresponding eigenspaces. It is the rigorous backbone of \"every observable has an eigenbasis.\""
+  },
+  {
+   "slug": "positive-semidefinite",
+   "heading": "positive semidefinite",
+   "definition": "Formally, a self-adjoint operator $M$ is positive semidefinite when $\\langle x, M x\\rangle \\ge 0$ for all $x$, equivalently when every value $\\lambda$ in its spectrum satisfies $\\lambda \\ge 0$. Positivity is exactly the condition a density matrix must meet (positive, trace one) to be a valid quantum state, and it is the algebraic shape of Osterwalder\u2013Schrader reflection positivity in constructive QFT. The notion is standard order theory on operators (Mathlib's order $0 \\le M$ on self-adjoint $M$); PhysProof uses it through its density-matrix and reflection-positivity development rather than a dedicated anchor file.",
+   "prior": "Intuitively, a positive semidefinite operator is the operator analogue of a nonnegative number: it never points a vector \"backward\" relative to itself. Energy operators, covariance matrices, and probability-carrying density matrices are all of this kind."
+  },
+  {
+   "slug": "compact-operator",
+   "heading": "compact operator",
+   "definition": "Formally, $T$ is compact when it maps the unit ball to a relatively compact set, equivalently it is a norm-limit of finite-rank operators. The spectral theorem for compact self-adjoint operators is especially clean \u2014 a discrete spectrum accumulating only at $0$ \u2014 which is why transfer matrices and integral operators with nice kernels are tractable. PhysProof's main result here is hilbertSchmidt_isCompact in PhysProof/Analysis/HilbertSchmidt.lean: every Hilbert\u2013Schmidt operator is compact, proved in session 649 via genuine finite-rank approximation after the IsHilbertSchmidt predicate was strengthened from a vacuous Fintype form to the real Summable form. A grep confirms the file has no term-level sorry and no in-file axiom declaration, and hilbertSchmidt_isCompact carries an assert_no_sorry guard re-enabled 2026-06-12 (verified).",
+   "prior": "Intuitively, a compact operator is \"almost finite-dimensional\": it squeezes bounded sets into nearly-compact ones, so it behaves much like a matrix. In particular a self-adjoint compact operator has a clean orthonormal eigenbasis with eigenvalues that can only pile up at $0$."
+  },
+  {
+   "slug": "hilbert-schmidt-operator",
+   "heading": "Hilbert-Schmidt operator",
+   "definition": "For an operator $T$ on a Hilbert space with orthonormal basis $(e_n)$, the Hilbert-Schmidt condition is $\\sum_n \\lVert T e_n\\rVert^2 PhysProof/Analysis/HilbertSchmidt.lean defines IsHilbertSchmidt as the genuine Summable form $\\text{Summable}\\,(n \\mapsto \\lVert T (b_n)\\rVert^2)$ \u2014 strengthened in s611 away from an earlier vacuous finite-index form. The theorem hilbertSchmidt_isCompact (HS $\\Rightarrow$ compact) was proved in s649 via finite-rank approximation (Bessel bound + tail Cauchy-Schwarz); the file carries 0 literal sorrys in code (guarded by assert_no_sorry) and its docstring records it as axiom-clean over the standard logical axioms. Mathlib carries no Hilbert-Schmidt theory, so this is in-house charter Layer 1 mathematics. Relevant to the transfer matrix and reflection positivity arms of the Yang-Mills road; lives over an $\\ell^2$ space.",
+   "prior": "Intuitively, a Hilbert-Schmidt operator is one whose \"matrix entries\" are small enough to square-sum to a finite total \u2014 a much stronger constraint than mere boundedness, and the next best thing to being genuinely finite-dimensional. That near-finiteness is exactly why it can be approximated by finite-rank pieces, and hence is automatically compact."
+  },
+  {
+   "slug": "lp-space",
+   "heading": "$\\\\ell^2$ space",
+   "definition": "Formally $\\ell^2 = \\{(a_n) : \\sum_n \\lvert a_n\\rvert^2 lp (fun _ : \u2115 => \u2102) 2, the carrier DiagH in PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean. That file builds the project's first genuinely unbounded concrete operator \u2014 the diagonal operator $D$ with $D e_n = \\lambda_n e_n$ \u2014 and proves it carries an unconditional Stone isometry (s584); the number operator is the special case $\\lambda_n = n$. The declarations there carry no literal sorrys in code (the public results are guarded by assert_no_sorry); the essential-self-adjointness statements invoke the Nelson analytic-vector axiom, while the Stone-isometry results are stated by the file as axiom-free. The Fock space construction also rests on $\\ell^2$.",
+   "prior": "Intuitively, $\\ell^2$ is the space of infinite sequences $(a_0, a_1, a_2, \\dots)$ whose squared magnitudes add up to something finite. It is the prototypical infinite-dimensional Hilbert space \u2014 what you get when an $n$-dimensional vector is allowed to have infinitely many coordinates, as long as the total \"energy\" stays bounded."
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+[
+ {
+  "file": "scripts/lake-build.sh",
+  "line": 61,
+  "title": "flock wait timeout (600s) falls through to building WITHOUT the lock — reintroduces the stampede for long builds",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "When the lock is contended, the waiter gives up after 600s and 'proceeds anyway', running a second concurrent lake build with no lock held. Full project builds are documented to take 30min-2h (project_gap_correctness_build memory), so any second session arriving during a full build will reliably hit the 10-minute timeout and start a duplicate build — exactly the intra-worktree stampede this wrapper was created to prevent (sessions 187/251/253).",
+  "evidence": "if ! flock -w 600 9 2>/dev/null; then\n            echo \"lake-build.sh: timed out waiting for lock after 600s. Proceeding anyway.\" >&2",
+  "proposed_solution": "Keep waiting with periodic status messages (loop on `flock -w 60 9` with a heartbeat echo), or make the timeout fail closed (exit non-zero with a clear message) instead of running unlocked; 600s-then-unlocked is the worst of both."
+ },
+ {
+  "file": "scripts/deploy-dashboard.sh",
+  "line": 418,
+  "title": "set -e aborts deploy mid-verification: $? captures after command substitutions are dead code",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The script runs under `set -euo pipefail`, but the post-deploy layers capture failures via `$?` after plain command substitutions: line 418-419 `PUPPETEER_OUTPUT=$(node \"$SMOKE_TEST\" ...)` / `PUPPETEER_EXIT=$?` and lines 384-386 (the JS-extract python followed by `if [ $? -ne 0 ]`). If the smoke test or extractor exits non-zero, set -e kills the whole script at the assignment, so the LAYER2/LAYER3 failure-handling branches, the 'POST-DEPLOY ISSUES / rollback' advice, and the final data sync (push-dashboard.sh, line 455) never run — the worker is already deployed but the run dies with an unexplained non-zero exit. Same class: a single transient kv_put_file curl failure inside the Lean-file/paper sync loops (lines 292-296, 313-315) aborts the deploy.",
+  "evidence": "PUPPETEER_OUTPUT=$(node \"$SMOKE_TEST\" --url \"https://${DOMAIN}\" --skip-server 2>&1)\n    PUPPETEER_EXIT=$?",
+  "proposed_solution": "Use the `VAR=$(cmd) || rc=$?` / `if ! VAR=$(cmd); then` pattern for every capture the script intends to inspect, and append `|| true` (or collect a failure count) on kv_put_file calls so one transient PUT cannot abort the deploy."
+ },
+ {
+  "file": "scripts/watch-build.sh",
+  "line": 157,
+  "title": "watch-build.sh invokes `lake build` directly, bypassing the mandatory flock wrapper",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "Project discipline (feedback_lake_build_wrapper memory, parallel-prove.sh line 286) routes every build through scripts/lake-build.sh so the .lake-build.lock serializes concurrent compilations. watch-build.sh is a long-running watcher that rebuilds on every file save with a raw `lake build`, so it can stampede against a session's or agent's locked build at any moment — the exact failure mode the wrapper exists to prevent.",
+  "evidence": "output=$(lake build \"$FULL_MODULE\" 2>&1) || true",
+  "proposed_solution": "Replace with `output=$(LAKE_NO_EMIT=1 bash scripts/lake-build.sh \"$FULL_MODULE\" 2>&1) || true` (the wrapper already handles logging and lock waiting)."
+ },
+ {
+  "file": "scripts/lake-build.sh",
+  "line": 83,
+  "title": "Cached-build exit code inferred from grep 'error:' on the log — gating callers can receive a wrong verdict",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "When a waiter reuses the just-finished build's output, BUILD_EXIT is inferred from `grep -q \"error:\"` on the log rather than the real exit status. A build that failed without printing an 'error:' token (OOM kill, interrupted lake, toolchain failure) is reported as PASS to the caller; conversely a passing log that merely contains the string 'error:' (e.g. quoted in a warning or trace message) is reported as FAIL. superend-session.sh's Phase 0 hard gate consumes this exit code (its line 172), so a false PASS can let a broken tree through the strictest build gate in the project.",
+  "evidence": "if grep -q \"error:\" \"$LOG_FILE\" 2>/dev/null; then\n                        BUILD_EXIT=1\n                    else\n                        BUILD_EXIT=0\n                    fi",
+  "proposed_solution": "Have the lock-holder write its real exit code next to the log (e.g. `echo $BUILD_EXIT > \"$LOG_FILE.exit\"` before releasing fd 9) and have the cache-reuse path read that file, falling back to a rebuild when it is absent."
+ },
+ {
+  "file": "scripts/push-dashboard.sh",
+  "line": 845,
+  "title": "X-Sync-Key passed on the curl command line (ps-visible), against the project's own pattern",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "security",
+  "description": "push-dashboard.sh sends the sync secret as a literal -H argument (also lines 1085 and 1094), making it readable in /proc/*/cmdline for the duration of every sync. The sibling scripts treat this as a real exposure: emit.sh pipes the header via stdin (`-H @-`, its line 87-89) and deploy-dashboard.sh uses a 0600 header file explicitly 'to avoid exposing API key in ps aux' (its lines 226-230). Single-user machine mitigates, but the inconsistency means the project's most frequently-run network script is the one that leaks.",
+  "evidence": "-H \"X-Sync-Key: ${SYNC_KEY}\" \\",
+  "proposed_solution": "Adopt the emit.sh pattern: `printf 'X-Sync-Key: %s\\n' \"$SYNC_KEY\" | curl ... -H @-` (or a umask-077 mktemp header file as in deploy-dashboard.sh) for all three curl calls."
+ },
+ {
+  "file": "scripts/lake-build.sh",
+  "line": 56,
+  "title": "Dead OTHER_PID probe misuses flock CLI — locks/creates a file literally named '9'",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "dead-code",
+  "description": "`flock -n 9 echo \"free\"` is the file-plus-command form of flock(1): '9' is treated as a FILE path (created in the current directory if absent), not file descriptor 9, and the lock tested is on that junk file — so the expression evaluates to 'free' regardless of the real lock state. OTHER_PID is then never referenced anywhere in the script. Side effect: a stray file named '9' can appear in whatever directory the caller ran from whenever lock contention occurs.",
+  "evidence": "OTHER_PID=$(flock -n 9 echo \"free\" 2>/dev/null || lsof -t \"$LOCK_FILE\" 2>/dev/null | head -1 || echo \"?\")",
+  "proposed_solution": "Delete the line (the message on line 57 doesn't use it), or if the holder PID is genuinely wanted, use `lsof -t \"$LOCK_FILE\"` alone."
+ },
+ {
+  "file": "scripts/watch-build.sh",
+  "line": 34,
+  "title": "--heartbeat-warn parsing broken (shift inside for-loop) and grep -c '|| echo 0' two-line bug",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The flag loop does `shift` inside `for arg in \"$@\"` and reads `${2:-}`, which only works when --heartbeat-warn happens to be $2; with `Module --once --heartbeat-warn 500`, HEARTBEAT_WARN becomes the literal string '--heartbeat-warn' and the later integer comparison `[ \"$hb\" -gt \"$HEARTBEAT_WARN\" ]` (line 109) throws an integer-expression error. Separately, line 170 `sorry_count=$(grep -c '\\bsorry\\b' \"$FILE_PATH\" 2>/dev/null || echo 0)` reproduces the exact two-line \"0\\n0\" bug that lake-build.sh lines 130-133 document fixing (grep -c prints 0 AND exits 1), corrupting the emitted build message.",
+  "evidence": "--heartbeat-warn)\n            shift\n            HEARTBEAT_WARN=\"${2:-400000}\"\n            ;;",
+  "proposed_solution": "Parse flags with a while/case/shift loop over the positional parameters (as prune-stale-worktrees.sh does), and change line 170 to `|| true` with a `${sorry_count:-0}` default."
+ },
+ {
+  "file": "scripts/deploy-dashboard.sh",
+  "line": 491,
+  "title": "set -e aborts deploy verification on any Puppeteer smoke failure: Layer-3 tolerance logic is dead code, KV data sync and Layer-4 probes are skipped, and the exit code violates the documented contract",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "The script runs under `set -euo pipefail` (line 17). tests/dashboard-smoke.js sets exitCode=1 on ANY failed assertion (line 428: `if (!r.pass) exitCode = 1;`, line 462: `process.exit(exitCode)`). So the command substitution `PUPPETEER_OUTPUT=$(node \"$SMOKE_TEST\" ...)` at line 491 aborts the whole script the moment one non-core smoke check fails — before the carefully built core-vs-non-core logic at lines 494-513 (which exists precisely to tolerate non-core failures) can run. PUPPETEER_EXIT=$? at line 492 is dead. Consequences: the push-dashboard.sh data sync (line 522) and Layer-4 API probes never run, and the script exits 1 — documented at lines 10-12 as 'pre-deploy gate / deploy failure' — even though the worker was already deployed (should be exit 2, 'deployed but verification failed'), so callers like retry_cmd misclassify the failure.",
+  "evidence": "PUPPETEER_OUTPUT=$(node \"$SMOKE_TEST\" --url \"https://${DOMAIN}\" --skip-server 2>&1)\n    PUPPETEER_EXIT=$?  (under `set -euo pipefail`, while dashboard-smoke.js does `process.exit(exitCode)` with exitCode=1 on any failed check)",
+  "proposed_solution": "Capture the exit status without triggering errexit: `PUPPETEER_EXIT=0; PUPPETEER_OUTPUT=$(node \"$SMOKE_TEST\" --url ... --skip-server 2>&1) || PUPPETEER_EXIT=$?`, then let the existing CORE_PASS logic decide PROD_OK.",
+  "verifier_note": "Confirmed: set -euo pipefail (line 17) is never relaxed; dashboard-smoke.js exits 1 on ANY failed assertion (lines 428/462); the bare assignment at line 491 therefore aborts the script on any non-core smoke failure, after the worker was already deployed at line 300 — making PUPPETEER_EXIT (492) and the core-vs-non-core tolerance block (499-513) dead, skipping push-dashboard data sync (522) and Layer-4 probes (524-571), and exiting 1 instead of the documented 2, exactly the retry_cmd/loop_publish misclassification the script's own 2026-06-10 audit comment (lines 406-409) warns about. The only EXIT traps just rm temp files and don't mask the status."
+ },
+ {
+  "file": "scripts/deploy-dashboard.sh",
+  "line": 459,
+  "title": "Layer-2 JS extraction: the `if [ $? -ne 0 ]` fallback is unreachable under set -e; an empty production response kills the script with the wrong exit code",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "The Layer-2 python extraction (lines 446-457) calls sys.exit(1) when no substantial inline script is found — which happens whenever PROD_HTML is empty (the curl at line 414 falls back to \"\" on transient edge failure). Under `set -euo pipefail` that non-zero exit terminates the whole script at line 457, so the graceful degradation branch `if [ $? -ne 0 ] ...` at line 459 ('Could not extract client JS', LAYER2_OK=false, continue) is dead code. The script dies with exit 1 (documented as pre-deploy failure) after a successful deploy, skipping Layers 3-4 and the KV data sync.",
+  "evidence": "\" <<< \"$PROD_HTML\" > \"$JS_TMP\" 2>/dev/null\n\nif [ $? -ne 0 ] || [ ! -s \"$JS_TMP\" ]; then\n    echo \"  ⚠ Layer 2 (JS syntax): Could not extract client JS\"",
+  "proposed_solution": "Guard the extraction: append `|| true` to the python command (or use `if ! python3 ... ; then`), so the intended LAYER2_OK=false path actually executes."
+ },
+ {
+  "file": "scripts/deploy-dashboard.sh",
+  "line": 360,
+  "title": "KV data sync: one transient curl failure aborts the entire script silently mid-sync under set -e",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "kv_put_file (lines 334-342) runs `curl -sf ... >/dev/null 2>&1` and its return status propagates. Every call site (line 347 claude-md, the docs loop at 350-354, and the ~1500-file Lean loop at 360-364) invokes it as a bare statement under `set -euo pipefail`, so a single transient Cloudflare 5xx/timeout kills the deploy script with exit 1, with all diagnostics discarded (curl output is redirected to /dev/null), partway through the KV sync — after the worker deploy already succeeded. The remaining files, paper sync, and all post-deploy verification are skipped.",
+  "evidence": "kv_put_file() { ... curl -sf -X PUT ... --data-binary \"@${file}\" >/dev/null 2>&1\n}\n...\nfind \"$PROJECT_DIR/PhysProof\" -name \"*.lean\" -type f | while read -r f; do ... kv_put_file \"$key\" \"$f\"\ndone",
+  "proposed_solution": "Make per-file puts non-fatal and counted: `kv_put_file \"$key\" \"$f\" || { echo \"  ⚠ KV put failed: $key\"; KV_FAIL=$((KV_FAIL+1)); }`, and report the failure count at the end (optionally gating PROD_OK if it is large). Consider the bulk-write KV API to replace 1500 sequential PUTs."
+ },
+ {
+  "file": "scripts/deploy-dashboard.sh",
+  "line": 431,
+  "title": "Post-deploy Layer 1 and Layer 3 use the exact pipefail+grep -q pattern the script's own comment documents as broken",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "Lines 137-142 document why `echo | grep -q` is unsafe under pipefail on a ~1.3 MB body (grep -q closes stdin on match, echo gets SIGPIPE, pipefail flips the result) and fix the PRE-deploy smoke to use bash glob matching. But the POST-deploy Layer 1 at lines 430-435 still does `if ! echo \"$PROD_HTML\" | grep -q \"$marker\"` on the same-size production HTML — producing spurious 'edge may still be propagating' warnings on a successful match. Worse, line 501 (`if echo \"$PUPPETEER_OUTPUT\" | grep \"$core_check\" | grep -q \"FAIL\"`) has the inverted failure mode: a SIGPIPE on the middle grep makes the pipeline non-zero, the if-condition false, and a GENUINE core-check FAIL is silently treated as a pass — weakening the deploy gate.",
+  "evidence": "for marker in \"app-shell\" \"id=\\\"header\\\"\" \"id=\\\"content\\\"\"; do\n    if ! echo \"$PROD_HTML\" | grep -q \"$marker\"; then  ...and line 501: if echo \"$PUPPETEER_OUTPUT\" | grep \"$core_check\" | grep -q \"FAIL\"; then",
+  "proposed_solution": "Apply the same fix the script already uses pre-deploy: bash substring/glob matching (`[[ \"$PROD_HTML\" == *\"$marker\"* ]]`, and for Layer 3 `[[ \"$PUPPETEER_OUTPUT\" == *\"FAIL\"*\"$core_check\"* ]]` or grep into a variable first)."
+ },
+ {
+  "file": "scripts/lake-build.sh",
+  "line": 39,
+  "title": "Log/sidecar paths and the .env check are cwd-relative while the lock is absolute — invoking from a non-root cwd breaks cache reuse and silently skips emission",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "The script computes PROJECT_ROOT and uses it for LOCK_FILE, but LOG_FILE defaults to the relative `.last-build-output` (plus `.target`/`.exit` sidecars) and the emission gate checks `[ ! -f .env ]` relative to the caller's cwd. Two invocations from different directories share the same flock but read/write different log files, so the lock-waiter cache-reuse path (lines 87-118) reads a stale or missing log/exit sidecar, and any invocation from outside the repo root drops its log in the wrong directory and silently skips dashboard emission.",
+  "evidence": "LOG_FILE=\"${LAKE_BUILD_LOG:-.last-build-output}\"\nLOCK_FILE=\"$PROJECT_ROOT/.lake-build.lock\"  ... if [ ! -f \"$EMIT\" ] || [ ! -f .env ]; then",
+  "proposed_solution": "Default LOG_FILE to \"$PROJECT_ROOT/.last-build-output\" and test \"$PROJECT_ROOT/.env\" (or `cd \"$PROJECT_ROOT\"` once after resolving paths)."
+ },
+ {
+  "file": "scripts/deploy-dashboard.sh",
+  "line": 38,
+  "title": "Stale count in deploy comment: '13 build-time paper/essay assets' — there are now 14 bundlers and 15 asset imports",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "The bundle-regeneration loop is glob-based (`scripts/bundle-*.js`), so wiring is correct and self-extending — the previously documented 'bundle not auto-wired into make deploy' gotcha is fixed. But the comment pins the count at 13 while scripts/ now contains 14 bundlers (bundle-cardreader-essay.js was added) and dashboard/src/index.js imports 15 assets (13 bundled papers/essays + cardreader-essay.js + the static mascot.js). The hardcoded count will keep drifting and could mislead a future audit into thinking a bundler is missing or extra.",
+  "evidence": "# dashboard/src/index.js imports 13 build-time paper/essay assets that only\n# scripts/bundle-*.js regenerate;",
+  "proposed_solution": "Drop the hardcoded number from the comment ('imports the build-time paper/essay assets...'); the loop already prints the live BUNDLE_COUNT."
+ },
+ {
+  "file": "scripts/deploy-dashboard.sh",
+  "line": 352,
+  "title": "Deploy-time doc sync writes to dead KV keys (doc:NAME) that the worker never reads (doc-name)",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "deploy-dashboard.sh syncs reference docs to KV under keys like 'doc:ARCHITECTURE', but the worker's /api/doc handler reads 'doc-' + name.toLowerCase() (routes.js:704), which is only ever written by the /api/sync handler (routes.js:449) fed by push-dashboard.sh. The deploy-time sync is therefore a complete no-op for the live site while printing 'Reference docs synced', and it accumulates orphaned doc: keys in KV. The deploy list also omits BRIEFING-SYSTEM and FRONTIER-RESEARCH which /api/doc allowlists, confirming this block is stale legacy code.",
+  "evidence": "kv_put_file \"doc:${doc}\" \"$PROJECT_DIR/docs/${doc}.md\"   (vs routes.js:704: const doc = await env.PHYSPROOF.get(\"doc-\" + name.toLowerCase());)",
+  "proposed_solution": "Change the key to match the worker's read path: kv_put_file \"doc-$(echo \"$doc\" | tr 'A-Z' 'a-z')\" ... and align the doc list with the /api/doc allowlist — or delete the block entirely since push-dashboard.sh already syncs docs via /api/sync."
+ },
+ {
+  "file": "scripts/push-dashboard.sh",
+  "line": 250,
+  "title": "Invalid grep regex makes the dashboard's weak_axioms honesty stat permanently zero",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The pattern '@[nolint.*barePropField' contains an unmatched '[' — GNU grep exits 2 with 'Unmatched [, [^, [:, [., or [=' and empty stdout (verified), so weak_axiom_count is silently computed as 0 on every push. The audit_db['auto_checks']['weak_axioms'] figure shipped to the public dashboard can therefore never report a nonzero count, no matter how many @[nolint barePropField] suppressions accumulate in the Lean sources. Current real count is ~0, so today's display happens to be right, but the detector is structurally broken — exactly the silent-failure class the project's honesty discipline targets.",
+  "evidence": "['grep', '-rc', '@[nolint.*barePropField', 'PhysProof/', '--include=*.lean'],",
+  "proposed_solution": "Escape the bracket: '@\\[nolint.*barePropField' (or use a fixed string '-F' on 'nolint' plus a second filter), and have the except/empty-stdout path log a warning instead of defaulting to 0 so a failing detector is visible."
+ },
+ {
+  "file": "scripts/deploy-dashboard.sh",
+  "line": 378,
+  "title": "Paper paths from .papers-db are interpolated into python3 -c source — same injection class the 2026-06-10 audit fixed in push-inverter.sh",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "security",
+  "description": "$paper_path (a key read from .papers-db) is spliced directly into Python source inside double quotes: .get('$paper_path',{}). A path containing a single quote breaks the script, and a crafted key would execute arbitrary Python during deploy. The data source is repo-local (generated by the papers exporter), so exploitation requires repo write access, but this is precisely the pattern the project's own prior audit remediated in push-inverter.sh ('Never interpolate them into Python source'), and it remains here in the deploy path.",
+  "evidence": "html = db.get('files',{}).get('$paper_path',{}).get('paper','')",
+  "proposed_solution": "Pass the path as an argument or environment variable: python3 -c \"import json,sys; ...get(sys.argv[2],...)\" \"$PAPERS_DB\" \"$paper_path\", keeping the -c source static."
+ }
+]

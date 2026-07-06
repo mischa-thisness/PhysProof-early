@@ -1,0 +1,212 @@
+[
+ {
+  "file": "tests/dashboard-smoke.js",
+  "line": 214,
+  "title": "Deploy-gating smoke test hardcodes pass:true on all structural assertions — blank dashboard cannot fail the gate",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "8 of the 10 smoke-test assertions are hardcoded `pass: true` ('Soft'), including the three structural checks (#app-shell, #header, #content exists+visible). scripts/deploy-dashboard.sh Layer 3 (~line 426) greps the smoke output for FAIL on exactly 'app-shell', '#header', '#content' as 'Core checks that MUST pass' — but those assertions can never emit FAIL, so CORE_PASS is always true. A deployment that renders no app shell at all (blank live dashboard) passes post-deploy verification; the only hard checks left are body.innerText > 100 chars and a near-vacuous d3-error check.",
+  "evidence": "pass: true, // Soft: local wrangler may serve papers index instead of SPA  (same pattern at lines 227, 241; deploy-dashboard.sh: `for core_check in \"app-shell\" \"#header\" \"#content\"; do ... grep -q \"FAIL\"`)",
+  "proposed_solution": "Make the three structural assertions real (pass: bAppShell.exists && bAppShell.visible), keeping a --soft flag for the local-wrangler papers-index case, or have deploy-dashboard.sh key its core checks off assertions that can actually fail.",
+  "verifier_note": "Confirmed and slightly understated: 8/10 assertions including all three structural checks are hardcoded pass:true (smoke.js lines 214/227/240), the deploy script's core_check grep (deploy-dashboard.sh L427-431) can therefore never see FAIL, and additionally PUPPETEER_EXIT (L419) is captured but never used while Layer 1 is non-blocking by design (s394) and Layer 2's extraction-failure path doesn't set PROD_OK=false — so a runtime-crashed blank shell prints 'Dashboard verified and live'; the only caveat is that post-deploy verification is advisory (warn-only, no rollback), keeping this at most one severity level high, not two."
+ },
+ {
+  "file": "tests/dashboard-smoke.js",
+  "line": 279,
+  "title": "pageerror listener registered after navigation + 5s render wait — the only console-error assertion misses all load-time errors",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The `pageerror` collector is attached in section 7b, after page.goto (line 174) and the 5-second render sleep (line 180). Any JS exception thrown during initial SPA render — the exact failure class that produces a blank dashboard — is never captured, so assertion VIZ-D3-03 ('no d3-related console errors', one of only two hard assertions) is effectively vacuous: it can only see errors raised in the ~1s window after section 7b starts.",
+  "evidence": "const pageErrors = [];\n    page.on('pageerror', err => pageErrors.push(err.message));  // section 7b, after goto+5s wait",
+  "proposed_solution": "Move `page.on('pageerror', ...)` to immediately after `browser.newPage()` (before setRequestInterception/goto), and consider asserting on ALL page errors, not only d3-related ones."
+ },
+ {
+  "file": "dashboard/src/api/routes.js",
+  "line": 249,
+  "title": "Non-atomic KV read-modify-write on the 'events' ring buffer loses events under concurrent emits",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "POST /api/event does get('events') → push → put('events'). Workers KV has no transactions and last-write-wins; two concurrent emits read the same ring and one overwrites the other's event. Concurrency is an explicit use case here — the rate limit was raised to 120/min specifically for '6 agents * sysmetrics + manual emits' (comment at line 57) — so cognitive-feed events are silently dropped under exactly the parallel-session load the endpoint was tuned for. The same lost-update class affects the 'sysmetrics' ring (lines 218–221) and the /api/sync 'history' append (lines 442–450).",
+  "evidence": "const events = await env.PHYSPROOF.get(\"events\", \"json\") || [];\n...\nif (!recentKeys.has(dedupKey)) events.push(event);\nawait env.PHYSPROOF.put(\"events\", JSON.stringify(events.slice(-1000)));",
+  "proposed_solution": "Move the event ring to a Durable Object (or queue events under per-event keys with a list-based reader) so appends are serialized; at minimum document the loss window and batch client-side emits."
+ },
+ {
+  "file": "dashboard/src/api/routes.js",
+  "line": 104,
+  "title": "/api/state ETag ignores universe-metrics and session updates — conditional requests can 304 on stale data",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The /api/state ETag is derived only from last-sync + last-activity. But POST /api/universe-metrics (lines 135–142) writes the 'universe-metrics' key without touching 'last-activity', and POST /api/session (line 454ff) rewrites the 'sessions' blob without touching either key — yet both universeMetrics and sessions are served by /api/state. A client sending If-None-Match keeps receiving 304 with stale data until some unrelated event bumps last-activity. Currently masked in practice because syncs/events usually arrive together, but the cache key does not cover the data it guards.",
+  "evidence": "const etagBase = String(lastSync || '') + '|' + String(lastActivity || '') + '|' + include;  // while /api/universe-metrics POST does only: await env.PHYSPROOF.put(\"universe-metrics\", body);",
+  "proposed_solution": "Bump 'last-activity' (or a dedicated 'state-version' counter) in every POST handler that writes a key served by /api/state (universe-metrics, session POST/DELETE, heartbeats if ever included)."
+ },
+ {
+  "file": "dashboard/src/api/routes.js",
+  "line": 756,
+  "title": "Unvalidated numeric query params: /api/analytics?days=abc throws to a 500; /api/events?limit=abc bypasses the limit",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "parseInt of attacker-controlled query strings is never NaN-checked. /api/analytics?days=abc yields days=NaN → `new Date(now.getTime() - NaN)` → Invalid Date → `from.toISOString()` throws RangeError → 500 'Internal server error' on every such request (also poisons cacheKey 'analytics-cache-NaNd'). /api/events?limit=abc yields slice(NaN) → slice(0) → returns the ENTIRE 1000-event ring instead of the default 50, defeating the limit. /api/search limit=abc returns Math.min(NaN,50)=NaN → slice(0,NaN) → always-empty results.",
+  "evidence": "const days = Math.min(parseInt(url.searchParams.get(\"days\") || \"7\"), 90);\n...\nconst from = new Date(now.getTime() - days * 86400000);",
+  "proposed_solution": "Clamp every parsed query number with a helper: `const n = parseInt(v, 10); return Number.isFinite(n) ? Math.min(Math.max(n, min), max) : fallback;` and apply to days/limit in /api/analytics, /api/events, /api/search."
+ },
+ {
+  "file": "dashboard/src/api/routes.js",
+  "line": 817,
+  "title": "/api/analytics never checks cfResp.ok — upstream Cloudflare GraphQL outage is misreported as client 400 'Invalid JSON'",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "The fetch to api.cloudflare.com goes straight to `await cfResp.json()` with no res.ok check and no local try/catch. If CF returns an HTML 5xx error page, .json() throws SyntaxError, which index.js's global catch (line 447) maps to status 400 / 'Invalid JSON' — labeling an upstream server outage as a malformed client request, which makes the failure hard to diagnose from the dashboard side.",
+  "evidence": "const cfData = await cfResp.json();  // no cfResp.ok check; index.js: const status = err instanceof SyntaxError ? 400 : 500;",
+  "proposed_solution": "Check `if (!cfResp.ok) return Response.json({ error: 'CF analytics upstream ' + cfResp.status }, { status: 502, ... })` and wrap .json() in a local try returning 502."
+ },
+ {
+  "file": "dashboard/src/api/routes.js",
+  "line": 163,
+  "title": "Off-by-one in '[hypothesis]' prefix stripping eats the first message character when no space follows the tag",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "'[hypothesis]' is 12 characters, but the promotion code slices at 13. It works only because emitters happen to put a space after the tag; an emit of '[hypothesis]text' is stored as 'ext' — silent corruption of the first character of the hypothesis message in the live feed.",
+  "evidence": "event.message = event.message.slice(13).trimStart();",
+  "proposed_solution": "Use `event.message.slice('[hypothesis]'.length).trimStart()` (i.e. slice(12)); the existing trimStart already handles the optional space."
+ },
+ {
+  "file": "tests/dashboard-mobile-audit.js",
+  "line": 63,
+  "title": "Mobile-audit DEFAULT_ROUTES still includes retired routes (/paradigm, /learn, /text) that the Worker now 404s",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "dead-code",
+  "description": "The SPA_ROUTES allowlist in dashboard/src/index.js (lines 420–425) no longer contains /paradigm, /learn, or /text (retired in s579), so the Worker returns a plain 'Not found' for them. The mobile audit still drives all three at 4 widths each, producing 12 guaranteed BLANK results per run — noise that wastes ~1–2 minutes and trains readers to ignore BLANK flags, which is exactly the flag that should signal a real regression.",
+  "evidence": "'/paradigm',         // Trust pyramid / validation / coverage\n  '/learn',            // Diagrams + educational content\n... '/text',             // Plain-text mode",
+  "proposed_solution": "Remove the three retired routes from DEFAULT_ROUTES (or derive the list from index.js SPA_ROUTES so the two cannot drift again)."
+ },
+ {
+  "file": "dashboard/src/api/routes.js",
+  "line": 539,
+  "title": "/api/sessions KV list has no cursor pagination — silently truncates at 1000 sessions",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "env.PHYSPROOF.list({prefix:'session:'}) returns at most 1000 keys and the code never checks list_complete or follows the cursor. The inline comment says '~500 sessions, so a single page suffices for now', but the project is at 613+ sessions and growing by several per day under the autonomous loop; when the count crosses 1000 the journal index will silently drop entries with no error.",
+  "evidence": "const listed = await env.PHYSPROOF.list({ prefix: \"session:\" });  // comment: \"the project has ~500 sessions, so a single page suffices for now\"",
+  "proposed_solution": "Loop on `listed.cursor` until `list_complete` is true, concatenating keys; it is a 3-line while loop and removes the time bomb."
+ },
+ {
+  "file": "dashboard/src/api/cors.js",
+  "line": 16,
+  "title": "SYNC_KEY auth uses non-constant-time string comparison",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "security",
+  "description": "checkAuth compares the X-Sync-Key header to the secret with `!==`, a short-circuit comparison whose timing leaks prefix-match length. All write endpoints (sync, event, session, reports, heartbeats) gate on this. Practical exploitability over Cloudflare's edge jitter is low, but the fix is one line and this is the project's only write credential.",
+  "evidence": "if (key !== env.SYNC_KEY) {\n    return Response.json({ error: \"unauthorized\" }, { status: 401, headers: corsHeaders });",
+  "proposed_solution": "Compare fixed-length digests instead: hash both values (e.g. SHA-256 via crypto.subtle) and compare the digests, or use a constant-time byte comparison."
+ },
+ {
+  "file": "dashboard/src/index.js",
+  "line": 95,
+  "title": "/og-image.png serves SVG content — major social crawlers do not render SVG og:images",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The route is named .png and is presumably referenced from og:image/twitter:image meta tags, but the response body is SVG with Content-Type image/svg+xml. Twitter/X, Facebook, and most link-preview crawlers reject SVG images, so social previews silently show no image — the dynamic done/open stats the route was built to display never reach the audience it targets.",
+  "evidence": "return new Response(ogSvg, {\n          headers: withSecurityHeaders({\n            \"Content-Type\": \"image/svg+xml; charset=utf-8\",",
+  "proposed_solution": "Render a real PNG (e.g. via workers-og / resvg-wasm) or pre-generate a static PNG at deploy time and serve that, keeping the SVG route for in-app use."
+ },
+ {
+  "file": "dashboard/src/api/routes.js",
+  "line": 114,
+  "title": "Hardcoded dead field totalSessionProven: 0 in /api/state",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "dead-code",
+  "description": "/api/state always returns totalSessionProven: 0; no file under dashboard/src references the field (grep over the tree, including shell.js, returns only this definition). It is either dead weight or, worse, a trap for a future consumer that would display a perpetually-zero 'proven' total on a project whose headline metric is 812 done.",
+  "evidence": "totalSessionProven: 0,",
+  "proposed_solution": "Delete the field, or compute it from the sessions blob (sum of sorrys_proved) if it is meant to be real."
+ },
+ {
+  "file": "dashboard/src/api/routes.js",
+  "line": 59,
+  "title": "In-memory rate limiter is per-isolate — the 120/min cap is not actually enforced globally",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "_rateBuckets is a module-level Map in a Cloudflare Worker. Each isolate (per PoP, and multiple per PoP under load) gets its own Map, so the documented 120 req/min/endpoint cap multiplies by isolate count and resets on eviction. Anyone with the sync key (or an attacker hammering unauth'd endpoints to provoke 429s) is bounded far more loosely than the comment claims; KV write quotas are the real backstop.",
+  "evidence": "// Simple in-memory rate limiter: 120 requests per minute per endpoint.\nvar _rateBuckets = new Map();",
+  "proposed_solution": "Either accept and document the per-isolate semantics in the comment, or move limiting to a Durable Object / KV timestamp like api/data.js does for refresh."
+ },
+ {
+  "file": "dashboard/src/api/data.js",
+  "line": 84,
+  "title": "Unauthenticated /api/data/:dataset/refresh rate limit is TOCTOU-racy — recordRefresh runs after a multi-second fetch",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "The refresh endpoint requires no auth, and its 1-per-minute KV rate limit checks the timestamp before resolveData() but only records it after the upstream fetch completes — fetchPDG alone takes 3+ seconds (6 serialized requests with 600ms delays). Concurrent unauthenticated POSTs within that window all pass checkRateLimit and each fires a full upstream fetch burst at pdgapi.lbl.gov / NIST, defeating the rate-limit-protection design note D-09.",
+  "evidence": "var rateCheck = await checkRateLimit(env, dataset);\n... var result = await resolveData(env, dataset, true);\n      await recordRefresh(env, dataset);",
+  "proposed_solution": "Record the refresh timestamp immediately after the rate check passes (before resolveData), and optionally clear it on failure; or auth-gate the refresh route."
+ },
+ {
+  "file": "dashboard/src/api/routes.js",
+  "line": 597,
+  "title": "DELETE /api/session/:id returns 404 even when it just deleted the per-key entry",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "When the session id is absent from the legacy blob but exists as a per-key 'session:<id>' entry, the handler deletes that entry and then returns 404 'Session not found'. A cleanup script checking the status code will conclude the delete failed (and possibly retry or alert) when it actually succeeded.",
+  "evidence": "if (filtered.length === before) {\n          // Not in the blob, but it may still exist as a per-key entry — delete\n          await env.PHYSPROOF.delete(\"session:\" + sid);\n          return new Response(JSON.stringify({ ok: false, error: \"Session not found\" }), { status: 404, ...",
+  "proposed_solution": "Read the per-key entry first; if it existed, delete it and return ok:true with removed:1; return 404 only when neither store contained the id."
+ },
+ {
+  "file": "dashboard/src/api/data.js",
+  "line": 93,
+  "title": "Unauthenticated POST /api/data/:dataset/refresh rate limit has a TOCTOU window — concurrent requests bypass the 1/min cap and amplify to upstream APIs",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "security",
+  "description": "The refresh endpoint requires no auth (by design, it backs the public Refresh button) and relies on a KV timestamp for its 1-per-minute limit. checkRateLimit reads the timestamp BEFORE the upstream fetch, but recordRefresh writes it only AFTER resolveData completes — for the PDG path that is ~4-13 s of serialized upstream fetches (6 requests with 600 ms delays). Any number of concurrent unauthenticated POSTs issued inside that window all pass the check, each triggering its own upstream fetch storm against pdgapi.lbl.gov / physics.nist.gov / hepdata.net plus KV writes. Abuse risks getting the Worker rate-limited or banned by those scientific APIs, breaking the live-data feature.",
+  "evidence": "var result = await resolveData(env, dataset, true);\n      await recordRefresh(env, dataset);",
+  "proposed_solution": "Record the refresh timestamp BEFORE starting the upstream fetch (write-then-fetch), e.g. call recordRefresh immediately after checkRateLimit passes; optionally roll it back on failure or just accept a 1-minute lockout on failed refreshes."
+ },
+ {
+  "file": "dashboard/src/api/routes.js",
+  "line": 1000,
+  "title": "/api/reports, /api/diagrams and /api/annotations POSTs have no request-size cap, unlike every other write route",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "The hardening pass gave /api/sync (8 MB), /api/session (2 MB), /api/heartbeats (4 MiB), /api/event (100 KB), /api/universe-metrics (512 KB) and /api/search-index (10 MB) explicit 413 checks, but /api/reports, /api/diagrams and /api/annotations buffer request.text()/request.json() with no length check. An (authenticated) oversized push loads the whole body into Worker memory and then fails deep in the KV put (25 MB value limit) as a generic 500 instead of a clear 413, and a single report.markdown larger than 25 MB poisons the loop that writes per-report keys.",
+  "evidence": "var reportsRawBody;\n        try { reportsRawBody = await request.text(); } catch (e) {",
+  "proposed_solution": "Add the same pattern used by the sibling routes: if (rawBody.length > N) return 413, with N sized to each payload (e.g. 8 MB for reports, 4 MB for diagrams, 2 MB for annotations)."
+ },
+ {
+  "file": "dashboard/src/api/routes.js",
+  "line": 794,
+  "title": "Unauthenticated /api/analytics?days=<non-numeric> throws RangeError (NaN date) and returns 500",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "days is computed as Math.min(parseInt(param), 90); a non-numeric value yields NaN, which survives the Math.min and produces from = new Date(NaN). Execution reaches from.toISOString() in the GraphQL filter (line 845), which throws RangeError: Invalid time value — caught by the index.js top-level handler as a generic 500. Negative values (?days=-5) similarly produce a from-date in the future and a nonsensical query. The endpoint is unauthenticated, so any visitor can trigger the 500 path.",
+  "evidence": "const days = Math.min(parseInt(url.searchParams.get(\"days\") || \"7\"), 90);",
+  "proposed_solution": "Clamp and validate: const n = parseInt(...); const days = Number.isFinite(n) ? Math.min(Math.max(n, 1), 90) : 7;"
+ },
+ {
+  "file": "dashboard/src/api/cors.js",
+  "line": 16,
+  "title": "SYNC_KEY checked with non-constant-time string comparison",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "security",
+  "description": "checkAuth compares the attacker-supplied X-Sync-Key header to env.SYNC_KEY with plain !==, which short-circuits on the first differing character. This is the single auth gate for every write endpoint (/api/sync, /api/event, /api/heartbeats, /api/session DELETE, etc.). Network jitter across Cloudflare's edge makes practical timing extraction very hard, but a constant-time comparison is a one-line fix for the project's only credential check.",
+  "evidence": "if (key !== env.SYNC_KEY) {",
+  "proposed_solution": "Compare digests instead of raw strings, e.g. hash both values with crypto.subtle.digest (or use crypto.subtle.timingSafeEqual on equal-length encoded buffers) before comparing."
+ }
+]

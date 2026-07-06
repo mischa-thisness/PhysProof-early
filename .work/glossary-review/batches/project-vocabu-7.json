@@ -1,0 +1,36 @@
+{
+ "id": "project-vocabu-7",
+ "section": "Project vocabulary",
+ "terms": [
+  {
+   "slug": "compression-intelligence",
+   "heading": "Compression Is Intelligence (compiled)",
+   "definition": "The four classical results land as real, in-house theorems: entropy as expected surprisal, the source-coding bounds $H \\le L Kraft), and cross-entropy $\\ge$ entropy. The three caveats stay open as permanent sorrys. The anchor PhysProof/Foundations/Metatheory/CompressionIntelligence.lean is not sorry-free: verified to carry exactly 3 standalone sorry proof terms (compression_is_not_understanding, optimal_compressor_unrealizable, loss_minimization_is_not_agency) and zero axiom declarations, all tagged permanent-by-design. The underlying coding theorems live sorry-free in PhysProof/Foundations/InformationTheory/. Related: Kolmogorov complexity, Solomonoff prior.",
+   "prior": "Intuitively, there's a popular slogan \u2014 to compress data well you must understand it, so compression is intelligence. This module takes 3Blue1Brown's \"Reinventing Entropy\" lesson and compiles its claims into Lean, separating the four that are genuine mathematics from the three that are caveats the slogan papers over."
+  },
+  {
+   "slug": "reverse-elephant-phenomena",
+   "heading": "Reverse Elephant phenomena (the five names)",
+   "definition": "The five are Anamorphosis (locally clean but globally curved), Blocked (the patches refuse to glue at all), Cornucopia (too many incompatible gluings), Diagonalisation (self-reference breaks the gluing), and Phantom (a patch that looks real but isn't \u2014 the paper's in-reply fifth). The anchor PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean is verified genuinely sorry-free and axiom-free (every sorry sits in a comment; no axiom declarations exist), defining classifyPhenomenon : ProofKind \u2192 Phenomenon and the omnibus five_to_four_correspondence that maps these onto the five proof-kind buckets. The correspondence is a tautology of construction (disclosed in-module): the map is defined to make the bijection hold, so the content is in the cited witnesses, not the bijection itself. See Reverse Elephant, Chiang Test.",
+   "prior": "Intuitively, these are five named ways that truths which hold locally can fail to glue into a single global truth \u2014 the recurring shape behind the blind-men-and-the-elephant parable run in reverse. Each name is a distinct failure mode of stitching local patches together."
+  },
+  {
+   "slug": "symbol-grounding",
+   "heading": "Symbol-grounding problem",
+   "definition": "PhysProof gives a partial answer for a special class of systems: a symbol-maker that is itself a program written in its own alphabet closes the loop on itself. This is condition A1 (alphabetization closure) \u2014 the alphabetizer is a term of the alphabet it alphabetizes. The concrete witness is the 102-instruction Brainfuck gap detector (gapDetectorUnaryAST / gapDetectorUnaryStr) in PhysProof/Foundations/ItFromBit/GapDetector.lean (its code is sorry-free; the sorry tokens grep-counted in the file are all in comments). Honest scope: A1 is a partial closure, not a dissolution of the full philosophical problem \u2014 see the CF reduction framing and the syntax\u2192semantics gap. Related: it-from-bit, Brainfuck.",
+   "prior": "Intuitively, a system that only ever shuffles symbols according to rules \u2014 like a dictionary that defines every word using only other words \u2014 seems unable to ever mean anything, because nothing connects the symbols to the world. How does a symbol get grounded? This is Harnad's symbol-grounding problem."
+  },
+  {
+   "slug": "hard-problem",
+   "heading": "The hard problem of consciousness",
+   "definition": "This is the boundary the project deliberately stays underneath. The AWARENESS predicate is structural \u2014 built from alphabetization closure, thermodynamic grounding, honest self-accounting, and empirical coupling \u2014 and is explicitly weaker than phenomenal consciousness, so it sidesteps rather than solves the hard problem. The closest contact point in Lean is the first-person voice tension, a permanent sorry recording the one charge no structural condition adjudicates. Concept only (no anchoring file); related to the Chiang Test and the structure-and-dynamics critique.",
+   "prior": "Intuitively, suppose you had a perfect, complete account of everything a brain or a machine does \u2014 every function, every information flow, every behaviour. Chalmers' hard problem is that this still leaves one question untouched: why is there any felt, subjective experience accompanying all that activity at all, rather than nothing?"
+  },
+  {
+   "slug": "structure-and-dynamics",
+   "heading": "Structure-and-dynamics argument",
+   "definition": "The structure-and-dynamics argument (David Chalmers) holds that physical theory describes only structural facts (relations, arrangements) and dynamical facts (how those structures evolve), and that no purely structural-dynamical truth logically entails a truth about phenomenal experience. It is one sharp form of the hard problem of consciousness. PhysProof responds not by claiming to bridge this gap but by deliberately staying beneath it: the AWARENESS predicate is explicitly a structural property ($\\mathrm{IsAware}\\,\\varepsilon$), strictly weaker than phenomenal consciousness, and the Chiang test records where the first-person/experiential demand genuinely lands outside that structural net as a permanent honest-gap sorry.",
+   "prior": "Intuitively, a physics textbook only ever tells you how things are arranged and how they change over time \u2014 positions, fields, rates, symmetries. The worry is that no amount of that vocabulary ever says what a red sunset feels like, so a complete physics might still leave subjective experience untouched."
+  }
+ ]
+}

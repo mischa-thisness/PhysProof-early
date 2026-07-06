@@ -1,0 +1,18 @@
+{
+ "id": "physical-found-11",
+ "section": "Physical foundations",
+ "terms": [
+  {
+   "slug": "szilard-engine",
+   "heading": "Szilard engine",
+   "definition": "In PhysProof the Szilard ceiling is one side of the information-thermodynamic Triangle, anchored in PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean (verified: no in-code sorry or axiom declarations; the only &ldquo;sorry&rdquo; text is in prose). The Szilard side is brought in as a referenced Validation Measurement (Toyabe 2010 / Koski 2014), not a from-scratch derivation; the file's one numeric theorem proves parity between the Jun 2014 Landauer saturation and the Szilard ceiling, both normalized to $1$ in units of $k_B T \\ln 2$. Related: Landauer, Triangle, Mandelstam&ndash;Tamm, ultimate laptop.",
+   "prior": "Intuitively, the Szilard engine is a thought experiment with a single gas molecule in a box. A demon that learns which half the molecule is in can insert a piston and let the molecule push it \u2014 extracting work. Szilard's 1929 result: that one bit of knowledge yields at most $k_B T \\ln 2$ of work. It is Landauer's mirror image \u2014 Landauer charges $k_B T \\ln 2$ to erase a bit, Szilard pays you $k_B T \\ln 2$ to spend one \u2014 and together they close the Maxwell-demon paradox at the information level."
+  },
+  {
+   "slug": "mandelstam-tamm",
+   "heading": "Mandelstam&ndash;Tamm bound",
+   "definition": "Mandelstam&ndash;Tamm is the third, dimensionally-distinct side of the information-thermodynamic Triangle in ThermoTriangle.lean. The structural inequality is anchored in PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean, which states the closely related Margolus&ndash;Levitin form $E\\cdot\\tau \\ge \\pi\\hbar/2$ (dimensionless $(E\\tau)/\\hbar \\ge \\pi/2$). Honest status (verified): that file does not prove the bound from scratch \u2014 it discharges the inequality against a named Mathlib-debt axiom margolus_levitin_action_lower_bound_axiom (declared in Axioms/MathLibDebt.lean), which names the precise gap (Stone's theorem + functional calculus for unbounded self-adjoint Hamiltonians) and an estimated 50&ndash;80 line retirement once that infrastructure lands. Related: quantum speed limit, ultimate laptop, Mathlib debt, Triangle.",
+   "prior": "Intuitively, there is a quantum speed limit: a state cannot rotate into a perpendicular (distinguishable) state instantly. The Mandelstam&ndash;Tamm bound (1945) ties that minimum time to the spread in energy \u2014 a state needs at least $\\pi\\hbar / (2\\,\\Delta E)$ to reach an orthogonal state. It is the time-analog of the $k_B T \\ln 2$ information fixed point and the variance-form predecessor of the sharper Margolus&ndash;Levitin bound (which uses mean energy above the ground state instead of the sp"
+  }
+ ]
+}

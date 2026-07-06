@@ -1,0 +1,101 @@
+[
+ {
+  "file": "scripts/auto-emit-thinking.py",
+  "line": 431,
+  "title": "Dedup key uses salted Python hash(), so counterexample events re-emit on every run",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The dedup key for counterexample feed events embeds `hash(snippet)`, but str hashing is randomized per process (PYTHONHASHSEED salting since Python 3.3). The key differs on every invocation, so the persisted 'emitted' state never matches and the same `@audit false-statement` marker re-emits a duplicate live-feed event on each run while it stays inside the 4-hour git-log window — defeating the .auto-emit-state.json dedup mechanism for this event class and adding noise the s614 emission overhaul tried to remove.",
+  "evidence": "key = f\"counterexample:{target}:{hash(snippet) & 0xffff}\"",
+  "proposed_solution": "Use a stable digest: hashlib.sha1(snippet.encode()).hexdigest()[:8] (hashlib is already the project pattern, see axle.py _cache_path)."
+ },
+ {
+  "file": "scripts/_cognitive_silence.py",
+  "line": 104,
+  "title": "Silence calculation aliases at 24h — nudge hooks under-report silence in >24h sessions",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "Timestamps are parsed as HH:MM:SS only (_to_min, lines 50-51) and the wrap correction `if silence < 0: silence += 24*60` only handles a single midnight crossing. In sessions longer than 24h — the current session is ~36h, and 24h budget-paced loops are the documented operating mode — a 25h cognitive silence reads as 1h, so the cognitive-nudge hooks this helper exists to drive never fire. The exact failure mode the script was built to fix (feed dark for 15.9h while the machine works) reappears for long sessions.",
+  "evidence": "silence = last_ts - last_cog_ts\n    if silence < 0:          # crossed midnight\n        silence += 24 * 60",
+  "proposed_solution": "Use the date-aware `ts:EPOCH` field that emit.sh appends to log lines (the budget-guard.py precedent, _TS_EPOCH_RE), falling back to tracking day-rollover cumulatively while scanning the session's lines in order (each backward jump in HH:MM:SS adds 24h)."
+ },
+ {
+  "file": "scripts/axiom-contagion.py",
+  "line": 352,
+  "title": "Non-atomic writes of .contagion-db / .priority-ranking.json / .contagion-heatmap.json",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "axiom-contagion.py writes .contagion-db with a plain open(path,'w') + json.dump, and contagion-priority.py does the same for .priority-ranking.json (line 246) and .contagion-heatmap.json (line 251). These state files are consumed by the briefing composer and the autonomous loop's target ranking while live daemons run concurrently; an interrupt mid-write leaves truncated JSON. Sibling scripts (attempt-log.py:30-33, calibrate-difficulty.py, detect-vacuous.py save_sorry_db) already use the NamedTemporaryFile + os.replace atomic pattern — these three writers drifted from the convention.",
+  "evidence": "with open(CONTAGION_DB, 'w') as f:\n        json.dump(result, f, indent=2)",
+  "proposed_solution": "Switch all three writes to the existing temp-file + os.replace pattern used by save_sorry_db in detect-vacuous.py."
+ },
+ {
+  "file": "scripts/briefing-self-audit.py",
+  "line": 102,
+  "title": "Ad-hoc heartbeat header regex bypasses the canonical _heartbeat_re.py",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "The heartbeat staleness watchdog parses headers with its own `### Heartbeat (\\d+)` regex (lines 102 and 114) instead of importing scripts/_heartbeat_re.py, the module created in s611 specifically so the five drifted copies 'cannot drift again'. The ad-hoc regex misses the documented sub-agent form `### Heartbeat (sub-agent foo) 19` and the double-space tolerance that HB_HEADER_RE explicitly supports ('every entry MUST count'), so if the newest entry is sub-agent-namespaced the watchdog silently evaluates an older entry's session reference. Currently latent (no sub-agent headers in Claude.Nature.md today) but it is exactly the straggler class the centralization was meant to eliminate.",
+  "evidence": "m = re.search(r\"### Heartbeat (\\d+).*?(?=### Heartbeat |\\Z)\", text, flags=re.DOTALL)",
+  "proposed_solution": "Import HB_HEADER_RE from scripts/_heartbeat_re.py (sys.path.insert of the scripts dir, as other consumers do) and derive both the latest-entry match and the title-line fallback from it."
+ },
+ {
+  "file": "scripts/audit-scripts.py",
+  "line": 78,
+  "title": "grep failure/timeout silently classifies live scripts as ORPHAN removal candidates",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "grep_repo wraps the full-repo grep in `except Exception: return []`. classify() runs one (sometimes two) full-repo greps per script with a 60s timeout, ~170+ times per run; a single TimeoutExpired or grep failure returns zero hits and the script under test is then classified ORPHAN — which render_markdown explicitly labels 'removal candidate'. A transient slowdown can thus mark live, wired scripts for deletion with no error surfaced anywhere.",
+  "evidence": "    except Exception:\n        return []",
+  "proposed_solution": "Catch the failure explicitly and return a sentinel (e.g. None) that classify() maps to an 'UNKNOWN — grep failed' category, or let the exception propagate so the inventory run fails loud."
+ },
+ {
+  "file": "scripts/budget-guard.py",
+  "line": 250,
+  "title": "--check-pause is silently fail-open when no limits data exists (documented warning never emitted)",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "classify_state for missing limits returns state 'unknown' with recommendation 'treat as ok but emit warning', but the --check-pause branch only prints a WARN when data is stale (age known and > 600s); when no limits line exists at all (daemon never started, fresh log, or unreadable log via the broad `except Exception: return None` in find_latest_limits) it exits 0 with no output. The gate that paces 24h budget loops therefore silently allows full-speed work exactly when it is blind, and the docstring's promised warning is unimplemented on the gating code path.",
+  "evidence": "if \"--check-pause\" in argv:\n        # exit 0 if work allowed; 1 if pause needed. Staleness is a warning,\n        # not a pause trigger (stale ≠ exhausted) — surface it on stderr.\n        if stale:",
+  "proposed_solution": "In the --check-pause branch, also print a stderr WARN when report['state'] == 'unknown' (limits is None), so the loop log records that the gate is running blind; optionally make repeated unknowns escalate."
+ },
+ {
+  "file": "scripts/attempt-log.py",
+  "line": 24,
+  "title": "attempt-log uses cwd-relative .sorry-db paths and unlocked read-modify-write",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "load_db/save_db open '.sorry-db' relative to the current working directory, unlike sibling tooling that resolves PROJECT_DIR from __file__ — invoked from any other directory the script crashes, or worse, save_db writes a stray .sorry-db into an unrelated directory after a tmp file is created in '.'. Additionally the read-modify-write has no flock while .sorry-db is concurrently written by scanners/daemons and parallel sessions (the project documents concurrent-committer races, and daemon-supervisor.py demonstrates the in-repo flock pattern); a concurrent writer's update between load_db and os.replace is silently lost.",
+  "evidence": "def load_db():\n    with open('.sorry-db') as f:\n        return json.load(f)",
+  "proposed_solution": "Resolve paths via PROJECT_DIR = Path(__file__).resolve().parents[1], and wrap the load→mutate→replace in an flock on a .sorry-db.lock file (reuse daemon-supervisor.py's locked_registry_update shape)."
+ },
+ {
+  "file": "scripts/compose-briefing.py",
+  "line": 53,
+  "title": "PROJECT_DIR falls back to os.getcwd() instead of script-relative path",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "The composer derives PROJECT_DIR from the PROJECT_DIR env var with a cwd fallback, while nearly every other script in the repo uses Path(__file__).resolve().parents[1]. Run from any directory other than the repo root without the env var, every source-of-truth read (.sorry-db, .session-number, scripts/ helpers) silently misses and the briefing renders sentinel fallbacks — the exact env-trust class the s576 self-sufficiency directive ('never trust env … for correctness') was written against; the documented `env -i` litmus only passes because it is run from the repo root.",
+  "evidence": "PROJECT_DIR = Path(os.environ.get(\"PROJECT_DIR\", os.getcwd()))",
+  "proposed_solution": "Default to Path(__file__).resolve().parents[1] instead of os.getcwd() (keep the env override for worktree use)."
+ },
+ {
+  "file": "scripts/briefing-self-audit.py",
+  "line": 165,
+  "title": "Self-audit checks disable themselves silently via except-Exception-pass",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "Six of the plausibility checks (effort policy-violation, LLM-narrative degradation, priority-ranking emptiness, section drift, etc.) are wrapped in `except Exception: pass`. A malformed .effort-summary.json or a crash inside a check silently removes that blind-spot probe from the output, so the briefing reports fewer concerns exactly when an upstream file is broken — the blind-spot detector acquires silent blind spots of its own.",
+  "evidence": "        except Exception:\n            pass",
+  "proposed_solution": "In each handler, append a concern line such as '- **CHECK ERRORED:** <name> — <exc>' instead of passing, so a broken probe is itself surfaced as a blind spot."
+ }
+]

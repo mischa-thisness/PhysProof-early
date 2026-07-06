@@ -1,0 +1,36 @@
+{
+ "id": "physics-inform-11",
+ "section": "Physics & information theory (extended)",
+ "terms": [
+  {
+   "slug": "gut-embeddings",
+   "heading": "grand unification embeddings",
+   "definition": "The embedding $SU(3) \\times SU(2) \\times U(1) \\hookrightarrow G$ must reproduce the observed fermion charges; in $Spin(10)$ one full generation (including a right-handed neutrino) fills a single 16-dimensional spinor. PhysProof/Targets/GrandUnification.lean is the project capstone: I verified by grep it has no open sorry proof term &mdash; the conditional-form headlines (grand_unified_proof_su5, _spin10, universality, bootstrap) take the Clay mass gap as a hypothesis and assemble it with proved facts, while exactly one local axiom remains (BekensteinVerificationBoundHolds.placeholder) and the $Spin(10)$ anomaly conjunct rides the named axiom Spin10SpinorAnomalyFreeHolds.placeholder (declared in AnomalyCancellation.lean). See GUT, anomaly, anomaly cancellation, Higgs mechanism.",
+   "prior": "Intuitively, the Standard Model has three separate force-symmetries glued together: $SU(3) \\times SU(2) \\times U(1)$. A grand unified theory bets they are three faces of one bigger symmetry that fractures at low energy. The candidates are single groups &mdash; $SU(5)$, $Spin(10)$, Pati&ndash;Salam &mdash; that contain the Standard Model's pattern as a subgroup."
+  },
+  {
+   "slug": "anomaly-cancellation",
+   "heading": "anomaly cancellation",
+   "definition": "The triangle-diagram anomaly contributions of each fermion representation must sum to zero; for $SU(5)$ the antifundamental $\\bar{5}$ contributes $-1$ and the antisymmetric $10$ contributes $+1$, so $A(\\bar{5}) + A(10) = 0$. In PhysProof/Physics/GUT/AnomalyCancellation.lean I verified the $SU(5)$ result is genuinely proved: anomaly_cancels_su5 closes by simp on the actual coefficient definitions, and anomaly_cancels_su5' pins $A(\\bar 5)=-1$, $A(10)=1$, sum $=0$ by norm_num &mdash; not true-by-numeral. The $Spin(10)$ conjunct $A(16)=0$ is the opaque Spin10SpinorAnomalyFreeHolds, carried by the named build-queue axiom Spin10SpinorAnomalyFreeHolds.placeholder, so that half is stated, not proved. See GUT, GUT embeddings, instanton.",
+   "prior": "Intuitively, a gauge symmetry that holds classically can be quietly destroyed by quantum effects &mdash; an anomaly. A gauge theory only makes sense if these quantum violations cancel, which requires the electric-charge-like contributions of all its particles to add up to exactly zero. It is a remarkably tight constraint, and the Standard Model's matter content passes it on the nose."
+  },
+  {
+   "slug": "higgs-mechanism",
+   "heading": "Higgs mechanism",
+   "definition": "Concretely, a scalar field with potential $V(\\phi) = -\\mu^2 |\\phi|^2 + \\lambda |\\phi|^4$ has a ring of minima at $|\\phi| = v \\neq 0$; expanding around one minimum gives gauge bosons a mass $\\propto g v$ while the symmetry stays in the Lagrangian. This is the engine behind electroweak breaking and any GUT breaking down to the Standard Model. PhysProof formalizes it in PhysProof/Physics/GUT/SymmetryBreaking.lean: I verified by grep the file defines the Mexican-hat potential (mexicanHatPotential), the GUT-breaking VEV $\\langle\\Phi\\rangle = v\\cdot\\mathrm{diag}(-1/3,-1/3,-1/3,1/2,1/2)$, and proves it traceless and Hermitian, with the stabilizer reduced toward the Standard Model subgroup. Elitzur's theorem (local gauge symmetry cannot be spontaneously broken) and the Fr&ouml;hlich&ndash;Morchio&ndash;Strocchi reformulation are carried by two named axioms (ElitzurTheoremHolds.placeholder, FmsMe",
+   "prior": "Intuitively, a symmetry can be present in the laws yet absent from the world if the lowest-energy state itself is lopsided &mdash; like a pencil balanced on its tip that must fall some direction. When a field settles into such an asymmetric ground state, the hidden symmetry's would-be massless force carriers \"eat\" the leftover modes and acquire mass."
+  },
+  {
+   "slug": "gribov-ambiguity",
+   "heading": "Gribov ambiguity",
+   "definition": "Singer (1978) proved that for non-abelian structure groups the space of connections has no continuous global gauge slice, so the path integral must be defined on the orbit space $\\mathcal{A}/\\mathcal{G}$ &mdash; the topological root of Faddeev&ndash;Popov ghosts and BRST quantization. PhysProof/Geometry/FiberBundle/GaugeTransformation.lean builds the gauge group action, proves the orbit relation is an equivalence relation (the GaugeOrbit machinery), and states Singer's theorem; I verified by grep it carries no open sorry proof term, with the obstruction held by the session-239 Mathlib-debt axiom gribov_no_global_gauge_axiom (alongside gaugeElement_inv_continuous_axiom). Honest, documented debt &mdash; stated, not reproved. Related: instanton, anomaly, 2D Yang&ndash;Mills.",
+   "prior": "Intuitively, gauge theory says many field configurations are physically the same &mdash; related by a gauge transformation &mdash; so you want to pick one representative per equivalence class (\"fix the gauge\"). For the abelian photon you can. For non-abelian Yang&ndash;Mills you cannot do it globally: any gauge-fixing surface you draw either misses some orbits or cuts the same orbit twice. That obstruction is the Gribov problem."
+  },
+  {
+   "slug": "instanton",
+   "heading": "instanton",
+   "definition": "Formally an instanton is a finite-action solution of the Euclidean Yang&ndash;Mills equations, typically self-dual ($F = \\star F$), classified by an integer topological charge (the second Chern number); their moduli space $\\mathcal{A}/\\mathcal{G}$ is the object the Gribov ambiguity forces you to work over. In this codebase instantons appear as motivation and citation (e.g. Freed&ndash;Uhlenbeck moduli-space references in PhysProof/Geometry/FiberBundle/GaugeQuotient.lean and the classical Yang&ndash;Mills relevance note in PhysProof/Physics/Classical/YangMillsClassical.lean) rather than a standalone formalized object &mdash; I found no dedicated instanton definition or theorem; status: referenced, not yet formalized. Related: anomaly, 2D Yang&ndash;Mills, Wick rotation.",
+   "prior": "Intuitively, a gauge theory can have several distinct vacua, and quantum mechanics lets the field tunnel between them. An instanton is the field configuration that is that tunneling event: a lump localized in both space and (imaginary) time, with finite energy cost, living in the Wick-rotated Euclidean theory. It is invisible to perturbation theory yet shapes the true vacuum."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "mathematical-f-4",
+ "section": "Mathematical foundations",
+ "terms": [
+  {
+   "slug": "adjoint-operator",
+   "heading": "adjoint / dagger",
+   "definition": "Formally, $T^\\dagger$ is defined by the requirement $\\langle T^\\dagger x, y\\rangle = \\langle x, T y\\rangle$ for all admissible $x, y$. For unbounded operators the adjoint exists (with dense domain) only when $T$ is densely defined and closable, and its domain can differ from $T$'s \u2014 a subtlety that drives the whole theory of self-adjointness. The construction descends from the Riesz representation theorem. PhysProof builds the unbounded adjoint in PhysProof/Analysis/UnboundedOperator/Adjoint.lean; UnboundedOperator.adjoint carries an assert_no_sorry guard, and a grep of the file finds no term-level sorry and no in-file axiom declaration (verified). The creation/annihilation operators are a concrete adjoint pair.",
+   "prior": "Intuitively, the adjoint $T^\\dagger$ is the inner-product mirror image of an operator $T$: it is the unique operator that lets you slide $T$ from one side of an inner product to the other. For matrices it is just the conjugate transpose."
+  },
+  {
+   "slug": "self-adjoint-operator",
+   "heading": "self-adjoint / Hermitian operator",
+   "definition": "Formally $T = T^\\dagger$, meaning not just $\\langle Tx, y\\rangle = \\langle x, Ty\\rangle$ but also that $T$ and $T^\\dagger$ share the same domain \u2014 a strictly stronger condition than merely symmetric. Self-adjointness is the hypothesis the spectral theorem needs, and it is what licenses Stone's theorem for unitary time evolution and the existence of a well-defined energy spectrum (hence a mass gap). PhysProof defines IsSelfAdjoint in PhysProof/Analysis/UnboundedOperator/Adjoint.lean, with the consequences IsSelfAdjoint.isSymmetric, IsSelfAdjoint.isClosable, and IsSelfAdjoint.isClosed each carrying an assert_no_sorry guard; a grep of the file finds no term-level sorry and no in-file axiom (verified).",
+   "prior": "Intuitively, a self-adjoint operator is the infinite-dimensional version of a Hermitian matrix: it equals its own adjoint. The payoff is that its spectrum is purely real \u2014 which is exactly why quantum observables (energy, position, momentum) are modeled this way: their measured values come out real."
+  },
+  {
+   "slug": "symmetric-operator",
+   "heading": "symmetric operator",
+   "definition": "Formally, $T$ is symmetric when $\\langle Tx, y\\rangle = \\langle x, Ty\\rangle$ for all $x, y$ in $\\operatorname{dom}(T)$, equivalently $T \\subseteq T^\\dagger$ as graphs. Promoting symmetric to self-adjoint requires closing the domain gap, the business of essential self-adjointness and the deficiency-index analysis. PhysProof defines IsSymmetric in PhysProof/Analysis/UnboundedOperator/Adjoint.lean; its downstream consequences carry assert_no_sorry guards, and a grep of the file finds no term-level sorry and no in-file axiom (verified).",
+   "prior": "Intuitively, a symmetric operator behaves Hermitian-ly on its own domain \u2014 you can swap it across an inner product \u2014 but its domain may be smaller than its adjoint's. That gap is the whole catch: symmetric is not enough for the spectral theorem."
+  },
+  {
+   "slug": "bounded-unbounded-operator",
+   "heading": "bounded vs unbounded operator",
+   "definition": "Formally, $T$ is bounded if $\\|Tx\\| \\le C\\|x\\|$ for some constant $C$ and all $x$; an unbounded operator fails this and is instead defined only on a dense domain. The Hellinger\u2013Toeplitz theorem sharpens the dichotomy: an everywhere-defined symmetric operator is automatically bounded \u2014 so a genuinely unbounded observable must live on a proper dense domain. PhysProof's UnboundedOperator structure (in PhysProof/Analysis/UnboundedOperator/Basic.lean) bakes the domain into the data; UnboundedOperator.hellinger_toeplitz is proved in Adjoint.lean with an assert_no_sorry guard. A grep of both files finds no term-level sorry and no in-file axiom declaration (verified). The number operator is the canonical concrete unbounded example.",
+   "prior": "Intuitively, a bounded operator can stretch a unit vector by at most some fixed factor \u2014 it has a finite \"gain\" \u2014 while an unbounded operator has no such ceiling. Position and energy are unbounded: there is no limit to how much they can amplify a state, so they cannot even be defined on the whole space."
+  },
+  {
+   "slug": "operator-domain",
+   "heading": "domain / dense domain",
+   "definition": "Formally, $\\operatorname{dom}(T)$ is a (typically dense) linear subspace, and an unbounded operator is genuinely a pair $(\\operatorname{dom}(T), T)$: changing the domain changes the operator, even with the same formula. Density is what makes the adjoint well-defined and underpins essential self-adjointness and closability. In PhysProof's UnboundedOperator structure (PhysProof/Analysis/UnboundedOperator/Basic.lean), domain and domain_dense are structure fields, and the extensionality lemma UnboundedOperator.ext carries an assert_no_sorry guard; the file has no term-level sorry and no in-file axiom (verified).",
+   "prior": "Intuitively, the domain of an unbounded operator is the set of vectors it is even allowed to act on. Because it cannot act on everything, you ask only that the domain be dense \u2014 its closure is the whole space \u2014 so the operator is, in effect, almost-everywhere defined."
+  }
+ ]
+}

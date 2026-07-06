@@ -1,0 +1,5 @@
+import PhysProof.Validation.AwarenessTest
+#print axioms PhysProof.awareness_A3_range_eq
+#print axioms PhysProof.awareness_A3_matches_derived
+#print axioms PhysProof.awareness_A4_matches_capstone
+#print axioms PhysProof.awareness_isAware_at_measured_budget

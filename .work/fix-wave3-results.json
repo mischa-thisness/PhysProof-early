@@ -1,0 +1,1026 @@
+{
+ "results": [
+  {
+   "bucket": "detectors",
+   "changes": [
+    {
+     "file": "scripts/_lean_decl_re.py",
+     "finding": "Bucket mandate: single canonical Lean-declaration regex helper",
+     "action": "applied",
+     "detail": "Created new module following the _heartbeat_re.py precedent: ATTRS (same-line @[…] blocks), MODIFIERS (private/protected/noncomputable/partial/unsafe/scoped/local, any order), KINDS (theorem/lemma/def/abbrev/axiom/instance/structure/class/inductive/opaque), unicode NAME class, decl_re() factory + canonical DECL_RE/THEOREM_RE/AXIOM_RE/AXIOM_LINE_RE instances with named groups (indent/kind/name). Indent is [ \\t]* so MULTILINE finditer line arithmetic stays exact."
+    },
+    {
+     "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+     "finding": "Axiom-discharge scanner blind spot: private wrapper theorems absent from report",
+     "action": "applied",
+     "detail": "Fixed in the scanner, not the Lean file (per proposal): detect-axiom-discharge.py now uses the canonical theorem regex covering `private theorem`. Verified read-only by importing the updated module: tendsto_product_tfc (SpectralTheorem.lean:2863) and spectralPVM_exists (PhysProof/Analysis/SpectralTheory/PVMBridge.lean:387) are both now flagged, discharging tendsto_product_tfc_axiom / spectralPVM_exists_axiom. They will enter .axiom-discharge-report.json at the next regeneration (left to the verification phase)."
+    },
+    {
+     "file": "scripts/tautology-audit.py",
+     "finding": "DECL_RE misses private/protected and same-line-attributed theorems",
+     "action": "applied",
+     "detail": "DECL_RE = decl_re('theorem','lemma') from the shared helper; separate STOP_RE = decl_re() (all kinds) for extract_proof_body so proof bodies no longer bleed across skipped declarations; group refs switched to named groups. Dry count: 3108 -> 3951 theorem/lemma headers (+843, matching the audit's ~840). Fixtures added to the corpus per the proposal (see test-honesty-detectors.py entry); note tautology-audit itself is not corpus-driven (no --root flag) — the corpus regression coverage lands on the four --root detectors that share the same regex class."
+    },
+    {
+     "file": "scripts/vacuous-axiom-audit.py",
+     "finding": "END_STRUCT_RE double-space bug ('def '/'open ' + \\s)",
+     "action": "applied",
+     "detail": "Replaced with word-boundary alternatives r'^(?:section|namespace|end|theorem|lemma|def|abbrev|noncomputable|instance|structure|class|variable|open)\\b' (abbrev added). Also moved STRUCT_RE to shared decl_re('structure','class') (now sees private/attributed structures). No self-test harness exists in this script to extend; instead verified no-regression empirically: old-vs-new full-tree scan both report exactly one finding (SheafOfSorriesAgenda, high, 3/5 bare) — identical severity and field counts."
+    },
+    {
+     "file": "scripts/vacuous-axiom-audit.py",
+     "finding": "--json mode always exits 0 even with critical findings",
+     "action": "applied",
+     "detail": "After printing JSON, applies the same severity gate as --summary/full-report: sys.exit(1) on critical/high. Verified: --json now exits 1 (matching --summary). No callers of --json exist in-repo (end-session.sh uses --summary; Makefile uses '|| true'), so no caller breaks."
+    },
+    {
+     "file": "scripts/tautology-audit.py",
+     "finding": "Detectors silently drop unreadable files",
+     "action": "applied",
+     "detail": "scan_file now opens with encoding='utf-8', errors='replace' (decode errors can no longer drop files), warns to stderr on OSError, and appends to a FILES_SKIPPED list surfaced in report/summary/JSON output ('files_skipped'). Same fix applied to structure-field-audit.py and vacuous-axiom-audit.py (both named in the finding description) and to detect-vacuous.py (identical pattern, stderr warning only)."
+    },
+    {
+     "file": "scripts/detect-conditional-form.py",
+     "finding": "Detector skips all `lemma` and `private theorem` declarations",
+     "action": "applied",
+     "detail": "Theorem-extraction regex replaced with shared decl_re('theorem','lemma') (covers lemma + private/protected/attrs); extract_hypothesis_names companion regex updated to DECL_PREFIX + (theorem|lemma); proof-body stop regex gains DECL_PREFIX plus axiom/abbrev/opaque/inductive alternatives so a following private declaration ends the body instead of being absorbed and skipped. Dry count: theorem-only 2702 -> 3951 headers scanned. Corpus: fraud_private_conditional and fraud_lemma_conditional both flagged."
+    },
+    {
+     "file": "scripts/detect-vacuous.py",
+     "finding": "Vacuity scanner's DECL_RE misses private/protected and inline-attribute declarations",
+     "action": "applied",
+     "detail": "DECL_RE replaced with shared decl_re over theorem/lemma/def/abbrev/instance/structure/class; named-group call sites updated. Dry count: 5003 -> 5821 headers. The cited in-tree fixture `private theorem _anv_vacuous_true` (PhysProof/Util/AssertNotVacuous.lean:163) is now flagged (conclusion_true), plus its 4 sibling _anv_* private fixtures — see notes. Corpus: fraud_private_conclusion_true and @[simp]-attributed fraud_attr_exists_true both flagged. detect-axiom-discharge/detect-exfalso-vacuous (the other two drifted copies) also moved to the shared regex; detect-witness-depth.py already had the full pattern and was left untouched."
+    },
+    {
+     "file": "scripts/axiom-dependency-matrix.py",
+     "finding": "Axiom census `^axiom` misses all 43 `private axiom` declarations",
+     "action": "applied",
+     "detail": "Both occurrences (find_axiom_declarations ~L221 and _find_axiom_decl_regions ~L611) now use shared AXIOM_RE; _find_axiom_decl_regions' terminator regex gains the MODIFIERS prefix; group(1) -> group('name'). axiom-stratification.py:153 likewise (plus its startswith('axiom ') raw-line recheck replaced by AXIOM_LINE_RE so private/attributed lines pass). Comment-aware census: 121 -> 165 axioms (+44: all 43 private axioms incl. psu_simple_axiom, spectralPVM_exists_axiom, gribov_no_global_gauge_axiom, verified by name). Matrix --self-test still passes (8 cases). Reports NOT regenerated (left to verification phase)."
+    },
+    {
+     "file": "scripts/classify-proof-kind.py",
+     "finding": "ensure_fresh_reports silently ignores detector crashes",
+     "action": "applied",
+     "detail": "ensure_fresh_reports now runs subprocesses with text=True, inspects returncode, prints each failing detector's stderr tail to stderr, and returns a failures list (register-axiom-discharged.py included). main(): aborts exit 1 when a detector failed AND its report file is missing (the every-done-classifies-genuine hazard); otherwise stamps summary['detector_failures'] into .proof-kind-summary.json and warns, so the briefing can surface staleness. Callers checked: compose-briefing.py, start/end/superend-session.sh, analytics-audit.sh all tolerate nonzero exit via fallbacks."
+    },
+    {
+     "file": "scripts/detect-conditional-form.py",
+     "finding": "--summary flag parsed but never used",
+     "action": "applied",
+     "detail": "Implemented: prints only the SUMMARY / WARNING / Report: lines to stderr (exact strings preserved for start-session.sh's grep -E 'SUMMARY|WARNING|Report:' and Makefile honesty's 'tail -4'), skips the per-finding listing, and still writes .conditional-form-report.json so classify-proof-kind.py's --summary refresh path keeps working."
+    },
+    {
+     "file": "scripts/detect-axiom-discharge.py",
+     "finding": "Honesty detectors always exit 0",
+     "action": "applied",
+     "detail": "Added opt-in --gate to detect-axiom-discharge.py (exit 1 on findings), detect-exfalso-vacuous.py (exit 1 on high-severity findings), and detect-conditional-form.py (exit 1 on done-counted findings); all three FAIL CLOSED under --gate with exit 2 when zero files/theorems were scanned (missing/unreadable tree is a failure, not a pass). Entrypoints wrapped in sys.exit(main()). Default (non---gate) invocations still exit 0 — verified safe for Makefile targets without '|| true' (conditional-form/axiom-discharge/exfalso/honesty), test-honesty-detectors.py's rc-in-(0,1) tolerance, and classify-proof-kind's --summary refresh. Gate behavior tested: bogus root -> rc=2; corpus findings -> rc=1."
+    },
+    {
+     "file": "scripts/test-honesty-detectors.py",
+     "finding": "Add private/attributed fixtures so the self-test catches the regression class",
+     "action": "applied",
+     "detail": "Corpus gains 6 new tagged fixtures: fraud_private_conditional + fraud_lemma_conditional (conditional_form_fixture.lean), private axiom fraud_private_axiom + fraud_private_discharge (axiom_discharge_fixture.lean), fraud_private_exfalso (exfalso_vacuous_fixture.lean), fraud_private_conclusion_true + @[simp] fraud_attr_exists_true (vacuous_fixture.lean). CORPUS_MANIFEST expected_positive lists extended to match. Verified by running each detector with --root tests/honesty-fraud-corpus --json (read-only mode): all expected positives flagged, all manifest negatives absent."
+    }
+   ],
+   "new_sorrys": [],
+   "notes": "PARTIAL PRIOR RUN: nothing in this bucket had been applied — the dirty scripts in git status (deploy-dashboard.sh, emit.sh, _atomic_json.py, etc.) belong to other buckets; scripts/_lean_decl_re.py did not exist and every flagged regex was verbatim as audited. All 12 changes applied fresh. EXTRA TOUCH-POINTS (justified): scripts/_lean_decl_re.py (mandated new helper); tests/honesty-fraud-corpus/{conditional_form,axiom_discharge,exfalso_vacuous,vacuous}_fixture.lean + scripts/test-honesty-detectors.py (mandated by finding 2's proposal); scripts/structure-field-audit.py (named in finding 5's description); detect-vacuous.py unreadable-file fix (same one-line class, same finding). CALLERS CHECKED for exit-code changes: Makefile (tautologies/struct-fields/vacuous-axioms use '|| true'; conditional-form/axiom-discharge/exfalso/proof-kind/honest call without flags -> default exit 0 preserved; honesty target's 'tail -4' and start-session's grep still match the new --summary output), scripts/start-session.sh, end-session.sh, superend-session.sh, analytics-audit.sh, emit-honesty-events.sh, compose-briefing.py, push-dashboard.sh and next-target.py (both parse stdout JSON ignoring rc), test-honesty-detectors.py (accepts rc 0/1), classify-proof-kind ensure_fresh_reports (--summary, rc 0). SCANNER BLIND SPOT VERIFIED: the new regex catches `private theorem tendsto_product_tfc` — read-only import of the updated detect-axiom-discharge flags it at SpectralTheorem.lean:2863 and spectralPVM_exists at PVMBridge.lean:387 (file is PhysProof/Analysis/SpectralTheory/PVMBridge.lean, not UnboundedOperator/ as the finding said). NO REPORT JSONs REGENERATED: all validation used --root corpus mode (skips production writes), --file mode, or direct module-function imports; mtimes of all seven report dot-files confirmed unchanged (07:47 vs my 20:30 runs). EXPECTED DOWNSTREAM DELTAS when the verification phase regenerates: axiom census 121 -> 165 (43 private axioms now counted — doc-freshness checks pinned to old totals may flag); detect-vacuous will newly surface the 5 intentional _anv_* private fixtures in PhysProof/Util/AssertNotVacuous.lean as high findings — these are the vacuity-command's own deliberate self-test fixtures; whether to exempt that file is a policy decision left to the user; tautology-audit total rises (195 at current scan); conditional-form/axiom-discharge reports will grow with newly visible lemma/private declarations and classify-proof-kind's genuine count will adjust downward accordingly — that adjustment is the point of the bucket. detect-witness-depth.py (already-correct regex), narrative-audit.py and signature-registry.py keep their own correct local copies — future centralization candidates, out of bucket. The pre-existing reflexive-relation flag on corpus clean_late_exfalso (n = n := by rfl) is unchanged behavior (old regex matched it too) and is not a manifest negative for the vacuous detector.",
+   "validation": "python3 -m py_compile on all 12 touched .py files: OK. No .sh/.js/.json files edited (fixtures are .lean, not compiled — corpus README confirms detectors are static text scanners). DRY COUNT over 294 PhysProof/**/*.lean files (read-only, no reports written): theorem/lemma headers old(tautology-audit/axiom-discharge regex)=3108, old(conditional-form, theorem-only)=2702 -> NEW canonical=3951 (+843, matching the audit's ~840 estimate); all-kind headers old(detect-vacuous)=5003 -> NEW=5821 (+818); axiom raw line matches old(^axiom)=135 -> NEW=203; comment-aware axiom census (replicating each script's filtering) old=121 -> NEW=165, of which private=43 (all four audit-named private axioms verified present by name). CORPUS RUNS (--root tests/honesty-fraud-corpus, read-only mode): conditional-form flags all 4 expected incl. fraud_private_conditional + fraud_lemma_conditional; axiom-discharge flags all 5 incl. fraud_private_discharge; exfalso flags all 4 incl. fraud_private_exfalso; vacuous flags all 6 incl. fraud_private_conclusion_true + fraud_attr_exists_true; all manifest negatives absent. GATES: detect-conditional-form --gate --root /nonexistent -> rc=2 (fail closed); --gate on corpus (no done-counted) -> rc=0; detect-axiom-discharge --gate corpus -> rc=1; detect-exfalso-vacuous --gate corpus -> rc=1; defaults all rc=0. OTHER: detect-conditional-form --summary prints SUMMARY/WARNING/Report lines only (rc=0); vacuous-axiom-audit --json now rc=1 on high (was 0), --summary rc=1 unchanged, old-vs-new scan parity confirmed (1 identical finding); detect-vacuous --file AssertNotVacuous.lean now flags the previously invisible private fixtures (rc=1); axiom-dependency-matrix --self-test: SELF-TEST PASSED (8 cases), rc=0; argparse --help OK on all three detectors. Report dot-file mtimes verified untouched by all validation runs.",
+   "worktree": null
+  },
+  {
+   "bucket": "py-state",
+   "changes": [
+    {
+     "file": "scripts/narrative-audit.py",
+     "finding": "Deploy gate fails open: missing .sorry-db returns exit 0 even under --gate/--strict",
+     "action": "applied",
+     "detail": "main() now returns 2 with a GATE FAIL stderr message when .sorry-db is missing AND --gate or --strict is set; advisory/report/--check modes keep exit 0. Verified deploy-dashboard.sh:102 (--gate, wants fail-closed) and Makefile narrative-audit target (advisory unless STRICT=1) both keep working."
+    },
+    {
+     "file": "scripts/narrative-audit.py",
+     "finding": "strip_comments mishandles nested Lean block comments and strings containing '/-'",
+     "action": "applied",
+     "detail": "strip_comments now delegates to the shared single-pass scanner strip_comments_and_strings in scripts/_lean_comments.py (nested-aware block comments, in-string state tracked, ordering bugs impossible by construction). Sandbox test: a nested-comment tail with 'sorry axiom' tokens and a string containing '/-' counted correctly (2 sorrys, 1 axiom)."
+    },
+    {
+     "file": "scripts/register-axiom-discharged.py",
+     "finding": "Recomputes .sorry-db stats with wrong semantics, corrupting the honest-count headline",
+     "action": "applied",
+     "detail": "Replaced the inline total=len(all)/done=incl-vacuous recount with the shared canonical recount_stats() from scripts/_sorry_stats.py (total=OPEN entries, done=genuine done excluding vacuous, plus vacuous/ready/blocked/stuck/in_progress, phases preserved); last_register_axiom_discharged timestamp re-added after the recount. _sorry_stats.recount_stats verified byte-identical in semantics to update-sorry.py recount_stats and sorry-scan.sh's stats block."
+    },
+    {
+     "file": "scripts/signature-registry.py",
+     "finding": "Signature registry keyed by bare declaration name — namespace collisions silently clobber tracking",
+     "action": "applied",
+     "detail": "Registry now keyed by 'file::name' compound (entry also stores bare 'name'); upgrade_legacy_keys() migrates pre-existing bare-key snapshots on load (no phantom removal flood — verified in sandbox); detect_drift treats a same-name declaration that still exists in another file as a move, not a removal. Sandbox: cross-file duplicate 'shared_name' tracked as 2 entries, true_injection flagged only on the file that drifted."
+    },
+    {
+     "file": "scripts/signature-registry.py",
+     "finding": "Drift report overwrites its own baseline on every run and never exits nonzero",
+     "action": "applied",
+     "detail": "Took the proposal's second branch: findings are persisted to .signature-drift.json (atomic write) BEFORE the snapshot overwrite, and main() returns 1 when critical/high findings exist in full-report and --json modes (Makefile sig-drift inside `make integrity` becomes a real gate). --summary deliberately stays exit 0: end-session.sh:222 treats its non-zero exit as 'check crashed' and would abort `make end` with a misleading message; the summary line now points at .signature-drift.json instead. Snapshot/registry writes converted to tmp+os.replace. Callers checked: Makefile:467 (sig-drift), end-session.sh:222, start-session.sh:331, superend-session.sh:254."
+    },
+    {
+     "file": "scripts/regime-detect.py",
+     "finding": "Regime gate fails open: corrupt or missing .sorry-db silently classifies PROOF",
+     "action": "applied",
+     "detail": "_load_sorry_db now raises CorruptSorryDB when .sorry-db exists but is unparseable (or parses to a non-dict); detect() maps that to regime 'regime_error' (missing file still defaults to PROOF for fresh-clone tolerance). --loop-gate now genuinely exits 1 on regime_error; --json prints the regime_error payload to STDERR with EMPTY stdout and exit 3, so session-loop.sh's existing empty-output fail-closed branch trips without modifying session-loop.sh; capsule mode gained a regime_error action block; REGIME_EXIT_CODE gained regime_error=3; docstring updated. Sandbox: missing db → loop-gate 0; truncated db → --json exit 3 + empty stdout, --loop-gate exit 1, capsule exit 3. Callers checked: session-loop.sh check_regime (--json), compose-briefing.py run_helper (--write-json, never raises), briefing-self-audit.py (.regime.json presence — still written, now honestly carrying regime_error)."
+    },
+    {
+     "file": "scripts/validate-statements.py",
+     "finding": "Duplicate-statement check is dead code: it keys on goal_state, which is empty in all entries",
+     "action": "applied",
+     "detail": "New _dedup_key(): uses goal_state when present, else falls back to extract_statement() source signature with the declaration-header prefix (kind+name) stripped so same-type/different-name declarations collide; degenerate keys <10 chars skipped. Line-183 KeyError fixed via e.get('decl_name', e.get('name','')). Sandbox: two empty-goal_state entries in different files (one missing decl_name entirely) correctly reported as one duplicate set."
+    },
+    {
+     "file": "scripts/worktree-pool.py",
+     "finding": "Lockless read-modify-write with non-atomic save — duplicate claims under intended concurrency",
+     "action": "applied",
+     "detail": "claim/release/reset now hold an exclusive fcntl.flock on sidecar .worktree-pool.json.lock (lake-build.sh idiom); save_pool goes through shared _atomic_json.write_json (tmp+os.replace); DEFAULT_POOL handled via copy.deepcopy; unparseable registry now fails LOUD with exit 3 and an 'inspect, then reset deliberately' message instead of silently resetting live claims (docstring exit-code table updated). Added .worktree-pool.json.lock to .gitignore next to the existing pool entry. Sandbox stress: 8 parallel claims on 2 free slots produced 2 distinct grants + 6 clean exhausted errors, zero duplicates."
+    },
+    {
+     "file": "scripts/proposal-queue.py",
+     "finding": "Governance proposal queue (and three other state files) written non-atomically",
+     "action": "applied",
+     "detail": "All five writers now use the shared scripts/_atomic_json.py write_json (tmp-in-same-dir + os.replace): proposal-queue.py _save (trailing newline preserved), triage-statements.py (.triage-report.json), retrospective.py save_retro_db (.retrospective.json), strategy-index.py rebuild (.strategy-index.json), signature-registry.py (.signature-registry + new .signature-drift.json). _atomic_json.py itself was created by the interrupted prior run; verified correct and adopted. No exit-code semantics changed in these four; analytics-audit.sh / end-session.sh / Makefile callers unaffected."
+    },
+    {
+     "file": "scripts/plausible-plays.py",
+     "finding": "Heartbeat-header regex straggler bypasses canonical scripts/_heartbeat_re.py",
+     "action": "applied",
+     "detail": "latest_heartbeat_directive now locates the newest heartbeat block via _heartbeat_re.HB_HEADER_RE (first match under the prepend convention, covers sub-agent and double-space header forms) and searches for the directive label within that block only — never falls through to an older heartbeat. Sandbox: a sub-agent-form newest heartbeat returns its own directive, not the older plain-form one (the old regex returned the OLD directive on this fixture)."
+    },
+    {
+     "file": "scripts/sorry-doc-audit.py",
+     "finding": "Sorry line-number mapping picks the first textually-identical line; comment strip not nested-aware",
+     "action": "applied",
+     "detail": "Comment strip replaced with the shared nested-aware, shape-preserving strip_block_comments from scripts/_lean_comments.py (same algorithm family as tautology-audit.py's), so clean-line index i+1 IS the original line number; the fragile first-textual-match re-mapping loop deleted (along with the now-unused lines variable). Sandbox: three identical bare 'sorry' lines reported at their true lines [3,5,7] (old code reported [3,3,3]); a prose 'sorry' inside a nested block comment no longer counted."
+    }
+   ],
+   "validation": "python3 -m py_compile on all 12 touched scripts + 3 shared helpers (_atomic_json.py, _lean_comments.py, _sorry_stats.py): OK. .gitignore needs no syntax check (one-line append). Functional smoke tests run in an isolated /tmp sandbox (script copies, never against live repo state), all green: narrative-audit --gate/--strict exit 2 on missing db, exit 1 on a real OVERCLAIM fixture, exit 0 clean/advisory; regime-detect missing-db loop-gate 0, corrupt-db --json exit 3 with empty stdout, --loop-gate exit 1, capsule exit 3; worktree-pool 8 parallel claims on 2 free slots → 2 distinct grants, 0 duplicates, corrupt registry exit 3, reset 0; nested-comment/string fixture counts 2 sorrys + 1 axiom; sorry-doc-audit duplicate bare-sorry lines reported at true lines [3,5,7]; heartbeat directive resolves sub-agent-form newest block; signature-registry compound keys + legacy bare-key migration (0 phantom removals) + drift run exit 1 + .signature-drift.json persisted ({critical:1, high:1}) + clean run exit 0; validate-statements duplicate set found via extracted-signature fallback with no KeyError on a missing decl_name; _sorry_stats recount on a synthetic 834-entry db → total=21/done=812/vacuous=1 (old arithmetic would write 834/813); proposal-queue new → valid JSON, trailing newline, no stray tmp files.",
+   "notes": "Partial prior run had only created the three shared helpers (scripts/_atomic_json.py, _lean_comments.py, _sorry_stats.py — untracked, verified correct: _sorry_stats matches update-sorry.py recount_stats and sorry-scan.sh stats semantics exactly); none of the 11 findings themselves were applied yet, so all were applied fresh. Exit-code caller audit: narrative-audit (Makefile narrative-audit advisory, deploy-dashboard.sh --gate), signature-registry (Makefile sig-drift via make integrity -j8 no '|| true' — gate now real; start/end/superend-session --summary kept informational exit 0 because end-session.sh:222 aborts `make end` on its non-zero exit with a misleading 'check failed' message), regime-detect (session-loop.sh check_regime parses --json stdout and only fail-closes on EMPTY output — hence regime_error payload goes to stderr with empty stdout, avoiding any session-loop.sh edit; compose-briefing run_helper never raises; --write-json still writes the regime_error payload so briefing-self-audit's .regime.json presence check passes honestly), worktree-pool (no live script callers found — only docs/journals). Tiny out-of-bucket touch-points, both justified: .gitignore +1 line (.worktree-pool.json.lock, next to the existing .worktree-pool.json entry) and adoption of the prior run's three helper files. Design choices within proposal latitude: (a) signature-registry took the 'persist findings to .signature-drift.json' branch rather than '--snapshot-only refresh' (the latter would break the established start/end-session baseline cadence and require lifecycle-script edits); note .signature-drift.json records the LATEST comparison — a subsequent clean run overwrites it with 0 findings, but the report now survives the baseline overwrite and can be committed; (b) regime-detect keeps missing-db → default-PROOF (fresh-clone tolerance, per the proposal's missing-vs-unparseable distinction); (c) plausible-plays returns None (no fallback to older heartbeats) when the newest block lacks a directive label, exactly per the proposed solution. The new .signature-drift.json will appear at repo root on the next sig-drift run; it is untracked — track it or gitignore it as the user prefers. Task list visible in this thread belongs to a different (Lean) fix bucket and was left untouched.",
+   "worktree": null,
+   "new_sorrys": []
+  },
+  {
+   "bucket": "py-lifecycle",
+   "changes": [
+    {
+     "file": "scripts/freshness-watchdog.py",
+     "finding": "Activity-log archival same-day .bak overwrite and read-truncate race",
+     "action": "already-fixed",
+     "detail": "Prior run applied the full fix: archive branch takes fcntl.flock on .activity-log.lock (same sidecar emit.sh and rotate-activity-log.sh use — verified name match), opens the .bak in append mode, and rewrites the live log via tmp + os.replace. Verified complete and syntactically valid."
+    },
+    {
+     "file": "scripts/freshness-watchdog.py",
+     "finding": "run_repair reports success without checking exit code",
+     "action": "already-fixed",
+     "detail": "Prior run added _run_fixer(): returns result.returncode == 0 and prints the stderr/stdout tail on failure; all repair branches route through it. Verified complete."
+    },
+    {
+     "file": "scripts/generate-guards.py",
+     "finding": "Contagion staleness HARD ERROR only ran in --audit mode",
+     "action": "applied",
+     "detail": "Prior run had hoisted check_contagion_freshness() into main() before mode dispatch (all modes). I completed it with a necessary refinement: timestamp-staleness alone no longer hard-errors when NO .lean file is newer than .contagion-db (prints a NOTE and proceeds), because end-session.sh's SKIP_REDUNDANT path always re-runs sorry-scan (refreshing .sorry-db's generated stamp) while skipping contagion — the unrefined gate would have failed guard generation on every no-.lean-changes `make end`. Gate still exits 1 whenever a .lean file actually changed after contagion ran (the dangerous case)."
+    },
+    {
+     "file": "scripts/generate-guards.py",
+     "finding": "--prune deletes guards for decls unknown to sorry-db",
+     "action": "applied",
+     "detail": "Prior run applied the core fix (guards removed only on a TRUE revert, i.e. decl present in sorry-db with non-done status; unknown-decl guards kept), but the docstring-promised warning was missing: unknown_in_file was collected and never printed. Added a per-file stderr WARNING ('guard for decl unknown to sorry-db kept: NAME in FILE') that fires regardless of whether the file was otherwise modified."
+    },
+    {
+     "file": "scripts/meta-orchestrator.py",
+     "finding": "Hardcoded 'Open sorrys: 35' in every assignment plan",
+     "action": "applied",
+     "detail": "print_plan now prints open_count = len(targetable) + len(skipped) (every open sorry lands in exactly one of the two per filter_targetable) instead of the literal 35."
+    },
+    {
+     "file": "scripts/meta-orchestrator.py",
+     "finding": ".proof-claims.json no locking, non-atomic writes",
+     "action": "applied",
+     "detail": "Added save_claims() (tempfile.NamedTemporaryFile + os.replace, mirroring extract-session-errors.py's save_db pattern) used by both write_claims and the update path; update_claims_agent now wraps the whole load-modify-save in fcntl.flock on .proof-claims.lock (split into _update_claims_agent_locked for the lock scope)."
+    },
+    {
+     "file": "scripts/meta-orchestrator.py",
+     "finding": "Journal generator counts counterexample landings as 'skipped'",
+     "action": "applied",
+     "detail": "generate_journal now counts result_status=='counterexample' separately: new Counterexamples table column, skipped = n_targets - proved - counterexamples, totals line includes counterexamples, and a new '#### Counterexamples (statement bugs found)' section lists them with reasons (previously they fell into the generic skip list)."
+    },
+    {
+     "file": "scripts/journal-quality.py",
+     "finding": "Strategy-depth double-counts bullets under 'Proof patterns discovered'",
+     "action": "applied",
+     "detail": "Restructured the dimension-3 loop to iterate sections once and count each section at most once; dropped the redundant 'Proof patterns discovered' entry ('Proof patterns' substring-matches the longer header). Comment documents the inflation this removes (3 bullets used to max the 5-bullet cap)."
+    },
+    {
+     "file": "scripts/journal-quality.py",
+     "finding": "Lexicographic sort of session-*.md breaks at session 1000",
+     "action": "applied",
+     "detail": "Added _session_key() (numeric session number extracted from the filename, name tiebreak) and applied it to all three sorted(journal_dir.glob('session-*.md')) sites (--diagnose, --all/--top, --summary). Smoke-tested: session-613 < session-999 < session-1000."
+    },
+    {
+     "file": "scripts/effort-session-audit.py",
+     "finding": "Silent 'last 1000 events' session-boundary fallback (+ same lexicographic-sort cliff)",
+     "action": "applied",
+     "detail": "find_session_boundary now returns (index, how) with how in {'matched','fallback-session-start','fallback-last-1000'}; when no boundary for the requested session is found it prefers the LAST session_start of ANY session over the fixed 1000-event count, and only falls back to the count when no session_start exists at all. audit() records result['boundary']; print_report prints a WARNING when the scope was guessed. Also fixed current_session_num's lexicographic sort with a numeric key (second half of the journal-quality sort finding, per its proposed_solution). No external callers of find_session_boundary; JSON gains only additive fields; exit codes unchanged."
+    },
+    {
+     "file": "scripts/governance-state.py",
+     "finding": "_live_budget labels a dead daemon's hours-old limits line 'live-activity-log'",
+     "action": "applied",
+     "detail": "Added _limits_line_age() mirroring budget-guard.py exactly: prefers the ts:EPOCH field (s615), falls back to the [HH:MM:SS] prefix with midnight wrap, cross-checked against .emit-stats-done mtime to defeat 24h aliasing; STALE_AFTER_SECONDS=600. _live_budget now returns age_seconds + stale; build_state labels the source 'stale-activity-log' when stale and exports data_age_seconds; render() appends '[STALE — limits line Nm old, daemon likely dead]' to the countdown line. Docstring overclaim ('never reports a stale reset countdown') rewritten honestly."
+    },
+    {
+     "file": "scripts/emission-compliance.py",
+     "finding": "Corrupt compliance DB silently reset; non-atomic save",
+     "action": "applied",
+     "detail": "load_compliance_db now backs the corrupt file up to .emission-compliance.json.corrupt via os.replace and prints a loud stderr WARNING before reinitializing (with a fallback warning if the backup itself fails); save_compliance_db writes via tempfile.NamedTemporaryFile + os.replace."
+    },
+    {
+     "file": "scripts/emission-compliance.py",
+     "finding": "parse_session_events docstring contradicts behavior for session_idx=None",
+     "action": "applied",
+     "detail": "Code now matches the committed docstring: None returns only the last session (sessions[-1:]), -1 returns all. main() keeps working unchanged (it indexes [-1] on the result, valid for both shapes); backfill-compliance.py only imports compute_compliance, and no other caller exists."
+    },
+    {
+     "file": "scripts/heartbeat-lint.py",
+     "finding": "Docstring calls BODYLESS advisory but --strict fails on it",
+     "action": "applied",
+     "detail": "Picked the code's contract (structural_problem's own docstring deliberately gates bodyless — the BODYLESS guard exists to be mechanical per the s610 audit): moved the BODYLESS bullet from the 'Content (advisory)' group to the strict-gated 'Structure' group in the module docstring, noting it is a content-shaped check deliberately promoted into the gate, and moved the bodyless lines in report() to the Structure block for output consistency. No behavior change; no automated --strict consumers exist (Makefile passes --strict only when STRICT=1 is set manually; compose-briefing uses --check)."
+    }
+   ],
+   "new_sorrys": [],
+   "validation": "python3 -m py_compile on all 9 touched files (freshness-watchdog.py, generate-guards.py, meta-orchestrator.py, journal-quality.py, effort-session-audit.py, governance-state.py, emission-compliance.py, extract-session-errors.py, heartbeat-lint.py): ALL OK. Functional smoke test with synthetic inputs in /tmp (no project state touched): find_session_boundary returns ('matched'/'fallback-session-start'/'fallback-last-1000') correctly; journal _session_key orders 613 < 999 < 1000; parse_session_events None→1 session / -1→all / -2→second-from-last; governance _limits_line_age 30s fresh vs 7200s stale; meta-orchestrator source contains save_claims + .proof-claims.lock + dynamic open count.",
+   "notes": "Caller audits performed before exit-code/contract changes: (1) generate-guards.py callers = Makefile lines 240/587/589, end-session.sh:677 ('|| echo guard generation failed'), superend-session.sh:566 ('|| true'); the all-modes staleness gate needed a refinement because end-session's SKIP_REDUNDANT path re-runs sorry-scan (which unconditionally refreshes the 'generated' timestamp, sorry-scan.sh:674) while skipping contagion (end-session.sh:227-235) — the unrefined timestamp-only gate would have killed guard generation on every no-.lean-change session end; the refined gate hard-errors only when a .lean file is newer than .contagion-db (the case where stale skip data causes guard-ripple). (2) emission-compliance: backfill-compliance.py imports only compute_compliance; main() is the sole parse_session_events caller and works with both old/new shapes. (3) heartbeat-lint --strict has no automated consumers (Makefile STRICT=1 opt-in; compose-briefing uses --check), so resolving the contract toward the code's gating behavior changes nothing for existing pipelines. (4) effort-session-audit's find_session_boundary has no external callers; new result field 'boundary' is additive. Lock-file conventions reused, not invented: .sorry-db.lock (attempt-log.py/sorry-scan.sh pattern) for extract-session-errors; new .proof-claims.lock follows the same fcntl.flock idiom; .activity-log.lock already wired by the prior run matches emit.sh/rotate-activity-log.sh. No files outside the bucket were edited; no project scripts were executed; no lake/git mutations. The two freshness-watchdog findings were fully applied by the interrupted prior run and verified complete; generate-guards' two findings were partially applied by it and completed here (missing unknown-guard warning, SKIP_REDUNDANT-safe staleness gate).",
+   "worktree": null
+  },
+  {
+   "bucket": "py-misc",
+   "changes": [
+    {
+     "file": "scripts/auto-emit-thinking.py",
+     "finding": "Dedup key uses salted Python hash()",
+     "action": "already-fixed",
+     "detail": "Prior run replaced hash(snippet) with hashlib.sha1(snippet.encode()).hexdigest()[:8] (+ import hashlib). Verified complete: no other hash() uses remain (only the explanatory comment); compiles."
+    },
+    {
+     "file": "scripts/_cognitive_silence.py",
+     "finding": "Silence calculation aliases at 24h",
+     "action": "already-fixed",
+     "detail": "Prior run implemented cumulative day-rollover tracking (backward HH:MM:SS jump > 5min adds 24h) plus ts:EPOCH re-anchoring from limits lines (budget-guard precedent). Verified complete AND functionally correct with synthetic logs: 90-min same-day case, 27h double-midnight case (old code aliased to 180min), 25h silent-day epoch-re-anchor case, and no-cognitive-event=999 case all pass."
+    },
+    {
+     "file": "scripts/axiom-contagion.py",
+     "finding": "Non-atomic writes of .contagion-db / .priority-ranking.json / .contagion-heatmap.json",
+     "action": "already-fixed",
+     "detail": "Prior run added a local atomic_write_json (NamedTemporaryFile in same dir + os.replace) in BOTH axiom-contagion.py (.contagion-db) and contagion-priority.py (.priority-ranking.json + .contagion-heatmap.json). Verified all three writers converted; grep confirms no plain open(path,'w') JSON writes remain in either file; both compile."
+    },
+    {
+     "file": "scripts/briefing-self-audit.py",
+     "finding": "Ad-hoc heartbeat header regex bypasses canonical _heartbeat_re.py",
+     "action": "applied",
+     "detail": "Prior run imported HB_HEADER_RE and rewrote the latest-entry/title-fallback parsing (verified correct incl. sub-agent header form). COMPLETED the half-done fix: the watchdog still read Claude.Nature.md, which has carried ZERO heartbeat headers since the s575 extraction to heartbeats.md — the whole check (and the regex fix) was silently dead. Now prefers heartbeats.md with Claude.Nature.md fallback. Functional test on the real file resolves heartbeat 347 -> session 646; synthetic sub-agent-namespaced and title-line-fallback cases pass."
+    },
+    {
+     "file": "scripts/audit-scripts.py",
+     "finding": "grep failure/timeout silently classifies live scripts as ORPHAN",
+     "action": "already-fixed",
+     "detail": "Prior run made grep_repo return None on exception or returncode >= 2 (grep error), classify() maps None (and import-grep failures) to a new UNKNOWN category labeled 'NOT a removal candidate; re-run the audit', and render_markdown lists it. Verified coherent end-to-end; the only wired consumer (superend-session.sh tail of the log line, Makefile target) is unaffected by the additive category."
+    },
+    {
+     "file": "scripts/budget-guard.py",
+     "finding": "--check-pause silently fail-open when no limits data exists",
+     "action": "applied",
+     "detail": "Added the documented-but-unimplemented warning: --check-pause now prints a stderr 'WARN: budget gate is BLIND — no limits event found in activity.log...' when state == unknown (limits is None), still exiting 0 per classify_state's 'treat as ok but emit warning' contract. stale and unknown branches are disjoint (stale requires a known age). Exit semantics unchanged — deliberate: failing closed would deadlock every loop start (the emit-sysmetrics daemon dies between sessions per documented ops), and the verified proposal specifies WARN-only. Functionally tested: rc=0 + WARN on missing log."
+    },
+    {
+     "file": "scripts/attempt-log.py",
+     "finding": "cwd-relative .sorry-db paths and unlocked read-modify-write",
+     "action": "applied",
+     "detail": "Resolved PROJECT_DIR = Path(__file__).resolve().parents[1]; SORRY_DB/SORRY_DB_LOCK absolute; save_db tmp file now created in PROJECT_DIR (no more stray .sorry-db in unrelated cwds). The record-attempt path now re-loads, finds, mutates, and saves .sorry-db inside an fcntl.flock(LOCK_EX) on .sorry-db.lock (daemon-supervisor.py locked_registry_update shape), closing the lost-update window. Read-only paths (--show/--deadends/--summary/--suggest) stay lock-free. Functionally tested from cwd=/ against a temp db: attempt logged, legacy fields updated, lock file created, no tmp leftovers."
+    },
+    {
+     "file": "scripts/compose-briefing.py",
+     "finding": "PROJECT_DIR falls back to os.getcwd()",
+     "action": "applied",
+     "detail": "Default is now Path(__file__).resolve().parents[1]; the PROJECT_DIR env override is kept for worktree use (empty env var also falls through to the script-relative path). Comment documents the s576 self-sufficiency rationale."
+    },
+    {
+     "file": "scripts/briefing-self-audit.py",
+     "finding": "Self-audit checks disable themselves via except-Exception-pass",
+     "action": "already-fixed",
+     "detail": "Prior run converted all six plausibility-check handlers (auto-stub, effort policy-violation, LLM-narrative degradation, priority-ranking emptiness, section drift, doc/window drift) to append '- **CHECK ERRORED:** <name> — <exc>' concern lines. The two remaining bare except-Exceptions are in the age_seconds/json_healthy helpers, whose sentinel returns already surface as MISSING/INVALID concerns — intentionally out of scope."
+    }
+   ],
+   "new_sorrys": [],
+   "validation": "python3 -m py_compile on all 9 touched files (auto-emit-thinking.py, _cognitive_silence.py, axiom-contagion.py, contagion-priority.py, briefing-self-audit.py, audit-scripts.py, budget-guard.py, attempt-log.py, compose-briefing.py) — ALL OK. Functional tests run via module import against synthetic/temp data only (no project scripts executed, no live state touched): (1) _cognitive_silence.analyze() on 4 synthetic temp logs — same-day 90min, 27h double-midnight rollover, 25h silent-day ts:EPOCH re-anchor, no-cognitive=999 — all pass; (2) heartbeat watchdog parse logic against real heartbeats.md (hb 347 -> session 646) plus synthetic sub-agent-header and title-fallback cases — pass; (3) attempt-log locked RMW against a temp .sorry-db with cwd=/ — attempt recorded, flock taken, no tmp leftovers; (4) budget-guard.main(['--check-pause']) with ACTIVITY_LOG pointed at a nonexistent file — rc=0 and 'BLIND' WARN on stderr. Temp test files removed.",
+   "notes": "PARTIAL PRIOR RUN: 6 of 9 findings were already applied on disk (uncommitted); all verified complete and syntactically valid, one (briefing-self-audit heartbeat watchdog) needed completion — the regex fix was dead code because the watchdog read Claude.Nature.md, which has 0 heartbeat headers since the s575 extraction; it now reads heartbeats.md (newest-first confirmed: hb 347 at top). CALLERS CHECKED before behavior changes: budget-guard --check-pause has NO wired script callers (repo-wide grep; it is invoked interactively by the loop orchestrator) and its exit semantics are unchanged — fail-closed was deliberately NOT adopted because the metric daemon dies between sessions (documented), which would deadlock every loop start; the verified proposal specifies WARN-only. attempt-log.py callers (Makefile:241/526, superend-session.sh:488, parallel-prove.sh, start-parallel-session.sh) all invoke via scripts/ from a repo or worktree root — absolute __file__-relative paths are behavior-preserving (worktree copies resolve to their own root). audit-scripts.py consumers (Makefile:405, superend-session.sh log tail) unaffected by the additive UNKNOWN category. compose-briefing.py callers (start-session.sh, end-session.sh, temporal-check.sh, Makefile) keep working — env override preserved. Touch-points: contagion-priority.py edited (prior run) as the explicit second writer named in the axiom-contagion finding. The untracked scripts/_atomic_json.py was created by a DIFFERENT bucket's agent (its docstring cites other state files); the two contagion writers use an equivalent local helper, left as-is to stay surgical. Transition note: old salted-hash dedup keys persisted in .auto-emit-state.json will never match the new stable sha1 keys, so a counterexample marker still inside the 4h git-log window may re-emit once before its stable key persists — one-time, self-healing. The in_progress/pending tasks visible in the task list belong to other (Lean) fix agents, not this bucket.",
+   "worktree": null
+  },
+  {
+   "bucket": "shell-lifecycle",
+   "changes": [
+    {
+     "file": "scripts/superend-session.sh",
+     "finding": "superend exits 0 even when Phase 0 build gate fails",
+     "action": "already-fixed",
+     "detail": "Prior interrupted run (uncommitted) appended the fail-closed block at EOF: `if [ \"$SKIP_REMAINING\" = true ] || [ \"$FAIL_COUNT\" -gt 0 ]; then exit 1; fi`. Verified complete: SKIP_REMAINING always set (true/false at lines 195/197), FAIL_COUNT initialized before the checklist loop, the cleanup_on_exit EXIT trap preserves the exit status, and the only caller is the Makefile `superend` target, which now fails loudly."
+    },
+    {
+     "file": "scripts/end-session.sh",
+     "finding": "make end fabricates BUILD_STATUS=clean",
+     "action": "applied",
+     "detail": "Added derive_build_status() (clean iff .build-clean-stamp — touched only by start-session.sh after a verified clean build — is fresh per check_lean_changes; else unknown). Phase B now passes the derived status to update-claude-context.sh, with a descriptive 'Build not verified at session end' message for CLAUDE.md when unverified; Phase E re-derives immediately before push-dashboard.sh so generate-guards.py's Phase B .lean touches are honestly reflected. Dashboard already renders 'unknown' as a documented value. Also fixed the 'fix:' hint at the Phase B report that told operators to re-run with BUILD_STATUS=clean asserted."
+    },
+    {
+     "file": "scripts/end-session.sh",
+     "finding": "Phase A failure tracking defeated by || true in subshells",
+     "action": "already-fixed",
+     "detail": "Prior run (uncommitted) converted all five core subshells to propagate failure: sorry-scan SCAN_OK sentinel + final `[ \"$SCAN_OK\" -eq 1 ]`, refs REFS_OK sentinel, vacuous split-pipeline with explicit `exit 1`, sig-drift/contagion `|| { echo ...; exit 1; }`, plus a downstream branch so '(signature check failed)' no longer reads as 'Signatures: stable'. Verified complete; session-loop.sh's fail-closed guard (lines 515-522) consumes the resulting exit 1 as designed."
+    },
+    {
+     "file": "scripts/end-session.sh",
+     "finding": "Integrity gate never halts on CRITICAL regressions",
+     "action": "applied",
+     "detail": "Implemented the audit's enforcement option: new INTEGRITY_CRITICAL counter set by FALSE-DONE tautologies and CRITICAL/true_injection/trivial_injection signature drift; new Phase D integrity-regression guard (mirrors the phantom guard: banner, emit pipeline_step integrity_guard, COMMIT_OK=0, no commit/no push, ALLOW_INTEGRITY_REGRESSION=1 override, defers to phantom/vacuous/SVG guards). Rewrote the gate's header comment to describe the real two-tier behavior (truth-critical blocks; vacuous-regression/contagion/nolint stay warn-only) and the warning banner now announces when Phase D will be blocked."
+    },
+    {
+     "file": "scripts/rotate-activity-log.sh",
+     "finding": "Non-atomic log rotation drops events during the snapshot-to-mv window",
+     "action": "already-fixed",
+     "detail": "Fixed in committed history (9c4604373 'audit P1-P2: ... fail-closed lifecycle ...') with a stronger variant of the proposal: flock on .activity-log.lock held from the line count through the final mv, shared with emit.sh's log_activity append path (verified emit.sh takes the same lock), plus mktemp next to the log so the mv is an atomic same-filesystem rename. Working tree has no pending diff for this file."
+    },
+    {
+     "file": "scripts/emit-heartbeat.sh",
+     "finding": "awk -v block= mangles backslash sequences in heartbeat bodies",
+     "action": "already-fixed",
+     "detail": "Prior run (uncommitted) switched to `BLOCK=\"$NEW_BLOCK\" awk -v at=... '... print ENVIRON[\"BLOCK\"] ...'`. Verified complete and functionally tested: a body containing \\n, \\t, LaTeX \\(x\\) and regex \\d passes through ENVIRON byte-identical."
+    },
+    {
+     "file": "scripts/end-session.sh",
+     "finding": "Fixed /tmp filenames shared by all sessions",
+     "action": "already-fixed",
+     "detail": "Prior run (uncommitted) moved all seven logs (validate-statements/mathlib-gaps/glossary-semantic/doc-freshness/governance-state/directive-audit/meta-review) into the per-run $TMPDIR_END, with stable copies of the two operator-facing logs under .state/cache/ so emit messages point somewhere durable. Verified no other script or Makefile rule reads the old /tmp names."
+    },
+    {
+     "file": "scripts/analytics-audit.sh",
+     "finding": "Fixed /tmp filenames shared by all sessions (same-pattern sibling named in the finding)",
+     "action": "applied",
+     "detail": "Completed the finding's analytics-audit.sh half: added per-run `AA_TMP=$(umask 077 && mktemp -d /tmp/physproof-analytics-XXXXXX)` + EXIT-trap cleanup, and pointed the triage-statements and classify-proof-kind log writes/greps at it. Only caller is the Makefile analytics-audit target (informational); behavior unchanged except mktemp failure now exits 1."
+    },
+    {
+     "file": "scripts/end-session.sh",
+     "finding": "Hardcoded /home/mischa path for statement-validation JSON",
+     "action": "already-fixed",
+     "detail": "Prior run (uncommitted) replaced it with `VS_JSON=.statement-validation.json` plus an explanatory comment; the script cd's to the git toplevel at line 47, so the relative path is correct from clones and worktrees."
+    },
+    {
+     "file": "scripts/emit.sh",
+     "finding": "Unanchored grep when loading .env can kill all emissions",
+     "action": "already-fixed",
+     "detail": "Prior run (uncommitted) anchored both lookups as `grep -E '^PHYSPROOF_DASH_URL=' ... | head -1 | cut -d= -f2-` (same for SYNC_KEY), matching the sync-nature.sh / sync-heartbeats.sh form, with a comment explaining the commented-out-line failure mode."
+    }
+   ],
+   "new_sorrys": [],
+   "validation": "bash -n on all six touched/verified scripts (end-session.sh, superend-session.sh, rotate-activity-log.sh, emit-heartbeat.sh, emit.sh, analytics-audit.sh): all OK, re-run after the final edits. Functional micro-tests in throwaway shells (not project scripts): (1) derive_build_status pattern under `set -euo pipefail` returns clean/unknown correctly and the escaped-backtick CLAUDE_BUILD_STATUS string renders literally; (2) awk ENVIRON[\\\"BLOCK\\\"] preserves \\\\n, \\\\t, \\\\(x\\\\), \\\\d byte-identical on a 3-line fixture. No project scripts executed, no lake, no git add/commit.",
+   "notes": "Exit-code/caller audit per process rule 3: superend-session.sh is called only by the Makefile `superend` target (now fails loudly on build-gate failure or any FAIL phase — the intended fix); end-session.sh is called by the Makefile `end` target and session-loop.sh, whose fail-closed guard (session-loop.sh:515-522, comment cites this audit) explicitly depends on the now-working exit-1-on-core-failure path; analytics-audit.sh is called only by `make analytics-audit`. My new INTEGRITY_BLOCK guard deliberately mirrors the phantom/vacuous/SVG guards' semantics (skip commit+push, COMMIT_OK=0, exit 0 unless PHASE_FAILURES>0) exactly as the proposal specified, so loop behavior on blocked cycles is unchanged in shape. One bucket-adjacent touch-point: scripts/analytics-audit.sh, justified because finding 7's description explicitly names its /tmp/triage.log + /tmp/pk.log as the same clobber pattern; the edit is minimal (mktemp dir + two path substitutions). The repo's working tree carried the prior interrupted run's uncommitted fixes for findings 1, 3, 6, 8, 9 and the end-session.sh half of 7 — each was verified against the current code (not just the diff) and is complete and syntactically valid; finding 5 was fixed in committed history (9c4604373) with a flock-based variant stronger than the audit's proposal. Nothing was deferred. Dot-state files and live daemons untouched.",
+   "worktree": null
+  },
+  {
+   "bucket": "shell-build-deploy",
+   "changes": [
+    {
+     "file": "scripts/lake-build.sh",
+     "finding": "flock wait timeout falls through to building WITHOUT the lock",
+     "action": "already-fixed",
+     "detail": "Fixed in HEAD (commit 9c4604373): waiter waits LAKE_LOCK_WAIT (default 600s, validated integer) then exits 75 EX_TEMPFAIL with holder PID from lsof — never builds unlocked. Header comment documents the contract."
+    },
+    {
+     "file": "scripts/deploy-dashboard.sh",
+     "finding": "set -e aborts deploy mid-verification: $? after command substitutions are dead code",
+     "action": "already-fixed",
+     "detail": "Prior uncommitted run applied the `|| rc=$?` capture pattern everywhere: JS_EXTRACT_RC for the Layer-2 extractor, PUPPETEER_EXIT for the smoke test, and a kv_put wrapper for the KV loops. Verified complete and reachable; no bare `if [ $? ...]` checks remain."
+    },
+    {
+     "file": "scripts/watch-build.sh",
+     "finding": "watch-build.sh invokes `lake build` directly, bypassing the flock wrapper",
+     "action": "already-fixed",
+     "detail": "Prior run routes do_build through `LAKE_NO_EMIT=1 bash scripts/lake-build.sh \"$FULL_MODULE\"` with `|| rc=$?` capture and an explicit exit-75 (lock timeout) branch that reports 'skipped' instead of misreporting a compile failure. Verified."
+    },
+    {
+     "file": "scripts/lake-build.sh",
+     "finding": "Cached-build exit code inferred from grep 'error:' on the log",
+     "action": "applied",
+     "detail": "HEAD already persisted the real exit code to ${LOG_FILE}.exit (written under the lock, cleared before each build) but kept the grep heuristic as fallback when the sidecar is missing. Completed per the proposal: the cache-reuse branch now REQUIRES a valid numeric sidecar; a missing/junk sidecar (pre-sidecar log, or holder died mid-build) triggers a rebuild with an explanatory message instead of guessing PASS/FAIL from the log. superend Phase 0 hard gate (its line 172) can no longer receive a grep-guessed verdict."
+    },
+    {
+     "file": "scripts/push-dashboard.sh",
+     "finding": "X-Sync-Key passed on the curl command line (ps-visible)",
+     "action": "applied",
+     "detail": "All three shell curl calls (api/sync POST line ~856, the two /api/session verify GETs ~1085/1094) now pipe the header via stdin: `printf 'X-Sync-Key: %s\\n' \"$SYNC_KEY\" | curl ... -H @-` (emit.sh pattern; `|| echo -e \"\\n000\"` fallbacks preserved on the whole pipeline). Also fixed the 4th same-class site the audit missed: the embedded PUSH_PY python chunk-pusher passed the key in the curl argv — now '-H','@-' with subprocess.run(..., input='X-Sync-Key: '+sync_key+'\\n')."
+    },
+    {
+     "file": "scripts/lake-build.sh",
+     "finding": "Dead OTHER_PID probe misuses flock CLI — creates a file named '9'",
+     "action": "already-fixed",
+     "detail": "Fixed in HEAD: the `flock -n 9 echo` misuse is gone; timeout path uses `HOLDER=$(lsof -t \"$LOCK_FILE\" | head -1 || true)` and prints it in the timeout message. Confirmed no remnants by grep."
+    },
+    {
+     "file": "scripts/watch-build.sh",
+     "finding": "--heartbeat-warn parsing broken + grep -c '|| echo 0' two-line bug",
+     "action": "already-fixed",
+     "detail": "Prior run replaced the for-loop with a while/case/shift parser (flag works at any position; missing value falls back to 400000) plus a numeric validation that exits 64; sorry_count now uses `|| true` with ${sorry_count:-0} default, matching lake-build.sh's documented fix. Verified."
+    },
+    {
+     "file": "scripts/deploy-dashboard.sh",
+     "finding": "set -e aborts on any Puppeteer smoke failure; exit code violates documented contract",
+     "action": "already-fixed",
+     "detail": "Prior run applied exactly the proposed capture: `PUPPETEER_EXIT=0; PUPPETEER_OUTPUT=$(node ...) || PUPPETEER_EXIT=$?`. The core-vs-non-core tolerance block, push-dashboard data sync, Layer-4 probes, and the exit-2 'deployed but verification failed' verdict (already in HEAD) are all reachable now. PASS/FAIL counts also get `|| true` + defaults."
+    },
+    {
+     "file": "scripts/deploy-dashboard.sh",
+     "finding": "Layer-2 JS extraction `if [ $? -ne 0 ]` unreachable under set -e",
+     "action": "already-fixed",
+     "detail": "Prior run: `JS_EXTRACT_RC=0; python3 -c ... || JS_EXTRACT_RC=$?` and the condition reads the variable, so the graceful LAYER2_OK=false degradation path executes on empty PROD_HTML. Verified."
+    },
+    {
+     "file": "scripts/deploy-dashboard.sh",
+     "finding": "KV data sync: one transient curl failure aborts the script under set -e",
+     "action": "already-fixed",
+     "detail": "Prior run added the kv_put wrapper (warn + KV_FAIL count, never fatal), converted the Lean-file loop to process substitution so increments survive the loop, gave the paper extraction `|| true` degrade, and reports the failure count after the sync. Only the wrapper calls kv_put_file now."
+    },
+    {
+     "file": "scripts/deploy-dashboard.sh",
+     "finding": "Post-deploy Layer 1 and Layer 3 use the broken pipefail+grep -q pattern",
+     "action": "applied",
+     "detail": "Layer 3 had been fixed by the prior run (grep into CORE_LINES variable + glob match). Completed the remaining half: the Layer-1 marker loop now uses `[[ \"$PROD_HTML\" != *\"$marker\"* ]]` bash glob matching with a comment citing the pre-deploy rationale, eliminating the SIGPIPE/pipefail false 'edge may still be propagating' warnings."
+    },
+    {
+     "file": "scripts/lake-build.sh",
+     "finding": "Log/sidecar paths and .env check cwd-relative while lock is absolute",
+     "action": "already-fixed",
+     "detail": "Prior run defaulted LOG_FILE (and thus .target/.exit sidecars) to \"$PROJECT_ROOT/.last-build-output\", updated the header doc, and changed the emission gate to test \"$PROJECT_ROOT/.env\". Verified complete; LAKE_BUILD_LOG override preserved."
+    },
+    {
+     "file": "scripts/deploy-dashboard.sh",
+     "finding": "Stale count '13 build-time paper/essay assets' in deploy comment",
+     "action": "already-fixed",
+     "detail": "Prior run dropped the hardcoded number ('imports the build-time paper/essay assets'); the glob loop prints the live BUNDLE_COUNT."
+    },
+    {
+     "file": "scripts/deploy-dashboard.sh",
+     "finding": "Deploy-time doc sync writes dead doc:NAME KV keys",
+     "action": "already-fixed",
+     "detail": "Prior run deleted the stale legacy block entirely (the proposal's stronger option) and left a comment explaining that push-dashboard.sh — invoked before Layer 4 — writes the worker-read 'doc-<name>' keys via /api/sync, and that the old loop wrote orphaned 'doc:<NAME>' keys the worker never reads."
+    },
+    {
+     "file": "scripts/deploy-dashboard.sh",
+     "finding": "Paper paths from .papers-db interpolated into python3 -c source",
+     "action": "already-fixed",
+     "detail": "Prior run made both python3 -c sources static, passing $PAPERS_DB and $paper_path as sys.argv, with `|| true` so a corrupt db degrades to the empty-file skip. All three embedded -c blocks compile cleanly."
+    },
+    {
+     "file": "scripts/push-dashboard.sh",
+     "finding": "Invalid grep regex makes weak_axioms honesty stat permanently zero",
+     "action": "applied",
+     "detail": "Pattern fixed to ERE r'^[[:space:]]*@\\[nolint.*barePropField' with grep -rcE: bracket escaped (old pattern made GNU grep exit 2 with empty stdout → silent 0 forever), and anchored to line start so Linter.lean:287's prose docstring mention of the syntax doesn't count as a real suppression (verified: repo count now 0 = reality; synthetic attribute line still counted). Failing detector is loud now: stderr WARNING on grep rc>1 and on exception, instead of `except: pass`."
+    }
+   ],
+   "validation": "bash -n scripts/lake-build.sh scripts/watch-build.sh scripts/deploy-dashboard.sh scripts/push-dashboard.sh — all OK. python3 -m py_compile on both embedded heredocs extracted from push-dashboard.sh (PYSCRIPT, 766 lines; PUSH_PY, 192 lines) — both compile, re-run after every edit. compile() of the three embedded python3 -c blocks in deploy-dashboard.sh — all compile. Functional regex check with /usr/bin/grep (GNU): old pattern exits 2 ('Unmatched ['), new anchored pattern exits cleanly, excludes the Linter.lean docstring mention, and counts a synthetic real `@[nolint barePropField]` attribute line (verified =1). curl 8.20.0 confirmed (>=7.55 required for -H @-; same pattern already in production via emit.sh). No project scripts were executed; greps/bash -n/py_compile only.",
+   "notes": "Starting state was mixed: lake-build's fail-closed flock timeout + lsof HOLDER probe and deploy-dashboard's exit-2 contract were already committed in HEAD (9c4604373/de7e1f4e7); most deploy-dashboard/watch-build fixes were applied by the interrupted prior run (uncommitted) and verified complete here. I applied the four remaining pieces: (1) deploy-dashboard Layer-1 marker loop → bash glob; (2) lake-build cache-reuse now requires the .exit sidecar and rebuilds when absent (replacing the grep-heuristic fallback the prior run kept — the heuristic was the finding's core complaint); (3) push-dashboard X-Sync-Key via stdin -H @- at all 3 shell sites plus a 4th same-class site in the embedded PUSH_PY python (key was in curl argv there too — same file, same finding class, justified extra touch-point); (4) push-dashboard weak_axioms regex escaped + anchored + loud-on-failure. Callers checked before/after exit-semantics-relevant changes: lake-build.sh consumers — superend-session.sh:172 (hard gate; 75 fails closed), Makefile:283, lean-oracle.sh:21/25 (`|| BUILD_EXIT=$?`), watch-build.sh:182 (explicit 75 branch), start-session.sh:211, start-parallel-session.sh:46, update-claude-context.sh:30 (all `|| true` informational), push-dashboard.sh:50 (greps output not exit code; on a lock-timeout it reports BUILD_STATUS=clean — pre-existing heuristic quirk, unchanged, flagging for awareness). deploy-dashboard.sh consumers — superend retry_cmd:843, session-loop.sh:202, Makefile:614 all treat non-zero as failure; exit 2 remains distinguishable. push-dashboard.sh exit semantics unchanged (pipeline `|| echo` fallbacks preserved; my edits only move the header off argv). Out-of-scope observation left untouched: deploy-dashboard's Layer-1 echo strings contain literal `⚠`/`✅` sequences (pre-existing in HEAD, print literally since echo has no -e — cosmetic only, not in my bucket). The many other modified scripts in the working tree belong to sibling fix agents; I touched only my four bucket files. Nothing deferred; no .env/quantumInfo/dot-state-file decisions arose in this bucket.",
+   "new_sorrys": [],
+   "worktree": null
+  },
+  {
+   "bucket": "makefile-hooks",
+   "changes": [
+    {
+     "file": ".claude/settings.json",
+     "finding": "Briefing-ingestion hook wired to SessionStart — Agent gate never fires",
+     "action": "already-fixed",
+     "detail": "Prior run moved the hook to PreToolUse with matcher \"Task|Agent\"; enforce-briefing-ingestion.js now gates toolName Task OR Agent and its block message references 'bash scripts/emit.sh --stats' (stale emit-stats.sh reference gone). Verified complete and live: synthetic stdin {\"tool_name\":\"Task\"} returns decision:block (flag absent), {\"tool_name\":\"Bash\"} returns approve. settings.json parses as valid JSON; node --check passes on the JS."
+    },
+    {
+     "file": ".claude/hooks/auto-emit-build.sh",
+     "finding": "Hook reads .tool_result instead of .tool_response — never emits",
+     "action": "already-fixed",
+     "detail": "jq paths now read '(.tool_response.stdout? // .tool_result.stdout? // empty)' (same for stderr) — current-protocol field first, old field kept as documented fallback; header comment records the audit. bash -n passes. Did NOT behaviorally test the emit path (it would write to the live feed). Note: this file is gitignored (.claude/ split), so it does not appear in git status."
+    },
+    {
+     "file": ".claude/hooks/sorry-db-guard.sh",
+     "finding": "Sorry-done guard keyed on root PhysProof.olean mtime (false blocks + false allows)",
+     "action": "already-fixed",
+     "detail": "Guard now keys on the lake-build.sh sidecars: fails closed when .last-build-output.exit is missing OR non-zero/corrupt (tr -cd digit sanitize), blocks when >600s stale, and adds best-effort target coverage — resolves the sorry's module from .sorry-db (verified jq path matches the live DB shape: top-level dict, sorrys list of {name,file}) and blocks if the last build target covers neither PhysProof nor that module. Confirmed scripts/lake-build.sh writes both sidecars (lines 132, 139). Live-verified: the hook intercepted my own synthetic 'update-sorry foo --status done' Bash call and blocked with the 109m-stale-build reason. bash -n passes."
+    },
+    {
+     "file": "Makefile",
+     "finding": "make lint masks Linter.lean compile failures via | tail -3; bypasses build lock",
+     "action": "already-fixed",
+     "detail": "SHELL := /bin/bash + .SHELLFLAGS := -o pipefail -c at lines 11-12 make the lean exit code survive the tail; the lint recipe additionally serializes via 'flock -w 600 .lake-build.lock lake env lean ...' (same lockfile as the wrapper) with a loud nonzero exit on lock timeout. make -n lint and make -n integrity parse clean; lint remains in INTEGRITY_CHECKS where failure propagation is the intended gate."
+    },
+    {
+     "file": "Makefile",
+     "finding": "make research silent no-op (root research/ dir, not .PHONY)",
+     "action": "already-fixed",
+     "detail": ".PHONY line 33 now declares research plus all ~17 latent siblings (research-stats archive briefing-doctor crash-log-rotate daemons-* doc-stale doc-state heartbeat orphans push register-axiom-discharge stratification sync-nature trust-weighted witness-depth) with a comment mandating every new recipe-only target join a .PHONY line. Verified: make -n research now prints the enrich-references recipe instead of 'up to date'."
+    },
+    {
+     "file": "Makefile",
+     "finding": "make quick blind-stages every modified file repo-wide (concurrent-committer sweep)",
+     "action": "already-fixed",
+     "detail": "The 'git diff --name-only | xargs git add' sweep is gone; quick now stages only PhysProof/ .sorry-db JOURNAL/, prints 'git diff --cached --stat' before committing (s575 directive), and pushes to BOTH origin and sourcehut. Comment cites project_concurrent_committer_main. make -n quick parses clean."
+    },
+    {
+     "file": "Makefile",
+     "finding": "supersession/regenerate pipe steps mask failures, then unconditional success banner",
+     "action": "already-fixed",
+     "detail": "Global SHELL/.SHELLFLAGS pipefail (lines 5-12 with explanatory comment) makes the intended-fatal piped generator steps fail the target before the SUPER SESSION READY banner; deliberately advisory lines (246-248, 257) keep explicit '|| true'. regenerate was also de-masked (direct script invocations, no tail/sed). I audited every recipe pipeline lacking '|| true' for benign-nonzero first stages: all are python generators whose exit(1) paths are genuine errors; detect-conditional-form.py and calibrate-difficulty.py have no nonzero exits; grep/ls pipelines live inside $$(...) substitutions where pipefail cannot fail the recipe line. make -n supersession/regenerate parse clean."
+    },
+    {
+     "file": "lakefile.toml",
+     "finding": "quantumInfo unpinned path dependency outside the repository",
+     "action": "deferred",
+     "detail": "APPLIED the in-bucket guard: a documentation comment above the [[require]] block naming the gap (only require without a rev; upstream https://github.com/Timeroot/Lean-QuantumInfo expected at ../Lean-QuantumInfo; 'path does not exist' at lake build = this documented gap, not a broken lakefile). DEFERRED the actual pin/relocation per instructions — and it genuinely needs Mischa: the sibling checkout (rev c5b75059) carries uncommitted modifications to SteinsLemma.lean, so pinning to any pushed rev (upstream or the forgejo fork) would change what the build typechecks against. Dependency resolution unchanged; TOML parses (tomllib)."
+    },
+    {
+     "file": ".claude/settings.json",
+     "finding": "'Validating HTML...' hook performs no validation",
+     "action": "already-fixed",
+     "detail": "Honest-rename option applied: output now says 'HTML file readable (UTF-8) — no syntax validation performed' and statusMessage says 'Checking HTML file is readable...'. The claim now matches the check. Valid JSON confirmed."
+    },
+    {
+     "file": "SECURITY-AUDIT.md",
+     "finding": "Doc publishes literal CF_ACCOUNT_TAG/CF_SITE_TAG values it mandates be Worker secrets",
+     "action": "applied",
+     "detail": "Replaced both literal values in section D1 with <ACCOUNT_TAG>/<SITE_TAG> placeholders, annotated where each value lives (CF_ACCOUNT_TAG = the wrangler.toml account_id the doc's own Not-Fixed table classifies as public; CF_SITE_TAG from Cloudflare dash → Web Analytics), plus one sentence explaining why the doc no longer carries them. Values remain recoverable from wrangler.toml / the CF dash (and git history). The copy in META/source-audit-2026-06-11.md is the audit report itself, outside my bucket — left untouched."
+    }
+   ],
+   "validation": "python3 -c json.load('.claude/settings.json') → valid JSON; node --check .claude/hooks/enforce-briefing-ingestion.js → OK; bash -n .claude/hooks/auto-emit-build.sh → OK; bash -n .claude/hooks/sorry-db-guard.sh → OK; python3 tomllib.load('lakefile.toml') → valid TOML; make -n quick/lint/research/regenerate/supersession/integrity → all parse and print recipes (research no longer 'up to date'). Behavioral (read-only): briefing gate blocks tool_name=Task / approves tool_name=Bash via synthetic stdin; sorry-db guard demonstrated live by blocking my own synthetic 'update-sorry --status done' Bash call with the stale-build reason (109m > 10m). SECURITY-AUDIT.md is markdown (no syntax checker; edit re-read in context).",
+   "notes": "8 of 10 findings were already applied by the interrupted prior run; I verified each against the current tree for completeness (no half-edits found) and validated syntax. I applied the 2 remaining: the SECURITY-AUDIT.md placeholder substitution and the lakefile.toml documentation guard (relocation/pin itself deferred to Mischa — the ../Lean-QuantumInfo checkout has uncommitted local modifications, so any pin changes build inputs). Caller audits per process rule 3: the three hooks are invoked only from .claude/settings.json (scripts/sorry-db-guard.sh is a DIFFERENT pre-commit script, untouched); make lint is consumed by INTEGRITY_CHECKS/make integrity where the new failure propagation is the intended gate; make quick/research appear only in help text/docs. Pipefail risk audit: scanned every Makefile recipe pipeline lacking '|| true' — none has a benignly-nonzero first stage (grep/ls cases are inside $$() substitutions). Pre-existing drift NOT touched (outside bucket scope): help text says quick = 'build + prove + commit' but the recipe does build + scan + commit. Nothing was committed; all changes are uncommitted in the working tree alongside the prior run's. No project scripts, lake builds, or dot-state-files were run/edited. The in-progress task list visible in reminders belongs to a different agent's Lean bucket — not acted on.",
+   "worktree": null
+  },
+  {
+   "bucket": "worker-api",
+   "changes": [
+    {
+     "file": "tests/dashboard-smoke.js",
+     "finding": "Deploy-gating smoke test hardcodes pass:true on all structural assertions",
+     "action": "already-fixed",
+     "detail": "Prior partial run completed this: #app-shell/#header/#content assertions are now real (pass: el.exists && el.visible), downgradeable to WARN only under a new --soft flag for the local-wrangler papers-index case; deploy-dashboard.sh Layer 3 invokes the smoke WITHOUT --soft, so a blank production shell now emits FAIL lines its core_check grep catches (and the deploy script was independently hardened: PUPPETEER_EXIT captured, SIGPIPE-proof grep, core FAIL sets PROD_OK=false). Verified complete and syntactically valid."
+    },
+    {
+     "file": "tests/dashboard-smoke.js",
+     "finding": "pageerror listener registered after navigation misses load-time errors",
+     "action": "already-fixed",
+     "detail": "Prior run moved page.on('pageerror') to immediately after browser.newPage() (before interception/goto), so VIZ-D3-03 now sees load-time exceptions; a new soft PAGE-ERR assertion surfaces ALL uncaught page errors. Verified complete."
+    },
+    {
+     "file": "dashboard/src/api/routes.js",
+     "finding": "Non-atomic KV read-modify-write on the 'events' ring buffer",
+     "action": "already-fixed",
+     "detail": "Prior run applied the proposal's documented minimum: a KNOWN LIMITATION block at the get→push→put site naming the lost-update window, its coupling to the 120/min parallel-session budget, the same class on the sysmetrics ring and /api/sync history, and the Durable-Object/per-event-key fix path. The DO migration itself is an architecture decision left to the user, per the proposal's 'at minimum document' option."
+    },
+    {
+     "file": "dashboard/src/api/routes.js",
+     "finding": "/api/state ETag ignores universe-metrics and session updates",
+     "action": "already-fixed",
+     "detail": "Prior run bumps 'last-activity' in POST /api/universe-metrics, POST /api/session, and both DELETE /api/session paths, with comments tying each bump to the /api/state ETag; the ETag derivation comment now states the invariant. Verified all three write sites."
+    },
+    {
+     "file": "dashboard/src/api/routes.js",
+     "finding": "Unvalidated numeric query params (analytics days / events limit / search limit)",
+     "action": "applied",
+     "detail": "Prior run added the clampInt(value, fallback, min, max) helper and applied it to /api/analytics days (7, 1..90) and /api/events limit (50, 1..1000); I completed the third site the finding names: /api/search limit was still Math.min(parseInt(...), 50) → NaN → always-empty results; now clampInt(param, 15, 1, 50)."
+    },
+    {
+     "file": "dashboard/src/api/routes.js",
+     "finding": "/api/analytics never checks cfResp.ok — upstream outage misreported as client 400",
+     "action": "already-fixed",
+     "detail": "Prior run added if (!cfResp.ok) → 502 'CF analytics upstream <status>' and wrapped cfResp.json() in a local try returning 502 on non-JSON. Verified."
+    },
+    {
+     "file": "dashboard/src/api/routes.js",
+     "finding": "Off-by-one in '[hypothesis]' prefix stripping",
+     "action": "already-fixed",
+     "detail": "Prior run replaced slice(13) with slice('[hypothesis]'.length).trimStart() and documented the old first-character-eating bug. Verified."
+    },
+    {
+     "file": "dashboard/src/api/routes.js",
+     "finding": "/api/sessions KV list has no cursor pagination — truncates at 1000",
+     "action": "already-fixed",
+     "detail": "Prior run added the cursor-following while loop (accumulating listedKeys until list_complete) and updated the stale '~500 sessions' comment. Verified."
+    },
+    {
+     "file": "dashboard/src/api/routes.js",
+     "finding": "Hardcoded dead field totalSessionProven: 0 in /api/state",
+     "action": "already-fixed",
+     "detail": "Prior run deleted the field; rg over dashboard/, scripts/, tests/ confirms no remaining consumer."
+    },
+    {
+     "file": "dashboard/src/api/routes.js",
+     "finding": "In-memory rate limiter is per-isolate — 120/min cap not global",
+     "action": "already-fixed",
+     "detail": "Prior run applied the proposal's 'accept and document' option: comment block stating PER-ISOLATE semantics, isolate-count multiplication, reset-on-eviction, KV write limits as the real backstop, and the DO/KV-timestamp path for a strict limit."
+    },
+    {
+     "file": "dashboard/src/api/routes.js",
+     "finding": "DELETE /api/session/:id returns 404 even when it just deleted the per-key entry",
+     "action": "already-fixed",
+     "detail": "Prior run reads the per-key entry first: 404 only when neither store contains the id; a per-key-only hit deletes it and returns ok:true, removed:1 (plus a last-activity bump). Verified."
+    },
+    {
+     "file": "dashboard/src/api/routes.js",
+     "finding": "/api/reports, /api/diagrams, /api/annotations POSTs have no request-size cap",
+     "action": "applied",
+     "detail": "Added 413 size caps matching the sibling routes: reports 8 MB, diagrams 4 MB (both on the existing rawBody), annotations 2 MB — annotations converted from request.json() to the text-then-parse pattern so the cap checks the raw body before JSON.parse, preserving the existing 400 shape for invalid/malformed bodies."
+    },
+    {
+     "file": "dashboard/src/api/routes.js",
+     "finding": "/api/analytics?days=<non-numeric> throws RangeError → 500",
+     "action": "already-fixed",
+     "detail": "Duplicate of the clampInt finding's analytics part: days = clampInt(param, 7, 1, 90), which also fixes negative values and the NaN cache-key poisoning. Verified."
+    },
+    {
+     "file": "dashboard/src/api/cors.js",
+     "finding": "SYNC_KEY auth uses non-constant-time string comparison (filed twice)",
+     "action": "already-fixed",
+     "detail": "Prior run added timingSafeEqualStr (XOR-accumulate over the max of both byte lengths, kept synchronous so the 11 non-awaited checkAuth call sites are unaffected) and wired checkAuth to it. I behavior-tested it in node: equal→true, diff/prefix/empty→false."
+    },
+    {
+     "file": "dashboard/src/api/data.js",
+     "finding": "Unauthenticated /api/data/:dataset/refresh rate limit is TOCTOU-racy (filed twice, lines 84/93)",
+     "action": "already-fixed",
+     "detail": "Prior run moved recordRefresh(env, dataset) to immediately after checkRateLimit passes (write-then-fetch), closing the multi-second window; failed refreshes now cost at most the 1-minute lockout (key has 120s TTL — verified against recordRefresh's expirationTtl: 120). Verified."
+    },
+    {
+     "file": "tests/dashboard-mobile-audit.js",
+     "finding": "Mobile-audit DEFAULT_ROUTES still includes retired routes (/paradigm, /learn, /text)",
+     "action": "already-fixed",
+     "detail": "Prior run removed the three retired routes and added a keep-in-sync-with-index.js-SPA_ROUTES comment naming the s579 retirement. No other callers of the script exist (manual tool; --routes override unchanged)."
+    },
+    {
+     "file": "dashboard/src/index.js",
+     "finding": "/og-image.png serves SVG content — social crawlers do not render SVG og:images",
+     "action": "applied",
+     "detail": "Applied the proposal's pre-generated-PNG option: created dashboard/src/assets/og-image.js exporting a base64 1200x630 PNG (32 KB, rendered with rsvg-convert from the same design; the static stats bar carries the project taglines 'honest proofs | documented sorrys' since a static image cannot carry live counts — regeneration one-liner documented in the module header). /og-image.png now serves it as image/png (decoded once per isolate); the dynamic-stats SVG moved to /og-image.svg for in-app use, exactly as proposed. shell.js og:image/twitter:image meta tags already point at /og-image.png so no other file needed changes; rendered PNG visually verified."
+    }
+   ],
+   "new_sorrys": [],
+   "validation": "node --check passed on all 7 touched files: tests/dashboard-smoke.js and tests/dashboard-mobile-audit.js directly; dashboard/src/index.js, api/routes.js, api/cors.js, api/data.js, assets/og-image.js as .mjs copies (ES modules). Full esbuild bundle of src/index.js with the project's '.woff2': 'binary' loader (mirroring esbuild.config.mjs) → BUNDLE_OK, 4.3 MB to /tmp (new og-image asset import resolves; no duplicate-declaration issues from the annotations var body). Behavioral sanity test of timingSafeEqualStr in node (equal/diff/prefix/empty cases all correct). Generated PNG verified: 'PNG image data, 1200 x 630, 8-bit/color RGB' and visually inspected. No project scripts, lake, or git mutations were run; the live smoke test was NOT executed per bucket instructions.",
+   "notes": "A prior interrupted run had already applied ~13 of the 19 findings (the working tree carries large uncommitted diffs); I verified each against the current code rather than re-applying, then completed the three gaps: /api/search limit clamping, 413 size caps on /api/reports (8 MB) / /api/diagrams (4 MB) / /api/annotations (2 MB), and the og-image PNG fix. New file created (justified touch-point): dashboard/src/assets/og-image.js — the embedded base64 PNG asset that index.js's /og-image.png route now serves; follows the existing assets/ module pattern (mascot.js). Two findings were filed twice (cors.js SYNC_KEY timing; data.js refresh TOCTOU) — each pair shares one fix. Exit-code/caller review: deploy-dashboard.sh L525-560 runs the smoke without --soft against production (real structural FAILs now reach its core_check grep; that script was independently hardened in the working tree — PUPPETEER_EXIT captured, SIGPIPE-proof grep, PROD_OK=false on core failure); tests/package.json 'smoke' and docs/DASHBOARD-GUIDE.md invoke the smoke manually (intended to fail on a blank SPA); Makefile has no dashboard-smoke target; dashboard-mobile-audit.js has no callers. Deliberately NOT changed (documented instead, per proposals' minimum options): events-ring Durable Object migration and a global rate limiter — both are architecture decisions for the user. The working tree also contains many uncommitted changes by other fix workers (scripts/, .claude/hooks, shell.js, Makefile) — untouched by me. Worker bundle size grew ~43 KB from the embedded PNG (4.3 MB total, within Workers paid 10 MB limit).",
+   "worktree": null
+  },
+  {
+   "bucket": "shelljs",
+   "changes": [
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "inlineMd() linkifies arbitrary URL schemes (javascript:)",
+     "action": "already-fixed",
+     "detail": "Prior interrupted run added the scheme allow-list (http/'/'/'#'/mailto:) mirroring renderInline(), falling back to plain text. Verified complete and coherent at lines ~5029-5035."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "loadDoc onclick interpolates unescaped docName",
+     "action": "already-fixed",
+     "detail": "Prior run hard-restricts docName to /^[A-Za-z0-9._/-]+$/ before emitting the inline handler, else renders plain text. Verified complete at lines ~5018-5028."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "Journal lazy-load catch leaves data-lazy set (refetch on every expand)",
+     "action": "already-fixed",
+     "detail": "Prior run added _failedSessionFetches per-key counter: one retry allowed, then data-lazy removed (matching the not-found branch). Verified mdKey is in scope and the counter is declared (~lines 2086-2089, 2135-2144)."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "Kolmogorov drilldown injects module names without esc()",
+     "action": "applied",
+     "detail": "Wrapped m.name basename + m.density (via String()) in esc() in the kolmogorov drilldown row; also esc()'d the spectral hub ids/files in hubPhrase (~3168), the significance paragraph (~3208), the hubs drilldown rows (hh.id/hh.file), and the same-class darwinism tc[].id sites (~3244, ~3263). Verified renderMetricReport treats these fields as raw HTML, so no double-escaping."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "Pillar awareness narrative calls physproof_isAware 'axiom-discharged capstone'",
+     "action": "already-fixed",
+     "detail": "Prior run rewrote the line-1372 narrative to 'genuine capstone since s340 (the four A1–A4 axioms retired to theorems in s314/s340)'. Matches CLAUDE.md's AWARENESS section."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "trust_max placeholder miscolors Trust lens on cold load",
+     "action": "already-fixed",
+     "detail": "Prior run changed the else branch to trust_max = null (unknown), made getNodeStyle render null as gray var(--text3) instead of optimistic green, and added an 'unknown — awaiting /api/intelligence trust data' legend swatch. Verified _mergeIntelTrustIntoNodes overwrites null with real buckets 0-3 when intel arrives."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "Trust-weighted glance mutates intelData via assignment-in-expression",
+     "action": "already-fixed",
+     "detail": "Prior run made it a plain local: var twRatio = twData.trust_ratio || 0; no write-back to twData."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "Transient fetch failure permanently replaces dashboard with error card",
+     "action": "applied",
+     "detail": "Catch now guards on appData: when a view is already rendered, it shows a non-destructive fixed-position #stale-data-notice banner ('showing last good data; retrying on next poll') and returns, leaving #content intact — so the early-return guard can no longer strand an error card. The full-page error card (with its existing location.reload() Retry button) remains for first-load failures only, and the poll loop re-renders fully on the next success since appData stays null. _clearStaleDataNotice() runs right after a successful resp.json(), covering all three success return paths."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "Cooked regex kills renderErrorBars (\\d/\\s become d/s)",
+     "action": "already-fixed",
+     "detail": "Prior run double-escaped valueRe to /^([\\\\d.]+)\\\\s*[\\\\u00b1+\\\\-\\\\/]+\\\\s*([\\\\d.]+)/ with an explanatory NOTE. Verified in the rebuilt dist/index.js: the artifact now carries the double-backslash form which serves as the intended regex."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "Cooked regex makes subgraph click-to-GitHub dead",
+     "action": "applied",
+     "detail": "Replaced /^[\\w\\/.\\-]+\\.lean$/ with the backslash-free literal class /^[A-Za-z0-9_/.-]+[.]lean$/ plus a trap-class comment (~line 16198)."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "_refKey dedup normalizer broken by cooked escapes (\\b backspace, \\d, \\s)",
+     "action": "applied",
+     "detail": "Double-escaped all three regexes in _refKey: char-class strip /[*()\\\\[\\\\]]/g (was also cooked-broken), the author-prefix split with \\\\b/\\\\d word boundaries and year class, and the /[^a-z\\\\s&]/ + /\\\\s+/ normalizers (~lines 10324-10330). Verified cooked form in dist."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "buildCrossReferences strips letter 's' instead of whitespace",
+     "action": "applied",
+     "detail": "Replaced ev.source.replace(/\\s/g,'') with the survivable ev.source.split(' ').join('') plus comment (~line 17305). Verified in dist."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "Hypothesis comment trim regex cooked (leading ' — ' never stripped)",
+     "action": "applied",
+     "detail": "Replaced /^\\s*—\\s*/ with the literal-space-class /^ *— */ per the in-file convention (~line 12700). Verified the dist carries the form that serves as /^ *— */."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "renderBurndownModal/renderCalibrationModal/renderStrategyModal dead code with schema bugs",
+     "action": "applied",
+     "detail": "Deleted all three functions (~166 lines) and their three modal shells (#burndown-modal/#calibration-modal/#strategy-modal, lines 216-238), replaced with a short tombstone comment. Verified zero call sites across dashboard/src, scripts/, tests/ before and after; deriveBurndownHistory retained (still used by the renderBurndownSpark sparkline). Note: my first tombstone comment used backticks, which esbuild caught as closing the HTML_BODY template literal (the session-576 trap) — rewritten with plain quotes and re-verified."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "Live-validation rows inject unescaped symbol/value/unit",
+     "action": "applied",
+     "detail": "Changed (valueStr || esc(m.name)) to (valueStr ? esc(valueStr) : esc(m.name)) so upstream-fed symbol/value/uncertainty/unit are escaped (~line 15458)."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "ppSanitizeSvg fallback only neuters on*= attributes",
+     "action": "applied",
+     "detail": "Fallback (DOMPurify absent) now also strips <script>/<foreignObject>/<iframe> blocks (including unterminated ones), removes <embed>/<object> tags, keeps the on*= neutering, and renames href/xlink:href attributes whose values are not #-internal or http(s): to data-blocked-*. All regexes are backslash-free ([^], [/], literal classes) so they survive template-literal cooking (~lines 13266-13283)."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "#node: permalink handler assigns selectedNode the id string",
+     "action": "applied",
+     "detail": "Changed selectedNode = found.id to selectedNode = found (the node object, matching focusNode) and added syncAPP() after, so renderDetail()/renderGraph() get the shape they dereference (~lines 17583-17589)."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "fetchHeartbeats error path strands 'Loading heartbeats...'",
+     "action": "applied",
+     "detail": "Added r.ok check (throws on HTTP error so a 500 HTML body no longer reaches r.json()), and the catch now serves the stale cache via cb() when present, else writes an inline 'Failed to load heartbeats — retrying on next refresh' state into #hb-scroll. Retry is automatic: heartbeatsData stays null so the next ensureHeartbeats()/loadHeartbeatsIntoNature() call refetches (~lines 13334-13351). loadHeartbeatsIntoNature is covered by the shared path."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "Gauge bar id built with cooked /s/g",
+     "action": "applied",
+     "detail": "Added shared gaugeBarId(label) helper using the survivable esc(label).split(' ').join('').toLowerCase(); renderInlineLimit emits id via the helper and updateGaugeAgeLabels derives both its '#bar-5-hour' selectors from gaugeBarId('5-hour') instead of hard-coded strings (~lines 12741-12748, 12767, 12892-12894)."
+    },
+    {
+     "file": "dashboard/src/html/shell.js",
+     "finding": "SWEEP: remaining cooked-regex instances in HTML_BODY (mandated)",
+     "action": "applied",
+     "detail": "Full scan of the template literal (lines 44-19014) for regex literals and new RegExp with single backslashes. Fixed: (1) 2x /^Pillar \\d+ . / -> /^Pillar [0-9]+ . / in the pillars modal name strip (lines ~3440/~3447 — was dead, prefix never stripped); (2) mascot tail warpPath /(-?\\d+\\.?\\d*),(-?\\d+\\.?\\d*)/g -> literal [0-9]/[.] classes (line ~6958 — was dead, tail never warped); (3) activity word-split /[\\s,;—]+/ -> /[\\\\s,;—]+/ (line ~7973 — was splitting on the letter 's'); (4) 19x /\\.lean$/ -> /[.]lean$/ and 2x /^PhysProof\\./ -> /^PhysProof[.]/ (lines 7056, 7434, 7760, 7828, 8474, 8477, 8994, 9006, 9076, 9079, 9645, 9695, 9700, 9814, 9817, 10039, 10151, 14862, 14870, 16996 + 9710/14859 region — cooked '.' matched any char, e.g. 'Galilean' would pass a .lean test). Remaining single-backslash hits verified benign: \\` escaped backticks (required) and \\uXXXX escapes (cook to the intended char). The one new RegExp with classes (leanPathRe, line ~5046) was already quadruple-escaped correctly. Post-fix scans found 0 remaining instances."
+    }
+   ],
+   "new_sorrys": [],
+   "validation": "node --check dashboard/src/html/shell.js — OK. cd dashboard && npm run build (esbuild, writes only gitignored dist/) — OK after fixing my own tombstone-comment backtick that esbuild caught. node scripts/validate-dashboard-js.js — all checks pass ('comment patterns OK, escaping OK, braces balanced, brackets balanced'); its one non-blocking V8 warning ('Unexpected token , at dist line 2026') was proven PRE-EXISTING by building HEAD in a temp git-archive copy (same warning at line 2014). scripts/check-dashboard-build.sh was read first: it gates only on STAGED dashboard/src files (nothing staged, so it would no-op) and otherwise just runs the same validator + npm build I ran directly; it does not deploy or touch state DBs. Fix presence additionally verified in the rebuilt dist/index.js (valueRe double-escaped, _refKey split double-escaped, sourceKey split-join, gaugeBarId, [.]lean$ x20, _show/_clearStaleDataNotice, hypothesis trim, ppSanitizeSvg strip list, zero references to the deleted modal trio).",
+   "notes": "Only dashboard/src/html/shell.js was edited (other modified files in the working tree belong to parallel fix agents). The prior interrupted run had cleanly applied 7 of 19 findings (verified each against on-disk state — none were left mid-edit). Caller checks: deleted modal trio has zero references anywhere in dashboard/src, scripts/, tests/; fetchData's error-path change only affects poll-time failures (first-load card + Retry button preserved; the poll interval and visibilitychange handler provide automatic recovery, and a first-load failure still recovers because appData stays null forcing a full render on the next successful poll); no shell script or Python exit-code semantics were touched. esc() crashes on non-string input ((s||'').replace), so numeric fields were either left bare (degree, R, centrality — numbers cannot carry HTML) or wrapped via String() (m.density). One self-inflicted incident worth flagging: my dead-code tombstone comment initially contained backticks, which close the HTML_BODY template literal — node --check did NOT catch it (the stray backtick re-balanced) but the esbuild build did; this confirms the project's rule that real builds, not syntax checks, are the gate for shell.js. The em-dashes in source are \\\\u2014 escape sequences (cook to the char at serve time) — fixes preserve that idiom.",
+   "worktree": null
+  },
+  {
+   "bucket": "lean-pvmbridge",
+   "changes": [
+    {
+     "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+     "finding": "spectralPVM_exists_axiom is logically inconsistent (asserts T = I)",
+     "action": "applied",
+     "detail": "Restated the axiom as the genuine spectral representation T = ∫ λ dE(λ): ∃ E, ∀ x, the dyadic Riemann-Stieltjes sums (E.stepApprox (fun t : ℝ => (t : ℂ)) n) x tend to T.toClm x (Filter.Tendsto/atTop/nhds — the same strong Riemann-sum integral notion the file family's stepApprox/integralBounded is built on; all machinery in scope via the existing SpectralMeasure import, no import changes). The old `⟨x,Ty⟩ = E.scalarMeasure x y univ` form (= ⟨x,y⟩ via proj_univ, forcing T = I, False derivable at H := ℂ, T := 0) is gone. Docstring rewritten with: corrected mathematical content, an honesty-critical 'Statement history' section documenting the s239-646 inconsistency and the s646 audit, a witness-uniqueness remark (the convergence property pins E down — T commutes with every E(S); bounded uniqueness on the exhausting reducing subspaces ran E([-m,m)) — so Exists.choose denotes THE spectral measure, preserving the intended semantics of downstream constructSpectralPVM), the Mathlib-gap/charter framing, and the corrected Reed-Simon citation (Thm VII.7-VII.8 PVM form, was VII.2). `spectralPVM_exists` restated identically (body unchanged: the axiom). `spectralPVM` def unchanged; its docstring's '(Prop-valued, since-proved)' overclaim fixed to 'axiom-backed'. NARRATIVE block and dashboard-header diffRationale updated to describe the corrected axiom and the s646→s647 repair (old text claimed '2 remaining sorries', stale since s239)."
+    },
+    {
+     "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+     "finding": "bounded_spectral_theorem states a false identity (T = I) under an honest-sounding name",
+     "action": "applied",
+     "detail": "Restated alongside the fixed axiom: ∀ x, Tendsto (fun n => ((spectralPVM T).stepApprox (fun t : ℝ => (t : ℂ)) n) x) atTop (nhds (T.toClm x)) — body still (spectralPVM_exists T).choose_spec (defeq through the spectralPVM def, same shape as before). Docstring now states exactly what the type says (strong convergence of Σ λ_k • E(I_k) x to Tx; the weak ∫ λ d⟨x,E(λ)y⟩ form follows by inner-product continuity), documents the s647 correction of the false pre-647 form, and plainly admits the statement is axiom-backed Mathlib-debt, not an in-house proof. Also enabled the previously-skipped `assert_no_sorry bounded_spectral_theorem` guard with a dated s647 note: it has been axiom-backed (not sorry-backed) since s239, identical dependency footprint to the already-enabled-and-passing guard on spectralPVM_exists; the old 'skip: transitive sorry' reason was stale."
+    },
+    {
+     "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+     "finding": "Import-cone honesty: stale comments naming the old PVMBridge sorry/false content",
+     "action": "applied",
+     "detail": "Two comment repairs in the only downstream consumer. (1) constructSpectralPVM docstring step 2: 'sorry'd in PVMBridge' → 'axiom-backed in PVMBridge; axiom statement corrected s647 — the pre-647 form was inconsistent'. (2) Guard-block line 2937: the skip reason for `assert_no_sorry spectral_theorem` wrongly blamed bounded_spectral_theorem; corrected to the real culprit — the transitive sorry enters through the TYPE via SpectralMeasure.Represents → integralUnbounded → stepApprox_convergence (PVMIntegration), so the skip stays, but it no longer points at the repaired PVMBridge statement. No proof in this file (or anywhere: rg across the whole repo) consumed bounded_spectral_theorem or the false T = I content at the term level — constructSpectralPVM uses only the choose-witness — so no downstream proof needed reopening. Targets/RiemannHypothesis.lean's two comment mentions of the 'spectralPVM cluster' remain accurate (transitive sorry via the PVMIntegration chain persists) and were left unchanged; StonesTheorem has zero references (verified)."
+    }
+   ],
+   "new_sorrys": [],
+   "validation": "NO BUILDS per instructions; static validation only. (1) Identifier cross-checks against definition sites in the worktree: ProjectionValuedMeasure.stepApprox (SpectralMeasure.lean:309, inside namespace ProjectionValuedMeasure ending at :983, so dot-notation E.stepApprox resolves; signature (f : ℝ → ℂ) (n : ℕ) : H →L[ℂ] H matches the new statement); Filter.Tendsto/Filter.atTop/nhds used fully-qualified exactly as in SpectralMeasure.lean's proj_iUnion_disjoint field, which compiles under a strict subset of PVMBridge's imports. (2) Comment-delimiter balance: /- vs -/ = 69/69 (PVMBridge) and 86/86 (SpectralTheorem) after edits. (3) Paren/bracket balance of all added CODE lines: 25/25 parens, 0 brackets; the raw-file −3 paren / +3 bracket deltas vs HEAD are half-open-interval prose `[a, b))` inside docstrings only (verified by extracting added code lines from the diff). (4) No trailing whitespace or tabs in any added line (whitespace-linter trap). (5) Only added line >100 cols is the single-line `diffRationale:` dashboard-header field, which is single-line by format (original was equally long). (6) rg over the whole main repo (docs/, dashboard/, scripts/, JOURNAL included): no declaration renamed or deleted; bounded_spectral_theorem has zero term-level consumers; spectralPVM's only consumer is constructSpectralPVM (SpectralTheorem.lean:268), which uses only the Exists.choose witness. (7) bounded_spectral_theorem body (choose_spec through the spectralPVM def) is the same defeq shape that compiled pre-fix; the newly enabled assert_no_sorry guard has the identical axiom-only (no sorryAx) dependency footprint as the adjacent, already-enabled-and-passing guard on spectralPVM_exists.",
+   "notes": "CRITICAL FINDING RESOLVED. Full cascade, as requested: (a) spectralPVM_exists_axiom restated from the inconsistent scalarMeasure-univ form to the genuine strong Riemann-sum representation T = ∫ λ dE(λ) — modeled on the file family's own integral notion (stepApprox) rather than importing PVMIntegration's Represents machinery, because (i) integralBounded/integralUnbounded carry the stepApprox_convergence sorry and would inject sorry contagion into PVMBridge, (ii) idℂ is unbounded so integralBounded does not even apply, and (iii) the strong form is strictly stronger than the intended weak ⟨x,Ty⟩ form and uses only in-scope machinery with zero import changes. (b) spectralPVM_exists and the public bounded_spectral_theorem restated to match; spectralPVM def untouched. (c) Downstream: rg over the entire repo shows NO term-level consumer of bounded_spectral_theorem and no proof that exploited the false T = I content, so the honest outcome here is zero new sorrys — the repair is a statement correction plus docstring/NARRATIVE honesty, not a reopen. constructSpectralPVM (the one real consumer, via the choose witness) actually IMPROVES in truth-status: under the old axiom the asserted existential was false (inconsistent environment); under the corrected axiom the spec is true and — per the documented uniqueness remark — uniquely satisfied by the genuine spectral measure, so the downstream constructSpectralPVM_domain_scalarMeasure_axiom regains its intended true reference. (d) Comment hygiene in the import cone: SpectralTheorem.lean's stale 'sorry'd in PVMBridge' and the wrong skip-culprit on assert_no_sorry spectral_theorem fixed; RiemannHypothesis.lean comments still accurate, untouched; StonesTheorem unaffected (zero references). (e) One guard ENABLED (assert_no_sorry bounded_spectral_theorem) — low-risk, mirrors the passing spectralPVM_exists guard; if the central build objects, commenting it back out is a one-line revert. (f) Reed-Simon citation corrected from Thm VII.2 (functional calculus) to Thm VII.7-VII.8 (PVM form). Generated mirrors (Papers/modules/*.html) and historical reports/JOURNAL/docs snapshots mentioning the old form were deliberately left alone per protocol (generated/historical). Skipped the live-feed emit nudge to keep this worktree's diff pure statement surgery.",
+   "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/wf_d78a9fa1-530-10"
+  },
+  {
+   "bucket": "lean-metatheory",
+   "changes": [
+    {
+     "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+     "finding": "Both 'permanent honest-gap' sorrys have trivially provable conclusions (semantically vacuous admissions)",
+     "action": "applied",
+     "detail": "Kept both declarations and their sorrys (names referenced across CLAUDE.md/papers/dashboard; no non-degenerate restatement exists — the typed vocabulary cannot express 'sincerity' or 'weightiness', so any Prop in it is provable or refutable). Per the decision-tree fallback, removed every refuted non-vacuity claim and disclosed the degenerate witnesses in place: @dashboard relevance, NARRATIVE, header reading-guide, header Policy section, sorry-block intro comment, and both theorem docstrings now carry CANDOR paragraphs naming the exact witnesses (sincere := fun _ => True + length-extended benchmark; weighty := temperature-equality + temperature-bumped system), state the literal Props are provable and the sorrys are symbolic markers, name the s573 vacuous-existential trap, and warn that discharging would remove the marker without closing the tension. Inline statement comments relabeled as 'weak shadow'; NOTE comments added after each sorry."
+    },
+    {
+     "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+     "finding": "is_implies_ought_gap and vagueness_ontological_gap are trivially provable (vagueness by ⟨e.measured, rfl⟩)",
+     "action": "applied",
+     "detail": "Statements and sorrys kept (vagueness cannot be restated in this vocabulary — BenchmarkExperiment.measured : ℝ forecloses stating non-crisp measurement; that foreclosure is now documented as the cleanest exhibit of the gap). Added per-theorem CANDOR paragraphs naming the degenerate witnesses (moral_output := fun _ => True + length-extended benchmark; fun _ e _ => ⟨e.measured, rfl⟩), a new header section 'Candor: what the typed statements do and do not carry (audit 2026-06-11, s646)', corrected the NARRATIVE's machine-visible framing, and updated @dashboard relevance/diffRationale ('The sorrys ARE the content' → symbolic permanent markers; admissions live in typed shapes + prose). Inline comments relabeled as weak shadows; NOTE comments added after each sorry."
+    },
+    {
+     "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+     "finding": "predicate_extension_gap provable in the direction that REFUTES the documented Williamson reading",
+     "action": "applied",
+     "detail": "RESTATED per the finding's proposed solution: now quantifies over (pred determinate : List A.sym → Prop), takes a borderline witness (∃ b, ¬ determinate b), and concludes ∃ model1 model2 agreeing with the intension on every determinate case yet distinct (model1 ≠ model2) — Williamson's underdetermination stated in the correct direction. The old crisp form ((∀ x, model x = true ↔ pred x) → model1 = model2) was a Bool-extensionality triviality whose discharge would have 'proved extensions unique', falsifying §8. Sorry kept (permanent-admission idiom; removing it would require a paper revision) with a NOTE + docstring disclosing that the restated Prop is itself classically provable (flip a classical model at the borderline string) and that the un-formalizable content is whether real vague predicates carry a determinate/borderline partition at all. NARRATIVE updated to record the restatement."
+    },
+    {
+     "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+     "finding": "compression_is_not_understanding and loss_minimization_is_not_agency are FALSE (counterexample Fin 1); optimal_compressor_unrealizable trivially provable",
+     "action": "applied",
+     "detail": "The two FALSE ∀-statements repaired (decision-tree item 1 — never leave a false statement): both now take an explicit non-degeneracy hypothesis (∃ r₀ : FinDist α, r₀ ≠ p) → ..., eliminating the subsingleton-α refutation (FinDist (Fin 1) has exactly one element) while preserving the existential conclusion's strength. Sorrys kept; docstrings rewritten with CANDOR paragraphs recording the falsity found by the audit, the repair, and the degenerate witnesses of the repaired Props (understands/bearsAgency := (· = p), r := r₀). optimal_compressor_unrealizable statement unchanged but its docstring now names its degenerate witnesses (attainsOptimum := (· = const 0), const 0 ≠ const 1 on the FinDist-forced-nonempty α). The NARRATIVE CANDID NOTE, header Policy section, and sorry-block intro corrected everywhere they claimed 'non-contradictory and not syntactically vacuous' — they now state two forms were false-as-stated and all three literal Props are provable with named degenerate witnesses."
+    }
+   ],
+   "new_sorrys": [],
+   "validation": "No lake build run (forbidden by task spec; central build follows). Performed: (1) re-read all cited code at current worktree state (s647 tree) and re-verified each finding against PhysProof/Foundations/Awareness/Core.lean (PhysicalAwareSystem, EmpiricalBenchmark, BenchmarkExperiment.measured : ℝ, AlphabetizationClosure, IsAware, EmpiricallyAnchored) and PhysProof/Foundations/InformationTheory/ShannonEntropy.lean (FinDist prob/nonneg/sum_one — confirming the Fin 1 subsingleton refutation) — all four findings confirmed live, none already-fixed; (2) rg-checked all five declaration names across the whole main repo — all names preserved, and confirmed no paper/dashboard surface quotes the exact Lean statement text being restated; (3) mechanical Lean comment-nesting balance scan (nested /- -/ aware) on all three files: OK; (4) proof-term sorry token count outside comments unchanged at 2 (ChiangTest) / 3 (HonestGaps) / 3 (CompressionIntelligence); (5) trailing-whitespace grep clean (s613 fatal-whitespace-linter trap); (6) no '+/-' or stray '/-' sequences introduced in comments; (7) assert_no_sorry/assert_pure_kernel guards untouched and still apply only to the sorry-free declarations; (8) confirmed longLine linter not binding for HonestGaps (its single-line NARRATIVE far exceeds 100 chars and built at s646); the other two files set linter.style.longLine false.",
+   "notes": "All five 'permanent admission' sorrys survive (counts unchanged: 2+3+3) — the fixes are statement repair plus candor, not discharge or deletion, consistent with the modules' permanent-by-design policy. The restated statements (predicate_extension_gap with determinate/borderline partition; the two CompressionIntelligence gaps with the ∃ r₀ ≠ p hypothesis) all still end in sorry, so no proof risk was taken without a build. Deferred (out of Lean-bucket scope, flagging for the orchestrator): prose surfaces still carry the pre-audit framing — CLAUDE.md ('The sorry IS the content of the admission' under In-Verse Elephant; ChiangTest capstone paragraph), Papers/chiang-reply, Papers/compression-intelligence, Papers/in-verse-elephant HTML + their dashboard/src/assets/*-paper.js bundles, and the generated Papers/modules/PhysProof_Foundations_Metatheory_HonestGaps.html — these are paper-revision/regeneration items per the HonestGaps in-module policy ('cite a separate explanation in the docstring; do not remove the admission'). The .sorry-db/.narratives-db will resync the changed signatures automatically. Two live-feed events emitted (discovery on honest_gaps, calibration on compression_intelligence) per the PostToolUse nudges.",
+   "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/wf_d78a9fa1-530-11"
+  },
+  {
+   "bucket": "lean-awareness-soundness",
+   "changes": [],
+   "validation": "AGENT FAILED",
+   "notes": ""
+  },
+  {
+   "bucket": "lean-analysis",
+   "changes": [],
+   "validation": "AGENT FAILED",
+   "notes": ""
+  },
+  {
+   "bucket": "lean-qft-1",
+   "changes": [
+    {
+     "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+     "finding": "uv_stability closed sorry-free by a gaming witness (forbidden vacuous close)",
+     "action": "applied",
+     "detail": "Reopened as honest sorry with -- NOTE:. Statement strengthened with the missing chaining conjunct (rg_steps (k+1)).coupling_in = (rg_steps k).coupling_out; docstring's 'minimal non-vacuous content' paragraph replaced with a Status paragraph explaining the chained existential is still gameable (halving sequence g/2^k) so the sorry stands until rg_steps is a defined construction from the bsp ingredients (per LatticeLimit s573 ruling). assert_no_sorry uv_stability guard disabled with dated comment. No other Lean consumers (rg-verified)."
+    },
+    {
+     "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+     "finding": "BalabanStructuralPackage fields are trivially-true Props",
+     "action": "applied",
+     "detail": "Salvage patch verified (git apply --check) and applied: three opaque placeholder Props (BalabanPolymerRepresentation/BalabanOscillationBound/BalabanLargeFieldSuppression d N) replace the bare positive-real existentials, mirroring the WickTwoPointCompatible idiom but deliberately WITHOUT discharge axioms (nothing in the repo constructs the package, rg-verified), so holding one is now a genuine condition. Encoding paragraph added to the structure docstring."
+    },
+    {
+     "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+     "finding": "Wightman_massGap_implies_OS_massGap hypothesis-independent via trivialOSTheory; docstring claims equivalence",
+     "action": "applied",
+     "detail": "Reopened as honest sorry (decision-tree rule 3: _qft/_hqft were dead hypotheses; conclusion was a theorem of 0 < Delta alone). Docstring rewritten: no equivalence claim, Status paragraph documents the reverted vacuous close. Stale trailing NOTE ('Wightman_to_OS currently sorry'd') replaced with accurate caveat (it is a sorry-free disclosed trivialOSTheory stub, not a usable bridge). assert_no_sorry guard at line ~1997 disabled with dated comment. hDelta binder underscored. Downstream consumers (WickRotation only) have guards already commented out, so the central build will not break."
+    },
+    {
+     "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
+     "finding": "Incidental consistency: trivialOSTheory docstring named Wightman_massGap_implies_OS_massGap as consumer",
+     "action": "applied",
+     "detail": "Consumer list corrected to Wightman_to_OS + ymOSTheory, with a NOTE that the former use made the implication hypothesis-independent and was reverted; added do-not-reuse warning for construction-intent existentials."
+    },
+    {
+     "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+     "finding": "In-proof comments falsely state a Wick rotation is constructed (wick_rotation_wightman_to_schwinger / massGap_equivalence)",
+     "action": "applied",
+     "detail": "In-proof comment corrected (delegation to an honest sorry upstream; no rotation/transfer occurs; reverted-vacuous-close history). Both public docstrings gained Status paragraphs: forward = transitively sorry'd, reverse = conditional-form hypothesis-tuple repackaging; the 'equivalence' in the name flagged as target statement, not established result. Main-definitions list annotated per declaration."
+    },
+    {
+     "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+     "finding": "OS_massGap_implies_Wightman_massGap_unconditional self-certifies as 'genuine' for evading the detector",
+     "action": "applied",
+     "detail": "CLASSIFICATION comment rewritten to 'axiom-backed existential weakening, NOT a genuine proof', quoting Core Principle 5 on carrying honesty beyond what scanners detect; docstring header now reads '(axiom-backed)' and the Proof paragraph states everything substantive lives in the undischarged axiom. Second half of the proposed solution (extending detect-axiom-discharge.py for obtain-then-rebuild bodies) deferred: scripts change outside the Lean fix bucket."
+    },
+    {
+     "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+     "finding": "Stale sorry-accounting in guard comments and NARRATIVE",
+     "action": "applied",
+     "detail": "Guard comments rewritten with corrected history (upstream briefly closed via trivialOSTheory stub, reopened 2026-06-11; forward sorry'd vs reverse conditional-form sorry-free split made explicit). NARRATIVE corrected: file 'states three theorems and genuinely proves one' (schwinger_two_point_decay); the other two honestly incomplete with the stub/reopen history. Deliberate decision recorded in-file: guards stay commented out until the genuine Wick-rotation construction lands."
+    }
+   ],
+   "new_sorrys": [
+    "uv_stability",
+    "Wightman_massGap_implies_OS_massGap"
+   ],
+   "validation": "No lake build (forbidden per bucket spec; central build follows). Performed: (1) git apply --check on the salvage patch before applying; (2) full-repo rg reference scans before every statement change — uv_stability and Wightman_massGap_implies_OS_massGap have no Lean consumers beyond WickRotation.lean (whose guards were already commented out), and BalabanStructuralPackage is never constructed anywhere; (3) grep checks over the diff: zero trailing whitespace, zero tabs, all added /- and -/ tokens are legitimate docstring delimiters, no +/- sequences in comments; (4) inspected PhysProof/Linter.lean to confirm barePropField only flags fields typed as the raw Prop sort (and is opt-in), so applied opaque Prop fields pass, matching the WickTwoPointCompatible precedent; (5) confirmed both reopened declarations' assert_no_sorry guards are disabled with dated comments and no other active guard transitively covers them; (6) operator-precedence and by-block syntax eyeballed on both reopened theorems (sorry + trailing NOTE comments, same pattern as LatticeLimit precedent); (7) git status confirms exactly 4 modified Lean files.",
+   "notes": "Both reopens follow the LatticeLimit.lean s573 ruling the audit cited: gameable existentials must not be closed by prover-chosen witnesses when the intent is a construction from the data — reducing the done-count is the fix. One live-feed event emitted (deadend on uv_stability) per the project emit protocol. Deferred for the orchestrator: (a) extending scripts/detect-axiom-discharge.py to flag obtain-then-rebuild axiom projections (finding 5, second half — scripts, not Lean); (b) Papers/modules/PhysProof_Physics_QFT_Constructive_RenormalizationGroup.html is now stale (claims uv_stability 'proved without sorry' and describes the old existential-field package) and needs regeneration; the WickRotation module HTML's 'sorry'd upstream' status paragraphs become accurate again after this change. .sorry-db / dashboard counts left to the automatic sync per instructions. The task list shown in reminders (CorrelationDecay/PerronFrobenius/etc.) belongs to a sibling bucket and was not touched.",
+   "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/wf_d78a9fa1-530-14"
+  },
+  {
+   "bucket": "lean-qft-2",
+   "changes": [
+    {
+     "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+     "finding": "massGap_implies_clustering_implies_recovery is definitional reflexivity",
+     "action": "applied",
+     "detail": "Salvage patch verified and applied: theorem restated to the genuine inequality C * eta r ^ 2 <= petzRecoveryBound m C r with hclust and hC load-bearing (proof: clustering_squared_bound + mul_le_mul_of_nonneg_left, lemma name verified in .lake mathlib); theorem moved after clustering_squared_bound; section header gained a session-647 formalization-status paragraph; docstring records the restatement history and what is NOT proved (Buchholz-Wichmann split derivation, Petz channel construction). Additionally fixed the module NARRATIVE (missed by salvage patch) which still claimed a 'fully proved' clustering->split->recovery chain — now says quantitative-envelope theorems with split/channel stated-not-derived. Name kept (referenced by #check, assert_no_sorry, generated Papers HTML). Still sorry-free, so the existing assert_no_sorry guard stays valid."
+    },
+    {
+     "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+     "finding": "cpt_preserves_mass_gap never uses the mass gap",
+     "action": "applied",
+     "detail": "Strengthened per the finding's second branch (rename blocked: name referenced by #check/guard/journals/HTML). Conclusion now carries the spectral-window stability the name claims: third conjunct (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ+ε))).toClm (Θ.toFun v) = Θ.toFun v, with new hypotheses (ε, 0 < ε) and hv_spec (v fixed by E([Δ,Δ+ε])); irrelevant _hΘ_vacuum binder dropped; _hgap kept and documented as interpretation-bearing. Domain+norm conjuncts still proved; third conjunct is an honest sorry with -- NOTE: (needs antiunitary-PVM commutation via Stone's theorem — build-queue item). assert_no_sorry cpt_preserves_mass_gap disabled with dated session-647 comment; module NARRATIVE 'zero real sorry terms' corrected to 'carries one honest sorry'. All structure field accesses (spectralMeasureH, SpectralMeasure.pvm, ProjectionValuedMeasure.proj, OrthogonalProjection.toClm, CPTOperator.preserves_norm) verified by reading the definitions."
+    },
+    {
+     "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+     "finding": "REFERENCES blocks carry fabricated citation metadata",
+     "action": "applied",
+     "detail": "Stripped all fabricated url/doi/arxiv/abstract/cited_by/open_access fields (lithium-ion battery DOI on Hall Prop. 6.26, Vafa-Witten/bioRxiv pair on Witten 1991, Oxford DNB DOI on Douglas & Kazakov, infinitesimals survey + Springer chapter on the two 'Elementary analysis' keys). Witten (1991) entry re-pointed to doi 10.1007/BF02100009, verified against this file's own dashboard-header links. Added an in-block # audit comment (parser skips # lines — confirmed by scan-references.py dry-run, 12 entries, zero warnings). The malformed Eriksson arXiv:2602.0117v2 id was NOT changed — deferred, see notes."
+    },
+    {
+     "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
+     "finding": "REFERENCES blocks carry fabricated citation metadata (Casini 2008 econometrics)",
+     "action": "applied",
+     "detail": "Casini 2008: stripped econometrics doi 10.37186/swrks/2.1/7, arxiv 1805.03807, wrong abstract and url; re-pointed url/doi to 10.1088/0264-9381/25/20/205021 (formulaic IOP DOI matching the in-file header citation 'Class. Quantum Grav. 25: 205021'). Also same-failure-class cleanups in the same block: Bousso 1999 lost the Flanagan-Marolf-Wald arxiv id/abstract/cited_by/open_access mixed in from a different paper; both Bekenstein entries lost the Scholarpedia DOI + copy-pasted cited_by:35, doi aligned with the already-correct PRD url. Bousso & Casini 2014 entry was consistent and kept. In-block # audit comment added; parser dry-run clean."
+    },
+    {
+     "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+     "finding": "haarKurtosis_ne_gaussian is hard-coded numerology presented as a Haar-measure theorem",
+     "action": "applied",
+     "detail": "Per the finding's first branch (no in-house SU(N) Haar integration exists to restate against): fourthHaarMoment_SUN docstring rewritten as VALUE-LEVEL BOOKKEEPING (literal constant 2, ignores N, also returns 2 for N=0,1 where Weingarten does not apply; downstream theorems are arithmetic over the constant); haarKurtosis_ne_gaussian docstring rewritten to state exactly what is proved (2 / 1^2 ≠ 3 over hard-coded literals, no Haar measure in the statement, _hN unused) and that a genuine Haar-integral restatement is a build-queue item. Module NARRATIVE clause synced ('recording the ... Weingarten literature value as a hard-coded constant', 'haarKurtosis_ne_gaussian (value-level)'). Statements unchanged (true as arithmetic); names kept."
+    }
+   ],
+   "new_sorrys": [
+    "cpt_preserves_mass_gap"
+   ],
+   "validation": "No lake builds (forbidden per bucket spec). (1) Comment-delimiter balance + nesting walk + '+/-' trap scan over all 5 edited Lean files: all balanced, depth 0, no trap. (2) scan-references.py dry-run on the two edited REFERENCES blocks (temp dir + temp DB, no dot-files touched): 12 entries parsed, zero warnings, '#' audit comments skipped silently as designed. (3) Mathlib lemma mul_le_mul_of_nonneg_left signature verified by grep of .lake/packages/mathlib (b ≤ c → 0 ≤ a → a*b ≤ a*c, PosMulMono ℝ). (4) Project definitions verified by reading source: petzRecoveryBound, ExponentialClustering, clustering_squared_bound (HaagKastler), WightmanTheory.spectralMeasureH, SpectralMeasure.pvm, HasMassGap (PVMIntegration), ProjectionValuedMeasure.proj, OrthogonalProjection.toClm (SpectralMeasure.lean), CPTOperator.preserves_norm. (5) Reference rg-checks across the whole main repo before any signature change: massGap_implies_clustering_implies_recovery and cpt_preserves_mass_gap have no call sites applying arguments (only #check, assert_no_sorry, journals, generated HTML), so binder changes are safe and names were kept.",
+   "notes": "Salvage patch was sound and applied cleanly (git apply --check passed); it covered finding 1 only, and missed the HaagKastler module NARRATIVE overclaim, which I fixed on top. Deferred items: (a) the malformed Eriksson arXiv id 2602.0117v2 (4-digit suffix) flagged in finding 3 appears in ~20 files repo-wide (README, papers, dashboards, multiple Lean modules) as the project's standing citation — the correct id is not determinable from the repo, so a one-file fix would desynchronize surfaces; needs a dedicated project-wide pass. (b) The finding's proposed enrichment-pipeline sanity check (title/abstract similarity gate in scripts/enrich-references.py) is a tooling change outside this statement-surgery bucket; both edited REFERENCES blocks now carry an in-block comment instructing re-enrichment to verify before accepting DOI matches. (c) Generated artifacts (Papers/modules/*.html describing the old theorem behaviors, .references-db, .sorry-db) were intentionally not hand-edited — they regenerate from source. One discovery event emitted to the live feed for the cpt_preserves_mass_gap reopening (emit.sh worktree guard routes it to the canonical main-repo log; the HaagKastler restatement event already existed from the interrupted prior attempt). The sibling task list visible in reminders (CorrelationDecay/PerronFrobenius/etc.) belongs to another agent's bucket and was left untouched.",
+   "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/wf_d78a9fa1-530-15"
+  },
+  {
+   "bucket": "lean-gut",
+   "changes": [],
+   "validation": "AGENT FAILED",
+   "notes": ""
+  },
+  {
+   "bucket": "lean-physics-misc",
+   "changes": [],
+   "validation": "AGENT FAILED",
+   "notes": ""
+  },
+  {
+   "bucket": "lean-foundations-1",
+   "changes": [],
+   "validation": "AGENT FAILED",
+   "notes": ""
+  },
+  {
+   "bucket": "lean-foundations-2",
+   "changes": [],
+   "validation": "AGENT FAILED",
+   "notes": ""
+  },
+  {
+   "bucket": "lean-validation",
+   "changes": [],
+   "validation": "AGENT FAILED",
+   "notes": ""
+  },
+  {
+   "bucket": "lean-targets-1",
+   "changes": [],
+   "validation": "AGENT FAILED",
+   "notes": ""
+  },
+  {
+   "bucket": "lean-targets-2",
+   "changes": [],
+   "validation": "AGENT FAILED",
+   "notes": ""
+  },
+  {
+   "bucket": "lean-lie",
+   "changes": [],
+   "validation": "AGENT FAILED",
+   "notes": ""
+  },
+  {
+   "bucket": "lean-geometry-wheeler",
+   "changes": [],
+   "validation": "AGENT FAILED",
+   "notes": ""
+  }
+ ],
+ "failedAgents": 0
+}

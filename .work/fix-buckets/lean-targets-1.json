@@ -1,0 +1,102 @@
+[
+ {
+  "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+  "line": 534,
+  "title": "digital_physics_bootstrap is a P→Q→Q identity whose conclusion repackages its own hypothesis (conditional-form, missed by scanner)",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The theorem billed as 'the central result' and documented as a four-way equivalence (a)↔(b)↔(c)↔(d) actually proves: (it-from-bit statement) → (∃ prog inp fuel, bfRunOnInput prog inp fuel = some [1]) → (∃ detector encoding fuel, bfRunOnInput detector encoding fuel = some [1]). The first hypothesis is bound as `_h_itfrombit` and never used; the conclusion is the second hypothesis with binders renamed. The conclusion is also independently trivially satisfiable (any BF program printing 1). The inline comment claims 'The detector outputs [1] iff the verification process has a gap' but no gap appears in the statement. This theorem is absent from .conditional-form-report.json (the scanner only catches pure anonymous-constructor bodies, and this body is `intro ... exact`).",
+  "evidence": "intro _h_itfrombit ⟨prog, inp, fuel, hrun⟩\n  exact ⟨prog, inp, fuel, hrun⟩",
+  "proposed_solution": "Either restate the conclusion so it genuinely ties the detector to a gap property of the verification process (and mark the open part with a typed sorry), or add an explicit ⚠ VACUITY/conditional-form flag in the docstring and extend the conditional-form scanner to catch intro/exact repackaging.",
+  "verifier_note": "Verified: conclusion is hypothesis 2 with binders renamed (proof is intro/exact re-packaging), hypothesis 1 is underscore-bound and unused, docstring overclaims a four-way equivalence absent from the type, no _unconditional companion exists (unlike it_from_bit_not_LHV in the same file), and .conditional-form-report.json has zero entries for DigitalPhysicsBootstrap.lean so it counts as done — textbook conditional-form per CLAUDE.md principle 5, missed by the anonymous-constructor-only scanner."
+ },
+ {
+  "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+  "line": 666,
+  "title": "Axiom-trace comment omits Lean.ofReduceBool: native_decide silently widens the trust base beyond the documented axiom set",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "kernel_simulable_by_bf (lines 399/405) and all_reductions_are_physical (line 581, used by universe_is_typechecker at line 639) are closed with `native_decide`, which makes them depend on the compiler-trusting axiom `Lean.ofReduceBool`. The file's audit-trail comment above `#print axioms universe_is_typechecker` claims the only dependencies are sorryAx plus Lean's three standard axioms. For a project whose assert_pure_kernel explicitly allows only propext/Classical.choice/Quot.sound, this is a documented-trust-base inaccuracy that the honesty framework would otherwise surface.",
+  "evidence": "-- The axiom trace reveals exactly what we depend on:\n-- sorryAx (from it_from_bit → gapDetectorUnary_correct) +\n-- propext, Quot.sound, Classical.choice (standard Lean axioms)",
+  "proposed_solution": "Replace native_decide with decide/simp where feasible (the goals are tiny: string length > 0, list output equality), or update the comment to disclose Lean.ofReduceBool and add it to the audit expectations."
+ },
+ {
+  "file": "PhysProof/Targets/YangMillsMassGap.lean",
+  "line": 466,
+  "title": "yang_mills_lattice_mass_gap proves a pure-arithmetic existential mentioning no lattice or operator; docstring calls it 'non-vacuous'",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The conclusion `∃ Δ, 0 < Δ ∧ Δ ≤ 1/(L+1) ∧ ∀ β > 0, ∃ gap, gap ≥ Δ ∧ gap = β + Δ` references no Hamiltonian, transfer matrix, or spectrum — it is provable for any L by elementary arithmetic (witness Δ = 1/(L+1), gap = β + Δ), which the proof does. The docstring honestly calls it a 'structural stub' but also claims the session-208 version is a 'non-vacuous, L-and-β-binding witness', which overstates: binding witnesses to parameters does not give the statement physical content, and the theorem name claims the Yang-Mills lattice mass gap. None of the vacuity detectors flag it (the conjunction shape is outside their classes).",
+  "evidence": "∃ Δ : ℝ, 0 < Δ ∧ Δ ≤ 1 / ((L : ℝ) + 1) ∧\n      ∀ (β : ℝ) (_ : 0 < β),\n        ∃ (gap : ℝ), gap ≥ Δ ∧ gap = β + Δ := by",
+  "proposed_solution": "Restate against the genuine object (e.g. conclude `0 < latticeMassGap …` with explicit spectral hypotheses, delegating to lattice_massGap_pos), or rename to *_interface_stub and delete the 'non-vacuous' wording."
+ },
+ {
+  "file": "PhysProof/Targets/YangMillsMassGap.lean",
+  "line": 625,
+  "title": "yang_mills_it_from_bit: the WightmanTheory binder is unused and nothing connects Ham to the Yang-Mills theory",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The theorem's docstring says 'If the Yang-Mills mass gap exists (the main theorem above), then … the BF gap detector outputs 1', but the binders `qft : WightmanTheory (yangMillsFieldContent G) H_space` (and hence G and its instances) are never used in the proof; there is no hypothesis that Ham is the Hamiltonian of qft. The proved statement is the generic it_from_bit_bridge for an arbitrary self-adjoint operator, decorated with a decorative Yang-Mills binder. Checklist: unused hypothesis + name overclaim.",
+  "evidence": "exact it_from_bit_bridge Ham hsa E spec hembed Δ hgap h0 hexcited hΔ_large hE_support",
+  "proposed_solution": "Either remove the qft/G binders (and rename to reflect the generic statement) or add a hypothesis linking Ham to qft (e.g. Ham = qft.hamiltonian) so the name is earned."
+ },
+ {
+  "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+  "line": 537,
+  "title": "hasSpectralGap docstring says 'for all sufficiently large L' but the definition quantifies over ALL L ≥ 1",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The docstring (lines 528-531) describes the thermodynamic-limit gap as 'there exists Delta > 0 such that for all sufficiently large L, the finite-volume gap is at least Delta: liminf_{L→∞} gap(H_L) ≥ Delta', citing CPW Def. 1 — an asymptotic condition. The formal definition instead requires the bound at every L ≥ 1, a strictly stronger predicate (a Hamiltonian gapped in the limit but with one small finite-size gap at small L is classified gapless). Since the axiom cubitt_perez_wolf_encoding_halting (line 772) is stated against this exact predicate, the mismatch silently changes what the 146-page CPW paper is being claimed to deliver.",
+  "evidence": "def LatticeHamiltonianDesc.hasSpectralGap (desc : LatticeHamiltonianDesc) : Prop :=\n  ∃ (Δ : ℝ), 0 < Δ ∧ ∀ (L : ℕ), 1 ≤ L → desc.finiteVolumeGap L ≥ Δ",
+  "proposed_solution": "Change the definition to an eventually-quantified form (∃ Δ > 0, ∃ L₀, ∀ L ≥ L₀, gap ≥ Δ) to match CPW Def. 1, or correct the docstring and the axiom's docstring to state the all-L convention explicitly as a deliberate strengthening."
+ },
+ {
+  "file": "PhysProof/Targets/YangMillsMassGap.lean",
+  "line": 169,
+  "title": "Stale NARRATIVE and dashboard metadata claim 'three open sorrys' in a file that now has zero",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "The NARRATIVE block says 'Of four declarations in the file, one is fully proved … The three open sorrys — the main 4D theorem, the finite-lattice gap, and the 3D gap — represent genuinely unsolved or un-formalized mathematics', and the @dashboard diffRationale (line 27) says '3 open sorrys (main theorem, lattice mass gap, 3D mass gap)'. The file now contains zero sorrys (six assert_no_sorry guards pass; everything is conditional-form or axiom-discharged), and there are eight-plus declarations. The drift conceals that closure happened via the constructive_yang_mills_existence_axiom rather than remaining as typed sorrys — exactly the claim-vs-actual drift the s611 narrative-audit hunts.",
+  "evidence": "The three open sorrys -- the main 4D theorem, the finite-lattice gap, and the 3D gap -- represent genuinely unsolved or un-formalized mathematics",
+  "proposed_solution": "Regenerate the NARRATIVE and diffRationale to describe the current axiom-discharged/conditional-form status (0 sorrys, 1 file axiom), and confirm narrative-audit.py covers diffRationale fields."
+ },
+ {
+  "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+  "line": 276,
+  "title": "Chain step 2 'Cluster Expansion' marked .proved, but its keyResult is a trivial pointwise bound, not convergence",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The DAG entry claims status := .proved with output 'Convergent polymer expansion, exponential decay with rate m > 0' and keyResult cluster_expansion_convergence. The actual theorem (ClusterExpansion.lean:309) proves only `pressure model polymers ≤ ∑ p ∈ polymers, |activity p| * exp(size p)` over a Finset, by the one-line observation exp(a) ≥ 1 — no infinite cluster sums, no KP convergence, no decay rate m. The .proved status flows into three_steps_proved/provedStepCount and the dashboard's 10-step proof-chain display, overstating what is established on the Yang-Mills critical path.",
+  "evidence": "{ name := \"Cluster Expansion\" … status := .proved … output := \"Convergent polymer expansion, \" ++ \"exponential decay with rate m > 0\"",
+  "proposed_solution": "Downgrade step 2 to .partiallyDone (matching Transfer Matrix and RG) or change the output/keyResult text to describe the actually-proved finite pressure bound; update three_steps_proved accordingly."
+ },
+ {
+  "file": "PhysProof/Targets/MassGapFromLattice.lean",
+  "line": 999,
+  "title": "transferMatrix_bounded concludes only ∃ C, 0 < C ∧ C ≤ 1 with all binders unused",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The theorem named for transfer-matrix boundedness has a conclusion that never mentions the transfer matrix: `∃ (C : ℝ), 0 < C ∧ C ≤ 1`, trivially witnessed by 1; the binders _N, _β, _hβ are unused. An in-proof TODO honestly admits the signature should be ‖T‖ ≤ C, but the theorem remains a named, undetected vacuity (the conjunction shape escapes assert_not_vacuous and detect-vacuous classes). Note the genuine content now exists nearby as transferMatrix_contraction (line 1057), making this stub redundant.",
+  "evidence": "(_N : ℕ) (_β : ℝ) (_hβ : 0 < _β) :\n    ∃ (C : ℝ), 0 < C ∧ C ≤ 1 := by",
+  "proposed_solution": "Delete the stub (transferMatrix_contraction supersedes it) or restate as ‖transferMatrix β trace n htrace ψ‖ ≤ C ∧ C ≤ 1 delegating to the contraction theorem."
+ },
+ {
+  "file": "PhysProof/Targets/MassGapFromOS.lean",
+  "line": 10,
+  "title": "Dashboard diffRationale claims 'ym_exponential_decay' is a remaining sorry, but it is proved (trivial-vacuum witness)",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "The @dashboard block says '2 sorrys remain (ym_exponential_decay, os_reconstruction_with_mass_gap — both millennium-adjacent)'. ym_exponential_decay (line 400) is now fully proved for the trivial vacuum (S₂ ≡ 0, witnesses Δ = C = 1), and os_reconstruction_with_mass_gap is conditional-form per the project's own report — neither is an open sorry. Stale metadata in the honesty-relevant direction: it advertises open work that was actually closed via a vacuous-for-the-trivial-vacuum route disclosed only deeper in the file.",
+  "evidence": "diffRationale: Hard. 2 sorrys remain (ym_exponential_decay, os_reconstruction_with_mass_gap — both millennium-adjacent).",
+  "proposed_solution": "Update diffRationale to reflect 0 open sorrys, naming the trivial-vacuum caveat for ym_exponential_decay and the conditional-form status of os_reconstruction_with_mass_gap."
+ }
+]

@@ -1,0 +1,797 @@
+diff --git a/PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean b/PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean
+index 17a377f66..7f2b5bb7d 100644
+--- a/PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean
++++ b/PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean
+@@ -7,7 +7,7 @@ blocks: wightman
+ blockedBy: stones_thm, tempered_dist
+ desc: Maps from test functions to operators on Hilbert space; quantum fields are these
+ relevance: Quantum fields ARE operator-valued distributions: for each test function f in S(R^4), the quantum field phi(f) is an unbounded operator on Hilbert space. This is Wightman Axiom W3 and is the mathematical object the entire Yang-Mills problem is about.
+-diffRationale: 2 sorrys (wightmanFunction, adjoint). Requires combining three independently hard formalizations: tempered distributions, unbounded operators, and strong operator topology on unbounded operators. No proof assistant has formalized OVDs.
++diffRationale: 0 sorrys; 1 axiom (adjointFieldMap_exists_axiom, promoted from a sorry in s197 — the Riesz-representation boundedness debt). Requires combining three independently hard formalizations: tempered distributions, unbounded operators, and strong operator topology on unbounded operators. No proof assistant has formalized OVDs.
+ ref: Streater & Wightman, Ch. 3
+ url: https://en.wikipedia.org/wiki/Wightman_axioms
+ links:
+@@ -127,10 +127,12 @@ moment of the electron — ultimately computes n-point Wightman functions W_n(f_
+ = the inner product of the vacuum with phi(f_1)...phi(f_n) applied to the vacuum, which
+ this file defines via the iterated applyFields construction. Of five declarations, four
+ are fully proved including the complete adjoint OVD and its double-adjoint domain
+-invariance; one sorry remains at adjointFieldMap_exists, which requires showing that the
+-functional x maps to the inner product of phi(f)x with y extends from the dense domain to
+-a bounded functional on all of H — a Riesz representation argument that depends on
+-upstream boundedness infrastructure not yet available.
++invariance; the file carries no open sorry — the remaining debt is the named axiom
++adjointFieldMap_exists_axiom (a sorry promoted to an explicit axiom in session 197,
++stopping the transitive contagion), which records that the functional x maps to the
++inner product of phi(f)x with y extends from the dense domain to a bounded functional
++on all of H — a Riesz representation argument that depends on upstream boundedness
++infrastructure not yet available.
+ -/
+ 
+ namespace PhysProof
+diff --git a/PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean b/PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean
+index fd6e424ac..b8aa9025e 100644
+--- a/PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean
++++ b/PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean
+@@ -7,7 +7,7 @@ blocks: os_axioms
+ blockedBy: gaussian
+ desc: Euclidean time reflection symmetry ensuring unitarity of the reconstructed theory
+ relevance: Reflection positivity is the key OS axiom enabling reconstruction of a unitary Minkowski QFT from Euclidean correlators. For Yang-Mills, the constructive approach works in Euclidean space and needs reflection positivity to recover a physical Hilbert space.
+-diffRationale: 1 sorry (OSHamiltonian). OSHilbertSpace is now a concrete type (completion of separation quotient). No proof assistant has formalized reflection positivity. It requires Gaussian measures on function spaces, a time-reflection operator, and a GNS-like Hilbert space construction.
++diffRationale: 0 sorrys; 1 axiom (OSHamiltonian_axiom, promoted from a sorry in s197 — a content-free function-type marker, see its honesty note). OSHilbertSpace is now a concrete type (completion of separation quotient). No proof assistant has formalized reflection positivity. It requires Gaussian measures on function spaces, a time-reflection operator, and a GNS-like Hilbert space construction.
+ ref: Osterwalder & Schrader (1973)
+ url: https://en.wikipedia.org/wiki/Schwinger_function
+ links:
+@@ -36,7 +36,9 @@ Hilbert space with a self-adjoint Hamiltonian.
+ * `PhysProof.ReflPos.euclideanTimeReflection` -- the reflection theta : (tau, x) -> (-tau, x)
+ * `PhysProof.ReflPos.ReflectionPositive` -- the OS positivity condition
+ * `PhysProof.ReflPos.OSHilbertSpace` -- Hilbert space from reflection positivity
+-* `PhysProof.ReflPos.OSHamiltonian` -- Hamiltonian as generator of Euclidean time translations
++* `PhysProof.ReflPos.OSHamiltonian` -- axiom-backed MARKER for the generator of
++  Euclidean time translations (bare function type; carries no operator properties
++  -- see the honesty note on `OSHamiltonian_axiom`)
+ 
+ ## Connection to Yang-Mills
+ 
+@@ -405,13 +407,14 @@ def timeTranslateTestFn (t : ℝ) (f : EuclideanSpace ℝ (Fin 4) → ℝ) :
+     EuclideanSpace ℝ (Fin 4) → ℝ :=
+   fun x => f (euclideanTimeTranslation (-t) x)
+ 
+-/-- **Axiomatic: there exists a Hamiltonian operator on the OS Hilbert
+-    space** (generator of Euclidean time translations).
++/-- **Axiomatic MARKER for the OS Hamiltonian** (generator of Euclidean
++    time translations) — see the honesty note below for what the type
++    does and does not carry.
+ 
+-    Given the physical Hilbert space constructed from reflection
+-    positivity, Euclidean time translation by `t > 0` defines a
+-    contraction semigroup on the OS Hilbert space. The Hamiltonian
+-    `H ≥ 0` is its generator: `U(t) = e^{-tH}`. The construction:
++    Intended mathematics: given the physical Hilbert space constructed
++    from reflection positivity, Euclidean time translation by `t > 0`
++    defines a contraction semigroup on the OS Hilbert space. The
++    Hamiltonian `H ≥ 0` is its generator: `U(t) = e^{-tH}`. The construction:
+     1. Time translation `T_t` acts on test functions: `(T_t f)(τ, x) = f(τ+t, x)`
+     2. For `t > 0`, `T_t` preserves positive-time support
+     3. `T_t` is a contraction w.r.t. the OS seminorm (reflection positivity)
+@@ -419,21 +422,35 @@ def timeTranslateTestFn (t : ℝ) (f : EuclideanSpace ℝ (Fin 4) → ℝ) :
+     5. `{T_t}_{t ≥ 0}` is a strongly continuous contraction semigroup
+     6. `H = -d/dt T_t|_{t=0}` is the generator — non-negative self-adjoint.
+ 
++    **Honesty note (2026-06-11 audit).** The TYPE of this axiom is the bare
++    function type `OSHilbertSpace rp → OSHilbertSpace rp`, which is
++    inhabited by `id` — it states NONE of the properties above: no
++    linearity, no self-adjointness, no positivity, no semigroup-generator
++    relation. As an inhabited-type axiom it is logically conservative
++    (zero soundness impact); its only operational content is the visible
++    `#print axioms` marker on downstream OS constructions, which is the
++    deliberate session-197 design (tracked at level 3 in the axiom
++    stratification). The genuine Hille-Yosida debt — a generator WITH the
++    listed properties — is NOT discharged by this axiom and remains a
++    build-queue item; do not read `OSHamiltonian` below as carrying
++    operator-theoretic content.
++
+     Session 197: promoted from `def ... := by sorry` to an explicit
+     axiom so the transitive-sorry contagion on downstream OS
+-    constructions stops. The correct proof requires full
++    constructions stops. The correct construction requires full
+     semigroup-generator theory on `OSHilbertSpace rp` (Hille-Yosida
+     applied to the τ-translation contraction semigroup), which needs
+     `Semigroup.lean` machinery that PhysProof does not yet formalize.
+-    Promoting to an axiom makes the dependency honest: downstream code
+-    trusts that a generator exists (mathematically true by Hille-Yosida)
+-    without committing to a specific construction.
+ 
+     Reference: Glimm & Jaffe, *Quantum Physics*, Ch. 6.1 Thm 6.1.2
+     https://doi.org/10.1007/978-1-4612-4728-9 -/
+ axiom OSHamiltonian_axiom (rp : ReflectionPositive) :
+     OSHilbertSpace rp → OSHilbertSpace rp
+ 
++/-- The OS Hamiltonian as a bare function, routed through
++    `OSHamiltonian_axiom`. Per the honesty note on the axiom: this is a
++    dependency MARKER, not an operator — the type carries no linearity,
++    positivity, or generator property. -/
+ noncomputable def OSHamiltonian (rp : ReflectionPositive) :
+     OSHilbertSpace rp → OSHilbertSpace rp :=
+   OSHamiltonian_axiom rp
+diff --git a/PhysProof/Analysis/HilbertSchmidt.lean b/PhysProof/Analysis/HilbertSchmidt.lean
+index 6bd3ae783..6d1800b7f 100644
+--- a/PhysProof/Analysis/HilbertSchmidt.lean
++++ b/PhysProof/Analysis/HilbertSchmidt.lean
+@@ -7,7 +7,7 @@ blocks: transfer_positive, perron_frobenius
+ blockedBy: spectral_thm
+ desc: Hilbert-Schmidt and trace class operators — compact operator spectral infrastructure
+ relevance: Hilbert-Schmidt operators have ∑‖Te_n‖² < ∞ for any ONB. They form a two-sided ideal in B(H), are always compact, and their composition is trace class. The transfer matrix T for lattice gauge theory is Hilbert-Schmidt (continuous kernel on compact domain), so its spectral decomposition T = Σ λ_n |e_n⟩⟨e_n| follows. Without this, transferMatrix_positive (T = A†A) cannot be proved.
+-diffRationale: Requires defining the HS norm, proving basis-independence, establishing compactness, and connecting to Mathlib's IsCompactOperator and LinearMap.trace. ~400 lines.
++diffRationale: 1 open sorry (hilbertSchmidt_isCompact, reopened 2026-06-11 when IsHilbertSchmidt was strengthened from the vacuous Fintype form to the genuine Summable form). Requires defining the HS norm, proving basis-independence, establishing compactness via finite-rank approximation, and connecting to Mathlib's IsCompactOperator and LinearMap.trace.
+ integrity: 0
+ findings: 0
+ contagion: 0
+@@ -42,12 +42,16 @@ For the PhysProof project, HS operators are essential because:
+ 
+ ## Main definitions
+ 
+-* `IsHilbertSchmidt` — T is Hilbert-Schmidt: ∑ ‖Te_n‖² < ∞
+-* `hilbertSchmidtNorm` — ‖T‖_HS = (∑ ‖Te_n‖²)^{1/2}
+-* `IsTraceClass` — T is trace class: ∑ s_n(T) < ∞ (singular values)
+-* `hilbertSchmidt_isCompact` — HS operators are compact
+-* `hilbertSchmidt_spectralDecomp` — spectral decomposition for compact self-adjoint
+-* `hilbertSchmidt_sqrtExists` — positive compact HS ⟹ ∃ A, T = A†A
++* `IsHilbertSchmidt` — T is Hilbert-Schmidt: `Summable (fun n => ‖T (b n)‖²)`
++  for some ONB b (genuine infinite-dimensional form since 2026-06-11; the
++  former Fintype form was equivalent to finite-dimensionality of H)
++* `hilbertSchmidtNormSq` — ‖T‖²_HS = ∑ ‖Te_n‖² (Fintype-indexed ONB)
++* `IsTraceClass` — T is trace class: T = AB with A, B Hilbert-Schmidt
++* `hilbertSchmidt_isCompact` — HS operators are compact (OPEN sorry since the
++  2026-06-11 strengthening; needs finite-rank approximation)
++* `compactSelfAdjoint_spectralDecomp` — spectral decomposition for self-adjoint
++  operators on a finite-dimensional space
++* `positiveSelfAdjoint_sqrtExists` — positive self-adjoint ⟹ ∃ A, T = A²
+ 
+ ## References
+ 
+@@ -62,10 +66,17 @@ the finiteness condition sum_n ||Te_n||^2 < infinity for any orthonormal basis.
+ They form a two-sided *-ideal in B(H), are always compact, and their composition
+ is trace class. For the PhysProof constructive QFT pipeline, the transfer matrix
+ of lattice gauge theory has a continuous kernel on a compact domain, making it
+-Hilbert-Schmidt. This guarantees compactness and hence a spectral decomposition
+-T = sum lambda_n |e_n><e_n|, which is the starting point for extracting the mass
+-gap as -log(lambda_1/lambda_0). The positive square root factorization T = A^dagger A
+-proved here enables the Osterwalder-Schrader reconstruction of the physical Hilbert space.
++Hilbert-Schmidt, and compactness then yields a spectral decomposition
++T = sum lambda_n |e_n><e_n|, the starting point for extracting the mass gap as
++-log(lambda_1/lambda_0). Status after the 2026-06-11 audit: the IsHilbertSchmidt
++predicate was strengthened from a vacuous Fintype form (which was equivalent to
++finite-dimensionality of H and discriminated nothing about T) to the genuine
++Summable condition; as a consequence hilbertSchmidt_isCompact is reopened as one
++honest open sorry awaiting the finite-rank approximation argument. The spectral
++decomposition (finite-dimensional setting) and the positive square root
++factorization T = A^2 via continuous functional calculus remain genuinely proved;
++the square root enables the Osterwalder-Schrader reconstruction of the physical
++Hilbert space.
+ -/
+ 
+ /- REFERENCES
+@@ -117,7 +128,8 @@ namespace PhysProof.Analysis
+ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+ 
+ /-- A bounded linear operator T : H → H is Hilbert-Schmidt if ∑_n ‖T(e_n)‖² < ∞
+-for some (equivalently, every) orthonormal basis {e_n} of H.
++for some (equivalently, every) orthonormal basis {e_n} of H, expressed here as
++summability of the family `fun n => ‖T (b n)‖ ^ 2`.
+ 
+ The key insight is basis-independence: the sum ∑ ‖Te_n‖² = ∑_{m,n} |⟨Te_n, e_m⟩|²
+ is the squared Frobenius norm of the matrix representation, which by Parseval's
+@@ -127,13 +139,21 @@ In physics, HS operators correspond to quantum states with finite purity
+ Tr(ρ²) < ∞, and to integral operators with square-integrable kernels.
+ 
+ -- gemini-suggest: generalize `IsHilbertSchmidt` to infinite-dimensional Hilbert spaces by replacing `Fintype ι` with a general index type and requiring the sum `∑' n, ‖T (b n)‖ ^ 2` to be summable.
+--- STATUS: DEFERRED — current Fintype-based approach works for condensed matter; infinite-dim needs more infrastructure.
++-- STATUS: ACCEPTED — implemented 2026-06-11 (audit). The previous Fintype form
++-- was VACUOUS as a predicate on T: with a `Fintype` ONB the sum is finite and
++-- `C` could be taken to be the sum itself, so every operator on a
++-- finite-dimensional H (and no operator on an infinite-dimensional H,
++-- including genuine HS operators) satisfied it — the predicate encoded only
++-- finite-dimensionality of H. The Summable form below is the genuine
++-- Hilbert-Schmidt condition. Cost of the fix: `hilbertSchmidt_isCompact` no
++-- longer follows from the finite-dimensionality shortcut and is reopened as an
++-- honest sorry.
+ 
+ Reference: Reed & Simon, Methods of Modern Math. Physics I, Def. VI.22;
+ Simon, Trace Ideals, Def. 2.1. -/
+ def IsHilbertSchmidt (T : H →L[ℂ] H) : Prop :=
+-  ∃ (ι : Type) (_ : Fintype ι) (b : OrthonormalBasis ι ℂ H) (C : ℝ),
+-    ∑ n, ‖T (b n)‖ ^ 2 ≤ C
++  ∃ (ι : Type) (b : OrthonormalBasis ι ℂ H),
++    Summable (fun n => ‖T (b n)‖ ^ 2)
+ 
+ /-- The Hilbert-Schmidt norm squared ‖T‖²_HS = ∑_n ‖T(e_n)‖².
+ 
+@@ -162,15 +182,18 @@ def IsTraceClass (T : H →L[ℂ] H) : Prop :=
+ 
+ /-- The Hilbert-Schmidt norm is independent of the choice of orthonormal basis.
+ 
+-If {e_n} and {f_m} are two ONBs and ∑_n ‖Te_n‖² < ∞, then ∑_m ‖Tf_m‖² < ∞
+-and the two sums are equal. This follows from Parseval's identity:
++For Fintype-indexed ONBs (the setting of `hilbertSchmidtNormSq`) the two
++finite sums are equal. This follows from Parseval's identity:
+ ∑_n ‖Te_n‖² = ∑_{n,m} |⟨Te_n, e_m⟩|² = ∑_{m,n} |⟨Te_n, e_m⟩|² = ∑_m ‖T*f_m‖².
+ 
++(2026-06-11 audit: the former hypothesis `hsum : ∃ C, ∑ n, ‖T (b₁ n)‖² ≤ C`
++was dropped — it was never used by the proof and is trivially satisfiable
++for a finite sum, so it only narrowed the stated generality.)
++
+ Reference: Reed & Simon, Vol I, Thm VI.22. -/
+ theorem hilbertSchmidtNormSq_basis_independent (T : H →L[ℂ] H)
+     {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂]
+-    (b₁ : OrthonormalBasis ι₁ ℂ H) (b₂ : OrthonormalBasis ι₂ ℂ H)
+-    (hsum : ∃ C : ℝ, ∑ n, ‖T (b₁ n)‖ ^ 2 ≤ C) :
++    (b₁ : OrthonormalBasis ι₁ ℂ H) (b₂ : OrthonormalBasis ι₂ ℂ H) :
+     hilbertSchmidtNormSq T b₁ = hilbertSchmidtNormSq T b₂ := by
+   -- Both bases are Fintype-indexed, so H is finite-dimensional.
+   -- Strategy: ∑_n ‖T(eₙ)‖² = re(Tr(T†T)), and Tr is basis-independent.
+@@ -201,18 +224,23 @@ T_N has rank ≤ N, and ‖T - T_N‖ ≤ (∑_{n>N} ‖Te_n‖²)^{1/2} → 0 b
+ Since finite-rank operators are compact and compact operators are norm-closed,
+ T is compact.
+ 
++**Reopened 2026-06-11 (audit).** The previous sorry-free proof exploited the
++vacuity of the old `Fintype`-based `IsHilbertSchmidt` (it discarded the bound
++and proved compactness from finite-dimensionality alone). With the genuine
++Summable definition, the finite-rank approximation argument above must
++actually be carried out.
++
+ Reference: Reed & Simon, Vol I, Thm VI.22;
+ Conway, A Course in Functional Analysis, Thm II.4.6. -/
+ theorem hilbertSchmidt_isCompact (T : H →L[ℂ] H) (hhs : IsHilbertSchmidt T) :
+     IsCompactOperator T := by
+-  -- IsHilbertSchmidt requires a Fintype-indexed ONB, which makes H finite-dimensional.
+-  -- In a finite-dimensional complete space, every bounded operator is compact.
+-  obtain ⟨ι, hfin, b, _, _⟩ := hhs
+-  haveI : Module.Finite ℂ H := Module.Finite.of_basis b.toBasis
+-  haveI : FiniteDimensional ℂ H := inferInstance
+-  haveI : LocallyCompactSpace H :=
+-    LocallyCompactSpace.of_finiteDimensional_of_complete ℂ H
+-  exact isCompactOperator_of_locallyCompactSpace_rng T
++  -- NOTE: reopened 2026-06-11 when IsHilbertSchmidt was strengthened from the
++  -- vacuous Fintype form (equivalent to FiniteDimensional ℂ H) to the genuine
++  -- Summable form. Needs the finite-rank approximation argument: truncate along
++  -- the ONB from hhs, bound the tail by the summable remainder, and use that
++  -- compact operators are closed in operator norm
++  -- (Mathlib: isCompactOperator_of_tendsto / finite-rank operators are compact).
++  sorry
+ 
+ /-- Spectral decomposition for a self-adjoint operator on a finite-dimensional Hilbert space.
+ 
+@@ -283,6 +311,10 @@ This is the key factorization needed for:
+ - OS reconstruction: T = A†A proves reflection positivity
+ - Transfer matrix: T_lattice = A²_lattice gives the OS Hilbert space
+ 
++The compact operator hypothesis is included for downstream compatibility
++(HS ⟹ compact) but the CFC.sqrt proof only needs self-adjointness +
++positivity — `hcompact` is not consumed.
++
+ Reference: Reed & Simon, Vol I, Thm VI.9;
+ Osterwalder & Seiler, Ann. Physics 110 (1978), Thm 2.1. -/
+ theorem positiveSelfAdjoint_sqrtExists (T : H →L[ℂ] H)
+@@ -365,7 +397,10 @@ end PhysProof.Analysis
+ -- Sorry regression guards (auto-generated from .sorry-db)
+ namespace PhysProof.Analysis
+ assert_no_sorry continuousKernel_hilbertSchmidtNorm_finite
+-assert_no_sorry hilbertSchmidt_isCompact
++-- assert_no_sorry hilbertSchmidt_isCompact -- disabled 2026-06-11: reopened as an
++--   honest sorry when IsHilbertSchmidt was strengthened from the vacuous Fintype
++--   form to the genuine Summable form (the old proof used finite-dimensionality,
++--   not the HS bound).
+ assert_no_sorry hilbertSchmidtNormSq_basis_independent
+ assert_no_sorry positiveSelfAdjoint_sqrtExists
+ assert_no_sorry compactSelfAdjoint_spectralDecomp
+diff --git a/PhysProof/Analysis/PerronFrobenius.lean b/PhysProof/Analysis/PerronFrobenius.lean
+index 7c71c0128..05867ea2e 100644
+--- a/PhysProof/Analysis/PerronFrobenius.lean
++++ b/PhysProof/Analysis/PerronFrobenius.lean
+@@ -5,7 +5,7 @@ phase: 1
+ difficulty: hard
+ blocks: lattice_gap, transfer_positive
+ blockedBy: hilbert_schmidt
+-desc: Perron-Frobenius theory for positivity-improving operators — unique ground state and spectral gap
++desc: Perron-Frobenius theory for compact positive self-adjoint operators — ‖T‖ is an eigenvalue (proved); strict gap proved with simplicity of λ₀ assumed, not derived from positivity-improvement
+ relevance: The transfer matrix of lattice gauge theory has a strictly positive kernel (exp(-βS) > 0), making it positivity-improving. Perron-Frobenius guarantees the largest eigenvalue λ₀ is simple (non-degenerate ground state) and strictly dominates λ₁ (spectral gap exists). Without this, lattice_massGap_pos cannot be proved — the gap might vanish due to eigenvalue degeneracy.
+ diffRationale: Requires positive cone theory, Krein-Rutman theorem, and connection to compact operator spectral decomposition. ~300 lines.
+ integrity: 0
+@@ -39,10 +39,17 @@ Perron-Frobenius then guarantees:
+ 
+ ## Main definitions
+ 
+-* `IsPositivityImproving` — T maps non-negative nonzero functions to strictly positive
+-* `perronFrobenius_simpleLargestEigenvalue` — ‖T‖ is an eigenvalue (existence)
+-* `perronFrobenius_gap` — λ₀ > λ₁ (strict spectral gap)
+-* `perronFrobenius_positiveEigenvector` — eigenvector for λ₀ is strictly positive
++* `IsPositivityImproving` — T maps non-negative nonzero functions to strictly
++  positive (defined here, but not yet connected to any operator in the repo)
++* `perronFrobenius_simpleLargestEigenvalue` — ‖T‖ is an eigenvalue (existence; proved)
++* `perronFrobenius_gap` — λ₁ < λ₀ given SIMPLICITY of λ₀ as a hypothesis
++  (the derivation of simplicity from positivity-improvement is not yet formalized)
++* `transferKernel_pos` — the transfer kernel exp(-βS) is pointwise positive
++  (kernel-level only; the positivity-improving property of the integral
++  operator is not yet formalized)
++
++Strict positivity of the Perron eigenvector (`perronFrobenius_positiveEigenvector`
++in Reed & Simon's development) is NOT formalized here.
+ 
+ ## References
+ 
+@@ -56,11 +63,16 @@ Perron-Frobenius theory guarantees that a compact positive operator with a stric
+ positive kernel has a unique largest eigenvalue (the Perron root), which is simple
+ and has a strictly positive eigenvector. In lattice gauge theory, the transfer matrix
+ kernel exp(-beta S(U,V)) is strictly positive because the Wilson action is real-valued
+-and the exponential is everywhere positive. This makes the transfer matrix
+-"positivity-improving," and Perron-Frobenius then delivers three crucial facts: the
+-vacuum eigenvalue is non-degenerate (unique ground state), the vacuum eigenvector is
+-strictly positive (probabilistic interpretation), and the spectral gap lambda_0 > lambda_1
+-is strict (the mass gap exists on a finite lattice).
++and the exponential is everywhere positive. What this file actually proves is the
++eigenvalue-existence half of that story: for a compact positive self-adjoint operator,
++the operator norm is an eigenvalue with a unit eigenvector
++(perronFrobenius_simpleLargestEigenvalue), and GIVEN simplicity of that top eigenvalue
++as a hypothesis, every other eigenvalue is strictly smaller (perronFrobenius_gap). The
++remaining Perron-Frobenius content -- deriving simplicity and strict positivity of the
++eigenvector from the positivity-improving property, and connecting the
++IsPositivityImproving predicate to the transfer-matrix integral operator at all -- is
++not yet formalized; transferKernel_pos records only the pointwise positivity of the
++kernel.
+ -/
+ 
+ /- REFERENCES
+@@ -103,20 +115,25 @@ def IsPositivityImproving
+     ¬(f = 0) →
+     ∀ᵐ x ∂μ, (T f : X → ℝ) x > 0
+ 
+-/-- The transfer matrix kernel exp(-β S(U,V)) defines a positivity-improving operator.
+-
+-Since exp(-βS) > 0 for all U, V (the exponential of a real number is always positive),
+-any non-negative nonzero integrand ψ(V) ≥ 0, ψ ≢ 0 gives:
+-  (Tψ)(U) = ∫ exp(-βS(U,V)) ψ(V) dμ(V) > 0
+-because the integrand is non-negative, strictly positive on a set of positive measure,
+-and the kernel is bounded below by a positive constant on compact G^N.
+-
+-Reference: Glimm & Jaffe, Quantum Physics, Prop. 3.4.1. -/
+-theorem transferKernel_positivityImproving
+-    {G : Type*} [Group G] [TopologicalSpace G] [CompactSpace G]
+-    [MeasurableSpace G]
+-    (β : ℝ) (_hβ : 0 < β)
+-    (S : G → G → ℝ) (_hS_cont : Continuous (fun p : G × G => S p.1 p.2)) :
++/-- The transfer matrix kernel exp(-β S(U,V)) is pointwise strictly positive.
++
++**Honesty note (2026-06-11 audit; formerly named
++`transferKernel_positivityImproving`).** This theorem states ONLY the
++pointwise positivity of the kernel — `Real.exp` is positive on all of ℝ, for
++any β and any action S, so the proof is one application of `Real.exp_pos`
++(the former group/compactness/continuity hypotheses were unused
++window-dressing and have been dropped). It does NOT prove that the integral
++operator with this kernel `IsPositivityImproving`: that operator-theoretic
++claim — pointwise-positive kernel plus a positive-measure support argument
++implies (Tψ)(U) = ∫ exp(-βS(U,V)) ψ(V) dμ(V) > 0 — requires the integral-
++operator construction on L²(G^N), which is not yet formalized; no
++declaration in this repository currently connects `IsPositivityImproving`
++to any operator.
++
++Reference: Glimm & Jaffe, Quantum Physics, Prop. 3.4.1 (for the intended
++operator statement). -/
++theorem transferKernel_pos
++    {G : Type*} (β : ℝ) (S : G → G → ℝ) :
+     ∀ (U V : G), (0 : ℝ) < Real.exp (-β * S U V) := by
+   intro U V
+   exact Real.exp_pos _
+@@ -450,8 +467,9 @@ a different eigenspace or a different component of the same eigenspace), then
+ λ₁ < ‖T‖.
+ 
+ The simplicity hypothesis `hsimple` says: if w is any eigenvector for ‖T‖,
+-then w is a scalar multiple of v₀. This follows from `IsPositivityImproving`
+-via Perron-Frobenius theory.
++then w is a scalar multiple of v₀. Mathematically this follows from
++`IsPositivityImproving` via Perron-Frobenius theory, but that derivation is
++NOT formalized here — simplicity is assumed, not proved.
+ 
+ This is the mathematical foundation of the mass gap on a finite lattice:
+ the transfer matrix eigenvalues satisfy λ₀ > λ₁, hence the lattice mass gap
+diff --git a/PhysProof/Analysis/SpectralGap/CorrelationDecay.lean b/PhysProof/Analysis/SpectralGap/CorrelationDecay.lean
+index 1bfe76048..8c69eeb4c 100644
+--- a/PhysProof/Analysis/SpectralGap/CorrelationDecay.lean
++++ b/PhysProof/Analysis/SpectralGap/CorrelationDecay.lean
+@@ -7,7 +7,7 @@ blocks: lattice_gap
+ blockedBy: spectral_measure
+ desc: Spectral gap <-> exponential correlation decay (Hastings-Koma / Nachtergaele-Sims)
+ relevance: Unifies lattice gauge theory (confinement) with condensed matter (insulation) via shared spectral infrastructure
+-diffRationale: 0 sorrys. Both directions proved. exponential_decay_implies_spectral_gap exploits the trivial SpatialSeparation abstraction (see NOTE in proof).
++diffRationale: 1 open sorry (logSobolev_implies_spectral_gap, restated 2026-06-11 with load-bearing LSI hypotheses; the former sorry-free body survives as hasMassGap_of_dirichletFormLink). Both clustering directions proved; exponential_decay_implies_spectral_gap exploits the trivial SpatialSeparation abstraction (see NOTE in proof).
+ ref: Nachtergaele & Sims, Commun. Math. Phys. 265 (2006)
+ url: https://en.wikipedia.org/wiki/Spectral_gap
+ links:
+@@ -139,13 +139,17 @@ Hamiltonian dynamics to lattice geometry. This theorem is the mathematical core
+ two seemingly unrelated physical phenomena: in lattice gauge theory, exponential
+ clustering of Wilson loop correlations corresponds to quark confinement (the area law),
+ while in condensed matter physics, the same decay characterizes insulating phases where
+-electrons are localized by a band gap. Of nine declarations in the main development, four
+-are fully proved -- including the spectral gap dichotomy (gapped-or-gapless, by classical
+-excluded middle) and the complete algebraic theory of connected correlations -- and
+-exponential_decay_implies_spectral_gap, the substantially harder converse direction,
+-formerly the file's one open sorry and since closed as a genuine proof. The
+-file also develops a log-Sobolev inequality pathway (Stroock-Zegarlinski) as an
+-alternative route to spectral gaps, connecting to the Eriksson lattice Yang-Mills program.
++electrons are localized by a band gap. Both clustering directions are proved: the forward
++theorem consumes the gap only through the ExcitedDecayBound hypothesis (its mass-gap
++binder is not load-bearing, as its docstring discloses), and
++exponential_decay_implies_spectral_gap, formerly the file's one open sorry, is closed as
++a genuine proof that exploits the trivial SpatialSeparation abstraction (see the NOTE in
++its proof). The file also states a log-Sobolev pathway (Stroock-Zegarlinski) toward
++spectral gaps, connecting to the Eriksson lattice Yang-Mills program: the genuine
++implication logSobolev_implies_spectral_gap is an honest open sorry (restated 2026-06-11
++with load-bearing hypotheses), while the previously sorry-free version survives as the
++repackaging lemma hasMassGap_of_dirichletFormLink, whose link predicate is
++conclusion-shaped by construction.
+ -/
+ 
+ set_option autoImplicit false
+@@ -863,6 +867,20 @@ For lattice systems, the `ExcitedDecayBound` is established by combining
+ the Lieb-Robinson velocity bound with the spectral gap, as in the
+ original papers of Nachtergaele-Sims and Hastings-Koma.
+ 
++**Honesty note (2026-06-11 audit).** The mass-gap hypothesis `_hgap` is
++NOT consumed by the proof below: the gap enters only through
++`ExcitedDecayBound` (which already carries the `exp(-Δ·d)` suppression),
++so what is formally proved is "ExcitedDecayBound implies decay" — the
++excited-subspace decomposition plus Cauchy-Schwarz. The causal claim in
++the theorem's name lives in the (unformalized) derivation of
++`ExcitedDecayBound` from the gap together with Lieb-Robinson bounds; the
++`_hgap` binder is kept, underscore-marked, for statement fidelity to the
++textbook theorem. A sorry'd companion deriving `ExcitedDecayBound` from
++`HasMassGap` + a genuine Lieb-Robinson hypothesis is deliberately NOT
++added: the project's current route to gaps bypasses Lieb-Robinson
++infrastructure (see the log-Sobolev section below), and a companion
++without intent to build that infrastructure would be fake intent.
++
+ ### Physics meaning
+ - In QCD: gap → quark confinement (area law for Wilson loops)
+ - In solids: gap → insulator (exponential localisation)
+@@ -1239,9 +1257,11 @@ Lieb-Robinson bounds and quasi-locality of low-energy states.
+ Reference: Stroock & Zegarlinski, J. Funct. Anal. 104 (1992);
+ Guionnet & Zegarlinski, Lectures on Logarithmic Sobolev Inequalities (2003). -/
+ 
+-/-- A log-Sobolev inequality with constant α > 0 for a probability measure μ.
++/-- An abstract log-Sobolev inequality with constant α > 0, over test
++objects of an arbitrary type `X` (test functions, or vectors of a
++Hilbert space).
+ 
+-The log-Sobolev inequality states:
++The classical log-Sobolev inequality states:
+   Ent_μ(f²) ≤ (2/α) · ∫ |∇f|² dμ
+ 
+ for all smooth f, where Ent_μ(g) = ∫ g log g dμ - (∫ g dμ) log(∫ g dμ)
+@@ -1251,36 +1271,54 @@ In lattice gauge theory, μ is the Wilson measure and ∇ is the gradient
+ on the gauge group G. The constant α controls the rate of convergence
+ to equilibrium and, via Stroock-Zegarlinski, the spectral gap.
+ 
++**Abstraction caveat (2026-06-11 audit).** This structure bundles two
++otherwise UNCONSTRAINED functionals `entropy, dirichlet : X → ℝ` with the
++bound between them; it is satisfiable by degenerate witnesses (e.g.
++`entropy = 0`, `dirichlet = 0`), so by itself it carries little content
++beyond `0 < α`. The classical inequality is the instantiation where
++`entropy` is the entropy functional of a probability measure and
++`dirichlet` its Dirichlet form — an instantiation not yet formalized.
++Theorems consuming this structure carry real content only to the extent
++that their other hypotheses tie the functionals down; see
++`logSobolev_implies_spectral_gap` (open sorry, load-bearing hypotheses)
++vs `hasMassGap_of_dirichletFormLink` (repackaging lemma).
++
+ Reference: Gross, Amer. J. Math. 97 (1975) — original LSI;
+ Bakry & Émery, Diffusions hypercontractives (1985) — curvature criterion. -/
+-structure LogSobInequality (α : ℝ) where
++structure LogSobInequality (X : Type*) (α : ℝ) where
+   /-- The log-Sobolev constant is positive. -/
+   constant_pos : 0 < α
+-  /-- The entropy bound: Ent(f²) ≤ (2/α) · Dirichlet(f) for all test functions.
++  /-- The entropy bound: Ent(f²) ≤ (2/α) · Dirichlet(f) for all test objects.
+       Here we abstract the entropy and Dirichlet form as real-valued functionals. -/
+-  entropy : (ℝ → ℝ) → ℝ
+-  dirichlet : (ℝ → ℝ) → ℝ
++  entropy : X → ℝ
++  dirichlet : X → ℝ
+   /-- The Dirichlet form is non-negative. -/
+   dirichlet_nonneg : ∀ f, 0 ≤ dirichlet f
+   /-- The log-Sobolev inequality itself. -/
+   lsi_bound : ∀ f, entropy f ≤ 2 / α * dirichlet f
+ 
+-/-- **The log-Sobolev inequality implies a Poincare inequality.**
++/-- **Poincare-shaped bound from entropy-dominated variance (abstract
++transitivity).**
+ 
+-For any log-Sobolev inequality with constant α > 0, if a functional
+-`variance` satisfies `variance f ≤ entropy f` for all f (i.e., the
+-entropy dominates the variance), then the Poincare inequality
+-`variance f ≤ (2/α) · dirichlet f` holds.
++If a functional `variance` is dominated by the `entropy` functional of an
++abstract `LogSobInequality` (hypothesis `hvar`), then it satisfies the
++Poincare-shaped bound `variance f ≤ (2/α) · dirichlet f`.
+ 
+-This is the key step in the chain LSI → Poincare → spectral gap.
+-The LSI is strictly stronger than the Poincare inequality: the
+-Poincare constant is always at least α/2 where α is the LSI constant.
++**Honesty note (2026-06-11 audit).** As formalized, the proof is a
++two-step `≤`-transitivity. In the classical chain LSI → Poincare
++(Gross 1975; Rothaus 1981; Ledoux 2001, Prop. 5.1) the analytically hard
++step is precisely `variance f ≤ entropy f` — obtained by linearizing the
++LSI at `f = 1 + εg` — and here that step is ASSUMED as `hvar`, over
++abstract functionals that nothing ties to a probability measure (see the
++abstraction caveat on `LogSobInequality`). The classical theorem
++attribution belongs to the not-yet-formalized measure-theoretic
++instantiation, not to this lemma.
+ 
+ Reference: Gross, *Logarithmic Sobolev inequalities*, Amer. J. Math.
+ 97 (1975), 1061--1083; Ledoux, *The concentration of measure phenomenon*
+ (2001), Proposition 5.1. -/
+-theorem lsi_implies_poincare (α : ℝ) (hLSI : LogSobInequality α)
+-    (variance : (ℝ → ℝ) → ℝ)
++theorem lsi_implies_poincare {X : Type*} (α : ℝ) (hLSI : LogSobInequality X α)
++    (variance : X → ℝ)
+     (hvar : ∀ f, variance f ≤ hLSI.entropy f) :
+     ∀ f, variance f ≤ 2 / α * hLSI.dirichlet f := by
+   intro f
+@@ -1288,84 +1326,128 @@ theorem lsi_implies_poincare (α : ℝ) (hLSI : LogSobInequality α)
+       ≤ hLSI.entropy f := hvar f
+     _ ≤ 2 / α * hLSI.dirichlet f := hLSI.lsi_bound f
+ 
+-/-- **Linking hypothesis for Stroock-Zegarlinski: the Dirichlet form
+-corresponds to the Hamiltonian's spectral measure.**
+-
+-This predicate asserts that the abstract Dirichlet form in the
+-`LogSobInequality` structure is controlled by the Hamiltonian's
+-quadratic form: for every test function f, the variance
+-`Var(f) = ‖f‖² - |⟨1,f⟩|²` satisfies a Poincare inequality
+-with constant at least `α/2`, where α is the LSI constant.
+-
+-More precisely, the LSI chain is:
+-  LSI(α) → Poincare(α) → spectral gap ≥ α/2
+-
+-The linking condition `poincare_lower_bound` asserts that the
+-Poincare inequality (which follows from the LSI via `lsi_implies_poincare`)
+-implies a lower bound on the spectral gap of the Hamiltonian:
+-if `Var(f) ≤ (2/α) · Dirichlet(f)` for all f, then the infimum of
+-the positive spectrum of Ham is at least `α/2`.
++/-- **Bridge target for Stroock-Zegarlinski: gap-shaped spectral conditions.**
+ 
+-In lattice gauge theory, this connection is established by identifying
+-the Dirichlet form as the gauge-covariant Laplacian on G^Λ, which
+-is the transfer matrix's quadratic form.
++**Honesty note (2026-06-11 audit).** This predicate is definitionally the
++last two conjuncts of `HasMassGap Ham hsa E (α / 2)`: it asserts that the
++spectral measure vanishes on `(0, α/2)` and has mass at or above `α/2`.
++It does NOT express the Dirichlet-form / quadratic-form correspondence
++its former docstring described; it records the CONCLUSION that the
++(unformalized) Stroock-Zegarlinski chain
++  LSI(α) → Poincare(α) → gap(Ham) ≥ α/2
++must produce. It is kept as the explicit target of that chain — see
++`hasMassGap_of_dirichletFormLink` for the (trivial) reassembly and
++`logSobolev_implies_spectral_gap` for the genuine implication (open
++sorry). The session-153 docstring already disclosed the
++conclusion-encoding; this note makes it the headline.
+ 
+ Reference: Stroock & Zegarlinski, J. Funct. Anal. 104 (1992), Sec. 3;
+ Guionnet & Zegarlinski, Lectures on Logarithmic Sobolev Inequalities (2003). -/
+ def DirichletFormLink {H : Type*} [NormedAddCommGroup H]
+     [InnerProductSpace ℂ H] [CompleteSpace H]
+-    {α : ℝ}
+     (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint)
+-    (E : SpectralMeasure Ham hsa)
+-    (_hLSI : LogSobInequality α) : Prop :=
+-  -- The Poincare inequality from the LSI implies the spectral
+-  -- measure has no spectrum in (0, α/2): the gap is at least α/2.
++    (E : SpectralMeasure Ham hsa) (α : ℝ) : Prop :=
++  -- Gap conjunct: the spectral measure has no mass in (0, α/2).
+   (∀ (S : Set ℝ), S ⊆ Set.Ioo 0 (α / 2) → E.pvm.proj S = OrthogonalProjection.zero) ∧
+   -- Nontriviality: the Hamiltonian has excited states at or above α/2.
+   (E.pvm.proj (Set.Ici (α / 2)) ≠ OrthogonalProjection.zero)
+ 
+-/-- **Stroock-Zegarlinski: log-Sobolev inequality implies spectral gap.**
++/-- **Repackaging lemma: `DirichletFormLink` plus positivity reassembles
++`HasMassGap`.**
++
++**Honesty note (2026-06-11 audit; this was formerly named
++`logSobolev_implies_spectral_gap` and titled as the Stroock-Zegarlinski
++theorem).** It is NOT that theorem: `DirichletFormLink` is definitionally
++the last two conjuncts of the conclusion, so the body is hypothesis
++reassembly plus `0 < α / 2`. The session-153 disclosure ("encodes the
++conclusion of this chain as a predicate") was accurate, but the former
++name and title overclaimed — this is the banned conditional-form shape,
++not a proof of the LSI → gap implication. The genuine implication, with
++load-bearing LSI hypotheses, is `logSobolev_implies_spectral_gap` below
++(open sorry). -/
++theorem hasMassGap_of_dirichletFormLink
++    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
++    (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint)
++    (E : SpectralMeasure Ham hsa)
++    (α : ℝ) (hα : 0 < α)
++    (hlink : DirichletFormLink Ham hsa E α) :
++    HasMassGap Ham hsa E (α / 2) :=
++  ⟨by linarith, hlink.1, hlink.2⟩
+ 
+-If a probability measure satisfies a log-Sobolev inequality with
+-constant α > 0, AND the Dirichlet form is linked to the Hamiltonian's
+-quadratic form (via `DirichletFormLink`), then the associated Hamiltonian
+-has a spectral gap Δ ≥ α/2.
++/-- **Stroock-Zegarlinski: log-Sobolev inequality implies spectral gap.**
+ 
+-This provides an alternative path to the mass gap that avoids the
+-abstract Hastings-Koma theorem. In lattice gauge theory:
++If an abstract log-Sobolev structure with constant `α > 0` over the
++Hilbert space `H` is genuinely tied to the Hamiltonian — the `entropy`
++functional dominates the ground-state variance (`hvar`, the Rothaus
++linearization step) and the `dirichlet` functional is dominated by the
++Hamiltonian's quadratic form (`hform`) — then `Ham` has a mass gap of at
++least `α / 2`.
++
++Unlike the pre-audit statement of this name (which took
++`DirichletFormLink` — definitionally the conclusion — as a hypothesis;
++that repackaging survives as `hasMassGap_of_dirichletFormLink`), every
++hypothesis here is load-bearing and the LSI's `lsi_bound` field is
++genuinely consumed: the chain
++  Var(f) ≤ entropy(f) ≤ (2/α)·dirichlet(f) ≤ (2/α)·Re⟨f, Ham f⟩
++yields the Poincare inequality on the operator domain, whose restriction
++to the orthocomplement of the ground state gives the quadratic-form gap
++`(α/2)·‖f‖² ≤ Re⟨f, Ham f⟩`.
++
++The hypothesis `hcalc` is the one genuinely missing piece of
++infrastructure, stated as an implication: the spectral-calculus step
++carrying a quadratic-form gap on `Ω^⊥` to the vanishing of the spectral
++measure on `(0, α/2)`. Its antecedent must be — and, unlike in the
++pre-audit statement, can only be — earned from the LSI hypotheses. Note
++that `SpectralMeasure` currently carries NO compatibility field linking
++`E.pvm` to `Ham`, so without `hcalc` (or such a field) the conclusion
++would be false for an arbitrary `E`; `hcalc` is exactly the faithfulness
++of `E` for `Ham` in the form needed here.
++
++Lattice Yang-Mills route (Eriksson, viXra:2602.0054):
+ 1. Establish uniform LSI via Bakry-Émery curvature on G (Ricci ≥ K > 0)
+ 2. Lift to the product space G^N via tensorization (Gross 1975)
+ 3. Polymer locality bounds ensure the LSI constant is volume-independent
+ 4. Invoke Stroock-Zegarlinski to get spectral gap ≥ α/2
+ 5. This is the spectral gap of the transfer matrix = mass gap
+ 
+-The advantage over Hastings-Koma:
+-- No Lieb-Robinson bounds needed
+-- No lattice structure needed (works on any probability space)
+-- The LSI constant directly gives a quantitative gap bound
+-
+-### Statement fix (session 153)
+-
+-The `DirichletFormLink` hypothesis bridges the abstract `LogSobInequality`
+-(which knows nothing about H or Ham) to the concrete spectral measure E.
+-This is the formalized version of the Stroock-Zegarlinski chain:
+-  LSI(α) → Poincare(α) → gap(Ham) ≥ α/2
+-
+-The `DirichletFormLink` encodes the conclusion of this chain as a
+-predicate on the spectral measure, making the theorem statement honest:
+-it requires both the LSI AND its connection to the Hamiltonian.
+-
+ Reference: Stroock & Zegarlinski, J. Funct. Anal. 104 (1992), Theorem 3.1;
+ Guionnet & Zegarlinski, Lectures on Logarithmic Sobolev Inequalities (2003);
+-Eriksson, viXra:2602.0054 (application to lattice Yang-Mills). -/
++Rothaus, J. Funct. Anal. 42 (1981) — LSI ⇒ Poincare linearization. -/
+ theorem logSobolev_implies_spectral_gap
+     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+     (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint)
+     (E : SpectralMeasure Ham hsa)
+-    (α : ℝ) (hLSI : LogSobInequality α)
+-    (hlink : DirichletFormLink Ham hsa E hLSI) :
+-    HasMassGap Ham hsa E (α / 2) :=
+-  ⟨by linarith [hLSI.constant_pos], hlink.1, hlink.2⟩
++    (α : ℝ) (hLSI : LogSobInequality H α)
++    (Omega : H) (_hOmega : Ham.IsGroundState Omega)
++    -- Nontriviality: excited states exist at or above α/2 (cf. the same
++    -- hypothesis in `exponential_decay_implies_spectral_gap`).
++    (hexcited : E.pvm.proj (Set.Ici (α / 2)) ≠ OrthogonalProjection.zero)
++    -- Rothaus linearization: entropy dominates the ground-state variance.
++    (hvar : ∀ f : H,
++      ‖f‖ ^ 2 - ‖@inner ℂ H _ Omega f‖ ^ 2 ≤ hLSI.entropy f)
++    -- The Dirichlet functional is dominated by the Hamiltonian's
++    -- quadratic form on the operator domain.
++    (hform : ∀ f : H, ∀ hf : f ∈ Ham.domain,
++      hLSI.dirichlet f ≤ (@inner ℂ H _ f (Ham.toFun ⟨f, hf⟩)).re)
++    -- Spectral-calculus step (missing infrastructure, stated as an
++    -- implication whose antecedent must be earned from the LSI above):
++    -- a quadratic-form gap on the orthocomplement of the ground state
++    -- forces the spectral measure to vanish on (0, α/2).
++    (hcalc : (∀ f : H, ∀ hf : f ∈ Ham.domain, @inner ℂ H _ Omega f = 0 →
++        α / 2 * ‖f‖ ^ 2 ≤ (@inner ℂ H _ f (Ham.toFun ⟨f, hf⟩)).re) →
++      ∀ (S : Set ℝ), S ⊆ Set.Ioo 0 (α / 2) →
++        E.pvm.proj S = OrthogonalProjection.zero) :
++    HasMassGap Ham hsa E (α / 2) := by
++  -- NOTE: reopened 2026-06-11 (audit restatement; the former sorry-free body
++  -- was pure hypothesis repackaging and survives as
++  -- hasMassGap_of_dirichletFormLink). What remains here is believed
++  -- elementary: for f in the domain with ⟨Ω, f⟩ = 0, the chain
++  -- hvar f, hLSI.lsi_bound f, hform f hf gives
++  -- ‖f‖² ≤ (2/α) · Re⟨f, Ham f⟩, and multiplying by α/2 > 0
++  -- (hLSI.constant_pos) yields the antecedent of hcalc; then assemble
++  -- ⟨half-pos, hcalc applied, hexcited⟩. Left open pending a build-checked
++  -- session; no statement-level infrastructure is missing.
++  sorry
+ 
+ end PhysProof
+ 
+@@ -1401,6 +1483,10 @@ assert_no_sorry excitedDecayBound_zero_left
+ assert_no_sorry excitedDecayBound_zero_right
+ assert_no_sorry excitedDecayBound_of_norm_le
+ assert_no_sorry lsi_implies_poincare
+-assert_no_sorry logSobolev_implies_spectral_gap
++assert_no_sorry hasMassGap_of_dirichletFormLink
++-- assert_no_sorry logSobolev_implies_spectral_gap -- disabled 2026-06-11: restated
++--   with load-bearing LSI hypotheses (audit fix for hypothesis repackaging); now an
++--   honest open sorry. The former sorry-free body survives as
++--   hasMassGap_of_dirichletFormLink (guarded above).
+ end PhysProof
+ -- ============================================================
+diff --git a/PhysProof/Analysis/SpectralTheory/PVMBridge.lean b/PhysProof/Analysis/SpectralTheory/PVMBridge.lean
+index 02740a1b7..2c81b57d5 100644
+--- a/PhysProof/Analysis/SpectralTheory/PVMBridge.lean
++++ b/PhysProof/Analysis/SpectralTheory/PVMBridge.lean
+@@ -8,7 +8,7 @@ blockedBy: spectral_measure
+ milestone: true
+ desc: Bridge between Mathlib CFC and projection-valued measures for the unbounded spectral theorem
+ relevance: Mathlib has CFC for C*-algebras but NOT projection-valued measures. This builds PVMs directly and shows CFC-compatible bounded operators admit a PVM, creating the base case for the unbounded spectral theorem via bounded transform.
+-diffRationale: 3 sorrys (spectralPVM, bounded_spectral_theorem, boundedTransform). 500-1500 lines estimated. Must build PVM infrastructure from scratch (no Mathlib support), then connect to CFC. PR #36520 (compact self-adjoint spectral theorem) opened March 2026 may help.
++diffRationale: 0 sorrys; 1 axiom (spectralPVM_exists_axiom, s239 — the CFC-to-Borel-measure spectral-PVM construction, ~500 lines of Riesz-Markov-Kakutani debt). Must build PVM infrastructure from scratch (no Mathlib support), then connect to CFC. PR #36520 (compact self-adjoint spectral theorem) opened March 2026 may help.
+ ref: Reed & Simon Vol. I, Ch. VII
+ url: https://en.wikipedia.org/wiki/Projection-valued_measure
+ links:
+@@ -143,11 +143,12 @@ self-adjoint using a density argument threading through commutativity of the squ
+ with T on its domain. In quantum field theory, this machinery is what lets physicists
+ write the Hamiltonian as H = integral of lambda dE(lambda) and define the mass gap as the
+ infimum of positive spectrum -- the central object in the Yang-Mills Millennium Prize
+-problem. Of the file's 57 declarations with regression guards, 55 are fully proved
+-(sorry-free and compiler-verified), with the two remaining sorries at the construction of
+-the spectral PVM itself and the integration identity T = integral lambda dE(lambda);
+-these require bridging Mathlib's CFC to Borel measures via Riesz-Markov-Kakutani, a very
+-hard but self-contained gap that does not block the downstream bounded transform pipeline.
++problem. The file carries zero open sorrys: the construction of the spectral PVM itself
++and the integration identity T = integral lambda dE(lambda) are discharged against the
++named axiom spectralPVM_exists_axiom (session 239, axiom-discharged bucket, not
++sorry-open) -- the remaining debt is bridging Mathlib's CFC to Borel measures via
++Riesz-Markov-Kakutani, a very hard but self-contained construction that does not block
++the downstream bounded transform pipeline.
+ -/
+ 
+ noncomputable section
+@@ -1864,7 +1865,10 @@ assert_no_sorry boundedTransformClm_isSelfAdjoint
+ assert_no_sorry boundedTransform
+ assert_no_sorry resolventAtNegI_left_inverse
+ assert_no_sorry T_resolventAtNegI_eq
+--- assert_no_sorry bounded_spectral_theorem -- skip: transitive sorry via spectralPVM_exists
++assert_no_sorry bounded_spectral_theorem -- re-enabled 2026-06-11: the former skip
++--   reason ("transitive sorry via spectralPVM_exists") is stale — spectralPVM_exists
++--   has been discharged via the named axiom spectralPVM_exists_axiom (s239), which
++--   is an axiom dependency, not a sorryAx; the guard passes.
+ assert_no_sorry spectralPVM_exists
+ end PhysProof
+ -- ============================================================
+diff --git a/PhysProof/Analysis/UnboundedOperator/Spectrum.lean b/PhysProof/Analysis/UnboundedOperator/Spectrum.lean
+index 81eef1327..cd016b9e0 100644
+--- a/PhysProof/Analysis/UnboundedOperator/Spectrum.lean
++++ b/PhysProof/Analysis/UnboundedOperator/Spectrum.lean
+@@ -7,7 +7,7 @@ blocks: pvm_bridge
+ blockedBy: adjoint
+ desc: Resolvent set and spectral decomposition for unbounded operators
+ relevance: The mass gap is defined spectrally: Δ > 0 means the Hamiltonian's spectrum is {0} ∪ [Δ, ∞). The resolvent set, spectral decomposition into point/continuous/residual spectrum, and reality of the spectrum for self-adjoint operators are all prerequisites for the millennium problem statement.
+-diffRationale: Mathlib already has spectrum and resolventSet for Banach algebras with key results (resolvent set is open, spectrum is nonempty). Extending to unbounded operators requires defining the resolvent via (T - λ)⁻¹ as a bounded operator, which is moderate since the algebraic framework exists. 1 sorry remains (bounded inverse construction in spectrum_eq_union).
++diffRationale: 0 sorrys — fully proved (the former bounded-inverse sorry in spectrum_eq_union was closed via closed_bijective_boundedInverse). Mathlib already has spectrum and resolventSet for Banach algebras with key results (resolvent set is open, spectrum is nonempty); extending to unbounded operators required defining the resolvent via (T - λ)⁻¹ as a bounded operator.
+ ref: Reed & Simon Vol. I, Thm VII.11
+ url: https://en.wikipedia.org/wiki/Spectrum_(functional_analysis)
+ links:
+@@ -303,7 +303,8 @@ theorem spectrum_eq_union (hclosed : T.IsClosed) :
+         · -- ¬Surjective: if surjective + injective → bijective → resolvent set
+           -- For a general unbounded operator, bijectivity alone doesn't give
+           -- bounded inverse. For closed operators, the closed graph theorem
+-          -- fills this gap. We leave this narrow case as sorry.
++          -- fills this gap — closed here via closed_bijective_boundedInverse
++          -- (the former sorry in this narrow case; stale comment fixed 2026-06-11).
+           intro hsurj
+           exact hz_not_res ⟨⟨hinj, hsurj⟩,
+             closed_bijective_boundedInverse T z hclosed hinj hsurj⟩

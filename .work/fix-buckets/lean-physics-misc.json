@@ -1,0 +1,104 @@
+[
+ {
+  "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
+  "line": 249,
+  "title": "bekenstein_constrains_spectrum is P -> P (proof: exact hn) with a 'cannot be physically realized' docstring",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The hypothesis hn : (n : ℝ) > bekensteinMaxStates R E and the conclusion (n : ℝ) > Real.exp (2 * Real.pi * R * E) are definitionally identical (bekensteinMaxStates R E := Real.exp (bekensteinBound R E) and bekensteinBound R E := 2 * Real.pi * R * E), so the proof is `exact hn`; hR and hE are unused. The bolded docstring claims a theorem ('A spectrum with n levels CANNOT be physically realized in the region') that the type does not state — there is no notion of realizability anywhere. The sibling bekenstein_bounds_finiteSpectrum (line 295) is the same identity-proof pattern but at least carries an in-type comment admitting 'This is a tautology by assumption'; this one carries no such admission. Neither appears in .conditional-form-report.json.",
+  "evidence": "(n : ℝ) > Real.exp (2 * Real.pi * R * E) := by\n  exact hn",
+  "proposed_solution": "Add the same explicit 'tautology by definitional unfolding — the TYPE SIGNATURE is the point' disclaimer used at line 300-301, demote both to @[simp]/unfolding lemmas, or introduce a real PhysicallyRealizable predicate so the statement has content."
+ },
+ {
+  "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
+  "line": 134,
+  "title": "NARRATIVE block overclaims landauer_bekenstein_dual as 'establishing a two-sided constraint'; theorem proves only two positivity facts",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The dashboard-feeding NARRATIVE block says landauer_bekenstein_dual 'formally connects Landauer's erasure bound ... with the Bekenstein bound (bits permitted per region), establishing a two-sided constraint on Wheeler's It from Bit conversion rate'. The actual theorem (lines 314-324) concludes only 0 < E_landauer ∧ 0 < bekensteinBound R E_landauer — two positivity facts; no inequality of the form n ≤ 2πRE is proved anywhere in the file (landauerBekensteinConsistent at line 281 is defined but never instantiated or used). Per the project's own narrative-audit policy, narrative overclaim is honesty-critical drift; this is the same overclaim class as the s589 landauer_bridge dashboard finding, surviving here in Lean source.",
+  "evidence": "landauer_bekenstein_dual, which formally connects Landauer's erasure bound (energy\nrequired per bit, from DigitalPhysicsBootstrap.lean) with the Bekenstein bound (bits\npermitted per region), establishing a two-sided constraint",
+  "proposed_solution": "Soften the NARRATIVE and the theorem docstring to 'both bounds are simultaneously positive/well-defined at the Landauer energy', or strengthen the theorem to prove an actual instance of landauerBekensteinConsistent under stated hypotheses."
+ },
+ {
+  "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+  "line": 2425,
+  "title": "Stale 'Axiomatized' comments and misleading _axiom suffix on a theorem discharged in session 253",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "hermiteFunction_integral_g'_lower_bound_axiom is a fully-proved theorem since session 253 (its own docstring says 'Previously an axiom; now proved directly', line 2062), yet (a) it retains the _axiom suffix, and (b) the consumer hermiteFunction_agmon_squared still says 'Step 5-7: triangle bound + L² Cauchy-Schwarz + substitute. Axiomatized.' (line 2425) and a comment near line 3005 still describes it as what was 'left as' an axiom. Greps for axiom debt and human readers of agmon_squared will conclude the Agmon bound rests on an axiom when it does not — an underclaim that distorts the axiom-accounting picture in the opposite-of-usual direction.",
+  "evidence": "-- Step 5-7: triangle bound + L² Cauchy-Schwarz + substitute. Axiomatized.\n  -- See `hermiteFunction_integral_g'_lower_bound_axiom` for the statement",
+  "proposed_solution": "Rename the theorem to drop the _axiom suffix (or add a deprecated alias) and update the two stale 'Axiomatized'/'leaving ... as' comments to record the s253 discharge."
+ },
+ {
+  "file": "PhysProof/Physics/Classical/Maxwell.lean",
+  "line": 285,
+  "title": "isMaxwellSolution omits the Minkowski metric — formalized field equation is the Euclidean analogue, not Maxwell",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The defining Prop of the Maxwell module sums plain lower-index derivatives, with no metric contraction, while its docstring claims 'The sum over mu raises the first index using the Minkowski metric.' Raising flips the time term relative to the space terms, so with the file's own conventions (E_i = F_{i0} at line 359, B1 = F_{23} at lines 368-371) the spatial component of the defined equation expands to -dE/dt - curl(B) = J, whereas Ampere-Maxwell is curl(B) - dE/dt = J — the relative sign between the displacement current and the curl is wrong under any global convention. ampereLaw's docstring (line 387-388: 'the spatial sum gives (∇×B)_k') is also sign-wrong against its own definitions, and maxwell_3plus1 (line 410) then proves a 3+1 split of this non-Maxwell equation while claiming it is 'the standard 3+1 split'.",
+  "evidence": "def isMaxwellSolution (A : ElectromagneticPotential) (J : FourCurrent) : Prop := ∀ x : Fin 4 → ℝ, ∀ ν : Fin 4, ∑ μ : Fin 4, fderiv ℝ (fun y => electromagneticTensor A y μ ν) x (Pi.single μ 1) = J x ν  -- docstring: \"The sum over mu raises the first index using the Minkowski metric.\"",
+  "proposed_solution": "Insert the metric: ∑ μ α, minkowskiMetric μ α * ∂_α F_{μν} = J_ν (the file already defines/uses minkowskiMetric in maxwellAction), or equivalently negate the μ=0 term; then re-derive gaussLaw/ampereLaw and fix the ampereLaw docstring sign.",
+  "verifier_note": "Verified by direct expansion: isMaxwellSolution sums plain lower-index derivatives with no minkowskiMetric factor despite its docstring (and module header line 41) claiming metric raising; with the file's own E/B conventions the spatial component is -dE/dt - curl(B) = J (same-sign, convention-invariantly non-Maxwell, elliptic not hyperbolic), ampereLaw's '(∇×B)_k' docstring is sign-wrong against its own B definition, and the file's own maxwellAction uses the metric correctly, confirming the omission is a bug not a convention."
+ },
+ {
+  "file": "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean",
+  "line": 76,
+  "title": "past_hypothesis_is_entropy_minimum: 'minimum is achieved' only via a degenerate coarse-graining where entropy is identically zero; unused hpa binder; dashboard desc claims unproved UNIQUEness",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The hypothesis hdim : ∀ a, C.dim a = 1 forces EVERY macrostate to be one-dimensional, which makes S_QB identically zero for every state α and every time t (all log d_a = 0). So the 'Past Hypothesis is achieved at the global minimum' conjunct is witnessed only by a coarse-graining in which all states are at the minimum and the entropy carries no dynamics — not by a special low-entropy state, as the narrative ('vanishes exactly for a state concentrated in a one-dimensional macrostate') and the dashboard desc ('S_QB=0 is the UNIQUE global entropy minimum') claim. Uniqueness is proved nowhere. The binder hpa : ∀ a, 0 ≤ pa C α E a t is never used in the proof, confirming the state α plays no role.",
+  "evidence": "theorem past_hypothesis_is_entropy_minimum (C : Coarsegraining D m) (α : Fin D → ℂ) (E : Fin D → ℝ) (t : ℝ) (hpa : ∀ a, 0 ≤ pa C α E a t) (hdim : ∀ a, C.dim a = 1) : SQB C α E t = 0 ∧ ...",
+  "proposed_solution": "Restate the achievability conjunct with a non-degenerate witness: a coarse-graining with at least one macrostate of dim > 1 plus a state concentration hypothesis (pa = 0 outside a dim-1 macrostate), or drop the 'achieved/UNIQUE minimum' language from docstring, narrative, and dashboard desc; remove or use hpa.",
+  "verifier_note": "Verified: SQB = ∑ pa·log(dim a), so hdim (∀ a, dim a = 1) makes SQB identically zero for every state and time (the proof of SQB_zero_of_minimal never uses α), hpa is genuinely unused in the proof term, and the dashboard desc's 'UNIQUE global entropy minimum' plus the narrative's 'vanishes exactly for a state concentrated in a one-dimensional macrostate' are proved nowhere — the formal type is honest but the headline/metadata overclaim is real and the achieved-minimum conjunct is degenerate."
+ },
+ {
+  "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
+  "line": 899,
+  "title": "silicon_has_band_gap proves a generic 2-site chain has a gap — zero silicon content despite name, docstring, and project narrative",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The docstring claims 'With standard sp3 parameters, the tight-binding model for silicon's diamond lattice produces a band gap of approximately 1.1 eV.' The statement is a bare existential (∃ N, ∃ H_si, ... HasBandGap) with no silicon-specific content, and the witness is sshModel 1 params.hopping 0 — a 2-site chain whose gap equals the hopping parameter, with t2 = 0; SiliconParams.orbitalSplitting is never used (instantiated only as 0 in Targets/SpectralGapHierarchy.lean:315). Milestone docs lean on this theorem by name ('The crystal lattice has a spectral gap (proved in session 62: silicon_has_band_gap)', docs/milestones/HONEST-500-DONE.md:161), so the overclaim propagates into the project's public narrative.",
+  "evidence": "refine ⟨2 * 1, hfact, sshModel 1 params.hopping 0, ?_⟩  -- under docstring: \"the tight-binding model for silicon's diamond lattice produces a band gap of approximately 1.1 eV\"",
+  "proposed_solution": "Rename to something honest (e.g. two_site_chain_has_band_gap) and keep a silicon-named target as a typed sorry for a genuine sp3 diamond-lattice Hamiltonian, or rewrite the docstring to state explicitly that the witness is a generic 2-site model and the silicon framing is motivation only.",
+  "verifier_note": "Verified: the witness is sshModel 1 params.hopping 0 (2-site chain, t2=0, gap=hopping), the statement is a bare existential with zero silicon-specific content, orbitalSplitting appears only as the field definition and a 0-instantiation in SpectralGapHierarchy.lean:315, the docstring claims 'diamond lattice ~1.1 eV', and HONEST-500-DONE.md:161 leans on the theorem name for the crystal-lattice gap claim — a genuine witness-depth overclaim propagated into the public narrative, mitigated only by honest in-proof comments."
+ },
+ {
+  "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+  "line": 210,
+  "title": "SQB_zero_of_minimal docstring describes a state-concentration hypothesis that the type does not contain",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "Docstring: 'A state that lives entirely in a one-dimensional macrostate has zero quantum Boltzmann entropy... Stated for the clean case where the chosen macrostate has dimension 1 (so log d = 0) and carries all the probability.' The actual hypothesis is hdim : ∀ a, C.dim a = 1 — ALL macrostates are one-dimensional and there is no 'carries all the probability' condition (α and t are arbitrary and unused beyond appearing in the conclusion). What is proved is that a fully fine-grained coarse-graining has identically zero entropy, a different and physically weaker statement than the advertised Quantum-Past-Hypothesis bounce condition. This is the root cause of the FineTuning-level overclaim.",
+  "evidence": "theorem SQB_zero_of_minimal (C : Coarsegraining D m) (α : Fin D → ℂ) (E : Fin D → ℝ) (t : ℝ) (hdim : ∀ a, C.dim a = 1) : SQB C α E t = 0",
+  "proposed_solution": "Either strengthen the statement to match the docstring (∃ a₀ with C.dim a₀ = 1, pa vanishing for a ≠ a₀, concluding SQB = 0 — this needs only ∀a≠a₀, pa=0 plus dim a₀=1) or rewrite the docstring to say 'every macrostate is one-dimensional, so the entropy functional is identically zero'."
+ },
+ {
+  "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
+  "line": 197,
+  "title": "reciprocalBasis never proven to satisfy its defining duality b_i·a_j = 2πδ_ij; matrix inverse used without an invertibility bridge from linearIndependent",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "The docstring asserts 'Construct the reciprocal basis satisfying b_i · a_j = 2π δ_{ij}' but no theorem in this file (or anywhere in the repo — reciprocalBasis has zero external references) verifies the relation. The construction uses Mathlib's total-function A⁻¹, which silently returns junk for non-invertible matrices, and the link from the structure's linearIndependent field to invertibility of basisMatrix is never established. ReciprocalLattice (line 183) is a constraint-free type alias (any d-tuple of vectors) despite its docstring's orthogonality claims, so BrillouinZone and BlochTheory consume an unverified construction. The file also has zero inline #check/example despite the project convention.",
+  "evidence": "noncomputable def BravaisLattice.reciprocalBasis ... := let A := _L.basisMatrix; let B := (2 * Real.pi) • A⁻¹ᵀ; fun i => ...",
+  "proposed_solution": "Add the spec theorem reciprocalBasis_dual : ⟪L.reciprocalBasis i, L.basis j⟫ = 2π * if i = j then 1 else 0, proving basisMatrix invertibility from linearIndependent first; if not yet provable, state it as a typed sorry so the gap is tracked."
+ },
+ {
+  "file": "PhysProof/Physics/Classical/Noether.lean",
+  "line": 51,
+  "title": "Stale honesty metadata: header says 'All proofs are sorry-filled stubs' and a proof comment claims 'three sorry'd hypotheses' in a fully proved, guard-protected file",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "The module header's '## Sorry status' section (line 49-51) states 'All proofs are `sorry`-filled stubs', while the NARRATIVE block (line 118-120) and five assert_no_sorry guards (lines 763-767) correctly record the file as fully proved. Inside time_translation_implies_energy_conservation, the comment at line 700 says 'The three sorry'd hypotheses are regularity:' immediately above three fully written proofs. These are underclaims rather than overclaims, but stale sorry-status prose in module headers feeds documentation/dashboard pipelines and erodes trust in the honest-count surfaces.",
+  "evidence": "## Sorry status\\n\\nAll proofs are `sorry`-filled stubs.",
+  "proposed_solution": "Delete or update the '## Sorry status' header section to 'fully proved, guarded by assert_no_sorry' and rewrite the line-700 comment to 'The three regularity hypotheses are discharged below:'."
+ }
+]

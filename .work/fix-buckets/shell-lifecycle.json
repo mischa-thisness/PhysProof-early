@@ -1,0 +1,104 @@
+[
+ {
+  "file": "scripts/superend-session.sh",
+  "line": 189,
+  "title": "superend-session.sh exits 0 even when the Phase 0 build gate fails",
+  "severity": "high",
+  "severity_revised": "medium",
+  "category": "robustness",
+  "description": "Phase 0 is documented as a hard gate ('lake build MUST pass before anything else'). On failure it sets SKIP_REMAINING=true, prints 'BUILD FAILED — aborting superend', skips all phases, prints the checklist — and then the script simply ends; the only `exit 1` in the file is the branch check at line 76. The process exit status is that of the final `echo` (0), so `make superend`, the loop, or any automation sees success while nothing was committed, pushed, or deployed. Same for any FAIL_COUNT > 0 in the checklist.",
+  "evidence": "echo \"  !! BUILD FAILED after $((MAX_RETRIES+1)) attempts — aborting superend\"",
+  "proposed_solution": "After printing the Phase I checklist, end with `if [ \"$SKIP_REMAINING\" = true ] || [ \"$FAIL_COUNT\" -gt 0 ]; then exit 1; fi` (mirroring end-session.sh's PHASE_FAILURES exit at its line 1447).",
+  "verifier_note": "Confirmed — on build failure SKIP_REMAINING=true falls through to the Phase I checklist and the script ends at the final echo with exit 0 (only exit 1 is the branch check at line 76; the EXIT trap preserves status, FAIL_COUNT never propagates); severity reduced because the failure is loudly bannered, no phases run so nothing broken is committed/pushed/deployed, and the autonomous loop uses end-session.sh, leaving only manual `make superend` exit-code consumers exposed."
+ },
+ {
+  "file": "scripts/end-session.sh",
+  "line": 1300,
+  "title": "make end fabricates BUILD_STATUS=clean for the dashboard and CLAUDE.md without running or verifying any build",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "end-session.sh never invokes lake-build.sh or inspects .last-build-output/.build-clean-stamp, yet it hardcodes BUILD_STATUS=clean both for update-claude-context.sh (line 643, which writes 'Build completed successfully' into CLAUDE.md's Current Project State) and for push-dashboard.sh (line 1300, which publishes build_status:'clean' to the live dashboard via the /api/sync payload, push-dashboard.sh line 794). A session that ends with a broken build still publishes a clean build banner to both honesty-critical surfaces. superend has a real build gate; the far-more-frequently-used `make end` asserts the status unconditionally.",
+  "evidence": "SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>&1  # SKIP_BRIDGE: already bridged in Phase A",
+  "proposed_solution": "Derive the status instead of asserting it: check `check_lean_changes .build-clean-stamp` (already in _session-lib.sh) and pass BUILD_STATUS=clean only when the stamp is fresh relative to all .lean files; otherwise pass unknown/stale and let the dashboard show that honestly.",
+  "verifier_note": "Confirmed — end-session.sh:644 hardcodes BUILD_STATUS=clean for update-claude-context.sh (writes 'Build completed successfully.' into CLAUDE.md per its lines 23-28) and :1355 hardcodes it for push-dashboard.sh with SKIP_BUILD=1 (disabling that script's own build detection at lines 49-55; published verbatim at line 794); end-session.sh contains zero lake-build/stamp checks, the pre-commit hook doesn't build, and update-claude-context.sh's own comment admits generate-guards.py 'may have inserted broken guards' — so make end can itself break the build and still publish clean to both honesty-critical surfaces."
+ },
+ {
+  "file": "scripts/end-session.sh",
+  "line": 153,
+  "title": "Core Phase A failure tracking is defeated by `|| true` inside the parallel subshells",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The header (lines 38-39) promises 'Core integrity steps (1-5) track failures via PHASE_FAILURES ... script exits 1'. But the sorry-scan subshell swallows the scanner's failure with `|| true`; the subshell's exit status then comes from the follow-up python that reads the OLD .sorry-db, which succeeds. So `wait $PID_SORRY` (line 292) returns 0, the 'WARN: sorry scan failed' branch and the PHASE_FAILURES increment can essentially never fire for an actual scan failure, and a stale sorry database is silently committed, pushed, and synced to the dashboard with exit 0. The vacuous-check subshell (lines 182-186) has the same structure.",
+  "evidence": "    bash scripts/sorry-scan.sh 2>\"$TMPDIR_END/sorry-scan-errors\" || true",
+  "proposed_solution": "Propagate the scanner's status out of the subshell: write a sentinel (e.g. `bash scripts/sorry-scan.sh 2>... || echo FAILED > \"$TMPDIR_END/sorry-scan-failed\"`) and have the wait block count PHASE_FAILURES when the sentinel exists, or drop `|| true` and let the subshell exit non-zero.",
+  "verifier_note": "Confirmed — the `|| true` at line 154 plus the always-succeeding fallback python/echo make the five core waits (lines 293-297) effectively dead code ($TMPDIR_END/sorry-scan-errors is never read, and a failed scan leaves the subshell exiting 0 from stale-.sorry-db stats), the same `|| echo` pattern kills the refs/vacuous/sig-drift/contagion waits, downstream greps treat fallback strings as clean ('Signatures: stable'), defeating the header's lines 38-40 exit-1 promise for steps 1-5 and the loop's new fail-closed guard that depends on that exit code."
+ },
+ {
+  "file": "scripts/end-session.sh",
+  "line": 476,
+  "title": "'Integrity gate: halt on CRITICAL regressions' never halts — regressions are committed and pushed with exit 0",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The section comment promises a halt, but INTEGRITY_WARNINGS (vacuous regression, signature drift/true_injection, new contagion chains, FALSE-DONE tautologies, new @[nolint] suppressions) only produces a 'review before next session' banner (lines 544-548). It is never folded into PHASE_FAILURES, never blocks Phase D, and does not affect the exit code, so a session that introduced a vacuous proof or a false-done entry still commits, pushes to origin, and syncs the dashboard as a success. Combined with the loop ignoring exit codes, these regressions can ride through many autonomous iterations unnoticed.",
+  "evidence": "# ── Integrity gate: halt on CRITICAL regressions ──\nINTEGRITY_WARNINGS=0",
+  "proposed_solution": "Either make the gate real for the truth-critical subset (FALSE_DONE_COUNT > 0 or true_injection drift → skip commit+push like the phantom guard, with an ALLOW_ override), or rewrite the comment and the box banner to say 'warn-only' so the code stops claiming an enforcement it does not perform."
+ },
+ {
+  "file": "scripts/rotate-activity-log.sh",
+  "line": 102,
+  "title": "Non-atomic log rotation drops events appended between the tail snapshot and the mv",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "Rotation snapshots the tail (`tail -n +$CUT_LINE \"$LOG\" > \"$TMP\"`, line 67), then optionally runs an awk pass over the whole archive file, then replaces the live log with `mv \"$TMP\" \"$LOG\"`. Daemons (emit-sysmetrics 30s, inverter/limits 60s) and emit.sh hooks append to JOURNAL/activity.log continuously; anything appended during that window is silently discarded by the mv. The TMP also lives in /tmp (mktemp default), so the mv can be a cross-filesystem copy+unlink, widening the window. activity.log is the source for emission-compliance scoring, journal autogen, and the budget 'limits' line, so dropped lines skew honesty/telemetry accounting.",
+  "evidence": "mv \"$TMP\" \"$LOG\"",
+  "proposed_solution": "Create TMP next to the log (mktemp \"$LOG.XXXXXX\") and, immediately before mv, append any lines past the snapshot point (`tail -n +$((LINES+1)) \"$LOG\" >> \"$TMP\"`), or take a brief flock on the log shared with emit.sh while swapping."
+ },
+ {
+  "file": "scripts/emit-heartbeat.sh",
+  "line": 186,
+  "title": "awk -v block= mangles backslash sequences in heartbeat bodies (silent content corruption)",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "awk processes escape sequences in `-v` assignment values: a heartbeat body containing `\\n`, `\\t`, `\\\\`, or LaTeX/regex fragments like `\\(`, `\\d` is rewritten (literal `\\n` becomes a newline; unknown escapes lose the backslash or warn, behavior varies by awk). Heartbeats are reflective prose that routinely quotes Lean/regex/LaTeX, and heartbeats.md is the published single source of truth for the dashboard (/api/heartbeats), so the corruption propagates silently into the public record.",
+  "evidence": "awk -v at=\"$INSERT_AT\" -v block=\"$NEW_BLOCK\" '",
+  "proposed_solution": "Pass the block via the environment (`BLOCK=\"$NEW_BLOCK\" awk -v at=... '... print ENVIRON[\"BLOCK\"] ...'`), which performs no escape processing, or insert with head/printf/tail concatenation instead of awk."
+ },
+ {
+  "file": "scripts/end-session.sh",
+  "line": 436,
+  "title": "Fixed /tmp filenames shared by all sessions — concurrent runs clobber each other's gate inputs",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "Phase A/closing checks write to fixed paths (/tmp/validate-statements-end.log, /tmp/mathlib-gaps-end.log, /tmp/glossary-semantic-end.log, /tmp/doc-freshness-end.log, /tmp/governance-state-close.log, /tmp/directive-audit-close.log, /tmp/meta-review-close.log) and then grep counts (GS_FAIL, DF_STALE, DIR_VIOL) out of them to decide whether to emit stuck/violation events. The project explicitly runs concurrent loops/sessions (project_concurrent_committer_main memory), so two simultaneous close-outs read each other's half-written logs; analytics-audit.sh has the same pattern with /tmp/triage.log and /tmp/pk.log. Counts derived from another session's file mis-attribute violations or mask them.",
+  "evidence": "python3 scripts/validate-statements.py > /tmp/validate-statements-end.log 2>&1 || true",
+  "proposed_solution": "Write these into the already-existing per-run \"$TMPDIR_END\" (mktemp -d) instead of fixed /tmp names; keep a stable copy under .state/ if next-session inspection is wanted."
+ },
+ {
+  "file": "scripts/end-session.sh",
+  "line": 456,
+  "title": "Hardcoded absolute /home/mischa path for the statement-validation JSON",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "The truth-audit reads VS_JSON from a hardcoded absolute path while every other path in the script is relative to the repo root resolved at line 46. Run from a clone, another user, or a worktree, the gate would read the main checkout's stale .statement-validation.json (or none), silently zeroing VS_SUSPICIOUS/VS_LIKELY_BUG and suppressing the false_statement_detected emission.",
+  "evidence": "VS_JSON=/home/mischa/projects/PhysProof/.statement-validation.json",
+  "proposed_solution": "Use the relative path: `VS_JSON=.statement-validation.json` (the script already cd's to the toplevel at line 46)."
+ },
+ {
+  "file": "scripts/emit.sh",
+  "line": 72,
+  "title": "Unanchored grep when loading .env can produce a multi-line/wrong DASH_URL and silently kill all emissions",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "emit.sh loads credentials with grep PHYSPROOF_DASH_URL .env (no ^ anchor, no = suffix), so a commented-out line (# PHYSPROOF_DASH_URL=old) or any other line mentioning the name matches too; multiple matches yield a newline-joined value that fails the https:// case guard or breaks the curl URL, after which every event is silently queued forever (exit 0). The sibling scripts sync-nature.sh and sync-heartbeats.sh already use the anchored form grep -E '^PHYSPROOF_(DASH_URL|SYNC_KEY)=' — the two loaders have drifted.",
+  "evidence": "PHYSPROOF_DASH_URL=\"${PHYSPROOF_DASH_URL:-$(grep PHYSPROOF_DASH_URL \"$PROJECT_DIR/.env\" 2>/dev/null | cut -d= -f2-)}\"",
+  "proposed_solution": "Anchor both lookups as in sync-nature.sh: grep -E '^PHYSPROOF_DASH_URL=' ... | head -1 | cut -d= -f2- (same for SYNC_KEY)."
+ }
+]

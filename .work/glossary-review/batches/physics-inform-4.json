@@ -1,0 +1,36 @@
+{
+ "id": "physics-inform-4",
+ "section": "Physics & information theory (extended)",
+ "terms": [
+  {
+   "slug": "lcqft",
+   "heading": "LCQFT",
+   "definition": "Locally covariant quantum field theory (Brunetti-Fredenhagen-Verch): a QFT presented as a functor from a category of spacetimes (Loc) to a category of observable algebras (Obs), so background independence is encoded categorically. Extends the Haag-Kastler axioms to curved spacetime; first formalization in a proof assistant.",
+   "prior": "Intuitively, instead of fixing one spacetime and building a field theory on it, LCQFT specifies a uniform recipe that assigns observables to every spacetime at once and respects how small patches embed into larger ones. That bookkeeping (a functor) is what \"background independence\" means in curved space."
+  },
+  {
+   "slug": "wheeler-dewitt",
+   "heading": "Wheeler-DeWitt equation",
+   "definition": "The canonical quantum-gravity constraint H\u03a8 = 0: the wavefunction of the universe is annihilated by the Hamiltonian, so there is no external time parameter (the \"problem of time\"). PhysProof formalizes the minisuperspace version and connects it to dimensional emergence.",
+   "prior": "Intuitively, when you try to quantize the whole universe there is no outside clock to evolve against, so the usual \"energy times wavefunction\" equation collapses to zero. The Wheeler-DeWitt equation $H\\Psi = 0$ encodes exactly this timelessness \u2014 the notorious \"problem of time\" in quantum gravity."
+  },
+  {
+   "slug": "holographic-entropy",
+   "heading": "Ryu-Takayanagi / holographic entropy",
+   "definition": "The holographic formula that a boundary region's entanglement entropy equals the area of a minimal bulk surface divided by 4G \u2014 geometry from entanglement. Paired with the Bousso covariant entropy bound, these anchor the Holographic Triangle family (shared constant 1/4).",
+   "prior": "Intuitively, the Ryu-Takayanagi formula says the entanglement of a region of the boundary is measured by the area of the smallest surface that hangs into the interior to wall it off \u2014 geometry literally bookkeeping entanglement. The recurring factor is the same $1/4$ that governs black-hole entropy."
+  },
+  {
+   "slug": "bousso",
+   "heading": "Bousso bound",
+   "definition": "The covariant entropy bound: the entropy crossing a light-sheet emanating from a surface is \u2264 its area / 4G. The most general form of the Bekenstein-type holographic limit, and the \"covariant\" vertex of the Holographic Triangle.",
+   "prior": "Intuitively, the Bousso bound says you can never pack more information through a surface than its area allows \u2014 counting along beams of light shining off that surface. It is the most general \"a region's storage is capped by its boundary area, not its volume\" rule, the covariant face of holography."
+  },
+  {
+   "slug": "barbero-immirzi",
+   "heading": "Barbero-Immirzi parameter",
+   "definition": "A dimensionless constant in loop quantum gravity fixed by matching the LQG black-hole entropy to the Bekenstein-Hawking value. It is the operational/calibration fourth vertex of the Pregeometric Tetrahedron.",
+   "prior": "Intuitively, the Barbero-Immirzi parameter is loop quantum gravity's one free dial: you tune it so the theory's black-hole entropy lands on the known Bekenstein-Hawking value $S = A/4$. It's a calibration knob, not a prediction \u2014 which is why it serves as the operational fourth vertex of the pregeometric Tetrahedron."
+  }
+ ]
+}

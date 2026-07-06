@@ -1,0 +1,36 @@
+{
+ "id": "physics-9",
+ "section": "Physics",
+ "terms": [
+  {
+   "slug": "envariance",
+   "heading": "Envariance (environment-assisted invariance)",
+   "definition": "A state $|\\Psi\\rangle_{SE}$ is envariant under a system unitary $U_S$ if there exists an environment unitary $U_E$ with $(U_S\\otimes U_E)|\\Psi\\rangle = |\\Psi\\rangle$. PhysProof anchors this in PhysProof/Foundations/QuantumDarwinism/Envariance.lean. Honest status (grep-verified): the proof bodies are sorry-free \u2014 IsEnvariant is a def, and the derivation chain (equal coefficients $\\Rightarrow$ equiprobable by permutation symmetry; rational then real coefficients by fine-graining and continuity) lands the Born rule, but it consumes EnvarianceAxiom and a fine-graining property as stated premises (Prop-valued hypotheses, not Lean axiom declarations) that encode Zurek's argument. The argument is premise-supported, not derived from nothing; do not read it as a from-scratch proof. See Born rule, Schmidt decomposition, quantum Darwinism, Born rule from bits.",
+   "prior": "Intuitively, suppose a change you make to a system can be perfectly cancelled by a change someone else makes only to its environment, leaving the joint state untouched. Then your change cannot have affected any probability you could observe \u2014 it was undoable. Zurek's insight is that this symmetry alone forces the probabilities to be the Born rule $p=|\\alpha|^2$."
+  },
+  {
+   "slug": "schmidt-decomposition",
+   "heading": "Schmidt decomposition",
+   "definition": "It is the quantum analogue of the singular value decomposition: $|\\Psi\\rangle = \\sum_i \\alpha_i\\,|s_i\\rangle\\otimes|e_i\\rangle$ with $\\{|s_i\\rangle\\}$, $\\{|e_i\\rangle\\}$ orthonormal and $\\alpha_i \\ge 0$; the number of nonzero $\\alpha_i$ is the Schmidt rank. PhysProof anchors this in PhysProof/Foundations/QuantumDarwinism/Envariance.lean as the structure SchmidtDecomposition. Honest status (grep-verified): the file's proof bodies are sorry-free, and schmidt_decomposition_exists is established (assert_no_sorry-guarded) via the reduced-density-operator / spectral-theorem route documented in the module (the eigenbasis of $\\rho_E$ supplies the orthonormal environment basis). See envariance, density operator, von Neumann entropy.",
+   "prior": "Intuitively, any state of two entangled subsystems can be written with their bases lined up perfectly: a single sum $\\sum_i \\alpha_i |s_i\\rangle|e_i\\rangle$ pairing each system basis vector with exactly one environment basis vector. The coefficients $\\alpha_i$ are the entanglement fingerprint \u2014 a single nonzero one means the state factorizes (no entanglement at all)."
+  },
+  {
+   "slug": "einselection-pointer-states",
+   "heading": "Einselection (pointer states)",
+   "definition": "Environment-induced superselection (einselection) picks out the pointer basis: the observable that commutes with the system\u2013environment interaction, $[\\Pi\\otimes\\mathbb{1}_E, H_{\\mathrm{int}}] = 0$, survives decoherence while off-basis superpositions entangle and orthogonalize. PhysProof anchors this in PhysProof/Foundations/QuantumDarwinism/Einselection.lean. Honest status (grep-verified): the proof bodies are sorry-free \u2014 PointerObservable and PureDecoherenceModel are structures, and the einselection theorem (pointer states preserved under pure decoherence) plus the no_broadcast_superposition no-cloning result are genuine (assert_no_sorry-guarded), with the predictability sieve framed over those structures. See quantum Darwinism, redundancy, non-local realism, no-cloning.",
+   "prior": "Intuitively, the environment is constantly \u201cwatching\u201d a quantum system. That relentless monitoring destroys fragile superpositions but leaves a special robust set of states \u2014 the pointer states \u2014 untouched. It is why a measuring needle points somewhere definite instead of smearing into a superposition of all readings."
+  },
+  {
+   "slug": "spectrum-broadcast-structure",
+   "heading": "Spectrum broadcast structure (SBS)",
+   "definition": "SBS (Horodecki et al. 2015) writes the joint state as $\\sum_i p_i\\,|s_i\\rangle\\langle s_i|\\otimes\\rho_i^{E_1}\\otimes\\cdots\\otimes\\rho_i^{E_N}$ with the per-fragment states $\\rho_i^{E_k}$ having orthogonal supports \u2014 the strongest formalization of quantum-to-classical objectivity. PhysProof anchors this in PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean. Honest status (grep-verified): the proof bodies are sorry-free \u2014 the SpectrumBroadcastStructure type, discord non-negativity, and sbs_born_probabilities are genuine. The Le\u2013Olaya-Castro strong-QD $\\equiv$ approximate-SBS equivalence is recorded only as a statement: an opaque Prop StrongQDImpliesApproxSBS plus the named axiom strong_qd_implies_approx_sbs (visible in #print axioms), with the converse awaiting POVM / trace-distance infrastructure. See quantum Darwinism, redundancy, quantum discord, einselection.",
+   "prior": "Intuitively, a fact becomes objective when many independent observers can read it off the environment and all agree. SBS is the precise state-form for that: the environment splits into many fragments, each holding an identical, perfectly distinguishable copy of the system's record, so any observer who intercepts a fragment learns the same classical answer."
+  },
+  {
+   "slug": "quantum-discord",
+   "heading": "Quantum discord",
+   "definition": "Discord (Ollivier\u2013Zurek 2001) is the gap $\\delta = I(A{:}B) - J(A{:}B)$ between the total mutual information and the classical correlation $J$ recoverable by an optimal measurement on one side; $\\delta = 0$ marks a state with a fully classical record. PhysProof anchors this in PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean. Honest status (grep-verified): the proof bodies are sorry-free \u2014 discord is defined as the mutual-information-minus-classical-correlation gap and its non-negativity $\\delta \\ge 0$ is genuinely proved (assert_no_sorry-guarded) via the data-processing inequality. The full optimization over POVMs that would characterize SBS by discord $=0$ is deferred (it feeds the statement-only SBS axiom). See spectrum broadcast structure, von Neumann entropy, quantum Darwinism.",
+   "prior": "Intuitively, two systems can share correlations that get destroyed the moment you measure one of them \u2014 the act of measurement disturbs the joint state. That irreducibly quantum slice of the correlation is the discord, and it can be nonzero even for states that are not entangled at all."
+  }
+ ]
+}

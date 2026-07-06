@@ -1,0 +1,61 @@
+  ⚠ Session-number gaps detected: 499,500,501,502,503,504,505,506
+    (run 'python3 scripts/annotate-corrupt-stubs.py' to create
+     placeholders; see META/journal-audit-2026-05-26.md § Bug E)
++==========================================+
+|   PhysProof Session 691                 |
++==========================================+
+-> [0c/10] Governance opening (temporal + state + proposals + heartbeats)...
+   Temporal + state captured; proposals open: 21
+-> [0/10] Freshness check...
+     Freshness: HEALTHY (10G/0Y/0R)
+   Doc freshness: fresh
+-> [1/10] Building project...
+   Build cache hit — no .lean/lakefile/toolchain changes since last clean build
+   Build: clean
+-> [2/10] Scanning sorry's...
+Scanning PhysProof/ for sorry's...
+  Dependency propagation: 0 sorrys got blocked_by, 0 sorrys got blocks
+Sorry database updated: 12 open, 12 sorry tokens, 679 done (present proofs; 813 historical), 1 vacuous, 299 dashboard nodes
+  !! WARNING: 23 'done' entries reference files that no longer exist — historical record kept as-is, audit manually
+  Provenance census (813 done): 680 present, 106 vanished, 23 missing-file, 5 axiomatized, 0 unverifiable -> published done=679
+  !! 134 'done' entries have NO live proof in the tree (excluded from the headline; status kept for audit)
+Database written to .sorry-db
+-> [3/10] Computing stats...
+-> [4-8] Running integrity checks (21) + data gathering in parallel...
+   Wave 1 complete (0 failures)
+   (8 already-ingested annotations skipped)
+   Data gathering complete
+   Wave 2: build-dependent checks (4 in parallel)...
+   Wave 2 complete (4 checks)
+   Waiting for #lint...
+   Integrity checks complete (0 failures)
+-> [9/10] Building Lean file index...
+   Index: 21306 chars (was ~4.4MB as full snapshot)
+-> [10/10] Writing briefing (compose-briefing.py)...
+   Briefing composed: 124092 bytes (121KB)
+-> Syncing dashboard state...
+   -> Syncing to dashboard...
+     ✅ Dashboard synced (https://physproof.thisness.us)
+   -> Skipping journal push (SKIP_JOURNALS set)
+-> Emitting stats to live dashboard...
+OK: dashboard reachable (https://physproof.thisness.us, HTTP 200)
+
+  +-----------------------------------------+
+  | Session 691 ready    (85s)          |
+  +-----------------------------------------+
+  Build:    clean (cached)
+  Sorry's:  12 open, 679 done, 12 ready
+  Weak:     0 bare-Prop structures (not sorrys, but vacuously satisfiable)
+  Briefing: .session-briefing.md (121KB)
+  Journal:  JOURNAL/session-691.md
+
+  Start Claude Code, then:
+  1. Ingest briefing (read .session-briefing.md)
+  2. bash scripts/mark-briefing-ingested.sh
+  3. ./scripts/emit.sh --stats  (auto-creates .emit-stats-done)
+  4. Pick targets and go
+
+-> Starting metric daemons...
+   sysmetrics: already running (PID 178183, heartbeat fresh)
+   inverter: killing 1 duplicate(s): 207383
+   inverter: already running (PID 178194, heartbeat fresh)

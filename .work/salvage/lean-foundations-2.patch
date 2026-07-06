@@ -1,0 +1,316 @@
+diff --git a/PhysProof/Foundations/QuantumDarwinism/Redundancy.lean b/PhysProof/Foundations/QuantumDarwinism/Redundancy.lean
+index e49c3fa1b..aec1c24a9 100644
+--- a/PhysProof/Foundations/QuantumDarwinism/Redundancy.lean
++++ b/PhysProof/Foundations/QuantumDarwinism/Redundancy.lean
+@@ -119,10 +119,12 @@ information is independently encoded. Entropy oracles axiomatize the von Neumann
+ entropies of reduced states, sidestepping the need for indexed tensor products and
+ partial traces that lack Mathlib infrastructure, while preserving the algebraic structure
+ needed for the key results. The redundancy scaling theorem (Blume-Kohout and Zurek 2006)
+-is proved in full: under the pure decoherence model where each fragment independently
+-contributes at least eta bits, R_delta grows linearly with N, and the proof proceeds by
+-bounding the infimum of the sufficient-fragment set using the emptiness exclusion and a
+-1/N lower bound. The complementary redundancy identity I(S:F) + I(S:F-bar) = 2S(rho_S)
++is proved in full with an explicit N-independent constant: under the pure decoherence
++model where each fragment independently contributes at least eta bits, R_delta is at
++least N*eta/((1-delta)*S+eta), and the proof proceeds by exhibiting a fragment of
++ceil((1-delta)*S/eta) subsystems that meets the information threshold, then bounding the
++infimum of the sufficient-fragment set from above by that fragment and from below by the
++emptiness exclusion and a 1/N lower bound. The complementary redundancy identity I(S:F) + I(S:F-bar) = 2S(rho_S)
+ for pure global states is also fully proved via Schmidt complement symmetry in three
+ lines. These results connect directly to experiments: the mutual information plateau has
+ been confirmed in photonic systems and, as recently as 2025, in superconducting circuits.
+@@ -279,12 +281,27 @@ def HasQuantumDarwinism {N : ℕ}
+ In the pure decoherence model with d pointer states, if each fragment
+ gains at least η distinguishability:
+   |⟨eᵢᵏ|eⱼᵏ⟩|² ≤ 1 - η for i ≠ j and all k,
+-then R_δ ≥ N / C(δ, d, η).
++then R_δ ≥ N / C(δ, d, η) with C independent of N.
+ 
+ This means: as the environment grows (more fragments = more photons,
+ air molecules, etc.), the redundancy grows proportionally. The
+ information about the system is encoded in MORE and MORE copies.
+ 
++The conclusion carries the N-independent constant explicitly:
++
++  R_δ ≥ N · η / ((1-δ) · S(ρ_S) + η),
++
++i.e. C(δ, η, S) = ((1-δ)·S + η)/η, which does not depend on N. (An
++earlier version existentially quantified C *after* N — making the
++statement equivalent to mere positivity of the redundancy; the
++2026-06-11 source audit flagged the quantifier-order bug and the
++concrete constant was inlined in its place.)
++
++Proof idea: by the linear-growth hypothesis `hη`, any fragment with
++⌈(1-δ)·S/η⌉ subsystems already meets the (1-δ)-information threshold,
++so the minimum sufficient fraction is at most ⌈(1-δ)·S/η⌉/N, and the
++redundancy R_δ = 1/f_δ is at least N/⌈(1-δ)·S/η⌉ ≥ N·η/((1-δ)·S+η).
++
+ The key hypothesis `hη` formalizes the independent-fragment property of the
+ pure decoherence model: the mutual information between the system and any
+ fragment subset F grows at least linearly with |F|. Physically, each photon
+@@ -315,14 +332,43 @@ theorem redundancy_scales_linearly
+     -- Physically: observing nothing tells you nothing about the system.
+     -- I(S:∅) = S + S_frag(∅) - S_sys_frag(∅) = S + 0 - S = 0.
+     (hI_empty : fragmentMutualInfo setup ∅ = 0) :
+-    ∃ (C : ℝ), 0 < C ∧ redundancy setup δ ≥ N / C := by
++    redundancy setup δ ≥
++      (N : ℝ) * η / ((1 - δ) * setup.system_entropy + η) := by
+   have hN_pos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr hN
+-  have hN_ne : (N : ℝ) ≠ 0 := ne_of_gt hN_pos
+-  -- The threshold set from minSufficientFraction: match its exact desugaring.
+-  -- minSufficientFraction = sInf { (F.card : ℝ) / N | F, h }
+-  -- which desugars to sInf {x | ∃ F, ∃ (_ : I(S:F) ≥ (1-δ)·S), F.card/N = x}
+-  -- We abbreviate this set as T.
+-  -- Step 1: Finset.univ satisfies the threshold
++  -- The N-independent sufficient fragment count: x = (1-δ)·S/η, so that
++  -- any fragment with ⌈x⌉ subsystems meets the (1-δ)-threshold via hη.
++  obtain ⟨x, hx_def⟩ : ∃ x : ℝ, x = (1 - δ) * setup.system_entropy / η :=
++    ⟨_, rfl⟩
++  have hx_pos : 0 < x := by
++    rw [hx_def]
++    exact div_pos (mul_pos (by linarith) hsys) hη_pos
++  have hxη : x * η = (1 - δ) * setup.system_entropy := by
++    rw [hx_def]
++    exact div_mul_cancel₀ _ (ne_of_gt hη_pos)
++  have hk_posR : (0 : ℝ) < (⌈x⌉₊ : ℝ) :=
++    Nat.cast_pos.mpr (Nat.ceil_pos.mpr hx_pos)
++  -- ⌈x⌉ ≤ N: enough fragments exist, since N·η ≥ S ≥ (1-δ)·S.
++  have hx_le_N : x ≤ (N : ℝ) := by
++    rw [hx_def, div_le_iff₀ hη_pos]
++    calc (1 - δ) * setup.system_entropy
++        ≤ 1 * setup.system_entropy := by
++          apply mul_le_mul_of_nonneg_right (by linarith) (le_of_lt hsys)
++      _ = setup.system_entropy := one_mul _
++      _ ≤ (N : ℝ) * η := hNη
++  have hk_le_N : ⌈x⌉₊ ≤ N := Nat.ceil_le.mpr hx_le_N
++  -- A fragment F with exactly ⌈x⌉ subsystems exists inside Fin N ...
++  obtain ⟨F, -, hFcard⟩ := Finset.exists_subset_card_eq
++    (show ⌈x⌉₊ ≤ (Finset.univ : Finset (Fin N)).card by
++      simpa [Finset.card_univ, Fintype.card_fin] using hk_le_N)
++  -- ... and it meets the threshold: I(S:F) ≥ ⌈x⌉·η ≥ x·η = (1-δ)·S.
++  have hF_threshold : fragmentMutualInfo setup F ≥
++      (1 - δ) * setup.system_entropy := by
++    have h1 := hη F
++    rw [hFcard] at h1
++    have hxk : x * η ≤ (⌈x⌉₊ : ℝ) * η :=
++      mul_le_mul_of_nonneg_right (Nat.le_ceil x) (le_of_lt hη_pos)
++    linarith
++  -- Finset.univ also meets the threshold (for sInf nonemptiness below).
+   have huniv_threshold : fragmentMutualInfo setup Finset.univ ≥
+       (1 - δ) * setup.system_entropy := by
+     have h1 := hη Finset.univ
+@@ -333,26 +379,23 @@ theorem redundancy_scales_linearly
+       _ = setup.system_entropy := one_mul _
+       _ ≤ (N : ℝ) * η := hNη
+       _ ≤ fragmentMutualInfo setup Finset.univ := h1
+-  -- Step 2: ∅ does NOT meet the threshold
++  -- ∅ does NOT meet the threshold.
+   have hempty_not : ¬(fragmentMutualInfo setup ∅ ≥
+       (1 - δ) * setup.system_entropy) := by
+     rw [hI_empty]; push_neg; exact mul_pos (by linarith) hsys
+-  -- Step 3: Bound minSufficientFraction from above and below
+-  -- The sInf is over {F.card/N | I(S:F) ≥ (1-δ)·S}.
+-  -- Upper bound: Finset.univ gives N/N = 1, so msf ≤ 1.
+-  -- Lower bound: all F in the set have F ≠ ∅, so F.card ≥ 1, giving F.card/N ≥ 1/N > 0.
+-  have hmsf_le : minSufficientFraction setup δ ≤ 1 := by
++  -- Upper bound: minSufficientFraction ≤ ⌈x⌉/N (via the witness F).
++  have hmsf_le : minSufficientFraction setup δ ≤ (⌈x⌉₊ : ℝ) / N := by
+     unfold minSufficientFraction
+     apply csInf_le
+     · -- BddBelow
+-      use 0; intro x ⟨F, _, hxeq⟩; rw [← hxeq]
++      use 0; intro y ⟨G, _, hyeq⟩; rw [← hyeq]
+       exact div_nonneg (by positivity) (le_of_lt hN_pos)
+-    · -- 1 ∈ set (via Finset.univ)
+-      refine ⟨Finset.univ, huniv_threshold, ?_⟩
+-      simp [Finset.card_univ, Fintype.card_fin, div_self hN_ne]
++    · -- ⌈x⌉/N ∈ set (via the ⌈x⌉-element fragment F)
++      exact ⟨F, hF_threshold, by rw [hFcard]⟩
++  -- Lower bound: minSufficientFraction > 0 (∅ is excluded).
+   have hmsf_pos : 0 < minSufficientFraction setup δ := by
+-    -- All elements of the threshold set have F.card ≥ 1 (since ∅ doesn't meet
+-    -- the threshold), so F.card/N ≥ 1/N > 0. Hence sInf ≥ 1/N > 0.
++    -- All elements of the threshold set have G.card ≥ 1 (since ∅ doesn't meet
++    -- the threshold), so G.card/N ≥ 1/N > 0. Hence sInf ≥ 1/N > 0.
+     suffices h : 1 / (N : ℝ) ≤ minSufficientFraction setup δ from
+       lt_of_lt_of_le (div_pos one_pos hN_pos) h
+     unfold minSufficientFraction
+@@ -360,24 +403,40 @@ theorem redundancy_scales_linearly
+     · -- Nonempty: Finset.univ is in the set
+       exact ⟨(Finset.univ.card : ℝ) / N, Finset.univ, huniv_threshold, rfl⟩
+     · -- Lower bound: every element ≥ 1/N
+-      intro x hx
+-      obtain ⟨F, hF_thresh, hxeq⟩ := hx
+-      rw [← hxeq]
+-      -- Goal: 1 / N ≤ F.card / N
++      intro y hy
++      obtain ⟨G, hG_thresh, hyeq⟩ := hy
++      rw [← hyeq]
++      -- Goal: 1 / N ≤ G.card / N
+       apply div_le_div_of_nonneg_right _ hN_pos.le
+-      -- Goal: (1 : ℝ) ≤ (F.card : ℝ), i.e., F is nonempty
++      -- Goal: (1 : ℝ) ≤ (G.card : ℝ), i.e., G is nonempty
+       rw [Nat.one_le_cast, Nat.one_le_iff_ne_zero, Finset.card_ne_zero]
+-      -- F must be nonempty: if F = ∅, it wouldn't meet the threshold
++      -- G must be nonempty: if G = ∅, it wouldn't meet the threshold
+       rw [Finset.nonempty_iff_ne_empty]
+-      intro hempty
+-      rw [hempty] at hF_thresh
+-      exact hempty_not hF_thresh
+-  -- Step 4: Conclude
+-  refine ⟨(N : ℝ), hN_pos, ?_⟩
+-  rw [div_self hN_ne]
+-  show redundancy setup δ ≥ 1
+-  unfold redundancy
+-  exact one_le_one_div hmsf_pos hmsf_le
++      intro hGempty
++      rw [hGempty] at hG_thresh
++      exact hempty_not hG_thresh
++  -- Conclude: R_δ = 1/msf ≥ N/⌈x⌉ ≥ N·η/((1-δ)·S + η).
++  have hred_k : (N : ℝ) / (⌈x⌉₊ : ℝ) ≤ redundancy setup δ := by
++    unfold redundancy
++    have h := one_div_le_one_div_of_le hmsf_pos hmsf_le
++    rwa [one_div_div] at h
++  have hD_pos : 0 < (1 - δ) * setup.system_entropy + η :=
++    add_pos (mul_pos (by linarith) hsys) hη_pos
++  have hbound : (N : ℝ) * η / ((1 - δ) * setup.system_entropy + η)
++      ≤ (N : ℝ) / (⌈x⌉₊ : ℝ) := by
++    rw [div_le_div_iff₀ hD_pos hk_posR]
++    have hceil : (⌈x⌉₊ : ℝ) < x + 1 := Nat.ceil_lt_add_one (le_of_lt hx_pos)
++    have hkη_le : (⌈x⌉₊ : ℝ) * η ≤ (1 - δ) * setup.system_entropy + η := by
++      calc (⌈x⌉₊ : ℝ) * η
++          ≤ (x + 1) * η :=
++            mul_le_mul_of_nonneg_right (le_of_lt hceil) (le_of_lt hη_pos)
++        _ = x * η + η := by ring
++        _ = (1 - δ) * setup.system_entropy + η := by rw [hxη]
++    calc (N : ℝ) * η * (⌈x⌉₊ : ℝ)
++        = (N : ℝ) * ((⌈x⌉₊ : ℝ) * η) := by ring
++      _ ≤ (N : ℝ) * ((1 - δ) * setup.system_entropy + η) :=
++          mul_le_mul_of_nonneg_left hkη_le (le_of_lt hN_pos)
++  exact le_trans hbound hred_k
+ 
+ /-- **Generic emergence of quantum Darwinism** (conditional form).
+ 
+diff --git a/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean b/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean
+index f63bf0a9f..7ace0c45d 100644
+--- a/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean
++++ b/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean
+@@ -6,7 +6,7 @@ difficulty: very-hard
+ blocks: digital_physics
+ blockedBy: qd_redundancy, qd_einselection
+ desc: The strongest mathematical criterion for when quantum systems become objectively classical — formalizing the conditions under which multiple independent observers can all determine a system's state without disturbing it, making "the moon is there when nobody looks" a theorem rather than an assumption. SBS decomposes the global state into orthonormal pointer states tensored with distinguishable environment records. Verified in photonic systems and spin environments.
+-relevance: Formalizes SBS (Horodecki et al. 2015) as a structure with pointer states, weights, and per-fragment environment states with orthogonal supports. Includes quantum discord (Ollivier-Zurek 2001) measuring irreducibly quantum correlations, StrongQuantumDarwinism combining high mutual info with low discord, and the Le-Olaya-Castro 2019 equivalence between strong QD and approximate SBS. The SpectrumBroadcastStructure type and sbs_born_probabilities are fully proved; discord and the approximate converse carry sorry's pending POVM infrastructure.
++relevance: Formalizes SBS (Horodecki et al. 2015) as a structure with pointer states, weights, and per-fragment environment states with orthogonal supports. Includes quantum discord (Ollivier-Zurek 2001) measuring irreducibly quantum correlations, StrongQuantumDarwinism combining high mutual info with low discord, and the Le-Olaya-Castro 2019 equivalence between strong QD and approximate SBS (recorded as a statement-only opaque-Prop axiom). The SpectrumBroadcastStructure type, discord non-negativity, and sbs_born_probabilities are fully proved; the SBS characterization is stated one-directionally and the approximate converse awaits POVM/trace-distance infrastructure.
+ diffRationale: Very hard. SBS characterization requires quantum discord = 0, which involves optimization over POVMs. The Le-Olaya-Castro equivalence theorem requires trace distance estimates.
+ ref: Horodecki, Korbicz & Horodecki (2015), Le & Olaya-Castro (2019)
+ url: https://en.wikipedia.org/wiki/Quantum_Darwinism
+@@ -42,8 +42,9 @@ formulation of quantum Darwinism. A state has SBS when:
+ * `SpectrumBroadcastStructure` — SBS for a system + N fragments
+ * `QuantumDiscord` — δ(S|F) = I(S:F) - J(S|F), measures quantumness
+ * `StrongQuantumDarwinism` — weak QD + zero discord
+-* `sbs_characterization` — SBS ⟺ full info + zero discord
+-* `strong_qd_implies_approx_sbs` — Strong QD ≈ SBS (Le-Olaya-Castro)
++* `sbs_characterization` — SBS ⟹ distinguishable records (easy direction only)
++* `strong_qd_implies_approx_sbs` — Strong QD ≈ SBS (Le-Olaya-Castro), a
++  statement-only axiom over the opaque placeholder `StrongQDImpliesApproxSBS`
+ 
+ ## Connection to "It from Bit"
+ 
+@@ -401,18 +402,28 @@ structure StrongQuantumDarwinism {N : ℕ} (setup : QDarwinismSetup N)
+ 
+ /-! ## Part IV: SBS Characterization Theorem -/
+ 
+-/-- **SBS Characterization (Horodecki, Korbicz & Horodecki 2015).**
+-
+-A state has spectrum broadcast structure if and only if:
+-1. Each fragment has FULL mutual information: I(S:Fₖ) = S(ρ_S)
+-2. Each fragment has ZERO quantum discord: δ(S|Fₖ) = 0
+-
+-This is the sharpest form of quantum Darwinism: SBS = "perfect
+-classical objectivity." The pointer state is as real as any fact can be.
++/-- **SBS implies distinguishable environment records** (the easy
++direction of Horodecki, Korbicz & Horodecki 2015, Theorem 1).
++
++A state with spectrum broadcast structure has, in every fragment k,
++mutually orthogonal environment records for distinct pointer states:
++Tr(ρ^(i)_Eₖ · ρ^(j)_Eₖ) = 0 for i ≠ j. This is the property that lets
++independent observers each read off WHICH pointer state the system is
++in, without disturbing it — perfect classical objectivity.
++
++**Honesty note (audit 2026-06-11).** The conclusion is exactly the
++`orthogonal_supports` field of the SBS structure, so this theorem is
++an accessor-level projection, not the HKH characterization. The full
++HKH Theorem 1 is a biconditional — SBS ⟺ (full mutual information
++I(S:Fₖ) = S(ρ_S)) ∧ (zero discord δ(S|Fₖ) = 0) — whose statement
++needs the joint density operator on indexed tensor products and the
++partial-trace connection between `SpectrumBroadcastStructure` and
++`quantumDiscord`; neither is built yet. The name is kept for
++cross-reference stability.
+ 
+ Reference: Horodecki, Korbicz & Horodecki (2015), Theorem 1. -/
+ theorem sbs_characterization
+-    {d N : ℕ} (_hd : 0 < d) (_hN : 0 < N)
++    {d N : ℕ}
+     (H_S : Type*) (H_E : Fin N → Type*)
+     [NormedAddCommGroup H_S] [InnerProductSpace ℂ H_S]
+     [FiniteDimensional ℂ H_S]
+@@ -431,6 +442,24 @@ theorem sbs_characterization
+   -- Full version requires: indexed tensor products, partial trace, discord.
+   -- REFERENCE: Horodecki, Korbicz & Horodecki (2015), Theorem 1
+ 
++/-- **Axiomatic placeholder Prop** for the Le & Olaya-Castro (2019)
++Theorem 1 statement: if each of m disjoint fragments F₁, ..., Fₘ
++satisfies (1) I(S:Fₖ) ≥ (1-δ)·S(ρ_S) (weak QD) and (2) δ(S|Fₖ) ≤ ε
++(low discord), then the joint state ρ_{S F₁...Fₘ} is within
++C·(√ε + √δ) in trace distance of a state with spectrum broadcast
++structure.
++
++Opaque (not defeq to `True`) so the audit can distinguish this
++infrastructure-debt claim from a content-free placeholder. Stating
++the inequality concretely requires the joint density operator on
++S ⊗ F₁ ⊗ ... ⊗ Fₘ (indexed tensor products), the trace-norm distance
++between density operators, and the discord hypothesis routed through
++`quantumDiscord` — none of which the oracle-level `QDarwinismSetup`
++carries today. When that infrastructure lands, unfold this opaque
++into the concrete statement and replace the axiom
++`strong_qd_implies_approx_sbs` with a real proof. -/
++opaque StrongQDImpliesApproxSBS : Prop
++
+ /-- **Strong QD + strong independence ≈ SBS (Le & Olaya-Castro 2019).**
+ 
+ If for each of m disjoint fragments F₁, ..., Fₘ:
+@@ -442,20 +471,21 @@ distance to a state with SBS.
+ This is the approximate converse: quantum Darwinism approximately
+ implies spectrum broadcast structure.
+ 
++Stated via the opaque placeholder `StrongQDImpliesApproxSBS`
++(audit 2026-06-11): an earlier version concluded only
++`∃ C, 0 < C ∧ C ≤ √ε + √δ` — a real-number triviality that never
++mentioned the quantum state, the QD hypothesis, or SBS — and was
++flagged by the source audit as a weakened conclusion. The honest
++Lean idiom for "stated, not yet formalizable" is this opaque-Prop
++axiom (the same pattern as `CausalSetDeterminesGeometry` in
++`Pregeometry/CausalSet.lean`), which keeps the debt visible in
++`#print axioms` without manufacturing a vacuous proof.
++
+ Reference: Le & Olaya-Castro (2019), Theorem 1. -/
+-theorem strong_qd_implies_approx_sbs
+-    {N : ℕ} (setup : QDarwinismSetup N)
+-    (δ ε : ℝ) (hδ : 0 < δ) (hε : 0 < ε)
+-    (h_qd : HasQuantumDarwinism setup δ (1/ε)) :
+-    -- Strong QD ⟹ state is O(√ε + √δ)-close to SBS
+-    ∃ (C : ℝ), 0 < C ∧ C ≤ Real.sqrt ε + Real.sqrt δ := by
+-  exact ⟨Real.sqrt ε + Real.sqrt δ,
+-    add_pos (Real.sqrt_pos.mpr hε) (Real.sqrt_pos.mpr hδ),
+-    le_refl _⟩
+-  -- NOTE: The simplified statement just asks for existence of the O(√ε+√δ) bound.
+-  -- The full Le & Olaya-Castro (2019) theorem says the trace distance to the
+-  -- nearest SBS state is bounded by C·(√ε + √δ). Strengthening this requires:
+-  -- trace distance, POVM infrastructure, and quantumDiscord definition.
++axiom strong_qd_implies_approx_sbs : StrongQDImpliesApproxSBS
++  -- SORRY STATUS: Statement-only (needs indexed tensor products, trace
++  -- distance, and POVM/discord infrastructure to state concretely)
++  -- REFERENCE: Le & Olaya-Castro (2019), Theorem 1
+ 
+ /-! ## Part V: SBS and the Born Rule -/
+ 

@@ -1,0 +1,46 @@
+[
+ {
+  "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+  "line": 112,
+  "title": "NARRATIVE claims 'two open sorrys' in a file that has none — both were converted to Mathlib-debt axioms",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "The dashboard NARRATIVE block says 'Of six declarations involving sorry, four are fully proved; the two open sorrys are continuity of the inverse gauge transformation ... and Singer's theorem itself'. The file contains zero sorry tokens: inverse continuity was discharged via gaugeElement_inv_continuous_axiom in session 239 (line 196, noted at lines 207-210: 'The def body no longer contains a sorry token'), and Singer's theorem rests on a session-239 Mathlib-debt axiom (line 605) with gribov_no_global_gauge guard-asserted no-sorry (line 674). The narrative — the public dashboard surface — mislabels axiom-discharged work as open sorrys, the same axiom-vs-sorry category error the honest-count framework is built to prevent; the s611 narrative-audit tooling evidently misses prose sorry-claims.",
+  "evidence": "Of six declarations involving sorry, four are fully proved; the two\nopen sorrys are continuity of the inverse gauge transformation",
+  "proposed_solution": "Rewrite the NARRATIVE sentence to: zero open sorrys; two Mathlib-debt axioms (gaugeElement_inv_continuous_axiom, the Singer/Gribov axiom) carry the remaining analytic gaps. Consider teaching narrative-audit.py to flag 'open sorry' claims in narratives for files whose actual sorry count is 0."
+ },
+ {
+  "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+  "line": 754,
+  "title": "Placeholder-trivial Yang-Mills theorems (selfDual/antiSelfDual/nonneg/Bogomolny) hold for any connection; the distinction lives only in comments",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "Because yangMillsActionBundle := 0, secondChernNumber := 0 and covariantExteriorDerivative ≡ 0 in the placeholder framework, yangMillsAction_nonneg closes with `le_refl 0`, yangMills_topological_bound reduces to 0 ≤ 0 via simp, and selfDual_is_yangMills / antiSelfDual_is_yangMills have byte-identical bodies (`exact bianchi_identity_bundle PB ω`) with their self-duality hypotheses unused (`_hsd`/`_hasd`) — they are the same trivial theorem twice under physics-meaningful names. The module docstring and per-theorem comments disclose this honestly, but nothing machine-readable (tag, opaque Prop, axiom) distinguishes these from genuine theorems, so honest-count surfaces and assert guards present them as four proved Yang-Mills results.",
+  "evidence": "unfold yangMillsActionBundle; exact le_refl 0",
+  "proposed_solution": "Add a machine-readable marker (e.g. a `placeholder-trivial` tag in .sorry-db / a dedicated linter ignore-list) or restate the four theorems over a non-placeholder hypothesis bundle so their truth genuinely uses self-duality, positivity and Chern-Weil inputs."
+ },
+ {
+  "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
+  "line": 384,
+  "title": "codifferential omits the grade-dependent sign its docstring leads with; adjointness claims fail for the operator as defined",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The docstring opens with 'The codifferential d = (-1)^{nk+n+1} * d *, the formal adjoint of the exterior derivative' and lists δ² = 0 and L²-adjointness as key properties, but the definition is the unsigned composition `(hodgeStar ...).comp (d.comp (hodgeStar ...))`. The body comment admits it is 'correct up to a grade-dependent sign that would require projection onto each graded component'. A downstream consumer trusting the docstring formula gets a sign error on odd-degree forms (and the stated properties do not hold for the defined operator). The disclosure exists but is buried below an affirmatively wrong leading claim.",
+  "evidence": "(hodgeStar n V hdim vol).comp (d.comp (hodgeStar n V hdim vol))",
+  "proposed_solution": "Lead the docstring with 'codifferential up to grade-dependent sign: this def is ⋆∘d∘⋆' and move the (-1)^{nk+n+1} formula to a TODO; or implement the sign via projection onto graded components."
+ },
+ {
+  "file": "PhysProof/Wheeler/Catalogue.lean",
+  "line": 125,
+  "title": "reuseCited bucket cites defs (parallelRun) though FormalStatus.reuseCited is documented as citing existing theorems",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "FormalStatus.reuseCited is defined (Basic.lean lines 66-68) as 'an existing sorry-free PhysProof theorem already captures the kernel'. But metaphor 3 (index 2) and metaphor 22 (index 21) are classified reuseCited with anchors '→ parallelRun' and '→ parallelRun (synchronous)' — parallelRun is a def in Architecture.lean, not a theorem. Under the file's own bucket semantics these should be structuralOnly (definition with no attached claim) or should cite the theorem parallelRun_iterate instead. Since the 17/9/11/11 tally is kernel-checked (count_* theorems), the misclassification is locked in by `decide` and silently certified.",
+  "evidence": "| 2  => .reuseCited      -- 3  completely parallel        → parallelRun",
+  "proposed_solution": "Point the metaphor 3/22 anchors at the theorem parallelRun_iterate (keeping reuseCited), or reclassify them structuralOnly and update the count_* theorems accordingly."
+ }
+]

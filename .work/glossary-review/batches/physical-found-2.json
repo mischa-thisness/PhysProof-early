@@ -1,0 +1,36 @@
+{
+ "id": "physical-found-2",
+ "section": "Physical foundations",
+ "terms": [
+  {
+   "slug": "quantum-field",
+   "heading": "Quantum field / field theory",
+   "definition": "Formally a quantum field assigns an operator-valued distribution $\\phi(x)$ to spacetime points, acting on a Fock space built from creation and annihilation operators. The axioms a respectable relativistic field must satisfy are the Wightman axioms (formalized in PhysProof): a unitary Poincare representation, a unique vacuum, and microcausality (fields at spacelike separation commute). The mass gap of such a field's Hamiltonian is the Yang-Mills prize problem. Putting QFT rigorously on curved spacetime is the subject of LCQFT.",
+   "prior": "Intuitively, a quantum field is quantum mechanics stretched across all of spacetime: instead of one particle with one state, every point in space carries its own quantum oscillator. What we call a particle is just a localized ripple in that field, and creating or destroying particles becomes routine. This is how QM and special relativity finally get along."
+  },
+  {
+   "slug": "gauge-theory",
+   "heading": "Gauge theory / gauge symmetry",
+   "definition": "Formally a gauge theory has a Lie group $G$ acting locally on the fields; demanding invariance under $g(x)$ requires a connection (gauge potential) $A_\\mu$ valued in the Lie algebra, with field strength $F = dA + [A,A]$. When $G$ is abelian like $U(1)$ this is electromagnetism; when $G$ is nonabelian (SU(2), SU(3)) it is Yang-Mills theory. PhysProof's PhysProof/Physics/Classical/YangMillsClassical.lean formalizes the classical theory \u2014 gauge invariance of the action and gauge covariance of $F$ \u2014 and is sorry-free: zero code-level sorry tokens, five assert_no_sorry regression guards, and every .sorry-db entry for the file marked done (header attests \"the entire file is now sorry-free\"). Lattice discretizations feed the mass gap via lattice gauge theory; unification embeds the Standard-Model groups into a single $G$ (GUT).",
+   "prior": "Intuitively, a gauge symmetry is a redundancy in how we label a system that we are allowed to choose differently at every point in space. If we insist that no physics may depend on that local choice, we are forced to introduce new fields whose job is to compensate \u2014 and those fields turn out to be the forces of nature: the photon, the gluons, the W and Z."
+  },
+  {
+   "slug": "path-integral-action",
+   "heading": "Path integral / action",
+   "definition": "Formally the amplitude is $\\int \\mathcal{D}q \\; e^{iS[q]/\\hbar}$, where the action $S[q] = \\int L\\, dt$ scores each history $q(t)$ through the Lagrangian $L$. Stationary-phase dominance recovers the classical path (the Euler-Lagrange equation). Making the oscillatory integral mathematically tractable usually goes through Wick rotation $t \\to -i\\tau$, turning $e^{iS}$ into a positive Boltzmann weight $e^{-S_E}$; the resulting Euclidean theory is what one discretizes in lattice gauge theory and what gets analytically continued back to real time by Osterwalder-Schrader reconstruction.",
+   "prior": "Intuitively, Feynman's picture says a quantum particle does not take one path \u2014 it takes them all. Each conceivable history is assigned a complex weight, and the amplitude to get from A to B is the sum over every history. Histories near the classically allowed one reinforce; wild ones mostly cancel."
+  },
+  {
+   "slug": "lagrangian",
+   "heading": "Lagrangian / action functional",
+   "definition": "Formally the Lagrangian is $L(q, \\dot q, t)$ (typically kinetic minus potential energy), and the action is the functional $S[q] = \\int_{t_0}^{t_1} L(q,\\dot q,t)\\, dt$. The principle of stationary action $\\delta S = 0$ selects the physical path. PhysProof's PhysProof/Physics/Classical/Lagrangian.lean formalizes this: the fundamental lemma of the calculus of variations, the first-variation formula, and action_stationary_iff_eulerLagrange. The file is sorry-free: zero code-level sorry tokens (the only \"sorry\" strings are docstring prose), five assert_no_sorry regression guards, and all five .sorry-db entries marked done. The stationarity condition is the Euler-Lagrange equation; passing to position-momentum gives the classical Hamiltonian; symmetries of $S$ yield conservation laws (Noether); summing $e^{iS}$ over paths is the path integral.",
+   "prior": "Intuitively, the Lagrangian is a recipe that scores every motion a system could make. Add up that score along a whole trajectory and you get the action; nature, it turns out, always picks the trajectory whose action is stationary \u2014 the path where small wiggles don't change the score to first order."
+  },
+  {
+   "slug": "euler-lagrange",
+   "heading": "Euler-Lagrange equation",
+   "definition": "Formally, for a Lagrangian $L(q,\\dot q,t)$ the action is stationary exactly when $\\frac{d}{dt}\\!\\left(\\frac{\\partial L}{\\partial \\dot q}\\right) = \\frac{\\partial L}{\\partial q}$. PhysProof proves the equivalence \"stationary action $\\iff$ Euler-Lagrange\" as action_stationary_iff_eulerLagrange in PhysProof/Physics/Classical/Lagrangian.lean. That theorem is among the file's five assert_no_sorry-guarded declarations, the file has zero code-level sorry, and its .sorry-db entries are all done. Re-describing the same dynamics via momenta gives Hamilton's equations (classical Hamiltonian); the deep structure behind which $L$ admit conserved quantities is Noether's theorem.",
+   "prior": "Intuitively, the Euler-Lagrange equation is what \"least action\" looks like once you grind it down to a condition you can solve point by point. Instead of comparing whole trajectories, it gives a single differential equation that the winning path must satisfy at every instant \u2014 Newton's law in disguise."
+  }
+ ]
+}

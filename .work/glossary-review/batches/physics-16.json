@@ -1,0 +1,36 @@
+{
+ "id": "physics-16",
+ "section": "Physics",
+ "terms": [
+  {
+   "slug": "de-sitter",
+   "heading": "de Sitter horizon / Gibbons\u2013Hawking entropy",
+   "definition": "For a de Sitter patch with Hubble rate $H$ the Gibbons\u2013Hawking law gives $S = A/4 = \\pi/(GH^2) = 3\\pi/(G\\Lambda)$ and temperature $T = H/2\\pi$. In PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean (grep-verified: zero in-body sorry, zero axiom \u2014 the lone \u201cadmit\u201d/\u201csorry\u201d tokens are the English words in the docstring) the entropy and temperature identities, their product $S\\cdot T = 1/(2GH)$, and strict antitonicity in $\\Lambda$ are each closed by rfl / field_simp / monotonicity, all assert_no_sorry-guarded; the map from a Hilbert-space state to a semiclassical spacetime stays honestly OPEN. See Bekenstein\u2013Hawking entropy, D = e^S, area theorem, and Past Hypothesis.",
+   "prior": "Intuitively, empty space that expands exponentially fast wraps every observer in a horizon they can never see past \u2014 and, just like a black-hole horizon, that horizon has a temperature and an entropy. Our own universe, with its tiny accelerating expansion, is sliding toward exactly such a state."
+  },
+  {
+   "slug": "banks-fischler-dimension",
+   "heading": "Banks\u2013Fischler holographic dimension ($D = e^S$)",
+   "definition": "The conjecture sets the accessible Hilbert-space dimension to $D = e^{S}$ for horizon entropy $S$; combined with the de Sitter law this gives $D = e^{3\\pi/(G\\Lambda)}$, so the measured $\\Lambda \\sim 10^{-122}$ forces $S_{\\rm dS} \\sim 10^{122}$ and an astronomically large $D$. In PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean (grep-verified: zero in-body sorry, zero axiom) the theorems dS_dimension_strictAnti and dimension_determined_by_Lambda prove $D$ is strictly decreasing in $\\Lambda$ and pin it as a function of $(G,\\Lambda)$ \u2014 recasting the cosmological-constant problem as a dimension count, all assert_no_sorry-guarded. See de Sitter, holographic entropy, commensurable spectrum, and Bekenstein bound.",
+   "prior": "Intuitively, if a horizon's entropy counts the bits it can hold, then the number of distinct quantum states behind it is two-to-the-bits \u2014 an exponential. A tiny cosmological constant means a huge horizon entropy, which means an almost unimaginably enormous space of possible states."
+  },
+  {
+   "slug": "state-vector-realism",
+   "heading": "State-vector realism (Mad-dog Everettianism)",
+   "definition": "This is the metaphysical setting the cyclic-universe work adopts: physical reality is exhausted by $|\\psi\\rangle$ and its unitary dynamics, with no independently-posited spacetime background. It is a philosophical stance, not a Lean theorem (status: cited framing, no anchor file), but it sharpens what the formalization must earn rather than assume \u2014 which is why the de Sitter module proves the horizon thermodynamics yet leaves the state-to-spacetime map honestly OPEN. See quantum recurrence, de Sitter, and the self-excited circuit.",
+   "prior": "Intuitively, take quantum mechanics absolutely literally: the entire universe just is one vector in a Hilbert space, rotating smoothly under unitary evolution \u2014 nothing else is assumed. Particles, fields, even spacetime itself are not fundamental inputs but patterns that have to emerge from that bare vector."
+  },
+  {
+   "slug": "wdw-minisuperspace",
+   "heading": "Wheeler-DeWitt minisuperspace / problem of time",
+   "definition": "Formally, the Wheeler-DeWitt equation $H\\Psi = 0$ is the Schr\u00f6dinger equation of the universe under the Hamiltonian constraint $H = 0$. In the FLRW minisuperspace reduction it collapses to the ODE $\\left(-\\tfrac{d^2}{da^2} + U(a)\\right)\\Psi(a) = 0$ with potential $U(a) = k\\,a^2 - \\tfrac{\\Lambda}{3}a^4$ ($k$ = spatial curvature, $\\Lambda$ = cosmological constant). See Wheeler-DeWitt, de Sitter space, state-vector realism, and Stone's theorem (the contrast: Stone gives external-time unitary evolution, which WDW forbids). Anchored in PhysProof/Physics/Quantum/WheelerDeWitt.lean. Honest status (verified by grep): zero sorry proof-terms; three minisuperspace lemmas are genuinely proved (flat_potential_eq, potential_at_zero, and deSitter_turning_point at $a^2 = 3/\\Lambda$). The three deeper conceptual bridges \u2014 wdw_vs_stone, page_wootters_mechanism, hartle_hawking_no_boundary \u2014 are held honest",
+   "prior": "Intuitively, quantum gravity says the whole universe should have a wavefunction \u2014 but writing one down is hopeless until you shrink the degrees of freedom down to almost nothing. Minisuperspace does exactly that: it lets the wavefunction depend only on the cosmic scale factor $a$ (how big space is). The catch is the problem of time: the governing equation reads $H\\Psi = 0$, so there is no external clock ticking outside the universe \u2014 any sense of time has to emerge from inside $\\Psi$ itself."
+  },
+  {
+   "slug": "einstein-from-thermodynamics",
+   "heading": "Jacobson derivation: Einstein equations as an equation of state",
+   "definition": "Concretely: imposing the Clausius relation $\\delta Q = T\\,\\delta S$ (with $T$ the Unruh temperature and $S$ the Bekenstein-Hawking horizon entropy) on all local Rindler horizons forces $R_{\\mu\\nu} - \\tfrac12 R\\,g_{\\mu\\nu} = 8\\pi G\\,T_{\\mu\\nu}$. See Jacobson equation of state, Bekenstein-Hawking entropy, Hawking area theorem, and de Sitter space. Anchored in PhysProof/Physics/Quantum/JacobsonDerivation.lean. Honest status (verified by grep + reading the proof): zero sorry proof-terms. The algebraic core null_determines_tensor (a symmetric bilinear form vanishing on all null vectors must be proportional to the Minkowski metric) is a fully worked proof via null-basis evaluations, and the main result jacobson_einstein_from_thermodynamics is genuinely complete on top of it. One honest axiom remains: VerlindeEntropicGravityHolds.placeholder (Verlinde's entropic-gravity variant, stated but not ",
+   "prior": "Intuitively, Ted Jacobson (1995) showed something startling: you do not have to postulate Einstein's equations of gravity. If you simply demand that the thermodynamic relation heat $=$ temperature $\\times$ entropy-change holds across every local accelerated horizon, Einstein's gravity falls out as the only consistent answer. Gravity, on this reading, is not a fundamental force but an equation of state \u2014 the large-scale shadow of underlying thermodynamics, the way pressure-volume laws are the sha"
+  }
+ ]
+}

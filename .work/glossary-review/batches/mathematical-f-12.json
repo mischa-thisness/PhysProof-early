@@ -1,0 +1,36 @@
+{
+ "id": "mathematical-f-12",
+ "section": "Mathematical foundations",
+ "terms": [
+  {
+   "slug": "simplicial-complex",
+   "heading": "Simplicial complex / triangulation",
+   "definition": "Formally a simplicial complex is a collection of simplices (a $k$-simplex is the convex hull of $k{+}1$ points) closed under taking faces, with any two simplices meeting in a common face. A manifold can be triangulated this way. In Regge calculus the curvature is the deficit angle around each codimension-2 hinge \u2014 the failure of the surrounding flat blocks to close up to $2\\pi$. PhysProof formalizes this in PhysProof/Foundations/Pregeometry/ReggeCalculus.lean: the structures SimplicialMesh and Hinge, with genuinely proved theorems for flat-mesh-zero-action (reggeAction_of_flat), action additivity over disjoint unions (reggeAction_disjUnion), and the 2D hinge-area formula (hingeArea_vertex). The file has no sorry proof-terms; the continuum-convergence claim (that Regge approximates smooth gravity) is honestly carried by the named axiom CheegerMullerSchraderHolds.placeholder rather than pr",
+   "prior": "Intuitively, a simplicial complex is a space assembled like a model built from triangles, tetrahedra, and their higher-dimensional cousins, glued together along shared edges and faces. A geodesic dome approximates a sphere this way. The clever twist in Regge\u2019s version of gravity: the building blocks are individually flat, so all the curvature gets concentrated at the seams where they meet."
+  },
+  {
+   "slug": "causal-interval",
+   "heading": "Order interval (causal interval)",
+   "definition": "For a partial order with $x \\le y$, the order interval (or causal interval) is $[x, y] = \\{ z : x \\le z \\le y \\}$, and its causal volume is the cardinality $|[x,y]|$. In a causal set every such interval is required to be finite (local finiteness), which is exactly what makes counting a well-defined notion of volume \u2014 the heart of how pregeometric spacetime recovers geometry from order. In PhysProof this is anchored in PhysProof/Foundations/Pregeometry/CausalSet.lean (where causalInterval is built on Mathlib's Finset.Icc): the file is sorry-free, with causalInterval, causalVolume, and their monotonicity lemmas genuinely proved. Two opaque local axioms remain by design \u2014 order_plus_number_eq_geometry and bekenstein_constrains_causet_size \u2014 stated over opaque Props (not defeq to $\\mathsf{True}$) so the audit flags them as Mathlib-debt, not as proved.",
+   "prior": "Intuitively, pick two events where one can causally influence the other, then collect everything in between \u2014 all the events that come after the first and before the second. In a discrete spacetime that in-between region is finite, and just counting its elements is how you measure its volume. It is the discrete version of the \"causal diamond\" between two points."
+  },
+  {
+   "slug": "partial-order",
+   "heading": "Partial order / poset",
+   "definition": "A partial order (or poset) is a set with a relation $\\le$ that is reflexive ($x \\le x$), antisymmetric ($x \\le y$ and $y \\le x$ imply $x = y$), and transitive ($x \\le y \\le z$ implies $x \\le z$). The missing axiom \u2014 totality \u2014 is what allows incomparable pairs, where neither $x \\le y$ nor $y \\le x$ holds. This single structure underlies a causal set (events ordered by causal influence, with order intervals as causal diamonds), the module DAG (modules ordered by import-reachability), and contagion tracking. In Lean/Mathlib it is the PartialOrder typeclass, reused directly rather than redefined.",
+   "prior": "Intuitively, it is a less-than-or-equal relation where some pairs simply do not compare \u2014 think \"is an ancestor of\" (cousins are unrelated) or \"this file imports that one\" (two unrelated files have no order between them). Unlike the number line, not everything sits on a single chain."
+  },
+  {
+   "slug": "interval-topology",
+   "heading": "Interval / open / closed / closure",
+   "definition": "In a topological space, the open sets are the chosen family closed under arbitrary unions and finite intersections; a set is closed iff its complement is open, and its closure $\\overline{S}$ is the smallest closed set containing $S$ (equivalently, $S$ together with all its limit points). For an interval on $\\mathbb{R}$, $(a,b)$ is open and $[a,b]$ is closed. This vocabulary is load-bearing across the project: the resolvent set of an operator is open and the spectrum is its closed complement, the point spectrum lives inside that closed set, a dense domain is one whose closure is the whole space, and testable predictions agree with experiment within a closed error interval $[\\mu - \\varepsilon, \\mu + \\varepsilon]$.",
+   "prior": "Intuitively, an open set excludes its boundary (like $0 closure of a set is what you get by adding every point you can sneak up on as a limit. A set and its complement carve the space into \"inside\" and \"outside.\""
+  },
+  {
+   "slug": "category-functor",
+   "heading": "Category / functor",
+   "definition": "A category $\\mathcal{C}$ consists of objects, morphisms (arrows) $f : A \\to B$, an associative composition $g \\circ f$, and an identity arrow $\\mathrm{id}_A$ on each object. A functor $F : \\mathcal{C} \\to \\mathcal{D}$ sends each object $A$ to $F(A)$ and each arrow $f : A \\to B$ to $F(f) : F(A) \\to F(B)$, preserving identities and composition ($F(g \\circ f) = F(g) \\circ F(f)$). This is the native language of much modern mathematics PhysProof leans on: locally covariant QFT is literally a functor from spacetimes to algebras, a sheaf is a functor on a space's open sets, the Lawvere fixed-point theorem is a categorical statement, and a manifold's smooth maps form a category.",
+   "prior": "Intuitively, a category is a collection of objects with arrows between them that you can chain end-to-end \u2014 sets and functions, spaces and continuous maps, groups and homomorphisms all fit the pattern. A functor is a faithful translation that carries objects to objects and arrows to arrows without breaking how they compose."
+  }
+ ]
+}

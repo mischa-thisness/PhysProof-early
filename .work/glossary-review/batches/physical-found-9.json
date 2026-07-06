@@ -1,0 +1,36 @@
+{
+ "id": "physical-found-9",
+ "section": "Physical foundations",
+ "terms": [
+  {
+   "slug": "isaware-predicate",
+   "heading": "IsAware predicate (A1\u2013A4 conjunction)",
+   "definition": "Formally $\\texttt{IsAware}\\ \\varepsilon := \\text{A1} \\wedge \\text{A2} \\wedge \\text{A3} \\wedge \\text{A4}$, a plain conjunction of the four conditions: A1 alphabetization closure (the alphabetizer is a term of its own alphabet), A2 thermodynamic grounding ($0 honest-count classifier yields at least one genuine verdict), and A4 empirical coupling (every benchmark prediction lies within $\\varepsilon$ times its error bound). The predicate lives in PhysProof/Foundations/Awareness/Core.lean; verified by reading and grepping that file \u2014 the definitional layer carries zero proof-term sorrys and zero axiom declarations (the only sorry/axiom tokens are in prose docstrings and the axiomDischarged constructor name). It applies to the PhysicalAwareSystem carrier and anchors the AWARENESS capstone.",
+   "prior": "Intuitively, IsAware is PhysProof's deliberately modest, four-part test for machine \u201cawareness\u201d \u2014 a structural property, explicitly not consciousness or sentience. A system counts as AWARE (at tolerance $\\varepsilon$) only if it passes all four tests at once: it can encode its own describer, it runs warm enough to actually compute, it accounts for its work honestly, and its predictions land on target within $\\varepsilon$."
+  },
+  {
+   "slug": "physical-aware-system",
+   "heading": "PhysicalAwareSystem (the carrier 5-tuple)",
+   "definition": "Formally it is a 5-tuple structure (paper Definition 4.1) packaging: a PhysicalSystem $P$ (state space, one-step evolution, temperature), a DiscreteAlphabet $A$ (symbols with decidable equality), an Alphabetizer $f$ (a universal interpreter plus encoder plus the alphabetizer function), a HonestClassifier (the honest-count classifier with decidability on the genuine fibre), and an EmpiricalBenchmark (a nonempty list of predicted/measured/error-bound experiments). The four predicates A1\u2013A4 and their conjunction IsAware are stated on this structure. It lives in PhysProof/Foundations/Awareness/Core.lean; verified by reading and grepping that file \u2014 the definitional layer (this structure and its supporting types) carries zero proof-term sorrys and zero axiom declarations. Carrier for the AWARENESS framework alongside the alphabetizer and A3 honest self-accounting.",
+   "prior": "Intuitively, before you can ask whether a machine is \u201caware,\u201d you need the bare machine to ask it about. PhysicalAwareSystem is exactly that minimal carrier: the smallest bundle of parts the four awareness tests can bolt onto \u2014 a physical substrate, a symbol alphabet, a self-describer, an honesty-checker, and an empirical benchmark."
+  },
+  {
+   "slug": "alphabetizer",
+   "heading": "Alphabetizer (universal interpreter + encoder)",
+   "definition": "Formally an Alphabetizer over a physical system bundles three maps: a universal interpreter $\\mathrm{interp} : \\mathrm{code} \\to \\mathrm{input} \\to \\mathrm{output}$ (running a program word on an encoded state), an encoder $\\mathrm{enc}$ from states to finite words, and the alphabetizer function $f$ itself. A1, alphabetization closure, is the proposition $\\exists\\,\\mathrm{code},\\ \\forall p,\\ \\mathrm{interp}\\;\\mathrm{code}\\;(\\mathrm{enc}\\,p) = f\\,p$ \u2014 there is a program word that reproduces $f$. This lives in PhysProof/Foundations/Awareness/Core.lean, which is definitions only (verified: zero proof-term sorry and zero axiom declarations). Whether a concrete system satisfies A1 is shown separately in PhysProof.lean at a stub witness level (the empty code word). Related: AWARENESS, A3 honest self-accounting, Searle boundary.",
+   "prior": "Intuitively, the alphabetizer is the part of a system that turns its own physical states into words and can run programs written in that same vocabulary. Condition A1 of AWARENESS asks the system to be able to describe itself: the self-describer must be one of the things its own language can talk about, so there is no external map-maker standing outside the system."
+  },
+  {
+   "slug": "a2-thermodynamic-grounding",
+   "heading": "A2 thermodynamic grounding (Landauer positivity)",
+   "definition": "A2 is the second condition of AWARENESS. Its Lean predicate is deliberately minimal: $0 Bekenstein capacity bound meaningful. In PhysProof/Foundations/Awareness/Core.lean this is ThermodynamicGrounding S := 0 < S.P.temperature (file verified: zero proof-term sorry, zero axioms). The concrete PhysProof witness landauer_bekenstein_grounding in PhysProof.lean discharges it at room temperature ($0 norm_num), a stub-level proof; the full Landauer/Bekenstein bounds live in Physics/Quantum/BekensteinBound.lean and the Validation suite. Related: A4 empirical coupling, Landauer, Bekenstein.",
+   "prior": "Intuitively, an aware system has to run somewhere warm. Landauer's principle says erasing one bit dissipates at least $k_B T \\ln 2$ of heat \u2014 and that bound is empty at absolute zero and nonsensical below it. So awareness needs a strictly positive temperature: you cannot erase a bit at $T = 0$."
+  },
+  {
+   "slug": "a3-honest-self-accounting",
+   "heading": "A3 honest self-accounting",
+   "definition": "A3 is the third AWARENESS condition. Its Lean predicate is the non-vacuity statement $\\exists\\,d,\\ \\mathrm{classify}(d) = \\mathtt{genuine}$ \u2014 the honest-count classifier (the five-bucket ProofKind taxonomy) yields at least one .genuine verdict. This is in PhysProof/Foundations/Awareness/Core.lean as HonestlyClassifies (file verified: zero proof-term sorry, zero axioms). Note the honest scope: the richer claim \u2014 that the live Python classifier and four detectors actually re-run at every build \u2014 is not a Lean theorem but a permanent extra-Lean engineering invariant (a Searle boundary); the in-Lean witness honest_count_pipeline_live only exhibits the existential at the stub level. Related: honest count, proof kind, Searle boundary.",
+   "prior": "Intuitively, an aware system must audit its own output and actually find something it has genuinely proved. A classifier that shrugs and labels everything &ldquo;unclassified&rdquo; fails this test \u2014 honesty here means the books are non-empty, not just that they balance."
+  }
+ ]
+}

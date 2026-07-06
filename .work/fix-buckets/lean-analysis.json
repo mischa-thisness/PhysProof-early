@@ -1,0 +1,169 @@
+[
+ {
+  "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+  "line": 434,
+  "title": "OSHamiltonian_axiom has a trivially inhabitable type — the axiom carries zero mathematical content",
+  "severity": "high",
+  "severity_revised": "medium",
+  "category": "honesty",
+  "description": "The axiom's type is a bare function OSHilbertSpace rp → OSHilbertSpace rp, which is inhabited by `id` — no axiom is needed at all. The docstring claims it provides 'a Hamiltonian operator ... H ≥ 0 ... generator of Euclidean time translations', but the type carries no linearity, no self-adjointness, no positivity, no semigroup/generator property. Downstream, OSHamiltonian (line 437) reads as if the OS Hamiltonian exists while being indistinguishable from the identity function, and the axiom needlessly appears in #print axioms of every consumer. This is the bare-Prop vacuity gap (tracked in project memory as project_vacuous_axioms) in function-type form, which the barePropField linter does not catch.",
+  "evidence": "axiom OSHamiltonian_axiom (rp : ReflectionPositive) :\n    OSHilbertSpace rp → OSHilbertSpace rp",
+  "proposed_solution": "Replace with the project's opaque-Prop idiom: define a structure/Prop bundling the contraction-semigroup generator properties (linear, self-adjoint, H ≥ 0, U(t) = e^{-tH}) and axiomatize THAT, or discharge the function with `id` and add a named property axiom — making the actual debt visible.",
+  "verifier_note": "Technically accurate — the type OSHilbertSpace rp → OSHilbertSpace rp is inhabited by fun x => x, carries no linearity/positivity/generator property (downstream OS_Hamiltonian in Reconstruction.lean:1463 is equally property-free), and the function-type vacuity escapes the barePropField linter — but it is an intentional, documented session-197 sorry-to-axiom promotion tracked in .axiom-stratification.json (level 3) whose #print-axioms visibility is the deliberate design, with zero soundness impact (inhabited-type axioms are conservative); the residual real defect is the content-free marker being mislabeled as Hille-Yosida content, which is a medium honesty/accounting issue, not high."
+ },
+ {
+  "file": "PhysProof/Analysis/PerronFrobenius.lean",
+  "line": 115,
+  "title": "transferKernel_positivityImproving: name/docstring claim positivity-improving operator; type only proves 0 < exp(x), trivially",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The docstring (line 106) says 'The transfer matrix kernel exp(-β S(U,V)) defines a positivity-improving operator', but the conclusion is only ∀ U V, 0 < Real.exp (-β * S U V) — true for ANY β and S by Real.exp_pos, with both hypotheses (_hβ : 0 < β, _hS_cont) and the Group/CompactSpace instances unused. The IsPositivityImproving predicate defined 18 lines above (line 97) is never connected to any operator anywhere in the repo (only doc mentions). None of the four scanners flag this: the statement is not True, not conditional-form, not an axiom discharge — it is a trivially-true inequality wearing an operator-theoretic name.",
+  "evidence": "theorem transferKernel_positivityImproving\n    ...\n    (β : ℝ) (_hβ : 0 < β)\n    (S : G → G → ℝ) (_hS_cont : Continuous (fun p : G × G => S p.1 p.2)) :\n    ∀ (U V : G), (0 : ℝ) < Real.exp (-β * S U V) := by\n  intro U V\n  exact Real.exp_pos _",
+  "proposed_solution": "Either prove the real claim — IsPositivityImproving of the integral operator with kernel exp(-βS) (the integral-operator construction plus a positivity argument) — or rename to transferKernel_pos and rewrite the docstring to say only that the kernel is pointwise positive."
+ },
+ {
+  "file": "PhysProof/Analysis/PerronFrobenius.lean",
+  "line": 45,
+  "title": "Module docs list perronFrobenius_positiveEigenvector, which does not exist anywhere in the repo",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "The 'Main definitions' block advertises `perronFrobenius_positiveEigenvector` — eigenvector for λ₀ is strictly positive — but rg over all of PhysProof/ finds no such declaration; the only hits are this doc line. Similarly, the dashboard desc (line 8) promises 'unique ground state and spectral gap', while perronFrobenius_gap (line 462) takes simplicity (hsimple) as a hypothesis rather than deriving it from positivity-improvement. The module documentation claims strictly more than the file delivers.",
+  "evidence": "* `perronFrobenius_positiveEigenvector` — eigenvector for λ₀ is strictly positive",
+  "proposed_solution": "Delete the nonexistent entry from the docs (or implement the theorem), and qualify the dashboard desc to say simplicity/strict positivity of the eigenvector are assumed, not proved."
+ },
+ {
+  "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+  "line": 130,
+  "title": "Stale sorry-claims across dashboard headers/NARRATIVEs: six in-scope files report 'open sorrys' that were converted to axioms",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "All 20 in-scope files are sorry-token-free, yet the dashboard-feeding metadata still reports open sorrys: OperatorValuedDistribution.lean:130 NARRATIVE ('one sorry remains at adjointFieldMap_exists' — promoted to axiom in s197, line 239); Spectrum.lean:10 diffRationale ('1 sorry remains' — file is fully proved with assert_no_sorry guards); PVMBridge.lean:11 ('3 sorrys'); StonesTheorem.lean:11 ('3 sorry tokens remain'); SpectralTheorem.lean:11 ('1 open sorry remains (spectral_theorem)' — now axiom-discharged); ReflectionPositivity.lean:10 ('1 sorry (OSHamiltonian)' — now an axiom). The sorry-vs-axiom distinction is load-bearing in the honest-count framework; these surfaces understate axiom debt and overstate open sorrys in the opposite directions.",
+  "evidence": "one sorry remains at adjointFieldMap_exists, which requires showing that the\nfunctional x maps to the inner product of phi(f)x with y extends from the dense domain",
+  "proposed_solution": "Sweep the @dashboard diffRationale and /- NARRATIVE -/ blocks of these six files, replacing stale sorry-claims with the current axiom-backed status; consider extending narrative-audit.py to also lint in-file dashboard headers, not just .narratives-db."
+ },
+ {
+  "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+  "line": 306,
+  "title": "Stale in-proof comment 'We leave this narrow case as sorry' inside a completed proof",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "Inside spectrum_eq_union the comment block says 'For closed operators, the closed graph theorem fills this gap. We leave this narrow case as sorry.' — but the very next lines close the case via closed_bijective_boundedInverse, and the file's assert_no_sorry guards confirm zero sorrys. Same class of stale comment at PVMBridge.lean:1866 ('-- assert_no_sorry bounded_spectral_theorem -- skip: transitive sorry via spectralPVM_exists'), where the dependency is now an axiom, not a sorry — assert_no_sorry would in fact pass there, so the guard is being skipped for an outdated reason.",
+  "evidence": "-- bounded inverse. For closed operators, the closed graph theorem\n-- fills this gap. We leave this narrow case as sorry.\nintro hsurj\nexact hz_not_res ⟨⟨hinj, hsurj⟩,\n  closed_bijective_boundedInverse T z hclosed hinj hsurj⟩",
+  "proposed_solution": "Delete the stale sentence in Spectrum.lean; in PVMBridge.lean re-enable assert_no_sorry bounded_spectral_theorem (it passes — the dependency is an axiom, not sorryAx) and update the comment to name the axiom dependency instead."
+ },
+ {
+  "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+  "line": 1362,
+  "title": "logSobolev_implies_spectral_gap is pure hypothesis repackaging — DirichletFormLink IS the conclusion",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "HasMassGap (PVMIntegration.lean:4203) is defined as `0 < Δ ∧ (∀ S ⊆ Ioo 0 Δ, proj S = 0) ∧ proj (Ici Δ) ≠ 0`. DirichletFormLink (line 1316-1326) is defined as exactly the last two conjuncts at Δ = α/2, and its `_hLSI` binder is unused. So the theorem body just reassembles the hypothesis plus positivity from `hLSI.constant_pos`; the actual Stroock-Zegarlinski content (LSI ⇒ gap) is never proved — the LSI's `lsi_bound` field is never used. This is precisely the conditional-form pattern CLAUDE.md rule 5 bans, but `.conditional-form-report.json` does not list it (the conclusion is not an existential, so the scanner misses it). The docstring partially discloses (\"encodes the conclusion of this chain as a predicate\") yet still titles it \"Stroock-Zegarlinski: log-Sobolev inequality implies spectral gap\", and the file NARRATIVE bills it as \"an alternative route to spectral gaps\".",
+  "evidence": "theorem logSobolev_implies_spectral_gap ... (hlink : DirichletFormLink Ham hsa E hLSI) : HasMassGap Ham hsa E (α / 2) := ⟨by linarith [hLSI.constant_pos], hlink.1, hlink.2⟩",
+  "proposed_solution": "Rename to reflect the real content (e.g. hasMassGap_of_dirichletFormLink), add a sorry'd `*_unconditional` companion for the genuine LSI→gap claim per the session-247 convention, and extend the conditional-form scanner to flag bodies that project hypothesis components into a non-existential conclusion.",
+  "verifier_note": "Verified end-to-end: DirichletFormLink (CorrelationDecay.lean:1316-1326) is definitionally the last two HasMassGap conjuncts at Δ=α/2 with an unused _hLSI binder, the theorem body (line 1369) is pure reassembly using only constant_pos (lsi_bound never used; LogSobInequality α is trivially inhabitable with zero functionals, so the LSI adds nothing beyond 0<α), the conditional-form scanner indeed misses it, no _unconditional companion exists, and the title/NARRATIVE still bill it as the Stroock-Zegarlinski theorem — the session-153 docstring disclosure is real but partial, exactly as the finder stated, and does not change that this is the banned hypothesis-repackaging shape rather than the legitimate linking-hypothesis idiom (contrast ExcitedDecayBound, where genuine work sits on the hypothesis)."
+ },
+ {
+  "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+  "line": 134,
+  "title": "IsHilbertSchmidt predicate is vacuous: equivalent to finite-dimensionality of H, carries no information about T",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The definition existentially quantifies a Fintype ONB and a bound C over a FINITE sum, so the bound `∑ n, ‖T (b n)‖² ≤ C` is satisfied by C := the sum itself: every operator on a finite-dimensional H is IsHilbertSchmidt, and no operator on an infinite-dimensional H is (no Fintype ONB exists), including genuine HS operators. The predicate therefore discriminates nothing about T — `hilbertSchmidt_isCompact` (line 206) visibly exploits this by discarding the bound and proving compactness from finite-dimensionality alone. IsTraceClass (line 159) inherits the same vacuity. The file's docstrings present these as operator-theoretic facts (\"Every Hilbert-Schmidt operator is a compact operator\"); the gemini-suggest note (line 129) flags the Fintype restriction but not the vacuity of the ∃C bound. Mitigating: no file outside HilbertSchmidt.lean uses either predicate (dead code).",
+  "evidence": "def IsHilbertSchmidt (T : H →L[ℂ] H) : Prop :=\n  ∃ (ι : Type) (_ : Fintype ι) (b : OrthonormalBasis ι ℂ H) (C : ℝ),\n    ∑ n, ‖T (b n)‖ ^ 2 ≤ C",
+  "proposed_solution": "Either restate over a general index type with `Summable (fun n => ‖T (b n)‖ ^ 2)` (the deferred gemini suggestion), or drop the vacuous `∃ C, … ≤ C` clause and document that the predicate currently just encodes finite-dimensionality; update the two theorem docstrings accordingly."
+ },
+ {
+  "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+  "line": 145,
+  "title": "NARRATIVE block falsely claims an open sorry on exponential_decay_implies_spectral_gap",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "The dashboard-facing NARRATIVE says \"leaving one open sorry on exponential_decay_implies_spectral_gap, the substantially harder converse direction ... infrastructure not yet available in the library\", but the theorem (line 947) is fully proved with no sorry token anywhere in the file and is guarded by `assert_no_sorry exponential_decay_implies_spectral_gap` (line 1400). The \"Of nine declarations ... four are fully proved\" count is equally stale. This narrative feeds the public node graph, so the project's published proof-status for this node is wrong (underclaim/stale per the narrative-audit taxonomy, but still a false public statement about a flagship clustering theorem).",
+  "evidence": "one open sorry on exponential_decay_implies_spectral_gap, the substantially harder\nconverse direction requiring construction of correlation-detecting observables",
+  "proposed_solution": "Rewrite the NARRATIVE status sentence to reflect the actual state (both directions proved; converse exploits the trivial SpatialSeparation abstraction as its own docstring honestly says); check why `make narrative-audit` did not flag the drift."
+ },
+ {
+  "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+  "line": 886,
+  "title": "spectral_gap_implies_exponential_decay never uses its mass-gap hypothesis; conclusion is the ExcitedDecayBound hypothesis modulo Cauchy-Schwarz",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The proof is hΩnorm + Cauchy-Schwarz + `hdecay`; `_hgap : HasMassGap Ham hsa E Δ` is dead weight (underscore-prefixed, never used), and ExcitedDecayBound (line 673) is `‖B(AΩ − ⟨Ω,AΩ⟩Ω)‖ ≤ ‖A‖‖B‖ exp(−Δd)` — the conclusion up to one inner-product estimate. The docstrings disclose the hypothesis structure extensively (including a counterexample), but the theorem NAME asserts the causal claim \"spectral gap implies exponential decay\" that the type does not deliver, and the NARRATIVE calls it \"fully proved\". The conditional-form scanner misses it because the hypothesis is not syntactically the conclusion.",
+  "evidence": "(_hgap : HasMassGap Ham hsa E Δ)\n    (Omega : H) (hOmega : Ham.IsGroundState Omega)\n    ... (hdecay : ExcitedDecayBound A B Omega Δ d)",
+  "proposed_solution": "Either drop the unused _hgap binder and rename to exponential_decay_of_excitedDecayBound (keeping the current name as a documented alias), or keep the name and add a sorry'd companion in which ExcitedDecayBound is derived from HasMassGap + a genuine Lieb-Robinson hypothesis."
+ },
+ {
+  "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+  "line": 1283,
+  "title": "lsi_implies_poincare is ≤-transitivity over a trivially-instantiable LogSobInequality structure",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "LogSobInequality (line 1257) bundles two arbitrary unconstrained functionals `entropy, dirichlet : (ℝ → ℝ) → ℝ` with no link to any measure; the instance entropy := 0, dirichlet := 0 satisfies it for any α > 0, so the structure carries essentially no content beyond 0 < α. lsi_implies_poincare then assumes `hvar : ∀ f, variance f ≤ entropy f` — which in real analysis is the nontrivial step of the LSI→Poincaré chain — and proves the conclusion by a two-line calc transitivity. The name and docstring (\"The log-Sobolev inequality implies a Poincare inequality\", citing Gross and Ledoux) claim the classical theorem, which is not what the type proves.",
+  "evidence": "calc variance f\n      ≤ hLSI.entropy f := hvar f\n    _ ≤ 2 / α * hLSI.dirichlet f := hLSI.lsi_bound f",
+  "proposed_solution": "Tie LogSobInequality to a probability measure (entropy/dirichlet as concrete integral functionals) so hvar becomes provable rather than assumed, or rename to poincare_of_variance_le_entropy and soften the docstring's theorem attribution."
+ },
+ {
+  "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+  "line": 78,
+  "title": "Stale 'Current status' header claims base case and inductive step are open sorrys — file is fully proved",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "The module docstring section \"Current status (session 476, ST-A8 scaffolding)\" states \"Base-case proof and the inductive step are open `sorry`s with named referents\" and lists both as \"open\". In fact both are closed, guarded by assert_no_sorry (lines 1513-1514), the composed courant_fischer_min_max (line 1496) is proved, and the axiom it targets was retired in s476 (FiniteDimSpectral.lean:811). The NARRATIVE block in the same file correctly says \"fully proved, zero sorrys\", so the file contradicts itself about its own status. The lines 86-90 retirement TODO is also already executed.",
+  "evidence": "The file is the scaffold for the charter Layer 1 retirement. Base-case\nproof and the inductive step are open `sorry`s with named referents.",
+  "proposed_solution": "Replace the \"Current status\" section with a closed-status note (proved s476, axiom retired) and delete the already-executed retirement instructions at lines 86-90."
+ },
+ {
+  "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
+  "line": 2839,
+  "title": "Two assert_no_sorry regression guards disabled by stale 'still contains sorry' comments — protection missing on proved theorems",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "Lines 2839-2840 comment out the guards for yosida_exp_cauchy and yosida_exp_diff_bound_on_domain with rationales dated session 107/109 (\"still contains sorry\"), but the file contains zero sorry tokens today and its own header (line 10) says \"All proved sorry-free\". The mid-proof narration at lines 428-432 (\"Let's go with (b): a TARGETED sorry for the approximate identity\") and line 470 (\"the sorry\") is likewise stale — the step is closed via S.approx_ident_in_generator_domain (line 479). Net effect: two proved theorems lack sorry-regression protection, and the comments misdescribe proof status.",
+  "evidence": "-- assert_no_sorry yosida_exp_cauchy  -- skip: still contains sorry (session 107)\n-- assert_no_sorry yosida_exp_diff_bound_on_domain  -- skip: depends on exp_diff_bound_of_contraction_commute (session 109)",
+  "proposed_solution": "Re-enable both assert_no_sorry guards (they should now pass) and rewrite the stale lines 428-432/470 narration to describe the closed proof via approx_ident_in_generator_domain."
+ },
+ {
+  "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+  "line": 817,
+  "title": "cameron_martin trailing comment misclassifies the axiom dependency as a 'remaining sorry'",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "The trailing comment in cameron_martin says \"SORRY STATUS: Proved modulo cameron_martin_withDensity. The remaining sorry (cameron_martin_withDensity) is the core density identity\". cameron_martin_withDensity is not a sorry: it is an axiom-discharged theorem (body = cameron_martin_withDensity_axiom, line 784, tracked in .axiom-discharge-report.json). In a project whose honest-count framework distinguishes sorry-open from axiom-discharged buckets, the comment puts the dependency in the wrong bucket.",
+  "evidence": "-- SORRY STATUS: Proved modulo cameron_martin_withDensity\n  -- The remaining sorry (cameron_martin_withDensity) is the core density",
+  "proposed_solution": "Update the comment to say the dependency is the named Mathlib-debt axiom cameron_martin_withDensity_axiom (axiom-discharged bucket), matching the s239 docstring above it."
+ },
+ {
+  "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+  "line": 521,
+  "title": "GaussianMeasure docstring asserts a trace-class requirement the structure does not state",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The structure docstring says \"The covariance C must be a positive trace-class operator\", but the fields only require positivity and symmetry (lines 536-541); no trace-class condition exists in the type. In infinite dimensions trace-class is the mathematically necessary condition for the measure to exist, and it is only implicitly enforced through the charFunction/measure witness fields. A reader of the type signature alone could construct reasoning assuming a constraint that is not there.",
+  "evidence": "The covariance C must be a positive trace-class operator. In finite\n    dimensions, this reduces to the multivariate normal distribution.",
+  "proposed_solution": "Reword to \"positive self-adjoint; trace-class in infinite dimensions is enforced implicitly by the existence of the measure/charFun witness, not by a field\", or add an explicit trace-class field when the trace infrastructure lands."
+ },
+ {
+  "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+  "line": 170,
+  "title": "Unused hypotheses: hsum in hilbertSchmidtNormSq_basis_independent and hcompact in positiveSelfAdjoint_sqrtExists",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "dead-code",
+  "description": "hilbertSchmidtNormSq_basis_independent takes `(hsum : ∃ C : ℝ, ∑ n, ‖T (b₁ n)‖ ^ 2 ≤ C)` but the proof (lines 179-194, trace argument) never uses it — and the hypothesis is also trivially satisfiable for a finite sum, so it adds nothing. positiveSelfAdjoint_sqrtExists (line 288) takes `(hcompact : IsCompactOperator T)` which its CFC.sqrt proof never uses, without the explicit \"included for downstream compatibility\" disclosure that compactSelfAdjoint_spectralDecomp carries. Unused hypotheses weaken the stated generality of otherwise-genuine theorems.",
+  "evidence": "(hsum : ∃ C : ℝ, ∑ n, ‖T (b₁ n)‖ ^ 2 ≤ C) :\n    hilbertSchmidtNormSq T b₁ = hilbertSchmidtNormSq T b₂",
+  "proposed_solution": "Drop hsum entirely (it is both unused and vacuous for finite sums); either drop hcompact from positiveSelfAdjoint_sqrtExists or add the same downstream-compatibility disclosure note used at line 251."
+ }
+]

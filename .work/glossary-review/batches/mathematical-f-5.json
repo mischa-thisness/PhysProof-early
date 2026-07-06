@@ -1,0 +1,36 @@
+{
+ "id": "mathematical-f-5",
+ "section": "Mathematical foundations",
+ "terms": [
+  {
+   "slug": "dense-domain-set",
+   "heading": "dense subset",
+   "definition": "Formally, $D \\subseteq X$ is dense when its closure $\\overline{D} = X$, equivalently every nonempty open set meets $D$. Density is the reason a continuous map (or a bounded operator) is pinned down by its values on a dense set: agreement on $D$ plus continuity forces agreement everywhere, by passing to limits and using completeness. This is exactly why an unbounded operator may be defined only on a dense domain yet still determine genuine spectral data such as a point spectrum. The notion is standard topology (Mathlib's Dense); PhysProof uses it pervasively but does not re-anchor it in a dedicated file.",
+   "prior": "Intuitively, a dense subset is one whose points crowd arbitrarily close to every point of the space \u2014 like the rationals inside the reals. You can never quite list them all, but you can approximate anything to any precision with them."
+  },
+  {
+   "slug": "closable-operator",
+   "heading": "operator closure / closable",
+   "definition": "Formally, $T$ is closable when the closure of its graph in $H \\times H$ is still the graph of a (single-valued) operator $\\overline{T}$; the obstruction is a sequence $x_n \\to 0$ with $Tx_n \\to y \\neq 0$. Closability is automatic for densely-defined symmetric operators and is the gateway to essential self-adjointness. PhysProof develops this in PhysProof/Analysis/UnboundedOperator/Closure.lean: UnboundedOperator.closure, closure_isClosed, closure_isMinimal, and isClosable_single_valued all carry assert_no_sorry guards, and a grep of the file finds no term-level sorry and no in-file axiom (verified). See also operator closure.",
+   "prior": "Intuitively, an operator is closable if you can fill in all the missing limit points of its graph without it ever trying to send one input to two different outputs. The result is the closure \u2014 the smallest closed operator extending it \u2014 the minimal regularity you need for the adjoint machinery to work."
+  },
+  {
+   "slug": "operator-spectrum",
+   "heading": "spectrum / resolvent set",
+   "definition": "Formally, $\\lambda$ is in the resolvent set $\\rho(T)$ when $T - \\lambda$ is a bijection with bounded inverse; the spectrum is $\\sigma(T) = \\mathbb{C} \\setminus \\rho(T)$, splitting into the point, continuous, and residual parts. For a self-adjoint operator the spectrum is real, the source of the physical mass gap. PhysProof defines spectrum, resolventSet, and the three-part decomposition in PhysProof/Analysis/UnboundedOperator/Spectrum.lean; resolventSet_isOpen, spectrum_eq_union, and IsSymmetric.pointSpectrum_subset_real carry assert_no_sorry guards, and a grep finds no term-level sorry and no in-file axiom (verified). See also resolvent.",
+   "prior": "Intuitively, the spectrum of an operator is the set of complex numbers $\\lambda$ at which $T - \\lambda$ goes bad \u2014 fails to be nicely invertible. It generalizes the eigenvalues of a matrix. Its complement, the resolvent set, is where everything is fine and $(T - \\lambda)^{-1}$ exists as a bounded operator."
+  },
+  {
+   "slug": "unitary-operator",
+   "heading": "unitary operator",
+   "definition": "Formally, $U$ is unitary when $U^\\dagger U = U U^\\dagger = I$, equivalently $U$ is a surjective isometry: $\\langle Ux, Uy\\rangle = \\langle x, y\\rangle$ for all $x, y$. Its spectrum lies on the unit circle. Stone's theorem says every strongly-continuous one-parameter unitary group $U(t) = e^{-itH}$ comes from a unique self-adjoint generator $H$ \u2014 the bridge from a Hamiltonian to its time evolution, via the operator exponential. The notion is standard (Mathlib's unitary group); PhysProof uses it through Stone's theorem rather than a dedicated anchor file.",
+   "prior": "Intuitively, a unitary operator is a rigid motion of a Hilbert space: it is invertible and preserves all lengths and angles. In quantum mechanics it is how reversible processes \u2014 time evolution, rotations, symmetries \u2014 act on states, never losing or creating probability."
+  },
+  {
+   "slug": "orthogonal-projection",
+   "heading": "orthogonal projection",
+   "definition": "Formally, $P$ is an orthogonal projection when $P^2 = P$ (idempotent) and $P = P^\\dagger$ (self-adjoint), which together force $\\operatorname{ran}(P) \\perp \\ker(P)$. Projections are the building blocks of the spectral theorem: a self-adjoint operator is reconstructed as an integral against a projection-valued measure $E$, where each $E(S)$ is the orthogonal projection onto the spectral subspace for the Borel set $S$. The notion is standard (Mathlib's orthogonalProjection); PhysProof uses it through its PVM and spectral-theorem development rather than a dedicated anchor file.",
+   "prior": "Intuitively, an orthogonal projection drops a vector straight down onto a subspace \u2014 the shadow it casts when the light shines perpendicularly. Project twice and nothing changes the second time; the part you removed is exactly the part orthogonal to where you landed."
+  }
+ ]
+}

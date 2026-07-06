@@ -1,0 +1,124 @@
+[
+ {
+  "file": "scripts/narrative-audit.py",
+  "line": 267,
+  "title": "Deploy gate fails open: missing .sorry-db returns exit 0 even under --gate/--strict",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "main() returns 0 when .sorry-db is absent, before the --gate/--strict branches run. The narrative OVERCLAIM check is wired as a pre-deploy gate (commit 7bb100138 'block deploy on a narrative OVERCLAIM'); if the data source is missing (fresh clone, wiped state, wrong cwd), the gate prints a one-line stderr note and passes, letting a deploy proceed with zero narrative verification. A gate that exits 0 when it cannot run is not a gate.",
+  "evidence": "if not SORRY_DB.exists():\n    print(\"narrative-audit: .sorry-db not found\", file=sys.stderr)\n    return 0",
+  "proposed_solution": "Return a non-zero exit (e.g. 2) when SORRY_DB is missing and args.gate or args.strict is set; keep exit 0 only for the advisory report modes."
+ },
+ {
+  "file": "scripts/narrative-audit.py",
+  "line": 80,
+  "title": "strip_comments mishandles nested Lean block comments and strings containing '/-', skewing the actual sorry/axiom counts the OVERCLAIM gate compares against",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "Lean block comments nest, but re.sub(r\"/-.*?-/\") strips only to the first '-/', so the tail of an outer comment containing an inner '/- ... -/' is counted as code — any 'sorry'/'axiom' word there inflates actual_counts and can spuriously trip the deploy gate as a false OVERCLAIM. In the other direction, because the block-comment strip runs BEFORE the string-literal strip, a string literal containing '/-' opens a phantom comment that deletes real code up to the next '-/', undercounting real sorrys/axioms and letting a genuinely overclaiming narrative pass the gate. The module docstring explicitly claims comment-stripping correctness as a baked-in lesson.",
+  "evidence": "txt = re.sub(r\"/-.*?-/\", \"\\n\", txt, flags=re.DOTALL)\n    txt = re.sub(r\"--[^\\n]*\", \"\", txt)\n    txt = re.sub(r'\"[^\"\\n]*\"', \"\", txt)",
+  "proposed_solution": "Replace the regexes with a small single-pass scanner that tracks block-comment nesting depth and in-string state (the project already strips comments+strings correctly elsewhere per memory project_narrative_audit; share that implementation)."
+ },
+ {
+  "file": "scripts/register-axiom-discharged.py",
+  "line": 213,
+  "title": "Recomputes .sorry-db stats with wrong semantics, corrupting the honest-count headline",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The canonical stats semantics (sorry-scan.sh:631-633 and update-sorry.py recount_stats) are stats.total = number of OPEN entries (currently 16) and stats.done = GENUINE done excluding vacuous (currently 814). When register-axiom-discharged.py registers >=1 entry it overwrites stats.total with len(sorrys) (ALL 831+ entries, open+done) and stats.done with a count that includes vacuous-flagged entries. The briefing composer reads .sorry-db['stats'] directly as source of truth (memory: project_briefing_self_sufficiency), so any briefing or dashboard sync composed between this script and the next full rescan reports ~831 'open' instead of ~16 and a done count inflated by the vacuous entries — exactly the headline numbers the honesty framework exists to keep accurate.",
+  "evidence": "stats = db.setdefault(\"stats\", {})\n    stats[\"total\"] = len(sorrys)\n    stats[\"done\"] = sum(1 for s in sorrys if s.get(\"status\") == \"done\")",
+  "proposed_solution": "Replicate update-sorry.py's recount_stats() semantics (total = entries with status not in ('done','vacuous'); done = status=='done' and not entry.get('vacuous'); also vacuous/ready/blocked/stuck/in_progress), or import/share a single recount helper so the two writers cannot drift.",
+  "verifier_note": "Confirmed: canonical semantics in sorry-scan.sh:670-679 and update-sorry.py recount_stats are total=open(16)/done=genuine-excl-vacuous(814), while register-axiom-discharged.py:212-214 writes total=len(all sorrys)=831 and done=all-done-incl-vacuous=815; the script runs automatically inside classify-proof-kind's ensure_fresh_reports (every `make honest`/`proof-kind`) with no follow-up recount, classify-proof-kind preserves the corrupt stats block on re-save, the only guard is a non-fixing stderr warning on stats.done (none on stats.total), and the briefing composer reads stats directly — the only softening is that corruption fires only when >=1 new silent finding registers (early return at line 200), which keeps it at high rather than critical."
+ },
+ {
+  "file": "scripts/signature-registry.py",
+  "line": 147,
+  "title": "Signature registry keyed by bare declaration name — namespace collisions silently clobber tracking",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "extract_signatures stores sigs[name] keyed by the unqualified name only. The codebase has real cross-file duplicates (canonicalTetrahedron_toTriangle x3 across the three Triangle-family files, instNormedAddCommGroup x3, instGroup x2, etc.). Later files overwrite earlier entries, so (a) weakening drift in a shadowed declaration is invisible, (b) comparing old file-A's 'foo' against new file-B's 'foo' produces phantom drift or masks genuine weakening, and (c) declaration_removed reports are unreliable. This is the script the project describes as guarding 'the #1 integrity risk'.",
+  "evidence": "sigs[name] = {\n                'file': rel,\n                'line': line_num,",
+  "proposed_solution": "Key the registry by (file, name) — e.g. f\"{rel}::{name}\" — and match on that compound key in detect_drift; treat a same-name entry moving files as rename, not drift."
+ },
+ {
+  "file": "scripts/signature-registry.py",
+  "line": 300,
+  "title": "Drift report overwrites its own baseline on every run and never exits nonzero — critical drift surfaces once, then self-erases",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "After computing findings, main() unconditionally rewrites REGISTRY_FILE with the current snapshot, so a second invocation (e.g. make integrity run twice in one session) compares current-vs-current and reports clean. Combined with main() never returning a nonzero exit code (a 'critical' true_injection finding prints 'ALERT' but exits 0), a signature weakening is visible exactly once in terminal scrollback, destroys its own evidence, and never fails any gate. Contrast structure-field-audit.py/tautology-audit.py which return 1 on high severity.",
+  "evidence": "# Save current snapshot for next session\n    with open(REGISTRY_FILE, 'w') as f:",
+  "proposed_solution": "Only refresh the snapshot via an explicit --snapshot (called once at session end), or persist findings to a .signature-drift.json before overwriting; and return exit 1 when critical/high findings exist (the Makefile sig-drift target has no '|| true', so the gate would become real)."
+ },
+ {
+  "file": "scripts/regime-detect.py",
+  "line": 211,
+  "title": "Regime gate fails open: corrupt or missing .sorry-db silently classifies PROOF and --loop-gate can never exit 1",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "_load_sorry_db swallows JSONDecodeError (lines 127-130 'except Exception: return None') and detect() maps None to regime PROOF with exit 0. The module docstring promises 'regime_error (fail-closed)' as a loop stop, but detect() can only ever return PROOF/HOUSEKEEPING/LAND, so the --loop-gate branch 'return 0 if data[\"regime\"] in (...) else 1' is unreachable as a failure path. A truncated .sorry-db (e.g. partial write by a concurrent daemon) silently flips the autonomous loop's regime classification to a confident-looking PROOF verdict instead of stopping the loop.",
+  "evidence": "return {\n            \"regime\": \"PROOF\",\n            \"confidence\": \"low\",\n            \"reason\": \".sorry-db unavailable — defaulting to PROOF\",",
+  "proposed_solution": "Distinguish 'db missing' from 'db unparseable': on JSONDecodeError return a regime value of 'regime_error' (or raise), so --loop-gate genuinely exits 1 and the documented fail-closed stop exists."
+ },
+ {
+  "file": "scripts/validate-statements.py",
+  "line": 176,
+  "title": "Duplicate-statement check is dead code: it keys on goal_state, which is empty in all 831 .sorry-db entries",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "dead-code",
+  "description": "check_duplicate_statements only indexes entries with a non-empty 'goal_state' field. Verified against the live DB: 0 of 831 entries have a non-empty goal_state, so the check silently always reports '0 duplicate sets' — a schema drift turned the advertised feature into a no-op with no warning. Additionally, if goal_state ever returns, line 183 'names = [e['decl_name'] ...]' would KeyError on the 1 entry that lacks decl_name (the rest of the file defensively uses .get('decl_name', .get('name'))).",
+  "evidence": "gs = s.get('goal_state', '')\n        if gs:\n            # Normalize: strip whitespace, newlines",
+  "proposed_solution": "Fall back to the extracted source signature (extract_statement output, which the other checks already use) as the dedup key when goal_state is empty, and use s.get('decl_name', s.get('name','')) at line 183; or delete the feature and the '--duplicates' claims from the docstring."
+ },
+ {
+  "file": "scripts/worktree-pool.py",
+  "line": 58,
+  "title": "Worktree-pool claim/release is a lockless read-modify-write with a non-atomic save — duplicate claims under its own intended concurrency",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "The pool exists so parallel agent dispatchers can claim worktrees, but cmd_claim does load_pool() -> mutate -> save_pool() with no file lock; two concurrent claims read the same state and both receive hot-1, recreating the session-187 'two agents in one worktree' build-stampede class the project explicitly memorialized. save_pool also uses Path.write_text (truncate-then-write), so a crash mid-write leaves a corrupt registry which load_pool then silently resets to all-free defaults (line 53-54 'except Exception: return DEFAULT_POOL.copy()'), erasing live claims. DEFAULT_POOL.copy() is also a shallow copy whose slot dicts are mutated in place.",
+  "evidence": "def save_pool(pool: list) -> None:\n    POOL_FILE.write_text(json.dumps({\"pool\": pool, \"updated_at\": int(time.time())}, indent=2))",
+  "proposed_solution": "Wrap claim/release in an fcntl.flock on a sidecar lockfile (the project already uses flock in lake-build.sh), write via tmp+os.replace, use copy.deepcopy for DEFAULT_POOL, and fail loud (exit nonzero) instead of resetting to defaults when the registry is unparseable."
+ },
+ {
+  "file": "scripts/proposal-queue.py",
+  "line": 54,
+  "title": "Governance proposal queue (and three other tracked state files) written non-atomically, violating the project's own tmp+os.replace convention",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "_save truncates and rewrites .proposals.json in place; the docstring calls the queue 'append-only for audit', yet a crash or concurrent reader mid-write loses the entire governance audit history. The same non-atomic pattern writes other live, git-tracked state files in scope: triage-statements.py:304 (.triage-report.json), retrospective.py:59 (.retrospective.json), strategy-index.py:447 (.strategy-index.json), signature-registry.py:300 (.signature-registry) — all read by briefing/dashboard tooling while daemons run. The project's canonical writers (sorry-scan.sh, update-sorry.py, scan-references.py, register-axiom-discharged.py, rotate-crash-log.py) all use tmp+os.replace.",
+  "evidence": "def _save(data: dict[str, Any]) -> None:\n    with QUEUE_PATH.open(\"w\") as f:\n        json.dump(data, f, indent=2, sort_keys=False)",
+  "proposed_solution": "Adopt the existing convention in all five writers: dump to a NamedTemporaryFile in the same directory, then os.replace onto the target. A shared scripts/_atomic_json.py helper would prevent future drift."
+ },
+ {
+  "file": "scripts/plausible-plays.py",
+  "line": 48,
+  "title": "Heartbeat-header regex straggler bypasses the canonical scripts/_heartbeat_re.py",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "latest_heartbeat_directive hand-rolls r\"### Heartbeat \\d+...\" instead of importing HB_HEADER_RE from _heartbeat_re.py — the module created in s611 precisely to end the multiple-copy drift hazard. The local copy misses the tolerated header forms the canonical regex documents (sub-agent form '### Heartbeat (sub-agent foo) 19', double-space '###  Heartbeat'), so when the newest heartbeat uses one of those forms the function silently returns the directive of an OLDER heartbeat as 'the most recent'.",
+  "evidence": "r\"### Heartbeat \\d+.*?- \\*\\*(?:What I want to say to the next me|What I want the next me to know)[:.]\\*\\*\\s*(.*?)(?=\\n- \\*\\*|\\n---|\\n### )\",",
+  "proposed_solution": "Locate the latest heartbeat block via _heartbeat_re.HB_HEADER_RE (first match under the prepend convention), then search for the directive label within that block only."
+ },
+ {
+  "file": "scripts/sorry-doc-audit.py",
+  "line": 112,
+  "title": "Sorry line-number mapping picks the first textually-identical line, so duplicate bare 'sorry' lines all report the first occurrence's location",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "After stripping block comments (which changes line counts), the audit recovers original line numbers by scanning for the first original line whose rstrip equals the clean line and contains 'sorry'. Bare '  sorry' lines are common and identical, so every duplicate maps to the FIRST one — undocumented-sorry findings then cite the wrong file location. The comment strip on line 85 (r'/-.*?-/' non-greedy, not nested-aware) also mishandles Lean's nested block comments, leaving the tail of a nested comment as live code where a prose 'sorry' would be miscounted.",
+  "evidence": "if re.search(r'\\bsorry\\b', orig_code) and orig_line.rstrip() == stripped_sorry_line:\n                    line_num = orig_idx + 1\n                    break",
+  "proposed_solution": "Reuse tautology-audit.py's _strip_block_comments (nested-aware, same-shape whitespace preserving line numbers) so clean-line index i+1 IS the original line number and the fragile re-matching loop can be deleted."
+ }
+]

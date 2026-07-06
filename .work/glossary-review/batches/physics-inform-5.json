@@ -1,0 +1,36 @@
+{
+ "id": "physics-inform-5",
+ "section": "Physics & information theory (extended)",
+ "terms": [
+  {
+   "slug": "gut",
+   "heading": "GUT / grand unification",
+   "definition": "Grand Unified Theory: the Standard Model gauge group embeds into a single simple group, SU(5) \u2192 Spin(10), with one Spin(10) spinor representation holding exactly one fermion generation. PhysProof formalizes the embeddings, anomaly cancellation, symmetry breaking, and coupling unification.",
+   "prior": "Intuitively, a Grand Unified Theory bets that the three separate forces of the Standard Model are really one force seen from different angles, packed inside a single larger symmetry group. Remarkably, one representation of $\\mathrm{Spin}(10)$ holds exactly the particle content of a single generation of matter."
+  },
+  {
+   "slug": "anomaly",
+   "heading": "anomaly cancellation",
+   "definition": "A quantum gauge theory is consistent only if its chiral gauge anomalies sum to zero. That the Standard Model's anomalies cancel generation-by-generation is a nontrivial consistency condition \u2014 proved in PhysProof's GUT track.",
+   "prior": "Intuitively, an anomaly is a symmetry that survives in the classical theory but gets quietly broken by quantization \u2014 and a gauge theory with a leftover gauge anomaly is mathematically inconsistent. It's a near-miracle that the Standard Model's anomalies cancel exactly, generation by generation."
+  },
+  {
+   "slug": "lean4lean",
+   "heading": "Lean4Lean",
+   "definition": "Carneiro 2024's reimplementation of the Lean 4 kernel in Lean itself, proved correct and run competitively. It anchors the bootstrap's trust: the type checker verifying PhysProof is itself a machine-verified program, so the self-referential loop has checked trust at every link. PhysProof ports its core types and runs lean4checker (its executable frontend) every session.",
+   "prior": ""
+  },
+  {
+   "slug": "bootstrap",
+   "heading": "digital-physics bootstrap",
+   "definition": "The project's self-referential capstone: the proof that physics is computation is itself a physical computation (the Lean kernel type-checking it is a physical process whose spectral properties are BF-computable). The capstone theorem universe_is_typechecker has no direct sorry but inherits one transitive sorryAx (it closes its final clause with exact it_from_bit; the file's axiom trace reads &ldquo;sorryAx (from it_from_bit) + propext, Quot.sound, Classical.choice&rdquo;); Lean4Lean supplies the verified kernel it leans on.",
+   "prior": ""
+  },
+  {
+   "slug": "diagonal-operator",
+   "heading": "diagonal / multiplication operator on $\\\\ell^2$",
+   "definition": "Given a real sequence $\\lambda : \\mathbb{N} \\to \\mathbb{R}$, the diagonal operator $D$ acts coordinatewise as $(Dx)_k = \\lambda_k x_k$ on $\\ell^2(\\mathbb{N},\\mathbb{C})$. When the $\\lambda_k$ are unbounded (e.g. $\\lambda_n = n$ for the number operator) so is $D$, so it lives only on a dense domain. PhysProof reads its point spectrum straight off the diagonal \u2014 $\\sigma_p(D) = \\{\\lambda_k\\}$ \u2014 and, for the self-adjoint maximal realization $D_{\\max}$, proves the full spectrum $\\sigma(D_{\\max}) = \\overline{\\{\\lambda_k\\}}$ via an explicit bounded resolvent $\\mathrm{diag}(1/(\\lambda_k - z))$. Anchor: DiagonalOperatorSpectrum.lean (sorry-free; spectrum axiom-free). The project's first genuinely unbounded concrete operator with a fully worked spectrum.",
+   "prior": "Intuitively, a diagonal operator just rescales each coordinate of a vector by its own fixed factor $\\lambda_k$ \u2014 the infinite-dimensional version of multiplying by a diagonal matrix. Its eigenvalues are simply those factors, so you can read its spectrum straight off the diagonal; when the factors grow without bound, so does the operator."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "graph-and-info-1",
+ "section": "Graph and information theory",
+ "terms": [
+  {
+   "slug": "laplacian",
+   "heading": "Laplacian",
+   "definition": "For a graph with adjacency matrix $A$ and degree matrix $D$ (diagonal, with $D_{ii}$ = degree of node $i$), the Laplacian is $$ L = D - A $$ Its eigenvalues encode graph structure: number of zero eigenvalues = number of connected components; smallest nonzero eigenvalue ($\\lambda_2$) = spectral gap.",
+   "prior": "Intuitively, the Laplacian is the matrix that encodes a graph's connectivity by comparing each node to its neighbors. Its eigenvalues read off structural facts: how many separate pieces the graph has, and how easily information flows across it."
+  },
+  {
+   "slug": "density-matrix",
+   "heading": "density matrix",
+   "definition": "A positive semidefinite matrix $\\rho$ with $\\text{tr}(\\rho) = 1$, representing a quantum state (pure or mixed). Density matrices generalize state vectors to statistical mixtures. Turning a graph Laplacian into a density matrix via $\\rho = L / \\text{tr}(L)$ lets you apply quantum-information tools (like von Neumann entropy) to classical graphs.",
+   "prior": "Intuitively, a state vector describes a system you know exactly; a density matrix describes one you only know statistically \u2014 a probabilistic mixture of possible states. Packaging a graph's Laplacian as a density matrix lets you point quantum-information tools at an ordinary classical network."
+  },
+  {
+   "slug": "vn-entropy",
+   "heading": "von Neumann entropy",
+   "definition": "$$ S(\\rho) = -\\text{tr}(\\rho \\log \\rho) $$ The quantum analogue of Shannon entropy, measured in bits (using $\\log_2$). For a normalized graph Laplacian, high entropy means the graph's connectivity is spread across many independent modes; low entropy means a few modes dominate (clumpy, brittle structure).",
+   "prior": "Intuitively, von Neumann entropy is the quantum version of Shannon entropy \u2014 it measures how spread out, or how uncertain, a quantum state is. A pure, definite state has zero entropy; a state smeared across many possibilities has a lot."
+  },
+  {
+   "slug": "quantum-darwinism",
+   "heading": "quantum Darwinism",
+   "definition": "Zurek's account of the quantum-to-classical transition: a fact becomes classical (objective, agreed-upon by many observers) when the environment contains many redundant copies of it. On the PhysProof proof graph, a definition becomes \"classical\" when many other modules depend on it \u2014 the more witnesses, the more load-bearing it is.",
+   "prior": "Intuitively, a fact becomes \"objective\" precisely when the environment broadcasts many redundant copies of it, so lots of observers can independently read off the same answer without disturbing it. On the proof graph the analogue is a definition so widely depended-upon that it has effectively become bedrock."
+  },
+  {
+   "slug": "redundancy",
+   "heading": "redundancy R",
+   "definition": "For a node $v$ in the dependency graph, $$ R(v) = \\left| \\{ u : v \\in \\text{blockedBy}(u) \\} \\right| $$ \u2014 the count of modules that depend on $v$. High $R$ means the node is structurally load-bearing; low $R$ means it's a leaf. Nodes with $R \\ge 5$ are called classical (in the quantum-Darwinism sense).",
+   "prior": "Intuitively, redundancy counts how many other modules lean on a given node \u2014 how load-bearing it is. A node with many dependents is a structural pillar; a node with none is a leaf that nothing else would miss."
+  }
+ ]
+}

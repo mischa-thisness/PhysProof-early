@@ -1,0 +1,4 @@
+import PhysProof.Physics.Quantum.HilbertSpaceQM
+#print axioms PhysProof.orthogonalization_time_bound
+#print axioms PhysProof.survivalProbability_ge_cosSq
+#print axioms PhysProof.arccos_survivalProbability_le

@@ -1,0 +1,36 @@
+{
+ "id": "information-co-6",
+ "section": "Information & computation",
+ "terms": [
+  {
+   "slug": "native-decide",
+   "heading": "native_decide / proof by reflection",
+   "definition": "This is proof by reflection: a decision procedure's result stands in for a manual proof. The trust cost is concrete and visible \u2014 native_decide adds the axiom Lean.ofReduceBool to a theorem's trusted base, which shows up in #print axioms. In PhysProof, PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean uses dozens of native_decide checks (roughly 35, e.g. exhausting all 256 byte values), and the axiom audit in ItFromBit.lean explicitly flags that it_from_bit consequently depends on Lean.ofReduceBool (verified in-file). It is not a sorry and not a defect \u2014 but it is also not pure-kernel, so the integrity tooling tracks it separately. Underpins the $K(\\mathtt{hasGap}) \\le 95$ and Brainfuck correctness results. Status: see file.",
+   "prior": "Intuitively, native_decide proves a finite, decidable claim by compiling it to machine code and running it: if the program returns \"true\", the proposition holds. It is dramatically faster than the kernel's own evaluator for heavy computations \u2014 but the speed has a price: you are now trusting Lean's compiler and your CPU, not just the tiny trusted kernel."
+  },
+  {
+   "slug": "abstract-syntax-tree",
+   "heading": "abstract syntax tree (AST)",
+   "definition": "For example $2 \\times (3 + 4)$ becomes a \"$\\times$\" node whose children are the leaf $2$ and a \"$+$\" node with leaves $3$ and $4$. ASTs are the natural representation for anything that manipulates programs as data: in PhysProof the Brainfuck gap detector is stored as an instruction-list AST whose length is the witness for $K(\\mathtt{hasGap}) \\le 95$ (see Kolmogorov complexity), and the metatheory's VExpr type is the AST of Lean expressions that gets G\u00f6del-encoded into a number. Turning a tree into a number is exactly how symbol-manipulation becomes arithmetic, the move that makes results like reflection and self-reference possible. Distinct from the raw source text or the compiled bytes \u2014 the AST is the structural middle layer.",
+   "prior": "Intuitively, an AST is a program (or expression) drawn as a tree: operations are nodes and their operands are the children. It throws away surface noise like parentheses and whitespace and keeps only the structure \u2014 it is what a compiler builds right after parsing, and what it then walks to generate code."
+  },
+  {
+   "slug": "godel-encoding-vexpr",
+   "heading": "G\u00f6del encoding of expressions (Cantor pairing)",
+   "definition": "PhysProof uses the Cantor pairing $\\langle a, b\\rangle = \\tfrac{(a+b)(a+b+1)}{2} + b$, an injection $\\mathbb{N} \\times \\mathbb{N} \\to \\mathbb{N}$. In PhysProof/Foundations/Metatheory/Soundness.lean, godelEncode : VExpr \u2192 Nat walks the AST of a Lean expression, tagging each constructor and pairing its sub-encodings (helpers cantorPair, encodeNatList, encodeName, encodeVLevel). Honest status (verified): the encoding functions themselves are genuine total computable defs with no sorry \u2014 the file's one open sorry (self_verification_chain) and its IsDefEq / typeCheck_sound axioms live elsewhere in the module, not in the encoding. This is the first step in compiling the lean4lean typechecker to a register machine and the arithmetic substrate for the self-verification chain and diagonalization. Status: see file.",
+   "prior": "Intuitively, a G\u00f6del encoding gives every expression its own unique number. You assign each piece a number, then fold the pieces together with a pairing function that packs two numbers into one \u2014 recursively, until a whole tree collapses to a single natural. Once an expression is a number, manipulating syntax becomes plain arithmetic, which is what lets a system talk about its own programs."
+  },
+  {
+   "slug": "self-reference-diagonalization",
+   "heading": "Recursion / self-reference / diagonalization",
+   "definition": "The engine is diagonalization: enumerate a family of objects, then build a new object that differs from the $n$-th item at position $n$, so it cannot appear anywhere in the list. Cantor used it to show $\\mathbb{R}$ is uncountable; G\u00f6del used a numeric encoding to make arithmetic refer to its own provability; Turing used it to show the halting problem is undecidable. In PhysProof the same closure appears as AWARENESS condition A1: the alphabetizer is itself a term of its own alphabet (see AWARENESS), and the bootstrap idea that the proof system can describe its own checker. The pattern is also the formal spine of the In-Verse Elephant diagonalisation phenomenon.",
+   "prior": "Intuitively, it is the trick of building a sentence that talks about itself \u2014 \"this statement is unprovable,\" or a program handed its own source code. The move feels like a magician's mirror, but it is a precise, repeatable construction, and it sits underneath some of the deepest results in logic."
+  },
+  {
+   "slug": "type-theory",
+   "heading": "Type theory / dependent type / propositions-as-types",
+   "definition": "This is the Curry\u2013Howard correspondence: a proof of $P \\to Q$ is a function taking a proof of $P$ to a proof of $Q$, a proof of $P \\land Q$ is a pair, and so on. Lean uses a dependent type theory, where a type may depend on a value (e.g. Vector \u03b1 n, fixed-length vectors of length exactly $n$), giving enough expressive power to state and prove ordinary mathematics. Every PhysProof Triangle structure, every testable prediction, and the project's whole witness-depth discipline live inside this framework, and its own metatheory is the subject of the Lean4Lean checker. A typed sorry is a placeholder term whose type is exactly the unproven claim.",
+   "prior": "Intuitively, every value carries a type the way every physical quantity carries units \u2014 and the radical idea behind Lean is that a proposition is also a type, whose inhabitants are exactly its proofs. To prove a theorem is to build a term of the right type; to check the proof is just to type-check that term."
+  }
+ ]
+}

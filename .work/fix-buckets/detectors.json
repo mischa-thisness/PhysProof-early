@@ -1,0 +1,127 @@
+[
+ {
+  "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+  "line": 2862,
+  "title": "Axiom-discharge scanner blind spot: private wrapper theorems verbatim-restating their axioms are absent from .axiom-discharge-report.json",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "tendsto_product_tfc (SpectralTheorem.lean:2862, body = tendsto_product_tfc_axiom applied to its own arguments) and spectralPVM_exists (PVMBridge.lean:387, body = spectralPVM_exists_axiom T) are theorems whose statements are character-identical to their axioms and whose bodies are the bare axiom application — the exact circular-discharge pattern CLAUDE.md core principle 5 names. Neither appears in .axiom-discharge-report.json (grep returns 0 matches among 66 findings; only the public 'spectral_theorem' is tracked). Both are honestly docstringed, but the mechanical honest-count pipeline undercounts axiom-discharged declarations, apparently because the scanner skips `private theorem`.",
+  "evidence": "private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ) ... :=\n  tendsto_product_tfc_axiom (hf_meas := hf_meas) (hg_meas := hg_meas) E f g x hx",
+  "proposed_solution": "Extend the axiom-discharge detector to include private declarations (they still appear in #print axioms of public consumers), or document the exclusion in docs/AUDIT-PROTOCOL.md."
+ },
+ {
+  "file": "scripts/tautology-audit.py",
+  "line": 61,
+  "title": "DECL_RE misses private/protected and same-line-attributed theorems — ~840 declarations invisible to the tautology audit",
+  "severity": "high",
+  "severity_revised": "medium",
+  "category": "correctness",
+  "description": "DECL_RE only matches an optional 'noncomputable' before theorem/lemma. The repo has 706 lines matching '^\\s*(private|protected)\\s+(theorem|lemma)' and 134 '@[...] theorem/lemma' same-line declarations; none are scanned. Verified synthetically: 'private theorem hidden_taut (h : P) : P := by exact h' and '@[simp] theorem attr_taut (h : P) : P' are NOT flagged while the identical unmodified theorem is. This is a silent false-negative class in a build-gated honesty detector (the 16th integrity dimension) — a tautological proof can hide behind a 'private' modifier. The same regex also gates extract_proof_body's stop condition, so proof bodies can bleed across skipped declarations.",
+  "evidence": "DECL_RE = re.compile(\n    r\"^\\s*(noncomputable\\s+)?(theorem|lemma)\\s+(\\S+)\"\n)",
+  "proposed_solution": "Extend to r\"^\\s*(?:@\\[[^\\]]*\\]\\s*)*(?:private\\s+|protected\\s+)?(?:noncomputable\\s+)?(theorem|lemma)\\s+(\\S+)\" (the pattern signature-registry.py:100 already uses), and add private/attributed fixtures to tests/honesty-fraud-corpus so test-honesty-detectors.py catches the regression class.",
+  "verifier_note": "Confirmed by direct regex test (private/protected/@[...]-prefixed theorems all fail DECL_RE while plain and noncomputable match) and by count (706 private/protected + 136 same-line-attributed declarations in PhysProof/), and the extract_proof_body bleed via the same regex at line 95 is real — but severity is overstated one level: the audit is advisory, not build-gating (`make tautologies` runs with `|| true`, session scripts swallow failures), the missed class is dominated by private helper lemmas unlikely to be headline done entries, and the load-bearing detect-conditional-form.py:108 already covers `protected theorem`."
+ },
+ {
+  "file": "scripts/vacuous-axiom-audit.py",
+  "line": 84,
+  "title": "END_STRUCT_RE regex bug: 'def ' and 'open ' alternatives require a double space, so the field scan runs past top-level defs",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The alternation items 'def ' and 'open ' already include a trailing space, and the group is followed by another \\s — so 'def foo' and 'open Foo' do NOT match (verified: re.match returns None for 'def foo : Nat := 3' and 'open Foo'; 'abbrev' is missing entirely). The per-structure field scan therefore continues past following top-level defs/abbrevs/opens until the next theorem/structure line, and any indented 'name : Type' lines in that span (e.g. def 'where' helper clauses) are counted as fields of the earlier structure. Inflated total_fields deflates the 'ALL fields bare -> critical' classification (line 188 requires bare_props >= total_fields), i.e. a severity false negative in the 18th integrity dimension.",
+  "evidence": "END_STRUCT_RE = re.compile(\n    r\"^(?:section|namespace|end|theorem|lemma|def |noncomputable|instance|structure|class|variable|open )\\s\"\n)",
+  "proposed_solution": "Use word-boundary alternatives without embedded spaces, e.g. r\"^(?:section|namespace|end|theorem|lemma|def|abbrev|noncomputable|instance|structure|class|variable|open)\\b\", and add a regression case to the audit's self-tests."
+ },
+ {
+  "file": "scripts/vacuous-axiom-audit.py",
+  "line": 277,
+  "title": "--json mode always exits 0 even with critical findings, unlike --summary and the full report",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "The --summary branch (line 286-287) and full-report branch (line 316-317) sys.exit(1) when critical/high findings exist, but the --json branch prints and returns, so the process exits 0. Any harness consuming the machine-readable mode and trusting the exit code (the natural pattern for CI/gates) silently passes on critical vacuous-axiomatization findings.",
+  "evidence": "print(json.dumps(output, indent=2))\n        return",
+  "proposed_solution": "After printing JSON, apply the same severity gate: sys.exit(1) if by_severity.get('critical',0) or by_severity.get('high',0) else return."
+ },
+ {
+  "file": "scripts/tautology-audit.py",
+  "line": 203,
+  "title": "Detectors silently drop unreadable files from the fraud scan (no warning, no count)",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "scan_file catches OSError/UnicodeDecodeError and returns an empty result list with no stderr message and no skipped-file counter; structure-field-audit.py:82-84 and vacuous-axiom-audit.py:103-104 do the same. A file the scanner cannot read (permission error, encoding issue on a non-UTF8-coerced Python) is indistinguishable from a clean file, so the audit reports green over unscanned territory. Contrast scan-references.py:152-153, which at least prints a WARNING per skipped file.",
+  "evidence": "except (OSError, UnicodeDecodeError):\n        return results",
+  "proposed_solution": "Print a WARNING to stderr and increment a 'files_skipped' stat surfaced in the summary/JSON output (and pass encoding='utf-8', errors='replace' to open so decode errors cannot drop whole files)."
+ },
+ {
+  "file": "scripts/detect-conditional-form.py",
+  "line": 108,
+  "title": "Conditional-form detector skips all `lemma` and `private theorem` declarations (722+ lemmas invisible)",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The theorem-extraction regex only matches `theorem` or `protected theorem`. The repo contains 722 `lemma` declarations and 868 private/protected declarations, none of which are ever scanned. A conditional-form `lemma foo (hgap : G) : ∃ x, G := ⟨x, hgap⟩` passes the detector silently, its report entry never reaches .conditional-form-report.json, and classify-proof-kind.py then counts it as 'genuine' — directly inflating the honest count. Verified by regex test: `lemma cond_form (hgap : G) : ∃ x, G := ...` and `private theorem x (h:P) : ∃ y, P := ...` both fail to match.",
+  "evidence": "m = re.match(r'^\\s*(theorem|protected\\s+theorem)\\s+([\\w.]+)', line)",
+  "proposed_solution": "Change the pattern to r'^\\s*(?:private\\s+|protected\\s+)?(?:theorem|lemma)\\s+([\\w.]+)' (mirroring detect-witness-depth.py's DECL_RE, which already handles all modifiers), and update extract_hypothesis_names' companion regex at line 242 to match.",
+  "verifier_note": "Regex at line 108 is exactly as quoted and only matches theorem/protected-theorem; repo has 722 lemmas + 376 private theorems (0 protected theorems) all invisible, sibling detectors do scan lemma (proving drift not policy), and classify-proof-kind.py defaults unflagged decls to 'genuine' — though no live conditional-form lemma was demonstrated, so it is a blind spot rather than a proven active miscount."
+ },
+ {
+  "file": "scripts/detect-vacuous.py",
+  "line": 91,
+  "title": "Vacuity scanner's DECL_RE misses private/protected and inline-attribute declarations",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "DECL_RE only allows an optional `noncomputable` before the keyword, so `private theorem`, `protected theorem`, and `@[simp] theorem ...` on one line are never scanned for vacuous conclusions. Verified: the in-tree line `private theorem _anv_vacuous_true (n : Nat) : True := trivial` (PhysProof/Util/AssertNotVacuous.lean:163, an intentional fixture) does not match DECL_RE — demonstrating that a real fraudulent `private theorem ... : True := trivial` anywhere in the 868 private/protected declarations would pass the vacuity census undetected. detect-axiom-discharge.py:119 and detect-exfalso-vacuous.py:79 share a weaker variant of the same gap (`(?:protected\\s+)?` only — private missed), while detect-witness-depth.py:126 has the correct pattern: four drifted copies of the same regex.",
+  "evidence": "DECL_RE = re.compile(\n    r\"^(\\s*)(noncomputable\\s+)?\"\n    r\"(theorem|lemma|def|abbrev|instance|structure|class)\\s+\"",
+  "proposed_solution": "Adopt detect-witness-depth.py's modifier prefix r\"^\\s*(?:protected\\s+|noncomputable\\s+|private\\s+)*\" in all four detectors, ideally centralizing the declaration-header regex in one shared module (the _heartbeat_re.py precedent).",
+  "verifier_note": "DECL_RE verified verbatim (only optional noncomputable allowed), the cited fixture private theorem _anv_vacuous_true exists at AssertNotVacuous.lean:163 and fails the regex, 376 private theorems + 136 inline-attribute decls escape the census, and the four-copy drift claim checks out exactly (axiom-discharge/exfalso miss private; witness-depth:126 has the full pattern); the Lean assert_not_vacuous command is opt-in per declaration and does not cover the gap."
+ },
+ {
+  "file": "scripts/axiom-dependency-matrix.py",
+  "line": 215,
+  "title": "Axiom census regex `^axiom` misses all 43 `private axiom` declarations",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "find_axiom_declarations (line 215) and the usage-region scanner (line 605) match only `^axiom\\s+`, and axiom-stratification.py:153 repeats the same regex. The repo contains 43 `private axiom` declarations across 13 files (e.g. psu_simple_axiom, spectralPVM_exists_axiom, gribov_no_global_gauge_axiom) — all invisible to the axiom dependency matrix and stratification levels that feed the dashboard/briefing axiom-debt accounting. The comment above the regex even claims 'possibly with attributes before', which the regex does not support. The s611 narrative-audit memory note flags 'private axiom' as a known counter gotcha, but it was only fixed in narrative-audit.py and detect-axiom-discharge.py (line 98 has the correct `(?:private\\s+)?axiom`).",
+  "evidence": "axiom_re = re.compile(r'^axiom\\s+(\\S+)', re.MULTILINE)",
+  "proposed_solution": "Change all three occurrences (axiom-dependency-matrix.py:215, :605; axiom-stratification.py:153) to r'^(?:private\\s+)?axiom\\s+(\\S+)' and re-generate the matrix/stratification to surface the ~43 currently uncounted axioms.",
+  "verifier_note": "^axiom regex confirmed at matrix lines 215 and ~605 and stratification line 153, the line-214 comment promises attribute support the regex lacks, all 43 private axioms across 13 files verified including the three cited names (gribov_no_global_gauge_axiom, spectralPVM_exists_axiom, psu_simple_axiom), and detect-axiom-discharge.py:98 has the correct (?:private\\s+)?axiom pattern showing the fix was only partially propagated."
+ },
+ {
+  "file": "scripts/classify-proof-kind.py",
+  "line": 74,
+  "title": "ensure_fresh_reports silently ignores detector crashes, classifying against stale or missing reports",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "The headline honest-count classifier refreshes the three detector reports via subprocess.run with capture_output=True but no check=True and no returncode inspection; stderr is discarded. If a detector script crashes (syntax error, exception), the refresh fails silently and classification proceeds against the stale report — or, when the report file is absent, load_json's empty default makes every done theorem classify as 'genuine'. A broken detector therefore silently inflates the honest count instead of failing loud.",
+  "evidence": "subprocess.run(\n                [\"python3\", f\"scripts/{script}\", \"--summary\"],\n                cwd=PROJECT_DIR, capture_output=True,\n            )",
+  "proposed_solution": "Inspect r.returncode; on failure print the detector's stderr and either abort with nonzero exit or stamp the summary JSON with a 'detector_failed' flag so the briefing surfaces it."
+ },
+ {
+  "file": "scripts/detect-conditional-form.py",
+  "line": 580,
+  "title": "--summary flag is parsed but never used; `make honesty` relies on accidental output layout",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "dead-code",
+  "description": "argparse defines --summary but main() never reads args.summary, so the full report (and the production report-file write) runs regardless. The Makefile's honesty target pipes `--summary 2>&1 | tail -4`, which only yields the summary because the SUMMARY block happens to be the last 4 stderr lines — any added trailing output silently breaks the honesty rollup.",
+  "evidence": "parser.add_argument(\"--summary\", action=\"store_true\",\n                        help=\"Summary counts only\")",
+  "proposed_solution": "Implement the flag (print only the SUMMARY block and skip the per-finding listing), matching the --summary behavior of detect-axiom-discharge.py and detect-exfalso-vacuous.py."
+ },
+ {
+  "file": "scripts/detect-axiom-discharge.py",
+  "line": 276,
+  "title": "Honesty detectors always exit 0 even when findings include done-counted theorems",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "detect-axiom-discharge.py and detect-exfalso-vacuous.py end with a bare `main()` that returns None, and detect-conditional-form.py likewise never sets a nonzero exit — even when it prints 'WARNING: N theorems counted as done are conditional-form'. None of the three can ever act as a CI/gate signal, unlike detect-vacuous.py which returns 1 on serious findings. If these are reporters by design that is defensible, but the conditional-form done-count warning is precisely the fraud signal a gate should be able to consume.",
+  "evidence": "if __name__ == \"__main__\":\n    main()",
+  "proposed_solution": "Return a nonzero exit code (behind a --gate flag if backward compatibility matters) when done-counted findings exist, and wrap entrypoints in sys.exit(main())."
+ }
+]

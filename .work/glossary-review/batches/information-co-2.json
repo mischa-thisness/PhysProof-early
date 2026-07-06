@@ -1,0 +1,36 @@
+{
+ "id": "information-co-2",
+ "section": "Information & computation",
+ "terms": [
+  {
+   "slug": "halting-problem",
+   "heading": "Halting problem",
+   "definition": "Formally, the set $\\{(p,x) : \\text{program } p \\text{ halts on input } x\\}$ is not decidable \u2014 Turing's diagonal argument builds a contradiction by feeding a would-be halting-decider its own description. Nearly every other undecidability result reduces to it, including the spectral-gap undecidability in physics and the uncomputability of Kolmogorov complexity. The same self-reference / diagonalization machinery underlies G\u00f6del incompleteness and Rice's theorem.",
+   "prior": "Intuitively, there is no single program that can look at any other program (plus its input) and always correctly say whether it will eventually stop or run forever. It is the original, prototypical undecidable problem."
+  },
+  {
+   "slug": "turing-machine",
+   "heading": "Turing machine / Turing-complete",
+   "definition": "Formally, a Turing machine is a finite-state controller acting on an unbounded tape; the Church\u2013Turing thesis identifies the functions it computes with the intuitively computable functions. PhysProof exhibits Turing-completeness concretely through cross-simulation: PhysProof/Foundations/ItFromBit/TuringComplete.lean proves singleStepSimulation, multiStepSimulation, and the capstone brainfuck_simulates_register_machine_from_zero, each carrying an assert_no_sorry regression guard. Honesty note: the file's header records that two earlier theorems (haltSimulation, brainfuck_simulates_register_machine) were removed as provably FALSE for the invalid-program-counter case \u2014 always cite the corrected *_from_zero forms instead. This links Brainfuck to the register machine, and back to Kolmogorov complexity and decidability.",
+   "prior": "Intuitively, a Turing machine is the textbook idealised computer: an infinite paper tape plus a read/write head that follows a finite table of rules. A system is Turing-complete when it can simulate this machine \u2014 meaning it can compute anything any computer can, given enough time and memory."
+  },
+  {
+   "slug": "register-machine-model",
+   "heading": "Register machine (Minsky machine)",
+   "definition": "A Minsky machine has finitely many non-negative-integer registers and a program of increment / decrement-or-jump-if-zero / halt instructions; two registers already suffice for Turing-completeness. In PhysProof, PhysProof/Foundations/ItFromBit/RegisterMachine.lean defines the model and proves the trace-propagation lemmas rmTraceSmall_head and rmTraceSmall_tail; a grep for sorry/axiom/admit finds only documentation mentions, so the file is sorry-free per its own narrative (status: see file). It is the target of the Brainfuck simulation in TuringComplete.lean (with fuel-bounded execution making the recursion total), and serves as the computational substrate of the Wheeler universe thread.",
+   "prior": "Intuitively, a register machine is a stripped-down computer with just a few integer counters and three moves: add one to a counter, subtract one (or jump if it is already zero), and stop. Despite that minimalism it is already as powerful as any computer."
+  },
+  {
+   "slug": "computational-complexity",
+   "heading": "Computational complexity (vs Kolmogorov)",
+   "definition": "Time complexity counts steps as a function of input size $n$ (e.g. polynomial $O(n^k)$ versus exponential $2^{O(n)}$); the famous open question is whether $\\mathsf{P} = \\mathsf{NP}$, i.e. whether every problem whose solution is quickly checkable is also quickly solvable. Keep this distinct from description length: a string can be highly compressible (low Kolmogorov complexity) yet expensive to generate, or incompressible yet trivial to produce step by step. Both notions presuppose a fixed model of computation.",
+   "prior": "Intuitively, computational complexity asks how the cost of running an algorithm \u2014 time taken or memory used \u2014 grows as the input gets bigger. It is a different question from Kolmogorov complexity, which asks how short a description of an object can be, regardless of how long that description takes to unpack."
+  },
+  {
+   "slug": "surprisal",
+   "heading": "Information content (surprisal)",
+   "definition": "The surprisal (self-information) of an outcome of probability $p$ is $-\\log p$ (nats with $\\ln$, bits with $\\log_2$); rarer events ($p \\to 0$) cost unboundedly many bits. In PhysProof, PhysProof/Foundations/InformationTheory/ShannonEntropy.lean defines infoContent as a noncomputable definition $-\\log p_i$ and proves H_eq_expected_surprisal \u2014 that Shannon entropy is the expected surprisal \u2014 guarded by both assert_no_sorry and assert_pure_kernel (verified by grep against the file). Surprisal is the building block of entropy and cross-entropy, and underlies the \"compression is intelligence\" thread.",
+   "prior": "Intuitively, surprisal measures how surprised you should be when an event happens: a near-certain event carries almost no information, while a rare event carries a lot. It is exactly the number of bits an ideal compressor would spend recording that event."
+  }
+ ]
+}

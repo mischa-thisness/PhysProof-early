@@ -1,0 +1,224 @@
+{
+ "lean-awareness-metatheory": [
+  {
+   "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+   "line": 389,
+   "title": "Both 'permanent honest-gap' sorrys have trivially provable conclusions, so the admissions are semantically vacuous",
+   "severity": "high",
+   "category": "honesty",
+   "description": "The module claims these two sorrys are 'the ONLY non-tautological content' and that their statements are non-vacuous. But both conclusions are provable outright, without using the hypotheses. first_person_voice_tension: take sincere := fun _ => True (the LEM disjunct '\u2200 d, sincere d \u2228 \u00ac sincere d' is then Or.inl trivial) and voice_benchmark := \u27e8\u27e80,0,1\u27e9 :: S.benchmark.experiments, cons_ne_nil ..\u27e9, which differs from S.benchmark by list length. structural_weightiness_gap: take weighty := fun X => X.P.temperature = S.P.temperature and T := S with temperature bumped by 1. So the 'admission that the shape does not close' is false \u2014 the shape closes trivially; the sorry encodes no gap, and any loop agent that discharges it would falsely 'close' Chiang's C4/C2. This is exactly the s573 vacuous-existential-sorry trap (memory: project_vacuous_existential_sorry_trap) that the syntactic detect-vacuous scanner cannot see.",
+   "evidence": "\u2203 (sincere : List S.A.sym \u2192 Prop) (voice_benchmark : EmpiricalBenchmark), (\u2200 d : List S.A.sym, sincere d \u2228 \u00ac sincere d) \u2227 voice_benchmark \u2260 S.benchmark := by sorry  \u2026  \u2203 (weighty : PhysicalAwareSystem \u2192 Prop), weighty S \u2227 \u2203 T : PhysicalAwareSystem, \u00ac weighty T := by sorry",
+   "proposed_solution": "Restate so degenerate witnesses are excluded (e.g. as a provable underdetermination/non-derivability statement in the Separation.lean style, or a negative meta-claim), or keep the gap prose-only; at minimum correct the NARRATIVE/docstring claims that the statements are non-vacuous, noting the literal Prop is provable and the sorry is symbolic."
+  },
+  {
+   "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+   "line": 154,
+   "title": "is_implies_ought_gap and vagueness_ontological_gap are trivially provable; vagueness closes by \u27e8e.measured, rfl\u27e9",
+   "severity": "high",
+   "category": "honesty",
+   "description": "vagueness_ontological_gap's conclusion is '\u2200 e \u2208 bench.experiments, \u2203 r : \u211d, e.measured = r' \u2014 but BenchmarkExperiment.measured : \u211d (Core.lean:115-116), so 'fun _ e _ => \u27e8e.measured, rfl\u27e9' proves it. The formalization cannot express ontological vagueness because the type already assumes a crisp \u211d. is_implies_ought_gap has the same shape as the ChiangTest sorrys: moral_output := fun _ => True plus a longer-experiments benchmark proves the conclusion without the EmpiricallyAnchored hypothesis. Both 'permanent admissions' therefore pin sorrys to propositions that are theorems, so the machine-checkable admission content is empty \u2014 only the prose carries the gap, contrary to the module's framing that the typed statement makes the gap 'machine-visible'.",
+   "evidence": "\u2200 e \u2208 bench.experiments, \u2203 r : \u211d, e.measured = r := by sorry",
+   "proposed_solution": "Per the module's own escape-hatch policy, add a documented note that the literal statements are provable trivialities (the gap lives in the un-formalizability), or restate: e.g. vagueness as 'no FinDist/\u211d-valued refinement of a fuzzy-measured benchmark exists' over a type that actually permits non-crisp measurement."
+  },
+  {
+   "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+   "line": 123,
+   "title": "predicate_extension_gap is a TRUE, easily provable statement \u2014 its provability refutes the documented 'Williamson says NO' reading",
+   "severity": "high",
+   "category": "correctness",
+   "description": "The statement says: any two Boolean models with (\u2200 x, model x = true \u2194 pred x) are equal. This is provable constructively (funext + Bool case analysis: the iffs pin every model x). The docstring claims 'Williamson (1994) argues NO: two distinct classical models can realize the same intension' and the sorry 'is the admission that PhysProof does not prove extensions unique' \u2014 but extensions ARE unique under this hypothesis, because the crisp biconditional fully determines the model. The formalization states the opposite of the intended gap: it is a triviality of Bool extensionality, not an open uniqueness question, so a future session could 'close' the \u00a78 admission with a 5-line proof, falsifying the paper's framework on the project's own terms.",
+   "evidence": "\u2200 (model1 model2 : List A.sym \u2192 Bool), (\u2200 x, model1 x = true \u2194 pred x) \u2192 (\u2200 x, model2 x = true \u2194 pred x) \u2192 model1 = model2 := by sorry",
+   "proposed_solution": "Restate so the intension genuinely underdetermines the extension \u2014 e.g. models constrained only on a decidable fragment of pred (borderline cases unconstrained), where two distinct models provably exist; or invert the statement to assert existence of two distinct realizers and prove it, recording Williamson's point as a theorem instead of a mis-typed sorry."
+  },
+  {
+   "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+   "line": 335,
+   "title": "Two of the three permanent sorrys are FALSE statements (counterexample \u03b1 := Fin 1); the third is trivially provable",
+   "severity": "high",
+   "category": "correctness",
+   "description": "FinDist (Fin 1) is a subsingleton (sum_one forces prob \u2261 1; remaining fields are Props), so for \u03b1 := Fin 1 the conclusion 'understands p \u2227 \u2203 r, \u00ac understands r' is unsatisfiable (the only r is p), while the hypotheses are satisfiable (q = p has prob 1 > 0). Hence compression_is_not_understanding and loss_minimization_is_not_agency, which universally quantify over {\u03b1 : Type} [Fintype \u03b1], are refutable \u2014 false statements held under permanent sorry, violating the Statement Verification Protocol (counterexample search). optimal_compressor_unrealizable is conversely trivially provable (FinDist \u03b1 forces \u03b1 nonempty, so const-0/const-1 length functions differ; attainsOptimum := (\u00b7 = const 0)). The NARRATIVE's 'CANDID NOTE' admits the statements are 'weak shadows' but asserts they are 'non-vacuous' \u2014 two are false and one is a triviality, which is a different and worse defect than weakness.",
+   "evidence": "\u2200 {\u03b1 : Type} [Fintype \u03b1] (p q : FinDist \u03b1), (\u2200 i, 0 < q.prob i) \u2192 \u2203 understands : FinDist \u03b1 \u2192 Prop, understands p \u2227 \u2203 r : FinDist \u03b1, \u00ac understands r := by sorry",
+   "proposed_solution": "Add a cardinality side-condition (e.g. requiring two distinct distributions) only if a non-degenerate restatement is found; otherwise restate the gaps as provable underdetermination results or retract the typed forms to prose, and fix the NARRATIVE's non-vacuity claim. Do not leave refutable \u2200-statements as permanent sorrys."
+  },
+  {
+   "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
+   "line": 80,
+   "title": "HasKleeneFixedPoint quantifies over ALL operators F (not computable ones) \u2014 false for any non-degenerate interpreter, so the documented intended-level retirement path is mathematically impossible",
+   "severity": "high",
+   "category": "correctness",
+   "description": "Kleene's SRT holds only for computable operators on codes. The def quantifies over arbitrary F : List sym \u2192 List sym. Classically, for any interpreter with two extensionally distinct code behaviours B(c\u2080) \u2260 B(c\u2081), the (non-computable) operator F c := if B(c) = B(c\u2080) then c\u2081 else c\u2080 has no fixed point, so HasKleeneFixedPoint S forces the interpreter to be behaviourally constant in its code argument. The current proofs are honest only because the stub interp is constant []. But the docstrings promise an INTENDED witness level via 'Mathlib's Nat.Partrec.Code.fixed_point\u2082 via the ItFromBit compiler bridge' \u2014 that theorem requires computability of F and cannot prove this statement for a real universal interpreter; the carry-forward work item is unprovable as typed.",
+   "evidence": "def HasKleeneFixedPoint (S : PhysicalAwareSystem) : Prop :=\n  \u2200 F : List S.A.sym \u2192 List S.A.sym,\n    \u2203 c : List S.A.sym, \u2200 input : List S.A.sym,\n      S.f.interp c input = S.f.interp (F c) input",
+   "proposed_solution": "Restrict the quantifier to a computability-bounded class (e.g. F factoring through a Nat.Partrec.Code embedding of the alphabetizer, or an explicit 'Computable' side structure), so the predicate matches SRT and the fixed_point\u2082 retirement path becomes possible; update both theorems' witness-depth notes."
+  },
+  {
+   "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+   "line": 463,
+   "title": "self_verification_chain: conclusion provable by the empty BF program, two of three 'chain links' unused, docstring claims a sorry that does not exist",
+   "severity": "high",
+   "category": "honesty",
+   "description": "The flagship 'self-verification chain' theorem concludes only '\u2203 prog inp bfFuel output, bfRunOnInput prog inp bfFuel = some output' \u2014 already proven outright three declarations earlier by \u27e8[], [], 0, [], rfl\u27e9 (verified_typeCheck_bf_simulable). The hypotheses h_sound and h_itfrombit are never used; h_bf is applied at one arbitrary instance. The docstring claims 'If any link were wrong, the loop would fail' and 'The `sorry` here is the conjunction of all the sorry'd links in the chain' \u2014 but the body has no sorry, and the conclusion is insensitive to every link, so the theorem verifies nothing about the chain. This is the conditional-form pattern (hypothesis h_bf literally contains the conclusion) on a marquee self-reference claim, and it is not in .conditional-form-report.json.",
+   "evidence": "-- The `sorry` here is the conjunction of all the sorry'd links in the chain. \u2026 \u2203 (prog : List BFInstruction) (inp : List UInt8) (bfFuel : Nat) (output : List UInt8), bfRunOnInput prog inp bfFuel = some output := by",
+   "proposed_solution": "Either strengthen the conclusion to the real composite claim (BF output decodes to the typeCheck verdict on the It-from-Bit declarations, using all three hypotheses) with an honest sorry, or demote this to a documented `example`/remove it; fix the stale 'The sorry here\u2026' docstring either way."
+  }
+ ],
+ "lean-analysis-MZ": [
+  {
+   "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+   "line": 374,
+   "title": "spectralPVM_exists_axiom is logically inconsistent (asserts T = I for every bounded self-adjoint T)",
+   "severity": "critical",
+   "category": "correctness",
+   "description": "The axiom states \u2203 E, \u2200 x y, \u27e8x, Ty\u27e9 = E.scalarMeasure x y Set.univ. But scalarMeasure x y S := \u27e8x, (E.proj S).toClm y\u27e9 (SpectralMeasure.lean:188) and EVERY ProjectionValuedMeasure satisfies proj_univ : proj univ = OrthogonalProjection.id (SpectralMeasure.lean:176), whose toClm is ContinuousLinearMap.id (SpectralMeasure.lean:134-137). So regardless of which E the existential picks, the RHS is \u27e8x, y\u27e9, and the axiom asserts \u27e8x, Ty\u27e9 = \u27e8x, y\u27e9 \u2014 i.e. T = I \u2014 for EVERY bounded self-adjoint T. Instantiating H := \u2102 and T := \u27e80, by simp\u27e9 (the zero operator is BoundedSelfAdjoint, which is just a CLM + self_adjoint field, PVMBridge.lean:190-195) yields \u2200 x y : \u2102, 0 = \u27e8x, y\u27e9; at x = y = 1 this gives 0 = 1, so False is derivable. Every module importing PVMBridge (SpectralTheorem.lean via spectralPVM at line 268, StonesTheorem, Targets/RiemannHypothesis.lean) has an inconsistent axiom environment. The intended statement was the spectral integral \u27e8x,Ty\u27e9 = \u222b \u03bb d\u27e8x,E(\u03bb)y\u27e9 (the docstring even writes 'T = \u222b \u03bb dE(\u03bb)'), not the measure of univ. Not tracked: zero hits in .audit-db and docs/ for spectralPVM_exists_axiom; the file header claims integrity: 100, findings: 0.",
+   "evidence": "private axiom spectralPVM_exists_axiom (T : BoundedSelfAdjoint H) :\n    \u2203 (E : ProjectionValuedMeasure H),\n      \u2200 (x y : H), @inner \u2102 H _ x (T.toClm y) =\n        E.scalarMeasure x y (Set.univ)",
+   "proposed_solution": "Restate the axiom as the genuine spectral representation, e.g. a Represents-style predicate (\u27e8x,Ty\u27e9 = \u27e8x, (\u222b\u03bb dE)y\u27e9 via integralBounded/integralUnbounded id\u2102, as SpectralTheorem.lean:194 already does correctly) or moment identities over intervals \u2014 never scalarMeasure of univ. Then re-verify every downstream consumer of spectralPVM/bounded_spectral_theorem."
+  },
+  {
+   "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+   "line": 405,
+   "title": "bounded_spectral_theorem states a false identity (T = E(\u211d) = I) and its docstring claims the spectral integral",
+   "severity": "high",
+   "category": "honesty",
+   "description": "The public theorem named 'bounded_spectral_theorem' concludes \u2200 x y, \u27e8x,Ty\u27e9 = (spectralPVM T).scalarMeasure x y Set.univ, which by proj_univ unfolds to \u27e8x,Ty\u27e9 = \u27e8x,y\u27e9 \u2014 mathematically false for any T \u2260 I, and only 'provable' because the upstream axiom is inconsistent. The docstring claims '\u27e8x, Ty\u27e9 = \u222b \u03bb d\u27e8x, E(\u03bb)y\u27e9', which is NOT what the type says (no \u03bb-weighting; the measure of all of \u211d is the identity). Anything citing this theorem as 'the bounded spectral theorem' inherits a false statement under an honest-sounding name.",
+   "evidence": "theorem bounded_spectral_theorem (T : BoundedSelfAdjoint H) :\n    \u2200 (x y : H), @inner \u2102 H _ x (T.toClm y) =\n      (spectralPVM T).scalarMeasure x y (Set.univ) :=\n  (spectralPVM_exists T).choose_spec",
+   "proposed_solution": "Restate alongside the fixed axiom (finding 1) as a weighted spectral-integral identity; until then, rename/flag the current statement so it cannot be cited as the spectral theorem."
+  },
+  {
+   "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+   "line": 434,
+   "title": "OSHamiltonian_axiom has a trivially inhabitable type \u2014 the axiom carries zero mathematical content",
+   "severity": "high",
+   "category": "honesty",
+   "description": "The axiom's type is a bare function OSHilbertSpace rp \u2192 OSHilbertSpace rp, which is inhabited by `id` \u2014 no axiom is needed at all. The docstring claims it provides 'a Hamiltonian operator ... H \u2265 0 ... generator of Euclidean time translations', but the type carries no linearity, no self-adjointness, no positivity, no semigroup/generator property. Downstream, OSHamiltonian (line 437) reads as if the OS Hamiltonian exists while being indistinguishable from the identity function, and the axiom needlessly appears in #print axioms of every consumer. This is the bare-Prop vacuity gap (tracked in project memory as project_vacuous_axioms) in function-type form, which the barePropField linter does not catch.",
+   "evidence": "axiom OSHamiltonian_axiom (rp : ReflectionPositive) :\n    OSHilbertSpace rp \u2192 OSHilbertSpace rp",
+   "proposed_solution": "Replace with the project's opaque-Prop idiom: define a structure/Prop bundling the contraction-semigroup generator properties (linear, self-adjoint, H \u2265 0, U(t) = e^{-tH}) and axiomatize THAT, or discharge the function with `id` and add a named property axiom \u2014 making the actual debt visible."
+  }
+ ],
+ "lean-physics-MZ": [
+  {
+   "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+   "line": 1194,
+   "title": "massGap_implies_clustering_implies_recovery is definitional reflexivity dressed as a physics implication chain",
+   "severity": "high",
+   "category": "honesty",
+   "description": "The docstring claims this theorem 'chains the three implications' mass gap -> exponential clustering -> split property -> Petz recovery. But all three substantive hypotheses are unused (underscored: _hk : HKTheory, _hclust : ExponentialClustering m \u03b7, _hC : 0 < C), and the conclusion petzRecoveryBound m C r \u2264 C * Real.exp (-2*m*r) is definitionally x \u2264 x because petzRecoveryBound m C r is literally defined as C * Real.exp (-2*m*r) (line 1119-1120). The proof exposes this via `change` then closes with le_refl. The theorem is sorry-free, guarded by assert_no_sorry (line 1313), and counted as a genuine done proof, yet carries zero content. None of the four scanners flag it (verified absent from .conditional-form-report.json / .triage-report.json).",
+   "evidence": "change C * Real.exp (-2 * m * r) \u2264 C * Real.exp (-2 * m * r)\n  exact le_refl _",
+   "proposed_solution": "Either restate so the recovery bound is derived from the clustering hypothesis (e.g. conclude petzRecoveryBound \u0394 C r \u2264 C * (\u03b7 r)^2-style bound via clustering_squared_bound, actually consuming _hclust), or rename/demote to a definitional unfolding lemma (petzRecoveryBound_def) and strip the implication-chain docstring."
+  },
+  {
+   "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+   "line": 349,
+   "title": "uv_stability (Balaban's theorem) is closed sorry-free by a gaming witness \u2014 the exact 'forbidden vacuous close' LatticeLimit.lean refuses",
+   "severity": "high",
+   "category": "honesty",
+   "description": "The theorem named uv_stability ('Balaban's theorem') ignores its _bsp : BalabanStructuralPackage hypothesis entirely and discharges the existential by hand-building a fake coupling-halving BlockSpinTransformation (effectiveCoupling := fun h => h / 2) and a constant step sequence. The conclusion (\u2203 g\u2080 > 0, \u2200 g < g\u2080, \u2203 rg_steps with coupling_out < coupling_in) is gameable by arbitrary prover-chosen steps, and the proof games it. The sibling file LatticeLimit.lean (lines 184-194) explicitly rules: 'any existential over the gap-defining data is gameable... an honest proof of the gameable form would be the forbidden vacuous close' and preserves a sorry for the analogous statement. uv_stability does the forbidden close and is counted as a done proof. The long docstring discloses the missing chaining but still presents the close as 'the minimal non-vacuous content'.",
+   "evidence": "-- Pick g\u2080 = 1 as a trivial threshold\n  refine \u27e81, one_pos, fun g hg_pos _hg_lt => ?_\u27e9\n  ...\n      effectiveCoupling := fun h => h / 2",
+   "proposed_solution": "Apply the LatticeLimit.lean s573 ruling consistently: revert uv_stability to a documented sorry (or restate so rg_steps is a defined construction from the Wilson action / bsp data, with coupling chaining (rg_steps (k+1)).coupling_in = (rg_steps k).coupling_out in the type), rather than keeping a sorry-free vacuous close of a Millennium-adjacent named theorem."
+  },
+  {
+   "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+   "line": 305,
+   "title": "BalabanStructuralPackage fields are trivially-true Props \u2014 the 'conditional but honest' framing is vacuous",
+   "severity": "high",
+   "category": "honesty",
+   "description": "The structure docstring (lines 291-294) claims 'the theorem says IF these three Balaban ingredients hold, THEN UV stability follows. Each hypothesis represents ~100-150 pages of Balaban's analysis.' But the three fields are typed polymer_convergence : \u2203 a\u2080 : \u211d, 0 < a\u2080; oscillation_bound : \u2203 C c, 0 < C \u2227 0 < c; large_field_suppression : \u2203 c', 0 < c' \u2014 each is a trivially-true statement ('there exists a positive real') inhabitable by \u27e81, one_pos\u27e9, carrying none of the polymer/Cauchy-estimate/suppression content described in the field docstrings. The package is therefore trivially constructible and conditions nothing. This evades the barePropField linter (fields aren't literally True) and the closed-vacuity detectors (the structure is hypothesis-side).",
+   "evidence": "polymer_convergence : \u2203 (a\u2080 : \u211d), 0 < a\u2080",
+   "proposed_solution": "Use the project's established idiom: replace each field with an opaque Prop + named Mathlib-debt axiom (per feedback_true_placeholder_fix_pattern), or type the actual bounds (e.g. the polymer activity decay inequality referencing real lattice data), so 'conditional on the package' is a genuine condition."
+  },
+  {
+   "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+   "line": 1883,
+   "title": "Wightman_massGap_implies_OS_massGap: hypothesis-independent conclusion via trivialOSTheory, docstring claims it 'establishes the equivalence' of the two mass-gap concepts",
+   "severity": "high",
+   "category": "honesty",
+   "description": "The conclusion \u2203 os : OSTheory, os.hasMassGap \u0394 is witnessed by trivialOSTheory, which satisfies hasMassGap \u0394 for EVERY \u0394 > 0 with kernel K = 0 (the zero two-point function decays trivially). The Wightman theory _qft and its mass-gap hypothesis _hqft are unused, so the named implication has no content \u2014 the conclusion is a theorem of \u0394 > 0 alone. The body NOTE is honest about the stub, but the public docstring still claims 'Together with OS_massGap_implies_Wightman_massGap, this establishes the equivalence of the Euclidean and Minkowski mass gap concepts', and the trailing NOTE is stale ('Wightman_to_OS (also in this file, currently sorry'd)' \u2014 Wightman_to_OS is no longer sorry'd; it is the same trivialOSTheory stub at line 1951 and passes assert_no_sorry at line 1977). Downstream, WickRotation.lean consumes this as if it performed Wick rotation.",
+   "evidence": "\u27e8trivialOSTheory, trivialOSTheory_hasMassGap h\u0394\u27e9",
+   "proposed_solution": "Rewrite the docstring to state the existential is closed by a _qft-independent trivial witness and does NOT establish any equivalence; or restate the theorem to demand the OS theory be derived from _qft (the Wightman_to_OS bridge) and restore an honest sorry. Update the stale 'currently sorry'd' NOTE."
+  },
+  {
+   "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+   "line": 215,
+   "title": "wick_rotation_wightman_to_schwinger / massGap_equivalence: in-proof comments falsely state a Wick rotation is constructed; actual witness is the trivial empty-vacuum OS theory",
+   "severity": "high",
+   "category": "honesty",
+   "description": "The proof comment of wick_rotation_wightman_to_schwinger (lines 223-226) affirmatively asserts: 'This constructs an OS theory via Wick rotation (t \u2192 -i\u03c4) and transfers the spectral gap'. In fact the call Wightman_massGap_implies_OS_massGap returns trivialOSTheory \u2014 the zero-Schwinger-function theory unrelated to the input wightman; no rotation or transfer occurs and the conclusion is hypothesis-independent. massGap_equivalence (line 326) compounds this: its docstring sells 'mass gap equivalence between Wightman and OS formulations', but the forward half is the same trivial witness and the reverse half repackages the hypothesis tuple (qft', hgap'). Unlike Reconstruction.lean, this file contains no disclaimer \u2014 the comments misdescribe what the proof does, which is precisely the kind of overclaim the honest-count framework exists to prevent.",
+   "evidence": "-- Apply the Wightman \u2192 OS mass gap transfer theorem from Reconstruction.lean.\n  -- This constructs an OS theory via Wick rotation (t \u2192 -i\u03c4) and transfers\n  -- the spectral gap",
+   "proposed_solution": "Correct the in-proof comments and both docstrings to disclose the trivialOSTheory witness and the conditional-form reverse direction; or restate both theorems to require the produced OS theory be tied to the input Wightman theory (blocked on the genuine Wightman_to_OS construction, in which case an honest sorry is the right body)."
+  }
+ ],
+ "py-scripts-eo": [
+  {
+   "file": "scripts/freshness-watchdog.py",
+   "line": 238,
+   "title": "Activity-log archival can permanently lose data: same-day .bak overwrite and read-truncate race with live appenders",
+   "severity": "high",
+   "category": "robustness",
+   "description": "The 'archive' repair reads activity.log, writes the older lines to activity-YYYYMMDD.log.bak via write_text (which OVERWRITES any existing same-day archive), then rewrites the live log with only the last 2000 lines. If the repair fires twice in one day (plausible during a heavy 24h loop where the log regrows past the 10k/15k thresholds), the second run's write_text destroys the first archive's lines forever \u2014 they were already removed from the live log. Additionally, daemons (emit.sh --stats limits line every ~60s) append to activity.log concurrently; any line appended between read_text() and write_text() is silently dropped. activity.log is documented as the single source of truth for budget-guard pacing.",
+   "evidence": "archive_path = PROJECT_ROOT / 'JOURNAL' / f'activity-{datetime.now().strftime(\"%Y%m%d\")}.log.bak' ... archive_path.write_text('\\n'.join(archive_lines) + '\\n'); log_path.write_text('\\n'.join(keep_lines) + '\\n')",
+   "proposed_solution": "Open the .bak in append mode (or add an HHMMSS component to the archive filename), and rewrite the live log atomically: write keep_lines to a temp file, re-read and append any lines added since the initial read (or take an flock on the log), then os.replace."
+  }
+ ],
+ "py-scripts-pz": [
+  {
+   "file": "scripts/register-axiom-discharged.py",
+   "line": 213,
+   "title": "Recomputes .sorry-db stats with wrong semantics, corrupting the honest-count headline",
+   "severity": "high",
+   "category": "honesty",
+   "description": "The canonical stats semantics (sorry-scan.sh:631-633 and update-sorry.py recount_stats) are stats.total = number of OPEN entries (currently 16) and stats.done = GENUINE done excluding vacuous (currently 814). When register-axiom-discharged.py registers >=1 entry it overwrites stats.total with len(sorrys) (ALL 831+ entries, open+done) and stats.done with a count that includes vacuous-flagged entries. The briefing composer reads .sorry-db['stats'] directly as source of truth (memory: project_briefing_self_sufficiency), so any briefing or dashboard sync composed between this script and the next full rescan reports ~831 'open' instead of ~16 and a done count inflated by the vacuous entries \u2014 exactly the headline numbers the honesty framework exists to keep accurate.",
+   "evidence": "stats = db.setdefault(\"stats\", {})\n    stats[\"total\"] = len(sorrys)\n    stats[\"done\"] = sum(1 for s in sorrys if s.get(\"status\") == \"done\")",
+   "proposed_solution": "Replicate update-sorry.py's recount_stats() semantics (total = entries with status not in ('done','vacuous'); done = status=='done' and not entry.get('vacuous'); also vacuous/ready/blocked/stuck/in_progress), or import/share a single recount helper so the two writers cannot drift."
+  },
+  {
+   "file": "scripts/tautology-audit.py",
+   "line": 61,
+   "title": "DECL_RE misses private/protected and same-line-attributed theorems \u2014 ~840 declarations invisible to the tautology audit",
+   "severity": "high",
+   "category": "correctness",
+   "description": "DECL_RE only matches an optional 'noncomputable' before theorem/lemma. The repo has 706 lines matching '^\\s*(private|protected)\\s+(theorem|lemma)' and 134 '@[...] theorem/lemma' same-line declarations; none are scanned. Verified synthetically: 'private theorem hidden_taut (h : P) : P := by exact h' and '@[simp] theorem attr_taut (h : P) : P' are NOT flagged while the identical unmodified theorem is. This is a silent false-negative class in a build-gated honesty detector (the 16th integrity dimension) \u2014 a tautological proof can hide behind a 'private' modifier. The same regex also gates extract_proof_body's stop condition, so proof bodies can bleed across skipped declarations.",
+   "evidence": "DECL_RE = re.compile(\n    r\"^\\s*(noncomputable\\s+)?(theorem|lemma)\\s+(\\S+)\"\n)",
+   "proposed_solution": "Extend to r\"^\\s*(?:@\\[[^\\]]*\\]\\s*)*(?:private\\s+|protected\\s+)?(?:noncomputable\\s+)?(theorem|lemma)\\s+(\\S+)\" (the pattern signature-registry.py:100 already uses), and add private/attributed fixtures to tests/honesty-fraud-corpus so test-honesty-detectors.py catches the regression class."
+  }
+ ],
+ "shell-scripts": [
+  {
+   "file": "scripts/session-loop.sh",
+   "line": 498,
+   "title": "Autonomous loop ignores end-session.sh exit code \u2014 effort-audit and integrity gates silently bypassed",
+   "severity": "high",
+   "category": "honesty",
+   "description": "session-loop.sh runs under `set -uo pipefail` (no -e) and invokes end-session.sh as a bare command without checking its status, in both the resume (line 498) and end (line 619) branches. end-session.sh deliberately exits 1 to BLOCK the close-out (effort-audit failure at its line 578, core PHASE_FAILURES at line 1448), but the loop barrels on: it runs loop_publish (push+deploy), starts the next session, and writes loop state. The gates designed to stop a dishonest/incomplete close-out are therefore only enforceable in manual `make end`, never in the autonomous path where they matter most.",
+   "evidence": "bash scripts/end-session.sh --warm \"$MSG\"\n\n        # s615 directive: always commit + push + deploy after a session\n        # iteration. end-session.sh committed; loop_publish pushes the",
+   "proposed_solution": "Capture the exit code: `if ! bash scripts/end-session.sh --warm \"$MSG\"; then log_stop_reason end_failed ...; exit 1; fi` (or at minimum skip loop_publish + the warm start and surface a loud stop_reason when end-session returns non-zero)."
+  },
+  {
+   "file": "scripts/superend-session.sh",
+   "line": 189,
+   "title": "superend-session.sh exits 0 even when the Phase 0 build gate fails",
+   "severity": "high",
+   "category": "robustness",
+   "description": "Phase 0 is documented as a hard gate ('lake build MUST pass before anything else'). On failure it sets SKIP_REMAINING=true, prints 'BUILD FAILED \u2014 aborting superend', skips all phases, prints the checklist \u2014 and then the script simply ends; the only `exit 1` in the file is the branch check at line 76. The process exit status is that of the final `echo` (0), so `make superend`, the loop, or any automation sees success while nothing was committed, pushed, or deployed. Same for any FAIL_COUNT > 0 in the checklist.",
+   "evidence": "echo \"  !! BUILD FAILED after $((MAX_RETRIES+1)) attempts \u2014 aborting superend\"",
+   "proposed_solution": "After printing the Phase I checklist, end with `if [ \"$SKIP_REMAINING\" = true ] || [ \"$FAIL_COUNT\" -gt 0 ]; then exit 1; fi` (mirroring end-session.sh's PHASE_FAILURES exit at its line 1447)."
+  },
+  {
+   "file": "scripts/end-session.sh",
+   "line": 1300,
+   "title": "make end fabricates BUILD_STATUS=clean for the dashboard and CLAUDE.md without running or verifying any build",
+   "severity": "high",
+   "category": "honesty",
+   "description": "end-session.sh never invokes lake-build.sh or inspects .last-build-output/.build-clean-stamp, yet it hardcodes BUILD_STATUS=clean both for update-claude-context.sh (line 643, which writes 'Build completed successfully' into CLAUDE.md's Current Project State) and for push-dashboard.sh (line 1300, which publishes build_status:'clean' to the live dashboard via the /api/sync payload, push-dashboard.sh line 794). A session that ends with a broken build still publishes a clean build banner to both honesty-critical surfaces. superend has a real build gate; the far-more-frequently-used `make end` asserts the status unconditionally.",
+   "evidence": "SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>&1  # SKIP_BRIDGE: already bridged in Phase A",
+   "proposed_solution": "Derive the status instead of asserting it: check `check_lean_changes .build-clean-stamp` (already in _session-lib.sh) and pass BUILD_STATUS=clean only when the stamp is fresh relative to all .lean files; otherwise pass unknown/stale and let the dashboard show that honestly."
+  },
+  {
+   "file": "scripts/end-session.sh",
+   "line": 153,
+   "title": "Core Phase A failure tracking is defeated by `|| true` inside the parallel subshells",
+   "severity": "high",
+   "category": "correctness",
+   "description": "The header (lines 38-39) promises 'Core integrity steps (1-5) track failures via PHASE_FAILURES ... script exits 1'. But the sorry-scan subshell swallows the scanner's failure with `|| true`; the subshell's exit status then comes from the follow-up python that reads the OLD .sorry-db, which succeeds. So `wait $PID_SORRY` (line 292) returns 0, the 'WARN: sorry scan failed' branch and the PHASE_FAILURES increment can essentially never fire for an actual scan failure, and a stale sorry database is silently committed, pushed, and synced to the dashboard with exit 0. The vacuous-check subshell (lines 182-186) has the same structure.",
+   "evidence": "    bash scripts/sorry-scan.sh 2>\"$TMPDIR_END/sorry-scan-errors\" || true",
+   "proposed_solution": "Propagate the scanner's status out of the subshell: write a sentinel (e.g. `bash scripts/sorry-scan.sh 2>... || echo FAILED > \"$TMPDIR_END/sorry-scan-failed\"`) and have the wait block count PHASE_FAILURES when the sentinel exists, or drop `|| true` and let the subshell exit non-zero."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "physics-11",
+ "section": "Physics",
+ "terms": [
+  {
+   "slug": "impossibility-triangle",
+   "heading": "Constructor impossibility triangle",
+   "definition": "This is the Triangle pattern applied in constructor theory, where laws are stated as which tasks are possible versus impossible. The PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean file wraps an existing inductive type FundamentalImpossibility (cases noCloning, noSignaling, massGap) as a three-sided structure, with a canonical instance and a structural-unity theorem witnessing all three as values of the same type. Verified status: the file is sorry-free and axiom-free \u2014 every theorem closes by rfl, decide, or case analysis on the enum. See also mass gap.",
+   "prior": "Intuitively, three famous laws of physics all say the same kind of thing \u2014 \"a certain task can never be done.\" You can't copy an unknown quantum state (no-cloning), you can't send a signal faster than light (no-signaling), and you can't excite a Yang-Mills field with arbitrarily little energy (the mass gap). Lined up, they form one shape: three impossibilities, one triangle."
+  },
+  {
+   "slug": "aware-sun",
+   "heading": "The Aware Sun (capacity vs organization)",
+   "definition": "The module PhysProof/Foundations/Awareness/Sun.lean applies the four-condition predicate to the Sun (effective temperature $T_{\\text{eff}} = 5772$ K, IAU 2015). The thermodynamic-grounding condition A2 holds genuinely \u2014 the Sun's Landauer/Bekenstein capacity exceeds the biosphere by 19\u201344 orders of magnitude \u2014 but the Sun fails A3 (its honest-classifier never returns a genuine verdict), so it fails to be aware (sun_not_isAware, a genuine theorem). Verified status: the genuine theorems are assert_no_sorry + assert_pure_kernel guarded, and the file declares zero axioms; the deeper questions of whether any intrinsic A1/A3/A4 could exist for the Sun are recorded as three permanent honest-gap sorrys (tagged DO NOT DISCHARGE \u2014 the sorry is the content of the admission). The paper takes no position that the Sun is conscious. See Margolus-Levitin / Lloyd bound and the ultimate laptop.",
+   "prior": "Intuitively, the Sun has stupendous raw \"compute capacity\" \u2014 by the thermodynamic bounds, its ability to process information dwarfs the entire Earth biosphere by tens of orders of magnitude. Yet the Sun is not aware. The lesson: awareness is gated by organization, not by raw stellar physics. Horsepower is not the bottleneck; structure is."
+  },
+  {
+   "slug": "margolus-levitin",
+   "heading": "Margolus-Levitin / Lloyd bound",
+   "definition": "The Margolus-Levitin theorem (1998) bounds the orthogonalization time $\\tau$ of a quantum evolution by $E\\cdot\\tau \\ge \\pi\\hbar/2$; Lloyd (2000) recast this as an operations-per-second ceiling, the source of the dimensionless coefficient $2/\\pi$. PhysProof's PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean assembles the operational ceilings (the ultimate laptop and black-hole-computer instances) on top of this coefficient; verified status: that file is sorry-free and declares no axioms of its own, taking $2/\\pi$ as an input. The structural inequality itself lives in MargolusLevitin.lean, where it rests on the named principled axiom margolus_levitin_action_lower_bound_axiom (a precise Mathlib gap: Stone's theorem + spectral calculus for unbounded Hamiltonians, declared in Axioms/MathLibDebt.lean). Related: quantum speed limit, the Aware Sun, Landauer's principle.",
+   "prior": "Intuitively, there is a speed limit on computation set not by heat or wiring but by energy itself: a quantum system with average energy $E$ can flip from one state to a perfectly distinguishable one at most a bounded number of times per second. More energy buys more operations \u2014 but only up to the physics-imposed ceiling."
+  },
+  {
+   "slug": "gaussian-measure",
+   "heading": "Gaussian measure / generating functional",
+   "definition": "Formally a Gaussian measure $\\mu$ on a real Hilbert space $H$ is fixed by a mean $m$ and a positive self-adjoint covariance $C$, with characteristic functional $\\hat\\mu(\\xi) = \\exp\\!\\big(i\\langle \\xi, m\\rangle - \\tfrac12\\langle \\xi, C\\xi\\rangle\\big)$; for a free field $C = (-\\Delta + m^2)^{-1}$. The module PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean formalizes this and the Cameron-Martin theorem (which translations preserve absolute continuity). Verified status: the file has zero sorry proof-terms \u2014 every theorem carries a real proof, including GaussianCharFunctionHolds.placeholder_unconditional, a genuine finite-dimensional witness (s347). The single open ingredient, the measure-level identity $\\mu(\\cdot + Ck) = \\mu.\\text{withDensity}(\\rho_k)$, is isolated as one named private axiom cameron_martin_withDensity_axiom. Connects to Wick rotation, reflection positivity, and th",
+   "prior": "Intuitively, picture a bell curve \u2014 but spread over an infinite-dimensional space of functions instead of the real line. Its \"width\" in every direction is set by a covariance operator. The free (non-interacting) quantum field theory, written as a Euclidean path integral, literally is one of these infinite-dimensional bell curves."
+  },
+  {
+   "slug": "bravais-lattice",
+   "heading": "Bravais / reciprocal lattice / Brillouin zone",
+   "definition": "For lattice vectors $\\mathbf{a}_i$, the reciprocal basis $\\mathbf{b}_i$ is defined by the duality $\\langle \\mathbf{b}_i, \\mathbf{a}_j\\rangle = 2\\pi\\,\\delta_{ij}$. The module PhysProof/Physics/CondensedMatter/CrystalLattice.lean defines the lattice, reciprocal basis, and Brillouin zone. Verified status: the file is sorry-free \u2014 the duality spec BravaisLattice.reciprocalBasis_dual was proved in session 649 (via a linear-independence-to-matrix-invertibility bridge and a PiLp inner-product expansion) and all four declarations carry assert_no_sorry guards. Underpins Bloch's theorem, tight-binding models, the band gap, and the Laplacian.",
+   "prior": "Intuitively, a crystal is a pattern that repeats forever on a regular grid. That grid is the Bravais lattice. Switching to momentum space gives a second, \"dual\" grid \u2014 the reciprocal lattice \u2014 and the smallest repeating cell of that momentum-space grid is the Brillouin zone, the natural home for an electron's wavevector $k$."
+  }
+ ]
+}

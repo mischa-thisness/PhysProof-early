@@ -1,0 +1,36 @@
+{
+ "id": "physics-inform-3",
+ "section": "Physics & information theory (extended)",
+ "terms": [
+  {
+   "slug": "born-rule",
+   "heading": "Born rule",
+   "definition": "The quantum measurement postulate p = |\u03c8|\u00b2: outcome probabilities are squared amplitudes. Usually assumed; PhysProof derives it two ways \u2014 from algorithmic probability and from Zurek's envariance (a symmetry of entangled states) \u2014 connecting probability to information rather than positing it.",
+   "prior": "Intuitively, the Born rule is the bridge from the wavefunction to what you actually see: the chance of a measurement outcome is the square of that outcome's amplitude. Most courses just assume it; PhysProof instead tries to derive it from deeper information-theoretic principles."
+  },
+  {
+   "slug": "bell-theorem",
+   "heading": "Bell's theorem / Tsirelson bound",
+   "definition": "No local-hidden-variable model can reproduce quantum correlations: any such model obeys the CHSH bound S \u2264 2, while quantum mechanics reaches S = 2\u221a2 (the Tsirelson bound). Proved sorry-free in PhysProof. It is load-bearing for it from bit: Wheeler's \"bit\" is a measurement outcome created by measurement, not a pre-existing hidden value \u2014 ruling out the Zuse-cellular-automaton misreading.",
+   "prior": "Intuitively, Bell's theorem rules out the comforting idea that entangled particles secretly carried their answers all along: no theory of pre-set \"hidden\" values can match the correlations quantum mechanics predicts and experiments confirm. The bit really is created at measurement, not merely revealed."
+  },
+  {
+   "slug": "pregeometry",
+   "heading": "pregeometry",
+   "definition": "Wheeler's program in which spacetime geometry itself is emergent from a more primitive, pre-metric structure (bits, relations, networks) \u2014 \"law without law.\" PhysProof formalizes several substrates: causal sets, Regge calculus, spin networks, and tensor networks, each with a continuum-limit statement.",
+   "prior": "Intuitively, pregeometry asks what spacetime is made of: rather than taking smooth geometry as given, it tries to grow distance and curvature out of a more primitive substrate of bits, relations, or networks \u2014 Wheeler's slogan \"law without law.\""
+  },
+  {
+   "slug": "causal-set",
+   "heading": "causal set",
+   "definition": "A model of spacetime as a locally-finite partial order: the only data is which events causally precede which, and each causal relation is one bit. Continuous Lorentzian geometry is recovered via a faithful (sprinkling) embedding. Formalized in Lean using Mathlib's LocallyFiniteOrder \u2014 a project first.",
+   "prior": "Intuitively, a causal set strips spacetime down to a bare network of \"which event could have caused which,\" with each cause-and-effect link counting as a single bit. Smooth, continuous spacetime is then recovered by sprinkling points densely into that order."
+  },
+  {
+   "slug": "regge",
+   "heading": "Regge calculus",
+   "definition": "Discrete general relativity on a simplicial complex: curvature is concentrated as a \"deficit angle\" at each hinge, and the Regge action converges to the Einstein-Hilbert action as the triangulation is refined. The discrete-geometry leg of the pregeometry program.",
+   "prior": "Intuitively, Regge calculus does for curved spacetime what a geodesic dome does for a sphere: approximate it with flat triangular pieces and concentrate all the curvature into the sharp angles where pieces meet. Refine the mesh and you recover smooth Einstein gravity."
+  }
+ ]
+}

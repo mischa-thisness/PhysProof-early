@@ -1,0 +1,36 @@
+{
+ "id": "physics-inform-8",
+ "section": "Physics & information theory (extended)",
+ "terms": [
+  {
+   "slug": "intertwiner",
+   "heading": "intertwiner",
+   "definition": "Formally it is an SU(2)-invariant tensor in the space of intertwining maps among the representations on a node's incident edges, $\\mathrm{Inv}\\!\\left(\\bigotimes_e V_{j_e}\\right)$; the LQG volume operator acts on these intertwiner spaces. In PhysProof intertwiners appear as fields of the SpinNetwork and Spinfoam structures in PhysProof/Foundations/Pregeometry/SpinNetwork.lean and SpinfoamModel.lean, but the volume-operator result acting on them (VolumeOperatorSelfAdjointHolds.placeholder) is declared as a *.placeholder axiom, not proved. Closely tied to spinfoam models and the Barbero-Immirzi parameter.",
+   "prior": "Intuitively, an intertwiner is the quantum of volume living at a node of a spin network \u2014 the rule for how the edge-spins that meet there fuse together without picking out any preferred direction in space."
+  },
+  {
+   "slug": "lqg-area-gap",
+   "heading": "area gap (LQG minimum area)",
+   "definition": "The area operator has eigenvalues $A = 8\\pi \\gamma \\ell_P^2 \\sum_e \\sqrt{j_e(j_e+1)}$ (with Barbero-Immirzi parameter $\\gamma$); the gap is the $j = \\tfrac12$ value $8\\pi\\gamma\\ell_P^2\\sqrt{3}/2$. In PhysProof/Foundations/Pregeometry/SpinNetwork.lean the gap is genuinely proved \u2014 area_gap_eq (the gap equals the single-edge eigenvalue), area_gap_pos (positivity), and areaSpectrum_discrete (the gap lower-bounds every nonempty eigenvalue) are theorems, verified by assert_no_sorry, not *.placeholder axioms. It is a Pregeometric Triangle vertex and a discrete cousin of the operator spectral gap; related to the LQC bounce.",
+   "prior": "Intuitively, in loop quantum gravity area cannot be arbitrarily small: there is a smallest nonzero patch of surface, set by a single spin-$\\tfrac12$ edge of a spin network. Space comes in grains of roughly one Planck area."
+  },
+  {
+   "slug": "spinfoam",
+   "heading": "spinfoam model",
+   "definition": "A spinfoam is a 2-complex whose faces carry spins and whose edges carry intertwiners; the EPRL (and earlier Barrett-Crane) vertex amplitudes define the weight, and the boundary of a foam is a spin network. PhysProof/Foundations/Pregeometry/SpinfoamModel.lean defines the TwoComplex and Spinfoam structures, but all physical results are declared as *.placeholder axioms \u2014 SpinfoamBoundaryHolds, BarrettCraneAmplitudeHolds, EPRLAmplitudeHolds, SpinfoamReggeLimitHolds, SpinfoamPartitionFunctionHolds, SpinfoamCosmologicalConstantHolds, and SpinfoamCompositionHolds (each a .placeholder) \u2014 not proved. Part of pregeometry; depends on the Barbero-Immirzi parameter.",
+   "prior": "Intuitively, if a spin network is a still photograph of quantum space, a spinfoam is the movie: a 2-dimensional complex of spin-labeled faces tracing how the network evolves. Summing over all such foams, weighted by an amplitude, is the path integral for quantum gravity."
+  },
+  {
+   "slug": "lqc-bounce",
+   "heading": "loop quantum cosmology bounce",
+   "definition": "In the effective LQC dynamics the Friedmann equation picks up a correction $H^2 \\propto \\rho\\,(1 - \\rho/\\rho_c)$ with a critical density $\\rho_c$ of order the Planck density; $H = 0$ at $\\rho = \\rho_c$ is the bounce. In PhysProof the LQC bounce enters as a vertex of the Pregeometric Triangle in PhysProof/Foundations/Pregeometry/Triangle.lean (verified: no sorrys, no axiom declarations), where it is a referenced Validation Measurement wired into the structural Triangle, not a dynamical theorem. Related to pregeometry and the Barbero-Immirzi parameter.",
+   "prior": "Intuitively, loop quantum cosmology replaces the Big Bang with a Big Bounce: as a collapsing universe approaches maximum density, the discreteness of area (the area gap) turns gravity effectively repulsive, so instead of hitting a singularity the universe rebounds and re-expands."
+  },
+  {
+   "slug": "deficit-angle",
+   "heading": "deficit angle",
+   "definition": "In Regge calculus the curvature lives entirely on codimension-2 hinges as the deficit angle $\\varepsilon_h = 2\\pi - \\sum \\theta$ (in the interior; $\\pi - \\sum\\theta$ on a boundary), and the Regge action is $\\sum_h A_h \\varepsilon_h$. In PhysProof/Foundations/Pregeometry/ReggeCalculus.lean the deficitAngle is a genuine definition ($2\\pi$ minus the sum of dihedral angles), the hinge area $A_h$ is built from the Cayley-Menger determinant, and the flat-mesh-zero ($\\varepsilon = 0$ iff angles sum to $2\\pi$) and action-additivity results are proved theorems; the deep convergence claims CheegerMullerSchraderHolds.placeholder and ReggeParallelsWilsonHolds.placeholder are declared as *.placeholder axioms, not proved. Related to CDT and pregeometry.",
+   "prior": "Intuitively, fan the triangles (or higher simplices) around a hinge and add up their corner angles; if they fall short of a full turn, the leftover gap means the surface cannot lie flat \u2014 that missing angle is the curvature, concentrated at the hinge."
+  }
+ ]
+}

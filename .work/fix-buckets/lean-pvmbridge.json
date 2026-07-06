@@ -1,0 +1,26 @@
+[
+ {
+  "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+  "line": 374,
+  "title": "spectralPVM_exists_axiom is logically inconsistent (asserts T = I for every bounded self-adjoint T)",
+  "severity": "critical",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The axiom states ∃ E, ∀ x y, ⟨x, Ty⟩ = E.scalarMeasure x y Set.univ. But scalarMeasure x y S := ⟨x, (E.proj S).toClm y⟩ (SpectralMeasure.lean:188) and EVERY ProjectionValuedMeasure satisfies proj_univ : proj univ = OrthogonalProjection.id (SpectralMeasure.lean:176), whose toClm is ContinuousLinearMap.id (SpectralMeasure.lean:134-137). So regardless of which E the existential picks, the RHS is ⟨x, y⟩, and the axiom asserts ⟨x, Ty⟩ = ⟨x, y⟩ — i.e. T = I — for EVERY bounded self-adjoint T. Instantiating H := ℂ and T := ⟨0, by simp⟩ (the zero operator is BoundedSelfAdjoint, which is just a CLM + self_adjoint field, PVMBridge.lean:190-195) yields ∀ x y : ℂ, 0 = ⟨x, y⟩; at x = y = 1 this gives 0 = 1, so False is derivable. Every module importing PVMBridge (SpectralTheorem.lean via spectralPVM at line 268, StonesTheorem, Targets/RiemannHypothesis.lean) has an inconsistent axiom environment. The intended statement was the spectral integral ⟨x,Ty⟩ = ∫ λ d⟨x,E(λ)y⟩ (the docstring even writes 'T = ∫ λ dE(λ)'), not the measure of univ. Not tracked: zero hits in .audit-db and docs/ for spectralPVM_exists_axiom; the file header claims integrity: 100, findings: 0.",
+  "evidence": "private axiom spectralPVM_exists_axiom (T : BoundedSelfAdjoint H) :\n    ∃ (E : ProjectionValuedMeasure H),\n      ∀ (x y : H), @inner ℂ H _ x (T.toClm y) =\n        E.scalarMeasure x y (Set.univ)",
+  "proposed_solution": "Restate the axiom as the genuine spectral representation, e.g. a Represents-style predicate (⟨x,Ty⟩ = ⟨x, (∫λ dE)y⟩ via integralBounded/integralUnbounded idℂ, as SpectralTheorem.lean:194 already does correctly) or moment identities over intervals — never scalarMeasure of univ. Then re-verify every downstream consumer of spectralPVM/bounded_spectral_theorem.",
+  "verifier_note": "Verified from source: scalarMeasure (SpectralMeasure.lean:188) + mandatory proj_univ field (line 176) + OrthogonalProjection.id.toClm = CLM.id (lines 134-137) force the RHS to ⟨x,y⟩ for ANY E, so the axiom asserts T = I for every BoundedSelfAdjoint T; instantiating H := ℂ, T := ⟨0, by simp⟩ yields 0 = ⟨1,1⟩ = 1, so False is derivable — genuinely inconsistent, exploitable downstream via the public bounded_spectral_theorem despite the axiom being private, untracked in .axiom-stratification.json/.sorry-db/docs (file-confidence audit even rated it 'principled'), and not the Mathlib-debt idiom since that idiom requires a true statement."
+ },
+ {
+  "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+  "line": 405,
+  "title": "bounded_spectral_theorem states a false identity (T = E(ℝ) = I) and its docstring claims the spectral integral",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The public theorem named 'bounded_spectral_theorem' concludes ∀ x y, ⟨x,Ty⟩ = (spectralPVM T).scalarMeasure x y Set.univ, which by proj_univ unfolds to ⟨x,Ty⟩ = ⟨x,y⟩ — mathematically false for any T ≠ I, and only 'provable' because the upstream axiom is inconsistent. The docstring claims '⟨x, Ty⟩ = ∫ λ d⟨x, E(λ)y⟩', which is NOT what the type says (no λ-weighting; the measure of all of ℝ is the identity). Anything citing this theorem as 'the bounded spectral theorem' inherits a false statement under an honest-sounding name.",
+  "evidence": "theorem bounded_spectral_theorem (T : BoundedSelfAdjoint H) :\n    ∀ (x y : H), @inner ℂ H _ x (T.toClm y) =\n      (spectralPVM T).scalarMeasure x y (Set.univ) :=\n  (spectralPVM_exists T).choose_spec",
+  "proposed_solution": "Restate alongside the fixed axiom (finding 1) as a weighted spectral-integral identity; until then, rename/flag the current statement so it cannot be cited as the spectral theorem.",
+  "verifier_note": "Confirmed at PVMBridge.lean:401-408: the public theorem's type asserts ⟨x,Ty⟩ = scalarMeasure x y univ, which unfolds (via proj_univ) to ⟨x,y⟩ — false for any T ≠ I and 'proved' only by choose_spec on the inconsistent axiom — while the docstring claims the λ-weighted spectral integral ∫ λ d⟨x,E(λ)y⟩ that the type does not state; a false public statement under the honest name 'bounded_spectral_theorem'."
+ }
+]

@@ -1,0 +1,36 @@
+{
+ "id": "information-co-5",
+ "section": "Information & computation",
+ "terms": [
+  {
+   "slug": "solomonoff-prior",
+   "heading": "Solomonoff prior (universal a priori probability)",
+   "definition": "Formally $M(x) = \\sum_{p : U(p) = x} 2^{-|p|}$, summed over the programs of a prefix-free universal machine (the Kraft inequality keeps the sum $\\le 1$). In PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean, solomonoffPrior is a noncomputable def; solomonoffPrior_nonneg and the dominance theorem solomonoff_dominance both carry assert_no_sorry guards (verified). One honest structural note: dominance is proved from a ComputableMeasure.dominated_by_prior field \u2014 the hard computability content (that $M$ majorizes every computable measure up to a constant) is taken as a premise of the ComputableMeasure structure rather than derived, so read it as a faithful but premise-carrying result. It is one of PhysProof's two routes to the Born rule and the formal heart of AIXI; see also Solomonoff induction.",
+   "prior": "Intuitively, the Solomonoff prior makes an outcome likely to the exact extent that many short programs produce it. It is Occam's razor turned into a probability distribution: simpler explanations (shorter programs) get more weight, and an outcome reachable by lots of small programs is judged more probable than one needing a long contrived program."
+  },
+  {
+   "slug": "aixi",
+   "heading": "AIXI / universal artificial intelligence",
+   "definition": "Marcus Hutter's AIXI (2005) combines sequential decision theory with Solomonoff's universal prior over environments. The catch is fatal in practice: because the Solomonoff prior is uncomputable (it ranges over all programs, hitting the halting problem), AIXI itself is uncomputable \u2014 it is a definition of optimality, not a runnable algorithm. PhysProof does not formalize AIXI; it formalizes the prior underneath it (solomonoffPrior and solomonoff_dominance, see Solomonoff prior) and treats AIXI as the conceptual limit those pieces point toward, linking Kolmogorov complexity to agency.",
+   "prior": "Intuitively, AIXI is the theoretical \"perfect\" agent: at every step it considers every computable hypothesis about how its world works, weights each by the Solomonoff prior (short programs favored), and acts to maximize expected reward. It is the formal ideal behind the slogan that compression is intelligence \u2014 to predict well you must compress well."
+  },
+  {
+   "slug": "bf-gap-detector",
+   "heading": "Brainfuck gap detector",
+   "definition": "It is the concrete witness for $K(\\mathtt{hasGap}) \\le 95$ (its AST length) and one half of the it-from-bit capstone. The undecidability side lives in PhysProof/Targets/SpectralGapUndecidability.lean. Honest status (verified by grep): the file currently has no bare sorry tokens (an older file-header docstring still says four \u2014 it is stale), but the headline results gap_detector_correct_but_not_universal and spectral_gap_undecidable are conditional-form theorems whose unconditional use rests on three cubitt_perez_wolf_encoding axioms (the encoding / computability / halting family). So do NOT read this as a from-scratch formalization of Cubitt\u2013Perez-Garcia\u2013Wolf; it is an honest reduction onto Mathlib's halting problem, parameterized by those axioms. See gap undecidability and information medium.",
+   "prior": "Intuitively, the gap detector is a tiny Brainfuck program that, handed a finite energy spectrum, decides whether it has a spectral gap \u2014 outputting one byte for yes. The point of building it so small is the contrast: this finite decision is trivially computable, yet the general lattice version provably is not, so the program cannot be extended to all Hamiltonians."
+  },
+  {
+   "slug": "fuel-bounded-execution",
+   "heading": "fuel-bounded execution",
+   "definition": "The interpreter becomes a total computable function $\\mathtt{run} : \\mathrm{Prog} \\to \\mathrm{State} \\to \\mathbb{N} \\to \\mathrm{Option}\\,\\mathrm{State}$, returning some s' if it finishes inside the budget and none if fuel runs out. In PhysProof, bfRun in PhysProof/Foundations/ItFromBit/Interpreter.lean is the Brainfuck version and rmRun in PhysProof/Foundations/ItFromBit/RegisterMachine.lean the register-machine version, both total computable defs (verified: no sorry in either file). The soundness link bfRun_agrees_with_step proves that a successful fuel-bounded run corresponds to a genuine derivation in the inductive BFMultiStep relation \u2014 the fuel interpreter computes exactly what the small-step semantics specifies. This is the executable backbone of it from bit.",
+   "prior": "Intuitively, \"fuel\" is a step budget you hand an interpreter: run for at most $N$ steps, then stop. It dodges the halting problem \u2014 instead of asking the undecidable \"does this program halt?\", you ask the perfectly decidable \"does it halt within $N$ steps?\", which a total Lean function can always answer."
+  },
+  {
+   "slug": "spectral-gap-undecidability",
+   "heading": "halting problem / spectral-gap undecidability",
+   "definition": "The halting problem (Turing 1936) \u2014 no algorithm decides, for arbitrary program and input, whether the program halts \u2014 is the prototype undecidable question; the CPGW reduction transplants it into physics. In PhysProof the contrast is explicit but asymmetric in formalization: PhysProof/Foundations/ItFromBit/ItFromBit.lean proves only the finite, decidable case \u2014 the capstone it_from_bit (carries assert_no_sorry, verified). The CPGW undecidability of the general case (arXiv:1502.04573) is citation-only: referenced in docstrings as the deep counterpoint, NOT formalized here. The nearest formal handle on the hard side is in SpectralGapUndecidability.lean, where it is parameterized by the CPGW encoding axioms rather than proved from scratch. See it from bit and computability / decidability.",
+   "prior": "Intuitively, deciding whether a finite spectrum has a gap is easy \u2014 you just compare the lowest energies. But Cubitt, Perez-Garcia and Wolf (2015) showed you can encode the halting problem into a family of infinite-lattice Hamiltonians, so asking whether the general thermodynamic-limit gap exists is as undecidable as asking whether an arbitrary program halts."
+  }
+ ]
+}

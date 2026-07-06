@@ -1,0 +1,36 @@
+{
+ "id": "physics-13",
+ "section": "Physics",
+ "terms": [
+  {
+   "slug": "pati-salam",
+   "heading": "Pati-Salam model",
+   "definition": "The gauge group is $SU(4)_c \\times SU(2)_L \\times SU(2)_R$, of dimension $15 + 3 + 3 = 21$. The module PhysProof/Physics/GUT/PatiSalam.lean builds the group as a product type with the Standard-Model embedding (kernel $\\mathbb{Z}_3$) and the fermion count $4\\cdot 2 + 4\\cdot 2 = 16$. Verified status: the file has no sorry token in code (only the \"Sorry regression guards\" comment), with embedding lemmas assert_no_sorry-guarded; the $Spin(10)$-isomorphism statement is carried by one named axiom PatiSalamSpinIsomorphismHolds.placeholder (the honest Lean idiom for \"stated, not yet constructed in-house\"). Sits between $SU(5)$ and $Spin(10)$ in the grand-unification stack.",
+   "prior": "Intuitively, the Pati-Salam model (1974) makes two bold moves: treat the lepton as simply a fourth \"color\" of quark, and restore the left-right symmetry the Standard Model breaks. It's a natural halfway house between the Standard Model and the full $Spin(10)$ unification."
+  },
+  {
+   "slug": "fermion-generation",
+   "heading": "Fermion generation",
+   "definition": "In $Spin(10)$ grand unification, one generation fits exactly into a single 16-dimensional spinor representation \u2014 including a right-handed neutrino $\\nu_R$ as the extra slot, which makes neutrino masses natural. The module PhysProof/Physics/GUT/Spin10Model.lean anchors this: it proves the branching arithmetic ($16 = 10 + \\bar 5 + 1$ under $SU(5)$) and the three-generation count $3\\times 16 = 48$. Honest scope: \"$Spin(10)$ predicts $\\nu_R$\" is a model statement read off the representation theory, not a free-standing Lean theorem \u2014 and as noted under Spin(10), the group itself is axiomatized in this file pending the in-house Clifford construction. Related: grand unification, coupling unification.",
+   "prior": "Intuitively, a \"generation\" is one complete copy of the matter particles: up and down quarks, the electron, and its neutrino. The puzzle of the Standard Model is that nature ships three nearly identical copies of this set, differing only in mass, with no known reason why."
+  },
+  {
+   "slug": "anomaly-coefficient",
+   "heading": "Anomaly coefficient / Dynkin index",
+   "definition": "The cubic gauge anomaly assigns each representation a coefficient (e.g. the antisymmetric rep of $SU(N)$ contributes $N-4$); a chiral theory survives only if the total vanishes. The module PhysProof/Physics/GUT/AnomalyCancellation.lean proves the $SU(5)$ cubic cancellation ($\\bar{5}+10$ sums to zero) and the gravitational-anomaly cancellation as genuine theorems. Verified status: the file has no sorry token in code, with anomaly_cancels_su5 and the gravitational case proved and the $Spin(10)$ spinor case held as one named build-queue axiom Spin10SpinorAnomalyFreeHolds.placeholder. See anomaly, $SU(5)$, and grand unification.",
+   "prior": "Intuitively, a quantum theory can be secretly inconsistent: a symmetry that holds classically gets spoiled by quantum effects, an \"anomaly.\" Each fermion representation contributes one number to this sickness; a theory is only healthy if all those numbers cancel to exactly zero. It's a strict consistency ledger that any candidate unified theory must balance."
+  },
+  {
+   "slug": "higgs-symmetry-breaking",
+   "heading": "Higgs mechanism / symmetry breaking / VEV",
+   "definition": "In grand unification, an adjoint Higgs VEV breaks $SU(5)$ down to the Standard Model; the broken generators become 12 massive bosons ($24 - 12 = 12$). The module PhysProof/Physics/GUT/SymmetryBreaking.lean constructs the adjoint Higgs potential and the VEV, and proves the VEV is traceless and Hermitian and that its stabilizer is the Standard Model subgroup (all assert_no_sorry-guarded). Verified status: the file has no sorry token in code, but two harder physics facts are carried by named axioms \u2014 ElitzurTheoremHolds.placeholder and FmsMechanismHolds.placeholder (the latter touching the still-open doublet-triplet splitting problem). Related: $SU(5)$, coupling unification, the Weinberg angle.",
+   "prior": "Intuitively, picture a pencil balanced on its tip: the setup is perfectly symmetric, but it must fall some direction, and once it does the symmetry is hidden. A Higgs field does the same \u2014 it settles into a lopsided lowest-energy state (a non-zero vacuum expectation value, or VEV), and that choice gives certain force-carrier bosons mass while hiding part of the original symmetry."
+  },
+  {
+   "slug": "coupling-unification",
+   "heading": "Coupling running / gauge coupling unification",
+   "definition": "The three SM gauge couplings $\\alpha_1, \\alpha_2, \\alpha_3$ obey one-loop renormalization-group equations (see renormalization group); the unification condition is $\\alpha_1(M) = \\alpha_2(M) = \\alpha_3(M)$ at the GUT scale $M_{\\rm GUT}$. PhysProof formalizes the one-loop $\\beta$-coefficients, the running solutions, and this unification_condition in PhysProof/Physics/GUT/CouplingUnification.lean (grep-verified: zero in-body sorry, zero in-file axiom). The same file proves the high-energy Weinberg angle value. See GUT, asymptotic freedom, and proton decay.",
+   "prior": "Intuitively, the \u201cstrength\u201d of each force is not a fixed number \u2014 it drifts as you probe at higher energies, the way a fuzzy charge looks different up close than far away. In a Grand Unified Theory the three Standard-Model strengths drift toward each other and meet at a single value around $10^{16}$ GeV, hinting they are one force in disguise."
+  }
+ ]
+}

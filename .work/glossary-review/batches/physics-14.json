@@ -1,0 +1,36 @@
+{
+ "id": "physics-14",
+ "section": "Physics",
+ "terms": [
+  {
+   "slug": "weinberg-angle",
+   "heading": "Weinberg (weak mixing) angle",
+   "definition": "Defined via $\\sin^2\\theta_W = 3\\alpha_2^{-1} / (5\\alpha_1^{-1} + 3\\alpha_2^{-1})$ from the running couplings. At the GUT scale (equal couplings) this collapses to the canonical $\\sin^2\\theta_W = 3/8$, running down to $\\approx 0.231$ at $M_Z$. In PhysProof/Physics/GUT/CouplingUnification.lean (grep-verified: zero in-body sorry, zero in-file axiom) this is the definition weinbergAngle_running; the theorem weinbergAngle_at_GUT genuinely proves the $3/8$ value at equal couplings, and an inline example proves the $M_Z$ value lies in $(0.231, 0.232)$. See coupling unification, GUT, and PDG.",
+   "prior": "Intuitively, the photon and the $Z$ boson are not two separate gadgets bolted on \u2014 they are two blends of the same pair of underlying neutral fields. The Weinberg angle $\\theta_W$ is the mixing dial that sets the blend, and a GUT predicts where that dial sits."
+  },
+  {
+   "slug": "proton-decay",
+   "heading": "Proton decay",
+   "definition": "In Georgi\u2013Glashow $SU(5)$, the 24 gauge bosons split into the 12 SM bosons plus 12 superheavy $X,Y$ bosons ($M_X \\sim M_{\\rm GUT} \\sim 10^{16}$ GeV) that carry both baryon and lepton number; integrating them out leaves a dimension-6 operator driving $p \\to e^+ + \\pi^0$ with lifetime $\\propto M_X^4$. This sits mostly at the docstring / prediction level in PhysProof/Physics/GUT/GeorgiGlashow.lean (grep-verified: zero in-body sorry): the theorem proton_decay_dimension6_operator encodes only the structural fact that the operator dimension is $6 > 4$ (hence $M_X^2$-suppressed) \u2014 the physics lives in the surrounding documentation, not in a deep proof. Present this as a physics prediction. See GUT and coupling unification.",
+   "prior": "Intuitively, if quarks and leptons are really siblings in one multiplet, there must be heavy bosons that can turn one into the other \u2014 which means even the humble proton can, extraordinarily rarely, fall apart. Detecting (or failing to detect) that decay turns grand unification into a testable cosmic-scale clock."
+  },
+  {
+   "slug": "asymptotic-freedom",
+   "heading": "Asymptotic freedom",
+   "definition": "The strong coupling $\\alpha_s(\\mu)$ runs toward zero as the energy scale $\\mu \\to \\infty$ \u2014 the defining feature of a non-abelian gauge theory, traced to the negative one-loop $\\beta$-function. PhysProof anchors this empirically in PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean (grep-verified: zero in-body sorry, zero in-file axiom): cited PDG/CMS measurements $\\alpha_s(m_\\tau) \\approx 0.330$, $\\alpha_s(M_Z) \\approx 0.118$, $\\alpha_s(1\\,{\\rm TeV}) \\approx 0.088$ are encoded as Measurement literals and checked, as a testable prediction, against the running-coupling bound. See QCD binding, mass gap, glueball, and coupling unification.",
+   "prior": "Intuitively, the strong force does the opposite of gravity or electromagnetism: it gets weaker as two quarks crowd close together and stronger as you try to pull them apart. That backwards behavior is why quarks are confined and why a mass gap can form at all."
+  },
+  {
+   "slug": "glueball",
+   "heading": "Glueball",
+   "definition": "The lightest scalar ($0^{++}$) glueball sits at $\\approx 1.71$ GeV from lattice QCD (Morningstar\u2013Peardon 1999), with tensor ($2^{++}$) and pseudoscalar ($0^{-+}$) states above it. In PhysProof/Validation/ParticlePhysics/GlueballTest.lean (grep-verified: zero in-body sorry, zero in-file axiom) these lattice masses are encoded as cited Measurement literals and checked, as a testable prediction, against the positivity of the predicted mass gap \u2014 the $1.71$ GeV state being the concrete realization of the gap our mass gap theorem asserts exists. See QCD binding, asymptotic freedom, and lattice gauge theory.",
+   "prior": "Intuitively, because gluons themselves carry color charge, they can stick to each other and form a particle made of pure force \u2014 no quarks at all. The mass of the lightest such glueball is the Yang-Mills mass gap made physical and weighable."
+  },
+  {
+   "slug": "qcd-binding",
+   "heading": "QCD / strong-force binding (proton mass)",
+   "definition": "This is the everyday-matter stakes of the Yang-Mills problem: a nonzero mass gap is what gives the strong force its finite range and lets it generate hadron masses far above the bare quark masses. In PhysProof this framing appears as modal/explanatory prose rather than a single cited Lean theorem (no anchor file backs the often-quoted \u201c~99%\u201d figure here \u2014 status: see narrative, not a proof). The proved, weighable shadows of this idea are the glueball spectrum and asymptotic freedom validations, and the 2D Yang-Mills exact solution.",
+   "prior": "Intuitively, if you add up the masses of the three quarks inside a proton you get only a tiny fraction of the proton's actual mass \u2014 the overwhelming rest is the energy stored in the strong-force field binding them. Most of the mass of everyday matter is, by $E=mc^2$, locked-up binding energy."
+  }
+ ]
+}

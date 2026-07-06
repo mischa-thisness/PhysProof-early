@@ -1,0 +1,36 @@
+{
+ "id": "physics-inform-10",
+ "section": "Physics & information theory (extended)",
+ "terms": [
+  {
+   "slug": "page-wootters",
+   "heading": "Page&ndash;Wootters mechanism",
+   "definition": "Formally, in a globally timeless state annihilated by the Hamiltonian constraint (the Wheeler&ndash;DeWitt equation), conditioning the joint state on a clock eigenvalue yields a relative state of \"the rest\" that obeys ordinary Schr&ouml;dinger evolution in the clock reading. PhysProof/Validation/PageWoottersTimeEmergenceTest.lean publishes three rational-literal Measurement benchmarks (external visibility, internal stationarity fidelity, the QM ceiling) plus a Popper falsifier, all checked against QM bounds by norm_num; I verified by grep that the file has no axiom declarations and no open sorry proof terms (sorry-free and axiom-free beyond the kernel). See Moreva 2014, density matrix.",
+   "prior": "Intuitively, quantum gravity has a \"problem of time\": the equation governing the whole universe says nothing changes &mdash; the universe is frozen. Page and Wootters answer that time is not fundamental but relational. Split the universe into a clock and the rest, entangle them, and an observer who reads the clock sees the rest evolve. Evolution is a correlation, not an absolute parameter."
+  },
+  {
+   "slug": "moreva-2014",
+   "heading": "Moreva 2014 (time from entanglement)",
+   "definition": "Moreva et al. (Phys. Rev. A 89, 052122, 2014) measured an external-observer fringe visibility $V_{\\mathrm{ext}} \\approx 0.85 \\pm 0.10$ and an internal-observer stationarity fidelity $F \\approx 0.95 \\pm 0.05$, both consistent with the quantum-mechanical ceiling $V_{\\mathrm{QM}} = 1$. PhysProof/Validation/PageWoottersTimeEmergenceTest.lean encodes these as rational literals (e.g. $85/100 \\pm 10/100$) with containment checks against the QM bounds; I verified by grep that the file has no axiom declarations and no open sorry proof terms (sorry-free and axiom-free beyond the kernel). As an experimental anchor for a structural triple it plays the calibration role of a tetrahedron's operational vertex. Related: testable prediction.",
+   "prior": "Intuitively, this is the Page&ndash;Wootters idea done on a tabletop. Take two entangled photons. Treat one photon's polarization as a clock. If you ignore the clock, the other photon looks static; if you condition on the clock's angle, the other photon's polarization appears to oscillate &mdash; apparent time evolution conjured purely from entanglement."
+  },
+  {
+   "slug": "cubitt-undecidability",
+   "heading": "Cubitt&ndash;Perez-Garcia&ndash;Wolf undecidability",
+   "definition": "Cubitt, Perez-Garcia & Wolf (Nature 528, 207&ndash;211, 2015; arXiv:1502.04573) prove that whether an arbitrary 2D translation-invariant lattice Hamiltonian has a spectral gap is Turing-undecidable, by encoding a Turing machine into the ground-state physics. PhysProof/Targets/SpectralGapUndecidability.lean states this: I verified by grep that the file carries no open sorry proof term (every \"sorry\" string is a docstring or assert_no_sorry guard) and that the undecidability and halting-reduction results are concluded from three named axioms (cubitt_perez_wolf_encoding and its _computable/_halting companions) standing in for the 146-page reduction. Stated and wired, not reproved here. Note the contrast with the gapped mass gap, and the kinship to it-from-bit and Brainfuck undecidability.",
+   "prior": "Intuitively, a material is \"gapped\" if it costs a minimum energy to excite it (an insulator) and \"gapless\" if excitations cost arbitrarily little (a conductor). You'd expect that, given the rules of a quantum material, a clever enough computer could decide which it is. The shocking 2015 result: no algorithm can &mdash; the undecidable halting problem hides inside ordinary condensed-matter physics."
+  },
+  {
+   "slug": "pair-correlation",
+   "heading": "Montgomery pair correlation",
+   "definition": "Montgomery's pair correlation conjecture (1973) states that the pair-correlation of zeta zeros matches the kernel $1 - \\left(\\tfrac{\\sin \\pi u}{\\pi u}\\right)^2$ of the Gaussian Unitary Ensemble (GUE) of random Hermitian matrices &mdash; the spectral fingerprint behind the Berry&ndash;Keating programme. In PhysProof/Targets/RiemannHypothesis.lean it is carried by an opaque Prop plus the named axiom MontgomeryPairCorrelationHolds.placeholder (the theorem montgomeryPairCorrelation discharges to that axiom); this is a typed placeholder, not a proof &mdash; Montgomery proved it only for a restricted class of test functions, and the full conjecture is open.",
+   "prior": "Intuitively, the nontrivial zeros of the Riemann zeta function lie on a vertical line, and you can ask how they are spaced. Montgomery noticed (over tea with Dyson) that the spacing statistics look exactly like the spacing of energy levels of a large random quantum system &mdash; as if the zeros were eigenvalues of some Hermitian operator nobody has written down."
+  },
+  {
+   "slug": "haag-kastler",
+   "heading": "Haag&ndash;Kastler axioms",
+   "definition": "A Haag&ndash;Kastler net assigns to each open region $\\mathcal{O}$ a C*-algebra $\\mathcal{A}(\\mathcal{O})$ satisfying isotony (bigger region $\\Rightarrow$ bigger algebra), Einstein locality (spacelike-separated algebras commute), Poincar&eacute; covariance, a vacuum, and a spectrum condition. PhysProof/Physics/QFT/Axioms/HaagKastler.lean defines the net (LocalAlgebraNet, HKTheory) and a Wightman&rarr;net construction; I verified by grep that the file carries no open sorry proof term (the many \"sorry\" strings are docstrings and assert_no_sorry regression guards &mdash; wightman_to_haagKastler is guarded), and that it declares two real axioms (borchers_wightman_hk_net and borchers_wightman_hk_gap_transfer). The one open sorry in this arc lives in the companion LCQFT.lean, not here. Related: OS reconstruction, reflection positivity, LCQFT.",
+   "prior": "Intuitively, there are two ways to axiomatize quantum field theory. The Wightman way puts fields at spacetime points. The Haag&ndash;Kastler (algebraic) way instead hands each region of spacetime the algebra of observables you can measure inside it &mdash; physics becomes a map from regions to operator algebras, sidestepping the singular \"field at a point.\""
+  }
+ ]
+}

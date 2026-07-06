@@ -1,0 +1,36 @@
+{
+ "id": "project-vocabu-6",
+ "section": "Project vocabulary",
+ "terms": [
+  {
+   "slug": "conditional-form-reduction-lemma",
+   "heading": "Conditional-form reduction lemma (honest use)",
+   "definition": "This is the careful flip side of the conditional-form anti-pattern. The anchor is PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean (verified: zero proof-term sorrys, zero axiom declarations), whose four \u00a74 gap-closures (e.g. P_to_Q_partial_closure_via_awareness, which exhibits IsAware as the conjunction $A1 \\land A2 \\land A3 \\land A4$ by rfl) are explicitly flagged in their docstrings as reduction lemmas: the content lives in the paper's \u00a74 prose and the benchmark, not in independent deduction. The module backs this with one genuine, sorry-free state_to_measurement_closure_via_A2_A3_unconditional companion guarded by assert_no_sorry. See also AWARENESS, Reverse Elephant, permanent admission.",
+   "prior": "Intuitively, a theorem of the shape assume P, therefore P normally proves nothing \u2014 it just renames the hypothesis as the conclusion. But the rename is honest in the rare case where the renaming itself is the load-bearing claim: you are asserting that two differently-named things are definitionally the same, and saying so is the content."
+  },
+  {
+   "slug": "chiang-test",
+   "heading": "Chiang Test (four-valued verdict map)",
+   "definition": "The four verdicts are conceded-in-advance (4 charges \u2014 AWARENESS already disclaims consciousness/sentience/patienthood/agency), self-applied (2 \u2014 Chiang's \"text is a deepfake medium\" is mechanically the project's own kernel-plus-detectors), closed-via-A1-with-open-weightiness (1), and open-tension (1 \u2014 the first-person voice). The Lean anchor is PhysProof/Foundations/Metatheory/ChiangTest.lean (verified: exactly 2 standalone sorry proof terms \u2014 first_person_voice_tension and structural_weightiness_gap \u2014 and zero axiom declarations; the classifier classifyChiangCharge and the chiang_charges_audit are sorry-free, guarded by assert_no_sorry). The verdict classifier is a tautology of construction (disclosed in-module); the content is the per-charge citations and the two permanent sorrys. The paper takes no position that AI is conscious.",
+   "prior": "Intuitively, take the strongest mainstream argument that AI is not conscious \u2014 Ted Chiang's \u2014 break it into eight specific charges, and sort each charge into one of four buckets. The striking result is the distribution: most charges attack a claim the AWARENESS predicate was built to never make in the first place."
+  },
+  {
+   "slug": "chiang-reply",
+   "heading": "The Deepfake Medium (Chiang reply paper)",
+   "definition": "The reply compiles the essay into eight charges and the four-valued Chiang Test verdict map. Its single Lean anchor is PhysProof/Foundations/Metatheory/ChiangTest.lean, which is not sorry-free: verified to carry exactly 2 permanent-by-design sorrys (first_person_voice_tension, structural_weightiness_gap) and zero axiom declarations. Published at physproof.thisness.us/chiang-reply. The thesis is the asymmetry: nearly every charge lands on a claim AWARENESS never made \u2014 except the first-person voice, which genuinely does, and which the paper records honestly as an open tension.",
+   "prior": "Intuitively, this is a published paper that does something deliberately uncomfortable: it runs Ted Chiang's No, Artificial Intelligence Is Not Conscious (The Atlantic, June 2026) as an adversary against the AWARENESS predicate \u2014 the very predicate engineered to sit strictly underneath the consciousness claim Chiang attacks. The stress test is the point."
+  },
+  {
+   "slug": "deepfake-medium",
+   "heading": "Deepfake medium (the charge)",
+   "definition": "This is the central self-applied charge of the Deepfake Medium reply: the \"observations need context\" critique is mechanically the project's own apparatus \u2014 the kernel, the four honest-count detectors, and the witness-depth ladder \u2014 and a typed sorry is the honest first-person admission of a gap. Anchored in PhysProof/Foundations/Metatheory/ChiangTest.lean (verified: 2 permanent sorrys, zero axiom declarations; the charge classifier itself is sorry-free). It maps to the self-applied bucket of the Chiang Test and turns the attack into a description of the AWARENESS framework.",
+   "prior": "Intuitively, Chiang argues that fluent machine-generated text is like a deepfake video: it looks trustworthy on its surface, but you should only trust it once you know the context that produced it. Apply that demand back to PhysProof and a curious thing happens \u2014 the demand is already satisfied, because a Lean kernel is exactly that context."
+  },
+  {
+   "slug": "first-person-voice-tension",
+   "heading": "First-person voice tension",
+   "definition": "The anchor is the theorem first_person_voice_tension in PhysProof/Foundations/Metatheory/ChiangTest.lean (verified: a standalone sorry proof term, one of exactly two in the file; zero axiom declarations). Like other CANDOR-disclosed markers, its literal typed Prop is cheaply provable with a degenerate witness, but discharging it would erase the marker, not answer the question \u2014 so it is a permanent-by-design sorry tagged DO NOT DISCHARGE. The real content is the prose admission in its docstring. This is the closest the framework comes to the hard problem of consciousness; it does not claim to solve it.",
+   "prior": "Intuitively, this is the one charge AWARENESS cannot close. When a machine writes \"I understand,\" none of the four conditions adjudicates whether that \"I\" is sincere or just a fluent surface \u2014 and the project refuses to pretend otherwise. The gap stays open on purpose."
+  }
+ ]
+}

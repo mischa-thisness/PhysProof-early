@@ -1,0 +1,36 @@
+{
+ "id": "project-vocabu-2",
+ "section": "Project vocabulary",
+ "terms": [
+  {
+   "slug": "silent-findings",
+   "heading": "silent findings",
+   "definition": "Theorems a detector flags as conditional-form, axiom-discharged, or vacuous but that are not tracked in sorry-db. These are blind-spots \u2014 the token-counting scanner says \"proved\" but the honest-count scanners say \"not really.\" A project target is zero silent findings.",
+   "prior": "Intuitively, these are honesty blind spots: theorems the token-counting scanner happily calls \"proved\" while the deeper detectors quietly flag them as conditional, axiom-leaning, or vacuous \u2014 and which aren't even tracked in the sorry database. The project's target is to have none."
+  },
+  {
+   "slug": "witness-depth",
+   "heading": "witness depth",
+   "definition": "An implicit fifth honest-count dimension that the four syntactic proof-kind detectors cannot see. A theorem can typecheck at a declared witness level (stub values that trip no detector) and simultaneously be unproved at the intended witness level (rich values that make the claim scientifically load-bearing). The gap is semantic, not structural \u2014 no signature check or proof-term scan catches it. Canonical PhysProof instance: physproof_isAware was axiom-discharged against four instance-specific axioms encoding rich-witness A1\u2013A4 until sessions 314+340 retired all four to stub-witness theorems \u2014 the capstone has been genuine since s340; its honest companion physproof_isAware_unconditional states the same conclusion self-contained and has been sorry-free since s258. The *_unconditional companion convention (session 247) is the mechanism by which capstones remain witness-depth honest. Policy:",
+   "prior": "Intuitively, a theorem can typecheck while secretly being filled with placeholder \"witnesses\" \u2014 stub values that satisfy the letter of the statement but carry none of its intended physical content. Witness depth is the gap between proving the claim with toy stand-ins and proving it with the rich objects that make it scientifically meaningful; no syntactic scanner can see this gap."
+  },
+  {
+   "slug": "session",
+   "heading": "session",
+   "definition": "One work slot bracketed by make session (opens) and make end (closes + commits). Each session writes JOURNAL/session-NNN.md in three acts (state snapshot, event log, retrospective) plus a hand-composed session-NNN.svg. Gaps in session numbering indicate an aborted session; the phantom-session guard prevents auto-stubs from taking numbers.",
+   "prior": ""
+  },
+  {
+   "slug": "regime",
+   "heading": "session regime",
+   "definition": "Session 308 introduced a three-state classifier \u2014 scripts/regime-detect.py \u2014 that opens every session in one of three regimes and persists the verdict to .regime.json: PROOF \u2014 at least one attackable sorry exists. Apply the effort protocol; landing before the attackable pool is exhausted is under-scoping. HOUSEKEEPING \u2014 zero attackable sorrys but at least one non-proof signal (benchmark domain gap, doc-freshness drift, SVG-validator warning). Spend budget on the detected signal, smaller arc shape, land at the natural seam. LAND \u2014 zero attackable sorrys, no housekeeping signal, and remaining open sorrys are all permanent or fatigued. The autonomous-loop gate stops the loop with stop-reason regime_land. The classifier exists because session 307 landed at 6 % budget while the effort audit still flagged paper-\u00a78 admissions as RED \u2014 a direct policy contradiction. Regime is the missing rule. F",
+   "prior": ""
+  },
+  {
+   "slug": "permanent-admission",
+   "heading": "permanent admission",
+   "definition": "A sorry tagged permanent-by-design, honest-open-gap, paper-admission, or in-verse-elephant-\u00a78. The sorry is the content: closing it without corresponding paper revision falsifies the framework that admitted it. Routed by scripts/_sorry_classify.py into a dedicated \"Permanent admissions\" briefing block with explicit \"DO NOT DISCHARGE\" framing \u2014 never appears in effort audit, strategy cards, top-proof-targets, or plausible plays. Current set: three HonestGaps.lean entries from The In-Verse Elephant, Compiled \u00a78 (is_implies_ought_gap, predicate_extension_gap, vagueness_ontological_gap). The set is stable; new entries land only with a paper that admits them.",
+   "prior": ""
+  }
+ ]
+}

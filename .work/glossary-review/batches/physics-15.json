@@ -1,0 +1,36 @@
+{
+ "id": "physics-15",
+ "section": "Physics",
+ "terms": [
+  {
+   "slug": "boltzmann-brain",
+   "heading": "Boltzmann brain",
+   "definition": "The cyclic-universe model dodges this: a commensurable spectrum makes the wavefunction exactly periodic on a short timescale $T_*$, so one batch of ordinary observers per low-entropy bang vastly outnumbers fluctuation-observers as long as the period is not absurdly long, giving an admissible window $10^{10}\\,{\\rm yr} \\le T_* \\le e^{10^{66}}$. In PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean (grep-verified: zero in-body sorry, zero axiom \u2014 the only \u201csorry\u201d tokens are in prose and assert_no_sorry guards) the theorem bb_window_nonempty proves $10^{10} Real.add_one_lt_exp, and the capstone derives a four-way safety conjunction from the periodicity lemmas. See quantum recurrence, QB entropy, and Past Hypothesis.",
+   "prior": "Intuitively, in an eternal thermal universe, random fluctuations will occasionally assemble a fully-formed self-aware observer \u2014 complete with false memories of a past that never happened. If such \u201cBoltzmann brains\u201d outnumber ordinary observers, you should bet you are one, which is a scientific catastrophe."
+  },
+  {
+   "slug": "quantum-recurrence",
+   "heading": "Quantum recurrence / exact periodicity",
+   "definition": "A finite-dimensional unitary evolution generically recurs only approximately (its phases fill a torus densely), but if the energies are commensurable \u2014 all integer multiples of one scale $\\omega$ \u2014 the torus closes into a loop and $\\psi$ is exactly periodic with $T_* = 2\\pi/\\omega$. In PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean (grep-verified: zero in-body sorry, zero axiom \u2014 \u201csorry\u201d tokens only in prose/asserts) the theorems psi_periodic and its converse no_period_of_irrational prove the full dichotomy, with assert_no_sorry guards on all seven theorems. See commensurable spectrum, Boltzmann brain, and QB entropy.",
+   "prior": "Intuitively, a finite quantum system, left to evolve, will eventually drift back arbitrarily close to where it started \u2014 like phases spinning around a clock face that almost realign. If the energies are tuned just right, \u201calmost\u201d becomes \u201cexactly,\u201d and the system returns on the dot, period after period."
+  },
+  {
+   "slug": "commensurable-spectrum",
+   "heading": "Commensurable spectrum",
+   "definition": "A spectrum is commensurable when every energy level satisfies $E_k = n_k\\,\\omega$ for integers $n_k$ and a fiducial scale $\\omega$; this is the single non-generic premise that collapses the otherwise-dense torus orbit into a closed loop. In PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean (grep-verified: zero in-body sorry, zero axiom) the Commensurable predicate drives psi_periodic, with the necessity direction showing a single irrational energy ratio forbids any nonzero period \u2014 the full $\\Leftrightarrow$, all assert_no_sorry-guarded. See quantum recurrence, de Sitter, and D = e^S.",
+   "prior": "Intuitively, if every note a system can play is a whole-number multiple of one base note, then all the notes come back into sync after one period \u2014 like gears whose teeth all divide evenly. That whole-number tuning is exactly what turns a never-quite-repeating quantum universe into one that loops perfectly."
+  },
+  {
+   "slug": "quantum-boltzmann-entropy",
+   "heading": "Quantum Boltzmann entropy / Past Hypothesis",
+   "definition": "Coarse-graining splits Hilbert space into macrostate subspaces with orthogonal projectors summing to the identity; the Born probability $p_a$ on the evolving state $\\psi$ gives $S_{\\rm QB} = \\sum_a p_a \\log d_a$. In PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean (grep-verified: zero in-body sorry, zero axiom \u2014 \u201csorry\u201d only in prose/asserts) qform_complete collapses the macrostate sum to the squared norm (Born normalization pa_sum), SQB_periodic derives exact period-$T_*$ recurrence from recurrence, and SQB_zero_of_concentrated encodes the Quantum Past Hypothesis; eight theorems are assert_no_sorry-guarded. See von Neumann entropy, Past Hypothesis, and Boltzmann brain.",
+   "prior": "Intuitively, lump nearby quantum states into coarse \u201cmacrostates\u201d and ask how spread out the system is across them \u2014 that spread is its entropy. In the cyclic universe this entropy dips almost to zero once per cosmic period, and that brief low point is the bang."
+  },
+  {
+   "slug": "past-hypothesis",
+   "heading": "Past Hypothesis",
+   "definition": "Formally it is the postulate that the initial macrostate sits at the global entropy minimum. In PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean (grep-verified: zero in-body sorry, zero axiom \u2014 \u201csorry\u201d only in prose/asserts) the theorem past_hypothesis_is_entropy_minimum packages $S_{\\rm QB} \\ge 0$ (via SQB_nonneg) with vanishing on a single one-dimensional macrostate (via SQB_zero_of_concentrated), showing the required low-entropy start is the entropy minimum \u2014 not an extra free parameter \u2014 with all four theorems assert_no_sorry-guarded; why the universe starts there is left honestly open, as in standard cosmology. See QB entropy, Boltzmann brain, and de Sitter.",
+   "prior": "Intuitively, the reason eggs break but never un-break \u2014 the reason time has a direction at all \u2014 traces back to a single boundary condition: the universe simply started in an extraordinarily low-entropy state. The Past Hypothesis is that bald assumption, taken as the input rather than derived."
+  }
+ ]
+}

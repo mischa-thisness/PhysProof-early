@@ -1,0 +1,113 @@
+[
+ {
+  "file": ".claude/settings.json",
+  "line": 14,
+  "title": "Briefing-ingestion enforcement hook is wired to SessionStart, so its Agent-blocking gate never fires",
+  "severity": "high",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "enforce-briefing-ingestion.js is written as a PreToolUse gate (its header says 'PreToolUse hook: blocks Agent tool calls until .briefing-ingested exists' and it inspects data.tool_name at line 28, blocking only when toolName === 'Agent'). But settings.json registers it under SessionStart, where the input JSON has no tool_name, so toolName is '' and the script immediately prints {\"decision\":\"approve\"} and exits. The documented enforcement (memory: feedback_full_briefing_ingestion) is therefore a silent no-op — agents can be launched without ingesting the briefing. Additionally, its block message tells the user to 'Run: ./scripts/emit-stats.sh' (line 57), a script that no longer exists (the flag is now created by scripts/emit.sh --stats, line 371).",
+  "evidence": "settings.json: \"SessionStart\": [... \"command\": \"node .claude/hooks/enforce-briefing-ingestion.js\" ...]; enforce-briefing-ingestion.js:28: if (toolName !== 'Agent') { console.log(JSON.stringify({ decision: \"approve\" }));",
+  "proposed_solution": "Move the hook to a PreToolUse entry with a matcher for the subagent tool (verify the current tool name — 'Task' in recent Claude Code — and update the toolName check accordingly), and fix the remediation message to reference './scripts/emit.sh --stats'.",
+  "verifier_note": "Confirmed: settings.json wires enforce-briefing-ingestion.js only under SessionStart (line 14, no PreToolUse registration anywhere incl. settings.local.json and user-global settings), and the script approves unless data.tool_name === 'Agent' (lines 25-32) — SessionStart input has no tool_name, so the Agent gate and both flag checks are unreachable dead code; also verified scripts/emit-stats.sh does not exist while emit.sh:371 creates .emit-stats-done, so the block message is stale on top of unreachable. Only caveat: it is a silently-dead process gate, not a correctness/security bug, so HIGH is arguably one level hot — but not inflated by two."
+ },
+ {
+  "file": ".claude/hooks/auto-emit-build.sh",
+  "line": 22,
+  "title": "Auto-emit build hook reads .tool_result instead of .tool_response — the hook never emits anything",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "dead-code",
+  "description": "Claude Code's PostToolUse hook input carries the tool output under `tool_response`, not `tool_result`. Lines 22-23 read `.tool_result.stdout` / `.tool_result.stderr`, which always resolve to empty, so `combined` is empty and the script exits at line 27 ('Skip if no meaningful output') on every invocation. The hook's whole purpose — emitting build clean/broken events to the dashboard 'without Claude needing to remember' — is silently dead, which matches the s614 emission audit's complaint of a silent feed. (The newer cognitive-nudge.sh uses the correct hookSpecificOutput schema, showing the rest of the hook stack is on the current protocol.)",
+  "evidence": "output=$(echo \"$input\" | jq -r '.tool_result.stdout // empty' 2>/dev/null)\nstderr=$(echo \"$input\" | jq -r '.tool_result.stderr // empty' 2>/dev/null)",
+  "proposed_solution": "Change the jq paths to `.tool_response.stdout` / `.tool_response.stderr` (and verify the actual Bash tool_response field names on the current Claude Code version with a one-off logging hook)."
+ },
+ {
+  "file": "Makefile",
+  "line": 367,
+  "title": "`make lint` masks Lean linter compile failures via `| tail -3`, so the integrity suite cannot fail on them; it also bypasses the lake-build.sh lock",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The first recipe line of `lint` pipes `lake env lean PhysProof/Linter.lean` into `tail -3`. Make runs recipes with /bin/sh (no pipefail), so the line's exit status is tail's (always 0) — a Linter.lean compile error prints 3 lines and scrolls past without failing the target. `lint` is a member of INTEGRITY_CHECKS (line 325), so `make integrity` (run with -j8) reports 'Full integrity suite complete' even when the custom linter is broken. Unlike the explicitly advisory checks, lint has no `|| true`, indicating it was meant to gate. The recipe also invokes lake directly instead of going through the scripts/lake-build.sh flock wrapper that all builds are supposed to route through.",
+  "evidence": "lint:\n\t@lake env lean PhysProof/Linter.lean 2>&1 | tail -3\n\t@bash scripts/run-lint.sh",
+  "proposed_solution": "Either set `SHELL := /bin/bash` + `.SHELLFLAGS := -o pipefail -c` for the Makefile, or rewrite the line as `@bash -o pipefail -c 'lake env lean PhysProof/Linter.lean 2>&1 | tail -3'` so the lean exit code propagates."
+ },
+ {
+  "file": "Makefile",
+  "line": 800,
+  "title": "`make research` is a silent no-op: a `research/` directory exists at repo root and the target is not declared .PHONY",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "correctness",
+  "description": "The backward-compat alias `research:` has no prerequisites, and a directory named `research` exists at the repository root (created by the hyperresearch tooling). GNU make therefore considers the target up to date and never runs `enrich-references.py` — `make research` prints \"make: 'research' is up to date.\" and does nothing. None of the .PHONY lists (lines 5-19, 421, 594, 651, 756-786) include `research`. The same omission applies to ~17 other recipe-bearing targets (daemons-*, briefing-doctor, crash-log-rotate, sync-nature, stratification, research-stats, orphans, doc-state, doc-stale, push, heartbeat, archive, register-axiom-discharge, witness-depth, trust-weighted), which are latent versions of the same bug should a matching file ever appear.",
+  "evidence": "research: ; @echo \"Enriching references from scholarly APIs...\" && python3 scripts/enrich-references.py   (and `ls` shows a root `research/` directory; no .PHONY entry for `research`)",
+  "proposed_solution": "Add `research` (and the other recipe-only targets listed) to a .PHONY declaration; alternatively adopt a single `.PHONY:` block that every new target must join."
+ },
+ {
+  "file": ".claude/hooks/sorry-db-guard.sh",
+  "line": 15,
+  "title": "Sorry-done guard keys on root PhysProof.olean mtime: single-module and up-to-date builds never refresh it (false blocks), while any recent full build approves marking ANY sorry done (false allows)",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The guard blocks `update-sorry --status done` unless `.lake/build/lib/lean/PhysProof.olean` was modified within 600s. That artifact is only rewritten when the root aggregator module itself rebuilds: (a) the documented fast-iteration path `lake build PhysProof.Some.Module` never touches it, and a full build whose targets are all up to date ('targets are up to date') doesn't update its mtime either — so genuinely verified proofs get spuriously blocked; (b) conversely, after any successful full build, the guard approves marking ANY sorry done for 10 minutes, including ones whose module was never rebuilt or whose proof never compiled. As an honesty gate it is both noisier and weaker than its message ('Run lake build first to verify the proof compiles') implies.",
+  "evidence": "BUILD_LOG=\".lake/build/lib/lean/PhysProof.olean\"\n... build_age=$(( $(date +%s) - $(stat -c%Y \"$BUILD_LOG\" ...) ))\nif [ \"$build_age\" -gt 600 ]; then echo \"{\\\"decision\\\": \\\"block\\\", ...",
+  "proposed_solution": "Key the check on the lake-build.sh sidecars instead: require `.last-build-output.exit` to be 0 and recent, and (ideally) that `.last-build-output.target` covers the module containing the sorry being closed."
+ },
+ {
+  "file": "Makefile",
+  "line": 268,
+  "title": "`make quick` blind-stages every modified file repo-wide, re-creating the documented concurrent-committer sweep hazard",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "The quick target runs `git add PhysProof/ .sorry-db JOURNAL/` followed by `git diff --name-only | xargs -r git add`, which stages ALL tracked files with unstaged modifications anywhere in the repo, then commits. Project memory (project_concurrent_committer_main, s575) records that the git index is shared with concurrent loops/sessions and that exactly this pattern once swept a 17-file deletion into an unrelated commit; the standing directive is to inspect `git diff --cached` before committing. This recipe automates the unsafe sweep with no inspection step. It also breaks on filenames containing spaces (unquoted xargs) and pushes only to origin while the project convention is origin + sourcehut.",
+  "evidence": "@git add PhysProof/ .sorry-db JOURNAL/ 2>/dev/null || true\n\t@git diff --name-only | xargs -r git add 2>/dev/null || true\n\t@git commit -m \"$(or $(MSG),quick session update)\"",
+  "proposed_solution": "Drop the `git diff --name-only | xargs git add` sweep (stage only the named paths), or at minimum print `git diff --cached --stat` and the staged file list before committing; use `git diff --name-only -z | xargs -0 -r git add` if the sweep must stay."
+ },
+ {
+  "file": "lakefile.toml",
+  "line": 21,
+  "title": "quantumInfo is an unpinned path dependency outside the repository — builds are irreproducible and fresh clones cannot build",
+  "severity": "medium",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "The lakefile requires quantumInfo via `path = \"../Lean-QuantumInfo\"`, and lake-manifest.json records it as `\"type\": \"path\"` with no revision. Every other dependency is pinned to an exact git rev. The build therefore depends on whatever uncommitted state the sibling working tree happens to be in: a fresh clone (or CI, or the AXLE custom-env path the project is planning, which needs repo_url/revision) fails or silently builds against a different library version. For a project whose core claim is 'every line typechecks', the typecheck is only reproducible on this one machine.",
+  "evidence": "[[require]]\nname = \"quantumInfo\"\npath = \"../Lean-QuantumInfo\"   (manifest: {\"type\": \"path\", \"dir\": \"../Lean-QuantumInfo\", ...} — no rev)",
+  "proposed_solution": "Pin quantumInfo as a git dependency on a pushed revision (keeping a local lake override or LAKE_PKG_URL_MAP for day-to-day development against the sibling checkout), or vendor the needed modules in-house per the construction charter."
+ },
+ {
+  "file": "Makefile",
+  "line": 230,
+  "title": "supersession/regenerate phases pipe every step through sed/tail, masking failures, then print an unconditional success banner",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "robustness",
+  "description": "Most supersession recipe lines have the form `python3 scripts/X.py 2>&1 | tail -N | sed 's/^/  /'` with no pipefail, so the line's exit status is sed's (0) and a crashed generator cannot fail the target — yet only SOME lines carry an explicit `|| true` (232-234, 243), implying the others (220, 230, 236, 238, 240, 244) were intended to be fatal. The closing banner 'SUPER SESSION READY ... Ran: build, scan, ... papers, universe metrics, diagrams, dashboard sync' prints regardless, asserting work completed that may have failed. `regenerate` (lines 569-583) has the same shape.",
+  "evidence": "@python3 scripts/scan-references.py 2>&1 | tail -1 | sed 's/^/  /'\n...\n@python3 scripts/generate-narratives.py 2>&1 | tail -3 | sed 's/^/  /'",
+  "proposed_solution": "Add `SHELL := /bin/bash` and `.SHELLFLAGS := -o pipefail -c` at the top of the Makefile so intended-fatal piped steps actually fail, keeping `|| true` only on the deliberately advisory lines."
+ },
+ {
+  "file": ".claude/settings.json",
+  "line": 38,
+  "title": "The 'Validating HTML...' PostToolUse hook performs no validation — it only checks the file is readable and then prints 'HTML valid'",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "honesty",
+  "description": "The hook's command for *.html files is `node -e \"require('fs').readFileSync(process.argv[1],'utf8')\" \"$f\" && echo 'HTML valid'` — readFileSync verifies only existence/readability/UTF-8 decodability, not HTML syntax. The statusMessage 'Validating HTML...' and the 'HTML valid' output claim a check that never happens. Given the project rule 'Before marking any task complete, show validation output (... syntax validation for HTML/JS)' and the dashboard's history of blank-page syntax incidents, a validator that always passes is a small honesty bug in the tooling itself.",
+  "evidence": "\"command\": \"jq -r '.tool_input.file_path' | { read -r f; case \\\"$f\\\" in *.html) node -e \\\"require('fs').readFileSync(process.argv[1],'utf8')\\\" \\\"$f\\\" && echo 'HTML valid' ;; esac; } 2>/dev/null || true\"",
+  "proposed_solution": "Either run a real parser (e.g. `npx htmlhint` or a small node script using parse5) and report findings, or rename the output to what it actually checks ('file readable')."
+ },
+ {
+  "file": "SECURITY-AUDIT.md",
+  "line": 166,
+  "title": "SECURITY-AUDIT.md publishes the literal CF_ACCOUNT_TAG/CF_SITE_TAG values it elsewhere mandates be Worker secrets",
+  "severity": "low",
+  "severity_revised": null,
+  "category": "consistency",
+  "description": "The audit doc records (line 69, 132) that hardcoded fallback defaults for CF_ACCOUNT_TAG and CF_SITE_TAG were removed from routes.js and that the values must now live as Worker secrets — then section D1 pastes both actual values into the committed, public document as copy-paste commands. Either the values are public-safe (account tag equals the wrangler.toml account_id the same doc calls 'not a secret') and the secret-handling is theater, or they are sensitive and the doc leaks them. The stated security posture and the document contradict each other.",
+  "evidence": "echo \"0e9177e2217d7e43ef702b28ef906314\" | npx wrangler secret put CF_ACCOUNT_TAG\necho \"d57e276361b840ab9bb2ad1c453dc732\" | npx wrangler secret put CF_SITE_TAG",
+  "proposed_solution": "Replace the literal values with placeholders (<ACCOUNT_TAG from dash>, <SITE_TAG from Web Analytics>) — or explicitly document both values as non-secret and stop treating them as Worker secrets, so the doc and the posture agree."
+ }
+]

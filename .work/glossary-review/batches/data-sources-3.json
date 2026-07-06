@@ -1,0 +1,12 @@
+{
+ "id": "data-sources-3",
+ "section": "Data sources",
+ "terms": [
+  {
+   "slug": "empirical-pill",
+   "heading": "Empirical pill (experiments \u00d7 Lean-bounds cross-join)",
+   "definition": "The pill is a dashboard header element, not a single Lean file: it cross-joins the count of benchmark experiments against the count of in-library bounds cleared at the $1\\sigma$ level (consistency holding within one sigma, 1\u03c3). It surfaces the aggregate of the validation-as-proof framework rather than proving anything itself \u2014 status: N/A (display tally; verify any underlying claim in its TestablePrediction module). See PDG for the source of many of the experimental values.",
+   "prior": "Intuitively, this is the dashboard's at-a-glance scorecard for \"math checked against nature\": a live tally of how many formal bounds in the library are actually undercut by a real measurement that agrees within one standard deviation. It serves as a headline number for the claim that PhysProof's theorems touch the physical world."
+  }
+ ]
+}

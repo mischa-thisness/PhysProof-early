@@ -1,0 +1,36 @@
+{
+ "id": "physics-inform-9",
+ "section": "Physics & information theory (extended)",
+ "terms": [
+  {
+   "slug": "sprinkling",
+   "heading": "causal set sprinkling",
+   "definition": "Sprinkling at density $\\rho$ selects points so that the expected count in a region of volume $V$ is $\\rho V$, and the induced partial order is a causal set that faithfully embeds the spacetime. In PhysProof/Foundations/Pregeometry/Sprinkling.lean the induced causal order is shown to be a genuine partial order \u2014 sprinklingCausalOrder_refl, _trans, and _antisymm are proved theorems \u2014 while the Sprinkling structure's quantitative results, SprinklingExpectedCountHolds.placeholder and the Myrheim-Meyer estimators, are declared as *.placeholder axioms, not proved. Related to spectral dimension and pregeometry.",
+   "prior": "Intuitively, scatter points into a spacetime at random like raindrops landing on a sheet (a Poisson process), then keep only the record of who could causally influence whom. That bare order relation already remembers both the volume (how many points) and the causal structure of the region."
+  },
+  {
+   "slug": "myrheim-meyer-dimension",
+   "heading": "Myrheim-Meyer dimension",
+   "definition": "The Myrheim-Meyer estimator relates the ordering fraction (the density of relations, equivalently the abundance of length-2 causal intervals) to the Minkowski dimension $d$ via a known closed-form function. In PhysProof/Foundations/Pregeometry/Sprinkling.lean both MyrheimMeyerDimensionHolds.placeholder and MyrheimMeyer2dHolds.placeholder are declared as *.placeholder axioms \u2014 stated with the intended types but not proved. It reads dimension off a sprinkled causal set, an order-theoretic counterpart to the heat-kernel spectral dimension.",
+   "prior": "Intuitively, you can recover the dimension of spacetime from nothing but a bare causal order: count what fraction of all point-pairs are causally related (one before the other). Higher dimensions make far fewer pairs comparable, so that fraction pins down the dimension."
+  },
+  {
+   "slug": "faithful-embedding",
+   "heading": "faithful embedding / Hauptvermutung",
+   "definition": "A faithful embedding maps a causal set into a Lorentzian manifold so that the discrete order matches the causal order and the number of elements in any region $\\approx$ its spacetime volume $V$ in fundamental units. The Hauptvermutung asserts any two manifolds a causet faithfully embeds into are approximately isometric; Malament's theorem (1977) supplies the rigidity half (causal isomorphism $\\Rightarrow$ conformal isometry). In PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean the embedding is defined and order-preservation/reflection are proved, but LorentzianManifold is axiomatized and the three deep results (Hauptvermutung, Malament, Kleitman&ndash;Rothschild) are carried by named *.placeholder axioms &mdash; stated, not proved here. Related: pregeometry, triangle.",
+   "prior": "Intuitively, if spacetime is really a giant discrete set of events with a \"happens-before\" ordering, then that order plus a simple count of how many events fit in a region ought to recover the smooth geometry. The Hauptvermutung (German for \"main conjecture\") says it does so in essentially one way: the discrete data fixes the continuum."
+  },
+  {
+   "slug": "benincasa-dowker-action",
+   "heading": "Benincasa&ndash;Dowker action",
+   "definition": "The Benincasa&ndash;Dowker action is $S = \\sum_k C_k^{(d)} N_k$, where $N_k$ counts order-intervals containing exactly $k$ elements and $C_k^{(d)}$ are dimension-dependent combinatorial coefficients. In PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean the action and the exact 2D coefficients are defined (bdCoefficient, with $C_0=2,\\ C_1=-8,\\ C_2=8$); bdAction_singleton and a concrete 2D-chain example are proved (asserted sorry-free via assert_no_sorry guards). The continuum-limit claim &mdash; that $S$ converges to the Einstein&ndash;Hilbert action &mdash; is carried by the named axiom BDActionContinuumLimitHolds.placeholder, not proved here. See causal set, pregeometry, triangle.",
+   "prior": "Intuitively, general relativity has an \"action\" &mdash; a single number you minimize to get Einstein's equations. A causal set has no smooth metric to plug in, so the trick is to read curvature off pure combinatorics: count tiny order-intervals (how many events sit causally between two given events), weight the counts by fixed numbers, and the weighted sum reproduces the Einstein&ndash;Hilbert action."
+  },
+  {
+   "slug": "classical-sequential-growth",
+   "heading": "classical sequential growth",
+   "definition": "Classical sequential growth (CSG) is the causal-set analog of a path integral: a stochastic birth process building a labelled causal set under two constraints &mdash; Bell causality (transition probabilities depend only on the past of the new element) and general covariance (probabilities depend only on the unlabelled order). In PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean the supporting structures (BellCausality, GeneralCovariance, causet-preservation) are defined and several supporting theorems proved; the Rideout&ndash;Sorkin classification of all admissible growth laws is carried by the named axiom RideoutSorkinClassificationHolds.placeholder &mdash; the classification is stated, not proved here. Related: faithful embedding, pregeometry.",
+   "prior": "Intuitively, instead of writing down a whole universe at once, you grow it one event at a time: each new event is \"born\" and picks which already-existing events are in its past. Surprisingly, demanding that this process be causal (your choice can't depend on events spacelike to you) and label-independent pins the random growth law down to essentially one parametric family."
+  }
+ ]
+}

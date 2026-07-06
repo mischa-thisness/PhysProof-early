@@ -1,0 +1,36 @@
+{
+ "id": "physics-inform-1",
+ "section": "Physics & information theory (extended)",
+ "terms": [
+  {
+   "slug": "stones-theorem",
+   "heading": "Stone's theorem",
+   "definition": "The correspondence between (unbounded) self-adjoint operators H and strongly-continuous one-parameter unitary groups U(t) = exp(\u2212iHt): every such group has a unique self-adjoint generator and vice versa. The bridge from a Hamiltonian to time evolution; a backbone of the unbounded-operator library and the Wightman reconstruction. The s498 AnalyticOrbit chain (40 lemmas) builds its analytic-vector isometry layer.",
+   "prior": "Intuitively, Stone's theorem says energy and time evolution are two sides of one coin: every self-adjoint Hamiltonian $H$ generates a unique smooth flow $U(t) = e^{-iHt}$ that pushes states forward in time, and every such flow comes from exactly one $H$. It's the rigorous bridge from \"here is the energy operator\" to \"here is how the system evolves.\""
+  },
+  {
+   "slug": "lattice-gauge",
+   "heading": "lattice gauge theory",
+   "definition": "Discretizing a gauge field onto a finite lattice (the Wilson action) so the path integral is well-defined, then taking the spacing a \u2192 0. The Clay-endorsed constructive route to the mass gap: gauge invariance is exact at every spacing (proved), and Poincar\u00e9 covariance is recovered in the continuum limit via OS reconstruction.",
+   "prior": "Intuitively, lattice gauge theory tames an ill-defined continuous path integral by first putting the field on a finite grid, where everything is just a big but well-defined sum, and then shrinking the grid spacing to zero. It's the rigorous, Clay-endorsed on-ramp to the Yang-Mills mass gap."
+  },
+  {
+   "slug": "transfer-matrix",
+   "heading": "transfer matrix",
+   "definition": "The operator that evolves a lattice system by one time slice; the logarithm of the ratio of its two largest eigenvalues is the lattice mass gap. Reduces \"does a gap exist?\" to a spectral-gap question about a single operator \u2014 the mechanism behind the proved 2-D SU(N) exact solution (\u0394 = g\u00b2N/2).",
+   "prior": "Intuitively, the transfer matrix is the single-step \"clock tick\" that advances a lattice system by one time slice; applying it repeatedly runs the whole evolution. The size of the gap between its two largest eigenvalues is precisely the mass gap, so a hard existence question collapses to one eigenvalue comparison."
+  },
+  {
+   "slug": "reflection-positivity",
+   "heading": "reflection positivity",
+   "definition": "The Osterwalder-Schrader axiom (OS3) guaranteeing that a Euclidean field theory reconstructs to a genuine Hilbert space with a positive-definite inner product \u2014 the condition that makes OS reconstruction produce real quantum mechanics rather than a formal artifact.",
+   "prior": "Intuitively, after rotating to imaginary time you have a statistical-mechanics model, and you need to be sure it rotates back into real quantum mechanics rather than nonsense. Reflection positivity is the one condition that guarantees the reconstructed inner product is genuinely positive \u2014 i.e. that probabilities come out non-negative."
+  },
+  {
+   "slug": "cluster-expansion",
+   "heading": "cluster expansion / KP criterion",
+   "definition": "A convergent series expansion of the lattice partition function into \"polymers\"; the Koteck\u00fd-Preiss (KP) criterion is the convergence condition. The analytic machinery that proves correlations decay exponentially (hence a gap) in the strong-coupling regime of the constructive pipeline.",
+   "prior": "Intuitively, when interactions are weak, far-apart parts of a system are nearly independent, so a complicated partition function breaks into small, mostly-independent \"blobs\" whose contributions you can sum one at a time. The cluster expansion makes that bookkeeping precise, and the KP criterion tells you when the sum actually converges \u2014 which is how you prove correlations die off exponentially (a gap)."
+  }
+ ]
+}

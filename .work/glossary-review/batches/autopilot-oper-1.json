@@ -1,0 +1,36 @@
+{
+ "id": "autopilot-oper-1",
+ "section": "Autopilot & operations",
+ "terms": [
+  {
+   "slug": "build-queue",
+   "heading": "build-queue",
+   "definition": "The in-house construction backlog (make build-queue) of mathematics PhysProof will build itself, in priority order, per the Yang-Mills Construction Charter. It replaces the older \"Mathlib-blocked\" framing: when a proof needs infrastructure Mathlib lacks, that gap is a build-queue item to construct here, not an upstream dependency to wait on. When the attackable-sorry pool is dry, build-queue construction is the default work.",
+   "prior": ""
+  },
+  {
+   "slug": "charter",
+   "heading": "Yang-Mills Construction Charter",
+   "definition": "The session-397 commitment (docs/YANG-MILLS-CONSTRUCTION.md) that PhysProof builds every layer of constructive 4-D QFT mathematics in-house \u2014 a 15-layer stack, ~100k LOC aggregate \u2014 regardless of Mathlib status. Mathlib is a peer, not an upstream; \"the Clay Prize has no Mathlib clause.\" Read it before classifying any sorry as \"Mathlib-blocked\": on the YM road there are no Mathlib blockers, only build-queue items.",
+   "prior": ""
+  },
+  {
+   "slug": "mathlib-debt",
+   "heading": "Mathlib-debt",
+   "definition": "The registry of axioms each tagged with a target PhysProof file, an estimated LOC, and a charter layer \u2014 the in-house construction each axiom will be discharged against (not parked on a Mathlib PR queue). Surfaced in #print axioms and the dashboard axiom ledger so the cost of every assumed result is visible.",
+   "prior": "Intuitively, every time a proof assumes a result that hasn't been built yet, that assumption is logged like a debt \u2014 with the file, the estimated lines of code, and the construction layer that will eventually pay it off in-house. Surfacing it keeps the true cost of each assumed result visible rather than hidden."
+  },
+  {
+   "slug": "axiom-discharge",
+   "heading": "axiom-discharge",
+   "definition": "Closing a theorem whose body is a single invocation of a named project axiom (theorem foo ... := foo_axiom args). Detected by detect-axiom-discharge.py and classified as the axiom-discharged proof-kind (68 of the 812 done as of s588) \u2014 kept separate from genuine so the headline count never conflates \"assumed via a tracked axiom\" with \"proved.\" A capstone discharged this way carries an honest *_unconditional witness-depth companion. Distinct from a circular discharge, where the axiom IS the conclusion verbatim (a core-principle violation).",
+   "prior": "Intuitively, this is \"proving\" a theorem by citing one assumption you already wrote down \u2014 the proof body is literally just \"because the axiom says so.\" That's legitimate bookkeeping as long as the axiom is honestly tracked and isn't simply the conclusion in disguise, so it gets its own bucket rather than counting as a from-scratch proof."
+  },
+  {
+   "slug": "exfalso",
+   "heading": "exfalso (vacuous close)",
+   "definition": "Closing a goal by deriving it from a false or unsatisfiable hypothesis (False implies anything). It yields no information \u2014 the theorem is true only because its premises can never hold. Detected by detect-exfalso-vacuous.py and classified vacuous. PhysProof's policy: use exfalso only on a genuine contradiction; otherwise leave a sorry.",
+   "prior": "Intuitively, if your hypotheses can never all be true at once, then anything follows from them for free \u2014 but you've learned nothing, because the situation never arises. Closing a theorem this way is only honest when the contradiction is real; otherwise it's an empty win."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "information-co-9",
+ "section": "Information & computation",
+ "terms": [
+  {
+   "slug": "matrioshka-brain",
+   "heading": "Matrioshka brain / Dyson sphere",
+   "definition": "The point is a thermodynamic ceiling, not engineering: each shell runs cooler than the last, and the stack is ultimately bounded by the Landauer limit on the energy cost of erasing a bit, $E \\ge k_B T \\ln 2$ \u2014 the colder the outer shell, the cheaper each irreversible operation. It is the cosmological cousin of the ultimate laptop: where that bounds compute by mass-energy and the speed of light, the Matrioshka brain bounds it by a star's luminosity and the temperature gradient out to deep space. PhysProof has no Lean anchor for this concept; it is reference context for the thermodynamic-grounding intuitions behind AWARENESS condition A2.",
+   "prior": "Intuitively, a Dyson sphere is a shell built around a star to capture nearly all of its light; a Matrioshka brain nests several such shells like Russian dolls, each one running computation on the waste heat radiated by the shell inside it. It is a thought-experiment for the largest computer the laws of thermodynamics would let you build around a single sun."
+  },
+  {
+   "slug": "reservoir-computing",
+   "heading": "Reservoir computing",
+   "definition": "The reservoir is left random and untouched; learning is reduced to fitting one linear layer, which makes training cheap and stable (this is the idea behind echo-state networks and liquid-state machines). It works because a high-dimensional nonlinear system with fading memory implicitly computes a vast basis of temporal features, and a linear combination of a rich enough basis is already a universal approximator. PhysProof has no Lean anchor for this concept; it is reference context \u2014 a reminder that \"computation\" can be hosted by generic physical dynamics, a theme adjacent to the structural AWARENESS reading of substrate-independent information processing.",
+   "prior": "Intuitively, instead of training a whole network, you let a fixed, richly nonlinear dynamical system \u2014 the \"reservoir\" \u2014 do the hard work of mixing your input into a high-dimensional swirl of features, and then train only a thin linear read-out on top of it. Almost any sufficiently complex dynamics will do, even a bucket of water or a tangle of analog electronics."
+  },
+  {
+   "slug": "reversible-computation",
+   "heading": "reversible computation (Bennett)",
+   "definition": "A logic gate is reversible when its input-to-output map is a bijection, so the input is recoverable from the output. Bennett (1973) showed any computation can be rearranged into reversible steps by keeping a record (a \"history tape\") instead of erasing, and Fredkin & Toffoli (1982) gave reversible gates (Fredkin, Toffoli) that are universal for Boolean logic. The thermodynamic payoff pairs with Landauer's principle: only the irreversible act of erasing one bit must dissipate at least $k_B T \\ln 2$ of heat, so a fully reversible computer has no such lower bound. This refines the constructor-theory reading of which transformations are possible and sets the erasure floor in Lloyd's ultimate laptop. PhysProof formalizes the combinatorial core in Foundations/ReversibleComputation.lean: fredkinGate_bijective / _involutive / _conservative, toffoliGate_bijective, and the bridge unitary_is_revers",
+   "prior": "Intuitively, a computation that never throws a bit away can, in principle, run at zero energy cost \u2014 you can always run it backwards to recover the inputs. The energy bill of computing comes not from doing the logic but from forgetting the intermediate results."
+  },
+  {
+   "slug": "graph-basics",
+   "heading": "graph: vertices, edges, degree, adjacency",
+   "definition": "Formally a graph $G = (V, E)$ is a set of vertices (nodes) $V$ together with a set of edges $E$, each edge joining a pair of vertices. The degree $\\deg(v)$ of a vertex is the number of edges incident to it. The adjacency matrix $A$ records the wiring: $A_{ij} = 1$ when vertices $i$ and $j$ share an edge and $0$ otherwise (so for a simple undirected graph $A$ is symmetric with zero diagonal, and the row sums recover the degrees, $\\deg(i) = \\sum_j A_{ij}$). The adjacency matrix and the diagonal degree matrix combine into the graph Laplacian $L = D - A$, whose eigenvalues expose deeper structure: the spectral gap and the Cheeger bottleneck. PhysProof treats its own module dependency network as exactly such a graph \u2014 modules are vertices, imports are edges \u2014 which is what lets the dashboard apply spectral and entropy tools to the proof corpus itself. (Foundational concept; no single Lean anc",
+   "prior": "Intuitively, a graph is dots joined by lines \u2014 picture a subway map: the stations are the dots, the track segments are the lines. A dot's degree is just how many lines touch it, and the adjacency table is a checklist of which dots are wired directly to which."
+  },
+  {
+   "slug": "connectivity",
+   "heading": "connected components / connectivity",
+   "definition": "Two vertices are in the same connected component when a path of edges joins them; the components are the maximal mutually-reachable sets, and a graph is connected when it has exactly one. This shows up spectrally: in the graph Laplacian $L = D - A$ (built from the adjacency and degree matrices), the multiplicity of the eigenvalue $0$ equals the number of connected components, so a single zero eigenvalue certifies connectivity. How robustly connected the graph is \u2014 how hard it is to split \u2014 is read off the spectral gap $\\lambda_2$ (the smallest nonzero Laplacian eigenvalue) and bounded against the worst bottleneck by the Cheeger inequality $\\tfrac{1}{2}\\lambda_2 \\le h(G) \\le \\sqrt{2\\lambda_2}$. PhysProof uses this on its own dependency graph: a large $\\lambda_2$ means no single module can be removed to fracture the proof corpus. (Foundational concept; no single Lean anchor file.)",
+   "prior": "Intuitively, a connected component is one island in a graph \u2014 a clump of nodes you can walk between by following edges, with no bridge to the other islands. A graph is \"connected\" when it is a single island; connectivity measures how many edges (or nodes) an adversary would have to cut to break that island apart."
+  }
+ ]
+}

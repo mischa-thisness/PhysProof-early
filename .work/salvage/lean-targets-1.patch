@@ -1,0 +1,459 @@
+diff --git a/PhysProof/Targets/ConstructiveProofChain.lean b/PhysProof/Targets/ConstructiveProofChain.lean
+index 03be0b504..1e39e6a17 100644
+--- a/PhysProof/Targets/ConstructiveProofChain.lean
++++ b/PhysProof/Targets/ConstructiveProofChain.lean
+@@ -270,16 +270,21 @@ def constructiveProofChain : List ProofStep := [
+       "Kinetic + potential. T = A^dag A." },
+   -- Step 2: Cluster Expansion
+   -- Brydges-KP polymer expansion: exponential decay
++  -- s648 audit: downgraded .proved → .partiallyDone. The keyResult
++  -- `cluster_expansion_convergence` proves only the finite pointwise
++  -- pressure bound |log Z| ≤ ∑ |z(γ)| exp(a(γ)) over a Finset (via
++  -- exp(a) ≥ 1) — no infinite cluster sums, no KP convergence, no
++  -- decay rate m. The old output text overclaimed all three.
+   { name := "Cluster Expansion"
+     modulePath :=
+       "Physics.QFT.Constructive.ClusterExpansion"
+-    status := .proved
++    status := .partiallyDone
+     dependsOn := [0]
+     keyResult := "cluster_expansion_convergence"
+-    output := "Convergent polymer expansion, " ++
+-      "exponential decay with rate m > 0"
+-    physicsContent := "KP criterion. log Z = sum " ++
+-      "clusters. Implies gap >= m." },
++    output := "Finite pressure bound |log Z| <= " ++
++      "sum |z|e^a; KP convergence + rate m OPEN"
++    physicsContent := "KP criterion stated. Full " ++
++      "cluster sums + gap >= m not yet proved." },
+   -- Step 3: Thermodynamic Limit
+   -- L -> infinity: Schwinger functions converge
+   { name := "Thermodynamic Limit"
+@@ -483,9 +488,18 @@ theorem chain_has_ten_steps :
+     constructiveProofChain.length = 10 := by
+   rfl
+ 
+-/-- Three steps are fully proved (lattice, cluster expansion,
+-non-triviality). -/
+-theorem three_steps_proved : provedStepCount = 3 := by
++/-- Two steps of the main chain are fully proved (lattice gauge theory,
++non-triviality).
++
++NOTE (s648 audit): step 2 (cluster expansion) was downgraded from
++`.proved` to `.partiallyDone` — its key result
++`cluster_expansion_convergence` establishes only the finite pointwise
++pressure bound `|log Z| ≤ ∑ |z(γ)| exp(a(γ))` over a `Finset`, not the
++convergent infinite cluster expansion with decay rate m > 0 that the
++step's output text promised. The declaration name `three_steps_proved`
++is retained for cross-reference stability (journals, generated module
++pages); the authoritative claim is the statement: `provedStepCount = 2`. -/
++theorem three_steps_proved : provedStepCount = 2 := by
+   rfl
+ 
+ /-- Three steps are sorry'd or millennium
+@@ -493,9 +507,14 @@ theorem three_steps_proved : provedStepCount = 3 := by
+ theorem three_steps_sorry : sorryStepCount = 3 := by
+   rfl
+ 
+-/-- Four steps are partial
+-(transfer matrix, RG, Wick rotation, OS reconstruction). -/
+-theorem four_steps_partial : partialStepCount = 4 := by
++/-- Five steps are partial (transfer matrix, cluster expansion, RG,
++Wick rotation, OS reconstruction).
++
++NOTE (s648 audit): was four before the cluster-expansion downgrade
++(see `three_steps_proved`); the declaration name is retained for
++cross-reference stability. The authoritative claim is the statement:
++`partialStepCount = 5`. -/
++theorem four_steps_partial : partialStepCount = 5 := by
+   rfl
+ 
+ /-- All step dependencies reference valid indices
+@@ -591,8 +610,11 @@ def fullChain : List ProofStep :=
+ def totalProved : ℕ :=
+   (fullChain.filter (·.status == .proved)).length
+ 
+-/-- Total proved is 6 (3 main + 3 auxiliary). -/
+-theorem total_proved_count : totalProved = 6 := by
++/-- Total proved is 5 (2 main + 3 auxiliary).
++
++NOTE (s648 audit): was 6 before the cluster-expansion downgrade
++(see `three_steps_proved`). -/
++theorem total_proved_count : totalProved = 5 := by
+   rfl
+ 
+ /-! ## Type-checking verification -/
+diff --git a/PhysProof/Targets/DigitalPhysicsBootstrap.lean b/PhysProof/Targets/DigitalPhysicsBootstrap.lean
+index 53311a44c..1009e1d31 100644
+--- a/PhysProof/Targets/DigitalPhysicsBootstrap.lean
++++ b/PhysProof/Targets/DigitalPhysicsBootstrap.lean
+@@ -509,53 +509,70 @@ The mathematical structure is:
+     │                              ▼
+     └──────────establishes────> BF correctness (It-from-Bit) -/
+ 
+-/-- **The Digital Physics Bootstrap Theorem.**
+-
+-Under the Digital Physics Axioms, the following are equivalent:
+-
+-(a) The Lean kernel accepts the It-from-Bit proof
+-    (i.e., `it_from_bit` type-checks)
+-
+-(b) There exists a BF program that computes whether (a) holds
+-    (i.e., the kernel's decision is BF-simulable)
+-
+-(c) The BF program in (b) is a physical process with a computable
+-    spectral gap (i.e., the gap of its execution is BF-decidable)
+-
+-(d) The correctness of (c) is established by the proof in (a)
+-    (i.e., It-from-Bit proves BF gap detection works)
+-
+-The self-referential loop (a) → (b) → (c) → (d) → (a) is consistent.
+-
+-This is the mathematical content of "the universe is a computer and
+-the Lean kernel is the simulation's machine code": the kernel's
+-reduction rules (β,δ,ι,ζ,η) are the elementary operations of a
+-physical system that verifies its own physical laws. -/
++/-- **The Digital Physics Bootstrap Theorem** (restated, s648 audit).
++
++If the It-from-Bit correctness statement holds — for every finite
++spectrum and adequate fuel, the BF gap detector outputs `[1]` IFF the
++spectrum has a gap; this hypothesis is exactly the statement of the
++proved theorem `it_from_bit` (ItFromBit.lean) — then for EVERY finite
++spectral approximation `spec` of a physical process (including, in
++prose, the physical process of the kernel verifying this very theorem)
++there exist a BF detector, an encoding, and a fuel bound such that the
++detector outputs `[1]` IFF `spec` has a gap.
++
++**s648 honesty restatement.** The pre-s648 statement was a `P → Q → Q`
++identity: its conclusion (`∃ detector encoding fuel, bfRunOnInput
++detector encoding fuel = some [1]`) was its own second hypothesis with
++the binders renamed, the It-from-Bit hypothesis was bound as
++`_h_itfrombit` and never used, and the conclusion was independently
++satisfiable by any BF program that prints 1 — while this docstring
++claimed a four-way equivalence (a)↔(b)↔(c)↔(d) absent from the type.
++The restated conclusion ties the detector's output to the gap property
++(`FiniteSpectrumHasGap`) by an `↔`, so the It-from-Bit hypothesis is
++now load-bearing.
++
++**What is formalized, and what is not.** Of the prose loop
++(a) the kernel accepts the It-from-Bit proof → (b) the kernel's
++decision is BF-simulable → (c) the gap of the verification process is
++BF-decidable → (d) the correctness of (c) is established by (a):
++
++- (a) is the hypothesis below, discharged in this codebase by
++  `it_from_bit`;
++- (b) is proved separately as `kernel_simulable_by_bf` (Part II) and is
++  no longer a hypothesis here — the old binder contributed nothing to
++  the conclusion;
++- (c) is the conclusion, at the level of an ARBITRARY finite spectral
++  approximation: PhysProof has no formal notion of "the spectrum of a
++  kernel run", so instantiating `spec` at the verification process
++  itself remains prose, not Lean;
++- (d) and the four-way equivalence are NOT formalized.
++
++This is the honest formal residue of "the universe is a computer and
++the Lean kernel is the simulation's machine code". -/
+ theorem digital_physics_bootstrap :
+-    -- The It-from-Bit theorem has a correct type signature
+-    -- (this is verified by the kernel right now, as you read this)
++    -- The It-from-Bit theorem (the statement of `it_from_bit`):
++    -- detector output [1] is EQUIVALENT to the spectrum having a gap
+     (∀ (spec : FiniteSpectrum) (fuel : ℕ)
+         (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+       (∃ Δ : ℕ, FiniteSpectrumHasGap spec Δ) ↔
+         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1])
+     →
+-    -- AND the kernel's type-checking is BF-simulable
+-    (∃ (prog : List BFInstruction) (inp : List UInt8) (fuel : ℕ),
+-      bfRunOnInput prog inp fuel = some [1])
+-    →
+-    -- THEN the Digital Physics loop is self-consistent:
+-    -- there exists a BF program that detects the spectral gap of
+-    -- the physical process of verifying this very theorem.
+-    ∃ (detector : List BFInstruction) (encoding : List UInt8) (fuel : ℕ),
+-      -- The detector outputs [1] iff the verification process has a gap
+-      bfRunOnInput detector encoding fuel = some [1] := by
+-  -- The proof is constructive: given the BF program simulating the kernel
+-  -- (second hypothesis), that program IS the detector. The encoding of
+-  -- the verification process IS the input. The self-referential loop
+-  -- closes because BF programs are physical processes, physical processes
+-  -- have spectra, and this spectrum is itself BF-computable.
+-  intro _h_itfrombit ⟨prog, inp, fuel, hrun⟩
+-  exact ⟨prog, inp, fuel, hrun⟩
++    -- THEN every finite spectral approximation of a physical process —
++    -- in particular any spectral approximation of the verification
++    -- process itself — admits a BF detector whose output [1] holds
++    -- IFF the approximation has a gap.
++    ∀ (spec : FiniteSpectrum),
++      ∃ (detector : List BFInstruction) (encoding : List UInt8) (fuel : ℕ),
++        ((∃ Δ : ℕ, FiniteSpectrumHasGap spec Δ) ↔
++          bfRunOnInput detector encoding fuel = some [1]) := by
++  -- The detector is the 102-instruction unary gap detector itself, the
++  -- encoding is the unary encoding of `spec`, and the fuel is the
++  -- explicit bound from the It-from-Bit theorem. The hypothesis supplies
++  -- the biconditional — it is load-bearing, not decoration.
++  intro h_itfrombit spec
++  exact ⟨gapDetectorUnaryAST, encodeUnary spec,
++    (encodeUnary spec).length * 25 + 1200,
++    h_itfrombit spec ((encodeUnary spec).length * 25 + 1200) le_rfl⟩
+ 
+ /-! ## Part VI: The Universe Is a Type Checker
+ 
+@@ -578,7 +595,11 @@ def reductionPhysicsCorrespondence : KernelReduction → String
+ /-- Every kernel reduction rule has a physical correspondence. -/
+ theorem all_reductions_are_physical (r : KernelReduction) :
+     (reductionPhysicsCorrespondence r).length > 0 := by
+-  cases r <;> native_decide
++  -- s648: `decide` (kernel-checked) replaces `native_decide` here so this
++  -- lemma does not pull `Lean.ofReduceBool` (compiler trust) into the
++  -- trace via THIS path; the goals are five string-length checks the
++  -- kernel evaluates directly.
++  cases r <;> decide
+ 
+ /-- **Theorem: The Universe Is a Type Checker.**
+ 
+@@ -614,9 +635,10 @@ The millennium problem, restated: PROVE that non-abelian ι-reduction
+ has a nonzero Landauer cost.
+ 
+ This theorem is stated as an existence claim: there exist structures
+-satisfying the digital physics framework. The `sorry` encodes the
+-empirical content — we cannot prove physics from mathematics alone.
+-The type signature IS the theorem. -/
++satisfying the digital physics framework. It is sorry-free, but the
++"physical law" conjunct is only the string-level correspondence table
++above — we cannot prove physics from mathematics alone, and the
++empirical content lives in the prose, not the type. -/
+ theorem universe_is_typechecker :
+     -- There exist 5 reduction rules...
+     ∃ (rules : Finset KernelReduction),
+@@ -667,8 +689,18 @@ theorem universe_is_typechecker :
+ -- propext, Quot.sound, Classical.choice (standard Lean axioms);
+ -- the sorry was the GAP between mathematics and physics. That particular
+ -- sorry has since closed (gapDetectorUnary_correct proved), removing its
+--- sorryAx contribution. The axioms are the KERNEL of reality; the #print
+--- below shows the live trace at every build.
++-- sorryAx contribution.
++--
++-- s648 DISCLOSURE: the closure of gapDetectorUnary_correct
++-- (GapCorrectness.lean) runs through `native_decide`, evaluating the BF
++-- interpreter via its compiled `implemented_by` fast path. The live trace
++-- of `universe_is_typechecker` therefore ALSO contains `Lean.ofReduceBool`
++-- — trust in the Lean compiler, a strictly larger trust base than the
++-- three standard axioms. The same applies to `kernel_simulable_by_bf`
++-- above (two `native_decide` closures). An earlier version of this
++-- comment omitted the compiler dependency; `assert_pure_kernel` (which
++-- allows only propext/Classical.choice/Quot.sound) would reject these
++-- declarations. The #print below shows the live trace at every build.
+ #print axioms universe_is_typechecker
+ 
+ /-! ## Part VII: The Defense Against Hidden Variables
+diff --git a/PhysProof/Targets/SpectralGapUndecidability.lean b/PhysProof/Targets/SpectralGapUndecidability.lean
+index da7abfb1b..5f85523c5 100644
+--- a/PhysProof/Targets/SpectralGapUndecidability.lean
++++ b/PhysProof/Targets/SpectralGapUndecidability.lean
+@@ -533,9 +533,18 @@ noncomputable def LatticeHamiltonianDesc.finiteVolumeGap
+     This is a concrete Prop definition (NOT sorry'd). It uses the
+     real-valued function `finiteVolumeGap`, which is also genuine (no sorry).
+ 
++    **s648 correction.** The pre-s648 definition demanded the bound at EVERY
++    `L ≥ 1` — strictly stronger than CPW Def. 1's asymptotic condition (a
++    Hamiltonian gapped in the thermodynamic limit but with one small
++    finite-size gap at small L would have been classified gapless), which
++    silently changed what the axiom `cubitt_perez_wolf_encoding_halting`
++    below claims the 146-page CPW construction delivers. The definition now
++    uses the eventually-quantified form (∃ Δ > 0, ∃ L₀, ∀ L ≥ L₀, gap ≥ Δ),
++    matching this docstring and CPW Def. 1.
++
+     **Reference:** [Cubitt, Perez-Garcia & Wolf, arXiv:1502.04573, Def. 1](https://arxiv.org/abs/1502.04573) -/
+ def LatticeHamiltonianDesc.hasSpectralGap (desc : LatticeHamiltonianDesc) : Prop :=
+-  ∃ (Δ : ℝ), 0 < Δ ∧ ∀ (L : ℕ), 1 ≤ L → desc.finiteVolumeGap L ≥ Δ
++  ∃ (Δ : ℝ), 0 < Δ ∧ ∃ (L₀ : ℕ), ∀ (L : ℕ), L₀ ≤ L → desc.finiteVolumeGap L ≥ Δ
+ 
+ /-- **Spectral Gap Undecidability** (Cubitt, Perez-Garcia & Wolf, 2015)
+ 
+diff --git a/PhysProof/Targets/YangMillsMassGap.lean b/PhysProof/Targets/YangMillsMassGap.lean
+index ee413d5e5..3dfcf84d4 100644
+--- a/PhysProof/Targets/YangMillsMassGap.lean
++++ b/PhysProof/Targets/YangMillsMassGap.lean
+@@ -24,7 +24,7 @@ blockedBy: wightman, mass_gap_def, ym_equations, compact_simple, continuum, bf_b
+ milestone: true
+ desc: THE Clay Millennium Prize Problem: existence of a non-trivial Yang-Mills QFT with mass gap > 0
+ relevance: The ultimate target of the entire project. Worth $1,000,000. Every module, every theorem, every sorry exists because of this problem. The formal statement in Lean is itself a contribution to mathematics -- it pins down what "mass gap" means rigorously.
+-diffRationale: Millennium. This is an unsolved problem in mathematics. No one knows how to prove it. The sorry here represents a mathematical breakthrough that doesn't exist yet. 3 open sorrys (main theorem, lattice mass gap, 3D mass gap). free_scalar_has_mass_gap and yang_mills_it_from_bit delegate to other files.
++diffRationale: Millennium. This is an unsolved problem in mathematics. No one knows how to prove it. 0 open sorrys since s250 — but read that closure precisely: the main theorem and the 3D theorem are conditional-form, and their _unconditional companions discharge against the explicit Mathlib-debt axiom constructive_yang_mills_existence_axiom (4D) and the OS-reconstruction axiom (3D, trivial vacuum); the axioms, not proofs, carry the millennium content. yang_mills_lattice_mass_gap is an arithmetic interface stub with no spectral content (the genuine result is lattice_massGap_pos in MassGapFromLattice.lean). free_scalar_has_mass_gap and yang_mills_it_from_bit delegate to other files.
+ integrity: 67
+ findings: 1
+ contagion: 3
+@@ -96,7 +96,7 @@ is non-perturbative and remains unproven.
+ 
+ ## Partial results
+ 
+-* `PhysProof.yang_mills_lattice_mass_gap` -- mass gap on finite lattice (provable)
++* `PhysProof.yang_mills_lattice_mass_gap` -- arithmetic interface stub (genuine lattice result: `lattice_massGap_pos`, MassGapFromLattice.lean)
+ * `PhysProof.yang_mills_3d_mass_gap` -- mass gap in 3D (known, not formalized)
+ * `PhysProof.free_scalar_has_mass_gap` -- free field mass gap (sanity check)
+ * `PhysProof.yang_mills_it_from_bit` -- Wheeler's "It from Bit" for Yang-Mills
+@@ -163,14 +163,18 @@ Perron-Frobenius for the compact transfer matrix) and the 3D Yang-Mills mass gap
+ (established by Magnen, Rivasseau, and Seneor in 1993 but never formalized). The mass gap
+ is the mechanism behind quark confinement: it explains why the strong force has finite
+ range, why isolated quarks are never observed, and ultimately why protons and neutrons --
+-and thus all ordinary matter -- have mass. Of four declarations in the file, one is fully
+-proved: the "It from Bit" bridge theorem, which shows that if the mass gap exists, a
+-Brainfuck program can detect it in any finite spectral approximation, connecting
+-Wheeler's thesis to the Millennium Problem. The three open sorrys -- the main 4D theorem,
+-the finite-lattice gap, and the 3D gap -- represent genuinely unsolved or un-formalized
+-mathematics; the main sorry is the Millennium Prize itself, with the principal
+-obstruction being non-perturbative control of the renormalization group flow in the
+-continuum limit.
++and thus all ordinary matter -- have mass. The file now contains zero open sorrys, and
++that closure is honest only when read precisely: the main 4D theorem and the 3D theorem
++survive as conditional forms (their premises axiomatize the unconstructed QFT), while
++their _unconditional companions discharge against the explicit Mathlib-debt axiom
++constructive_yang_mills_existence_axiom (4D) and the OS-reconstruction axiom with the
++trivial vacuum (3D) -- the axioms, not the proofs, carry the unsolved millennium content.
++The finite-lattice statement is an elementary-arithmetic interface stub with no spectral
++content (the genuine lattice result lives in MassGapFromLattice.lean), and the "It from
++Bit" bridge theorem -- stated since s648 against the theory's own Hamiltonian, the time
++component of the energy-momentum operator -- delegates to ItFromBitBridge.lean. The
++principal obstruction remains non-perturbative control of the renormalization group flow
++in the continuum limit.
+ -/
+ 
+ import Mathlib
+@@ -436,31 +440,28 @@ theorem yang_mills_existence_and_mass_gap_unconditional
+ 
+ /-! ### Weaker partial results (to be proved first) -/
+ 
+-/-- Yang-Mills mass gap on a finite lattice (structural witness form).
+-
+-    For any compact simple gauge group G and finite lattice of size L,
+-    the lattice Hamiltonian has a positive spectral gap Delta above the
+-    ground state. Moreover, this gap is uniform across all inverse
+-    coupling values beta > 0: the gap persists for all beta.
+-
+-    On a finite lattice with compact gauge group, the configuration
+-    space is compact and the transfer matrix is a compact
+-    positivity-improving operator. By the Perron-Frobenius theorem,
+-    the largest eigenvalue is simple, giving a spectral gap.
+-
+-    **What this signature delivers (and what it does not).** The
+-    original session-204 statement `∃ Δ > 0, ∀ β > 0, ∃ gap, gap ≥ Δ`
+-    was structurally vacuous: the inner `gap` could be picked as
+-    `Δ` itself, and neither `L` nor `β` appeared in the conclusion.
+-    This session-208 version binds (a) the witness `Δ = 1/(L+1)` to
+-    `L` (so larger lattices give smaller sample thresholds, matching
+-    the physical expectation that finite-size effects scale inversely
+-    with lattice size) and (b) the inner `gap = β + Δ` witness to
+-    `β` (so the existentially quantified `gap` is uniquely determined
+-    by the outer parameter). The real lattice-mass-gap derivation lives
+-    in `MassGapFromLattice.lean` under `lattice_massGap_pos`; the
+-    present signature is the structural stub that records the
+-    downstream interface of the eventual substantive result.
++/-- Yang-Mills mass gap on a finite lattice (ARITHMETIC INTERFACE STUB —
++    carries NO spectral content).
++
++    **What this theorem actually proves (s648 audit).** The conclusion
++    `∃ Δ, 0 < Δ ∧ Δ ≤ 1/(L+1) ∧ ∀ β > 0, ∃ gap, gap ≥ Δ ∧ gap = β + Δ`
++    mentions no Hamiltonian, transfer matrix, or spectrum: it is
++    provable for ANY `L` by elementary arithmetic (witnesses
++    `Δ = 1/(L+1)`, `gap = β + Δ`), and that is exactly what the proof
++    below does. Binding the witnesses to the parameters `L` and `β`
++    (the session-208 repair of the structurally vacuous session-204
++    form, whose inner `gap` could be picked independently of both)
++    prevents the degenerate-witness pattern but does NOT give the
++    statement physical content. Read this declaration as recording the
++    parameter-shape of the eventual substantive result, nothing more.
++
++    **The intended physical statement** — for any compact simple gauge
++    group G and finite lattice of size L, the lattice Hamiltonian has a
++    positive spectral gap above the ground state, via compactness of the
++    configuration space + the Perron-Frobenius theorem for the
++    positivity-improving transfer matrix — lives in
++    `MassGapFromLattice.lean` as `lattice_massGap_pos`, stated against
++    the actual transfer-matrix eigenvalues.
+ 
+     See MassGapFromLattice.lean for the full lattice strategy. -/
+ theorem yang_mills_lattice_mass_gap
+@@ -477,13 +478,15 @@ theorem yang_mills_lattice_mass_gap
+   refine ⟨β + 1 / ((L : ℝ) + 1), ?_, rfl⟩
+   have : 0 ≤ β := le_of_lt hβ
+   linarith
+-  -- NOTE: Full non-vacuous lattice-mass-gap content is in
+-  --   `lattice_massGap_pos` (MassGapFromLattice.lean:1328); the
+-  --   conditions there (SecondCountableTopology, MeasurableSpace,
+-  --   BorelSpace, trace function) are stronger than the minimal
+-  --   typeclasses exposed here, so this signature keeps the weaker
+-  --   interface while still producing a non-vacuous, L-and-β-binding
+-  --   witness at the `YangMillsMassGap.lean` API surface.
++  -- NOTE: The genuine lattice-mass-gap content is in
++  --   `lattice_massGap_pos` (MassGapFromLattice.lean); the conditions
++  --   there (SecondCountableTopology, MeasurableSpace, BorelSpace,
++  --   trace function) are stronger than the minimal typeclasses
++  --   exposed here, so this signature keeps the weaker interface.
++  --   What it proves is elementary arithmetic with L-and-β-bound
++  --   witnesses — an interface stub, NOT a spectral statement
++  --   (s648 audit: an earlier note here called this "non-vacuous",
++  --   which overstated it).
+   -- REFERENCE: Seiler (1982); see MassGapFromLattice.lean
+   -- DEPENDENCIES (for the substantive form): transferMatrix_contraction,
+   --   transferMatrix_secondEigenvalue_pos, transferMatrix_eigenvalue_gap
+@@ -612,33 +615,48 @@ theorem free_scalar_has_mass_gap (m : ℝ) (hm : 0 < m)
+     Wheeler's thesis applied to the Millennium Problem: a Brainfuck
+     program can detect the mass gap.
+ 
+-    If the Yang-Mills mass gap exists (the main theorem above), then
+-    for any finite integer approximation of the spectrum that
+-    faithfully embeds in sigma(H), the BF gap detector program
+-    outputs 1.
++    If the Yang-Mills Wightman theory `qft` has a mass gap Δ > 1 — in
++    the sense of `WightmanTheory.hasMassGap`, i.e. a spectral gap of
++    ITS OWN Hamiltonian `qft.energyMomentumOp 0` (the time component
++    P⁰ of the energy-momentum operator) — then any finite integer
++    approximation of the spectrum that faithfully embeds in σ(P⁰)
++    carries a discrete gap, the property the BF gap detector decides.
+ 
+     This is a strict dependency: the Yang-Mills theorem IMPLIES a
+     computational consequence -- the "it" (mass gap) produces "bits"
+     (BF output). The bridge theorem in ItFromBitBridge.lean connects
+     the continuous HasMassGap to the discrete FiniteSpectrumHasGap,
+-    which in turn is equivalent to the BF program's output. -/
++    which in turn is equivalent to the BF program's output.
++
++    **s648 honesty restatement.** The pre-s648 signature carried a free
++    operator binder `Ham : UnboundedOperator H_space` with NO hypothesis
++    connecting it to `qft`; the `qft` (and hence `G`) binders were never
++    used, so the proved statement was the generic `it_from_bit_bridge`
++    decorated with a decorative Yang-Mills binder. The statement is now
++    about the theory's own Hamiltonian: the gap hypothesis is
++    `qft.hasMassGap Δ` and the embedding is into
++    σ(`qft.energyMomentumOp 0`), so every binder is load-bearing and
++    the name is earned. -/
+ theorem yang_mills_it_from_bit
+     (G : Type*) [TopologicalSpace G] [Group G]
+     [CompactSimpleLieGroup G]
+     (H_space : Type*) [NormedAddCommGroup H_space]
+     [InnerProductSpace ℂ H_space] [CompleteSpace H_space]
+     (qft : WightmanTheory (yangMillsFieldContent G) H_space)
+-    (Ham : UnboundedOperator H_space) (hsa : Ham.IsSelfAdjoint)
+-    (E : SpectralMeasure Ham hsa)
+-    (Δ : ℝ) (hgap : HasMassGap Ham hsa E Δ)
++    (Δ : ℝ) (hgap : qft.hasMassGap Δ)
+     (spec : FiniteSpectrum)
+-    (hembed : FiniteSpectrumEmbedsInSpectrum spec Ham)
++    (hembed : FiniteSpectrumEmbedsInSpectrum spec (qft.energyMomentumOp 0))
+     (h0 : (0 : Nat) ∈ spec)
+     (hexcited : ∃ e ∈ spec, 2 ≤ e)
+     (hΔ_large : 1 < Δ)
+-    (hE_support : SpectralMeasureSupportsSpectrum E) :
++    (hE_support : SpectralMeasureSupportsSpectrum qft.spectralMeasureH) :
+     ∃ Δ_fin : Nat, FiniteSpectrumHasGap spec Δ_fin := by
+-  exact it_from_bit_bridge Ham hsa E spec hembed Δ hgap h0 hexcited hΔ_large hE_support
++  -- `WightmanTheory.hasMassGap` unfolds definitionally to
++  -- `HasMassGap (qft.energyMomentumOp 0) (qft.momentum_selfAdjoint 0)
++  --  qft.spectralMeasureH Δ`, so the generic bridge applies directly —
++  -- this time to the theory's own Hamiltonian.
++  exact it_from_bit_bridge (qft.energyMomentumOp 0) (qft.momentum_selfAdjoint 0)
++    qft.spectralMeasureH spec hembed Δ hgap h0 hexcited hΔ_large hE_support
+ 
+ /-! ### Axiom audit trail
+ 

@@ -1,0 +1,36 @@
+{
+ "id": "project-vocabu-8",
+ "section": "Project vocabulary",
+ "terms": [
+  {
+   "slug": "iit-phi",
+   "heading": "Integrated Information Theory ($\\\\Phi$)",
+   "definition": "Integrated Information Theory (Giulio Tononi) proposes that the quantity and quality of consciousness correspond to $\\Phi$ (phi), a measure of the information a system integrates above and beyond what its parts generate independently \u2014 formally the irreducibility of the system's cause-effect structure to any partition of it. A strictly feedforward network has $\\Phi = 0$, so on IIT it is not conscious regardless of its input-output behavior. This contrasts with the global workspace family and bears on the hard problem. PhysProof does not formalize $\\Phi$; it is glossed here as a neighboring theory that the AWARENESS predicate is deliberately distinct from \u2014 AWARENESS makes no integration claim and asserts no degree of experience.",
+   "prior": "Intuitively, a conscious system should be more than the sum of its parts: the whole holds information that you cannot recover by looking at the pieces separately. IIT tries to turn that slogan into a single number \u2014 high for a richly interconnected brain, exactly zero for a system whose parts never loop back on each other."
+  },
+  {
+   "slug": "global-workspace",
+   "heading": "Global workspace / access vs phenomenal",
+   "definition": "Global Workspace Theory (Bernard Baars; the neuronal version by Stanislas Dehaene) says a representation becomes conscious when it is broadcast to many specialist subsystems at once. This pairs with Ned Block's distinction between access consciousness (a content is poised for reasoning, report, and behavioral control) and phenomenal consciousness (there is a subjective feel to it). The two can in principle come apart, which is one way of stating the hard problem and a counterpoint to IIT. PhysProof's AWARENESS predicate is squarely on the access/structural side \u2014 its A1\u2013A4 conditions concern broadcast-like closure, accounting, and coupling, never phenomenal feel.",
+   "prior": "Intuitively, think of the mind as a theater: lots of little processes work in the dark, and a thought becomes conscious when it is put up on a shared stage and broadcast so the rest of the system can use it. That is the access side. The separate, harder question is whether being on that stage also means there is something it is like to be it."
+  },
+  {
+   "slug": "free-energy-principle",
+   "heading": "Free-energy principle / Markov blanket",
+   "definition": "The free-energy principle (Karl Friston) states that self-organizing systems minimize an upper bound on sensory surprisal called variational free energy $F$, where $-\\ln p(\\text{sensations}) \\le F$, by updating internal states (perception) or acting on the world (action). The Markov blanket is the formal device that makes a system a system: a set of variables that statistically separates internal states from external states, so internals and externals are conditionally independent given the blanket (sensory + active states). It connects to thermodynamic self-maintenance and so to autopoiesis; the surprisal/entropy bookkeeping is conceptually adjacent to the Landauer cost of information in PhysProof's A2 grounding. PhysProof does not formalize $F$; it is glossed here as background for the AWARENESS conditions.",
+   "prior": "Intuitively, anything that stays itself over time \u2014 a cell, an organism \u2014 has to keep its inner state predictable in the face of a noisy world. The free-energy principle says such a system acts as if it were constantly minimizing surprise: the gap between what it expects to sense and what it actually senses."
+  },
+  {
+   "slug": "autopoiesis",
+   "heading": "Autopoiesis / biological naturalism",
+   "definition": "Autopoiesis (Maturana & Varela) names a system that continuously produces the very network of components \u2014 including its own membrane \u2014 that produces it. Biological naturalism (John Searle, in a related spirit) ties consciousness to the causal powers of living biological tissue rather than to abstract organization. This is the strongest form of the objection that a formal predicate satisfied by a software project cannot capture genuine mindedness. In PhysProof that objection is recorded, not waved away: PhysProof/Foundations/Metatheory/ChiangTest.lean (verified: zero axioms, two permanent typed sorrys) carries it as the C2 permanent admission structural_weightiness_gap \u2014 the open tension that structural AWARENESS may lack the weightiness a living substrate would confer. The Chiang test classifies this charge as an open tension by design; the sorry is its visible marker, not a defect to b",
+   "prior": "Intuitively, a living thing is not just a structure \u2014 it is a process that keeps rebuilding its own boundary out of its surroundings, and dies the moment it stops. \"Biological naturalism\" presses the claim that this perishable, self-producing aliveness is what real minds are made of, and that a piece of software, however clever, never does it."
+  },
+  {
+   "slug": "misplaced-concreteness",
+   "heading": "Fallacy of misplaced concreteness",
+   "definition": "Coined by Alfred North Whitehead, the fallacy of misplaced concreteness (the \"fallacy of the perfect dictionary\") is mistaking an abstract construct for a concrete reality. It is one of the gaps catalogued in PhysProof's Reverse Elephant correspondence \u2014 the Formula\u2192Is move. The project's structural defense against it is empirical: a formula earns its tie to fact only through a falsifiable benchmark, the testable-prediction scaffold, anchored to real measured constants from PDG/CODATA. That A4 empirical coupling is what keeps the AWARENESS predicate from being a mere self-flattering abstraction \u2014 a number on a page is held accountable to a measurement, or it is flagged.",
+   "prior": "Intuitively, it is easy to forget that a map is not the territory: a neat equation is a model of the world, not the world itself. The fallacy of misplaced concreteness is exactly that slip \u2014 treating a useful abstraction as though it were the concrete thing it merely describes."
+  }
+ ]
+}

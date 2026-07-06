@@ -1,0 +1,36 @@
+{
+ "id": "mathematical-f-1",
+ "section": "Mathematical foundations",
+ "terms": [
+  {
+   "slug": "set-function-map",
+   "heading": "set, function, map",
+   "definition": "A function (or map) $f : A \\to B$ assigns to every element of its domain $A$ a single element of the codomain $B$; the set of outputs actually produced, $\\{ f(a) : a \\in A \\}$, is its range (or image). Almost every object in this glossary is built from these two ideas \u2014 a linear operator is a function on a vector space, and orderings like the partial order are sets of pairs. In Lean/Mathlib a function is a primitive type former (A \u2192 B), so PhysProof inherits it directly rather than re-defining it.",
+   "prior": "Intuitively, a set is just a collection of things (the integers, the points of a plane, a deck of cards). A function is a rule that takes each thing from one set and hands back exactly one thing from another \u2014 feed it an input, get one definite output."
+  },
+  {
+   "slug": "injective-surjective",
+   "heading": "injective / surjective / bijective",
+   "definition": "For $f : A \\to B$: injective means $f(x) = f(y) \\implies x = y$; surjective means for every $b \\in B$ there is an $a$ with $f(a) = b$; bijective means injective and surjective. Injectivity of $T - z$ is precisely what decides whether $z$ lies in the point spectrum of an operator (a nonzero kernel means non-injective, hence an eigenvalue). These three notions also underwrite the surjection-plus-injection \"five-to-four\" classification in the Reverse Elephant correspondence. See function for the underlying setup.",
+   "prior": "Intuitively, a function is injective (one-to-one) when no two inputs collide on the same output, surjective (onto) when every possible output actually gets hit, and bijective when both hold at once \u2014 a flawless one-to-one pairing between the two sets, which is exactly when the function can be inverted."
+  },
+  {
+   "slug": "vector-space",
+   "heading": "vector space",
+   "definition": "Formally, a vector space over a field $\\mathbb{K}$ (usually $\\mathbb{R}$ or the complex numbers $\\mathbb{C}$) is a set $V$ with addition and scalar multiplication obeying the usual eight axioms (associativity, a zero vector, distributivity, etc.). Enriching it with an inner product and completeness gives a Hilbert space; the maps between vector spaces that respect this structure are the linear operators, represented in finite dimensions by a matrix. PhysProof works over Mathlib's Module/InnerProductSpace hierarchy throughout.",
+   "prior": "Intuitively, a vector space is any setting where you can add two objects and scale an object by a number and still land back in the same setting \u2014 arrows in the plane, lists of numbers, or quantum states all qualify. It is the arena where all of linear algebra plays out."
+  },
+  {
+   "slug": "complex-numbers",
+   "heading": "complex numbers",
+   "definition": "A complex number is $z = a + bi$ with $a, b \\in \\mathbb{R}$; its conjugate is $\\bar z = a - bi$ and its modulus $|z| = \\sqrt{a^2 + b^2}$. The field $\\mathbb{C}$ is the natural scalar field for quantum mechanics: states live in a complex Hilbert space, the inner product is conjugate-linear in one slot, and the Born rule turns an amplitude $z$ into a probability $|z|^2$. PhysProof uses Mathlib's Complex ($\\mathbb{C}$) and the RCLike abstraction so theorems cover both $\\mathbb{R}$ and $\\mathbb{C}$.",
+   "prior": "Intuitively, the complex numbers extend the reals with one new number $i$ satisfying $i^2 = -1$. Each complex number then carries both a size (magnitude) and a direction (phase) \u2014 which is exactly the bookkeeping quantum amplitudes need, since interference is about phases adding up or cancelling."
+  },
+  {
+   "slug": "matrix",
+   "heading": "matrix",
+   "definition": "An $m \\times n$ matrix represents a linear operator from an $n$-dimensional vector space to an $m$-dimensional one once a basis is fixed; matrix multiplication is composition of those maps. For a square matrix the determinant detects invertibility and diagonalization exposes its eigenvalues. Mathlib's Matrix m n R type supplies the algebra; PhysProof's infinite-dimensional operators (on $\\ell^2$, Fock space) generalize the same picture beyond finite grids.",
+   "prior": "Intuitively, a matrix is a rectangular grid of numbers that encodes a linear transformation: stack the input vector against it, multiply-and-add along the rows, and out comes the transformed vector. It is the concrete, finite-dimensional face of an abstract map."
+  }
+ ]
+}

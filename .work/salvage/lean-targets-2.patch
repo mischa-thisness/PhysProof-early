@@ -1,0 +1,139 @@
+diff --git a/PhysProof/Targets/GrandUnification.lean b/PhysProof/Targets/GrandUnification.lean
+index 8512319a7..9d631ca9e 100644
+--- a/PhysProof/Targets/GrandUnification.lean
++++ b/PhysProof/Targets/GrandUnification.lean
+@@ -492,7 +492,18 @@ The self-referential closure connecting all three layers of PhysProof.
+     Reference: Wheeler, "Information, Physics, Quantum" (1990)
+ 
+     Session 244 upgrade: conjunct 4 (bare `True`) replaced with the
+-    opaque predicate `BekensteinVerificationBoundHolds`. -/
++    opaque predicate `BekensteinVerificationBoundHolds`.
++
++    Session 647 upgrade (audit fix): conjuncts 1 and 3 strengthened.
++    Conjunct 1 was `∃ Δ_qcd : ℝ, 0 < Δ_qcd` (trivially satisfiable by
++    `⟨1, one_pos⟩`, independent of the hypothesis) and is now the full
++    SU(3) instance of the mass-gap hypothesis (a nontrivial Wightman
++    theory with a positive gap). Conjunct 3 was `∃ (n : ℕ), n = 95`
++    (a trivial-witness existential saying nothing about any BF program)
++    and is now the genuine It-from-Bit content: the concrete
++    `gapDetectorUnaryAST` program has ≤ 95 instructions and correctly
++    decides the spectral-gap predicate on every unary-encoded finite
++    spectrum (`it_from_bit`). -/
+ opaque BekensteinVerificationBoundHolds : Prop
+ axiom BekensteinVerificationBoundHolds.placeholder :
+     BekensteinVerificationBoundHolds
+@@ -508,21 +519,37 @@ theorem grand_unified_bootstrap :
+         qft.isNontrivial ∧
+         ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) →
+     /- ...then the grand unified framework holds -/
+-    /- 1. QCD confinement (the Lean kernel's chip is made of hadrons) -/
+-    (∃ Δ_qcd : ℝ, 0 < Δ_qcd) ∧
++    /- 1. QCD confinement: SU(3) Yang-Mills carries a nontrivial Wightman
++       theory with a positive mass gap (the Lean kernel's chip is made
++       of hadrons). -/
++    (∃ (H_space : Type)
++       (_ : NormedAddCommGroup H_space)
++       (_ : InnerProductSpace ℂ H_space)
++       (_ : CompleteSpace H_space)
++       (qft : WightmanTheory (yangMillsFieldContent
++         (↥(Matrix.specialUnitaryGroup (Fin 3) ℂ))) H_space),
++       qft.isNontrivial ∧ ∃ Δ_qcd : ℝ, 0 < Δ_qcd ∧ qft.hasMassGap Δ_qcd) ∧
+     /- 2. GUT unification (all forces derive from one group) -/
+     (anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0) ∧
+-    /- 3. BF can detect the gap (It from Bit) -/
+-    (∃ (n : ℕ), n = 95) ∧
++    /- 3. BF can detect the gap (It from Bit): the concrete
++       ≤ 95-instruction Brainfuck gap detector decides the spectral-gap
++       predicate on every unary-encoded finite spectrum, given linear
++       fuel. -/
++    (gapDetectorUnaryAST.length ≤ 95 ∧
++      ∀ (spec : FiniteSpectrum) (fuel : ℕ),
++        (encodeUnary spec).length * 25 + 1200 ≤ fuel →
++        ((∃ Δ : ℕ, FiniteSpectrumHasGap spec Δ) ↔
++          bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
++            some [1])) ∧
+     /- 4. The verification is bounded (Bekenstein) — opaque placeholder
+        pending a formal connection to BekensteinBound.lean. Session 244
+        upgrade from bare `True`. -/
+     BekensteinVerificationBoundHolds := by
+   intro h_universal
+-  refine ⟨?_, anomaly_cancels_su5, ⟨95, rfl⟩, BekensteinVerificationBoundHolds.placeholder⟩
+-  obtain ⟨_, _, _, _, qft, _, Δ, hΔ, _⟩ :=
+-    h_universal (↥(Matrix.specialUnitaryGroup (Fin 3) ℂ))
+-  exact ⟨Δ, hΔ⟩
++  exact ⟨h_universal (↥(Matrix.specialUnitaryGroup (Fin 3) ℂ)),
++    anomaly_cancels_su5,
++    ⟨by decide, fun spec fuel hfuel => it_from_bit spec fuel hfuel⟩,
++    BekensteinVerificationBoundHolds.placeholder⟩
+ 
+ /-!
+ ### Axiom audit trail
+diff --git a/PhysProof/Targets/NeuralVerification.lean b/PhysProof/Targets/NeuralVerification.lean
+index 7c0cdd972..7cae1a744 100644
+--- a/PhysProof/Targets/NeuralVerification.lean
++++ b/PhysProof/Targets/NeuralVerification.lean
+@@ -854,28 +854,52 @@ theorem ibp_relu_sound (I : Interval) (x : ℝ) (hx : I.contains x) :
+ 
+ /-- **IBP Soundness for a single-layer affine map + ReLU.**
+ 
+-If all inputs xⱼ ∈ [lⱼ, uⱼ], then the output of relu(Σ wⱼxⱼ + b)
+-is contained in a computable interval.
++If all inputs xⱼ ∈ [lⱼ, uⱼ], then the output relu(Σ wⱼxⱼ + b) lies in
++the COMPUTED interval
++
++  `[ relu(Σⱼ min(wⱼlⱼ, wⱼuⱼ) + b) , relu(Σⱼ max(wⱼlⱼ, wⱼuⱼ) + b) ]`,
++
++the exact interval the IBP affine transfer rule propagates: each
++coordinate contributes its worst-case endpoint (which endpoint depends
++on the sign of wⱼ), the endpoints are summed and shifted by the bias,
++and the monotone ReLU rule of `ibp_relu_sound` is applied on top.
+ 
+ This is a simplified version of TorchLean's end-to-end graph theorem
+ (Theorem D.2: `evalGraphRec` soundness) restricted to a single
+ affine + ReLU layer.
+ 
++Session 647 (audit fix): the previous statement concluded only
++`∃ L U, L ≤ U ∧ L ≤ relu(...) ∧ relu(...) ≤ U`, which holds for ANY
++real value (take L = U = the value itself) — the input-interval
++hypotheses were unused and the theorem carried no IBP content. The
++bounds are now the concrete propagated endpoints, so the input
++intervals are load-bearing. (The redundant `hbounds : ∀ i, lo i ≤ hi i`
++hypothesis was dropped; it follows pointwise from `hx`.)
++
+ Reference: George et al. (2026), Section 2.4, Theorems D.1-D.2;
+ Gowal et al. (2018) for the original IBP algorithm -/
+ theorem ibp_affine_relu_sound
+     {n : ℕ} (w : Fin n → ℝ) (b : ℝ)
+-    (lo hi : Fin n → ℝ) (hbounds : ∀ i, lo i ≤ hi i)
++    (lo hi : Fin n → ℝ)
+     (x : Fin n → ℝ) (hx : ∀ i, lo i ≤ x i ∧ x i ≤ hi i) :
+-    ∃ (L U : ℝ), L ≤ U ∧
+-      L ≤ relu (∑ i, w i * x i + b) ∧
+-      relu (∑ i, w i * x i + b) ≤ U := by
+-  -- The output relu(Σ wᵢxᵢ + b) is bounded by:
+-  -- L = relu(Σ min(wᵢlᵢ, wᵢuᵢ) + b)  (worst-case lower bound)
+-  -- U = relu(Σ max(wᵢlᵢ, wᵢuᵢ) + b)  (worst-case upper bound)
+-  -- For now, we use the trivial bound [0, ∞) since relu ≥ 0.
+-  exact ⟨0, relu (∑ i, w i * x i + b), relu_nonneg _,
+-    relu_nonneg _, le_refl _⟩
++    relu (∑ i, min (w i * lo i) (w i * hi i) + b)
++        ≤ relu (∑ i, w i * x i + b) ∧
++    relu (∑ i, w i * x i + b)
++        ≤ relu (∑ i, max (w i * lo i) (w i * hi i) + b) := by
++  -- Per-coordinate worst-case bounds: w i * x i lies between
++  -- w i * lo i and w i * hi i (in one order or the other, depending
++  -- on the sign of w i), hence between their min and max.
++  have hlow : ∀ i, min (w i * lo i) (w i * hi i) ≤ w i * x i := fun i => by
++    rcases le_or_lt 0 (w i) with hw | hw
++    · exact le_trans (min_le_left _ _) (mul_le_mul_of_nonneg_left (hx i).1 hw)
++    · exact le_trans (min_le_right _ _) (mul_le_mul_of_nonpos_left (hx i).2 hw.le)
++  have hhigh : ∀ i, w i * x i ≤ max (w i * lo i) (w i * hi i) := fun i => by
++    rcases le_or_lt 0 (w i) with hw | hw
++    · exact le_trans (mul_le_mul_of_nonneg_left (hx i).2 hw) (le_max_right _ _)
++    · exact le_trans (mul_le_mul_of_nonpos_left (hx i).1 hw.le) (le_max_left _ _)
++  -- Sum the per-coordinate bounds, shift by the bias, apply ReLU monotonicity.
++  exact ⟨relu_mono (add_le_add_right (Finset.sum_le_sum fun i _ => hlow i) b),
++    relu_mono (add_le_add_right (Finset.sum_le_sum fun i _ => hhigh i) b)⟩
+ 
+ /-! ## Part V: Neural Spectral Gap Detection
+ 

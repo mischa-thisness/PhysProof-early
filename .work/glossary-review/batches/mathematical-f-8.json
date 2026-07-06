@@ -1,0 +1,36 @@
+{
+ "id": "mathematical-f-8",
+ "section": "Mathematical foundations",
+ "terms": [
+  {
+   "slug": "power-series",
+   "heading": "Power series / radius of convergence",
+   "definition": "The radius is given by $1/R = \\limsup_n \\lvert a_n\\rvert^{1/n}$; inside the disk $\\lvert t\\rvert operator exponential and behind Nelson analytic vectors, where a vector $\\psi$ is \"analytic\" for an operator $A$ precisely when the series $\\sum_n \\tfrac{\\lVert A^n \\psi\\rVert}{n!} t^n$ has a positive radius of convergence \u2014 the condition that makes $e^{tA}\\psi$ make sense. This is a foundational concept (no single Lean anchor); it underpins analytic continuation and relies on completeness for the limit to exist.",
+   "prior": "Intuitively, a power series is an \"infinite polynomial\" $\\sum_n a_n t^n = a_0 + a_1 t + a_2 t^2 + \\cdots$. It only adds up to a finite number when $t$ is small enough; the cutoff distance is the radius of convergence $R$, and outside $\\lvert t\\rvert < R$ the series blows up and means nothing."
+  },
+  {
+   "slug": "analytic-continuation",
+   "heading": "Analytic continuation",
+   "definition": "Formally, two analytic (holomorphic) functions that agree on a set with a limit point agree everywhere their domains overlap \u2014 the identity theorem \u2014 so an analytic function has a unique maximal extension. The famous case is the Riemann zeta function: $\\zeta(s) = \\sum_n n^{-s}$ converges only for $\\mathrm{Re}(s) > 1$, yet continues uniquely to all of $\\mathbb{C} \\setminus \\{1\\}$, which is where its nontrivial zeros live. In physics the same mechanism connects real-time and Euclidean correlators via Wick rotation. This is a foundational concept (no single Lean anchor); it extends what a power series defines, and lives over the complex numbers.",
+   "prior": "Intuitively, if you know a smooth (complex-differentiable) function on a small patch, there is at most one way to extend it to a larger domain while keeping it smooth \u2014 so the formula has a single honest continuation, not a menu of choices. It is the unique way to keep telling the same story past where the original formula stops making sense."
+  },
+  {
+   "slug": "logarithm",
+   "heading": "Logarithm (bits vs nats)",
+   "definition": "Bases just rescale: $\\log_2 N = \\ln N / \\ln 2$, so choosing base $2$ measures information in bits while the natural log $\\ln$ measures it in nats ($1$ nat $= 1/\\ln 2 \\approx 1.4427$ bits). This base choice is exactly the $\\ln 2$ that appears in the Landauer bound $E \\ge k_B T \\ln 2$ per erased bit, and it sets the units in von Neumann entropy and the Kraft inequality. This is a foundational concept (no single Lean anchor of its own); it surfaces throughout the information-theory and thermodynamics modules, including the bit-counting in the transfer matrix picture.",
+   "prior": "Intuitively, the logarithm undoes exponentiation: it answers \"how many times do I multiply the base to reach $N$?\" In information terms, $\\log_2 N$ is the number of yes/no questions (bits) needed to pin down one item out of $N$ equally likely possibilities \u2014 eight options take three bits because $2^3 = 8$."
+  },
+  {
+   "slug": "probability-expectation",
+   "heading": "Probability distribution / expectation",
+   "definition": "For a discrete distribution $p$ with $\\sum_i p_i = 1$ and $p_i \\ge 0$, the expectation of a quantity $X$ is $\\mathbb{E}[X] = \\sum_i p_i\\, X_i$ (an integral $\\int X\\, dp$ in the continuous case). This is the backbone of statistical reasoning across PhysProof: the Born rule turns squared amplitudes into a distribution over measurement outcomes, the Solomonoff prior is a distribution over programs, and von Neumann entropy is an expectation of surprisal. This is a foundational concept rather than a single anchored theorem; the related notion of how two random quantities move together is correlation.",
+   "prior": "Intuitively, a probability distribution spreads a total \"weight\" of $1$ across the possible outcomes, saying how likely each one is. The expectation is the probability-weighted average of the outcomes \u2014 the long-run mean you would see if you sampled forever."
+  },
+  {
+   "slug": "correlation",
+   "heading": "Correlation / two-point function",
+   "definition": "Formally the (centered) correlation of $A$ and $B$ is $\\langle A B\\rangle - \\langle A\\rangle\\langle B\\rangle$, an expectation; in QFT the connected two-point function controls how correlations fall off with distance, and a mass gap forces exponential decay. Correlations are central to the CHSH inequality and Bell's theorem (where measured correlations rule out local hidden variables), and to the cluster expansion (which controls them in the lattice theory). This is a foundational concept; via Wick rotation the Euclidean two-point function connects to its real-time counterpart.",
+   "prior": "Intuitively, a correlation is a single number that says how strongly two quantities move together \u2014 up together, opposite, or unrelated. In a field theory the two-point function $\\langle A(x) B(y)\\rangle$ measures the statistical link between what the field is doing at point $x$ and at point $y$ \u2014 how much one location \"knows\" about the other."
+  }
+ ]
+}

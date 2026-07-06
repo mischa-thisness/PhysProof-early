@@ -1,0 +1,36 @@
+{
+ "id": "physics-2",
+ "section": "Physics",
+ "terms": [
+  {
+   "slug": "spectral-gap",
+   "heading": "spectral gap",
+   "definition": "Generally: the distance between the smallest eigenvalue of an operator and the next-smallest. For a graph Laplacian it's $\\lambda_2$, the smallest nonzero eigenvalue, and measures how well-connected the graph is (Cheeger's inequality). The PhysProof dependency graph has its own spectral gap, separate from the Yang-Mills one it formalizes.",
+   "prior": "Intuitively, a spectral gap is empty space at the bottom of an operator's spectrum \u2014 a jump between the lowest level and the next one up. For a graph it measures how hard the network is to cut in two; in physics it measures how much energy it costs to make the cheapest excitation."
+  },
+  {
+   "slug": "os-reconstruction",
+   "heading": "OS reconstruction",
+   "definition": "Osterwalder\u2013Schrader (1973): a set of axioms on Euclidean Schwinger functions (reflection positivity + symmetry + regularity) from which one can reconstruct a Wightman quantum field theory by Wick-rotating time. The standard rigorous route from Euclidean path integrals back to Minkowski-signature physics.",
+   "prior": "Intuitively, doing physics in real time is hard because integrals oscillate and don't converge; flipping time to an imaginary axis turns them into well-behaved, decaying integrals. OS reconstruction is the round-trip guarantee: if your imaginary-time theory passes a few sanity checks, you can rotate back and recover a genuine real-time quantum theory."
+  },
+  {
+   "slug": "cfc",
+   "heading": "CFC (continuous functional calculus)",
+   "definition": "For a self-adjoint bounded operator $T$ on a Hilbert space, CFC lets you define $f(T)$ for any continuous function $f : \\sigma(T) \\to \\mathbb{C}$ by $f(T) = \\int f(\\lambda) \\, dE(\\lambda)$ \u2014 turning the spectrum into a substrate for real analysis. Mathlib has CFC; PhysProof extends it to PVMs for unbounded operators.",
+   "prior": "Intuitively, if a matrix has eigenvalues, you can apply an ordinary function (square it, take its exponential, etc.) just by applying that function to each eigenvalue. The continuous functional calculus is the rigorous, infinite-dimensional version: it lets you feed an operator into any continuous function $f$ and get a new operator $f(T)$."
+  },
+  {
+   "slug": "chsh",
+   "heading": "CHSH inequality",
+   "definition": "Clauser\u2013Horne\u2013Shimony\u2013Holt: a classical bound on correlations between measurements on two particles, $|S| \\le 2$. Quantum mechanics can reach $2\\sqrt{2}$ (Tsirelson's bound). Experiments violating the classical bound rule out local hidden-variable theories. PhysProof's BellTheorem.lean formalizes both bounds sorry-free. Try it: the interactive widget at /chsh lets you drag the four measurement angles and watch $S$ move between the classical ceiling at 2 and the Tsirelson ceiling at $2\\sqrt{2}$.",
+   "prior": ""
+  },
+  {
+   "slug": "number-operator",
+   "heading": "number operator $N$",
+   "definition": "The operator $N$ whose eigenstates are the occupation-number states $|n\\rangle$ with $N|n\\rangle = n|n\\rangle$ \u2014 it counts quanta. In PhysProof it is built as a genuinely unbounded diagonal operator on $\\ell^2(\\mathbb{N},\\mathbb{C})$ with eigenvalue sequence $\\lambda_n = n$. Its self-adjoint realization $N_{\\max}$ has spectrum $\\sigma(N_{\\max}) = \\{0,1,2,\\dots\\}$ with a spectral gap of exactly $1$ above the ground (vacuum) state \u2014 the discrete, bounded-below structure of the quantum harmonic oscillator, derived rather than postulated in DiagonalOperatorSpectrum.lean (sorry-free; the spectrum is axiom-free, while the closure's self-adjointness still invokes Nelson). This is the recent (sessions 588\u2013605) spectral-arc frontier and the bridge toward physical Fock space.",
+   "prior": "Intuitively, the number operator just counts how many quanta (photons, phonons, particles) a state contains \u2014 feed it a state with $n$ quanta and it returns $n$. Because $n$ can be arbitrarily large, it is the cleanest example of a genuinely unbounded operator, and its evenly spaced spectrum $0,1,2,\\dots$ is the energy ladder of the quantum harmonic oscillator."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "mathematical-f-14",
+ "section": "Mathematical foundations",
+ "terms": [
+  {
+   "slug": "kleene-second-recursion",
+   "heading": "Kleene's Second Recursion Theorem",
+   "definition": "The Second Recursion Theorem states that for every total computable function $f$ there exists an index $e$ with $\\varphi_e = \\varphi_{f(e)}$ \u2014 the program $e$ and its transform $f(e)$ compute the same partial function. It is the computability-theoretic shadow of the Lawvere fixed-point theorem and a cousin of G\u00f6del diagonalisation. In PhysProof it formalizes the paper \u00a77 claim that the alphabetizer is a \"fixed point of its own action,\" anchored in PhysProof/Foundations/Awareness/FixedPoint.lean via the predicate HasKleeneFixedPoint. Verified against the file: it carries zero real sorry proof-terms and zero axiom declarations (guarded by assert_no_sorry + assert_pure_kernel), but both theorems hold only at the declared (stub) witness level where the interpreter returns the empty list \u2014 the intended rich witness via Mathlib's Nat.Partrec.Code.fixed_point\u2082 plus the It-from-Bit/Brainfuck bri",
+   "prior": "Intuitively, suppose you have any mechanical way to rewrite programs into other programs. Kleene's theorem promises there is always some program that, when you run your rewrite on it, behaves exactly like its own rewritten version \u2014 a true self-reference, stronger than merely \"every program has a source-code listing.\""
+  },
+  {
+   "slug": "martin-lof-randomness",
+   "heading": "Martin-L\u00f6f randomness",
+   "definition": "A sequence is Martin-L\u00f6f random if it avoids every effective (computably enumerable) test \u2014 a nested family of open sets of measure $\\le 2^{-m}$ \u2014 so it lies outside every effectively-presented null set. PhysProof formalizes this in PhysProof/Foundations/Probability/MartinLofRandomness.lean, modeling a sequence as InfSequence ($\\mathbb{N} \\to \\mathsf{Bool}$) with the MLTest structure. Verified against the file: it is sorry-free and axiom-free (every literal sorry appears only in comments). A key honesty result lives here: plain MLRandom is vacuously false (theorem mlrandom_false, since the bare definition omits computable-enumerability, admitting a singleton test) \u2014 the meaningful notion is EffectiveMLRandom, which carries a code bound. It connects to Kolmogorov complexity, the Solomonoff prior, and the It-from-Bit synthesis.",
+   "prior": "Intuitively, when is an infinite coin-flip sequence \"really random\"? Martin-L\u00f6f's answer: when it passes every statistical test you could mechanically devise to catch a pattern. By Schnorr's theorem this is the same as saying no program can ever compress its prefixes \u2014 randomness and incompressibility are two faces of one notion."
+  },
+  {
+   "slug": "schnorr-theorem",
+   "heading": "Schnorr's theorem (randomness = incompressibility)",
+   "definition": "The theorem states that a sequence is Martin-L\u00f6f random iff its initial segments are incompressible \u2014 the prefix Kolmogorov complexity $K(x_{1:n})$ stays within a constant of $n$ for all $n$. In PhysProof it is anchored in PhysProof/Foundations/Probability/MartinLofRandomness.lean. Verified against the file (which is sorry-free and axiom-free): the backward direction \u2014 incompressible $\\Rightarrow$ effectively-ML-random (incompressible_implies_effective_random) \u2014 is genuinely proved, via a Kraft-counting argument over real $K_{\\mathrm{bits}}$ complexity plus an omega contradiction. The forward effective direction is open future work. It links the Brainfuck gap detector's compressible-vs-incompressible reading to the It-from-Bit story.",
+   "prior": "Intuitively, Schnorr's theorem is the bridge that makes \"random\" and \"incompressible\" the same word: a sequence dodges every mechanical statistical test exactly when no program can describe its prefixes more briefly than the prefixes themselves. Pattern-free and compression-proof turn out to be one property."
+  },
+  {
+   "slug": "weyl-eigenvalue-continuity",
+   "heading": "Weyl eigenvalue continuity (perturbation)",
+   "definition": "Weyl's perturbation theorem (Weyl 1912; Bhatia Thm VI.2.1) bounds the change in sorted eigenvalues of Hermitian matrices $A, B$ by $\\max_k |\\lambda_k(A) - \\lambda_k(B)| \\le \\lVert A - B\\rVert$, making each eigenvalue \u2014 and hence the gap \u2014 a continuous function of the entries. PhysProof uses this in PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean to prove a ReLU network can approximate the spectral gap of any bounded Hermitian matrix. Verified against the file: it is sorry-free at the proof-term level and carries one local Mathlib-debt axiom, hermitian_eigenvalues\u2080_continuous (general $n$). Sessions 344\u2013347 retired the $n \\le 4$ slices by genuine proof (Courant\u2013Fischer, trace decomposition, Newton\u2013Girard/Vieta), yielding the sorry-free theorem spectralGapMatrix_continuous_for_n_le_4; the axiom is live only in the $n \\ge 5$ fallback of spectralGapMatrix_continuous_uncondit",
+   "prior": "Intuitively, jiggle a Hermitian matrix by a tiny amount and its eigenvalues only jiggle by a tiny amount \u2014 they never jump. That stability is what lets you approximate a spectral gap numerically and trust the answer: the gap is a continuous function of the matrix, so small modeling errors stay small."
+  },
+  {
+   "slug": "critical-line",
+   "heading": "Critical line",
+   "definition": "The critical line is $\\{ s \\in \\mathbb{C} : \\operatorname{Re}(s) = \\tfrac{1}{2} \\}$; the Riemann Hypothesis asserts every nontrivial zero of the zeta function lies on it. The Berry\u2013Keating / Hilbert\u2013P\u00f3lya program seeks a self-adjoint operator whose real eigenvalues are the zeros' imaginary parts, which would force them onto the line. PhysProof anchors this in PhysProof/Targets/RiemannHypothesis.lean. Verified against the file: no theorem body is sorry'd, but the critical-line decomposition is conditional \u2014 it rests on 3 real axiom declarations (the Tier-5 Mathlib-debt berry_keating_operator_existence_axiom plus two placeholder axioms), so this remains an open Millennium Prize Problem stated, not proved (see conditional form and Mathlib-debt).",
+   "prior": "Intuitively, the Riemann zeta function has infinitely many \"nontrivial zeros\" scattered in the complex plane, and Riemann conjectured they all sit on one perfectly straight vertical line \u2014 the one at real part exactly $1/2$. Where those zeros fall controls how the prime numbers are distributed, which is why the line is the most famous unproved statement in mathematics."
+  }
+ ]
+}

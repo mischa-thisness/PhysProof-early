@@ -1,0 +1,36 @@
+{
+ "id": "project-vocabu-4",
+ "section": "Project vocabulary",
+ "terms": [
+  {
+   "slug": "it-from-bit",
+   "heading": "it from bit",
+   "definition": "John Wheeler's 1990 thesis that physical reality \u2014 the \"it\" \u2014 is at root informational: every particle, every field, every spacetime point derives its meaning from discrete binary choices. PhysProof formalizes this along two opposing boundaries: Constructive side \u2014 PhysProof/Foundations/ItFromBit/ (~12,000 lines). A 102-character Brainfuck gap-detector + BF\u2192register-machine simulation + the it_from_bit capstone theorem (no direct sorry, but one transitive sorryAx via gapDetectorUnary_correct \u2192 bfGap_on_bytes, a bitmap native_decide step temporarily sorry'd by a toolchain regression): the function deciding whether a Hamiltonian has a mass gap is itself a finite word in an 8-symbol alphabet. The theorem K_hasGap_bounded proves $K(\\texttt{hasGap}) \\le 95$ by explicit construction (the detector AST has length $\\le 95$; the program itself is 102 instructions). Undecidability side \u2014 Cubitt, P\u00e9",
+   "prior": ""
+  },
+  {
+   "slug": "kolmogorov",
+   "heading": "Kolmogorov complexity $K$",
+   "definition": "For a string $x$ and a universal interpreter $U$, the Kolmogorov complexity $K_U(x)$ is the length of the shortest program $p$ such that $U(p) = x$. The invariance theorem (Li & Vit\u00e1nyi 2019, \u00a72.1) guarantees that changing $U$ only shifts $K$ by an additive constant, so one usually writes $K(x)$ unqualified. $K$ is not computable in general (there is no algorithm that, given $x$, returns $K(x)$ \u2014 Berry's paradox forces this). But individual upper bounds are provable by exhibition: if you can write a $p$ of length $\\ell$ such that $U(p) = x$, you have proved $K(x) \\le \\ell$. PhysProof uses this concretely. The theorem K_hasGap_bounded in PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean proves $K(\\mathtt{hasGap}) \\le 95$ by exhibition: the Brainfuck gap-detector AST IS the witness (its length is proved $\\le 95$; the program itself is 102 instructions). The proof body is lite",
+   "prior": "Intuitively, the Kolmogorov complexity of a string is the length of the shortest program that prints it \u2014 a precise measure of how compressible, or how \"simple,\" the string really is. A repetitive pattern has a tiny program (low $K$); a truly random string has none shorter than itself (high $K$)."
+  },
+  {
+   "slug": "wheeler-universe",
+   "heading": "universe as a computer (Wheeler / Gunkel)",
+   "definition": "A c.1980 list enumerating 48 readings of the slogan \"the universe is a computer\" \u2014 from serial / parallel / network machines, through the thermodynamics of computation, to frankly philosophical provocations. PhysProof formalizes it in the PhysProof/Wheeler/ subtree (8 sorry-free files) and the companion essay at /wheeler-universe, applying the project's honest-count discipline: classifyMetaphor sorts all 48 into four buckets \u2014 17 carry a genuine new sorry-free theorem (hasKernel), 9 reuse an existing PhysProof theorem, 11 are honest structural carriers, 11 are frankly philosophical with no tractable formal core \u2014 and classifyMetaphor_uses_all_buckets proves the classification is surjective (non-degenerate). The honesty extends to attribution: the popular \"Wheeler's list\" is not a Wheeler publication \u2014 the American Philosophical Society catalogues its creator as Patrick M. Gunkel \u2014 so the",
+   "prior": ""
+  },
+  {
+   "slug": "pillar",
+   "heading": "pillar",
+   "definition": "One of the project's five strategic attack lines, used as a lens on the proof graph \u2014 every node can be tinted by which pillar it serves. The pillars (the \"Living Proof\" strategy in docs/STRATEGY.md) are Yang-Mills (the mass-gap critical path), Grand Unified Proof (the SU(5)\u2192Spin(10) universality track \u2014 note GUP here means Grand Unified Proof, not the uncertainty principle), Bootstrap (the bottom-up it-from-bit chain), Riemann (the spectral-bridge direction), and AWARENESS. Switching the dashboard graph to the pillar lens bands the nodes by these five and shows a per-pillar narrative.",
+   "prior": ""
+  },
+  {
+   "slug": "graph-lenses",
+   "heading": "layer / track / phase (graph lenses)",
+   "definition": "The three coordinate systems that organize the proof-dependency graph, each selectable as a recoloring lens on the dashboard. Layer places a node in the bottom-up-to-top-down stack: Layer 1 Computation (BF, Turing, Kolmogorov), Layer 2 the Information bridge (Landauer, Bekenstein, Born rule), Layer 3 Physics (spectral theory, Wightman, Yang-Mills). Track names the mathematical discipline (A Analysis, B Geometry, C Prerequisites, D Computation, E Information, F Computable, G Pregeometry, H Grand-Unified, V Validation). Phase (0\u201311) is the historical build order. The pillar lens is a fourth, strategy-oriented view. See docs/ARCHITECTURE.md.",
+   "prior": ""
+  }
+ ]
+}

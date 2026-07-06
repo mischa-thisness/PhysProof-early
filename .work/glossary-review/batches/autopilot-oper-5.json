@@ -1,0 +1,36 @@
+{
+ "id": "autopilot-oper-5",
+ "section": "Autopilot & operations",
+ "terms": [
+  {
+   "slug": "temporal-awareness",
+   "heading": "temporal awareness",
+   "definition": "Captured by scripts/temporal-check.sh, which writes .temporal-state.json at session start: current timestamp and day-of-week, the last session's end time (from JOURNAL/activity.log), wall-clock hours since, and the current 5h reset countdown (% of window elapsed). The countdown is informational telemetry only \u2014 the decision of how much work to take on stays content-based, never time-pressured. The briefing renders this as a \"Temporal\" capsule so Claude can choose: long gap $\\Rightarrow$ rebuild context; sub-hour gap $\\Rightarrow$ resume in place. Feeds governance state.",
+   "prior": "Intuitively, the project checking the clock. A 3-day gap since the last session should trigger a fuller context-rebuild than a 5-minute one \u2014 but a stateless agent has no felt sense of elapsed time, so it has to be measured and handed back explicitly."
+  },
+  {
+   "slug": "meta-review",
+   "heading": "meta-review loop",
+   "definition": "Run by scripts/meta-review.py, fired from the session close-out when due (every 20 sessions or 30 days, whichever comes first) and wrapped in a 900-second timeout so it can never burn a full budget window. Seven checks: anchor progress (sorry-count deltas across YangMills / ItFromBit / Awareness), honest-count health (genuine trend; silent findings must be zero), emission compliance, vocabulary-ban scan, contract adherence (level-3/4 actions vs the approved proposal list), loop health, and directive adherence. Output is a dated META/review-YYYY-MM-DD.md report plus .meta-review-state.json. It is the keystone of drift detection and is surfaced through governance state.",
+   "prior": "Intuitively, a periodic self-audit: roughly every 20 sessions the project steps back and asks how it is doing \u2014 are the anchors making progress, is the honest-count healthy, has it drifted from its own rules? It reviews the work and the working process together."
+  },
+  {
+   "slug": "drift-detection",
+   "heading": "drift detection",
+   "definition": "The drift signals are computed inside the meta-review loop (scripts/meta-review.py): the anchor-progress, contract-adherence, vocabulary-ban, and directive-adherence checks each flag a specific way prose can diverge from reality. Severe drift can auto-file a level-2 proposal. This is the over-claim direction (saying more is true than is); the symmetric guard for the under-claim direction \u2014 selling the project short \u2014 is the modesty audit. Both roll up into governance state.",
+   "prior": "Intuitively, tripwires that fire when the project's words fall out of sync with its state \u2014 a stale \"proved 770\" count, a retired axiom still narrated as live, an action taken above its authorized autonomy level. Green is not the same as correct; drift detection is the guard against quietly going stale."
+  },
+  {
+   "slug": "modesty-audit",
+   "heading": "modesty audit",
+   "definition": "Run by scripts/detect-modesty-drift.py (make modesty-audit, standing detector since the 2026-06-10 papers fleet audit, which found the drift was all under-claiming). Three static checks, stdlib-only: dead-axiom narration (a *_axiom token that is no longer declared and carries no \"retired\" qualifier nearby), closed-sorry advertising (\"sorry-bodied\" prose where the file in fact contains no sorry), and stale discharge narration (\"discharged against four axioms\" without past-tense qualification \u2014 the retired-AWARENESS-capstone signature). It scans docs, papers, and dashboard JS plus Lean comment regions, skipping append-only records (journals, heartbeats, META/). The sibling over-claim guard is drift detection; both feed the integrity audit. See also honest-count.",
+   "prior": "Intuitively, the honesty check pointing the other way. The four core honest-count detectors catch over-claims; the modesty audit catches under-claims \u2014 places the project quietly sells itself short, like a sorry that's actually closed still narrated as open, or an axiom retired to a theorem still described as live."
+  },
+  {
+   "slug": "session-objective",
+   "heading": "session objective",
+   "definition": "Composed by the briefing system (docs/BRIEFING-SYSTEM.md) at session start. The primary target is drawn from the priority ranking; the objective is shaped by the current regime (a PROOF-regime objective is an attackable sorry under the effort protocol; a HOUSEKEEPING-regime objective is the detected non-proof signal). The objective exists to prevent under-scoping \u2014 session 307's failure of landing at 6 % budget with RED targets still open \u2014 by naming, in advance, what \"done\" looks like.",
+   "prior": "Intuitively, the one concrete goal a session commits to up front before any proof work begins: a top-ranked target to attack, a couple of fallbacks if it stalls, and a success metric to judge the session against."
+  }
+ ]
+}

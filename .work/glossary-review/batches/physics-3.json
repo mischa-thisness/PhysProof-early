@@ -1,0 +1,36 @@
+{
+ "id": "physics-3",
+ "section": "Physics",
+ "terms": [
+  {
+   "slug": "point-spectrum",
+   "heading": "spectrum / point spectrum",
+   "definition": "The spectrum $\\sigma(T)$ of an operator is the set of complex $z$ for which $T - z$ fails to have a bounded inverse \u2014 the generalization of \"eigenvalues\" to infinite dimensions. It splits into the point spectrum $\\sigma_p(T)$ (genuine eigenvalues: $(T-z)x = 0$ has a nonzero solution), the continuous spectrum (where $T-z$ is injective with dense but not full range, so the inverse exists but is unbounded), and the residual spectrum. For the number operator the spectrum is pure point, $\\sigma_p(N) = \\mathbb{N}$. PhysProof defines all three and reads the point spectrum off the diagonal in the Analysis/UnboundedOperator/ subtree.",
+   "prior": "Intuitively, the spectrum is the infinite-dimensional generalization of \"eigenvalues.\" Some spectral values are honest eigenvalues with actual eigenvectors (the point spectrum); others are limiting values where the operator almost has an eigenvector but not quite (the continuous spectrum). Together they capture every way $T - z$ can fail to be cleanly invertible."
+  },
+  {
+   "slug": "essential-self-adjointness",
+   "heading": "essential self-adjointness",
+   "definition": "A symmetric operator $T$ defined on a convenient dense domain (a \"core\") is essentially self-adjoint when its closure $\\bar T$ is self-adjoint \u2014 equivalently, $T$ has exactly one self-adjoint extension. This is the practical notion in quantum mechanics: you write the Hamiltonian on smooth states where symmetry is obvious, then prove essential self-adjointness to license Stone's theorem (unitary time evolution) and the spectral theorem (a well-defined energy spectrum, hence a mass gap). Defined in Analysis/UnboundedOperator/; the general criterion via analytic vectors is currently a named axiom, not yet a discharged theorem.",
+   "prior": "Intuitively, in quantum mechanics you usually write a Hamiltonian only on the \"nice\" states where the formula is easy. Essential self-adjointness is the promise that this rough draft has exactly one honest completion \u2014 so there's no ambiguity about what the energy operator really is, and time evolution and the energy spectrum are well defined."
+  },
+  {
+   "slug": "ladder-operators",
+   "heading": "creation & annihilation (ladder) operators",
+   "definition": "The operators that step between particle-number sectors: the creation operator $a^\\dagger(f)$ adds a quantum in mode $f$ (raising occupation by one) and the annihilation operator $a(f)$ removes one, with the vacuum $|0\\rangle$ annihilated by every $a(f)$. They satisfy the canonical commutation relations (CCR) $[a(f), a^\\dagger(g)] = \\langle f, g\\rangle$ for bosons, or canonical anticommutation relations (CAR, giving Pauli exclusion $a^\\dagger(f)^2 = 0$) for fermions. Their product $a^\\dagger a$ is the number operator. PhysProof builds them on bosonic / fermionic Fock space in Physics/QFT/FreeField/.",
+   "prior": "Intuitively, these are the up and down rungs of the quantum ladder: the creation operator adds one quantum to a state, the annihilation operator removes one, and hitting the empty vacuum with annihilation gives zero (you can't take a particle from nothing). Counting how far up the ladder you are is exactly the number operator."
+  },
+  {
+   "slug": "fock-space",
+   "heading": "Fock space",
+   "definition": "The Hilbert space of quantum field theory, accommodating states with any number of particles: $\\mathcal{F}_\\pm(h) = \\bigoplus_n h^{\\otimes_\\pm n}$, the direct sum of symmetric ($+$, bosons) or antisymmetric ($-$, fermions) tensor powers of a one-particle space $h$, starting from the one-dimensional vacuum sector. Creation and annihilation operators move between sectors; the number operator reads off the sector. PhysProof builds bosonic and fermionic Fock space as genuine Hilbert completions ($\\ell^2$ over the $n$-particle spaces) in Physics/QFT/FreeField/FockSpace.lean.",
+   "prior": "Intuitively, a single Hilbert space holds states with a fixed number of particles; Fock space stacks all of those together so one state can describe zero, one, two, or any number of particles at once. The bottom rung is the vacuum, and creation operators climb you up the stack."
+  },
+  {
+   "slug": "yang-mills-2d",
+   "heading": "2D Yang-Mills exact solution",
+   "definition": "Yang-Mills theory in two spacetime dimensions is exactly solvable: with no transverse gluon degrees of freedom, the Migdal (1975) heat-kernel formula gives the partition function as a sum over irreducible representations weighted by $\\exp(-g^2 C_2(R)\\, A / 2N)$, and the transfer-matrix eigenvalues are $\\exp(-g^2 C_2(j)/2)$. The closed-form mass gap is $\\Delta = g^2 N / 2$ (for SU(2): $\\Delta = g^2$). PhysProof formalizes the SU(2) Casimir gap, transfer-matrix gap, and mass gap in Physics/QFT/TwoDimensional/YangMills2D.lean \u2014 the toy-model benchmark that validates the constructive-QFT machinery before the 4D attack.",
+   "prior": ""
+  }
+ ]
+}

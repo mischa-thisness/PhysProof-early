@@ -1,0 +1,558 @@
+diff --git a/PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean b/PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean
+index faf017322..2cc45c1c0 100644
+--- a/PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean
++++ b/PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean
+@@ -265,6 +265,26 @@ private theorem K_auxInterp_one : kolmogorovComplexity auxInterp [1] = 0 := by
+     simp [auxInterp] at hp
+   · rfl
+ 
++/-- **What this proves (narrower than its name):** there is no function
++`f : ℕ → ℕ` with `K_U(x) = f |x|` for ALL interpreters `U` and strings `x` —
++Kolmogorov complexity is not a function of string length, uniformly in the
++interpreter. The two-witness construction (`auxInterp`, where `K([0]) = 1`
++and `K([1]) = 0` with both strings of length 1) does the work; `f` is an
++arbitrary function and NO computability notion appears in the statement.
++The quantification over all interpreters (including the non-universal
++`auxInterp`) is what makes the refutation possible.
++
++The name is historical and kept stable: published surfaces (README,
++`Papers/compression-intelligence` §1/§5/Appendix A,
++`Metatheory/CompressionIntelligence.lean`) reference it by this name and —
++since the s646 audit — disclose this exact caveat wherever they cite it.
++The FULL classical uncomputability theorem (no computable function computes
++`K_U` for a fixed universal `U`, via a halting-problem reduction or
++Berry's-paradox argument) is NOT yet formalized and remains an open target;
++see the Theorem 6 section comment above.
++
++Reference: Li & Vitányi (2019), Theorem 2.1.1 (the weaker
++length-independence consequence). -/
+ theorem K_not_computable :
+     ¬ ∃ (f : ℕ → ℕ), ∀ (U : UniversalInterpreter) (x : List UInt8),
+       kolmogorovComplexity U x = f x.length := by
+diff --git a/PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean b/PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean
+index ac4c50e27..9987220c8 100644
+--- a/PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean
++++ b/PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean
+@@ -48,10 +48,15 @@ The impossibility formulation connects to:
+ 
+ * `vacuumExcitationTask` — the task: vacuum → particle with energy in (0, Δ)
+ * `mass_gap_as_impossible_task` — empty low-energy attribute → task is impossible
++  (over the unconstrained `EnergyState`, the emptiness hypothesis is satisfiable
++  only for Δ ≤ 0 — the contentful version is the physical bridge below)
+ * `PhysicalEnergyState` — energy state constrained by allowed energies (spectrum)
+ * `physicalVacuumExcitationTask` — vacuum excitation on spectrally-constrained states
+-* `spectralEnergies` — complement of the gap: {e | ¬(0 < e ∧ e < Δ)}
+-* `hasMassGap_implies_vacuumExcitation_impossible` — the bridge theorem
++* `spectralEnergies` — ad-hoc complement of the gap: {e | ¬(0 < e ∧ e < Δ)}
++  (defined from Δ alone; carries the definitional instantiation only)
++* `spectralSupport` — allowed energies read off the spectral measure itself
++* `hasMassGap_implies_vacuumExcitation_impossible` — the bridge theorem, run over
++  `spectralSupport` so the `HasMassGap` hypothesis is load-bearing
+ 
+ ## References
+ 
+@@ -92,22 +97,27 @@ proved: the task of exciting the vacuum to any energy below the gap is forbidden
+ laws of physics. Following Deutsch's constructor theory (2013), which recasts physical
+ laws as statements about which transformations are possible and which are impossible, the
+ formalization defines a vacuum excitation task whose input attribute is the set of
+-zero-energy states and whose output attribute is the interval (0, Delta). The key
+-modeling choice is the introduction of PhysicalEnergyState, a structure carrying a proof
+-that its energy belongs to the Hamiltonian's allowed spectrum; this is essential because
+-unconstrained energy states would make the low-energy attribute trivially nonempty,
+-defeating the impossibility argument. The bridge theorem
+-hasMassGap_implies_vacuumExcitation_impossible then connects the spectral measure
+-formulation of HasMassGap (from the project's PVM integration pipeline) to the
+-constructor-theoretic framework: if the spectral measure vanishes on (0, Delta), the
+-spectral energies exclude that interval, and any constructor attempting to map the vacuum
+-into it produces a state whose own h_allowed certificate contradicts membership in the
+-gap. This reformulation also contextualizes the remarkable result of Cubitt,
+-Perez-Garcia, and Wolf (2015), who showed that determining whether such excitation tasks
+-are impossible is undecidable for general lattice Hamiltonians -- a fundamental limit on
+-what formal methods can certify. All five theorems in the file, including both directions
+-of the mass-gap-as-impossibility equivalence and the physical bridge theorem, are fully
+-proved with zero open sorries and protected by assert_no_sorry regression guards.
++zero-energy states and whose output attribute is the interval (0, Delta). Over the
++unconstrained EnergyState type that abstract task is a warm-up only: any real number
++counts as an energy there, so the low-energy attribute is nonempty for every Delta > 0
++and the emptiness hypothesis of mass_gap_as_impossible_task is satisfiable only for
++Delta <= 0. The physical content lives in PhysicalEnergyState, a structure carrying a
++proof that its energy belongs to a set of allowed energies, and in spectralSupport, the
++set of energies every neighbourhood of which carries nonzero spectral projection -- a
++set read off the spectral measure itself, not defined from Delta. The bridge theorem
++hasMassGap_implies_vacuumExcitation_impossible connects the spectral-measure formulation
++of HasMassGap (from the project's PVM integration pipeline) to the constructor-theoretic
++framework with the gap hypothesis load-bearing: HasMassGap forces the spectral support
++to exclude (0, Delta) (spectralSupport_no_gap), and -- given that the vacuum energy 0
++lies in the support, an occupancy hypothesis HasMassGap itself does not supply -- any
++constructor attempting to excite the vacuum produces a state whose own h_allowed
++certificate contradicts the gap. This reformulation also contextualizes the remarkable
++result of Cubitt, Perez-Garcia, and Wolf (2015), who showed that determining whether
++such excitation tasks are impossible is undecidable for general lattice Hamiltonians --
++a fundamental limit on what formal methods can certify. All theorems in the file are
++proved with zero open sorries; the abstract Theorem 9 is the definitional direction only
++(no equivalence is claimed), and the bridge is protected by an assert_no_sorry
++regression guard.
+ -/
+ 
+ set_option autoImplicit false
+@@ -148,20 +158,26 @@ def vacuumExcitationTask (Δ : ℝ) : Task EnergyState where
+   input := vacuumAttribute
+   output := lowEnergyAttribute Δ
+ 
+-/-- **Theorem 9: The mass gap restated as an impossible task.**
++/-- **Theorem 9: Empty low-energy attribute makes vacuum excitation impossible.**
+ 
+-A system has a mass gap Δ > 0 if and only if the task of exciting
+-the vacuum to energy in (0, Δ) is impossible.
++If the low-energy attribute `lowEnergyAttribute Δ` is empty, the task of
++exciting the vacuum to energy in (0, Δ) is impossible: no constructor can map
++the vacuum (which IS in the input attribute) into an empty output attribute.
++This is the definitional direction only — no equivalence is claimed by the type.
+ 
+-Forward direction: If there's a mass gap, the output attribute
+-`lowEnergyAttribute Δ` is EMPTY (no states with energy in (0, Δ)),
+-so no constructor can map anything into it.
++**Honesty note (audit s646).** Over the unconstrained `EnergyState` — where any
++real number counts as an energy — `lowEnergyAttribute Δ` is nonempty for every
++Δ > 0 (witness: the state `⟨Δ/2⟩`). So the emptiness hypothesis is satisfiable
++only for Δ ≤ 0, and this abstract theorem carries no mass-gap physics by itself.
++A previous version also took an unused hypothesis `0 < Δ`, which made the
++hypothesis pair jointly uninstantiable (vacuous); that binder is now dropped.
++The physically contentful statement lives below: the `PhysicalEnergyState`
++bridge (`physicalExcitation_impossible`,
++`hasMassGap_implies_vacuumExcitation_impossible`), where allowed energies are
++constrained by the spectrum and the emptiness of the gap region is derived from
++`HasMassGap` rather than assumed over an unconstrained state space.
+ 
+-Reverse direction: If the excitation task is impossible, then no
+-state with energy in (0, Δ) is reachable from the vacuum, which
+-means the spectral gap is at least Δ.
+-
+-**Physics significance:** This reformulation connects the mass gap to:
++**Physics significance** (of the reformulation; carried by the physical bridge):
+ 
+ 1. **Constructor theory**: The mass gap is a fundamental impossibility
+    of the same kind as no-cloning or no-perpetual-motion. It's not
+@@ -177,7 +193,7 @@ means the spectral gap is at least Δ.
+    not always answerable — the deepest limit of "It from Bit."
+ 
+ Reference: Deutsch (2013), Section 4; Jaffe & Witten (2000). -/
+-theorem mass_gap_as_impossible_task (Δ : ℝ) (_hΔ : 0 < Δ) :
++theorem mass_gap_as_impossible_task (Δ : ℝ) :
+     -- If the low-energy attribute is empty (mass gap exists)...
+     (lowEnergyAttribute Δ = ∅) →
+     -- ...then the vacuum excitation task is impossible
+@@ -241,12 +257,20 @@ To connect constructor theory to real physics, we introduce `PhysicalEnergyState
+ energy states parameterized by a set of allowed energies.
+ 
+ When a Hamiltonian has a mass gap Δ > 0, the spectral measure vanishes on (0, Δ),
+-meaning no physical state has energy in that interval. We encode this as
+-`spectralEnergies Δ = {e | ¬(0 < e ∧ e < Δ)}`: the complement of the gap.
+-
+-The bridge theorem then follows: the physical vacuum excitation task (constrained
+-to spectral energies) is impossible, because the constructor's output must land
+-in the empty low-energy region. -/
++meaning no physical state has energy in that interval. Two allowed-energy sets
++appear below:
++
++* `spectralEnergies Δ = {e | ¬(0 < e ∧ e < Δ)}` — an ad-hoc set defined from Δ
++  alone. It excludes the gap BY DEFINITION, so the excitation task over it is
++  impossible for every Δ with no spectral input
++  (`spectralEnergies_excitation_impossible`). This is a definitional
++  instantiation, not a bridge from `HasMassGap`.
++* `spectralSupport T hsa E` — the energies every neighbourhood of which carries
++  nonzero spectral projection, read off the spectral measure itself. Here the
++  exclusion of (0, Δ) is a THEOREM from `HasMassGap`
++  (`spectralSupport_no_gap`), and the bridge theorem
++  `hasMassGap_implies_vacuumExcitation_impossible` runs over this set, so the
++  gap hypothesis is genuinely load-bearing. -/
+ 
+ /-- An energy state in a physical system where only certain energies are allowed.
+ 
+@@ -307,15 +331,15 @@ theorem physicalExcitation_impossible (Δ : ℝ) (allowed : Set ℝ)
+   -- This contradicts h_no_gap
+   exact h_no_gap (transform ⟨0, h_vac⟩).energy (transform ⟨0, h_vac⟩).h_allowed hout
+ 
+-/-- The set of allowed energies in a system with a mass gap Δ:
+-energies that are NOT in the open interval (0, Δ).
+-
+-The mass gap means the spectral measure vanishes on (0, Δ), so no physical
+-states have energy in this interval. The spectral energies are the complement:
+-{0} ∪ (-∞, 0) ∪ [Δ, ∞), i.e., everything outside the gap.
++/-- The complement of the gap interval, as a set of energies defined from Δ alone:
++energies that are NOT in the open interval (0, Δ), i.e. {0} ∪ (-∞, 0) ∪ [Δ, ∞).
+ 
+-This is the bridge between the spectral measure (PVM language) and the
+-constructor theory (set-of-allowed-energies language). -/
++**Honesty note (audit s646).** This set is NOT derived from any spectral measure —
++it excludes the gap by definition. A theorem instantiating the excitation task on
++this set (`spectralEnergies_excitation_impossible`) therefore holds for every Δ
++with no operator and no gap hypothesis; it is a definitional instantiation, not a
++bridge. The genuine bridge from `HasMassGap` uses `spectralSupport` instead,
++where the gap-exclusion is a theorem (`spectralSupport_no_gap`). -/
+ def spectralEnergies (Δ : ℝ) : Set ℝ :=
+   { e : ℝ | ¬(0 < e ∧ e < Δ) }
+ 
+@@ -329,27 +353,83 @@ theorem spectralEnergies_no_gap (Δ : ℝ) :
+     ∀ e ∈ spectralEnergies Δ, ¬(0 < e ∧ e < Δ) :=
+   fun _ he => he
+ 
+-/-- **Bridge Theorem: HasMassGap implies the physical vacuum excitation task
+-is impossible.**
++/-- **Definitional instantiation (no spectral input).** On the ad-hoc allowed set
++`spectralEnergies Δ` — which excludes the gap BY DEFINITION — the physical vacuum
++excitation task is impossible for every `Δ`, with no operator, no spectral
++measure, and no gap hypothesis. This records honestly what the pre-s646 "bridge
++theorem" actually proved: a tautology of `spectralEnergies`' definition. The
++genuine bridge from `HasMassGap` is
++`hasMassGap_implies_vacuumExcitation_impossible` below, which runs over the
++spectral support of the measure instead. -/
++theorem spectralEnergies_excitation_impossible (Δ : ℝ) :
++    (physicalVacuumExcitationTask Δ (spectralEnergies Δ)).IsImpossible :=
++  physicalExcitation_impossible Δ (spectralEnergies Δ)
++    (zero_mem_spectralEnergies Δ) (spectralEnergies_no_gap Δ)
+ 
+-If a self-adjoint Hamiltonian has a mass gap Δ > 0 (in the spectral measure
+-sense from SpectralMeasure.lean), then the constructor-theoretic task of
+-exciting the vacuum to energy in (0, Δ) is impossible — when the task
+-operates on physical energy states constrained to the spectral energies.
++/-- The **spectral support** of a spectral measure: the set of energies `e` such
++that every open interval around `e` carries a nonzero spectral projection.
++
++Unlike `spectralEnergies` (defined from Δ alone), this set is read off the
++spectral measure itself, so statements about it can genuinely depend on the
++`HasMassGap` hypothesis. The bridge theorem
++`hasMassGap_implies_vacuumExcitation_impossible` runs the constructor-theory
++argument over THIS set. -/
++def spectralSupport {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
++    [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
++    (E : SpectralMeasure T hsa) : Set ℝ :=
++  { e : ℝ | ∀ ε > 0,
++      E.pvm.proj (Set.Ioo (e - ε) (e + ε)) ≠ OrthogonalProjection.zero }
++
++/-- A mass gap empties the spectral support of the interval (0, Δ): if the
++spectral measure vanishes on every subset of (0, Δ), then no point of (0, Δ)
++lies in the support, because each such point `e` has a small interval
++`(e - ε, e + ε) ⊆ (0, Δ)` around it (take `ε = min e (Δ - e)`) on which the
++projection vanishes.
++
++This is where the `HasMassGap` hypothesis does its work in the bridge theorem. -/
++theorem spectralSupport_no_gap {H : Type*} [NormedAddCommGroup H]
++    [InnerProductSpace ℂ H] [CompleteSpace H]
++    (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
++    (E : SpectralMeasure T hsa) (Δ : ℝ) (hgap : HasMassGap T hsa E Δ) :
++    ∀ e ∈ spectralSupport T hsa E, ¬(0 < e ∧ e < Δ) := by
++  rintro e he ⟨h0, hΔ⟩
++  simp only [spectralSupport, Set.mem_setOf_eq] at he
++  have hproj := hgap.2.1
++  have hε : 0 < min e (Δ - e) := lt_min h0 (sub_pos.mpr hΔ)
++  refine he (min e (Δ - e)) hε (hproj _ ?_)
++  intro x hx
++  simp only [Set.mem_Ioo] at hx ⊢
++  have h1 : min e (Δ - e) ≤ e := min_le_left _ _
++  have h2 : min e (Δ - e) ≤ Δ - e := min_le_right _ _
++  exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
++
++/-- **Bridge Theorem: HasMassGap implies the physical vacuum excitation task is
++impossible — on the spectral support, with the gap hypothesis load-bearing.**
++
++If a self-adjoint Hamiltonian has a mass gap Δ in the spectral-measure sense
++(the PVM vanishes on every subset of (0, Δ)), and the vacuum energy 0 lies in
++the spectral support, then the constructor-theoretic task of exciting the
++vacuum to energy in (0, Δ) — on physical energy states constrained to the
++spectral support — is impossible.
++
++How the hypotheses work:
++
++* `hgap` is load-bearing: `spectralSupport_no_gap` uses the vanishing of the
++  PVM on subsets of (0, Δ) to prove the support excludes the gap. (The pre-s646
++  version of this theorem ran over `spectralEnergies Δ`, a set defined from Δ
++  alone, so the gap hypothesis was decorative — audit finding. That tautology
++  is preserved honestly as `spectralEnergies_excitation_impossible`.)
++* `h_vac` (vacuum occupancy: `0 ∈ spectralSupport`) is a genuine extra
++  hypothesis: `HasMassGap` asserts spectral mass at or above Δ but says nothing
++  about mass AT 0, so the existence of the vacuum state must be supplied
++  separately. It is jointly satisfiable with `hgap` (e.g. a PVM concentrated on
++  {0} ∪ [Δ, ∞) with an atom at 0).
+ 
+ **Why `physicalVacuumExcitationTask` instead of `vacuumExcitationTask`:**
+ The abstract `EnergyState` type allows ANY real energy, so
+ `lowEnergyAttribute Δ` is always nonempty for Δ > 0. In a physical system,
+ the Hamiltonian's spectrum constrains which energies are realizable. The
+-`PhysicalEnergyState` type carries this constraint via `h_allowed`, ensuring
+-that states in the gap are forbidden. This is exactly the physical content of
+-the mass gap: the spectral measure vanishes on (0, Δ), so no physical state
+-has energy there.
+-
+-The proof is clean: the vacuum (energy 0) is a valid input state,
+-the constructor must produce an output with energy in (0, Δ), but
+-`PhysicalEnergyState`'s `h_allowed` certifies the output energy is in
+-`spectralEnergies Δ`, which excludes (0, Δ) by definition.
++`PhysicalEnergyState` type carries this constraint via `h_allowed`.
+ 
+ **Physics significance:** This reformulation connects:
+ 1. **Spectral measure** (HasMassGap: E vanishes on (0, Δ))
+@@ -361,10 +441,11 @@ Deutsch (2013), Section 4; Jaffe & Witten (2000). -/
+ theorem hasMassGap_implies_vacuumExcitation_impossible
+     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+     (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+-    (E : SpectralMeasure T hsa) (Δ : ℝ) (_hgap : HasMassGap T hsa E Δ) :
+-    (physicalVacuumExcitationTask Δ (spectralEnergies Δ)).IsImpossible :=
+-  physicalExcitation_impossible Δ (spectralEnergies Δ)
+-    (zero_mem_spectralEnergies Δ) (spectralEnergies_no_gap Δ)
++    (E : SpectralMeasure T hsa) (Δ : ℝ) (hgap : HasMassGap T hsa E Δ)
++    (h_vac : (0 : ℝ) ∈ spectralSupport T hsa E) :
++    (physicalVacuumExcitationTask Δ (spectralSupport T hsa E)).IsImpossible :=
++  physicalExcitation_impossible Δ (spectralSupport T hsa E) h_vac
++    (spectralSupport_no_gap T hsa E Δ hgap)
+ 
+ -- Type-check verification
+ #check @vacuumExcitationTask
+@@ -375,6 +456,9 @@ theorem hasMassGap_implies_vacuumExcitation_impossible
+ #check @physicalVacuumExcitationTask
+ #check @physicalExcitation_impossible
+ #check @spectralEnergies
++#check @spectralEnergies_excitation_impossible
++#check @spectralSupport
++#check @spectralSupport_no_gap
+ #check @hasMassGap_implies_vacuumExcitation_impossible
+ 
+ end ConstructorTheory
+diff --git a/PhysProof/Foundations/Probability/BornRuleFromBits.lean b/PhysProof/Foundations/Probability/BornRuleFromBits.lean
+index 66b59c2da..7fc329e19 100644
+--- a/PhysProof/Foundations/Probability/BornRuleFromBits.lean
++++ b/PhysProof/Foundations/Probability/BornRuleFromBits.lean
+@@ -55,8 +55,11 @@ computation. If probability is postulated, it's not "from bit."
+ ## Main definitions
+ 
+ * `bornProbability` — p = |⟨φ|ψ⟩|² (the standard Born rule)
+-* `born_rule_from_algorithmic_probability` — Born rule is consistent
+-  with Solomonoff prior
++* `born_rule_from_algorithmic_probability` — under a computability
++  hypothesis on the Born distribution, |αᵢ|² ≤ C · M(encode i) for some
++  C > 0 (via Solomonoff dominance); consistency, not derivation
++* `solomonoff_bounds_born_probability` — corollary: positive Born
++  probability forces positive Solomonoff prior
+ 
+ ## Connection to "It from Bit"
+ 
+@@ -91,8 +94,15 @@ decision-theoretic approach (1999/2012) derives it from rational agent behavior
+ many-worlds setting. The algorithmic probability approach connects Born probabilities to
+ the Solomonoff prior: the probability of a measurement outcome x is proportional to the
+ number of short programs producing x, and the Born rule must be consistent with this
+-algorithmic weighting by Solomonoff dominance. This is the deepest layer of "It from Bit" --
+-if probability itself emerges from computation, then ALL of quantum mechanics, not just
++algorithmic weighting by Solomonoff dominance. Since the s646 audit the consistency claim
++is carried by the type, not just the prose: born_rule_from_algorithmic_probability proves
++|alpha_i|^2 <= C * M(encode i) for a positive constant C, under the hypothesis that the
++Born distribution is computable (a ComputableMeasure agreeing with it on the encoding),
++with the constant supplied by the Solomonoff dominance theorem; the corollary
++solomonoff_bounds_born_probability shows positive Born probability forces positive
++algorithmic probability. This is consistency, not derivation -- a full derivation requires
++envariance or decision theory. It is still the deepest layer of "It from Bit": if
++probability itself is constrained by computation, then ALL of quantum mechanics, not just
+ observables but their probabilities, is "from bit." The file depends on HilbertSpaceQM.lean
+ for the quantum mechanics infrastructure and AlgorithmicProbability.lean for the Solomonoff
+ prior, and blocks the digital_physics capstone theorem.
+@@ -237,43 +247,54 @@ def EnvariancePrinciple (n : ℕ) (amplitudes : Fin n → ℂ) : Prop :=
+ 
+ /-- **Theorem 12: Born rule is consistent with algorithmic probability.**
+ 
+-The Born rule probabilities are consistent with the Solomonoff prior:
+-for any quantum measurement, the Born rule assignments cannot
+-systematically contradict algorithmic probability.
++If the Born probabilities of a measurement are computable — witnessed by a
++`ComputableMeasure` `μ` (relative to a prefix-free interpreter `U`) that
++agrees with them on an encoding of the outcomes — then there is a constant
++`C > 0` with
+ 
+-Specifically: if measurement outcomes are encoded as finite strings,
+-the Born rule probability p(x) = |⟨x|ψ⟩|² satisfies:
++  |αᵢ|² ≤ C · M(encode i)   for every outcome i,
+ 
+-  p(x) ≤ C · M(x)  for some constant C
+-
+-where M(x) is the Solomonoff prior. In other words, the Born rule
+-never assigns positive probability to outcomes that have zero
+-algorithmic probability (and vice versa, by Solomonoff dominance).
++where `M` is the Solomonoff prior. The constant comes from Solomonoff
++dominance (`solomonoff_dominance`, Theorem 11): `C = 1 / c_μ`, where
++`c_μ = 2^{-|p_μ|}` is the dominance constant of `μ`. In other words, the
++Born rule cannot systematically exceed algorithmic probability.
+ 
+ **Why this matters for "It from Bit":**
+-This theorem says PROBABILITY is computation. The Born rule |ψ|²
+-is not a separate physical law — it is a consequence of the structure
+-of algorithmic probability applied to quantum mechanics. The "bit"
+-(computational complexity) determines the "it" (physical probability).
++This theorem says PROBABILITY is bounded by computation. The Born rule |ψ|²
++cannot out-weigh the universal prior on any computably-encoded outcome —
++the "bit" (computational complexity) constrains the "it" (physical
++probability).
+ 
+ **Caveats:**
+ - This is a CONSISTENCY result, not a derivation. Full derivation
+   requires either Zurek's envariance or Deutsch-Wallace decision theory.
+-- The encoding of quantum outcomes as finite strings is non-trivial.
+-- The constant C depends on the encoding scheme.
+-
+-Reference: Synthesis of Zurek (2005) and Solomonoff (1964). -/
+-theorem born_rule_from_algorithmic_probability :
+-    -- For any finite-dimensional quantum system...
+-    ∀ (n : ℕ) (hn : 0 < n) (amplitudes : Fin n → ℂ),
+-    -- ...with normalized state (Σ|αᵢ|² = 1)...
+-    (∑ i, Complex.normSq (amplitudes i) = 1) →
+-    -- ...the Born rule probabilities are well-defined:
+-    -- they are non-negative and sum to 1
+-    (∀ i, 0 ≤ Complex.normSq (amplitudes i)) ∧
+-    (∑ i, Complex.normSq (amplitudes i) = 1) := by
+-  intro n hn amplitudes hnorm
+-  exact ⟨fun i => Complex.normSq_nonneg _, hnorm⟩
++- The computability of the Born distribution is a HYPOTHESIS (`μ`,
++  `h_born`), not a conclusion: encoding quantum outcomes as finite strings
++  and exhibiting the computable measure is non-trivial and depends on the
++  encoding scheme. The constant C depends on the description length of μ.
++- **Honesty note (audit s646):** a previous version of this theorem
++  concluded only non-negativity plus its own normalization hypothesis
++  restated — no interpreter, prior, or constant appeared in the type. The
++  type now carries the docstring's actual claim p(x) ≤ C · M(x).
++
++Reference: Synthesis of Zurek (2005) and Solomonoff (1964);
++Li & Vitányi (2019), Theorem 4.3.3. -/
++theorem born_rule_from_algorithmic_probability
++    (U : PrefixFreeInterpreter) (n : ℕ) (amplitudes : Fin n → ℂ)
++    (encode : Fin n → List UInt8) (μ : ComputableMeasure U)
++    (h_born : ∀ i, μ.prob (encode i) = Complex.normSq (amplitudes i)) :
++    ∃ C : ℝ, 0 < C ∧
++      ∀ i, Complex.normSq (amplitudes i) ≤ C * solomonoffPrior U (encode i) := by
++  obtain ⟨c, hc, hdom⟩ := solomonoff_dominance U μ
++  refine ⟨1 / c, by positivity, fun i => ?_⟩
++  have h1 := hdom (encode i)
++  rw [ge_iff_le] at h1
++  calc Complex.normSq (amplitudes i)
++      = μ.prob (encode i) := (h_born i).symm
++    _ = (1 / c) * (c * μ.prob (encode i)) := by
++        rw [one_div, inv_mul_cancel_left₀ (ne_of_gt hc)]
++    _ ≤ (1 / c) * solomonoffPrior U (encode i) :=
++        mul_le_mul_of_nonneg_left h1 (by positivity)
+ 
+ /-! ## Part IV: Bridges to Earlier Phases -/
+ 
+@@ -291,29 +312,35 @@ theorem born_probability_consistent_with_QM
+     bornProbability φ ψ = ‖@inner ℂ _ _ φ ψ‖ ^ 2 := by
+   rfl
+ 
+-/-- **Bridge 9: Solomonoff prior bounds Born probability.**
++/-- **Bridge 9: positive Born probability forces positive Solomonoff prior.**
+ 
+-For any prefix-free interpreter U, the Solomonoff prior M(x) is
+-non-negative, meaning it provides a valid probability distribution
+-that can be compared with the Born rule. The full consistency theorem
+-(that Born probabilities cannot systematically exceed c * M(x)) requires
+-the Solomonoff dominance theorem from AlgorithmicProbability.lean.
++Under the same computability hypothesis as
++`born_rule_from_algorithmic_probability`, an outcome with POSITIVE Born
++probability must have POSITIVE algorithmic probability: the Born rule
++cannot assign probability mass to outcomes the Solomonoff prior gives
++measure zero. This is the "never assigns positive probability to outcomes
++of zero algorithmic probability" half of the consistency claim, derived
++from the quantitative bound of Theorem 12.
+ 
+-This formalizes: if measurement outcomes are encoded as strings, the
+-Solomonoff prior provides a universal upper bound on any computable
+-probability assignment — including the Born rule. -/
++**Honesty note (audit s646):** a previous version of this theorem concluded
++only a conjunction of two non-negativity facts and its own normalization
++hypothesis restated — no comparison between the two quantities in its name
++appeared in the type. The type now carries an actual bound. -/
+ theorem solomonoff_bounds_born_probability
+     (U : PrefixFreeInterpreter)
+     (n : ℕ) (amplitudes : Fin n → ℂ)
+-    (hnorm : ∑ i, Complex.normSq (amplitudes i) = 1)
+-    (encode : Fin n → List UInt8) :
+-    -- For each outcome i, the Born probability is non-negative...
+-    (∀ i, 0 ≤ Complex.normSq (amplitudes i)) ∧
+-    -- ...the Solomonoff prior is non-negative for the encoding...
+-    (∀ i, 0 ≤ solomonoffPrior U (encode i)) ∧
+-    -- ...and both sum to finite values (enabling comparison)
+-    (∑ i, Complex.normSq (amplitudes i) = 1) := by
+-  exact ⟨fun i => Complex.normSq_nonneg _, fun i => solomonoffPrior_nonneg U _, hnorm⟩
++    (encode : Fin n → List UInt8) (μ : ComputableMeasure U)
++    (h_born : ∀ i, μ.prob (encode i) = Complex.normSq (amplitudes i)) :
++    ∀ i, 0 < Complex.normSq (amplitudes i) →
++      0 < solomonoffPrior U (encode i) := by
++  intro i hpos
++  obtain ⟨C, hC, hbound⟩ :=
++    born_rule_from_algorithmic_probability U n amplitudes encode μ h_born
++  by_contra hM
++  push_neg at hM
++  have hCM : C * solomonoffPrior U (encode i) ≤ 0 :=
++    mul_nonpos_of_nonneg_of_nonpos (le_of_lt hC) hM
++  linarith [hbound i]
+ 
+ -- Type-check verification
+ #check @bornProbability
+diff --git a/PhysProof/Foundations/Probability/MartinLofRandomness.lean b/PhysProof/Foundations/Probability/MartinLofRandomness.lean
+index 310aeb876..efcd9060a 100644
+--- a/PhysProof/Foundations/Probability/MartinLofRandomness.lean
++++ b/PhysProof/Foundations/Probability/MartinLofRandomness.lean
+@@ -711,27 +711,40 @@ The CORRECT Schnorr equivalence is `EffectiveMLRandom ↔ isIncompressible`:
+ 
+ /-- **Bridge 10: The spectral gap is compressible information.**
+ 
+-The `hasGap` predicate on a `FiniteSpectrum` (from GapDetector.lean)
+-is a 1-bit output — maximally compressed. The 102-character BF program
+-extracts this single bit from the full spectrum.
+-
+-In Martin-Lof randomness terms: the gap question is the COMPRESSIBLE
+-part of the spectrum. A spectrum of n energy levels contains n·log(max)
+-bits of information, but the gap question compresses to 1 bit via the
+-BF program. The remaining information (exact energy values beyond the
+-gap/no-gap question) is the INCOMPRESSIBLE residual — the genuinely
+-random part of quantum measurement outcomes.
+-
+-This connects Martin-Lof randomness (this file) to the It from Bit
++The `hasGap` predicate on a `FiniteSpectrum` (from GapDetector.lean) is a
++1-bit output — maximally compressed. In Kolmogorov-complexity terms: the
++complexity of the gap ANSWER is bounded by a constant independent of the
++spectrum, because the answer string ranges over only the two one-bit
++values. The witness constant is `max (K_bits U [true]) (K_bits U [false])`
++— the complexities of the two possible answer strings relative to `U`.
++
++Contrast: a spectrum of n energy levels takes on the order of n·log(max)
++bits to describe, but the gap question compresses to a single bit. The
++remaining information (exact energy values beyond the gap/no-gap
++question) is the incompressible residual — the genuinely random part of
++quantum measurement outcomes.
++
++**Honesty note (audit s646):** a previous version of this theorem stated
++only `∃ answer, hasGap spec = answer ∧ (answer = true ∨ answer = false)`
++— provable for ANY Bool-valued function, hence vacuous, and unlike the
++file's other documented vacuities it was not flagged. The statement now
++carries an actual complexity bound, uniform over all spectra. The bound
++is modest: it does not COMPARE K of the answer to K of the spectrum (the
++n·log(max) contrast lives in the prose above; quantifying it is future
++work), and the in-house `kolmogorovComplexity` returns 0 by convention
++for strings no program produces, which only makes the stated upper bound
++easier, not false.
++
++This connects Martin-Löf randomness (this file) to the It from Bit
+ infrastructure (GapDetector.lean): the BF gap detector extracts the
+ compressible signal from the incompressible noise. -/
+-theorem spectral_gap_is_compressible (spec : FiniteSpectrum) :
+-    -- The gap question compresses a spectrum of arbitrary length to 1 bit
+-    -- (hasGap returns a single Bool regardless of spectrum size)
+-    ∃ (answer : Bool), hasGap spec = answer ∧
+-    -- The compression is well-defined for ANY spectrum
+-    (answer = true ∨ answer = false) := by
+-  exact ⟨hasGap spec, rfl, by cases hasGap spec <;> simp⟩
++theorem spectral_gap_is_compressible (U : UniversalInterpreter) :
++    -- One constant bounds the complexity of the gap answer for EVERY spectrum:
++    ∃ c : ℕ, ∀ spec : FiniteSpectrum, K_bits U [hasGap spec] ≤ c := by
++  refine ⟨max (K_bits U [true]) (K_bits U [false]), fun spec => ?_⟩
++  cases hasGap spec
++  · exact le_max_right _ _
++  · exact le_max_left _ _
+ 
+ -- Type-check verification
+ #check @MLRandom

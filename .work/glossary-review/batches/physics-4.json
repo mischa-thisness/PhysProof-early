@@ -1,0 +1,36 @@
+{
+ "id": "physics-4",
+ "section": "Physics",
+ "terms": [
+  {
+   "slug": "jacobson-equation-of-state",
+   "heading": "Jacobson's equation of state",
+   "definition": "Jacobson (1995) showed Einstein's field equations are an equation of state: imposing the Clausius relation $\\delta Q = T\\, \\delta S$ on every local Rindler horizon, with the Bekenstein entropy-area law, forces the Einstein equations \u2014 gravity emerges from information-theoretic thermodynamics rather than being postulated. PhysProof formalizes the structure in Physics/Quantum/JacobsonDerivation.lean: the main theorem jacobson_einstein_from_thermodynamics is structurally complete but currently conditional on the lemma null_determines_tensor (a symmetric tensor vanishing on all null vectors is proportional to the metric), which still carries open sorrys \u2014 an honest work-in-progress, not a closed proof.",
+   "prior": "Intuitively, Jacobson showed that gravity may not be fundamental at all: if you demand that the basic thermodynamic relation \"heat = temperature times entropy change\" hold across every local horizon, Einstein's equations fall out automatically. Gravity reads like a thermodynamic equation of state rather than a postulated law."
+  },
+  {
+   "slug": "berry-keating",
+   "heading": "Berry-Keating / Riemann spectral bridge",
+   "definition": "The Berry-Keating conjecture proposes that the imaginary parts of the nontrivial zeros of the Riemann zeta function are the eigenvalues of a self-adjoint operator (heuristically a quantization of the classical Hamiltonian $H = xp$); if such an operator exists, its eigenvalues are real, forcing all zeros onto the critical line $\\mathrm{Re}\\,s = 1/2$ \u2014 the Riemann Hypothesis. As Pillar 4 of the strategy, PhysProof plants this as a type signature in PhysProof/Targets/RiemannHypothesis.lean, exploiting the fact that no other proof assistant has the unbounded self-adjoint operators, PVMs, and Stone's theorem needed to even state it. Honest status: berryKeatingConjecture is an open conditional-form sorry (it takes the operator's existence as a hypothesis); its _unconditional companion is discharged only against a registered Mathlib-debt axiom \u2014 a stated signature, not a proof of RH.",
+   "prior": "Intuitively, the Berry-Keating idea is to attack the Riemann Hypothesis with physics: find a quantum system whose energy levels are exactly the Riemann zeros. Because a real physical system's energies are automatically real numbers, such an operator would force all the zeros onto the critical line \u2014 proving RH."
+  },
+  {
+   "slug": "hawking-area-theorem",
+   "heading": "Hawking area theorem",
+   "definition": "Hawking's 1971 theorem: the total surface area of black-hole event horizons in a classical spacetime obeying the (null/weak) energy condition is non-decreasing in time \u2014 when two black holes merge, $A_{\\text{final}} \\ge A_1 + A_2$. It is the classical-geometry shadow of the second law and the basis of Bekenstein-Hawking entropy $S = A/4$. PhysProof witnesses it observationally in Foundations/Holography/AreaTheorem.lean: since horizon area scales as $M^2$, the GW150914 merger (LIGO-Virgo 2016: $36 + 29 \\to 62.2\\,M_\\odot$) gives $62.2^2 > 36^2 + 29^2$, proved sorry-free and axiom-free by norm_num. It is the dynamic companion to the static Bekenstein-Bousso holographic module.",
+   "prior": ""
+  },
+  {
+   "slug": "bekenstein-hawking-entropy",
+   "heading": "Bekenstein-Hawking entropy ($S = A/4$)",
+   "definition": "The entropy of a black hole equals one quarter of its event-horizon area in Planck units: $S_{\\text{BH}} = A/4$ (with constants restored, $S = k_B c^3 A/(4 G\\hbar)$). A black hole carries the maximum entropy of any object of its size \u2014 the saturating case of the Bekenstein bound \u2014 and is the value loop quantum gravity must reproduce to fix the Barbero-Immirzi parameter. In PhysProof the factor $1/4$ is the geometric through-line of the holographic Triangle, and the Ryu-Takayanagi generalization $S = A/(4G)$ is anchored in Targets/HolographicEntropy.lean. The area theorem is its basis: entropy can only increase because area can only increase.",
+   "prior": ""
+  },
+  {
+   "slug": "quantum-speed-limit",
+   "heading": "quantum speed limit (Margolus-Levitin / Mandelstam-Tamm)",
+   "definition": "A lower bound on the time a quantum state needs to evolve into an orthogonal (perfectly distinguishable) state. Two complementary forms: Mandelstam-Tamm (1945) bounds it by the energy spread $\\Delta E$, namely $\\tau \\ge \\pi\\hbar/(2\\,\\Delta E)$; Margolus-Levitin (1998) bounds it by the mean energy above the ground state, $\\tau \\ge \\pi\\hbar/(2\\langle E\\rangle)$, equivalently $\\langle E\\rangle\\,\\tau \\ge \\pi\\hbar/2$ (dimensionless $\\ge \\pi/2 \\approx 1.5708$); the true limit is the larger of the two. It is the \"speed\" premise of the ultimate laptop and a through-line of the info-thermodynamic Triangle. PhysProof anchors the coefficient in Validation/QuantumSpeedLimitTest.lean and the inequality in Foundations/InformationThermodynamics/MargolusLevitin.lean. Honest status: the structural inequality is discharged against a named Mathlib-debt axiom (Stone + functional calculus for unbounded Hamil",
+   "prior": ""
+  }
+ ]
+}

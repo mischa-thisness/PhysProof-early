@@ -1,0 +1,36 @@
+{
+ "id": "graph-and-info-3",
+ "section": "Graph and information theory",
+ "terms": [
+  {
+   "slug": "cross-entropy-kl",
+   "heading": "cross-entropy / KL divergence",
+   "definition": "For distributions $p$ (true) and $q$ (model) over an alphabet, the cross-entropy is $H(p,q) = -\\sum_i p_i \\log q_i$ and the Kullback\u2013Leibler divergence is $D_{\\mathrm{KL}}(p \\,\\|\\, q) = \\sum_i p_i \\log(p_i / q_i) = H(p,q) - H(p)$, where $H(p)$ is the Shannon entropy. Gibbs' inequality gives $D_{\\mathrm{KL}} \\ge 0$ with equality iff $p = q$, so $H(p,q) \\ge H(p)$ \u2014 you cannot beat the true distribution's source-coding limit by modeling it wrong. PhysProof proves the Gibbs core in PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean (verified: zero real sorry tokens and zero axiom declarations \u2014 the textual \"sorry\" matches are a docstring plus the module's assert_no_sorry honesty guards). It is one of the four classical theorems underwriting the compression-intelligence paper.",
+   "prior": "Intuitively, if reality draws symbols from one distribution but you compress them using a code tuned to a different (wrong) distribution, you pay extra bits per symbol. Cross-entropy is the total bill; KL divergence is the surcharge over the best-possible code. The penalty is never negative, and it is zero only when your model matches reality exactly \u2014 which is precisely the quantity a language model is trained to drive down."
+  },
+  {
+   "slug": "cascade",
+   "heading": "cascade (unblock ripple)",
+   "definition": "A cascade is the chain reaction of newly-unblocked work that follows from discharging a high-fan-out blocker in the dependency DAG. It is the constructive mirror of contagion (where one broken proof poisons its dependents): closing an attackable bottleneck instead frees them. The size of a potential cascade \u2014 how many sorrys a single node gates \u2014 is one signal for where to attack next, and a node that gates a large cascade is typically near a small spectral gap or an articulation point. PhysProof uses cascade reach as a prioritization heuristic, not a formal object.",
+   "prior": "Intuitively, when you finally close one stubborn lemma that many others were waiting on, a burst of downstream theorems suddenly become reachable \u2014 a green wavefront spreading up the graph from the node you just turned."
+  },
+  {
+   "slug": "burndown",
+   "heading": "burndown",
+   "definition": "A burndown chart tracks a remaining-work quantity over time; here the quantity is the count of open sorrys from the sorry-db, sampled per session. PhysProof frames its burndown as a worldline \u2014 the trajectory of the work through time \u2014 rather than a deadline tool, since a typed sorry is a feature and the count can legitimately rise when new scaffolding is planted ahead of its proofs. New points are appended as sessions close and surfaced alongside the live feed.",
+   "prior": "Intuitively, it is the project's progress curve: a plot of how many open sorrys remain, session after session, ideally trending toward zero. Read left to right, it is the library's life story."
+  },
+  {
+   "slug": "trust-pyramid",
+   "heading": "trust pyramid / paradigm page",
+   "definition": "The trust pyramid (rendered on the dashboard's paradigm page) is a tiered view of the library ordered by epistemic strength: kernel-verified theorems at the base, then witness-depth-conditional and conditional-form results, then declarations that still rest on named axioms or axiom-discharge at the apex. It visualizes the honest-count framework and the trust-weighted totals: the goal is a fat base and a thin top, and the page makes any growth in the top \u2014 new assumed axioms \u2014 immediately visible.",
+   "prior": "Intuitively, not every claim in the library is equally certain. The trust pyramid stacks them by trustworthiness: kernel-checked proofs form the wide, solid base; assumed axioms sit as a narrow, deliberately small cap at the top. The shape is a snapshot of how much rests on faith versus machine verification."
+  },
+  {
+   "slug": "frontier-lens",
+   "heading": "frontier / context (graph lenses)",
+   "definition": "The frontier and context lenses are two of the dashboard graph lenses over the dependency DAG. Frontier filters to incomplete nodes (open / stuck sorrys) together with their adjacent dependencies and dependents, so you see where the proof boundary lies. Context narrows to the one-hop neighborhood of attackable next steps \u2014 the lemmas whose prerequisites are already proved \u2014 which is exactly where a cascade can be launched. Both are presentation filters, not changes to the underlying graph.",
+   "prior": "Intuitively, the full dependency graph is too big to stare at, so these two lenses crop it to the part that matters right now. Frontier shows the open and stuck nodes \u2014 the live edge of the work \u2014 plus their immediate neighbors. Context zooms tighter still, to the one-hop neighborhood around what you could actually do next."
+  }
+ ]
+}

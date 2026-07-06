@@ -1,0 +1,36 @@
+{
+ "id": "autopilot-oper-6",
+ "section": "Autopilot & operations",
+ "terms": [
+  {
+   "slug": "priority-ranking",
+   "heading": "priority ranking",
+   "definition": "Computed by scripts/contagion-priority.py, which writes .priority-ranking.json. It enhances a base difficulty score with: contagion-frontier detection (a sorry'd definition that poisons downstream theorems is attacked before those theorems), a sketch-progress bonus for near-complete targets, statement-triage integration (a POISONED target is deprioritized, a LIKELY_TRUE one boosted), and a cascade estimate of how many sorrys unblock after each fix. The top entry usually becomes the session objective. (Difficulty buckets run trivial=1 through very-hard=8.)",
+   "prior": "Intuitively, the to-prove list, sorted so the sorry that would unblock the most downstream work floats to the top. Not every open gap is equally worth attacking; this ranks them by leverage."
+  },
+  {
+   "slug": "statement-triage",
+   "heading": "statement triage",
+   "definition": "Run by scripts/validate-statements.py, a static offline scan (no Lean compilation) of every sorry'd declaration. Red-flag patterns include: conclusions that are literally True or $\\exists x,\\ \\mathrm{True}$ (no content); reversed bounds like $\\lVert x\\rVert \\le 0$ or $\\mathrm{dist}\\ x\\ x > 0$; negative measures/probabilities; equality claims with no conditioning hypothesis; and duplicate signatures across files. It writes .statement-validation.json. This directly serves the project's #1 time-sink finding (sessions 148\u2013153 measured a 12 % false/circular statement rate). Each scanned statement gets a triage verdict; see also conditional form.",
+   "prior": "Intuitively, a screening step that asks is this theorem even worth trying to prove? before any time is spent \u2014 checking whether the statement is vacuous, missing a hypothesis, or universally false, so effort isn't poured into proving something that can't be true (or is trivially true)."
+  },
+  {
+   "slug": "triage-verdict",
+   "heading": "triage verdict",
+   "definition": "scripts/validate-statements.py assigns one of three verdicts per declaration: VALID (no red flag), SUSPICIOUS (e.g. a strict-positivity claim that may need an $x \\ne y$ hypothesis, a Prop/Type mix), or LIKELY_BUG (a literally-True conclusion, a reversed norm bound, a negative measure). Separately, the contagion-priority layer marks a target POISONED when it transitively depends on an unproved or tainted node \u2014 such a theorem cannot truly pass even if its own proof closes, so it is deprioritized. Verdicts flow into the priority ranking; see also contagion.",
+   "prior": "Intuitively, the label statement triage stamps on each open sorry before anyone attempts it \u2014 a quick read on whether the statement looks sound, looks fishy, or looks broken."
+  },
+  {
+   "slug": "tainted-node",
+   "heading": "tainted node",
+   "definition": "The canonical case is a True placeholder structure field, detected by scripts/structure-field-audit.py (the 15th integrity dimension): such a field is invisible to the sorry tracker and the True-conclusion linter, yet it silently makes every theorem using the structure vacuous \u2014 the gap found in the session-130 audit, where smoothness conditions on Connection/Curvature were True := trivial. The audit also reports downstream tainted-done proofs: theorems marked done in sorry-db that live in files still containing such fields. A tainted node is the kind of false completion the honest-count framework and the contagion graph exist to surface; it earns a poisoned triage verdict.",
+   "prior": "Intuitively, a node whose own body fakes completion \u2014 it typechecks and reads as \"done,\" but the content is hollow: a structure field stubbed to True := trivial, a proof closed on a false hypothesis, or an instance left as sorry. Worse than an honest open sorry, because nothing flags it as incomplete."
+  },
+  {
+   "slug": "trust-level",
+   "heading": "trust level (axiom strata)",
+   "definition": "Computed by scripts/axiom-stratification.py into .axiom-stratification.json, with seven epistemic levels: 0 Lean Kernel (the CIC axioms \u2014 propext, Classical.choice, Quot.*), 1 Mathlib (proved theorems, trusted), 2 Mathlib-debt (known mathematics, principled gap-fill), 3 Physics Standard (well-established physics axioms \u2014 Wightman, Killing\u2013Cartan), 4 Physics Extended (less established or construction axioms), 5 Placeholder (True-conclusion or zero-content axioms), 6 Open Sorry ($\\mathrm{sorryAx}$). Each theorem inherits a per-node trust score from its worst dependency along the sorry-db graph \u2014 the same data the trust-weighted count and the trust graph lens render.",
+   "prior": "Intuitively, a rating of how much a result asks you to take on faith. Not every axiom is equal: depending on Lean's kernel is nothing like depending on a bare placeholder. The strata sort every dependency from \"trusted by everyone\" down to \"still an open gap.\""
+  }
+ ]
+}

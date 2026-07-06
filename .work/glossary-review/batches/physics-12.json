@@ -1,0 +1,36 @@
+{
+ "id": "physics-12",
+ "section": "Physics",
+ "terms": [
+  {
+   "slug": "bloch-theorem",
+   "heading": "Bloch's theorem / band structure",
+   "definition": "Bloch's theorem says eigenstates of a periodic Hamiltonian take the form $\\psi_{n,k}(\\mathbf{r}) = e^{i\\mathbf{k}\\cdot\\mathbf{r}}\\,u_{n,k}(\\mathbf{r})$ with $u_{n,k}$ lattice-periodic; the energies $E_n(k)$ form the band structure. The module PhysProof/Physics/CondensedMatter/BlochTheory.lean formalizes the band-structure type (with an ordering field $E_n(k) \\le E_{n+1}(k)$ ensuring bands do not cross) and both direct and indirect band-gap notions. Verified status: the file is sorry-free \u2014 hasIndirectBandGap carries an assert_no_sorry guard, and there is no axiom declaration (the \"ordering axiom\" is a structure field, not a Lean axiom). Leads to the band gap and tight-binding models on the Bravais lattice.",
+   "prior": "Intuitively, an electron loose in a periodic crystal doesn't get trapped \u2014 it spreads out like a plane wave, tagged by a momentum label $k$. As $k$ sweeps the Brillouin zone, the allowed energies don't fill a continuum; they clump into separated bands, with forbidden gaps between them."
+  },
+  {
+   "slug": "band-gap",
+   "heading": "Band gap = mass gap",
+   "definition": "The module PhysProof/Physics/CondensedMatter/BandGap.lean makes this literal: HasBandGap is defined to be definitionally equal to HasMassGap (the mass gap / spectral gap predicate). Verified status: the file is sorry-free \u2014 all six declarations (ssh_has_band_gap, silicon_has_band_gap, band_gap_it_from_bit, eigenspaceProjection, and two helpers) carry assert_no_sorry guards, with the SpectralMeasureSupportsSpectrum condition taken as an explicit hypothesis (matching the It-from-Bit bridge convention). This makes a crystal's gap detectable by the same Brainfuck gap-detector used in the It-from-Bit capstone. Built on Bloch's theorem and tight-binding models.",
+   "prior": "Intuitively, the energy gap that makes a semiconductor refuse to conduct \u2014 the jump an electron must clear from the valence band to the conduction band \u2014 turns out to be the same mathematical object as the Yang-Mills mass gap. Same predicate, two different Hamiltonians: one a crystal, one a gauge field."
+  },
+  {
+   "slug": "tight-binding",
+   "heading": "Tight-binding / SSH model",
+   "definition": "The module PhysProof/Physics/CondensedMatter/TightBinding.lean builds the SSH Hamiltonian as a finite Hermitian matrix and lifts it to a self-adjoint operator. Verified status: the file is sorry-free \u2014 all of sshModel, matrix_isHermitian, toCLM, toUnboundedOperator, isSelfAdjoint, and spectrum_eq_eigenvalues (plus two session-582 Stone-instance capstone theorems) carry assert_no_sorry guards, and the file declares no axioms. It is the concrete bounded self-adjoint operator feeding the band gap on the Bravais lattice, with energies given by Bloch dispersion.",
+   "prior": "Intuitively, instead of solving for an electron in a full continuous crystal potential, model the crystal as a network of atoms and let the electron hop from one atom to its neighbors. The Su-Schrieffer-Heeger (SSH) chain is the cleanest toy version: a 1-D chain with two alternating hop strengths, and that alternation is exactly what opens a gap."
+  },
+  {
+   "slug": "georgi-glashow-su5",
+   "heading": "Georgi-Glashow SU(5) model",
+   "definition": "The 24-dimensional adjoint of $SU(5)$ ($5^2 - 1 = 24$) contains the Standard Model's 8 + 3 + 1 force-carriers plus 12 new leptoquark bosons. The module PhysProof/Physics/GUT/GeorgiGlashow.lean constructs the block-diagonal embedding $SU(3)\\times SU(2)\\times U(1) \\hookrightarrow SU(5)$ and proves the embedding kernel is $\\mathbb{Z}_6$. Verified status: the file contains no sorry token in code (only the auto-generated \"Sorry regression guards\" comment), with the embedding lemmas inclSM_SU5_mem, inclSM_quotient_injective, and inclSM_kernel_isZ6 carrying assert_no_sorry guards and no axiom declarations. Part of the grand-unification stack; see Spin(10), Pati-Salam, and anomaly cancellation.",
+   "prior": "Intuitively, the Standard Model has three separate forces with three separate symmetries glued together by hand. The Georgi-Glashow model (1974) is the simplest way to pack all three into one bigger symmetry, $SU(5)$. Doing so unifies quarks with leptons \u2014 and predicts that the proton, long thought eternal, must eventually decay."
+  },
+  {
+   "slug": "spin10-gut",
+   "heading": "Spin(10) GUT / Baez-Huerta diagram",
+   "definition": "The $16$ branches as $10 + \\bar 5 + 1$ under $SU(5)$ and as $(4,2,1)+(\\bar 4,1,2)$ under Pati-Salam (both summing to 16); the adjoint is $45$-dimensional ($\\binom{10}{2}$). The module PhysProof/Physics/GUT/Spin10Model.lean proves these dimension/branching arithmetic facts and a commutative-diagram theorem (baez_huerta_commutative, guarded by assert_no_sorry). Verified status: the file has no sorry token in code, but the group $Spin(10)$ itself is axiomatized \u2014 it carries several named axioms (the type, its group/topology/compact-simple-Lie instances, the two GUT inclusions, and a private baez_huerta_commutative_axiom) because the in-house Clifford-algebra construction is a build-queue item. The commutative diagram therefore rests on axiomatized $Spin(10)$, not a from-scratch proof. See grand unification, fermion generation, and coupling unification.",
+   "prior": "Intuitively, the most elegant unification known: a single 16-dimensional spinor of $Spin(10)$ holds one entire generation of matter \u2014 all the quarks and leptons, plus a right-handed neutrino, in one irreducible package. And both the $SU(5)$ and Pati-Salam routes sit inside $Spin(10)$ consistently, meeting in one commuting diagram."
+  }
+ ]
+}
