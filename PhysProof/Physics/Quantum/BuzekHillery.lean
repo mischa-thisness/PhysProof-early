@@ -88,10 +88,14 @@ on both clones for every unit input, with the isometry witness.
 **Cited, NOT proved here:** optimality — that no universal 1→2 cloner
 exceeds `5/6` (Werner PRA 58 (1998); Bruß-Ekert-Macchiavello PRL 81
 (1998)). The symmetric-subspace optimality argument is a genuine
-multi-session build; until it lands, the "ceiling" reading of `5/6` in
-`QuantumCloningTest.lean` rests on the citation, while "the ceiling is
-attained" is kernel-checked. The fidelity here is the standard
-single-clone Bloch fidelity `⟨ψ|ρ_clone|ψ⟩`.
+multi-session build; its kinematic substrate (SWAP, the P± projector
+algebra, and the two-clone joint state's symmetric-subspace support)
+landed in `PhysProof/Physics/Quantum/CloningOptimality.lean` (s709),
+and the channel-quantified bound remains open there. Until it lands,
+the "ceiling" reading of `5/6` in `QuantumCloningTest.lean` rests on
+the citation, while "the ceiling is attained" is kernel-checked. The
+fidelity here is the standard single-clone Bloch fidelity
+`⟨ψ|ρ_clone|ψ⟩`.
 
 Companion validation wiring: `buzek_hillery_achievability_matches_derived`
 in `PhysProof/Validation/QuantumCloningTest.lean`.

@@ -827,7 +827,11 @@ Measurement literal and Werner-law instance. -/
     **Honest scope:** this is the ACHIEVABILITY half of the optimal-cloning
     theorem — the max over cloners is `≥ 5/6`, witnessed. OPTIMALITY
     (`≤ 5/6`, Werner 1998 / Bruß-Ekert-Macchiavello 1998) remains cited,
-    not yet formalized (multi-session symmetric-subspace build). Flip
+    not yet formalized (multi-session symmetric-subspace build; the
+    kinematic substrate — SWAP, P± projector algebra, two-clone joint
+    state supported in Sym²(ℂ²) — landed s709 in
+    `Physics/Quantum/CloningOptimality.lean`; the channel-quantified
+    bound is the remaining open referent there). Flip
     test: `5/6 → 4/6` breaks conjuncts (1) and (2); drifting the `8333`
     literal breaks conjunct (3). -/
 theorem buzek_hillery_achievability_matches_derived :
