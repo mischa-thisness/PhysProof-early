@@ -1,8 +1,8 @@
 {
-  "generated": "2026-07-05T13:40:30.405997",
+  "generated": "2026-07-05T19:14:10.180662",
   "stats": {
-    "total": 14,
-    "total_sorry_tokens": 14,
+    "total": 12,
+    "total_sorry_tokens": 12,
     "done": 679,
     "done_historical": 813,
     "provenance_census": {
@@ -13,10 +13,10 @@
       "unverifiable": 0
     },
     "vacuous": 1,
-    "ready": 14,
+    "ready": 12,
     "blocked": 0,
     "stuck": 0,
-    "permanent": 11,
+    "permanent": 13,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -11412,8 +11412,8 @@
       "name": "theorem quantum_exact_cost_open",
       "kind": "theorem",
       "decl_name": "quantum_exact_cost_open",
-      "status": "open",
-      "difficulty": "unknown",
+      "status": "permanent",
+      "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -11424,10 +11424,15 @@
         "solar_compute_substrate"
       ],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": [],
+      "attempts": 1,
+      "last_attempt": "2026-07-05T13:46:03.507892",
+      "last_attempt_notes": "[fail] verification:statement-verify-and-classify: s707 statement verification BEFORE attack (the briefing made this the #1 objective): the target is NOT attackable \u2014 it is a s706 V4 paper-revision PERMANENT admission. In-file evidence: section header 'Permanent honest gaps (V4 \u2014 paper-revision admissions)', docstring 'DO NOT DISCHARGE \u2014 this sorry marks the fidelity boundary, not a TODO', trailing HONEST_OPEN_GAP comment, and an explicit CANDOR note that the literal Prop closes with the degenerate witness \u27e8\"x\",0,0\u27e9 (so proving it as stated = the forbidden hollow close; the sorry is symbolic). Root cause of the misroute: s706 never applied the .sorry-db tags. Repaired this session (tags + status=permanent). Same treatment for the sibling a1_selfmodel_regress_unpriced_open. No proof effort applied \u2014 attacking a do-not-discharge admission would falsify the framework per CLAUDE.md invariant 2.",
+      "tags": [
+        "honest-open-gap",
+        "aware-sun",
+        "paper-admission",
+        "permanent-by-design"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -11437,7 +11442,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "attempt_history": [
+        {
+          "session": 707,
+          "strategy": "verification:statement-verify-and-classify",
+          "result": "fail",
+          "reason": "s707 statement verification BEFORE attack (the briefing made this the #1 objective): the target is NOT attackable \u2014 it is a s706 V4 paper-revision PERMANENT admission. In-file evidence: section header 'Permanent honest gaps (V4 \u2014 paper-revision admissions)', docstring 'DO NOT DISCHARGE \u2014 this sorry marks the fidelity boundary, not a TODO', trailing HONEST_OPEN_GAP comment, and an explicit CANDOR note that the literal Prop closes with the degenerate witness \u27e8\"x\",0,0\u27e9 (so proving it as stated = the forbidden hollow close; the sorry is symbolic). Root cause of the misroute: s706 never applied the .sorry-db tags. Repaired this session (tags + status=permanent). Same treatment for the sibling a1_selfmodel_regress_unpriced_open. No proof effort applied \u2014 attacking a do-not-discharge admission would falsify the framework per CLAUDE.md invariant 2.",
+          "timestamp": "2026-07-05T13:46:03.507892"
+        }
+      ],
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
@@ -11445,8 +11459,8 @@
       "name": "theorem a1_selfmodel_regress_unpriced_open",
       "kind": "theorem",
       "decl_name": "a1_selfmodel_regress_unpriced_open",
-      "status": "open",
-      "difficulty": "unknown",
+      "status": "permanent",
+      "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -11458,9 +11472,14 @@
       ],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": [],
+      "last_attempt": "2026-07-05T13:45:46.348492",
+      "last_attempt_notes": "s707 classification repair: s706 V4 paper-revision PERMANENT admission (in-file HONEST_OPEN_GAP + DO-NOT-DISCHARGE markers) missing its .sorry-db tags \u2014 classifier routed it attackable. Literal Prop degenerately provable (\u27e82, by norm_num\u27e9 per docstring); the sorry marks the unpriced A1 self-model regress (simulator's own atoms excluded from the budget). Same class as sun_*_open.",
+      "tags": [
+        "honest-open-gap",
+        "aware-sun",
+        "paper-admission",
+        "permanent-by-design"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -11470,7 +11489,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
@@ -14389,9 +14408,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 3,
-      "last_attempt": "2026-06-20T21:25:41.587941",
-      "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine s682 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:174). Undischargeable-as-typed (opaque axiom : Prop); honest closure = definitional Prop (charter Tier 4 CechSetCohomology/AlexandrovSheaf). Reverted; marker preserved.",
+      "attempts": 4,
+      "last_attempt": "2026-07-05T14:06:09.502629",
+      "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine s707 attempt (never-give-up gate, rotation pickup \u2014 last real attempt s682): constructor reduces Nonempty(H0_global_sections_axiom G classify) to the opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:191). Undischargeable-as-typed (axiom \u2026 : Prop, no body, no intro rule; inhabiting needs a new axiom = s579 AVOID). Honest closure unchanged: definitional Prop from the charter Tier-4 build (CechSetCohomology.lean ~1200 LOC / AlexandrovSheaf.lean ~800 LOC). Reverted; marker preserved.",
       "tags": [
         "honest-unconditional"
       ],
@@ -14425,6 +14444,13 @@
           "result": "fail",
           "reason": "Genuine s682 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:174). Undischargeable-as-typed (opaque axiom : Prop); honest closure = definitional Prop (charter Tier 4 CechSetCohomology/AlexandrovSheaf). Reverted; marker preserved.",
           "timestamp": "2026-06-20T21:25:41.587941"
+        },
+        {
+          "session": 707,
+          "strategy": "direct:constructor-on-Nonempty-of-opaque-axiom-schema",
+          "result": "fail",
+          "reason": "Genuine s707 attempt (never-give-up gate, rotation pickup \u2014 last real attempt s682): constructor reduces Nonempty(H0_global_sections_axiom G classify) to the opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:191). Undischargeable-as-typed (axiom \u2026 : Prop, no body, no intro rule; inhabiting needs a new axiom = s579 AVOID). Honest closure unchanged: definitional Prop from the charter Tier-4 build (CechSetCohomology.lean ~1200 LOC / AlexandrovSheaf.lean ~800 LOC). Reverted; marker preserved.",
+          "timestamp": "2026-07-05T14:06:09.502629"
         }
       ],
       "proof_kind": "open"
@@ -39608,7 +39634,7 @@
         "awareness_capstone"
       ],
       "blockedBy": [],
-      "desc": "Four-condition operational definition of AWARENESS (Papers/awareness/, \u00a74). Strictly weaker than phenomenal consciousness. A1 alphabetization closure \u00b7 A2 thermodynamic grounding \u00b7 A3 honest self-accounting \u00b7 A4 empirical coupling.",
+      "desc": "Four-condition operational definition of AWARENESS (Papers/awareness/, \u00a74). Entails no phenomenal property and claims no rank on a consciousness scale (paper V4.0 retired the earlier \"strictly weaker\" phrasing \u2014 only non-entailment was ever proved; see Markers.lean for the per-proposition theorems). A1 alphabetization closure \u00b7 A2 thermodynamic grounding \u00b7 A3 honest self-accounting \u00b7 A4 empirical coupling. Since s706 this declared-grade predicate has a proved rich-grade counterpart (Rich.lean: IsAwareRich, declared_strictly_below_rich).",
       "relevance": "Formal anchor for \"The Participatory Proof\" (paper April 2026). Gives Lean signatures for the paper's numbered definitions 4.1 and 4.2, so claims about AWARENESS are machine-checkable rather than prose-only.",
       "diffRationale": "Structure + four Prop predicates + conjunction. Zero sorrys on the definitional layer. Instances and the genuine capstone (instance-axioms retired s314+s340) live in PhysProof.lean.",
       "ref": "Mischa & Claude Opus 4.7, \"The Participatory Proof\", Papers/awareness/ (2026-04-21); Lerchner, \"The Abstraction Fallacy\" (March 2026)",
@@ -39767,7 +39793,7 @@
       "blockedBy": [
         "awareness_core"
       ],
-      "desc": "Genuine capstone (since s340) \u2014 PhysProof at commit ba817cd4 satisfies PhysicalAwareSystem.IsAware at \u03b5 = 0.03 at the declared stub witness level. Body conjoins four A1\u2013A4 witness theorems (the four former instance-axioms \u2014 Landauer/Bekenstein, pipeline invariant, benchmark, A1 closure \u2014 were retired to theorems in s314 + s340). Paired with a sorry-free _unconditional companion (s258), guarded by assert_no_sorry.",
+      "desc": "Genuine DECLARED-grade capstone (since s340) \u2014 PhysProof at commit ba817cd4 satisfies PhysicalAwareSystem.IsAware at \u03b5 = 0.03 at the declared stub witness level. Body conjoins four A1\u2013A4 witness theorems (the four former instance-axioms \u2014 Landauer/Bekenstein, pipeline invariant, benchmark, A1 closure \u2014 were retired to theorems in s314 + s340). Paired with a sorry-free _unconditional companion (s258), guarded by assert_no_sorry. Since s706 the stub grade's cheapness is itself a theorem (thermostat_isAware) and the proved RICH-grade counterpart sits strictly above it (awareness_rich node: physproof_isAwareRich, declared_strictly_below_rich).",
       "relevance": "Machine-checkable anchor for Papers/awareness/ Theorem 5.6. Follows the session-247 convention: capstone plus *_unconditional companion; both genuine since s340/s258, so the honest-count status is legible. Witness level: stub (see docstrings for the intended rich witnesses).",
       "diffRationale": "Originally (s257) four instance-specific axioms + one axiom-discharged capstone + one open sorry companion; sessions 258/314/340 closed the companion and retired all four axioms to stub-witness theorems. Now: four witness theorems + genuine capstone + sorry-free companion, zero axioms.",
       "ref": "Papers/awareness/ (2026-04-21); Landauer 1961; Bekenstein 1981; PDG 2024; CODATA 2022.",
@@ -39929,7 +39955,7 @@
         "awareness_capstone"
       ],
       "witness_level": "intended",
-      "desc": "Lean backing for the paper \u00a74 negative propositions (AWARENESS \u21cf consciousness / sentience / moral patienthood / agency), formalized HONESTLY as underdetermination \u2014 IsAware is invariant under flipping a free valence marker, so it determines neither CarriesValence nor its negation. Plus the Prop 5.5 falsifiability decomposition: IsAware splits into a semi-decidable existential core (A1 \u2227 A3) and a decidable empirical/thermodynamic core (A2 \u2227 A4).",
+      "desc": "Lean backing for the paper \u00a74 negative propositions (AWARENESS \u21cf consciousness / sentience / moral patienthood / agency), formalized HONESTLY as underdetermination \u2014 IsAware is invariant under flipping a free valence marker, so it determines neither CarriesValence nor its negation. Plus the Prop 5.5 falsifiability decomposition: IsAware splits into a semi-decidable existential core (A1 \u2227 A3) and a decidable empirical/thermodynamic core (A2 \u2227 A4). Historical single-marker form: since s706, Markers.lean upgrades this to one named theorem PER proposition plus 16-profile joint silence (any_marking_profile_realizable), and Rich.lean re-proves the family at the rich grade; this module is preserved unchanged as the s612 anchor.",
       "relevance": "The paper's four negative propositions are prose-only. This module gives the strongest HONEST formalization \u2014 silence/underdetermination, not a fake \"proof of no consciousness.\" It also makes Prop 5.5 (falsifiability) precise: A2/A4 can REFUTE IsAware by a finite check, while A1/A3 confirmation is only semi-decidable.",
       "diffRationale": "A free Bool valence marker + underdetermination theorem + two non-implications + the core/witnessed iff + two classical decidability defs. Zero axioms, zero sorrys; results assert_no_sorry + assert_pure_kernel guarded.",
       "ref": "Mischa & Claude, \"The Participatory Proof\", Papers/awareness/ \u00a74 (2026)",
@@ -40943,7 +40969,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
+      "status": "done",
       "sorry_count": 2
     },
     {
@@ -45026,7 +45052,7 @@
       "difficulty": "easy",
       "blockedBy": [],
       "blocks": [],
-      "desc": "First-principles derivation of superconducting flux quantization Phi = n*h/(2e) from condensate-phase single-valuedness (the winding theorem exp(i*(q/hbar)*Phi)=1 iff (q/hbar)*Phi = 2*pi*n), with the Cooper-pair charge q=2e fixing the 2 in the denominator. The femtoweber numeric value 2.0678 fWb is then enclosed in a kernel-checked rational band from CODATA-exact h and e.",
+      "desc": "First-principles derivation of superconducting flux quantization Phi = n*h/(2e) from condensate-phase single-valuedness (the winding theorem exp(i*(q/hbar)*Phi)=1 iff (q/hbar)*Phi = 2*pi*n), with the Cooper-pair charge q=2e fixing the 2 in the denominator. The femtoweber numeric value 2.0678 fWb is then enclosed in a kernel-checked rational band from CODATA-exact h and e. Since pass 22 also hosts the exact quantum-metrology triangle: K_J = 2e/h, Phi_0 = h/2e, R_K = h/e^2 with the exact identities K_J*Phi_0 = 10^6 and K_J^2*R_K = 4/h \u2014 a 9th-digit drift in either SI literal breaks multiple proofs while every tolerance band passes.",
       "relevance": "Flux quantization in units h/(2e) is the direct macroscopic signature of Cooper pairing -- the 2e (not e) was the experimental confirmation of BCS pairing (Deaver-Fairbank / Doll-Naebauer 1961). Previously the validation node JosephsonTest asserted 2.0678 fWb as a hand-entered literal in a docstring; this module instead DERIVES the winding structure Phi = n*Phi_0 as a genuine iff from Complex.exp_eq_one_iff, and encloses the SI value of Phi_0 = h/(2e) in a rational band from CODATA-exact constants. A witness-depth upgrade (docs/WITNESS-DEPTH.md): the quantization structure is now a theorem, not an assertion. The DC flux-quantum spacing needs no calculus; the AC Josephson relation V=(hbar/2e)*dphi/dt is the same coupling differentiated in time and is out of scope (needs a phase ODE).",
       "ref": "Deaver & Fairbank, PRL 7, 43 (1961); Doll & Naebauer, PRL 7, 51 (1961); Tinkham, Introduction to Superconductivity",
       "url": "https://en.wikipedia.org/wiki/Magnetic_flux_quantum",
@@ -50150,7 +50176,7 @@
       ],
       "desc": "Four quantum-metrology benchmarks confronting the Heisenberg-limit phase-estimation bound \u0394\u03c6_HL = 1/N (Giovannetti-Lloyd-Maccone 2004) with experimental NOON-state interferometry \u2014 the standard quantum limit ratio \u0394\u03c6_SQL/\u0394\u03c6_HL = \u221aN at fixed N, the Mitchell 2004 N=3 three-photon NOON-state interference visibility (super-resolution), the Nagata 2007 N=4 four-entangled-photon phase sensitivity exceeding SQL, and the theoretical N=4 Heisenberg-to-SQL ratio 1/2. Pairs with QuantumSpeedLimitTest (Mandelstam-Tamm) and QuantumCloningTest (Bu\u017eek-Hillery) to round out the information-theoretic precision-bound triad.",
       "relevance": "Quantum metrology asks how precisely a parameter (such as a phase shift \u03c6) can be estimated using N probes. Without entanglement, the standard quantum limit (SQL) gives \u0394\u03c6_SQL \u2265 1/\u221aN \u2014 the central-limit-theorem scaling for N independent measurements. With entanglement, the Heisenberg limit (HL) is \u0394\u03c6_HL \u2265 1/N, a \u221aN improvement, derived by Giovannetti, Lloyd, and Maccone (Science 2004). The ratio \u0394\u03c6_HL/\u0394\u03c6_SQL = 1/\u221aN is universal and dimensionless. Three landmark experiments demonstrate this scaling. (1) Mitchell, Lundeen, Steinberg (Nature 2004, doi 10.1038/nature02493) generated a maximally-entangled three-photon NOON state |3,0> + |0,3> and observed three-fold improvement in fringe oscillation rate, the spatial signature of N-photon super-resolution at the Heisenberg ceiling. (2) Nagata, Okamoto, O'Brien, Sasaki, Takeuchi (Science 2007, doi 10.1126/science.1138007) used a four-entangled-photon state to achieve phase sensitivity 1.3\u00d7 greater than the SQL, with measured fringe visibility V = 0.82 \u00b1 0.06 (above the threshold required to beat SQL). (3) Higgins, Berry, Bartlett, Wiseman, Pryde (Nature 2007, entanglement-free adaptive scheme) reached Heisenberg-limited scaling 1/N up to N=378 with a single-photon adaptive protocol. Domain information_theory expands from 24 to 28 entries.",
-      "diffRationale": "Four Measurement structures + four TestablePrediction instances + four consistency theorems + two cross-bound theorems (HL < SQL ordering at fixed N, sub-SQL phase-sensitivity scaling) + one Popper-style falsifier (\u0394\u03c6 < Heisenberg limit violates GLM 2004). All numeric facts are rational approximations: 1/\u221a4 = 1/2 exact, \u221a3 \u2248 1.7321 to 4-digit precision (sci \u2192 SQL/HL ratio at N=3), and reported visibilities/sensitivities. Containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since all observables are dimensionless ratios (visibility, sensitivity multiple).",
+      "diffRationale": "Four Measurement structures + four TestablePrediction instances + four consistency theorems + two cross-bound theorems (HL < SQL ordering at fixed N, sub-SQL phase-sensitivity scaling) + one Popper-style falsifier (\u0394\u03c6 < Heisenberg limit violates GLM 2004). All numeric facts are rational approximations: 1/\u221a4 = 1/2 exact, \u221a3 \u2248 1.7321 to 4-digit precision (sci \u2192 SQL/HL ratio at N=3), and reported visibilities/sensitivities. Containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since all observables are dimensionless ratios (visibility, sensitivity multiple). Pass 22 adds the law layer: glmHeisenbergSqlRatio N = 1/sqrt(N) carries strict antitonicity for EVERY photon-number pair (glmHeisenbergSqlRatio_strictAnti), so the literal-vs-literal ratio comparison is now the shadow of a law instance (glm_ratio_4_lt_3).",
       "ref": "Giovannetti-Lloyd-Maccone Science 306 (2004); Mitchell-Lundeen-Steinberg Nature 429 (2004); Nagata et al. Science 316 (2007); Higgins et al. Nature 450 (2007)",
       "url": "https://doi.org/10.1126/science.1104149",
       "integrity": "100",
@@ -51105,7 +51131,7 @@
       ],
       "desc": "Four optimal-quantum-cloning fidelity benchmarks confronting the Bu\u017eek-Hillery 1996 / Werner 1998 universal-cloning theoretical ceiling F_univ(1->2) = 5/6 \u2248 0.8333 and F_univ(1->3) = 7/9 \u2248 0.7778 with three experimental realizations \u2014 Lamas-Linares 2002 single-photon parametric down-conversion (F = 0.81 \u00b1 0.01), Cummins 2002 NMR three-qubit cloning (F_meas = 5/6 \u00b1 0.01 saturating the bound), and Sciarrino 2004 1->3 phase-covariant cloner (F_cov = 0.833 vs F_univ(1->3) = 7/9 \u2248 0.778). The no-cloning theorem (Wootters-Zurek-Dieks 1982) forbids exact cloning of arbitrary quantum states; the Bu\u017eek-Hillery cloner gives the optimal *approximate* fidelity that any universal cloning machine can achieve.",
       "relevance": "The no-cloning theorem (Wootters & Zurek; Dieks; 1982) is one of quantum mechanics' deepest information-theoretic results \u2014 it forbids any unitary operation that perfectly copies an unknown quantum state, and is the bedrock that secures BB84 quantum key distribution. Bu\u017eek and Hillery (1996) derived the optimal *approximate* universal cloning fidelity F = 5/6 \u2248 0.833 for 1\u21922 cloning, later proved optimal by Bru\u00df, Ekert, Macchiavello (1998) and Werner (1998). Three landmark experiments sit on this bound. (1) Lamas-Linares et al. (Science 2002) used parametric down-conversion to obtain photon clones at F = 0.81 \u00b1 0.01, slightly below the bound due to finite mode-matching efficiency. (2) Cummins, Jones et al. (PRL 2002) used a 3-qubit NMR system to implement the Bu\u017eek-Hillery network and reported F_meas = 5/6 within experimental uncertainty (saturating the bound). (3) Sciarrino et al. (PRL 2005, quant-ph/0412041) realized 1\u21923 phase-covariant cloning with F_cov \u2248 5/6 = 0.833, exceeding the universal 1\u21923 bound F_univ(1\u21923) = 7/9 \u2248 0.778 (the universal cloner is more constrained because it must work for *any* input state). All four entries are dimensionless fidelity ratios. The file complements `InformationTheoryBenchmarksTest.lean` (Holevo, Shannon, QKD) by adding the cloning bound \u2014 the theorem that secures QKD's security in the first place. Domain information_theory expands from 20 to 24 entries.",
-      "diffRationale": "Four Measurement structures + four TestablePrediction instances + four consistency theorems + two cross-bound theorems (universal 5/6 \u2265 universal 7/9 ordering, no-cloning falsifier rejecting F = 1 universal cloning). All numeric facts are rational inequalities closed by norm_num after simp unfolding. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since cloning fidelity is a dimensionless probability ratio.",
+      "diffRationale": "Four Measurement structures + four TestablePrediction instances + consistency theorems + cross-bound theorems, plus the pass-22 layer \u2014 the Werner/Gisin-Massar universal-fidelity LAW wernerUniversalFidelity N = (2N+1)/(3N) with exact instances (5/6, 7/9) and strict antitonicity for every clone count, and the genuine tensor-product no-cloning theorem (vKron linearity vs the quadratic clone map), alongside the earlier direct-sum obstruction. Numeric facts are rational inequalities closed by norm_num; the law and no-cloning proofs are structural. Zero sorrys, zero axioms beyond the kernel.",
       "ref": "Wootters & Zurek Nature 299 (1982); Bu\u017eek & Hillery PRA 54 (1996); Werner PRA 58 (1998); Lamas-Linares et al. Science 296 (2002); Cummins et al. PRL 88 (2002); Sciarrino & De Martini PRA 72 (2005)",
       "url": "https://doi.org/10.1126/science.1068972",
       "integrity": "100",

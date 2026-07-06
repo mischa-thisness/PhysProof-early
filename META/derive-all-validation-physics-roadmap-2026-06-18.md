@@ -1367,3 +1367,77 @@ TestablePrediction band (82), Buzek–Hillery achievability (72, M-tier, the
 one genuinely new derivation left), UltimateLaptop Lloyd lock (REDESIGN
 required — do not build as specified). Most are single-site value locks;
 apply hb 417's stopping question honestly before building any.
+
+## Execution pass 23 (session 708, 2026-07-05) — the tail drained under the hb 417 filter; the queue is now EMPTY
+
+**8 landings, 12 files, 6 commits** (945f7a689 → 096137a3d), all
+flip-tested, all adversarially verified (4-lane recon fleet + 2 verify
+agents + 3-critic close fleet). One honest SKIP.
+
+1. **Bužek–Hillery achievability (the M-tier centerpiece)** — NEW module
+   `Physics/Quantum/BuzekHillery.lean` (14 decls, axiom-clean): the
+   explicit 1996 cloner as an integer-amplitude 3-qubit table (√6-scaled,
+   disclosed); both clone marginals hand-rolled-partial-traced to
+   `(2/3)|ψ⟩⟨ψ| + (1/6)·1`; fidelity EXACTLY 5/6 for EVERY unit input —
+   the underlying identity is homogeneous (`⟨ψ|ρ|ψ⟩ = (5/6)‖ψ‖⁴`, pure
+   `ring`); ×6 isometry witness; trace/Hermitian sanity. Wired via
+   `buzek_hillery_achievability_matches_derived`. Optimality stays cited
+   (Werner 1998/BEM 1998, multi-session symmetric-subspace build).
+   Verify fleet REFUTED the recon's fidelity coefficient
+   ((2/3)S²+(1/6)S is wrong — (5/6)S² is right) and a fabricated page
+   number (4446→1844); the implemented route confirmed numerically.
+2. **Six exact-identity locks (hb 419's falsifier ANSWERED — five more
+   shared-literal pairs existed):** Rydberg m⁻¹↔Hz exact epoch gap
+   (818.440094 Hz = the 2018→2022 R_∞ shift, exact rational, SpectralTest
+   × FundamentalConstantsTest); proton-mass CODATA chain
+   (ratio×m_e−m_p = 3789027/10¹⁶ exact, FCT × ParticleZoo); PDG proton
+   2-file truncation delta (exactly 1/6250000, QCD × ParticleZoo — the
+   suite's only cross-file duplicate of a MEASURED constant);
+   eOverH×2 = K_J×10⁹ (the exact triangle → quadrilateral);
+   graphene plateaus = exact R_K fractions (flip test proved the
+   DEFEAT-VECTOR value: drifting both in-file sites "consistently"
+   rebuilds clean and only the cross-file lock breaks); R_K/K_J
+   floor-bracket pins (the last digit the pass-21 bands leave free).
+3. **BMV phase derivation** — `bmvNewtonianPhase_derived` =
+   533944000/1054571817 ≈ 0.5063 rad through the four design-literal
+   projections (previously inert: flipping mass/separation/time broke
+   NOTHING; now 4 sites break). **Fixed a dimensionally-wrong published
+   formula** (`G m²t/(ħd³)` carries m⁻²; corrected to `1/d` per Bose et
+   al. 2017) on 2 surfaces.
+4. **GUT non-unification pair** — `unification_condition` had zero
+   theorems repo-wide. Four landed: SM couplings PROVABLY never meet
+   (∀M; rational contradiction), SM crossings disagree >25%, MSSM
+   crossings agree <0.5% (1/211), exact MSSM coincidence refuted
+   (5.25≠5.275). Three "converge PRECISELY" prose surfaces updated.
+5. **FQHE Laughlin pumping** — `σ_xy·Φ₀ = νe` for all ν,e,h + the ν=1/3
+   quasiparticle charge + floor-of-value lock. Local Φ₀=h/e (NOT the
+   superconducting h/2e — 1/6 trap named by the recon).
+6. **Muon Schwinger anchor** — the electron file's pass-22 bracket
+   transfers by lepton universality; the band's "QED scale" name gets
+   its formula-side witness (~10 lines, as re-priced).
+7. **Lloyd HONEST REDESIGN** (original spec correctly NOT built — s704
+   verifier proved it impossible): `lloydCeilingDerived = 4c²/h` exact
+   (π cancels); **`lloyd_printed_si_gap_in_band`** — Lloyd's printed
+   5.4258e50 exceeds SI-exact by [2,3]×10⁴⁶ (exact: 2.30041×10⁴⁶ — MORE
+   than the stated 1×10⁴⁶ σ), the θ_W scheme-gap idiom; 4-digit
+   agreement lock; falsifier outer-bound; ~37-OOM headline priced
+   against the derived value; Foundations siblings co-locked. Band
+   re-labeled NOT widened; literal untouched (source-faithful).
+8. **SKIP_DECORATIVE (honest):** CyclicUniverse coherence S·T²=1/(4π) —
+   Λ cancels exactly, the instantiation is not load-bearing (its own
+   s704 verifier note); fails hb 417. Not built, on the record.
+
+**Prose-vs-source catches this pass (hb 420 series, #5 and #6):**
+the Rydberg docstring was DOUBLY false (product claim off by 818 Hz
+with its own inputs; 2400 Hz uncertainty matches NO CODATA epoch — true
+concise form 6400, fixed on 3 surfaces) and the Lloyd 5-digit
+justification was false (corrected in-docstring). Both found by
+adversarial read-back, neither by any scanner.
+
+**QUEUE STATE: the pass-20 verified queue is EMPTY.** Every BUILD item
+is landed or honestly skipped; the Lloyd redesign was the last. The
+campaign's next move is NOT a pass 24 from this queue — it is either a
+fresh full-suite recon (the s702 lesson: re-run the recon when the pool
+reads dry) or the genuinely multi-session builds (Casimir mode-sum, ML
+mean-energy QSL, BCS n=16 γ-enclosure, symmetric-subspace cloning
+OPTIMALITY — now adjacent to the new BuzekHillery substrate).

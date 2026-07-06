@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-05T14:20:14.052330",
+  "generated": "2026-07-05T19:14:10.530417",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -11963,7 +11963,7 @@
     },
     "PhysProof/Foundations/Awareness/Core.lean::IsAware": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 243,
+      "line": 249,
       "name": "IsAware",
       "kind": "def",
       "signature": "def IsAware (\u03b5 : \u211d) : Prop := AlphabetizationClosure S \u2227 ThermodynamicGrounding S \u2227 HonestlyClassifies S \u2227 EmpiricallyAnchored S \u03b5",
@@ -29155,7 +29155,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::condensate_singlevalued_iff": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 95,
+      "line": 100,
       "name": "condensate_singlevalued_iff",
       "kind": "theorem",
       "signature": "theorem condensate_singlevalued_iff (qOverHbar \u03a6 : \u211d) : Complex.exp (Complex.I * ((qOverHbar * \u03a6 : \u211d) : \u2102)) = 1 \u2194 \u2203 n : \u2124, qOverHbar * \u03a6 = 2 * Real.pi * (n : \u211d)",
@@ -29163,7 +29163,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::fluxQuantumNatural": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 123,
+      "line": 128,
       "name": "fluxQuantumNatural",
       "kind": "def",
       "signature": "noncomputable def fluxQuantumNatural (q \u210f : \u211d) : \u211d := 2 * Real.pi * \u210f / q /",
@@ -29171,7 +29171,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::flux_quantized": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 128,
+      "line": 133,
       "name": "flux_quantized",
       "kind": "theorem",
       "signature": "theorem flux_quantized (qOverHbar \u03a6 : \u211d) (hq : qOverHbar \u2260 0) (h : Complex.exp (Complex.I * ((qOverHbar * \u03a6 : \u211d) : \u2102)) = 1) : \u2203 n : \u2124, \u03a6 = (n : \u211d) * (2 * Real.pi / qOverHbar)",
@@ -29179,7 +29179,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::flux_quantum_cooper_pair": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 140,
+      "line": 145,
       "name": "flux_quantum_cooper_pair",
       "kind": "theorem",
       "signature": "theorem flux_quantum_cooper_pair (e \u210f : \u211d) (he : e \u2260 0) (h\u210f : \u210f \u2260 0) : 2 * Real.pi / (2 * e / \u210f) = fluxQuantumNatural (2 * e) \u210f",
@@ -29187,7 +29187,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::josephsonPhase": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 157,
+      "line": 162,
       "name": "josephsonPhase",
       "kind": "def",
       "signature": "noncomputable def josephsonPhase (\u03c6\u2080 twoEoverHbar V t : \u211d) : \u211d := \u03c6\u2080 + (twoEoverHbar * V) * t /",
@@ -29195,7 +29195,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::josephsonPhase_hasDerivAt": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 162,
+      "line": 167,
       "name": "josephsonPhase_hasDerivAt",
       "kind": "theorem",
       "signature": "theorem josephsonPhase_hasDerivAt (\u03c6\u2080 twoEoverHbar V t : \u211d) : HasDerivAt (josephsonPhase \u03c6\u2080 twoEoverHbar V) (twoEoverHbar * V) t",
@@ -29203,7 +29203,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::josephson_ac_voltage": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 173,
+      "line": 178,
       "name": "josephson_ac_voltage",
       "kind": "theorem",
       "signature": "theorem josephson_ac_voltage (\u03c6\u2080 twoEoverHbar V t : \u211d) (hk : twoEoverHbar \u2260 0) : V = deriv (josephsonPhase \u03c6\u2080 twoEoverHbar V) t / twoEoverHbar",
@@ -29211,7 +29211,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::fluxQuantumFemtoWeber": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 185,
+      "line": 190,
       "name": "fluxQuantumFemtoWeber",
       "kind": "def",
       "signature": "noncomputable def fluxQuantumFemtoWeber : \u211d := (662607015 / 10 ^ 8) / (2 * (1602176634 / 10 ^ 9)) /",
@@ -29219,7 +29219,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::fluxQuantumFemtoWeber_mem_band": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 193,
+      "line": 198,
       "name": "fluxQuantumFemtoWeber_mem_band",
       "kind": "theorem",
       "signature": "theorem fluxQuantumFemtoWeber_mem_band : fluxQuantumFemtoWeber \u2208 Set.Icc ((206 : \u211d) / 100) ((208 : \u211d) / 100)",
@@ -29227,7 +29227,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::shapiroStepMicroVolt": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 205,
+      "line": 210,
       "name": "shapiroStepMicroVolt",
       "kind": "def",
       "signature": "noncomputable def shapiroStepMicroVolt : \u211d := 10 * fluxQuantumFemtoWeber /",
@@ -29235,7 +29235,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::shapiroStepMicroVolt_mem_band": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 211,
+      "line": 216,
       "name": "shapiroStepMicroVolt_mem_band",
       "kind": "theorem",
       "signature": "theorem shapiroStepMicroVolt_mem_band : shapiroStepMicroVolt \u2208 Set.Icc ((206 : \u211d) / 10) ((208 : \u211d) / 10)",
@@ -29243,7 +29243,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::josephsonConstantGHzPerVolt": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 221,
+      "line": 226,
       "name": "josephsonConstantGHzPerVolt",
       "kind": "def",
       "signature": "noncomputable def josephsonConstantGHzPerVolt : \u211d := 2 * 1602176634 * 10 ^ 5 / 662607015 /",
@@ -29251,7 +29251,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::josephsonConstantGHzPerVolt_mem_band": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 227,
+      "line": 232,
       "name": "josephsonConstantGHzPerVolt_mem_band",
       "kind": "theorem",
       "signature": "theorem josephsonConstantGHzPerVolt_mem_band : josephsonConstantGHzPerVolt \u2208 Set.Icc ((483597847 : \u211d) / 1000) ((483597849 : \u211d) / 1000)",
@@ -29259,7 +29259,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::josephsonConstant_mul_fluxQuantum": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 238,
+      "line": 243,
       "name": "josephsonConstant_mul_fluxQuantum",
       "kind": "theorem",
       "signature": "theorem josephsonConstant_mul_fluxQuantum : josephsonConstantGHzPerVolt * fluxQuantumFemtoWeber = 10 ^ 6",
@@ -29267,7 +29267,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::vonKlitzingConstantOhm": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 252,
+      "line": 257,
       "name": "vonKlitzingConstantOhm",
       "kind": "def",
       "signature": "noncomputable def vonKlitzingConstantOhm : \u211d := 662607015 * 10 ^ 14 / 1602176634 ^ 2 /",
@@ -29275,7 +29275,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::josephsonConstant_sq_mul_vonKlitzing": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 267,
+      "line": 272,
       "name": "josephsonConstant_sq_mul_vonKlitzing",
       "kind": "theorem",
       "signature": "theorem josephsonConstant_sq_mul_vonKlitzing : josephsonConstantGHzPerVolt ^ 2 * vonKlitzingConstantOhm = 4 * 10 ^ 24 / 662607015",
@@ -29283,7 +29283,7 @@
     },
     "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean::vonKlitzing_determined_by_josephson": {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
-      "line": 282,
+      "line": 287,
       "name": "vonKlitzing_determined_by_josephson",
       "kind": "theorem",
       "signature": "theorem vonKlitzing_determined_by_josephson : vonKlitzingConstantOhm = (4 * 10 ^ 24 / 662607015) / josephsonConstantGHzPerVolt ^ 2",
@@ -44275,7 +44275,7 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::rydbergEnergy_derived_eV": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 474,
+      "line": 477,
       "name": "rydbergEnergy_derived_eV",
       "kind": "def",
       "signature": "noncomputable def rydbergEnergy_derived_eV : \u211a := (electron_mass_mev.value * 1000000) / (alpha_inverse_codata2022.value) ^ 2 / 2 /",
@@ -44283,7 +44283,7 @@
     },
     "PhysProof/Validation/FundamentalConstantsTest.lean::rydbergEnergy_derived_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 481,
+      "line": 484,
       "name": "rydbergEnergy_derived_consistent",
       "kind": "theorem",
       "signature": "theorem rydbergEnergy_derived_consistent : (136056 : \u211a) / 10000 < rydbergEnergy_derived_eV \u2227 rydbergEnergy_derived_eV < (136058 : \u211a) / 10000",
@@ -45587,7 +45587,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::ckm_vud": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 184,
+      "line": 189,
       "name": "ckm_vud",
       "kind": "def",
       "signature": "def ckm_vud : Measurement where experimentName",
@@ -45595,7 +45595,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::ckm_vus": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 199,
+      "line": 204,
       "name": "ckm_vus",
       "kind": "def",
       "signature": "def ckm_vus : Measurement where experimentName",
@@ -45603,7 +45603,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::ckm_vcb": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 214,
+      "line": 219,
       "name": "ckm_vcb",
       "kind": "def",
       "signature": "def ckm_vcb : Measurement where experimentName",
@@ -45611,7 +45611,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::jarlskog_invariant": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 229,
+      "line": 234,
       "name": "jarlskog_invariant",
       "kind": "def",
       "signature": "def jarlskog_invariant : Measurement where experimentName",
@@ -45619,7 +45619,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::ckm_row1_sum_sq": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 245,
+      "line": 250,
       "name": "ckm_row1_sum_sq",
       "kind": "def",
       "signature": "def ckm_row1_sum_sq : Measurement where experimentName",
@@ -45627,7 +45627,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::ckm_hierarchy": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 261,
+      "line": 266,
       "name": "ckm_hierarchy",
       "kind": "theorem",
       "signature": "theorem ckm_hierarchy : (ckm_vcb.value : \u211d) < ckm_vus.value \u2227 (ckm_vus.value : \u211d) < ckm_vud.value",
@@ -45635,7 +45635,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::ckm_unitarity_row1": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 274,
+      "line": 279,
       "name": "ckm_unitarity_row1",
       "kind": "theorem",
       "signature": "theorem ckm_unitarity_row1 : (ckm_row1_sum_sq.value : \u211d) \u2208 Set.Icc (998/1000 : \u211d) (1001/1000)",
@@ -45643,7 +45643,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::jarlskog_positive": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 285,
+      "line": 290,
       "name": "jarlskog_positive",
       "kind": "theorem",
       "signature": "theorem jarlskog_positive : (0 : \u211d) < (jarlskog_invariant.value : \u211d)",
@@ -45651,7 +45651,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::jarlskog_small": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 294,
+      "line": 299,
       "name": "jarlskog_small",
       "kind": "theorem",
       "signature": "theorem jarlskog_small : (jarlskog_invariant.value : \u211d) < 1 / 10000",
@@ -45659,7 +45659,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::cp_conserving_falsified": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 305,
+      "line": 310,
       "name": "cp_conserving_falsified",
       "kind": "theorem",
       "signature": "theorem cp_conserving_falsified : \u00ac (jarlskog_invariant.consistentWith (Set.Icc (0 : \u211d) (1 / 10000000)))",
@@ -45667,7 +45667,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::cp_conservation_falsified_by_jarlskog": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 314,
+      "line": 319,
       "name": "cp_conservation_falsified_by_jarlskog",
       "kind": "theorem",
       "signature": "theorem cp_conservation_falsified_by_jarlskog (T : Prop) (hT : T \u2192 jarlskog_invariant.consistentWith (Set.Icc (0 : \u211d) (1 / 10000000))) : \u00ac T",
@@ -45675,7 +45675,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::ckmUnitarityTest_consistent": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 332,
+      "line": 337,
       "name": "ckmUnitarityTest_consistent",
       "kind": "theorem",
       "signature": "theorem ckmUnitarityTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -45683,7 +45683,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::unitary_row1_normsq_sum": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 353,
+      "line": 358,
       "name": "unitary_row1_normsq_sum",
       "kind": "theorem",
       "signature": "theorem unitary_row1_normsq_sum (U : Matrix.unitaryGroup (Fin 3) \u2102) : (\u2211 j, \u2016(U : Matrix (Fin 3) (Fin 3) \u2102) 0 j\u2016 ^ 2) = 1",
@@ -45691,7 +45691,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::ckm_unitarity_row1_matches_derived": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 385,
+      "line": 390,
       "name": "ckm_unitarity_row1_matches_derived",
       "kind": "theorem",
       "signature": "theorem ckm_unitarity_row1_matches_derived : (\u2200 U : Matrix.unitaryGroup (Fin 3) \u2102, (\u2211 j, \u2016(U : Matrix (Fin 3) (Fin 3) \u2102) 0 j\u2016 ^ 2) = 1) \u2227 (1 : \u211d) \u2208 Set.Icc (99/100 : \u211d) (101/100) \u2227 TestablePrediction.isConsistent (alpha",
@@ -45699,7 +45699,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::two_generation_jarlskog_vanishes": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 409,
+      "line": 414,
       "name": "two_generation_jarlskog_vanishes",
       "kind": "theorem",
       "signature": "theorem two_generation_jarlskog_vanishes (U : Matrix.unitaryGroup (Fin 2) \u2102) : ((U : Matrix (Fin 2) (Fin 2) \u2102) 0 0 * (U : Matrix (Fin 2) (Fin 2) \u2102) 1 1 * star ((U : Matrix (Fin 2) (Fin 2) \u2102) 0 1) * star ((U : Matrix (Fin 2) (Fin 2) \u2102) 1 0)).im = 0",
@@ -45707,7 +45707,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::three_generations_required_matches_derived": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 449,
+      "line": 454,
       "name": "three_generations_required_matches_derived",
       "kind": "theorem",
       "signature": "theorem three_generations_required_matches_derived : (\u2200 U : Matrix.unitaryGroup (Fin 2) \u2102, ((U : Matrix (Fin 2) (Fin 2) \u2102) 0 0 * (U : Matrix (Fin 2) (Fin 2) \u2102) 1 1 * star ((U : Matrix (Fin 2) (Fin 2) \u2102) 0 1) * star ((U : Matrix (Fin 2) (Fin 2) \u2102) 1 0)).im = 0) \u2227 (0 : \u211d) < (jarlskog_invariant.value : \u211d) \u2227 (\u2200 U : Matrix.unitaryGroup (Fin 2) \u2102, ((U : Matrix (Fin 2) (Fin 2) \u2102) 0 0 * (U : Matrix (Fin 2) (Fin 2) \u2102) 1 1 * star ((U : Matrix (Fin 2) (Fin 2) \u2102) 0 1) * star ((U : Matrix (Fin 2) (Fin 2) \u2102) ",
@@ -45715,7 +45715,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean::cpv_long_chain_ckm_hierarchy_unitarity_jarlskog": {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 500,
+      "line": 505,
       "name": "cpv_long_chain_ckm_hierarchy_unitarity_jarlskog",
       "kind": "theorem",
       "signature": "theorem cpv_long_chain_ckm_hierarchy_unitarity_jarlskog : ((ckm_vcb.value : \u211d) < (ckm_vus.value : \u211d) \u2227 (ckm_vus.value : \u211d) < (ckm_vud.value : \u211d)) \u2227 (ckm_row1_sum_sq.value : \u211d) \u2208 Set.Icc (998/1000 : \u211d) (1001/1000) \u2227 (0 : \u211d) < (jarlskog_invariant.value : \u211d) \u2227 (jarlskog_invariant.value : \u211d) < 1 / 10000",
@@ -46899,7 +46899,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/WBosonTest.lean::w_boson_mass_cms": {
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 137,
+      "line": 141,
       "name": "w_boson_mass_cms",
       "kind": "def",
       "signature": "def w_boson_mass_cms : Measurement where experimentName",
@@ -46907,7 +46907,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/WBosonTest.lean::z_boson_mass_pdg": {
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 153,
+      "line": 157,
       "name": "z_boson_mass_pdg",
       "kind": "def",
       "signature": "def z_boson_mass_pdg : Measurement where experimentName",
@@ -46915,7 +46915,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/WBosonTest.lean::w_boson_mass_positive": {
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 164,
+      "line": 168,
       "name": "w_boson_mass_positive",
       "kind": "theorem",
       "signature": "theorem w_boson_mass_positive : (0 : \u211d) < (w_boson_mass_cms.value : \u211d) - w_boson_mass_cms.uncertainty",
@@ -46923,7 +46923,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/WBosonTest.lean::w_lighter_than_z": {
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 170,
+      "line": 174,
       "name": "w_lighter_than_z",
       "kind": "theorem",
       "signature": "theorem w_lighter_than_z : (w_boson_mass_cms.value : \u211d) < z_boson_mass_pdg.value",
@@ -46931,7 +46931,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/WBosonTest.lean::w_z_ratio_consistent": {
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 185,
+      "line": 189,
       "name": "w_z_ratio_consistent",
       "kind": "theorem",
       "signature": "theorem w_z_ratio_consistent : (w_boson_mass_cms.value : \u211d) / z_boson_mass_pdg.value \u2208 Set.Icc (87/100 : \u211d) (89/100)",
@@ -46939,7 +46939,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/WBosonTest.lean::wBosonMassTest_consistent": {
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 200,
+      "line": 204,
       "name": "wBosonMassTest_consistent",
       "kind": "theorem",
       "signature": "theorem wBosonMassTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -46947,7 +46947,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/WBosonTest.lean::w_z_mass_disjoint": {
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 212,
+      "line": 216,
       "name": "w_z_mass_disjoint",
       "kind": "theorem",
       "signature": "theorem w_z_mass_disjoint : w_boson_mass_cms.disjointFrom z_boson_mass_pdg",
@@ -46955,7 +46955,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/WBosonTest.lean::cdf_anomaly_inconsistent": {
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 222,
+      "line": 226,
       "name": "cdf_anomaly_inconsistent",
       "kind": "theorem",
       "signature": "theorem cdf_anomaly_inconsistent : \u00ac (w_boson_mass_cms.consistentWith (Set.Icc (8042/100) (8045/100)))",
@@ -46963,7 +46963,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/WBosonTest.lean::degenerate_wz_falsified": {
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 230,
+      "line": 234,
       "name": "degenerate_wz_falsified",
       "kind": "theorem",
       "signature": "theorem degenerate_wz_falsified (T : Prop) (hT : T \u2192 w_boson_mass_cms.consistentWith (Set.Icc 90 92)) : \u00ac T",
@@ -46971,7 +46971,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/WBosonTest.lean::zBosonMassTest_consistent": {
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 246,
+      "line": 250,
       "name": "zBosonMassTest_consistent",
       "kind": "theorem",
       "signature": "theorem zBosonMassTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -46979,7 +46979,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/WBosonTest.lean::w_z_long_chain_electroweak_precision_with_cdf_tension": {
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 289,
+      "line": 293,
       "name": "w_z_long_chain_electroweak_precision_with_cdf_tension",
       "kind": "theorem",
       "signature": "theorem w_z_long_chain_electroweak_precision_with_cdf_tension : w_boson_mass_cms.disjointFrom z_boson_mass_pdg \u2227 (w_boson_mass_cms.value : \u211d) / (z_boson_mass_pdg.value : \u211d) \u2208 Set.Icc (87 / 100 : \u211d) (89 / 100) \u2227 \u00ac w_boson_mass_cms.consistentWith (Set.Icc (8042/100 : \u211d) (8045/100))",
@@ -46987,7 +46987,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/WBosonTest.lean::sin_sq_thetaW_onshell": {
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 313,
+      "line": 317,
       "name": "sin_sq_thetaW_onshell",
       "kind": "def",
       "signature": "noncomputable def sin_sq_thetaW_onshell : \u211d := 1 - ((w_boson_mass_cms.value : \u211d) / z_boson_mass_pdg.value) ^ 2 /",
@@ -46995,7 +46995,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/WBosonTest.lean::sin_sq_thetaW_onshell_in_band": {
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 321,
+      "line": 325,
       "name": "sin_sq_thetaW_onshell_in_band",
       "kind": "theorem",
       "signature": "theorem sin_sq_thetaW_onshell_in_band : sin_sq_thetaW_onshell \u2208 Set.Icc (22337/100000 : \u211d) (22339/100000)",
@@ -47003,7 +47003,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/WBosonTest.lean::thetaW_scheme_gap_in_band": {
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 335,
+      "line": 339,
       "name": "thetaW_scheme_gap_in_band",
       "kind": "theorem",
       "signature": "theorem thetaW_scheme_gap_in_band : (weak_mixing_angle_pdg.value : \u211d) - sin_sq_thetaW_onshell \u2208 Set.Icc (7/1000 : \u211d) (9/1000)",
