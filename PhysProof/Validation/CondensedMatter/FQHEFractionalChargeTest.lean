@@ -528,9 +528,12 @@ theorem laughlin_third_quasiparticle_charge (e h : ℝ) (he : e ≠ 0) (hh : h �
     XL-tier), nor the existence of Laughlin quasiparticles; (2)
     pumped-charge = quasiparticle-charge holds for `ν = 1/q` Laughlin
     states (one quasiparticle per flux quantum) — false at e.g.
-    `ν = 2/5`; (3) deliberately NOT extended to the Dolev `e/4` node
-    (`ν = 5/2` is Moore-Read paired physics; `ν e` would wrongly give
-    `5e/2`). -/
+    `ν = 2/5`; (3) the naive Laughlin `ν e` rule does NOT apply at the
+    Dolev `e/4` node (`ν = 5/2` is Moore-Read paired physics; `ν e`
+    would wrongly give `5e/2`) — the `e/4` charge is derived separately
+    below via the half-flux-vortex pumping identity
+    (`mooreRead_quarter_charge`: top-Landau-level filling `1/2` × a half
+    flux quantum `Φ₀/2 = h/2e`). -/
 theorem laughlin_fraction_matches_derived :
     (laughlin_1983_fqhe_fractional_charge_third.value : ℝ) =
       (Int.floor (1000 * ((1 : ℝ) / 3)) : ℝ) / 1000 := by
@@ -546,5 +549,70 @@ theorem laughlin_fraction_matches_derived :
 #check laughlin_pumped_charge
 #check laughlin_third_quasiparticle_charge
 #check laughlin_fraction_matches_derived
+
+/-! ### Pass 25: the Moore-Read e/4, derived from half-flux-vortex pumping
+
+At the even-denominator `ν = 5/2` plateau the Moore-Read Pfaffian state
+supports vortices carrying HALF a flux quantum, `Φ₀/2 = h/2e` (the pairing
+halves the vortex). The naive Laughlin `ν e` rule does NOT apply here
+(`ν = 5/2` would give the absurd `5e/2`); the fractional charge lives in the
+HALF-FILLED top Landau level (filling `1/2` — the two filled levels below carry
+no fractional charge). Threading one half-quantum through that top level pumps
+
+    Q = σ_xy(ν = 1/2) · (Φ₀/2) = (½ e²/h)·(h/2e) = e/4,
+
+the Dolev 2008 quarter charge. Two factors of ½ (half filling × half flux) —
+NOT the total filling `5/2`.
+
+**Honest scope:** DERIVED — the arithmetic `e/4` from the half-flux pumping
+identity. CITED (asserted physical inputs; Moore-Read 1991, Nayak et al. RMP
+2008) — that the Pfaffian vortex carries `Φ₀/2` and that the fractional charge
+lives in the `ν = 1/2` top Landau level. NOT proved: the Pfaffian wavefunction,
+non-Abelian braiding, or plateau quantization `σ_xy = ν e²/h` from microscopics
+(topological/Chern layer: OPEN, XL-tier — same boundary as the Laughlin node
+above). -/
+
+/-- Charge pumped by threading one HALF flux quantum `Φ₀/2 = h/2e`
+    (a Moore-Read Pfaffian vortex) through a Hall sample at filling `ν`:
+    `Q = σ_xy · (h/2e)`. Contrast `pumpedCharge` (full quantum `h/e`). -/
+noncomputable def pumpedChargeHalfFlux (ν e h : ℝ) : ℝ :=
+  hallConductanceNatural ν e h * (h / (2 * e))
+
+/-- **Half-flux pumping identity**: threading one half flux quantum pumps exactly
+    `ν e / 2` — for EVERY filling and every nonzero `e, h`. Pure algebra; mirror
+    of `laughlin_pumped_charge` with one extra factor ½ from the half-quantum
+    vortex. -/
+theorem mooreRead_half_flux_pumped_charge (ν e h : ℝ) (he : e ≠ 0) (hh : h ≠ 0) :
+    pumpedChargeHalfFlux ν e h = ν * e / 2 := by
+  unfold pumpedChargeHalfFlux hallConductanceNatural
+  field_simp <;> ring
+
+/-- **Moore-Read quarter charge.** In the half-filled (`ν = 1/2`) top Landau
+    level, threading one half flux quantum pumps `e/4`: `Q/e = 1/4` — the Dolev
+    2008 charge. Mirror of `laughlin_third_quasiparticle_charge`. Flip test:
+    replace the top-LL filling `1/2` with the total `5/2` and the pumped ratio
+    jumps to `5/4` (the naive-`ν e` error this node exists to exclude); replace
+    the half quantum `h/2e` by the full `h/e` and it doubles to `1/2`. -/
+theorem mooreRead_quarter_charge (e h : ℝ) (he : e ≠ 0) (hh : h ≠ 0) :
+    pumpedChargeHalfFlux (1 / 2) e h / e = 1 / 4 := by
+  rw [mooreRead_half_flux_pumped_charge (1 / 2) e h he hh]
+  field_simp <;> ring
+
+/-- **The Dolev 2008 measurement literal equals the pumping-derived quarter
+    charge.** Ties the `25/100` Measurement literal to the derived `e/4`; mirror
+    of `laughlin_fraction_matches_derived`. Flip test: drift the Dolev central
+    value off `25/100` and this breaks even where the self-centered `[0.15, 0.35]`
+    band tolerates. -/
+theorem dolev_fraction_matches_derived (e h : ℝ) (he : e ≠ 0) (hh : h ≠ 0) :
+    (dolev_2008_fqhe_quasiparticle_charge_quarter.value : ℝ) =
+      pumpedChargeHalfFlux (1 / 2) e h / e := by
+  rw [mooreRead_quarter_charge e h he hh,
+      dolev_2008_fqhe_quasiparticle_charge_quarter_value]
+  norm_num
+
+#check pumpedChargeHalfFlux
+#check mooreRead_half_flux_pumped_charge
+#check mooreRead_quarter_charge
+#check dolev_fraction_matches_derived
 
 end PhysProof
