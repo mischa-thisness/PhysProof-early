@@ -614,4 +614,58 @@ theorem helium_copper_temperature_scales_disjoint :
 #check bkt_band_lambda_band_disjoint
 #check helium_copper_temperature_scales_disjoint
 
+/-! ## Pass 25: the Nelson-Kosterlitz universal jump constant, derived -/
+
+/-- **The Nelson-Kosterlitz universal jump constant evaluates to
+    `≈ 3.4913×10⁻⁸ kg·m⁻²·K⁻¹`.**
+
+    The 2D-superfluid (BKT) universal jump `σ_s(T_BKT⁻)/T_BKT = 8π k_B (m/h)²`
+    (Nelson & Kosterlitz, PRL 39, 1201 (1977)), evaluated on the SI-exact
+    `k_B = 1.380649×10⁻²³ J/K` and `h = 6.62607015×10⁻³⁴ J·s` together with the
+    CODATA ⁴He **atom** mass `m = 6.6464731×10⁻²⁷ kg`, lands in the tight
+    rational band `[3.4912×10⁻⁸, 3.4914×10⁻⁸]`. Only `π` is transcendental; it is
+    bracketed by `Real.pi_gt_d6`/`Real.pi_lt_d6` (`3.141592 < π < 3.141593`),
+    exactly as the Josephson/graphene derived-constant locks bracket `π`.
+
+    **Load-bearing (flip test):** the band is tight enough to exclude the
+    atom-vs-nucleus confusion — substituting the α-particle (nucleus) mass
+    `6.6446573×10⁻²⁷ kg` yields `≈ 3.4894×10⁻⁸`, which falls *below* the lower
+    edge `3.4912×10⁻⁸`, so the lower-bracket `hClo` fails. The s709 verifier's
+    defeat vector (the loose `[3.48e-8, 3.50e-8]` band would pass on the nucleus
+    mass) is thereby answered by the tightened band.
+
+    **Honest scope:** DERIVED — exact rational arithmetic on SI-exact `k_B`, `h`
+    and the CITED CODATA ⁴He atomic mass; only `π` is bracketed. The `8π k_B (m/h)²`
+    formula itself (the BKT renormalization-group universal-jump result) is CITED,
+    not derived from the sine-Gordon/RG flow. -/
+theorem nelson_kosterlitz_jump_constant_derived :
+    (8 * Real.pi * (1380649 / 10 ^ 29 : ℝ)
+        * ((66464731 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2)
+      ∈ Set.Icc (34912 / 10 ^ 12 : ℝ) (34914 / 10 ^ 12) := by
+  have hrw :
+      (8 * Real.pi * (1380649 / 10 ^ 29 : ℝ)
+          * ((66464731 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2)
+        = Real.pi * (8 * (1380649 / 10 ^ 29 : ℝ)
+          * ((66464731 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2) := by ring
+  have hClo : (111131 / 10 ^ 13 : ℝ)
+      ≤ 8 * (1380649 / 10 ^ 29 : ℝ)
+        * ((66464731 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2 := by norm_num
+  have hChi : 8 * (1380649 / 10 ^ 29 : ℝ)
+        * ((66464731 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2
+      ≤ 111134 / 10 ^ 13 := by norm_num
+  rw [hrw, Set.mem_Icc]
+  refine ⟨?_, ?_⟩
+  · calc (34912 / 10 ^ 12 : ℝ)
+          ≤ 3.141592 * (111131 / 10 ^ 13) := by norm_num
+        _ ≤ Real.pi * (8 * (1380649 / 10 ^ 29 : ℝ)
+              * ((66464731 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2) :=
+            mul_le_mul Real.pi_gt_d6.le hClo (by norm_num) Real.pi_pos.le
+  · calc Real.pi * (8 * (1380649 / 10 ^ 29 : ℝ)
+              * ((66464731 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2)
+          ≤ 3.141593 * (111134 / 10 ^ 13) :=
+            mul_le_mul Real.pi_lt_d6.le hChi (by positivity) (by norm_num)
+        _ ≤ 34914 / 10 ^ 12 := by norm_num
+
+#check nelson_kosterlitz_jump_constant_derived
+
 end PhysProof
