@@ -441,4 +441,64 @@ theorem classical_and_pta_long_chain_cross_era_bundle :
 
 #check classical_and_pta_long_chain_cross_era_bundle
 
+/-! ## GW170817 chirp-mass envelope, derived from the component-mass box (pass 25) -/
+
+/-- **GW170817 chirp-mass envelope, DERIVED from the component-mass box.**
+    For any binary with component masses `m1, m2` in the canonical neutron-star
+    range `[1.17, 2.16] M☉`, the fifth power of the chirp mass
+    `Mc^5 = (m1 m2)^3 / (m1 + m2)` lies in `[1, 32]` — equivalently
+    `Mc ∈ [1, 2] M☉`, since `2^5 = 32` and `x ↦ x^(1/5)` is monotone on `x ≥ 0`.
+    This DERIVES the asserted `theoreticalBound` `[1.0, 2.0]` of
+    `gw170817_chirp_mass` from the component-mass constraints via the exact
+    5th-power reformulation (worked with `Mc^5` to stay in polynomial arithmetic).
+
+    **Honest scope.** DERIVED (kernel-checked): the algebraic map
+    `(m1,m2) ↦ Mc^5 = (m1 m2)^3/(m1+m2)`, its monotone corner behaviour over the
+    box, and the memberships `1 ≤ Mc^5 ≤ 32`. CITED, NOT derived in Lean: (i) the
+    chirp-mass definition `Mc = (m1 m2)^(3/5)/(m1+m2)^(1/5)` (post-Newtonian
+    inspiral); (ii) the box `[1.17, 2.16] M☉` — the GENERAL neutron-star
+    population range (canonical NS floor ≈ 1.17–1.20; TOV maximum ≈ 2.16,
+    Rezzolla–Most–Weih 2018), deliberately NOT GW170817's own posterior so the
+    derivation is not circular; (iii) GW170817's measured `Mc = 1.188 ± 0.004 M☉`
+    (Abbott 2017), which lands inside the derived `[1,2]` envelope as a downstream
+    consistency check, not a derivation input. -/
+theorem gw170817_chirp_mass_envelope_derived
+    (m1 m2 : ℝ)
+    (h1lo : 117 / 100 ≤ m1) (h1hi : m1 ≤ 216 / 100)
+    (h2lo : 117 / 100 ≤ m2) (h2hi : m2 ≤ 216 / 100) :
+    1 ≤ (m1 * m2) ^ 3 / (m1 + m2) ∧ (m1 * m2) ^ 3 / (m1 + m2) ≤ 32 := by
+  have hm1 : (0 : ℝ) < m1 := by linarith
+  have hm2 : (0 : ℝ) < m2 := by linarith
+  have hsum : (0 : ℝ) < m1 + m2 := by linarith
+  have hlow : m1 + m2 ≤ (m1 * m2) ^ 3 := by
+    have hp_lo : (117 / 200 : ℝ) * (m1 + m2) ≤ m1 * m2 := by
+      nlinarith [mul_nonneg hm1.le (by linarith : (0 : ℝ) ≤ m2 - 117 / 100),
+                 mul_nonneg hm2.le (by linarith : (0 : ℝ) ≤ m1 - 117 / 100)]
+    have hb_lo : (0 : ℝ) ≤ (117 / 200 : ℝ) * (m1 + m2) :=
+      mul_nonneg (by norm_num) (by linarith)
+    have hcube_lo : ((117 / 200 : ℝ) * (m1 + m2)) ^ 3 ≤ (m1 * m2) ^ 3 :=
+      pow_le_pow_left₀ hb_lo hp_lo 3
+    have hs2 : (234 / 100 : ℝ) ^ 2 ≤ (m1 + m2) ^ 2 :=
+      pow_le_pow_left₀ (by norm_num) (by linarith) 2
+    nlinarith [hcube_lo, hs2, hsum,
+               mul_nonneg hsum.le
+                 (by linarith [hs2] : (0 : ℝ) ≤ (m1 + m2) ^ 2 - (234 / 100) ^ 2)]
+  have hup : (m1 * m2) ^ 3 ≤ 32 * (m1 + m2) := by
+    have hp_hi : m1 * m2 ≤ (108 / 100 : ℝ) * (m1 + m2) := by
+      nlinarith [mul_nonneg hm2.le (by linarith : (0 : ℝ) ≤ 216 / 100 - m1),
+                 mul_nonneg hm1.le (by linarith : (0 : ℝ) ≤ 216 / 100 - m2)]
+    have hprod_nn : (0 : ℝ) ≤ m1 * m2 := (mul_pos hm1 hm2).le
+    have hcube_hi : (m1 * m2) ^ 3 ≤ ((108 / 100 : ℝ) * (m1 + m2)) ^ 3 :=
+      pow_le_pow_left₀ hprod_nn hp_hi 3
+    have hs2u : (m1 + m2) ^ 2 ≤ (432 / 100 : ℝ) ^ 2 :=
+      pow_le_pow_left₀ (by linarith) (by linarith) 2
+    nlinarith [hcube_hi, hs2u, hsum,
+               mul_nonneg hsum.le
+                 (by linarith [hs2u] : (0 : ℝ) ≤ (432 / 100) ^ 2 - (m1 + m2) ^ 2)]
+  refine ⟨?_, ?_⟩
+  · rw [le_div_iff₀ hsum]; linarith [hlow]
+  · rw [div_le_iff₀ hsum]; linarith [hup]
+
+#check gw170817_chirp_mass_envelope_derived
+
 end PhysProof
