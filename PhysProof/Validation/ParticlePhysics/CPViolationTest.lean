@@ -132,7 +132,12 @@ Jarlskog invariant J = (3.08 +- 0.15) x 10^{-5} is proved strictly positive (con
 CP violation exists in the Standard Model) and strictly less than 10^{-4} (confirming the
 violation is highly suppressed). Any theory predicting J < 10^{-7} is falsified. The
 smallness of J explains why Standard Model baryogenesis is insufficient to account for
-the observed matter-antimatter asymmetry, pointing to BSM CP violation.
+the observed matter-antimatter asymmetry, pointing to BSM CP violation. Since pass 22
+the Kobayashi-Maskawa three-generation NECESSITY is kernel-checked at its kinematic
+core: the two-generation Jarlskog quartet is proved identically real for every U(2)
+matrix (two_generation_jarlskog_vanishes), so the measured J > 0 is a kernel-checked
+incompatibility with any two-generation quark sector
+(three_generations_required_matches_derived).
 -/
 
 /- REFERENCES

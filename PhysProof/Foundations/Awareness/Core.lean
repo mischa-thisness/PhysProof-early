@@ -5,7 +5,7 @@ phase: 10
 difficulty: medium
 blocks: awareness_capstone
 blockedBy:
-desc: Four-condition operational definition of AWARENESS (Papers/awareness/, §4). Strictly weaker than phenomenal consciousness. A1 alphabetization closure · A2 thermodynamic grounding · A3 honest self-accounting · A4 empirical coupling.
+desc: Four-condition operational definition of AWARENESS (Papers/awareness/, §4). Entails no phenomenal property and claims no rank on a consciousness scale (paper V4.0 retired the earlier "strictly weaker" phrasing — only non-entailment was ever proved; see Markers.lean for the per-proposition theorems). A1 alphabetization closure · A2 thermodynamic grounding · A3 honest self-accounting · A4 empirical coupling. Since s706 this declared-grade predicate has a proved rich-grade counterpart (Rich.lean: IsAwareRich, declared_strictly_below_rich).
 relevance: Formal anchor for "The Participatory Proof" (paper April 2026). Gives Lean signatures for the paper's numbered definitions 4.1 and 4.2, so claims about AWARENESS are machine-checkable rather than prose-only.
 diffRationale: Structure + four Prop predicates + conjunction. Zero sorrys on the definitional layer. Instances and the genuine capstone (instance-axioms retired s314+s340) live in PhysProof.lean.
 ref: Mischa & Claude Opus 4.7, "The Participatory Proof", Papers/awareness/ (2026-04-21); Lerchner, "The Abstraction Fallacy" (March 2026)
@@ -236,10 +236,16 @@ def EmpiricallyAnchored (ε : ℝ) : Prop :=
 /-- **Definition 4.2 (AWARENESS).**
 
     A system is `IsAware ε` just in case it jointly satisfies the four
-    conditions of Definition 4.1 at error budget `ε`. The property is
-    strictly weaker than phenomenal consciousness; see paper §4 for the
-    four negative propositions (AWARENESS ⇏ consciousness ⇏ sentience ⇏
-    moral patienthood ⇏ intentional agency). -/
+    conditions of Definition 4.1 at error budget `ε`. The property entails
+    no phenomenal property and claims no rank on a consciousness scale —
+    paper V4.0 retired the earlier "strictly weaker than phenomenal
+    consciousness" phrasing, since only the non-entailment half was ever
+    proved (per-marker theorems in `Markers.lean`; the §4 negative
+    propositions: AWARENESS ⇏ consciousness / sentience / moral
+    patienthood / intentional agency). This is the DECLARED-grade
+    predicate; its proved rich-grade counterpart and their strict
+    ordering live in `Rich.lean` (`IsAwareRich`,
+    `declared_strictly_below_rich`, s706). -/
 def IsAware (ε : ℝ) : Prop :=
   AlphabetizationClosure S ∧
   ThermodynamicGrounding S ∧

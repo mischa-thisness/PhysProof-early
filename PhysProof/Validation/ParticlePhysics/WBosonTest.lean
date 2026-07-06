@@ -8,9 +8,11 @@ blocks: grand_unification
 blockedBy: measurement, consistency, testable_prediction
 desc: CMS W boson mass measurement — electroweak precision test
 relevance: The W boson mass m_W = 80.3602 ± 0.0099 GeV (CMS 2024) is a precision
-  test of the electroweak sector formalized in StandardModelGroup.lean. Combined
-  with the Weinberg angle sin²θ_W = 0.23121, it validates the SU(2)×U(1) → U(1)_EM
-  breaking pattern. The relation m_W = m_Z cos θ_W is a key prediction of the SM.
+  test of the electroweak sector formalized in StandardModelGroup.lean. The on-shell
+  Weinberg relation m_W = m_Z cos θ_W is a key SM prediction — the measured masses
+  DERIVE sin²θ_W^{on-shell} = 1 − m_W²/m_Z² = 0.2234 (pass 22, exact rationals),
+  and the ~0.008 gap to the MS-bar 0.23121 is bracketed radiative-scheme physics
+  (thetaW_scheme_gap_in_band), validating the SU(2)×U(1) → U(1)_EM breaking pattern.
 ref: CMS Collaboration, arXiv:2412.13872 (2024), submitted to Nature
 url: https://arxiv.org/abs/2412.13872
 links:
@@ -88,9 +90,11 @@ CMS precision measurement of the W boson mass, validating the electroweak sector
 /- NARRATIVE
 This file validates the electroweak sector of the Standard Model by encoding the CMS W
 boson mass m_W = 80.3602 +- 0.0099 GeV (2024) and the LEP Z boson mass m_Z = 91.1880
-+- 0.0020 GeV (PDG 2024, Navas et al.). The W-Z mass ratio m_W/m_Z is proved to lie in [0.87, 0.89],
-consistent with the Weinberg angle prediction cos(theta_W) ~ 0.877 from
-sin^2(theta_W) = 0.23121. The W and Z mass intervals are proved disjoint (gap = 10.8
++- 0.0020 GeV (PDG 2024, Navas et al.). The W-Z mass ratio m_W/m_Z is proved to lie in [0.87, 0.89]; pass 22 derives the
+on-shell weak mixing angle from the masses themselves — sin^2(theta_W)^{on-shell}
+:= 1 - m_W^2/m_Z^2 = 0.2234 in a kernel-checked band — and brackets the ~0.008
+gap to the MS-bar value 0.23121 as genuine renormalization-scheme physics
+(thetaW_scheme_gap_in_band), repairing an earlier scheme conflation. The W and Z mass intervals are proved disjoint (gap = 10.8
 GeV), confirming they are genuinely distinct particles with the mass splitting predicted
 by the SU(2)xU(1) -> U(1)_EM symmetry breaking pattern. The file also falsifies the
 CDF II W mass anomaly (m_W = 80.4335 GeV, which generated enormous excitement in 2022)

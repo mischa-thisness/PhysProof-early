@@ -459,8 +459,11 @@ theorem codata2022_long_chain_3_constant_1sigma_witness :
 
 /-! ### The Rydberg energy, DERIVED from α and the electron mass
 
-The Rydberg scale is the deepest scale in atomic physics, yet the repo's Rydberg
-nodes (`rydberg_constant` in m⁻¹, `rydbergFrequency`) carry it as a free literal. Here
+The Rydberg scale is the deepest scale in atomic physics. The repo's
+`rydberg_constant` node (m⁻¹) still carries it as a free literal;
+`rydbergFrequency` has been bracketed by this section's derived energy through
+the SI-exact `e/h` since pass 22 (`rydbergFrequency_matches_derived`,
+`SpectralTest`). Here
 it is *derived*: the Rydberg **energy** `Ry = α²·(m_e c²)/2` is computed from two
 *independently measured* inputs — the fine-structure constant `α = 1/α⁻¹`
 (`alpha_inverse_codata2022`, CODATA 2022) and the electron rest energy `m_e c²`

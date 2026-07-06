@@ -6,7 +6,7 @@ phase: 10
 difficulty: easy
 blockedBy:
 blocks:
-desc: First-principles derivation of superconducting flux quantization Phi = n*h/(2e) from condensate-phase single-valuedness (the winding theorem exp(i*(q/hbar)*Phi)=1 iff (q/hbar)*Phi = 2*pi*n), with the Cooper-pair charge q=2e fixing the 2 in the denominator. The femtoweber numeric value 2.0678 fWb is then enclosed in a kernel-checked rational band from CODATA-exact h and e.
+desc: First-principles derivation of superconducting flux quantization Phi = n*h/(2e) from condensate-phase single-valuedness (the winding theorem exp(i*(q/hbar)*Phi)=1 iff (q/hbar)*Phi = 2*pi*n), with the Cooper-pair charge q=2e fixing the 2 in the denominator. The femtoweber numeric value 2.0678 fWb is then enclosed in a kernel-checked rational band from CODATA-exact h and e. Since pass 22 also hosts the exact quantum-metrology triangle: K_J = 2e/h, Phi_0 = h/2e, R_K = h/e^2 with the exact identities K_J*Phi_0 = 10^6 and K_J^2*R_K = 4/h — a 9th-digit drift in either SI literal breaks multiple proofs while every tolerance band passes.
 relevance: Flux quantization in units h/(2e) is the direct macroscopic signature of Cooper pairing -- the 2e (not e) was the experimental confirmation of BCS pairing (Deaver-Fairbank / Doll-Naebauer 1961). Previously the validation node JosephsonTest asserted 2.0678 fWb as a hand-entered literal in a docstring; this module instead DERIVES the winding structure Phi = n*Phi_0 as a genuine iff from Complex.exp_eq_one_iff, and encloses the SI value of Phi_0 = h/(2e) in a rational band from CODATA-exact constants. A witness-depth upgrade (docs/WITNESS-DEPTH.md): the quantization structure is now a theorem, not an assertion. The DC flux-quantum spacing needs no calculus; the AC Josephson relation V=(hbar/2e)*dphi/dt is the same coupling differentiated in time and is out of scope (needs a phase ODE).
 ref: Deaver & Fairbank, PRL 7, 43 (1961); Doll & Naebauer, PRL 7, 51 (1961); Tinkham, Introduction to Superconductivity
 url: https://en.wikipedia.org/wiki/Magnetic_flux_quantum
@@ -60,7 +60,12 @@ content of flux quantization (Deaver–Fairbank, Doll–Näbauer, 1961).
 * **Part B — the numeric value** `Φ₀ = h/(2e) ≈ 2.0678 fWb` is *not* a
   first-principles derivation of the number: it is exact arithmetic on the
   CODATA-2018 *defined* values `h = 6.62607015×10⁻³⁴ J·s` and
-  `e = 1.602176634×10⁻¹⁹ C`. The honest content is that the closed form
+  `e = 1.602176634×10⁻¹⁹ C`. Part B now also carries the **exact
+  quantum-metrology triangle** (pass 22): `K_J = 2e/h`,
+  `R_K = h/e²`, and the identities `K_J·Φ₀ = 10⁶` and
+  `K_J²·R_K = 4/h` — three constants pinned to the same two SI
+  literals, so a single-digit drift in either literal breaks multiple
+  proofs even though every band lock still passes. The honest content is that the closed form
   `h/(2e)` evaluates into a kernel-checked rational band `[2.06, 2.08]` that
   sits inside the Deaver–Fairbank measured window — exactly the BCSGapRatio
   pattern. (`PhysConst.hbar`/`PhysConst.e_charge` are in natural units = 1 and
@@ -296,6 +301,7 @@ theorem vonKlitzing_determined_by_josephson :
 #check shapiroStepMicroVolt_mem_band
 #check josephsonConstantGHzPerVolt_mem_band
 #check josephsonConstant_mul_fluxQuantum
+#check vonKlitzingConstantOhm
 #check josephsonConstant_sq_mul_vonKlitzing
 #check vonKlitzing_determined_by_josephson
 
