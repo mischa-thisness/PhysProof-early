@@ -476,4 +476,75 @@ theorem depicciotto_long_chain_contains_laughlin_band :
 
 #check depicciotto_long_chain_contains_laughlin_band
 
+/-! ### Pass 23: the Laughlin 1/3, derived from the flux-pumping identity
+
+The `333/1000` literal was checked only against a band centered on
+itself. The genuine kinematic content behind it is the Laughlin
+flux-pumping argument: at filling factor `ν` the Hall conductance is
+`σ_xy = ν e²/h`, and threading one flux quantum `Φ₀ = h/e` pumps charge
+`Q = σ_xy · Φ₀ = ν e` across the sample — at `ν = 1/3`, a charge `e/3`:
+the quasiparticle charge. The identity is proved for ALL `ν, e, h` and
+then instantiated; the Measurement literal is locked to the derived
+fraction via the floor-of-value idiom (pass-18 Grover precedent).
+
+**Local flux quantum:** `Φ₀ = h/e` here (single-electron QHE quantum) —
+deliberately NOT `JosephsonRelation`'s superconducting `h/2e` (Cooper
+pairs; verbatim reuse would give `e*/e = 1/6`). -/
+
+/-- Hall conductance at filling factor `ν` in natural parameterization:
+    `σ_xy = ν e²/h`. -/
+noncomputable def hallConductanceNatural (ν e h : ℝ) : ℝ := ν * e ^ 2 / h
+
+/-- Charge pumped by threading one (single-electron) flux quantum
+    `Φ₀ = h/e` through a Hall sample at filling `ν`:
+    `Q = σ_xy · (h/e)`. -/
+noncomputable def pumpedCharge (ν e h : ℝ) : ℝ := hallConductanceNatural ν e h * (h / e)
+
+/-- **The Laughlin flux-pumping identity**: threading one flux quantum
+    pumps exactly `ν e` — for EVERY filling factor and every nonzero
+    `e, h`. Pure algebra (the physics input is the σ_xy = ν e²/h Hall
+    form; see honest scope below). -/
+theorem laughlin_pumped_charge (ν e h : ℝ) (he : e ≠ 0) (hh : h ≠ 0) :
+    pumpedCharge ν e h = ν * e := by
+  unfold pumpedCharge hallConductanceNatural
+  field_simp
+
+/-- At `ν = 1/3` the pumped charge is one third of the electron charge:
+    `Q/e = 1/3` — the Laughlin quasiparticle charge. -/
+theorem laughlin_third_quasiparticle_charge (e h : ℝ) (he : e ≠ 0) (hh : h ≠ 0) :
+    pumpedCharge (1 / 3) e h / e = 1 / 3 := by
+  rw [laughlin_pumped_charge (1 / 3) e h he hh]
+  field_simp
+
+/-- **The Measurement literal is the 3-decimal floor of the derived
+    fraction (pass 23).** `0.333 = ⌊1000·(1/3)⌋/1000` — the floor-of-value
+    idiom (pass-18 Grover precedent). Flip test: the literal participates
+    in 4 in-file surfaces; drifting it breaks this lock even where the
+    self-centered band tolerates.
+
+    **Honest scope:** (1) this derives the pumped-charge VALUE from the
+    kinematic pumping identity — it does NOT prove plateau quantization
+    `σ_xy = ν e²/h` from microscopics (topological/Chern layer: OPEN,
+    XL-tier), nor the existence of Laughlin quasiparticles; (2)
+    pumped-charge = quasiparticle-charge holds for `ν = 1/q` Laughlin
+    states (one quasiparticle per flux quantum) — false at e.g.
+    `ν = 2/5`; (3) deliberately NOT extended to the Dolev `e/4` node
+    (`ν = 5/2` is Moore-Read paired physics; `ν e` would wrongly give
+    `5e/2`). -/
+theorem laughlin_fraction_matches_derived :
+    (laughlin_1983_fqhe_fractional_charge_third.value : ℝ) =
+      (Int.floor (1000 * ((1 : ℝ) / 3)) : ℝ) / 1000 := by
+  have hfloor : Int.floor (1000 * ((1 : ℝ) / 3)) = 333 := by
+    rw [Int.floor_eq_iff]
+    constructor <;> push_cast <;> norm_num
+  rw [hfloor]
+  simp only [laughlin_1983_fqhe_fractional_charge_third]
+  norm_num
+
+#check hallConductanceNatural
+#check pumpedCharge
+#check laughlin_pumped_charge
+#check laughlin_third_quasiparticle_charge
+#check laughlin_fraction_matches_derived
+
 end PhysProof

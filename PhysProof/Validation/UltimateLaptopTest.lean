@@ -22,7 +22,7 @@ contagion: 0
 /- PLAIN
 Picture a tall tape measure whose top mark sits at the physical ceiling for computation. Near the base you record two real objects — a short 2003 computer and a taller 2025 one (the newer one really is taller, machine-checked). The top mark is Lloyd's **theoretical ceiling** from his physics paper. The file writes down all three numbers and proves each recorded height sits far below the top, with a vast skipped distance between the recorded marks and the ceiling. It even bakes in a tripwire just above the mark: if anyone ever measured something up there, the rule says the underlying physics would be proven wrong.
 confidence: 77
-breaks: The top mark reads like a derived physical limit, but the file only stores the ceiling 5.4258×10⁵⁰ as a cited numeric literal and proves arithmetic comparisons — it never derives 2mc²/(πℏ) from quantum mechanics.
+breaks: The tape-measure heights are kinematic arithmetic, not dynamics: since s708 the ceiling NUMBER is derived (4c²/h from SI-exact constants, exposing a 2.3×10⁴⁶ gap to Lloyd's 1998-era printed figure), but the Margolus-Levitin BOUND itself (ops/sec ≤ 2E/(πℏ)) remains cited, not proved — the top mark's physical authority still rests on the paper.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="22" y1="74" x2="22" y2="14" stroke="var(--text2)"/>
   <line x1="16" y1="74" x2="54" y2="74" stroke="var(--text2)"/>
@@ -70,7 +70,7 @@ breaks: The top mark reads like a derived physical limit, but the file only stor
   uncertainty: 1.0e46
   unit: "ops/sec"
   theory_bound: "[5.4257e50, 5.4259e50]"
-  theory_bound_name: "Lloyd 2mc²/(πℏ) ceiling for 1 kg of rest energy"
+  theory_bound_name: "Lloyd's printed Nature 406 value (1998-era constants; SI-2019 exact 4c²/h = 5.42557e50 sits 2.3e46 BELOW this band — see lloyd_printed_si_gap_in_band)"
   pass: true
   reference: "Lloyd, Nature 406, 1047 (2000), §1.3 ultimate-laptop derivation"
   doi: "10.1038/35023282"
@@ -158,6 +158,7 @@ PAPER: Margolus & Levitin, "The maximum speed of dynamical evolution", Physica D
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Foundations.InformationThermodynamics.UltimateLaptop
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -204,10 +205,17 @@ def apple_m4_max_2025_ops_per_second : Measurement where
 
 /-- **Lloyd 2000 ultimate-laptop ceiling.** Theoretical maximum
     ops/sec for any device with 1 kg of rest energy:
-    `2 m c² / (π ℏ) ≈ 5.4258 × 10⁵⁰`. Stored as `54258 × 10⁴⁶` with
-    uncertainty `1 × 10⁴⁶` (the rational coefficient is exact to 5
-    significant figures in `2/π`; the rest of the uncertainty comes
-    from the rational truncation of `c` and `ℏ`). -/
+    `2 m c² / (π ℏ)`. Stored as `54258 × 10⁴⁶` with uncertainty
+    `1 × 10⁴⁶` — **the value as printed in Nature 406 (1998-era
+    constants), kept verbatim per the source-fidelity rule.**
+
+    (Corrected s708: a prior docstring justified the last digit as
+    "exact to 5 significant figures" — false. The SI-2019 exact value is
+    `4c²/h = 5.42556995…×10⁵⁰`, which sits `2.3×10⁴⁶` BELOW this literal,
+    outside its stated `1×10⁴⁶` uncertainty. The discrepancy is Lloyd's
+    1998-era `c, ℏ` rounding, now a bracketed THEOREM
+    (`lloyd_printed_si_gap_in_band`) instead of a silent defect; the
+    derived value is `lloydCeilingDerived` below.) -/
 def lloyd_2000_ultimate_ceiling_ops_per_second : Measurement where
   experimentName := "Lloyd 2000 ultimate-laptop ceiling (1 kg / 1 L)"
   source := "Lloyd, Nature 406, 1047 (2000), §1.3 ultimate-laptop derivation"
@@ -320,5 +328,120 @@ theorem lloyd_ceiling_in_band :
 #check apple_m4_max_consistent_with_lloyd_ceiling
 #check above_lloyd_ceiling_falsified
 #check lloyd_ceiling_in_band
+
+/-! ### Pass 23: the Lloyd ceiling DERIVED — and the 1998-vs-SI-2019 gap
+    bracketed as a theorem (the honest redesign)
+
+The s704 verifier proved the originally-specified 5-digit lock is
+IMPOSSIBLE: the SI-exact value of Lloyd's own formula sits OUTSIDE the
+committed `[5.4257e50, 5.4259e50]` band. The file therefore carried a
+genuine published-surface defect — a band named for `2mc²/(πℏ)` that
+excludes the actual value of the formula it names (Lloyd's printed
+`5.4258e50` reflects 1998-era constants). Per the s707
+`thetaW_scheme_gap_in_band` idiom, the discrepancy becomes a BRACKETED
+THEOREM. The Measurement literal stays untouched (it correctly matches
+the cited Nature 406 source); the band is re-labeled, not widened
+(ratchet respected).
+
+Key simplification: `2mc²/(πℏ) = 4mc²/h` EXACTLY (`ℏ = h/2π`; the `π`
+cancels), so at Lloyd's `m = 1 kg` stipulation the ceiling is the exact
+rational `4c²/h` of two SI-2019 defined constants — no `π` bounds, no
+truncated CODATA `ℏ`.
+
+**What stays open:** the Margolus-Levitin inequality itself
+(`ops/sec ≤ 2E/(πℏ)`) — the remaining cos² bound documented at
+`MandelstamTammConstant.lean`; multi-session. The derived number is a
+kinematic combination of defined constants at the `m = 1 kg`
+stipulation, NOT a proof of the bound. -/
+
+/-- **The Lloyd ceiling as an exact SI-2019 rational**: `4c²/h`
+    (= `2mc²/(πℏ)` at `m = 1 kg`; the `π` cancels through `ℏ = h/2π`).
+    Both `c` and `h` are 2019-SI defined-exact. -/
+def lloydCeilingDerived : ℚ := 4 * 299792458 ^ 2 * 10 ^ 42 / 662607015
+
+/-- The derived ceiling lies in `[5.4255×10⁵⁰, 5.4256×10⁵⁰]` — one full
+    band-width BELOW the file's committed `[5.4257, 5.4259]×10⁵⁰` band
+    around Lloyd's printed value. -/
+theorem lloydCeilingDerived_bracket :
+    lloydCeilingDerived ∈ Set.Icc (54255 * 10 ^ 46 : ℚ) (54256 * 10 ^ 46) := by
+  unfold lloydCeilingDerived
+  rw [Set.mem_Icc]
+  constructor <;> norm_num
+
+/-- **THE HONEST CENTERPIECE — the 1998-era-vs-SI-2019 gap, bracketed.**
+    Lloyd's printed `5.4258×10⁵⁰` exceeds the SI-exact `4c²/h` by
+    between `2×10⁴⁶` and `3×10⁴⁶` (exact gap: `2.30041…×10⁴⁶` — more
+    than the Measurement's stated `1×10⁴⁶` uncertainty). The
+    `thetaW_scheme_gap_in_band` idiom: a silent published-surface defect
+    becomes a kernel-checked bracket. -/
+theorem lloyd_printed_si_gap_in_band :
+    lloyd_2000_ultimate_ceiling_ops_per_second.value - lloydCeilingDerived ∈
+      Set.Icc (2 * 10 ^ 46 : ℚ) (3 * 10 ^ 46) := by
+  unfold lloydCeilingDerived
+  simp only [lloyd_2000_ultimate_ceiling_ops_per_second]
+  rw [Set.mem_Icc]
+  constructor <;> norm_num
+
+/-- **4-digit agreement lock, honestly scoped:** the printed literal
+    matches the derived value to `< 3×10⁴⁶` (4 significant digits — a
+    `54257` or `54256` literal would also pass this; `54259`+ breaks;
+    any 4th-digit flip breaks). The 5th digit is where 1998-era
+    constants and SI-2019 part ways — see `lloyd_printed_si_gap_in_band`
+    for the two-sided bracket. -/
+theorem lloyd_literal_matches_derived_4digit :
+    |(lloyd_2000_ultimate_ceiling_ops_per_second.value : ℚ) - lloydCeilingDerived| <
+      3 * 10 ^ 46 := by
+  unfold lloydCeilingDerived
+  simp only [lloyd_2000_ultimate_ceiling_ops_per_second]
+  rw [abs_lt]
+  constructor <;> norm_num
+
+/-- **The Popper threshold outer-bounds BOTH the derived value and the
+    literal's full uncertainty interval**: the falsifier line `55×10⁴⁹`
+    used by `above_lloyd_ceiling_falsified` is a provable strict upper
+    bound of the SI-exact ceiling AND of `literal + σ` — the falsifier
+    survives the 1998-vs-2019 discrepancy. -/
+theorem lloyd_falsifier_outer_bounds_both :
+    lloydCeilingDerived < 55 * 10 ^ 49 ∧
+    lloyd_2000_ultimate_ceiling_ops_per_second.value +
+      lloyd_2000_ultimate_ceiling_ops_per_second.uncertainty < 55 * 10 ^ 49 := by
+  constructor
+  · unfold lloydCeilingDerived; norm_num
+  · simp only [lloyd_2000_ultimate_ceiling_ops_per_second]; norm_num
+
+/-- **The "~37 orders of magnitude" headline, priced against the DERIVED
+    ceiling**: `10³⁷ × (Apple M4 Max) < 4c²/h < 10³⁸ × (Apple M4 Max)`. -/
+theorem lloyd_headline_gap_derived :
+    10 ^ 37 * apple_m4_max_2025_ops_per_second.value < lloydCeilingDerived ∧
+    lloydCeilingDerived < 10 ^ 38 * apple_m4_max_2025_ops_per_second.value := by
+  unfold lloydCeilingDerived
+  simp only [apple_m4_max_2025_ops_per_second]
+  constructor <;> norm_num
+
+/-- **Co-lock: the two Foundations sibling literals carry the same
+    printed value** (`liter_laptop` / `black_hole_computer`,
+    `Foundations/InformationThermodynamics/UltimateLaptop.lean`) — so a
+    flip of the printed `54258×10⁴⁶` now breaks ≥ 3 sites across two
+    files, and each sibling inherits the same bracketed gap to the
+    derived value. -/
+theorem lloyd_foundations_siblings_match_derived_4digit :
+    |(InformationThermodynamics.liter_laptop.ops_per_second_ceiling : ℚ) -
+      lloydCeilingDerived| < 3 * 10 ^ 46 ∧
+    |(InformationThermodynamics.black_hole_computer.ops_per_second_ceiling : ℚ) -
+      lloydCeilingDerived| < 3 * 10 ^ 46 := by
+  unfold lloydCeilingDerived
+  constructor <;>
+    · simp only [InformationThermodynamics.liter_laptop,
+        InformationThermodynamics.black_hole_computer]
+      rw [abs_lt]
+      constructor <;> norm_num
+
+#check lloydCeilingDerived
+#check lloydCeilingDerived_bracket
+#check lloyd_printed_si_gap_in_band
+#check lloyd_literal_matches_derived_4digit
+#check lloyd_falsifier_outer_bounds_both
+#check lloyd_headline_gap_derived
+#check lloyd_foundations_siblings_match_derived_4digit
 
 end PhysProof

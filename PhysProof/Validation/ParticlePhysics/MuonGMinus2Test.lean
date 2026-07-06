@@ -104,7 +104,10 @@ with the Standard Model. The 2023 experimental world average (BNL+FNAL, PRL 131,
 116591810(43) x 10^{-11}. The file proves these 1-sigma intervals are disjoint, formally
 establishing the muon g-2 anomaly -- the measured value lies entirely above the SM
 prediction band. Both values are proved consistent with the QED order-of-magnitude range
-[0.00116, 0.00117], confirming that the leading Schwinger term alpha/(2*pi) is correct.
+[0.00116, 0.00117]; since pass 23 the leading Schwinger term alpha/(2*pi) is DERIVED into
+that band (muonGMinus2_band_contains_schwinger_derived, via the electron file's
+CODATA-2022 alpha — the one-loop term is lepton-universal), so the band's 'QED scale'
+name has a formula-side witness rather than a free literal.
 Classical electrodynamics (predicting a_mu = 0) is formally falsified. If the anomaly
 persists, it would be evidence for new physics beyond the Standard Model -- possibly
 supersymmetric particles or dark photons contributing to virtual loops.
@@ -126,6 +129,7 @@ PAPER: Aoyama et al., "The anomalous magnetic moment of the muon in the Standard
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
+import PhysProof.Validation.ParticlePhysics.ElectronGMinus2Test
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -319,5 +323,36 @@ theorem muon_gminus2_long_chain_anomaly_with_qed_anchor :
 
 #check muon_gminus2_long_chain_anomaly_with_qed_anchor
 #check muon_gminus2_five_sigma_derived
+
+/-! ### Pass 23: the QED-scale band gets its formula-side witness
+
+The band `[0.00116, 0.00117]` is *named* for the Schwinger term `α/(2π)`
+(YAML `theory_bound_name` ×2 + NARRATIVE + PLAIN) but until now had no
+theorem behind the name — it could drift (e.g. to `[0.001162, 0.00117]`,
+still containing the measurement, silently detaching from the theory it
+is named for) and nothing would break. The one-loop Schwinger term is
+**lepton-universal** (mass-independent — mass-dependent contributions
+enter at higher loops), so the electron file's derived
+`schwinger_term_in_band` (pass 22, CODATA-2022 `α`) transfers verbatim. -/
+
+/-- **The muon QED-scale band contains the DERIVED Schwinger term
+    (pass 23).** `α/(2π) ∈ [0.00116, 0.00117]` with `α` the CODATA-2022
+    value (`alphaCODATA2022`, `ElectronGMinus2Test`) — the band's
+    advertised semantics, kernel-checked via the pass-22 bracket
+    `(0.0011614, 0.0011615)`.
+
+    **Honest scope:** leading-order only. The full SM `a_μ` (5-loop QED +
+    hadronic vacuum polarization + electroweak; the 2025 lattice-HVP
+    debate) stays OPEN/multi-session; the band width `10⁻⁵` vs the
+    measurement precision `10⁻¹⁰` means this lock claims nothing about
+    the anomaly itself — it anchors the BAND's name, not the tension. -/
+theorem muonGMinus2_band_contains_schwinger_derived :
+    alphaCODATA2022 / (2 * Real.pi) ∈
+      Set.Icc (116 / 100000 : ℝ) (117 / 100000) := by
+  have h := schwinger_term_in_band
+  rw [Set.mem_Icc]
+  constructor <;> linarith [h.1, h.2]
+
+#check muonGMinus2_band_contains_schwinger_derived
 
 end PhysProof
