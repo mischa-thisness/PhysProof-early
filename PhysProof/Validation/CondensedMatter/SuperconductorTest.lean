@@ -274,6 +274,22 @@ theorem bcs_gap_ratio_matches_derived :
     rw [Set.mem_Icc] at h ⊢
     exact ⟨by linarith [h.1], by linarith [h.2]⟩
 
+/-! ## London penetration depth consistency -/
+
+/-- **London penetration depth kernel-backing (pass 25).** The
+    `london_penetration_al` `@experiment` row (theory_bound `[30, 70]`, `pass:
+    true`) had no in-file consistency theorem. Closes the gap: the aluminum London
+    penetration depth `50 ± 5 nm` has 1σ interval `[45, 55] ⊆ [30, 70]`, so the
+    dashboard pass flag is kernel-backed. Honest scope: both the measurement
+    (Tinkham 2004) and the `[30, 70]` band are CITED; the content is the
+    machine-checked interval containment `[45, 55] ⊆ [30, 70]`, not a derived
+    prediction of λ_L from the superfluid density. -/
+theorem london_penetration_al_consistent :
+    london_penetration_al.consistentWith (Set.Icc (30 : ℝ) 70) := by
+  apply Measurement.consistentWith_Icc
+  · simp [london_penetration_al]; norm_num
+  · simp [london_penetration_al]; norm_num
+
 /-! ## Critical temperature results -/
 
 /-- Niobium is a conventional superconductor: T_c in [9, 10] K.
