@@ -43,9 +43,14 @@ The GUT normalization of U(1)_Y includes a factor 5/3:
     α₁ = (5/3) α'   where α' = g'²/(4π)
 
 With this normalization, the SM couplings nearly converge at
-∼ 10¹⁵⁻¹⁶ GeV. In the MSSM (minimal supersymmetric SM), they
-converge precisely — this was historically the strongest evidence
-for SUSY GUTs.
+∼ 10¹⁵⁻¹⁶ GeV — and provably never meet exactly
+(`sm_couplings_do_not_unify`, crossing scales off by > 25%,
+`sm_crossing_scales_disagree`). In the MSSM (minimal supersymmetric
+SM) the crossing scales agree to better than 0.5%
+(`mssm_crossing_scales_agree`; exact one-loop coincidence at the
+rounded inputs is still false, `mssm_couplings_do_not_unify_exactly`)
+— this asymmetry was historically the strongest evidence for SUSY
+GUTs, and is now kernel-checked.
 
 ## Predictions
 
@@ -77,12 +82,18 @@ particle content. The near-convergence in the SM (exact in SUSY extensions) is
 considered the strongest empirical evidence for grand unification. This file defines
 the one-loop beta coefficients, the running coupling solutions, and the unification
 condition, connecting to the existing RG infrastructure in RenormalizationGroup.lean.
+Session 708 gave the unification condition its first theorems: the SM couplings
+provably never meet at any scale (sm_couplings_do_not_unify; crossing scales
+disagree by >25%), while the MSSM crossing scales agree to better than 0.5%
+(mssm_crossing_scales_agree) without exact one-loop coincidence at the rounded
+inputs (mssm_couplings_do_not_unify_exactly) — the SM/MSSM asymmetry as
+kernel-checked mathematics rather than prose.
 -/
 
 /- PLAIN
 The strengths of nature's three non-gravity forces aren't fixed numbers: as you zoom to higher and higher energies they drift along three sloped lines that lean toward one another, like three differently-priced items whose prices creep together over the years. This file writes the drift rates as plain fractions and the exact rule for the drift, then checks the bookkeeping. One famous mixing ratio, the **Weinberg angle**, is the angle the lines make where they nearly meet: it is proved to be exactly 3/8 at that far-off meeting point and to sit right on the measured value back at ordinary energies.
 confidence: 80
-breaks: The drawn line slopes and starting heights are copied-in measured numerals, and the lines 'meeting' is a stated condition (amber), not a proved convergence.
+breaks: The drawn line slopes and starting heights are copied-in measured numerals, and the near-meeting is drawn schematically; what IS proved (s708) is the negative space — the plain-SM lines provably never share a point, while the SUSY variant's pairwise crossings agree to half a percent (a band, not an exact meeting).
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="14" y1="10" x2="14" y2="66" stroke="var(--text2)"/>
   <line x1="14" y1="66" x2="72" y2="66" stroke="var(--text2)"/>
@@ -189,8 +200,11 @@ gets a superpartner. The β-coefficients change to:
 
     b₃ᵐˢˢᵐ = 3,  b₂ᵐˢˢᵐ = -1,  b₁ᵐˢˢᵐ = -33/5
 
-With THESE coefficients, the three couplings converge PRECISELY to a
-single point — this was the strongest quantitative evidence for SUSY GUTs.
+With THESE coefficients, the three pairwise crossing scales agree to
+better than 0.5% (kernel-checked: `mssm_crossing_scales_agree`; exact
+one-loop coincidence at the recorded rounded inputs remains false,
+`mssm_couplings_do_not_unify_exactly`) — this was the strongest
+quantitative evidence for SUSY GUTs.
 -/
 
 /-- The MSSM one-loop β coefficients.
@@ -198,7 +212,8 @@ single point — this was the strongest quantitative evidence for SUSY GUTs.
     The key change from the SM: SUSY partners contribute additional
     fermion and scalar loops that reduce the β-coefficients. The
     crucial result: with MSSM coefficients, the three couplings
-    converge precisely at M_GUT ≈ 2 × 10¹⁶ GeV.
+    converge to sub-percent agreement at M_GUT ≈ 2 × 10¹⁶ GeV
+    (kernel-checked band: `mssm_crossing_scales_agree`).
 
     Reference: Dimopoulos, Raby & Wilczek (1981) -/
 def betaCoeff_MSSM : BetaCoefficients where
@@ -353,10 +368,116 @@ def gutScale_estimate : ℝ := 2e16  -- GeV, MSSM value
 def protonLifetime_from_gut (M_GUT α_GUT m_p : ℝ) : ℝ :=
   M_GUT ^ 4 / (α_GUT ^ 2 * m_p ^ 5)
 
+/-!
+### Pass 23 (session 708): the unification condition finally has theorems
+
+`unification_condition` was the file's central definition and carried ZERO
+theorems anywhere in the repo — the quantitative claims ("SM couplings
+nearly converge", "MSSM converges precisely") lived only in prose. The
+four theorems below make the β-coefficients and measured couplings
+load-bearing, and they make the famous SM/MSSM asymmetry *kernel-checked*:
+
+* the SM couplings **provably never meet** at any scale (exact one-loop
+  non-unification — a rational contradiction; `π` and the log atom
+  eliminate),
+* the two MSSM pairwise-crossing log-scales agree to better than **0.5%**
+  (the honest quantitative form of "MSSM unifies"),
+* while **exact** one-loop MSSM unification at these rounded inputs is
+  also refuted (5.25 ≠ 5.275) — the band IS the maximal honest statement,
+* and the SM crossing scales disagree by **more than 25%** — the contrast
+  that made the MSSM agreement historically striking.
+
+**Honest scope (all four):** one-loop RGE at the recorded central-value
+numerals (`59.0, 29.6, 8.5` at `M_Z`; textbook β-coefficients) with no
+uncertainty propagation — the formal claim is exact (non-)crossing at the
+recorded inputs; the physical many-σ claim stays with the cited
+literature. The β-coefficients are recorded textbook inputs, NOT
+assembled from Dynkin/Casimir group theory (K2 stack, open). The MSSM
+existence converse ("∃ M near 2×10¹⁶ GeV where the couplings agree to
+0.5%") needs a transcendental witness and is not stated here. -/
+
+/-- **The SM couplings never unify (one-loop, exact).** For EVERY scale
+    `M`, the one-loop SM running couplings fail the unification condition:
+    the `α₁=α₂` and `α₂=α₃` crossing equations demand
+    `log(M/M_Z)/(2π) = 441/109 ≈ 4.05` and `= 126.6/23 ≈ 5.50`
+    simultaneously — a rational contradiction (eliminating the log atom
+    forces `π = 0`). This is the Georgi-Quinn-Weinberg near-miss made
+    exact: "nearly converge" is now a theorem about *failing* to converge.
+    Robust at `M ≤ 0` too (that branch collapses to `59 = 29.6`). -/
+theorem sm_couplings_do_not_unify :
+    ∀ M : ℝ, ¬ unification_condition betaCoeff_SM measuredCouplings M := by
+  intro M h
+  unfold unification_condition runningCouplingInverse at h
+  simp only [betaCoeff_SM, measuredCouplings] at h
+  obtain ⟨h1, h2⟩ := h
+  push_cast at h1 h2
+  have h2π : (2 : ℝ) * Real.pi ≠ 0 := by positivity
+  field_simp at h1 h2
+  nlinarith [Real.pi_pos, h1, h2]
+
+/-- **Exact one-loop MSSM unification is ALSO false at the recorded
+    (rounded) inputs.** The two crossing scales are `5.25` and `5.275` —
+    close (see `mssm_crossing_scales_agree`) but not equal, so the literal
+    `unification_condition` fails for every `M`. This kernel-checks the
+    honesty caveat: with central-value inputs, "MSSM unifies" is a
+    sub-percent *band* statement, never an exact one. -/
+theorem mssm_couplings_do_not_unify_exactly :
+    ∀ M : ℝ, ¬ unification_condition betaCoeff_MSSM measuredCouplings M := by
+  intro M h
+  unfold unification_condition runningCouplingInverse at h
+  simp only [betaCoeff_MSSM, measuredCouplings] at h
+  obtain ⟨h1, h2⟩ := h
+  push_cast at h1 h2
+  have h2π : (2 : ℝ) * Real.pi ≠ 0 := by positivity
+  field_simp at h1 h2
+  nlinarith [Real.pi_pos, h1, h2]
+
+/-- **The MSSM crossing scales agree to better than 0.5%.** The
+    `α₁=α₂` crossing happens at `log(M/M_Z)/(2π) = (α₁⁻¹−α₂⁻¹)/(b₂−b₁) = 5.25`
+    and the `α₂=α₃` crossing at `(α₂⁻¹−α₃⁻¹)/(b₃−b₂) = 5.275`; their gap
+    is under `1/200` of the scale (actual: `1/211`). Stated over the
+    STRUCTURE FIELDS so that flipping any β-coefficient or measured
+    coupling breaks the build. This is the quantitative content behind
+    "MSSM couplings converge" — the historically strongest numerical
+    evidence for SUSY GUTs, as a band theorem. -/
+theorem mssm_crossing_scales_agree :
+    |(measuredCouplings.α1_inv - measuredCouplings.α2_inv) /
+        ((betaCoeff_MSSM.b2 : ℝ) - (betaCoeff_MSSM.b1 : ℝ)) -
+      (measuredCouplings.α2_inv - measuredCouplings.α3_inv) /
+        ((betaCoeff_MSSM.b3 : ℝ) - (betaCoeff_MSSM.b2 : ℝ))| <
+    (1 / 200) * ((measuredCouplings.α2_inv - measuredCouplings.α3_inv) /
+        ((betaCoeff_MSSM.b3 : ℝ) - (betaCoeff_MSSM.b2 : ℝ))) := by
+  simp only [betaCoeff_MSSM, measuredCouplings]
+  push_cast
+  rw [abs_lt]
+  constructor <;> norm_num
+
+/-- **The SM crossing scales disagree by more than 25%** — the contrast
+    band to `mssm_crossing_scales_agree` (`4.046` vs `5.504`; relative gap
+    `26.5%`). Together the pair kernel-checks the SM/MSSM asymmetry that
+    made one-loop unification the flagship quantitative argument for the
+    MSSM. -/
+theorem sm_crossing_scales_disagree :
+    (1 / 4) * ((measuredCouplings.α2_inv - measuredCouplings.α3_inv) /
+        ((betaCoeff_SM.b3 : ℝ) - (betaCoeff_SM.b2 : ℝ))) <
+    |(measuredCouplings.α1_inv - measuredCouplings.α2_inv) /
+        ((betaCoeff_SM.b2 : ℝ) - (betaCoeff_SM.b1 : ℝ)) -
+      (measuredCouplings.α2_inv - measuredCouplings.α3_inv) /
+        ((betaCoeff_SM.b3 : ℝ) - (betaCoeff_SM.b2 : ℝ))| := by
+  simp only [betaCoeff_SM, measuredCouplings]
+  push_cast
+  rw [lt_abs]
+  right
+  norm_num
+
 #check betaCoeff_SM
 #check betaCoeff_MSSM
 #check runningCouplingInverse
 #check unification_condition
 #check weinbergAngle_at_GUT
+#check sm_couplings_do_not_unify
+#check mssm_couplings_do_not_unify_exactly
+#check mssm_crossing_scales_agree
+#check sm_crossing_scales_disagree
 
 end PhysProof
