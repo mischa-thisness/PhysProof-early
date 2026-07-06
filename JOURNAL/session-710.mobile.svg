@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,sans-serif">
+  <style>
+    :root{--bg:#0f1117;--card:#161a23;--text:#e6e9ef;--text2:#9aa4b2;--green:#3fb950;--amber:#d29922;--red:#f85149;--blue:#58a6ff;--line:#2a2f3a}
+    @media (prefers-color-scheme: light){:root{--bg:#fbfcfe;--card:#f2f5f9;--text:#1a1f28;--text2:#5b6672;--green:#1a7f37;--amber:#9a6700;--red:#cf222e;--blue:#1f6feb;--line:#d6dce4}}
+    .t{fill:var(--text)}.t2{fill:var(--text2)}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  </style>
+  <rect width="460" height="820" fill="var(--bg)"/>
+  <rect x="0" y="0" width="460" height="72" fill="var(--card)"/>
+  <text x="24" y="34" class="t" font-size="20" font-weight="700">Session 710</text>
+  <text x="24" y="58" class="t2" font-size="14">validation pass 25 · 15 / 16 locks · build 8628</text>
+
+  <!-- BKT jump curve -->
+  <g transform="translate(24,108)">
+    <text x="0" y="0" class="t2" font-size="14">Nelson–Kosterlitz universal jump (1977)</text>
+    <line x1="14" y1="180" x2="300" y2="180" stroke="var(--line)" stroke-width="1.8"/>
+    <line x1="14" y1="24" x2="14" y2="180" stroke="var(--line)" stroke-width="1.8"/>
+    <text x="4" y="20" class="t2" font-size="13">ρₛ</text>
+    <path d="M24 46 C 90 52, 170 64, 210 92" fill="none" stroke="var(--blue)" stroke-width="3"/>
+    <line x1="210" y1="92" x2="210" y2="180" stroke="var(--blue)" stroke-width="3"/>
+    <circle cx="210" cy="92" r="4" fill="var(--blue)"/>
+    <text x="210" y="200" class="t2" font-size="13" text-anchor="middle">T_BKT</text>
+    <text x="228" y="140" class="t2 mono" font-size="12">jump = 8π k_B(m/h)²·T</text>
+  </g>
+
+  <!-- derived constant + flip -->
+  <g transform="translate(24,344)">
+    <rect x="0" y="0" width="412" height="220" rx="10" fill="var(--card)"/>
+    <text x="18" y="30" class="t2" font-size="13">derived, SI-exact k_B,h + ⁴He mass:</text>
+    <text x="18" y="58" class="t mono" font-size="15">8π k_B(m₄/h)² = 3.4913×10⁻⁸</text>
+    <line x1="30" y1="112" x2="382" y2="112" stroke="var(--line)" stroke-width="1.8"/>
+    <rect x="220" y="98" width="86" height="28" rx="4" fill="none" stroke="var(--green)" stroke-width="2.4"/>
+    <circle cx="258" cy="112" r="5" fill="var(--green)"/>
+    <text x="258" y="90" class="t2" font-size="12" text-anchor="middle">atom ✓</text>
+    <circle cx="96" cy="112" r="5" fill="none" stroke="var(--red)" stroke-width="2.4"/>
+    <line x1="92" y1="108" x2="100" y2="116" stroke="var(--red)" stroke-width="2"/>
+    <line x1="100" y1="108" x2="92" y2="116" stroke="var(--red)" stroke-width="2"/>
+    <text x="96" y="90" class="t2" font-size="12" text-anchor="middle">nucleus ✗</text>
+    <text x="18" y="164" class="t2" font-size="13">band [3.4912, 3.4914] — tightened so the</text>
+    <text x="18" y="184" class="t2" font-size="13">α-particle nucleus mass falls below it.</text>
+    <text x="18" y="204" class="t2" font-size="13">Flip-verified: the confusion is caught.</text>
+  </g>
+
+  <!-- tally -->
+  <g transform="translate(24,592)">
+    <text x="0" y="24" class="t" font-size="16" font-weight="700">15 landed · 1 deferred</text>
+    <text x="0" y="52" class="t2" font-size="13">GW250114 · Josephson · m87 · BBN·2</text>
+    <text x="0" y="74" class="t2" font-size="13">London · Kerr 2√27 · Casimir · Landauer</text>
+    <text x="0" y="96" class="t2" font-size="13">HubbleShoes · Awareness A2+A3</text>
+    <text x="0" y="118" class="t2" font-size="13">GW170817 chirp · Moore-Read e/4 · NK</text>
+    <text x="0" y="150" class="t2" font-size="13" font-style="italic">The reconcile fleet corrected 4 things —</text>
+    <text x="0" y="170" class="t2" font-size="13" font-style="italic">including my own m87 mislabel.</text>
+    <text x="0" y="200" class="amber" fill="var(--amber)" font-size="13">deferred → pass 26: de Sitter T=H/2π</text>
+  </g>
+  <text x="24" y="806" class="t2" font-size="11">Every lock has a flip-test; no claim the kernel hasn't checked.</text>
+</svg>

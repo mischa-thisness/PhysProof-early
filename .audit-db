@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-06T10:11:04.575841",
+  "generated": "2026-07-06T16:35:10.014854",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 317,
+    "files_audited": 318,
     "files_with_findings": 8,
-    "files_clean": 309,
+    "files_clean": 310,
     "integrity_avg": 95
   },
   "findings": [
@@ -1968,6 +1968,15 @@
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
       "id": "buzek_hillery_cloner",
       "label": "Bu\u017eek-Hillery Universal Cloner \u2014 5/6 Achieved",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "id": "cloning_optimality_substrate",
+      "label": "Cloning Optimality \u2014 Symmetric-Subspace Substrate",
       "phase": 10,
       "integrity": 100,
       "findings": 0,

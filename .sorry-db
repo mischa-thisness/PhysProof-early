@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-06T16:16:03.868610",
+  "generated": "2026-07-06T17:17:25.923351",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -50068,7 +50068,7 @@
     },
     {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
-      "body": "/- @experiment\n- name: m87_shadow_diameter\n  display_name: \"M87* shadow diameter (EHT 2019)\"\n  lean_def: m87_shadow_diameter\n  value: 42\n  uncertainty: 3\n  unit: \"\u03bcas\"\n  theory_bound: \"[38, 46]\"\n  theory_bound_name: \"GR Kerr shadow prediction\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 875, L1 (2019)\"\n  doi: \"10.3847/2041-8213/ab0ec7\"\n  year: 2019\n  lab: \"EHT\"\n- name: m87_bh_mass\n  display_name: \"M87* black hole mass (EHT 2019)\"\n  lean_def: m87_bh_mass\n  value: 6.5\n  uncertainty: 0.7\n  unit: \"10^9 M_sun\"\n  theory_bound: \"[4, 10]\"\n  theory_bound_name: \"Stellar dynamics + gas dynamics\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 875, L1 (2019)\"\n  doi: \"10.3847/2041-8213/ab0ec7\"\n  year: 2019\n  lab: \"EHT\"\n- name: sgra_shadow_diameter\n  display_name: \"Sgr A* shadow diameter (EHT 2022)\"\n  lean_def: sgra_shadow_diameter\n  value: 51.8\n  uncertainty: 2.3\n  unit: \"\u03bcas\"\n  theory_bound: \"[47, 56]\"\n  theory_bound_name: \"GR Kerr shadow prediction\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 930, L12 (2022)\"\n  doi: \"10.3847/2041-8213/ac6674\"\n  year: 2022\n  lab: \"EHT\"",
+      "body": "/- @experiment\n- name: m87_shadow_diameter\n  display_name: \"M87* shadow diameter (EHT 2019)\"\n  lean_def: m87_shadow_diameter\n  value: 42\n  uncertainty: 3\n  unit: \"\u03bcas\"\n  theory_bound: \"[38, 46]\"\n  theory_bound_name: \"GR Kerr shadow prediction\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 875, L1 (2019)\"\n  doi: \"10.3847/2041-8213/ab0ec7\"\n  year: 2019\n  lab: \"EHT\"\n- name: m87_bh_mass\n  display_name: \"M87* black hole mass (EHT 2019)\"\n  lean_def: m87_bh_mass\n  value: 6.5\n  uncertainty: 0.7\n  unit: \"10^9 M_sun\"\n  theory_bound: \"[4, 10]\"\n  theory_bound_name: \"Independent mass estimates (asserted bracket)\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 875, L1 (2019)\"\n  doi: \"10.3847/2041-8213/ab0ec7\"\n  year: 2019\n  lab: \"EHT\"\n- name: sgra_shadow_diameter\n  display_name: \"Sgr A* shadow diameter (EHT 2022)\"\n  lean_def: sgra_shadow_diameter\n  value: 51.8\n  uncertainty: 2.3\n  unit: \"\u03bcas\"\n  theory_bound: \"[47, 56]\"\n  theory_bound_name: \"GR Kerr shadow prediction\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 930, L12 (2022)\"\n  doi: \"10.3847/2041-8213/ac6674\"\n  year: 2022\n  lab: \"EHT\"",
       "id": "black_hole_test",
       "label": "Black Hole Shadow Validation",
       "domain": "cosmology_gravity",

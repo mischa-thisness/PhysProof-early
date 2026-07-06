@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-06T16:16:02.105029",
+  "generated": "2026-07-06T17:17:24.110827",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -42177,9 +42177,17 @@
       "signature": "theorem awarenessA2Test_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "fb2a86dba2557751"
     },
+    "PhysProof/Validation/AwarenessTest.lean::awarenessA2Test_consistent_paper_bound": {
+      "file": "PhysProof/Validation/AwarenessTest.lean",
+      "line": 447,
+      "name": "awarenessA2Test_consistent_paper_bound",
+      "kind": "theorem",
+      "signature": "theorem awarenessA2Test_consistent_paper_bound : awareness_A2_temperature.consistentWith (Set.Ioc 0 500)",
+      "hash": "799fcc22c04f1d1b"
+    },
     "PhysProof/Validation/AwarenessTest.lean::awarenessA3Test_consistent": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 427,
+      "line": 454,
       "name": "awarenessA3Test_consistent",
       "kind": "theorem",
       "signature": "theorem awarenessA3Test_consistent : TestablePrediction.isConsistent (alpha",
@@ -42187,15 +42195,23 @@
     },
     "PhysProof/Validation/AwarenessTest.lean::awarenessA4Test_consistent": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 433,
+      "line": 460,
       "name": "awarenessA4Test_consistent",
       "kind": "theorem",
       "signature": "theorem awarenessA4Test_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "3aca835b38490d71"
     },
+    "PhysProof/Validation/AwarenessTest.lean::awareness_A3_band_matches_taxonomy": {
+      "file": "PhysProof/Validation/AwarenessTest.lean",
+      "line": 482,
+      "name": "awareness_A3_band_matches_taxonomy",
+      "kind": "theorem",
+      "signature": "theorem awareness_A3_band_matches_taxonomy : (Set.univ : Set Awareness.ProofKind).ncard = 5 \u2227 TestablePrediction.theoreticalBound (alpha",
+      "hash": "669f2930f107c5e2"
+    },
     "PhysProof/Validation/AwarenessTest.lean::awareness_witness_remains_isAware": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 444,
+      "line": 503,
       "name": "awareness_witness_remains_isAware",
       "kind": "theorem",
       "signature": "theorem awareness_witness_remains_isAware : Awareness.PhysicalAwareSystem.IsAware Awareness.physproofSystem 0.03",
@@ -42203,7 +42219,7 @@
     },
     "PhysProof/Validation/AwarenessTest.lean::awareness_long_chain_all_conditions_at_1sigma": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 511,
+      "line": 572,
       "name": "awareness_long_chain_all_conditions_at_1sigma",
       "kind": "theorem",
       "signature": "theorem awareness_long_chain_all_conditions_at_1sigma : (0 : \u211d) \u2264 (awareness_A1_witness_length.value : \u211d) + (awareness_A1_witness_length.uncertainty : \u211d) \u2227 (0 : \u211d) < (awareness_A2_temperature.value : \u211d) - (awareness_A2_temperature.uncertainty : \u211d) \u2227 (1 : \u211d) \u2264 (awareness_A3_classifier_buckets.value : \u211d) - (awareness_A3_classifier_buckets.uncertainty : \u211d) \u2227 (awareness_A4_error_budget.value : \u211d) + (awareness_A4_error_budget.uncertainty : \u211d) \u2264 10",
@@ -42267,7 +42283,7 @@
     },
     "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::casimirEffectTest_consistent": {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 250,
+      "line": 253,
       "name": "casimirEffectTest_consistent",
       "kind": "theorem",
       "signature": "theorem casimirEffectTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -42275,7 +42291,7 @@
     },
     "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::qheTest_consistent": {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 264,
+      "line": 265,
       "name": "qheTest_consistent",
       "kind": "theorem",
       "signature": "theorem qheTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -42283,7 +42299,7 @@
     },
     "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::qhe_alpha_shares_codata2018_literal": {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 296,
+      "line": 297,
       "name": "qhe_alpha_shares_codata2018_literal",
       "kind": "theorem",
       "signature": "theorem qhe_alpha_shares_codata2018_literal : qhe_alpha_inverse.value = alpha_inverse_codata2018.value \u2227 qhe_alpha_inverse.uncertainty = alpha_inverse_codata2018.uncertainty",
@@ -42291,7 +42307,7 @@
     },
     "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::morel_value_outside_qhe_alpha_band": {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 315,
+      "line": 316,
       "name": "morel_value_outside_qhe_alpha_band",
       "kind": "theorem",
       "signature": "theorem morel_value_outside_qhe_alpha_band : (137035999206 / 1000000000 : \u211d) \u2209 Set.Icc ((qhe_alpha_inverse.value : \u211d) - qhe_alpha_inverse.uncertainty) ((qhe_alpha_inverse.value : \u211d) + qhe_alpha_inverse.uncertainty)",
@@ -42299,7 +42315,7 @@
     },
     "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::casimir_qhe_long_chain_precision_progression": {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 353,
+      "line": 354,
       "name": "casimir_qhe_long_chain_precision_progression",
       "kind": "theorem",
       "signature": "theorem casimir_qhe_long_chain_precision_progression : casimir_force_decca.consistentWith (Set.Icc (99/100 : \u211d) (101/100)) \u2227 (qhe_resistance.value : \u211d) = 1 \u2227 (casimir_force_decca.uncertainty : \u211d) < (casimir_force_lamoreaux.uncertainty : \u211d)",
@@ -42673,6 +42689,14 @@
       "signature": "theorem helium_copper_temperature_scales_disjoint : Disjoint (Set.Icc (217 / 100 : \u211d) (218 / 100)) (Set.Icc (330 : \u211d) 360)",
       "hash": "584606dbed851fe8"
     },
+    "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean::nelson_kosterlitz_jump_constant_derived": {
+      "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+      "line": 641,
+      "name": "nelson_kosterlitz_jump_constant_derived",
+      "kind": "theorem",
+      "signature": "theorem nelson_kosterlitz_jump_constant_derived : (8 * Real.pi * (1380649 / 10 ^ 29 : \u211d) * ((66464731 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2) \u2208 Set.Icc (34912 / 10 ^ 12 : \u211d) (34914 / 10 ^ 12)",
+      "hash": "854ce542eae06c89"
+    },
     "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean::depicciotto_1997_fqhe_quasiparticle_charge_third": {
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
       "line": 223,
@@ -42819,11 +42843,43 @@
     },
     "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean::laughlin_fraction_matches_derived": {
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-      "line": 534,
+      "line": 537,
       "name": "laughlin_fraction_matches_derived",
       "kind": "theorem",
       "signature": "theorem laughlin_fraction_matches_derived : (laughlin_1983_fqhe_fractional_charge_third.value : \u211d) = (Int.floor (1000 * ((1 : \u211d) / 3)) : \u211d) / 1000",
       "hash": "19ff072ab6d1463e"
+    },
+    "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean::pumpedChargeHalfFlux": {
+      "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+      "line": 578,
+      "name": "pumpedChargeHalfFlux",
+      "kind": "def",
+      "signature": "noncomputable def pumpedChargeHalfFlux (\u03bd e h : \u211d) : \u211d := hallConductanceNatural \u03bd e h * (h / (2 * e)) /",
+      "hash": "63f211d090434734"
+    },
+    "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean::mooreRead_half_flux_pumped_charge": {
+      "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+      "line": 585,
+      "name": "mooreRead_half_flux_pumped_charge",
+      "kind": "theorem",
+      "signature": "theorem mooreRead_half_flux_pumped_charge (\u03bd e h : \u211d) (he : e \u2260 0) (hh : h \u2260 0) : pumpedChargeHalfFlux \u03bd e h = \u03bd * e / 2",
+      "hash": "a09c06634f4bc8e1"
+    },
+    "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean::mooreRead_quarter_charge": {
+      "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+      "line": 596,
+      "name": "mooreRead_quarter_charge",
+      "kind": "theorem",
+      "signature": "theorem mooreRead_quarter_charge (e h : \u211d) (he : e \u2260 0) (hh : h \u2260 0) : pumpedChargeHalfFlux (1 / 2) e h / e = 1 / 4",
+      "hash": "037c5dc98e58c317"
+    },
+    "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean::dolev_fraction_matches_derived": {
+      "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+      "line": 606,
+      "name": "dolev_fraction_matches_derived",
+      "kind": "theorem",
+      "signature": "theorem dolev_fraction_matches_derived (e h : \u211d) (he : e \u2260 0) (hh : h \u2260 0) : (dolev_2008_fqhe_quasiparticle_charge_quarter.value : \u211d) = pumpedChargeHalfFlux (1 / 2) e h / e",
+      "hash": "7360bd08fa1ef28f"
     },
     "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean::graphene_rxy_nu2": {
       "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
@@ -43089,9 +43145,17 @@
       "signature": "theorem josephson_constant_matches_derived : josephsonConstantGHzPerVolt \u2208 Set.Icc ((483597847 : \u211d) / 1000) ((483597849 : \u211d) / 1000) \u2227 josephsonConstantGHzPerVolt \u2208 Set.Icc (4835977 / 10 : \u211d) (4835981 / 10) \u2227 (josephson_si_2019.value : \u211d) \u2208 Set.Icc (4835977 / 10 : \u211d) (4835981 / 10)",
       "hash": "7a9f0653a8107e45"
     },
+    "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::josephson_si_literal_encloses_derived": {
+      "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+      "line": 332,
+      "name": "josephson_si_literal_encloses_derived",
+      "kind": "theorem",
+      "signature": "theorem josephson_si_literal_encloses_derived : josephsonConstantGHzPerVolt \u2208 Set.Icc ((josephson_si_2019.value : \u211d) - josephson_si_2019.uncertainty) ((josephson_si_2019.value : \u211d) + josephson_si_2019.uncertainty)",
+      "hash": "4daaf2b4fd4922e7"
+    },
     "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::flux_quantum_matches_h_over_2e": {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 323,
+      "line": 349,
       "name": "flux_quantum_matches_h_over_2e",
       "kind": "theorem",
       "signature": "theorem flux_quantum_matches_h_over_2e : flux_quantum_deaver_fairbank.consistentWith (Set.Icc (204 / 100 : \u211d) (210 / 100))",
@@ -43099,7 +43163,7 @@
     },
     "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::flux_quantum_matches_derived": {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 337,
+      "line": 363,
       "name": "flux_quantum_matches_derived",
       "kind": "theorem",
       "signature": "theorem flux_quantum_matches_derived : fluxQuantumFemtoWeber \u2208 Set.Icc ((206 : \u211d) / 100) ((208 : \u211d) / 100) \u2227 Set.Icc ((206 : \u211d) / 100) ((208 : \u211d) / 100) \u2286 Set.Icc (204 / 100 : \u211d) (210 / 100) \u2227 flux_quantum_deaver_fairbank.consistentWith (Set.Icc (204 / 100 : \u211d) (210 / 100))",
@@ -43107,7 +43171,7 @@
     },
     "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::shapiro_step_confirms_josephson_relation": {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 354,
+      "line": 380,
       "name": "shapiro_step_confirms_josephson_relation",
       "kind": "theorem",
       "signature": "theorem shapiro_step_confirms_josephson_relation : shapiro_step_10ghz.consistentWith (Set.Icc (202 / 10 : \u211d) (212 / 10))",
@@ -43115,7 +43179,7 @@
     },
     "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::shapiro_step_matches_ac_relation": {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 372,
+      "line": 398,
       "name": "shapiro_step_matches_ac_relation",
       "kind": "theorem",
       "signature": "theorem shapiro_step_matches_ac_relation : (\u2200 (\u03c6\u2080 twoEoverHbar V t : \u211d), twoEoverHbar \u2260 0 \u2192 V = deriv (josephsonPhase \u03c6\u2080 twoEoverHbar V) t / twoEoverHbar) \u2227 shapiro_step_10ghz.consistentWith (Set.Icc (202 / 10 : \u211d) (212 / 10))",
@@ -43123,7 +43187,7 @@
     },
     "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::shapiro_step_matches_derived": {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 392,
+      "line": 418,
       "name": "shapiro_step_matches_derived",
       "kind": "theorem",
       "signature": "theorem shapiro_step_matches_derived : shapiroStepMicroVolt \u2208 Set.Icc ((206 : \u211d) / 10) ((208 : \u211d) / 10) \u2227 Set.Icc ((206 : \u211d) / 10) ((208 : \u211d) / 10) \u2286 Set.Icc (202 / 10 : \u211d) (212 / 10) \u2227 shapiro_step_10ghz.consistentWith (Set.Icc (202 / 10 : \u211d) (212 / 10))",
@@ -43131,7 +43195,7 @@
     },
     "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::josephson_excludes_zero": {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 409,
+      "line": 435,
       "name": "josephson_excludes_zero",
       "kind": "theorem",
       "signature": "theorem josephson_excludes_zero : \u00ac (josephson_cgpm_1988.consistentWith (Set.Icc (0 : \u211d) 0))",
@@ -43139,7 +43203,7 @@
     },
     "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::zero_tunneling_falsified": {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 420,
+      "line": 446,
       "name": "zero_tunneling_falsified",
       "kind": "theorem",
       "signature": "theorem zero_tunneling_falsified (T : Prop) (hT : T \u2192 josephson_cgpm_1988.consistentWith (Set.Icc (0 : \u211d) 0)) : \u00ac T",
@@ -43147,7 +43211,7 @@
     },
     "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::josephson_cgpm_disjoint_from_classical": {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 430,
+      "line": 456,
       "name": "josephson_cgpm_disjoint_from_classical",
       "kind": "theorem",
       "signature": "theorem josephson_cgpm_disjoint_from_classical : \u00ac (josephson_cgpm_1988.consistentWith (Set.Icc (0 : \u211d) 1))",
@@ -43155,7 +43219,7 @@
     },
     "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::josephsonCgpmTest_consistent": {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 450,
+      "line": 476,
       "name": "josephsonCgpmTest_consistent",
       "kind": "theorem",
       "signature": "theorem josephsonCgpmTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -43163,7 +43227,7 @@
     },
     "PhysProof/Validation/CondensedMatter/JosephsonTest.lean::josephson_long_chain_metrology_quantization_falsifier": {
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 496,
+      "line": 523,
       "name": "josephson_long_chain_metrology_quantization_falsifier",
       "kind": "theorem",
       "signature": "theorem josephson_long_chain_metrology_quantization_falsifier : (josephson_si_2019.value : \u211d) \u2208 Set.Icc (4835977 / 10 : \u211d) (4835981 / 10) \u2227 flux_quantum_deaver_fairbank.consistentWith (Set.Icc (204 / 100 : \u211d) (210 / 100)) \u2227 shapiro_step_10ghz.consistentWith (Set.Icc (202 / 10 : \u211d) (212 / 10)) \u2227 \u00ac josephson_cgpm_1988.consistentWith (Set.Icc (0 : \u211d) 0)",
@@ -43225,9 +43289,17 @@
       "signature": "theorem bcs_gap_ratio_matches_derived : bcsGapRatio \u2208 Set.Icc ((3 : \u211d)) ((252 : \u211d) / 65) \u2227 Set.Icc (350 / 100 : \u211d) (356 / 100) \u2286 Set.Icc ((3 : \u211d)) ((252 : \u211d) / 65) \u2227 (bcs_gap_ratio.value : \u211d) \u2208 Set.Icc ((3 : \u211d)) ((252 : \u211d) / 65)",
       "hash": "96f66fe7d66859ca"
     },
+    "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::london_penetration_al_consistent": {
+      "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+      "line": 287,
+      "name": "london_penetration_al_consistent",
+      "kind": "theorem",
+      "signature": "theorem london_penetration_al_consistent : london_penetration_al.consistentWith (Set.Icc (30 : \u211d) 70)",
+      "hash": "7c8a9cb5c07684eb"
+    },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::nb_is_conventional": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 282,
+      "line": 298,
       "name": "nb_is_conventional",
       "kind": "theorem",
       "signature": "theorem nb_is_conventional : nb_critical_temp.consistentWith (Set.Icc (9 : \u211d) 10)",
@@ -43235,7 +43307,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::ybco_above_nitrogen": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 292,
+      "line": 308,
       "name": "ybco_above_nitrogen",
       "kind": "theorem",
       "signature": "theorem ybco_above_nitrogen : (ybco_critical_temp.value : \u211d) - ybco_critical_temp.uncertainty > 77",
@@ -43243,7 +43315,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::ybco_exceeds_bcs_limit_violates": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 305,
+      "line": 321,
       "name": "ybco_exceeds_bcs_limit_violates",
       "kind": "theorem",
       "signature": "theorem ybco_exceeds_bcs_limit_violates : \u00ac (ybco_critical_temp.consistentWith (Set.Icc (0 : \u211d) 40))",
@@ -43251,7 +43323,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::ybco_exceeds_bcs_limit_falsified": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 314,
+      "line": 330,
       "name": "ybco_exceeds_bcs_limit_falsified",
       "kind": "theorem",
       "signature": "theorem ybco_exceeds_bcs_limit_falsified (T : Prop) (hT : T \u2192 ybco_critical_temp.consistentWith (Set.Icc (0 : \u211d) 40)) : \u00ac T",
@@ -43259,7 +43331,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::high_tc_low_tc_disjoint": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 325,
+      "line": 341,
       "name": "high_tc_low_tc_disjoint",
       "kind": "theorem",
       "signature": "theorem high_tc_low_tc_disjoint : nb_critical_temp.disjointFrom ybco_critical_temp := Measurement.disjointFrom_of_upper_lt_lower nb_critical_temp ybco_critical_temp (by simp [nb_critical_temp, ybco_critical_temp]; norm_num) /-! ## TestablePrediction instance -/ /",
@@ -43267,7 +43339,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::bcsGapRatioTest_consistent": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 341,
+      "line": 357,
       "name": "bcsGapRatioTest_consistent",
       "kind": "theorem",
       "signature": "theorem bcsGapRatioTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -43275,7 +43347,7 @@
     },
     "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean::superconductor_long_chain_bcs_vs_cuprate": {
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 383,
+      "line": 399,
       "name": "superconductor_long_chain_bcs_vs_cuprate",
       "kind": "theorem",
       "signature": "theorem superconductor_long_chain_bcs_vs_cuprate : bcs_gap_ratio.consistentWith (Set.Icc (350/100 : \u211d) (356/100)) \u2227 nb_critical_temp.consistentWith (Set.Icc (9 : \u211d) 10) \u2227 (ybco_critical_temp.value : \u211d) - (ybco_critical_temp.uncertainty : \u211d) > 77 \u2227 nb_critical_temp.disjointFrom ybco_critical_temp \u2227 \u00ac ybco_critical_temp.consistentWith (Set.Icc (0 : \u211d) 40)",
@@ -43393,9 +43465,17 @@
       "signature": "def bbn_helium4_observed : Measurement where experimentName",
       "hash": "55c9998653637132"
     },
+    "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean::bbn_helium4_predicted": {
+      "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+      "line": 261,
+      "name": "bbn_helium4_predicted",
+      "kind": "def",
+      "signature": "def bbn_helium4_predicted : Measurement where experimentName",
+      "hash": "44a26a98860e02e9"
+    },
     "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean::bbn_lithium7_observed": {
       "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
-      "line": 257,
+      "line": 273,
       "name": "bbn_lithium7_observed",
       "kind": "def",
       "signature": "def bbn_lithium7_observed : Measurement where experimentName",
@@ -43403,7 +43483,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean::bbn_lithium7_predicted": {
       "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
-      "line": 271,
+      "line": 287,
       "name": "bbn_lithium7_predicted",
       "kind": "def",
       "signature": "def bbn_lithium7_predicted : Measurement where experimentName",
@@ -43411,7 +43491,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean::bbn_deuterium_observed_positive": {
       "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
-      "line": 284,
+      "line": 300,
       "name": "bbn_deuterium_observed_positive",
       "kind": "theorem",
       "signature": "theorem bbn_deuterium_observed_positive : (0 : \u211d) < (bbn_deuterium_observed.value : \u211d)",
@@ -43419,7 +43499,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean::bbn_baryon_density_positive": {
       "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
-      "line": 289,
+      "line": 305,
       "name": "bbn_baryon_density_positive",
       "kind": "theorem",
       "signature": "theorem bbn_baryon_density_positive : (0 : \u211d) < (bbn_baryon_density.value : \u211d)",
@@ -43427,15 +43507,23 @@
     },
     "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean::bbn_deuterium_within_2sigma": {
       "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
-      "line": 304,
+      "line": 320,
       "name": "bbn_deuterium_within_2sigma",
       "kind": "theorem",
       "signature": "theorem bbn_deuterium_within_2sigma : ((bbn_deuterium_observed.value : \u211d) - (bbn_deuterium_predicted.value : \u211d)) ^ 2 \u2264 4 * (((bbn_deuterium_observed.uncertainty : \u211d)) ^ 2 + ((bbn_deuterium_predicted.uncertainty : \u211d)) ^ 2)",
       "hash": "a3ea3c805ccfae1f"
     },
+    "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean::bbn_deuterium_1sigma_disjoint": {
+      "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+      "line": 340,
+      "name": "bbn_deuterium_1sigma_disjoint",
+      "kind": "theorem",
+      "signature": "theorem bbn_deuterium_1sigma_disjoint : bbn_deuterium_predicted.disjointFrom bbn_deuterium_observed",
+      "hash": "bc312ee4ccc19140"
+    },
     "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean::bbnDeuteriumTest_consistent": {
       "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
-      "line": 321,
+      "line": 356,
       "name": "bbnDeuteriumTest_consistent",
       "kind": "theorem",
       "signature": "theorem bbnDeuteriumTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -43443,15 +43531,23 @@
     },
     "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean::bbnHelium4Test_consistent": {
       "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
-      "line": 341,
+      "line": 376,
       "name": "bbnHelium4Test_consistent",
       "kind": "theorem",
       "signature": "theorem bbnHelium4Test_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "7c6ba45bcff9732c"
     },
+    "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean::bbn_helium4_within_2sigma": {
+      "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+      "line": 395,
+      "name": "bbn_helium4_within_2sigma",
+      "kind": "theorem",
+      "signature": "theorem bbn_helium4_within_2sigma : ((bbn_helium4_observed.value : \u211d) - (bbn_helium4_predicted.value : \u211d)) ^ 2 \u2264 4 * (((bbn_helium4_observed.uncertainty : \u211d)) ^ 2 + ((bbn_helium4_predicted.uncertainty : \u211d)) ^ 2)",
+      "hash": "384195ce2e596a89"
+    },
     "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean::bbn_lithium7_disjoint": {
       "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
-      "line": 353,
+      "line": 406,
       "name": "bbn_lithium7_disjoint",
       "kind": "theorem",
       "signature": "theorem bbn_lithium7_disjoint : bbn_lithium7_observed.disjointFrom bbn_lithium7_predicted",
@@ -43459,7 +43555,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean::bbn_lithium_no_common_value": {
       "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
-      "line": 360,
+      "line": 413,
       "name": "bbn_lithium_no_common_value",
       "kind": "theorem",
       "signature": "theorem bbn_lithium_no_common_value : \u00ac\u2203 x : \u211d, x \u2208 bbn_lithium7_observed.interval \u2227 x \u2208 bbn_lithium7_predicted.interval",
@@ -43467,7 +43563,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean::bbn_low_deuterium_falsified": {
       "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
-      "line": 371,
+      "line": 424,
       "name": "bbn_low_deuterium_falsified",
       "kind": "theorem",
       "signature": "theorem bbn_low_deuterium_falsified (T : Prop) (hT : T \u2192 bbn_deuterium_observed.consistentWith (Set.Icc 1 (3 / 2))) : \u00ac T",
@@ -43475,7 +43571,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean::bbn_deuterium_generic_falsify": {
       "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
-      "line": 381,
+      "line": 434,
       "name": "bbn_deuterium_generic_falsify",
       "kind": "theorem",
       "signature": "theorem bbn_deuterium_generic_falsify (T : Prop) (hT : T \u2192 bbn_deuterium_observed.consistentWith (Set.Icc 1 (3 / 2))) : \u00ac T",
@@ -43483,7 +43579,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean::bbn_long_chain_concordance_and_lithium_problem": {
       "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
-      "line": 418,
+      "line": 471,
       "name": "bbn_long_chain_concordance_and_lithium_problem",
       "kind": "theorem",
       "signature": "theorem bbn_long_chain_concordance_and_lithium_problem : ((bbn_deuterium_observed.value : \u211d) - (bbn_deuterium_predicted.value : \u211d)) ^ 2 \u2264 4 * (((bbn_deuterium_observed.uncertainty : \u211d)) ^ 2 + ((bbn_deuterium_predicted.uncertainty : \u211d)) ^ 2) \u2227 (22 / 10 : \u211d) \u2264 (bbn_deuterium_observed.value : \u211d) - bbn_deuterium_observed.uncertainty \u2227 (24 / 100 : \u211d) \u2264 (bbn_helium4_observed.value : \u211d) - bbn_helium4_observed.uncertainty \u2227 (bbn_lithium7_observed.value : \u211d) + bbn_lithium7_observed.uncertainty < (bbn_lit",
@@ -43641,6 +43737,14 @@
       "signature": "theorem eht_shadow_shared_literal_co_lock : m87_shadow_diameter.value = eht_m87_2019_ring_diameter_uas.value \u2227 m87_shadow_diameter.uncertainty = eht_m87_2019_ring_diameter_uas.uncertainty \u2227 sgra_shadow_diameter.value = eht_sgr_a_2022_ring_diameter_uas.value \u2227 sgra_shadow_diameter.uncertainty = eht_sgr_a_2022_ring_diameter_uas.uncertainty",
       "hash": "a5cb06e44140d8ba"
     },
+    "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean::kerr_diameter_coefficient_not_in_radius_band": {
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+      "line": 581,
+      "name": "kerr_diameter_coefficient_not_in_radius_band",
+      "kind": "theorem",
+      "signature": "theorem kerr_diameter_coefficient_not_in_radius_band : 2 * Real.sqrt 27 \u2209 Set.Icc (518 / 100 : \u211d) (521 / 100) \u2227 2 * Real.sqrt 27 \u2208 Set.Icc (1038 / 100 : \u211d) (1040 / 100)",
+      "hash": "b5e7af7f518d966e"
+    },
     "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean::m87_shadow_diameter": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
       "line": 154,
@@ -43689,9 +43793,17 @@
       "signature": "theorem m87_shadow_consistent_with_gr : m87_shadow_diameter.consistentWith (Set.Icc (38 : \u211d) 46)",
       "hash": "88692fec55826b39"
     },
+    "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean::m87_bh_mass_consistent_with_estimate_bracket": {
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+      "line": 237,
+      "name": "m87_bh_mass_consistent_with_estimate_bracket",
+      "kind": "theorem",
+      "signature": "theorem m87_bh_mass_consistent_with_estimate_bracket : m87_bh_mass.consistentWith (Set.Icc (4 : \u211d) 10)",
+      "hash": "85c22f28fd72fa64"
+    },
     "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean::sgra_shadow_consistent_with_gr": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
-      "line": 222,
+      "line": 248,
       "name": "sgra_shadow_consistent_with_gr",
       "kind": "theorem",
       "signature": "theorem sgra_shadow_consistent_with_gr : sgra_shadow_diameter.consistentWith (Set.Icc (47 : \u211d) 56)",
@@ -43699,7 +43811,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean::m87_sgra_independent": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
-      "line": 232,
+      "line": 258,
       "name": "m87_sgra_independent",
       "kind": "theorem",
       "signature": "theorem m87_sgra_independent : m87_shadow_diameter.consistentWith (Set.Icc (38 : \u211d) 56) \u2227 sgra_shadow_diameter.consistentWith (Set.Icc (38 : \u211d) 56)",
@@ -43707,7 +43819,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean::modified_gravity_no_shadow_violates": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
-      "line": 252,
+      "line": 278,
       "name": "modified_gravity_no_shadow_violates",
       "kind": "theorem",
       "signature": "theorem modified_gravity_no_shadow_violates : \u00ac (m87_shadow_diameter.consistentWith (Set.Icc (0 : \u211d) 10))",
@@ -43715,7 +43827,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean::modified_gravity_no_shadow_falsified": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
-      "line": 261,
+      "line": 287,
       "name": "modified_gravity_no_shadow_falsified",
       "kind": "theorem",
       "signature": "theorem modified_gravity_no_shadow_falsified (T : Prop) (hT : T \u2192 m87_shadow_diameter.consistentWith (Set.Icc (0 : \u211d) 10)) : \u00ac T",
@@ -43723,7 +43835,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean::m87ShadowTest_consistent": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
-      "line": 277,
+      "line": 303,
       "name": "m87ShadowTest_consistent",
       "kind": "theorem",
       "signature": "theorem m87ShadowTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -43731,7 +43843,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean::bh_shadow_long_chain_mass_independent_gr_validation": {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
-      "line": 336,
+      "line": 363,
       "name": "bh_shadow_long_chain_mass_independent_gr_validation",
       "kind": "theorem",
       "signature": "theorem bh_shadow_long_chain_mass_independent_gr_validation : (0 : \u211d) < (m87_bh_mass.value : \u211d) - (m87_bh_mass.uncertainty : \u211d) \u2227 (38 : \u211d) < (m87_shadow_diameter.value : \u211d) - (m87_shadow_diameter.uncertainty : \u211d) \u2227 (m87_shadow_diameter.value : \u211d) + (m87_shadow_diameter.uncertainty : \u211d) < (56 : \u211d) \u2227 (38 : \u211d) < (sgra_shadow_diameter.value : \u211d) - (sgra_shadow_diameter.uncertainty : \u211d) \u2227 (sgra_shadow_diameter.value : \u211d) + (sgra_shadow_diameter.uncertainty : \u211d) < (56 : \u211d)",
@@ -43857,9 +43969,17 @@
       "signature": "theorem darkEnergyTest_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "2756fac87a0fa22b"
     },
+    "PhysProof/Validation/CosmologyGravity/CMBTest.lean::hubbleShoesTest_consistent": {
+      "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+      "line": 374,
+      "name": "hubbleShoesTest_consistent",
+      "kind": "theorem",
+      "signature": "theorem hubbleShoesTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "14b8a83ab66f344f"
+    },
     "PhysProof/Validation/CosmologyGravity/CMBTest.lean::cmb_long_chain_hubble_tension_with_dark_energy_anchor": {
       "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
-      "line": 409,
+      "line": 441,
       "name": "cmb_long_chain_hubble_tension_with_dark_energy_anchor",
       "kind": "theorem",
       "signature": "theorem cmb_long_chain_hubble_tension_with_dark_energy_anchor : (hubble_shoes.value : \u211d) - (hubble_shoes.uncertainty : \u211d) - ((hubble_planck.value : \u211d) + (hubble_planck.uncertainty : \u211d)) \u2265 4 \u2227 (dark_energy_density.value : \u211d) - (dark_energy_density.uncertainty : \u211d) > (1 / 2 : \u211d) \u2227 (cmb_temperature.value : \u211d) - (cmb_temperature.uncertainty : \u211d) > 0",
@@ -44032,6 +44152,14 @@
       "kind": "theorem",
       "signature": "theorem classical_and_pta_long_chain_cross_era_bundle : TestablePrediction.isConsistent (alpha",
       "hash": "c80b9b1b4738b78b"
+    },
+    "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean::gw170817_chirp_mass_envelope_derived": {
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "line": 465,
+      "name": "gw170817_chirp_mass_envelope_derived",
+      "kind": "theorem",
+      "signature": "theorem gw170817_chirp_mass_envelope_derived (m1 m2 : \u211d) (h1lo : 117 / 100 \u2264 m1) (h1hi : m1 \u2264 216 / 100) (h2lo : 117 / 100 \u2264 m2) (h2hi : m2 \u2264 216 / 100) : 1 \u2264 (m1 * m2) ^ 3 / (m1 + m2) \u2227 (m1 * m2) ^ 3 / (m1 + m2) \u2264 32",
+      "hash": "dddf497d4f6bf876"
     },
     "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean::de_sitter_entropy_log10": {
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
@@ -44273,9 +44401,17 @@
       "signature": "theorem gw150914_mass_positive : (0 : \u211d) < (gw150914_final_mass.value : \u211d) - gw150914_final_mass.uncertainty",
       "hash": "41b360d702bed316"
     },
+    "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean::gw250114_area_increase_1sigma": {
+      "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+      "line": 365,
+      "name": "gw250114_area_increase_1sigma",
+      "kind": "theorem",
+      "signature": "theorem gw250114_area_increase_1sigma : (gw250114_initial_total_area.value : \u211d) + gw250114_initial_total_area.uncertainty < (gw250114_final_area.value : \u211d) - gw250114_final_area.uncertainty",
+      "hash": "0417abf46b38b684"
+    },
     "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean::gravitySpeedTest_consistent": {
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 358,
+      "line": 380,
       "name": "gravitySpeedTest_consistent",
       "kind": "theorem",
       "signature": "theorem gravitySpeedTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -44283,7 +44419,7 @@
     },
     "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean::gw150914_long_chain_mass_energy_conservation_1sigma": {
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 426,
+      "line": 449,
       "name": "gw150914_long_chain_mass_energy_conservation_1sigma",
       "kind": "theorem",
       "signature": "theorem gw150914_long_chain_mass_energy_conservation_1sigma : ((gw150914_primary_initial_mass.value : \u211d) - (gw150914_primary_initial_mass.uncertainty : \u211d)) + ((gw150914_secondary_initial_mass.value : \u211d) - (gw150914_secondary_initial_mass.uncertainty : \u211d)) \u2264 ((gw150914_final_mass.value : \u211d) + (gw150914_final_mass.uncertainty : \u211d)) + ((gw150914_energy_radiated.value : \u211d) + (gw150914_energy_radiated.uncertainty : \u211d)) \u2227 ((gw150914_final_mass.value : \u211d) - (gw150914_final_mass.uncertainty : \u211d)) + ((gw",
@@ -45352,6 +45488,14 @@
       "kind": "theorem",
       "signature": "theorem landauer_band_lower_edge_matches_derived : (93 / 100 : \u211d) = 1 - (landauer_erasure_berut.uncertainty : \u211d) \u2227 (landauer_erasure_jun.uncertainty : \u211d) \u2264 (landauer_erasure_berut.uncertainty : \u211d)",
       "hash": "ccb252e6575a7777"
+    },
+    "PhysProof/Validation/LandauerTest.lean::landauer_instance_bound_matches_rule": {
+      "file": "PhysProof/Validation/LandauerTest.lean",
+      "line": 432,
+      "name": "landauer_instance_bound_matches_rule",
+      "kind": "theorem",
+      "signature": "theorem landauer_instance_bound_matches_rule : TestablePrediction.theoreticalBound (alpha",
+      "hash": "1c86d75d7952b9b0"
     },
     "PhysProof/Validation/Measurement.lean::Measurement": {
       "file": "PhysProof/Validation/Measurement.lean",

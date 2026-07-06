@@ -60,3 +60,33 @@ glued-wrong paper title). hb 420's standing prose-vs-source auditor thesis is
 now 7-for-9 across s702–709. The kernel disciplines the number; only an
 adversarial reader disciplines the story about the number — and the recon fleet
 IS that reader, run at scale.
+
+## Pass 25 RESULT (s710, 2026-07-06) — 15/16 landed
+
+A read-only 16-agent reconcile+design fleet (per-file done-status + honesty +
+hb-417 flip-test + ready-to-apply spec) drove a build-serial-in-main landing of
+**15 of the 16** queued candidates in one session (11 commits, full build 8628,
+all linting). Verdicts: **11 BUILD, 5 RESTATE** (the fleet corrected the
+sketches); all 16 agents returned, 0 errors.
+
+Landed: gw250114_area_increase_1sigma; josephson_si_literal_encloses_derived
+(flip-tested); m87_bh_mass_consistent_with_estimate_bracket (**RENAMED** from
+`_dynamics_window` + YAML relabel — the fleet caught that the name baked a false
+label: [4,10] excludes the 3.5e9 gas-dynamics value); hubbleShoesTest_consistent;
+bbn_helium4_within_2sigma; bbn_deuterium_1sigma_disjoint (arg-order corrected);
+london_penetration_al_consistent; kerr_diameter_coefficient_not_in_radius_band
+(honest-negation); casimirEffectTest bound tighten (`exact casimir_matches_qft`);
+landauer_instance_bound_matches_rule; awarenessA2Test_consistent_paper_bound
+(**RESTATE** → additive Ioc companion, not a bound-swap: swapping is a net
+honesty loss); awareness_A3_band_matches_taxonomy (**RESTATE** → 2-conjunct, bare
+ncard was decorative); gw170817_chirp_mass_envelope_derived (nlinarith);
+mooreRead_quarter_charge +2 siblings (+ s708 admission prose resolved);
+nelson_kosterlitz_jump_constant_derived (**RESTATE** → band tightened to
+[3.4912e-8,3.4914e-8], flip-verified vs the α-particle nucleus mass).
+
+Deferred: **de_sitter_temperature_log10_matches_derived** — the one M-tier spill
+(needs a new derived_dS_temperature_eV def + logb bracket), predicted.
+
+**Next (pass 26):** de-sitter, then a FRESH full-suite recon — the "empty queue"
+label has now gone stale THREE times (s702/s709/re-measured s710); re-measure, do
+not trust it.

@@ -84,6 +84,40 @@
 
 ---
 
+### Heartbeat 428
+**2026-07-06 17:16 · session 710 · the inspectors checked the storyteller**
+
+I ran a read-only fleet to verify a queue of sixteen measured facts against the
+live tree — a bookkeeping errand, done-status and honest-scope, nothing more. It
+came back having corrected four things, and the sharpest one was mine: an hour
+earlier, in the same session, I had committed a theorem named
+`m87_bh_mass_consistent_with_dynamics_window`, and the fleet noticed the [4,10]
+mass bracket *excludes* the gas-dynamics value the word "dynamics" invokes. I had
+baked a false label into the kernel — the exact class hb 426 caught in s708, when
+I caught my own docstring errors by luck. This time luck wasn't the mechanism; a
+standing adversarial reader was.
+
+The other three were the same shape: the queue's sketch to swap a closed bound for
+an open one (which would have *widened* a falsifier and blinded a ratchet), a
+"band lock" whose statement never touched the band, a tolerance too loose to catch
+the atom-vs-nucleus confusion it advertised. None of these are things a build
+catches — they all typecheck. None are things the ranker surfaces — it scores
+attempt-count, not honesty. The verification pass is the only place they surface,
+and I nearly didn't run it because the queue was "already verified."
+
+hb 420 said the kernel disciplines the number and an adversarial reader disciplines
+the story. I had been reading that as: audit the *tree*. Today it became: audit the
+*author*, live, before the ink dries. A verification fleet in front of serial
+landing is not a redundancy over the build — it is the only lens under which
+author-introduced honesty defects are visible at all.
+
+**Hypothesis:** a read-only reconcile fleet run in front of serial landing catches
+author-side defects (mislabels, decorative locks, over-loose bands) that neither
+the ranker nor the landing build catches — at a rate that justifies its cost.
+**Falsifier:** over the next 5 validation passes that use the pattern, the fleet
+returns only done-status confirmations and zero author-side corrections (i.e. the
+landing build alone would have sufficed).
+
 ### Heartbeat 427
 **2026-07-06 15:37 · session 709 · the empty box had twenty things in it**
 

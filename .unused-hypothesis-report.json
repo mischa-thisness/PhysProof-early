@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-06T22:16:35.384889+00:00",
+  "generated": "2026-07-06T23:17:58.675436+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -234,6 +234,20 @@
       "proof_preview": "by   have hbf : bfSplitR d1 d2 = [.loop (bfRight d1 ++ [.increment] ++       bfRight (d2 - d1) ++ [.increment] ++ bfLeft d2 ++ [.decrement])] := by     simp [bf"
     },
     {
+      "name": "gw170817_chirp_mass_envelope_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "line": 465,
+      "unused": [
+        "h1lo",
+        "h1hi",
+        "h2lo",
+        "h2hi"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "proof_preview": "by   have hm1 : (0 : \u211d) < m1 := by linarith   have hm2 : (0 : \u211d) < m2 := by linarith   have hsum : (0 : \u211d) < m1 + m2 := by linarith   have hlow : m1 + m2 \u2264 (m1 "
+    },
+    {
       "name": "born_rule_from_envariance",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
       "line": 1019,
@@ -403,6 +417,18 @@
       "total_hypotheses": 5,
       "confidence": "low",
       "proof_preview": "by   unfold pumpedCharge hallConductanceNatural   field_simp"
+    },
+    {
+      "name": "mooreRead_half_flux_pumped_charge",
+      "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+      "line": 585,
+      "unused": [
+        "he",
+        "hh"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "proof_preview": "by   unfold pumpedChargeHalfFlux hallConductanceNatural   field_simp <;> ring"
     },
     {
       "name": "neural_certified_gap_detection",
@@ -1424,10 +1450,10 @@
     }
   ],
   "stats": {
-    "total_findings": 126,
-    "findings_with_3plus": 7,
+    "total_findings": 128,
+    "findings_with_3plus": 8,
     "high_confidence": 19,
-    "low_confidence": 107,
+    "low_confidence": 109,
     "high_confidence_3plus": 3
   }
 }

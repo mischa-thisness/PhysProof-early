@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-06T16:16:42-06:00 -->
+<!-- Last updated: 2026-07-06T17:18:04-06:00 -->
 
 ## Current Project State
 
@@ -349,15 +349,7 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       709 sessions
+       710 sessions
 
 ### Next Priority
-- **Pass 25 from the banked queue** (verify done-status against the tree first).
-  Top: `gw250114_area_increase_1sigma` (90), `josephson_si_literal_encloses_derived`
-  (88), the untheoremed `m87_bh_mass` YAML row (88), `hubbleShoesTest` missing
-  instance (88), BBN He-4 encode + 2σ (86), Nelson-Kosterlitz jump (85 —
-  **tighten the band** per the verifier's defeat vector), de Sitter T=H/2π (82),
-  Moore-Read e/4 (70).
-- **OR continue the cloning-optimality build** — the CPTP/Choi layer, the
-  optimality theorem's prerequisite.
-- …(truncated — see latest journal)
+(check latest journal)

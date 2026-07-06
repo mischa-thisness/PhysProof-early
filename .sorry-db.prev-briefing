@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-06T10:11:03.260110",
+  "generated": "2026-07-06T16:35:08.720280",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -24453,9 +24453,9 @@
         "jacobson_derivation",
         "pregeometry_target"
       ],
-      "attempts": 6,
-      "last_attempt": "2026-06-18T20:24:26.824585",
-      "last_attempt_notes": "[fail] brute:tactic-sweep-blocked-by-sorrydb-data-bug: Never-give-up gate demanded a genuine attempt. Ran brute-prove.py on it; the engine crashed (IsADirectoryError) because this targets .sorry-db record has an EMPTY file field (file: :0) \u2014 a real data bug, the decl actually lives at LCQFT.lean:393. Sweep could not execute on this target; pivoted the genuine sweep to cpt_preserves_mass_gap (valid path). Statement itself remains the verified degenerate-PEmpty \u03a3-type blocker (5 prior sessions concur; closing = fraud per Physical Realism). Carry-forward: repair the sorry-db filepath for this target so brute-prove can run.",
+      "attempts": 27,
+      "last_attempt": "2026-07-06T15:42:47.370116",
+      "last_attempt_notes": "[fail] brute:19-tactic-sweep-first-completed: s709 never-give-up gate: FIRST COMPLETED full brute-prove.py sweep (19 closing tactics, each its own lake build; s708's sweep aborted on a sorrydb data bug). None closed the goal \u2014 as the statement triage predicts: the goal is Nonempty of a \u03a3-type over GlobHypSpacetime subalgebras whose only automation-reachable inhabitant is the PEmpty degenerate witness (closing by hand = fraud per Physical Realism; the \u03a3 carries no isotony-as-law/locality/covariance Prop, so any inhabitant fails Haag-Kastler recovery). Genuine attempt, honest fail. Named referent: lcqft_to_hkTheory_recovery bridge + Lorentzian-metric layer on GlobHypSpacetime (charter L7/9, multi-session).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24508,6 +24508,153 @@
           "result": "fail",
           "reason": "Never-give-up gate demanded a genuine attempt. Ran brute-prove.py on it; the engine crashed (IsADirectoryError) because this targets .sorry-db record has an EMPTY file field (file: :0) \u2014 a real data bug, the decl actually lives at LCQFT.lean:393. Sweep could not execute on this target; pivoted the genuine sweep to cpt_preserves_mass_gap (valid path). Statement itself remains the verified degenerate-PEmpty \u03a3-type blocker (5 prior sessions concur; closing = fraud per Physical Realism). Carry-forward: repair the sorry-db filepath for this target so brute-prove can run.",
           "timestamp": "2026-06-18T20:24:26.824585"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:rfl",
+          "result": "fail",
+          "reason": "tactic sweep `rfl`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:33:15.414569"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:trivial",
+          "result": "fail",
+          "reason": "tactic sweep `trivial`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:33:19.713213"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:decide",
+          "result": "fail",
+          "reason": "tactic sweep `decide`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:33:24.000459"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:simp",
+          "result": "fail",
+          "reason": "tactic sweep `simp`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:33:28.306283"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:simp_all",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:33:32.621477"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:norm_num",
+          "result": "fail",
+          "reason": "tactic sweep `norm_num`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:33:36.806212"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:omega",
+          "result": "fail",
+          "reason": "tactic sweep `omega`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:33:41.025936"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:tauto",
+          "result": "fail",
+          "reason": "tactic sweep `tauto`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:33:45.419171"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:assumption",
+          "result": "fail",
+          "reason": "tactic sweep `assumption`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:33:49.719939"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:constructor",
+          "result": "fail",
+          "reason": "tactic sweep `constructor`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:33:54.031810"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:ring",
+          "result": "fail",
+          "reason": "tactic sweep `ring`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:33:58.335187"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:field_simp",
+          "result": "fail",
+          "reason": "tactic sweep `field_simp`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:34:02.533957"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:positivity",
+          "result": "fail",
+          "reason": "tactic sweep `positivity`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:34:06.849550"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:linarith",
+          "result": "fail",
+          "reason": "tactic sweep `linarith`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:34:11.054505"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:nlinarith",
+          "result": "fail",
+          "reason": "tactic sweep `nlinarith`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:34:15.355854"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:aesop",
+          "result": "fail",
+          "reason": "tactic sweep `aesop`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:34:19.676057"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:exact absurd rfl (by decide)",
+          "result": "fail",
+          "reason": "tactic sweep `exact absurd rfl (by decide)`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:34:23.968154"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:simp_all <;> omega",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all <;> omega`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:34:28.272560"
+        },
+        {
+          "session": 0,
+          "strategy": "brute:aesop (config := .default)",
+          "result": "fail",
+          "reason": "tactic sweep `aesop (config := .default)`: build not clean \u2014 error: build failed",
+          "timestamp": "2026-07-06T10:34:32.567349"
+        },
+        {
+          "session": 709,
+          "strategy": "POSTMORTEM",
+          "result": "fail",
+          "reason": "s709 never-give-up gate: FIRST COMPLETED 19-tactic brute sweep (s708's aborted on a sorrydb data bug). All 19 honest fails \u2014 as the statement triage predicts: the goal is Nonempty of a Sigma-type over GlobHypSpacetime subalgebras; the only inhabitant automation could find is the PEmpty degenerate witness, which no sweep tactic constructs (and constructing it by hand = fraud per Physical Realism \u2014 the type carries no isotony-as-law/locality/covariance Prop, so any inhabitant fails Haag-Kastler recovery). Blocker unchanged and named: lcqft_to_hkTheory_recovery bridge in HaagKastler.lean + Lorentzian-metric layer on GlobHypSpacetime (charter Layer 7/9, multi-session). Next session: do not re-sweep; the door opens only when the metric layer lands.",
+          "timestamp": "2026-07-06T10:34:54.048218"
+        },
+        {
+          "session": 709,
+          "strategy": "brute:19-tactic-sweep-first-completed",
+          "result": "fail",
+          "reason": "s709 never-give-up gate: FIRST COMPLETED full brute-prove.py sweep (19 closing tactics, each its own lake build; s708's sweep aborted on a sorrydb data bug). None closed the goal \u2014 as the statement triage predicts: the goal is Nonempty of a \u03a3-type over GlobHypSpacetime subalgebras whose only automation-reachable inhabitant is the PEmpty degenerate witness (closing by hand = fraud per Physical Realism; the \u03a3 carries no isotony-as-law/locality/covariance Prop, so any inhabitant fails Haag-Kastler recovery). Genuine attempt, honest fail. Named referent: lcqft_to_hkTheory_recovery bridge + Lorentzian-metric layer on GlobHypSpacetime (charter L7/9, multi-session).",
+          "timestamp": "2026-07-06T15:42:47.370116"
         }
       ],
       "proof_kind": "open"
@@ -47796,6 +47943,30 @@
       "relevance": "The no-cloning theorem forbids perfect copying; Bu\u017eek-Hillery 1996 constructed the machine that copies as well as quantum mechanics allows \u2014 fidelity 5/6, universally. QuantumCloningTest.lean asserts that ceiling as a Measurement literal and prices Werner's (2N+1)/(3N) law; this module supplies the missing witness-depth half \u2014 an explicit state whose two clones PROVABLY carry fidelity 5/6 with an arbitrary input, so the \"5/6 is achievable\" claim is a theorem, not a citation. Optimality (no universal cloner exceeds 5/6, Werner 1998 / Bru\u00df-Ekert-Macchiavello 1998) remains an honestly-open multi-session build; achievability is what this module closes.",
       "ref": "Bu\u017eek & Hillery, PRA 54, 1844 (1996); Werner, PRA 58, 1827 (1998); Scarani, Iblisdir, Gisin, Ac\u00edn, Rev. Mod. Phys. 77, 1225 (2005)",
       "url": "https://doi.org/10.1103/PhysRevA.54.1844",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "id": "cloning_optimality_substrate",
+      "label": "Cloning Optimality \u2014 Symmetric-Subspace Substrate",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blockedBy": [
+        "buzek_hillery_cloner"
+      ],
+      "blocks": [
+        "quantum_cloning_test"
+      ],
+      "desc": "The kinematic substrate for the optimality half of the optimal-cloning theorem (no universal 1\u21922 cloner exceeds fidelity 5/6, Werner 1998 / Bru\u00df-Ekert-Macchiavello 1998). Builds the two-qubit exchange operator SWAP and the symmetric/antisymmetric projectors P\u00b1 = (1 \u00b1 SWAP)/2 with their full projector algebra (involution, idempotence, orthogonality, Hermiticity, traces 3 and 1 = the dimensions of Sym\u00b2 and \u039b\u00b2), defines the Bu\u017eek-Hillery TWO-CLONE JOINT state \u03c1_AB by partial trace over the machine only, and proves the structural theorem the optimality argument consumes \u2014 \u03c1_AB is supported in the symmetric subspace (P\u208a\u03c1_AB = \u03c1_AB = \u03c1_ABP\u208a, P\u208b\u03c1_AB = 0) \u2014 plus consistency (both single-clone marginals of \u03c1_AB are exactly the cloneA/cloneB of BuzekHillery.lean; trace 1; Hermitian).",
+      "relevance": "Werner's optimality proof runs through the symmetric subspace \u2014 the optimal universal N\u2192M cloner is the normalized compression P_sym(\u03c1\u22971)P_sym, and the fidelity ceiling (2N+1)/(3N) falls out of symmetric-projector trace identities. This module builds that stage for the 1\u21922 qubit case and proves the Bu\u017eek-Hillery output actually lives on it, turning \"the BH cloner is the symmetric-subspace cloner\" from prose into kernel-checked structure. The optimality theorem itself \u2014 quantified over ALL universal cloners, which requires channel (CPTP/Choi) formalism \u2014 remains the honestly-open multi-session referent, named here, NOT stated as a stub (a statement quantified over anything narrower than all channels would be witness-shallow, per docs/WITNESS-DEPTH.md).",
+      "ref": "Werner, PRA 58, 1827 (1998); Bru\u00df, Ekert & Macchiavello, PRL 81, 2598 (1998); Scarani, Iblisdir, Gisin, Ac\u00edn, Rev. Mod. Phys. 77, 1225 (2005) \u00a7II",
+      "url": "https://doi.org/10.1103/PhysRevA.58.1827",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
