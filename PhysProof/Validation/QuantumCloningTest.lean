@@ -284,6 +284,7 @@ PAPER: Sciarrino & De Martini, "Realization of the optimal phase-covariant quant
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.Quantum.MerminGHZ
+import PhysProof.Physics.Quantum.BuzekHillery
 import Mathlib.Analysis.RCLike.Inner
 
 set_option autoImplicit false
@@ -802,5 +803,50 @@ theorem no_perfect_cloning_tensor :
 #check wernerUniversalFidelity_strictAnti
 #check universal_cloning_matches_derived
 #check no_perfect_cloning_tensor
+
+/-! ## Pass 23: Bužek-Hillery achievability — the ceiling is ATTAINED
+
+Pass 22 priced the Werner LAW (`wernerUniversalFidelity N = (2N+1)/(3N)`)
+and locked the file's literals to it. What remained asserted was that the
+`5/6` value is *achievable* — that some physical cloner actually reaches
+it. `PhysProof/Physics/Quantum/BuzekHillery.lean` (pass 23) now carries
+the explicit Bužek-Hillery three-qubit cloner with both clone marginals
+proved equal to `(2/3)|ψ⟩⟨ψ| + (1/6)·1` and fidelity exactly `5/6` for
+EVERY unit input. The theorem below wires that derivation to this file's
+Measurement literal and Werner-law instance. -/
+
+/-- **The Bužek-Hillery ceiling is attained by an explicit cloner
+    (pass 23).** Conjuncts: (1) the explicit `BuzekHillery.bhOutput`
+    cloner state achieves fidelity **exactly `5/6` on BOTH clones for
+    every unit input** `ψ = α|0⟩ + β|1⟩` (universality quantified, not
+    sampled); (2) that value IS the Werner-law instance
+    `F_univ(1→2) = (2N+1)/(3N)` at `N = 2`; (3) the file's Measurement
+    literal `0.8333` is the 4-digit truncation of the attained value
+    (within `10⁻⁴`).
+
+    **Honest scope:** this is the ACHIEVABILITY half of the optimal-cloning
+    theorem — the max over cloners is `≥ 5/6`, witnessed. OPTIMALITY
+    (`≤ 5/6`, Werner 1998 / Bruß-Ekert-Macchiavello 1998) remains cited,
+    not yet formalized (multi-session symmetric-subspace build). Flip
+    test: `5/6 → 4/6` breaks conjuncts (1) and (2); drifting the `8333`
+    literal breaks conjunct (3). -/
+theorem buzek_hillery_achievability_matches_derived :
+    (∀ α β : ℂ, Complex.normSq α + Complex.normSq β = 1 →
+      (∑ i : Fin 2, ∑ j : Fin 2,
+        (starRingEnd ℂ) (![α, β] i) *
+          Quantum.BuzekHillery.cloneA α β i j * ![α, β] j) = 5 / 6 ∧
+      (∑ i : Fin 2, ∑ j : Fin 2,
+        (starRingEnd ℂ) (![α, β] i) *
+          Quantum.BuzekHillery.cloneB α β i j * ![α, β] j) = 5 / 6) ∧
+    ((wernerUniversalFidelity 2 : ℚ) : ℝ) = 5 / 6 ∧
+    |(buzek_hillery_universal_1to2_ceiling.value : ℝ) - 5 / 6| ≤ 1 / 10000 := by
+  refine ⟨fun α β h => ⟨Quantum.BuzekHillery.cloneA_fidelity h,
+    Quantum.BuzekHillery.cloneB_fidelity h⟩, ?_, ?_⟩
+  · rw [wernerUniversalFidelity_two]; norm_num
+  · simp only [buzek_hillery_universal_1to2_ceiling]
+    rw [abs_le]
+    constructor <;> push_cast <;> norm_num
+
+#check buzek_hillery_achievability_matches_derived
 
 end PhysProof
