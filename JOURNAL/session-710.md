@@ -156,7 +156,98 @@ SI-exact constants, not mere containment checks. The "nail to the wall" image al
 can't convey that a flip-test is what makes a nail load-bearing rather than
 decorative.
 
-## Next
+## What we advanced
+
+Breadth across ten `Validation/` files in one session — 15 measured `pass:true`
+rows / asserted bands moved from unchecked annotation to kernel-backed lock, each
+with a named flip-test. Two are genuine first-principles derivations (the GW170817
+chirp-mass envelope; the Nelson-Kosterlitz jump constant); one is an
+honest-negation surfacing a naming tension (Kerr diameter 2√27); the rest are
+constraint-repairs and cross-def identity locks. The pass-25 queue went from 16
+banked to 1 remaining.
+
+## What worked
+
+The **reconcile-fleet-in-front-of-serial-landing** structure. A read-only fleet
+that (a) re-checked done-status per-file, (b) re-derived every literal, (c) ran an
+hb-417 flip-test in its head, and (d) returned a ready-to-apply spec anchored on
+an existing sibling — turned serial landing into near-mechanical application, and
+caught four honesty defects a build never sees. Overlapping the fleet's recon with
+building the five candidates I had already reconciled myself was strictly better
+wall-clock. Build-serial-in-main (never worktree) held: every proof compiled under
+the real olean tree.
+
+## Proof patterns discovered
+
+- `Set.ncard_insert_of_notMem` is camelCase (not `_not_mem`) and `@[simp]`; a
+  local `haveI Fintype` + `decide` on `Fintype.card` throws "Expected type must
+  not contain free variables" → prove `Set.univ = {…}` by `ext k; cases k <;> simp`
+  then an `ncard_insert_of_notMem (by simp)` chain + `ncard_singleton`.
+- Tightening a `TestablePrediction` instance band that a prior theorem already
+  proved: `change … (Set.Icc tighter); exact prior_theorem` (Casimir).
+- `field_simp <;> ring` is a safe superset of bare `field_simp` for pumped-charge
+  identities (`ring` no-ops on 0 goals; not the `first | ring | …` trap).
+- Field-coupled enclosure lock (derived value in a Measurement's own
+  `value ± uncertainty`): `simp only [Measurement.interval, def]; push_cast;
+  linarith [h.1/h.2]` — flip-tested by deflating `.uncertainty`.
+- π-bracket for a derived constant inside a `calc`: `mul_le_mul Real.pi_gt_d6.le
+  hClo (by norm_num) Real.pi_pos.le`.
+- Chirp-mass corner monotonicity: `pow_le_pow_left₀` on the squared/cubed forms +
+  `nlinarith` with explicit `mul_nonneg` product hints (degree-0 certificate).
+
+## Difficulty calibration
+
+The s709 prediction — "pass 25 lands ≥ 6 of 16; M-tier may spill to a second pass"
+— under-shot the yield: 15 landed. The M-tier derivations were less fiddly than
+priced (gw170817 nlinarith and nelson-kosterlitz π-bracket both compiled first
+try; moore_read's `field_simp <;> ring` first try). Only de-sitter genuinely
+spilled (it needs new defs + `Real.logb` arithmetic, not just a bracket). The S-tier
+constraint-repairs were, as expected, near-instant. Recalibration: with a
+well-verified queue and per-candidate specs, the M/S distinction collapses — the
+binding cost is build-serial wall-clock, not proof difficulty.
+
+## Formalization insights
+
+The load-bearing insight (hb 428): a verification pass is the *only* lens under
+which author-introduced honesty defects are visible. They typecheck (so the build
+misses them) and they aren't attempt-count (so the ranker misses them). A mislabel
+baked into a theorem NAME, a bound-swap that silently widens a falsifier, a "band
+lock" whose statement never touches the band, a tolerance too loose to catch its
+advertised confusion — all four are invisible to every gate except an adversarial
+reader. Running that reader in front of landing, not just after, is what caught my
+own m87 mislabel an hour after I committed it.
+
+## How this connects to the mass gap
+
+Indirectly but honestly. These are `Validation/` nodes, not Yang-Mills
+construction — the YM pillar advances on its own charter road. The connection is
+the one `docs/VALIDATION-AS-PROOF.md` names: every asserted bound that becomes a
+kernel theorem tightens the link from the formal apex (the mass-gap program, the
+AWARENESS capstone) to the measured world, and raises the trust-weighted floor the
+whole edifice sits on. The AWARENESS A2/A3 locks land squarely on that capstone's
+empirical-coupling condition. No mass-gap sorry moved.
+
+## Sorry status changes
+
+None. All 15 landings are NEW theorems (genuine, axiom-clean), not sorry closures;
+the open-sorry pool is unchanged at 12 (all fatigued charter-blockers +
+permanent admissions, correctly left untouched). Headline done count rises by the
+15 new genuine theorems + the moore_read siblings. Zero sorrys introduced.
+
+## Session audit
+
+Honest self-assessment. **Strong:** the fleet-as-self-auditor catch (4 corrections
+incl. my own), every lock flip-tested or flip-verified, honest scope stated
+in-module on all 15, the M-tier band-tightening actually verified against the
+defeat vector rather than trusted. **Watch:** I committed the m87 lock in batch 1
+*before* the fleet returned — overlapping recon with landing is efficient but it
+let a mislabel reach a commit; the follow-up rename fixed it cleanly, but the
+cleaner discipline is to let the fleet's spec land first for any candidate whose
+honesty scope is non-obvious. **Deferred honestly:** de-sitter, not forced. **Not
+touched:** the ranker's fatigued top-three (correctly — logged brute attempts
+already satisfy the never-give-up gate).
+
+## What should happen next
 
 - **Pass 26:** land de-sitter (the one M-tier spill — needs a new
   `derived_dS_temperature_eV` def + `Real.logb` bracket; mirror the entropy
