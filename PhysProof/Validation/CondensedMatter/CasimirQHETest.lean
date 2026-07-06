@@ -148,6 +148,7 @@ PAPER: Morel et al., "Determination of the fine-structure constant with an accur
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.FundamentalConstantsTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -267,10 +268,64 @@ theorem qheTest_consistent :
   · simp [qhe_resistance]; norm_num
   · simp [qhe_resistance]; norm_num
 
+/-! ## The α⁻¹ literal is shared with FundamentalConstantsTest (s709 lock)
+
+`qhe_alpha_inverse` and `FundamentalConstantsTest.alpha_inverse_codata2018`
+transcribe the SAME CODATA-2018 value `137.035999084(21)` into two files.
+Two exact-identity facts pin them together and discipline a live prose
+tension. -/
+
+/-- **Cross-file shared-literal lock (exact-identity, hb 419 class).**
+    `qhe_alpha_inverse` and `alpha_inverse_codata2018`
+    (`FundamentalConstantsTest`) carry the *same* CODATA-2018 value and
+    uncertainty verbatim. This is the strongest lock class: a future
+    session updating one copy to the CODATA-2022 value `137.035999177`
+    (which `FundamentalConstantsTest` already proves is 3.1σ-disjoint) or
+    to Morel's `137.035999206` while missing the other would silently
+    encode two disjoint measurements under one name — this equality then
+    fails.
+
+    **Scope (`_literal`, not a derivation):** both defs *encode* CODATA
+    2018; the lock certifies transcription consistency, nothing physical.
+    Known tension it disciplines: `qhe_alpha_inverse.doi` points at Morel
+    et al. 2020 (Nature 588, 61), whose published value is
+    `137.035999206(11)`, NOT the encoded CODATA-2018 `…084` — see
+    `morel_value_outside_qhe_alpha_band` below. A deliberate value update
+    must co-update `alpha_inverse_codata2018` (or retire this lock),
+    never patch around it. -/
+theorem qhe_alpha_shares_codata2018_literal :
+    qhe_alpha_inverse.value = alpha_inverse_codata2018.value ∧
+    qhe_alpha_inverse.uncertainty = alpha_inverse_codata2018.uncertainty := by
+  constructor <;> rfl
+
+/-- **Honest negation — Morel's own published value lies outside the
+    encoded band.** The value published in the very paper `qhe_alpha_inverse`
+    cites as its `doi` (Morel et al., Nature 588, 61 (2020):
+    `α⁻¹ = 137.035999206(11)`) is NOT contained in `qhe_alpha_inverse`'s
+    own 1σ interval `[value − σ, value + σ]` — it sits `≈ 5.8×` the encoded
+    half-width above the encoded CODATA-2018 centre.
+
+    **Convention (pinned to avoid overclaim):** the `5.8×` is Morel-minus-
+    CODATA-2018 in units of the *encoded* uncertainty (`(206−084)/21`); the
+    proper combined-uncertainty tension is `122/√(21²+11²) ≈ 5.1σ`, and the
+    famous published Cs-vs-Rb figure (Parker 2018 vs Morel 2020) is `≈ 5.4σ`
+    — a *different* comparison this theorem does not certify. Stated
+    symbolically over `qhe_alpha_inverse.value`/`.uncertainty` so a future
+    value upgrade forces a re-audit rather than silently going stale. -/
+theorem morel_value_outside_qhe_alpha_band :
+    (137035999206 / 1000000000 : ℝ) ∉
+      Set.Icc ((qhe_alpha_inverse.value : ℝ) - qhe_alpha_inverse.uncertainty)
+        ((qhe_alpha_inverse.value : ℝ) + qhe_alpha_inverse.uncertainty) := by
+  simp only [Set.mem_Icc, not_and, not_le, qhe_alpha_inverse]
+  intro _
+  norm_num
+
 #check casimir_force_lamoreaux
 #check casimir_force_decca
 #check qhe_resistance
 #check qhe_alpha_inverse
+#check qhe_alpha_shares_codata2018_literal
+#check morel_value_outside_qhe_alpha_band
 #check casimir_matches_qft
 #check qhe_exactly_quantized
 #check decca_more_precise

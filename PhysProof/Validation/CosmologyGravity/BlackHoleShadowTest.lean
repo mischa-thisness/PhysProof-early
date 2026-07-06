@@ -206,6 +206,7 @@ PAPER: Psaltis et al., "Gravitational test beyond the first post-Newtonian order
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.CosmologyGravity.BlackHoleTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -513,5 +514,42 @@ theorem m87_kerr_implied_ratio_long_chain :
   norm_num
 
 #check m87_kerr_implied_ratio_long_chain
+
+/-! ## Cross-file EHT shared-literal co-lock (s709, exact-identity)
+
+The EHT 2019 M87* and 2022 Sgr A* angular sizes are transcribed
+*twice*: as `eht_m87_2019_ring_diameter_uas` / `eht_sgr_a_2022_ring_diameter_uas`
+here, and as `m87_shadow_diameter` / `sgra_shadow_diameter` in the sibling
+`BlackHoleTest.lean`. Both pairs cite the identical DOIs
+(`…/ab0ec7`, `…/ac6674`). The co-lock pins the four literals in lockstep
+— the K_J·Φ₀ precedent class (s705/s708). -/
+
+/-- **EHT co-lock (exact-identity).** The M87* `42 ± 3 μas` and Sgr A*
+    `51.8 ± 2.3 μas` literals are identical across this file and
+    `BlackHoleTest.lean`. A one-file EHT re-analysis update (e.g.
+    `41.5 ± 2.6`), a typo fix, or a rational-denominator "simplification"
+    would silently fork the two transcriptions — every downstream
+    window/ratio theorem in one file would then describe a *different*
+    measurement than the sibling's. This equality forces lockstep
+    correction.
+
+    **Scope note (defeat vector).** BOTH `BlackHoleTest` defs are *named*
+    `*_shadow_diameter` but *transcribe the EHT RING-diameter figure*
+    (same DOIs as the `*_ring_diameter_uas` defs here). The EHT literature
+    distinguishes the measured ring diameter from the (model-dependent,
+    slightly smaller) inferred shadow diameter; if a future session
+    sharpens `BlackHoleTest` to a true shadow-diameter value, this lock
+    must be **retired**, not preserved by keeping the numbers falsely
+    identical. The lock certifies transcription consistency, not a
+    ring-vs-shadow physical claim. -/
+theorem eht_shadow_shared_literal_co_lock :
+    m87_shadow_diameter.value = eht_m87_2019_ring_diameter_uas.value ∧
+    m87_shadow_diameter.uncertainty = eht_m87_2019_ring_diameter_uas.uncertainty ∧
+    sgra_shadow_diameter.value = eht_sgr_a_2022_ring_diameter_uas.value ∧
+    sgra_shadow_diameter.uncertainty =
+      eht_sgr_a_2022_ring_diameter_uas.uncertainty := by
+  refine ⟨rfl, rfl, rfl, rfl⟩
+
+#check eht_shadow_shared_literal_co_lock
 
 end PhysProof
