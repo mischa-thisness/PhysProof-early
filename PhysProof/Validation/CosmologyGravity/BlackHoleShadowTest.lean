@@ -552,4 +552,45 @@ theorem eht_shadow_shared_literal_co_lock :
 
 #check eht_shadow_shared_literal_co_lock
 
+/-! ## Honest-negation: the diameter coefficient 2√27 vs the radius band -/
+
+/-- **Honest-negation lock: the shadow DIAMETER coefficient `2√27 ≈ 10.392`
+    is a genuinely DIFFERENT number from the radius coefficient `√27 ≈ 5.196`,
+    and does NOT belong in the node's radius band `[5.18, 5.21]`.**
+
+    The node's `TestablePrediction` band `Set.Icc (518/100) (521/100)` is the
+    CORRECT band for the shadow *radius* coefficient `√27 = 3√3` (Synge 1966 /
+    Bardeen 1973), and `kerr_shadow_coefficient_in_sqrt27_band` already proves
+    `√27` sits inside it. This lock records the companion fact that the shadow
+    *diameter* coefficient — twice the radius, `2√27 ≈ 10.392` — lies OUTSIDE
+    the radius band and INSIDE `[10.38, 10.40]`.
+
+    Honest scope: DERIVED band non-membership/membership of the closed-form
+    constant `2√27`, via the in-file sqrt-order idiom (`Real.le_sqrt_of_sq_le`,
+    `Real.sqrt_lt'`) — same witness-depth as
+    `kerr_shadow_coefficient_in_measured_sigma_band`. It does NOT re-derive
+    `√27` from the Schwarzschild metric (no Lorentzian-geodesic layer in-repo;
+    the photon-sphere impact parameter `b_crit = 3√3·GM/c²` stays CITED).
+
+    Defeat vector: the radius band `[5.18, 5.21]` is RIGHT for the radius; the
+    fix for any radius/diameter confusion is to RENAME, never to renumber the
+    band to `[10.38, 10.40]`. Flip-test: dropping the factor of 2 (writing
+    `Real.sqrt 27` for `2 * Real.sqrt 27`) makes the first conjunct FALSE,
+    because `√27 ≈ 5.196 ∈ [5.18, 5.21]` — the lock catches exactly the
+    radius/diameter conflation it exists to guard against. -/
+theorem kerr_diameter_coefficient_not_in_radius_band :
+    2 * Real.sqrt 27 ∉ Set.Icc (518 / 100 : ℝ) (521 / 100) ∧
+    2 * Real.sqrt 27 ∈ Set.Icc (1038 / 100 : ℝ) (1040 / 100) := by
+  have hlo : (519 / 100 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  have hhi : Real.sqrt 27 < 520 / 100 := by
+    rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  refine ⟨?_, ?_⟩
+  · rw [Set.mem_Icc]
+    rintro ⟨_, hup⟩
+    linarith
+  · rw [Set.mem_Icc]
+    exact ⟨by linarith, by linarith⟩
+
+#check kerr_diameter_coefficient_not_in_radius_band
+
 end PhysProof
