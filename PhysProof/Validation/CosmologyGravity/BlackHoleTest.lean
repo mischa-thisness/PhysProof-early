@@ -38,7 +38,7 @@ contagion: 0
   uncertainty: 0.7
   unit: "10^9 M_sun"
   theory_bound: "[4, 10]"
-  theory_bound_name: "Stellar dynamics + gas dynamics"
+  theory_bound_name: "Independent mass estimates (asserted bracket)"
   pass: true
   reference: "EHT Collaboration, ApJL 875, L1 (2019)"
   doi: "10.3847/2041-8213/ab0ec7"
@@ -214,19 +214,27 @@ theorem m87_shadow_consistent_with_gr :
   · simp [m87_shadow_diameter]; norm_num
   · simp [m87_shadow_diameter]; norm_num
 
-/-- **M87* dynamical-mass window kernel-backing (pass 25).** The `m87_bh_mass`
+/-- **M87* mass estimate-bracket kernel-backing (pass 25).** The `m87_bh_mass`
     `@experiment` row declares `theory_bound "[4, 10]"` with `pass: true`, but —
     unlike the three other `@experiment` entries in this file — carried NO in-file
     theorem. This closes that gap: the EHT mass `6.5 ± 0.7 × 10⁹ M_⊙` has 1σ
     interval `[5.8, 7.2] ⊆ [4, 10]`, so the dashboard's pass flag is now kernel-
     backed rather than an unchecked YAML annotation.
 
-    **Honest scope:** the `[4, 10] × 10⁹ M_⊙` window is a pre-EHT dynamical-mass
-    bracket, not a derived Kerr prediction; this is a containment check against a
-    cited bracket. Note the gas-dynamics estimate (~3.5 × 10⁹ M_⊙) actually sits
-    *below* the window's lower edge, so the row's `theory_bound_name`
-    ("Stellar dynamics + gas dynamics") overstates gas-dynamics coverage. -/
-theorem m87_bh_mass_consistent_with_dynamics_window :
+    **Honest scope.**
+    - **DERIVED (kernel-checked):** only the containment arithmetic
+      `6.5 − 0.7 = 5.8 ≥ 4` and `6.5 + 0.7 = 7.2 ≤ 10`.
+    - **CITED:** the mass `6.5 ± 0.7 × 10⁹ M_⊙` (EHT Collaboration, ApJL 875 L1, 2019).
+    - **ASSERTED:** the bracket `[4, 10]` itself — NOT Kerr-derived, and NOT the
+      literal union of the pre-EHT dynamical determinations: the gas-dynamical
+      mass `3.5 (+0.9/−0.7) × 10⁹ M_⊙` (Walsh et al. 2013) lies *below* 4, so
+      `[4, 10]` excludes it. The bracket spans only the two higher independent
+      estimates (stellar-dynamical `6.6 ± 0.4`, Gebhardt et al. 2011, and the EHT
+      gravitational mass). The theorem is named `_estimate_bracket` (not
+      `_dynamics_window`) and the YAML `theory_bound_name` is relabeled to
+      "Independent mass estimates (asserted bracket)" to avoid baking the false
+      "dynamics window" label into the kernel identifier. -/
+theorem m87_bh_mass_consistent_with_estimate_bracket :
     m87_bh_mass.consistentWith (Set.Icc (4 : ℝ) 10) := by
   apply Measurement.consistentWith_Icc
   · simp [m87_bh_mass]; norm_num
@@ -307,7 +315,7 @@ theorem m87ShadowTest_consistent :
 #check m87_shadow_positive
 #check m87_bh_mass_positive
 #check m87_shadow_consistent_with_gr
-#check m87_bh_mass_consistent_with_dynamics_window
+#check m87_bh_mass_consistent_with_estimate_bracket
 #check sgra_shadow_consistent_with_gr
 #check m87_sgra_independent
 #check modified_gravity_no_shadow_violates
