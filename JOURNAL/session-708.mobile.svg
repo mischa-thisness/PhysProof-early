@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-monospace,Menlo,monospace">
+  <!-- LAYOUT viewport=mobile canvas=460x820
+    (24,48,412,24,"title") (24,76,420,13,"subtitle x2")
+    cloner diagram centered x=90..370 y=130..360
+    identity block y=390..500
+    lock card y=520..700
+    footer y=740..800
+  -->
+  <defs>
+    <linearGradient id="bg708m" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#101a34"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="820" fill="url(#bg708m)"/>
+
+  <text x="24" y="48" fill="#e6edf6" font-size="24" font-weight="700">Session 708</text>
+  <text x="24" y="76" fill="#a7f3d0" font-size="14">the best possible copy, computed</text>
+  <text x="24" y="96" fill="#7d8aa5" font-size="12.5">pass 23 closes the queue: the Bu&#382;ek&#8211;Hillery</text>
+  <text x="24" y="112" fill="#7d8aa5" font-size="12.5">cloner, gear by gear &#8212; plus six exact locks</text>
+
+  <!-- cloner diagram -->
+  <text x="230" y="152" fill="#e6edf6" font-size="15" text-anchor="middle">|&#968;&#10217; = &#945;|0&#10217;+&#946;|1&#10217;</text>
+  <line x1="230" y1="160" x2="230" y2="192" stroke="#fbbf24" stroke-width="2.4"/>
+  <polygon points="223,186 230,196 237,186" fill="#fbbf24"/>
+  <rect x="140" y="196" width="180" height="58" rx="8" fill="#0e1730" stroke="#4ade80" stroke-width="2"/>
+  <text x="230" y="222" fill="#4ade80" font-size="15" text-anchor="middle" font-weight="700">U&#8321;&#8342;&#8341;</text>
+  <text x="230" y="242" fill="#7d8aa5" font-size="11.5" text-anchor="middle">isometry &#215;&#8730;6, kernel-checked</text>
+  <line x1="182" y1="254" x2="130" y2="300" stroke="#4ade80" stroke-width="2"/>
+  <line x1="278" y1="254" x2="330" y2="300" stroke="#4ade80" stroke-width="2"/>
+  <line x1="230" y1="254" x2="230" y2="300" stroke="#7d8aa5" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <circle cx="124" cy="312" r="13" fill="none" stroke="#4ade80" stroke-width="2"/>
+  <circle cx="336" cy="312" r="13" fill="none" stroke="#4ade80" stroke-width="2"/>
+  <rect x="219" y="301" width="22" height="22" rx="4" fill="none" stroke="#7d8aa5" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <text x="124" y="346" fill="#e6edf6" font-size="14" text-anchor="middle">F = 5/6</text>
+  <text x="336" y="346" fill="#e6edf6" font-size="14" text-anchor="middle">F = 5/6</text>
+  <text x="230" y="346" fill="#7d8aa5" font-size="11.5" text-anchor="middle">machine</text>
+  <text x="230" y="372" fill="#7d8aa5" font-size="12.5" text-anchor="middle">&#961;&#8342; = (2/3)|&#968;&#10217;&#10216;&#968;| + (1/6)&#183;&#120793;</text>
+
+  <!-- identity block -->
+  <text x="24" y="412" fill="#c7d2e8" font-size="14" font-weight="700">the fidelity is a polynomial identity</text>
+  <text x="24" y="436" fill="#a7f3d0" font-size="14">&#10216;&#968;|&#961;&#8342;|&#968;&#10217; = (5/6)&#8901;&#8214;&#968;&#8214;&#8308;</text>
+  <text x="24" y="456" fill="#c7d2e8" font-size="12.5">&#8212; homogeneous, closed by <tspan fill="#4ade80">ring</tspan> alone</text>
+  <text x="24" y="480" fill="#4ade80" font-size="12.5">achievability: proved (every unit input)</text>
+  <text x="24" y="500" fill="#fbbf24" font-size="12.5">optimality: cited (Werner 1998; stays open)</text>
+
+  <!-- lock card -->
+  <rect x="24" y="524" width="412" height="186" rx="10" fill="#0e1730" stroke="#2b3a5c"/>
+  <text x="40" y="550" fill="#e6edf6" font-size="14.5" font-weight="700">six wires between cabinets</text>
+  <text x="40" y="574" fill="#c7d2e8" font-size="12">R&#8734; m&#8315;&#185;&#8596;Hz gap = <tspan fill="#a7f3d0">818.440094 Hz exactly</tspan></text>
+  <text x="40" y="593" fill="#c7d2e8" font-size="12">(m&#8346;/m&#8337;)&#183;m&#8337; &#8722; m&#8346; = 3789027/10&#185;&#8310;</text>
+  <text x="40" y="612" fill="#c7d2e8" font-size="12">graphene plateaus = exact R_K fractions</text>
+  <text x="40" y="631" fill="#c7d2e8" font-size="12">eOverH&#215;2 = K_J&#215;10&#8313; &#183; m&#8346; twins &#183; floor pins</text>
+  <text x="40" y="656" fill="#fbbf24" font-size="12">caught: doubly-false Rydberg docstring,</text>
+  <text x="40" y="675" fill="#fbbf24" font-size="12">a wrong d&#179; in a published phase formula,</text>
+  <text x="40" y="694" fill="#fbbf24" font-size="12">Lloyd's 1998 rounding &#8212; now a theorem</text>
+
+  <text x="24" y="742" fill="#7d8aa5" font-size="12.5">8 landings &#183; 12 files &#183; 7 commits &#183; all flip-tested</text>
+  <text x="24" y="762" fill="#7d8aa5" font-size="12.5">SM couplings <tspan fill="#4ade80">provably never unify</tspan>; MSSM</text>
+  <text x="24" y="782" fill="#7d8aa5" font-size="12.5">crossings agree to 1/211 &#183; one honest skip</text>
+  <text x="24" y="806" fill="#5b6a88" font-size="11.5">the queue is empty &#8212; next: fresh recon or the big builds</text>
+</svg>

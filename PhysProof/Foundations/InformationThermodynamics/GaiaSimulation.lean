@@ -456,9 +456,13 @@ The striking, honest result: both are **planetary, not stellar**. "Harvesting th
 Sun's mass" (§above) meant operating in the mass-energy (Lloyd) *regime*, not
 consuming the star — the matter actually needed is a fraction of a planet. -/
 
-/-- Ultimate-laptop compute rate per kilogram of computronium: `2c²/(πℏ) ≈
-    5.4258 × 10⁵⁰` ops/s/kg (Lloyd 2000; the same constant as the 1 kg
-    liter-laptop ceiling in `UltimateLaptop.lean`). Operating matter at this limit
+/-- Ultimate-laptop compute rate per kilogram of computronium:
+    `5.4258 × 10⁵⁰` ops/s/kg — **Lloyd's printed Nature 406 value**, kept
+    verbatim (the same constant as the 1 kg liter-laptop ceiling in
+    `UltimateLaptop.lean`; the SI-2019 exact `2c²/(πℏ) = 4c²/h` is
+    `5.42557×10⁵⁰`, `2.3×10⁴⁶` below — see
+    `Validation/UltimateLaptopTest.lean` `lloyd_printed_si_gap_in_band`
+    and the s708 co-locks). Operating matter at this limit
     requires near-nuclear energy density (~10⁹ K) — the engineering, not the
     quantity of matter, is the hard part. -/
 def ultimateLaptop_ops_per_kg : ℚ := 54258 * 10 ^ 46

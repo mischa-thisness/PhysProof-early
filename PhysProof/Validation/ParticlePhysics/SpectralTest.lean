@@ -478,7 +478,7 @@ units, and two adjustment epochs — previously with NO kernel link between
 them (`FundamentalConstantsTest` flags the m⁻¹ node as a free literal).
 Per the hb-419 exact-identity program: bands tolerate drift, exactness
 testifies. The gap between the two literals is an exact rational —
-`818.440094 Hz`, the 2018→2022 R_∞ shift — and is locked below as an exact
+`818.440094 Hz`, the epoch shift net of table rounding — and is locked below as an exact
 equality, so a drift in the 9th digit of EITHER literal breaks the build
 even though every band in both files would shrug. -/
 
@@ -486,7 +486,8 @@ even though every band in both files would shrug. -/
     `rydberg_constant` literal (m⁻¹, `FundamentalConstantsTest`) times the
     SI-exact `c` differs from this file's CODATA-2018 `rydbergFrequency`
     literal (Hz) by EXACTLY `409220047/500000 = 818.440094 Hz` — the
-    2018→2022 Rydberg-constant shift expressed in frequency units. Pure
+    2018→2022 Rydberg-constant shift (`899.38 Hz`) net of the 2018
+    concise-form table rounding (`−80.94 Hz`), in frequency units. Pure
     rational arithmetic; `norm_num` closes it. Flip test: any change to
     either 16-digit literal (or to `c`) breaks this identity, while the
     surrounding bands (±3×10⁶ Hz theory band here, ±10⁻⁵ relative in the

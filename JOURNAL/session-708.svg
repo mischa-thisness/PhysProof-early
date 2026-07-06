@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <!-- LAYOUT viewport=desktop canvas=900x300
+    (32,40,640,20,"Session 708 · the best possible copy, computed")
+    (32,62,780,12,"subtitle")
+    cloner diagram x=32..290 y=86..258:
+    (70,98,140,12,"|psi> = a|0>+b|1>")
+    U box (60,132,120,42); (120,152,40,12,"U_bh"); (47,167,146,9.5,"isometry x sqrt6, kernel-checked")
+    clones (62,214) (178,214); machine (112,206,16,16)
+    (62,240,50,11,"F = 5/6") (178,240,50,11,"F = 5/6") (100,240,50,9.5,"machine")
+    (48,256,180,10,"rho_k = (2/3)|psi><psi| + (1/6)*1")
+    middle column:
+    (306,112,260,12,"the fidelity is a polynomial identity")
+    (306,134,200,12,"<psi|rho|psi> = (5/6)||psi||^4")
+    (306,151,260,11,"homogeneous, closed by ring alone;")
+    (306,166,260,11,"normalization enters only as a corollary.")
+    (306,192,270,11,"achievability: proved (max >= 5/6, witnessed,")
+    (306,207,260,11,"every unit input - universality quantified)")
+    (306,224,270,11,"optimality: cited (<= 5/6, Werner 1998 -")
+    (306,239,260,11,"the symmetric-subspace build stays open)")
+    right card (612,86,260,152):
+    (628,108,220,13,"six wires between cabinets")
+    (628,127,240,10.5,"Rinf m-1<->Hz gap = 818.440094 Hz exactly")
+    (628,142,240,10.5,"(mp/me)*me-mp = 3789027/10^16")
+    (628,157,240,10.5,"graphene plateaus = exact R_K fractions")
+    (628,172,240,10.5,"eOverH*2 = K_J*10^9, PDG mp twins, floors")
+    (628,193,240,10.5,"caught: a doubly-false Rydberg docstring,")
+    (628,208,240,10.5,"a wrong d^3 in a published phase formula,")
+    (628,223,240,10.5,"Lloyd's 1998 rounding - now a theorem")
+    (32,271,830,12,"footer counts")
+    (32,290,830,10.5,"footer flavor")
+  -->
+  <defs>
+    <linearGradient id="bg708" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#101a34"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg708)"/>
+
+  <text x="32" y="40" fill="#e6edf6" font-size="20" font-weight="700">Session 708 · the best possible copy, computed</text>
+  <text x="32" y="62" fill="#7d8aa5" font-size="12">pass 23 closes the queue: the Bu&#382;ek&#8211;Hillery cloner built gear-by-gear &#8212; <tspan fill="#a7f3d0">fidelity exactly 5/6, for every input</tspan> &#8212; plus six exact-identity locks</text>
+
+  <!-- cloner diagram -->
+  <text x="120" y="98" fill="#e6edf6" font-size="12" text-anchor="middle">|&#968;&#10217; = &#945;|0&#10217;+&#946;|1&#10217;</text>
+  <line x1="120" y1="104" x2="120" y2="128" stroke="#fbbf24" stroke-width="2"/>
+  <polygon points="115,124 120,132 125,124" fill="#fbbf24"/>
+  <rect x="60" y="132" width="120" height="42" rx="6" fill="#0e1730" stroke="#4ade80" stroke-width="1.6"/>
+  <text x="120" y="152" fill="#4ade80" font-size="12" text-anchor="middle" font-weight="700">U&#8321;&#8342;&#8341;</text>
+  <text x="120" y="167" fill="#7d8aa5" font-size="9.5" text-anchor="middle">isometry &#215;&#8730;6, kernel-checked</text>
+  <line x1="88" y1="174" x2="66" y2="206" stroke="#4ade80" stroke-width="1.6"/>
+  <line x1="152" y1="174" x2="174" y2="206" stroke="#4ade80" stroke-width="1.6"/>
+  <line x1="120" y1="174" x2="120" y2="206" stroke="#7d8aa5" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <circle cx="62" cy="214" r="9" fill="none" stroke="#4ade80" stroke-width="1.6"/>
+  <circle cx="178" cy="214" r="9" fill="none" stroke="#4ade80" stroke-width="1.6"/>
+  <rect x="112" y="206" width="16" height="16" rx="3" fill="none" stroke="#7d8aa5" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="62" y="240" fill="#e6edf6" font-size="11" text-anchor="middle">F = 5/6</text>
+  <text x="178" y="240" fill="#e6edf6" font-size="11" text-anchor="middle">F = 5/6</text>
+  <text x="120" y="240" fill="#7d8aa5" font-size="9.5" text-anchor="middle">machine</text>
+  <text x="120" y="256" fill="#7d8aa5" font-size="10" text-anchor="middle">&#961;&#8342; = (2/3)|&#968;&#10217;&#10216;&#968;| + (1/6)&#183;&#120793;</text>
+
+  <!-- middle: the identity -->
+  <text x="306" y="112" fill="#c7d2e8" font-size="12" font-weight="700">the fidelity is a polynomial identity</text>
+  <text x="306" y="134" fill="#a7f3d0" font-size="12">&#10216;&#968;|&#961;&#8342;|&#968;&#10217; = (5/6)&#8901;&#8214;&#968;&#8214;&#8308;</text>
+  <text x="306" y="151" fill="#c7d2e8" font-size="11">&#8212; homogeneous, closed by <tspan fill="#4ade80">ring</tspan> alone;</text>
+  <text x="306" y="166" fill="#c7d2e8" font-size="11">normalization enters only as a corollary.</text>
+  <text x="306" y="192" fill="#c7d2e8" font-size="11"><tspan fill="#4ade80">achievability: proved</tspan> (max &#8805; 5/6, witnessed,</text>
+  <text x="306" y="207" fill="#c7d2e8" font-size="11">every unit input &#8212; universality quantified)</text>
+  <text x="306" y="224" fill="#c7d2e8" font-size="11"><tspan fill="#fbbf24">optimality: cited</tspan> (&#8804; 5/6, Werner 1998 &#8212;</text>
+  <text x="306" y="239" fill="#c7d2e8" font-size="11">the symmetric-subspace build stays open)</text>
+
+  <!-- right card -->
+  <g>
+    <rect x="612" y="86" width="260" height="152" rx="8" fill="#0e1730" stroke="#2b3a5c"/>
+    <text x="628" y="108" fill="#e6edf6" font-size="13" font-weight="700">six wires between cabinets</text>
+    <text x="628" y="127" fill="#c7d2e8" font-size="10.5">R&#8734;: m&#8315;&#185;&#8596;Hz gap = <tspan fill="#a7f3d0">818.440094 Hz exactly</tspan></text>
+    <text x="628" y="142" fill="#c7d2e8" font-size="10.5">(m&#8346;/m&#8337;)&#183;m&#8337;&#8722;m&#8346; = 3789027/10&#185;&#8310;</text>
+    <text x="628" y="157" fill="#c7d2e8" font-size="10.5">graphene plateaus = exact R_K fractions</text>
+    <text x="628" y="172" fill="#c7d2e8" font-size="10.5">eOverH&#215;2 = K_J&#215;10&#8313; &#183; PDG m&#8346; twins &#183; floors</text>
+    <text x="628" y="193" fill="#fbbf24" font-size="10.5">caught: a doubly-false Rydberg docstring,</text>
+    <text x="628" y="208" fill="#fbbf24" font-size="10.5">a wrong d&#179; in a published phase formula,</text>
+    <text x="628" y="223" fill="#fbbf24" font-size="10.5">Lloyd's 1998 rounding &#8212; now a theorem</text>
+  </g>
+
+  <text x="32" y="271" fill="#7d8aa5" font-size="12">8 landings &#183; 12 files &#183; 7 commits &#183; every lock flip-tested &#183; SM couplings <tspan fill="#4ade80">provably never unify</tspan> &#183; MSSM crossings agree to 1/211 &#183; one honest skip</text>
+  <text x="32" y="290" fill="#5b6a88" font-size="10.5">the queue is empty &#8212; the next move is a fresh recon or the multi-session builds; optimality now has its substrate waiting</text>
+</svg>

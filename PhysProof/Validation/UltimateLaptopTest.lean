@@ -70,7 +70,7 @@ breaks: The tape-measure heights are kinematic arithmetic, not dynamics: since s
   uncertainty: 1.0e46
   unit: "ops/sec"
   theory_bound: "[5.4257e50, 5.4259e50]"
-  theory_bound_name: "Lloyd's printed Nature 406 value (1998-era constants; SI-2019 exact 4c²/h = 5.42557e50 sits 2.3e46 BELOW this band — see lloyd_printed_si_gap_in_band)"
+  theory_bound_name: "Lloyd's printed Nature 406 value; the SI-2019 exact 4c²/h = 5.42557e50 sits 1.3e46 below this band's lower edge (2.3e46 below the printed center — see lloyd_printed_si_gap_in_band)"
   pass: true
   reference: "Lloyd, Nature 406, 1047 (2000), §1.3 ultimate-laptop derivation"
   doi: "10.1038/35023282"
@@ -159,6 +159,7 @@ PAPER: Margolus & Levitin, "The maximum speed of dynamical evolution", Physica D
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Foundations.InformationThermodynamics.UltimateLaptop
+import PhysProof.Foundations.InformationThermodynamics.GaiaSimulation
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -212,8 +213,11 @@ def apple_m4_max_2025_ops_per_second : Measurement where
     (Corrected s708: a prior docstring justified the last digit as
     "exact to 5 significant figures" — false. The SI-2019 exact value is
     `4c²/h = 5.42556995…×10⁵⁰`, which sits `2.3×10⁴⁶` BELOW this literal,
-    outside its stated `1×10⁴⁶` uncertainty. The discrepancy is Lloyd's
-    1998-era `c, ℏ` rounding, now a bracketed THEOREM
+    outside its stated `1×10⁴⁶` uncertainty. The discrepancy is consistent
+    with the paper's own few-significant-figure input rounding (the
+    1998 CODATA epoch does NOT explain it — full-precision 1998
+    constants reproduce the SI-2019 value to ~10⁴⁴; exact provenance
+    not established) — now a bracketed THEOREM
     (`lloyd_printed_si_gap_in_band`) instead of a silent defect; the
     derived value is `lloydCeilingDerived` below.) -/
 def lloyd_2000_ultimate_ceiling_ops_per_second : Measurement where
@@ -329,15 +333,21 @@ theorem lloyd_ceiling_in_band :
 #check above_lloyd_ceiling_falsified
 #check lloyd_ceiling_in_band
 
-/-! ### Pass 23: the Lloyd ceiling DERIVED — and the 1998-vs-SI-2019 gap
-    bracketed as a theorem (the honest redesign)
+/-! ### Pass 23: the Lloyd ceiling DERIVED — and the printed-value rounding
+    gap bracketed as a theorem (the honest redesign)
 
 The s704 verifier proved the originally-specified 5-digit lock is
 IMPOSSIBLE: the SI-exact value of Lloyd's own formula sits OUTSIDE the
 committed `[5.4257e50, 5.4259e50]` band. The file therefore carried a
 genuine published-surface defect — a band named for `2mc²/(πℏ)` that
 excludes the actual value of the formula it names (Lloyd's printed
-`5.4258e50` reflects 1998-era constants). Per the s707
+`5.4258e50` reflects the paper's own few-significant-figure intermediate
+rounding — full-precision 1998 CODATA constants reproduce the SI-2019
+value to ~10⁴⁴, so the 1998 CODATA epoch does NOT explain the gap;
+low-precision inputs like c = 2.9979×10⁸, ℏ = 1.0545×10⁻³⁴ do reproduce
+the printed figure, but the paper's exact arithmetic is not on record —
+provenance stated as consistent-with, not established).
+Per the s707
 `thetaW_scheme_gap_in_band` idiom, the discrepancy becomes a BRACKETED
 THEOREM. The Measurement literal stays untouched (it correctly matches
 the cited Nature 406 source); the band is re-labeled, not widened
@@ -368,10 +378,11 @@ theorem lloydCeilingDerived_bracket :
   rw [Set.mem_Icc]
   constructor <;> norm_num
 
-/-- **THE HONEST CENTERPIECE — the 1998-era-vs-SI-2019 gap, bracketed.**
+/-- **THE HONEST CENTERPIECE — the printed-value rounding gap, bracketed.**
     Lloyd's printed `5.4258×10⁵⁰` exceeds the SI-exact `4c²/h` by
     between `2×10⁴⁶` and `3×10⁴⁶` (exact gap: `2.30041…×10⁴⁶` — more
-    than the Measurement's stated `1×10⁴⁶` uncertainty). The
+    than the Measurement's stated `1×10⁴⁶` uncertainty; consistent with
+    few-sig-fig input rounding, NOT explained by the 1998 CODATA epoch). The
     `thetaW_scheme_gap_in_band` idiom: a silent published-surface defect
     becomes a kernel-checked bracket. -/
 theorem lloyd_printed_si_gap_in_band :
@@ -422,7 +433,7 @@ theorem lloyd_headline_gap_derived :
     printed value** (`liter_laptop` / `black_hole_computer`,
     `Foundations/InformationThermodynamics/UltimateLaptop.lean`) — so a
     flip of the printed `54258×10⁴⁶` now breaks ≥ 3 sites across two
-    files, and each sibling inherits the same bracketed gap to the
+    files, and each sibling inherits the same bracketed rounding gap to the
     derived value. -/
 theorem lloyd_foundations_siblings_match_derived_4digit :
     |(InformationThermodynamics.liter_laptop.ops_per_second_ceiling : ℚ) -
@@ -442,6 +453,19 @@ theorem lloyd_foundations_siblings_match_derived_4digit :
 #check lloyd_literal_matches_derived_4digit
 #check lloyd_falsifier_outer_bounds_both
 #check lloyd_headline_gap_derived
+/-- **Co-lock, fourth copy (s708 fleet catch):** `GaiaSimulation.lean`'s
+    `ultimateLaptop_ops_per_kg` carries the same printed literal — now
+    covered by the same 4-digit bracket, so the printed value's flip
+    breaks 4 sites across three files. -/
+theorem lloyd_gaia_sibling_matches_derived_4digit :
+    |(InformationThermodynamics.ultimateLaptop_ops_per_kg : ℚ) -
+      lloydCeilingDerived| < 3 * 10 ^ 46 := by
+  unfold lloydCeilingDerived
+  simp only [InformationThermodynamics.ultimateLaptop_ops_per_kg]
+  rw [abs_lt]
+  constructor <;> norm_num
+
 #check lloyd_foundations_siblings_match_derived_4digit
+#check lloyd_gaia_sibling_matches_derived_4digit
 
 end PhysProof

@@ -46,8 +46,9 @@ With this normalization, the SM couplings nearly converge at
 ∼ 10¹⁵⁻¹⁶ GeV — and provably never meet exactly
 (`sm_couplings_do_not_unify`, crossing scales off by > 25%,
 `sm_crossing_scales_disagree`). In the MSSM (minimal supersymmetric
-SM) the crossing scales agree to better than 0.5%
-(`mssm_crossing_scales_agree`; exact one-loop coincidence at the
+SM) the crossing scales agree to better than 0.5% in the RG log-scale
+variable `log(M/M_Z)/(2π)` (~17% in mass units — the log is the natural
+RG coordinate; `mssm_crossing_scales_agree`; exact one-loop coincidence at the
 rounded inputs is still false, `mssm_couplings_do_not_unify_exactly`)
 — this asymmetry was historically the strongest evidence for SUSY
 GUTs, and is now kernel-checked.
@@ -93,7 +94,7 @@ kernel-checked mathematics rather than prose.
 /- PLAIN
 The strengths of nature's three non-gravity forces aren't fixed numbers: as you zoom to higher and higher energies they drift along three sloped lines that lean toward one another, like three differently-priced items whose prices creep together over the years. This file writes the drift rates as plain fractions and the exact rule for the drift, then checks the bookkeeping. One famous mixing ratio, the **Weinberg angle**, is the angle the lines make where they nearly meet: it is proved to be exactly 3/8 at that far-off meeting point and to sit right on the measured value back at ordinary energies.
 confidence: 80
-breaks: The drawn line slopes and starting heights are copied-in measured numerals, and the near-meeting is drawn schematically; what IS proved (s708) is the negative space — the plain-SM lines provably never share a point, while the SUSY variant's pairwise crossings agree to half a percent (a band, not an exact meeting).
+breaks: The drawn line slopes and starting heights are copied-in measured numerals, and the near-meeting is drawn schematically; what IS proved (s708) is the negative space — the plain-SM lines provably never share a point, while the SUSY variant's pairwise crossings agree to half a percent in the RG log-scale variable (a band, not an exact meeting; ~17% in raw mass units).
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="14" y1="10" x2="14" y2="66" stroke="var(--text2)"/>
   <line x1="14" y1="66" x2="72" y2="66" stroke="var(--text2)"/>
@@ -212,8 +213,10 @@ quantitative evidence for SUSY GUTs.
     The key change from the SM: SUSY partners contribute additional
     fermion and scalar loops that reduce the β-coefficients. The
     crucial result: with MSSM coefficients, the three couplings
-    converge to sub-percent agreement at M_GUT ≈ 2 × 10¹⁶ GeV
-    (kernel-checked band: `mssm_crossing_scales_agree`).
+    converge to sub-percent agreement in the RG log-scale variable at
+    M_GUT ≈ 2 × 10¹⁶ GeV (kernel-checked band:
+    `mssm_crossing_scales_agree`; in mass units the two crossings sit
+    ~17% apart — the log is the natural RG coordinate).
 
     Reference: Dimopoulos, Raby & Wilczek (1981) -/
 def betaCoeff_MSSM : BetaCoefficients where

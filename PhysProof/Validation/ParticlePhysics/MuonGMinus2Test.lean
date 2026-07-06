@@ -348,7 +348,9 @@ enter at higher loops), so the electron file's derived
     the anomaly itself — it anchors the BAND's name, not the tension. -/
 theorem muonGMinus2_band_contains_schwinger_derived :
     alphaCODATA2022 / (2 * Real.pi) ∈
-      Set.Icc (116 / 100000 : ℝ) (117 / 100000) := by
+      TestablePrediction.theoreticalBound (alpha := MuonGMinus2Test) := by
+  change alphaCODATA2022 / (2 * Real.pi) ∈
+    Set.Icc (116 / 100000 : ℝ) (117 / 100000)
   have h := schwinger_term_in_band
   rw [Set.mem_Icc]
   constructor <;> linarith [h.1, h.2]
