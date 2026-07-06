@@ -409,4 +409,39 @@ theorem landauer_band_lower_edge_matches_derived :
 
 #check landauer_band_lower_edge_matches_derived
 
+/-! ## Pass 25: the instances' own bound literal equals the band rule -/
+
+/-- **The instances' OWN `theoreticalBound` equals the band rule (pass 25).**
+    Closes the residual gap left by `landauer_band_lower_edge_matches_derived`,
+    whose `93/100` is that theorem's own copy of the edge (its docstring notes
+    editing the instances' `Set.Icc` literal would NOT break it). This lock
+    instead PROJECTS `TestablePrediction.theoreticalBound` for both `LandauerTest`
+    and `LandauerBerutTest` and equates it to `Set.Icc (1 − σ_Bérut) 2`, guarding
+    the instance-side literal in-file rather than only via the external
+    bound-widening ratchet.
+
+    **Flip test:** editing either instance's `Set.Icc (93/100) 2` (e.g. a
+    sub-Landauer widening to `Set.Icc (50/100) 2`) breaks the `show` unify; the
+    theorem then forces `50/100 = 1 − σ_Bérut`, contradicting the `7/100`
+    Measurement literal (itself pinned by `berut_encoding_matches_derived`).
+
+    **Honest scope:** DERIVED set identity between the instances' stored bound and
+    the documented rule `1 − σ_Bérut`; the physical σ_Bérut (= 0.05 kT over ln 2)
+    stays a CITED external input (Bérut 2012). ASSERTS nothing new about the
+    Landauer bound itself. -/
+theorem landauer_instance_bound_matches_rule :
+    TestablePrediction.theoreticalBound (alpha := LandauerTest) =
+      Set.Icc (1 - (landauer_erasure_berut.uncertainty : ℝ)) 2 ∧
+    TestablePrediction.theoreticalBound (alpha := LandauerBerutTest) =
+      Set.Icc (1 - (landauer_erasure_berut.uncertainty : ℝ)) 2 := by
+  have hedge : (93 / 100 : ℝ) = 1 - (landauer_erasure_berut.uncertainty : ℝ) :=
+    landauer_band_lower_edge_matches_derived.1
+  refine ⟨?_, ?_⟩
+  · show Set.Icc (93 / 100 : ℝ) 2 = Set.Icc (1 - (landauer_erasure_berut.uncertainty : ℝ)) 2
+    rw [hedge]
+  · show Set.Icc (93 / 100 : ℝ) 2 = Set.Icc (1 - (landauer_erasure_berut.uncertainty : ℝ)) 2
+    rw [hedge]
+
+#check landauer_instance_bound_matches_rule
+
 end PhysProof
