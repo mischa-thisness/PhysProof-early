@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-06T01:14:11.929921+00:00",
+  "generated": "2026-07-06T02:22:54.228901+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -333,6 +333,18 @@
       "proof_preview": "by   cases prog with   | nil => simp [bfExecOne] at hexec   | cons instr rest =>     have hInstr := hnoInput instr (List.mem_cons_self ..)     have hRest : BFPr"
     },
     {
+      "name": "bhOutput_inner_map",
+      "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
+      "line": 244,
+      "unused": [
+        "\u03b1'",
+        "\u03b2'"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "proof_preview": "by   simp only [bhOutput, Fin.sum_univ_two, Matrix.cons_val_zero,     Matrix.cons_val_one, map_mul, map_ofNat, map_zero]   ring"
+    },
+    {
       "name": "cauchySeq_stepApprox_fixed",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
       "line": 1228,
@@ -379,6 +391,18 @@
       "total_hypotheses": 3,
       "confidence": "low",
       "proof_preview": "by   rw [fluxQuantumNatural]   field_simp"
+    },
+    {
+      "name": "laughlin_pumped_charge",
+      "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+      "line": 507,
+      "unused": [
+        "he",
+        "hh"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "proof_preview": "by   unfold pumpedCharge hallConductanceNatural   field_simp"
     },
     {
       "name": "neural_certified_gap_detection",
@@ -796,7 +820,7 @@
     {
       "name": "energy_ratio",
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "line": 230,
+      "line": 240,
       "unused": [
         "hR"
       ],
@@ -1368,7 +1392,7 @@
     {
       "name": "weinbergAngle_at_GUT",
       "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
-      "line": 288,
+      "line": 306,
       "unused": [
         "h\u03b1"
       ],
@@ -1400,10 +1424,10 @@
     }
   ],
   "stats": {
-    "total_findings": 124,
+    "total_findings": 126,
     "findings_with_3plus": 7,
     "high_confidence": 19,
-    "low_confidence": 105,
+    "low_confidence": 107,
     "high_confidence_3plus": 3
   }
 }

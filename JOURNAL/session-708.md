@@ -268,11 +268,15 @@ literal by more than its stated uncertainty.
    and is the natural continuation of this session's centerpiece.
 2. **The admission-tagging lint wiring** waits on `prop-2026-07-05-003`
    (L2-gated, open). When approved, it is a one-line `INTEGRITY_CHECKS` add.
-3. **hb 419's hypothesis is now fully answered** (five more pairs existed and
+3. **Tooling carry-forward:** `dashboard-yaml-lint.sh` emits
+   non-deterministic false "missing required field" errors (the close fleet
+   hit it on QuantumCloningTest.lean) — a small housekeeping fix for a
+   future session.
+4. **hb 419's hypothesis is now fully answered** (five more pairs existed and
    are locked). The remaining falsifier half — "the next such identity lock
    never fires on a real drift within 50 sessions" — is now armed across 8
    exact locks; nothing to build, just watch.
-4. Previous prediction calibration: s707 predicted "pass 23 only under the
+5. Previous prediction calibration: s707 predicted "pass 23 only under the
    hb 417 filter; the one genuine derivation is Buzek–Hillery; do not build
    the Lloyd lock as specified" — all three held exactly. The CyclicUniverse
    skip validates the filter's negative direction.
@@ -312,7 +316,17 @@ literal by more than its stated uncertainty.
   All flips reverted; grep-after-sed verified each application.
 - Adversarial verification: 4-lane recon fleet + 2 verify agents (pre-build);
   3-critic fleet (honesty/physics/xref) over the full session diff
-  (post-build) — findings applied before close (see close-out commit).
+  (post-build) — 6 actionable findings, ALL verified then applied: the Lloyd
+  gap's "1998-era constants" story refuted (the paper's own rounding,
+  provenance now stated as consistent-with), the Lloyd edge/center
+  conflation, the Rydberg 818.44 Hz decomposition (899.38 shift − 80.94
+  table rounding), the muon anchor re-proved against the committed band
+  OBJECT (its literal-restatement would not have caught the drift its own
+  prose warned about), GUT log-scale qualifiers (~17% in mass units), and a
+  FOURTH Lloyd literal copy found in GaiaSimulation.lean — docstring fixed +
+  co-locked (the printed value now breaks 4 sites across 3 files). The
+  sharpest meta-finding: two of the six were fresh errors in docstrings I
+  wrote THIS session — hb 420 confirmed on the auditor itself.
 - `check-admission-tags.py`: OK (13 bound, 24 markers, both directions).
 - Bound-widening ratchet: no theory bound widened (the SpectralTest
   `uncertainty` correction 2400→6400 is a Measurement σ restored to its

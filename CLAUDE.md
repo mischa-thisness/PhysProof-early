@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-05T14:21:12-06:00 -->
+<!-- Last updated: 2026-07-05T20:23:00-06:00 -->
 
 ## Current Project State
 
@@ -349,15 +349,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       707 sessions
+       708 sessions
 
 ### Next Priority
-1. **Pass 23 only under the hb 417 filter** — the tail is single-site value
-   locks; the one genuine derivation is Buzek–Hillery achievability
-   (M-tier). Do not build the Lloyd lock as specified (redesign needed).
-2. **The admission-tagging lint:** in-file `HONEST_OPEN_GAP` marker without
-   `.sorry-db` permanent tags = one-line integrity check; would have
-   prevented this session's misroute. Small housekeeping item.
-3. **The prose-vs-source auditor** (hb 420) keeps accumulating evidence:
-   three citation-defect catches in three sessions, all found by adversarial
+1. **The queue is EMPTY — do not invent a pass 24 from it.** Either re-run the
+   full-suite recon fresh (the s702 lesson: dry-pool labels go stale) or
+   commit to the multi-session builds: Casimir mode-sum (K-tier), ML
+   mean-energy QSL, BCS n=16 γ-enclosure, or **cloning optimality**
+   (symmetric-subspace) — which now has its substrate (`BuzekHillery.lean`)
+   and is the natural continuation of this session's centerpiece.
+2. **The admission-tagging lint wiring** waits on `prop-2026-07-05-003`
+   (L2-gated, open). When approved, it is a one-line `INTEGRITY_CHECKS` add.
 - …(truncated — see latest journal)

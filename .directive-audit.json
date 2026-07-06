@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-07-06T01:14:35Z",
+  "generated_at": "2026-07-06T02:23:00Z",
   "sessions_audited": 10,
   "directives_total": 44,
   "counts_by_status": {
@@ -40,7 +40,7 @@
     {
       "directive": "[pre-s310, superseded by s310] Emit 15-25 manual activity events + 10 thinking events + 3 SVGs per session. **(SUPERSEDED 2026-05-07 s422: canonical target lives in OPERATIONS.md \u00a7 Emission Protocol \"Session 310 axis split\" \u2014 **15 manual activity + 3 thinking + 1 SVG per session**. The s310 vocabulary halving (17 \u2192 11 primary + 6 deprecated event types) lowered the thinking floor from 10 to 3, and the lifecycle now auto-emits 1 mandatory session-end SVG plus opportunistic briefing/celebration SVGs. Companion: `scripts/meta-review.py` historically hardcoded 15/10/3; check the live file before relying on that count.)**",
       "status": "warn",
-      "evidence": "~5 manual events/session (below 15 target)",
+      "evidence": "~6 manual events/session (below 15 target)",
       "count": 5,
       "rule": "audit_emission_count"
     },
@@ -54,8 +54,8 @@
     {
       "directive": "[pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.",
       "status": "pass",
-      "evidence": "~2.7 SVG emissions/session + 653 session SVGs",
-      "count": 2,
+      "evidence": "~3.4 SVG emissions/session + 655 session SVGs",
+      "count": 3,
       "rule": "audit_svg_emissions"
     },
     {
