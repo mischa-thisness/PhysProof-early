@@ -100,11 +100,11 @@ architecture.
 -/
 
 /- REFERENCES
-PAPER: Chou et al., "Interferometric Constraints on Quantum Geometrical Shear Noise Correlations", Phys. Rev. Lett. 117, 111102 (2016)
+PAPER: Chou et al., "First Measurements of High Frequency Cross-Spectra from a Pair of Large Michelson Interferometers", Phys. Rev. Lett. 117, 111102 (2016)
   url: https://doi.org/10.1103/PhysRevLett.117.111102
   doi: 10.1103/PhysRevLett.117.111102
   cited_by: 58
-  "Holometer null result: no holographic noise at Planck scale sensitivity"
+  "Holometer null result: no holographic noise at Planck scale sensitivity. (The title 'Interferometric Constraints on Quantum Geometrical Shear Noise Correlations' belongs to the 2017 follow-up, Class. Quantum Grav. 34, 165005, arXiv:1703.08503 — see the @dashboard links block; s709 corrected the drift.)"
 
 PAPER: Tiesinga et al., "CODATA recommended values of the fundamental physical constants: 2018", Rev. Mod. Phys. 93, 025010 (2021)
   url: https://doi.org/10.1103/RevModPhys.93.025010

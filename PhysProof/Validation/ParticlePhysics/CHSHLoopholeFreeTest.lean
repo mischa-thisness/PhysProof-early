@@ -199,7 +199,8 @@ def giustina_chsh : Measurement where
 /-- Storz et al. (Nature 617, 265, 2023) — ETH Zurich superconducting-circuit
     loophole-free Bell test: S = 2.0747 ± 0.0033 over ~1.07 million experimental
     trials, p-value < 10⁻¹⁰⁸. Tightest CHSH measurement to date by orders of
-    magnitude (p-value 10⁹⁹× tighter than the 2015 photon experiments), and the
+    magnitude: the p-value is ~10¹⁰⁰× tighter than Shalm 2015 (5.9×10⁻⁹) and
+    ~10⁷⁸× tighter than Giustina 2015 (3.74×10⁻³¹, the true 2015 best), and the
     first on a superconducting-circuit platform. -/
 def storz_chsh : Measurement where
   experimentName := "Storz 2023 CHSH (loophole-free, superconducting circuits, ETH Zurich)"
@@ -338,8 +339,9 @@ theorem storz_chsh_value : (storz_chsh.value : ℝ) = 20747 / 10000 := by
     on three independent physical platforms — electron spins (NV centers),
     photons, and superconducting circuits — each violate the CHSH LHV
     bound `S ≤ 2`. The Storz superconducting result (2023) tightened the
-    p-value from ~10⁻⁹ (2015 best) to <10⁻¹⁰⁸, an improvement of ~99 orders
-    of magnitude. Cross-platform agreement is the empirical foundation of
+    p-value from ≤ 3.74×10⁻³¹ (2015 best, Giustina) to <10⁻¹⁰⁸, an improvement
+    of ~78 orders of magnitude (~100 orders vs Shalm's 5.9×10⁻⁹, which was the
+    weaker of the two 2015 photonic bounds). Cross-platform agreement is the empirical foundation of
     the It-from-Bit chain: nature is genuinely non-local in the way QM
     predicts, ruling out local hidden-variable interpretations. -/
 theorem all_four_lhv_violations :
