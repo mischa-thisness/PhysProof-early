@@ -81,7 +81,7 @@ breaks: A drawn line between two masses reads as generic correlation, but entang
   lean_def: bmv_accumulated_entangling_phase
   value: 1
   uncertainty: 0
-  unit: "rad (proposed, ~ G m^2 t / (ħ d^3))"
+  unit: "rad (proposed, ~ G m^2 t / (ħ d))"
   theory_bound: "[0.1, 10]"
   theory_bound_name: "Detectable-entanglement regime: an O(0.1-10) rad relative phase is needed for a measurable entanglement witness"
   pass: true
@@ -178,6 +178,7 @@ PAPER: "Classical theories of gravity produce entanglement", Nature (2025)
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.QuantumGravity.BekensteinTest
+import PhysProof.Validation.FundamentalConstantsTest
 import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
@@ -232,9 +233,15 @@ def bmv_required_coherence_time : Measurement where
   dimension := Dimension.time_
 
 /-- **BMV accumulated entangling phase** (PROPOSAL): ~1 rad, the
-    gravitationally-induced relative phase `φ ~ G m^2 t / (ħ d^3)` at the
+    gravitationally-induced relative phase `φ ~ G m^2 t / (ħ d)` at the
     design point. A phase of order 0.1-10 rad is needed for a measurable
-    entanglement witness. Design parameter; not performed. -/
+    entanglement witness. Design parameter; not performed.
+
+    (Formula corrected session 708: two surfaces here carried
+    `G m^2 t / (ħ d^3)`, which is dimensionally wrong — it carries m⁻².
+    The Newtonian interaction phase goes as `1/d`, per Bose et al. 2017;
+    the derivation is now kernel-checked in `bmvNewtonianPhase_derived`
+    below.) -/
 def bmv_accumulated_entangling_phase : Measurement where
   experimentName := "BMV accumulated entangling phase (PROPOSAL)"
   source := "Bose et al., PRL 119, 240401 (2017) — PROPOSAL"
@@ -325,6 +332,70 @@ theorem bmv_witness_requires_locc
     NonClassical :=
   hInference hLOCC hGIE
 
+/-! ## Pass 23: the design phase DERIVED from the four design literals
+
+Until this pass the four design-parameter Measurements (mass, separation,
+time, phase) backed nothing beyond nonnegativity — flipping any of them
+broke nothing. The Newtonian entangling phase `φ = G m² t / (ħ d)` is now
+computed as exact rational arithmetic THROUGH the Measurement value
+projections, so every design literal is load-bearing: a flip in any of
+the four (or in the shared CODATA `G`) breaks the build. -/
+
+/-- **The BMV Newtonian entangling phase, derived (pass 23).**
+    `φ = G m² t / (ħ d)` evaluated at the proposal's design point, as
+    exact rational arithmetic through the Measurement projections:
+    `G` from `gravitational_constant_scaled` (CODATA, shared with
+    `FundamentalConstantsTest` — ×10⁻¹¹ for SI), `m = value × 10⁻¹⁴ kg`,
+    `t = value` s, `d = value` µm `= value/10⁶` m, and the CODATA-2022
+    `ħ = 1.054571817 × 10⁻³⁴ J·s` (in-file rational; the repo has no
+    SI-valued `ħ` def — `PhysicalConstants.lean` works in `ħ = 1` natural
+    units). Exact value: `533944000/1054571817 ≈ 0.5063 rad`.
+
+    **Honest scope:** the simplified single-distance Newtonian estimate at
+    THIS file's parameterization — NOT Bose et al.'s branch-resolved
+    differential phase `Δφ_RL` over `d ± Δx` (their §design uses
+    `d ≈ 450 µm`, `Δx = 250 µm`, `τ = 2.5 s`); that differential form
+    stays open. The proposal's order-of-magnitude literal `1 rad` is a
+    design input, not a derived quantity — the derived value sits at
+    `~0.51 rad`, same order, locked below. -/
+noncomputable def bmvNewtonianPhase_derived : ℚ :=
+  (gravitational_constant_scaled.value / 10 ^ 11) *
+    (bmv_test_mass.value / 10 ^ 14) ^ 2 *
+    bmv_required_coherence_time.value /
+    ((1054571817 / 10 ^ 43) * (bmv_superposition_separation.value / 10 ^ 6))
+
+/-- The derived phase is exactly `533944000/1054571817` — the value the
+    four design literals + CODATA `G`/`ħ` jointly determine. Flip test:
+    any change to mass, separation, time, or `G` breaks this equality. -/
+theorem bmvNewtonianPhase_derived_eq :
+    bmvNewtonianPhase_derived = 533944000 / 1054571817 := by
+  unfold bmvNewtonianPhase_derived
+  simp only [gravitational_constant_scaled, bmv_test_mass,
+    bmv_required_coherence_time, bmv_superposition_separation]
+  norm_num
+
+/-- **The derived phase sits in the detectable-entanglement band**
+    `[0.1, 10]` rad — the same band the proposal literal is tested
+    against (`BMVDetectabilityTest`). The design's detectability claim
+    now rests on a computed number, not only on the quoted `~1 rad`. -/
+theorem bmv_phase_derived_in_detectable_band :
+    bmvNewtonianPhase_derived ∈ Set.Icc (1 / 10 : ℚ) 10 := by
+  rw [bmvNewtonianPhase_derived_eq, Set.mem_Icc]
+  constructor <;> norm_num
+
+/-- **The derived phase matches the proposal's order-of-magnitude literal**
+    to within `1/2`: `|0.5063… − 1| = 0.4937 ≤ 0.5`. The margin is thin
+    (0.0063) by construction — the proposal quotes `~1 rad` as an
+    order-of-magnitude design figure and the single-distance Newtonian
+    estimate gives `0.51 rad`; exact equality is NOT claimed (and would
+    be false). -/
+theorem bmv_phase_derived_matches_order :
+    |bmvNewtonianPhase_derived - (bmv_accumulated_entangling_phase.value : ℚ)| ≤ 1 / 2 := by
+  rw [bmvNewtonianPhase_derived_eq]
+  simp only [bmv_accumulated_entangling_phase]
+  rw [abs_le]
+  constructor <;> norm_num
+
 /-! ## Popper falsifier (schema for a future null result) -/
 
 /-- **Popper-style falsifier for the quantum-mediator hypothesis.** The BMV
@@ -372,9 +443,16 @@ theorem bmv_falsifier_no_entanglement (T : Prop) (measuredPhase : ℝ)
 #check naive_gie_witness_refuted_by_semiclassical
 #check bmv_witness_requires_locc
 #check bmv_falsifier_no_entanglement
+#check bmvNewtonianPhase_derived
+#check bmvNewtonianPhase_derived_eq
+#check bmv_phase_derived_in_detectable_band
+#check bmv_phase_derived_matches_order
 
 /-! ## Sorry / axiom regression guards -/
 
+assert_no_sorry bmvNewtonianPhase_derived_eq
+assert_no_sorry bmv_phase_derived_in_detectable_band
+assert_no_sorry bmv_phase_derived_matches_order
 assert_no_sorry bmvDetectabilityTest_consistent
 assert_no_sorry naive_gie_witness_refuted_by_semiclassical
 assert_no_sorry bmv_witness_requires_locc
