@@ -300,6 +300,130 @@ theorem newtonian_mercury_falsified :
 #check gw170817ChirpMassTest_consistent
 #check newtonian_mercury_falsified
 
+/-! ## The GR perihelion advance, DERIVED from orbital elements (s709)
+
+Until now the `theory_bound_name` `GR: 42.98 arcsec/century` and the
+asserted band `[42.5, 43.5]` were bare prose/literals — nothing tied the
+42.98 to the general-relativistic formula and Mercury's orbit. Here the
+first-post-Newtonian perihelion advance is evaluated from independent
+orbital/solar literals, and the famous `≈ 42.98"/century` falls out as a
+kernel-checked rational, agreeing with the Park 2017 MESSENGER-ranging
+measurement at 1σ.
+
+**The π-cancellation (why this is exact rational arithmetic).** The 1PN
+per-orbit advance is `Δϖ = 6π GM / (c² a (1 − e²))` radians. Converting
+radians → arcseconds multiplies by `648000/π` (since `π rad = 180° =
+648000″`), so **π cancels exactly**:
+
+    Δϖ (arcsec/orbit) = 6·648000·GM / (c² a (1 − e²))
+                      = 3888000·GM / (c² a (1 − e²)).
+
+Multiplying by the orbits-per-Julian-century `36525 / T` gives a pure
+rational expression in the SI-exact `c` and the measured orbital elements.
+
+**Honest scope.** Kernel-checked here: the unit-conversion arithmetic,
+the rational evaluation, and the interval memberships. **Cited, NOT
+derived in Lean:** the per-orbit formula `6π GM / (c² a (1−e²))` itself,
+which is the standard 1PN result of general relativity (Einstein 1915;
+see e.g. Misner-Thorne-Wheeler §40, Park et al. 2017) — it enters as a
+literal expression, not a consequence of the Einstein field equations
+formalized in this repo. `GM_⊙ = 1.32712440018×10²⁰ m³/s²` is the JPL
+DE430 heliocentric gravitational constant (TDB-compatible); the IAU 2015
+nominal `1.3271244×10²⁰` gives the same `42.9807` to this precision. -/
+
+/-- Sun's heliocentric gravitational constant `GM_⊙` (JPL DE430,
+    m³ s⁻²). -/
+def sunGravParam_m3_s2 : ℚ := 132712440018 * 10 ^ 9
+
+/-- Mercury orbital semi-major axis `a` (m). -/
+def mercurySemiMajorAxis_m : ℚ := 5790905 * 10 ^ 4
+
+/-- Mercury orbital eccentricity `e` (dimensionless). -/
+def mercuryEccentricity : ℚ := 2056306 / 10 ^ 7
+
+/-- Mercury sidereal orbital period `T` (days). -/
+def mercuryPeriod_days : ℚ := 879691 / 10 ^ 4
+
+/-- Speed of light `c` (m s⁻¹, SI-2019 exact). -/
+def speedOfLight_m_s : ℚ := 299792458
+
+/-- Julian century (days). -/
+def julianCentury_days : ℚ := 36525
+
+/-- **The GR perihelion advance of Mercury**, arcsec per Julian century,
+    as a pure rational: `3888000·GM / (c² a (1−e²)) · (36525/T)`. The
+    `6π·(648000/π)` conversion has cancelled π exactly (see the section
+    docstring). -/
+noncomputable def mercuryGRPrecession_arcsec_per_century : ℚ :=
+  3888000 * sunGravParam_m3_s2 /
+      (speedOfLight_m_s ^ 2 * mercurySemiMajorAxis_m *
+        (1 - mercuryEccentricity ^ 2)) *
+    (julianCentury_days / mercuryPeriod_days)
+
+/-- **The GR prediction nails 42.98.** The derived first-principles
+    perihelion advance lies in the tight window `(42.98, 42.981)`,
+    reproducing the textbook `42.98"/century` from the orbital literals
+    alone. Flip test: any material drift in `GM`, `a`, `e`, `T`, or the
+    conversion constant `3888000` moves the value out of this window and
+    fails `norm_num`. -/
+theorem mercuryGRPrecession_enclosure :
+    (4298 / 100 : ℚ) < mercuryGRPrecession_arcsec_per_century ∧
+    mercuryGRPrecession_arcsec_per_century < 42981 / 1000 := by
+  constructor <;>
+    · unfold mercuryGRPrecession_arcsec_per_century sunGravParam_m3_s2
+        mercurySemiMajorAxis_m mercuryEccentricity mercuryPeriod_days
+        speedOfLight_m_s julianCentury_days
+      norm_num
+
+/-- **The asserted band is now a derived consequence.** The
+    `MercuryPerihelionTest` theoretical bound `[42.5, 43.5]` — previously a
+    bare literal — contains the GR prediction computed from independent
+    orbital elements. -/
+theorem mercuryGRPrecession_in_asserted_band :
+    (mercuryGRPrecession_arcsec_per_century : ℝ) ∈
+      Set.Icc (425 / 10 : ℝ) (435 / 10) := by
+  rw [Set.mem_Icc]
+  obtain ⟨hlo, hhi⟩ := mercuryGRPrecession_enclosure
+  constructor
+  · have : (425 / 10 : ℝ) < mercuryGRPrecession_arcsec_per_century := by
+      have := (Rat.cast_lt (K := ℝ)).mpr hlo
+      push_cast at this ⊢; linarith
+    linarith
+  · have : (mercuryGRPrecession_arcsec_per_century : ℝ) < 435 / 10 := by
+      have := (Rat.cast_lt (K := ℝ)).mpr hhi
+      push_cast at this ⊢; linarith
+    linarith
+
+/-- **GR agrees with the MESSENGER-ranging measurement at 1σ.** The
+    derived GR prediction (`42.98069"/century`) sits inside the Park
+    2017 residual `42.9799 ± 0.0009` — i.e.
+    `|GR_derived − measured| < σ_measured`. This is the modern form of
+    Einstein's 1915 Mercury test: the first-principles GR precession,
+    evaluated from the orbital elements, reproduces the measured
+    anomalous residual to within its experimental uncertainty. (The
+    agreement holds at the specific published elements used above; the
+    exact margin is `≈ 0.00079″ < 0.0009″`.) -/
+theorem mercuryGRPrecession_matches_measured :
+    |(mercuryGRPrecession_arcsec_per_century : ℝ) -
+        (mercury_perihelion_residual.value : ℝ)| <
+      (mercury_perihelion_residual.uncertainty : ℝ) := by
+  have hval : (mercury_perihelion_residual.value : ℝ) = 429799 / 10000 :=
+    mercury_perihelion_residual_value
+  have hunc : (mercury_perihelion_residual.uncertainty : ℝ) = 9 / 10000 := by
+    simp [mercury_perihelion_residual]
+  rw [hval, hunc, abs_lt]
+  refine ⟨?_, ?_⟩ <;>
+    · unfold mercuryGRPrecession_arcsec_per_century sunGravParam_m3_s2
+        mercurySemiMajorAxis_m mercuryEccentricity mercuryPeriod_days
+        speedOfLight_m_s julianCentury_days
+      push_cast
+      norm_num
+
+#check mercuryGRPrecession_arcsec_per_century
+#check mercuryGRPrecession_enclosure
+#check mercuryGRPrecession_in_asserted_band
+#check mercuryGRPrecession_matches_measured
+
 /-! ## Long-chain reasoning: classical-era + PTA bundle -/
 
 /-- **Long-chain reasoning theorem** bundling Mercury perihelion (1859
