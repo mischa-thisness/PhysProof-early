@@ -230,9 +230,25 @@ fi
 if [ "$BUILD_CACHED" = false ]; then
     BUILD_OUT=$(LAKE_NO_EMIT=1 bash scripts/lake-build.sh 2>&1 || true)
     ERRORS=$(echo "$BUILD_OUT" | grep -c "error:" 2>/dev/null || true)
+    BUILD_RETRIED=false
+    if [ "$ERRORS" -gt 0 ]; then
+        # s711 stale-state guard: a failed first build can reflect stale .lake
+        # state left by a crashed prior session (observed s711: the first build
+        # replayed errors whose line numbers matched a pre-commit version of
+        # CyclicUniverseTest.lean while the committed tree built clean). Retry
+        # once before reporting — real errors survive the retry (only failing
+        # modules re-elaborate); stale ones recover.
+        echo "   First build reported $ERRORS error(s) — retrying once (stale-state guard)..."
+        BUILD_RETRIED=true
+        BUILD_OUT=$(LAKE_NO_EMIT=1 bash scripts/lake-build.sh 2>&1 || true)
+        ERRORS=$(echo "$BUILD_OUT" | grep -c "error:" 2>/dev/null || true)
+        if [ "$ERRORS" -eq 0 ]; then
+            echo "   Retry clean — first failure was stale build state (recovered)"
+        fi
+    fi
     BUILD_ERRORS=""
     if [ "$ERRORS" -gt 0 ]; then
-        # Capture ALL build errors
+        # Capture ALL build errors (these survived a retry — genuinely present at HEAD)
         BUILD_ERRORS=$(echo "$BUILD_OUT" | grep -B1 -A5 "error:")
     else
         # Clean build — touch the cache stamp
@@ -798,6 +814,7 @@ export TOTAL DONE READY BLOCKED STUCK SORRY_COUNT WEAK_AXIOMS
 export TMPDIR_SESSION
 export PROJECT_DIR
 if [ "$BUILD_CACHED" = true ]; then export BUILD_CACHED=true; else export BUILD_CACHED=false; fi
+if [ "${BUILD_RETRIED:-false}" = true ]; then export BUILD_RETRIED=true; else export BUILD_RETRIED=false; fi
 if $WARM_START; then export WARM_START=true; else export WARM_START=false; fi
 
 # Clear any stale briefing-degraded sentinel before composing. A successful

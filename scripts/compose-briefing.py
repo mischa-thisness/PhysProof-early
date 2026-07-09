@@ -91,6 +91,7 @@ WARM_START = os.environ.get("WARM_START", "false") == "true"
 BRIEFING_LAZY = os.environ.get("BRIEFING_LAZY", "1") != "0"
 
 BUILD_CACHED = os.environ.get("BUILD_CACHED", "false") == "true"
+BUILD_RETRIED = os.environ.get("BUILD_RETRIED", "false") == "true"
 ERRORS = int(os.environ.get("ERRORS", "0") or "0")
 BUILD_ERRORS = os.environ.get("BUILD_ERRORS", "")
 
@@ -991,8 +992,27 @@ def s_build_status() -> str:
     else:
         head = f"❌ **{ERRORS} build errors — FIX THESE FIRST**"
     lines = [head]
+    # s711 provenance stamp: pin the build verdict to a commit + time so a
+    # reader can tell whether the reported state describes the tree they are
+    # looking at (the s711 stale-error incident: 6 errors reported against a
+    # tree that built clean — error line numbers matched a pre-commit file).
+    try:
+        sha = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"], cwd=PROJECT_DIR,
+            capture_output=True, text=True, timeout=5, check=False
+        ).stdout.strip() or "?"
+    except Exception:
+        sha = "?"
+    stamp_bits = [f"verdict for HEAD `{sha}` at {now_iso()}"]
     if BUILD_CACHED:
-        lines.append("*(build was cached — no changes since last clean compile)*")
+        stamp_bits.append("build cached — no changes since last clean compile")
+    if BUILD_RETRIED:
+        stamp_bits.append(
+            "first build attempt failed and was retried once (stale-state guard); "
+            + ("errors below survived the retry — genuinely present"
+               if ERRORS else "retry came back clean (first failure was stale state)")
+        )
+    lines.append(f"*({' · '.join(stamp_bits)})*")
     if BUILD_ERRORS:
         lines.append("")
         lines.append("```")

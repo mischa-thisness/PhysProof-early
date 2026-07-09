@@ -1,0 +1,95 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  (24, 44, 262, 17, "Session 711 · the horizon")
+  (24, 68, 290, 17, "thermometer: T = H/2pi, derived")
+  (99, 110, 138, 12, "GENUINE · AXIOM-CLEAN")
+  (24, 152, 262, 14, "The universe's horizon glows at a")
+  (24, 174, 254, 14, "temperature set by how fast space")
+  (24, 196, 270, 14, "expands. Today that number stopped")
+  (24, 218, 270, 14, "being a quote and became a theorem.")
+  (155, 262, 92, 12, "cosmic horizon")
+  (192, 352, 48, 11, "observer")
+  (52, 452, 208, 14, "Lambda = 2.888x10^-122 (measured)")
+  (52, 472, 160, 11, "Planck 2018 · Planck units")
+  (40, 524, 246, 14, "S = 3pi/GL -> 10^122 - bit capacity")
+  (40, 566, 185, 14, "T = H/2pi with H = sqrt(L/3)")
+  (40, 592, 205, 11, "sqrt squeezed: 28812 <= 28880 <= 29403")
+  (40, 628, 284, 12, "derived [-34,-33] inside asserted [-35,-31]")
+  (40, 694, 18, 11, "-35")
+  (135, 694, 18, 11, "-34")
+  (230, 694, 18, 11, "-33")
+  (325, 694, 18, 11, "-32")
+  (420, 694, 18, 11, "-31")
+  (24, 734, 300, 14, "logb 10 T in Icc(-34)(-33) sub Icc(-35)(-31)")
+  (24, 756, 300, 11, "axiom-clean · flip: 0.28% Lambda drift breaks the bracket")
+  (24, 796, 357, 11, "session 711 · pass 26 · CyclicUniverseTest.lean · fcd3549a8")
+-->
+  <defs>
+    <radialGradient id="glow711m" cx="50%" cy="50%" r="50%">
+      <stop offset="70%" stop-color="#0e1420" stop-opacity="0"/>
+      <stop offset="92%" stop-color="#e8b04a" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#e8b04a" stop-opacity="0.65"/>
+    </radialGradient>
+    <marker id="arr711m" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#7fb4d8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="460" height="820" fill="#0e1420"/>
+
+  <!-- title -->
+  <text x="24" y="44" font-size="17" font-style="italic" fill="#e8e2d4">Session 711 · the horizon</text>
+  <text x="24" y="68" font-size="17" font-style="italic" fill="#e8e2d4">thermometer: T = H/2π, derived</text>
+  <rect x="88" y="92" width="164" height="24" rx="12" fill="none" stroke="#5fae72" stroke-width="1.2"/>
+  <text x="99" y="110" font-size="12" fill="#8fd0a0">GENUINE · AXIOM-CLEAN</text>
+
+  <!-- metaphor -->
+  <text x="24" y="152" font-size="14" fill="#c9c2b2">The universe&#8217;s horizon glows at a</text>
+  <text x="24" y="174" font-size="14" fill="#c9c2b2">temperature set by how fast space</text>
+  <text x="24" y="196" font-size="14" fill="#c9c2b2">expands. Today that number stopped</text>
+  <text x="24" y="218" font-size="14" fill="#c9c2b2">being a quote and became a theorem.</text>
+
+  <!-- diagram 1: horizon -->
+  <text x="155" y="262" font-size="12" fill="#e8b04a">cosmic horizon</text>
+  <circle cx="230" cy="330" r="60" fill="url(#glow711m)" stroke="#e8b04a" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <circle cx="230" cy="330" r="3.4" fill="#e8e2d4"/>
+  <text x="192" y="352" font-size="11" fill="#9aa7b8">observer</text>
+  <line x1="230" y1="330" x2="272" y2="298" stroke="#4a5a70" stroke-width="0.8"/>
+  <line x1="230" y1="330" x2="192" y2="288" stroke="#4a5a70" stroke-width="0.8"/>
+  <line x1="230" y1="330" x2="186" y2="356" stroke="#4a5a70" stroke-width="0.8"/>
+  <line x1="230" y1="330" x2="258" y2="380" stroke="#4a5a70" stroke-width="0.8"/>
+
+  <!-- diagram 2: one constant, two consequences -->
+  <rect x="40" y="434" width="380" height="48" rx="6" fill="#141d2c" stroke="#7fb4d8" stroke-width="1.2"/>
+  <text x="52" y="452" font-size="14" fill="#dce4ee">Λ = 2.888×10⁻¹²² (measured)</text>
+  <text x="52" y="472" font-size="11" fill="#9aa7b8">Planck 2018 · Planck units</text>
+  <line x1="120" y1="482" x2="90" y2="512" stroke="#7fb4d8" stroke-width="1.3" marker-end="url(#arr711m)"/>
+  <line x1="230" y1="482" x2="230" y2="552" stroke="#7fb4d8" stroke-width="1.3" marker-end="url(#arr711m)"/>
+  <text x="40" y="524" font-size="14" fill="#8fd0a0">S = 3π/GΛ → 10¹²² — bit capacity</text>
+  <text x="40" y="566" font-size="14" fill="#8fd0a0">T = H/2π with H = √(Λ/3)</text>
+  <text x="40" y="592" font-size="11" fill="#9aa7b8">√ squeezed: 28812 ≤ 28880 ≤ 29403</text>
+
+  <!-- diagram 3: log10 axis, nested bands -->
+  <text x="40" y="628" font-size="12" fill="#8fd0a0">derived [-34,-33] inside asserted [-35,-31]</text>
+  <rect x="40" y="644" width="380" height="18" fill="none" stroke="#9aa7b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <rect x="135" y="647" width="95" height="12" fill="#5fae72" fill-opacity="0.35" stroke="#8fd0a0" stroke-width="1.4"/>
+  <circle cx="162" cy="653" r="3" fill="#e8b04a"/>
+  <line x1="40" y1="672" x2="420" y2="672" stroke="#9aa7b8" stroke-width="1"/>
+  <line x1="40" y1="668" x2="40" y2="676" stroke="#9aa7b8" stroke-width="1"/>
+  <line x1="135" y1="668" x2="135" y2="676" stroke="#9aa7b8" stroke-width="1"/>
+  <line x1="230" y1="668" x2="230" y2="676" stroke="#9aa7b8" stroke-width="1"/>
+  <line x1="325" y1="668" x2="325" y2="676" stroke="#9aa7b8" stroke-width="1"/>
+  <line x1="420" y1="668" x2="420" y2="676" stroke="#9aa7b8" stroke-width="1"/>
+  <text x="40" y="694" font-size="11" fill="#9aa7b8" text-anchor="middle">-35</text>
+  <text x="135" y="694" font-size="11" fill="#9aa7b8" text-anchor="middle">-34</text>
+  <text x="230" y="694" font-size="11" fill="#9aa7b8" text-anchor="middle">-33</text>
+  <text x="325" y="694" font-size="11" fill="#9aa7b8" text-anchor="middle">-32</text>
+  <text x="420" y="694" font-size="11" fill="#9aa7b8" text-anchor="middle">-31</text>
+
+  <!-- exact statement -->
+  <text x="24" y="734" font-size="14" fill="#dce4ee">logb 10 T ∈ Icc(-34)(-33) ⊆ Icc(-35)(-31)</text>
+  <text x="24" y="756" font-size="11" fill="#9aa7b8">axiom-clean · flip: 0.28% Λ drift breaks the bracket</text>
+
+  <!-- footer -->
+  <text x="24" y="796" font-size="11" font-style="italic" fill="#6b7a8d">session 711 · pass 26 · CyclicUniverseTest.lean · fcd3549a8</text>
+</svg>
