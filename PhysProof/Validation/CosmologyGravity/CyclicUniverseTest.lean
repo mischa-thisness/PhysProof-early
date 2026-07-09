@@ -406,4 +406,149 @@ theorem de_sitter_entropy_log10_matches_derived :
 #check @dS_entropy_log10_band_derived
 #check @de_sitter_entropy_log10_band_is_derived
 
+/-! ### The de Sitter temperature band, DERIVED from the Gibbons-Hawking law (pass 26)
+
+The validation node `de_sitter_temperature_log10_eV` asserts `log₁₀(T_dS/eV) ≈ -33 ∈
+[-35,-31]` as a free literal. Here that band is *derived*: we instantiate the symbolic
+Gibbons-Hawking law `T = H/(2π)` (`DeSitterPatch.temperature`, proved sorry-free/axiom-free
+in `DeSitterConstraints.lean`) on the de Sitter patch whose Hubble rate is fixed by the
+measured cosmological constant, `H = √(Λ/3)`, convert Planck units → eV via the CODATA
+Planck energy, and show the `log₁₀` lands in `[-34,-33]` — a witness-depth upgrade from
+asserted to derived, mirroring `de_sitter_entropy_log10_matches_derived` above.
+
+The honest scope, stated up front (the s710 m87 lesson — name the constraint, don't let
+the identifier overclaim): the Hubble rate used is the **asymptotic de Sitter rate**
+`H_∞ = √(Λ/3)` (the ΛCDM attractor the paper's de Sitter interpretation targets), not
+today's `H₀` (which the node's YAML prose names and which includes matter:
+`H₀ = H_∞/√Ω_Λ ≈ 1.21 H_∞`). `T(H₀) ≈ 2.3×10⁻³⁴ eV` and `T(H_∞) ≈ 1.9×10⁻³⁴ eV` both
+have `log₁₀` in `[-34,-33]`, so only **band membership** is claimed — never the literal
+`-33`. As in the entropy sibling, the noncomputable `Real.logb`/`Real.sqrt` are never
+evaluated to decimals: the whole argument is a rational two-sided bracket
+(`√` bounded by squaring, `π` by `3 < π < 3.15`) lifted through `logb` monotonicity. -/
+
+/-- The de Sitter patch fixed by the measured cosmological constant: `H = √(Λ/3)` (the
+    asymptotic ΛCDM Hubble rate) at `G = 1` in Planck units. -/
+noncomputable def measuredDeSitterPatch : DeSitterPatch where
+  H := Real.sqrt (measuredLambdaPlanck / 3)
+  G := 1
+  H_pos := Real.sqrt_pos.mpr (div_pos measuredLambdaPlanck_pos (by norm_num))
+  G_pos := one_pos
+
+/-- **Wiring**: the patch's cosmological constant `Λ = 3H²` recovers exactly the measured
+    `Λ` — the patch is *the* de Sitter geometry of the measured universe, so its
+    `DeSitterPatch.temperature` is the derived Gibbons-Hawking temperature at measured `Λ`. -/
+theorem measuredDeSitterPatch_cosmologicalConstant :
+    measuredDeSitterPatch.cosmologicalConstant = measuredLambdaPlanck := by
+  unfold DeSitterPatch.cosmologicalConstant measuredDeSitterPatch
+  rw [Real.sq_sqrt (le_of_lt (div_pos measuredLambdaPlanck_pos (by norm_num))),
+    mul_div_cancel₀ _ (by norm_num : (3 : ℝ) ≠ 0)]
+
+/-- Planck energy in eV: `E_P = √(ℏc⁵/G) = 1.22089×10²⁸ eV` (CODATA 2018,
+    `E_P = 1.956082×10⁹ J`, `1 eV = 1.602177×10⁻¹⁹ J`). The fixed Planck-units → eV
+    conversion scale for the derived temperature. -/
+noncomputable def planckEnergy_eV : ℝ := 122089 * 10 ^ 23
+
+/-- The derived de Sitter temperature in eV: the Gibbons-Hawking `T = H/(2π)`
+    (`DeSitterPatch.temperature`) on the measured-Λ patch, converted from Planck units
+    to eV. Numerically `≈ 1.9×10⁻³⁴ eV`; only the `[10⁻³⁴, 10⁻³³]` bracket is proved. -/
+noncomputable def derived_dS_temperature_eV : ℝ :=
+  measuredDeSitterPatch.temperature * planckEnergy_eV
+
+theorem derived_dS_temperature_eV_eq :
+    derived_dS_temperature_eV
+      = Real.sqrt (measuredLambdaPlanck / 3) / (2 * Real.pi) * planckEnergy_eV := rfl
+
+/-- **The Hubble-rate rational bracket.** `√(Λ/3)` at the measured `Λ` is bracketed
+    between `9.8×10⁻⁶²` and `9.9×10⁻⁶²`, by squaring both rational ends
+    (`28812 ≤ 28880 ≤ 29403` after clearing powers of ten). No square root is
+    evaluated — both directions ride `Real.sqrt_le_sqrt` + `Real.sqrt_sq`. -/
+theorem measuredH_bracket :
+    (98 : ℝ) / 10 ^ 63 ≤ Real.sqrt (measuredLambdaPlanck / 3) ∧
+      Real.sqrt (measuredLambdaPlanck / 3) ≤ 99 / 10 ^ 63 := by
+  constructor
+  · rw [show (98 : ℝ) / 10 ^ 63 = Real.sqrt ((98 / 10 ^ 63) ^ 2) from
+      (Real.sqrt_sq (by positivity)).symm]
+    apply Real.sqrt_le_sqrt
+    unfold measuredLambdaPlanck
+    norm_num
+  · rw [show (99 : ℝ) / 10 ^ 63 = Real.sqrt ((99 / 10 ^ 63) ^ 2) from
+      (Real.sqrt_sq (by positivity)).symm]
+    apply Real.sqrt_le_sqrt
+    unfold measuredLambdaPlanck
+    norm_num
+
+/-- **The de Sitter temperature rational bracket.** At the measured `Λ`, the derived
+    Gibbons-Hawking temperature converted to eV is bracketed between `10⁻³⁴` and `10⁻³³`,
+    using only the `√` bracket above and `3 < π < 3.15`. Pure rational/`π`-bound
+    arithmetic — no logarithm, no square root, no decimal is evaluated. -/
+theorem derived_dS_temperature_eV_bracket :
+    (1 : ℝ) / 10 ^ 34 ≤ derived_dS_temperature_eV ∧
+      derived_dS_temperature_eV ≤ 1 / 10 ^ 33 := by
+  obtain ⟨hlo, hhi⟩ := measuredH_bracket
+  rw [derived_dS_temperature_eV_eq]
+  unfold planckEnergy_eV
+  constructor
+  · calc (1 : ℝ) / 10 ^ 34
+        ≤ (98 / 10 ^ 63) / (63 / 10) * (122089 * 10 ^ 23) := by norm_num
+      _ ≤ Real.sqrt (measuredLambdaPlanck / 3) / (2 * Real.pi) * (122089 * 10 ^ 23) := by
+          (gcongr; linarith [Real.pi_lt_d2, Real.pi_gt_three])
+  · calc Real.sqrt (measuredLambdaPlanck / 3) / (2 * Real.pi) * (122089 * 10 ^ 23)
+        ≤ (99 / 10 ^ 63) / (2 * 3) * (122089 * 10 ^ 23) := by
+          (gcongr; linarith [Real.pi_lt_d2, Real.pi_gt_three])
+      _ ≤ 1 / 10 ^ 33 := by norm_num
+
+/-- **The de Sitter temperature band [-34,-33], DERIVED.** The `log₁₀` of the
+    Gibbons-Hawking temperature (in eV) at the measured `Λ` lands in `[-34,-33]`. The
+    band is *witnessed* by `T = H/(2π)` on the measured-Λ patch via `logb` monotonicity
+    over the rational bracket — not asserted. -/
+theorem dS_temperature_log10_band_derived :
+    Real.logb 10 derived_dS_temperature_eV ∈ Set.Icc (-34 : ℝ) (-33) := by
+  obtain ⟨hlo, hhi⟩ := derived_dS_temperature_eV_bracket
+  have hTpos : 0 < derived_dS_temperature_eV :=
+    lt_of_lt_of_le (by positivity) hlo
+  have hlog : ∀ n : ℕ, Real.logb 10 ((1 : ℝ) / 10 ^ n) = -(n : ℝ) := by
+    intro n
+    rw [one_div, Real.logb_inv, Real.logb_pow,
+      Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 10)]
+    ring
+  refine ⟨?_, ?_⟩
+  · calc (-34 : ℝ) = Real.logb 10 ((1 : ℝ) / 10 ^ 34) := by rw [hlog]; norm_num
+      _ ≤ Real.logb 10 derived_dS_temperature_eV :=
+          Real.logb_le_logb_of_le (by norm_num) (by positivity) hlo
+  · calc Real.logb 10 derived_dS_temperature_eV
+        ≤ Real.logb 10 ((1 : ℝ) / 10 ^ 33) :=
+          Real.logb_le_logb_of_le (by norm_num) hTpos hhi
+      _ = -33 := by rw [hlog]; norm_num
+
+/-- **Witness-depth upgrade (derived bound, matches-derived idiom).** The node's
+    theoretical `log₁₀` temperature window `[-35,-31]` is no longer a free literal: the
+    Gibbons-Hawking law `T = H/(2π)` (`DeSitterPatch.temperature`), instantiated on the
+    patch whose `Λ = 3H²` is the measured cosmological constant
+    (`measuredDeSitterPatch_cosmologicalConstant`), *derives*
+    `log₁₀(T/eV) ∈ [-34,-33]` (`dS_temperature_log10_band_derived`); that derived band
+    sits strictly inside the node window; and the measured
+    `de_sitter_temperature_log10_eV` (-33 ± 1) is consistent with it. Mirrors
+    `de_sitter_entropy_log10_matches_derived`. Honest caveat: the derivation fixes
+    `H = H_∞ = √(Λ/3)` (asymptotic rate), not today's `H₀ ≈ 1.21 H_∞` named in the node
+    prose — both give the same `log₁₀` band (see the module note), so band *membership*
+    is the claim, never the literal `-33`. -/
+theorem de_sitter_temperature_log10_matches_derived :
+    Real.logb 10 derived_dS_temperature_eV ∈ Set.Icc (-34 : ℝ) (-33) ∧
+      Set.Icc (-34 : ℝ) (-33) ⊆ Set.Icc (-35 : ℝ) (-31) ∧
+      de_sitter_temperature_log10_eV.consistentWith (Set.Icc (-35 : ℝ) (-31)) := by
+  refine ⟨dS_temperature_log10_band_derived, ?_, ?_⟩
+  · intro x hx
+    rw [Set.mem_Icc] at hx ⊢
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  · apply Measurement.consistentWith_Icc
+    · simp [de_sitter_temperature_log10_eV]; norm_num
+    · simp [de_sitter_temperature_log10_eV]; norm_num
+
+#check measuredDeSitterPatch
+#check @measuredDeSitterPatch_cosmologicalConstant
+#check @measuredH_bracket
+#check @derived_dS_temperature_eV_bracket
+#check @dS_temperature_log10_band_derived
+#check @de_sitter_temperature_log10_matches_derived
+
 end PhysProof
