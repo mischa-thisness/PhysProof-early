@@ -31,7 +31,8 @@ from datetime import datetime, timezone
 REFERENCES_DB = ".references-db"
 SORRY_DB = ".sorry-db"
 NARRATIVES_DB = ".narratives-db"
-MODEL = "opus"
+# Session 711 (Mischa directive): prefer Fable 5; override via PHYSPROOF_LLM_MODEL.
+MODEL = os.environ.get("PHYSPROOF_LLM_MODEL", "claude-fable-5")
 # 1M-context audit (session 274): raised 1024 → 4096. Narrative target is
 # 150-250 words (~60-100 output tokens) but the 1024 ceiling left almost
 # no room for extended thinking before committing to the final wording.

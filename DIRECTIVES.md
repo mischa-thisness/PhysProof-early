@@ -93,7 +93,21 @@ Last updated: 2026-05-31 s579 (audit pass: Superseded-section text reconciled wi
 
 ### Agents and parallelism
 
-- [pre-s310] Always use Opus for sub-agents.
+- [2026-07-09 s711] **Favor Fable 5 for sub-agents and LLM plumbing.** Claude
+  Fable 5 (`claude-fable-5`, Anthropic's Mythos-class tier above Opus) is the
+  preferred model for sub-agents, workflow fleets, and the repo's `claude -p`
+  plumbing (LLM narrative, narrative generation). Opus remains the explicit
+  fallback when Fable 5 is unavailable (CLI rejects the model id / older
+  harness). Functional pins should read `PHYSPROOF_LLM_MODEL` with default
+  `claude-fable-5` rather than hardcoding. **Why:** the session briefing and
+  agent quality should track the best available model; Mischa's s711 directive
+  ("the session briefing should be more robust and favor Fable 5 model").
+  **How to apply:** omit the `model` param on Agent/Workflow calls when the
+  parent session already runs Fable 5 (inherit); set `--model` via the env
+  default in scripts. Supersedes the pre-s310 "Always use Opus" entry below.
+- [pre-s310, superseded by s711] Always use Opus for sub-agents. **(SUPERSEDED
+  2026-07-09 s711: prefer Fable 5 `claude-fable-5` with Opus as fallback — see
+  the entry above.)**
 - [pre-s310] Agents editing Lean files always use `isolation: "worktree"` — the flag prevents the build stampede.
 - [pre-s310] Always route builds through `bash scripts/lake-build.sh`. Flock protection is mandatory.
 

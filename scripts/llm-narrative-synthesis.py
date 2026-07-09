@@ -65,10 +65,17 @@ TIMEOUT_SECS = 300  # 5 minutes (session 576: restored from the 308 tightening
 # Opus pricing that's ~$0.75 of INPUT alone, so the old $0.50 cap aborted the
 # call before it could generate (rc=1, ~32-char budget message) — it had been
 # silently failing and serving stale since 2026-04-25. The directive is "token
-# cost does not matter; the briefing must be fresh every session." $3 is a
-# generous ceiling that still bounds a runaway.
-MAX_BUDGET_USD = "3.00"
-MODEL = "opus"  # alias for latest Opus; falls back to default if unavailable
+# cost does not matter; the briefing must be fresh every session." Session 711:
+# raised $3.00 → $5.00 when the default model moved to Fable 5 (pricing tier
+# above Opus; observed Opus cost was ~$0.87/call — watch
+# .llm-narrative.stats.json and trim if Fable 5 runs hot).
+MAX_BUDGET_USD = "5.00"
+# Session 711 (Mischa directive): prefer Fable 5 for the narrative synthesis;
+# Opus is the fallback when the CLI rejects the model id (older harness).
+# Override with PHYSPROOF_LLM_MODEL.
+MODEL = os.environ.get("PHYSPROOF_LLM_MODEL", "claude-fable-5")
+FALLBACK_MODEL = "opus"  # alias for latest Opus
+USED_MODEL = MODEL  # set by call_claude to whichever model actually answered
 
 # Session 576: the old nested-skip (CLAUDECODE/CLAUDE_CODE_ENTRYPOINT →
 # short-circuit to stale cache) was REMOVED. Its premise — that the parent
@@ -452,6 +459,23 @@ def _strip_to_first_section(text: str) -> str:
 
 
 def call_claude(digest: str) -> Tuple[bool, str, Optional[float]]:
+    """Call the preferred model (MODEL, s711: Fable 5); on failure fall back
+    once to FALLBACK_MODEL (Opus). Sets the module-global USED_MODEL to the
+    model that actually answered so the footer records true provenance.
+    Never raises."""
+    global USED_MODEL
+    ok, body, cost = _call_claude_model(digest, MODEL)
+    if ok or MODEL == FALLBACK_MODEL:
+        USED_MODEL = MODEL
+        return ok, body, cost
+    _log_error(f"model {MODEL!r} failed ({body[:200]!r}) — falling back to {FALLBACK_MODEL!r}")
+    ok2, body2, cost2 = _call_claude_model(digest, FALLBACK_MODEL)
+    USED_MODEL = FALLBACK_MODEL
+    total_cost = (cost or 0.0) + (cost2 or 0.0)
+    return ok2, body2, (total_cost if total_cost else None)
+
+
+def _call_claude_model(digest: str, model: str) -> Tuple[bool, str, Optional[float]]:
     """Call `claude -p` with the prompt on **stdin** and `--output-format json`.
     Returns (ok, body, cost_usd). Never raises. On failure returns
     (False, error_message, cost?) and appends to `.llm-narrative.error.log` so
@@ -468,7 +492,7 @@ def call_claude(digest: str) -> Tuple[bool, str, Optional[float]]:
     try:
         r = subprocess.run(
             [claude_bin, "-p",
-             "--model", MODEL,
+             "--model", model,
              "--max-budget-usd", MAX_BUDGET_USD,
              "--no-session-persistence",
              "--dangerously-skip-permissions",
@@ -709,7 +733,7 @@ def main() -> int:
         cost_str = f"${last_cost:.4f}" if isinstance(last_cost, (int, float)) else "n/a"
         total_cost = float(stats.get("total_cost_usd", 0.0) or 0.0)
         full = body.rstrip() + (
-            f"\n<!-- llm-narrative: fresh key={key[:8]} model={MODEL} sess={sess} "
+            f"\n<!-- llm-narrative: fresh key={key[:8]} model={USED_MODEL} sess={sess} "
             f"stats=success_rate={stats['total_successes']}/{stats['total_attempts']} "
             f"cost={cost_str} total_cost=${total_cost:.2f} -->"
         )

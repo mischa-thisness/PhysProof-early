@@ -30,7 +30,8 @@ SORRY_DB = ".sorry-db"
 REFERENCES_DB = ".references-db"
 NARRATIVES_DB = ".narratives-db"
 PAPERS_DB = ".papers-db"
-MODEL = "opus"
+# Session 711 (Mischa directive): prefer Fable 5; override via PHYSPROOF_LLM_MODEL.
+MODEL = os.environ.get("PHYSPROOF_LLM_MODEL", "claude-fable-5")
 MAX_TOKENS = 8192
 TIMEOUT_SECONDS = 600
 MAX_RETRIES = 2
