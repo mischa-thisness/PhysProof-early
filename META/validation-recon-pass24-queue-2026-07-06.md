@@ -90,3 +90,25 @@ Deferred: **de_sitter_temperature_log10_matches_derived** — the one M-tier spi
 **Next (pass 26):** de-sitter, then a FRESH full-suite recon — the "empty queue"
 label has now gone stale THREE times (s702/s709/re-measured s710); re-measure, do
 not trust it.
+
+## Pass 26 RESULT (s711, 2026-07-09) — de-sitter landed; queue drained 16/16
+
+`de_sitter_temperature_log10_matches_derived` landed as specified (the one
+M-tier spill): new `measuredDeSitterPatch` (H=√(Λ/3) at measured Λ, G=1) routed
+through the sorry-free `DeSitterPatch.temperature` law, with the wiring theorem
+`measuredDeSitterPatch_cosmologicalConstant` (Λ=3H² recovers the measured Λ
+exactly), √ bracketed by squaring (28812 ≤ 28880 ≤ 29403), π by [3, 3.15],
+CODATA Planck energy 1.22089×10²⁸ eV literal → T_eV ∈ [10⁻³⁴, 10⁻³³] →
+log₁₀ ∈ [-34,-33] ⊂ [-35,-31] (band strictly tightened vs the node window).
+Axiom-clean. Flip-verified mechanically: a 0.28% downward drift in the Λ
+literal (2888→2880) breaks the bracket's lower leg (probe committed to
+scratch, `⊢ False` confirmed). Honest scope in-docstring: asymptotic
+H_∞ = √(Λ/3), NOT today's H₀ (≈1.21 H_∞) named in the node YAML prose — both
+give log₁₀ in [-34,-33], so band membership is the claim, never the literal -33.
+Commit fcd3549a8.
+
+**The pass-25 queue is now genuinely drained: 16/16 accounted** (15 landed
+s710 + de-sitter s711). Per the standing carry-forward, the next move is a
+FRESH full-suite recon (the "empty" label has gone stale 3× — s702/s709/s710);
+s711 runs it as a combined recon + author-audit fleet (auditing the 16 recent
+locks for the m87-mislabel class alongside fresh candidate discovery).
