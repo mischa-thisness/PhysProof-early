@@ -393,9 +393,9 @@
       "level": 2,
       "title": "Wire the pre-attempt axiom gate into the live integrity suite",
       "rationale": "s656 added scripts/detect-totalised-operator-axiom.py (the \u00d74-recurring carry-forward #2 axiom gate) + fraud-corpus fixture + self-test registration (Level 1, committed fc1e44b20). It flags axioms whose conclusion is a universal identity over a dite/Mem\u2113p-totalised (extended-by-zero) operator \u2014 the s650 creation_adjoint_axiom / s651 ccr_axiom false class. Live run is clean (0/166; class cleared since s654). The Level-2 step is gating the LIVE build against reintroduction: add a 'make axiom-gate' target running 'detect-totalised-operator-axiom.py --gate' on PhysProof/, and add it to INTEGRITY_CHECKS so a future SUSPECT totalised-operator-identity axiom fails the integrity suite (exit 1) and fail-closed (exit 2) on an unreadable tree. This changes lifecycle/CI behavior on live code, hence Level 2. Recommend SUSPECT-only gating (REVIEW findings \u2014 bounded sibling exists, the sound fermionic CAR case \u2014 should warn, not fail).",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "approved",
+      "resolved_at": "2026-07-09T22:23:14Z",
+      "resolution_note": "Executed s711: wired into INTEGRITY_CHECKS as 'axiom-gate' (detect-totalised-operator-axiom.py --gate, SUSPECT-only). Authorization: Mischa's explicit s711 in-session directive (honesty detectors)."
     },
     {
       "id": "prop-2026-06-15-002",
@@ -525,9 +525,9 @@
       "level": 2,
       "title": "Wire check-admission-tags.py into INTEGRITY_CHECKS (bind in-file admission markers to .sorry-db permanent tags)",
       "rationale": "s707 found the briefing objective was a misrouted s706 paper admission: in-file HONEST_OPEN_GAP/DO-NOT-DISCHARGE markers were written but the .sorry-db permanent tags were not, so _sorry_classify.py routed two admissions into the attackable pool and the ranker made one the session objective (GOTCHAS PhysProof-5 regression class). scripts/check-admission-tags.py (landed s707, standalone/advisory) checks BOTH directions: marker-without-tags and tags-without-marker. Currently clean (13 bound). Wiring it into the Makefile INTEGRITY_CHECKS list makes the pairing a checked invariant per hb 423's hypothesis (paired in-file/out-of-file conventions drift unless linted). Cost: one Makefile line + one INTEGRITY_CHECKS entry; the script is fail-closed (exit 1 on findings).",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "approved",
+      "resolved_at": "2026-07-09T22:23:14Z",
+      "resolution_note": "Executed s711: wired into INTEGRITY_CHECKS as 'admission-tags' (gate, exit 1 on unbound). Authorization: Mischa's explicit s711 in-session directive to implement more rigorous honesty detectors."
     }
   ]
 }

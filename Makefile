@@ -340,12 +340,12 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage
+INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
 	@echo ""
-	@echo "Full integrity suite complete (27 standalone checks + axiom trace in session)."
+	@echo "Full integrity suite complete (29 standalone checks + axiom trace in session)."
 
 nolint-audit:
 	@bash scripts/nolint-audit.sh --check
@@ -382,6 +382,24 @@ plg-gate:
 # Compares HEAD against the staged index; also wired into .git/hooks/pre-commit.
 check-bounds:
 	@python3 scripts/check-bound-widening.py
+
+# Admission-tag binding (prop-2026-07-05-003, executed s711 under Mischa's
+# in-session honesty-detectors directive): in-file HONEST_OPEN_GAP /
+# permanent-by-design markers and .sorry-db permanent tags must stay bound in
+# BOTH directions (hb 423: paired in-file/out-of-file conventions drift unless
+# linted; the s707 misroute is the incident this prevents). Gate: exit 1 on
+# any unbound marker/tag.
+admission-tags:
+	@python3 scripts/check-admission-tags.py
+
+# Pre-attempt axiom gate (prop-2026-06-15-001, executed s711): fails the suite
+# when a SUSPECT totalised-operator-identity axiom exists (the s650/s651
+# creation_adjoint_axiom / ccr_axiom false-axiom class — universal identities
+# over dite/Memlp extended-by-zero operators). SUSPECT-only gating per the
+# proposal; REVIEW findings warn without failing. Fail-closed exit 2 when
+# nothing was scanned.
+axiom-gate:
+	@python3 scripts/detect-totalised-operator-axiom.py --gate
 
 # Regression tests for the gates themselves (wired audit 2026-06-10).
 # Both are fast and isolated (bound-widening builds its fixture repo under
