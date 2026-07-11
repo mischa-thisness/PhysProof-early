@@ -100,7 +100,7 @@ for name in sorted(os.listdir(out_dir)) if os.path.isdir(out_dir) else []:
     merged += 1
 
 db["generated"] = now
-db.setdefault("model", "opus")
+db.setdefault("model", os.environ.get("PHYSPROOF_LLM_MODEL", "claude-fable-5"))
 
 tmp = NARRATIVES_DB + ".tmp"
 with open(tmp, "w") as fh:

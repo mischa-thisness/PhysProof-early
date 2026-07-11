@@ -144,6 +144,7 @@ Last updated: 2026-04-24 (session 310)
 ## Active
 
 - [2026-04-24 s310] Always use Opus for sub-agents.
+- [2026-07-09 s711] Prefer Fable 5 (claude-fable-5) for sub-agents and LLM plumbing; Opus is the fallback. (Supersedes the s310 Opus entry.)
 - [2026-04-24 s310] Emit 15-25 events per session; let `make end` emit `session_end` automatically.
 - [2026-04-24 s310] Auto-deploy on smoke pass (commit + push + make deploy).
 …

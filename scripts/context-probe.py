@@ -28,6 +28,7 @@ daemon poll interval (~65s). For tighter probes, see fallback heuristic.
 """
 from __future__ import annotations
 import json
+import os
 import re
 import sys
 import time
@@ -36,7 +37,7 @@ from typing import Any, Dict, List, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 ACTIVITY_LOG = ROOT / "JOURNAL" / "activity.log"
-DEFAULT_TOTAL = 1_000_000  # Opus 4.7 1M context
+DEFAULT_TOTAL = int(os.environ.get("PHYSPROOF_CONTEXT_TOKENS", "1000000"))  # s711: Opus-era default; set env for Fable 5  # Opus 4.7 1M context
 
 THRESH_CYCLE_PCT = 70
 THRESH_HARD_CYCLE_PCT = 85

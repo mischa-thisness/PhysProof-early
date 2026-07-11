@@ -245,7 +245,7 @@ proposes target re-assignment rather than attempting empty-branch merges.
 - **One session, one journal.** The orchestrator writes a single journal compiling all agent results.
 - **Orchestrator runs `make end`.** Sub-agents `git add` and `git commit` their changed `.lean` files in the worktree (commit message: `"agent: <module> — <summary>"`), and leave `make end` and `git push` to the orchestrator.
 - **Emit from everywhere.** Sub-agents emit events via `emit.sh`.
-- **Always Opus.** Always use Opus for sub-agents (omit `model` parameter to inherit). Sonnet and haiku are reserved for tasks outside proof work.
+- **Always the top tier — Fable 5.** Use Fable 5 (`claude-fable-5`) for sub-agents; omitting the `model` parameter to inherit the parent (itself Fable 5) is the preferred mechanism. Opus is the fallback if Fable 5 is unavailable. Sonnet and haiku are reserved for tasks outside proof work. *(s711: updated from "Always Opus".)*
 
 ## Related Documentation
 

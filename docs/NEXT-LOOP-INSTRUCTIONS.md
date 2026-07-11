@@ -104,7 +104,7 @@ These don't change between sessions; they are the loop contract.
   prevents the build stampede (CLAUDE.md Parallel Session Scaling).
 - **Route every build invocation through `bash scripts/lake-build.sh`** —
   flock protection.
-- **Always Opus for sub-agents.**
+- **Prefer Fable 5 (`claude-fable-5`) for sub-agents; Opus is the fallback.** (s711, supersedes "Always Opus".)
 - **Before `make loop-end` or cycling:** write a real journal with all
   three acts so the published record reflects real work, not an auto-stub.
 

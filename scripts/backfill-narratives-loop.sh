@@ -54,7 +54,7 @@ Generated via the durable chunked backfill loop (generate-narratives.py, PLG-awa
 Each node file's .narratives-db entry now carries plain/plain_confidence/plain_breaks,
 surfaced as the node-inspect .plg card fallback. docs/PLAIN-LANGUAGE-PROTOCOL.md.
 
-Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01EayZTNhnfX9GqynW7zMjjv" \
   -- .narratives-db 2>&1 | tail -2 || true
 for r in $(git remote 2>/dev/null); do git push "$r" main 2>&1 | tail -1 || true; done

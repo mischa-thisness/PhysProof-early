@@ -231,7 +231,7 @@ def audit_svg_emissions(sessions: int, act_lines: List[str], journals: List[Path
 
 
 def audit_opus_only(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:
-    """Never use sonnet for sub-agents, always Opus."""
+    """Never use sonnet for sub-agents; top tier required (Fable 5 since s711, Opus fallback)."""
     # Check recent journals + activity.log for 'sonnet' mentions in agent context
     hits = 0
     for j in journals:

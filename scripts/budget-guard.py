@@ -11,7 +11,7 @@ where U=used_pct (0-100), T=100, R=seconds-until-reset.
 Outputs a decision recommendation per the budget thresholds below:
   - ok        : >20% 5h AND >30% 7d remaining
   - warn      : 5-20% 5h remaining (slow parallel dispatch 6→3)
-  - cost-aware: 10-30% 7d remaining (defer Opus dispatches, prefer Haiku)
+  - cost-aware: 10-30% 7d remaining (defer top-tier (Fable 5) dispatches, prefer Haiku)
   - proof-only: 2-10% 7d remaining (Stream A only, no infra/external)
   - window_wait: <5% 5h remaining (pause until reset)
   - critical  : <2% 7d remaining (pause until 7d reset)
@@ -183,7 +183,7 @@ def classify_state(limits: Optional[Dict[str, Any]]) -> Dict[str, Any]:
             "state": "proof_only",
             "cost_aware_mode": True,
             "recommendation": f"7d budget at {d7_rem}% remaining; restrict to Stream A "
-                              f"math work only, no infra/external/Opus dispatches",
+                              f"math work only, no infra/external/top-tier dispatches",
         }
     if d7_rem < THRESH_7D_COST_AWARE:
         return {

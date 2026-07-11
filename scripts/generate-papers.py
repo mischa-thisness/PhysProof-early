@@ -436,7 +436,7 @@ def main():
         print(f"\n[dry-run] Would generate {stats['generated']} papers ({stats['cached']} cached). No API calls made.")
         sys.exit(0)
 
-    # Cost estimate ($15/MTok output for Opus)
+    # Cost estimate at legacy Opus $15/MTok output — Fable 5 pricing TBD; lower-bound, reconcile vs CLI total_cost_usd
     stats["estimated_cost_usd"] = round(stats["total_tokens"] * 0.000075, 2)
 
     # Merge with existing papers (preserve papers not touched in this run)

@@ -211,7 +211,7 @@ Honest-count tracks per-declaration verdicts; **file confidence** tracks per-fil
 quality across eight axes (`honest_count` · `open_sorrys` · `axioms` ·
 `statement_integrity` · `contagion` · `physical_realism` · `witness_depth` ·
 `documentation`). The session-438 audit rated 232 files with eight parallel
-Opus rater agents; the result lives in `.file-confidence.json` with the
+top-tier rater agents (Opus historically; Fable 5 going forward); the result lives in `.file-confidence.json` with the
 human-readable companion at `reports/file-confidence-YYYYMMDD.md`. The
 8-agent dispatch protocol with anchor-then-fan-out calibration is documented
 in `JOURNAL/session-438.md`.
