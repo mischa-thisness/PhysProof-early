@@ -65,6 +65,22 @@ charter item, `Axioms/MathLibDebt.lean`), with an honest companion
 convention. This remains a Millennium Prize Problem: the axiom encapsulates
 the open Berry-Keating / Hilbert-Polya construction. The type signatures
 connecting spectral theory to zeta zeros are the contribution.
+
+**Session 711 statement-verification catch + diagonal instantiation.**
+The `BerryKeatingOperator` structure encodes only the *forward* direction
+(zeros → eigenvalues); it has no converse field and no critical-line
+reconstruction, so the structure is strictly weaker than Berry-Keating
+1999. Session 711 makes this weakness *exhibited* rather than merely
+noted: `diagonalBerryKeatingOperator` instantiates the structure on
+`ℓ²(ℕ, ℂ)` via the s583-s634 diagonal spectral arc (self-adjoint
+`diagOpMax` over a choice-enumeration of the zeta-zero ordinates, which
+are countable since the zero set is discrete — Mathlib `ZetaZeros.lean`),
+and `berryKeatingOperator_exists_diagonal` proves the bare existential
+`∃ H, Nonempty (BerryKeatingOperator H)` WITHOUT
+`berry_keating_operator_existence_axiom`. The RH-strength content lives
+only in that axiom's critical-line clause
+(`BerryKeatingOperatorExistenceProperty`'s reconstruction conjunct),
+never in bare `BerryKeatingOperator` existence.
 -/
 
 /- NARRATIVE
@@ -136,6 +152,7 @@ PAPER: Montgomery, "The pair correlation of zeros of the zeta function", Proc. S
 import Mathlib
 import PhysProof.Linter
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
+import PhysProof.Analysis.UnboundedOperator.DiagonalPointSpectrum
 import Mathlib.Util.AssertNoSorry
 
 noncomputable section
@@ -194,7 +211,18 @@ Physics context: The classical Hamiltonian H = xp generates dilation
 on the half-line (x -> e^t x, p -> e^{-t} p). Its quantization is
 formally -i(x d/dx + 1/2) on L^2(R_{>0}). The difficulty is finding
 boundary conditions that make it self-adjoint AND produce the zeta zeros
-as eigenvalues. -/
+as eigenvalues.
+
+HONESTY NOTE (session 711): this structure encodes only the FORWARD
+direction of Berry-Keating 1999 — zeros → eigenvalues. There is no
+converse field (eigenvalues → zeros) and no naturality requirement on
+`op`, so the structure is satisfiable without number-theoretic input:
+see `diagonalBerryKeatingOperator` below, a diagonal operator on
+`ℓ²(ℕ, ℂ)` over a choice-enumeration of the (countable) zeta-zero
+ordinates. Bare existence of a `BerryKeatingOperator` therefore carries
+no RH strength; the RH-strength content lives only in the critical-line
+clause of `BerryKeatingOperatorExistenceProperty` /
+`berry_keating_operator_existence_axiom`. -/
 structure BerryKeatingOperator (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] where
   /-- The candidate self-adjoint operator -/
@@ -222,15 +250,28 @@ structure BerryKeatingOperator (H : Type*) [NormedAddCommGroup H]
 There exists a self-adjoint operator on a Hilbert space whose eigenvalues
 are the imaginary parts of the nontrivial zeros of the Riemann zeta function.
 
-More precisely: there exists a Hilbert space H and a self-adjoint operator T
-on H such that zeta(1/2 + it) = 0 if and only if t is an eigenvalue of T.
+The informal conjecture (Berry-Keating 1999): there exists a Hilbert space H
+and a self-adjoint operator T on H such that zeta(1/2 + it) = 0 if and only
+if t is an eigenvalue of T — moreover T a quantization of the classical
+Hamiltonian H = xp, strengthening the Hilbert-Polya conjecture.
 
-This is a strengthening of the Hilbert-Polya conjecture: not only do the zeros
-come from a self-adjoint operator, but that operator is a quantization of the
-classical Hamiltonian H = xp.
+HONESTY NOTE (session 711 statement-verification catch): the formalized
+statement below is STRICTLY WEAKER than the informal "if and only if"
+above. The `BerryKeatingOperator` structure encodes only the forward
+direction zeros → eigenvalues (field `zerosAreEigenvalues`); it has no
+converse field (eigenvalues → zeros), no naturality condition on `op`,
+and no critical-line reconstruction. Consequently the conclusion
+`∃ H, Nonempty (BerryKeatingOperator H)` is unconditionally provable —
+see `berryKeatingOperator_exists_diagonal` below, which witnesses it by
+a diagonal operator with no number-theoretic input beyond countability
+of the zeta zero set. The RH-strength content of Berry-Keating 1999
+lives ONLY in the critical-line clause of
+`berry_keating_operator_existence_axiom`
+(`BerryKeatingOperatorExistenceProperty`'s reconstruction conjunct);
+it is not carried by this theorem's statement.
 
-NOTE: This is sorry'd because it is an open conjecture. The type signature
-itself -- connecting PhysProof's UnboundedOperator and pointSpectrum to the
+NOTE: Conditional form retained for lineage. The type signature itself --
+connecting PhysProof's UnboundedOperator and pointSpectrum to the
 zeta zeros -- is the contribution. No other proof assistant has the unbounded
 spectral infrastructure to even state this. -/
 theorem berryKeatingConjecture
@@ -418,11 +459,22 @@ theorem berryKeatingOperatorExistenceProperty :
 /-- **UNCONDITIONAL Berry-Keating conjecture — CLOSED (axiomatic), session 250.**
 
     There exists a complete Hilbert space together with a Berry-Keating
-    operator — i.e., a self-adjoint realisation of the classical `H = xp`
-    Hamiltonian whose eigenvalues are the imaginary parts of the nontrivial
-    zeta zeros. This is the honest statement of the Berry-Keating conjecture
-    (equivalent to RH under the full characterisation). No operator is
-    supplied as input.
+    operator — a self-adjoint operator whose point spectrum contains the
+    imaginary parts of the nontrivial zeta zeros. No operator is supplied
+    as input.
+
+    CORRECTION (session 711): this statement is NOT equivalent to the
+    Berry-Keating conjecture — the `BerryKeatingOperator` structure is
+    one-directional (zeros → eigenvalues, no converse, no naturality),
+    and the five-binder existential is in fact provable WITHOUT the
+    Mathlib-debt axiom: see `berryKeatingOperator_exists_diagonal` below
+    (diagonal witness over the countable zeta-zero ordinate set; depends
+    only on the spectral-theorem / PVM-integration and Nelson
+    Mathlib-debt axioms, not on
+    `berry_keating_operator_existence_axiom`). This theorem is retained
+    in its axiom-backed form for lineage with the s250/s346 honest-count
+    history; the axiom's genuine content is its critical-line clause,
+    which this weakened conclusion drops.
 
     Companion to the conditional-form `berryKeatingConjecture` above (session 247),
     closed session 250 via the principled Mathlib-debt axiom
@@ -601,6 +653,113 @@ theorem BerryKeatingOperatorExistenceProperty.toNonemptyExistential
   h.nonempty_operator
 
 -- ============================================================
+-- DIAGONAL INSTANTIATION (session 711): AN AXIOM-HONEST WITNESS
+-- ============================================================
+
+/-! ### The diagonal Berry-Keating witness
+
+Session 711 statement-verification catch, made constructive. The
+`BerryKeatingOperator` structure demands only the forward inclusion
+`{ordinates of nontrivial zeta zeros} ⊆ σₚ(op)` for a self-adjoint `op`
+with a spectral-measure representation. That inclusion is realizable by
+brute force: the zeta zero set is discrete (Mathlib
+`isDiscrete_riemannZetaZeros`) hence countable, so its ordinates admit an
+enumeration `lam : ℕ → ℝ`, and the maximal diagonal operator
+`diagOpMax lam` on `ℓ²(ℕ, ℂ)` (s596) is self-adjoint with every `lam k`
+an eigenvalue. The supporting bricks live in
+`Analysis/UnboundedOperator/DiagonalPointSpectrum.lean` (s711).
+
+**What this witness is.** A proof that the *formalized statement*
+`∃ H, Nonempty (BerryKeatingOperator H)` carries no RH strength and no
+Berry-Keating content — it is a theorem of spectral theory plus
+countability. This sharpens the honest-count picture: the Mathlib-debt
+axiom `berry_keating_operator_existence_axiom` is now genuinely load-
+bearing ONLY for its critical-line reconstruction conjunct.
+
+**What this witness is not.** Not a Hilbert-Polya operator: no converse
+(σₚ may exceed the ordinate set — e.g. the trivial-zero ordinate 0 is
+present), no naturality (the enumeration is `Classical.choose`d, not a
+quantization of `H = xp`), no critical-line information (the ordinates
+are consumed as given reals; nothing forces `Re s = 1/2`).
+
+**Axiom trail** (all registered Mathlib-debt, machine-checked by the
+`#print axioms` below): `spectral_theorem_axiom` (spectral measure +
+representation), the two PVM-integration axioms it rides on
+(`weighted_stepFun_L2_convergence`,
+`integralBounded_indicatorBdd_tendsto_axiom`), and
+`nelson_analytic_vector_ess_self_adjoint_axiom` (self-adjointness of
+`diagOpMax` via the closure route). NOT
+`berry_keating_operator_existence_axiom`. -/
+
+/-- **Spectral measure for the zeta-ordinate diagonal operator** — produced
+    by the in-house spectral theorem (`spectral_theorem`, backed by the
+    registered Mathlib-debt axiom `spectral_theorem_axiom`) applied to the
+    self-adjoint `zetaDiagonalOperator` of
+    `Analysis/UnboundedOperator/DiagonalPointSpectrum.lean`. -/
+noncomputable def diagonalBKSpectralMeasure :
+    SpectralMeasure UnboundedOperator.zetaDiagonalOperator
+      UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint :=
+  Classical.choose
+    (spectral_theorem UnboundedOperator.zetaDiagonalOperator
+      UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint).exists
+
+/-- The chosen spectral measure represents the zeta-ordinate diagonal
+    operator — the defining property of the `Classical.choose` witness. -/
+theorem diagonalBKSpectralMeasure_represents :
+    diagonalBKSpectralMeasure.Represents
+      UnboundedOperator.zetaDiagonalOperator
+      UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint :=
+  Classical.choose_spec
+    (spectral_theorem UnboundedOperator.zetaDiagonalOperator
+      UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint).exists
+
+/-- **The diagonal Berry-Keating witness** — a `BerryKeatingOperator` on
+    `ℓ²(ℕ, ℂ)` assembled from the zeta-ordinate diagonal operator.
+
+    Field-by-field honesty:
+    * `op` — `diagOpMax` over a choice-enumeration of the zeta-zero
+      ordinates (countable by Mathlib's discreteness of the zero set);
+    * `isSelfAdjoint` — s596 diagonal arc (inherits the Nelson
+      Mathlib-debt axiom);
+    * `spectralMeasure` / `represents` — in-house `spectral_theorem`
+      (inherits `spectral_theorem_axiom`);
+    * `zerosAreEigenvalues` — genuine: each nontrivial zero's `isZero`
+      field feeds `zetaZero_im_mem_pointSpectrum`, whose eigenvector is
+      the explicit basis vector at the enumeration index (standard
+      axioms only).
+
+    This instantiation is honest BECAUSE it is openly weak: it witnesses
+    that the structure encodes strictly less than Berry-Keating 1999. It
+    is not, and is not claimed to be, progress toward RH. -/
+noncomputable def diagonalBerryKeatingOperator :
+    BerryKeatingOperator UnboundedOperator.DiagH where
+  op := UnboundedOperator.zetaDiagonalOperator
+  isSelfAdjoint := UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint
+  spectralMeasure := diagonalBKSpectralMeasure
+  represents := diagonalBKSpectralMeasure_represents
+  zerosAreEigenvalues := fun z =>
+    UnboundedOperator.zetaZero_im_mem_pointSpectrum z.isZero
+
+/-- **Bare Berry-Keating-operator existence WITHOUT the Berry-Keating
+    axiom** (session 711). The five-binder existential — the exact
+    conclusion of `berryKeatingConjecture_unconditional` — proved from
+    the diagonal witness alone.
+
+    Significance (statement-verification, not number theory): this shows
+    the conclusion of `berryKeatingConjecture_unconditional` does NOT
+    capture the Berry-Keating conjecture. Axiom trail printed in the
+    inline-validation block: `spectral_theorem_axiom` + its two
+    PVM-integration axioms + `nelson_analytic_vector_ess_self_adjoint_axiom`
+    only — `berry_keating_operator_existence_axiom` is absent, so its
+    genuine debt content is precisely its critical-line reconstruction
+    clause, which no diagonal trick can supply. -/
+theorem berryKeatingOperator_exists_diagonal :
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
+      (_ : CompleteSpace H), Nonempty (BerryKeatingOperator H) :=
+  ⟨UnboundedOperator.DiagH, inferInstance, inferInstance, inferInstance,
+    ⟨diagonalBerryKeatingOperator⟩⟩
+
+-- ============================================================
 -- THE SPECTRAL BRIDGE: SELF-ADJOINTNESS IMPLIES RH
 -- ============================================================
 
@@ -761,6 +920,20 @@ theorem connesTraceFormula : ConnesTraceFormulaHolds :=
 #print axioms BerryKeatingOperatorExistenceProperty.zero_re_eq_half
 #print axioms BerryKeatingOperatorExistenceProperty.spectralBridge_apply
 #print axioms BerryKeatingOperatorExistenceProperty.toNonemptyExistential
+
+-- Session 711 diagonal-instantiation additions
+#check @diagonalBKSpectralMeasure
+#check @diagonalBKSpectralMeasure_represents
+#check @diagonalBerryKeatingOperator
+#check @berryKeatingOperator_exists_diagonal
+
+-- Session 711 axiom hygiene: the diagonal witness must NOT depend on
+-- berry_keating_operator_existence_axiom — only on the spectral-theorem
+-- and Nelson Mathlib-debt axioms (+ kernel set). This is the machine-
+-- checked content of the statement-verification catch: bare
+-- BerryKeatingOperator existence carries no Berry-Keating debt.
+#print axioms diagonalBerryKeatingOperator
+#print axioms berryKeatingOperator_exists_diagonal
 
 end PhysProof.RiemannHypothesis
 
