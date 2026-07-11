@@ -74,11 +74,18 @@ echo "Replaying PhysProof environment through lean4checker..." >&2
 # lean4checker checks all .olean files in the search path
 # We point it at PhysProof modules specifically
 REPLAY_EXIT=0
-REPLAY_OUT=$("$CHECKER_BIN" --search-path .lake/build/lib PhysProof 2>&1) || REPLAY_EXIT=$?
+# s711: the olean layout moved to .lake/build/lib/lean and the checker's
+# --search-path handling changed — the old invocation failed with 'Could not
+# resolve module: .lake/build/lib' on every run, and the 'error'-token grep
+# saw nothing ("!! ERRORS DETECTED (0)" with exit 1). Run under `lake env`
+# so LEAN_PATH carries the real search paths (project + deps).
+REPLAY_OUT=$(lake env "$CHECKER_BIN" PhysProof 2>&1) || REPLAY_EXIT=$?
 
-# Parse results
-ERROR_COUNT=$(echo "$REPLAY_OUT" | grep -c 'error' 2>/dev/null || true)
-DECL_COUNT=$(echo "$REPLAY_OUT" | grep -oP '\d+ declarations' | head -1 || echo "? declarations")
+# Parse results (uncaught exceptions and 'found a problem' lines are errors
+# too — the old grep only matched the literal token 'error')
+ERROR_COUNT=$(echo "$REPLAY_OUT" | grep -cE 'error|found a problem|uncaught exception' 2>/dev/null || true)
+DECL_COUNT=$(echo "$REPLAY_OUT" | grep -oP '\d+ (declarations|modules)' | head -1 || true)
+DECL_COUNT=${DECL_COUNT:-"? declarations"}
 
 if $SUMMARY_MODE; then
     if [ "$REPLAY_EXIT" -eq 0 ] && [ "$ERROR_COUNT" -eq 0 ]; then

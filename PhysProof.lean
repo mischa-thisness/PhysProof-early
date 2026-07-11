@@ -342,6 +342,7 @@ import PhysProof.Targets.DigitalPhysicsBootstrap
 import PhysProof.Targets.NeuralVerification
 import PhysProof.Targets.ItFromBitUAT
 import PhysProof.Targets.HolographicEntropy
+import PhysProof.Targets.HolographicEntropyCone
 import PhysProof.Targets.PregeometryTarget
 import PhysProof.Targets.RiemannHypothesis
 import PhysProof.Targets.GrandUnification
