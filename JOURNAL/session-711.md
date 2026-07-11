@@ -73,10 +73,10 @@ propext, Classical.choice, Quot.sound only.
   the winding-derived fluxon.
 
 **Honesty repairs (prose/YAML, all verifier-specified):** the NK He-4
-atom-mass literal (see below); beta_su2 YAML 0.04647 → 0.04644 (the decimal
-contradicted the file's own kernel-checked 22/(48π²)); the CKM row-1
-docstring digit scramble; the string-tension citation self-contradiction
-(PLB 309 → PRD 62, matching its own source field); two Myrheim-Meyer YAML
+atom-mass literal (see below); `beta_coefficient_su2` YAML `0.04647 → 0.04644` (the decimal
+contradicted the file's own kernel-checked `betaCoefficient_SUN 2 = 22/(48π²)`); the CKM row-1
+docstring digit scramble; the `string_tension` citation self-contradiction
+(PLB 309 → PRD 62 054503, matching its own `source` field); two Myrheim-Meyer YAML
 DOIs pointing at the wrong journal; the Kerr long-chain radius/diameter
 docstring arithmetic; and the **Barbero-Immirzi false closed form** — eight
 surfaces across two files claimed γ = ln 2/(π√3) ≈ 0.2375, but
@@ -97,16 +97,17 @@ dashboard relevance field.
   band tighten, CrossValidation phantom-theorem header fix, Micius H2
   arithmetic, mutation-table proton mislabel at conf 98, …). They are the
   next iteration's batch.
-- **M-tier rescopes deferred with named corrections:** beta_su2_band_derived
-  (π² bracket), cosmic_horizon Bousso log-derivation, universe-entropy
-  upper-edge tighten, abck_value_outside_meissner_band (needs a
-  Real.log/exp bracket route), mm_window_excludes_neighbor_integer_dims.
+- **M-tier rescopes deferred with named corrections:** `beta_su2_band_derived`
+  (π² bracket), `cosmic_horizon_bousso_bound_log10_matches_derived`,
+  `universe_entropy_band_upper_edge_tighten_to_bousso_ceiling`,
+  `abck_value_outside_meissner_band` (needs a `Real.log`/`Real.exp` bracket
+  route), `mm_window_excludes_neighbor_integer_dims`.
 
 ## The author-audit: 17 CLEAN, 1 DEFECT, 15 MINOR
 
 The fleet's second job was auditing the auditors' author — the 16 locks
 landed in s710+s711, including this session's own de-Sitter landing. The
-DEFECT (m87 class, third instance now): the s710 Nelson-Kosterlitz lock
+DEFECT (m87 class, third instance now): the s710 `nelson_kosterlitz_jump_constant_derived` lock
 quoted the ⁴He **atom** mass as 6.6464731×10⁻²⁷ kg. That digit string
 reconstructs *exactly* as the 5-digit 4.0026 u × the obsolete CODATA-2010
 atomic mass constant; the true AME2020/CODATA value is 6.6464791×10⁻²⁷
@@ -131,14 +132,14 @@ audits the landing, unprompted.
 ## What worked / what didn't
 
 **Worked:** (1) The combined recon + author-audit + pipelined-verify
-workflow — one orchestration, three jobs, wall-clock-optimal (verifiers
+`Workflow` (`wf_ba10ebcf-93d`) — one orchestration, three jobs, wall-clock-optimal (verifiers
 fired as their recon group returned, not after a barrier). (2) The cached
 workflow resume across a rate-limit boundary: 32 completed agents replayed
 free; only failed verifiers re-ran. (3) Land-only-what's-verified: 0 of 14
-landed items needed rework; the three genuine refutations (graphene pair,
-dePicciotto third-enclosure) died on flip-test/decorative grounds exactly
+landed items needed rework; the three genuine refutations (`graphene_rxy_matches_rk_derived`,
+`graphene_plateau_exact_truncation_identity`, `depicciotto_literal_encloses_derived_third`) died on flip-test/decorative grounds exactly
 where the hb-417 filter says locks die. (4) Independent re-derivation before
-applying fleet fixes — the NK mass swap was verified by hand (both routes:
+applying fleet fixes — the `66464731 → 66464791` mass swap was verified by hand (both routes:
 AME2020 u-product and α+2mₑ−binding) before sed touched the file.
 
 **Didn't:** (1) The verify fleet twice outran the 5h window — 148 agents was
@@ -174,6 +175,13 @@ FATIGUED wall as primary — the concurrent instance landed the fix
 
 ## Difficulty calibration
 
+- `de_sitter_temperature_log10_matches_derived`: rated M-tier (multi-def spill), actually M — ~145 lines, 3 build iterations, all tactic-mechanics (`gcongr` bullet order, `Real.logb_self_eq_one` arity, `rw`-closes-early), zero mathematical surprises. The s710 spill-prediction held exactly.
+- `schwinger_one_loop_overshoots`: rated S by the verifier, actually S — the spec's `linarith [h.1]` legs closed first try once `hval`/`hunc` were rewritten; the 4-conjunct form cost nothing extra.
+- `mm_published_bands_mutually_exclusive_2_4_5_6_7`: rated S, actually S — 7 copies of the in-file `Set.disjoint_left; rintro; linarith` idiom + an anonymous-constructor omnibus, first-try build.
+- `bd_2d_chain_action_eq_three_c0`: rated S, actually S-with-a-stumble — bare `simp [defs]` left `(6:ℚ) = 3*2` unsolved; the verifier-predicted `norm_num [defs]` fallback closed it (spec anticipated this exactly).
+- `ab_phase_one_fluxon` family: rated S, actually S-minus — `field_simp` alone closed both quotient identities; the pocketed `ring1` fallback errored "No goals" and came out (the s708 trap, inverted).
+- Fleet-level: the verify stage was rated one-window, actually two-plus — 148 agents at `xhigh` effort ≈ 2× a 5h window; tranche at ~40 next pass.
+
 The s710 prediction ("de-sitter spills because it needs new defs + logb
 arithmetic, not just a bracket") held exactly — it took ~145 lines and three
 build iterations (gcongr bullets, logb_self arity, rw-closes-early), all
@@ -199,6 +207,23 @@ budgeted the verify stage as one window; it needed two-plus.
 - Tonomura et al., PRL 56, 792 (1986) — the shielded-toroid AB experiment
   behind the new 0-or-π parity theorems.
 - Fan et al. (2023) + Schwinger (1948) — the electron a_e overshoot lock.
+
+## Formalization insights
+
+Lean forced precision on exactly the seams the physics prose blurs. The
+Gibbons-Hawking law is scale-free — `DeSitterPatch.temperature` is happy at
+any `H` — so the *choice* of `H` (asymptotic `√(Λ/3)` vs today's `H₀`) had
+to become an explicit def (`measuredDeSitterPatch`) plus a wiring theorem
+(`measuredDeSitterPatch_cosmologicalConstant`) rather than a footnote; the
+YAML said "H0" and the kernel now says which H it actually is. The
+surprising part: `consistentWith` being definitionally interval-subset means
+the *strength ordering* between the BCS containment idiom (measurement ⊆
+derived band) and this file's nesting idiom (derived band ⊆ node window) is
+expressible but was silently different — the audit caught the docstring
+implying the stronger one. And `Measurement.value : ℚ` made the CKM
+digit-string lock (`ckm_row1_sum_sq_value_eq`) a cast-free `norm_num`
+one-liner — the kernel is a better home for an 11-digit literal than any
+docstring.
 
 ## In plain language
 
@@ -231,13 +256,16 @@ by ledgering — adjacent, direct pillar progress this same session number.
 
 ## What should happen next
 
-1. **Pass 28, batch 2:** land wave-2's 30 confirmed items (top: the
-   mutation-table proton mislabel at conf 98, CrossValidation phantom
-   header at 95, Hubble band tighten + compromise-H₀ disjointness, the
-   Casimir/QHE/BBN/YBCO missing instances, Micius H2 arithmetic). Specs are
+1. **Pass 28, batch 2:** land wave-2's 30 confirmed items (top:
+   `mutation_table_proton_band_mislabel` at conf 98,
+   `crossvalidation_header_phantom_theorems_and_false_four_way_overlap` at 95,
+   `hubble_yaml_band_tighten_60_75` + `compromise_h0_disjoint_from_both`, the
+   `casimir_lamoreaux_missing_instance` / `qhe_alpha_inverse_missing_instance` /
+   `bbn_deuterium_predicted_missing_instance` / `ybco_band_consistency_missing`
+   repairs, `micius_H2_arithmetic_false`). Specs are
    in the queue file — verify done-status per-file first; this session
    proved specs go stale within hours when landing is this fast.
-2. **Resume `wf_ba10ebcf-93d` a third time** for the 98 unpriced items —
+2. **Resume `wf_ba10ebcf-93d` a third time** (`Workflow` `resumeFromRunId`) for the 98 unpriced items —
    but in tranches sized to the window (~40 verifiers), and check whether
    verify results cache across resumes before trusting a big batch.
 3. **The M-tier rescopes** (beta_su2 band, Bousso log-derivation, Meissner
@@ -254,8 +282,10 @@ by ledgering — adjacent, direct pillar progress this same session number.
   cache should have hit. Worth a look at the workflow cache keying before
   pass 28 leans on it.
 - The author-audit has now caught the m87-mislabel class three times
-  (m87 name, NK mass, Barbero-Immirzi formula — each a *true-looking
-  citation-grade fact* contradicted by a source no scanner reads). Is there
+  (the `m87_bh_mass` theorem name in s710, the `nelson_kosterlitz` atom mass
+  and the `lqg_barbero_immirzi_parameter` closed form in s711 — each a
+  *true-looking citation-grade fact* contradicted by a source no scanner
+  reads). Is there
   a cheap standing lint for "docstring literal ≠ any reconstruction from
   cited constants," or is the adversarial reader irreducibly the tool?
 
