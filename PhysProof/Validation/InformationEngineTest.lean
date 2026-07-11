@@ -14,7 +14,7 @@ url: https://doi.org/10.1038/nphys1821
 links:
   - Toyabe et al. 2010: Experimental demonstration of information-to-energy conversion and validation of the generalized Jarzynski equality | https://arxiv.org/abs/1009.5287 | paper
   - Sagawa & Ueda 2010: Generalized Jarzynski Equality under Nonequilibrium Feedback Control | https://arxiv.org/abs/0907.4914 | paper
-  - Koski et al. 2014: Experimental realization of a Szilard engine with a single electron | https://arxiv.org/abs/1402.5907 | paper
+  - Koski et al. 2014: Experimental observation of the role of mutual information in the nonequilibrium dynamics of a Maxwell demon | https://arxiv.org/abs/1405.1272 | paper
 integrity: 100
 findings: 0
 contagion: 0
@@ -61,7 +61,7 @@ breaks: The green ceiling reads as a proved rule, but the file only checks the m
   theory_bound: "[0, 0.7]"
   theory_bound_name: "Szilard / Sagawa-Ueda: W_ext / kT <= ln 2 (generalized second law)"
   pass: true
-  reference: "Koski, Maisi, Pekola, Averin, PRL 113, 030601 (2014)"
+  reference: "Koski, Maisi, Sagawa, Pekola, PRL 113, 030601 (2014)"
   doi: "10.1103/PhysRevLett.113.030601"
   year: 2014
   lab: "Aalto U. / Stony Brook — SET Coulomb-blockade Maxwell demon"
@@ -142,7 +142,7 @@ thermodynamic limit cycle.
   "Experimental demonstration of information-to-energy conversion and
   validation of the generalized Jarzynski equality." *Nature Physics*
   **6**, 988-992.
-- Koski, J. V., Maisi, V. F., Pekola, J. P. & Averin, D. V. (2014).
+- Koski, J. V., Maisi, V. F., Sagawa, T. & Pekola, J. P. (2014).
   "Experimental observation of the role of mutual information in the
   nonequilibrium dynamics of a Maxwell demon." *Phys. Rev. Lett.*
   **113**, 030601.
@@ -187,7 +187,7 @@ PAPER: Toyabe, Sagawa, Ueda, Muneyuki, Sano, "Experimental demonstration of info
   cited_by: 1300
   "Colloidal Brownian particle in a spiral-staircase feedback potential. First experimental demonstration of information-to-energy conversion. Reports W_ext ≈ 0.28 kT per feedback cycle, about 40% of the Szilard ceiling kT ln 2."
 
-PAPER: Koski, Maisi, Pekola, Averin, "Experimental observation of the role of mutual information in the nonequilibrium dynamics of a Maxwell demon", Phys. Rev. Lett. 113, 030601 (2014)
+PAPER: Koski, Maisi, Sagawa, Pekola, "Experimental observation of the role of mutual information in the nonequilibrium dynamics of a Maxwell demon", Phys. Rev. Lett. 113, 030601 (2014)
   url: https://arxiv.org/abs/1405.1272
   doi: 10.1103/PhysRevLett.113.030601
   cited_by: 430
@@ -241,7 +241,7 @@ def toyabe_info_engine_work_ratio : Measurement where
     (2014). -/
 def koski_set_demon_work_ratio : Measurement where
   experimentName := "Koski 2014 SET Maxwell demon (W/kT)"
-  source := "Koski, Maisi, Pekola, Averin, PRL 113, 030601 (2014)"
+  source := "Koski, Maisi, Sagawa, Pekola, PRL 113, 030601 (2014)"
   doi := "10.1103/PhysRevLett.113.030601"
   year := 2014
   value := 30 / 100
@@ -269,6 +269,30 @@ def szilard_theoretical_ceiling : Measurement where
 theorem toyabe_info_engine_work_ratio_value :
     (toyabe_info_engine_work_ratio.value : ℝ) = 28 / 100 := by
   simp [toyabe_info_engine_work_ratio]
+
+/-- **Prose → kernel: Toyabe 2010 reaches ≈40% of the Szilard ceiling**
+    (s711 pass 27/28). The file's most-repeated prose number ("~40% of the
+    Szilard maximum", 5 occurrences) becomes arithmetic the build checks
+    against the exact constant `Real.log 2` (not the 0.693 rendering):
+    `0.28 / ln 2 = 0.40395… ∈ [0.40, 0.41]`. The band is tight against the
+    drift that matters: a value literal of 0.29 gives 0.4184 and 0.27 gives
+    0.3895 — both break it. **Honest scope:** 0.28 is the cited measured
+    literal (Toyabe et al. 2010) and the Sagawa-Ueda inequality
+    `W_ext ≤ kT·I` remains the cited premise
+    (`szilard_ceiling_matches_derived`); the derived element is the fraction
+    computed against the exact transcendental ceiling. -/
+theorem toyabe_fraction_of_ceiling_matches_derived :
+    (toyabe_info_engine_work_ratio.value : ℝ) / Real.log 2 ∈
+      Set.Icc (40 / 100 : ℝ) (41 / 100) := by
+  have hl := Real.log_two_gt_d9
+  have hu := Real.log_two_lt_d9
+  have h2 : (0 : ℝ) < Real.log 2 := by linarith
+  rw [toyabe_info_engine_work_ratio_value, Set.mem_Icc]
+  constructor
+  · rw [le_div_iff₀ h2]
+    linarith
+  · rw [div_le_iff₀ h2]
+    linarith
 
 /-- Koski SET-demon central value equals 0.30 (= 30/100). -/
 theorem koski_set_demon_work_ratio_value :

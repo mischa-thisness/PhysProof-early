@@ -58,8 +58,8 @@ breaks: The three aligned ceiling ticks read as one generic 'limit', hiding that
   value: 1
   uncertainty: 0.02
   unit: "bits per qubit preparation"
-  theory_bound: "[0, 1]"
-  theory_bound_name: "Holevo: chi <= log2 d = 1 for a qubit"
+  theory_bound: "[0, 1.02]"
+  theory_bound_name: "Holevo: chi <= log2 d = 1, + 1-sigma preparation/detector allowance"
   pass: true
   reference: "Holevo, Probl. Inf. Transm. 9, 177 (1973); Roccia et al., PRL 121 (2018)"
   doi: "10.1103/PhysRevLett.121.020503"
@@ -324,7 +324,8 @@ noncomputable instance : TestablePrediction ShannonHartleyV92Test where
   theoreticalBound := Set.Icc 0 (13 / 10)
   measurement := shannon_hartley_v92
 
-/-- Qubit classical information ∈ [0, 1] bits (Holevo ceiling for d=2). -/
+/-- Qubit classical information ∈ [0, 1.02] bits (Holevo ceiling
+    `log₂ 2 = 1` plus the 0.02 measurement σ). -/
 noncomputable instance : TestablePrediction HolevoQubitTest where
   theoreticalBound := Set.Icc 0 (102 / 100)
   measurement := holevo_qubit_bound
@@ -437,5 +438,26 @@ theorem holevo_qubit_value_eq_log2_dim :
 
 #check @holevo_qubit_ceiling_eq_log2_dim
 #check @holevo_qubit_value_eq_log2_dim
+
+/-- **Band-rule lock** (s711 pass 27/28): the Holevo instance's upper edge
+    `1.02` IS the rule `log₂ 2 + σ` — the corrected YAML band's provenance,
+    kernel-pinned. -/
+theorem holevo_band_upper_edge_matches_rule :
+    (102/100 : ℝ) = Real.logb 2 2 + (holevo_qubit_bound.uncertainty : ℝ) := by
+  rw [holevo_qubit_ceiling_eq_log2_dim]
+  norm_num [holevo_qubit_bound]
+
+/-- **Instance-projection companion** (hb-417 flip carrier): the instance's
+    stored `theoreticalBound` equals `Icc 0 (log₂ 2 + σ)`. Without this,
+    editing the instance's `102/100` breaks nothing; with it, both σ-drift
+    and instance-edge edits break the build. -/
+theorem holevo_bound_eq_ceiling_plus_sigma :
+    TestablePrediction.theoreticalBound (alpha := HolevoQubitTest) =
+      Set.Icc 0 (Real.logb 2 2 + (holevo_qubit_bound.uncertainty : ℝ)) := by
+  show Set.Icc (0 : ℝ) (102/100) = _
+  rw [← holevo_band_upper_edge_matches_rule]
+
+#check holevo_band_upper_edge_matches_rule
+#check holevo_bound_eq_ceiling_plus_sigma
 
 end PhysProof

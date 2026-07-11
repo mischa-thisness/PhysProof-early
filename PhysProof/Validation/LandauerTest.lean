@@ -442,6 +442,38 @@ theorem landauer_instance_bound_matches_rule :
   · show Set.Icc (93 / 100 : ℝ) 2 = Set.Icc (1 - (landauer_erasure_berut.uncertainty : ℝ)) 2
     rw [hedge]
 
+/-- Hypothetical sub-Landauer MUTANT (0.5 ± 0.05) — kernelizes the
+    LandauerTest instance docstring's prose falsifier example. Deliberately
+    NOT a real measurement (`doi := ""`). -/
+def sub_landauer_mutant : Measurement where
+  experimentName := "sub-Landauer MUTANT (docstring example 0.5 ± 0.05, deliberately hypothetical)"
+  source := "Falsifier — hypothetical sub-Landauer complete-erasure claim (kernelizes the LandauerTest instance docstring example)"
+  doi := ""
+  year := 2026
+  value := 1/2
+  uncertainty := 5/100
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.energy
+
+/-- **The sub-Landauer claim FAILS the test — falsifier kernelized** (s711
+    pass 27/28). A `0.5 ± 0.05` complete-erasure measurement fails
+    `LandauerTest`. Projects the instance's own `theoreticalBound` (not a
+    local `Icc` copy) so it composes with the pass-25 lock chain and breaks
+    in-kernel under any sub-0.55 lower-edge widening — even one that
+    consistently rewrites `landauer_instance_bound_matches_rule`. Scope: the
+    mutant fails THIS test's band; sub-Landauer heat remains physically
+    possible for INCOMPLETE erasure (generalized bound
+    `kT[ln 2 + r·ln r + (1−r)·ln(1−r)]`). -/
+theorem sub_landauer_claim_falsified :
+    ¬ sub_landauer_mutant.consistentWith
+        (TestablePrediction.theoreticalBound (alpha := LandauerTest)) := by
+  intro h
+  rw [landauer_instance_bound_matches_rule.1] at h
+  obtain ⟨h1, -⟩ := (Measurement.consistentWith_Icc_iff _ _ _).mp h
+  simp [sub_landauer_mutant, landauer_erasure_berut] at h1
+  linarith
+
 #check landauer_instance_bound_matches_rule
+#check sub_landauer_claim_falsified
 
 end PhysProof
