@@ -742,7 +742,11 @@ def _session_objective_data() -> dict:
                 r"(?:[Nn]amed referent|charter (?:Layer|Tier)|build.queue)[:\s]?[^.;]{0,160}",
                 reason)
             if m:
-                return m.group(0).strip()
+                ref = m.group(0).strip()
+                # drop a leading "Named referent (unchanged)?:" so the render
+                # doesn't read "named referent: Named referent unchanged: …"
+                ref = re.sub(r"^[Nn]amed referent[^:]*:\s*", "", ref)
+                return ref
         return ""
 
     # s711: partition by triage verdict so the OBJECTIVE line is honest.
