@@ -331,3 +331,135 @@ surprise) → proved (de-Sitter, PLG'd) → strategy (fleet launch) → mileston
 (22 verified banked) → discovery (NK defect, jeweler's-scale analogy) →
 discovery (wave-2: verifiers certifying the session's own landings) →
 milestone (all wave-1 items landed).
+
+---
+
+# Part 2 — the interactive four-mandate arc (Mischa-directed, same session)
+
+> Directive: *"audit and improve the session briefing; implement brute force
+> effort for all hard targets, identify gaps and refocus on solving project
+> pillars; research identify and implement more rigorous honesty detectors
+> and trust factors. the session briefing should be more robust and favor
+> Fable 5 model."* Run under ultracode as workflow fleets, interleaved with
+> Part 1's autonomous iteration on the same checkout (disjoint file sets).
+
+## Mandate 1 — briefing audit + hardening (Fable 5)
+
+A six-agent read-only audit fleet confirmed all three suspected defects with
+root causes and found twelve more. The theme: **instruments that were never
+wrong, just never connected.** Landed fixes (commits `97a99d96a`,
+`3a17b0908`, `ebddda19c`, `a179de042`, `9046d7744`):
+
+- **Stale-build incident root-caused**: the session's first build reported 6
+  errors whose line numbers matched a crashed conversation's *uncommitted
+  554-line draft* of CyclicUniverseTest.lean (lake replayed the failed job
+  log; the committed parent was 409 lines and built clean; the fix commit
+  landed *while* the composer was writing). Guards: retry-once on failure,
+  HEAD-sha + retry provenance stamped on the Build-status section,
+  lock-timeout/no-error-token failures never report clean or stamp the
+  cache, disk fallback from `.last-build-output.exit` on direct composes,
+  and a `BUILD REPORT POSSIBLY SUPERSEDED` self-audit check.
+- **Objective honesty**: `s_session_objective` partitioned by triage verdict
+  — the briefing had ordered "land the #1 target" on a 25-attempt FATIGUED
+  wall its own narrative forbade. Walls now render as an explicit
+  wall-rotation SECONDARY with named charter referent; the primary is the
+  build queue when every ranked target is a wall. Verified end-to-end on a
+  regenerated briefing.
+- **Never-connected instruments**: QW-10 self-audit banner grep matched none
+  of the 21 real bullet styles (never fired since s469) — fixed;
+  section-fingerprint drift was dead code since s267 — wired;
+  plausible-plays read JSON keys that never existed — fixed; "fatigued"
+  meant three things in one document — disambiguated; carryforward-race
+  check measured the wrong window — fixed; post-briefing telemetry guarded
+  so daemons always start; ERR-trap incomplete-run sentinel added.
+- **Fable 5**: `PHYSPROOF_LLM_MODEL` (default `claude-fable-5`, one-shot
+  Opus fallback + true model provenance) across llm-narrative-synthesis /
+  generate-narratives / generate-papers / plg-merge; narrative budget
+  $3→$5; DIRECTIVES.md dated s711 entry supersedes "Always Opus"
+  (preserve-don't-delete); 20 doc/script surfaces updated; historical
+  records untouched.
+
+## Mandate 2 — brute force on the hard targets
+
+The fresh statement re-verification (audit fleet, all 12 targets at HEAD)
+confirmed every wall's diagnosis except one — `self_verification_chain`'s
+recorded poison (`verdictByte`) was two layers stale; the real degeneracy
+source is the constant `.outOfFuel` `typeCheck` stub (record corrected).
+Rather than re-swing burned families, each wall got a genuinely NEW attack
+family — mostly the first ~200-400 LOC brick of its own postmortems' named
+referent:
+
+- **Landed (wave 1)**: `cpt_preserves_mass_gap_of_pvm_commutes` (sorry-free,
+  81 LOC) — the full three-conjunct CPT mass-gap conclusion from the
+  Stone-bridge output as hypothesis; the wall's remaining content is now
+  exactly prop-2026-06-15-002's bridge. (Further wave results below.)
+- **Brute engine upgraded** (`b762865a2`): baseline pre-check (no more 19
+  false fails on pre-broken files — 152/156 historical brute entries were
+  that noise), session resolution from `.session-number` (95 entries had
+  been logged session 0, invisible to effort audits), ring→ring1,
+  substantive-error extraction, tactic-position parse-error retry.
+
+## Mandate 3 — pillar gaps + refocus
+
+Release-audit anatomy: bootstrap + awareness SHAPED; yang-mills had
+regressed 21 blockers — **19+1 of them pure metadata** (docstring-declared
+debt axioms invisible to the stratification scanner). Ledgered all 20 with
+in-house retirement plans copied from the axioms' own docstrings
+(`92bbaa692`): yang-mills 21→2, gup 4→3, stratification L2 33→53 / L4
+104→84. The 8 surviving ledger-kind blockers are *unclearable honestly*
+under current tooling (release-audit accepts only filed/merged Mathlib PR
+status — contradicting the s397 charter); filed **prop-2026-07-11-001**
+proposing an in-house-referent clearing path (kernel-checked theorems, not
+status flips). Riemann stays the active pillar; the Berry-Keating diagonal
+instantiation brick ran in wave 1 (result below) — with a
+statement-verification catch: the docstring claimed "iff" where the
+structure encodes only zeros→eigenvalues.
+
+## Mandate 4 — honesty detectors + trust factors
+
+Verified-undetected evasion classes (the project's own postmortems name
+them; the four structural detectors cannot see them): degenerate-witness
+closures (PEmpty-Σ / constant-lambda / stub-structure / echo-slack — 4 live
+sites guarded only by comments), name-vs-statement contradiction (the hb-428
+m87 compiled false identifier), admission-tag drift, and no per-declaration
+trust attribution. Landed immediately: **admission-tags + axiom-gate wired
+into INTEGRITY_CHECKS (27→29, both green; executes prop-2026-07-05-003 +
+prop-2026-06-15-001 under the session directive)**; `check-admission-tags`
+now imports PERMANENT_TAGS from `_sorry_classify` (single owner). In flight:
+`detect-degenerate-witness.py` (+ `.refused-escapes.json` registry seeded
+from the 4 documented sites), `lint-name-claim.py` (POLARITY +
+NUMERIC-INTERVAL + DOC-CONTRADICTION checks), `trust-factor.py`
+(per-declaration 0-100 multiplicative-penalty score, every factor recorded
+— the score must decompose or it is itself an overclaim).
+
+## Part-2 wave results (filled at close-out)
+
+- (waves 2-3 land here)
+
+## Part-2 carry-forward
+
+1. prop-2026-07-11-001 (in-house-referent release-audit path) awaits
+   Mischa; it is the honest route to the 8 ledger-kind pillar blockers.
+2. prop-2026-06-15-002 option (A) assessed non-breaking (new bridge module
+   importing WightmanAxioms + StonesTheorem); on approval, deriving `hcomm`
+   closes `cpt_preserves_mass_gap` by composition with this session's
+   reduction.
+3. Falsifier pair (SheafOfSorries) → permanent-by-design retag, deferred
+   past the Čech harvest (docstrings already carry the argument; only the
+   .sorry-db tags lag).
+4. Watch `.llm-narrative.stats.json` for the first 3 Fable-5 costs ($5 cap).
+5. Registry-comment bracket trap: `mathlibDebtItems` comments must never
+   contain a literal `]` (scanner regex truncates the ledger) — candidate
+   one-line lint.
+
+## Part-2 in plain language
+
+This half of the session sent inspectors to inspect the inspectors. The
+morning briefing had been giving orders its own appendix forbade, one of its
+warning lights had never been wired to a sensor, and one word meant three
+things on one page. We traced the wires and made the order agree with the
+appendix. Then, instead of swinging again at twelve walls, we started laying
+the first bricks of the roads each wall's own engineers had already drawn.
+Confidence 85: faithful about what was done; "walls and roads" understates
+that each brick is itself a kernel-checked theorem, and "warning lights"
+compresses four distinct detector classes into one image.
