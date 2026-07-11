@@ -1,0 +1,303 @@
+# Session 711 — 2026-07-09 → 2026-07-11 (autonomous loop, iteration 1 · concurrent with an interactive instance)
+
+## Goal
+
+Land the briefing's real objective honestly. The composer's #1
+(`horizontalLift_exists_unconditional`) is a triage-FATIGUED charter-Layer-7
+wall with 25 logged attempts and four unanimous postmortems — per invariant
+and the briefing's own narrative section, the correct move was to name it and
+redirect to the validation-derivation campaign: (1) land **de-Sitter
+T = H/2π**, the one banked pass-25 survivor; (2) run the **fresh full-suite
+recon** the carry-forward demanded (the "empty queue" label had gone stale
+three times) — combined, for the first time, with a **14-agent author-audit**
+over the s710+s711 locks themselves; (3) land whatever the verifiers
+confirmed.
+
+**Outcome:** pass 26 landed (de-Sitter, axiom-clean, flip-verified); the
+pass-25 queue is drained 16/16; the fleet (18 recon + 14 audit + adversarial
+verifiers, run twice across a rate-limit boundary) returned **30 confirmed +
+22 rescoped + 9 refuted** candidates and **1 genuine DEFECT + 15 minors** in
+the recent locks; all 14 wave-1 verified items were landed same-session
+(~20 new kernel theorems + ~15 prose/YAML honesty repairs across 14 files,
+5 commits). The defect — an He-4 atom-mass provenance misquote in the s710
+Nelson-Kosterlitz lock — was independently re-derived and fixed. A
+concurrent interactive instance (Mischa-directed) separately landed briefing
+hardening, the admission-tagging integrity wiring (prop-2026-07-05-003), a
+cpt Stone-bridge reduction, and Fable-5 plumbing in 7 interleaved commits.
+
+## What we proved
+
+**Pass 26 — `de_sitter_temperature_log10_matches_derived`**
+(`CyclicUniverseTest.lean`, commit `fcd3549a8`, 145 lines). The node's
+asserted band `log₁₀(T_dS/eV) ∈ [-35,-31]` is now witnessed by the
+Gibbons-Hawking law: `measuredDeSitterPatch` (H = √(Λ/3) at the measured Λ,
+G = 1) routes through the sorry-free `DeSitterPatch.temperature`, with the
+wiring theorem `measuredDeSitterPatch_cosmologicalConstant` proving Λ = 3H²
+recovers the measured Λ exactly. The √ is bracketed by squaring
+(28812 ≤ 28880 ≤ 29403 after clearing powers of ten), π by [3, 3.15], the
+Planck energy enters as the CODATA literal 1.22089×10²⁸ eV, and `logb`
+monotonicity lifts the rational bracket [10⁻³⁴, 10⁻³³] eV to the derived band
+[-34,-33] ⊂ [-35,-31]. No decimal, no √, no log is ever evaluated. Axioms:
+propext, Classical.choice, Quot.sound only.
+
+**Pass 27 batch 1 (all verifier-CONFIRMED before building; commits
+`cdc6e9e62`, `b7ecb413f`):**
+
+- `alpha_inverse_2018_consistent` — the CODATA-2018 α⁻¹ node's declared band
+  kernel-backed (it carried the flagship 3.1σ-shift theorems while its own
+  band went unbacked).
+- `ckm_row1_sum_sq_value_eq` — ratchet lock: the kernel now owns the CKM
+  first-row digit string (9999829225/10¹⁰), so the docstring scramble that
+  this fixes can never silently return.
+- `jarlskogCPTest` instance + `ckm_elements_within_asserted_bands` — the
+  three CKM-element nodes and the Jarlskog node kernel-checked at full
+  interval depth on their verbatim YAML bands.
+- `schwinger_one_loop_overshoots` — honest-negation: at the encoded
+  CODATA-2022 α, Schwinger's α/(2π) exceeds the measured a_e by more than
+  10⁷ measurement sigmas, and the residual is kernel-bracketed in
+  (1.748, 1.848)×10⁻⁶ — the net beyond-one-loop QED correction is certified
+  *negative* (the interval brackets the known −1.772×10⁻⁶ two-loop term).
+- `bousso_saturation_margin_log10_exact` — 122.41 − 104.49 = 17.92 exactly;
+  strictly stronger than the landed ≥ 17 coarse channel.
+- `m87BekensteinTest` + `StringTensionTest` + 3 BMV design-parameter
+  instances — missing-instance repairs; every `pass: true` YAML node in
+  those files now has a kernel witness.
+- `bd_2d_chain_action_eq_three_c0` — cross-node product lock (6 = 3·2 with
+  the pair-count honestly scoped as docstring-grounded).
+- `mm_published_bands_mutually_exclusive_2_4_5_6_7` — 7 new cross-file band
+  disjointness theorems completing all C(5,2) = 10 pairs: a measured chain
+  ratio lies in at most one published Myrheim-Meyer dimension band.
+- `ab_phase_one_fluxon` + `ab_phase_n_fluxons` + parity corollaries — the
+  Tonomura 0-or-π dichotomy derived: (e/ℏ)·Φ₀(2e) = π exactly because the
+  electron charge sits in the prefactor while the *pair* charge 2e sits in
+  the winding-derived fluxon.
+
+**Honesty repairs (prose/YAML, all verifier-specified):** the NK He-4
+atom-mass literal (see below); beta_su2 YAML 0.04647 → 0.04644 (the decimal
+contradicted the file's own kernel-checked 22/(48π²)); the CKM row-1
+docstring digit scramble; the string-tension citation self-contradiction
+(PLB 309 → PRD 62, matching its own source field); two Myrheim-Meyer YAML
+DOIs pointing at the wrong journal; the Kerr long-chain radius/diameter
+docstring arithmetic; and the **Barbero-Immirzi false closed form** — eight
+surfaces across two files claimed γ = ln 2/(π√3) ≈ 0.2375, but
+ln 2/(π√3) = 0.1274; the true statement (γ_M ≈ 0.23753 is Meissner's
+puncture-counting root, superseding the ABCK form that Domagala-Lewandowski
+2004 showed incorrect) now stands at all eight, including the public
+dashboard relevance field.
+
+## What we advanced but didn't complete
+
+- **98 recon candidates remain unpriced** — the verify stage hit the 5h
+  rate-limit twice (94 failures wave 1, 55 wave 2; union coverage 61
+  verified). Banked with full specs in
+  `META/validation-recon-pass27-queue-2026-07-11.md`; pass 28 should resume
+  the cached workflow (`wf_ba10ebcf-93d`) rather than re-recon.
+- **Wave-2's 30 confirmed items are specified but unlanded** (Casimir
+  Lamoreaux + QHE α instances, BBN deuterium-predicted instance, Hubble
+  band tighten, CrossValidation phantom-theorem header fix, Micius H2
+  arithmetic, mutation-table proton mislabel at conf 98, …). They are the
+  next iteration's batch.
+- **M-tier rescopes deferred with named corrections:** beta_su2_band_derived
+  (π² bracket), cosmic_horizon Bousso log-derivation, universe-entropy
+  upper-edge tighten, abck_value_outside_meissner_band (needs a
+  Real.log/exp bracket route), mm_window_excludes_neighbor_integer_dims.
+
+## The author-audit: 17 CLEAN, 1 DEFECT, 15 MINOR
+
+The fleet's second job was auditing the auditors' author — the 16 locks
+landed in s710+s711, including this session's own de-Sitter landing. The
+DEFECT (m87 class, third instance now): the s710 Nelson-Kosterlitz lock
+quoted the ⁴He **atom** mass as 6.6464731×10⁻²⁷ kg. That digit string
+reconstructs *exactly* as the 5-digit 4.0026 u × the obsolete CODATA-2010
+atomic mass constant; the true AME2020/CODATA value is 6.6464791×10⁻²⁷
+(cross-checked two ways by the auditor and re-derived by hand before
+applying). The cruel part: this lock's advertised content IS mass
+provenance — it exists to discriminate atom from nucleus — and it misquoted
+the atom mass at 8 displayed digits. The theorem was *true* (the band
+discriminates at 2.7×10⁻⁴ relative; the misquote is 9×10⁻⁷); the displayed
+digits were wrong. Fixed as a 7-site literal swap + provenance-correction
+docstring (`373293eb2`). My own de-Sitter landing drew three fair MINORs
+(BCS-idiom distinction, strictly-vs-⊆ prose, YAML H₀/H_∞ alignment), all
+fixed in the same commit — plus a ratchet guard: tightening the derived
+bracket toward the true −33.72 would silently gut the "matches" reading
+while the theorem still typechecks.
+
+And the loop closed one turn further: six of wave-2's nine "refutations"
+were verifiers correctly flagging **my batch-1 landings** as stale
+duplicates — they independently re-derived the arithmetic and matched my
+committed theorems line-by-line. The instrument that audits candidates now
+audits the landing, unprompted.
+
+## What worked / what didn't
+
+**Worked:** (1) The combined recon + author-audit + pipelined-verify
+workflow — one orchestration, three jobs, wall-clock-optimal (verifiers
+fired as their recon group returned, not after a barrier). (2) The cached
+workflow resume across a rate-limit boundary: 32 completed agents replayed
+free; only failed verifiers re-ran. (3) Land-only-what's-verified: 0 of 14
+landed items needed rework; the three genuine refutations (graphene pair,
+dePicciotto third-enclosure) died on flip-test/decorative grounds exactly
+where the hb-417 filter says locks die. (4) Independent re-derivation before
+applying fleet fixes — the NK mass swap was verified by hand (both routes:
+AME2020 u-product and α+2mₑ−binding) before sed touched the file.
+
+**Didn't:** (1) The verify fleet twice outran the 5h window — 148 agents was
+~2× too many for one window at xhigh effort; pass 28 should verify in
+rate-limit-sized tranches (~40). (2) Wave-1 verify verdicts did not cache
+into wave 2 (the confirmed sets are disjoint where they should overlap) —
+harmless here because both waves' JSON was banked, but worth understanding
+before relying on triple resumes. (3) The briefing objective again named a
+FATIGUED wall as primary — the concurrent instance landed the fix
+(objective-honesty partition) this same session.
+
+## Proof patterns discovered
+
+- **sqrt-by-squaring bracket** (de-Sitter): to bound `√x` rationally, write
+  each end as `Real.sqrt (end²)` via `Real.sqrt_sq` and lift with
+  `Real.sqrt_le_sqrt`; the whole comparison collapses to one integer
+  inequality per side. No sqrt lemma zoo needed.
+- **gcongr auto-discharge:** in `a/b * c ≤ a'/b' * c` goals, `gcongr`
+  discharges the numerator legs from context hypotheses and leaves ONLY the
+  π side-goals — bullet-proofing against goal-order assumptions means
+  `(gcongr; linarith [pi bounds])`, not bullets (also avoids the `<;>` lint).
+- **digit-string ratchet lock** (CKM): when a docstring displays a computed
+  literal, add `theorem name_value_eq : m.value = <literal>` — the kernel
+  then owns the displayed digits and a future scramble breaks the build
+  instead of waiting for an adversarial reader.
+- **Ioo consistency without a helper:** no `consistentWith_Ioo` exists;
+  the working idiom is `intro x hx; simp [Measurement.interval, def,
+  Set.mem_Ioo, Set.mem_Icc] at *; exact ⟨by linarith [hx.1], by linarith
+  [hx.2]⟩`.
+- **field_simp-then-nothing** (AB fluxon): `field_simp` fully closes
+  homogeneous quotient identities; a trailing `ring1` errors with "No goals".
+  Keep `ring1` in the pocket, not in the script.
+
+## Difficulty calibration
+
+The s710 prediction ("de-sitter spills because it needs new defs + logb
+arithmetic, not just a bracket") held exactly — it took ~145 lines and three
+build iterations (gcongr bullets, logb_self arity, rw-closes-early), all
+tactic-mechanics, no mathematical surprises. The fleet's pricing was more
+accurate than the ranker has ever been: 14/14 wave-1 confirmed items built
+first-or-second try against their specs. Miscalibration of the session: I
+budgeted the verify stage as one window; it needed two-plus.
+
+## Literature
+
+- Gibbons & Hawking, *Cosmological event horizons, thermodynamics, and
+  particle creation*, [Phys. Rev. D 15, 2738 (1977)](https://link.aps.org/doi/10.1103/PhysRevD.15.2738)
+  — T = 1/(2πℓ) = H/2π for the de Sitter horizon (verified via WebSearch
+  this session; the formalized `DeSitterPatch.temperature` is exactly this).
+- Planck Collaboration, A&A 641, A6 (2020) — the measured Λ behind
+  `measuredLambdaPlanck`.
+- Nelson & Kosterlitz, PRL 39, 1201 (1977) — the universal jump; the
+  corrected ⁴He atom mass is AME2020 4.002603254 u × CODATA
+  1.66053906892×10⁻²⁷ kg.
+- Meissner, Class. Quantum Grav. 21, 5245 (2004) and Domagala-Lewandowski
+  (2004) — the Barbero-Immirzi puncture-counting root vs the superseded
+  ABCK ln 2/(π√3) form (the repaired false identity).
+- Tonomura et al., PRL 56, 792 (1986) — the shielded-toroid AB experiment
+  behind the new 0-or-π parity theorems.
+- Fan et al. (2023) + Schwinger (1948) — the electron a_e overshoot lock.
+
+## In plain language
+
+We did two things. First, we took a number the dashboard had always simply
+asserted — the temperature of the universe's own horizon, a glow
+10³⁷ times fainter than the coldest lab freezer — and re-computed it from
+the measured expansion of space through a 1977 formula, using only fraction
+arithmetic a proof checker can verify, and showed it lands in the promised
+range. Second, we sent thirty-two independent inspectors through the whole
+validation wing: eighteen searched for new work, fourteen re-checked the
+most recent finished work — including this session's own — and a chain of
+skeptics re-derived every proposed claim before we built it. The inspectors
+found one real error (a mass typed from an obsolete table, in exactly the
+theorem whose job is telling masses apart), twenty-two new buildable claims,
+and, at the end, started certifying the session's own freshly laid bricks
+as already-done — the quality system inspecting itself mid-pour.
+
+Analogy confidence: 78/100
+
+## How this connects to the mass gap
+
+No mass-gap sorry moved (correctly — all twelve open sorrys are charter
+walls or permanent admissions, untouched by design). The connection is the
+`docs/VALIDATION-AS-PROOF.md` one: fifteen more asserted bounds became
+kernel theorems, two published false identities (Barbero-Immirzi, CKM
+digits) were scrubbed from surfaces the YM program's credibility rests on,
+and the trust-weighted floor under the formal apex rose. The concurrent
+instance's wave-1 harvest also cut the yang-mills debt-axiom count 21 → 2
+by ledgering — adjacent, direct pillar progress this same session number.
+
+## What should happen next
+
+1. **Pass 28, batch 2:** land wave-2's 30 confirmed items (top: the
+   mutation-table proton mislabel at conf 98, CrossValidation phantom
+   header at 95, Hubble band tighten + compromise-H₀ disjointness, the
+   Casimir/QHE/BBN/YBCO missing instances, Micius H2 arithmetic). Specs are
+   in the queue file — verify done-status per-file first; this session
+   proved specs go stale within hours when landing is this fast.
+2. **Resume `wf_ba10ebcf-93d` a third time** for the 98 unpriced items —
+   but in tranches sized to the window (~40 verifiers), and check whether
+   verify results cache across resumes before trusting a big batch.
+3. **The M-tier rescopes** (beta_su2 band, Bousso log-derivation, Meissner
+   band negation) are real one-session builds with corrections already
+   specified.
+4. **Prediction (calibration hook):** pass 28 lands ≥ 20 of the 30 wave-2
+   confirmed items in one session; ≤ 2 of them will have gone stale from
+   concurrent landings; the third verify tranche refutes ≥ 3 of the 98.
+
+## Open questions
+
+- Why did wave-1 verify verdicts not cache into the wave-2 resume? If the
+  verify-stage prompts are deterministic given cached recon output, the
+  cache should have hit. Worth a look at the workflow cache keying before
+  pass 28 leans on it.
+- The author-audit has now caught the m87-mislabel class three times
+  (m87 name, NK mass, Barbero-Immirzi formula — each a *true-looking
+  citation-grade fact* contradicted by a source no scanner reads). Is there
+  a cheap standing lint for "docstring literal ≠ any reconstruction from
+  cited constants," or is the adversarial reader irreducibly the tool?
+
+## Sorry status changes
+
+None. Open pool unchanged at 12 (all fatigued charter walls + permanent
+admissions, correctly untouched). All session content is NEW theorems
+(genuine, axiom-clean) + honesty repairs; zero sorrys introduced, zero
+discharged. The concurrent instance's cpt Stone-bridge work reduced a
+wall's blocker surface without closing its sorry (see its commits).
+
+## Session audit
+
+Honest self-assessment. **Strong:** every landing verifier-confirmed before
+building; the fleet caught and fixed a real defect in the author's own
+prior work, twice removed (s710's lock, audited by s711's fleet, with
+s711's landings then re-audited by wave 2); rate-limit interruptions lost
+zero data (fail-closed accounting + banked JSON both waves). **Watch:** the
+verify fleet was 2× oversized for one window — tranche next time; and the
+concurrent-instance interleave went cleanly this session but relied on
+disjoint file sets, not on any lock — the coordination remains luck-shaped.
+**Deferred honestly:** 98 unpriced candidates named as unpriced, M-tier
+rescopes named with corrections, nothing built unverified.
+
+## Files modified
+
+`PhysProof/Validation/`: CosmologyGravity/{CyclicUniverseTest,
+BlackHoleShadowTest}.lean · CondensedMatter/CondensedMatterClassicsTest.lean
+· FundamentalConstantsTest.lean · ParticlePhysics/{ConstructiveQFTTest,
+CPViolationTest, GlueballTest, ElectronGMinus2Test}.lean ·
+QuantumGravity/{MyrheimMeyerTest, MyrheimMeyerHighDimTest,
+BenincasaDowkerTest, BoussoBoundTest, BekensteinTest, GravEntanglementTest,
+SpinNetworkTest, LoopQuantumCosmologyBounceTest}.lean ·
+QuantumInfo/AharonovBohmTest.lean — plus META/ queue files, memory,
+data/experiment-benchmark.json, JOURNAL SVG pair. (Concurrent instance:
+scripts/, docs/, Axioms/ — see its commits `97a99d96a`…`5854dbdf4`.)
+
+## Activity log highlights
+
+session_start (redirect rationale) → strategy (de-Sitter spec) → insight
+(H₀/H_∞ honesty scope up front) → calibration (gcongr auto-discharge
+surprise) → proved (de-Sitter, PLG'd) → strategy (fleet launch) → milestone
+(22 verified banked) → discovery (NK defect, jeweler's-scale analogy) →
+discovery (wave-2: verifiers certifying the session's own landings) →
+milestone (all wave-1 items landed).

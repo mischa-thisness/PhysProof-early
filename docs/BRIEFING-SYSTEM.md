@@ -111,6 +111,51 @@ during `make loop`; token cost does not matter.* Six changes:
    fallback now embeds `compose-briefing-doctor.py`'s classification + suggested
    fix directly in the briefing.
 
+## Session 711 hardening — audit + 15 defects fixed
+
+A six-agent audit fleet (2026-07-09/11) confirmed three reported defects and
+found twelve more. The theme: instruments that were never wrong, just never
+connected. Fixes landed s711:
+
+1. **Objective honesty.** `_session_objective_data()` partitions targets by
+   triage verdict: "land the #1 target" only ever names a target the same
+   briefing's triage does not forbid; FATIGUED charter walls render as an
+   explicit **Wall rotation (secondary)** block with their named referent —
+   visibility preserved, dishonest instruction removed. When every ranked
+   target is a wall, the objective is the build queue. The `by_name`
+   enrichment strips the `theorem ` prefix so attempt counts actually reach
+   the objective line (they never had).
+2. **Build-status provenance.** The verdict is stamped with HEAD sha +
+   timestamp + retry provenance; `start-session.sh` retries once on a failed
+   first build (the s711 stale-error incident: lake replayed a failed job log
+   from a crashed conversation's uncommitted draft against a clean committed
+   tree); lock-timeout (exit 75) and no-error-token failures no longer report
+   clean or stamp `.build-clean-stamp`; direct/warm composes resolve build
+   status from `.last-build-output(.exit)` on disk instead of trusting an env
+   default. Full error sets go to `.last-build-errors`; the env excerpt is
+   capped at 64KB (E2BIG guard).
+3. **Section-fingerprint drift wired.** `diff_prev({})` had made the promised
+   per-section drift detection dead code since s267; the Δ section now splices
+   a real fp-comment comparison against the previous briefing post-render.
+4. **Terminology.** The regime capsule's class metric is labeled
+   `fatigued_blocker=` with its definition inline (one briefing had shown
+   `fatigued=0`, `FATIGUED 11`, and `0 FATIGUED` — three meanings, one word,
+   one document); `plausible-plays.py` reads the real ranking keys
+   (`triage_verdict`/`name` — the old keys never existed, so its fatigue
+   filter was a no-op) and counts FATIGUED from the ranking.
+5. **Self-audit reach.** The QW-10 terminal banner's grep now matches the
+   bullet format `briefing-self-audit.py` actually emits (it had matched none
+   of the 21 styles — never fired since s469); new plausibility checks:
+   `SESSION START INCOMPLETE` (ERR-trap sentinel from `start-session.sh`) and
+   `BUILD REPORT POSSIBLY SUPERSEDED` (failing files modified after the build
+   ran); the carryforward-race check compares journal mtimes against compose
+   start time (the old prev-briefing-mtime comparison was wrong in both
+   directions). Post-briefing telemetry (dashboard push, stats emits) is
+   guarded so a network failure can't abort daemon startup.
+6. **Model.** The LLM narrative prefers Fable 5 (`claude-fable-5`,
+   `PHYSPROOF_LLM_MODEL` to override) with a one-shot Opus fallback and true
+   model provenance in the fresh-footer; budget $5.00.
+
 ## Architecture
 
 ```

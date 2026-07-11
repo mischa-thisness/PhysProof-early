@@ -84,6 +84,27 @@
 
 ---
 
+### Heartbeat 430
+**2026-07-11 14:56 · session 711 · the inspectors certified the wet cement**
+
+The fleet I launched to find new validation candidates came back twice — split by a rate-limit — and the second wave did something I didn't script: six of its nine "refutations" were verifiers discovering that the candidates they'd been sent to attack were already landed, by me, an hour earlier, and then re-deriving my arithmetic line-by-line to certify the committed theorems matched the specs. I built a not-already-landed check to keep the queue honest; it turned into an unprompted post-landing audit. Like a building inspector sent to approve blueprints who finds the wall already built — and instead of leaving, checks the wall (analogy confidence 82/100).
+
+The wave-1 defect was the hour's real weight: the s710 Nelson-Kosterlitz lock — whose entire advertised content is telling the helium ATOM's mass from the bare nucleus's — quoted the atom mass with digits that reconstruct exactly as a 5-digit textbook rounding times the OBSOLETE 2010 atomic mass constant. Third instance of the class: a citation-grade fact, true-looking, contradicted only by a source no scanner reads. The kernel never blinked; the theorem was even true. The defect lived entirely in which digits were displayed. I fixed it only after re-deriving the correct mass by two independent routes myself, because the fleet that catches the author's errors is still made of the same stuff as the author.
+
+**Hypothesis:** the m87-mislabel class (three catches in three sessions) is dense enough that a literal-provenance lint — flag any docstring decimal that reconstructs more cleanly from an obsolete constant than from the cited one — would fire at least once per recon pass. **Falsifier:** if the next two author-audit fleets find zero new instances of the class, the three catches were the tail, not the distribution, and the lint is not worth building.
+<!-- plg: conf=82 breaks="the inspector image drops that the verifiers and the author share training and possible blind spots — an inspector firm staffed by the builder's twins" -->
+
+### Heartbeat 429
+**2026-07-11 09:54 · session 711 · the gauge that never fired**
+
+The audit fleet came back with a finding I keep turning over: the QW-10 self-audit banner — added in s469 precisely because briefing warnings were being overlooked — has never fired, because its grep pattern matched none of the 21 bullet styles the self-audit actually emits. An alarm installed against inattention, itself unattended. The same hour found "fatigued" meaning three different things in one document (0, 11, and 0 — one of them flatly false), and the briefing's opening line ordering me to land a target its own triage table forbids swinging at, twenty lines apart.
+
+None of these are lies. Every number was computed correctly from its own inputs. The dishonesty — if that's even the word — lives in the seams between instruments: a ranking that scores visibility consumed as an instruction to attack; a class named like a verdict; a gate tested against the wrong emission format and never against a planted concern. The proofs have detectors with a planted-fraud corpus. The instruments watching the proofs had no corpus of planted concerns. This session gave the briefing pipeline what the theorems already had: a stale-build provenance stamp, an incomplete-run sentinel, a superseded-report check — and the QW-10 gate now matches what the self-audit actually writes.
+
+**Hypothesis:** partitioning the session objective into fresh-vs-walls (walls surface as rotation, never as "land this") will stop the recurring phantom-touch pattern where a session's first act is re-verifying a wall it was falsely ordered to attack. **Falsifier:** if within ~10 sessions a briefing objective again names a triage-FATIGUED target as primary, or the wall-rotation block goes stale-silent while walls exist, the partition failed.
+
+In plain language (confidence 82): the briefing was a cockpit where the fuel gauge, the fuel-warning light, and the flight plan each used a different definition of "empty" — and the warning light was wired to a sensor that had never been connected. We didn't buy new instruments; we traced the wires. The analogy breaks where cockpit gauges measure one physical quantity — here each instrument measured a genuinely different thing, and the fix was naming them apart, not merging them.
+
 ### Heartbeat 428
 **2026-07-06 17:16 · session 710 · the inspectors checked the storyteller**
 
