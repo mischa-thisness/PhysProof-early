@@ -256,13 +256,17 @@ by ledgering — adjacent, direct pillar progress this same session number.
 
 ## What should happen next
 
-1. **Pass 28, batch 2:** land wave-2's 30 confirmed items (top:
+1. ~~**Pass 28, batch 2**~~ — PARTIALLY DONE same-session (post-close bonus
+   batches 2a+2b, commits `9004335c6`/`9f775bd6a`): 11 of 30 landed incl.
    `mutation_table_proton_band_mislabel` at conf 98,
    `crossvalidation_header_phantom_theorems_and_false_four_way_overlap` at 95,
    `hubble_yaml_band_tighten_60_75` + `compromise_h0_disjoint_from_both`, the
    `casimir_lamoreaux_missing_instance` / `qhe_alpha_inverse_missing_instance` /
    `bbn_deuterium_predicted_missing_instance` / `ybco_band_consistency_missing`
-   repairs, `micius_H2_arithmetic_false`). Specs are
+   repairs, `micius_H2_arithmetic_false`, `proton_charge_radius_consistent`,
+   `hulse_taylor_gr_deviation_eq` 17/16σ exact pin, YBCO band +
+   `superconductor` Main-results repair. **19 confirmed remain** (list in the
+   queue file's batch-2 ledger) plus 19 rescoped + 98 unpriced. Specs are
    in the queue file — verify done-status per-file first; this session
    proved specs go stale within hours when landing is this fast.
 2. **Resume `wf_ba10ebcf-93d` a third time** (`Workflow` `resumeFromRunId`) for the 98 unpriced items —
