@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-06T17:17:25.923351",
+  "generated": "2026-07-11T09:47:21.807015",
   "stats": {
     "total": 12,
     "total_sorry_tokens": 12,
@@ -23774,9 +23774,9 @@
       "blocks": [
         "spin_statistics"
       ],
-      "attempts": 21,
-      "last_attempt": "2026-06-18T20:25:26.417673",
-      "last_attempt_notes": "[fail] brute:aesop (config := .default): tactic sweep `aesop (config := .default)`: build not clean \u2014 error: build failed",
+      "attempts": 22,
+      "last_attempt": "2026-07-11T14:49:31.409982",
+      "last_attempt_notes": "[partial] decomposition:stone-bridge-conditional-reduction: s711 fleet: landed cpt_preserves_mass_gap_of_pvm_commutes (sorry-free, build clean) \u2014 same three-conjunct conclusion taking the Stone-bridge output (all-Borel-S PVM commutation with Theta on the common domain) as hypothesis; window conjunct = specialize hcomm at Icc Delta (Delta+eps) + rewrite hv_spec. Original sorry preserved; what remains is exactly producing hcomm from _hTheta_intertwines: WightmanTheory still has NO field connecting poincareRep to spectralMeasureH (re-verified at HEAD) + antiunitary-PVM-conjugation needs the spectral functional calculus (Gap 2, META/stone-bridge-plan-2026-06-14.md). Option (A) WightmanStoneConnection assessed non-breaking via a NEW bridge module importing WightmanAxioms+StonesTheorem (acyclic) \u2014 see prop-2026-06-15-002.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -23935,9 +23935,18 @@
           "result": "fail",
           "reason": "tactic sweep `aesop (config := .default)`: build not clean \u2014 error: build failed",
           "timestamp": "2026-06-18T20:25:26.417673"
+        },
+        {
+          "session": 711,
+          "strategy": "decomposition:stone-bridge-conditional-reduction",
+          "result": "partial",
+          "reason": "s711 fleet: landed cpt_preserves_mass_gap_of_pvm_commutes (sorry-free, build clean) \u2014 same three-conjunct conclusion taking the Stone-bridge output (all-Borel-S PVM commutation with Theta on the common domain) as hypothesis; window conjunct = specialize hcomm at Icc Delta (Delta+eps) + rewrite hv_spec. Original sorry preserved; what remains is exactly producing hcomm from _hTheta_intertwines: WightmanTheory still has NO field connecting poincareRep to spectralMeasureH (re-verified at HEAD) + antiunitary-PVM-conjugation needs the spectral functional calculus (Gap 2, META/stone-bridge-plan-2026-06-14.md). Option (A) WightmanStoneConnection assessed non-breaking via a NEW bridge module importing WightmanAxioms+StonesTheorem (acyclic) \u2014 see prop-2026-06-15-002.",
+          "timestamp": "2026-07-11T14:49:31.409982"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 711,
+      "last_real_attempt_session": 711
     },
     {
       "attempt_history": [
@@ -50186,7 +50195,7 @@
     },
     {
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
-      "body": "/- @experiment\n- name: de_sitter_entropy_log10\n  display_name: \"de Sitter (Gibbons-Hawking) entropy, log10 S_dS/k_B\"\n  lean_def: de_sitter_entropy_log10\n  value: 122.0\n  uncertainty: 1.0\n  unit: \"log10(dimensionless)\"\n  theory_bound: \"[118, 126]\"\n  theory_bound_name: \"de Sitter entropy from measured Lambda\"\n  pass: true\n  reference: \"Planck Collaboration, A&A 641, A6 (2020); S_dS = 3 pi / (Lambda G hbar)\"\n  doi: \"10.1051/0004-6361/201833910\"\n  year: 2020\n  lab: \"Planck\"\n- name: de_sitter_temperature_log10_eV\n  display_name: \"de Sitter (Gibbons-Hawking) temperature, log10(T_dS/eV)\"\n  lean_def: de_sitter_temperature_log10_eV\n  value: -33.0\n  uncertainty: 1.0\n  unit: \"log10(eV)\"\n  theory_bound: \"[-35, -31]\"\n  theory_bound_name: \"Gibbons-Hawking T = H/2pi with Planck H0\"\n  pass: true\n  reference: \"Gibbons & Hawking, Phys. Rev. D 15, 2738 (1977)\"\n  doi: \"10.1103/PhysRevD.15.2738\"\n  year: 1977\n  lab: \"theory + Planck\"\n- name: observable_universe_entropy_log10\n  display_name: \"Observable-universe entropy, log10 S/k_B (Egan-Lineweaver 2010)\"\n  lean_def: observable_universe_entropy_log10\n  value: 104.0\n  uncertainty: 1.0\n  unit: \"log10(dimensionless)\"\n  theory_bound: \"[100, 108]\"\n  theory_bound_name: \"Egan-Lineweaver entropy budget (SMBH-dominated)\"\n  pass: true\n  reference: \"Egan & Lineweaver, ApJ 710, 1825 (2010)\"\n  doi: \"10.1088/0004-637X/710/2/1825\"\n  year: 2010\n  lab: \"Egan-Lineweaver\"",
+      "body": "/- @experiment\n- name: de_sitter_entropy_log10\n  display_name: \"de Sitter (Gibbons-Hawking) entropy, log10 S_dS/k_B\"\n  lean_def: de_sitter_entropy_log10\n  value: 122.0\n  uncertainty: 1.0\n  unit: \"log10(dimensionless)\"\n  theory_bound: \"[118, 126]\"\n  theory_bound_name: \"de Sitter entropy from measured Lambda\"\n  pass: true\n  reference: \"Planck Collaboration, A&A 641, A6 (2020); S_dS = 3 pi / (Lambda G hbar)\"\n  doi: \"10.1051/0004-6361/201833910\"\n  year: 2020\n  lab: \"Planck\"\n- name: de_sitter_temperature_log10_eV\n  display_name: \"de Sitter (Gibbons-Hawking) temperature, log10(T_dS/eV)\"\n  lean_def: de_sitter_temperature_log10_eV\n  value: -33.0\n  uncertainty: 1.0\n  unit: \"log10(eV)\"\n  theory_bound: \"[-35, -31]\"\n  theory_bound_name: \"Gibbons-Hawking T = H/2pi (prose scale H0; kernel derivation at H_inf = sqrt(Lambda/3))\"\n  pass: true\n  reference: \"Gibbons & Hawking, Phys. Rev. D 15, 2738 (1977)\"\n  doi: \"10.1103/PhysRevD.15.2738\"\n  year: 1977\n  lab: \"theory + Planck\"\n- name: observable_universe_entropy_log10\n  display_name: \"Observable-universe entropy, log10 S/k_B (Egan-Lineweaver 2010)\"\n  lean_def: observable_universe_entropy_log10\n  value: 104.0\n  uncertainty: 1.0\n  unit: \"log10(dimensionless)\"\n  theory_bound: \"[100, 108]\"\n  theory_bound_name: \"Egan-Lineweaver entropy budget (SMBH-dominated)\"\n  pass: true\n  reference: \"Egan & Lineweaver, ApJ 710, 1825 (2010)\"\n  doi: \"10.1088/0004-637X/710/2/1825\"\n  year: 2010\n  lab: \"Egan-Lineweaver\"",
       "id": "cyclic_universe_test",
       "label": "Quantum Cyclic Universe Validation",
       "domain": "cosmology_gravity",
@@ -50944,7 +50953,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
-      "body": "/- @experiment\n- name: beta_coefficient_su2\n  display_name: \"Beta coefficient SU(2) (Gross-Wilczek 1973)\"\n  lean_def: betaCoefficient_SUN\n  value: 0.04647\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Asymptotic freedom\"\n  pass: true\n  reference: \"Gross & Wilczek, Phys. Rev. Lett. 30 (1973)\"\n  doi: \"10.1103/PhysRevLett.30.1343\"\n  year: 1973\n  lab: \"N/A\"\n- name: mass_gap_2d_su2_g1\n  display_name: \"2D YM mass gap SU(2) g=1 (Migdal 1975)\"\n  lean_def: massGap_2D_SUN\n  value: 1.0\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Exact 2D solution\"\n  pass: true\n  reference: \"Migdal, Phys. Lett. B 69 (1975)\"\n  doi: \"10.1016/0370-2693(75)90587-6\"\n  year: 1975\n  lab: \"N/A\"\n- name: mass_gap_2d_su3_g1\n  display_name: \"2D YM mass gap SU(3) g=1 (Migdal 1975)\"\n  lean_def: massGap_2D_SUN\n  value: 1.5\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Exact 2D solution\"\n  pass: true\n  reference: \"Migdal, Phys. Lett. B 69 (1975)\"\n  doi: \"10.1016/0370-2693(75)90587-6\"\n  year: 1975\n  lab: \"N/A\"",
+      "body": "/- @experiment\n- name: beta_coefficient_su2\n  display_name: \"Beta coefficient SU(2) (Gross-Wilczek 1973)\"\n  lean_def: betaCoefficient_SUN\n  value: 0.04644\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Asymptotic freedom\"\n  pass: true\n  reference: \"Gross & Wilczek, Phys. Rev. Lett. 30 (1973)\"\n  doi: \"10.1103/PhysRevLett.30.1343\"\n  year: 1973\n  lab: \"N/A\"\n- name: mass_gap_2d_su2_g1\n  display_name: \"2D YM mass gap SU(2) g=1 (Migdal 1975)\"\n  lean_def: massGap_2D_SUN\n  value: 1.0\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Exact 2D solution\"\n  pass: true\n  reference: \"Migdal, Phys. Lett. B 69 (1975)\"\n  doi: \"10.1016/0370-2693(75)90587-6\"\n  year: 1975\n  lab: \"N/A\"\n- name: mass_gap_2d_su3_g1\n  display_name: \"2D YM mass gap SU(3) g=1 (Migdal 1975)\"\n  lean_def: massGap_2D_SUN\n  value: 1.5\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Exact 2D solution\"\n  pass: true\n  reference: \"Migdal, Phys. Lett. B 69 (1975)\"\n  doi: \"10.1016/0370-2693(75)90587-6\"\n  year: 1975\n  lab: \"N/A\"",
       "id": "constructive_qft_test",
       "label": "Constructive QFT Validation",
       "domain": "particle_physics",
@@ -51843,7 +51852,7 @@
     },
     {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "body": "/- @experiment\n- name: mm_ratio_dim2\n  display_name: \"Myrheim-Meyer chain ratio f(2) (2D Minkowski sprinkling)\"\n  lean_def: mm_ratio_dim2\n  value: 0.25\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[0.2, 0.3]\"\n  theory_bound_name: \"f(2) = 1/4 exact (rational closed form)\"\n  pass: true\n  reference: \"Meyer, PhD thesis, MIT (1988); Bombelli, Henson, Sorkin (2009)\"\n  doi: \"10.1142/S0219887809003965\"\n  year: 1988\n  lab: \"PhysProof (causal-set self-measurement)\"\n- name: mm_ratio_dim4\n  display_name: \"Myrheim-Meyer chain ratio f(4) (4D Minkowski sprinkling)\"\n  lean_def: mm_ratio_dim4\n  value: 0.01667\n  uncertainty: 0.0001\n  unit: \"dimensionless\"\n  theory_bound: \"[0.01, 0.025]\"\n  theory_bound_name: \"f(4) = 1/60 exact (rational closed form)\"\n  pass: true\n  reference: \"Myrheim, CERN-TH-2538 (1978); Meyer PhD thesis (1988)\"\n  doi: \"10.1142/S0219887809003965\"\n  year: 1978\n  lab: \"PhysProof (causal-set self-measurement)\"\n- name: mm_dim_inferred_from_ratio\n  display_name: \"Myrheim-Meyer inferred dimension from f in [1/70, 1/50]\"\n  lean_def: mm_dim_inferred_from_ratio\n  value: 4.0\n  uncertainty: 0.5\n  unit: \"dimensionless\"\n  theory_bound: \"[3.5, 4.5]\"\n  theory_bound_name: \"d_MM in [3.5, 4.5] when f in [1/70, 1/50]\"\n  pass: true\n  reference: \"Reid, Phys. Rev. D 67, 024034 (2003); Bombelli-Henson-Sorkin (2009)\"\n  doi: \"10.1103/PhysRevD.67.024034\"\n  year: 2003\n  lab: \"PhysProof (dimension inference self-measurement)\"",
+      "body": "/- @experiment\n- name: mm_ratio_dim2\n  display_name: \"Myrheim-Meyer chain ratio f(2) (2D Minkowski sprinkling)\"\n  lean_def: mm_ratio_dim2\n  value: 0.25\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[0.2, 0.3]\"\n  theory_bound_name: \"f(2) = 1/4 exact (rational closed form)\"\n  pass: true\n  reference: \"Meyer, PhD thesis, MIT (1988); Bombelli, Henson, Sorkin (2009)\"\n  doi: \"10.1142/S0217732309031958\"\n  year: 1988\n  lab: \"PhysProof (causal-set self-measurement)\"\n- name: mm_ratio_dim4\n  display_name: \"Myrheim-Meyer chain ratio f(4) (4D Minkowski sprinkling)\"\n  lean_def: mm_ratio_dim4\n  value: 0.01667\n  uncertainty: 0.0001\n  unit: \"dimensionless\"\n  theory_bound: \"[0.01, 0.025]\"\n  theory_bound_name: \"f(4) = 1/60 exact (rational closed form)\"\n  pass: true\n  reference: \"Myrheim, CERN-TH-2538 (1978); Meyer PhD thesis (1988)\"\n  doi: \"10.1142/S0217732309031958\"\n  year: 1978\n  lab: \"PhysProof (causal-set self-measurement)\"\n- name: mm_dim_inferred_from_ratio\n  display_name: \"Myrheim-Meyer inferred dimension from f in [1/70, 1/50]\"\n  lean_def: mm_dim_inferred_from_ratio\n  value: 4.0\n  uncertainty: 0.5\n  unit: \"dimensionless\"\n  theory_bound: \"[3.5, 4.5]\"\n  theory_bound_name: \"d_MM in [3.5, 4.5] when f in [1/70, 1/50]\"\n  pass: true\n  reference: \"Reid, Phys. Rev. D 67, 024034 (2003); Bombelli-Henson-Sorkin (2009)\"\n  doi: \"10.1103/PhysRevD.67.024034\"\n  year: 2003\n  lab: \"PhysProof (dimension inference self-measurement)\"",
       "id": "myrheim_meyer_test",
       "label": "Myrheim-Meyer Dimension Estimator \u2014 Chain Abundance Ratio",
       "domain": "quantum_gravity",
@@ -52665,8 +52674,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

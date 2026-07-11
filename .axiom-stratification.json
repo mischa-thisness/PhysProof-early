@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-06T23:17:39.841933+00:00",
+  "generated": "2026-07-11T20:49:31.602054+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -66,6 +66,14 @@
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
     },
     {
+      "name": "baez_huerta_commutative_axiom",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 268,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
       "name": "berry_keating_operator_existence_axiom",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
       "line": 392,
@@ -85,6 +93,14 @@
       "name": "borchers_wightman_hk_net",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
       "line": 738,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "bosonGramPerm_cons_laplace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 764,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -130,9 +146,153 @@
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
     },
     {
+      "name": "fermionDualMapExt_add",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1692,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "fermionDualMapExt_smul",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1698,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
       "name": "finite_lattice_gap_decidable_axiom",
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
       "line": 1179,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "freeScalarField_covariance_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 882,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "freeScalarField_energyMomentumOp_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 832,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "freeScalarField_fieldMap_map_add_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 862,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "freeScalarField_fieldMap_map_smul_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 872,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "freeScalarField_jointSpectralMeasure_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 848,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "freeScalarField_locality_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 897,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "freeScalarField_momentum_selfAdjoint_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 837,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "freeScalarField_poincareRep_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 794,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "freeScalarField_poincareRep_mul_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 798,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "freeScalarField_poincareRep_one_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 805,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "freeScalarField_poincareRep_unitary_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 809,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "freeScalarField_separable_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 789,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "freeScalarField_spectralCondition_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 854,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "freeScalarField_spectralMeasureH_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 842,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "freeScalarField_vacuum_invariant_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 817,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
+      "name": "freeScalarField_vacuum_unique_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 825,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -164,7 +324,7 @@
     {
       "name": "margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1360,
+      "line": 1563,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -978,14 +1138,6 @@
       "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
     },
     {
-      "name": "baez_huerta_commutative_axiom",
-      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 268,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
       "name": "bekenstein_constrains_causet_size",
       "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
       "line": 350,
@@ -1005,14 +1157,6 @@
       "name": "bisectNth_converges_to_ith_axiom",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
       "line": 614,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "bosonGramPerm_cons_laplace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 764,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -1061,150 +1205,6 @@
       "name": "countEigsBelow_eq_spectrum_count",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
       "line": 572,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "fermionDualMapExt_add",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1692,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "fermionDualMapExt_smul",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1698,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "freeScalarField_covariance_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 882,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "freeScalarField_energyMomentumOp_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 832,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "freeScalarField_fieldMap_map_add_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 862,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "freeScalarField_fieldMap_map_smul_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 872,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "freeScalarField_jointSpectralMeasure_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 848,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "freeScalarField_locality_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 897,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "freeScalarField_momentum_selfAdjoint_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 837,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "freeScalarField_poincareRep_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 794,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "freeScalarField_poincareRep_mul_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 798,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "freeScalarField_poincareRep_one_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 805,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "freeScalarField_poincareRep_unitary_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 809,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "freeScalarField_separable_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 789,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "freeScalarField_spectralCondition_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 854,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "freeScalarField_spectralMeasureH_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 842,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "freeScalarField_vacuum_invariant_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 817,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "freeScalarField_vacuum_unique_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 825,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -2712,18 +2712,6 @@
       ]
     },
     {
-      "node_id": "fock",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "bosonGramPerm_cons_laplace",
-        "fermionDualMapExt",
-        "fermionDualMapExt_ιMulti",
-        "fermionDualMapExt_add",
-        "fermionDualMapExt_smul"
-      ]
-    },
-    {
       "node_id": "free_field",
       "trust_level": 4,
       "trust_name": "Physics Extended",
@@ -3209,6 +3197,18 @@
         "scalarMeasure_agree_Ico_of_represents",
         "spectral_theorem_axiom",
         "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
+      "node_id": "fock",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "bosonGramPerm_cons_laplace",
+        "fermionDualMapExt",
+        "fermionDualMapExt_ιMulti",
+        "fermionDualMapExt_add",
+        "fermionDualMapExt_smul"
       ]
     },
     {
@@ -4493,9 +4493,9 @@
   "stats": {
     "total_axioms": 166,
     "by_level": {
-      "2": 33,
+      "2": 53,
       "3": 28,
-      "4": 104,
+      "4": 84,
       "5": 1
     },
     "avg_trust_level": 2.32,
