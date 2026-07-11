@@ -46,7 +46,7 @@ breaks: The interferometer rhombus shows one neutron split over two heights, but
   value: 0.992
   uncertainty: 0.001
   unit: "dimensionless (measured / EP-predicted phase)"
-  theory_bound: "[0.98, 1.02]"
+  theory_bound: "[0.99, 1.01]"
   theory_bound_name: "weak equivalence principle (ratio = 1) at the ~1% systematic level"
   pass: true
   reference: "Littrell, Allman, Werner, Phys. Rev. A 56, 1767 (1997)"
@@ -86,7 +86,7 @@ principle. The ratio is therefore consistent with `1` at the ~1% systematic leve
 - `cow_neutron_phase_ratio` : measured/predicted gravitational phase ratio, `0.992 ± 0.001`.
 
 ## Theorems
-- `cowNeutronPhaseTest_consistent` : the measured ratio lies in the EP envelope `[0.98, 1.02]`.
+- `cowNeutronPhaseTest_consistent` : the measured ratio lies in the EP envelope `[0.99, 1.01]`.
 - `cow_neutron_phase_ep_deficit_falsified` : a theory predicting a `≥ 5%` deficit
   (`ratio ∈ [0, 0.95]`) is inconsistent with the Littrell 1997 measurement.
 -/
@@ -110,21 +110,46 @@ theorem cow_neutron_phase_ratio_value :
     (cow_neutron_phase_ratio.value : ℝ) = 992 / 1000 := by
   simp [cow_neutron_phase_ratio]
 
+/-! ## Statistical vs systematic: the COW discrepancy, stated in the kernel
+    (s711 pass 27/28; Hulse-Taylor pass-21 idiom) -/
+
+/-- **Honest negation:** the file prose says "consistent with 1 at the ~1%
+    systematic level", but at the STATISTICAL 1σ level the stored measurement
+    excludes the equivalence-principle prediction: `0.992 + 0.001 = 0.993 < 1`. -/
+theorem ep_prediction_not_mem_cow_1sigma :
+    (1 : ℝ) ∉ cow_neutron_phase_ratio.interval := by
+  simp only [Measurement.interval, Set.mem_Icc, cow_neutron_phase_ratio]
+  push_neg
+  intro _
+  norm_num
+
+/-- **The COW deficit is exactly 8σ in this file's stored rationals**
+    (`1 − 0.992 = 0.008 = 8 × 0.001`). A rounding-committed identity,
+    flip-test brittle by design — NOT a claim that the physical Littrell 1997
+    discrepancy is exactly 8.000σ (the paper reports a ~0.8% deficit with
+    per-wavelength structure); the deficit is attributed to SYSTEMATICS
+    (Si-blank dynamical diffraction), which is why the test band is the ~1%
+    systematic envelope, not the statistical σ. -/
+theorem cow_deficit_eq_eight_sigma :
+    (1 : ℝ) - cow_neutron_phase_ratio.value = 8 * cow_neutron_phase_ratio.uncertainty := by
+  simp [cow_neutron_phase_ratio]
+  norm_num
+
 /-! ## TestablePrediction instance -/
 
 inductive CowNeutronPhaseTest : Type
 
-/-- The measured COW phase ratio lies in the equivalence-principle envelope `[0.98, 1.02]`
+/-- The measured COW phase ratio lies in the equivalence-principle envelope `[0.99, 1.01]`
     (ratio `= 1` at the ~1% dynamical-diffraction systematic level). -/
 noncomputable instance : TestablePrediction CowNeutronPhaseTest where
-  theoreticalBound := Set.Icc (98 / 100) (102 / 100)
+  theoreticalBound := Set.Icc (99 / 100) (101 / 100)
   measurement := cow_neutron_phase_ratio
 
 /-! ## Consistency proof -/
 
 theorem cowNeutronPhaseTest_consistent :
     TestablePrediction.isConsistent (alpha := CowNeutronPhaseTest) := by
-  change cow_neutron_phase_ratio.consistentWith (Set.Icc (98 / 100) (102 / 100))
+  change cow_neutron_phase_ratio.consistentWith (Set.Icc (99 / 100) (101 / 100))
   rw [Measurement.consistentWith_Icc_iff]
   refine ⟨?_, ?_⟩ <;> simp [cow_neutron_phase_ratio] <;> norm_num
 

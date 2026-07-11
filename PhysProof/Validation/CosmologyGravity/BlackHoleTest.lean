@@ -307,6 +307,39 @@ theorem m87ShadowTest_consistent :
   · simp [m87_shadow_diameter]; norm_num
   · simp [m87_shadow_diameter]; norm_num
 
+/-- Phantom type for the Sgr A* shadow test (s711 pass 27/28,
+    missing-instance). GR Kerr prediction window per the sgra `@experiment`
+    node; the sibling `EHTSgrA2022Test` (BlackHoleShadowTest.lean) pins the
+    same 51.8 ± 2.3 literal to a wider [40, 60] band on its own node. -/
+inductive SgrAShadowTest : Type
+
+noncomputable instance : TestablePrediction SgrAShadowTest where
+  theoreticalBound := Set.Icc 47 56
+  measurement := sgra_shadow_diameter
+
+theorem sgrAShadowTest_consistent :
+    TestablePrediction.isConsistent (alpha := SgrAShadowTest) := by
+  change sgra_shadow_diameter.consistentWith (Set.Icc 47 56)
+  exact sgra_shadow_consistent_with_gr
+
+/-- Phantom type for the M87* mass estimate-bracket test (s711 pass 27/28,
+    missing-instance). The bound [4, 10] (in 10⁹ M☉) is an ASSERTED
+    independent-mass-estimate bracket, NOT Kerr-derived and NOT a theory
+    prediction — cross-reference `m87_bh_mass_consistent_with_estimate_bracket`
+    and the pass-25 honesty rename it records. -/
+inductive M87MassTest : Type
+
+noncomputable instance : TestablePrediction M87MassTest where
+  theoreticalBound := Set.Icc 4 10
+  measurement := m87_bh_mass
+
+theorem m87MassTest_consistent_with_estimate_bracket :
+    TestablePrediction.isConsistent (alpha := M87MassTest) := by
+  change m87_bh_mass.consistentWith (Set.Icc 4 10)
+  apply Measurement.consistentWith_Icc
+  · simp [m87_bh_mass]; norm_num
+  · simp [m87_bh_mass]; norm_num
+
 /-! ## Type checks -/
 
 #check m87_shadow_diameter
@@ -316,6 +349,8 @@ theorem m87ShadowTest_consistent :
 #check m87_bh_mass_positive
 #check m87_shadow_consistent_with_gr
 #check m87_bh_mass_consistent_with_estimate_bracket
+#check sgrAShadowTest_consistent
+#check m87MassTest_consistent_with_estimate_bracket
 #check sgra_shadow_consistent_with_gr
 #check m87_sgra_independent
 #check modified_gravity_no_shadow_violates

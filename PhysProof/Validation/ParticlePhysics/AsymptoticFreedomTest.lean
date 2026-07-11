@@ -327,6 +327,68 @@ theorem strong_coupling_perturbative (T : Prop)
   have := (Measurement.consistentWith_Icc_iff _ _ _).mp hc
   simp [alpha_s_mz] at this; linarith
 
+/-! ## TestablePrediction instances for the four remaining nodes
+    (s711 pass 27/28, missing-instance x4). Docstring discipline: each
+    certifies consistency with a REGIME bound (perturbative-QCD regime /
+    GUT normalization / EW fit) on the verbatim YAML band — never
+    "derived". -/
+
+/-- α_s(m_τ) in the perturbative regime (0, 1). -/
+inductive AlphaSTauTest : Type
+
+noncomputable instance : TestablePrediction AlphaSTauTest where
+  theoreticalBound := Set.Ioo 0 1
+  measurement := alpha_s_tau
+
+theorem alphaSTauTest_consistent :
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) := by
+  change alpha_s_tau.consistentWith (Set.Ioo 0 1)
+  intro x hx
+  simp [Measurement.interval, alpha_s_tau, Set.mem_Icc] at hx
+  exact Set.mem_Ioo.mpr ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
+/-- α_s(1 TeV) in the deep-perturbative band [0, 1/2]. -/
+inductive AlphaS1TeVTest : Type
+
+noncomputable instance : TestablePrediction AlphaS1TeVTest where
+  theoreticalBound := Set.Icc 0 (1/2)
+  measurement := alpha_s_1tev
+
+theorem alphaS1TeVTest_consistent :
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) := by
+  change alpha_s_1tev.consistentWith (Set.Icc 0 (1/2))
+  apply Measurement.consistentWith_Icc
+  · simp [alpha_s_1tev]; norm_num
+  · simp [alpha_s_1tev]; norm_num
+
+/-- α₁⁻¹(M_Z) in the GUT-normalized EW-fit band [55, 65]. -/
+inductive Alpha1InvMZTest : Type
+
+noncomputable instance : TestablePrediction Alpha1InvMZTest where
+  theoreticalBound := Set.Icc 55 65
+  measurement := alpha1_inv_mz
+
+theorem alpha1InvMZTest_consistent :
+    TestablePrediction.isConsistent (alpha := Alpha1InvMZTest) := by
+  change alpha1_inv_mz.consistentWith (Set.Icc 55 65)
+  apply Measurement.consistentWith_Icc
+  · simp [alpha1_inv_mz]; norm_num
+  · simp [alpha1_inv_mz]; norm_num
+
+/-- α₂⁻¹(M_Z) in the EW-fit band [27, 32]. -/
+inductive Alpha2InvMZTest : Type
+
+noncomputable instance : TestablePrediction Alpha2InvMZTest where
+  theoreticalBound := Set.Icc 27 32
+  measurement := alpha2_inv_mz
+
+theorem alpha2InvMZTest_consistent :
+    TestablePrediction.isConsistent (alpha := Alpha2InvMZTest) := by
+  change alpha2_inv_mz.consistentWith (Set.Icc 27 32)
+  apply Measurement.consistentWith_Icc
+  · simp [alpha2_inv_mz]; norm_num
+  · simp [alpha2_inv_mz]; norm_num
+
 /-! ## Type checks -/
 
 #check alpha_s_tau
@@ -340,6 +402,10 @@ theorem strong_coupling_perturbative (T : Prop)
 #check coupling_ordering_at_mz
 #check alpha_s_mz_tev_disjoint
 #check alpha_s_tau_mz_disjoint
+#check alphaSTauTest_consistent
+#check alphaS1TeVTest_consistent
+#check alpha1InvMZTest_consistent
+#check alpha2InvMZTest_consistent
 #check ir_free_theory_falsified
 #check strong_coupling_perturbative
 #check AsymptoticFreedomTest

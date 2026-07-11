@@ -360,6 +360,29 @@ theorem bbnDeuteriumTest_consistent :
   · norm_num [bbn_deuterium_observed]
   · norm_num [bbn_deuterium_observed]
 
+/-- Phantom label for the SBBN-predicted-deuterium window check (s711 pass
+    27/28, missing-instance). -/
+inductive BBNDeuteriumPredictedTest : Type
+
+/-- SBBN-predicted 10⁵(D/H) (Pitrou 2018, 2.459 ± 0.036) lies within the
+    Standard-BBN + Planck concordance window: [2.423, 2.495] ⊆ [2.2, 2.7].
+    Kernel-backs the dashboard node's `pass: true` flag — previously an
+    unchecked YAML annotation. Honest scope: a window-containment check on
+    the PREDICTION itself (a flag-backing lock, not a theory-vs-observation
+    test — that comparison is `bbn_deuterium_within_2sigma` /
+    `bbn_deuterium_1sigma_disjoint`); realistic LUNA-era rate drift
+    (~2.51 ± 0.03) stays inside the window, so only gross drifts trip it. -/
+noncomputable instance : TestablePrediction BBNDeuteriumPredictedTest where
+  theoreticalBound := Set.Icc (22 / 10) (27 / 10)
+  measurement := bbn_deuterium_predicted
+
+theorem bbnDeuteriumPredictedTest_consistent :
+    TestablePrediction.isConsistent (alpha := BBNDeuteriumPredictedTest) := by
+  change bbn_deuterium_predicted.consistentWith (Set.Icc (22 / 10) (27 / 10))
+  apply Measurement.consistentWith_Icc
+  · norm_num [bbn_deuterium_predicted]
+  · norm_num [bbn_deuterium_predicted]
+
 /-! ## Helium-4 concordance -/
 
 /-- Phantom label for the helium-4 concordance prediction. -/
@@ -399,6 +422,29 @@ theorem bbn_helium4_within_2sigma :
   norm_num [bbn_helium4_observed, bbn_helium4_predicted]
 
 /-! ## The cosmological lithium-7 problem (honest disjointness) -/
+
+/-- **Kernel backing for the lithium-7 `pass: false` flag** (s711 pass
+    27/28). The observed Spite-plateau lithium-7 (1.6 ± 0.3, interval
+    [1.3, 1.9]) is NOT consistent with the node's declared theory_bound
+    [5.37, 5.87] (SBBN band, Pitrou 2018): consistency would require
+    5.37 ≤ 1.3, false by 4.07. This is the direct negation the YAML
+    `pass: false` asserts; `bbn_lithium7_disjoint` proves the morally
+    equivalent interval disjointness but never touches the band literals. -/
+theorem bbn_lithium7_not_consistent_with_sbbn_band :
+    ¬ bbn_lithium7_observed.consistentWith (Set.Icc (537 / 100 : ℝ) (587 / 100)) := by
+  intro h
+  have h1 := ((Measurement.consistentWith_Icc_iff _ _ _).mp h).1
+  norm_num [bbn_lithium7_observed] at h1
+
+/-- **Band identity: the YAML theory_bound IS the Pitrou-2018 1σ band** —
+    the declared endpoints [5.37, 5.87] are exactly
+    `bbn_lithium7_predicted`'s 1σ edges: 5.62 − 0.25 = 5.37 and
+    5.62 + 0.25 = 5.87. A one-sided edit of the Measurement is
+    kernel-caught here. -/
+theorem bbn_lithium7_band_is_predicted_1sigma :
+    ((bbn_lithium7_predicted.value : ℝ) - bbn_lithium7_predicted.uncertainty = 537 / 100) ∧
+    ((bbn_lithium7_predicted.value : ℝ) + bbn_lithium7_predicted.uncertainty = 587 / 100) := by
+  constructor <;> (simp [bbn_lithium7_predicted]; norm_num)
 
 /-- The Standard-BBN-predicted and observed lithium-7 intervals are *disjoint*:
     observed upper edge 1.9 < predicted lower edge 5.37. This is the unresolved
