@@ -43,15 +43,23 @@ MARKER_RE = re.compile(
     re.IGNORECASE,
 )
 
-# .sorry-db tags that route an entry to the permanent class
-# (mirror scripts/_sorry_classify.py PERMANENT_TAGS — kept in sync manually;
-# if that set grows, extend here or import it).
-PERMANENT_TAGS = {
-    "permanent-by-design",
-    "honest-open-gap",
-    "paper-admission",
-    "in-verse-elephant-§8",
-}
+# .sorry-db tags that route an entry to the permanent class.
+# s711: imported from the single owner (scripts/_sorry_classify.py) so the
+# two sets can never diverge; the hand-synced copy was itself the drift
+# class this checker exists to catch. Fallback literal only if the import
+# breaks (e.g. corpus-mode from another cwd).
+try:
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent))
+    from _sorry_classify import PERMANENT_TAGS  # type: ignore
+except Exception:
+    PERMANENT_TAGS = {
+        "permanent-by-design",
+        "honest-open-gap",
+        "paper-admission",
+        "in-verse-elephant-§8",
+    }
 
 DECL_RE = re.compile(r"^\s*(?:theorem|lemma)\s+([A-Za-z0-9_'.]+)")
 

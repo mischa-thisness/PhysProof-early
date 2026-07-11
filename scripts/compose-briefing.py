@@ -2257,8 +2257,12 @@ def compose() -> str:
     # See META/heartbeat-rsi-audit-2026-06-18.md.
     brief_blocks.append(("Process experiments (did past process changes help?)", s_process_experiments()))
 
-    # Diff computed without section cross-checks first; fingerprints added later.
-    diff_block = diff_prev({})
+    # s711: the numeric diff renders here; per-section fingerprint drift is
+    # computed AFTER the full render (the fp: comments are only known then)
+    # and spliced in over the placeholder token at the end of compose().
+    # Before this, diff_prev({}) meant the promised section-drift mechanism
+    # was dead code — 'section hashes below indicate drift' never fired.
+    diff_block = diff_prev({}) + "\n<!-- SECTION-DIFF -->"
     brief_blocks.append(("Δ since last briefing", diff_block))
 
     brief_blocks.append(("Your prior voice — read at source (`heartbeats.md` · `Claude.Nature.md`)", s_heartbeat_digest()))
@@ -2402,9 +2406,11 @@ def compose() -> str:
     out.append("")
     out.append(creative_header())
     out.append("")
+    current_fps: Dict[str, str] = {}
     for title, raw_body in main_blocks:
         body = render_body(title, raw_body)
         fp = fingerprint(body or "")
+        current_fps[title] = fp
         out.append(f"## {title}   <!-- fp:{fp} -->")
         out.append("")
         out.append(body)
@@ -2422,7 +2428,32 @@ def compose() -> str:
         f"{now_iso()} ·"
     )
     out.append("```")
-    return "\n".join(out)
+    text = "\n".join(out)
+
+    # s711: splice the per-section fingerprint drift into the Δ section. The
+    # prev briefing embeds `<!-- fp:xxxx -->` per heading; compare those
+    # against this render's fps. Excluded from the report: sections that
+    # change by construction every session (meta/self-referential).
+    try:
+        prev_path = PROJECT_DIR / ".session-briefing.prev.md"
+        prev_src = PROJECT_DIR / ".session-briefing.md"  # becomes prev at write time
+        src = prev_src if prev_src.exists() else prev_path
+        prev_fps = dict(re.findall(r"^## (.+?)\s+<!-- fp:([0-9a-f]+) -->", src.read_text(
+            encoding="utf-8", errors="replace"), re.M)) if src.exists() else {}
+        NOISE = {"Δ since last briefing", "Briefing meta", "Budget capsule"}
+        changed = [t for t, fp in current_fps.items()
+                   if t not in NOISE and t in prev_fps and prev_fps[t] != fp]
+        if not prev_fps:
+            drift = "- Section fingerprints: no previous briefing to diff against."
+        elif changed:
+            shown = ", ".join(f"`{t}`" for t in changed[:16])
+            more = f" (+{len(changed) - 16} more)" if len(changed) > 16 else ""
+            drift = f"- Changed sections vs previous briefing ({len(changed)}): {shown}{more}."
+        else:
+            drift = "- Section fingerprints: no drift vs previous briefing (outside the always-changing meta sections)."
+    except Exception as exc:
+        drift = f"- _(section-drift computation failed: {exc})_"
+    return text.replace("<!-- SECTION-DIFF -->", drift, 1)
 
 
 def main() -> int:
