@@ -1,0 +1,34 @@
+[
+  {
+    "decl_name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+    "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+    "degenerate_witness_shape": "PEmpty-sigma",
+    "refused_since_session": 649,
+    "note": "Sigma-type conclusion is degenerately true via the witness ⟨fun _ => PEmpty, fun _ _ _ h => h, fun _ e => e.elim⟩ (verified against the live build 2026-06-12). DO NOT CLOSE AS STATED; the honest move is to RESTATE against HKTheory once the Lorentzian-metric / causal layer on GlobHypSpacetime lands. Statement-level blocker, not a proof-effort target.",
+    "source_comment_line": 437
+  },
+  {
+    "decl_name": "latticeGapSurvivesContinuumLimit_unconditional",
+    "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+    "degenerate_witness_shape": "constant-lambda",
+    "refused_since_session": 579,
+    "note": "Abstract `∃ latticeGap : ℝ → ℝ` existential is gameable by gapBound := 1, latticeGap := fun _ => 1. Constant-witness escape REFUSED in the s468 proof-body NOTE; statement-level vacuity flagged s579; s573 finding shows tying latticeGap to the LatticeMassGap formula does NOT remove the escape (exp(-a)/exp(-2a) game). Honest closure: Wilson transfer-matrix spectrum + Balaban UV stability + cluster expansion.",
+    "source_comment_line": 187
+  },
+  {
+    "decl_name": "Wightman_massGap_implies_OS_massGap",
+    "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+    "degenerate_witness_shape": "stub-structure:trivialOSTheory",
+    "refused_since_session": 648,
+    "note": "Bare `∃ os : OSTheory` is closable by the _qft-independent stub trivialOSTheory (def at OsterwalderSchrader.lean:750, zero kernel satisfies hasMassGap for every Δ > 0). The prior vacuous close was reverted in the 2026-06-11 source audit; genuine content is the Wick rotation (Streater-Wightman §2.4). Wightman_to_OS is itself a disclosed trivialOSTheory stub and must not be used as a bridge.",
+    "source_comment_line": 1917
+  },
+  {
+    "decl_name": "self_verification_chain",
+    "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+    "degenerate_witness_shape": "exists-input-echo",
+    "refused_since_session": 647,
+    "note": "The `∃ inp` slack makes the literal Prop degenerately satisfiable by an input-echo program (and by a constant-output program while typeCheck is the constant stub). Reopened s647; DO NOT close via either escape. Honest closure: RM simulation-correctness (strong typeCheck_rm_simulable) + RM→BF compilation with a pinned input encoding, blocked on finite-VEnv environments.",
+    "source_comment_line": 592
+  }
+]

@@ -259,6 +259,44 @@ def main() -> int:
             f"`bash scripts/start-daemons.sh` and check `make daemons-status`."
         )
 
+    # s711: new-detector advisory surfaces — name-claim highs are near-certain
+    # compiled-false-identifier frauds (m87 class); degenerate-witness CRITICALs
+    # are registry-refused escapes taken by a done decl. Both deserve the
+    # blind-spots ribbon, not just a JSON file nobody opens.
+    try:
+        nc = pd / ".name-claim-report.json"
+        if nc.exists():
+            rep = json.loads(nc.read_text(encoding="utf-8"))
+            findings = rep.get("findings", [])
+            highs = [f for f in findings if f.get("severity") == "high"]
+            if highs:
+                names = ", ".join(f"`{f.get('decl_name', '?')}`" for f in highs[:5])
+                concerns.append(
+                    f"- **NAME-CLAIM HIGH:** {len(highs)} identifier(s) whose interval "
+                    f"arithmetic refutes their consistency-claiming name (m87 class): {names}. "
+                    f"Near-certain compiled false identifiers — triage before proof work."
+                )
+        dw = pd / ".degenerate-witness-report.json"
+        if dw.exists():
+            rep = json.loads(dw.read_text(encoding="utf-8"))
+            crits = [f for f in rep.get("mode_b_findings", [])
+                     if f.get("severity") == "critical"]
+            viols = rep.get("registry_violations", [])
+            if crits:
+                names = ", ".join(f"`{f.get('name', '?')}`" for f in crits[:5])
+                concerns.append(
+                    f"- **REFUSED ESCAPE TAKEN:** {len(crits)} done declaration(s) closed "
+                    f"via a registry-refused degenerate witness: {names}. This is the "
+                    f"author-refused escape being taken — reopen or justify."
+                )
+            if viols:
+                concerns.append(
+                    f"- **REFUSED-ESCAPE REGISTRY DRIFT:** {len(viols)} registry "
+                    f"binding violation(s) — see .degenerate-witness-report.json."
+                )
+    except Exception as e:
+        concerns.append(f"- **CHECK ERRORED:** s711 detector-surface probe — {e}")
+
     # s711: build report superseded? If the briefing reports build errors but
     # every failing file has been committed/modified since the build ran, the
     # report likely describes a superseded tree (the s711 stale-error incident:

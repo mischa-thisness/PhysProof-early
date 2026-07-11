@@ -1,0 +1,74 @@
+{
+  "generated": "2026-07-11T00:00:00",
+  "stats": {"synthetic": true},
+  "sorrys": [
+    {
+      "decl_name": "tf_genuine_anchored",
+      "name": "theorem tf_genuine_anchored",
+      "file": "PhysProof/Validation/TrustFixture.lean",
+      "line": 10,
+      "status": "done",
+      "proof_kind": "genuine",
+      "provenance": "present",
+      "attempt_history": [
+        {"result": "success", "session": 10, "strategy": "fixture"}
+      ]
+    },
+    {
+      "decl_name": "tf_l5_discharged",
+      "name": "theorem tf_l5_discharged",
+      "file": "PhysProof/Foundations/TrustFixture.lean",
+      "line": 20,
+      "status": "done",
+      "proof_kind": "axiom_discharged",
+      "provenance": "present",
+      "attempt_history": [
+        {"result": "success", "session": 99, "strategy": "fixture"}
+      ]
+    },
+    {
+      "decl_name": "tf_genuine_native",
+      "name": "theorem tf_genuine_native",
+      "file": "PhysProof/Foundations/TFNative.lean",
+      "line": 8,
+      "status": "done",
+      "proof_kind": "genuine",
+      "provenance": "present",
+      "attempt_history": [
+        {"result": "success", "session": 99, "strategy": "fixture"}
+      ]
+    },
+    {
+      "decl_name": "tf_refused_escape",
+      "name": "theorem tf_refused_escape",
+      "file": "PhysProof/Foundations/TrustFixture.lean",
+      "line": 30,
+      "status": "done",
+      "proof_kind": "genuine",
+      "provenance": "present",
+      "attempt_history": [
+        {"result": "success", "session": 99, "strategy": "fixture"}
+      ]
+    },
+    {
+      "decl_name": "tf_still_open",
+      "name": "theorem tf_still_open",
+      "file": "PhysProof/Foundations/TrustFixture.lean",
+      "line": 40,
+      "status": "open",
+      "proof_kind": null,
+      "attempt_history": []
+    },
+    {
+      "decl_name": "tf_stale_excluded",
+      "name": "theorem tf_stale_excluded",
+      "file": "PhysProof/Foundations/Gone.lean",
+      "line": 5,
+      "status": "done",
+      "proof_kind": "stale",
+      "provenance": "vanished",
+      "attempt_history": []
+    }
+  ],
+  "nodes": []
+}

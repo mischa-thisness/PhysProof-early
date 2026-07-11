@@ -1,0 +1,152 @@
+{
+  "generated": "2026-07-11T21:47:40.584664+00:00",
+  "root": "PhysProof",
+  "registry": ".refused-escapes.json",
+  "mode_a_findings": [
+    {
+      "name": "self_verification_chain",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 565,
+      "realism_risk": "high",
+      "reasons": [
+        "registered refused escape (shape exists-input-echo, refused since s647) \u2014 RESTATE before proving; do not close as typed"
+      ],
+      "conclusion_preview": "\u2203 prog : List BFInstruction, \u2200 (env : VEnv) (decl : VConstant) (fuel : Nat), \u2203 (inp : List UInt8) (bfFuel : Nat), bfRunOnInput prog inp bfFuel = some [verdictByte (typeCheck env de"
+    },
+    {
+      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 416,
+      "realism_risk": "high",
+      "reasons": [
+        "Nonempty of a Sigma type \u2014 degenerately inhabitable (PEmpty-style witness)",
+        "registered refused escape (shape PEmpty-sigma, refused since s649) \u2014 RESTATE before proving; do not close as typed"
+      ],
+      "conclusion_preview": "Nonempty (\u03a3 (subalg : Set M_Mink.carrier \u2192 Type), ((O\u2081 O\u2082 : Set M_Mink.carrier) \u2192 O\u2081 \u2286 O\u2082 \u2192 (subalg O\u2081 \u2192 subalg O\u2082)) \u00d7 ((O : Set M_Mink.carrier) \u2192 subalg O \u2192 A.algebra M_Mink))"
+    },
+    {
+      "name": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1911,
+      "realism_risk": "high",
+      "reasons": [
+        "registered refused escape (shape stub-structure:trivialOSTheory, refused since s648) \u2014 RESTATE before proving; do not close as typed",
+        "existential over `OSTheory` while registered stub `trivialOSTheory : OSTheory` exists \u2014 gameable by the stub witness"
+      ],
+      "conclusion_preview": "\u2203 os : OSTheory, os.hasMassGap \u0394"
+    },
+    {
+      "name": "latticeGapSurvivesContinuumLimit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "line": 176,
+      "realism_risk": "high",
+      "reasons": [
+        "registered refused escape (shape constant-lambda, refused since s579) \u2014 RESTATE before proving; do not close as typed"
+      ],
+      "conclusion_preview": "\u2203 (gapBound : \u211d), 0 < gapBound \u2227 \u2203 (latticeGap : \u211d \u2192 \u211d), (\u2200 (a : \u211d), 0 < a \u2192 gapBound \u2264 latticeGap a) \u2227 (\u2200 (a : \u211d), 0 < a \u2192 0 < latticeGap a)"
+    },
+    {
+      "name": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 402,
+      "realism_risk": "medium",
+      "reasons": [
+        "existential over a function type \u2014 constant-witness gameable unless the constraints pin the function (verify before attempting)"
+      ],
+      "conclusion_preview": "\u2203 (g\u2080 : \u211d), 0 < g\u2080 \u2227 \u2200 (g : \u211d), 0 < g \u2192 g < g\u2080 \u2192 \u2203 (rg_steps : \u2115 \u2192 RGStep 4), (rg_steps 0).coupling_in = g \u2227 (\u2200 k, (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) \u2227 \u2200 k"
+    }
+  ],
+  "mode_b_findings": [
+    {
+      "name": "it_from_bit_for_predictions",
+      "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+      "line": 386,
+      "check": "constant-lambda-witness",
+      "severity": "high",
+      "detail": "constant-lambda constructor component `fun _ _ => 0` closing an \u2203/Nonempty conclusion",
+      "proof_preview": "by   refine \u27e8?_, fun steps T hT hs => landauerBound_pos steps hs T hT,           fun R E hR hE => bekensteinBound_pos R E hR hE\u27e9      let pr"
+    },
+    {
+      "name": "typeCheck_rm_simulable",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 427,
+      "check": "constant-lambda-witness",
+      "severity": "high",
+      "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
+      "proof_preview": "by                                             refine \u27e8{ instructions := [.halt], numRegisters := 1 }, fun _ _ _ => ?_\u27e9   exact \u27e8\u27e80, fun _ ="
+    },
+    {
+      "name": "Wightman_to_OS",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1951,
+      "check": "stub-structure-witness",
+      "severity": "high",
+      "detail": "proof head names registered stub structure `trivialOSTheory` (not mentioned in the conclusion) for an \u2203/Nonempty goal",
+      "proof_preview": "\u27e8trivialOSTheory, fun n R hR a f => trivialOSTheory.euclidean_covariance n R hR a f\u27e9"
+    },
+    {
+      "name": "yang_mills_continuum_limit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "line": 322,
+      "check": "constant-lambda-witness",
+      "severity": "high",
+      "detail": "constant-lambda constructor component `fun _ => 1` closing an \u2203/Nonempty conclusion",
+      "proof_preview": "by      refine \u27e81, one_pos, fun _ => 1, fun _ _ => one_pos, ?_\u27e9   exact tendsto_const_nhds"
+    },
+    {
+      "name": "timeOrderedProduct_causal_factorization_unconditional",
+      "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+      "line": 331,
+      "check": "constant-lambda-witness",
+      "severity": "high",
+      "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
+      "proof_preview": "by                     refine \u27e8fun f => f (fun _ => 0),           fun g => g (\u27e8fun _ => 0, fun _ => 0\u27e9),           \u27e8fun _ => 1, by norm_num\u27e9"
+    },
+    {
+      "name": "bits_to_geometry_unconditional",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 297,
+      "check": "constant-lambda-witness",
+      "severity": "high",
+      "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
+      "proof_preview": "by         refine \u27e8{     carrier := C,     dim := 4,     causalOrder := (\u00b7 \u2264 \u00b7),     volume := fun _ => 0,     causal_refl := le_refl,     c"
+    },
+    {
+      "name": "geometry_to_gravity_unconditional",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 349,
+      "check": "constant-lambda-witness",
+      "severity": "high",
+      "detail": "constant-lambda constructor component `fun _ _ => 0` closing an \u2203/Nonempty conclusion",
+      "proof_preview": "by         let zeroSBF : PhysProof.Jacobson.SymBilinForm := {     toFun := fun _ _ => 0,     symm := fun _ _ => rfl,     bilin_left := fun _"
+    },
+    {
+      "name": "gravity_to_matter_unconditional",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 393,
+      "check": "constant-lambda-witness",
+      "severity": "high",
+      "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
+      "proof_preview": "by               refine \u27e8{     carrier := PUnit,     dim := 4,     causalOrder := fun _ _ => True,     volume := fun _ => 0,     causal_refl"
+    }
+  ],
+  "registry_violations": [],
+  "stats": {
+    "files_scanned": 320,
+    "done_theorems_scanned": 4598,
+    "open_sorries_checked": 10,
+    "registry_entries": 4,
+    "registry_missing": false,
+    "sorry_db_loaded": true,
+    "stub_structures": [
+      "trivialOSTheory"
+    ],
+    "stub_types_resolved": {
+      "trivialOSTheory": "OSTheory"
+    },
+    "mode_a_count": 5,
+    "mode_b_count": 8,
+    "registry_violation_count": 0,
+    "mode_b_critical": 0
+  }
+}

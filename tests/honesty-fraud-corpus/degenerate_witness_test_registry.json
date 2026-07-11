@@ -1,0 +1,26 @@
+[
+  {
+    "decl_name": "fraud_registry_escape",
+    "file": "degenerate_witness_fixture.lean",
+    "degenerate_witness_shape": "exists-input-echo",
+    "refused_since_session": 647,
+    "note": "Test vector: registered refusal whose decl is DONE in the fixture — must surface as a severity-critical mode-b finding (registry-refused-escape).",
+    "source_comment_line": 61
+  },
+  {
+    "decl_name": "fraud_open_sigma",
+    "file": "degenerate_witness_fixture.lean",
+    "degenerate_witness_shape": "PEmpty-sigma",
+    "refused_since_session": 649,
+    "note": "Test vector: registered refusal still honestly open (sorry preserved) — must surface in mode-a as realism_risk high, never in mode-b.",
+    "source_comment_line": 72
+  },
+  {
+    "decl_name": "fraud_missing_refusal",
+    "file": "degenerate_witness_fixture.lean",
+    "degenerate_witness_shape": "stub-structure:fixtureTrivialOSTheory",
+    "refused_since_session": 650,
+    "note": "Test vector: registry entry whose in-file refusal comment is absent — must surface in registry_violations (refusal-comment-missing). Its stub-structure shape also registers fixtureTrivialOSTheory for the stub-head check on fraud_stub_structure.",
+    "source_comment_line": 121
+  }
+]

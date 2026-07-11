@@ -30,7 +30,7 @@ SHELL := /bin/bash
 # `research/` directory (hyperresearch tooling) made `make research` a silent
 # "up to date" no-op; the rest are latent versions of the same bug. Every new
 # recipe-only target must join a .PHONY line.
-.PHONY: research research-stats archive briefing-doctor crash-log-rotate daemons-list daemons-restart daemons-status daemons-stop doc-stale doc-state heartbeat orphans push register-axiom-discharge stratification sync-nature trust-weighted witness-depth
+.PHONY: research research-stats archive briefing-doctor crash-log-rotate daemons-list daemons-restart daemons-status daemons-stop doc-stale doc-state heartbeat orphans push register-axiom-discharge stratification sync-nature trust-weighted witness-depth degenerate-witness degenerate-witness-gate name-claim-lint trust-factor
 
 help:
 	@echo "PhysProof Commands"
@@ -340,12 +340,12 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate
+INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
 	@echo ""
-	@echo "Full integrity suite complete (29 standalone checks + axiom trace in session)."
+	@echo "Full integrity suite complete (32 standalone checks + axiom trace in session)."
 
 nolint-audit:
 	@bash scripts/nolint-audit.sh --check
@@ -974,6 +974,21 @@ honest: ; @python3 scripts/classify-proof-kind.py --markdown
 honesty-self-test: ; @python3 scripts/test-honesty-detectors.py
 witness-depth: ; @python3 scripts/detect-witness-depth.py
 trust-weighted: ; @python3 scripts/compute-trust-weighted.py
+
+# s711 detectors (Mischa's honesty-detectors directive; specs from the s711
+# audit fleet). degenerate-witness: dual-mode — mode (a) advisory realism_risk
+# on OPEN sorries; mode (b) flags DONE theorems whose proofs used degenerate
+# witnesses (PEmpty/constant-lambda/stub-structure/registry-refused escapes;
+# registry: .refused-escapes.json). The --gate form is NOT wired into CI yet:
+# 8 disclosed live mode-b sites need author triage (acknowledge with
+# `degenerate-by-design` or reopen) first — the gate is honest and WILL fail
+# red today. name-claim-lint: advisory name-vs-statement contradiction lint
+# (the hb-428 m87 compiled-false-identifier class). trust-factor:
+# per-declaration composite trust score 0-100, every factor recorded.
+degenerate-witness: ; @python3 scripts/detect-degenerate-witness.py --summary
+degenerate-witness-gate: ; @python3 scripts/detect-degenerate-witness.py --gate --summary
+name-claim-lint: ; @python3 scripts/lint-name-claim.py --summary
+trust-factor: ; @python3 scripts/trust-factor.py --summary
 
 # Aggregate: all four cheat detectors + classifier, for session-end auditing
 honesty:

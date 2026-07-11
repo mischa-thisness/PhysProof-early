@@ -43,3 +43,16 @@ is excluded from `lakefile.lean`'s build target by being outside of
 2. Add an entry to `scripts/test-honesty-detectors.py`'s `CORPUS_MANIFEST`
    listing expected positive and negative declaration names.
 3. Run `make honesty-self-test` to confirm the new class is caught.
+
+## s711 additions
+
+- `scripts/detect-degenerate-witness.py` — degenerate-witness escapes
+  (fixture: `degenerate_witness_fixture.lean` + JSON corpus companions
+  `degenerate_witness_test_registry.json` / `degenerate_witness_test_sorrydb.json`,
+  auto-picked under `--root`).
+- `scripts/lint-name-claim.py` — name-vs-statement contradiction (the hb-428
+  m87 class; fixture: `name_claim_fixture.lean`).
+- `scripts/trust-factor.py` — `trust-factor-fixture/` is a synthetic-INPUTS
+  fixture (JSON reports + one planted .lean), not a corpus-tag fixture: the
+  runner pins four exact composite scores (100/15/60/0) instead of name sets.
+  Its .lean content was verified not to perturb the other detectors.

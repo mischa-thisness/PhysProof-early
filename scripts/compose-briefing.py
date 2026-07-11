@@ -1024,6 +1024,43 @@ def s_papers_index() -> str:
     return run_helper("papers-index.py", "--summary", timeout=30)
 
 
+def s_trust_distribution() -> str:
+    """Per-declaration trust distribution (s711, scripts/trust-factor.py).
+
+    Composite trust score 0-100 per declaration — multiplicative penalty
+    model over proof_kind, axiom-closure level, contagion, native_decide,
+    detector findings; every factor recorded so the number decomposes.
+    REFERENCE tier: numeric companion to the honest-count breakdown."""
+    p = PROJECT_DIR / ".trust-factors.json"
+    if not p.exists():
+        return "_(not yet generated — run `make trust-factor`)_"
+    try:
+        rep = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return f"_(unreadable .trust-factors.json: {exc})_"
+    st = rep.get("stats", {})
+    lines = [
+        f"- **{st.get('count', '?')} scored** | mean {st.get('mean', '?')} · "
+        f"median {st.get('median', '?')} | {st.get('done_count_below_50', st.get('count_below_50', '?'))} done below 50",
+    ]
+    spark = st.get("decile_sparkline")
+    if spark:
+        lines.append(f"- Deciles (0-9 … 90-100): `{spark}`")
+    low = st.get("ten_lowest") or []
+    if low:
+        lines.append("- Ten lowest done declarations (score ← dominant penalty):")
+        for e in low[:10]:
+            lines.append(f"  - {e.get('score', '?'):>5} `{e.get('name', '?')}` ← {e.get('dominant_factor', '?')}")
+    dv = rep.get("delta_vs_prev")
+    if dv:
+        lines.append(f"- Δ vs prev: mean {dv.get('mean_delta', '?')} · {dv.get('changed', '?')} changed")
+    absent = rep.get("inputs_absent") or []
+    lines.append("- _Caveat: closure factor is node-granular (over-penalizes; see "
+                 "trust-factor.py docstring FP profile). inputs_absent: "
+                 f"{', '.join(absent) if absent else 'none'}_")
+    return "\n".join(lines)
+
+
 def s_papers_coverage() -> str:
     """Cross-surface papers-coverage audit (session 465).
 
@@ -2350,6 +2387,7 @@ def compose() -> str:
     reference_blocks.append(("Papers coverage (3 surfaces: literature · modal · render)", s_papers_coverage()))
     reference_blocks.append(("Axiom dependency per target (trust + experiments)", s_axiom_deps()))
     reference_blocks.append(("Cheat detectors (unused-hyp · axiom-discharge · exfalso)", s_cheat_detectors()))
+    reference_blocks.append(("Trust distribution (per-declaration composite, s711)", s_trust_distribution()))
     reference_blocks.append(("Open questions carried forward (unresolved koans)", s_open_questions()))
     reference_blocks.append(("Docs excerpts (pitfalls · pillars · effort ladder)", s_docs_excerpts()))
     reference_blocks.append(("Papers index (184 formal scholarship papers in `Papers/`)", s_papers_index()))

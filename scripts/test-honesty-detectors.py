@@ -2,7 +2,7 @@
 """
 test-honesty-detectors.py — Adversarial self-test of the honesty machinery.
 
-Runs each of the five honesty detectors against the planted-fraud corpus
+Runs each of the ten honesty checks against the planted-fraud corpus
 in `tests/honesty-fraud-corpus/` and asserts that each detector flags
 the fraud it is supposed to catch — and only that.
 
@@ -27,6 +27,7 @@ import argparse
 import json
 import os
 import subprocess
+import tempfile
 import sys
 from datetime import datetime, timezone
 
@@ -79,6 +80,25 @@ def names_from_totalised_axiom(report):
 
 def names_from_tautology(report):
     return {f["decl_name"] for f in report.get("findings", [])}
+
+
+def names_from_degenerate_witness(report):
+    names = {e["name"] for e in report.get("mode_a_findings", [])}
+    names |= {e["name"] for e in report.get("mode_b_findings", [])}
+    names |= {e["decl_name"] for e in report.get("registry_violations", [])}
+    return names
+
+
+def severities_from_degenerate_witness(report):
+    return {e["name"]: e.get("severity") for e in report.get("mode_b_findings", [])}
+
+
+def names_from_name_claim(report):
+    return {f["decl_name"] for f in report.get("findings", [])}
+
+
+def severities_from_name_claim(report):
+    return {f["decl_name"]: f["severity"] for f in report.get("findings", [])}
 
 
 CORPUS_MANIFEST = [
@@ -199,6 +219,48 @@ CORPUS_MANIFEST = [
             "clean_modus_ponens",
         ],
     },
+    {
+        "detector": "degenerate-witness",
+        "script": "detect-degenerate-witness.py",
+        "extract_names": names_from_degenerate_witness,
+        "extract_severities": severities_from_degenerate_witness,
+        "expected_positive": [
+            "fraud_pempty_sigma",
+            "fraud_constant_lambda",
+            "fraud_stub_structure",
+            "fraud_registry_escape",
+            "fraud_open_sigma",
+            "fraud_missing_refusal",
+        ],
+        # registry-refused escape taken by a DONE decl must stay CRITICAL —
+        # a silent downgrade would gut the registry's whole point.
+        "expected_severity": {"fraud_registry_escape": "critical"},
+        "expected_negative": [
+            "clean_impossibility",
+            "clean_constant_eq",
+            "clean_acknowledged_degenerate",
+        ],
+    },
+    {
+        "detector": "name-claim",
+        "script": "lint-name-claim.py",
+        "extract_names": names_from_name_claim,
+        "extract_severities": severities_from_name_claim,
+        "expected_positive": [
+            "fraud_x_consistent_with_window",
+            "fraud_y_not_excluded",
+            "fraud_z_consistent_negated",
+        ],
+        # Pin the m87-class severity: NUMERIC-INTERVAL is the headline check;
+        # a silent downgrade to medium/info must fail here.
+        "expected_severity": {
+            "fraud_x_consistent_with_window": "high",
+        },
+        "expected_negative": [
+            "clean_below_shortfall",
+            "clean_consistent_true",
+        ],
+    },
 ]
 
 
@@ -230,6 +292,53 @@ def run_detector(script):
                 f"stdout (first 300 chars): {result.stdout[:300]}"
             )
         }
+
+
+TRUST_FACTOR_FIXTURE = os.path.join(CORPUS_DIR, "trust-factor-fixture")
+TRUST_FACTOR_PINS = {  # name -> exact pinned composite score
+    "tf_genuine_anchored": 100.0,  # genuine + Validation-anchored + stable (bonus-capped at 100)
+    "tf_l5_discharged": 15.0,      # axiom-discharged @ L5 -> 100 x 0.15
+    "tf_genuine_native": 60.0,     # genuine x 0.6 native_decide
+    "tf_refused_escape": 0.0,      # refused-escape violation -> x 0.0
+}
+
+
+def evaluate_trust_factor_case():
+    """Run trust-factor.py against its synthetic-inputs fixture and pin
+    four composite scores exactly (multiplicative-model regression pin)."""
+    out_path = os.path.join(tempfile.mkdtemp(prefix="trust-factor-test-"),
+                            "trust-factors.json")
+    result = subprocess.run(
+        ["python3", os.path.join(PROJECT_DIR, "scripts", "trust-factor.py"),
+         "--reports-dir", TRUST_FACTOR_FIXTURE,
+         "--sorry-db", os.path.join(TRUST_FACTOR_FIXTURE, "sorry-db.json"),
+         "--root", TRUST_FACTOR_FIXTURE,
+         "--out", out_path, "--json"],
+        cwd=PROJECT_DIR, capture_output=True, text=True, check=False)
+    case_result = {
+        "detector": "trust-factor", "script": "trust-factor.py",
+        "expected_positive": sorted(TRUST_FACTOR_PINS), "expected_negative": [],
+        "missing_positive": [], "false_positive": [],
+        "severity_mismatch": [], "passed": False,
+    }
+    if result.returncode != 0:
+        case_result["error"] = (f"trust-factor.py exited {result.returncode}: "
+                                f"{result.stderr[:300]}")
+        return case_result
+    try:
+        report = json.loads(result.stdout)
+    except json.JSONDecodeError as e:
+        case_result["error"] = f"invalid JSON: {e}"
+        return case_result
+    scores = {d["name"]: d["score"] for d in report.get("declarations", [])}
+    case_result["flagged_count"] = len(scores)
+    case_result["missing_positive"] = sorted(set(TRUST_FACTOR_PINS) - set(scores))
+    case_result["severity_mismatch"] = [   # reuse the pin-mismatch slot
+        f"{n}: expected score {want}, got {scores.get(n)}"
+        for n, want in TRUST_FACTOR_PINS.items() if scores.get(n) != want]
+    case_result["passed"] = (not case_result["missing_positive"]
+                             and not case_result["severity_mismatch"])
+    return case_result
 
 
 def evaluate_case(case):
@@ -289,7 +398,8 @@ def main():
         print(f"ERROR: corpus directory not found: {CORPUS_DIR}", file=sys.stderr)
         return 2
 
-    case_results = [evaluate_case(c) for c in CORPUS_MANIFEST]
+    case_results = ([evaluate_case(c) for c in CORPUS_MANIFEST]
+                    + [evaluate_trust_factor_case()])
 
     total = len(case_results)
     passed = sum(1 for r in case_results if r["passed"])

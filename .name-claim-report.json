@@ -1,0 +1,43 @@
+{
+  "generated": "2026-07-11T21:47:42.242005+00:00",
+  "advisory": true,
+  "files_scanned": 320,
+  "total_findings": 3,
+  "by_check": {
+    "doc-contradiction": 2,
+    "polarity": 1
+  },
+  "by_severity": {
+    "info": 2,
+    "medium": 1
+  },
+  "findings": [
+    {
+      "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+      "line": 403,
+      "decl_name": "bcs_weak_coupling_band_matches_derived",
+      "check": "doc-contradiction",
+      "severity": "info",
+      "detail": "docstring says 'excludes' while the name carries token(s) ['matches']",
+      "conclusion_preview": "bcsGapRatio \u2208 Set.Icc (3 : \u211d) 4 \u2227 (bcs_ratio_tin.value : \u211d) \u2208 Set.Icc (3 : \u211d) 4 \u2227 Disjoint (Set.Icc (58 / 10 : \u211d) (62 / "
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+      "line": 237,
+      "decl_name": "m87_bh_mass_consistent_with_estimate_bracket",
+      "check": "doc-contradiction",
+      "severity": "info",
+      "detail": "docstring says 'excludes' while the name carries token(s) ['consistent']",
+      "conclusion_preview": "m87_bh_mass.consistentWith (Set.Icc (4 : \u211d) 10)"
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+      "line": 364,
+      "decl_name": "rydberg_inconsistent_theory_falsified",
+      "check": "polarity",
+      "severity": "medium",
+      "detail": "negated name token(s) ['inconsistent'] but the statement is a bare positive membership: `T \u2192 hydrogen_1s_2s.consistentWith (Set.Icc (2465000000000000 : \u211d) 2468000000000000)`",
+      "conclusion_preview": "T \u2192 hydrogen_1s_2s.consistentWith (Set.Icc (2465000000000000 : \u211d) 2468000000000000)"
+    }
+  ]
+}

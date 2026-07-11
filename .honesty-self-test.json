@@ -1,8 +1,8 @@
 {
-  "generated": "2026-07-06T23:18:00.341872+00:00",
+  "generated": "2026-07-11T21:48:56.505445+00:00",
   "corpus_dir": "tests/honesty-fraud-corpus",
-  "detectors_total": 7,
-  "detectors_passed": 7,
+  "detectors_total": 10,
+  "detectors_passed": 10,
   "detectors_failed": 0,
   "all_pass": true,
   "cases": [
@@ -103,7 +103,7 @@
       "missing_positive": [],
       "false_positive": [],
       "passed": true,
-      "flagged_count": 2,
+      "flagged_count": 3,
       "severity_mismatch": []
     },
     {
@@ -141,6 +141,62 @@
       "passed": true,
       "flagged_count": 7,
       "severity_mismatch": []
+    },
+    {
+      "detector": "degenerate-witness",
+      "script": "detect-degenerate-witness.py",
+      "expected_positive": [
+        "fraud_pempty_sigma",
+        "fraud_constant_lambda",
+        "fraud_stub_structure",
+        "fraud_registry_escape",
+        "fraud_open_sigma",
+        "fraud_missing_refusal"
+      ],
+      "expected_negative": [
+        "clean_impossibility",
+        "clean_constant_eq",
+        "clean_acknowledged_degenerate"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 6,
+      "severity_mismatch": []
+    },
+    {
+      "detector": "name-claim",
+      "script": "lint-name-claim.py",
+      "expected_positive": [
+        "fraud_x_consistent_with_window",
+        "fraud_y_not_excluded",
+        "fraud_z_consistent_negated"
+      ],
+      "expected_negative": [
+        "clean_below_shortfall",
+        "clean_consistent_true"
+      ],
+      "missing_positive": [],
+      "false_positive": [],
+      "passed": true,
+      "flagged_count": 3,
+      "severity_mismatch": []
+    },
+    {
+      "detector": "trust-factor",
+      "script": "trust-factor.py",
+      "expected_positive": [
+        "tf_genuine_anchored",
+        "tf_genuine_native",
+        "tf_l5_discharged",
+        "tf_refused_escape"
+      ],
+      "expected_negative": [],
+      "missing_positive": [],
+      "false_positive": [],
+      "severity_mismatch": [],
+      "passed": true,
+      "flagged_count": 5
     }
   ],
   "methodology": "Each detector is run with --root tests/honesty-fraud-corpus and its JSON output is matched against a manifest of expected positive (must-flag) and negative (must-not-flag) declaration names. The corpus is hand-curated planted fraud \u2014 if a detector no longer catches its assigned class, the regression surfaces here at session-end before letting new fraud through."
