@@ -51,10 +51,14 @@ PARALLEL_PROVE = PROJECT_DIR / "scripts" / "parallel-prove.sh"
 # tried as its own build with early-exit, so the cheap ones cost little.
 TACTIC_LADDER = [
     "rfl", "trivial", "decide", "simp", "simp_all", "norm_num", "omega",
-    "tauto", "assumption", "constructor", "ring", "field_simp", "positivity",
+    "tauto", "assumption", "constructor", "ring1", "field_simp", "positivity",
     "linarith", "nlinarith", "aesop", "exact absurd rfl (by decide)",
     "simp_all <;> omega", "aesop (config := .default)",
 ]
+# CLOSING tactics only — no fallback-normalizing tactics (ring, ring_nf, simp?)
+# in this ladder: `ring` inside `first | ...` falls back to ring_nf and can
+# SUCCEED-without-closing (s708 project_ring_first_combinator_trap), which the
+# combined --probe mode below cannot tolerate. ring1 is close-or-fail.
 
 # A line that STARTS a new top-level declaration — terminates the previous
 # decl's span. Includes `axiom`/`inductive`/`example`/`namespace`/`end`/`@[`
@@ -163,6 +167,16 @@ def log_attempt(name: str, session: int, strategy: str, result: str, reason: str
         pass
 
 
+def _first_real_error(out: str) -> str:
+    """First line carrying a substantive error (not the terminal
+    'error: build failed' summary, which says nothing about the tactic)."""
+    for ln in out.splitlines():
+        if "error:" in ln and "error: build failed" not in ln:
+            return ln.strip()
+    lines = [ln for ln in out.strip().splitlines() if ln.strip()]
+    return lines[-1].strip() if lines else "no output"
+
+
 def build_module(module: str, timeout: int) -> tuple[bool, str]:
     """Run lake build on one module. Returns (clean, output). clean = exit 0 AND
     no error AND no 'declaration uses sorry' warning in the output."""
@@ -224,6 +238,24 @@ def sweep(target: dict, session: int, tactics: list[str], timeout: int,
         res["sorry_context"] = lines[idx].strip()
         return res
 
+    # s711 BASELINE PRE-CHECK: build the UNPATCHED module first. Without it, a
+    # target whose file was already broken for unrelated reasons logged 19
+    # false "fail" attempts per sweep (152 of 156 historical brute attempts
+    # carried the uninformative "build not clean — error: build failed").
+    # Baseline "ok" = exit 0 / no error: markers; sorry-warnings are expected.
+    base_r = subprocess.run(["bash", str(LAKE_BUILD), module],
+                            cwd=str(PROJECT_DIR), capture_output=True, text=True,
+                            timeout=timeout, check=False)
+    base_out = (base_r.stdout or "") + (base_r.stderr or "")
+    if base_r.returncode != 0 or "error:" in base_out:
+        first_err = _first_real_error(base_out)
+        res["skipped_reason"] = (f"baseline build not clean (pre-existing breakage, "
+                                 f"no tactics tried): {first_err}")
+        log_attempt(name, session, "brute:baseline", "blocked",
+                    f"baseline build of {module} not clean — {first_err[:300]} "
+                    f"(sweep aborted; NOT a tactic failure)")
+        return res
+
     winner = None
     try:
         for tac in tactics:
@@ -232,12 +264,20 @@ def sweep(target: dict, session: int, tactics: list[str], timeout: int,
             patched = lines[:idx] + [patched_line] + lines[idx + 1:]
             abs_path.write_text("".join(patched))
             clean, out = build_module(module, timeout)
+            if not clean and "unexpected token" in out:
+                # s711: the sorry sits in TACTIC position — a parenthesized
+                # term `(by tac)` is invalid there. Retry once with the bare
+                # tactic before recording a (false) failure.
+                patched_line = re.sub(r'\bsorry\b', tac, lines[idx], count=1)
+                patched = lines[:idx] + [patched_line] + lines[idx + 1:]
+                abs_path.write_text("".join(patched))
+                clean, out = build_module(module, timeout)
             res["tried"].append({"tactic": tac, "clean": clean})
             log_attempt(name, session, f"brute:{tac}",
                         "success" if clean else "fail",
                         f"tactic sweep `{tac}`: " +
                         ("CLOSED the goal" if clean else
-                         ("build not clean — " + out.strip().splitlines()[-1][:200]
+                         ("build not clean — " + _first_real_error(out)[:200]
                           if out.strip() else "no output")))
             if clean:
                 winner = tac
@@ -284,7 +324,8 @@ def run_parallel(target: dict) -> dict:
 def main() -> int:
     p = argparse.ArgumentParser(description="Brute-force engine for a sorry target")
     p.add_argument("target", help="sorry name (exact or substring)")
-    p.add_argument("--session", type=int, default=0, help="session number for attempt-log")
+    p.add_argument("--session", type=int, default=None,
+                   help="session number for attempt-log (default: .session-number, then $SESSION)")
     p.add_argument("--only", help="comma-separated tactic subset (default: full ladder)")
     p.add_argument("--timeout", type=int, default=600, help="per-build timeout seconds")
     p.add_argument("--apply", action="store_true", help="keep a winning tactic (default: revert)")
@@ -294,6 +335,16 @@ def main() -> int:
     p.add_argument("--parallel", action="store_true", help="also prepare parallel agent prompts")
     p.add_argument("--json", action="store_true")
     args = p.parse_args()
+
+    # s711: 95 historical attempt entries were logged as session 0 because the
+    # default was 0 and `make brute` never passed --session. Resolve from the
+    # repo's own session counter so brute effort is visible to per-session
+    # effort audits.
+    if args.session is None:
+        try:
+            args.session = int((PROJECT_DIR / ".session-number").read_text().strip())
+        except Exception:
+            args.session = int(os.environ.get("SESSION", 0) or 0)
 
     global _NO_LOG
     _NO_LOG = args.no_log

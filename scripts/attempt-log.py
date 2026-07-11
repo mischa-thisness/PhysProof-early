@@ -17,6 +17,23 @@ import fcntl
 import json
 import os
 import sys
+
+
+def _resolve_session(explicit):
+    """s711: an explicit --session wins; otherwise read .session-number, then
+    $SESSION, then 0. (95 historical brute attempts were logged session 0
+    because callers omitted --session and the default was a bare 0.)"""
+    if explicit:
+        return explicit
+    try:
+        from pathlib import Path as _P
+        return int((_P(__file__).resolve().parents[1] / ".session-number").read_text().strip())
+    except Exception:
+        import os as _os
+        try:
+            return int(_os.environ.get("SESSION", 0) or 0)
+        except Exception:
+            return 0
 import argparse
 from datetime import datetime
 from pathlib import Path
@@ -209,7 +226,7 @@ def main():
         sys.exit(1)
 
     attempt = {
-        'session': args.session or 0,
+        'session': _resolve_session(args.session),
         'strategy': args.strategy,
         'result': args.result,
         'reason': args.reason or '',
