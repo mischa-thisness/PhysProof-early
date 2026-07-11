@@ -809,3 +809,21 @@ TOOLING carry-forward: check-bound-widening.py matches instances POSITIONALLY �
 inserting a new instance shifts indices and diffs an untouched bound against
 the new one (false WIDENING on CasimirQHETest, bypassed with documented
 SKIP_BOUND_CHECK). Fix: key instances by measurement name.
+
+## s711 batches 2c/2d/2e RESULT (final session tally)
+
+Additionally landed: koski link+authors, toyabe_fraction_of_ceiling (exact
+Real.log 2), holevo YAML repair + 2 rule locks, sub_landauer_claim_falsified,
+alpha_s_tighter_band_repair_certificate, lamb-shift decomposition corrected
+(2 sites, WebSearch-verified +1085/−27→1058), gw150914_area_increase_1sigma,
+fqhe_outside_laughlin_band_falsified, BBN predicted-deuterium instance +
+lithium-7 pass:false backing + band identity, SgrAShadowTest + M87MassTest,
+COW band tighten [0.99,1.01] + ep_not_in_1sigma + deficit_eq_8sigma,
+asymptotic-freedom instances x4. Commits cc26b456e…573e0b74b.
+
+**Wave-2 confirmed: 29/30 landed or accounted.** Remaining for pass 28:
+josephson_measurement_field_enclosures + josephson_missing_instances (M),
+nagata_visibility_exact_threshold (M), shannon_ratio_matches_derived (M),
+aspect1982_disjoint_from_2015_trio (verify subsumption by the landed
+aspect_disjoint_from_2015_tests before building). Plus 19 rescoped
+(M-tier corrections specified) + 98 unpriced (third verify tranche, ~40/window).
