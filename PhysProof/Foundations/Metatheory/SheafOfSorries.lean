@@ -4,10 +4,10 @@ label: Sheaf of Sorries (§5-§6 research direction)
 phase: 11
 difficulty: millennium
 blocks:
-blockedBy: awareness_core, revelephant_taxonomy
-desc: Paper in-verse-elephant §5-§6 skeleton for the "sheaf of sorries" — the module-level dependency graph as Alexandrov site, the proof-kind classifier as presheaf, H^0/H^1/H^2 corresponding to global sections / Blocked obstructions / Cornucopia. Research direction; three axioms state the cohomological propositions without attempting to discharge them.
-relevance: Paper §6 closing paragraph explicitly frames these as research directions, not theorems. This module lands the framing in Lean (axioms are honest; sorry in a theorem body would be misleading). Full discharge would require Mathlib's SheafCohomology + a module-level import graph JSON — deferred.
-diffRationale: ModuleDAG structure + 3 research-direction axioms + 2 paper-§6 falsifier axioms + Agenda record. Five new axioms at physics-extended level, all with retirement paths in docstrings pointing at full Tier 4. The five s468 sorry companions were re-marked UNDISCHARGEABLE-AS-TYPED in s647 (opaque axiom-schema heads; retained as honest markers, not open work).
+blockedBy: awareness_core, revelephant_taxonomy, cech_set_cohomology
+desc: Paper in-verse-elephant §5-§6 formalization of the "sheaf of sorries" — the module-level dependency graph as Alexandrov site, the proof-kind classifier as presheaf, H^0/H^1/H^2 corresponding to global sections / Blocked obstructions / Cornucopia. Session 711 Tier-4 promotion — the three cohomological propositions are definitional Props delegating to CategoryTheory/CechSetCohomology.lean, with PROVED companions at H0 (every compatible family glues) and H1 (kernel-checked hollow-triangle cocycle that is not a coboundary); the two paper-§6 falsifier axioms remain deliberately unproved.
+relevance: Paper §6 closing paragraph explicitly frames the cohomology as a research direction. The s306 skeleton stated it in axiom form; the s711 promotion follows the s647 audit's own resolution path — replace the opaque axiom-schemas with definitional Props, then restate the companions — while preserving the two falsifier axioms as the honest not-attempted core.
+diffRationale: ModuleDAG structure + 3 definitional cohomology Props (promoted from axiom-schemas, s711) + 2 paper-§6 falsifier axioms + Agenda record. The falsifier axioms stay at physics-extended level with their s647 UNDISCHARGEABLE-AS-TYPED companions untouched; of the three restated H-companions, H0 and H1 are genuine theorems and H2 carries one honest sorry (hollow-tetrahedron witness scoped, not built).
 ref: Mischa & Claude Opus 4.7, "The In-Verse Elephant, Compiled", Papers/in-verse-elephant/ (2026-04-23), §5-§6 and Appendix B
 url: https://physproof.thisness.us
 links:
@@ -22,13 +22,13 @@ auditDate: 2026-04-23
 -/
 
 /- NARRATIVE
-This module asks a strange and beautiful question: if you treat a proof library's own honesty record as a geometric object, what is its "shape"? It compiles sections 5-6 of the companion paper The In-Verse Elephant, Compiled, which reads the module-level import graph as an Alexandrov site, the proof-kind classifier as a presheaf over it, and the cohomology groups H0, H1, H2 as global sections, Blocked obstructions, and Cornucopia (incompatible gluings) respectively. The Lean scaffolding lands concretely: Module, the ModuleDAG structure (vertices, import edges, direct acyclicity), the ImportLE preorder via Relation.ReflTransGen, the ClassifierRestriction abbreviation, and the SheafOfSorriesAgenda record collecting the claims for future promotion. The three cohomological propositions and two scientific falsifiers (specified-bucket nonempty should force nontrivial H1; axiomDischarged nonempty should force nontrivial H2) are stated as five axioms, deliberately the honest idiom for "declared, not discharged" — the paper's section 6 explicitly frames all of this as a research direction, not theorems. There is no experimental physics here; it is self-referential meta-mathematics over the project's own corpus, with the GUT embedding choice (SU(5)/Spin(10)/Pati-Salam) named as the canonical H2 obstruction. Formalization status: this file carries five axiom declarations and five real proof-term sorrys, the latter all in the *_unconditional companions (H0/H1/H2 plus the two falsifiers) added in session 468 per the witness-depth convention. A session-647 audit corrected the companions' status: each concludes Nonempty of an opaque axiom-schema, so they are undischargeable as typed — no AlexandrovSheaf/CechSetCohomology build can inhabit an uninterpreted constant without a new axiom (the s579 AVOID pattern) — and the two falsifier companions' universal claims additionally contradict the falsifiers' own deliberately-able-to-fail design. The companions are retained as honest markers (they are referenced across session records); the real promotion path is to replace the axiom-schemas with definitional Props, then restate or delete the companions. The skeleton compiles and is kernel-checkable; the cohomological content remains, by design, conjectural and open.
+This module asks a strange and beautiful question: if you treat a proof library's own honesty record as a geometric object, what is its "shape"? It compiles sections 5-6 of the companion paper The In-Verse Elephant, Compiled, which reads the module-level import graph as an Alexandrov site, the proof-kind classifier as a presheaf over it, and the cohomology groups H0, H1, H2 as global sections, Blocked obstructions, and Cornucopia (incompatible gluings) respectively. The Lean scaffolding lands concretely: Module, the ModuleDAG structure (vertices, import edges, direct acyclicity), the ImportLE preorder via Relation.ReflTransGen, the ClassifierRestriction abbreviation, and the SheafOfSorriesAgenda record. Session 711 delivered the promotion four sessions of postmortems had named: the three cohomological propositions are no longer opaque axiom-schemas but definitional Props delegating to the in-house set-level Cech module (CategoryTheory/CechSetCohomology.lean). H0GlobalSections is the genuine sheaf condition on the principal down-set cover — proved for every DAG and every classifier via a choice-based gluing construction — while H1CechBlocked and H2CechCornucopia state the paper's correspondence as an iff between nerve-cohomology nontriviality and nonemptiness of the specified / axiomDischarged buckets. The restated H1 companion is proved by a kernel-checked witness: a six-vertex hollow-triangle DAG whose genuine-to-specified swap cocycle provably cannot be untwisted by any 0-cochain. The H2 companion stays one honest sorry (its hollow-tetrahedron witness is scoped on paper, not built), plus a clearly-labeled degenerate satisfiability theorem on the empty DAG. The two scientific falsifiers from paper section 6 remain deliberately unproved axioms with their s647-corrected undischargeable companions untouched — the correspondence is supposed to be able to FAIL under their hypotheses, and proving them would falsify the paper's honest disclaimer. Whether the LIVE project import graph has nontrivial H1 remains, by design, conjectural and open; the GUT embedding choice (SU(5)/Spin(10)/Pati-Salam) is still the canonical intended H2 obstruction.
 -/
 
 /- PLAIN
-Imagine a library where every book is stamped **fully verified**, **verified but leaning on an assumption**, or **unfinished**, and you ask whether those stamps fit together consistently across the whole building — or whether some shelves quietly disagree with their neighbors. This file sets up the bookkeeping skeleton for measuring exactly that kind of seam, but it carefully writes the questions down as open conjectures rather than pretending to have answered them.
-confidence: 58
-breaks: The shelf of stamped books shows label-consistency but not the actual engine — sheaf/Cech cohomology over the module-import graph — that turns 'seams between shelves' into precise H0/H1/H2.
+Imagine a library where every book is stamped **fully verified**, **verified but leaning on an assumption**, or **unfinished**, and you ask whether those stamps fit together consistently across the whole building — or whether some shelves quietly disagree with their neighbors. This file used to only write that question down; since session 711 the measuring device exists: it is proved that consistent shelf-labels always merge into one building-wide catalogue, and a small three-shelf building is exhibited where the pairwise label-translations twist around a loop and provably cannot be reconciled. What stays deliberately open is whether THIS library's real shelves show that twist — the two falsifier statements remain unproved on purpose.
+confidence: 67
+breaks: The shelf metaphor still hides the engine — the twist is measured by nerve cocycles with one constant relabeling per shelf-pair, not book-by-book translations — and the twisted three-shelf building is a toy witness, not the project's own import graph, whose cohomology remains conjectural.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <rect x="10" y="16" width="34" height="12" rx="1.5" stroke="var(--text2)"/>
   <rect x="10" y="32" width="34" height="12" rx="1.5" stroke="var(--text2)"/>
@@ -44,12 +44,13 @@ breaks: The shelf of stamped books shows label-consistency but not the actual en
 
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Metatheory.RevElephantTaxonomy
+import PhysProof.CategoryTheory.CechSetCohomology
 
 /-!
 # PhysProof.Foundations.Metatheory.SheafOfSorries
 
-**Research direction, not theorem.** Paper *The In-Verse Elephant,
-Compiled* §6 closing paragraph:
+**Research direction, promoted skeleton.** Paper *The In-Verse
+Elephant, Compiled* §6 closing paragraph:
 
 > "We emphasise: these are *research directions*, not proved theorems.
 > The sheaf of sorries is a real object in the sense that the
@@ -57,38 +58,47 @@ Compiled* §6 closing paragraph:
 > dependency graph is available as a JSON file served at
 > `/api/intelligence`. The cohomological content is conjectural."
 
-This module lands that framing in Lean in the weakest form that still
-compiles and is kernel-checkable. The three §6 propositions and the
-two §6 falsifiers are stated as **axioms** — one honest Lean idiom for
-"these are propositions whose truth-status we are declaring without
-attempting to discharge." Axioms flow through
-`scripts/axiom-stratification.py` and land at level 4
-(Physics-Extended) with retirement paths named in each docstring.
+Session 306 landed that framing as a five-axiom skeleton. **Session
+711 delivered the promised Tier-4 promotion**: the three §6
+cohomological propositions (H⁰, Ĥ¹, Ĥ²) are now **definitional
+Props** delegating to the in-house set-level Čech module
+`PhysProof/CategoryTheory/CechSetCohomology.lean`, exactly per the
+resolution path the s647 audit wrote into the old docstrings
+("replace the axiom-schema with a definitional `Prop`, then restate
+or delete the companions"). The retired axiom-schemas are REMOVED —
+a definition replacing a schema is honest retirement, not
+discharge-against-itself.
 
-## Why skeleton, not full Tier 4
+## What changed in the s711 promotion
 
-Full Tier 4 would import `Mathlib.CategoryTheory.Sites.SheafCohomology`,
-define the Alexandrov topology instance on the module DAG, and state
-the three propositions as theorems-with-sorry-bodies using Mathlib's
-`Sheaf.H` derived sheaf cohomology (via Ext). That path is ~5
-session-blocks of work and risks Mathlib-drift fragility. The
-skeleton here (a) lands the paper's promise that a Lean module
-exists, (b) does not pretend the math is done, (c) avoids a
-build-time cost regression, and (d) leaves a clean seam for a future
-session to promote the axioms to theorems.
+- `H0GlobalSections` — classify is a global section of the principal
+  down-set cover AND the cover has the degree-0 gluing property.
+  Companion `H0_global_sections_unconditional` is now a **genuine
+  theorem** (choice-based gluing, `CechSet.gluingProperty_holds`).
+- `H1CechBlocked` — Ĥ¹ of the down-set nerve (coefficients: bucket
+  reassignments `Equiv.Perm ProofKind`) is nontrivial iff the
+  `.specified` bucket is inhabited. Companion restated existentially
+  and **proved nondegenerately** via the hollow-triangle witness
+  (`CechSet.TriangleWitness.h1Nontrivial_triangle`).
+- `H2CechCornucopia` — same shape at degree 2 for `.axiomDischarged`.
+  Companion restated; **one honest sorry** remains (the nondegenerate
+  hollow-tetrahedron witness is scoped, not built); a clearly-labeled
+  degenerate satisfiability theorem is proved on the empty DAG.
+- The two paper-§6 falsifier axioms and their s647-marked companions
+  are **untouched, deliberately**: the correspondence is supposed to
+  be able to FAIL under their hypotheses (see below). Whether the
+  LIVE project import graph has nontrivial Ĥ¹ remains open.
 
-## What lands
+## What lands (unchanged scaffolding)
 
 - `Module : Type := String` — Lean modules as string names for this
   abstract development.
 - `ModuleDAG` structure — vertices, edges, acyclicity.
 - `ImportLE` — preorder on modules induced by reverse-reachability.
-- Three research-direction axioms (H⁰, Ĥ¹, Ĥ²) stated as predicates
-  on a `ModuleDAG` and its classifier-restriction.
 - Two paper-§6 falsifier axioms naming the explicit scientific
   falsifiers the paper enumerates.
-- `SheafOfSorriesAgenda` record collecting the pieces for future
-  promotion.
+- `SheafOfSorriesAgenda` record — now instantiable with real content
+  (see the `triangleDAG` example).
 
 ## Paper's two scientific falsifiers (§6 closing paragraph)
 
@@ -103,6 +113,7 @@ FAIL under these two conditions, and the framework should know it.
 namespace PhysProof.Metatheory.SheafOfSorries
 
 open PhysProof.Awareness
+open PhysProof.CategoryTheory
 
 /-- A Lean module, identified by its fully-qualified string name
     (e.g. `"PhysProof.Foundations.Awareness.Core"`). A richer
@@ -141,136 +152,195 @@ def ImportLE (G : ModuleDAG) (m₁ m₂ : Module) : Prop :=
 abbrev ClassifierRestriction := Module → List (String × ProofKind)
 
 -- ─────────────────────────────────────────────────────────────────
--- Research-direction axioms (paper §6 propositions 6.1, 6.2, 6.3)
+-- Promoted cohomological propositions (paper §6 props 6.1, 6.2, 6.3;
+-- axiom-schemas s306 → definitional Props s711)
 -- ─────────────────────────────────────────────────────────────────
 
-/-- **Paper §6 Proposition 6.1 — H⁰ = global sections.** RESEARCH DIRECTION.
+/-- The Čech module's down-set membership is definitionally the
+    `ImportLE` preorder read in the opposite argument order: `v` lies
+    in the principal down-set of `m` iff `v ≤ m` under `ImportLE`. -/
+theorem memDown_iff_importLE (G : ModuleDAG) (m v : Module) :
+    CechSet.MemDown G.imports m v ↔ ImportLE G v m :=
+  Iff.rfl
 
-    The global sections of the proof-kind presheaf on the Alexandrov
-    site of the module DAG are exactly the classifier-restrictions
-    that agree on overlaps — equivalently, bucket decisions that do
-    not depend on which sub-DAG we restrict to.
+/-- **Paper §6 Proposition 6.1 — H⁰ = global sections.** PROMOTED
+    (opaque axiom-schema `H0_global_sections_axiom` s306 →
+    definitional Prop s711; the schema is removed, per its own
+    docstring's resolution path).
+
+    `classify` is a global section of the principal down-set cover of
+    `G` (its restrictions agree on overlaps — the paper's "bucket
+    decisions that do not depend on which sub-DAG we restrict to"),
+    AND the cover has the degree-0 gluing property: every compatible
+    family of local classifier assignments extends to a global one.
 
     Paper §6: "Session 270's scanner fix (51 phantom edges) was the
     observation that a prior `H⁰` was not a genuine global section:
-    on some overlaps, the assignment disagreed with itself."
+    on some overlaps, the assignment disagreed with itself." That
+    failure shape — independently assigned local data disagreeing on
+    an overlap — is exhibited concretely in
+    `CechSet.PairWitness.phantomFamily_not_compatible`.
 
-    **Retirement path.** Full Tier 4 promotes this to a theorem using
-    `Mathlib.Topology.Sheaves.Alexandrov.principalsKanExtension` + the
-    sheafification criterion on Alexandrov sites on preorders. Blocked
-    on Mathlib v4.30 stability for the new Alexandrov-sheaf module. -/
-axiom H0_global_sections_axiom
-    (G : ModuleDAG) (classify : ClassifierRestriction) : Prop
+    Honesty note: the first conjunct is automatic for any bona fide
+    function (`CechSet.isGlobalSection_of_fun` — the set-level
+    presheaf of functions is flasque); the mathematical content is
+    the gluing conjunct, proved by a genuine choice-based
+    construction (`CechSet.gluingProperty_holds`). -/
+def H0GlobalSections (G : ModuleDAG) (classify : ClassifierRestriction) : Prop :=
+  CechSet.IsGlobalSection G.imports G.modules classify ∧
+  CechSet.GluingProperty G.imports G.modules (List (String × ProofKind))
 
-/-- **UNCONDITIONAL H0_global_sections_axiom — UNDISCHARGEABLE AS TYPED
-    (status corrected s647; was "OPEN").**
+/-- **UNCONDITIONAL H⁰ — PROVED (s711; restated against the
+    definitional Prop).**
 
-    This s468 companion states `Nonempty (H0_global_sections_axiom G
-    classify)` for every DAG and every classifier. But
-    `H0_global_sections_axiom` is an *opaque axiom-schema* — an
-    uninterpreted `Prop`-valued constant with no definition — so no
-    amount of in-house cohomology building can inhabit it: the
-    Alexandrov-sheaf build this docstring used to promise
-    (`PhysProof/CategoryTheory/AlexandrovSheaf.lean`, ~800 LOC) would
-    produce theorems about *defined* presheaves, never an inhabitant of
-    an uninterpreted constant. Discharging this sorry as typed would
-    require introducing a new axiom — exactly the fake-intent pattern
-    the s579 hardening dossier (`META/hardening-dossier-s579.md`) marks
-    AVOID.
-
-    The honest "stated, not attempted" content of this module is the
-    axiom alone (see the module header). The companion is retained
-    because it is referenced across session records; its sorry stands
-    as an explicit marker that the s468 witness-depth lift mis-fired on
-    opaque axiom-schemas. The real promotion path is to REPLACE the
-    axiom-schema with a definitional `Prop` (full Tier 4), then restate
-    this companion against the definitional form or delete it — not to
-    inhabit the opaque constant. -/
+    History: the s468 companion stated `Nonempty` of the opaque
+    axiom-schema; the s647 audit marked it UNDISCHARGEABLE AS TYPED
+    and named the resolution path — replace the schema with a
+    definitional `Prop`, then restate the companion. Session 711 did
+    exactly that, and the restated statement is a genuine theorem for
+    EVERY module DAG and EVERY classifier: restrictions of a global
+    classifier agree on overlaps, and every compatible family of
+    local sections glues (set-level sheaf condition, choice-based). -/
 theorem H0_global_sections_unconditional
     (G : ModuleDAG) (classify : ClassifierRestriction) :
-    Nonempty (H0_global_sections_axiom G classify) := by
+    H0GlobalSections G classify :=
+  ⟨CechSet.isGlobalSection_of_fun G.imports G.modules classify,
+   CechSet.gluingProperty_holds G.imports G.modules _⟩
+
+/-- **Paper §6 Proposition 6.2 — Ĥ¹ = Blocked obstructions.** PROMOTED
+    (opaque axiom-schema `H1_cech_blocked_axiom` s306 → definitional
+    Prop s711; the schema is removed).
+
+    The paper's correspondence at the Prop level: the first Čech
+    set-cohomology of the down-set cover of `G` — coefficients in
+    honest-count bucket reassignments, `Equiv.Perm ProofKind` — is
+    nontrivial **iff** the classifier's `.specified` bucket is
+    inhabited somewhere on `G`. Corresponds to Jaimungal's phenomenon
+    B (Blocked).
+
+    Honesty note: this is the *coarse* (nontrivial-iff-nonempty)
+    shadow of the paper's element-level claim ("non-trivial elements
+    are precisely the `.specified`-form theorems whose companions
+    carry sorry"). The element-level bijection, and whether the LIVE
+    project import graph satisfies this Prop, both remain open — the
+    latter is exactly what falsifier axiom 1 below deliberately
+    leaves undecided. -/
+def H1CechBlocked (G : ModuleDAG) (classify : ClassifierRestriction) : Prop :=
+  CechSet.H1Nontrivial G.imports G.modules (Equiv.Perm ProofKind) ↔
+    ∃ m ∈ G.modules, ∃ t ∈ classify m, t.2 = ProofKind.specified
+
+/-- **Paper §6 Proposition 6.3 — Ĥ² = Cornucopia / incompatible
+    gluings.** PROMOTED (opaque axiom-schema
+    `H2_cech_cornucopia_axiom` s306 → definitional Prop s711; the
+    schema is removed).
+
+    Coarse Prop-level correspondence at degree 2: the second Čech
+    set-cohomology of the down-set cover is nontrivial iff the
+    `.axiomDischarged` bucket is inhabited somewhere on `G`. The
+    canonical intended instance is the GUT embedding choice (SU(5),
+    Spin(10), Pati-Salam). Same honesty note as `H1CechBlocked`;
+    additionally, for nonabelian coefficients the degree-2 cocycle
+    identity is a fixed convention (see the CechSetCohomology module
+    header). -/
+def H2CechCornucopia (G : ModuleDAG) (classify : ClassifierRestriction) : Prop :=
+  CechSet.H2Nontrivial G.imports G.modules (Equiv.Perm ProofKind) ↔
+    ∃ m ∈ G.modules, ∃ t ∈ classify m, t.2 = ProofKind.axiomDischarged
+
+-- ─────────────────────────────────────────────────────────────────
+-- Witness DAGs and the restated Ĥ¹ / Ĥ² companions
+-- ─────────────────────────────────────────────────────────────────
+
+/-- The hollow-triangle witness graph packaged as a `ModuleDAG`: six
+    vertices `a, b, c, p, q, r` with `a, b → p`, `b, c → q`,
+    `c, a → r`; the cover is indexed by the three top modules. Its
+    down-set nerve is a hollow triangle — pairwise overlaps, empty
+    triple intersection — the minimal loop no 2-simplex fills. -/
+def triangleDAG : ModuleDAG where
+  modules := CechSet.TriangleWitness.tops
+  imports := CechSet.TriangleWitness.edges
+  acyclic := CechSet.TriangleWitness.edges_irrefl
+
+/-- The empty module DAG (no vertices, no imports) — used only by the
+    clearly-labeled degenerate satisfiability instance below. -/
+def emptyDAG : ModuleDAG where
+  modules := []
+  imports := fun _ _ => False
+  acyclic := fun _ h => h
+
+/-- **UNCONDITIONAL Ĥ¹ — PROVED (s711; restated against the
+    definitional Prop, existentially and nondegenerately).**
+
+    History: `Nonempty` of the opaque schema, marked UNDISCHARGEABLE
+    AS TYPED by s647. Restated per the audit's resolution path: there
+    EXISTS a module DAG and classifier realizing the Blocked
+    correspondence, with the Ĥ¹-nontriviality conjunct exhibited
+    separately so the proof cannot be the degenerate
+    both-sides-false instance. The witness is `triangleDAG`, whose
+    genuine-to-specified swap 1-cocycle provably cannot be untwisted
+    by any 0-cochain (`CechSet.TriangleWitness`), paired with a
+    classifier that grades a theorem `.specified`.
+
+    What this does NOT prove: that the live PhysProof import graph
+    has nontrivial Ĥ¹ — that question stays with falsifier axiom 1
+    below, deliberately unproved. -/
+theorem H1_cech_blocked_unconditional :
+    ∃ (G : ModuleDAG) (classify : ClassifierRestriction),
+      H1CechBlocked G classify ∧
+      CechSet.H1Nontrivial G.imports G.modules (Equiv.Perm ProofKind) := by
+  refine ⟨triangleDAG, fun _ => [("blocked_exhibit", ProofKind.specified)],
+    ?_, CechSet.TriangleWitness.h1Nontrivial_triangle⟩
+  unfold H1CechBlocked
+  refine iff_of_true CechSet.TriangleWitness.h1Nontrivial_triangle ?_
+  exact ⟨"a", by decide,
+    ("blocked_exhibit", ProofKind.specified), by simp, rfl⟩
+
+/-- **Satisfiability of the Ĥ² correspondence — degenerate instance,
+    PROVED (s711).** The empty DAG with the empty classifier
+    satisfies `H2CechCornucopia` with both sides false: the empty
+    cover has trivial Ĥ² (`CechSet.h2_trivial_nil`) and no bucket is
+    inhabited. Clearly labeled: this shows the definitional Prop is
+    satisfiable and nothing more — the nondegenerate instance is
+    `H2_cech_cornucopia_unconditional` below (honest sorry). -/
+theorem H2_cech_cornucopia_satisfiable :
+    ∃ (G : ModuleDAG) (classify : ClassifierRestriction),
+      H2CechCornucopia G classify := by
+  refine ⟨emptyDAG, fun _ => [], ?_⟩
+  unfold H2CechCornucopia
+  refine iff_of_false (CechSet.h2_trivial_nil _ _) ?_
+  rintro ⟨m, hm, -⟩
+  simp [emptyDAG] at hm
+
+/-- **UNCONDITIONAL Ĥ² — RESTATED s711; HONEST SORRY (nondegenerate
+    witness scoped, not built).**
+
+    Restated per the s647 resolution path in the same
+    existential-plus-nontriviality form as the proved Ĥ¹ companion.
+    The planned witness is the hollow tetrahedron: four top modules
+    `a, b, c, d` and four leaves, one shared by each 3-element subset
+    of the tops, so every triple of down-sets meets while the
+    quadruple intersection is empty — the nerve is the boundary of
+    the 3-simplex (an S²). A 2-cocycle assigning the
+    genuine-to-specified swap to the `(a,b,c)` face and `1` to the
+    other three faces is unconstrained (no quadruple overlap) but not
+    a 2-coboundary: the four face constraints on a candidate
+    1-cochain successively eliminate to force `swap = 1`,
+    contradiction. Verified TRUE-able on paper (s711 attempt log);
+    the Lean case-bash is roughly twice the triangle witness and was
+    honestly deferred rather than rushed. -/
+theorem H2_cech_cornucopia_unconditional :
+    ∃ (G : ModuleDAG) (classify : ClassifierRestriction),
+      H2CechCornucopia G classify ∧
+      CechSet.H2Nontrivial G.imports G.modules (Equiv.Perm ProofKind) := by
   sorry
-  -- NOTE: s647 honesty correction — UNDISCHARGEABLE AS TYPED: the
-  -- conclusion is `Nonempty` of an opaque axiom-schema, which no build
-  -- can inhabit without a new axiom (s579 AVOID pattern). Retained as a
-  -- marker (referenced in session records); resolve by replacing the
-  -- axiom-schema with a definitional Prop, then restate or delete this.
-
-/-- **Paper §6 Proposition 6.2 — Ĥ¹ = Blocked obstructions.**
-    RESEARCH DIRECTION.
-
-    The first Čech cohomology of the proof-kind presheaf is the space
-    of obstructions-to-global-proofhood: non-trivial elements are
-    precisely the `.specified`-form theorems whose `*_unconditional`
-    companions carry `sorry`. Corresponds to Jaimungal's phenomenon B
-    (Blocked).
-
-    **Retirement path.** Full Tier 4 promotes this to a theorem over
-    Mathlib's Čech cochain complex functor applied to the
-    proof-kind presheaf, with Ĥ¹ stated at the set-level (not as an
-    abelian-category derived functor, since `ProofKind` is not a
-    group). Blocked on Mathlib's set-level Čech cohomology reaching
-    parity with the abelian version. The module-import JSON export
-    landed session 308 (see `scripts/export-module-import-graph.py`
-    → `.module-import-graph.json` → `intelligence.module_graph`). -/
-axiom H1_cech_blocked_axiom
-    (G : ModuleDAG) (classify : ClassifierRestriction) : Prop
-
-/-- **UNCONDITIONAL H1_cech_blocked_axiom — UNDISCHARGEABLE AS TYPED
-    (status corrected s647; was "OPEN").**
-
-    This s468 companion states `Nonempty (H1_cech_blocked_axiom G
-    classify)` for every DAG and every classifier. As with the H⁰
-    companion above, `H1_cech_blocked_axiom` is an opaque axiom-schema
-    with no definition, so the Čech set-cohomology build this docstring
-    used to promise (`PhysProof/CategoryTheory/CechSetCohomology.lean`,
-    ~1200 LOC) cannot inhabit it; discharge as typed would require a new
-    axiom (the s579 AVOID pattern). Retained as a marker (referenced in
-    session records); the real promotion path is to replace the
-    axiom-schema with a definitional `Prop`, then restate or delete this
-    companion. See `H0_global_sections_unconditional` for the full
-    rationale. -/
-theorem H1_cech_blocked_unconditional
-    (G : ModuleDAG) (classify : ClassifierRestriction) :
-    Nonempty (H1_cech_blocked_axiom G classify) := by
-  sorry
-  -- NOTE: s647 honesty correction — UNDISCHARGEABLE AS TYPED (opaque
-  -- axiom-schema head; see the NOTE on H0_global_sections_unconditional).
-
-/-- **Paper §6 Proposition 6.3 — Ĥ² = Cornucopia / incompatible gluings.**
-    RESEARCH DIRECTION.
-
-    The second Čech cohomology of the proof-kind presheaf carries the
-    Cornucopia obstructions — non-trivial elements are triples of
-    pairwise-compatible axiom-discharged capstones whose total gluing
-    is incompatible. The canonical concrete instance is the GUT
-    embedding choice (SU(5), Spin(10), Pati-Salam).
-
-    **Retirement path.** Full Tier 4 promotes this to a theorem;
-    same blockers as Proposition 6.2. -/
-axiom H2_cech_cornucopia_axiom
-    (G : ModuleDAG) (classify : ClassifierRestriction) : Prop
-
-/-- **UNCONDITIONAL H2_cech_cornucopia_axiom — UNDISCHARGEABLE AS TYPED
-    (status corrected s647; was "OPEN").**
-
-    This s468 companion states `Nonempty (H2_cech_cornucopia_axiom G
-    classify)` for every DAG and every classifier. As with the H⁰ and Ĥ¹
-    companions above, `H2_cech_cornucopia_axiom` is an opaque
-    axiom-schema with no definition, so neither the Čech set-cohomology
-    build nor the GUT-embedding-incompatibility witness construction
-    this docstring used to promise can inhabit it; discharge as typed
-    would require a new axiom (the s579 AVOID pattern). Retained as a
-    marker (referenced in session records); the real promotion path is
-    to replace the axiom-schema with a definitional `Prop`, then restate
-    or delete this companion. See `H0_global_sections_unconditional` for
-    the full rationale. -/
-theorem H2_cech_cornucopia_unconditional
-    (G : ModuleDAG) (classify : ClassifierRestriction) :
-    Nonempty (H2_cech_cornucopia_axiom G classify) := by
-  sorry
-  -- NOTE: s647 honesty correction — UNDISCHARGEABLE AS TYPED (opaque
-  -- axiom-schema head; see the NOTE on H0_global_sections_unconditional).
+  -- NOTE: s711 restatement against the definitional Prop (the old
+  -- `Nonempty (opaque schema)` form was undischargeable as typed,
+  -- s647). TRUE-able: build the hollow-tetrahedron ModuleDAG in
+  -- CechSetCohomology (TetrahedronWitness namespace, mirroring
+  -- TriangleWitness: 8 vertices, 12 edges, four reachability
+  -- characterizations, quadruple-intersection-empty lemma, 2-cocycle
+  -- sigma-on-one-face, coboundary elimination). Do NOT close via the
+  -- degenerate empty-DAG route — that instance is already honestly
+  -- recorded in H2_cech_cornucopia_satisfiable above.
 
 -- ─────────────────────────────────────────────────────────────────
 -- Paper §6 falsifiers — the correspondence's explicit
@@ -370,49 +440,62 @@ theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional
 -- ─────────────────────────────────────────────────────────────────
 
 /-- Collects the three §6 propositions and the two §6 falsifiers into
-    a single structure. Future full-Tier-4 work can instantiate this
-    structure with real proofs (or with sorry-carrying theorems
-    promoted from the axioms above).
+    a single structure.
 
     **Interpretation note.** This structure is a *typed record* of
     the paper's §6 claims. Inhabitants of this structure
     collectively commit to:
-    - stating what H⁰/Ĥ¹/Ĥ² are (the three propositions);
+    - stating what H⁰/Ĥ¹/Ĥ² are (the three propositions — since s711
+      definitional Props delegating to `CechSet`, no longer opaque
+      schemas);
     - stating when the correspondence fails (the two falsifiers);
-    all for a specific module DAG and classifier-restriction. Present
-    usage: no inhabitants; the type is available for future
-    instantiation. -/
+    all for a specific module DAG and classifier-restriction. Since
+    s711 the type is genuinely instantiable with content (see the
+    `triangleDAG` example below). -/
 structure SheafOfSorriesAgenda where
   /-- The module DAG the cohomology is over. -/
   graph : ModuleDAG
   /-- The classifier-restriction (per-module list of (decl, bucket)). -/
   classify : ClassifierRestriction
   /-- §6 Proposition 6.1: what H⁰ is. -/
-  H0_claim : Prop := H0_global_sections_axiom graph classify
+  H0_claim : Prop := H0GlobalSections graph classify
   /-- §6 Proposition 6.2: what Ĥ¹ is (and its link to Blocked). -/
-  H1_claim : Prop := H1_cech_blocked_axiom graph classify
+  H1_claim : Prop := H1CechBlocked graph classify
   /-- §6 Proposition 6.3: what Ĥ² is (and its link to Cornucopia). -/
-  H2_claim : Prop := H2_cech_cornucopia_axiom graph classify
+  H2_claim : Prop := H2CechCornucopia graph classify
 
-/-- Regression footer: the five claim-shapes are registered. -/
+-- The Agenda is now instantiable with real content: the
+-- hollow-triangle witness DAG together with a classifier whose
+-- `.specified` bucket realizes the Blocked correspondence, and whose
+-- default H1_claim is PROVED (it is the iff inside
+-- `H1_cech_blocked_unconditional`).
+example : SheafOfSorriesAgenda :=
+  { graph := triangleDAG
+  , classify := fun _ => [("blocked_exhibit", ProofKind.specified)] }
+
+/-- Regression footer: the five claim-shapes are registered — three
+    definitional Props (promoted s711) and the two
+    deliberately-unproved falsifier axioms. -/
 def registeredClaims : List String :=
-  [ "H0_global_sections_axiom"
-  , "H1_cech_blocked_axiom"
-  , "H2_cech_cornucopia_axiom"
+  [ "H0GlobalSections"
+  , "H1CechBlocked"
+  , "H2CechCornucopia"
   , "correspondence_falsifier_specified_to_H1"
   , "correspondence_falsifier_axiom_discharged_to_H2" ]
 
 example : registeredClaims.length = 5 := rfl
 
-/-- Regression footer: the five `*_unconditional` companions (session
-    468 witness-depth lift per s247 template; status corrected s647).
-    Each companion is an explicit `Nonempty (axiom-applied-to-args)`
-    existential alongside the `Prop`-valued axiom-schema — and, per the
-    s647 audit, each is UNDISCHARGEABLE AS TYPED (an opaque axiom-schema
-    has no inhabitants any build could construct), so the sorrys are
-    retained as honest markers rather than open work items. The
-    registration here keeps the companions visible to import-time
-    regression checks. -/
+/-- Regression footer: the five `*_unconditional` companions (s468
+    witness-depth lift; status corrected s647; three restated against
+    the definitional Props in s711). Post-promotion status:
+    `H0_global_sections_unconditional` PROVED (every compatible family
+    glues), `H1_cech_blocked_unconditional` PROVED (nondegenerate
+    hollow-triangle witness), `H2_cech_cornucopia_unconditional`
+    honest sorry (hollow-tetrahedron witness scoped, not built), and
+    the two falsifier companions retained UNTOUCHED as the s647
+    undischargeable markers — their axioms are deliberately unproved
+    and their sorrys are deliberately kept. The registration keeps all
+    five visible to import-time regression checks. -/
 def registeredUnconditionalCompanions : List String :=
   [ "H0_global_sections_unconditional"
   , "H1_cech_blocked_unconditional"
@@ -425,5 +508,10 @@ example : registeredUnconditionalCompanions.length = 5 := rfl
 example :
     registeredClaims.length = registeredUnconditionalCompanions.length :=
   rfl
+
+-- Inline regression: the promoted H⁰ companion applies to the
+-- witness DAGs.
+#check (H0_global_sections_unconditional triangleDAG fun _ => [])
+#check (H0_global_sections_unconditional emptyDAG fun _ => [])
 
 end PhysProof.Metatheory.SheafOfSorries
