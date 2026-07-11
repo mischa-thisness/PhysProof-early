@@ -87,12 +87,16 @@ radiative corrections and motivated the development of renormalization.
 
 ## Physics context
 
-The Lamb shift arises from two QED effects:
-1. **Electron self-energy:** the electron interacts with its own virtual photon
-   cloud, shifting the 2S level up by ~1010 MHz.
-2. **Vacuum polarization:** virtual electron-positron pairs screen the nuclear
-   charge, shifting the 2P level up by ~27 MHz.
-The net effect is a ~1058 MHz upward shift of 2S relative to 2P.
+The Lamb shift arises from two QED effects (s711 audit corrected the earlier
+decomposition, which had the numbers and the sign structure wrong):
+1. **Electron self-energy** (including the vertex / anomalous-magnetic-moment
+   piece): the electron interacts with its own virtual photon cloud, raising
+   the 2S level and contributing ~ +1085 MHz to the 2S-2P splitting.
+2. **Vacuum polarization (Uehling):** virtual e⁺e⁻ pairs polarize around the
+   nucleus; the S-state electron (nonzero |ψ(0)|²) penetrates the screening
+   cloud and sees the stronger, less-screened charge, so 2S is pulled DOWN by
+   ~27 MHz (negligible for 2P, whose wavefunction vanishes at the origin).
+Net: +1085 − 27 ≈ +1058 MHz, 2S above 2P.
 
 The measurement by Lundeen & Pipkin (1981) using separated oscillatory fields
 remains one of the most precise determinations. The QED prediction by Eides et al.
@@ -184,9 +188,9 @@ def lamb_shift_qed_prediction : Measurement where
 /-! ## Key results -/
 
 /-- The Lamb shift is positive: 2S_{1/2} lies ABOVE 2P_{1/2}. This is because
-    the electron self-energy correction (~1010 MHz upward for 2S) dominates
-    vacuum polarization (~27 MHz upward for 2P). The Dirac equation predicts
-    these levels are degenerate. -/
+    the electron self-energy correction (~ +1085 MHz on the splitting)
+    dominates vacuum polarization (~ −27 MHz, pulling 2S down via the Uehling
+    potential). The Dirac equation predicts these levels are degenerate. -/
 theorem lamb_shift_positive :
     (0 : ℝ) < (lamb_shift_2s_2p.value : ℝ) - lamb_shift_2s_2p.uncertainty := by
   simp [lamb_shift_2s_2p]; norm_num

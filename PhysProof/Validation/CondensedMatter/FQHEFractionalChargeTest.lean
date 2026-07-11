@@ -265,6 +265,26 @@ theorem depicciotto_1997_fqhe_quasiparticle_charge_third_value :
     (depicciotto_1997_fqhe_quasiparticle_charge_third.value : ℝ) = 33 / 100 := by
   simp [depicciotto_1997_fqhe_quasiparticle_charge_third]
 
+/-- **Falsifier (band form)** (s711 pass 27/28). Prices the dashboard's
+    stated falsifier in the kernel: the ν = 1/3 charge measurement is NOT
+    consistent with the COMPLEMENT of the Laughlin band [0.25, 0.40] — its
+    central value 0.33 lies in the band, so the 1σ interval cannot live in
+    the complement. Strictly stronger than the half-charge falsifier
+    (`Set.Ici (1/2) ⊆ [0.25, 0.40]ᶜ`). Honest scope: logically implied by
+    the landed consistency + interval nonemptiness — the content is pricing
+    the dashboard prose claim, not new physics. Flip test: a central value
+    drifting so the full 1σ interval leaves [0.25, 0.40] (e.g. 0.43 ± 0.02,
+    or a half-charge reading) flips it. -/
+theorem fqhe_outside_laughlin_band_falsified :
+    ¬ (depicciotto_1997_fqhe_quasiparticle_charge_third.consistentWith
+        ((Set.Icc (25/100 : ℝ) (40/100))ᶜ)) := by
+  intro h
+  have hval := depicciotto_1997_fqhe_quasiparticle_charge_third.value_mem_interval
+  have hin := h hval
+  simp [depicciotto_1997_fqhe_quasiparticle_charge_third, Set.mem_compl_iff,
+    Set.mem_Icc] at hin
+  norm_num at hin
+
 /-- Dolev central value equals 0.25 (= 25/100). -/
 theorem dolev_2008_fqhe_quasiparticle_charge_quarter_value :
     (dolev_2008_fqhe_quasiparticle_charge_quarter.value : ℝ) = 25 / 100 := by

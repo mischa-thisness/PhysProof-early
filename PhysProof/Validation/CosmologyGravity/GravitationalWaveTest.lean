@@ -391,7 +391,27 @@ theorem gravitySpeedTest_consistent :
 #check gravity_speed_equals_c
 #check energy_was_radiated
 #check gw150914_mass_positive
+/-- **GW150914 horizon-area increase survives the 1σ corners** (s711 pass
+    27/28, sibling of `gw250114_area_increase_1sigma`): even pushing both
+    initial masses UP by 1σ (41, 33) and the final mass DOWN by 1σ (58.5),
+    the Schwarzschild area proxy still increases: `41² + 33² = 2770 <
+    58.5² = 3422.25`. Scope caveats beyond the GW250114 sibling's: (1)
+    mass-squared is the SCHWARZSCHILD (non-spinning) area proxy `A ∝ M²`;
+    the true GW150914 remnant is Kerr with spin ~0.67, whose area is ≈0.87×
+    the Schwarzschild value at equal mass, so the proxy INFLATES the final
+    side — this lock does not by itself certify the Kerr-corrected 1σ area
+    increase (the genuine statistical test is Isi-Farr et al.'s ringdown
+    analysis); (2) the corner test treats the three mass posteriors as
+    independent boxes, ignoring their correlations. -/
+theorem gw150914_area_increase_1sigma :
+    ((gw150914_primary_initial_mass.value : ℝ) + gw150914_primary_initial_mass.uncertainty) ^ 2 +
+      ((gw150914_secondary_initial_mass.value : ℝ) + gw150914_secondary_initial_mass.uncertainty) ^ 2 <
+      ((gw150914_final_mass.value : ℝ) - gw150914_final_mass.uncertainty) ^ 2 := by
+  simp [gw150914_primary_initial_mass, gw150914_secondary_initial_mass, gw150914_final_mass]
+  norm_num
+
 #check gw250114_area_increase_1sigma
+#check gw150914_area_increase_1sigma
 #check GravitySpeedTest
 #check gravitySpeedTest_consistent
 

@@ -288,6 +288,28 @@ theorem alpha_s_5sigma_still_passes :
     (by simp [alpha_s_5sigma_high]; norm_num)
     (by simp [alpha_s_5sigma_high]; norm_num)
 
+/-- **Repair certificate for the disclosed α_s finding** (s711 pass 27/28;
+    see the NOTE above). Certifies the proposed tighter band [0.115, 0.121]
+    is (1) VIABLE — the real PDG 2024 world average `alpha_s_mz`
+    (0.1180 ± 0.0009, imported from AsymptoticFreedomTest) is consistent with
+    it — and (2) EFFECTIVE — it rejects the 5σ mutant that the canonical wide
+    band [0.10, 0.13] passes. The canonical band is NOT changed by this
+    theorem: this is a kernel witness for the previously prose-only repair
+    claim, scoped to this mutant. Breaks (correctly) if a future PDG revision
+    moves the pinned world average by more than ~0.002. -/
+theorem alpha_s_tighter_band_repair_certificate :
+    alpha_s_mz.consistentWith (Set.Icc (115/1000) (121/1000)) ∧
+    ¬ alpha_s_5sigma_high.consistentWith (Set.Icc (115/1000) (121/1000)) := by
+  constructor
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [alpha_s_mz]; norm_num)
+      (by simp [alpha_s_mz]; norm_num)
+  · intro h
+    have := (Measurement.consistentWith_Icc_iff alpha_s_5sigma_high
+      (115/1000) (121/1000)).mp h
+    simp [alpha_s_5sigma_high] at this
+    linarith [this.2]
+
 -- NOTE: This is a genuine finding! The alpha_s bound [0.10, 0.13] is too
 -- wide to detect a 5-sigma shift. A tighter bound like [0.115, 0.121]
 -- would correctly reject this mutant. This demonstrates mutation testing
