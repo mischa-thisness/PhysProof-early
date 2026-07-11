@@ -436,6 +436,22 @@ NUMERIC-INTERVAL + DOC-CONTRADICTION checks), `trust-factor.py`
 
 - (waves 2-3 land here)
 
+## Part-2 literature (WebSearch-verified)
+
+- Kotecký & Preiss, *Cluster expansion for abstract polymer models*, Comm.
+  Math. Phys. **103** (1986) 491–498, DOI
+  [10.1007/BF01211762](https://doi.org/10.1007/BF01211762) — the wave-2
+  uv_stability brick's source (verified via WebSearch this session).
+- Berry & Keating, *H = xp and the Riemann zeros*, in *Supersymmetry and
+  Trace Formulae* (NATO ASI, 1999); the wave-1 brick instantiates only the
+  zeros→eigenvalues direction — the in-repo docstring's "iff" overclaim is
+  corrected as part of the brick.
+- Streater & Wightman, *PCT, Spin and Statistics, and All That*, Thm 4-3 —
+  the CPT window conjunct's classical source (cpt reduction).
+- Osterwalder & Schrader, *Axioms for Euclidean Green's functions*, Comm.
+  Math. Phys. **31** (1973) 83–112 — the Schwinger two-point decay brick's
+  frame (Wightman→OS road).
+
 ## Part-2 carry-forward
 
 1. prop-2026-07-11-001 (in-house-referent release-audit path) awaits
