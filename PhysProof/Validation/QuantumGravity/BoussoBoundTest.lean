@@ -335,6 +335,28 @@ theorem bousso_saturation_margin_at_least_17 :
              universe_entropy_egan_lineweaver_log10]
   norm_num
 
+/-- **Exact log₁₀ saturation margin** (s711 pass 27, exact-identity). The
+    difference of the two Bousso Measurement literals is exactly
+    `122.41 − 104.49 = 17.92`, certifying the module prose ("Concrete witness:
+    122.41 - 104.49 = 17.92") and pinning the log₁₀ exponent behind the
+    dashboard's saturation-fraction gloss `~1.2×10⁻¹⁸` (the base-10
+    exponentiation `10^{-17.92} ≈ 1.2×10⁻¹⁸` is a prose gloss, NOT
+    kernel-checked — the file's encoding deliberately stays in log₁₀
+    rationals). Strictly stronger than `bousso_saturation_margin_at_least_17`,
+    which stays in place as the coarse channel. Honest scope: an exact
+    identity linking two Measurement literals — bookkeeping-grade wiring, not
+    a physics derivation. -/
+theorem bousso_saturation_margin_log10_exact :
+    (cosmic_horizon_bousso_bound_log10.value : ℝ) -
+      (universe_entropy_egan_lineweaver_log10.value : ℝ) = 1792 / 100 := by
+  simp only [cosmic_horizon_bousso_bound_log10,
+             universe_entropy_egan_lineweaver_log10]
+  norm_num
+
+example : (cosmic_horizon_bousso_bound_log10.value : ℝ) -
+    (universe_entropy_egan_lineweaver_log10.value : ℝ) ≥ 17 := by
+  rw [bousso_saturation_margin_log10_exact]; norm_num
+
 /-- **SMBHs dominate universe entropy.** The measurement 0.993 is
     strictly greater than 0.99 (the "~99%" claim in the Egan-
     Lineweaver abstract). This is the falsifiability check: if

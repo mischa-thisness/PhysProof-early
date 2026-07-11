@@ -406,6 +406,89 @@ theorem mm_hi_bands_disjoint_5_7 :
   rintro f ⟨h5_lo, _⟩ ⟨_, h7_hi⟩
   linarith
 
+/-! ## Cross-file band disjointness: the published d=2, d=4 bands vs high-d
+    (s711 pass 27, honest-negation)
+
+    `MyrheimMeyerTest.lean` publishes the d=2 band `[0.2, 0.3]` and d=4 band
+    `[0.01, 0.025]`; this file publishes d=5/6/7. The seven theorems below
+    complete all `C(5,2) = 10` pairwise disjointness facts (three already
+    proved above), so a single measured `f_obs` lies in at most one of the
+    five PUBLISHED bands. -/
+
+/-- d=2 band [1/5, 3/10] vs d=4 band [1/100, 1/40] are disjoint. -/
+theorem mm_bands_disjoint_2_4 :
+    Disjoint (Set.Icc (1/5 : ℝ) (3/10)) (Set.Icc (1/100 : ℝ) (1/40)) := by
+  rw [Set.disjoint_left]
+  rintro f ⟨h2_lo, _⟩ ⟨_, h4_hi⟩
+  linarith
+
+/-- d=4 band [1/100, 1/40] vs d=5 band [1/250, 1/200] are disjoint. -/
+theorem mm_bands_disjoint_4_5 :
+    Disjoint (Set.Icc (1/100 : ℝ) (1/40)) (Set.Icc (1/250 : ℝ) (1/200)) := by
+  rw [Set.disjoint_left]
+  rintro f ⟨h4_lo, _⟩ ⟨_, h5_hi⟩
+  linarith
+
+/-- d=2 band vs d=5 band are disjoint. -/
+theorem mm_bands_disjoint_2_5 :
+    Disjoint (Set.Icc (1/5 : ℝ) (3/10)) (Set.Icc (1/250 : ℝ) (1/200)) := by
+  rw [Set.disjoint_left]
+  rintro f ⟨h2_lo, _⟩ ⟨_, h5_hi⟩
+  linarith
+
+/-- d=2 band vs d=6 band are disjoint. -/
+theorem mm_bands_disjoint_2_6 :
+    Disjoint (Set.Icc (1/5 : ℝ) (3/10)) (Set.Icc (1/1000 : ℝ) (1/800)) := by
+  rw [Set.disjoint_left]
+  rintro f ⟨h2_lo, _⟩ ⟨_, h6_hi⟩
+  linarith
+
+/-- d=2 band vs d=7 band are disjoint. -/
+theorem mm_bands_disjoint_2_7 :
+    Disjoint (Set.Icc (1/5 : ℝ) (3/10)) (Set.Icc (1/4000 : ℝ) (1/3000)) := by
+  rw [Set.disjoint_left]
+  rintro f ⟨h2_lo, _⟩ ⟨_, h7_hi⟩
+  linarith
+
+/-- d=4 band vs d=6 band are disjoint. -/
+theorem mm_bands_disjoint_4_6 :
+    Disjoint (Set.Icc (1/100 : ℝ) (1/40)) (Set.Icc (1/1000 : ℝ) (1/800)) := by
+  rw [Set.disjoint_left]
+  rintro f ⟨h4_lo, _⟩ ⟨_, h6_hi⟩
+  linarith
+
+/-- d=4 band vs d=7 band are disjoint. -/
+theorem mm_bands_disjoint_4_7 :
+    Disjoint (Set.Icc (1/100 : ℝ) (1/40)) (Set.Icc (1/4000 : ℝ) (1/3000)) := by
+  rw [Set.disjoint_left]
+  rintro f ⟨h4_lo, _⟩ ⟨_, h7_hi⟩
+  linarith
+
+/-- **The five published Myrheim-Meyer bands are mutually exclusive**
+    (s711 pass 27 omnibus — additive; the landed high-d bundle is untouched).
+    All `C(5,2) = 10` pairwise disjointness facts for the published bands
+    `d ∈ {2, 4, 5, 6, 7}`: a single measured `f_obs` lies in at most one of
+    the five PUBLISHED bands. Scope note: `f(3) = 3!·1!/(4·4!) = 1/16 =
+    0.0625` is not published as a band and lies in the gap between the d=4
+    and d=2 bands, so disjointness does not adjudicate observations falling
+    outside every band. All statements are over the exact committed `Icc`
+    literals; no band widened, no literal changed. -/
+theorem mm_published_bands_mutually_exclusive_2_4_5_6_7 :
+    Disjoint (Set.Icc (1/5 : ℝ) (3/10)) (Set.Icc (1/100 : ℝ) (1/40)) ∧
+    Disjoint (Set.Icc (1/5 : ℝ) (3/10)) (Set.Icc (1/250 : ℝ) (1/200)) ∧
+    Disjoint (Set.Icc (1/5 : ℝ) (3/10)) (Set.Icc (1/1000 : ℝ) (1/800)) ∧
+    Disjoint (Set.Icc (1/5 : ℝ) (3/10)) (Set.Icc (1/4000 : ℝ) (1/3000)) ∧
+    Disjoint (Set.Icc (1/100 : ℝ) (1/40)) (Set.Icc (1/250 : ℝ) (1/200)) ∧
+    Disjoint (Set.Icc (1/100 : ℝ) (1/40)) (Set.Icc (1/1000 : ℝ) (1/800)) ∧
+    Disjoint (Set.Icc (1/100 : ℝ) (1/40)) (Set.Icc (1/4000 : ℝ) (1/3000)) ∧
+    Disjoint (Set.Icc (1/250 : ℝ) (1/200)) (Set.Icc (1/1000 : ℝ) (1/800)) ∧
+    Disjoint (Set.Icc (1/250 : ℝ) (1/200)) (Set.Icc (1/4000 : ℝ) (1/3000)) ∧
+    Disjoint (Set.Icc (1/1000 : ℝ) (1/800)) (Set.Icc (1/4000 : ℝ) (1/3000)) :=
+  ⟨mm_bands_disjoint_2_4, mm_bands_disjoint_2_5, mm_bands_disjoint_2_6,
+   mm_bands_disjoint_2_7, mm_bands_disjoint_4_5, mm_bands_disjoint_4_6,
+   mm_bands_disjoint_4_7, mm_hi_bands_disjoint_5_6, mm_hi_bands_disjoint_5_7,
+   mm_hi_bands_disjoint_6_7⟩
+
 /-! ## General falsifier: f(d) > f(5) rules out any d ≥ 5
 
     A physical observer who measures f_obs exceeding the d=5 ceiling
@@ -472,6 +555,14 @@ theorem mm_hi_obs_not_both_6_7
 #check mm_hi_ratio_monotone_5_6
 #check mm_hi_ratio_monotone_6_7
 #check mm_hi_ratio_monotone_5_7
+#check mm_bands_disjoint_2_4
+#check mm_bands_disjoint_4_5
+#check mm_bands_disjoint_2_5
+#check mm_bands_disjoint_2_6
+#check mm_bands_disjoint_2_7
+#check mm_bands_disjoint_4_6
+#check mm_bands_disjoint_4_7
+#check mm_published_bands_mutually_exclusive_2_4_5_6_7
 #check MMRatioDim5Test
 #check MMRatioDim6Test
 #check MMRatioDim7Test

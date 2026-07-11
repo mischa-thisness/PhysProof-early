@@ -292,6 +292,63 @@ theorem bmvDetectabilityTest_consistent :
   · norm_num [bmv_accumulated_entangling_phase]
   · norm_num [bmv_accumulated_entangling_phase]
 
+/-- Phantom type for the BMV test-mass design parameter (s711 pass 27,
+    missing-instance). PROPOSAL: certifies DESIGN-PARAMETER band membership
+    per the committed `@experiment` `theory_bound` — NOT an observation (the
+    experiment has not been performed). -/
+inductive BMVTestMassTest : Type
+
+/-- The BMV proposal's test mass (1, in 10⁻¹⁴ kg) lies in the design band
+    [0, 100]. Flip note: the upper edge has teeth — a design drift past
+    100×10⁻¹⁴ kg breaks it. -/
+noncomputable instance : TestablePrediction BMVTestMassTest where
+  theoreticalBound := Set.Icc (0 : ℝ) 100
+  measurement := bmv_test_mass
+
+/-- Consistency: the design mass 1 ± 0 ∈ [0, 100]. -/
+theorem bmvTestMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := BMVTestMassTest) := by
+  change bmv_test_mass.consistentWith (Set.Icc 0 100)
+  apply Measurement.consistentWith_Icc
+  · norm_num [bmv_test_mass]
+  · norm_num [bmv_test_mass]
+
+/-- Phantom type for the BMV superposition-separation design parameter
+    (s711 pass 27, missing-instance). PROPOSAL flag as above. -/
+inductive BMVSeparationTest : Type
+
+/-- The BMV proposal's superposition separation (250 μm) lies in the design
+    band [10, 1000] μm. -/
+noncomputable instance : TestablePrediction BMVSeparationTest where
+  theoreticalBound := Set.Icc (10 : ℝ) 1000
+  measurement := bmv_superposition_separation
+
+/-- Consistency: the design separation 250 ± 0 ∈ [10, 1000]. -/
+theorem bmvSeparationTest_consistent :
+    TestablePrediction.isConsistent (alpha := BMVSeparationTest) := by
+  change bmv_superposition_separation.consistentWith (Set.Icc 10 1000)
+  apply Measurement.consistentWith_Icc
+  · norm_num [bmv_superposition_separation]
+  · norm_num [bmv_superposition_separation]
+
+/-- Phantom type for the BMV required-coherence-time design parameter
+    (s711 pass 27, missing-instance). PROPOSAL flag as above. -/
+inductive BMVCoherenceTimeTest : Type
+
+/-- The BMV proposal's required coherence time (2 s) lies in the design band
+    [0, 10] s. -/
+noncomputable instance : TestablePrediction BMVCoherenceTimeTest where
+  theoreticalBound := Set.Icc (0 : ℝ) 10
+  measurement := bmv_required_coherence_time
+
+/-- Consistency: the design coherence time 2 ± 0 ∈ [0, 10]. -/
+theorem bmvCoherenceTimeTest_consistent :
+    TestablePrediction.isConsistent (alpha := BMVCoherenceTimeTest) := by
+  change bmv_required_coherence_time.consistentWith (Set.Icc 0 10)
+  apply Measurement.consistentWith_Icc
+  · norm_num [bmv_required_coherence_time]
+  · norm_num [bmv_required_coherence_time]
+
 /-! ## The contested-witness honesty core (encoded in the types) -/
 
 /-- **The contestation, stated as a theorem (2025).** The *naive* reading of
@@ -440,6 +497,9 @@ theorem bmv_falsifier_no_entanglement (T : Prop) (measuredPhase : ℝ)
 #check bmv_parameters_nonneg
 #check BMVDetectabilityTest
 #check bmvDetectabilityTest_consistent
+#check bmvTestMassTest_consistent
+#check bmvSeparationTest_consistent
+#check bmvCoherenceTimeTest_consistent
 #check naive_gie_witness_refuted_by_semiclassical
 #check bmv_witness_requires_locc
 #check bmv_falsifier_no_entanglement
@@ -454,6 +514,9 @@ assert_no_sorry bmvNewtonianPhase_derived_eq
 assert_no_sorry bmv_phase_derived_in_detectable_band
 assert_no_sorry bmv_phase_derived_matches_order
 assert_no_sorry bmvDetectabilityTest_consistent
+assert_no_sorry bmvTestMassTest_consistent
+assert_no_sorry bmvSeparationTest_consistent
+assert_no_sorry bmvCoherenceTimeTest_consistent
 assert_no_sorry naive_gie_witness_refuted_by_semiclassical
 assert_no_sorry bmv_witness_requires_locc
 assert_no_sorry bmv_falsifier_no_entanglement

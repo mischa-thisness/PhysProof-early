@@ -52,6 +52,7 @@ breaks: The split-beam-and-fringe image captures topology-over-local-force but l
   lab: "Hitachi electron holography (superconductor-shielded toroidal magnet, 5 K)"
 -/
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Physics.CondensedMatter.JosephsonRelation
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -136,10 +137,51 @@ theorem aharonov_bohm_no_effect_falsified :
   simp [aharonov_bohm_phase_ratio] at this
   norm_num at this
 
+/-! ## The one-fluxon AB phase is exactly π (s711 pass 27, exact-identity)
+
+The AB phase formula `Δφ = eΦ/ℏ` is the MODELING INPUT here (the holonomy
+`∮A·dl` is not derived in this file); the `π` is DERIVED from that input plus
+the winding-derived `h/2e` Cooper-pair fluxon (the `flux_quantized` /
+`flux_quantum_cooper_pair` chain in `JosephsonRelation.lean`). The electron
+charge `e` in the prefactor vs the pair charge `2e` in the fluxon is exactly
+why the answer is `π`, not `2π` — and `n` fluxons give the 0-or-π Tonomura
+dichotomy by parity. -/
+
+/-- **One superconducting fluxon shifts the AB phase by exactly π.**
+    `(e/ℏ) · Φ₀(2e) = (e/ℏ) · (2πℏ/2e) = π`. -/
+theorem ab_phase_one_fluxon (e ℏ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    (e / ℏ) * fluxQuantumNatural (2 * e) ℏ = Real.pi := by
+  rw [fluxQuantumNatural]
+  field_simp
+
+/-- `n` fluxons give AB phase `n·π`. -/
+theorem ab_phase_n_fluxons (n : ℤ) (e ℏ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    (e / ℏ) * ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ) = (n : ℝ) * Real.pi := by
+  rw [fluxQuantumNatural]
+  field_simp
+
+/-- **Even fluxon number ⇒ AB phase ≡ 0 (mod 2π):** the Tonomura "in-phase"
+    branch. Witness: `n = 2k` gives `n·π = k·(2π)`. -/
+theorem ab_phase_even_fluxons_trivial (n : ℤ) (hn : Even n) :
+    ∃ k : ℤ, (n : ℝ) * Real.pi = (k : ℝ) * (2 * Real.pi) := by
+  obtain ⟨k, hk⟩ := hn
+  exact ⟨k, by rw [hk]; push_cast; ring1⟩
+
+/-- **Odd fluxon number ⇒ AB phase ≡ π (mod 2π):** the Tonomura
+    "anti-phase" branch. Witness: `n = 2k+1` gives `n·π = k·(2π) + π`. -/
+theorem ab_phase_odd_fluxons_pi (n : ℤ) (hn : Odd n) :
+    ∃ k : ℤ, (n : ℝ) * Real.pi = (k : ℝ) * (2 * Real.pi) + Real.pi := by
+  obtain ⟨k, hk⟩ := hn
+  exact ⟨k, by rw [hk]; push_cast; ring1⟩
+
 #check aharonov_bohm_phase_ratio
 #check aharonov_bohm_phase_ratio_value
 #check AharonovBohmTest
 #check aharonovBohmTest_consistent
 #check aharonov_bohm_no_effect_falsified
+#check ab_phase_one_fluxon
+#check ab_phase_n_fluxons
+#check ab_phase_even_fluxons_trivial
+#check ab_phase_odd_fluxons_pi
 
 end PhysProof

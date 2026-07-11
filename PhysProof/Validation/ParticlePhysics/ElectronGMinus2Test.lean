@@ -391,8 +391,39 @@ theorem schwinger_term_matches_measured :
   rw [hval]
   constructor <;> linarith [h.1, h.2]
 
+/-- **The one-loop term OVERSHOOTS the measurement — an honest-negation lock**
+    (s711 pass 27). At the encoded CODATA-2022 `α`, Schwinger's `α/(2π)`
+    strictly exceeds the measured `a_e` — by more than `10⁷` measurement
+    sigmas (`1.4×10⁷σ` fails, so `10⁷` is the honest round exponent) — and the
+    kernel brackets the residual: `α/(2π) − a_e^{meas} ∈ (1.748, 1.848)×10⁻⁶`,
+    a strictly negative net correction beyond one loop. This certifies that
+    the **net higher-order (beyond one-loop) contribution is negative** (the
+    interval brackets the known `−1.772×10⁻⁶` two-loop term plus the
+    `+1.5×10⁻⁸` three-loop term); it does NOT claim the two-loop coefficient
+    alone. One-loop alone also sits outside the file's QED window
+    `[0.001159, 0.001160]`. Scope: all statements at the encoded CODATA-2022
+    `α` (pass-22 idiom). -/
+theorem schwinger_one_loop_overshoots :
+    (electron_ae_measured.value : ℝ) < alphaCODATA2022 / (2 * Real.pi) ∧
+    (electron_ae_measured.value : ℝ) + 10 ^ 7 * electron_ae_measured.uncertainty
+        < alphaCODATA2022 / (2 * Real.pi) ∧
+    (174781941 / 10 ^ 14 : ℝ)
+        < alphaCODATA2022 / (2 * Real.pi) - electron_ae_measured.value ∧
+    alphaCODATA2022 / (2 * Real.pi) - (electron_ae_measured.value : ℝ)
+        < 184781941 / 10 ^ 14 := by
+  have h := schwinger_term_in_band
+  have hval : (electron_ae_measured.value : ℝ) = 115965218059 / 100000000000000 := by
+    simp [electron_ae_measured]
+  have hunc : (electron_ae_measured.uncertainty : ℝ) = 13 / 100000000000000 := by
+    simp [electron_ae_measured]
+  refine ⟨by rw [hval]; linarith [h.1], ?_,
+    by rw [hval]; linarith [h.1], by rw [hval]; linarith [h.2]⟩
+  rw [hval, hunc]
+  linarith [h.1]
+
 #check alphaCODATA2022
 #check schwinger_term_in_band
 #check schwinger_term_matches_measured
+#check schwinger_one_loop_overshoots
 
 end PhysProof

@@ -467,16 +467,22 @@ theorem sgr_a_over_m87_ratio_in_coincidence_band :
     ### The chain
 
     1. **Kerr theoretical coefficient** (`kerr_shadow_diameter_coefficient`):
-       the dimensionless Schwarzschild shadow *diameter* coefficient
-       is `2√27 ≈ 5.196` (Bardeen 1973, Synge 1966). The 1σ lower edge
-       (literature precision) is `5.196 − 0.005 = 5.191`.
+       the dimensionless Schwarzschild shadow *radius* coefficient
+       is `√27 ≈ 5.196` (Bardeen 1973, Synge 1966); the diameter
+       coefficient is `2√27 ≈ 10.392` (the def's "diameter" name is
+       legacy — see the scope note on
+       `kerr_shadow_coefficient_in_measured_sigma_band` and the s709
+       lock `kerr_diameter_coefficient_not_in_radius_band`). The 1σ
+       lower edge (literature precision) is `5.196 − 0.005 = 5.191`.
 
     2. **EHT 2019 M87* measurement** (`eht_m87_2019_ring_diameter_uas`):
        angular ring diameter `42 ± 3 μas`. The 1σ upper edge is `45 μas`.
 
-    3. **Bardeen ratio**: divide the angular diameter by the Kerr
-       coefficient. The resulting ratio is the implied `GM/(c²·D)` in
-       μas — a measurement-derived physical-scale predictor.
+    3. **Bardeen ratio**: divide the angular diameter by the radius
+       coefficient `√27`. The resulting ratio is the implied `2·GM/(c²·D)`
+       in μas (dividing instead by the diameter coefficient `2√27` would
+       give `GM/(c²·D)` itself, ≈ 4 μas for M87*) — a measurement-derived
+       physical-scale predictor.
 
     4. **Composition**: the M87* 1σ upper edge is bounded above by
        9 μas per Kerr-coefficient unit, since `45 ≤ 9 · 5.191 = 46.719`.
@@ -488,7 +494,7 @@ theorem sgr_a_over_m87_ratio_in_coincidence_band :
     compares the two EHT measurements to each other in the rationals. This
     theorem composes one EHT measurement *with the Kerr theoretical
     coefficient*, threading the chain
-    `EHT measurement → Kerr coefficient → implied GM/(c²·D) ratio`.
+    `EHT measurement → Kerr coefficient → implied 2·GM/(c²·D) ratio`.
     The Schwarzschild theory side (Bardeen 1973) enters the inequality
     explicitly via `kerr_shadow_diameter_coefficient_value`, not as a
     docstring footnote.

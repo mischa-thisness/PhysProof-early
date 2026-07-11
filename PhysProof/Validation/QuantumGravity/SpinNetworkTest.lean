@@ -7,7 +7,7 @@ difficulty: easy
 blocks:
 blockedBy: spin_network, testable_prediction
 desc: Numeric self-measurements exposing the minimal-spin content of session 254's `areaSpectrum_discrete` theorem and the Barbero-Immirzi parameter from black-hole entropy matching.
-relevance: Session 254 proved `areaSpectrum_discrete` — the Loop Quantum Gravity prediction that every nonzero area eigenvalue on a spin-network state lies above the area gap `A_gap = 8π γ ℓ_P² √(3/4)` from the minimum-spin-1/2 edge. This file publishes the discrete integer content of that proof (minimum nonzero SpinLabel = 1, its Casimir eigenvalue = 3/4) plus the Barbero-Immirzi value from Meissner's black-hole entropy matching (γ = ln 2 / (π√3) ≈ 0.2375). Domain: quantum_gravity, continuing session 262's coverage expansion.
+relevance: Session 254 proved `areaSpectrum_discrete` — the Loop Quantum Gravity prediction that every nonzero area eigenvalue on a spin-network state lies above the area gap `A_gap = 8π γ ℓ_P² √(3/4)` from the minimum-spin-1/2 edge. This file publishes the discrete integer content of that proof (minimum nonzero SpinLabel = 1, its Casimir eigenvalue = 3/4) plus the Barbero-Immirzi value from Meissner's black-hole entropy matching — γ_M ≈ 0.23753 (Meissner 2004): the root of the horizon puncture-counting condition 1 = Σ_k 2·exp(−2πγ√(k(k+2))/2) [root verified 0.23753295796592]; supersedes the ABCK 1998 closed form ln 2/(π√3) ≈ 0.1274, whose state counting Domagala-Lewandowski 2004 showed to be incorrect. Domain: quantum_gravity, continuing session 262's coverage expansion.
 diffRationale: Three Measurement structures + three consistency theorems + three TestablePrediction instances. All values derive either from exact integer formulas in `Foundations/Pregeometry/SpinNetwork.lean` or published LQG literature. No new axiom dependencies beyond the kernel.
 ref: Rovelli & Smolin (1995), Ashtekar & Lewandowski (1997), Meissner (2004), session 254 journal
 url: https://arxiv.org/abs/gr-qc/0407052
@@ -53,7 +53,7 @@ contagion: 0
   uncertainty: 0.001
   unit: "dimensionless"
   theory_bound: "[0.2, 0.3]"
-  theory_bound_name: "γ = ln 2 / (π√3) ≈ 0.2375 from BH entropy matching"
+  theory_bound_name: "γ_M ≈ 0.23753 (Meissner 2004 puncture-counting root; supersedes ABCK ln2/(π√3) ≈ 0.1274) from BH entropy matching"
   pass: true
   reference: "Meissner, Class. Quantum Grav. 21, 5245 (2004); Domagala-Lewandowski (2004)"
   doi: "10.1088/0264-9381/21/22/015"
@@ -113,7 +113,9 @@ Session 254 proved `area_gap ≤ areaEigenvalue γ edges` for any
 non-empty edge list, establishing the area gap as a true infimum over
 nonzero states. The Barbero-Immirzi parameter γ is a free constant of
 the LQG quantization; matching the Bekenstein-Hawking entropy S = A/4
-fixes γ = ln 2 / (π√3) ≈ 0.2375 (Meissner 2004; Domagala-Lewandowski
+fixes γ_M ≈ 0.23753 — the root of Meissner's (2004) horizon puncture-counting
+condition, superseding the ABCK 1998 closed form ln 2/(π√3) ≈ 0.1274
+(Domagala-Lewandowski
 2004). This file exposes the three kernel-verifiable integer/rational
 inputs to the area gap formula as benchmark entries.
 
@@ -150,7 +152,9 @@ definitions in `Foundations/Pregeometry/SpinNetwork.lean`, matched by
 reflection theorems against the formal `spinDim` and `casimirEigenvalue`
 definitions. The Barbero-Immirzi parameter γ is taken from Meissner
 (2004) at 0.2375 ± 0.001, reflecting the 4-digit precision of the
-transcendental expression ln 2 / (π√3). All three measurements pair
+Meissner puncture-counting root γ_M ≈ 0.23753 (which supersedes the ABCK
+1998 closed form ln 2/(π√3) ≈ 0.1274, shown incorrect by
+Domagala-Lewandowski 2004). All three measurements pair
 with a TestablePrediction consistency bound — the measurement interval
 lies within the theoretical bound, the Popper-style consistency proof
 is a `norm_num` closure. Domain: quantum_gravity, continuing session
@@ -175,7 +179,7 @@ PAPER: Meissner, "Black-hole entropy in loop quantum gravity", Class. Quantum Gr
   url: https://arxiv.org/abs/gr-qc/0407052
   doi: 10.1088/0264-9381/21/22/015
   cited_by: 320
-  "Fixes the Barbero-Immirzi parameter γ = ln 2 / (π √3) ≈ 0.2375 by matching the Bekenstein-Hawking entropy for Schwarzschild black holes."
+  "Fixes the Barbero-Immirzi parameter γ_M ≈ 0.23753 — the root of the horizon puncture-counting condition — by matching the Bekenstein-Hawking entropy for Schwarzschild black holes (supersedes the ABCK 1998 closed form ln 2/(π√3) ≈ 0.1274, whose state counting Domagala-Lewandowski 2004 showed incorrect)."
 
 PAPER: Domagala & Lewandowski, "Black-hole entropy from quantum geometry", Class. Quantum Grav. 21, 5233 (2004)
   url: https://arxiv.org/abs/gr-qc/0407051
@@ -229,7 +233,10 @@ def lqg_spin_half_casimir : Measurement where
   dimension := Dimension.dimensionless
 
 /-- The Barbero-Immirzi parameter γ from Meissner's (2004) black-hole
-    entropy matching: γ = ln 2 / (π √3) ≈ 0.2375. The uncertainty
+    entropy matching: γ_M ≈ 0.23753, the root of the puncture-counting
+    condition 1 = Σ_k 2·exp(−2πγ√(k(k+2))/2) (supersedes the ABCK 1998
+    closed form ln 2/(π√3) ≈ 0.1274, shown incorrect by
+    Domagala-Lewandowski 2004). The uncertainty
     ±0.001 reflects the 4-digit decimal precision of the transcendental
     expression (the true value is irrational). -/
 def lqg_barbero_immirzi_parameter : Measurement where

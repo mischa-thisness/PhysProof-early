@@ -360,6 +360,23 @@ theorem bd_chain_example_value_matches_measurement :
     bd_2d_chain_action.value = (6 : ℚ) := by
   simp [bd_2d_chain_action]
 
+/-- **Cross-node product lock (pair-count × C₀)** (s711 pass 27,
+    exact-identity). The 2-chain action literal (6) and the C₀ literal (2)
+    are not independent: `S_BD = |{(x,x),(x,y),(y,y)}| · C₀ = 3 · 2`, where 3
+    is the number of causally-related ORDERED pairs of the 2-element chain
+    under the kernel's non-strict `x ≤ y` sum — reflexive pairs included (an
+    earlier kernel docstring miscounted exactly these; see the session-254
+    note in `BenincasaDowkerAction.lean`). Honest scope: the 3 here is a
+    docstring-grounded literal, not a kernel object — the generic identity
+    `benincasaDowkerAction = (pair count) · C₀` on empty-interval chains is
+    unproved L-tier Foundations work not claimed by this lock. Both sides are
+    independently kernel-pinned via `bd_2d_coeff_c0_matches` and the chain
+    consistency theorems; this closes the third (direct) side of the
+    triangle. -/
+theorem bd_2d_chain_action_eq_three_c0 :
+    bd_2d_chain_action.value = 3 * bd_2d_coeff_c0.value := by
+  norm_num [bd_2d_chain_action, bd_2d_coeff_c0]
+
 #check bd_2d_coeff_c0
 #check bd_2d_coeff_c1
 #check bd_2d_coeff_c2
@@ -380,5 +397,6 @@ theorem bd_chain_example_value_matches_measurement :
 #check bd2DCoeffC2Test_consistent
 #check bd2DChainActionTest_consistent
 #check bd_chain_example_value_matches_measurement
+#check bd_2d_chain_action_eq_three_c0
 
 end PhysProof

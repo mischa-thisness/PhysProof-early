@@ -108,7 +108,7 @@ PAPER: Meissner, "Black-hole entropy in loop quantum gravity", Class. Quantum Gr
   url: https://arxiv.org/abs/gr-qc/0407052
   doi: 10.1088/0264-9381/21/22/015
   cited_by: 320
-  "Fixes γ = ln 2 / (π √3) ≈ 0.2375 by Bekenstein-Hawking entropy matching. The γ value that produces the LQC ρ_c ≈ 0.41 ρ_Planck numeric."
+  "Fixes γ_M ≈ 0.23753 — the root of the horizon puncture-counting condition (supersedes the ABCK 1998 closed form ln 2/(π√3) ≈ 0.1274, shown incorrect by Domagala-Lewandowski 2004) — by Bekenstein-Hawking entropy matching. The γ value that produces the LQC ρ_c ≈ 0.41 ρ_Planck numeric."
 -/
 
 /- @experiment
@@ -183,9 +183,12 @@ def lqc_critical_density_ratio : Measurement where
   dimension := Dimension.dimensionless
 
 /-- The LQG minimum-area gap as a dimensionless ratio of `ℓ_P²`:
-    `Δ / ℓ_P² = 4√3 π γ ≈ 5.17` with `γ = ln 2 / (π √3) ≈ 0.2375`.
+    `Δ / ℓ_P² = 4√3 π γ ≈ 5.17` with `γ = γ_M ≈ 0.23753` (Meissner 2004,
+    the root of the horizon puncture-counting condition; supersedes the
+    ABCK 1998 closed form `ln 2/(π√3) ≈ 0.1274`, whose state counting
+    Domagala-Lewandowski 2004 showed to be incorrect).
     Computed via `4 · 1.732 · π · 0.2375 ≈ 5.168`. Uncertainty
-    `±0.02` reflects 3-digit precision of the transcendental expression. -/
+    `±0.02` reflects 3-digit precision of the transcendental root. -/
 def lqc_area_gap_over_planck_squared : Measurement where
   experimentName := "LQG minimum-area gap Δ / ℓ_P² (4√3 π γ)"
   source := "Ashtekar & Lewandowski, Class. Quantum Grav. 21, R53 (2004); Meissner (2004)"

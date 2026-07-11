@@ -351,6 +351,55 @@ theorem ckmUnitarityTest_consistent :
   · simp [ckm_row1_sum_sq]; norm_num
   · simp [ckm_row1_sum_sq]; norm_num
 
+/-- Phantom type for the Jarlskog CP-violation test (s711 pass 27, missing-instance). -/
+inductive JarlskogCPTest : Type
+
+/-- The Jarlskog invariant as a testable prediction: the node's committed
+    `@experiment` band `(0, 0.0001)` verbatim. Full-1σ-interval consistency of
+    `J = (3.08 ± 0.15)×10⁻⁵` with the CP-violation-measure band — strengthens
+    `jarlskog_positive`/`jarlskog_small` from central-value to whole-interval.
+    NOT `*_matches_derived`: J is a free Yukawa-sector parameter (per this
+    file's honest-scope notes). Flip note: the lock breaks under band
+    tightening or uncertainty inflation ≥ 3.08×10⁻⁵, not under realistic
+    central-value drift. -/
+noncomputable instance : TestablePrediction JarlskogCPTest where
+  theoreticalBound := Set.Ioo 0 (1/10000)
+  measurement := jarlskog_invariant
+
+/-- The Jarlskog test is consistent: `[2.93, 3.23]×10⁻⁵ ⊆ (0, 10⁻⁴)`. -/
+theorem jarlskogCPTest_consistent :
+    TestablePrediction.isConsistent (alpha := JarlskogCPTest) := by
+  change jarlskog_invariant.consistentWith (Set.Ioo 0 (1/10000))
+  intro x hx
+  simp [Measurement.interval, jarlskog_invariant, Set.mem_Ioo, Set.mem_Icc] at *
+  exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
+/-- **The three CKM-element nodes' asserted bands, kernel-checked at interval
+    depth** (s711 pass 27). Each conjunct upgrades an `@experiment` `pass: true`
+    field from YAML assertion to theorem, on the verbatim `theory_bound` band;
+    the fourth conjunct covers the Jarlskog node at interval depth. Honesty
+    note: these bands are 7–31σ wide, so this is a `pass: true` kernel-check,
+    not a tight drift-catcher — the sharpest edge is `|V_us|`'s, 7.5σ from the
+    band boundary. Bands are asserted PDG-node literals, not derived. -/
+theorem ckm_elements_within_asserted_bands :
+    ckm_vud.consistentWith (Set.Icc (97/100) (98/100)) ∧
+    ckm_vus.consistentWith (Set.Icc (22/100) (23/100)) ∧
+    ckm_vcb.consistentWith (Set.Icc (3/100) (6/100)) ∧
+    jarlskog_invariant.interval ⊆ Set.Ioo (0 : ℝ) (1/10000) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · apply Measurement.consistentWith_Icc
+    · simp [ckm_vud]; norm_num
+    · simp [ckm_vud]; norm_num
+  · apply Measurement.consistentWith_Icc
+    · simp [ckm_vus]; norm_num
+    · simp [ckm_vus]; norm_num
+  · apply Measurement.consistentWith_Icc
+    · simp [ckm_vcb]; norm_num
+    · simp [ckm_vcb]; norm_num
+  · intro x hx
+    simp [Measurement.interval, jarlskog_invariant, Set.mem_Ioo, Set.mem_Icc] at *
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
 /-! ## Asserted → derived: first-row unitarity is a structural fixed-point -/
 
 /-- **The CKM first-row unitarity constant is `1` — derived, not asserted.**

@@ -2,7 +2,7 @@
   "$schema": "PhysProof Experiment Benchmark v1.0",
   "description": "Formalized experimental physics measurements for proof assistant validation. Each experiment is encoded as a Lean 4 definition with full citation metadata (DOI, reference, lab). Extracted from PhysProof's Validation/ directory.",
   "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
-  "generated": "2026-07-11T15:47:19.629438+00:00",
+  "generated": "2026-07-11T20:52:47.186769+00:00",
   "stats": {
     "total_experiments": 224,
     "total_files": 65,
@@ -4368,7 +4368,7 @@
       "uncertainty": 0.001,
       "unit": "dimensionless",
       "theory_bound": "[0.2, 0.3]",
-      "theory_bound_name": "\u03b3 = ln 2 / (\u03c0\u221a3) \u2248 0.2375 from BH entropy matching",
+      "theory_bound_name": "\u03b3_M \u2248 0.23753 (Meissner 2004 puncture-counting root; supersedes ABCK ln2/(\u03c0\u221a3) \u2248 0.1274) from BH entropy matching",
       "pass": true,
       "reference": "Meissner, Class. Quantum Grav. 21, 5245 (2004); Domagala-Lewandowski (2004)",
       "doi": "10.1088/0264-9381/21/22/015",

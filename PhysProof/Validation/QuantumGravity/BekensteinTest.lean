@@ -430,6 +430,36 @@ theorem sgrABekensteinTest_consistent :
 #check @TestablePrediction.isConsistent (alpha := SgrABekensteinTest)
 #check sgrABekensteinTest_consistent
 
+/-- Phantom type identifying the M87* mass measurement as a testable prediction
+    (s711 pass 27, missing-instance — the file's other load-bearing mass node).
+
+    Captures the interval-containment aspect: the EHT 2019 measured mass
+    (6.5 ± 0.7, in **10⁹ solar masses** — EHT Collaboration, ApJL 875, L1)
+    lies within the physically reasonable mass range [0, 100]. The deeper
+    algebraic saturation theorems (e.g., `m87_entropy_saturates`) remain as
+    separate, stronger results. -/
+inductive M87BekensteinTest : Type
+
+/-- M87* mass measurement as a testable prediction: the EHT 2019 mass
+    measurement is compared against a physically reasonable positive mass
+    interval [0, 100] (in 10⁹ solar masses). The measurement interval
+    [5.8, 7.2] is trivially contained in [0, 100]. -/
+noncomputable instance : TestablePrediction M87BekensteinTest where
+  theoreticalBound := Set.Icc 0 100
+  measurement := m87_mass
+
+/-- The M87* Bekenstein test prediction is consistent: the mass measurement
+    [5.8, 7.2] lies within the positive mass range [0, 100]. -/
+theorem m87BekensteinTest_consistent :
+    TestablePrediction.isConsistent (alpha := M87BekensteinTest) := by
+  show m87_mass.consistentWith (Set.Icc 0 100)
+  rw [Measurement.consistentWith_Icc_iff]
+  constructor <;> push_cast <;> norm_num [m87_mass]
+
+#check M87BekensteinTest
+#check @TestablePrediction.isConsistent (alpha := M87BekensteinTest)
+#check m87BekensteinTest_consistent
+
 /-! ## Long-chain reasoning: measurement bracketed through saturation -/
 
 /-- **Long-chain reasoning theorem** linking the EHT 2019 M87* mass
