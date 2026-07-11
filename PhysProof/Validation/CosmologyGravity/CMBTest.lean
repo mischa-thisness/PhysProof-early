@@ -40,7 +40,7 @@ contagion: 0
   value: 67.36
   uncertainty: 0.54
   unit: "km/s/Mpc"
-  theory_bound: "[60, 80]"
+  theory_bound: "[60, 75]"
   theory_bound_name: "Concordance cosmology"
   pass: true
   reference: "Planck Collaboration, A&A 641, A6 (2020)"
@@ -53,7 +53,7 @@ contagion: 0
   value: 73.04
   uncertainty: 1.04
   unit: "km/s/Mpc"
-  theory_bound: "[60, 80]"
+  theory_bound: "[60, 75]"
   theory_bound_name: "Concordance cosmology"
   pass: true
   reference: "Riess et al., ApJ 934, L7 (2022)"
@@ -303,6 +303,38 @@ theorem compromise_h0_inconsistent_with_planck :
   have := (Measurement.consistentWith_Icc_iff _ _ _).mp hc
   simp [hubble_planck] at this; linarith
 
+/-- The mirror falsifier: the split-the-difference window is inconsistent
+    with the SH0ES measurement too (here the failing edge is the SECOND
+    conjunct, `74.08 ≤ 71`, unlike the Planck sibling where the first
+    fails). s711 pass 27/28. -/
+theorem compromise_h0_inconsistent_with_shoes :
+    ¬ (hubble_shoes.consistentWith (Set.Icc 69 71)) := by
+  intro hc
+  have := (Measurement.consistentWith_Icc_iff _ _ _).mp hc
+  simp [hubble_shoes] at this; linarith
+
+/-- **No compromise H₀ lies within 1σ of EITHER experiment** (s711 pass
+    27/28, honest-negation). Every `x ∈ [69, 71]` misses both 1σ intervals:
+    Planck's upper edge `67.36 + 0.54 = 67.90 < 69` (slack 1.10) and
+    SH0ES's lower edge `73.04 − 1.04 = 72.00 > 71` (slack 1.00). Scope:
+    this is strictly **1σ-band** exclusion — at 2σ the SH0ES band reaches
+    `[70.96, 75.12]`, which intersects `[69, 71]` (the exclusion fails at
+    ~1.96σ on the SH0ES side, while the Planck side survives to ~3.04σ).
+    Flip probe: moving the SH0ES central `73.04 → 70.04` breaks the
+    disjointness. This does NOT claim compromise models are impossible —
+    only that no `H₀ ∈ [69, 71]` lies within 1σ of either encoded
+    measurement. -/
+theorem compromise_h0_outside_both_intervals :
+    ∀ x : ℝ, x ∈ Set.Icc (69 : ℝ) 71 →
+      x ∉ hubble_planck.interval ∧ x ∉ hubble_shoes.interval := by
+  intro x hx
+  rw [Set.mem_Icc] at hx
+  constructor <;>
+    (intro hmem
+     simp [Measurement.interval, hubble_planck, hubble_shoes,
+       Set.mem_Icc] at hmem
+     linarith)
+
 /-! ## Additional TestablePrediction instances -/
 
 inductive CMBTemperatureTest : Type
@@ -391,6 +423,8 @@ theorem hubbleShoesTest_consistent :
 #check dark_energy_dominates
 #check steady_state_falsified
 #check compromise_h0_inconsistent_with_planck
+#check compromise_h0_inconsistent_with_shoes
+#check compromise_h0_outside_both_intervals
 #check CMBTemperatureTest
 #check cmbTemperatureTest_consistent
 #check HubblePlanckTest

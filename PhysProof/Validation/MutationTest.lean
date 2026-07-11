@@ -300,7 +300,7 @@ theorem alpha_s_5sigma_still_passes :
 | Z mass 100 GeV | Value shift | EW fit [88, 95] | REJECT | REJECT | PASS |
 | alpha^{-1} transposed | Digit swap | CODATA 1σ (this file) | REJECT | REJECT | PASS |
 | alpha^{-1} transposed | Digit swap | canonical [137, 137.04] | REJECT | ACCEPT | FINDING |
-| Proton 938 GeV | Unit confusion | PDG [0.9, 1.0] | REJECT | REJECT | PASS |
+| Proton 938 GeV | Unit confusion | wide [0.8, 1.2] GeV | REJECT | REJECT | PASS |
 | Electron negative | Sign flip | positive mass | REJECT | REJECT | PASS |
 | alpha_s 5-sigma | Stale data | wide [0.10, 0.13] | REJECT | ACCEPT | FINDING |
 

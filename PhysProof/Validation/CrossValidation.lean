@@ -28,8 +28,8 @@ mutually consistent (or formally documents tensions where they are not).
 ## Main results
 
 ### Agreement (interval overlap)
-- `bell_tests_pairwise_consistent` : all four Bell test S-parameters have overlapping intervals
-- `glueball_self_consistent`       : 0++ mass is well-separated from noise (positive lower bound)
+- `bell_2015_pairwise_consistent` : the three 2015 loophole-free Bell test S-parameters have pairwise overlapping intervals
+- `glueball_spectrum_resolved`    : glueball spectrum 0++ < 2++ < 0-+ has pairwise disjoint mass intervals
 
 ### Tensions (interval disjointness)
 - `hubble_tension_disjoint` (in CMBTest) : Planck and SH0ES H₀ intervals don't overlap
@@ -116,10 +116,18 @@ namespace PhysProof
 
 /-! ## Bell test cross-validation
 
-All four Bell test experiments measure the CHSH S-parameter for entangled
-particles. Despite spanning 33 years and using different technologies
-(photons, NV centers, different detectors), their intervals should overlap
-pairwise if QM is correct and the experimental uncertainties are honest. -/
+The Bell test experiments measure the CHSH S-parameter for entangled
+particles. The three 2015 loophole-free tests (Hensen, Giustina, Shalm) are
+observed to be pairwise consistent — comparable setups, overlapping
+intervals. Aspect 1982's `S = 2.70 ± 0.015` → `[2.685, 2.715]` sits ABOVE
+every 2015 interval (gap ≥ 0.065 to Hensen, ≥ 0.225 to Giustina/Shalm),
+because the CHSH S value is apparatus- and state-dependent (Aspect's
+high-visibility cascade vs the loophole-closing compromises of 2015) —
+cross-setup overlap is NOT a reproducibility requirement. The 2015 overlap
+is observed consistency among comparable setups, not a physical necessity;
+the Aspect disjointness is documented as a kernel theorem below
+(s711 audit: the former header claim "all four have overlapping intervals"
+was arithmetically false). -/
 
 /-- Helper: two measurements have overlapping intervals if neither is disjoint.
     Operationally, their intervals overlap iff the lower bound of one is at most
@@ -194,6 +202,25 @@ theorem bell_2015_pairwise_consistent :
     (∃ x : ℝ, x ∈ giustina2015.interval ∧ x ∈ shalm2015.interval) :=
   ⟨bell_hensen_giustina_overlap, bell_hensen_shalm_overlap, bell_giustina_shalm_overlap⟩
 
+/-- **Aspect 1982 is interval-disjoint from all three 2015 loophole-free
+    tests** (s711 pass 27/28, honest-negation). `[2.685, 2.715]` sits above
+    `[2.22, 2.62]` (Hensen), `[2.26, 2.46]` (Giustina), and `[2.28, 2.46]`
+    (Shalm). This documents APPARATUS-DEPENDENCE of the CHSH S value (state
+    visibility, analyzer settings), not a QM tension: S is not a universal
+    constant, so cross-setup overlap is not a reproducibility requirement.
+    Replaces the arithmetically false former header claim that all four
+    Bell intervals overlap. -/
+theorem aspect_disjoint_from_2015_tests :
+    hensen2015.disjointFrom aspect1982 ∧
+    giustina2015.disjointFrom aspect1982 ∧
+    shalm2015.disjointFrom aspect1982 :=
+  ⟨Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by simp [hensen2015, aspect1982]; norm_num),
+   Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by simp [giustina2015, aspect1982]; norm_num),
+   Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by simp [shalm2015, aspect1982]; norm_num)⟩
+
 /-! ## Electroweak cross-validation -/
 
 /-- The W and Z boson mass intervals are well-separated (disjoint),
@@ -260,6 +287,7 @@ theorem glueball_spectrum_resolved :
 #check w_z_distinct_particles
 #check alpha_s_running_fully_resolved
 #check glueball_spectrum_resolved
+#check aspect_disjoint_from_2015_tests
 
 /-! ## Long-chain reasoning: cross-domain pairwise consistency bundle -/
 

@@ -123,7 +123,7 @@ protocols is
   R <= 1 - 2 H2(QBER)
 
 where H2 is the binary entropy and QBER is the quantum bit error rate.
-At QBER ~1.1% (Micius satellite), the ceiling is approximately 0.84 bits
+At QBER ~1.1% (Micius satellite), the ceiling is approximately 0.83 bits
 per sifted key bit. The experimental rate published by Liao et al. sits
 at ~0.1 of that ceiling after error correction and privacy amplification.
 
@@ -268,8 +268,11 @@ def holevo_qubit_bound : Measurement where
     Lo-Chau / Shor-Preskill theoretical ceiling `R ≤ 1 - 2 H₂(QBER)`
     at QBER ≈ 1.1%: `R_obs / R_max ≈ 0.12 ± 0.03`.
 
-    At QBER 1.1% the binary entropy is `H₂(0.011) ≈ 0.0855` bits, so
-    the ceiling is `R_max ≈ 1 - 2(0.0855) ≈ 0.829` bits/sifted-bit.
+    At QBER 1.1% the binary entropy is `H₂(0.011) ≈ 0.0874` bits, so
+    the ceiling is `R_max ≈ 1 - 2(0.0874) ≈ 0.825` bits/sifted-bit
+    (s711 audit corrected the earlier `0.0855`/`0.829`, which match no
+    nearby QBER: `H₂(0.011) = 0.011·log₂(1/0.011) + 0.989·log₂(1/0.989)
+    = 0.07157 + 0.01578 = 0.08735`).
     The measured ~0.1 of ceiling after privacy amplification reflects
     finite-key statistical corrections and decoy-state efficiency.
 

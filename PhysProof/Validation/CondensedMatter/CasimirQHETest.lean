@@ -255,6 +255,33 @@ theorem casimirEffectTest_consistent :
   change casimir_force_decca.consistentWith (Set.Icc (99/100) (101/100))
   exact casimir_matches_qft
 
+/-- Test: Casimir force matches QFT at Lamoreaux-1997 precision. Theoretical
+    bound: [0.9, 1.1] (the Lamoreaux YAML row's own band). Restores the theorem
+    backing the YAML node's `pass: true`, which the pass-25 retarget of
+    `CasimirEffectTest` to Decca left unbacked — extractor-honesty / surface
+    alignment, NOT new empirical content (the 1997-era ±10% band is 10× looser
+    than Decca's). s711 pass 27/28, missing-instance. -/
+inductive CasimirLamoreauxTest : Type
+
+noncomputable instance : TestablePrediction CasimirLamoreauxTest where
+  theoreticalBound := Set.Icc (9/10 : ℝ) (11/10)
+  measurement := casimir_force_lamoreaux
+
+/-- Consistency: `[0.96, 1.06] ⊆ [0.9, 1.1]`. -/
+theorem casimirLamoreauxTest_consistent :
+    TestablePrediction.isConsistent (alpha := CasimirLamoreauxTest) := by
+  change casimir_force_lamoreaux.consistentWith (Set.Icc (9/10) (11/10))
+  apply Measurement.consistentWith_Icc
+  · simp [casimir_force_lamoreaux]; norm_num
+  · simp [casimir_force_lamoreaux]; norm_num
+
+/-- **Decca's band sits strictly inside Lamoreaux's band** — the 1997→2007
+    precision progression at band level (drift-proof mirror of the two
+    instances' `theoreticalBound` fields, `0.9 ≤ 0.99 ∧ 1.01 ≤ 1.1`). -/
+theorem decca_band_within_lamoreaux_band :
+    Set.Icc (99/100 : ℝ) (101/100) ⊆ Set.Icc (9/10 : ℝ) (11/10) :=
+  Set.Icc_subset_Icc (by norm_num) (by norm_num)
+
 inductive QHETest : Type
 
 /-- Test: Hall resistance is quantized. Theoretical bound: [0.999, 1.001]. -/
@@ -268,6 +295,29 @@ theorem qheTest_consistent :
   apply Measurement.consistentWith_Icc
   · simp [qhe_resistance]; norm_num
   · simp [qhe_resistance]; norm_num
+
+/-- The QHE-measured α⁻¹ node's advertised band, kernel-backed (s711 pass 27/28,
+    missing-instance). Certifies membership of the encoded 1σ interval
+    `[137.035999063, 137.035999105]` in the ADVERTISED YAML band
+    `[137.03, 137.04]` — surface alignment closing an unbacked `pass: true`
+    (the pass-25 Casimir-retarget precedent), NOT new empirical content, and
+    NOT a QED precision test. The band is ~2.4×10⁵× the encoded uncertainty,
+    so realistic value drift (CODATA-2022 `137.035999177`, Morel
+    `137.035999206`) does NOT flip this theorem — drift is disciplined by
+    `qhe_alpha_shares_codata2018_literal`; this lock catches decimal-slip
+    transcription errors. -/
+inductive QHEAlphaInverseTest : Type
+
+noncomputable instance : TestablePrediction QHEAlphaInverseTest where
+  theoreticalBound := Set.Icc (13703/100) (13704/100)
+  measurement := qhe_alpha_inverse
+
+theorem qheAlphaInverseTest_consistent :
+    TestablePrediction.isConsistent (alpha := QHEAlphaInverseTest) := by
+  change qhe_alpha_inverse.consistentWith (Set.Icc (13703/100) (13704/100))
+  apply Measurement.consistentWith_Icc
+  · simp [qhe_alpha_inverse]; norm_num
+  · simp [qhe_alpha_inverse]; norm_num
 
 /-! ## The α⁻¹ literal is shared with FundamentalConstantsTest (s709 lock)
 
@@ -334,6 +384,11 @@ theorem morel_value_outside_qhe_alpha_band :
 #check casimirEffectTest_consistent
 #check QHETest
 #check qheTest_consistent
+#check CasimirLamoreauxTest
+#check casimirLamoreauxTest_consistent
+#check decca_band_within_lamoreaux_band
+#check QHEAlphaInverseTest
+#check qheAlphaInverseTest_consistent
 
 /-! ## Long-chain reasoning: Casimir + QHE + precision improvement bundle -/
 
