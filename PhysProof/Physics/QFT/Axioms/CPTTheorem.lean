@@ -1815,7 +1815,11 @@ theorem cplear_mass_test_bound_pos : 0 < cplear_mass_test_bound := by
     hypothesis via Stone's theorem (e^{itP₀} ↔ E) plus antiunitarity
     (indicator functions are real, so conjugation by the antiunitary Θ
     fixes them). That antiunitary-PVM conjugation layer is not yet built;
-    it is a build-queue item on the Stone/PVM road.
+    it is a build-queue item on the Stone/PVM road. Session 711 landed the
+    reduction from that layer's output to this conjunct as
+    `cpt_preserves_mass_gap_of_pvm_commutes` (below), so what remains here
+    is exactly the Stone bridge itself (prop-2026-06-15-002,
+    `META/stone-bridge-plan-2026-06-14.md`).
 
     History: before session 647 this theorem concluded only the two PROVED
     conjuncts while its name and docstring claimed the spectral statement
@@ -1856,14 +1860,89 @@ theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
   -- derived from `_hΘ_intertwines` via Stone's theorem and antiunitary
   -- conjugation of the PVM (indicator functions are real). That layer is
   -- not yet built — build-queue item on the Stone/PVM road (reopened
-  -- honestly in session 647, audit finding 37).
+  -- honestly in session 647, audit finding 37). The REDUCTION from that
+  -- commutation to this conjunct is landed (session 711) as
+  -- `cpt_preserves_mass_gap_of_pvm_commutes` below: once the Stone bridge
+  -- (prop-2026-06-15-002, META/stone-bridge-plan-2026-06-14.md) produces
+  -- `hcomm` from `_hΘ_intertwines`, this sorry closes by applying it.
   sorry
+
+/-- **CPT window stability, conditional on PVM commutation — the landed
+    Stone-bridge reduction.**
+
+    Same conclusion as `cpt_preserves_mass_gap`, but taking as hypothesis the
+    Stone-bridge OUTPUT directly: `hcomm` asserts that the CPT operator `Θ`
+    commutes with every spectral projection `E(S)` of the Hamiltonian `P₀`
+    (the PVM `qft.spectralMeasureH.pvm`) on the common domain. From this,
+    all three conjuncts are proved genuinely:
+
+    1. **domain preservation** — from `hΘ_domain` (cpt_theorem property 2);
+    2. **norm preservation** — `CPTOperator.preserves_norm` (antiunitarity);
+    3. **window stability** — `hcomm` specialized to the single Borel set
+       `S = [Δ, Δ+ε]`, rewritten along the membership hypothesis
+       `hv_spec : E([Δ,Δ+ε]) v = v`, giving `E([Δ,Δ+ε]) (Θv) = Θv`.
+
+    This lemma is the reduction that the open sorry in
+    `cpt_preserves_mass_gap` will consume once the Stone bridge lands
+    (prop-2026-06-15-002, `META/stone-bridge-plan-2026-06-14.md`): the
+    pending multi-session build derives `hcomm` from the translation
+    intertwining `Θ U(a) = U(-a) Θ` via Stone's theorem (`e^{itP₀} ↔ E`,
+    in-house `StonesTheorem.lean`) plus antiunitary conjugation of the PVM
+    (real indicator functions are fixed by antilinear conjugation) — which
+    in turn needs the spectral functional calculus and a structural link
+    between `poincareRep` and `spectralMeasureH` that `WightmanTheory`
+    does not yet carry.
+
+    **Honesty note.** This is a conditional lemma, not a repackaging: the
+    hypothesis is operator-level commutation for ALL Borel `S` at every
+    domain vector; the conclusion is window fixity of the single vector
+    `Θv` — a genuine specialization + rewrite, logically strictly weaker
+    than the hypothesis. The mass-gap hypothesis `_hgap` remains
+    interpretation-bearing (hence underscored), exactly as in
+    `cpt_preserves_mass_gap`: it identifies `[Δ, Δ+ε]` as the one-particle
+    window; the argument works for every Borel window.
+
+    **Reference:** Streater & Wightman, *PCT, Spin and Statistics*, Thm 4-4;
+    Reed & Simon I, Thm VIII.13 (Stone's theorem). -/
+theorem cpt_preserves_mass_gap_of_pvm_commutes {FieldIndex : Type*} [Fintype FieldIndex]
+    [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H)
+    (Δ : ℝ) (_hgap : qft.hasMassGap Δ)
+    (Θ : CPTOperator H)
+    /- Stone-bridge output: Θ commutes with every spectral projection E(S)
+       of the Hamiltonian P₀ on the common domain -/
+    (hcomm : ∀ (S : Set ℝ) (v : H), v ∈ qft.commonDomain →
+      Θ.toFun ((qft.spectralMeasureH.pvm.proj S).toClm v) =
+      (qft.spectralMeasureH.pvm.proj S).toClm (Θ.toFun v))
+    /- CPT preserves the common domain (from cpt_theorem, property 2) -/
+    (hΘ_domain : ∀ (w : H), w ∈ qft.commonDomain → Θ.toFun w ∈ qft.commonDomain)
+    (ε : ℝ) (_hε : 0 < ε)
+    (v : H) (hv : v ∈ qft.commonDomain)
+    /- v lies in the spectral window [Δ, Δ+ε] of P₀: fixed by E([Δ, Δ+ε]) -/
+    (hv_spec : (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))).toClm v = v) :
+    /- Θ maps the common domain to itself (domain preservation) -/
+    Θ.toFun v ∈ qft.commonDomain ∧
+    /- Θ preserves the norm -/
+    ‖Θ.toFun v‖ = ‖v‖ ∧
+    /- Θ maps the spectral window to itself: Θv is again fixed by E([Δ, Δ+ε]) -/
+    (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))).toClm (Θ.toFun v) =
+      Θ.toFun v := by
+  refine ⟨hΘ_domain v hv, Θ.preserves_norm v, ?_⟩
+  -- Specialize the commutation to the window S = [Δ, Δ+ε] at v ∈ D:
+  --   Θ (E([Δ,Δ+ε]) v) = E([Δ,Δ+ε]) (Θ v)
+  have h := hcomm (Set.Icc Δ (Δ + ε)) v hv
+  -- Rewrite the inner projection along hv_spec : E([Δ,Δ+ε]) v = v:
+  --   Θ v = E([Δ,Δ+ε]) (Θ v)
+  rw [hv_spec] at h
+  exact h.symm
 
 /-! ### Type checks -/
 
 #check @cpt_theorem
 #check @cpt_implies_equal_masses
 #check @cpt_preserves_mass_gap
+#check @cpt_preserves_mass_gap_of_pvm_commutes
 #check @cpt_translation_inner_product
 #check @cpt_mass_expectation_invariant
 #check @CPTOperator.preserves_norm
