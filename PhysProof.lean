@@ -288,6 +288,7 @@ import PhysProof.Foundations.Metatheory.HonestGaps
 import PhysProof.Foundations.Metatheory.RevElephantTaxonomy
 import PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge
 import PhysProof.Foundations.Metatheory.SheafOfSorries
+import PhysProof.CategoryTheory.CechSetCohomology
 import PhysProof.Foundations.Metatheory.ChiangTest
 import PhysProof.Foundations.Metatheory.CompressionIntelligence
 
@@ -383,6 +384,7 @@ import PhysProof.Physics.QFT.Axioms.CPTTheorem
 import PhysProof.Analysis.UnboundedOperator.AnalyticVector
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperator
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperatorSpectrum
+import PhysProof.Analysis.UnboundedOperator.DiagonalPointSpectrum
 import PhysProof.Analysis.UnboundedOperator.Closure
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal
 import PhysProof.Analysis.UnboundedOperator.BoundedMultiplication
