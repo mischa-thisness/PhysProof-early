@@ -153,10 +153,14 @@ def main() -> int:
 
     total_open = sum(1 for s in db.get("sorrys", []) if s.get("status") == "open")
     ready_count = sum(1 for s in db.get("sorrys", []) if s.get("status") == "ready")
+    # s711: count triage FATIGUED verdicts from the ranking (the authoritative
+    # per-target verdict), not tag substrings — the tag scan always read 0 and
+    # produced the flatly false "N open, 0 FATIGUED ... KEEP TRYING" play while
+    # the same briefing's triage table showed 11 FATIGUED walls.
     fatigued_count = sum(
         1
-        for s in db.get("sorrys", [])
-        if s.get("status") == "open" and any("fatigued" in str(t).lower() for t in (s.get("tags") or []))
+        for t in (load(Path(args.priority)) or {}).get("targets", [])
+        if str(t.get("triage_verdict", "")).upper() == "FATIGUED"
     )
 
     # Compute domain gaps
@@ -173,10 +177,13 @@ def main() -> int:
         targets = pri.get("targets") or []
         top = None
         for t in targets:
-            if t.get("verdict", "").upper() != "FATIGUED":
+            # s711: the ranking carries 'triage_verdict' and 'name' — the old
+            # keys ('verdict', 'target') never existed, so the FATIGUED filter
+            # was a no-op and the play always rendered the placeholder.
+            if str(t.get("triage_verdict", "")).upper() != "FATIGUED":
                 top = t
                 break
-        tgt_name = (top or {}).get("target", "<top ready target>")
+        tgt_name = (top or {}).get("name", "<top ready target>")
         plays.append(render_play(
             idx,
             f"Attack `{tgt_name}`",

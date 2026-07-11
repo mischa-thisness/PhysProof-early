@@ -92,8 +92,33 @@ BRIEFING_LAZY = os.environ.get("BRIEFING_LAZY", "1") != "0"
 
 BUILD_CACHED = os.environ.get("BUILD_CACHED", "false") == "true"
 BUILD_RETRIED = os.environ.get("BUILD_RETRIED", "false") == "true"
-ERRORS = int(os.environ.get("ERRORS", "0") or "0")
 BUILD_ERRORS = os.environ.get("BUILD_ERRORS", "")
+# s711: build status is source-of-truth-first (same WS-1 principle as the
+# sorry counts). When the harness didn't export ERRORS (direct / warm / loop
+# compose), resolve from lake-build.sh's persisted artifacts instead of
+# defaulting to "clean" — the old env default rendered "✅ compiles cleanly"
+# as a fresh fact with zero verification.
+_ERRORS_ENV = os.environ.get("ERRORS")
+BUILD_STATUS_SOURCE = "env"
+if _ERRORS_ENV is None or _ERRORS_ENV == "":
+    BUILD_STATUS_SOURCE = "disk"
+    try:
+        _exit_file = Path(os.environ.get("PROJECT_DIR", ".")) / ".last-build-output.exit"
+        _log_file = Path(os.environ.get("PROJECT_DIR", ".")) / ".last-build-output"
+        _exit = int(_exit_file.read_text().strip()) if _exit_file.exists() else None
+        if _exit == 0:
+            ERRORS = 0
+        elif _log_file.exists():
+            ERRORS = sum(1 for ln in _log_file.read_text(errors="replace").splitlines()
+                         if "error:" in ln) or (1 if _exit not in (0, None) else 0)
+        else:
+            ERRORS = 0
+            BUILD_STATUS_SOURCE = "unknown"
+    except Exception:
+        ERRORS = 0
+        BUILD_STATUS_SOURCE = "unknown"
+else:
+    ERRORS = int(_ERRORS_ENV or "0")
 
 # Sorry counts (TOTAL/DONE/READY/BLOCKED/STUCK/SORRY_COUNT/WEAK_AXIOMS) are
 # resolved by _resolve_counts() just below get_sorry_db() — they prefer the
@@ -674,7 +699,17 @@ def _session_objective_data() -> dict:
     db = get_sorry_db() or {}
     by_name: Dict[str, dict] = {}
     if isinstance(db.get("sorrys"), list):
-        by_name = {r.get("name"): r for r in db["sorrys"] if isinstance(r, dict)}
+        for r in db["sorrys"]:
+            if not isinstance(r, dict):
+                continue
+            nm = r.get("name") or ""
+            by_name[nm] = r
+            # s711: .sorry-db names carry a leading kind token ("theorem X")
+            # while .priority-ranking.json uses the bare decl name — index
+            # both so the enrichment lookup actually hits (the miss hid
+            # attempt counts from the objective line for every target).
+            bare = re.sub(r"^(theorem|lemma|def|structure|instance|abbrev)\s+", "", nm)
+            by_name.setdefault(bare, r)
 
     def enrich(t: dict) -> dict:
         rec = by_name.get(t.get("name"), {})
@@ -693,7 +728,42 @@ def _session_objective_data() -> dict:
             "triage": t.get("triage_verdict"),
         }
 
-    enriched = [enrich(t) for t in targets[:3]]
+    def _referent(t: dict) -> str:
+        """Best-effort named charter referent from the target's latest
+        substantive attempt reason (postmortems name the charter layer /
+        build-queue file that unblocks a wall)."""
+        rec = by_name.get(t.get("name"), {})
+        ah = rec.get("attempt_history")
+        if not isinstance(ah, list):
+            return ""
+        for entry in reversed(ah):
+            reason = (entry or {}).get("reason", "") if isinstance(entry, dict) else ""
+            m = re.search(
+                r"(?:[Nn]amed referent|charter (?:Layer|Tier)|build.queue)[:\s]?[^.;]{0,160}",
+                reason)
+            if m:
+                return m.group(0).strip()
+        return ""
+
+    # s711: partition by triage verdict so the OBJECTIVE line is honest.
+    # FATIGUED walls (charter-blocked, unanimous do-not-reattempt postmortems)
+    # stay VISIBLE as an explicit wall-rotation secondary objective, but the
+    # "land the #1 target" instruction only ever names a target the same
+    # briefing's own triage does not forbid. (The s711 briefing ordered the
+    # reader to land a 25-attempt FATIGUED wall that its own narrative said
+    # not to swing at.)
+    def _verdict(t: dict) -> str:
+        return (t.get("triage_verdict") or "").upper()
+
+    fresh = [t for t in targets if _verdict(t) not in ("FATIGUED", "LIKELY_FALSE", "POISONED")]
+    walls = [t for t in targets if _verdict(t) == "FATIGUED"]
+
+    enriched = [enrich(t) for t in fresh[:3]]
+    wall_rotation = None
+    if walls:
+        w = enrich(walls[0])
+        w["referent"] = _referent(walls[0])
+        wall_rotation = w
     return {
         "session": SESSION_ID,
         "generated": now_iso(),
@@ -703,6 +773,8 @@ def _session_objective_data() -> dict:
         "housekeeping_signals": regime.get("housekeeping_signals", []),
         "primary": enriched[0] if enriched else None,
         "fallbacks": enriched[1:] if len(enriched) > 1 else [],
+        "wall_rotation": wall_rotation,
+        "walls_total": len(walls),
     }
 
 
@@ -729,6 +801,21 @@ def s_session_objective() -> str:
         loc = f"{t.get('file', '?')}:{t.get('line', '?')}"
         return f"{prefix} **`{t.get('name', '?')}`** ({' · '.join(bits)})\n  `{loc}`"
 
+    def _wall_block() -> List[str]:
+        w = d.get("wall_rotation")
+        if not w:
+            return []
+        ref = f" — named referent: {w['referent']}" if w.get("referent") else ""
+        out = ["",
+               f"**Wall rotation (never-give-up gate — secondary):** `{w.get('name', '?')}` "
+               f"(triage FATIGUED · {w.get('attempts', 0)} prior attempts"
+               f"{' · +' + str(d.get('walls_total', 1) - 1) + ' more walls' if d.get('walls_total', 1) > 1 else ''})"
+               f"{ref}.",
+               "  Re-verify the statement / advance the named charter brick; do NOT re-swing "
+               "tactically until the referent lands. A wall stays visible here by design — "
+               "visibility is the rotation, not an instruction to attack."]
+        return out
+
     lines: List[str] = []
     primary = d["primary"]
     if regime == "PROOF" and primary:
@@ -741,6 +828,7 @@ def s_session_objective() -> str:
                          "≥ 5 attempts · ≥ 3 strategy families · POSTMORTEM), fall back to:")
             for i, t in enumerate(d["fallbacks"], 1):
                 lines.append(fmt(t, f"{i}."))
+        lines.extend(_wall_block())
         lines.append("")
         if d["active_pillar"]:
             pb = d["pillar_blockers"]
@@ -750,6 +838,26 @@ def s_session_objective() -> str:
         lines.append("**Success:** land the proof honestly (no `True` / vacuous / conditional-form "
                      "softening), OR document the named blocker via POSTMORTEM and pivot to a "
                      "fallback. Landing before the attackable pool is exhausted is under-scoping.")
+    elif regime == "PROOF" and not primary and d.get("wall_rotation"):
+        # s711: every ranked target is a FATIGUED charter wall — the honest
+        # objective is the build queue (the walls' own named referents), with
+        # the top wall surfaced as the rotation secondary, not as "land this".
+        lines.append("**THIS SESSION — all ranked targets are FATIGUED charter walls.**")
+        lines.append("")
+        lines.append("Primary: advance the highest-leverage charter brick — run "
+                     "`make build-queue ARGS=--priority`, or take the wall's named referent "
+                     "below as the brick to build. Landing a genuine brick on a wall's road "
+                     "IS progress on the wall.")
+        lines.extend(_wall_block())
+        lines.append("")
+        if d["active_pillar"]:
+            pb = d["pillar_blockers"]
+            tail = (f" — {pb} blocker(s); `release-audit.py --what-blocks {d['active_pillar']}`"
+                    if pb else "")
+            lines.append(f"**Campaign:** regime = PROOF · active pillar **{d['active_pillar']}**{tail}.")
+        lines.append("**Success:** a kernel-checked brick on a named referent road, honestly "
+                     "scoped (sorry + NOTE for what stays open), OR a fresh statement "
+                     "re-verification that changes a wall's classification.")
     elif regime in ("HOUSEKEEPING", "LAND"):
         lines.append(f"**THIS SESSION — regime is {regime}.**")
         sig = d.get("housekeeping_signals") or []
@@ -1004,6 +1112,10 @@ def s_build_status() -> str:
     except Exception:
         sha = "?"
     stamp_bits = [f"verdict for HEAD `{sha}` at {now_iso()}"]
+    if BUILD_STATUS_SOURCE == "disk":
+        stamp_bits.append("resolved from `.last-build-output` on disk (direct/warm compose — no fresh build ran)")
+    elif BUILD_STATUS_SOURCE == "unknown":
+        stamp_bits.append("⚪ UNVERIFIED — no build artifacts found for this compose; run `bash scripts/lake-build.sh`")
     if BUILD_CACHED:
         stamp_bits.append("build cached — no changes since last clean compile")
     if BUILD_RETRIED:

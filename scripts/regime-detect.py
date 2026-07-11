@@ -353,9 +353,13 @@ REGIME_EXIT_CODE = {"PROOF": 0, "HOUSEKEEPING": 1, "LAND": 2, "regime_error": 3}
 
 def format_capsule(data: dict) -> str:
     r = data["regime"]
+    # s711: the class metric was labeled 'fatigued=' while the statement-triage
+    # table uses 'FATIGUED' for a DIFFERENT measure (2+ failed attempts) — one
+    # briefing showed fatigued=0 and FATIGUED 11 for the same pool. Label the
+    # class by what it is (tagged mathlib-blocker + stuck) and say so.
     counts_parts = [
         f"attackable={data.get('attackable','?')}",
-        f"fatigued={data.get('fatigued','?')}",
+        f"fatigued_blocker={data.get('fatigued','?')} (class: tagged mathlib-blocker + stuck — distinct from the triage FATIGUED attempt-count verdict)",
         f"permanent={data.get('permanent','?')}",
     ]
     sf = data.get("statement_finding")

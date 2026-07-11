@@ -11,6 +11,13 @@
 
 set -euo pipefail
 
+# s711: incomplete-run sentinel. If any un-guarded step aborts the script,
+# leave a breadcrumb so the next compose's self-audit (and the operator) can
+# see the previous session start was HALF-FINISHED (the s711 failure died
+# after the briefing was written but before daemons started, with no signal).
+# Cleared at the successful end of this script.
+trap 'echo "session=${SESSION_ID:-?} line=$LINENO time=$(date -Is)" > .session-start-incomplete' ERR
+
 # Source shared library
 . "$(dirname "$0")/_session-lib.sh"
 
@@ -228,10 +235,24 @@ if [ -f .build-clean-stamp ]; then
 fi
 
 if [ "$BUILD_CACHED" = false ]; then
-    BUILD_OUT=$(LAKE_NO_EMIT=1 bash scripts/lake-build.sh 2>&1 || true)
+    BUILD_EXIT=0
+    BUILD_OUT=$(LAKE_NO_EMIT=1 bash scripts/lake-build.sh 2>&1) || BUILD_EXIT=$?
     ERRORS=$(echo "$BUILD_OUT" | grep -c "error:" 2>/dev/null || true)
+    # s711: lake-build.sh exits 75 on lock timeout (nothing was built) and can
+    # fail without any 'error:' token (OOM/toolchain/linker). Both used to be
+    # reported CLEAN and stamped the cache. Treat them as unverified failures.
+    if [ "$BUILD_EXIT" -eq 75 ]; then
+        echo "   ⚠ Build UNAVAILABLE — lake lock timeout (exit 75); nothing was built"
+        ERRORS=1
+        BUILD_OUT="error: build unavailable — lake lock timeout (exit 75); no verdict for this tree"
+    elif [ "$BUILD_EXIT" -ne 0 ] && [ "$ERRORS" -eq 0 ]; then
+        echo "   ⚠ Build FAILED (exit $BUILD_EXIT) with no 'error:' markers — treating as broken"
+        ERRORS=1
+        BUILD_OUT="$BUILD_OUT
+error: build failed with exit $BUILD_EXIT but no error: markers (OOM/toolchain/linker class)"
+    fi
     BUILD_RETRIED=false
-    if [ "$ERRORS" -gt 0 ]; then
+    if [ "$ERRORS" -gt 0 ] && [ "$BUILD_EXIT" -ne 75 ]; then
         # s711 stale-state guard: a failed first build can reflect stale .lake
         # state left by a crashed prior session (observed s711: the first build
         # replayed errors whose line numbers matched a pre-commit version of
@@ -240,19 +261,32 @@ if [ "$BUILD_CACHED" = false ]; then
         # modules re-elaborate); stale ones recover.
         echo "   First build reported $ERRORS error(s) — retrying once (stale-state guard)..."
         BUILD_RETRIED=true
-        BUILD_OUT=$(LAKE_NO_EMIT=1 bash scripts/lake-build.sh 2>&1 || true)
+        BUILD_EXIT=0
+        BUILD_OUT=$(LAKE_NO_EMIT=1 bash scripts/lake-build.sh 2>&1) || BUILD_EXIT=$?
         ERRORS=$(echo "$BUILD_OUT" | grep -c "error:" 2>/dev/null || true)
+        if [ "$BUILD_EXIT" -ne 0 ] && [ "$ERRORS" -eq 0 ]; then
+            ERRORS=1
+            BUILD_OUT="$BUILD_OUT
+error: retry failed with exit $BUILD_EXIT but no error: markers"
+        fi
         if [ "$ERRORS" -eq 0 ]; then
             echo "   Retry clean — first failure was stale build state (recovered)"
         fi
     fi
     BUILD_ERRORS=""
     if [ "$ERRORS" -gt 0 ]; then
-        # Capture ALL build errors (these survived a retry — genuinely present at HEAD)
-        BUILD_ERRORS=$(echo "$BUILD_OUT" | grep -B1 -A5 "error:")
+        # Capture ALL build errors to a file; export only a capped excerpt.
+        # s711: a refactor-wave build can produce a multi-hundred-KB error set;
+        # exporting it whole into the env (MAX_ARG_STRLEN ~128KB per string)
+        # would E2BIG-crash every composer helper exactly when the briefing
+        # matters most. Full set lives in .last-build-errors.
+        echo "$BUILD_OUT" | grep -B1 -A5 "error:" > .last-build-errors 2>/dev/null || true
+        BUILD_ERRORS=$(head -c 65536 .last-build-errors 2>/dev/null || true)
     else
-        # Clean build — touch the cache stamp
+        # Clean build — touch the cache stamp (only a verified exit-0 build
+        # with zero error: markers reaches this branch)
         touch .build-clean-stamp
+        rm -f .last-build-errors 2>/dev/null || true
     fi
 else
     ERRORS=0
@@ -971,20 +1005,30 @@ fi
 # NOTE: We do NOT push session journals here — journals haven't changed
 # since last `make end`. Journal push happens only in end-session.sh.
 echo "-> Syncing dashboard state..."
+# s711: everything from here to the terminal summary is TELEMETRY, not a gate.
+# Under set -euo pipefail an exit-1 from push-dashboard.sh (payload/network)
+# or emit.sh killed the s711 run AFTER the briefing was written but BEFORE
+# `make session` could start the metric daemons — a half-started session with
+# no visible signal. Guard every telemetry step with || true.
 if [ "$ERRORS" -eq 0 ]; then
-    BUILD_STATUS="clean" SKIP_BUILD=1 SKIP_BRIDGE=1 SKIP_JOURNALS=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/   /'
+    BUILD_STATUS="clean" SKIP_BUILD=1 SKIP_BRIDGE=1 SKIP_JOURNALS=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/   /' || true
 else
-    BUILD_STATUS="broken" SKIP_BUILD=1 SKIP_BRIDGE=1 SKIP_JOURNALS=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/   /'
+    BUILD_STATUS="broken" SKIP_BUILD=1 SKIP_BRIDGE=1 SKIP_JOURNALS=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/   /' || true
 fi
 
 # Emit ALL stats to live dashboard: context (reset to 0), usage limits, build status
 echo "-> Emitting stats to live dashboard..."
 bash scripts/emit.sh --health 2>/dev/null || echo "   (dashboard unreachable — emissions will queue)"
-bash scripts/emit.sh --context 0 1000000
-bash scripts/emit.sh --stats
+bash scripts/emit.sh --context 0 1000000 2>/dev/null || true
+bash scripts/emit.sh --stats 2>/dev/null || true
 if [ "$ERRORS" -eq 0 ]; then
-    BUILD_LINES=$(wc -l < .last-build-output 2>/dev/null || echo 0)
-    BUILD_SORRYS=$(grep -c "uses 'sorry'" .last-build-output 2>/dev/null || echo 0)
+    # s711: grep -c prints "0" AND exits 1 on zero matches; `|| echo 0`
+    # appended a second 0 ("0 0 sorry" in five sessions' events). Same fix
+    # as lake-build.sh:161 and the QW-10 gate below.
+    BUILD_LINES=$(wc -l < .last-build-output 2>/dev/null || true)
+    BUILD_LINES=${BUILD_LINES:-0}
+    BUILD_SORRYS=$(grep -c "uses 'sorry'" .last-build-output 2>/dev/null || true)
+    BUILD_SORRYS=${BUILD_SORRYS:-0}
     bash scripts/emit.sh build "$SESSION_ID" "session start: build clean ($BUILD_LINES lines, $BUILD_SORRYS sorry)" 2>/dev/null || true
 else
     ERR_SAMPLE=$(grep "error:" .last-build-output 2>/dev/null | head -3 | tr '\n' ' | ' | head -c 300)
@@ -1035,7 +1079,11 @@ if [ -f .session-briefing.self-audit.md ]; then
     # old `|| echo 0` appended a SECOND "0" → AUDIT_FINDINGS="0\n0" → the `-gt`
     # test below threw "integer expected" on every warm-start. `|| true` keeps
     # the exit-0 safety without the spurious second value (grep already prints 0).
-    AUDIT_FINDINGS=$(grep -cE '^[[:space:]]*(⚠|🚨|\*\*(WARNING|ISSUE|RISK))' \
+    # s711: the old pattern matched NONE of the 21 bullet styles
+    # briefing-self-audit.py emits ('- **MISSING:**', '- **STALE:**',
+    # '- **POLICY VIOLATION:**', ...) — the banner had never fired on a real
+    # concern. Match the real emission format.
+    AUDIT_FINDINGS=$(grep -cE '^- \*\*[A-Z][A-Z -]+' \
                      .session-briefing.self-audit.md 2>/dev/null || true)
     if [ "${AUDIT_FINDINGS:-0}" -gt 0 ]; then
         echo "  ╔══════════════════════════════════════════════════════════╗"
@@ -1043,8 +1091,11 @@ if [ -f .session-briefing.self-audit.md ]; then
         echo "  ╚══════════════════════════════════════════════════════════╝"
         echo "  See .session-briefing.self-audit.md for the full audit."
         # Show top 3 finding lines so the operator sees the headline.
-        grep -E '^[[:space:]]*(⚠|🚨|\*\*(WARNING|ISSUE|RISK))' \
+        grep -E '^- \*\*[A-Z][A-Z -]+' \
             .session-briefing.self-audit.md 2>/dev/null | head -3 | sed 's/^/    /'
         echo ""
     fi
 fi
+
+# s711: session start reached the end — clear the incomplete-run sentinel.
+rm -f .session-start-incomplete 2>/dev/null || true

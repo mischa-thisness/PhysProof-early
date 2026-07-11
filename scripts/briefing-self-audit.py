@@ -19,6 +19,7 @@ import datetime as dt
 import json
 import os
 import re
+import time
 import subprocess
 import sys
 from pathlib import Path
@@ -61,6 +62,7 @@ def json_healthy(p: Path) -> bool:
 
 
 def main() -> int:
+    main._compose_started = time.time()
     ap = argparse.ArgumentParser()
     ap.add_argument("--project-dir", default=".")
     args = ap.parse_args()
@@ -224,18 +226,61 @@ def main() -> int:
 
     # Carryforward race: if extract-carryforward would run in the middle of a
     # journal write, it can return empty while journals DO contain directives.
-    # Quick check: is the most recent journal file newer than the briefing?
-    briefing = pd / ".session-briefing.md"
-    if briefing.exists():
-        jd_list = sorted((pd / "JOURNAL").glob("session-*.md")) if (pd / "JOURNAL").exists() else []
-        if jd_list:
-            latest_journal = max(jd_list, key=lambda p: p.stat().st_mtime)
-            if latest_journal.stat().st_mtime > briefing.stat().st_mtime:
+    # s711 fix: the old check compared journal mtime against the PREVIOUS
+    # session's briefing mtime, so it fired as a false positive at every
+    # normal cold start (the close-out journal is always newer than the prior
+    # start's briefing) and missed the real race. The actual race window is a
+    # journal modified AFTER this compose began — compare against this
+    # process's own start time.
+    compose_started = getattr(main, "_compose_started", None) or time.time()
+    jd_list = sorted((pd / "JOURNAL").glob("session-*.md")) if (pd / "JOURNAL").exists() else []
+    if jd_list:
+        latest_journal = max(jd_list, key=lambda p: p.stat().st_mtime)
+        if latest_journal.stat().st_mtime > compose_started:
+            concerns.append(
+                f"- **CARRYFORWARD RACE LIKELY:** `{latest_journal.name}` was modified "
+                f"AFTER this compose began. Carry-forward items added mid-compose will "
+                f"not appear in this briefing's `Strategic carry-forward` block."
+            )
+
+    # s711: previous session start died half-finished? start-session.sh leaves
+    # an ERR-trap sentinel that only a COMPLETED run clears. If present now,
+    # the prior `make session` aborted after the briefing was written — metric
+    # daemons and stats emission likely never ran.
+    incomplete = pd / ".session-start-incomplete"
+    if incomplete.exists():
+        try:
+            detail = incomplete.read_text(encoding="utf-8").strip()
+        except Exception:
+            detail = "(unreadable)"
+        concerns.append(
+            f"- **SESSION START INCOMPLETE:** a previous `make session` aborted "
+            f"mid-run ({detail}). Daemons/stats from that run are suspect — run "
+            f"`bash scripts/start-daemons.sh` and check `make daemons-status`."
+        )
+
+    # s711: build report superseded? If the briefing reports build errors but
+    # every failing file has been committed/modified since the build ran, the
+    # report likely describes a superseded tree (the s711 stale-error incident:
+    # 6 errors whose line numbers matched a pre-commit draft).
+    try:
+        blog = pd / ".last-build-output"
+        berr = pd / ".last-build-errors"
+        src = berr if berr.exists() else blog
+        if src.exists():
+            btime = src.stat().st_mtime
+            failing = set(re.findall(r"(PhysProof/[^:\s]+\.lean)", src.read_text(encoding="utf-8", errors="replace")))
+            superseded = [f for f in failing
+                          if (pd / f).exists() and (pd / f).stat().st_mtime > btime]
+            if superseded and berr.exists():
                 concerns.append(
-                    f"- **CARRYFORWARD RACE LIKELY:** `{latest_journal.name}` is newer than "
-                    f"the briefing. Any carry-forward items added after compose-briefing.py "
-                    f"ran will not appear in this briefing's `Strategic carry-forward` block."
+                    f"- **BUILD REPORT POSSIBLY SUPERSEDED:** {len(superseded)} failing "
+                    f"file(s) changed after the build ran ({', '.join(sorted(superseded)[:3])}"
+                    f"{'…' if len(superseded) > 3 else ''}). Re-run `bash scripts/lake-build.sh` "
+                    f"before treating the Build-status section as current."
                 )
+    except Exception as e:
+        concerns.append(f"- **CHECK ERRORED:** build-report supersession probe — {e}")
 
     # Regime sanity: regime-detect.py writes .regime.json as a side effect of
     # the composer. If it's missing AND .sorry-db exists, the detector didn't
