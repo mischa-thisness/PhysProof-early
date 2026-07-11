@@ -736,6 +736,209 @@ def mathlibDebtItems : List String :=
       --     off-spectrum vanishing from the in-house resolvent /
       --     spectral-measure construction (the s635-644 unbounded
       --     spectrum chapter provides the resolvent machinery).
+    -- Session 711 registry fix: 20 axioms whose own docstrings open
+    -- "**Mathlib debt axiom**" (sessions 235/239) but which were never
+    -- entered here, so the stratification scanner defaulted them to
+    -- "Unclassified axiom (default level 4)". Pure metadata: each entry
+    -- below copies the substance of the axiom's in-file docstring and
+    -- attaches the charter-style in-house retirement plan.
+    "freeScalarField_separable_axiom",
+      -- Session 239 (docstring-declared Mathlib debt; ledgered s711).
+      -- Separability of the free-scalar Fock space Γ(L²(H_m, dΩ_m)).
+      -- Reed-Simon Vol. I Thm II.6 (a countable ℓ²-direct sum of
+      -- separable Hilbert spaces is separable). `private axiom` in
+      -- PhysProof/Physics/QFT/FreeField/ScalarField.lean (~line 789),
+      -- one of the 16 session-239 lifts of unused `WightmanTheory`
+      -- structure fields out of `sorry`-in-def contagion.
+      -- Charter (in-house) retirement plan:
+      --   * PhysProof/Physics/QFT/FreeField/FockSpace.lean
+      --     (EXTEND, +~150 LOC, charter Layer 8): separability of the
+      --     Hilbert-completion n-particle sectors from separability of
+      --     the one-particle space, then of the ℓ²-direct-sum total
+      --     space via a countable dense set of finite-particle vectors.
+    "freeScalarField_poincareRep_axiom",
+    "freeScalarField_poincareRep_mul_axiom",
+    "freeScalarField_poincareRep_one_axiom",
+    "freeScalarField_poincareRep_unitary_axiom",
+    "freeScalarField_vacuum_invariant_axiom",
+    "freeScalarField_vacuum_unique_axiom",
+      -- Session 239 (docstring-declared Mathlib debt; ledgered s711).
+      -- The unitary Poincare representation on the free-scalar Fock
+      -- space via second quantization Γ(U) of the one-particle Wigner
+      -- rep: data (poincareRep), group-homomorphism law (mul, one),
+      -- unitarity, invariance of the vacuum Ω under Γ(U), and vacuum
+      -- uniqueness (irreducibility of the one-particle Wigner rep ⇒
+      -- Ω spans the invariant subspace). Reed-Simon Vol. II Ch. X.7,
+      -- Prop./Thm X.41; Folland *Quantum Field Theory* Ch. 4;
+      -- Streater-Wightman Thm 3-5. `private axiom`s in
+      -- PhysProof/Physics/QFT/FreeField/ScalarField.lean (~lines
+      -- 794-828).
+      -- Charter (in-house) retirement plan:
+      --   * PhysProof/Physics/QFT/FreeField/SecondQuantization.lean
+      --     (NEW, ~900 LOC, charter Layer 8 + Layer 9 bridge): the
+      --     functorial second-quantization Γ — a unitary U on the
+      --     one-particle space lifts to Sym-power tensor factors and
+      --     extends continuously to the Hilbert completion; Γ(UV) =
+      --     Γ(U)Γ(V) and Γ(1) = 1 sector-wise; vacuum sector is fixed.
+      --   * PhysProof/Physics/QFT/FreeField/WignerRep.lean (NEW,
+      --     ~600 LOC, charter Layer 9): the mass-m spin-0 unitary
+      --     Wigner rep on L²(H_m, dΩ_m) (boost-invariant measure) and
+      --     its irreducibility — the input to vacuum uniqueness.
+    "freeScalarField_energyMomentumOp_axiom",
+    "freeScalarField_momentum_selfAdjoint_axiom",
+    "freeScalarField_spectralMeasureH_axiom",
+    "freeScalarField_jointSpectralMeasure_axiom",
+    "freeScalarField_spectralCondition_axiom",
+      -- Session 239 (docstring-declared Mathlib debt; ledgered s711).
+      -- Energy-momentum operators P_μ (second-quantized translation
+      -- generators), their self-adjointness (Stone on the translation
+      -- subgroup), the spectral measure of the free Hamiltonian P_0
+      -- with spectrum {0} ∪ [m, ∞) (Reed-Simon Vol. II Prop X.45),
+      -- the joint spectral measure of the commuting family (Reed-Simon
+      -- Vol. I Thm VIII.6), and the W3 spectral condition (joint
+      -- support ⊆ forward light cone V₊, Streater-Wightman Axiom W3).
+      -- `private axiom`s in
+      -- PhysProof/Physics/QFT/FreeField/ScalarField.lean (~lines
+      -- 832-856).
+      -- Charter (in-house) retirement plan:
+      --   * PhysProof/Analysis/UnboundedOperator/JointSpectralMeasure.lean
+      --     (NEW, ~500 LOC, charter Layer 1): joint PVM for a finite
+      --     commuting family of unbounded self-adjoint operators, built
+      --     on the in-house s635-644 spectral-measure chapter + Stone
+      --     (StonesTheorem.lean). Sister consumer:
+      --     mathlib_debt_spectralMeasure_vanishes_off_spectrum (above).
+      --   * PhysProof/Physics/QFT/FreeField/SecondQuantization.lean
+      --     (same NEW file as the poincareRep group above, +~300 LOC,
+      --     charter Layer 8): dΓ generators of the translation
+      --     subgroup; P_0 spectrum from the one-particle dispersion
+      --     ω(p) = √(p² + m²) ≥ m — this is where the mass gap m of
+      --     the free theory is actually located.
+    "freeScalarField_fieldMap_map_add_axiom",
+    "freeScalarField_fieldMap_map_smul_axiom",
+      -- Session 239 (docstring-declared Mathlib debt; ledgered s711).
+      -- Additive and scalar-multiplication linearity of the Segal field
+      -- operator φ(f) = a(f̃) + a†(f̃) on the (top) common domain.
+      -- Blocked in-tree by the `dite (Memℓp ...)` branching inside
+      -- `BoseFockSpace.creation`/`annihilation` — the operators are
+      -- linear on the natural finite-particle-state domain but the
+      -- dite-guarded total functions do not expose that algebra.
+      -- Reed-Simon Vol. II §X.7. `private axiom`s in
+      -- PhysProof/Physics/QFT/FreeField/ScalarField.lean (~lines
+      -- 862-877).
+      -- Charter (in-house) retirement plan:
+      --   * PhysProof/Physics/QFT/FreeField/ScalarField.lean
+      --     (EXTEND, +~250 LOC, charter Layer 8): re-domain the field
+      --     map onto the finite-particle dense submodule (where Memℓp
+      --     holds definitionally, collapsing the dite) and prove
+      --     linearity there; the ⊤-domain statement then follows for
+      --     the honest domain. Cf. the s650-654 false-axiom-class
+      --     finding: dite-threaded universal identities are exactly
+      --     the shape to re-domain rather than assert.
+    "freeScalarField_covariance_axiom",
+      -- Session 239 (docstring-declared Mathlib debt; ledgered s711).
+      -- Full Poincare covariance of the free scalar field
+      -- (Streater-Wightman Axiom W6, spin-0): U(g) φ(f) x = φ(g·f) x'
+      -- with trivial spinRep. `private axiom` in
+      -- PhysProof/Physics/QFT/FreeField/ScalarField.lean (~line 882).
+      -- Charter (in-house) retirement plan:
+      --   * PhysProof/Physics/QFT/FreeField/SecondQuantization.lean
+      --     (same NEW file, +~200 LOC, charter Layer 9): Γ(U) a(f) Γ(U)⁻¹
+      --     = a(Uf) intertwining for creation/annihilation, then Segal
+      --     field covariance by (anti)linearity; needs the one-particle
+      --     rep acting on smeared solutions f̃ = restriction of f̂ to H_m
+      --     (WignerRep.lean above supplies the one-particle action).
+    "freeScalarField_locality_axiom",
+      -- Session 239 (docstring-declared Mathlib debt; ledgered s711).
+      -- Locality / microcausality of the free scalar field: bosonic
+      -- commutation — the commutator of φ(f) and φ(g) vanishes — for
+      -- spacelike-separated test
+      -- function supports, via the CCR plus vanishing of the
+      -- Pauli-Jordan commutator function Δ(x−y) off the light cone
+      -- (Streater-Wightman §3.3). `private axiom` in
+      -- PhysProof/Physics/QFT/FreeField/ScalarField.lean (~line 897).
+      -- Charter (in-house) retirement plan:
+      --   * PhysProof/Physics/QFT/FreeField/PauliJordan.lean
+      --     (NEW, ~450 LOC, charter Layer 2 + Layer 9): the Pauli-
+      --     Jordan distribution Δ_m as the odd Lorentz-invariant
+      --     solution of the Klein-Gordon equation; support-in-the-
+      --     light-cone theorem via Lorentz invariance + antisymmetry
+      --     (every spacelike vector is conjugate to its negative).
+      --     Builds on the in-house TemperedDistribution layer.
+      --   * Consumer-side closure in ScalarField.lean (+~150 LOC,
+      --     charter Layer 9): CCR for Segal fields reduces the
+      --     commutator to Im⟨f̃, g̃⟩ = Δ_m(f, g).
+    "bosonGramPerm_cons_laplace",
+      -- Session 235 (docstring-declared Mathlib debt; ledgered s711).
+      -- Laplace expansion of the matrix PERMANENT (unsigned det
+      -- analog) along the first row, stated for the bosonic Gram
+      -- permanent: bosonGramPerm h (Fin.cons f g) k
+      -- = ∑_j ⟨f, k j⟩ · bosonGramPerm h g (k ∘ j.succAbove).
+      -- Partitions Perm (Fin (n+1)) by the image of 0. Supplies ONLY
+      -- the combinatorial identity — sesquilinearity, the Sym-quotient
+      -- reduction, and the operator-level adjointness a/a† all come
+      -- from proved lemmas. Marcus-Minc *Permanents* §II.2;
+      -- Bapat-Raghavan Ch. 7. `private axiom` in
+      -- PhysProof/Physics/QFT/FreeField/FockSpace.lean (~line 764).
+      -- Charter (in-house) retirement plan:
+      --   * PhysProof/Mathlib/Permanent.lean (NEW, ~300 LOC, charter
+      --     Layer 8 support): in-house `Matrix.permanent` over a
+      --     commutative ring with the `succAbove`-row Laplace
+      --     expansion, proved by re-indexing Perm (Fin (n+1)) ≃
+      --     Fin (n+1) × Perm (Fin n) (`Equiv.Perm.decomposeFin`,
+      --     already in Mathlib) — the same bijection Mathlib's
+      --     `Matrix.det_succ_row_zero` uses, minus the sign.
+      --     Discharge specializes to the Gram-matrix entries.
+    "fermionDualMapExt_add",
+    "fermionDualMapExt_smul",
+      -- Session 235 arc (docstring-declared axiomatization; ledgered
+      -- s711). Additivity and conjugate-scalar homogeneity of the
+      -- conjugate-linear exterior-power dual lift fermionDualMapExt :
+      -- from the n-th exterior power ⋀^n h to ⋀^n (Dual ℂ h) over ℂ —
+      -- two of the three characterizing
+      -- properties (with the generator action fermionDualMapExt_ιMulti)
+      -- of the Riesz duality realizing the Slater-determinant inner
+      -- product on the fermionic n-particle sector. Axiomatized because
+      -- no semilinear universal property for AlternatingMap /
+      -- exteriorPower exists in-tree; downstream proofs
+      -- (conj_inner_symm, re_inner_nonneg, definite of
+      -- fermionSectorCore) consume only the three properties.
+      -- Reed-Simon Vol. II §X.7 Prop X.26. `private axiom`s in
+      -- PhysProof/Physics/QFT/FreeField/FockSpace.lean (~lines
+      -- 1692-1698).
+      -- Charter (in-house) retirement plan:
+      --   * PhysProof/Mathlib/AntiExteriorDual.lean (NEW, ~700 LOC,
+      --     charter Layer 8): explicit construction of the dual lift
+      --     through symmetric-group averaging (alternation) on
+      --     PiTensorProduct, mirroring the bosonic
+      --     conjGramOnPiTensor_left machinery already proved in
+      --     FockSpace.lean (~260 LOC for the symmetric case); the
+      --     alternating case adds the sign character. Replaces all
+      --     three fermionDualMapExt* axioms (data + ιMulti + add +
+      --     smul) with a def and three lemmas.
+    "baez_huerta_commutative_axiom",
+      -- Session 239 (docstring-declared Mathlib debt; ledgered s711).
+      -- The Baez-Huerta commutative diagram for GUT embeddings: the
+      -- two paths SM → SU(5) → Spin(10) and SM → PatiSalam → Spin(10)
+      -- give the same group homomorphism —
+      -- inclSU5_Spin10 ∘ inclSM = inclPS_Spin10 ∘ inclSM_PS.
+      -- Georgi-Glashow, Pati-Salam, and Spin(10) GUTs as faces of one
+      -- unified structure. The two embedding morphisms are themselves
+      -- axioms (explicit Clifford-algebra constructions not yet built
+      -- in-tree), so asserting their commutation sits at the same
+      -- trust level. Baez & Huerta, *Bull. AMS* 47 (2010), Thm 3 +
+      -- §5-6 (2013 Levi L. Conant Prize). `private axiom` in
+      -- PhysProof/Physics/GUT/Spin10Model.lean (~line 268).
+      -- Charter (in-house) retirement plan:
+      --   * PhysProof/Physics/GUT/CliffordEmbeddings.lean (NEW,
+      --     ~1,200 LOC, charter Layer 6): concrete Clifford-algebra
+      --     Cl(10) model of Spin(10), explicit constructions of
+      --     inclSU5_Spin10 (via the exterior-algebra ΛC⁵ spinor rep)
+      --     and inclPS_Spin10 (via Spin(4)×Spin(6) ↪ Spin(10)),
+      --     retiring the two embedding axioms; the commutation is
+      --     then a finite computation on generators per Baez-Huerta
+      --     §6, discharging this axiom as a theorem.
+      --   Consumer: GUP pillar (gup release track) — this is the
+      --   single axiom-kind blocker on that track as of s711.
   ]
 
 /-- Number of outstanding Mathlib debt items. -/
