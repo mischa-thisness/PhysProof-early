@@ -622,7 +622,7 @@ theorem helium_copper_temperature_scales_disjoint :
     The 2D-superfluid (BKT) universal jump `σ_s(T_BKT⁻)/T_BKT = 8π k_B (m/h)²`
     (Nelson & Kosterlitz, PRL 39, 1201 (1977)), evaluated on the SI-exact
     `k_B = 1.380649×10⁻²³ J/K` and `h = 6.62607015×10⁻³⁴ J·s` together with the
-    CODATA ⁴He **atom** mass `m = 6.6464731×10⁻²⁷ kg`, lands in the tight
+    CODATA ⁴He **atom** mass `m = 6.6464791×10⁻²⁷ kg`, lands in the tight
     rational band `[3.4912×10⁻⁸, 3.4914×10⁻⁸]`. Only `π` is transcendental; it is
     bracketed by `Real.pi_gt_d6`/`Real.pi_lt_d6` (`3.141592 < π < 3.141593`),
     exactly as the Josephson/graphene derived-constant locks bracket `π`.
@@ -637,31 +637,41 @@ theorem helium_copper_temperature_scales_disjoint :
     **Honest scope:** DERIVED — exact rational arithmetic on SI-exact `k_B`, `h`
     and the CITED CODATA ⁴He atomic mass; only `π` is bracketed. The `8π k_B (m/h)²`
     formula itself (the BKT renormalization-group universal-jump result) is CITED,
-    not derived from the sine-Gordon/RG flow. -/
+    not derived from the sine-Gordon/RG flow.
+
+    **Provenance correction (s711 author-audit):** the s710 landing quoted the
+    atom mass as `6.6464731×10⁻²⁷ kg` — a misquote reconstructing exactly as the
+    5-digit `4.0026 u` times the obsolete CODATA-2010 atomic mass constant. The
+    correct AME2020/CODATA value is `4.002603254 u × 1.66053906892×10⁻²⁷ kg =
+    6.6464791×10⁻²⁷ kg` (cross-check: α-particle mass + 2mₑ − 79 eV binding
+    agrees). Both masses land inside the committed band (which discriminates
+    atom-vs-nucleus at 2.7×10⁻⁴ relative, ~300× the 9×10⁻⁷ misquote), so the
+    theorem was true as stated — the defect was displaying wrong digits at
+    8-figure precision in a lock whose advertised content is mass provenance. -/
 theorem nelson_kosterlitz_jump_constant_derived :
     (8 * Real.pi * (1380649 / 10 ^ 29 : ℝ)
-        * ((66464731 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2)
+        * ((66464791 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2)
       ∈ Set.Icc (34912 / 10 ^ 12 : ℝ) (34914 / 10 ^ 12) := by
   have hrw :
       (8 * Real.pi * (1380649 / 10 ^ 29 : ℝ)
-          * ((66464731 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2)
+          * ((66464791 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2)
         = Real.pi * (8 * (1380649 / 10 ^ 29 : ℝ)
-          * ((66464731 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2) := by ring
+          * ((66464791 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2) := by ring
   have hClo : (111131 / 10 ^ 13 : ℝ)
       ≤ 8 * (1380649 / 10 ^ 29 : ℝ)
-        * ((66464731 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2 := by norm_num
+        * ((66464791 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2 := by norm_num
   have hChi : 8 * (1380649 / 10 ^ 29 : ℝ)
-        * ((66464731 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2
+        * ((66464791 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2
       ≤ 111134 / 10 ^ 13 := by norm_num
   rw [hrw, Set.mem_Icc]
   refine ⟨?_, ?_⟩
   · calc (34912 / 10 ^ 12 : ℝ)
           ≤ 3.141592 * (111131 / 10 ^ 13) := by norm_num
         _ ≤ Real.pi * (8 * (1380649 / 10 ^ 29 : ℝ)
-              * ((66464731 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2) :=
+              * ((66464791 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2) :=
             mul_le_mul Real.pi_gt_d6.le hClo (by norm_num) Real.pi_pos.le
   · calc Real.pi * (8 * (1380649 / 10 ^ 29 : ℝ)
-              * ((66464731 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2)
+              * ((66464791 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2)
           ≤ 3.141593 * (111134 / 10 ^ 13) :=
             mul_le_mul Real.pi_lt_d6.le hChi (by positivity) (by norm_num)
         _ ≤ 34914 / 10 ^ 12 := by norm_num

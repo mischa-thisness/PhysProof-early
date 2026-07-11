@@ -41,7 +41,7 @@ contagion: 0
   uncertainty: 1.0
   unit: "log10(eV)"
   theory_bound: "[-35, -31]"
-  theory_bound_name: "Gibbons-Hawking T = H/2pi with Planck H0"
+  theory_bound_name: "Gibbons-Hawking T = H/2pi (prose scale H0; kernel derivation at H_inf = sqrt(Lambda/3))"
   pass: true
   reference: "Gibbons & Hawking, Phys. Rev. D 15, 2738 (1977)"
   doi: "10.1103/PhysRevD.15.2738"
@@ -63,7 +63,7 @@ contagion: 0
 -/
 
 /- PLAIN
-Picture a library so vast that the number of different books it could ever shelve towers over every book that has actually been printed. This file writes down three measured numbers — how big the universe's full **de Sitter entropy** ('could-hold' shelf capacity) is, how cold its horizon is, and how much stuff we can actually see — checks each one falls inside its allowed range, proves the 'could-hold' number dwarfs the 'actually-printed' one, and then re-computes that towering number straight from a physics formula instead of just trusting the figure someone typed in.
+Picture a library so vast that the number of different books it could ever shelve towers over every book that has actually been printed. This file writes down three measured numbers — how big the universe's full **de Sitter entropy** ('could-hold' shelf capacity) is, how cold its horizon is, and how much stuff we can actually see — checks each one falls inside its allowed range, proves the 'could-hold' number dwarfs the 'actually-printed' one, and then re-computes TWO of the three straight from physics formulas instead of trusting the typed-in figures: the towering shelf capacity AND the faint horizon temperature, both from the single measured cosmological constant.
 confidence: 67
 breaks: Bar heights flatten that these are log10 exponents (real gap ~18 orders of magnitude, and one scale is negative), and the picture drops the cyclic-universe and Boltzmann-Brain physics that motivates the comparison.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -526,12 +526,19 @@ theorem dS_temperature_log10_band_derived :
     patch whose `Λ = 3H²` is the measured cosmological constant
     (`measuredDeSitterPatch_cosmologicalConstant`), *derives*
     `log₁₀(T/eV) ∈ [-34,-33]` (`dS_temperature_log10_band_derived`); that derived band
-    sits strictly inside the node window; and the measured
-    `de_sitter_temperature_log10_eV` (-33 ± 1) is consistent with it. Mirrors
-    `de_sitter_entropy_log10_matches_derived`. Honest caveat: the derivation fixes
-    `H = H_∞ = √(Λ/3)` (asymptotic rate), not today's `H₀ ≈ 1.21 H_∞` named in the node
-    prose — both give the same `log₁₀` band (see the module note), so band *membership*
-    is the claim, never the literal `-33`. -/
+    sits inside the node window (strictly, in fact, though the conjunct certifies `⊆`);
+    and the measured `de_sitter_temperature_log10_eV` (-33 ± 1) is consistent with it.
+    Mirrors `de_sitter_entropy_log10_matches_derived`. Honest caveats (s711 audit):
+    (a) the derivation fixes `H = H_∞ = √(Λ/3)` (asymptotic rate), not today's
+    `H₀ ≈ 1.21 H_∞` named in the node prose — both give the same `log₁₀` band (see the
+    module note), so band *membership* is the claim, never the literal `-33`;
+    (b) unlike the BCS containment idiom (`bcs_gap_ratio_matches_derived`, which proves
+    measurement ⊆ derived-band), here the measurement interval `[-34,-32]` is related
+    only to the NODE window — the true derived value ≈ -33.72 sits away from the node
+    literal -33, and measurement ⊆ [-34,-33] is false. RATCHET GUARD: tightening the
+    derived bracket toward -33.7 (an honest improvement) would exclude the node literal
+    while this theorem still typechecks — if the bracket is ever ratcheted, re-examine
+    whether the node's `-33 ± 1` literal should be revised alongside. -/
 theorem de_sitter_temperature_log10_matches_derived :
     Real.logb 10 derived_dS_temperature_eV ∈ Set.Icc (-34 : ℝ) (-33) ∧
       Set.Icc (-34 : ℝ) (-33) ⊆ Set.Icc (-35 : ℝ) (-31) ∧
