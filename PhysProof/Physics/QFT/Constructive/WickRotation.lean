@@ -64,6 +64,14 @@ Euclidean formulation is how lattice QCD computations extract masses.
   (forward transitively sorry'd; reverse conditional-form)
 * `schwinger_two_point_decay` — S₂ decays exponentially with rate = mass gap
   (genuine, passes assert_no_sorry)
+* `ProjectionValuedMeasure.spectralLaplace` and `schwingerTwoPoint` — brick 1 of
+  the honest Wick-rotation construction (session 711): the Euclidean two-point
+  function as the Laplace transform ⟨v, e^{-τP₀}v⟩ of the Hamiltonian's spectral
+  measure, built on the in-house bounded functional calculus
+* `ProjectionValuedMeasure.norm_spectralLaplace_le_of_gapped` and
+  `schwingerTwoPoint_decay` — decay rate = spectral gap at the two-point level:
+  a vector supported above the gap Δ has |⟨v, e^{-τP₀}v⟩| ≤ e^{-Δτ}‖v‖²
+  (genuine, sorry-free)
 
 ## References
 
@@ -400,6 +408,507 @@ theorem massGap_equivalence
     -- Delegate to OS_massGap_implies_Wightman_massGap with the given witnesses.
     intro hgap
     exact OS_massGap_implies_Wightman_massGap os Δ hΔ hgap H' qft' hgap'
+
+/-! ### Brick 1 of the honest Wick rotation: the spectral Laplace transform
+
+`Wightman_massGap_implies_OS_massGap` (`Reconstruction.lean`) is an honest
+`sorry`: a gameable bare existential whose only honest close is the genuine
+Wick-rotation construction (its earlier close via the input-independent
+`trivialOSTheory` witness was reverted in the 2026-06-11 audit). This
+section lands the **first brick** of that construction.
+
+**The mathematics.** For a Wightman theory the Euclidean (Schwinger)
+two-point function at pure Euclidean-time separation τ is
+
+  S₂(τ) = ⟨v, e^{-τP₀} v⟩ = ∫_{[0,∞)} e^{-τλ} d⟨v, E_λ v⟩,
+
+the Laplace transform of the Hamiltonian's spectral measure `E` evaluated
+on the one-field state `v` (physically `v = φ(f)Ω`). If the spectral
+projection `E([Δ,∞))` fixes `v` — the state is supported above the gap —
+then the transform obeys the decay bound |S₂(τ)| ≤ e^{-Δτ}‖v‖². This is
+the decay-rate-equals-gap content of OS reconstruction at the two-point
+level, and it is exactly the mechanism by which the spectral gap of the
+Minkowski theory becomes the exponential decay rate of the Euclidean
+theory under t → -iτ.
+
+**What this brick contributes to the road.** It replaces "Wick rotation"
+as an opaque phrase with a computed object: the map τ ↦ ⟨v, e^{-τP₀}v⟩
+is *defined* (via the in-house bounded functional calculus
+`ProjectionValuedMeasure.integralBounded` from the s635–s644 spectrum
+chapter — no new axioms, no distribution theory), and its gap-decay
+estimate is *proved*, sorry-free, by a genuine ε-argument: dyadic step
+approximations of the PVM integral are localized above the gap cell by
+cell, bounded by exp(-τ(Δ - 2⁻ⁿ)) via a Pythagoras–Bessel inequality,
+and the bound passes to the limit n → ∞.
+
+**What remains for later sessions.** (1) Extend from the two-point
+Laplace transform at coinciding spatial points to the full Schwinger
+functions S_n (operator products between semigroup factors, spatial
+smearing); (2) package the resulting Euclidean data as an `OSTheory`
+witness `osFromWightman qft` whose `hasMassGap` kernel bound is supplied
+by `schwingerTwoPoint_decay` below; (3) discharge
+`Wightman_massGap_implies_OS_massGap` with that witness. Step (2) also
+needs the reflection-positivity and Euclidean-covariance fields of
+`OSTheory`, which require the semigroup structure of e^{-τP₀}
+(`Analysis/UnboundedOperator/Semigroup.lean`) and the forward-tube
+analyticity that this brick deliberately avoids.
+
+References: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975), Thm 3.1;
+Glimm & Jaffe, *Quantum Physics*, Ch. 6 (esp. Prop. 6.1.4); Reed & Simon,
+*Methods of Modern Mathematical Physics* Vol. II, Ch. X. -/
+
+section SpectralLaplaceBrick
+
+open Set
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+namespace ProjectionValuedMeasure
+
+/-- **Euclidean heat kernel** `λ ↦ e^{-τλ}·1_{[0,∞)}(λ)` — the integrand of the
+spectral Laplace transform.
+
+The indicator cutoff below `0` makes the kernel bounded (by `1`, for `τ ≥ 0`),
+as required by the bounded functional calculus `integralBounded`. Physically
+the cutoff is invisible: the Wightman spectral condition (W3) puts the
+energy-momentum spectrum in the forward light cone, so the Hamiltonian's
+spectral measure is supported in `[0,∞)` and the kernel agrees with the
+genuine `e^{-τλ}` on the support. (The `WightmanTheory` structure does not
+yet tie `spectralMeasureH` to `jointSpectralMeasure`, so the cutoff is made
+part of the definition rather than derived — an honest formalization choice,
+documented here.) -/
+noncomputable def laplaceKernel (τ : ℝ) : ℝ → ℂ :=
+  Set.indicator (Set.Ici (0 : ℝ)) (fun lam => (Real.exp (-τ * lam) : ℂ))
+
+#check @laplaceKernel
+
+/-- On the physical support `[0,∞)` the Laplace kernel is exactly `e^{-τλ}`. -/
+theorem laplaceKernel_of_nonneg (τ : ℝ) {lam : ℝ} (h : 0 ≤ lam) :
+    laplaceKernel τ lam = (Real.exp (-τ * lam) : ℂ) :=
+  Set.indicator_of_mem (Set.mem_Ici.mpr h) _
+
+/-- Below the physical support the Laplace kernel vanishes (the cutoff). -/
+theorem laplaceKernel_of_neg (τ : ℝ) {lam : ℝ} (h : lam < 0) :
+    laplaceKernel τ lam = 0 :=
+  Set.indicator_of_notMem (fun hmem => absurd (Set.mem_Ici.mp hmem) (not_le.mpr h)) _
+
+-- Smoke-test: kernel value at τ = 0 on the support is 1.
+example : laplaceKernel 0 1 = 1 := by
+  rw [laplaceKernel_of_nonneg 0 (by norm_num : (0:ℝ) ≤ 1)]
+  norm_num
+
+-- Smoke-test: kernel vanishes below the spectral cutoff.
+example : laplaceKernel 1 (-1) = 0 :=
+  laplaceKernel_of_neg 1 (by norm_num)
+
+/-- The Laplace kernel is bounded by `1` for `τ ≥ 0`: on `[0,∞)` we have
+`e^{-τλ} ≤ e⁰ = 1`, and off the support the kernel is `0`. This is the
+boundedness certificate `integralBounded` requires. -/
+theorem laplaceKernel_bdd (τ : ℝ) (hτ : 0 ≤ τ) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖laplaceKernel τ t‖ ≤ C := by
+  refine ⟨1, fun t => ?_⟩
+  rcases le_or_gt 0 t with ht | ht
+  · rw [laplaceKernel_of_nonneg τ ht, Complex.norm_real, Real.norm_eq_abs, Real.abs_exp]
+    refine Real.exp_le_one_iff.mpr ?_
+    rw [neg_mul]
+    exact neg_nonpos.mpr (mul_nonneg hτ ht)
+  · rw [laplaceKernel_of_neg τ ht]
+    simp
+
+/-- The Laplace kernel is measurable: a continuous function restricted by the
+indicator of the closed set `[0,∞)`. -/
+theorem laplaceKernel_measurable (τ : ℝ) : Measurable (laplaceKernel τ) := by
+  unfold laplaceKernel
+  exact Measurable.indicator
+    (Complex.continuous_ofReal.comp
+      (Real.continuous_exp.comp (continuous_const.mul continuous_id))).measurable
+    measurableSet_Ici
+
+#check @laplaceKernel_bdd
+#check @laplaceKernel_measurable
+
+/-- **Spectral Laplace transform** `⟨v, e^{-τP₀} v⟩ = ∫_{[0,∞)} e^{-τλ} d⟨v, E_λ v⟩`
+of a projection-valued measure `E` along a state `v`, at Euclidean time `τ ≥ 0`.
+
+This is the two-point Schwinger function of the OS reconstruction at
+coinciding spatial points, expressed through the in-house bounded functional
+calculus (`integralBounded`): the operator `e^{-τP₀}` is realized as
+`∫ laplaceKernel τ dE` — no exponential-of-operator machinery is needed,
+the spectral integral IS the functional calculus.
+
+For `τ < 0` the physical Laplace transform diverges; following the standard
+Mathlib junk-value convention (cf. division by zero) the value is defined
+to be `0` there, and `spectralLaplace_of_neg` records this explicitly.
+
+Axiom note: `integralBounded` for measurable (non-continuous) integrands
+routes through the Mathlib-debt axiom `weighted_stepFun_L2_convergence`
+(Lebesgue differentiation); the indicator cutoff makes the kernel
+discontinuous at `0`, so this definition inherits that (documented,
+non-sorry) dependency — same status as the mass-gap predicate's own
+spectral-measure plumbing. -/
+noncomputable def spectralLaplace (E : ProjectionValuedMeasure H) (v : H) (τ : ℝ) : ℂ :=
+  if hτ : 0 ≤ τ then
+    @inner ℂ H _ v ((integralBounded E (laplaceKernel τ) (laplaceKernel_bdd τ hτ)
+      (laplaceKernel_measurable τ)) v)
+  else 0
+
+#check @spectralLaplace
+
+/-- The junk-value branch, recorded explicitly: for `τ < 0` the spectral
+Laplace transform is defined to be `0`. -/
+theorem spectralLaplace_of_neg (E : ProjectionValuedMeasure H) (v : H) {τ : ℝ}
+    (hτ : τ < 0) : spectralLaplace E v τ = 0 :=
+  dif_neg (not_le.mpr hτ)
+
+/-- The spectral Laplace transform of the zero vector vanishes at every
+Euclidean time — the two-point function of the null state is zero. -/
+theorem spectralLaplace_zero_vector (E : ProjectionValuedMeasure H) (τ : ℝ) :
+    spectralLaplace E 0 τ = 0 := by
+  unfold spectralLaplace
+  split
+  · simp
+  · rfl
+
+omit [CompleteSpace H] in
+/-- **Pythagoras–Bessel bound for projection-like orthogonal families.**
+If the vectors `v k` are pairwise orthogonal and each satisfies the
+projection identity `⟨v k, v k⟩ = ⟨x, v k⟩`, then `Σ ‖v k‖² ≤ ‖x‖²`.
+
+This abstracts the Cauchy–Schwarz argument of `sum_norm_sq_proj_le`
+(SpectralMeasure.lean) away from the dyadic-interval family so it can be
+applied to arbitrary disjoint Borel families. Migration note: this lemma
+and `sum_norm_sq_proj_disjoint_le` below are general PVM facts that
+belong in `Analysis/UnboundedOperator/SpectralMeasure.lean`; they live
+here for now to keep the s711 brick single-file. -/
+theorem sum_norm_sq_le_of_orthogonal_of_inner_eq
+    {ι : Type*} (s : Finset ι) (v : ι → H) (x : H)
+    (hortho : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → @inner ℂ H _ (v i) (v j) = 0)
+    (hinner : ∀ k ∈ s, @inner ℂ H _ (v k) (v k) = @inner ℂ H _ x (v k)) :
+    (Finset.sum s fun k => ‖v k‖ * ‖v k‖) ≤ ‖x‖ * ‖x‖ := by
+  have hpyth := norm_sq_sum_orthogonal s v hortho
+  -- ‖Σ v‖² = Σ ‖v k‖² = Σ re⟨v k, v k⟩ = Σ re⟨x, v k⟩ = re⟨x, Σ v⟩
+  have hwnorm_eq : ‖Finset.sum s v‖ * ‖Finset.sum s v‖ =
+      RCLike.re (@inner ℂ H _ x (Finset.sum s v)) := by
+    rw [hpyth]
+    have hsum_eq : (Finset.sum s fun k => ‖v k‖ * ‖v k‖) =
+        Finset.sum s fun k => RCLike.re (@inner ℂ H _ x (v k)) := by
+      refine Finset.sum_congr rfl fun k hk => ?_
+      rw [show ‖v k‖ * ‖v k‖ = RCLike.re (@inner ℂ H _ (v k) (v k)) from
+        (inner_self_eq_norm_mul_norm (𝕜 := ℂ) (v k)).symm, hinner k hk]
+    rw [hsum_eq, ← map_sum, inner_sum]
+  -- Cauchy–Schwarz: re⟨x, w⟩ ≤ ‖x‖·‖w‖, hence ‖w‖ ≤ ‖x‖
+  have hCS : RCLike.re (@inner ℂ H _ x (Finset.sum s v)) ≤ ‖x‖ * ‖Finset.sum s v‖ :=
+    le_trans (RCLike.re_le_norm _) (norm_inner_le_norm x _)
+  have hw_le : ‖Finset.sum s v‖ ≤ ‖x‖ := by
+    by_cases hw : ‖Finset.sum s v‖ = 0
+    · rw [hw]; exact norm_nonneg x
+    · have hwpos : 0 < ‖Finset.sum s v‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hw)
+      nlinarith
+  calc (Finset.sum s fun k => ‖v k‖ * ‖v k‖)
+      = ‖Finset.sum s v‖ * ‖Finset.sum s v‖ := hpyth.symm
+    _ ≤ ‖x‖ * ‖x‖ := mul_le_mul hw_le hw_le (norm_nonneg _) (norm_nonneg x)
+
+/-- **Bessel inequality for a PVM over a pairwise-disjoint Borel family:**
+`Σ_k ‖E(A k) x‖² ≤ ‖x‖²`. Generalizes `sum_norm_sq_proj_le` from dyadic
+intervals to arbitrary disjoint families — needed because the gap-restricted
+cells `I_k ∩ [Δ,∞)` of the decay estimate are not intervals of the dyadic
+grid. -/
+theorem sum_norm_sq_proj_disjoint_le (E : ProjectionValuedMeasure H)
+    {ι : Type*} (s : Finset ι) (A : ι → Set ℝ)
+    (hdisj : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → Disjoint (A i) (A j)) (x : H) :
+    (Finset.sum s fun k => ‖(E.proj (A k)).toClm x‖ * ‖(E.proj (A k)).toClm x‖)
+      ≤ ‖x‖ * ‖x‖ := by
+  refine sum_norm_sq_le_of_orthogonal_of_inner_eq s
+    (fun k => (E.proj (A k)).toClm x) x ?_ ?_
+  · exact fun i hi j hj hij => E.inner_proj_disjoint _ _ (hdisj i hi j hj hij) x x
+  · intro k _
+    calc @inner ℂ H _ ((E.proj (A k)).toClm x) ((E.proj (A k)).toClm x)
+        = @inner ℂ H _ x ((E.proj (A k)).toClm ((E.proj (A k)).toClm x)) := by
+          rw [(E.proj (A k)).self_adjoint]
+      _ = @inner ℂ H _ x ((E.proj (A k)).toClm x) := by
+          rw [(E.proj (A k)).apply_apply]
+
+#check @sum_norm_sq_le_of_orthogonal_of_inner_eq
+#check @sum_norm_sq_proj_disjoint_le
+
+/-- Left endpoint of the `k`-th dyadic cell at refinement level `n`, matching
+the internal grid of `stepApprox` (cell `k` is `[val, val + 2⁻ⁿ)` with
+`val = (-n·2ⁿ + k)/2ⁿ`). Local helper for the decay estimate. -/
+private noncomputable def dyadicVal (n k : ℕ) : ℝ :=
+  ((-(n : ℤ) * (2 : ℤ) ^ n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ) ^ n
+
+/-- The `k`-th dyadic cell at level `n`, restricted above the gap `Δ`:
+`[val_k, val_k + 2⁻ⁿ) ∩ [Δ, ∞)`. A vector fixed by `E([Δ,∞))` sees only
+these restricted cells in its step approximations. Local helper. -/
+private def gapCell (Δ : ℝ) (n k : ℕ) : Set ℝ :=
+  Set.Ico (dyadicVal n k) (dyadicVal n k + 1 / (2 : ℝ) ^ n) ∩ Set.Ici Δ
+
+/-- On a nonempty gap-restricted cell the Laplace kernel is controlled by
+`exp(-Δτ + τ/2ⁿ)`: nonemptiness forces the cell's left endpoint above
+`Δ - 2⁻ⁿ`, and the kernel is monotone decreasing in `λ` (or zero below the
+spectral cutoff). The `τ/2ⁿ` slack is the grid-resolution error that
+vanishes as `n → ∞`. -/
+private theorem laplaceKernel_le_on_gapCell {τ Δ : ℝ} (hτ : 0 ≤ τ) (n k : ℕ)
+    (hne : (gapCell Δ n k).Nonempty) :
+    ‖laplaceKernel τ (dyadicVal n k)‖ ≤ Real.exp (-Δ * τ + τ / 2 ^ n) := by
+  obtain ⟨x, hx⟩ := hne
+  simp only [gapCell] at hx
+  obtain ⟨hxI, hxΔ⟩ := hx
+  rw [Set.mem_Ico] at hxI
+  rw [Set.mem_Ici] at hxΔ
+  -- the cell meets [Δ,∞), so its left endpoint exceeds Δ - 2⁻ⁿ
+  have hlb : Δ - 1 / (2 : ℝ) ^ n ≤ dyadicVal n k := by
+    have h1 : Δ < dyadicVal n k + 1 / (2 : ℝ) ^ n := lt_of_le_of_lt hxΔ hxI.2
+    linarith
+  rcases le_or_gt 0 (dyadicVal n k) with h0 | h0
+  · rw [laplaceKernel_of_nonneg τ h0, Complex.norm_real, Real.norm_eq_abs, Real.abs_exp]
+    apply Real.exp_le_exp.mpr
+    have hmul : τ * (Δ - 1 / 2 ^ n) ≤ τ * dyadicVal n k :=
+      mul_le_mul_of_nonneg_left hlb hτ
+    have hexpand : τ * (Δ - 1 / 2 ^ n) = Δ * τ - τ / 2 ^ n := by ring
+    rw [hexpand] at hmul
+    linarith
+  · rw [laplaceKernel_of_neg τ h0]
+    simpa using (Real.exp_pos (-Δ * τ + τ / 2 ^ n)).le
+
+/-- **Per-level gap estimate for the step approximations.** If `E([Δ,∞))`
+fixes `v`, then the level-`n` dyadic step approximation of the spectral
+Laplace transform obeys `|⟨v, S_n v⟩| ≤ exp(-Δτ + τ/2ⁿ)·‖v‖²`.
+
+Proof idea: every grid cell `I_k` acts on `v` through its gap-restricted
+part `I_k ∩ [Δ,∞)` (projection multiplicativity + the fixing hypothesis);
+on nonempty restricted cells the kernel sample is at most
+`exp(-τ(Δ - 2⁻ⁿ))` (`laplaceKernel_le_on_gapCell`); and the total spectral
+weight is at most `‖v‖²` by the Bessel bound over the disjoint restricted
+cells. -/
+theorem norm_inner_stepApprox_laplaceKernel_le (E : ProjectionValuedMeasure H)
+    {τ Δ : ℝ} (hτ : 0 ≤ τ) {v : H}
+    (hv : (E.proj (Set.Ici Δ)).toClm v = v) (n : ℕ) :
+    ‖@inner ℂ H _ v ((stepApprox E (laplaceKernel τ) n) v)‖ ≤
+      Real.exp (-Δ * τ + τ / 2 ^ n) * (‖v‖ * ‖v‖) := by
+  classical
+  -- every dyadic cell acts on v through its gap-restricted part
+  have hIA : ∀ k : ℕ,
+      (E.proj (Set.Ico (dyadicVal n k) (dyadicVal n k + 1 / (2 : ℝ) ^ n))).toClm v
+        = (E.proj (gapCell Δ n k)).toClm v := by
+    intro k
+    simp only [gapCell]
+    conv_lhs => rw [← hv]
+    rw [← ContinuousLinearMap.comp_apply, ← E.proj_inter]
+  -- expand ⟨v, stepApprox v⟩ as a sum over gap-restricted cells
+  have happly : @inner ℂ H _ v ((stepApprox E (laplaceKernel τ) n) v) =
+      Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+        laplaceKernel τ (dyadicVal n k) *
+          @inner ℂ H _ v ((E.proj (gapCell Δ n k)).toClm v)) := by
+    have hstep : (stepApprox E (laplaceKernel τ) n) v =
+        Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+          laplaceKernel τ (dyadicVal n k) •
+            (E.proj (Set.Ico (dyadicVal n k)
+              (dyadicVal n k + 1 / (2 : ℝ) ^ n))).toClm v) := by
+      simp only [stepApprox, ContinuousLinearMap.sum_apply,
+        ContinuousLinearMap.smul_apply, dyadicVal]
+      congr 1; ext k; push_cast; ring_nf
+    rw [hstep, inner_sum]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [inner_smul_right, hIA k]
+  -- the gap-restricted cells are pairwise disjoint
+  have hdisj : ∀ i ∈ Finset.range (2 * n * 2 ^ n), ∀ j ∈ Finset.range (2 * n * 2 ^ n),
+      i ≠ j → Disjoint (gapCell Δ n i) (gapCell Δ n j) := by
+    intro i _ j _ hij
+    simp only [gapCell]
+    refine Disjoint.mono Set.inter_subset_left Set.inter_subset_left ?_
+    simp only [dyadicVal]
+    rw [ico_interval_eq, ico_interval_eq]
+    apply ico_dyadic_disjoint n
+    omega
+  rw [happly]
+  have hB : (0 : ℝ) ≤ Real.exp (-Δ * τ + τ / 2 ^ n) := (Real.exp_pos _).le
+  -- triangle inequality, per-cell kernel bound, Bessel bound
+  calc ‖Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+          laplaceKernel τ (dyadicVal n k) *
+            @inner ℂ H _ v ((E.proj (gapCell Δ n k)).toClm v))‖
+      ≤ Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+          ‖laplaceKernel τ (dyadicVal n k) *
+            @inner ℂ H _ v ((E.proj (gapCell Δ n k)).toClm v)‖) :=
+        norm_sum_le _ _
+    _ ≤ Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+          Real.exp (-Δ * τ + τ / 2 ^ n) *
+            (‖(E.proj (gapCell Δ n k)).toClm v‖ * ‖(E.proj (gapCell Δ n k)).toClm v‖)) := by
+        refine Finset.sum_le_sum fun k _ => ?_
+        rw [norm_mul]
+        -- ‖⟨v, P v⟩‖ = ‖P v‖² for an orthogonal projection P
+        have hinner_norm : ‖@inner ℂ H _ v ((E.proj (gapCell Δ n k)).toClm v)‖
+            = ‖(E.proj (gapCell Δ n k)).toClm v‖ * ‖(E.proj (gapCell Δ n k)).toClm v‖ := by
+          have h1 : @inner ℂ H _ v ((E.proj (gapCell Δ n k)).toClm v)
+              = @inner ℂ H _ ((E.proj (gapCell Δ n k)).toClm v)
+                  ((E.proj (gapCell Δ n k)).toClm v) := by
+            conv_lhs => rw [← (E.proj (gapCell Δ n k)).apply_apply v]
+            exact ((E.proj (gapCell Δ n k)).self_adjoint _ _).symm
+          rw [h1, @inner_self_eq_norm_sq_to_K ℂ, norm_pow, RCLike.norm_ofReal, abs_norm]
+          ring
+        rw [hinner_norm]
+        rcases Set.eq_empty_or_nonempty (gapCell Δ n k) with hemp | hne
+        · rw [hemp, E.proj_empty]
+          simp [OrthogonalProjection.zero]
+        · exact mul_le_mul_of_nonneg_right
+            (laplaceKernel_le_on_gapCell hτ n k hne) (mul_self_nonneg _)
+    _ = Real.exp (-Δ * τ + τ / 2 ^ n) *
+          Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+            ‖(E.proj (gapCell Δ n k)).toClm v‖ * ‖(E.proj (gapCell Δ n k)).toClm v‖) := by
+        rw [Finset.mul_sum]
+    _ ≤ Real.exp (-Δ * τ + τ / 2 ^ n) * (‖v‖ * ‖v‖) := by
+        refine mul_le_mul_of_nonneg_left ?_ hB
+        exact E.sum_norm_sq_proj_disjoint_le _ _ hdisj v
+
+#check @norm_inner_stepApprox_laplaceKernel_le
+
+/-- **Decay rate equals spectral gap (PVM level).** If the spectral
+projection `E([Δ,∞))` fixes `v` — the state carries no spectral weight
+below the gap — then the spectral Laplace transform decays at least as
+fast as `e^{-Δτ}`:
+
+  ‖⟨v, e^{-τP₀} v⟩‖ ≤ e^{-Δτ}·‖v‖²   for τ ≥ 0.
+
+This is the two-point-level content of the Wightman → OS mass-gap
+transfer: a spectral condition (gap) becomes a Euclidean decay estimate.
+Proof: pass the per-level estimate `norm_inner_stepApprox_laplaceKernel_le`
+through the limit `stepApprox → integralBounded`, with the grid-resolution
+slack `exp(τ/2ⁿ) → 1`. -/
+theorem norm_spectralLaplace_le_of_gapped (E : ProjectionValuedMeasure H)
+    {τ Δ : ℝ} (hτ : 0 ≤ τ) {v : H}
+    (hv : (E.proj (Set.Ici Δ)).toClm v = v) :
+    ‖spectralLaplace E v τ‖ ≤ Real.exp (-Δ * τ) * (‖v‖ * ‖v‖) := by
+  unfold spectralLaplace
+  rw [dif_pos hτ]
+  -- ⟨v, (∫ laplaceKernel τ dE) v⟩ is the limit of ⟨v, stepApprox n v⟩
+  have htend_vec := integralBounded_tendsto_stepApprox_meas E (laplaceKernel τ)
+    (laplaceKernel_bdd τ hτ) (laplaceKernel_measurable τ) v
+  have htend_inner : Filter.Tendsto
+      (fun n => @inner ℂ H _ v ((stepApprox E (laplaceKernel τ) n) v)) Filter.atTop
+      (nhds (@inner ℂ H _ v ((integralBounded E (laplaceKernel τ)
+        (laplaceKernel_bdd τ hτ) (laplaceKernel_measurable τ)) v))) :=
+    Filter.Tendsto.inner tendsto_const_nhds htend_vec
+  -- the per-level bounds converge to the clean bound
+  have htend_bound : Filter.Tendsto
+      (fun n : ℕ => Real.exp (-Δ * τ + τ / 2 ^ n) * (‖v‖ * ‖v‖)) Filter.atTop
+      (nhds (Real.exp (-Δ * τ) * (‖v‖ * ‖v‖))) := by
+    have h2 : Filter.Tendsto (fun n : ℕ => ((1 : ℝ) / 2) ^ n) Filter.atTop (nhds 0) :=
+      tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
+    have h1 : Filter.Tendsto (fun n : ℕ => τ / 2 ^ n) Filter.atTop (nhds 0) := by
+      have h3 := h2.const_mul τ
+      simpa [div_eq_mul_inv, one_div, inv_pow] using h3
+    have h4 : Filter.Tendsto (fun n : ℕ => -Δ * τ + τ / 2 ^ n) Filter.atTop
+        (nhds (-Δ * τ)) := by
+      simpa using tendsto_const_nhds.add h1
+    exact ((Real.continuous_exp.tendsto _).comp h4).mul_const _
+  exact le_of_tendsto_of_tendsto' htend_inner.norm htend_bound
+    (fun n => norm_inner_stepApprox_laplaceKernel_le E hτ hv n)
+
+#check @norm_spectralLaplace_le_of_gapped
+
+/-- Two `OrthogonalProjection`s with the same underlying continuous linear
+map are equal — the proof fields are propositional. Companion to
+`OrthogonalProjection.ext_of_diag_inner` (SpectralTheorem.lean, not in this
+file's import chain); migration note: belongs next to the structure in
+`SpectralMeasure.lean`. -/
+theorem _root_.PhysProof.OrthogonalProjection.ext_toClm
+    {P Q : OrthogonalProjection H} (h : P.toClm = Q.toClm) : P = Q := by
+  cases P; cases Q
+  simp only [OrthogonalProjection.mk.injEq]
+  exact h
+
+end ProjectionValuedMeasure
+
+/-! #### The brick, specialized to Wightman theories -/
+
+/-- **Two-point Schwinger function of a Wightman theory** at Euclidean time
+separation `τ`, along the state `v` (physically `v = φ(f)Ω`, a one-field
+state):
+
+  `schwingerTwoPoint qft v τ = ⟨v, e^{-τP₀} v⟩`,
+
+the spectral Laplace transform of the Hamiltonian's spectral measure
+`qft.spectralMeasureH`. This is the Euclidean object whose exponential
+decay rate is the mass gap — the quantity lattice QCD fits to extract
+hadron masses, here obtained for the first time on this road *from the
+Minkowski side* by genuine construction rather than delegation to a
+sorry'd existential. See the section header for what remains on the road
+to `Wightman_massGap_implies_OS_massGap`. -/
+noncomputable def schwingerTwoPoint
+    {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H) (v : H) (τ : ℝ) : ℂ :=
+  ProjectionValuedMeasure.spectralLaplace qft.spectralMeasureH.pvm v τ
+
+#check @schwingerTwoPoint
+
+/-- **Decay of the two-point Schwinger function at the spectral-gap rate.**
+If the spectral projection `E([Δ,∞))` of the Hamiltonian fixes `v`, then
+
+  ‖schwingerTwoPoint qft v τ‖ ≤ e^{-Δτ}·‖v‖²   for τ ≥ 0.
+
+This is the decay-rate-equals-gap content of OS reconstruction at the
+two-point level, proved with no forward-tube distribution theory: the
+Wick rotation of the two-point function is literally the Laplace
+transform of the spectral measure, and the gap bounds the integrand. -/
+theorem schwingerTwoPoint_decay
+    {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H) {τ Δ : ℝ} (hτ : 0 ≤ τ) {v : H}
+    (hv : (qft.spectralMeasureH.pvm.proj (Set.Ici Δ)).toClm v = v) :
+    ‖schwingerTwoPoint qft v τ‖ ≤ Real.exp (-Δ * τ) * (‖v‖ * ‖v‖) :=
+  ProjectionValuedMeasure.norm_spectralLaplace_le_of_gapped
+    qft.spectralMeasureH.pvm hτ hv
+
+#check @schwingerTwoPoint_decay
+
+/-- **Nonvacuity: a massive Wightman theory has a nonzero gapped state with
+Schwinger decay.** The `hasMassGap` predicate demands spectral weight at or
+above `Δ` (`E([Δ,∞)) ≠ 0`), so some nonzero vector is fixed by `E([Δ,∞))`
+and `schwingerTwoPoint_decay` applies to it with nontrivial content.
+This discharges the vacuity check of the Statement Verification Protocol
+for the decay theorem: its hypotheses are simultaneously instantiable in
+every theory with a mass gap. -/
+theorem exists_gapped_vector_schwingerTwoPoint_decay
+    {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H) {Δ : ℝ} (hgap : qft.hasMassGap Δ) :
+    ∃ v : H, v ≠ 0 ∧ (qft.spectralMeasureH.pvm.proj (Set.Ici Δ)).toClm v = v ∧
+      ∀ τ : ℝ, 0 ≤ τ →
+        ‖schwingerTwoPoint qft v τ‖ ≤ Real.exp (-Δ * τ) * (‖v‖ * ‖v‖) := by
+  obtain ⟨hΔ, hvanish, hne⟩ := hgap
+  -- extract a vector the above-gap projection does not annihilate
+  have hex : ∃ w : H, (qft.spectralMeasureH.pvm.proj (Set.Ici Δ)).toClm w ≠ 0 := by
+    by_contra hall
+    push_neg at hall
+    apply hne
+    apply OrthogonalProjection.ext_toClm
+    ext u
+    simpa [OrthogonalProjection.zero] using hall u
+  obtain ⟨w, hw⟩ := hex
+  refine ⟨(qft.spectralMeasureH.pvm.proj (Set.Ici Δ)).toClm w, hw,
+    (qft.spectralMeasureH.pvm.proj (Set.Ici Δ)).apply_apply w, fun τ hτ => ?_⟩
+  exact schwingerTwoPoint_decay qft hτ
+    ((qft.spectralMeasureH.pvm.proj (Set.Ici Δ)).apply_apply w)
+
+#check @exists_gapped_vector_schwingerTwoPoint_decay
+
+-- Sorry regression guards for the s711 spectral-Laplace brick (hand-placed;
+-- the auto-generated block below covers only .sorry-db entries).
+-- NOTE: `assert_no_sorry` checks for `sorryAx` only. The limit theorems carry
+-- the documented Mathlib-debt axiom `weighted_stepFun_L2_convergence`
+-- (inherited from `integralBounded` on measurable integrands — see the
+-- `spectralLaplace` docstring); the per-level estimate and both Bessel
+-- lemmas are axiom-clean (standard propext/Classical.choice/Quot.sound only),
+-- verified via #print axioms at landing time.
+assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_le_of_orthogonal_of_inner_eq
+assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_disjoint_le
+assert_no_sorry ProjectionValuedMeasure.norm_inner_stepApprox_laplaceKernel_le
+assert_no_sorry ProjectionValuedMeasure.norm_spectralLaplace_le_of_gapped
+assert_no_sorry schwingerTwoPoint_decay
+assert_no_sorry exists_gapped_vector_schwingerTwoPoint_decay
+
+end SpectralLaplaceBrick
 
 end PhysProof
 
