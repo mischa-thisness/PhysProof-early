@@ -783,3 +783,29 @@ revised_spec: Prose-only repair in PhysProof/Validation/ParticlePhysics/Asymptot
 
 - graphene_rxy_matches_rk_derived: Arithmetic verified correct (R_K/2 = 12906.4037297 in [12906.402725, 12906.404725] margin ~1.0e-3; R_K/6 = 4302.1345766 in [4302.12, 4302.14]; R_K/10 = 2581.2807459 in [2581.279745, 2581.281745]; all exact-rational memberships hold and the proposed statement would typecheck — Measurement.value/.uncertainty are both Q, and Validation->Physics.CondensedMatter import precedent exists at CondensedMatterBenchmarksTest.lean:197). But the candidate's headline premise — "nothing derives them from R_K" —
 - depicciotto_literal_encloses_derived_third: Arithmetic and spec mechanics are fine (margins 7/300 / 5/300 correct; would typecheck and build; not already landed). The refutation is on the flip-test claim that prices this as an S-tier derivation lock: the recon missed depicciotto_long_chain_contains_laughlin_band (FQHEFractionalChargeTest.lean:450-475), which ALREADY constructs the de Picciotto band from Measurement fields (value ± uncertainty) and requires it to contain the Laughlin band [0.332, 0.334]. Since 0.332 < 1/3 < 0.334, the cand
+
+## s711 batch 2a+2b RESULT (same session, post-close bonus)
+
+Landed from the wave-2 confirmed set (do NOT rebuild):
+mutation_table_proton_band_mislabel, crossvalidation_header_phantom_theorems
+(+ NEW aspect_disjoint_from_2015_tests), micius_H2_arithmetic_false,
+casimir_lamoreaux_missing_instance (+ decca_band_within_lamoreaux_band),
+qhe_alpha_inverse_missing_instance, hubble_yaml_band_tighten_60_75,
+compromise_h0_disjoint_from_both (both theorems),
+proton_charge_radius_consistent, hulse_taylor_deviation_is_exactly_17_16_sigma
+(both theorems), ybco_band_consistency_missing,
+superconductor_main_results_stale_names. Commits 9004335c6 + following.
+
+REMAINING wave-2 confirmed for pass 28 (19): fqhe_outside_band_falsifier,
+josephson_measurement_field_enclosures + josephson_missing_instances,
+bbn_deuterium_predicted + bbn_lithium7_passfalse, blackholetest_sgra_and_mass,
+gw150914_area_increase_1sigma, cow pair, nagata_visibility, Koski link fix,
+toyabe_fraction, holevo_yaml_mismatch, shannon_ratio, sub_landauer_falsifier,
+alpha_s_tighter_band_certificate, asymptotic_freedom_x4, lamb_shift_prose,
+aspect1982_disjoint (SUBSUMED by the landed crossvalidation negation — verify
+before building). Plus 19 rescoped + 98 unpriced.
+
+TOOLING carry-forward: check-bound-widening.py matches instances POSITIONALLY —
+inserting a new instance shifts indices and diffs an untouched bound against
+the new one (false WIDENING on CasimirQHETest, bypassed with documented
+SKIP_BOUND_CHECK). Fix: key instances by measurement name.

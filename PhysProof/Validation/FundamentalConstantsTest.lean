@@ -359,6 +359,22 @@ theorem gravitational_constant_consistent :
     (by simp [gravitational_constant_scaled]; norm_num)
     (by simp [gravitational_constant_scaled]; norm_num)
 
+/-- **The proton-charge-radius node's declared band, kernel-backed** (s711 pass
+    27/28, missing-instance). The `@experiment` node `proton_charge_radius`
+    declares `theory_bound [0.82, 0.88]` ("Hydrogen spectroscopy range") with
+    `pass: true`, but was the file's only node with no consistency theorem —
+    the YAML pass flag was kernel-unbacked. Band = the YAML `theory_bound`
+    exactly; 1σ interval [0.83435, 0.84715] ⊆ [0.82, 0.88] with wide margin.
+    Honest scope: the band is coarse — the superseded CODATA-2018 value
+    (0.8414 fm) would also pass — so this lock backs the declared band, not
+    the puzzle-resolution claim in the header (which stays with the cited
+    literature). -/
+theorem proton_charge_radius_consistent :
+    proton_charge_radius.consistentWith (Set.Icc (82/100) (88/100)) :=
+  Measurement.consistentWith_Icc _ _ _
+    (by simp [proton_charge_radius]; norm_num)
+    (by simp [proton_charge_radius]; norm_num)
+
 /-! ## CODATA shift detection: alpha 2018 vs 2022 -/
 
 /-- The CODATA 2018 and 2022 values of alpha^{-1} are disjoint at the 1-sigma
@@ -416,6 +432,7 @@ theorem alpha_codata_shift_is_3_1_sigma :
 #check rydberg_constant
 #check gravitational_constant_scaled
 #check proton_charge_radius
+#check proton_charge_radius_consistent
 #check alpha_codata_shift_detected
 
 /-! ## Long-chain reasoning: 3-precision-constant CODATA 2022 1σ-band witness -/

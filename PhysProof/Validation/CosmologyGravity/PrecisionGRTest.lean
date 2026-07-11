@@ -423,10 +423,33 @@ theorem gr_prediction_mem_hulse_taylor_2sigma :
   simp only [Set.mem_Icc, hulse_taylor_ratio]
   constructor <;> norm_num
 
+/-- **Exact prose pin** (s711 pass 27/28): the "~1.06σ" in the module prose is
+    EXACT in the stored literals — `1 − 0.9983 = 0.0017 = (17/16) · 0.0016`,
+    i.e. GR sits exactly `17/16 = 1.0625σ` from the Weisberg-Huang 2016
+    decay-rate ratio, strictly between the proved
+    `gr_prediction_not_mem_hulse_taylor_1sigma` (∉ 1σ) and
+    `gr_prediction_mem_hulse_taylor_2sigma` (∈ 2σ). Measurement-side
+    arithmetic pinning prose to the kernel, not a theory-side derivation.
+    Flip test: any re-timing update (e.g. `0.9983 ± 0.0017` or
+    `0.9984 ± 0.0016`) breaks this identity and forces the "~1.06σ" prose to
+    be re-derived. -/
+theorem hulse_taylor_gr_deviation_eq :
+    (1 : ℝ) - hulse_taylor_ratio.value = (17/16) * hulse_taylor_ratio.uncertainty := by
+  norm_num [hulse_taylor_ratio]
+
+/-- The GR prediction sits precisely ON the closed 17/16σ interval boundary:
+    `value + (17/16)·σ = 1` exactly. Additive sharpening; the committed 2σ
+    theorem stays as the coarse channel. -/
+theorem gr_prediction_eq_hulse_taylor_17_16_sigma_upper :
+    (1 : ℝ) = (hulse_taylor_ratio.value : ℝ) + (17/16) * hulse_taylor_ratio.uncertainty := by
+  norm_num [hulse_taylor_ratio]
+
 #check gr_prediction_mem_ppn_gamma_interval
 #check gr_prediction_mem_ppn_beta_interval
 #check gr_prediction_mem_gw_speed_interval
 #check gr_prediction_not_mem_hulse_taylor_1sigma
 #check gr_prediction_mem_hulse_taylor_2sigma
+#check hulse_taylor_gr_deviation_eq
+#check gr_prediction_eq_hulse_taylor_17_16_sigma_upper
 
 end PhysProof

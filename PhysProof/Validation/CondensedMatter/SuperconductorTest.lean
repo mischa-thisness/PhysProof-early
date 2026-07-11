@@ -106,11 +106,18 @@ high-Tc superconductors, testing quantum macroscopic coherence.
 
 - `bcs_gap_ratio_consistent`     : gap ratio in BCS prediction window [3.50, 3.56]
 - `bcs_gap_ratio_near_universal` : ratio value in [3.50, 3.56]
+- `bcs_gap_ratio_matches_derived`: measured window [3.50, 3.56] contained in the
+  DERIVED band [3, 252/65] from 2π·e^{−γ} (band width reflects Mathlib's loose γ bracket)
 - `nb_is_conventional`           : Nb T_c in [9, 10] K
 - `ybco_above_nitrogen`          : YBCO T_c > 77 K (liquid nitrogen boiling point)
-- `ybco_exceeds_bcs_limit`       : falsify simple BCS limit T_c < 40 K
+- `ybco_critical_temp_consistent`: YBCO 1σ interval [91, 93] ⊆ the node band [85, 100]
+- `ybco_exceeds_bcs_limit_violates` : falsify simple BCS limit T_c < 40 K
+- `ybco_exceeds_bcs_limit_falsified` : any theory predicting T_c(YBCO) ∈ [0, 40] K is refuted
+- `london_penetration_al_consistent` : 1σ interval [45, 55] ⊆ cited band [30, 70]
+  (containment, not a derived λ_L prediction)
 - `high_tc_low_tc_disjoint`      : Nb and YBCO temperature intervals are disjoint
 - `bcsGapRatioTest_consistent`   : TestablePrediction consistency
+- `superconductor_long_chain_bcs_vs_cuprate` : 5-way bundle
 
 ## References
 
@@ -309,6 +316,22 @@ theorem ybco_above_nitrogen :
     (ybco_critical_temp.value : ℝ) - ybco_critical_temp.uncertainty > 77 := by
   simp [ybco_critical_temp]; norm_num
 
+/-- **YBCO critical-temperature kernel-backing** (s711 pass 27/28,
+    missing-instance). The `ybco_critical_temp` `@experiment` row
+    (theory_bound `[85, 100]`, `pass: true`) had no in-file consistency
+    theorem for its band — `ybco_above_nitrogen` (> 77) bounds no upper edge
+    and the BCS-limit theorems are falsifications, not containments.
+    `T_c = 92 ± 1 K` has 1σ interval `[91, 93] ⊆ [85, 100]`, so the dashboard
+    pass flag is kernel-backed. Honest scope: both the measurement (Wu et al.
+    1987) and the `[85, 100]` high-Tc cuprate band are CITED; the content is
+    the machine-checked interval containment, not a derived prediction of
+    T_c. -/
+theorem ybco_critical_temp_consistent :
+    ybco_critical_temp.consistentWith (Set.Icc (85 : ℝ) 100) := by
+  apply Measurement.consistentWith_Icc
+  · simp [ybco_critical_temp]; norm_num
+  · simp [ybco_critical_temp]; norm_num
+
 /-! ## Falsification -/
 
 /-- Simple BCS theory predicts T_c < ~40 K for conventional superconductors.
@@ -371,6 +394,7 @@ theorem bcsGapRatioTest_consistent :
 #check bcs_gap_ratio_near_universal
 #check nb_is_conventional
 #check ybco_above_nitrogen
+#check ybco_critical_temp_consistent
 #check ybco_exceeds_bcs_limit_violates
 #check ybco_exceeds_bcs_limit_falsified
 #check high_tc_low_tc_disjoint
