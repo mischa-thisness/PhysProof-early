@@ -244,8 +244,11 @@ def jarlskog_invariant : Measurement where
 /-! ## Derived measurement: first-row unitarity -/
 
 /-- Derived measurement: |V_ud|² + |V_us|² for the first-row unitarity test.
-    Computed value: (97435/100000)² + (22500/100000)² = 9998194225/10000000000
-    ≈ 0.9998. With |V_ub|² ≈ 1.5 × 10⁻⁵ included, the full sum ≈ 1.0000.
+    Computed value: (97435/100000)² + (22500/100000)² = 9999829225/10000000000
+    ≈ 0.99998 (s711 audit corrected the earlier scrambled digit string
+    `9998194225 ≈ 0.9998`, off by 10× in the deviation-from-1; the exact value is
+    kernel-locked by `ckm_row1_sum_sq_value_eq` below). With |V_ub|² ≈ 1.5 × 10⁻⁵
+    included, the full sum ≈ 1.0000 (0.9999829 + 0.0000146 = 0.9999975).
     Uncertainty propagated approximately. -/
 def ckm_row1_sum_sq : Measurement where
   experimentName := "CKM first row unitarity |V_ud|² + |V_us|²"
@@ -256,6 +259,13 @@ def ckm_row1_sum_sq : Measurement where
   uncertainty := 4 / 10000 -- propagated uncertainty (approximate)
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
+
+/-- **Ratchet lock for the corrected docstring arithmetic** (s711): the derived
+    first-row value is exactly `9999829225/10⁻¹⁰` — the kernel now owns the digit
+    string the docstring displays, so a future scramble breaks the build. -/
+theorem ckm_row1_sum_sq_value_eq :
+    ckm_row1_sum_sq.value = 9999829225 / 10000000000 := by
+  norm_num [ckm_row1_sum_sq]
 
 /-! ## CKM hierarchy -/
 

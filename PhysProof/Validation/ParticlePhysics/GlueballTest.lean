@@ -235,7 +235,7 @@ def glueball_0mp : Measurement where
   dimension := Dimension.energy
 
 /-- QCD string tension from lattice simulations.
-    Reference: Bali et al., Phys. Lett. B 309, 378 (1993). -/
+    Reference: Bali et al., Phys. Rev. D 62, 054503 (2000). -/
 def string_tension : Measurement where
   experimentName := "QCD string tension √σ (lattice)"
   source := "Bali et al., Phys. Rev. D 62, 054503 (2000)"
@@ -328,6 +328,37 @@ theorem pionMassTest_consistent :
   · simp [pion_mass_pdg]; norm_num
   · simp [pion_mass_pdg]; norm_num
 
+/-- Phantom type for the string tension test (s711 pass 27, missing-instance). -/
+inductive StringTensionTest : Type
+
+/-- The QCD string tension as a testable prediction. The band `(0, 1)` GeV is a
+    LOOSE confinement-scale sanity band — its value here is coverage (the kernel
+    witness for the node's `pass: true`), not precision: a 420–465 MeV lattice
+    re-determination would not breach it. `string_tension` was the only
+    load-bearing node in this file with no band-membership theorem (it served
+    purely as the ratio denominator in `glueball_string_ratio_consistent`). -/
+noncomputable instance : TestablePrediction StringTensionTest where
+  theoreticalBound := Set.Ioo 0 1
+  measurement := string_tension
+
+/-- The string tension test is consistent: `[0.430, 0.450] ⊆ (0, 1)` GeV. -/
+theorem stringTensionTest_consistent :
+    TestablePrediction.isConsistent (alpha := StringTensionTest) := by
+  change string_tension.consistentWith (Set.Ioo 0 1)
+  intro x hx
+  simp [Measurement.interval, string_tension, Set.mem_Ioo, Set.mem_Icc] at *
+  exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
+/-- The tensor glueball's full 1σ interval is positive (2.360 > 0). -/
+theorem glueball_2pp_positive :
+    (0 : ℝ) < (glueball_2pp.value : ℝ) - glueball_2pp.uncertainty := by
+  simp [glueball_2pp]; norm_num
+
+/-- The pseudoscalar glueball's full 1σ interval is positive (2.525 > 0). -/
+theorem glueball_0mp_positive :
+    (0 : ℝ) < (glueball_0mp.value : ℝ) - glueball_0mp.uncertainty := by
+  simp [glueball_0mp]; norm_num
+
 /-! ## Interval disjointness: glueball mass hierarchy is rigorous -/
 
 /-- The scalar (0++) and tensor (2++) glueball intervals are disjoint.
@@ -384,5 +415,8 @@ theorem heavy_glueball_falsified (T : Prop)
 #check glueballMassGapTest_consistent
 #check PionMassTest
 #check pionMassTest_consistent
+#check stringTensionTest_consistent
+#check glueball_2pp_positive
+#check glueball_0mp_positive
 
 end PhysProof

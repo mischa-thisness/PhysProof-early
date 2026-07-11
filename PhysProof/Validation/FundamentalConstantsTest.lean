@@ -315,6 +315,20 @@ theorem alpha_inverse_2022_consistent :
     (by simp [alpha_inverse_codata2022]; norm_num)
     (by simp [alpha_inverse_codata2022]; norm_num)
 
+/-- **The CODATA-2018 α⁻¹ node's declared band, kernel-backed** (s711 pass 27,
+    missing-instance). The `@experiment` node `alpha_inverse_codata2018` declares
+    `theory_bound [137.03, 137.04]` with `pass: true`, but only the 2022 twin had a
+    consistency theorem — the 2018 value participates in the flagship 3.1σ-shift and
+    disjointness theorems while its own declared band went kernel-unbacked. Band = the
+    YAML `theory_bound` exactly. Tight drift protection is carried by
+    `alpha_codata_shift_detected` / `alpha_codata_shift_is_3_1_sigma` and the
+    CasimirQHETest exact-identity lock, not by this band. -/
+theorem alpha_inverse_2018_consistent :
+    alpha_inverse_codata2018.consistentWith (Set.Icc (13703/100) (13704/100)) :=
+  Measurement.consistentWith_Icc _ _ _
+    (by simp [alpha_inverse_codata2018]; norm_num)
+    (by simp [alpha_inverse_codata2018]; norm_num)
+
 theorem alpha_s_consistent :
     alpha_s_mz.consistentWith (Set.Icc (10/100) (13/100)) :=
   Measurement.consistentWith_Icc _ _ _

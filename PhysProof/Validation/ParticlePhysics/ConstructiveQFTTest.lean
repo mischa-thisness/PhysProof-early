@@ -17,7 +17,7 @@ links:
 - name: beta_coefficient_su2
   display_name: "Beta coefficient SU(2) (Gross-Wilczek 1973)"
   lean_def: betaCoefficient_SUN
-  value: 0.04647
+  value: 0.04644
   uncertainty: 0
   unit: "dimensionless"
   theory_bound: "(0, inf)"

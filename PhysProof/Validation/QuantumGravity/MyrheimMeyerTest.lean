@@ -29,7 +29,7 @@ contagion: 0
   theory_bound_name: "f(2) = 1/4 exact (rational closed form)"
   pass: true
   reference: "Meyer, PhD thesis, MIT (1988); Bombelli, Henson, Sorkin (2009)"
-  doi: "10.1142/S0219887809003965"
+  doi: "10.1142/S0217732309031958"
   year: 1988
   lab: "PhysProof (causal-set self-measurement)"
 - name: mm_ratio_dim4
@@ -42,7 +42,7 @@ contagion: 0
   theory_bound_name: "f(4) = 1/60 exact (rational closed form)"
   pass: true
   reference: "Myrheim, CERN-TH-2538 (1978); Meyer PhD thesis (1988)"
-  doi: "10.1142/S0219887809003965"
+  doi: "10.1142/S0217732309031958"
   year: 1978
   lab: "PhysProof (causal-set self-measurement)"
 - name: mm_dim_inferred_from_ratio
