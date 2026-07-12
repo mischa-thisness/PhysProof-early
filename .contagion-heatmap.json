@@ -3,28 +3,8 @@
     {
       "id": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "heat": 0.55,
-      "score": 60,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "uv_stability",
-      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "heat": 0.45,
-      "score": 40,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "heat": 0.35,
-      "score": 20,
+      "heat": 0.37,
+      "score": 24,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -41,10 +21,30 @@
       "poisons": []
     },
     {
+      "id": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "heat": 0.32,
+      "score": 14,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
       "id": "latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "heat": 0.315,
-      "score": 13,
+      "heat": 0.27,
+      "score": 4,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "heat": 0.27,
+      "score": 4,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -73,8 +73,8 @@
     {
       "id": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "heat": 0.15,
-      "score": -20,
+      "heat": 0.165,
+      "score": -17,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [
@@ -83,5 +83,5 @@
       "poisons": []
     }
   ],
-  "generated": "2026-07-12T16:32:35.750023"
+  "generated": "2026-07-12T17:26:01.456351"
 }

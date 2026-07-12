@@ -530,3 +530,63 @@ the first bricks of the roads each wall's own engineers had already drawn.
 Confidence 85: faithful about what was done; "walls and roads" understates
 that each brick is itself a kernel-checked theorem, and "warning lights"
 compresses four distinct detector classes into one image.
+
+## Part 3 — header-stats overhaul (interactive, 2026-07-09 → 2026-07-12)
+
+Mischa's directive: *"audit and improve all header stats and their popup
+details; give in-plain-english (intuitive) explanations, make more legible
+and interesting, more focused on pillars and primary project goals."*
+Ultracode. Commit `0cdd2a06d`, deployed and verified live.
+
+**Fleet architecture.** 3 recon agents (data-pipeline fact sheet from the
+scripts + local JSONs; mission/voice brief from STRATEGY/PITCHES/PLG docs;
+per-stat inventory) → 21 per-stat draft units returning exact edit hunks →
+3 adversarial verifiers (accuracy / template-literal traps / voice +
+pillar-focus). 122 hunks applied through a strict batch applier
+(verbatim-unique old-string gate + backtick/&amp;sub;/escape lint), then
+esbuild + unminified-inline-JS `vm.Script` parse + smoke + mobile audit
+(overflow=0 at 320/360/390/768) + a 22-modal functional probe (local code,
+production `/api/*` data): 22/22 modals rendered, 22/22 mission strips,
+0 page errors.
+
+**What shipped.** Every modal now leads with a plain-English hook (PLG
+discipline: analogies name where they break); a new `spec.mission` strip in
+`renderMetricReport` ties each stat to its pillar/goal with canonical chips;
+significance sections state good/bad direction; every pill tooltip is one
+plain sentence + click hint; new `plain-lang` modal (the pill was the only
+dead one). Two display bugs fixed: the **axiom ledger silently hid 105 of
+166 axioms** behind a stale level-0–3 bucket taxonomy with wrong names (real
+taxonomy is 0–6; "Physics Extended" alone holds 104), and the **pillars
+modal hardcoded the original five pillars** while the header pill counted
+six — `quantum-cyclic-universe` (a Companion track) never rendered; all
+pillar counts/order/copy are now data-driven. ~15 smaller repairs: the-work
+funnel bar rendered the permanent segment at 0% width; "permanent" tab said
+3 targets vs the live 15; the 12% statistic was misattributed in two modals
+(it is the s148–153 false/circular rate); energy pill mislabeled electrical
+joules as "Landauer energy"; a #bekenstein link that should be #landauer;
+stale CLAUDE.md refs for sections that moved to PROTOCOLS.md at s498.
+
+**Process notes.** (1) The accuracy verifier corrected the *orchestrator's
+own brief* — I had glossed the GUP pillar as Generalized Uncertainty
+Principle; STRATEGY.md says Grand Unified Proof. Same lesson as the s710
+reconcile fleet: the audit chain must include whoever wrote the
+instructions. (2) Two fleet runs died to session rate limits banking
+nothing as 8 large clusters; recut as 21 per-unit agents (completion is the
+salvage unit, s704), everything banked in one pass across a resume.
+(3) Near-miss: the first smoke + mobile-audit round passed green — against
+a stale `dist/` (wrangler dev serves the prebuilt bundle; `npm run build`
+must precede any local render gate). The check that told the truth was
+`curl localhost | grep <new-string>`. Memory written
+(`project_header_stats_overhaul_2026_07_12`). Heartbeat 433.
+
+## Part-3 in plain language
+
+The dashboard's front page had a row of gauges that could tell you a number
+but not what it meant, and two of the gauges were quietly lying by omission
+— one hid two-thirds of the axiom ledger behind labels from an old filing
+system, and the pillar gauge counted six campaigns on its face while its
+own detail card only knew five. We relabeled every gauge in plain words,
+pinned a small "which campaign this serves" tag under each one, and fixed
+the two liars so they read straight off the live books. Confidence 90:
+faithful on what changed and why; "liars" is slightly unfair — both bugs
+were stale display code over honest data, not dishonest data.

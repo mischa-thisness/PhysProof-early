@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-12T16:32:32.794588",
+  "generated": "2026-07-12T17:25:58.505181",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -34640,6 +34640,86 @@
       "kind": "theorem",
       "signature": "theorem transferMatrix_kernel_quadratic_nonneg {N : \u2115} (os : OSKernelDecomposition G N) (\u03b2 : \u211d) (configs : Finset (Fin N \u2192 G)) (\u03c8 : (Fin N \u2192 G) \u2192 \u2102) /- The kinetic kernel is positive semi-definite as a matrix on configs: for all \u03c6, \u03a3_{U,V} \u03c6(U)* \u00b7 exp(-\u03b2 S_kin(U,V)) \u00b7 \u03c6(V) \u2265 0. This holds because S_kin is obtained from Haar integration of a positive kernel (the temporal plaquette Boltzmann factor). -/ (hkin_psd : \u2200 (\u03c6 : (Fin N \u2192 G) \u2192 \u2102), 0 \u2264 (\u2211 U \u2208 configs, \u2211 V \u2208 configs, (starRingEnd \u2102 (\u03c6 U)) *",
       "hash": "a363e99fa7a0c85d"
+    },
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferEigenvalue2D": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 1082,
+      "name": "transferEigenvalue2D",
+      "kind": "def",
+      "signature": "noncomputable def transferEigenvalue2D (g C a : \u211d) : \u211d := Real.exp (-(g ^ 2) * C * a / 2) /",
+      "hash": "2f03de0820f45dea"
+    },
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferEigenvalue2D_pos": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 1086,
+      "name": "transferEigenvalue2D_pos",
+      "kind": "theorem",
+      "signature": "theorem transferEigenvalue2D_pos (g C a : \u211d) : 0 < transferEigenvalue2D g C a := Real.exp_pos _ /",
+      "hash": "0e060b57efa19f49"
+    },
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferEv0": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 1090,
+      "name": "transferEv0",
+      "kind": "def",
+      "signature": "noncomputable def transferEv0 (g a : \u211d) : \u211d := transferEigenvalue2D g 0 a /",
+      "hash": "00e1ecefaecef2bd"
+    },
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferEv1": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 1093,
+      "name": "transferEv1",
+      "kind": "def",
+      "signature": "noncomputable def transferEv1 (g : \u211d) (N : \u2115) (a : \u211d) : \u211d := transferEigenvalue2D g (N : \u211d) a @[simp] theorem transferEv0_eq_one (g a : \u211d) : transferEv0 g a = 1",
+      "hash": "40609293f97e5266"
+    },
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferEv0_eq_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 1096,
+      "name": "transferEv0_eq_one",
+      "kind": "theorem",
+      "signature": "@[simp] theorem transferEv0_eq_one (g a : \u211d) : transferEv0 g a = 1 := by simp [transferEv0, transferEigenvalue2D] theorem transferEv0_pos (g a : \u211d) : 0 < transferEv0 g a",
+      "hash": "2d9fb2a2dcabf591"
+    },
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferEv0_pos": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 1099,
+      "name": "transferEv0_pos",
+      "kind": "theorem",
+      "signature": "theorem transferEv0_pos (g a : \u211d) : 0 < transferEv0 g a := transferEigenvalue2D_pos g 0 a theorem transferEv1_pos (g : \u211d) (N : \u2115) (a : \u211d) : 0 < transferEv1 g N a",
+      "hash": "d577dad90bfe15bb"
+    },
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferEv1_pos": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 1102,
+      "name": "transferEv1_pos",
+      "kind": "theorem",
+      "signature": "theorem transferEv1_pos (g : \u211d) (N : \u2115) (a : \u211d) : 0 < transferEv1 g N a := transferEigenvalue2D_pos g (N : \u211d) a /",
+      "hash": "bb4fc30db301763e"
+    },
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferEv_ordered": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 1106,
+      "name": "transferEv_ordered",
+      "kind": "theorem",
+      "signature": "theorem transferEv_ordered (g : \u211d) (N : \u2115) (a : \u211d) (hg : 0 < g) (hN : 0 < N) (ha : 0 < a) : 0 < transferEv1 g N a \u2227 transferEv1 g N a < transferEv0 g a",
+      "hash": "1292f01cd33b42fd"
+    },
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::latticeMassGap_transferEv_eq": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 1122,
+      "name": "latticeMassGap_transferEv_eq",
+      "kind": "theorem",
+      "signature": "theorem latticeMassGap_transferEv_eq (g : \u211d) (N : \u2115) (a : \u211d) (ha : 0 < a) : LatticeMassGap (transferEv0 g a) (transferEv1 g N a) a = g ^ 2 * (N : \u211d) / 2",
+      "hash": "bf1f1a6b900af6a6"
+    },
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::latticeGapSurvives_2D_SUN_export": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 1131,
+      "name": "latticeGapSurvives_2D_SUN_export",
+      "kind": "theorem",
+      "signature": "theorem latticeGapSurvives_2D_SUN_export (g : \u211d) (N : \u2115) (hg : 0 < g) (hN : 0 < N) : \u2203 (gapBound : \u211d), 0 < gapBound \u2227 \u2200 (a : \u211d), 0 < a \u2192 gapBound \u2264 LatticeMassGap (transferEv0 g a) (transferEv1 g N a) a",
+      "hash": "42df5c6c18c162d3"
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::WickRotation": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",

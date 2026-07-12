@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-12T22:32:48Z",
+  "generated_at": "2026-07-12T23:26:13Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -12,8 +12,8 @@
     "total_attackable": 8,
     "total_fatigued_blocker": 0,
     "total_permanent": 15,
-    "red": 3,
-    "yellow": 5,
+    "red": 1,
+    "yellow": 7,
     "green": 0,
     "zero_attempts": 0,
     "with_postmortem": 4
@@ -49,8 +49,8 @@
       "class": "attackable",
       "verdict": "RED",
       "raw_verdict": "RED",
-      "attempts": 21,
-      "real_attempts": 20,
+      "attempts": 22,
+      "real_attempts": 21,
       "distinct_families": 2,
       "probes": 0,
       "mathlib_searches": 0,
@@ -59,87 +59,13 @@
       "ladder_max_step": 6,
       "family_counts": {
         "legacy": 1,
-        "decomposition": 1,
+        "decomposition": 2,
         "brute": 19
       },
       "sessions_touched": [
         648,
-        675
-      ],
-      "unmet": [
-        "strategy families 2/3",
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
-      "name": "theorem latticeGapSurvivesContinuumLimit_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 176,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [
-        "honest-unconditional"
-      ],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 23,
-      "real_attempts": 20,
-      "distinct_families": 2,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 3,
-      "postmortem_written": false,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 2,
-        "verification": 1,
-        "brute": 20
-      },
-      "sessions_touched": [
-        468,
-        469,
-        676,
-        708
-      ],
-      "unmet": [
-        "strategy families 2/3",
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
-      "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 416,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 26,
-      "real_attempts": 21,
-      "distinct_families": 2,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 4,
-      "postmortem_written": true,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 2,
-        "verification": 3,
-        "brute": 21
-      },
-      "sessions_touched": [
-        468,
-        469,
-        606,
-        646,
-        649,
-        672,
-        709
+        675,
+        711
       ],
       "unmet": [
         "strategy families 2/3",
@@ -263,8 +189,8 @@
       "class": "attackable",
       "verdict": "YELLOW",
       "raw_verdict": "YELLOW",
-      "attempts": 22,
-      "real_attempts": 20,
+      "attempts": 23,
+      "real_attempts": 21,
       "distinct_families": 3,
       "probes": 0,
       "mathlib_searches": 0,
@@ -275,7 +201,7 @@
         "legacy": 1,
         "verification": 1,
         "brute": 19,
-        "decomposition": 1
+        "decomposition": 2
       },
       "sessions_touched": [
         573,
@@ -283,7 +209,8 @@
         605,
         670,
         671,
-        680
+        680,
+        711
       ],
       "unmet": [
         "probes 0/3",
@@ -295,13 +222,13 @@
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
       "line": 565,
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "very-hard",
       "tags": [],
       "class": "attackable",
       "verdict": "YELLOW",
       "raw_verdict": "YELLOW",
-      "attempts": 22,
-      "real_attempts": 20,
+      "attempts": 23,
+      "real_attempts": 21,
       "distinct_families": 3,
       "probes": 0,
       "mathlib_searches": 0,
@@ -311,11 +238,88 @@
       "family_counts": {
         "verification": 2,
         "brute": 19,
-        "decomposition": 1
+        "decomposition": 2
       },
       "sessions_touched": [
         649,
         676,
+        711
+      ],
+      "unmet": [
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem latticeGapSurvivesContinuumLimit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "line": 176,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "YELLOW",
+      "raw_verdict": "YELLOW",
+      "attempts": 24,
+      "real_attempts": 21,
+      "distinct_families": 3,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 3,
+      "postmortem_written": false,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 2,
+        "verification": 1,
+        "brute": 20,
+        "decomposition": 1
+      },
+      "sessions_touched": [
+        468,
+        469,
+        676,
+        708,
+        711
+      ],
+      "unmet": [
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 416,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "YELLOW",
+      "raw_verdict": "YELLOW",
+      "attempts": 27,
+      "real_attempts": 22,
+      "distinct_families": 3,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 4,
+      "postmortem_written": true,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 2,
+        "verification": 3,
+        "brute": 21,
+        "decomposition": 1
+      },
+      "sessions_touched": [
+        468,
+        469,
+        606,
+        646,
+        649,
+        672,
+        709,
         711
       ],
       "unmet": [
