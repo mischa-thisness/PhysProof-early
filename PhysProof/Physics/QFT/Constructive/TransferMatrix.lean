@@ -1075,6 +1075,80 @@ theorem transferMatrix_kernel_quadratic_nonneg {N : ℕ}
     from by rw [hsum]]
   exact hkin_psd φ
 
+/-! ### Transfer-matrix eigenvalue EXPORT for the continuum-limit road (session 711)
+`latticeGapSurvivesContinuumLimit_unconditional` (LatticeLimit.lean:176) is a verified *gameable* existential. s573: ANY existential over the gap-defining eigenvalue data (ev0,ev1) is closable by hand-chosen witnesses, so the ONLY honest closure route is a DEFINED (non-existential) eigenvalue construction from the gauge-theory data. This section exports that for the 2-D SU(N) exactly-solvable subclass, whose transfer-matrix spectrum is the closed-form Migdal/heat-kernel spectrum (YangMills2D.lean): lambda_R = exp(-g^2 * C2(R) * a / 2) across one lattice time-step of spacing a. RESTRICTION (honest): the general 4-D two-largest-eigenvalue construction needs the spectral theorem/Mercer for compact self-adjoint integral operators on L^2(G^N,Haar) -- the Mathlib-debt axiom transferMatrix_spectral_square_root_exists above. For 2-D SU(N) the spectrum is closed-form, so transferEv0/transferEv1 are honest defs and the uniform-gap export is a genuine theorem (no axiom, no sorry). 4-D remains the open target of LatticeLimit.lean; this brick supplies the closure SHAPE and proves it on the exactly-solvable window; it does NOT touch the LatticeLimit.lean sorry. -/
+
+/-- 2-D YM transfer-matrix eigenvalue (DEFINED) for a rep of quadratic Casimir C, propagated across one lattice time-step of spacing a: lambda_C(a) = exp(-g^2*C*a/2). Closed-form Migdal/heat-kernel spectrum (Migdal 1975; Rusakov 1990; cf. YangMills2D.lean). A genuine function of g, C, a -- not an existential witness. -/
+noncomputable def transferEigenvalue2D (g C a : ℝ) : ℝ :=
+  Real.exp (-(g ^ 2) * C * a / 2)
+
+/-- Every 2-D YM transfer eigenvalue is strictly positive. -/
+theorem transferEigenvalue2D_pos (g C a : ℝ) : 0 < transferEigenvalue2D g C a :=
+  Real.exp_pos _
+
+/-- Ground-state (trivial-rep, C2=0) eigenvalue lambda_0(a)=exp(0)=1. -/
+noncomputable def transferEv0 (g a : ℝ) : ℝ := transferEigenvalue2D g 0 a
+
+/-- First-excited (adjoint-rep, C2=N for SU(N)) eigenvalue lambda_1(a)=exp(-g^2*N*a/2). -/
+noncomputable def transferEv1 (g : ℝ) (N : ℕ) (a : ℝ) : ℝ :=
+  transferEigenvalue2D g (N : ℝ) a
+
+@[simp] theorem transferEv0_eq_one (g a : ℝ) : transferEv0 g a = 1 := by
+  simp [transferEv0, transferEigenvalue2D]
+
+theorem transferEv0_pos (g a : ℝ) : 0 < transferEv0 g a :=
+  transferEigenvalue2D_pos g 0 a
+
+theorem transferEv1_pos (g : ℝ) (N : ℕ) (a : ℝ) : 0 < transferEv1 g N a :=
+  transferEigenvalue2D_pos g (N : ℝ) a
+
+/-- Eigenvalue ordering for the concrete 2-D SU(N) instance: for g>0, N>=1, a>0, 0 < lambda_1(a) < lambda_0(a). -/
+theorem transferEv_ordered (g : ℝ) (N : ℕ) (a : ℝ)
+    (hg : 0 < g) (hN : 0 < N) (ha : 0 < a) :
+    0 < transferEv1 g N a ∧ transferEv1 g N a < transferEv0 g a := by
+  refine ⟨transferEv1_pos g N a, ?_⟩
+  have hNpos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr hN
+  have hprod : 0 < g ^ 2 * (N : ℝ) * a :=
+    mul_pos (mul_pos (pow_pos hg 2) hNpos) ha
+  have hneg : -(g ^ 2) * (N : ℝ) * a / 2 < 0 := by
+    have h : -(g ^ 2) * (N : ℝ) * a / 2 = -(g ^ 2 * (N : ℝ) * a) / 2 := by ring
+    rw [h]; linarith [hprod]
+  have hlt := Real.exp_lt_exp.mpr hneg
+  rw [Real.exp_zero] at hlt
+  rw [transferEv0_eq_one]
+  simpa [transferEv1, transferEigenvalue2D] using hlt
+
+/-- The exported 2-D SU(N) lattice mass gap is exactly g^2*N/2, INDEPENDENT of a>0. This a-independence is why the gap survives a->0 on this subclass. (g^2*N/2 = massGap_2D_SUN g N of YangMills2D.lean by definition.) -/
+theorem latticeMassGap_transferEv_eq (g : ℝ) (N : ℕ) (a : ℝ) (ha : 0 < a) :
+    LatticeMassGap (transferEv0 g a) (transferEv1 g N a) a = g ^ 2 * (N : ℝ) / 2 := by
+  have ha' : a ≠ 0 := ne_of_gt ha
+  rw [transferEv0_eq_one]
+  simp only [LatticeMassGap, transferEv1, transferEigenvalue2D, div_one, Real.log_exp]
+  rw [div_eq_iff ha']
+  ring
+
+/-- s573-approved NON-VACUOUS export: the 2-D SU(N) lattice mass gap admits a uniform positive lower bound across ALL lattice spacings, stated over the DEFINED eigenvalue functions transferEv0/transferEv1 (not existential witnesses -> s573 gaming unavailable). gapBound = g^2*N/2 > 0 is achieved with equality at every a>0. INTENDED GENERAL RESTATEMENT (documented, NOT proved -- 4-D open): the LatticeLimit.lean target has identical shape (exists gapBound>0, forall a>0, gapBound <= LatticeMassGap (evDef0 a)(evDef1 a) a) with evDef0/evDef1 the two largest eigenvalues of the 4-D Wilson transfer matrix (needs spectral theorem/Mercer axiom + Balaban RG + cluster expansion, ~1500pp). This brick does NOT touch the LatticeLimit.lean sorry. -/
+theorem latticeGapSurvives_2D_SUN_export (g : ℝ) (N : ℕ) (hg : 0 < g) (hN : 0 < N) :
+    ∃ (gapBound : ℝ), 0 < gapBound ∧
+      ∀ (a : ℝ), 0 < a →
+        gapBound ≤ LatticeMassGap (transferEv0 g a) (transferEv1 g N a) a := by
+  refine ⟨g ^ 2 * (N : ℝ) / 2, ?_, ?_⟩
+  · have hNpos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr hN
+    have : 0 < g ^ 2 * (N : ℝ) := mul_pos (pow_pos hg 2) hNpos
+    linarith
+  · intro a ha
+    exact le_of_eq (latticeMassGap_transferEv_eq g N a ha).symm
+
+-- Smoke test (CLAUDE.md principle 6): the export on SU(2) with unit coupling.
+example : ∃ (gapBound : ℝ), 0 < gapBound ∧
+    ∀ (a : ℝ), 0 < a →
+      gapBound ≤ LatticeMassGap (transferEv0 1 a) (transferEv1 1 2 a) a :=
+  latticeGapSurvives_2D_SUN_export 1 2 (by norm_num) (by norm_num)
+
+#check @transferEv0
+#check @transferEv1
+#check @latticeGapSurvives_2D_SUN_export
+
 end PhysProof.Constructive
 
 -- ============================================================
@@ -1104,5 +1178,16 @@ assert_no_sorry transferMatrix_squareRoot_extract
 assert_no_sorry transferMatrix_squareRoot_extract_spec
 assert_no_sorry transferMatrix_squareRoot_pointwise_factor
 assert_no_sorry transferMatrix_squareRoot_extract_comp_eq
+-- Session 711 — 2D SU(N) transfer-eigenvalue export brick
+assert_no_sorry transferEigenvalue2D
+assert_no_sorry transferEigenvalue2D_pos
+assert_no_sorry transferEv0
+assert_no_sorry transferEv1
+assert_no_sorry transferEv0_eq_one
+assert_no_sorry transferEv0_pos
+assert_no_sorry transferEv1_pos
+assert_no_sorry transferEv_ordered
+assert_no_sorry latticeMassGap_transferEv_eq
+assert_no_sorry latticeGapSurvives_2D_SUN_export
 end PhysProof.Constructive
 -- ============================================================
