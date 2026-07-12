@@ -57,25 +57,50 @@ PROJECT_DIR = Path(os.environ.get("PROJECT_DIR", Path(__file__).resolve().parent
 CACHE_DIR = PROJECT_DIR / ".llm-narrative-cache"
 ERROR_LOG = PROJECT_DIR / ".llm-narrative.error.log"
 STATS_FILE = PROJECT_DIR / ".llm-narrative.stats.json"
-MAX_INPUT_BYTES = 200_000
-TIMEOUT_SECS = 300  # 5 minutes (session 576: restored from the 308 tightening
-                    # to 180s — a real opus synthesis over the 200KB digest can
-                    # take 60-150s, and the directive is fresh > fast)
-# Session 576: raised from "0.50". The 200KB digest is ~50K input tokens; at
-# Opus pricing that's ~$0.75 of INPUT alone, so the old $0.50 cap aborted the
-# call before it could generate (rc=1, ~32-char budget message) — it had been
-# silently failing and serving stale since 2026-04-25. The directive is "token
-# cost does not matter; the briefing must be fresh every session." Session 711:
-# raised $3.00 → $5.00 when the default model moved to Fable 5 (pricing tier
-# above Opus; observed Opus cost was ~$0.87/call — watch
-# .llm-narrative.stats.json and trim if Fable 5 runs hot).
-MAX_BUDGET_USD = "5.00"
-# Session 711 (Mischa directive): prefer Fable 5 for the narrative synthesis;
-# Opus is the fallback when the CLI rejects the model id (older harness).
-# Override with PHYSPROOF_LLM_MODEL.
+# s711 v3 (Fable-native rebuild, Mischa's "best Fable narrative synthesizer"
+# directive). All knobs env-overridable; defaults sized for Fable 5.
+#
+# INPUT CAP: 200KB → 400KB. Fable 5's context window is 1M tokens (verified
+# via the CLI probe's modelUsage.contextWindow); the old cap was Opus-era
+# conservatism. The enriched digest (trust factors, detector reports, open
+# proposals, process experiments, wall rotation) fits comfortably.
+MAX_INPUT_BYTES = int(os.environ.get("PHYSPROOF_NARRATIVE_INPUT_BYTES", "400000"))
+# TIMEOUT: high-effort Fable over a 400KB digest thinks before writing;
+# 300s was sized for effortless Opus. Cache makes the long path rare.
+TIMEOUT_SECS = int(os.environ.get("PHYSPROOF_NARRATIVE_TIMEOUT", "480"))
+# BUDGET HISTORY: $0.50 (below the call's own input cost — silently failed
+# and served stale for weeks, found s576) → $3.00 (s576) → $5.00 (s711 Fable
+# move) → $10.00 (s711 v3: bigger digest + high effort; the s711 probe also
+# found ~$0.75/call of pure HARNESS overhead — 52K tokens of system prompt,
+# tools, MCP schemas, skills — which v3 eliminates via --system-prompt +
+# --strict-mcp-config + --disable-slash-commands, so the cap buys narrative,
+# not scaffolding). The cap is a runaway circuit breaker, NOT routine cost
+# control — the SHA1 content cache is the cost control. Watch
+# .llm-narrative.stats.json last_cost_usd; a cap set below the real call
+# cost silently degrades the briefing (the s576 failure mode).
+MAX_BUDGET_USD = os.environ.get("PHYSPROOF_NARRATIVE_BUDGET", "10.00")
+# MODEL (s711, Mischa directive): Fable 5 with Opus fallback — both a native
+# CLI --fallback-model AND a wrapper-level retry; true served-model provenance
+# is read from the result JSON's modelUsage keys and stamped in the footer.
 MODEL = os.environ.get("PHYSPROOF_LLM_MODEL", "claude-fable-5")
 FALLBACK_MODEL = "opus"  # alias for latest Opus
 USED_MODEL = MODEL  # set by call_claude to whichever model actually answered
+# EFFORT: the CLI's reasoning-effort level (low|medium|high|xhigh|max).
+# high is the sweet spot for a single-shot synthesis; xhigh/max spend
+# substantially more thinking for marginal gain on this task shape.
+EFFORT = os.environ.get("PHYSPROOF_NARRATIVE_EFFORT", "high")
+# v3: the call is a PURE SYNTHESIS — it needs no tools, no MCP, no skills,
+# no agentic system prompt. A short custom system prompt replaces the ~52K
+# token Claude Code harness prompt (cheaper, faster, and the model cannot
+# wander into tool use).
+SYSTEM_PROMPT = (
+    "You are the narrative synthesis engine for PhysProof, a Lean 4 "
+    "formalization project whose highest discipline is honesty (a claim the "
+    "inputs do not support must not be made; a `sorry` is always the right "
+    "answer for open work). You write a dense, evidence-cited letter from "
+    "the project's current session to its next session. You have no tools; "
+    "everything you need is in the user message. Follow its output contract "
+    "exactly: no preamble, no sign-off, start at the first ### heading.")
 
 # Session 576: the old nested-skip (CLAUDECODE/CLAUDE_CODE_ENTRYPOINT →
 # short-circuit to stale cache) was REMOVED. Its premise — that the parent
@@ -104,6 +129,10 @@ MIN_HEADINGS_FOR_VALID = 4
 # (right headings) can still be near-empty fluff; reject anything well under the
 # floor so it isn't cached and served on later runs.
 MIN_WORDS_FOR_VALID = 400
+# s711 v3: evidence floor. The prompt requires every claim to carry a concrete
+# citation; a narrative with almost none is confident fluff and must not cache.
+MIN_CITATIONS_FOR_VALID = 6
+WARN_CITATIONS_BELOW = 12
 MAX_CONSECUTIVE_FAILURES_BEFORE_STUCK_EVENT = 3
 
 
@@ -121,7 +150,7 @@ def journal_files(n: int) -> List[Path]:
     return [p for _, p in pairs[-n:]]
 
 
-def trim_journal(body: str, max_chars: int = 6000) -> str:
+def trim_journal(body: str, max_chars: int = 9000) -> str:
     """Extract the load-bearing sections of a journal for LLM input.
     Keeps Goal, What we proved, What we advanced, What I learned, Next notes;
     drops boilerplate, commit lists, raw code blocks, and template scaffolding."""
@@ -331,6 +360,101 @@ def priority_fatigue_snapshot(top: int = 6) -> str:
     return "\n".join(lines).strip()
 
 
+def _read_json(name: str) -> Optional[dict]:
+    p = PROJECT_DIR / name
+    if not p.exists():
+        return None
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def trust_factor_snapshot() -> str:
+    """s711 v3: per-declaration trust distribution — lets the narrative see
+    WHERE the proved surface is weakest and why (the scanner sections show
+    counts; this shows the shape)."""
+    rep = _read_json(".trust-factors.json")
+    if not rep:
+        return ""
+    st = rep.get("stats", {})
+    lines = [f"scored={st.get('count')} mean={st.get('mean')} median={st.get('median')} "
+             f"done_below_50={st.get('done_count_below_50', st.get('count_below_50'))}"]
+    for e in (st.get("ten_lowest") or [])[:10]:
+        lines.append(f"- {e.get('score')} {e.get('name')} <- {e.get('dominant_factor')}")
+    return "\n".join(lines)
+
+
+def detector_findings_snapshot() -> str:
+    """s711 v3: live honesty-detector state (degenerate-witness mode-b sites,
+    refused-escape registry, name-claim highs). The narrative is the one
+    reader holding every source at once — surfacing detector findings here
+    lets it connect them to threads and tensions."""
+    parts: List[str] = []
+    dw = _read_json(".degenerate-witness-report.json")
+    if dw:
+        mb = dw.get("mode_b_findings") or []
+        if mb:
+            names = ", ".join(f.get("name", "?") for f in mb[:10])
+            parts.append(f"degenerate-witness mode-b ({len(mb)} done theorems with "
+                         f"disclosed weak witnesses, gate held until triage): {names}")
+        rv = dw.get("registry_violations") or []
+        if rv:
+            parts.append(f"REFUSED-ESCAPE REGISTRY VIOLATIONS: {len(rv)} — urgent")
+    nc = _read_json(".name-claim-report.json")
+    if nc:
+        highs = [f for f in nc.get("findings", []) if f.get("severity") == "high"]
+        if highs:
+            parts.append("name-claim HIGH (near-certain compiled false identifiers): "
+                         + ", ".join(f.get("decl_name", "?") for f in highs[:5]))
+    return "\n".join(parts)
+
+
+def open_proposals_snapshot() -> str:
+    """s711 v3: the governance queue — proposals awaiting Mischa are standing
+    context the narrative should track across sessions (what is blocked on a
+    decision vs on work)."""
+    q = _read_json(".proposals.json")
+    if not q:
+        return ""
+    rows = [f"- {p.get('id')}: {p.get('title')}"
+            for p in q.get("proposals", []) if p.get("status") == "open"]
+    return "\n".join(rows[:16])
+
+
+def process_experiments_snapshot() -> str:
+    """s711 v3: the MEASURE limb — before/after verdicts on enacted process
+    changes, so the narrative can report whether past process bets paid off."""
+    try:
+        r = subprocess.run(
+            ["python3", str(PROJECT_DIR / "scripts" / "process-experiment.py"),
+             "list", "--brief"],
+            cwd=str(PROJECT_DIR), capture_output=True, text=True,
+            timeout=20, check=False)
+        out = (r.stdout or "").strip()
+        return "" if out.startswith("(no process experiments") else out[:2500]
+    except Exception:
+        return ""
+
+
+def wall_rotation_snapshot() -> str:
+    """s711 v3: the objective composer's fresh-vs-walls partition — the
+    narrative must speak the same language (walls are rotation, not swings)."""
+    plan = _read_json(".session-execution-plan.json")
+    if not plan:
+        return ""
+    parts: List[str] = []
+    prim = plan.get("primary")
+    if prim:
+        parts.append(f"primary (fresh): {prim.get('name')} (triage {prim.get('triage')})")
+    w = plan.get("wall_rotation")
+    if w:
+        parts.append(f"wall rotation (secondary, do-not-swing): {w.get('name')} — "
+                     f"{w.get('attempts')} attempts; referent: {w.get('referent') or '?'} "
+                     f"(+{max(0, int(plan.get('walls_total') or 1) - 1)} more walls)")
+    return "\n".join(parts)
+
+
 def build_digest(n_journals: int, m_heartbeats: int) -> str:
     """Assemble the multi-source digest fed to claude -p as user prompt input."""
     chunks: List[str] = []
@@ -370,10 +494,37 @@ def build_digest(n_journals: int, m_heartbeats: int) -> str:
         chunks.append("\n## Ranked targets + fatigue flags (the scanner-ranked plan; "
                       "do NOT recommend a FATIGUED target as a fresh swing)\n\n" + pf)
 
+    tf = trust_factor_snapshot()
+    if tf:
+        chunks.append("\n## Trust-factor distribution (per-declaration composite; "
+                      "where the proved surface is weakest and why)\n\n" + tf)
+
+    det = detector_findings_snapshot()
+    if det:
+        chunks.append("\n## Live honesty-detector findings (degenerate-witness / "
+                      "name-claim; connect these to threads and tensions)\n\n" + det)
+
+    props = open_proposals_snapshot()
+    if props:
+        chunks.append("\n## Open governance proposals (awaiting Mischa — track what "
+                      "is blocked on a decision vs on work)\n\n" + props)
+
+    pex = process_experiments_snapshot()
+    if pex:
+        chunks.append("\n## Process-experiment ledger (did past process changes "
+                      "help? cite verdicts when relevant)\n\n" + pex)
+
+    wr = wall_rotation_snapshot()
+    if wr:
+        chunks.append("\n## Session objective partition (fresh primary vs FATIGUED "
+                      "wall rotation — speak this same language)\n\n" + wr)
+
     prev = previous_narrative()
     if prev:
         chunks.append("\n## Previous session's narrative (continuity — note what "
-                      "resolved, churned, or reversed; do NOT repeat it verbatim)\n\n" + prev)
+                      "resolved, churned, or reversed; do NOT repeat it verbatim. "
+                      "You MUST grade its 'build on' recommendations against what "
+                      "the journals show actually happened)\n\n" + prev)
 
     digest = "\n".join(chunks).strip()
     # Hard cap
@@ -385,61 +536,80 @@ def build_digest(n_journals: int, m_heartbeats: int) -> str:
 PROMPT_TEMPLATE = """You are generating the **narrative synthesis section** of
 the PhysProof session briefing, for a new session starting now. The reader is
 *you in the next session* — treat this as a letter to yourself, not a report.
+You hold every input source at once; the scanner-built briefing sections each
+see only their own file. Your unique value is CROSS-SOURCE sight: threads no
+single scanner can see, and contradictions between sources that each look
+fine alone.
 
-The inputs below are: last journals (trimmed), last heartbeats ("to the next me"),
-cross-session event digest (patterns/pivots/discoveries), the project's open
-koans, the current sorry-db snapshot, the previous session's narrative (for
-continuity), and the scanner-ranked targets with fatigue flags.
+The inputs below are: last journals (trimmed), last heartbeats ("to the next
+me"), cross-session event digest, open koans, the sorry-db snapshot, the
+scanner-ranked targets with fatigue flags, the trust-factor distribution,
+live honesty-detector findings, open governance proposals, the
+process-experiment ledger, the session-objective partition (fresh primary vs
+wall rotation), and the previous session's narrative.
 
 ## Your output
 
-Produce **700–1400 words** of dense markdown structured exactly as:
+Produce **800–1600 words** of dense markdown structured exactly as:
 
-### Where we are (3-5 sentences)
+### Where we are (3-6 sentences)
 The texture of this moment in the project. Not a status report — the *shape*.
 What's the center of gravity? What's settling vs. what's shifting?
 
 ### Threads across the last 10 sessions
-4-8 bullets. Each bullet is a thematic thread with evidence spans (e.g.
-"sessions 268-273: domain-balance closure via Validation/"). Prioritize
-threads the *scanner-based* briefing sections can't see (tone shifts, shape
-of work, emerging capstones, reversals-of-direction).
+5-8 bullets. **The FIRST bullet is mandatory calibration**: grade the
+previous narrative's "What this session should build on" against what the
+journals show actually happened — followed / ignored / reversed, with
+citations. (If no previous narrative is provided, say so in one line.)
+Remaining bullets are thematic threads with evidence spans. Prioritize
+threads the scanner sections can't see: tone shifts, shape-of-work changes,
+emerging capstones, reversals, and detector findings that rhyme with older
+incidents.
 
 ### Accelerating vs. decelerating
 Two short lists. **Accelerating:** practices, tools, target classes, or
 beliefs that are compounding. **Decelerating:** things losing traction,
-becoming brittle, or being eclipsed.
+becoming brittle, or being eclipsed. Cite the evidence for each entry.
 
 ### Unresolved tensions
-2-4 items where the project is holding two things in tension and hasn't
-collapsed to one side — e.g. "breadth-first validation vs. depth-first
-capstones"; "axiom-discharged `done` vs. honest-count pressure". Name the
-tension precisely.
+2-4 items where the project holds two things in tension without collapsing
+to one side. Name each tension precisely. **Include here any cross-source
+CONTRADICTION you find** — a ranked plan pointing where triage forbids, a
+carry-forward claim the journals refute, counts that disagree between
+sources. One caught contradiction is worth more than a page of smooth prose;
+say plainly which source you believe and why.
 
 ### What this session should build on
-3-5 concrete recommendations. Each one cites the thread or heartbeat it
-follows from. Not a to-do list — a *directional read*. Prefer recommendations
-that are one step removed from the literal "what should happen next" bullets
-the scanner-based carryforward already surfaces. Stay consistent with the
-ranked targets in the inputs, and **never recommend a target flagged FATIGUED
-as a fresh swing** — if the ranked plan points at one, name that and redirect to
-the charter build-queue rather than endorsing another attempt.
+3-5 concrete recommendations. Each cites the thread, heartbeat, detector
+finding, or proposal it follows from. Not a to-do list — a *directional
+read*, one step removed from the literal carryforward bullets. Rules:
+- Stay consistent with the ranked targets and the objective partition.
+- **Never recommend a FATIGUED target as a fresh swing.** Walls are
+  *rotation*, not attack: if one matters now, recommend its NAMED REFERENT
+  brick (the charter build its postmortems specify), and say so in those
+  terms.
+- If a recommendation depends on an open proposal, name the proposal id —
+  blocked-on-decision is different from blocked-on-work.
 
 ### One question worth holding
-A single koan-form question that crystallizes the ambient uncertainty. This
-is the one the reader should keep in the back of their mind during today's
-work.
+A single koan-form question that crystallizes the ambient uncertainty — the
+one the reader should keep in the back of their mind during today's work.
 
 ## Constraints
 
 - **No preamble.** Start directly with `### Where we are`. Output only the
-  narrative itself — do not describe your process, weigh alternative drafts, or
-  add a sign-off. No leading `---` rule.
+  narrative itself — no process notes, no sign-off, no leading `---` rule.
+- **Evidence floor.** Every bullet and every named claim carries at least one
+  concrete citation (sNNN / hb NNN / a named theorem, file, or proposal id).
+  A claim you cannot cite does not belong in the narrative.
+- **Thin evidence is said thinly.** If a thread rests on a single event, say
+  so ("single data point"); never let prose rhythm imply more support than
+  the inputs contain. Never assert kernel-checked status the inputs don't
+  show — prefer "the journal claims X" over bare X where you are inferring.
 - **No lists of raw counts** — the briefing has stats elsewhere. Talk in
   texture, direction, and shape.
-- **Cite evidence.** Every claim should name a session, heartbeat, or event.
-- **Continuity.** A previous-session narrative is provided. Note what resolved,
-  churned, or reversed since then — do not repeat it verbatim.
+- **Continuity without repetition.** Note what resolved, churned, or
+  reversed since the previous narrative — do not repeat it verbatim.
 - **Plain markdown.** No HTML, no tables, no code blocks. Prose and bullets.
 - **No emojis** unless one appears in a verbatim quote.
 
@@ -463,14 +633,15 @@ def call_claude(digest: str) -> Tuple[bool, str, Optional[float]]:
     once to FALLBACK_MODEL (Opus). Sets the module-global USED_MODEL to the
     model that actually answered so the footer records true provenance.
     Never raises."""
-    global USED_MODEL
+    # USED_MODEL provenance is set inside _call_claude_model: initialized to
+    # the requested model, then refined from the result JSON's modelUsage
+    # (the CLI's native --fallback-model may serve a different model than
+    # requested). The wrapper must NOT overwrite it after the fact.
     ok, body, cost = _call_claude_model(digest, MODEL)
     if ok or MODEL == FALLBACK_MODEL:
-        USED_MODEL = MODEL
         return ok, body, cost
     _log_error(f"model {MODEL!r} failed ({body[:200]!r}) — falling back to {FALLBACK_MODEL!r}")
     ok2, body2, cost2 = _call_claude_model(digest, FALLBACK_MODEL)
-    USED_MODEL = FALLBACK_MODEL
     total_cost = (cost or 0.0) + (cost2 or 0.0)
     return ok2, body2, (total_cost if total_cost else None)
 
@@ -484,15 +655,29 @@ def _call_claude_model(digest: str, model: str) -> Tuple[bool, str, Optional[flo
     Prompt on stdin (not argv) removes the Linux single-argument ceiling
     (MAX_ARG_STRLEN ~131KB), which the 200KB input cap could otherwise exceed.
     The JSON result carries `total_cost_usd`, recorded so spend is auditable."""
+    global USED_MODEL
+    USED_MODEL = model  # refined from modelUsage below when the JSON carries it
     claude_bin = shutil.which("claude")
     if not claude_bin:
         return False, "`claude` CLI not on PATH", None
 
     prompt = PROMPT_TEMPLATE.format(digest=digest)
     try:
+        # s711 v3 slim invocation: this is a PURE one-shot synthesis. The
+        # default agentic harness prompt costs ~52K tokens (~$0.75) per call
+        # (system prompt + tools + MCP schemas + skills, measured by probe) —
+        # replaced by a ~120-word SYSTEM_PROMPT; MCP and skills disabled.
+        # --effort engages Fable 5's reasoning; --fallback-model is the native
+        # belt under the wrapper-level Opus retry; true served-model
+        # provenance comes from the result JSON's modelUsage keys.
         r = subprocess.run(
             [claude_bin, "-p",
              "--model", model,
+             "--fallback-model", FALLBACK_MODEL,
+             "--effort", EFFORT,
+             "--system-prompt", SYSTEM_PROMPT,
+             "--strict-mcp-config",
+             "--disable-slash-commands",
              "--max-budget-usd", MAX_BUDGET_USD,
              "--no-session-persistence",
              "--dangerously-skip-permissions",
@@ -540,6 +725,17 @@ def _call_claude_model(digest: str, model: str) -> Tuple[bool, str, Optional[flo
                     break
             is_error = bool(obj.get("is_error"))
             subtype = obj.get("subtype")
+            # s711 v3: true served-model provenance. With --fallback-model the
+            # CLI may serve a different model than requested; modelUsage keys
+            # name what actually ran (pick the highest-output entry).
+            mu = obj.get("modelUsage")
+            if isinstance(mu, dict) and mu:
+                try:
+                    USED_MODEL = max(
+                        mu.items(),
+                        key=lambda kv: (kv[1] or {}).get("outputTokens", 0))[0]
+                except Exception:
+                    pass
     except (ValueError, TypeError):
         pass  # not JSON → treat raw stdout as the body (text fallback)
 
@@ -560,7 +756,60 @@ def _call_claude_model(digest: str, model: str) -> Tuple[bool, str, Optional[flo
                   f"≥{MIN_WORDS_FOR_VALID} words); refusing to cache")
         _log_error(reason)
         return False, reason, cost
+
+    # s711 v3 quality gates. REJECT only on blatant fluff (evidence floor is
+    # the prompt's own hard rule); everything softer is a WARNING recorded in
+    # stats and appended as a visible advisory — a false-positive rejection
+    # burns a call and serves stale, which is worse than a flagged narrative.
+    cites = len(re.findall(
+        r"\b(?:s\d{3}\b|hb\s?\d{2,3}\b|session\s\d{3}\b|heartbeat\s\d{2,3}\b|prop-\d{4}-\d{2}-\d{2}-\d{3})",
+        body, re.IGNORECASE))
+    if cites < MIN_CITATIONS_FOR_VALID:
+        reason = (f"evidence-floor failure: only {cites} concrete citations "
+                  f"(sNNN / hb NNN / proposal ids; need ≥{MIN_CITATIONS_FOR_VALID}) "
+                  f"across {words} words; refusing to cache uncited prose")
+        _log_error(reason)
+        return False, reason, cost
+    warnings: List[str] = []
+    if cites < WARN_CITATIONS_BELOW:
+        warnings.append(f"citation density low ({cites} < {WARN_CITATIONS_BELOW})")
+    warnings.extend(_fatigued_endorsement_warnings(body))
+    global LAST_QUALITY_WARNINGS
+    LAST_QUALITY_WARNINGS = warnings
+    if warnings:
+        _log_error("quality warnings (accepted, flagged): " + "; ".join(warnings))
+        body += ("\n\n_(narrative quality warnings — " + "; ".join(warnings)
+                 + "; see .llm-narrative.stats.json)_")
     return True, body, cost
+
+
+LAST_QUALITY_WARNINGS: List[str] = []
+
+
+def _fatigued_endorsement_warnings(body: str) -> List[str]:
+    """s711 v3: mechanical backstop for the prompt's never-swing-at-FATIGUED
+    rule. Heuristic and deliberately WARNING-only: flags a FATIGUED target
+    name appearing in the 'build on' section without wall/rotation/referent
+    framing nearby. (The s605 failure — the narrative endorsing the ranker's
+    FATIGUED #1 — becomes visible even if the prompt rule regresses.)"""
+    pr = _read_json(".priority-ranking.json") or {}
+    fatigued = {str(t.get("name")) for t in pr.get("targets", [])
+                if str(t.get("triage_verdict", "")).upper() == "FATIGUED" and t.get("name")}
+    if not fatigued:
+        return []
+    m = re.search(r"### What this session should build on(.*?)(?:###|\Z)", body, re.S)
+    if not m:
+        return []
+    section = m.group(1)
+    REDIRECT = re.compile(r"wall|rotation|referent|do not|don't|never|charter|brick|blocked", re.I)
+    out = []
+    for name in fatigued:
+        for line in section.splitlines():
+            if name in line and not REDIRECT.search(line):
+                out.append(f"possible FATIGUED endorsement: {name!r} in build-on "
+                           f"section without wall/referent framing")
+                break
+    return out
 
 
 def _log_error(message: str) -> None:
@@ -604,6 +853,9 @@ def _record_attempt(ok: bool, cost: Optional[float] = None) -> dict:
         stats["last_cost_usd"] = round(float(cost), 4)
         stats["total_cost_usd"] = round(float(stats.get("total_cost_usd", 0.0) or 0.0)
                                         + float(cost), 4)
+    stats["last_model"] = USED_MODEL
+    stats["last_effort"] = EFFORT
+    stats["last_quality_warnings"] = LAST_QUALITY_WARNINGS
     if ok:
         stats["total_successes"] = int(stats.get("total_successes", 0)) + 1
         stats["consecutive_failures"] = 0
@@ -685,8 +937,9 @@ def cache_key(digest: str) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1] if __doc__ else "")
-    ap.add_argument("--journals", type=int, default=10,
-                    help="Number of recent journals to include (default 10)")
+    ap.add_argument("--journals", type=int, default=14,
+                    help="Number of recent journals to include (default 14; s711 v3 "
+                         "raised from 10 with the Fable-5 input cap)")
     ap.add_argument("--heartbeats", type=int, default=20,
                     help="Number of recent heartbeats to include (default 20, "
                          "matching the briefing composer's s_llm_narrative call)")
@@ -733,9 +986,11 @@ def main() -> int:
         cost_str = f"${last_cost:.4f}" if isinstance(last_cost, (int, float)) else "n/a"
         total_cost = float(stats.get("total_cost_usd", 0.0) or 0.0)
         full = body.rstrip() + (
-            f"\n<!-- llm-narrative: fresh key={key[:8]} model={USED_MODEL} sess={sess} "
+            f"\n<!-- llm-narrative: fresh key={key[:8]} model={USED_MODEL} "
+            f"effort={EFFORT} input={len(digest)}B sess={sess} "
             f"stats=success_rate={stats['total_successes']}/{stats['total_attempts']} "
-            f"cost={cost_str} total_cost=${total_cost:.2f} -->"
+            f"cost={cost_str} total_cost=${total_cost:.2f}"
+            f"{' warnings=' + str(len(LAST_QUALITY_WARNINGS)) if LAST_QUALITY_WARNINGS else ''} -->"
         )
         if not args.stdout_only:
             try:
