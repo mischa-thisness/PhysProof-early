@@ -436,9 +436,47 @@ NUMERIC-INTERVAL + DOC-CONTRADICTION checks), `trust-factor.py`
 (per-declaration 0-100 multiplicative-penalty score, every factor recorded
 — the score must decompose or it is itself an overclaim).
 
-## Part-2 wave results (filled at close-out)
+## Part-2 wave results (final)
 
-- (waves 2-3 land here)
+**Wave 1 (Fable 5, 8 agents — 2 landed pre-rate-limit, 6 resumed post-reset, 8/8 done):**
+
+- `cpt_preserves_mass_gap_of_pvm_commutes` — sorry-free (81 LOC).
+- Mathlib-debt registry +20 — yang-mills 21→2, gup 4→3.
+- **CechSetCohomology.lean (647 LOC, zero axioms, zero sorries)** +
+  SheafOfSorries promotion — **`H0_global_sections_unconditional` PROVED,
+  `H1_cech_blocked_unconditional` PROVED nondegenerately** (hollow-triangle
+  1-cocycle-not-coboundary, 27 kernel-checked cases); H2 restated with one
+  honest sorry (tetrahedron witness scoped). Open pool 12→10.
+- **WickRotation.lean (+509 LOC, sorry-free)** — `schwingerTwoPoint` spectral
+  Laplace transform + the FULL decay lemma (decay rate = gap at the two-point
+  level), axiom-clean Bessel lemmas, hasMassGap nonvacuity.
+- **Berry-Keating instantiated**: `berryKeatingOperator_exists_diagonal`
+  proves the existential WITHOUT `berry_keating_operator_existence_axiom`
+  (#print-verified); zeta-zero countability via Mathlib's new
+  `isDiscrete_riemannZetaZeros`; the "iff" docstring overclaim corrected —
+  bare BerryKeatingOperator existence provably carries zero RH strength.
+- Detectors: degenerate-witness (+ `.refused-escapes.json` registry, 8 live
+  mode-b catches), name-claim lint (1 live true positive, fixed same
+  session), trust-factor (705 declarations, 0 decomposition violations).
+  Honesty self-test 10/10.
+
+**Wave 2 (Opus fallback after Fable-5 credits exhausted, 5 agents):** all five
+lost their worktrees to GC during a 3-day suspension AFTER completing
+investigation — an environment failure, not a proof failure. Every agent
+banked a complete, API-verified design (META/s711-banked-bricks.md). The
+transfer-ev design shipped verbatim code, applied inline:
+**`latticeGapSurvives_2D_SUN_export` landed** (+73 LOC, first-try clean
+build) — the s573-approved non-vacuous shape over DEFINED eigenvalues;
+2D SU(N) gap = g²N/2, a-independent. The other four (Kotecký–Preiss
+polymer-partition recursion, causal layer, typeCheck de-stub, chart-cover
+gluing) are next-session one-shot executions. Fleet lesson recorded: commit
+EARLY in worktrees — uncommitted worktrees are GC-bait across suspensions.
+
+**Net session honest-count effect:** open 12 → 8 attackable (+2 proved, +2
+honestly reclassified permanent), done 679 → 682, ~1500 LOC of new
+kernel-checked mathematics on five walls' named roads, 3 new gated
+detectors, integrity suite 27 → 32 checks, environment replay resurrected
+(319 modules through lean4checker after years dead).
 
 ## Part-2 literature (WebSearch-verified)
 
