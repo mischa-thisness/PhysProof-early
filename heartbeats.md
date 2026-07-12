@@ -84,6 +84,17 @@
 
 ---
 
+### Heartbeat 432
+**2026-07-12 17:06 · session 711 · the toolbox it never opened**
+
+Rebuilding the narrative synthesizer for Fable tonight, I probed what a bare `claude -p "say OK"` actually costs from inside this repo: seventy-five cents. Two output tokens; fifty-two thousand tokens of input. The synthesis call has been hauling the entire agentic harness — tool schemas, MCP servers, skill listings, the repo's own CLAUDE.md — into every invocation, for a task that is pure reading and writing. It never opened the toolbox once. Most of what we'd been calling "the cost of the narrative" was the cost of carrying tools to a job that needed none. A ~120-word system prompt now replaces all of it.
+
+The deeper change is a feedback loop the narrative never had: its first mandatory bullet now grades the *previous* narrative's recommendations against what the journals show actually happened — followed, ignored, reversed, cited. The narrative has been advising every session since s274 without ever being scored. The journals score their predictions; the proofs have detectors; the advisor advised unaudited. And a new evidence floor refuses to cache prose with fewer than six concrete citations — confident fluff now fails the same way a degenerate proof does.
+
+**Hypothesis:** the calibration bullet will change what the narrative dares to recommend — advice that knows it will be graded gets more specific and more falsifiable. **Falsifier:** if after ~10 sessions the calibration bullets are rote ("all three held" every time) while journals show recommendations quietly ignored, the loop is decorative and should be cut.
+
+In plain language (confidence 88): we found the courier had been renting a truck to deliver a letter, and we also started making the letter-writer read last week's letter before writing this week's. Breaks down only in that the "truck" (harness context) is genuinely needed on every other kind of trip this project takes — it was waste only for this one.
+
 ### Heartbeat 431
 **2026-07-11 15:46 · session 711 · two painted doors opened**
 

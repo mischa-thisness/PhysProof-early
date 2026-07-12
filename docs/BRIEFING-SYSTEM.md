@@ -155,6 +155,32 @@ connected. Fixes landed s711:
 6. **Model.** The LLM narrative prefers Fable 5 (`claude-fable-5`,
    `PHYSPROOF_LLM_MODEL` to override) with a one-shot Opus fallback and true
    model provenance in the fresh-footer; budget $5.00.
+7. **v3 Fable-native synthesis rebuild** (later in s711, Mischa's "best Fable
+   narrative synthesizer" directive). The call became a PURE synthesis: a
+   ~120-word custom `--system-prompt` replaces the ~52K-token agentic harness
+   prompt (a CLI probe measured ~$0.75/call of pure scaffolding overhead —
+   most of the historical per-call cost), `--strict-mcp-config` +
+   `--disable-slash-commands` drop schema loading, `--effort high` engages
+   Fable 5 reasoning (`PHYSPROOF_NARRATIVE_EFFORT`), `--fallback-model opus`
+   is the native belt under the wrapper retry, and true served-model
+   provenance is parsed from the result's `modelUsage`. The digest grew from
+   6 to 11 live sources (added: trust-factor distribution, live
+   honesty-detector findings, open governance proposals, process-experiment
+   ledger, objective fresh-vs-walls partition) under a 400KB cap
+   (`PHYSPROOF_NARRATIVE_INPUT_BYTES`; journals 10→14, per-journal trim
+   6K→9K). The prompt now REQUIRES: a mandatory first-bullet calibration
+   grading the previous narrative's recommendations against what the journals
+   show happened; explicit cross-source contradiction hunting ("one caught
+   contradiction is worth more than smooth prose"); an evidence floor (every
+   claim cited sNNN/hb NNN/prop-id); thin-evidence honesty; wall-rotation
+   language for FATIGUED targets. Validation adds a citation-density floor
+   (reject < 6 concrete citations — confident fluff must not cache; warn
+   < 12) and a mechanical FATIGUED-endorsement backstop (warning-only,
+   recorded in `.llm-narrative.stats.json` `last_quality_warnings` and
+   appended as a visible advisory). Budget $5 → $10
+   (`PHYSPROOF_NARRATIVE_BUDGET`), timeout 300s → 480s
+   (`PHYSPROOF_NARRATIVE_TIMEOUT`) — both are runaway bounds; the SHA1
+   content cache remains the routine cost control.
 
 ## Architecture
 
