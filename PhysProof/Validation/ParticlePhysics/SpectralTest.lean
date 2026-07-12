@@ -360,13 +360,20 @@ theorem wrong_ratio_falsified (T : Prop)
   exact absurd energy_ratio_1s_2s (hT h)
 
 /-- Any theory predicting the 1S-2S frequency is outside the Rydberg-consistent
-    interval [2465 THz, 2468 THz] is falsified by the Parthey 2011 measurement. -/
+    interval [2465 THz, 2468 THz] is falsified by the Parthey 2011 measurement.
+
+    s711 RESTATEMENT (name-claim lint catch, first live run): the previous
+    statement took `hT : T → consistentWith …` and concluded
+    `T → consistentWith …` with body `hT` — the identity on its own
+    hypothesis, proving nothing, while the name promised a falsification.
+    The honest falsification shape (matching `wrong_ratio_falsified` and
+    `high_frequency_theory_falsified`): a theory entailing INCONSISTENCY
+    with the interval is refuted by the proved consistency. -/
 theorem rydberg_inconsistent_theory_falsified (T : Prop)
-    (hT : T → hydrogen_1s_2s.consistentWith
-      (Set.Icc (2465000000000000 : ℝ) 2468000000000000)) :
-    T → hydrogen_1s_2s.consistentWith
-      (Set.Icc (2465000000000000 : ℝ) 2468000000000000) :=
-  hT
+    (hT : T → ¬ hydrogen_1s_2s.consistentWith
+      (Set.Icc (2465000000000000 : ℝ) 2468000000000000)) : ¬ T := by
+  intro h
+  exact absurd hydrogen_1s_2s_consistent_with_rydberg (hT h)
 
 /-- A theory predicting the 1S-2S frequency is above 2470 THz is falsified.
     The measured value + uncertainty = 2466061413187029 Hz < 2470000000000000 Hz,

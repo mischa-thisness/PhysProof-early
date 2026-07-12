@@ -1,8 +1,8 @@
 {
-  "generated": "2026-07-11T15:45:38.583898",
+  "generated": "2026-07-12T16:24:32.859021",
   "stats": {
-    "total": 10,
-    "total_sorry_tokens": 10,
+    "total": 8,
+    "total_sorry_tokens": 8,
     "done": 681,
     "done_historical": 815,
     "provenance_census": {
@@ -13,10 +13,10 @@
       "unverifiable": 0
     },
     "vacuous": 1,
-    "ready": 10,
+    "ready": 8,
     "blocked": 0,
     "stuck": 0,
-    "permanent": 13,
+    "permanent": 15,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -14379,7 +14379,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 204,
+      "line": 205,
       "name": "theorem H0_global_sections_unconditional",
       "kind": "theorem",
       "decl_name": "H0_global_sections_unconditional",
@@ -14449,11 +14449,12 @@
       ],
       "provenance": "present",
       "last_attempt_session": 711,
-      "last_real_attempt_session": 711
+      "last_real_attempt_session": 711,
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 286,
+      "line": 287,
       "name": "theorem H1_cech_blocked_unconditional",
       "kind": "theorem",
       "decl_name": "H1_cech_blocked_unconditional",
@@ -14516,11 +14517,12 @@
       ],
       "provenance": "present",
       "last_attempt_session": 711,
-      "last_real_attempt_session": 711
+      "last_real_attempt_session": 711,
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 330,
+      "line": 331,
       "name": "theorem H2_cech_cornucopia_unconditional",
       "kind": "theorem",
       "decl_name": "H2_cech_cornucopia_unconditional",
@@ -14587,17 +14589,15 @@
           "reason": "s711 fleet: H2_cech_cornucopia_axiom promoted to definitional H2CechCornucopia; companion restated with ONE honest sorry (hollow-tetrahedron witness scoped on paper, deliberately not rushed) alongside the clearly-labeled proved degenerate H2_cech_cornucopia_satisfiable. Next: the tetrahedron witness (~150-250 LOC).",
           "timestamp": "2026-07-11T15:46:01.467060"
         }
-      ],
-      "last_attempt_session": 711,
-      "last_real_attempt_session": 711
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 387,
+      "line": 388,
       "name": "theorem correspondence_falsifier_specified_to_H1_unconditional",
       "kind": "theorem",
       "decl_name": "correspondence_falsifier_specified_to_H1_unconditional",
-      "status": "open",
+      "status": "permanent",
       "difficulty": "very-hard",
       "sorry_count": 1,
       "description": "",
@@ -14613,7 +14613,9 @@
       "last_attempt": "2026-07-05T11:08:48.073956",
       "last_attempt_notes": "[fail] brute:19-tactic-sweep-summary: s705 genuine attempt (new strategy family for this target \u2014 prior: s469 POSTMORTEM structural, s679 direct:constructor). Full brute-prove.py sweep: 19 closing tactics (rfl/trivial/decide/simp/simp_all/norm_num/omega/tauto/assumption/constructor/ring/field_simp/positivity/linarith/nlinarith/aesop/...), each its own lake build \u2014 ALL failed, as the s469/s679 diagnosis predicts: the goal is Nonempty(correspondence_falsifier_specified_to_H1_axiom G classify) where the parent is an OPAQUE axiom-schema (axiom ... : Prop, no body, no intro rule); no tactic inhabits an uninterpreted Prop without a new axiom (s579 AVOID). Honest closure unchanged: replace the axiom-schema with a definitional Prop from the charter Tier-4 build (CechSetCohomology.lean ~1200 LOC / AlexandrovSheaf.lean ~800 LOC), in tension with the paper-\u00a76 falsifier deliberately-not-proved design. Target stays open by design until that build lands.",
       "tags": [
-        "honest-unconditional"
+        "permanent-by-design",
+        "honest-open-gap",
+        "paper-admission"
       ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -14783,11 +14785,11 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 425,
+      "line": 428,
       "name": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional",
       "kind": "theorem",
       "decl_name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
-      "status": "open",
+      "status": "permanent",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
@@ -14803,7 +14805,9 @@
       "last_attempt": "2026-06-21T07:26:39.344502",
       "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine s685 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals. Undischargeable-as-typed; honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved.",
       "tags": [
-        "honest-unconditional"
+        "permanent-by-design",
+        "honest-open-gap",
+        "paper-admission"
       ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -14992,7 +14996,7 @@
       "kind": "theorem",
       "decl_name": "self_verification_chain",
       "status": "open",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -26048,9 +26052,7 @@
           "reason": "s711 fleet: brick 1 of the honest Wick rotation landed sorry-free in WickRotation.lean (+509 LOC): schwingerTwoPoint = spectral Laplace transform via the s635-s644 bounded functional calculus; FULL decay lemma schwingerTwoPoint_decay proved (E([Delta,inf)) fixes v => |S(tau)| <= exp(-Delta tau)||v||^2) with axiom-clean Bessel lemmas + nonvacuity under hasMassGap. #print-verified: only the documented weighted_stepFun_L2_convergence debt axiom at the limit level. Remaining on this road: S_n extension + osFromWightman witness with reflection positivity + discharge (multi-session, named in the section docstring).",
           "timestamp": "2026-07-11T15:46:01.549848"
         }
-      ],
-      "last_attempt_session": 711,
-      "last_real_attempt_session": 711
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",

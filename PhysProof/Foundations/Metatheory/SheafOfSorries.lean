@@ -45,6 +45,7 @@ breaks: The shelf metaphor still hides the engine — the twist is measured by n
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Metatheory.RevElephantTaxonomy
 import PhysProof.CategoryTheory.CechSetCohomology
+import Mathlib.Util.AssertNoSorry
 
 /-!
 # PhysProof.Foundations.Metatheory.SheafOfSorries
@@ -392,10 +393,12 @@ theorem correspondence_falsifier_specified_to_H1_unconditional
     Nonempty (correspondence_falsifier_specified_to_H1
       G classify h_specified_nonempty) := by
   sorry
-  -- NOTE: s647 honesty correction — UNDISCHARGEABLE AS TYPED (opaque
-  -- axiom-schema head) and in tension with the falsifier's
-  -- deliberately-not-proved design; see docstring and the NOTE on
-  -- H0_global_sections_unconditional.
+  -- HONEST_OPEN_GAP — permanent-by-design (s711 reclassification; paper §6).
+  -- DO NOT DISCHARGE: a falsifier must remain falsifiable — proving this
+  -- universal companion would undercut the paper's §6 honest disclaimer.
+  -- s647 honesty correction — UNDISCHARGEABLE AS TYPED (opaque axiom-schema
+  -- head); real resolution = the definitional-Prop restructure (the H0/H1/H2
+  -- promotion landed s711; the falsifier direction stays stated-not-proved).
 
 /-- **Paper §6 falsifier 2.** Symmetric statement for Cornucopia: a
     non-empty `.axiomDischarged` bucket should produce a non-trivial
@@ -430,10 +433,12 @@ theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional
     Nonempty (correspondence_falsifier_axiom_discharged_to_H2
       G classify h_axdis_nonempty) := by
   sorry
-  -- NOTE: s647 honesty correction — UNDISCHARGEABLE AS TYPED (opaque
-  -- axiom-schema head) and in tension with the falsifier's
-  -- deliberately-not-proved design; see docstring and the NOTE on
-  -- H0_global_sections_unconditional.
+  -- HONEST_OPEN_GAP — permanent-by-design (s711 reclassification; paper §6).
+  -- DO NOT DISCHARGE: a falsifier must remain falsifiable — proving this
+  -- universal companion would undercut the paper's §6 honest disclaimer.
+  -- s647 honesty correction — UNDISCHARGEABLE AS TYPED (opaque axiom-schema
+  -- head); real resolution = the definitional-Prop restructure (the H0/H1/H2
+  -- promotion landed s711; the falsifier direction stays stated-not-proved).
 
 -- ─────────────────────────────────────────────────────────────────
 -- Agenda record — the future-Tier-4 entry point
@@ -515,3 +520,11 @@ example :
 #check (H0_global_sections_unconditional emptyDAG fun _ => [])
 
 end PhysProof.Metatheory.SheafOfSorries
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Metatheory.SheafOfSorries
+assert_no_sorry H0_global_sections_unconditional
+assert_no_sorry H1_cech_blocked_unconditional
+end PhysProof.Metatheory.SheafOfSorries
+-- ============================================================

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-06T23:18:01.132582+00:00",
+  "generated": "2026-07-12T22:24:02.313772+00:00",
   "stats": {
     "companions_total": 66,
     "by_classification": {
@@ -65,8 +65,8 @@
       "unconditional": {
         "name": "H0_global_sections_unconditional",
         "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "line": 189,
-        "status": "open",
+        "line": 204,
+        "status": "done",
         "tags": [
           "honest-unconditional"
         ],
@@ -74,7 +74,7 @@
           "G",
           "classify"
         ],
-        "conclusion_preview": "Nonempty (H0_global_sections_axiom G classify)"
+        "conclusion_preview": "H0GlobalSections G classify"
       },
       "depth_gap": {
         "smuggled_hypotheses": [],
@@ -96,8 +96,8 @@
       "unconditional": {
         "name": "H1_cech_blocked_unconditional",
         "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "line": 233,
-        "status": "open",
+        "line": 286,
+        "status": "done",
         "tags": [
           "honest-unconditional"
         ],
@@ -105,7 +105,7 @@
           "G",
           "classify"
         ],
-        "conclusion_preview": "Nonempty (H1_cech_blocked_axiom G classify)"
+        "conclusion_preview": "\u2203 (G : ModuleDAG) (classify : ClassifierRestriction),\n      H1CechBlocked G classify \u2227\n      CechSet.H1Nontrivial G.impo"
       },
       "depth_gap": {
         "smuggled_hypotheses": [],
@@ -127,7 +127,7 @@
       "unconditional": {
         "name": "H2_cech_cornucopia_unconditional",
         "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "line": 268,
+        "line": 330,
         "status": "open",
         "tags": [
           "honest-unconditional"
@@ -136,7 +136,7 @@
           "G",
           "classify"
         ],
-        "conclusion_preview": "Nonempty (H2_cech_cornucopia_axiom G classify)"
+        "conclusion_preview": "\u2203 (G : ModuleDAG) (classify : ClassifierRestriction),\n      H2CechCornucopia G classify \u2227\n      CechSet.H2Nontrivial G.i"
       },
       "depth_gap": {
         "smuggled_hypotheses": [],
@@ -326,7 +326,7 @@
       "conditional": {
         "name": "berryKeatingConjecture",
         "file": "PhysProof/Targets/RiemannHypothesis.lean",
-        "line": 236,
+        "line": 277,
         "kind": "specified",
         "hypotheses": [
           "H",
@@ -337,7 +337,7 @@
       "unconditional": {
         "name": "berryKeatingConjecture_unconditional",
         "file": "PhysProof/Targets/RiemannHypothesis.lean",
-        "line": 454,
+        "line": 506,
         "status": "done",
         "tags": [
           "millennium-prize",
@@ -628,7 +628,7 @@
       "unconditional": {
         "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
         "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "line": 355,
+        "line": 425,
         "status": "open",
         "tags": [
           "honest-unconditional"
@@ -660,7 +660,7 @@
       "unconditional": {
         "name": "correspondence_falsifier_specified_to_H1_unconditional",
         "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "line": 317,
+        "line": 387,
         "status": "open",
         "tags": [
           "honest-unconditional"

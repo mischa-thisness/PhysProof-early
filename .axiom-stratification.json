@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-11T20:49:31.602054+00:00",
+  "generated": "2026-07-12T22:23:40.310672+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -76,7 +76,7 @@
     {
       "name": "berry_keating_operator_existence_axiom",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 392,
+      "line": 433,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -756,7 +756,7 @@
     {
       "name": "ConnesTraceFormulaHolds.placeholder",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 716,
+      "line": 875,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
@@ -824,30 +824,6 @@
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
-    },
-    {
-      "name": "H0_global_sections_axiom",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 162,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "H1_cech_blocked_axiom",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 216,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "H2_cech_cornucopia_axiom",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 251,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
     },
     {
       "name": "HartleHawkingNoBoundaryHolds.placeholder",
@@ -940,7 +916,7 @@
     {
       "name": "MontgomeryPairCorrelationHolds.placeholder",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 688,
+      "line": 847,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
@@ -1124,7 +1100,7 @@
     {
       "name": "WickTwoPointCompatible.placeholder",
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 175,
+      "line": 183,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
@@ -1188,7 +1164,7 @@
     {
       "name": "correspondence_falsifier_axiom_discharged_to_H2",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 334,
+      "line": 404,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -1196,7 +1172,7 @@
     {
       "name": "correspondence_falsifier_specified_to_H1",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 288,
+      "line": 358,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -2174,9 +2150,6 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "H0_global_sections_axiom",
-        "H1_cech_blocked_axiom",
-        "H2_cech_cornucopia_axiom",
         "correspondence_falsifier_specified_to_H1",
         "correspondence_falsifier_axiom_discharged_to_H2",
         "[open sorry in sheaf_of_sorries]"
@@ -3638,6 +3611,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "cech_set_cohomology",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "cellular_automata",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4491,16 +4470,16 @@
     }
   ],
   "stats": {
-    "total_axioms": 166,
+    "total_axioms": 163,
     "by_level": {
       "2": 53,
       "3": 28,
-      "4": 84,
+      "4": 81,
       "5": 1
     },
-    "avg_trust_level": 2.32,
-    "nodes_total": 307,
-    "nodes_at_level_0_1": 186,
+    "avg_trust_level": 2.31,
+    "nodes_total": 308,
+    "nodes_at_level_0_1": 187,
     "nodes_at_level_3_plus": 108
   }
 }

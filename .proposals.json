@@ -369,9 +369,9 @@
       "level": 2,
       "title": "Address critical drift detected by meta-review 2026-06-10",
       "rationale": "Meta-review flagged critical drift. FAIL: vacuous count non-zero: 1 (should always be 0); per-session avg over 20: manual=3.1/15 \u00b7 thinking=0.0/3 \u00b7 svg=0.7/1; 6 vocabulary-ban violations \u2014 add concrete referents. WARN: 1094 non-standard stop reasons: {'budget_pct': 8, 'budget_exhausted': 1, 'regime_error': 4, 'regime_land': 9, 'svg_overlap': 1088, 'regime_land_informational': 24, 'svg_missing': 1}; 3 directives drifting \u00b7 4 passing \u00b7 35 unaudited. See META/review-2026-06-10.md for full detail. Auto-drafted by meta-review.py.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-07-12T22:24:07Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-06-12-001",
@@ -381,9 +381,9 @@
       "level": 2,
       "title": "Remediate 4 degenerate-witness _unconditional companions (witness-depth overclaim)",
       "rationale": "s649 forensic triage (META/honest-count-triage-2026-06-12.md) found 4 of the 20 conditional-form _unconditional companions close via degenerate witnesses while carrying the _unconditional suffix: OS_reconstruction_unconditional (freeScalarField ignores _os), yang_mills_continuum_limit_unconditional (fun _ => 1 gap, ignores _G), hydrogen_hamiltonian_selfadjoint_unconditional (free-scalar op ignores _e_sq), and state_to_measurement_closure_via_A2_A3_unconditional (Unit substrate + classifier rigged fun _ => .genuine; docstring titled OPEN but body proves it). All self-documented (not hidden fraud), detector-clean (witness-depth, not caught by the 4 structural detectors). Recommend: rename the inhabitation lemmas to _inhabited/_weak OR strengthen the conclusion to intended content + sorry (Level 2 public-theorem rename/capstone restate). state_to_measurement_closure_via_A2_A3_unconditional is paper-anchored (In-Verse Elephant \u00a74) + Metatheory => under the deferred paper-prose-sync decision; flagged to Mischa separately, NOT in this proposal's autonomous scope.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-07-12T22:24:07Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-06-15-001",
@@ -528,6 +528,18 @@
       "status": "approved",
       "resolved_at": "2026-07-09T22:23:14Z",
       "resolution_note": "Executed s711: wired into INTEGRITY_CHECKS as 'admission-tags' (gate, exit 1 on unbound). Authorization: Mischa's explicit s711 in-session directive to implement more rigorous honesty detectors."
+    },
+    {
+      "id": "prop-2026-07-11-001",
+      "created_at": "2026-07-11T20:50:26Z",
+      "expires_at": "2026-08-10T20:50:26Z",
+      "session": 711,
+      "level": 2,
+      "title": "release-audit.py: in-house-referent clearing path for infrastructure/ledger-kind pillar blockers",
+      "rationale": "The s711 pillar audit found 8 ledger-kind blockers (2 YM, 3 riemann, 3 gup) are unclearable honestly under current tooling: release-audit.py lines ~199-228 clear kinds mathlib_pr/mathlib_pr_series/infrastructure ONLY via a .mathlib-contributions.json entry with status in {filed,in-review,merged} \u2014 but all 8 entries are status=drafted with placeholder PENDING-DRAFT/PENDING-INFRA URLs (batch-created 2026-04-28; no real PRs exist), and per the s397 charter Mathlib PRs are never the retirement plan. Worst case: gup's higgs_mechanism and beta_function_coupling_unification are 'infrastructure' items whose action text names in-house Lean work (SymmetryBreaking.lean \u2014 where stabilizer_is_standard_model is ALREADY sorry-free \u2014 and CouplingUnification.lean with 4 kernel-checked unification theorems), yet the only clearing path is a filed Mathlib PR that will never exist for repo-internal infrastructure. PROPOSAL: extend _eval_pillar with an in_house_referent path for kind=infrastructure (optionally mathlib_pr_series): a criteria blocker entry may carry referent_theorems: [...] and clears iff every listed theorem is status=done in .sorry-db (reuse _eval_theorem_blocker) AND the named referent file exists. ~30 LOC in release-audit.py + referent fields in docs/pillar-criteria.json (also stale: _version 1.0.0 from s340, predates the charter). Keep the ledger path for genuine PR campaigns. Honesty-preserving by construction: clearing requires kernel-checked theorems, not prose or status flips. Flipping ledger statuses against placeholder URLs is fraud by the project's own standard and is NOT proposed. After landing: wire berry_keating_spectral_bridge -> the s711 diagonal instantiation theorem, riemann_zeta_specialization -> the Mathlib-riemannZeta-backed NontrivialZetaZero usage, higgs_mechanism -> stabilizer_is_standard_model + the two placeholder statements (Elitzur/FMS openness named explicitly), beta_function -> the four kernel-checked unification theorems. residue_theorem stays honestly open until an in-house Residue module or a real filed PR exists.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

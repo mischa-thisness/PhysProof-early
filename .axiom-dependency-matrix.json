@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-06T23:17:56.663668+00:00",
+  "generated": "2026-07-12T22:23:57.592905+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -518,7 +518,7 @@
     {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1360,
+      "line": 1563,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -612,33 +612,9 @@
       "experiments_depending": []
     },
     {
-      "name": "PhysProof.Metatheory.SheafOfSorries.H0_global_sections_axiom",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 162,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.Metatheory.SheafOfSorries.H1_cech_blocked_axiom",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 216,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.Metatheory.SheafOfSorries.H2_cech_cornucopia_axiom",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 251,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
       "name": "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 288,
+      "line": 358,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -646,7 +622,7 @@
     {
       "name": "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 334,
+      "line": 404,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1577,7 +1553,7 @@
     {
       "name": "PhysProof.WickTwoPointCompatible.placeholder",
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 175,
+      "line": 183,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -2033,7 +2009,7 @@
     {
       "name": "PhysProof.RiemannHypothesis.berry_keating_operator_existence_axiom",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 392,
+      "line": 433,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -2041,7 +2017,7 @@
     {
       "name": "PhysProof.RiemannHypothesis.MontgomeryPairCorrelationHolds.placeholder",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 688,
+      "line": 847,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -2049,7 +2025,7 @@
     {
       "name": "PhysProof.RiemannHypothesis.ConnesTraceFormulaHolds.placeholder",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 716,
+      "line": 875,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -3611,9 +3587,6 @@
     "PhysProof.Metatheory.Lean4LeanAdapter.closedN'_through_adapter": [],
     "PhysProof.Metatheory.Lean4LeanAdapter.weakN_through_adapter": [],
     "PhysProof.Metatheory.Lean4LeanAdapter.isType_through_adapter": [],
-    "PhysProof.Metatheory.SheafOfSorries.H0_global_sections_axiom": [],
-    "PhysProof.Metatheory.SheafOfSorries.H1_cech_blocked_axiom": [],
-    "PhysProof.Metatheory.SheafOfSorries.H2_cech_cornucopia_axiom": [],
     "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1": [],
     "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2": [],
     "PhysProof.Metatheory.IsDefEq": [],
@@ -4267,14 +4240,14 @@
     ]
   },
   "stats": {
-    "total_axioms": 166,
+    "total_axioms": 163,
     "total_experiments": 58,
     "axioms_with_experiment_coverage": 70,
-    "coverage_pct": 42.2,
-    "axioms_with_any_usage": 103,
-    "reachable_coverage_pct": 62.0,
+    "coverage_pct": 42.9,
+    "axioms_with_any_usage": 100,
+    "reachable_coverage_pct": 61.3,
     "dead_axioms": 63,
-    "reserved_axioms": 33,
+    "reserved_axioms": 30,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -4285,7 +4258,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 164,
+        "count": 161,
         "covered": 70
       },
       "placeholder": {

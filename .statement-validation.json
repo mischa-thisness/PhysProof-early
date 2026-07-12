@@ -1,47 +1,27 @@
 {
-  "generated": "2026-07-06T17:18:04.240337",
+  "generated": "2026-07-12T16:24:07.107830",
   "stats": {
-    "total": 12,
+    "total": 10,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 12,
+    "valid": 10,
     "duplicate_sets": 0
   },
   "results": [
     {
-      "name": "H0_global_sections_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 189,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem H0_global_sections_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) : Nonempty (H0_global_sections_axiom G classify) := by",
-      "goal_state": null
-    },
-    {
-      "name": "H1_cech_blocked_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 233,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem H1_cech_blocked_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) : Nonempty (H1_cech_blocked_axiom G classify) := by",
-      "goal_state": null
-    },
-    {
       "name": "H2_cech_cornucopia_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 268,
+      "line": 330,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
-      "extracted_signature": "theorem H2_cech_cornucopia_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) : Nonempty (H2_cech_cornucopia_axiom G classify) := by",
+      "extracted_signature": "theorem H2_cech_cornucopia_unconditional : \u2203 (G : ModuleDAG) (classify : ClassifierRestriction), H2CechCornucopia G classify \u2227 CechSet.H2Nontrivial G.imports G.modules (Equiv.Perm ProofKind) := by",
       "goal_state": null
     },
     {
       "name": "correspondence_falsifier_specified_to_H1_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 317,
+      "line": 387,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -51,7 +31,7 @@
     {
       "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 355,
+      "line": 425,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -81,7 +61,7 @@
     {
       "name": "cpt_preserves_mass_gap",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1830,
+      "line": 1834,
       "status": "open",
       "verdict": "VALID",
       "findings": [],

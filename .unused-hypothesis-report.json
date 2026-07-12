@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-06T23:17:58.675436+00:00",
+  "generated": "2026-07-12T22:23:59.687079+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -311,6 +311,30 @@
       "proof_preview": "by   simp only [interval, subValues, Set.mem_Icc] at *   push_cast   constructor <;> linarith"
     },
     {
+      "name": "ab_phase_n_fluxons",
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+      "line": 158,
+      "unused": [
+        "he",
+        "h\u210f"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "proof_preview": "by   rw [fluxQuantumNatural]   field_simp"
+    },
+    {
+      "name": "ab_phase_one_fluxon",
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+      "line": 152,
+      "unused": [
+        "he",
+        "h\u210f"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "proof_preview": "by   rw [fluxQuantumNatural]   field_simp"
+    },
+    {
       "name": "bekensteinBound_pos",
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
       "line": 207,
@@ -409,7 +433,7 @@
     {
       "name": "laughlin_pumped_charge",
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-      "line": 507,
+      "line": 527,
       "unused": [
         "he",
         "hh"
@@ -421,7 +445,7 @@
     {
       "name": "mooreRead_half_flux_pumped_charge",
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-      "line": 585,
+      "line": 605,
       "unused": [
         "he",
         "hh"
@@ -1066,7 +1090,7 @@
     {
       "name": "mm_hi_ratio_falsifier",
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
-      "line": 424,
+      "line": 507,
       "unused": [
         "h_below_ceiling"
       ],
@@ -1275,7 +1299,7 @@
     {
       "name": "schwinger_two_point_decay",
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 292,
+      "line": 300,
       "unused": [
         "h\u0394"
       ],
@@ -1450,10 +1474,10 @@
     }
   ],
   "stats": {
-    "total_findings": 128,
+    "total_findings": 130,
     "findings_with_3plus": 8,
     "high_confidence": 19,
-    "low_confidence": 109,
+    "low_confidence": 111,
     "high_confidence_3plus": 3
   }
 }

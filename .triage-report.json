@@ -1,9 +1,9 @@
 {
-  "generated": "2026-07-06T17:17:26.689136",
-  "total_triaged": 12,
+  "generated": "2026-07-12T16:23:27.273925",
+  "total_triaged": 10,
   "verdicts": {
     "POISONED": 1,
-    "FATIGUED": 11
+    "FATIGUED": 9
   },
   "results": [
     {
@@ -12,7 +12,7 @@
       "line": 565,
       "status": "open",
       "difficulty": "medium",
-      "attempts": 21,
+      "attempts": 22,
       "verdict": "POISONED",
       "findings": [
         {
@@ -71,7 +71,7 @@
       "line": 1911,
       "status": "open",
       "difficulty": "very-hard",
-      "attempts": 22,
+      "attempts": 23,
       "verdict": "FATIGUED",
       "findings": [
         {
@@ -88,10 +88,10 @@
     {
       "name": "cpt_preserves_mass_gap",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1830,
+      "line": 1834,
       "status": "open",
       "difficulty": "medium",
-      "attempts": 21,
+      "attempts": 22,
       "verdict": "FATIGUED",
       "findings": [
         {
@@ -142,48 +142,12 @@
       "blocks_count": 1
     },
     {
-      "name": "H0_global_sections_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 189,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 4,
-      "verdict": "FATIGUED",
-      "findings": [
-        {
-          "check": "fatigue",
-          "verdict": "FATIGUED",
-          "reason": "4 failed attempts. Reasons: The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.; Genuine attempt: replaced sorry with `constructor`, which reduces `Nonempty (H0_global_sections_axiom G classify)` to the goal `H0_global_sections_axiom G classify` \u2014 an opaque axiom-schema (`axiom \u2026 : Prop`, no body, no intro rule). Build fails with unsolved goals (SheafOfSorries.lean:174:54). Confirms the s647 UNDISCHARGEABLE-AS-TYPED diagnosis: no tactic can inhabit an uninterpreted Prop without introducing a new axiom (s579 AVOID pattern). Honest closure = replace the axiom-schema with a definitional Prop from the named in-house build target (PhysProof/CategoryTheory/AlexandrovSheaf.lean ~800 LOC / CechSetCohomology.lean ~1200 LOC, charter Tier 4). Reverted to sorry; marker preserved.; Genuine s682 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:174). Undischargeable-as-typed (opaque axiom : Prop); honest closure = definitional Prop (charter Tier 4 CechSetCohomology/AlexandrovSheaf). Reverted; marker preserved."
-        }
-      ],
-      "good_patterns": [],
-      "blocks_count": 0
-    },
-    {
-      "name": "H1_cech_blocked_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 233,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 3,
-      "verdict": "FATIGUED",
-      "findings": [
-        {
-          "check": "fatigue",
-          "verdict": "FATIGUED",
-          "reason": "3 failed attempts. Reasons: The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.; Genuine attempt: replaced sorry with `constructor`, reducing `Nonempty (H1_cech_blocked_axiom G classify)` to the opaque axiom-schema goal (axiom \u2026 : Prop, no intro rule). Build fails with unsolved goals (SheafOfSorries.lean:218). Confirms s647 UNDISCHARGEABLE-AS-TYPED: no tactic inhabits an uninterpreted Prop without a new axiom (s579 AVOID). Honest closure = replace axiom-schema with definitional Prop from CechSetCohomology.lean (~1200 LOC, charter Tier 4). Reverted; marker preserved.; Genuine s683 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:218). Undischargeable-as-typed; honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved."
-        }
-      ],
-      "good_patterns": [],
-      "blocks_count": 0
-    },
-    {
       "name": "H2_cech_cornucopia_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 268,
+      "line": 330,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 4,
+      "attempts": 5,
       "verdict": "FATIGUED",
       "findings": [
         {
@@ -198,7 +162,7 @@
     {
       "name": "correspondence_falsifier_specified_to_H1_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 317,
+      "line": 387,
       "status": "open",
       "difficulty": "very-hard",
       "attempts": 22,
@@ -216,7 +180,7 @@
     {
       "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 355,
+      "line": 425,
       "status": "open",
       "difficulty": "unknown",
       "attempts": 4,
