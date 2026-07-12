@@ -1,6 +1,6 @@
 {
-  "generated": "2026-07-12T16:23:27.651778",
-  "total_scored": 10,
+  "generated": "2026-07-12T16:32:35.749384",
+  "total_scored": 8,
   "frontier_count": 0,
   "targets": [
     {
@@ -44,26 +44,6 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 425,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 36,
-      "components": {
-        "base": 46,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
       "line": 416,
@@ -92,26 +72,6 @@
       "score": 18,
       "components": {
         "base": 28,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
-      "name": "correspondence_falsifier_specified_to_H1_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 387,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 16,
-      "components": {
-        "base": 26,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -166,7 +126,7 @@
     {
       "name": "H2_cech_cornucopia_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 330,
+      "line": 331,
       "kind": "theorem",
       "difficulty": "unknown",
       "score": -6,
@@ -188,10 +148,10 @@
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
       "line": 565,
       "kind": "theorem",
-      "difficulty": "medium",
-      "score": -22,
+      "difficulty": "hard",
+      "score": -20,
       "components": {
-        "base": 13,
+        "base": 15,
         "contagion_frontier": 0,
         "poison_penalty": -20,
         "sketch_progress": 0,

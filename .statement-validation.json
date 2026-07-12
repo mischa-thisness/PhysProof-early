@@ -1,41 +1,21 @@
 {
-  "generated": "2026-07-12T16:24:07.107830",
+  "generated": "2026-07-12T16:33:13.622786",
   "stats": {
-    "total": 10,
+    "total": 8,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 10,
+    "valid": 8,
     "duplicate_sets": 0
   },
   "results": [
     {
       "name": "H2_cech_cornucopia_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 330,
+      "line": 331,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
       "extracted_signature": "theorem H2_cech_cornucopia_unconditional : \u2203 (G : ModuleDAG) (classify : ClassifierRestriction), H2CechCornucopia G classify \u2227 CechSet.H2Nontrivial G.imports G.modules (Equiv.Perm ProofKind) := by",
-      "goal_state": null
-    },
-    {
-      "name": "correspondence_falsifier_specified_to_H1_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 387,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem correspondence_falsifier_specified_to_H1_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_specified_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.specified) : Nonempty (correspondence_falsifier_specified_to_H1 G classify h_specified_nonempty) := by",
-      "goal_state": null
-    },
-    {
-      "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 425,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_axdis_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.axiomDischarged) : Nonempty (correspondence_falsifier_axiom_discharged_to_H2 G classify h_axdis_nonempty) := by",
       "goal_state": null
     },
     {

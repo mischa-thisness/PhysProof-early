@@ -1,106 +1,189 @@
-# Session 712 — 2026-07-12
+# Session 712 — 2026-07-12 (loop teardown bookend + the post-Part-2 tail of session 711)
 
 ## Goal
-(Edit with the session's actual objective — what you targeted, WHY it matters, your strategy.)
 
-**Outcome:** (N/M targets proved, K false statements found, J restructured.)
+Two things met at this bookend. (1) Mischa ran `make loop-end` — the explicit
+teardown of the autonomous loop started at session 711. (2) The teardown's
+journal gate correctly noticed that session 711's late interactive tail —
+everything after the Part-2 journal write (`8e0441216`) — had no journal:
+the wall closures, the detector go-live, the envcheck resurrection, the
+falsifier reclassification. This journal is that record, plus the teardown
+audit itself.
 
-## What we proved
-- session 711: three new honesty detectors LIVE — degenerate-witness (+ refused-escapes registry), name-claim lint, per-declaration trust factor (integrity 29->32; self-test 10/10)
-- session 711: heartbeat 431 — two painted doors opened
-- session 711: wave-1 Lean harvest — TWO WALLS CLOSED (H0+H1 via 647-LOC Cech brick), Wick decay lemma sorry-free, Berry-Keating instantiated without its axiom (open 12->10, done 679->681)
-- session 711: environment replay was silently dead — envcheck fixed + HolographicEntropyCone orphan re-imported
-- session 711: queue ledger final tally — wave-2 29/30 landed or accounted
-- session 711: pass 28 batch 2e — BBN flag backings, BH instances, COW statistical layer, asymptotic-freedom x4 (10 verified items, 4 files)
-- session 711: pass 28 batch 2d — Lamb-shift decomposition corrected + alpha_s repair certificate + GW150914 1-sigma area corners + FQHE band falsifier
-- session 711: pass 28 batch 2c — info-thermodynamics group (4 verified items, 3 files)
+**Outcome:** the uncovered tail is journaled below; the teardown's two
+fail-closed findings (a 712 auto-stub, a signature-drift critical) were both
+investigated to root cause — the drift was the sibling session's *verified
+honest restatements* landing mid-teardown — and the end was re-run after the
+concurrent instance went quiet.
+
+## What we proved (the post-Part-2 tail, interactive instance)
+
+- **TWO FATIGUED WALLS CLOSED** (`4e4a24d1e`): `H0_global_sections_unconditional`
+  and `H1_cech_blocked_unconditional` — 20+ attempts across four sessions,
+  unanimous "undischargeable-as-typed" postmortems — closed by building the
+  named referent at last: `CechSetCohomology` (647 LOC), a set-level Čech
+  cohomology module with a real gluing theorem, a family that provably cannot
+  glue, and a cocycle that provably is not a coboundary (27 kernel-checked
+  cases). The axiom-schemas were not discharged; they were *replaced by
+  definitions* and the companions restated against real content. H2 keeps a
+  deliberate honest sorry (the tetrahedron witness deserves paper first).
+  Also in the harvest: the Wick decay lemma sorry-free, and Berry–Keating
+  instantiated without its axiom. Open 12 → 10, done 679 → 681.
+- **Three honesty detectors LIVE** (`f18c1e9d0`): degenerate-witness (with a
+  refused-escapes registry), the name-claim lint (the m87-mislabel class —
+  the standing lint session 711's journal asked for), and a per-declaration
+  trust factor. Integrity checks 29 → 32, self-test 10/10.
+- **`envcheck` was silently dead** (`4a17edbaf`): the environment-replay
+  integrity dimension had not actually been running; fixed, and the
+  `HolographicEntropyCone` orphan re-imported.
+- **Falsifier pair → permanent-by-design** (`1beb90f3a`): the two paper-§6
+  falsifier companions in `SheafOfSorries` reclassified with in-file
+  `HONEST_OPEN_GAP` markers + db tags (attackable 10 → 8), and — the
+  name-claim lint's **first live catch** — `rydberg_inconsistent_theory_falsified`
+  restated: the old body was the identity on its own hypothesis (name
+  promised a falsification, statement proved nothing); the new shape is the
+  honest `(hT : T → ¬ consistent) → ¬ T`, closed via the proved consistency.
+- **Degenerate-witness triage proposal** (`23c284399`):
+  `prop-2026-07-12-001` — 8-site machine evidence for the expiring s649
+  remediation proposal.
 
 ## What we advanced but didn't complete
-(Partial progress with SPECIFIC blockers — not "stuck on X" but "X needs Y which needs Z because...")
+
+- The pass-28 queue stands as ledgered: 4 M-tier wave-2 builds (Josephson
+  pair, Nagata visibility, Shannon ratio), 19 rescoped specs, 98 unpriced
+  candidates awaiting a tranched third verify wave (~40/window).
+- The two teardown tooling defects remain carried: `check-bound-widening.py`
+  positional instance matching (two documented false-positive bypasses in
+  s711), and workflow verify results not caching across resumes.
 
 ## What worked / what didn't
-(Approaches that succeeded vs failed. Include rejected alternatives and WHY. What did errors REVEAL about the mathematics?)
+
+**Worked:** the teardown gates did exactly their job, twice. The journal gate
+refused to publish a placeholder for real uncovered work; the truth-critical
+gate refused to commit signature changes sight-unseen — and root-causing that
+"drift" led straight to the sibling's restatements, each of which turned out
+to be a *strengthening* (verified by reading the diffs, not the commit
+messages). **Didn't:** two live sessions sharing one lifecycle. The sibling
+committed at 16:25:55 and 16:27:21, mid-teardown — the drift snapshot and the
+gate saw different worlds. The s676 checkpoint discipline (don't warm-end
+shared state under an active sibling) was right and remains right; this
+teardown waited for quiet before the re-run.
 
 ## Proof patterns discovered
-(Name the pattern, state when it applies, give the key lemma or tactic sequence.)
+
+- **Named-referent-first (heartbeat 431):** when 3+ postmortems agree a wall
+  needs a specific module, the next genuine attempt is *starting that module*,
+  not a 26th tactic swing. The `CechSetCohomology` close validates the
+  postmortem specs as build plans (their diagnoses were exact; LOC estimates
+  ran ~2× high).
+- **Restated-falsification shape:** a theorem named `*_falsified` must have
+  conclusion `¬ T` from `(hT : T → ¬ consistent)`, closed by `absurd` against
+  the proved consistency — never `T → consistent` repackaging its own
+  hypothesis (the name-claim lint now catches the latter).
 
 ## Difficulty calibration
-(Expected vs actual for each sorry touched. Format: `name`: rated X, actually Y — reason.)
+
+- `H0/H1 walls`: rated multi-session charter Tier-4 (~1200 LOC estimate),
+  actually 647 LOC in one interactive arc — the postmortems' LOC estimate was
+  ~2× conservative, but their *diagnosis* (definitional Prop replaces
+  axiom-schema; no tactic route exists) was exact for four sessions running.
+- `rydberg_inconsistent_theory_falsified`: rated clean by four structural
+  detectors, actually a name-claim tautology — caught only by the new lint
+  on its first run. The detector-gap analysis (Part-2 Mandate 4) priced this
+  class correctly.
 
 ## Literature
-(Citations for each theorem proved or attempted. Include original source, our proof vs standard, what formalization revealed. Use WebSearch for DOIs/URLs.)
+
+- Bott & Tu, *Differential Forms in Algebraic Topology* — the Čech gluing /
+  cocycle-vs-coboundary distinction the 647-LOC brick realizes at Set level.
+- Parthey et al., PRL 107, 203001 (2011) — the hydrogen 1S–2S measurement
+  behind the restated Rydberg falsification.
+- Session-711's journal Literature section covers the rest of the arc
+  (Gibbons–Hawking 1977, Nelson–Kosterlitz 1977, Meissner 2004, Tonomura
+  1986, Fan 2023).
 
 ## Formalization insights
-(What did formalization reveal? Cover BOTH: (a) what Lean forced us to be more precise about than textbooks — dependent-type constraints, definitional gaps, hidden hypotheses, false generalizations; and (b) what was surprising, counterintuitive, or deeply revealing about this session — why the math is secretly harder/easier/different than it appears.)
+
+The walls fell to a *type-level* move, not a tactic: an `axiom … : Prop` has
+no intro rule, so `Nonempty (axiom …)` is unreachable by any proof effort —
+but a `def … : Prop` built from real gluing data has exactly the intro rules
+its construction provides. The distinction was named in the s469 postmortem
+and held perfectly for four sessions; what changed was the willingness to
+spend 647 lines. Likewise the Rydberg restatement shows the four structural
+detectors and the kernel can both be green while a NAME lies — the name-claim
+lint makes the identifier itself part of the checked surface.
 
 ## In plain language
-(Explain this session's core result by analogy to everyday objects, for a reader with no Lean and no physics — as concise or verbose as it needs to be. Anchor the metaphor to what was actually proved. See docs/PLAIN-LANGUAGE-PROTOCOL.md.)
 
-Analogy confidence: 30/100
-Breaks down where: placeholder stub — replace with a real analogy and an honest confidence (90–100 faithful · 60–89 good · 30–59 lossy · 0–29 mnemonic).
+A locked wing of the library finally opened — not by picking the lock (four
+sessions of lockpicks had proven that impossible) but by building the
+corridor the blueprints had specified all along: six hundred lines of real
+mathematical masonry, after which two "unopenable" doors were simply doors.
+Meanwhile the new inspection instruments switched on, and the very first
+sweep caught a placard whose title promised a disproof while the text
+underneath proved nothing at all — now it proves the disproof. The teardown
+itself tripped two alarms on the way out; both were the alarms *working*,
+one of them ringing because a colleague was still hammering in the next room.
+
+Analogy confidence: 80/100
 
 ## How this connects to the mass gap
-(How does today's work pull the thread toward Yang-Mills? Not "this is important" but HOW — through which intermediary theorems, structures, phenomena. Note the "It from Bit" angle when applicable.)
+
+The SheafOfSorries walls were honest-count infrastructure, not YM road — but
+their closure retires the "Nonempty-of-opaque-axiom" class that has occupied
+the attackable pool for 40+ sessions, leaving the pool (now 8) almost purely
+charter-scale physics walls: Wightman/OS, lattice continuum limit, UV
+stability, horizontal lift. The H0/H1 lesson (heartbeat 431: walls wait for
+*authorization to spend*, not insight) is the exact playbook for those —
+each has a named referent with an LOC estimate in its postmortem.
 
 ## What should happen next
-  Top 3 proof targets
-  Total: 10 open | 681 done | 0 stuck
- → 1. theorem horizontalLift_exists_unconditional
-      PhysProof/Geometry/FiberBundle/Connection.lean:1497
-      Difficulty: unknown  |  Unblocks: 3  |  Attempts: 25
-      Last attempt: [fail] POSTMORTEM: NOT ATTEMPTED this session — phantom touch from a session-start strateg...
 
-### Previous predictions
-(How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
-
-### Predictions for next session
-(Format: `target` (file): DIFFICULTY — approach, lines, key risk.)
+1. **Pick one physics wall and build its named referent** — the H0/H1
+   precedent says the postmortem specs are trustworthy and the LOC estimates
+   run high. Candidates by smallest named referent: the Stone-bridge
+   hypothesis field for `cpt_preserves_mass_gap`, or the WickRotation module
+   for `Wightman_massGap_implies_OS_massGap`.
+2. **Pass 28**: the 4 M-tier wave-2 builds + tranched third verify wave over
+   the 98 unpriced candidates (~40/window; verify cache keying first).
+3. **Tooling**: key `check-bound-widening.py` instances by measurement name;
+   investigate workflow verify-cache keying.
 
 ## Open questions
-(Things you noticed but couldn't resolve. Only include when genuine. Skip if nothing arose.)
 
----
+- Should the Effort Protocol add a "referent-started" dimension — measuring
+  not attempts on the wall but LOC landed in its named referent module?
+  Heartbeat 431 proposes it; the H0/H1 close is the supporting datum.
 
 ## Sorry status changes
-Scanner: 10 open, 681 done
-(no sorrys changed status today)
 
-## Session audit (23 dimensions)
-Run `make integrity` for the full automated integrity suite. Copy the summary here.
+`H0_global_sections_unconditional`: open → **done** (genuine, via
+`CechSetCohomology`). `H1_cech_blocked_unconditional`: open → **done**
+(same brick). `correspondence_falsifier_specified_to_H1_unconditional` +
+`correspondence_falsifier_axiom_discharged_to_H2_unconditional`: attackable →
+**permanent-by-design** (paper-§6 admissions, in-file markers + db tags).
+Net: open 12 → 10, attackable → 8, done 679 → 681. No sorrys introduced.
+
+## Session audit
+
+The teardown's own findings, honestly: (1) the 712 auto-stub was real signal —
+uncovered work existed and is now journaled here; (2) the truth-critical
+drift was real signal too — signatures did change — and the changes were
+verified strengthenings before any override was considered; (3) two
+concurrent writers on one lifecycle remains luck-shaped coordination; the
+wait-for-quiet re-run is the workaround, not the fix.
 
 ## Files modified
--  .../UnboundedOperator/DiagonalPointSpectrum.lean   | 227 ++++++++
--  PhysProof/CategoryTheory/CechSetCohomology.lean    | 647 +++++++++++++++++++++
--  .../Foundations/Metatheory/SheafOfSorries.lean     | 444 ++++++++------
--  .../Physics/QFT/Constructive/WickRotation.lean     | 509 ++++++++++++++++
--  PhysProof/Targets/RiemannHypothesis.lean           | 203 ++++++-
--  .../CondensedMatter/FQHEFractionalChargeTest.lean  |  20 +
--  .../CosmologyGravity/BBNDeuteriumTest.lean         |  46 ++
--  .../Validation/CosmologyGravity/BlackHoleTest.lean |  35 ++
--  .../CosmologyGravity/GravitationalWaveTest.lean    |  20 +
--  .../NeutronInterferometryTest.lean                 |  35 +-
--  PhysProof/Validation/InformationEngineTest.lean    |  34 +-
--  .../InformationTheoryBenchmarksTest.lean           |  28 +-
--  PhysProof/Validation/LandauerTest.lean             |  32 +
--  PhysProof/Validation/MutationTest.lean             |  22 +
--  .../ParticlePhysics/AsymptoticFreedomTest.lean     |  66 +++
--  .../Validation/ParticlePhysics/LambShiftTest.lean  |  22 +-
 
-Total: 16 .lean files modified.
+This journal + teardown lifecycle state. The tail commits it documents:
+`4e4a24d1e` (Čech brick + harvest), `f18c1e9d0` (detectors LIVE),
+`4a17edbaf` (envcheck resurrection), `1beb90f3a` (falsifier reclass +
+Rydberg restatement), `23c284399` (triage proposal), `7f5b7652d`
+(heartbeat 431).
 
 ## Activity log highlights
-- [14:58:31] discovery **riemann_hypothesis**: Mathlib pin already has isDiscrete_riemannZetaZeros (ZetaZeros.lean, 2026) — discrete + hereditarily-Lindelof gives countable zeta zeros for free, so 
-- [14:58:38] discovery **riemann_hypothesis**: Mathlib pin already has isDiscrete_riemannZetaZeros (ZetaZeros.lean, 2026) — discrete + hereditarily-Lindelof gives countable zeta zeros for free, so 
-- [15:02:15] insight **pillar-refocus**: Pillar gap anatomy: of yang-mills's 21 blockers, 19+1 were pure METADATA — axioms whose own docstrings declared them Mathlib-debt with citations, invi
-- [15:03:31] proved **pass28_batch2a**: 7 more wave-2 landings: the conf-98 mutation-table false PDG attribution, the CrossValidation phantom-theorem header + arithmetically-false four-way-o
-- [15:06:48] milestone **session_711_iteration_1**: iteration complete: pass 26 (de-Sitter T=H/2pi derived, flip-verified) + pass 27 wave-1 fully landed (14 items) + pass 28 batches 2a/2b (11 more) + 1 
-- [15:09:24] discovery **CechSetCohomology**: The H1 witness shrank: a 4-cycle nerve was my first plan, but 3 down-sets pairwise overlapping with empty triple intersection (a,b,c over leaves p,q,r
-- [15:15:31] milestone **session_711_final**: session 711 complete tally: pass 26 (de-Sitter derived) + 14 wave-1 + 29-of-30 wave-2 verified landings + 1 author-defect + 2 published false identiti
-- [15:19:02] discovery **CechSetCohomology**: H0/H1/H2 promoted: the three SheafOfSorries axiom-schemas are now definitional Props over an in-house set-level Cech module; H0 companion proved for e
-- [15:19:47] discovery **WickRotation**: Brick 1 LANDED sorry-free on second build: schwingerTwoPoint = ⟨v,e^{-τP₀}v⟩ via integralBounded + gapped decay ‖S₂(τ)‖ ≤ e^{-Δτ}‖v‖². #print axioms: 
-- [15:32:49] discovery **detect-degenerate-witness**: Registry-binding window had to shrink to decl-15..+35: in a small fixture (and dense live files) a NEIGHBOURING decl's DO-NOT-CLOSE comment would vouc
-- [15:32:58] discovery **detect-degenerate-witness**: Registry-binding window had to shrink to decl-15..+35: in a small fixture (and dense live files) a NEIGHBOURING decl's DO-NOT-CLOSE comment would vouc
-- [15:38:33] discovery **detect-degenerate-witness**: Live calibration of the new degenerate-witness scanner: 8 mode-b findings on 4539 done theorems, ALL disclosed-in-prose weak witnesses, 0 hidden fraud
-- [15:46:28] proved **H0_global_sections_unconditional**: PROVED after 4 sessions of tactical futility — the opaque axiom-schema was promoted to a definitional Prop backed by a new 647-LOC set-level Cech coho
-- [16:24:03] insight **honest_count_shift**: genuine proofs: 586 -> 588 (+2 this session)
-- [16:24:07] insight **proposals_expired**: expired 2 proposal(s) — 30-day silence = rejection per AUTONOMY.md
+
+loop-end invoked → journal gate: 712 stub flagged → truth-critical gate:
+signature drift, Phase D skipped (fail-closed) → root cause: sibling's
+mid-teardown restatements, verified honest strengthenings → real journal
+written → quiet-wait → clean re-run.

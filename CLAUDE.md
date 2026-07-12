@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-12T16:24:08-06:00 -->
+<!-- Last updated: 2026-07-12T16:33:15-06:00 -->
 
 ## Current Project State
 
@@ -326,11 +326,11 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 10
+- Open: 8
 - Done: 681 (genuine proofs, provenance-verified)
 - Done (historical): 815 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 10
+- Ready: 8
 - Blocked: 0
 - Stuck: 0
 
@@ -349,15 +349,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       711 sessions
+       712 sessions
 
 ### Next Priority
-1. ~~**Pass 28, batch 2**~~ — PARTIALLY DONE same-session (post-close bonus
-   batches 2a+2b, commits `9004335c6`/`9f775bd6a`): 11 of 30 landed incl.
-   `mutation_table_proton_band_mislabel` at conf 98,
-   `crossvalidation_header_phantom_theorems_and_false_four_way_overlap` at 95,
-   `hubble_yaml_band_tighten_60_75` + `compromise_h0_disjoint_from_both`, the
-   `casimir_lamoreaux_missing_instance` / `qhe_alpha_inverse_missing_instance` /
-   `bbn_deuterium_predicted_missing_instance` / `ybco_band_consistency_missing`
-   repairs, `micius_H2_arithmetic_false`, `proton_charge_radius_consistent`,
+1. **Pick one physics wall and build its named referent** — the H0/H1
+   precedent says the postmortem specs are trustworthy and the LOC estimates
+   run high. Candidates by smallest named referent: the Stone-bridge
+   hypothesis field for `cpt_preserves_mass_gap`, or the WickRotation module
+   for `Wightman_massGap_implies_OS_massGap`.
+2. **Pass 28**: the 4 M-tier wave-2 builds + tranched third verify wave over
+   the 98 unpriced candidates (~40/window; verify cache keying first).
+3. **Tooling**: key `check-bound-widening.py` instances by measurement name;
 - …(truncated — see latest journal)

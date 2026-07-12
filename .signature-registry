@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-12T16:23:24.585875",
+  "generated": "2026-07-12T16:32:32.794588",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -21715,7 +21715,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::Module": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 123,
+      "line": 124,
       "name": "Module",
       "kind": "def",
       "signature": "def Module : Type := String instance : DecidableEq Module",
@@ -21723,7 +21723,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::ModuleDAG": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 134,
+      "line": 135,
       "name": "ModuleDAG",
       "kind": "structure",
       "signature": "structure ModuleDAG where /",
@@ -21731,7 +21731,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::ImportLE": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 145,
+      "line": 146,
       "name": "ImportLE",
       "kind": "def",
       "signature": "def ImportLE (G : ModuleDAG) (m\u2081 m\u2082 : Module) : Prop := Relation.ReflTransGen G.imports m\u2082 m\u2081 /",
@@ -21739,7 +21739,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::ClassifierRestriction": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 152,
+      "line": 153,
       "name": "ClassifierRestriction",
       "kind": "abbrev",
       "signature": "abbrev ClassifierRestriction := Module \u2192 List (String \u00d7 ProofKind)",
@@ -21747,7 +21747,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::memDown_iff_importLE": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 162,
+      "line": 163,
       "name": "memDown_iff_importLE",
       "kind": "theorem",
       "signature": "theorem memDown_iff_importLE (G : ModuleDAG) (m v : Module) : CechSet.MemDown G.imports m v \u2194 ImportLE G v m",
@@ -21755,7 +21755,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H0GlobalSections": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 189,
+      "line": 190,
       "name": "H0GlobalSections",
       "kind": "def",
       "signature": "def H0GlobalSections (G : ModuleDAG) (classify : ClassifierRestriction) : Prop := CechSet.IsGlobalSection G.imports G.modules classify \u2227 CechSet.GluingProperty G.imports G.modules (List (String \u00d7 ProofKind)) /",
@@ -21763,7 +21763,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H0_global_sections_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 204,
+      "line": 205,
       "name": "H0_global_sections_unconditional",
       "kind": "theorem",
       "signature": "theorem H0_global_sections_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) : H0GlobalSections G classify",
@@ -21771,7 +21771,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H1CechBlocked": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 228,
+      "line": 229,
       "name": "H1CechBlocked",
       "kind": "def",
       "signature": "def H1CechBlocked (G : ModuleDAG) (classify : ClassifierRestriction) : Prop := CechSet.H1Nontrivial G.imports G.modules (Equiv.Perm ProofKind) \u2194 \u2203 m \u2208 G.modules, \u2203 t \u2208 classify m, t.2 = ProofKind.specified /",
@@ -21779,7 +21779,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H2CechCornucopia": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 245,
+      "line": 246,
       "name": "H2CechCornucopia",
       "kind": "def",
       "signature": "def H2CechCornucopia (G : ModuleDAG) (classify : ClassifierRestriction) : Prop := CechSet.H2Nontrivial G.imports G.modules (Equiv.Perm ProofKind) \u2194 \u2203 m \u2208 G.modules, \u2203 t \u2208 classify m, t.2 = ProofKind.axiomDischarged",
@@ -21787,7 +21787,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::triangleDAG": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 258,
+      "line": 259,
       "name": "triangleDAG",
       "kind": "def",
       "signature": "def triangleDAG : ModuleDAG where modules",
@@ -21795,7 +21795,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::emptyDAG": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 265,
+      "line": 266,
       "name": "emptyDAG",
       "kind": "def",
       "signature": "def emptyDAG : ModuleDAG where modules",
@@ -21803,7 +21803,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H1_cech_blocked_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 286,
+      "line": 287,
       "name": "H1_cech_blocked_unconditional",
       "kind": "theorem",
       "signature": "theorem H1_cech_blocked_unconditional : \u2203 (G : ModuleDAG) (classify : ClassifierRestriction), H1CechBlocked G classify \u2227 CechSet.H1Nontrivial G.imports G.modules (Equiv.Perm ProofKind)",
@@ -21811,7 +21811,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H2_cech_cornucopia_satisfiable": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 304,
+      "line": 305,
       "name": "H2_cech_cornucopia_satisfiable",
       "kind": "theorem",
       "signature": "theorem H2_cech_cornucopia_satisfiable : \u2203 (G : ModuleDAG) (classify : ClassifierRestriction), H2CechCornucopia G classify",
@@ -21819,7 +21819,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H2_cech_cornucopia_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 330,
+      "line": 331,
       "name": "H2_cech_cornucopia_unconditional",
       "kind": "theorem",
       "signature": "theorem H2_cech_cornucopia_unconditional : \u2203 (G : ModuleDAG) (classify : ClassifierRestriction), H2CechCornucopia G classify \u2227 CechSet.H2Nontrivial G.imports G.modules (Equiv.Perm ProofKind)",
@@ -21827,7 +21827,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::correspondence_falsifier_specified_to_H1_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 387,
+      "line": 388,
       "name": "correspondence_falsifier_specified_to_H1_unconditional",
       "kind": "theorem",
       "signature": "theorem correspondence_falsifier_specified_to_H1_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_specified_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.specified) : Nonempty (correspondence_falsifier_specified_to_H1 G classify h_specified_nonempty)",
@@ -21835,7 +21835,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::correspondence_falsifier_axiom_discharged_to_H2_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 425,
+      "line": 428,
       "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
       "kind": "theorem",
       "signature": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_axdis_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.axiomDischarged) : Nonempty (correspondence_falsifier_axiom_discharged_to_H2 G classify h_axdis_nonempty)",
@@ -21843,7 +21843,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::SheafOfSorriesAgenda": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 455,
+      "line": 460,
       "name": "SheafOfSorriesAgenda",
       "kind": "structure",
       "signature": "structure SheafOfSorriesAgenda where /",
@@ -21851,7 +21851,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::registeredClaims": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 479,
+      "line": 484,
       "name": "registeredClaims",
       "kind": "def",
       "signature": "def registeredClaims : List String := [ \"H0GlobalSections\" , \"H1CechBlocked\" , \"H2CechCornucopia\" , \"correspondence_falsifier_specified_to_H1\" , \"correspondence_falsifier_axiom_discharged_to_H2\" ] example : registeredClaims.length = 5",
@@ -21859,7 +21859,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::registeredUnconditionalCompanions": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 499,
+      "line": 504,
       "name": "registeredUnconditionalCompanions",
       "kind": "def",
       "signature": "def registeredUnconditionalCompanions : List String := [ \"H0_global_sections_unconditional\" , \"H1_cech_blocked_unconditional\" , \"H2_cech_cornucopia_unconditional\" , \"correspondence_falsifier_specified_to_H1_unconditional\" , \"correspondence_falsifier_axiom_discharged_to_H2_unconditional\" ] example : registeredUnconditionalCompanions.length = 5",
@@ -48579,15 +48579,15 @@
     },
     "PhysProof/Validation/ParticlePhysics/SpectralTest.lean::rydberg_inconsistent_theory_falsified": {
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "line": 364,
+      "line": 372,
       "name": "rydberg_inconsistent_theory_falsified",
       "kind": "theorem",
-      "signature": "theorem rydberg_inconsistent_theory_falsified (T : Prop) (hT : T \u2192 hydrogen_1s_2s.consistentWith (Set.Icc (2465000000000000 : \u211d) 2468000000000000)) : T \u2192 hydrogen_1s_2s.consistentWith (Set.Icc (2465000000000000 : \u211d) 2468000000000000)",
-      "hash": "7a2ce34b5ac4fc09"
+      "signature": "theorem rydberg_inconsistent_theory_falsified (T : Prop) (hT : T \u2192 \u00ac hydrogen_1s_2s.consistentWith (Set.Icc (2465000000000000 : \u211d) 2468000000000000)) : \u00ac T",
+      "hash": "ebf48ffc4f35a880"
     },
     "PhysProof/Validation/ParticlePhysics/SpectralTest.lean::high_frequency_theory_falsified": {
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "line": 374,
+      "line": 381,
       "name": "high_frequency_theory_falsified",
       "kind": "theorem",
       "signature": "theorem high_frequency_theory_falsified (T : Prop) (hT : T \u2192 \u00ac hydrogen_1s_2s.consistentWith (Set.Icc (0 : \u211d) 2470000000000000)) : \u00ac hydrogen_1s_2s.consistentWith (Set.Icc (0 : \u211d) 2470000000000000) \u2192 \u00ac T",
@@ -48595,7 +48595,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/SpectralTest.lean::hydrogen1S2STest_consistent": {
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "line": 414,
+      "line": 421,
       "name": "hydrogen1S2STest_consistent",
       "kind": "theorem",
       "signature": "theorem hydrogen1S2STest_consistent : TestablePrediction.isConsistent (alpha",
@@ -48603,7 +48603,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/SpectralTest.lean::eOverH_HzPerEV": {
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "line": 434,
+      "line": 441,
       "name": "eOverH_HzPerEV",
       "kind": "def",
       "signature": "def eOverH_HzPerEV : \u211a := 1602176634 * 10 ^ 14 / 662607015 /",
@@ -48611,7 +48611,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/SpectralTest.lean::rydbergFrequency_matches_derived": {
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "line": 450,
+      "line": 457,
       "name": "rydbergFrequency_matches_derived",
       "kind": "theorem",
       "signature": "theorem rydbergFrequency_matches_derived : (136056 : \u211a) / 10000 * eOverH_HzPerEV < rydbergFrequency.value \u2227 rydbergFrequency.value < (136058 : \u211a) / 10000 * eOverH_HzPerEV \u2227 ((136056 : \u211a) / 10000 < rydbergEnergy_derived_eV \u2227 rydbergEnergy_derived_eV < (136058 : \u211a) / 10000) \u2227 |rydbergEnergy_derived_eV * eOverH_HzPerEV - rydbergFrequency.value| < 25 * 10 ^ 9",
@@ -48619,7 +48619,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/SpectralTest.lean::rydberg_mInverse_c_exact_gap": {
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "line": 495,
+      "line": 502,
       "name": "rydberg_mInverse_c_exact_gap",
       "kind": "theorem",
       "signature": "theorem rydberg_mInverse_c_exact_gap : rydbergFrequency.value - rydberg_constant.value * 299792458 = 409220047 / 500000",
@@ -48627,7 +48627,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/SpectralTest.lean::rydberg_mInverse_c_within_sigma": {
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "line": 505,
+      "line": 512,
       "name": "rydberg_mInverse_c_within_sigma",
       "kind": "theorem",
       "signature": "theorem rydberg_mInverse_c_within_sigma : |rydbergFrequency.value - rydberg_constant.value * 299792458| < rydbergFrequency.uncertainty",
@@ -48635,7 +48635,7 @@
     },
     "PhysProof/Validation/ParticlePhysics/SpectralTest.lean::eOverH_josephson_exact_wire": {
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "line": 525,
+      "line": 532,
       "name": "eOverH_josephson_exact_wire",
       "kind": "theorem",
       "signature": "theorem eOverH_josephson_exact_wire : ((eOverH_HzPerEV : \u211a) : \u211d) * 2 = josephsonConstantGHzPerVolt * 10 ^ 9",

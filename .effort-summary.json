@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-12T22:23:40Z",
+  "generated_at": "2026-07-12T22:32:48Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,11 +8,11 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 10,
-    "total_attackable": 10,
+    "total_open": 8,
+    "total_attackable": 8,
     "total_fatigued_blocker": 0,
-    "total_permanent": 13,
-    "red": 5,
+    "total_permanent": 15,
+    "red": 3,
     "yellow": 5,
     "green": 0,
     "zero_attempts": 0,
@@ -40,44 +40,6 @@
   ],
   "targets": [
     {
-      "name": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 425,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [
-        "honest-unconditional"
-      ],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 4,
-      "real_attempts": 2,
-      "distinct_families": 2,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 1,
-      "postmortem_written": false,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 1,
-        "verification": 1,
-        "direct": 2
-      },
-      "sessions_touched": [
-        469,
-        676,
-        681,
-        685
-      ],
-      "unmet": [
-        "attempts 4/5",
-        "strategy families 2/3",
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
       "name": "theorem uv_stability",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
       "line": 402,
@@ -103,42 +65,6 @@
       "sessions_touched": [
         648,
         675
-      ],
-      "unmet": [
-        "strategy families 2/3",
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
-      "name": "theorem correspondence_falsifier_specified_to_H1_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 387,
-      "status": "open",
-      "difficulty": "very-hard",
-      "tags": [
-        "honest-unconditional"
-      ],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 22,
-      "real_attempts": 21,
-      "distinct_families": 2,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 5,
-      "postmortem_written": false,
-      "ladder_max_step": 6,
-      "family_counts": {
-        "legacy": 1,
-        "direct": 1,
-        "brute": 20
-      },
-      "sessions_touched": [
-        469,
-        679,
-        705
       ],
       "unmet": [
         "strategy families 2/3",
@@ -224,7 +150,7 @@
     {
       "name": "theorem H2_cech_cornucopia_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 330,
+      "line": 331,
       "status": "open",
       "difficulty": "unknown",
       "tags": [
@@ -369,7 +295,7 @@
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
       "line": 565,
       "status": "open",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "tags": [],
       "class": "attackable",
       "verdict": "YELLOW",
@@ -762,6 +688,75 @@
         "legacy": 1
       },
       "sessions_touched": [],
+      "unmet": []
+    },
+    {
+      "name": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 428,
+      "status": "permanent",
+      "difficulty": "unknown",
+      "tags": [
+        "permanent-by-design",
+        "honest-open-gap",
+        "paper-admission"
+      ],
+      "class": "permanent",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 4,
+      "real_attempts": 2,
+      "distinct_families": 2,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 1,
+      "postmortem_written": false,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 1,
+        "verification": 1,
+        "direct": 2
+      },
+      "sessions_touched": [
+        469,
+        676,
+        681,
+        685
+      ],
+      "unmet": []
+    },
+    {
+      "name": "theorem correspondence_falsifier_specified_to_H1_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 388,
+      "status": "permanent",
+      "difficulty": "very-hard",
+      "tags": [
+        "permanent-by-design",
+        "honest-open-gap",
+        "paper-admission"
+      ],
+      "class": "permanent",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 22,
+      "real_attempts": 21,
+      "distinct_families": 2,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 5,
+      "postmortem_written": false,
+      "ladder_max_step": 6,
+      "family_counts": {
+        "legacy": 1,
+        "direct": 1,
+        "brute": 20
+      },
+      "sessions_touched": [
+        469,
+        679,
+        705
+      ],
       "unmet": []
     }
   ]

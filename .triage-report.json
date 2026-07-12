@@ -1,9 +1,9 @@
 {
-  "generated": "2026-07-12T16:23:27.273925",
-  "total_triaged": 10,
+  "generated": "2026-07-12T16:32:35.389290",
+  "total_triaged": 8,
   "verdicts": {
     "POISONED": 1,
-    "FATIGUED": 9
+    "FATIGUED": 7
   },
   "results": [
     {
@@ -11,7 +11,7 @@
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
       "line": 565,
       "status": "open",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "attempts": 22,
       "verdict": "POISONED",
       "findings": [
@@ -144,7 +144,7 @@
     {
       "name": "H2_cech_cornucopia_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 330,
+      "line": 331,
       "status": "open",
       "difficulty": "unknown",
       "attempts": 5,
@@ -154,42 +154,6 @@
           "check": "fatigue",
           "verdict": "FATIGUED",
           "reason": "4 failed attempts. Reasons: The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.; Re-verified s647/s469 finding: Nonempty of opaque axiom-schema (no body). Undischargeable as typed without a new axiom (s579 AVOID). Named referent: CechSetCohomology.lean/AlexandrovSheaf.lean. Stays open by design.; Genuine attempt: constructor reduces Nonempty(H2_cech_cornucopia_axiom \u2026) to the opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:253). Same UNDISCHARGEABLE-AS-TYPED class as H0/H1 (opaque axiom : Prop, no intro rule; inhabiting it needs a new axiom = s579 AVOID). Honest closure = definitional Prop from CechSetCohomology.lean (charter Tier 4). Reverted; marker preserved."
-        }
-      ],
-      "good_patterns": [],
-      "blocks_count": 0
-    },
-    {
-      "name": "correspondence_falsifier_specified_to_H1_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 387,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 22,
-      "verdict": "FATIGUED",
-      "findings": [
-        {
-          "check": "fatigue",
-          "verdict": "FATIGUED",
-          "reason": "22 failed attempts. Reasons: The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.; Genuine attempt: constructor reduces Nonempty(correspondence_falsifier_specified_to_H1 \u2026) to the opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:306). Doubly undischargeable: (1) opaque axiom-schema, no inhabitant without a new axiom (s579 AVOID); (2) closing the universal falsifier claim would undercut the paper \u00a76 honest disclaimer (the falsifier direction is deliberately NOT proved). Honest closure = definitional Prop with visible falsifiability (charter Tier 4). Reverted; marker preserved.; tactic sweep `rfl`: build not clean \u2014 error: build failed"
-        }
-      ],
-      "good_patterns": [],
-      "blocks_count": 0
-    },
-    {
-      "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 425,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 4,
-      "verdict": "FATIGUED",
-      "findings": [
-        {
-          "check": "fatigue",
-          "verdict": "FATIGUED",
-          "reason": "4 failed attempts. Reasons: The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.; Re-verified s647 finding: opaque axiom-schema + in tension with falsifier deliberately-not-proved design. Proving it would undercut paper \u00a76 disclaimer. Stays open by design.; Genuine attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:344). Same UNDISCHARGEABLE-AS-TYPED class (opaque axiom : Prop) + falsifier deliberately-not-proved design tension. Honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved. (5th and last SheafOfSorries marker to receive a genuine honest-fail attempt this run.)"
         }
       ],
       "good_patterns": [],

@@ -1,0 +1,86 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (36, 30, 460, 16, "Session 712 · two painted doors opened")
+  (36, 46, 462, 10, "H0 and H1 fell to a 647-line Cech corridor, not a 26th tactic swing")
+  (750, 23, 100, 10, "WALLS: 2 CLOSED")
+  (78, 90, 100, 10, "axiom ... : Prop")
+  (66, 104, 116, 9, "no intro rule, no door")
+  (95, 168, 60, 10, "H0  open")
+  (185, 168, 60, 10, "H1  open")
+  (275, 168, 88, 10, "H2  honest sorry")
+  (420, 84, 170, 10, "def ... : Prop (real gluing data)")
+  (420, 100, 190, 9, "cocycle that is not a coboundary:")
+  (420, 114, 130, 9, "27 kernel-checked cases")
+  (620, 168, 210, 10, "name-claim lint, first live catch:")
+  (620, 182, 250, 9, "a *_falsified name over an identity body -> restated")
+  (36, 220, 540, 11, "the walls were never waiting for insight - they were waiting for authorization to spend")
+  (36, 256, 620, 12, "CechSetCohomology 647 LOC · open 12 to 10 · attackable 8 · done 681 · integrity checks 29 to 32")
+  (36, 294, 480, 9, "session 712 · loop teardown bookend · 4e4a24d1e · f18c1e9d0 · 1beb90f3a")
+-->
+  <defs>
+    <marker id="arr712" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#7fb4d8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="300" fill="#0e1420"/>
+
+  <!-- title band -->
+  <text x="36" y="30" font-size="16" font-style="italic" fill="#e8e2d4">Session 712 · two painted doors opened</text>
+  <text x="36" y="46" font-size="10" fill="#9aa7b8">H0 and H1 fell to a 647-line Čech corridor, not a 26th tactic swing</text>
+  <rect x="738" y="9" width="128" height="21" rx="10" fill="none" stroke="#5fae72" stroke-width="1.2"/>
+  <text x="802" y="23" font-size="10" fill="#8fd0a0" text-anchor="middle">WALLS: 2 CLOSED</text>
+
+  <!-- left: the opaque axiom block (the old world) -->
+  <rect x="60" y="72" width="128" height="42" rx="4" fill="none" stroke="#9aa7b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="78" y="90" font-size="10" fill="#9aa7b8">axiom … : Prop</text>
+  <text x="66" y="104" font-size="9" fill="#6b7a8d">no intro rule, no door</text>
+
+  <!-- three door frames: H0 and H1 open (green), H2 honest sorry (amber) -->
+  <g stroke-width="1.6">
+    <rect x="90" y="130" width="34" height="60" fill="none" stroke="#8fd0a0"/>
+    <line x1="124" y1="130" x2="108" y2="140" stroke="#8fd0a0"/>
+    <line x1="124" y1="190" x2="108" y2="180" stroke="#8fd0a0"/>
+    <rect x="180" y="130" width="34" height="60" fill="none" stroke="#8fd0a0"/>
+    <line x1="214" y1="130" x2="198" y2="140" stroke="#8fd0a0"/>
+    <line x1="214" y1="190" x2="198" y2="180" stroke="#8fd0a0"/>
+    <rect x="270" y="130" width="34" height="60" fill="none" stroke="#e8b04a" stroke-dasharray="5 3"/>
+  </g>
+  <text x="95" y="205" font-size="10" fill="#8fd0a0" transform="translate(0,-37)">H0  open</text>
+  <text x="185" y="205" font-size="10" fill="#8fd0a0" transform="translate(0,-37)">H1  open</text>
+  <text x="275" y="205" font-size="10" fill="#e8b04a" transform="translate(0,-37)">H2  honest sorry</text>
+
+  <!-- corridor of bricks from the doors to the definitional block -->
+  <g fill="none" stroke="#4a5a70" stroke-width="0.9">
+    <rect x="320" y="140" width="16" height="9"/><rect x="338" y="140" width="16" height="9"/><rect x="356" y="140" width="16" height="9"/><rect x="374" y="140" width="16" height="9"/>
+    <rect x="329" y="151" width="16" height="9"/><rect x="347" y="151" width="16" height="9"/><rect x="365" y="151" width="16" height="9"/><rect x="383" y="151" width="16" height="9"/>
+    <rect x="320" y="162" width="16" height="9"/><rect x="338" y="162" width="16" height="9"/><rect x="356" y="162" width="16" height="9"/><rect x="374" y="162" width="16" height="9"/>
+  </g>
+  <line x1="392" y1="150" x2="440" y2="132" stroke="#7fb4d8" stroke-width="1.3" marker-end="url(#arr712)"/>
+
+  <!-- right-center: the definitional block (the new world) + nerve glyph -->
+  <rect x="408" y="66" width="240" height="58" rx="4" fill="#141d2c" stroke="#8fd0a0" stroke-width="1.4"/>
+  <text x="420" y="84" font-size="10" fill="#dce4ee">def … : Prop  (real gluing data)</text>
+  <text x="420" y="100" font-size="9" fill="#9aa7b8">cocycle that is not a coboundary:</text>
+  <text x="420" y="114" font-size="9" fill="#9aa7b8">27 kernel-checked cases</text>
+  <!-- Cech nerve: three overlapping cover circles -->
+  <g fill="none" stroke-width="1.3">
+    <circle cx="700" cy="96" r="26" stroke="#7fb4d8"/>
+    <circle cx="730" cy="96" r="26" stroke="#7fb4d8"/>
+    <circle cx="715" cy="122" r="26" stroke="#7fb4d8"/>
+  </g>
+  <circle cx="715" cy="104" r="3" fill="#e8b04a"/>
+
+  <!-- lower right: the lint's first catch -->
+  <text x="620" y="168" font-size="10" fill="#dce4ee">name-claim lint, first live catch:</text>
+  <text x="620" y="182" font-size="9" fill="#9aa7b8">a *_falsified name over an identity body → restated</text>
+
+  <!-- principle caption -->
+  <text x="36" y="220" font-size="11" font-style="italic" fill="#c9c2b2">the walls were never waiting for insight — they were waiting for authorization to spend</text>
+
+  <!-- metrics footer -->
+  <text x="36" y="256" font-size="12" fill="#dce4ee">CechSetCohomology 647 LOC · open 12 → 10 · attackable 8 · done 681 · integrity checks 29 → 32</text>
+
+  <!-- attribution -->
+  <text x="36" y="294" font-size="9" font-style="italic" fill="#6b7a8d">session 712 · loop teardown bookend · 4e4a24d1e · f18c1e9d0 · 1beb90f3a</text>
+</svg>

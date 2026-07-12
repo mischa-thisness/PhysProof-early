@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-12T16:23:27.204956",
+  "generated": "2026-07-12T16:32:35.322964",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -25941,6 +25941,26 @@
       "sorry_refs": [
         "field_simp"
       ]
+    },
+    {
+      "description": "**Worked:** the teardown gates did exactly their job, twice. The journal gate",
+      "session": 712,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Named-referent-first (heartbeat 431):** when 3+ postmortems agree a wall",
+      "session": 712,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Restated-falsification shape:** a theorem named `*_falsified` must have",
+      "session": 712,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "*_falsified"
+      ]
     }
   ],
   "successful_strategies": [
@@ -28520,147 +28540,147 @@
       "module": "Foundations/Metatheory/Soundness",
       "session": 649,
       "strategy": "verification:statement-verify-and-classify",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:rfl",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:trivial",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:decide",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:simp",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:simp_all",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:norm_num",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:omega",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:tauto",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:assumption",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:constructor",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:ring",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:field_simp",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:positivity",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:linarith",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:nlinarith",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:aesop",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:exact absurd rfl (by decide)",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:simp_all <;> omega",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "brute:aesop (config := .default)",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "self_verification_chain",
       "module": "Foundations/Metatheory/Soundness",
       "session": 676,
       "strategy": "decomposition:verdict-byte-chain-trace",
-      "difficulty": "medium"
+      "difficulty": "hard"
     },
     {
       "sorry": "horizontalLift_exists_unconditional",
@@ -29679,121 +29699,6 @@
     }
   ],
   "activity_strategies": [
-    {
-      "type": "strategy",
-      "context": "session_707",
-      "description": "session 707: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "papers_v4_program",
-      "description": "Session 707: execute the Papers V4 program (prop-2026-07-05-001, approved). Update awareness (Participatory Proof), chiang-reply, in-verse-elephant to reflect (a) the s706 rich-witness Lean layer \u2014 the papers can now cite physproof_isAwareRich + declared_strictly_below_rich as REAL theorems, retirin"
-    },
-    {
-      "type": "strategy",
-      "context": "session_707",
-      "description": "session 707: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "quantum_exact_cost_open",
-      "description": "Session objective REDIRECTED by statement verification: the briefing's #1 target (and fallback-1) are s706 V4 paper-revision PERMANENT admissions \u2014 in-file DO-NOT-DISCHARGE markers, degenerate-witness CANDOR notes, journal language all say so \u2014 but s706 never applied the .sorry-db tags, so the class"
-    },
-    {
-      "type": "strategy",
-      "context": "pass22_filtered",
-      "description": "Session 707 pivot (objective + fallback-1 were misrouted admissions, fallback-2 is a do-not-swing FATIGUED): per the standing s676 campaign directive + the s705 carry-forward, this session is PASS 22 of the validation-derivation program, filtered HARD by the flip-test taxonomy \u2014 exact identities and"
-    },
-    {
-      "type": "discovery",
-      "context": "papers_v4_surfaces",
-      "description": "The awareness LaTeX V4.0 is committed and checker-clean; glossary + version table updated; two port agents are landing the HTML/README/companion surfaces in parallel. Notable moment: paper-numbers.py flagged the V4.0 erratum ITSELF for quoting the wrong sum it corrects \u2014 the fix distinguishes assert"
-    },
-    {
-      "type": "discovery",
-      "context": "strictness_sweep",
-      "description": "Repo-wide sweep after the papers deploy: the retired 'strictly weaker' ordering claim survived in 11 more places the paper program did not own \u2014 including the aware-sun paper's OWN disclaimer (which shipped V4.0 yesterday for the physics erratum and kept the phrase), Core.lean's IsAware docstring th"
-    },
-    {
-      "type": "strategy",
-      "context": "session_708",
-      "description": "session 708: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "validation_derivation",
-      "description": "Session 708: pass 23 of the validation-derivation campaign under the hb 417 filter \u2014 Buzek-Hillery achievability (the one genuine M-tier derivation left), the alpha-Rinf-me shared-literal exact-identity sweep (hb 419), surviving tail locks, + the admission-tagging lint. Recon first, build serial in "
-    },
-    {
-      "type": "discovery",
-      "context": "buzek_hillery_cloner",
-      "description": "The BH cloner fidelity is a HOMOGENEOUS identity: <psi|rho_clone|psi> = (5/6)*||psi||^4 as a pure polynomial identity in (alpha, beta, conj alpha, conj beta) \u2014 closes by ring with NO normalization hypothesis; the 5/6 then falls out of ||psi||=1 as a corollary. Also: ring-in-first-combinator trap \u2014 '"
-    },
-    {
-      "type": "pattern",
-      "context": "buzek_hillery_cloner",
-      "description": "HOMOGENIZE-THEN-NORMALIZE: when a quadratic-form value depends on normalization, prove the homogeneous polynomial identity first (fidelity = (5/6)||psi||^4, pure ring, NO hypothesis), then specialize ||psi||=1 as a corollary. Sidesteps every linear_combination coefficient puzzle. Companion trick: st"
-    },
-    {
-      "type": "strategy",
-      "context": "session_709",
-      "description": "session 709: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "validation_recon_pass24",
-      "description": "Launching fresh full-suite recon fleet: 70 per-file read-only scouts (s704 per-file salvage design) + adversarial verify stage. Each scout applies the hb 417 flip-test filter to underived asserted bounds AND runs the hb 425 docstring-arithmetic hypothesis test (recompute every numeric prose claim \u2014 "
-    },
-    {
-      "type": "strategy",
-      "context": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "description": "Never-give-up gate (R1): running the full 19-tactic brute sweep on the one attackable RED target whose s708 sweep aborted on a sorrydb data bug \u2014 so it has never had a COMPLETED genuine sweep. Statement verified fatigued (\u03a3-type degenerately closable by PEmpty, closing = fraud per Physical Realism; "
-    },
-    {
-      "type": "strategy",
-      "context": "session_710",
-      "description": "session 710: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "pass25",
-      "description": "Session 710: pass 25 of the validation-physics derivation campaign. The s709 recon banked 16 adversarially-verified locks; the 'empty queue' has been a stale label 3x running. Plan: read-only fleet reconciles done-status per-file + refreshes each spec against the live tree (build serial in main, wor"
-    },
-    {
-      "type": "discovery",
-      "context": "bbn_deuterium_1sigma_disjoint",
-      "description": "Reconciliation caught a real defect: the s709 queue's disjoint statement had args backwards (observed.disjointFrom predicted is FALSE); correct is predicted.disjointFrom observed since the prediction lies below the observation."
-    },
-    {
-      "type": "strategy",
-      "context": "session_711",
-      "description": "session 711: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "711",
-      "description": "Objective per protocol: briefing #1 horizontalLift_exists_unconditional is FATIGUED (charter Layer-7 wall, 25 attempts, 4 unanimous postmortems) \u2014 naming it and redirecting per invariant + narrative guidance. Plan: (1) land de-Sitter T=H/2pi, the banked pass-25 survivor; (2) fresh full-suite validat"
-    },
-    {
-      "type": "strategy",
-      "context": "de_sitter_temperature_log10_matches_derived",
-      "description": "pass 26 opener: mirror the entropy sibling's idiom \u2014 measuredDeSitterPatch (H=sqrt(Lambda/3), G=1) routes through DeSitterPatch.temperature (T=H/2pi, sorry-free); sqrt bracketed by [9.8,9.9]e-62 via sqrt_sq monotonicity (28812<=28880<=29403 rational check), pi by [3,3.15], Planck energy 1.22089e28 e"
-    },
-    {
-      "type": "strategy",
-      "context": "validation_recon_pass27",
-      "description": "launching the combined fleet: 18 read-only recon agents (70 Validation files, per-file reads, fresh candidate discovery \u2014 the 'empty' label has been falsified 3x), 14 author-audit agents (s710's 15 locks + my own s711 de-sitter landing, hunting the m87-mislabel class: true-looking identifiers over c"
-    },
-    {
-      "type": "strategy",
-      "context": "session_711",
-      "description": "session 711: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session-711-ultracode",
-      "description": "Four-mandate ultracode session: (1) briefing audit+hardening tuned for Fable 5, (2) genuine brute-force fleets on all 12 hard targets with NEW strategy families, (3) pillar gap analysis + refocus via release-audit, (4) new honesty detectors (degenerate-witness class that evades the current four) + p"
-    },
     {
       "type": "discovery",
       "context": "nelson_kosterlitz_jump_constant_derived",
@@ -34990,10 +34895,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3542,
+    "journal_insights": 3545,
     "successful_attempts": 314,
     "failed_attempts": 219,
-    "activity_events": 38,
+    "activity_events": 15,
     "effectiveness_scored": 334
   },
   "by_module": {
