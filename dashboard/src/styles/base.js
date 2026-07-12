@@ -361,6 +361,10 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .mreport-hook em { color: var(--text); font-style: normal; border-bottom: 1px dotted color-mix(in srgb, var(--text) 35%, transparent); padding-bottom: 1px; }
 .mreport-hook a { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
 .mreport-hook a:hover { color: var(--text); border-bottom-color: var(--text); }
+.mreport-mission { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 10px 0 2px; font-size: 10px; }
+.mreport-mission-label { color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; font-size: 9px; }
+.mreport-mission-chip { border: 1px solid; border-radius: 10px; padding: 1px 8px; font-weight: 600; }
+.mreport-mission-note { color: var(--text2); flex-basis: 100%; line-height: 1.5; }
 .mreport-prose { font-size: 11.5px; line-height: 1.7; color: var(--text); }
 .mreport-prose p { margin: 0; max-width: 78ch; }
 .mreport-prose p + p { margin-top: 10px; }

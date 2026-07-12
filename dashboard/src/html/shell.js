@@ -646,6 +646,22 @@ function renderMetricReport(modalId, spec) {
   if (spec.hook) {
     html += '<div class="mreport-hook" style="border-left-color:' + accent + '">' + spec.hook + '</div>';
   }
+  // Mission strip -- ties the stat to the pillar campaign / primary project goals.
+  // spec.mission = { chips: [{label, color}], note: one plain sentence }. Chips carry
+  // the canonical pillar labels + colors; the note says why this stat serves that
+  // campaign. Renders only when a spec provides mission data, right after the hook.
+  if (spec.mission && ((spec.mission.chips && spec.mission.chips.length > 0) || spec.mission.note)) {
+    var mis = spec.mission;
+    html += '<div class="mreport-mission">';
+    html += '<span class="mreport-mission-label">campaign</span>';
+    (mis.chips || []).forEach(function(ch) {
+      if (!ch || !ch.label) return;
+      var cc = ch.color || accent;
+      html += '<span class="mreport-mission-chip" style="border-color:' + cc + ';color:' + cc + '">' + ch.label + '</span>';
+    });
+    if (mis.note) html += '<span class="mreport-mission-note">' + mis.note + '</span>';
+    html += '</div>';
+  }
   if (spec.definition) {
     html += '<div class="mreport-section">';
     html += '<div class="mreport-section-title" style="color:' + accent + '">What this measures</div>';
@@ -2392,6 +2408,7 @@ function renderValidationModal() {
   var domKeys = Object.keys(domCounts).sort();
   var domainCount = domKeys.length;
   var ebPass = (ebS && ebS.pass_count) || 0;
+  var ebFail = (ebS && typeof ebS.fail_count === 'number') ? ebS.fail_count : (ebPass ? Math.max(0, ebTotal - ebPass) : 0);
   var uniqueLabs = (ebS && ebS.unique_labs) || 0;
   var withDoi = (ebS && ebS.with_doi) || 0;
   var sorryFreeExp = (ebS && ebS.sorry_free_experiments) || 0;
@@ -2438,8 +2455,10 @@ function renderValidationModal() {
   }
 
   // 2b. Formal experiments by domain
-  def += '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:' + accent + ';font-weight:700;margin:18px 0 4px">B &middot; Formal experiments by domain &mdash; ' + ebTotal + ' across ' + domainCount + ' domains</div>';
-  def += '<div style="font-size:10.5px;color:var(--text3);line-height:1.5;margin-bottom:8px">A formal experiment is a Lean theorem reproducing a real measurement (e.g. &ldquo;the electron mass lies in [0.5108, 0.5110] MeV/c&sup2;&rdquo;), proved against PDG / CODATA / arXiv data. Expand a domain to see each experiment and open its Lean source.</div>';
+  def += '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:' + accent + ';font-weight:700;margin:18px 0 4px">B &middot; Formal experiments by domain &mdash; ' + ebTotal + ' across ' + domainCount + ' domains' + (ebPass ? ' &middot; ' + ebPass + ' pass' : '') + '</div>';
+  def += '<div style="font-size:10.5px;color:var(--text3);line-height:1.5;margin-bottom:8px">A formal experiment is a Lean theorem reproducing a real measurement (e.g. &ldquo;the electron mass lies in [0.5108, 0.5110] MeV/c&sup2;&rdquo;), proved against PDG / CODATA / arXiv data. Expand a domain to see each experiment and open its Lean source.'
+    + (ebFail > 0 ? ' <strong style="color:var(--amber)">' + ebFail + ' currently fail</strong> &mdash; a failing row is the falsifier firing, and it stays visible until theory or data moves; hiding it would defeat the point.' : '')
+    + '</div>';
   if (!ebExps.length) {
     def += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px">';
     domKeys.forEach(function(k) { def += '<div style="background:var(--bg2);padding:7px 9px;border-left:3px solid var(--cyan);border-radius:0 4px 4px 0;font-size:10.5px;color:var(--text2)"><strong style="color:var(--text)">' + esc(k.split('_').join(' ')) + '</strong> &middot; ' + domCounts[k] + '</div>'; });
@@ -2486,6 +2505,7 @@ function renderValidationModal() {
   glance.push({ valueHtml: String(vPass.length), label: 'cleared', sub: '1&sigma; margin', color: 'var(--green)' });
   if (vFail.length) glance.push({ valueHtml: String(vFail.length), label: 'grazes', sub: 'within error', color: 'var(--amber)' });
   glance.push({ valueHtml: String(ebTotal), label: 'experiments', sub: 'Lean theorems', color: 'var(--cyan)' });
+  if (ebPass) glance.push({ valueHtml: ebPass + '/' + ebTotal, label: 'pass', sub: ebFail > 0 ? (ebFail + ' failing') : 'all pass', color: ebFail > 0 ? 'var(--amber)' : 'var(--green)' });
   glance.push({ valueHtml: String(domainCount), label: 'domains', color: 'var(--purple)' });
   if (uniqueLabs) glance.push({ valueHtml: String(uniqueLabs), label: 'labs / obs' });
   if (withDoi) glance.push({ valueHtml: String(withDoi), label: 'with DOI', sub: ebTotal ? pct(withDoi / ebTotal) : '' });
@@ -2530,7 +2550,14 @@ function renderValidationModal() {
       display: 'pass &nbsp;&#8660;&nbsp; value &minus; &sigma; &gt; bound',
       code: 'lower:&nbsp;&nbsp;&nbsp; value &minus; &sigma; &gt; bound<br>equals:&nbsp;&nbsp; | value &minus; bound | &le; 3&sigma;<br>tension:&nbsp; proved intervals disjoint<br>Tsirelson: value + &sigma; &le; 2&radic;2'
     },
-    significance: 'These benchmarks are theorems, not tests (see <a href="/validation-as-proof" target="_blank" rel="noopener" style="color:var(--cyan)">Validation-as-Proof</a>). Coverage across ' + domainCount + ' domains is a measure of proof quality &mdash; each agreement is one more place the formalization touches the measured world. The strict 1&sigma; gate keeps the count honest: a proved bound that only grazes its measurement is reported as a graze, never silently as a pass.',
+    mission: {
+      chips: [
+        { label: 'Validation-as-proof', color: 'var(--cyan)' },
+        { label: 'Yang&ndash;Mills', color: 'var(--cyan)' }
+      ],
+      note: 'The empirical anchor of the campaign: every physics-facing claim &mdash; Yang&ndash;Mills lattice numbers included &mdash; must clear real measured data before it counts.'
+    },
+    significance: 'These benchmarks are theorems, not tests (see <a href="/validation-as-proof" target="_blank" rel="noopener" style="color:var(--cyan)">Validation-as-Proof</a>): if a pinned measurement moved outside its proved band, the build would turn red. Falsifiability is the feature &mdash; a failing row here is the system working, not a bug to hide. This panel is the operational content of AWARENESS condition A4 (empirical coupling), and the lattice glueball floor in the bounds list is the closest experimental analogue of the Yang&ndash;Mills mass gap. Good direction: more experiments and <em>tighter</em> bounds; widening a bound to turn a failure green is structurally forbidden. Coverage across ' + domainCount + ' domains &mdash; ' + (uniqueLabs ? '<strong>' + uniqueLabs + '</strong> distinct labs and observatories, ' : '') + (withDoi && ebTotal ? '<strong>' + pct(withDoi / ebTotal) + '</strong> with a DOI' : 'each with a named source') + ' &mdash; is a measure of proof quality: each agreement is one more place the formalization touches the measured world.',
     glance: glance,
     related: [ { key: 'proof-kind', label: 'Honest proofs' }, { key: 'unblocked', label: 'The Work' } ],
     refs: [
@@ -2617,6 +2644,7 @@ function renderTheWorkModal(initialTab) {
   var totalOpen = effCounts.total_open || targets.length;
   var nAtk = effCounts.total_attackable || attackable.length;
   var nPerm = effCounts.total_permanent || permanent.length;
+  var nBlk = effCounts.total_fatigued_blocker || 0;
   var red = effCounts.red || 0, yel = effCounts.yellow || 0, grn = effCounts.green || 0;
   var zero = effCounts.zero_attempts || 0;
   var updLabel = eff.generated_at ? esc(eff.generated_at.replace('T', ' ').slice(0, 16)) + ' UTC' : '';
@@ -2661,16 +2689,25 @@ function renderTheWorkModal(initialTab) {
   html += '<div class="mreport-header" style="padding-right:48px">';
   html += '<div class="mreport-title" style="color:' + accent + '">The Work</div>';
   html += '<div class="mreport-value" style="color:' + accent + '">' + nAtk + '<span style="font-size:26px;color:var(--text3);font-weight:400">&#8202;/&#8202;' + totalOpen + '</span><span class="mreport-unit">attackable now</span></div>';
-  html += '<div class="mreport-subtitle">Every open target in PhysProof, in one place. <strong>' + nAtk + '</strong> are attackable; <strong>' + nPerm + '</strong> are permanent-by-design admissions that must never be closed. The number above is the honest frontier &mdash; what an agent can actually move this session.' + (updLabel ? ' <span style="opacity:0.7">Updated ' + updLabel + '</span>' : '') + '</div>';
+  html += '<div class="mreport-subtitle">The workshop job-ticket board: every unproved theorem is a pinned card, and every card is exactly one of three things &mdash; <strong>' + nAtk + ' attackable now</strong>, <strong>' + nBlk + ' fatigued</strong> (real effort spent, blocker named &mdash; waiting on our own build queue, never on upstream), or <strong>' + nPerm + ' permanent-by-design</strong> (admissions whose <code>sorry</code> IS the content). The big number is the honest frontier &mdash; what a session can actually move. Where the analogy leaks: unlike shop tickets, a card only leaves this board by genuine proof, never by quietly weakening the claim.' + (updLabel ? ' <span style="opacity:0.7">Updated ' + updLabel + '</span>' : '') + '</div>';
   html += '</div>';
 
-  var atkPct = totalOpen ? Math.round(100 * nAtk / totalOpen) : 0;
+  html += '<div class="mreport-mission"><span class="mreport-mission-label">campaign</span>';
+  html += '<span class="mreport-mission-chip" style="border-color:var(--cyan);color:var(--cyan)">Yang&ndash;Mills</span>';
+  html += '<span class="mreport-mission-chip" style="border-color:var(--red);color:var(--red)">Honest count</span>';
+  html += '<span class="mreport-mission-note">The live attack queue of the pillar campaign: each card is a typed step toward a capstone, run under the effort discipline that makes &ldquo;stuck&rdquo; an earned verdict, not a first flinch.</span></div>';
+
+  var funnelTotal = nAtk + nBlk + nPerm;
+  var atkPct = funnelTotal ? Math.round(100 * nAtk / funnelTotal) : 0;
+  var blkPct = funnelTotal ? Math.round(100 * nBlk / funnelTotal) : 0;
   html += '<div style="margin:2px 0 16px">';
   html += '<div style="display:flex;height:26px;border-radius:5px;overflow:hidden;border:1px solid var(--border)">';
-  html += '<div style="width:' + atkPct + '%;background:color-mix(in srgb,var(--amber) 72%,transparent);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--bg1)">' + nAtk + ' attackable</div>';
-  html += '<div style="width:' + (100 - atkPct) + '%;background:color-mix(in srgb,var(--gray) 55%,transparent);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--text)">' + nPerm + ' permanent</div>';
+  if (nAtk > 0) html += '<div style="width:' + atkPct + '%;background:color-mix(in srgb,var(--amber) 72%,transparent);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--bg1)">' + nAtk + ' attackable</div>';
+  if (nBlk > 0) html += '<div style="width:' + blkPct + '%;background:color-mix(in srgb,var(--blue) 55%,transparent);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--text)">' + nBlk + ' fatigued</div>';
+  if (nPerm > 0) html += '<div style="flex:1;background:color-mix(in srgb,var(--gray) 55%,transparent);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--text)">' + nPerm + ' permanent</div>';
   html += '</div>';
   html += '<div style="font-size:9.5px;color:var(--text3);margin-top:7px;letter-spacing:0.04em">EFFORT VERDICT &nbsp;&middot;&nbsp; <span style="color:var(--red);font-weight:700">' + red + ' RED</span> &middot; <span style="color:var(--amber);font-weight:700">' + yel + ' YEL</span> &middot; <span style="color:var(--green);font-weight:700">' + grn + ' GRN</span>' + (zero > 0 ? ' &nbsp;&middot;&nbsp; <span style="color:var(--amber)">' + zero + ' zero-touch</span>' : '') + '</div>';
+  html += '<div style="font-size:9.5px;color:var(--text3);margin-top:5px;line-height:1.6"><strong style="color:var(--text2)">Why it matters:</strong> this queue is the working frontier of the pillar campaign. Shrinking by genuine proof is good; growing can be good too &mdash; a new typed <code>sorry</code> is a documented scientific claim, not a failure. The bad sign is neither direction but cards aging under-invested, which is exactly what the RED count measures.</div>';
   html += '</div>';
 
   // ── Tab bar ──
@@ -2710,15 +2747,15 @@ function renderTheWorkModal(initialTab) {
       ['Attempts logged', thr.attempts || 5, 'Defeats first-strategy anchoring.'],
       ['Distinct strategy families', thr.distinct_families || 3, 'Five tweaks of one tactic do not count.'],
       ['<code>#check</code> / <code>example</code> probes', thr.probes || 3, 'Verifies the statement is even instantiable.'],
-      ['Mathlib searches', thr.mathlib_searches || 1, '12% of statements turn out Mathlib-shaped, not unprovable.'],
-      ['Counterexample attempts', thr.counterexample_attempts || 1, 'Catches false statements before sinking time.'],
+      ['Mathlib searches', thr.mathlib_searches || 1, 'The lemma may already exist &mdash; search Mathlib before declaring it missing.'],
+      ['Counterexample attempts', thr.counterexample_attempts || 1, 'Sessions 148&ndash;153 found 12% of statements false or circular &mdash; check before sinking time.'],
       ['Written post-mortem', '&#10003;', 'A named referent for what would unblock &mdash; never &ldquo;just hard.&rdquo;']
     ];
     thrRows.forEach(function(tr2) {
       html += '<tr><td style="padding:3px 0;color:var(--text);border-bottom:1px solid color-mix(in srgb,var(--border) 50%,transparent)">' + tr2[0] + '</td><td style="padding:3px 0;text-align:right;color:var(--amber);font-weight:700;border-bottom:1px solid color-mix(in srgb,var(--border) 50%,transparent);font-variant-numeric:tabular-nums">' + tr2[1] + '</td><td style="padding:3px 0 3px 16px;color:var(--text3);font-size:10px;border-bottom:1px solid color-mix(in srgb,var(--border) 50%,transparent)">' + tr2[2] + '</td></tr>';
     });
     html += '</table>';
-    var ladder = (eff.ladder && eff.ladder.length) ? eff.ladder : ['mathlib-lookup', 'direct', 'decomposition', 'alt', 'parallel', 'verification'];
+    var ladder = (eff.ladder && eff.ladder.length) ? eff.ladder : ['mathlib-lookup', 'direct', 'decomposition', 'alt', 'parallel', 'brute', 'axle', 'verification'];
     html += '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin:16px 0 8px">The strategy ladder</div>';
     html += '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:10px">';
     ladder.forEach(function(step, i) {
@@ -2748,7 +2785,7 @@ function renderTheWorkModal(initialTab) {
 
   // ── Tab: PERMANENT ──
   else if (_theWorkTab === 'permanent') {
-    html += '<div class="mreport-hook" style="border-left-color:var(--gray)"><strong>These are not unsolved &mdash; they are deliberately open.</strong> The three targets below are the §8 admitted gaps of <em>The In-Verse Elephant, Compiled</em>. The <code>sorry</code> <em>is</em> the content of the admission: closing one without revising the paper would falsify the framework. They carry <code>verdict: N/A</code> &mdash; the Effort Protocol does not apply, and no agent should attempt them.</div>';
+    html += '<div class="mreport-hook" style="border-left-color:var(--gray)"><strong>These are not unsolved &mdash; they are deliberately open.</strong> The <strong>' + nPerm + '</strong> targets below are admitted gaps from four published papers &mdash; <em>The In-Verse Elephant</em>, <em>The Deepfake Medium</em> (the Chiang reply), <em>Compression Is Intelligence</em>, and <em>The Aware Sun</em>; most cards carry a tag naming their paper. The <code>sorry</code> <em>is</em> the content of the admission: closing one without revising its paper would falsify the framework. They carry <code>verdict: N/A</code> &mdash; the Effort Protocol does not apply, and no agent should attempt them.</div>';
     if (permanent.length) {
       permanent.forEach(function(t) {
         html += '<div style="border:1px solid var(--border);border-left:3px solid var(--gray);border-radius:0 4px 4px 0;padding:11px 14px;margin-bottom:10px;background:var(--bg2)">';
@@ -2764,7 +2801,7 @@ function renderTheWorkModal(initialTab) {
     } else {
       html += '<div style="font-size:11px;color:var(--text3);font-style:italic;padding:8px 4px">No permanent-by-design admissions currently registered.</div>';
     }
-    html += '<div style="font-size:9px;color:var(--text3);margin-top:8px">Source: <code>PhysProof/Foundations/Metatheory/HonestGaps.lean</code> &middot; <code>Papers/in-verse-elephant/</code> §8.</div>';
+    html += '<div style="font-size:9px;color:var(--text3);margin-top:8px">Sources: <code>Foundations/Metatheory/HonestGaps.lean</code> &middot; <code>Metatheory/SheafOfSorries.lean</code> &middot; <code>Metatheory/ChiangTest.lean</code> &middot; <code>Metatheory/CompressionIntelligence.lean</code> &middot; <code>Awareness/Sun.lean</code> &middot; <code>InformationThermodynamics/GaiaSimulation.lean</code> &middot; the four papers under <code>Papers/</code>.</div>';
   }
 
   // ── Tab: TREND ──
@@ -2991,30 +3028,48 @@ function showStatTip(which) {
   if (which === 'axioms') {
     // Axiom ledger (session 253 redesign)
     loadIntelData().then(function() {
+      // Data-source fix (2026-07): push-dashboard.sh ships the stratification file
+      // as intelligence.axioms; a key named axiom_stratification never arrives, so
+      // the old read always yielded an empty ledger. Keep the old key as first
+      // choice in case a future push restores it, then fall back to the shipped key.
       var ax = intelData && intelData.axiom_stratification;
-      var axList = (ax && ax.axioms) || [];
-      // Bucket by level
-      var buckets = {0:[], 1:[], 2:[], 3:[]};
-      axList.forEach(function(a) { var lv = (typeof a.level === 'number') ? a.level : 2; if (!buckets[lv]) buckets[lv] = []; buckets[lv].push(a); });
+      var axList = (ax && ax.axioms) || (intelData && intelData.axioms) || [];
+      // Bucket by level (canonical 0-5 taxonomy from scripts/axiom-stratification.py)
+      var buckets = {};
+      axList.forEach(function(a) { var lv = (typeof a.level === 'number') ? a.level : -1; if (!buckets[lv]) buckets[lv] = []; buckets[lv].push(a); });
       var bucketMeta = [
-        {level:0, name:'Kernel', color:'var(--green)', desc:'Lean&apos;s own core logic &mdash; propositional extensionality, Classical.choice, quotient construction. Required for any formal proof; trusted by the entire Lean ecosystem.'},
-        {level:1, name:'Mathlib Debt', color:'var(--cyan)', desc:'Well-established mathematics that is standard textbook material but not yet in Mathlib. Should evaporate as Mathlib grows.'},
-        {level:2, name:'Physics Standards', color:'var(--amber)', desc:'Physics-specific postulates that the community treats as foundational &mdash; the <a href="/glossary#wightman" target="_blank">Wightman axioms</a> of QFT, <a href="/glossary#os-reconstruction" target="_blank">OS reconstruction</a>, Killing-Cartan.'},
-        {level:3, name:'Placeholders', color:'var(--coral)', desc:'Temporary scaffolding &mdash; type shells with the right signature, awaiting a real implementation. The thing this number should shrink.'}
+        {level:0, name:'Lean Kernel', color:'var(--green)', desc:'Lean&apos;s own core logic &mdash; propositional extensionality, Classical.choice, quotient construction. Trusted by the whole Lean ecosystem; not project debt, never meant to be repaid.'},
+        {level:1, name:'Mathlib', color:'var(--green)', desc:'Statements Mathlib already proves, axiomatized locally as a wiring shortcut. A plumbing gap, not a mathematical one.'},
+        {level:2, name:'Mathlib Debt', color:'var(--cyan)', desc:'Standard textbook mathematics not yet formalized here or in Mathlib. Per the Yang&ndash;Mills construction charter these are in-house build-queue items &mdash; nothing waits on upstream.'},
+        {level:3, name:'Physics Standard', color:'var(--amber)', desc:'Published physics postulates the community treats as foundational &mdash; the <a href="/glossary#wightman" target="_blank">Wightman axioms</a> of QFT, <a href="/glossary#os-reconstruction" target="_blank">OS reconstruction</a>, Killing&ndash;Cartan.'},
+        {level:4, name:'Physics Extended', color:'var(--coral)', desc:'Research-frontier physics assumptions beyond the standard canon, mostly named Holds.placeholder propositions standing in for hard constructions. The largest bucket &mdash; each entry an explicit, documented IOU.'},
+        {level:5, name:'Placeholder', color:'var(--red)', desc:'Bare type-shells with the right signature and no content yet. The bucket that should shrink first.'},
+        {level:-1, name:'Unclassified', color:'var(--text3)', desc:'Entries the stratifier could not assign a level. Should be empty &mdash; anything here is a data bug worth reporting.'}
       ];
       var axHtml = '<div style="padding:16px;max-height:72vh;overflow-y:auto">';
       axHtml += '<div style="font-size:15px;font-weight:700;color:var(--heading-color);margin-bottom:4px">Axiom Ledger</div>';
-      axHtml += '<div class="mreport-hook" style="margin:4px 0 14px">'
+      axHtml += '<div class="mreport-hook" style="margin:4px 0 10px">'
         + '<strong>Every formal proof rests on axioms &mdash; statements assumed, not proved.</strong> '
-        + 'PhysProof is honest about which axioms it uses. The ' + axList.length + ' entries below are bucketed by trust level: '
-        + 'Lean&apos;s own kernel logic (most trusted), standard math that just hasn&apos;t made it to Mathlib yet, '
-        + 'published physics postulates like the <a href="/glossary#wightman" target="_blank">Wightman axioms</a>, and '
-        + 'placeholder type-shells waiting to be filled in. '
-        + 'A good project shrinks the last bucket over time.'
+        + 'PhysProof hides none of them: the ledger below accounts for all <strong>' + axList.length + '</strong>, each stamped with a trust level, like entries in a debt ledger (long buckets list their first entries and count the rest). '
+        + 'Retirement &mdash; an axiom becoming a proved theorem &mdash; is the win condition. '
+        + 'The ledger metaphor leaks in one place: a few entries (kernel logic, permanent-by-design admissions) are not debts and are never meant to be repaid.'
         + '</div>';
+      axHtml += '<div class="mreport-mission"><span class="mreport-mission-label">campaign</span>'
+        + '<span class="mreport-mission-chip" style="border-color:var(--red);color:var(--red)">Honest count</span>'
+        + '<span class="mreport-mission-note">The honest-count discipline applied to assumptions instead of proofs: every axiom is a named IOU on the in-house build queue, visible here in full.</span></div>';
+      axHtml += '<div style="font-size:11px;color:var(--text2);margin:10px 0 14px;line-height:1.5">'
+        + '<strong style="color:var(--heading-color)">Why it matters for PhysProof:</strong> '
+        + 'the Yang&ndash;Mills construction charter commits the project to building every assumed layer of mathematics in-house, so each entry here is a build-queue item with a written retirement plan. '
+        + 'The AWARENESS capstone retired its four instance axioms to theorems in sessions 314 and 340 &mdash; exactly the event this ledger exists to record. '
+        + 'Good direction: axioms turning into theorems. Acceptable: the count rising with named, documented referents. Bad: the count rising without retirement plans &mdash; hidden debt, which this page would make visible.'
+        + '</div>';
+      if (axList.length === 0) {
+        axHtml += '<div style="font-size:11px;color:var(--text3);margin:8px 0">No axiom data arrived in the current intelligence bundle &mdash; the ledger repopulates at the next close-out push.</div>';
+      }
       axHtml += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">';
       bucketMeta.forEach(function(m) {
         var items = buckets[m.level] || [];
+        if (items.length === 0) return; // render only buckets the data populates (levels 0-1 are usually empty by design)
         axHtml += '<div style="background:var(--bg2);border-left:3px solid ' + m.color + ';padding:10px 12px;border-radius:0 6px 6px 0">';
         axHtml += '<div style="font-size:13px;font-weight:700;color:' + m.color + '">Level ' + m.level + ' — ' + m.name + '</div>';
         axHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:8px">' + m.desc + '</div>';
@@ -3140,24 +3195,31 @@ function showStatTip(which) {
       { valueHtml: '10<sup>' + logR + '</sup>&times;', label: 'Floor ratio', sub: 'over Landauer min', color: 'var(--red)' },
       { valueHtml: (en.landauer_per_proof_sci || '?') + ' J', label: 'Landauer floor', sub: '&asymp; 400Kbit &times; kT ln 2', color: 'var(--cyan)' },
       { valueHtml: '2.87&times;10<sup>&minus;21</sup> J', label: 'kT ln 2 @ 300K', sub: 'per-bit floor', color: 'var(--amber)' },
-      { valueHtml: (en.total_proofs || 0).toLocaleString(), label: 'Total proofs', sub: 'cumulative erasures', color: 'var(--green)' }
+      { valueHtml: (en.total_proofs || 0).toLocaleString(), label: 'Raw done rows', sub: 'cumulative erasures', color: 'var(--green)' }
     ];
     if (liveW) eGlance.push({ valueHtml: liveW, label: 'Live CPU draw', sub: 'right now', color: 'var(--blue)' });
     renderMetricReport('energy-modal', {
       accentColor: 'var(--purple)',
       header: {
-        title: 'Landauer Energy per Proof',
+        title: 'Energy per Proof (vs the Landauer Floor)',
         valueHtml: epMain + '<span class="mreport-unit">' + epUnit + '</span>',
         subtitle: 'Estimated electrical energy per proved sorry &mdash; and its ratio to the thermodynamic Landauer floor.',
         updatedLabel: umUpd
       },
       hook: 'Every <code>sorry</code> you watch turn green is paid for in <strong>heat</strong>. The Lean kernel that re-checks PhysProof&apos;s physics is itself a physical computer, and <a href="/glossary#landauer" target="_blank">Landauer&apos;s</a> 1961 principle says erasing one bit of &ldquo;unknown&rdquo; costs at least <code>kT&middot;ln&nbsp;2</code> of dissipated energy. So the library that <em>formalizes</em> the thermodynamics of information also <em>obeys</em> it &mdash; we can put a joule figure on every theorem, and a hard physical floor underneath it. This pill is that figure: about <strong>' + epMain + ' ' + epUnit.split(' ')[0] + '</strong> of real electricity, roughly <strong>10<sup>' + logR + '</sup>&times;</strong> above the floor &mdash; exactly where fully classical, irreversible CPU computation is expected to sit.',
+      mission: {
+        chips: [
+          { label: 'It from Bit', color: 'var(--purple)' },
+          { label: 'AWARENESS', color: 'var(--green)' }
+        ],
+        note: 'The one physics-group stat that is not a metaphor: verifying physics costs real joules (It from Bit, enacted), and AWARENESS condition A2 requires the project to price its own thermodynamic grounding.'
+      },
       definition: '<p><a href="/glossary#landauer" target="_blank">Landauer&apos;s principle</a> (1961): erasing one bit at temperature <em>T</em> dissipates at minimum <strong>kT ln&nbsp;2</strong> of heat. At 300&thinsp;K that is <code>2.87 &times; 10<sup>&minus;21</sup> J</code> per bit. Each eliminated <code>sorry</code> writes a proof term into the kernel and destroys the prior &ldquo;unknown&rdquo; macrostate &mdash; an irreversible erasure &mdash; so every proof carries a thermodynamic floor.</p>'
-        + '<p>The headline is the <em>electrical</em> cost per proof: the per-session energy budget (45&thinsp;W CPU &times; 3&thinsp;h &asymp; ' + sessKJ + '&thinsp;kJ) divided by the project&apos;s <em>live</em> rate of <strong>' + pps + ' proofs/session</strong> (' + (en.total_proofs || '?') + ' proofs over ' + sessN + ' sessions &mdash; the same velocity the header&apos;s &ldquo;/session&rdquo; pill reports). It updates every session as both axes move. The <a href="/glossary#bekenstein" target="_blank">Landauer floor</a> for a ~400&thinsp;Kbit proof term is ~1.15&times;10<sup>&minus;15</sup>&thinsp;J; the quotient &mdash; the <strong>floor ratio</strong>, near 10<sup>' + logR + '</sup> &mdash; is how many times above the thermodynamic limit we run. A reversible or near-Landauer machine would drive it toward 1.</p>',
+        + '<p>The headline is the <em>electrical</em> cost per proof: the per-session energy budget (45&thinsp;W CPU &times; 3&thinsp;h &asymp; ' + sessKJ + '&thinsp;kJ) divided by a rate of <strong>' + pps + ' proofs/session</strong> (' + (en.total_proofs || '?') + ' raw sorry-db done rows over ' + sessN + ' sessions). One honesty note: that raw row count is <em>wider</em> than the trust-audited &ldquo;proved&rdquo; headline at the left of the header, which excludes provenance-stale rows &mdash; the two counts answer different questions and are never interchangeable. The figure updates every session as both axes move. The <a href="/glossary#landauer" target="_blank">Landauer floor</a> for a ~400&thinsp;Kbit proof term is ~1.15&times;10<sup>&minus;15</sup>&thinsp;J; the quotient &mdash; the <strong>floor ratio</strong>, near 10<sup>' + logR + '</sup> &mdash; is how many times above the thermodynamic limit we run. A reversible or near-Landauer machine would drive it toward 1.</p>',
       formula: {
         display: 'E<sub>proof</sub> = (N<sub>sessions</sub> &middot; P<sub>CPU</sub> &middot; t<sub>session</sub>) / N<sub>proofs</sub> = E<sub>session</sub> / (proofs&nbsp;per&nbsp;session)   ;   E<sub>Landauer</sub> = N<sub>bits</sub> &middot; kT ln 2',
         code: 'est_session_joules   = 45W * 3h * 3600s = ' + (en.est_session_joules || 486000).toLocaleString() + ' J' + '\\n'
-            + 'proofs_per_session   = ' + (en.total_proofs || '?') + ' proofs / ' + sessN + ' sessions = ' + pps + '   # live, matches the /session pill' + '\\n'
+            + 'proofs_per_session   = ' + (en.total_proofs || '?') + ' raw done rows / ' + sessN + ' sessions = ' + pps + '   # raw sorry-db rows, wider than the honest headline' + '\\n'
             + 'est_joules_per_proof = est_session_joules / proofs_per_session = ' + (epj || 0).toLocaleString() + ' J' + '\\n'
             + 'landauer_per_proof   = 2.87e-21 J/bit * 400,000 bits = 1.15e-15 J' + '\\n'
             + 'landauer_ratio       = est_joules_per_proof / landauer_per_proof = ' + ratioSci + '\\n'
@@ -3194,7 +3256,14 @@ function showStatTip(which) {
         subtitle: 'S = &minus;tr(&rho; log &rho;) of the proof dependency graph&apos;s Laplacian, interpreted as a density matrix.',
         updatedLabel: umUpd
       },
-      hook: 'Pretend the <strong>proof dependency graph</strong> &mdash; the dashboard&apos;s curated node-adjacency graph of hand-authored conceptual edges &mdash; is a quantum state, and ask how <em>mixed</em> it is. That single number is <strong>' + (svn != null ? svn : '?') + ' bits</strong> of <a href="/glossary#vn-entropy" target="_blank">von Neumann entropy</a>, against a ceiling of <strong>log<sub>2</sub> ' + (sp.node_count || '?') + ' = ' + (svnMax != null ? svnMax : '?') + ' bits</strong>. At <strong>' + svnSat.toFixed(1) + '% of maximum</strong>, PhysProof&apos;s ' + (sp.node_count || '?') + '-node graph is almost as structurally spread-out as a graph this size can be: the proofs are carried by many roughly-equal load-bearers, not funnelled through a handful of god-modules. The dashboard computes this with the exact operator &mdash; eigendecompose a Hermitian matrix, take &minus;tr(&rho; log &rho;) &mdash; that PhysProof itself formalizes in <code>DensityOperator.lean</code>. The instrument and the specimen are the same mathematics.',
+      hook: 'Pretend the <strong>proof dependency graph</strong> &mdash; the dashboard&apos;s curated node-adjacency graph of hand-authored conceptual edges &mdash; is a quantum state, and ask how <em>mixed</em> it is. The answer is <strong>' + (svn != null ? svn : '?') + ' bits</strong> of <a href="/glossary#vn-entropy" target="_blank">von Neumann entropy</a>, against a ceiling of <strong>log<sub>2</sub> ' + (sp.node_count || '?') + ' = ' + (svnMax != null ? svnMax : '?') + ' bits</strong> &mdash; currently <strong>' + svnSat.toFixed(1) + '% of maximum</strong>. The closer to the ceiling, the more evenly the proofs are carried by many roughly-equal load-bearers rather than funnelled through a handful of god-modules. The quantum framing is a stipulation, not physics &mdash; no physical system is measured here, and no theorem follows from this number. What <em>is</em> literal is the operator: eigendecompose a Hermitian matrix, take &minus;tr(&rho; log &rho;) &mdash; the exact quantity PhysProof itself formalizes in <code>DensityOperator.lean</code>. The instrument and the specimen are the same mathematics.',
+      mission: {
+        chips: [
+          { label: 'Self-measurement', color: 'var(--purple)' },
+          { label: 'AWARENESS', color: 'var(--green)' }
+        ],
+        note: 'A strategy-doc self-referential metric: the project reads its own dependency structure with an operator it formally certified &mdash; the same honest self-accounting habit that AWARENESS condition A3 makes precise.'
+      },
       glance: [
         { valueHtml: (svn != null ? svn : '?'), label: 'S<sub>vN</sub>', sub: 'bits', color: 'var(--purple)' },
         { valueHtml: (svnMax != null ? svnMax : '?'), label: 'Max log<sub>2</sub>(N)', sub: '= log<sub>2</sub> ' + (sp.node_count || '?'), color: 'var(--text2)' },
@@ -3212,10 +3281,10 @@ function showStatTip(which) {
             + '    if p > 1e-15:' + '\\n'
             + '        S_vN -= p * log2(p)' + '\\n'
             + '\\n'
-            + '# scripts/compute-universe-metrics.py, compute_spectral() lines 421-428'
+            + '# scripts/compute-universe-metrics.py, compute_spectral(), the vn_entropy loop'
       },
       significance: '<p>This is the dashboard&apos;s tightest self-reference. <code>Foundations/QuantumDarwinism/DensityOperator.lean</code> defines <code>vonNeumannEntropy &rho; = &Sigma;<sub>i</sub> negMulLog(&lambda;<sub>i</sub>)</code> &mdash; literally S(&rho;) = &minus;&Sigma; &lambda;<sub>i</sub> ln &lambda;<sub>i</sub> over the spectral eigenvalues &mdash; and proves it non-negative, zero iff the state is pure, and bounded by log(dim). The dashboard runs the <em>same</em> operation (the Lean def is in natural log / nats, this pill is in log<sub>2</sub> / bits &mdash; they differ only by the constant 1/ln 2) on the graph of proofs that <em>contains</em> that file. The number you see is the project measuring itself with a ruler it formally certified.</p>'
-        + '<p>What ' + svnSat.toFixed(1) + '% says about <em>this</em> graph: the dependency load is decentralized. Had PhysProof collapsed onto a few mega-hubs &mdash; everything routing through the spectral-theory or Wightman scaffolding &mdash; the spectrum would concentrate, the p<sub>i</sub> would spike, and S<sub>vN</sub> would fall well below the ceiling. Instead the three anchors (Yang-Mills, It-from-Bit, Awareness) spread the eigenmass out. That resilience is the same property the <a href="/glossary#spectral-gap" target="_blank">spectral gap</a> &lambda;<sub>2</sub> reports from the low end of the spectrum; S<sub>vN</sub> reports it from the whole spectrum at once.</p>'
+        + '<p>What ' + svnSat.toFixed(1) + '% says about <em>this</em> graph: the dependency load is decentralized. Had PhysProof collapsed onto a few mega-hubs &mdash; everything routing through the spectral-theory or Wightman scaffolding &mdash; the spectrum would concentrate, the p<sub>i</sub> would spike, and S<sub>vN</sub> would fall well below the ceiling. Instead the three anchors (Yang-Mills, It-from-Bit, Awareness) spread the eigenmass out. That resilience is the same property the <a href="/glossary#spectral-gap" target="_blank">spectral gap</a> &lambda;<sub>2</sub> reports from the low end of the spectrum; S<sub>vN</sub> reports it from the whole spectrum at once. Read it as a gauge, not a score: a sudden fall would flag collapse onto mega-hubs, while a climb all the way to 100% would mean a featureless graph with no architecture at all. Neither extreme is the target.</p>'
         + '<p><strong>Not to be confused with</strong> the Shannon entropy H of the per-module token stream (shown in each node&apos;s physics signature). That measures lexical diversity over the Lean-token alphabet (hundreds of distinct tokens), so its ceiling is log<sub>2</sub>(unique_tokens), not log<sub>2</sub>(N) &mdash; the two are not directly comparable. S<sub>vN</sub> is the spectral/quantum quantity, the one wired to the physics the project actually formalizes.</p>',
       drilldown: (sp.top_eigenvalues && sp.top_eigenvalues.length) ? {
         title: 'Dominant Laplacian eigenmodes &mdash; which carry the entropy',
@@ -3236,7 +3305,7 @@ function showStatTip(which) {
         { key: 'proof-kind', label: 'Honest proofs' }
       ],
       refs: [
-        { label: 'scripts/compute-universe-metrics.py', fileHint: 'compute_spectral() lines 421-428 — ρ = L/tr(L), S = −Σ p log₂ p' },
+        { label: 'scripts/compute-universe-metrics.py', fileHint: 'compute_spectral(), vn_entropy loop — ρ = L/tr(L), S = −Σ p log₂ p' },
         { label: 'PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean', fileHint: 'vonNeumannEntropy: proved nonneg, zero-iff-pure, ≤ log(finrank)' },
         { label: 'docs/STRATEGY.md', fileHint: '§ Self-referential metrics' }
       ]
@@ -3252,6 +3321,10 @@ function showStatTip(which) {
     var hubPhrase = (h0 && h1)
       ? '<code>' + esc(h0.id) + '</code> (degree ' + h0.degree + ') and <code>' + esc(h1.id) + '</code> (degree ' + h1.degree + ')'
       : (h0 ? '<code>' + esc(h0.id) + '</code> (degree ' + h0.degree + ')' : 'a few super-hubs');
+    // Structural verdicts derived from live sp.* fields (never hardcoded):
+    var gapWord = (typeof gap === 'number') ? (gap < 0.5 ? 'small' : (gap < 2 ? 'moderate' : 'large')) : '';
+    var hubReach = (h0 && sp2.node_count > 1) ? Math.round(100 * h0.degree / (sp2.node_count - 1)) : null;
+    var twoHubEdgeShare = (h0 && h1 && sp2.edge_count) ? Math.round(100 * (h0.degree + h1.degree) / sp2.edge_count) : null;
     renderMetricReport('spectral-modal', {
       accentColor: 'var(--cyan)',
       header: {
@@ -3260,17 +3333,25 @@ function showStatTip(which) {
         subtitle: 'Smallest nonzero eigenvalue of the proof graph&apos;s Laplacian &mdash; the proof graph&apos;s own mass gap.',
         updatedLabel: umUpd
       },
-      hook: 'The Yang&ndash;Mills <a href="/glossary#mass-gap" target="_blank">mass gap</a> '
-        + 'is the smallest positive eigenvalue of a Hamiltonian &mdash; the mass of the lightest particle, '
-        + 'and a $1M Clay problem this project is built to attack. PhysProof&apos;s own <em>proof-dependency graph</em> '
-        + 'carries the identical quantity: <strong>λ₂</strong>, the smallest nonzero eigenvalue of its '
-        + '<a href="/glossary#laplacian" target="_blank">Laplacian</a> &mdash; its '
-        + '<a href="/glossary#spectral-gap" target="_blank">spectral gap</a>. '
-        + 'Right now λ₂ &asymp; <strong>' + (gap != null ? gap : '?') + '</strong>, which is <em>small</em>: the '
-        + (sp2.node_count || '?') + '-node graph is a near-star, with almost everything hanging off two super-hubs &mdash; '
-        + hubPhrase + '. The project that formalizes one mass gap is measuring another, and that other gap is telling us our own architecture has a bottleneck.',
+      hook: 'PhysProof&apos;s flagship pillar is <em>proving</em> a spectral gap: the Yang&ndash;Mills '
+        + '<a href="/glossary#mass-gap" target="_blank">mass gap</a>, the smallest positive eigenvalue of a quantum Hamiltonian '
+        + 'and a $1M Clay problem. This stat <em>computes</em> one: <strong>λ₂</strong>, the smallest nonzero eigenvalue of the '
+        + 'proof-dependency graph&apos;s <a href="/glossary#laplacian" target="_blank">Laplacian</a> &mdash; how tightly the library '
+        + 'holds together as one body of work. Same concept, different operators &mdash; a finite graph matrix here, an unbounded '
+        + 'Hamiltonian there &mdash; and nothing physical is proved by this number. Right now λ₂ &asymp; <strong>'
+        + (gap != null ? gap : '?') + '</strong>' + (gapWord ? ' (' + gapWord + ' for a graph this size)' : '') + ': the '
+        + (sp2.node_count || '?') + '-node graph leans hard on ' + hubPhrase
+        + (twoHubEdgeShare != null ? ' &mdash; together they end roughly ' + twoHubEdgeShare + '% of its ' + (sp2.edge_count || '?') + ' edges' : '')
+        + '. The project chasing one gap uses the other to watch its own architecture.',
+      mission: {
+        chips: [
+          { label: 'Yang&ndash;Mills', color: 'var(--cyan)' },
+          { label: 'Self-measurement', color: 'var(--purple)' }
+        ],
+        note: 'The headline pillar asks whether a spectral gap exists (&Delta; &gt; 0 for the Yang&ndash;Mills Hamiltonian); this stat computes one for the proof graph itself &mdash; same concept, different operator, zero physics proved here.'
+      },
       glance: [
-        { valueHtml: (gap != null ? gap : '?'), label: 'λ₂', sub: 'spectral gap (small)', color: 'var(--cyan)' },
+        { valueHtml: (gap != null ? gap : '?'), label: 'λ₂', sub: 'spectral gap' + (gapWord ? ' (' + gapWord + ')' : ''), color: 'var(--cyan)' },
         { valueHtml: (sp2.node_count && sp2.node_count.toLocaleString) ? sp2.node_count.toLocaleString() : (sp2.node_count || '?'), label: 'Nodes', sub: 'graph size', color: 'var(--text2)' },
         { valueHtml: (sp2.edge_count && sp2.edge_count.toLocaleString) ? sp2.edge_count.toLocaleString() : (sp2.edge_count || '?'), label: 'Edges', sub: 'dependencies', color: 'var(--text2)' },
         { valueHtml: (comp != null ? comp : '?'), label: 'Components', sub: '= # zero eigenvalues', color: comp > 1 ? 'var(--amber)' : 'var(--green)' },
@@ -3290,16 +3371,16 @@ function showStatTip(which) {
             + 'eigs = jacobi_eigenvalues(L)              # sorted ascending' + '\\n'
             + 'spectral_gap = next(e for e in eigs if e > 1e-8)  # smallest nonzero'
       },
-      significance: '<p>For a ' + (sp2.node_count || '?') + '-node graph, <strong>λ₂ &asymp; ' + (gap != null ? gap : '?') + ' is small</strong> &mdash; this graph sits in the <em>bottleneck</em> regime, and honesty (this project&apos;s first discipline) demands we say so. The proof graph is hub-and-spoke: a giant component hangs off ' + (h0 ? '<code>' + esc(h0.id) + '</code> (' + esc(h0.file || '') + ', degree ' + h0.degree + ')' : 'its top hub') + (h1 ? ' and <code>' + esc(h1.id) + '</code> (' + esc(h1.file || '') + ', degree ' + h1.degree + ')' : '') + ', both <strong>articulation points</strong>: deleting the first would shatter the dependency graph. A small λ₂ is precisely the spectrum reporting that single-point-of-failure.</p>'
-        + '<p>This is the architecture the project actually has, and it is legible. The ' + (comp > 1 ? (comp + ' connected components include isolated declarations &mdash; orphans worth wiring in (a known issue: modules found orphaned from <code>PhysProof.lean</code>). ') : '') + 'Raising λ₂ is a concrete architectural goal: cross-link the giant component to the orphans and distribute load away from the super-hubs. You can watch λ₂ move as that happens &mdash; it recomputes from the live graph every session.</p>'
-        + '<p>The <a href="/glossary#cheeger" target="_blank">Cheeger inequality</a> ties λ₂ to the worst edge cut <strong>h(G)</strong>: for the normalized Laplacian, &frac12;λ₂ &le; h(G) &le; &radic;(2λ₂) (used here as a heuristic on the combinatorial L). A near-zero λ₂ forces a near-zero h &mdash; a cheap cut exists, and we can name it: isolate either super-hub. The per-node degree centrality <strong>&epsilon; = deg/&lang;deg&rang;</strong> (a degree proxy, not a true spectral centrality) flags those load-bearing modules.</p>',
+      significance: '<p>For a ' + (sp2.node_count || '?') + '-node graph, <strong>λ₂ &asymp; ' + (gap != null ? gap : '?') + (gapWord ? ' is ' + gapWord : '') + '</strong> &mdash; this graph sits in the <em>bottleneck</em> regime, and honesty (this project&apos;s first discipline) demands we say so. The load is concentrated: ' + (h0 ? '<code>' + esc(h0.id) + '</code> (' + esc(h0.file || '') + ') alone touches ' + (hubReach != null ? hubReach + '% of' : 'a large share of') + ' all other nodes' : 'the top hub carries a large share of the edges') + (h1 ? ', with <code>' + esc(h1.id) + '</code> (' + esc(h1.file || '') + ', degree ' + h1.degree + ') close behind' : '') + ' &mdash; by degree, the <em>likely</em> <strong>articulation points</strong> (the script ranks hubs from live degrees; it does not verify cut vertices). A small λ₂ is the spectrum reporting that concentration.</p>'
+        + '<p><strong>The mirror is the point &mdash; and it is structural only.</strong> The Yang&ndash;Mills pillar wants &Delta; = inf{λ &gt; 0 : λ &isin; &sigma;(H)} &gt; 0 for an unbounded self-adjoint Hamiltonian on an infinite-dimensional Hilbert space &mdash; a fact about nature, worth $1M. This stat evaluates the same formula shape &mdash; the smallest nonzero point of a self-adjoint spectrum, the <a href="/glossary#spectral-gap" target="_blank">spectral gap</a> &mdash; on L = D &minus; A, a finite symmetric matrix that changes whenever an edge is added. Where the analogy breaks: no continuum limit, no quantum states, no physics &mdash; λ₂ rising means the <em>library</em> is better knit, never that the Clay problem moved. Direction: <strong>rising λ₂ = good</strong> (cross-linked, resilient architecture); falling λ₂ = fragmentation. A health gauge for the campaign&apos;s codebase, not a score in the campaign.</p>'
+        + '<p>' + (comp > 1 ? ('The ' + comp + ' connected components include isolated declarations &mdash; orphans worth wiring in (a known issue: modules found orphaned from <code>PhysProof.lean</code>). ') : '') + 'The <a href="/glossary#cheeger" target="_blank">Cheeger inequality</a> ties λ₂ to the worst edge cut <strong>h(G)</strong>: for the normalized Laplacian, &frac12;λ₂ &le; h(G) &le; &radic;(2λ₂) (used here as a heuristic on the combinatorial L). A small λ₂ says a cheap cut exists, and we can name it: isolate either super-hub. Raising λ₂ &mdash; cross-link the orphans, spread load off the hubs &mdash; is a goal you can watch move: it recomputes from the live graph at every close-out. The per-node <strong>&epsilon; = deg/&lang;deg&rang;</strong> in the drilldown is a degree proxy, not a true spectral centrality.</p>',
       drilldown: (hubs.length) ? {
-        title: 'Load-bearing hubs / articulation points (by degree)',
+        title: 'Load-bearing hubs &mdash; likely articulation points (ranked by live degree)',
         rows: hubs.slice(0, 8).map(function(hh, i) {
           return {
             tag: 'deg ' + hh.degree,
             tagColor: i < 2 ? 'var(--amber)' : 'var(--cyan)',
-            primary: '<code>' + esc(hh.id || '?') + '</code>' + (i < 2 ? ' <span style="color:var(--amber);font-size:9px">cut vertex</span>' : ''),
+            primary: '<code>' + esc(hh.id || '?') + '</code>' + (i < 2 ? ' <span style="color:var(--amber);font-size:9px">likely cut vertex</span>' : ''),
             secondary: esc(hh.file || '') + ' &middot; &epsilon;=' + (hh.centrality != null ? hh.centrality : '?')
           };
         })
@@ -3332,22 +3413,29 @@ function showStatTip(which) {
       header: {
         title: 'Quantum Darwinism — Classical Nodes',
         valueHtml: cl + '<span class="mreport-unit">/ ' + dwTotal + '</span>',
-        subtitle: 'Nodes whose interface is redundantly depended on by ≥5 distinct downstream modules &mdash; they have achieved classical objectivity.',
+        subtitle: 'Nodes whose interface is redundantly depended on by ≥5 distinct downstream modules &mdash; &ldquo;classical&rdquo; in the Zurek-analogy sense.',
         updatedLabel: umUpd
       },
-      hook: '<a href="/glossary#quantum-darwinism" target="_blank">Zurek&apos;s quantum Darwinism</a>: '
-        + 'a fact becomes <em>classical</em> (objective, agreed upon by many observers) when the environment holds <strong>many redundant copies</strong> of it. '
-        + 'The dashboard analogue: a definition becomes &ldquo;classical&rdquo; &mdash; reliably correct &mdash; when many other modules depend on it. '
-        + 'For each node, <a href="/glossary#redundancy" target="_blank">redundancy R</a> counts its distinct downstream dependents. '
-        + 'Right now <strong>' + cl + ' of ' + dwTotal + '</strong> declarations are classical (R&ge;5), with the most-witnessed being ' + (clEx || 'the Validation hubs') + ' &mdash; the empirical backbone everything routes through. The long tail (' + qu + ' nodes at R&lt;2) is mostly leaf theorems no one has built on yet.',
+      hook: '<a href="/glossary#quantum-darwinism" target="_blank">Zurek&apos;s quantum Darwinism</a>, in one everyday sentence: '
+        + 'an idea becomes <em>classical</em> &mdash; objective, real for everyone &mdash; when many independent observers each hold their own copy of it. '
+        + 'The proof-graph analog: a node becomes classical when many downstream modules redundantly depend on it; its <a href="/glossary#redundancy" target="_blank">redundancy R</a> counts distinct direct dependents. '
+        + 'Right now <strong>' + cl + ' of ' + dwTotal + '</strong> declarations clear the bar (R&ge;5), led by ' + (clEx || 'the Validation hubs') + '; the long tail (' + qu + ' nodes at R&lt;2) is mostly leaf theorems no one has built on yet. '
+        + 'Analogy confidence ~45/100: this is a redundancy census on a dependency graph &mdash; no quantum process is involved, and nothing physical is proved by this number.',
+      mission: {
+        chips: [
+          { label: 'Self-measurement', color: 'var(--purple)' },
+          { label: 'Bootstrap', color: 'var(--amber)' }
+        ],
+        note: 'PhysProof formalizes Zurek&apos;s redundancy framework in Foundations/QuantumDarwinism (Bootstrap pillar), then runs that census on its own proof graph &mdash; measuring itself with the physics it formalizes, flagged as analogy.'
+      },
       glance: [
-        { valueHtml: cl, label: 'Classical (R≥5)', sub: 'objectively real', color: 'var(--green)' },
+        { valueHtml: cl, label: 'Classical (R≥5)', sub: 'widely depended on', color: 'var(--green)' },
         { valueHtml: dec, label: 'Decoherent (2–4)', sub: 'partially witnessed', color: 'var(--amber)' },
         { valueHtml: qu, label: 'Quantum (R<2)', sub: 'unobserved', color: 'var(--red)' },
         { valueHtml: (dw.avg_redundancy != null ? dw.avg_redundancy : '?'), label: 'Avg R', sub: 'mean redundancy', color: 'var(--text2)' },
         { valueHtml: (dw.max_redundancy != null ? dw.max_redundancy : '?'), label: 'Max R', sub: (tc[0] ? 'most observed: ' + esc(tc[0].id) : 'most observed'), color: 'var(--purple)' }
       ],
-      definition: '<p>In <strong>quantum Darwinism</strong> (Zurek, 2003&ndash;2009), classical objectivity emerges when many environment fragments each carry a copy of the system&apos;s information &mdash; an observer can learn the system state by sampling a small fraction of the environment. We measure the <em>same quantity</em> on the proof graph: for each node, count how many distinct downstream modules depend on its interface (redundancy <strong>R</strong> = direct dependents).</p>'
+      definition: '<p>In <strong>quantum Darwinism</strong> (Zurek, 2003&ndash;2009), classical objectivity emerges when many environment fragments each carry a copy of the system&apos;s information &mdash; an observer can learn the system state by sampling a small fraction of the environment. We run the <em>analogous census</em> on the proof graph: for each node, count how many distinct downstream modules depend on its interface (redundancy <strong>R</strong> = direct dependents).</p>'
         + '<p><strong>Classical (R&ge;5):</strong> 5+ distinct witnesses &mdash; the definition has been stress-tested by multiple consumers, effectively peer-reviewed-by-use. <strong>Decoherent (R=2&ndash;4):</strong> some usage but not yet multiply confirmed. <strong>Quantum (R&lt;2):</strong> unobserved or minimally observed by the rest of the codebase &mdash; the interface may be subtly wrong with nobody noticing. For a dependency DAG with a few hubs this distribution is expected: ' + qu + '/' + dwTotal + ' nodes are recent or terminal results nothing yet leans on.</p>',
       formula: {
         display: 'R(v) = | { u &isin; V : v &isin; blockedBy(u) } |       ;       classify by R threshold',
@@ -3362,7 +3450,7 @@ function showStatTip(which) {
             + 'decoherent = sum(1 for r in R.values() if 2 <= r < 5)' + '\\n'
             + 'quantum    = sum(1 for r in R.values() if r < 2)'
       },
-      significance: '<p>A node used by 5+ modules has had its interface stress-tested by distinct consumers &mdash; effectively peer-reviewed by use. The most classical declarations here &mdash; ' + (clEx || 'the Validation hubs') + ' &mdash; are exactly the <code>Validation/</code> backbone (<code>testable_prediction</code>, <code>measurement</code>, <code>consistency</code>) that the empirical anchors fan out from; they are also the high-degree hubs the <a href="/glossary#spectral-gap" target="_blank">spectral gap</a> flags as articulation points. The quantum&rarr;classical transition is structurally the same as the &ldquo;many clients &rarr; stable API&rdquo; transition in software: the more code leans on a definition, the more certain its interface is right.</p>'
+      significance: '<p>A node used by 5+ modules has had its interface stress-tested by distinct consumers &mdash; effectively peer-reviewed by use. The most classical declarations here &mdash; ' + (clEx || 'the Validation hubs') + ' &mdash; are exactly the <code>Validation/</code> backbone (<code>testable_prediction</code>, <code>measurement</code>, <code>consistency</code>) that the empirical anchors fan out from; they are also the high-degree hubs the <a href="/glossary#spectral-gap" target="_blank">spectral gap</a> flags as articulation points. The quantum&rarr;classical transition is structurally the same as the &ldquo;many clients &rarr; stable API&rdquo; transition in software: the more code leans on a definition, the more certain its interface is right. <strong>Direction:</strong> a rising classical count means a maturing, load-bearing core; a sudden drop usually means a refactor broke shared interfaces. Either way this is a library-health gauge, never a physics result.</p>'
         + '<p>Each node also carries a <strong>Bekenstein ratio</strong> B = information / boundary&sup2; (file size in bits over edge count) &mdash; currently averaging <strong>' + (bk.avg_ratio != null ? Math.round(bk.avg_ratio).toLocaleString() : '?') + '</strong> across the graph, peaking at <strong>' + (bk.max_ratio != null ? Math.round(bk.max_ratio).toLocaleString() : '?') + '</strong>. The B&sup2; scaling echoes the holographic principle that PhysProof formalizes in <code>Physics/Quantum/BekensteinBound.lean</code> (sorry-free): information should scale with boundary area, not volume. High-B nodes are &ldquo;bulk-heavy&rdquo; &mdash; lots of internal content reachable through few edges &mdash; and are candidates for architectural flattening; low-B nodes are &ldquo;holographic,&rdquo; most of their content exposed at the interface.</p>',
       drilldown: (tc && tc.length) ? {
         title: 'Most classical declarations (highest redundancy R)',
@@ -3435,17 +3523,17 @@ function showStatTip(which) {
     }
     var definitions = {
       'unblocked': '<p><code>status: ready</code> in <code>.sorry-db</code>: no unproved dependencies, not done, not manually marked stuck. These are the proof frontier &mdash; targets any agent can productively attack without waiting for another sorry to fall first.</p><p>Empty unblocked queue = graph architecturally bottlenecked; every remaining sorry is transitively blocked. Non-empty queue = parallel agents can pick independent targets.</p>',
-      'blocked': '<p>Has at least one unproved upstream sorry in <code>blocked_by</code>. Unblocking is mechanical (not judgment): when the upstream is proved, <code>scripts/reclassify-unblocked.py</code> flips this sorry&apos;s status to <code>ready</code>.</p><p>High blocked / low unblocked means the proof graph is dam-bottlenecked. Proving high-cascade blockers has the largest unlock ROI.</p>',
-      'stuck': '<p><code>status: stuck</code> &mdash; session(s) ran the full Effort Protocol ladder (&ge;5 attempts, &ge;3 strategy families, post-mortem written) without success. Each stuck target is a candidate for a Mathlib contribution, a literature search, or an architectural decomposition.</p><p>Zero stuck after protocol adoption would be suspicious &mdash; a healthy long-term project has a small stuck queue acknowledging hard problems honestly.</p>',
+      'blocked': '<p>Has at least one unproved upstream sorry in <code>blocked_by</code> &mdash; a dependency inside this repository, never a wait on Mathlib or any outside library (the session-397 charter routes missing mathematics to the in-house build queue instead). Unblocking is mechanical (not judgment): when the upstream is proved, <code>scripts/reclassify-unblocked.py</code> flips this sorry&apos;s status to <code>ready</code>.</p><p>High blocked / low unblocked means the proof graph is dam-bottlenecked. Proving high-cascade blockers has the largest unlock ROI.</p>',
+      'stuck': '<p><code>status: stuck</code> &mdash; session(s) ran the full Effort Protocol ladder (&ge;5 attempts, &ge;3 strategy families, post-mortem written) without success. Each post-mortem names one of the six blocker classes from PROTOCOLS.md &mdash; architectural, circular, conditional-form, axiom-discharged, false, or build-queue &mdash; never a bare &ldquo;too hard&rdquo;.</p><p>Permanent-by-design admissions (the paper &sect;8 gaps and kin) are a separate class and never appear here &mdash; there, the sorry itself is the content. Zero stuck after protocol adoption would be suspicious &mdash; a healthy long-term project has a small stuck queue acknowledging hard problems honestly.</p>',
       'in-progress': '<p><code>status: in_progress</code> &mdash; an attempt is currently logged or an agent session claimed the target. These are actively being worked on; expect their status to transition to <code>done</code>, <code>blocked</code>, or <code>stuck</code> soon.</p>'
     };
     var significances = {
       'unblocked': '<p>The unblocked count is the dashboard&apos;s single most actionable number. Every one of these is a ready-to-go proof target. The Effort Protocol (<code>docs/EFFORT-PROTOCOL.md</code>) requires &ge;5 attempts before falling back; the unblocked list is the input to that protocol.</p>',
       'blocked': '<p>Blocked &ne; stuck. Blocked is mechanical graph state; stuck is a documented human/agent judgment. Blocked-by-1 sorrys become ready the moment their single blocker is proved &mdash; those are the highest leverage targets after unblocked.</p>',
-      'stuck': '<p>The stuck queue is the project&apos;s &ldquo;here is what we currently cannot prove, honestly&rdquo; ledger. It is the raw material for Mathlib contributions, paper submissions, and architectural pivots. CLAUDE.md &sect; Blocker Classification defines the taxonomy.</p>',
+      'stuck': '<p>The stuck queue is the project&apos;s &ldquo;here is what we currently cannot prove, honestly&rdquo; ledger. It is the raw material for in-house build-queue items (docs/YANG-MILLS-CONSTRUCTION.md), restatements, and architectural pivots. PROTOCOLS.md &sect; Blocker Classification defines the taxonomy.</p>',
       'in-progress': '<p>Cross-reference with live sysmetrics agents count (bottom of dashboard): in-progress count should roughly track active agent sessions. Divergence either way is a state-cleanup flag.</p>'
     };
-    var titles = { unblocked: 'Unblocked &mdash; Ready to Attempt', blocked: 'Blocked &mdash; Waiting on Upstream', stuck: 'Stuck &mdash; Effort Exhausted', 'in-progress': 'In Progress &mdash; Live Attempts' };
+    var titles = { unblocked: 'Unblocked &mdash; Ready to Attempt', blocked: 'Blocked &mdash; Behind Unproved Dependencies', stuck: 'Stuck &mdash; Effort Exhausted', 'in-progress': 'In Progress &mdash; Live Attempts' };
     var subtitles = {
       'unblocked': 'Open sorrys with all upstream dependencies proved &mdash; the actionable proof frontier.',
       'blocked': 'Open sorrys waiting on at least one upstream sorry. Proving a 1-blocker cascades the most.',
@@ -3480,10 +3568,16 @@ function showStatTip(which) {
       };
     });
     var _stateHooks = {
-      'unblocked': 'Every open proof target in the project is in one of four states. <strong>Unblocked</strong> = dependencies already proved; someone (or an agent) can attempt this one right now. The frontier of the project &mdash; if this number is zero, every remaining open target is waiting on something upstream.',
-      'blocked': 'Every open proof target is in one of four states. <strong>Blocked</strong> = one or more dependencies are themselves unproved, so this target cannot be attempted until the upstream chain clears. Proving a blocker cascades &mdash; it can move many downstream targets from <em>blocked</em> to <em>unblocked</em> in one step.',
-      'stuck': 'Every open proof target is in one of four states. <strong>Stuck</strong> = tried and failed, with a written post-mortem. Waiting on external work (a new Mathlib lemma, a different strategy, a design decision). Not abandoned &mdash; see <a href="/glossary#effort-protocol" target="_blank">effort protocol</a>.',
-      'in-progress': 'Every open proof target is in one of four states. <strong>In progress</strong> = an agent is actively attempting this one right now. Usually a small number &mdash; parallel proof search hits rate limits above ~6 agents.'
+      'unblocked': '<strong>Unblocked</strong> means every dependency of this target is already proved, so any session or agent can attempt it right now. If this number hits zero, the frontier is closed &mdash; everything still open is waiting on an upstream chain inside the project.',
+      'blocked': '<strong>Blocked</strong> means this target sits behind at least one unproved sorry of the project&apos;s own &mdash; a mechanical fact recorded in <code>blocked_by</code>, not a judgment and never a wait on outside software. Prove the right upstream target and whole chains flip to unblocked in one step.',
+      'stuck': '<strong>Stuck</strong> means the full <a href="/glossary#effort-protocol" target="_blank">Effort Protocol</a> ran dry &mdash; at least 5 attempts across 3 strategy families, closed by a written post-mortem naming the blocker class (architectural, circular, conditional-form, axiom-discharged, false, or build-queue). A small stuck queue is healthy honesty; a permanently empty one would mean the hard problems are being dodged.',
+      'in-progress': '<strong>In progress</strong> means an agent has claimed this target and is attempting it right now &mdash; usually a handful, since parallel proof search saturates around 6 agents. Each should resolve to done, blocked, or stuck within a session; anything lingering here is stale state to clean up.'
+    };
+    var _stateMissionNotes = {
+      'unblocked': 'The ready queue is the live attack surface for the blocked pillars &mdash; each entry is a typed claim, and a typed sorry is a documented scientific statement, not a failure.',
+      'blocked': 'Blocked is bookkeeping done the honest way: every dependency is named in blocked_by rather than hidden behind a softened statement.',
+      'stuck': 'A stuck entry with its post-mortem IS the honest count at work &mdash; the project publishes what it cannot yet prove instead of quietly weakening the claim.',
+      'in-progress': 'Claims in flight sit in the same ledger as claims proved &mdash; nothing is assumed done before the kernel checks it.'
     };
     renderMetricReport(mid, {
       accentColor: accent,
@@ -3494,6 +3588,7 @@ function showStatTip(which) {
         updatedLabel: stUpd
       },
       hook: _stateHooks[which] || '',
+      mission: { chips: [{ label: 'Honest count', color: 'var(--red)' }], note: _stateMissionNotes[which] || '' },
       glance: lcGlance,
       definition: definitions[which] || '',
       significance: significances[which] || '',
@@ -3513,8 +3608,8 @@ function showStatTip(which) {
         { label: 'scripts/reclassify-unblocked.py', fileHint: 'blocked -> ready cascade' },
         { label: 'scripts/sorry-scan.sh', fileHint: 'populator' },
         { label: 'Dashboard Glossary', href: '/glossary#sorry-db' },
-        { label: 'docs/EFFORT-PROTOCOL.md', fileHint: 'sect; Attempt ladder' },
-        { label: 'CLAUDE.md', fileHint: 'sect; Blocker Classification' }
+        { label: 'docs/EFFORT-PROTOCOL.md', fileHint: 'Attempt ladder' },
+        { label: 'PROTOCOLS.md', fileHint: 'Blocker Classification table' }
       ]
     });
   } else if (which === 'pillars') {
@@ -3529,59 +3624,93 @@ function showStatTip(which) {
     ensureReportModal('pillars-modal');
     var pj = intelData.pillars.pillars || {};
     var pjUpd = (intelData.pillars.generated && typeof relTime === 'function') ? relTime(intelData.pillars.generated) : '';
-    var pillarOrder = ['yang-mills', 'gup', 'bootstrap', 'riemann', 'awareness'];
-    var pPresent = pillarOrder.filter(function(k) { return pj[k]; });
-    var shapedNames = [], blockedNames = [], shapedN = 0, blockedN = 0, sumPct = 0, curBlockers = 0;
+    // Order: the five STRATEGY.md pillars first, then every other tracked key
+    // (companion tracks like quantum-cyclic-universe), so nothing in the data
+    // is silently dropped and the modal count agrees with the header pill.
+    var pillarKnown = ['yang-mills', 'gup', 'bootstrap', 'riemann', 'awareness'];
+    var pPresent = pillarKnown.filter(function(k) { return pj[k]; });
+    Object.keys(pj).forEach(function(k) { if (pillarKnown.indexOf(k) < 0) pPresent.push(k); });
+    // Short labels + a one-line plain-English gloss of what each target IS;
+    // unknown future keys fall back to the tracker name and a generic gloss.
+    var pillarShort = { 'yang-mills': 'Yang&ndash;Mills', 'gup': 'GUP', 'bootstrap': 'Bootstrap', 'riemann': 'Riemann', 'awareness': 'AWARENESS', 'quantum-cyclic-universe': 'Cyclic Universe' };
+    var pillarGloss = {
+      'yang-mills': 'the mass gap &mdash; why matter has weight; a $1M Clay Millennium problem',
+      'gup': 'the three Standard-Model forces embedded in one unified symmetry group',
+      'bootstrap': 'the proof validates its own computational substrate',
+      'riemann': 'the music of the primes &mdash; the Riemann Hypothesis as a spectral problem',
+      'awareness': 'the structural predicate the project itself provably satisfies',
+      'quantum-cyclic-universe': 'the clock that strikes once &mdash; when a quantum universe repeats exactly'
+    };
+    var pCleanName = function(k) {
+      var nm = (pj[k] && pj[k].name) || k;
+      var em = ' ' + String.fromCharCode(8212) + ' ';
+      if (nm.indexOf(em) >= 0) return nm.split(em).slice(1).join(em);
+      if (nm.indexOf(' - ') >= 0) return nm.split(' - ').slice(1).join(' - ');
+      return nm;
+    };
+    var pIsCompanion = function(k) { return (((pj[k] && pj[k].name) || '').indexOf('Companion') === 0); };
+    var shapedNames = [], blockedNames = [], shapedN = 0, blockedN = 0, sumPct = 0, curBlockers = 0, nComp = 0;
     pPresent.forEach(function(k) {
       var p = pj[k]; sumPct += (p.progress_pct || 0); curBlockers += (p.current_blockers || 0);
-      var nm = (p.name || k).replace(/^Pillar [0-9]+ . /, '');
+      if (pIsCompanion(k)) nComp++;
+      var nm = pillarShort[k] || pCleanName(k);
       if (p.verdict === 'SHAPED') { shapedN++; shapedNames.push(nm); } else { blockedN++; blockedNames.push(nm); }
     });
     var nP = pPresent.length || 1;
+    var nPill = nP - nComp;
     var avgPct = (sumPct / nP).toFixed(0);
     var pillarRows = pPresent.map(function(k) {
       var p = pj[k]; var shaped = p.verdict === 'SHAPED';
-      var nm = (p.name || k).replace(/^Pillar [0-9]+ . /, '');
+      var nm = pCleanName(k);
+      var gloss = pillarGloss[k] || 'tracked campaign target &mdash; see docs/STRATEGY.md';
       return {
         tag: (p.progress_pct != null ? p.progress_pct.toFixed(0) + '%' : '?'),
         tagColor: shaped ? 'var(--green)' : (p.progress_pct >= 80 ? 'var(--cyan)' : 'var(--amber)'),
-        primary: '<code>' + nm + '</code> <span style="font-size:9px;color:' + (shaped ? 'var(--green)' : 'var(--amber)') + '">' + (p.verdict || '') + '</span>',
-        secondary: shaped ? 'scaffold complete &mdash; not yet proven' : ((p.current_blockers || 0) + ' / ' + (p.max_blockers || 0) + ' blockers open')
+        primary: '<code>' + nm + '</code> <span style="font-size:9px;color:' + (shaped ? 'var(--green)' : 'var(--amber)') + '">' + (p.verdict || '') + '</span>' + (pIsCompanion(k) ? ' <span style="font-size:8px;color:var(--blue);border:1px solid var(--blue);border-radius:3px;padding:0 3px">companion</span>' : ''),
+        secondary: gloss + ' &middot; ' + (shaped ? 'scaffold complete &mdash; not yet proven' : ((p.current_blockers || 0) + ' of ' + (p.max_blockers || 0) + ' blockers open'))
       };
     });
     renderMetricReport('pillars-modal', {
       accentColor: 'var(--purple)',
       header: {
-        title: 'The Five Pillars',
+        title: 'The Pillar Campaign',
         valueHtml: shapedN + '<span class="mreport-unit">/ ' + nP + ' shaped</span>',
-        subtitle: 'Scaffold progress across the five attack targets &mdash; shaped &ne; proven.',
+        subtitle: 'Scaffold progress across ' + nPill + ' pillars' + (nComp > 0 ? ' + ' + nComp + ' companion track' + (nComp > 1 ? 's' : '') : '') + ' &mdash; shaped &ne; proven.',
         updatedLabel: pjUpd
       },
-      hook: '<strong>&ldquo;SHAPED&rdquo; means the proof scaffold &mdash; the dependency DAG and statement skeleton &mdash; is complete, NOT that the target is proven.</strong> '
-        + 'These five pillars are PhysProof&apos;s campaign against its hardest targets (Yang&ndash;Mills, Grand Unification, the Bootstrap, Riemann, AWARENESS). '
+      hook: '<strong>SHAPED means the proof scaffold &mdash; the dependency DAG and every typed statement &mdash; is complete. It does NOT mean proven.</strong> '
+        + 'This is the campaign board: <strong>' + nPill + ' pillars</strong>' + (nComp > 0 ? ' plus <strong>' + nComp + '</strong> companion track' + (nComp > 1 ? 's' : '') : '') + ', each aimed at one of the hardest targets the library attacks. '
         + 'Right now <strong>' + shapedN + ' of ' + nP + '</strong> are shaped' + (shapedNames.length ? ' (' + shapedNames.join(', ') + ')' : '') + '; '
         + '<strong>' + blockedN + '</strong> still carry open blockers' + (blockedNames.length ? ' (' + blockedNames.join(', ') + ')' : '') + '. '
-        + 'None is claimed <em>proven</em> &mdash; the gap between &ldquo;shaped&rdquo; and &ldquo;proven&rdquo; is exactly the open research.',
+        + 'No row here can read &ldquo;proven&rdquo; &mdash; the verdict vocabulary is only SHAPED and BLOCKED, and the gap between shaped and proven is exactly the open research.',
+      mission: {
+        chips: [
+          { label: 'Yang&ndash;Mills', color: 'var(--cyan)' },
+          { label: 'AWARENESS', color: 'var(--green)' },
+          { label: 'Cyclic Universe', color: 'var(--blue)' }
+        ],
+        note: 'This stat IS the campaign &mdash; every other number on this dashboard exists to move one of these targets.'
+      },
       glance: [
         { valueHtml: shapedN, label: 'Shaped', sub: 'scaffold done (≠ proven)', color: 'var(--green)' },
-        { valueHtml: blockedN, label: 'In progress', sub: 'open blockers remain', color: 'var(--amber)' },
-        { valueHtml: avgPct + '%', label: 'Avg progress', sub: 'mean across pillars', color: 'var(--cyan)' },
-        { valueHtml: curBlockers, label: 'Open blockers', sub: 'summed, all pillars', color: curBlockers > 0 ? 'var(--amber)' : 'var(--green)' }
+        { valueHtml: blockedN, label: 'Blocked', sub: 'open blockers remain', color: 'var(--amber)' },
+        { valueHtml: avgPct + '%', label: 'Avg progress', sub: 'mean, all ' + nP + ' tracks', color: 'var(--cyan)' },
+        { valueHtml: curBlockers, label: 'Open blockers', sub: 'summed, all ' + nP + ' tracks', color: curBlockers > 0 ? 'var(--amber)' : 'var(--green)' }
       ],
-      definition: '<p>The project organizes its work as a <strong>five-pillar campaign</strong> (<code>docs/STRATEGY.md</code>): <strong>Yang&ndash;Mills mass gap</strong> (the $1M Clay target), <strong>Grand Unified Proof</strong>, the <strong>Digital-Physics Bootstrap</strong>, the <strong>Riemann Hypothesis</strong> spectral bridge, and <strong>AWARENESS</strong>. Each pillar has a set of release-audit blockers; <code>scripts/pillar-progress.py</code> records the worst (max) blocker count ever seen and reports progress as <code>1 &minus; current / max</code> with a sticky denominator, so a bar can only fill as blockers retire.</p>'
-        + '<p><strong>SHAPED</strong> = zero open blockers, the scaffold/DAG is laid and typechecks with documented <code>sorry</code>s. <strong>BLOCKED</strong> = at least one open blocker. Neither verdict asserts the underlying theorem is <em>proven</em> &mdash; a shaped pillar means the path is mapped, the honest precondition for a proof, not the proof itself.</p>',
-      drilldown: { title: 'Per-pillar scaffold progress', rows: pillarRows },
-      significance: '<p>This is the project&apos;s strategic spine made legible. A shaped pillar (' + (shapedNames.join(', ') || 'none yet') + ') has its entire proof skeleton in place; a blocked one (' + (blockedNames.join(', ') || 'none') + ') is still retiring dependencies. The honest reading of &ldquo;' + shapedN + '/' + nP + ' shaped&rdquo; is &ldquo;' + shapedN + ' targets fully scaffolded, 0 of 5 fully proven&rdquo;.</p>'
-        + '<p>Watch Yang&ndash;Mills &mdash; the $1M pillar &mdash; approach 100% scaffold as its remaining blockers close. The number that would matter most, a pillar flipping from SHAPED to PROVEN, is deliberately not something this metric can fake.</p>',
+      definition: '<p>The campaign (<code>docs/STRATEGY.md</code>) has <strong>five pillars</strong>: the <strong>Yang&ndash;Mills mass gap</strong> (why matter has weight &mdash; the $1M Clay target), the <strong>Grand Unified Proof</strong> (the three Standard-Model forces embedded in one unified symmetry group), the <strong>Digital-Physics Bootstrap</strong> (the proof validates its own computational substrate), the <strong>Riemann Hypothesis</strong> (the music of the primes, read as a spectral problem), and <strong>AWARENESS</strong> (the structural predicate the project itself provably satisfies). Companion-paper tracks ride the same tracker and are counted here under a <span style="color:var(--blue)">companion</span> label &mdash; they are not extra pillars.</p>'
+        + '<p><strong>SHAPED</strong> = zero open blockers: the scaffold/DAG is laid and typechecks with documented <code>sorry</code>s. <strong>BLOCKED</strong> = at least one open blocker (verdicts from <code>scripts/release-audit.py</code>). Progress % counts <em>blockers retired</em> &mdash; <code>1 &minus; current / max</code> with a sticky denominator, so a bar can only fill &mdash; NOT percent proved: a pillar at 50% is not half a Millennium Prize. Neither verdict asserts the underlying theorem; shaped means the path is mapped, the honest precondition for a proof, not the proof itself.</p>',
+      drilldown: { title: 'Per-target: what it is + scaffold progress', rows: pillarRows },
+      significance: '<p>This is the project&apos;s strategic spine made legible. A shaped target (' + (shapedNames.join(', ') || 'none yet') + ') has its entire proof skeleton in place; a blocked one (' + (blockedNames.join(', ') || 'none') + ') is still retiring named blockers. The honest reading of &ldquo;' + shapedN + '/' + nP + ' shaped&rdquo; is &ldquo;' + shapedN + ' fully scaffolded, none fully proven&rdquo;.</p>'
+        + '<p>Good direction: blockers falling &mdash; and above all a verdict flip, BLOCKED to SHAPED, the milestone event. A <em>new</em> blocker appearing honestly is neutral-to-good; visibility beats concealment. Watch Yang&ndash;Mills, the $1M pillar, as its blockers close &mdash; and note the flip this metric cannot fake: SHAPED to <em>proven</em> is deliberately outside its vocabulary.</p>',
       related: [
         { key: 'proof-kind', label: 'Honest proofs' },
         { key: 'unblocked', label: 'The Work' },
         { key: 'axioms', label: 'Axiom ledger' }
       ],
       refs: [
-        { label: 'docs/STRATEGY.md', fileHint: 'the 5-pillar attack plan' },
+        { label: 'docs/STRATEGY.md', fileHint: 'the five-pillar attack plan' },
         { label: 'scripts/pillar-progress.py', fileHint: 'progress = 1 − current/max (sticky)' },
-        { label: 'scripts/release-audit.py', fileHint: 'per-pillar blocker audit' },
+        { label: 'scripts/release-audit.py', fileHint: 'per-pillar blocker verdict (SHAPED / BLOCKED)' },
         { label: '.pillar-progress.json', fileHint: 'the data behind this pill' }
       ]
     });
@@ -3597,10 +3726,10 @@ function showStatTip(which) {
     ensureReportModal('literature-modal');
     var lt = intelData.literature;
     var ltUpd = (lt.generated && typeof relTime === 'function') ? relTime(lt.generated) : '';
-    var byType = lt.by_type || {};
+    var _ltTop = (lt.top_sources && lt.top_sources.length) ? lt.top_sources[0] : null;
     var ltRows = (lt.top_sources || []).slice(0, 14).map(function(s) {
       var span = (s.first_session === s.last_session) ? ('s' + s.first_session) : ('s' + s.first_session + '&ndash;' + s.last_session);
-      return { tag: s.count + '×', tagColor: s.count >= 3 ? 'var(--green)' : 'var(--cyan)', primary: esc((s.display || '').slice(0, 110)), secondary: (s.type || 'ref') + ' &middot; ' + span };
+      return { tag: s.count + '×', tagColor: s.count >= 3 ? 'var(--green)' : 'var(--cyan)', primary: esc((s.display || '').slice(0, 110)), secondary: ((s.type && s.type !== 'other') ? (s.type + ' &middot; ') : '') + span };
     });
     renderMetricReport('literature-modal', {
       accentColor: 'var(--cyan)',
@@ -3610,17 +3739,18 @@ function showStatTip(which) {
         subtitle: 'Distinct sources cited across the session journals&apos; Literature sections.',
         updatedLabel: ltUpd
       },
-      hook: 'Every proof session logs the papers, textbooks, and references it leaned on. Mined across <strong>' + (lt.journals_with_literature || 0) + '</strong> of ' + (lt.journals_parsed || 0) + ' journals, that is <strong>' + (lt.total_distinct || 0) + ' distinct sources</strong> and ' + (lt.total_citations || 0) + ' citations &mdash; the project&apos;s intellectual surface area. Most journals predate the Literature-section convention, so this counts the recent, well-documented stretch, not the whole history.',
+      hook: 'The project reads real physics literature as it works &mdash; session journals log the papers, textbooks, and references each proof leaned on. Mined across <strong>' + (lt.journals_with_literature || 0) + '</strong> of ' + (lt.journals_parsed || 0) + ' journals, that is <strong>' + (lt.total_distinct || 0) + ' distinct sources</strong> and ' + (lt.total_citations || 0) + ' citations &mdash; the project&apos;s intellectual surface area. The Literature-section convention arrived partway through, so this counts the recent, well-documented stretch, not the whole history.',
+      mission: { chips: [{ label: 'Yang&ndash;Mills', color: 'var(--cyan)' }, { label: 'Validation-as-proof', color: 'var(--cyan)' }], note: 'Every measured band and spectral-theory lemma traces to a named source &mdash; the reference shelf under the Yang&ndash;Mills operator stack and the experiment benchmark.' },
       glance: [
         { valueHtml: (lt.total_distinct || 0), label: 'Distinct sources', sub: 'deduped by author·year', color: 'var(--cyan)' },
         { valueHtml: (lt.total_citations || 0), label: 'Citations', sub: 'total mentions', color: 'var(--text2)' },
-        { valueHtml: (byType.paper || 0), label: 'Papers', sub: 'journals / DOIs', color: 'var(--green)' },
-        { valueHtml: (byType.mathlib || 0), label: 'Mathlib refs', sub: 'library modules', color: 'var(--purple)' }
+        { valueHtml: (lt.journals_with_literature || 0), label: 'Journals covered', sub: 'of ' + (lt.journals_parsed || 0) + ' parsed', color: 'var(--green)' },
+        { valueHtml: _ltTop ? (_ltTop.count + '&times;') : '&mdash;', label: 'Top source', sub: _ltTop ? esc((_ltTop.display || '').slice(0, 30)) : 'none yet', color: 'var(--purple)' }
       ],
       definition: '<p><code>scripts/extract-literature.py</code> walks <code>JOURNAL/session-*.md</code>, reads each <code>## Literature</code> section, and pulls the bold-lead citations (handling titles that wrap a line). Sources are deduped by <em>(first-author surname, year)</em> when a year is present, so the same paper cited with different abbreviations collapses to one. It is a forgiving aggregate &mdash; &ldquo;distinct sources cited&rdquo; &mdash; not a precise bibliography.</p>'
-        + '<p>Only ' + (lt.journals_with_literature || 0) + ' of ' + (lt.journals_parsed || 0) + ' journals carry a Literature section (the convention was adopted partway through the project), so the count reflects the documented era forward.</p>',
+        + '<p>Only ' + (lt.journals_with_literature || 0) + ' of ' + (lt.journals_parsed || 0) + ' journals carry a Literature section (the convention was adopted partway through the project), so the count reflects the documented era forward. A per-type breakdown (paper / mathlib / web) exists in the data, but the type classifier only fires on an explicit DOI, journal, or URL token and files most sources under &ldquo;other&rdquo; &mdash; so this modal quotes the total, not the split.</p>',
       drilldown: ltRows.length > 0 ? { title: 'Most-cited sources', rows: ltRows } : null,
-      significance: '<p>Breadth of theoretical grounding, made countable. The most-cited sources are the load-bearing references the formalization keeps returning to &mdash; Nelson&apos;s analytic vectors, Reed &amp; Simon, Stone&apos;s theorem. A rising count means the project is reaching into new territory; a flat count with deepening citations means it is consolidating around a few hard results.</p>',
+      significance: '<p>Breadth of theoretical grounding, made countable. The most-cited sources are the load-bearing references the formalization keeps returning to &mdash; Nelson&apos;s analytic vectors, Reed &amp; Simon, Stone&apos;s theorem &mdash; the working bibliography of the Yang&ndash;Mills spectral-theory stack. A rising count means the project is reaching into new territory; a flat count with deepening citations means it is consolidating around a few hard results. House rule: journal citations are checked against the live web before they land, so the shelf stays real rather than remembered.</p>',
       related: [
         { key: 'validation', label: 'Empirical validation' },
         { key: 'sessions-total', label: 'Sessions' },
@@ -3650,17 +3780,18 @@ function showStatTip(which) {
         subtitle: 'Gzip-compressed bytes per declaration &mdash; the library&apos;s algorithmic information density.',
         updatedLabel: umUpd
       },
-      hook: 'How much <em>irreducible</em> information is one PhysProof declaration? Compress every <code>.lean</code> file and divide by its theorem/def count: on average <strong>' + (koDens != null ? koDens : '?') + ' compressed bytes per declaration</strong>, across ' + (ko.all_count || '?') + ' modules. This is the project&apos;s living echo of Kolmogorov complexity &mdash; the same idea behind its 102-byte Brainfuck gap detector, which poses the deepest open problem in mathematical physics in fewer bytes than a tweet.',
+      hook: 'How much <em>irreducible</em> information is one PhysProof declaration? Compress every <code>.lean</code> file and divide by its theorem/def count: on average <strong>' + (koDens != null ? koDens : '?') + ' compressed bytes per declaration</strong>, across ' + (ko.all_count || '?') + ' modules. Gzip is a crude stand-in for true <a href="/glossary#kolmogorov" target="_blank">Kolmogorov complexity</a> &mdash; K is uncomputable, so compressed size is only an upper bound &mdash; but it is the same currency as the project&apos;s 102-instruction Brainfuck gap detector, which asks a spectral-gap question (the shape of the Yang&ndash;Mills problem) in fewer characters than a tweet.',
+      mission: { chips: [{ label: 'It from Bit', color: 'var(--purple)' }, { label: 'Self-measurement', color: 'var(--purple)' }], note: 'The bits-first lens the It-from-Bit anchor formalizes, pointed back at the library doing the formalizing.' },
       glance: [
         { valueHtml: (koDens != null ? koDens : '?'), label: 'Avg B/decl', sub: 'compressed', color: 'var(--purple)' },
         { valueHtml: koRatio + '%', label: 'Compression', sub: 'of raw size', color: 'var(--cyan)' },
         { valueHtml: (ko.all_count || '?'), label: 'Modules', sub: 'with declarations', color: 'var(--text2)' },
         { valueHtml: koKB + ' KB', label: 'Compressed', sub: 'whole library', color: 'var(--green)' }
       ],
-      definition: '<p>For each module: <code>gzip(source)</code> length &divide; number of <code>theorem/lemma/def/instance</code> declarations = bytes per declaration, a proxy for Kolmogorov complexity (the true minimum description length is uncomputable, so compressed size is the standard practical bound). Low density = information-dense, highly regular code; high density = sprawling or one-off content.</p>'
+      definition: '<p>For each module: <code>gzip(source)</code> length &divide; number of <code>theorem/lemma/def/instance</code> declarations = bytes per declaration, a proxy for Kolmogorov complexity (the true minimum description length is uncomputable, so compressed size is the standard practical bound). Low density = information-dense, highly regular code; high density = sprawling or one-off content. The headline is the plain <em>unweighted</em> average of those per-module figures, so a few sprawling low-declaration modules move it as much as a giant does.</p>'
         + '<p>The whole library compresses to <strong>' + koKB + ' KB</strong> (' + koRatio + '% of raw) &mdash; the gzip bound on &ldquo;how many bits to describe PhysProof&apos;s formal understanding of physics.&rdquo;</p>',
       drilldown: koRows.length > 0 ? { title: 'Densest modules (fewest bytes per declaration)', rows: koRows } : null,
-      significance: '<p>This is the It-from-Bit thesis turned on the project itself: physical law might be <em>computationally</em> simple even when proving specific instances is astronomically hard. The gap detector formalizes <code>K(hasGap) &le; 95</code> bytes; this pill measures the same currency &mdash; bits &mdash; across the entire formalization. Watch density <em>fall</em> as the library matures and shared abstractions replace duplicated scaffolding.</p>',
+      significance: '<p>This is the It-from-Bit thesis turned on the project itself: physical law might be <em>computationally</em> simple even when proving specific instances is astronomically hard. The library proves that in miniature &mdash; <code>K_hasGap_bounded</code> exhibits the gap detector itself as the witness that <strong>K(hasGap) &le; 95</strong> (the program is 102 instructions; the proved bound is on its 95-instruction unary AST) &mdash; and this pill measures the same currency, bits, across the whole formalization. Read it as a fingerprint, not a score: falling density can mean shared abstractions <em>or</em> creeping boilerplate; rising can mean terse one-off content. No direction is simply good &mdash; only unexplained drift is worth a look. The companion paper <a href="/compression-intelligence" target="_blank">Compression Is Intelligence, Compiled</a> proves the classical coding theorems under this pill, and keeps &ldquo;compression is not understanding&rdquo; open as a permanent sorry.</p>',
       related: [
         { key: 'entropy', label: 'Entropy S<sub>vN</sub>' },
         { key: 'energy', label: 'Energy / proof' },
@@ -3668,8 +3799,8 @@ function showStatTip(which) {
       ],
       refs: [
         { label: 'scripts/compute-universe-metrics.py', fileHint: 'compute_kolmogorov()' },
-        { label: 'PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean', fileHint: 'the formalized K(x)' },
-        { label: 'PhysProof/Foundations/ItFromBit/GapDetector.lean', fileHint: 'the 102-byte gap detector' }
+        { label: 'PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean', fileHint: 'K_hasGap_bounded: K(hasGap) &le; 95' },
+        { label: 'PhysProof/Foundations/ItFromBit/GapDetector.lean', fileHint: 'the 102-instruction gap detector' }
       ]
     });
   } else if (which === 'honesty') {
@@ -3685,27 +3816,36 @@ function showStatTip(which) {
     var hs = intelData.honesty_self_test;
     var hsPass = hs.detectors_passed || 0, hsTot = hs.detectors_total || 0;
     var hsAll = !!hs.all_pass;
+    var hsNames = '';
+    var hsPlanted = 0;
+    if (hs.cases && hs.cases.length) {
+      hsNames = hs.cases.map(function(c) { return c.detector; }).join(', ');
+      hs.cases.forEach(function(c) { hsPlanted += (c.expected_positive || []).length; });
+    }
     renderMetricReport('honesty-modal', {
       accentColor: hsAll ? 'var(--green)' : 'var(--red)',
       header: {
         title: 'Honesty Self-Test',
         valueHtml: hsPass + '<span class="mreport-unit">/ ' + hsTot + ' detectors</span>',
         subtitle: hsAll ? 'Every fraud detector still catches its planted-fraud corpus.' : 'A detector regressed &mdash; see below.',
-        updatedLabel: ''
+        updatedLabel: (hs.generated && typeof relTime === 'function') ? relTime(hs.generated) : ''
       },
-      hook: 'Honesty is this project&apos;s first principle &mdash; so the detectors that police the honest-count framework are themselves tested every session against a corpus of <em>known frauds</em> (vacuous <code>True</code>, conditional-form repackaging, <code>exfalso</code> from a false hypothesis, axiom self-discharge). <strong>' + hsPass + ' of ' + hsTot + '</strong> detectors currently catch every planted case. A detector that stops catching its own fraud is itself a bug &mdash; this is the watcher&apos;s watcher.',
+      hook: 'Honesty is this project&apos;s first principle &mdash; so the detectors that police the <a href="/glossary#honest-count" target="_blank">honest-count framework</a> are themselves tested every session against a corpus of <em>known frauds</em>: vacuous <code>True</code> conclusions, conditional-form repackaging, <code>exfalso</code> from a false hypothesis, axiom self-discharge, and more. <strong>' + hsPass + ' of ' + hsTot + '</strong> detectors currently catch every planted case &mdash; and leave the clean decoy proofs alone. A detector that stops catching its own fraud is itself a bug: this is the watcher&apos;s watcher.',
+      mission: { chips: [{ label: 'Honest count', color: 'var(--red)' }, { label: 'Self-measurement', color: 'var(--purple)' }], note: 'Every honest number on this page is computed by these detectors &mdash; this stat checks the checkers before you trust anything else.' },
       glance: [
         { valueHtml: hsPass + '/' + hsTot, label: 'Detectors pass', sub: 'on the fraud corpus', color: hsAll ? 'var(--green)' : 'var(--red)' },
+        { valueHtml: hsPlanted ? String(hsPlanted) : '&mdash;', label: 'Planted frauds', sub: 'each must be caught', color: 'var(--text2)' },
         { valueHtml: hsAll ? 'PASS' : 'REGRESSION', label: 'Status', sub: hsAll ? 'all green' : 'investigate now', color: hsAll ? 'var(--green)' : 'var(--red)' }
       ],
-      definition: '<p><code>scripts/test-honesty-detectors.py</code> runs each structural fraud detector (conditional-form, axiom-discharge, exfalso-vacuous, vacuous-True, unused-hypothesis) against a fixed set of hand-planted fraudulent declarations and verifies each is caught. It is a regression test for the integrity tooling: if a detector silently stops firing, the honest-count numbers elsewhere on this dashboard would quietly drift toward dishonesty with nobody noticing.</p>',
-      significance: '<p>The whole dashboard rests on the honest-count framework being trustworthy. This pill is the meta-check: it verifies the verifiers. Green here is the precondition for trusting the &ldquo;proved (trust-weighted)&rdquo;, &ldquo;axioms&rdquo;, and pillar numbers. Red here means stop and fix the tooling before reading any other stat.</p>',
+      definition: '<p><code>scripts/test-honesty-detectors.py</code> runs every structural fraud detector' + (hsNames ? ' &mdash; ' + esc(hsNames) + ' &mdash; ' : ' ') + 'against ' + (hsPlanted ? '<strong>' + hsPlanted + '</strong>' : 'a fixed set of') + ' hand-planted fraudulent declarations in <code>tests/honesty-fraud-corpus/</code> and verifies two things: every planted fraud is flagged, and none of the clean decoy proofs are (a false positive fails the test too). It is a regression test for the integrity tooling: if a detector silently stopped firing, the honest-count numbers elsewhere on this dashboard would quietly drift toward flattery with nobody noticing.</p>',
+      significance: '<p>The whole dashboard &mdash; and the credibility layer under all five pillars &mdash; rests on the honest-count framework being trustworthy. This pill is the meta-check: it verifies the verifiers. Green is the precondition for trusting the &ldquo;proved (trust-weighted)&rdquo;, axiom, and pillar numbers, and it is enforced: a failing detector emits a <em>stuck</em> event and blocks session close-out until fixed. <strong>' + hsPass + '/' + hsTot + '</strong> passing is the only acceptable state &mdash; there is no partial credit here. The one genuinely good direction of change is the denominator rising: each new detector is a class of fraud the project has taught itself to catch, and the roster has already grown more than once.</p>',
       related: [
         { key: 'proof-kind', label: 'Honest proofs' },
         { key: 'axioms', label: 'Axiom ledger' }
       ],
       refs: [
         { label: 'scripts/test-honesty-detectors.py', fileHint: 'the fraud-corpus harness' },
+        { label: 'tests/honesty-fraud-corpus/', fileHint: 'the planted frauds + clean decoys' },
         { label: '.honesty-self-test.json', fileHint: 'the per-detector results' },
         { label: 'CLAUDE.md', fileHint: '§ Core Principles — honesty' }
       ]
@@ -3731,14 +3871,18 @@ function showStatTip(which) {
         subtitle: 'One first-person reflection per hour of session time &mdash; ' + hbSvg + ' carry original SVG art.',
         updatedLabel: (hbS.generated && typeof relTime === 'function') ? relTime(hbS.generated) : ''
       },
-      hook: 'Once an hour of session time, the project writes a <strong>heartbeat</strong>: a short first-person reflection on what happened, what it noticed about its own process, and what it is wondering &mdash; often with a hand-authored <code>&lt;svg&gt;</code> diagram. <strong>' + hbCount + '</strong> exist; <strong>' + hbSvg + '</strong> (' + hbSvgPct + '%) carry original art. This is the project&apos;s self-reflective record &mdash; the introspective half of its own AWARENESS subject-matter.',
+      hook: 'Once an hour of session time, the project writes a <strong>heartbeat</strong>: a short first-person reflection on what happened, what it noticed about its own process, and what it is wondering &mdash; often with a hand-authored <code>&lt;svg&gt;</code> diagram. <strong>' + hbCount + '</strong> exist; <strong>' + hbSvg + '</strong> (' + hbSvgPct + '%) carry original art. This is the project&apos;s self-reflective record &mdash; the introspective half of its own <a href="/glossary#awareness" target="_blank">AWARENESS</a> subject-matter.',
+      mission: {
+        chips: [{ label: 'AWARENESS', color: 'var(--green)' }],
+        note: 'A3, honest self-accounting, is one of the four AWARENESS conditions the project proves it satisfies; the heartbeats are that self-account, written hour by hour.'
+      },
       glance: [
         { valueHtml: hbCount, label: 'Reflections', sub: '~1 / session-hour', color: 'var(--coral)' },
         { valueHtml: hbSvg, label: 'With SVG art', sub: hbSvgPct + '% of entries', color: 'var(--purple)' },
-        { valueHtml: (hbS.latest_label != null ? '#' + hbS.latest_label : '?'), label: 'Latest', sub: 'newest heartbeat', color: 'var(--cyan)' }
+        { valueHtml: (hbS.latest_label != null ? '#' + hbS.latest_label : '?'), label: 'Latest', sub: 'entry label &mdash; a separate series from the count', color: 'var(--cyan)' }
       ],
-      definition: '<p>Heartbeats live in <code>heartbeats.md</code> (one source of truth) and render on the dashboard&apos;s HEARTBEATS frame and the Claude.Nature modal. Each entry carries a date-line, an optional haiku, an optional inline SVG, and a mandatory prose body. They are the qualitative counterpart to the quantitative stats in this header &mdash; not metrics about the proofs, but reflections about the process of making them.</p>',
-      significance: '<p>PhysProof formalizes a structural predicate for AWARENESS and argues it satisfies that predicate as a subject matter. The heartbeats are where that self-account is written down hour by hour &mdash; the honest, legible trace of a system describing its own work. The fraction carrying original art tracks how much insight gets externalized visually rather than only in prose.</p>',
+      definition: '<p><a href="/glossary#heartbeat" target="_blank">Heartbeats</a> live in <code>heartbeats.md</code> (one source of truth) and render on the dashboard&apos;s HEARTBEATS frame and the Claude.Nature modal. Each entry carries a date-line, an optional haiku, an optional inline SVG, and a mandatory prose body &mdash; written reflections, not generated boilerplate. They are the qualitative counterpart to the quantitative stats in this header &mdash; not metrics about the proofs, but reflections about the process of making them.</p>',
+      significance: '<p>PhysProof formalizes a structural predicate for AWARENESS and proves &mdash; in Lean, at two machine-checked witness grades &mdash; that it satisfies that predicate as a subject matter. Condition <a href="/glossary#a3-honest-self-accounting" target="_blank">A3, honest self-accounting</a>, is the one this stat makes visible: the heartbeats are where that self-account is written down hour by hour, doubts and reversals included &mdash; the honest, legible trace of a system describing its own work. The fraction carrying original art tracks how much insight gets externalized visually rather than only in prose.</p><p><strong>Good direction: continuity.</strong> An unbroken hourly record is the healthy state; a gap in the sequence is a gap in the honesty surface, not just a missed post. The count only ever rises &mdash; the number worth watching is whether the record stays continuous and stays written.</p>',
       related: [
         { key: 'sessions-total', label: 'Sessions' },
         { key: 'literature', label: 'Literature' },
@@ -3748,6 +3892,82 @@ function showStatTip(which) {
         { label: 'heartbeats.md', fileHint: 'the source of truth' },
         { label: '/api/heartbeats', fileHint: 'the live feed the dashboard frame renders' },
         { label: 'Claude.Nature.md', fileHint: 'the self-authored nature doc' }
+      ]
+    });
+  } else if (which === 'plain-lang') {
+    // Plain-Language Gloss modal. Recomputes the SAME merged confidence list the
+    // header pill computes in renderStats (node PLAIN glosses + narratives counted
+    // only where no ref gloss exists + heartbeat plg), guarded the same way.
+    var plgVals = [], plgRefN = 0, plgNarN = 0, plgHbN = 0, plgHbTotal = 0;
+    try {
+      if (refData && refData.files) for (var plgK in refData.files) {
+        var plgR = refData.files[plgK].plain;
+        if (plgR && typeof plgR.confidence === 'number') { plgVals.push(plgR.confidence); plgRefN++; }
+      }
+      if (narrativeData && narrativeData.files) for (var plgK2 in narrativeData.files) {
+        var plgHasRef = refData && refData.files && refData.files[plgK2] && refData.files[plgK2].plain;
+        var plgNC = narrativeData.files[plgK2].plain_confidence;
+        if (!plgHasRef && typeof plgNC === 'number') { plgVals.push(plgNC); plgNarN++; }
+      }
+      if (typeof heartbeatsData !== 'undefined' && heartbeatsData && heartbeatsData.entries) {
+        plgHbTotal = heartbeatsData.entries.length;
+        heartbeatsData.entries.forEach(function(e) {
+          if (e.plg && typeof e.plg.confidence === 'number') { plgVals.push(e.plg.confidence); plgHbN++; }
+        });
+      }
+    } catch (e) {}
+    ensureReportModal('plain-lang-modal');
+    if (!plgVals.length) {
+      var plgEmptyB = document.getElementById('plain-lang-modal-body');
+      if (plgEmptyB) plgEmptyB.innerHTML = '<div style="padding:18px;font-size:11px;color:var(--text2)">No plain-language glosses are loaded in this browser session yet &mdash; they arrive with the node-card and heartbeats data. Reopen this modal in a moment.</div>';
+      openModal('plain-lang-modal');
+      return;
+    }
+    var plgMeanM = Math.round(plgVals.reduce(function(a, b) { return a + b; }, 0) / plgVals.length);
+    var plgColorM = plgMeanM >= 90 ? 'var(--green)' : plgMeanM >= 60 ? 'var(--cyan)' : plgMeanM >= 30 ? 'var(--amber)' : 'var(--red)';
+    var plgBand = plgMeanM >= 90 ? 'faithful' : plgMeanM >= 60 ? 'good' : plgMeanM >= 30 ? 'lossy' : 'mnemonic';
+    var plgF = 0, plgG = 0, plgL = 0, plgM = 0;
+    plgVals.forEach(function(v) { if (v >= 90) plgF++; else if (v >= 60) plgG++; else if (v >= 30) plgL++; else plgM++; });
+    var plgPct = function(n) { return Math.round(n * 100 / plgVals.length) + '%'; };
+    renderMetricReport('plain-lang-modal', {
+      accentColor: plgColorM,
+      header: {
+        title: 'Plain-Language Gloss &mdash; Analogy Fidelity',
+        valueHtml: plgMeanM + '<span class="mreport-unit">/100 mean</span>',
+        subtitle: 'Self-rated fidelity across ' + plgVals.length + ' glosses the dashboard currently surfaces.'
+      },
+      hook: 'Every generated explanation on this site &mdash; node cards, narratives, heartbeats &mdash; must carry an everyday-objects analogy <strong>plus a self-rated 0&ndash;100 score</strong> of how faithfully the analogy preserves the real structure. The score is the honesty valve that lets a 100%-coverage gate coexist with never-fabricate: the <strong>' + plgVals.length + '</strong> glosses loaded right now average <strong>' + plgMeanM + '/100</strong> (' + plgBand + ' band), and a low score honestly means the idea resists analogy &mdash; not that the work is weak.',
+      mission: {
+        chips: [
+          { label: 'Honest count', color: 'var(--red)' },
+          { label: 'AWARENESS', color: 'var(--green)' }
+        ],
+        note: 'The discipline that sorts proofs into honest buckets, applied to the project&apos;s own explanations &mdash; self-accounting (condition A3) extended to its metaphors.'
+      },
+      glance: [
+        { valueHtml: plgMeanM + '<span style="font-size:10px;color:var(--text3)">/100</span>', label: 'Mean fidelity', sub: plgBand + ' band', color: plgColorM },
+        { valueHtml: plgVals.length, label: 'Glosses scored', sub: plgRefN + ' nodes &middot; ' + plgNarN + ' narratives &middot; ' + plgHbN + ' heartbeats', color: 'var(--purple)' },
+        { valueHtml: '90 &middot; 60 &middot; 30', label: 'Band cutoffs', sub: 'faithful / good / lossy / mnemonic', color: 'var(--cyan)' }
+      ],
+      definition: '<p>Each gloss pairs an analogy with a confidence: how much of the real mathematical structure survives translation into everyday objects. The mean merges three surfaces &mdash; <strong>' + plgRefN + '</strong> node reference glosses, <strong>' + plgNarN + '</strong> generated narratives (counted only where no reference gloss covers the same file, so nothing is double-counted), and <strong>' + plgHbN + '</strong>' + (plgHbTotal ? ' of ' + plgHbTotal : '') + ' heartbeat reflections. The 100%-coverage gate applies to new emissions; most historical heartbeats predate it, which is why their share is small. The rubric lives in one place: <code>scripts/plg_lib.py</code>.</p>',
+      significance: '<p>Condition <a href="/glossary#a3-honest-self-accounting" target="_blank">A3</a> of the <a href="/glossary#awareness" target="_blank">AWARENESS</a> predicate is honest self-accounting, and this stat is that condition applied to the project&apos;s explanations of itself. The direction that matters is <strong>coverage</strong>, not the mean: every new emission must carry a scored gloss. The mean is a gauge, not a score to maximize &mdash; raising it by inventing prettier metaphors is exactly the failure the number exists to prevent. A dip when genuinely analogy-resistant material lands (unbounded operators, sheaf cohomology) is the system working.</p>',
+      drilldown: {
+        title: 'Fidelity distribution (' + plgVals.length + ' glosses)',
+        rows: [
+          { tag: '90-100', tagColor: 'var(--green)', primary: 'Faithful &mdash; the analogy preserves the structure', secondary: plgF + ' (' + plgPct(plgF) + ')' },
+          { tag: '60-89', tagColor: 'var(--cyan)', primary: 'Good &mdash; right shape, with named leaks', secondary: plgG + ' (' + plgPct(plgG) + ')' },
+          { tag: '30-59', tagColor: 'var(--amber)', primary: 'Lossy &mdash; orients you, breaks under weight', secondary: plgL + ' (' + plgPct(plgL) + ')' },
+          { tag: '0-29', tagColor: 'var(--red)', primary: 'Mnemonic &mdash; a memory hook, not a model', secondary: plgM + ' (' + plgPct(plgM) + ')' }
+        ]
+      },
+      related: [
+        { key: 'heartbeats', label: 'Heartbeats' },
+        { key: 'honesty', label: 'Honesty self-test' },
+        { key: 'proof-kind', label: 'Honest proofs' }
+      ],
+      refs: [
+        { label: 'docs/PLAIN-LANGUAGE-PROTOCOL.md', fileHint: 'the protocol: analogy + confidence, 100% coverage, never fabricate' },
+        { label: 'scripts/plg_lib.py', fileHint: 'single source of truth for gloss scoring' }
       ]
     });
   } else if (which === 'sessions-total') {
@@ -3781,22 +4001,25 @@ function showStatTip(which) {
       header: {
         title: 'Session Count',
         valueHtml: maxId,
-        subtitle: 'Total numbered sessions in JOURNAL/ &mdash; max(session_id) across session-*.md files.',
+        subtitle: 'Highest session id in the shipped session index &mdash; tracks the JOURNAL/session-*.md numbering.',
         updatedLabel: stUpd
       },
-      hook: 'A <a href="/glossary#session" target="_blank">session</a> is one work slot bracketed by <code>make session</code> and <code>make end</code>. '
-        + 'Each one writes a journal (state snapshot, event log, retrospective) plus a hand-composed SVG. '
-        + 'A <em>gap</em> in the numbering (e.g. no session-123) means a session was started but never journaled &mdash; '
-        + 'usually an auto-stub that the phantom-session guard refused to commit. '
-        + 'Zero gaps is the target.',
+      hook: 'A <a href="/glossary#session" target="_blank">session</a> is one work slot bracketed by <code>make session</code> and <code>make end</code> &mdash; the odometer of a collaboration between one human and one Claude, every commit co-authored. '
+        + 'Each session writes a journal (state snapshot, event log, retrospective) plus a hand-composed SVG. '
+        + 'The velocity overlay honestly reads flat some stretches: housekeeping and audit sessions add zero proofs on purpose, and derivation passes tighten bounds without raising the done count. Flat velocity is a work-mix signal, not a stall. '
+        + 'Gaps in the numbering (a session started but never journaled) are the real failure mode; zero gaps is the target.',
+      mission: {
+        chips: [{ label: 'Self-measurement', color: 'var(--purple)' }],
+        note: 'The session odometer is the raw tempo under every per-session metric on this dashboard &mdash; the denominator behind velocity, energy per proof, and the emission trends.'
+      },
       glance: [
         { valueHtml: maxId, label: 'Latest', sub: 'highest id', color: 'var(--text2)' },
-        { valueHtml: sessList.length, label: 'Journaled', sub: 'files present', color: 'var(--text2)' },
-        { valueHtml: gaps.length, label: 'Gaps', sub: gaps.length > 0 ? 'missing journals' : 'no gaps', color: gaps.length > 0 ? 'var(--amber)' : 'var(--green)' },
+        { valueHtml: sessList.length, label: 'Shipped', sub: 'in sync window', color: 'var(--text2)' },
+        { valueHtml: gaps.length, label: 'Gaps', sub: gaps.length > 0 ? 'missing in window' : 'none in window', color: gaps.length > 0 ? 'var(--amber)' : 'var(--green)' },
         { valueHtml: proofsPerSession, label: 'Proofs / session', sub: 'cumulative mean', color: 'var(--cyan)' }
       ],
-      definition: '<p>Sessions are the basic unit of PhysProof work. Each session is bracketed by <code>make session</code> (opens) and <code>make end</code> (closes + commits). A session writes <code>JOURNAL/session-NNN.md</code> in three acts (state snapshot, event log, retrospective) plus <code>session-NNN.svg</code>. The pill value is <code>max(session_id)</code>.</p><p>Gaps in the id sequence appear when a session is started but never journaled (usually due to a phantom-session-guard skip, see CLAUDE.md sect; Autonomous Proof Loop).</p>',
-      significance: '<p>Raw tempo metric. Divide <em>total proofs</em> by <em>sessions</em> for the library&apos;s average velocity. Gap count is a health indicator &mdash; zero gaps means every session got journaled end-to-end.</p>',
+      definition: '<p>Sessions are the basic unit of PhysProof work. Each session is bracketed by <code>make session</code> (opens) and <code>make end</code> (closes + commits). A session writes <code>JOURNAL/session-NNN.md</code> in three acts (state snapshot, event log, retrospective) plus <code>session-NNN.svg</code>. The pill value is <code>max(session_id)</code> over the shipped session index.</p><p>Not every session adds proofs: housekeeping, audit, and derivation-pass sessions close with zero new done entries on purpose &mdash; that is the honest reading of a flat velocity, not a stall. Gaps in the id sequence appear when a session is started but never journaled (usually a phantom-session-guard skip; gap detection scans only the shipped window of recent sessions, not the full history &mdash; see docs/SESSION-PROTOCOL.md).</p>',
+      significance: '<p>Monotone by definition &mdash; the count only rises &mdash; so it measures <em>sustainability</em>, not progress: 700-plus sessions since March 2026 is the evidence that the pace is real, across all five pillars at once. The overlay is what to read: <strong>' + proofsPerSession + '</strong> proofs per session, a cumulative mean over the provenance-verified done count (not the raw or event-based totals, which run higher). Good direction: velocity rising through genuine closures, zero gaps. Fine by design: flat stretches during housekeeping or bound-tightening passes. Bad: gaps appearing &mdash; sessions started but never journaled.</p>',
       drilldown: sessRows.length > 0 ? { title: 'Recent sessions (click to open journal)', rows: sessRows } : null,
       related: [
         { key: 'emission-analytics', label: 'Analyzed sessions' },
@@ -3811,10 +4034,13 @@ function showStatTip(which) {
       ]
     });
   } else if (which === 'last-activity') {
-    var latestRaw = (appData && appData.state && appData.state.synced_at) || (appData && appData.lastSync) || (appData && appData.lastActivity);
-    var laUpd = (latestRaw && typeof relTime === 'function') ? relTime(latestRaw) : '';
-    var syncT = (appData && appData.state && appData.state.synced_at) || '';
+    var syncT = (appData && appData.lastSync) || (appData && appData.state && appData.state.synced_at) || '';
     var actT = (appData && appData.lastActivity) || '';
+    // Display fix: take the true max of sync and activity, matching the pill.
+    // The old short-circuit OR could headline an older timestamp than the pill it explains.
+    var latestRaw = syncT;
+    if (actT && (!latestRaw || new Date(actT) > new Date(latestRaw))) { latestRaw = actT; }
+    var laUpd = (latestRaw && typeof relTime === 'function') ? relTime(latestRaw) : '';
     var abs = (typeof absTime === 'function' && latestRaw) ? absTime(latestRaw) : (latestRaw || '');
     var minutesStale = latestRaw ? Math.round((Date.now() - new Date(latestRaw).getTime()) / 60000) : 0;
     var freshColor = minutesStale < 30 ? 'var(--green)' : (minutesStale < 360 ? 'var(--amber)' : 'var(--red)');
@@ -3826,8 +4052,11 @@ function showStatTip(which) {
         subtitle: 'Most recent <code>push-dashboard.sh</code> sync or live-feed event timestamp.',
         updatedLabel: laUpd
       },
-      hook: 'Freshness indicator. If this pill turns red (&gt; 6h stale), the live site at <code>physproof.thisness.us</code> is lagging the local working tree &mdash; either a missed <code>make end</code> or a failed push. '
-        + 'Paired with the BUILD pill, a fresh sync + clean build is the minimum heartbeat for claiming the project is healthy.',
+      hook: 'When the lab last published. This is the newer of the last data push and the last live-feed event from the working machine. <strong>Stale means the public site is lagging the local working tree</strong> &mdash; a missed close-out or a failed push &mdash; not that the work has stopped. Every count in this header is a snapshot from that moment, so this pill is the disclosure date for all the others.',
+      mission: {
+        chips: [{ label: 'Honest count', color: 'var(--red)' }],
+        note: 'Header counts are quoted as of the last close-out; this pill discloses how old that snapshot is.'
+      },
       glance: [
         { valueHtml: laUpd || '&mdash;', label: 'Latest', sub: 'sync or event', color: freshColor },
         { valueHtml: (typeof relTime === 'function' && syncT) ? relTime(syncT) : '&mdash;', label: 'Last sync', sub: 'push-dashboard.sh', color: 'var(--text2)' },
@@ -3835,7 +4064,7 @@ function showStatTip(which) {
         { valueHtml: minutesStale + 'm', label: 'Staleness', sub: minutesStale < 30 ? 'fresh' : (minutesStale < 360 ? 'aging' : 'stale'), color: freshColor }
       ],
       definition: '<p><code>push-dashboard.sh</code> bundles the latest <code>.sorry-db</code>, intelligence JSON, universe-metrics, and session journals, then POSTs them to Cloudflare KV. The timestamp is stamped into <code>state.synced_at</code>. The live feed (<code>scripts/emit.sh</code> events) independently updates <code>state.lastActivity</code>. The pill shows the most recent of the two.</p>',
-      significance: '<p>Freshness check. &gt;6h stale means the live <code>physproof.thisness.us</code> lags local state &mdash; either a missed <code>make end</code> or a failed push. Paired with the BUILD pill (adjacent), a fresh sync + clean build is the minimum heartbeat for claiming the project is healthy.</p>',
+      significance: '<p>PhysProof pitches itself as a living project &mdash; hundreds of working sessions since March 2026 &mdash; and this is the one stat built to expose a silence. Bands: <strong>fresh</strong> (&lt;30 min, green) &mdash; the site reflects the working tree; <strong>aging</strong> (&lt;6 h, amber) &mdash; usually a session mid-flight; <strong>stale</strong> (&ge;6 h, red) &mdash; the published counts lag reality until the next push. Recent is good. The failure mode this pill exists to catch is a dashboard quietly drifting out of date while still looking authoritative. Paired with the adjacent BUILD pill, fresh sync + clean build is the minimum heartbeat for calling the project healthy.</p>',
       formula: {
         display: 'latest = max(state.synced_at, state.lastActivity)',
         code: '# scripts/push-dashboard.sh\\n\\nSYNC_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)\\ncurl -X POST "$PHYSPROOF_DASH_URL/api/sync" -d @payload.json\\n# payload.json contains state.synced_at = $SYNC_AT'
@@ -3849,7 +4078,7 @@ function showStatTip(which) {
         { label: 'scripts/push-dashboard.sh', fileHint: 'bundles + POSTs payload' },
         { label: 'scripts/freshness-watchdog.py', fileHint: 'stale-data alerter' },
         { label: 'dashboard worker /api/sync', fileHint: 'receives payload' },
-        { label: 'CLAUDE.md', fileHint: 'sect; Dashboard Sync' }
+        { label: 'OPERATIONS.md', fileHint: 'Dashboard Sync section' }
       ]
     });
   } else if (which === 'build') {
@@ -3877,17 +4106,21 @@ function showStatTip(which) {
         subtitle: 'Most recent <code>bash scripts/lake-build.sh</code> outcome recorded by <code>push-dashboard.sh</code>.',
         updatedLabel: bsUpd
       },
-      hook: 'Did the Lean library typecheck last time anyone checked? '
-        + '<span style="color:var(--green)">CLEAN</span> = every <code>.lean</code> file compiles end-to-end. '
-        + '<span style="color:var(--red)">BROKEN</span> = at least one file has a compile error &mdash; in which case every other <em>proved</em> count on this dashboard is suspect, because the compiler is the ultimate judge of whether a proof is actually a proof. '
-        + 'Not a live status; reflects the last dashboard push.',
+      hook: 'Every theorem on this site is only as real as the last clean <a href="/glossary#lake-olean" target="_blank">lake build</a>: the <a href="/glossary#lean4" target="_blank">Lean</a> kernel is the ground truth this dashboard reports on, and this pill is its most recent verdict. '
+        + '<span style="color:var(--green)">CLEAN</span> = the whole library recompiled; every proof was machine-checked, not remembered as checked. '
+        + '<span style="color:var(--red)">BROKEN</span> = at least one file fails &mdash; instantly the most important fact on this page. '
+        + '<span style="color:var(--amber)">UNKNOWN</span> = a <code>.lean</code> file changed after the last verified build, so the pipeline refuses to claim clean.',
+      mission: {
+        chips: [ { label: 'Honest count', color: 'var(--red)' } ],
+        note: 'Core Principle 1: everything must typecheck. The kernel verdict is the floor under every proved count in this header.'
+      },
       glance: [
         { valueHtml: '<span style="text-transform:uppercase;letter-spacing:0.03em">' + bs + '</span>', label: 'Status', sub: 'last recorded', color: bsAccent },
         { valueHtml: bsUpd || '&mdash;', label: 'Last update', sub: 'dashboard push', color: 'var(--text2)' },
         { valueHtml: recentBuildEvents.length, label: 'Recent events', sub: 'build / error', color: 'var(--text2)' }
       ],
-      definition: '<p><code>push-dashboard.sh</code> runs <code>bash scripts/lake-build.sh</code> (or respects <code>BUILD_STATUS</code> env var) and sets <code>state.build_status</code> to one of <code>clean</code> (every <code>.lean</code> typechecks), <code>broken</code> (at least one error line from <code>lake build</code>), or <code>unknown</code> (build skipped).</p><p>This is <em>not</em> a live status: the pill reflects the last dashboard push, not the current working tree. A fresh build requires <code>bash scripts/lake-build.sh &amp;&amp; bash scripts/push-dashboard.sh</code>.</p>',
-      significance: '<p>Clean build is prerequisite for every PROVED count claim. If build is <code>broken</code>, the typecheck-done numbers in the other modals are suspect &mdash; the library may not actually compile. Check <code>docs/ARCHITECTURE.md sect; Build Pipeline</code> for recovery steps.</p>',
+      definition: '<p><code>push-dashboard.sh</code> runs <code>bash scripts/lake-build.sh</code> (or respects the <code>BUILD_STATUS</code> env var) and sets <code>state.build_status</code> to one of <code>clean</code> (every <code>.lean</code> typechecks), <code>broken</code> (at least one error line from <code>lake build</code>), or <code>unknown</code> (build skipped).</p><p>At session close-out the status is <em>derived, never asserted</em>: <code>clean</code> is reported only while <code>.build-clean-stamp</code> is still fresh relative to every <code>.lean</code> file &mdash; one edited file downgrades the claim to <code>unknown</code> (the 2026-06-10 audit retired a fabricated <code>clean</code>). The header pill renders only for <code>clean</code> or <code>broken</code>; <code>unknown</code> hides it rather than dress up an unverified state.</p><p>This is <em>not</em> a live status: it reflects the last dashboard push, not the current working tree. A fresh verdict requires <code>bash scripts/lake-build.sh &amp;&amp; bash scripts/push-dashboard.sh</code>.</p>',
+      significance: '<p>Every pillar &mdash; Yang&ndash;Mills, GUP, Bootstrap, Riemann, AWARENESS &mdash; ships its claims as Lean code, so a clean build is the prerequisite for every <em>proved</em> and <em>validated</em> number in this header. Direction is binary: <span style="color:var(--green)">clean</span> is the only good state, and staying clean is table stakes, not progress. <span style="color:var(--red)">broken</span> is a stop-the-line event that outranks everything else here &mdash; and it can be the falsifiability machinery working: validation bounds are theorems, so a refactor or a measurement moving outside a proved band surfaces as red right here. <code>unknown</code> is the honest middle: nobody has re-verified since the last <code>.lean</code> edit, and the pipeline says so instead of guessing.</p>',
       formula: {
         display: 'build_status = clean iff "lake build" exit code == 0 AND no error lines',
         code: '# scripts/push-dashboard.sh\\n\\nif bash scripts/lake-build.sh 2>&1 | grep -qE "^error:|: error:"; then\\n  BUILD_STATUS="broken"\\nelse\\n  BUILD_STATUS="clean"\\nfi'
@@ -3901,8 +4134,8 @@ function showStatTip(which) {
       refs: [
         { label: 'scripts/lake-build.sh', fileHint: 'flock-protected wrapper' },
         { label: 'scripts/push-dashboard.sh', fileHint: 'sets BUILD_STATUS' },
-        { label: 'docs/ARCHITECTURE.md', fileHint: 'sect; Build Pipeline' },
-        { label: 'CLAUDE.md', fileHint: 'sect; Parallel Session Scaling' }
+        { label: 'docs/ARCHITECTURE.md', fileHint: '&sect; Build Order (parallel tracks)' },
+        { label: 'PROTOCOLS.md', fileHint: '&sect; Parallel Session Scaling &mdash; flock-guarded builds' }
       ]
     });
   } else if (which === 'derived') {
@@ -3915,9 +4148,13 @@ function showStatTip(which) {
       return;
     }
     var dvItems = dvb.items || [];
+    var dvbDenom = (intelData && intelData.experiment_benchmark && intelData.experiment_benchmark.stats && intelData.experiment_benchmark.stats.total_experiments) || 0;
     var dvRows = dvItems.map(function(it, i) {
       return { tag: '#' + (i + 1), tagColor: 'var(--green)', primary: '<code>' + esc(it.thm || '?') + '</code>', secondary: esc(it.file || '') };
     });
+    if ((dvb.count || 0) > dvItems.length && dvItems.length > 0) {
+      dvRows.push({ tag: '+' + ((dvb.count || 0) - dvItems.length), tagColor: 'var(--text3)', primary: 'List truncated at the sync cap of ' + dvItems.length + ' rows &mdash; the headline count above is the full number, recomputed from source on every push.', secondary: 'scripts/push-dashboard.sh ships the first ' + dvItems.length + ' items' });
+    }
     renderMetricReport('derived-modal', {
       accentColor: 'var(--green)',
       header: {
@@ -3925,13 +4162,21 @@ function showStatTip(which) {
         valueHtml: '<span style="color:var(--green)">⊢ ' + (dvb.count || 0) + '</span>',
         subtitle: 'Validation bounds upgraded from an asserted literal to a first-principles theorem.'
       },
-      hook: 'Every node in <code>PhysProof/Validation/</code> proves the same shape: a measured value sits inside a theoretical bound. Usually that bound is a <em>hand-typed literal</em>. This counts the nodes where the bound is instead a <strong>theorem</strong> — derived from a Lagrangian, an operator algebra, or a closed form — wired to the node by a <code>*_matches_derived</code> cross-reference. A <a href="/glossary#witness-depth" target="_blank">witness-depth</a> upgrade: the bound is earned, not asserted.',
+      hook: 'A speed limit you looked up on a sign, versus one you re-derived from the physics of the road. Every node in <code>PhysProof/Validation/</code> shows a measured value sitting inside a theoretical bound &mdash; usually a <em>hand-typed number</em> quoted from the literature. For <strong>' + (dvb.count || 0) + '</strong> of them the bound is instead a proved <strong>theorem</strong>, a <a href="/glossary#witness-depth" target="_blank">witness-depth</a> upgrade: the bound is earned, not asserted. Where the analogy leaks: the re-derivation happens inside Lean from formal theory, not by re-running the experiment.',
+      mission: {
+        chips: [
+          { label: 'Validation-as-proof', color: 'var(--cyan)' },
+          { label: 'Honest count', color: 'var(--red)' }
+        ],
+        note: 'Core progress metric of the validation-derivation campaign: quoted bounds upgraded to first-principles theorems, pass by pass.'
+      },
       glance: [
         { valueHtml: '⊢ ' + (dvb.count || 0), label: 'Derived', sub: 'node-bounds', color: 'var(--green)' },
         { valueHtml: 'live', label: 'Source', sub: 'grepped from source', color: 'var(--text2)' }
       ],
       definition: '<p>A <strong>derived node-bound</strong> is a validation node whose <code>theoreticalBound</code> is a proved quantity rather than a hand-entered number. The marker is a <code>*_matches_derived</code> theorem proving <em>(derived closed form &isin; band) &and; (measured value &isin; band)</em>, mirroring <code>bcs_gap_ratio_matches_derived</code>. The count is computed live from source by <code>push-dashboard.sh</code> — never hand-entered — and ticks up each derivation pass.</p>',
       significance: '<p>This is <code>docs/VALIDATION-AS-PROOF.md</code> made measurable: every bound that becomes a theorem tightens the link from the formal apex to the measured world. The campaign is a standing directive (<code>DIRECTIVES.md</code>, s676) running until all reachable S/M/L-tier bounds are derived; the genuinely-open set (Standard-Model free parameters, the mass gap) stays honest sorrys and is never counted here.</p>'
+        + '<p><strong>Direction.</strong> Up is the good direction: the count' + (dvbDenom > 0 ? ', set against the <strong>' + dvbDenom + '</strong>-experiment validation benchmark,' : '') + ' rises only when a pass lands a genuine derivation &mdash; never by widening a band, which the bound-tightening guard forbids. A flat count between passes is normal. A shrinking count would mean a derivation was retracted, and the commit that did it is worth reading.</p>'
         + '<p><strong>Scope (honest).</strong> This counts <em>measured-value-inside-a-derived-band</em> matches only. The campaign also produced genuine witness-depth derivations in <em>other</em> idioms that are deliberately <strong>not</strong> counted, to keep the number precise: exact-equality value &harr; closed-form (Myrheim-Meyer dimension ratios, Holevo log&#8322;d), derived ceilings the measurement respects (Tsirelson 2&radic;2), and structural / no-measurement derivations (no-cloning, su(3) dim = 8). Counting those as band-matches would be the metric-gaming this campaign exists to prevent &mdash; so the chip undercounts the campaign rather than overstate it.</p>',
       formula: {
         display: 'derived = #{ theorem N_matches_derived : (derived ∈ band) ∧ (measured ∈ band) }',
@@ -4020,7 +4265,7 @@ function showStatTip(which) {
         color: 'var(--cyan)'
       });
     }
-    // ── The Trust Bar: the headline 811 decomposed by done-kind; the hatched
+    // ── The Trust Bar: the live headline done decomposed by done-kind; the hatched
     //    area inside each block is the trust the weighting discounts away. ──
     var defHtml = '';
     var trustBarSvg = pkTrustBar(twData, 26, 'm');
@@ -4044,7 +4289,10 @@ function showStatTip(which) {
       { key: 'axiom_discharged', label: 'Axiom-discharged', color: 'var(--purple)', desc: 'Proof body is a single invocation of a project axiom (the axiom IS the conclusion). Weighted by the axiom&apos;s epistemic level &mdash; Mathlib-debt counts more than frontier conjecture. Detector: <code>detect-axiom-discharge.py</code>.', extra: pkAxiomLevelBar(twData) },
       { key: 'vacuous', label: 'Vacuous', color: 'var(--red)', desc: 'Discharged by <code>exfalso</code> from an unsatisfiable hypothesis, or the conclusion is literally <code>True</code> / <code>&exist; x, True</code>. Weight 0.00. Detectors: <code>detect-exfalso-vacuous.py</code> + <code>detect-vacuous.py</code>.' }
     ];
-    defHtml += '<p>Lean&apos;s kernel checks proof terms; it cannot tell you which proofs do real <em>mathematical</em> work. The honest-count framework (session 247) names four ways a theorem can be marked &ldquo;proved&rdquo; without one. Each is detected and aggregated into <code>.proof-kind-summary.json</code>; the four below sum to the <strong>' + pkHead + '</strong> headline done.</p>';
+    var pkSum = pkGen + pkSpec + pkAxd + pkVac;
+    defHtml += '<p>Lean&apos;s kernel checks proof terms; it cannot tell you which proofs do real <em>mathematical</em> work. The honest-count framework (session 247) names four ways a theorem can be marked &ldquo;proved&rdquo; without one. Each is detected and aggregated into <code>.proof-kind-summary.json</code>; the four kinds below classify the <strong>' + pkHead + '</strong> headline done'
+      + (pkSum === pkHead ? ' and sum to it exactly.</p>'
+        : ' (the bucket census counts <strong>' + pkSum + '</strong> &mdash; the two ledgers recount on different triggers and can drift by a declaration between close-outs; the drift is shown, not smoothed).</p>');
     defHtml += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:10px">';
     pkCats.forEach(function(c) {
       var cnt = pkCounts[c.key] || 0;
@@ -4081,6 +4329,15 @@ function showStatTip(which) {
     defHtml += '</div>';
     defHtml += '<div style="font-size:9.5px;color:var(--text3);margin-top:5px;line-height:1.5">A done-kind asks <em>what kind of proof is this?</em>; lifecycle asks <em>where in the work is it?</em> &mdash; orthogonal questions, kept on separate axes so a clean headline is not mistaken for finished work.</div>';
     defHtml += '</div>';
+    // ── Provenance recount: why the headline is smaller than the historical done
+    //    count. counts.stale ships in proof_kind; the census rides sorry_db.stats. ──
+    var pkSdbStats = (typeof appData !== 'undefined' && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.stats) || {};
+    var pkHist813 = pkSdbStats.done_historical;
+    var pkCensus = pkSdbStats.provenance_census;
+    var pkStaleN = pkCounts.stale || 0;
+    if (pkHist813 && pkCensus && pkHist813 > pkHead) {
+      defHtml += '<p style="margin-top:11px"><strong>Why the headline is ' + pkHead + ' and not ' + pkHist813 + '.</strong> A provenance recount (introduced 2026-06-16, re-run at close-out) checks every historical &ldquo;done&rdquo; entry against the current tree: <strong>' + (pkCensus.vanished || 0) + '</strong> declarations had vanished, <strong>' + (pkCensus.missing || 0) + '</strong> lived in files that no longer exist, and <strong>' + (pkCensus.axiomatized || 0) + '</strong> had since become axioms. Those ' + (pkStaleN || (pkHist813 - pkHead)) + ' stale entries are excluded from the headline rather than quietly kept. Cutting our own headline by ' + (pkHist813 - pkHead) + ' when nobody asked is the framework doing its job.</p>';
+    }
     // ── Formula: trust-weight schedule ──
     var pkFormula = null;
     if (twData && typeof twData.trust_weighted_done === 'number') {
@@ -4121,7 +4378,8 @@ function showStatTip(which) {
       };
     }
     // ── Significance: witness depth + self-test status ──
-    var sigHtml = '<p><strong>Witness depth (5th dimension).</strong> The four detectors above are <em>structural</em> &mdash; they look at the proof term. <a href="/glossary#witness-depth" target="_blank">Witness depth</a> is <em>semantic</em>: a theorem can be proved at a <em>stub</em> witness level (empty population, trivial alphabet) and unproved at the <em>intended</em> witness level (real population, rich alphabet). The session-247 <code>*_unconditional</code> companion convention is the project&apos;s mechanism for tracking this gap. Each conditional-form capstone is paired with an honest <code>sorry</code> stating the same conclusion without the smuggled hypotheses.</p>';
+    var sigHtml = '<p><strong>Which direction is good?</strong> Genuine share rising &mdash; and specified or axiom-discharged entries converting to genuine as their axioms retire &mdash; is progress. A rising raw total with a flat genuine count is the warning this modal exists to catch: volume dressed as knowledge. And a headline that <em>falls</em> on a provenance recount (see above) is the framework working, not regress.</p>';
+    sigHtml += '<p style="margin-top:8px"><strong>Witness depth (5th dimension).</strong> The four detectors above are <em>structural</em> &mdash; they look at the proof term. <a href="/glossary#witness-depth" target="_blank">Witness depth</a> is <em>semantic</em>: a theorem can be proved at a <em>stub</em> witness level (empty population, trivial alphabet) and unproved at the <em>intended</em> witness level (real population, rich alphabet). The session-247 <code>*_unconditional</code> companion convention is the project&apos;s mechanism for tracking this gap. Each conditional-form capstone is paired with an honest <code>sorry</code> stating the same conclusion without the smuggled hypotheses.</p>';
     if (wdData && wdData.pairs && wdData.pairs.length > 0) {
       var byCls2 = (wdData.stats || {}).by_classification || {};
       var wdOrphans = wdData.orphan_specified || [];
@@ -4203,14 +4461,20 @@ function showStatTip(which) {
         title: 'Honest Proof Count',
         valueHtml: pkValueHtml,
         subtitle: 'Four done-kinds classifying every <code>done</code> declaration, each weighted by the epistemic strength of what it leans on &mdash; the trust-weighted number is the honest headline, not the raw count.',
-        updatedLabel: pkData.generated ? esc(pkData.generated.replace('T', ' ').slice(0, 16)) + ' UTC' : ''
+        updatedLabel: pkData.generated ? esc(pkData.generated.replace('T', ' ').slice(0, 16)) + ' UTC'
+          : ((pkHistory.length && pkHistory[pkHistory.length - 1].date) ? esc(String(pkHistory[pkHistory.length - 1].date).replace('T', ' ').slice(0, 16)) + ' UTC' : '')
       },
-      hook: '<strong>Not every theorem marked &ldquo;proved&rdquo; is a real proof.</strong> '
-        + 'Some are <em>assumptions dressed up as conclusions</em>; some are <em>contradictions from a false premise</em>; some are <em>one-line invocations of an axiom</em>. '
-        + 'This pill splits our <strong>' + pkHead + '-headline-done</strong> into the four honest kinds, then weights each by the epistemic strength of what it leans on. '
-        + 'The framework is documented in '
-        + '<a href="/glossary#honest-count" target="_blank">honest-count</a> and the '
-        + '<a href="/glossary#proof-kind" target="_blank">four proof kinds</a>.',
+      hook: '<strong>Not every theorem marked &ldquo;proved&rdquo; carries the same weight.</strong> '
+        + 'Think receipts versus promises: a <em>genuine</em> proof is a paid receipt, while a theorem that assumed its own conclusion, leaned on an unproved axiom, or proved nothing at all is a promissory note &mdash; the <a href="/glossary#honest-count" target="_blank">honest count</a> discounts each note by what it still owes. '
+        + 'Of <strong>' + pkHead + '</strong> done, <strong>' + pkGen + '</strong> are receipts; the discounting yields the trust-weighted headline above. '
+        + 'Where the analogy leaks: the sorting is automated pattern-detection, not an omniscient auditor &mdash; a proof can pass all four checks yet stand on a stub witness (<a href="/glossary#witness-depth" target="_blank">witness depth</a>, below).',
+      mission: {
+        chips: [
+          { label: 'Honest count', color: 'var(--red)' },
+          { label: 'AWARENESS', color: 'var(--green)' }
+        ],
+        note: 'The honest count is the credibility layer under all five pillars &mdash; and condition A3 of the AWARENESS capstone is this same pipeline keeping honest books about itself.'
+      },
       glance: pkGlance,
       definition: defHtml,
       formula: pkFormula,
@@ -4229,7 +4493,7 @@ function showStatTip(which) {
         { label: 'scripts/detect-witness-depth.py', fileHint: 'companion ladder' },
         { label: 'scripts/test-honesty-detectors.py', fileHint: 'self-test corpus' },
         { label: 'docs/WITNESS-DEPTH.md', fileHint: 'fifth honest-count dimension' },
-        { label: 'CLAUDE.md', fileHint: 'sect; Honest-Count Framework' }
+        { label: 'PROTOCOLS.md', fileHint: 'sect; Honest-Count Framework' }
       ]
     });
     // Reveal: count the headline down from raw to trust-weighted; init what-if.
@@ -4292,8 +4556,8 @@ function showStatTip(which) {
       { name: 'Attempts logged', val: efThr.attempts || 5, why: 'Defeats first-strategy anchoring.' },
       { name: 'Distinct strategy families', val: efThr.distinct_families || 3, why: 'Five tweaks of the same tactic do not count.' },
       { name: '<code>#check</code> / <code>example</code> probes', val: efThr.probes || 3, why: 'Verifies the statement is even instantiable.' },
-      { name: 'Mathlib searches', val: efThr.mathlib_searches || 1, why: '12% of statements turn out to be Mathlib-blocked, not unprovable.' },
-      { name: 'Counterexample attempts', val: efThr.counterexample_attempts || 1, why: 'Catches false statements before sinking time into impossible proofs.' },
+      { name: 'Mathlib searches', val: efThr.mathlib_searches || 1, why: 'The lemma may already exist; look before declaring anything hard.' },
+      { name: 'Counterexample attempts', val: efThr.counterexample_attempts || 1, why: 'Sessions 148&ndash;153 found 12% of statements false or circular; check before sinking time in.' },
       { name: 'Written post-mortem', val: '&#x2713;', why: 'A named referent for what would unblock; never &ldquo;just hard.&rdquo;' }
     ];
     thrRows.forEach(function(t) {
@@ -4304,7 +4568,8 @@ function showStatTip(which) {
         + '</tr>';
     });
     efDefHtml += '</table>';
-    efDefHtml += '<p>The strategy ladder is <code>mathlib-lookup</code> &rarr; <code>direct</code> &rarr; <code>decomposition</code> &rarr; <code>alt</code> &rarr; <code>parallel</code> (<code>make prove TARGET=&hellip;</code>, three agents) &rarr; <code>verification</code> (statement-validation re-run). Sessions consistently mis-rate difficulty; <code>calibrate-difficulty.py</code> is the corrective.</p>';
+    var efLadder = (efData.ladder && efData.ladder.length) ? efData.ladder : ['mathlib-lookup', 'direct', 'decomposition', 'alt', 'parallel', 'brute', 'axle', 'verification'];
+    efDefHtml += '<p>The strategy ladder is <code>' + efLadder.join('</code> &rarr; <code>') + '</code> &mdash; ordered from cheapest (someone already proved it) to most drastic (re-verify that the statement is even true). Each rung is a distinct strategy <em>family</em>: five tweaks of one tactic climb nothing. Sessions consistently mis-rate difficulty; <code>calibrate-difficulty.py</code> is the corrective.</p>';
     var efFormula = {
       display: 'verdict = GREEN  iff (attempts &ge; ' + (efThr.attempts || 5)
         + ') &and; (families &ge; ' + (efThr.distinct_families || 3)
@@ -4319,14 +4584,18 @@ function showStatTip(which) {
     };
     var efSigHtml = '<p><strong>RED is not a deadline; it is the ground truth that Claude has not actually tried.</strong> The vocabulary ban (<code>docs/EFFORT-PROTOCOL.md</code>) forbids saying &ldquo;Mathlib-blocked,&rdquo; &ldquo;Stuck,&rdquo; &ldquo;Too hard&rdquo; without a <em>named</em> referent &mdash; a specific Lean error, a specific missing lemma, a specific counterexample candidate. Generic phrases get rejected at audit time.</p>';
     efSigHtml += '<p>Token quota: TRIVIAL 10&ndash;30k &middot; EASY 50&ndash;100k &middot; MEDIUM 100&ndash;300k &middot; HARD 300k&ndash;1M &middot; CLAY multi-session. Under expected spend and thinking of bailing &rarr; keep going. Pivot fast between strategies; persist long on the target.</p>';
+    efSigHtml += '<p>Why it matters: every hard theorem on the Yang&ndash;Mills, GUP, and Riemann roads passes through this gate, and the honest count upstream is only credible if &ldquo;open&rdquo; means genuinely attacked. Good direction: <span style="color:var(--red)">RED</span> rows turning <span style="color:var(--green)">GREEN</span> through logged attempts &mdash; a closed proof and an honest post-mortem both count as clearing the bar. The pattern this stat exists to catch is quick surrender relabeled as &ldquo;blocked.&rdquo;</p>';
     if (efZero > 0) {
       efSigHtml += '<p style="color:var(--amber)"><strong>' + efZero + ' open sorrys have zero attempts logged.</strong> These are pure under-investment &mdash; the lowest-cost lift. Each one needs at minimum one Mathlib lookup and one direct attempt before any classification claim is honest.</p>';
     }
-    var underRows = efRows.filter(function(r) { return r.verdict !== 'GREEN'; }).slice(0, 25);
+    // Only scored targets belong here: verdict N/A rows are permanent-by-design
+    // admissions (the sorry IS the content), not under-investment.
+    var efScoredRows = efRows.filter(function(r) { return r.verdict === 'RED' || r.verdict === 'YELLOW'; });
+    var underRows = efScoredRows.slice(0, 25);
     var efDrilldown = null;
     if (underRows.length > 0) {
       efDrilldown = {
-        title: 'Under-invested targets &middot; top ' + underRows.length + (efRows.length > underRows.length ? ' of ' + efRows.length : ''),
+        title: 'Under-invested targets &middot; top ' + underRows.length + (efScoredRows.length > underRows.length ? ' of ' + efScoredRows.length : ''),
         rows: underRows.map(function(r) {
           var rc = r.verdict === 'RED' ? 'var(--red)' : 'var(--amber)';
           var bareName = (r.name || '').replace(/^(theorem|def|instance|lemma|abbrev|structure) /, '');
@@ -4359,11 +4628,14 @@ function showStatTip(which) {
         subtitle: 'Investment audit across <strong>' + efTotal + '</strong> open sorrys. RED = thresholds unmet; bail forbidden until they are.',
         updatedLabel: efData.generated_at ? esc(efData.generated_at.replace('T', ' ').slice(0, 16)) + ' UTC' : ''
       },
-      hook: '<strong>Claude is biased toward giving up on hard proofs too early.</strong> '
-        + 'This pill is the guardrail. <span style="color:var(--red)">RED</span> = thresholds unmet &mdash; <em>keep trying</em>, regardless of how blocked it feels. '
-        + '<span style="color:var(--amber)">YELLOW</span> = most thresholds met; bail discouraged. '
-        + '<span style="color:var(--green)">GREEN</span> = all met + post-mortem; bail authorized with a clear conscience. '
+      hook: '<strong>Claude is biased toward giving up on hard proofs too early</strong> &mdash; a self-reported failure mode (session 247), so the project made quitting expensive. '
+        + 'Before any open theorem may be called stuck it must survive <strong>&ge; ' + (efThr.attempts || 5) + ' real attempts</strong> from <strong>&ge; ' + (efThr.distinct_families || 3) + ' genuinely different strategy families</strong>, with <strong>&ge; ' + (efThr.probes || 3) + ' probes</strong> that the statement is even provable &mdash; and bailing still costs a written post-mortem naming what would unblock it. '
+        + '<span style="color:var(--red)">RED</span> = bar not met, keep trying; <span style="color:var(--amber)">YELLOW</span> = close, bail discouraged; <span style="color:var(--green)">GREEN</span> = bar cleared, bail authorized with a clear conscience. '
         + 'See <a href="/glossary#effort-protocol" target="_blank">effort-protocol</a>.',
+      mission: {
+        chips: [{ label: 'Honest count', color: 'var(--red)' }],
+        note: 'The honest count is only as trustworthy as the word &ldquo;stuck&rdquo; &mdash; this audit is the price of using it.'
+      },
       glance: efGlance,
       definition: efDefHtml,
       formula: efFormula,
@@ -4407,18 +4679,19 @@ function showStatTip(which) {
     emHtml += '<h2 style="color:var(--cyan);margin:0 0 4px">EMISSION ANALYTICS</h2>';
     emHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:12px">Cross-session proof + signal trends across the activity-log corpus. Source: <code>.emission-analytics.json</code> refreshed by <code>scripts/emission-analytics.py</code>.</div>';
     emHtml += '<div class="mreport-hook" style="margin:2px 0 14px">'
-      + 'A <strong>health dashboard for the work itself</strong>, not the library. '
-      + 'The activity log records every event an agent emits during a session (proofs, strategies, discoveries, stucks, pivots). This modal mines that log for trends. '
-      + '<strong>Proofs / session</strong> &uarr; = we&apos;re getting faster. '
-      + '<strong>Stuck &rarr; proved</strong> &uarr; = we&apos;re getting through hard targets. '
-      + '<strong>Signal</strong> (manual events / total) &uarr; = humans and agents are narrating their thinking, not just rubber-stamping. '
+      + 'A <strong>health dashboard for the work itself</strong>, not the library &mdash; the engine reading its own gauges. The leak in that picture: this is log analysis, not learning in any strong sense; the gauges only matter if a session actually steers by them. '
+      + 'The activity log records every event an agent emits during a session (proofs, strategies, discoveries, stucks, pivots); this modal mines that log for trends. '
+      + '<strong>Proofs / session</strong> &uarr; = getting faster. '
+      + '<strong>Stuck &rarr; proved</strong> &uarr; = getting through hard targets. '
+      + '<strong>Signal</strong> (manual events / total) &uarr; = humans and agents narrating their thinking, not just rubber-stamping. '
       + 'A <strong>declining</strong> compliance trend is an early warning that the project is drifting into checkmark-factory mode.'
       + '</div>';
+    emHtml += '<div class="mreport-mission"><span class="mreport-mission-label">campaign</span><span class="mreport-mission-chip" style="border-color:var(--purple);color:var(--purple)">Self-measurement</span><span class="mreport-mission-note">The project studying its own telemetry with the same discipline it applies to physics data &mdash; an A1-flavored loop: the system processing its own outputs.</span></div>';
     // Top-row summary cards
     emHtml += '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px">';
     var emCards = [
       { label: 'Sessions', val: emTrends.sessions_analyzed || 0, color: 'var(--cyan)', sub: 'in log corpus' },
-      { label: 'Proofs', val: emTrends.total_proved || 0, color: 'var(--green)', sub: 'avg ' + (emTrends.avg_proved_per_session || 0) + '/session' },
+      { label: 'Proved events', val: emTrends.total_proved || 0, color: 'var(--green)', sub: 'incl. re-proves; avg ' + (emTrends.avg_proved_per_session || 0) + '/session' },
       { label: 'Stuck→Proved', val: Math.round(100 * (emTrends.stuck_to_proved_rate || 0)) + '%', color: 'var(--amber)', sub: 'conversion rate' },
       { label: 'Signal', val: Math.round(100 * (emTrends.latest_signal_avg || 0)) + '%', color: 'var(--purple)', sub: 'manual / total' }
     ];
@@ -4430,6 +4703,7 @@ function showStatTip(which) {
       emHtml += '</div>';
     });
     emHtml += '</div>';
+    emHtml += '<div style="font-size:10px;color:var(--text3);margin:-8px 0 14px">Proved events count log emissions, re-proves included &mdash; a looser series than the provenance-verified done count on the proof-kind pill. Never quote the two interchangeably.</div>';
     // Rolling proved trend sparkline
     var emTrend = emTrends.proved_trend || [];
     if (emTrend.length > 1) {
@@ -6369,7 +6643,7 @@ function renderStats() {
   //    done-kind, hatched where discounted), not a flat green fill. Falls back to
   //    the raw display when trust data hasn't loaded yet.
   var twHdr = intelData && intelData.trust_weighted;
-  html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;proof-kind&quot;)" title="Click for the honest genuine/specified/axiom-discharged/vacuous breakdown + trust weighting" style="gap:3px;cursor:pointer">';
+  html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;proof-kind&quot;)" title="Finished proofs, honestly discounted: raw done &rarr; trust-weighted &mdash; a proof counts for less when it leans on unproved assumptions. Click for the four-kind breakdown, weights, and trend." style="gap:3px;cursor:pointer">';
   if (twHdr && typeof twHdr.trust_weighted_done === 'number') {
     var twHdrRatio = twHdr.trust_ratio || 0;
     var twHdrPct = (twHdrRatio * 100).toFixed(0);
@@ -6412,12 +6686,12 @@ function renderStats() {
     twColor = stuckCount > 0 ? 'var(--red)' : 'var(--amber)';
   }
   html += sep;
-  html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;unblocked&apos;)" title="The Work — every open target (attackable / total). Click for the funnel: queue, effort protocol, permanent gaps, trend." style="cursor:pointer">'
+  html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;unblocked&apos;)" title="The Work — open proof targets, shown as attackable-now / total open; permanent-by-design admissions sit in a separate drawer. Click for the funnel: queue, effort protocol, permanent gaps, trend." style="cursor:pointer">'
     + '<div class="pp-stat-value" style="color:' + twColor + '">' + twAtk + '<span style="color:var(--text3);font-size:13px">/</span>' + twTotal + '</div>'
     + '<div class="pp-stat-label">the work</div>'
     + '</div>';
-  if (blockedCount > 0) { html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;blocked&apos;)" title="Sorrys waiting on upstream — click for cascade ROI" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--gray)">' + blockedCount + '</div><div class="pp-stat-label">blocked</div></div>'; }
-  if (inProgressCount > 0) { html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;in-progress&apos;)" title="Active proof attempts — click for targets" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--blue)">' + inProgressCount + '</div><div class="pp-stat-label">in progress</div></div>'; }
+  if (blockedCount > 0) { html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;blocked&apos;)" title="Open sorrys blocked by an unproved dependency inside this repo — click to see which upstream proofs unlock the most" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--gray)">' + blockedCount + '</div><div class="pp-stat-label">blocked</div></div>'; }
+  if (inProgressCount > 0) { html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;in-progress&apos;)" title="Open sorrys an agent is attempting right now — click for the live target list" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--blue)">' + inProgressCount + '</div><div class="pp-stat-label">in progress</div></div>'; }
 
   // 2b. Live validation pass count
   var valPassCount = 0, valTotalCount = 0;
@@ -6437,16 +6711,22 @@ function renderStats() {
       });
     });
   }
-  // PILLARS — the 5-pillar campaign spine (s581). SHAPED means the scaffold/DAG is
+  // PILLARS — the pillar-campaign spine (s581). Counts every tracked entry in
+  // .pillar-progress.json (the five STRATEGY.md pillars plus any companion
+  // tracks), so the pill and the modal agree. SHAPED means the scaffold/DAG is
   // complete, NOT that the target is proven; the modal hammers that distinction.
   var pillarsObj = (intelData && intelData.pillars && intelData.pillars.pillars) || null;
   if (pillarsObj) {
     var _pkeys = Object.keys(pillarsObj);
-    var _shaped = 0;
-    _pkeys.forEach(function(k) { if (pillarsObj[k] && pillarsObj[k].verdict === 'SHAPED') _shaped++; });
+    var _shaped = 0, _pcomp = 0;
+    _pkeys.forEach(function(k) {
+      if (pillarsObj[k] && pillarsObj[k].verdict === 'SHAPED') _shaped++;
+      if (pillarsObj[k] && ((pillarsObj[k].name || '').indexOf('Companion') === 0)) _pcomp++;
+    });
     var _pcol = (_pkeys.length && _shaped === _pkeys.length) ? 'var(--green)' : 'var(--amber)';
+    var _ptitle = 'Pillar campaign: ' + (_pkeys.length - _pcomp) + ' pillars' + (_pcomp > 0 ? ' + ' + _pcomp + ' companion track' + (_pcomp > 1 ? 's' : '') : '') + ' — how many have a complete proof scaffold (shaped ≠ proven). Click for per-target status.';
     html += sep;
-    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;pillars&apos;)" title="The 5-pillar campaign — scaffold progress toward the hardest targets (shaped ≠ proven). Click for per-pillar status." style="cursor:pointer">'
+    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;pillars&apos;)" title="' + _ptitle + '" style="cursor:pointer">'
       + '<div class="pp-stat-value" style="color:' + _pcol + '">' + _shaped + '<span style="color:var(--text3);font-size:13px">/</span>' + _pkeys.length + '</div>'
       + '<div class="pp-stat-label">pillars <span style="font-size:8px;opacity:0.7">shaped</span></div>'
       + '</div>';
@@ -6471,7 +6751,7 @@ function renderStats() {
     if (hasExp && hasBounds) vPillVal += '<span style="color:var(--text3);font-size:12px;margin:0 3px">·</span>';
     if (hasBounds) vPillVal += '<span style="color:' + valColor + '">' + valPassCount + '/' + valTotalCount + '</span>';
     html += sep;
-    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;validation&apos;)" title="Empirical — ' + ttl.join(' · ') + '. Click for the full breakdown, linked to source + papers." style="cursor:pointer">'
+    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;validation&apos;)" title="Empirical validation — ' + ttl.join(' · ') + '. These are Lean theorems, not tests; click for the audit, linked to source + papers." style="cursor:pointer">'
       + '<div class="pp-stat-value">' + vPillVal + '</div>'
       + '<div class="pp-stat-label">empirical</div>'
       + '</div>';
@@ -6485,7 +6765,7 @@ function renderStats() {
   var derivedB = (db && db.derived_bounds) || null;
   if (derivedB && derivedB.count > 0) {
     html += sep;
-    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;derived&apos;)" title="Derived node-bounds — validation bounds upgraded from an asserted literal to a first-principles theorem (the witness-depth derivation campaign). Click for the list." style="cursor:pointer">'
+    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;derived&apos;)" title="Derived node-bounds: validation bounds re-derived in Lean from first principles instead of quoted from a paper &mdash; the derivation campaign progress metric. Click for the theorem list." style="cursor:pointer">'
       + '<div class="pp-stat-value" style="color:var(--green)">⊢ ' + derivedB.count + '</div>'
       + '<div class="pp-stat-label">derived</div>'
       + '</div>';
@@ -6496,7 +6776,7 @@ function renderStats() {
   var axCount = (axStrat && axStrat.axioms) ? axStrat.axioms.length : null;
   if (axCount !== null) {
     html += sep;
-    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;axioms&quot;)" title="Axiom ledger: trust strata + cascade counts. Click for full breakdown."><div class="pp-stat-value" style="color:var(--coral)">' + axCount + '</div><div class="pp-stat-label">axioms</div></div>';
+    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;axioms&quot;)" title="Named axioms the library assumes, each stamped with a trust level from Mathlib Debt to Placeholder. Click for the full ledger &mdash; every entry, its file, and its reason."><div class="pp-stat-value" style="color:var(--coral)">' + axCount + '</div><div class="pp-stat-label">axioms</div></div>';
   }
 
   // Emission analytics data (session 269) — merged into the sessions pill below instead of
@@ -6513,34 +6793,34 @@ function renderStats() {
   var extraHtml = '<div class="pp-stats-extra">';
 
   // 3. Self-referential physics metrics — PHYSICS group (s581).
-  extraHtml += '<span class="pp-stat-grouplabel" title="The project measures the same physics it formalizes, on its own proof-dependency graph">physics</span>';
+  extraHtml += '<span class="pp-stat-grouplabel" title="The project runs its own physics on itself: spectral gap, entropy, energy and redundancy, measured on the proof-dependency graph. All metaphor except energy &mdash; those joules are real. Click any pill for the full report.">physics</span>';
   var um = appData && appData.universeMetrics;
   if (um && um.spectral) {
     var sp = um.spectral;
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;spectral&quot;)" title="Spectral gap of the proof graph Laplacian"><div class="pp-stat-value" style="color:var(--cyan)">\u03BB\u2082=' + sp.spectral_gap + '</div><div class="pp-stat-label">spectral gap</div></div>';
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;entropy&quot;)" title="Von Neumann entropy of graph Laplacian"><div class="pp-stat-value" style="color:var(--purple)">' + sp.von_neumann_entropy + '</div><div class="pp-stat-label">S<sub>vN</sub> bits</div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;spectral&quot;)" title="&lambda;&#8322; of the proof-dependency graph Laplacian &mdash; how tightly the library holds together; the same gap concept the Yang&ndash;Mills pillar is trying to prove. Click for the full report."><div class="pp-stat-value" style="color:var(--cyan)">\u03BB\u2082=' + sp.spectral_gap + '</div><div class="pp-stat-label">spectral gap</div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;entropy&quot;)" title="Von Neumann entropy of the proof dependency graph, in bits: how evenly the library spreads its structural load. Click for the full report and the DensityOperator.lean self-measurement story."><div class="pp-stat-value" style="color:var(--purple)">' + sp.von_neumann_entropy + '</div><div class="pp-stat-label">S<sub>vN</sub> bits</div></div>';
   }
   if (um && um.energy) {
     var en = um.energy;
     var epj = en.est_joules_per_proof;
     var epStr = epj > 1000 ? Math.round(epj / 1000) + ' kJ' : epj + ' J';
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;energy&quot;)" title="Landauer energy per proof"><div class="pp-stat-value" style="color:var(--purple)">' + epStr + '</div><div class="pp-stat-label">energy / proof</div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;energy&quot;)" title="Estimated electrical energy per proved sorry; clicking shows how far above the Landauer thermodynamic floor the project runs"><div class="pp-stat-value" style="color:var(--purple)">' + epStr + '</div><div class="pp-stat-label">energy / proof</div></div>';
   }
   if (um && um.darwinism) {
     var dw = um.darwinism;
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;darwinism&quot;)" title="Quantum Darwinism: classical vs quantum nodes"><div class="pp-stat-value" style="color:var(--green)">' + dw.classical_count + '/' + (dw.classical_count + dw.decoherent_count + dw.quantum_count) + '</div><div class="pp-stat-label">classical</div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;darwinism&quot;)" title="Proof-graph nodes with 5+ downstream dependents (classical in the quantum-Darwinism analogy) out of all nodes. Click for the redundancy census and the most depended-on hubs."><div class="pp-stat-value" style="color:var(--green)">' + dw.classical_count + '/' + (dw.classical_count + dw.decoherent_count + dw.quantum_count) + '</div><div class="pp-stat-label">classical</div></div>';
   }
   if (um && um.kolmogorov && um.kolmogorov.avg_density != null) {
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;kolmogorov&quot;)" title="Kolmogorov density: compressed bytes per declaration"><div class="pp-stat-value" style="color:var(--purple)">' + um.kolmogorov.avg_density + '<span style="font-size:10px;color:var(--text3)"> B</span></div><div class="pp-stat-label">K / decl</div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;kolmogorov&quot;)" title="Kolmogorov density: gzip-compressed bytes per Lean declaration, a computable stand-in for K. Click for compression stats and the densest modules."><div class="pp-stat-value" style="color:var(--purple)">' + um.kolmogorov.avg_density + '<span style="font-size:10px;color:var(--text3)"> B</span></div><div class="pp-stat-label">K / decl</div></div>';
   }
 
   // ── INTEGRITY group (s581): the checks that keep the other numbers honest ──
-  extraHtml += '<span class="pp-stat-grouplabel" title="The checks that keep the other numbers honest">integrity</span>';
+  extraHtml += '<span class="pp-stat-grouplabel" title="Self-policing: a self-test that audits the fraud detectors, the live compile status, and a freshness clock. These are the checks that keep every other number on this page honest.">integrity</span>';
   if (intelData && intelData.honesty_self_test && intelData.honesty_self_test.detectors_total) {
     var _hst = intelData.honesty_self_test;
     var _hcol = _hst.all_pass ? 'var(--green)' : 'var(--red)';
     var _hglyph = _hst.all_pass ? '✓' : '✗';
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;honesty&quot;)" title="Honesty self-test: fraud detectors tested against a planted-fraud corpus"><div class="pp-stat-value" style="color:' + _hcol + ';font-size:13px">' + (_hst.detectors_passed || 0) + '/' + _hst.detectors_total + ' ' + _hglyph + '</div><div class="pp-stat-label">honesty</div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;honesty&quot;)" title="Honesty self-test: ' + (_hst.detectors_passed || 0) + ' of ' + _hst.detectors_total + ' fraud detectors still catch every planted fraud in the test corpus. Click for the per-detector report."><div class="pp-stat-value" style="color:' + _hcol + ';font-size:13px">' + (_hst.detectors_passed || 0) + '/' + _hst.detectors_total + ' ' + _hglyph + '</div><div class="pp-stat-label">honesty</div></div>';
   }
   var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
   var activityTime = appData.lastActivity;
@@ -6552,20 +6832,20 @@ function renderStats() {
   if (buildStatus === 'clean' || buildStatus === 'broken') {
     var bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
     var bsGlyph = buildStatus === 'clean' ? '✓' : '✗';
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;build&apos;)" title="lake build status: ' + esc(buildStatus) + '" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px">build <span style="color:' + bsColor + ';font-weight:700">' + bsGlyph + '</span></div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;build&apos;)" title="Lean lake build verdict: ' + esc(buildStatus) + ' &mdash; did the whole library machine-check last time anyone looked? Click for the full build report." style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px">build <span style="color:' + bsColor + ';font-weight:700">' + bsGlyph + '</span></div></div>';
   }
   if (latestTime) {
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="Last dashboard sync / activity — click for freshness report" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px;color:var(--text2)">⧖ ' + relTime(latestTime) + '</div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="Freshness: newer of the last data push and the last live event &mdash; how old this header&apos;s numbers are. Stale means the site lags the working tree, not that work stopped. Click for the report." style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px;color:var(--text2)">⧖ ' + relTime(latestTime) + '</div></div>';
   }
 
   // ── NARRATIVE group (s581): the project's written + reflective record ──
-  extraHtml += '<span class="pp-stat-grouplabel" title="What the project reads, writes, and reflects on">narrative</span>';
+  extraHtml += '<span class="pp-stat-grouplabel" title="The written record: papers cited, hourly written reflections, self-graded plain-language explanations, and the session odometer. The project keeps its own lab notebook.">narrative</span>';
   if (intelData && intelData.literature && intelData.literature.total_distinct) {
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;literature&quot;)" title="Distinct sources cited across journal Literature sections"><div class="pp-stat-value" style="color:var(--cyan)">' + intelData.literature.total_distinct + '</div><div class="pp-stat-label">sources</div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;literature&quot;)" title="Distinct papers, textbooks, and references cited in session journals &mdash; click for the most-cited sources and how they are counted"><div class="pp-stat-value" style="color:var(--cyan)">' + intelData.literature.total_distinct + '</div><div class="pp-stat-label">sources</div></div>';
   }
   if (intelData && intelData.heartbeats_summary && intelData.heartbeats_summary.count) {
     var _hbs = intelData.heartbeats_summary;
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;heartbeats&quot;)" title="' + _hbs.count + ' hourly reflections, ' + (_hbs.svg_count || 0) + ' with original SVG art"><div class="pp-stat-value" style="color:var(--coral)">' + _hbs.count + '<span style="font-size:10px;color:var(--text3)"> ♥</span></div><div class="pp-stat-label">heartbeats</div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;heartbeats&quot;)" title="' + _hbs.count + ' hourly written reflections (' + (_hbs.svg_count || 0) + ' with original SVG art): the project&apos;s first-person lab notebook. Click for what a heartbeat is and how it serves AWARENESS condition A3."><div class="pp-stat-value" style="color:var(--coral)">' + _hbs.count + '<span style="font-size:10px;color:var(--text3)"> ♥</span></div><div class="pp-stat-label">heartbeats</div></div>';
   }
   // Plain-Language Gloss: mean analogy confidence across the glosses the dashboard
   // surfaces (node /- PLAIN -/ + generated narratives + heartbeats). The honesty
@@ -6591,14 +6871,14 @@ function renderStats() {
   if (_plgVals.length) {
     var _plgMean = Math.round(_plgVals.reduce(function(a, b) { return a + b; }, 0) / _plgVals.length);
     var _plgColor = _plgMean >= 90 ? 'var(--green)' : _plgMean >= 60 ? 'var(--cyan)' : _plgMean >= 30 ? 'var(--amber)' : 'var(--red)';
-    extraHtml += '<div class="pp-stat" title="Mean confidence across ' + _plgVals.length + ' plain-language glosses the dashboard surfaces (node cards + heartbeats): how faithfully the everyday-objects analogies preserve the real math/physics (90-100 faithful, 60-89 good, 30-59 lossy, 0-29 mnemonic). A low mean honestly means the ideas are hard to analogize, not that the work is weak."><div class="pp-stat-value" style="color:' + _plgColor + '">' + _plgMean + '<span style="font-size:10px;color:var(--text3)">/100</span></div><div class="pp-stat-label">plain-lang</div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;plain-lang&apos;)" style="cursor:pointer" title="Mean self-rated fidelity of ' + _plgVals.length + ' plain-language analogies across the dashboard (90-100 faithful, 60-89 good, 30-59 lossy, 0-29 mnemonic). A low mean means the ideas resist analogy, not weak work &mdash; click for the distribution."><div class="pp-stat-value" style="color:' + _plgColor + '">' + _plgMean + '<span style="font-size:10px;color:var(--text3)">/100</span></div><div class="pp-stat-label">plain-lang</div></div>';
   }
   // Sessions · velocity · trend — merged (s581): count + cumulative proofs/session +
   // recent direction from the honest-count history. Replaces the old standalone
   // "/ session" pill; the arrow honestly reads flat when sessions add no proofs.
   var _vel = (sessionCount > 0 && provenCount > 0) ? (provenCount / sessionCount).toFixed(1) : null;
   var _ptr = recentProofTrend();
-  extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;sessions-total&apos;)" title="' + sessionCount + ' sessions' + (_vel ? '; ' + _vel + ' proofs/session (cumulative)' : '') + (_ptr.arrow ? '; recent ' + _ptr.arrow + (_ptr.delta ? ' ' + (_ptr.delta > 0 ? '+' : '') + _ptr.delta + ' over ' + _ptr.window + ' sessions' : ' flat') : '') + (_emSess ? '; ' + _emSess + ' analyzed (' + _emTrend + ')' : '') + ' — click for the journal index" style="cursor:pointer">'
+  extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;sessions-total&apos;)" title="' + sessionCount + ' work sessions (make session to make end)' + (_vel ? '; ' + _vel + ' honest proofs/session; flat stretches = housekeeping, by design' : '') + (_ptr.arrow ? '; recent ' + _ptr.arrow + (_ptr.delta ? ' ' + (_ptr.delta > 0 ? '+' : '') + _ptr.delta + ' over ' + _ptr.window + ' sessions' : ' flat') : '') + (_emSess ? '; ' + _emSess + ' analyzed (' + _emTrend + ')' : '') + ' — click for the journal index" style="cursor:pointer">'
     + '<div class="pp-stat-value" style="color:var(--text2)">' + sessionCount
     + (_vel ? '<span style="color:var(--text3);font-size:12px;margin:0 3px">·</span><span style="color:var(--cyan);font-size:12px">' + _vel + '</span>' : '')
     + (_ptr.arrow ? '<span style="color:' + _ptr.color + ';font-size:12px;margin-left:1px">' + _ptr.arrow + '</span>' : '')
