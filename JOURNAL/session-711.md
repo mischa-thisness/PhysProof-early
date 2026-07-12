@@ -458,6 +458,15 @@ NUMERIC-INTERVAL + DOC-CONTRADICTION checks), `trust-factor.py`
 
 ## Part-2 carry-forward
 
+0. **Degenerate-witness mode-b triage (8 sites)** — the detector's first
+   live run found 8 done theorems closed via disclosed weak witnesses;
+   each needs `degenerate-by-design` acknowledgment or reopening before
+   the gate form (`make degenerate-witness-gate`) can wire into CI.
+   Sharpest: `yang_mills_continuum_limit_unconditional`
+   (ContinuumLimit.lean:322, s248) used the exact constant-witness escape
+   LatticeLimit.lean refuses — reopen-or-register candidate; also
+   `Wightman_to_OS` (trivialOSTheory stub, disclosed) and
+   prop-2026-06-12-001's 4 named companions overlap this set.
 1. prop-2026-07-11-001 (in-house-referent release-audit path) awaits
    Mischa; it is the honest route to the 8 ledger-kind pillar blockers.
 2. prop-2026-06-15-002 option (A) assessed non-breaking (new bridge module

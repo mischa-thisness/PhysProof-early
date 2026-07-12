@@ -540,6 +540,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-07-12-001",
+      "created_at": "2026-07-12T22:27:13Z",
+      "expires_at": "2026-08-11T22:27:13Z",
+      "session": 711,
+      "level": 2,
+      "title": "Triage the 8 degenerate-witness mode-b sites (supersedes/extends prop-2026-06-12-001 with s711 detector evidence)",
+      "rationale": "detect-degenerate-witness.py (s711, corpus-gated 10/10) found 8 done theorems closed via degenerate witnesses on its first live run \u2014 all disclosed in prose, none hidden, but each blocks wiring the honest gate form (make degenerate-witness-gate) into CI. Each needs ONE of: (a) in-source 'degenerate-by-design' acknowledgment + justifying comment (right for it_from_bit_for_predictions, whose zero-Hamiltonian instance is arguably the theorem's point), or (b) reopen/restate + registry entry. The 8: (1) yang_mills_continuum_limit_unconditional (ContinuumLimit.lean:322, s248 constant witness gap(a)=1 \u2014 the EXACT shape LatticeLimit.lean:187 refuses in writing; same escape, opposite rulings; strongest reopen candidate); (2) Wightman_to_OS (Reconstruction.lean:1951, trivialOSTheory stub \u2014 the escape the registry refuses 40 lines above for its sibling); (3) timeOrderedProduct_causal_factorization_unconditional (EpsteinGlaser.lean:331, point-evaluation witness, s469 finding admits no Bogoliubov content); (4) typeCheck_rm_simulable (Soundness.lean:427, single-halt-RM weak witness); (5-7) bits_to_geometry / geometry_to_gravity / gravity_to_matter_unconditional (PregeometryTarget.lean, placeholder LorentzianManifold volume:=0 + id embedding); (8) it_from_bit_for_predictions (PredictionEquivalence.lean:386, deliberate concrete instance \u2014 cleanest degenerate-by-design candidate). Overlaps prop-2026-06-12-001's 4 named companions (that proposal expires ~2026-07-12; this one carries the machine evidence forward). Estimated: 1 focused session; each site is either a 3-line acknowledgment or a restate-with-sorry per the witness-depth policy.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
