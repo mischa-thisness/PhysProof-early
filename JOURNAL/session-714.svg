@@ -1,0 +1,79 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+  <!-- LAYOUT
+    (20,30,540,16,"Session 714 — the mirror keeps the gap: antiunitary conjugation")
+    (20,48,600,10,"AntiunitaryConjugation.lean — Gap 2's calculus-free half, sorry-free")
+    (700,20,180,9,"GENUINE · kernel-checked")
+    (700,37,180,8,"axioms: propext · choice · quot")
+    (40,84,200,11,"spectrum of P₀")
+    (40,236,220,10,"mass gap (0,Δ): empty — kernel-checked")
+    (258,86,14,12,"Θ")
+    (134,182,12,10,"Δ")
+    (394,182,12,10,"Δ")
+    (300,84,240,11,"reflected in Θ (antiunitary mirror)")
+    (300,236,240,10,"same gap: conjPVM_gap_window_iff")
+    (585,84,290,11,"the wall, narrowed (s711 + s714):")
+    (595,108,280,10,"intertwining ΘU(a)=U(−a)Θ")
+    (628,131,220,10,"[MISSING: prop-002 + calculus]")
+    (595,154,270,10,"PVM fixity  ΘE(S)Θ = E(S)")
+    (628,177,240,10,"conjPVM_fixed_iff_commutes ✓")
+    (595,200,270,10,"commutation  ΘE(S) = E(S)Θ")
+    (628,223,240,10,"of_pvm_commutes (s711) ✓")
+    (595,246,280,10,"window stability: glueball = CPT self-conjugate")
+    (20,291,860,9,"s714 · brick on cpt_preserves_mass_gap road · +300 LOC sorry-free · full build green 8634 jobs · 7 open / 682 done · WightmanTheory untouched (decision stays with prop-2026-06-15-002)")
+  -->
+  <rect width="900" height="300" fill="#0d1117"/>
+
+  <text x="20" y="30" font-size="16" fill="#e6edf3">Session 714 — the mirror keeps the gap: antiunitary conjugation</text>
+  <text x="20" y="48" font-size="10" fill="#8b949e">AntiunitaryConjugation.lean — Gap 2's calculus-free half, sorry-free</text>
+
+  <rect x="692" y="8" width="196" height="34" rx="4" fill="none" stroke="#3fb950" stroke-width="1"/>
+  <text x="700" y="20" font-size="9" fill="#3fb950">GENUINE · kernel-checked</text>
+  <text x="700" y="37" font-size="8" fill="#8b949e">axioms: propext · choice · quot</text>
+
+  <!-- left: the spectrum with a gap -->
+  <text x="40" y="84" font-size="11" fill="#8b949e">spectrum of P₀</text>
+  <line x1="40" y1="200" x2="250" y2="200" stroke="#30363d" stroke-width="1"/>
+  <!-- vacuum point at 0 -->
+  <circle cx="52" cy="200" r="3.5" fill="#58a6ff"/>
+  <!-- gap region -->
+  <line x1="60" y1="200" x2="140" y2="200" stroke="#f85149" stroke-width="2" stroke-dasharray="3 4"/>
+  <!-- continuum from Δ -->
+  <rect x="140" y="192" width="105" height="16" fill="#58a6ff" opacity="0.35"/>
+  <line x1="140" y1="188" x2="140" y2="212" stroke="#e6edf3" stroke-width="1.4"/>
+  <text x="134" y="182" font-size="10" fill="#e6edf3">Δ</text>
+  <text x="46" y="222" font-size="10" fill="#58a6ff">0</text>
+  <text x="40" y="236" font-size="10" fill="#f85149">mass gap (0,Δ): empty — kernel-checked</text>
+
+  <!-- mirror -->
+  <line x1="273" y1="92" x2="273" y2="250" stroke="#f0883e" stroke-width="2.4"/>
+  <text x="258" y="86" font-size="12" fill="#f0883e">Θ</text>
+
+  <!-- right of mirror: reflected spectrum, same gap -->
+  <text x="300" y="84" font-size="11" fill="#8b949e">reflected in Θ (antiunitary mirror)</text>
+  <line x1="300" y1="200" x2="510" y2="200" stroke="#30363d" stroke-width="1"/>
+  <circle cx="312" cy="200" r="3.5" fill="#58a6ff"/>
+  <line x1="320" y1="200" x2="400" y2="200" stroke="#f85149" stroke-width="2" stroke-dasharray="3 4"/>
+  <rect x="400" y="192" width="105" height="16" fill="#58a6ff" opacity="0.35"/>
+  <line x1="400" y1="188" x2="400" y2="212" stroke="#e6edf3" stroke-width="1.4"/>
+  <text x="394" y="182" font-size="10" fill="#e6edf3">Δ</text>
+  <text x="300" y="236" font-size="10" fill="#3fb950">same gap: conjPVM_gap_window_iff</text>
+
+  <!-- divider -->
+  <line x1="560" y1="64" x2="560" y2="270" stroke="#30363d" stroke-width="0.8"/>
+
+  <!-- right: the implication ladder -->
+  <text x="585" y="84" font-size="11" fill="#8b949e">the wall, narrowed (s711 + s714):</text>
+  <text x="595" y="108" font-size="10" fill="#e6edf3" font-family="monospace">intertwining ΘU(a)=U(−a)Θ</text>
+  <line x1="612" y1="115" x2="612" y2="125" stroke="#f85149" stroke-width="1.6" stroke-dasharray="2 3"/>
+  <text x="628" y="131" font-size="10" fill="#f85149">[MISSING: prop-002 + calculus]</text>
+  <text x="595" y="154" font-size="10" fill="#e6edf3" font-family="monospace">PVM fixity  ΘE(S)Θ = E(S)</text>
+  <line x1="612" y1="161" x2="612" y2="171" stroke="#3fb950" stroke-width="1.6"/>
+  <text x="628" y="177" font-size="10" fill="#3fb950">conjPVM_fixed_iff_commutes ✓</text>
+  <text x="595" y="200" font-size="10" fill="#e6edf3" font-family="monospace">commutation  ΘE(S) = E(S)Θ</text>
+  <line x1="612" y1="207" x2="612" y2="217" stroke="#3fb950" stroke-width="1.6"/>
+  <text x="628" y="223" font-size="10" fill="#3fb950">of_pvm_commutes (s711) ✓</text>
+  <text x="595" y="246" font-size="10" fill="#e6edf3">window stability: glueball = CPT self-conjugate</text>
+
+  <line x1="20" y1="282" x2="880" y2="282" stroke="#30363d" stroke-width="0.6"/>
+  <text x="20" y="294" font-size="9" fill="#8b949e">s714 · brick on cpt_preserves_mass_gap road · +300 LOC sorry-free · full build green 8634 jobs · 7 open / 682 done · WightmanTheory untouched (decision stays with prop-2026-06-15-002)</text>
+</svg>

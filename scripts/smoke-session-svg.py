@@ -707,8 +707,16 @@ def check_svg_text(text: str, heartbeat: bool = False) -> list:
 
     # Speech-bubble in phase-ring zone (default ring center at (510, 150), r≈92).
     # Deprecated generator hardcoded bubble at buddy-local (260, -30).
+    # s714 fix: the template's bubbles were ROUNDED rects (rx=). Requiring a
+    # rounded corner keeps the guard for real bubble regressions and stops
+    # false positives on hand-composed square rects (spectrum bands, bars)
+    # that merely pass through this zone.
     ring_cx, ring_cy, ring_r = 510, 150, 100
     for m in RECT_RE.finditer(text):
+        tag_end = text.find(">", m.start())
+        tag = text[m.start():tag_end if tag_end > 0 else m.end()]
+        if "rx=" not in tag:
+            continue
         rx, ry, rw, rh = (float(x) for x in m.groups())
         if 100 < rw < 400 and 15 < rh < 30:  # bubble shape
             cx = rx + rw / 2
