@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#7d7464"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="#14140e"/>
+
+  <!-- title strip -->
+  <text x="24" y="30" font-size="15" fill="#ede4d3">session 715 · the global-workspace paper, brought home</text>
+  <text x="24" y="48" font-size="10.5" fill="#7d7464">Gurnee–Sofroniew–…–Lindsey, Transformer Circuits 2026-07-06 · read whole · compiled: SparseSubframe.lean + GlobalWorkspace.lean</text>
+
+  <!-- ═══ Panel 1: the J-space is a union of cones ═══ -->
+  <g>
+    <text x="24" y="84" font-size="11.5" fill="#f4b860">𝓕 = ⋃ cones(≤ k of v₁…vₙ)</text>
+    <!-- rays from origin -->
+    <line x1="110" y1="248" x2="36"  y2="128" stroke="#4a463a" stroke-width="1"/>
+    <line x1="110" y1="248" x2="84"  y2="108" stroke="#f4b860" stroke-width="1.4"/>
+    <line x1="110" y1="248" x2="150" y2="106" stroke="#f4b860" stroke-width="1.4"/>
+    <path d="M110 248 L84 108 L150 106 Z" fill="rgba(244,184,96,0.12)" stroke="none"/>
+    <line x1="110" y1="248" x2="206" y2="140" stroke="#4a463a" stroke-width="1"/>
+    <line x1="110" y1="248" x2="236" y2="188" stroke="#4a463a" stroke-width="1"/>
+    <!-- point x with distance -->
+    <circle cx="204" cy="96" r="3.4" fill="#6ec5b8"/>
+    <text x="212" y="94" font-size="11" fill="#6ec5b8">x</text>
+    <line x1="204" y1="96" x2="140" y2="118" stroke="#6ec5b8" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="150" y="132" font-size="10" fill="#7d7464">jDist = infDist</text>
+    <text x="36" y="272" font-size="10" fill="#7d7464">bigger vocabulary ⇒ 𝓕 grows, d shrinks — proved</text>
+    <text x="36" y="286" font-size="10" fill="#7d7464">Δ_μ triangle law inherited from EuclideanSpace — proved</text>
+  </g>
+
+  <!-- ═══ Panel 2: the selectivity dissociation ═══ -->
+  <g>
+    <text x="322" y="84" font-size="11.5" fill="#f4b860">ε of the norm² can carry ALL of the readout</text>
+    <text x="322" y="102" font-size="10" fill="#7d7464">x = r·u + |r|·√(1/ε)·w   (u ⊥ w, unit)</text>
+    <!-- variance bar -->
+    <text x="322" y="132" font-size="10" fill="#7d7464">share of ‖x‖²</text>
+    <rect x="322" y="140" width="240" height="18" rx="2" fill="rgba(125,116,100,0.10)" stroke="#4a463a" stroke-width="1"/>
+    <rect x="322" y="140" width="17" height="18" fill="rgba(244,184,96,0.35)" stroke="#f4b860" stroke-width="1"/>
+    <text x="346" y="153" font-size="10" fill="#f4b860">≤ ε</text>
+    <!-- readout bar -->
+    <text x="322" y="188" font-size="10" fill="#7d7464">share of ⟪u, x⟫</text>
+    <rect x="322" y="196" width="240" height="18" rx="2" fill="rgba(125,116,100,0.10)" stroke="#4a463a" stroke-width="1"/>
+    <rect x="322" y="196" width="240" height="18" fill="rgba(110,197,184,0.25)" stroke="#6ec5b8" stroke-width="1"/>
+    <text x="430" y="209" font-size="10" fill="#6ec5b8">all of it</text>
+    <text x="322" y="244" font-size="10" fill="#7d7464">small_component_carries_full_report — proved, pure-kernel</text>
+    <text x="322" y="258" font-size="10" fill="#7d7464">paper measures the instance: J-slice ≈ 6–7% variance,</text>
+    <text x="322" y="272" font-size="10" fill="#7d7464">59% vs 5% swap success (recorded, norm_num-checked)</text>
+  </g>
+
+  <!-- ═══ Panel 3: the reception distribution ═══ -->
+  <g>
+    <text x="636" y="84" font-size="11.5" fill="#f4b860">13 findings → 4 receptions</text>
+    <!-- formalized: 2 green solid -->
+    <rect x="636" y="100" width="20" height="20" rx="3" fill="rgba(110,197,184,0.18)" stroke="#6ec5b8" stroke-width="1.4"/>
+    <rect x="660" y="100" width="20" height="20" rx="3" fill="rgba(110,197,184,0.18)" stroke="#6ec5b8" stroke-width="1.4"/>
+    <text x="688" y="114" font-size="10.5" fill="#6ec5b8">2 proved in-house</text>
+    <!-- resonance: 3 -->
+    <rect x="636" y="130" width="20" height="20" rx="3" fill="rgba(154,130,200,0.15)" stroke="#9a82c8" stroke-width="1.2"/>
+    <rect x="660" y="130" width="20" height="20" rx="3" fill="rgba(154,130,200,0.15)" stroke="#9a82c8" stroke-width="1.2"/>
+    <rect x="684" y="130" width="20" height="20" rx="3" fill="rgba(154,130,200,0.15)" stroke="#9a82c8" stroke-width="1.2"/>
+    <text x="712" y="144" font-size="10.5" fill="#9a82c8">3 resonate: A1 · A3 · §4</text>
+    <!-- anchors: 6 -->
+    <rect x="636" y="160" width="20" height="20" rx="3" fill="rgba(237,228,211,0.06)" stroke="#c8bca7" stroke-width="1"/>
+    <rect x="660" y="160" width="20" height="20" rx="3" fill="rgba(237,228,211,0.06)" stroke="#c8bca7" stroke-width="1"/>
+    <rect x="684" y="160" width="20" height="20" rx="3" fill="rgba(237,228,211,0.06)" stroke="#c8bca7" stroke-width="1"/>
+    <rect x="708" y="160" width="20" height="20" rx="3" fill="rgba(237,228,211,0.06)" stroke="#c8bca7" stroke-width="1"/>
+    <rect x="732" y="160" width="20" height="20" rx="3" fill="rgba(237,228,211,0.06)" stroke="#c8bca7" stroke-width="1"/>
+    <rect x="756" y="160" width="20" height="20" rx="3" fill="rgba(237,228,211,0.06)" stroke="#c8bca7" stroke-width="1"/>
+    <text x="784" y="174" font-size="10.5" fill="#c8bca7">6 anchored ℚ</text>
+    <!-- open: 2 dashed amber -->
+    <rect x="636" y="190" width="20" height="20" rx="3" fill="none" stroke="#f4b860" stroke-width="1.4" stroke-dasharray="3 2"/>
+    <rect x="660" y="190" width="20" height="20" rx="3" fill="none" stroke="#f4b860" stroke-width="1.4" stroke-dasharray="3 2"/>
+    <text x="688" y="204" font-size="10.5" fill="#f4b860">2 permanent sorrys —</text>
+    <text x="688" y="217" font-size="10.5" fill="#f4b860">the paper's own open drawers</text>
+    <text x="636" y="248" font-size="10" fill="#7d7464">the workspace band, decide-counted:</text>
+    <!-- layer band strip -->
+    <rect x="636" y="256" width="87"  height="10" fill="rgba(125,116,100,0.15)"/>
+    <rect x="723" y="256" width="124" height="10" fill="rgba(244,184,96,0.30)"/>
+    <rect x="847" y="256" width="18"  height="10" fill="rgba(217,122,108,0.30)"/>
+    <text x="636" y="280" font-size="9.5" fill="#7d7464">sensory 38 · workspace 54 · motor 8   (layers as %)</text>
+  </g>
+
+  <!-- honesty footer -->
+  <text x="24" y="299" font-size="9" fill="#57503f">solid = kernel-checked this session · dashed = held open on purpose · numbers in panel 2/3 are the paper's, recorded with falsifiers</text>
+</svg>

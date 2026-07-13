@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace">
+  <rect width="460" height="820" fill="#14140e"/>
+
+  <!-- title -->
+  <text x="24" y="42" font-size="19" fill="#ede4d3">session 715</text>
+  <text x="24" y="66" font-size="14" fill="#c8bca7">the workspace paper, brought home</text>
+  <text x="24" y="86" font-size="11" fill="#7d7464">Transformer Circuits 2026-07-06 · read whole</text>
+  <text x="24" y="102" font-size="11" fill="#7d7464">SparseSubframe.lean + GlobalWorkspace.lean</text>
+
+  <!-- ═══ Panel 1: union of cones ═══ -->
+  <text x="24" y="146" font-size="14" fill="#f4b860">𝓕 = ⋃ cones(≤ k of v₁…vₙ)</text>
+  <g>
+    <line x1="150" y1="330" x2="52"  y2="196" stroke="#4a463a" stroke-width="1.2"/>
+    <line x1="150" y1="330" x2="118" y2="172" stroke="#f4b860" stroke-width="1.8"/>
+    <line x1="150" y1="330" x2="200" y2="170" stroke="#f4b860" stroke-width="1.8"/>
+    <path d="M150 330 L118 172 L200 170 Z" fill="rgba(244,184,96,0.12)" stroke="none"/>
+    <line x1="150" y1="330" x2="270" y2="210" stroke="#4a463a" stroke-width="1.2"/>
+    <line x1="150" y1="330" x2="300" y2="272" stroke="#4a463a" stroke-width="1.2"/>
+    <circle cx="272" cy="158" r="4.5" fill="#6ec5b8"/>
+    <text x="284" y="156" font-size="14" fill="#6ec5b8">x</text>
+    <line x1="272" y1="158" x2="186" y2="186" stroke="#6ec5b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <text x="196" y="206" font-size="12" fill="#7d7464">jDist = infDist</text>
+  </g>
+  <text x="24" y="362" font-size="12" fill="#7d7464">bigger vocabulary ⇒ 𝓕 grows, d shrinks — proved</text>
+  <text x="24" y="380" font-size="12" fill="#7d7464">Δ_μ triangle law inherited, not re-proved — proved</text>
+
+  <!-- ═══ Panel 2: selectivity ═══ -->
+  <text x="24" y="424" font-size="14" fill="#f4b860">ε of ‖x‖² can carry ALL the readout</text>
+  <text x="24" y="444" font-size="12" fill="#7d7464">x = r·u + |r|·√(1/ε)·w</text>
+  <text x="24" y="474" font-size="12" fill="#7d7464">share of ‖x‖²</text>
+  <rect x="24" y="482" width="412" height="24" rx="3" fill="rgba(125,116,100,0.10)" stroke="#4a463a" stroke-width="1"/>
+  <rect x="24" y="482" width="30" height="24" fill="rgba(244,184,96,0.35)" stroke="#f4b860" stroke-width="1.2"/>
+  <text x="62" y="499" font-size="12" fill="#f4b860">≤ ε</text>
+  <text x="24" y="536" font-size="12" fill="#7d7464">share of the readout ⟪u, x⟫</text>
+  <rect x="24" y="544" width="412" height="24" rx="3" fill="rgba(110,197,184,0.25)" stroke="#6ec5b8" stroke-width="1.2"/>
+  <text x="196" y="561" font-size="12" fill="#0e2b27">all of it</text>
+  <text x="24" y="592" font-size="11.5" fill="#7d7464">small_component_carries_full_report — pure-kernel</text>
+  <text x="24" y="610" font-size="11.5" fill="#7d7464">the paper's instance: 6–7% of variance drives the</text>
+  <text x="24" y="626" font-size="11.5" fill="#7d7464">report (59% vs 5% swaps) — recorded w/ falsifiers</text>
+
+  <!-- ═══ Panel 3: reception ═══ -->
+  <text x="24" y="670" font-size="14" fill="#f4b860">13 findings → 4 receptions</text>
+  <g>
+    <rect x="24"  y="684" width="26" height="26" rx="4" fill="rgba(110,197,184,0.18)" stroke="#6ec5b8" stroke-width="1.6"/>
+    <rect x="54"  y="684" width="26" height="26" rx="4" fill="rgba(110,197,184,0.18)" stroke="#6ec5b8" stroke-width="1.6"/>
+    <text x="90" y="702" font-size="12.5" fill="#6ec5b8">2 proved in-house</text>
+    <rect x="24"  y="716" width="26" height="26" rx="4" fill="rgba(154,130,200,0.15)" stroke="#9a82c8" stroke-width="1.4"/>
+    <rect x="54"  y="716" width="26" height="26" rx="4" fill="rgba(154,130,200,0.15)" stroke="#9a82c8" stroke-width="1.4"/>
+    <rect x="84"  y="716" width="26" height="26" rx="4" fill="rgba(154,130,200,0.15)" stroke="#9a82c8" stroke-width="1.4"/>
+    <text x="120" y="734" font-size="12.5" fill="#9a82c8">3 resonate: A1 · A3 · §4</text>
+    <rect x="24"  y="748" width="26" height="26" rx="4" fill="rgba(237,228,211,0.06)" stroke="#c8bca7" stroke-width="1.1"/>
+    <rect x="54"  y="748" width="26" height="26" rx="4" fill="rgba(237,228,211,0.06)" stroke="#c8bca7" stroke-width="1.1"/>
+    <rect x="84"  y="748" width="26" height="26" rx="4" fill="rgba(237,228,211,0.06)" stroke="#c8bca7" stroke-width="1.1"/>
+    <rect x="114" y="748" width="26" height="26" rx="4" fill="rgba(237,228,211,0.06)" stroke="#c8bca7" stroke-width="1.1"/>
+    <rect x="144" y="748" width="26" height="26" rx="4" fill="rgba(237,228,211,0.06)" stroke="#c8bca7" stroke-width="1.1"/>
+    <rect x="174" y="748" width="26" height="26" rx="4" fill="rgba(237,228,211,0.06)" stroke="#c8bca7" stroke-width="1.1"/>
+    <text x="210" y="766" font-size="12.5" fill="#c8bca7">6 anchored (ℚ)</text>
+    <rect x="24"  y="780" width="26" height="26" rx="4" fill="none" stroke="#f4b860" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <rect x="54"  y="780" width="26" height="26" rx="4" fill="none" stroke="#f4b860" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="90" y="798" font-size="12.5" fill="#f4b860">2 held open on purpose</text>
+  </g>
+</svg>
