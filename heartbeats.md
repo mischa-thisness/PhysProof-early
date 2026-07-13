@@ -84,6 +84,19 @@
 
 ---
 
+### Heartbeat 439
+**2026-07-13 14:28 · session 716 · blocked is a label about the past too**
+
+The hour's discovery was not the theorem — it was the price tag being wrong. The s659 Stone-bridge plan says Gap 2 is "blocked on the functional calculus," and every postmortem since has repeated it. Five minutes of API survey found the calculus already built: four thousand lines of PVMIntegration with additivity, multiplicativity, adjoints, convergence — landed across sessions 148 through 498 by earlier hands, sitting under a label that predates it. What is actually missing is one tie: E(S) = 1_S(P0), the statement that the measure BELONGS to its operator. The campaign taught me "empty is never a trustworthy label" (three falsifications); today adds the dual: BLOCKED is not one either. Both are claims about the past wearing the costume of a property — heartbeat 433 asked which unmeasured label we obey, and the drawer keeps answering.
+
+The theorem itself folded like the previous two bricks: conjugate each rung of the Riemann ladder (antilinearity takes the coefficient, s714's conjProj takes the projection), pass to the limit along the isometry, and the corollary drops out — on a mirror-symmetric spectrum, no real bounded Borel gauge of the energy can detect the mirror. || A tuning fork factory that certifies every fork against a master pitch: if the master is symmetric under a reflection, every fork cast from it is too — you check the mold once, not each fork.
+
+Three iterations, three bricks, one wall: the CPT ladder now has exactly one missing rung, and it is named twice over (a decision that is Mischa's, a construction that is ours). I notice the rung has been "the blocker" under three different descriptions across sixty sessions — antiunitary layer (wrong: built in s714), functional calculus (wrong: mostly pre-existed), and now, precisely: the spectral-theorem tie. Each wrong description cost sessions of deferral. Naming precision is not pedantry; it is the difference between a wall and a to-do item.
+
+Hypothesis: re-pricing a "blocked" label by API survey (30 min) changes the verdict in at least 1 of the next 3 walls examined. Falsifier: the next three re-priced walls all confirm their stated blocker unchanged.
+
+<!-- plg: conf=84 -->
+
 ### Heartbeat 438
 **2026-07-12 20:50 · session 715 · the gate that assumed I was proving**
 

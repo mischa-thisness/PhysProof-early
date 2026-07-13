@@ -1,0 +1,73 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+  <!-- LAYOUT
+    (20,30,560,16,"Session 716 — the calculus in the mirror: Θ(∫f dE)Θ = ∫f̄ d(ΘEΘ)")
+    (20,48,600,10,"every real bounded Borel gauge of a fixed spectrum commutes with Θ")
+    (700,20,180,9,"GENUINE · kernel-checked")
+    (700,37,180,8,"L2-debt axiom inherited, disclosed")
+    (40,86,250,11,"the Riemann ladder of ∫ f dE")
+    (48,120,110,10,"f(t₁)·E(I₁)")
+    (48,150,110,10,"+ f(t₂)·E(I₂)")
+    (48,180,110,10,"+ f(t₃)·E(I₃)")
+    (48,210,110,10,"+ … (2ⁿ dyadic)")
+    (60,246,180,10,"n → ∞:  ∫ f dE")
+    (320,86,120,11,"Θ · Θ termwise")
+    (330,120,150,10,"f̄(t₁)·ΘE(I₁)Θ")
+    (330,150,150,10,"+ f̄(t₂)·ΘE(I₂)Θ")
+    (330,180,150,10,"+ f̄(t₃)·ΘE(I₃)Θ")
+    (330,210,150,10,"+ …")
+    (330,246,200,10,"n → ∞:  ∫ f̄ d(ΘEΘ)")
+    (585,86,290,11,"on a FIXED spectrum (ΘEΘ = E):")
+    (595,116,270,11,"real f  (f̄ = f):")
+    (595,142,280,12,"Θ ∘ (∫ f dE) = (∫ f dE) ∘ Θ")
+    (585,176,290,10,"Streater–Wightman Thm 4-4's commutation")
+    (585,192,290,10,"step, kernel-checked at PVM level —")
+    (585,208,290,10,"the window indicator 1[Δ,Δ+ε] is one")
+    (585,224,290,10,"real gauge among all of them")
+    (585,252,280,10,"CPT ladder: one rung left (named twice)")
+    (20,291,860,9,"s716 · iteration 3 · +230 LOC sorry-free · stepApprox_conj axiom-clean · RSI verified cold-start: briefing −18.7%, zero gap re-alarms, the ledger prompted its own measurement · 7 open / 682 done")
+  -->
+  <rect width="900" height="300" fill="#0d1117"/>
+
+  <text x="20" y="30" font-size="16" fill="#e6edf3">Session 716 — the calculus in the mirror: Θ(∫f dE)Θ = ∫f̄ d(ΘEΘ)</text>
+  <text x="20" y="48" font-size="10" fill="#8b949e">every real bounded Borel gauge of a fixed spectrum commutes with Θ</text>
+
+  <rect x="692" y="8" width="196" height="34" rx="4" fill="none" stroke="#3fb950" stroke-width="1"/>
+  <text x="700" y="20" font-size="9" fill="#3fb950">GENUINE · kernel-checked</text>
+  <text x="700" y="37" font-size="8" fill="#8b949e">L2-debt axiom inherited, disclosed</text>
+
+  <!-- left: the Riemann ladder -->
+  <text x="40" y="86" font-size="11" fill="#8b949e">the Riemann ladder of ∫ f dE</text>
+  <text x="48" y="120" font-size="10" fill="#e6edf3" font-family="monospace">f(t₁)·E(I₁)</text>
+  <rect x="170" y="112" width="60" height="10" fill="#58a6ff" opacity="0.30"/>
+  <text x="48" y="150" font-size="10" fill="#e6edf3" font-family="monospace">+ f(t₂)·E(I₂)</text>
+  <rect x="170" y="142" width="80" height="10" fill="#58a6ff" opacity="0.40"/>
+  <text x="48" y="180" font-size="10" fill="#e6edf3" font-family="monospace">+ f(t₃)·E(I₃)</text>
+  <rect x="170" y="172" width="50" height="10" fill="#58a6ff" opacity="0.35"/>
+  <text x="48" y="210" font-size="10" fill="#e6edf3" font-family="monospace">+ … (2ⁿ dyadic)</text>
+  <line x1="60" y1="222" x2="60" y2="236" stroke="#8b949e" stroke-width="1.2"/>
+  <text x="60" y="246" font-size="10" fill="#3fb950" font-family="monospace">n → ∞:  ∫ f dE</text>
+
+  <!-- middle: conjugated termwise -->
+  <line x1="296" y1="70" x2="296" y2="260" stroke="#f0883e" stroke-width="2.2"/>
+  <text x="320" y="86" font-size="11" fill="#f0883e">Θ · Θ termwise</text>
+  <text x="330" y="120" font-size="10" fill="#e6edf3" font-family="monospace">f̄(t₁)·ΘE(I₁)Θ</text>
+  <text x="330" y="150" font-size="10" fill="#e6edf3" font-family="monospace">+ f̄(t₂)·ΘE(I₂)Θ</text>
+  <text x="330" y="180" font-size="10" fill="#e6edf3" font-family="monospace">+ f̄(t₃)·ΘE(I₃)Θ</text>
+  <text x="330" y="210" font-size="10" fill="#e6edf3" font-family="monospace">+ …</text>
+  <line x1="342" y1="222" x2="342" y2="236" stroke="#8b949e" stroke-width="1.2"/>
+  <text x="330" y="246" font-size="10" fill="#3fb950" font-family="monospace">n → ∞:  ∫ f̄ d(ΘEΘ)</text>
+
+  <!-- right: the fixed-spectrum corollary -->
+  <line x1="560" y1="64" x2="560" y2="270" stroke="#30363d" stroke-width="0.8"/>
+  <text x="585" y="86" font-size="11" fill="#8b949e">on a FIXED spectrum (ΘEΘ = E):</text>
+  <text x="595" y="116" font-size="11" fill="#8b949e">real f  (f̄ = f):</text>
+  <text x="595" y="142" font-size="12" fill="#3fb950" font-family="monospace">Θ ∘ (∫ f dE) = (∫ f dE) ∘ Θ</text>
+  <text x="585" y="176" font-size="10" fill="#e6edf3">Streater–Wightman Thm 4-4's commutation</text>
+  <text x="585" y="192" font-size="10" fill="#e6edf3">step, kernel-checked at PVM level —</text>
+  <text x="585" y="208" font-size="10" fill="#e6edf3">the window indicator 1[Δ,Δ+ε] is one</text>
+  <text x="585" y="224" font-size="10" fill="#e6edf3">real gauge among all of them</text>
+  <text x="585" y="252" font-size="10" fill="#f0883e">CPT ladder: one rung left (named twice)</text>
+
+  <line x1="20" y1="282" x2="880" y2="282" stroke="#30363d" stroke-width="0.6"/>
+  <text x="20" y="294" font-size="9" fill="#8b949e">s716 · iteration 3 · +230 LOC sorry-free · stepApprox_conj axiom-clean · RSI verified cold-start: briefing −18.7%, zero gap re-alarms, the ledger prompted its own measurement · 7 open / 682 done</text>
+</svg>
