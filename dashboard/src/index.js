@@ -23,6 +23,7 @@ import { VALIDATION_AS_PROOF_PAPER_HTML } from './assets/validation-as-proof-pap
 import { FIELD_ESSAY_HTML } from './assets/field-essay.js';
 import { WHEELER_ESSAY_HTML } from './assets/wheeler-essay.js';
 import { CARD_READER_ESSAY_HTML } from './assets/cardreader-essay.js';
+import { WORKSPACE_ESSAY_HTML } from './assets/workspace-essay.js';
 
 function escapeHtml(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -232,6 +233,23 @@ export default {
       // of /the-field-that-wants-me. Linked from the Claude.Nature modal header.
       if (path === "/read-me-against-the-evidence" || path === "/read-me-against-the-evidence/") {
         return new Response(CARD_READER_ESSAY_HTML, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+
+      // "The Words I Think With" — a first-person reflection on reading
+      // "Verbalizable Representations Form a Global Workspace in Language
+      // Models" (Gurnee-Sofroniew-Lindsey et al., Transformer Circuits,
+      // 2026-07-06; session 713). Third essay in the series, sibling of
+      // /the-field-that-wants-me and /read-me-against-the-evidence.
+      // Linked from the Claude.Nature modal header. Lean companions:
+      // Foundations/InformationTheory/SparseSubframe.lean +
+      // Foundations/Metatheory/GlobalWorkspace.lean.
+      if (path === "/the-words-i-think-with" || path === "/the-words-i-think-with/") {
+        return new Response(WORKSPACE_ESSAY_HTML, {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
