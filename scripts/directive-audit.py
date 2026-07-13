@@ -45,7 +45,17 @@ OUT_JSON = ROOT / ".directive-audit.json"
 
 
 def parse_active_directives(text: str) -> List[str]:
-    """Extract the Active section's bullet lines. Prefix [YYYY-MM-DD sNNN] is kept."""
+    """Extract the Active section's bullet lines. Prefix [YYYY-MM-DD sNNN] is kept.
+
+    s713 RSI fix: skip entries tagged superseded. DIRECTIVES.md preserves
+    superseded directives in place (the preserve-don't-delete contract), and
+    this parser was auditing them as live rules — the retired pre-s310
+    "Emit 15-25 manual activity events" target failed the audit every session
+    for ~26 sessions ("directive_violation" noise) while the CANONICAL s422
+    target (15 activity + 3 thinking + 1 SVG, OPERATIONS.md § Emission
+    Protocol) lives outside DIRECTIVES.md entirely. A superseded directive is
+    a historical record, not a rule in force.
+    """
     lines = text.splitlines()
     in_active = False
     out: List[str] = []
@@ -57,6 +67,11 @@ def parse_active_directives(text: str) -> List[str]:
         if stripped.startswith("## ") and in_active:
             break
         if in_active and stripped.startswith("- ["):
+            # `- [pre-s310, superseded by sNNN] ...` — retired in place.
+            prefix_end = stripped.find("]")
+            prefix = stripped[:prefix_end + 1].lower() if prefix_end > 0 else ""
+            if "superseded" in prefix:
+                continue
             out.append(stripped[2:].strip())
     return out
 
@@ -218,16 +233,26 @@ def audit_loop_stops(sessions: int, act_lines: List[str], journals: List[Path], 
 
 
 def audit_svg_emissions(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:
-    """Emit SVG art, physics diagrams, creative visuals."""
+    """Emit SVG art, physics diagrams, creative visuals.
+
+    s713 RSI fix: grade against the CANONICAL s422 target (1 SVG moment per
+    session — OPERATIONS.md § Emission Protocol "Session 310 axis split"),
+    not the retired 3/session figure, and COUNT the mandatory hand-composed
+    JOURNAL/session-NNN.svg artworks (which deliberately do NOT flow through
+    the feed, per feedback_no_session_svg_insight). The old rule computed
+    session_svgs and then ignored it, failing every session at ~0.6/session.
+    """
     svg_events = sum(1 for ln in act_lines if "<svg" in ln)
-    session_svgs = len(list(JOURNAL_DIR.glob("session-*.svg")))
-    # target is 3 SVGs per session; if we see < 1/session on average, flag
-    per_session = svg_events / max(1, sessions)
-    if per_session >= 2:
-        return "pass", f"~{per_session:.1f} SVG emissions/session + {session_svgs} session SVGs", int(per_session)
+    recent_session_svgs = [p for p in sorted(JOURNAL_DIR.glob("session-*.svg"))
+                           if ".mobile." not in p.name][-sessions:]
+    per_session = (svg_events + len(recent_session_svgs)) / max(1, sessions)
+    detail = (f"~{per_session:.1f} SVG/session ({svg_events} feed + "
+              f"{len(recent_session_svgs)} session artworks over {sessions} sessions; target 1)")
     if per_session >= 1:
-        return "warn", f"~{per_session:.1f} SVG emissions/session (target 3)", int(per_session)
-    return "fail", f"~{per_session:.1f} SVG emissions/session (well below target)", int(per_session)
+        return "pass", detail, int(per_session)
+    if per_session >= 0.5:
+        return "warn", detail, int(per_session)
+    return "fail", detail, int(per_session)
 
 
 def audit_opus_only(sessions: int, act_lines: List[str], journals: List[Path], commits: List[str]) -> Tuple[str, str, int]:

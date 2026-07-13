@@ -180,10 +180,40 @@ def main():
             return
 
         print(f"  {len(deadends)} sorrys with repeated failures:")
+        # s713 RSI fix: brute-prove.py logs one fail PER TACTIC (19/sweep), so
+        # the raw listing repeated 19 near-identical lines per target per sweep
+        # (~12KB of briefing noise). Collapse each same-session brute run into
+        # one summary line, and cap the per-target listing (head 3 + tail 4)
+        # so the diagnoses (POSTMORTEMs, verifications) stay visible. Full
+        # history remains available via `attempt-log.py <name> --show`.
         for s, fails in sorted(deadends, key=lambda x: -len(x[1])):
             print(f"    {s['name']} — {len(fails)} failures:")
+            rendered = []
+            brute_run = None  # (session, count) for the current consecutive brute run
             for f in fails:
-                print(f"      session {f.get('session', '?')}: {f['strategy']} → {f.get('reason', '?')}")
+                sess = f.get('session', '?')
+                strat = f.get('strategy', '')
+                if strat.startswith('brute:'):
+                    if brute_run and brute_run[0] == sess:
+                        brute_run = (sess, brute_run[1] + 1)
+                    else:
+                        if brute_run:
+                            rendered.append(f"      session {brute_run[0]}: brute sweep ×{brute_run[1]} tactics → all failed (collapsed)")
+                        brute_run = (sess, 1)
+                    continue
+                if brute_run:
+                    rendered.append(f"      session {brute_run[0]}: brute sweep ×{brute_run[1]} tactics → all failed (collapsed)")
+                    brute_run = None
+                rendered.append(f"      session {sess}: {strat} → {f.get('reason', '?')}")
+            if brute_run:
+                rendered.append(f"      session {brute_run[0]}: brute sweep ×{brute_run[1]} tactics → all failed (collapsed)")
+            if len(rendered) > 8:
+                omitted = len(rendered) - 7
+                rendered = (rendered[:3]
+                            + [f"      … {omitted} more entries collapsed — python3 scripts/attempt-log.py '{s['name']}' --show"]
+                            + rendered[-4:])
+            for line in rendered:
+                print(line)
         return
 
     if args.summary:

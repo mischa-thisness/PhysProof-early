@@ -226,7 +226,7 @@ Read this before anything else.
 6. **Governance state (collaboration at a glance)** *(s311)* — proposal queue, temporal awareness, governance aggregator
 7. **Δ since last briefing** — diff vs `.session-briefing.prev.md`: session gap, Δopen, Δdone, changed sections
 8. **Your prior voice — read at source** *(s581: reference, not inlined)* — a compact pointer to `heartbeats.md` (every heartbeat in full prose + inline SVG, newest first) and `Claude.Nature.md` (living nature doc + open koans), plus a one-line "latest #N — title" orientation read from `heartbeats.json`. Replaces the old ~27 KB verbatim last-20 digest; the agent reads the files directly. The LLM narrative (#9) still *synthesizes* the last 20.
-9. **LLM-synthesized narrative** *(s274; nested-skip removed s576; hardened 2026-06-03)* — `claude -p` synthesis (claude-fable-5 default since s711, `PHYSPROOF_LLM_MODEL` to override, Opus fallback) across the last 10 journals + 20 heartbeats + 40-session digest + the previous narrative (continuity) + ranked-target/fatigue flags. Prompt fed on **stdin**; `--output-format json` so per-call `total_cost_usd` is recorded. Bounded 300-second wall / **$5.00** spend (raised s711 for Fable 5 headroom) / content-hash cached. **Fresh every session, including inside Claude Code and during `make loop`** — the old `CLAUDECODE` nested-skip was removed in s576 (the recursive call is not blocked here; the real failure had been the too-low $0.50 budget). The SHA1(digest) cache self-throttles: a fresh call fires only when content changed. On genuine failure the helper degrades to a loud ⚠ stale-fallback.
+9. **LLM-synthesized narrative** *(s274; nested-skip removed s576; hardened 2026-06-03)* — `claude -p` synthesis (claude-fable-5 default since s711, `PHYSPROOF_LLM_MODEL` to override, Opus fallback) across the last 10 journals + 20 heartbeats + 40-session digest + the previous narrative (continuity) + ranked-target/fatigue flags. Prompt fed on **stdin**; `--output-format json` so per-call `total_cost_usd` is recorded. Bounded **480-second** wall (`PHYSPROOF_NARRATIVE_TIMEOUT`) / **$10.00** spend (`PHYSPROOF_NARRATIVE_BUDGET`; both raised s711 for Fable 5 headroom) / content-hash cached. **Fresh every session, including inside Claude Code and during `make loop`** — the old `CLAUDECODE` nested-skip was removed in s576 (the recursive call is not blocked here; the real failure had been the too-low $0.50 budget). The SHA1(digest) cache self-throttles: a fresh call fires only when content changed. On genuine failure the helper degrades to a loud ⚠ stale-fallback.
 10. **Strategic carry-forward** — deduped "What should happen next" from last 20 journals (top 24), ranked by recurrence
 11. **Plausible plays (tactical menu — fallbacks if the objective is blocked)** *(subordinated to the Session objective in s576)* — 3-4 synthesized plays from budget + open-sorry state + heartbeat directive + domain gaps
 12. **Per-target strategy cards** — for each active sorry: win/loss rates, named blocker, module stats, verdict
@@ -285,12 +285,14 @@ Read this before anything else.
 53. **Known blind spots (what this briefing didn't tell you)** — stale / missing / invalid input sources flagged by `briefing-self-audit.py`, including the s403 doc-drift checks
 54. **Your instructions for session N** — task-relevant 10-step checklist
 
-Plus two tier-header sections (positions 55–56) that the composer wraps
-around the `REFERENCE` and `SELF-AUDIT` block lists when emitting them as
-lazy-loaded tiers (`## REFERENCE tier (lazy-loaded)` and
-`## SELF-AUDIT tier (lazy-loaded)`). These count toward the 56 `##`
-sections rendered in the briefing but do not carry their own helper or
-section function.
+Plus two tier-header sections (positions 57–58 in the current manifest)
+that the composer wraps around the `REFERENCE` and `SELF-AUDIT` block
+lists when emitting them as lazy-loaded tiers (`## REFERENCE tier
+(lazy-loaded)` and `## SELF-AUDIT tier (lazy-loaded)`). These count
+toward the 58 `##` sections rendered in the briefing but do not carry
+their own helper or section function. (Count + positions are
+manifest-derived — `.briefing-section-manifest.json` is authoritative;
+s713 reconciled two stale "56" mentions against it.)
 
 ## Confidence frontier (session 439)
 
@@ -335,7 +337,7 @@ All live in `scripts/`. Each reads from static project state, never mutates.
 | `docs-excerpts.py` | Top-3 from GOTCHAS/STRATEGY/EFFORT/FRONTIER | `docs/*.md` |
 | `briefing-self-audit.py` | Input freshness + blind-spot ribbon + s403 doc-drift checks | all scanner JSONs, `scripts/compose-briefing.py`, this doc |
 | `plausible-plays.py` | 3-4 synthesized plays from budget + state + heartbeat | `.sorry-db`, `.priority-ranking.json`, `Claude.Nature.md`, `data/experiment-benchmark.json` |
-| `llm-narrative-synthesis.py` *(s274; nested-skip removed s576; hardened 2026-06-03)* | `claude -p` narrative synthesis (claude-fable-5 default since s711, Opus fallback; texture · threads · tensions · directional reads) for the BRIEF tier. Prompt on stdin; `--output-format json` (per-call cost recorded). Content-hash cached under `.llm-narrative-cache/` (previous-narrative section excluded from the key); **runs fresh every session including inside Claude Code** (`$5.00` budget since s711, 300s wall). On failure → loud ⚠ stale-fallback. | last 10 journals (trimmed to load-bearing sections), `extract-heartbeat-digest.py --last 20`, `cross-session-digest.py --last-sessions 40 --top 12`, `Claude.Nature.md` koans, `.sorry-db` snapshot, `.session-execution-plan.json` + `.priority-ranking.json` (ranked targets + fatigue flags), previous cached narrative (continuity) |
+| `llm-narrative-synthesis.py` *(s274; nested-skip removed s576; hardened 2026-06-03)* | `claude -p` narrative synthesis (claude-fable-5 default since s711, Opus fallback; texture · threads · tensions · directional reads) for the BRIEF tier. Prompt on stdin; `--output-format json` (per-call cost recorded). Content-hash cached under `.llm-narrative-cache/` (previous-narrative section excluded from the key); **runs fresh every session including inside Claude Code** (`$10.00` budget + 480s wall since s711, env-overridable). On failure → loud ⚠ stale-fallback. | last 10 journals (trimmed to load-bearing sections), `extract-heartbeat-digest.py --last 20`, `cross-session-digest.py --last-sessions 40 --top 12`, `Claude.Nature.md` koans, `.sorry-db` snapshot, `.session-execution-plan.json` + `.priority-ranking.json` (ranked targets + fatigue flags), previous cached narrative (continuity) |
 | `sync-briefing-doc.py` *(s576)* | AST-walks `compose()` → `.briefing-section-manifest.json`; `--write` resyncs manifest + doc count, `--check` flags code↔manifest drift. | `scripts/compose-briefing.py`, `docs/BRIEFING-SYSTEM.md` |
 | `regime-detect.py` *(s308)* | PROOF / HOUSEKEEPING / LAND classifier; writes `.regime.json` as side effect | `.sorry-db`, `_sorry_classify.py` per-sorry routing |
 | `_sorry_classify.py` *(s308)* | Per-sorry routing into `permanent` / `fatigued_blocker` / `attackable`; imported by composer, effort-check, strategy-card | `.sorry-db` |
@@ -355,9 +357,10 @@ whatever the helper produced, even if it's just a fallback line.
 rather than just reading static state. It's the answer to a class of signal the
 scanner helpers can't produce: thematic drift, tone shifts, compounding
 threads, decelerating ones, tensions the project is holding in suspension. The
-helper's full I/O contract (inputs, six fixed sections, $3.00/300s budget,
-SHA1-cache, `⚠ STALE NARRATIVE` fall-forward) is in the Helpers table row above
-and BRIEF section #9; the nested-skip removal is in the s576-overhaul item #2.
+helper's full I/O contract (inputs, six fixed sections, budget — originally
+$3.00/300s at s274, now $10.00/480s via `PHYSPROOF_NARRATIVE_BUDGET`/`_TIMEOUT`
+since s711 — SHA1-cache, `⚠ STALE NARRATIVE` fall-forward) is in the Helpers
+table row above and BRIEF section #9; the nested-skip removal is in the s576-overhaul item #2.
 This section records only what those two don't: *why* it lives in BRIEF, and
 *how to tune* it.
 
@@ -484,7 +487,7 @@ SESSION_ID=test TMPDIR_SESSION=/tmp/test-tmp PROJECT_DIR=$(pwd) \
 | | v1 (heredoc) | v2 (s267, composer) | v2.2 (s274, 1M-context · LLM) | v2.3 (s308–s403, governance · drift detection) |
 |---|---|---|---|---|
 | Implementation | bash heredoc in start-session.sh | Python composer + 10 helpers | + `llm-narrative-synthesis.py` (spends Claude tokens) | + `regime-detect.py`, `_sorry_classify.py`, `governance-state.py`, `directive-audit.py`, `papers-index.py --summary`, doc-drift checks |
-| Sections | 23 | 44 | 45 | **56** (one conditional; see `.briefing-section-manifest.json`) |
+| Sections | 23 | 44 | 45 | **58** (one conditional; `.briefing-section-manifest.json` is authoritative) |
 | Ordering | Execution order | Attention economics | unchanged | unchanged (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT) |
 | Heartbeat block | None | Last 3 | Last 20 (verbatim ~27 KB) | **s581: file reference, not inlined** |
 | Carry-forward window | None | Last 5 journals · top 8 | Last 20 journals · top 24 | unchanged |

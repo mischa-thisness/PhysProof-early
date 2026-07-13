@@ -97,7 +97,7 @@ editing `PERMANENT_TAGS` in `scripts/_sorry_classify.py` and nothing else.
 
 Claude under-invests in proofs by default (concision bias + first-strategy anchoring + "deliver progress" pressure). Full protocol and rationale in **[docs/EFFORT-PROTOCOL.md](docs/EFFORT-PROTOCOL.md)**. Core rules:
 
-- **Per-target minimums before `sorry`:** ≥ 5 attempts · ≥ 3 distinct strategy families · ≥ 3 `example`/`#check` probes · ≥ 1 Mathlib search · ≥ 1 counterexample attempt · ≥ 200k tokens spent.
+- **Per-target minimums before `sorry`:** ≥ 5 attempts · ≥ 3 distinct strategy families · ≥ 3 `example`/`#check` probes · ≥ 1 Mathlib search · ≥ 1 counterexample attempt · token spend per the difficulty-scaled quota table (TRIVIAL 10–30k … HARD 300k–1M; self-assessed — `effort-check.py` counts attempts/families/probes, not tokens). *(s713: the old blanket "≥ 200k tokens" contradicted the TRIVIAL/EASY bail thresholds; the table governs.)*
 - **Attempt ladder:** (1) Mathlib lookup → (2) direct → (3) decomposition → (4) alternative strategy → (5) `make prove TARGET=<name>` → (6) re-run Statement Verification → (7) Mathlib-gap classification with *named* missing lemma.
 - **Pre-`sorry` post-mortem mandatory.** `attempt-log.py --strategy POSTMORTEM`: what I tried · specific Lean errors · what would unblock (named referent) · what next session should try first.
 - **Vocabulary ban** (no "Mathlib-blocked", "Needs infrastructure", "Circular", "False statement", "Too hard", "Stuck" without a named concrete referent — table in the doc).

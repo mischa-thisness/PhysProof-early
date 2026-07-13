@@ -325,6 +325,22 @@ def cmd_list(args: argparse.Namespace) -> int:
             nxt = f"~s{min(nxts)}" if nxts else "?"
             metrics = ", ".join(dict.fromkeys(e["metric"] for e in pending[:4]))
             print(f"Pending: {len(pending)} (next recheck {nxt}) — {metrics}")
+            # s713 RSI fix: manual metrics that are DUE were invisible here —
+            # `check` (at make end) prints "measure by hand" into a close-out
+            # log nobody re-reads, so two prose_catch_count experiments sat
+            # overdue for 2 sessions. The briefing is where the next session
+            # decides what to do; surface the ACTION at decision time.
+            try:
+                cur = current_session_number()
+                due_manual = [e for e in pending
+                              if _due(e, cur) and e["metric"] not in METRICS]
+            except Exception:
+                due_manual = []
+            if due_manual:
+                print("ACTION — manual metric(s) OVERDUE (measure by hand this session):")
+                for e in due_manual:
+                    print(f"  {e['id']}: {e['metric']} (baseline {e.get('baseline')}) — {e['change'][:70]}")
+                    print(f"    record: python3 scripts/process-experiment.py record {e['id']} --value <N> [--note '...']")
         if not measured and not pending:
             print("(all experiments measured)")
         return 0

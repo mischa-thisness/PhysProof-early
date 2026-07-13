@@ -905,10 +905,20 @@ if [ -n "$JOURNAL_QUALITY_OUT" ]; then
         if [ -n "$JQ_DIAGNOSIS" ]; then
             echo "$JQ_DIAGNOSIS"
         fi
-        # Emit to live feed so the warning stays visible even after end output rolls
-        ./scripts/emit.sh stuck journal_quality \
-            "JOURNAL BELOW FLOOR ($JQ_SCORE/100, target ≥$JQ_FLOOR) in $LATEST_J. Run 'make journal-lint' for the per-dimension gap list; enrich with real content (no fabrication)." \
-            2>/dev/null || true
+        # Emit to live feed so the warning stays visible even after end output
+        # rolls — but only ONCE per (journal, score). s713 RSI fix: the same
+        # below-floor warning re-fired every close for weeks (×23 for
+        # session-647 alone), and emission-compliance.py had to blacklist
+        # journal_quality as watchdog noise. The console box above still
+        # prints every time; the feed event dedups on a stamp.
+        JQ_STAMP=".state/cache/jq-warned"
+        JQ_KEY="${LATEST_J}:${JQ_SCORE}"
+        if [ "$(cat "$JQ_STAMP" 2>/dev/null)" != "$JQ_KEY" ]; then
+            ./scripts/emit.sh stuck journal_quality \
+                "JOURNAL BELOW FLOOR ($JQ_SCORE/100, target ≥$JQ_FLOOR) in $LATEST_J. Run 'make journal-lint' for the per-dimension gap list; enrich with real content (no fabrication)." \
+                2>/dev/null || true
+            mkdir -p .state/cache && printf '%s\n' "$JQ_KEY" > "$JQ_STAMP" 2>/dev/null || true
+        fi
     fi
 fi
 COMPLIANCE_OUT=$(cat "$TMPDIR_END/compliance" 2>/dev/null || echo "")

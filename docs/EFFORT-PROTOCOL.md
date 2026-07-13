@@ -52,7 +52,7 @@ Before declaring a target blocked, or falling back to `sorry`, or writing "this 
 | **Experiments written** | ≥ 3 `example` / `#check` probes | Validate type behavior before committing to a 20+-line proof |
 | **Mathlib search** | ≥ 1 documented `grep`/`exact?` session | Record what was searched and what was or wasn't found |
 | **Counterexample search** | ≥ 1 `decide` / `norm_num` on concrete instance | Catches vacuity + false statements early |
-| **Token investment** | ≥ 200k tokens *on this target* | Not session-wide — per target |
+| **Token investment** | ≥ the difficulty tier's *expected spend* (§ Per-target token quotas: TRIVIAL 10–30k · EASY 50–100k · MEDIUM 100–300k · HARD 300k–1M) | Per target, not session-wide. (s713 fix: the old blanket "≥ 200k" here contradicted the quota table's TRIVIAL bail-at-50k — the table governs.) |
 
 Effort check verdict:
 
@@ -131,7 +131,7 @@ Escalate through structurally distinct approaches; let multiple strategies prove
 5. **Brute-force sweep.** `make brute TARGET=<name>` — automated tactic sweep (`rfl`/`simp`/`decide`/`omega`/`aesop`/`nlinarith`/…), then AXLE (`sorry2lemma`/`disprove`) and parallel dispatch. This is the literal "brute force if need be" step. Cheap goals often fall here for free; `APPLY=1` keeps a winner.
 6. **Parallel dispatch.** `make prove TARGET=<name>` → launch 3 agents on 3 distinct strategies. First-wins; kills single-strategy lock-in.
 7. **Statement verification (re-run).** If 1–6 all fail, the most likely explanation is the statement itself. Re-run the pre-attempt checklist with extra scrutiny. Consider whether the theorem needs restructuring. NOTE: a verification re-run is NOT a proof attempt — it does not clear RED or reset the staleness clock. To exempt a target as a statement-finding you need corroborating evidence (a committed counterexample / `false-statement` tag), not just a `STATEMENT:` reason.
-7. **Mathlib-gap classification.** Only after 1–6 fail and no counterexample is found: formally classify as Mathlib-blocked. This requires naming the specific missing lemma (not "we need more analysis infrastructure" — a specific lemma name or signature).
+8. **Mathlib-gap classification.** Only after 1–7 fail and no counterexample is found: formally classify as Mathlib-blocked. This requires naming the specific missing lemma (not "we need more analysis infrastructure" — a specific lemma name or signature). Per the s397 charter, also name the in-house build-target file + rough LOC (`docs/YANG-MILLS-CONSTRUCTION.md` §3).
 
 An attempt is logged **on the ladder step it belongs to**, not as a free-form narrative. Use:
 

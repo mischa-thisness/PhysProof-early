@@ -32,10 +32,12 @@ overview; the protocol doc is the fine print.
      │                  │      │  (warm end→start)│
      └────────┬─────────┘      └────────┬─────────┘
               │                         │
-              │                         │ regime = LAND?
-              │                         │    yes → STOP (5h reset countdown
-              │                         │    no  → next iteration  is informational only)
-              ▼                         ▼
+              │                         │ regime gate (s397 charter):
+              │                         │   LAND → informational, redirect to
+              │                         │   make build-queue; next iteration.
+              │                         │   Stops ONLY on regime_error /
+              │                         │   SVG smoke gate / rate-limit /
+              ▼                         ▼   failed lifecycle step / loop-end.
           commit + push           commit + push, back to PROOF WORK
 ```
 
@@ -195,10 +197,16 @@ Driver: `scripts/session-loop.sh`. Three actions:
 - `bash scripts/session-loop.sh start` — cold init (like `make session`
   plus writes `.session-loop-protocol.md`).
 - `bash scripts/session-loop.sh resume "<summary>"` — warm `end → start`
-  for the next iteration. **Stops on:**
-  - Budget ≥ 85 % of 5 h window (from activity.log)
-  - Regime = LAND (`regime-detect.py` says proof pool exhausted)
-  - `regime-detect.py` crash (fail-closed since session 309)
+  for the next iteration. **Stops on** (s397 charter — see
+  `docs/LAND-CRITERIA.md` § Loop-stop conditions; the old "budget ≥ 85 %"
+  and "regime = LAND" stops are retired, s320/s397):
+  - `regime_error` — `regime-detect.py` produced no JSON (fail-closed)
+  - SVG smoke-gate failure on the latest session SVG
+  - A failed end/start lifecycle step (fail-closed)
+  - Genuine rate-limit (429/529) or explicit `make loop-end`
+  - Regime = LAND is **informational**: the iteration redirects to
+    `make build-queue` (charter §3) and the loop continues
+    (stop-reason log shows `regime_land_informational`)
 - `bash scripts/session-loop.sh end "<summary>"` — cold teardown (like
   `make end`, removes `.session-loop-state.json`).
 
@@ -244,8 +252,9 @@ event emitted. Answers "why did the loop stop?" without log diving.
 | Effort audit | end-session.sh:472 | Blocks commit on under-invested targets |
 | Phantom-stub | end-session.sh:797 | Skips commit on empty auto-journal |
 | Reset countdown | session-loop.sh budget | Reports 5h until allowance refresh (informational; never stops loop) |
-| Regime | session-loop.sh check_regime | Stops loop on LAND (fail-closed). Only programmatic stop signal. |
-| Integrity check | INTEGRITY_CHECKS (23 dims) | Warns (not blocks) at session start/end |
+| Regime | session-loop.sh check_regime | LAND = informational redirect to build queue (s397); stops only on regime_error (fail-closed) |
+| SVG smoke | session-loop.sh resume → smoke-session-svg.py --strict | Blocks the cycle on a broken/overlapping session SVG |
+| Integrity check | INTEGRITY_CHECKS (22 dims) | Warns (not blocks) at session start/end |
 
 ---
 

@@ -45,7 +45,7 @@ A theorem of shape `theorem foo (h : G) : ∃ x, G := ⟨x, h⟩` — the hypoth
 
 **In plain terms.** Think of a **climbing route that won't let you call it impossible** until you've logged real attempts — five tries from different holds, three genuinely distinct strategies, a few quick probes, a look at the guidebook (Mathlib), and an honest search for a way it can't be done. Only after clearing every gate may a proof obligation be marked blocked rather than just abandoned. Until then the verdict is `RED`: the target hasn't earned the right to a `sorry` yet. The protocol turns giving up into something you have to qualify for.
 
-Per-target minimum thresholds before a `sorry` can be legitimately declared blocked: ≥ 5 attempts logged, ≥ 3 structurally distinct strategies tried, ≥ 3 `example`/`#check` probes run, ≥ 1 Mathlib search, ≥ 1 counterexample attempt, ≥ 200k tokens spent. A "RED" verdict means the target hasn't earned the right to a `sorry` yet.
+Per-target minimum thresholds before a `sorry` can be legitimately declared blocked: ≥ 5 attempts logged, ≥ 3 structurally distinct strategies tried, ≥ 3 `example`/`#check` probes run, ≥ 1 Mathlib search, ≥ 1 counterexample attempt, plus token spend matching the target's difficulty tier (TRIVIAL 10–30k up to HARD 300k–1M — see docs/EFFORT-PROTOCOL.md § Per-target token quotas). A "RED" verdict means the target hasn't earned the right to a `sorry` yet.
 
 ### silent findings {#silent-findings}
 
@@ -445,6 +445,6 @@ The self-referential capstone: the proof that physics is computation is itself a
 
 *Last updated:
 <!-- AUTO-STATE:session -->
-711
+713
 <!-- /AUTO-STATE:session -->
 (refilled by `scripts/update-doc-state.py` on every `make end`).*

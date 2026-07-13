@@ -137,8 +137,31 @@ if [ -n "${GAP_LIST:-}" ]; then
     echo "  ⚠ Session-number gaps detected: $GAP_LIST"
     echo "    (run 'python3 scripts/annotate-corrupt-stubs.py' to create"
     echo "     placeholders; see META/journal-audit-2026-05-26.md § Bug E)"
-    bash scripts/emit.sh stuck "session_gap_detector" \
-        "missing journal numbers: $GAP_LIST" 2>/dev/null || true
+    # s713 RSI fix: emit only gaps NOT already alarmed. The detector fired the
+    # identical 'missing journal numbers: 499..506' stuck event 82 times across
+    # s633-s712 (a known permanent gap — phantom stubs deleted in c60b85603),
+    # which emission-compliance.py had to classify as watchdog-impostor noise.
+    # A durable baseline (.state/known-journal-gaps, git-tracked) makes the
+    # alarm what it was designed to be: a NEW-gap detector. Console warning
+    # above still prints every session; only the live-feed event dedups.
+    NEW_GAPS=$(python3 - "$GAP_LIST" .state/known-journal-gaps <<'PYGAPS' 2>/dev/null
+import os, sys
+gaps = set(x for x in sys.argv[1].split(',') if x.strip())
+path = sys.argv[2]
+known = set()
+if os.path.exists(path):
+    known = set(x.strip() for x in open(path) if x.strip())
+new = sorted(gaps - known, key=int)
+os.makedirs(os.path.dirname(path), exist_ok=True)
+with open(path, 'w') as f:
+    f.write('\n'.join(sorted(known | gaps, key=int)) + '\n')
+print(','.join(new))
+PYGAPS
+)
+    if [ -n "${NEW_GAPS:-}" ]; then
+        bash scripts/emit.sh stuck "session_gap_detector" \
+            "missing journal numbers (new since last check): $NEW_GAPS" 2>/dev/null || true
+    fi
 fi
 
 # Persist session number so subprocesses (mark-briefing-ingested.sh,

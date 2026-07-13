@@ -2334,7 +2334,9 @@ def compose() -> str:
     # distribution. Numeric companion to the dashboard Confidence card +
     # bottom-right node-card badge. Same buckets, same data.
     awareness_blocks.append(("Confidence histogram (per-file 8-axis rating)", s_confidence_histogram()))
-    awareness_blocks.append(("Integrity check (23 dimensions)", s_integrity()))
+    # s713: title said "23 dimensions" — the exact retired branding
+    # AUDIT-PROTOCOL.md § Count note bans ("use 22, never 23").
+    awareness_blocks.append(("Integrity check (22 dimensions)", s_integrity()))
     awareness_blocks.append(("In-house build-queue inventory (shared across open sorrys)", s_mathlib_blockers()))
     awareness_blocks.append(("Permanent admissions (preserve as written)", s_permanent_admissions()))
     # Statement-level findings (s348 iter 6): sorrys whose latest failed
