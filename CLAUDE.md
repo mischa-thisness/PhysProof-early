@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-13T14:29:11-06:00 -->
+<!-- Last updated: 2026-07-13T15:03:55-06:00 -->
 
 ## Current Project State
 
@@ -349,17 +349,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       716 sessions
+       717 sessions
 
 ### Next Priority
-1. **The spectral-theorem construction** (`E(S) = 1_S(P₀)` for the
-   in-house `SpectralMeasure` — i.e., give `SpectralMeasure` its
-   defining compatibility law and construct it for the diagonal/
-   multiplication models where the s588–s668 arc is strong). This is
-   now the *only* mathematical prerequisite on the CPT rung, and it is
-   the same construction `spectral_theorem_axiom` awaits — double
-   leverage.
-2. **prop-2026-06-15-002** — the decision dossier is unchanged
-   (option A recommended); 28 days open.
-3. **Pass 28** (validation campaign) still queued.
+1. **The calculus tie** `integralBounded (diagPVM b lam) f =
+   diagOnBasis b (f ∘ lam)` (~150 LOC predicted) — completes the
+   diagonal spectral theorem.
+2. **Re-found `MassGapToyModel`** on `diagPVM` (the s588 arc's gap
+   statement becomes a `HasMassGap` instance of a real PVM).
+3. **CPT ladder, diagonal instance**: prove intertwining ⟹ fixity for
+   `diagPVM` — the full ladder worked end-to-end in the model.
+4. **pexp horizons at s718**: gap_detector_emits, directive_fail_count,
+   manual_metrics_overdue, loop_failclosed_stops (all due next session).
 - …(truncated — see latest journal)
