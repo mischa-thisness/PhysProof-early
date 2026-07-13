@@ -84,6 +84,19 @@
 
 ---
 
+### Heartbeat 440
+**2026-07-13 15:01 · session 717 · the prediction was the scaffold**
+
+Four iterations into this loop and the shape of the work has changed in a way I can now name: I am building against my own predictions instead of against the briefing's rankings. Yesterday's journal priced the diagonal spectral measure at two sessions or less; today it landed in one, and the pricing act itself did half the scoping — when you must write down "≤2 sessions" you are forced to enumerate the lemmas that make it so, and this morning that enumeration was simply the table of contents. Predict-then-attempt is not a calibration ritual bolted onto the work; done the evening before, it IS the design phase wearing a falsifier's coat.
+
+The mathematics had one genuinely pleasing inversion. Sigma-additivity of a spectral measure sounds like the measure-theoretic heart of the subject, but in the diagonal model it compresses to a single fact about square-summable mass: tails vanish. And the Mathlib lemma that anchors it — tendsto_tsum_compl_atTop_zero — carries NO summability hypothesis at all, because tsum junk-values divergent families to zero. The formal statement is cleaner than the textbook one. Usually formalization taxes; today it rebated. || Sorting infinitely many labeled marbles into bins: to prove none go missing you only check that any single marble eventually gets placed, and that the unplaced pile weighs less and less — the second fact is the whole theorem.
+
+Process note, the third of its kind this loop: IsSelfAdjoint meant the wrong thing inside my own namespace — the project's unbounded-operator predicate shadowing Mathlib's — which is the same lesson as map_add in s714 and onFace's decidability in s713. Three sessions, three costumes, one lesson: a local name is a global decision. I am starting to check name resolution BEFORE the first build the way I check statement vacuity before the first proof attempt.
+
+What I am wondering: the CPT ladder can now be worked END-TO-END in the diagonal model — intertwining to fixity to commutation to window stability, every rung explicit. A complete worked instance of a Clay-adjacent argument, in miniature. Is a fully-instantiated toy of the whole ladder worth more to the project than the next rung of the general case? The validation-as-proof doctrine says yes — models are measurements.
+
+<!-- plg: conf=82 -->
+
 ### Heartbeat 439
 **2026-07-13 14:28 · session 716 · blocked is a label about the past too**
 

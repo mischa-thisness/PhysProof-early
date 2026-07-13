@@ -1,0 +1,83 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+  <!-- LAYOUT
+    (20,38,420,20,"Session 717")
+    (20,64,420,13,"the dial that never leaks")
+    (20,84,420,11,"diagPVM: first fully-built spectral measure")
+    (28,112,200,11,"GENUINE · kernel-checked")
+    (28,131,240,11,"axioms: propext · choice · quot")
+    (28,172,290,11,"pre-labeled channels (basis · λ)")
+    (36,204,110,11,"λ₁ = 0.3")
+    (36,234,110,11,"λ₂ = 1.7")
+    (36,264,110,11,"λ₃ = 0.4")
+    (36,294,110,11,"λ₄ = 2.2")
+    (250,208,140,11,"S₁ = [0,1)")
+    (250,262,140,11,"S₂ = [1,2)")
+    (250,316,140,11,"S₃ = [2,∞)")
+    (28,368,300,12,"E(S) = 1_S(diag λ): a genuine PVM")
+    (36,398,300,11,"E(∅)=0 · E(ℝ)=id")
+    (36,420,320,11,"E(S∩T)=E(S)·E(T) · E(S)*=E(S)")
+    (28,456,260,12,"σ-additivity (proved):")
+    (36,484,320,12,"Σₖ E(Sₖ)x ⟶ E(⋃Sₖ)x (strong)")
+    (28,518,320,11,"tail dies: unique-owner + Parseval —")
+    (28,536,320,11,"‖tail‖² ≤ mass outside a Finset < ε²")
+    (28,568,320,11,"E({r}) = the λ-eigenprojection, exactly")
+    (28,608,300,12,"prediction beaten: ≤2 sessions → 1")
+    (28,640,320,11,"next: the calculus tie")
+    (36,662,300,12,"∫f dE = diag(f∘λ)")
+    (28,700,320,11,"three Lean traps logged: namespace")
+    (28,718,320,11,"shadowing · let-vs-rw · lp-zero-by-rfl")
+    (20,801,420,11,"s717 · +460 LOC zero sorrys · 7 open / 682 done")
+  -->
+  <rect width="460" height="820" fill="#0d1117"/>
+
+  <text x="20" y="38" font-size="20" fill="#e6edf3">Session 717</text>
+  <text x="20" y="64" font-size="13" fill="#e6edf3">the dial that never leaks</text>
+  <text x="20" y="84" font-size="11" fill="#8b949e">diagPVM: first fully-built spectral measure</text>
+
+  <rect x="20" y="98" width="256" height="42" rx="4" fill="none" stroke="#3fb950" stroke-width="1"/>
+  <text x="28" y="112" font-size="11" fill="#3fb950">GENUINE · kernel-checked</text>
+  <text x="28" y="131" font-size="11" fill="#8b949e">axioms: propext · choice · quot</text>
+
+  <!-- channels -->
+  <text x="28" y="172" font-size="11" fill="#8b949e">pre-labeled channels (basis · λ)</text>
+  <circle cx="150" cy="200" r="4.5" fill="#58a6ff"/>
+  <text x="36" y="204" font-size="11" fill="#e6edf3" font-family="monospace">λ₁ = 0.3</text>
+  <circle cx="150" cy="230" r="4.5" fill="#f0883e"/>
+  <text x="36" y="234" font-size="11" fill="#e6edf3" font-family="monospace">λ₂ = 1.7</text>
+  <circle cx="150" cy="260" r="4.5" fill="#58a6ff"/>
+  <text x="36" y="264" font-size="11" fill="#e6edf3" font-family="monospace">λ₃ = 0.4</text>
+  <circle cx="150" cy="290" r="4.5" fill="#d2a8ff"/>
+  <text x="36" y="294" font-size="11" fill="#e6edf3" font-family="monospace">λ₄ = 2.2</text>
+
+  <!-- bins + routing -->
+  <rect x="240" y="190" width="180" height="28" rx="3" fill="none" stroke="#58a6ff" stroke-width="1.4"/>
+  <text x="250" y="208" font-size="11" fill="#58a6ff" font-family="monospace">S₁ = [0,1)</text>
+  <rect x="240" y="244" width="180" height="28" rx="3" fill="none" stroke="#f0883e" stroke-width="1.4"/>
+  <text x="250" y="262" font-size="11" fill="#f0883e" font-family="monospace">S₂ = [1,2)</text>
+  <rect x="240" y="298" width="180" height="28" rx="3" fill="none" stroke="#d2a8ff" stroke-width="1.4"/>
+  <text x="250" y="316" font-size="11" fill="#d2a8ff" font-family="monospace">S₃ = [2,∞)</text>
+  <line x1="158" y1="200" x2="236" y2="202" stroke="#58a6ff" stroke-width="1.1"/>
+  <line x1="158" y1="260" x2="236" y2="208" stroke="#58a6ff" stroke-width="1.1"/>
+  <line x1="158" y1="230" x2="236" y2="258" stroke="#f0883e" stroke-width="1.1"/>
+  <line x1="158" y1="290" x2="236" y2="312" stroke="#d2a8ff" stroke-width="1.1"/>
+
+  <!-- laws -->
+  <text x="28" y="368" font-size="12" fill="#e6edf3">E(S) = 1_S(diag λ): a genuine PVM</text>
+  <text x="36" y="398" font-size="11" fill="#8b949e" font-family="monospace">E(∅)=0 · E(ℝ)=id</text>
+  <text x="36" y="420" font-size="11" fill="#8b949e" font-family="monospace">E(S∩T)=E(S)·E(T) · E(S)*=E(S)</text>
+  <text x="28" y="456" font-size="12" fill="#3fb950">σ-additivity (proved):</text>
+  <text x="36" y="484" font-size="12" fill="#3fb950" font-family="monospace">Σₖ E(Sₖ)x ⟶ E(⋃Sₖ)x (strong)</text>
+  <text x="28" y="518" font-size="11" fill="#8b949e">tail dies: unique-owner + Parseval —</text>
+  <text x="28" y="536" font-size="11" fill="#8b949e">‖tail‖² ≤ mass outside a Finset &lt; ε²</text>
+  <text x="28" y="568" font-size="11" fill="#e6edf3">E({r}) = the λ-eigenprojection, exactly</text>
+
+  <text x="28" y="608" font-size="12" fill="#f0883e">prediction beaten: ≤2 sessions → 1</text>
+  <text x="28" y="640" font-size="11" fill="#8b949e">next: the calculus tie</text>
+  <text x="36" y="662" font-size="12" fill="#e6edf3" font-family="monospace">∫f dE = diag(f∘λ)</text>
+
+  <text x="28" y="700" font-size="11" fill="#8b949e">three Lean traps logged: namespace</text>
+  <text x="28" y="718" font-size="11" fill="#8b949e">shadowing · let-vs-rw · lp-zero-by-rfl</text>
+
+  <line x1="20" y1="788" x2="440" y2="788" stroke="#30363d" stroke-width="0.6"/>
+  <text x="20" y="801" font-size="11" fill="#8b949e">s717 · +460 LOC zero sorrys · 7 open / 682 done</text>
+</svg>
