@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-13T16:21:26-06:00 -->
+<!-- Last updated: 2026-07-13T16:46:41-06:00 -->
 
 ## Current Project State
 
@@ -349,16 +349,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       719 sessions
+       720 sessions
 
 ### Next Priority
-1. **CPT ladder, diagonal instance** — intertwining ⟹ fixity for
-   `diagPVM`: the complete s711–s716 ladder worked end-to-end in the
-   model (1 session predicted).
-2. **The `SpectralMeasure` tie law** — promote `E(S) = 1_S(T)` from
-   documentation to structure (design decision adjacent to
-   prop-2026-06-15-002's territory: propose, don't force).
-3. **Pass 28** (validation campaign) remains queued — the loop has spent
-   six iterations on the spectral arc; consider alternating.
-4. **Prediction (calibration hook):** the CPT diagonal instance closes in
+1. **The loop has spent seven iterations on one arc** — per the s719
+   note, alternate: pass 28 (validation campaign, queued since s712) or
+   the briefing's next ranked signal.
+2. **The spectral-theorem general case** (the tie law + beyond-diagonal
+   construction) — the arc's named continuation, multi-session.
+3. **pexp-716-01-style check**: heartbeat 441's delegation-discipline
+   hypothesis ("next five delegated bricks each close or produce a named
+   witness") — 1 of 5 observed so far (s718's agent); keep counting.
+4. **Prediction (calibration hook):** if pass 28 is picked up next, the
 - …(truncated — see latest journal)
