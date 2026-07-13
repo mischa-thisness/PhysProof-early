@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-13T16:20:46.661479",
+  "generated": "2026-07-13T16:31:58.016243",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -23919,9 +23919,9 @@
       "blocks": [
         "spin_statistics"
       ],
-      "attempts": 29,
-      "last_attempt": "2026-07-13T16:17:13.104331",
-      "last_attempt_notes": "[success] decomposition:hasMassGap-first-witness: s719 brick LANDED (2 build rounds): DiagonalMassGap.lean (~215 LOC, zero sorrys, standard axioms end-to-end). THE FIRST HasMassGap WITNESS in the repository: (a) the missing bounded-to-unbounded bridge ofContinuousLinearMap_isSelfAdjoint (adjoint domain = univ via z := f y; adjoint value pinned by inner nondegeneracy \u2014 easy Hellinger-Toeplitz direction); (b) diagGapOperator + diagSpectralMeasure (honesty note in-module: SpectralMeasure carries no tie law YET \u2014 the rightness of diagPVM is carried by the s717/s718 kernel-checked ties, cited not smuggled); (c) diagPVM_hasMassGap: all three Clay-predicate conjuncts from the s718 corollaries; (d) hasMassGap_exists: for every Delta>0 and every Hilbert basis, a mass-gapped (operator, measure) pair EXISTS \u2014 constructed, not assumed. Traps: the CLM Star instance needs [CompleteSpace H] in scope (variable-block placement); hspec's subtype/toFun coercions close by type-ascription (defeq), not rw.",
+      "attempts": 30,
+      "last_attempt": "2026-07-13T16:40:57.861536",
+      "last_attempt_notes": "[success] decomposition:cpt-ladder-diagonal-instance: s720 brick LANDED (3 build rounds): DiagonalCPTInstance.lean (~350 LOC, zero sorrys, standard axioms). THE MISSING RUNG PROVED IN THE MODEL: operator commutation Theta-T = T-Theta implies PVM conjugation-fixity, hence commutation with every spectral projection, hence window stability \u2014 the complete s711-s716 ladder end-to-end as kernel-checked theorems. Route: eigen-block-diagonality of any commuting antiunitary (antilinearity conjugates the real eigenvalue, so Theta's 'matrix' vanishes between distinct eigenvalues) + coordinates of Theta-x via HasSum.map through Theta.addHom and the new coordCLM + blockwise splitting. hb-442 prediction VERIFIED: 1 session, 6+ arc lemmas reused verbatim. cpt_preserves_mass_gap stays an honest sorry (worked instance != general discharge; NOTE updated to cite the instance). Traps: Pi-level coercion goals close by rfl not simp; lp.single_apply_ne wants E explicit \u2014 Pi.single_eq_of_ne cleaner.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24136,9 +24136,18 @@
           "result": "success",
           "reason": "s719 brick LANDED (2 build rounds): DiagonalMassGap.lean (~215 LOC, zero sorrys, standard axioms end-to-end). THE FIRST HasMassGap WITNESS in the repository: (a) the missing bounded-to-unbounded bridge ofContinuousLinearMap_isSelfAdjoint (adjoint domain = univ via z := f y; adjoint value pinned by inner nondegeneracy \u2014 easy Hellinger-Toeplitz direction); (b) diagGapOperator + diagSpectralMeasure (honesty note in-module: SpectralMeasure carries no tie law YET \u2014 the rightness of diagPVM is carried by the s717/s718 kernel-checked ties, cited not smuggled); (c) diagPVM_hasMassGap: all three Clay-predicate conjuncts from the s718 corollaries; (d) hasMassGap_exists: for every Delta>0 and every Hilbert basis, a mass-gapped (operator, measure) pair EXISTS \u2014 constructed, not assumed. Traps: the CLM Star instance needs [CompleteSpace H] in scope (variable-block placement); hspec's subtype/toFun coercions close by type-ascription (defeq), not rw.",
           "timestamp": "2026-07-13T16:17:13.104331"
+        },
+        {
+          "session": 720,
+          "strategy": "decomposition:cpt-ladder-diagonal-instance",
+          "result": "success",
+          "reason": "s720 brick LANDED (3 build rounds): DiagonalCPTInstance.lean (~350 LOC, zero sorrys, standard axioms). THE MISSING RUNG PROVED IN THE MODEL: operator commutation Theta-T = T-Theta implies PVM conjugation-fixity, hence commutation with every spectral projection, hence window stability \u2014 the complete s711-s716 ladder end-to-end as kernel-checked theorems. Route: eigen-block-diagonality of any commuting antiunitary (antilinearity conjugates the real eigenvalue, so Theta's 'matrix' vanishes between distinct eigenvalues) + coordinates of Theta-x via HasSum.map through Theta.addHom and the new coordCLM + blockwise splitting. hb-442 prediction VERIFIED: 1 session, 6+ arc lemmas reused verbatim. cpt_preserves_mass_gap stays an honest sorry (worked instance != general discharge; NOTE updated to cite the instance). Traps: Pi-level coercion goals close by rfl not simp; lp.single_apply_ne wants E explicit \u2014 Pi.single_eq_of_ne cleaner.",
+          "timestamp": "2026-07-13T16:40:57.861536"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 720,
+      "last_real_attempt_session": 720
     },
     {
       "attempt_history": [
@@ -53028,8 +53037,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

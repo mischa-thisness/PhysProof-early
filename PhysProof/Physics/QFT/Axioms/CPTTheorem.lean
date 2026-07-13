@@ -1871,7 +1871,13 @@ theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
   -- functional calculus `E(S) = 1_S(P₀)` — charter build, multi-session.
   -- (History: s711 landed the hcomm reduction
   -- `cpt_preserves_mass_gap_of_pvm_commutes`; reopened honestly in
-  -- session 647, audit finding 37.)
+  -- session 647, audit finding 37. s720 proved the ENTIRE ladder —
+  -- operator symmetry ⟹ PVM fixity ⟹ commutation ⟹ window stability —
+  -- end-to-end in the diagonal model,
+  -- `Analysis/UnboundedOperator/DiagonalCPTInstance.lean`
+  -- (`diag_window_stability`): the general proof's every step now has
+  -- a kernel-checked worked instance; only the two named general
+  -- ingredients remain.)
   sorry
 
 /-- **CPT window stability, conditional on PVM commutation — the landed
