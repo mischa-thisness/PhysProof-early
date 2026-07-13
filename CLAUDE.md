@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-13T16:46:41-06:00 -->
+<!-- Last updated: 2026-07-13T17:25:30-06:00 -->
 
 ## Current Project State
 
@@ -349,16 +349,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       720 sessions
+       721 sessions
 
 ### Next Priority
-1. **The loop has spent seven iterations on one arc** — per the s719
-   note, alternate: pass 28 (validation campaign, queued since s712) or
-   the briefing's next ranked signal.
-2. **The spectral-theorem general case** (the tie law + beyond-diagonal
-   construction) — the arc's named continuation, multi-session.
-3. **pexp-716-01-style check**: heartbeat 441's delegation-discipline
-   hypothesis ("next five delegated bricks each close or produce a named
-   witness") — 1 of 5 observed so far (s718's agent); keep counting.
-4. **Prediction (calibration hook):** if pass 28 is picked up next, the
-- …(truncated — see latest journal)
+1. **The 19 rescoped M-tier items** (corrections specified in the queue)
+   — next campaign tranche.
+2. **The 98 unpriced items** need the verify-cache keying investigation
+   first (named tooling defect, s712 carry-forward — distinct from
+   today's bound-keying fix).
+3. **The spectral arc's continuation** (general spectral theorem) waits
+   as the alternation's other pole.
+4. **Prediction (calibration hook):** the 19 rescoped land ≥12 in one
+   dedicated session; ≥2 will have gone stale from concurrent landings.

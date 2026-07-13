@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-13T16:46:02.964760",
+  "generated": "2026-07-13T17:24:51.861946",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -50720,7 +50720,7 @@
     },
     {
       "file": "PhysProof/Validation/CrossValidation.lean",
-      "body": "# Cross-Experiment Validation\n\nThis module proves that independent measurements of the same observable are\nmutually consistent (or formally documents tensions where they are not).\n\n## Main results\n\n### Agreement (interval overlap)\n- `bell_2015_pairwise_consistent` : the three 2015 loophole-free Bell test S-parameters have pairwise overlapping intervals\n- `glueball_spectrum_resolved`    : glueball spectrum 0++ < 2++ < 0-+ has pairwise disjoint mass intervals\n\n### Tensions (interval disjointness)\n- `hubble_tension_disjoint` (in CMBTest) : Planck and SH0ES H\u2080 intervals don't overlap\n\n## Physics context\n\nReproducibility is a cornerstone of the scientific method. If two independent\nexperiments measure the same quantity and their uncertainty intervals overlap,\nthe measurements are mutually consistent. If the intervals are disjoint, there\nis a tension that must be resolved \u2014 either one experiment has unaccounted\nsystematics, or there is new physics.\n\n## Connection to Yang-Mills\n\nMultiple lattice QCD groups have computed the glueball spectrum independently.\nCross-validation of these computations strengthens the case that the mass gap\nis a robust prediction, not an artifact of a particular lattice setup.",
+      "body": "# Cross-Experiment Validation\n\nThis module proves that independent measurements of the same observable are\nmutually consistent (or formally documents tensions where they are not).\n\n## Main results\n\n### Agreement (interval overlap)\n- `bell_2015_pairwise_consistent` : the three 2015 loophole-free Bell test S-parameters have pairwise overlapping intervals\n- `glueball_spectrum_resolved`    : glueball spectrum 0++ < 2++ < 0-+ has pairwise disjoint mass intervals\n\n### Tensions (interval disjointness)\n- `hubble_tension_disjoint` (in CMBTest) : Planck and SH0ES H\u2080 intervals don't overlap\n- `aspect_disjoint_from_2015_tests`      : Aspect 1982's S interval [2.685, 2.715] sits above all three 2015 loophole-free intervals \u2014 apparatus/state-dependence of CHSH S, not a QM tension\n\n## Physics context\n\nReproducibility is a cornerstone of the scientific method. If two independent\nexperiments measure the same quantity and their uncertainty intervals overlap,\nthe measurements are mutually consistent. If the intervals are disjoint, there\nis a tension that must be resolved \u2014 either one experiment has unaccounted\nsystematics, or there is new physics.\n\n## Connection to Yang-Mills\n\nMultiple lattice QCD groups have computed the glueball spectrum independently.\nCross-validation of these computations strengthens the case that the mass gap\nis a robust prediction, not an artifact of a particular lattice setup.",
       "id": "cross_validation",
       "label": "Cross-Experiment Validation",
       "phase": 10,
