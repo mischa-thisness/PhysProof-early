@@ -1,0 +1,214 @@
+/-
+Copyright (c) 2026 PhysProof. Released under Apache 2.0.
+
+# The first `HasMassGap` witness: the diagonal model has a mass gap (s719)
+
+`HasMassGap` (PVMIntegration.lean) is the project's Clay-target predicate —
+"the spectrum has no mass in `(0, Δ)` and genuine mass at `[Δ, ∞)`", stated
+about an operator + its spectral measure. Until this module the repository
+had theorems ABOUT the predicate but no nontrivially-constructed instance
+OF it. The s717 `diagPVM` + s718 corollaries make one buildable in ~150
+lines:
+
+* `ofContinuousLinearMap_adjointDomain_eq_top` /
+  `ofContinuousLinearMap_isSelfAdjoint` — the bounded-to-unbounded
+  self-adjointness bridge: a bounded, everywhere-defined, self-adjoint
+  operator is self-adjoint as an `UnboundedOperator` (its adjoint domain
+  is everything, and the adjoint value is pinned by inner-product
+  nondegeneracy). The Hellinger–Toeplitz-adjacent direction the library
+  was missing.
+* `diagGapOperator` — the bounded diagonal operator with real symbol
+  `lam`, wrapped as an `UnboundedOperator`; `diagGapOperator_isSelfAdjoint`.
+* `diagSpectralMeasure` — `diagPVM b lam` packaged as the operator's
+  `SpectralMeasure`. Honesty note: the in-house `SpectralMeasure`
+  structure currently carries NO compatibility law tying `pvm` to `T`
+  (a known, documented gap on the spectral-theorem road); the claim
+  that `diagPVM` is the RIGHT measure for THIS operator is carried by
+  the s717/s718 coordinatewise theorems (`diagPVM_singleton_repr`,
+  `integralBoundedContinuous_diagPVM`: `∫f dE = f(T)` for continuous
+  `f`), cited here rather than smuggled.
+* **`diagPVM_hasMassGap`** — THE WITNESS: a real symbol avoiding
+  `(0, Δ)` with mass at or above `Δ` yields `HasMassGap` for the
+  diagonal operator. Conjuncts are exactly the s718 corollaries.
+* `hasMassGap_exists` — for every `Δ > 0` and every Hilbert basis, a
+  mass-gapped (operator, measure) pair exists (constant symbol `Δ`).
+
+Physics: this is the "a mass-gapped quantum system exists and is
+kernel-checkable" baseline — the trivial-but-honest end of the Yang-Mills
+road. The Clay problem is this statement for the SU(3) Yang-Mills
+Hamiltonian instead of a diagonal toy; every intermediate construction
+(lattice transfer matrices, continuum limits) will discharge the SAME
+predicate this module instantiates for the first time.
+
+Charter Layer 1 — unbounded-operator spectral theory. No axiom, no sorry.
+
+## References
+* Reed & Simon, *Methods I*, VIII.3 — bounded self-adjoint operators as
+  (trivially) self-adjoint unbounded operators; Hellinger–Toeplitz.
+* Jaffe & Witten, *Quantum Yang-Mills theory* (Clay problem statement) —
+  the mass-gap predicate this module's `HasMassGap` witness instantiates
+  in miniature.
+-/
+import PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis
+import PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus
+import PhysProof.Analysis.UnboundedOperator.PVMIntegration
+import PhysProof.Analysis.UnboundedOperator.Adjoint
+import Mathlib.Util.AssertNoSorry
+
+open scoped ENNReal
+open Filter Function
+
+namespace PhysProof
+
+namespace UnboundedOperator
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H]
+
+/-! ### The bounded-to-unbounded self-adjointness bridge -/
+
+/-- The adjoint domain of a bounded everywhere-defined self-adjoint
+    operator is everything: `z := f y` witnesses `⟨y, f x⟩ = ⟨z, x⟩`. -/
+theorem ofContinuousLinearMap_adjointDomain_eq_top
+    {f : H →L[ℂ] H} (hf : _root_.IsSelfAdjoint f) :
+    ((ofContinuousLinearMap f).adjointDomain : Set H) = Set.univ := by
+  refine Set.eq_univ_of_forall (fun y => ?_)
+  refine ⟨f y, fun x => ?_⟩
+  -- ⟨y, f x⟩ = ⟨f y, x⟩ by self-adjointness.
+  have hsymm : ∀ a b : H, @inner ℂ H _ (f a) b = @inner ℂ H _ a (f b) := by
+    intro a b
+    have h := hf.adjoint_eq
+    calc @inner ℂ H _ (f a) b
+        = @inner ℂ H _ ((ContinuousLinearMap.adjoint f) a) b := by rw [h]
+      _ = @inner ℂ H _ a (f b) := ContinuousLinearMap.adjoint_inner_left f b a
+  exact (hsymm y ↑x).symm
+
+/-- **A bounded self-adjoint operator is self-adjoint as an unbounded
+    operator** (the easy Hellinger–Toeplitz direction): the adjoint
+    domain is `⊤`, and the adjoint value at each point is pinned to
+    `f x` by nondegeneracy of the inner product. -/
+theorem ofContinuousLinearMap_isSelfAdjoint
+    {f : H →L[ℂ] H} (hf : _root_.IsSelfAdjoint f) :
+    (ofContinuousLinearMap f).IsSelfAdjoint := by
+  constructor
+  · -- domains: ⊤ = adjointDomain
+    rw [ofContinuousLinearMap_adjointDomain_eq_top hf]
+    rfl
+  · -- values: the chosen adjoint value equals f x
+    intro x hmem
+    set z := (⟨(↑x : H), hmem⟩ :
+      (ofContinuousLinearMap f).adjointDomain).property.choose with hz
+    have hspec := (⟨(↑x : H), hmem⟩ :
+      (ofContinuousLinearMap f).adjointDomain).property.choose_spec
+    -- hspec : ∀ x' : domain, ⟨↑x, f x'⟩ = ⟨z, ↑x'⟩
+    -- Also ⟨↑x, f x'⟩ = ⟨f ↑x, x'⟩, so ⟨z − f ↑x, x'⟩ = 0 for all x' ∈ ⊤.
+    have hsymm : ∀ a b : H, @inner ℂ H _ (f a) b = @inner ℂ H _ a (f b) := by
+      intro a b
+      have h := hf.adjoint_eq
+      calc @inner ℂ H _ (f a) b
+          = @inner ℂ H _ ((ContinuousLinearMap.adjoint f) a) b := by rw [h]
+        _ = @inner ℂ H _ a (f b) := ContinuousLinearMap.adjoint_inner_left f b a
+    have hdiff : ∀ w : H, @inner ℂ H _ (z - f ↑x) w = 0 := by
+      intro w
+      have hw : w ∈ (⊤ : Submodule ℂ H) := trivial
+      have h1 : @inner ℂ H _ (↑x : H) (f w) = @inner ℂ H _ z w := hspec ⟨w, hw⟩
+      -- (the domain of ofCLM is ⊤ and its toFun is f, definitionally)
+      have h2 : @inner ℂ H _ (f ↑x) w = @inner ℂ H _ (↑x : H) (f w) :=
+        hsymm ↑x w
+      rw [inner_sub_left, ← h1, ← h2, sub_self]
+    have hzero : z - f ↑x = 0 := by
+      have := hdiff (z - f ↑x)
+      rwa [inner_self_eq_zero] at this
+    have : z = f ↑x := by
+      have h := sub_eq_zero.mp hzero
+      exact h
+    exact this
+
+/-! ### The diagonal mass-gap witness -/
+
+variable {ι : Type*} [Nonempty ι]
+
+/-- The bounded diagonal operator with real symbol `lam` (bound `M`),
+    wrapped as an `UnboundedOperator` with domain `⊤`. -/
+noncomputable def diagGapOperator (b : HilbertBasis ι ℂ H) (lam : ι → ℝ)
+    (M : ℝ) (hM : ∀ i, ‖(lam i : ℂ)‖ ≤ M) : UnboundedOperator H :=
+  ofContinuousLinearMap (diagOnBasis b (fun i => (lam i : ℂ)) M hM)
+
+/-- The diagonal operator is self-adjoint (real symbol + the bridge). -/
+theorem diagGapOperator_isSelfAdjoint (b : HilbertBasis ι ℂ H) (lam : ι → ℝ)
+    (M : ℝ) (hM : ∀ i, ‖(lam i : ℂ)‖ ≤ M) :
+    (diagGapOperator b lam M hM).IsSelfAdjoint :=
+  ofContinuousLinearMap_isSelfAdjoint
+    (diagOnBasis_isSelfAdjoint b _ M hM (fun i => by
+      simp [Complex.star_def, Complex.conj_ofReal]))
+
+/-- The diagonal PVM packaged as the operator's `SpectralMeasure`.
+
+    **Honesty note.** The in-house `SpectralMeasure` structure carries no
+    compatibility law between `pvm` and `T` — a known, documented gap on
+    the spectral-theorem road (its eventual field is exactly the
+    `E(S) = 1_S(T)` tie). That `diagPVM b lam` is the RIGHT measure for
+    THIS operator is carried by kernel-checked theorems, not assertion:
+    `diagPVM_singleton_repr` (s717 — `E({r})` is the `r`-eigenprojection)
+    and `integralBoundedContinuous_diagPVM` (s718 — `∫f dE` recovers
+    `diagOnBasis (f∘lam)`, i.e. `f(T)`, for continuous `f`; `f = id` on
+    the bounded spectrum recovers `T` itself). -/
+noncomputable def diagSpectralMeasure (b : HilbertBasis ι ℂ H) (lam : ι → ℝ)
+    (M : ℝ) (hM : ∀ i, ‖(lam i : ℂ)‖ ≤ M) :
+    SpectralMeasure (diagGapOperator b lam M hM)
+      (diagGapOperator_isSelfAdjoint b lam M hM) :=
+  ⟨diagPVM b lam⟩
+
+/-- **The first `HasMassGap` witness.** A real symbol that avoids the
+    open window `(0, Δ)` and has mass at or above `Δ` gives the diagonal
+    operator a genuine mass gap — all three conjuncts of the Clay-target
+    predicate, kernel-checked: positivity, empty gap window
+    (`diagProj_gap_window_zero`, s718), and non-vacuous spectral mass
+    (`diagProj_mass_present`, s718). -/
+theorem diagPVM_hasMassGap (b : HilbertBasis ι ℂ H) (lam : ι → ℝ)
+    (M : ℝ) (hM : ∀ i, ‖(lam i : ℂ)‖ ≤ M) (Δ : ℝ) (hΔ : 0 < Δ)
+    (hgap : ∀ i, lam i ∉ Set.Ioo 0 Δ) (hmass : ∃ i, lam i ∈ Set.Ici Δ) :
+    HasMassGap (diagGapOperator b lam M hM)
+      (diagGapOperator_isSelfAdjoint b lam M hM)
+      (diagSpectralMeasure b lam M hM) Δ :=
+  ⟨hΔ,
+   fun _S hS => diagProj_gap_window_zero b lam hgap hS,
+   diagProj_mass_present b lam hmass⟩
+
+/-- **Existence, fully discharged**: for every `Δ > 0` and every Hilbert
+    basis, a mass-gapped (operator, spectral measure) pair exists — the
+    constant symbol `Δ` witnesses it. "A mass-gapped quantum system
+    exists" is now a theorem with a constructed witness, the honest
+    baseline of the Yang-Mills road. -/
+theorem hasMassGap_exists (b : HilbertBasis ι ℂ H) (Δ : ℝ) (hΔ : 0 < Δ) :
+    ∃ (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+      (E : SpectralMeasure T hsa), HasMassGap T hsa E Δ := by
+  have hM : ∀ _ : ι, ‖((Δ : ℝ) : ℂ)‖ ≤ |Δ| := fun _ => by
+    simp [Complex.norm_real]
+  exact ⟨diagGapOperator b (fun _ => Δ) |Δ| hM,
+    diagGapOperator_isSelfAdjoint b _ |Δ| hM,
+    diagSpectralMeasure b _ |Δ| hM,
+    diagPVM_hasMassGap b _ |Δ| hM Δ hΔ
+      (fun _ h => absurd h.2 (lt_irrefl Δ))
+      ⟨Classical.arbitrary ι, le_refl Δ⟩⟩
+
+/-! ### Inline regression checks -/
+
+#check @ofContinuousLinearMap_isSelfAdjoint
+#check @diagPVM_hasMassGap
+#check @hasMassGap_exists
+
+end UnboundedOperator
+
+end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (s719): the mass-gap witness is entirely sorry-free.
+namespace PhysProof
+assert_no_sorry UnboundedOperator.ofContinuousLinearMap_adjointDomain_eq_top
+assert_no_sorry UnboundedOperator.ofContinuousLinearMap_isSelfAdjoint
+assert_no_sorry UnboundedOperator.diagGapOperator_isSelfAdjoint
+assert_no_sorry UnboundedOperator.diagPVM_hasMassGap
+assert_no_sorry UnboundedOperator.hasMassGap_exists
+end PhysProof
+-- ============================================================

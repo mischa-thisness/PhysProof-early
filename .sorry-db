@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-13T15:58:25.028023",
+  "generated": "2026-07-13T16:09:54.896170",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -23919,9 +23919,9 @@
       "blocks": [
         "spin_statistics"
       ],
-      "attempts": 28,
-      "last_attempt": "2026-07-13T15:54:59.815744",
-      "last_attempt_notes": "[success] parallel:diagonal-calculus-tie-worktree: s718 brick LANDED via worktree agent (applied by diff-and-cp per s576; independently re-verified: build 8637 jobs green, axioms standard-three on the main theorem): DiagonalFunctionalCalculus.lean (608 LOC, zero sorrys, 14 guards). integralBoundedContinuous_diagPVM: int-f-dE(diagPVM) = diagOnBasis(f o lam) for bounded continuous f \u2014 AXIOM-FREE end-to-end (the continuous path avoids the L2-debt axiom entirely). Honest reach maximized: _of_continuousAt variant needs continuity only AT each eigenvalue (covers spectral-window indicators with jumps off the spectrum). STATEMENT-VERIFICATION CATCH: the general measurable-f tie is FALSE (lam constant irrational + singleton indicator: all dyadic samples vanish) \u2014 counterexample documented in-module, Borel upgrade named as future work. Mass-gap corollaries: diagProj_gap_window_zero + diagProj_mass_present. The diagonal spectral theorem is now COMPLETE as a worked model: measure (s717) + calculus tie (s718) + eigenprojections + gap shape.",
+      "attempts": 29,
+      "last_attempt": "2026-07-13T16:17:13.104331",
+      "last_attempt_notes": "[success] decomposition:hasMassGap-first-witness: s719 brick LANDED (2 build rounds): DiagonalMassGap.lean (~215 LOC, zero sorrys, standard axioms end-to-end). THE FIRST HasMassGap WITNESS in the repository: (a) the missing bounded-to-unbounded bridge ofContinuousLinearMap_isSelfAdjoint (adjoint domain = univ via z := f y; adjoint value pinned by inner nondegeneracy \u2014 easy Hellinger-Toeplitz direction); (b) diagGapOperator + diagSpectralMeasure (honesty note in-module: SpectralMeasure carries no tie law YET \u2014 the rightness of diagPVM is carried by the s717/s718 kernel-checked ties, cited not smuggled); (c) diagPVM_hasMassGap: all three Clay-predicate conjuncts from the s718 corollaries; (d) hasMassGap_exists: for every Delta>0 and every Hilbert basis, a mass-gapped (operator, measure) pair EXISTS \u2014 constructed, not assumed. Traps: the CLM Star instance needs [CompleteSpace H] in scope (variable-block placement); hspec's subtype/toFun coercions close by type-ascription (defeq), not rw.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24129,9 +24129,18 @@
           "result": "success",
           "reason": "s718 brick LANDED via worktree agent (applied by diff-and-cp per s576; independently re-verified: build 8637 jobs green, axioms standard-three on the main theorem): DiagonalFunctionalCalculus.lean (608 LOC, zero sorrys, 14 guards). integralBoundedContinuous_diagPVM: int-f-dE(diagPVM) = diagOnBasis(f o lam) for bounded continuous f \u2014 AXIOM-FREE end-to-end (the continuous path avoids the L2-debt axiom entirely). Honest reach maximized: _of_continuousAt variant needs continuity only AT each eigenvalue (covers spectral-window indicators with jumps off the spectrum). STATEMENT-VERIFICATION CATCH: the general measurable-f tie is FALSE (lam constant irrational + singleton indicator: all dyadic samples vanish) \u2014 counterexample documented in-module, Borel upgrade named as future work. Mass-gap corollaries: diagProj_gap_window_zero + diagProj_mass_present. The diagonal spectral theorem is now COMPLETE as a worked model: measure (s717) + calculus tie (s718) + eigenprojections + gap shape.",
           "timestamp": "2026-07-13T15:54:59.815744"
+        },
+        {
+          "session": 719,
+          "strategy": "decomposition:hasMassGap-first-witness",
+          "result": "success",
+          "reason": "s719 brick LANDED (2 build rounds): DiagonalMassGap.lean (~215 LOC, zero sorrys, standard axioms end-to-end). THE FIRST HasMassGap WITNESS in the repository: (a) the missing bounded-to-unbounded bridge ofContinuousLinearMap_isSelfAdjoint (adjoint domain = univ via z := f y; adjoint value pinned by inner nondegeneracy \u2014 easy Hellinger-Toeplitz direction); (b) diagGapOperator + diagSpectralMeasure (honesty note in-module: SpectralMeasure carries no tie law YET \u2014 the rightness of diagPVM is carried by the s717/s718 kernel-checked ties, cited not smuggled); (c) diagPVM_hasMassGap: all three Clay-predicate conjuncts from the s718 corollaries; (d) hasMassGap_exists: for every Delta>0 and every Hilbert basis, a mass-gapped (operator, measure) pair EXISTS \u2014 constructed, not assumed. Traps: the CLM Star instance needs [CompleteSpace H] in scope (variable-block placement); hspec's subtype/toFun coercions close by type-ascription (defeq), not rw.",
+          "timestamp": "2026-07-13T16:17:13.104331"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 719,
+      "last_real_attempt_session": 719
     },
     {
       "attempt_history": [
@@ -53021,8 +53030,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

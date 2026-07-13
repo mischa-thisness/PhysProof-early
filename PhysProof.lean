@@ -407,6 +407,7 @@ import PhysProof.Analysis.UnboundedOperator.AntiunitaryConjugation
 import PhysProof.Analysis.UnboundedOperator.AntiunitaryFunctionalCalculus
 import PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis
 import PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus
+import PhysProof.Analysis.UnboundedOperator.DiagonalMassGap
 import PhysProof.Analysis.UnboundedOperator.MomentumOperatorSpectrum
 import PhysProof.Interactive.Explore
 
