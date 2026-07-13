@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-13T15:14:53.610369",
+  "generated": "2026-07-13T16:09:54.896170",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -23919,9 +23919,9 @@
       "blocks": [
         "spin_statistics"
       ],
-      "attempts": 27,
-      "last_attempt": "2026-07-13T14:58:07.714640",
-      "last_attempt_notes": "[success] decomposition:diagonal-spectral-measure-construction: s717 brick LANDED (5 build iterations): DiagonalPVMOnHilbertBasis.lean (~460 LOC, ZERO sorrys, axioms propext/choice/quot ONLY \u2014 no L2-debt inheritance since integralBounded is not involved). The FIRST fully-constructed spectral-theorem-tie instance in the repo: diagPVM b lam := S -> 1_S(diag lam) proved a genuine ProjectionValuedMeasure \u2014 indicator algebra coordinatewise (idempotent/self-adjoint/empty/univ/inter), finite additivity by disjoint-union indicator addition, SIGMA-ADDITIVITY via the vanishing-tail lemma tendsto_mulLp_norm_zero (Parseval mass in a Finset via tendsto_tsum_compl_atTop_zero \u2014 which needs NO summability hypothesis \u2014 + unique-owner disjointness kills covered coordinates + dominated off-Finset tail). diagPVM_singleton_repr: E({r}) keeps exactly the eigencoordinates. Traps: UnboundedOperator.IsSelfAdjoint shadows Mathlib's inside the namespace (_root_ qualify); stepApprox-style let-bindings need simp-only not rw; lp-zero coercion closes by rfl not lp.coeFn_zero. Next named brick: integralBounded (diagPVM b lam) f = diagOnBasis b (f . lam) \u2014 the functional-calculus tie completing the diagonal model.",
+      "attempts": 28,
+      "last_attempt": "2026-07-13T15:54:59.815744",
+      "last_attempt_notes": "[success] parallel:diagonal-calculus-tie-worktree: s718 brick LANDED via worktree agent (applied by diff-and-cp per s576; independently re-verified: build 8637 jobs green, axioms standard-three on the main theorem): DiagonalFunctionalCalculus.lean (608 LOC, zero sorrys, 14 guards). integralBoundedContinuous_diagPVM: int-f-dE(diagPVM) = diagOnBasis(f o lam) for bounded continuous f \u2014 AXIOM-FREE end-to-end (the continuous path avoids the L2-debt axiom entirely). Honest reach maximized: _of_continuousAt variant needs continuity only AT each eigenvalue (covers spectral-window indicators with jumps off the spectrum). STATEMENT-VERIFICATION CATCH: the general measurable-f tie is FALSE (lam constant irrational + singleton indicator: all dyadic samples vanish) \u2014 counterexample documented in-module, Borel upgrade named as future work. Mass-gap corollaries: diagProj_gap_window_zero + diagProj_mass_present. The diagonal spectral theorem is now COMPLETE as a worked model: measure (s717) + calculus tie (s718) + eigenprojections + gap shape.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24122,6 +24122,13 @@
           "result": "success",
           "reason": "s717 brick LANDED (5 build iterations): DiagonalPVMOnHilbertBasis.lean (~460 LOC, ZERO sorrys, axioms propext/choice/quot ONLY \u2014 no L2-debt inheritance since integralBounded is not involved). The FIRST fully-constructed spectral-theorem-tie instance in the repo: diagPVM b lam := S -> 1_S(diag lam) proved a genuine ProjectionValuedMeasure \u2014 indicator algebra coordinatewise (idempotent/self-adjoint/empty/univ/inter), finite additivity by disjoint-union indicator addition, SIGMA-ADDITIVITY via the vanishing-tail lemma tendsto_mulLp_norm_zero (Parseval mass in a Finset via tendsto_tsum_compl_atTop_zero \u2014 which needs NO summability hypothesis \u2014 + unique-owner disjointness kills covered coordinates + dominated off-Finset tail). diagPVM_singleton_repr: E({r}) keeps exactly the eigencoordinates. Traps: UnboundedOperator.IsSelfAdjoint shadows Mathlib's inside the namespace (_root_ qualify); stepApprox-style let-bindings need simp-only not rw; lp-zero coercion closes by rfl not lp.coeFn_zero. Next named brick: integralBounded (diagPVM b lam) f = diagOnBasis b (f . lam) \u2014 the functional-calculus tie completing the diagonal model.",
           "timestamp": "2026-07-13T14:58:07.714640"
+        },
+        {
+          "session": 718,
+          "strategy": "parallel:diagonal-calculus-tie-worktree",
+          "result": "success",
+          "reason": "s718 brick LANDED via worktree agent (applied by diff-and-cp per s576; independently re-verified: build 8637 jobs green, axioms standard-three on the main theorem): DiagonalFunctionalCalculus.lean (608 LOC, zero sorrys, 14 guards). integralBoundedContinuous_diagPVM: int-f-dE(diagPVM) = diagOnBasis(f o lam) for bounded continuous f \u2014 AXIOM-FREE end-to-end (the continuous path avoids the L2-debt axiom entirely). Honest reach maximized: _of_continuousAt variant needs continuity only AT each eigenvalue (covers spectral-window indicators with jumps off the spectrum). STATEMENT-VERIFICATION CATCH: the general measurable-f tie is FALSE (lam constant irrational + singleton indicator: all dyadic samples vanish) \u2014 counterexample documented in-module, Borel upgrade named as future work. Mass-gap corollaries: diagProj_gap_window_zero + diagProj_mass_present. The diagonal spectral theorem is now COMPLETE as a worked model: measure (s717) + calculus tie (s718) + eigenprojections + gap shape.",
+          "timestamp": "2026-07-13T15:54:59.815744"
         }
       ],
       "proof_kind": "open"

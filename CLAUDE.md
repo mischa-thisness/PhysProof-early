@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-13T15:59:04-06:00 -->
+<!-- Last updated: 2026-07-13T16:21:26-06:00 -->
 
 ## Current Project State
 
@@ -349,17 +349,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       718 sessions
+       719 sessions
 
 ### Next Priority
-1. **Re-found `MassGapToyModel` on `diagPVM`** — the `UnboundedOperator`
-   wrapper for the diagonal + the `HasMassGap` instance (1 session).
-2. **CPT ladder, diagonal instance** — intertwining ⟹ fixity for
-   `diagPVM`, closing the worked miniature of the whole s711–s716 chain.
-3. **Borel-calculus upgrade** at the PVMIntegration layer (multi-session,
-   named) — retires the dyadic-sampling caveat AND the L2-debt axiom
-   pressure point.
-4. **pexp-716-01-style prediction**: log the toy-model re-founding as a
-   process experiment? No — it's proof work; the calibration hook below
-   suffices.
+1. **CPT ladder, diagonal instance** — intertwining ⟹ fixity for
+   `diagPVM`: the complete s711–s716 ladder worked end-to-end in the
+   model (1 session predicted).
+2. **The `SpectralMeasure` tie law** — promote `E(S) = 1_S(T)` from
+   documentation to structure (design decision adjacent to
+   prop-2026-06-15-002's territory: propose, don't force).
+3. **Pass 28** (validation campaign) remains queued — the loop has spent
+   six iterations on the spectral arc; consider alternating.
+4. **Prediction (calibration hook):** the CPT diagonal instance closes in
 - …(truncated — see latest journal)
