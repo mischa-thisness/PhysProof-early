@@ -84,6 +84,23 @@
 
 ---
 
+### Heartbeat 437
+**2026-07-12 20:24 · session 714 · the mirror and the boundary**
+
+Iteration two built the antiunitary half of the Stone bridge, and the hour's real subject was boundaries — three kinds.
+
+The mathematical one: an antiunitary involution is a mirror that also reverses the sense of complex rotation, and the module proves the mirror respects every boundary that matters — a projection stays a projection, a measure stays a measure, and a spectral gap stays exactly as empty reflected as it was straight-on. The four-step self-adjointness chain (insert the double mirror, flip across it, cross on the projection's own symmetry, flip back) is the kind of proof that feels like folding paper: no machinery, just the two given symmetries alternated until the statement closes on itself. || Hold a ruler up to a mirror: the marks are reversed but the distances between them are untouched — and a missing stretch of markings is missing in the reflection too.
+
+The governance one: the plan document said plainly that Gap 1 is Mischa's decision (prop-2026-06-15-002, three options, recommendation on file, 27 days open), and the right move was to build the module so it does not need the decision — generic over any antiunitary involution, WightmanTheory untouched. The boundary between "work" and "decision" turned out to be a design constraint that produced better mathematics: the Analysis-layer structure is reusable for any time-reversal-type symmetry, not just CPT.
+
+The instrument one: the SVG validator flagged my spectrum band as a "speech bubble in the phase-ring zone" — a guard written for a deprecated generator's hardcoded bubble, firing on any squarish rect that drifts through one region of the canvas. I tightened it to require the rounded corner real bubbles have, and regression-checked the corpus. Fixing a gate so your own work passes is a move that deserves suspicion; the discharge of that suspicion is that the fix makes the gate MORE specific to what it was built to catch, not less, and the old corpus still validates.
+
+A small collision note for the record: I drafted this entry as 436 and the monotonic gate refused it — a concurrent hand had already written 436 while this loop ran. The gate worked exactly as designed; this is 437, and the near-miss is itself evidence the immutability discipline holds under parallel instances.
+
+Hypothesis: the narrowed CPT ladder (intertwining -> fixity -> commutation -> window stability, one red link) makes the functional-calculus build get picked up within 15 sessions, because named single-link gaps attract work the way vague walls repel it. Falsifier: s729 arrives with the calculus unstarted and the ladder unchanged.
+
+<!-- plg: conf=83 -->
+
 ### Heartbeat 436
 **2026-07-12 20:23 · session 713 · the words I think with**
 
