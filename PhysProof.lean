@@ -237,6 +237,7 @@ import PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability
 import PhysProof.Foundations.InformationTheory.ShannonEntropy
 import PhysProof.Foundations.InformationTheory.CrossEntropyKL
 import PhysProof.Foundations.InformationTheory.SourceCoding
+import PhysProof.Foundations.InformationTheory.SparseSubframe
 
 -- Foundations: Computable Analysis (Phase 6 — Computable Physics)
 import PhysProof.Foundations.ComputableAnalysis.ComputableReal
@@ -291,6 +292,8 @@ import PhysProof.Foundations.Metatheory.SheafOfSorries
 import PhysProof.CategoryTheory.CechSetCohomology
 import PhysProof.Foundations.Metatheory.ChiangTest
 import PhysProof.Foundations.Metatheory.CompressionIntelligence
+-- Foundations: Metatheory (Phase 10 — Global Workspace / J-lens paper, s713)
+import PhysProof.Foundations.Metatheory.GlobalWorkspace
 
 -- Foundations: Wheeler — "The Universe as a Computer" (Phase 10 — 48 metaphors)
 import PhysProof.Wheeler.Basic
@@ -400,6 +403,7 @@ import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum
 import PhysProof.Analysis.UnboundedOperator.PositionOperatorSpectrum
 import PhysProof.Analysis.UnboundedOperator.MassGapToyModel
 import PhysProof.Analysis.UnboundedOperator.UnitaryConjugation
+import PhysProof.Analysis.UnboundedOperator.AntiunitaryConjugation
 import PhysProof.Analysis.UnboundedOperator.MomentumOperatorSpectrum
 import PhysProof.Interactive.Explore
 

@@ -42,6 +42,7 @@ breaks: A film flip and a level balance can't show antiunitarity — that time r
 -/
 
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
+import PhysProof.Analysis.UnboundedOperator.AntiunitaryConjugation
 import Mathlib.Util.AssertNoSorry
 
 /-!
@@ -1858,13 +1859,19 @@ theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
   refine ⟨hΘ_domain v hv, Θ.preserves_norm v, ?_⟩
   -- NOTE: needs the commutation Θ ∘ E(S) = E(S) ∘ Θ for Borel S ⊆ ℝ,
   -- derived from `_hΘ_intertwines` via Stone's theorem and antiunitary
-  -- conjugation of the PVM (indicator functions are real). That layer is
-  -- not yet built — build-queue item on the Stone/PVM road (reopened
-  -- honestly in session 647, audit finding 37). The REDUCTION from that
-  -- commutation to this conjunct is landed (session 711) as
-  -- `cpt_preserves_mass_gap_of_pvm_commutes` below: once the Stone bridge
-  -- (prop-2026-06-15-002, META/stone-bridge-plan-2026-06-14.md) produces
-  -- `hcomm` from `_hΘ_intertwines`, this sorry closes by applying it.
+  -- conjugation of the PVM (indicator functions are real). s714 BUILT the
+  -- antiunitary side: `Analysis/UnboundedOperator/AntiunitaryConjugation.lean`
+  -- (conjProj / conjPVM / conjPVM_fixed_iff_commutes / mass-gap transports)
+  -- + the composed reduction `cpt_preserves_mass_gap_of_conjPVM_fixed`
+  -- below. What remains is EXACTLY one implication: from
+  -- `_hΘ_intertwines` produce `∀ S, Θ.conjProj (E S) = E S`, which needs
+  -- (a) the poincareRep ↔ spectralMeasureH structural connection — open
+  -- DECISION prop-2026-06-15-002 (options A/B/C,
+  -- META/stone-bridge-plan-2026-06-14.md), and (b) the spectral
+  -- functional calculus `E(S) = 1_S(P₀)` — charter build, multi-session.
+  -- (History: s711 landed the hcomm reduction
+  -- `cpt_preserves_mass_gap_of_pvm_commutes`; reopened honestly in
+  -- session 647, audit finding 37.)
   sorry
 
 /-- **CPT window stability, conditional on PVM commutation — the landed
@@ -1937,12 +1944,73 @@ theorem cpt_preserves_mass_gap_of_pvm_commutes {FieldIndex : Type*} [Fintype Fie
   rw [hv_spec] at h
   exact h.symm
 
+/-- **The CPT operator's generic mathematical core** — the antiunitary
+    involution it is, forgetting the QFT context. Field-for-field: the
+    `AntiunitaryInvolution` structure (Analysis layer, s714) was designed
+    to mirror `CPTOperator` exactly so this conversion is definitional.
+    Through it, every conjugation lemma of
+    `PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean`
+    (conjugated projections, conjugated PVMs, the commutation bridge,
+    the mass-gap-shape transports) applies to `Θ`. -/
+def CPTOperator.toAntiunitaryInvolution {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] (Θ : CPTOperator H) : AntiunitaryInvolution H where
+  toFun := Θ.toFun
+  antilinear := Θ.antilinear
+  antiunitary := Θ.antiunitary
+  involution := Θ.involution
+
+/-- **CPT window stability, conditional on PVM conjugation-fixity — the
+    s714 narrowing of the Stone-bridge gap.**
+
+    Same conclusion as `cpt_preserves_mass_gap`, but taking as hypothesis
+    that the Hamiltonian's PVM is FIXED by antiunitary conjugation:
+    `Θ E(S) Θ = E(S)` for every Borel `S` (the natural output shape of the
+    pending functional-calculus step `Θ P₀ Θ = P₀ ⟹ Θ E(S) Θ = E(S)`).
+    The `AntiunitaryConjugation` bridge
+    (`conjPVM_fixed_iff_commutes`) converts fixity to the pointwise
+    commutation `hcomm`, and the s711 reduction
+    `cpt_preserves_mass_gap_of_pvm_commutes` finishes.
+
+    With this lemma the CPT mass-gap wall is narrowed to EXACTLY one
+    missing implication: from the translation intertwining
+    `Θ U(a) = U(−a) Θ` produce `∀ S, Θ.conjProj (E S) = E S` — which
+    needs (a) the `poincareRep` ↔ `spectralMeasureH` structural connection
+    (open decision `prop-2026-06-15-002`) and (b) the spectral functional
+    calculus (`E(S) = 1_S(P₀)`; charter build). Everything downstream of
+    that implication is now a genuine theorem. -/
+theorem cpt_preserves_mass_gap_of_conjPVM_fixed {FieldIndex : Type*} [Fintype FieldIndex]
+    [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H)
+    (Δ : ℝ) (_hgap : qft.hasMassGap Δ)
+    (Θ : CPTOperator H)
+    /- the Hamiltonian's PVM is fixed by antiunitary conjugation -/
+    (hfix : ∀ S : Set ℝ,
+      Θ.toAntiunitaryInvolution.conjProj (qft.spectralMeasureH.pvm.proj S) =
+        qft.spectralMeasureH.pvm.proj S)
+    /- CPT preserves the common domain (from cpt_theorem, property 2) -/
+    (hΘ_domain : ∀ (w : H), w ∈ qft.commonDomain → Θ.toFun w ∈ qft.commonDomain)
+    (ε : ℝ) (_hε : 0 < ε)
+    (v : H) (hv : v ∈ qft.commonDomain)
+    (hv_spec : (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))).toClm v = v) :
+    Θ.toFun v ∈ qft.commonDomain ∧
+    ‖Θ.toFun v‖ = ‖v‖ ∧
+    (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))).toClm (Θ.toFun v) =
+      Θ.toFun v :=
+  cpt_preserves_mass_gap_of_pvm_commutes qft Δ _hgap Θ
+    (fun S w _ =>
+      (Θ.toAntiunitaryInvolution.conjPVM_fixed_iff_commutes
+        qft.spectralMeasureH.pvm).mp hfix S w)
+    hΘ_domain ε _hε v hv hv_spec
+
 /-! ### Type checks -/
 
 #check @cpt_theorem
 #check @cpt_implies_equal_masses
 #check @cpt_preserves_mass_gap
 #check @cpt_preserves_mass_gap_of_pvm_commutes
+#check @cpt_preserves_mass_gap_of_conjPVM_fixed
+#check @CPTOperator.toAntiunitaryInvolution
 #check @cpt_translation_inner_product
 #check @cpt_mass_expectation_invariant
 #check @CPTOperator.preserves_norm

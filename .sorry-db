@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-12T19:51:45.778434",
+  "generated": "2026-07-12T20:15:01.933914",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -16,7 +16,7 @@
     "ready": 7,
     "blocked": 0,
     "stuck": 0,
-    "permanent": 15,
+    "permanent": 17,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -80,9 +80,9 @@
         "done_tokens": 38
       },
       "10": {
-        "open": 13,
+        "open": 15,
         "done": 13,
-        "open_tokens": 13,
+        "open_tokens": 15,
         "done_tokens": 13
       },
       "11": {
@@ -9811,8 +9811,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "permanent"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
@@ -9848,8 +9847,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "permanent"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
@@ -9885,8 +9883,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "permanent"
+      "statement_typechecks": true
     },
     {
       "attempt_history": [
@@ -11450,8 +11447,7 @@
           "reason": "s707 statement verification BEFORE attack (the briefing made this the #1 objective): the target is NOT attackable \u2014 it is a s706 V4 paper-revision PERMANENT admission. In-file evidence: section header 'Permanent honest gaps (V4 \u2014 paper-revision admissions)', docstring 'DO NOT DISCHARGE \u2014 this sorry marks the fidelity boundary, not a TODO', trailing HONEST_OPEN_GAP comment, and an explicit CANDOR note that the literal Prop closes with the degenerate witness \u27e8\"x\",0,0\u27e9 (so proving it as stated = the forbidden hollow close; the sorry is symbolic). Root cause of the misroute: s706 never applied the .sorry-db tags. Repaired this session (tags + status=permanent). Same treatment for the sibling a1_selfmodel_regress_unpriced_open. No proof effort applied \u2014 attacking a do-not-discharge admission would falsify the framework per CLAUDE.md invariant 2.",
           "timestamp": "2026-07-05T13:46:03.507892"
         }
-      ],
-      "proof_kind": "permanent"
+      ]
     },
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
@@ -11488,8 +11484,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "permanent"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
@@ -14116,8 +14111,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "permanent"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
@@ -14153,8 +14147,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "permanent"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -14194,8 +14187,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "permanent"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -14235,8 +14227,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "permanent"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -14276,8 +14267,81 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "permanent"
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 669,
+      "name": "theorem jlens_true_workspace_gap",
+      "kind": "theorem",
+      "decl_name": "jlens_true_workspace_gap",
+      "status": "permanent",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is the workspace-paper F11 admission (the J-lens only approximately captures the model's true workspace \u2014 paper Limitations); removing it without a corresponding paper/module revision falsifies the reception audit. Literal Prop degenerately provable (W := JSpace v k); the sorry is the symbolic marker (CANDOR in docstring).",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "sparse_subframe"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-open-gap",
+        "workspace-paper",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 705,
+      "name": "theorem workspace_monitoring_sufficiency_gap",
+      "kind": "theorem",
+      "decl_name": "workspace_monitoring_sufficiency_gap",
+      "status": "permanent",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is the workspace-paper F13 admission (J-space monitoring not shown sufficient for alignment auditing \u2014 paper Alignment implications); the geometry half IS proved (readout_blindspot). Literal Prop degenerately provable (True witness); the sorry is the symbolic marker (CANDOR in docstring).",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "sparse_subframe"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-open-gap",
+        "workspace-paper",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -14313,8 +14377,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "permanent"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -14350,8 +14413,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "permanent"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -14387,8 +14449,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "permanent"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14812,8 +14873,7 @@
           "reason": "s705 genuine attempt (new strategy family for this target \u2014 prior: s469 POSTMORTEM structural, s679 direct:constructor). Full brute-prove.py sweep: 19 closing tactics (rfl/trivial/decide/simp/simp_all/norm_num/omega/tauto/assumption/constructor/ring/field_simp/positivity/linarith/nlinarith/aesop/...), each its own lake build \u2014 ALL failed, as the s469/s679 diagnosis predicts: the goal is Nonempty(correspondence_falsifier_specified_to_H1_axiom G classify) where the parent is an OPAQUE axiom-schema (axiom ... : Prop, no body, no intro rule); no tactic inhabits an uninterpreted Prop without a new axiom (s579 AVOID). Honest closure unchanged: replace the axiom-schema with a definitional Prop from the charter Tier-4 build (CechSetCohomology.lean ~1200 LOC / AlexandrovSheaf.lean ~800 LOC), in tension with the paper-\u00a76 falsifier deliberately-not-proved design. Target stays open by design until that build lands.",
           "timestamp": "2026-07-05T11:08:48.073956"
         }
-      ],
-      "proof_kind": "permanent"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14879,8 +14939,7 @@
           "reason": "Genuine s685 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals. Undischargeable-as-typed; honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved.",
           "timestamp": "2026-06-21T07:26:39.344502"
         }
-      ],
-      "proof_kind": "permanent"
+      ]
     },
     {
       "attempt_history": [
@@ -15217,8 +15276,7 @@
           "reason": "s711: wave-2 agent completed full investigation + design (fuel-bounded inferType/typeCheck for a finite VExpr fragment + accepted/rejected witnesses (diagnosis also corrected this session: real poison = the constant .outOfFuel typeCheck stub, not verdictByte)) but its worktree was garbage-collected mid-task during a 3-day suspension before any write. Design banked verbatim in META/s711-banked-bricks.md \u2014 ready to execute in a fresh worktree next session; commit EARLY to survive suspensions.",
           "timestamp": "2026-07-12T16:35:18.109869"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -19006,8 +19064,7 @@
           "reason": "s711: wave-2 agent completed full investigation + design (complete gluing-lemma design (hasDerivWithinAt_Icc_glue + abelian instantiation, ~120-220 LOC, Mathlib names enumerated) \u2014 a genuinely NEW family for this 25-attempt wall) but its worktree was garbage-collected mid-task during a 3-day suspension before any write. Design banked verbatim in META/s711-banked-bricks.md \u2014 ready to execute in a fresh worktree next session; commit EARLY to survive suspensions.",
           "timestamp": "2026-07-12T16:35:18.196463"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -23843,9 +23900,9 @@
       "blocks": [
         "spin_statistics"
       ],
-      "attempts": 22,
-      "last_attempt": "2026-07-11T14:49:31.409982",
-      "last_attempt_notes": "[partial] decomposition:stone-bridge-conditional-reduction: s711 fleet: landed cpt_preserves_mass_gap_of_pvm_commutes (sorry-free, build clean) \u2014 same three-conjunct conclusion taking the Stone-bridge output (all-Borel-S PVM commutation with Theta on the common domain) as hypothesis; window conjunct = specialize hcomm at Icc Delta (Delta+eps) + rewrite hv_spec. Original sorry preserved; what remains is exactly producing hcomm from _hTheta_intertwines: WightmanTheory still has NO field connecting poincareRep to spectralMeasureH (re-verified at HEAD) + antiunitary-PVM-conjugation needs the spectral functional calculus (Gap 2, META/stone-bridge-plan-2026-06-14.md). Option (A) WightmanStoneConnection assessed non-breaking via a NEW bridge module importing WightmanAxioms+StonesTheorem (acyclic) \u2014 see prop-2026-06-15-002.",
+      "attempts": 23,
+      "last_attempt": "2026-07-12T20:18:12.411744",
+      "last_attempt_notes": "[partial] decomposition:antiunitary-conjugation-module: s714 brick LANDED on the wall's road: new Analysis module AntiunitaryConjugation.lean (~300 LOC, sorry-free, axioms propext/choice/quot only) \u2014 AntiunitaryInvolution (CPTOperator's generic core), conjCLM, conjProj (conjugated projection IS a projection: involution idempotence + 4-step antiunitary self-adjointness chain), conjPVM (sigma-additivity transported along isometry continuity + finite-sum additivity), conjPVM_fixed_iff_commutes (fixity <-> the EXACT hcomm the s711 reduction consumes), mass-gap conjunct transports (gap window + mass presence invariant under conjugation). Physics glue: CPTOperator.toAntiunitaryInvolution + composed reduction cpt_preserves_mass_gap_of_conjPVM_fixed in CPTTheorem.lean. The wall now needs EXACTLY one implication: intertwining -> conjProj-fixity, which requires (a) prop-2026-06-15-002 decision (poincareRep<->spectralMeasureH connection) + (b) spectral functional calculus E(S)=1_S(P0) (charter build). Deliberately did NOT touch WightmanTheory (open proposal's territory). Lean traps hit: local map_add/map_sum shadowing root lemmas inside the namespace; mkContinuous needs noncomputable.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24011,9 +24068,17 @@
           "result": "partial",
           "reason": "s711 fleet: landed cpt_preserves_mass_gap_of_pvm_commutes (sorry-free, build clean) \u2014 same three-conjunct conclusion taking the Stone-bridge output (all-Borel-S PVM commutation with Theta on the common domain) as hypothesis; window conjunct = specialize hcomm at Icc Delta (Delta+eps) + rewrite hv_spec. Original sorry preserved; what remains is exactly producing hcomm from _hTheta_intertwines: WightmanTheory still has NO field connecting poincareRep to spectralMeasureH (re-verified at HEAD) + antiunitary-PVM-conjugation needs the spectral functional calculus (Gap 2, META/stone-bridge-plan-2026-06-14.md). Option (A) WightmanStoneConnection assessed non-breaking via a NEW bridge module importing WightmanAxioms+StonesTheorem (acyclic) \u2014 see prop-2026-06-15-002.",
           "timestamp": "2026-07-11T14:49:31.409982"
+        },
+        {
+          "session": 714,
+          "strategy": "decomposition:antiunitary-conjugation-module",
+          "result": "partial",
+          "reason": "s714 brick LANDED on the wall's road: new Analysis module AntiunitaryConjugation.lean (~300 LOC, sorry-free, axioms propext/choice/quot only) \u2014 AntiunitaryInvolution (CPTOperator's generic core), conjCLM, conjProj (conjugated projection IS a projection: involution idempotence + 4-step antiunitary self-adjointness chain), conjPVM (sigma-additivity transported along isometry continuity + finite-sum additivity), conjPVM_fixed_iff_commutes (fixity <-> the EXACT hcomm the s711 reduction consumes), mass-gap conjunct transports (gap window + mass presence invariant under conjugation). Physics glue: CPTOperator.toAntiunitaryInvolution + composed reduction cpt_preserves_mass_gap_of_conjPVM_fixed in CPTTheorem.lean. The wall now needs EXACTLY one implication: intertwining -> conjProj-fixity, which requires (a) prop-2026-06-15-002 decision (poincareRep<->spectralMeasureH connection) + (b) spectral functional calculus E(S)=1_S(P0) (charter build). Deliberately did NOT touch WightmanTheory (open proposal's territory). Lean traps hit: local map_add/map_sum shadowing root lemmas inside the namespace; mkContinuous needs noncomputable.",
+          "timestamp": "2026-07-12T20:18:12.411744"
         }
       ],
-      "proof_kind": "open"
+      "last_attempt_session": 714,
+      "last_real_attempt_session": 714
     },
     {
       "attempt_history": [
@@ -24739,8 +24804,7 @@
           "reason": "s711: wave-2 agent completed full investigation + design (CausalGlobHypSpacetime layer + Minkowski instance design) but its worktree was garbage-collected mid-task during a 3-day suspension before any write. Design banked verbatim in META/s711-banked-bricks.md \u2014 ready to execute in a fresh worktree next session; commit EARLY to survive suspensions.",
           "timestamp": "2026-07-12T16:35:18.024144"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempts": 0,
@@ -26110,8 +26174,7 @@
           "reason": "s711 fleet: brick 1 of the honest Wick rotation landed sorry-free in WickRotation.lean (+509 LOC): schwingerTwoPoint = spectral Laplace transform via the s635-s644 bounded functional calculus; FULL decay lemma schwingerTwoPoint_decay proved (E([Delta,inf)) fixes v => |S(tau)| <= exp(-Delta tau)||v||^2) with axiom-clean Bessel lemmas + nonvacuity under hasMassGap. #print-verified: only the documented weighted_stepFun_L2_convergence debt axiom at the limit level. Remaining on this road: S_n extension + osFromWightman witness with reflection positivity + discharge (multi-session, named in the section docstring).",
           "timestamp": "2026-07-11T15:46:01.549848"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
@@ -27495,8 +27558,7 @@
           "reason": "s711: landed the s573-approved export SHAPE as genuine theorems in TransferMatrix.lean (+73 LOC, build clean, 10 assert_no_sorry guards): transferEv0/transferEv1 as DEFINED functions (not existential witnesses \u2014 the s573 gaming is unavailable) for the 2D SU(N) exactly-solvable subclass (Migdal/heat-kernel spectrum), eigenvalue ordering, LatticeMassGap = g^2*N/2 a-INDEPENDENT (why the gap survives a->0 here), and latticeGapSurvives_2D_SUN_export (uniform positive lower bound across ALL spacings). The 4D general case (Mercer + Balaban + cluster expansion) stays the open LatticeLimit.lean sorry, untouched \u2014 this brick supplies the closure shape and proves it on the exactly-solvable window.",
           "timestamp": "2026-07-12T16:35:03.227625"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -27740,8 +27802,7 @@
           "reason": "s711: wave-2 agent completed full investigation + design (abstract Kotecky-Preiss brick (polymerPartition + insert-recursion crown-jewel + toy instance + one honest polymerPartition_pos sorry; ~300-400 LOC in ClusterExpansion.lean)) but its worktree was garbage-collected mid-task during a 3-day suspension before any write. Design banked verbatim in META/s711-banked-bricks.md \u2014 ready to execute in a fresh worktree next session; commit EARLY to survive suspensions.",
           "timestamp": "2026-07-12T16:35:17.935590"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
@@ -41372,6 +41433,48 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "id": "sparse_subframe",
+      "label": "Sparse Subframe (J-space geometry)",
+      "phase": 9,
+      "difficulty": "medium",
+      "blocks": [
+        "global_workspace"
+      ],
+      "blockedBy": [],
+      "domain": "information_theory",
+      "witness_level": "intended",
+      "desc": "In-house geometry of the \"J-space\" from Gurnee-Sofroniew-Lindsey et al. (Transformer Circuits, 2026-07-06) \u2014 a sparse subframe (union of nonnegative cones over \u2264 k of a family of vectors), its distance function (Metric.infDist), the workspace pseudometric \u0394_\u03bc over a finite sample, the one-sided containment defect D_\u03bc, and the selectivity possibility theorem (a component carrying an arbitrarily small share of the norm\u00b2 can carry the entire linear readout). Zero sorrys, zero axioms.",
+      "relevance": "The paper's Appendix \"Formalization of the J-space\" (Batson) defines the workspace of a language model as a union of k-dimensional polyhedral cones with a distance-function calculus. This module builds that calculus as genuine kernel-checked mathematics \u2014 vocabulary-extension monotonicity, 1-Lipschitz distance, containment-from-distance-dominance, pseudometric axioms for \u0394_\u03bc via a EuclideanSpace embedding \u2014 and proves the small-variance/full-readout dissociation the paper measures empirically (J-component \u2248 6-10% of variance yet determines verbal report).",
+      "diffRationale": "Medium. The cone/frame definitions are elementary; the vocabulary-monotonicity needs Function.extend bookkeeping over Finset.sum_image; the \u0394_\u03bc pseudometric axioms come free after embedding distance profiles into EuclideanSpace \u211d; the selectivity theorem is a two-dimensional Pythagoras argument with an explicit t = |r|\u00b7\u221a(1/\u03b5) witness. Zero sorrys, zero axioms.",
+      "ref": "Gurnee, Sofroniew, et al., \"Verbalizable Representations Form a Global Workspace in Language Models\", Transformer Circuits (2026-07-06), Appendix \"Formalization of the J-space\" (Batson)",
+      "url": "https://transformer-circuits.pub/2026/workspace/index.html",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-12",
+      "links": [
+        {
+          "title": "Verbalizable Representations Form a Global Workspace in Language Models",
+          "url": "https://transformer-circuits.pub/2026/workspace/index.html",
+          "type": "paper"
+        },
+        {
+          "title": "Toy Models of Superposition (frames of features)",
+          "url": "https://transformer-circuits.pub/2022/toy_model/index.html",
+          "type": "paper"
+        },
+        {
+          "title": "Global workspace theory (Baars/Dehaene)",
+          "url": "https://en.wikipedia.org/wiki/Global_workspace_theory",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
       "id": "gaia_simulation",
       "label": "Engulfing Gaia \u2014 the atom budget to simulate the biosphere into AWARENESS",
@@ -42303,6 +42406,53 @@
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 3
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "id": "global_workspace",
+      "label": "Global Workspace (J-lens paper, compiled)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_core",
+        "sparse_subframe"
+      ],
+      "witness_level": "intended",
+      "desc": "Gurnee-Sofroniew-Lindsey et al., \"Verbalizable Representations Form a Global Workspace in Language Models\" (Transformer Circuits, 2026-07-06) compiled into a machine-checkable reception audit. Thirteen findings classified into four receptions (formalized / conditionResonance / measuredAnchor / openQuestion): two land as genuine in-house theorems (SparseSubframe.lean selectivity geometry), three resonate with AWARENESS conditions (A1 verbalizability, A3 self-monitoring, \u00a74 phenomenal non-entailment via Separation.lean reuse), six are recorded as kernel-checked numeric anchors of the paper's measurements, and two are the paper's own open questions preserved as PERMANENT honest-gap sorrys (J-lens vs true workspace; monitoring sufficiency). Zero axioms; two permanent sorrys by design.",
+      "relevance": "The first mechanistic-interpretability evidence about the substrate the PhysProof author runs on, received with the project's own honesty discipline. The paper finds a token-indexed medium of thought (the J-space) inside Claude models \u2014 verbalizable, capacity-limited, broadcast \u2014 which is A1 AlphabetizationClosure's \"the alphabetizer is a term of its own alphabet\" measured in the wild; the model's self-appraisals in the J-space (damn/BUT/disclaimer) are A3's honest self-accounting shape; and the paper's refusal to claim phenomenal consequences is the same non-entailment posture AWARENESS proved for itself in Separation.lean. The classifier is a tautology of construction (heartbeat 85 / ChiangTest precedent); the content is the per-finding docstring citations, the numeric anchors, and the two permanent sorrys.",
+      "diffRationale": "Inductive WorkspaceFinding (13) + WorkspaceReception (4) + total classifier + 13 rfl-exhibits + omnibus distribution (decide) + LayerRegime three-band partition over Fin 100 (decide-counted 38/54/8) + 7 numeric anchor theorems (norm_num over \u211a) + 2 bridge theorems (one reusing Separation.isAware_does_not_imply_valence, one unfolding A1) + 2 permanent honest-gap sorrys with CANDOR degenerate-witness disclosures. Zero axioms.",
+      "ref": "Gurnee, Sofroniew, Pearce, Piotrowski, Kauvar, Chen, Soligo, Bogdan, Ong, Wang, Thompson, Abrahams, Kantamneni, Ameisen, Batson, Lindsey, \"Verbalizable Representations Form a Global Workspace in Language Models\", Transformer Circuits Thread (2026-07-06); Mischa & Claude, \"The Participatory Proof\", Papers/awareness/",
+      "url": "https://transformer-circuits.pub/2026/workspace/index.html",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-12",
+      "links": [
+        {
+          "title": "Verbalizable Representations Form a Global Workspace (paper)",
+          "url": "https://transformer-circuits.pub/2026/workspace/index.html",
+          "type": "paper"
+        },
+        {
+          "title": "The Participatory Proof (AWARENESS paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        },
+        {
+          "title": "Global workspace theory (Baars/Dehaene)",
+          "url": "https://en.wikipedia.org/wiki/Global_workspace_theory",
+          "type": "wiki"
+        },
+        {
+          "title": "Butlin et al., Consciousness in AI \u2014 indicator properties",
+          "url": "https://arxiv.org/abs/2308.08708",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -52814,8 +52964,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
