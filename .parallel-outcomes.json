@@ -1,13 +1,50 @@
 {
   "scope": "all-sessions",
-  "per_family": {},
-  "per_session": {},
-  "per_target": {},
+  "per_family": {
+    "diagonal-calculus-tie-worktree": {
+      "total": 1,
+      "success": 1,
+      "partial": 0,
+      "fail": 0,
+      "success_rate": 1.0,
+      "targets_seen": [
+        "cpt_preserves_mass_gap"
+      ]
+    }
+  },
+  "per_session": {
+    "718": {
+      "dispatches": 1,
+      "landings": 1
+    }
+  },
+  "per_target": {
+    "cpt_preserves_mass_gap": {
+      "diagonal-calculus-tie-worktree": {
+        "success": 1,
+        "partial": 0,
+        "fail": 0,
+        "total": 1,
+        "last_session": 718,
+        "last_result": "success",
+        "last_detail": ""
+      }
+    }
+  },
   "hot_targets": [],
   "dispatch_diversity": {
-    "samples": [],
-    "avg_diversity_recent": 0.0,
-    "sample_count": 0,
+    "samples": [
+      {
+        "session": 718,
+        "target": "cpt_preserves_mass_gap",
+        "families": [
+          "diagonal-calculus-tie-worktree"
+        ],
+        "diversity": 1
+      }
+    ],
+    "avg_diversity_recent": 1.0,
+    "sample_count": 1,
     "note": "s356 baseline. Watch the rolling avg as new parallel:* dispatches accumulate; ASSIGNED-strategy framing intends diversity \u2192 3 on hot targets."
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-13T21:03:28Z",
+  "generated_at": "2026-07-13T21:58:38Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -216,45 +216,6 @@
       ]
     },
     {
-      "name": "theorem cpt_preserves_mass_gap",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1835,
-      "status": "open",
-      "difficulty": "medium",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 27,
-      "real_attempts": 24,
-      "distinct_families": 3,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 3,
-      "postmortem_written": false,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 1,
-        "verification": 2,
-        "brute": 19,
-        "decomposition": 5
-      },
-      "sessions_touched": [
-        145,
-        655,
-        672,
-        711,
-        714,
-        715,
-        716,
-        717
-      ],
-      "unmet": [
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
       "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
       "line": 416,
@@ -287,6 +248,47 @@
         672,
         709,
         711
+      ],
+      "unmet": [
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem cpt_preserves_mass_gap",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1835,
+      "status": "open",
+      "difficulty": "medium",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "YELLOW",
+      "raw_verdict": "YELLOW",
+      "attempts": 28,
+      "real_attempts": 25,
+      "distinct_families": 4,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 4,
+      "postmortem_written": false,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 1,
+        "verification": 2,
+        "brute": 19,
+        "decomposition": 5,
+        "parallel": 1
+      },
+      "sessions_touched": [
+        145,
+        655,
+        672,
+        711,
+        714,
+        715,
+        716,
+        717,
+        718
       ],
       "unmet": [
         "probes 0/3",

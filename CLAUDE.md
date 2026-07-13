@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-13T15:03:55-06:00 -->
+<!-- Last updated: 2026-07-13T15:59:04-06:00 -->
 
 ## Current Project State
 
@@ -349,16 +349,17 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       717 sessions
+       718 sessions
 
 ### Next Priority
-1. **The calculus tie** `integralBounded (diagPVM b lam) f =
-   diagOnBasis b (f ∘ lam)` (~150 LOC predicted) — completes the
-   diagonal spectral theorem.
-2. **Re-found `MassGapToyModel`** on `diagPVM` (the s588 arc's gap
-   statement becomes a `HasMassGap` instance of a real PVM).
-3. **CPT ladder, diagonal instance**: prove intertwining ⟹ fixity for
-   `diagPVM` — the full ladder worked end-to-end in the model.
-4. **pexp horizons at s718**: gap_detector_emits, directive_fail_count,
-   manual_metrics_overdue, loop_failclosed_stops (all due next session).
+1. **Re-found `MassGapToyModel` on `diagPVM`** — the `UnboundedOperator`
+   wrapper for the diagonal + the `HasMassGap` instance (1 session).
+2. **CPT ladder, diagonal instance** — intertwining ⟹ fixity for
+   `diagPVM`, closing the worked miniature of the whole s711–s716 chain.
+3. **Borel-calculus upgrade** at the PVMIntegration layer (multi-session,
+   named) — retires the dyadic-sampling caveat AND the L2-debt axiom
+   pressure point.
+4. **pexp-716-01-style prediction**: log the toy-model re-founding as a
+   process experiment? No — it's proof work; the calibration hook below
+   suffices.
 - …(truncated — see latest journal)
