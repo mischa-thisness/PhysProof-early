@@ -189,12 +189,23 @@ carried the Stone-bridge brick concurrently.
 
 ## Difficulty calibration
 
-Planned as "medium" for both modules; SparseSubframe came in at ~5
-build-iterate cycles (the API drift, not the mathematics — every proof
-worked on its intended first strategy once names resolved), GlobalWorkspace
-at 3 cycles (one missing notation scope, one deprecated-lemma dodge). The
-selectivity theorem, budgeted as the hard one, closed exactly on the planned
-witness with `nlinarith` needing only the single product hint.
+- Predicted MEDIUM for `SparseSubframe.lean` as a whole; actual: the
+  mathematics ran EASY (every proof closed on its intended first strategy)
+  and the cost was MEDIUM API archaeology — ~5 build cycles of 2026-Mathlib
+  renames (`WithLp` wrapper, notation scope, `le_or_gt`), zero failed proof
+  strategies.
+- Predicted the Δ_μ triangle inequality as the module's HARD step (a
+  hand-rolled finite Minkowski argument); actual: TRIVIAL after the
+  EuclideanSpace profile embedding — the law is inherited as
+  `dist_triangle _ _ _`.
+- Predicted the selectivity theorem HARD (the risky witness); actual: MEDIUM
+  — closed exactly on the planned `x = r•u + |r|√(1/ε)•w` with one
+  `nlinarith` product hint.
+- Predicted MEDIUM for `GlobalWorkspace.lean`; actual: EASY — 3 build
+  cycles, both failures were name/notation, not content.
+- Net lesson (also emitted as a `calibration` event): plan-time risk sat on
+  the wrong axis — mathematics was over-budgeted, ecosystem drift
+  under-budgeted.
 
 ## Literature
 
