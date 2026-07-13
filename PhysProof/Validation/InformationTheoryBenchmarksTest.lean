@@ -460,4 +460,77 @@ theorem holevo_bound_eq_ceiling_plus_sigma :
 #check holevo_band_upper_edge_matches_rule
 #check holevo_bound_eq_ceiling_plus_sigma
 
+/-! ### The Shannon–Hartley ratio, DERIVED from `C = B·log₂(1 + S/N)` (pass 28)
+
+The `shannon_hartley_v92` node's value `1.06` was a free literal: nothing in
+Lean connected it to the Shannon–Hartley law. The dashboard desc fixes the
+inputs — ~53 kbps observed, `B = 3 kHz`, 50 dB power SNR so `S/N = 10⁵` —
+giving the derived ratio `53000 / (3000·log₂(100001)) = 53000/49829.0 ≈ 1.0636`.
+The two theorems below put that derived ratio inside the measurement's own
+interval `[0.96, 1.16]`, via the rational bracket
+`2¹⁶ = 65536 < 100001 < 131072 = 2¹⁷` (no transcendental estimates). -/
+
+/-- `16 < log₂(100001) < 17`, from `2¹⁶ = 65536 < 100001 < 131072 = 2¹⁷`.
+    The coarse two-sided bracket that makes `shannon_ratio_matches_derived`
+    closable by rational arithmetic alone. -/
+theorem shannon_hartley_log_bracket :
+    (16 : ℝ) < Real.logb 2 100001 ∧ Real.logb 2 100001 < 17 := by
+  have hpow16 : Real.logb 2 ((2 : ℝ) ^ (16 : ℕ)) = 16 := by
+    rw [Real.logb_pow, Real.logb_self_eq_one (by norm_num)]
+    norm_num
+  have hpow17 : Real.logb 2 ((2 : ℝ) ^ (17 : ℕ)) = 17 := by
+    rw [Real.logb_pow, Real.logb_self_eq_one (by norm_num)]
+    norm_num
+  constructor
+  · have h : Real.logb 2 ((2 : ℝ) ^ (16 : ℕ)) < Real.logb 2 100001 :=
+      Real.logb_lt_logb (by norm_num) (by positivity) (by norm_num)
+    rwa [hpow16] at h
+  · have h : Real.logb 2 (100001 : ℝ) < Real.logb 2 ((2 : ℝ) ^ (17 : ℕ)) :=
+      Real.logb_lt_logb (by norm_num) (by norm_num) (by norm_num)
+    rwa [hpow17] at h
+
+/-- **Band-membership derivation lock (pass 28):** the Shannon–Hartley ratio
+    computed from `C = B·log₂(1 + S/N)` at the cited inputs (53 kbps observed,
+    `B = 3 kHz`, 50 dB power SNR so `S/N = 10⁵`) lies inside
+    `shannon_hartley_v92`'s measurement interval `[0.96, 1.16]`. Derived ratio
+    `= 53000/49829.0 ≈ 1.0636`; the proof runs through the coarse bracket
+    `16 < log₂(100001) < 17` (`shannon_hartley_log_bracket`), which confines
+    the ratio to `(53/51, 53/48) ≈ (1.0392, 1.1042) ⊆ [0.96, 1.16]`.
+
+    **HONEST SCOPE:** the 53 kbps observation is an external empirical input
+    (the FCC-capped 53.3 kbps practical maximum; note the prose tension — this
+    file's `shannon_hartley_v92` docstring cites the 56 kbps *nominal* V.92
+    spec, and `56/49.83 ≈ 1.124` would NOT reproduce the committed `1.06`; the
+    53 kbps reading is the one the committed value encodes). This is
+    containment of the derived ratio in the measured band — RESTATE/containment
+    grade, not a pinpoint equality and not a derivation of the Shannon–Hartley
+    law itself (which enters as the cited premise; the in-house source-coding
+    theorems live in `PhysProof/Foundations/InformationTheory/`).
+
+    **SENSITIVITY:** the statement becomes FALSE only if the value literal
+    drifts outside `[0.9636, 1.1636]` (falsity detection is fixed at `±0.10`
+    by the committed uncertainty); the coarse `(16, 17)` bracket proof breaks
+    outside `[1.0042, 1.1392]`. It catches ratio inversion
+    (`50/53 = 0.943` → interval `[0.843, 1.043]` excludes `1.0636`) and
+    envelope-edge drift, but NOT a `56/50 = 1.12` re-encoding. Do NOT tighten
+    the bracket for "sensitivity" — tightening only widens the provable
+    window; what breaks the statement is the committed interval, not the
+    bracket. -/
+theorem shannon_ratio_matches_derived :
+    (53000 : ℝ) / (3000 * Real.logb 2 100001) ∈ shannon_hartley_v92.interval := by
+  obtain ⟨hl, hu⟩ := shannon_hartley_log_bracket
+  have hpos : (0 : ℝ) < 3000 * Real.logb 2 100001 := by linarith
+  simp only [Measurement.interval, shannon_hartley_v92, Set.mem_Icc]
+  push_cast
+  constructor
+  · -- 0.96 · (3000·log₂(100001)) < 0.96 · 3000 · 17 = 48960 ≤ 53000
+    rw [le_div_iff₀ hpos]
+    linarith
+  · -- 53000 ≤ 55680 = 1.16 · 3000 · 16 < 1.16 · (3000·log₂(100001))
+    rw [div_le_iff₀ hpos]
+    linarith
+
+#check shannon_hartley_log_bracket
+#check shannon_ratio_matches_derived
+
 end PhysProof

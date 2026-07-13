@@ -712,4 +712,72 @@ theorem glm_ratio_4_lt_3 :
 #check glmHeisenbergSqlRatio_strictAnti
 #check glm_ratio_4_lt_3
 
+/-! ## Pass 28: the visibility threshold's free literal wired to `1/√2`
+
+The `NagataVisibilityTest` bound's lower edge `7071/10000` was the file's last
+free 4-digit rendering: the N=3 and N=4 ratio nodes were locked to the GLM law
+in pass 22, but nothing tied `0.7071` to the exact threshold `1/√2`. The
+committed band `[0.7071, 1]` is slightly WIDER than the exact band
+`[1/√2, 1]` (`0.7071 < 0.70710678…`), so a hypothetical visibility whose lower
+edge landed in `[0.7071, 1/√2)` would pass the committed instance while
+failing the true SQL-beating threshold — the exact analogue of the
+`(ln 2, 0.7]` blind spot that s704 closed in `InformationEngineTest`. The lock
+below closes it with the s704 exact-band idiom. -/
+
+/-- **Exact-threshold lock (pass 28): the Nagata visibility clears `1/√2`
+    itself, and the committed `[0.7071, 1]` band is a proved outer relaxation.**
+    Four conjuncts: (1) the Nagata 2007 measurement interval `[0.76, 0.88]` is
+    consistent with the EXACT band `[1/√2, 1]` — the true SQL-beating
+    threshold, not its 4-digit rendering; (2) the exact band is contained in
+    the committed `[0.7071, 1]` bound, so the committed instance is an outer
+    relaxation of the exact one (and `nagataVisibilityTest_consistent` follows
+    from conjunct 1 via `consistentWith_mono` — no blind spot remains);
+    (3)–(4) the two-sided bracket `0.7071 ≤ 1/√2 < 0.7072` that pins the
+    4-digit rendering: the committed lower edge is the exact constant's
+    truncation, kernel-checked via the 6-digit `√2` bracket
+    `1.41421 ≤ √2 ≤ 1.41422` (the 5-digit bracket is not tight enough on the
+    low side: `1/1.4143 ≈ 0.70706 < 0.7071`).
+
+    **Honest scope** (per `szilard_ceiling_matches_derived` /
+    `toyabe_koski_exact_szilard_band_matches_derived`): the `1/√2` threshold
+    formula itself is the cited Nagata 2007 scheme-specific premise — the
+    naive visibility criterion `V > 1/√N` would give `1/2` at `N = 4`; the
+    file's §Visibility-threshold prose calls `1/√2` the threshold "with
+    realistic visibility losses included". This theorem derives the
+    exact-constant wiring of the 4-digit rendering and exhibits the committed
+    band as a proved outer relaxation — it does NOT derive the threshold law
+    or the GLM inequality. The committed `NagataVisibilityTest` instance is
+    deliberately unmodified.
+
+    Flip test: a drift of the visibility literal or an uncertainty inflation
+    pushing `V − σ` below `0.7072` breaks conjunct 1's lower leg; any edit of
+    the committed band edge `7071/10000` breaks conjuncts 2–4. -/
+theorem nagata_visibility_exact_threshold_matches_derived :
+    nagata_four_photon_visibility.consistentWith (Set.Icc (1 / Real.sqrt 2) 1) ∧
+    Set.Icc (1 / Real.sqrt 2) (1 : ℝ) ⊆ Set.Icc (7071 / 10000 : ℝ) 1 ∧
+    (7071 / 10000 : ℝ) ≤ 1 / Real.sqrt 2 ∧
+    1 / Real.sqrt 2 < 7072 / 10000 := by
+  have hs : (0 : ℝ) < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have h_lo : (141421 / 100000 : ℝ) ≤ Real.sqrt 2 :=
+    Real.le_sqrt_of_sq_le (by norm_num)
+  have h_hi : Real.sqrt 2 ≤ (141422 / 100000 : ℝ) :=
+    le_of_lt ((Real.sqrt_lt' (by norm_num)).mpr (by norm_num))
+  have h3 : (7071 / 10000 : ℝ) ≤ 1 / Real.sqrt 2 := by
+    rw [le_div_iff₀ hs]
+    -- 7071 · 141422 = 999,994,962 ≤ 10⁹
+    linarith [h_hi]
+  have h4 : (1 : ℝ) / Real.sqrt 2 < 7072 / 10000 := by
+    rw [div_lt_iff₀ hs]
+    -- 7072 · 141421 = 1,000,129,312 > 10⁹
+    linarith [h_lo]
+  refine ⟨?_, Set.Icc_subset_Icc h3 le_rfl, h3, h4⟩
+  rw [Measurement.consistentWith_Icc_iff]
+  constructor
+  · -- 1/√2 < 0.7072 ≤ 0.76 = 0.82 − 0.06
+    simp only [nagata_four_photon_visibility]; push_cast; linarith [h4]
+  · -- 0.82 + 0.06 = 0.88 ≤ 1
+    simp only [nagata_four_photon_visibility]; push_cast; norm_num
+
+#check nagata_visibility_exact_threshold_matches_derived
+
 end PhysProof

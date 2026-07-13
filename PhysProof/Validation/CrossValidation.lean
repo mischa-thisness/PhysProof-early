@@ -33,6 +33,7 @@ mutually consistent (or formally documents tensions where they are not).
 
 ### Tensions (interval disjointness)
 - `hubble_tension_disjoint` (in CMBTest) : Planck and SH0ES H₀ intervals don't overlap
+- `aspect_disjoint_from_2015_tests`      : Aspect 1982's S interval [2.685, 2.715] sits above all three 2015 loophole-free intervals — apparatus/state-dependence of CHSH S, not a QM tension
 
 ## Physics context
 

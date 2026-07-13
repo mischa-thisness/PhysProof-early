@@ -339,6 +339,36 @@ theorem josephson_si_literal_encloses_derived :
   · simp only [josephson_si_2019]; push_cast; linarith [h.1]
   · simp only [josephson_si_2019]; push_cast; linarith [h.2]
 
+/-- **Field-enclosure lock (pass 28): the CGPM-1988 Measurement encloses the
+    DERIVED Josephson constant.** The derived `josephsonConstantGHzPerVolt = 2e/h`
+    (exact rational on SI-2019 `e`, `h`) lies inside the band
+    `[josephson_cgpm_1988.value − uncertainty, value + uncertainty]` built from the
+    Measurement's OWN fields (value `483597.9`, uncertainty `0.2`), not from
+    hand-typed literals. Conjunct 2 of `josephson_constant_matches_derived` already
+    puts the derived constant in the fixed-literal window `[483597.7, 483598.1]`;
+    this lock ties it to the `josephson_cgpm_1988` fields instead, so uncertainty
+    DEFLATION — e.g. `0.2 → 0.05`, giving `[483597.85, 483597.95]`, which excludes
+    the exact `483597.84842…` — breaks the build, where every fixed-literal
+    theorem in this file would keep passing.
+
+    Proof-route margin: the `mem_band` bracket `[483597.847, 483597.849]` sits
+    inside the field band as long as `uncertainty ≥ 0.053 GHz/V`; the statement
+    itself becomes false below `0.0516 GHz/V`.
+
+    **Honest scope:** exact arithmetic on SI-*defined* `e`, `h`; the lock is
+    one-sided on `uncertainty` (fatal to `value` drift and to uncertainty
+    deflation, silent under uncertainty inflation; complementary to
+    `consistentWith`, which is fatal to inflation and silent under deflation). -/
+theorem josephson_cgpm_literal_encloses_derived :
+    josephsonConstantGHzPerVolt ∈
+      Set.Icc ((josephson_cgpm_1988.value : ℝ) - josephson_cgpm_1988.uncertainty)
+              ((josephson_cgpm_1988.value : ℝ) + josephson_cgpm_1988.uncertainty) := by
+  have h := josephsonConstantGHzPerVolt_mem_band
+  rw [Set.mem_Icc] at h ⊢
+  constructor
+  · simp only [josephson_cgpm_1988]; push_cast; linarith [h.1]
+  · simp only [josephson_cgpm_1988]; push_cast; linarith [h.2]
+
 /-! ## Flux quantum agrees with theoretical h/(2e) -/
 
 /-- The Deaver-Fairbank 1961 flux-quantum measurement interval
@@ -370,6 +400,36 @@ theorem flux_quantum_matches_derived :
   intro x hx
   rw [Set.mem_Icc] at hx ⊢
   exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
+/-- **Field-enclosure lock (pass 28): the Deaver–Fairbank Measurement encloses
+    the DERIVED flux quantum.** The derived `fluxQuantumFemtoWeber = h/(2e)`
+    (exact rational on CODATA-exact `h`, `e`) lies inside the band
+    `[flux_quantum_deaver_fairbank.value − uncertainty, value + uncertainty]`
+    built from the Measurement's OWN fields (value `2.07`, uncertainty `0.03`),
+    not from hand-typed literals. Every prior lock in this file uses the fixed
+    rational window `[2.04, 2.10]`, so uncertainty DEFLATION — e.g.
+    `0.03 → 0.001`, giving `[2.069, 2.071]`, which excludes the derived
+    `2.0678…` — is invisible to them (`consistentWith` only shrinks the interval
+    and keeps passing); this lock is the theorem that such a deflation breaks.
+
+    Proof-route margin: the `mem_band` bracket `[2.06, 2.08]` sits inside the
+    field band as long as `uncertainty ≥ 0.01 fWb`; the statement itself becomes
+    false below `0.0022 fWb`.
+
+    **Honest scope:** exact arithmetic on CODATA-*defined* `h`, `e` — not a
+    first-principles derivation; the lock is one-sided on `uncertainty` (fatal
+    to `value` drift and to uncertainty deflation, silent under uncertainty
+    inflation; complementary to `consistentWith`, which is fatal to inflation
+    and silent under deflation). -/
+theorem flux_quantum_literal_encloses_derived :
+    fluxQuantumFemtoWeber ∈
+      Set.Icc ((flux_quantum_deaver_fairbank.value : ℝ) - flux_quantum_deaver_fairbank.uncertainty)
+              ((flux_quantum_deaver_fairbank.value : ℝ) + flux_quantum_deaver_fairbank.uncertainty) := by
+  have h := fluxQuantumFemtoWeber_mem_band
+  rw [Set.mem_Icc] at h ⊢
+  constructor
+  · simp only [flux_quantum_deaver_fairbank]; push_cast; linarith [h.1]
+  · simp only [flux_quantum_deaver_fairbank]; push_cast; linarith [h.2]
 
 /-! ## Shapiro step confirms the AC Josephson relation -/
 
@@ -424,6 +484,38 @@ theorem shapiro_step_matches_derived :
   intro x hx
   rw [Set.mem_Icc] at hx ⊢
   exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
+/-- **Field-enclosure lock (pass 28): the Shapiro-step Measurement encloses the
+    DERIVED step voltage.** The derived `shapiroStepMicroVolt = 10·h/(2e) = f·Φ₀`
+    at the idealized standard drive `f = 10 GHz` (exact rational on CODATA-exact
+    `h`, `e`) lies inside the band
+    `[shapiro_step_10ghz.value − uncertainty, value + uncertainty]` built from
+    the Measurement's OWN fields (value `20.7`, uncertainty `0.5`), not from
+    hand-typed literals. Every prior lock uses the fixed window `[20.2, 21.2]`,
+    so uncertainty DEFLATION — e.g. `0.5 → 0.01`, giving `[20.69, 20.71]`, which
+    excludes the derived `20.678…` — is invisible to them; this lock is the
+    theorem that such a deflation breaks.
+
+    Proof-route margin: the `mem_band` bracket `[20.6, 20.8]` sits inside the
+    field band as long as `uncertainty ≥ 0.1 µV`; the statement itself becomes
+    false below `0.022 µV`.
+
+    **Honest scope:** exact arithmetic on CODATA-*defined* `h`, `e` times a
+    *chosen* representative drive frequency — the pass-21 citation correction
+    stands: Shapiro 1963 drove at ≈9.3/24.85 GHz, so the `20.7 ± 0.5 µV` node is
+    an idealized-drive convention, not a 1963 datum. The lock is one-sided on
+    `uncertainty` (fatal to `value` drift and to uncertainty deflation, silent
+    under uncertainty inflation; complementary to `consistentWith`, which is
+    fatal to inflation and silent under deflation). -/
+theorem shapiro_step_literal_encloses_derived :
+    shapiroStepMicroVolt ∈
+      Set.Icc ((shapiro_step_10ghz.value : ℝ) - shapiro_step_10ghz.uncertainty)
+              ((shapiro_step_10ghz.value : ℝ) + shapiro_step_10ghz.uncertainty) := by
+  have h := shapiroStepMicroVolt_mem_band
+  rw [Set.mem_Icc] at h ⊢
+  constructor
+  · simp only [shapiro_step_10ghz]; push_cast; linarith [h.1]
+  · simp only [shapiro_step_10ghz]; push_cast; linarith [h.2]
 
 /-! ## Falsification: no Cooper-pair tunneling -/
 
@@ -481,6 +573,98 @@ theorem josephsonCgpmTest_consistent :
   · simp [josephson_cgpm_1988]; norm_num
   · simp [josephson_cgpm_1988]; norm_num
 
+/-! ## TestablePrediction instances — the remaining three nodes (pass 28)
+
+The dashboard advertises `blockedBy: testable_prediction` for this file; until
+pass 28 only `josephson_cgpm_1988` had an instance (scaffold 1/4 complete).
+The three instances below complete the scaffold for `josephson_si_2019`,
+`flux_quantum_deaver_fairbank`, and `shapiro_step_10ghz`. -/
+
+/-- Phantom type for the SI 2019 Josephson-constant test. -/
+inductive JosephsonSi2019Test : Type
+
+/-- Phantom type for the Deaver–Fairbank 1961 flux-quantum test. -/
+inductive FluxQuantumDeaverFairbankTest : Type
+
+/-- Phantom type for the idealized 10 GHz Shapiro-step test. -/
+inductive ShapiroStep10GHzTest : Type
+
+/-- **SI 2019 Josephson-constant test (pass 28).** The band
+    `[483597.847, 483597.849]` GHz/V is the measurement's own
+    `[value − uncertainty, value + uncertainty]` interval, so the consistency
+    theorem below is a tautology that witnesses the pattern (the
+    `JosephsonCgpmTest` flag applies); the external content lives in
+    `josephson_si_literal_encloses_derived`, which ties this band to the
+    computed `2e/h`. NOT the first kernel-backing of the constant:
+    `JosephsonKJTest` in `CondensedMatterBenchmarksTest.lean` already TP-backs
+    SI-2019 `K_J` via `josephson_constant_KJ_2019` against the 10× tighter band
+    `[483597.8483, 483597.8485]` — this instance completes THIS file's
+    dashboard scaffold (`blockedBy: testable_prediction`). Zero-margin by
+    design: the interval meets the band with equality at both edges, so ANY
+    uncertainty tweak (inflation or deflation) breaks
+    `josephsonSi2019Test_consistent` — fatal to value drift and to uncertainty
+    inflation, and (unusually for `consistentWith`) to deflation as well, since
+    deflation detaches the band from the fields it was built from. -/
+noncomputable instance : TestablePrediction JosephsonSi2019Test where
+  theoreticalBound := Set.Icc ((483597847 : ℝ) / 1000) ((483597849 : ℝ) / 1000)
+  measurement := josephson_si_2019
+
+/-- **Deaver–Fairbank flux-quantum test (pass 28).** The band `[2.04, 2.10]`
+    fWb is the measurement's own `[value − uncertainty, value + uncertainty]`
+    interval, so the consistency theorem below is a tautology that witnesses
+    the pattern (the `JosephsonCgpmTest` flag applies); the external content
+    lives in `flux_quantum_matches_derived` and
+    `flux_quantum_literal_encloses_derived`, which tie this band to the
+    computed `h/(2e)`. One-sided flip: fatal to value drift and to uncertainty
+    INFLATION (the interval outgrows the fixed band), silent under deflation —
+    the complement of the enclosure locks' one-sidedness. -/
+noncomputable instance : TestablePrediction FluxQuantumDeaverFairbankTest where
+  theoreticalBound := Set.Icc (204 / 100 : ℝ) (210 / 100)
+  measurement := flux_quantum_deaver_fairbank
+
+/-- **Idealized 10 GHz Shapiro-step test (pass 28).** The band `[20.2, 21.2]`
+    µV is the measurement's own `[value − uncertainty, value + uncertainty]`
+    interval, so the consistency theorem below is a tautology that witnesses
+    the pattern (the `JosephsonCgpmTest` flag applies); the external content
+    lives in `shapiro_step_matches_derived` and
+    `shapiro_step_literal_encloses_derived`, which tie this band to the
+    computed `f·Φ₀` (idealized 10 GHz drive — not a 1963 datum; see the pass-21
+    citation correction on `shapiro_step_10ghz`). One-sided flip: fatal to
+    value drift and to uncertainty INFLATION, silent under deflation. -/
+noncomputable instance : TestablePrediction ShapiroStep10GHzTest where
+  theoreticalBound := Set.Icc (202 / 10 : ℝ) (212 / 10)
+  measurement := shapiro_step_10ghz
+
+/-- The SI 2019 measurement is consistent with its own `±σ` band — with
+    equality at both edges (`483597.847 ≤ 483597.848 − 0.001` and
+    `483597.848 + 0.001 ≤ 483597.849` both hold as equalities), the zero-margin
+    lock described on the instance. -/
+theorem josephsonSi2019Test_consistent :
+    TestablePrediction.isConsistent (alpha := JosephsonSi2019Test) := by
+  change josephson_si_2019.consistentWith
+    (Set.Icc ((483597847 : ℝ) / 1000) ((483597849 : ℝ) / 1000))
+  apply Measurement.consistentWith_Icc
+  · simp [josephson_si_2019]; norm_num
+  · simp [josephson_si_2019]; norm_num
+
+/-- The Deaver–Fairbank measurement is consistent with its own `±σ` band
+    (delegates to `flux_quantum_matches_h_over_2e`, which proves consistency
+    with the same window `[2.04, 2.10]`). -/
+theorem fluxQuantumDeaverFairbankTest_consistent :
+    TestablePrediction.isConsistent (alpha := FluxQuantumDeaverFairbankTest) := by
+  change flux_quantum_deaver_fairbank.consistentWith
+    (Set.Icc (204 / 100 : ℝ) (210 / 100))
+  exact flux_quantum_matches_h_over_2e
+
+/-- The Shapiro-step measurement is consistent with its own `±σ` band
+    (delegates to `shapiro_step_confirms_josephson_relation`, which proves
+    consistency with the same window `[20.2, 21.2]`). -/
+theorem shapiroStep10GHzTest_consistent :
+    TestablePrediction.isConsistent (alpha := ShapiroStep10GHzTest) := by
+  change shapiro_step_10ghz.consistentWith
+    (Set.Icc (202 / 10 : ℝ) (212 / 10))
+  exact shapiro_step_confirms_josephson_relation
+
 /-! ## Type checks -/
 
 #check josephson_cgpm_1988
@@ -496,11 +680,20 @@ theorem josephsonCgpmTest_consistent :
 #check shapiro_step_matches_derived
 #check josephson_constant_matches_derived
 #check josephson_si_literal_encloses_derived
+#check josephson_cgpm_literal_encloses_derived
+#check flux_quantum_literal_encloses_derived
+#check shapiro_step_literal_encloses_derived
 #check josephson_excludes_zero
 #check zero_tunneling_falsified
 #check josephson_cgpm_disjoint_from_classical
 #check JosephsonCgpmTest
 #check josephsonCgpmTest_consistent
+#check JosephsonSi2019Test
+#check FluxQuantumDeaverFairbankTest
+#check ShapiroStep10GHzTest
+#check josephsonSi2019Test_consistent
+#check fluxQuantumDeaverFairbankTest_consistent
+#check shapiroStep10GHzTest_consistent
 
 /-! ## Long-chain reasoning: Josephson metrology + flux quantum + Shapiro + falsifier -/
 
