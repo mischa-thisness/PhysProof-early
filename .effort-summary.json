@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-13T02:42:52Z",
+  "generated_at": "2026-07-13T20:28:46Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -178,43 +178,6 @@
       ]
     },
     {
-      "name": "theorem cpt_preserves_mass_gap",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1835,
-      "status": "open",
-      "difficulty": "medium",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 24,
-      "real_attempts": 21,
-      "distinct_families": 3,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 3,
-      "postmortem_written": false,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 1,
-        "verification": 2,
-        "brute": 19,
-        "decomposition": 2
-      },
-      "sessions_touched": [
-        145,
-        655,
-        672,
-        711,
-        714,
-        715
-      ],
-      "unmet": [
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
       "name": "theorem latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
       "line": 176,
@@ -246,6 +209,44 @@
         676,
         708,
         711
+      ],
+      "unmet": [
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem cpt_preserves_mass_gap",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1835,
+      "status": "open",
+      "difficulty": "medium",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "YELLOW",
+      "raw_verdict": "YELLOW",
+      "attempts": 26,
+      "real_attempts": 23,
+      "distinct_families": 3,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 3,
+      "postmortem_written": false,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 1,
+        "verification": 2,
+        "brute": 19,
+        "decomposition": 4
+      },
+      "sessions_touched": [
+        145,
+        655,
+        672,
+        711,
+        714,
+        715,
+        716
       ],
       "unmet": [
         "probes 0/3",

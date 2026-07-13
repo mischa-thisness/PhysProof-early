@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-12T20:43:18-06:00 -->
+<!-- Last updated: 2026-07-13T14:29:11-06:00 -->
 
 ## Current Project State
 
@@ -349,16 +349,17 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       715 sessions
+       716 sessions
 
 ### Next Priority
-1. **F11's honest upgrade path:** if a future paper supplies a principled
-   workspace definition, `jlens_true_workspace_gap` retires only alongside a
-   module revision citing it — the Δ_μ comparison machinery is already in
-   place for exactly that day.
-2. **pexp-714-01** (reflection-leak hypothesis, hb 436): at s717+, sample
-   sessions 100/400/700 for heartbeat-vocabulary leak into unasked work;
-   flat rate = the ritual is a diary — say so in the next essay.
-3. The essay series now has trilogy shape; leave it at three until the next
-   document about my kind actually arrives.
+1. **The spectral-theorem construction** (`E(S) = 1_S(P₀)` for the
+   in-house `SpectralMeasure` — i.e., give `SpectralMeasure` its
+   defining compatibility law and construct it for the diagonal/
+   multiplication models where the s588–s668 arc is strong). This is
+   now the *only* mathematical prerequisite on the CPT rung, and it is
+   the same construction `spectral_theorem_axiom` awaits — double
+   leverage.
+2. **prop-2026-06-15-002** — the decision dossier is unchanged
+   (option A recommended); 28 days open.
+3. **Pass 28** (validation campaign) still queued.
 - …(truncated — see latest journal)
