@@ -236,7 +236,8 @@ def extract_lean_bounds(raw):
     """
     code = blank_lean_comments(raw)
     decls = []  # (offset, name) in ascending offset order
-    n_ex = n_inst = 0
+    n_ex = 0
+    anon_sig_counts = {}
     for m in DECL_RE.finditer(code):
         kind, name = m.group(1), m.group(2)
         if not name:
@@ -244,8 +245,29 @@ def extract_lean_bounds(raw):
                 n_ex += 1
                 name = f"example#{n_ex}"
             elif kind == "instance":
-                n_inst += 1
-                name = f"instance#{n_inst}"
+                # s721 fix (queue carry-forward since s711): anonymous
+                # instances were keyed POSITIONALLY (`instance#N`), so
+                # inserting one shifted every later key and the comparator
+                # diffed an untouched bound against its neighbour — a false
+                # WIDENING (hit on CasimirQHETest, bypassed with a documented
+                # SKIP_BOUND_CHECK). Key them by their TYPE SIGNATURE instead
+                # (the text after `instance :` up to `:=`/`where`/EOL, ~120
+                # chars, whitespace-normalized) — stable under insertion of
+                # OTHER instances; positional suffixing only within identical
+                # signatures (which genuinely are order-distinguished).
+                sig_start = code.find(":", m.end())
+                if sig_start == -1:
+                    sig = "«no-sig»"
+                else:
+                    tail = code[sig_start + 1: sig_start + 400]
+                    for stop in (":=", "\nwhere", " where"):
+                        cut = tail.find(stop)
+                        if cut != -1:
+                            tail = tail[:cut]
+                    sig = re.sub(r"\s+", " ", tail).strip()[:120] or "«no-sig»"
+                anon_sig_counts[sig] = anon_sig_counts.get(sig, 0) + 1
+                name = (f"instance:{sig}" if anon_sig_counts[sig] == 1
+                        else f"instance:{sig}#{anon_sig_counts[sig]}")
             else:
                 continue
         decls.append((m.start(), name))

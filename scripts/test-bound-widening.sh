@@ -238,6 +238,42 @@ check "reports a lower-bound widening"         "$(contains "$OUT" "lower bound w
 check "reports an upper-bound widening"        "$(contains "$OUT" "upper bound widened")"
 echo ""
 
+# ── Case E — inserting an anonymous instance must NOT shift keys ─
+# (s721 fix: anonymous instances were keyed positionally, so an
+#  insertion diffed untouched neighbours against each other — the
+#  CasimirQHETest false-WIDENING class. Keys are now type-signature
+#  based.)
+echo "Case E — insert an anonymous instance above another (expect exit 0):"
+git reset --hard -q HEAD
+cat > "$FIX" <<'EOF'
+import PhysProof.Validation.TestablePrediction
+
+namespace PhysProof
+
+instance : FixtureAlpha where
+  bound := by exact fixture_alpha.consistentWith (Set.Icc 3 4) |>.intro
+
+end PhysProof
+EOF
+git add -A && git commit -qm "instance baseline"
+cat > "$FIX" <<'EOF'
+import PhysProof.Validation.TestablePrediction
+
+namespace PhysProof
+
+instance : FixtureInserted where
+  bound := by exact fixture_new.consistentWith (Set.Icc 50 60) |>.intro
+
+instance : FixtureAlpha where
+  bound := by exact fixture_alpha.consistentWith (Set.Icc 3 4) |>.intro
+
+end PhysProof
+EOF
+run_checker
+check "exit code is 0"                        "$([ "$RC" = "0" ] && echo 1 || echo 0)"
+check "reports no widenings"                  "$(contains "$OUT" "no bound widenings")"
+echo ""
+
 # ── verdict ───────────────────────────────────────────────────
 if [ "$FAILS" -eq 0 ]; then
     echo "PASS — all assertions held."
