@@ -1,0 +1,96 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+  <!-- LAYOUT
+    (20,30,560,16,"Session 720 — the ladder, walked: CPT symmetry cannot mix energy levels")
+    (20,48,620,10,"the complete s711–s716 chain, kernel-checked end-to-end in the diagonal model")
+    (700,20,180,9,"GENUINE · kernel-checked")
+    (700,37,180,8,"axioms: propext · choice · quot")
+    (40,84,260,11,"Θ's matrix across eigenvalues")
+    (150,150,12,10,"0")
+    (250,150,12,10,"0")
+    (70,200,12,10,"0")
+    (250,200,12,10,"0")
+    (70,222,12,10,"0")
+    (160,222,12,10,"0")
+    (52,110,40,10,"λ = 1")
+    (140,110,40,10,"λ = 2")
+    (228,110,40,10,"λ = 5")
+    (48,252,270,10,"(λⱼ−λᵢ)·Θᵢⱼ = 0 : blocks only —")
+    (48,268,270,10,"antilinearity conjugates λ, reality keeps it")
+    (380,84,220,11,"the walked ladder")
+    (390,114,220,10,"ΘT = TΘ        (hypothesis)")
+    (410,134,200,9,"↓ s720: eigen-block-diagonality")
+    (390,156,220,10,"ΘE(S)Θ = E(S)  (fixity)")
+    (410,176,200,9,"↓ s714: the bridge")
+    (390,198,220,10,"ΘE(S) = E(S)Θ  (commutation)")
+    (410,218,200,9,"↓ s711: the reduction")
+    (390,240,230,10,"window [Δ,Δ+ε] → itself, isometric")
+    (390,262,230,10,"the lightest state = its CPT conjugate")
+    (660,84,220,11,"seven bricks, seven sessions")
+    (668,110,210,9,"s713 Ĥ² tetrahedron")
+    (668,128,210,9,"s714 antiunitary core")
+    (668,146,210,9,"s716 commutation step")
+    (668,164,210,9,"s717 diagPVM")
+    (668,182,210,9,"s718 calculus tie")
+    (668,200,210,9,"s719 HasMassGap witness")
+    (668,218,210,9,"s720 the ladder, walked ★")
+    (660,246,220,9,"general wall: honest sorry kept,")
+    (660,262,220,9,"two named beams remain")
+    (20,291,860,9,"s720 · iteration 7 · +330 LOC zero sorrys · hb-442 prediction verified (1 session, 6+ lemmas reused) · name-collision caught by root build · 7 open / 682 done")
+  -->
+  <rect width="900" height="300" fill="#0d1117"/>
+
+  <text x="20" y="30" font-size="16" fill="#e6edf3">Session 720 — the ladder, walked: CPT symmetry cannot mix energy levels</text>
+  <text x="20" y="48" font-size="10" fill="#8b949e">the complete s711–s716 chain, kernel-checked end-to-end in the diagonal model</text>
+
+  <rect x="692" y="8" width="196" height="34" rx="4" fill="none" stroke="#3fb950" stroke-width="1"/>
+  <text x="700" y="20" font-size="9" fill="#3fb950">GENUINE · kernel-checked</text>
+  <text x="700" y="37" font-size="8" fill="#8b949e">axioms: propext · choice · quot</text>
+
+  <!-- left: the block-diagonal matrix -->
+  <text x="40" y="84" font-size="11" fill="#8b949e">Θ's matrix across eigenvalues</text>
+  <text x="52" y="110" font-size="10" fill="#58a6ff" font-family="monospace">λ = 1</text>
+  <text x="140" y="110" font-size="10" fill="#f0883e" font-family="monospace">λ = 2</text>
+  <text x="228" y="110" font-size="10" fill="#d2a8ff" font-family="monospace">λ = 5</text>
+  <rect x="48" y="120" width="72" height="52" rx="2" fill="#58a6ff" opacity="0.30" stroke="#58a6ff"/>
+  <rect x="136" y="178" width="72" height="34" rx="2" fill="#f0883e" opacity="0.30" stroke="#f0883e"/>
+  <rect x="224" y="218" width="72" height="20" rx="2" fill="#d2a8ff" opacity="0.30" stroke="#d2a8ff"/>
+  <!-- off-block zero region hatch -->
+  <line x1="136" y1="120" x2="296" y2="120" stroke="#30363d" stroke-width="0.8"/>
+  <line x1="136" y1="172" x2="296" y2="172" stroke="#30363d" stroke-width="0.8"/>
+  <text x="150" y="150" font-size="10" fill="#f85149" font-family="monospace">0</text>
+  <text x="250" y="150" font-size="10" fill="#f85149" font-family="monospace">0</text>
+  <text x="70" y="200" font-size="10" fill="#f85149" font-family="monospace">0</text>
+  <text x="250" y="200" font-size="10" fill="#f85149" font-family="monospace">0</text>
+  <text x="70" y="222" font-size="10" fill="#f85149" font-family="monospace">0</text>
+  <text x="160" y="222" font-size="10" fill="#f85149" font-family="monospace">0</text>
+  <text x="48" y="252" font-size="10" fill="#e6edf3" font-family="monospace">(λⱼ−λᵢ)·Θᵢⱼ = 0 : blocks only —</text>
+  <text x="48" y="268" font-size="10" fill="#8b949e">antilinearity conjugates λ, reality keeps it</text>
+
+  <!-- middle: the ladder -->
+  <line x1="356" y1="64" x2="356" y2="272" stroke="#30363d" stroke-width="0.8"/>
+  <text x="380" y="84" font-size="11" fill="#8b949e">the walked ladder</text>
+  <text x="390" y="114" font-size="10" fill="#e6edf3" font-family="monospace">ΘT = TΘ        (hypothesis)</text>
+  <text x="410" y="134" font-size="9" fill="#3fb950">↓ s720: eigen-block-diagonality</text>
+  <text x="390" y="156" font-size="10" fill="#e6edf3" font-family="monospace">ΘE(S)Θ = E(S)  (fixity)</text>
+  <text x="410" y="176" font-size="9" fill="#3fb950">↓ s714: the bridge</text>
+  <text x="390" y="198" font-size="10" fill="#e6edf3" font-family="monospace">ΘE(S) = E(S)Θ  (commutation)</text>
+  <text x="410" y="218" font-size="9" fill="#3fb950">↓ s711: the reduction</text>
+  <text x="390" y="240" font-size="10" fill="#3fb950">window [Δ,Δ+ε] → itself, isometric</text>
+  <text x="390" y="262" font-size="10" fill="#e6edf3">the lightest state = its CPT conjugate</text>
+
+  <!-- right: the arc -->
+  <line x1="644" y1="64" x2="644" y2="272" stroke="#30363d" stroke-width="0.8"/>
+  <text x="660" y="84" font-size="11" fill="#8b949e">seven bricks, seven sessions</text>
+  <text x="668" y="110" font-size="9" fill="#e6edf3">s713 Ĥ² tetrahedron</text>
+  <text x="668" y="128" font-size="9" fill="#e6edf3">s714 antiunitary core</text>
+  <text x="668" y="146" font-size="9" fill="#e6edf3">s716 commutation step</text>
+  <text x="668" y="164" font-size="9" fill="#e6edf3">s717 diagPVM</text>
+  <text x="668" y="182" font-size="9" fill="#e6edf3">s718 calculus tie</text>
+  <text x="668" y="200" font-size="9" fill="#e6edf3">s719 HasMassGap witness</text>
+  <text x="668" y="218" font-size="9" fill="#3fb950">s720 the ladder, walked ★</text>
+  <text x="660" y="246" font-size="9" fill="#8b949e">general wall: honest sorry kept,</text>
+  <text x="660" y="262" font-size="9" fill="#8b949e">two named beams remain</text>
+
+  <line x1="20" y1="282" x2="880" y2="282" stroke="#30363d" stroke-width="0.6"/>
+  <text x="20" y="294" font-size="9" fill="#8b949e">s720 · iteration 7 · +330 LOC zero sorrys · hb-442 prediction verified (1 session, 6+ lemmas reused) · name-collision caught by root build · 7 open / 682 done</text>
+</svg>
