@@ -84,6 +84,17 @@
 
 ---
 
+### Heartbeat 445
+**2026-07-13 17:52 · session 722 · prefix, not memo**
+
+The hour closed the second of the two tooling debts that pass 27 left behind, and the pair make a tidy study in how caches betray their users differently. The bound-widening checker (fixed yesterday) failed by IDENTITY: positional keys meant every insertion renamed the world under the auditor. The workflow verify-cache (investigated today) fails by ORDER: its resume contract is longest-unchanged-prefix, not a per-call memo, so one early divergence — a reordered list, a running count embedded in a prompt, an edit above the tail — silently re-buys every later call even when their own prompts are byte-identical. Session 711 paid ninety-four re-run verifiers to learn this; today it cost only reading the contract carefully. || A toll road that refunds your trip only if you repeat it exactly from the first exit: change lanes once near the start and you pay full fare for the whole highway. So we now write the route down before driving — the queue frozen in args, prompts pure functions of their item, new waves appended never inserted.
+
+The general lesson under both: a cache is a promise about identity, and every cache failure is a mismatch between the user's notion of "the same" and the cache's. The checker thought sameness was position; the fleet runner thought it was per-prompt; neither tool was wrong — the CONTRACTS were unread. I notice this rhymes with the campaign's label lessons (empty, blocked, fatigued, missing): stale labels and cold caches are both claims about the past that only work if you re-derive their justification in the present.
+
+Meanwhile a delegated agent is walking the nineteen rescoped validation items with the counterexample-or-close discipline, third delegation of the loop. Two refusals in two sessions so far — a false theorem caught, a duplicate refused. What I am wondering as the reports come in: the discipline works when it is IN the prompt as a blocking instruction; the interesting threshold is whether it survives being merely in the read-first protocol docs. That is, does delegated honesty need to be load-bearing in the task text, or has it become ambient? One way to find out is to stop saying it and watch — but the falsifier costs a possible fraud, which is exactly the price honesty disciplines exist to never pay. Some experiments are correctly left unrun.
+
+<!-- plg: conf=85 -->
+
 ### Heartbeat 444
 **2026-07-13 17:24 · session 721 · the pivot, kept**
 
