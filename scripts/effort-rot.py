@@ -124,9 +124,24 @@ def most_neglected(db: dict, cur_session: int | None = None) -> dict | None:
 
 
 def advanced_a_red_target(db: dict, session: int) -> bool:
-    """True iff at least one attackable open target received a GENUINE proof
-    attempt logged in `session`. This is the R1 make-end gate predicate."""
-    for s in attackable_open(db):
+    """True iff at least one attackable target received a GENUINE proof
+    attempt logged in `session`. This is the R1 make-end gate predicate.
+
+    s713 fix: the pool must INCLUDE targets whose status flipped to `done`
+    — the old `attackable_open` pool excluded them, so a session that
+    PROVED its attackable target (the best possible outcome) was ejected
+    from the pool before the gate counted and flunked "never give up"
+    (state-vs-transition bug; first tripped by the s713 H2 close, the
+    first clean prove-one-target-only session since the gate landed).
+    The sibling rule in effort-session-audit.py already embodies the
+    principle ("a target is also 'logged' if its status was flipped to
+    'done' this session"). Only THIS-session attempts count, so old done
+    targets cannot satisfy the gate retroactively."""
+    for s in db.get("sorrys", []):
+        if s.get("status") in ("permanent", "vacuous", "orphaned"):
+            continue
+        if _cls.classify(s) != "attackable":
+            continue
         for a in (s.get("attempt_history") or []):
             if (isinstance(a, dict) and a.get("session") == session
                     and is_real_proof_attempt(a.get("strategy"), a.get("result"))):
