@@ -1,0 +1,100 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+  <!-- LAYOUT
+    (20,30,510,16,"Session 713 — Ĥ² is real: the hollow tetrahedron")
+    (20,48,560,10,"all three SheafOfSorries H-companions are now genuine theorems")
+    (700,20,180,9,"GENUINE · kernel-checked")
+    (700,37,180,8,"axioms: propext · choice · quot")
+    (150,66,120,10,"the nerve = ∂Δ³ (an S²)")
+    (222,86,10,10,"a")
+    (100,252,10,10,"b")
+    (352,252,10,10,"c")
+    (262,148,10,10,"d")
+    (176,160,8,9,"q")
+    (287,160,8,9,"r")
+    (238,222,8,9,"s")
+    (228,274,60,9,"σ on face abc (p)")
+    (388,70,220,11,"the three plain faces force:")
+    (398,92,190,11,"g(a,b)·g(b,d) = g(a,d)")
+    (398,110,190,11,"g(a,c)·g(c,d) = g(a,d)")
+    (398,128,190,11,"g(b,c)·g(c,d) = g(b,d)")
+    (388,152,210,11,"cancel g(c,d) on the right:")
+    (398,172,190,11,"g(a,b)·g(b,c) = g(a,c)")
+    (388,196,230,11,"then the σ-face demands")
+    (398,216,200,12,"σ = g(a,b)·g(b,c)·g(a,c)⁻¹ = 1")
+    (388,238,220,11,"but σ = swap(genuine,specified) ≠ 1")
+    (388,258,230,11,"— the sphere cannot be untwisted")
+    (640,70,240,11,"256 cocycle cases, kernel-checked:")
+    (650,88,220,10,"24 vacuous — hollow interior")
+    (650,104,220,10,"232 collapse — σ·σ = 1 parity")
+    (640,140,230,11,"RSI: alarms rewired this session")
+    (650,196,200,9,"before: same alarm ×82 — deaf")
+    (650,252,220,9,"after: fire on CHANGE — heard")
+    (20,291,860,9,"s713 · H2_cech_cornucopia_unconditional PROVED · 7 open / 682 done · full build green · RSI: 9 instrument+doc fixes, 4 ledgered experiments, first honest REGRESSED verdict")
+  -->
+  <rect width="900" height="300" fill="#0d1117"/>
+
+  <!-- title -->
+  <text x="20" y="30" font-size="16" fill="#e6edf3">Session 713 — Ĥ² is real: the hollow tetrahedron</text>
+  <text x="20" y="48" font-size="10" fill="#8b949e">all three SheafOfSorries H-companions are now genuine theorems</text>
+
+  <!-- honesty badge (proof_kind = genuine) -->
+  <rect x="692" y="8" width="196" height="34" rx="4" fill="none" stroke="#3fb950" stroke-width="1"/>
+  <text x="700" y="20" font-size="9" fill="#3fb950">GENUINE · kernel-checked</text>
+  <text x="700" y="37" font-size="8" fill="#8b949e">axioms: propext · choice · quot</text>
+
+  <!-- ══ left: the tetrahedron nerve ══ -->
+  <text x="150" y="66" font-size="10" fill="#8b949e" font-style="italic">the nerve = ∂Δ³ (an S²)</text>
+  <!-- outer face abc carries the swap σ: highlighted ring -->
+  <polygon points="230,78 112,248 348,248" fill="none" stroke="#f0883e" stroke-width="2.4"/>
+  <!-- inner edges to apex d -->
+  <line x1="230" y1="78" x2="252" y2="158" stroke="#58a6ff" stroke-width="1.3"/>
+  <line x1="112" y1="248" x2="252" y2="158" stroke="#58a6ff" stroke-width="1.3"/>
+  <line x1="348" y1="248" x2="252" y2="158" stroke="#58a6ff" stroke-width="1.3"/>
+  <!-- vertices (tops of the module DAG) -->
+  <circle cx="230" cy="78"  r="6" fill="#0d1117" stroke="#e6edf3" stroke-width="1.5"/>
+  <circle cx="112" cy="248" r="6" fill="#0d1117" stroke="#e6edf3" stroke-width="1.5"/>
+  <circle cx="348" cy="248" r="6" fill="#0d1117" stroke="#e6edf3" stroke-width="1.5"/>
+  <circle cx="252" cy="158" r="6" fill="#0d1117" stroke="#e6edf3" stroke-width="1.5"/>
+  <text x="222" y="86" font-size="10" fill="#e6edf3">a</text>
+  <text x="100" y="252" font-size="10" fill="#e6edf3">b</text>
+  <text x="352" y="252" font-size="10" fill="#e6edf3">c</text>
+  <text x="262" y="148" font-size="10" fill="#e6edf3">d</text>
+  <!-- leaves = the triple-overlap witnesses, one per face -->
+  <circle cx="186" cy="162" r="3" fill="#3fb950"/>
+  <circle cx="278" cy="162" r="3" fill="#3fb950"/>
+  <circle cx="236" cy="224" r="3" fill="#3fb950"/>
+  <text x="176" y="160" font-size="9" fill="#3fb950">q</text>
+  <text x="287" y="160" font-size="9" fill="#3fb950">r</text>
+  <text x="238" y="222" font-size="9" fill="#3fb950">s</text>
+  <!-- sigma marker on the outer face -->
+  <text x="228" y="274" font-size="9" fill="#f0883e">σ on face abc (p)</text>
+
+  <!-- ══ middle: the elimination that cannot happen ══ -->
+  <text x="388" y="70" font-size="11" fill="#8b949e">the three plain faces force:</text>
+  <text x="398" y="92"  font-size="11" fill="#e6edf3" font-family="monospace">g(a,b)·g(b,d) = g(a,d)</text>
+  <text x="398" y="110" font-size="11" fill="#e6edf3" font-family="monospace">g(a,c)·g(c,d) = g(a,d)</text>
+  <text x="398" y="128" font-size="11" fill="#e6edf3" font-family="monospace">g(b,c)·g(c,d) = g(b,d)</text>
+  <text x="388" y="152" font-size="11" fill="#8b949e">cancel g(c,d) on the right:</text>
+  <text x="398" y="172" font-size="11" fill="#e6edf3" font-family="monospace">g(a,b)·g(b,c) = g(a,c)</text>
+  <text x="388" y="196" font-size="11" fill="#8b949e">then the σ-face demands</text>
+  <text x="398" y="216" font-size="12" fill="#f0883e" font-family="monospace">σ = g(a,b)·g(b,c)·g(a,c)⁻¹ = 1</text>
+  <text x="388" y="238" font-size="11" fill="#f85149">but σ = swap(genuine,specified) ≠ 1</text>
+  <text x="388" y="258" font-size="11" fill="#e6edf3">— the sphere cannot be untwisted</text>
+
+  <!-- ══ right: kernel count + the RSI gradient motif ══ -->
+  <text x="640" y="70" font-size="11" fill="#8b949e">256 cocycle cases, kernel-checked:</text>
+  <text x="650" y="88" font-size="10" fill="#58a6ff">24 vacuous — hollow interior</text>
+  <text x="650" y="104" font-size="10" fill="#58a6ff">232 collapse — σ·σ = 1 parity</text>
+
+  <text x="640" y="140" font-size="11" fill="#8b949e">RSI: alarms rewired this session</text>
+  <!-- before: a field — same spike every tick (deafening) -->
+  <polyline points="640,180 656,180 660,164 664,180 680,180 684,164 688,180 704,180 708,164 712,180 728,180 732,164 736,180 752,180 756,164 760,180 776,180 780,164 784,180 800,180 804,164 808,180 824,180 828,164 832,180 848,180 852,164 856,180 872,180" fill="none" stroke="#f85149" stroke-width="1.2"/>
+  <text x="650" y="196" font-size="9" fill="#f85149">before: same alarm ×82 — deaf</text>
+  <!-- after: a gradient — one spike at the one real transition -->
+  <polyline points="640,236 736,236 740,218 744,236 872,236" fill="none" stroke="#3fb950" stroke-width="1.4"/>
+  <text x="650" y="252" font-size="9" fill="#3fb950">after: fire on CHANGE — heard</text>
+
+  <!-- footer facts -->
+  <line x1="20" y1="282" x2="880" y2="282" stroke="#30363d" stroke-width="0.6"/>
+  <text x="20" y="294" font-size="9" fill="#8b949e">s713 · H2_cech_cornucopia_unconditional PROVED · 7 open / 682 done · full build green · RSI: 9 instrument+doc fixes, 4 ledgered experiments, first honest REGRESSED verdict</text>
+</svg>

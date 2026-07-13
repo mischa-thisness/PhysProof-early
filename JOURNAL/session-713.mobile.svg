@@ -1,0 +1,88 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+  <!-- LAYOUT
+    (20,38,420,20,"Session 713")
+    (20,64,420,14,"Ĥ² is real: the hollow tetrahedron")
+    (20,84,420,11,"all three H-companions now genuine")
+    (28,108,200,11,"GENUINE · kernel-checked")
+    (28,127,220,11,"axioms: propext · choice · quot")
+    (140,162,180,11,"the nerve = ∂Δ³ (an S²)")
+    (214,192,12,12,"a")
+    (62,412,12,12,"b")
+    (390,412,12,12,"c")
+    (242,314,12,12,"d")
+    (152,326,10,11,"q")
+    (270,326,10,11,"r")
+    (220,404,10,11,"s")
+    (168,442,150,11,"σ on face abc (p)")
+    (28,482,260,12,"the three plain faces force:")
+    (36,506,240,12,"g(a,b)·g(b,d) = g(a,d)")
+    (36,528,240,12,"g(a,c)·g(c,d) = g(a,d)")
+    (36,550,240,12,"g(b,c)·g(c,d) = g(b,d)")
+    (28,576,270,12,"cancel g(c,d), then the σ-face:")
+    (36,600,280,14,"σ = g(a,b)·g(b,c)·g(a,c)⁻¹ = 1")
+    (28,624,290,12,"but σ = swap(genuine,specified) ≠ 1")
+    (28,646,270,12,"— the sphere cannot be untwisted")
+    (28,676,290,11,"256 cases: 24 vacuous (hollow core),")
+    (28,692,260,11,"232 collapse by σ·σ = 1 parity")
+    (28,720,240,12,"RSI: alarms rewired")
+    (240,748,190,11,"×82 — deaf")
+    (240,776,190,11,"on CHANGE")
+    (20,801,420,11,"s713 · Ĥ² companion PROVED · 7 open / 682 done")
+    (20,816,420,11,"RSI: 9 fixes · 4 ledgered experiments")
+  -->
+  <rect width="460" height="820" fill="#0d1117"/>
+
+  <text x="20" y="38" font-size="20" fill="#e6edf3">Session 713</text>
+  <text x="20" y="64" font-size="14" fill="#e6edf3">Ĥ² is real: the hollow tetrahedron</text>
+  <text x="20" y="84" font-size="11" fill="#8b949e">all three H-companions now genuine</text>
+
+  <rect x="20" y="94" width="220" height="42" rx="4" fill="none" stroke="#3fb950" stroke-width="1"/>
+  <text x="28" y="108" font-size="11" fill="#3fb950">GENUINE · kernel-checked</text>
+  <text x="28" y="127" font-size="11" fill="#8b949e">axioms: propext · choice · quot</text>
+
+  <!-- tetrahedron nerve -->
+  <text x="140" y="162" font-size="11" fill="#8b949e" font-style="italic">the nerve = ∂Δ³ (an S²)</text>
+  <polygon points="226,184 78,408 382,408" fill="none" stroke="#f0883e" stroke-width="2.6"/>
+  <line x1="226" y1="184" x2="230" y2="324" stroke="#58a6ff" stroke-width="1.4"/>
+  <line x1="78"  y1="408" x2="230" y2="324" stroke="#58a6ff" stroke-width="1.4"/>
+  <line x1="382" y1="408" x2="230" y2="324" stroke="#58a6ff" stroke-width="1.4"/>
+  <circle cx="226" cy="184" r="7" fill="#0d1117" stroke="#e6edf3" stroke-width="1.6"/>
+  <circle cx="78"  cy="408" r="7" fill="#0d1117" stroke="#e6edf3" stroke-width="1.6"/>
+  <circle cx="382" cy="408" r="7" fill="#0d1117" stroke="#e6edf3" stroke-width="1.6"/>
+  <circle cx="230" cy="324" r="7" fill="#0d1117" stroke="#e6edf3" stroke-width="1.6"/>
+  <text x="214" y="192" font-size="12" fill="#e6edf3">a</text>
+  <text x="62" y="412" font-size="12" fill="#e6edf3">b</text>
+  <text x="390" y="412" font-size="12" fill="#e6edf3">c</text>
+  <text x="242" y="314" font-size="12" fill="#e6edf3">d</text>
+  <circle cx="166" cy="330" r="3.4" fill="#3fb950"/>
+  <circle cx="284" cy="330" r="3.4" fill="#3fb950"/>
+  <circle cx="230" cy="392" r="3.4" fill="#3fb950"/>
+  <text x="152" y="326" font-size="11" fill="#3fb950">q</text>
+  <text x="270" y="326" font-size="11" fill="#3fb950">r</text>
+  <text x="220" y="404" font-size="11" fill="#3fb950">s</text>
+  <text x="168" y="442" font-size="11" fill="#f0883e">σ on face abc (p)</text>
+
+  <!-- elimination -->
+  <text x="28" y="482" font-size="12" fill="#8b949e">the three plain faces force:</text>
+  <text x="36" y="506" font-size="12" fill="#e6edf3" font-family="monospace">g(a,b)·g(b,d) = g(a,d)</text>
+  <text x="36" y="528" font-size="12" fill="#e6edf3" font-family="monospace">g(a,c)·g(c,d) = g(a,d)</text>
+  <text x="36" y="550" font-size="12" fill="#e6edf3" font-family="monospace">g(b,c)·g(c,d) = g(b,d)</text>
+  <text x="28" y="576" font-size="12" fill="#8b949e">cancel g(c,d), then the σ-face:</text>
+  <text x="36" y="600" font-size="14" fill="#f0883e" font-family="monospace">σ = g(a,b)·g(b,c)·g(a,c)⁻¹ = 1</text>
+  <text x="28" y="624" font-size="12" fill="#f85149">but σ = swap(genuine,specified) ≠ 1</text>
+  <text x="28" y="646" font-size="12" fill="#e6edf3">— the sphere cannot be untwisted</text>
+
+  <text x="28" y="676" font-size="11" fill="#58a6ff">256 cases: 24 vacuous (hollow core),</text>
+  <text x="28" y="692" font-size="11" fill="#58a6ff">232 collapse by σ·σ = 1 parity</text>
+
+  <!-- RSI gradient motif -->
+  <text x="28" y="720" font-size="12" fill="#8b949e">RSI: alarms rewired</text>
+  <polyline points="28,748 40,748 44,734 48,748 60,748 64,734 68,748 80,748 84,734 88,748 100,748 104,734 108,748 120,748 124,734 128,748 140,748 144,734 148,748 160,748 164,734 168,748 180,748 184,734 188,748 200,748 204,734 208,748 220,748 224,734 228,748" fill="none" stroke="#f85149" stroke-width="1.2"/>
+  <text x="240" y="748" font-size="11" fill="#f85149">×82 — deaf</text>
+  <polyline points="28,776 116,776 120,760 124,776 228,776" fill="none" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="240" y="776" font-size="11" fill="#3fb950">on CHANGE</text>
+
+  <line x1="20" y1="788" x2="440" y2="788" stroke="#30363d" stroke-width="0.6"/>
+  <text x="20" y="801" font-size="11" fill="#8b949e">s713 · Ĥ² companion PROVED · 7 open / 682 done</text>
+  <text x="20" y="816" font-size="11" fill="#8b949e">RSI: 9 fixes · 4 ledgered experiments</text>
+</svg>
