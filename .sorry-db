@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-12T20:42:39.714113",
+  "generated": "2026-07-13T14:09:56.003342",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -23919,9 +23919,9 @@
       "blocks": [
         "spin_statistics"
       ],
-      "attempts": 24,
-      "last_attempt": "2026-07-12T20:42:28.373015",
-      "last_attempt_notes": "[fail] verification:phantom-touch-not-worked: NOT worked this session (phantom touch): the session-start strategy event named the briefing default pickup only. Session 715 was a Mischa-directed compilation session (workspace paper -> SparseSubframe.lean + GlobalWorkspace.lean + essay); no proof effort applied to this target. Statement remains the verified Stone-bridge blocker (s655/s712-714 Stone-bridge arc; prop-2026-06-15-002 wiring decision open). Does not reset staleness clock.",
+      "attempts": 26,
+      "last_attempt": "2026-07-13T14:25:27.592270",
+      "last_attempt_notes": "[success] decomposition:functional-calculus-conjugation: s716 brick LANDED (build clean 3rd iteration; only trap: stepApprox's let-bindings block bare rw in sum_congr \u2014 simp only [h] zeta-reduces first). AntiunitaryFunctionalCalculus.lean (~230 LOC): stepApprox_conj (AXIOM-CLEAN: propext/choice/quot), integralBounded_congr_proj/_congr_fun (the integral reads the PVM only through proj and the integrand only pointwise), conjCLM_integralBounded (Theta(int f dE)Theta = int conj-f d(ThetaETheta)), commutes_integralBounded_of_fixed (fixed PVM => Theta commutes with EVERY real bounded Borel function of the energy \u2014 the Streater-Wightman Thm 4-4 commutation step at PVM level). Integral-level theorems inherit weighted_stepFun_L2_convergence from integralBounded's own construction (disclosed in header; step-level lemma clean). The CPT wall's remaining rung is UNCHANGED and now maximally exposed: intertwining => PVM fixity, needing prop-2026-06-15-002 + E(S)=1_S(P0).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24101,9 +24101,25 @@
           "result": "fail",
           "reason": "NOT worked this session (phantom touch): the session-start strategy event named the briefing default pickup only. Session 715 was a Mischa-directed compilation session (workspace paper -> SparseSubframe.lean + GlobalWorkspace.lean + essay); no proof effort applied to this target. Statement remains the verified Stone-bridge blocker (s655/s712-714 Stone-bridge arc; prop-2026-06-15-002 wiring decision open). Does not reset staleness clock.",
           "timestamp": "2026-07-12T20:42:28.373015"
+        },
+        {
+          "session": 716,
+          "strategy": "decomposition:functional-calculus-conjugation",
+          "result": "partial",
+          "reason": "s716: building AntiunitaryFunctionalCalculus.lean \u2014 the conjugation half of the functional calculus over the in-house integralBounded (which already exists with full algebra laws in PVMIntegration.lean, a fact the s659 plan under-weighted). Target theorems: stepApprox_conj, conjCLM_integralBounded, integralBounded congruence helpers, commutes_integralBounded_of_fixed (real f). Measurable-f path inherits the weighted_stepFun_L2_convergence axiom from integralBounded's construction (disclosed); continuous-f variant axiom-free.",
+          "timestamp": "2026-07-13T14:22:35.147743"
+        },
+        {
+          "session": 716,
+          "strategy": "decomposition:functional-calculus-conjugation",
+          "result": "success",
+          "reason": "s716 brick LANDED (build clean 3rd iteration; only trap: stepApprox's let-bindings block bare rw in sum_congr \u2014 simp only [h] zeta-reduces first). AntiunitaryFunctionalCalculus.lean (~230 LOC): stepApprox_conj (AXIOM-CLEAN: propext/choice/quot), integralBounded_congr_proj/_congr_fun (the integral reads the PVM only through proj and the integrand only pointwise), conjCLM_integralBounded (Theta(int f dE)Theta = int conj-f d(ThetaETheta)), commutes_integralBounded_of_fixed (fixed PVM => Theta commutes with EVERY real bounded Borel function of the energy \u2014 the Streater-Wightman Thm 4-4 commutation step at PVM level). Integral-level theorems inherit weighted_stepFun_L2_convergence from integralBounded's own construction (disclosed in header; step-level lemma clean). The CPT wall's remaining rung is UNCHANGED and now maximally exposed: intertwining => PVM fixity, needing prop-2026-06-15-002 + E(S)=1_S(P0).",
+          "timestamp": "2026-07-13T14:25:27.592270"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 716,
+      "last_real_attempt_session": 716
     },
     {
       "attempt_history": [
@@ -52993,8 +53009,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
