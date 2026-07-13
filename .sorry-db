@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-13T14:28:32.543461",
+  "generated": "2026-07-13T14:39:50.606464",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -23919,9 +23919,9 @@
       "blocks": [
         "spin_statistics"
       ],
-      "attempts": 26,
-      "last_attempt": "2026-07-13T14:25:27.592270",
-      "last_attempt_notes": "[success] decomposition:functional-calculus-conjugation: s716 brick LANDED (build clean 3rd iteration; only trap: stepApprox's let-bindings block bare rw in sum_congr \u2014 simp only [h] zeta-reduces first). AntiunitaryFunctionalCalculus.lean (~230 LOC): stepApprox_conj (AXIOM-CLEAN: propext/choice/quot), integralBounded_congr_proj/_congr_fun (the integral reads the PVM only through proj and the integrand only pointwise), conjCLM_integralBounded (Theta(int f dE)Theta = int conj-f d(ThetaETheta)), commutes_integralBounded_of_fixed (fixed PVM => Theta commutes with EVERY real bounded Borel function of the energy \u2014 the Streater-Wightman Thm 4-4 commutation step at PVM level). Integral-level theorems inherit weighted_stepFun_L2_convergence from integralBounded's own construction (disclosed in header; step-level lemma clean). The CPT wall's remaining rung is UNCHANGED and now maximally exposed: intertwining => PVM fixity, needing prop-2026-06-15-002 + E(S)=1_S(P0).",
+      "attempts": 27,
+      "last_attempt": "2026-07-13T14:58:07.714640",
+      "last_attempt_notes": "[success] decomposition:diagonal-spectral-measure-construction: s717 brick LANDED (5 build iterations): DiagonalPVMOnHilbertBasis.lean (~460 LOC, ZERO sorrys, axioms propext/choice/quot ONLY \u2014 no L2-debt inheritance since integralBounded is not involved). The FIRST fully-constructed spectral-theorem-tie instance in the repo: diagPVM b lam := S -> 1_S(diag lam) proved a genuine ProjectionValuedMeasure \u2014 indicator algebra coordinatewise (idempotent/self-adjoint/empty/univ/inter), finite additivity by disjoint-union indicator addition, SIGMA-ADDITIVITY via the vanishing-tail lemma tendsto_mulLp_norm_zero (Parseval mass in a Finset via tendsto_tsum_compl_atTop_zero \u2014 which needs NO summability hypothesis \u2014 + unique-owner disjointness kills covered coordinates + dominated off-Finset tail). diagPVM_singleton_repr: E({r}) keeps exactly the eigencoordinates. Traps: UnboundedOperator.IsSelfAdjoint shadows Mathlib's inside the namespace (_root_ qualify); stepApprox-style let-bindings need simp-only not rw; lp-zero coercion closes by rfl not lp.coeFn_zero. Next named brick: integralBounded (diagPVM b lam) f = diagOnBasis b (f . lam) \u2014 the functional-calculus tie completing the diagonal model.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24115,9 +24115,18 @@
           "result": "success",
           "reason": "s716 brick LANDED (build clean 3rd iteration; only trap: stepApprox's let-bindings block bare rw in sum_congr \u2014 simp only [h] zeta-reduces first). AntiunitaryFunctionalCalculus.lean (~230 LOC): stepApprox_conj (AXIOM-CLEAN: propext/choice/quot), integralBounded_congr_proj/_congr_fun (the integral reads the PVM only through proj and the integrand only pointwise), conjCLM_integralBounded (Theta(int f dE)Theta = int conj-f d(ThetaETheta)), commutes_integralBounded_of_fixed (fixed PVM => Theta commutes with EVERY real bounded Borel function of the energy \u2014 the Streater-Wightman Thm 4-4 commutation step at PVM level). Integral-level theorems inherit weighted_stepFun_L2_convergence from integralBounded's own construction (disclosed in header; step-level lemma clean). The CPT wall's remaining rung is UNCHANGED and now maximally exposed: intertwining => PVM fixity, needing prop-2026-06-15-002 + E(S)=1_S(P0).",
           "timestamp": "2026-07-13T14:25:27.592270"
+        },
+        {
+          "session": 717,
+          "strategy": "decomposition:diagonal-spectral-measure-construction",
+          "result": "success",
+          "reason": "s717 brick LANDED (5 build iterations): DiagonalPVMOnHilbertBasis.lean (~460 LOC, ZERO sorrys, axioms propext/choice/quot ONLY \u2014 no L2-debt inheritance since integralBounded is not involved). The FIRST fully-constructed spectral-theorem-tie instance in the repo: diagPVM b lam := S -> 1_S(diag lam) proved a genuine ProjectionValuedMeasure \u2014 indicator algebra coordinatewise (idempotent/self-adjoint/empty/univ/inter), finite additivity by disjoint-union indicator addition, SIGMA-ADDITIVITY via the vanishing-tail lemma tendsto_mulLp_norm_zero (Parseval mass in a Finset via tendsto_tsum_compl_atTop_zero \u2014 which needs NO summability hypothesis \u2014 + unique-owner disjointness kills covered coordinates + dominated off-Finset tail). diagPVM_singleton_repr: E({r}) keeps exactly the eigencoordinates. Traps: UnboundedOperator.IsSelfAdjoint shadows Mathlib's inside the namespace (_root_ qualify); stepApprox-style let-bindings need simp-only not rw; lp-zero coercion closes by rfl not lp.coeFn_zero. Next named brick: integralBounded (diagPVM b lam) f = diagOnBasis b (f . lam) \u2014 the functional-calculus tie completing the diagonal model.",
+          "timestamp": "2026-07-13T14:58:07.714640"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 717,
+      "last_real_attempt_session": 717
     },
     {
       "attempt_history": [
@@ -53007,8 +53016,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
