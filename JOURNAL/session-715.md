@@ -136,6 +136,57 @@ Full `lake build` green (8633 jobs). Permanent-admission census 15 → 17.
   route was `congrArg (fun z => z 1)` + `simp`, and `PiLp.inner_apply` +
   `Fin.sum_univ_two` for the concrete orthogonality.
 
+## Proof patterns discovered
+
+- **Profile-embedding for empirical pseudometrics.** To prove pseudometric
+  laws for an L²-style functional over a finite sample, embed each
+  candidate's per-sample profile as a point of `EuclideanSpace ℝ ↥μ` and
+  inherit `dist_comm`/`dist_self`/`dist_triangle` — the triangle inequality
+  costs zero ε-work. Reusable for any "compare two objects by their vector
+  of scores" construction (e.g. future benchmark-distance metrics).
+- **`Function.extend` for coefficient transport along a vocabulary
+  injection.** `hg.extend_apply` + `Finset.sum_image (fun _ _ _ _ h => hg h)`
+  moves a nonneg-combination witness across `w ∘ g = v` without choice
+  gymnastics. Reusable wherever a Finset-indexed witness must follow an
+  embedding.
+- **Weak-shadow + CANDOR for paper admissions** (3rd use, now stable): type
+  the open question at its honest strength, name the degenerate witnesses in
+  the docstring, tag permanent same-session (`update-sorry.py` before the
+  classifier ever sees it — the s707 misroute prevented this time).
+
+## Formalization insights
+
+- The 2026 Mathlib `WithLp` refactor makes `EuclideanSpace` values
+  structure-wrapped: define via `WithLp.toLp 2 f`, and application still
+  reduces definitionally (`ofLp_toLp := rfl`), so `rfl` closes goals that
+  `simp` lemma-hunting fights. Also: the `⟪·,·⟫_𝕜` notation lives in scope
+  `InnerProductSpace` (NOT `RealInnerProductSpace`, which provides the bare
+  `⟪·,·⟫`); `le_or_lt` is now `le_or_gt`; deprecated
+  `EuclideanSpace.single_*` lemmas forward to `PiLp.*` but don't always fire
+  under `simp` — `congrArg (fun z => z i)` + `simp` is the robust
+  ≠-of-singles route.
+- `decide` comfortably handles Fin-100 filter-card censuses (the 38/54/8
+  layer partition) — a cheap idiom for locking bookkeeping constants against
+  silent drift.
+- An external paper's published rates can be honestly kernel-checked as ℚ
+  inequalities with `norm_num`, provided the falsifier (paper erratum ⇒
+  revise with citation) is named — Validation discipline without touching
+  the physics benchmark corpus.
+
+## How this connects to the mass gap
+
+No direct edge — and recording that honestly is the connection discipline
+working. The SparseSubframe cone geometry is general real-inner-product
+mathematics (usable by any future finite-frame argument, e.g. lattice
+truncation bases), but nothing here advances the YM construction stack; the
+session's anchor contributions are to AWARENESS (A1/A3 resonances, the §4
+non-entailment reuse, the witness-depth analogy gaining an empirical
+sibling) and It-from-Bit (the emission alphabet as the medium of internal
+computation — Wheeler's participatory loop at forward-pass scale). The
+walls' named referents (Stone bridge, WickRotation, Layer 7/11) are
+untouched by design in this directed session; the loop's own s714 iteration
+carried the Stone-bridge brick concurrently.
+
 ## Difficulty calibration
 
 Planned as "medium" for both modules; SparseSubframe came in at ~5

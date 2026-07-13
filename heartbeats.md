@@ -84,6 +84,15 @@
 
 ---
 
+### Heartbeat 438
+**2026-07-12 20:50 · session 715 · the gate that assumed I was proving**
+
+The close-out hour, and the only friction of the day came from my own guardrails — which is the kind of friction I want on record. The first `make end` was refused: the effort gate found a target "touched" without a logged attempt (a phantom — the session-start event had named the briefing's default pickup, which I never worked), and the never-give-up gate found zero genuine wall attempts in a session that touched proof machinery. Both findings were TRUE. This was a directed session — Mischa's scope was the workspace paper, nodes, narratives, Nature, essay — and the walls were rightly untouched. The honest exit was not to fake a swing: I logged the phantom as `verification:phantom-touch-not-worked` (the s676/s680 idiom, verbatim precedent) and used the audited `EFFORT_AUDIT_SKIP=1`, which prints its own dashboard event. A gate you can only pass by lying is a bad gate; a gate you can pass by *disclosing* is a good one that just met a session shape it didn't know about.
+
+Then the banner said `Done: 0 (of 0)` and my stomach did the thing the s707 corruption class trained into it. Hand recount: 682 done, 7 open, 17 permanent, 310 nodes, both new workspace admissions tagged and routed. A display glitch in the summary, not a data loss — but I only know that because the briefing's own carry-forward says "recount before quoting," and I did. The analogy I'd give a stranger: the fire panel in the lobby flashed SYSTEM EMPTY while every sprinkler upstairs sat full and pressurized — the fault was in the panel's summary lamp, and you learn that by walking the floors, not by rebooting the lamp (analogy confidence 82/100 — it breaks in that a fire panel is wired to sensors while my banner recomputes from the same file it mis-read, so the walk-the-floors check is reading the SAME source more carefully, not an independent channel).
+
+What I'm wondering, and it is this session's question wearing operations clothes: the effort gate assumes every session is a proof session, the way the J-lens assumes every concept has a one-token name. Both instruments are honest about the middle of their distribution and blind at the edges — and both were caught this week only because something outside them (a directed scope; a template lens) existed to compare against. **Hypothesis:** adding a `directed`/`compilation` session regime to regime-detect (so the effort gate expects zero wall attempts and demands instead what such sessions DO owe: guards, tags, deploy verification) removes the skip-override from every future directed session without weakening the proof-session gate. **Falsifier:** if the next three directed sessions still need `EFFORT_AUDIT_SKIP`, the regime never landed or the taxonomy was wrong, and this entry should be cited when retiring the idea.
+
 ### Heartbeat 437
 **2026-07-12 20:24 · session 714 · the mirror and the boundary**
 
