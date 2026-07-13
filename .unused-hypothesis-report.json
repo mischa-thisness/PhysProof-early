@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-13T01:52:17.683976+00:00",
+  "generated": "2026-07-13T02:43:11.476038+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -112,7 +112,7 @@
     {
       "name": "cpt_translation_inner_product",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1712,
+      "line": 1713,
       "unused": [
         "hv"
       ],
@@ -207,6 +207,17 @@
       "total_hypotheses": 4,
       "confidence": "high",
       "proof_preview": "by   rw [dotProduct_hadamard_mulVec_eq_kronecker, \u2190 map_diagonal_star, star_vec]"
+    },
+    {
+      "name": "workspace_monitoring_sufficiency_gap",
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 705,
+      "unused": [
+        "u"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "high",
+      "proof_preview": "by   sorry"
     },
     {
       "name": "yangMills_constant_on_orbit",
@@ -1474,9 +1485,9 @@
     }
   ],
   "stats": {
-    "total_findings": 130,
+    "total_findings": 131,
     "findings_with_3plus": 8,
-    "high_confidence": 19,
+    "high_confidence": 20,
     "low_confidence": 111,
     "high_confidence_3plus": 3
   }

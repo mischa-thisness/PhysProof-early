@@ -180,7 +180,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Experiments | <!-- AUTO-STATE:experiments -->224<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->65<!-- /AUTO-STATE:validation-files --> benchmark-carrying Validation/ files (<!-- AUTO-STATE:experiments-passfail -->221 pass / 3 fail<!-- /AUTO-STATE:experiments-passfail -->; 7 domains — the "PDG for proof assistants") |
 | Dashboard nodes | 253 (across phases 0–11) |
 | Heartbeats ([`heartbeats.md`](heartbeats.md)) | 287 |
-| Development sessions | 714 |
+| Development sessions | 715 |
 | Integrity checks | 22 dimensions; 24 standalone `make integrity` checks |
 | Build status | Clean (`lake build` passes) |
 | Lean / Mathlib | v4.30.0-rc1 |

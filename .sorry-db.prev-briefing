@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-12T19:38:56.646367",
+  "generated": "2026-07-12T20:02:56.030245",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -41372,6 +41372,48 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "id": "sparse_subframe",
+      "label": "Sparse Subframe (J-space geometry)",
+      "phase": 9,
+      "difficulty": "medium",
+      "blocks": [
+        "global_workspace"
+      ],
+      "blockedBy": [],
+      "domain": "information_theory",
+      "witness_level": "intended",
+      "desc": "In-house geometry of the \"J-space\" from Gurnee-Sofroniew-Lindsey et al. (Transformer Circuits, 2026-07-06) \u2014 a sparse subframe (union of nonnegative cones over \u2264 k of a family of vectors), its distance function (Metric.infDist), the workspace pseudometric \u0394_\u03bc over a finite sample, the one-sided containment defect D_\u03bc, and the selectivity possibility theorem (a component carrying an arbitrarily small share of the norm\u00b2 can carry the entire linear readout). Zero sorrys, zero axioms.",
+      "relevance": "The paper's Appendix \"Formalization of the J-space\" (Batson) defines the workspace of a language model as a union of k-dimensional polyhedral cones with a distance-function calculus. This module builds that calculus as genuine kernel-checked mathematics \u2014 vocabulary-extension monotonicity, 1-Lipschitz distance, containment-from-distance-dominance, pseudometric axioms for \u0394_\u03bc via a EuclideanSpace embedding \u2014 and proves the small-variance/full-readout dissociation the paper measures empirically (J-component \u2248 6-10% of variance yet determines verbal report).",
+      "diffRationale": "Medium. The cone/frame definitions are elementary; the vocabulary-monotonicity needs Function.extend bookkeeping over Finset.sum_image; the \u0394_\u03bc pseudometric axioms come free after embedding distance profiles into EuclideanSpace \u211d; the selectivity theorem is a two-dimensional Pythagoras argument with an explicit t = |r|\u00b7\u221a(1/\u03b5) witness. Zero sorrys, zero axioms.",
+      "ref": "Gurnee, Sofroniew, et al., \"Verbalizable Representations Form a Global Workspace in Language Models\", Transformer Circuits (2026-07-06), Appendix \"Formalization of the J-space\" (Batson)",
+      "url": "https://transformer-circuits.pub/2026/workspace/index.html",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-12",
+      "links": [
+        {
+          "title": "Verbalizable Representations Form a Global Workspace in Language Models",
+          "url": "https://transformer-circuits.pub/2026/workspace/index.html",
+          "type": "paper"
+        },
+        {
+          "title": "Toy Models of Superposition (frames of features)",
+          "url": "https://transformer-circuits.pub/2022/toy_model/index.html",
+          "type": "paper"
+        },
+        {
+          "title": "Global workspace theory (Baars/Dehaene)",
+          "url": "https://en.wikipedia.org/wiki/Global_workspace_theory",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
       "id": "gaia_simulation",
       "label": "Engulfing Gaia \u2014 the atom budget to simulate the biosphere into AWARENESS",
@@ -42443,7 +42485,7 @@
       ],
       "desc": "Paper in-verse-elephant \u00a75-\u00a76 formalization of the \"sheaf of sorries\" \u2014 the module-level dependency graph as Alexandrov site, the proof-kind classifier as presheaf, H^0/H^1/H^2 corresponding to global sections / Blocked obstructions / Cornucopia. Session 711 Tier-4 promotion \u2014 the three cohomological propositions are definitional Props delegating to CategoryTheory/CechSetCohomology.lean, with PROVED companions at H0 (every compatible family glues), H1 (kernel-checked hollow-triangle cocycle that is not a coboundary) and \u2014 since s713 \u2014 H2 (hollow-tetrahedron 2-cocycle that is not a 2-coboundary); the two paper-\u00a76 falsifier axioms remain deliberately unproved.",
       "relevance": "Paper \u00a76 closing paragraph explicitly frames the cohomology as a research direction. The s306 skeleton stated it in axiom form; the s711 promotion follows the s647 audit's own resolution path \u2014 replace the opaque axiom-schemas with definitional Props, then restate the companions \u2014 while preserving the two falsifier axioms as the honest not-attempted core.",
-      "diffRationale": "ModuleDAG structure + 3 definitional cohomology Props (promoted from axiom-schemas, s711) + 2 paper-\u00a76 falsifier axioms + Agenda record. The falsifier axioms stay at physics-extended level with their s647 UNDISCHARGEABLE-AS-TYPED companions untouched; of the three restated H-companions, H0 and H1 are genuine theorems and H2 carries one honest sorry (hollow-tetrahedron witness scoped, not built).",
+      "diffRationale": "ModuleDAG structure + 3 definitional cohomology Props (promoted from axiom-schemas, s711) + 2 paper-\u00a76 falsifier axioms + Agenda record. The falsifier axioms stay at physics-extended level with their s647 UNDISCHARGEABLE-AS-TYPED companions untouched; of the three restated H-companions, all three are now genuine theorems \u2014 H0 and H1 (s711), H2 via the s713 hollow-tetrahedron witness.",
       "ref": "Mischa & Claude Opus 4.7, \"The In-Verse Elephant, Compiled\", Papers/in-verse-elephant/ (2026-04-23), \u00a75-\u00a76 and Appendix B",
       "url": "https://physproof.thisness.us",
       "integrity": "100",

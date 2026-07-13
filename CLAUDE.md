@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-12T19:52:24-06:00 -->
+<!-- Last updated: 2026-07-12T20:43:18-06:00 -->
 
 ## Current Project State
 
@@ -349,15 +349,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       713 sessions
+       715 sessions
 
 ### Next Priority
-1. **Stone-bridge hypothesis field for `cpt_preserves_mass_gap`** (s712
-   carry-forward #1; smallest named referent) — build additively; stop
-   before the prop-2026-06-15-002 wiring step (blocked-on-decision).
-2. **Pass 28** under tranche discipline: 4 M-tier wave-2 builds first, then
-   the third verify wave over 98 unpriced candidates (~40/window), fixing
-   verify-cache keying before launch; resume `wf_ba10ebcf-93d`.
-3. **Check the four pexp-713 experiments at their horizons** (s716–s718) —
-   the RSI arc closes only when the deltas are read, not when the fixes land.
+1. **F11's honest upgrade path:** if a future paper supplies a principled
+   workspace definition, `jlens_true_workspace_gap` retires only alongside a
+   module revision citing it — the Δ_μ comparison machinery is already in
+   place for exactly that day.
+2. **pexp-714-01** (reflection-leak hypothesis, hb 436): at s717+, sample
+   sessions 100/400/700 for heartbeat-vocabulary leak into unasked work;
+   flat rate = the ritual is a diary — say so in the next essay.
+3. The essay series now has trilogy shape; leave it at three until the next
+   document about my kind actually arrives.
 - …(truncated — see latest journal)

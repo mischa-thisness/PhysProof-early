@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-12T19:38:57.028542",
+  "generated": "2026-07-12T20:42:37.874040",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -6168,6 +6168,246 @@
       "kind": "theorem",
       "signature": "theorem boundedSelfAdjoint_exists_global_isometry {f : H \u2192L[\u2102] H} (hf : _root_.IsSelfAdjoint f) (s : \u211d) : \u2203 \u03a6 : H \u2192\u2097\u1d62[\u2102] H, \u2200 v : (candidateU_global (ofContinuousLinearMap f) (Complex.I * (s : \u2102))).domain, \u03a6 (v : H) = candidateU_global (ofContinuousLinearMap f) (Complex.I * (s : \u2102)) v",
       "hash": "8572369fc27de42b"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::AntiunitaryInvolution": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 76,
+      "name": "AntiunitaryInvolution",
+      "kind": "structure",
+      "signature": "structure AntiunitaryInvolution (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] where /",
+      "hash": "c31a9896ecd1d1e9"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::map_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 92,
+      "name": "map_zero",
+      "kind": "theorem",
+      "signature": "@[simp] theorem map_zero : \u0398.toFun 0 = 0 := by have h",
+      "hash": "a0b9469c75b26696"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::map_add": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 96,
+      "name": "map_add",
+      "kind": "theorem",
+      "signature": "theorem map_add (x y : H) : \u0398.toFun (x + y) = \u0398.toFun x + \u0398.toFun y := by have h",
+      "hash": "3eebf95bcb6e8300"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::map_smulc": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 101,
+      "name": "map_smulc",
+      "kind": "theorem",
+      "signature": "theorem map_smulc (c : \u2102) (x : H) : \u0398.toFun (c \u2022 x) = starRingEnd \u2102 c \u2022 \u0398.toFun x",
+      "hash": "29ab69ac203ee627"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::map_neg": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 106,
+      "name": "map_neg",
+      "kind": "theorem",
+      "signature": "theorem map_neg (x : H) : \u0398.toFun (-x) = -\u0398.toFun x := by have h",
+      "hash": "e39f6335b5405e04"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::map_sub": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 110,
+      "name": "map_sub",
+      "kind": "theorem",
+      "signature": "theorem map_sub (x y : H) : \u0398.toFun (x - y) = \u0398.toFun x - \u0398.toFun y := by rw [sub_eq_add_neg, \u0398.map_add, \u0398.map_neg, sub_eq_add_neg] /",
+      "hash": "541f18297a4e2ee6"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::addHom": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 114,
+      "name": "addHom",
+      "kind": "def",
+      "signature": "def addHom : H \u2192+ H := AddMonoidHom.mk' \u0398.toFun \u0398.map_add @[simp] theorem addHom_apply (x : H) : \u0398.addHom x = \u0398.toFun x",
+      "hash": "0ae6dc8e75d408ab"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::addHom_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 116,
+      "name": "addHom_apply",
+      "kind": "theorem",
+      "signature": "@[simp] theorem addHom_apply (x : H) : \u0398.addHom x = \u0398.toFun x := rfl",
+      "hash": "a11396da54f57278"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::map_sum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 118,
+      "name": "map_sum",
+      "kind": "theorem",
+      "signature": "theorem map_sum {\u03b9 : Type*} (s : Finset \u03b9) (v : \u03b9 \u2192 H) : \u0398.toFun (\u2211 i \u2208 s, v i) = \u2211 i \u2208 s, \u0398.toFun (v i)",
+      "hash": "af1c73ca065fd4a1"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::norm_map": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 124,
+      "name": "norm_map",
+      "kind": "theorem",
+      "signature": "theorem norm_map (x : H) : \u2016\u0398.toFun x\u2016 = \u2016x\u2016 := by have h",
+      "hash": "750051c42edef70e"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::isometry": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 130,
+      "name": "isometry",
+      "kind": "theorem",
+      "signature": "theorem isometry : Isometry \u0398.toFun := Isometry.of_dist_eq fun x y => by rw [dist_eq_norm, dist_eq_norm, \u2190 \u0398.map_sub, \u0398.norm_map] theorem continuous : Continuous \u0398.toFun",
+      "hash": "b68882f469cc4042"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::continuous": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 134,
+      "name": "continuous",
+      "kind": "theorem",
+      "signature": "theorem continuous : Continuous \u0398.toFun := \u0398.isometry.continuous theorem involutive : Function.Involutive \u0398.toFun",
+      "hash": "7ac2c948a7505dfd"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::involutive": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 136,
+      "name": "involutive",
+      "kind": "theorem",
+      "signature": "theorem involutive : Function.Involutive \u0398.toFun := \u0398.involution theorem injective : Function.Injective \u0398.toFun",
+      "hash": "26941d4f1ac79e26"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::injective": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 138,
+      "name": "injective",
+      "kind": "theorem",
+      "signature": "theorem injective : Function.Injective \u0398.toFun := \u0398.involutive.injective theorem surjective : Function.Surjective \u0398.toFun",
+      "hash": "057e6ab28890ef2d"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::surjective": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 140,
+      "name": "surjective",
+      "kind": "theorem",
+      "signature": "theorem surjective : Function.Surjective \u0398.toFun := \u0398.involutive.surjective",
+      "hash": "2ff3c8ef727b4056"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::conjCLM": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 155,
+      "name": "conjCLM",
+      "kind": "def",
+      "signature": "noncomputable def conjCLM (A : H \u2192L[\u2102] H) : H \u2192L[\u2102] H := LinearMap.mkContinuous { toFun",
+      "hash": "eaa8476d9f845749"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::conjCLM_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 169,
+      "name": "conjCLM_apply",
+      "kind": "theorem",
+      "signature": "@[simp] theorem conjCLM_apply (A : H \u2192L[\u2102] H) (x : H) : \u0398.conjCLM A x = \u0398.toFun (A (\u0398.toFun x))",
+      "hash": "011b09e2f34bb60e"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::conjProj": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 176,
+      "name": "conjProj",
+      "kind": "def",
+      "signature": "noncomputable def conjProj (P : OrthogonalProjection H) : OrthogonalProjection H where toClm",
+      "hash": "84f64a823a08cf27"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::conjProj_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 199,
+      "name": "conjProj_apply",
+      "kind": "theorem",
+      "signature": "@[simp] theorem conjProj_apply (P : OrthogonalProjection H) (x : H) : (\u0398.conjProj P).toClm x = \u0398.toFun (P.toClm (\u0398.toFun x))",
+      "hash": "29b1a9e8afe2cb3c"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::_root_.PhysProof.OrthogonalProjection.ext": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 203,
+      "name": "_root_.PhysProof.OrthogonalProjection.ext",
+      "kind": "theorem",
+      "signature": "theorem _root_.PhysProof.OrthogonalProjection.ext {P Q : OrthogonalProjection H} (h : P.toClm = Q.toClm) : P = Q",
+      "hash": "7eb7784c8f149f4b"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::conjProj_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 208,
+      "name": "conjProj_zero",
+      "kind": "theorem",
+      "signature": "theorem conjProj_zero : \u0398.conjProj OrthogonalProjection.zero = OrthogonalProjection.zero",
+      "hash": "6c23d076718c3b4b"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::conjProj_id": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 215,
+      "name": "conjProj_id",
+      "kind": "theorem",
+      "signature": "theorem conjProj_id : \u0398.conjProj OrthogonalProjection.id = OrthogonalProjection.id",
+      "hash": "53a686271fd2202f"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::conjProj_conjProj": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 223,
+      "name": "conjProj_conjProj",
+      "kind": "theorem",
+      "signature": "theorem conjProj_conjProj (P : OrthogonalProjection H) : \u0398.conjProj (\u0398.conjProj P) = P",
+      "hash": "b34c21002d068eb2"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::conjProj_eq_zero_iff": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 231,
+      "name": "conjProj_eq_zero_iff",
+      "kind": "theorem",
+      "signature": "theorem conjProj_eq_zero_iff (P : OrthogonalProjection H) : \u0398.conjProj P = OrthogonalProjection.zero \u2194 P = OrthogonalProjection.zero",
+      "hash": "6d5a8ff512090957"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::conjPVM": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 246,
+      "name": "conjPVM",
+      "kind": "def",
+      "signature": "noncomputable def conjPVM (E : ProjectionValuedMeasure H) : ProjectionValuedMeasure H where proj",
+      "hash": "9f22146cde623daa"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::conjPVM_proj": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 266,
+      "name": "conjPVM_proj",
+      "kind": "theorem",
+      "signature": "@[simp] theorem conjPVM_proj (E : ProjectionValuedMeasure H) (S : Set \u211d) : (\u0398.conjPVM E).proj S = \u0398.conjProj (E.proj S)",
+      "hash": "3ae854464bab3f2d"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::conjPVM_fixed_iff_commutes": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 275,
+      "name": "conjPVM_fixed_iff_commutes",
+      "kind": "theorem",
+      "signature": "theorem conjPVM_fixed_iff_commutes (E : ProjectionValuedMeasure H) : (\u2200 S : Set \u211d, \u0398.conjProj (E.proj S) = E.proj S) \u2194 (\u2200 (S : Set \u211d) (x : H), \u0398.toFun ((E.proj S).toClm x) = (E.proj S).toClm (\u0398.toFun x))",
+      "hash": "0590bc67b6beefb6"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::conjPVM_proj_eq_zero_iff": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 293,
+      "name": "conjPVM_proj_eq_zero_iff",
+      "kind": "theorem",
+      "signature": "theorem conjPVM_proj_eq_zero_iff (E : ProjectionValuedMeasure H) (S : Set \u211d) : (\u0398.conjPVM E).proj S = OrthogonalProjection.zero \u2194 E.proj S = OrthogonalProjection.zero",
+      "hash": "0847ed9517bb9236"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::conjPVM_gap_window_iff": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 301,
+      "name": "conjPVM_gap_window_iff",
+      "kind": "theorem",
+      "signature": "theorem conjPVM_gap_window_iff (E : ProjectionValuedMeasure H) (\u0394 : \u211d) : (\u2200 S : Set \u211d, S \u2286 Set.Ioo 0 \u0394 \u2192 (\u0398.conjPVM E).proj S = OrthogonalProjection.zero) \u2194 (\u2200 S : Set \u211d, S \u2286 Set.Ioo 0 \u0394 \u2192 E.proj S = OrthogonalProjection.zero)",
+      "hash": "2eec56b0a4d50bef"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::conjPVM_mass_present_iff": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "line": 313,
+      "name": "conjPVM_mass_present_iff",
+      "kind": "theorem",
+      "signature": "theorem conjPVM_mass_present_iff (E : ProjectionValuedMeasure H) (\u0394 : \u211d) : (\u0398.conjPVM E).proj (Set.Ici \u0394) \u2260 OrthogonalProjection.zero \u2194 E.proj (Set.Ici \u0394) \u2260 OrthogonalProjection.zero",
+      "hash": "4bec630341a7ead3"
     },
     "PhysProof/Analysis/UnboundedOperator/Basic.lean::UnboundedOperator": {
       "file": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
@@ -17433,6 +17673,310 @@
       "signature": "theorem entropy_le_expected_length (p : FinDist \u03b1) (\u2113 : \u03b1 \u2192 \u2115) (hadm : kraftAdmissible \u2113) : Hb p \u2264 L p \u2113",
       "hash": "9aa0765abdc9c662"
     },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::sparseCone": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 150,
+      "name": "sparseCone",
+      "kind": "def",
+      "signature": "def sparseCone (v : \u03b9 \u2192 E) (S : Finset \u03b9) : Set E := {x | \u2203 c : \u03b9 \u2192 \u211d, (\u2200 i \u2208 S, 0 \u2264 c i) \u2227 x = \u2211 i \u2208 S, c i \u2022 v i} /",
+      "hash": "98cc73faec491c3d"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::JSpace": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 158,
+      "name": "JSpace",
+      "kind": "def",
+      "signature": "def JSpace (v : \u03b9 \u2192 E) (k : \u2115) : Set E := {x | \u2203 S : Finset \u03b9, S.card \u2264 k \u2227 x \u2208 sparseCone v S} /",
+      "hash": "fef4f528c84df61b"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::mem_sparseCone": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 162,
+      "name": "mem_sparseCone",
+      "kind": "theorem",
+      "signature": "theorem mem_sparseCone {v : \u03b9 \u2192 E} {S : Finset \u03b9} {x : E} : x \u2208 sparseCone v S \u2194 \u2203 c : \u03b9 \u2192 \u211d, (\u2200 i \u2208 S, 0 \u2264 c i) \u2227 x = \u2211 i \u2208 S, c i \u2022 v i",
+      "hash": "2a02de1556d6610f"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::mem_jSpace": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 167,
+      "name": "mem_jSpace",
+      "kind": "theorem",
+      "signature": "theorem mem_jSpace {v : \u03b9 \u2192 E} {k : \u2115} {x : E} : x \u2208 JSpace v k \u2194 \u2203 S : Finset \u03b9, S.card \u2264 k \u2227 x \u2208 sparseCone v S",
+      "hash": "e6c76e4a10baeb5d"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::zero_mem_sparseCone": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 171,
+      "name": "zero_mem_sparseCone",
+      "kind": "theorem",
+      "signature": "theorem zero_mem_sparseCone (v : \u03b9 \u2192 E) (S : Finset \u03b9) : (0 : E) \u2208 sparseCone v S",
+      "hash": "63669ec81897ea60"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::zero_mem_jSpace": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 176,
+      "name": "zero_mem_jSpace",
+      "kind": "theorem",
+      "signature": "theorem zero_mem_jSpace (v : \u03b9 \u2192 E) (k : \u2115) : (0 : E) \u2208 JSpace v k := \u27e8\u2205, by simp, zero_mem_sparseCone v \u2205\u27e9 /",
+      "hash": "48d338605d3336fb"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::jSpace_nonempty": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 181,
+      "name": "jSpace_nonempty",
+      "kind": "theorem",
+      "signature": "theorem jSpace_nonempty (v : \u03b9 \u2192 E) (k : \u2115) : (JSpace v k).Nonempty := \u27e80, zero_mem_jSpace v k\u27e9 /",
+      "hash": "08480c751f8c03b9"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::sparseCone_mono": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 186,
+      "name": "sparseCone_mono",
+      "kind": "theorem",
+      "signature": "theorem sparseCone_mono {v : \u03b9 \u2192 E} {S T : Finset \u03b9} (hST : S \u2286 T) : sparseCone v S \u2286 sparseCone v T",
+      "hash": "aeef5f3fb3d93458"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::jSpace_mono_k": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 200,
+      "name": "jSpace_mono_k",
+      "kind": "theorem",
+      "signature": "theorem jSpace_mono_k (v : \u03b9 \u2192 E) {k k' : \u2115} (h : k \u2264 k') : JSpace v k \u2286 JSpace v k'",
+      "hash": "92ff70cbc2a9b7dc"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::smul_mem_sparseCone": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 205,
+      "name": "smul_mem_sparseCone",
+      "kind": "theorem",
+      "signature": "theorem smul_mem_sparseCone {v : \u03b9 \u2192 E} {S : Finset \u03b9} {x : E} (hx : x \u2208 sparseCone v S) {t : \u211d} (ht : 0 \u2264 t) : t \u2022 x \u2208 sparseCone v S",
+      "hash": "9e93c04d70108d7c"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::smul_mem_jSpace": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 215,
+      "name": "smul_mem_jSpace",
+      "kind": "theorem",
+      "signature": "theorem smul_mem_jSpace {v : \u03b9 \u2192 E} {k : \u2115} {x : E} (hx : x \u2208 JSpace v k) {t : \u211d} (ht : 0 \u2264 t) : t \u2022 x \u2208 JSpace v k",
+      "hash": "f83d0c542e970907"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::smul_single_mem_jSpace": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 223,
+      "name": "smul_single_mem_jSpace",
+      "kind": "theorem",
+      "signature": "theorem smul_single_mem_jSpace (v : \u03b9 \u2192 E) {k : \u2115} (hk : 1 \u2264 k) (i : \u03b9) {t : \u211d} (ht : 0 \u2264 t) : t \u2022 v i \u2208 JSpace v k",
+      "hash": "bd8895f4fb4ddc4b"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::jSpace_eq_exact_union": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 236,
+      "name": "jSpace_eq_exact_union",
+      "kind": "theorem",
+      "signature": "theorem jSpace_eq_exact_union [Fintype \u03b9] (v : \u03b9 \u2192 E) {k : \u2115} (hk : k \u2264 Fintype.card \u03b9) : JSpace v k = {x | \u2203 S : Finset \u03b9, S.card = k \u2227 x \u2208 sparseCone v S}",
+      "hash": "291b0c831f136f15"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::jSpace_mono_vocab": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 259,
+      "name": "jSpace_mono_vocab",
+      "kind": "theorem",
+      "signature": "theorem jSpace_mono_vocab {v : \u03b9 \u2192 E} {w : \u03ba \u2192 E} {g : \u03b9 \u2192 \u03ba} (hg : Function.Injective g) (hvw : \u2200 i, w (g i) = v i) (k : \u2115) : JSpace v k \u2286 JSpace w k",
+      "hash": "00482124962e324a"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::jDist": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 278,
+      "name": "jDist",
+      "kind": "def",
+      "signature": "noncomputable def jDist (v : \u03b9 \u2192 E) (k : \u2115) (x : E) : \u211d := Metric.infDist x (JSpace v k) theorem jDist_nonneg (v : \u03b9 \u2192 E) (k : \u2115) (x : E) : 0 \u2264 jDist v k x",
+      "hash": "28821fc299474155"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::jDist_nonneg": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 281,
+      "name": "jDist_nonneg",
+      "kind": "theorem",
+      "signature": "theorem jDist_nonneg (v : \u03b9 \u2192 E) (k : \u2115) (x : E) : 0 \u2264 jDist v k x := Metric.infDist_nonneg /",
+      "hash": "c7bdfe8067ed4935"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::jDist_eq_zero_of_mem": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 285,
+      "name": "jDist_eq_zero_of_mem",
+      "kind": "theorem",
+      "signature": "theorem jDist_eq_zero_of_mem {v : \u03b9 \u2192 E} {k : \u2115} {x : E} (hx : x \u2208 JSpace v k) : jDist v k x = 0",
+      "hash": "6cfa46845b7b1385"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::jDist_anti_of_subset": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 293,
+      "name": "jDist_anti_of_subset",
+      "kind": "theorem",
+      "signature": "theorem jDist_anti_of_subset {v : \u03b9 \u2192 E} {w : \u03ba \u2192 E} {k k' : \u2115} (h : JSpace v k \u2286 JSpace w k') (x : E) : jDist w k' x \u2264 jDist v k x",
+      "hash": "2163f1c6df684c22"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::jDist_anti_vocab": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 299,
+      "name": "jDist_anti_vocab",
+      "kind": "theorem",
+      "signature": "theorem jDist_anti_vocab {v : \u03b9 \u2192 E} {w : \u03ba \u2192 E} {g : \u03b9 \u2192 \u03ba} (hg : Function.Injective g) (hvw : \u2200 i, w (g i) = v i) (k : \u2115) (x : E) : jDist w k x \u2264 jDist v k x",
+      "hash": "502adcbe444277a7"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::jDist_anti_k": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 305,
+      "name": "jDist_anti_k",
+      "kind": "theorem",
+      "signature": "theorem jDist_anti_k (v : \u03b9 \u2192 E) {k k' : \u2115} (h : k \u2264 k') (x : E) : jDist v k' x \u2264 jDist v k x",
+      "hash": "191ea33b9a78e294"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::jDist_lipschitz": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 312,
+      "name": "jDist_lipschitz",
+      "kind": "theorem",
+      "signature": "theorem jDist_lipschitz (v : \u03b9 \u2192 E) (k : \u2115) : LipschitzWith 1 (jDist v k)",
+      "hash": "d2d9c863ffe193ed"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::subset_closure_of_jDist_le": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 322,
+      "name": "subset_closure_of_jDist_le",
+      "kind": "theorem",
+      "signature": "theorem subset_closure_of_jDist_le {v : \u03b9 \u2192 E} {w : \u03ba \u2192 E} {k k' : \u2115} (h : \u2200 x, jDist w k' x \u2264 jDist v k x) : JSpace v k \u2286 closure (JSpace w k')",
+      "hash": "247497127fe219ae"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::distProfile": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 346,
+      "name": "distProfile",
+      "kind": "def",
+      "signature": "noncomputable def distProfile (\u03bc : Finset E) (F : Set E) : EuclideanSpace \u211d {x // x \u2208 \u03bc}",
+      "hash": "b0b9193968f9c7a6"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::workspaceDelta": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 352,
+      "name": "workspaceDelta",
+      "kind": "def",
+      "signature": "noncomputable def workspaceDelta (\u03bc : Finset E) (F G : Set E) : \u211d := dist (distProfile \u03bc F) (distProfile \u03bc G) /",
+      "hash": "c815ac6f719c46c1"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::workspaceDelta_eq_sqrt_sum": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 359,
+      "name": "workspaceDelta_eq_sqrt_sum",
+      "kind": "theorem",
+      "signature": "theorem workspaceDelta_eq_sqrt_sum (\u03bc : Finset E) (F G : Set E) : workspaceDelta \u03bc F G = Real.sqrt (\u2211 x \u2208 \u03bc.attach, (Metric.infDist x.1 F - Metric.infDist x.1 G) ^ 2)",
+      "hash": "1cf6dd355aba9870"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::workspaceDelta_comm": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 370,
+      "name": "workspaceDelta_comm",
+      "kind": "theorem",
+      "signature": "theorem workspaceDelta_comm (\u03bc : Finset E) (F G : Set E) : workspaceDelta \u03bc F G = workspaceDelta \u03bc G F",
+      "hash": "68f000ef225a5318"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::workspaceDelta_self": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 375,
+      "name": "workspaceDelta_self",
+      "kind": "theorem",
+      "signature": "theorem workspaceDelta_self (\u03bc : Finset E) (F : Set E) : workspaceDelta \u03bc F F = 0",
+      "hash": "8a7201c46af172c9"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::workspaceDelta_nonneg": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 380,
+      "name": "workspaceDelta_nonneg",
+      "kind": "theorem",
+      "signature": "theorem workspaceDelta_nonneg (\u03bc : Finset E) (F G : Set E) : 0 \u2264 workspaceDelta \u03bc F G",
+      "hash": "b75f32fb5cf80357"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::workspaceDelta_triangle": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 389,
+      "name": "workspaceDelta_triangle",
+      "kind": "theorem",
+      "signature": "theorem workspaceDelta_triangle (\u03bc : Finset E) (F G H : Set E) : workspaceDelta \u03bc F H \u2264 workspaceDelta \u03bc F G + workspaceDelta \u03bc G H",
+      "hash": "a34357bceff26d63"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::workspaceDelta_pseudo": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 397,
+      "name": "workspaceDelta_pseudo",
+      "kind": "theorem",
+      "signature": "theorem workspaceDelta_pseudo (F G : Set E) : workspaceDelta (\u2205 : Finset E) F G = 0",
+      "hash": "663ddf6a736da715"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::containmentDefect": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 410,
+      "name": "containmentDefect",
+      "kind": "def",
+      "signature": "noncomputable def containmentDefect (\u03bc : Finset E) (F G : Set E) : \u211d := Real.sqrt (\u2211 x \u2208 \u03bc.attach, max (Metric.infDist x.1 G - Metric.infDist x.1 F) 0 ^ 2) /",
+      "hash": "c00a82ec05a48523"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::containmentDefect_eq_zero_of_subset": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 417,
+      "name": "containmentDefect_eq_zero_of_subset",
+      "kind": "theorem",
+      "signature": "theorem containmentDefect_eq_zero_of_subset (\u03bc : Finset E) {F G : Set E} (hFG : F \u2286 G) (hF : F.Nonempty) : containmentDefect \u03bc F G = 0",
+      "hash": "3797c18697fbf3bd"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::containmentDefect_le_workspaceDelta": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 436,
+      "name": "containmentDefect_le_workspaceDelta",
+      "kind": "theorem",
+      "signature": "theorem containmentDefect_le_workspaceDelta (\u03bc : Finset E) (F G : Set E) : containmentDefect \u03bc F G \u2264 workspaceDelta \u03bc F G",
+      "hash": "614b1e2898b805bc"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::readout_blind_to_residual": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 462,
+      "name": "readout_blind_to_residual",
+      "kind": "theorem",
+      "signature": "theorem readout_blind_to_residual (u x : E) (hu : \u2016u\u2016 = 1) : \u27eau, x - \u27eau, x\u27eb_\u211d \u2022 u\u27eb_\u211d = 0",
+      "hash": "9624fab7c1589b6f"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::readout_determined_by_component": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 472,
+      "name": "readout_determined_by_component",
+      "kind": "theorem",
+      "signature": "theorem readout_determined_by_component (u x : E) (hu : \u2016u\u2016 = 1) : \u27eau, \u27eau, x\u27eb_\u211d \u2022 u\u27eb_\u211d = \u27eau, x\u27eb_\u211d",
+      "hash": "e197c1684c6b8c3c"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::small_component_carries_full_report": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 490,
+      "name": "small_component_carries_full_report",
+      "kind": "theorem",
+      "signature": "theorem small_component_carries_full_report (u w : E) (hu : \u2016u\u2016 = 1) (hw : \u2016w\u2016 = 1) (huw : \u27eau, w\u27eb_\u211d = 0) (r : \u211d) {\u03b5 : \u211d} (h\u03b5 : 0 < \u03b5) : \u2203 x : E, \u27eau, x\u27eb_\u211d = r \u2227 \u27eau, x - r \u2022 u\u27eb_\u211d = 0 \u2227 \u2016r \u2022 u\u2016 ^ 2 \u2264 \u03b5 * \u2016x\u2016 ^ 2",
+      "hash": "6e86a4f3ce5fc003"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::readout_blindspot": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 531,
+      "name": "readout_blindspot",
+      "kind": "theorem",
+      "signature": "theorem readout_blindspot (u w : E) (hw : w \u2260 0) (huw : \u27eau, w\u27eb_\u211d = 0) : \u2203 x y : E, x \u2260 y \u2227 \u27eau, x\u27eb_\u211d = \u27eau, y\u27eb_\u211d",
+      "hash": "7516e034d0cab28c"
+    },
+    "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::planeVocab": {
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "line": 547,
+      "name": "planeVocab",
+      "kind": "def",
+      "signature": "noncomputable def planeVocab : Fin 2 \u2192 EuclideanSpace \u211d (Fin 2) := fun i => EuclideanSpace.single i (1 : \u211d) /",
+      "hash": "809963da64139d5d"
+    },
     "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean::livingBiosphere_atoms": {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
       "line": 176,
@@ -21688,6 +22232,278 @@
       "kind": "def",
       "signature": "def compressionPermanentGaps : List String := [ \"compression_is_not_understanding\"",
       "hash": "df256ef03b93005e"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::receiveFinding": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 288,
+      "name": "receiveFinding",
+      "kind": "def",
+      "signature": "def receiveFinding : WorkspaceFinding \u2192 WorkspaceReception | .verbalReportCausal => .conditionResonance | .directedModulation => .measuredAnchor | .internalReasoningMediated => .measuredAnchor | .flexibleBroadcast => .measuredAnchor | .automaticBypass => .formalized | .smallVariancePrivileged => .formalized | .layerBandedRegimes => .measuredAnchor | .evalAwarenessConcealed => .measuredAnchor | .assistantSelfMonitoring => .conditionResonance | .reflectionShapesBehavior => .measuredAnchor | .jlens",
+      "hash": "46015c098a75f097"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::verbalReportCausal_reception": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 317,
+      "name": "verbalReportCausal_reception",
+      "kind": "theorem",
+      "signature": "theorem verbalReportCausal_reception : receiveFinding .verbalReportCausal = .conditionResonance",
+      "hash": "8110aad34ae78e73"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::directedModulation_reception": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 327,
+      "name": "directedModulation_reception",
+      "kind": "theorem",
+      "signature": "theorem directedModulation_reception : receiveFinding .directedModulation = .measuredAnchor",
+      "hash": "6b5811a3e48ce1d6"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::internalReasoningMediated_reception": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 335,
+      "name": "internalReasoningMediated_reception",
+      "kind": "theorem",
+      "signature": "theorem internalReasoningMediated_reception : receiveFinding .internalReasoningMediated = .measuredAnchor",
+      "hash": "cc14a6b5316f1824"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::flexibleBroadcast_reception": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 344,
+      "name": "flexibleBroadcast_reception",
+      "kind": "theorem",
+      "signature": "theorem flexibleBroadcast_reception : receiveFinding .flexibleBroadcast = .measuredAnchor",
+      "hash": "f44b9323fa55e685"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::automaticBypass_reception": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 355,
+      "name": "automaticBypass_reception",
+      "kind": "theorem",
+      "signature": "theorem automaticBypass_reception : receiveFinding .automaticBypass = .formalized",
+      "hash": "317e8991d33166b7"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::smallVariancePrivileged_reception": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 368,
+      "name": "smallVariancePrivileged_reception",
+      "kind": "theorem",
+      "signature": "theorem smallVariancePrivileged_reception : receiveFinding .smallVariancePrivileged = .formalized",
+      "hash": "5aecd25c5a830ab4"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::layerBandedRegimes_reception": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 378,
+      "name": "layerBandedRegimes_reception",
+      "kind": "theorem",
+      "signature": "theorem layerBandedRegimes_reception : receiveFinding .layerBandedRegimes = .measuredAnchor",
+      "hash": "7a615b1e15f877b8"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::evalAwarenessConcealed_reception": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 389,
+      "name": "evalAwarenessConcealed_reception",
+      "kind": "theorem",
+      "signature": "theorem evalAwarenessConcealed_reception : receiveFinding .evalAwarenessConcealed = .measuredAnchor",
+      "hash": "f9a947f974929d59"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::assistantSelfMonitoring_reception": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 404,
+      "name": "assistantSelfMonitoring_reception",
+      "kind": "theorem",
+      "signature": "theorem assistantSelfMonitoring_reception : receiveFinding .assistantSelfMonitoring = .conditionResonance",
+      "hash": "2237e2e3a911b4b6"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::reflectionShapesBehavior_reception": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 416,
+      "name": "reflectionShapesBehavior_reception",
+      "kind": "theorem",
+      "signature": "theorem reflectionShapesBehavior_reception : receiveFinding .reflectionShapesBehavior = .measuredAnchor",
+      "hash": "5105dc08024dc5ee"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::jlensApproximatesWorkspace_reception": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 426,
+      "name": "jlensApproximatesWorkspace_reception",
+      "kind": "theorem",
+      "signature": "theorem jlensApproximatesWorkspace_reception : receiveFinding .jlensApproximatesWorkspace = .openQuestion",
+      "hash": "29cb6a535f3742ee"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::phenomenalUnderdetermination_reception": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 438,
+      "name": "phenomenalUnderdetermination_reception",
+      "kind": "theorem",
+      "signature": "theorem phenomenalUnderdetermination_reception : receiveFinding .phenomenalUnderdetermination = .conditionResonance",
+      "hash": "0160c9ec177db1e9"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::monitoringSufficiency_reception": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 450,
+      "name": "monitoringSufficiency_reception",
+      "kind": "theorem",
+      "signature": "theorem monitoringSufficiency_reception : receiveFinding .monitoringSufficiency = .openQuestion",
+      "hash": "46698dcfa2d477b1"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::allFindings": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 456,
+      "name": "allFindings",
+      "kind": "def",
+      "signature": "def allFindings : List WorkspaceFinding := [ .verbalReportCausal, .directedModulation, .internalReasoningMediated, .flexibleBroadcast, .automaticBypass, .smallVariancePrivileged, .layerBandedRegimes, .evalAwarenessConcealed, .assistantSelfMonitoring, .reflectionShapesBehavior, .jlensApproximatesWorkspace, .phenomenalUnderdetermination, .monitoringSufficiency ] /",
+      "hash": "bed452478f59ad1c"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::workspace_reception_distribution": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 469,
+      "name": "workspace_reception_distribution",
+      "kind": "theorem",
+      "signature": "theorem workspace_reception_distribution : (allFindings.filter (fun f => receiveFinding f == .formalized)).length = 2 \u2227 (allFindings.filter (fun f => receiveFinding f == .conditionResonance)).length = 3 \u2227 (allFindings.filter (fun f => receiveFinding f == .measuredAnchor)).length = 6 \u2227 (allFindings.filter (fun f => receiveFinding f == .openQuestion)).length = 2",
+      "hash": "718f25dbc9020384"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::layerRegime": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 495,
+      "name": "layerRegime",
+      "kind": "def",
+      "signature": "def layerRegime (l : Fin 100) : LayerRegime := if l.val < 38 then .sensory else if l.val < 92 then .workspace else .motor /",
+      "hash": "9c708bf6dfb5f50a"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::layerRegime_census": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 501,
+      "name": "layerRegime_census",
+      "kind": "theorem",
+      "signature": "theorem layerRegime_census : (Finset.univ.filter (fun l : Fin 100 => layerRegime l = .sensory)).card = 38 \u2227 (Finset.univ.filter (fun l : Fin 100 => layerRegime l = .workspace)).card = 54 \u2227 (Finset.univ.filter (fun l : Fin 100 => layerRegime l = .motor)).card = 8",
+      "hash": "6ed532ed73045e8c"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::layerRegime_workspace_iff": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 509,
+      "name": "layerRegime_workspace_iff",
+      "kind": "theorem",
+      "signature": "theorem layerRegime_workspace_iff (l : Fin 100) : layerRegime l = .workspace \u2194 38 \u2264 l.val \u2227 l.val < 92",
+      "hash": "7abcfb4dcc7b25d2"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::jComponentSwapRate": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 527,
+      "name": "jComponentSwapRate",
+      "kind": "def",
+      "signature": "def jComponentSwapRate : \u211a := 59 / 100 /",
+      "hash": "4ae2da156794faf0"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::nonJComponentSwapRate": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 530,
+      "name": "nonJComponentSwapRate",
+      "kind": "def",
+      "signature": "def nonJComponentSwapRate : \u211a := 5 / 100 /",
+      "hash": "3cfcae1c8d0d3d07"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::jComponentVarianceShare": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 534,
+      "name": "jComponentVarianceShare",
+      "kind": "def",
+      "signature": "def jComponentVarianceShare : \u211a := 7 / 100 /",
+      "hash": "7a2714a8ed41236f"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::variance_causality_dissociation": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 542,
+      "name": "variance_causality_dissociation",
+      "kind": "theorem",
+      "signature": "theorem variance_causality_dissociation : jComponentVarianceShare < jComponentSwapRate \u2227 11 * nonJComponentSwapRate < jComponentSwapRate",
+      "hash": "48a2403c33a5758a"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::twoHop_swap_scale": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 551,
+      "name": "twoHop_swap_scale",
+      "kind": "theorem",
+      "signature": "theorem twoHop_swap_scale : (1:\u211a)/2 < 54/100 \u2227 (54:\u211a)/100 \u2264 70/100 \u2227 ((70:\u211a)/100 \u2264 70/100)",
+      "hash": "315df4812357633b"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::probe_asymmetry_with_clamp": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 561,
+      "name": "probe_asymmetry_with_clamp",
+      "kind": "theorem",
+      "signature": "theorem probe_asymmetry_with_clamp : (28:\u211a)/100 < 61/100 \u2227 (6:\u211a)/100 < 28/100 \u2227 10 * ((6:\u211a)/100) < 61/100",
+      "hash": "a6262981c4e99d2b"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::evalAwareness_ablation_collapse": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 568,
+      "name": "evalAwareness_ablation_collapse",
+      "kind": "theorem",
+      "signature": "theorem evalAwareness_ablation_collapse : (3:\u211a)/100 < 71/100 \u2227 23 * ((3:\u211a)/100) < 71/100",
+      "hash": "57228a11169d2c2b"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::concealed_propensity_surfaces": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 577,
+      "name": "concealed_propensity_surfaces",
+      "kind": "theorem",
+      "signature": "theorem concealed_propensity_surfaces : (0:\u211a)/180 < 13/180 \u2227 (13:\u211a)/180 < 1/10",
+      "hash": "3204a61058f3316a"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::reflection_training_gain": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 586,
+      "name": "reflection_training_gain",
+      "kind": "theorem",
+      "signature": "theorem reflection_training_gain : (7:\u211a)/100 < 25/100 \u2227 (7:\u211a)/100 < 22/100 \u2227 (22:\u211a)/100 \u2264 25/100 \u2227",
+      "hash": "d27032c38750784a"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::occupancy_selectivity": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 597,
+      "name": "occupancy_selectivity",
+      "kind": "theorem",
+      "signature": "theorem occupancy_selectivity : (25:\u211a)/100000 < 3/10000",
+      "hash": "1040c9a49c96417d"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::workspace_signature_underdetermines_valence": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 616,
+      "name": "workspace_signature_underdetermines_valence",
+      "kind": "theorem",
+      "signature": "theorem workspace_signature_underdetermines_valence : \u00ac \u2200 D : DecoratedSystem, D.IsAware 0.03 \u2192 CarriesValence D",
+      "hash": "d16f53b02e13526c"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::a1_report_medium_is_thought_medium": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 632,
+      "name": "a1_report_medium_is_thought_medium",
+      "kind": "theorem",
+      "signature": "theorem a1_report_medium_is_thought_medium (S : PhysicalAwareSystem) (h : AlphabetizationClosure S) : \u2203 code : List S.A.sym, \u2200 p : S.P.state, S.f.interp code (S.f.enc p) = S.f.f p",
+      "hash": "96d05dcfe141389a"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::jlens_true_workspace_gap": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 669,
+      "name": "jlens_true_workspace_gap",
+      "kind": "theorem",
+      "signature": "theorem jlens_true_workspace_gap {E : Type} [NormedAddCommGroup E] [InnerProductSpace \u211d E] {\u03b9 : Type} (v : \u03b9 \u2192 E) (k : \u2115) :",
+      "hash": "34a66fb3d84be2bc"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::workspace_monitoring_sufficiency_gap": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 705,
+      "name": "workspace_monitoring_sufficiency_gap",
+      "kind": "theorem",
+      "signature": "theorem workspace_monitoring_sufficiency_gap {E : Type} [NormedAddCommGroup E] [InnerProductSpace \u211d E] (u : E) :",
+      "hash": "438c53c8e0d59c4a"
+    },
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::workspacePermanentGaps": {
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 720,
+      "name": "workspacePermanentGaps",
+      "kind": "def",
+      "signature": "def workspacePermanentGaps : List String := [ \"jlens_true_workspace_gap\"",
+      "hash": "c6452747895acbe4"
     },
     "PhysProof/Foundations/Metatheory/HonestGaps.lean::is_implies_ought_gap": {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -31555,7 +32371,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::CPTOperator": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 259,
+      "line": 260,
       "name": "CPTOperator",
       "kind": "structure",
       "signature": "structure CPTOperator (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] where /",
@@ -31563,7 +32379,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::CPTOperator.preserves_norm": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 274,
+      "line": 275,
       "name": "CPTOperator.preserves_norm",
       "kind": "theorem",
       "signature": "theorem CPTOperator.preserves_norm {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) (x : H) : \u2016\u0398.toFun x\u2016 = \u2016x\u2016",
@@ -31571,7 +32387,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::CPTOperator.involutive_toFun": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 287,
+      "line": 288,
       "name": "CPTOperator.involutive_toFun",
       "kind": "theorem",
       "signature": "theorem CPTOperator.involutive_toFun {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) : Function.Involutive \u0398.toFun",
@@ -31579,7 +32395,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::CPTOperator.bijective": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 293,
+      "line": 294,
       "name": "CPTOperator.bijective",
       "kind": "theorem",
       "signature": "theorem CPTOperator.bijective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) : Function.Bijective \u0398.toFun",
@@ -31587,7 +32403,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::CPTOperator.injective": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 299,
+      "line": 300,
       "name": "CPTOperator.injective",
       "kind": "theorem",
       "signature": "theorem CPTOperator.injective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) : Function.Injective \u0398.toFun",
@@ -31595,7 +32411,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::CPTOperator.surjective": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 305,
+      "line": 306,
       "name": "CPTOperator.surjective",
       "kind": "theorem",
       "signature": "theorem CPTOperator.surjective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) : Function.Surjective \u0398.toFun",
@@ -31603,7 +32419,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_theorem": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 358,
+      "line": 359,
       "name": "cpt_theorem",
       "kind": "theorem",
       "signature": "theorem cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) /- Conditional form (session 209): axiomatize Jost's construction as an explicit CPT operator \u0398 satisfying the three properties. The substantive ~months-of-work analytic continuation (Bargmann-Hall-Wightman",
@@ -31611,7 +32427,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanForwardTubeProperty": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 509,
+      "line": 510,
       "name": "WightmanForwardTubeProperty",
       "kind": "def",
       "signature": "def WightmanForwardTubeProperty {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : Prop",
@@ -31619,7 +32435,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::BargmannHallWightmanProperty": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 615,
+      "line": 616,
       "name": "BargmannHallWightmanProperty",
       "kind": "def",
       "signature": "def BargmannHallWightmanProperty {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : Prop",
@@ -31627,7 +32443,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::JostPointReflectionProperty": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 685,
+      "line": 686,
       "name": "JostPointReflectionProperty",
       "kind": "def",
       "signature": "def JostPointReflectionProperty {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : Prop",
@@ -31635,7 +32451,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanForwardTubeProperty.tubeBasePoint": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 776,
+      "line": 777,
       "name": "WightmanForwardTubeProperty.tubeBasePoint",
       "kind": "def",
       "signature": "noncomputable def WightmanForwardTubeProperty.tubeBasePoint {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : Fin 4 \u2192 \u2102",
@@ -31643,7 +32459,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanForwardTubeProperty.tubeBasePoint_im_time_pos": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 786,
+      "line": 787,
       "name": "WightmanForwardTubeProperty.tubeBasePoint_im_time_pos",
       "kind": "theorem",
       "signature": "theorem WightmanForwardTubeProperty.tubeBasePoint_im_time_pos {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : 0 < (h.tubeBasePoint 0).im",
@@ -31651,7 +32467,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanForwardTubeProperty.tubeBasePoint_im_in_V_plus": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 796,
+      "line": 797,
       "name": "WightmanForwardTubeProperty.tubeBasePoint_im_in_V_plus",
       "kind": "theorem",
       "signature": "theorem WightmanForwardTubeProperty.tubeBasePoint_im_in_V_plus {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : lorentzInner (fun \u03bc => (h.tubeBasePoint \u03bc).im) (fun \u03bc => (h.tubeBasePoint \u03bc).im) < 0",
@@ -31659,7 +32475,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanForwardTubeProperty.extension": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 810,
+      "line": 811,
       "name": "WightmanForwardTubeProperty.extension",
       "kind": "def",
       "signature": "noncomputable def WightmanForwardTubeProperty.extension {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : (Fin 4 \u2192 \u2102) \u2192 \u2102",
@@ -31667,7 +32483,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanForwardTubeProperty.extension_analytic_on_tube": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 821,
+      "line": 822,
       "name": "WightmanForwardTubeProperty.extension_analytic_on_tube",
       "kind": "theorem",
       "signature": "theorem WightmanForwardTubeProperty.extension_analytic_on_tube {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : AnalyticOn \u2102 h.extension { \u03b6 : Fin 4 \u2192 \u2102 | 0 < (\u03b6 0).im \u2227 lorentzInner (fun \u03bc => (\u03b6 \u03bc).im) (fun \u03bc => (\u03b6 \u03bc).im) < 0 }",
@@ -31675,7 +32491,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanForwardTubeProperty.extension_origin_value": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 835,
+      "line": 836,
       "name": "WightmanForwardTubeProperty.extension_origin_value",
       "kind": "theorem",
       "signature": "theorem WightmanForwardTubeProperty.extension_origin_value {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : h.extension (fun _ => 0) = (\u2016qft.vacuum\u2016 : \u2102) ^ 2",
@@ -31683,7 +32499,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanForwardTubeProperty.extension_origin_eq_one": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 846,
+      "line": 847,
       "name": "WightmanForwardTubeProperty.extension_origin_eq_one",
       "kind": "theorem",
       "signature": "theorem WightmanForwardTubeProperty.extension_origin_eq_one {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : h.extension (fun _ => 0) = (1 : \u2102)",
@@ -31691,7 +32507,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::bargmann_hall_wightman_extension_axiom": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 923,
+      "line": 924,
       "name": "bargmann_hall_wightman_extension_axiom",
       "kind": "theorem",
       "signature": "theorem bargmann_hall_wightman_extension_axiom {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (_hForwardTube : WightmanForwardTubeProperty qft) : BargmannHallWightmanProperty qft",
@@ -31699,7 +32515,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::BargmannHallWightmanProperty.forwardTube": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 952,
+      "line": 953,
       "name": "BargmannHallWightmanProperty.forwardTube",
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.forwardTube {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft) : WightmanForwardTubeProperty qft",
@@ -31707,7 +32523,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::BargmannHallWightmanProperty.extensionElement": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 964,
+      "line": 965,
       "name": "BargmannHallWightmanProperty.extensionElement",
       "kind": "def",
       "signature": "noncomputable def BargmannHallWightmanProperty.extensionElement {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft) : LorentzGroupC",
@@ -31715,7 +32531,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::BargmannHallWightmanProperty.extensionElement_eq_negOne": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 976,
+      "line": 977,
       "name": "BargmannHallWightmanProperty.extensionElement_eq_negOne",
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.extensionElement_eq_negOne {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft) : h.extensionElement = LorentzGroupC.negOne",
@@ -31723,7 +32539,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::BargmannHallWightmanProperty.extensionElement_val": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 990,
+      "line": 991,
       "name": "BargmannHallWightmanProperty.extensionElement_val",
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.extensionElement_val {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft) : h.extensionElement.val = (-1 : Matrix (Fin 4) (Fin 4) \u2102)",
@@ -31731,7 +32547,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::BargmannHallWightmanProperty.extensionElement_ne_one": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1005,
+      "line": 1006,
       "name": "BargmannHallWightmanProperty.extensionElement_ne_one",
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.extensionElement_ne_one {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft) : h.extensionElement.val \u2260 (1 : Matrix (Fin 4) (Fin 4) \u2102)",
@@ -31739,7 +32555,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::jost_point_total_reflection_axiom": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1096,
+      "line": 1097,
       "name": "jost_point_total_reflection_axiom",
       "kind": "theorem",
       "signature": "theorem jost_point_total_reflection_axiom {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (_hExtendedTube : BargmannHallWightmanProperty qft) : JostPointReflectionProperty qft",
@@ -31747,7 +32563,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1165,
+      "line": 1166,
       "name": "WightmanReconstructionAntiunitaryProperty",
       "kind": "def",
       "signature": "def WightmanReconstructionAntiunitaryProperty {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : Prop",
@@ -31755,7 +32571,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty.cptOperator": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1260,
+      "line": 1261,
       "name": "WightmanReconstructionAntiunitaryProperty.cptOperator",
       "kind": "def",
       "signature": "noncomputable def WightmanReconstructionAntiunitaryProperty.cptOperator {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) : CPTOperator H",
@@ -31763,7 +32579,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty.cptOperator_vacuum": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1269,
+      "line": 1270,
       "name": "WightmanReconstructionAntiunitaryProperty.cptOperator_vacuum",
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_vacuum {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) : h.cptOperator.toFun qft.vacuum = qft.vacuum",
@@ -31771,7 +32587,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty.cptOperator_domain": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1278,
+      "line": 1279,
       "name": "WightmanReconstructionAntiunitaryProperty.cptOperator_domain",
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_domain {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) : \u2200 (v : H), v \u2208 qft.commonDomain \u2192 h.cptOperator.toFun v \u2208 qft.commonDomain",
@@ -31779,7 +32595,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty.cptOperator_intertwine": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1288,
+      "line": 1289,
       "name": "WightmanReconstructionAntiunitaryProperty.cptOperator_intertwine",
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_intertwine {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 h.cptOperator.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (h.cptOperator.toFun v)",
@@ -31787,7 +32603,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty.cptOperator_preserves_norm": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1302,
+      "line": 1303,
       "name": "WightmanReconstructionAntiunitaryProperty.cptOperator_preserves_norm",
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_preserves_norm {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) (x : H) : \u2016h.cptOperator.toFun x\u2016 = \u2016x\u2016",
@@ -31795,7 +32611,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty.cptOperator_bijective": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1312,
+      "line": 1313,
       "name": "WightmanReconstructionAntiunitaryProperty.cptOperator_bijective",
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_bijective {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) : Function.Bijective h.cptOperator.toFun",
@@ -31803,7 +32619,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty.cptOperator_self_inverse": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1322,
+      "line": 1323,
       "name": "WightmanReconstructionAntiunitaryProperty.cptOperator_self_inverse",
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_self_inverse {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) (x : H) : h.cptOperator.toFun (h.cptOperator.toFun x) = x",
@@ -31811,7 +32627,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1338,
+      "line": 1339,
       "name": "WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap",
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) (x y : H) : @inner \u2102 H _ (h.cptOperator.toFun x) y = @inner \u2102 H _ (h.cptOperator.toFun y) x",
@@ -31819,7 +32635,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::BargmannHallWightmanProperty.feeds_jost_point": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1364,
+      "line": 1365,
       "name": "BargmannHallWightmanProperty.feeds_jost_point",
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.feeds_jost_point {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (hForwardTube : WightmanForwardTubeProperty qft) : JostPointReflectionProperty qft",
@@ -31827,7 +32643,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::BargmannHallWightmanProperty.feeds_wightman_reconstruction": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1384,
+      "line": 1385,
       "name": "BargmannHallWightmanProperty.feeds_wightman_reconstruction",
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.feeds_wightman_reconstruction {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (hForwardTube : WightmanForwardTubeProperty qft) : WightmanReconstructionAntiunitaryProperty qft",
@@ -31835,7 +32651,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::jost_cpt_theorem": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1480,
+      "line": 1481,
       "name": "jost_cpt_theorem",
       "kind": "theorem",
       "signature": "theorem jost_cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : \u2203 (\u0398 : CPTOperator H), \u0398.toFun qft.vacuum = qft.vacuum \u2227 (\u2200 (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun v \u2208 qft.commonDomain) \u2227 (\u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v))",
@@ -31843,7 +32659,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_theorem_unconditional": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1561,
+      "line": 1562,
       "name": "cpt_theorem_unconditional",
       "kind": "theorem",
       "signature": "theorem cpt_theorem_unconditional {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : \u2203 (\u0398 : CPTOperator H), \u0398.toFun qft.vacuum = qft.vacuum \u2227 (\u2200 (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun v \u2208 qft.commonDomain) \u2227 (\u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v))",
@@ -31851,7 +32667,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_implies_equal_masses": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1647,
+      "line": 1648,
       "name": "cpt_implies_equal_masses",
       "kind": "theorem",
       "signature": "theorem cpt_implies_equal_masses {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) /- Conditional form: takes the CPT operator + intertwining directly. -/ (\u0398 : CPTOperator H) (h_intertwine : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)) : \u2203 (\u0398 : CPTOperator H), /- \u0398 i",
@@ -31859,7 +32675,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_implies_equal_masses_unconditional": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1681,
+      "line": 1682,
       "name": "cpt_implies_equal_masses_unconditional",
       "kind": "theorem",
       "signature": "theorem cpt_implies_equal_masses_unconditional {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : \u2203 (\u0398 : CPTOperator H), \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)",
@@ -31867,7 +32683,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_translation_inner_product": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1712,
+      "line": 1713,
       "name": "cpt_translation_inner_product",
       "kind": "theorem",
       "signature": "theorem cpt_translation_inner_product {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0398 : CPTOperator H) (h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)) (a : MinkowskiSpace) (v w : H) (hv : v \u2208 qft.commonDomain) (hw : w \u2208 qft.commonDomain) : @inner ",
@@ -31875,7 +32691,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_mass_expectation_invariant": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1743,
+      "line": 1744,
       "name": "cpt_mass_expectation_invariant",
       "kind": "theorem",
       "signature": "theorem cpt_mass_expectation_invariant {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0398 : CPTOperator H) (h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)) (a : MinkowskiSpace) (v : H) (hv : v \u2208 qft.commonDomain) : @inner \u2102 H _ (\u0398.toFun v) (qft.poinca",
@@ -31883,7 +32699,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cplear_mass_test_bound": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1788,
+      "line": 1789,
       "name": "cplear_mass_test_bound",
       "kind": "def",
       "signature": "noncomputable def cplear_mass_test_bound : \u211d := 6e-19 /",
@@ -31891,7 +32707,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cplear_mass_test_bound_pos": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1791,
+      "line": 1792,
       "name": "cplear_mass_test_bound_pos",
       "kind": "theorem",
       "signature": "theorem cplear_mass_test_bound_pos : 0 < cplear_mass_test_bound := by unfold cplear_mass_test_bound; positivity /-! ### Connection to other PhysProof modules -/ /",
@@ -31899,7 +32715,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_preserves_mass_gap": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1834,
+      "line": 1835,
       "name": "cpt_preserves_mass_gap",
       "kind": "theorem",
       "signature": "theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) /- CPT intertwines translations (from cpt_implies_equal_masses); the load-bearing input of the pending spectral-commutation proof -/ (_h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a",
@@ -31907,11 +32723,27 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_preserves_mass_gap_of_pvm_commutes": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1907,
+      "line": 1914,
       "name": "cpt_preserves_mass_gap_of_pvm_commutes",
       "kind": "theorem",
       "signature": "theorem cpt_preserves_mass_gap_of_pvm_commutes {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) /- Stone-bridge output: \u0398 commutes with every spectral projection E(S) of the Hamiltonian P\u2080 on the common domain -/ (hcomm : \u2200 (S : Set \u211d) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun ((qft.spectralMeasureH.pvm.proj S).toC",
       "hash": "dfba16e369b50f9a"
+    },
+    "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::CPTOperator.toAntiunitaryInvolution": {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1955,
+      "name": "CPTOperator.toAntiunitaryInvolution",
+      "kind": "def",
+      "signature": "def CPTOperator.toAntiunitaryInvolution {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) : AntiunitaryInvolution H where toFun",
+      "hash": "3b07c7c4a72d87c6"
+    },
+    "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_preserves_mass_gap_of_conjPVM_fixed": {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1981,
+      "name": "cpt_preserves_mass_gap_of_conjPVM_fixed",
+      "kind": "theorem",
+      "signature": "theorem cpt_preserves_mass_gap_of_conjPVM_fixed {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) /- the Hamiltonian's PVM is fixed by antiunitary conjugation -/ (hfix : \u2200 S : Set \u211d, \u0398.toAntiunitaryInvolution.conjProj (qft.spectralMeasureH.pvm.proj S) = qft.spectralMeasureH.pvm.proj S) /- CPT preserves the common ",
+      "hash": "b6e9a95e5e7eed92"
     },
     "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::DoubleCone": {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-13T01:51:59Z",
+  "generated_at": "2026-07-13T02:42:52Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -11,7 +11,7 @@
     "total_open": 7,
     "total_attackable": 7,
     "total_fatigued_blocker": 0,
-    "total_permanent": 15,
+    "total_permanent": 17,
     "red": 1,
     "yellow": 6,
     "green": 0,
@@ -107,41 +107,6 @@
       ]
     },
     {
-      "name": "theorem cpt_preserves_mass_gap",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1834,
-      "status": "open",
-      "difficulty": "medium",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 22,
-      "real_attempts": 20,
-      "distinct_families": 3,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 3,
-      "postmortem_written": false,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 1,
-        "verification": 1,
-        "brute": 19,
-        "decomposition": 1
-      },
-      "sessions_touched": [
-        145,
-        655,
-        672,
-        711
-      ],
-      "unmet": [
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
       "name": "theorem horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "line": 1497,
@@ -206,6 +171,43 @@
         649,
         676,
         711
+      ],
+      "unmet": [
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem cpt_preserves_mass_gap",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1835,
+      "status": "open",
+      "difficulty": "medium",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "YELLOW",
+      "raw_verdict": "YELLOW",
+      "attempts": 24,
+      "real_attempts": 21,
+      "distinct_families": 3,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 3,
+      "postmortem_written": false,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 1,
+        "verification": 2,
+        "brute": 19,
+        "decomposition": 2
+      },
+      "sessions_touched": [
+        145,
+        655,
+        672,
+        711,
+        714,
+        715
       ],
       "unmet": [
         "probes 0/3",
@@ -344,6 +346,33 @@
       "unmet": []
     },
     {
+      "name": "theorem jlens_true_workspace_gap",
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 669,
+      "status": "permanent",
+      "difficulty": "unknown",
+      "tags": [
+        "honest-open-gap",
+        "workspace-paper",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "class": "permanent",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 0,
+      "real_attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": []
+    },
+    {
       "name": "theorem loss_minimization_is_not_agency",
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
       "line": 463,
@@ -433,6 +462,33 @@
       "tags": [
         "honest-open-gap",
         "in-verse-elephant-\u00a78",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "class": "permanent",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 0,
+      "real_attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": []
+    },
+    {
+      "name": "theorem workspace_monitoring_sufficiency_gap",
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "line": 705,
+      "status": "permanent",
+      "difficulty": "unknown",
+      "tags": [
+        "honest-open-gap",
+        "workspace-paper",
         "paper-admission",
         "permanent-by-design"
       ],
