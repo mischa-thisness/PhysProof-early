@@ -171,16 +171,16 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Metric | Value |
 |--------|-------|
 | Lean source files | 320 |
-| Lines of Lean | 209044 |
+| Lines of Lean | 209405 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
-| Open sorrys | 8 (precisely typed) |
+| Open sorrys | 7 (precisely typed) |
 | Headline done | <!-- AUTO-STATE:counts:headline -->682 = 589 genuine + 20 specified + 73 axiom-discharged + 1 vacuous<!-- /AUTO-STATE:counts:headline --> |
 | Stuck (permanent) | <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> (paper-§8 + chiang-reply + compression permanent-by-design admissions, do-not-discharge by policy) |
 | Axioms | 161 declared across 59 files (<!-- AUTO-STATE:axioms -->163 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels 2–4); 28.7% with experimental coverage |
 | Experiments | <!-- AUTO-STATE:experiments -->224<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->65<!-- /AUTO-STATE:validation-files --> benchmark-carrying Validation/ files (<!-- AUTO-STATE:experiments-passfail -->221 pass / 3 fail<!-- /AUTO-STATE:experiments-passfail -->; 7 domains — the "PDG for proof assistants") |
 | Dashboard nodes | 253 (across phases 0–11) |
 | Heartbeats ([`heartbeats.md`](heartbeats.md)) | 287 |
-| Development sessions | 712 |
+| Development sessions | 713 |
 | Integrity checks | 22 dimensions; 24 standalone `make integrity` checks |
 | Build status | Clean (`lake build` passes) |
 | Lean / Mathlib | v4.30.0-rc1 |

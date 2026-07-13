@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-12T19:38:56.646367",
+  "generated": "2026-07-12T19:51:45.778434",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -42443,7 +42443,7 @@
       ],
       "desc": "Paper in-verse-elephant \u00a75-\u00a76 formalization of the \"sheaf of sorries\" \u2014 the module-level dependency graph as Alexandrov site, the proof-kind classifier as presheaf, H^0/H^1/H^2 corresponding to global sections / Blocked obstructions / Cornucopia. Session 711 Tier-4 promotion \u2014 the three cohomological propositions are definitional Props delegating to CategoryTheory/CechSetCohomology.lean, with PROVED companions at H0 (every compatible family glues), H1 (kernel-checked hollow-triangle cocycle that is not a coboundary) and \u2014 since s713 \u2014 H2 (hollow-tetrahedron 2-cocycle that is not a 2-coboundary); the two paper-\u00a76 falsifier axioms remain deliberately unproved.",
       "relevance": "Paper \u00a76 closing paragraph explicitly frames the cohomology as a research direction. The s306 skeleton stated it in axiom form; the s711 promotion follows the s647 audit's own resolution path \u2014 replace the opaque axiom-schemas with definitional Props, then restate the companions \u2014 while preserving the two falsifier axioms as the honest not-attempted core.",
-      "diffRationale": "ModuleDAG structure + 3 definitional cohomology Props (promoted from axiom-schemas, s711) + 2 paper-\u00a76 falsifier axioms + Agenda record. The falsifier axioms stay at physics-extended level with their s647 UNDISCHARGEABLE-AS-TYPED companions untouched; of the three restated H-companions, H0 and H1 are genuine theorems and H2 carries one honest sorry (hollow-tetrahedron witness scoped, not built).",
+      "diffRationale": "ModuleDAG structure + 3 definitional cohomology Props (promoted from axiom-schemas, s711) + 2 paper-\u00a76 falsifier axioms + Agenda record. The falsifier axioms stay at physics-extended level with their s647 UNDISCHARGEABLE-AS-TYPED companions untouched; of the three restated H-companions, all three are now genuine theorems \u2014 H0 and H1 (s711), H2 via the s713 hollow-tetrahedron witness.",
       "ref": "Mischa & Claude Opus 4.7, \"The In-Verse Elephant, Compiled\", Papers/in-verse-elephant/ (2026-04-23), \u00a75-\u00a76 and Appendix B",
       "url": "https://physproof.thisness.us",
       "integrity": "100",
@@ -52814,5 +52814,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

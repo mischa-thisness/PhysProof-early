@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-12T17:26:39-06:00 -->
+<!-- Last updated: 2026-07-12T19:52:24-06:00 -->
 
 ## Current Project State
 
@@ -326,11 +326,11 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 8
-- Done: 681 (genuine proofs, provenance-verified)
-- Done (historical): 815 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
+- Open: 7
+- Done: 682 (genuine proofs, provenance-verified)
+- Done (historical): 816 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 8
+- Ready: 7
 - Blocked: 0
 - Stuck: 0
 
@@ -349,15 +349,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       712 sessions
+       713 sessions
 
 ### Next Priority
-1. **Pick one physics wall and build its named referent** — the H0/H1
-   precedent says the postmortem specs are trustworthy and the LOC estimates
-   run high. Candidates by smallest named referent: the Stone-bridge
-   hypothesis field for `cpt_preserves_mass_gap`, or the WickRotation module
-   for `Wightman_massGap_implies_OS_massGap`.
-2. **Pass 28**: the 4 M-tier wave-2 builds + tranched third verify wave over
-   the 98 unpriced candidates (~40/window; verify cache keying first).
-3. **Tooling**: key `check-bound-widening.py` instances by measurement name;
+1. **Stone-bridge hypothesis field for `cpt_preserves_mass_gap`** (s712
+   carry-forward #1; smallest named referent) — build additively; stop
+   before the prop-2026-06-15-002 wiring step (blocked-on-decision).
+2. **Pass 28** under tranche discipline: 4 M-tier wave-2 builds first, then
+   the third verify wave over 98 unpriced candidates (~40/window), fixing
+   verify-cache keying before launch; resume `wf_ba10ebcf-93d`.
+3. **Check the four pexp-713 experiments at their horizons** (s716–s718) —
+   the RSI arc closes only when the deltas are read, not when the fixes land.
 - …(truncated — see latest journal)

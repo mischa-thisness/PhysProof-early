@@ -1,23 +1,13 @@
 {
-  "generated": "2026-07-12T17:26:38.465487",
+  "generated": "2026-07-12T19:52:23.649077",
   "stats": {
-    "total": 8,
+    "total": 7,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 8,
+    "valid": 7,
     "duplicate_sets": 0
   },
   "results": [
-    {
-      "name": "H2_cech_cornucopia_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 331,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem H2_cech_cornucopia_unconditional : \u2203 (G : ModuleDAG) (classify : ClassifierRestriction), H2CechCornucopia G classify \u2227 CechSet.H2Nontrivial G.imports G.modules (Equiv.Perm ProofKind) := by",
-      "goal_state": null
-    },
     {
       "name": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
