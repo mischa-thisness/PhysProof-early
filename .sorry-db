@@ -1,19 +1,19 @@
 {
-  "generated": "2026-07-12T17:26:00.302869",
+  "generated": "2026-07-12T19:38:56.646367",
   "stats": {
-    "total": 8,
-    "total_sorry_tokens": 8,
-    "done": 681,
-    "done_historical": 815,
+    "total": 7,
+    "total_sorry_tokens": 7,
+    "done": 682,
+    "done_historical": 816,
     "provenance_census": {
-      "present": 682,
+      "present": 683,
       "axiomatized": 5,
       "vanished": 106,
       "missing": 23,
       "unverifiable": 0
     },
     "vacuous": 1,
-    "ready": 8,
+    "ready": 7,
     "blocked": 0,
     "stuck": 0,
     "permanent": 15,
@@ -86,10 +86,10 @@
         "done_tokens": 13
       },
       "11": {
-        "open": 3,
-        "done": 3,
-        "open_tokens": 3,
-        "done_tokens": 3
+        "open": 2,
+        "done": 4,
+        "open_tokens": 2,
+        "done_tokens": 4
       }
     }
   },
@@ -14467,7 +14467,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 287,
+      "line": 299,
       "name": "theorem H1_cech_blocked_unconditional",
       "kind": "theorem",
       "decl_name": "H1_cech_blocked_unconditional",
@@ -14535,13 +14535,13 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 331,
+      "line": 353,
       "name": "theorem H2_cech_cornucopia_unconditional",
       "kind": "theorem",
       "decl_name": "H2_cech_cornucopia_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -14551,9 +14551,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 5,
-      "last_attempt": "2026-07-11T15:46:01.467060",
-      "last_attempt_notes": "[partial] decomposition:cech-definitional-prop-promotion: s711 fleet: H2_cech_cornucopia_axiom promoted to definitional H2CechCornucopia; companion restated with ONE honest sorry (hollow-tetrahedron witness scoped on paper, deliberately not rushed) alongside the clearly-labeled proved degenerate H2_cech_cornucopia_satisfiable. Next: the tetrahedron witness (~150-250 LOC).",
+      "attempts": 7,
+      "last_attempt": "2026-07-12T19:39:16.757025",
+      "last_attempt_notes": "[success] decomposition:tetrahedron-witness-build: PROVED s713. Built the s711-scoped referent: TetrahedronWitness (~330 LOC) in CechSetCohomology.lean \u2014 8 vertices, 12 edges, 4 reachability characterizations (induction + 12-way case bash), no_common_abcd quadruple-emptiness, wT 2-cocycle (256-quadruple bash: 24 distinct-orderings vacuous by emptiness, 232 degenerate cases collapse via swap involution parity), wT_not_isTwoCoboundary (4 face constraints eliminate nonabelian-safely to sigma=1). Closed H2_cech_cornucopia_unconditional via iff_of_true + axiomDischarged exhibit, mirroring the H1 close. #print axioms: propext, Classical.choice, Quot.sound only \u2014 no project axioms, no sorryAx. One fix during build: onFace needed an explicit Decidable instance (unfold; infer_instance) for the ite.",
       "tags": [
         "honest-unconditional"
       ],
@@ -14601,13 +14601,30 @@
           "result": "partial",
           "reason": "s711 fleet: H2_cech_cornucopia_axiom promoted to definitional H2CechCornucopia; companion restated with ONE honest sorry (hollow-tetrahedron witness scoped on paper, deliberately not rushed) alongside the clearly-labeled proved degenerate H2_cech_cornucopia_satisfiable. Next: the tetrahedron witness (~150-250 LOC).",
           "timestamp": "2026-07-11T15:46:01.467060"
+        },
+        {
+          "session": 713,
+          "strategy": "decomposition:tetrahedron-witness-build",
+          "result": "partial",
+          "reason": "s713: building the s711-scoped named referent \u2014 TetrahedronWitness namespace in CechSetCohomology.lean (4 tops + 4 leaves, one per 3-subset; S2 nerve; sigma-on-(a,b,c)-face 2-cocycle; 4-face-constraint elimination forces sigma=1 for non-coboundary). Statement verification re-done: nondegenerate conjunct blocks the empty-DAG escape; parity argument checked by hand (sigma involution makes all 232 tested quadruple identities even-powered); elimination checked nonabelian-safe (left-mults + one right-cancel).",
+          "timestamp": "2026-07-12T19:33:27.777600"
+        },
+        {
+          "session": 713,
+          "strategy": "decomposition:tetrahedron-witness-build",
+          "result": "success",
+          "reason": "PROVED s713. Built the s711-scoped referent: TetrahedronWitness (~330 LOC) in CechSetCohomology.lean \u2014 8 vertices, 12 edges, 4 reachability characterizations (induction + 12-way case bash), no_common_abcd quadruple-emptiness, wT 2-cocycle (256-quadruple bash: 24 distinct-orderings vacuous by emptiness, 232 degenerate cases collapse via swap involution parity), wT_not_isTwoCoboundary (4 face constraints eliminate nonabelian-safely to sigma=1). Closed H2_cech_cornucopia_unconditional via iff_of_true + axiomDischarged exhibit, mirroring the H1 close. #print axioms: propext, Classical.choice, Quot.sound only \u2014 no project axioms, no sorryAx. One fix during build: onFace needed an explicit Decidable instance (unfold; infer_instance) for the ite.",
+          "timestamp": "2026-07-12T19:39:16.757025"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "genuine",
+      "last_attempt_session": 713,
+      "last_real_attempt_session": 713,
+      "provenance": "present"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 388,
+      "line": 407,
       "name": "theorem correspondence_falsifier_specified_to_H1_unconditional",
       "kind": "theorem",
       "decl_name": "correspondence_falsifier_specified_to_H1_unconditional",
@@ -14800,7 +14817,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 428,
+      "line": 447,
       "name": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional",
       "kind": "theorem",
       "decl_name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
@@ -39824,9 +39841,9 @@
       ],
       "domain": "metatheory",
       "witness_level": "intended",
-      "desc": "Set-level \u010cech machinery over the principal down-set cover of an import graph \u2014 compatible local families, the degree-0 gluing (sheaf) property, 1- and 2-cochains valued in a coefficient group, cocycle/coboundary conditions, and H1/H2 nontriviality predicates. Kernel-checked non-vacuity witnesses; a 6-vertex triangle graph carries a genuine 1-cocycle that is not a coboundary.",
+      "desc": "Set-level \u010cech machinery over the principal down-set cover of an import graph \u2014 compatible local families, the degree-0 gluing (sheaf) property, 1- and 2-cochains valued in a coefficient group, cocycle/coboundary conditions, and H1/H2 nontriviality predicates. Kernel-checked non-vacuity witnesses; a 6-vertex triangle graph carries a genuine 1-cocycle that is not a coboundary, and an 8-vertex tetrahedron graph (s713) carries a genuine 2-cocycle that is not a 2-coboundary.",
       "relevance": "The named referent that four sessions of postmortems identified as the shared blocker behind the SheafOfSorries H0/H1/H2 axiom-schemas. Promoting those opaque axioms to definitional Props requires exactly this module \u2014 no Mathlib category theory needed at the set level.",
-      "diffRationale": "Hard. The gluing theorem is a genuine choice-based construction; the triangle witness needs reachability characterizations of ReflTransGen down-sets (induction + case bash) and a 27-case cocycle verification. Zero axioms; zero sorrys.",
+      "diffRationale": "Hard. The gluing theorem is a genuine choice-based construction; the triangle witness needs reachability characterizations of ReflTransGen down-sets (induction + case bash) and a 27-case cocycle verification; the s713 tetrahedron witness scales that to 256 quadruple cases resolved by a parity argument over the swap involution. Zero axioms; zero sorrys.",
       "ref": "\u010cech (1932); Abramsky & Brandenburger, \"The sheaf-theoretic structure of non-locality and contextuality\", arXiv:1101.2026; Mischa & Claude, \"The In-Verse Elephant, Compiled\", \u00a75-\u00a76",
       "url": "https://physproof.thisness.us",
       "integrity": "100",
@@ -42424,7 +42441,7 @@
         "revelephant_taxonomy",
         "cech_set_cohomology"
       ],
-      "desc": "Paper in-verse-elephant \u00a75-\u00a76 formalization of the \"sheaf of sorries\" \u2014 the module-level dependency graph as Alexandrov site, the proof-kind classifier as presheaf, H^0/H^1/H^2 corresponding to global sections / Blocked obstructions / Cornucopia. Session 711 Tier-4 promotion \u2014 the three cohomological propositions are definitional Props delegating to CategoryTheory/CechSetCohomology.lean, with PROVED companions at H0 (every compatible family glues) and H1 (kernel-checked hollow-triangle cocycle that is not a coboundary); the two paper-\u00a76 falsifier axioms remain deliberately unproved.",
+      "desc": "Paper in-verse-elephant \u00a75-\u00a76 formalization of the \"sheaf of sorries\" \u2014 the module-level dependency graph as Alexandrov site, the proof-kind classifier as presheaf, H^0/H^1/H^2 corresponding to global sections / Blocked obstructions / Cornucopia. Session 711 Tier-4 promotion \u2014 the three cohomological propositions are definitional Props delegating to CategoryTheory/CechSetCohomology.lean, with PROVED companions at H0 (every compatible family glues), H1 (kernel-checked hollow-triangle cocycle that is not a coboundary) and \u2014 since s713 \u2014 H2 (hollow-tetrahedron 2-cocycle that is not a 2-coboundary); the two paper-\u00a76 falsifier axioms remain deliberately unproved.",
       "relevance": "Paper \u00a76 closing paragraph explicitly frames the cohomology as a research direction. The s306 skeleton stated it in axiom form; the s711 promotion follows the s647 audit's own resolution path \u2014 replace the opaque axiom-schemas with definitional Props, then restate the companions \u2014 while preserving the two falsifier axioms as the honest not-attempted core.",
       "diffRationale": "ModuleDAG structure + 3 definitional cohomology Props (promoted from axiom-schemas, s711) + 2 paper-\u00a76 falsifier axioms + Agenda record. The falsifier axioms stay at physics-extended level with their s647 UNDISCHARGEABLE-AS-TYPED companions untouched; of the three restated H-companions, H0 and H1 are genuine theorems and H2 carries one honest sorry (hollow-tetrahedron witness scoped, not built).",
       "ref": "Mischa & Claude Opus 4.7, \"The In-Verse Elephant, Compiled\", Papers/in-verse-elephant/ (2026-04-23), \u00a75-\u00a76 and Appendix B",
@@ -42456,8 +42473,8 @@
         }
       ],
       "axiom_count": 2,
-      "status": "ready",
-      "sorry_count": 3
+      "status": "done",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
@@ -52797,8 +52814,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

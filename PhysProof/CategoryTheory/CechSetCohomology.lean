@@ -7,9 +7,9 @@ blocks: sheaf_of_sorries
 blockedBy: awareness_core
 domain: metatheory
 witness_level: intended
-desc: Set-level Čech machinery over the principal down-set cover of an import graph — compatible local families, the degree-0 gluing (sheaf) property, 1- and 2-cochains valued in a coefficient group, cocycle/coboundary conditions, and H1/H2 nontriviality predicates. Kernel-checked non-vacuity witnesses; a 6-vertex triangle graph carries a genuine 1-cocycle that is not a coboundary.
+desc: Set-level Čech machinery over the principal down-set cover of an import graph — compatible local families, the degree-0 gluing (sheaf) property, 1- and 2-cochains valued in a coefficient group, cocycle/coboundary conditions, and H1/H2 nontriviality predicates. Kernel-checked non-vacuity witnesses; a 6-vertex triangle graph carries a genuine 1-cocycle that is not a coboundary, and an 8-vertex tetrahedron graph (s713) carries a genuine 2-cocycle that is not a 2-coboundary.
 relevance: The named referent that four sessions of postmortems identified as the shared blocker behind the SheafOfSorries H0/H1/H2 axiom-schemas. Promoting those opaque axioms to definitional Props requires exactly this module — no Mathlib category theory needed at the set level.
-diffRationale: Hard. The gluing theorem is a genuine choice-based construction; the triangle witness needs reachability characterizations of ReflTransGen down-sets (induction + case bash) and a 27-case cocycle verification. Zero axioms; zero sorrys.
+diffRationale: Hard. The gluing theorem is a genuine choice-based construction; the triangle witness needs reachability characterizations of ReflTransGen down-sets (induction + case bash) and a 27-case cocycle verification; the s713 tetrahedron witness scales that to 256 quadruple cases resolved by a parity argument over the swap involution. Zero axioms; zero sorrys.
 ref: Čech (1932); Abramsky & Brandenburger, "The sheaf-theoretic structure of non-locality and contextuality", arXiv:1101.2026; Mischa & Claude, "The In-Verse Elephant, Compiled", §5-§6
 url: https://physproof.thisness.us
 links:
@@ -23,13 +23,13 @@ auditDate: 2026-07-11
 -/
 
 /- NARRATIVE
-This module builds, from scratch and at the set level, the Čech machinery that the SheafOfSorries skeleton had only been able to name in axiom form since session 306. The site is any directed graph on a vertex type — in the intended reading, Lean modules and their import edges — and the cover is by principal down-sets: for each listed module m, the set of everything m transitively imports. Three layers land. First, degree zero: a family of locally defined classifier assignments is compatible when any two members agree at every commonly covered vertex, and the gluing theorem proves that every compatible family extends to a single global assignment — the set-level sheaf condition, via a genuine choice-based construction. The complementary witness is a two-module graph whose independently assigned local data disagree at the shared import, and provably cannot glue; this is exactly the shape of the session-270 phantom-edges incident the paper's section 6 recounts. Second, degrees one and two: cochains on the nerve of the cover valued in an arbitrary coefficient group (in the intended reading, proof-kind reassignments, i.e. permutations of the five honest-count buckets), the cocycle and coboundary conditions with a single unified normalization-free clause, and the nontriviality predicates H1Nontrivial and H2Nontrivial. Third, the honesty payload: a six-vertex graph whose three down-sets pairwise overlap with empty triple intersection — a hollow triangle in the nerve — carries a kernel-checked 1-cocycle (the genuine-to-specified swap on one edge) that is provably not a coboundary, so H1 nontriviality is satisfiable and the whole complex is non-vacuous. Sanity lemmas confirm the opposite pole: singleton covers have trivial H1 and the empty cover trivial H2. Everything here is sorry-free and axiom-free; the module deliberately avoids Mathlib's abelian-category Čech theory because ProofKind is not a group — only its reassignments are.
+This module builds, from scratch and at the set level, the Čech machinery that the SheafOfSorries skeleton had only been able to name in axiom form since session 306. The site is any directed graph on a vertex type — in the intended reading, Lean modules and their import edges — and the cover is by principal down-sets: for each listed module m, the set of everything m transitively imports. Three layers land. First, degree zero: a family of locally defined classifier assignments is compatible when any two members agree at every commonly covered vertex, and the gluing theorem proves that every compatible family extends to a single global assignment — the set-level sheaf condition, via a genuine choice-based construction. The complementary witness is a two-module graph whose independently assigned local data disagree at the shared import, and provably cannot glue; this is exactly the shape of the session-270 phantom-edges incident the paper's section 6 recounts. Second, degrees one and two: cochains on the nerve of the cover valued in an arbitrary coefficient group (in the intended reading, proof-kind reassignments, i.e. permutations of the five honest-count buckets), the cocycle and coboundary conditions with a single unified normalization-free clause, and the nontriviality predicates H1Nontrivial and H2Nontrivial. Third, the honesty payload: a six-vertex graph whose three down-sets pairwise overlap with empty triple intersection — a hollow triangle in the nerve — carries a kernel-checked 1-cocycle (the genuine-to-specified swap on one edge) that is provably not a coboundary, so H1 nontriviality is satisfiable and the whole complex is non-vacuous; and, one degree up (session 713), an eight-vertex graph whose four down-sets meet in every triple but never all four — a hollow tetrahedron, the boundary of the 3-simplex — carries a kernel-checked 2-cocycle (the swap on one face) that is provably not a 2-coboundary, so H2 nontriviality is satisfiable as well. Sanity lemmas confirm the opposite pole: singleton covers have trivial H1 and the empty cover trivial H2. Everything here is sorry-free and axiom-free; the module deliberately avoids Mathlib's abelian-category Čech theory because ProofKind is not a group — only its reassignments are.
 -/
 
 /- PLAIN
-Imagine several district maps of one city, each drawn by a different surveyor who only covers their own district. Where two districts share a street, the maps either agree — and then a single city map can always be stitched together (we prove the stitching always works) — or they disagree, and no city map exists (we exhibit two surveyors who provably cannot be reconciled). The next layer up asks a subtler question: even when every pair of maps can be aligned by a simple relabeling, can all the relabelings be chosen consistently at once? We build a three-district city where they cannot — going around the loop of districts forces a twist that never cancels — and check it in the kernel.
+Imagine several district maps of one city, each drawn by a different surveyor who only covers their own district. Where two districts share a street, the maps either agree — and then a single city map can always be stitched together (we prove the stitching always works) — or they disagree, and no city map exists (we exhibit two surveyors who provably cannot be reconciled). The next layer up asks a subtler question: even when every pair of maps can be aligned by a simple relabeling, can all the relabelings be chosen consistently at once? We build a three-district city where they cannot — going around the loop of districts forces a twist that never cancels — and check it in the kernel. One dimension up, we build a four-district city whose districts agree in every trio yet carry a global twist over the whole sphere of overlaps that no re-labeling of pairs can undo.
 confidence: 78
-breaks: The analogy shows degree 0 and 1 faithfully but hides that our "relabelings" are constant per district-pair rather than varying street-by-street, and degree 2 (the triple-overlap obstruction) has no everyday stitching counterpart here — it is defined but its nontrivial example is future work.
+breaks: The analogy shows degree 0 and 1 faithfully but hides that our "relabelings" are constant per district-pair rather than varying street-by-street, and degree 2 (the triple-overlap obstruction) has no everyday stitching counterpart in the district-map picture — its nontrivial example (four districts arranged as a hollow tetrahedron whose global twist cannot be undone) is checked in the kernel but the map analogy genuinely runs out there.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="40" cy="16" r="7" stroke="var(--green)"/>
   <circle cx="22" cy="52" r="7" stroke="var(--green)"/>
@@ -616,6 +616,326 @@ theorem h1Nontrivial_triangle :
 end TriangleWitness
 
 -- ─────────────────────────────────────────────────────────────────
+-- Non-vacuity witness 3 (degree 2): a hollow-tetrahedron nerve
+-- carrying a 2-cocycle that is not a 2-coboundary
+-- ─────────────────────────────────────────────────────────────────
+
+namespace TetrahedronWitness
+
+/-- Eight-vertex module graph: four top modules `a, b, c, d` and four
+    shared leaves, one per 3-element subset of the tops —
+    `p` (imported by `a, b, c`), `q` (by `a, b, d`), `r` (by
+    `a, c, d`), `s` (by `b, c, d`). The four principal down-sets
+    `{a,p,q,r}`, `{b,p,q,s}`, `{c,p,r,s}`, `{d,q,r,s}` meet in every
+    **triple** (at the subset's leaf) while the **quadruple**
+    intersection is empty — the nerve of the cover is the boundary of
+    the 3-simplex, a hollow tetrahedron (an S²): all four 2-faces
+    present, no 3-simplex to fill them. -/
+def edges : String → String → Prop := fun x y =>
+  (x = "a" ∧ y = "p") ∨ (x = "b" ∧ y = "p") ∨ (x = "c" ∧ y = "p") ∨
+  (x = "a" ∧ y = "q") ∨ (x = "b" ∧ y = "q") ∨ (x = "d" ∧ y = "q") ∨
+  (x = "a" ∧ y = "r") ∨ (x = "c" ∧ y = "r") ∨ (x = "d" ∧ y = "r") ∨
+  (x = "b" ∧ y = "s") ∨ (x = "c" ∧ y = "s") ∨ (x = "d" ∧ y = "s")
+
+/-- The four cover indices (top modules). -/
+def tops : List String := ["a", "b", "c", "d"]
+
+/-- No self-imports — the acyclicity field a `ModuleDAG` built on
+    `edges` needs. -/
+theorem edges_irrefl : ∀ m : String, ¬ edges m m := by
+  intro m h
+  rcases h with ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ |
+    ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ <;> simp at h
+
+/-- Reachability characterization: the down-set of `a` is
+    `{a, p, q, r}`. -/
+theorem memDown_a {v : String} (h : MemDown edges "a" v) :
+    v = "a" ∨ v = "p" ∨ v = "q" ∨ v = "r" := by
+  have h' : Relation.ReflTransGen edges "a" v := h
+  clear h
+  induction h' with
+  | refl => exact Or.inl rfl
+  | tail _ e ih =>
+    rcases ih with rfl | rfl | rfl | rfl
+    · rcases e with ⟨-, rfl⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨-, rfl⟩ | ⟨he, -⟩ | ⟨he, -⟩ |
+        ⟨-, rfl⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩
+      · exact Or.inr (Or.inl rfl)
+      · simp at he
+      · simp at he
+      · exact Or.inr (Or.inr (Or.inl rfl))
+      · simp at he
+      · simp at he
+      · exact Or.inr (Or.inr (Or.inr rfl))
+      · simp at he
+      · simp at he
+      · simp at he
+      · simp at he
+      · simp at he
+    · rcases e with ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ |
+        ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ <;> simp at he
+    · rcases e with ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ |
+        ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ <;> simp at he
+    · rcases e with ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ |
+        ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ <;> simp at he
+
+/-- Reachability characterization: the down-set of `b` is
+    `{b, p, q, s}`. -/
+theorem memDown_b {v : String} (h : MemDown edges "b" v) :
+    v = "b" ∨ v = "p" ∨ v = "q" ∨ v = "s" := by
+  have h' : Relation.ReflTransGen edges "b" v := h
+  clear h
+  induction h' with
+  | refl => exact Or.inl rfl
+  | tail _ e ih =>
+    rcases ih with rfl | rfl | rfl | rfl
+    · rcases e with ⟨he, -⟩ | ⟨-, rfl⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨-, rfl⟩ | ⟨he, -⟩ |
+        ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨-, rfl⟩ | ⟨he, -⟩ | ⟨he, -⟩
+      · simp at he
+      · exact Or.inr (Or.inl rfl)
+      · simp at he
+      · simp at he
+      · exact Or.inr (Or.inr (Or.inl rfl))
+      · simp at he
+      · simp at he
+      · simp at he
+      · simp at he
+      · exact Or.inr (Or.inr (Or.inr rfl))
+      · simp at he
+      · simp at he
+    · rcases e with ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ |
+        ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ <;> simp at he
+    · rcases e with ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ |
+        ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ <;> simp at he
+    · rcases e with ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ |
+        ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ <;> simp at he
+
+/-- Reachability characterization: the down-set of `c` is
+    `{c, p, r, s}`. -/
+theorem memDown_c {v : String} (h : MemDown edges "c" v) :
+    v = "c" ∨ v = "p" ∨ v = "r" ∨ v = "s" := by
+  have h' : Relation.ReflTransGen edges "c" v := h
+  clear h
+  induction h' with
+  | refl => exact Or.inl rfl
+  | tail _ e ih =>
+    rcases ih with rfl | rfl | rfl | rfl
+    · rcases e with ⟨he, -⟩ | ⟨he, -⟩ | ⟨-, rfl⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ |
+        ⟨he, -⟩ | ⟨-, rfl⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨-, rfl⟩ | ⟨he, -⟩
+      · simp at he
+      · simp at he
+      · exact Or.inr (Or.inl rfl)
+      · simp at he
+      · simp at he
+      · simp at he
+      · simp at he
+      · exact Or.inr (Or.inr (Or.inl rfl))
+      · simp at he
+      · simp at he
+      · exact Or.inr (Or.inr (Or.inr rfl))
+      · simp at he
+    · rcases e with ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ |
+        ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ <;> simp at he
+    · rcases e with ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ |
+        ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ <;> simp at he
+    · rcases e with ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ |
+        ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ <;> simp at he
+
+/-- Reachability characterization: the down-set of `d` is
+    `{d, q, r, s}`. -/
+theorem memDown_d {v : String} (h : MemDown edges "d" v) :
+    v = "d" ∨ v = "q" ∨ v = "r" ∨ v = "s" := by
+  have h' : Relation.ReflTransGen edges "d" v := h
+  clear h
+  induction h' with
+  | refl => exact Or.inl rfl
+  | tail _ e ih =>
+    rcases ih with rfl | rfl | rfl | rfl
+    · rcases e with ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨-, rfl⟩ |
+        ⟨he, -⟩ | ⟨he, -⟩ | ⟨-, rfl⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨-, rfl⟩
+      · simp at he
+      · simp at he
+      · simp at he
+      · simp at he
+      · simp at he
+      · exact Or.inr (Or.inl rfl)
+      · simp at he
+      · simp at he
+      · exact Or.inr (Or.inr (Or.inl rfl))
+      · simp at he
+      · simp at he
+      · exact Or.inr (Or.inr (Or.inr rfl))
+    · rcases e with ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ |
+        ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ <;> simp at he
+    · rcases e with ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ |
+        ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ <;> simp at he
+    · rcases e with ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ |
+        ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ | ⟨he, -⟩ <;> simp at he
+
+/-- **Empty quadruple intersection**: no vertex lies in all four
+    down-sets — the hollow interior of the tetrahedron. Each leaf is
+    shared by exactly three tops; each top only by itself. -/
+theorem no_common_abcd (v : String) (ha : MemDown edges "a" v)
+    (hb : MemDown edges "b" v) (hc : MemDown edges "c" v)
+    (hd : MemDown edges "d" v) : False := by
+  rcases memDown_a ha with rfl | rfl | rfl | rfl
+  · rcases memDown_b hb with h | h | h | h <;> simp at h
+  · rcases memDown_d hd with h | h | h | h <;> simp at h
+  · rcases memDown_c hc with h | h | h | h <;> simp at h
+  · rcases memDown_b hb with h | h | h | h <;> simp at h
+
+/-- `a` reaches the `{a,b,c}` leaf `p`. -/
+theorem memDown_a_p : MemDown edges "a" "p" :=
+  memDown_of_imports _ (Or.inl ⟨rfl, rfl⟩)
+
+/-- `b` reaches the `{a,b,c}` leaf `p`. -/
+theorem memDown_b_p : MemDown edges "b" "p" :=
+  memDown_of_imports _ (Or.inr (Or.inl ⟨rfl, rfl⟩))
+
+/-- `c` reaches the `{a,b,c}` leaf `p`. -/
+theorem memDown_c_p : MemDown edges "c" "p" :=
+  memDown_of_imports _ (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩)))
+
+/-- `a` reaches the `{a,b,d}` leaf `q`. -/
+theorem memDown_a_q : MemDown edges "a" "q" :=
+  memDown_of_imports _ (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩))))
+
+/-- `b` reaches the `{a,b,d}` leaf `q`. -/
+theorem memDown_b_q : MemDown edges "b" "q" :=
+  memDown_of_imports _ (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩)))))
+
+/-- `d` reaches the `{a,b,d}` leaf `q`. -/
+theorem memDown_d_q : MemDown edges "d" "q" :=
+  memDown_of_imports _
+    (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩))))))
+
+/-- `a` reaches the `{a,c,d}` leaf `r`. -/
+theorem memDown_a_r : MemDown edges "a" "r" :=
+  memDown_of_imports _
+    (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩)))))))
+
+/-- `c` reaches the `{a,c,d}` leaf `r`. -/
+theorem memDown_c_r : MemDown edges "c" "r" :=
+  memDown_of_imports _
+    (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+      (Or.inl ⟨rfl, rfl⟩))))))))
+
+/-- `d` reaches the `{a,c,d}` leaf `r`. -/
+theorem memDown_d_r : MemDown edges "d" "r" :=
+  memDown_of_imports _
+    (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+      (Or.inl ⟨rfl, rfl⟩)))))))))
+
+/-- `b` reaches the `{b,c,d}` leaf `s`. -/
+theorem memDown_b_s : MemDown edges "b" "s" :=
+  memDown_of_imports _
+    (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+      (Or.inr (Or.inl ⟨rfl, rfl⟩))))))))))
+
+/-- `c` reaches the `{b,c,d}` leaf `s`. -/
+theorem memDown_c_s : MemDown edges "c" "s" :=
+  memDown_of_imports _
+    (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+      (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩)))))))))))
+
+/-- `d` reaches the `{b,c,d}` leaf `s`. -/
+theorem memDown_d_s : MemDown edges "d" "s" :=
+  memDown_of_imports _
+    (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+      (Or.inr (Or.inr (Or.inr ⟨rfl, rfl⟩)))))))))))
+
+/-- The ordered triple `(i,j,k)` lies on the distinguished 2-face of
+    the nerve: its entries are a permutation of `{a, b, c}`. -/
+def onFace (i j k : String) : Prop :=
+  (i = "a" ∧ j = "b" ∧ k = "c") ∨ (i = "a" ∧ j = "c" ∧ k = "b") ∨
+  (i = "b" ∧ j = "a" ∧ k = "c") ∨ (i = "b" ∧ j = "c" ∧ k = "a") ∨
+  (i = "c" ∧ j = "a" ∧ k = "b") ∨ (i = "c" ∧ j = "b" ∧ k = "a")
+
+instance (i j k : String) : Decidable (onFace i j k) := by
+  unfold onFace; infer_instance
+
+/-- The witness 2-cochain: the `genuine ↔ specified` swap
+    (`TriangleWitness.sigma`) on every ordering of the `(a,b,c)`
+    face of the nerve, identity on the other three faces and on all
+    degenerate triples. -/
+def wT : String → String → String → Equiv.Perm ProofKind := fun i j k =>
+  if onFace i j k then TriangleWitness.sigma else 1
+
+set_option linter.unusedSimpArgs false in
+set_option maxHeartbeats 1600000 in
+/-- **`wT` is a 2-cocycle.** The condition is only tested on
+    quadruples of cover indices whose down-sets share a vertex. The
+    24 orderings of the four DISTINCT tops are vacuous — the
+    quadruple intersection is empty (`no_common_abcd`). Every
+    remaining quadruple has ≤ 3 distinct entries, and then the four
+    face-terms of the identity contain an **even** number of
+    `sigma`s (dropping each of the two duplicated positions yields
+    the same 3-element subset), so the fixed-order product collapses
+    to a power of the involution `sigma² = 1`. -/
+theorem wT_isTwoCocycle : IsTwoCocycle edges tops wT := by
+  intro i hi j hj k hk l hl hov
+  simp only [tops, List.mem_cons, List.mem_singleton, List.not_mem_nil,
+    or_false] at hi hj hk hl
+  rcases hi with rfl | rfl | rfl | rfl <;> rcases hj with rfl | rfl | rfl | rfl <;>
+    rcases hk with rfl | rfl | rfl | rfl <;> rcases hl with rfl | rfl | rfl | rfl <;>
+    first
+      | (obtain ⟨v, h1, h2, h3, h4⟩ := hov
+         exact (no_common_abcd v (by assumption) (by assumption)
+           (by assumption) (by assumption)).elim)
+      | simp [wT, onFace, TriangleWitness.sigma, Equiv.swap_mul_self,
+          Equiv.swap_inv]
+
+/-- **`wT` is not a 2-coboundary.** Any 1-cochain `g` producing it on
+    the four faces satisfies (writing `g_{xy}` for `g x y`):
+    `1 = g_{ab} g_{bd} g_{ad}⁻¹` (face `abd`), so `g_{ab} g_{bd} = g_{ad}`;
+    `1 = g_{ac} g_{cd} g_{ad}⁻¹` (face `acd`), so `g_{ac} g_{cd} = g_{ad}`;
+    `1 = g_{bc} g_{cd} g_{bd}⁻¹` (face `bcd`), so `g_{bc} g_{cd} = g_{bd}`.
+    Chaining: `g_{ab} g_{bc} g_{cd} = g_{ab} g_{bd} = g_{ad} =
+    g_{ac} g_{cd}`, and cancelling `g_{cd}` on the right gives
+    `g_{ab} g_{bc} = g_{ac}` — but then the `abc` face forces
+    `sigma = g_{ab} g_{bc} g_{ac}⁻¹ = 1`, contradicting
+    `sigma_ne_one`. The sphere cannot be untwisted. (Every step is
+    valid in the nonabelian group `Equiv.Perm ProofKind`.) -/
+theorem wT_not_isTwoCoboundary : ¬ IsTwoCoboundary edges tops wT := by
+  rintro ⟨g, hg⟩
+  have habc := hg "a" (by simp [tops]) "b" (by simp [tops]) "c" (by simp [tops])
+    ⟨"p", memDown_a_p, memDown_b_p, memDown_c_p⟩
+  have habd := hg "a" (by simp [tops]) "b" (by simp [tops]) "d" (by simp [tops])
+    ⟨"q", memDown_a_q, memDown_b_q, memDown_d_q⟩
+  have hacd := hg "a" (by simp [tops]) "c" (by simp [tops]) "d" (by simp [tops])
+    ⟨"r", memDown_a_r, memDown_c_r, memDown_d_r⟩
+  have hbcd := hg "b" (by simp [tops]) "c" (by simp [tops]) "d" (by simp [tops])
+    ⟨"s", memDown_b_s, memDown_c_s, memDown_d_s⟩
+  rw [show wT "a" "b" "c" = TriangleWitness.sigma by simp [wT, onFace]] at habc
+  rw [show wT "a" "b" "d" = 1 by simp [wT, onFace]] at habd
+  rw [show wT "a" "c" "d" = 1 by simp [wT, onFace]] at hacd
+  rw [show wT "b" "c" "d" = 1 by simp [wT, onFace]] at hbcd
+  have habd' : g "a" "b" * g "b" "d" = g "a" "d" :=
+    mul_inv_eq_one.mp habd.symm
+  have hacd' : g "a" "c" * g "c" "d" = g "a" "d" :=
+    mul_inv_eq_one.mp hacd.symm
+  have hbcd' : g "b" "c" * g "c" "d" = g "b" "d" :=
+    mul_inv_eq_one.mp hbcd.symm
+  have hkey : g "a" "b" * g "b" "c" = g "a" "c" := by
+    have hchain : g "a" "b" * g "b" "c" * g "c" "d" = g "a" "c" * g "c" "d" := by
+      rw [mul_assoc, hbcd', habd', hacd']
+    exact mul_right_cancel hchain
+  have hσ : TriangleWitness.sigma = 1 := by
+    rw [habc, hkey, mul_inv_cancel]
+  exact TriangleWitness.sigma_ne_one hσ
+
+/-- **Ĥ² nontriviality is satisfiable** — the degree-2 honesty
+    payload: the hollow-tetrahedron down-set cover carries a
+    kernel-checked 2-cocycle that is not a 2-coboundary, with
+    coefficients in honest-count bucket reassignments. This is the
+    witness the SheafOfSorries promotion uses to prove the restated
+    `H2_cech_cornucopia_unconditional` (scoped s711, built s713). -/
+theorem h2Nontrivial_tetrahedron :
+    H2Nontrivial edges tops (Equiv.Perm ProofKind) :=
+  ⟨wT, wT_isTwoCocycle, wT_not_isTwoCoboundary⟩
+
+end TetrahedronWitness
+
+-- ─────────────────────────────────────────────────────────────────
 -- Inline regression checks
 -- ─────────────────────────────────────────────────────────────────
 
@@ -624,6 +944,27 @@ end TriangleWitness
 #check @h1_trivial_singleton
 #check @PairWitness.phantomFamily_not_gluable
 #check @TriangleWitness.h1Nontrivial_triangle
+#check @TetrahedronWitness.h2Nontrivial_tetrahedron
+
+-- Every triple of tetrahedron down-sets meets at its subset's leaf …
+example : ∃ v, MemDown TetrahedronWitness.edges "a" v ∧
+    MemDown TetrahedronWitness.edges "b" v ∧
+    MemDown TetrahedronWitness.edges "c" v :=
+  ⟨"p", TetrahedronWitness.memDown_a_p, TetrahedronWitness.memDown_b_p,
+    TetrahedronWitness.memDown_c_p⟩
+example : ∃ v, MemDown TetrahedronWitness.edges "b" v ∧
+    MemDown TetrahedronWitness.edges "c" v ∧
+    MemDown TetrahedronWitness.edges "d" v :=
+  ⟨"s", TetrahedronWitness.memDown_b_s, TetrahedronWitness.memDown_c_s,
+    TetrahedronWitness.memDown_d_s⟩
+
+-- … while no vertex lies in all four (the hollow interior).
+example : ¬ ∃ v, MemDown TetrahedronWitness.edges "a" v ∧
+    MemDown TetrahedronWitness.edges "b" v ∧
+    MemDown TetrahedronWitness.edges "c" v ∧
+    MemDown TetrahedronWitness.edges "d" v := by
+  rintro ⟨v, ha, hb, hc, hd⟩
+  exact TetrahedronWitness.no_common_abcd v ha hb hc hd
 
 -- The three down-sets of the triangle witness pairwise overlap.
 example : Overlaps TriangleWitness.edges "a" "b" :=

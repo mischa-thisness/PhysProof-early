@@ -1,9 +1,9 @@
 {
-  "generated": "2026-07-12T17:26:01.088061",
-  "total_triaged": 8,
+  "generated": "2026-07-12T19:38:56.833237",
+  "total_triaged": 7,
   "verdicts": {
     "POISONED": 1,
-    "FATIGUED": 7
+    "FATIGUED": 6
   },
   "results": [
     {
@@ -140,24 +140,6 @@
       ],
       "good_patterns": [],
       "blocks_count": 1
-    },
-    {
-      "name": "H2_cech_cornucopia_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 331,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 5,
-      "verdict": "FATIGUED",
-      "findings": [
-        {
-          "check": "fatigue",
-          "verdict": "FATIGUED",
-          "reason": "4 failed attempts. Reasons: The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.; Re-verified s647/s469 finding: Nonempty of opaque axiom-schema (no body). Undischargeable as typed without a new axiom (s579 AVOID). Named referent: CechSetCohomology.lean/AlexandrovSheaf.lean. Stays open by design.; Genuine attempt: constructor reduces Nonempty(H2_cech_cornucopia_axiom \u2026) to the opaque axiom-schema goal \u2192 unsolved goals (SheafOfSorries.lean:253). Same UNDISCHARGEABLE-AS-TYPED class as H0/H1 (opaque axiom : Prop, no intro rule; inhabiting it needs a new axiom = s579 AVOID). Honest closure = definitional Prop from CechSetCohomology.lean (charter Tier 4). Reverted; marker preserved."
-        }
-      ],
-      "good_patterns": [],
-      "blocks_count": 0
     }
   ]
 }

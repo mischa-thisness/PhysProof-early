@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-12T23:26:14.044747+00:00",
+  "generated": "2026-07-13T01:38:56.973971+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -1164,7 +1164,7 @@
     {
       "name": "correspondence_falsifier_axiom_discharged_to_H2",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 407,
+      "line": 426,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Physics extended (some references: classification)"
@@ -1172,7 +1172,7 @@
     {
       "name": "correspondence_falsifier_specified_to_H1",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 359,
+      "line": 378,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -2146,16 +2146,6 @@
       ]
     },
     {
-      "node_id": "sheaf_of_sorries",
-      "trust_level": 6,
-      "trust_name": "Open Sorry",
-      "axioms_in_closure": [
-        "correspondence_falsifier_specified_to_H1",
-        "correspondence_falsifier_axiom_discharged_to_H2",
-        "[open sorry in sheaf_of_sorries]"
-      ]
-    },
-    {
       "node_id": "uat_it_from_bit",
       "trust_level": 6,
       "trust_name": "Open Sorry",
@@ -2981,6 +2971,15 @@
         "scalarMeasure_agree_Ico_of_represents",
         "spectral_theorem_axiom",
         "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
+      "node_id": "sheaf_of_sorries",
+      "trust_level": 4,
+      "trust_name": "Physics Extended",
+      "axioms_in_closure": [
+        "correspondence_falsifier_specified_to_H1",
+        "correspondence_falsifier_axiom_discharged_to_H2"
       ]
     },
     {

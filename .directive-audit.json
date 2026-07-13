@@ -1,13 +1,12 @@
 {
   "version": 1,
-  "generated_at": "2026-07-12T23:26:38Z",
+  "generated_at": "2026-07-13T01:20:37Z",
   "sessions_audited": 10,
-  "directives_total": 45,
+  "directives_total": 41,
   "counts_by_status": {
-    "unaudited": 39,
-    "fail": 2,
+    "unaudited": 36,
     "warn": 1,
-    "pass": 3
+    "pass": 4
   },
   "results": [
     {
@@ -39,24 +38,17 @@
       "rule": null
     },
     {
-      "directive": "[pre-s310, superseded by s310] Emit 15-25 manual activity events + 10 thinking events + 3 SVGs per session. **(SUPERSEDED 2026-05-07 s422: canonical target lives in OPERATIONS.md \u00a7 Emission Protocol \"Session 310 axis split\" \u2014 **15 manual activity + 3 thinking + 1 SVG per session**. The s310 vocabulary halving (17 \u2192 11 primary + 6 deprecated event types) lowered the thinking floor from 10 to 3, and the lifecycle now auto-emits 1 mandatory session-end SVG plus opportunistic briefing/celebration SVGs. Companion: `scripts/meta-review.py` historically hardcoded 15/10/3; check the live file before relying on that count.)**",
-      "status": "fail",
-      "evidence": "~3 manual events/session (target 15-25)",
-      "count": 2,
-      "rule": "audit_emission_count"
-    },
-    {
       "directive": "[pre-s310] Let `make end` emit `session_end` automatically \u2014 it handles the lifecycle.",
       "status": "warn",
-      "evidence": "1 session_end events \u2014 verify not manual",
-      "count": 1,
+      "evidence": "2 session_end events \u2014 verify not manual",
+      "count": 2,
       "rule": "audit_no_manual_session_end"
     },
     {
       "directive": "[pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.",
-      "status": "fail",
-      "evidence": "~0.6 SVG emissions/session (well below target)",
-      "count": 0,
+      "status": "pass",
+      "evidence": "~1.7 SVG/session (7 feed + 10 session artworks over 10 sessions; target 1)",
+      "count": 1,
       "rule": "audit_svg_emissions"
     },
     {
@@ -68,13 +60,6 @@
     },
     {
       "directive": "[2026-07-09 s711] **Favor Fable 5 for sub-agents and LLM plumbing.** Claude",
-      "status": "unaudited",
-      "evidence": "no rule registered",
-      "count": 0,
-      "rule": null
-    },
-    {
-      "directive": "[pre-s310, superseded by s711] Always use Opus for sub-agents. **(SUPERSEDED",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
@@ -135,13 +120,6 @@
       "evidence": "no mechanical check available",
       "count": 0,
       "rule": "audit_git_add_new"
-    },
-    {
-      "directive": "[pre-s310, superseded by s397] Run the autonomous loop until \u226585% budget used or regime=LAND, whichever comes first. Stop on content signals, not time-based cutoffs. **(SUPERSEDED 2026-05-03 s397: loop now runs until token budget genuinely exhausts via rate-limit; regime=LAND is informational and redirects to charter build queue. See \"Autonomous loop runs until tokens exhaust\" entry above.)**",
-      "status": "unaudited",
-      "evidence": "no rule registered",
-      "count": 0,
-      "rule": null
     },
     {
       "directive": "[pre-s310] Always WebSearch for citations in the journal Literature section.",
@@ -222,13 +200,6 @@
     },
     {
       "directive": "[pre-s310] Effort Protocol: \u22655 attempts, \u22653 strategy families, \u22653 probes, POSTMORTEM before `sorry`. `make effort TARGET=X`. RED = keep trying.",
-      "status": "unaudited",
-      "evidence": "no rule registered",
-      "count": 0,
-      "rule": null
-    },
-    {
-      "directive": "[pre-s310, superseded by s418] Always auto-`xdg-open` generated SVGs, HTML, previews \u2014 open them yourself rather than just describing the path. **(SUPERSEDED s418: do not auto-open SVGs/HTML in the native OS; just report the path. See `memory/feedback_always_xdg_open.md`.)**",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,

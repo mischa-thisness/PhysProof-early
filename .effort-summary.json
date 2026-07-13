@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-12T23:26:13Z",
+  "generated_at": "2026-07-13T01:39:17Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,12 +8,12 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 8,
-    "total_attackable": 8,
+    "total_open": 7,
+    "total_attackable": 7,
     "total_fatigued_blocker": 0,
     "total_permanent": 15,
     "red": 1,
-    "yellow": 7,
+    "yellow": 6,
     "green": 0,
     "zero_attempts": 0,
     "with_postmortem": 4
@@ -69,44 +69,6 @@
       ],
       "unmet": [
         "strategy families 2/3",
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
-      "name": "theorem H2_cech_cornucopia_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 331,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [
-        "honest-unconditional"
-      ],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 5,
-      "real_attempts": 3,
-      "distinct_families": 3,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 1,
-      "postmortem_written": false,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 1,
-        "verification": 1,
-        "direct": 2,
-        "decomposition": 1
-      },
-      "sessions_touched": [
-        469,
-        676,
-        680,
-        684,
-        711
-      ],
-      "unmet": [
         "probes 0/3",
         "mathlib searches 0/1"
       ]
@@ -697,7 +659,7 @@
     {
       "name": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 428,
+      "line": 447,
       "status": "permanent",
       "difficulty": "unknown",
       "tags": [
@@ -732,7 +694,7 @@
     {
       "name": "theorem correspondence_falsifier_specified_to_H1_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 388,
+      "line": 407,
       "status": "permanent",
       "difficulty": "very-hard",
       "tags": [

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-12T17:25:58.505181",
+  "generated": "2026-07-12T19:38:57.028542",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -11899,51 +11899,51 @@
     },
     "PhysProof/CategoryTheory/CechSetCohomology.lean::edges": {
       "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
-      "line": 436,
+      "line": 634,
       "name": "edges",
       "kind": "def",
-      "signature": "def edges : String \u2192 String \u2192 Prop := fun x y => (x = \"a\" \u2227 y = \"p\") \u2228 (x = \"b\" \u2227 y = \"p\") \u2228 (x = \"b\" \u2227 y = \"q\") \u2228 (x = \"c\" \u2227 y = \"q\") \u2228 (x = \"c\" \u2227 y = \"r\") \u2228 (x = \"a\" \u2227 y = \"r\") /",
-      "hash": "9b41419b2246f23a"
+      "signature": "def edges : String \u2192 String \u2192 Prop := fun x y => (x = \"a\" \u2227 y = \"p\") \u2228 (x = \"b\" \u2227 y = \"p\") \u2228 (x = \"c\" \u2227 y = \"p\") \u2228 (x = \"a\" \u2227 y = \"q\") \u2228 (x = \"b\" \u2227 y = \"q\") \u2228 (x = \"d\" \u2227 y = \"q\") \u2228 (x = \"a\" \u2227 y = \"r\") \u2228 (x = \"c\" \u2227 y = \"r\") \u2228 (x = \"d\" \u2227 y = \"r\") \u2228 (x = \"b\" \u2227 y = \"s\") \u2228 (x = \"c\" \u2227 y = \"s\") \u2228 (x = \"d\" \u2227 y = \"s\") /",
+      "hash": "92b8c9081ab1af3d"
     },
     "PhysProof/CategoryTheory/CechSetCohomology.lean::tops": {
       "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
-      "line": 441,
+      "line": 641,
       "name": "tops",
       "kind": "def",
-      "signature": "def tops : List String := [\"a\", \"b\", \"c\"] /",
-      "hash": "acffab6782e3e6d2"
+      "signature": "def tops : List String := [\"a\", \"b\", \"c\", \"d\"] /",
+      "hash": "13785b37d9323066"
     },
     "PhysProof/CategoryTheory/CechSetCohomology.lean::edges_irrefl": {
       "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
-      "line": 445,
+      "line": 645,
       "name": "edges_irrefl",
       "kind": "theorem",
-      "signature": "theorem edges_irrefl : \u2200 m : String, \u00ac edges m m := by intro m h rcases h with \u27e8rfl, h\u27e9 | \u27e8rfl, h\u27e9 | \u27e8rfl, h\u27e9 | \u27e8rfl, h\u27e9 | \u27e8rfl, h\u27e9 | \u27e8rfl, h\u27e9 <;> simp at h /",
-      "hash": "632c4e549357103b"
+      "signature": "theorem edges_irrefl : \u2200 m : String, \u00ac edges m m := by intro m h rcases h with \u27e8rfl, h\u27e9 | \u27e8rfl, h\u27e9 | \u27e8rfl, h\u27e9 | \u27e8rfl, h\u27e9 | \u27e8rfl, h\u27e9 | \u27e8rfl, h\u27e9 | \u27e8rfl, h\u27e9 | \u27e8rfl, h\u27e9 | \u27e8rfl, h\u27e9 | \u27e8rfl, h\u27e9 | \u27e8rfl, h\u27e9 | \u27e8rfl, h\u27e9 <;> simp at h /",
+      "hash": "527e758bd72be323"
     },
     "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_a": {
       "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
-      "line": 451,
+      "line": 652,
       "name": "memDown_a",
       "kind": "theorem",
-      "signature": "theorem memDown_a {v : String} (h : MemDown edges \"a\" v) : v = \"a\" \u2228 v = \"p\" \u2228 v = \"r\"",
-      "hash": "f829a3d0216f9c1c"
+      "signature": "theorem memDown_a {v : String} (h : MemDown edges \"a\" v) : v = \"a\" \u2228 v = \"p\" \u2228 v = \"q\" \u2228 v = \"r\"",
+      "hash": "6df1e87be7173495"
     },
     "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_b": {
       "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
-      "line": 472,
+      "line": 683,
       "name": "memDown_b",
       "kind": "theorem",
-      "signature": "theorem memDown_b {v : String} (h : MemDown edges \"b\" v) : v = \"b\" \u2228 v = \"p\" \u2228 v = \"q\"",
-      "hash": "d6bfdc764a7f305c"
+      "signature": "theorem memDown_b {v : String} (h : MemDown edges \"b\" v) : v = \"b\" \u2228 v = \"p\" \u2228 v = \"q\" \u2228 v = \"s\"",
+      "hash": "2188bdfdbc844d33"
     },
     "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_c": {
       "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
-      "line": 493,
+      "line": 714,
       "name": "memDown_c",
       "kind": "theorem",
-      "signature": "theorem memDown_c {v : String} (h : MemDown edges \"c\" v) : v = \"c\" \u2228 v = \"q\" \u2228 v = \"r\"",
-      "hash": "9c33698eee555b78"
+      "signature": "theorem memDown_c {v : String} (h : MemDown edges \"c\" v) : v = \"c\" \u2228 v = \"p\" \u2228 v = \"r\" \u2228 v = \"s\"",
+      "hash": "372c950406e5e4b7"
     },
     "PhysProof/CategoryTheory/CechSetCohomology.lean::no_common_abc": {
       "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
@@ -11955,7 +11955,7 @@
     },
     "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_a_p": {
       "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
-      "line": 523,
+      "line": 787,
       "name": "memDown_a_p",
       "kind": "theorem",
       "signature": "theorem memDown_a_p : MemDown edges \"a\" \"p\" := memDown_of_imports _ (Or.inl \u27e8rfl, rfl\u27e9) /",
@@ -11963,7 +11963,7 @@
     },
     "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_b_p": {
       "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
-      "line": 527,
+      "line": 791,
       "name": "memDown_b_p",
       "kind": "theorem",
       "signature": "theorem memDown_b_p : MemDown edges \"b\" \"p\" := memDown_of_imports _ (Or.inr (Or.inl \u27e8rfl, rfl\u27e9)) /",
@@ -11971,11 +11971,11 @@
     },
     "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_b_q": {
       "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
-      "line": 531,
+      "line": 803,
       "name": "memDown_b_q",
       "kind": "theorem",
-      "signature": "theorem memDown_b_q : MemDown edges \"b\" \"q\" := memDown_of_imports _ (Or.inr (Or.inr (Or.inl \u27e8rfl, rfl\u27e9))) /",
-      "hash": "f2824fb140505536"
+      "signature": "theorem memDown_b_q : MemDown edges \"b\" \"q\" := memDown_of_imports _ (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl \u27e8rfl, rfl\u27e9))))) /",
+      "hash": "dc342dc6f0baa95a"
     },
     "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_c_q": {
       "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
@@ -11987,19 +11987,19 @@
     },
     "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_c_r": {
       "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
-      "line": 539,
+      "line": 817,
       "name": "memDown_c_r",
       "kind": "theorem",
-      "signature": "theorem memDown_c_r : MemDown edges \"c\" \"r\" := memDown_of_imports _ (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl \u27e8rfl, rfl\u27e9))))) /",
-      "hash": "8ab42ebf2fff6171"
+      "signature": "theorem memDown_c_r : MemDown edges \"c\" \"r\" := memDown_of_imports _ (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl \u27e8rfl, rfl\u27e9)))))))) /",
+      "hash": "a49097a24e20ddb9"
     },
     "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_a_r": {
       "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
-      "line": 543,
+      "line": 812,
       "name": "memDown_a_r",
       "kind": "theorem",
-      "signature": "theorem memDown_a_r : MemDown edges \"a\" \"r\" := memDown_of_imports _ (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr \u27e8rfl, rfl\u27e9))))) /",
-      "hash": "1086ee8d8c7da675"
+      "signature": "theorem memDown_a_r : MemDown edges \"a\" \"r\" := memDown_of_imports _ (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl \u27e8rfl, rfl\u27e9))))))) /",
+      "hash": "1644b1928046d8c9"
     },
     "PhysProof/CategoryTheory/CechSetCohomology.lean::sigma": {
       "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
@@ -12048,6 +12048,118 @@
       "kind": "theorem",
       "signature": "theorem h1Nontrivial_triangle : H1Nontrivial edges tops (Equiv.Perm ProofKind)",
       "hash": "381f5bc90b6fd33b"
+    },
+    "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_d": {
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "line": 745,
+      "name": "memDown_d",
+      "kind": "theorem",
+      "signature": "theorem memDown_d {v : String} (h : MemDown edges \"d\" v) : v = \"d\" \u2228 v = \"q\" \u2228 v = \"r\" \u2228 v = \"s\"",
+      "hash": "7d91db955a4e6b10"
+    },
+    "PhysProof/CategoryTheory/CechSetCohomology.lean::no_common_abcd": {
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "line": 777,
+      "name": "no_common_abcd",
+      "kind": "theorem",
+      "signature": "theorem no_common_abcd (v : String) (ha : MemDown edges \"a\" v) (hb : MemDown edges \"b\" v) (hc : MemDown edges \"c\" v) (hd : MemDown edges \"d\" v) : False",
+      "hash": "ce4519a988a69b45"
+    },
+    "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_c_p": {
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "line": 795,
+      "name": "memDown_c_p",
+      "kind": "theorem",
+      "signature": "theorem memDown_c_p : MemDown edges \"c\" \"p\" := memDown_of_imports _ (Or.inr (Or.inr (Or.inl \u27e8rfl, rfl\u27e9))) /",
+      "hash": "8d1a1081201dd39a"
+    },
+    "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_a_q": {
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "line": 799,
+      "name": "memDown_a_q",
+      "kind": "theorem",
+      "signature": "theorem memDown_a_q : MemDown edges \"a\" \"q\" := memDown_of_imports _ (Or.inr (Or.inr (Or.inr (Or.inl \u27e8rfl, rfl\u27e9)))) /",
+      "hash": "5910d0c9fa9bb1fa"
+    },
+    "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_d_q": {
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "line": 807,
+      "name": "memDown_d_q",
+      "kind": "theorem",
+      "signature": "theorem memDown_d_q : MemDown edges \"d\" \"q\" := memDown_of_imports _ (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl \u27e8rfl, rfl\u27e9)))))) /",
+      "hash": "d48de36487bed93f"
+    },
+    "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_d_r": {
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "line": 823,
+      "name": "memDown_d_r",
+      "kind": "theorem",
+      "signature": "theorem memDown_d_r : MemDown edges \"d\" \"r\" := memDown_of_imports _ (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl \u27e8rfl, rfl\u27e9))))))))) /",
+      "hash": "28bb401095b5fef5"
+    },
+    "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_b_s": {
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "line": 829,
+      "name": "memDown_b_s",
+      "kind": "theorem",
+      "signature": "theorem memDown_b_s : MemDown edges \"b\" \"s\" := memDown_of_imports _ (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl \u27e8rfl, rfl\u27e9)))))))))) /",
+      "hash": "f44bf56dfdf38cec"
+    },
+    "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_c_s": {
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "line": 835,
+      "name": "memDown_c_s",
+      "kind": "theorem",
+      "signature": "theorem memDown_c_s : MemDown edges \"c\" \"s\" := memDown_of_imports _ (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl \u27e8rfl, rfl\u27e9))))))))))) /",
+      "hash": "579dcc85a4c0791d"
+    },
+    "PhysProof/CategoryTheory/CechSetCohomology.lean::memDown_d_s": {
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "line": 841,
+      "name": "memDown_d_s",
+      "kind": "theorem",
+      "signature": "theorem memDown_d_s : MemDown edges \"d\" \"s\" := memDown_of_imports _ (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr \u27e8rfl, rfl\u27e9))))))))))) /",
+      "hash": "7228fe2833a220b8"
+    },
+    "PhysProof/CategoryTheory/CechSetCohomology.lean::onFace": {
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "line": 848,
+      "name": "onFace",
+      "kind": "def",
+      "signature": "def onFace (i j k : String) : Prop := (i = \"a\" \u2227 j = \"b\" \u2227 k = \"c\") \u2228 (i = \"a\" \u2227 j = \"c\" \u2227 k = \"b\") \u2228 (i = \"b\" \u2227 j = \"a\" \u2227 k = \"c\") \u2228 (i = \"b\" \u2227 j = \"c\" \u2227 k = \"a\") \u2228 (i = \"c\" \u2227 j = \"a\" \u2227 k = \"b\") \u2228 (i = \"c\" \u2227 j = \"b\" \u2227 k = \"a\") instance (i j k : String) : Decidable (onFace i j k)",
+      "hash": "9f3d0e32dc1157b9"
+    },
+    "PhysProof/CategoryTheory/CechSetCohomology.lean::wT": {
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "line": 860,
+      "name": "wT",
+      "kind": "def",
+      "signature": "def wT : String \u2192 String \u2192 String \u2192 Equiv.Perm ProofKind := fun i j k => if onFace i j k then TriangleWitness.sigma else 1 set_option linter.unusedSimpArgs false in set_option maxHeartbeats 1600000 in /",
+      "hash": "0ebc3a77c74aa09b"
+    },
+    "PhysProof/CategoryTheory/CechSetCohomology.lean::wT_isTwoCocycle": {
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "line": 874,
+      "name": "wT_isTwoCocycle",
+      "kind": "theorem",
+      "signature": "theorem wT_isTwoCocycle : IsTwoCocycle edges tops wT := by intro i hi j hj k hk l hl hov simp only [tops, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hi hj hk hl rcases hi with rfl | rfl | rfl | rfl <;> rcases hj with rfl | rfl | rfl | rfl <;> rcases hk with rfl | rfl | rfl | rfl <;> rcases hl with rfl | rfl | rfl | rfl <;> first | (obtain \u27e8v, h1, h2, h3, h4\u27e9",
+      "hash": "a65331b2a90d1f93"
+    },
+    "PhysProof/CategoryTheory/CechSetCohomology.lean::wT_not_isTwoCoboundary": {
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "line": 898,
+      "name": "wT_not_isTwoCoboundary",
+      "kind": "theorem",
+      "signature": "theorem wT_not_isTwoCoboundary : \u00ac IsTwoCoboundary edges tops wT := by rintro \u27e8g, hg\u27e9 have habc",
+      "hash": "b5f7aa4f4fc22b12"
+    },
+    "PhysProof/CategoryTheory/CechSetCohomology.lean::h2Nontrivial_tetrahedron": {
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "line": 932,
+      "name": "h2Nontrivial_tetrahedron",
+      "kind": "theorem",
+      "signature": "theorem h2Nontrivial_tetrahedron : H2Nontrivial edges tops (Equiv.Perm ProofKind)",
+      "hash": "b79a1e6c569a949c"
     },
     "PhysProof/Computable/HydrogenSpectrum.lean::rydbergEnergy_eV": {
       "file": "PhysProof/Computable/HydrogenSpectrum.lean",
@@ -21801,9 +21913,17 @@
       "signature": "def emptyDAG : ModuleDAG where modules",
       "hash": "1579c53b9e1da691"
     },
+    "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::tetrahedronDAG": {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 278,
+      "name": "tetrahedronDAG",
+      "kind": "def",
+      "signature": "def tetrahedronDAG : ModuleDAG where modules",
+      "hash": "ef0fbe2bb993c8ba"
+    },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H1_cech_blocked_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 287,
+      "line": 299,
       "name": "H1_cech_blocked_unconditional",
       "kind": "theorem",
       "signature": "theorem H1_cech_blocked_unconditional : \u2203 (G : ModuleDAG) (classify : ClassifierRestriction), H1CechBlocked G classify \u2227 CechSet.H1Nontrivial G.imports G.modules (Equiv.Perm ProofKind)",
@@ -21811,7 +21931,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H2_cech_cornucopia_satisfiable": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 305,
+      "line": 317,
       "name": "H2_cech_cornucopia_satisfiable",
       "kind": "theorem",
       "signature": "theorem H2_cech_cornucopia_satisfiable : \u2203 (G : ModuleDAG) (classify : ClassifierRestriction), H2CechCornucopia G classify",
@@ -21819,7 +21939,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H2_cech_cornucopia_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 331,
+      "line": 353,
       "name": "H2_cech_cornucopia_unconditional",
       "kind": "theorem",
       "signature": "theorem H2_cech_cornucopia_unconditional : \u2203 (G : ModuleDAG) (classify : ClassifierRestriction), H2CechCornucopia G classify \u2227 CechSet.H2Nontrivial G.imports G.modules (Equiv.Perm ProofKind)",
@@ -21827,7 +21947,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::correspondence_falsifier_specified_to_H1_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 388,
+      "line": 407,
       "name": "correspondence_falsifier_specified_to_H1_unconditional",
       "kind": "theorem",
       "signature": "theorem correspondence_falsifier_specified_to_H1_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_specified_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.specified) : Nonempty (correspondence_falsifier_specified_to_H1 G classify h_specified_nonempty)",
@@ -21835,7 +21955,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::correspondence_falsifier_axiom_discharged_to_H2_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 428,
+      "line": 447,
       "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
       "kind": "theorem",
       "signature": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_axdis_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.axiomDischarged) : Nonempty (correspondence_falsifier_axiom_discharged_to_H2 G classify h_axdis_nonempty)",
@@ -21843,7 +21963,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::SheafOfSorriesAgenda": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 460,
+      "line": 479,
       "name": "SheafOfSorriesAgenda",
       "kind": "structure",
       "signature": "structure SheafOfSorriesAgenda where /",
@@ -21851,7 +21971,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::registeredClaims": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 484,
+      "line": 503,
       "name": "registeredClaims",
       "kind": "def",
       "signature": "def registeredClaims : List String := [ \"H0GlobalSections\" , \"H1CechBlocked\" , \"H2CechCornucopia\" , \"correspondence_falsifier_specified_to_H1\" , \"correspondence_falsifier_axiom_discharged_to_H2\" ] example : registeredClaims.length = 5",
@@ -21859,7 +21979,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::registeredUnconditionalCompanions": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 504,
+      "line": 523,
       "name": "registeredUnconditionalCompanions",
       "kind": "def",
       "signature": "def registeredUnconditionalCompanions : List String := [ \"H0_global_sections_unconditional\" , \"H1_cech_blocked_unconditional\" , \"H2_cech_cornucopia_unconditional\" , \"correspondence_falsifier_specified_to_H1_unconditional\" , \"correspondence_falsifier_axiom_discharged_to_H2_unconditional\" ] example : registeredUnconditionalCompanions.length = 5",
