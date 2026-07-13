@@ -179,3 +179,18 @@ conversion def, composed reduction, narrowed NOTE), `PhysProof.lean`
 - `code cpt_preserves_mass_gap` — landed sorry-free, axiom-clean
 - `milestone cpt_preserves_mass_gap` — wall narrowed to one named
   implication
+
+## Loop checkpoint (post-close addendum)
+
+The iteration-3 cycle (`session-loop.sh resume`) was externally stopped
+while a **concurrent instance** was live on this tree — its commits
+interleaved with this loop's three seconds apart, and its heartbeat 436
+beat this loop's draft to the monotonic gate (which held, exactly as
+designed; this loop's entry re-landed as 437). Per the s676
+checkpoint-don't-race precedent and the concurrent-committer memory
+(shared git index), the loop yields the lifecycle to the active sibling
+rather than re-running `resume` against it. All iteration-1+2 work is
+committed and pushed; `.sorry-db` verified intact post-interleave
+(7 open / 682 done; H2 done; s714 attempt logged). Stop reason logged as
+`lifecycle_step_killed` in `.session-loop-stops.log`. Next resume:
+after sibling quiescence, or at the owner's call.
