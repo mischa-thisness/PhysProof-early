@@ -1,0 +1,76 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+  <!-- LAYOUT
+    (20,30,560,16,"Session 719 — the form, filled in: the first HasMassGap witness")
+    (20,48,620,10,"the Clay-target predicate now has a constructed instance — six bricks, one arc")
+    (700,20,180,9,"GENUINE · kernel-checked")
+    (700,37,180,8,"axioms: propext · choice · quot")
+    (40,84,260,11,"HasMassGap T hsa E Δ  (all three conjuncts)")
+    (48,112,240,10,"① 0 < Δ")
+    (48,138,250,10,"② ∀ S ⊆ (0,Δ):  E(S) = 0")
+    (48,164,250,10,"③ E([Δ,∞)) ≠ 0")
+    (48,196,250,10,"witness: diagonal operator + diagPVM")
+    (48,216,250,10,"bridge: bounded self-adjoint ⇒")
+    (48,238,250,10,"unbounded self-adjoint (new)")
+    (48,262,260,10,"hasMassGap_exists: ∀Δ>0, a witness exists")
+    (370,84,200,11,"the spectrum, witnessed")
+    (360,222,12,10,"0")
+    (378,184,80,10,"E = 0 here ②")
+    (464,180,12,10,"Δ")
+    (470,242,110,10,"mass lives here ③")
+    (620,84,260,11,"the arc (s713 → s719)")
+    (630,112,250,10,"s713  Ĥ² tetrahedron witness")
+    (630,132,250,10,"s714  antiunitary conjugation core")
+    (630,152,250,10,"s716  commutation step (Thm 4-4)")
+    (630,172,250,10,"s717  diagPVM constructed")
+    (630,192,250,10,"s718  calculus tie ∫f dE = f(T)")
+    (630,212,250,10,"s719  HasMassGap witness ★")
+    (630,244,250,10,"same predicate the SU(3) chain")
+    (630,260,250,10,"must one day discharge")
+    (20,291,860,9,"s719 · iteration 6 · +215 LOC zero sorrys · 2 build rounds · 'a mass-gapped quantum system exists' is now a constructed theorem · 7 open / 682 done")
+  -->
+  <rect width="900" height="300" fill="#0d1117"/>
+
+  <text x="20" y="30" font-size="16" fill="#e6edf3">Session 719 — the form, filled in: the first HasMassGap witness</text>
+  <text x="20" y="48" font-size="10" fill="#8b949e">the Clay-target predicate now has a constructed instance — six bricks, one arc</text>
+
+  <rect x="692" y="8" width="196" height="34" rx="4" fill="none" stroke="#3fb950" stroke-width="1"/>
+  <text x="700" y="20" font-size="9" fill="#3fb950">GENUINE · kernel-checked</text>
+  <text x="700" y="37" font-size="8" fill="#8b949e">axioms: propext · choice · quot</text>
+
+  <!-- left: the predicate -->
+  <text x="40" y="84" font-size="11" fill="#e6edf3">HasMassGap T hsa E Δ  (all three conjuncts)</text>
+  <text x="48" y="112" font-size="10" fill="#3fb950" font-family="monospace">① 0 &lt; Δ</text>
+  <text x="48" y="138" font-size="10" fill="#3fb950" font-family="monospace">② ∀ S ⊆ (0,Δ):  E(S) = 0</text>
+  <text x="48" y="164" font-size="10" fill="#3fb950" font-family="monospace">③ E([Δ,∞)) ≠ 0</text>
+  <text x="48" y="196" font-size="10" fill="#8b949e">witness: diagonal operator + diagPVM</text>
+  <text x="48" y="216" font-size="10" fill="#8b949e">bridge: bounded self-adjoint ⇒</text>
+  <text x="48" y="238" font-size="10" fill="#8b949e">unbounded self-adjoint (new)</text>
+  <text x="48" y="262" font-size="10" fill="#f0883e" font-family="monospace">hasMassGap_exists: ∀Δ&gt;0, a witness exists</text>
+
+  <!-- middle: the witnessed spectrum -->
+  <text x="370" y="84" font-size="11" fill="#8b949e">the spectrum, witnessed</text>
+  <line x1="350" y1="200" x2="580" y2="200" stroke="#30363d" stroke-width="1"/>
+  <circle cx="366" cy="200" r="4" fill="#58a6ff"/>
+  <text x="360" y="222" font-size="10" fill="#58a6ff">0</text>
+  <line x1="376" y1="200" x2="460" y2="200" stroke="#f85149" stroke-width="2.4" stroke-dasharray="4 5"/>
+  <text x="378" y="184" font-size="10" fill="#f85149">E = 0 here ②</text>
+  <line x1="460" y1="188" x2="460" y2="212" stroke="#e6edf3" stroke-width="1.6"/>
+  <text x="464" y="180" font-size="10" fill="#e6edf3">Δ</text>
+  <rect x="460" y="192" width="112" height="16" fill="#3fb950" opacity="0.35"/>
+  <text x="470" y="242" font-size="10" fill="#3fb950">mass lives here ③</text>
+
+  <!-- right: the arc -->
+  <line x1="600" y1="64" x2="600" y2="272" stroke="#30363d" stroke-width="0.8"/>
+  <text x="620" y="84" font-size="11" fill="#8b949e">the arc (s713 → s719)</text>
+  <text x="630" y="112" font-size="10" fill="#e6edf3">s713  Ĥ² tetrahedron witness</text>
+  <text x="630" y="132" font-size="10" fill="#e6edf3">s714  antiunitary conjugation core</text>
+  <text x="630" y="152" font-size="10" fill="#e6edf3">s716  commutation step (Thm 4-4)</text>
+  <text x="630" y="172" font-size="10" fill="#e6edf3">s717  diagPVM constructed</text>
+  <text x="630" y="192" font-size="10" fill="#e6edf3">s718  calculus tie ∫f dE = f(T)</text>
+  <text x="630" y="212" font-size="10" fill="#3fb950">s719  HasMassGap witness ★</text>
+  <text x="630" y="244" font-size="10" fill="#8b949e">same predicate the SU(3) chain</text>
+  <text x="630" y="260" font-size="10" fill="#8b949e">must one day discharge</text>
+
+  <line x1="20" y1="282" x2="880" y2="282" stroke="#30363d" stroke-width="0.6"/>
+  <text x="20" y="294" font-size="9" fill="#8b949e">s719 · iteration 6 · +215 LOC zero sorrys · 2 build rounds · 'a mass-gapped quantum system exists' is now a constructed theorem · 7 open / 682 done</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+  <!-- LAYOUT
+    (20,38,420,20,"Session 719")
+    (20,64,420,13,"the form, filled in")
+    (20,84,420,11,"the first HasMassGap witness")
+    (28,112,200,11,"GENUINE · kernel-checked")
+    (28,131,240,11,"axioms: propext · choice · quot")
+    (28,172,340,12,"HasMassGap T hsa E Δ — all three:")
+    (36,202,140,12,"① 0 < Δ")
+    (36,228,280,12,"② ∀ S ⊆ (0,Δ): E(S) = 0")
+    (36,254,220,12,"③ E([Δ,∞)) ≠ 0")
+    (36,336,110,11,"0")
+    (100,320,140,11,"E = 0 here ②")
+    (268,318,20,11,"Δ")
+    (290,366,150,11,"mass lives ③")
+    (28,412,320,11,"witness: diagonal operator + diagPVM")
+    (28,432,320,11,"+ the bounded→unbounded self-adjoint")
+    (28,450,140,11,"bridge (new)")
+    (28,488,340,12,"hasMassGap_exists: ∀Δ>0 a witness exists")
+    (28,530,240,12,"the arc (s713 → s719):")
+    (36,560,300,11,"s713 Ĥ² tetrahedron")
+    (36,582,300,11,"s714 antiunitary core")
+    (36,604,300,11,"s716 commutation step")
+    (36,626,300,11,"s717 diagPVM constructed")
+    (36,648,300,11,"s718 calculus tie ∫f dE = f(T)")
+    (36,670,300,11,"s719 HasMassGap witness ★")
+    (28,706,320,11,"same predicate the SU(3) chain")
+    (28,724,320,11,"must one day discharge")
+    (20,801,420,11,"s719 · +215 LOC zero sorrys · 7 open / 682 done")
+  -->
+  <rect width="460" height="820" fill="#0d1117"/>
+
+  <text x="20" y="38" font-size="20" fill="#e6edf3">Session 719</text>
+  <text x="20" y="64" font-size="13" fill="#e6edf3">the form, filled in</text>
+  <text x="20" y="84" font-size="11" fill="#8b949e">the first HasMassGap witness</text>
+
+  <rect x="20" y="98" width="256" height="42" rx="4" fill="none" stroke="#3fb950" stroke-width="1"/>
+  <text x="28" y="112" font-size="11" fill="#3fb950">GENUINE · kernel-checked</text>
+  <text x="28" y="131" font-size="11" fill="#8b949e">axioms: propext · choice · quot</text>
+
+  <text x="28" y="172" font-size="12" fill="#e6edf3">HasMassGap T hsa E Δ — all three:</text>
+  <text x="36" y="202" font-size="12" fill="#3fb950" font-family="monospace">① 0 &lt; Δ</text>
+  <text x="36" y="228" font-size="12" fill="#3fb950" font-family="monospace">② ∀ S ⊆ (0,Δ): E(S) = 0</text>
+  <text x="36" y="254" font-size="12" fill="#3fb950" font-family="monospace">③ E([Δ,∞)) ≠ 0</text>
+
+  <!-- spectrum -->
+  <line x1="28" y1="312" x2="432" y2="312" stroke="#30363d" stroke-width="1"/>
+  <circle cx="44" cy="312" r="4.5" fill="#58a6ff"/>
+  <text x="36" y="336" font-size="11" fill="#58a6ff">0</text>
+  <line x1="56" y1="312" x2="260" y2="312" stroke="#f85149" stroke-width="2.6" stroke-dasharray="4 5"/>
+  <text x="100" y="300" font-size="11" fill="#f85149">E = 0 here ②</text>
+  <line x1="260" y1="298" x2="260" y2="326" stroke="#e6edf3" stroke-width="1.8"/>
+  <text x="268" y="296" font-size="11" fill="#e6edf3">Δ</text>
+  <rect x="260" y="302" width="160" height="20" fill="#3fb950" opacity="0.35"/>
+  <text x="290" y="348" font-size="11" fill="#3fb950">mass lives ③</text>
+
+  <text x="28" y="412" font-size="11" fill="#8b949e">witness: diagonal operator + diagPVM</text>
+  <text x="28" y="432" font-size="11" fill="#8b949e">+ the bounded→unbounded self-adjoint</text>
+  <text x="28" y="450" font-size="11" fill="#8b949e">bridge (new)</text>
+
+  <text x="28" y="488" font-size="12" fill="#f0883e" font-family="monospace">hasMassGap_exists: ∀Δ&gt;0 a witness exists</text>
+
+  <text x="28" y="530" font-size="12" fill="#8b949e">the arc (s713 → s719):</text>
+  <text x="36" y="560" font-size="11" fill="#e6edf3">s713 Ĥ² tetrahedron</text>
+  <text x="36" y="582" font-size="11" fill="#e6edf3">s714 antiunitary core</text>
+  <text x="36" y="604" font-size="11" fill="#e6edf3">s716 commutation step</text>
+  <text x="36" y="626" font-size="11" fill="#e6edf3">s717 diagPVM constructed</text>
+  <text x="36" y="648" font-size="11" fill="#e6edf3">s718 calculus tie ∫f dE = f(T)</text>
+  <text x="36" y="670" font-size="11" fill="#3fb950">s719 HasMassGap witness ★</text>
+
+  <text x="28" y="706" font-size="11" fill="#8b949e">same predicate the SU(3) chain</text>
+  <text x="28" y="724" font-size="11" fill="#8b949e">must one day discharge</text>
+
+  <line x1="20" y1="788" x2="440" y2="788" stroke="#30363d" stroke-width="0.6"/>
+  <text x="20" y="801" font-size="11" fill="#8b949e">s719 · +215 LOC zero sorrys · 7 open / 682 done</text>
+</svg>
