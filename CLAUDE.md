@@ -352,12 +352,18 @@ Build not verified at session end (.lean files changed after the last verified c
        722 sessions
 
 ### Next Priority
-1. **The 98-unpriced verify tranche** under protocol R1–R5 (a dedicated
-   fleet session; log the wave-1 cache-hit-rate pexp its README
-   promises).
-2. **The two banked side findings** (GUTTest PDG label; GW 5×10⁻¹⁶
-   prose) — small, specified, author-fleet-shaped.
+1. **Pass-28 build session(s)** over the s723-priced queue: 50
+   CONFIRMED build-ready specs + 31 RESCOPED corrected specs
+   (`.work/s723/pass28-verify-verdicts-wave{1,2,3}.json`, summary
+   `META/validation-recon-pass28-verdicts-2026-07-14.md`), via the
+   delegated counterexample-or-close pattern; fold in the 4 M-tier
+   wave-2 leftovers (josephson pair, nagata, shannon_ratio) + the
+   aspect1982 subsumption check.
+2. **The PDG-mislabel sweep** the s723 fleet surfaced (HiggsTest +
+   QCDTest spillover; grep ParticlePhysics for "PDG 2024" paired with
+   ptac097/Workman) — spec banked in the pdg2024 RESCOPED verdict;
+   same class as the landed GUTTest→PDG-2020 fix.
 3. **The spectral arc's general case** — the alternation's other pole.
-4. **Prediction (calibration hook):** the two side findings land in
-   ≤half a session whenever picked up; the 98-item tranche prices ≥60
-   of 98 in its first windowed run IF R1–R5 are followed.
+4. **Prediction (calibration hook):** a single dedicated build session
+   lands ≥25 of the 50 CONFIRMED items; the PDG sweep lands in ≤half a
+   session.
