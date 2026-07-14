@@ -1147,3 +1147,4 @@
 [2026-07-12 16:24:58] stop_reason=end_session_failed | end-session.sh (final end) exited non-zero, teardown aborted (fail-closed)
 [2026-07-12 19:48:48] stop_reason=end_session_failed | end-session.sh --warm exited non-zero, loop stopping (fail-closed)
 [2026-07-12 20:26:53] stop_reason=lifecycle_step_killed | resume (713->714 cycle attempt 2) background task externally stopped at ~20:2x while a concurrent instance (commits 2ada32826 s713-labeled, heartbeat 436, pexp-714-01) is actively committing to the same tree; checkpointing per s676 precedent instead of racing the shared git index (project_concurrent_committer_main)
+[2026-07-13 18:52:52] stop_reason=end_session_failed | end-session.sh (final end) exited non-zero, teardown aborted (fail-closed)
