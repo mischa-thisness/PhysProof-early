@@ -95,6 +95,12 @@ def audit_sorry_docs(lean_dir):
         # (that loop mapped every duplicate to the FIRST occurrence).
         clean = strip_block_comments(content)
         clean_lines = clean.split('\n')
+        # Documentation lives IN comments (`-- HONEST_OPEN_GAP`, `-- STATUS:`,
+        # docstrings), which strip_comments_and_strings blanks — so context
+        # searches must run on the ORIGINAL lines (shape-preserving strip:
+        # indices align). Searching clean_lines made every sorry read as
+        # undocumented and zeroed the permanent-admission bucket (s722 catch).
+        orig_lines = content.split('\n')
 
         for i, line in enumerate(clean_lines):
             # Skip line comments
@@ -112,12 +118,12 @@ def audit_sorry_docs(lean_dir):
             stats['total_sorrys'] += 1
             line_num = i + 1  # shape-preserving strip: indices align
 
-            # Look for SORRY STATUS comment within 15 lines after sorry
-            # Use clean_lines (not original lines) to match the sorry's
-            # position in the stripped content
+            # Look for SORRY STATUS comment within 15 lines after sorry.
+            # Indices come from clean_lines; the TEXT comes from orig_lines
+            # (same shape) because the documentation IS comments.
             context_start = max(0, i - 2)
-            context_end = min(len(clean_lines), i + 16)
-            context = '\n'.join(clean_lines[context_start:context_end])
+            context_end = min(len(orig_lines), i + 16)
+            context = '\n'.join(orig_lines[context_start:context_end])
 
             # Permanent-admission exemption: HONEST_OPEN_GAP markers are
             # the project-policy idiom for paper-§8 sorrys (HonestGaps.lean
@@ -126,8 +132,8 @@ def audit_sorry_docs(lean_dir):
             # structured SORRY STATUS block. Count separately and skip the
             # field check.
             permanent_context_start = max(0, i - 20)
-            permanent_context_end = min(len(clean_lines), i + 20)
-            permanent_context = '\n'.join(clean_lines[permanent_context_start:permanent_context_end])
+            permanent_context_end = min(len(orig_lines), i + 20)
+            permanent_context = '\n'.join(orig_lines[permanent_context_start:permanent_context_end])
             if re.search(r'HONEST_OPEN_GAP', permanent_context):
                 stats['permanent_admission'] += 1
                 stats['documented'] += 1

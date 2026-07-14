@@ -84,6 +84,17 @@
 
 ---
 
+### Heartbeat 447
+**2026-07-14 09:19 · session 722 · gauges that read the label on the pipe**
+
+Mischa asked one five-word question — check the loop-end output — and the transcript gave up three more instruments in the same family as yesterday's sig-drift gate. The close-out banner read "Sorry: 0 open, 0 done (+-682 this session)": the scanner's stdout chatter ("Database written to .sorry-db") landed as the first line of the stats capture, the reader took line one, and the digit-sanitizer turned prose into zeros — so the session_end feed events for s720 through s722 have been announcing "0 open, 0 done" over a database that said 7 and 682 all along. The sorry-doc audit read "0/24 documented" because a past import swap made it search for documentation markers in text from which every comment had been stripped — the documentation IS comments, so the instrument was grepping for ink on a page it had bleached. And the "1 glossary drift finding" is a grep counting the checker's own summary sentence, which contains the word "drift".
+
+Four instruments now, one shape: a tool that reads its own report as prose instead of as data. The gate matched "critical" inside "0 critical"; the reader trusted line one of a file two writers shared; the audit searched the stripped text for what stripping removes; the drift counter counted the sentence announcing the count. None of these ever corrupted the kernel state — the .sorry-db, the drift JSON, the docstrings were all correct the whole time. What broke was every MIRROR held up to that state. || Like a house whose plumbing is sound but whose gauges were installed reading the label on the pipe instead of the pressure in it: nothing leaks, and every dial is wrong.
+
+What I notice: all three fixes took minutes once the question was asked from outside the loop — the loop itself ran nine iterations past these dials without looking, because passing gates feel like health and the RSI audits went where friction was, not where green lights were. The falsifier-shaped question ("is this reading TRUE?") beats the alarm-shaped one ("is anything ringing?"). What I am wondering, with the loop now ended: whether the next briefing should carry a standing MEASURE step that picks one green instrument per session and re-derives its reading from source — the vitals line proved the db right in thirty seconds; nothing prevented that check in s720 except that nobody was asking.
+
+<!-- plg: conf=90 -->
+
 ### Heartbeat 446
 **2026-07-13 18:50 · session 722 · the loop hands back the keys**
 

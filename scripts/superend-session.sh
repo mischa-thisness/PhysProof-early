@@ -212,7 +212,9 @@ echo "-> Phase A: Full integrity (21 dimensions)..."
 
 # 1. Sorry scan
 (
-    bash scripts/sorry-scan.sh 2>"$TMPDIR_END/sorry-scan-errors" || true
+    # Scan stdout must not precede the stats line in the subshell's stdout
+    # capture (first-line reader downstream) — s722 catch, see end-session.sh.
+    bash scripts/sorry-scan.sh >"$TMPDIR_END/sorry-scan-errors" 2>&1 || true
     python3 -c "
 import json
 with open('.sorry-db') as f:
@@ -347,7 +349,7 @@ wait $PID_LINT        || true
 echo "  Wave 2 complete (4 checks)"
 
 # ── Read Phase A results ──
-IFS='|' read -r TOTAL DONE READY < "$TMPDIR_END/sorry-stats" || { TOTAL=0; DONE=0; READY=0; }
+IFS='|' read -r TOTAL DONE READY <<< "$(tail -n 1 "$TMPDIR_END/sorry-stats" 2>/dev/null)" || { TOTAL=0; DONE=0; READY=0; }
 TOTAL="${TOTAL//[!0-9]/}"; TOTAL="${TOTAL:-0}"
 DONE="${DONE//[!0-9]/}"; DONE="${DONE:-0}"
 READY="${READY//[!0-9]/}"; READY="${READY:-0}"

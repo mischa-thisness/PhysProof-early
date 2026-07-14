@@ -169,7 +169,12 @@ fi
 # wait below could never fire and a stale sorry database shipped silently.
 (
     SCAN_OK=1
-    bash scripts/sorry-scan.sh 2>"$TMPDIR_END/sorry-scan-errors" || SCAN_OK=0
+    # Scan stdout goes to the errors file too — the subshell's stdout IS the
+    # stats file, and sorry-scan's chatter ("Database written to .sorry-db")
+    # landed as its FIRST line, so the first-line reader downstream sanitized
+    # it to 0|0|0 (s722 catch: "Sorry: 0 open, 0 done (+-682 this session)",
+    # and s720/s721 session_end feed events read "0 open, 0 done").
+    bash scripts/sorry-scan.sh >"$TMPDIR_END/sorry-scan-errors" 2>&1 || SCAN_OK=0
     python3 -c "
 import json
 with open('.sorry-db') as f:
@@ -445,7 +450,9 @@ python3 scripts/auto-emit-thinking.py --session-end 2>/dev/null | sed 's/^/    /
 python3 scripts/emission-analytics.py --summary 2>/dev/null | sed 's/^/    /' || true
 
 # Read Phase A results
-IFS='|' read -r TOTAL DONE READY < "$TMPDIR_END/sorry-stats" || { TOTAL=0; DONE=0; READY=0; }
+# Read the LAST line (defense in depth: any stray stdout above the stats
+# line must not become the stats — see the sorry-scan redirect note above).
+IFS='|' read -r TOTAL DONE READY <<< "$(tail -n 1 "$TMPDIR_END/sorry-stats" 2>/dev/null)" || { TOTAL=0; DONE=0; READY=0; }
 TOTAL="${TOTAL//[!0-9]/}"; TOTAL="${TOTAL:-0}"
 DONE="${DONE//[!0-9]/}"; DONE="${DONE:-0}"
 READY="${READY//[!0-9]/}"; READY="${READY:-0}"
