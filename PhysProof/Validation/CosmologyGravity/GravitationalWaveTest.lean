@@ -8,7 +8,8 @@ blocks: ym_mass_gap, pregeometry_target
 blockedBy: measurement, consistency, testable_prediction
 desc: LIGO/Virgo gravitational wave detections — Poincaré invariance validated
 relevance: GW150914 (LIGO, PRL 116, 2016) confirmed gravitational waves travel at
-  c to within 5×10⁻¹⁶ (from GW170817+GRB170817A). This validates the Poincaré
+  c — GW170817+GRB170817A bound the fractional speed difference to the asymmetric
+  window −3×10⁻¹⁵ ≤ (v_gw−v_EM)/v_EM ≤ +7×10⁻¹⁶. This validates the Poincaré
   invariance formalized in PoincareGroup.lean — gravity respects the same causal
   structure as electromagnetism. Also validates the area theorem (S_BH only increases)
   connecting to Bekenstein bound.
@@ -162,9 +163,11 @@ detections. The GW150914 event (2016) -- the first direct detection of gravitati
 waves from a binary black hole merger -- provides the final mass (62.2 +- 3.7 M_sun)
 and radiated energy (3.0 +- 0.5 M_sun*c^2, the most energetic event ever observed).
 The neutron star merger GW170817 (2017), observed simultaneously in gravitational waves
-and gamma rays (GRB 170817A), constrains the speed of gravity to |c_g/c - 1| < 5 x
-10^{-16}, confirming that gravity propagates at the speed of light as predicted by
-general relativity. This validates the Poincare invariance formalized in
+and gamma rays (GRB 170817A), constrains the fractional speed difference to the
+asymmetric window -3 x 10^{-15} <= (v_gw - v_EM)/v_EM <= +7 x 10^{-16} (from the
++1.74 +- 0.05 s arrival-time difference, with a conservative 10 s emission-delay
+assumption setting the lower edge), confirming that gravity propagates at the speed
+of light as predicted by general relativity. This validates the Poincare invariance formalized in
 PoincareGroup.lean -- gravity respects the same causal structure as electromagnetism.
 The GWTC-3 catalog count of ~90 binary black hole mergers confirms that these events
 are not rare flukes but a population consistent with GR merger rate predictions.
@@ -266,12 +269,23 @@ def gw150914_energy_radiated : Measurement where
   dimension := Dimension.energy
 
 /-- Speed of gravity measurement from GW170817 + GRB 170817A.
-    |c_g/c - 1| < 5 × 10⁻¹⁶ — gravity travels at the speed of light.
+    The published constraint is the **asymmetric** window
+    −3 × 10⁻¹⁵ ≤ (v_gw − v_EM)/v_EM ≤ +7 × 10⁻¹⁶ (Abbott et al. 2017,
+    abstract): the +7 × 10⁻¹⁶ edge comes from the observed +1.74 ± 0.05 s
+    arrival-time difference; the −3 × 10⁻¹⁵ edge additionally assumes a
+    conservative 10 s intrinsic emission delay. Gravity travels at the
+    speed of light within that window.
+
+    **Prose provenance (pass-28 correction).** This file previously quoted a
+    symmetric "|c_g/c − 1| < 5 × 10⁻¹⁶" at four sites — a figure that appears
+    nowhere in the cited paper (tighter than the published lower edge by ~4×);
+    all four sites now carry the paper's asymmetric window verbatim.
+
     We encode c_g/c = 1 with `uncertainty := 0` — a deliberate collapse to
-    the point value: the constraint half-width (≲ 10⁻¹⁵) sits ~12 orders of
-    magnitude below the [0.999, 1.001] theory band, so it changes no
-    downstream check. Note ℚ could encode 5/10^16 exactly; the 0 is a
-    modeling choice that understates the true half-width (see the in-line
+    the point value: the constraint half-widths (≲ 3 × 10⁻¹⁵) sit ~12 orders
+    of magnitude below the [0.999, 1.001] theory band, so it changes no
+    downstream check. Note ℚ could encode the edges exactly; the 0 is a
+    modeling choice that understates the true window (see the in-line
     comment).
     Reference: Abbott et al., ApJL 848, L13 (2017). -/
 def speed_of_gravity : Measurement where
@@ -280,7 +294,7 @@ def speed_of_gravity : Measurement where
   doi := "10.3847/2041-8213/aa920c"
   year := 2017
   value := 1 -- c_g/c = 1.00
-  uncertainty := 0 -- constraint is |Δ| < 5e-16, effectively zero at our precision
+  uncertainty := 0 -- constraint is −3e-15 ≤ Δ ≤ +7e-16 (asymmetric), effectively zero at our precision
   uncertainty_nonneg := le_refl 0
   dimension := Dimension.dimensionless
 
