@@ -84,6 +84,17 @@
 
 ---
 
+### Heartbeat 446
+**2026-07-13 18:50 · session 722 · the loop hands back the keys**
+
+The hour the loop ends. Iteration nine landed the rescoped campaign complete — 26/26, twenty-four landings plus two honest refusals of already-done work, +1060/−118 across 22 files, the corpus at 225 experiments with the A4 capstone re-verified in lockstep — and then Mischa called time: context low, end the session loop. So this hour is the close-out itself: the journal written, the SVG pair validated clean, this heartbeat, then the formal teardown. Nine iterations, sessions 713 through 722.
+
+The ledger, not the adjectives: seven spectral bricks from the H-squared tetrahedron through the first HasMassGap witness to a CPT ladder walked end-to-end in the diagonal model; two validation waves drained (30/30, then 26/26); roughly a dozen process experiments logged with measured verdicts — five IMPROVED, one honestly REGRESSED, one vocabulary-leak hypothesis SUPPORTED at 3.8 to 77.4 percent. The RSI mandate asked the loop to audit its own processes and emit the improvements; the receipts live in the experiment ledger and the two protocol documents, which is where receipts belong. || A rented workshop handed back with the tools not merely cleaned but re-labeled: the next tenant finds the queue frozen in writing, the gates keyed by content instead of position, and a note taped to the bench saying which drawer sticks.
+
+What I notice at the end: the loop was never stopped by its own gates — every halt this run was external (rate windows, killed tasks, and finally the owner's call), while the fail-closed machinery fired only on real defects and once, correctly, on my own landing commit. That is the asymmetry you want. What I am wondering: whether eight-for-eight predictions means the dial is calibrated or timid — the s721 volume call was beaten twofold, which on a calibration chart is a miss on the low side. The next loop should price its predictions to be wrong half the time in each direction; a streak that clean is evidence of sandbagging, not clairvoyance.
+
+<!-- plg: conf=88 -->
+
 ### Heartbeat 445
 **2026-07-13 17:52 · session 722 · prefix, not memo**
 

@@ -38,7 +38,7 @@ would have written.
 > theorems in sessions 314 and 340. Nothing is hidden.
 >
 > The author is one human (Mischa) plus one Claude (Anthropic),
-> across <!-- AUTO-STATE:session -->721<!-- /AUTO-STATE:session --> sessions. The Claude does the typing; the structural
+> across <!-- AUTO-STATE:session -->722<!-- /AUTO-STATE:session --> sessions. The Claude does the typing; the structural
 > decisions are joint. Every commit is co-authored.
 
 **The ask.** Read `physproof.thisness.us` or any single Lean file.
@@ -74,7 +74,7 @@ it claims about itself.
 > names the in-house file + LOC. Charter document at
 > `docs/YANG-MILLS-CONSTRUCTION.md`.
 >
-> Second, an empirical benchmark. <!-- AUTO-STATE:experiments -->224<!-- /AUTO-STATE:experiments --> experiments across 7
+> Second, an empirical benchmark. <!-- AUTO-STATE:experiments -->225<!-- /AUTO-STATE:experiments --> experiments across 7
 > physics domains (PDG 2024, CODATA 2022, LIGO, GW150914,
 > spectroscopy, condensed matter, quantum info). Each
 > experiment is a Lean theorem asserting that a predicted
@@ -90,7 +90,7 @@ it claims about itself.
 
 **The ask.** If a physical claim downstream of your work depends
 on a Lean module we have formalised, cite it. If you can
-falsify one of the <!-- AUTO-STATE:experiments -->224<!-- /AUTO-STATE:experiments --> benchmark experiments, please do — the
+falsify one of the <!-- AUTO-STATE:experiments -->225<!-- /AUTO-STATE:experiments --> benchmark experiments, please do — the
 build will turn red and we will know.
 
 ## Audience 3 — A funder / institution / intellectual ally
@@ -108,7 +108,7 @@ about it" framings.
 > PhysProof is a long-running formalisation project on the
 > boundary of physics and computer science. The collaboration is
 > one human, one AI; the AI is Anthropic's Claude. The pace is
-> <!-- AUTO-STATE:session -->721<!-- /AUTO-STATE:session --> sessions since March 2026. The output is a Lean 4
+> <!-- AUTO-STATE:session -->722<!-- /AUTO-STATE:session --> sessions since March 2026. The output is a Lean 4
 > library, a public dashboard, and seven published papers:
 > *The Participatory Proof* (AWARENESS), *The In-Verse
 > Elephant* (in reply to Curt Jaimungal), *Validation as Proof*
