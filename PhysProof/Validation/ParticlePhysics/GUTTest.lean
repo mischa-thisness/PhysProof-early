@@ -29,7 +29,7 @@ links:
   year: 2020
   lab: "Super-Kamiokande"
 - name: weak_mixing_angle_pdg
-  display_name: "Weak mixing angle sin^2 theta_W(M_Z) (PDG 2024)"
+  display_name: "Weak mixing angle sin^2 theta_W(M_Z) (PDG 2020)"
   lean_def: weak_mixing_angle_pdg
   value: 0.23121
   uncertainty: 0.00004
@@ -37,9 +37,9 @@ links:
   theory_bound: "[0.22, 0.24]"
   theory_bound_name: "SM electroweak fit"
   pass: true
-  reference: "PDG 2024 MS-bar scheme"
-  doi: "10.1093/ptep/ptac097"
-  year: 2024
+  reference: "PDG 2020 MS-bar scheme"
+  doi: "10.1093/ptep/ptaa104"
+  year: 2020
   lab: "PDG"
 -/
 
@@ -66,7 +66,7 @@ breaks: It paints the Super-K bound as direct observation of survival when it is
 ## Main definitions
 
 - `proton_lifetime_limit` : τ(p → e⁺π⁰) > 2.4 × 10³⁴ years (Super-K 2020)
-- `weak_mixing_angle_pdg` : sin²θ_W(M_Z) = 0.23121 ± 0.00004 (PDG 2024)
+- `weak_mixing_angle_pdg` : sin²θ_W(M_Z) = 0.23121 ± 0.00004 (PDG 2020)
 
 ## Physics context
 
@@ -78,7 +78,7 @@ formalizes both the experimental bound and the falsification of minimal SU(5).
 ## References
 
 - Super-K: Takenaka et al., Phys. Rev. D 102, 112011 (2020)
-- PDG 2024: Workman et al., PTEP 2022, 083C01
+- PDG 2020: Zyla et al., PTEP 2020, 083C01
 -/
 
 /- NARRATIVE
@@ -87,7 +87,7 @@ constraints: the Super-Kamiokande proton lifetime bound and the precision weak m
 angle. The proton lifetime limit tau(p -> e+ pi0) > 2.4 x 10^{34} years dramatically
 falsifies minimal SU(5) (Georgi-Glashow 1974), which predicted tau ~ 10^{31} years --
 one of the earliest and most clear-cut falsifications in particle physics. The weak
-mixing angle sin^2(theta_W) = 0.23121 +- 0.00004 at the Z pole (PDG 2024) constrains
+mixing angle sin^2(theta_W) = 0.23121 +- 0.00004 at the Z pole (PDG 2020) constrains
 the electroweak unification pattern and is consistent with SUSY SU(5) and SO(10) models
 that survived the proton decay exclusion. The file proves the minimal SU(5) falsification
 algebraically and provides TestablePrediction instances with kernel-checked consistency
@@ -109,11 +109,11 @@ PAPER: Georgi & Glashow, "Unity of All Elementary-Particle Forces", Phys. Rev. L
   cited_by: 4700
   "Minimal SU(5) GUT: predicted tau_p ~ 10^{31} years, falsified by experiment"
 
-PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
+PAPER: PDG 2020, Zyla et al., "Review of Particle Physics", PTEP 2020, 083C01
   url: https://pdg.lbl.gov/
-  doi: 10.1093/ptep/ptac097
+  doi: 10.1093/ptep/ptaa104
   cited_by: 8000
-  "Weak mixing angle sin^2(theta_W) = 0.23121 +- 0.00004 in MS-bar scheme"
+  "Weak mixing angle sin^2(theta_W) = 0.23121 +- 0.00004 in MS-bar scheme (global fit)"
 -/
 
 import PhysProof.Validation.TestablePrediction
@@ -149,12 +149,25 @@ def proton_lifetime_limit : Measurement where
   dimension := Dimension.time_
 
 /-- Weak mixing angle (sin²θ_W) at the Z mass.
-    Reference: PDG 2024. -/
+    Reference: PDG 2020, Zyla et al., PTEP 2020, 083C01 (MS-bar global fit).
+
+    **Edition provenance (pass-28 correction).** The literals 0.23121 ± 0.00004
+    are the PDG **2020** global-fit ŝ_Z² — verified against the primary
+    rpp2020-rev-standard-model.pdf ("the value 0.23121 ± 0.00004 from the
+    global fit to all data"). This def was previously labeled "PDG 2024" with
+    the PDG-2022 DOI (10.1093/ptep/ptac097): the value matches NEITHER of
+    those editions (PDG 2022 Workman gives 0.23122(4); PDG 2024 Navas gives
+    0.23129(4) — the latter lives in `FundamentalConstantsTest.sin2_theta_w`).
+    Label, source, DOI, and year are harmonized to the edition the number
+    actually comes from; the kernel-consumed value/uncertainty are untouched
+    (consumers: `weakMixingAngleTest_consistent`,
+    `weak_mixing_angle_matches_derived`, and WBosonTest's scheme-gap bracket
+    over MS-bar 0.23121 vs on-shell 1−(m_W/m_Z)²). -/
 def weak_mixing_angle_pdg : Measurement where
   experimentName := "Weak mixing angle sin^2 theta_W(M_Z)"
-  source := "PDG 2024 MS-bar scheme"
-  doi := "10.1093/ptep/ptac097"
-  year := 2024
+  source := "PDG 2020 MS-bar scheme"
+  doi := "10.1093/ptep/ptaa104"
+  year := 2020
   value := 23121 / 100000 -- 0.23121
   uncertainty := 4 / 100000 -- 0.00004
   uncertainty_nonneg := by norm_num
