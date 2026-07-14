@@ -387,11 +387,30 @@ else
     echo "  Vacuous: $AFTER_VACUOUS (unchanged)"
 fi
 
-# Signature drift
-if echo "$SIG_DRIFT_OUT" | grep -qi "CRITICAL\|true_injection\|trivial_injection"; then
-    echo "  !! SIGNATURE DRIFT DETECTED:"
-    echo "$SIG_DRIFT_OUT" | grep -iE "CRITICAL|true_injection|trivial_injection|condition_removed" | head -5 | sed 's/^/     /'
+# Signature drift — decide from the persisted findings, not the summary text
+# (the summary prints "(0 critical, 0 high)" whenever ANY drift exists; the
+# old text grep for "critical" fired on all-medium benign drift — s722).
+SIG_CRIT_COUNT=0
+if echo "$SIG_DRIFT_OUT" | grep -q "drifted"; then
+    SIG_CRIT_COUNT=$(python3 -c "
+import json
+try:
+    fs = json.load(open('.signature-drift.json')).get('findings', [])
+    print(sum(1 for f in fs
+              if f.get('severity') == 'critical'
+              or f.get('pattern') in ('true_injection', 'trivial_injection')
+              or f.get('type') in ('true_injection', 'trivial_injection')))
+except Exception:
+    print(-1)
+" 2>/dev/null || echo "-1")
+fi
+if [ "$SIG_CRIT_COUNT" != "0" ]; then
+    echo "  !! SIGNATURE DRIFT DETECTED ($SIG_CRIT_COUNT critical/injection finding(s); -1 = report unreadable):"
+    echo "$SIG_DRIFT_OUT" | head -1 | sed 's/^/     /'
+    grep -o '"description": "[^"]*"' .signature-drift.json 2>/dev/null | head -5 | sed 's/^/     /' || true
     INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
+elif echo "$SIG_DRIFT_OUT" | grep -q "drifted"; then
+    echo "  Signatures: $(echo "$SIG_DRIFT_OUT" | head -1)  [no critical/injection findings]"
 else
     echo "  Signatures: stable"
 fi

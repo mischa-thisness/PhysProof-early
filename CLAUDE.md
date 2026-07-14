@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-13T17:25:30-06:00 -->
+<!-- Last updated: 2026-07-13T18:52:22-06:00 -->
 
 ## Current Project State
 
@@ -349,15 +349,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       721 sessions
+       722 sessions
 
 ### Next Priority
-1. **The 19 rescoped M-tier items** (corrections specified in the queue)
-   — next campaign tranche.
-2. **The 98 unpriced items** need the verify-cache keying investigation
-   first (named tooling defect, s712 carry-forward — distinct from
-   today's bound-keying fix).
-3. **The spectral arc's continuation** (general spectral theorem) waits
-   as the alternation's other pole.
-4. **Prediction (calibration hook):** the 19 rescoped land ≥12 in one
-   dedicated session; ≥2 will have gone stale from concurrent landings.
+1. **The 98-unpriced verify tranche** under protocol R1–R5 (a dedicated
+   fleet session; log the wave-1 cache-hit-rate pexp its README
+   promises).
+2. **The two banked side findings** (GUTTest PDG label; GW 5×10⁻¹⁶
+   prose) — small, specified, author-fleet-shaped.
+3. **The spectral arc's general case** — the alternation's other pole.
+4. **Prediction (calibration hook):** the two side findings land in
+   ≤half a session whenever picked up; the 98-item tranche prices ≥60
+   of 98 in its first windowed run IF R1–R5 are followed.

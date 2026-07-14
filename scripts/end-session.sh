@@ -581,10 +581,31 @@ else
     echo "  Vacuous: $AFTER_VACUOUS (unchanged)"
 fi
 
-# Signature drift — CRITICAL / true-injection drift is truth-critical
-if echo "$SIG_DRIFT_OUT" | grep -qi "CRITICAL\|true_injection\|trivial_injection"; then
-    echo "  !! SIGNATURE DRIFT DETECTED:"
-    echo "$SIG_DRIFT_OUT" | grep -iE "CRITICAL|true_injection|trivial_injection|condition_removed" | head -5 | sed 's/^/     /'
+# Signature drift — CRITICAL / true-injection drift is truth-critical.
+# Decide from the persisted findings (.signature-drift.json, written by this
+# run BEFORE the snapshot refresh), NOT by grepping the summary text: the
+# summary prints "(0 critical, 0 high)" counts whenever ANY drift exists, so
+# a case-insensitive text grep for "critical" blocked Phase D on all-medium
+# benign drift (first fired s722 on a documented honest rename). Fail-closed:
+# summary reports drift but the findings file is unreadable → -1 → blocked.
+SIG_CRIT_COUNT=0
+if echo "$SIG_DRIFT_OUT" | grep -q "drifted"; then
+    SIG_CRIT_COUNT=$(python3 -c "
+import json
+try:
+    fs = json.load(open('.signature-drift.json')).get('findings', [])
+    print(sum(1 for f in fs
+              if f.get('severity') == 'critical'
+              or f.get('pattern') in ('true_injection', 'trivial_injection')
+              or f.get('type') in ('true_injection', 'trivial_injection')))
+except Exception:
+    print(-1)
+" 2>/dev/null || echo "-1")
+fi
+if [ "$SIG_CRIT_COUNT" != "0" ]; then
+    echo "  !! SIGNATURE DRIFT DETECTED ($SIG_CRIT_COUNT critical/injection finding(s); -1 = report unreadable):"
+    echo "$SIG_DRIFT_OUT" | head -1 | sed 's/^/     /'
+    grep -o '"description": "[^"]*"' .signature-drift.json 2>/dev/null | head -5 | sed 's/^/     /' || true
     INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
     INTEGRITY_CRITICAL=$((INTEGRITY_CRITICAL + 1))
 elif echo "$SIG_DRIFT_OUT" | grep -qi "drift\|changed\|weakened"; then

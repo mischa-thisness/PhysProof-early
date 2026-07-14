@@ -1,7 +1,32 @@
 {
-  "generated": "2026-07-13T14:09:56.377071",
-  "previous_snapshot": "2026-07-12T20:42:37.874040",
-  "total_findings": 0,
-  "by_severity": {},
-  "findings": []
+  "generated": "2026-07-13T18:51:40.580553",
+  "previous_snapshot": "2026-07-13T14:09:56.377349",
+  "total_findings": 2,
+  "by_severity": {
+    "medium": 2
+  },
+  "findings": [
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration kerr_shadow_diameter_coefficient was removed",
+      "name": "kerr_shadow_diameter_coefficient",
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+      "line": 258,
+      "old_sig": "def kerr_shadow_diameter_coefficient : Measurement where experimentName",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration kerr_shadow_diameter_coefficient_value was removed",
+      "name": "kerr_shadow_diameter_coefficient_value",
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+      "line": 281,
+      "old_sig": "theorem kerr_shadow_diameter_coefficient_value : (kerr_shadow_diameter_coefficient.value : \u211d) = 5196 / 1000",
+      "new_sig": "(removed)"
+    }
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-13T23:25:24.114846+00:00",
+  "generated": "2026-07-14T00:52:15.078546+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -617,7 +617,7 @@
     {
       "name": "bakryEmeryCurvature_SUN_pos",
       "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
-      "line": 307,
+      "line": 346,
       "unused": [
         "hN"
       ],
@@ -1112,7 +1112,7 @@
     {
       "name": "mm_ratio_brackets_dim4",
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 367,
+      "line": 375,
       "unused": [
         "hhigh"
       ],
@@ -1123,13 +1123,35 @@
     {
       "name": "mm_ratio_falsifier",
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
-      "line": 353,
+      "line": 361,
       "unused": [
         "h_below_ceiling"
       ],
       "total_hypotheses": 5,
       "confidence": "low",
       "proof_preview": "by   rw [h_eq] at h_above   linarith"
+    },
+    {
+      "name": "mm_window_excludes_dim2",
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+      "line": 684,
+      "unused": [
+        "hhigh"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "proof_preview": "by   intro h   rw [mmRatio_two] at h   push_cast at h   linarith"
+    },
+    {
+      "name": "mm_window_excludes_neighbor_integer_dims",
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+      "line": 665,
+      "unused": [
+        "hhigh"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "proof_preview": "by   refine \u27e8?_, ?_, ?_\u27e9   \u00b7 intro h     rw [mmRatio_three] at h     push_cast at h     linarith   \u00b7 intro h     rw [mmRatio_five] at h     push_cast at h     l"
     },
     {
       "name": "multivariate_UAT_relu_mlp_certified",
@@ -1485,10 +1507,10 @@
     }
   ],
   "stats": {
-    "total_findings": 131,
+    "total_findings": 133,
     "findings_with_3plus": 8,
     "high_confidence": 20,
-    "low_confidence": 111,
+    "low_confidence": 113,
     "high_confidence_3plus": 3
   }
 }

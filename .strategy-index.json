@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-13T17:24:52.467342",
+  "generated": "2026-07-13T18:51:43.115551",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -26321,6 +26321,42 @@
       "sorry_refs": [
         "signature-keying"
       ]
+    },
+    {
+      "description": "**Worked: delegation at scale, 3 for 3.** 26 items, 25 commits,",
+      "session": 722,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the fixed gate fired correctly, twice.** The bound-widening",
+      "session": 722,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't (agent, then did): `tail` masked a lake-build failure** \u2014 one",
+      "session": 722,
+      "heading": "What worked",
+      "sorry_refs": [
+        "tail"
+      ]
+    },
+    {
+      "description": "**`consumer-lockstep`**: when a Measurement literal moves, grep for",
+      "session": 722,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "consumer-lockstep"
+      ]
+    },
+    {
+      "description": "**`harmonize-to-the-kernel-copy`**: when N copies of a band disagree,",
+      "session": 722,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "harmonize-to-the-kernel-copy"
+      ]
     }
   ],
   "successful_strategies": [
@@ -30109,81 +30145,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "nelson_kosterlitz_jump_constant_derived",
-      "description": "the author-audit fleet caught a REAL defect in the s710 NK lock: the He-4 atom mass literal 6.6464731e-27 reconstructs EXACTLY as 4.0026u x the obsolete CODATA-2010 atomic mass constant \u2014 true AME2020 value is 6.6464791e-27. Cruel irony: the lock's advertised content IS mass provenance (atom vs nucl"
-    },
-    {
-      "type": "strategy",
-      "context": "cpt_preserves_mass_gap_of_pvm_commutes",
-      "description": "Landing the Stone-bridge REDUCTION as its own conditional lemma: hypothesis = Theta commutes with every E(S) on D (the bridge's future output), conclusion = window fixity of Theta v \u2014 conjunct 3 becomes hcomm specialized at S=[Delta,Delta+eps] + one rewrite along hv_spec. The original sorry stays; i"
-    },
-    {
-      "type": "discovery",
-      "context": "mathlib_debt",
-      "description": "s711 registry fix: 20 axioms (16 freeScalarField W-axiom lifts + permanent-Laplace + 2 fermion dual-lift props + Baez-Huerta) carried '**Mathlib debt axiom**' docstrings since s235/s239 but were never entered in mathlibDebtItems, so the stratification scanner defaulted all 20 to L4-unclassified \u2014 th"
-    },
-    {
-      "type": "discovery",
-      "context": "mathlib_debt",
-      "description": "s711 registry fix: 20 axioms (16 freeScalarField W-axiom lifts + permanent-Laplace + 2 fermion dual-lift props + Baez-Huerta) carried '**Mathlib debt axiom**' docstrings since s235/s239 but were never entered in mathlibDebtItems, so the stratification scanner defaulted all 20 to L4-unclassified || L"
-    },
-    {
-      "type": "discovery",
-      "context": "pass27_wave2",
-      "description": "verify wave 2 returned: union now 30 confirmed + 22 rescoped + 9 refuted. The best part: SIX of the nine 'refutations' are the verifiers catching that s711's own batch-1 landings made their candidates STALE \u2014 the not-already-landed check independently re-derived my arithmetic and matched my committe"
-    },
-    {
-      "type": "discovery",
-      "context": "briefing-audit",
-      "description": "The s711 briefing audit's sharpest class: instruments that were never wrong, just never CONNECTED \u2014 the QW-10 warning banner whose grep matched none of the self-audit's 21 bullet formats (never fired since s469), the section-drift promise that was dead code since s267, the plays section reading JSON"
-    },
-    {
-      "type": "discovery",
-      "context": "riemann_hypothesis",
-      "description": "Mathlib pin already has isDiscrete_riemannZetaZeros (ZetaZeros.lean, 2026) \u2014 discrete + hereditarily-Lindelof gives countable zeta zeros for free, so the diagonal Berry-Keating witness needs zero new number theory, only the s596 diagOpMax arc"
-    },
-    {
-      "type": "discovery",
-      "context": "riemann_hypothesis",
-      "description": "Mathlib pin already has isDiscrete_riemannZetaZeros (ZetaZeros.lean, 2026) \u2014 discrete + hereditarily-Lindelof gives countable zeta zeros for free, so the diagonal Berry-Keating witness needs zero new number theory, only the s596 diagOpMax arc || Like finding the phone book already alphabetized: the "
-    },
-    {
-      "type": "strategy",
-      "context": "WickRotation",
-      "description": "Brick 1 route chosen: no proj=\u222b1_S dE lemma exists (would need the indicatorBdd axiom machinery), so the gapped decay bound goes DIRECTLY through stepApprox \u2014 per-cell bound exp(-\u03c4(\u0394-2^-n)) on gap-restricted dyadic cells, Pythagoras-Bessel sum, then n\u2192\u221e. Reuses s635-s644 PVM stack verbatim."
-    },
-    {
-      "type": "discovery",
-      "context": "CechSetCohomology",
-      "description": "The H1 witness shrank: a 4-cycle nerve was my first plan, but 3 down-sets pairwise overlapping with empty triple intersection (a,b,c over leaves p,q,r) already give a hollow-triangle nerve \u2014 minimal loop, no 2-simplex, so the genuine-to-specified swap on one edge is a cocycle no 0-cochain untwists."
-    },
-    {
-      "type": "discovery",
-      "context": "CechSetCohomology",
-      "description": "H0/H1/H2 promoted: the three SheafOfSorries axiom-schemas are now definitional Props over an in-house set-level Cech module; H0 companion proved for every DAG (choice-based gluing), H1 companion proved nondegenerately (hollow-triangle cocycle), H2 left as one honest sorry || Three surveyors' distric"
-    },
-    {
-      "type": "discovery",
-      "context": "WickRotation",
-      "description": "Brick 1 LANDED sorry-free on second build: schwingerTwoPoint = \u27e8v,e^{-\u03c4P\u2080}v\u27e9 via integralBounded + gapped decay \u2016S\u2082(\u03c4)\u2016 \u2264 e^{-\u0394\u03c4}\u2016v\u2016\u00b2. #print axioms: per-level dyadic estimate + Bessel lemmas fully axiom-clean; only the n\u2192\u221e limit inherits weighted_stepFun_L2_convergence from the measurable calculus."
-    },
-    {
-      "type": "discovery",
-      "context": "detect-degenerate-witness",
-      "description": "Registry-binding window had to shrink to decl-15..+35: in a small fixture (and dense live files) a NEIGHBOURING decl's DO-NOT-CLOSE comment would vouch for an unbound entry \u2014 sized the window from the 4 live sites' real marker offsets (-14..+27)."
-    },
-    {
-      "type": "discovery",
-      "context": "detect-degenerate-witness",
-      "description": "Registry-binding window had to shrink to decl-15..+35: in a small fixture (and dense live files) a NEIGHBOURING decl's DO-NOT-CLOSE comment would vouch for an unbound entry \u2014 sized the window from the 4 live sites' real marker offsets (-14..+27). || Like checking name tags at a party: if you glance "
-    },
-    {
-      "type": "discovery",
-      "context": "detect-degenerate-witness",
-      "description": "Live calibration of the new degenerate-witness scanner: 8 mode-b findings on 4539 done theorems, ALL disclosed-in-prose weak witnesses, 0 hidden fraud. Sharpest one: yang_mills_continuum_limit_unconditional (ContinuumLimit.lean:322) is CLOSED with the exact constant-witness shape (gap(a)=1) that Lat"
-    },
-    {
       "type": "strategy",
       "context": "session_713",
       "description": "session 713: briefing ingested; specific strategy events to follow as work begins"
@@ -30277,6 +30238,11 @@
       "type": "strategy",
       "context": "session_721",
       "description": "session 721: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_722",
+      "description": "session 722: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -35490,10 +35456,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3594,
+    "journal_insights": 3599,
     "successful_attempts": 320,
     "failed_attempts": 220,
-    "activity_events": 34,
+    "activity_events": 20,
     "effectiveness_scored": 340
   },
   "by_module": {
