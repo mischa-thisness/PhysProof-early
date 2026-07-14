@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-13T19:04:28-06:00 -->
+<!-- Last updated: 2026-07-14T10:22:55-06:00 -->
 
 ## Current Project State
 
@@ -349,21 +349,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       722 sessions
+       723 sessions
 
 ### Next Priority
-1. **Pass-28 build session(s)** over the s723-priced queue: 50
-   CONFIRMED build-ready specs + 31 RESCOPED corrected specs
-   (`.work/s723/pass28-verify-verdicts-wave{1,2,3}.json`, summary
+1. **Pass-28 build session(s)** over the priced queue: the 50 `CONFIRMED`
+   build-ready specs + 31 `RESCOPED` corrected specs in
+   `.work/s723/pass28-verify-verdicts-wave{1,2,3}.json` (summary:
    `META/validation-recon-pass28-verdicts-2026-07-14.md`), via the
-   delegated counterexample-or-close pattern; fold in the 4 M-tier
-   wave-2 leftovers (josephson pair, nagata, shannon_ratio) + the
-   aspect1982 subsumption check.
-2. **The PDG-mislabel sweep** the s723 fleet surfaced (HiggsTest +
-   QCDTest spillover; grep ParticlePhysics for "PDG 2024" paired with
-   ptac097/Workman) — spec banked in the pdg2024 RESCOPED verdict;
-   same class as the landed GUTTest→PDG-2020 fix.
-3. **The spectral arc's general case** — the alternation's other pole.
-4. **Prediction (calibration hook):** a single dedicated build session
-   lands ≥25 of the 50 CONFIRMED items; the PDG sweep lands in ≤half a
-   session.
+   delegated counterexample-or-close pattern. Fold in the 4 M-tier
+   wave-2 leftovers (josephson field-enclosures + instances, nagata
+   visibility, shannon_ratio) and the `aspect1982_disjoint_from_2015_trio` subsumption check.
+2. **The PDG-mislabel sweep** the fleet surfaced: HiggsTest (+ QCDTest
+- …(truncated — see latest journal)

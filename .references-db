@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-13T19:03:46.717946",
+  "generated": "2026-07-14T10:22:14.363367",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -15222,7 +15222,7 @@
           ]
         }
       ],
-      "narrative": "This file validates Poincare invariance for gravity using LIGO/Virgo gravitational wave\ndetections. The GW150914 event (2016) -- the first direct detection of gravitational\nwaves from a binary black hole merger -- provides the final mass (62.2 +- 3.7 M_sun)\nand radiated energy (3.0 +- 0.5 M_sun*c^2, the most energetic event ever observed).\nThe neutron star merger GW170817 (2017), observed simultaneously in gravitational waves\nand gamma rays (GRB 170817A), constrains the speed of gravity to |c_g/c - 1| < 5 x\n10^{-16}, confirming that gravity propagates at the speed of light as predicted by\ngeneral relativity. This validates the Poincare invariance formalized in\nPoincareGroup.lean -- gravity respects the same causal structure as electromagnetism.\nThe GWTC-3 catalog count of ~90 binary black hole mergers confirms that these events\nare not rare flukes but a population consistent with GR merger rate predictions.",
+      "narrative": "This file validates Poincare invariance for gravity using LIGO/Virgo gravitational wave\ndetections. The GW150914 event (2016) -- the first direct detection of gravitational\nwaves from a binary black hole merger -- provides the final mass (62.2 +- 3.7 M_sun)\nand radiated energy (3.0 +- 0.5 M_sun*c^2, the most energetic event ever observed).\nThe neutron star merger GW170817 (2017), observed simultaneously in gravitational waves\nand gamma rays (GRB 170817A), constrains the fractional speed difference to the\nasymmetric window -3 x 10^{-15} <= (v_gw - v_EM)/v_EM <= +7 x 10^{-16} (from the\n+1.74 +- 0.05 s arrival-time difference, with a conservative 10 s emission-delay\nassumption setting the lower edge), confirming that gravity propagates at the speed\nof light as predicted by general relativity. This validates the Poincare invariance formalized in\nPoincareGroup.lean -- gravity respects the same causal structure as electromagnetism.\nThe GWTC-3 catalog count of ~90 binary black hole mergers confirms that these events\nare not rare flukes but a population consistent with GR merger rate predictions.",
       "plain": {
         "text": "Picture weighing two lumps of clay \u2014 36 and 29 grams \u2014 pressing them together, then weighing the result at 62 grams: three grams went missing as a puff that drifted off. This file is a notarized **ledger** that records exactly those before-and-after weights from real black-hole collisions LIGO heard \u2014 two holes spiralling into one \u2014 then checks the books balance within the scale's stated error margin, that the missing weight is genuinely positive, and that the 'puff' (gravitational waves) raced off at exactly light speed. It is careful bookkeeping confirming the numbers hang together, not a derivation of why gravity works.",
         "confidence": 76,
@@ -16392,20 +16392,20 @@
         },
         {
           "type": "PAPER",
-          "citation": "PDG 2024, Workman et al., \"Review of Particle Physics\", PTEP 2022, 083C01",
+          "citation": "PDG 2020, Zyla et al., \"Review of Particle Physics\", PTEP 2020, 083C01",
           "url": "https://pdg.lbl.gov/",
-          "doi": "10.1093/ptep/ptac097",
+          "doi": "10.1093/ptep/ptaa104",
           "arxiv": null,
           "abstract": null,
           "cited_by": 8000,
           "open_access": null,
-          "description": "Weak mixing angle sin^2(theta_W) = 0.23121 +- 0.00004 in MS-bar scheme",
+          "description": "Weak mixing angle sin^2(theta_W) = 0.23121 +- 0.00004 in MS-bar scheme (global fit)",
           "urls": [
             "https://pdg.lbl.gov/"
           ]
         }
       ],
-      "narrative": "This file tests Grand Unified Theory predictions against the strongest experimental\nconstraints: the Super-Kamiokande proton lifetime bound and the precision weak mixing\nangle. The proton lifetime limit tau(p -> e+ pi0) > 2.4 x 10^{34} years dramatically\nfalsifies minimal SU(5) (Georgi-Glashow 1974), which predicted tau ~ 10^{31} years --\none of the earliest and most clear-cut falsifications in particle physics. The weak\nmixing angle sin^2(theta_W) = 0.23121 +- 0.00004 at the Z pole (PDG 2024) constrains\nthe electroweak unification pattern and is consistent with SUSY SU(5) and SO(10) models\nthat survived the proton decay exclusion. The file proves the minimal SU(5) falsification\nalgebraically and provides TestablePrediction instances with kernel-checked consistency\ntheorems for both the proton-stability window [1e34, inf) and the electroweak-fit window\n[0.22, 0.24], connecting to the GUT formalization in StandardModelGroup.lean and\nAnomalyCancellation.lean.",
+      "narrative": "This file tests Grand Unified Theory predictions against the strongest experimental\nconstraints: the Super-Kamiokande proton lifetime bound and the precision weak mixing\nangle. The proton lifetime limit tau(p -> e+ pi0) > 2.4 x 10^{34} years dramatically\nfalsifies minimal SU(5) (Georgi-Glashow 1974), which predicted tau ~ 10^{31} years --\none of the earliest and most clear-cut falsifications in particle physics. The weak\nmixing angle sin^2(theta_W) = 0.23121 +- 0.00004 at the Z pole (PDG 2020) constrains\nthe electroweak unification pattern and is consistent with SUSY SU(5) and SO(10) models\nthat survived the proton decay exclusion. The file proves the minimal SU(5) falsification\nalgebraically and provides TestablePrediction instances with kernel-checked consistency\ntheorems for both the proton-stability window [1e34, inf) and the electroweak-fit window\n[0.22, 0.24], connecting to the GUT formalization in StandardModelGroup.lean and\nAnomalyCancellation.lean.",
       "plain": {
         "text": "Imagine a watchmaker who guaranteed every clock would stop within a year, but you set thousands running and after a thousand years none has stopped \u2014 flat proof the guarantee was false. This file records that exact mismatch for the proton: an early grand-unified theory (**minimal SU(5)**) promised protons would crumble in roughly 10^31 years (the crossed-out mark on the left), while the giant Super-Kamiokande water tank has watched and seen none decay out past 2.4 x 10^34 years (the proton sailing past the green wall on the right), and the Lean math checks that those two numbers simply cannot both be true. It also files the measured 'weak mixing angle' inside the narrow band the surviving theories allow, like confirming a part's size falls within spec.",
         "confidence": 76,

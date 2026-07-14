@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-13T19:03:48.728154",
+  "generated": "2026-07-14T10:22:16.391375",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -37856,7 +37856,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 132] [success] GUT falsification",
-      "line": 171,
+      "line": 184,
       "missing_typeclasses": [],
       "name": "theorem su5_minimal_falsified",
       "reference": "",
@@ -51389,7 +51389,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
-      "body": "/- @experiment\n- name: proton_lifetime_limit\n  display_name: \"Proton lifetime p -> e+ pi0 (Super-K 2020)\"\n  lean_def: proton_lifetime_limit\n  value: 2.4e34\n  uncertainty: 0\n  unit: \"years\"\n  theory_bound: \"[1e34, inf)\"\n  theory_bound_name: \"GUT proton stability\"\n  pass: true\n  reference: \"Takenaka et al., Phys. Rev. D 102, 112011 (2020)\"\n  doi: \"10.1103/PhysRevD.102.112011\"\n  year: 2020\n  lab: \"Super-Kamiokande\"\n- name: weak_mixing_angle_pdg\n  display_name: \"Weak mixing angle sin^2 theta_W(M_Z) (PDG 2024)\"\n  lean_def: weak_mixing_angle_pdg\n  value: 0.23121\n  uncertainty: 0.00004\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.24]\"\n  theory_bound_name: \"SM electroweak fit\"\n  pass: true\n  reference: \"PDG 2024 MS-bar scheme\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"",
+      "body": "/- @experiment\n- name: proton_lifetime_limit\n  display_name: \"Proton lifetime p -> e+ pi0 (Super-K 2020)\"\n  lean_def: proton_lifetime_limit\n  value: 2.4e34\n  uncertainty: 0\n  unit: \"years\"\n  theory_bound: \"[1e34, inf)\"\n  theory_bound_name: \"GUT proton stability\"\n  pass: true\n  reference: \"Takenaka et al., Phys. Rev. D 102, 112011 (2020)\"\n  doi: \"10.1103/PhysRevD.102.112011\"\n  year: 2020\n  lab: \"Super-Kamiokande\"\n- name: weak_mixing_angle_pdg\n  display_name: \"Weak mixing angle sin^2 theta_W(M_Z) (PDG 2020)\"\n  lean_def: weak_mixing_angle_pdg\n  value: 0.23121\n  uncertainty: 0.00004\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.24]\"\n  theory_bound_name: \"SM electroweak fit\"\n  pass: true\n  reference: \"PDG 2020 MS-bar scheme\"\n  doi: \"10.1093/ptep/ptaa104\"\n  year: 2020\n  lab: \"PDG\"",
       "id": "gut_test",
       "label": "GUT & Symmetry Breaking Validation",
       "domain": "particle_physics",
