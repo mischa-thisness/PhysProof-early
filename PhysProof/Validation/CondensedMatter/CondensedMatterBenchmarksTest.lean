@@ -6,9 +6,9 @@ phase: 10
 difficulty: easy
 blocks:
 blockedBy: measurement, consistency, testable_prediction
-desc: Three condensed-matter benchmarks: the Josephson constant K_J and von Klitzing constant R_K (both exact by 2019 SI redefinition) and the BCS weak-coupling ratio 2Δ/k_B T_c for tin and aluminum, with a falsifier for strong-coupling superconductors.
+desc: Four condensed-matter benchmarks: the Josephson constant K_J and von Klitzing constant R_K (both exact by 2019 SI redefinition) and the BCS weak-coupling ratio 2Δ/k_B T_c for tin and aluminum, with a falsifier for strong-coupling superconductors.
 relevance: The 2019 redefinition of the SI base units fixed the elementary charge e, giving K_J ≡ 2e/h = 483597.8484 GHz/V and R_K ≡ h/e² = 25812.80745 Ω as exact by definition. These are the two most precise condensed-matter constants known: any theory predicting K_J ≠ 2e/h or R_K ≠ h/e² (at any precision) is falsified. In parallel, BCS weak-coupling theory (Bardeen-Cooper-Schrieffer 1957) predicts the universal ratio 2Δ/k_B T_c = 3.528, measured at 3.46 ± 0.1 for tin and 3.4 ± 0.1 for aluminum. High-T_c cuprates like La-Ba-Cu-O measure the ratio near 6, which is outside the weak-coupling band — the physical content of the falsifier theorem. Domain condensed_matter expands from 8 to 11 benchmarks.
-diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + one strong-coupling BCS falsifier + one Josephson-vs-strong-field disjointness theorem. All numeric facts are rational inequalities closed by norm_num. No new axioms, no sorrys. Explicit `domain: condensed_matter` YAML override for the extractor.
+diffRationale: Four Measurement structures + four TestablePrediction instances + four consistency theorems + one strong-coupling BCS falsifier + one Josephson-vs-strong-field disjointness theorem. All numeric facts are rational inequalities closed by norm_num. No new axioms, no sorrys. Explicit `domain: condensed_matter` YAML override for the extractor.
 ref: CODATA 2022; Bardeen-Cooper-Schrieffer Phys. Rev. 108, 1175 (1957); Kittel, Introduction to Solid State Physics (8th ed., 2005), Ch. 10; 2019 SI redefinition (BIPM)
 url: https://physics.nist.gov/cuu/Constants/
 links:
@@ -76,18 +76,32 @@ breaks: The number-line image captures the bookkeeping faithfully -- a value sit
   doi: "10.1103/PhysRev.108.1175"
   year: 1957
   lab: "tunneling spectroscopy, conventional superconductor"
+- name: bcs_ratio_aluminum
+  display_name: "BCS weak-coupling ratio 2Δ/k_B T_c (aluminum)"
+  lean_def: bcs_ratio_aluminum
+  value: 3.4
+  uncertainty: 0.1
+  unit: "dimensionless"
+  theory_bound: "[3.0, 4.0]"
+  theory_bound_name: "BCS weak-coupling: 2Δ/k_B T_c ≈ 3.528 (universal)"
+  pass: true
+  reference: "Kittel, Introduction to Solid State Physics (8th ed., 2005), Ch. 10; BCS Phys. Rev. 108, 1175 (1957)"
+  doi: "10.1103/PhysRev.108.1175"
+  year: 1957
+  lab: "tunneling spectroscopy, conventional superconductor"
 -/
 /-
 # Condensed-Matter Benchmarks: Josephson, von Klitzing, BCS
 
-Three condensed-matter measurements expanding the `condensed_matter`
-benchmark domain from 8 to 11 entries.
+Four condensed-matter measurements expanding the `condensed_matter`
+benchmark domain from 8 to 12 entries.
 
 ## Main definitions
 
 - `josephson_constant_KJ_2019`     : K_J ≡ 2e/h = 483597.8484 GHz/V (exact since 2019)
 - `von_klitzing_constant_RK_2019`  : R_K ≡ h/e² = 25812.80745 Ω (exact since 2019)
 - `bcs_ratio_tin`                  : 2Δ/k_B T_c ≈ 3.46 ± 0.1 (conventional BCS weak-coupling)
+- `bcs_ratio_aluminum`             : 2Δ/k_B T_c ≈ 3.4 ± 0.1 (conventional BCS weak-coupling)
 
 ## Physics context
 
@@ -153,17 +167,18 @@ the BCS mean-field treatment breaks down for cuprates and the ratio grows.
 -/
 
 /- NARRATIVE
-This file extends condensed_matter breadth with three benchmarks of very
+This file extends condensed_matter breadth with four benchmarks of very
 different epistemic character. The Josephson constant K_J and the von
 Klitzing constant R_K were redefined as exact in the 2019 SI redefinition
 of the base units (once e and h were fixed as numerical values rather than
 measured). Both carry zero uncertainty by definition, and their consistency
 theorems use that to place them in the center of arbitrarily tight bands.
-The BCS weak-coupling ratio 2Δ/k_B T_c ≈ 3.46 for tin is a textbook
-mean-field-theory prediction verified in conventional superconductors; a
+The BCS weak-coupling ratios 2Δ/k_B T_c ≈ 3.46 for tin and ≈ 3.4 for
+aluminum are textbook
+mean-field-theory predictions verified in conventional superconductors; a
 scientifically meaningful falsifier witnesses that strongly coupled
 superconductors like cuprates (ratio near 6) cannot lie in the BCS
-weak-coupling band. Domain condensed_matter expands from 8 to 11.
+weak-coupling band. Domain condensed_matter expands from 8 to 12.
 -/
 
 /- REFERENCES
@@ -237,7 +252,7 @@ def von_klitzing_constant_RK_2019 : Measurement where
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
-/-! ## BCS weak-coupling gap ratio (tin) -/
+/-! ## BCS weak-coupling gap ratio (tin and aluminum) -/
 
 /-- BCS weak-coupling universal ratio `2Δ / (k_B T_c)` measured in tin via
     tunneling spectroscopy: `≈ 3.46 ± 0.1`. BCS theory predicts `≈ 3.528`;
@@ -250,6 +265,26 @@ def bcs_ratio_tin : Measurement where
   year := 1957
   value := 346 / 100 -- 3.46
   uncertainty := 10 / 100 -- ± 0.1
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- BCS weak-coupling universal ratio `2Δ / (k_B T_c)` measured in aluminum
+    via tunneling spectroscopy: `≈ 3.4 ± 0.1` (pass 28 — this Measurement
+    was advertised by the file's desc/relevance/module-doc since creation
+    but never encoded). Note, as prose: `3.4` sits below the derived
+    weak-coupling constant `bcsGapRatio = 2π·e^{−γ_E} ≈ 3.528` — but so
+    does tin's `3.46`, so this is not aluminum-distinctive, and it is NOT
+    stated as a `bcsGapRatio` inequality: Mathlib pins `γ_E` only to
+    `(1/2, 2/3)`, capping the provable lower bound at `π ≈ 3.14 < 3.4`
+    (proving `3.4 < bcsGapRatio` would need `γ_E < 0.614`).
+    Reference: Kittel (2005) Ch. 10; BCS (1957). -/
+def bcs_ratio_aluminum : Measurement where
+  experimentName := "BCS gap ratio 2Δ/k_B T_c (aluminum)"
+  source := "Kittel, Introduction to Solid State Physics (8th ed., 2005), Ch. 10"
+  doi := "10.1103/PhysRev.108.1175"
+  year := 1957
+  value := 34 / 10 -- 3.4
+  uncertainty := 1 / 10 -- ± 0.1
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
@@ -267,6 +302,10 @@ theorem bcs_ratio_tin_value :
     (bcs_ratio_tin.value : ℝ) = 346 / 100 := by
   simp [bcs_ratio_tin]
 
+theorem bcs_ratio_aluminum_value :
+    (bcs_ratio_aluminum.value : ℝ) = 34 / 10 := by
+  simp [bcs_ratio_aluminum]
+
 theorem josephson_KJ_positive :
     (0 : ℝ) < (josephson_constant_KJ_2019.value : ℝ) := by
   simp [josephson_constant_KJ_2019]
@@ -279,11 +318,16 @@ theorem bcs_ratio_tin_positive :
     (0 : ℝ) < (bcs_ratio_tin.value : ℝ) := by
   simp [bcs_ratio_tin]
 
+theorem bcs_ratio_aluminum_positive :
+    (0 : ℝ) < (bcs_ratio_aluminum.value : ℝ) := by
+  simp [bcs_ratio_aluminum]
+
 /-! ## TestablePrediction instances -/
 
 inductive JosephsonKJTest : Type
 inductive VonKlitzingRKTest : Type
 inductive BCSRatioTinTest : Type
+inductive BCSRatioAluminumTest : Type
 
 /-- K_J = 483597.8484 GHz/V lies in [483597.8483, 483597.8485]
     (a one-in-10¹⁰ band around the exact SI value). -/
@@ -301,6 +345,12 @@ noncomputable instance : TestablePrediction VonKlitzingRKTest where
 noncomputable instance : TestablePrediction BCSRatioTinTest where
   theoreticalBound := Set.Icc (3 : ℝ) 4
   measurement := bcs_ratio_tin
+
+/-- The BCS ratio 2Δ/k_B T_c = 3.4 ± 0.1 for aluminum lies in the
+    BCS weak-coupling band [3.0, 4.0] of conventional superconductors. -/
+noncomputable instance : TestablePrediction BCSRatioAluminumTest where
+  theoreticalBound := Set.Icc (3 : ℝ) 4
+  measurement := bcs_ratio_aluminum
 
 /-! ## Consistency proofs -/
 
@@ -322,6 +372,14 @@ theorem bcsRatioTinTest_consistent :
     bcs_ratio_tin.consistentWith (Set.Icc (3 : ℝ) 4) := by
   rw [Measurement.consistentWith_Icc_iff]
   refine ⟨?_, ?_⟩ <;> simp [bcs_ratio_tin] <;> norm_num
+
+/-- Aluminum's 1σ interval `[3.3, 3.5]` lies inside the weak-coupling band
+    `[3, 4]` (flip content: a strong-coupling drift — e.g. a Pb-like 4.38 —
+    breaks this theorem). -/
+theorem bcsRatioAluminumTest_consistent :
+    bcs_ratio_aluminum.consistentWith (Set.Icc (3 : ℝ) 4) := by
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [bcs_ratio_aluminum] <;> norm_num
 
 /-! ## Falsifiers -/
 
@@ -367,18 +425,23 @@ theorem pre2019_KJ_excluded :
 #check josephson_constant_KJ_2019
 #check von_klitzing_constant_RK_2019
 #check bcs_ratio_tin
+#check bcs_ratio_aluminum
 #check josephson_KJ_value
 #check von_klitzing_RK_value
 #check bcs_ratio_tin_value
+#check bcs_ratio_aluminum_value
 #check josephson_KJ_positive
 #check von_klitzing_RK_positive
 #check bcs_ratio_tin_positive
+#check bcs_ratio_aluminum_positive
 #check JosephsonKJTest
 #check VonKlitzingRKTest
 #check BCSRatioTinTest
+#check BCSRatioAluminumTest
 #check josephsonKJTest_consistent
 #check vonKlitzingRKTest_consistent
 #check bcsRatioTinTest_consistent
+#check bcsRatioAluminumTest_consistent
 #check high_tc_cuprate_strong_coupling_falsified
 #check cuprate_bcs_band_disjoint
 #check pre2019_KJ_excluded
@@ -393,9 +456,13 @@ theorem pre2019_KJ_excluded :
     (1) the kernel-derived `bcsGapRatio` lies in `[3, 4]` (lower edge from
     the pass-21 `e^{2/3} < 2` sharpening in `BCSGapRatio.lean`; upper from
     `252/65 < 4`); (2) the tin measurement's central value lies in the same
-    band; (3) the cuprate window `[5.8, 6.2]` is disjoint from `[3, 4]` —
-    combined with (1), the strong-coupling falsifier now excludes the
-    *derived* constant, not just the asserted band.
+    band; (3) the aluminum measurement's central value lies in the same
+    band (pass-28 strengthening); (4) the cuprate window `[5.8, 6.2]` is
+    disjoint from `[3, 4]` — combined with (1), the strong-coupling
+    falsifier now excludes the *derived* constant, not just the asserted
+    band. (Aluminum-vs-cuprate disjointness is free via
+    `cuprate_bcs_band_disjoint` + `consistentWith` monotonicity — cited,
+    not restated.)
 
     **Honest scope:** the [3, 4] band edges themselves remain a conventional
     "weak-coupling" window; what is derived is that the parameter-free BCS
@@ -403,12 +470,15 @@ theorem pre2019_KJ_excluded :
 theorem bcs_weak_coupling_band_matches_derived :
     bcsGapRatio ∈ Set.Icc (3 : ℝ) 4 ∧
     (bcs_ratio_tin.value : ℝ) ∈ Set.Icc (3 : ℝ) 4 ∧
+    (bcs_ratio_aluminum.value : ℝ) ∈ Set.Icc (3 : ℝ) 4 ∧
     Disjoint (Set.Icc (58 / 10 : ℝ) (62 / 10)) (Set.Icc (3 : ℝ) 4) := by
-  refine ⟨?_, ?_, cuprate_bcs_band_disjoint⟩
+  refine ⟨?_, ?_, ?_, cuprate_bcs_band_disjoint⟩
   · have h := bcsGapRatio_mem_band
     rw [Set.mem_Icc] at h ⊢
     exact ⟨h.1, by linarith [h.2]⟩
   · rw [bcs_ratio_tin_value]
+    constructor <;> norm_num
+  · rw [bcs_ratio_aluminum_value]
     constructor <;> norm_num
 
 #check bcs_weak_coupling_band_matches_derived

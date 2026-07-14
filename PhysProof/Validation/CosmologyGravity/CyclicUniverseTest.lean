@@ -135,6 +135,7 @@ PAPER: Egan, Lineweaver, "A Larger Estimate of the Entropy of the Universe", ApJ
 
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.CosmologyGravity.CMBTest
 import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannBrainBound
 import PhysProof.Physics.Cosmology.CyclicUniverse.CommensurabilityOrigin
 import PhysProof.Physics.Cosmology.CyclicUniverse.DeSitterConstraints
@@ -551,11 +552,56 @@ theorem de_sitter_temperature_log10_matches_derived :
     · simp [de_sitter_temperature_log10_eV]; norm_num
     · simp [de_sitter_temperature_log10_eV]; norm_num
 
+/-! ### Pass 28: the Λ literal corner-bracketed by the CMB Measurement literals -/
+
+/-- One megaparsec in metres: `3.085677581×10²²` (IAU 2015 exact via the au). -/
+def megaparsec_m : ℚ := 3085677581 * 10 ^ 13
+
+/-- The CODATA Planck length in metres: `1.616255×10⁻³⁵`. -/
+def planckLength_m : ℚ := 1616255 / 10 ^ 41
+
+/-- **Internal-coherence CORNER-BRACKET lock for the `measuredLambdaPlanck`
+    literal against the flat-ΛCDM closure** `Λ = 3Ω_Λ(H₀/c)²` (in Planck
+    units, i.e. multiplied through by `l_P²`), evaluated at the 1σ corners
+    of `hubble_planck` (67.36 ± 0.54) and `dark_energy_density`
+    (0.6847 ± 0.0073) from `CMBTest`. Exact corners
+    `[2.76985×10⁻¹²², 2.92176×10⁻¹²²]`; the literal `2.888×10⁻¹²²` lies
+    inside (margins 4.09% / 1.17%).
+
+    **NOT a derivation of the literal** (honest scope, per the pass-27
+    verifier): the central closure of the two encoded literals is
+    `2.845×10⁻¹²²`, 1.5% BELOW the literal. The literal `2888` traces to
+    `Λ ≈ 1.1056×10⁻⁵² m⁻²` = the Planck 2018 TT,TE,EE+lowE+lensing+BAO
+    column (`H₀ = 67.66`, `Ω_Λ = 0.6889`), whereas `hubble_planck` /
+    `dark_energy_density` encode the Planck-alone column (67.36, 0.6847) —
+    this theorem certifies cross-column 1σ-corner CONSISTENCY. The corner
+    treatment assumes independent uncertainties, though `Ω_Λ` and `H₀` are
+    correlated in the fit.
+
+    Flip guard (honest sensitivity): this bracket alone tolerates Λ-literal
+    drift within `[2770, 2921]`; the tight per-literal guard on `2888`
+    remains `measuredH_bracket` (its lower leg `28812 ≤ 3Λ·10¹²⁶` fails
+    already at `2880`). Kind: bracket-consistency, NOT exact-identity. -/
+theorem measuredLambdaPlanck_flat_LCDM_corner_bracket :
+    3 * ((dark_energy_density.value : ℝ) - dark_energy_density.uncertainty) *
+        (((hubble_planck.value : ℝ) - hubble_planck.uncertainty) * 1000
+          / megaparsec_m / 299792458 * planckLength_m) ^ 2
+      ≤ measuredLambdaPlanck ∧
+    measuredLambdaPlanck
+      ≤ 3 * ((dark_energy_density.value : ℝ) + dark_energy_density.uncertainty) *
+          (((hubble_planck.value : ℝ) + hubble_planck.uncertainty) * 1000
+            / megaparsec_m / 299792458 * planckLength_m) ^ 2 := by
+  unfold measuredLambdaPlanck megaparsec_m planckLength_m
+  simp only [hubble_planck, dark_energy_density]
+  push_cast
+  constructor <;> norm_num
+
 #check measuredDeSitterPatch
 #check @measuredDeSitterPatch_cosmologicalConstant
 #check @measuredH_bracket
 #check @derived_dS_temperature_eV_bracket
 #check @dS_temperature_log10_band_derived
 #check @de_sitter_temperature_log10_matches_derived
+#check @measuredLambdaPlanck_flat_LCDM_corner_bracket
 
 end PhysProof

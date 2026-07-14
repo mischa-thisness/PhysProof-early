@@ -237,7 +237,15 @@ def mm_ratio_dim4 : Measurement where
     Since f(d) is strictly decreasing and f(4) = 1/60 sits inside
     [1/70, 1/50], continuity of the Γ-function-based inversion places
     d_MM in a neighborhood of 4. The ±0.5 is a coarse bound that does
-    not require analytic inversion of the Gamma function. -/
+    not require analytic inversion of the Gamma function.
+
+    **Integer-resolution kernel backing (pass 28):**
+    `mm_window_excludes_neighbor_integer_dims`
+    (`MyrheimMeyerHighDimTest.lean`) proves from the closed form that any
+    `f_obs ∈ [1/70, 1/50]` differs from `f(3) = 1/16` (above the window)
+    and `f(5) = 1/224` (below it), while `f(4) = 1/60` lies inside — the
+    coarse `[3.5, 4.5]` window provably excludes both neighboring integer
+    dimensions, even though the continuum inversion stays open. -/
 def mm_dim_inferred_from_ratio : Measurement where
   experimentName := "MM inferred dimension from f in [1/70, 1/50]"
   source := "Reid, Phys. Rev. D 67, 024034 (2003); Bombelli-Henson-Sorkin (2009)"
@@ -476,6 +484,17 @@ def mmRatio (d : ℕ) : ℚ :=
 theorem mmRatio_two : mmRatio 2 = 1 / 4 := by
   norm_num [mmRatio, Nat.factorial]
 
+/-- f(3) = 1/16 from the closed form: `3!·1!/(4·(2·3−2)!) = 6/96` (the ℕ
+    subtractions are safe at d = 3). This is the **chain-abundance** d = 3
+    value — NOT the causal-fraction estimator's d = 3 value, which differs
+    (see the section note above; the two estimators coincide only at d = 2).
+    It backs the d = 3 exclusion in
+    `mm_window_excludes_neighbor_integer_dims`
+    (`MyrheimMeyerHighDimTest.lean`): `1/16 = 0.0625` lies strictly ABOVE
+    the inversion window `[1/70, 1/50]`. -/
+theorem mmRatio_three : mmRatio 3 = 1 / 16 := by
+  norm_num [mmRatio, Nat.factorial]
+
 /-- f(4) = 1/60 from the closed form. -/
 theorem mmRatio_four : mmRatio 4 = 1 / 60 := by
   norm_num [mmRatio, Nat.factorial]
@@ -492,6 +511,7 @@ theorem mm_ratio_dim4_eq_closed_form : mm_ratio_dim4.value = mmRatio 4 := by
 
 #check mmRatio
 #check mmRatio_two
+#check mmRatio_three
 #check mmRatio_four
 #check mm_ratio_dim2_eq_closed_form
 #check mm_ratio_dim4_eq_closed_form

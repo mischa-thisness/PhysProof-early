@@ -190,6 +190,8 @@ PAPER: Domagala & Lewandowski, "Black-hole entropy from quantum geometry", Class
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Foundations.Pregeometry.SpinNetwork
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Real.Pi.Bounds
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -238,7 +240,7 @@ def lqg_spin_half_casimir : Measurement where
     closed form ln 2/(π√3) ≈ 0.1274, shown incorrect by
     Domagala-Lewandowski 2004). The uncertainty
     ±0.001 reflects the 4-digit decimal precision of the transcendental
-    expression (the true value is irrational). -/
+    root (the true value is irrational; no closed form is known). -/
 def lqg_barbero_immirzi_parameter : Measurement where
   experimentName := "Barbero-Immirzi γ from BH entropy matching"
   source := "Meissner, Class. Quantum Grav. 21, 5245 (2004); Domagala-Lewandowski (2004)"
@@ -327,6 +329,67 @@ theorem lqgBarberoImmirziTest_consistent :
   rw [Measurement.consistentWith_Icc_iff]
   refine ⟨?_, ?_⟩ <;> simp [lqg_barbero_immirzi_parameter] <;> norm_num
 
+/-! ## Honest-negation: the ABCK 1998 closed form is outside the Meissner band
+
+Until s711 (pass 27 batch 1b+1c) this file's own prose asserted, in six
+places, the arithmetically false identity "γ = ln 2/(π√3) ≈ 0.2375". In
+fact `ln 2/(π√3) ≈ 0.12738` — that closed form is the SUPERSEDED
+Ashtekar–Baez–Corichi–Krasnov value (PRL **80**, 904 (1998), spin-1/2-dominated
+state counting), which Meissner 2004 and Domagala–Lewandowski 2004 (both cited
+by this file) exist precisely to correct; the numeric `0.2375` is Meissner's
+puncture-counting root, which has no known closed form. The prose repair
+landed in s711; the theorems below make the separation a KERNEL fact, so a
+future formula-matching value flip (re-keying the Measurement to `≈ 0.1274`)
+cannot silently regress the repair: `lqgBarberoImmirziTest_consistent` already
+build-fails such a flip in this file, but nothing guarded the numerics that
+consume γ ≈ 0.2375 downstream (e.g. `LoopQuantumCosmologyBounceTest`'s
+`Δ/ℓ_P² ≈ 5.17 = 4√3·π·γ`, which would silently become ≈ 2.77 at the ABCK
+value) — these locks cover that gap. Sibling framing:
+`ImmirziBarberoTest.lean` (s268), which has the ABCK attribution right. -/
+
+/-- **The ABCK quotient is below `1/5`:** `ln 2/(π√3) < 0.2`. The shared
+    arithmetic core of the two exclusion locks below: `ln 2 < 0.6931471808`
+    (`Real.log_two_lt_d9`) and `π√3 > 3.141592·1.732 > 5.44`
+    (`Real.pi_gt_d6`; `1.732² = 2.999824 < 3`), so the quotient is
+    `< 0.6931471808/5.44 < 0.12742 < 1/5`. (The true value is
+    `≈ 0.127384`.) -/
+theorem abck_gamma_lt_one_fifth :
+    Real.log 2 / (Real.pi * Real.sqrt 3) < 1 / 5 := by
+  have hlog := Real.log_two_lt_d9
+  have hsqrt3 : (1.732 : ℝ) < Real.sqrt 3 := by
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3]
+  have hden : (5.44 : ℝ) < Real.pi * Real.sqrt 3 := by
+    nlinarith [Real.pi_gt_d6]
+  rw [div_lt_iff₀ (by positivity)]
+  nlinarith
+
+/-- **Kernel lock (honest-negation): the ABCK 1998 closed form
+    `ln 2/(π√3) ≈ 0.12738` lies strictly BELOW the Meissner 1σ band's lower
+    edge `0.2365 = 0.2375 − 0.001`** — the two values this file's prose once
+    conflated are provably distinct at the file's own precision (margin
+    ≈ 0.109). The error being negated lived in THIS file's former prose
+    attribution (fixed s711), not in Meissner's paper — hence the `abck_*`
+    name, per the m87-mislabel naming precedent. -/
+theorem abck_gamma_outside_meissner_band :
+    Real.log 2 / (Real.pi * Real.sqrt 3) <
+      (lqg_barbero_immirzi_parameter.value : ℝ) -
+        (lqg_barbero_immirzi_parameter.uncertainty : ℝ) := by
+  have h := abck_gamma_lt_one_fifth
+  simp only [lqg_barbero_immirzi_parameter]
+  push_cast
+  linarith
+
+/-- **Companion lock: the ABCK closed form is outside the node's whole
+    theory band `[0.2, 0.3]`** (not merely outside the 1σ Meissner band) —
+    so re-keying the Measurement to the closed-form value would fail
+    `lqgBarberoImmirziTest_consistent` AND be excluded here at band level. -/
+theorem abck_gamma_outside_theory_band :
+    Real.log 2 / (Real.pi * Real.sqrt 3) ∉ Set.Icc (2/10 : ℝ) (3/10) := by
+  intro h
+  rw [Set.mem_Icc] at h
+  have := abck_gamma_lt_one_fifth
+  linarith [h.1]
+
 /-! ## Connection to the area gap theorem -/
 
 /-- Cross-reference: session 254's `area_gap_eq` theorem establishes that
@@ -351,6 +414,9 @@ theorem lqg_area_gap_corresponds_to_min_spin (gamma_lP2 : ℝ) :
 #check lqgMinSpinTest_consistent
 #check lqgSpinHalfCasimirTest_consistent
 #check lqgBarberoImmirziTest_consistent
+#check @abck_gamma_lt_one_fifth
+#check @abck_gamma_outside_meissner_band
+#check @abck_gamma_outside_theory_band
 #check lqg_area_gap_corresponds_to_min_spin
 
 /-! ## Long-chain reasoning: Meissner-calibrated area gap positivity -/

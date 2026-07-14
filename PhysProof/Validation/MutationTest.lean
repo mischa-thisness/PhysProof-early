@@ -203,19 +203,39 @@ theorem alpha_mutant_rejected :
 
 /-- **Disclosed passing mutant (s704 honesty companion).** The digit-transposition
     mutant is rejected only by the *tight* CODATA 1σ band used above. Against the
-    framework's canonical α⁻¹ bound `Set.Icc 137 (13704/100)`
+    framework's canonical α⁻¹ bound `Set.Icc (13703/100) (13704/100)`
     (`alpha_inverse_2022_consistent` in FundamentalConstantsTest — the very file
-    this module imports), the transposed value PASSES: a ~4×10⁻⁹ relative
-    transcription error is invisible to a band ~10⁶ times wider than the
-    measurement uncertainty. This is the same finding class as the disclosed
+    this module imports; lower edge tightened `137 → 137.03` in pass 28), the
+    transposed value PASSES: a ~4×10⁻⁹ relative
+    transcription error is invisible to a band ~2×10⁵ times wider than the
+    measurement uncertainty (0.01 band width vs 4.2×10⁻⁸ interval width).
+    This is the same finding class as the disclosed
     `alpha_s_5sigma_still_passes` below — interval containment against wide
     bands is a weak mutation killer — previously reported for α_s but not for
     this mutant. -/
 theorem alpha_transposed_passes_canonical_band :
-    alpha_inverse_mutant.consistentWith (Set.Icc (137 : ℝ) (13704/100)) :=
+    alpha_inverse_mutant.consistentWith (Set.Icc ((13703 : ℝ)/100) (13704/100)) :=
   Measurement.consistentWith_Icc _ _ _
     (by simp [alpha_inverse_mutant]; push_cast; norm_num)
     (by simp [alpha_inverse_mutant]; push_cast; norm_num)
+
+/-- **Exact-identity fixture lock (pass 28).** Pins the digit-transposition
+    mutant's literal to the live CODATA-2022 datum it mutates:
+    `alpha_inverse_mutant.value` exceeds `alpha_inverse_codata2022.value` by
+    exactly `540/10⁹ = 54/10⁸` — the arithmetic footprint of the
+    '177' → '717' adjacent-digit swap — and carries the identical `21/10⁹`
+    uncertainty (the "same uncertainty as the real measurement" claim in the
+    `@experiment` YAML). This is a bookkeeping lock between two hand-authored
+    literals, NOT a physics derivation: its content is fail-loudness — a
+    future CODATA revision to `alpha_inverse_codata2022` breaks this theorem
+    and forces a conscious mutant refresh, so the transposition docstring can
+    never silently go stale (the risk this file's NARRATIVE names
+    explicitly). The transposition itself is a docstring gloss; the theorem
+    proves the exact rational offset. -/
+theorem alpha_mutant_transposition_delta_lock :
+    alpha_inverse_mutant.value - alpha_inverse_codata2022.value = 54 / 100000000 ∧
+      alpha_inverse_mutant.uncertainty = alpha_inverse_codata2022.uncertainty := by
+  constructor <;> simp [alpha_inverse_mutant, alpha_inverse_codata2022] <;> norm_num
 
 /-! ## Mutant 3: Unit confusion (MeV vs GeV for proton mass)
 
@@ -334,6 +354,7 @@ a mutant is only as caught as the band it is tested against is tight
 #check z_mass_mutant_rejected
 #check alpha_mutant_rejected
 #check alpha_transposed_passes_canonical_band
+#check alpha_mutant_transposition_delta_lock
 #check proton_unit_mutant_rejected
 #check negative_electron_rejected
 #check alpha_s_5sigma_still_passes

@@ -68,7 +68,7 @@ breaks: The dial captures the three fixed allowed readings, the forbidden one, a
   value: 2581.280745
   uncertainty: 0.001
   unit: "Ω"
-  theory_bound: "[2581.28, 2581.29]"
+  theory_bound: "[2581.279, 2581.282]"
   theory_bound_name: "Graphene half-integer QHE: R_xy = R_K/10 = h/(10e²)"
   pass: true
   reference: "Novoselov et al., Nature 438, 197 (2005); subsequent metrological verification"
@@ -343,9 +343,13 @@ noncomputable instance : TestablePrediction GrapheneRxyNu6Test where
   theoreticalBound := Set.Icc (43021 / 10 : ℝ) (430215 / 100)
   measurement := graphene_rxy_nu6
 
-/-- R_xy at ν = 10: measurement 2581.280745 ± 0.001 lies in [2581.27, 2581.29]. -/
+/-- R_xy at ν = 10: measurement 2581.280745 ± 0.001 lies in [2581.279, 2581.282]
+    (pass-28 band; the pre-registered YAML band [2581.28, 2581.29] was provably
+    unsatisfiable under the interval-subset semantics — `v − u = 2581.279745 <
+    2581.28` — a transcription defect vs the file's other three nodes, whose
+    YAML equals the instance verbatim). -/
 noncomputable instance : TestablePrediction GrapheneRxyNu10Test where
-  theoreticalBound := Set.Icc (258127 / 100 : ℝ) (258129 / 100)
+  theoreticalBound := Set.Icc (2581279 / 1000 : ℝ) (2581282 / 1000)
   measurement := graphene_rxy_nu10
 
 /-- Berry phase 3.14159 ± 0.001 lies in [3.14, 3.145] (π ≈ 3.14159...). -/
@@ -372,7 +376,7 @@ theorem graphene_rxy_nu6_consistent :
 theorem graphene_rxy_nu10_consistent :
     TestablePrediction.isConsistent (alpha := GrapheneRxyNu10Test) := by
   change graphene_rxy_nu10.consistentWith
-    (Set.Icc (258127 / 100 : ℝ) (258129 / 100))
+    (Set.Icc (2581279 / 1000 : ℝ) (2581282 / 1000))
   rw [Measurement.consistentWith_Icc_iff]
   refine ⟨?_, ?_⟩ <;> simp [graphene_rxy_nu10] <;> norm_num
 
@@ -404,6 +408,27 @@ theorem graphene_berry_phase_matches_derived :
   rw [Set.mem_Icc]
   exact ⟨by linarith [Real.pi_gt_d2], by linarith [Real.pi_lt_d4]⟩
 
+/-- **The Measurement's own 1σ band encloses π** (pass 28, hb-419 class —
+    mirrors `josephson_si_literal_encloses_derived`): the constant `π` lies
+    in `[3.14059, 3.14259]` = `3.14159 ± 0.001`, the Berry-phase node's
+    `value ± uncertainty` band itself — 100× tighter than the `[3.14, 3.145]`
+    theory band of `graphene_berry_phase_matches_derived`. Margins:
+    `π − 3.14059 ≈ 1.00×10⁻³` and `3.14259 − π ≈ 9.97×10⁻⁴`, both cleared
+    by the d4 π bounds.
+
+    Honest scope: certifies the *constant* `π` lies in the Measurement's own
+    band; it does NOT prove the physical Berry-phase-π holonomy claim (the
+    Bloch-bundle geometry is not built in-repo — see the theorem above).
+    One-sided lock: fatal to value drift and to uncertainty deflation below
+    `π − 3.14159 ≈ 2.65×10⁻⁶`, silent under uncertainty inflation. -/
+theorem graphene_berry_phase_literal_encloses_pi :
+    Real.pi ∈ Set.Icc ((graphene_berry_phase.value : ℝ) - graphene_berry_phase.uncertainty)
+                      ((graphene_berry_phase.value : ℝ) + graphene_berry_phase.uncertainty) := by
+  rw [Set.mem_Icc]
+  constructor
+  · simp only [graphene_berry_phase]; push_cast; linarith [Real.pi_gt_d4]
+  · simp only [graphene_berry_phase]; push_cast; linarith [Real.pi_lt_d4]
+
 /-! ## Falsifiers -/
 
 /-- **No ν = 1 plateau in monolayer graphene.**
@@ -423,7 +448,7 @@ theorem graphene_no_integer_nu1 :
     ¬ ((2581280745 / 100000 : ℝ) ∈
          Set.Icc (129064 / 10 : ℝ) (1290641 / 100) ∪
          Set.Icc (43021 / 10 : ℝ) (430215 / 100) ∪
-         Set.Icc (258127 / 100 : ℝ) (258129 / 100)) := by
+         Set.Icc (2581279 / 1000 : ℝ) (2581282 / 1000)) := by
   -- R_K = 25812.80745 is far above all three plateau bands (max upper ≈ 12906.41).
   intro h
   simp only [Set.mem_union, Set.mem_Icc] at h
@@ -442,7 +467,7 @@ theorem graphene_plateau_bands_disjoint_2_6 :
 
 theorem graphene_plateau_bands_disjoint_6_10 :
     Disjoint (Set.Icc (43021 / 10 : ℝ) (430215 / 100))
-             (Set.Icc (258127 / 100 : ℝ) (258129 / 100)) := by
+             (Set.Icc (2581279 / 1000 : ℝ) (2581282 / 1000)) := by
   rw [Set.disjoint_left]
   rintro r ⟨h6_lo, _⟩ ⟨_, h10_hi⟩
   linarith
@@ -483,6 +508,7 @@ theorem graphene_bilayer_nu4_vs_monolayer_nu2_disjoint :
 #check graphene_rxy_nu10_consistent
 #check graphene_berry_phase_consistent
 #check graphene_no_integer_nu1
+#check graphene_berry_phase_literal_encloses_pi
 #check graphene_plateau_bands_disjoint_2_6
 #check graphene_plateau_bands_disjoint_6_10
 #check graphene_bilayer_nu4_vs_monolayer_nu2_disjoint
@@ -508,11 +534,11 @@ theorem graphene_long_chain_anomalous_qhe_bundle :
     (¬ ((2581280745 / 100000 : ℝ) ∈
          Set.Icc (129064 / 10 : ℝ) (1290641 / 100) ∪
          Set.Icc (43021 / 10 : ℝ) (430215 / 100) ∪
-         Set.Icc (258127 / 100 : ℝ) (258129 / 100))) ∧
+         Set.Icc (2581279 / 1000 : ℝ) (2581282 / 1000))) ∧
     Disjoint (Set.Icc (129064 / 10 : ℝ) (1290641 / 100))
              (Set.Icc (43021 / 10 : ℝ) (430215 / 100)) ∧
     Disjoint (Set.Icc (43021 / 10 : ℝ) (430215 / 100))
-             (Set.Icc (258127 / 100 : ℝ) (258129 / 100)) ∧
+             (Set.Icc (2581279 / 1000 : ℝ) (2581282 / 1000)) ∧
     (64532 / 10 : ℝ) ∉ Set.Icc (129064 / 10 : ℝ) (1290641 / 100) :=
   ⟨graphene_plateau_ordering,
    graphene_no_integer_nu1,

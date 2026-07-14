@@ -9,7 +9,7 @@ blockedBy: measurement, consistency, testable_prediction, qcd_test
 desc: Running of α_s from 1.78 GeV to 1 TeV — asymptotic freedom confirmed by LHC
 relevance: Asymptotic freedom (α_s → 0 at high energy) is the defining property of
   non-abelian gauge theories formalized in RenormalizationGroup.lean. The running of
-  α_s measured at 10+ energy scales by CMS and ATLAS confirms β₀ < 0 for SU(3),
+  α_s measured at 10+ energy scales by CMS and ATLAS confirms the negative beta function β(g) = −β₀g³ (β₀ = 11N/(48π²) > 0) for SU(3),
   which is essential for the Yang-Mills mass gap — confinement at low energies
   requires the coupling to grow, which is the flip side of asymptotic freedom.
 ref: CMS Collaboration, Eur. Phys. J. C 75, 186 (2015); ATLAS (2024)
@@ -109,7 +109,7 @@ breaks: The rubber-band image inverts the elastic intuition (a real band pulls h
 # Asymptotic Freedom and Running Coupling Validation
 
 The running of α_s across energy scales, confirming asymptotic freedom
-(β₀ < 0 for SU(3)) — the foundation for confinement and the mass gap.
+(β(g) < 0 for small g in SU(3)) — the foundation for confinement and the mass gap.
 
 ## Main definitions
 
@@ -130,7 +130,8 @@ freedom -- by encoding measured values of the strong coupling constant alpha_s a
 energy scales spanning three orders of magnitude (m_tau = 1.78 GeV, M_Z = 91.2 GeV,
 1 TeV) and proving that the coupling monotonically decreases with energy. The running
 of alpha_s is the experimental fingerprint of the negative one-loop beta function
-coefficient beta_0 < 0 for SU(3), formalized in RenormalizationGroup.lean. The file
+beta(g) = -beta_0 g^3 with beta_0 = 11N/(48 pi^2) > 0 for SU(3), formalized in
+RenormalizationGroup.lean (betaCoefficient_SUN_pos). The file
 further encodes the inverse electroweak couplings alpha_1^{-1} and alpha_2^{-1} at the
 Z pole, proving their ordering is consistent with convergence at a high-energy
 unification scale. Each measurement is proved consistent with perturbative QCD bounds,
@@ -155,7 +156,7 @@ PAPER: Gross & Wilczek, "Ultraviolet Behavior of Non-Abelian Gauge Theories", Ph
   url: https://doi.org/10.1103/PhysRevLett.30.1343
   doi: 10.1103/PhysRevLett.30.1343
   cited_by: 9600
-  "Discovery of asymptotic freedom: beta_0 < 0 for SU(N) gauge theories"
+  "Discovery of asymptotic freedom: negative beta function for SU(N) gauge theories"
 
 PAPER: Politzer, "Reliable Perturbative Results for Strong Interactions?", Phys. Rev. Lett. 30, 1346 (1973)
   url: https://doi.org/10.1103/PhysRevLett.30.1346
@@ -256,7 +257,8 @@ theorem asymptotic_freedom_z_to_tev :
   simp [alpha_s_1tev, alpha_s_mz]; norm_num
 
 /-- Full running: α_s(m_τ) > α_s(M_Z) > α_s(1 TeV).
-    Monotone decrease confirms β₀ < 0 for SU(3). -/
+    Monotone decrease confirms the negative SU(3) beta function
+    (β₀ = betaCoefficient_SUN 3 > 0 in the β(g) = −β₀g³ convention). -/
 theorem asymptotic_freedom_full :
     (alpha_s_1tev.value : ℝ) < alpha_s_mz.value ∧
     (alpha_s_mz.value : ℝ) < alpha_s_tau.value := by
@@ -431,7 +433,7 @@ theorem alpha2InvMZTest_consistent :
 
     4. **Composition**: a 3-conjunct bundle witnessing both QCD running
        and the GUT coupling ordering at M_Z — single Lean term covers
-       β₀(SU(3)) < 0 + 1σ-resolved running + GUT-compatible α₁/α₂ at M_Z.
+       the negative SU(3) beta function + 1σ-resolved running + GUT-compatible α₁/α₂ at M_Z.
 
     Chain depth: 3 named cross-references → meta-bundle. -/
 theorem asymptotic_freedom_long_chain_qcd_running_with_gut_ordering :
@@ -456,8 +458,8 @@ coefficient `β₀ = betaCoefficient_SUN 3 = 11·3/(48π²) > 0` is proved in
 This theorem conjoins the two — the fifth `TestablePrediction` scaffold part
 (cross-reference) for this file, on the Yang–Mills pillar.
 
-Note: the `asymptotic_freedom_long_chain_*` bundle above claims `β₀(SU(3)) < 0` in
-its docstring but its *body* never references `betaCoefficient_SUN`; this theorem
+Note: the `asymptotic_freedom_long_chain_*` bundle above cites the negative SU(3)
+beta function in its docstring but its *body* never references `betaCoefficient_SUN`; this theorem
 supplies the genuine link from the measured running to the proved beta-function
 sign. -/
 theorem asymptotic_freedom_matches_derived :

@@ -42,7 +42,7 @@ breaks: The posted cap is itself proved elsewhere (Flanagan-Marolf-Wald), not in
   value: 104.49
   uncertainty: 0.3
   unit: "log10(k_B nats) dimensionless"
-  theory_bound: "[100, 125]"
+  theory_bound: "[100, 122.31]"
   theory_bound_name: "Universe entropy: SMBH-dominated, between early-estimates (~10^101) and Bousso bound (~10^122)"
   pass: true
   reference: "Egan & Lineweaver, ApJ 710, 1825 (2010)"
@@ -205,6 +205,7 @@ PAPER: Bekenstein, "Black holes and entropy", Phys. Rev. D 7, 2333 (1973)
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.QuantumGravity.BekensteinTest
+import PhysProof.Validation.CosmologyGravity.CyclicUniverseTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -387,12 +388,20 @@ inductive CosmicHorizonBoussoBoundTest : Type
 inductive SmbhEntropyDominanceTest : Type
 inductive SchwarzschildBoussoSaturationTest : Type
 
-/-- Universe entropy log10 104.49 ± 0.3 ∈ [100, 125] (within the
+/-- Universe entropy log10 104.49 ± 0.3 ∈ [100, 122.31] (within the
     SMBH-dominated cosmological range: above pre-Egan estimates at
-    10^101 and below the Bousso bound at ~10^122). -/
+    10^101 and below the Bousso bound at ~10^122). The upper edge
+    `122.31 = 12231/100` is a **frozen snapshot** of
+    `cosmic_horizon_bousso_bound_log10`'s 1σ lower edge
+    (122.41 − 0.10) as of pass 27 — the same threshold
+    `bousso_falsifier_universe_entropy_tight` uses — so the band now
+    *enforces* the Bousso ceiling its `theory_bound_name` claims
+    (the old `125` tolerated entropy 2.6 decades above the file's
+    own bound literal). See the consistency theorem's docstring for
+    the snapshot-vs-live-link honesty note. -/
 noncomputable instance :
     TestablePrediction UniverseEntropyEganLineweaverTest where
-  theoreticalBound := Set.Icc 100 125
+  theoreticalBound := Set.Icc 100 (12231 / 100)
   measurement := universe_entropy_egan_lineweaver_log10
 
 /-- Cosmic horizon Bousso bound log10 122.41 ± 0.1 ∈ [120, 125]
@@ -420,9 +429,29 @@ noncomputable instance :
 /-! ## Consistency theorems (TestablePrediction instances) -/
 
 /-- Universe entropy interval `[104.19, 104.79]` is contained in the
-    SMBH-dominated theoretical band `[100, 125]`. -/
+    SMBH-dominated theoretical band `[100, 122.31]` (17.5 decades of room
+    at the tightened upper edge).
+
+    **Why 122.31, and what it does and does not watch** (pass 27
+    constraint-repair). The band's `theory_bound_name` has always claimed
+    the Bousso ceiling, but the old upper edge `125` tolerated entropy up
+    to 10^125 — 2.6 decades ABOVE the file's own Bousso bound literal
+    122.41. The new edge `12231/100 = 122.41 − 0.10` is the bound
+    Measurement's 1σ lower edge, byte-for-byte the threshold
+    `bousso_falsifier_universe_entropy_tight` already uses. It is a
+    **frozen literal snapshot** as of pass 27, not a live reference to
+    `cosmic_horizon_bousso_bound_log10`: `scripts/check-bound-widening.py`
+    fails loudly (exit 2) on changed bounds whose endpoints are not
+    rational literals, so the gate forces the snapshot form. Consequences,
+    stated honestly: an upward revision of universe entropy past 122.31
+    now breaks this consistency theorem (and the band) in addition to the
+    live-linked `universe_entropy_below_cosmic_horizon_bound`; a revision
+    of the bound Measurement itself is NOT caught by this frozen literal —
+    the tight falsifier is the live channel, and a bound revision requires
+    manually re-syncing this snapshot (a further tighten is ratchet-legal;
+    a widen rightly triggers the gate). -/
 theorem universeEntropyEganLineweaverTest_consistent :
-    universe_entropy_egan_lineweaver_log10.interval ⊆ Set.Icc 100 125 := by
+    universe_entropy_egan_lineweaver_log10.interval ⊆ Set.Icc 100 (12231 / 100) := by
   intro x hx
   simp only [Measurement.interval, universe_entropy_egan_lineweaver_log10,
              Set.mem_Icc] at hx ⊢
@@ -544,6 +573,106 @@ theorem schwarzschild_bousso_saturation_ratio_matches_derived (M : ℝ) (hM : M 
   unfold bekensteinHawkingEntropy
   exact mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero) (pow_ne_zero 2 hM)
 
+/-! ## Asserted → derived: the cosmic-horizon band from the Gibbons–Hawking law (pass 28)
+
+The `cosmic_horizon_bousso_bound_log10` node's theory band `[120, 125]` was a
+free literal in this file. Pass 26 landed the exact machinery to derive it:
+`dS_entropy_log10_band_derived` (CyclicUniverseTest) proves
+`log₁₀ (3π/(GΛ)) ∈ [120, 125]` at the measured `Λ` from the Gibbons–Hawking
+law `S = 3π/(GΛ)` — and `[120, 125]` is exactly this node's asserted band.
+This section wires that derivation to this file's node (cross-domain import
+`QuantumGravity ← CosmologyGravity`, precedented by `GravitonDispersionTest`
+and `LorentzViolationGRBTest`), then strengthens it to a 1-dex bracket
+`[122, 123]` that both the derived value and the node interval inhabit. -/
+
+open CyclicUniverse
+
+/-- **The de Sitter entropy 1-dex rational bracket.** At the measured `Λ`,
+    the Gibbons–Hawking entropy `S_dS = 3π/(GΛ)` (with `G = 1`) is bracketed
+    between `10¹²²` and `10¹²³`, using only `3 < π < 3.15`: lower edge
+    `9/(2888/10¹²⁵) ≈ 3.116×10¹²² ≥ 10¹²²`, upper edge
+    `9.45/(2888/10¹²⁵) ≈ 3.272×10¹²² ≤ 10¹²³`. Tightens the pass-26
+    `[10¹²⁰, 10¹²⁵]` bracket (`dS_entropy_measured_bracket`) by two decades
+    on each side — pure rational/π-bound arithmetic, no logarithms. -/
+theorem dS_entropy_measured_bracket_tight :
+    (10 : ℝ) ^ 122 ≤ dS_entropy 1 measuredLambdaPlanck ∧
+      dS_entropy 1 measuredLambdaPlanck ≤ 10 ^ 123 := by
+  have hval : dS_entropy 1 measuredLambdaPlanck = 3 * Real.pi / (2888 / 10 ^ 125) := by
+    unfold dS_entropy measuredLambdaPlanck; rw [one_mul]
+  rw [hval]
+  refine ⟨?_, ?_⟩
+  · calc (10 : ℝ) ^ 122 ≤ 9 / (2888 / 10 ^ 125 : ℝ) := by norm_num
+      _ ≤ 3 * Real.pi / (2888 / 10 ^ 125) := by gcongr; linarith [Real.pi_gt_three]
+  · calc 3 * Real.pi / (2888 / 10 ^ 125 : ℝ)
+        ≤ (945 / 100) / (2888 / 10 ^ 125) := by gcongr; linarith [Real.pi_lt_d2]
+      _ ≤ (10 : ℝ) ^ 123 := by norm_num
+
+/-- **The derived cosmic-horizon `log₁₀` lands in the 1-dex band `[122, 123]`**
+    — `logb` monotonicity over `dS_entropy_measured_bracket_tight`, mirroring
+    the pass-26 `dS_entropy_log10_band_derived` calc. A 1-dex band breaks
+    under realistic drift where the node's 5-dex `[120, 125]` does not. -/
+theorem cosmic_horizon_dS_log10_in_unit_band :
+    Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) ∈ Set.Icc (122 : ℝ) 123 := by
+  obtain ⟨hlo, hhi⟩ := dS_entropy_measured_bracket_tight
+  have hSpos : 0 < dS_entropy 1 measuredLambdaPlanck := by
+    have : (0 : ℝ) < 10 ^ 122 := by positivity
+    linarith
+  have h122 : Real.logb 10 ((10 : ℝ) ^ 122) = 122 := by
+    rw [Real.logb_pow, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 10)]; norm_num
+  have h123 : Real.logb 10 ((10 : ℝ) ^ 123) = 123 := by
+    rw [Real.logb_pow, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 10)]; norm_num
+  refine ⟨?_, ?_⟩
+  · calc (122 : ℝ) = Real.logb 10 ((10 : ℝ) ^ 122) := h122.symm
+      _ ≤ Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) :=
+          Real.logb_le_logb_of_le (by norm_num) (by positivity) hlo
+  · calc Real.logb 10 (dS_entropy 1 measuredLambdaPlanck)
+        ≤ Real.logb 10 ((10 : ℝ) ^ 123) :=
+          Real.logb_le_logb_of_le (by norm_num) hSpos hhi
+      _ = 123 := h123
+
+/-- The node interval `[122.31, 122.51]` sits inside the 1-dex derived
+    band `[122, 123]` — the tightened companion of
+    `cosmicHorizonBoussoBoundTest_consistent`. -/
+theorem cosmicHorizonBoussoBound_interval_in_unit_band :
+    cosmic_horizon_bousso_bound_log10.interval ⊆ Set.Icc (122 : ℝ) 123 := by
+  intro x hx
+  simp only [Measurement.interval, cosmic_horizon_bousso_bound_log10,
+             Set.mem_Icc] at hx ⊢
+  push_cast at hx ⊢
+  refine ⟨?_, ?_⟩ <;> linarith
+
+/-- **Witness-depth upgrade (derived band, matches-derived idiom).** The
+    node's theory band `[120, 125]` is no longer a free literal: the
+    Gibbons–Hawking law `S_dS = 3π/(GΛ)` (`dS_entropy`), evaluated at the
+    measured `Λ` (`measuredLambdaPlanck`, Planck 2018), *derives*
+    `log₁₀ S_dS ∈ [120, 125]` (`dS_entropy_log10_band_derived`, pass 26),
+    and the node's measured interval `[122.31, 122.51]` sits inside the same
+    band (`cosmicHorizonBoussoBoundTest_consistent`).
+
+    **Honest scope (mandatory, per the pass-26 precedent).** This derives
+    BAND membership only. The node's `122.41` is the cosmic-EVENT-horizon
+    Bousso bound (Egan–Lineweaver 2010, ΛCDM), while `3π/(GΛ)` is the pure
+    de Sitter FUTURE-horizon entropy — numerically `≈ 122.514`, which sits
+    ABOVE the node's 1σ upper edge `122.51`. Exact-literal or
+    interval-membership equality of the derived value is NOT claimed here
+    and would be FALSE (the ≈ 0.1-dex gap is real physics: event vs future
+    horizon under ΛCDM). The tightened 1-dex pairing below is the strongest
+    honest bracket both values inhabit. -/
+theorem cosmic_horizon_bousso_bound_log10_matches_derived :
+    Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) ∈ Set.Icc (120 : ℝ) 125 ∧
+      cosmic_horizon_bousso_bound_log10.interval ⊆ Set.Icc 120 125 :=
+  ⟨dS_entropy_log10_band_derived, cosmicHorizonBoussoBoundTest_consistent⟩
+
+/-- **The 1-dex strengthening:** derived `log₁₀` AND the node interval both
+    land in `[122, 123]` — the flip-sensitive version (≈ 0.5-dex headroom
+    against drift, vs ≈ 1.9 dex for the `[120, 125]` pairing). Same honest
+    scope as `cosmic_horizon_bousso_bound_log10_matches_derived`: band
+    co-membership, not value equality. -/
+theorem cosmic_horizon_bousso_bound_log10_matches_derived_tight :
+    Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) ∈ Set.Icc (122 : ℝ) 123 ∧
+      cosmic_horizon_bousso_bound_log10.interval ⊆ Set.Icc 122 123 :=
+  ⟨cosmic_horizon_dS_log10_in_unit_band, cosmicHorizonBoussoBound_interval_in_unit_band⟩
+
 /-! ## Type checks -/
 
 #check universe_entropy_egan_lineweaver_log10
@@ -565,6 +694,11 @@ theorem schwarzschild_bousso_saturation_ratio_matches_derived (M : ℝ) (hM : M 
 #check bousso_falsifier_universe_entropy
 #check bousso_falsifier_universe_entropy_tight
 #check schwarzschild_exactly_saturates_bousso
+#check @dS_entropy_measured_bracket_tight
+#check @cosmic_horizon_dS_log10_in_unit_band
+#check @cosmicHorizonBoussoBound_interval_in_unit_band
+#check @cosmic_horizon_bousso_bound_log10_matches_derived
+#check @cosmic_horizon_bousso_bound_log10_matches_derived_tight
 #check schwarzschild_bousso_saturation_ratio_matches_derived
 
 /-! ## Long-chain reasoning: 4-measurement witness for Bousso + SMBH dominance -/

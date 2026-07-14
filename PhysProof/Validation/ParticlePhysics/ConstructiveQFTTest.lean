@@ -20,8 +20,8 @@ links:
   value: 0.04644
   uncertainty: 0
   unit: "dimensionless"
-  theory_bound: "(0, inf)"
-  theory_bound_name: "Asymptotic freedom"
+  theory_bound: "[0.04643, 0.04645]"
+  theory_bound_name: "11N/(48π²), N=2, d4 π bounds"
   pass: true
   reference: "Gross & Wilczek, Phys. Rev. Lett. 30 (1973)"
   doi: "10.1103/PhysRevLett.30.1343"
@@ -160,6 +160,7 @@ import PhysProof.Physics.QFT.Constructive.ClusterExpansion
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Real.Pi.Bounds
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -204,6 +205,44 @@ example : betaCoefficient_SUN 2 < betaCoefficient_SUN 3 := by
   unfold betaCoefficient_SUN
   apply div_lt_div_of_pos_right _ (by positivity)
   norm_num
+
+/-- **β₀(SU(2)) lands in `(0.04643, 0.04645)`** — `22/(48π²)` bracketed via
+    the d4 π bounds (true value `0.0464389…`; the d4-certified interval is
+    `(0.04643866, 0.04644162)`, clearing both band edges by ≈ 8.5×10⁻⁶).
+    This is the `beta_coefficient_su2` node's first non-trivial kernel band:
+    until pass 28 its `theory_bound` was the free positivity band `(0, inf)`.
+
+    **Data correction locked in (pass 27→28).** The node's YAML `value:`
+    literal was `0.04647` until s711 batch 1a corrected it to `0.04644`
+    (the correct 4-significant-figure rounding of `22/(48π²) = 0.0464389…`):
+    the kernel band proved here EXCLUDES the old `0.04647`, and no script
+    recomputes the committed decimal from the closed form, so this lock is
+    what keeps the literal honest going forward (the m87-mislabel class —
+    a reader-only defect until kernel-backed). The YAML `theory_bound` is
+    tightened `(0, inf)` → `[0.04643, 0.04645]` in the same landing (a
+    ratchet-legal tighten on both edges), with `theory_bound_name`
+    naming the derivation: `11N/(48π²), N=2, d4 π bounds`. -/
+theorem betaCoefficient_SU2_in_band :
+    (4643 / 100000 : ℝ) < betaCoefficient_SUN 2 ∧
+      betaCoefficient_SUN 2 < 4645 / 100000 := by
+  have h2 : betaCoefficient_SUN 2 = 22 / (48 * Real.pi ^ 2) := by
+    unfold betaCoefficient_SUN; ring
+  have hpos : (0 : ℝ) < 48 * Real.pi ^ 2 := by positivity
+  constructor
+  · rw [h2, lt_div_iff₀ hpos]
+    nlinarith [Real.pi_lt_d4, Real.pi_gt_three]
+  · rw [h2, div_lt_iff₀ hpos]
+    nlinarith [Real.pi_gt_d4, Real.pi_gt_three]
+
+/-- **Omnibus lock for the `beta_coefficient_su2` node:** the 4-digit
+    derived band ∧ positivity (asymptotic freedom, the node's original
+    content). Honest only after the `0.04647 → 0.04644` value correction —
+    see `betaCoefficient_SU2_in_band`'s docstring for the full account. -/
+theorem beta_su2_matches_derived :
+    ((4643 / 100000 : ℝ) < betaCoefficient_SUN 2 ∧
+      betaCoefficient_SUN 2 < 4645 / 100000) ∧
+      0 < betaCoefficient_SUN 2 :=
+  ⟨betaCoefficient_SU2_in_band, betaCoefficient_SUN_pos 2 (by norm_num)⟩
 
 /-! ## Section 2: 2D Yang-Mills Exact Values
 
@@ -451,6 +490,8 @@ produce compiler errors.
 -- Renormalization group definitions
 #check @betaCoefficient_SUN    -- ℕ → ℝ
 #check @betaCoefficient_SUN_pos  -- 1 ≤ N → 0 < betaCoefficient_SUN N
+#check @betaCoefficient_SU2_in_band  -- 0.04643 < β₀(SU2) < 0.04645 (d4 π bounds)
+#check @beta_su2_matches_derived     -- band ∧ positivity, node lock
 #check @asymptotic_freedom_SUN -- 2 ≤ N → ∃ rg, AsymptoticFreedom rg ∧ ...
 #check @coupling_control       -- CouplingRecursion → ...
 #check @coupling_tendsto_zero  -- ... → Tendsto rec.g atTop (𝓝 0)   (g_k → 0)

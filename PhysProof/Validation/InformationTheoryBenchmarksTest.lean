@@ -8,7 +8,7 @@ blocks:
 blockedBy: testable_prediction
 desc: Three benchmark information-theoretic bounds confronted with experimental data — Shannon-Hartley capacity vs V.92 modem throughput, Holevo classical-capacity bound saturated by a qubit, and the Lo-Chau / Shor-Preskill QKD secure-key-rate bound confronted with the Micius satellite (Liao et al. 2017).
 relevance: Information theory is the middle layer of PhysProof's architecture — it bridges Yang-Mills (top) and computation (bottom) via the Wheeler "It from Bit" thesis. This file publishes three canonical bounds that separate sharp information-theoretic predictions from observed experimental performance. Shannon-Hartley (1948) says Gaussian-channel capacity is C = B log2(1 + S/N); the V.92 modem standard (1999) extracts about 53 kbps out of a 3 kHz telephone channel at ~50 dB SNR, for which Shannon gives a ~50 kbps ceiling — the experiment essentially saturates the theoretical limit. Holevo's 1973 bound caps classical information retrievable from any d-dimensional quantum system at log2 d; a qubit therefore cannot transmit more than 1 classical bit per preparation, a bound directly tested in superdense-coding-adjacent experiments. The Lo-Chau / Shor-Preskill secure-key-rate bound R <= 1 - 2 H2(QBER) applies to BB84-class QKD protocols; the Micius satellite (Liao et al., Nature 549 (2017)) achieved QBER ~1.1% with measured secure-key rate well below the theoretical ceiling, giving a sanity check on the bound. Domain information_theory expands from 8 to 11 benchmarks.
-diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + one falsifier (rate > 1 violates Holevo). All numeric facts are rational inequalities closed by norm_num after simp unfolding. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since all three observables are ratios or dimensionless bits-per-use.
+diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + two falsifiers (a sub-Holevo band [0, 0.5] is falsified by the saturating datum 1 ± 0.02; a hypothetical super-Holevo claim 2.5 ± 0.02 is falsified against the instance band [0, 1.02]). All numeric facts are rational inequalities closed by norm_num after simp unfolding. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since all three observables are ratios or dimensionless bits-per-use.
 ref: Shannon Bell Syst. Tech. J. 27 (1948); Holevo Probl. Inf. Transm. 9 (1973); Shor & Preskill PRL 85 (2000); Liao et al. Nature 549 (2017)
 url: https://doi.org/10.1038/nature23655
 links:
@@ -131,11 +131,18 @@ at ~0.1 of that ceiling after error correction and privacy amplification.
 
 All three are textbook bounds with direct experimental witnesses. The
 `_consistent` theorems below certify that each published experimental
-ratio fits within its predicted bound interval. The falsifier
-`holevo_superluminal_rate_falsified` witnesses that any claimed rate
-above `2` bits per qubit preparation (explicitly exceeding the Holevo
-ceiling) is inconsistent with the instance bound — Popper-style
-falsifiability applied to information-theoretic limits.
+ratio fits within its predicted bound interval. Two Popper-style
+falsifiers apply falsifiability to information-theoretic limits:
+`holevo_sub_capacity_falsified` witnesses that a hypothetical theory
+band `[0, 0.5]` (sub-Holevo qubit capacity) is inconsistent with the
+measured `1 ± 0.02` — the interval `[0.98, 1.02]` lies entirely above
+`0.5` (mechanized via the upper edge `1.02 > 0.5`); and
+`holevo_superluminal_rate_falsified` witnesses that a hypothetical
+super-Holevo claim of `2.5 ± 0.02` bits per qubit preparation is
+inconsistent with the instance band `[0, 1.02]` (upper edge
+`2.52 > 1.02`). (Until pass 28 this section named the second falsifier
+without any such declaration existing — the prose described a phantom;
+the theorem now exists below.)
 
 ## References
 
@@ -166,8 +173,10 @@ classical bit per preparation. The Lo-Chau / Shor-Preskill BB84 secure-key-rate
 bound R <= 1 - 2 H2(QBER) bounds realistic QKD experiments; the Micius
 satellite (Liao et al. 2017) at QBER ~1.1% achieves ~12% of its theoretical
 ceiling after error correction and privacy amplification. Each entry is a
-TestablePrediction with a closed rational consistency proof, plus one Popper-
-style falsifier rejecting any claimed qubit rate above the Holevo bound.
+TestablePrediction with a closed rational consistency proof, plus two Popper-
+style falsifiers: one rejecting a hypothetical sub-Holevo capacity band [0, 0.5]
+against the saturating datum, one rejecting a hypothetical super-Holevo claim
+(2.5 ± 0.02 bits per qubit) against the instance band.
 Expands the information_theory domain from 8 to 11 benchmarks.
 -/
 
@@ -376,6 +385,44 @@ theorem holevo_sub_capacity_falsified :
   simp [holevo_qubit_bound] at hd
   linarith [hd.2]
 
+/-- **Hypothetical super-Holevo claim (falsifier probe — NOT a real
+    experiment).** A fictitious measurement asserting 2.5 ± 0.02 classical
+    bits per qubit preparation, 2.5× the Holevo ceiling `log₂ 2 = 1`. Exists
+    solely as the probe datum for `holevo_superluminal_rate_falsified`;
+    deliberately has no `@experiment` YAML entry (it is not an experimental
+    datum — precedent: the hypothetical probes in `GrapheneQHETest` /
+    `MutationTest` are defs without `pass:` entries). -/
+def holevo_superluminal_claim : Measurement where
+  experimentName := "hypothetical super-Holevo claim (falsifier probe)"
+  source := "hypothetical — falsifier probe, not a real experiment"
+  doi := ""
+  year := 2026
+  value := 5 / 2
+  uncertainty := 2 / 100
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Holevo falsifier, super-capacity direction.** The theorem this file's
+    Epistemic-status section promised (and, until pass 28, named without any
+    such declaration existing): a claimed rate of 2.5 ± 0.02 bits per qubit
+    preparation — explicitly exceeding the Holevo ceiling — is inconsistent
+    with the `HolevoQubitTest` instance band `[0, 1.02]`: the upper
+    containment conjunct fails at `2.5 + 0.02 = 2.52 > 1.02`.
+
+    Stated against `TestablePrediction.theoreticalBound` (not a hard-coded
+    band literal) so the flip test is genuine: widening the instance band
+    past `2.48` breaks this proof. Complements
+    `holevo_sub_capacity_falsified` (which falsifies a hypothetical
+    sub-Holevo band against the real saturating datum). -/
+theorem holevo_superluminal_rate_falsified :
+    ¬ (holevo_superluminal_claim.consistentWith
+        (TestablePrediction.theoreticalBound (alpha := HolevoQubitTest))) := by
+  change ¬ (holevo_superluminal_claim.consistentWith (Set.Icc (0 : ℝ) (102 / 100)))
+  intro hc
+  have hd := (Measurement.consistentWith_Icc_iff _ _ _).mp hc
+  simp [holevo_superluminal_claim] at hd
+  linarith [hd.2]
+
 /-! ## Type checks -/
 
 #check shannon_hartley_v92
@@ -392,6 +439,8 @@ theorem holevo_sub_capacity_falsified :
 #check holevoQubitTest_consistent
 #check miciusQKDTest_consistent
 #check holevo_sub_capacity_falsified
+#check holevo_superluminal_claim
+#check holevo_superluminal_rate_falsified
 
 /-! ## Long-chain reasoning: classical / quantum capacity bundle -/
 

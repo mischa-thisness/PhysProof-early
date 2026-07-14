@@ -187,6 +187,8 @@ import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.ParticleZooTest
 -- alpha_s_mz is defined canonically here (dedup 2026-05-29 orphan-integrity pass):
 import PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest
+import PhysProof.Validation.ParticlePhysics.WBosonTest
+import PhysProof.Physics.GUT.CouplingUnification
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -309,8 +311,18 @@ def proton_charge_radius : Measurement where
 
 /-! ## Consistency proofs -/
 
+/-- **The CODATA-2022 α⁻¹ node's declared band, kernel-backed** (pass 28,
+    constraint-repair). The `@experiment` node declares
+    `theory_bound [137.03, 137.04]`, but this theorem's band had lower edge
+    `137` — a kernel/YAML coincidence gap of 0.03 on the lower edge. Now the
+    band = the YAML `theory_bound` exactly (lower-edge tighten `137 →
+    137.03`, strictly stronger under the interval-subset semantics:
+    `v − u = 137.035999156 ≥ 137.03` with margin 0.006). Tight drift
+    protection is carried by `alpha_codata_shift_detected` /
+    `alpha_codata_shift_is_3_1_sigma` and the CasimirQHETest exact-identity
+    lock, not by this band. -/
 theorem alpha_inverse_2022_consistent :
-    alpha_inverse_codata2022.consistentWith (Set.Icc 137 (13704/100)) :=
+    alpha_inverse_codata2022.consistentWith (Set.Icc (13703/100) (13704/100)) :=
   Measurement.consistentWith_Icc _ _ _
     (by simp [alpha_inverse_codata2022]; norm_num)
     (by simp [alpha_inverse_codata2022]; norm_num)
@@ -559,5 +571,83 @@ theorem proton_mass_chain_within_sigma :
 
 #check @proton_mass_chain_exact_gap
 #check @proton_mass_chain_within_sigma
+
+/-! ### Pass 28: the scheme gap guards THIS file's MS-bar literal too -/
+
+/-- **The on-shell tree value sits strictly below THIS file's MS̄ literal's
+    1σ lower edge** — extending the pass-22 scheme lock to the repo's second
+    MS̄ literal. Prior art (cite): `sin_sq_thetaW_onshell_in_band` (WBosonTest,
+    pins the on-shell value in `[0.22337, 0.22339]`, 100× tighter than any
+    band here) and `thetaW_scheme_gap_in_band` (brackets the MS̄/on-shell gap
+    against `GUTTest`'s MS̄ literal `0.23121`). The NEW content is only this:
+    the repo carries TWO distinct MS̄ literals in two files, and pass 22
+    guarded only GUTTest's — this theorem covers `sin2_theta_w` (PDG 2024,
+    PRD 110 030001, `0.23129 ± 0.00004`).
+
+    Scheme/radiative physics (Δr), NOT data tension: the on-shell tree value
+    `1 − m_W²/m_Z² = 0.2233835` sits ≈ 0.0079 below the MS̄ 1σ edge
+    `0.23125`, while the propagated mass uncertainty is ~1.9×10⁻⁴ — the
+    separation is the Sirlin-1980 radiative correction, ≈ 40× the
+    propagated σ.
+
+    Flip semantics: a future scheme mix-up in `sin2_theta_w` (pasting the
+    on-shell `0.223…` into the MS̄ slot) breaks this build, while a
+    legitimate MS̄ refresh (`0.2313`-ish) survives — exactly what the wide
+    `[0.22, 0.24]` band cannot see. -/
+theorem sin2_theta_w_msbar_above_onshell :
+    sin_sq_thetaW_onshell < (sin2_theta_w.value : ℝ) - sin2_theta_w.uncertainty := by
+  unfold sin_sq_thetaW_onshell
+  simp only [w_boson_mass_cms, z_boson_mass_pdg, sin2_theta_w]
+  push_cast
+  norm_num
+
+#check @sin2_theta_w_msbar_above_onshell
+
+/-! ### Pass 28: the GUT-normalized running formula cross-locks the exact literals -/
+
+/-- **The GUT-normalized Weinberg-angle formula, evaluated at THIS repo's
+    exact coupling literals, lands in the same 4-digit band as the
+    independent MS̄ measurement.**
+    `weinbergAngle_running 59.00 29.57 = 88.71/383.71 ≈ 0.23119 ∈
+    [0.2310, 0.2315]` and `sin2_theta_w.value = 0.23129 ∈ [0.2310, 0.2315]`.
+
+    Honest scope (mandatory, per the CouplingUnification caveat): the
+    DERIVED content is the formula's structure
+    `sin²θ_W = 3α₂⁻¹/(5α₁⁻¹ + 3α₂⁻¹)` and its 3/8 GUT limit
+    (`weinbergAngle_at_GUT`); the inputs `59.00`/`29.57` are recorded
+    experimental numerals, NOT an end-to-end first-principles running (the
+    two-loop stack is open). This lock does NOT derive the `[55, 65]`/
+    `[27, 32]` YAML theory_bounds themselves — it cross-locks the central
+    values against the derived formula's output band.
+
+    Prior art (cite): `weak_mixing_angle_matches_derived` (GUTTest) and
+    `weinbergAngle_running_MZ_band` (CouplingUnification). The delta here:
+    exact Measurement literals `59.00`/`29.57` (vs the rounded `59.0`/`29.6`
+    there), the independent MS̄ measurement `0.23129` (PDG 2024) vs GUTTest's
+    `0.23121` (the WBosonTest scheme-gap point — the two MS̄ literals differ
+    by 2σ, absorbed by the shared `[0.2310, 0.2315]` band), and the
+    swap-exclusion negation below, which has no existing counterpart. -/
+theorem gut_normalization_weinberg_matches_derived :
+    weinbergAngle_running (alpha1_inv_mz.value : ℝ) (alpha2_inv_mz.value : ℝ) ∈
+        Set.Icc ((2310 : ℝ)/10000) ((2315 : ℝ)/10000) ∧
+      (sin2_theta_w.value : ℝ) ∈ Set.Icc ((2310 : ℝ)/10000) ((2315 : ℝ)/10000) := by
+  constructor <;>
+    simp [weinbergAngle_running, alpha1_inv_mz, alpha2_inv_mz, sin2_theta_w,
+          Set.mem_Icc] <;>
+    norm_num
+
+/-- **Swap-exclusion honest negation:** feeding the couplings into the
+    GUT-normalization formula in the WRONG order gives
+    `3·59/(5·29.57 + 3·59) = 177/324.85 ≈ 0.5449`, decisively outside the
+    `[0.22, 0.24]` electroweak band — the argument order of the formula is
+    flip-sensitive, not decorative. -/
+theorem gut_normalization_swap_excluded :
+    weinbergAngle_running (alpha2_inv_mz.value : ℝ) (alpha1_inv_mz.value : ℝ) ∉
+      Set.Icc ((22 : ℝ)/100) ((24 : ℝ)/100) := by
+  simp [weinbergAngle_running, alpha1_inv_mz, alpha2_inv_mz, Set.mem_Icc]
+  norm_num
+
+#check @gut_normalization_weinberg_matches_derived
+#check @gut_normalization_swap_excluded
 
 end PhysProof

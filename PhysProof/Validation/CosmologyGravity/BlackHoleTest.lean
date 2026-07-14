@@ -251,6 +251,52 @@ theorem sgra_shadow_consistent_with_gr :
   · simp [sgra_shadow_diameter]; norm_num
   · simp [sgra_shadow_diameter]; norm_num
 
+/-- Sgr A* angular gravitational radius `θ_g = GM/(c²D) = 5.125 μas` from
+    the EHT-independent GRAVITY M/D prior (`M = 4.297×10⁶ M☉`,
+    `D = 8.277 kpc`; GRAVITY S2 astrometry as quoted in EHT ApJL 930
+    L12/L17, ± 0.009 stat). NOT inferred from the EHT ring. -/
+def sgra_theta_g : ℚ := 5125 / 1000
+
+/-- **Asserted → derived: the Kerr prediction `2√27·θ_g` lands in the GR
+    window AND inside the measured ring's 1σ interval.** Until pass 28 the
+    `[47, 56]` band was backed only by containment of the measured value
+    (`sgra_shadow_consistent_with_gr`) — nothing derived it from the Kerr
+    geometry. Here the a-priori prediction `2√27·θ_g ∈ [53.1975, 53.30]`
+    (via the bracket `5.19 ≤ √27 < 5.20`; true point `53.2606 μas`) is
+    proved to lie (i) in the GR window `[47, 56]` and (ii) inside the
+    measured `51.8 ± 2.3` interval `[49.5, 54.1]` — upper margin `0.80`.
+
+    **DERIVED vs CITED (honest scope):** DERIVED = the band memberships of
+    `2√27·θ_g`. CITED = `θ_g` itself (GRAVITY S2-astrometry M/D prior,
+    EHT-independent — non-circular); the `√27` null-geodesic origin
+    (Bardeen 1973 / Synge 1966 — no Lorentzian-geometry layer in-repo);
+    AND the ring↔shadow calibration: `sgra_shadow_diameter` transcribes the
+    EHT **ring**-diameter figure, while `2√27·θ_g` predicts the **shadow**
+    diameter (see the `eht_shadow_shared_literal_co_lock` scope note in
+    `BlackHoleShadowTest.lean`); their ~10% model-dependent agreement is
+    EHT Paper VI's calibration — cited, not derived. Conjunct (ii) silently
+    relies on that calibration.
+
+    **Spin caveat:** `2√27` is the Schwarzschild coefficient; Kerr spin +
+    inclination lower the diameter coefficient by up to ~7.5% (extremal:
+    ~49.2 μas) — absorbed by both band widths.
+
+    **Flip test:** an EHT re-analysis to `51.8 ± 1.3` (`[50.5, 53.1]`)
+    breaks conjunct (ii) at `53.1 < 53.1975`; a GRAVITY `θ_g ≥ 5.28` also
+    breaks it. -/
+theorem sgra_kerr_diameter_matches_derived :
+    2 * Real.sqrt 27 * (sgra_theta_g : ℝ) ∈ Set.Icc (47 : ℝ) 56 ∧
+      2 * Real.sqrt 27 * (sgra_theta_g : ℝ) ∈
+        Set.Icc ((sgra_shadow_diameter.value : ℝ) - (sgra_shadow_diameter.uncertainty : ℝ))
+                ((sgra_shadow_diameter.value : ℝ) + (sgra_shadow_diameter.uncertainty : ℝ)) := by
+  have h1 : (519 / 100 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2 : Real.sqrt 27 < 520 / 100 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  simp only [sgra_theta_g, sgra_shadow_diameter, Set.mem_Icc]
+  push_cast
+  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> nlinarith [h1, h2]
+
 /-- Both M87* and Sgr A* shadows fall within the combined GR prediction
     window [38, 56] μas, demonstrating GR consistency across mass scales.
     M87* is ~1500x more massive than Sgr A*, yet both shadows match
@@ -350,6 +396,8 @@ theorem m87MassTest_consistent_with_estimate_bracket :
 #check m87_shadow_consistent_with_gr
 #check m87_bh_mass_consistent_with_estimate_bracket
 #check sgrAShadowTest_consistent
+#check sgra_theta_g
+#check @sgra_kerr_diameter_matches_derived
 #check m87MassTest_consistent_with_estimate_bracket
 #check sgra_shadow_consistent_with_gr
 #check m87_sgra_independent

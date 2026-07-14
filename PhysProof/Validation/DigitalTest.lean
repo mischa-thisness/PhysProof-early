@@ -23,7 +23,7 @@ links:
   uncertainty: 18
   unit: "1e-41 m"
   theory_bound: "[1600000, 1700000]"
-  theory_bound_name: "Planck scale"
+  theory_bound_name: "Planck scale [derived: hG/(2 pi c^3) in-kernel, see planck_length_band_matches_derived]"
   pass: true
   reference: "CODATA 2018, Tiesinga et al."
   doi: "10.1103/RevModPhys.93.025010"
@@ -203,6 +203,59 @@ theorem holometer_consistency :
   rw [Measurement.consistentWith_Icc_iff]
   constructor <;> simp [holometer_null_result]
 
+/-! ## Pass 28: the Planck-length band, derived from ℏG/c³ in-kernel
+
+Until pass 28 the `[1600000, 1700000]` (10⁻⁴¹ m) window was backed only by
+containment of the CODATA literal. The locks below recompute
+`l_P² = ℏG/c³ = hG/(2πc³)` from the defining constants — `h` SI-exact,
+`G` CODATA, `c` exact — and land it in the squared window (coarse) and the
+squared CODATA 1σ interval (tight). Stated over bare reals in METERS,
+deliberately sidestepping the pre-existing `Dimension.dimensionless` wart on
+`planck_length_codata` (a length stored in 10⁻⁴¹ m units). -/
+
+/-- **The derived `l_P² = hG/(2πc³)` lands in the squared Planck-scale
+    window** `[(1.6×10⁻³⁵)², (1.7×10⁻³⁵)²]` — the node's `theory_bound`,
+    squared. Inputs: `h = 6.62607015×10⁻³⁴ J·s` (SI 2019 exact),
+    `G = 6.6743×10⁻¹¹ m³kg⁻¹s⁻²` (CODATA 2018 = 2022, see
+    `gravitational_constant_scaled` in `FundamentalConstantsTest.lean` for
+    the in-repo provenance anchor), `c = 299792458 m/s` (exact); π via the
+    d6 Mathlib bounds. Derived value `2.6122803×10⁻⁷⁰ m²`
+    (`l_P = 1.6162550×10⁻³⁵ m`).
+
+    Flip content: the coarse window excludes the no-2π error
+    (`hG/c³ ≈ 1.64×10⁻⁶⁹`) and the factor-2 error
+    (`hG/(4πc³) ≈ 1.31×10⁻⁷⁰`) — both fall outside. -/
+theorem planck_length_band_matches_derived :
+    ((662607015/10^42 : ℝ) * (66743/10^15)) / (2 * Real.pi * (299792458 : ℝ)^3) ∈
+      Set.Icc ((1600000/10^41 : ℝ)^2) ((1700000/10^41 : ℝ)^2) := by
+  rw [Set.mem_Icc]
+  constructor
+  · rw [le_div_iff₀ (by positivity)]
+    nlinarith [Real.pi_lt_d6]
+  · rw [div_le_iff₀ (by positivity)]
+    nlinarith [Real.pi_gt_d6]
+
+/-- **The derived `l_P²` lands in the squared CODATA 1σ interval**
+    `[(1.616237×10⁻³⁵)², (1.616273×10⁻³⁵)²]` = `(1.616255(18)×10⁻³⁵)²` —
+    ~13× headroom (2.2×10⁻⁵ relative margin per side vs ≤ 1.7×10⁻⁶ total
+    π-bracket + rounding slack). Excludes ~2σ G drift.
+
+    **Definitional-recomputation caveat (mandatory):** CODATA's `l_P` is by
+    definition COMPUTED from `ℏ = h/2π`, `G`, `c` — the formula
+    `√(ℏG/c³)` is the *definition* of `l_P` (cited to CODATA / Tiesinga et
+    al.), so this is a kernel recomputation-consistency lock, not an
+    independent experimental test — the same honesty class as this file's
+    s647 holometer `witness_level: definitional` note. -/
+theorem planck_length_1sigma_matches_derived :
+    ((662607015/10^42 : ℝ) * (66743/10^15)) / (2 * Real.pi * (299792458 : ℝ)^3) ∈
+      Set.Icc ((1616237/10^41 : ℝ)^2) ((1616273/10^41 : ℝ)^2) := by
+  rw [Set.mem_Icc]
+  constructor
+  · rw [le_div_iff₀ (by positivity)]
+    nlinarith [Real.pi_lt_d6]
+  · rw [div_le_iff₀ (by positivity)]
+    nlinarith [Real.pi_gt_d6]
+
 #check planck_length_codata
 #check holometer_null_result
 #check planck_length_positive
@@ -210,5 +263,7 @@ theorem holometer_consistency :
 #check planckLengthTest_consistent
 #check HolographicNoiseTest
 #check holometer_consistency
+#check @planck_length_band_matches_derived
+#check @planck_length_1sigma_matches_derived
 
 end PhysProof

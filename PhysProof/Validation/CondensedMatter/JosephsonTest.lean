@@ -118,8 +118,15 @@ SI 2019 redefinition of the volt is built on exactly this relation.
 - `flux_quantum_matches_h_over_2e`         : Deaver-Fairbank interval [2.04, 2.10] contains theoretical 2.0678
 - `shapiro_step_confirms_josephson_relation` : 10 GHz -> 20.68 microV theoretical; recorded 20.7 +- 0.5 (idealized-drive value, see citation correction)
 - `zero_tunneling_falsified`               : any theory predicting K_J = 0 (no Cooper-pair tunneling) is falsified
-- `josephson_eras_disjoint_from_zero`      : CGPM 1988 interval disjoint from {0}
+- `josephson_excludes_zero`                : CGPM 1988 interval [483597.7, 483598.1] excludes 0
 - `josephsonCgpmTest_consistent`           : TestablePrediction consistency
+- `josephson_constant_matches_derived`     : derived 2e/h value lands in [483597.847, 483597.849] and in the CGPM window (pass 21)
+- `josephson_si_literal_encloses_derived`  : SI-2019 literal ± uncertainty encloses the derived 2e/h value (pass 25)
+- `flux_quantum_matches_derived`           : derived h/2e value lands in [2.06, 2.08] ⊆ the Deaver-Fairbank band
+- `shapiro_step_matches_ac_relation`       : AC-Josephson voltage identity ∧ Shapiro-step band consistency
+- `shapiro_step_matches_derived`           : derived 10-GHz step lands in [20.6, 20.8] ⊆ [20.2, 21.2] (pass 21)
+- `josephson_cgpm_disjoint_from_classical` : CGPM measurement inconsistent with the classical band [0, 1]
+- `josephson_long_chain_metrology_quantization_falsifier` : long-chain falsifier tying SI metrology to flux quantization
 
 ## References
 

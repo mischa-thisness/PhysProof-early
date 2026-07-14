@@ -629,11 +629,72 @@ theorem mm_ratio_dim6_eq_closed_form : mm_ratio_dim6.value = mmRatio 6 := by
 theorem mm_ratio_dim7_eq_closed_form : mm_ratio_dim7.value = mmRatio 7 := by
   simp [mm_ratio_dim7, mmRatio_seven]
 
+/-! ## The inversion window excludes the neighboring integer dimensions (pass 28)
+
+The base file's `mm_dim_inferred_from_ratio` node (`d_MM = 4 ± 0.5` when
+`f ∈ [1/70, 1/50]`) carries its `[3.5, 4.5]` band as a free assertion — the
+full continuum derivation needs Γ-function inversion (infeasible in-kernel).
+The INTEGER-resolution content, however, is derivable from the landed closed
+form: `f(3) = 1/16 = 0.0625 > 1/50` and `f(5) = 1/224 ≈ 0.00446 < 1/70`
+(consistent with `f` strictly decreasing in `d`: d = 3 is excluded ABOVE the
+window, d = 5 BELOW), while `f(4) = 1/60` lies inside. This section upgrades
+the coarse window from a free assertion to a kernel exclusion of every
+*neighboring* integer dimension. -/
+
+/-- **Any observed ratio in the inversion window `[1/70, 1/50]` provably
+    differs from `f(3)` and `f(5)`, and `f(4)` lies inside** — the
+    integer-resolution backing of the base file's coarse `[3.5, 4.5]`
+    dimension window, from the closed form alone (`mmRatio_three` in the
+    base file, `mmRatio_five` here, `mmRatio_four` for membership).
+
+    **Honest scope (why this is NOT named `mm_window_unique_integer_dim`):**
+    the kernel content is exactly the `{d = 3, d = 5}` exclusion plus d = 4
+    membership. Uniqueness over ALL integer dimensions — in particular the
+    exclusion of every `d ≥ 5` — remains conditional on the UNPROVED all-d
+    monotonicity/ceiling of the estimator: `mm_hi_ratio_falsifier` takes
+    that ceiling as its `h_below_ceiling` *hypothesis*, and only the
+    pairwise 5/6/7 orderings exist as theorems. (d = 2 is excluded by the
+    companion `mm_window_excludes_dim2` below.)
+
+    **Convention disclaimer (as its siblings carry):** these are
+    **chain-abundance** values — `f(3) = 1/16` is the chain-abundance d = 3
+    value; the causal-fraction estimator's d = 3 value differs, and under
+    that convention `f(4) = 1/20 > 1/50` would leave the window entirely.
+    A silent convention switch or a window drift that admits `1/16` breaks
+    this proof — by design (hb-417 flip sensitivity). -/
+theorem mm_window_excludes_neighbor_integer_dims (f_obs : ℝ)
+    (hlow : (1 : ℝ) / 70 ≤ f_obs) (hhigh : f_obs ≤ 1 / 50) :
+    f_obs ≠ ((mmRatio 3 : ℚ) : ℝ) ∧ f_obs ≠ ((mmRatio 5 : ℚ) : ℝ) ∧
+      ((mmRatio 4 : ℚ) : ℝ) ∈ Set.Icc (1 / 70 : ℝ) (1 / 50) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro h
+    rw [mmRatio_three] at h
+    push_cast at h
+    linarith
+  · intro h
+    rw [mmRatio_five] at h
+    push_cast at h
+    linarith
+  · rw [mmRatio_four, Set.mem_Icc]
+    refine ⟨by norm_num, by norm_num⟩
+
+/-- Free sharpening: the window also excludes d = 2 (`f(2) = 1/4 > 1/50`,
+    via `mmRatio_two`; only the window's upper edge is needed). Same
+    chain-abundance convention and honest scope as the omnibus above. -/
+theorem mm_window_excludes_dim2 (f_obs : ℝ) (hhigh : f_obs ≤ 1 / 50) :
+    f_obs ≠ ((mmRatio 2 : ℚ) : ℝ) := by
+  intro h
+  rw [mmRatio_two] at h
+  push_cast at h
+  linarith
+
 #check mmRatio_five
 #check mmRatio_six
 #check mmRatio_seven
 #check mm_ratio_dim5_eq_closed_form
 #check mm_ratio_dim6_eq_closed_form
 #check mm_ratio_dim7_eq_closed_form
+#check @mm_window_excludes_neighbor_integer_dims
+#check @mm_window_excludes_dim2
 
 end PhysProof

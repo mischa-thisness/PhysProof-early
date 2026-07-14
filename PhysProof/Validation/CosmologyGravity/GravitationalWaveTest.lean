@@ -119,8 +119,8 @@ contagion: 0
   value: 400000
   uncertainty: 40000
   unit: "km^2"
-  theory_bound: "[200000, 800000]"
-  theory_bound_name: "Hawking 1971 area-theorem floor: A_final >= A_initial"
+  theory_bound: "[216000, 800000]"
+  theory_bound_name: "Hawking 1971 area-theorem floor at the initial-area 1σ-lower corner: A_final >= A_initial − σ = 216000 km²"
   pass: true
   reference: "LIGO-Virgo-KAGRA, Phys. Rev. Lett. (2025), arXiv:2509.08054"
   doi: "10.1103/PhysRevLett.kw5g-d732"
@@ -267,7 +267,12 @@ def gw150914_energy_radiated : Measurement where
 
 /-- Speed of gravity measurement from GW170817 + GRB 170817A.
     |c_g/c - 1| < 5 × 10⁻¹⁶ — gravity travels at the speed of light.
-    We encode c_g/c = 1.00 ± 0.000000000000001.
+    We encode c_g/c = 1 with `uncertainty := 0` — a deliberate collapse to
+    the point value: the constraint half-width (≲ 10⁻¹⁵) sits ~12 orders of
+    magnitude below the [0.999, 1.001] theory band, so it changes no
+    downstream check. Note ℚ could encode 5/10^16 exactly; the 0 is a
+    modeling choice that understates the true half-width (see the in-line
+    comment).
     Reference: Abbott et al., ApJL 848, L13 (2017). -/
 def speed_of_gravity : Measurement where
   experimentName := "Speed of gravity c_g/c (GW170817)"
@@ -314,6 +319,15 @@ def gw250114_initial_total_area : Measurement where
     (240,000 km²). This is the direct empirical content of Hawking's
     1971 area theorem at high credibility. Used by the GW250114
     area-law witness in `Foundations/Holography/AreaTheoremGW250114.lean`.
+
+    Its theory band's lower edge `216000 km²` (pass 28) is the
+    **initial-area 1σ-lower corner** (240000 − 24000): the Hawking floor
+    `A_final ≥ A_initial` evaluated at the initial measurement's lower
+    corner, so a final-area revision below 216000 now fails the band
+    where the old `200000` edge silently tolerated floor violation (per
+    `gw250114_area_increase_1sigma`'s honest-scope note, the ±24000/±40000
+    half-widths are conservative encodings of the LVK "< 10%" credible
+    language, not published Gaussian 1σ).
     Reference: LIGO-Virgo-KAGRA, arXiv:2509.08054 (2025). -/
 def gw250114_final_area : Measurement where
   experimentName := "GW250114 remnant horizon area"
@@ -383,6 +397,120 @@ theorem gravitySpeedTest_consistent :
   apply Measurement.consistentWith_Icc
   · simp [speed_of_gravity]; norm_num
   · simp [speed_of_gravity]; norm_num
+
+/-! ## TestablePrediction instances for the remaining seven nodes (pass 28)
+
+Until pass 28 this file had 8 `@experiment pass: true` nodes and exactly ONE
+`TestablePrediction` instance (`GravitySpeedTest`) — the other seven
+measurements had no kernel witness anywhere for their declared bands. Each
+instance below takes its `theoreticalBound` verbatim from the committed YAML
+band (ratchet-legal); the energy node keeps its committed OPEN interval
+`(0, 10)` as `Set.Ioo` (an `Icc` would widen it). -/
+
+inductive GW150914FinalMassTest : Type
+inductive GW150914PrimaryMassTest : Type
+inductive GW150914SecondaryMassTest : Type
+inductive GW150914EnergyRadiatedTest : Type
+inductive LigoBBHCountTest : Type
+inductive GW250114InitialAreaTest : Type
+inductive GW250114FinalAreaTest : Type
+
+/-- GW150914 final mass 62.2 ± 3.7 M☉ ∈ [50, 80] (GR BBH merger range). -/
+noncomputable instance : TestablePrediction GW150914FinalMassTest where
+  theoreticalBound := Set.Icc 50 80
+  measurement := gw150914_final_mass
+
+/-- GW150914 primary mass 36 ± 5 M☉ ∈ [20, 80]. LOOSE sanity band; its
+    value here is coverage (the kernel witness for the node's `pass: true`),
+    not precision. -/
+noncomputable instance : TestablePrediction GW150914PrimaryMassTest where
+  theoreticalBound := Set.Icc 20 80
+  measurement := gw150914_primary_initial_mass
+
+/-- GW150914 secondary mass 29 ± 4 M☉ ∈ [20, 80]. LOOSE sanity band; its
+    value here is coverage (the kernel witness for the node's `pass: true`),
+    not precision. -/
+noncomputable instance : TestablePrediction GW150914SecondaryMassTest where
+  theoreticalBound := Set.Icc 20 80
+  measurement := gw150914_secondary_initial_mass
+
+/-- GW150914 radiated energy 3.0 ± 0.5 M☉c² ∈ (0, 10) — the committed OPEN
+    interval, kept as `Set.Ioo` (an `Icc 0 10` would widen the band). -/
+noncomputable instance : TestablePrediction GW150914EnergyRadiatedTest where
+  theoreticalBound := Set.Ioo 0 10
+  measurement := gw150914_energy_radiated
+
+/-- LIGO/Virgo BBH count 90 ± 5 ∈ [10, 500]. LOOSE sanity band; its value
+    here is coverage (the kernel witness for the node's `pass: true`), not
+    precision. -/
+noncomputable instance : TestablePrediction LigoBBHCountTest where
+  theoreticalBound := Set.Icc 10 500
+  measurement := ligo_bbh_count
+
+/-- GW250114 pre-merger total area 240000 ± 24000 km² ∈ [100000, 500000]. -/
+noncomputable instance : TestablePrediction GW250114InitialAreaTest where
+  theoreticalBound := Set.Icc 100000 500000
+  measurement := gw250114_initial_total_area
+
+/-- GW250114 remnant area 400000 ± 40000 km² ∈ [216000, 800000] — the
+    pass-28 band whose lower edge is the Hawking floor at the initial-area
+    1σ-lower corner (see the Measurement docstring). -/
+noncomputable instance : TestablePrediction GW250114FinalAreaTest where
+  theoreticalBound := Set.Icc 216000 800000
+  measurement := gw250114_final_area
+
+theorem gw150914FinalMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := GW150914FinalMassTest) := by
+  change gw150914_final_mass.consistentWith (Set.Icc 50 80)
+  apply Measurement.consistentWith_Icc
+  · simp [gw150914_final_mass]; norm_num
+  · simp [gw150914_final_mass]; norm_num
+
+theorem gw150914PrimaryMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := GW150914PrimaryMassTest) := by
+  change gw150914_primary_initial_mass.consistentWith (Set.Icc 20 80)
+  apply Measurement.consistentWith_Icc
+  · simp [gw150914_primary_initial_mass]; norm_num
+  · simp [gw150914_primary_initial_mass]; norm_num
+
+theorem gw150914SecondaryMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := GW150914SecondaryMassTest) := by
+  change gw150914_secondary_initial_mass.consistentWith (Set.Icc 20 80)
+  apply Measurement.consistentWith_Icc
+  · simp [gw150914_secondary_initial_mass]; norm_num
+  · simp [gw150914_secondary_initial_mass]; norm_num
+
+/-- `[2.5, 3.5] ⊂ (0, 10)` strictly at both corners — the `Set.Ioo` case
+    follows the proven `stringTensionTest_consistent` pattern
+    (`GlueballTest.lean`). -/
+theorem gw150914EnergyRadiatedTest_consistent :
+    TestablePrediction.isConsistent (alpha := GW150914EnergyRadiatedTest) := by
+  change gw150914_energy_radiated.consistentWith (Set.Ioo 0 10)
+  intro x hx
+  simp [Measurement.interval, gw150914_energy_radiated, Set.mem_Ioo,
+        Set.mem_Icc] at *
+  exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
+theorem ligoBBHCountTest_consistent :
+    TestablePrediction.isConsistent (alpha := LigoBBHCountTest) := by
+  change ligo_bbh_count.consistentWith (Set.Icc 10 500)
+  apply Measurement.consistentWith_Icc
+  · simp [ligo_bbh_count]; norm_num
+  · simp [ligo_bbh_count]; norm_num
+
+theorem gw250114InitialAreaTest_consistent :
+    TestablePrediction.isConsistent (alpha := GW250114InitialAreaTest) := by
+  change gw250114_initial_total_area.consistentWith (Set.Icc 100000 500000)
+  apply Measurement.consistentWith_Icc
+  · simp [gw250114_initial_total_area]; norm_num
+  · simp [gw250114_initial_total_area]; norm_num
+
+theorem gw250114FinalAreaTest_consistent :
+    TestablePrediction.isConsistent (alpha := GW250114FinalAreaTest) := by
+  change gw250114_final_area.consistentWith (Set.Icc 216000 800000)
+  apply Measurement.consistentWith_Icc
+  · simp [gw250114_final_area]; norm_num
+  · simp [gw250114_final_area]; norm_num
 
 #check gw150914_final_mass
 #check gw150914_energy_radiated
@@ -507,6 +635,57 @@ theorem gw150914_long_chain_mass_energy_conservation_1sigma :
   · -- c_g/c = 1 exactly (uses existing gravity_speed_equals_c)
     exact gravity_speed_equals_c
 
+/-- **GW150914 mass deficit reproduces the radiated energy within its
+    published uncertainty (coherence lock).** Central values:
+    `M₁ + M₂ − M_f = 36 + 29 − 62.2 = 2.8 M☉`; `E_rad = 3.0 M☉c²`;
+    `|2.8 − 3.0| = 0.2 ≤ 0.5` = the encoded `E_rad` half-width. Tightens
+    the conservation bound `gw150914_mass_energy_conservation_consistent`
+    (`Foundations/Holography/AreaTheorem.lean`, `|Δ| ≤ u₁ + u₂ = 9`,
+    factor-45 slack) to the SMALLEST single uncertainty in the four-literal
+    budget; any ≥ 0.3 M☉ drift in any one central literal breaks it (e.g.
+    GWTC-2.1's `M_f = 63.1` alone gives `|1.9 − 3.0| = 1.1 > 0.5`).
+
+    **Honest scope (1):** this is a COHERENCE check of the four published
+    central values, not an independent conservation test — LVK derives
+    `E_rad` from the same mass posteriors (`E ≈ (M₁+M₂−M_f)c²` per
+    posterior sample), so agreement is expected by construction of the
+    source analysis; the lock certifies that the project's encoded
+    literals faithfully carry that coherence.
+
+    **Honest scope (2):** the `±0.5` is PRL 116, 061102's 90%-credible
+    half-width (all quoted GW150914 uncertainties are 90% CIs), NOT a
+    Gaussian 1σ; the lock is interval arithmetic on the encoded
+    uncertainty field and claims no statistical significance.
+
+    Additive alongside (does not replace) the `AreaTheorem.lean`
+    `u₁ + u₂` version. -/
+theorem gw150914_mass_deficit_matches_radiated_energy_within_uncertainty :
+    |((gw150914_primary_initial_mass.value : ℝ) +
+        (gw150914_secondary_initial_mass.value : ℝ) -
+        (gw150914_final_mass.value : ℝ)) -
+      (gw150914_energy_radiated.value : ℝ)| ≤
+      (gw150914_energy_radiated.uncertainty : ℝ) := by
+  simp only [gw150914_primary_initial_mass, gw150914_secondary_initial_mass,
+             gw150914_final_mass, gw150914_energy_radiated]
+  push_cast
+  rw [abs_le]
+  refine ⟨?_, ?_⟩ <;> norm_num
+
 #check gw150914_long_chain_mass_energy_conservation_1sigma
+#check gw150914_mass_deficit_matches_radiated_energy_within_uncertainty
+#check GW150914FinalMassTest
+#check GW150914PrimaryMassTest
+#check GW150914SecondaryMassTest
+#check GW150914EnergyRadiatedTest
+#check LigoBBHCountTest
+#check GW250114InitialAreaTest
+#check GW250114FinalAreaTest
+#check gw150914FinalMassTest_consistent
+#check gw150914PrimaryMassTest_consistent
+#check gw150914SecondaryMassTest_consistent
+#check gw150914EnergyRadiatedTest_consistent
+#check ligoBBHCountTest_consistent
+#check gw250114InitialAreaTest_consistent
+#check gw250114FinalAreaTest_consistent
 
 end PhysProof

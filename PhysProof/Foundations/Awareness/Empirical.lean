@@ -149,7 +149,7 @@ noncomputable def pdgCodataBenchmarkEmpirical : IntervalBenchmark where
     [ { measured := hydrogen_1s_2s,
         predictedLo := 2465000000000000, predictedHi := 2468000000000000 },
       { measured := z_boson_mass,                predictedLo := 88,        predictedHi := 95 },
-      { measured := alpha_inverse_codata2022,    predictedLo := 137,       predictedHi := 13704/100 },
+      { measured := alpha_inverse_codata2022,    predictedLo := 13703/100, predictedHi := 13704/100 },
       { measured := proton_electron_mass_ratio,  predictedLo := 1836,      predictedHi := 1837 },
       { measured := sin2_theta_w,                predictedLo := 22/100,    predictedHi := 24/100 },
       { measured := rydberg_constant,            predictedLo := 10973731,  predictedHi := 10973732 },

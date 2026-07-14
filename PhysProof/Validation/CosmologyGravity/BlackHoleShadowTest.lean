@@ -65,12 +65,12 @@ breaks: The inside-the-band checks are arithmetic containment of fixed rational 
   doi: "10.3847/2041-8213/ac6674"
   year: 2022
   lab: "Event Horizon Telescope (global VLBI array)"
-- name: kerr_shadow_diameter_coefficient
-  display_name: "Kerr shadow diameter coefficient √27 ≈ 5.196 GM/c²"
-  lean_def: kerr_shadow_diameter_coefficient
+- name: kerr_shadow_radius_coefficient
+  display_name: "Kerr shadow radius coefficient √27 ≈ 5.196 GM/c²"
+  lean_def: kerr_shadow_radius_coefficient
   value: 5.196
   uncertainty: 0.005
-  unit: "dimensionless (shadow diameter / GMc⁻² D⁻¹ for Schwarzschild)"
+  unit: "dimensionless (shadow radius / GM c⁻² D⁻¹ for Schwarzschild)"
   theory_bound: "[5, 6]"
   theory_bound_name: "Kerr shadow: near-spin-independent coefficient √27 ≈ 5.196 for Schwarzschild, ~5.0-5.2 for extremal Kerr"
   pass: true
@@ -89,7 +89,7 @@ predicts the apparent angular diameter of supermassive black holes.
 
 - `eht_m87_2019_ring_diameter_uas`     : 42 ± 3 μas (EHT 2019 M87*)
 - `eht_sgr_a_2022_ring_diameter_uas`   : 51.8 ± 2.3 μas (EHT 2022 Sgr A*)
-- `kerr_shadow_diameter_coefficient`   : √27 ≈ 5.196 (Schwarzschild limit)
+- `kerr_shadow_radius_coefficient`   : √27 ≈ 5.196 (Schwarzschild limit)
 
 ## Physics context
 
@@ -249,13 +249,16 @@ def eht_sgr_a_2022_ring_diameter_uas : Measurement where
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
-/-- **Kerr shadow coefficient** `√27 ≈ 5.196` (Schwarzschild limit).
+/-- **Kerr shadow radius coefficient** `√27 ≈ 5.196` (Schwarzschild limit).
     The dimensionless shadow *radius* in units of `GM/c²` is `√27`;
     the *diameter* is `2√27 ≈ 10.39`. Slight spin-dependence for Kerr
     stays within `±0.2` of the Schwarzschild value across the full
     range of spin parameters (Takahashi 2004). Rational literal to
-    4-decimal precision. -/
-def kerr_shadow_diameter_coefficient : Measurement where
+    4-decimal precision. (Renamed from `kerr_shadow_diameter_coefficient`
+    in pass 28: the stored value is and always was the RADIUS coefficient —
+    the old name was the mislabel the s709 lock
+    `kerr_diameter_coefficient_not_in_radius_band` guards against.) -/
+def kerr_shadow_radius_coefficient : Measurement where
   experimentName := "Kerr shadow coefficient √27 ≈ 5.196 (Schwarzschild)"
   source := "Bardeen 1973 Black Holes (Les Houches); Synge MNRAS 131, 463 (1966)"
   doi := "10.1093/mnras/131.3.463"
@@ -278,9 +281,9 @@ theorem eht_sgr_a_2022_ring_diameter_uas_value :
   simp [eht_sgr_a_2022_ring_diameter_uas]
 
 /-- Kerr coefficient central value equals 5.196 (= 5196/1000). -/
-theorem kerr_shadow_diameter_coefficient_value :
-    (kerr_shadow_diameter_coefficient.value : ℝ) = 5196 / 1000 := by
-  simp [kerr_shadow_diameter_coefficient]
+theorem kerr_shadow_radius_coefficient_value :
+    (kerr_shadow_radius_coefficient.value : ℝ) = 5196 / 1000 := by
+  simp [kerr_shadow_radius_coefficient]
 
 /-- Despite a ~1600× mass ratio between M87* and Sgr A*, their
     angular diameters as seen from Earth are within factor 1.3 of
@@ -297,9 +300,9 @@ theorem m87_smaller_than_sgr_a_in_uas :
 /-- Kerr coefficient lies inside the canonical `[5, 6]` band (fits
     both Schwarzschild √27 ≈ 5.196 and extremal Kerr ~ 5.0-5.2). -/
 theorem kerr_coefficient_in_physical_band :
-    (5 : ℝ) ≤ (kerr_shadow_diameter_coefficient.value : ℝ) ∧
-    (kerr_shadow_diameter_coefficient.value : ℝ) ≤ 6 := by
-  simp [kerr_shadow_diameter_coefficient]
+    (5 : ℝ) ≤ (kerr_shadow_radius_coefficient.value : ℝ) ∧
+    (kerr_shadow_radius_coefficient.value : ℝ) ≤ 6 := by
+  simp [kerr_shadow_radius_coefficient]
   refine ⟨?_, ?_⟩ <;> norm_num
 
 /-- Both EHT measurements are strictly positive (sanity check:
@@ -335,7 +338,7 @@ noncomputable instance : TestablePrediction EHTSgrA2022Test where
     interval). -/
 noncomputable instance : TestablePrediction KerrShadowCoefficientTest where
   theoreticalBound := Set.Icc (518/100) (521/100)
-  measurement := kerr_shadow_diameter_coefficient
+  measurement := kerr_shadow_radius_coefficient
 
 /-! ## Consistency proofs -/
 
@@ -353,10 +356,10 @@ theorem ehtSgrA2022Test_consistent :
 
 theorem kerrShadowCoefficientTest_consistent :
     TestablePrediction.isConsistent (alpha := KerrShadowCoefficientTest) := by
-  change kerr_shadow_diameter_coefficient.consistentWith
+  change kerr_shadow_radius_coefficient.consistentWith
          (Set.Icc (518/100) (521/100))
   rw [Measurement.consistentWith_Icc_iff]
-  refine ⟨?_, ?_⟩ <;> simp [kerr_shadow_diameter_coefficient] <;> norm_num
+  refine ⟨?_, ?_⟩ <;> simp [kerr_shadow_radius_coefficient] <;> norm_num
 
 /-- The closed-form Schwarzschild photon-ring shadow-radius coefficient
     `√27 = 3√3` (Synge 1966 / Bardeen 1973) lies inside the node's asserted band
@@ -399,7 +402,8 @@ theorem kerr_shadow_coefficient_matches_derived :
     claimed for this node, NOT a new derivation, and NOT a null-geodesic
     derivation of `√27` from the metric — that physical input stays cited).
     `√27` is the shadow *radius* coefficient in `b_crit = √27·GM/c²`; the
-    node's "diameter" naming refers to the observable `2·b_crit`. -/
+    node's former "diameter" naming (renamed `kerr_shadow_radius_coefficient`
+    in pass 28) referred to the observable `2·b_crit`. -/
 theorem kerr_shadow_coefficient_in_measured_sigma_band :
     Real.sqrt 27 ∈ Set.Icc (5191 / 1000 : ℝ) (5201 / 1000) := by
   rw [Set.mem_Icc]
@@ -443,10 +447,10 @@ theorem sgr_a_over_m87_ratio_in_coincidence_band :
 
 #check eht_m87_2019_ring_diameter_uas
 #check eht_sgr_a_2022_ring_diameter_uas
-#check kerr_shadow_diameter_coefficient
+#check kerr_shadow_radius_coefficient
 #check eht_m87_2019_ring_diameter_uas_value
 #check eht_sgr_a_2022_ring_diameter_uas_value
-#check kerr_shadow_diameter_coefficient_value
+#check kerr_shadow_radius_coefficient_value
 #check m87_smaller_than_sgr_a_in_uas
 #check kerr_coefficient_in_physical_band
 #check eht_measurements_positive
@@ -466,13 +470,13 @@ theorem sgr_a_over_m87_ratio_in_coincidence_band :
 
     ### The chain
 
-    1. **Kerr theoretical coefficient** (`kerr_shadow_diameter_coefficient`):
+    1. **Kerr theoretical coefficient** (`kerr_shadow_radius_coefficient`):
        the dimensionless Schwarzschild shadow *radius* coefficient
        is `√27 ≈ 5.196` (Bardeen 1973, Synge 1966); the diameter
-       coefficient is `2√27 ≈ 10.392` (the def's "diameter" name is
-       legacy — see the scope note on
-       `kerr_shadow_coefficient_in_measured_sigma_band` and the s709
-       lock `kerr_diameter_coefficient_not_in_radius_band`). The 1σ
+       coefficient is `2√27 ≈ 10.392` (the def's former "diameter" name
+       was renamed to `kerr_shadow_radius_coefficient` in pass 28 — see the
+       scope note on `kerr_shadow_coefficient_in_measured_sigma_band` and
+       the s709 lock `kerr_diameter_coefficient_not_in_radius_band`). The 1σ
        lower edge (literature precision) is `5.196 − 0.005 = 5.191`.
 
     2. **EHT 2019 M87* measurement** (`eht_m87_2019_ring_diameter_uas`):
@@ -496,25 +500,25 @@ theorem sgr_a_over_m87_ratio_in_coincidence_band :
     coefficient*, threading the chain
     `EHT measurement → Kerr coefficient → implied 2·GM/(c²·D) ratio`.
     The Schwarzschild theory side (Bardeen 1973) enters the inequality
-    explicitly via `kerr_shadow_diameter_coefficient_value`, not as a
+    explicitly via `kerr_shadow_radius_coefficient_value`, not as a
     docstring footnote.
 
     Chain depth: 4 named steps. -/
 theorem m87_kerr_implied_ratio_long_chain :
     ((eht_m87_2019_ring_diameter_uas.value : ℝ) +
        (eht_m87_2019_ring_diameter_uas.uncertainty : ℝ)) ≤
-    9 * ((kerr_shadow_diameter_coefficient.value : ℝ) -
-         (kerr_shadow_diameter_coefficient.uncertainty : ℝ)) := by
+    9 * ((kerr_shadow_radius_coefficient.value : ℝ) -
+         (kerr_shadow_radius_coefficient.uncertainty : ℝ)) := by
   -- Chain step 1: M87* central = 42 μas (named lemma)
   have h_m87_val := eht_m87_2019_ring_diameter_uas_value
   -- Chain step 2: Kerr central = 5.196 (named lemma — Bardeen 1973 / Synge 1966)
-  have h_kerr_val := kerr_shadow_diameter_coefficient_value
+  have h_kerr_val := kerr_shadow_radius_coefficient_value
   -- Chain step 3: M87* 1σ uncertainty = 3 μas
   have h_m87_unc : (eht_m87_2019_ring_diameter_uas.uncertainty : ℝ) = 3 := by
     simp [eht_m87_2019_ring_diameter_uas]
   -- Chain step 4: Kerr 1σ literature uncertainty = 0.005
-  have h_kerr_unc : (kerr_shadow_diameter_coefficient.uncertainty : ℝ) = 5 / 1000 := by
-    simp [kerr_shadow_diameter_coefficient]
+  have h_kerr_unc : (kerr_shadow_radius_coefficient.uncertainty : ℝ) = 5 / 1000 := by
+    simp [kerr_shadow_radius_coefficient]
   -- Compose: 42 + 3 = 45 ≤ 9 · (5.196 − 0.005) = 9 · 5.191 = 46.719
   rw [h_m87_val, h_kerr_val, h_m87_unc, h_kerr_unc]
   norm_num
@@ -580,7 +584,8 @@ theorem eht_shadow_shared_literal_co_lock :
 
     Defeat vector: the radius band `[5.18, 5.21]` is RIGHT for the radius; the
     fix for any radius/diameter confusion is to RENAME, never to renumber the
-    band to `[10.38, 10.40]`. Flip-test: dropping the factor of 2 (writing
+    band to `[10.38, 10.40]` (rename executed pass 28:
+    `kerr_shadow_radius_coefficient`). Flip-test: dropping the factor of 2 (writing
     `Real.sqrt 27` for `2 * Real.sqrt 27`) makes the first conjunct FALSE,
     because `√27 ≈ 5.196 ∈ [5.18, 5.21]` — the lock catches exactly the
     radius/diameter conflation it exists to guard against. -/
