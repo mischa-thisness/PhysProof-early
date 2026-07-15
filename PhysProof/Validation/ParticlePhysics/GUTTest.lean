@@ -210,6 +210,30 @@ theorem protonStabilityTest_consistent :
   rw [Set.Icc_subset_Ici_iff proton_lifetime_limit.interval_nonempty]
   norm_num [proton_lifetime_limit]
 
+/-- **Honest negation: the minimal-SU(5) prediction is outside the node's declared
+    stability band.** `su5_minimal_falsified` proves 10³¹ yr is below the Super-K
+    measurement edge (2.4 × 10³⁴ yr); this companion proves the stronger structural
+    fact that 10³¹ yr is not even in the `ProtonStabilityTest` theoretical window
+    `[10³⁴, ∞)` — any GUT predicting the Georgi-Glashow lifetime fails the declared
+    stability band independently of the measurement. Together with
+    `protonStabilityTest_consistent` this closes the prediction/band/measurement
+    triangle. Stated against the instance's `theoreticalBound` projection (not a
+    re-typed literal) so the theorem breaks if the band is ever widened below 10³¹
+    or replaced by a vacuous window — the session-647 failure class documented on
+    `ProtonStabilityTest` above.
+
+    **Honesty.** The 10³¹-yr lifetime is the CITED minimal-SU(5) order-of-magnitude
+    prediction (Georgi-Glashow 1974 attribution, per this file's REFERENCES block),
+    an asserted literal, not derived in-house from a GUT amplitude computation.
+    Flip test: an exponent drift in the SU(5) literal (e.g. 10³⁵) or any
+    ratchet-illegal widening of the band floor below 10³¹ fails this proof.
+    (pass 28, s724) -/
+theorem su5_prediction_not_in_stability_band :
+    (10 : ℝ) ^ 31 ∉ TestablePrediction.theoreticalBound (alpha := ProtonStabilityTest) := by
+  change (10 : ℝ) ^ 31 ∉ Set.Ici (10 ^ 34 : ℝ)
+  simp only [Set.mem_Ici, not_le]
+  norm_num
+
 /-- TestablePrediction: the weak mixing angle must land in the SM
     electroweak-fit window [0.22, 0.24] (the YAML `theory_bound`). -/
 inductive WeakMixingAngleTest : Type
@@ -255,6 +279,35 @@ theorem weak_mixing_angle_matches_derived :
     rw [Set.mem_Icc] at hx ⊢
     exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
 
+/-- **Honest negation: the un-run tree-level GUT value is excluded from the
+    M_Z electroweak-fit band.** At any equal-coupling (unification) point the
+    running formula gives `weinbergAngle_running α α = 3/8 = 0.375`
+    (`weinbergAngle_at_GUT`, derived — not a baked prefactor), and
+    `3/8 ∉ [0.22, 0.24]`: the margin is `3/8 − 24/100 = 27/200 = 0.135`.
+    Dual of `weak_mixing_angle_matches_derived` (the run-down value IS in
+    band): together they make the M_GUT → M_Z running empirically
+    load-bearing, not decorative.
+
+    **Derived vs asserted.** Derived: the 3/8 equal-coupling limit of the
+    GUT-normalized formula. Asserted: the band edges 0.22/0.24 are the
+    declared YAML `theory_bound` window (not derived from the electroweak
+    fit here); the end-to-end first-principles running of 3/8 down to M_Z
+    remains open (K2 perturbative-loop stack — see
+    `weinbergAngle_running_MZ_band`'s honest-scope note).
+
+    **Flip test.** If `weinbergAngle_running` were ever regressed to a
+    fitted constant near the measured 0.2312 (the exact degeneracy the s647
+    audit caught a cousin of), this theorem breaks; likewise any illegal
+    widening of the committed band's upper edge past 0.375 breaks the
+    build — the negation is a one-sided ratchet lock on the band ceiling.
+    (pass 28, s724) -/
+theorem weinberg_GUT_value_excluded_from_MZ_band (α_inv : ℝ) (hα : α_inv > 0) :
+    weinbergAngle_running α_inv α_inv ∉ Set.Icc ((22 : ℝ) / 100) ((24 : ℝ) / 100) := by
+  rw [weinbergAngle_at_GUT α_inv hα]
+  simp only [Set.mem_Icc, not_and, not_le]
+  intro _
+  norm_num
+
 #check proton_lifetime_limit
 #check weak_mixing_angle_pdg
 #check su5_minimal_falsified
@@ -262,6 +315,8 @@ theorem weak_mixing_angle_matches_derived :
 #check protonStabilityTest_consistent
 #check WeakMixingAngleTest
 #check weakMixingAngleTest_consistent
+#check su5_prediction_not_in_stability_band
+#check weinberg_GUT_value_excluded_from_MZ_band
 
 end PhysProof
 
