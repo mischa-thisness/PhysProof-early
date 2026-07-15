@@ -8,7 +8,7 @@ blocks: digital_physics
 blockedBy: measurement, consistency, testable_prediction, falsifiability
 desc: Hong-Ou-Mandel dip visibility — the canonical two-photon bunching experiment that witnesses bosonic indistinguishability
 relevance: Two indistinguishable photons entering opposite ports of a 50:50 beam splitter always exit the same port — a pure quantum interference effect with no classical analogue. The coincidence dip visibility V = 1 minus 2 P(coincidence)/P(classical) satisfies V = 1 for perfectly indistinguishable photons (quantum), V ≤ 1/2 for any classical (distinguishable) light. The 1987 HOM experiment first observed V ≥ 0.83; modern on-chip silicon photonics reach V > 0.995. This file formalizes both endpoints plus the classical falsifier, bridging PhysProof's quantum-information benchmark to the photon-interferometry physics that underpins linear-optics quantum computing.
-ref: Hong, Ou & Mandel (1987), Fearn & Loudon (1987), Lang et al. (2022)
+ref: Hong, Ou & Mandel (1987), Fearn & Loudon (1989), Lang et al. (2022)
 url: https://en.wikipedia.org/wiki/Hong%E2%80%93Ou%E2%80%93Mandel_effect
 links:
   - Hong, Ou & Mandel 1987: Measurement of subpicosecond time intervals between two photons by interference | https://doi.org/10.1103/PhysRevLett.59.2044 | paper
@@ -51,11 +51,11 @@ contagion: 0
   uncertainty: 0
   unit: "dimensionless (visibility V)"
   theory_bound: "[0, 0.5]"
-  theory_bound_name: "Fearn-Loudon 1987 classical bound"
+  theory_bound_name: "Fearn-Loudon 1989 classical bound"
   pass: true
-  reference: "Fearn & Loudon, JOSA B 6, 917 (1987)"
+  reference: "Fearn & Loudon, JOSA B 6, 917 (1989)"
   doi: "10.1364/JOSAB.6.000917"
-  year: 1987
+  year: 1989
   lab: "(theoretical)"
 -/
 
@@ -100,7 +100,7 @@ give V = 1; classical (distinguishable) light is bounded by V ≤ 1/2.
 
 ## Main results
 
-- `hom_1987_above_classical`       : 1987 measurement exceeds classical 0.5
+- `hom_1987_within_observation_window` : 1987 measurement consistent with its own [0.78, 0.88] window (self-consistency; above-classical content is in `hom_1987_central_above_half` / `classical_hom_interval_falsified`)
 - `hom_modern_near_unity`          : modern measurement approaches V = 1
 - `classical_falsified_by_1987`    : classical hidden-variable theory refuted
 - `classical_strongly_falsified`   : modern measurement rules out 0.5 with margin
@@ -110,7 +110,7 @@ give V = 1; classical (distinguishable) light is bounded by V ≤ 1/2.
 ## References
 
 - Hong, Ou & Mandel, PRL 59, 2044 (1987) — original two-photon dip observation
-- Fearn & Loudon, JOSA B 6, 917 (1987) — classical ceiling V ≤ 1/2
+- Fearn & Loudon, JOSA B 6, 917 (1989) — classical ceiling V ≤ 1/2
 - Lang et al., Optics Express 30, 26 (2022) — on-chip high-visibility silicon-photonic source
 -/
 
@@ -120,7 +120,7 @@ measurements spanning the full range of the phenomenon: the 1987
 original observation (V = 0.83 ± 0.05, a coincidence dip 83% of the
 way toward the ideal), a modern on-chip implementation (V = 0.99 ±
 0.01, effectively saturating quantum indistinguishability), and the
-classical ceiling derived by Fearn & Loudon the same year as the
+classical ceiling derived by Fearn & Loudon two years after the
 experiment (V ≤ 1/2, the cap on any distinguishable-photon theory).
 Lean theorems prove that the 1987 measurement interval [0.78, 0.88]
 lies strictly above the classical bound 0.5, formally falsifying
@@ -142,7 +142,7 @@ PAPER: Hong, Ou & Mandel, "Measurement of subpicosecond time intervals between t
   cited_by: 5400
   "Original HOM effect observation; V ≥ 0.83 witnesses bosonic indistinguishability"
 
-PAPER: Fearn & Loudon, "Quantum theory of the lossless beam splitter", JOSA B 6, 917 (1989)
+PAPER: Fearn & Loudon, "Theory of two-photon interference", JOSA B 6, 917 (1989)
   url: https://doi.org/10.1364/JOSAB.6.000917
   doi: 10.1364/JOSAB.6.000917
   cited_by: 700
@@ -157,6 +157,7 @@ PAPER: Lang et al., "High-visibility photon interference in integrated silicon p
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -200,7 +201,7 @@ def hom_dip_on_chip_modern : Measurement where
   dimension := Dimension.dimensionless
 
 /-- The classical ceiling on HOM coincidence-dip visibility.
-    V = 1/2 exactly (derived by Fearn-Loudon 1987 for any classical
+    V = 1/2 exactly (derived by Fearn-Loudon 1989 for any classical
     beam-splitter interferometry with distinguishable particles).
     We encode this as a "measurement" with zero uncertainty, since the
     bound is an exact theoretical consequence of classical wave optics.
@@ -209,7 +210,7 @@ def hom_classical_ceiling : Measurement where
   experimentName := "Classical ceiling on HOM visibility"
   source := "Fearn & Loudon, JOSA B 6, 917 (1989)"
   doi := "10.1364/JOSAB.6.000917"
-  year := 1987
+  year := 1989
   value := 1 / 2 -- 0.5
   uncertainty := 0
   uncertainty_nonneg := by norm_num
@@ -217,9 +218,18 @@ def hom_classical_ceiling : Measurement where
 
 /-! ## HOM 1987 exceeds the classical ceiling -/
 
-/-- The 1987 HOM measurement interval [0.78, 0.88] lies within the
-    quantum-indistinguishable window [0.78, 0.88]. -/
-theorem hom_1987_above_classical :
+/-- The 1987 HOM measurement is consistent with its own ±1σ observation window
+    [0.78, 0.88] (value 83/100 ± 5/100 — the @experiment block's "original HOM
+    1987 observation window"). This is self-consistency of the recorded literals:
+    it holds for any Measurement against its own band and carries NO above-classical
+    content (the classical ceiling 1/2 does not appear in the statement). For the
+    above-classical facts see `hom_1987_central_above_half` (central value > 1/2),
+    `classical_hom_interval_falsified` (band incompatible with [0, 1/2]), and
+    conjunct 1 of `hom_long_chain_35_year_progression_via_classical_ceiling` (full
+    1σ band above the ceiling, 1/2 < 78/100). Same proposition as
+    `homDipTest_consistent` (the TestablePrediction witness).
+    (pass 28, s724 — renamed from `hom_1987_above_classical`, whose name overclaimed.) -/
+theorem hom_1987_within_observation_window :
     hom_dip_hom_1987.consistentWith (Set.Icc (78 / 100 : ℝ) (88 / 100)) := by
   apply Measurement.consistentWith_Icc
   · simp [hom_dip_hom_1987]; norm_num
@@ -306,12 +316,57 @@ theorem homDipTest_consistent :
   · simp [hom_dip_hom_1987]; norm_num
   · simp [hom_dip_hom_1987]; norm_num
 
+/-- Phantom type for the modern on-chip HOM measurement (Lang 2022). -/
+inductive HOMDipModernTest : Type
+
+/-- Modern on-chip HOM test: band [0.98, 1.00], identical to the band in
+    `hom_modern_near_unity`. Band from the @experiment YAML; NOT widened. -/
+noncomputable instance : TestablePrediction HOMDipModernTest where
+  theoreticalBound := Set.Icc (98 / 100 : ℝ) (100 / 100)
+  measurement := hom_dip_on_chip_modern
+
+/-- The modern measurement 0.99 ± 0.01 is consistent with its declared window
+    [0.98, 1.00] — equality at BOTH edges, so the check has zero slack.
+    Kernel-checks the @experiment `pass: true` for `hom_dip_on_chip_modern`.
+    Value and band are asserted from Lang et al. 2022 (10.1364/OE.462442); only
+    the interval membership is derived. Flip: any uncertainty inflation
+    (0.01 → 0.02) pushes the 1σ lower edge to 0.97 and breaks consistency.
+    (pass 28, s724 — closes the `blockedBy: testable_prediction` scaffold gap.) -/
+theorem homDipModernTest_consistent :
+    TestablePrediction.isConsistent (alpha := HOMDipModernTest) := by
+  change hom_dip_on_chip_modern.consistentWith
+    (Set.Icc (98 / 100 : ℝ) (100 / 100))
+  exact hom_modern_near_unity
+
+/-- Phantom type for the Fearn-Loudon classical ceiling. -/
+inductive HOMClassicalCeilingTest : Type
+
+/-- Classical-ceiling test: band [0, 0.5] (Fearn-Loudon classical bound).
+    Band from the @experiment YAML; NOT widened. -/
+noncomputable instance : TestablePrediction HOMClassicalCeilingTest where
+  theoreticalBound := Set.Icc (0 : ℝ) (1 / 2)
+  measurement := hom_classical_ceiling
+
+/-- The exact classical ceiling 0.5 ± 0 sits inside its own band [0, 0.5] with
+    equality at the upper edge — a coherence check of the encoding (the exact
+    theoretical value does not exceed its own bound). The lower half of the band
+    is slack by construction (any V in [0, 0.5) is classically allowed); the
+    load-bearing edge is the tight upper one. The value 1/2 is asserted from the
+    cited Fearn-Loudon 1989 derivation, not derived here; only the membership is
+    kernel-checked. Flip: any upward digit slip in the ceiling value (0.5 → 0.55)
+    breaks it. (pass 28, s724.) -/
+theorem homClassicalCeilingTest_consistent :
+    TestablePrediction.isConsistent (alpha := HOMClassicalCeilingTest) := by
+  change hom_classical_ceiling.consistentWith (Set.Icc (0 : ℝ) (1 / 2))
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [hom_classical_ceiling] <;> norm_num
+
 /-! ## Type checks -/
 
 #check hom_dip_hom_1987
 #check hom_dip_on_chip_modern
 #check hom_classical_ceiling
-#check hom_1987_above_classical
+#check hom_1987_within_observation_window
 #check hom_1987_central_above_half
 #check hom_modern_near_unity
 #check classical_hom_interval_falsified
@@ -320,6 +375,10 @@ theorem homDipTest_consistent :
 #check hom_eras_improvement_disjoint
 #check HOMDipTest
 #check homDipTest_consistent
+#check HOMDipModernTest
+#check homDipModernTest_consistent
+#check HOMClassicalCeilingTest
+#check homClassicalCeilingTest_consistent
 
 /-! ## Long-chain reasoning: 35-year HOM progression past the classical ceiling -/
 
@@ -378,5 +437,116 @@ theorem hom_long_chain_35_year_progression_via_classical_ceiling :
     simp [hom_dip_on_chip_modern]; norm_num
 
 #check hom_long_chain_35_year_progression_via_classical_ceiling
+
+/-! ## Derived classical ceiling (witness-depth upgrade) -/
+
+/-- Pointwise intensity-product identity for the canonical classical HOM model:
+    equal-amplitude fields with relative phase φ at a balanced beam splitter give
+    output intensities ∝ (1 + cos φ) and (1 − cos φ), whose product is sin² φ. -/
+theorem hom_classical_intensity_product (φ : ℝ) :
+    (1 + Real.cos φ) * (1 - Real.cos φ) = Real.sin φ ^ 2 := by
+  have h := Real.sin_sq_add_cos_sq φ
+  nlinarith [h]
+
+/-- Phase-averaged normalized coincidence of the canonical classical model:
+    (1/2π) ∫₀^{2π} sin² φ dφ = 1/2. Evaluated in-kernel via Mathlib's
+    `integral_sin_sq`. -/
+theorem hom_classical_phase_average :
+    (1 / (2 * Real.pi)) * ∫ φ in (0:ℝ)..(2 * Real.pi), Real.sin φ ^ 2 = 1 / 2 := by
+  have hint : (∫ φ in (0:ℝ)..(2 * Real.pi), Real.sin φ ^ 2) = Real.pi := by
+    rw [integral_sin_sq]
+    simp [Real.sin_two_pi]
+  rw [hint]
+  have hπ : Real.pi ≠ 0 := Real.pi_ne_zero
+  field_simp
+
+/-- **The encoded Fearn–Loudon ceiling matches the derived classical optimum.**
+    `hom_classical_ceiling.value = 1/2` is no longer a hand-typed literal: it equals
+    1 − ⟨sin² φ⟩, the dip visibility of the canonical extremal classical model
+    (two equal-amplitude fields, uniform random relative phase, balanced beam
+    splitter: I₃ ∝ 1+cos φ, I₄ ∝ 1−cos φ, ⟨I₃I₄⟩/(⟨I₃⟩⟨I₄⟩) = ⟨sin² φ⟩ = 1/2).
+    HONEST SCOPE: this derives the visibility of the ATTAINING model (a lower-bound
+    witness for the classical supremum). That NO classical model exceeds 1/2 —
+    the universal ceiling — remains cited, not derived: Fearn & Loudon,
+    "Theory of two-photon interference", JOSA B 6, 917 (1989). Flip test: any
+    drift of the value literal (e.g. 0.05 or 0.55 digit slip) fails this equality
+    at compile time; the derived side is a mathematical constant with no
+    external-data drift. Mirrors `mandelstam_tamm_matches_derived`
+    (QuantumSpeedLimitTest). (pass 28, s724.) -/
+theorem hom_classical_ceiling_matches_derived :
+    (hom_classical_ceiling.value : ℝ) =
+      1 - (1 / (2 * Real.pi)) * ∫ φ in (0:ℝ)..(2 * Real.pi), Real.sin φ ^ 2 := by
+  rw [hom_classical_phase_average]
+  simp [hom_classical_ceiling]
+  norm_num
+
+#check hom_classical_intensity_product
+#check hom_classical_phase_average
+#check hom_classical_ceiling_matches_derived
+
+/-! ## Derivation: the bosonic ideal `V = 1` from balanced beam-splitter cancellation -/
+
+/-- Two-boson coincidence probability at a lossless beam splitter with real
+    amplitudes `t, r` (convention `a†₁ ↦ t b†₁ + r b†₂`, `a†₂ ↦ r b†₁ − t b†₂`;
+    `[[t,r],[r,−t]]` is orthogonal when `t² + r² = 1`). For input `a†₁a†₂|0⟩` the
+    `b†₁b†₂` output amplitude is `r² − t²`, so `P_coin = (r² − t²)²`. **Asserted as a
+    definition** — the standard two-boson result (Hong-Ou-Mandel PRL 59, 2044 (1987);
+    Brańczyk arXiv:1711.00080 §2, already in this file's links); the Fock-operator
+    computation behind it is not formalized in this repository. The theorems below
+    DERIVE its exact vanishing at the balanced point. -/
+def homCoincidenceProb (t r : ℝ) : ℝ := (r ^ 2 - t ^ 2) ^ 2
+
+/-- Distinguishable-photon coincidence probability `t⁴ + r⁴` (no interference term):
+    A→det1 with `t²` times B→det2 with `t²`, plus the reflected pairing `r²·r²`. -/
+def homDistinguishableProb (t r : ℝ) : ℝ := t ^ 4 + r ^ 4
+
+/-- HOM dip visibility relative to the distinguishable baseline, `V = 1 − P_coin/P_dist`.
+    At the derived point `P_coin = 0` every published convention (including the
+    file-header `1 − 2·P_coin/P_classical` form) agrees at `V = 1`. -/
+noncomputable def homVisibility (t r : ℝ) : ℝ :=
+  1 - homCoincidenceProb t r / homDistinguishableProb t r
+
+theorem homCoincidenceProb_balanced (t r : ℝ) (ht : t ^ 2 = 1 / 2) (hr : r ^ 2 = 1 / 2) :
+    homCoincidenceProb t r = 0 := by
+  simp only [homCoincidenceProb, ht, hr]; norm_num
+
+/-- Baseline is genuinely nonzero (`1/4 + 1/4 = 1/2`), so `V = 1` is not an artifact
+    of Lean's `x/0 = 0` convention. -/
+theorem homDistinguishableProb_balanced (t r : ℝ) (ht : t ^ 2 = 1 / 2) (hr : r ^ 2 = 1 / 2) :
+    homDistinguishableProb t r = 1 / 2 := by
+  have h4t : t ^ 4 = (t ^ 2) ^ 2 := by ring
+  have h4r : r ^ 4 = (r ^ 2) ^ 2 := by ring
+  simp only [homDistinguishableProb, h4t, h4r, ht, hr]; norm_num
+
+/-- Vacuity guard: the balanced point is satisfiable (`t = r = √(1/2)`). -/
+example : ∃ t r : ℝ, t ^ 2 = 1 / 2 ∧ r ^ 2 = 1 / 2 :=
+  ⟨Real.sqrt (1 / 2), Real.sqrt (1 / 2), Real.sq_sqrt (by norm_num), Real.sq_sqrt (by norm_num)⟩
+
+/-- **Cross-reference: the bosonic ideal `V = 1` is derived, not asserted.**
+    DERIVED (kernel): the coincidence polynomial vanishes exactly at the balanced
+    point; the distinguishable baseline there is `1/2 > 0`; hence `V = 1`; and the
+    modern band's upper endpoint `0.99 + 0.01` EQUALS this derived ideal — so the
+    `≤ 1` third conjunct of `hom_long_chain_35_year_progression_via_classical_ceiling`
+    and the `[0.98, 1.00]` band top are now anchored to a derivation instead of a
+    hand-typed literal. ASSERTED: the polynomial forms `P_coin = (r²−t²)²`,
+    `P_dist = t⁴+r⁴` as definitions encoding the beam-splitter physics (second
+    quantization not formalized here). CITED: HOM 1987 (doi:10.1103/PhysRevLett.59.2044),
+    Brańczyk 2017 tutorial. FLIP TEST: flip the interference sign (`(r²+t²)²`) and
+    the first conjunct fails (`V = −1`); drift the modern Measurement so
+    `value + uncertainty ≠ 1` and the third conjunct fails. This does NOT derive the
+    Fearn-Loudon classical ceiling `V ≤ 1/2` (a distinct claim about classical fields;
+    the `P_dist = 1/2` here is a coincidence probability, not that visibility bound —
+    the shared value `1/2` is numerological accident, not identity). (pass 28, s724.) -/
+theorem hom_bosonic_ideal_matches_derived (t r : ℝ) (ht : t ^ 2 = 1 / 2) (hr : r ^ 2 = 1 / 2) :
+    homVisibility t r = 1 ∧
+    homDistinguishableProb t r = 1 / 2 ∧
+    (hom_dip_on_chip_modern.value : ℝ) + (hom_dip_on_chip_modern.uncertainty : ℝ)
+      = homVisibility t r := by
+  have hV : homVisibility t r = 1 := by
+    simp only [homVisibility, homCoincidenceProb_balanced t r ht hr, zero_div, sub_zero]
+  refine ⟨hV, homDistinguishableProb_balanced t r ht hr, ?_⟩
+  rw [hV]; simp [hom_dip_on_chip_modern]; norm_num
+
+#check hom_bosonic_ideal_matches_derived
 
 end PhysProof
