@@ -48,6 +48,19 @@ contagion: 0
   doi: "10.1103/PhysRevD.110.030001"
   year: 2024
   lab: "LEP/PDG"
+- name: w_boson_mass_cdf
+  display_name: "W boson mass (CDF II 2022)"
+  lean_def: w_boson_mass_cdf
+  value: 80.4335
+  uncertainty: 0.0094
+  unit: "GeV"
+  theory_bound: "[80.2, 80.5]"
+  theory_bound_name: "SM prediction"
+  pass: true
+  reference: "CDF Collaboration, Science 376, 170 (2022)"
+  doi: "10.1126/science.abk1781"
+  year: 2022
+  lab: "Fermilab CDF II"
 -/
 
 /- PLAIN
@@ -126,6 +139,7 @@ PAPER: CDF Collaboration, "High-precision measurement of the W boson mass", Scie
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.ParticlePhysics.GUTTest
+import PhysProof.Validation.ParticleZooTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -161,6 +175,20 @@ def z_boson_mass_pdg : Measurement where
   year := 2024
   value := 911880 / 10000 -- 91.1880 GeV
   uncertainty := 20 / 10000 -- ± 0.0020 GeV
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.energy
+
+/-- W boson mass from CDF II (2022) — the anomalous measurement, encoded as a
+    Measurement so the CMS-vs-CDF tension is stated at full strength (see
+    `cdf_w_mass_as_measurement_disjoint`). Value ASSERTED from the cited paper,
+    not derived. Reference: CDF Collaboration, Science 376, 170 (2022). -/
+def w_boson_mass_cdf : Measurement where
+  experimentName := "W boson mass (CDF II 2022)"
+  source := "CDF Collaboration, Science 376, 170 (2022)"
+  doi := "10.1126/science.abk1781"
+  year := 2022
+  value := 804335 / 10000 -- 80.4335 GeV
+  uncertainty := 94 / 10000 -- ± 0.0094 GeV
   uncertainty_nonneg := by norm_num
   dimension := Dimension.energy
 
@@ -228,6 +256,20 @@ theorem cdf_anomaly_inconsistent :
   intro hc
   have := (Measurement.consistentWith_Icc_iff _ _ _).mp hc
   simp [w_boson_mass_cms] at this; linarith
+
+/-- **The CMS 2024 and CDF II 2022 one-sigma W-mass intervals are disjoint.**
+    CMS upper 80.3602 + 0.0099 = 80.3701 GeV < CDF lower 80.4335 − 0.0094 =
+    80.4241 GeV; gap 0.0540 GeV (central-value gap 0.0733 GeV). Strengthens
+    `cdf_anomaly_inconsistent` (which rejects the hand-typed bracket
+    [80.42, 80.45]) to a Measurement-vs-Measurement statement. Both mass literals
+    are asserted from their cited papers; the disjointness is derived from them.
+    Flip test: a 10× uncertainty transcription slip (0.094) or any combined-sigma
+    inflation past 0.0733 GeV overlaps the intervals and norm_num fails.
+    (pass 28, s724.) -/
+theorem cdf_w_mass_as_measurement_disjoint :
+    w_boson_mass_cms.disjointFrom w_boson_mass_cdf := by
+  apply Measurement.disjointFrom_of_upper_lt_lower
+  simp [w_boson_mass_cms, w_boson_mass_cdf]; norm_num
 
 /-- Any theory predicting degenerate W and Z masses (no Weinberg angle)
     is falsified by the 10+ GeV gap between their measurements. -/
@@ -347,5 +389,30 @@ theorem thetaW_scheme_gap_in_band :
 #check sin_sq_thetaW_onshell
 #check sin_sq_thetaW_onshell_in_band
 #check thetaW_scheme_gap_in_band
+
+/-! ## Pass 28: cross-file kernel lock — the two Z-mass encodings are one literal -/
+
+/-- **Cross-file kernel lock: `z_boson_mass_pdg` (this file) and
+    `ParticleZooTest.z_boson_mass` carry the identical PDG-2024 literal verbatim** —
+    value `911880/10000` (91.1880 GeV) and uncertainty `20/10000` (± 0.0020 GeV),
+    both citing S. Navas et al., Phys. Rev. D 110, 030001 (2024). The
+    `z_boson_mass_pdg` docstring has PROSE-claimed this match since the session-647
+    sync; this theorem moves the claim into the kernel. The flip is historically
+    validated: pre-s647 one copy stored the PDG-2022 value `91.1876 ± 0.0021`
+    (Workman et al., PTEP 2022) under a "PDG 2024" label — under this lock that
+    exact drift breaks the build instead of surviving silently. **Scope
+    (transcription lock, not a derivation):** both defs *encode* PDG 2024; the
+    equality certifies transcription consistency, nothing physical. A deliberate
+    PDG refresh must co-update BOTH copies (or retire this lock), never patch
+    around it. Same lock class as `qhe_alpha_shares_codata2018_literal`
+    (CasimirQHETest). (pass 28, s724.) -/
+theorem z_mass_cross_file_kernel_lock :
+    z_boson_mass_pdg.value = z_boson_mass.value ∧
+    z_boson_mass_pdg.uncertainty = z_boson_mass.uncertainty := by
+  constructor <;> rfl
+
+#check w_boson_mass_cdf
+#check cdf_w_mass_as_measurement_disjoint
+#check z_mass_cross_file_kernel_lock
 
 end PhysProof
