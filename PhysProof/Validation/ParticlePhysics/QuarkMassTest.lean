@@ -271,6 +271,38 @@ theorem light_heavy_gap :
     (strange_quark_mass.value : ℝ) / 1000 < charm_quark_mass.value := by
   simp [strange_quark_mass, charm_quark_mass]; norm_num
 
+/-! ## Interval disjointness: the hierarchy is rigorous at 1σ -/
+
+/-- The up and down quark 1σ intervals are disjoint.
+    u upper: 2.16 + 0.07 = 2.23 MeV < 4.63 = 4.70 − 0.07 = d lower.
+    The rigorous version of `quark_mass_hierarchy`'s first leg — the ordering
+    m_u < m_d cannot be an uncertainty artifact. Values and uncertainties are
+    asserted PDG 2024 literals (MS-bar, 2 GeV); the disjointness is kernel
+    arithmetic over them. Flip test: a digit slip in any of the four literals
+    (e.g. m_d entered at MeV/10 scale, or σ_u inflated ~30×) breaks this proof.
+    (pass 28, s724.) -/
+theorem up_down_quark_disjoint :
+    up_quark_mass.disjointFrom down_quark_mass := by
+  apply Measurement.disjointFrom_of_upper_lt_lower
+  simp [up_quark_mass, down_quark_mass]; norm_num
+
+/-- The down and strange quark 1σ intervals are disjoint.
+    d upper: 4.77 MeV < 92.7 = 93.5 − 0.8 = s lower. Rigorous second leg of
+    `quark_mass_hierarchy`. (pass 28, s724.) -/
+theorem down_strange_quark_disjoint :
+    down_quark_mass.disjointFrom strange_quark_mass := by
+  apply Measurement.disjointFrom_of_upper_lt_lower
+  simp [down_quark_mass, strange_quark_mass]; norm_num
+
+/-- The charm and bottom quark 1σ intervals are disjoint (both in GeV).
+    c upper: 1.277 GeV < 4.176 = 4.183 − 0.007 = b lower. Rigorous version of
+    `heavy_quark_hierarchy`. NOTE: the file's σ_c = 0.004 rounds PDG 2024's
+    0.0046; disjointness survives either (1.2776 < 4.176). (pass 28, s724.) -/
+theorem charm_bottom_quark_disjoint :
+    charm_quark_mass.disjointFrom bottom_quark_mass := by
+  apply Measurement.disjointFrom_of_upper_lt_lower
+  simp [charm_quark_mass, bottom_quark_mass]; norm_num
+
 /-! ## Isospin breaking ratios -/
 
 /-- The down-to-up quark mass ratio m_d/m_u is in [1.8, 2.8].
@@ -348,6 +380,63 @@ theorem bottomQuarkMassTest_consistent :
   · simp [bottom_quark_mass]; norm_num
   · simp [bottom_quark_mass]; norm_num
 
+/-- Phantom type for the down quark mass test. -/
+inductive DownQuarkMassTest : Type
+
+/-- The down quark mass test: PDG allowed range m_d ∈ [3, 7] MeV.
+    The bound is the PDG 2024 allowed range (cited, not derived); the
+    measurement 4.70 ± 0.07 MeV is asserted from PDG 2024.
+    Containment: [4.63, 4.77] ⊂ [3, 7]. (pass 28, s724.) -/
+noncomputable instance : TestablePrediction DownQuarkMassTest where
+  theoreticalBound := Set.Icc 3 7
+  measurement := down_quark_mass
+
+/-- The down quark mass is consistent with the PDG allowed range [3, 7] MeV. -/
+theorem downQuarkMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := DownQuarkMassTest) := by
+  change down_quark_mass.consistentWith (Set.Icc 3 7)
+  apply Measurement.consistentWith_Icc
+  · simp [down_quark_mass]; norm_num
+  · simp [down_quark_mass]; norm_num
+
+/-- Phantom type for the strange quark mass test. -/
+inductive StrangeQuarkMassTest : Type
+
+/-- The strange quark mass test: PDG allowed range m_s ∈ [80, 120] MeV.
+    Bound cited from PDG 2024; measurement 93.5 ± 0.8 MeV asserted from PDG 2024.
+    Containment: [92.7, 94.3] ⊂ [80, 120]. (pass 28, s724.) -/
+noncomputable instance : TestablePrediction StrangeQuarkMassTest where
+  theoreticalBound := Set.Icc 80 120
+  measurement := strange_quark_mass
+
+/-- The strange quark mass is consistent with the PDG allowed range [80, 120] MeV. -/
+theorem strangeQuarkMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := StrangeQuarkMassTest) := by
+  change strange_quark_mass.consistentWith (Set.Icc 80 120)
+  apply Measurement.consistentWith_Icc
+  · simp [strange_quark_mass]; norm_num
+  · simp [strange_quark_mass]; norm_num
+
+/-- Phantom type for the charm quark mass test. -/
+inductive CharmQuarkMassTest : Type
+
+/-- The charm quark mass test: PDG allowed range m_c ∈ [1, 2] GeV.
+    Bound cited from PDG 2024 (wide band — a realistic PDG drift will not
+    leave it; the lock's bite is against transcription/digit-slip mutation
+    of the Measurement literal); measurement 1.273 ± 0.004 GeV asserted
+    from PDG 2024. Containment: [1.269, 1.277] ⊂ [1, 2]. (pass 28, s724.) -/
+noncomputable instance : TestablePrediction CharmQuarkMassTest where
+  theoreticalBound := Set.Icc 1 2
+  measurement := charm_quark_mass
+
+/-- The charm quark mass is consistent with the PDG allowed range [1, 2] GeV. -/
+theorem charmQuarkMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := CharmQuarkMassTest) := by
+  change charm_quark_mass.consistentWith (Set.Icc 1 2)
+  apply Measurement.consistentWith_Icc
+  · simp [charm_quark_mass]; norm_num
+  · simp [charm_quark_mass]; norm_num
+
 /-! ## Type checks -/
 
 #check up_quark_mass
@@ -366,6 +455,15 @@ theorem bottomQuarkMassTest_consistent :
 #check upQuarkMassTest_consistent
 #check BottomQuarkMassTest
 #check bottomQuarkMassTest_consistent
+#check up_down_quark_disjoint
+#check down_strange_quark_disjoint
+#check charm_bottom_quark_disjoint
+#check DownQuarkMassTest
+#check downQuarkMassTest_consistent
+#check StrangeQuarkMassTest
+#check strangeQuarkMassTest_consistent
+#check CharmQuarkMassTest
+#check charmQuarkMassTest_consistent
 
 /-! ## Long-chain reasoning: 5-flavor SM quark-mass hierarchy bundle -/
 
