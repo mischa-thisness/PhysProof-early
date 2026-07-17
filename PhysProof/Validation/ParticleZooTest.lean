@@ -6,7 +6,7 @@ phase: 4
 difficulty: easy
 blocks: ym_mass_gap, grand_unification
 blockedBy: measurement, consistency, testable_prediction
-desc: 13 particle masses from PDG 2024 — Z boson through Upsilon, plus Z width and neutron/muon lifetimes
+desc: 11 particle masses from PDG 2024 — Z boson through Upsilon, plus Z width and neutron/muon lifetimes
 relevance: The complete particle mass spectrum is the primary experimental input to the Standard Model.
   Every mass is a free parameter determined by Yukawa couplings and EWSB. Encoding the full
   spectrum enables cross-validation (mass orderings, isospin splittings, heavy quark symmetry
@@ -205,7 +205,7 @@ links:
 -/
 
 /- PLAIN
-Think of a museum reference shelf where every specimen — electron, proton, pion, Z boson — sits in a labeled drawer with its measured weight on an official tag (a value with a small ± error bar), and a notary has formally signed off that each weight lands inside its expected window. The file does exactly that: it pins down 16 measured particle quantities as exact **Measurement** records and proves, with no gaps, both that each value sits inside its predicted interval and that the drawers stack in the right order (neutron heavier than proton, electron lighter than muon lighter than tau).
+Think of a museum reference shelf where every specimen — electron, proton, pion, Z boson — sits in a labeled drawer with its measured weight on an official tag (a value with a small ± error bar), and a notary has formally signed off that each weight lands inside its expected window. The file does exactly that: it pins down 14 measured particle quantities as exact **Measurement** records and proves, with no gaps, both that each value sits inside its predicted interval and that the drawers stack in the right order (neutron heavier than proton, electron lighter than muon lighter than tau).
 confidence: 82
 breaks: The drawing shows each value certified inside its window and the orderings, but the physics that justifies the windows (QCD binding, electroweak fits, isospin splitting) lives in the docstrings, not in the proofs — which only check numbers against hand-chosen intervals.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -224,7 +224,7 @@ breaks: The drawing shows each value certified inside its window and the orderin
 -/
 # Particle Zoo: PDG 2024 Mass Spectrum
 
-Complete encoding of 13 particle masses, 1 width, and 2 lifetimes from the
+Complete encoding of 11 particle masses, 1 width, and 2 lifetimes from the
 Particle Data Group 2024 Review of Particle Physics. Each measurement carries
 full citation metadata and is formally proved consistent with Standard Model
 prediction ranges.
@@ -251,7 +251,7 @@ prediction ranges.
 
 /- NARRATIVE
 This file is PhysProof's complete encoding of the measured particle spectrum
--- 13 masses, one width, and two lifetimes from the PDG 2024 Review of Particle
+-- 11 masses, one width, and two lifetimes from the PDG 2024 Review of Particle
 Physics. Every entry is represented as a rational with its official uncertainty
 and is proved to fall inside a Standard-Model-consistent theoretical window.
 Beyond the raw numbers, three cross-validation theorems formally encode
@@ -598,6 +598,249 @@ theorem lepton_mass_hierarchy :
   simp [electron_mass_mev, muon_mass_mev, tau_lepton_mass]
   constructor <;> norm_num
 
+/-! ## TestablePrediction instances
+
+One instance per `@experiment` node (14 total), discharging the dashboard's
+declared `testable_prediction` dependency. In every instance the
+`theoreticalBound` is the ASSERTED SM-window literal mirroring the dashboard
+`theory_bound` field (cited windows, not derived from theory in-file); the
+`measurement` is the CITED PDG 2024 (Navas et al., PRD 110, 030001) value as
+exact rationals; the consistency theorem is DERIVED (kernel-proved), each a
+definitional repackaging of the already-proved `*_consistent` theorem above —
+the new content is the wiring that makes `TestablePrediction.falsify`
+generically applicable to all 14 nodes. Flip test: a PDG revision resolving
+the neutron bottle/beam tension toward the beam value (~888 s) breaks
+`NeutronLifetimeTest`'s theorem (878.4 + 0.5 would drift past the committed
+890 s upper edge); a digit slip in any exact-rational literal fails the
+underlying norm_num side conditions. (pass 28, s724.) -/
+
+/-- Phantom type for the Z boson mass testable prediction. -/
+inductive ZBosonMassTest : Type
+
+/-- Z boson mass vs the EW precision-fit window [88, 95] GeV.
+    Bound asserted (dashboard literal); measurement cited (PDG 2024);
+    consistency derived via `z_boson_mass_consistent`. -/
+noncomputable instance : TestablePrediction ZBosonMassTest where
+  theoreticalBound := Set.Icc 88 95
+  measurement := z_boson_mass
+
+/-- The Z mass prediction is consistent (kernel-proved from exact rationals). -/
+theorem zBosonMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) := by
+  change z_boson_mass.consistentWith (Set.Icc 88 95)
+  exact z_boson_mass_consistent
+
+/-- Phantom type for the Z boson width testable prediction. -/
+inductive ZBosonWidthTest : Type
+
+/-- Z boson total width vs the SM 3-generation window [2, 3] GeV.
+    Bound asserted; measurement cited (PDG 2024); consistency derived
+    via `z_boson_width_consistent`. -/
+noncomputable instance : TestablePrediction ZBosonWidthTest where
+  theoreticalBound := Set.Icc 2 3
+  measurement := z_boson_width
+
+/-- The Z width prediction is consistent. -/
+theorem zBosonWidthTest_consistent :
+    TestablePrediction.isConsistent (alpha := ZBosonWidthTest) := by
+  change z_boson_width.consistentWith (Set.Icc 2 3)
+  exact z_boson_width_consistent
+
+/-- Phantom type for the electron mass testable prediction. -/
+inductive ElectronMassTest : Type
+
+/-- Electron mass vs the lepton mass-range window [0.1, 1] MeV.
+    Bound asserted; measurement cited (CODATA 2018 via PDG 2024);
+    consistency derived via `electron_mass_consistent`. -/
+noncomputable instance : TestablePrediction ElectronMassTest where
+  theoreticalBound := Set.Icc (1/10) 1
+  measurement := electron_mass_mev
+
+/-- The electron mass prediction is consistent. -/
+theorem electronMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := ElectronMassTest) := by
+  change electron_mass_mev.consistentWith (Set.Icc (1/10) 1)
+  exact electron_mass_consistent
+
+/-- Phantom type for the muon mass testable prediction. -/
+inductive MuonMassTest : Type
+
+/-- Muon mass vs the lepton mass-range window [100, 120] MeV.
+    Bound asserted; measurement cited (PDG 2024); consistency derived
+    via `muon_mass_consistent`. -/
+noncomputable instance : TestablePrediction MuonMassTest where
+  theoreticalBound := Set.Icc 100 120
+  measurement := muon_mass_mev
+
+/-- The muon mass prediction is consistent. -/
+theorem muonMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := MuonMassTest) := by
+  change muon_mass_mev.consistentWith (Set.Icc 100 120)
+  exact muon_mass_consistent
+
+/-- Phantom type for the tau lepton mass testable prediction. -/
+inductive TauMassTest : Type
+
+/-- Tau mass vs the lepton mass-range window [1700, 1900] MeV.
+    Bound asserted; measurement cited (PDG 2024); consistency derived
+    via `tau_mass_consistent`. -/
+noncomputable instance : TestablePrediction TauMassTest where
+  theoreticalBound := Set.Icc 1700 1900
+  measurement := tau_lepton_mass
+
+/-- The tau mass prediction is consistent. -/
+theorem tauMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := TauMassTest) := by
+  change tau_lepton_mass.consistentWith (Set.Icc 1700 1900)
+  exact tau_mass_consistent
+
+/-- Phantom type for the proton mass testable prediction. -/
+inductive ProtonMassTest : Type
+
+/-- Proton mass vs the QCD bound-state window [900, 980] MeV.
+    Bound asserted; measurement cited (CODATA 2018 via PDG 2024);
+    consistency derived via `proton_mass_consistent`. -/
+noncomputable instance : TestablePrediction ProtonMassTest where
+  theoreticalBound := Set.Icc 900 980
+  measurement := proton_mass_mev
+
+/-- The proton mass prediction is consistent. -/
+theorem protonMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := ProtonMassTest) := by
+  change proton_mass_mev.consistentWith (Set.Icc 900 980)
+  exact proton_mass_consistent
+
+/-- Phantom type for the neutron mass testable prediction. -/
+inductive NeutronMassTest : Type
+
+/-- Neutron mass vs the QCD bound-state window [900, 980] MeV.
+    Bound asserted; measurement cited (CODATA 2018 via PDG 2024);
+    consistency derived via `neutron_mass_consistent`. -/
+noncomputable instance : TestablePrediction NeutronMassTest where
+  theoreticalBound := Set.Icc 900 980
+  measurement := neutron_mass_mev
+
+/-- The neutron mass prediction is consistent. -/
+theorem neutronMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := NeutronMassTest) := by
+  change neutron_mass_mev.consistentWith (Set.Icc 900 980)
+  exact neutron_mass_consistent
+
+/-- Phantom type for the charged pion mass testable prediction. -/
+inductive PionChargedMassTest : Type
+
+/-- Charged pion mass vs the chiral perturbation theory window [130, 150] MeV.
+    Bound asserted; measurement cited (PDG 2024); consistency derived
+    via `pion_charged_consistent`. -/
+noncomputable instance : TestablePrediction PionChargedMassTest where
+  theoreticalBound := Set.Icc 130 150
+  measurement := pion_charged_mass
+
+/-- The charged pion mass prediction is consistent. -/
+theorem pionChargedMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := PionChargedMassTest) := by
+  change pion_charged_mass.consistentWith (Set.Icc 130 150)
+  exact pion_charged_consistent
+
+/-- Phantom type for the neutral pion mass testable prediction. -/
+inductive PionNeutralMassTest : Type
+
+/-- Neutral pion mass vs the chiral perturbation theory window [130, 145] MeV.
+    Bound asserted; measurement cited (PDG 2024); consistency derived
+    via `pion_neutral_consistent`. -/
+noncomputable instance : TestablePrediction PionNeutralMassTest where
+  theoreticalBound := Set.Icc 130 145
+  measurement := pion_neutral_mass
+
+/-- The neutral pion mass prediction is consistent. -/
+theorem pionNeutralMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := PionNeutralMassTest) := by
+  change pion_neutral_mass.consistentWith (Set.Icc 130 145)
+  exact pion_neutral_consistent
+
+/-- Phantom type for the charged kaon mass testable prediction. -/
+inductive KaonMassTest : Type
+
+/-- Charged kaon mass vs the SU(3) flavor window [480, 510] MeV.
+    Bound asserted; measurement cited (PDG 2024); consistency derived
+    via `kaon_mass_consistent`. -/
+noncomputable instance : TestablePrediction KaonMassTest where
+  theoreticalBound := Set.Icc 480 510
+  measurement := kaon_charged_mass
+
+/-- The kaon mass prediction is consistent. -/
+theorem kaonMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := KaonMassTest) := by
+  change kaon_charged_mass.consistentWith (Set.Icc 480 510)
+  exact kaon_mass_consistent
+
+/-- Phantom type for the J/psi(1S) mass testable prediction. -/
+inductive JpsiMassTest : Type
+
+/-- J/psi(1S) mass vs the charmonium spectroscopy window [3000, 3200] MeV.
+    Bound asserted; measurement cited (PDG 2024); consistency derived
+    via `jpsi_mass_consistent`. -/
+noncomputable instance : TestablePrediction JpsiMassTest where
+  theoreticalBound := Set.Icc 3000 3200
+  measurement := jpsi_mass
+
+/-- The J/psi mass prediction is consistent. -/
+theorem jpsiMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := JpsiMassTest) := by
+  change jpsi_mass.consistentWith (Set.Icc 3000 3200)
+  exact jpsi_mass_consistent
+
+/-- Phantom type for the Upsilon(1S) mass testable prediction. -/
+inductive UpsilonMassTest : Type
+
+/-- Upsilon(1S) mass vs the bottomonium spectroscopy window [9300, 9600] MeV.
+    Bound asserted; measurement cited (PDG 2024); consistency derived
+    via `upsilon_mass_consistent`. -/
+noncomputable instance : TestablePrediction UpsilonMassTest where
+  theoreticalBound := Set.Icc 9300 9600
+  measurement := upsilon_mass
+
+/-- The Upsilon mass prediction is consistent. -/
+theorem upsilonMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := UpsilonMassTest) := by
+  change upsilon_mass.consistentWith (Set.Icc 9300 9600)
+  exact upsilon_mass_consistent
+
+/-- Phantom type for the neutron lifetime testable prediction. -/
+inductive NeutronLifetimeTest : Type
+
+/-- Neutron mean lifetime vs the SM weak-decay window [870, 890] s.
+    Bound asserted; measurement cited (PDG 2024 UCN average, scale factor
+    S=1.8 from the unresolved bottle-vs-beam tension); consistency derived
+    via `neutron_lifetime_consistent`. The most drift-prone lock of the 14:
+    a future average shifting toward the beam value (~888 s) approaches the
+    890 s edge. -/
+noncomputable instance : TestablePrediction NeutronLifetimeTest where
+  theoreticalBound := Set.Icc 870 890
+  measurement := neutron_lifetime
+
+/-- The neutron lifetime prediction is consistent. -/
+theorem neutronLifetimeTest_consistent :
+    TestablePrediction.isConsistent (alpha := NeutronLifetimeTest) := by
+  change neutron_lifetime.consistentWith (Set.Icc 870 890)
+  exact neutron_lifetime_consistent
+
+/-- Phantom type for the muon lifetime testable prediction. -/
+inductive MuonLifetimeTest : Type
+
+/-- Muon mean lifetime vs the SM weak-decay window [2, 2.5] microseconds.
+    Bound asserted; measurement cited (PDG 2024); consistency derived
+    via `muon_lifetime_consistent`. -/
+noncomputable instance : TestablePrediction MuonLifetimeTest where
+  theoreticalBound := Set.Icc 2 (5/2)
+  measurement := muon_lifetime_us
+
+/-- The muon lifetime prediction is consistent. -/
+theorem muonLifetimeTest_consistent :
+    TestablePrediction.isConsistent (alpha := MuonLifetimeTest) := by
+  change muon_lifetime_us.consistentWith (Set.Icc 2 (5/2))
+  exact muon_lifetime_consistent
+
 /-! ## Type checks -/
 
 #check z_boson_mass
@@ -617,6 +860,34 @@ theorem lepton_mass_hierarchy :
 #check neutron_heavier_than_proton
 #check pion_mass_splitting
 #check lepton_mass_hierarchy
+#check ZBosonMassTest
+#check zBosonMassTest_consistent
+#check ZBosonWidthTest
+#check zBosonWidthTest_consistent
+#check ElectronMassTest
+#check electronMassTest_consistent
+#check MuonMassTest
+#check muonMassTest_consistent
+#check TauMassTest
+#check tauMassTest_consistent
+#check ProtonMassTest
+#check protonMassTest_consistent
+#check NeutronMassTest
+#check neutronMassTest_consistent
+#check PionChargedMassTest
+#check pionChargedMassTest_consistent
+#check PionNeutralMassTest
+#check pionNeutralMassTest_consistent
+#check KaonMassTest
+#check kaonMassTest_consistent
+#check JpsiMassTest
+#check jpsiMassTest_consistent
+#check UpsilonMassTest
+#check upsilonMassTest_consistent
+#check NeutronLifetimeTest
+#check neutronLifetimeTest_consistent
+#check MuonLifetimeTest
+#check muonLifetimeTest_consistent
 
 /-! ## Long-chain reasoning: PDG 2024 standard-model mass hierarchy 1σ-band -/
 

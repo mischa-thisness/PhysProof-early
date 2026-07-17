@@ -267,6 +267,31 @@ theorem lambShiftTest_consistent :
     TestablePrediction.isConsistent (alpha := LambShiftTest) :=
   lamb_shift_in_qed_window
 
+/-- Phantom label for the QED-prediction window check (pass-28 verify tranche,
+    missing-instance). -/
+inductive LambShiftQedPredictionTest : Type
+
+/-- The Eides et al. (2001) QED prediction 1057.833 +- 0.004 MHz lies within the
+    QED prediction window: [1057.829, 1057.837] is contained in [1050, 1065].
+    Kernel-backs the `lamb_shift_qed_prediction` dashboard node's `pass: true`
+    flag — previously an unchecked YAML annotation. Honest scope: a
+    window-containment lock on the PREDICTION node itself (a flag-backing lock,
+    not a theory-vs-experiment test — that comparison is
+    `lamb_shift_consistent_with_qed`). The 1057.833 value is a cited external
+    computation (asserted literal), not derived in-repo. Realistic QED-theory
+    revisions (~kHz scale) stay ~7.2-7.8 MHz inside the window, so only gross
+    drifts (digit slip, unit slip) trip this lock. -/
+noncomputable instance : TestablePrediction LambShiftQedPredictionTest where
+  theoreticalBound := Set.Icc 1050 1065
+  measurement := lamb_shift_qed_prediction
+
+/-- The QED-prediction node is consistent with its own declared window
+    (term-mode reuse of `lamb_shift_qed_in_window`, mirroring
+    `lambShiftTest_consistent`). -/
+theorem lambShiftQedPredictionTest_consistent :
+    TestablePrediction.isConsistent (alpha := LambShiftQedPredictionTest) :=
+  lamb_shift_qed_in_window
+
 /-! ## Type checks -/
 
 #check lamb_shift_2s_2p
@@ -279,6 +304,8 @@ theorem lambShiftTest_consistent :
 #check dirac_degeneracy_falsified
 #check LambShiftTest
 #check lambShiftTest_consistent
+#check LambShiftQedPredictionTest
+#check lambShiftQedPredictionTest_consistent
 
 /-! ## Long-chain reasoning: Lamb shift QED-consistency + Dirac falsification bundle -/
 

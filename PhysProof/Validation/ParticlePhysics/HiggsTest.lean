@@ -44,9 +44,9 @@ contagion: 0
   theory_bound: "[200, 300]"
   theory_bound_name: "Electroweak scale"
   pass: true
-  reference: "PDG 2024, derived from G_F"
+  reference: "PDG 2022, Workman et al. (PTEP 2022, 083C01), derived from G_F"
   doi: "10.1093/ptep/ptac097"
-  year: 2024
+  year: 2022
   lab: "PDG"
 -/
 
@@ -115,7 +115,7 @@ PAPER: ATLAS Collaboration, "Observation of a new particle in the search for the
   cited_by: 15000
   "Discovery of the Higgs boson at the LHC"
 
-PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
+PAPER: PDG 2022, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
   url: https://pdg.lbl.gov/
   doi: 10.1093/ptep/ptac097
   cited_by: 8000
@@ -148,12 +148,30 @@ def higgs_mass_combined : Measurement where
 
 /-- Higgs vacuum expectation value (VEV).
     v = (√2 G_F)^(-1/2) = 246.22 GeV. Sets the electroweak scale.
-    Reference: PDG 2024. -/
+    Reference: PDG 2022.
+
+    **Edition provenance (pass-28 correction).** This def was previously
+    labeled "PDG 2024" while carrying the PDG-**2022** DOI
+    (10.1093/ptep/ptac097 = Workman et al., PTEP 2022, 083C01); PDG 2024 is
+    Navas et al., Phys. Rev. D 110, 030001 (2024),
+    doi 10.1103/PhysRevD.110.030001. Label, source, and year are harmonized
+    to the edition the DOI denotes (PDG 2022). The value itself is
+    edition-INSENSITIVE at the displayed precision: v = (√2 G_F)^(-1/2)
+    moves by ~1×10⁻⁵ GeV under the G_F last-digit difference between
+    editions — invisible at ±0.01 GeV — so only label/DOI/year metadata
+    change; the kernel-consumed value/uncertainty rationals are untouched
+    (consumers: `higgs_mass_lt_vev`, `higgs_to_vev_ratio`,
+    `higgs_quartic_lambda_derived`, `higgsVEVTest_consistent`,
+    `higgs_long_chain_electroweak_hierarchy_via_quartic`,
+    `higgs_vev_matches_derived`). The DERIVED companion is
+    `higgsVev_derived_mem_band`, which recomputes v from the G_F literal.
+    Flip test: a future G_F/edition revision that moves the literal's
+    provenance again should update this note, not silently relabel. -/
 def higgs_vev : Measurement where
   experimentName := "Higgs vacuum expectation value"
-  source := "PDG 2024, derived from G_F"
+  source := "PDG 2022, derived from G_F"
   doi := "10.1093/ptep/ptac097"
-  year := 2024
+  year := 2022
   value := 24622 / 100 -- 246.22 GeV
   uncertainty := 1 / 100 -- ± 0.01 GeV
   uncertainty_nonneg := by norm_num
@@ -196,6 +214,24 @@ theorem higgsMassTest_consistent :
     in [0.505, 0.515], giving λ ≈ 0.129. -/
 theorem higgs_to_vev_ratio :
     (higgs_mass_combined.value : ℝ) / higgs_vev.value ∈ Set.Icc (505/1000 : ℝ) (515/1000) := by
+  simp [higgs_mass_combined, higgs_vev]
+  constructor <;> norm_num
+
+/-- **The Higgs quartic coupling, derived: λ = m_H²/(2v²) ∈ [0.129, 0.130].**
+    First kernel witness for the prose claim λ ≈ 0.129 quoted in the
+    `higgs_to_vev_ratio` docstring, the NARRATIVE, and the long-chain docstring.
+    Inputs are the two *asserted* encoded measurements (m_H = 125.25 GeV,
+    ATLAS+CMS Nature 607 (2022); v = 246.22 GeV, derived from G_F); the value
+    λ = 156875625/1212485768 ≈ 0.12938 and its band membership are *derived*
+    by kernel arithmetic. Strictly tighter than the [0.1275, 0.1326] implied
+    by squaring the committed ratio band [0.505, 0.515]/2 — new content, no
+    band widened. Flip test: breaks if m_H drifts outside [125.07, 125.54] GeV
+    or v outside [245.64, 246.59] GeV (e.g. a digit slip in either literal);
+    the ATLAS 2023 combined value 125.11 GeV would still pass, but with only
+    ~0.05 GeV of slack at the lower edge — a genuinely tight lock. -/
+theorem higgs_quartic_lambda_derived :
+    (higgs_mass_combined.value : ℝ)^2 / (2 * (higgs_vev.value : ℝ)^2) ∈
+      Set.Icc (129/1000 : ℝ) (130/1000) := by
   simp [higgs_mass_combined, higgs_vev]
   constructor <;> norm_num
 
@@ -249,6 +285,7 @@ theorem higgsVEVTest_consistent :
 #check higgs_mass_positive
 #check higgs_mass_lt_vev
 #check higgs_to_vev_ratio
+#check higgs_quartic_lambda_derived
 #check higgs_well_above_w_scale
 #check technicolor_falsified
 #check fourth_generation_falsified
@@ -268,7 +305,7 @@ theorem higgsVEVTest_consistent :
     1. **Higgs mass** (`higgs_mass_combined`): `m_H = 125.25 ± 0.17 GeV`
        (ATLAS+CMS combined, *Nature* 2022).
 
-    2. **Higgs VEV** (`higgs_vev`): `v = 246.22 ± 0.01 GeV` (PDG 2024,
+    2. **Higgs VEV** (`higgs_vev`): `v = 246.22 ± 0.01 GeV` (PDG 2022,
        derived from G_F).
 
     3. **Existing ratio cross-reference** (`higgs_to_vev_ratio`):
@@ -306,7 +343,7 @@ theorem higgs_long_chain_electroweak_hierarchy_via_quartic :
 
 /-! ### The Higgs VEV, DERIVED from the Fermi constant
 
-The node `higgs_vev` carries `v = 246.22 GeV` with `source := "PDG 2024, derived from
+The node `higgs_vev` carries `v = 246.22 GeV` with `source := "PDG 2022, derived from
 G_F"` — but the "derived from G_F" is a *prose* claim; nothing in Lean computes `v` from
 `G_F`. Here we close that gap: from the measured Fermi constant `G_F` we *derive*
 `v = (√2 G_F)^{-1/2}` and prove it lands in `[246,247] GeV`, the band containing the
@@ -316,9 +353,23 @@ electroweak relation, not entered by hand.
 No decimal square root is evaluated: the argument bounds `√2 ∈ [1.4142,1.4143]` by
 `norm_num` and lifts to the nested `Real.sqrt` by `le_sqrt_of_sq_le` / `sqrt_le_iff`. -/
 
-/-- Measured Fermi constant `G_F = 1.1663787(6)×10⁻⁵ GeV⁻²` (PDG 2024 / CODATA),
-    as a dimensionless rational in GeV⁻² units. The measured *input* to the VEV
-    derivation. -/
+/-- Measured Fermi constant `G_F = 1.1663787(6)×10⁻⁵ GeV⁻²` (CODATA 2018,
+    reaffirmed by CODATA 2022; also the PDG 2020 constants-table value), as a
+    dimensionless rational in GeV⁻² units. The measured *input* to the VEV
+    derivation.
+
+    **Edition provenance (pass-28 correction; digits verified against the
+    primary tables).** Previously labeled "PDG 2024 / CODATA". The literal
+    1.1663787(6)×10⁻⁵ is the NIST/CODATA digit (CODATA 2018 per NIST SP961;
+    the NIST CUU page lists the same 1.1663787(6) under the 2022 CODATA
+    recommended values) and the PDG **2020** constants-table digit
+    (rpp2020-rev-phys-constants). The PDG **2022** and **2024** constants
+    tables both list PDG's own evaluation `1.1663788(6)×10⁻⁵` instead — so
+    "PDG 2024" was wrong for this literal on both label AND digit. The
+    last-digit difference is physically negligible here: it moves the derived
+    `v = (√2 G_F)^(-1/2)` by ~1×10⁻⁵ GeV, far inside the [246, 247] band of
+    `higgsVev_derived_mem_band`. The literal is kept as the CODATA digit
+    (value edits are out of scope for this prose-provenance item). -/
 noncomputable def fermiConstant_GeVm2 : ℝ := 11663787 / 1000000000000
 
 theorem fermiConstant_pos : 0 < fermiConstant_GeVm2 := by

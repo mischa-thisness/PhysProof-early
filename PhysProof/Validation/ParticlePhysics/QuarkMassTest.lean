@@ -8,7 +8,7 @@ blocks: ym_mass_gap
 blockedBy: measurement, consistency, testable_prediction
 desc: PDG quark masses — mass hierarchy and isospin breaking ratios
 relevance: The quark mass hierarchy (m_u < m_d < m_s << m_c < m_b) is a fundamental input to QCD and the mass gap problem. The light quark masses determine the pion mass via chiral perturbation theory, while the up-down mass difference drives isospin breaking. The non-zero up quark mass rules out the classic strong CP solution.
-ref: PDG 2024, Workman et al.
+ref: PDG 2024, S. Navas et al., Phys. Rev. D 110, 030001 (2024)
 url: https://pdg.lbl.gov/2024/reviews/rpp2024-rev-quark-masses.pdf
 links:
   - Antonelli Cirigliano et al. 2024: Updated running quark and lepton parameters at various scales | https://arxiv.org/abs/2510.01312 | paper
@@ -27,8 +27,8 @@ contagion: 0
   theory_bound: "[1, 5]"
   theory_bound_name: "PDG allowed range"
   pass: true
-  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
-  doi: "10.1093/ptep/ptac097"
+  reference: "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
+  doi: "10.1103/PhysRevD.110.030001"
   year: 2024
   lab: "PDG"
 - name: down_quark_mass
@@ -40,8 +40,8 @@ contagion: 0
   theory_bound: "[3, 7]"
   theory_bound_name: "PDG allowed range"
   pass: true
-  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
-  doi: "10.1093/ptep/ptac097"
+  reference: "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
+  doi: "10.1103/PhysRevD.110.030001"
   year: 2024
   lab: "PDG"
 - name: strange_quark_mass
@@ -53,8 +53,8 @@ contagion: 0
   theory_bound: "[80, 120]"
   theory_bound_name: "PDG allowed range"
   pass: true
-  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
-  doi: "10.1093/ptep/ptac097"
+  reference: "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
+  doi: "10.1103/PhysRevD.110.030001"
   year: 2024
   lab: "PDG"
 - name: charm_quark_mass
@@ -66,8 +66,8 @@ contagion: 0
   theory_bound: "[1, 2]"
   theory_bound_name: "PDG allowed range"
   pass: true
-  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
-  doi: "10.1093/ptep/ptac097"
+  reference: "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
+  doi: "10.1103/PhysRevD.110.030001"
   year: 2024
   lab: "PDG"
 - name: bottom_quark_mass
@@ -79,8 +79,8 @@ contagion: 0
   theory_bound: "[4, 5]"
   theory_bound_name: "PDG allowed range"
   pass: true
-  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
-  doi: "10.1093/ptep/ptac097"
+  reference: "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
+  doi: "10.1103/PhysRevD.110.030001"
   year: 2024
   lab: "PDG"
 -/
@@ -128,8 +128,8 @@ Kaplan-Manohar solution to the strong CP problem (which required m_u = 0).
 
 ## References
 
-- PDG 2024: Workman et al., PTEP 2022, 083C01
-- doi: 10.1093/ptep/ptac097
+- PDG 2024: S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)
+- doi: 10.1103/PhysRevD.110.030001
 -/
 
 /- NARRATIVE
@@ -148,9 +148,9 @@ determine pion masses via chiral perturbation theory.
 -/
 
 /- REFERENCES
-PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
+PAPER: PDG 2024, S. Navas et al., "Review of Particle Physics", Phys. Rev. D 110, 030001 (2024)
   url: https://pdg.lbl.gov/2024/reviews/rpp2024-rev-quark-masses.pdf
-  doi: 10.1093/ptep/ptac097
+  doi: 10.1103/PhysRevD.110.030001
   cited_by: 8000
   "Quark mass world averages in MS-bar scheme: m_u, m_d, m_s, m_c, m_b"
 
@@ -168,6 +168,7 @@ PAPER: Kaplan & Manohar, "Current mass ratios of the light quarks", Phys. Rev. L
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.ParticleZooTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -182,11 +183,27 @@ namespace PhysProof
 
 /-- Up quark mass in the MS-bar scheme at 2 GeV.
     m_u = 2.16 ± 0.07 MeV.
-    Reference: PDG 2024. -/
+    Reference: PDG 2024.
+
+    **Edition provenance (pass-28 sweep; applies to all five quark-mass defs
+    in this file).** These defs previously carried "PDG 2024" labels over the
+    PDG-**2022** citation "Workman et al. (PTEP 2022, 083C01)" and DOI
+    10.1093/ptep/ptac097. The edition-triple-check against BOTH primary
+    summary tables (rpp2022-sum-quarks / rpp2024-sum-quarks) shows every
+    encoded VALUE is the PDG **2024** (Navas et al., Phys. Rev. D 110, 030001)
+    number, not the 2022 one: m_u 2.16 ± 0.07 (2022: 2.16 +0.49/−0.26),
+    m_d 4.70 ± 0.07 (2022: 4.67 +0.48/−0.17), m_s 93.5 ± 0.8
+    (2022: 93.4 +8.6/−3.4), m_c 1.2730 ± 0.0046 (2022: 1.27 ± 0.02;
+    the file's σ_c = 0.004 rounds 0.0046 — see `charm_bottom_quark_disjoint`),
+    m_b 4.183 ± 0.007 (2022: 4.18 +0.03/−0.02). So unlike the higgs_vev case
+    (where the DOI's edition won), here the VALUES pin the edition: labels
+    stay "PDG 2024"; citation and DOI are corrected to Navas et al.,
+    Phys. Rev. D 110, 030001 (2024), doi 10.1103/PhysRevD.110.030001.
+    Kernel-consumed value/uncertainty rationals untouched. -/
 def up_quark_mass : Measurement where
   experimentName := "Up quark mass m_u (MS-bar, 2 GeV)"
-  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
-  doi := "10.1093/ptep/ptac097"
+  source := "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
+  doi := "10.1103/PhysRevD.110.030001"
   year := 2024
   value := 216 / 100 -- 2.16 MeV
   uncertainty := 7 / 100 -- ± 0.07 MeV
@@ -198,8 +215,8 @@ def up_quark_mass : Measurement where
     Reference: PDG 2024. -/
 def down_quark_mass : Measurement where
   experimentName := "Down quark mass m_d (MS-bar, 2 GeV)"
-  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
-  doi := "10.1093/ptep/ptac097"
+  source := "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
+  doi := "10.1103/PhysRevD.110.030001"
   year := 2024
   value := 470 / 100 -- 4.70 MeV
   uncertainty := 7 / 100 -- ± 0.07 MeV
@@ -211,8 +228,8 @@ def down_quark_mass : Measurement where
     Reference: PDG 2024. -/
 def strange_quark_mass : Measurement where
   experimentName := "Strange quark mass m_s (MS-bar, 2 GeV)"
-  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
-  doi := "10.1093/ptep/ptac097"
+  source := "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
+  doi := "10.1103/PhysRevD.110.030001"
   year := 2024
   value := 935 / 10 -- 93.5 MeV
   uncertainty := 8 / 10 -- ± 0.8 MeV
@@ -224,8 +241,8 @@ def strange_quark_mass : Measurement where
     Reference: PDG 2024. -/
 def charm_quark_mass : Measurement where
   experimentName := "Charm quark mass m_c (MS-bar)"
-  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
-  doi := "10.1093/ptep/ptac097"
+  source := "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
+  doi := "10.1103/PhysRevD.110.030001"
   year := 2024
   value := 1273 / 1000 -- 1.273 GeV
   uncertainty := 4 / 1000 -- ± 0.004 GeV
@@ -237,8 +254,8 @@ def charm_quark_mass : Measurement where
     Reference: PDG 2024. -/
 def bottom_quark_mass : Measurement where
   experimentName := "Bottom quark mass m_b (MS-bar)"
-  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
-  doi := "10.1093/ptep/ptac097"
+  source := "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
+  doi := "10.1103/PhysRevD.110.030001"
   year := 2024
   value := 4183 / 1000 -- 4.183 GeV
   uncertainty := 7 / 1000 -- ± 0.007 GeV
@@ -322,6 +339,37 @@ theorem strange_to_light_ratio :
     (strange_quark_mass.value : ℝ) / ((up_quark_mass.value + down_quark_mass.value) / 2) ∈
     Set.Icc (25 : ℝ) 30 := by
   simp [strange_quark_mass, up_quark_mass, down_quark_mass]
+  constructor <;> norm_num
+
+/-- **Second, independent route to the Leutwyler ratio band** via leading-order
+    chiral perturbation theory (Weinberg mass formulas built on the
+    Gell-Mann-Oakes-Renner relation): at LO, m_π² = 2B·m̂ and m_K² = B·(m̂ + m_s),
+    so m_s/m̂ = (2m_K² − m_π²)/m_π². Instantiated on ParticleZooTest's PDG 2024
+    meson Measurements (K⁺ = 493.677 MeV, π⁰ = 134.9768 MeV):
+    (2·243716.980 − 18218.737)/18218.737 ≈ 25.75 ∈ [25, 30] — the same band the
+    quark-mass literals land in at 93.5/3.43 ≈ 27.26 (`strange_to_light_ratio`).
+
+    **What is derived vs asserted vs cited.** The Lean statement proves only the
+    arithmetic fact that the meson-mass combination lands in [25, 30]; the
+    identification of that combination with m_s/m̂ is LO ChiPT, cited (Leutwyler
+    1996; GMOR 1968), not derived in Lean. The π⁰ is the EM-cleanest pion, but the
+    charged kaon carries an electromagnetic self-energy contribution (Dashen's
+    theorem); ParticleZooTest carries no neutral kaon, so K⁺ is the available
+    choice. The ≈1.5 gap between the meson-route central (25.75) and the
+    quark-route central (27.26) is the known NLO ChiPT correction — both land in
+    the committed band, which is the dual-route content.
+
+    **Flip test.** A single-digit slip in the kaon literal (e.g. 439.677) gives
+    ≈20.2, outside the band; any future tightening of the band's lower edge above
+    25.75 breaks this route while the quark route would still pass — so this lock
+    caps how far the band may legally tighten toward the quark central alone.
+    (pass 28, s724.) -/
+theorem strange_to_light_ratio_meson_route :
+    (2 * (kaon_charged_mass.value : ℝ) * kaon_charged_mass.value -
+      (pion_neutral_mass.value : ℝ) * pion_neutral_mass.value) /
+      ((pion_neutral_mass.value : ℝ) * pion_neutral_mass.value) ∈
+    Set.Icc (25 : ℝ) 30 := by
+  simp [kaon_charged_mass, pion_neutral_mass]
   constructor <;> norm_num
 
 /-! ## Falsification: massless up quark hypothesis -/
@@ -449,6 +497,7 @@ theorem charmQuarkMassTest_consistent :
 #check light_heavy_gap
 #check up_down_mass_ratio
 #check strange_to_light_ratio
+#check strange_to_light_ratio_meson_route
 #check up_quark_mass_nonzero
 #check massless_up_quark_falsified
 #check UpQuarkMassTest
