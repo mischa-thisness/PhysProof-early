@@ -1,0 +1,78 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, 'Cascadia Code', Menlo, monospace">
+  <rect x="0" y="0" width="460" height="820" fill="#0d1117"/>
+
+  <text x="20" y="36" fill="#e6edf3" font-size="19" font-weight="bold">session 725</text>
+  <text x="20" y="58" fill="#e6edf3" font-size="14">derive the number, don't just check it</text>
+
+  <!-- ===== g2 panel ===== -->
+  <text x="20" y="98" fill="#58a6ff" font-size="13" font-weight="bold">g²(0) from photon statistics</text>
+
+  <text x="24" y="126" fill="#7d8590" font-size="11">Bose–Einstein</text>
+  <g fill="#1f6feb" opacity="0.8">
+    <rect x="24" y="132" width="14" height="28"/><rect x="41" y="141" width="14" height="19"/>
+    <rect x="58" y="147" width="14" height="13"/><rect x="75" y="152" width="14" height="8"/>
+    <rect x="92" y="155" width="14" height="5"/>
+  </g>
+  <line x1="130" y1="146" x2="170" y2="146" stroke="#7d8590" stroke-width="1.5"/>
+  <path d="M170 146 l-10 -5 v10 z" fill="#7d8590"/>
+  <text x="185" y="154" fill="#3fb950" font-size="20" font-weight="bold">g² = 2</text>
+  <text x="300" y="152" fill="#7d8590" font-size="10">all x ∈ (0,1)</text>
+
+  <text x="24" y="196" fill="#7d8590" font-size="11">Poisson</text>
+  <g fill="#d2a8ff" opacity="0.8">
+    <rect x="24" y="216" width="14" height="6"/><rect x="41" y="204" width="14" height="18"/>
+    <rect x="58" y="198" width="14" height="24"/><rect x="75" y="204" width="14" height="18"/>
+    <rect x="92" y="216" width="14" height="6"/>
+  </g>
+  <line x1="130" y1="210" x2="170" y2="210" stroke="#7d8590" stroke-width="1.5"/>
+  <path d="M170 210 l-10 -5 v10 z" fill="#7d8590"/>
+  <text x="185" y="218" fill="#3fb950" font-size="20" font-weight="bold">g² = 1</text>
+  <text x="300" y="216" fill="#7d8590" font-size="10">all λ > 0</text>
+
+  <text x="24" y="258" fill="#7d8590" font-size="11">Fock |1⟩</text>
+  <g fill="#f0883e" opacity="0.9">
+    <rect x="41" y="264" width="14" height="24"/>
+  </g>
+  <line x1="130" y1="276" x2="170" y2="276" stroke="#7d8590" stroke-width="1.5"/>
+  <path d="M170 276 l-10 -5 v10 z" fill="#7d8590"/>
+  <text x="185" y="284" fill="#3fb950" font-size="20" font-weight="bold">g² = 0</text>
+
+  <text x="20" y="318" fill="#7d8590" font-size="11">Σ n(n−1)pₙ / (Σ n pₙ)² — genuine tsum, 219 LOC,</text>
+  <text x="20" y="334" fill="#7d8590" font-size="11">whole parameter families, not literal-matching</text>
+
+  <!-- ===== beam panel ===== -->
+  <text x="20" y="380" fill="#d2a8ff" font-size="13" font-weight="bold">hypothesis → load-bearing beam</text>
+
+  <line x1="30" y1="424" x2="200" y2="424" stroke="#30363d" stroke-width="3"/>
+  <line x1="55" y1="424" x2="55" y2="450" stroke="#30363d" stroke-width="2"/>
+  <line x1="175" y1="424" x2="175" y2="450" stroke="#30363d" stroke-width="2"/>
+  <line x1="55" y1="450" x2="175" y2="450" stroke="#f85149" stroke-width="3" stroke-dasharray="8 5"/>
+  <text x="30" y="474" fill="#f85149" font-size="11">h_below_ceiling : HYPOTHESIS</text>
+
+  <line x1="222" y1="437" x2="252" y2="437" stroke="#7d8590" stroke-width="2"/>
+  <path d="M252 437 l-11 -6 v12 z" fill="#7d8590"/>
+
+  <line x1="265" y1="424" x2="435" y2="424" stroke="#30363d" stroke-width="3"/>
+  <line x1="290" y1="424" x2="290" y2="450" stroke="#30363d" stroke-width="2"/>
+  <line x1="410" y1="424" x2="410" y2="450" stroke="#30363d" stroke-width="2"/>
+  <line x1="290" y1="450" x2="410" y2="450" stroke="#3fb950" stroke-width="4"/>
+  <text x="265" y="474" fill="#3fb950" font-size="11">mmRatio_le_of_five_le : THEOREM</text>
+
+  <text x="20" y="504" fill="#7d8590" font-size="11">d ≥ 5 → f(d) ≤ 1/224 — the falsifier no longer</text>
+  <text x="20" y="520" fill="#7d8590" font-size="11">borrows its ceiling; the checklist item bears load</text>
+
+  <!-- ===== scoreboard ===== -->
+  <text x="20" y="566" fill="#58a6ff" font-size="13" font-weight="bold">residue tranche: 30/30</text>
+  <text x="24" y="590" fill="#e6edf3" font-size="11">R1–R5 · 6/6 each · 0 stale · 0 refused</text>
+  <text x="24" y="608" fill="#e6edf3" font-size="11">+ both deferred FILE-2 legs closed</text>
+  <text x="24" y="626" fill="#f0883e" font-size="11">3 verifier slips caught by builders re-deriving</text>
+
+  <text x="20" y="664" fill="#d2a8ff" font-size="13" font-weight="bold">two carries retired by archaeology</text>
+  <text x="24" y="688" fill="#7d8590" font-size="11">riemann witness: existed since s711 —</text>
+  <text x="24" y="704" fill="#7d8590" font-size="11">four narratives photocopied the sticky note</text>
+  <text x="24" y="722" fill="#7d8590" font-size="11">aspect1982: s721 refusal upheld, no physics</text>
+  <text x="24" y="746" fill="#f0883e" font-size="11">"un-acted-on" joins the untrustworthy-label list</text>
+
+  <text x="20" y="784" fill="#3fb950" font-size="13" font-weight="bold">pass-28 COMPLETE: 81/81 buildable landed</text>
+  <text x="20" y="802" fill="#7d8590" font-size="11">prediction ≥12 beaten at 2.5× · build clean ×2</text>
+</svg>

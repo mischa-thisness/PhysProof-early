@@ -1,0 +1,114 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, 'Cascadia Code', Menlo, monospace">
+  <!-- LAYOUT
+    (16,24,430,13,"session 725 · derive the number, don't just check it")
+    (16,40,600,9,"thirty rescoped tickets: photon statistics computed from distributions...")
+    (16,72,250,10,"g2(0) from photon statistics")
+    (20,96,90,8,"Bose-Einstein") (150,120,60,14,"g2 = 2") (20,208,110,8,"all x in (0,1)")
+    (20,140,60,8,"Poisson") (150,164,60,14,"g2 = 1") (100,208,100,8,"all lambda > 0")
+    (20,186,60,8,"Fock |1>") (150,205,60,14,"g2 = 0")
+    (16,246,280,8,"sum n(n-1)p_n over (sum n p_n)^2 — tsum, 219 LOC")
+    (16,260,270,8,"the PLAIN admission 'never derives them' retired")
+    (330,72,220,10,"hypothesis -> load-bearing beam")
+    (336,110,120,8,"mm_hi_ratio_falsifier") (336,122,150,8,"h_below_ceiling : HYPOTHESIS")
+    (336,196,170,8,"mmRatio_le_of_five_le : THEOREM")
+    (336,210,160,8,"d>=5 => f(d) <= 1/224, by induction")
+    (330,246,300,8,"3 verifier slips caught by builders re-deriving")
+    (330,260,290,8,"(ratio digits · rounded-down endpoint · margin exponent)")
+    (668,72,200,10,"residue tranche: 30/30")
+    (672,96,190,8,"R1..R5, 6/6 each, 0 stale, 0 refused")
+    (672,110,190,8,"+ both deferred FILE-2 legs closed")
+    (672,140,200,9,"two carries retired by archaeology:")
+    (672,156,200,8,"riemann witness: existed since s711")
+    (672,170,200,8,"aspect1982: refusal upheld, no physics")
+    (672,200,200,8,"'un-acted-on' joins 'blocked','empty'")
+    (672,214,190,8,"on the untrustworthy-label list")
+    (672,246,190,9,"prediction >=12 beaten at 2.5x")
+    (672,260,200,8,"volume dial for banked specs: retire")
+    (16,291,850,8,"pass-28 COMPLETE: 98 priced → 81 buildable → 81 landed across s724–s725...")
+  -->
+  <rect x="0" y="0" width="900" height="300" fill="#0d1117"/>
+
+  <text x="16" y="24" fill="#e6edf3" font-size="13" font-weight="bold">session 725 · derive the number, don't just check it</text>
+  <text x="16" y="40" fill="#7d8590" font-size="9">thirty rescoped tickets: photon statistics computed from distributions, ceilings promoted from hypothesis to theorem, two stale errands dissolved on inspection</text>
+
+  <!-- ===== panel 1: g2 derivations (x 16..300) ===== -->
+  <text x="16" y="72" fill="#58a6ff" font-size="10" font-weight="bold">g²(0) from photon statistics</text>
+
+  <!-- Bose-Einstein: decaying staircase -->
+  <text x="20" y="96" fill="#7d8590" font-size="8">Bose–Einstein</text>
+  <g fill="#1f6feb" opacity="0.8">
+    <rect x="20" y="100" width="9" height="18"/><rect x="31" y="106" width="9" height="12"/>
+    <rect x="42" y="110" width="9" height="8"/><rect x="53" y="113" width="9" height="5"/>
+    <rect x="64" y="115" width="9" height="3"/>
+  </g>
+  <line x1="105" y1="110" x2="138" y2="112" stroke="#7d8590" stroke-width="1"/>
+  <path d="M138 112 l-7 -3 v6 z" fill="#7d8590"/>
+  <text x="150" y="120" fill="#3fb950" font-size="14" font-weight="bold">g² = 2</text>
+
+  <!-- Poisson: bump -->
+  <text x="20" y="140" fill="#7d8590" font-size="8">Poisson</text>
+  <g fill="#d2a8ff" opacity="0.8">
+    <rect x="20" y="158" width="9" height="4"/><rect x="31" y="150" width="9" height="12"/>
+    <rect x="42" y="146" width="9" height="16"/><rect x="53" y="150" width="9" height="12"/>
+    <rect x="64" y="158" width="9" height="4"/>
+  </g>
+  <line x1="105" y1="154" x2="138" y2="156" stroke="#7d8590" stroke-width="1"/>
+  <path d="M138 156 l-7 -3 v6 z" fill="#7d8590"/>
+  <text x="150" y="164" fill="#3fb950" font-size="14" font-weight="bold">g² = 1</text>
+
+  <!-- Fock |1>: single spike -->
+  <text x="20" y="186" fill="#7d8590" font-size="8">Fock |1⟩</text>
+  <g fill="#f0883e" opacity="0.9">
+    <rect x="31" y="190" width="9" height="16"/>
+  </g>
+  <line x1="105" y1="198" x2="138" y2="198" stroke="#7d8590" stroke-width="1"/>
+  <path d="M138 198 l-7 -3 v6 z" fill="#7d8590"/>
+  <text x="150" y="205" fill="#3fb950" font-size="14" font-weight="bold">g² = 0</text>
+
+  <text x="16" y="246" fill="#7d8590" font-size="8">Σ n(n−1)pₙ / (Σ n pₙ)² — genuine tsum, 219 LOC, all parameters</text>
+  <text x="16" y="260" fill="#7d8590" font-size="8">the PLAIN admission "never derives them" is retired</text>
+
+  <!-- ===== panel 2: hypothesis -> beam (x 320..650) ===== -->
+  <text x="330" y="72" fill="#d2a8ff" font-size="10" font-weight="bold">hypothesis → load-bearing beam</text>
+
+  <!-- before: bridge with dashed strut -->
+  <line x1="336" y1="140" x2="470" y2="140" stroke="#30363d" stroke-width="2"/>
+  <line x1="356" y1="140" x2="356" y2="158" stroke="#30363d" stroke-width="1.5"/>
+  <line x1="450" y1="140" x2="450" y2="158" stroke="#30363d" stroke-width="1.5"/>
+  <line x1="356" y1="158" x2="450" y2="158" stroke="#f85149" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="336" y="110" fill="#7d8590" font-size="8">mm_hi_ratio_falsifier</text>
+  <text x="336" y="122" fill="#f85149" font-size="8">h_below_ceiling : HYPOTHESIS</text>
+
+  <!-- graduation arrow -->
+  <line x1="493" y1="150" x2="520" y2="150" stroke="#7d8590" stroke-width="1.5"/>
+  <path d="M520 150 l-8 -4 v8 z" fill="#7d8590"/>
+
+  <!-- after: solid beam -->
+  <line x1="530" y1="140" x2="640" y2="140" stroke="#30363d" stroke-width="2"/>
+  <line x1="545" y1="140" x2="545" y2="158" stroke="#30363d" stroke-width="1.5"/>
+  <line x1="625" y1="140" x2="625" y2="158" stroke="#30363d" stroke-width="1.5"/>
+  <line x1="545" y1="158" x2="625" y2="158" stroke="#3fb950" stroke-width="3"/>
+  <text x="336" y="196" fill="#3fb950" font-size="8">mmRatio_le_of_five_le : THEOREM (Nat.le_induction)</text>
+  <text x="336" y="210" fill="#7d8590" font-size="8">d ≥ 5 → f(d) ≤ 1/224 — the falsifier no longer borrows its ceiling</text>
+
+  <text x="330" y="246" fill="#f0883e" font-size="8">3 verifier slips caught by builders re-deriving before landing</text>
+  <text x="330" y="260" fill="#7d8590" font-size="8">(false ratio digits · rounded-down endpoint · margin exponent ×10)</text>
+
+  <!-- ===== panel 3: scoreboard (x 664..888) ===== -->
+  <text x="668" y="72" fill="#58a6ff" font-size="10" font-weight="bold">residue tranche: 30/30</text>
+  <text x="672" y="96" fill="#e6edf3" font-size="8">R1–R5 · 6/6 each · 0 stale · 0 refused</text>
+  <text x="672" y="110" fill="#e6edf3" font-size="8">+ both deferred FILE-2 legs closed</text>
+
+  <text x="668" y="140" fill="#d2a8ff" font-size="9" font-weight="bold">two carries retired by archaeology</text>
+  <text x="672" y="156" fill="#7d8590" font-size="8">riemann witness: existed since s711</text>
+  <text x="672" y="170" fill="#7d8590" font-size="8">aspect1982: refusal upheld — no physics</text>
+
+  <text x="672" y="200" fill="#f0883e" font-size="8">"un-acted-on" joins "blocked", "empty"</text>
+  <text x="672" y="214" fill="#f0883e" font-size="8">on the untrustworthy-label list</text>
+
+  <text x="668" y="246" fill="#3fb950" font-size="9" font-weight="bold">prediction ≥12 · beaten at 2.5×</text>
+  <text x="672" y="260" fill="#7d8590" font-size="8">volume dial for banked specs: retired</text>
+
+  <line x1="16" y1="276" x2="884" y2="276" stroke="#21262d" stroke-width="1"/>
+  <text x="16" y="291" fill="#7d8590" font-size="8">pass-28 COMPLETE: 98 priced → 81 buildable → 81 landed across s724–s725 · 3 overdue pexp metrics recorded IMPROVED · build clean 8639 jobs ×2</text>
+</svg>
