@@ -72,7 +72,7 @@ session 262's expansion of the under-represented domain.
 /- PLAIN
 Picture the early universe as a ball that falls but never quite touches the floor: instead of crashing all the way down to a single point, the cosmos squeezes to a smallest size and springs back up. The **red floor** is the forbidden maximum (Planck) density; the **green dot** at the bottom of the arc is the densest the universe ever gets — about 40% of that maximum, with an amber gap of clearance left over. This file writes down three measured numbers from that picture — the bounce density, the size of the smallest possible patch of area, and the exact instant of rebound — and a **proof-checker** (the green check) confirms each number lands inside the range physicists predicted, and that the rebound never reaches the forbidden floor.
 confidence: 72
-breaks: The drawing implies the 40% bounce value is derived from first principles, but the file only checks published central values sit inside chosen rational intervals — it does not derive ρ_c from the Barbero-Immirzi parameter.
+breaks: The drawing implies the 40% bounce value is derived from first principles; since pass 28 `lqc_critical_density_matches_derived` does kernel-bracket the closed form √3/(32π²γ³) at the Meissner γ into the 1σ interval, but γ itself remains an asserted rational literal of a published transcendental root (the horizon puncture-counting condition is not re-derived in-repo) and the 0.41 measurement literal stays a published central value.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <path d="M14 14 Q22 48 40 51 Q58 48 66 14" stroke="var(--text2)"/>
   <line x1="12" y1="63" x2="68" y2="63" stroke="var(--red)" stroke-width="2"/>
@@ -155,6 +155,7 @@ PAPER: Meissner, "Black-hole entropy in loop quantum gravity", Class. Quantum Gr
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.QuantumGravity.ImmirziBarberoTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -169,9 +170,12 @@ namespace PhysProof
 
 /-- The LQC bounce critical density as a dimensionless ratio of the Planck
     density: `ρ_c / ρ_Planck ≈ 0.41` from Ashtekar-Pawlowski-Singh
-    (*PRL* **96**, 141301, 2006). Formally derived from
-    `ρ_c = √3 / (32π² γ³) · ρ_Planck` with `γ ≈ 0.2375`
-    (see `ImmirziBarberoTest.lean`). -/
+    (*PRL* **96**, 141301, 2006). The closed form
+    `ρ_c = √3 / (32π² γ³) · ρ_Planck` with `γ ≈ 0.23753`
+    (see `ImmirziBarberoTest.lean`) is kernel-bracketed into this
+    Measurement's 1σ interval by `lqc_critical_density_matches_derived`
+    (pass 28); the 0.41 literal itself stays the published APS central
+    value, not a re-fit. -/
 def lqc_critical_density_ratio : Measurement where
   experimentName := "LQC bounce critical density ρ_c / ρ_Planck"
   source := "Ashtekar, Pawlowski & Singh, Phys. Rev. Lett. 96, 141301 (2006)"
@@ -311,6 +315,109 @@ theorem lqc_critical_density_in_gamma3_band :
   simp [lqc_critical_density_ratio]
   refine ⟨?_, ?_⟩ <;> norm_num
 
+/-! ## Asserted → derived: the critical-density closed form √3/(32π²γ³) (pass 28) -/
+
+/-- **The APS 2006 critical density matches its γ³ closed form.** The law
+    ρ_c/ρ_Pl = √3/(32π²γ³), evaluated at the Meissner value
+    γ_M = `immirzi_meissner_2004.value` = 0.23753 (γ_M³ = 13401561578777/10¹⁵
+    exactly), gives ≈ 0.40922 — kernel-bracketed here into the APS 2006 1σ
+    interval [0.40, 0.42], which also contains the published central value
+    0.41. DERIVED: the containment of the closed form, from Mathlib's
+    `Real.pi_gt_d6`/`Real.pi_lt_d6` and √3 ∈ (1.732, 1.7321). ASSERTED:
+    the measurement literal 0.41 ± 0.01 (APS 2006, PRL 96, 141301) stays a
+    published central value — the band was not re-fit. This closes the gap
+    this file's PLAIN breaks note admitted ("it does not derive ρ_c from
+    the Barbero-Immirzi parameter") and makes the
+    `lqc_critical_density_ratio` docstring's "derived from" claim honest.
+    Flip test: re-keying γ to ABCK 0.12738 sends the closed form to ≈ 2.65
+    (Dreyer 0.12364 → ≈ 2.90), failing containment — the same
+    unguarded-downstream-consumer gap SpinNetworkTest's s711 locks name.
+    Mirrors `mandelstam_tamm_matches_derived`. -/
+theorem lqc_critical_density_matches_derived :
+    Real.sqrt 3 / (32 * Real.pi ^ 2 * ((immirzi_meissner_2004.value : ℝ)) ^ 3) ∈
+      Set.Icc ((40 : ℝ)/100) (42/100) ∧
+    (lqc_critical_density_ratio.value : ℝ) ∈ Set.Icc ((40 : ℝ)/100) (42/100) := by
+  constructor
+  · have hγ : (immirzi_meissner_2004.value : ℝ) = 23753 / 100000 :=
+      immirzi_meissner_2004_value
+    rw [hγ]
+    have hs_lo : (1.732 : ℝ) < Real.sqrt 3 := by
+      nlinarith [Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3]
+    have hs_hi : Real.sqrt 3 < 1.7321 := by
+      nlinarith [Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3]
+    have hpi2_lo : (9.8696 : ℝ) < Real.pi ^ 2 := by
+      nlinarith [Real.pi_gt_d6, Real.pi_pos]
+    have hpi2_hi : Real.pi ^ 2 < 9.86961 := by
+      nlinarith [Real.pi_lt_d6, Real.pi_pos]
+    have hden_pos : (0:ℝ) < 32 * Real.pi ^ 2 * (23753/100000 : ℝ) ^ 3 := by positivity
+    rw [Set.mem_Icc]
+    refine ⟨?_, ?_⟩
+    · rw [le_div_iff₀ hden_pos]; nlinarith
+    · rw [div_le_iff₀ hden_pos]; nlinarith
+  · rw [Set.mem_Icc]
+    refine ⟨?_, ?_⟩ <;> simp [lqc_critical_density_ratio] <;> norm_num
+
+/-! ## Asserted → derived: the area-gap constant 4√3·π·γ_M (pass 28) -/
+
+/-- **The Measurement's own 1σ band encloses the derived area-gap constant**
+    (pass 28, hb-419 class — mirrors `graphene_berry_phase_literal_encloses_pi`
+    and `josephson_si_literal_encloses_derived`): the file's stated law
+    `Δ/ℓ_P² = 4√3·π·γ` evaluated at the Meissner puncture-counting root
+    `γ_M = 23753/100000` (the exact rational literal of
+    `immirzi_meissner_2004` in `ImmirziBarberoTest.lean`) gives
+    `4√3·π·γ_M ≈ 5.169981`, inside `[5.15, 5.19] = 5.17 ± 0.02`, the node's
+    own `value ± uncertainty` band (a fortiori inside the committed theory
+    band `[5.0, 5.4]` — no band is widened). Margins ≈ 0.0200 both sides,
+    cleared at d4 precision: `√3 ∈ (1.7320, 1.7321)` (squares
+    `2.999824 < 3 < 3.00017041`) and `π ∈ (3.1415, 3.1416)` give the
+    interval product `[5.16968, 5.17014] ⊂ [5.15, 5.19]`.
+    Honest scope: DERIVED is the containment of the *constant* `4√3·π·γ_M`
+    in the asserted band — the `517/100` literal was not re-fit; `γ_M`
+    itself is Meissner's (2004) cited transcendental-root value ASSERTED
+    as a rational literal, not re-derived (the horizon puncture-counting
+    condition is not built in-repo), and the physical identification of Δ
+    with the LQC bounce scale is the cited Ashtekar-Lewandowski/APS
+    physics, not proved here. Known one-sided softness: uncertainty
+    inflation is silent; deflation below ~±0.0004 breaks the d4-precision
+    proof. Flip test: fatal to a digit slip in the `517/100` literal, to
+    band re-centering, and to any γ re-keying — at the ABCK closed form
+    `ln 2/(π√3) ≈ 0.1274` the product is `≈ 2.77`, far outside (the
+    regression SpinNetworkTest's s711 locks guard from the γ side; this
+    theorem closes it from the product side). -/
+theorem lqc_area_gap_matches_derived :
+    4 * Real.sqrt 3 * Real.pi * (23753 / 100000) ∈
+      Set.Icc ((lqc_area_gap_over_planck_squared.value : ℝ) -
+                 lqc_area_gap_over_planck_squared.uncertainty)
+              ((lqc_area_gap_over_planck_squared.value : ℝ) +
+                 lqc_area_gap_over_planck_squared.uncertainty) := by
+  have h3lo : (1.7320 : ℝ) < Real.sqrt 3 := by
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3]
+  have h3hi : Real.sqrt 3 < 1.7321 := by
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3]
+  -- two-factor bound first (SpinNetworkTest hden idiom), then scale by 4·γ
+  have hp_lo : (5.4410 : ℝ) < Real.pi * Real.sqrt 3 := by
+    nlinarith [Real.pi_gt_d4, h3lo, Real.pi_pos, Real.sqrt_nonneg 3]
+    -- 3.1415·1.7320 = 5.441078
+  have hp_hi : Real.pi * Real.sqrt 3 < 5.4416 := by
+    nlinarith [Real.pi_lt_d4, h3hi, Real.pi_pos, Real.sqrt_nonneg 3]
+    -- 3.1416·1.7321 = 5.441565
+  rw [Set.mem_Icc]
+  constructor <;>
+    · simp only [lqc_area_gap_over_planck_squared]; push_cast
+      nlinarith [hp_lo, hp_hi]
+
+/-- A fortiori: the derived constant lies in the committed theory band
+    `[5.0, 5.4]` used by the `LQCAreaGapTest` instance (band unchanged —
+    tightening-direction lock only). -/
+theorem lqc_area_gap_derived_in_theory_band :
+    4 * Real.sqrt 3 * Real.pi * (23753 / 100000) ∈
+      Set.Icc (5 : ℝ) (54 / 10) := by
+  have h := lqc_area_gap_matches_derived
+  simp only [lqc_area_gap_over_planck_squared] at h
+  rw [Set.mem_Icc] at h ⊢
+  push_cast at h
+  exact ⟨by linarith [h.1], by linarith [h.2]⟩
+
 #check lqc_critical_density_ratio
 #check lqc_area_gap_over_planck_squared
 #check lqc_bounce_identity
@@ -327,6 +434,9 @@ theorem lqc_critical_density_in_gamma3_band :
 #check lqcBounceIdentityTest_consistent
 #check lqc_transplanckian_bounce_falsified
 #check lqc_critical_density_in_gamma3_band
+#check lqc_critical_density_matches_derived
+#check lqc_area_gap_matches_derived
+#check lqc_area_gap_derived_in_theory_band
 
 /-! ## Long-chain reasoning: APS 2006 critical density robustly sub-Planckian -/
 

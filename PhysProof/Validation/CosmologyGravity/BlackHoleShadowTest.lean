@@ -604,4 +604,104 @@ theorem kerr_diameter_coefficient_not_in_radius_band :
 
 #check kerr_diameter_coefficient_not_in_radius_band
 
+/-! ## Pass 28: cross-file band nesting + first `consistentWith_mono` derivation -/
+
+/-- **EHT band-nesting mono lock (pass 28).** The co-locked EHT literals
+    (see `eht_shadow_shared_literal_co_lock`) sit inside TWO committed bands
+    each: the tight GR-prediction windows in `BlackHoleTest.lean`
+    (M87* `[38, 46]`, Sgr A* `[47, 56]`) and the wider slack bands on this
+    file's nodes (`[30, 55]`, `[40, 60]`). Conjuncts 1–2 make the nesting
+    kernel-visible: widening a tight band past its loose sibling — a forbidden
+    ratchet widening — now breaks a theorem instead of drifting silently.
+    Conjuncts 3–4 DERIVE this file's loose-band consistency from the sibling's
+    tight-band theorems via `Measurement.consistentWith_mono` (its first
+    proof-term use in the repo); the transfer across the two `Measurement`
+    defs is definitional because the co-lock holds by `rfl`.
+
+    Honest scope: all four band edges are ASSERTED rational renderings of
+    spin/model-dependent Kerr windows (cited in the respective docstrings),
+    NOT derived from the metric; the measurement literals are CITED (EHT
+    ApJL 875 L1 / 930 L12). DERIVED here: the Icc nesting arithmetic and the
+    monotone propagation of consistency. Fix for any future band revision is
+    lockstep correction; never widen the loose band to preserve this lock.
+
+    Flip test: widening the tight M87* band above 55 (or Sgr A* above 60)
+    breaks conjunct 1 (resp. 2); tightening this file's loose bands below
+    46/56 likewise; an EHT literal drift outside the tight windows breaks the
+    source theorems conjuncts 3–4 depend on. -/
+theorem eht_band_nesting_mono_lock :
+    Set.Icc (38 : ℝ) 46 ⊆ Set.Icc (30 : ℝ) 55 ∧
+    Set.Icc (47 : ℝ) 56 ⊆ Set.Icc (40 : ℝ) 60 ∧
+    eht_m87_2019_ring_diameter_uas.consistentWith (Set.Icc (30 : ℝ) 55) ∧
+    eht_sgr_a_2022_ring_diameter_uas.consistentWith (Set.Icc (40 : ℝ) 60) := by
+  have h_nest_m87 : Set.Icc (38 : ℝ) 46 ⊆ Set.Icc (30 : ℝ) 55 :=
+    Set.Icc_subset_Icc (by norm_num) (by norm_num)
+  have h_nest_sgra : Set.Icc (47 : ℝ) 56 ⊆ Set.Icc (40 : ℝ) 60 :=
+    Set.Icc_subset_Icc (by norm_num) (by norm_num)
+  exact ⟨h_nest_m87, h_nest_sgra,
+    Measurement.consistentWith_mono m87_shadow_consistent_with_gr h_nest_m87,
+    Measurement.consistentWith_mono sgra_shadow_consistent_with_gr h_nest_sgra⟩
+
+#check eht_band_nesting_mono_lock
+
+/-! ## Asserted → derived: the M87* ring bands from the Kerr law and Paper VI θ_g -/
+
+/-- **M87\* angular gravitational radius** `θ_g = GM/(c²D) = 3.8 μas` (± 0.4)
+    from EHT M87 Paper VI (ApJL 875, L6, 2019; arXiv:1906.11243 — already in this
+    file's link block). NOTE (circularity, unlike the Sgr A\* sibling
+    `sgra_theta_g`): Paper VI's θ_g is itself inferred from the EHT ring via
+    GRMHD calibration, so theorems built on it are self-consistency closures,
+    not EHT-independent predictions. The independent stellar-dynamics prior
+    (Gebhardt 2011, 6.6 ± 0.4 × 10⁹ M_⊙) gives a compatible θ_g ≈ 3.8–3.9 μas;
+    the gas-dynamics prior (Walsh 2013, 3.5 × 10⁹ M_⊙ → θ_g ≈ 2.1 μas) would NOT. -/
+def m87_theta_g : ℚ := 38 / 10
+
+/-- **Asserted → derived: both M87\* theory bands provably bracket the Kerr
+    law's prediction from Paper VI θ_g.** Until now the `[30, 55]` band (this
+    file's node) and the sibling `[38, 46]` band (`BlackHoleTest`) were free
+    literals backed only by measured-value containment. Here (i) the central
+    Kerr point `2√27·θ_g ∈ [39.444, 39.52]` (bracket `5.19 ≤ √27 < 5.20`; true
+    point `39.491 μas`) lies in the tight band `[38, 46]`, and (ii) the FULL
+    θ_g 1σ sweep `θ ∈ [3.4, 4.2]` keeps `2√27·θ` inside the wide band
+    `[30, 55]` (sweep range `[35.292, 43.68]`).
+
+    **DERIVED (kernel-checked):** only the two band memberships, from the
+    rational √27 bracket. **CITED:** θ_g = 3.8 ± 0.4 μas (Paper VI — EHT-ring-
+    inferred, see `m87_theta_g` circularity note); the √27 null-geodesic origin
+    (Bardeen 1973 / Synge 1966 — no Lorentzian-geometry layer in-repo); the
+    ring↔shadow calibration (`2√27·θ_g` predicts the SHADOW diameter; both
+    bands sit on RING-diameter nodes; Paper VI's α ≈ 11 GRMHD calibration is
+    cited, not derived — same caveat as `sgra_kerr_diameter_matches_derived`
+    and the co-lock scope note above). **ASSERTED:** the bands themselves stay
+    the nodes' committed literals — this backs them, it does not re-derive them.
+
+    **Spin caveat:** conjunct (i) brackets the Schwarzschild point only; the
+    extremal-Kerr diameter coefficient (~9.6) at θ_g = 3.8 gives ≈ 36.5 μas —
+    inside `[30, 55]`, outside `[38, 46]`.
+
+    **Flip test:** a θ_g re-analysis below `38/(2√27) ≈ 3.657 μas` (e.g.
+    adopting the Walsh 2013 gas-dynamics mass) breaks conjunct (i); uncertainty
+    inflation past ±0.91 (lower endpoint < `30/(2·5.19) ≈ 2.890`) breaks
+    conjunct (ii); any transcription digit slip breaks containment. -/
+theorem m87_ring_bands_backed_by_kerr_thetag :
+    2 * Real.sqrt 27 * (m87_theta_g : ℝ) ∈ Set.Icc (38 : ℝ) 46 ∧
+    ∀ θ : ℝ, θ ∈ Set.Icc ((m87_theta_g : ℝ) - 4/10) ((m87_theta_g : ℝ) + 4/10) →
+      2 * Real.sqrt 27 * θ ∈ Set.Icc (30 : ℝ) 55 := by
+  have h1 : (519 / 100 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2 : Real.sqrt 27 < 520 / 100 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  constructor
+  · simp only [m87_theta_g, Set.mem_Icc]
+    push_cast
+    constructor <;> nlinarith [h1, h2]
+  · intro θ hθ
+    simp only [m87_theta_g, Set.mem_Icc] at hθ ⊢
+    push_cast at hθ
+    obtain ⟨hlo, hhi⟩ := hθ
+    constructor <;> nlinarith [h1, h2, hlo, hhi]
+
+#check m87_theta_g
+#check m87_ring_bands_backed_by_kerr_thetag
+
 end PhysProof

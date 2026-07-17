@@ -501,4 +501,67 @@ theorem gw170817_chirp_mass_envelope_derived
 
 #check gw170817_chirp_mass_envelope_derived
 
+/-! ## GW170817 total-mass floor, derived via AM-GM (pass 28) -/
+
+/-- Ties the instantiation literal to the landed Measurement: the 1σ-lower
+    chirp edge is `1.188 − 0.004 = 1.184 M☉`, straight from
+    `gw170817_chirp_mass`'s own literals. -/
+theorem gw170817_chirp_lower_edge :
+    (gw170817_chirp_mass.value : ℝ) - (gw170817_chirp_mass.uncertainty : ℝ)
+      = 1184 / 1000 := by
+  simp [gw170817_chirp_mass]; norm_num
+
+/-- **GW170817 total-mass floor, DERIVED from AM-GM.** For any binary with
+    positive component masses whose chirp mass satisfies `Mc ≥ 1.184 M☉`
+    (the measured 1σ-lower edge, in the exact 5th-power form
+    `Mc^5 = (m1·m2)^3/(m1+m2)` of the pass-25 envelope), the total mass
+    exceeds `2.71 M☉`. Route: AM-GM `(m1+m2)² ≥ 4·m1·m2` ⇒
+    `(m1+m2)^6 ≥ 64·(m1·m2)^3` ⇒ `M_total^5 ≥ 64·Mc^5 ≥ 64·1.184^5 =
+    148.9150… > 146.1660… = 2.71^5` (equal-mass minimizes total at fixed
+    chirp; exact floor `2^{6/5}·1.184 ≈ 2.7201`). Agrees with LVK's
+    published `M_total = 2.74 (+0.04/−0.01) M☉` (Abbott 2017, low-spin).
+    **Honest scope.** DERIVED (kernel-checked): the AM-GM inequality, the
+    5th-power comparison, and the strict floor. CITED, NOT derived in Lean:
+    the chirp-mass definition (post-Newtonian inspiral) and the measured
+    `Mc = 1.188 ± 0.004 M☉` (Abbott 2017, PRL 119, 161101) — see
+    `gw170817_chirp_lower_edge` for the literal tie; the published
+    2.74 total is a downstream consistency remark, not an input. Flip test:
+    the proof fails `norm_num` iff the 1σ-lower edge drops below
+    `2.71/2^{6/5} ≈ 1.1796` — e.g. an uncertainty inflation
+    `0.004 → 0.009` or a central-value drift below `1.1835`. -/
+theorem gw170817_total_mass_floor_derived
+    (m1 m2 : ℝ) (hm1 : 0 < m1) (hm2 : 0 < m2)
+    (hMc : ((1184 : ℝ) / 1000) ^ 5 ≤ (m1 * m2) ^ 3 / (m1 + m2)) :
+    271 / 100 < m1 + m2 := by
+  have hsum : (0 : ℝ) < m1 + m2 := by linarith
+  have hamgm : 4 * (m1 * m2) ≤ (m1 + m2) ^ 2 := by
+    nlinarith [sq_nonneg (m1 - m2)]
+  have hprod_nn : (0 : ℝ) ≤ 4 * (m1 * m2) := by positivity
+  have hcube : (4 * (m1 * m2)) ^ 3 ≤ ((m1 + m2) ^ 2) ^ 3 :=
+    pow_le_pow_left₀ hprod_nn hamgm 3
+  have h64 : 64 * (m1 * m2) ^ 3 ≤ (m1 + m2) ^ 6 := by
+    calc 64 * (m1 * m2) ^ 3 = (4 * (m1 * m2)) ^ 3 := by ring
+      _ ≤ ((m1 + m2) ^ 2) ^ 3 := hcube
+      _ = (m1 + m2) ^ 6 := by ring
+  have hMc' : ((1184 : ℝ) / 1000) ^ 5 * (m1 + m2) ≤ (m1 * m2) ^ 3 :=
+    (le_div_iff₀ hsum).mp hMc
+  have hfifth : 64 * ((1184 : ℝ) / 1000) ^ 5 ≤ (m1 + m2) ^ 5 := by
+    have h6 : 64 * ((1184 : ℝ) / 1000) ^ 5 * (m1 + m2)
+        ≤ (m1 + m2) ^ 5 * (m1 + m2) := by
+      calc 64 * ((1184 : ℝ) / 1000) ^ 5 * (m1 + m2)
+          ≤ 64 * (m1 * m2) ^ 3 := by linarith [hMc']
+        _ ≤ (m1 + m2) ^ 6 := h64
+        _ = (m1 + m2) ^ 5 * (m1 + m2) := by ring
+    exact le_of_mul_le_mul_right h6 hsum
+  by_contra hle
+  push_neg at hle
+  have h5 : (m1 + m2) ^ 5 ≤ ((271 : ℝ) / 100) ^ 5 :=
+    pow_le_pow_left₀ hsum.le hle 5
+  have hcontra : (64 : ℝ) * (1184 / 1000) ^ 5 ≤ (271 / 100) ^ 5 :=
+    le_trans hfifth h5
+  norm_num at hcontra
+
+#check gw170817_chirp_lower_edge
+#check gw170817_total_mass_floor_derived
+
 end PhysProof

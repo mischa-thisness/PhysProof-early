@@ -282,6 +282,29 @@ theorem muonGMinus2Test_consistent :
   · simp [muon_amu_fnal]; norm_num
   · simp [muon_amu_fnal]; norm_num
 
+/-- **The SM node's YAML `pass: true` flag, witnessed (pass 28).** The
+    Aoyama et al. (2020) SM prediction's 1σ interval
+    [116591767, 116591853]×10⁻¹¹ lies inside the instance's QED-scale
+    band [0.00116, 0.00117] — the same band `muonGMinus2Test_consistent`
+    proves for the FNAL node. Stated against
+    `TestablePrediction.theoreticalBound (alpha := MuonGMinus2Test)` so
+    band drift breaks this lock (pass-23 idiom).
+
+    **Honest scope:** both SM literals are asserted published values
+    (Aoyama et al., Phys. Rep. 887, 1 (2020)), not derived; the band is
+    ~10⁻⁵ wide vs the 4.3×10⁻¹⁰ uncertainty, so this is a scale check
+    witnessing the dashboard's `pass: true` — it claims nothing about the
+    anomaly (the tension theorems above carry that). Flip test: a
+    decimal/exponent slip in either SM literal, or any tightening of the
+    committed band, breaks the proof. -/
+theorem muon_amu_sm_consistent_with_qed_band :
+    muon_amu_sm.consistentWith
+      (TestablePrediction.theoreticalBound (alpha := MuonGMinus2Test)) := by
+  change muon_amu_sm.consistentWith (Set.Icc (116/100000 : ℝ) (117/100000))
+  apply Measurement.consistentWith_Icc
+  · simp [muon_amu_sm]; norm_num
+  · simp [muon_amu_sm]; norm_num
+
 /-! ## Type checks -/
 
 #check muon_amu_fnal
@@ -293,6 +316,7 @@ theorem muonGMinus2Test_consistent :
 #check classical_amu_zero_falsified
 #check MuonGMinus2Test
 #check muonGMinus2Test_consistent
+#check muon_amu_sm_consistent_with_qed_band
 
 /-! ## Long-chain reasoning: muon g-2 tension robust + QED-scale anchor -/
 
@@ -356,5 +380,47 @@ theorem muonGMinus2_band_contains_schwinger_derived :
   constructor <;> linarith [h.1, h.2]
 
 #check muonGMinus2_band_contains_schwinger_derived
+
+/-- **The one-loop Schwinger term alone is EXCLUDED by the FNAL interval — an
+    honest-negation lock (pass 28), the muon dual of the electron's
+    `schwinger_one_loop_overshoots`.** At the encoded CODATA-2022 `α`,
+    `α/(2π)` lies strictly BELOW the Fermilab 1σ lower edge
+    `116592037×10⁻¹¹` — by more than `2×10⁴` measurement sigmas
+    (`2.1×10⁴σ` fails from the pass-22 bracket, so `2×10⁴` is the honest
+    round factor) — and the kernel brackets the residual:
+    `a_μ^{FNAL} − α/(2π) ∈ (4.42059, 4.52059)×10⁻⁶`. Where the electron's
+    one-loop term OVERSHOOTS its measurement (net negative higher orders,
+    C₂ = −0.328…), the muon's UNDERSHOOTS (net positive: mass-dependent
+    2-loop C₂ = +0.765857 dominates ≈ 4.13×10⁻⁶; 3-loop ≈ 3×10⁻⁷; hadronic
+    VP ≈ 7×10⁻⁸). This makes the higher-loop stack empirically LOAD-BEARING:
+    one loop is not consistent with the data. **Honest scope:** all claims at
+    the encoded CODATA-2022 `α` and encoded FNAL literals (pass-22 idiom);
+    the residual is measured-minus-one-loop, so it includes hadronic/EW and
+    any beyond-SM contribution — this lock prices the necessity of higher
+    orders, it does not formalize them. Flip test: a digit slip in the FNAL
+    value literal breaks clause 1; a 10⁴× uncertainty inflation breaks
+    clause 2; any α-bracket drift breaks clauses 3–4. Dual anchor:
+    `muonGMinus2_band_contains_schwinger_derived` names the wide band;
+    this excludes the narrow interval. -/
+theorem muon_schwinger_term_excluded_from_fnal_interval :
+    alphaCODATA2022 / (2 * Real.pi)
+        < (muon_amu_fnal.value : ℝ) - muon_amu_fnal.uncertainty ∧
+    alphaCODATA2022 / (2 * Real.pi)
+        < (muon_amu_fnal.value : ℝ) - 2 * 10 ^ 4 * muon_amu_fnal.uncertainty ∧
+    (442059 / 10 ^ 11 : ℝ)
+        < (muon_amu_fnal.value : ℝ) - alphaCODATA2022 / (2 * Real.pi) ∧
+    (muon_amu_fnal.value : ℝ) - alphaCODATA2022 / (2 * Real.pi)
+        < 452059 / 10 ^ 11 := by
+  have h := schwinger_term_in_band
+  have hval : (muon_amu_fnal.value : ℝ) = 116592059 / 100000000000 := by
+    simp [muon_amu_fnal]
+  have hunc : (muon_amu_fnal.uncertainty : ℝ) = 22 / 100000000000 := by
+    simp [muon_amu_fnal]
+  refine ⟨by rw [hval, hunc]; linarith [h.2],
+    by rw [hval, hunc]; linarith [h.2],
+    by rw [hval]; linarith [h.2],
+    by rw [hval]; linarith [h.1]⟩
+
+#check muon_schwinger_term_excluded_from_fnal_interval
 
 end PhysProof

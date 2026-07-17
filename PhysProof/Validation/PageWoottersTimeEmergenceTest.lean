@@ -195,6 +195,7 @@ PAPER: Giovannetti, Lloyd, Maccone, "Quantum time", Phys. Rev. D 92, 045033 (201
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Physics.Quantum.BellTheorem
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -472,5 +473,44 @@ theorem moreva_dual_observer_long_chain_via_qm_ceiling :
 
 #check moreva_dual_observer_long_chain_via_qm_ceiling
 #check moreva_dual_observer_high_coherence
+
+/-! ## Cross-reference: the QM ceiling is the formula's exact amplitude -/
+
+/-- **Cross-reference (formula ↦ ceiling), pass 28.** The
+    `page_wootters_qm_ceiling` value `1` — until now a free literal with
+    `theory_bound [1,1]` — is the exact amplitude of the in-repo singlet
+    conditional-correlation formula
+    `quantumCorrelation_singlet a b = −cos(a − b)` (`BellTheorem.lean`), the
+    same formula already locked to the Pauli–Kronecker operator algebra by
+    `singlet_correlation_matches_derived` (BellTest). The Moreva conditional
+    fringes `cos²((θ_R − θ_C)/2)` (this file's physics-context prose) are the
+    exact algebraic transform `cos²(Δ/2) = (1 + cos Δ)/2` of the same cosine,
+    so the ideal fringe visibility IS the cosine amplitude. Kernel content:
+    the ceiling upper-bounds `|−cos(a−b)|` for ALL angle pairs AND is
+    saturated at coincident angles (`|−cos 0| = 1`). The saturation equality
+    pins the literal exactly: drift `value` to `99/100` or `101/100` and this
+    theorem no longer compiles.
+
+    **Honest scope.** DERIVED: the ∀-bound and the saturation equality of the
+    in-repo formula against the encoded literal; the literal itself was not
+    re-fit. This pins the ceiling to the formula's *amplitude*; it is
+    sign-insensitive (replace `−cos` by `+cos` and the amplitude lock still
+    holds — the sign is pinned separately by BellTest's
+    `singlet_correlation_matches_derived`). The identification "fringe
+    visibility = cosine amplitude" is the Malus-law expansion above, carried
+    in prose per Moreva et al. PRA 89, 052122 (2014) — cited, not
+    kernel-derived. The bound conjunct alone would be decorative; the
+    saturation conjunct is the lock. -/
+theorem page_wootters_ceiling_matches_derived :
+    (∀ a b : ℝ, |quantumCorrelation_singlet a b| ≤
+      (page_wootters_qm_ceiling.value : ℝ)) ∧
+    |quantumCorrelation_singlet 0 0| = (page_wootters_qm_ceiling.value : ℝ) := by
+  have h_ceil := page_wootters_qm_ceiling_value
+  rw [h_ceil]
+  refine ⟨fun a b => ?_, ?_⟩
+  · simpa [quantumCorrelation_singlet, abs_neg] using Real.abs_cos_le_one (a - b)
+  · simp [quantumCorrelation_singlet, Real.cos_zero]
+
+#check page_wootters_ceiling_matches_derived
 
 end PhysProof
