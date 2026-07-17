@@ -649,12 +649,13 @@ the coarse window from a free assertion to a kernel exclusion of every
 
     **Honest scope (why this is NOT named `mm_window_unique_integer_dim`):**
     the kernel content is exactly the `{d = 3, d = 5}` exclusion plus d = 4
-    membership. Uniqueness over ALL integer dimensions — in particular the
-    exclusion of every `d ≥ 5` — remains conditional on the UNPROVED all-d
-    monotonicity/ceiling of the estimator: `mm_hi_ratio_falsifier` takes
-    that ceiling as its `h_below_ceiling` *hypothesis*, and only the
-    pairwise 5/6/7 orderings exist as theorems. (d = 2 is excluded by the
-    companion `mm_window_excludes_dim2` below.)
+    membership. Uniqueness over integer dimensions `d ≥ 5` is now a THEOREM
+    (pass 28): the all-d strict step `mmRatio_succ_lt` (base file) and the
+    `d ≥ 5` ceiling `mmRatio_le_of_five_le` below discharge what
+    `mm_hi_ratio_falsifier` previously took as its `h_below_ceiling`
+    *hypothesis* — see `mm_hi_ratio_falsifier_closed_form`. What stays open
+    is the CONTINUUM (non-integer d) inversion of the estimator. (d = 2 is
+    excluded by the companion `mm_window_excludes_dim2` below.)
 
     **Convention disclaimer (as its siblings carry):** these are
     **chain-abundance** values — `f(3) = 1/16` is the chain-abundance d = 3
@@ -688,9 +689,37 @@ theorem mm_window_excludes_dim2 (f_obs : ℝ) (hhigh : f_obs ≤ 1 / 50) :
   push_cast at h
   linarith
 
+/-- **The `d ≥ 5` ceiling as a theorem (pass 28, FILE-2 leg).** Every
+    chain-abundance ratio at integer dimension `d ≥ 5` sits at or below
+    `f(5) = 1/224`, by `Nat.le_induction` from `mmRatio_five` with the
+    base-file all-d strict step `mmRatio_succ_lt` (landed in the same
+    pass). Discharges the ceiling that `mm_hi_ratio_falsifier` carries as
+    a hypothesis. Derived: the inequality chain. Asserted: nothing new —
+    both inputs are kernel theorems over the in-file factorial formula. -/
+theorem mmRatio_le_of_five_le (d : ℕ) (hd : 5 ≤ d) : mmRatio d ≤ 1 / 224 := by
+  induction d, hd using Nat.le_induction with
+  | base => rw [mmRatio_five]
+  | succ n hn ih => exact le_of_lt (lt_of_lt_of_le (mmRatio_succ_lt n (by omega)) ih)
+
+/-- **Closed-form high-dimension falsifier (pass 28).** An observed
+    chain-abundance fraction strictly above `1/224` is incompatible with
+    EVERY integer dimension `d ≥ 5` — unconditionally, the hypothesis-form
+    `mm_hi_ratio_falsifier`'s ceiling now being the theorem above. Flip
+    test: any future edit dragging `mmRatio 5` above `1/224` breaks
+    `mmRatio_five` first, then this. -/
+theorem mm_hi_ratio_falsifier_closed_form (f_obs : ℝ) (h_above : f_obs > 1 / 224)
+    (d : ℕ) (hd : 5 ≤ d) (h_eq : f_obs = ((mmRatio d : ℚ) : ℝ)) : False := by
+  have h : ((mmRatio d : ℚ) : ℝ) ≤ 1 / 224 := by
+    rw [show (1 / 224 : ℝ) = ((1 / 224 : ℚ) : ℝ) by norm_num]
+    exact Rat.cast_le.mpr (mmRatio_le_of_five_le d hd)
+  rw [h_eq] at h_above
+  linarith
+
 #check mmRatio_five
 #check mmRatio_six
 #check mmRatio_seven
+#check @mmRatio_le_of_five_le
+#check @mm_hi_ratio_falsifier_closed_form
 #check mm_ratio_dim5_eq_closed_form
 #check mm_ratio_dim6_eq_closed_form
 #check mm_ratio_dim7_eq_closed_form
