@@ -78,7 +78,7 @@ KNOWN_PAPER_ASSETS = {
     "cardreader-essay", "chiang-reply-paper", "compression-intelligence-paper",
     "cyclic-universe-paper", "field-essay", "gup-paper", "in-verse-paper",
     "riemann-paper", "signed-riesz-paper", "validation-as-proof-paper",
-    "wheeler-essay", "yang-mills-paper",
+    "wheeler-essay", "workspace-essay", "yang-mills-paper",
 }
 
 # Sessions-behind threshold above which the changelog staleness is called out.
