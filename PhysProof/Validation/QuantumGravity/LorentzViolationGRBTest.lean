@@ -315,6 +315,80 @@ theorem eqgLowerBoundTest_consistent :
   · norm_num [eqg_lower_bound_linear]
   · norm_num [eqg_lower_bound_linear]
 
+/-! ## TestablePrediction: the three remaining @experiment nodes (pass 28)
+
+Until pass 28 the three photon/lag nodes carried `pass: true` in the
+@experiment YAML backed only by the `eqg_lower_bound_linear` instance's
+sibling — no kernel proof. The three instances below convert each
+asserted `pass: true` into a kernel-proved band containment. All three
+bounds are ASSERTED observational/analysis windows copied verbatim from
+the committed `theory_bound` literals — nothing here is derived. -/
+
+/-- Phantom type for the LHAASO GRB 221009A photon-energy check. -/
+inductive GRBPhotonEnergyTest : Type
+
+/-- The representative LHAASO afterglow photon (18 ± 2 TeV) lies in the LHAASO
+    TeV-band window `[0.2, 300]` TeV. Both edges are instrumental/observational
+    (lower: LHAASO detection threshold; upper: the contested ~300 TeV Carpet
+    event) — ASSERTED from the cited LHAASO 2023 report (Science 380, 1390),
+    not derived. Kernel backing for the `pass: true` on the
+    `grb221009a_photon_energy` @experiment node. Flip test: a value drift
+    below 2.2 TeV or above 298 TeV, or an uncertainty inflation past
+    15.8 TeV, breaks containment. -/
+noncomputable instance : TestablePrediction GRBPhotonEnergyTest where
+  theoreticalBound := Set.Icc 0.2 300
+  measurement := grb221009a_photon_energy
+
+/-- Consistency: `18 ± 2` gives `[16, 20] ⊆ [0.2, 300]`. -/
+theorem grbPhotonEnergyTest_consistent :
+    TestablePrediction.isConsistent (alpha := GRBPhotonEnergyTest) := by
+  change grb221009a_photon_energy.consistentWith (Set.Icc 0.2 300)
+  apply Measurement.consistentWith_Icc
+  · norm_num [grb221009a_photon_energy]
+  · norm_num [grb221009a_photon_energy]
+
+/-- Phantom type for the contested ~251 TeV photon-energy check. -/
+inductive GRBPhotonEnergyHighTest : Type
+
+/-- The contested Carpet-2 ~251 ± 10 TeV event lies in the ultra-high-energy
+    window `[10, 400]` TeV (ASSERTED observational window from the committed
+    @experiment node). The DETECTION itself is contested — this theorem
+    checks only band containment of the reported energy, not its reality;
+    containment is not endorsement. Flip test: a value revision below
+    20 TeV or above 390 TeV (e.g. a Carpet reanalysis), or an uncertainty
+    inflation past 149 TeV, breaks containment. -/
+noncomputable instance : TestablePrediction GRBPhotonEnergyHighTest where
+  theoreticalBound := Set.Icc 10 400
+  measurement := grb221009a_photon_energy_high
+
+/-- Consistency: `251 ± 10` gives `[241, 261] ⊆ [10, 400]`. -/
+theorem grbPhotonEnergyHighTest_consistent :
+    TestablePrediction.isConsistent (alpha := GRBPhotonEnergyHighTest) := by
+  change grb221009a_photon_energy_high.consistentWith (Set.Icc 10 400)
+  apply Measurement.consistentWith_Icc
+  · norm_num [grb221009a_photon_energy_high]
+  · norm_num [grb221009a_photon_energy_high]
+
+/-- Phantom type for the energy-dependent time-lag non-detection check. -/
+inductive GRBTimeLagBoundTest : Type
+
+/-- The `0 ± 1 s` no-resolved-lag bound lies in the `[-2, 2]` s window
+    (ASSERTED analysis window; only 2× the uncertainty — the tightest of
+    the three checks). Flip test: uncertainty inflation past 2 s, or any
+    nonzero central lag `|Δt| > 1 s` in a future LIV analysis, breaks
+    containment. -/
+noncomputable instance : TestablePrediction GRBTimeLagBoundTest where
+  theoreticalBound := Set.Icc (-2) 2
+  measurement := grb221009a_time_lag_bound
+
+/-- Consistency: `0 ± 1` gives `[-1, 1] ⊆ [-2, 2]`. -/
+theorem grbTimeLagBoundTest_consistent :
+    TestablePrediction.isConsistent (alpha := GRBTimeLagBoundTest) := by
+  change grb221009a_time_lag_bound.consistentWith (Set.Icc (-2) 2)
+  apply Measurement.consistentWith_Icc
+  · norm_num [grb221009a_time_lag_bound]
+  · norm_num [grb221009a_time_lag_bound]
+
 /-! ## Popper falsifier -/
 
 /-- **Popper-style falsifier for subluminal LIV.** The subluminal modified
@@ -358,6 +432,12 @@ theorem liv_photon_sector_companion_to_gravity_sector :
 #check grb_photon_energies_positive
 #check EQGLowerBoundTest
 #check eqgLowerBoundTest_consistent
+#check GRBPhotonEnergyTest
+#check grbPhotonEnergyTest_consistent
+#check GRBPhotonEnergyHighTest
+#check grbPhotonEnergyHighTest_consistent
+#check GRBTimeLagBoundTest
+#check grbTimeLagBoundTest_consistent
 #check liv_falsifier_superluminal
 #check liv_photon_sector_companion_to_gravity_sector
 
@@ -367,6 +447,9 @@ assert_no_sorry livDispersion_le_one
 assert_no_sorry livDispersion_deviation
 assert_no_sorry livDispersion_deviation_antitone
 assert_no_sorry eqgLowerBoundTest_consistent
+assert_no_sorry grbPhotonEnergyTest_consistent
+assert_no_sorry grbPhotonEnergyHighTest_consistent
+assert_no_sorry grbTimeLagBoundTest_consistent
 assert_no_sorry liv_falsifier_superluminal
 
 end PhysProof

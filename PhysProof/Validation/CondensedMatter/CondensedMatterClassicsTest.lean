@@ -210,6 +210,16 @@ This makes aluminum the canonical Type-I superconductor (κ = λ_L / ξ₀
 < 1/√2) and the reference material for thin-film superconducting
 device design.
 
+**DERIVATION TRAP (banked pass-28):** evaluating ξ₀ = ℏ v_F / (π Δ₀)
+with the free-electron v_F(Al) = 2.03×10⁶ m/s (Ashcroft & Mermin) and
+the BCS gap Δ₀ = 0.18 meV gives ξ₀ ≈ 2363 nm — OUTSIDE the committed
+band [1400, 1800] nm (31% above the top edge). Tinkham's 1600 nm is an
+empirical/effective-v_F value (back-solved v_F ≈ 1.37×10⁶ m/s). Do NOT
+build a matches_derived lock for this node from the free-electron
+inputs; the kernel will refuse the honest version, and any passing
+version requires cherry-picking v_F. The exclusion is kernel-proved
+below (`aluminum_coherence_free_electron_derivation_excluded`).
+
 ## The falsifiers
 
 `helium4_above_nb_falsified` — He-4 superfluid transition at 2.18 K is
@@ -381,6 +391,16 @@ def bkt_universal_jump_temperature : Measurement where
     small superconducting gap Δ₀ ≈ 0.18 meV (T_c ≈ 1.2 K). The large
     ξ₀ relative to the London penetration depth λ_L ≈ 16 nm makes
     aluminum the canonical Type-I superconductor (κ ≈ 0.01 < 1/√2).
+
+    DERIVATION TRAP (banked pass-28): evaluating ξ₀ = ℏ v_F / (π Δ₀)
+    with the free-electron v_F(Al) = 2.03×10⁶ m/s (Ashcroft & Mermin)
+    and this docstring's Δ₀ = 0.18 meV gives ξ₀ ≈ 2363 nm — OUTSIDE
+    the committed band [1400, 1800] nm. Tinkham's 1600 nm is an
+    empirical/effective-v_F value (back-solved v_F ≈ 1.37×10⁶ m/s).
+    Do NOT build a matches_derived lock for this node from the
+    free-electron inputs; the kernel will refuse the honest version,
+    and any passing version requires cherry-picking v_F (see
+    `aluminum_coherence_free_electron_derivation_excluded`).
     Reference: Tinkham, Introduction to Superconductivity (2004). -/
 def aluminum_coherence_length : Measurement where
   experimentName := "Aluminum BCS coherence length ξ₀"
@@ -677,5 +697,37 @@ theorem nelson_kosterlitz_jump_constant_derived :
         _ ≤ 34914 / 10 ^ 12 := by norm_num
 
 #check nelson_kosterlitz_jump_constant_derived
+
+/-- **The free-electron BCS derivation of ξ₀(Al) provably misses the committed band.**
+    `ℏ v_F / (π Δ₀)` with CODATA `ℏ = 1.054571817×10⁻³⁴ J·s`, the Ashcroft-Mermin
+    free-electron `v_F(Al) = 2.03×10⁶ m/s`, and this file's `Δ₀ = 0.18 meV`
+    (= `2.8839179412×10⁻²³ J` via the exact CODATA elementary charge) evaluates
+    to `≈ 2363 nm ∉ [1400, 1800] nm` (band in meters: `[14/10⁷, 18/10⁷]`).
+
+    DERIVED: the exclusion arithmetic (exact rationals; π bracketed by
+    `Real.pi_lt_d6`). CITED/ASSERTED: ℏ (CODATA), v_F (Ashcroft & Mermin,
+    free-electron), Δ₀ = 0.18 meV (BCS `1.764 k_B T_c`, `T_c = 1.18 K`),
+    1600 nm (Tinkham, empirical). The Measurement itself is NOT impugned —
+    only the naive free-electron derivation route is excluded.
+
+    Flip test: the effective `v_F ≈ 1.37×10⁶ m/s` flips exclusion to
+    membership — that flip is the cherry-picking fraud this lock forbids
+    without explicit effective-v_F provenance. A Δ₀ digit-slip doubling
+    (0.36 meV) would land ~1180 nm, below the band — still excluded, on
+    the other side. -/
+theorem aluminum_coherence_free_electron_derivation_excluded :
+    (1054571817 / 10 ^ 43 : ℝ) * (203 * 10 ^ 4)
+        / (Real.pi * (28839179412 / 10 ^ 33))
+      ∉ Set.Icc (14 / 10 ^ 7 : ℝ) (18 / 10 ^ 7) := by
+  simp only [Set.mem_Icc, not_and, not_le]
+  intro _
+  rw [lt_div_iff₀ (by positivity)]
+  calc (18 / 10 ^ 7 : ℝ) * (Real.pi * (28839179412 / 10 ^ 33))
+      ≤ (18 / 10 ^ 7) * (3.141593 * (28839179412 / 10 ^ 33)) := by
+        have h := Real.pi_lt_d6
+        nlinarith
+    _ < (1054571817 / 10 ^ 43 : ℝ) * (203 * 10 ^ 4) := by norm_num
+
+#check aluminum_coherence_free_electron_derivation_excluded
 
 end PhysProof

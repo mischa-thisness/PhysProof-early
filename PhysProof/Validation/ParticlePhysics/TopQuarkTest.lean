@@ -52,8 +52,8 @@ contagion: 0
   theory_bound: "[150, 200]"
   theory_bound_name: "SM naturalness window"
   pass: true
-  reference: "PDG 2024 world average"
-  doi: "10.1093/ptep/ptac097"
+  reference: "PDG 2024, Navas et al., Phys. Rev. D 110, 030001 (2024)"
+  doi: "10.1103/PhysRevD.110.030001"
   year: 2024
   lab: "PDG"
 -/
@@ -134,15 +134,16 @@ PAPER: ATLAS Collaboration, "Measurement of the top-quark mass in tt-bar events"
   cited_by: 45
   "ATLAS top mass: m_t = 172.52 +- 0.42 GeV"
 
-PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
-  url: https://pdg.lbl.gov/
-  doi: 10.1093/ptep/ptac097
+PAPER: PDG 2024, Navas et al., "Review of Particle Physics", Phys. Rev. D 110, 030001 (2024)
+  url: https://doi.org/10.1103/PhysRevD.110.030001
+  doi: 10.1103/PhysRevD.110.030001
   cited_by: 8000
-  "Top quark mass world average: m_t = 172.57 +- 0.29 GeV"
+  "Top quark mass world average: m_t = 172.57 +- 0.29 GeV (2024 Listings average; PDG 2022 Workman/PTEP gave 172.69 +- 0.30 — edition DOI corrected pass-28)"
 -/
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
+import PhysProof.Validation.ParticlePhysics.HiggsTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -180,11 +181,25 @@ def top_mass_atlas : Measurement where
   dimension := Dimension.energy
 
 /-- Top quark mass (PDG 2024 world average).
-    Reference: PDG 2024, Particle Data Group. -/
+    Reference: PDG 2024, Navas et al., Phys. Rev. D 110, 030001 (2024).
+
+    **Edition provenance (pass-28 correction).** The literals 172.57 ± 0.29
+    are the PDG **2024** average of published direct measurements (Navas et
+    al., Top Quark Listings, rpp2024) — verified against both editions:
+    PDG 2022 (Workman et al., PTEP 2022, 083C01) gives 172.69 ± 0.30, which
+    matches NEITHER literal. This def was previously labeled "PDG 2024"
+    while carrying the PDG-2022 DOI (10.1093/ptep/ptac097): the label was
+    right, the DOI was the prior edition's. DOI and author are harmonized
+    to the edition the number actually comes from; the kernel-consumed
+    value/uncertainty are untouched (consumers: `top_yukawa_near_unity`,
+    `topYukawaSq_derived_mem_band`, `topQuarkMassTest_consistent`, the
+    long-chain bundle). Fine print: 172.57 ± 0.29 is the 2024 *Listings*
+    average; the 2024 top-quark review's own headline average is
+    172.56 ± 0.31 — the file transcribes the former. -/
 def top_mass_world : Measurement where
   experimentName := "Top quark mass (PDG 2024 world average)"
-  source := "PDG 2024 world average"
-  doi := "10.1093/ptep/ptac097"
+  source := "PDG 2024, Navas et al., Phys. Rev. D 110, 030001"
+  doi := "10.1103/PhysRevD.110.030001"
   year := 2024
   value := 17257 / 100 -- 172.57 GeV
   uncertainty := 29 / 100 -- +- 0.29 GeV
@@ -250,6 +265,65 @@ theorem top_yukawa_near_unity :
   simp [top_mass_world]
   constructor <;> norm_num
 
+/-! ## Yukawa coupling, derived from the Fermi constant (pass 28)
+
+Until pass 28 the Yukawa divisor `24622/100` above was a bare literal with
+no kernel tie to the Higgs VEV Measurement it transcribes, and nothing
+derived `y_t` from first principles. The three declarations below (1) lock
+the literal to `higgs_vev.value` as an exact-`ℚ` identity, (2) derive
+`y_t² = 2 m_t²/v² = 2√2·G_F·m_t²` from the measured Fermi constant via the
+tree-level relation `v² = (√2 G_F)⁻¹`, and (3) bundle the committed
+`[0.69, 0.72]` band (restated over the Measurement, no bare literal) with
+the derived `y_t²` band — the `*_matches_derived` campaign idiom. -/
+
+/-- **Lock:** the bare Yukawa divisor `24622/100` in `top_yukawa_near_unity`
+    IS the Higgs-VEV Measurement value (`higgs_vev.value` = 246.22 GeV),
+    itself reproduced from the measured Fermi constant
+    (`higgs_vev_matches_derived`, HiggsTest). Exact `ℚ` identity —
+    asserted-literal drift on either side breaks this. -/
+theorem top_yukawa_divisor_locked : (24622 / 100 : ℚ) = higgs_vev.value := by
+  norm_num [higgs_vev]
+
+/-- **Top Yukawa squared derived from the Fermi constant**:
+    `y_t² = 2 m_t²/v² = 2√2·G_F·m_t²` via the tree-level relation
+    `v² = (√2 G_F)⁻¹`. DERIVED: the electroweak relation. ASSERTED (measured
+    inputs): `G_F` (`fermiConstant_GeVm2`, PDG/CODATA) and `m_t`
+    (`top_mass_world`, PDG 2024). `y_t` itself (≈ 0.9912) is not extracted
+    (avoids a second square root). -/
+noncomputable def topYukawaSq_derived : ℝ :=
+  2 * Real.sqrt 2 * fermiConstant_GeVm2 * ((top_mass_world.value : ℝ)) ^ 2
+
+/-- **y_t² ∈ [0.982, 0.983] — DERIVED, not asserted**; central value 0.98246
+    (so `y_t ≈ 0.9912`, near unity). The band arithmetic is exact-rational
+    with `√2` bracketed by `[1.4142, 1.4143]` (the `higgsVev_derived_mem_band`
+    idiom). Flip test: a PDG `m_t` revision of ≳ 0.03 GeV (e.g. 172.57 →
+    172.4 gives 0.9805) or any `G_F` slip in the 4th significant digit or
+    earlier leaves the band. -/
+theorem topYukawaSq_derived_mem_band :
+    topYukawaSq_derived ∈ Set.Icc (982/1000 : ℝ) (983/1000) := by
+  unfold topYukawaSq_derived fermiConstant_GeVm2
+  have h2lo : (14142 / 10000 : ℝ) ≤ Real.sqrt 2 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2hi : Real.sqrt 2 ≤ 14143 / 10000 := by
+    rw [show (14143 / 10000 : ℝ) = Real.sqrt ((14143 / 10000) ^ 2) from
+      (Real.sqrt_sq (by norm_num)).symm]
+    exact Real.sqrt_le_sqrt (by norm_num)
+  simp only [top_mass_world]
+  refine ⟨?_, ?_⟩ <;> push_cast <;> nlinarith [h2lo, h2hi]
+
+/-- **Matches-derived:** the committed headline band restated over the
+    Measurement (no bare literal) AND the first-principles `y_t²` band.
+    DERIVED: the electroweak relation `v² = (√2 G_F)⁻¹` + the band
+    arithmetic. ASSERTED: the `G_F` and `m_t` literals (measured inputs).
+    CITED: PDG 2024 / CODATA. The committed `[0.69, 0.72]` band is
+    untouched — restated via `top_yukawa_divisor_locked`, never widened. -/
+theorem top_yukawa_matches_derived_via_fermi :
+    (top_mass_world.value : ℝ) / (higgs_vev.value : ℝ) ∈ Set.Icc (69/100 : ℝ) (72/100) ∧
+    topYukawaSq_derived ∈ Set.Icc (982/1000 : ℝ) (983/1000) := by
+  refine ⟨?_, topYukawaSq_derived_mem_band⟩
+  have h := top_yukawa_near_unity
+  rw [show ((higgs_vev.value : ℝ)) = (24622 / 100 : ℝ) by norm_num [higgs_vev]]
+  exact h
+
 /-! ## Falsification -/
 
 /-- Some technicolor and composite Higgs models predicted a lighter top quark
@@ -298,6 +372,10 @@ theorem topQuarkMassTest_consistent :
 #check top_mass_sanity_upper
 #check top_heavier_than_w
 #check top_yukawa_near_unity
+#check top_yukawa_divisor_locked
+#check topYukawaSq_derived
+#check @topYukawaSq_derived_mem_band
+#check @top_yukawa_matches_derived_via_fermi
 #check technicolor_light_top_violates
 #check technicolor_light_top_falsified
 #check TopQuarkMassTest

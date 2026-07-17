@@ -241,10 +241,19 @@ theorem m87_bh_mass_consistent_with_estimate_bracket :
   · simp [m87_bh_mass]; norm_num
 
 /-- Sgr A* shadow consistent with GR prediction.
-    For Sgr A* at distance D = 8.277 kpc with M = 4.0 x 10^6 M_sun,
-    GR predicts a shadow diameter of approximately 47-56 μas.
-    The measured value 51.8 +- 2.3 μas gives interval [49.5, 54.1]
-    which lies within [47, 56]. -/
+    With the GRAVITY S2-astrometry prior `M = 4.297 × 10⁶ M☉` at
+    `D = 8.277 kpc` (the same M/D pair behind `sgra_theta_g` below;
+    EHT ApJL 930 L12/L17), the Kerr prediction `2√27·θ_g ≈ 53.3 μas`
+    sits inside the GR window `[47, 56]` μas; the Keck prior
+    (`3.975 × 10⁶ M☉` at `7.959 kpc`, Do et al. 2019) predicts
+    `≈ 51.2 μas` — also inside. The measured value `51.8 ± 2.3 μas`
+    gives interval `[49.5, 54.1]` which lies within `[47, 56]`.
+    (Pass-28 prose fix: the earlier docstring paired `D = 8.277 kpc`
+    with `M = 4.0 × 10⁶ M☉` — a citation blend matching no single
+    source; 8.277 kpc is uniquely GRAVITY's distance, whose companion
+    mass is 4.297×10⁶, while 4.0×10⁶ travels with the ~8 kpc Keck
+    prior. The blend's prediction, `≈ 49.6 μas`, was still in-band —
+    the window was never mis-backed, only mis-attributed.) -/
 theorem sgra_shadow_consistent_with_gr :
     sgra_shadow_diameter.consistentWith (Set.Icc (47 : ℝ) 56) := by
   apply Measurement.consistentWith_Icc

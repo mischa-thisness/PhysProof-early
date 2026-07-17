@@ -400,12 +400,46 @@ theorem de_sitter_entropy_log10_matches_derived :
     · simp [de_sitter_entropy_log10]; norm_num
     · simp [de_sitter_entropy_log10]; norm_num
 
+/-- **Derived hierarchy: the Gibbons-Hawking entropy exceeds the ENTIRE
+    observable-universe band.** `hilbert_dimension_dwarfs_universe` proves the
+    hierarchy literal-vs-literal (104 < 122). Here the same hierarchy is proved
+    at derived witness depth: the law-derived `log₁₀ S_dS ≥ 120` (lower leg of
+    `dS_entropy_log10_band_derived` — the Gibbons-Hawking `S_dS = 3π/(GΛ)` at
+    the measured `Λ`) strictly exceeds the top `108` of the committed
+    observable-universe band `[100, 108]` (`UniverseEntropyTest`,
+    Egan-Lineweaver 2010), so the derived entropy lies outside the entire
+    band, with 12 dex to spare.
+
+    Honest scope: derived-vs-asserted — the `120` leg is DERIVED from the law
+    at the `measuredLambdaPlanck` literal (itself ASSERTED, corner-bracketed
+    cross-column by `measuredLambdaPlanck_flat_LCDM_corner_bracket`, NOT
+    derived); the `108` top is the ASSERTED Egan-Lineweaver band edge.
+    Band-vs-band comparison, never value equality.
+
+    Flip test: an exponent slip in `measuredLambdaPlanck` (`10¹²⁵ → 10¹⁰⁵` or
+    any shrinkage of the entropy by ≥ 12 dex) drops the derived `log₁₀`
+    into/below the band and THIS theorem fails while the literal-vs-literal
+    `hilbert_dimension_dwarfs_universe` still typechecks — the guard is
+    exactly the derived chain the literal sibling cannot see. Widening the
+    universe band top past 120 also breaks it (and would be an illegal
+    ratchet). -/
+theorem derived_dS_entropy_exceeds_universe_band :
+    (108 : ℝ) < Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) ∧
+      Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) ∉ Set.Icc (100 : ℝ) 108 := by
+  have h120 : (120 : ℝ) ≤ Real.logb 10 (dS_entropy 1 measuredLambdaPlanck) :=
+    (Set.mem_Icc.mp dS_entropy_log10_band_derived).1
+  refine ⟨by linarith, ?_⟩
+  rw [Set.mem_Icc]
+  rintro ⟨_, hup⟩
+  linarith
+
 #check desitter_entropy_grows_as_Lambda_shrinks
 #check generic_spectrum_is_approximately_commensurable
 #check bb_threshold_is_exponential
 #check @dS_entropy_measured_bracket
 #check @dS_entropy_log10_band_derived
 #check @de_sitter_entropy_log10_band_is_derived
+#check @derived_dS_entropy_exceeds_universe_band
 
 /-! ### The de Sitter temperature band, DERIVED from the Gibbons-Hawking law (pass 26)
 
