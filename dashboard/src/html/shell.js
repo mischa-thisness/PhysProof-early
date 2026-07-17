@@ -2956,7 +2956,14 @@ function renderDerivedModal() {
   });
   derivedFiles.forEach(function(f) { fileSet[f] = true; });
   var allFiles = Object.keys(fileSet).sort();
-  var filesTotal = dvb.files_total || (ebS && ebS.total_files) || allFiles.length;
+  // Denominator honesty: the map's universe is files with an anchored
+  // experiment or a derivation (what the cells show). The raw Validation/
+  // tree also holds infrastructure files (Consistency.lean etc.) with no
+  // pinned experiment — counted separately in the footnote, never as
+  // campaign frontier.
+  var treeTotal = dvb.files_total || 0;
+  var filesTotal = ebExps.length ? allFiles.length : (treeTotal || allFiles.length);
+  var infraFiles = (treeTotal && treeTotal > filesTotal) ? (treeTotal - filesTotal) : 0;
   function domOf(leaf) {
     var votes = fileDomVotes[leaf];
     if (!votes) return null;
@@ -3007,8 +3014,8 @@ function renderDerivedModal() {
       var openPath = filePath[f] || ('PhysProof/Validation/' + f);
       cellsHtml += '<div class="vz-cell' + (n > 0 ? ' vz-cell-on' : '') + '" style="background:' + bg + '" title="' + esc(ttl) + '" onclick="openLeanFile(&apos;' + esc(openPath) + '&apos;)"></div>';
     });
-    html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">Campaign map &mdash; ' + filesWith + ' of ' + filesTotal + ' validation files reached</div>';
-    html += '<div style="font-size:10.5px;color:var(--text3);line-height:1.55;margin-bottom:8px;max-width:80ch">One cell per <code>Validation/</code> file. Green depth = how many of its bounds are derived; hollow cells are the campaign&rsquo;s remaining frontier. Hover for the file, click to read its Lean source.</div>';
+    html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">Campaign map &mdash; ' + filesWith + ' of ' + filesTotal + ' anchored validation files reached</div>';
+    html += '<div style="font-size:10.5px;color:var(--text3);line-height:1.55;margin-bottom:8px;max-width:80ch">One cell per <code>Validation/</code> file carrying a pinned experiment or a derivation. Green depth = how many of its bounds are derived; hollow cells are the campaign&rsquo;s remaining frontier. Hover for the file, click to read its Lean source.' + (infraFiles > 0 ? ' (' + infraFiles + ' further infrastructure files under <code>Validation/</code> carry no pinned experiment &mdash; framework code, not campaign targets, not shown.)' : '') + '</div>';
     html += '<div class="vz-waffle">' + cellsHtml + '</div>';
     html += '<div class="vz-legend">';
     html += '<span class="vz-key"><span class="vz-swatch" style="background:color-mix(in srgb, var(--green) 42%, transparent)"></span>1 bound</span>';

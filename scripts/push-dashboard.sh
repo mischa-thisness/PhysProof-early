@@ -100,7 +100,10 @@ except Exception:
 # dashboard edit. Computed live from source, never hand-entered.
 try:
     import glob as _dg, re as _dre
-    _drx = _dre.compile(r'^\s*theorem\s+(\w+_matches_derived)\b')
+    # \w* suffix keeps precision-suffixed family members (e.g.
+    # lloyd_literal_matches_derived_4digit) in the count — the old \b-anchored
+    # pattern silently dropped 4 genuine derivations.
+    _drx = _dre.compile(r'^\s*theorem\s+(\w*_matches_derived\w*)\b')
     _ditems = []
     _dfiles_total = 0
     for _df in sorted(_dg.glob('PhysProof/Validation/**/*.lean', recursive=True)):
