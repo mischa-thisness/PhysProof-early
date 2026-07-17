@@ -23,7 +23,7 @@ contagion: 0
 ---
 /- @experiment
 - name: alpha_s_tau
-  display_name: "Strong coupling alpha_s(m_tau) (PDG 2024)"
+  display_name: "Strong coupling alpha_s(m_tau) (PDG 2014)"
   lean_def: alpha_s_tau
   value: 0.330
   uncertainty: 0.014
@@ -31,9 +31,9 @@ contagion: 0
   theory_bound: "(0, 1)"
   theory_bound_name: "Perturbative QCD regime"
   pass: true
-  reference: "PDG 2024, from tau hadronic width"
-  doi: "10.1093/ptep/ptac097"
-  year: 2024
+  reference: "PDG 2014, Olive et al. (Chin. Phys. C 38, 090001), from tau hadronic width"
+  doi: "10.1088/1674-1137/38/9/090001"
+  year: 2014
   lab: "PDG"
 - name: alpha_s_mz
   display_name: "Strong coupling alpha_s(M_Z) world average (PDG 2024)"
@@ -62,7 +62,7 @@ contagion: 0
   year: 2015
   lab: "CERN CMS"
 - name: alpha1_inv_mz
-  display_name: "Inverse U(1) coupling alpha1^-1(M_Z) (PDG 2024)"
+  display_name: "Inverse U(1) coupling alpha1^-1(M_Z) (derived, PDG 2022 EW inputs)"
   lean_def: alpha1_inv_mz
   value: 59.00
   uncertainty: 0.02
@@ -70,12 +70,12 @@ contagion: 0
   theory_bound: "[55, 65]"
   theory_bound_name: "GUT normalization"
   pass: true
-  reference: "PDG 2024, LEP Electroweak Working Group"
+  reference: "derived from PDG 2022 EW parameters (LEP EWWG data)"
   doi: "10.1093/ptep/ptac097"
-  year: 2024
+  year: 2022
   lab: "LEP/PDG"
 - name: alpha2_inv_mz
-  display_name: "Inverse SU(2) coupling alpha2^-1(M_Z) (PDG 2024)"
+  display_name: "Inverse SU(2) coupling alpha2^-1(M_Z) (derived, PDG 2022 EW inputs)"
   lean_def: alpha2_inv_mz
   value: 29.57
   uncertainty: 0.02
@@ -83,9 +83,9 @@ contagion: 0
   theory_bound: "[27, 32]"
   theory_bound_name: "Electroweak fit"
   pass: true
-  reference: "PDG 2024, LEP Electroweak Working Group"
+  reference: "derived from PDG 2022 EW parameters (LEP EWWG data)"
   doi: "10.1093/ptep/ptac097"
-  year: 2024
+  year: 2022
   lab: "LEP/PDG"
 -/
 
@@ -113,14 +113,15 @@ The running of α_s across energy scales, confirming asymptotic freedom
 
 ## Main definitions
 
-- `alpha_s_tau` : α_s(m_τ) = 0.330 ± 0.014 (from tau decays)
+- `alpha_s_tau` : α_s(m_τ) = 0.330 ± 0.014 (PDG 2014 τ pre-average; PDG 2022 quotes 0.312(15))
 - `alpha_s_mz`  : α_s(M_Z) = 0.1180 ± 0.0009 (PDG 2024 world average)
 - `alpha_s_1tev` : α_s(1 TeV) ≈ 0.0876 (CMS jet measurements)
 - `alpha1_inv_mz`, `alpha2_inv_mz` : inverse EW couplings at M_Z
 
 ## References
 
-- PDG 2024: Running of α_s review
+- PDG 2024 (Navas et al., PRD 110, 030001): world-average α_s(M_Z)
+- PDG 2014 (Olive et al., Chin. Phys. C 38, 090001): τ pre-average α_s(m_τ)
 - CMS: Eur. Phys. J. C 75, 186 (2015)
 -/
 
@@ -140,11 +141,17 @@ asymptotic freedom holds rigorously even accounting for experimental uncertainti
 -/
 
 /- REFERENCES
-PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
+PAPER: PDG 2024, Navas et al., "Review of Particle Physics", Phys. Rev. D 110, 030001 (2024)
   url: https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf
-  doi: 10.1093/ptep/ptac097
+  doi: 10.1103/PhysRevD.110.030001
   cited_by: 8000
   "World average alpha_s(M_Z) = 0.1180 +- 0.0009 and running coupling review"
+
+PAPER: PDG 2014, Olive et al., "Review of Particle Physics", Chin. Phys. C 38, 090001 (2014)
+  url: https://pdg.lbl.gov/2014/reviews/rpp2014-rev-qcd.pdf
+  doi: 10.1088/1674-1137/38/9/090001
+  cited_by: 12000
+  "tau pre-average alpha_s(M_tau^2) = 0.330 +- 0.014, unchanged from the 2012 review"
 
 PAPER: CMS Collaboration, "Constraints on parton distribution functions and extraction of the strong coupling constant", Eur. Phys. J. C 75, 186 (2015)
   url: https://doi.org/10.1140/epjc/s10052-015-3376-y
@@ -180,13 +187,25 @@ namespace PhysProof
 
 /-! ## α_s at multiple energy scales -/
 
-/-- Strong coupling at the tau mass scale.
-    Reference: PDG 2024, from hadronic tau decays. -/
+/-- Strong coupling at the tau mass scale, from the tau hadronic width.
+    α_s(M_τ²) = 0.330 ± 0.014.
+
+    **Provenance (pass-28 sweep, edition-triple-check).** Previously labeled
+    "PDG 2024" over the PDG-2022 DOI — the value matches NEITHER edition:
+    0.330(14) is the **PDG 2014** τ pre-average (Olive et al., Chin. Phys. C
+    38, 090001, QCD review — "unchanged from its value in the 2012 review",
+    verified against the primary PDF). PDG 2022 (Workman et al.) quotes
+    α_s(M_τ²) = 0.312 ± 0.015. Label/DOI/year harmonized to the edition the
+    value belongs to; the kernel-consumed value/uncertainty stay pinned (they
+    feed the committed running-ordering and disjointness theorems below — a
+    deliberate refresh to the 2022 value would touch committed bands and is
+    a separate item, out of this prose-defect's scope).
+    Reference: PDG 2014, from hadronic tau decays. -/
 def alpha_s_tau : Measurement where
   experimentName := "Strong coupling α_s(m_τ)"
-  source := "PDG 2024, from tau hadronic width"
-  doi := "10.1093/ptep/ptac097"
-  year := 2024
+  source := "PDG 2014, Olive et al. (Chin. Phys. C 38, 090001), from tau hadronic width"
+  doi := "10.1088/1674-1137/38/9/090001"
+  year := 2014
   value := 330 / 1000 -- 0.330
   uncertainty := 14 / 1000 -- ± 0.014
   uncertainty_nonneg := by norm_num
@@ -219,24 +238,39 @@ def alpha_s_1tev : Measurement where
 /-! ## Electroweak inverse couplings at M_Z (for unification) -/
 
 /-- Inverse U(1)_Y coupling at M_Z in GUT normalization.
-    α₁⁻¹(M_Z) = 59.00 ± 0.02. Reference: PDG 2024, LEP EWWG. -/
+    α₁⁻¹(M_Z) = 59.00 ± 0.02.
+
+    **Provenance (pass-28 sweep).** Previously labeled "PDG 2024, LEP EWWG"
+    over the PDG-2022 DOI. This is not a PDG-tabulated number in any edition:
+    it is the standard GUT-normalized DERIVED value
+    α₁⁻¹ = (3/5)·cos²θ̂_W·α̂⁻¹(M_Z) ≈ 0.6 × 0.7688 × 127.9 = 59.00, computed
+    from the MS-bar electroweak inputs of the PDG 2022 era (α̂⁻¹(M_Z) ≈ 127.95,
+    sin²θ̂_W ≈ 0.23122 — LEP EWWG data underneath). Source/year harmonized to
+    say so; kernel-consumed value/uncertainty untouched.
+    Reference: derived; inputs PDG 2022. -/
 def alpha1_inv_mz : Measurement where
   experimentName := "Inverse U(1) coupling α₁⁻¹(M_Z)"
-  source := "PDG 2024, LEP Electroweak Working Group"
+  source := "derived from PDG 2022 EW parameters (α̂(M_Z), sin²θ̂_W; LEP EWWG data)"
   doi := "10.1093/ptep/ptac097"
-  year := 2024
+  year := 2022
   value := 5900 / 100 -- 59.00
   uncertainty := 2 / 100 -- ± 0.02
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
 /-- Inverse SU(2)_L coupling at M_Z.
-    α₂⁻¹(M_Z) = 29.57 ± 0.02. Reference: PDG 2024. -/
+    α₂⁻¹(M_Z) = 29.57 ± 0.02.
+
+    **Provenance (pass-28 sweep).** Previously labeled "PDG 2024, LEP EWWG"
+    over the PDG-2022 DOI. Like `alpha1_inv_mz`, a standard DERIVED value:
+    α₂⁻¹ = sin²θ̂_W·α̂⁻¹(M_Z) ≈ 0.2312 × 127.9 = 29.57, from the same PDG-2022
+    era MS-bar inputs. Source/year harmonized; kernel-consumed
+    value/uncertainty untouched. Reference: derived; inputs PDG 2022. -/
 def alpha2_inv_mz : Measurement where
   experimentName := "Inverse SU(2) coupling α₂⁻¹(M_Z)"
-  source := "PDG 2024, LEP Electroweak Working Group"
+  source := "derived from PDG 2022 EW parameters (α̂(M_Z), sin²θ̂_W; LEP EWWG data)"
   doi := "10.1093/ptep/ptac097"
-  year := 2024
+  year := 2022
   value := 2957 / 100 -- 29.57
   uncertainty := 2 / 100 -- ± 0.02
   uncertainty_nonneg := by norm_num
