@@ -8,8 +8,8 @@ blocks: grand_unification
 blockedBy: measurement, consistency, testable_prediction, falsifiability
 desc: CKM matrix elements and Jarlskog invariant — CP violation and matter-antimatter asymmetry
 relevance: CP violation is necessary for baryogenesis (explaining why there is more matter than antimatter). The CKM matrix parametrizes flavor mixing in the Standard Model; its unitarity is a precision test of three-generation structure. The Jarlskog invariant J > 0 is the necessary and sufficient condition for CP violation, connecting to discrete symmetry formalization.
-ref: PDG 2024, Cabibbo (1963), Kobayashi-Maskawa (1973)
-url: https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf
+ref: PDG 2022, Cabibbo (1963), Kobayashi-Maskawa (1973)
+url: https://pdg.lbl.gov/2022/reviews/rpp2022-rev-ckm-matrix.pdf
 links:
   - Cabibbo 1963: Unitary Symmetry and Leptonic Decays | https://doi.org/10.1103/PhysRevLett.10.531 | paper
   - Sirlin Pich 2023: First determination of the Jarlskog invariant of CP violation from the moduli of the CKM matrix elements | https://arxiv.org/abs/2309.07656 | paper
@@ -19,7 +19,7 @@ contagion: 0
 ---
 /- @experiment
 - name: ckm_vud
-  display_name: "|V_ud| from superallowed beta decays (PDG 2024)"
+  display_name: "|V_ud| CKM global fit (PDG 2022)"
   lean_def: ckm_vud
   value: 0.97435
   uncertainty: 0.00016
@@ -27,12 +27,12 @@ contagion: 0
   theory_bound: "[0.97, 0.98]"
   theory_bound_name: "CKM unitarity constraint"
   pass: true
-  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  reference: "PDG 2022, Workman et al. (PTEP 2022, 083C01)"
   doi: "10.1093/ptep/ptac097"
-  year: 2024
+  year: 2022
   lab: "PDG"
 - name: ckm_vus
-  display_name: "|V_us| from kaon decays (PDG 2024)"
+  display_name: "|V_us| CKM global fit (PDG 2022)"
   lean_def: ckm_vus
   value: 0.22500
   uncertainty: 0.00067
@@ -40,12 +40,12 @@ contagion: 0
   theory_bound: "[0.22, 0.23]"
   theory_bound_name: "Cabibbo angle"
   pass: true
-  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  reference: "PDG 2022, Workman et al. (PTEP 2022, 083C01)"
   doi: "10.1093/ptep/ptac097"
-  year: 2024
+  year: 2022
   lab: "PDG"
 - name: ckm_vcb
-  display_name: "|V_cb| from B meson decays (PDG 2024)"
+  display_name: "|V_cb| CKM global fit (PDG 2022)"
   lean_def: ckm_vcb
   value: 0.04182
   uncertainty: 0.00085
@@ -53,12 +53,12 @@ contagion: 0
   theory_bound: "[0.03, 0.06]"
   theory_bound_name: "CKM second generation"
   pass: true
-  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  reference: "PDG 2022, Workman et al. (PTEP 2022, 083C01)"
   doi: "10.1093/ptep/ptac097"
-  year: 2024
+  year: 2022
   lab: "PDG"
 - name: jarlskog_invariant
-  display_name: "Jarlskog invariant J (PDG 2024)"
+  display_name: "Jarlskog invariant J (PDG 2022)"
   lean_def: jarlskog_invariant
   value: 0.0000308
   uncertainty: 0.0000015
@@ -66,9 +66,9 @@ contagion: 0
   theory_bound: "(0, 0.0001)"
   theory_bound_name: "CP violation measure"
   pass: true
-  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  reference: "PDG 2022, Workman et al. (PTEP 2022, 083C01)"
   doi: "10.1093/ptep/ptac097"
-  year: 2024
+  year: 2022
   lab: "PDG"
 -/
 
@@ -91,14 +91,14 @@ breaks: the bars are not to scale and unitarity is really a sum of squares, whil
 -/
 # CP Violation and CKM Matrix Validation
 
-CKM matrix elements and the Jarlskog invariant from PDG 2024. These encode
+CKM matrix elements and the Jarlskog invariant from PDG 2022. These encode
 the flavor mixing pattern and CP violation in the Standard Model.
 
 ## Main definitions
 
-- `ckm_vud`             : |V_ud| = 0.97435 ± 0.00016 (superallowed beta decays)
-- `ckm_vus`             : |V_us| = 0.22500 ± 0.00067 (kaon decays)
-- `ckm_vcb`             : |V_cb| = 0.04182 ± 0.00085 (B meson decays)
+- `ckm_vud`             : |V_ud| = 0.97435 ± 0.00016 (PDG 2022 global fit; direct superallowed is 0.97373(31))
+- `ckm_vus`             : |V_us| = 0.22500 ± 0.00067 (PDG 2022 global fit; direct Kl3 is 0.2231(6))
+- `ckm_vcb`             : |V_cb| = 0.04182 ± 0.00085 (PDG 2022 global fit, larger wing symmetrized)
 - `jarlskog_invariant`  : J = (3.08 ± 0.15) × 10⁻⁵ (CP violation measure)
 - `ckm_row1_sum_sq`     : |V_ud|² + |V_us|² (derived, unitarity check)
 
@@ -116,14 +116,14 @@ why the universe contains more matter than antimatter.
 
 ## References
 
-- PDG 2024: Workman et al., PTEP 2022, 083C01
+- PDG 2022: Workman et al., PTEP 2022, 083C01
 - Cabibbo, Phys. Rev. Lett. 10, 531 (1963)
 - Kobayashi & Maskawa, Prog. Theor. Phys. 49, 652 (1973)
 - Jarlskog, Phys. Rev. Lett. 55, 1039 (1985)
 -/
 
 /- NARRATIVE
-This file encodes the CKM matrix elements and Jarlskog invariant from PDG 2024, testing
+This file encodes the CKM matrix elements and Jarlskog invariant from PDG 2022, testing
 the Standard Model's flavor structure and CP violation. The CKM hierarchy |V_ud| > |V_us|
 > |V_cb| is proved formally, reflecting the approximate diagonal structure parametrized by
 powers of the Cabibbo angle lambda ~ 0.225. First-row unitarity |V_ud|^2 + |V_us|^2 is
@@ -141,8 +141,8 @@ incompatibility with any two-generation quark sector
 -/
 
 /- REFERENCES
-PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
-  url: https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf
+PAPER: PDG 2022, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
+  url: https://pdg.lbl.gov/2022/reviews/rpp2022-rev-ckm-matrix.pdf
   doi: 10.1093/ptep/ptac097
   cited_by: 8000
   "CKM matrix element world averages and Jarlskog invariant"
@@ -181,61 +181,85 @@ namespace PhysProof
 
 /-! ## CKM matrix element measurements -/
 
-/-- CKM matrix element |V_ud| from superallowed nuclear beta decays.
-    |V_ud| = 0.97435 ± 0.00016.
-    This is the most precisely measured CKM element and dominates
+/-- CKM matrix element |V_ud| — **PDG 2022 global-fit value**.
+    |V_ud| = 0.97435 ± 0.00016 (fit magnitudes table, rpp2022-rev-ckm-matrix).
+    This is the most precisely known CKM element and dominates
     the first-row unitarity test.
-    Reference: PDG 2024. -/
+
+    **Provenance (pass-28 sweep, edition-triple-check).** Previously labeled
+    "PDG 2024, from superallowed beta decays" over the PDG-2022 DOI — wrong on
+    BOTH legs: (a) 0.97435(16) is the 2022 edition's number (DOI
+    10.1093/ptep/ptac097 = Workman et al., PTEP 2022, 083C01); (b) it is the
+    CKM **global-fit output**, not the direct superallowed-0⁺→0⁺ measurement,
+    which PDG 2022 lists as |V_ud| = 0.97373 ± 0.00031. Label/source/year
+    harmonized; kernel-consumed value/uncertainty untouched.
+    Reference: PDG 2022 (CKM review, global fit). -/
 def ckm_vud : Measurement where
-  experimentName := "|V_ud| from superallowed beta decays"
-  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  experimentName := "|V_ud| (CKM global fit)"
+  source := "PDG 2022, Workman et al. (PTEP 2022, 083C01), CKM global fit"
   doi := "10.1093/ptep/ptac097"
-  year := 2024
+  year := 2022
   value := 97435 / 100000 -- 0.97435
   uncertainty := 16 / 100000 -- ± 0.00016
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
-/-- CKM matrix element |V_us| from kaon semileptonic decays.
-    |V_us| = 0.22500 ± 0.00067.
-    This is the Cabibbo angle sin(θ_C) ≈ 0.225, the original
-    mixing parameter discovered by Cabibbo in 1963.
-    Reference: PDG 2024. -/
+/-- CKM matrix element |V_us| — **PDG 2022 global-fit value** (Wolfenstein λ).
+    |V_us| = 0.22500 ± 0.00067. This is the Cabibbo angle sin(θ_C) ≈ 0.225,
+    the original mixing parameter discovered by Cabibbo in 1963.
+
+    **Provenance (pass-28 sweep).** Previously labeled "PDG 2024, from kaon
+    decays" over the PDG-2022 DOI. 0.22500(67) is the 2022 global-fit λ; the
+    direct Kℓ3 determination PDG 2022 quotes is |V_us| = 0.2231 ± 0.0006.
+    Label/source/year harmonized to the edition and method the value belongs
+    to; kernel-consumed value/uncertainty untouched.
+    Reference: PDG 2022 (CKM review, global fit). -/
 def ckm_vus : Measurement where
-  experimentName := "|V_us| from kaon decays"
-  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  experimentName := "|V_us| (CKM global fit)"
+  source := "PDG 2022, Workman et al. (PTEP 2022, 083C01), CKM global fit"
   doi := "10.1093/ptep/ptac097"
-  year := 2024
+  year := 2022
   value := 22500 / 100000 -- 0.22500
   uncertainty := 67 / 100000 -- ± 0.00067
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
-/-- CKM matrix element |V_cb| from inclusive and exclusive B meson decays.
-    |V_cb| = 0.04182 ± 0.00085.
-    This element controls b→c transitions and is key to
-    B-physics phenomenology.
-    Reference: PDG 2024. -/
+/-- CKM matrix element |V_cb| — **PDG 2022 global-fit value**.
+    |V_cb| = 0.04182 (+0.00085 −0.00074 in the fit; stored here with the
+    larger wing symmetrized, ± 0.00085). Controls b→c transitions and is
+    key to B-physics phenomenology.
+
+    **Provenance (pass-28 sweep).** Previously labeled "PDG 2024, from B meson
+    decays" over the PDG-2022 DOI. 0.04182 is the 2022 global-fit sin θ₂₃
+    magnitude; the direct exclusive+inclusive average PDG 2022 quotes is
+    |V_cb| = (42.2 ± 0.8) × 10⁻³. The stored symmetric ±0.00085 takes the
+    fit's larger (upper) wing — conservative in width, noted honestly here.
+    Label/source/year harmonized; kernel-consumed value/uncertainty untouched.
+    Reference: PDG 2022 (CKM review, global fit). -/
 def ckm_vcb : Measurement where
-  experimentName := "|V_cb| from B meson decays"
-  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  experimentName := "|V_cb| (CKM global fit)"
+  source := "PDG 2022, Workman et al. (PTEP 2022, 083C01), CKM global fit"
   doi := "10.1093/ptep/ptac097"
-  year := 2024
+  year := 2022
   value := 4182 / 100000 -- 0.04182
   uncertainty := 85 / 100000 -- ± 0.00085
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
-/-- Jarlskog invariant J = (3.08 ± 0.15) × 10⁻⁵.
+/-- Jarlskog invariant J = 3.08 (+0.15 −0.13) × 10⁻⁵ — **PDG 2022 global-fit
+    value**, stored with the larger wing symmetrized (± 0.15 × 10⁻⁵).
     This is the unique rephasing-invariant measure of CP violation
     in the Standard Model. J > 0 is necessary and sufficient for
     CP violation, which is in turn necessary for baryogenesis.
-    Reference: PDG 2024. -/
+
+    **Provenance (pass-28 sweep).** Previously labeled "PDG 2024" over the
+    PDG-2022 DOI; harmonized to the edition the DOI denotes. Kernel-consumed
+    value/uncertainty untouched. Reference: PDG 2022 (CKM review, global fit). -/
 def jarlskog_invariant : Measurement where
   experimentName := "Jarlskog invariant J"
-  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  source := "PDG 2022, Workman et al. (PTEP 2022, 083C01), CKM global fit"
   doi := "10.1093/ptep/ptac097"
-  year := 2024
+  year := 2022
   value := 308 / 10000000 -- 3.08 × 10⁻⁵
   uncertainty := 15 / 10000000 -- ± 0.15 × 10⁻⁵
   uncertainty_nonneg := by norm_num
@@ -252,9 +276,9 @@ def jarlskog_invariant : Measurement where
     Uncertainty propagated approximately. -/
 def ckm_row1_sum_sq : Measurement where
   experimentName := "CKM first row unitarity |V_ud|² + |V_us|²"
-  source := "derived from PDG 2024"
+  source := "derived from PDG 2022 global-fit inputs"
   doi := "10.1093/ptep/ptac097"
-  year := 2024
+  year := 2022
   value := (97435 / 100000) ^ 2 + (22500 / 100000) ^ 2
   uncertainty := 4 / 10000 -- propagated uncertainty (approximate)
   uncertainty_nonneg := by norm_num
