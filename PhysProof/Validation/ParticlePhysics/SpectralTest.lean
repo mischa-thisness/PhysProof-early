@@ -7,7 +7,7 @@ difficulty: easy
 blocks: ym_mass_gap
 blockedBy: measurement, consistency, falsifiability
 desc: Hydrogen spectral line validation -- Rydberg formula predictions vs CODATA measurements
-relevance: The hydrogen atom is the simplest quantum system and the Rydberg formula E_n = -R_inf/n^2 is the oldest successful quantum prediction (Bohr 1913). The 1S-2S transition frequency, measured to 15 significant figures by Parthey et al. (2011), is the most precisely measured physical constant. This file encodes the Rydberg frequency and the 1S-2S measurement as formal Measurement definitions, proves the structural prediction E_2/E_1 = 1/4 as pure rational arithmetic, proves that the 1S-2S transition formula gives exactly 3/4 of the Rydberg frequency, and demonstrates consistency between the Rydberg prediction and the experimental measurement. The finite-mass correction (R_H vs R_inf) accounts for the ~1.3 THz residual.
+relevance: The hydrogen atom is the simplest quantum system and the Rydberg formula E_n = -R_inf/n^2 is the oldest successful quantum prediction (Bohr 1913). The 1S-2S transition frequency, measured to 15 significant figures by Parthey et al. (2011), is the most precisely measured physical constant. This file encodes the Rydberg frequency and the 1S-2S measurement as formal Measurement definitions, proves the structural prediction E_2/E_1 = 1/4 as pure rational arithmetic, proves that the 1S-2S transition formula gives exactly 3/4 of the Rydberg frequency, and demonstrates consistency between the Rydberg prediction and the experimental measurement. The finite-mass correction (R_H vs R_inf) dominates the ~1.3 THz residual (a ~23 GHz remainder is relativistic/Lamb).
 diffRationale: Easy. All proofs are either norm_num, ring, or mechanical interval containment. Zero sorrys expected.
 ref: Parthey et al. (2011), CODATA 2018
 url: https://en.wikipedia.org/wiki/Rydberg_formula
@@ -47,7 +47,7 @@ contagion: 0
 -/
 
 /- PLAIN
-Imagine a recipe that predicts the exact musical pitch a hydrogen atom hums when its electron jumps between two rungs of an energy ladder, using a single tuning number. This file checks that century-old recipe (the **Rydberg formula**) against the sharpest pitch measurement ever made -- accurate to fifteen digits -- and proves the simple recipe lands within a thousandth of the real note, the tiny remaining gap fully explained by the fact that the proton isn't infinitely heavy. It also writes down, as exact fractions, what counts as the recipe being broken, so any rival theory predicting the wrong pitch is automatically ruled out.
+Imagine a recipe that predicts the exact musical pitch a hydrogen atom hums when its electron jumps between two rungs of an energy ladder, using a single tuning number. This file checks that century-old recipe (the **Rydberg formula**) against the sharpest pitch measurement ever made -- accurate to fifteen digits -- and proves the simple recipe lands within a thousandth of the real note, the tiny remaining gap explained almost entirely by the fact that the proton isn't infinitely heavy, with a ~23 GHz relativistic/QED remainder. It also writes down, as exact fractions, what counts as the recipe being broken, so any rival theory predicting the wrong pitch is automatically ruled out.
 confidence: 76
 breaks: The 'pitch/hum' image conveys spectral frequency, but the file's results are exact rational-arithmetic and interval-containment proofs, not an empirical fit, and the within-a-thousandth claim is a formal inequality rather than a measured agreement.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -97,9 +97,11 @@ constant R_inf (the Rydberg constant). The 1S-2S transition frequency is:
   f_{1S->2S} = R_inf * c * (1/1^2 - 1/2^2) = R_inf * c * 3/4
 
 The simple formula gives R_inf * c * 3/4 = 2467381470188100 Hz, while the measured
-value is 2466061413187018 Hz. The ~1.3 THz difference is the well-known finite nuclear
-mass correction: the reduced mass of the electron-proton system differs from the
-electron mass by a factor of (1 - m_e/m_p), giving R_H = R_inf * (1 - m_e/m_p).
+value is 2466061413187018 Hz. The ~1.32 THz difference is dominated by the finite
+nuclear mass correction (reduced mass, -1.343 THz; R_H = R_inf/(1 + m_e/m_p)
+~ R_inf*(1 - m_e/m_p)); the residual +23.0 GHz is relativistic (Dirac fine
+structure, +30.1 GHz) plus Lamb shifts (-7.1 GHz, see LambShiftTest.lean) --
+QED in origin, not nuclear-mass.
 This is NOT a failure of quantum mechanics -- it is a correction that was understood
 from the beginning and is precisely calculable.
 
@@ -117,9 +119,9 @@ measured atomic transition in physics: the hydrogen 1S-2S frequency at 246606141
 +- 11 Hz (Parthey et al. 2011, 15 significant figures). The structural prediction
 E_2/E_1 = 1/4 is proved as pure rational arithmetic, and the transition formula
 f_{1S->2S} = R_inf*c*3/4 is derived algebraically. The simple Rydberg prediction
-overshoots the measurement by ~1.32 THz; this well-understood residual is the finite
-nuclear mass correction (reduced mass vs electron mass), not a failure of quantum
-mechanics. The file proves the measured-to-predicted ratio lies in (0.999, 1), confirming
+overshoots the measurement by ~1.32 THz; this well-understood residual is dominated
+by the finite nuclear mass correction (reduced mass, -1.343 THz), with a +23 GHz
+Dirac + Lamb-shift remainder -- corrections, not a failure of quantum mechanics. The file proves the measured-to-predicted ratio lies in (0.999, 1), confirming
 the Rydberg formula is accurate to better than 0.1% even without corrections. This
 establishes the pattern for all experimental validation in PhysProof: encode data as
 Measurement, derive predictions from formal theory, prove consistency, and provide
@@ -192,7 +194,7 @@ def rydbergFrequency : Measurement where
   value := 3289841960250800   -- Hz (CODATA 2018 concise form 3.2898419602508e15)
   uncertainty := 6400          -- Hz (concise-form (64); was 2400, a source error — fixed s708)
   uncertainty_nonneg := by norm_num
-  dimension := Dimension.dimensionless  -- frequency in Hz, treated as dimensionless number
+  dimension := Dimension.frequency  -- Hz is a rate (time⁻¹); retagged from dimensionless per the Aware-Sun V4 rate-tag standard (SolarComputeTest)
 
 /-- Hydrogen 1S-2S two-photon transition frequency.
 
@@ -213,7 +215,21 @@ def hydrogen_1s_2s : Measurement where
   value := 2466061413187018   -- Hz
   uncertainty := 11            -- Hz
   uncertainty_nonneg := by norm_num
-  dimension := Dimension.dimensionless
+  dimension := Dimension.frequency  -- Hz (time⁻¹), per the V4 rate-tag standard
+
+/-- **Dimension audit (pass 28).** Both frequency measurements in this file
+    carry the honest `Dimension.frequency = ⟨0,0,-1,0,0,0,0⟩` tag (Hz = s⁻¹),
+    retagged from `dimensionless` per the Aware-Sun V4 standard for rate
+    measurements (`SolarComputeTest.sun_landauer_rate_measurement`).
+    Derived vs asserted: the tags are asserted metadata; the lock below is
+    kernel-checked. Flip test: nothing else reads `.dimension` on these defs,
+    so without this rfl pair a silent regression to `dimensionless` would be
+    build-invisible; with it, any such drift breaks the build. (The lock pins
+    the tag, not the exponent vector; the vector is pinned in Units.lean via
+    `Dimension.frequency_time = -1`.) -/
+theorem spectral_measurements_dimension_frequency :
+    rydbergFrequency.dimension = Dimension.frequency ∧
+    hydrogen_1s_2s.dimension = Dimension.frequency := ⟨rfl, rfl⟩
 
 /-! ## Rydberg formula definitions -/
 
@@ -280,10 +296,10 @@ theorem rydbergTransition_1s_2s (R_inf_freq : ℚ) :
     R_inf_freq * 3/4 = 3289841960250800 * 3/4 = 2467381470188100 Hz.
 
     This value is 1320057001082 Hz (~1.32 THz) higher than the measured value
-    of 2466061413187018 Hz. The difference is due to the finite nuclear mass
-    correction: the Rydberg formula uses R_inf (infinite nuclear mass) rather
-    than R_H = R_inf * mu/m_e where mu is the reduced mass. The correction
-    factor is (1 - m_e/m_p) = 0.999455679... -/
+    of 2466061413187018 Hz. The difference is dominated by the finite nuclear
+    mass correction: the Rydberg formula uses R_inf (infinite nuclear mass)
+    rather than R_H = R_inf * mu/m_e where mu is the reduced mass. The
+    correction factor is mu/m_e = 1/(1 + m_e/m_p) = 0.999455679... -/
 def rydbergPrediction_1s_2s : ℚ := rydbergFrequency.value * 3 / 4
 
 /-- The Rydberg prediction computes to the expected value. -/
@@ -330,8 +346,9 @@ theorem rydbergPrediction_in_interval :
     f_measured / f_predicted = 2466061413187018 / 2467381470188100
 
     This ratio is very close to 1 (differing by ~0.00053), and the deviation
-    is entirely explained by the finite nuclear mass correction factor
-    (1 - m_e/m_p) = 0.999455679... -/
+    is dominated by the reduced-mass factor mu/m_e = 1/(1 + m_e/m_p) =
+    0.999455679... (the ~23 GHz remainder is relativistic/Lamb, kernel-locked
+    in `qed_residual_not_nuclear_mass` below). -/
 theorem measured_to_predicted_ratio :
     (hydrogen_1s_2s.value : ℚ) / rydbergPrediction_1s_2s =
     2466061413187018 / 2467381470188100 := by
@@ -375,17 +392,35 @@ theorem rydberg_inconsistent_theory_falsified (T : Prop)
   intro h
   exact absurd hydrogen_1s_2s_consistent_with_rydberg (hT h)
 
-/-- A theory predicting the 1S-2S frequency is above 2470 THz is falsified.
-    The measured value + uncertainty = 2466061413187029 Hz < 2470000000000000 Hz,
-    so the measurement interval cannot be contained in [2470 THz, infinity). -/
+/-- The Parthey 2011 measurement is consistent with the interval [0, 2470 THz]:
+    value − uncertainty = 2466061413187007 ≥ 0 and
+    value + uncertainty = 2466061413187029 ≤ 2470000000000000
+    (headroom ≈ 3.94×10¹² Hz).
+    Derived: both endpoint inequalities, exact ℚ arithmetic (norm_num).
+    Cited: value 2466061413187018 ± 11 Hz from Parthey et al. 2011. -/
+theorem hydrogen_1s_2s_consistent_below_2470THz :
+    hydrogen_1s_2s.consistentWith (Set.Icc (0 : ℝ) 2470000000000000) :=
+  Measurement.consistentWith_Icc _ _ _
+    (by simp [hydrogen_1s_2s]; norm_num)
+    (by simp [hydrogen_1s_2s]; norm_num)
+
+/-- A theory predicting the 1S-2S frequency is above 2470 THz is falsified:
+    any T entailing inconsistency with [0, 2470 THz] is refuted by the proved
+    consistency `hydrogen_1s_2s_consistent_below_2470THz`.
+
+    s725 RESTATEMENT (pass-28 witness-depth repair): the previous statement
+    concluded `¬consistentWith … → ¬T` — vacuously provable from the in-file
+    consistency fact alone (refutable antecedent; `hT` dead weight). The old
+    body already proved the consistency unconditionally inside an explosion;
+    the honest conclusion is the unconditional `¬T`, matching
+    `wrong_ratio_falsified` and `rydberg_inconsistent_theory_falsified`.
+    Flip test: value literal drifting above 2469999999999989, or uncertainty
+    above 3938586812982, breaks the norm_num containment. -/
 theorem high_frequency_theory_falsified (T : Prop)
     (hT : T → ¬ hydrogen_1s_2s.consistentWith (Set.Icc (0 : ℝ) 2470000000000000)) :
-    ¬ hydrogen_1s_2s.consistentWith (Set.Icc (0 : ℝ) 2470000000000000) → ¬ T :=
-  mt (fun h => by
-    have := hT h
-    exact absurd (Measurement.consistentWith_Icc _ _ _
-      (by simp [hydrogen_1s_2s]; norm_num)
-      (by simp [hydrogen_1s_2s]; norm_num)) this)
+    ¬ T := by
+  intro h
+  exact absurd hydrogen_1s_2s_consistent_below_2470THz (hT h)
 
 /-! ## Type checks -/
 
@@ -404,6 +439,9 @@ theorem high_frequency_theory_falsified (T : Prop)
 #check measured_to_predicted_ratio_bounds
 #check wrong_ratio_falsified
 #check rydberg_inconsistent_theory_falsified
+#check hydrogen_1s_2s_consistent_below_2470THz
+#check high_frequency_theory_falsified
+#check spectral_measurements_dimension_frequency
 
 /-! ## TestablePrediction instances -/
 
@@ -536,5 +574,77 @@ theorem eOverH_josephson_exact_wire :
   norm_num
 
 #check eOverH_josephson_exact_wire
+
+/-! ## Pass 28: the reduced-mass residual bracket -/
+
+/-- The Bohr reduced-mass corrected 1S-2S prediction:
+    `rydbergPrediction_1s_2s · R/(R+1)` where `R = m_p/m_e` (CODATA 2022,
+    `FundamentalConstantsTest`). The factor `R/(R+1) = μ/m_e` replaces `R_∞`
+    by `R_H`. Epoch note: the Rydberg literal is CODATA 2018, the mass ratio
+    CODATA 2022; the cross-epoch mismatch is sub-kHz
+    (cf. `rydberg_mInverse_c_exact_gap`), negligible at the GHz scale
+    bracketed below. -/
+def reducedMassPrediction_1s_2s : ℚ :=
+  rydbergPrediction_1s_2s * proton_electron_mass_ratio.value /
+    (proton_electron_mass_ratio.value + 1)
+
+/-- **Reduced mass closes 98.3% of the 1.32 THz gap — and kernel-provably NOT
+    all of it (pass 28).** The residual `measured − reducedMassPrediction` is
+    bracketed two-sidedly: `15 GHz < residual < 30 GHz` (exact value
+    22.9895 GHz, from exact ℚ arithmetic on the three literals). Upper bound:
+    the naive 1 320 057 001 082 Hz residual shrinks 57×, so the
+    finite-nuclear-mass correction accounts for 98.3% of the discrepancy —
+    DERIVED from the already-encoded `proton_electron_mass_ratio`, not
+    asserted. Lower bound: a >15 GHz remainder PERSISTS, which is the Dirac
+    fine-structure contribution `(11/64)·α²·cR ≈ +30.1 GHz` minus the
+    Lamb-shift contribution `L(2S)−L(1S) ≈ 1.045 − 8.173 ≈ −7.1 GHz`
+    (net ≈ +23.0 GHz, matching the kernel residual to ~20 MHz) — CITED
+    physics (Lundeen–Pipkin / Eides et al., cf. `LambShiftTest`), not
+    kernel-derived here. This corrects the PLAIN block's former 'fully
+    explained by the fact that the proton isn't infinitely heavy': reduced
+    mass explains 98.3%, relativity + QED the rest. Flip test: omitting the
+    correction (residual 1.32 THz), inverting the factor to `(R+1)/R`
+    (residual ≈ −2.7 THz), a 10× mass-ratio slip, or >8 GHz drift in either
+    16-digit Hz literal all break the bracket; sub-ppm CODATA epoch drift
+    does not (that is the pass-23 exact-gap lock's job). -/
+theorem reduced_mass_residual_bracket :
+    (15 * 10 ^ 9 : ℚ) < hydrogen_1s_2s.value - reducedMassPrediction_1s_2s ∧
+    hydrogen_1s_2s.value - reducedMassPrediction_1s_2s < 30 * 10 ^ 9 := by
+  simp only [reducedMassPrediction_1s_2s, rydbergPrediction_1s_2s, hydrogen_1s_2s,
+    rydbergFrequency, proton_electron_mass_ratio]
+  constructor <;> norm_num
+
+#check reducedMassPrediction_1s_2s
+#check reduced_mass_residual_bracket
+
+/-- **The ~23 GHz residual is NOT nuclear-mass (pass 28).** The measured 1S-2S
+    frequency sits 22.99 GHz ABOVE the reduced-mass-corrected prediction —
+    reduced mass alone overshoots the 1.32 THz gap. Derived: the band
+    (22–24 GHz) by exact ℚ arithmetic from three asserted literals (both
+    16-digit frequencies + m_p/m_e). Cited: the residual's physical
+    decomposition (Dirac fine structure +30.11 GHz, via (11/48)α² of the
+    ¾·cR prediction = (11/64)α²·cR; Lamb shifts −7.13 GHz, cf. `LambShiftTest`)
+    is prose, not kernel.
+
+    Spec deviation (def reconciliation, s725): the verified spec proposed a
+    separate in-file CODATA-2018 literal `protonElectronMassRatio =
+    183615267343/10^8`; this lock instead reuses `reducedMassPrediction_1s_2s`
+    (CODATA-2022 cross-file ratio, landed with `reduced_mass_residual_bracket`
+    in this same pass) to avoid a duplicate mass-ratio literal — the residual
+    moves by 2.9 Hz (22989500100.4 → 22989500103.3), immaterial to the
+    (22, 24) GHz band. Statement band unchanged from spec.
+
+    Flip test: a 4th-significant-digit slip in the mass ratio or a ≳1 GHz
+    drift in either frequency literal breaks the band; mass-ratio uncertainty
+    propagates to only ~80 Hz, so the residual is not attributable to nuclear
+    mass at ~3×10⁸σ. -/
+theorem qed_residual_not_nuclear_mass :
+    (22 * 10 ^ 9 : ℚ) < hydrogen_1s_2s.value - reducedMassPrediction_1s_2s ∧
+    hydrogen_1s_2s.value - reducedMassPrediction_1s_2s < 24 * 10 ^ 9 := by
+  simp only [reducedMassPrediction_1s_2s, rydbergPrediction_1s_2s, hydrogen_1s_2s,
+    rydbergFrequency, proton_electron_mass_ratio]
+  constructor <;> norm_num
+
+#check qed_residual_not_nuclear_mass
 
 end PhysProof

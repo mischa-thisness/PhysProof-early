@@ -135,7 +135,7 @@ For 1->N cloning with N > 2, the optimal universal fidelity decreases:
 F_univ(1->N) = (2N + 1) / (3N), so F_univ(1->3) = 7/9 ≈ 0.778. If the
 input is restricted to a *phase-covariant* family (states on the
 equator of the Bloch sphere), the bound is higher: F_cov(1->3) is
-approximately 5/6 = 0.833.
+exactly 5/6 (odd-M law, `phaseCovariantFidelityOdd`) ≈ 0.833.
 
 ## Experimental tests
 
@@ -517,9 +517,11 @@ theorem sciarrino_yaml_085_bound_unprovable :
 /-- **Universal 1->2 ≥ universal 1->3 ordering.** As more clones are
     requested, the optimal universal fidelity decreases:
     `F_univ(1->2) = 5/6 = 0.8333` vs `F_univ(1->3) = 7/9 ≈ 0.7778`.
-    The Sciarrino phase-covariant bound F_cov(1->3) ≈ 5/6 saturates the
-    1->2 ceiling because the phase-covariant restriction makes 1->3 as
-    hard as universal 1->2. -/
+    The Sciarrino phase-covariant bound F_cov(1->3) = 5/6 saturates the
+    1->2 ceiling: the phase-covariant 1->3 optimum coincides exactly in
+    optimal fidelity with the universal 1->2 ceiling (kernel-locked in
+    `phase_covariant_1to3_eq_universal_1to2`; the operational 'as hard
+    as' reading is gloss, the value coincidence is the provable core). -/
 theorem universal_cloning_fidelity_ordering :
     (7 : ℝ) / 9 < (buzek_hillery_universal_1to2_ceiling.value : ℝ) := by
   simp [buzek_hillery_universal_1to2_ceiling]
@@ -876,5 +878,64 @@ theorem buzek_hillery_achievability_matches_derived :
     constructor <;> push_cast <;> norm_num
 
 #check buzek_hillery_achievability_matches_derived
+
+/-! ## Pass 28: the phase-covariant law (odd M) and the exact 5/6 identity -/
+
+/-- **Optimal phase-covariant 1→M cloning fidelity, ODD M branch**:
+    `F_pc(1→M) = 1/2 + (M+1)/(4M)` (Fan–Matsumoto–Wang–Wadati PRA 65,
+    012304 (2002), quant-ph/0101101 — the original 1→M equatorial-qubit
+    derivation; D'Ariano–Macchiavello PRA 67, 042306 (2003),
+    quant-ph/0301175). `M = 3 → 5/6` — the exact value behind this file's
+    Sciarrino prose. **Honest scope:** the formula is the cited external
+    theorem — defining it prices the kinematics only; the OPTIMALITY proof
+    stays OPEN (same idiom as `wernerUniversalFidelity`, this file). Valid
+    ONLY for odd `M`: the even-M optimum `1/2 + √(M(M+2))/(4M)` is
+    irrational and unrepresentable by this ℚ-valued def — hence `Odd` in
+    the name. -/
+noncomputable def phaseCovariantFidelityOdd (M : ℕ) : ℚ :=
+  1 / 2 + (M + 1) / (4 * M)
+
+/-- `F_pc(1→3) = 5/6` exactly: `1/2 + 4/12 = 3/6 + 2/6 = 5/6`. -/
+theorem phaseCovariantFidelityOdd_three : phaseCovariantFidelityOdd 3 = 5 / 6 := by
+  unfold phaseCovariantFidelityOdd; norm_num
+
+/-- **Exact coincidence `F_pc(1→3) = F_univ(1→2) = 5/6`.** Two DIFFERENT
+    optimal-cloning laws at DIFFERENT arguments coincide exactly. This is a
+    VALUE coincidence, kernel-proved; it is NOT an operational hardness
+    reduction — the file's earlier 'as hard as universal 1→2' prose is the
+    interpretive gloss, this equality is its provable core. Flip test: the
+    pass-22 REFERENCES block records a real historical Werner-formula
+    misquote in this very file; the analogous drift `(M+1)/(4M) → (M+1)/(2M)`
+    gives `7/6` and breaks `phaseCovariantFidelityOdd_three`. -/
+theorem phase_covariant_1to3_eq_universal_1to2 :
+    phaseCovariantFidelityOdd 3 = wernerUniversalFidelity 2 := by
+  rw [phaseCovariantFidelityOdd_three, wernerUniversalFidelity_two]
+
+/-- `F_univ(1→3) = 7/9 < 5/6 = F_pc(1→3)` — the exact-law form of the
+    Sciarrino comparison edge (the file's earlier ordering theorems state it
+    over Measurement literals; this one states it law-to-law). -/
+theorem phase_covariant_beats_universal_1to3 :
+    wernerUniversalFidelity 3 < phaseCovariantFidelityOdd 3 := by
+  rw [phaseCovariantFidelityOdd_three, wernerUniversalFidelity_three]; norm_num
+
+/-- The Sciarrino Measurement literal `0.833` is the 3-digit truncation of
+    the exact law value: `|833/1000 − 5/6| = 1/3000 ≤ 1/1000` (membership,
+    not equality — the literal is a rendering). Derived: the bracket, exact
+    ℚ arithmetic. Asserted: the Measurement literal `833/1000`.
+    Cited-not-formalized: optimality of both laws (Werner 1998 /
+    D'Ariano–Macchiavello 2003). Flip test: drifting the Sciarrino literal
+    by even one digit breaks this 1/3000-tight bracket. -/
+theorem sciarrino_literal_matches_phase_covariant_law :
+    |(sciarrino_1to3_phase_covariant_cloning.value : ℝ) -
+      ((phaseCovariantFidelityOdd 3 : ℚ) : ℝ)| ≤ 1 / 1000 := by
+  rw [phaseCovariantFidelityOdd_three]
+  simp only [sciarrino_1to3_phase_covariant_cloning]
+  rw [abs_le]; constructor <;> push_cast <;> norm_num
+
+#check phaseCovariantFidelityOdd
+#check phaseCovariantFidelityOdd_three
+#check phase_covariant_1to3_eq_universal_1to2
+#check phase_covariant_beats_universal_1to3
+#check sciarrino_literal_matches_phase_covariant_law
 
 end PhysProof

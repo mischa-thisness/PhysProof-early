@@ -404,6 +404,40 @@ theorem magicStateFidelityTest_consistent :
   rw [Measurement.consistentWith_Icc_iff]
   refine ⟨?_, ?_⟩ <;> simp [magic_state_input_fidelity] <;> norm_num
 
+/-! ## Complement lock — fidelity threshold and error-rate threshold are one literal -/
+
+/-- Bravyi–Kitaev 15-to-1 input error-rate threshold `ε_thr ≈ 0.1415`, reified
+    from prose. Until this def, the error-rate form existed only as five prose
+    quotes (@dashboard relevance, `theory_bound_name`, module doc, REFERENCES,
+    and the `magic_state_input_fidelity` docstring — the NARRATIVE quotes only
+    the fidelity form 0.8585); the Lean-encoded instance bound `8585/10000`
+    could drift independently of them. Numerically cited from Bravyi–Kitaev
+    PRA 71, 022316 (2005), like its complement — asserted, not derived. -/
+def magicStateErrorRateThreshold : ℚ := 1415 / 10000
+
+/-- **Complement lock (pass 28, exact-identity).** The magic-state instance's
+    theoretical bound is EXACTLY `[1 − ε_thr, 1]` for the reified error-rate
+    threshold: `8585/10000 + 1415/10000 = 1` holds with no rounding, because
+    the error rate is *definitionally* `1 − F` for the input-state fidelity.
+    Bookkeeping lock in the `alpha_mutant_transposition_delta_lock` /
+    K_J·Φ₀ shared-literal class — NOT a physics derivation of the threshold
+    (both numbers remain numerically cited from Bravyi–Kitaev PRA 71 (2005);
+    the s647 audit note on the removed wrong closed form stands). Content is
+    fail-loudness: any future tightening or digit-slip of the instance's
+    lower band edge (e.g. `8585/10000 → 86/100`) breaks this theorem and
+    forces lockstep refresh of the error-rate constant and its five prose
+    sites; silent under jointly-consistent revision and under prose-only
+    drift. -/
+theorem magic_state_threshold_complement_lock :
+    TestablePrediction.theoreticalBound (alpha := MagicStateFidelityTest) =
+      Set.Icc (1 - (magicStateErrorRateThreshold : ℝ)) 1 := by
+  change Set.Icc ((8585 : ℝ) / 10000) 1 = _
+  have h : (1 : ℝ) - (magicStateErrorRateThreshold : ℝ) = 8585 / 10000 := by
+    simp only [magicStateErrorRateThreshold]
+    push_cast
+    norm_num
+  rw [h]
+
 /-! ## Falsifier — sub-optimal Grover iteration count is inconsistent -/
 
 /-- **Grover falsifier.**
@@ -475,6 +509,8 @@ theorem grover_3qubit_iterations_matches_derived :
 #check heisenbergScalingTest_consistent
 #check heisenberg_classical_scaling_excluded
 #check magicStateFidelityTest_consistent
+#check magicStateErrorRateThreshold
+#check magic_state_threshold_complement_lock
 #check grover_sub_optimal_iterations_falsified
 #check grover_3qubit_iterations_matches_derived
 
