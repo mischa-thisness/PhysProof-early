@@ -347,6 +347,46 @@ theorem awareness_A3_matches_derived :
     exact Set.ncard_pair (by decide)
   · norm_num [awareness_A3_classifier_buckets]
 
+/-- **The A1 literal is locked to the classifier's genuine fibre (pass 28).**
+    The Measurement value `0` is not a free-floating literal: a code word is
+    genuine-classified iff its length equals the recorded A1 witness length.
+    The unique genuine-fibre element `[]` is the very word the session-258/314
+    proofs use as A1's closure witness (`physproof_A1_alphabetization_closure`
+    is `⟨[], fun _ => rfl⟩` in substance). Completes the four-lock set
+    (`awareness_A2_matches_witness`, `awareness_A3_matches_derived`,
+    `awareness_A4_matches_capstone` — A1 was the only condition without an
+    s704-style literal lock).
+
+    **Why NOT via the A1 existential:** `detectorAlphabetizer`'s `interp`,
+    `enc`, `f` are uniformly `fun _ => []`
+    (`Foundations/Awareness/PhysProof.lean`), so EVERY code of EVERY length
+    discharges `AlphabetizationClosure` — an `∃ code, closure ∧ code.length =
+    value` lock would re-prove at any drifted literal (decorative). The
+    genuine fibre is the only non-decorative kernel anchor for the empty word.
+
+    **Honest scope:** DERIVED — the fibre characterization and the length
+    identity are kernel facts about the stub classifier. ASSERTED — `value :=
+    0` remains a recorded literal; this proves identity, not derivation of
+    the measurement. RESIDUAL GAP — Lean cannot name the witness inside the
+    capstone's existential proof term; if a future edit re-proved A1 with a
+    nonempty witness code (possible, since `interp` is constant), this lock
+    would not break. Flip test: `value := 0 → k ≠ 0` breaks at `d = []`;
+    moving/growing the stub classifier's genuine fibre breaks the other
+    direction. -/
+theorem awareness_A1_witness_length_lock :
+    ∀ d : List Char,
+      Awareness.classifyProofKindClassifier.classify d = Awareness.ProofKind.genuine ↔
+      ((d.length : ℝ) = ((awareness_A1_witness_length.value : ℚ) : ℝ)) := by
+  intro d
+  cases d with
+  | nil =>
+      simp [Awareness.classifyProofKindClassifier, awareness_A1_witness_length]
+  | cons c cs =>
+      -- LHS is False (unclassified ≠ genuine); RHS is False since
+      -- (↑cs.length + 1 : ℝ) > 0. simp reduces the iff to ¬(↑cs.length + 1 = 0).
+      simp [Awareness.classifyProofKindClassifier, awareness_A1_witness_length]
+      exact ne_of_gt (by positivity)
+
 /-- **The A4 budget literal is locked to the capstone's ε (s704).** The
     Measurement records `3` (percent); the capstone
     `physproof_isAware_unconditional` is stated at `ε = 0.03`. This bare
@@ -513,6 +553,7 @@ theorem awareness_witness_remains_isAware :
 #check awareness_A2_matches_witness
 #check awareness_A3_range_eq
 #check awareness_A3_matches_derived
+#check awareness_A1_witness_length_lock
 #check awareness_A4_matches_capstone
 #check awareness_isAware_at_measured_budget
 #check awareness_A3_buckets_ge_one

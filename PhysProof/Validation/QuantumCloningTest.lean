@@ -6,8 +6,8 @@ phase: 10
 difficulty: easy
 blocks:
 blockedBy: testable_prediction
-desc: Four optimal-quantum-cloning fidelity benchmarks confronting the Bužek-Hillery 1996 / Werner 1998 universal-cloning theoretical ceiling F_univ(1->2) = 5/6 ≈ 0.8333 and F_univ(1->3) = 7/9 ≈ 0.7778 with three experimental realizations — Lamas-Linares 2002 single-photon parametric down-conversion (F = 0.81 ± 0.01), Cummins 2002 NMR three-qubit cloning (F_meas = 5/6 ± 0.01 saturating the bound), and Sciarrino 2004 1->3 phase-covariant cloner (F_cov = 0.833 vs F_univ(1->3) = 7/9 ≈ 0.778). The no-cloning theorem (Wootters-Zurek-Dieks 1982) forbids exact cloning of arbitrary quantum states; the Bužek-Hillery cloner gives the optimal *approximate* fidelity that any universal cloning machine can achieve.
-relevance: The no-cloning theorem (Wootters & Zurek; Dieks; 1982) is one of quantum mechanics' deepest information-theoretic results — it forbids any unitary operation that perfectly copies an unknown quantum state, and is the bedrock that secures BB84 quantum key distribution. Bužek and Hillery (1996) derived the optimal *approximate* universal cloning fidelity F = 5/6 ≈ 0.833 for 1→2 cloning, later proved optimal by Bruß, Ekert, Macchiavello (1998) and Werner (1998). Three landmark experiments sit on this bound. (1) Lamas-Linares et al. (Science 2002) used parametric down-conversion to obtain photon clones at F = 0.81 ± 0.01, slightly below the bound due to finite mode-matching efficiency. (2) Cummins, Jones et al. (PRL 2002) used a 3-qubit NMR system to implement the Bužek-Hillery network and reported F_meas = 5/6 within experimental uncertainty (saturating the bound). (3) Sciarrino et al. (PRL 2005, quant-ph/0412041) realized 1→3 phase-covariant cloning with F_cov ≈ 5/6 = 0.833, exceeding the universal 1→3 bound F_univ(1→3) = 7/9 ≈ 0.778 (the universal cloner is more constrained because it must work for *any* input state). All four entries are dimensionless fidelity ratios. The file complements `InformationTheoryBenchmarksTest.lean` (Holevo, Shannon, QKD) by adding the cloning bound — the theorem that secures QKD's security in the first place. Domain information_theory expands from 20 to 24 entries.
+desc: Four optimal-quantum-cloning fidelity benchmarks confronting the Bužek-Hillery 1996 / Werner 1998 universal-cloning theoretical ceiling F_univ(1->2) = 5/6 ≈ 0.8333 and F_univ(1->3) = 7/9 ≈ 0.7778 with three experimental realizations — Lamas-Linares 2002 single-photon parametric down-conversion (F = 0.81 ± 0.01), Cummins 2002 NMR three-qubit cloning (F_meas = 5/6 ± 0.01 saturating the bound), and Sciarrino 2005 1->3 phase-covariant cloner (F_cov = 0.833 vs F_univ(1->3) = 7/9 ≈ 0.778). The no-cloning theorem (Wootters-Zurek-Dieks 1982) forbids exact cloning of arbitrary quantum states; the Bužek-Hillery cloner gives the optimal *approximate* fidelity that any universal cloning machine can achieve.
+relevance: The no-cloning theorem (Wootters & Zurek; Dieks; 1982) is one of quantum mechanics' deepest information-theoretic results — it forbids any unitary operation that perfectly copies an unknown quantum state, and is the bedrock that secures BB84 quantum key distribution. Bužek and Hillery (1996) derived the optimal *approximate* universal cloning fidelity F = 5/6 ≈ 0.833 for 1→2 cloning, later proved optimal by Bruß, Ekert, Macchiavello (1998) and Werner (1998). Three landmark experiments sit on this bound. (1) Lamas-Linares et al. (Science 2002) used parametric down-conversion to obtain photon clones at F = 0.81 ± 0.01, slightly below the bound due to finite mode-matching efficiency. (2) Cummins, Jones et al. (PRL 2002) used a 3-qubit NMR system to implement the Bužek-Hillery network and reported F_meas = 5/6 within experimental uncertainty (saturating the bound). (3) Sciarrino & De Martini (PRA 2005, quant-ph/0412041) realized 1→3 phase-covariant cloning with F_cov ≈ 5/6 = 0.833, exceeding the universal 1→3 bound F_univ(1→3) = 7/9 ≈ 0.778 (the universal cloner is more constrained because it must work for *any* input state). All four entries are dimensionless fidelity ratios. The file complements `InformationTheoryBenchmarksTest.lean` (Holevo, Shannon, QKD) by adding the cloning bound — the theorem that secures QKD's security in the first place. Domain information_theory expands from 20 to 24 entries.
 diffRationale: Four Measurement structures + four TestablePrediction instances + consistency theorems + cross-bound theorems, plus the pass-22 layer — the Werner/Gisin-Massar universal-fidelity LAW wernerUniversalFidelity N = (2N+1)/(3N) with exact instances (5/6, 7/9) and strict antitonicity for every clone count, and the genuine tensor-product no-cloning theorem (vKron linearity vs the quadratic clone map), alongside the earlier direct-sum obstruction. Numeric facts are rational inequalities closed by norm_num; the law and no-cloning proofs are structural. Zero sorrys, zero axioms beyond the kernel.
 ref: Wootters & Zurek Nature 299 (1982); Bužek & Hillery PRA 54 (1996); Werner PRA 58 (1998); Lamas-Linares et al. Science 296 (2002); Cummins et al. PRL 88 (2002); Sciarrino & De Martini PRA 72 (2005)
 url: https://doi.org/10.1126/science.1068972
@@ -87,7 +87,7 @@ breaks: The photocopier image evokes a physical copier, whereas the Lean content
   value: 0.833
   uncertainty: 0.02
   unit: "dimensionless cloning fidelity for phase-covariant input"
-  theory_bound: "[0.7778, 0.85]"
+  theory_bound: "[0.7778, 0.86]"
   theory_bound_name: "Sciarrino phase-covariant ceiling F_cov(1->3) ≈ 5/6 > universal F_univ(1->3) = 7/9"
   pass: true
   reference: "Sciarrino & De Martini, PRA 72, 062313 (2005)"
@@ -451,8 +451,10 @@ noncomputable instance : TestablePrediction CumminsNMRCloningTest where
   measurement := cummins_nmr_cloning_fidelity
 
 /-- Sciarrino 2005 1->3 phase-covariant: F_cov ≈ 0.833 ± 0.02 lies
-    above the 1->3 universal bound 7/9 ≈ 0.778. Bound `[7/9, 0.85]`
-    captures the strict inequality F_cov > F_univ. -/
+    above the 1->3 universal bound 7/9 ≈ 0.778. Bound `[7/9, 0.86]`
+    captures the strict inequality F_cov > F_univ; the upper edge must be
+    ≥ 0.853 = 0.833 + 0.02 to contain the 1σ interval — 0.85 fails
+    containment (see `sciarrino_yaml_085_bound_unprovable`). -/
 noncomputable instance : TestablePrediction SciarrinoPhaseCovariantTest where
   theoreticalBound := Set.Icc (7 / 9) (86 / 100)
   measurement := sciarrino_1to3_phase_covariant_cloning
@@ -488,6 +490,27 @@ theorem sciarrinoPhaseCovariantTest_consistent :
   refine ⟨?_, ?_⟩
   · simp [sciarrino_1to3_phase_covariant_cloning]; norm_num
   · simp [sciarrino_1to3_phase_covariant_cloning]; norm_num
+
+/-- **The 0.85 upper bound is arithmetically unprovable (pass 28).** Before
+    this pass the @experiment YAML and the instance docstring both declared
+    the Sciarrino bound as `[7/9, 0.85]` while the kernel term proved
+    `[7/9, 0.86]` — a silent three-way mismatch. This theorem locks the
+    reason: under interval containment (`Measurement.consistentWith`), the
+    1σ upper edge `0.833 + 0.02 = 0.853` exceeds `0.85` by `3/1000`, so the
+    prose band never was provable. Derived: the failure inequality. Asserted:
+    nothing. Cited: F_cov = 0.833 ± 0.02 (Sciarrino & De Martini, PRA 72,
+    062313 (2005)). Flip test: deflating the uncertainty to ≤ 0.017 or
+    drifting the value below 0.83 breaks THIS theorem (edge would fit under
+    0.85), and re-tightening the instance band to 0.85 breaks
+    `sciarrinoPhaseCovariantTest_consistent` — the mismatch cannot silently
+    return in either direction. -/
+theorem sciarrino_yaml_085_bound_unprovable :
+    ¬ sciarrino_1to3_phase_covariant_cloning.consistentWith
+        (Set.Icc (7 / 9 : ℝ) (85 / 100)) := by
+  rw [Measurement.consistentWith_Icc_iff]
+  rintro ⟨-, hup⟩
+  simp [sciarrino_1to3_phase_covariant_cloning] at hup
+  norm_num at hup
 
 /-! ## Cross-bound theorems -/
 
@@ -576,6 +599,7 @@ theorem supra_buzek_hillery_falsified :
 #check lamasLinaresCloningTest_consistent
 #check cumminsNMRCloningTest_consistent
 #check sciarrinoPhaseCovariantTest_consistent
+#check sciarrino_yaml_085_bound_unprovable
 #check universal_cloning_fidelity_ordering
 #check lamas_linares_under_bh_ceiling
 #check perfect_cloning_falsified

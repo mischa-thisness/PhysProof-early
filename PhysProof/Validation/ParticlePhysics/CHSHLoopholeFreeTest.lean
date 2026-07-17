@@ -148,6 +148,7 @@ PAPER: Storz et al., "Loophole-free Bell inequality violation with superconducti
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.Quantum.BellTheorem
+import PhysProof.Validation.ParticlePhysics.BellTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -499,9 +500,34 @@ theorem giustina_chsh_long_chain :
     all_four_lhv_violations.2.2.1
   linarith
 
+/-- **Every LHV model lies strictly below Hensen's 1σ floor** (2.22).
+    Closes the in-file gap (pass 28): hensen_chsh was the only one of the
+    four experiments whose model-level derivation lived solely in
+    BellTest.lean (on the sibling def `hensen2015`). Chain:
+    `chsh_inequality` (S ≤ 2 for any LHV model, measure-theoretic) →
+    Hensen lower edge 2.42 − 0.20 = 2.22 > 2. After this theorem the
+    PLAIN block's "every local-hidden-variable model's score is DERIVED
+    to sit below each lab's low edge" is kernel-true within this file. -/
+theorem hensen_chsh_long_chain :
+    ∀ (model : LocalHiddenVariableModel),
+      (model.correlation 0 0 + model.correlation 0 1 +
+       model.correlation 1 0 - model.correlation 1 1) <
+      ((hensen_chsh.value : ℝ) - hensen_chsh.uncertainty) := by
+  intro model
+  have hchsh := chsh_inequality model
+  have hS_upper :
+      model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1 ≤ 2 :=
+    (abs_le.mp hchsh).2
+  have hHensen_lower :
+      (2 : ℝ) < ((hensen_chsh.value : ℝ) - hensen_chsh.uncertainty) :=
+    all_four_lhv_violations.1
+  linarith
+
 #check storz_chsh_long_chain
 #check shalm_chsh_long_chain
 #check giustina_chsh_long_chain
+#check hensen_chsh_long_chain
 
 /-! ## Pass 21: the four bands sit below the TRUE Tsirelson bound, not a proxy -/
 
@@ -537,5 +563,31 @@ theorem chsh_four_experiment_bands_below_tsirelson :
       (by simp [storz_chsh]; norm_num) (by simp [storz_chsh]; norm_num)
 
 #check chsh_four_experiment_bands_below_tsirelson
+
+/-! ## Pass 28: cross-file measurement coherence with BellTest.lean -/
+
+/-- **Cross-file measurement coherence lock (pass 28).** BellTest.lean and
+    this file each carry hand-typed `Measurement` literals for the same three
+    2015 experiments (Hensen 2.42±0.20, Shalm 2.37±0.09, Giustina 2.36±0.10);
+    at pass-28 recon neither file imported the other, so the six rationals
+    could drift one-sidedly with zero breakage. This theorem derives NOTHING
+    about the physics: both copies are ASSERTED literals from the same
+    published sources (BellTest.lean's `hensen2015`/`shalm2015`/`giustina2015`
+    are the canonical Measurement copies — first-landed, richer per-experiment
+    theorem sets; this file's `*_chsh` defs are the mirror). It pins the six
+    rationals together so that a data revision (erratum, digit slip,
+    uncertainty deflation) applied to one file and not the other fails the
+    build instead of silently diverging. Flip test: edit any one of the six
+    literals in either file → the corresponding `rfl` no longer closes. -/
+theorem chsh_cross_file_measurement_coherence :
+    hensen_chsh.value = hensen2015.value ∧
+    hensen_chsh.uncertainty = hensen2015.uncertainty ∧
+    shalm_chsh.value = shalm2015.value ∧
+    shalm_chsh.uncertainty = shalm2015.uncertainty ∧
+    giustina_chsh.value = giustina2015.value ∧
+    giustina_chsh.uncertainty = giustina2015.uncertainty :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+#check chsh_cross_file_measurement_coherence
 
 end PhysProof

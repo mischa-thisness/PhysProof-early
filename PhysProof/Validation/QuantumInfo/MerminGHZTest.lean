@@ -119,10 +119,13 @@ visibility keeps a real GHZ source short of the arithmetic limit).
 - `lhv_interval_falsified`         : the measurement is incompatible with the LHV window [0, 2]
 - `lhv_falsified_by_pan`           : any local-realistic theory (M ≤ 2) is refuted
 - `mermin_quantum_classical_gap`   : the quantum ideal 4 doubles the classical ceiling 2
+- `mermin_pan_nine_sigma_derived`  : the "roughly 9σ" header claim quantified (9σ < Δ < 10σ, exact max integer)
 - `mermin_quantum_value_matches_derived` : the GHZ state attains 4 (eigenvalue, derived)
 - `mermin_ceiling_matches_derived` : the bound's upper endpoint 4 is the operator norm ‖M‖ = 4 (the maximum over all states — the quantum ceiling, derived)
 - `mermin_lhv_ceiling_matches_derived` : the local-realistic ceiling 2 is the sharp max over deterministic ±1 assignments (derived — the classical half of the 2-vs-4 gap)
 - `merminGHZTest_consistent`       : TestablePrediction witness (quantum bound)
+- `merminGHZQMIdealTest_consistent`  : scaffold instance for the M = 4 theoretical node (band [0, 4], tight upper edge)
+- `merminGHZLHVCeilingTest_consistent` : scaffold instance for the M = 2 ceiling node (band [0, 2], tight upper edge)
 
 ## References
 
@@ -171,6 +174,7 @@ PAPER: Greenberger, Horne & Zeilinger, "Going beyond Bell's theorem" (1989)
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
 import PhysProof.Physics.Quantum.MerminGHZ
+import PhysProof.Physics.Quantum.PauliCHSH
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -282,6 +286,38 @@ theorem mermin_pan_disjoint_lhv :
     mermin_ghz_pan_2000.disjointFrom mermin_ghz_lhv_ceiling :=
   Measurement.disjointFrom_of_upper_lt_lower' mermin_ghz_pan_2000 mermin_ghz_lhv_ceiling
     (by simp [mermin_ghz_pan_2000, mermin_ghz_lhv_ceiling]; norm_num)
+
+/-- **The header's "roughly 9σ" is now quantified, not just asserted
+    (pass 28).** The doc header cites the Pan et al. violation of the
+    local-realistic ceiling as "roughly 9σ", but `mermin_pan_disjoint_lhv`
+    proves only 1σ disjointness. This theorem pins the significance: with
+    Δ = 2.83 − 2 = 0.83 and σ = 0.09 (the ceiling is exact, uncertainty 0,
+    so no quadrature — σ is the measurement's own uncertainty),
+
+        9σ = 0.81 < 0.83 = Δ < 0.90 = 10σ      (Δ/σ = 83/9 = 9.22…),
+
+    so 9 is the exact maximum integer sigma — the prose's "roughly 9σ" is
+    honest, and deliberately NOT "10σ" (0.83 < 0.90 makes 10σ FALSE). Idiom
+    of `muon_gminus2_five_sigma_derived` / `electron_ae_tension_exceeds_3sigma`
+    (pass 21); linear rather than squared form since no quadrature root
+    appears. Load-bearing: the statement projects the measurement's value
+    and uncertainty AND the ceiling's value, so moving any of the three
+    literals off its published value breaks the build (flip test: a
+    denominator slip 9/100 → 9/1000 breaks the upper bound; inflation to
+    10/100 breaks the lower).
+
+    **Honest scope:** significance arithmetic of the SAME encoded 2000
+    literals (Pan et al., Nature 403, 515), assuming the quoted ±0.09 is a
+    1σ Gaussian error — an arithmetic consequence, not new physics. -/
+theorem mermin_pan_nine_sigma_derived :
+    9 * (mermin_ghz_pan_2000.uncertainty : ℝ) <
+      (mermin_ghz_pan_2000.value : ℝ) - (mermin_ghz_lhv_ceiling.value : ℝ) ∧
+    (mermin_ghz_pan_2000.value : ℝ) - (mermin_ghz_lhv_ceiling.value : ℝ) <
+      10 * (mermin_ghz_pan_2000.uncertainty : ℝ) := by
+  constructor <;>
+  · simp only [mermin_ghz_pan_2000, mermin_ghz_lhv_ceiling]
+    push_cast
+    norm_num
 
 /-! ## Cross-reference: the quantum value 4 is derived, not asserted
 
@@ -401,6 +437,44 @@ theorem mermin_lhv_ceiling_matches_derived :
       Quantum.MerminGHZ.mermin_lhv_le_two x₁ x₂ x₃ y₁ y₂ y₃ h1 h2 h3 h4 h5 h6,
     Quantum.MerminGHZ.mermin_lhv_attains_two⟩
 
+/-! ## Cross-reference: the GHZ violation ratio beats CHSH (pass 28)
+
+The file's prose (header + NARRATIVE) claims the GHZ violation factor
+`4/2 = 2` is "strictly larger than the CHSH two-party factor `√2`" — until
+this pass a comparison stated nowhere in the kernel (no declaration related
+`‖merminOp‖` to `‖chshOp‖`). The theorem below kernelizes it over the two
+derived operator norms. -/
+
+/-- **The GHZ violation ratio strictly exceeds the CHSH violation ratio
+    (pass 28).** Kernelizes the header/NARRATIVE prose "violation factor
+    4/2 = 2, strictly larger than the CHSH two-party factor √2":
+
+        ‖M‖ / 2 = 4/2 = 2  >  ‖C‖ / 2 = 2√2/2 = √2 ≈ 1.414.
+
+    **Derived:** both numerators are kernel operator norms — `‖M‖ = 4`
+    (`MerminGHZ.norm_merminOp_eq_four`) and `‖C‖ = 2√2`
+    (`PauliCHSH.chsh_pauli_norm`); the Mermin denominator is the Measurement
+    literal `2`, itself backed by `mermin_lhv_ceiling_matches_derived` (sharp
+    max over deterministic ±1 assignments). **Asserted:** the CHSH
+    denominator `2` is the standard CHSH local-realistic bound, stated here
+    as a literal — the repo has NO deterministic-±1 sharp-max theorem for
+    CHSH (BellTest uses `Icc 0 2` literals), so that half of the CHSH ratio
+    remains cited (Clauser-Horne-Shimony-Holt 1969), not derived. Flip test:
+    any rescale of `merminOp` or `chshOp` normalization (e.g. doubling
+    `chshOp` makes its ratio 2√2 > 2 and the inequality FALSE) or drift of
+    `mermin_ghz_lhv_ceiling.value` off 2 breaks the compile — the theorem
+    locks the cross-file normalization relation between the two operators. -/
+theorem mermin_violation_ratio_exceeds_chsh :
+    ‖Quantum.MerminGHZ.merminOp‖ / (mermin_ghz_lhv_ceiling.value : ℝ)
+      > ‖Quantum.PauliCHSH.chshOp‖ / 2 := by
+  have hval : (mermin_ghz_lhv_ceiling.value : ℝ) = (2 : ℝ) := by
+    norm_num [mermin_ghz_lhv_ceiling]
+  rw [hval, Quantum.MerminGHZ.norm_merminOp_eq_four, Quantum.PauliCHSH.chsh_pauli_norm]
+  -- goal: 4 / 2 > 2 * Real.sqrt 2 / 2, i.e. 2 > √2
+  have hs : Real.sqrt 2 < 2 := by
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num), Real.sqrt_nonneg 2]
+  linarith
+
 /-! ## TestablePrediction instance -/
 
 /-- Phantom type for the Mermin-GHZ test at the Pan et al. measurement. -/
@@ -420,6 +494,57 @@ theorem merminGHZTest_consistent :
   · simp [mermin_ghz_pan_2000]; norm_num
   · simp [mermin_ghz_pan_2000]; norm_num
 
+/-! ## TestablePrediction instances: the two theoretical nodes (pass 28)
+
+The Pan et al. measurement is instanced above; the two theoretical
+@experiment nodes (quantum ideal M = 4, LHV ceiling M = 2) get their own
+scaffold instances, mirroring the SuperDenseCodingTest idiom
+(`SDCQuantumMaxTest`). Both bands are the committed dashboard bands. -/
+
+/-- Phantom type for the ideal quantum (GHZ) Mermin value node. -/
+inductive MerminGHZQMIdealTest : Type
+
+/-- Phantom type for the local-hidden-variable ceiling node. -/
+inductive MerminGHZLHVCeilingTest : Type
+
+/-- Ideal quantum node: M = 4 ± 0 against the quantum Mermin band [0, 4]
+    (saturates the upper edge — the value the ‖M‖ = 4 ceiling derives). -/
+noncomputable instance : TestablePrediction MerminGHZQMIdealTest where
+  theoreticalBound := Set.Icc (0 : ℝ) 4
+  measurement := mermin_ghz_qm_ideal
+
+/-- LHV ceiling node: M = 2 ± 0 against the local-realistic band [0, 2]
+    (saturates the upper edge — the sharp deterministic-assignment max). -/
+noncomputable instance : TestablePrediction MerminGHZLHVCeilingTest where
+  theoreticalBound := Set.Icc (0 : ℝ) 2
+  measurement := mermin_ghz_lhv_ceiling
+
+/-- The ideal quantum value 4 ± 0 lies in the committed band [0, 4], tight at
+    the upper edge: any upward drift of the `mermin_ghz_qm_ideal.value`
+    literal breaks this theorem. The value itself is derived, not asserted
+    (`mermin_quantum_value_matches_derived`, `mermin_ceiling_matches_derived`);
+    this theorem adds only the band-membership scaffold part. -/
+theorem merminGHZQMIdealTest_consistent :
+    TestablePrediction.isConsistent (alpha := MerminGHZQMIdealTest) := by
+  change mermin_ghz_qm_ideal.consistentWith (Set.Icc (0 : ℝ) 4)
+  apply Measurement.consistentWith_Icc
+  -- zero-uncertainty node: simp alone closes both edges (SDC exact-node idiom)
+  · simp [mermin_ghz_qm_ideal]
+  · simp [mermin_ghz_qm_ideal]
+
+/-- The LHV ceiling 2 ± 0 lies in the committed band [0, 2], tight at the
+    upper edge: any upward drift of the `mermin_ghz_lhv_ceiling.value`
+    literal breaks this theorem. The value itself is derived
+    (`mermin_lhv_ceiling_matches_derived`); this adds the band-membership
+    scaffold part only. -/
+theorem merminGHZLHVCeilingTest_consistent :
+    TestablePrediction.isConsistent (alpha := MerminGHZLHVCeilingTest) := by
+  change mermin_ghz_lhv_ceiling.consistentWith (Set.Icc (0 : ℝ) 2)
+  apply Measurement.consistentWith_Icc
+  -- zero-uncertainty node: simp alone closes both edges (SDC exact-node idiom)
+  · simp [mermin_ghz_lhv_ceiling]
+  · simp [mermin_ghz_lhv_ceiling]
+
 /-! ## Type checks -/
 
 #check mermin_ghz_pan_2000
@@ -431,13 +556,19 @@ theorem merminGHZTest_consistent :
 #check lhv_falsified_by_pan
 #check mermin_quantum_classical_gap
 #check mermin_pan_disjoint_lhv
+#check mermin_pan_nine_sigma_derived
 #check MerminGHZTest
 #check merminGHZTest_consistent
+#check MerminGHZQMIdealTest
+#check MerminGHZLHVCeilingTest
+#check merminGHZQMIdealTest_consistent
+#check merminGHZLHVCeilingTest_consistent
 #check ghzState_ne_zero
 #check mermin_ghz_eigenvalue_unique
 #check mermin_quantum_value_matches_derived
 #check mermin_ceiling_matches_derived
 #check mermin_lhv_ceiling_matches_derived
+#check mermin_violation_ratio_exceeds_chsh
 
 -- The benchmark value 4 is now backed by a kernel-checked operator computation.
 assert_no_sorry ghzState_ne_zero
@@ -445,5 +576,7 @@ assert_no_sorry mermin_ghz_eigenvalue_unique
 assert_no_sorry mermin_quantum_value_matches_derived
 assert_no_sorry mermin_ceiling_matches_derived
 assert_no_sorry mermin_lhv_ceiling_matches_derived
+assert_no_sorry mermin_pan_nine_sigma_derived
+assert_no_sorry mermin_violation_ratio_exceeds_chsh
 
 end PhysProof
