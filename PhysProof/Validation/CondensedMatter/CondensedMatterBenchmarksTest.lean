@@ -46,7 +46,7 @@ breaks: The number-line image captures the bookkeeping faithfully -- a value sit
   theory_bound: "[483597.8483, 483597.8485]"
   theory_bound_name: "2019 SI: K_J ≡ 2e/h = 483597.8484 GHz/V exactly"
   pass: true
-  reference: "CODATA 2022; BIPM SI Brochure (9th ed., 2019)"
+  reference: "CODATA 2018 (RMP 93, 025010); BIPM SI Brochure (9th ed., 2019)"
   doi: "10.1103/RevModPhys.93.025010"
   year: 2019
   lab: "PhysProof (SI defined constant)"
@@ -59,7 +59,7 @@ breaks: The number-line image captures the bookkeeping faithfully -- a value sit
   theory_bound: "[25812.8074, 25812.8075]"
   theory_bound_name: "2019 SI: R_K ≡ h/e² = 25812.80745 Ω exactly"
   pass: true
-  reference: "CODATA 2022; BIPM SI Brochure (9th ed., 2019)"
+  reference: "CODATA 2018 (RMP 93, 025010); BIPM SI Brochure (9th ed., 2019)"
   doi: "10.1103/RevModPhys.93.025010"
   year: 2019
   lab: "PhysProof (SI defined constant)"
@@ -162,8 +162,8 @@ the BCS mean-field treatment breaks down for cuprates and the ratio grows.
 - Kittel, C. (2005). *Introduction to Solid State Physics*, 8th ed., Ch. 10.
 - BIPM (2019). *SI Brochure* (9th ed.). Paris: Bureau International des
   Poids et Mesures.
-- CODATA 2022 recommended values; Tiesinga et al. (2021), *Rev. Mod.
-  Phys.* **93**, 025010.
+- CODATA 2018: Tiesinga et al. (2021), *Rev. Mod. Phys.* **93**, 025010
+  (K_J, R_K values unchanged in CODATA 2022, arXiv:2409.03787).
 -/
 
 /- NARRATIVE
@@ -226,10 +226,16 @@ namespace PhysProof
 /-- Josephson constant `K_J = 2e/h` from the 2019 SI redefinition of base
     units. Since `e` and `h` are now defined (exact) numerical values,
     `K_J` is exact by definition: `K_J = 483 597.848 4 GHz/V`.
-    Reference: CODATA 2022; BIPM SI Brochure (9th ed., 2019). -/
+    Reference: CODATA 2018 (Tiesinga et al., RMP 93, 025010 (2021); values
+    identical in CODATA 2022, arXiv:2409.03787); BIPM SI Brochure
+    (9th ed., 2019). The edition label carries no numeric content: `e` and
+    `h` are 2019-SI defined constants, so this value is identical in the
+    CODATA 2018 and 2022 adjustments (provenance hygiene, m87 class); the
+    in-file floor theorems pin the literal against the SI-exact rational
+    independently of any CODATA edition. -/
 def josephson_constant_KJ_2019 : Measurement where
   experimentName := "Josephson constant K_J (2019 SI definition)"
-  source := "CODATA 2022; BIPM SI Brochure (9th ed., 2019)"
+  source := "CODATA 2018 (Tiesinga et al., RMP 93, 025010); BIPM SI Brochure (9th ed., 2019)"
   doi := "10.1103/RevModPhys.93.025010"
   year := 2019
   value := 4835978484 / 10000 -- 483597.8484 GHz/V (exact by definition)
@@ -241,10 +247,16 @@ def josephson_constant_KJ_2019 : Measurement where
 
 /-- von Klitzing constant `R_K = h/e²` from the 2019 SI redefinition.
     Since `e` and `h` are exact, `R_K` is exact: `R_K = 25 812.807 45 Ω`.
-    Reference: CODATA 2022; BIPM SI Brochure (9th ed., 2019). -/
+    Reference: CODATA 2018 (Tiesinga et al., RMP 93, 025010 (2021); values
+    identical in CODATA 2022, arXiv:2409.03787); BIPM SI Brochure
+    (9th ed., 2019). The edition label carries no numeric content: `e` and
+    `h` are 2019-SI defined constants, so this value is identical in the
+    CODATA 2018 and 2022 adjustments (provenance hygiene, m87 class); the
+    in-file floor theorems pin the literal against the SI-exact rational
+    independently of any CODATA edition. -/
 def von_klitzing_constant_RK_2019 : Measurement where
   experimentName := "von Klitzing constant R_K (2019 SI definition)"
-  source := "CODATA 2022; BIPM SI Brochure (9th ed., 2019)"
+  source := "CODATA 2018 (Tiesinga et al., RMP 93, 025010); BIPM SI Brochure (9th ed., 2019)"
   doi := "10.1103/RevModPhys.93.025010"
   year := 2019
   value := 2581280745 / 100000 -- 25812.80745 Ω (exact by definition)

@@ -501,4 +501,77 @@ theorem sdc_quantum_max_matches_derived :
 assert_no_sorry log2_four_eq_two
 assert_no_sorry sdc_quantum_max_matches_derived
 
+/-! ## Cross-reference: the linear-optics bound literal is log₂ 3, kernel-bracketed
+
+`sdc_linear_optics_classical_bound.value = 1.585` was a free literal for
+`log₂ 3 ≈ 1.58496`. The bracket pins `log₂ 3` inside the committed band
+`[1.584, 1.586]` from two pure integer power sandwiches — `2¹⁹⁸ < 3¹²⁵`
+(lower edge: `198/125 = 1.584` exactly) and `3⁴¹ < 2⁶⁵` (upper edge:
+`65/41 ≈ 1.58537 < 1.586`, a continued-fraction convergent of `log₂ 3`) —
+no transcendental decimal estimates (sibling idiom:
+`shannon_hartley_log_bracket`, `InformationTheoryBenchmarksTest.lean`;
+`norm_num`'s power-literal size cap rules out the single-sandwich
+`2¹⁵⁸⁴ < 3¹⁰⁰⁰ < 2¹⁵⁸⁶` form, so the two edges use separate exponent pairs). -/
+
+/-- `1.584 < log₂ 3 < 1.586`, from `2¹⁹⁸ < 3¹²⁵` (lower: taking `log₂` gives
+    `198 < 125·log₂ 3`, and `198/125 = 1.584` exactly) and `3⁴¹ < 2⁶⁵`
+    (upper: `41·log₂ 3 < 65`, and `65/41 ≈ 1.58537 < 1.586` by exact rational
+    arithmetic). Both sandwiches are exact integer comparisons
+    (`3¹²⁵/2¹⁹⁸ ≈ 1.087`, `2⁶⁵/3⁴¹ ≈ 1.0115` — strict with room, and
+    exactness is binary: the kernel checks the full integers). -/
+theorem sdc_log2_three_bracket :
+    (1584 / 1000 : ℝ) < Real.logb 2 3 ∧ Real.logb 2 3 < 1586 / 1000 := by
+  have hpow3_125 : Real.logb 2 ((3 : ℝ) ^ (125 : ℕ)) = 125 * Real.logb 2 3 := by
+    rw [Real.logb_pow]; norm_num
+  have hpow3_41 : Real.logb 2 ((3 : ℝ) ^ (41 : ℕ)) = 41 * Real.logb 2 3 := by
+    rw [Real.logb_pow]; norm_num
+  have hlo : Real.logb 2 ((2 : ℝ) ^ (198 : ℕ)) = 198 := by
+    rw [Real.logb_pow, Real.logb_self_eq_one (by norm_num)]; norm_num
+  have hhi : Real.logb 2 ((2 : ℝ) ^ (65 : ℕ)) = 65 := by
+    rw [Real.logb_pow, Real.logb_self_eq_one (by norm_num)]; norm_num
+  constructor
+  · have h : Real.logb 2 ((2 : ℝ) ^ (198 : ℕ)) < Real.logb 2 ((3 : ℝ) ^ (125 : ℕ)) :=
+      Real.logb_lt_logb (by norm_num) (by positivity) (by norm_num)
+    rw [hlo, hpow3_125] at h; linarith
+  · have h : Real.logb 2 ((3 : ℝ) ^ (41 : ℕ)) < Real.logb 2 ((2 : ℝ) ^ (65 : ℕ)) :=
+      Real.logb_lt_logb (by norm_num) (by positivity) (by norm_num)
+    rw [hhi, hpow3_41] at h; linarith
+
+/-- **Cross-reference: the linear-optics bound literal is pinned to log₂ 3.**
+    Containment grade (per the pass-28 `shannon_ratio_matches_derived`
+    precedent), NOT pinpoint equality: `log₂ 3` is irrational; the stored
+    `1.585` is its 3-digit rounding, and
+    `|1.585 − log₂ 3| ≈ 3.7×10⁻⁵ ≤ σ = 0.001`.
+
+    **HONEST SCOPE:** what is DERIVED in-house is the logarithm bracket
+    (`sdc_log2_three_bracket`, integer power sandwich). The argument `3` —
+    linear-optics BSM distinguishes at most 3 of 4 Bell states — remains a
+    CITATION (Lütkenhaus–Calsamiglia–Suominen 1999 no-go), unlike the
+    quantum-max companion `sdc_quantum_max_matches_derived` whose `4` is
+    operator-derived from `bell_basis_pairwise_orthogonal`.
+
+    **FLIP TEST:** a coordinated value+band drift (e.g. 1.585→1.59 with band
+    [1.589, 1.591]) passes `sdcLinearOpticsBoundTest_consistent` but breaks
+    this; so do uncertainty deflation below 3.8×10⁻⁵ and any band-edge edit.
+    Widening the band is ratchet-illegal. -/
+theorem sdc_linear_optics_bound_matches_derived :
+    |(sdc_linear_optics_classical_bound.value : ℝ) - Real.logb 2 3| ≤
+      (sdc_linear_optics_classical_bound.uncertainty : ℝ) ∧
+    Real.logb 2 3 ∈
+      TestablePrediction.theoreticalBound (alpha := SDCLinearOpticsBoundTest) := by
+  obtain ⟨h1, h2⟩ := sdc_log2_three_bracket
+  constructor
+  · have hunc : (sdc_linear_optics_classical_bound.uncertainty : ℝ) = 1 / 1000 := by
+      simp [sdc_linear_optics_classical_bound]
+    rw [abs_sub_le_iff, sdc_linear_optics_classical_bound_value, hunc]
+    constructor <;> linarith
+  · change Real.logb 2 3 ∈ Set.Icc (1584/1000 : ℝ) (1586/1000)
+    exact ⟨le_of_lt h1, le_of_lt h2⟩
+
+#check sdc_log2_three_bracket
+#check sdc_linear_optics_bound_matches_derived
+
+assert_no_sorry sdc_log2_three_bracket
+assert_no_sorry sdc_linear_optics_bound_matches_derived
+
 end PhysProof

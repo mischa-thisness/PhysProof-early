@@ -206,6 +206,35 @@ theorem teleportationTest_consistent :
   · simp [teleportation_fidelity]; norm_num
   · simp [teleportation_fidelity]; norm_num
 
+/-- Phantom type for the Sycamore XEB test (s724 pass 28, missing-instance). -/
+inductive SycamoreXebTest : Type
+
+/-- Sycamore random-circuit XEB fidelity as a testable prediction. The band
+    `(0, 1)` is the file's committed YAML `theory_bound` — a LOOSE sanity band
+    whose load-bearing corner is the OPEN lower bound: `F_XEB > 0` at 1σ is
+    the operational quantum-advantage signature (an ideal uniform sampler
+    gives `F_XEB = 0`; a perfect quantum processor gives 1). `sycamore_xeb`
+    was the only `@experiment` node in this file's YAML with `pass: true` and
+    no kernel witness. Value `0.002 ± 0.0001` is ASSERTED here as the file's
+    committed rounding of Arute et al. (2019), Nature 574, 505 —
+    the paper's extrapolated full-circuit value is `(2.24 ± 0.21)×10⁻³`;
+    containment in `(0,1)` is robust to that honest re-determination
+    (`[0.00203, 0.00245] ⊂ (0,1)`). Flip test: an uncertainty inflation to
+    `≥ 0.002` would push the 1σ lower edge to `≤ 0` and breach the open
+    lower corner. -/
+noncomputable instance : TestablePrediction SycamoreXebTest where
+  theoreticalBound := Set.Ioo 0 1
+  measurement := sycamore_xeb
+
+/-- The Sycamore XEB test is consistent: `[0.0019, 0.0021] ⊆ (0, 1)`,
+    strict at both corners. -/
+theorem sycamoreXebTest_consistent :
+    TestablePrediction.isConsistent (alpha := SycamoreXebTest) := by
+  change sycamore_xeb.consistentWith (Set.Ioo 0 1)
+  intro x hx
+  simp [Measurement.interval, sycamore_xeb, Set.mem_Ioo, Set.mem_Icc] at *
+  exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
 #check teleportation_fidelity
 #check entanglement_distance
 #check sycamore_xeb
@@ -213,6 +242,8 @@ theorem teleportationTest_consistent :
 #check fidelity_below_one
 #check TeleportationTest
 #check teleportationTest_consistent
+#check SycamoreXebTest
+#check sycamoreXebTest_consistent
 
 /-! ## Long-chain reasoning: teleportation fidelity strictly above classical, below ideal -/
 

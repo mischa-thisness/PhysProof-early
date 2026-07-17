@@ -376,6 +376,28 @@ theorem heisenbergScalingTest_consistent :
   rw [Measurement.consistentWith_Icc_iff]
   refine ⟨?_, ?_⟩ <;> simp [heisenberg_phase_scaling] <;> norm_num
 
+/-- **Classical shot-noise scaling excluded (Higgins 2007).** The measured
+    scaling exponent `η = 0.85 ± 0.04` lies strictly above the classical
+    shot-noise value `η = 1/2` at its 1σ lower edge: `0.85 − 0.04 = 0.81 > 0.5`,
+    margin `0.31` (central value 8.75σ from the classical point). The prose
+    claim "well into the quantum-enhanced regime above the 1/√N shot-noise
+    scaling" (NARRATIVE) is here kernel-checked;
+    `heisenbergScalingTest_consistent` alone only places the 1σ interval
+    inside `[1/2, 1]`, a band that CONTAINS the classical point.
+
+    Honest scope: excludes `η = 1/2` at the committed 1σ literals (value and
+    uncertainty ASSERTED from Higgins et al., Nature 450, 393 (2007), not
+    derived); does NOT derive the Heisenberg limit, the GLM bound, or the
+    `1/N^η` model itself. Flip test: an uncertainty inflation to `≥ 0.35` or a
+    value revision below `0.54` breaks this theorem while the `[1/2, 1]`
+    consistency band can still hold — the strictness is load-bearing.
+    Mirrors `nagata_strictly_above_sql` (HeisenbergMetrologyTest.lean). -/
+theorem heisenberg_classical_scaling_excluded :
+    (1 / 2 : ℝ) < (heisenberg_phase_scaling.value : ℝ) -
+                  heisenberg_phase_scaling.uncertainty := by
+  simp [heisenberg_phase_scaling]
+  norm_num
+
 theorem magicStateFidelityTest_consistent :
     TestablePrediction.isConsistent (alpha := MagicStateFidelityTest) := by
   change magic_state_input_fidelity.consistentWith (Set.Icc (8585 / 10000) 1)
@@ -451,6 +473,7 @@ theorem grover_3qubit_iterations_matches_derived :
 #check MagicStateFidelityTest
 #check groverThreeQubitTest_consistent
 #check heisenbergScalingTest_consistent
+#check heisenberg_classical_scaling_excluded
 #check magicStateFidelityTest_consistent
 #check grover_sub_optimal_iterations_falsified
 #check grover_3qubit_iterations_matches_derived

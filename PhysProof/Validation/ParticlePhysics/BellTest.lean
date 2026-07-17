@@ -378,6 +378,69 @@ theorem hensenBellTest_consistent :
 #check @TestablePrediction.isConsistent (alpha := HensenBellTest)
 #check hensenBellTest_consistent
 
+/-- Phantom type identifying the Aspect 1982 CHSH-violation experiment. -/
+inductive AspectBellTest : Type
+
+/-- The Aspect 1982 CHSH violation as a testable prediction: the measurement
+    S = 2.70 ± 0.015 (cited literal, PRL 49, 1804) is compared against the QM
+    Tsirelson bound [0, 2√2] — the same in-repo-derived endpoint
+    (`chsh_tsirelson_matches_derived`) the Hensen instance uses. The wrapper
+    adds no new inequality; it lifts the kernel-proved
+    `aspect_consistent_with_qm` to the typeclass level, enabling the generic
+    `TestablePrediction.falsify`. Flip test: any literal drift pushing
+    (value + uncertainty)² above 8 breaks the underlying proof and this
+    wrapper with it. -/
+noncomputable instance : TestablePrediction AspectBellTest where
+  theoreticalBound := Set.Icc 0 (2 * Real.sqrt 2)
+  measurement := aspect1982
+
+/-- The Aspect 1982 prediction is consistent with quantum mechanics. -/
+theorem aspectBellTest_consistent :
+    TestablePrediction.isConsistent (alpha := AspectBellTest) :=
+  aspect_consistent_with_qm
+
+/-- Phantom type identifying the Giustina 2015 loophole-free Bell test
+    (Vienna, photonic). -/
+inductive GiustinaBellTest : Type
+
+/-- Giustina 2015 (S = 2.36 ± 0.10, PRL 115, 250401) vs the Tsirelson bound
+    [0, 2√2]. Same honesty scope as the Aspect instance docstring: a pure
+    typeclass lift of `giustina_consistent_with_qm`, no new inequality. -/
+noncomputable instance : TestablePrediction GiustinaBellTest where
+  theoreticalBound := Set.Icc 0 (2 * Real.sqrt 2)
+  measurement := giustina2015
+
+/-- The Giustina 2015 prediction is consistent with quantum mechanics. -/
+theorem giustinaBellTest_consistent :
+    TestablePrediction.isConsistent (alpha := GiustinaBellTest) :=
+  giustina_consistent_with_qm
+
+/-- Phantom type identifying the Shalm 2015 loophole-free Bell test
+    (NIST, photonic). -/
+inductive ShalmBellTest : Type
+
+/-- Shalm 2015 (S = 2.37 ± 0.09, PRL 115, 250402) vs the Tsirelson bound
+    [0, 2√2]. Same honesty scope as the Aspect instance docstring: a pure
+    typeclass lift of `shalm_consistent_with_qm`, no new inequality. -/
+noncomputable instance : TestablePrediction ShalmBellTest where
+  theoreticalBound := Set.Icc 0 (2 * Real.sqrt 2)
+  measurement := shalm2015
+
+/-- The Shalm 2015 prediction is consistent with quantum mechanics. -/
+theorem shalmBellTest_consistent :
+    TestablePrediction.isConsistent (alpha := ShalmBellTest) :=
+  shalm_consistent_with_qm
+
+#check AspectBellTest
+#check GiustinaBellTest
+#check ShalmBellTest
+#check aspectBellTest_consistent
+#check giustinaBellTest_consistent
+#check shalmBellTest_consistent
+assert_no_sorry aspectBellTest_consistent
+assert_no_sorry giustinaBellTest_consistent
+assert_no_sorry shalmBellTest_consistent
+
 /-! ## Long-chain reasoning: threading the measurement through `chsh_inequality` -/
 
 /-- **Long-chain reasoning theorem** linking the Hensen 2015 loophole-free
