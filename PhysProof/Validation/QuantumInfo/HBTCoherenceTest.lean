@@ -23,7 +23,7 @@ contagion: 0
 /- PLAIN
 Imagine standing at a doorway counting how often two photons arrive in the very same instant, divided by what pure chance would give. This file pins down three reference numbers for that ratio — called **g²(0)** — and proves they line up in order along a single scale: ordinary lamp light arrives in clumps (2, twice as likely as chance), laser light arrives at the plain random rate (1, the classical floor), and a single-photon diamond emitter almost never sends two at once (0.07, well below 1), like a turnstile that physically can't let two people through together. It also proves that a negative count is flat-out impossible.
 confidence: 74
-breaks: The turnstile/clump image captures bunching vs antibunching, but the file only encodes and orders the published g²(0) literals and proves the below-1 crossing; it never derives them from the photon-number operators, and 'plain random rate' hides the Poisson/Cauchy-Schwarz structure that makes 1 the classical floor.
+breaks: The turnstile/clump image captures bunching vs antibunching, and since pass 28 the three ideal values 2 / 1 / 0 ARE derived in-file from single-mode photon-number distributions (Bose-Einstein, Poisson, Fock |1⟩) via the factorial-moment functional g2ofDist; what stays cited rather than derived is the Beveratos 0.07±0.02 measurement, the 0.3 band tolerance, and the operator-algebra (a†a) route itself — the derivations use number distributions, not field operators, and multimode/finite-coherence-time corrections are out of scope.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="8" y1="60" x2="72" y2="60" stroke="var(--text2)"/>
   <line x1="40" y1="22" x2="40" y2="60" stroke="var(--amber)"/>
@@ -195,6 +195,9 @@ PAPER: Beveratos, Kühn, Brouri, Gacoin, Poizat, Grangier, "Room temperature sta
 -/
 
 import PhysProof.Validation.TestablePrediction
+import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.Data.Nat.Choose.Cast
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -389,6 +392,221 @@ theorem classical_quantum_g2_zero_boundary :
     exact ⟨le_refl _, le_refl _⟩
   · simp only [Set.mem_Ici, hbt_thermal_g2_zero]
     norm_num
+
+/-! ## Derivations: g²(0) from photon-number statistics (pass 28)
+
+Until pass 28 the three ideal values `2 / 1 / 0` were asserted `Measurement`
+literals (the PLAIN block said so explicitly). This section derives all
+three from one shared functional over photon-number distributions:
+
+    g²(0) = ⟨n(n−1)⟩ / ⟨n⟩²   (`g2ofDist`, the factorial-moment form)
+
+**DEFINED in-file:** the three distributions as explicit `p : ℕ → ℝ` —
+single-mode Bose-Einstein/geometric `(1−x)·xⁿ`, Poisson `e^{−λ}·λⁿ/n!`,
+and the Fock `|1⟩` point mass — and the functional `g2ofDist` itself.
+**CITED (Glauber 1963):** that these distributions are the photon-number
+statistics of single-mode chaotic light, an ideal laser (coherent state),
+and a perfect single-photon emitter, and that the normal-ordered `g²(0)`
+reduces to the factorial-moment form on them. **DERIVED (kernel-checked
+below):** the tsum evaluations giving `2` for every `x ∈ (0,1)`, `1` for
+every `λ > 0`, and `0` for Fock `|1⟩` — plus the three locks tying these
+to the committed literals/band. **NOT derived:** the Beveratos
+`0.07 ± 0.02` measurement and the `0.3` band tolerance (engineering
+tolerance, CITED); multimode / finite-coherence-time corrections are out
+of scope (the thermal case is the single-mode chaotic-light result). -/
+
+/-- **The factorial-moment coherence functional.** For a photon-number
+    distribution `p : ℕ → ℝ`, `g2ofDist p = ⟨n(n−1)⟩ / ⟨n⟩²` — the
+    zero-delay second-order coherence `g²(0)` of a single-mode field whose
+    photon-number statistics are `p` (Glauber 1963 normal-ordered form on
+    diagonal states). Cast note: the factor `(n : ℝ) − 1` is real
+    subtraction — never `↑(n − 1)`, whose ℕ subtraction truncates at
+    `n = 0`. -/
+noncomputable def g2ofDist (p : ℕ → ℝ) : ℝ :=
+  (∑' n : ℕ, (n : ℝ) * ((n : ℝ) - 1) * p n) / (∑' n : ℕ, (n : ℝ) * p n) ^ 2
+
+/-- **Thermal / chaotic light: `g²(0) = 2`, DERIVED** for EVERY mean-photon
+    parameter `x ∈ (0,1)` of the single-mode Bose-Einstein (geometric)
+    distribution `p_n = (1−x)·xⁿ`. The two moments are kernel-summed
+    geometric series — `⟨n⟩ = x/(1−x)` and `⟨n(n−1)⟩ = 2x²/(1−x)²` — so the
+    ratio is exactly `2`: a parametric rational-function identity, not a
+    single-point check. Route: `tsum_coe_mul_geometric_of_norm_lt_one` for
+    the first moment; the `k = 2` `hasSum_choose_mul_geometric_of_norm_lt_one`
+    plus the two-step index shift `hasSum_nat_add_iff` (the summand
+    `n(n−1)xⁿ` vanishes at `n = 0, 1`) for the second. -/
+theorem g2_geometric_eq_two {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+    g2ofDist (fun n => (1 - x) * x ^ n) = 2 := by
+  have hnorm : ‖x‖ < 1 := by rw [Real.norm_eq_abs, abs_of_pos hx0]; exact hx1
+  have h1x : (0 : ℝ) < 1 - x := by linarith
+  have hx : x ≠ 0 := ne_of_gt hx0
+  have h1x' : (1 : ℝ) - x ≠ 0 := ne_of_gt h1x
+  -- Second factorial moment of the bare geometric weights, via the k = 2 shift.
+  have key : HasSum (fun n : ℕ => (n : ℝ) * ((n : ℝ) - 1) * x ^ n)
+      (2 * x ^ 2 * (1 / (1 - x) ^ (2 + 1))) := by
+    have hc := (hasSum_choose_mul_geometric_of_norm_lt_one 2 hnorm).mul_left (2 * x ^ 2)
+    have heq : (fun n : ℕ => 2 * x ^ 2 * ((((n + 2).choose 2 : ℕ) : ℝ) * x ^ n))
+        = fun n : ℕ => ((n + 2 : ℕ) : ℝ) * (((n + 2 : ℕ) : ℝ) - 1) * x ^ (n + 2) := by
+      funext n
+      rw [Nat.cast_choose_two]
+      push_cast
+      ring
+    rw [heq] at hc
+    have h2 := (hasSum_nat_add_iff
+      (f := fun m : ℕ => (m : ℝ) * ((m : ℝ) - 1) * x ^ m) 2).mp hc
+    have hr : (∑ i ∈ Finset.range 2, ((i : ℝ) * ((i : ℝ) - 1) * x ^ i)) = 0 := by
+      simp [Finset.sum_range_succ]
+    rwa [hr, add_zero] at h2
+  -- The two weighted tsums, with the (1 − x) prefactor pulled out.
+  have hm2 : ∑' n : ℕ, (n : ℝ) * ((n : ℝ) - 1) * ((1 - x) * x ^ n)
+      = (1 - x) * (2 * x ^ 2 * (1 / (1 - x) ^ (2 + 1))) := by
+    calc ∑' n : ℕ, (n : ℝ) * ((n : ℝ) - 1) * ((1 - x) * x ^ n)
+        = ∑' n : ℕ, (1 - x) * ((n : ℝ) * ((n : ℝ) - 1) * x ^ n) :=
+          tsum_congr fun n => by ring
+      _ = (1 - x) * ∑' n : ℕ, (n : ℝ) * ((n : ℝ) - 1) * x ^ n := tsum_mul_left
+      _ = (1 - x) * (2 * x ^ 2 * (1 / (1 - x) ^ (2 + 1))) := by rw [key.tsum_eq]
+  have hm1 : ∑' n : ℕ, (n : ℝ) * ((1 - x) * x ^ n) = (1 - x) * (x / (1 - x) ^ 2) := by
+    calc ∑' n : ℕ, (n : ℝ) * ((1 - x) * x ^ n)
+        = ∑' n : ℕ, (1 - x) * ((n : ℝ) * x ^ n) := tsum_congr fun n => by ring
+      _ = (1 - x) * ∑' n : ℕ, (n : ℝ) * x ^ n := tsum_mul_left
+      _ = (1 - x) * (x / (1 - x) ^ 2) := by
+          rw [tsum_coe_mul_geometric_of_norm_lt_one hnorm]
+  simp only [g2ofDist]
+  rw [hm2, hm1]
+  field_simp
+
+/-- **Coherent / laser light: `g²(0) = 1`, DERIVED** for EVERY mean photon
+    number `λ > 0` of the Poisson distribution `p_n = e^{−λ}·λⁿ/n!`. The
+    moments are kernel-summed exponential series — `⟨n⟩ = λ` and
+    `⟨n(n−1)⟩ = λ²` — so the ratio is exactly `1` for all `λ > 0`. Route:
+    `NormedSpace.expSeries_div_hasSum_exp` (+ `Real.exp_eq_exp_ℝ`) for the
+    series, with the `k = 1` and `k = 2` index shifts `hasSum_nat_add_iff`
+    (the summands vanish at the shifted-out indices) and the
+    `e^{−λ}·e^{λ} = 1` cancellation. -/
+theorem g2_poisson_eq_one {lam : ℝ} (hlam : 0 < lam) :
+    g2ofDist (fun n => Real.exp (-lam) * lam ^ n / (n.factorial : ℝ)) = 1 := by
+  have hexp : HasSum (fun n : ℕ => lam ^ n / (n.factorial : ℝ)) (Real.exp lam) := by
+    rw [Real.exp_eq_exp_ℝ]
+    exact NormedSpace.expSeries_div_hasSum_exp lam
+  have hcancel : Real.exp (-lam) * Real.exp lam = 1 := by
+    rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
+  -- First moment of the bare Poisson weights: λ·e^λ, via the k = 1 shift.
+  have h1 : HasSum (fun n : ℕ => (n : ℝ) * lam ^ n / (n.factorial : ℝ))
+      (lam * Real.exp lam) := by
+    have h := hexp.mul_left lam
+    have heq : (fun n : ℕ => lam * (lam ^ n / (n.factorial : ℝ)))
+        = fun n : ℕ => ((n + 1 : ℕ) : ℝ) * lam ^ (n + 1) / ((n + 1 : ℕ).factorial : ℝ) := by
+      funext n
+      rw [Nat.factorial_succ]
+      push_cast
+      rw [mul_div_mul_left _ _ (by positivity : ((n : ℝ) + 1) ≠ 0)]
+      ring
+    rw [heq] at h
+    have h2 := (hasSum_nat_add_iff
+      (f := fun m : ℕ => (m : ℝ) * lam ^ m / (m.factorial : ℝ)) 1).mp h
+    have hr : (∑ i ∈ Finset.range 1, ((i : ℝ) * lam ^ i / (i.factorial : ℝ))) = 0 := by
+      simp
+    rwa [hr, add_zero] at h2
+  -- Second factorial moment of the bare Poisson weights: λ²·e^λ, k = 2 shift.
+  have h2m : HasSum (fun n : ℕ => (n : ℝ) * ((n : ℝ) - 1) * lam ^ n / (n.factorial : ℝ))
+      (lam ^ 2 * Real.exp lam) := by
+    have h := hexp.mul_left (lam ^ 2)
+    have heq : (fun n : ℕ => lam ^ 2 * (lam ^ n / (n.factorial : ℝ)))
+        = fun n : ℕ => ((n + 2 : ℕ) : ℝ) * (((n + 2 : ℕ) : ℝ) - 1) * lam ^ (n + 2)
+            / ((n + 2 : ℕ).factorial : ℝ) := by
+      funext n
+      have hf : ((n.factorial : ℝ)) ≠ 0 := Nat.cast_ne_zero.mpr n.factorial_pos.ne'
+      have ha : ((n : ℝ) + 1) ≠ 0 := by positivity
+      have hb : ((n : ℝ) + 1 + 1) ≠ 0 := by positivity
+      rw [show (n + 2 : ℕ) = (n + 1) + 1 from by omega, Nat.factorial_succ,
+        Nat.factorial_succ]
+      push_cast
+      field_simp
+      ring
+    rw [heq] at h
+    have h2 := (hasSum_nat_add_iff
+      (f := fun m : ℕ => (m : ℝ) * ((m : ℝ) - 1) * lam ^ m / (m.factorial : ℝ)) 2).mp h
+    have hr : (∑ i ∈ Finset.range 2,
+        ((i : ℝ) * ((i : ℝ) - 1) * lam ^ i / (i.factorial : ℝ))) = 0 := by
+      simp [Finset.sum_range_succ]
+    rwa [hr, add_zero] at h2
+  -- Assemble: both weighted moments, with e^{−λ} pulled out and cancelled.
+  have hm1 : ∑' n : ℕ, (n : ℝ) * (Real.exp (-lam) * lam ^ n / (n.factorial : ℝ)) = lam := by
+    calc ∑' n : ℕ, (n : ℝ) * (Real.exp (-lam) * lam ^ n / (n.factorial : ℝ))
+        = ∑' n : ℕ, Real.exp (-lam) * ((n : ℝ) * lam ^ n / (n.factorial : ℝ)) :=
+          tsum_congr fun n => by ring
+      _ = Real.exp (-lam) * ∑' n : ℕ, (n : ℝ) * lam ^ n / (n.factorial : ℝ) := tsum_mul_left
+      _ = Real.exp (-lam) * (lam * Real.exp lam) := by rw [h1.tsum_eq]
+      _ = lam * (Real.exp (-lam) * Real.exp lam) := by ring
+      _ = lam := by rw [hcancel, mul_one]
+  have hm2 : ∑' n : ℕ, (n : ℝ) * ((n : ℝ) - 1) * (Real.exp (-lam) * lam ^ n / (n.factorial : ℝ))
+      = lam ^ 2 := by
+    calc ∑' n : ℕ, (n : ℝ) * ((n : ℝ) - 1) * (Real.exp (-lam) * lam ^ n / (n.factorial : ℝ))
+        = ∑' n : ℕ, Real.exp (-lam) * ((n : ℝ) * ((n : ℝ) - 1) * lam ^ n / (n.factorial : ℝ)) :=
+          tsum_congr fun n => by ring
+      _ = Real.exp (-lam) * ∑' n : ℕ, (n : ℝ) * ((n : ℝ) - 1) * lam ^ n / (n.factorial : ℝ) :=
+          tsum_mul_left
+      _ = Real.exp (-lam) * (lam ^ 2 * Real.exp lam) := by rw [h2m.tsum_eq]
+      _ = lam ^ 2 * (Real.exp (-lam) * Real.exp lam) := by ring
+      _ = lam ^ 2 := by rw [hcancel, mul_one]
+  simp only [g2ofDist]
+  rw [hm2, hm1]
+  exact div_self (pow_ne_zero 2 (ne_of_gt hlam))
+
+/-- **Ideal single-photon emitter: `g²(0) = 0`, DERIVED** for the Fock `|1⟩`
+    photon-number point mass `p_n = δ_{n,1}`: `⟨n(n−1)⟩ = 1·0 = 0` while
+    `⟨n⟩ = 1`, so `g²(0) = 0/1 = 0` — the ideal floor of the antibunching
+    band whose measured Beveratos value `0.07 ± 0.02` stays CITED, not
+    derived. Route: `tsum_eq_single` (both sums have one-point support). -/
+theorem g2_fock_one_eq_zero :
+    g2ofDist (fun n => if n = 1 then (1 : ℝ) else 0) = 0 := by
+  have hnum : (∑' n : ℕ, (n : ℝ) * ((n : ℝ) - 1) * (if n = 1 then (1 : ℝ) else 0)) = 0 := by
+    rw [tsum_eq_single 1 (fun b' hb' => by simp [hb'])]
+    norm_num
+  have hden : (∑' n : ℕ, (n : ℝ) * (if n = 1 then (1 : ℝ) else 0)) = 1 := by
+    rw [tsum_eq_single 1 (fun b' hb' => by simp [hb'])]
+    norm_num
+  simp only [g2ofDist]
+  rw [hnum, hden]
+  norm_num
+
+/-- **Lock: the derived thermal value equals the committed literal.** The
+    kernel-derived single-mode chaotic `g²(0) = 2` (any `x ∈ (0,1)`) equals
+    `hbt_thermal_g2_zero.value = 2`. Flip test: any drift of the committed
+    literal `2` (:221) or its `[2,2]` band no longer re-proves — the
+    derived side is pinned by kernel-checked tsum identities, not by the
+    literal. -/
+theorem hbt_thermal_g2_derived {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+    g2ofDist (fun n => (1 - x) * x ^ n) = (hbt_thermal_g2_zero.value : ℝ) := by
+  rw [g2_geometric_eq_two hx0 hx1, hbt_thermal_g2_zero_value]
+
+/-- **Lock: the derived coherent value equals the committed literal.** The
+    kernel-derived Poisson `g²(0) = 1` (any `λ > 0`) equals
+    `hbt_coherent_g2_zero.value = 1`. Flip test: as for the thermal lock —
+    a "harmless" widening of `[1,1]` or a digit slip in the literal breaks
+    the lock at build time. -/
+theorem hbt_coherent_g2_derived {lam : ℝ} (hlam : 0 < lam) :
+    g2ofDist (fun n => Real.exp (-lam) * lam ^ n / (n.factorial : ℝ))
+      = (hbt_coherent_g2_zero.value : ℝ) := by
+  rw [g2_poisson_eq_one hlam, hbt_coherent_g2_zero_value]
+
+/-- **Lock: the derived Fock-`|1⟩` value sits at the floor of the committed
+    antibunching band `[0, 0.3]`.** The ideal single-photon `g²(0) = 0` is
+    the band's lower endpoint; the width up to `0.3` is the CITED
+    engineering tolerance for real emitters (the Beveratos `0.07 ± 0.02`
+    measurement lives strictly inside it). Flip test: raising the band
+    floor above `0` breaks this membership. -/
+theorem fock_one_at_antibunching_band_floor :
+    g2ofDist (fun n => if n = 1 then (1 : ℝ) else 0) ∈ Set.Icc (0 : ℝ) (3 / 10) := by
+  rw [g2_fock_one_eq_zero]
+  exact ⟨le_refl 0, by norm_num⟩
+
+#check g2ofDist
+#check g2_geometric_eq_two
+#check g2_poisson_eq_one
+#check g2_fock_one_eq_zero
+#check hbt_thermal_g2_derived
+#check hbt_coherent_g2_derived
+#check fock_one_at_antibunching_band_floor
 
 #check hbt_thermal_g2_zero
 #check hbt_coherent_g2_zero

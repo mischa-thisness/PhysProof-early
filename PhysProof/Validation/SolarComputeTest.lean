@@ -150,6 +150,7 @@ numeric facts close by norm_num.
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate
+import PhysProof.Foundations.Awareness.Thermo
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -307,6 +308,33 @@ theorem sun_ceiling_locked_to_foundation :
       = InformationThermodynamics.sunLandauerRate_ops_per_s := by
   norm_num [sun_landauer_rate_measurement, InformationThermodynamics.sunLandauerRate_ops_per_s]
 
+/-- **Landauer reconstruction of the Sun ceiling (derivation, NOT an identity).**
+    The stored ceiling `69×10⁴⁴` ops/s, multiplied back through the Landauer
+    relation `E = k_B·T·ln2` at the IAU-2015 photospheric constants, reproduces
+    the solar luminosity `L☉` to better than 0.5 %: the product lies in
+    `[99·L☉/100, L☉]`. DERIVED: the reconstruction product from the four in-repo
+    constants (`kB_J_per_K`, `solarTeff_K`, `solarLuminosity_W`, `ln2_lb`/`ln2_ub`).
+    ASSERTED: the stored `69×10⁴⁴` literal itself. CITED: L☉, T_eff (IAU 2015
+    Res B3), k_B (CODATA-2018/SI-2019 exact), ln2 (Mathlib d10 brackets).
+    Not an exact identity — ln2 is irrational and the literal is rounded; the
+    bracket uses `ln2_lb` for the lower bound (smallest product) and `ln2_ub`
+    for the upper (largest product), the conservative direction. Flip test: a
+    ±2 % drift in the stored value leaves `[99·L☉/100, L☉]`, so this genuinely
+    locks the literal to the physical constants (~+0.4 % / −0.6 % tolerance),
+    unlike the 43 %-wide committed band, which catches no realistic drift. -/
+theorem sun_ceiling_reconstructs_luminosity :
+    (99 : ℚ) / 100 * InformationThermodynamics.solarLuminosity_W ≤
+      sun_landauer_rate_measurement.value * Awareness.kB_J_per_K
+        * InformationThermodynamics.solarTeff_K * Awareness.ln2_lb ∧
+    sun_landauer_rate_measurement.value * Awareness.kB_J_per_K
+        * InformationThermodynamics.solarTeff_K * Awareness.ln2_ub ≤
+      InformationThermodynamics.solarLuminosity_W := by
+  refine ⟨?_, ?_⟩ <;>
+    norm_num [sun_landauer_rate_measurement, Awareness.kB_J_per_K,
+      InformationThermodynamics.solarTeff_K,
+      InformationThermodynamics.solarLuminosity_W,
+      Awareness.ln2_lb, Awareness.ln2_ub]
+
 /-- **Drift-lock (s704 idiom).** The biosphere-rate Measurement value equals the
     Foundations def — the number the falsifier below is a condition on. -/
 theorem biosphere_rate_locked_to_foundation :
@@ -378,6 +406,7 @@ theorem solar_capacity_validation :
 #check biosphere_consistent_below_sun_ceiling
 #check biosphere_below_sun_compute_ceiling_falsified
 #check sun_ceiling_locked_to_foundation
+#check sun_ceiling_reconstructs_luminosity
 #check sun_margin_falsifiable_on_source
 #check current_biosphere_passes_falsifier
 #check solar_capacity_validation

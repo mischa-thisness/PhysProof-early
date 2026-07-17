@@ -730,4 +730,66 @@ theorem aluminum_coherence_free_electron_derivation_excluded :
 
 #check aluminum_coherence_free_electron_derivation_excluded
 
+/-! ## Pass 28: the predicted Bishop-Reppy areal-density jump -/
+
+/-- **Predicted Bishop-Reppy superfluid areal-density jump: σ_s(T_BKT⁻) ∈
+    `[3.945056×10⁻⁸, 4.294422×10⁻⁸]` kg/m² across the measured 1σ window.**
+
+    Composes the derived Nelson-Kosterlitz constant band
+    `[3.4912×10⁻⁸, 3.4914×10⁻⁸] kg·m⁻²·K⁻¹` (`nelson_kosterlitz_jump_constant_derived`)
+    with the Bishop-Reppy 1978 measurement `T_BKT = 1.18 ± 0.05 K`
+    (`bkt_universal_jump_temperature.interval = [1.13, 1.23] K`) to bound the
+    physically observed quantity `σ_s(T_BKT⁻) = 8π k_B (m/h)² · T_BKT`.
+    Endpoints are the exact rational products `34912·113/10¹⁴` and
+    `34914·123/10¹⁴` — zero padding; the band width is driven entirely by
+    the genuine ±4.2 % temperature measurement.
+
+    **Honest scope:** DERIVED — pure interval arithmetic composing two in-file
+    facts; the jump formula `σ_s(T⁻)/T = 8π k_B (m/h)²` is CITED
+    (Nelson & Kosterlitz, PRL 39, 1201 (1977)), and `T_BKT` is the CITED
+    measurement (Bishop & Reppy, PRL 40, 1727 (1978)). The pass-25
+    atom-vs-nucleus discrimination does NOT carry over: the ±4 % T window
+    swamps the 2.7×10⁻⁴ mass distinction, so this corollary is a magnitude
+    prediction, not a mass-provenance lock.
+
+    **Flip test:** any drift in the T_BKT literals (e.g. uncertainty
+    `0.05 → 0.1` gives upper corner `≈ 4.469×10⁻⁸ > 4.294422×10⁻⁸`) or in
+    the committed constant band breaks the endpoint equalities; a digit slip
+    in either exact product endpoint is caught by the `norm_num` equalities. -/
+theorem bkt_sigma_jump_prediction_corollary :
+    ∀ T ∈ bkt_universal_jump_temperature.interval,
+      (8 * Real.pi * (1380649 / 10 ^ 29 : ℝ)
+          * ((66464791 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2) * T
+        ∈ Set.Icc (3945056 / 10 ^ 14 : ℝ) (4294422 / 10 ^ 14) := by
+  intro T hT
+  have hC := nelson_kosterlitz_jump_constant_derived
+  rw [Set.mem_Icc] at hC
+  unfold Measurement.interval at hT
+  rw [Set.mem_Icc] at hT
+  have hTlo : (113 / 100 : ℝ) ≤ T := by
+    have h := hT.1
+    simp only [bkt_universal_jump_temperature] at h
+    push_cast at h
+    linarith
+  have hThi : T ≤ 123 / 100 := by
+    have h := hT.2
+    simp only [bkt_universal_jump_temperature] at h
+    push_cast at h
+    linarith
+  have hCnonneg : (0 : ℝ) ≤ 8 * Real.pi * (1380649 / 10 ^ 29 : ℝ)
+      * ((66464791 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2 :=
+    le_trans (by norm_num) hC.1
+  rw [Set.mem_Icc]
+  refine ⟨?_, ?_⟩
+  · calc (3945056 / 10 ^ 14 : ℝ)
+        = (34912 / 10 ^ 12) * (113 / 100) := by norm_num
+      _ ≤ _ := mul_le_mul hC.1 hTlo (by norm_num) hCnonneg
+  · calc (8 * Real.pi * (1380649 / 10 ^ 29 : ℝ)
+          * ((66464791 / 10 ^ 34) / (662607015 / 10 ^ 42)) ^ 2) * T
+        ≤ (34914 / 10 ^ 12) * (123 / 100) :=
+          mul_le_mul hC.2 hThi (by linarith) (by norm_num)
+      _ = 4294422 / 10 ^ 14 := by norm_num
+
+#check bkt_sigma_jump_prediction_corollary
+
 end PhysProof

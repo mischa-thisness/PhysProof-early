@@ -13,6 +13,7 @@ ref: LHAASO Collaboration, GRB 221009A observations (2023); Amelino-Camelia et a
 url: https://doi.org/10.1126/science.adg9328
 links:
   - LHAASO Collaboration 2023: A tera-electron-volt afterglow from a narrow jet in GRB 221009A (Science) | https://doi.org/10.1126/science.adg9328 | paper
+  - LHAASO Collaboration 2023: Very high-energy gamma-ray emission beyond 10 TeV from GRB 221009A (Sci. Adv., KM2A ~13 TeV maximum) | https://doi.org/10.1126/sciadv.adj2778 | paper
   - Amelino-Camelia et al. 1998: Tests of quantum gravity from observations of gamma-ray bursts | https://doi.org/10.1038/31647 | paper
 integrity: 100
 findings: 0
@@ -39,16 +40,16 @@ breaks: The drawn sliver-gap between the two waves can be misread as an observed
 -/
 /- @experiment
 - name: grb221009a_photon_energy
-  display_name: "GRB 221009A high-energy photon (LHAASO 2023)"
+  display_name: "GRB 221009A highest-energy afterglow photon (LHAASO KM2A 2023)"
   lean_def: grb221009a_photon_energy
-  value: 18
+  value: 13
   uncertainty: 2
   unit: "TeV"
   theory_bound: "[0.2, 300]"
   theory_bound_name: "LHAASO TeV-band afterglow photon energies for GRB 221009A"
   pass: true
-  reference: "LHAASO Collaboration, Science 380, 1390 (2023)"
-  doi: "10.1126/science.adg9328"
+  reference: "LHAASO Collaboration, Sci. Adv. 9, eadj2778 (2023)"
+  doi: "10.1126/sciadv.adj2778"
   year: 2023
   lab: "LHAASO"
 - name: grb221009a_photon_energy_high
@@ -159,7 +160,13 @@ PAPER: LHAASO Collaboration, "A tera-electron-volt afterglow from a narrow jet i
   url: https://doi.org/10.1126/science.adg9328
   doi: 10.1126/science.adg9328
   cited_by: 400
-  "LHAASO detection of the TeV afterglow of GRB 221009A (the BOAT), with photons up to ~13 TeV from a source at z = 0.151. The highest-energy, highest-redshift GRB photons available, giving among the strongest astrophysical Lorentz-invariance-violation constraints."
+  "LHAASO WCDA detection of the TeV afterglow of GRB 221009A (the BOAT) at z = 0.151: more than 64,000 photons above 0.2 TeV, with the afterglow spectrum measured to ~7 TeV. The highest-redshift bright TeV GRB available, giving among the strongest astrophysical Lorentz-invariance-violation constraints."
+
+PAPER: LHAASO Collaboration, "Very high-energy gamma-ray emission beyond 10 TeV from GRB 221009A", Science Advances 9, eadj2778 (2023)
+  url: https://doi.org/10.1126/sciadv.adj2778
+  doi: 10.1126/sciadv.adj2778
+  cited_by: 100
+  "LHAASO KM2A companion paper reporting the highest-energy GRB 221009A afterglow photons, with the refined calibrated maximum at ~13 TeV. Supersedes the preliminary ~18 TeV estimate of GCN Circular 32677 (Oct 2022). Source of the grb221009a_photon_energy value."
 
 PAPER: Amelino-Camelia, Ellis, Mavromatos, Nanopoulos & Sarkar, "Tests of quantum gravity from observations of gamma-ray bursts", Nature 393, 763 (1998)
   url: https://doi.org/10.1038/31647
@@ -225,14 +232,20 @@ theorem livDispersion_deviation_antitone (E E_QG1 E_QG2 : ℝ)
 
 /-! ## GRB 221009A Measurements -/
 
-/-- **GRB 221009A high-energy photon** (LHAASO 2023): a representative ~18 TeV
-    afterglow photon from the BOAT at redshift z = 0.151. -/
+/-- **GRB 221009A highest-energy afterglow photon** (LHAASO KM2A 2023): the
+    refined maximum photon energy ~13 TeV from the BOAT at redshift z = 0.151
+    (Sci. Adv. 9, eadj2778). The initial preliminary estimate of ~18 TeV
+    (GCN Circular 32677, Oct 2022) was superseded by this calibrated KM2A
+    analysis. The value is a cited literal (ASSERTED from the source), not
+    derived in-repo. Flip test: a future LHAASO energy-scale recalibration
+    moving the maximum, or a digit slip, breaks the source/value agreement;
+    the pinned DOI makes wrong-journal drift detectable. -/
 def grb221009a_photon_energy : Measurement where
-  experimentName := "GRB 221009A high-energy photon (LHAASO)"
-  source := "LHAASO Collaboration, Science 380, 1390 (2023)"
-  doi := "10.1126/science.adg9328"
+  experimentName := "GRB 221009A highest-energy afterglow photon (LHAASO KM2A)"
+  source := "LHAASO Collaboration, Sci. Adv. 9, eadj2778 (2023)"
+  doi := "10.1126/sciadv.adj2778"
   year := 2023
-  value := 18 -- TeV
+  value := 13 -- TeV (refined KM2A maximum; supersedes preliminary ~18 TeV of GCN 32677)
   uncertainty := 2
   uncertainty_nonneg := by norm_num
   dimension := Dimension.energy
@@ -295,6 +308,34 @@ theorem grb_photon_energies_positive :
   · norm_num [grb221009a_photon_energy]
   · norm_num [grb221009a_photon_energy_high]
 
+/-- **Exact LIV fractional deviation at the encoded GRB-bound point.** At the
+    encoded photon energy `E = 13 TeV = 13×10^3 GeV`
+    (`grb221009a_photon_energy.value`; node unit is TeV — the `10^3` TeV→GeV
+    factor is ASSERTED here, since `Measurement` records units only in prose)
+    and the encoded linear QG lower bound `E_QG = 12×10^18 GeV`
+    (`eqg_lower_bound_linear.value`; node unit is `10^18 GeV` — the `10^18`
+    factor likewise ASSERTED), the fractional speed deficit is exactly
+    `1 - v/c = E/E_QG = 13/(12×10^15) ≈ 1.083×10⁻¹⁵`.
+    DERIVED: the identity `1 - v/c = E/E_QG` (kernel-proved
+    `livDispersion_deviation`) and the exact rational arithmetic.
+    ASSERTED: the two unit-conversion powers of ten.
+    CITED: the photon energy to LHAASO KM2A (Sci. Adv. 9, eadj2778) and the
+    E_QG bound to the GRB 221009A linear-LIV constraint, via the two nodes.
+    This quantifies the photon-sector constraint (it does NOT touch the
+    gravity-sector companion theorem). NOTE (spec deviation, documented): the
+    pass-28 verifier computed the lock RHS as `15/10^16` at the then-encoded
+    preliminary `18 TeV`; the same pass corrected that literal to the refined
+    KM2A `13 TeV` (see `grb221009a_photon_energy`), so the lock lands at the
+    corrected node value — the statement form is unchanged. Flip test: any
+    drift in either node literal — e.g. an E_QG revision from a newer LIV
+    analysis, or a photon-energy recalibration — falsifies this equality and
+    fails the build. -/
+theorem liv_deviation_at_grb_bound_exact :
+    1 - livDispersion ((grb221009a_photon_energy.value : ℝ) * 10 ^ 3)
+        ((eqg_lower_bound_linear.value : ℝ) * 10 ^ 18) = 13 / (12 * 10 ^ 15) := by
+  rw [livDispersion_deviation]
+  norm_num [grb221009a_photon_energy, eqg_lower_bound_linear]
+
 /-! ## TestablePrediction: the E_QG lower bound -/
 
 /-- Phantom type for the E_QG lower-bound constraint. -/
@@ -327,19 +368,19 @@ the committed `theory_bound` literals — nothing here is derived. -/
 /-- Phantom type for the LHAASO GRB 221009A photon-energy check. -/
 inductive GRBPhotonEnergyTest : Type
 
-/-- The representative LHAASO afterglow photon (18 ± 2 TeV) lies in the LHAASO
-    TeV-band window `[0.2, 300]` TeV. Both edges are instrumental/observational
-    (lower: LHAASO detection threshold; upper: the contested ~300 TeV Carpet
-    event) — ASSERTED from the cited LHAASO 2023 report (Science 380, 1390),
-    not derived. Kernel backing for the `pass: true` on the
-    `grb221009a_photon_energy` @experiment node. Flip test: a value drift
-    below 2.2 TeV or above 298 TeV, or an uncertainty inflation past
-    15.8 TeV, breaks containment. -/
+/-- The LHAASO KM2A highest-energy afterglow photon (13 ± 2 TeV) lies in the
+    LHAASO TeV-band window `[0.2, 300]` TeV. Both edges are
+    instrumental/observational (lower: LHAASO detection threshold; upper: the
+    contested ~300 TeV Carpet event) — ASSERTED from the cited LHAASO KM2A
+    2023 report (Sci. Adv. 9, eadj2778), not derived. Kernel backing for the
+    `pass: true` on the `grb221009a_photon_energy` @experiment node.
+    Flip test: a value drift below 2.2 TeV or above 298 TeV, or an
+    uncertainty inflation past 12.8 TeV, breaks containment. -/
 noncomputable instance : TestablePrediction GRBPhotonEnergyTest where
   theoreticalBound := Set.Icc 0.2 300
   measurement := grb221009a_photon_energy
 
-/-- Consistency: `18 ± 2` gives `[16, 20] ⊆ [0.2, 300]`. -/
+/-- Consistency: `13 ± 2` gives `[11, 15] ⊆ [0.2, 300]`. -/
 theorem grbPhotonEnergyTest_consistent :
     TestablePrediction.isConsistent (alpha := GRBPhotonEnergyTest) := by
   change grb221009a_photon_energy.consistentWith (Set.Icc 0.2 300)
@@ -430,6 +471,7 @@ theorem liv_photon_sector_companion_to_gravity_sector :
 #check eqg_lower_bound_linear
 #check eqg_bound_at_planck_scale
 #check grb_photon_energies_positive
+#check liv_deviation_at_grb_bound_exact
 #check EQGLowerBoundTest
 #check eqgLowerBoundTest_consistent
 #check GRBPhotonEnergyTest
@@ -446,6 +488,7 @@ theorem liv_photon_sector_companion_to_gravity_sector :
 assert_no_sorry livDispersion_le_one
 assert_no_sorry livDispersion_deviation
 assert_no_sorry livDispersion_deviation_antitone
+assert_no_sorry liv_deviation_at_grb_bound_exact
 assert_no_sorry eqgLowerBoundTest_consistent
 assert_no_sorry grbPhotonEnergyTest_consistent
 assert_no_sorry grbPhotonEnergyHighTest_consistent

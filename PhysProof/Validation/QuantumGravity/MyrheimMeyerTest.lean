@@ -516,4 +516,97 @@ theorem mm_ratio_dim4_eq_closed_form : mm_ratio_dim4.value = mmRatio 4 := by
 #check mm_ratio_dim2_eq_closed_form
 #check mm_ratio_dim4_eq_closed_form
 
+/-! ## General strict antitonicity + ceiling (pass 28)
+
+    Until now the "f is strictly decreasing in d" claim was instance-checked
+    at d ∈ {2, 3, 4} here (and {5, 6, 7} in `MyrheimMeyerHighDimTest`), and
+    the falsifier `mm_ratio_falsifier` took its ceiling `f_d ≤ 1/2` as a
+    *hypothesis*. The three theorems below prove the strict step, the `1/4`
+    ceiling, and the closed-form falsifier for the whole family at once —
+    DERIVED from the committed closed form `mmRatio`, not asserted.
+
+    **Honest scope: `d ≥ 2` ONLY.** The published `f(1) = 1/2` (the prose
+    ceiling of `mm_ratio_falsifier`, stated for `d ≥ 1`) is NOT representable
+    by the ℕ-truncated closed form — `mmRatio 1 = 1!·0!/(4·0!) = 1/4 ≠ 1/2`
+    (ℕ subtraction truncates `1 - 2` and `2·1 - 2` to `0`). So these
+    theorems discharge the falsifier's `h_below_ceiling` hypothesis for
+    `d ≥ 2` with the *sharper* ceiling `1/4`, strictly narrower than the
+    falsifier's prose scope `d ≥ 1`; the existing conditional-form
+    `mm_ratio_falsifier` stays untouched. -/
+
+/-- **Strict antitone step of the Myrheim-Meyer estimator** (all `d ≥ 2`):
+    `f(d+1) < f(d)`. DERIVED from the committed closed form `mmRatio` — the
+    step ratio is `f(d+1)/f(d) = (d+1)(d-1)/(2d(2d-1))`, whose gap
+    `2d(2d-1) − (d+1)(d-1) = 3d² − 2d + 1` is positive for every `d`
+    (discriminant `4 − 12 < 0`), so each step strictly decreases. This
+    upgrades the pairwise instance checks (`mm_ratio_monotone_2_4` here,
+    `mm_hi_ratio_monotone_*` in `MyrheimMeyerHighDimTest`) to the whole
+    closed-form family. Flip test: any normalization slip in `mmRatio`
+    (e.g. `2*d−2 → 2*d−1`) or a silent convention switch to the
+    causal-fraction estimator (whose d=4 value is 1/20, not 1/60) changes
+    the step ratio and fails this proof at build time. -/
+theorem mmRatio_succ_lt (d : ℕ) (hd : 2 ≤ d) : mmRatio (d + 1) < mmRatio d := by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hd
+  rw [show 2 + m + 1 = m + 3 from by omega, show 2 + m = m + 2 from by omega]
+  simp only [mmRatio]
+  rw [show m + 3 - 2 = m + 1 from by omega,
+      show 2 * (m + 3) - 2 = 2 * m + 4 from by omega,
+      show m + 2 - 2 = m from by omega,
+      show 2 * (m + 2) - 2 = 2 * m + 2 from by omega]
+  have hd1 : (0 : ℚ) < 4 * ((2 * m + 4).factorial : ℚ) :=
+    mul_pos (by norm_num) (by exact_mod_cast (2 * m + 4).factorial_pos)
+  have hd2 : (0 : ℚ) < 4 * ((2 * m + 2).factorial : ℚ) :=
+    mul_pos (by norm_num) (by exact_mod_cast (2 * m + 2).factorial_pos)
+  rw [div_lt_div_iff₀ hd1 hd2]
+  -- Expand the shifted factorials down to the shared (m+2)!, m!, (2m+2)!.
+  have e1 : (m + 3).factorial = (m + 3) * (m + 2).factorial := Nat.factorial_succ (m + 2)
+  have e2 : (m + 1).factorial = (m + 1) * m.factorial := Nat.factorial_succ m
+  have e3 : (2 * m + 4).factorial = (2 * m + 4) * (2 * m + 3).factorial :=
+    Nat.factorial_succ (2 * m + 3)
+  have e4 : (2 * m + 3).factorial = (2 * m + 3) * (2 * m + 2).factorial :=
+    Nat.factorial_succ (2 * m + 2)
+  rw [e1, e2, e3, e4]
+  push_cast
+  have hf1 : (0 : ℚ) < ((m + 2).factorial : ℚ) := by exact_mod_cast (m + 2).factorial_pos
+  have hf2 : (0 : ℚ) < (m.factorial : ℚ) := by exact_mod_cast m.factorial_pos
+  have hf3 : (0 : ℚ) < ((2 * m + 2).factorial : ℚ) := by
+    exact_mod_cast (2 * m + 2).factorial_pos
+  have hm : (0 : ℚ) ≤ (m : ℚ) := Nat.cast_nonneg m
+  -- Reduces to (m+3)(m+1) < (2m+4)(2m+3) over the shared positive factor:
+  -- the gap is 3m² + 10m + 9 > 0.
+  nlinarith [mul_pos (mul_pos hf1 hf2) hf3,
+    mul_nonneg (mul_nonneg (mul_nonneg hf1.le hf2.le) hf3.le) hm,
+    mul_nonneg (mul_nonneg (mul_nonneg hf1.le hf2.le) hf3.le) (mul_nonneg hm hm)]
+
+/-- **Myrheim-Meyer ceiling for the whole closed-form family** (`d ≥ 2`):
+    `f(d) ≤ 1/4 = f(2)`. DERIVED by `Nat.le_induction` from the base
+    `mmRatio_two` and the strict step `mmRatio_succ_lt`. Note the ceiling is
+    the sharper `1/4` (the `d ≥ 2` maximum), not the prose `1/2` of
+    `f(1)` — see the section note on the honest `d ≥ 2` scope. Flip test:
+    any edit to the `mmRatio_two` literal `1/4` breaks the induction base. -/
+theorem mmRatio_le_quarter (d : ℕ) (hd : 2 ≤ d) : mmRatio d ≤ 1 / 4 := by
+  induction d, hd using Nat.le_induction with
+  | base => norm_num [mmRatio_two]
+  | succ n hn ih => exact le_of_lt (lt_of_lt_of_le (mmRatio_succ_lt n hn) ih)
+
+/-- **Closed-form Myrheim-Meyer falsifier** (`d ≥ 2`): any observed chain
+    ratio `f_obs > 1/2` is contradicted by `f_obs = f(d)` for EVERY `d ≥ 2`
+    in the closed-form family — no ceiling hypothesis required. This
+    discharges the `h_below_ceiling` hypothesis of the conditional-form
+    `mm_ratio_falsifier` genuinely for `d ≥ 2` (via the kernel-proved
+    `mmRatio_le_quarter`; indeed `1/4 ≤ 1/2`). The `d = 1` case of the
+    prose falsifier stays conditional — `f(1) = 1/2` is outside the
+    ℕ-truncated closed form. -/
+theorem mm_ratio_falsifier_closed_form (f_obs : ℝ) (h_above : f_obs > 1 / 2)
+    (d : ℕ) (hd : 2 ≤ d) (h_eq : f_obs = ((mmRatio d : ℚ) : ℝ)) : False := by
+  have h : ((mmRatio d : ℚ) : ℝ) ≤ 1 / 4 := by
+    rw [show (1 / 4 : ℝ) = ((1 / 4 : ℚ) : ℝ) by norm_num]
+    exact Rat.cast_le.mpr (mmRatio_le_quarter d hd)
+  rw [h_eq] at h_above
+  linarith
+
+#check mmRatio_succ_lt
+#check mmRatio_le_quarter
+#check mm_ratio_falsifier_closed_form
+
 end PhysProof
