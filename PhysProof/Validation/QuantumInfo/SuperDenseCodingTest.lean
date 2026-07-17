@@ -45,7 +45,7 @@ breaks: The rising scale and ticket halves dramatize the protocol, but the file 
   value: 1.63
   uncertainty: 0.02
   unit: "bits per transmitted qubit"
-  theory_bound: "[1.5, 2]"
+  theory_bound: "[1.585, 2]"
   theory_bound_name: "Beats linear-optics bound log2(3) ≈ 1.585; stays under quantum max 2"
   pass: true
   reference: "Barreiro, Wei & Kwiat, Nature Physics 4, 282 (2008); Bennett & Wiesner PRL 69, 2881 (1992)"
@@ -293,10 +293,21 @@ inductive Barreiro2008SDCTest : Type
 inductive SDCLinearOpticsBoundTest : Type
 inductive SDCQuantumMaxTest : Type
 
-/-- Barreiro 1.63 ± 0.02 ∈ [1.5, 2] (strictly-super-classical,
-    strictly-sub-quantum-max band). -/
+/-- Barreiro 1.63 ± 0.02 ∈ [1.585, 2]: lower edge = the linear-optics
+    classical bound log₂(3) truncated to 1585/1000 (Lütkenhaus 1999, cited
+    via `sdc_linear_optics_classical_bound`), upper edge = the
+    Bennett-Wiesner quantum max. Both edges are ASSERTED rational literals
+    at principled theoretical values; the band is CLOSED, so band-membership
+    alone is not strict — strictness of the measurement is separately
+    kernel-proved: the 1σ interval [1.61, 1.65] is strictly interior
+    (`barreiro_long_chain_strict_between_bounds`). Tightened from [1.5, 2]
+    (whose lower edge sat 0.085 BELOW the classical bound, making the
+    "super-classical" label false); ratchet: bands may not widen. Flip
+    test: a Barreiro re-measurement drifting to ≤ 1.605 central (interval
+    lower edge < 1.585) now fails containment — under the old band it would
+    have passed silently. -/
 noncomputable instance : TestablePrediction Barreiro2008SDCTest where
-  theoreticalBound := Set.Icc (15/10) 2
+  theoreticalBound := Set.Icc (1585/1000) 2
   measurement := barreiro_2008_sdc_capacity
 
 /-- Linear-optics bound 1.585 ± 0.001 ∈ [1.584, 1.586] (tight log₂(3)
@@ -314,7 +325,7 @@ noncomputable instance : TestablePrediction SDCQuantumMaxTest where
 
 theorem barreiro2008SDCTest_consistent :
     TestablePrediction.isConsistent (alpha := Barreiro2008SDCTest) := by
-  change barreiro_2008_sdc_capacity.consistentWith (Set.Icc (15/10) 2)
+  change barreiro_2008_sdc_capacity.consistentWith (Set.Icc (1585/1000) 2)
   rw [Measurement.consistentWith_Icc_iff]
   refine ⟨?_, ?_⟩ <;> simp [barreiro_2008_sdc_capacity] <;> norm_num
 

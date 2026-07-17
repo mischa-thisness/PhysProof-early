@@ -192,6 +192,8 @@ PAPER: Ashtekar, Baez, Corichi, Krasnov, "Quantum Geometry and Black Hole Entrop
 -/
 
 import PhysProof.Validation.TestablePrediction
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Real.Pi.Bounds
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -299,6 +301,50 @@ theorem immirzi_dreyer_meissner_disjoint :
   rintro γ ⟨_, hDreyer_hi⟩ ⟨hMeiss_lo, _⟩
   linarith
 
+/-! ## ABCK 1998 closed form: kernel band locks (pass 28) -/
+
+/-- **Kernel lock: the ABCK 1998 closed form lies inside the Dreyer band.**
+    `ln 2/(π√3) ∈ [0.12, 0.13]` — the docstring's load-bearing arithmetic claim
+    ("this value lies inside the Dreyer band … publishing it would overlap Dreyer
+    and collapse the disjoint-bands falsifier", s268) becomes a kernel fact.
+    DERIVED from `Real.log_two_gt_d9`/`log_two_lt_d9` (ln 2 ∈ (0.6931471803, 0.6931471808)),
+    `Real.pi_gt_d6`/`pi_lt_d6`, and kernel √3 brackets (1.732² = 2.999824 < 3 < 3.00017041 = 1.7321²),
+    giving π√3 ∈ (5.44, 5.4416) and hence the quotient ∈ (0.12737, 0.12742) ⊂ [0.12, 0.13].
+    True value ≈ 0.1273840231 (10-digit; NOT 0.127383 — a pass-28 recon draft misplaced these digits).
+    CITED: Ashtekar-Baez-Corichi-Krasnov, PRL 80, 904 (1998), j = ½ counting, superseded by
+    Meissner 2004 / Domagala-Lewandowski 2004. ASSERTED: nothing — no Measurement is introduced,
+    deliberately (s268). Flip test: re-keying the closed form to ln 3/(π√3) ≈ 0.2019, ln 2/(π√2) ≈ 0.156,
+    or Meissner's 0.23753 breaks containment — the exact conflation this file family exhibited
+    until s711 (see SpinNetworkTest's abck_* locks). -/
+theorem abck_gamma_in_dreyer_band :
+    Real.log 2 / (Real.pi * Real.sqrt 3) ∈ Set.Icc (12 / 100 : ℝ) (13 / 100) := by
+  have hlog_lo := Real.log_two_gt_d9
+  have hlog_hi := Real.log_two_lt_d9
+  have hsqrt3_lo : (1.732 : ℝ) < Real.sqrt 3 := by
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3]
+  have hsqrt3_hi : Real.sqrt 3 < 1.7321 := by
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3]
+  have hden_lo : (5.44 : ℝ) < Real.pi * Real.sqrt 3 := by nlinarith [Real.pi_gt_d6]
+  have hden_hi : Real.pi * Real.sqrt 3 < 5.4416 := by nlinarith [Real.pi_lt_d6]
+  constructor
+  · rw [le_div_iff₀ (by positivity)]; nlinarith
+  · rw [div_le_iff₀ (by positivity)]; nlinarith
+
+/-- **Corollary: the ABCK closed form is NOT in this file's Meissner band `[0.235, 0.24]`** —
+    subsumed by `abck_gamma_in_dreyer_band` (≤ 0.13 < 0.235) plus this file's
+    `immirzi_dreyer_meissner_disjoint`. The band-[0.2, 0.3] and 1σ-level exclusions already
+    live at SpinNetworkTest.lean `abck_gamma_outside_meissner_band` / `abck_gamma_outside_theory_band`
+    (s711); this corollary targets THIS file's committed Meissner bound so the docstring's
+    "would overlap Dreyer, not Meissner" reading is kernel-guarded locally without a
+    cross-file import. -/
+theorem abck_gamma_not_in_meissner_band :
+    Real.log 2 / (Real.pi * Real.sqrt 3) ∉ Set.Icc (235 / 1000 : ℝ) (24 / 100) := by
+  intro h
+  rw [Set.mem_Icc] at h
+  have h13 := abck_gamma_in_dreyer_band
+  rw [Set.mem_Icc] at h13
+  linarith [h.1, h13.2]
+
 /-! ## Type checks -/
 
 #check immirzi_dreyer_2003
@@ -312,6 +358,8 @@ theorem immirzi_dreyer_meissner_disjoint :
 #check immirziDreyer2003Test_consistent
 #check immirziMeissner2004Test_consistent
 #check immirzi_dreyer_meissner_disjoint
+#check abck_gamma_in_dreyer_band
+#check abck_gamma_not_in_meissner_band
 
 /-! ## Long-chain reasoning: Dreyer / Meissner cross-method disagreement is 1σ-robust -/
 
@@ -375,5 +423,53 @@ theorem immirzi_long_chain_1sigma_bands_disjoint :
     simp [immirzi_dreyer_2003, immirzi_meissner_2004]; norm_num
 
 #check immirzi_long_chain_1sigma_bands_disjoint
+
+/-! ## Derived-band lock: the Dreyer closed form vs the committed band (pass 28) -/
+
+/-- **Derived-band lock (pass 28): the Dreyer closed form lies in the published band.**
+    The file states γ_D = ln 3/(2π√2) in five prose places but until now the
+    theory_bound [0.12, 0.13] was a free literal never kernel-tied to the transcendental.
+    DERIVED here: ln 3/(2π√2) ∈ [0.12, 0.13], via ln 3 = (3/2)·ln 2 + (1/2)·ln(9/8),
+    ln(9/8) ∈ [1/9, 1/8] (both sides from `Real.log_le_sub_one_of_pos`), `Real.log_two_gt_d9`/
+    `_lt_d9`, `Real.pi_gt_d6`/`_lt_d6`, and √2 ∈ (1.4142135, 1.4142136). Derivable bracket:
+    γ_D ∈ [0.12326, 0.12405], containing the Measurement literal 0.12364. STILL ASSERTED:
+    the value 0.12364 and uncertainty 0.0001 remain cited literals — this theorem does NOT
+    prove |γ_D - 0.12364| ≤ 0.0001 (the derivable bracket width 7.8e-4 exceeds the 2e-4
+    1σ width at d9/d6 precision). CITED: Dreyer PRL 90 081301 (2003). Flip test: re-keying
+    the bound to the Meissner band or any digit slip in 12/100 / 13/100 build-fails;
+    tightening past [0.1233, 0.1240] forces a loud upgrade to `Real.pi_gt_d20`. Sibling idiom:
+    `abck_gamma_lt_one_fifth` (SpinNetworkTest, the ln 2/(π√3) lock). -/
+theorem immirzi_dreyer_matches_derived :
+    Real.log 3 / (2 * Real.pi * Real.sqrt 2) ∈ Set.Icc (12 / 100 : ℝ) (13 / 100) := by
+  have h98 : Real.log (9 / 8) = 2 * Real.log 3 - 3 * Real.log 2 := by
+    rw [show (9 : ℝ) / 8 = 3 ^ 2 / 2 ^ 3 by norm_num,
+        Real.log_div (by positivity) (by positivity), Real.log_pow, Real.log_pow]
+    push_cast; ring
+  have h98_hi : Real.log (9 / 8) ≤ 1 / 8 := by
+    have h := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 9 / 8 by norm_num)
+    linarith
+  have h98_lo : (1 / 9 : ℝ) ≤ Real.log (9 / 8) := by
+    have h := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 8 / 9 by norm_num)
+    have hinv : Real.log (8 / 9) = -Real.log (9 / 8) := by
+      rw [show (8 : ℝ) / 9 = ((9 : ℝ) / 8)⁻¹ by norm_num, Real.log_inv]
+    linarith
+  have hln3_lo : (1.0952763 : ℝ) ≤ Real.log 3 := by
+    have h2 := Real.log_two_gt_d9; linarith
+  have hln3_hi : Real.log 3 ≤ (1.1022208 : ℝ) := by
+    have h2 := Real.log_two_lt_d9; linarith
+  have hs2_lo : (1.4142135 : ℝ) < Real.sqrt 2 := by
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num), Real.sqrt_nonneg 2]
+  have hs2_hi : Real.sqrt 2 < (1.4142136 : ℝ) := by
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num), Real.sqrt_nonneg 2]
+  have hden_lo : (8.885763 : ℝ) < 2 * Real.pi * Real.sqrt 2 := by
+    nlinarith [Real.pi_gt_d6, Real.sqrt_nonneg 2]
+  have hden_hi : 2 * Real.pi * Real.sqrt 2 < (8.885768 : ℝ) := by
+    nlinarith [Real.pi_lt_d6, Real.pi_pos, Real.sqrt_nonneg 2]
+  have hden_pos : (0 : ℝ) < 2 * Real.pi * Real.sqrt 2 := by positivity
+  constructor
+  · rw [le_div_iff₀ hden_pos]; nlinarith
+  · rw [div_le_iff₀ hden_pos]; nlinarith
+
+#check immirzi_dreyer_matches_derived
 
 end PhysProof

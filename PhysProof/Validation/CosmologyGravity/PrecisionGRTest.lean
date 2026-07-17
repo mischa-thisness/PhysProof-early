@@ -444,6 +444,32 @@ theorem gr_prediction_eq_hulse_taylor_17_16_sigma_upper :
     (1 : ℝ) = (hulse_taylor_ratio.value : ℝ) + (17/16) * hulse_taylor_ratio.uncertainty := by
   norm_num [hulse_taylor_ratio]
 
+/-- **Light-travel lock** (pass 28): the stored GW170817 uncertainty literal
+    `3×10⁻¹⁵` (`gw_speed_ratio.uncertainty`) is not a free literal — it
+    is bounded by, and is exactly the round-to-one-significant-figure of,
+    Abbott et al. 2017's light-travel arithmetic. ApJL 848 L13 §3 derives
+    `−3×10⁻¹⁵ ≤ Δv/v ≤ +7×10⁻¹⁶` from `Δv/v ≈ c·Δt/D` with conservative
+    D = 26 Mpc (the 90% credible LOWER bound on the GW luminosity distance)
+    and a net travel-time-difference window `[−(10 − 1.74) s, +1.74 s]`: the
+    10 s is the conservative SGRB emission-delay allowance, offset by the
+    observed +1.74 s arrival lag (NOT a bare −10 s window). Wider side:
+    (10 − 1.74)·c/D = 8.26 × 299792458 / (26 × 3.0857×10²² m)
+    = 3.0866×10⁻¹⁵, and `3×10⁻¹⁵ ≤ 3.0866×10⁻¹⁵ < 3.5×10⁻¹⁵` pins the
+    stored σ as its 1-sig-fig rounding (2.9% headroom — tight, non-vacuous).
+    DERIVED: both inequalities (kernel ℚ arithmetic). ASSERTED (cited, not
+    derived): c = 299792458 m/s, 1 Mpc = 3.0857×10²² m, D = 26 Mpc, the
+    10 s and 1.74 s inputs. Note: the stored symmetric σ takes the magnitude
+    of the paper's WIDER (lower) side; the paper's upper side +7×10⁻¹⁶ is
+    4.3× tighter — the symmetric encoding is the conservative envelope the
+    paper's abstract itself quotes. Flip test: a digit slip in σ (3→4 ×10⁻¹⁵
+    breaks the ≤; 3→2 breaks nothing here but breaks the @experiment block
+    consistency), a drift in D (26→40 Mpc) or in either Δt input breaks the
+    rounding pin. -/
+theorem gw_speed_uncertainty_within_lighttravel_bound :
+    gw_speed_ratio.uncertainty ≤ (10 - 174/100) * 299792458 / (26 * 30857 * 10^18)
+    ∧ ((10 : ℚ) - 174/100) * 299792458 / (26 * 30857 * 10^18) < 35 / 10^16 := by
+  constructor <;> norm_num [gw_speed_ratio]
+
 #check gr_prediction_mem_ppn_gamma_interval
 #check gr_prediction_mem_ppn_beta_interval
 #check gr_prediction_mem_gw_speed_interval
@@ -451,5 +477,6 @@ theorem gr_prediction_eq_hulse_taylor_17_16_sigma_upper :
 #check gr_prediction_mem_hulse_taylor_2sigma
 #check hulse_taylor_gr_deviation_eq
 #check gr_prediction_eq_hulse_taylor_17_16_sigma_upper
+#check gw_speed_uncertainty_within_lighttravel_bound
 
 end PhysProof

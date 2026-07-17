@@ -33,8 +33,8 @@ links:
   value: 1.0
   uncertainty: 0
   unit: "dimensionless"
-  theory_bound: "(0, inf)"
-  theory_bound_name: "Exact 2D solution"
+  theory_bound: "[1.0, 1.0]"
+  theory_bound_name: "g²N/2, N=2, g=1 — kernel-exact"
   pass: true
   reference: "Migdal, Phys. Lett. B 69 (1975)"
   doi: "10.1016/0370-2693(75)90587-6"
@@ -46,8 +46,8 @@ links:
   value: 1.5
   uncertainty: 0
   unit: "dimensionless"
-  theory_bound: "(0, inf)"
-  theory_bound_name: "Exact 2D solution"
+  theory_bound: "[1.5, 1.5]"
+  theory_bound_name: "g²N/2, N=3, g=1 — kernel-exact"
   pass: true
   reference: "Migdal, Phys. Lett. B 69 (1975)"
   doi: "10.1016/0370-2693(75)90587-6"
@@ -274,6 +274,40 @@ example : massGap_2D_SUN 1 3 = 3 / 2 := by unfold massGap_2D_SUN; norm_num
 -- SU(3), g=2: Δ = 6
 example : massGap_2D_SUN 2 3 = 6 := by unfold massGap_2D_SUN; norm_num
 
+/-- **Kernel lock for the `mass_gap_2d_su2_g1` node:** massGap_2D_SUN 1 2 = 1
+    exactly (Migdal Δ = g²N/2 in the file's cited normalization). The YAML
+    band is tightened (0, inf) → [1.0, 1.0] in the same landing (ratchet-legal,
+    both edges tighten). DERIVED: the equality (kernel, from the def g²N/2).
+    ASSERTED: nothing — value literal 1.0 is the exact decimal of the proved
+    rational. CITED: Migdal 1975 exact 2D solution (normalization per this
+    file's REFERENCES block). Flip test: a normalization drift to the Casimir
+    convention g²(N²−1)/(2N) gives 3/4 for SU(2) — this theorem stops
+    compiling and 3/4 breaches the band. -/
+theorem massGap_2D_SU2_g1_exact : massGap_2D_SUN 1 2 = 1 := by
+  unfold massGap_2D_SUN; norm_num
+
+/-- **Kernel lock for the `mass_gap_2d_su3_g1` node:** massGap_2D_SUN 1 3 = 3/2
+    exactly. YAML band tightened (0, inf) → [1.5, 1.5] in the same landing
+    (ratchet-legal). DERIVED: the equality. ASSERTED: nothing — value literal
+    1.5 is the exact decimal of the proved rational 3/2. Flip test: the
+    Casimir-convention drift g²(N²−1)/(2N) gives 4/3 ≠ 3/2 for SU(3), g=1 —
+    compile failure plus band breach. -/
+theorem massGap_2D_SU3_g1_exact : massGap_2D_SUN 1 3 = 3 / 2 := by
+  unfold massGap_2D_SUN; norm_num
+
+/-- **Omnibus lock for the `mass_gap_2d_su2_g1` node:** exactness ∧ positivity
+    (the node's original `(0, inf)` content, preserved so the band tighten
+    loses nothing). Mirrors `beta_su2_matches_derived`. -/
+theorem mass_gap_2d_su2_g1_lock :
+    massGap_2D_SUN 1 2 = 1 ∧ 0 < massGap_2D_SUN 1 2 :=
+  ⟨massGap_2D_SU2_g1_exact, massGap_2D_SUN_pos (by norm_num) (by norm_num)⟩
+
+/-- **Omnibus lock for the `mass_gap_2d_su3_g1` node:** exactness ∧ positivity
+    (the node's original `(0, inf)` content). -/
+theorem mass_gap_2d_su3_g1_lock :
+    massGap_2D_SUN 1 3 = 3 / 2 ∧ 0 < massGap_2D_SUN 1 3 :=
+  ⟨massGap_2D_SU3_g1_exact, massGap_2D_SUN_pos (by norm_num) (by norm_num)⟩
+
 -- Quadratic Casimir values: C₂(0) = 0, C₂(1) = 2, C₂(2) = 6
 example : quadraticCasimir_SU2 0 = 0 := by simp [quadraticCasimir_SU2]
 example : quadraticCasimir_SU2 1 = 2 := by simp [quadraticCasimir_SU2]; ring
@@ -492,6 +526,10 @@ produce compiler errors.
 #check @betaCoefficient_SUN_pos  -- 1 ≤ N → 0 < betaCoefficient_SUN N
 #check @betaCoefficient_SU2_in_band  -- 0.04643 < β₀(SU2) < 0.04645 (d4 π bounds)
 #check @beta_su2_matches_derived     -- band ∧ positivity, node lock
+#check @massGap_2D_SU2_g1_exact      -- massGap_2D_SUN 1 2 = 1 (kernel-exact band [1.0, 1.0])
+#check @massGap_2D_SU3_g1_exact      -- massGap_2D_SUN 1 3 = 3/2 (kernel-exact band [1.5, 1.5])
+#check @mass_gap_2d_su2_g1_lock      -- exactness ∧ positivity, node lock
+#check @mass_gap_2d_su3_g1_lock      -- exactness ∧ positivity, node lock
 #check @asymptotic_freedom_SUN -- 2 ≤ N → ∃ rg, AsymptoticFreedom rg ∧ ...
 #check @coupling_control       -- CouplingRecursion → ...
 #check @coupling_tendsto_zero  -- ... → Tendsto rec.g atTop (𝓝 0)   (g_k → 0)

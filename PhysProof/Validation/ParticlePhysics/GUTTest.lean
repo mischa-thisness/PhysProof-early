@@ -234,6 +234,44 @@ theorem su5_prediction_not_in_stability_band :
   simp only [Set.mem_Ici, not_le]
   norm_num
 
+/-- **Witness-depth upgrade (partial — dimensional estimate).** The node's
+    `[10³⁴, ∞)` proton-stability floor is no longer a free literal: the in-house
+    formula `protonLifetime_from_gut` (M_GUT⁴/(α_GUT² m_p⁵), previously a
+    zero-consumer def) evaluated at the MSSM unification inputs recorded in
+    `CouplingUnification` (M_GUT = 2×10¹⁶ GeV = `gutScale_estimate`,
+    α_GUT⁻¹ = 25 ~ the module's 24.3, m_p = 0.938 GeV), converted via
+    ħ = 6.582×10⁻²⁵ GeV·s and 1 yr = 3.156×10⁷ s, gives ~2.9×10³⁶ yr —
+    above the floor by a factor ~287.
+    **Honest scope.** Dimensionless prefactor set to 1; no hadronic matrix
+    element; dimension-5 SUSY channels NOT covered (Murayama-Pierce
+    hep-ph/0108104, this file's own link, excluded minimal SUSY SU(5) via
+    those). Inputs and conversion constants are recorded numerals (α_GUT = 1/25
+    is a rounding of the module's recorded 24.3; at 1/24.3 the value is
+    2.7×10³⁶ yr, still ~271× the floor). This witnesses the floor's order of
+    magnitude, not a physical lifetime prediction, and does not claim the 10³⁴
+    floor was historically derived this way. Flip test: M_GUT = 2×10¹⁵ (one
+    exponent slip) gives 2.9×10³² yr and the inequality fails. -/
+theorem proton_stability_floor_from_gut_scale :
+    protonLifetime_from_gut (2 * 10 ^ 16) (1 / 25) (938 / 1000)
+        * (6582 / 10 ^ 28) / 31560000 ≥ (10 : ℝ) ^ 34 := by
+  simp only [protonLifetime_from_gut]
+  norm_num
+
+/-- **Crossing bracket.** The formula crosses the 10³⁴ floor between
+    M_X = 4.8×10¹⁵ and 5×10¹⁵ GeV (below at 4.8×10¹⁵: ~9.5×10³³; above at
+    5×10¹⁵: ~1.12×10³⁴) — between the SM (~10¹⁵) and MSSM (2×10¹⁶)
+    unification scales, so the floor separates the two in-repo scales
+    (consistent with `su5_minimal_falsified`: at M ~ 10¹⁵ the same formula
+    gives ~1.8×10³¹ yr, below the floor). Rational bracket replaces the
+    recon's exact-crossing phrasing (the exact crossing point is a fourth
+    root, not statable as a rational identity). -/
+theorem proton_stability_floor_crossing_bracket :
+    protonLifetime_from_gut (48 * 10 ^ 14) (1 / 25) (938 / 1000)
+        * (6582 / 10 ^ 28) / 31560000 < (10 : ℝ) ^ 34 ∧
+    (10 : ℝ) ^ 34 ≤ protonLifetime_from_gut (5 * 10 ^ 15) (1 / 25) (938 / 1000)
+        * (6582 / 10 ^ 28) / 31560000 := by
+  constructor <;> (simp only [protonLifetime_from_gut]; norm_num)
+
 /-- TestablePrediction: the weak mixing angle must land in the SM
     electroweak-fit window [0.22, 0.24] (the YAML `theory_bound`). -/
 inductive WeakMixingAngleTest : Type
@@ -317,6 +355,8 @@ theorem weinberg_GUT_value_excluded_from_MZ_band (α_inv : ℝ) (hα : α_inv > 
 #check weakMixingAngleTest_consistent
 #check su5_prediction_not_in_stability_band
 #check weinberg_GUT_value_excluded_from_MZ_band
+#check proton_stability_floor_from_gut_scale
+#check proton_stability_floor_crossing_bracket
 
 end PhysProof
 
