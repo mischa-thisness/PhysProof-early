@@ -488,6 +488,10 @@ if os.path.isfile('.axiom-stratification.json'):
         ax = json.load(f)
     intelligence['trust'] = {s['node_id']: s for s in ax.get('trust_scores', [])}
     intelligence['axioms'] = ax.get('axioms', [])
+    # Ship the stats block too (s724 axiom-ledger redesign): the node-trust
+    # distribution (nodes_total / nodes_at_level_0_1 / nodes_at_level_3_plus)
+    # powers the modal's blast-radius panel. ~120 B.
+    intelligence['axiom_stats'] = ax.get('stats', {})
     intelligence['trust_stats'] = ax.get('stats', {})
 
 # Conditional form report — tautological/conditional theorems

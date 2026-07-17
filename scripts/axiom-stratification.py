@@ -598,7 +598,16 @@ def main():
         "stats": {
             "total_axioms": len(classified_axioms),
             "by_level": {str(k): v for k, v in sorted(by_level.items())},
+            # avg_trust_level averages NODE trust (max level in each node's
+            # import closure), not axiom levels — kept under its historical
+            # name for check-doc-freshness / release-audit, duplicated under
+            # the unambiguous name, and joined by the axiom-population average
+            # (s724: a reader mistook 2.3 for the axiom mean, which is 3.18).
             "avg_trust_level": round(avg_trust, 2),
+            "avg_node_trust_level": round(avg_trust, 2),
+            "avg_axiom_level": round(
+                sum(a['level'] for a in classified_axioms) / len(classified_axioms), 2
+            ) if classified_axioms else 0.0,
             "nodes_total": len(trust_scores),
             "nodes_at_level_0_1": n01,
             "nodes_at_level_3_plus": n3p,

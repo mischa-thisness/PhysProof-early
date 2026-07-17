@@ -72,6 +72,16 @@ and open hand-built report modals (no longer `renderMetricReport` specs):
   derived items carry full relative paths), theorem ledger grouped by file, and
   the honest-scope panel (idioms deliberately not counted). Chart builders are
   the `vz*` helpers in `shell.js`; styles in `styles/base.js` under `.vz-*`.
+- **axioms** (s724, same treatment) — count + micro stacked ordinal bar of the
+  trust-level composition (single hue, monotone steps). Modal
+  (`renderAxiomLedgerModal`): trust ladder L0–L5 with explicit empty-by-design
+  rungs, blast-radius panel (node-trust distribution from
+  `intelligence.axiom_stats`, incl. the two-averages note — axiom mean 3.18 vs
+  node mean 2.3), where-they-live file bars, **untruncated** per-level ledger
+  (the old modal's 30-row cap hid 51 of Physics Extended's 81), retirement +
+  `/axiom-simulator` link. Data-source note: push-dashboard ships the list as
+  `intelligence.axioms` (+ `axiom_stats`); a read of `axiom_stratification`
+  alone never renders — that bug kept the pill invisible until s724.
 
 **Intelligence links** (pill buttons in the extra stats area):
 

@@ -2488,6 +2488,27 @@ function vzMicroColsSvg(counts, w, h, col, title) {
   return s;
 }
 
+// Micro stacked ordinal bar (header pills): one horizontal row, segment
+// width ∝ count, single hue at monotone opacity steps — level order IS the
+// encoding, so no legend needed at pill scale (the modal carries the ladder).
+function vzMicroStackSvg(segs, w, h, title) {
+  var total = 0;
+  segs.forEach(function(s) { total += (s.n || 0); });
+  if (!total) return '';
+  var gap = 1;
+  var s = '<svg class="pp-stat-micro" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" role="img">';
+  if (title) s += '<title>' + esc(title) + '</title>';
+  var x = 0, usable = w - gap * (segs.filter(function(g) { return g.n > 0; }).length - 1);
+  segs.forEach(function(g) {
+    if (!g.n) return;
+    var bw = Math.max(1.5, (g.n / total) * usable);
+    s += '<rect x="' + x.toFixed(1) + '" y="0" width="' + bw.toFixed(1) + '" height="' + h + '" rx="1" fill="' + g.color + '"/>';
+    x += bw + gap;
+  });
+  s += '</svg>';
+  return s;
+}
+
 // The precision ladder — the signature chart of the empirical report.
 // One labeled row per domain; each experiment is a dot at log10(σ/|value|),
 // so the x-axis runs from order-of-magnitude bounds (10⁰, left) to
@@ -3110,6 +3131,192 @@ function renderDerivedModal() {
   openModal('derived-modal');
 }
 
+// ── Axiom Ledger report (rebuilt from scratch, s724) ──
+// The assumption surface as a picture: an ordinal trust ladder (levels 0-5,
+// single-hue ramp — order IS the meaning), the blast-radius panel (what the
+// axioms actually poison in the node graph), where they live by file, and a
+// full per-level ledger with NO truncation — the old modal capped each level
+// at 30 rows, hiding 51 of Physics Extended's 81 entries behind a "+ more".
+// Data: intelligence.axioms (list) + intelligence.axiom_stats (s724, optional
+// — modal degrades to list-derived facts when an older KV bundle lacks it).
+function renderAxiomLedgerModal() {
+  ensureReportModal('axiom-ledger-modal');
+  var bodyEl = document.getElementById('axiom-ledger-modal-body');
+  if (!bodyEl) return;
+  if (!intelData) {
+    bodyEl.innerHTML = '<div style="padding:26px;text-align:center;font-size:11px;color:var(--text3)">Loading axiom ledger&hellip;</div>';
+    openModal('axiom-ledger-modal');
+    loadIntelData().then(function() { renderAxiomLedgerModal(); });
+    return;
+  }
+  var accent = 'var(--coral)';
+  var ax = intelData.axiom_stratification || null;
+  var axList = (ax && ax.axioms) || intelData.axioms || [];
+  var axStats = (ax && ax.stats) || intelData.axiom_stats || null;
+
+  // Ordinal ramp: one hue, monotone steps — level order carries the meaning.
+  // Level 6 (Open Sorry) is a node-only grade; an axiom itself tops out at 5.
+  var levelMeta = [
+    { level: 0, name: 'Lean Kernel', ramp: 'color-mix(in srgb, var(--coral) 26%, transparent)', desc: 'Lean&rsquo;s own core logic &mdash; propositional extensionality, Classical.choice, quotient construction. Trusted by the whole Lean ecosystem; tracked by <code>#print axioms</code>, not listed here as project debt.' },
+    { level: 1, name: 'Mathlib', ramp: 'color-mix(in srgb, var(--coral) 40%, transparent)', desc: 'Statements Mathlib already proves, axiomatized locally as a wiring shortcut. A plumbing gap, not a mathematical one.' },
+    { level: 2, name: 'Mathlib Debt', ramp: 'color-mix(in srgb, var(--coral) 54%, transparent)', desc: 'Standard textbook mathematics not yet formalized here or in Mathlib. Per the Yang&ndash;Mills construction charter these are in-house build-queue items &mdash; nothing waits on upstream.' },
+    { level: 3, name: 'Physics Standard', ramp: 'color-mix(in srgb, var(--coral) 68%, transparent)', desc: 'Published physics postulates the community treats as foundational &mdash; the Wightman axioms of QFT, OS reconstruction, Killing&ndash;Cartan. Assuming these is doing physics, not dodging mathematics.' },
+    { level: 4, name: 'Physics Extended', ramp: 'color-mix(in srgb, var(--coral) 84%, transparent)', desc: 'Research-frontier physics assumptions beyond the standard canon, mostly named <code>Holds.placeholder</code> propositions standing in for hard constructions. The largest bucket &mdash; each entry an explicit, documented IOU.' },
+    { level: 5, name: 'Placeholder', ramp: 'var(--coral)', desc: 'Bare type-shells with the right signature and no content yet. The bucket that should shrink first.' }
+  ];
+  var byLevel = {};
+  var unclassified = [];
+  axList.forEach(function(a) {
+    var lv = (typeof a.level === 'number') ? a.level : -1;
+    if (lv >= 0 && lv <= 5) { (byLevel[lv] = byLevel[lv] || []).push(a); }
+    else unclassified.push(a);
+  });
+  var total = axList.length;
+  var maxBucket = 1;
+  levelMeta.forEach(function(m) { var n = (byLevel[m.level] || []).length; if (n > maxBucket) maxBucket = n; });
+  var axAvg = total ? (axList.reduce(function(s, a) { return s + (typeof a.level === 'number' ? a.level : 0); }, 0) / total) : 0;
+  var fileCounts = {};
+  axList.forEach(function(a) { var f = a.file || '?'; fileCounts[f] = (fileCounts[f] || 0) + 1; });
+  var fileKeys = Object.keys(fileCounts).sort(function(a, b) { return fileCounts[b] - fileCounts[a]; });
+  var placeholderN = axList.filter(function(a) { return String(a.name || '').indexOf('.placeholder') >= 0; }).length;
+  var biggest = null;
+  levelMeta.forEach(function(m) { var n = (byLevel[m.level] || []).length; if (!biggest || n > biggest.n) biggest = { name: m.name, n: n }; });
+
+  var html = '<div class="vz-report">';
+
+  // ── header ──
+  var generated = (ax && ax.generated) ? ((typeof relTime === 'function') ? relTime(ax.generated) : ax.generated) : '';
+  html += '<div class="mreport-header">';
+  html += '<div class="mreport-title" style="color:' + accent + '">Axiom Ledger &mdash; every assumption, stamped with trust</div>';
+  html += '<div class="mreport-value vz-hero-val" style="color:' + accent + '">' + total + ' <span class="mreport-unit">named assumptions</span></div>';
+  html += '<div class="mreport-subtitle">Every formal proof rests on axioms &mdash; statements assumed, not proved. PhysProof hides none of them: each is a named entry with a file, a line, a written reason, and a trust level from 0 (Lean&rsquo;s own kernel) to 5 (bare placeholder). <strong>Retirement &mdash; an axiom becoming a proved theorem &mdash; is the win condition.</strong></div>';
+  if (generated) html += '<div class="mreport-updated">Updated ' + generated + '</div>';
+  html += '</div>';
+
+  // ── hook + mission ──
+  html += '<div class="mreport-hook" style="border-left-color:' + accent + '">Read this like a <em>debt ledger</em>: every entry is an IOU the library has signed, and the trust level says who the creditor is &mdash; borrowed from Mathlib&rsquo;s missing shelves (level 2), from physics itself (levels 3&ndash;4), or from nobody yet (level 5, a bare promissory note). Where the metaphor leaks: kernel logic and the permanent-by-design admissions are not debts and are never meant to be repaid &mdash; and a large level-3 balance is not shame, it is the cost of doing physics at all.</div>';
+  html += '<div class="mreport-mission"><span class="mreport-mission-label">campaign</span>'
+    + '<span class="mreport-mission-chip" style="border-color:var(--cyan);color:var(--cyan)">Yang&ndash;Mills</span>'
+    + '<span class="mreport-mission-chip" style="border-color:var(--red);color:var(--red)">Honest count</span>'
+    + '<span class="mreport-mission-note">The honest-count discipline applied to assumptions instead of proofs: per the construction charter every entry is a build-queue item with a retirement plan &mdash; the AWARENESS capstone retired its four instance axioms to theorems in s314+s340, exactly the event this ledger exists to record.</span></div>';
+
+  // ── fact chips ──
+  html += '<div class="vz-facts">';
+  html += '<div class="vz-fact"><div class="vz-fact-val" style="color:' + accent + '">' + total + '</div><div class="vz-fact-label">axioms</div></div>';
+  if (biggest) html += '<div class="vz-fact"><div class="vz-fact-val">' + biggest.n + '</div><div class="vz-fact-label">' + esc(biggest.name.toLowerCase()) + '</div></div>';
+  html += '<div class="vz-fact"><div class="vz-fact-val">' + fileKeys.length + '</div><div class="vz-fact-label">files</div></div>';
+  if (placeholderN) html += '<div class="vz-fact" title="' + placeholderN + ' axioms follow the Holds.placeholder naming idiom (a named IOU for a hard construction, almost all level 4) — distinct from the level-5 Placeholder bucket, which holds bare type-shells."><div class="vz-fact-val">' + placeholderN + '</div><div class="vz-fact-label">named IOUs (L4 idiom)</div></div>';
+  html += '<div class="vz-fact"><div class="vz-fact-val">' + axAvg.toFixed(2) + '</div><div class="vz-fact-label">mean level (axioms)</div></div>';
+  if (axStats && axStats.nodes_total) {
+    html += '<div class="vz-fact"><div class="vz-fact-val" style="color:var(--green)">' + (axStats.nodes_at_level_0_1 || 0) + '/' + axStats.nodes_total + '</div><div class="vz-fact-label">pristine nodes</div></div>';
+  }
+  html += '</div>';
+
+  // ── the trust ladder ──
+  html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">The trust ladder &mdash; click a rung for its full ledger</div>';
+  html += '<div style="font-size:10.5px;color:var(--text3);line-height:1.55;margin-bottom:8px;max-width:80ch">One rung per trust level, deepest color = furthest from proved. The two empty rungs are empty <em>by design</em> &mdash; kernel axioms are Lean&rsquo;s own and Mathlib results are imported, not re-assumed; an entry appearing there would be a classification bug worth reporting.</div>';
+  levelMeta.forEach(function(m) {
+    var items = byLevel[m.level] || [];
+    var n = items.length;
+    var lid = 'ax-lvl-' + m.level;
+    html += '<div class="vz-band-row" ' + (n ? 'onclick="valToggle(&apos;' + lid + '&apos;)" style="cursor:pointer"' : 'style="opacity:0.72"') + '>';
+    html += '<div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' + (n ? '<span id="' + lid + '-ico" style="color:var(--text3);font-size:9px">&#9656;</span>' : '<span style="width:7px"></span>')
+      + '<b style="color:var(--text);font-size:11px">L' + m.level + ' &middot; ' + m.name + '</b>'
+      + '<span style="font-size:10px;color:var(--text3);font-variant-numeric:tabular-nums">' + n + '</span></div>';
+    html += '<div style="font-size:9.5px;color:var(--text3);line-height:1.5;margin-top:3px">' + m.desc + (n === 0 ? ' <em style="color:var(--green)">0 &mdash; empty by design.</em>' : '') + '</div></div>';
+    html += '<div><span class="vz-track" style="background:color-mix(in srgb, var(--coral) 10%, transparent)"><span class="vz-fill" style="background:' + m.ramp + ';width:' + (n ? Math.max(2, Math.round((n / maxBucket) * 100)) : 0) + '%"></span></span></div>';
+    html += '</div>';
+    if (n) {
+      html += '<div id="' + lid + '" style="display:none;padding:2px 4px 10px 20px">';
+      items.forEach(function(a) {
+        var fileDisp = String(a.file || '').split('PhysProof/').join('');
+        html += '<div class="vz-exp-row">';
+        html += '<div style="color:var(--text);font-size:10px;font-family:var(--mono);word-break:break-all">' + esc(a.name || '') + '</div>';
+        if (a.reason) html += '<div style="color:var(--text3);font-size:9.5px;margin-top:1px;line-height:1.45">' + esc(a.reason) + '</div>';
+        html += '<div class="vz-links">';
+        if (a.file) html += '<span onclick="openLeanFile(&apos;' + esc(a.file) + '&apos;)" style="cursor:pointer;color:var(--green);border-bottom:1px dotted var(--green)">&#9656; ' + esc(fileDisp) + (a.line ? ':' + a.line : '') + '</span>';
+        html += '</div></div>';
+      });
+      html += '</div>';
+    }
+  });
+  if (unclassified.length) {
+    html += '<div style="font-size:10px;color:var(--red);margin-top:6px">&#9888; ' + unclassified.length + ' unclassified entr' + (unclassified.length === 1 ? 'y' : 'ies') + ' &mdash; the stratifier could not assign a level. This is a data bug worth reporting: ' + unclassified.map(function(a) { return '<code>' + esc(a.name || '?') + '</code>'; }).join(', ') + '</div>';
+  }
+  html += '<div class="vz-foot">Every entry is listed &mdash; no truncation. The previous ledger capped each level at 30 rows, which hid 51 of Physics Extended&rsquo;s 81 entries; an assumption you cannot see is an assumption you cannot audit.</div>';
+  html += '</div>';
+
+  // ── two-column zone: blast radius | where they live ──
+  html += '<div class="vz-sec vz-cols">';
+  html += '<div><div class="mreport-section-title" style="color:' + accent + '">Blast radius &mdash; what the assumptions actually touch</div>';
+  if (axStats && axStats.nodes_total) {
+    var nTot = axStats.nodes_total, n01 = axStats.nodes_at_level_0_1 || 0, n3p = axStats.nodes_at_level_3_plus || 0;
+    var nodeAvg = (axStats.avg_node_trust_level != null) ? axStats.avg_node_trust_level : axStats.avg_trust_level;
+    html += '<div class="vz-panel">';
+    html += '<div style="font-size:10.5px;color:var(--text2);line-height:1.6;margin-bottom:8px">A node&rsquo;s trust grade is the <em>worst</em> level in its transitive import closure &mdash; one frontier axiom upstream grades every consumer downstream. The honest good news:</div>';
+    html += '<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:4px"><span style="font-size:22px;font-weight:700;color:var(--green)">' + n01 + '</span><span style="font-size:10px;color:var(--text3)">of ' + nTot + ' graph nodes import <strong>zero</strong> project axioms (kernel/Mathlib-pure)</span></div>';
+    html += '<span class="vz-track vz-track-green" style="max-width:300px"><span class="vz-fill vz-fill-green" style="width:' + Math.round((n01 / nTot) * 100) + '%"></span></span>';
+    html += '<div style="display:flex;align-items:baseline;gap:8px;margin:10px 0 4px"><span style="font-size:22px;font-weight:700;color:' + accent + '">' + n3p + '</span><span style="font-size:10px;color:var(--text3)">nodes carry a physics-grade assumption (level 3+) somewhere upstream</span></div>';
+    html += '<span class="vz-track" style="max-width:300px;background:color-mix(in srgb, var(--coral) 10%, transparent)"><span class="vz-fill" style="background:' + accent + ';width:' + Math.round((n3p / nTot) * 100) + '%"></span></span>';
+    if (nodeAvg != null) html += '<div style="font-size:9.5px;color:var(--text3);margin-top:10px;line-height:1.5"><strong style="color:var(--text2)">Two averages, two denominators (do not conflate):</strong> the mean over the ' + total + ' axioms themselves is <strong>' + axAvg.toFixed(2) + '</strong>; the mean node-trust over ' + nTot + ' graph nodes is <strong>' + nodeAvg + '</strong> &mdash; lower, because ' + n01 + ' pristine nodes pull it down. This panel exists because a reader (this dashboard&rsquo;s author, s724) mistook one for the other.</div>';
+    html += '</div>';
+  } else {
+    html += '<div class="vz-foot">Node-trust distribution not in this intelligence bundle yet &mdash; repopulates at the next close-out push (<code>intelligence.axiom_stats</code>).</div>';
+  }
+  html += '</div>';
+
+  // right: where they live
+  html += '<div><div class="mreport-section-title" style="color:' + accent + '">Where they live &mdash; top files</div>';
+  var topFiles = fileKeys.slice(0, 8);
+  var maxFile = topFiles.length ? fileCounts[topFiles[0]] : 1;
+  topFiles.forEach(function(f) {
+    var n = fileCounts[f];
+    var leaf = f.split('/').slice(-1)[0];
+    html += '<div class="vz-domrow" onclick="openLeanFile(&apos;' + esc(f) + '&apos;)" role="button" aria-label="Open ' + esc(leaf) + '">';
+    html += '<span style="color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + esc(f) + '">' + esc(leaf) + '</span>';
+    html += '<span class="vz-track" style="background:color-mix(in srgb, var(--coral) 10%, transparent)"><span class="vz-fill" style="background:' + accent + ';width:' + Math.max(3, Math.round((n / maxFile) * 100)) + '%"></span></span>';
+    html += '<span style="font-size:9.5px;color:var(--text3);font-variant-numeric:tabular-nums">' + n + '</span>';
+    html += '</div>';
+  });
+  if (fileKeys.length > topFiles.length) html += '<div class="vz-foot">+ ' + (fileKeys.length - topFiles.length) + ' more files carry the rest; the per-level ledger above links every one.</div>';
+  html += '<div class="vz-foot" style="margin-top:10px">Concentration is deliberate: <code>ScalarField.lean</code> alone holds ' + (fileCounts['PhysProof/Physics/QFT/FreeField/ScalarField.lean'] || 0) + ' &mdash; the free-field Wightman construction is the deepest active dig site on the charter&rsquo;s critical path.</div>';
+  html += '</div></div>';
+
+  // ── retirement + simulator ──
+  html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">Retirement &mdash; the win condition</div>';
+  html += '<div class="mreport-prose"><p>An axiom retires when its statement is proved and the <code>axiom</code> keyword becomes <code>theorem</code> &mdash; honestly: the proof must not route through the axiom itself (<a href="/glossary#axiom-discharge" target="_blank">circular discharge</a> is a core-principle violation, and <code>make axiom-discharge</code> detects it). Good direction: axioms turning into theorems. Acceptable: the count rising with named, documented referents. Bad: the count rising without retirement plans &mdash; hidden debt, which this page exists to make visible.</p></div>';
+  html += '<div style="margin-top:8px"><a href="/axiom-simulator" target="_blank" rel="noopener" style="display:inline-block;font-size:11px;padding:5px 12px;border:1px solid ' + accent + ';border-radius:4px;color:' + accent + ';text-decoration:none">Open the discharge simulator &mdash; pick an axiom, see its retirement plan and projected unlocks &rarr;</a></div>';
+  html += '</div>';
+
+  // ── formula ──
+  html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">Formula / computation</div>';
+  html += '<div class="mreport-formula" style="border-left-color:' + accent + '">';
+  html += '<div class="mreport-formula-display">level(axiom) &isin; {0 kernel &middot; 1 mathlib &middot; 2 debt &middot; 3 physics-std &middot; 4 physics-ext &middot; 5 placeholder} &nbsp;&nbsp; trust(node) = max level over import closure</div>';
+  html += '<div class="mreport-formula-code"># scripts/axiom-stratification.py<br># per-axiom: kernel set &rarr; L0; Mathlib match &rarr; L1; textbook-math &rarr; L2;<br># physics-canon keywords (Wightman, Killing&ndash;Cartan, &hellip;) &rarr; L3;<br># frontier / Holds.placeholder &rarr; L4; bare shell &rarr; L5<br># per-node: worst axiom level reachable through imports</div>';
+  html += '</div></div>';
+
+  // ── honest scope ──
+  html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">Honest scope &mdash; what this count is not</div>';
+  html += '<div class="mreport-prose"><p>The headline is an <em>inventory</em>, not a badness score. Level-3 entries are the working postulates of mathematical physics &mdash; a library that refused them could not state quantum field theory at all. The 17 permanent admissions (In-Verse &sect;8, Chiang, aware-sun) are <code>sorry</code>s, not axioms, and live in the <a href="/glossary#proof-kind" target="_blank">honest-count buckets</a> instead. And the ledger counts <em>project</em> axioms: Lean&rsquo;s own kernel trio (propext, Classical.choice, Quot.sound) underlies everything and is audited by <code>#print axioms</code>, not by this page.</p></div></div>';
+
+  // ── related + refs ──
+  html += '<div class="vz-sec"><div class="mreport-section-title">Related metrics</div><div class="mreport-related">';
+  html += '<button class="mreport-related-chip" onclick="closeModal(&apos;axiom-ledger-modal&apos;); showStatTip(&apos;proof-kind&apos;)">Honest proofs</button>';
+  html += '<button class="mreport-related-chip" onclick="closeModal(&apos;axiom-ledger-modal&apos;); showStatTip(&apos;validation&apos;)">Empirical validation</button>';
+  html += '<button class="mreport-related-chip" onclick="closeModal(&apos;axiom-ledger-modal&apos;); showStatTip(&apos;derived&apos;)">Derived bounds</button>';
+  html += '</div></div>';
+  html += '<div class="vz-sec"><div class="mreport-section-title">References</div><div class="mreport-refs">';
+  html += '<div><code>scripts/axiom-stratification.py</code> <span style="color:var(--text3)">&middot; the classifier + node-trust closure walk</span></div>';
+  html += '<div><code>docs/AXIOM-DISCHARGE-PROTOCOL.md</code> <span style="color:var(--text3)">&middot; how to retire an axiom honestly</span></div>';
+  html += '<div><code>PhysProof/Mathlib/MathLibDebt.lean</code> <span style="color:var(--text3)">&middot; the level-2 registry surfaced via #print axioms</span></div>';
+  html += '<div><code>docs/YANG-MILLS-CONSTRUCTION.md</code> <span style="color:var(--text3)">&middot; the charter that turns every entry into a build-queue item</span></div>';
+  html += '</div></div>';
+
+  html += '</div>';
+  bodyEl.innerHTML = html;
+  openModal('axiom-ledger-modal');
+}
+
 function renderTheWorkModal(initialTab) {
   if (initialTab) _theWorkTab = initialTab;
   var body = document.getElementById('the-work-modal-body');
@@ -3563,82 +3770,7 @@ function showStatTip(which) {
     return;
   }
   if (which === 'axioms') {
-    // Axiom ledger (session 253 redesign)
-    loadIntelData().then(function() {
-      // Data-source fix (2026-07): push-dashboard.sh ships the stratification file
-      // as intelligence.axioms; a key named axiom_stratification never arrives, so
-      // the old read always yielded an empty ledger. Keep the old key as first
-      // choice in case a future push restores it, then fall back to the shipped key.
-      var ax = intelData && intelData.axiom_stratification;
-      var axList = (ax && ax.axioms) || (intelData && intelData.axioms) || [];
-      // Bucket by level (canonical 0-5 taxonomy from scripts/axiom-stratification.py)
-      var buckets = {};
-      axList.forEach(function(a) { var lv = (typeof a.level === 'number') ? a.level : -1; if (!buckets[lv]) buckets[lv] = []; buckets[lv].push(a); });
-      var bucketMeta = [
-        {level:0, name:'Lean Kernel', color:'var(--green)', desc:'Lean&apos;s own core logic &mdash; propositional extensionality, Classical.choice, quotient construction. Trusted by the whole Lean ecosystem; not project debt, never meant to be repaid.'},
-        {level:1, name:'Mathlib', color:'var(--green)', desc:'Statements Mathlib already proves, axiomatized locally as a wiring shortcut. A plumbing gap, not a mathematical one.'},
-        {level:2, name:'Mathlib Debt', color:'var(--cyan)', desc:'Standard textbook mathematics not yet formalized here or in Mathlib. Per the Yang&ndash;Mills construction charter these are in-house build-queue items &mdash; nothing waits on upstream.'},
-        {level:3, name:'Physics Standard', color:'var(--amber)', desc:'Published physics postulates the community treats as foundational &mdash; the <a href="/glossary#wightman" target="_blank">Wightman axioms</a> of QFT, <a href="/glossary#os-reconstruction" target="_blank">OS reconstruction</a>, Killing&ndash;Cartan.'},
-        {level:4, name:'Physics Extended', color:'var(--coral)', desc:'Research-frontier physics assumptions beyond the standard canon, mostly named Holds.placeholder propositions standing in for hard constructions. The largest bucket &mdash; each entry an explicit, documented IOU.'},
-        {level:5, name:'Placeholder', color:'var(--red)', desc:'Bare type-shells with the right signature and no content yet. The bucket that should shrink first.'},
-        {level:-1, name:'Unclassified', color:'var(--text3)', desc:'Entries the stratifier could not assign a level. Should be empty &mdash; anything here is a data bug worth reporting.'}
-      ];
-      var axHtml = '<div style="padding:16px;max-height:72vh;overflow-y:auto">';
-      axHtml += '<div style="font-size:15px;font-weight:700;color:var(--heading-color);margin-bottom:4px">Axiom Ledger</div>';
-      axHtml += '<div class="mreport-hook" style="margin:4px 0 10px">'
-        + '<strong>Every formal proof rests on axioms &mdash; statements assumed, not proved.</strong> '
-        + 'PhysProof hides none of them: the ledger below accounts for all <strong>' + axList.length + '</strong>, each stamped with a trust level, like entries in a debt ledger (long buckets list their first entries and count the rest). '
-        + 'Retirement &mdash; an axiom becoming a proved theorem &mdash; is the win condition. '
-        + 'The ledger metaphor leaks in one place: a few entries (kernel logic, permanent-by-design admissions) are not debts and are never meant to be repaid.'
-        + '</div>';
-      axHtml += '<div class="mreport-mission"><span class="mreport-mission-label">campaign</span>'
-        + '<span class="mreport-mission-chip" style="border-color:var(--red);color:var(--red)">Honest count</span>'
-        + '<span class="mreport-mission-note">The honest-count discipline applied to assumptions instead of proofs: every axiom is a named IOU on the in-house build queue, visible here in full.</span></div>';
-      axHtml += '<div style="font-size:11px;color:var(--text2);margin:10px 0 14px;line-height:1.5">'
-        + '<strong style="color:var(--heading-color)">Why it matters for PhysProof:</strong> '
-        + 'the Yang&ndash;Mills construction charter commits the project to building every assumed layer of mathematics in-house, so each entry here is a build-queue item with a written retirement plan. '
-        + 'The AWARENESS capstone retired its four instance axioms to theorems in sessions 314 and 340 &mdash; exactly the event this ledger exists to record. '
-        + 'Good direction: axioms turning into theorems. Acceptable: the count rising with named, documented referents. Bad: the count rising without retirement plans &mdash; hidden debt, which this page would make visible.'
-        + '</div>';
-      if (axList.length === 0) {
-        axHtml += '<div style="font-size:11px;color:var(--text3);margin:8px 0">No axiom data arrived in the current intelligence bundle &mdash; the ledger repopulates at the next close-out push.</div>';
-      }
-      axHtml += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">';
-      bucketMeta.forEach(function(m) {
-        var items = buckets[m.level] || [];
-        if (items.length === 0) return; // render only buckets the data populates (levels 0-1 are usually empty by design)
-        axHtml += '<div style="background:var(--bg2);border-left:3px solid ' + m.color + ';padding:10px 12px;border-radius:0 6px 6px 0">';
-        axHtml += '<div style="font-size:13px;font-weight:700;color:' + m.color + '">Level ' + m.level + ' — ' + m.name + '</div>';
-        axHtml += '<div style="font-size:10px;color:var(--text3);margin-bottom:8px">' + m.desc + '</div>';
-        axHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:6px">' + items.length + ' axiom' + (items.length === 1 ? '' : 's') + '</div>';
-        items.slice(0, 30).forEach(function(a) {
-          var fileDisp = (a.file || '').replace(new RegExp('^PhysProof/'), '');
-          axHtml += '<div style="padding:3px 0;border-bottom:1px dotted var(--border);font-size:10px">';
-          axHtml += '<div style="color:var(--text);font-weight:500;word-break:break-all">' + esc(a.name || '') + '</div>';
-          if (a.reason) axHtml += '<div style="color:var(--text3);font-size:9px;margin-top:1px">' + esc(a.reason) + '</div>';
-          if (fileDisp) axHtml += '<div style="color:var(--text4);font-size:9px;margin-top:1px">' + esc(fileDisp) + (a.line ? ':' + a.line : '') + '</div>';
-          axHtml += '</div>';
-        });
-        if (items.length > 30) axHtml += '<div style="font-size:9px;color:var(--text3);margin-top:4px">+ ' + (items.length - 30) + ' more</div>';
-        axHtml += '</div>';
-      });
-      axHtml += '</div></div>';
-      var axModal = document.getElementById('axiom-ledger-modal');
-      if (!axModal) {
-        axModal = document.createElement('div');
-        axModal.id = 'axiom-ledger-modal';
-        axModal.className = 'modal-overlay';
-        axModal.setAttribute('role', 'dialog');
-        axModal.setAttribute('aria-modal', 'true');
-        axModal.onclick = function(e) { if (e.target === axModal) closeModal('axiom-ledger-modal'); };
-        axModal.innerHTML = '<div class="modal-content modal-content-report">'
-          + '<button class="modal-close" aria-label="Close" onclick="closeModal(&apos;axiom-ledger-modal&apos;)">&times;</button>'
-          + '<div class="modal-body" id="axiom-ledger-modal-body"></div></div>';
-        document.body.appendChild(axModal);
-      }
-      document.getElementById('axiom-ledger-modal-body').innerHTML = axHtml;
-      openModal('axiom-ledger-modal');
-    });
+    renderAxiomLedgerModal();
     return;
   }
   if (which === 'bootstrap') {
@@ -7275,12 +7407,27 @@ function renderStats() {
       + '</div>';
   }
 
-  // Axiom ledger (session 253 redesign) — count axioms from intelligence data if available
-  var axStrat = (intelData && intelData.axiom_stratification) || null;
-  var axCount = (axStrat && axStrat.axioms) ? axStrat.axioms.length : null;
-  if (axCount !== null) {
+  // Axiom ledger (s253; s724 redesign). Data-source fix: push-dashboard ships
+  // the stratification list as intelligence.axioms — the old read of a never-
+  // arriving axiom_stratification key left this pill INVISIBLE on prod (the
+  // modal got the same fallback in 2026-07; the pill never did). Micro-viz:
+  // stacked ordinal bar of the trust-level composition, single hue, monotone
+  // opacity steps (L2 debt → L5 placeholder).
+  var _axSt = (intelData && intelData.axiom_stratification) || null;
+  var axL = (_axSt && _axSt.axioms) || (intelData && intelData.axioms) || null;
+  if (axL && axL.length) {
+    var _axByLv = {};
+    axL.forEach(function(a) { var lv = (typeof a.level === 'number') ? a.level : -1; _axByLv[lv] = (_axByLv[lv] || 0) + 1; });
+    var _axRamp = { 0: 26, 1: 40, 2: 54, 3: 68, 4: 84, 5: 100 };
+    var _axSegs = [0, 1, 2, 3, 4, 5].map(function(lv) {
+      var p = _axRamp[lv];
+      return { n: _axByLv[lv] || 0, color: (p === 100) ? 'var(--coral)' : ('color-mix(in srgb, var(--coral) ' + p + '%, transparent)') };
+    });
+    var _axNames = { 0: 'kernel', 1: 'mathlib', 2: 'mathlib debt', 3: 'physics standard', 4: 'physics extended', 5: 'placeholder' };
+    var _axComp = [0, 1, 2, 3, 4, 5].filter(function(lv) { return _axByLv[lv]; }).map(function(lv) { return _axByLv[lv] + ' ' + _axNames[lv]; }).join(' · ');
+    var axPillVal = '' + axL.length + vzMicroStackSvg(_axSegs, 26, 7, 'Trust-level composition: ' + _axComp);
     html += sep;
-    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;axioms&quot;)" title="Named axioms the library assumes, each stamped with a trust level from Mathlib Debt to Placeholder. Click for the full ledger &mdash; every entry, its file, and its reason."><div class="pp-stat-value" style="color:var(--coral)">' + axCount + '</div><div class="pp-stat-label">axioms</div></div>';
+    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;axioms&quot;)" title="Named axioms the library assumes — ' + _axComp + ' — each with a file, a reason, and a retirement path. Click for the trust ladder, the blast-radius panel, and the full untruncated ledger."><div class="pp-stat-value" style="color:var(--coral)">' + axPillVal + '</div><div class="pp-stat-label">axioms</div></div>';
   }
 
   // Emission analytics data (session 269) — merged into the sessions pill below instead of

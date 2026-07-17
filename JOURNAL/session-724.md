@@ -417,3 +417,29 @@ via request interception); inline-JS vm.Script valid; mobile overflow=0 at
 two `make deploy` runs with all four post-deploy layers green; final
 zero-pageerror probe against production confirmed 225 accordion charts
 render from live data.
+
+## Hypothesis test: axiom-ledger chart conversion (hb 451 falsifier run)
+
+Heartbeat 451 predicted pill-to-chart conversions surface data defects prose
+hides, falsifier: the axiom-ledger conversion finds zero. **The falsifier did
+not fire — three defects in one surface:** (1) the axioms pill read
+`intelData.axiom_stratification`, a key push-dashboard never ships, so the
+pill was INVISIBLE on production (the modal got the `intelligence.axioms`
+fallback in 2026-07; the pill never did); (2) the old modal truncated each
+trust level at 30 rows — 51 of Physics Extended's 81 axioms hidden behind a
+"+ 51 more"; (3) `stats.avg_trust_level` (2.3) averages NODE trust but sits
+beside `total_axioms`/`by_level` where every reader takes it for the axiom
+mean (3.18) — mislabel, not miscount. A fourth, softer catch: a name-by-name
+census (163 = 163, source vs report) initially flagged 3 "missing" axioms
+that turned out to be doc-comment prose tripping the census regex — the count
+itself is clean.
+
+Landed: pill fixed + micro stacked ordinal trust bar; modal rebuilt in the vz
+idiom (`renderAxiomLedgerModal`) — trust ladder with empty-by-design rungs
+made explicit, blast-radius panel (189/310 pristine nodes; the two-averages
+note names the s724 misreading), where-they-live file bars, untruncated
+per-level ledger, retirement + simulator link; push-dashboard ships
+`intelligence.axiom_stats`; the stratifier now also emits `avg_axiom_level` +
+`avg_node_trust_level` (legacy `avg_trust_level` kept for
+check-doc-freshness / release-audit). Probe 12/12 with local code + prod
+data; page JS vm-valid.
