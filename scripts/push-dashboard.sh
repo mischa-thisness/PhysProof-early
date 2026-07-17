@@ -102,7 +102,9 @@ try:
     import glob as _dg, re as _dre
     _drx = _dre.compile(r'^\s*theorem\s+(\w+_matches_derived)\b')
     _ditems = []
+    _dfiles_total = 0
     for _df in sorted(_dg.glob('PhysProof/Validation/**/*.lean', recursive=True)):
+        _dfiles_total += 1
         try:
             with open(_df) as _dfh:
                 for _dl in _dfh:
@@ -111,7 +113,15 @@ try:
                         _ditems.append({'thm': _dm.group(1), 'file': _df[len('PhysProof/'):]})
         except Exception:
             pass
-    sorry_db['derived_bounds'] = {'count': len(_ditems), 'items': _ditems[:40]}
+    # files_with/files_total power the derived pill's micro-meter and the
+    # modal's campaign waffle map; cap raised 40 -> 200 so the modal's
+    # per-file grouping sees every theorem (59 x ~90 B is ~5 KB, well
+    # within the sync budget).
+    _dfiles_with = len(set(_it['file'] for _it in _ditems))
+    sorry_db['derived_bounds'] = {
+        'count': len(_ditems), 'items': _ditems[:200],
+        'files_with': _dfiles_with, 'files_total': _dfiles_total,
+    }
 except Exception:
     pass
 
@@ -625,7 +635,7 @@ if os.path.isfile('data/experiment-benchmark.json'):
             _EB_ROW_FIELDS = (
                 'display_name', 'name', 'source_path', 'source_file', 'domain',
                 'pass', 'sorry_free', 'year', 'lab', 'doi', 'unit',
-                'value', 'uncertainty', 'theory_bound_name',
+                'value', 'uncertainty', 'theory_bound_name', 'theory_bound',
             )
             _ebRows = []
             for _e in (_eb.get('experiments') or []):

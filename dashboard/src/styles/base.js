@@ -1407,4 +1407,54 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .skip-nav:focus {
   top: 8px;
 }
+
+/* ===== vz-* — data-viz layer for the empirical/derived stat modals (s724 redesign).
+   Single-column report shell; magnitude charts are single-hue, status colors are
+   reserved for verdicts and always ride with an icon + word, never color alone. */
+.vz-report { padding: 26px 30px 30px; }
+.vz-hero-val { font-variant-numeric: normal; letter-spacing: -0.01em; }
+.vz-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.vz-fact { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 7px 11px 6px; min-width: 78px; }
+.vz-fact-val { font-size: 17px; font-weight: 700; color: var(--text); font-variant-numeric: normal; line-height: 1.1; }
+.vz-fact-label { font-size: 8.5px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; margin-top: 3px; }
+.vz-sec { margin: 22px 0 0; }
+.vz-cols { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; align-items: start; }
+.vz-svg { width: 100%; height: auto; display: block; }
+.vz-scroll { overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; }
+.vz-scroll::-webkit-scrollbar { height: 6px; }
+.vz-scroll::-webkit-scrollbar-thumb { background: var(--border3); border-radius: 3px; }
+.vz-panel { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; }
+.vz-flagrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.vz-flag-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 11px 13px; min-width: 0; }
+.vz-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 8.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid; border-radius: 9px; padding: 1px 8px; white-space: nowrap; }
+.vz-band-row { display: grid; grid-template-columns: minmax(140px, 1.1fr) minmax(150px, 1.6fr); gap: 6px 14px; padding: 9px 4px 10px; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); align-items: center; }
+.vz-band-row:last-child { border-bottom: none; }
+.vz-domrow { display: grid; grid-template-columns: minmax(108px, auto) minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 4px 2px; font-size: 10.5px; cursor: pointer; border-radius: 4px; }
+.vz-domrow:hover { background: color-mix(in srgb, var(--text3) 7%, transparent); }
+.vz-track { display: block; height: 9px; background: color-mix(in srgb, var(--cyan) 12%, transparent); border-radius: 4px; overflow: hidden; position: relative; }
+.vz-fill { display: block; height: 100%; border-radius: 4px; background: var(--cyan); }
+.vz-track-green { background: color-mix(in srgb, var(--green) 13%, transparent); }
+.vz-fill-green { background: var(--green); }
+.vz-waffle { display: grid; grid-template-columns: repeat(auto-fill, minmax(16px, 1fr)); gap: 3px; max-width: 360px; }
+.vz-cell { aspect-ratio: 1; border-radius: 3px; border: 1px solid color-mix(in srgb, var(--text3) 30%, transparent); background: transparent; cursor: pointer; transition: transform 0.1s ease; min-width: 0; }
+.vz-cell:hover { transform: scale(1.25); }
+.vz-cell-on { border-color: transparent; }
+.vz-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 9px; color: var(--text3); align-items: center; }
+.vz-key { display: inline-flex; align-items: center; gap: 5px; }
+.vz-swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.vz-foot { font-size: 9.5px; color: var(--text3); line-height: 1.55; margin-top: 8px; }
+.vz-exp-row { border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); padding: 6px 2px 7px; font-size: 10px; }
+.vz-exp-row:last-child { border-bottom: none; }
+.vz-links { font-size: 9px; color: var(--text3); display: flex; gap: 9px; flex-wrap: wrap; align-items: center; margin-top: 3px; }
+.vz-updown { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; }
+.vz-upcard { border-radius: 6px; padding: 10px 12px; font-size: 10px; line-height: 1.5; min-width: 0; }
+.vz-uparrow { align-self: center; font-size: 16px; color: var(--text3); }
+.pp-stat-micro { display: inline-block; margin-left: 5px; vertical-align: 6.5%; }
+@media (max-width: 760px) {
+  .vz-report { padding: 20px 16px 24px; }
+  .vz-cols { grid-template-columns: 1fr; gap: 18px; }
+  .vz-band-row { grid-template-columns: 1fr; gap: 5px; }
+  .vz-updown { grid-template-columns: 1fr; }
+  .vz-uparrow { transform: rotate(90deg); justify-self: center; }
+}
 `;

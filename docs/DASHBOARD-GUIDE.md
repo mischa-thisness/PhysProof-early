@@ -50,6 +50,29 @@ Top bar shows project-wide metrics (hover for explanations):
 
 Empirical coverage reads from paradigm data (loaded lazily from `/api/paradigm`).
 
+**Empirical + derived pills (s724 redesign).** Both pills carry inline micro-viz
+and open hand-built report modals (no longer `renderMetricReport` specs):
+
+- **empirical** — experiment count + a micro column-silhouette (one thin column
+  per domain, height ∝ count) + amber `▲N` when rows are failing. Modal is an
+  instrument panel: verdict fact chips, the **precision ladder** (every
+  experiment at log₁₀(σ/|value|), 7 labeled domain rows spanning 15 orders of
+  magnitude), the flagged rows told honestly (lithium-7 open tension + 2
+  mutation-test mutants), per-domain accordion ledger with **band-dot verdict
+  charts** (proved band as cyan wash, measurement dot ± σ whiskers in status
+  color), a century-of-measurements decade chart, top-labs chips + DOI meter,
+  and the strict 1σ FORMAL_BOUNDS cross-join, each row with its own band-dot
+  chart. Data: `intelligence.experiment_benchmark` (needs `theory_bound` in
+  `_EB_ROW_FIELDS` for the per-row charts).
+- **derived** — `⊢ N` + a micro meter of file coverage (`files_with/files_total`
+  from `sorry_db.derived_bounds`). Modal: asserted→derived upgrade diagram, the
+  **campaign waffle map** (one cell per Validation/ file, green depth = derived
+  theorem count), per-domain reach meters (file→domain via the experiment
+  benchmark, joined on file *basename* — benchmark rows carry basenames while
+  derived items carry full relative paths), theorem ledger grouped by file, and
+  the honest-scope panel (idioms deliberately not counted). Chart builders are
+  the `vz*` helpers in `shell.js`; styles in `styles/base.js` under `.vz-*`.
+
 **Intelligence links** (pill buttons in the extra stats area):
 
 | Button | Modal | Data source |
