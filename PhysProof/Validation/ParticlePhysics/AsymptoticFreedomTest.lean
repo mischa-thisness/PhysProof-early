@@ -505,4 +505,70 @@ theorem asymptotic_freedom_matches_derived :
 #check asymptotic_freedom_matches_derived
 assert_no_sorry asymptotic_freedom_matches_derived
 
+/-! ## One-loop slope lock: the MAGNITUDE of the running -/
+
+/-- **One-loop slope lock.** Everything above proves the SIGN of asymptotic
+    freedom (ordering, disjointness, β₀ > 0); this locks the MAGNITUDE:
+    the measured Δ(1/α_s) between M_Z and 1 TeV from this file's own
+    literals, 10000/876 − 10000/1180 = 38000/12921 ≈ 2.9409, and the
+    one-loop QCD prediction (b₀/2π)·ln(1 TeV/M_Z) with b₀(n_f=5) = 23/3,
+    i.e. (23/(6π))·ln(100000/9119) ≈ 2.9222, both land in [2.7, 3.15].
+
+    Honesty ledger — DERIVED (kernel): both band memberships, via exact
+    rationals, `Real.pi_gt_d6`/`pi_lt_d6`, `Real.log_two_gt_d9`/`lt_d9`,
+    and the elementary bracket 1 − 1/x ≤ ln x ≤ x − 1. CITED, not derived
+    in-repo: b₀(n_f=5) = 11 − 2·5/3 = 23/3 (Gross-Wilczek / Politzer 1973,
+    this file's REFERENCES) — `Constructive.betaCoefficient_SUN` is the
+    pure-gauge b₀ = 11; quark loops are not formalized. ASSERTED literals:
+    M_Z = 91.19 GeV, Q = 1000 GeV (scale choices matching the two
+    Measurements' provenance: PDG 2024 world average at M_Z; CMS 2015 jets
+    at 1 TeV). CONVENTION: n_f = 5 throughout [M_Z, 1 TeV]; with the top
+    threshold (n_f = 6 above m_t ≈ 172.7 GeV) the one-loop value drops to
+    ≈ 2.736 — still in-band, margin 0.036, so the band floor must NOT be
+    ratcheted above ≈ 2.73 without fixing the convention. PRECISION:
+    central values agree to 0.6%, but σ(measured Δ) ≈ ±0.62 (the CMS
+    ±0.0047 dominates) — this is a central-value lock, not an
+    uncertainty-weighted fit. FLIP: α_s(1 TeV) drifting to 0.095 gives
+    Δ ≈ 2.05, exiting the band; any ≳0.004 shift of either coupling
+    literal breaks the measured conjunct. The prediction conjunct is a
+    one-time arithmetic certificate; the empirical bite lives in the
+    measured conjunct sharing the band. -/
+theorem alpha_s_one_loop_slope_lock :
+    ((alpha_s_1tev.value : ℝ)⁻¹ - (alpha_s_mz.value : ℝ)⁻¹) ∈
+      Set.Icc (27/10 : ℝ) (63/20) ∧
+    (23 / (6 * Real.pi)) * Real.log (100000 / 9119) ∈
+      Set.Icc (27/10 : ℝ) (63/20) := by
+  constructor
+  · -- measured: 38000/12921 ≈ 2.9409 ∈ [2.7, 3.15]; pure rational arithmetic
+    norm_num [alpha_s_1tev, alpha_s_mz, Set.mem_Icc]
+  · -- predicted: ln(100000/9119) = 3·ln 2 + ln(12500/9119), then bracket
+    have hsplit : Real.log (100000 / 9119) =
+        Real.log (12500 / 9119) + 3 * Real.log 2 := by
+      rw [show (100000 / 9119 : ℝ) = (12500 / 9119) * 2 ^ 3 by norm_num,
+          Real.log_mul (by norm_num) (by positivity), Real.log_pow]
+      push_cast; ring
+    have hup : Real.log (12500 / 9119) ≤ 3381 / 9119 := by
+      have h := Real.log_le_sub_one_of_pos (x := (12500 / 9119 : ℝ)) (by norm_num)
+      linarith
+    have hlo : (3381 / 12500 : ℝ) ≤ Real.log (12500 / 9119) := by
+      have h := Real.one_sub_inv_le_log_of_pos (x := (12500 / 9119 : ℝ)) (by norm_num)
+      have hinv : ((12500 / 9119 : ℝ))⁻¹ = 9119 / 12500 := by norm_num
+      rw [hinv] at h; linarith
+    have hπl := Real.pi_gt_d6
+    have hπu := Real.pi_lt_d6
+    have h2l := Real.log_two_gt_d9
+    have h2u := Real.log_two_lt_d9
+    have hLlo : (23499 / 10000 : ℝ) ≤ Real.log (100000 / 9119) := by
+      rw [hsplit]; nlinarith
+    have hLup : Real.log (100000 / 9119) ≤ 24503 / 10000 := by
+      rw [hsplit]; nlinarith
+    rw [Set.mem_Icc]
+    refine ⟨?_, ?_⟩
+    · rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
+      nlinarith
+    · rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
+      nlinarith
+
+#check alpha_s_one_loop_slope_lock
+
 end PhysProof

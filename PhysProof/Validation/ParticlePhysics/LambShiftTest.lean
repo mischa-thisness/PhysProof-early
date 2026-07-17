@@ -145,6 +145,8 @@ PAPER: Lamb & Retherford, "Fine Structure of the Hydrogen Atom by a Microwave Me
 
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Real.Pi.Bounds
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -341,5 +343,102 @@ theorem lamb_shift_long_chain_QED_consistency_with_dirac_falsification :
    lamb_shift_falsifies_dirac⟩
 
 #check lamb_shift_long_chain_QED_consistency_with_dirac_falsification
+
+/-! ## Pass 28: leading-order derivation bracket for the QED window -/
+
+/-- Bethe logarithm ln k₀(2,0) = 2.811769893 for the hydrogen 2S state.
+    ASSERTED numerical input (tabulated; Drake & Swainson, Phys. Rev. A 41,
+    1243 (1990)): it is an infinite sum over the hydrogen spectrum with no
+    in-repo derivation route. Everything else in `lambShiftLeadingOrder_MHz`
+    is derived from the α⁻¹ and Ry literals. -/
+def betheLog2S : ℚ := 2811769893 / 1000000000
+
+/-- Leading-order (one-loop, order α(Zα)⁴) 2S self-energy + Uehling
+    vacuum-polarization contribution to the Lamb shift, in MHz:
+    (α³/(3π)) · Ry_MHz · (2 ln(1/α) − ln k₀(2S) + 19/30),
+    with α⁻¹ = 137.035999 and Ry·c = 3.28984196×10⁹ MHz (CODATA literals);
+    the 19/30 is the self-energy constant 5/6 minus the Uehling 1/5.
+    NOTE: this is the 2S piece only — NOT the full 2S-2P splitting (see the
+    bracket theorem's honest-scope note). -/
+noncomputable def lambShiftLeadingOrder_MHz : ℝ :=
+  ((137035999 : ℝ) / 1000000)⁻¹ ^ 3 / (3 * Real.pi) * 3289841960 *
+    (2 * Real.log ((137035999 : ℝ) / 1000000) - (betheLog2S : ℝ) + 19 / 30)
+
+/-- The leading-order value lands in [1035, 1041] MHz (true value ≈ 1039.3).
+    GENUINE bound: ln(137.035999) = 7 ln 2 + ln(137035999/128000000) with
+    `Real.log_two_gt_d9`/`lt_d9` and the elementary bracket
+    1 − 1/x ≤ ln x ≤ x − 1 (`Real.one_sub_inv_le_log_of_pos` /
+    `Real.log_le_sub_one_of_pos`), plus `Real.pi_gt_d6`/`pi_lt_d6`. The
+    interval arithmetic pins the value in [1038.69, 1039.96]; only
+    `betheLog2S` is asserted. -/
+theorem lambShiftLeadingOrder_band :
+    lambShiftLeadingOrder_MHz ∈ Set.Icc (1035 : ℝ) 1041 := by
+  have hπl := Real.pi_gt_d6
+  have hπu := Real.pi_lt_d6
+  have h2l := Real.log_two_gt_d9
+  have h2u := Real.log_two_lt_d9
+  have h3π : (0 : ℝ) < 3 * Real.pi := by positivity
+  have hsplit : Real.log ((137035999 : ℝ) / 1000000) =
+      Real.log ((137035999 : ℝ) / 128000000) + 7 * Real.log 2 := by
+    rw [show ((137035999 : ℝ) / 1000000) = (137035999 / 128000000) * 2 ^ 7 by norm_num,
+        Real.log_mul (by norm_num) (by positivity), Real.log_pow]
+    push_cast; ring
+  have hup : Real.log ((137035999 : ℝ) / 128000000) ≤ 9035999 / 128000000 := by
+    have h := Real.log_le_sub_one_of_pos
+      (x := ((137035999 : ℝ) / 128000000)) (by norm_num)
+    linarith
+  have hlo : (9035999 / 137035999 : ℝ) ≤ Real.log ((137035999 : ℝ) / 128000000) := by
+    have h := Real.one_sub_inv_le_log_of_pos
+      (x := ((137035999 : ℝ) / 128000000)) (by norm_num)
+    have hinv : (((137035999 : ℝ) / 128000000))⁻¹ = 128000000 / 137035999 := by
+      norm_num
+    rw [hinv] at h
+    linarith
+  have hLlo : (4917969 / 1000000 : ℝ) ≤ Real.log ((137035999 : ℝ) / 1000000) := by
+    rw [hsplit]; nlinarith
+  have hLup : Real.log ((137035999 : ℝ) / 1000000) ≤ 4922625 / 1000000 := by
+    rw [hsplit]; nlinarith
+  rw [Set.mem_Icc]
+  unfold lambShiftLeadingOrder_MHz
+  rw [show ((137035999 : ℝ) / 1000000)⁻¹ = 1000000 / 137035999 by norm_num]
+  simp only [betheLog2S]
+  push_cast
+  constructor
+  · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, le_div_iff₀ h3π]
+    nlinarith
+  · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_le_iff₀ h3π]
+    nlinarith
+
+/-- **Witness-depth upgrade (partial — coarse bracket).** The QED window
+    [1050, 1065] MHz is no longer ONLY a free literal: the in-house
+    leading-order value `lambShiftLeadingOrder_MHz` (≈ 1039.3 MHz) and the
+    window both sit inside the coarse bracket [1000, 1100] MHz.
+
+    **Honest scope.** The leading-order 2S value lands ≈ 18.5 MHz BELOW the
+    window: the same-order 2P₁/₂ terms (Bethe log ln k₀(2,1) = −0.0300167
+    and the anomalous-moment term, together ≈ +13 MHz — restoring the
+    classic one-loop splitting ≈ 1052 MHz) and genuinely higher-order
+    corrections (≈ +5.5 MHz) are NOT formalized here — the deficit is
+    mostly SAME-order 2P physics, not "higher-order terms". The window
+    itself remains the committed YAML literal; this theorem constrains it
+    (drift outside [1000, 1100] now fails a kernel check) without deriving
+    it — hence "bracket", not "*_matches_derived". DERIVED: conjuncts 1-2
+    (band membership via `lambShiftLeadingOrder_band`; containment by
+    arithmetic). COMMITTED: conjunct 3 reuses `lamb_shift_in_qed_window`.
+    Flip test: relocating/widening the window past [1000, 1100], or any
+    digit slip in α⁻¹, Ry, or the Bethe log, breaks a conjunct; a realistic
+    CODATA update in α's 10th digit does not (correctly). -/
+theorem lamb_shift_window_leading_order_bracket :
+    lambShiftLeadingOrder_MHz ∈ Set.Icc (1000 : ℝ) 1100 ∧
+      Set.Icc (1050 : ℝ) 1065 ⊆ Set.Icc (1000 : ℝ) 1100 ∧
+      lamb_shift_2s_2p.consistentWith (Set.Icc 1050 1065) := by
+  refine ⟨Set.Icc_subset_Icc (by norm_num) (by norm_num) lambShiftLeadingOrder_band,
+    ?_, lamb_shift_in_qed_window⟩
+  intro x hx
+  rw [Set.mem_Icc] at hx ⊢
+  exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
+#check lambShiftLeadingOrder_band
+#check lamb_shift_window_leading_order_bracket
 
 end PhysProof

@@ -153,7 +153,9 @@ the ratio m(0++)/sqrt(sigma) ~ 3.89 is consistent with the universal lattice pre
 and falsifies both massless spectrum theories (no confinement) and overly heavy glueball
 predictions (>3 GeV). The pion mass m_pi = 139.57 MeV is also encoded as the pseudo-
 Goldstone boson of chiral symmetry breaking, whose smallness relative to the proton mass
-is explained by the mass gap plus approximate chiral symmetry. This is the central
+(and to the confinement scale sqrt(sigma) — the kernel-backed variant, see
+chiral_scale_hierarchy_chain) is explained by the mass gap plus approximate chiral
+symmetry. This is the central
 experimental node in PhysProof's Yang-Mills mass gap programme.
 -/
 
@@ -295,6 +297,49 @@ theorem pion_mass_positive :
     (0 : ℝ) < (pion_mass_pdg.value : ℝ) := by
   simp [pion_mass_pdg]
 
+/-- Chiral scale hierarchy, kernel-backed with EXPLICIT MeV→GeV conversion:
+    m_π/1000 sits strictly below the confinement scale √σ, which sits
+    strictly below the mass gap m(0++), at full 1σ separation
+    (0.1396 < 0.430; 0.450 < 1.660 GeV). UNIT TRAP: `pion_mass_pdg` stores
+    MeV (139.57039) while every other node in this file stores GeV, yet all
+    carry `Dimension.energy`, so the type system cannot catch a naive
+    cross-node comparison — see `naive_pion_below_sigma_false`. The first
+    conjunct is a guard: it breaks if `pion_mass_pdg` is ever silently
+    migrated to GeV storage, which would otherwise leave the chain
+    vacuously true. HONESTY: all three values are ASSERTED lattice/PDG
+    literals (PDG 2022 ptac097; Bali 2000 PRD 62 054503; Morningstar &
+    Peardon 1999 PRD 60 034509); nothing is derived from chiral
+    perturbation theory — the name refers to the measured scale ordering
+    only. NOTE: the NARRATIVE's prose comparator for pion smallness is the
+    PROTON mass (938 MeV, QCDTest.lean, also MeV-stored); this theorem
+    kernel-backs the confinement-scale variant. This is a scale-hierarchy
+    lock, not a precision band: a realistic σ re-determination (420-465 MeV)
+    or any PDG pion revision does NOT flip it (factor ~3 margin). Flip
+    test: a /100 digit slip in the conversion breaks conjunct 2
+    (1.3957 > 0.43); a MeV→GeV storage migration breaks conjunct 1. -/
+theorem chiral_scale_hierarchy_chain :
+    (13957 : ℝ)/100000 < (pion_mass_pdg.value : ℝ) / 1000 ∧
+    ((pion_mass_pdg.value : ℝ) + pion_mass_pdg.uncertainty) / 1000 <
+      (string_tension.value : ℝ) - string_tension.uncertainty ∧
+    (string_tension.value : ℝ) + string_tension.uncertainty <
+      (glueball_0pp.value : ℝ) - glueball_0pp.uncertainty := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [pion_mass_pdg, string_tension, glueball_0pp]
+
+/-- HONEST NEGATION exhibiting the unit trap: the NAIVE (unconverted)
+    hierarchy premise "pion 1σ-upper < √σ 1σ-lower" — the exact hypothesis
+    `disjointFrom_of_upper_lt_lower` would need to place the pion below the
+    confinement scale — is FALSE, because 139.57 (MeV-stored) > 0.43
+    (GeV-stored). Worse, the symmetric `pion_mass_pdg.disjointFrom
+    string_tension` IS provable with the physically inverted ordering, so
+    the dimension tag alone cannot certify a cross-node comparison in this
+    file. This negation documents the trap only while the trap exists: it
+    breaks (correctly) if pion storage is ever converted to GeV. -/
+theorem naive_pion_below_sigma_false :
+    ¬ (((pion_mass_pdg.value : ℝ) + pion_mass_pdg.uncertainty) <
+        (string_tension.value : ℝ) - string_tension.uncertainty) := by
+  norm_num [pion_mass_pdg, string_tension]
+
 /-! ## TestablePrediction instances -/
 
 /-- Phantom type for the glueball mass gap test. -/
@@ -410,6 +455,8 @@ theorem heavy_glueball_falsified (T : Prop)
 #check glueball_mass_hierarchy
 #check glueball_string_ratio_consistent
 #check pion_mass_positive
+#check chiral_scale_hierarchy_chain
+#check naive_pion_below_sigma_false
 #check glueball_0pp_2pp_disjoint
 #check glueball_2pp_0mp_disjoint
 #check massless_spectrum_falsified

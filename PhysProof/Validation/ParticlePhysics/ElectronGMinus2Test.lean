@@ -47,7 +47,7 @@ contagion: 0
 -/
 
 /- PLAIN
-Picture two ultra-precise kitchen scales weighing the very same coin, each printing a reading with a tiny certified margin of error — drawn here as two short error bars on a number line. This file checks, by exact arithmetic, that the two margins don't quite overlap (a real near-miss, the amber gap between the bars), that both readings still sit inside one wider 'acceptable' band, and that neither reading is zero (the ruled-out mark at the far left) — the quantity being weighed is the electron's **anomalous magnetic moment**. Since pass 22 the file also does one genuine piece of quantum physics: it evaluates Schwinger's one-loop prediction alpha/(2*pi) from the measured fine-structure constant and proves it lands within 0.15% of the measured wobble — the first rung of the QED ladder, machine-checked.
+Picture two ultra-precise kitchen scales weighing the very same coin, each printing a reading with a tiny certified margin of error — drawn here as two short error bars on a number line. This file checks, by exact arithmetic, that the two margins don't quite overlap (a real near-miss, the amber gap between the bars), that both readings still sit inside one wider 'acceptable' band, and that neither reading is zero (the ruled-out mark at the far left) — the quantity being weighed is the electron's **anomalous magnetic moment**. Since pass 22 the file also does one genuine piece of quantum physics: it evaluates Schwinger's one-loop prediction alpha/(2*pi) from the measured fine-structure constant and proves it lands within 0.15% of the measured wobble; since pass 28 it stacks the Petermann-Sommerfield two-loop term on top and proves the two-loop sum agrees with the measurement to 2 parts in 10^8 — the first two rungs of the QED ladder, machine-checked.
 confidence: 74
 breaks: The scales-and-bars picture nails the proved interval disjointness, containment, and nonzero checks, but hides that one reading is a 12,672-diagram QED computation and the other a Penning-trap measurement, and that their near-miss is the still-open alpha tension.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -421,9 +421,81 @@ theorem schwinger_one_loop_overshoots :
   rw [hval, hunc]
   linarith [h.1]
 
+/-! ## Pass 28: the two-loop rung — Petermann-Sommerfield, derived -/
+
+/-- The Petermann (Helv. Phys. Acta 30, 407, 1957) / Sommerfield (Phys. Rev.
+    107, 328, 1957) two-loop QED coefficient
+    A₁⁽⁴⁾ = 197/144 + π²/12 − (π²/2)·ln 2 + (3/4)·ζ(3) = −0.328478965579…,
+    encoded as the truncated 12-digit CITED literal (exact rational; matches
+    the analytic form to 1.9×10⁻¹³). The analytic closed form is cited, NOT
+    formalized: this literal is asserted. -/
+def qedTwoLoopCoeff : ℚ := -328478965579 / 10 ^ 12
+
+/-- **Two-loop QED sum lands in `(0.0011596372, 0.0011596377)`** — `α/(2π)` +
+    c₂·(α/π)² at the encoded CODATA-2022 `α`, bracketed via the **d6** π
+    bounds. d4 is INSUFFICIENT here: π-sensitivity ≈ 3.7×10⁻⁴ smears a
+    10⁻⁴-wide π window into ±3.7×10⁻⁸ — wider than the ≈5.2×10⁻⁹ margin the
+    residual lock needs; d6 smears only ±3.7×10⁻¹⁰ (band-edge margins
+    9.9×10⁻¹¹ lower, 3.2×10⁻¹¹ upper at the d6 endpoints). -/
+theorem two_loop_sum_in_band :
+    (11596372 / 10 ^ 10 : ℝ) <
+        alphaCODATA2022 / (2 * Real.pi)
+          + (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2 ∧
+    alphaCODATA2022 / (2 * Real.pi)
+          + (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2
+        < 11596377 / 10 ^ 10 := by
+  have hα : alphaCODATA2022 = 10 ^ 9 / 137035999177 := by
+    unfold alphaCODATA2022
+    simp only [alpha_inverse_codata2022]
+    push_cast
+    norm_num
+  have hrw : alphaCODATA2022 / (2 * Real.pi)
+        + (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2
+      = (alphaCODATA2022 * Real.pi
+          + 2 * (qedTwoLoopCoeff : ℝ) * alphaCODATA2022 ^ 2) / (2 * Real.pi ^ 2) := by
+    have := Real.pi_ne_zero
+    field_simp
+  have h2π : (0 : ℝ) < 2 * Real.pi ^ 2 := by positivity
+  rw [hrw, hα]
+  constructor
+  · rw [lt_div_iff₀ h2π]
+    simp only [qedTwoLoopCoeff]
+    push_cast
+    nlinarith [Real.pi_gt_d6, Real.pi_lt_d6]
+  · rw [div_lt_iff₀ h2π]
+    simp only [qedTwoLoopCoeff]
+    push_cast
+    nlinarith [Real.pi_gt_d6, Real.pi_lt_d6]
+
+/-- **Two loops of QED reproduce the most precise measurement in physics to
+    2×10⁻⁸ (17 ppb relative):** `|a_e^{Fan 2023} − (α/(2π) + c₂(α/π)²)| < 2×10⁻⁸`.
+    The actual residual is +1.475×10⁻⁸, which matches the Laporta-Remiddi
+    three-loop term 1.181241456·(α/π)³ ≈ +1.480×10⁻⁸ *to within the four-loop
+    term* (≈ −5.6×10⁻¹¹) — NOT "precisely": three- and four-loop values are
+    cited prose here, not formalized. DERIVED: the inequality, from the
+    encoded a_e / α literals and d6 π bounds. ASSERTED: the c₂ literal
+    (analytic form cited). Flip test: a c₂ third-decimal typo (shifts the
+    sum ≈5×10⁻⁹ — the whole margin), a measured-literal digit slip, or
+    retreating to d4 π bounds each break the proof; dropping c₂ misses by
+    89×. Extends the pass-22 one-loop lock (2×10⁻⁶) by two orders of
+    magnitude; no committed band widened. -/
+theorem two_loop_qed_residual_derived :
+    |(electron_ae_measured.value : ℝ) -
+        (alphaCODATA2022 / (2 * Real.pi)
+          + (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2)| <
+      2 / 10 ^ 8 := by
+  have h := two_loop_sum_in_band
+  have hval : (electron_ae_measured.value : ℝ) = 115965218059 / 100000000000000 := by
+    simp [electron_ae_measured]
+  rw [abs_lt, hval]
+  constructor <;> linarith [h.1, h.2]
+
 #check alphaCODATA2022
 #check schwinger_term_in_band
 #check schwinger_term_matches_measured
 #check schwinger_one_loop_overshoots
+#check qedTwoLoopCoeff
+#check two_loop_sum_in_band
+#check two_loop_qed_residual_derived
 
 end PhysProof

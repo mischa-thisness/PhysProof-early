@@ -374,6 +374,36 @@ theorem sub_coherence_visibility_falsified :
   simp [Set.mem_Iic, moreva_2014_external_visibility] at hin
   norm_num at hin
 
+/-- **Falsifier/band disjointness lock.** The falsifier region `(-∞, 0.2]`
+    (the literal in `sub_coherence_visibility_falsified`) and the
+    Page-Wootters theory band `[0.5, 1]` (the `Moreva2014ExternalVisibilityTest`
+    instance bound) are disjoint subsets of ℝ — the prose claim that the
+    falsifier region lies wholly outside the theory-allowed window, made
+    kernel-checked for the first time.
+
+    Stated against `TestablePrediction.theoreticalBound` (not a hard-coded
+    band literal), mirroring `holevo_superluminal_rate_falsified`: any edit
+    dragging the instance band's floor below the falsifier threshold (a
+    forbidden widening) breaks the `change` step and this proof. HONESTY:
+    the `2/10` on the falsifier side is a transcribed copy of the literal
+    inside `sub_coherence_visibility_falsified` — that theorem's threshold
+    has no named definition to project, so the falsifier side is
+    prose-synced, not kernel-welded; raising the falsifier threshold there
+    would not break this theorem. Disjointness is DERIVED elementary
+    arithmetic over the projected bound: 0.2 < 0.5, margin 0.3.
+    Flip test: widening the instance band to `Set.Icc (1/10) 1` changes the
+    projected `theoreticalBound`, the `change` step fails, and the theorem
+    breaks — a genuine kernel tripwire on the forbidden-widening direction. -/
+theorem page_wootters_falsifier_band_disjointness :
+    Disjoint (Set.Iic (2/10 : ℝ))
+      (TestablePrediction.theoreticalBound
+        (alpha := Moreva2014ExternalVisibilityTest)) := by
+  change Disjoint (Set.Iic (2/10 : ℝ)) (Set.Icc (5/10 : ℝ) 1)
+  rw [Set.disjoint_left]
+  rintro r hr ⟨h_lo, _⟩
+  have hr' : r ≤ 2/10 := hr
+  linarith
+
 /-! ## Cross-reference: dual-observer witness -/
 
 /-- **Dual-observer witness.** Moreva 2014 simultaneously demonstrates
@@ -409,6 +439,7 @@ theorem moreva_dual_observer_high_coherence :
 #check moreva2014InternalStationarityTest_consistent
 #check pageWoottersQMCeilingTest_consistent
 #check sub_coherence_visibility_falsified
+#check page_wootters_falsifier_band_disjointness
 
 /-! ## Long-chain reasoning: dual-observer QM-ceiling band fits -/
 

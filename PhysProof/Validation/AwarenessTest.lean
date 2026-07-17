@@ -25,8 +25,8 @@ links:
   value: 0
   uncertainty: 0
   unit: "characters"
-  theory_bound: "[0, infinity)"
-  theory_bound_name: "A1 Alphabetization closure (∃ code, ...)"
+  theory_bound: "[0, 1000]"
+  theory_bound_name: "A1 Alphabetization closure (∃ code, ...) — 1000-char sanity cap"
   pass: true
   reference: "Mischa & Claude, Participatory Proof §4.1 (2026)"
   doi: ""
@@ -424,7 +424,12 @@ inductive AwarenessA4Test : Type
 /-- A1: closure-witness length in [0, 1000] characters. The true bound
     is [0, ∞); the finite upper limit is a sanity cap reflecting that
     an alphabetization closure by a program longer than 1000 characters
-    would merit scrutiny. -/
+    would merit scrutiny. The @experiment YAML advertises exactly this
+    capped band [0, 1000] (pass-28 alignment; previously "[0, infinity)"),
+    matching what `awarenessA1Test_consistent` kernel-certifies —
+    advertised = proved. The cap is an ASSERTED design bound, not a
+    derived quantity; tightening ∞ → 1000 also arms the bound-widening
+    ratchet's upper endpoint, which an infinite literal disarms. -/
 noncomputable instance : TestablePrediction AwarenessA1Test where
   theoreticalBound := Set.Icc 0 1000
   measurement := awareness_A1_witness_length
