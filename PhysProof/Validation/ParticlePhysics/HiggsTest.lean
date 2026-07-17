@@ -235,9 +235,12 @@ theorem higgs_quartic_lambda_derived :
   simp [higgs_mass_combined, higgs_vev]
   constructor <;> norm_num
 
-/-- The Higgs and W boson mass intervals are disjoint.
-    Higgs upper: 125.42 GeV, W lower: 80.35 GeV. But W < Higgs, so we show
-    the Higgs is heavier than 125 GeV and W is lighter than 81 GeV — disjoint. -/
+/-- The Higgs 1σ lower edge sits above an 81 GeV W-scale proxy:
+    `125.08 = 125.25 − 0.17 > 81`. Scalar comparison only — no W Measurement is
+    in scope in this file. The genuine Higgs–W INTERVAL disjointness against
+    `w_boson_mass_cms` (CMS 2024) is kernel-proved in CrossValidation.lean
+    (`higgs_w_distinct_particles`). (Docstring harmonized pass 28 — the prior
+    prose claimed an interval disjointness this scalar statement never proved.) -/
 theorem higgs_well_above_w_scale :
     (80 : ℝ) + 1 < (higgs_mass_combined.value : ℝ) - higgs_mass_combined.uncertainty := by
   simp [higgs_mass_combined]; norm_num
