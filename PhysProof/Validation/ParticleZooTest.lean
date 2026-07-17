@@ -614,19 +614,24 @@ the neutron bottle/beam tension toward the beam value (~888 s) breaks
 890 s upper edge); a digit slip in any exact-rational literal fails the
 underlying norm_num side conditions. (pass 28, s724.) -/
 
-/-- Phantom type for the Z boson mass testable prediction. -/
-inductive ZBosonMassTest : Type
+/-- Phantom type for the Z boson mass testable prediction (Zoo file's row).
+    Named `ZooZBosonMassTest` because `WBosonTest.lean` already declares a
+    `ZBosonMassTest` over ITS `z_boson_mass_pdg` row (same physical quantity,
+    different Measurement decl + band [91, 91.3]; this one certifies the
+    Zoo's wider EW window [88, 95]) — the cross-file value coherence is
+    kernel-locked by `z_mass_cross_file_kernel_lock` in WBosonTest. -/
+inductive ZooZBosonMassTest : Type
 
 /-- Z boson mass vs the EW precision-fit window [88, 95] GeV.
     Bound asserted (dashboard literal); measurement cited (PDG 2024);
     consistency derived via `z_boson_mass_consistent`. -/
-noncomputable instance : TestablePrediction ZBosonMassTest where
+noncomputable instance : TestablePrediction ZooZBosonMassTest where
   theoreticalBound := Set.Icc 88 95
   measurement := z_boson_mass
 
 /-- The Z mass prediction is consistent (kernel-proved from exact rationals). -/
-theorem zBosonMassTest_consistent :
-    TestablePrediction.isConsistent (alpha := ZBosonMassTest) := by
+theorem zooZBosonMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := ZooZBosonMassTest) := by
   change z_boson_mass.consistentWith (Set.Icc 88 95)
   exact z_boson_mass_consistent
 
@@ -860,8 +865,8 @@ theorem muonLifetimeTest_consistent :
 #check neutron_heavier_than_proton
 #check pion_mass_splitting
 #check lepton_mass_hierarchy
-#check ZBosonMassTest
-#check zBosonMassTest_consistent
+#check ZooZBosonMassTest
+#check zooZBosonMassTest_consistent
 #check ZBosonWidthTest
 #check zBosonWidthTest_consistent
 #check ElectronMassTest
