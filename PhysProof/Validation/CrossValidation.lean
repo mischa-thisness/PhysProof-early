@@ -104,6 +104,7 @@ PAPER: Popper, "The Logic of Scientific Discovery", Routledge (1959)
 import PhysProof.Validation.ParticlePhysics.BellTest
 import PhysProof.Validation.ParticlePhysics.GlueballTest
 import PhysProof.Validation.ParticlePhysics.WBosonTest
+import PhysProof.Validation.ParticlePhysics.HiggsTest
 import PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest
 
 set_option autoImplicit false
@@ -231,6 +232,29 @@ theorem w_z_distinct_particles :
     w_boson_mass_cms.disjointFrom z_boson_mass_pdg :=
   w_z_mass_disjoint
 
+/-- **Higgs–W cross-file interval disjointness (pass 28, honest-negation upgrade).**
+    The CMS 2024 W mass interval `[80.3503, 80.3701]` and the ATLAS+CMS Nature 607
+    (2022) Higgs mass interval `[125.08, 125.42]` are disjoint:
+    `80.3602 + 0.0099 = 80.3701 < 125.08 = 125.25 − 0.17`.
+
+    Upgrades `higgs_well_above_w_scale` (HiggsTest.lean), whose docstring claimed
+    Higgs–W interval disjointness while its statement only compared the Higgs lower
+    edge against the hardcoded scalar 81 — no W Measurement was in scope there.
+    Here the real `w_boson_mass_cms` is in scope and the disjointness is
+    kernel-proved from both files' literals.
+
+    Derived: the disjointness (norm_num over the two literals). Asserted: the
+    literals themselves (CMS 2024; ATLAS+CMS Nature 607, 2022 — cited in their
+    home files). Physically unsurprising (44.7 GeV gap); the theorem's job is
+    locking the CROSS-FILE literals: a transcription digit slip in either
+    Measurement (e.g. `803602/1000`) breaks this proof, which the scalar-81
+    version cannot detect. A realistic W-mass revision (even a CDF-2022-style
+    +73 MeV shift) does NOT break it. -/
+theorem higgs_w_distinct_particles :
+    w_boson_mass_cms.disjointFrom higgs_mass_combined :=
+  Measurement.disjointFrom_of_upper_lt_lower _ _
+    (by simp [w_boson_mass_cms, higgs_mass_combined]; norm_num)
+
 /-! ## Asymptotic freedom cross-validation -/
 
 /-- The extremal α_s pair (1 TeV vs τ mass) is disjoint — the third pair the
@@ -289,6 +313,7 @@ theorem glueball_spectrum_resolved :
 #check alpha_s_running_fully_resolved
 #check glueball_spectrum_resolved
 #check aspect_disjoint_from_2015_tests
+#check higgs_w_distinct_particles
 
 /-! ## Long-chain reasoning: cross-domain pairwise consistency bundle -/
 

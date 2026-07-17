@@ -11,7 +11,7 @@ relevance: The proton mass is the physical manifestation of the Yang-Mills mass 
   of its mass comes from QCD binding energy (the gap), not quark masses. This file
   formalizes PDG 2024 measurements and their consistency with a positive spectral gap.
 links:
-  - Workman et al. (Particle Data Group) 2024: Review of particle physics | https://doi.org/10.1103/PhysRevD.110.030001 | paper
+  - Navas et al. (Particle Data Group) 2024: Review of particle physics | https://doi.org/10.1103/PhysRevD.110.030001 | paper
   - d'Enterria et al. 2024: The strong coupling constant — state of the art and the decade ahead | https://arxiv.org/abs/2404.13618 | paper
 ---
 /- @experiment
@@ -24,8 +24,8 @@ links:
   theory_bound: "(0, 0.5)"
   theory_bound_name: "Perturbative QCD regime"
   pass: true
-  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
-  doi: "10.1093/ptep/ptac097"
+  reference: "PDG 2024, Navas et al. (Phys. Rev. D 110, 030001)"
+  doi: "10.1103/PhysRevD.110.030001"
   year: 2024
   lab: "PDG"
 - name: proton_mass_pdg
@@ -38,7 +38,7 @@ links:
   theory_bound_name: "Positive mass gap"
   pass: true
   reference: "PDG 2024 world average"
-  doi: "10.1093/ptep/ptac097"
+  doi: "10.1103/PhysRevD.110.030001"
   year: 2024
   lab: "PDG"
 - name: su3_gauge_dimension
@@ -92,8 +92,8 @@ then bound states like the proton must have mass ≥ Δ.
 
 ## References
 
-- PDG 2024: Workman et al., PTEP 2022, 083C01
-- doi: 10.1093/ptep/ptac097
+- PDG 2024: Navas et al., Phys. Rev. D 110, 030001 (2024)
+- doi: 10.1103/PhysRevD.110.030001
 -/
 
 /- NARRATIVE
@@ -110,11 +110,11 @@ mass the "smoking gun" for the mass gap's physical reality.
 -/
 
 /- REFERENCES
-PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
+PAPER: PDG 2024, Navas et al., "Review of Particle Physics", Phys. Rev. D 110, 030001 (2024)
   url: https://pdg.lbl.gov/
-  doi: 10.1093/ptep/ptac097
+  doi: 10.1103/PhysRevD.110.030001
   cited_by: 8000
-  "Proton mass m_p = 938.272088 +- 0.000006 MeV; alpha_s(M_Z) = 0.1180 +- 0.0009"
+  "Proton mass m_p = 938.272088 +- 0.000006 MeV; alpha_s(M_Z) = 0.1180 +- 0.0009 (edition harmonized pass 28: this entry was labeled PDG 2024 over the 2022-edition author/DOI — Workman/PTEP-2022 — whose alpha_s was 0.1179; the stored 0.1180 is the 2024/Navas number)"
 
 PAPER: Durr et al., "Ab Initio Determination of Light Hadron Masses", Science 322, 1224 (2008)
   url: https://doi.org/10.1126/science.1163233
@@ -131,6 +131,7 @@ PAPER: Yang & Mills, "Conservation of Isotopic Spin and Isotopic Gauge Invarianc
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.ParticleZooTest
+import PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest
 import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
@@ -143,11 +144,25 @@ set_option linter.style.longLine false
 namespace PhysProof
 
 /-- Strong coupling constant at the Z mass scale.
-    Reference: PDG 2024, Review of Particle Physics. -/
+    Reference: PDG 2024, Navas et al., Phys. Rev. D 110, 030001 (2024).
+
+    **Edition provenance (pass-28 correction).** The literals 0.1180 ± 0.0009
+    are the PDG **2024** world average — edition-checked against both
+    candidates: PDG 2022 (Workman et al., PTEP 2022, 083C01) reports
+    0.1179 ± 0.0009; PDG 2024 (Navas et al., Phys. Rev. D 110, 030001)
+    reports 0.1180 ± 0.0009. This def was previously half of a double
+    chimera: here a "PDG 2024" label sat over the PDG-2022 DOI
+    (10.1093/ptep/ptac097) and author (Workman), while the dashboard
+    links row paired "Workman et al. 2024" with the PDG-2024 DOI —
+    Workman is the 2022 edition's first author; Navas is 2024's.
+    Label, source, DOI, and author are harmonized to the edition the
+    value actually belongs to; the kernel-consumed value/uncertainty
+    are untouched. The same-literal twin `alpha_s_mz`
+    (AsymptoticFreedomTest) already carried the correct Navas citation. -/
 def strong_coupling_mz : Measurement where
   experimentName := "Strong coupling alpha_s(M_Z)"
-  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
-  doi := "10.1093/ptep/ptac097"
+  source := "PDG 2024, Navas et al., Phys. Rev. D 110, 030001 (2024)"
+  doi := "10.1103/PhysRevD.110.030001"
   year := 2024
   value := 1180 / 10000 -- 0.1180
   uncertainty := 9 / 10000 -- 0.0009
@@ -155,11 +170,22 @@ def strong_coupling_mz : Measurement where
   dimension := Dimension.dimensionless
 
 /-- Proton mass in MeV/c².
-    Reference: PDG 2024. -/
+    Reference: PDG 2024 world average (Navas et al., PRD 110, 030001).
+
+    **Edition provenance (pass-28 note).** The 6-decimal literal
+    938.272088 truncates the CODATA-2018-based 938.27208816 MeV carried
+    by the kernel-locked sibling `proton_mass_mev` (ParticleZooTest,
+    cited to Navas 2024) — see `proton_mass_pdg_truncation_exact`. The
+    figure is edition-insensitive between PDG 2022 and PDG 2024 at this
+    precision (both tables quote the CODATA-2018-based MeV conversion;
+    the CODATA-2022 value 938.27208943 appears in later listings).
+    Previously carried the PDG-2022 DOI under a "PDG 2024" label; DOI
+    harmonized to the 2024 edition matching the label and the sibling.
+    Value/uncertainty untouched. -/
 def proton_mass_pdg : Measurement where
   experimentName := "Proton mass m_p"
   source := "PDG 2024 world average"
-  doi := "10.1093/ptep/ptac097"
+  doi := "10.1103/PhysRevD.110.030001"
   year := 2024
   value := 938272088 / 1000000 -- 938.272088 MeV
   uncertainty := 6 / 1000000 -- 0.000006 MeV
@@ -272,15 +298,64 @@ theorem su3_dimension_popper_falsifier (n : ℕ)
   push_cast at hmem
   refine ⟨by linarith [hmem.1], by linarith [hmem.2]⟩
 
+/-! ### Pass 28: kernel witness for the strong_coupling_mz @experiment row -/
+
+/-- α_s(M_Z) lies in the perturbative-QCD regime `(0, 0.5)`. Certifies the
+    `strong_coupling_mz` @experiment row's `pass: true` at kernel level —
+    previously the dashboard green check rested on YAML alone (the defect
+    class of the NeutrinoTest pass-21 scaffold repair; this file's only
+    instances covered the proton and su(3) rows). The band is a REGIME
+    bound (perturbative QCD at the Z pole), not a derived prediction: the
+    literals 0.1180 ± 0.0009 are asserted from PDG, nothing here derives
+    them. The bound is the OPEN interval matching the YAML's `(0, 0.5)`
+    verbatim — a closed `[0, 0.5]` would widen it at the endpoints.
+    Twin decl: `alpha_s_mz` (AsymptoticFreedomTest) stores the same PDG
+    constant with identical literals, certified there against the closed
+    band `[0, 0.5]`; the exact cross-file lock is
+    `strong_coupling_mz_alpha_s_mz_duplicate_lock` below. Flip test: a
+    digit slip in either literal (`1180 → 11800` gives 1.18, breaking the
+    upper bound) or uncertainty inflation past 0.118 (breaking the strict
+    lower bound) refutes this theorem. -/
+inductive StrongCouplingMZTest : Type
+
+noncomputable instance : TestablePrediction StrongCouplingMZTest where
+  theoreticalBound := Set.Ioo 0 (1/2)
+  measurement := strong_coupling_mz
+
+/-- Consistency: `[0.1171, 0.1189] ⊂ (0, 0.5)`. Mirrors the in-file Ioo
+    idiom of `su3_dimension_matches_gauge_algebra`. -/
+theorem strongCouplingMZTest_consistent :
+    TestablePrediction.isConsistent (alpha := StrongCouplingMZTest) := by
+  change strong_coupling_mz.consistentWith (Set.Ioo 0 (1/2))
+  intro x hx
+  simp only [Measurement.interval, Set.mem_Icc] at hx
+  simp only [Set.mem_Ioo]
+  refine ⟨?_, ?_⟩
+  · calc (0 : ℝ) < (strong_coupling_mz.value : ℝ) - strong_coupling_mz.uncertainty := by
+          simp [strong_coupling_mz]; norm_num
+      _ ≤ x := hx.1
+  · calc x ≤ (strong_coupling_mz.value : ℝ) + strong_coupling_mz.uncertainty := hx.2
+      _ < 1/2 := by simp [strong_coupling_mz]; norm_num
+
+#check StrongCouplingMZTest
+#check @strongCouplingMZTest_consistent
+
 /-! ### Pass 23: the two-file proton-mass duplicate, locked exactly
 
 This file's `proton_mass_pdg` (6-decimal MeV) and `ParticleZooTest`'s
 `proton_mass_mev` (8-decimal MeV) are the SAME PDG constant stored twice —
-the suite's only cross-file duplicate of a *measured* (non-SI-frozen)
-constant found by the s708 shared-literal sweep. PDG mass tables DO get
-revised; a PDG-2026 refresh of one file without the other is a realistic
-drift no band catches (this file's only prior constraint was positivity).
-The truncation delta is an exact rational: locked below. -/
+one of (at least) two cross-file duplicates of a *measured* (non-SI-frozen)
+constant: the s708 shared-literal sweep surfaced this proton pair; the
+pass-28 recon surfaced the identical-literal α_s(M_Z) pair
+(`strong_coupling_mz` here × `alpha_s_mz` in AsymptoticFreedomTest,
+0.1180 ± 0.0009), locked in the pass-28 section below
+(`strong_coupling_mz_alpha_s_mz_duplicate_lock`). The former "suite's
+only duplicate" wording was a pass-23 overclaim — an identical shared
+literal is exactly what a shared-literal sweep targets, and the α_s pair
+was live at that time. PDG mass tables DO get revised; a PDG-2026 refresh
+of one file without the other is a realistic drift no band catches (this
+file's only prior constraint was positivity). The truncation delta is an
+exact rational: locked below. -/
 
 /-- **Exact two-file truncation delta (pass 23).** The 8-decimal and
     6-decimal encodings of the PDG proton mass differ by exactly
@@ -305,6 +380,29 @@ theorem proton_mass_pdg_within_sigma :
 
 #check @proton_mass_pdg_truncation_exact
 #check @proton_mass_pdg_within_sigma
+
+/-! ### Pass 28: the two-file α_s(M_Z) duplicate, locked exactly -/
+
+/-- **Exact two-file duplicate lock (pass 28).** `strong_coupling_mz` (this
+    file) and the canonical `alpha_s_mz` (`AsymptoticFreedomTest`, canonical
+    per the 2026-05-29 dedup that removed FundamentalConstantsTest's copy)
+    are the SAME PDG world-average α_s(M_Z) stored twice with identical
+    rational literals: value 1180/10000 (0.1180), uncertainty 9/10000
+    (0.0009). The equality is kernel-derived; the value itself is asserted
+    from PDG 2024 (Navas et al., PRD 110, 030001 — this file's record was
+    edition-harmonized to that citation in this same pass; it previously
+    carried the PDG-2022 DOI, whose reported average was 0.1179 ± 0.0009).
+    Flip test: a PDG-2026 refresh of either file without the other (value
+    or uncertainty) breaks this lock — exactly the drift that occurred
+    between the 2022 (0.1179) and 2024 (0.1180) editions, and which no
+    committed band would catch (this file's only prior α_s constraint was
+    the wide perturbative-regime band, YAML-only until pass 28). -/
+theorem strong_coupling_mz_alpha_s_mz_duplicate_lock :
+    strong_coupling_mz.value = alpha_s_mz.value ∧
+    strong_coupling_mz.uncertainty = alpha_s_mz.uncertainty := by
+  refine ⟨?_, ?_⟩ <;> simp only [strong_coupling_mz, alpha_s_mz]
+
+#check @strong_coupling_mz_alpha_s_mz_duplicate_lock
 
 end PhysProof
 

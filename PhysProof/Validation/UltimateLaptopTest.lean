@@ -95,17 +95,26 @@ theoretical ceiling.
 
 Lloyd's 2000 derivation gives `ops/sec ≤ 2 m c² / (π ℏ) ≈ 5.4258 × 10⁵⁰`
 for 1 kg of mass. Both measured devices use ~10⁻⁹ kg of effective
-silicon mass for active computation, so even *normalized to mass*,
-they sit ~10³⁰ orders of magnitude below the per-kilogram ceiling.
-The headline observation: **no physical computer ever built has come
-within 10⁴⁰ orders of magnitude of the ML / Lloyd bound.**
+silicon mass for active computation (an asserted engineering estimate,
+not a Measurement), so even *normalized to mass* they sit a factor of
+~10²⁹–10³² (≈ 29–32 orders of magnitude) below the per-kilogram ceiling
+(2025: 1.5 × 10²² ops/s/kg → factor 3.6 × 10²⁸; 2003: 3 × 10¹⁸ →
+1.8 × 10³²). The headline observation: **no physical computer ever
+built has come within a factor of 10³⁷ of the ML / Lloyd bound** —
+kernel-proved for the 2025 anchor (`lloyd_headline_gap_derived`
+brackets the raw gap in `(10³⁷, 10³⁸)`) and for the 2003 anchor
+(`lloyd_2003_gap_derived`, gap ≈ 1.8 × 10⁴¹). Lloyd's own "~10⁴⁰"
+figure was correct for 2000-era machines; 2025 commodity hardware has
+closed ~3 of those 40 orders.
 
 This is not because the bound is wrong — it is because every existing
 computer encodes one logical bit using ~10⁹ degrees of freedom (charge
 carriers in a transistor channel) and uses ~10⁻¹⁰ of available rest
-energy for switching. The remaining ~10⁴⁰ factor is the gap between
-"redundant, low-energy, high-reliability engineering" and "ultimate
-physical limit, single-degree-of-freedom, near-thermonuclear-density."
+energy for switching. Those two engineering factors account for ~10¹⁹
+of the ~3.6 × 10³⁷ raw gap; the remaining ~10¹⁸-¹⁹ sits in the ratio of
+the switching timescale to the ℏ/⟨E⟩ orthogonalization time. All three
+factors are order-of-magnitude engineering assertions, not
+kernel-checked.
 
 ## Falsifier
 
@@ -148,7 +157,7 @@ TEXTBOOK: Moore, "Cramming more components onto integrated circuits", Electronic
   url: https://web.archive.org/web/20191108081834/https://www.intel.com/content/dam/www/public/us/en/documents/papers/moores-law-electronics.pdf
   doi: 10.1109/JPROC.1998.658762
   cited_by: 17000
-  "Original observation that transistor density doubles every ~24 months. Together with the Lloyd ceiling, defines the physically-bounded trajectory: ~40 orders of magnitude remain between 2025 commodity computers and the ultimate physical limit."
+  "Original observation that transistor density doubles every ~24 months. Together with the Lloyd ceiling, defines the physically-bounded trajectory: ~37-38 orders of magnitude remain between 2025 commodity computers and the ultimate physical limit (kernel-bracketed: lloyd_headline_gap_derived)."
 
 PAPER: Margolus & Levitin, "The maximum speed of dynamical evolution", Physica D 120, 188 (1998)
   url: https://arxiv.org/abs/quant-ph/9710043
@@ -429,6 +438,21 @@ theorem lloyd_headline_gap_derived :
   simp only [apple_m4_max_2025_ops_per_second]
   constructor <;> norm_num
 
+/-- **The 2003 anchor's gap, priced against the DERIVED ceiling (pass 28)**:
+    `10⁴¹ × (2003 commodity) < 4c²/h < 10⁴² × (2003 commodity)` —
+    exact gap ≈ 1.8 × 10⁴¹, i.e. 2000-era machines really were
+    ~10⁴⁰-10⁴¹ below the bound; Lloyd's printed "~10⁴⁰" was
+    era-correct. Asserted in prose above; bracketed here. Flip test:
+    any drift of the 2003 literal (`3 × 10⁹`) or of the SI-exact
+    `c`/`h` literals inside `lloydCeilingDerived` breaks this bracket
+    by `norm_num`. -/
+theorem lloyd_2003_gap_derived :
+    10 ^ 41 * commodity_laptop_2003_ops_per_second.value < lloydCeilingDerived ∧
+    lloydCeilingDerived < 10 ^ 42 * commodity_laptop_2003_ops_per_second.value := by
+  unfold lloydCeilingDerived
+  simp only [commodity_laptop_2003_ops_per_second]
+  constructor <;> norm_num
+
 /-- **Co-lock: the two Foundations sibling literals carry the same
     printed value** (`liter_laptop` / `black_hole_computer`,
     `Foundations/InformationThermodynamics/UltimateLaptop.lean`) — so a
@@ -453,6 +477,7 @@ theorem lloyd_foundations_siblings_match_derived_4digit :
 #check lloyd_literal_matches_derived_4digit
 #check lloyd_falsifier_outer_bounds_both
 #check lloyd_headline_gap_derived
+#check lloyd_2003_gap_derived
 /-- **Co-lock, fourth copy (s708 fleet catch):** `GaiaSimulation.lean`'s
     `ultimateLaptop_ops_per_kg` carries the same printed literal — now
     covered by the same 4-digit bracket, so the printed value's flip
@@ -465,7 +490,102 @@ theorem lloyd_gaia_sibling_matches_derived_4digit :
   rw [abs_lt]
   constructor <;> norm_num
 
+/-- **The exclusion, composed on-kernel (pass 28):** the SI-exact `4c²/h`
+    (`lloydCeilingDerived`) is NOT in the committed 5-digit band
+    `[54257,54259]×10⁴⁶` and NOT in the printed Measurement's uncertainty
+    interval. The published-surface prose (@experiment: "sits 1.3×10⁴⁶
+    below this band's lower edge"; s708 docstring: "outside its stated
+    1×10⁴⁶ uncertainty") was until now entailed only off-kernel via
+    `lloydCeilingDerived_bracket` + `lloyd_printed_si_gap_in_band` through
+    the mental step σ = 1×10⁴⁶; this theorem is the kernel copy.
+    Derived vs asserted: `lloydCeilingDerived` is exact SI-2019 defined-
+    constant arithmetic; the band/interval center is Lloyd's printed
+    (asserted) Nature 406 literal. The band conjunct keys on the band
+    literals; the interval conjunct keys on the Measurement's σ field — a
+    σ inflation to ≥ 1.31×10⁴⁶ breaks the second conjunct independently;
+    a value "fix" to the derived number breaks both (correctly forcing
+    the prose to be updated). Not a band change — ratchet respected. -/
+theorem lloydCeilingDerived_not_in_committed_band_nor_interval :
+    lloydCeilingDerived ∉ Set.Icc (54257 * 10 ^ 46 : ℚ) (54259 * 10 ^ 46) ∧
+    (lloydCeilingDerived : ℝ) ∉ lloyd_2000_ultimate_ceiling_ops_per_second.interval := by
+  constructor
+  · rintro ⟨hlo, _⟩
+    unfold lloydCeilingDerived at hlo
+    norm_num at hlo
+  · intro h
+    simp only [Measurement.interval, Set.mem_Icc,
+      lloyd_2000_ultimate_ceiling_ops_per_second] at h
+    have hq : (54258 * 10 ^ 46 : ℚ) - 1 * 10 ^ 46 ≤ lloydCeilingDerived := by
+      exact_mod_cast h.1
+    unfold lloydCeilingDerived at hq
+    norm_num at hq
+
 #check lloyd_foundations_siblings_match_derived_4digit
 #check lloyd_gaia_sibling_matches_derived_4digit
+#check lloydCeilingDerived_not_in_committed_band_nor_interval
+
+/-! ### Pass 28: kernel witnesses for the two @experiment nodes without
+    TestablePrediction instances
+
+Until pass 28 only the apple node had a `TestablePrediction` instance;
+the commodity-2003 and lloyd-ceiling @experiment rows showed
+`pass: true` on YAML alone. The two instances below put both rows'
+interval-containment claims on-kernel. -/
+
+inductive Commodity_2003_BelowLloydCeiling : Type
+
+/-- The 2003 commodity laptop `(3×10⁹) ± (1×10⁹)` lies in
+    `[0, 5.5×10⁵⁰]` — the same Lloyd-ceiling band as the apple
+    instance. Kernel-backs the @experiment `pass: true`; in particular
+    the previously unwitnessed lower edge `0 ≤ 2×10⁹ = v−σ`. Flip
+    test: σ-inflation past `3×10⁹` breaks the lower edge; the ordering
+    theorem `commodity_2003_below_apple_2025` never checked either
+    edge. -/
+noncomputable instance : TestablePrediction Commodity_2003_BelowLloydCeiling where
+  theoreticalBound := Set.Icc 0 ((55 : ℚ) * 10 ^ 49)
+  measurement := commodity_laptop_2003_ops_per_second
+
+/-- **Consistency proof.** The 2003 commodity measurement
+    `(3 × 10⁹) ± (1 × 10⁹)` is consistent with the Lloyd bound
+    `[0, 5.5 × 10⁵⁰]`. Closes by interval containment. -/
+theorem commodity_2003_consistent_with_lloyd_ceiling :
+    TestablePrediction.isConsistent (alpha := Commodity_2003_BelowLloydCeiling) := by
+  change commodity_laptop_2003_ops_per_second.consistentWith
+         (Set.Icc (0 : ℝ) ((55 : ℝ) * 10 ^ 49))
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> norm_num [commodity_laptop_2003_ops_per_second]
+
+inductive Lloyd_Ceiling_PrintedBand : Type
+
+/-- **Self-band, named honestly:** the band `[5.4257, 5.4259]×10⁵⁰` IS
+    the printed value's own `value +- σ` interval (source-fidelity band
+    for Lloyd's Nature 406 figure), NOT an independent theoretical
+    prediction — per `lloyd_ceiling_in_band`'s "by construction"
+    admission. Content beyond that theorem: full interval containment
+    locks BOTH the value literal (any 5th-digit flip breaks an edge)
+    AND the σ literal (any inflation past `1×10⁴⁶` breaks both edges);
+    the center-only check never constrained σ. Derived-vs-asserted:
+    all four numbers are asserted literals from the cited source; the
+    SI-2019 derived value sits below this band (see
+    `lloyd_printed_si_gap_in_band`). -/
+noncomputable instance : TestablePrediction Lloyd_Ceiling_PrintedBand where
+  theoreticalBound := Set.Icc ((54257 : ℚ) * 10 ^ 46) ((54259 : ℚ) * 10 ^ 46)
+  measurement := lloyd_2000_ultimate_ceiling_ops_per_second
+
+/-- **Consistency proof (self-band drift lock).** The printed literal's
+    full interval `[54257, 54259]×10⁴⁶` is contained in the committed
+    band — with equality at both edges, so ANY σ-inflation or 5th-digit
+    value flip breaks it. -/
+theorem lloyd_printed_value_consistent_with_own_band :
+    TestablePrediction.isConsistent (alpha := Lloyd_Ceiling_PrintedBand) := by
+  change lloyd_2000_ultimate_ceiling_ops_per_second.consistentWith
+         (Set.Icc ((54257 : ℝ) * 10 ^ 46) ((54259 : ℝ) * 10 ^ 46))
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [lloyd_2000_ultimate_ceiling_ops_per_second] <;> norm_num
+
+#check Commodity_2003_BelowLloydCeiling
+#check commodity_2003_consistent_with_lloyd_ceiling
+#check Lloyd_Ceiling_PrintedBand
+#check lloyd_printed_value_consistent_with_own_band
 
 end PhysProof
