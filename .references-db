@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-14T10:22:14.363367",
+  "generated": "2026-07-16T19:13:43.994544",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -15934,9 +15934,9 @@
       "references": [
         {
           "type": "PAPER",
-          "citation": "PDG 2024, Workman et al., \"Review of Particle Physics\", PTEP 2022, 083C01",
+          "citation": "PDG 2024, Navas et al., \"Review of Particle Physics\", Phys. Rev. D 110, 030001 (2024)",
           "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf",
-          "doi": "10.1093/ptep/ptac097",
+          "doi": "10.1103/PhysRevD.110.030001",
           "arxiv": null,
           "abstract": null,
           "cited_by": 8000,
@@ -15944,6 +15944,20 @@
           "description": "World average alpha_s(M_Z) = 0.1180 +- 0.0009 and running coupling review",
           "urls": [
             "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "PDG 2014, Olive et al., \"Review of Particle Physics\", Chin. Phys. C 38, 090001 (2014)",
+          "url": "https://pdg.lbl.gov/2014/reviews/rpp2014-rev-qcd.pdf",
+          "doi": "10.1088/1674-1137/38/9/090001",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 12000,
+          "open_access": null,
+          "description": "tau pre-average alpha_s(M_tau^2) = 0.330 +- 0.014, unchanged from the 2012 review",
+          "urls": [
+            "https://pdg.lbl.gov/2014/reviews/rpp2014-rev-qcd.pdf"
           ]
         },
         {
@@ -16163,8 +16177,8 @@
       "references": [
         {
           "type": "PAPER",
-          "citation": "PDG 2024, Workman et al., \"Review of Particle Physics\", PTEP 2022, 083C01",
-          "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf",
+          "citation": "PDG 2022, Workman et al., \"Review of Particle Physics\", PTEP 2022, 083C01",
+          "url": "https://pdg.lbl.gov/2022/reviews/rpp2022-rev-ckm-matrix.pdf",
           "doi": "10.1093/ptep/ptac097",
           "arxiv": null,
           "abstract": null,
@@ -16172,7 +16186,7 @@
           "open_access": null,
           "description": "CKM matrix element world averages and Jarlskog invariant",
           "urls": [
-            "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf"
+            "https://pdg.lbl.gov/2022/reviews/rpp2022-rev-ckm-matrix.pdf"
           ]
         },
         {
@@ -16218,7 +16232,7 @@
           ]
         }
       ],
-      "narrative": "This file encodes the CKM matrix elements and Jarlskog invariant from PDG 2024, testing\nthe Standard Model's flavor structure and CP violation. The CKM hierarchy |V_ud| > |V_us|\n> |V_cb| is proved formally, reflecting the approximate diagonal structure parametrized by\npowers of the Cabibbo angle lambda ~ 0.225. First-row unitarity |V_ud|^2 + |V_us|^2 is\nverified to lie in [0.998, 1.001], consistent with three-generation unitarity. The\nJarlskog invariant J = (3.08 +- 0.15) x 10^{-5} is proved strictly positive (confirming\nCP violation exists in the Standard Model) and strictly less than 10^{-4} (confirming the\nviolation is highly suppressed). Any theory predicting J < 10^{-7} is falsified. The\nsmallness of J explains why Standard Model baryogenesis is insufficient to account for\nthe observed matter-antimatter asymmetry, pointing to BSM CP violation. Since pass 22\nthe Kobayashi-Maskawa three-generation NECESSITY is kernel-checked at its kinematic\ncore: the two-generation Jarlskog quartet is proved identically real for every U(2)\nmatrix (two_generation_jarlskog_vanishes), so the measured J > 0 is a kernel-checked\nincompatibility with any two-generation quark sector\n(three_generations_required_matches_derived).",
+      "narrative": "This file encodes the CKM matrix elements and Jarlskog invariant from PDG 2022, testing\nthe Standard Model's flavor structure and CP violation. The CKM hierarchy |V_ud| > |V_us|\n> |V_cb| is proved formally, reflecting the approximate diagonal structure parametrized by\npowers of the Cabibbo angle lambda ~ 0.225. First-row unitarity |V_ud|^2 + |V_us|^2 is\nverified to lie in [0.998, 1.001], consistent with three-generation unitarity. The\nJarlskog invariant J = (3.08 +- 0.15) x 10^{-5} is proved strictly positive (confirming\nCP violation exists in the Standard Model) and strictly less than 10^{-4} (confirming the\nviolation is highly suppressed). Any theory predicting J < 10^{-7} is falsified. The\nsmallness of J explains why Standard Model baryogenesis is insufficient to account for\nthe observed matter-antimatter asymmetry, pointing to BSM CP violation. Since pass 22\nthe Kobayashi-Maskawa three-generation NECESSITY is kernel-checked at its kinematic\ncore: the two-generation Jarlskog quartet is proved identically real for every U(2)\nmatrix (two_generation_jarlskog_vanishes), so the measured J > 0 is a kernel-checked\nincompatibility with any two-generation quark sector\n(three_generations_required_matches_derived).",
       "plain": {
         "text": "Picture three lanes of traffic where cars almost always stay put; once in a while one drifts sideways, and the bigger the jump the rarer it gets. This file writes down the measured drift-frequencies between quark types \u2014 three bars that step down in the expected order, with the first two bracketed because they nearly fill up to one, exactly as a tidy mixing chart should. It also pins down a tiny number, the **Jarlskog invariant**, proving it sits genuinely above zero (so nature treats matter and antimatter slightly differently) yet sits far below the amber level that would be needed to explain why the universe ended up made of matter rather than nothing.",
         "confidence": 60,
@@ -16459,7 +16473,7 @@
         },
         {
           "type": "PAPER",
-          "citation": "PDG 2024, Workman et al., \"Review of Particle Physics\", PTEP 2022, 083C01",
+          "citation": "PDG 2022, Workman et al., \"Review of Particle Physics\", PTEP 2022, 083C01",
           "url": "https://pdg.lbl.gov/",
           "doi": "10.1093/ptep/ptac097",
           "arxiv": null,
@@ -16512,7 +16526,7 @@
         },
         {
           "type": "PAPER",
-          "citation": "PDG 2024, Workman et al., \"Review of Particle Physics\", PTEP 2022, 083C01",
+          "citation": "PDG 2022, Workman et al., \"Review of Particle Physics\", PTEP 2022, 083C01",
           "url": "https://pdg.lbl.gov/",
           "doi": "10.1093/ptep/ptac097",
           "arxiv": null,
@@ -16657,7 +16671,7 @@
         },
         {
           "type": "PAPER",
-          "citation": "PDG 2024, Workman et al., \"Review of Particle Physics\", PTEP 2022, 083C01",
+          "citation": "PDG 2022, Workman et al., \"Review of Particle Physics\", PTEP 2022, 083C01",
           "url": "https://pdg.lbl.gov/",
           "doi": "10.1093/ptep/ptac097",
           "arxiv": null,
@@ -16682,14 +16696,14 @@
       "references": [
         {
           "type": "PAPER",
-          "citation": "PDG 2024, Workman et al., \"Review of Particle Physics\", PTEP 2022, 083C01",
+          "citation": "PDG 2024, Navas et al., \"Review of Particle Physics\", Phys. Rev. D 110, 030001 (2024)",
           "url": "https://pdg.lbl.gov/",
-          "doi": "10.1093/ptep/ptac097",
+          "doi": "10.1103/PhysRevD.110.030001",
           "arxiv": null,
           "abstract": null,
           "cited_by": 8000,
           "open_access": null,
-          "description": "Proton mass m_p = 938.272088 +- 0.000006 MeV; alpha_s(M_Z) = 0.1180 +- 0.0009",
+          "description": "Proton mass m_p = 938.272088 +- 0.000006 MeV; alpha_s(M_Z) = 0.1180 +- 0.0009 (edition harmonized pass 28: this entry was labeled PDG 2024 over the 2022-edition author/DOI \u2014 Workman/PTEP-2022 \u2014 whose alpha_s was 0.1179; the stored 0.1180 is the 2024/Navas number)",
           "urls": [
             "https://pdg.lbl.gov/"
           ]
@@ -16735,9 +16749,9 @@
       "references": [
         {
           "type": "PAPER",
-          "citation": "PDG 2024, Workman et al., \"Review of Particle Physics\", PTEP 2022, 083C01",
+          "citation": "PDG 2024, S. Navas et al., \"Review of Particle Physics\", Phys. Rev. D 110, 030001 (2024)",
           "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-quark-masses.pdf",
-          "doi": "10.1093/ptep/ptac097",
+          "doi": "10.1103/PhysRevD.110.030001",
           "arxiv": null,
           "abstract": null,
           "cited_by": 8000,
@@ -16870,16 +16884,16 @@
         },
         {
           "type": "PAPER",
-          "citation": "PDG 2024, Workman et al., \"Review of Particle Physics\", PTEP 2022, 083C01",
-          "url": "https://pdg.lbl.gov/",
-          "doi": "10.1093/ptep/ptac097",
+          "citation": "PDG 2024, Navas et al., \"Review of Particle Physics\", Phys. Rev. D 110, 030001 (2024)",
+          "url": "https://doi.org/10.1103/PhysRevD.110.030001",
+          "doi": "10.1103/PhysRevD.110.030001",
           "arxiv": null,
           "abstract": null,
           "cited_by": 8000,
           "open_access": null,
-          "description": "Top quark mass world average: m_t = 172.57 +- 0.29 GeV",
+          "description": "Top quark mass world average: m_t = 172.57 +- 0.29 GeV (2024 Listings average; PDG 2022 Workman/PTEP gave 172.69 +- 0.30 \u2014 edition DOI corrected pass-28)",
           "urls": [
-            "https://pdg.lbl.gov/"
+            "https://doi.org/10.1103/PhysRevD.110.030001"
           ]
         }
       ],
@@ -16962,9 +16976,9 @@
           ]
         }
       ],
-      "narrative": "This file is PhysProof's complete encoding of the measured particle spectrum\n-- 13 masses, one width, and two lifetimes from the PDG 2024 Review of Particle\nPhysics. Every entry is represented as a rational with its official uncertainty\nand is proved to fall inside a Standard-Model-consistent theoretical window.\nBeyond the raw numbers, three cross-validation theorems formally encode\nqualitative structure that the Standard Model must reproduce: the neutron is\nheavier than the proton (isospin breaking by the d-u quark mass difference\nand electromagnetic self-energy), the charged pion is heavier than the neutral\n(leading-order electromagnetic splitting), and the lepton mass hierarchy\nm_e < m_mu < m_tau orders the three generations. These inequalities are proved\ndirectly from the encoded values, meaning they become regressions that fire\nthe moment a PDG update reshuffles central values. Physically, this file\nsupplies the experimental anchors for every downstream Yang-Mills and\nGUT-target theorem: the proton mass is where ~99% of ordinary matter's mass\ncomes from via QCD binding, making it the numerical witness of the mass gap\nproblem Yang-Mills aims to solve; the Z mass and width anchor electroweak\nfits; the charmonium and bottomonium entries test heavy-quark effective theory.",
+      "narrative": "This file is PhysProof's complete encoding of the measured particle spectrum\n-- 11 masses, one width, and two lifetimes from the PDG 2024 Review of Particle\nPhysics. Every entry is represented as a rational with its official uncertainty\nand is proved to fall inside a Standard-Model-consistent theoretical window.\nBeyond the raw numbers, three cross-validation theorems formally encode\nqualitative structure that the Standard Model must reproduce: the neutron is\nheavier than the proton (isospin breaking by the d-u quark mass difference\nand electromagnetic self-energy), the charged pion is heavier than the neutral\n(leading-order electromagnetic splitting), and the lepton mass hierarchy\nm_e < m_mu < m_tau orders the three generations. These inequalities are proved\ndirectly from the encoded values, meaning they become regressions that fire\nthe moment a PDG update reshuffles central values. Physically, this file\nsupplies the experimental anchors for every downstream Yang-Mills and\nGUT-target theorem: the proton mass is where ~99% of ordinary matter's mass\ncomes from via QCD binding, making it the numerical witness of the mass gap\nproblem Yang-Mills aims to solve; the Z mass and width anchor electroweak\nfits; the charmonium and bottomonium entries test heavy-quark effective theory.",
       "plain": {
-        "text": "Think of a museum reference shelf where every specimen \u2014 electron, proton, pion, Z boson \u2014 sits in a labeled drawer with its measured weight on an official tag (a value with a small \u00b1 error bar), and a notary has formally signed off that each weight lands inside its expected window. The file does exactly that: it pins down 16 measured particle quantities as exact **Measurement** records and proves, with no gaps, both that each value sits inside its predicted interval and that the drawers stack in the right order (neutron heavier than proton, electron lighter than muon lighter than tau).",
+        "text": "Think of a museum reference shelf where every specimen \u2014 electron, proton, pion, Z boson \u2014 sits in a labeled drawer with its measured weight on an official tag (a value with a small \u00b1 error bar), and a notary has formally signed off that each weight lands inside its expected window. The file does exactly that: it pins down 14 measured particle quantities as exact **Measurement** records and proves, with no gaps, both that each value sits inside its predicted interval and that the drawers stack in the right order (neutron heavier than proton, electron lighter than muon lighter than tau).",
         "confidence": 82,
         "breaks": "The drawing shows each value certified inside its window and the orderings, but the physics that justifies the windows (QCD binding, electroweak fits, isospin splitting) lives in the docstrings, not in the proofs \u2014 which only check numbers against hand-chosen intervals.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"12\" y1=\"70\" x2=\"12\" y2=\"12\" stroke=\"var(--text2)\"/>\n  <polyline points=\"8,17 12,11 16,17\" stroke=\"var(--text2)\"/>\n  <polyline points=\"22,28 22,24 66,24 66,28\" stroke=\"var(--text2)\"/>\n  <polyline points=\"22,46 22,42 54,42 54,46\" stroke=\"var(--text2)\"/>\n  <polyline points=\"22,64 22,60 42,60 42,64\" stroke=\"var(--text2)\"/>\n  <line x1=\"52\" y1=\"24\" x2=\"60\" y2=\"24\" stroke=\"var(--green)\"/>\n  <circle cx=\"56\" cy=\"24\" r=\"2.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"36\" y1=\"42\" x2=\"44\" y2=\"42\" stroke=\"var(--green)\"/>\n  <circle cx=\"40\" cy=\"42\" r=\"2.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"24\" y1=\"60\" x2=\"32\" y2=\"60\" stroke=\"var(--green)\"/>\n  <circle cx=\"28\" cy=\"60\" r=\"2.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n</svg>"
@@ -17474,7 +17488,7 @@
       "plain": {
         "text": "Picture the early universe as a ball that falls but never quite touches the floor: instead of crashing all the way down to a single point, the cosmos squeezes to a smallest size and springs back up. The **red floor** is the forbidden maximum (Planck) density; the **green dot** at the bottom of the arc is the densest the universe ever gets \u2014 about 40% of that maximum, with an amber gap of clearance left over. This file writes down three measured numbers from that picture \u2014 the bounce density, the size of the smallest possible patch of area, and the exact instant of rebound \u2014 and a **proof-checker** (the green check) confirms each number lands inside the range physicists predicted, and that the rebound never reaches the forbidden floor.",
         "confidence": 72,
-        "breaks": "The drawing implies the 40% bounce value is derived from first principles, but the file only checks published central values sit inside chosen rational intervals \u2014 it does not derive \u03c1_c from the Barbero-Immirzi parameter.",
+        "breaks": "The drawing implies the 40% bounce value is derived from first principles; since pass 28 `lqc_critical_density_matches_derived` does kernel-bracket the closed form \u221a3/(32\u03c0\u00b2\u03b3\u00b3) at the Meissner \u03b3 into the 1\u03c3 interval, but \u03b3 itself remains an asserted rational literal of a published transcendental root (the horizon puncture-counting condition is not re-derived in-repo) and the 0.41 measurement literal stays a published central value.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M14 14 Q22 48 40 51 Q58 48 66 14\" stroke=\"var(--text2)\"/>\n  <line x1=\"12\" y1=\"63\" x2=\"68\" y2=\"63\" stroke=\"var(--red)\" stroke-width=\"2\"/>\n  <line x1=\"12\" y1=\"60\" x2=\"12\" y2=\"66\" stroke=\"var(--red)\"/>\n  <line x1=\"68\" y1=\"60\" x2=\"68\" y2=\"66\" stroke=\"var(--red)\"/>\n  <line x1=\"40\" y1=\"55\" x2=\"40\" y2=\"61\" stroke=\"var(--amber)\"/>\n  <polyline points=\"37.5,57.5 40,55 42.5,57.5\" stroke=\"var(--amber)\"/>\n  <circle cx=\"40\" cy=\"51\" r=\"3.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <polyline points=\"34,22 38,27 46,18\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n</svg>"
       }
     },
@@ -17783,7 +17797,7 @@
         },
         {
           "type": "PAPER",
-          "citation": "Fearn & Loudon, \"Quantum theory of the lossless beam splitter\", JOSA B 6, 917 (1989)",
+          "citation": "Fearn & Loudon, \"Theory of two-photon interference\", JOSA B 6, 917 (1989)",
           "url": "https://doi.org/10.1364/JOSAB.6.000917",
           "doi": "10.1364/JOSAB.6.000917",
           "arxiv": null,
@@ -17810,7 +17824,7 @@
           ]
         }
       ],
-      "narrative": "This file validates the Hong-Ou-Mandel effect by encoding three\nmeasurements spanning the full range of the phenomenon: the 1987\noriginal observation (V = 0.83 \u00b1 0.05, a coincidence dip 83% of the\nway toward the ideal), a modern on-chip implementation (V = 0.99 \u00b1\n0.01, effectively saturating quantum indistinguishability), and the\nclassical ceiling derived by Fearn & Loudon the same year as the\nexperiment (V \u2264 1/2, the cap on any distinguishable-photon theory).\nLean theorems prove that the 1987 measurement interval [0.78, 0.88]\nlies strictly above the classical bound 0.5, formally falsifying\nclassical hidden-variable theories of two-photon interference. The\nmodern interval [0.98, 1.00] pushes that margin much further,\nwitnessing the convergence of linear-optics quantum-computing sources\ntoward the ideal. The 1987 and modern intervals are proved disjoint\n(0.88 < 0.98), reflecting 35 years of source improvement. This\nconnects to the photon-interferometry sub-chain of PhysProof's\nquantum-information benchmark, complementing CHSH (nonlocal\ncorrelations), Superdense coding (channel capacity), and\nTeleportation (state transfer).",
+      "narrative": "This file validates the Hong-Ou-Mandel effect by encoding three\nmeasurements spanning the full range of the phenomenon: the 1987\noriginal observation (V = 0.83 \u00b1 0.05, a coincidence dip 83% of the\nway toward the ideal), a modern on-chip implementation (V = 0.99 \u00b1\n0.01, effectively saturating quantum indistinguishability), and the\nclassical ceiling derived by Fearn & Loudon two years after the\nexperiment (V \u2264 1/2, the cap on any distinguishable-photon theory).\nLean theorems prove that the 1987 measurement interval [0.78, 0.88]\nlies strictly above the classical bound 0.5, formally falsifying\nclassical hidden-variable theories of two-photon interference. The\nmodern interval [0.98, 1.00] pushes that margin much further,\nwitnessing the convergence of linear-optics quantum-computing sources\ntoward the ideal. The 1987 and modern intervals are proved disjoint\n(0.88 < 0.98), reflecting 35 years of source improvement. This\nconnects to the photon-interferometry sub-chain of PhysProof's\nquantum-information benchmark, complementing CHSH (nonlocal\ncorrelations), Superdense coding (channel capacity), and\nTeleportation (state transfer).",
       "plain": {
         "text": "Imagine logging a marksman's accuracy scores from 1987 and again in 2022, each written with its margin of error, then proving three things on a single number line: both score-bands sit above a 'no non-quantum trick could reach this' line at one-half, the newer band sits entirely higher than the old one with no overlap, and each band fits inside the window you claimed for it. That is exactly what this file does for the **Hong-Ou-Mandel visibility** \u2014 the degree to which two identical photons refuse to land in separate detectors \u2014 taking the published numbers as given and machine-checking the comparisons. Clearing that one-half ceiling is precisely what turns the experiment into a falsification of any classical explanation.",
         "confidence": 78,
@@ -18240,7 +18254,7 @@
           "abstract": null,
           "cited_by": 17000,
           "open_access": null,
-          "description": "Original observation that transistor density doubles every ~24 months. Together with the Lloyd ceiling, defines the physically-bounded trajectory: ~40 orders of magnitude remain between 2025 commodity computers and the ultimate physical limit.",
+          "description": "Original observation that transistor density doubles every ~24 months. Together with the Lloyd ceiling, defines the physically-bounded trajectory: ~37-38 orders of magnitude remain between 2025 commodity computers and the ultimate physical limit (kernel-bracketed: lloyd_headline_gap_derived).",
           "urls": [
             "https://web.archive.org/web/20191108081834/https://www.intel.com/content/dam/www/public/us/en/documents/papers/moores-law-electronics.pdf"
           ]
@@ -18345,9 +18359,9 @@
     "files_with_references": 233,
     "files_with_narratives": 289,
     "files_with_plain": 300,
-    "total_entries": 1087,
+    "total_entries": 1088,
     "by_type": {
-      "PAPER": 897,
+      "PAPER": 898,
       "TEXTBOOK": 180,
       "EXPERIMENT": 3,
       "OPEN": 7

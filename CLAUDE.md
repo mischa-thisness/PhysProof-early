@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-14T10:22:55-06:00 -->
+<!-- Last updated: 2026-07-16T19:14:27-06:00 -->
 
 ## Current Project State
 
@@ -349,15 +349,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       723 sessions
+       724 sessions
 
 ### Next Priority
-1. **Pass-28 build session(s)** over the priced queue: the 50 `CONFIRMED`
-   build-ready specs + 31 `RESCOPED` corrected specs in
-   `.work/s723/pass28-verify-verdicts-wave{1,2,3}.json` (summary:
-   `META/validation-recon-pass28-verdicts-2026-07-14.md`), via the
-   delegated counterexample-or-close pattern. Fold in the 4 M-tier
-   wave-2 leftovers (josephson field-enclosures + instances, nagata
-   visibility, shannon_ratio) and the `aspect1982_disjoint_from_2015_trio` subsumption check.
-2. **The PDG-mislabel sweep** the fleet surfaced: HiggsTest (+ QCDTest
+1. **Pass-28 residue tranche**: the RESCOPED items beyond the drained halves
+   (the wave verdicts minus 48 half items minus the extras landed here) —
+   price a fresh half-split; fold in the Arute uncertainty-deflation item and
+   the `aspect1982_disjoint_from_2015_trio` subsumption check (s723 carry).
+2. **Deliberate value-refresh items** (band-touching, need their own verify
+   pass): G_F …87→…88 digit; α_s(m_τ) 0.330(14)→0.312(15) with the running/
+   disjointness theorems re-proved.
+3. **Riemann carry decision** (4th consecutive narrative): one bounded
 - …(truncated — see latest journal)

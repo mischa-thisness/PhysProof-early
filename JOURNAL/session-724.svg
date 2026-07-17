@@ -1,0 +1,140 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, 'Cascadia Code', Menlo, monospace">
+  <!-- LAYOUT
+    (16,  24, 340, 13, "session 724 · the three-legged lock")
+    (16,  40, 590,  9, "a measurement literal is bits pinned to a paper...")
+    (16,  72, 230, 10, "N_v = 2.9840 +- 0.0082 (LEP 2006)")
+    (75, 146, 110,  8, "2s [2.9676, 3.0004]")
+    (112,197, 105,  8, "1s [2.9758, 2.9922]")
+    (140,212,  35,  8, "2.9840")
+    (222,212,  10, 11, "3")
+    (16, 245, 165,  8, "3 not in 1s: 2.9922 < 3 (1.95s)")
+    (16, 259, 175,  8, "3 in 2s: 3 <= 3.0004 (margin 0.0004)")
+    (330, 72, 130, 10, "edition-triple-check")
+    (352,  96,  90,  8, "LABEL 'PDG 2024'")
+    (300, 204,  72,  8, "VALUE 0.330(14)")
+    (300, 216,  88,  8, "= PDG 2014 τ avg")
+    (416, 204,  55,  8, "DOI ptac097")
+    (416, 216,  60,  8, "= PTEP 2022")
+    (378, 155,  42,  9, "α_s(m_τ)")
+    (455, 136,  62,  8, "re-derive vs")
+    (455, 148,  62,  8, "primary PDF")
+    (556,  96,  55,  8, "LABEL 2014")
+    (500, 204,  52,  8, "VALUE 2014")
+    (598, 204,  45,  8, "DOI 2014")
+    (558, 155,  42,  9, "α_s(m_τ)")
+    (330, 244, 300,  8, "polarities: CKM→2022 (label lied) · quark/top→2024 (DOI lied)")
+    (330, 258, 290,  8, "τ→2014 (both lied) — two agreeing legs never vouch for the third")
+    (672,  72, 165, 10, "six worktrees, one trunk")
+    (674,  95,  30,  8, "A1·7") (674,117,30,8,"A2·5") (674,139,30,8,"A3·8")
+    (674, 161,  30,  8, "B1·7") (674,183,30,8,"B2·8") (674,205,30,8,"B3·6")
+    (737, 124, 118,  8, "1 join collision (renamed)")
+    (843, 150,  35,  9, "main")
+    (843, 162,  55,  8, "15 commits")
+    (672, 244, 190,  9, "halves drained 48/48 · 0 stale")
+    (672, 258, 200,  8, "staleness: verify 15% → build 0/39")
+    (16,  291, 850,  8, footer)
+  -->
+  <rect x="0" y="0" width="900" height="300" fill="#0d1117"/>
+
+  <!-- title -->
+  <text x="16" y="24" fill="#e6edf3" font-size="13" font-weight="bold">session 724 · the three-legged lock</text>
+  <text x="16" y="40" fill="#7d8590" font-size="9">a measurement literal is bits pinned to a paper: VALUE, DOI, LABEL must agree — the kernel now checks what the prose promised</text>
+
+  <!-- ============ panel 1: LEP N_nu tension pair (x 16..305) ============ -->
+  <text x="16" y="72" fill="#58a6ff" font-size="10" font-weight="bold">N_ν = 2.9840 ± 0.0082 (LEP 2006)</text>
+
+  <line x1="20" y1="170" x2="300" y2="170" stroke="#30363d" stroke-width="1"/>
+  <!-- 2-sigma bracket [2.9676, 3.0004] -->
+  <line x1="75" y1="152" x2="75" y2="188" stroke="#3fb950" stroke-width="1.5"/>
+  <line x1="231" y1="152" x2="231" y2="188" stroke="#3fb950" stroke-width="1.5"/>
+  <line x1="75" y1="152" x2="231" y2="152" stroke="#3fb950" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="75" y1="188" x2="231" y2="188" stroke="#3fb950" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="75" y="146" fill="#3fb950" font-size="8">2σ  [2.9676, 3.0004]</text>
+
+  <!-- 1-sigma solid bar [2.9758, 2.9922] -->
+  <rect x="114" y="163" width="78" height="14" fill="#1f6feb" opacity="0.55"/>
+  <line x1="114" y1="160" x2="114" y2="180" stroke="#58a6ff" stroke-width="1.5"/>
+  <line x1="192" y1="160" x2="192" y2="180" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="112" y="197" fill="#58a6ff" font-size="8">1σ  [2.9758, 2.9922]</text>
+
+  <!-- central value tick + the integer 3 -->
+  <line x1="153" y1="163" x2="153" y2="177" stroke="#e6edf3" stroke-width="1.5"/>
+  <text x="140" y="212" fill="#7d8590" font-size="8">2.9840</text>
+  <line x1="229" y1="150" x2="229" y2="190" stroke="#f0883e" stroke-width="2"/>
+  <text x="222" y="212" fill="#f0883e" font-size="11" font-weight="bold">3</text>
+
+  <!-- verdict lines (kept inside column 1) -->
+  <text x="16" y="245" fill="#f0883e" font-size="8">3 ∉ 1σ : 2.9922 &lt; 3  (1.95σ pull)</text>
+  <text x="16" y="259" fill="#3fb950" font-size="8">3 ∈ 2σ : 3 ≤ 3.0004  (margin 0.0004)</text>
+
+  <!-- ============ panel 2: provenance triangle (x 320..650) ============ -->
+  <text x="330" y="72" fill="#d2a8ff" font-size="10" font-weight="bold">edition-triple-check</text>
+
+  <!-- broken chimera triangle -->
+  <g stroke="#f85149" stroke-dasharray="5 3" stroke-width="1.5" fill="none">
+    <line x1="395" y1="104" x2="345" y2="190"/>
+    <line x1="395" y1="104" x2="445" y2="190"/>
+    <line x1="345" y1="190" x2="445" y2="190"/>
+  </g>
+  <text x="352" y="96" fill="#f85149" font-size="8">LABEL “PDG 2024”</text>
+  <text x="300" y="204" fill="#f85149" font-size="8">VALUE 0.330(14)</text>
+  <text x="300" y="216" fill="#7d8590" font-size="8">= PDG 2014 τ avg</text>
+  <text x="416" y="204" fill="#f85149" font-size="8">DOI ptac097</text>
+  <text x="416" y="216" fill="#7d8590" font-size="8">= PTEP 2022</text>
+  <text x="378" y="155" fill="#f85149" font-size="9">α_s(m_τ)</text>
+
+  <!-- arrow -->
+  <line x1="468" y1="160" x2="506" y2="160" stroke="#7d8590" stroke-width="1.5"/>
+  <path d="M506 160 l-8 -4 v8 z" fill="#7d8590"/>
+  <text x="455" y="136" fill="#7d8590" font-size="8">re-derive vs</text>
+  <text x="455" y="148" fill="#7d8590" font-size="8">primary PDF</text>
+
+  <!-- healed triangle -->
+  <g stroke="#3fb950" stroke-width="1.5" fill="none">
+    <line x1="575" y1="104" x2="525" y2="190"/>
+    <line x1="575" y1="104" x2="625" y2="190"/>
+    <line x1="525" y1="190" x2="625" y2="190"/>
+  </g>
+  <text x="556" y="96" fill="#3fb950" font-size="8">LABEL 2014</text>
+  <text x="500" y="204" fill="#3fb950" font-size="8">VALUE 2014</text>
+  <text x="598" y="204" fill="#3fb950" font-size="8">DOI 2014</text>
+  <text x="558" y="155" fill="#3fb950" font-size="9">α_s(m_τ)</text>
+
+  <text x="330" y="244" fill="#7d8590" font-size="8">polarities: CKM→2022 (label lied) · quark/top→2024 (DOI lied)</text>
+  <text x="330" y="258" fill="#7d8590" font-size="8">τ→2014 (both lied) — two agreeing legs never vouch for the third</text>
+
+  <!-- ============ panel 3: fleet join (x 665..890) ============ -->
+  <text x="672" y="72" fill="#58a6ff" font-size="10" font-weight="bold">six worktrees, one trunk</text>
+
+  <g font-size="8" fill="#e6edf3">
+    <rect x="668" y="84"  width="52" height="16" rx="3" fill="none" stroke="#30363d"/><text x="674" y="95">A1 · 7</text>
+    <rect x="668" y="106" width="52" height="16" rx="3" fill="none" stroke="#30363d"/><text x="674" y="117">A2 · 5</text>
+    <rect x="668" y="128" width="52" height="16" rx="3" fill="none" stroke="#30363d"/><text x="674" y="139">A3 · 8</text>
+    <rect x="668" y="150" width="52" height="16" rx="3" fill="none" stroke="#30363d"/><text x="674" y="161">B1 · 7</text>
+    <rect x="668" y="172" width="52" height="16" rx="3" fill="none" stroke="#30363d"/><text x="674" y="183">B2 · 8</text>
+    <rect x="668" y="194" width="52" height="16" rx="3" fill="none" stroke="#30363d"/><text x="674" y="205">B3 · 6</text>
+  </g>
+
+  <g stroke="#30363d" stroke-width="1" fill="none">
+    <path d="M720 92  C 760 92,  790 138, 822 150"/>
+    <path d="M720 114 C 760 114, 790 142, 822 152"/>
+    <path d="M720 136 C 760 136, 790 146, 822 154"/>
+    <path d="M720 158 C 760 158, 790 158, 822 158"/>
+    <path d="M720 180 C 760 180, 790 166, 822 160"/>
+    <path d="M720 202 C 760 202, 790 172, 822 162"/>
+  </g>
+  <circle cx="790" cy="141" r="4" fill="none" stroke="#f85149" stroke-width="1.2"/>
+  <text x="737" y="124" fill="#f85149" font-size="8">1 join collision (renamed)</text>
+
+  <circle cx="828" cy="156" r="7" fill="#3fb950"/>
+  <line x1="828" y1="163" x2="828" y2="212" stroke="#3fb950" stroke-width="2"/>
+  <text x="843" y="150" fill="#3fb950" font-size="9" font-weight="bold">main</text>
+  <text x="843" y="162" fill="#7d8590" font-size="8">15 commits</text>
+
+  <text x="672" y="244" fill="#3fb950" font-size="9" font-weight="bold">halves drained 48/48 · 0 stale</text>
+  <text x="672" y="258" fill="#7d8590" font-size="8">staleness: verify 15% → build 0/39</text>
+
+  <!-- footer -->
+  <line x1="16" y1="276" x2="884" y2="276" stroke="#21262d" stroke-width="1"/>
+  <text x="16" y="291" fill="#7d8590" font-size="8">pass-28 build wave · 41 items this iteration (39 fleet + 2 inline) · PDG provenance re-pinned vs primary PDFs · glossary +sparse-subframe · build clean 8639 jobs</text>
+</svg>

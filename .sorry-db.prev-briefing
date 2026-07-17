@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-14T09:20:09.970872",
+  "generated": "2026-07-16T18:22:38.550922",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -37856,7 +37856,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 132] [success] GUT falsification",
-      "line": 171,
+      "line": 184,
       "missing_typeclasses": [],
       "name": "theorem su5_minimal_falsified",
       "reference": "",
@@ -51389,7 +51389,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
-      "body": "/- @experiment\n- name: proton_lifetime_limit\n  display_name: \"Proton lifetime p -> e+ pi0 (Super-K 2020)\"\n  lean_def: proton_lifetime_limit\n  value: 2.4e34\n  uncertainty: 0\n  unit: \"years\"\n  theory_bound: \"[1e34, inf)\"\n  theory_bound_name: \"GUT proton stability\"\n  pass: true\n  reference: \"Takenaka et al., Phys. Rev. D 102, 112011 (2020)\"\n  doi: \"10.1103/PhysRevD.102.112011\"\n  year: 2020\n  lab: \"Super-Kamiokande\"\n- name: weak_mixing_angle_pdg\n  display_name: \"Weak mixing angle sin^2 theta_W(M_Z) (PDG 2024)\"\n  lean_def: weak_mixing_angle_pdg\n  value: 0.23121\n  uncertainty: 0.00004\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.24]\"\n  theory_bound_name: \"SM electroweak fit\"\n  pass: true\n  reference: \"PDG 2024 MS-bar scheme\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"",
+      "body": "/- @experiment\n- name: proton_lifetime_limit\n  display_name: \"Proton lifetime p -> e+ pi0 (Super-K 2020)\"\n  lean_def: proton_lifetime_limit\n  value: 2.4e34\n  uncertainty: 0\n  unit: \"years\"\n  theory_bound: \"[1e34, inf)\"\n  theory_bound_name: \"GUT proton stability\"\n  pass: true\n  reference: \"Takenaka et al., Phys. Rev. D 102, 112011 (2020)\"\n  doi: \"10.1103/PhysRevD.102.112011\"\n  year: 2020\n  lab: \"Super-Kamiokande\"\n- name: weak_mixing_angle_pdg\n  display_name: \"Weak mixing angle sin^2 theta_W(M_Z) (PDG 2020)\"\n  lean_def: weak_mixing_angle_pdg\n  value: 0.23121\n  uncertainty: 0.00004\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.24]\"\n  theory_bound_name: \"SM electroweak fit\"\n  pass: true\n  reference: \"PDG 2020 MS-bar scheme\"\n  doi: \"10.1093/ptep/ptaa104\"\n  year: 2020\n  lab: \"PDG\"",
       "id": "gut_test",
       "label": "GUT & Symmetry Breaking Validation",
       "domain": "particle_physics",
@@ -51754,7 +51754,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "body": "/- @experiment\n- name: w_boson_mass_cms\n  display_name: \"W boson mass (CMS 2024)\"\n  lean_def: w_boson_mass_cms\n  value: 80.3602\n  uncertainty: 0.0099\n  unit: \"GeV\"\n  theory_bound: \"[80.2, 80.5]\"\n  theory_bound_name: \"SM prediction\"\n  pass: true\n  reference: \"CMS Collaboration, arXiv:2412.13872 (2024), submitted to Nature\"\n  doi: \"10.48550/arXiv.2412.13872\"\n  year: 2024\n  lab: \"CERN CMS\"\n- name: z_boson_mass_pdg\n  display_name: \"Z boson mass (PDG 2024)\"\n  lean_def: z_boson_mass_pdg\n  value: 91.1880\n  uncertainty: 0.0020\n  unit: \"GeV\"\n  theory_bound: \"[91.0, 91.3]\"\n  theory_bound_name: \"LEP precision\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"LEP/PDG\"",
+      "body": "/- @experiment\n- name: w_boson_mass_cms\n  display_name: \"W boson mass (CMS 2024)\"\n  lean_def: w_boson_mass_cms\n  value: 80.3602\n  uncertainty: 0.0099\n  unit: \"GeV\"\n  theory_bound: \"[80.2, 80.5]\"\n  theory_bound_name: \"SM prediction\"\n  pass: true\n  reference: \"CMS Collaboration, arXiv:2412.13872 (2024), submitted to Nature\"\n  doi: \"10.48550/arXiv.2412.13872\"\n  year: 2024\n  lab: \"CERN CMS\"\n- name: z_boson_mass_pdg\n  display_name: \"Z boson mass (PDG 2024)\"\n  lean_def: z_boson_mass_pdg\n  value: 91.1880\n  uncertainty: 0.0020\n  unit: \"GeV\"\n  theory_bound: \"[91.0, 91.3]\"\n  theory_bound_name: \"LEP precision\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"LEP/PDG\"\n- name: w_boson_mass_cdf\n  display_name: \"W boson mass (CDF II 2022)\"\n  lean_def: w_boson_mass_cdf\n  value: 80.4335\n  uncertainty: 0.0094\n  unit: \"GeV\"\n  theory_bound: \"[80.2, 80.5]\"\n  theory_bound_name: \"SM prediction\"\n  pass: true\n  reference: \"CDF Collaboration, Science 376, 170 (2022)\"\n  doi: \"10.1126/science.abk1781\"\n  year: 2022\n  lab: \"Fermilab CDF II\"",
       "id": "wboson_test",
       "label": "W Boson Mass Validation",
       "domain": "particle_physics",
@@ -52363,7 +52363,7 @@
     },
     {
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "body": "/- @experiment\n- name: hom_dip_hom_1987\n  display_name: \"HOM dip visibility (Hong-Ou-Mandel 1987 original)\"\n  lean_def: hom_dip_hom_1987\n  value: 0.83\n  uncertainty: 0.05\n  unit: \"dimensionless (visibility V)\"\n  theory_bound: \"[0.78, 0.88]\"\n  theory_bound_name: \"original HOM 1987 observation window\"\n  pass: true\n  reference: \"Hong, Ou & Mandel, PRL 59, 2044 (1987)\"\n  doi: \"10.1103/PhysRevLett.59.2044\"\n  year: 1987\n  lab: \"University of Rochester\"\n- name: hom_dip_on_chip_modern\n  display_name: \"HOM dip visibility (modern on-chip silicon photonics)\"\n  lean_def: hom_dip_on_chip_modern\n  value: 0.99\n  uncertainty: 0.01\n  unit: \"dimensionless (visibility V)\"\n  theory_bound: \"[0.98, 1.00]\"\n  theory_bound_name: \"near-ideal quantum indistinguishability\"\n  pass: true\n  reference: \"Lang et al., Optics Express 30, 26 (2022)\"\n  doi: \"10.1364/OE.462442\"\n  year: 2022\n  lab: \"NIST/NTU\"\n- name: hom_classical_ceiling\n  display_name: \"Classical (distinguishable-photon) ceiling on HOM visibility\"\n  lean_def: hom_classical_ceiling\n  value: 0.5\n  uncertainty: 0\n  unit: \"dimensionless (visibility V)\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Fearn-Loudon 1987 classical bound\"\n  pass: true\n  reference: \"Fearn & Loudon, JOSA B 6, 917 (1987)\"\n  doi: \"10.1364/JOSAB.6.000917\"\n  year: 1987\n  lab: \"(theoretical)\"",
+      "body": "/- @experiment\n- name: hom_dip_hom_1987\n  display_name: \"HOM dip visibility (Hong-Ou-Mandel 1987 original)\"\n  lean_def: hom_dip_hom_1987\n  value: 0.83\n  uncertainty: 0.05\n  unit: \"dimensionless (visibility V)\"\n  theory_bound: \"[0.78, 0.88]\"\n  theory_bound_name: \"original HOM 1987 observation window\"\n  pass: true\n  reference: \"Hong, Ou & Mandel, PRL 59, 2044 (1987)\"\n  doi: \"10.1103/PhysRevLett.59.2044\"\n  year: 1987\n  lab: \"University of Rochester\"\n- name: hom_dip_on_chip_modern\n  display_name: \"HOM dip visibility (modern on-chip silicon photonics)\"\n  lean_def: hom_dip_on_chip_modern\n  value: 0.99\n  uncertainty: 0.01\n  unit: \"dimensionless (visibility V)\"\n  theory_bound: \"[0.98, 1.00]\"\n  theory_bound_name: \"near-ideal quantum indistinguishability\"\n  pass: true\n  reference: \"Lang et al., Optics Express 30, 26 (2022)\"\n  doi: \"10.1364/OE.462442\"\n  year: 2022\n  lab: \"NIST/NTU\"\n- name: hom_classical_ceiling\n  display_name: \"Classical (distinguishable-photon) ceiling on HOM visibility\"\n  lean_def: hom_classical_ceiling\n  value: 0.5\n  uncertainty: 0\n  unit: \"dimensionless (visibility V)\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Fearn-Loudon 1989 classical bound\"\n  pass: true\n  reference: \"Fearn & Loudon, JOSA B 6, 917 (1989)\"\n  doi: \"10.1364/JOSAB.6.000917\"\n  year: 1989\n  lab: \"(theoretical)\"",
       "id": "hom_dip_test",
       "label": "Hong-Ou-Mandel Two-Photon Interference",
       "domain": "quantum_info",
@@ -52380,7 +52380,7 @@
       ],
       "desc": "Hong-Ou-Mandel dip visibility \u2014 the canonical two-photon bunching experiment that witnesses bosonic indistinguishability",
       "relevance": "Two indistinguishable photons entering opposite ports of a 50:50 beam splitter always exit the same port \u2014 a pure quantum interference effect with no classical analogue. The coincidence dip visibility V = 1 minus 2 P(coincidence)/P(classical) satisfies V = 1 for perfectly indistinguishable photons (quantum), V \u2264 1/2 for any classical (distinguishable) light. The 1987 HOM experiment first observed V \u2265 0.83; modern on-chip silicon photonics reach V > 0.995. This file formalizes both endpoints plus the classical falsifier, bridging PhysProof's quantum-information benchmark to the photon-interferometry physics that underpins linear-optics quantum computing.",
-      "ref": "Hong, Ou & Mandel (1987), Fearn & Loudon (1987), Lang et al. (2022)",
+      "ref": "Hong, Ou & Mandel (1987), Fearn & Loudon (1989), Lang et al. (2022)",
       "url": "https://en.wikipedia.org/wiki/Hong%E2%80%93Ou%E2%80%93Mandel_effect",
       "integrity": "100",
       "findings": "0",

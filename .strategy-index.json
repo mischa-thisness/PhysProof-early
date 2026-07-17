@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-14T10:22:17.003211",
+  "generated": "2026-07-16T19:13:46.734837",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -26408,6 +26408,99 @@
       "sorry_refs": [
         "pre-guarded-waves"
       ]
+    },
+    {
+      "description": "*Verify-then-build at full depth:* 48/48 half items drained in one session",
+      "session": 724,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Fleet protocol:* 6 file-disjoint worktree agents, blocking honesty",
+      "session": 724,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Primary-source re-derivation:* every provenance verdict this session came",
+      "session": 724,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't (and the lesson).**",
+      "session": 724,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Worktree isolation hides join collisions:* A1's new `ZBosonMassTest` in",
+      "session": 724,
+      "heading": "What worked",
+      "sorry_refs": [
+        "ZBosonMassTest"
+      ]
+    },
+    {
+      "description": "*The spec's giant-exponent sandwich was unbuildable as written:* norm_num's",
+      "session": 724,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Convergent-bracket for irrational logs** (A2, SuperDenseCoding): to",
+      "session": 724,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Edition-triple-check with polarity** (sweep): the GUTTest precedent",
+      "session": 724,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Tension-pair lock** (NeutrinoTest, mirroring PrecisionGRTest): for a",
+      "session": 724,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Join-collision check for parallel instance layers**: when N agents add",
+      "session": 724,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "`norm_num` has a practical power-literal ceiling: `2^1584 < 3^1000` fails",
+      "session": 724,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "norm_num",
+        "2^1584 < 3^1000"
+      ]
+    },
+    {
+      "description": "Zero-uncertainty Measurements make `simp` close containment goals outright,",
+      "session": 724,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "simp"
+      ]
+    },
+    {
+      "description": "`Measurement.consistentWith_mono` had never been used as a proof term",
+      "session": 724,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Measurement.consistentWith_mono"
+      ]
+    },
+    {
+      "description": "A worktree fleet's builds prove per-file health, not join health: name",
+      "session": 724,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -30324,6 +30417,241 @@
       "type": "discovery",
       "context": "pass28_verify_tranche",
       "description": "R4 warmth check on the wave-2 resume: journal shows 16 fresh wave-2 starts and ZERO wave-1 re-runs \u2014 wave-1 cache-hit rate 40/40 = 100% vs the s711 baseline 0% (where 94 verifier results were lost to prefix divergence). Protocol R1-R3 (frozen args + pure prompts + pre-guarded waves) did exactly what"
+    },
+    {
+      "type": "strategy",
+      "context": "session_724",
+      "description": "session 724: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "fearn_loudon_year_defect",
+      "description": "citation was a chimera: the file paired the 1989 JOSA B DOI with the 1987 Optics Communications paper's TITLE. WebSearch confirmed 10.1364/JOSAB.6.000917 = 'Theory of two-photon interference' (1989); harmonized 9 sites || a library card that listed one book's call number under a different book's tit"
+    },
+    {
+      "type": "strategy",
+      "context": "session_724",
+      "description": "session 724: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "pass28_build",
+      "description": "Tree archaeology: prior s724 iteration was interrupted MID-ITEM \u2014 NeutrinoTest docstring fix applied but its kernel lock (lep_nnu_two_sigma_tension_lock) never written, leaving a dangling prose reference. Completing the pair inline before dispatching the fleet. Landed so far: WBoson 2, HOMDip 5, Qua"
+    },
+    {
+      "type": "strategy",
+      "context": "pass28_build",
+      "description": "Fleet dispatch: 6 worktree agents, file-disjoint, 37 remaining items (18 half-A + 19 half-B). Each prompt carries the blocking honesty instruction (refusal is a positive outcome), the not-already-landed check (doubles as hb 449's staleness falsifier), commit-early discipline, and lake-build.sh routi"
+    },
+    {
+      "type": "strategy",
+      "context": "codata_2022_vs_2018_doi_mislabel",
+      "description": "Pass-28 batch start (5 items, CondensedMatter/QuantumInfo/ParticlePhysics files): prose-only CODATA label harmonization first \u2014 the file's own REFERENCES block titles DOI 10.1103/RevModPhys.93.025010 as the CODATA-2018 paper, so the six 'CODATA 2022' labels get harmonized to the DOI (Option A, no ex"
+    },
+    {
+      "type": "strategy",
+      "context": "liv_missing_instances_three_nodes",
+      "description": "Landing 3 TestablePrediction instances + consistency theorems for the grb221009a photon/lag nodes (18\u00b12\u2208[0.2,300], 251\u00b110\u2208[10,400], 0\u00b11\u2208[-2,2]), mirroring the in-file EQGLowerBoundTest idiom \u2014 converting asserted pass:true YAML into kernel-proved containment || Three lab reports were stamped 'checks"
+    },
+    {
+      "type": "strategy",
+      "context": "docstring_factor_vs_orders_of_magnitude_conflation",
+      "description": "UltimateLaptopTest prose harmonization: fix the '10^30/10^40 orders of magnitude' unit nonsense to kernel-anchored factors (10^37-10^38 bracket proved in-file), plus new lloyd_2003_gap_derived bracket (10^41,10^42) so the 2003 gap figure is kernel-backed || Like rewriting a sign that said 'the summi"
+    },
+    {
+      "type": "strategy",
+      "context": "particle_zoo_count_prose_defect",
+      "description": "Pass-28 item 1/6: harmonize the ParticleZooTest count-fossil prose (13 masses/16 quantities) to the kernel truth of 11 mass + 1 width + 2 lifetime Measurement defs = 14; four text-only edit sites, values and bands untouched || Like correcting a museum catalog cover that says 13 exhibits when the she"
+    },
+    {
+      "type": "strategy",
+      "context": "sciarrino_year_and_journal_prose_defects",
+      "description": "Harmonizing the two minority citation sites (desc '2004', relevance 'PRL'/'et al.') in QuantumCloningTest.lean's @dashboard block to the file's verified majority copy: Sciarrino & De Martini, PRA 72, 062313 (2005), matching the Measurement's DOI || Like fixing two library index cards that list the w"
+    },
+    {
+      "type": "strategy",
+      "context": "heisenberg_classical_scaling_excluded",
+      "description": "Honest-negation theorem: the Higgins 2007 eta = 0.85 +- 0.04 lower 1-sigma edge (0.81) strictly exceeds the classical shot-noise point eta = 1/2; the existing consistency proof only places the interval inside [1/2,1], a band that CONTAINS the classical point, so the file's strongest prose claim (qua"
+    },
+    {
+      "type": "strategy",
+      "context": "lqc_critical_density_matches_derived",
+      "description": "Pass-28: kernel-bracket the APS 2006 closed form sqrt(3)/(32 pi^2 gamma^3) at the Meissner gamma into the 1-sigma interval [0.40,0.42] via pi_gt_d6/pi_lt_d6 + sqrt(3) bounds; conjunction with the measurement-literal containment, mirroring mandelstam_tamm_matches_derived || Like checking that a bridg"
+    },
+    {
+      "type": "strategy",
+      "context": "aluminum_coherence_derivation_trap",
+      "description": "Banking the pass-27-surfaced trap: free-electron BCS route \u03be\u2080=\u210fv_F/(\u03c0\u0394\u2080) gives 2363 nm, 31% outside the committed [1400,1800] nm band \u2014 landing the mandatory docstring warning at both sites + the optional kernel negation lock via the file's own Real.pi_lt_d6 bracket idiom || Posting a 'bridge out' s"
+    },
+    {
+      "type": "discovery",
+      "context": "pdg_mislabel_sweep",
+      "description": "Edition-triple-check catch #2 and #3: AsymptoticFreedomTest's alpha_s(m_tau)=0.330+-0.014 matches NEITHER its PDG-2024 label NOR its PTEP-2022 DOI \u2014 pdftotext against the primary shows it is the PDG 2014 (Olive et al.) tau pre-average, 'unchanged from its value in the 2012 review'. And CPViolationTe"
+    },
+    {
+      "type": "strategy",
+      "context": "particle_zoo_testable_prediction_layer_absent",
+      "description": "Pass-28 item 2/6: ParticleZooTest is one of only 3 of ~60 blockedBy:testable_prediction files with a fully absent instance layer; adding 14 phantom-type + instance + isConsistent triples reusing the existing consistentWith theorems verbatim (bands identical, no widening), discharging the dashboard's"
+    },
+    {
+      "type": "strategy",
+      "context": "sciarrino_bound_three_way_mismatch",
+      "description": "Harmonizing the YAML/docstring 0.85 prose band to the kernel-proved 0.86 (the 1-sigma edge 0.833+0.02=0.853 exceeds 0.85 by 3/1000, so the prose band was never provable under interval containment) + landing honest-negation lock sciarrino_yaml_085_bound_unprovable || Correcting a label that promised "
+    },
+    {
+      "type": "strategy",
+      "context": "sycamore_xeb_missing_testable_prediction",
+      "description": "Missing-instance landing: sycamore_xeb (0.002 +- 0.0001) is the only pass:true @experiment node in TeleportationTest.lean with no kernel witness. Adding SycamoreXebTest phantom + TestablePrediction instance with the YAML's committed Ioo 0 1 band + consistency proof via the GlueballTest StringTension"
+    },
+    {
+      "type": "strategy",
+      "context": "commodity_2003_and_lloyd_node_missing_TestablePrediction_instances",
+      "description": "Two @experiment nodes (commodity-2003, lloyd-ceiling) show pass:true on the dashboard with NO kernel witness \u2014 adding TestablePrediction instances + consistency theorems mirroring the in-file apple idiom; the lloyd one is a self-band and will be docstring-named as a source-fidelity drift lock, not e"
+    },
+    {
+      "type": "strategy",
+      "context": "lqc_area_gap_matches_derived",
+      "description": "Pass-28: prove 4*sqrt3*pi*gamma_M ~ 5.169981 lies in the area-gap node's own 1-sigma band [5.15,5.19] at d4 precision (two-factor pi*sqrt3 bracket then scale by 4*gamma), plus a-fortiori corollary into the committed [5.0,5.4] theory band; mirrors graphene_berry_phase_literal_encloses_pi || Recomputi"
+    },
+    {
+      "type": "strategy",
+      "context": "bell_test_missing_tsirelson_instances_x3",
+      "description": "Missing-instance x3: BellTest.lean has four Tsirelson consistency proofs (hensen/aspect/giustina/shalm vs Icc 0 (2*sqrt 2)) but only Hensen has a TestablePrediction instance. Adding Aspect/Giustina/Shalm phantoms + instances reusing the identical committed band endpoint + term-mode consistency theor"
+    },
+    {
+      "type": "strategy",
+      "context": "derived_dS_entropy_exceeds_universe_band",
+      "description": "Landing the derived-witness-depth hierarchy lock: the law-derived log10 S_dS >= 120 leg (Gibbons-Hawking at measured Lambda) strictly exceeds the entire committed universe band [100,108] top \u2014 the literal sibling hilbert_dimension_dwarfs_universe (104<122) cannot see the derived chain; this can || T"
+    },
+    {
+      "type": "strategy",
+      "context": "lamb_qed_prediction_instance_missing",
+      "description": "Pass-28 item 3/6: the lamb_shift_qed_prediction dashboard node's pass:true flag is an unchecked YAML annotation \u2014 adding the LambShiftQedPredictionTest phantom + instance + term-mode isConsistent theorem reusing the already-proved lamb_shift_qed_in_window (band [1050,1065] verbatim, BBNDeuteriumPred"
+    },
+    {
+      "type": "strategy",
+      "context": "bell_chsh_cross_file_measurement_coherence",
+      "description": "Two pieces: (1) hensen_chsh_long_chain closes the in-file gap (hensen was the only one of four experiments without a model-level LHV derivation here), mirroring storz_chsh_long_chain verbatim; (2) rfl-lock pinning the six duplicated Hensen/Shalm/Giustina rationals across BellTest.lean and CHSHLoopho"
+    },
+    {
+      "type": "strategy",
+      "context": "higgs_quartic_lambda_derived",
+      "description": "Pass-28 item 4/6: first kernel witness for the lambda~0.129 prose quoted in three HiggsTest docstrings \u2014 m_H^2/(2v^2) = 156875625/1212485768 ~ 0.12938 in [0.129,0.130], strictly tighter than the [0.1275,0.1326] implied by squaring the committed ratio band, so genuinely new content with no band widen"
+    },
+    {
+      "type": "strategy",
+      "context": "sgra_mass_distance_citation_blend",
+      "description": "Prose-only harmonization: sgra_shadow_consistent_with_gr docstring pairs GRAVITY's 8.277 kpc with Keck's 4.0e6 Msun \u2014 a citation blend matching no single source, contradicting the kernel-adjacent sgra_theta_g (4.297e6) three declarations below; replacing with the correct GRAVITY pairing + provenance"
+    },
+    {
+      "type": "strategy",
+      "context": "mermin_pan_nine_sigma_margin",
+      "description": "Quantifying the header's 'roughly 9-sigma' prose as a two-sided kernel bracket 9*sigma < Delta < 10*sigma over the encoded Pan-2000 literals (Delta/sigma = 83/9 = 9.22, so 9 is the exact max integer sigma), in the muon/electron pass-21 significance-lock idiom || Replacing a spoken guess of 'about ni"
+    },
+    {
+      "type": "strategy",
+      "context": "muon_schwinger_term_excluded_from_fnal_interval",
+      "description": "Pass-28 honest-negation lock, muon dual of schwinger_one_loop_overshoots: 4-clause conjunction proving alpha/(2pi) sits >2e4 sigma BELOW the FNAL 1-sigma lower edge, with kernel-bracketed residual (4.42,4.52)e-6, consuming the pass-22 alpha bracket || Proving the first-installment payment alone prov"
+    },
+    {
+      "type": "strategy",
+      "context": "lloydCeilingDerived_not_in_committed_band_nor_interval",
+      "description": "Composing the s708 exclusion on-kernel: SI-exact 4c^2/h is NOT in the committed 5-digit band AND NOT in the printed Measurement's uncertainty interval \u2014 two drift-independent conjuncts (band literals vs sigma field) matching prose already published on two surfaces || The chart note saying 'the true "
+    },
+    {
+      "type": "strategy",
+      "context": "sdc_linear_optics_bound_matches_derived",
+      "description": "Derivation lock: the free literal 1.585 for the Lutkenhaus linear-optics SDC cap gets pinned to log2(3) via the pure integer power sandwich 2^1584 < 3^1000 < 2^1586 (exact integers, ratios 1.95/2.05, no transcendental decimals) - shannon_hartley_log_bracket sibling idiom. Containment grade: |1.585 -"
+    },
+    {
+      "type": "strategy",
+      "context": "mermin_violation_ratio_exceeds_chsh",
+      "description": "Kernelizing the file's prose claim 'violation factor 2, sharper than CHSH's sqrt(2)' as a strict inequality between two derived operator norms: ||merminOp||/2 = 4/2 = 2 > ||chshOp||/2 = 2sqrt(2)/2 = sqrt(2), importing PauliCHSH (acyclic, BellTest already does Validation->PauliCHSH) || Two athletes' "
+    },
+    {
+      "type": "strategy",
+      "context": "muon_amu_sm_band_consistency_missing",
+      "description": "Pass-28: witness the SM node's YAML pass:true flag with muon_amu_sm_consistent_with_qed_band - Aoyama 2020 1-sigma interval [116591767,116591853]e-11 inside the instance's committed [0.00116,0.00117] band via the in-file consistentWith_Icc two-bullet idiom; theorem-only, no second instance || The se"
+    },
+    {
+      "type": "strategy",
+      "context": "higgs_w_cross_file_disjointness_upgrade",
+      "description": "CrossValidation gains the real Higgs-W interval disjointness (80.3701 < 125.08 from both files' literals via disjointFrom_of_upper_lt_lower) \u2014 upgrading HiggsTest's higgs_well_above_w_scale whose docstring claimed interval disjointness while comparing against a hardcoded scalar 81 with no W Measurem"
+    },
+    {
+      "type": "strategy",
+      "context": "top_yukawa_matches_derived_via_fermi",
+      "description": "Wiring TopQuarkTest to HiggsTest's Fermi-constant chain: exact-Q lock 24622/100 = higgs_vev.value + derived y_t^2 = 2*sqrt2*G_F*m_t^2 in [0.982,0.983] (central 0.98246) + matches-derived bundle restating the committed [0.69,0.72] band over the Measurement \u2014 all additive, ratchet-safe || The 'top Yuk"
+    },
+    {
+      "type": "strategy",
+      "context": "mermin_missing_instances_ideal_and_lhv",
+      "description": "Completing the TestablePrediction scaffold: the two theoretical @experiment nodes (quantum ideal M=4, LHV ceiling M=2) get per-node phantom types + instances + isConsistent theorems against the committed YAML bands [0,4]/[0,2], mirroring the SuperDenseCodingTest exact-node idiom; both bands tight at"
+    },
+    {
+      "type": "strategy",
+      "context": "pdg2024_label_vs_ptep2022_doi_mismatch",
+      "description": "Pass-28 item 5/6 (RESCOPED, GUTTest half already landed s723): HiggsTest higgs_vev carries PDG 2024 labels over the PTEP-2022 DOI ptac097; harmonizing six sites to PDG 2022 Workman et al. per the landed GUTTest idiom; primary-verified the G_F digit too \u2014 file literal 1.1663787(6) is CODATA-2018/2022"
+    },
+    {
+      "type": "strategy",
+      "context": "gw170817_total_mass_floor_derived",
+      "description": "Pass-28: AM-GM route (m1+m2)^2 >= 4 m1 m2 => M_total^5 >= 64 Mc^5 >= 64*(1.184)^5 > 2.71^5 gives a kernel-derived total-mass floor 2.71 M_sun from the measured 1-sigma lower chirp edge, in the same 5th-power polynomial form as the landed pass-25 envelope; companion lemma ties 1.184 to the Measuremen"
+    },
+    {
+      "type": "strategy",
+      "context": "topquark_pdg2024_doi_label_check",
+      "description": "Edition-triple-check ran: 172.57\u00b10.29 confirmed as PDG 2024 Listings average (Navas, PRD 110, 030001); PDG 2022 (Workman, PTEP ptac097) gives 172.69\u00b10.30 \u2014 so the label is right, the DOI is the 2022 edition's. Fixing DOI+author at all 3 sites (YAML, REFERENCES, def) with GUTTest-idiom provenance not"
+    },
+    {
+      "type": "strategy",
+      "context": "awareness_A1_witness_length_lock",
+      "description": "Completing the four-lock set: iff-form fibre lock (genuine-classified iff length = recorded A1 literal 0) \u2014 the naive existential lock is decorative because detectorAlphabetizer's interp/enc/f are all constant [], so EVERY code discharges A1; the genuine fibre {[]} is the only non-decorative kernel "
+    },
+    {
+      "type": "strategy",
+      "context": "leutwyler_ratio_gmor_meson_route",
+      "description": "Pass-28 item 6/6: second, independent route to the committed Leutwyler band [25,30] \u2014 LO ChiPT (2m_K^2 - m_pi^2)/m_pi^2 = m_s/m-hat instantiated on ParticleZooTest's PDG 2024 meson literals gives 25.75, vs the quark-literal route's 27.26; one acyclic cross-file import + one sibling-idiom theorem; do"
+    },
+    {
+      "type": "strategy",
+      "context": "eht_band_nesting_mono_lock",
+      "description": "Pass-28: make the tight-in-loose EHT band nesting kernel-visible ([38,46] in [30,55], [47,56] in [40,60]) and DERIVE this file's loose-band consistency from the sibling's tight-band theorems via Measurement.consistentWith_mono - its first proof-term use in the repo; transfer across the rfl co-locked"
+    },
+    {
+      "type": "strategy",
+      "context": "m87_ring_band_from_kerr_thetag_derivation",
+      "description": "Pass-28: back both M87* bands with the Kerr law - central point 2*sqrt27*3.8 in [39.444,39.52] inside tight [38,46], and the FULL theta_g 1-sigma sweep [3.4,4.2] keeps 2*sqrt27*theta inside loose [30,55]; docstring carries the mandatory circularity note (Paper VI theta_g is EHT-ring-inferred, unlike"
+    },
+    {
+      "type": "strategy",
+      "context": "qcdtest-pdg-edition-sweep",
+      "description": "QCDTest double chimera: 'PDG 2024' label over the 2022-edition DOI/author (Workman/ptac097) in YAML+REFERENCES+defs, AND a links row pairing 'Workman et al. 2024' with the 2024 DOI. Edition-triple-check done: web-verified 0.1179(9)=PDG2022/Workman vs 0.1180(9)=PDG2024/Navas \u2014 the file's value is 202"
+    },
+    {
+      "type": "strategy",
+      "context": "page_wootters_ceiling_matches_derived",
+      "description": "Pass-28: pin the page_wootters_qm_ceiling literal 1 to the in-repo singlet correlation formula -cos(a-b): forall-bound |formula| <= ceiling via Real.abs_cos_le_one PLUS saturation equality |formula 0 0| = ceiling (the load-bearing conjunct); acyclic BellTheorem import per the BellTest precedent || T"
+    },
+    {
+      "type": "strategy",
+      "context": "quarkmass_pdg2024_label_doi_sweep",
+      "description": "Bonus sweep: QuarkMassTest pairs PDG 2024 labels with the PTEP-2022 DOI ptac097; edition-triple-check against BOTH primary summary tables shows all five values are Navas-2024 numbers (d 4.70 vs Workman's 4.67, c 1.273 vs 1.27, b 4.183 vs 4.18, u/s symmetric-vs-asymmetric errors), so unlike the Higgs"
+    },
+    {
+      "type": "strategy",
+      "context": "strong_coupling_mz_alpha_s_mz_duplicate_lock",
+      "description": "QCDTest's strong_coupling_mz and AsymptoticFreedomTest's canonical alpha_s_mz store the same PDG alpha_s(M_Z) as byte-identical rationals (1180/10000, 9/10000) with ZERO kernel link \u2014 adding the acyclic import + exact two-conjunct equality lock so a one-file PDG-2026 refresh breaks the build (PDG re"
+    },
+    {
+      "type": "strategy",
+      "context": "qcdtest_only_duplicate_prose_overclaim",
+      "description": "The pass-23 header's 'suite's only cross-file duplicate of a measured constant' is false at HEAD \u2014 the alpha_s(M_Z) pair (strong_coupling_mz x alpha_s_mz, byte-identical 1180/10000) is a second such duplicate; rewriting the header to name both pairs and point at the pass-28 lock; the spec's proposed"
+    },
+    {
+      "type": "strategy",
+      "context": "strong_coupling_perturbative_band_instance",
+      "description": "strong_coupling_mz's @experiment pass:true rests on YAML alone (file's only instances cover proton + su3) \u2014 adding StrongCouplingMZTest TestablePrediction instance + consistency theorem [0.1171,0.1189] inside the OPEN Ioo (0,0.5) regime band, mirroring the in-file su3 Ioo idiom; open bound matches Y"
     }
   ],
   "effectiveness": [
@@ -35537,10 +35865,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3606,
+    "journal_insights": 3620,
     "successful_attempts": 320,
     "failed_attempts": 220,
-    "activity_events": 26,
+    "activity_events": 73,
     "effectiveness_scored": 340
   },
   "by_module": {

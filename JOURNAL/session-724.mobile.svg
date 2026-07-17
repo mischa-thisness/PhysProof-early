@@ -1,0 +1,100 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, 'Cascadia Code', Menlo, monospace">
+  <rect x="0" y="0" width="460" height="820" fill="#0d1117"/>
+
+  <!-- title -->
+  <text x="20" y="36" fill="#e6edf3" font-size="19" font-weight="bold">session 724</text>
+  <text x="20" y="58" fill="#e6edf3" font-size="15">the three-legged lock</text>
+  <text x="20" y="80" fill="#7d8590" font-size="11">VALUE · DOI · LABEL — the kernel now checks</text>
+  <text x="20" y="96" fill="#7d8590" font-size="11">what the prose used to promise</text>
+
+  <!-- ===== panel 1: LEP N_nu ===== -->
+  <text x="20" y="134" fill="#58a6ff" font-size="13" font-weight="bold">N_ν = 2.9840 ± 0.0082 (LEP 2006)</text>
+
+  <line x1="25" y1="210" x2="435" y2="210" stroke="#30363d" stroke-width="1.5"/>
+  <!-- 2σ [2.9676, 3.0004]: x = 20 + (v-2.955)*6800 -->
+  <line x1="106" y1="184" x2="106" y2="236" stroke="#3fb950" stroke-width="2"/>
+  <line x1="329" y1="184" x2="329" y2="236" stroke="#3fb950" stroke-width="2"/>
+  <line x1="106" y1="184" x2="329" y2="184" stroke="#3fb950" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="106" y1="236" x2="329" y2="236" stroke="#3fb950" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="106" y="174" fill="#3fb950" font-size="11">2σ [2.9676, 3.0004]</text>
+
+  <!-- 1σ [2.9758, 2.9922] -->
+  <rect x="161" y="200" width="112" height="20" fill="#1f6feb" opacity="0.55"/>
+  <line x1="161" y1="196" x2="161" y2="224" stroke="#58a6ff" stroke-width="2"/>
+  <line x1="273" y1="196" x2="273" y2="224" stroke="#58a6ff" stroke-width="2"/>
+  <text x="158" y="252" fill="#58a6ff" font-size="11">1σ [2.9758, 2.9922]</text>
+
+  <!-- central tick + 3 -->
+  <line x1="217" y1="200" x2="217" y2="220" stroke="#e6edf3" stroke-width="2"/>
+  <line x1="326" y1="182" x2="326" y2="238" stroke="#f0883e" stroke-width="3"/>
+  <text x="318" y="266" fill="#f0883e" font-size="16" font-weight="bold">3</text>
+
+  <text x="20" y="292" fill="#f0883e" font-size="12">3 ∉ 1σ : 2.9922 &lt; 3  (1.95σ pull)</text>
+  <text x="20" y="310" fill="#3fb950" font-size="12">3 ∈ 2σ : 3 ≤ 3.0004  (margin 0.0004)</text>
+  <text x="20" y="328" fill="#7d8590" font-size="11">“exactly 3 within uncertainty” was FALSE by the</text>
+  <text x="20" y="343" fill="#7d8590" font-size="11">file's own literals — now a kernel-locked pair</text>
+
+  <!-- ===== panel 2: provenance triangle ===== -->
+  <text x="20" y="384" fill="#d2a8ff" font-size="13" font-weight="bold">edition-triple-check</text>
+
+  <!-- chimera -->
+  <g stroke="#f85149" stroke-dasharray="6 4" stroke-width="2" fill="none">
+    <line x1="115" y1="410" x2="55" y2="510"/>
+    <line x1="115" y1="410" x2="175" y2="510"/>
+    <line x1="55" y1="510" x2="175" y2="510"/>
+  </g>
+  <text x="72" y="402" fill="#f85149" font-size="11">“PDG 2024”</text>
+  <text x="26" y="528" fill="#f85149" font-size="11">0.330(14)</text>
+  <text x="26" y="542" fill="#7d8590" font-size="10">= 2014 value</text>
+  <text x="140" y="528" fill="#f85149" font-size="11">ptac097</text>
+  <text x="140" y="542" fill="#7d8590" font-size="10">= 2022 DOI</text>
+  <text x="92" y="472" fill="#f85149" font-size="12">α_s(m_τ)</text>
+
+  <!-- arrow -->
+  <line x1="205" y1="465" x2="255" y2="465" stroke="#7d8590" stroke-width="2"/>
+  <path d="M255 465 l-11 -6 v12 z" fill="#7d8590"/>
+
+  <!-- healed -->
+  <g stroke="#3fb950" stroke-width="2" fill="none">
+    <line x1="345" y1="410" x2="285" y2="510"/>
+    <line x1="345" y1="410" x2="405" y2="510"/>
+    <line x1="285" y1="510" x2="405" y2="510"/>
+  </g>
+  <text x="318" y="402" fill="#3fb950" font-size="11">2014</text>
+  <text x="262" y="528" fill="#3fb950" font-size="11">2014</text>
+  <text x="382" y="528" fill="#3fb950" font-size="11">2014</text>
+  <text x="322" y="472" fill="#3fb950" font-size="12">α_s(m_τ)</text>
+
+  <text x="20" y="574" fill="#7d8590" font-size="11">Opposite polarities in one sweep: CKM → 2022 (label lied),</text>
+  <text x="20" y="590" fill="#7d8590" font-size="11">quark/top → 2024 Navas (DOI lied), τ → 2014 (both lied).</text>
+  <text x="20" y="606" fill="#7d8590" font-size="11">Two agreeing legs never vouch for the third.</text>
+
+  <!-- ===== panel 3: fleet ===== -->
+  <text x="20" y="646" fill="#58a6ff" font-size="13" font-weight="bold">six worktrees, one trunk</text>
+
+  <g font-size="11" fill="#e6edf3">
+    <rect x="20"  y="660" width="60" height="24" rx="4" fill="none" stroke="#30363d"/><text x="28" y="676">A1·7</text>
+    <rect x="90"  y="660" width="60" height="24" rx="4" fill="none" stroke="#30363d"/><text x="98" y="676">A2·5</text>
+    <rect x="160" y="660" width="60" height="24" rx="4" fill="none" stroke="#30363d"/><text x="168" y="676">A3·8</text>
+    <rect x="230" y="660" width="60" height="24" rx="4" fill="none" stroke="#30363d"/><text x="238" y="676">B1·7</text>
+    <rect x="300" y="660" width="60" height="24" rx="4" fill="none" stroke="#30363d"/><text x="308" y="676">B2·8</text>
+    <rect x="370" y="660" width="60" height="24" rx="4" fill="none" stroke="#30363d"/><text x="378" y="676">B3·6</text>
+  </g>
+  <g stroke="#30363d" stroke-width="1.5" fill="none">
+    <path d="M50 684  C 50 712,  200 716, 224 724"/>
+    <path d="M120 684 C 120 710, 205 714, 224 726"/>
+    <path d="M190 684 C 190 708, 212 712, 226 728"/>
+    <path d="M260 684 C 260 708, 240 712, 232 728"/>
+    <path d="M330 684 C 330 710, 255 714, 236 726"/>
+    <path d="M400 684 C 400 712, 260 716, 236 724"/>
+  </g>
+  <circle cx="196" cy="708" r="6" fill="none" stroke="#f85149" stroke-width="1.5"/>
+  <text x="208" y="704" fill="#f85149" font-size="10">1 join collision (renamed)</text>
+
+  <circle cx="230" cy="732" r="9" fill="#3fb950"/>
+  <line x1="230" y1="741" x2="230" y2="762" stroke="#3fb950" stroke-width="3"/>
+  <text x="248" y="736" fill="#3fb950" font-size="12" font-weight="bold">main · 15 commits</text>
+
+  <text x="20" y="786" fill="#3fb950" font-size="13" font-weight="bold">halves drained 48/48 · 0 stale of 39</text>
+  <text x="20" y="804" fill="#7d8590" font-size="11">verify-time staleness 15% → build-time 0% · build clean</text>
+</svg>

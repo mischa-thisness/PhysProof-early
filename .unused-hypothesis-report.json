@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-14T16:22:48.759080+00:00",
+  "generated": "2026-07-17T01:14:19.128375+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -440,6 +440,18 @@
       "total_hypotheses": 3,
       "confidence": "low",
       "proof_preview": "by   rw [fluxQuantumNatural]   field_simp"
+    },
+    {
+      "name": "gw170817_total_mass_floor_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "line": 532,
+      "unused": [
+        "hm1",
+        "hm2"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "proof_preview": "by   have hsum : (0 : \u211d) < m1 + m2 := by linarith   have hamgm : 4 * (m1 * m2) \u2264 (m1 + m2) ^ 2 := by     nlinarith [sq_nonneg (m1 - m2)]   have hprod_nn : (0 : "
     },
     {
       "name": "laughlin_pumped_charge",
@@ -1507,10 +1519,10 @@
     }
   ],
   "stats": {
-    "total_findings": 133,
+    "total_findings": 134,
     "findings_with_3plus": 8,
     "high_confidence": 20,
-    "low_confidence": 113,
+    "low_confidence": 114,
     "high_confidence_3plus": 3
   }
 }
