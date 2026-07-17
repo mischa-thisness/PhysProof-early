@@ -371,3 +371,49 @@ scripts/check-glossary-coverage.py, JOURNAL/session-724{.svg,.mobile.svg}.
 - `milestone glossary_workspace` — housekeeping signal cleared.
 - 6 × agent strategy/proved streams from the worktrees (fleet emitted ~60
   events total during the wave).
+
+## Post-wave directed arc: empirical + derived stats rebuilt (user directive)
+
+After the build wave, Mischa directed a from-scratch redesign of the two
+validation-facing header stats and their modals ("be creative and rethink
+these items... visually interesting"). Landed as commits `e2ee3b493` +
+`371a052d4`, both deployed and verified live.
+
+**What shipped.** The empirical pill gained a micro domain-silhouette and an
+amber flagged-rows count; its modal became an instrument panel — verdict fact
+chips, a **precision ladder** (all 226 experiments at log₁₀(σ/|v|) in 7
+labeled domain rows, spanning 15 orders of magnitude from the graviton-mass
+bound to the GW170817 speed ratio), the 3 failing rows told as stories
+(lithium-7 = genuine BBN tension kept red; 2 MutationTest mutants = the
+falsifier firing by design), per-domain accordion ledgers with **band-dot
+verdict charts** (proved band as cyan wash, measurement dot ± σ whiskers in
+verdict color) on all 226 rows, a century-of-measurements decade chart
+(1929–2026), top-labs chips + DOI meter, and the strict 1σ FORMAL_BOUNDS
+cross-join with per-row charts. The derived pill gained a file-coverage
+micro-meter; its modal got an asserted→derived upgrade diagram, a 65-cell
+campaign waffle map (green depth = derivations per file), per-domain reach
+meters, and the per-file theorem ledger — honest-scope panel preserved.
+Chart builders are the `vz*` helpers in shell.js; styles under `.vz-*` in
+styles/base.js; dataviz discipline throughout (single-hue magnitude charts,
+status colors only as verdicts with icon+word, domains identified by labels
+not a 7-hue palette). New glossary entry `precision-ladder`; `empirical-pill`
+entry refreshed.
+
+**Rendering-is-auditing (heartbeat 451).** Drawing the data surfaced two
+honest-count defects invisible in the prose modals: (1) the sync regex's
+`\b` anchor silently dropped the `*_matches_derived_4digit` family — pill
+said 55, source has 59; fixed to `\w*_matches_derived\w*` in
+push-dashboard.sh; (2) the campaign map's denominator mixed universes (70
+tree files vs the 65 anchored files the cells show) — now divided honestly
+with infrastructure files in a footnote. Data plumbing also fixed:
+`theory_bound` added to `_EB_ROW_FIELDS` (the band charts need the interval),
+`derived_bounds` gained `files_with`/`files_total` + item cap 40→200, and the
+derived modal joins benchmark basenames against derived full paths on the
+file leaf.
+
+**Gates.** Smoke pass; 20/20 functional modal probe (local code + prod data
+via request interception); inline-JS vm.Script valid; mobile overflow=0 at
+320/360/390/768; modal-content overflow=0 at 390; glossary hard gate clean;
+two `make deploy` runs with all four post-deploy layers green; final
+zero-pageerror probe against production confirmed 225 accordion charts
+render from live data.
