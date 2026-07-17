@@ -43,6 +43,19 @@ links:
   doi: "10.1103/PhysRevLett.117.111102"
   year: 2016
   lab: "Fermilab"
+- name: hogan_holographic_noise_prediction
+  display_name: "Hogan holographic shear-noise prediction (normalized; excluded 4.6σ)"
+  lean_def: hogan_holographic_noise_prediction
+  value: 4.6
+  uncertainty: 0
+  unit: "dimensionless"
+  theory_bound: "[-1, 1]"
+  theory_bound_name: "Holometer null-consistent band (PRL abstract: excluded to 4.6σ)"
+  pass: false
+  reference: "Chou et al., Phys. Rev. Lett. 117, 111102 (2016)"
+  doi: "10.1103/PhysRevLett.117.111102"
+  year: 2016
+  lab: "Fermilab"
 -/
 
 /- PLAIN
@@ -70,6 +83,8 @@ breaks: the self-loop and corkboard convey the genuine-pass vs self-referential-
 
 - `planck_length_codata` : l_P = 1.616255 × 10⁻³⁵ m (CODATA 2018)
 - `holometer_null_result` : null result for holographic noise (Chou et al. 2016)
+- `hogan_holographic_noise_prediction` : the excluded model's predicted amplitude,
+  4.6 measurement-σ in normalized units (pass 28; cited from the PRL abstract)
 
 ## Physics context
 
@@ -94,9 +109,13 @@ correlated holographic noise at this scale. The null result -- no excess noise d
 above shot noise -- constrains models where digital spacetime produces observable
 fluctuations. The file encodes both measurements and proves the Holometer result is
 consistent with the theoretical sensitivity bound, establishing that if spacetime is
-discrete, its grain size is below current experimental sensitivity. This connects to
-the pregeometry target and the digital physics bootstrap in the broader PhysProof
-architecture.
+discrete, its grain size is below current experimental sensitivity. Beyond that
+calibration-grade check, the file encodes the PRL abstract's headline exclusion as
+kernel-checked interval disjointness: the holographic shear-correlation model at the
+Planck information bound (Hogan 2009) predicts an amplitude at 4.6 measurement-sigma,
+disjoint from the null-consistent band — the file's first falsified-model content.
+This connects to the pregeometry target and the digital physics bootstrap in the
+broader PhysProof architecture.
 -/
 
 /- REFERENCES
@@ -256,6 +275,70 @@ theorem planck_length_1sigma_matches_derived :
   · rw [div_le_iff₀ (by positivity)]
     nlinarith [Real.pi_gt_d6]
 
+/-! ## Pass 28 (residue): the Hogan holographic shear-noise model, excluded
+
+The published PRL abstract (Chou et al., PRL 117, 111102 (2016) — the same
+source and DOI as `holometer_null_result`) states: "A model of universal
+exotic spatial shear correlations that matches the Planck scale holographic
+information bound of space-time position states is excluded to 4.6σ
+significance." Encoding that prediction at 4.6 in this file's
+normalized-sensitivity units (measurement 1σ = 1) turns the exclusion into
+kernel-checked interval disjointness — the file's first non-definitional
+Holometer content. **Honesty:** the 4.6 is CITED from the abstract, not
+derived; the kernel checks the interval shadow of the paper's significance
+statement, not the cross-spectral statistics behind it. The abstract names
+the model class, not Hogan; Hogan attribution is via this file's links-block
+Hogan 2009 (arXiv:0905.4803). Note the exclusion sentence appears in the
+published PRL abstract (cf. OSTI 1325963), not in the arXiv:1512.01216
+abstract. -/
+
+/-- Hogan's holographic shear-noise prediction in the normalized-sensitivity
+    units of `holometer_null_result` (measurement 1σ = 1): the PRL abstract's
+    4.6σ exclusion places the predicted amplitude at 4.6 measurement-σ.
+    Uncertainty 0: the model at the holographic information bound is a
+    definite prediction; the paper's 4.6σ folds all statistical uncertainty
+    into the measurement axis. Flip content: a reanalysis dropping the
+    significance below 1σ falsifies `hogan_holographic_noise_model_excluded`;
+    below 3σ falsifies `hogan_exclusion_exceeds_3sigma`. -/
+def hogan_holographic_noise_prediction : Measurement where
+  experimentName := "Hogan holographic shear-noise prediction (normalized)"
+  source := "Chou et al., Phys. Rev. Lett. 117, 111102 (2016); model: Hogan, arXiv:0905.4803"
+  doi := "10.1103/PhysRevLett.117.111102"
+  year := 2016
+  value := 23/5 -- 4.6 measurement-σ: the PRL abstract's exclusion significance (cited, not derived)
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **The Holometer excludes the Hogan model**: the null-result 1σ interval
+    `[-1, 1]` and the predicted point `{4.6}` are disjoint (`1 < 23/5`).
+    Kernel shadow of the PRL abstract's "excluded to 4.6σ". Bare disjointness
+    witnesses only "excluded beyond 1σ" — see `hogan_exclusion_exceeds_3sigma`
+    for the discovery-convention pin. -/
+theorem hogan_holographic_noise_model_excluded :
+    holometer_null_result.disjointFrom hogan_holographic_noise_prediction := by
+  apply Measurement.disjointFrom_of_upper_lt_lower
+  norm_num [holometer_null_result, hogan_holographic_noise_prediction]
+
+/-- The exclusion clears the 3σ discovery convention: `0 + 3·1 = 3 < 4.6`.
+    Pins the cited significance strictly above 3σ (the disjointness alone
+    would hold for any >1σ exclusion). Mirrors
+    `electron_ae_qed_tension_2sigma` in ElectronGMinus2Test. -/
+theorem hogan_exclusion_exceeds_3sigma :
+    (holometer_null_result.value : ℝ) + 3 * holometer_null_result.uncertainty <
+      (hogan_holographic_noise_prediction.value : ℝ) := by
+  norm_num [holometer_null_result, hogan_holographic_noise_prediction]
+
+/-- **Kernel backing for the YAML `pass: false`** (mirrors
+    `bbn_lithium7_not_consistent_with_sbbn_band` in BBNDeuteriumTest): the
+    Hogan prediction is NOT consistent with the null-consistent band
+    `[-1, 1]` — consistency would require `23/5 ≤ 1`. -/
+theorem hogan_prediction_not_consistent_with_null_band :
+    ¬ hogan_holographic_noise_prediction.consistentWith (Set.Icc (-1 : ℝ) 1) := by
+  intro h
+  have h1 := ((Measurement.consistentWith_Icc_iff _ _ _).mp h).2
+  norm_num [hogan_holographic_noise_prediction] at h1
+
 #check planck_length_codata
 #check holometer_null_result
 #check planck_length_positive
@@ -265,5 +348,9 @@ theorem planck_length_1sigma_matches_derived :
 #check holometer_consistency
 #check @planck_length_band_matches_derived
 #check @planck_length_1sigma_matches_derived
+#check hogan_holographic_noise_prediction
+#check hogan_holographic_noise_model_excluded
+#check hogan_exclusion_exceeds_3sigma
+#check hogan_prediction_not_consistent_with_null_band
 
 end PhysProof

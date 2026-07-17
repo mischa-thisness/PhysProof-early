@@ -119,3 +119,12 @@ flip-test, and a build-ready or corrected spec. Full verdict objects:
 - **mm_yaml_doi_mismatch_bhs2009** [prose-defect/S] conf 98 — Non-authoritative residue: the wrong DOI S0219887809003965 still appears in .work/golden/api-intelligence.json (frozen golden snapshot) — if any deployed dashboard data was extracted before s711 and never re-synced, the 
 - **rydberg_inconsistent_theory_falsified_is_tautology** [constraint-repair/S] conf 98 — Recon confidence 85 was justified against its snapshot — the defect genuinely existed and survived 27 passes (the s711 commit message confirms it was the name-claim lint's first live catch). No residual work: the repair 
 - **universe_entropy_band_upper_edge_tighten_to_bousso_ceiling** [constraint-repair/S] conf 98 — Queue staleness case, not a recon defect: the claim accurately described the file as of the queue freeze, and the exact repair (same new edge 12231/100, same 1σ-lower-edge rationale, same falsifier-threshold alignment) l
+
+## Addendum (session 725, R4 deferral executed by orchestrator)
+
+- `nanograv_smbhb_band_derivation_assessment` — **PERMANENT-ASSERTED** (landed as a
+  prose-only honest-negation note on the NANOGravGWBTest instance docstring:
+  the SMBHB band rests on the Phinney integral over an astrophysical merger-
+  population model and is NOT derivable from in-repo first principles; closing
+  it circularly is forbidden by the in-file warning). Recon passes should stop
+  re-scouting this item.

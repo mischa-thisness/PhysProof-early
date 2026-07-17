@@ -64,7 +64,7 @@ contagion: 0
 /- PLAIN
 Picture three measuring gauges of wildly different sizes, each a dot (a reading) with a short bar through it (its error wobble): a planet's tiny orbital drift, a faint hum picked up by timing distant cosmic clocks, and the mass of two colliding stars. Behind each gauge sits a painted band labeled "what Einstein's gravity predicts," and this file is the careful check that every needle, wobble and all, lands inside its green band, plus a fourth check showing the old pre-Einstein band sits too far to the side to ever catch the planet's needle. The real construct is a **Measurement** (a value with an uncertainty) checked for containment in a predicted interval, every check confirmed by exact arithmetic.
 confidence: 80
-breaks: The painted bands are published GR numbers typed in by hand, not derived here, so the picture can suggest the file computes the predictions when it only checks that recorded readings fall inside recorded windows; it also drops the physics meaning of chirp mass or a Hellings-Downs correlation.
+breaks: Two of the three painted bands are now re-derived in-file (the Mercury band from the 1PN law with exact pi-cancellation, s709; the chirp band from the component-mass box, pass 25), but the NANOGrav band is still a published number typed in by hand — its SMBHB amplitude rests on a population-synthesis posterior no kernel arithmetic can reach — so the picture overstates how much is computed for that one gauge; it also drops the physics meaning of chirp mass or a Hellings-Downs correlation.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <rect x="22" y="13" width="30" height="6" rx="2" stroke="var(--green)"/>
   <line x1="36" y1="16" x2="44" y2="16" stroke="var(--text2)"/>
@@ -242,7 +242,22 @@ noncomputable instance : TestablePrediction MercuryPerihelionTest where
   theoreticalBound := Set.Icc (425 / 10) (435 / 10)
   measurement := mercury_perihelion_residual
 
-/-- NANOGrav GWB amplitude is contained in [1×10⁻¹⁵, 5×10⁻¹⁵]. -/
+/-- NANOGrav GWB amplitude is contained in [1×10⁻¹⁵, 5×10⁻¹⁵].
+
+    **Permanent-asserted honest-scope note (pass 28).** The band
+    `[1e-15, 5e-15]` is astrophysics-asserted, NOT derivable in-repo. The
+    SMBHB amplitude requires the Phinney (2001, astro-ph/0108028)
+    merger-rate integral
+    `h_c² = (4 G^{5/3})/(3 π^{1/3} c² f^{4/3}) · ∫ dz dM (d²n/dz dM) · Mc^{5/3}/(1+z)^{1/3}`,
+    whose input `d²n/dz dM` is a population-synthesis posterior
+    (Agazie et al. 2023, ApJL 952 L37), not an encoded constant. Only the
+    spectral slope `h_c ∝ f^{-2/3}` is a clean law. Unlike the Mercury band
+    (1PN law + orbital elements, exact π-cancellation — see
+    `mercuryGRPrecession_in_asserted_band`) and the chirp band (algebra over
+    a cited mass box — see `gw170817_chirp_mass_envelope_derived`), no
+    non-circular cited-box route exists: published brackets are on `A_yr`
+    itself, so any "derivation" would relabel the target as the input.
+    DO NOT close with a circular bracket. -/
 noncomputable instance : TestablePrediction NANOGravGWBTest where
   theoreticalBound :=
     Set.Icc (1 / 1000000000000000) (5 / 1000000000000000)

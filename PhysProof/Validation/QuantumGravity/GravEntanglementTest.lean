@@ -412,9 +412,10 @@ the four (or in the shared CODATA `G`) breaks the build. -/
     THIS file's parameterization — NOT Bose et al.'s branch-resolved
     differential phase `Δφ_RL` over `d ± Δx` (their §design uses
     `d ≈ 450 µm`, `Δx = 250 µm`, `τ = 2.5 s`); that differential form
-    stays open. The proposal's order-of-magnitude literal `1 rad` is a
-    design input, not a derived quantity — the derived value sits at
-    `~0.51 rad`, same order, locked below. -/
+    is now derived in `bmvDifferentialPhase_derived` below (pass 28).
+    The proposal's order-of-magnitude literal `1 rad` is a design input,
+    not a derived quantity — the derived value sits at `~0.51 rad`, same
+    order, locked below. -/
 noncomputable def bmvNewtonianPhase_derived : ℚ :=
   (gravitational_constant_scaled.value / 10 ^ 11) *
     (bmv_test_mass.value / 10 ^ 14) ^ 2 *
@@ -451,6 +452,51 @@ theorem bmv_phase_derived_matches_order :
   rw [bmvNewtonianPhase_derived_eq]
   simp only [bmv_accumulated_entangling_phase]
   rw [abs_le]
+  constructor <;> norm_num
+
+/-- **The BMV branch-resolved differential phase, derived (pass 28).**
+    `Δφ = (G m² τ/ħ) · (1/(d−Δx) + 1/(d+Δx) − 2/d)` — Bose et al. 2017's
+    witness combination `Δφ_RL + Δφ_LR` — at THEIR design point
+    `d = 450 µm`, `Δx = 250 µm`, `τ = 2.5 s`. Closes the open item named
+    in `bmvNewtonianPhase_derived`'s honest-scope note. Routed through
+    Measurement projections where the file HAS the literal: `G` from
+    `gravitational_constant_scaled` (CODATA 2022), `m` from
+    `bmv_test_mass` (×10⁻¹⁴ kg), `Δx` from `bmv_superposition_separation`
+    (250 µm — Bose et al.'s `Δx`). The centre distance `d = 450 µm` and
+    hold time `τ = 2.5 s` are Bose et al. design literals ASSERTED
+    in-def (this file's Measurements carry the 2 s single-distance
+    parameterization; same asserted status as the in-file rational `ħ`).
+    Branch phases: `φ(200 µm) ≈ 0.7911`, `φ(450 µm) ≈ 0.3516`,
+    `φ(700 µm) ≈ 0.2260`; `Δφ_RL ≈ 0.4395` (the paper's ≈0.44 rad),
+    `Δφ_LR ≈ −0.1256`; `Δφ ≈ 0.3139 rad`. Flip test: a CODATA `G`
+    revision, any digit slip in `ħ`/`τ`/`d`/`Δx`, or a design-`τ` drop
+    below ~0.8 s (band exit) breaks the theorems below. -/
+noncomputable def bmvDifferentialPhase_derived : ℚ :=
+  (gravitational_constant_scaled.value / 10 ^ 11) *
+    (bmv_test_mass.value / 10 ^ 14) ^ 2 * (5 / 2) /
+    (1054571817 / 10 ^ 43) *
+    (1 / (450 / 10 ^ 6 - bmv_superposition_separation.value / 10 ^ 6) +
+     1 / (450 / 10 ^ 6 + bmv_superposition_separation.value / 10 ^ 6) -
+     2 / (450 / 10 ^ 6))
+
+/-- The differential phase is exactly `20857187500/66438024471 ≈ 0.3139 rad`.
+    Verified: `1/(2·10⁻⁴) + 1/(7·10⁻⁴) − 2/(4.5·10⁻⁴) = (125000/63) m⁻¹`;
+    prefactor `G m² τ/ħ = 1668575/10545718170 m`. -/
+theorem bmvDifferentialPhase_derived_eq :
+    bmvDifferentialPhase_derived = 20857187500 / 66438024471 := by
+  unfold bmvDifferentialPhase_derived
+  simp only [gravitational_constant_scaled, bmv_test_mass,
+    bmv_superposition_separation]
+  norm_num
+
+/-- **The differential phase sits in the detectable band `[0.1, 10]` rad** —
+    the same band as `BMVDetectabilityTest`. Bose et al.'s branch-resolved
+    design point is detectable by the derived number, not only the quoted
+    order-of-magnitude. Lower edge has teeth: `τ` below ~0.8 s exits the
+    band. -/
+theorem bmv_differential_phase_in_detectable_band :
+    bmvDifferentialPhase_derived ∈ Set.Icc (1 / 10 : ℚ) 10 := by
+  rw [bmvDifferentialPhase_derived_eq, Set.mem_Icc]
   constructor <;> norm_num
 
 /-! ## Popper falsifier (schema for a future null result) -/
@@ -507,12 +553,17 @@ theorem bmv_falsifier_no_entanglement (T : Prop) (measuredPhase : ℝ)
 #check bmvNewtonianPhase_derived_eq
 #check bmv_phase_derived_in_detectable_band
 #check bmv_phase_derived_matches_order
+#check bmvDifferentialPhase_derived
+#check bmvDifferentialPhase_derived_eq
+#check bmv_differential_phase_in_detectable_band
 
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry bmvNewtonianPhase_derived_eq
 assert_no_sorry bmv_phase_derived_in_detectable_band
 assert_no_sorry bmv_phase_derived_matches_order
+assert_no_sorry bmvDifferentialPhase_derived_eq
+assert_no_sorry bmv_differential_phase_in_detectable_band
 assert_no_sorry bmvDetectabilityTest_consistent
 assert_no_sorry bmvTestMassTest_consistent
 assert_no_sorry bmvSeparationTest_consistent

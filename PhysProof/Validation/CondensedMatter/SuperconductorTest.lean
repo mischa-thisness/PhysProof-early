@@ -117,6 +117,9 @@ high-Tc superconductors, testing quantum macroscopic coherence.
   (containment, not a derived λ_L prediction)
 - `high_tc_low_tc_disjoint`      : Nb and YBCO temperature intervals are disjoint
 - `bcsGapRatioTest_consistent`   : TestablePrediction consistency
+- `nbCriticalTempTest_consistent`     : TestablePrediction consistency (Nb T_c, pass 28)
+- `londonPenetrationAlTest_consistent`: TestablePrediction consistency (Al lambda_L, pass 28)
+- `ybcoCriticalTempTest_consistent`   : TestablePrediction consistency (YBCO T_c, pass 28)
 - `superconductor_long_chain_bcs_vs_cuprate` : 5-way bundle
 
 ## References
@@ -365,7 +368,7 @@ theorem high_tc_low_tc_disjoint : nb_critical_temp.disjointFrom ybco_critical_te
   Measurement.disjointFrom_of_upper_lt_lower nb_critical_temp ybco_critical_temp
     (by simp [nb_critical_temp, ybco_critical_temp]; norm_num)
 
-/-! ## TestablePrediction instance -/
+/-! ## TestablePrediction instances -/
 
 /-- Phantom type for the BCS gap ratio test. -/
 inductive BCSGapRatioTest : Type
@@ -384,6 +387,61 @@ theorem bcsGapRatioTest_consistent :
   · simp [bcs_gap_ratio]; norm_num
   · simp [bcs_gap_ratio]; norm_num
 
+/-- Phantom type for the niobium critical-temperature test. -/
+inductive NbCriticalTempTest : Type
+
+/-- Nb T_c test: conventional-BCS band `[9, 10]` K (mirrors the
+    `nb_critical_temp` `@experiment` row). Honest scope: the band is the
+    CITED dashboard theory_bound; the content is the kernel-checked
+    containment `[9.23, 9.27] ⊆ [9, 10]` (via `nb_is_conventional`),
+    not a derived prediction of T_c. -/
+noncomputable instance : TestablePrediction NbCriticalTempTest where
+  theoreticalBound := Set.Icc (9 : ℝ) 10
+  measurement := nb_critical_temp
+
+/-- The Nb critical-temperature measurement is consistent with the
+    conventional-BCS band (pass 28, missing-instance: the `@experiment`
+    row had a consistency theorem but no `TestablePrediction` instance,
+    so the generic `falsify` inheritance did not apply to it). -/
+theorem nbCriticalTempTest_consistent :
+    TestablePrediction.isConsistent (alpha := NbCriticalTempTest) :=
+  nb_is_conventional
+
+/-- Phantom type for the aluminum London-penetration-depth test. -/
+inductive LondonPenetrationAlTest : Type
+
+/-- lambda_L(Al) test: BCS/London band `[30, 70]` nm (mirrors the
+    `london_penetration_al` `@experiment` row). Honest scope: measurement
+    (Tinkham 2004) and band both CITED; content is the containment
+    `[45, 55] ⊆ [30, 70]` (via `london_penetration_al_consistent`). -/
+noncomputable instance : TestablePrediction LondonPenetrationAlTest where
+  theoreticalBound := Set.Icc (30 : ℝ) 70
+  measurement := london_penetration_al
+
+/-- The Al London-penetration-depth measurement is consistent with the
+    cited BCS/London band (pass 28, missing-instance). -/
+theorem londonPenetrationAlTest_consistent :
+    TestablePrediction.isConsistent (alpha := LondonPenetrationAlTest) :=
+  london_penetration_al_consistent
+
+/-- Phantom type for the YBCO critical-temperature test. -/
+inductive YBCOCriticalTempTest : Type
+
+/-- YBCO T_c test: high-Tc cuprate band `[85, 100]` K (mirrors the
+    `ybco_critical_temp` `@experiment` row; the row landed a consistency
+    theorem in s711 pass 27/28 but no instance). Honest scope: measurement
+    (Wu et al. 1987) and band both CITED; content is the containment
+    `[91, 93] ⊆ [85, 100]` (via `ybco_critical_temp_consistent`). -/
+noncomputable instance : TestablePrediction YBCOCriticalTempTest where
+  theoreticalBound := Set.Icc (85 : ℝ) 100
+  measurement := ybco_critical_temp
+
+/-- The YBCO critical-temperature measurement is consistent with the
+    cited high-Tc cuprate band (pass 28, missing-instance). -/
+theorem ybcoCriticalTempTest_consistent :
+    TestablePrediction.isConsistent (alpha := YBCOCriticalTempTest) :=
+  ybco_critical_temp_consistent
+
 /-! ## Type checks -/
 
 #check bcs_gap_ratio
@@ -400,6 +458,12 @@ theorem bcsGapRatioTest_consistent :
 #check high_tc_low_tc_disjoint
 #check BCSGapRatioTest
 #check bcsGapRatioTest_consistent
+#check NbCriticalTempTest
+#check nbCriticalTempTest_consistent
+#check LondonPenetrationAlTest
+#check londonPenetrationAlTest_consistent
+#check YBCOCriticalTempTest
+#check ybcoCriticalTempTest_consistent
 
 /-! ## Long-chain reasoning: BCS-vs-high-Tc cuprate bundle -/
 

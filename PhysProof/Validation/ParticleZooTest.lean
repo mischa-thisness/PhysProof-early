@@ -278,6 +278,7 @@ PAPER: S. Navas et al. (Particle Data Group), "Review of Particle Physics", Phys
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.ParticlePhysics.HiggsTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -598,6 +599,55 @@ theorem lepton_mass_hierarchy :
   simp [electron_mass_mev, muon_mass_mev, tau_lepton_mass]
   constructor <;> norm_num
 
+/-- **Neutron β⁻ decay is kinematically open at 1σ** (pass 28).
+    `n → p + e⁻ + ν̄_e` requires `m_n > m_p + m_e`. From the encoded
+    CODATA-2018-via-PDG-2024 literals:
+    `Q = m_n − m_p − m_e = 0.78233341 MeV > 0` (PDG world value
+    0.782333 MeV), and the strict inequality survives worst-case 1σ shifts
+    (combined σ = 8.4×10⁻⁷ MeV, margin ≈ 9×10⁵ σ). DERIVED: the
+    inequality, from the three mass literals. ASSERTED/CITED: the literals
+    themselves (PDG 2024) and the lifetime value 878.4 s — kinematic
+    openness is a NECESSARY condition for the finite `neutron_lifetime`,
+    not a derivation of its value (that requires the weak matrix element
+    `|V_ud|`, `g_A`, and the phase-space integral). Flip test: any
+    single-digit drift in the three mass literals breaks the companion
+    exact-Q lock below; a sign flip of Q (no realistic revision does this)
+    breaks this theorem. -/
+theorem neutron_beta_decay_kinematically_open :
+    (proton_mass_mev.value : ℝ) + proton_mass_mev.uncertainty +
+      ((electron_mass_mev.value : ℝ) + electron_mass_mev.uncertainty) <
+    (neutron_mass_mev.value : ℝ) - neutron_mass_mev.uncertainty := by
+  simp [proton_mass_mev, neutron_mass_mev, electron_mass_mev]
+  norm_num
+
+/-- **Exact Q-value lock** (ℚ equality, kernel-checked):
+    `m_n − m_p − m_e = 0.78233341 MeV` exactly, as rationals of the encoded
+    literals. This is the regression with teeth: the openness inequality
+    above has 0.78 MeV of slack and would survive most digit slips, but ANY
+    drift in any of the three literals breaks this equality (e.g. the
+    CODATA-2022 update `m_n → 939.56542194 MeV` would shift Q to
+    0.78233483 and fail it, forcing a deliberate re-pin). -/
+theorem neutron_beta_decay_Q_value :
+    neutron_mass_mev.value - proton_mass_mev.value - electron_mass_mev.value
+      = 78233341 / 100000000 := by
+  norm_num [neutron_mass_mev, proton_mass_mev, electron_mass_mev]
+
+/-- **Free-proton β⁺ channel is kinematically closed at 1σ**:
+    `p → n + e⁺ + ν_e` requires `m_p > m_n + m_e`, but `m_p` falls short by
+    `Q + 2m_e ≈ 1.80433 MeV` even at worst-case 1σ. HONESTY: (1) this
+    inequality is a corollary of `neutron_beta_decay_kinematically_open`
+    given `m_e > 0` (`m_p < m_n − m_e ⇒ m_p < m_n + m_e`); it is stated
+    separately because it is the physically named channel, not because it
+    is independent. (2) It closes ONLY this channel; overall proton
+    stability rests on baryon-number conservation and the proton being the
+    lightest baryon, which this theorem does not encode. -/
+theorem proton_beta_plus_channel_kinematically_closed :
+    (proton_mass_mev.value : ℝ) + proton_mass_mev.uncertainty <
+    (neutron_mass_mev.value : ℝ) - neutron_mass_mev.uncertainty +
+      ((electron_mass_mev.value : ℝ) - electron_mass_mev.uncertainty) := by
+  simp [proton_mass_mev, neutron_mass_mev, electron_mass_mev]
+  norm_num
+
 /-! ## TestablePrediction instances
 
 One instance per `@experiment` node (14 total), discharging the dashboard's
@@ -865,6 +915,9 @@ theorem muonLifetimeTest_consistent :
 #check neutron_heavier_than_proton
 #check pion_mass_splitting
 #check lepton_mass_hierarchy
+#check neutron_beta_decay_kinematically_open
+#check neutron_beta_decay_Q_value
+#check proton_beta_plus_channel_kinematically_closed
 #check ZooZBosonMassTest
 #check zooZBosonMassTest_consistent
 #check ZBosonWidthTest
@@ -958,5 +1011,83 @@ theorem pdg2024_mass_hierarchy_long_chain_1sigma :
    lepton_mass_hierarchy.2⟩
 
 #check pdg2024_mass_hierarchy_long_chain_1sigma
+
+/-! ## Pass 28: the tree-level Fermi constant from the muon lifetime
+
+The `muon_lifetime_us` docstring has always stated the law
+`G_F = (192 π³ ℏ / (m_μ⁵ τ_μ))^{1/2}`; here it becomes kernel-checked
+arithmetic. To keep every constant exact-rational we use
+`192 π³ ℏ = 96 π² h` (`ℏ = h/2π`), with `h` exact by the 2019 SI
+definition, and work in the SQUARED form (no `Real.sqrt`). -/
+
+/-- Planck constant in MeV·s, an EXACT rational by the 2019 SI definitions
+    (`h = 6.62607015×10⁻³⁴ J·s` exact, `e = 1.602176634×10⁻¹⁹ C` exact):
+    `h[MeV·s] = 662607015 / (1602176634 × 10²⁰) = 4.135667696…×10⁻²¹`. -/
+def planck_h_MeVs : ℚ := 662607015 / (1602176634 * 10 ^ 20)
+
+/-- **Tree-level squared Fermi constant extracted from the muon lifetime**
+    (MeV⁻⁴): `G_F² = 192 π³ ℏ / (m_μ⁵ τ_μ) = 96 π² h / (m_μ⁵ τ_μ)`,
+    evaluated at this file's PDG 2024 literals (`τ` in s = value_us / 10⁶).
+    Tree-level ONLY: no QED radiative correction, no electron phase space,
+    no W propagator. -/
+noncomputable def gFermiSq_tree_MeVm4 : ℝ :=
+  96 * Real.pi ^ 2 * (planck_h_MeVs : ℝ) /
+    ((muon_mass_mev.value : ℝ) ^ 5 * ((muon_lifetime_us.value : ℝ) / 10 ^ 6))
+
+/-- **The tree-level extraction lands in the kernel-checked band
+    `[1.3543×10⁻²², 1.3546×10⁻²²]` MeV⁻⁴** (true value `1.35447×10⁻²²`,
+    i.e. `G_F^tree = 1.16382×10⁻⁵ GeV⁻²`). Load-bearing: the muon mass
+    enters at the FIFTH power and a `10⁻⁴` relative drift in the lifetime
+    exits the band. DERIVED: the band membership, as exact arithmetic from
+    the file's PDG literals + the SI-exact `h` + the Mathlib d4 π bounds.
+    CITED: the literals themselves. -/
+theorem gFermiSq_tree_in_band :
+    gFermiSq_tree_MeVm4 ∈ Set.Icc (13543 / 10 ^ 26 : ℝ) (13546 / 10 ^ 26) := by
+  have hpi2_lo : (986902225 / 10 ^ 8 : ℝ) ≤ Real.pi ^ 2 := by
+    nlinarith [Real.pi_gt_d4, Real.pi_pos]
+  have hpi2_hi : Real.pi ^ 2 ≤ (986965056 / 10 ^ 8 : ℝ) := by
+    nlinarith [Real.pi_lt_d4, Real.pi_pos]
+  unfold gFermiSq_tree_MeVm4
+  simp only [muon_mass_mev, muon_lifetime_us, planck_h_MeVs]
+  push_cast
+  rw [Set.mem_Icc]
+  constructor
+  · rw [le_div_iff₀ (by positivity)]
+    nlinarith [hpi2_lo]
+  · rw [div_le_iff₀ (by positivity)]
+    nlinarith [hpi2_hi]
+
+/-- **The radiative gap is bracketed: PDG `G_F²` minus the tree-level
+    extraction lies in `[5.9×10⁻²⁵, 6.1×10⁻²⁵]` MeV⁻⁴** — a 0.44% deficit
+    in squared form (0.22% on `G_F`). Physics: the Kinoshita–Sirlin 1959
+    QED correction `(α/2π)(25/4 − π²) = −0.420%` on `Γ` plus the electron
+    phase-space factor `−0.019%` predict `−0.439%`, matching the bracket.
+    **Honest scope** (`thetaW_scheme_gap_in_band` precedent, WBosonTest):
+    brackets the gap's SIZE from the encoded literals; DERIVING the loop
+    correction stays open. `fermiConstant_GeVm2` (HiggsTest, GeV⁻²,
+    PDG 2024) converts to MeV⁻² by `10⁻⁶`. The tree value deliberately
+    does NOT match PDG — the mismatch IS the content. Flip test: a PDG
+    `G_F` digit revision (e.g. CODATA-2022's `…88`) or any drift in
+    `m_μ`/`τ_μ`/`h` exits the ~5×10⁻²⁷ margins. -/
+theorem fermi_constant_radiative_gap_in_band :
+    ((fermiConstant_GeVm2 / 10 ^ 6) ^ 2 - gFermiSq_tree_MeVm4) ∈
+      Set.Icc (59 / 10 ^ 26 : ℝ) (61 / 10 ^ 26) := by
+  have hpi2_lo : (986902225 / 10 ^ 8 : ℝ) ≤ Real.pi ^ 2 := by
+    nlinarith [Real.pi_gt_d4, Real.pi_pos]
+  have hpi2_hi : Real.pi ^ 2 ≤ (986965056 / 10 ^ 8 : ℝ) := by
+    nlinarith [Real.pi_lt_d4, Real.pi_pos]
+  unfold fermiConstant_GeVm2 gFermiSq_tree_MeVm4
+  simp only [muon_mass_mev, muon_lifetime_us, planck_h_MeVs]
+  push_cast
+  rw [Set.mem_Icc]
+  constructor
+  · rw [le_sub_comm, div_le_iff₀ (by positivity)]
+    nlinarith [hpi2_hi]
+  · rw [sub_le_comm, le_div_iff₀ (by positivity)]
+    nlinarith [hpi2_lo]
+
+#check planck_h_MeVs
+#check gFermiSq_tree_in_band
+#check fermi_constant_radiative_gap_in_band
 
 end PhysProof
