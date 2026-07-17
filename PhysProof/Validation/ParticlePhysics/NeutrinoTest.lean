@@ -167,7 +167,16 @@ def delta_m21_squared : Measurement where
   dimension := Dimension.dimensionless
 
 /-- Number of light neutrino generations from LEP Z invisible width.
-    N_ν = 2.9840 ± 0.0082 — exactly 3 (within measurement uncertainty).
+    N_ν = 2.9840 ± 0.0082 — consistent with 3 against the SM band [2.9, 3.1]
+    (`three_generations`), but 3 lies just OUTSIDE the quoted 1σ interval
+    [2.9758, 2.9922] (2.9840 + 0.0082 = 2.9922 < 3): a ≈1.95σ-low pull,
+    contained at 2σ (see `lep_nnu_two_sigma_tension_lock`) — the well-known
+    feature of the 2006 LEP value. Later beam-luminosity corrections
+    (Voutsinas et al. 2019 / Janot & Jadach 2020, N_ν = 2.9963 ± 0.0074)
+    relax the pull — not the value cited here. The prior docstring's
+    "exactly 3 within measurement uncertainty" was FALSE by these literals.
+    Kernel locks: `three_outside_lep_one_sigma` (ℚ) ·
+    `lep_nnu_two_sigma_tension_lock` (ℝ pair).
     Reference: LEP Electroweak Working Group (2006). -/
 def neutrino_generations_lep : Measurement where
   experimentName := "Number of neutrino generations N_ν (LEP)"
@@ -209,6 +218,62 @@ theorem not_four_generations :
   have := (Measurement.consistentWith_Icc_iff _ _ _).mp h
   simp [neutrino_generations_lep] at this
   linarith [this.2]
+
+/-- **Prose lock (pass 28): 3 lies strictly outside the quoted 1σ interval**
+    at the ℚ level: `2.9840 + 0.0082 = 2.9922 < 3` (a 1.95σ deviation,
+    `160/82 = 80/41`). Kernel-backs the corrected docstring of
+    `neutrino_generations_lep` — "exactly 3 within measurement uncertainty"
+    is FALSE by the file's own literals; consistency with 3 holds only
+    against the SM band `[2.9, 3.1]` (`three_generations`). Derived: the
+    inequality, from the committed rationals. Asserted/cited: the 2006 LEP
+    central value and uncertainty themselves. Flip test: updating the
+    Measurement to the corrected 2019/2020 value N_ν = 2.9963 ± 0.0074 makes
+    `2.9963 + 0.0074 = 3.0037 > 3` and BREAKS this theorem, forcing docstring
+    re-review — the lock is drift-sensitive, not decorative. -/
+theorem three_outside_lep_one_sigma :
+    neutrino_generations_lep.value + neutrino_generations_lep.uncertainty < 3 := by
+  simp [neutrino_generations_lep]; norm_num
+
+/-- **Honest negation (pass 28): 3 lies OUTSIDE the LEP 1σ interval** (ℝ
+    level, `Measurement.interval` form). `2.9840 + 0.0082 = 2.9922 < 3` — the
+    famous LEP N_ν deficit of the 2006 combination, kernel-locked. Both
+    literals are asserted from LEP EWWG, Phys. Rept. 427, 257 (2006), not
+    derived. NOTE (provenance): the 2019–2020 beam-beam luminosity correction
+    (Voutsinas et al. 2020; Janot & Jadach 2020, N_ν = 2.9963 ± 0.0074)
+    resolved this historic deficit — this theorem pins the 2006 dataset the
+    file's Measurement commits to, and correctly fails if the row is ever
+    migrated to the corrected combination. -/
+theorem lep_nnu_three_not_mem_1sigma :
+    (3 : ℝ) ∉ neutrino_generations_lep.interval := by
+  simp only [Measurement.interval, Set.mem_Icc, neutrino_generations_lep]
+  push_neg
+  intro _
+  norm_num
+
+/-- **3 lies inside the LEP 2σ interval — by a margin of exactly 0.0004.**
+    `3 − 2.9840 = 0.0160 ≤ 0.0164 = 2 × 0.0082`; upper edge `v + 2σ = 3.0004`.
+    Flip test: deflating σ to 0.0079 or the value drifting down by > 0.0004
+    breaks this leg. -/
+theorem lep_nnu_three_mem_2sigma :
+    (3 : ℝ) ∈ Set.Icc
+      ((neutrino_generations_lep.value : ℝ) - 2 * neutrino_generations_lep.uncertainty)
+      ((neutrino_generations_lep.value : ℝ) + 2 * neutrino_generations_lep.uncertainty) := by
+  simp only [Set.mem_Icc, neutrino_generations_lep]
+  constructor <;> norm_num
+
+/-- **The LEP N_ν ≈ 2σ tension, locked as a pair:** 3 is excluded at 1σ yet
+    contained at 2σ — an ordinary statistical fluctuation stated precisely
+    instead of over-claimed (same shape as
+    `gr_prediction_not_mem_hulse_taylor_1sigma` /
+    `gr_prediction_mem_hulse_taylor_2sigma` in PrecisionGRTest and the
+    pass-25 BBN pair). Referenced by the `neutrino_generations_lep`
+    docstring. -/
+theorem lep_nnu_two_sigma_tension_lock :
+    (3 : ℝ) ∉ neutrino_generations_lep.interval ∧
+    (3 : ℝ) ∈ Set.Icc
+      ((neutrino_generations_lep.value : ℝ) - 2 * neutrino_generations_lep.uncertainty)
+      ((neutrino_generations_lep.value : ℝ) + 2 * neutrino_generations_lep.uncertainty) :=
+  ⟨lep_nnu_three_not_mem_1sigma, lep_nnu_three_mem_2sigma⟩
 
 /-! ## Scaffold repair (pass 21): the two remaining `pass: true` YAML bands,
 kernel-backed
@@ -294,6 +359,10 @@ theorem neutrinoDeltaM21SolarTest_consistent :
 #check neutrino_mass_splitting_positive
 #check three_generations
 #check not_four_generations
+#check three_outside_lep_one_sigma
+#check lep_nnu_three_not_mem_1sigma
+#check lep_nnu_three_mem_2sigma
+#check lep_nnu_two_sigma_tension_lock
 #check NeutrinoGenerationTest
 #check neutrinoGenerationTest_consistent
 #check katrin_seesaw_band_consistent
