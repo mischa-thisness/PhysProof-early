@@ -43,9 +43,9 @@ contagion: 0
   theory_bound: "[6, 9]"
   theory_bound_name: "Solar neutrino oscillation"
   pass: true
-  reference: "Super-Kamiokande + SNO, PDG 2024"
+  reference: "Super-Kamiokande + SNO, PDG 2022"
   doi: "10.1093/ptep/ptac097"
-  year: 2024
+  year: 2022
   lab: "Super-Kamiokande"
 - name: neutrino_generations_lep
   display_name: "Number of neutrino generations N_nu (LEP)"
@@ -122,7 +122,7 @@ PAPER: LEP Electroweak Working Group, "Electroweak Measurements in Electron-Posi
   cited_by: 1600
   "N_nu = 2.9840 +- 0.0082 from Z invisible width"
 
-PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
+PAPER: PDG 2022, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
   url: https://pdg.lbl.gov/
   doi: 10.1093/ptep/ptac097
   cited_by: 8000
@@ -155,12 +155,15 @@ def neutrino_mass_katrin : Measurement where
 
 /-- Neutrino mass-squared difference Δm²₂₁ (solar neutrinos).
     Δm²₂₁ = 7.53 ± 0.18 × 10⁻⁵ eV².
-    Reference: Super-Kamiokande + SNO combined analysis. -/
+    Provenance (pass-28 sweep): previously labeled "PDG 2024" over the
+    PDG-2022 DOI; 7.53(18)×10⁻⁵ eV² is the PDG 2022 listing (edition-stable,
+    KamLAND-driven) — label/year harmonized to the DOI; value untouched.
+    Reference: Super-Kamiokande + SNO combined analysis, PDG 2022. -/
 def delta_m21_squared : Measurement where
   experimentName := "Neutrino Δm²₂₁ (solar)"
-  source := "Super-Kamiokande + SNO, PDG 2024"
+  source := "Super-Kamiokande + SNO, PDG 2022"
   doi := "10.1093/ptep/ptac097"
-  year := 2024
+  year := 2022
   value := 753 / 100 -- 7.53 (in units of 10⁻⁵ eV²)
   uncertainty := 18 / 100 -- ± 0.18
   uncertainty_nonneg := by norm_num

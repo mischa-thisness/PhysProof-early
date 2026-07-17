@@ -75,7 +75,7 @@ contagion: 0
   year: 2000
   lab: "Lattice QCD"
 - name: pion_mass_pdg
-  display_name: "Charged pion mass m_pi (PDG 2024)"
+  display_name: "Charged pion mass m_pi (PDG 2022)"
   lean_def: pion_mass_pdg
   value: 139.57039
   uncertainty: 0.00018
@@ -83,9 +83,9 @@ contagion: 0
   theory_bound: "[100, 200]"
   theory_bound_name: "Chiral perturbation theory"
   pass: true
-  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  reference: "PDG 2022, Workman et al. (PTEP 2022, 083C01)"
   doi: "10.1093/ptep/ptac097"
-  year: 2024
+  year: 2022
   lab: "PDG"
 -/
 
@@ -176,7 +176,7 @@ PAPER: Bali, "QCD forces and heavy quark bound states", Phys. Rev. D 62, 054503 
   cited_by: 680
   "QCD string tension sqrt(sigma) = 440(10) MeV from lattice simulations"
 
-PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
+PAPER: PDG 2022, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
   url: https://pdg.lbl.gov/
   doi: 10.1093/ptep/ptac097
   cited_by: 8000
@@ -252,12 +252,15 @@ def string_tension : Measurement where
     spontaneous chiral symmetry breaking. Its smallness relative to the
     proton mass (139 MeV vs 938 MeV) is explained by the mass gap +
     approximate chiral symmetry.
-    Reference: PDG 2024. -/
+    Provenance (pass-28 sweep): previously labeled "PDG 2024" over the
+    PDG-2022 DOI; 139.57039(18) MeV is the PDG 2022 listing (edition-stable)
+    — label/year harmonized to the DOI; value untouched.
+    Reference: PDG 2022. -/
 def pion_mass_pdg : Measurement where
   experimentName := "Charged pion mass m_π±"
-  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  source := "PDG 2022, Workman et al. (PTEP 2022, 083C01)"
   doi := "10.1093/ptep/ptac097"
-  year := 2024
+  year := 2022
   value := 13957039 / 100000 -- 139.57039 MeV
   uncertainty := 18 / 100000 -- ± 0.00018 MeV
   uncertainty_nonneg := by norm_num
