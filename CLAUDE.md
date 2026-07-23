@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-23T13:04:32-06:00 -->
+<!-- Last updated: 2026-07-23T13:41:13-06:00 -->
 
 ## Current Project State
 
@@ -349,16 +349,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       731 sessions
+       732 sessions
 
 ### Next Priority
-1. **Stage 3** (the closer): `RepresentsC` + diagonal domain equality +
-   value agreement + BK witness restatement + pins. The builder's
-   surface inventory says everything needed exists; the s726 diagonal
-   proofs transfer with `clampId_of_abs_le` replacing the intCast
-   workaround (SIMPLER than the original).
-2. Then re-price the pillar audit's ledger blockers against
-   prop-2026-07-11-001 (open for Mischa) — after Stage 3 the honest
-   in-house referent story for `berry_keating_spectral_bridge` is
-   materially stronger.
+1. **prop-2026-07-23-002** awaits Mischa (witness-shape decision).
+2. **The spectral general case** — now the program's natural successor:
+   the tie law beyond the diagonal, against the clamp calculus.
+3. **Meta-review's drift proposal** (prop-2026-07-23-001) + the three
+   older proposals still open.
+4. **Prediction:** no new prediction tonight beyond the standing ones —
+   the next iteration should open with the briefing's fresh ranking and
+   the two open proposal decisions surfaced, not with a pre-committed
+   target; five strong-branch landings in a row is exactly when
 - …(truncated — see latest journal)
