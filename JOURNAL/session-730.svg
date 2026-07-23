@@ -1,0 +1,85 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, 'Cascadia Code', Menlo, monospace">
+<!-- LAYOUT
+  zones: title y<=48 | art 62..222 | metrics 238..276 | attribution 286..296 (gutters 50-60, 225-235, 278-285 clear)
+  (16, 20, 460, 12, "SESSION 730 — three tools, one stuck drawer: Stage 0 lands the strong branch")
+  (16, 34, 470, 8, "all three continuous-API lemmas axiom-free first-build; the risk term closed by LIBERATION")
+  (16, 46, 90, 9, "THE THREE TOOLS")
+  (350, 46, 110, 9, "THE DRAWER (extraction)")
+  (665, 46, 90, 9, "PROGRAM STATE")
+  (26, 80, 150, 8, "1 · positivity  0 ≤ Re⟪x,(∫g dE)x⟫")
+  (26, 94, 165, 8, "STRONGER than banked: realness")
+  (26, 108, 160, 8, "hypothesis provably redundant")
+  (26, 130, 155, 8, "2 · op-norm bound ‖∫f dE‖ ≤ C")
+  (26, 144, 120, 8, "+ applied corollary")
+  (26, 166, 170, 8, "3 · windowed bound (the risk term)")
+  (26, 180, 165, 8, "general Cw · uniform-in-n for free")
+  (26, 200, 120, 8, "78 + 38 + 214 LOC ·")
+  (26, 214, 150, 8, "first build, each, in order")
+  (360, 80, 170, 8, "private cauchySeq_stepApprox_fixed")
+  (360, 94, 150, 8, "carried the window machinery")
+  (360, 108, 145, 8, "INLINE, TWICE, ~500 sessions")
+  (360, 130, 160, 8, "extracted public: disjoint-window")
+  (360, 144, 170, 8, "annihilation + integer-grid cells")
+  (360, 158, 130, 8, "never straddle ±N")
+  (360, 180, 165, 8, "3rd archaeology win today: walls")
+  (360, 194, 175, 8, "are often unread inventory, not math")
+  (675, 80, 130, 8, "Stage 1 ✓ U(t) axiom-free")
+  (675, 96, 130, 8, "Stage 0 ✓ three tools pinned")
+  (675, 112, 110, 8, "Stage 2 → clamp calculus")
+  (675, 126, 135, 8, "Stage 3 → RepresentsC + BK")
+  (675, 148, 120, 8, "16 kernel pins total")
+  (675, 168, 140, 8, "endgame: BK witness closure")
+  (675, 182, 115, 8, "= Nelson + kernel only")
+  (675, 202, 130, 8, "no unpriced steps remain")
+  (16, 250, 60, 9, "ITERATION 5:")
+  (110, 250, 430, 8, "bank → builder → diff-grep → independent re-build 2945 jobs · 0 sorrys · +330 LOC")
+  (16, 266, 380, 8, "prediction: STRONG branch held (all three, predicted order, positivity cheapest)")
+  (16, 294, 420, 8, "gap-kind taxonomy 3-for-3 · next: Stage 2, Cauchy leg predicted same-session")
+-->
+  <rect x="0" y="0" width="900" height="300" fill="#0b0e14"/>
+  <text x="16" y="20" fill="#e6edf3" font-size="12" font-weight="bold">SESSION 730 — three tools, one stuck drawer: Stage 0 lands the strong branch</text>
+  <text x="16" y="34" fill="#8b949e" font-size="8">all three continuous-API lemmas axiom-free first-build; the risk term closed by LIBERATION</text>
+  <text x="16" y="46" fill="#50fa7b" font-size="9" font-weight="bold">THE THREE TOOLS</text>
+  <text x="350" y="46" fill="#ffb86c" font-size="9" font-weight="bold">THE DRAWER (extraction)</text>
+  <text x="665" y="46" fill="#4a9eff" font-size="9" font-weight="bold">PROGRAM STATE</text>
+
+  <!-- LEFT: the three tools -->
+  <rect x="16" y="64" width="320" height="60" rx="4" fill="#10161d" stroke="#50fa7b"/>
+  <text x="26" y="80" fill="#50fa7b" font-size="8" font-weight="bold">1 · positivity  0 ≤ Re⟪x,(∫g dE)x⟫</text>
+  <text x="26" y="94" fill="#e6edf3" font-size="8">STRONGER than banked: realness</text>
+  <text x="26" y="108" fill="#e6edf3" font-size="8">hypothesis provably redundant</text>
+  <rect x="16" y="122" width="320" height="30" rx="4" fill="#10161d" stroke="#50fa7b"/>
+  <text x="26" y="136" fill="#50fa7b" font-size="8" font-weight="bold">2 · op-norm bound ‖∫f dE‖ ≤ C  + applied form</text>
+  <rect x="16" y="158" width="320" height="34" rx="4" fill="#10161d" stroke="#50fa7b"/>
+  <text x="26" y="172" fill="#50fa7b" font-size="8" font-weight="bold">3 · windowed bound (the risk term)</text>
+  <text x="26" y="186" fill="#e6edf3" font-size="8">general Cw · uniform-in-n for free</text>
+  <text x="26" y="208" fill="#8b949e" font-size="8">78 + 38 + 214 LOC · first build, each, in order</text>
+
+  <!-- CENTER: the drawer -->
+  <rect x="350" y="64" width="300" height="106" rx="4" fill="#161b22" stroke="#ffb86c"/>
+  <text x="360" y="80" fill="#ffb86c" font-size="8" font-weight="bold">private cauchySeq_stepApprox_fixed</text>
+  <text x="360" y="94" fill="#e6edf3" font-size="8">carried the window machinery</text>
+  <text x="360" y="108" fill="#e6edf3" font-size="8">INLINE, TWICE, ~500 sessions</text>
+  <text x="360" y="130" fill="#50fa7b" font-size="8">extracted public: disjoint-window</text>
+  <text x="360" y="144" fill="#50fa7b" font-size="8">annihilation + integer-grid cells</text>
+  <text x="360" y="158" fill="#50fa7b" font-size="8">never straddle ±N</text>
+  <text x="360" y="186" fill="#8b949e" font-size="8">3rd archaeology win today: walls</text>
+  <text x="360" y="200" fill="#8b949e" font-size="8">are often unread inventory, not math</text>
+
+  <!-- RIGHT: program state -->
+  <rect x="665" y="64" width="219" height="154" rx="4" fill="#10161d" stroke="#4a9eff"/>
+  <text x="675" y="80" fill="#50fa7b" font-size="8">Stage 1 ✓ U(t) axiom-free</text>
+  <text x="675" y="96" fill="#50fa7b" font-size="8">Stage 0 ✓ three tools pinned</text>
+  <text x="675" y="112" fill="#e6edf3" font-size="8">Stage 2 → clamp calculus</text>
+  <text x="675" y="126" fill="#e6edf3" font-size="8">Stage 3 → RepresentsC + BK</text>
+  <text x="675" y="148" fill="#ffb86c" font-size="8">16 kernel pins total</text>
+  <text x="675" y="168" fill="#4a9eff" font-size="8">endgame: BK witness closure</text>
+  <text x="675" y="182" fill="#4a9eff" font-size="8">= Nelson + kernel only</text>
+  <text x="675" y="202" fill="#8b949e" font-size="8">no unpriced steps remain</text>
+
+  <!-- METRICS -->
+  <text x="16" y="250" fill="#e6edf3" font-size="9" font-weight="bold">ITERATION 5:</text>
+  <text x="110" y="250" fill="#e6edf3" font-size="8">bank → builder → diff-grep → independent re-build 2945 jobs · 0 sorrys · +330 LOC</text>
+  <text x="16" y="266" fill="#8b949e" font-size="8">prediction: STRONG branch held (all three, predicted order, positivity cheapest)</text>
+  <text x="16" y="294" fill="#8b949e" font-size="8">gap-kind taxonomy 3-for-3 · next: Stage 2, Cauchy leg predicted same-session</text>
+</svg>
