@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-23T08:57:57.953798",
+  "generated": "2026-07-23T10:05:59.448915",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -5629,7 +5629,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413394",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 3918,
+      "line": 3923,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "reference": "",
@@ -5645,7 +5645,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4068,
+      "line": 4073,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -36500,7 +36500,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 277,
+      "line": 278,
       "name": "theorem berryKeatingConjecture",
       "kind": "theorem",
       "decl_name": "berryKeatingConjecture",
@@ -36535,7 +36535,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 455,
+      "line": 456,
       "name": "theorem berryKeatingOperatorExistenceProperty",
       "kind": "theorem",
       "decl_name": "berryKeatingOperatorExistenceProperty",
@@ -36573,7 +36573,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 506,
+      "line": 507,
       "name": "theorem berryKeatingConjecture_unconditional",
       "kind": "theorem",
       "decl_name": "berryKeatingConjecture_unconditional",
@@ -36610,7 +36610,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 788,
+      "line": 806,
       "name": "theorem spectralBridge",
       "kind": "theorem",
       "decl_name": "spectralBridge",
@@ -36645,7 +36645,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 849,
+      "line": 867,
       "name": "theorem montgomeryPairCorrelation",
       "kind": "theorem",
       "decl_name": "montgomeryPairCorrelation",
@@ -36683,7 +36683,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 877,
+      "line": 895,
       "name": "theorem connesTraceFormula",
       "kind": "theorem",
       "decl_name": "connesTraceFormula",
@@ -51144,7 +51144,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "body": "/- @experiment\n- name: alpha_s_tau\n  display_name: \"Strong coupling alpha_s(m_tau) (PDG 2014)\"\n  lean_def: alpha_s_tau\n  value: 0.330\n  uncertainty: 0.014\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 1)\"\n  theory_bound_name: \"Perturbative QCD regime\"\n  pass: true\n  reference: \"PDG 2014, Olive et al. (Chin. Phys. C 38, 090001), from tau hadronic width\"\n  doi: \"10.1088/1674-1137/38/9/090001\"\n  year: 2014\n  lab: \"PDG\"\n- name: alpha_s_mz\n  display_name: \"Strong coupling alpha_s(M_Z) world average (PDG 2024)\"\n  lean_def: alpha_s_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at Z pole\"\n  pass: true\n  reference: \"PDG 2024, Navas et al., Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_1tev\n  display_name: \"Strong coupling alpha_s(1 TeV) (CMS 2015)\"\n  lean_def: alpha_s_1tev\n  value: 0.0876\n  uncertainty: 0.0047\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at TeV\"\n  pass: true\n  reference: \"CMS Collaboration, Eur. Phys. J. C 75, 186 (2015)\"\n  doi: \"10.1140/epjc/s10052-015-3376-y\"\n  year: 2015\n  lab: \"CERN CMS\"\n- name: alpha1_inv_mz\n  display_name: \"Inverse U(1) coupling alpha1^-1(M_Z) (derived, PDG 2022 EW inputs)\"\n  lean_def: alpha1_inv_mz\n  value: 59.00\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[55, 65]\"\n  theory_bound_name: \"GUT normalization\"\n  pass: true\n  reference: \"derived from PDG 2022 EW parameters (LEP EWWG data)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"LEP/PDG\"\n- name: alpha2_inv_mz\n  display_name: \"Inverse SU(2) coupling alpha2^-1(M_Z) (derived, PDG 2022 EW inputs)\"\n  lean_def: alpha2_inv_mz\n  value: 29.57\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[27, 32]\"\n  theory_bound_name: \"Electroweak fit\"\n  pass: true\n  reference: \"derived from PDG 2022 EW parameters (LEP EWWG data)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"LEP/PDG\"",
+      "body": "/- @experiment\n- name: alpha_s_tau\n  display_name: \"Strong coupling alpha_s(m_tau) (PDG 2024)\"\n  lean_def: alpha_s_tau\n  value: 0.314\n  uncertainty: 0.014\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 1)\"\n  theory_bound_name: \"Perturbative QCD regime\"\n  pass: true\n  reference: \"PDG 2024, Navas et al. (Phys. Rev. D 110, 030001), tau pre-average, Sec. 9.4.1\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_mz\n  display_name: \"Strong coupling alpha_s(M_Z) world average (PDG 2024)\"\n  lean_def: alpha_s_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at Z pole\"\n  pass: true\n  reference: \"PDG 2024, Navas et al., Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_1tev\n  display_name: \"Strong coupling alpha_s(1 TeV) (CMS 2015)\"\n  lean_def: alpha_s_1tev\n  value: 0.0876\n  uncertainty: 0.0047\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at TeV\"\n  pass: true\n  reference: \"CMS Collaboration, Eur. Phys. J. C 75, 186 (2015)\"\n  doi: \"10.1140/epjc/s10052-015-3376-y\"\n  year: 2015\n  lab: \"CERN CMS\"\n- name: alpha1_inv_mz\n  display_name: \"Inverse U(1) coupling alpha1^-1(M_Z) (derived, PDG 2022 EW inputs)\"\n  lean_def: alpha1_inv_mz\n  value: 59.00\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[55, 65]\"\n  theory_bound_name: \"GUT normalization\"\n  pass: true\n  reference: \"derived from PDG 2022 EW parameters (LEP EWWG data)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"LEP/PDG\"\n- name: alpha2_inv_mz\n  display_name: \"Inverse SU(2) coupling alpha2^-1(M_Z) (derived, PDG 2022 EW inputs)\"\n  lean_def: alpha2_inv_mz\n  value: 29.57\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[27, 32]\"\n  theory_bound_name: \"Electroweak fit\"\n  pass: true\n  reference: \"derived from PDG 2022 EW parameters (LEP EWWG data)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"LEP/PDG\"",
       "id": "asymptotic_freedom_test",
       "label": "Asymptotic Freedom Validation",
       "domain": "particle_physics",

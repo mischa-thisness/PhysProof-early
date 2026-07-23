@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-23T09:55:09-06:00 -->
+<!-- Last updated: 2026-07-23T10:22:33-06:00 -->
 
 ## Current Project State
 
@@ -349,17 +349,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       726 sessions
+       727 sessions
 
 ### Next Priority
-1. **Bounded-case `Represents` corollary** — upgrade
-   `DiagonalMassGap.diagSpectralMeasure`'s honesty note into a theorem
-   (`diagGapOperator` vs `integralUnbounded` at bounded symbols; the
-   maximal domain is ⊤ there). Small, same bricks.
-2. **`weighted_stepFun_L2_convergence` discharge** (Tier-0, named ~50
-   LOC dominated-convergence application) — now doubly valuable: it is
-   one of only two debt axioms left in the Berry–Keating witness
-   closure.
-3. **The spectral general case** stays the alternation's other pole
-   (tie law `E(S) = 1_S(T)` beyond the diagonal; multi-session). NOTE:
+1. **The spectral general case** (tie law beyond the diagonal;
+   `spectral_theorem_axiom` retirement proper) — the standing
+   multi-session pole. The diagonal `Represents` pair (maximal s726,
+   bounded s727) is its worked model.
+2. **ST-A7 path (b) scoping brick**: enumerate the measurable-calculus
+   consumers that only ever feed continuous symbols
+   (`resolventFun`-shaped) and re-route one through the axiom-free
+   continuous calculus — a bounded recon-then-one-swap iteration.
+3. **The CPT diagonal rung**: the wiring decision died with
 - …(truncated — see latest journal)
