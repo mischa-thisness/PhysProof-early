@@ -287,9 +287,9 @@ theorem top_yukawa_divisor_locked : (24622 / 100 : ℚ) = higgs_vev.value := by
 /-- **Top Yukawa squared derived from the Fermi constant**:
     `y_t² = 2 m_t²/v² = 2√2·G_F·m_t²` via the tree-level relation
     `v² = (√2 G_F)⁻¹`. DERIVED: the electroweak relation. ASSERTED (measured
-    inputs): `G_F` (`fermiConstant_GeVm2`, PDG/CODATA) and `m_t`
-    (`top_mass_world`, PDG 2024). `y_t` itself (≈ 0.9912) is not extracted
-    (avoids a second square root). -/
+    inputs): `G_F` (`fermiConstant_GeVm2`, PDG 2025/2026 constants table —
+    refreshed s726) and `m_t` (`top_mass_world`, PDG 2024). `y_t` itself
+    (≈ 0.9912) is not extracted (avoids a second square root). -/
 noncomputable def topYukawaSq_derived : ℝ :=
   2 * Real.sqrt 2 * fermiConstant_GeVm2 * ((top_mass_world.value : ℝ)) ^ 2
 
@@ -314,8 +314,9 @@ theorem topYukawaSq_derived_mem_band :
     Measurement (no bare literal) AND the first-principles `y_t²` band.
     DERIVED: the electroweak relation `v² = (√2 G_F)⁻¹` + the band
     arithmetic. ASSERTED: the `G_F` and `m_t` literals (measured inputs).
-    CITED: PDG 2024 / CODATA. The committed `[0.69, 0.72]` band is
-    untouched — restated via `top_yukawa_divisor_locked`, never widened. -/
+    CITED: PDG 2026 (G_F) / PDG 2024 (m_t). The committed `[0.69, 0.72]`
+    band is untouched — restated via `top_yukawa_divisor_locked`, never
+    widened. -/
 theorem top_yukawa_matches_derived_via_fermi :
     (top_mass_world.value : ℝ) / (higgs_vev.value : ℝ) ∈ Set.Icc (69/100 : ℝ) (72/100) ∧
     topYukawaSq_derived ∈ Set.Icc (982/1000 : ℝ) (983/1000) := by

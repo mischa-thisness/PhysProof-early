@@ -258,9 +258,9 @@ theorem higgs_w_distinct_particles :
 /-! ## Asymptotic freedom cross-validation -/
 
 /-- The extremal α_s pair (1 TeV vs τ mass) is disjoint — the third pair the
-    "pairwise" claim below needs (s704): `0.0876 + 0.0047 = 0.0923 < 0.316 =
-    0.330 − 0.014`. The adjacent pairs were proved in AsymptoticFreedomTest;
-    this completes the triple. -/
+    "pairwise" claim below needs (s704): `0.0876 + 0.0047 = 0.0923 < 0.300 =
+    0.314 − 0.014` (τ literal refreshed to PDG 2024 in s726). The adjacent
+    pairs were proved in AsymptoticFreedomTest; this completes the triple. -/
 theorem alpha_s_1tev_tau_disjoint :
     alpha_s_1tev.disjointFrom alpha_s_tau :=
   Measurement.disjointFrom_of_upper_lt_lower _ _

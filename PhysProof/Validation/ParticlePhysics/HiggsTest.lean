@@ -356,24 +356,30 @@ electroweak relation, not entered by hand.
 No decimal square root is evaluated: the argument bounds `√2 ∈ [1.4142,1.4143]` by
 `norm_num` and lifts to the nested `Real.sqrt` by `le_sqrt_of_sq_le` / `sqrt_le_iff`. -/
 
-/-- Measured Fermi constant `G_F = 1.1663787(6)×10⁻⁵ GeV⁻²` (CODATA 2018,
-    reaffirmed by CODATA 2022; also the PDG 2020 constants-table value), as a
-    dimensionless rational in GeV⁻² units. The measured *input* to the VEV
-    derivation.
+/-- Measured Fermi constant `G_F = 1.1663785(6)×10⁻⁵ GeV⁻²` — the PDG
+    2025-update / PDG 2026 constants-table (Table 1.1) and EW-review
+    (eq. 10.24) evaluation — as a dimensionless rational in GeV⁻² units.
+    The measured *input* to the VEV derivation.
 
-    **Edition provenance (pass-28 correction; digits verified against the
-    primary tables).** Previously labeled "PDG 2024 / CODATA". The literal
-    1.1663787(6)×10⁻⁵ is the NIST/CODATA digit (CODATA 2018 per NIST SP961;
-    the NIST CUU page lists the same 1.1663787(6) under the 2022 CODATA
-    recommended values) and the PDG **2020** constants-table digit
-    (rpp2020-rev-phys-constants). The PDG **2022** and **2024** constants
-    tables both list PDG's own evaluation `1.1663788(6)×10⁻⁵` instead — so
-    "PDG 2024" was wrong for this literal on both label AND digit. The
-    last-digit difference is physically negligible here: it moves the derived
-    `v = (√2 G_F)^(-1/2)` by ~1×10⁻⁵ GeV, far inside the [246, 247] band of
-    `higgsVev_derived_mem_band`. The literal is kept as the CODATA digit
-    (value edits are out of scope for this prose-provenance item). -/
-noncomputable def fermiConstant_GeVm2 : ℝ := 11663787 / 1000000000000
+    **Edition provenance (s726 deliberate value refresh; every digit
+    verified against the primary tables by pdftotext).** PDG table digit
+    history: 2020 → …87 · 2022/2024 → …88 · 2025-revision/2026 → …85. The
+    2025/2026 shift comes from the newly-estimated third-order QED term
+    `H3 = −15.3 ± 2.3` in the muon-lifetime extraction (PDG 2026 EW review,
+    eq. 10.24). Distinct from CODATA: NIST CUU and the CODATA 2022 paper
+    (arXiv:2409.03787, eq. 218) print `1.1663787(6)` — the PDG-2020-era
+    digit — even while CODATA states its G_F is "from the 2022 report of
+    the PDG" (whose own table prints …88); that cross-body inconsistency is
+    theirs, recorded here, not resolved here. History of this literal:
+    …87 (CODATA digit) through s725 — the s724 pass-28 sweep documented the
+    edition mismatch and deferred the value move to its own verified pass;
+    this is that pass, and the banked target …88 was itself found superseded
+    by the s726 verifier's fresh read of the 2025/2026 primaries. The digit
+    move is physically negligible downstream: it moves the derived
+    `v = (√2 G_F)^(-1/2)` by ~2×10⁻⁵ GeV, far inside the [246, 247] band of
+    `higgsVev_derived_mem_band` (worst-case margins re-verified in exact
+    rationals pre-build: ≥ 1.7×10⁻³). -/
+noncomputable def fermiConstant_GeVm2 : ℝ := 11663785 / 1000000000000
 
 theorem fermiConstant_pos : 0 < fermiConstant_GeVm2 := by
   unfold fermiConstant_GeVm2; norm_num

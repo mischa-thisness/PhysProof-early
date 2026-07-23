@@ -1065,10 +1065,18 @@ theorem gFermiSq_tree_in_band :
     **Honest scope** (`thetaW_scheme_gap_in_band` precedent, WBosonTest):
     brackets the gap's SIZE from the encoded literals; DERIVING the loop
     correction stays open. `fermiConstant_GeVm2` (HiggsTest, GeV⁻²,
-    PDG 2024) converts to MeV⁻² by `10⁻⁶`. The tree value deliberately
-    does NOT match PDG — the mismatch IS the content. Flip test: a PDG
-    `G_F` digit revision (e.g. CODATA-2022's `…88`) or any drift in
-    `m_μ`/`τ_μ`/`h` exits the ~5×10⁻²⁷ margins. -/
+    PDG 2025/2026 table — s726 refresh …87→…85; the bracket re-proved,
+    worst-case margins ≥ 5.5×10⁻²⁷) converts to MeV⁻² by `10⁻⁶`. The tree
+    value deliberately does NOT match PDG — the mismatch IS the content.
+    **Flip-test correction (s726).** The s725 sentence here claimed a PDG
+    last-digit revision "exits the ~5×10⁻²⁷ margins" and attributed `…88`
+    to CODATA-2022 — both wrong (adversarially re-derived, exact
+    arithmetic): a one-unit digit flip moves the gap by exactly
+    `(2·11663788−1)/10³⁶ ≈ 2.33×10⁻²⁹` MeV⁻⁴, ~250× INSIDE the margins
+    (exiting needs a ≳39σ mantissa move), and `…88` was the PDG-2022/2024
+    tables' digit, never CODATA's (CODATA 2022 prints `…87`). What DOES
+    exit the band: a relative drift ≳10⁻⁴ in `τ_μ` (~1.35×10⁻²⁶) or the
+    fifth-power-amplified `m_μ`; `h` is SI-exact and cannot drift. -/
 theorem fermi_constant_radiative_gap_in_band :
     ((fermiConstant_GeVm2 / 10 ^ 6) ^ 2 - gFermiSq_tree_MeVm4) ∈
       Set.Icc (59 / 10 ^ 26 : ℝ) (61 / 10 ^ 26) := by

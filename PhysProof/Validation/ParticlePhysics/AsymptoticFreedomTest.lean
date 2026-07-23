@@ -23,17 +23,17 @@ contagion: 0
 ---
 /- @experiment
 - name: alpha_s_tau
-  display_name: "Strong coupling alpha_s(m_tau) (PDG 2014)"
+  display_name: "Strong coupling alpha_s(m_tau) (PDG 2024)"
   lean_def: alpha_s_tau
-  value: 0.330
+  value: 0.314
   uncertainty: 0.014
   unit: "dimensionless"
   theory_bound: "(0, 1)"
   theory_bound_name: "Perturbative QCD regime"
   pass: true
-  reference: "PDG 2014, Olive et al. (Chin. Phys. C 38, 090001), from tau hadronic width"
-  doi: "10.1088/1674-1137/38/9/090001"
-  year: 2014
+  reference: "PDG 2024, Navas et al. (Phys. Rev. D 110, 030001), tau pre-average, Sec. 9.4.1"
+  doi: "10.1103/PhysRevD.110.030001"
+  year: 2024
   lab: "PDG"
 - name: alpha_s_mz
   display_name: "Strong coupling alpha_s(M_Z) world average (PDG 2024)"
@@ -113,15 +113,14 @@ The running of α_s across energy scales, confirming asymptotic freedom
 
 ## Main definitions
 
-- `alpha_s_tau` : α_s(m_τ) = 0.330 ± 0.014 (PDG 2014 τ pre-average; PDG 2022 quotes 0.312(15))
+- `alpha_s_tau` : α_s(m_τ) = 0.314 ± 0.014 (PDG 2024 τ pre-average; refreshed s726 from PDG 2014's 0.330(14))
 - `alpha_s_mz`  : α_s(M_Z) = 0.1180 ± 0.0009 (PDG 2024 world average)
 - `alpha_s_1tev` : α_s(1 TeV) ≈ 0.0876 (CMS jet measurements)
 - `alpha1_inv_mz`, `alpha2_inv_mz` : inverse EW couplings at M_Z
 
 ## References
 
-- PDG 2024 (Navas et al., PRD 110, 030001): world-average α_s(M_Z)
-- PDG 2014 (Olive et al., Chin. Phys. C 38, 090001): τ pre-average α_s(m_τ)
+- PDG 2024 (Navas et al., PRD 110, 030001): world-average α_s(M_Z) + τ pre-average α_s(m_τ)
 - CMS: Eur. Phys. J. C 75, 186 (2015)
 -/
 
@@ -145,13 +144,7 @@ PAPER: PDG 2024, Navas et al., "Review of Particle Physics", Phys. Rev. D 110, 0
   url: https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf
   doi: 10.1103/PhysRevD.110.030001
   cited_by: 8000
-  "World average alpha_s(M_Z) = 0.1180 +- 0.0009 and running coupling review"
-
-PAPER: PDG 2014, Olive et al., "Review of Particle Physics", Chin. Phys. C 38, 090001 (2014)
-  url: https://pdg.lbl.gov/2014/reviews/rpp2014-rev-qcd.pdf
-  doi: 10.1088/1674-1137/38/9/090001
-  cited_by: 12000
-  "tau pre-average alpha_s(M_tau^2) = 0.330 +- 0.014, unchanged from the 2012 review"
+  "World average alpha_s(M_Z) = 0.1180 +- 0.0009; the tau sub-field average corresponds to alpha_s(m_tau^2) = 0.314 +- 0.014 (Sec. 9.4.1)"
 
 PAPER: CMS Collaboration, "Constraints on parton distribution functions and extraction of the strong coupling constant", Eur. Phys. J. C 75, 186 (2015)
   url: https://doi.org/10.1140/epjc/s10052-015-3376-y
@@ -188,25 +181,32 @@ namespace PhysProof
 /-! ## α_s at multiple energy scales -/
 
 /-- Strong coupling at the tau mass scale, from the tau hadronic width.
-    α_s(M_τ²) = 0.330 ± 0.014.
+    α_s(m_τ²) = 0.314 ± 0.014.
 
-    **Provenance (pass-28 sweep, edition-triple-check).** Previously labeled
-    "PDG 2024" over the PDG-2022 DOI — the value matches NEITHER edition:
-    0.330(14) is the **PDG 2014** τ pre-average (Olive et al., Chin. Phys. C
-    38, 090001, QCD review — "unchanged from its value in the 2012 review",
-    verified against the primary PDF). PDG 2022 (Workman et al.) quotes
-    α_s(M_τ²) = 0.312 ± 0.015. Label/DOI/year harmonized to the edition the
-    value belongs to; the kernel-consumed value/uncertainty stay pinned (they
-    feed the committed running-ordering and disjointness theorems below — a
-    deliberate refresh to the 2022 value would touch committed bands and is
-    a separate item, out of this prose-defect's scope).
-    Reference: PDG 2014, from hadronic tau decays. -/
+    **Provenance (s726 deliberate value refresh — the pass-28 remainder).**
+    History: through s725 this Measurement carried 0.330(14), the **PDG 2014**
+    τ pre-average (Olive et al., Chin. Phys. C 38, 090001 — the s724
+    edition-triple-check found the value matched neither its then-label
+    "PDG 2024" nor its PTEP-2022 DOI and harmonized the label to 2014,
+    deferring the value refresh to its own verified pass). This is that pass.
+    The banked order targeted PDG 2022's 0.312 ± 0.015 (Workman et al.,
+    PTEP 2022 083C01); the s726 verifier's fresh read of the **PDG 2024** QCD
+    review (Navas et al., PRD 110, 030001, Sec. 9.4.1, verified against the
+    primary PDF) found 2022 already superseded: "This corresponds to
+    αs(m_τ²) = 0.314 ± 0.014." The refresh lands on the NEWEST edition —
+    matching this file's `alpha_s_mz` citation and `@dashboard` URL — with
+    the banked-spec deviation (0.312/2022 → 0.314/2024) recorded here per
+    the value-picks-the-edition polarity rule. At the τ scale this is the
+    pre-average PDG quotes as the τ-scale equivalent of the τ sub-field
+    input αs(m_Z²) = 0.1173 ± 0.0017; it is NOT the evolved-to-M_Z number.
+    All dependent running/ordering/disjointness theorems below re-proved at
+    the new literal (margins ≥ 0.18; verified in exact rationals pre-build). -/
 def alpha_s_tau : Measurement where
   experimentName := "Strong coupling α_s(m_τ)"
-  source := "PDG 2014, Olive et al. (Chin. Phys. C 38, 090001), from tau hadronic width"
-  doi := "10.1088/1674-1137/38/9/090001"
-  year := 2014
-  value := 330 / 1000 -- 0.330
+  source := "PDG 2024, Navas et al. (Phys. Rev. D 110, 030001), tau pre-average, Sec. 9.4.1"
+  doi := "10.1103/PhysRevD.110.030001"
+  year := 2024
+  value := 314 / 1000 -- 0.314
   uncertainty := 14 / 1000 -- ± 0.014
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
@@ -336,7 +336,7 @@ theorem alpha_s_mz_tev_disjoint :
   simp [alpha_s_1tev, alpha_s_mz]; norm_num
 
 /-- The α_s measurement intervals at m_τ and M_Z are disjoint.
-    m_τ lower: 0.316, M_Z upper: 0.1189. Gap = 0.197. -/
+    m_τ lower: 0.300, M_Z upper: 0.1189. Gap = 0.1811. -/
 theorem alpha_s_tau_mz_disjoint :
     alpha_s_mz.disjointFrom alpha_s_tau := by
   apply Measurement.disjointFrom_of_upper_lt_lower
