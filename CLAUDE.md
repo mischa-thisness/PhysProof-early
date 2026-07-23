@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-23T11:22:38-06:00 -->
+<!-- Last updated: 2026-07-23T12:18:11-06:00 -->
 
 ## Current Project State
 
@@ -349,15 +349,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       729 sessions
+       730 sessions
 
 ### Next Priority
-1. **Stage 0** (three continuous-namespace API lemmas + the
-   window-machinery extraction from the private proof) — one dedicated
-   session, mathematical-kind; the bank's per-lemma routes are named.
-2. **Stages 2-3** (clamp calculus; RepresentsC + BK restatement +
-   double-axiom drop) — after Stage 0; never one-shot.
-3. **Prediction (calibration hook):** Stage 0 produces either all three
-   lemmas in one dedicated session or a named sub-gap in the windowed
-   bound (the extraction is the risk term); the positivity lemma closes
-   first and cheapest of the three.
+1. **Stage 2: the clamp unbounded calculus** (`clampId`, the parallel
+   `integralUnboundedContinuous`, monotone-inequality Cauchy via the new
+   positivity lemma, window-projection density via the new windowed
+   bound) — 1-2 dedicated sessions; the bank's break/survive table is
+   the spec.
+2. **Stage 3: RepresentsC + BK restatement + certificates** — after
+   Stage 2; the double-axiom drop is the exit.
+3. **Prediction (calibration hook):** Stage 2's Cauchy leg
+   (mathematical-kind, but now tool-complete) lands in its first
+- …(truncated — see latest journal)
