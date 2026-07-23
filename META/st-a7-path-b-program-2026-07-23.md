@@ -121,3 +121,12 @@ agreement with the measurable calculus (re-imports both axioms).
 Kill-pattern note (s731): three background-shell kills, zero foreground;
 run lifecycle steps FOREGROUND (each fits 600s), background only for
 worktree agents (4/4 completed).
+
+## PROGRAM COMPLETE (s732, same day as banked)
+
+All four stages landed s729-s732. Machine-checked endgame:
+`#print axioms diagonalBKSpectralMeasure_representsC` = kernel set +
+`nelson_analytic_vector_ess_self_adjoint_axiom` ONLY. Residual: the
+`BerryKeatingOperator.represents` structure field (prop-2026-07-23-002,
+Mischa's decision) + path (a) for the general measurable case (named
+non-goal). This bank is now historical record.
