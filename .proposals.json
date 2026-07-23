@@ -564,6 +564,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-07-23-002",
+      "created_at": "2026-07-23T19:38:01Z",
+      "expires_at": "2026-08-22T19:38:01Z",
+      "session": 732,
+      "level": 2,
+      "title": "Retarget BerryKeatingOperator.represents to RepresentsC (or add a representsC variant) \u2014 the last measurable-statement consumer in the diagonal witness",
+      "rationale": "Stage 3 of the ST-A7 path-(b) program (META/st-a7-path-b-program-2026-07-23.md) landed diagonalBKSpectralMeasure_representsC with machine-checked closure = kernel set + nelson_analytic_vector ONLY. The structure field BerryKeatingOperator.represents (RiemannHypothesis.lean:236) still names the measurable Represents, so diagonalBerryKeatingOperator / berryKeatingOperator_exists_diagonal keep both PVM debt axioms through the STATEMENT. Options: (a) retarget the field to RepresentsC (changes a published witness shape); (b) add a parallel representsC field or BerryKeatingOperatorC structure (additive); (c) leave as-is with the standalone theorem carrying the light closure. The mathematics is done either way; this is a witness-shape design decision.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
