@@ -1,0 +1,89 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, 'Cascadia Code', Menlo, monospace">
+<!-- LAYOUT
+  zones: title y<=48 | art 62..222 | metrics 238..276 | attribution 286..296 (gutters 50-60, 225-235, 278-285 clear)
+  (16, 20, 450, 12, "SESSION 731 — the clamp calculus exists: 668 LOC, zero sorrys, 40 dual pins")
+  (16, 34, 470, 8, "clampedIntegralUnbounded: an unbounded spectral integral naming nothing measurable")
+  (16, 46, 100, 9, "THE CAUCHY LADDER")
+  (350, 46, 115, 9, "WHERE AXIOM #2 FELL")
+  (665, 46, 80, 9, "THE PROGRAM")
+  (26, 82, 165, 8, "a_N = ‖clampIntegral N x‖² :")
+  (26, 96, 150, 8, "monotone (positivity, s730)")
+  (26, 110, 130, 8, "bounded (domain def)")
+  (26, 132, 175, 8, "‖T_m x − T_n x‖² ≤ a_m − a_n")
+  (26, 146, 180, 8, "the ramp's DEGRADED Pythagoras —")
+  (26, 160, 140, 8, "an inequality, and enough")
+  (26, 182, 175, 8, "⇒ CauchySeq ⇒ limUnder operator")
+  (26, 202, 175, 8, "one adjoint+comp+sub, fused onto")
+  (26, 214, 145, 8, "the single difference symbol")
+  (360, 80, 165, 8, "indicatorBdd density machinery")
+  (360, 94, 170, 8, "existed ONLY to manage the hard")
+  (360, 108, 100, 8, "cut's crumbs —")
+  (360, 128, 165, 8, "replaced by window projections:")
+  (360, 142, 160, 8, "E([-N,N))x → x (s717, sorry-free)")
+  (360, 156, 170, 8, "+ the s730 windowed bound, Cw=N+1")
+  (360, 170, 120, 8, "uniform in the index")
+  (360, 192, 175, 8, "integralBounded_indicatorBdd_…")
+  (360, 206, 120, 8, "not in the closure")
+  (675, 80, 130, 8, "Stage 1 ✓ U(t) free")
+  (675, 96, 130, 8, "Stage 0 ✓ three tools")
+  (675, 112, 135, 8, "Stage 2 ✓ clamp calculus")
+  (675, 128, 135, 8, "Stage 3 → RepresentsC + BK")
+  (675, 150, 130, 8, "42 kernel assertions:")
+  (675, 164, 140, 8, "40 dual pins + 2 positive")
+  (675, 178, 130, 8, "controls (anti-rot, for")
+  (675, 192, 125, 8, "the PRIVATE axiom #2)")
+  (675, 210, 130, 8, "endgame: Nelson + kernel")
+  (16, 250, 60, 9, "ITERATION 6:")
+  (110, 250, 440, 8, "worktree 6 commits, full build 8641 green · seam: 0 sorrys, audit re-built on main")
+  (16, 266, 400, 8, "linearity-in-symbol was already paid (s660) — 5th walls-are-archaeology today")
+  (16, 294, 430, 8, "strong branch AGAIN (gap-kinds 4-for-4) · Stage 3 predicted whole, one session")
+-->
+  <rect x="0" y="0" width="900" height="300" fill="#0b0e14"/>
+  <text x="16" y="20" fill="#e6edf3" font-size="12" font-weight="bold">SESSION 731 — the clamp calculus exists: 668 LOC, zero sorrys, 40 dual pins</text>
+  <text x="16" y="34" fill="#8b949e" font-size="8">clampedIntegralUnbounded: an unbounded spectral integral naming nothing measurable</text>
+  <text x="16" y="46" fill="#50fa7b" font-size="9" font-weight="bold">THE CAUCHY LADDER</text>
+  <text x="350" y="46" fill="#ffb86c" font-size="9" font-weight="bold">WHERE AXIOM #2 FELL</text>
+  <text x="665" y="46" fill="#4a9eff" font-size="9" font-weight="bold">THE PROGRAM</text>
+
+  <!-- LEFT: the Cauchy ladder -->
+  <rect x="16" y="64" width="320" height="158" rx="4" fill="#10161d" stroke="#50fa7b"/>
+  <text x="26" y="82" fill="#e6edf3" font-size="8">a_N = ‖clampIntegral N x‖² :</text>
+  <text x="26" y="96" fill="#e6edf3" font-size="8">monotone (positivity, s730)</text>
+  <text x="26" y="110" fill="#e6edf3" font-size="8">bounded (domain def)</text>
+  <text x="26" y="132" fill="#50fa7b" font-size="8">‖T_m x − T_n x‖² ≤ a_m − a_n</text>
+  <text x="26" y="146" fill="#50fa7b" font-size="8">the ramp's DEGRADED Pythagoras —</text>
+  <text x="26" y="160" fill="#50fa7b" font-size="8">an inequality, and enough</text>
+  <text x="26" y="182" fill="#e6edf3" font-size="8">⇒ CauchySeq ⇒ limUnder operator</text>
+  <text x="26" y="202" fill="#8b949e" font-size="8">one adjoint+comp+sub, fused onto</text>
+  <text x="26" y="214" fill="#8b949e" font-size="8">the single difference symbol</text>
+
+  <!-- CENTER: where axiom 2 fell -->
+  <rect x="350" y="64" width="300" height="158" rx="4" fill="#161b22" stroke="#ffb86c"/>
+  <text x="360" y="80" fill="#e6edf3" font-size="8">indicatorBdd density machinery</text>
+  <text x="360" y="94" fill="#e6edf3" font-size="8">existed ONLY to manage the hard</text>
+  <text x="360" y="108" fill="#e6edf3" font-size="8">cut's crumbs —</text>
+  <text x="360" y="128" fill="#50fa7b" font-size="8">replaced by window projections:</text>
+  <text x="360" y="142" fill="#50fa7b" font-size="8">E([-N,N))x → x (s717, sorry-free)</text>
+  <text x="360" y="156" fill="#50fa7b" font-size="8">+ the s730 windowed bound, Cw=N+1</text>
+  <text x="360" y="170" fill="#50fa7b" font-size="8">uniform in the index</text>
+  <text x="360" y="192" fill="#ff6b6b" font-size="8" text-decoration="line-through">integralBounded_indicatorBdd_…</text>
+  <text x="360" y="206" fill="#ffb86c" font-size="8">not in the closure</text>
+
+  <!-- RIGHT: program state -->
+  <rect x="665" y="64" width="219" height="158" rx="4" fill="#10161d" stroke="#4a9eff"/>
+  <text x="675" y="80" fill="#50fa7b" font-size="8">Stage 1 ✓ U(t) free</text>
+  <text x="675" y="96" fill="#50fa7b" font-size="8">Stage 0 ✓ three tools</text>
+  <text x="675" y="112" fill="#50fa7b" font-size="8">Stage 2 ✓ clamp calculus</text>
+  <text x="675" y="128" fill="#e6edf3" font-size="8">Stage 3 → RepresentsC + BK</text>
+  <text x="675" y="150" fill="#ffb86c" font-size="8">42 kernel assertions:</text>
+  <text x="675" y="164" fill="#ffb86c" font-size="8">40 dual pins + 2 positive</text>
+  <text x="675" y="178" fill="#ffb86c" font-size="8">controls (anti-rot, for</text>
+  <text x="675" y="192" fill="#ffb86c" font-size="8">the PRIVATE axiom #2)</text>
+  <text x="675" y="210" fill="#4a9eff" font-size="8">endgame: Nelson + kernel</text>
+
+  <!-- METRICS -->
+  <text x="16" y="250" fill="#e6edf3" font-size="9" font-weight="bold">ITERATION 6:</text>
+  <text x="110" y="250" fill="#e6edf3" font-size="8">worktree 6 commits, full build 8641 green · seam: 0 sorrys, audit re-built on main</text>
+  <text x="16" y="266" fill="#8b949e" font-size="8">linearity-in-symbol was already paid (s660) — 5th walls-are-archaeology today</text>
+  <text x="16" y="294" fill="#8b949e" font-size="8">strong branch AGAIN (gap-kinds 4-for-4) · Stage 3 predicted whole, one session</text>
+</svg>
