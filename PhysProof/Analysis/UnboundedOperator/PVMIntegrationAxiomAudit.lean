@@ -73,6 +73,8 @@ breaks: The factory/allergen picture captures the fail-closed audit mechanism bu
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 import PhysProof.Analysis.UnboundedOperator.StonesTheorem
+import PhysProof.Analysis.UnboundedOperator.DiagonalRepresents
+import PhysProof.Targets.RiemannHypothesis
 import PhysProof.Util.AssertNotAxiom
 
 open PhysProof ProjectionValuedMeasure
@@ -229,4 +231,71 @@ assert_not_axiom_matching mem_clampDomain_iff uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom clampedIntegralUnbounded_apply_eq_of_tendsto uses weighted_stepFun_L2_convergence
 assert_not_axiom_matching clampedIntegralUnbounded_apply_eq_of_tendsto uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+-- ============================================================
+-- Stage 3 of ST-A7 path-b (s732, META/st-a7-path-b-program-2026-07-23.md):
+-- the Nelson-only Berry-Keating endgame. `RepresentsC` (the clamp-calculus
+-- sibling of `SpectralMeasure.Represents`), the diagonal domain-equality /
+-- value-agreement legs, the first `RepresentsC` instance, and the BK
+-- witness restatement — every link dual-pinned against BOTH PVM
+-- Mathlib-debt axioms. The measurable `Represents` chain keeps both axioms
+-- BY STATEMENT (its predicate names `integralUnbounded`); these pins
+-- certify the parallel chain never re-acquires them.
+
+-- The clamp-deficit pointwise bound (Stage-3 division-form deficit engine).
+assert_not_axiom norm_sub_clampId_le_abs uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching norm_sub_clampId_le_abs uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+-- The predicate itself: statement-clean of both axioms (the design goal —
+-- `Represents` cannot be pinned this way, its statement carries them).
+assert_not_axiom SpectralMeasure.RepresentsC uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching SpectralMeasure.RepresentsC uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+-- The diagonal evaluation lemma (axiom-free continuous tie instance).
+assert_not_axiom UnboundedOperator.clampIntegral_diagPVM uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching UnboundedOperator.clampIntegral_diagPVM uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+-- The domain-equality leg: maxDomain = clampDomain on the diagonal.
+assert_not_axiom UnboundedOperator.diagOpMax_domain_eq_clampedIntegralUnbounded_domain uses
+  weighted_stepFun_L2_convergence
+assert_not_axiom_matching UnboundedOperator.diagOpMax_domain_eq_clampedIntegralUnbounded_domain uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+-- The value-agreement leg: clamped integrals converge to the maximal action.
+assert_not_axiom UnboundedOperator.tendsto_clampIntegrals_diagOpMax uses
+  weighted_stepFun_L2_convergence
+assert_not_axiom_matching UnboundedOperator.tendsto_clampIntegrals_diagOpMax uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+-- The first RepresentsC instance: the constructive diagonal bridge.
+assert_not_axiom UnboundedOperator.diagPVM_representsC_diagOpMax uses
+  weighted_stepFun_L2_convergence
+assert_not_axiom_matching UnboundedOperator.diagPVM_representsC_diagOpMax uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+-- The endgame: the Berry-Keating witness statement, free of BOTH PVM axioms.
+assert_not_axiom RiemannHypothesis.diagonalBKSpectralMeasure_representsC uses
+  weighted_stepFun_L2_convergence
+assert_not_axiom_matching RiemannHypothesis.diagonalBKSpectralMeasure_representsC uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+-- POSITIVE CONTROL (Nelson PRESENCE): the endgame closure is the kernel set
+-- + the Nelson analytic-vector axiom ONLY — this line documents the "+
+-- Nelson" half precisely and guards the pattern against a rename of the
+-- Nelson axiom (per the rot-guard policy above). If Nelson is ever retired
+-- from `diagOpMax_isSelfAdjoint`, this line fails and the endgame claim
+-- upgrades to "kernel set only" — update the docstrings when it fires.
+assert_uses_axiom_matching RiemannHypothesis.diagonalBKSpectralMeasure_representsC uses
+  "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom"
+
+-- POSITIVE CONTROL (contrast): the measurable twin on the SAME operator and
+-- SAME constructed measure statement-carries both PVM axioms — the pair of
+-- lines below is the machine-checked statement of WHY RepresentsC exists.
+assert_uses_axiom_matching RiemannHypothesis.diagonalBKSpectralMeasure_represents uses
+  "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
+assert_uses_axiom_matching RiemannHypothesis.diagonalBKSpectralMeasure_represents uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"

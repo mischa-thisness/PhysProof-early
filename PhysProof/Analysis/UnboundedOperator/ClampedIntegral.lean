@@ -142,6 +142,33 @@ theorem clampId_of_abs_le (N : ℕ) {t : ℝ} (ht : |t| ≤ (N : ℝ)) :
   unfold clampId
   rw [min_eq_right h2, max_eq_right h1]
 
+/-- **The clamp deficit never exceeds the symbol**: `‖t − clampId N t‖ ≤ |t|`.
+The clamp moves `t` toward zero without overshooting — for `t ≥ 0` the
+deficit `t − min N t` lies in `[0, t]`; for `t < 0` the deficit
+`t − max (−N) t` lies in `[t, 0]`. This is the boundedness engine of the
+Stage-3 division-form deficit symbol
+`(t − clampId N t)/t` (`DiagonalRepresents.lean`): the quotient is bounded
+by `1` wherever it is nonzero. -/
+theorem norm_sub_clampId_le_abs (N : ℕ) (t : ℝ) :
+    ‖(t : ℂ) - clampId N t‖ ≤ |t| := by
+  unfold clampId
+  rw [← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs, abs_le]
+  rcases le_or_gt 0 t with ht | ht
+  · have hcl : max (-(N : ℝ)) (min (N : ℝ) t) = min (N : ℝ) t :=
+      max_eq_right (le_min (neg_le_self (Nat.cast_nonneg N))
+        (le_trans (neg_nonpos.mpr (Nat.cast_nonneg N)) ht))
+    rw [hcl, abs_of_nonneg ht]
+    have h1 : min (N : ℝ) t ≤ t := min_le_right _ _
+    have h2 : (0 : ℝ) ≤ min (N : ℝ) t := le_min (Nat.cast_nonneg N) ht
+    constructor <;> linarith
+  · have hmin : min (N : ℝ) t = t :=
+      min_eq_right (le_trans ht.le (Nat.cast_nonneg N))
+    rw [hmin, abs_of_neg ht]
+    have h1 : t ≤ max (-(N : ℝ)) t := le_max_right _ _
+    have h2 : max (-(N : ℝ)) t ≤ 0 :=
+      max_le (neg_nonpos.mpr (Nat.cast_nonneg N)) ht.le
+    constructor <;> linarith
+
 /-- Real-side core of the clamp ordering facts, both branches of the
 break/survive table's sign analysis in one place: for `n ≤ m` the two
 clamp values have the same sign with `|clamp_n| ≤ |clamp_m|`, so their
@@ -593,6 +620,7 @@ theorem clampedIntegralUnbounded_apply_eq_of_tendsto
 #check @norm_clampId_le
 #check @norm_clampId_le_abs
 #check @clampId_of_abs_le
+#check @norm_sub_clampId_le_abs
 #check @clampId_conj_mul_re_nonneg
 #check @clampId_normSq_le_conj_mul_re
 #check @clampId_conj_mul_sub_re_nonneg
@@ -640,6 +668,50 @@ example (t : ℝ) : clampId 0 t = 0 := by
 
 end ProjectionValuedMeasure
 
+/-! ### `RepresentsC`: the spectral-representation predicate over the clamp
+calculus (ST-A7 path-(b) Stage 3, s732)
+
+The sibling of `SpectralMeasure.Represents` (`SpectralTheorem.lean`),
+restated over `clampedIntegralUnbounded`. The measurable predicate's
+statement names `integralUnbounded idℂ idℂ_measurable`, whose definition
+rides BOTH PVM Mathlib-debt axioms — so every `Represents` instance
+statement-inherits them regardless of how it is proved. `RepresentsC`
+names only the clamp calculus, certified free of both axioms; an instance
+of `RepresentsC` carries exactly the axioms of its own proof.
+
+**No symbol argument.** Where `Represents` passes the identity symbol
+explicitly (`integralUnbounded idℂ idℂ_measurable` — the measurable
+calculus is generic in `f`), the clamp calculus is monolithically ABOUT
+the identity: `clampId N` IS the clamped identity symbol, and
+`clampedIntegralUnbounded E` is `∫ t dE` with no symbol parameter. The
+two predicates state the same representation `T = ∫ λ dE(λ)`; they differ
+only in which construction of the right-hand side they name. -/
+
+open ProjectionValuedMeasure in
+/-- **The clamp-calculus spectral-representation predicate**: `E` represents
+`T` when the domain of `T` is exactly the clamp domain of `E.pvm` and the
+two operators agree there in weak (inner-product) form. Mirrors
+`SpectralMeasure.Represents` binder-for-binder — domain-set equality plus
+weak-form agreement with explicit membership binders on both sides
+(avoiding dependent-type coercion between the two domain submodules) —
+with `clampedIntegralUnbounded E.pvm` in place of
+`E.pvm.integralUnbounded idℂ idℂ_measurable`.
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
+Thm VIII.6; Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert
+Space*, Thm 5.8. -/
+def SpectralMeasure.RepresentsC (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) : Prop :=
+  -- Domain equality: D(T) = D(∫ λ dE(λ)), clamp construction
+  (T.domain : Set H) = ((clampedIntegralUnbounded E.pvm).domain : Set H) ∧
+  -- Representation: T and the clamp calculus agree on D(T) via inner products
+  ∀ (x : H) (hxT : x ∈ T.domain)
+    (hxE : x ∈ (clampedIntegralUnbounded E.pvm).domain) (y : H),
+    @inner ℂ H _ (T.toFun ⟨x, hxT⟩) y =
+    @inner ℂ H _ ((clampedIntegralUnbounded E.pvm).toFun ⟨x, hxE⟩) y
+
+#check @SpectralMeasure.RepresentsC
+
 end PhysProof
 
 -- ============================================================
@@ -650,6 +722,8 @@ assert_no_sorry ProjectionValuedMeasure.norm_clampId_le
 assert_no_sorry ProjectionValuedMeasure.clampId_bdd
 assert_no_sorry ProjectionValuedMeasure.norm_clampId_le_abs
 assert_no_sorry ProjectionValuedMeasure.clampId_of_abs_le
+assert_no_sorry ProjectionValuedMeasure.norm_sub_clampId_le_abs
+assert_no_sorry SpectralMeasure.RepresentsC
 assert_no_sorry ProjectionValuedMeasure.clampId_conj_mul_re_nonneg
 assert_no_sorry ProjectionValuedMeasure.clampId_normSq_le_conj_mul_re
 assert_no_sorry ProjectionValuedMeasure.clampId_conj_mul_sub_re_nonneg

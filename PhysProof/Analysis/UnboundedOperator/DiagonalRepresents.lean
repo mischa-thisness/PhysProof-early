@@ -68,6 +68,7 @@ import PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal
 import PhysProof.Analysis.UnboundedOperator.DiagonalMassGap
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 import Mathlib.Util.AssertNoSorry
 
 open scoped ENNReal
@@ -510,6 +511,262 @@ theorem diagGapOperator_represents (b : HilbertBasis ι ℂ H') (lam : ι → �
 
 end Bounded
 
+/-! ### The clamp-calculus mirror (ST-A7 path-(b) Stage 3, s732)
+
+The three s726 legs above, re-founded on the AXIOM-FREE clamp calculus
+`clampedIntegralUnbounded` (s731) in place of the measurable
+`integralUnbounded`. The measurable `Represents` instance
+(`diagPVM_represents_diagOpMax`) statement-inherits both PVM
+Mathlib-debt axioms because `Represents` names `integralUnbounded`;
+`RepresentsC` (s732, `ClampedIntegral.lean`) names only the clamp
+calculus, so the instance below carries exactly what its proof uses —
+no PVM axiom at all (certified in `PVMIntegrationAxiomAudit.lean`).
+
+The s726 proofs transfer with the truncation facts replaced by clamp
+facts, SIMPLER at every step the bank predicted:
+
+* **Evaluation.** `clampId N` is globally continuous, so the axiom-free
+  `integralBoundedContinuous_diagPVM` applies directly — no pointwise-
+  sampling form, no `±N` intCast workaround (the truncation's
+  discontinuities at `±N` needed exact integer sampling).
+* **Domain equality.** Termwise comparison via `norm_clampId_le_abs`
+  (forward) and `clampId_of_abs_le` at level `N := s.sup ⌈|lam ·|⌉₊`
+  (backward) — verbatim the truncation skeleton.
+* **Value agreement.** The clamp deficit `lam k − clampId N (lam k)` is
+  NOT a clean indicator times the maximal image (the clamp saturates
+  instead of zeroing), so the s726 indicator symbol is replaced by the
+  DIVISION-form deficit symbol
+  `χ N k := 1_{|lam k| > N} · (lam k − clampId N (lam k)) / lam k`:
+  bounded by 1 (`norm_sub_clampId_le_abs`), eventually zero per
+  coordinate (`clampId` is exact once `N ≥ ⌈|lam k|⌉₊`), and
+  `χ N k · (lam k · xₖ) = (lam k − clampId N (lam k)) · xₖ` exactly
+  (the division is well-posed since `|lam k| > N ≥ 0` forces
+  `lam k ≠ 0`). The s717 vanishing-tail lemma `tendsto_mulLp_norm_zero`
+  then applies verbatim. -/
+
+section ClampMirror
+
+/-- **The clamped integral of the diagonal PVM IS the clamped diagonal
+operator, over ANY Hilbert basis**:
+`∫ (clampId N) d(diagPVM b lam) = diagOnBasis b (clampId N ∘ lam)`.
+Direct instance of the axiom-free continuous tie
+`integralBoundedContinuous_diagPVM` — `clampId N` is globally continuous,
+so (unlike the truncation evaluation above) no pointwise-sampling
+hypothesis and no integer-sampling workaround are needed. The bound
+witness is defeq `clampId_bdd N` by proof irrelevance. -/
+lemma clampIntegral_diagPVM' {ι : Type*} [Nonempty ι]
+    {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace ℂ H']
+    [CompleteSpace H'] (b : HilbertBasis ι ℂ H') (lam : ι → ℝ) (N : ℕ) :
+    clampIntegral (diagPVM b lam) N
+      = diagOnBasis b (fun i => clampId N (lam i)) (N : ℝ)
+          (fun i => norm_clampId_le N (lam i)) :=
+  integralBoundedContinuous_diagPVM b lam (clampId N) (N : ℝ)
+    (norm_clampId_le N) (clampId_continuous N)
+
+/-- The standard-basis instance of the clamped-integral evaluation (the
+form the clamp-domain legs below consume). -/
+lemma clampIntegral_diagPVM (lam : ℕ → ℝ) (N : ℕ) :
+    clampIntegral (diagPVM stdHilbertBasis lam) N
+      = diagOnBasis stdHilbertBasis (fun k => clampId N (lam k)) (N : ℝ)
+          (fun k => norm_clampId_le N (lam k)) :=
+  clampIntegral_diagPVM' stdHilbertBasis lam N
+
+/-- **The clamp domain of the diagonal PVM is the maximal domain** — the
+clamp-calculus notion of "where `∫ λ dE` makes sense" coincides with
+`Memℓp (lam · x) 2`. Mirrors `diagOpMax_domain_eq_integralUnbounded_domain`
+(s726) with `norm_clampId_le_abs` replacing `norm_truncFun_idC_le_abs`
+(forward) and `clampId_of_abs_le` replacing `truncFun_idC_of_abs_le`
+(backward). -/
+theorem diagOpMax_domain_eq_clampedIntegralUnbounded_domain (lam : ℕ → ℝ) :
+    (((diagOpMax lam).domain : Submodule ℂ DiagH) : Set DiagH)
+      = (((clampedIntegralUnbounded
+            (diagPVM stdHilbertBasis lam)).domain : Submodule ℂ DiagH)
+          : Set DiagH) := by
+  ext x
+  simp only [SetLike.mem_coe]
+  rw [mem_clampDomain_iff]
+  constructor
+  · -- maximal domain ⟹ clamped integrals bounded by ‖maxImage‖
+    intro hx
+    have hxm : Memℓp (fun k => (lam k : ℂ) * (x : ∀ _ : ℕ, ℂ) k) 2 :=
+      (mem_maxDomain lam).mp hx
+    set y₀ : DiagH := maxImage lam x hx with hy₀
+    refine ⟨‖y₀‖, ?_⟩
+    rintro r ⟨N, rfl⟩
+    dsimp only
+    -- the clamped integral is the clamped diagonal = mulLp
+    rw [clampIntegral_diagPVM lam N, diagOnBasis_std_apply]
+    -- compare squared Parseval masses termwise
+    have hmass_clamp := lp.hasSum_norm h2R
+      (mulLp (E := fun _ : ℕ => ℂ) (fun k => clampId N (lam k)) (N : ℝ)
+        (fun k => norm_clampId_le N (lam k)) x)
+    have hmass_max := lp.hasSum_norm h2R y₀
+    have hterm : ∀ k,
+        ‖(mulLp (E := fun _ : ℕ => ℂ) (fun k => clampId N (lam k)) (N : ℝ)
+            (fun k => norm_clampId_le N (lam k)) x : ∀ _ : ℕ, ℂ) k‖
+            ^ (2 : ℝ≥0∞).toReal
+          ≤ ‖(y₀ : ∀ _ : ℕ, ℂ) k‖ ^ (2 : ℝ≥0∞).toReal := by
+      intro k
+      refine Real.rpow_le_rpow (norm_nonneg _) ?_ h2R.le
+      simp only [mulLp_apply, smul_eq_mul, hy₀, maxImage_apply]
+      calc ‖clampId N (lam k) * (x : ∀ _ : ℕ, ℂ) k‖
+          = ‖clampId N (lam k)‖ * ‖(x : ∀ _ : ℕ, ℂ) k‖ := norm_mul _ _
+        _ ≤ |lam k| * ‖(x : ∀ _ : ℕ, ℂ) k‖ :=
+            mul_le_mul_of_nonneg_right (norm_clampId_le_abs N (lam k))
+              (norm_nonneg _)
+        _ = ‖(lam k : ℂ) * (x : ∀ _ : ℕ, ℂ) k‖ := by
+            rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
+    have hsq : ‖(mulLp (E := fun _ : ℕ => ℂ) (fun k => clampId N (lam k))
+          (N : ℝ) (fun k => norm_clampId_le N (lam k)) x)‖
+            ^ (2 : ℝ≥0∞).toReal
+        ≤ ‖y₀‖ ^ (2 : ℝ≥0∞).toReal :=
+      hasSum_le hterm hmass_clamp hmass_max
+    by_contra hgt
+    push_neg at hgt
+    have := Real.rpow_lt_rpow (norm_nonneg _) hgt h2R
+    exact absurd (lt_of_le_of_lt hsq this) (lt_irrefl _)
+  · -- clamped integrals bounded ⟹ maximal domain, via bounded partial sums
+    rintro ⟨B, hB⟩
+    show x ∈ maxDomain lam
+    rw [mem_maxDomain]
+    have hB' : ∀ N : ℕ,
+        ‖clampIntegral (diagPVM stdHilbertBasis lam) N x‖ ≤ B :=
+      fun N => hB (Set.mem_range_self N)
+    -- bounded partial sums of the target mass
+    refine memℓp_gen' (C := B ^ (2 : ℝ≥0∞).toReal) ?_
+    intro s
+    -- choose a clamp level dominating every |lam k| on s
+    set N : ℕ := s.sup (fun k => ⌈|lam k|⌉₊) with hN
+    have hcover : ∀ k ∈ s, |lam k| ≤ (N : ℝ) := by
+      intro k hk
+      calc |lam k| ≤ (⌈|lam k|⌉₊ : ℝ) := Nat.le_ceil _
+        _ ≤ (N : ℝ) :=
+          Nat.cast_le.mpr (Finset.le_sup (f := fun j => ⌈|lam j|⌉₊) hk)
+    -- on s, the clamped symbol equals the full symbol (clamp exactness)
+    have hagree : ∀ k ∈ s,
+        ‖(lam k : ℂ) * (x : ∀ _ : ℕ, ℂ) k‖ ^ (2 : ℝ≥0∞).toReal
+          = ‖(mulLp (E := fun _ : ℕ => ℂ) (fun j => clampId N (lam j))
+              (N : ℝ) (fun j => norm_clampId_le N (lam j)) x
+                : ∀ _ : ℕ, ℂ) k‖ ^ (2 : ℝ≥0∞).toReal := by
+      intro k hk
+      simp only [mulLp_apply, smul_eq_mul, clampId_of_abs_le N (hcover k hk)]
+    rw [Finset.sum_congr rfl hagree]
+    -- partial sum ≤ total mass = squared norm ≤ B²
+    have hmass := lp.hasSum_norm h2R
+      (mulLp (E := fun _ : ℕ => ℂ) (fun j => clampId N (lam j)) (N : ℝ)
+        (fun j => norm_clampId_le N (lam j)) x)
+    have hle_total := sum_le_hasSum s
+      (fun k _ => Real.rpow_nonneg (norm_nonneg _) _) hmass
+    refine le_trans hle_total ?_
+    have hnorm_le : ‖(mulLp (E := fun _ : ℕ => ℂ)
+        (fun j => clampId N (lam j)) (N : ℝ)
+        (fun j => norm_clampId_le N (lam j)) x)‖ ≤ B := by
+      have := hB' N
+      rwa [clampIntegral_diagPVM lam N, diagOnBasis_std_apply] at this
+    exact Real.rpow_le_rpow (norm_nonneg _) hnorm_le h2R.le
+
+/-- **The clamped integrals converge to the maximal diagonal action** on
+the maximal domain. The deficit at level `N` is the DIVISION-form symbol
+`χ N k := 1_{|lam k| > N} · (lam k − clampId N (lam k)) / lam k` applied
+(as a `mulLp`) to the maximal image: bounded by 1 via the clamp-deficit
+bound `norm_sub_clampId_le_abs`, eventually zero per coordinate via clamp
+exactness, and reproducing the true deficit exactly because `|lam k| > N`
+forces `lam k ≠ 0`. Killed by the s717 vanishing-tail lemma
+`tendsto_mulLp_norm_zero` — verbatim the s726 closing step, with the
+division replacing the indicator. -/
+theorem tendsto_clampIntegrals_diagOpMax (lam : ℕ → ℝ) (x : DiagH)
+    (hx : x ∈ (diagOpMax lam).domain) :
+    Tendsto (fun N : ℕ => clampIntegral (diagPVM stdHilbertBasis lam) N x)
+      atTop (nhds ((diagOpMax lam).toFun ⟨x, hx⟩)) := by
+  rw [maxImage_eq_toFun lam x hx]
+  set y₀ : DiagH := maxImage lam x hx with hy₀
+  -- the division-form deficit symbol
+  set χ : ℕ → ℕ → ℂ :=
+    fun N k => if (N : ℝ) < |lam k|
+      then ((lam k : ℂ) - clampId N (lam k)) * ((lam k : ℂ))⁻¹ else 0 with hχ
+  have hχbdd : ∀ N k, ‖χ N k‖ ≤ 1 := by
+    intro N k
+    simp only [hχ]
+    split_ifs with h
+    · have hlam_pos : (0 : ℝ) < |lam k| :=
+        lt_of_le_of_lt (Nat.cast_nonneg N) h
+      calc ‖((lam k : ℂ) - clampId N (lam k)) * ((lam k : ℂ))⁻¹‖
+          = ‖(lam k : ℂ) - clampId N (lam k)‖ * ‖((lam k : ℂ))⁻¹‖ :=
+            norm_mul _ _
+        _ ≤ |lam k| * ‖((lam k : ℂ))⁻¹‖ :=
+            mul_le_mul_of_nonneg_right (norm_sub_clampId_le_abs N (lam k))
+              (norm_nonneg _)
+        _ = |lam k| * |lam k|⁻¹ := by
+            rw [norm_inv, Complex.norm_real, Real.norm_eq_abs]
+        _ = 1 := mul_inv_cancel₀ (ne_of_gt hlam_pos)
+    · simp
+  have hχvanish : ∀ k, ∃ N₀, ∀ n ≥ N₀, χ n k = 0 := by
+    intro k
+    refine ⟨⌈|lam k|⌉₊, fun n hn => ?_⟩
+    have hle : |lam k| ≤ (n : ℝ) :=
+      le_trans (Nat.le_ceil _) (by exact_mod_cast hn)
+    simp only [hχ, if_neg (not_lt.mpr hle)]
+  -- the coordinate identity: y₀ − clamp_N x = mulLp (χ N) y₀
+  have hkey : ∀ N : ℕ,
+      y₀ - clampIntegral (diagPVM stdHilbertBasis lam) N x
+        = mulLp (E := fun _ : ℕ => ℂ) (χ N) 1 (hχbdd N) y₀ := by
+    intro N
+    rw [clampIntegral_diagPVM lam N, diagOnBasis_std_apply]
+    apply lp.ext
+    funext k
+    simp only [lp.coeFn_sub, Pi.sub_apply, mulLp_apply, smul_eq_mul, hy₀,
+      maxImage_apply, hχ]
+    rcases le_or_gt |lam k| (N : ℝ) with hle | hlt
+    · -- inside the window: the clamp is exact, both sides vanish
+      rw [clampId_of_abs_le N hle, if_neg (not_lt.mpr hle)]
+      ring
+    · -- outside: divide-and-recombine, well-posed since lam k ≠ 0
+      rw [if_pos hlt]
+      have hne : (lam k : ℂ) ≠ 0 := by
+        rw [Complex.ofReal_ne_zero]
+        intro h0
+        rw [h0, abs_zero] at hlt
+        exact absurd hlt (not_lt.mpr (Nat.cast_nonneg N))
+      have hcancel : ((lam k : ℂ))⁻¹ * ((lam k : ℂ) * (x : ∀ _ : ℕ, ℂ) k)
+          = (x : ∀ _ : ℕ, ℂ) k := by
+        rw [← mul_assoc, inv_mul_cancel₀ hne, one_mul]
+      rw [mul_assoc, hcancel, sub_mul]
+  -- deficit → 0 in norm
+  rw [← tendsto_sub_nhds_zero_iff, tendsto_zero_iff_norm_tendsto_zero]
+  have hnorm : ∀ N : ℕ,
+      ‖clampIntegral (diagPVM stdHilbertBasis lam) N x - y₀‖
+      = ‖mulLp (E := fun _ : ℕ => ℂ) (χ N) 1 (hχbdd N) y₀‖ := by
+    intro N
+    rw [norm_sub_rev, hkey N]
+  simp only [hnorm]
+  exact tendsto_mulLp_norm_zero y₀ χ hχbdd hχvanish
+
+/-- **The constructive diagonal spectral measure `RepresentsC` the maximal
+diagonal operator** — the clamp-calculus mirror of
+`diagPVM_represents_diagOpMax`, and the first `RepresentsC` instance in
+the repository. Unlike the measurable instance (whose STATEMENT names
+`integralUnbounded` and so inherits both PVM Mathlib-debt axioms), this
+instance's closure is exactly what its proof uses: the kernel set, plus —
+only when instantiated at a self-adjointness witness that carries it —
+the Nelson analytic-vector axiom through `hsa`. Certified free of both
+PVM axioms in `PVMIntegrationAxiomAudit.lean`. -/
+theorem diagPVM_representsC_diagOpMax (lam : ℕ → ℝ)
+    (hsa : (diagOpMax lam).IsSelfAdjoint) :
+    SpectralMeasure.RepresentsC (diagOpMax lam) hsa
+      ⟨diagPVM stdHilbertBasis lam⟩ := by
+  constructor
+  · exact diagOpMax_domain_eq_clampedIntegralUnbounded_domain lam
+  · intro x hxT hxE y
+    have hval : (clampedIntegralUnbounded
+        (diagPVM stdHilbertBasis lam)).toFun ⟨x, hxE⟩
+          = (diagOpMax lam).toFun ⟨x, hxT⟩ :=
+      clampedIntegralUnbounded_apply_eq_of_tendsto
+        (diagPVM stdHilbertBasis lam) x hxE
+        (tendsto_clampIntegrals_diagOpMax lam x hxT)
+    rw [hval]
+
+end ClampMirror
+
 /-! ### Inline validation -/
 
 #check @stdHilbertBasis
@@ -521,12 +778,24 @@ end Bounded
 #check @diagPVM_represents_diagOpMax
 #check @diagOnBasis_congr
 #check @diagGapOperator_represents
+#check @clampIntegral_diagPVM'
+#check @clampIntegral_diagPVM
+#check @diagOpMax_domain_eq_clampedIntegralUnbounded_domain
+#check @tendsto_clampIntegrals_diagOpMax
+#check @diagPVM_representsC_diagOpMax
 
 -- The Represents instance at a concrete symbol: the constant-zero spectrum.
 example (hsa : (diagOpMax (fun _ : ℕ => (0 : ℝ))).IsSelfAdjoint) :
     SpectralMeasure.Represents _ hsa
       ⟨diagPVM stdHilbertBasis (fun _ : ℕ => (0 : ℝ))⟩ :=
   diagPVM_represents_diagOpMax (fun _ => 0) hsa
+
+-- The RepresentsC instance at the same concrete symbol: the clamp-calculus
+-- mirror is instantiable side by side with the measurable one.
+example (hsa : (diagOpMax (fun _ : ℕ => (0 : ℝ))).IsSelfAdjoint) :
+    SpectralMeasure.RepresentsC _ hsa
+      ⟨diagPVM stdHilbertBasis (fun _ : ℕ => (0 : ℝ))⟩ :=
+  diagPVM_representsC_diagOpMax (fun _ => 0) hsa
 
 end UnboundedOperator
 
@@ -541,5 +810,10 @@ assert_no_sorry UnboundedOperator.diagOpMax_domain_eq_integralUnbounded_domain
 assert_no_sorry UnboundedOperator.tendsto_truncIntegrals_diagOpMax
 assert_no_sorry UnboundedOperator.diagPVM_represents_diagOpMax
 assert_no_sorry UnboundedOperator.diagGapOperator_represents
+-- s732 clamp-calculus mirror (ST-A7 path-(b) Stage 3): sorry-free too.
+assert_no_sorry UnboundedOperator.clampIntegral_diagPVM
+assert_no_sorry UnboundedOperator.diagOpMax_domain_eq_clampedIntegralUnbounded_domain
+assert_no_sorry UnboundedOperator.tendsto_clampIntegrals_diagOpMax
+assert_no_sorry UnboundedOperator.diagPVM_representsC_diagOpMax
 end PhysProof
 -- ============================================================

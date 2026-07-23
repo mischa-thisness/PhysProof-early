@@ -727,6 +727,45 @@ theorem diagonalBKSpectralMeasure_represents :
     UnboundedOperator.zetaOrdinateEnum
     UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint
 
+/-- **The Nelson-only Berry–Keating witness statement** (ST-A7 path-(b)
+    Stage 3, s732): the constructed spectral measure `RepresentsC` the
+    zeta-ordinate diagonal operator — the clamp-calculus restatement of
+    `diagonalBKSpectralMeasure_represents`.
+
+    This is the endgame theorem of the path-(b) program
+    (`META/st-a7-path-b-program-2026-07-23.md`): its axiom closure is
+    the kernel set + `nelson_analytic_vector_ess_self_adjoint_axiom`
+    ONLY — NEITHER PVM Mathlib-debt axiom
+    (`weighted_stepFun_L2_convergence`,
+    `integralBounded_indicatorBdd_tendsto_axiom`). The measurable twin
+    above carries both axioms *through its statement* (the `Represents`
+    predicate names `integralUnbounded`, whose definition rides them);
+    `RepresentsC` names only the clamp calculus
+    (`clampedIntegralUnbounded`, s731), so this theorem's closure is
+    exactly what its proof uses: the constructive diagonal bridge
+    (`diagPVM_representsC_diagOpMax`, axiom-free) instantiated at the
+    Nelson-carrying self-adjointness witness. Machine-checked by the
+    `#print axioms` in the inline-validation block and pinned against
+    both PVM axioms in `PVMIntegrationAxiomAudit.lean`.
+
+    **Remaining measurable-statement consumer in this witness** (named,
+    not smuggled): the `BerryKeatingOperator` STRUCTURE's `represents`
+    field (this file, `structure BerryKeatingOperator`) still names the
+    measurable `Represents`, so `diagonalBerryKeatingOperator` and
+    `berryKeatingOperator_exists_diagonal` continue to statement-inherit
+    both PVM axioms through that field. Retargeting the field to
+    `RepresentsC` (or carrying both) would alter a published witness
+    shape — a Level-2/3 design decision reserved for Mischa, deliberately
+    NOT taken here. Until then, this standalone theorem carries the
+    Nelson-only closure. -/
+theorem diagonalBKSpectralMeasure_representsC :
+    diagonalBKSpectralMeasure.RepresentsC
+      UnboundedOperator.zetaDiagonalOperator
+      UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint :=
+  UnboundedOperator.diagPVM_representsC_diagOpMax
+    UnboundedOperator.zetaOrdinateEnum
+    UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint
+
 /-- **The diagonal Berry-Keating witness** — a `BerryKeatingOperator` on
     `ℓ²(ℕ, ℂ)` assembled from the zeta-ordinate diagonal operator.
 
@@ -944,6 +983,18 @@ theorem connesTraceFormula : ConnesTraceFormulaHolds :=
 #check @diagonalBKSpectralMeasure_represents
 #check @diagonalBerryKeatingOperator
 #check @berryKeatingOperator_exists_diagonal
+#check @diagonalBKSpectralMeasure_representsC
+
+-- Session 732 (ST-A7 path-(b) Stage 3): the Nelson-only closure, machine-
+-- checked. Expected axiom list of the RepresentsC witness statement:
+-- [propext, Classical.choice, Quot.sound,
+--  PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom]
+-- — NEITHER weighted_stepFun_L2_convergence NOR
+-- integralBounded_indicatorBdd_tendsto_axiom (dual pins + Nelson-presence
+-- positive control in PVMIntegrationAxiomAudit.lean). Compare against the
+-- measurable twin directly above it in this block: same operator, same
+-- constructed measure, two extra statement-inherited axioms.
+#print axioms diagonalBKSpectralMeasure_representsC
 
 -- Session 711 axiom hygiene, tightened s726: the diagonal witness must NOT
 -- depend on berry_keating_operator_existence_axiom NOR (since the s726
