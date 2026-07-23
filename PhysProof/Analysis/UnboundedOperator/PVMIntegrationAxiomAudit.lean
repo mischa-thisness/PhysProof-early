@@ -118,3 +118,20 @@ assert_not_axiom spectralUnitaryGroup_map_zero uses weighted_stepFun_L2_converge
 -- rides `integralBoundedContinuous_tendsto_stepApprox` + `tendsto_proj_Ico_to_id`
 -- (both axiom-free) after the s729 re-plumbing, so it is pinned as well.
 assert_not_axiom spectralUnitaryGroup_strong_continuity uses weighted_stepFun_L2_convergence
+
+-- ============================================================
+-- Stage 0 of ST-A7 path-b (META/st-a7-path-b-program-2026-07-23.md):
+-- three axiom-free API lemmas on the continuous calculus — positivity of
+-- the diagonal, operator-norm bound, and the windowed uniform bound (with
+-- the window-localization helpers extracted from the private proof
+-- `cauchySeq_stepApprox_fixed`). Prerequisites for the Stage-2 clamp
+-- unbounded calculus. Each is proved off the axiom-free continuous
+-- tendsto; these pins are the fail-closed certificate.
+assert_not_axiom integralBoundedContinuous_re_inner_nonneg uses weighted_stepFun_L2_convergence
+assert_not_axiom norm_integralBoundedContinuous_le uses weighted_stepFun_L2_convergence
+assert_not_axiom norm_integralBoundedContinuous_apply_le uses weighted_stepFun_L2_convergence
+assert_not_axiom proj_apply_eq_zero_of_disjoint uses weighted_stepFun_L2_convergence
+assert_not_axiom proj_dyadic_cell_window_eq_zero uses weighted_stepFun_L2_convergence
+assert_not_axiom norm_stepApprox_proj_window_le uses weighted_stepFun_L2_convergence
+assert_not_axiom norm_integralBoundedContinuous_proj_window_le uses weighted_stepFun_L2_convergence
+assert_not_axiom norm_integralBoundedContinuous_window_clamp_le uses weighted_stepFun_L2_convergence

@@ -2951,6 +2951,319 @@ theorem integralBoundedContinuous_one (E : ProjectionValuedMeasure H) :
   simp only [ContinuousLinearMap.id_apply]
   exact tendsto_nhds_unique htend1 htend2
 
+/- ============================================================
+   ST-A7 path-(b) Stage 0 (META/st-a7-path-b-program-2026-07-23.md):
+   three axiom-free API lemmas on the continuous bounded functional
+   calculus, prerequisites for the clamp unbounded calculus (Stage 2).
+   Everything in this block is proved off the axiom-free
+   `integralBoundedContinuous_tendsto_stepApprox` chain and certified
+   free of `weighted_stepFun_L2_convergence` in
+   `PVMIntegrationAxiomAudit.lean`.
+   ============================================================ -/
+
+/-- **Stage 0 lemma 1: positivity of the continuous calculus on the
+diagonal.** For a bounded continuous symbol `g` with pointwise nonnegative
+real part, the diagonal matrix element of `∫ g dE` has nonnegative real
+part: `0 ≤ Re ⟪x, (∫ g dE) x⟫`.
+
+**Statement shape.** `g` stays complex-valued (`g : ℝ → ℂ`) with the single
+hypothesis `hpos : ∀ t, 0 ≤ (g t).re`. The banked shape predicted an
+additional realness hypothesis `∀ t, (g t).im = 0`; it is provably
+redundant — each step-approximation summand contributes
+`Re (g(val_k) · ⟪E(I_k)x, E(I_k)x⟫)`, and `⟪v, v⟫` has vanishing imaginary
+part (`inner_self_im`), so the imaginary part of `g` never couples to the
+diagonal. Dropping it makes the lemma strictly stronger; the Stage-2 clamp
+consumers (`clampId n * clampId m - clampId n ^ 2`-style symbols, pointwise
+real with nonnegative real part) satisfy the remaining hypothesis directly.
+
+**Route (banked).** `integralBoundedContinuous_tendsto_stepApprox`
+(axiom-free) + the diagonal step identity
+`⟪x, stepApprox g m x⟫ = Σ_k g(val_k)·‖E(I_k)x‖²` — derived per-summand via
+`inner_proj_collapse` + `inner_self_eq_norm_mul_norm` (the public pieces of
+SpectralTheorem's private `inner_stepApprox_real_eq_sum`) — then each
+summand is nonneg and limits preserve `≤` (`ge_of_tendsto'`). -/
+theorem integralBoundedContinuous_re_inner_nonneg
+    (E : ProjectionValuedMeasure H) (g : ℝ → ℂ)
+    (hb : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C) (hgc : Continuous g)
+    (hpos : ∀ t, 0 ≤ (g t).re) (x : H) :
+    0 ≤ RCLike.re (@inner ℂ H _ x ((integralBoundedContinuous E g hb hgc) x)) := by
+  -- Step 1: every step approximation has nonnegative diagonal real part.
+  have hterm : ∀ m, 0 ≤ RCLike.re (@inner ℂ H _ x ((stepApprox E g m) x)) := by
+    intro m
+    have happly : (stepApprox E g m) x =
+        Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
+          let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+          let val := (ik : ℝ) / (2 : ℝ)^m
+          g val • (E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm x) := by
+      simp only [stepApprox, ContinuousLinearMap.sum_apply,
+        ContinuousLinearMap.smul_apply]
+      congr 1; ext k; push_cast; ring_nf
+    rw [happly, inner_sum, map_sum]
+    apply Finset.sum_nonneg
+    intro k _
+    -- Summand: Re (g(val_k) · ⟪x, E(I_k)x⟫) = (g val_k).re · ‖E(I_k)x‖² ≥ 0.
+    simp only [inner_smul_right]
+    rw [E.inner_proj_collapse, RCLike.mul_re, inner_self_im, mul_zero, sub_zero,
+        inner_self_eq_norm_mul_norm]
+    exact mul_nonneg (by simpa using hpos _) (mul_self_nonneg _)
+  -- Step 2: pass to the limit along the axiom-free tendsto.
+  have htend_inner : Filter.Tendsto
+      (fun m => @inner ℂ H _ x ((stepApprox E g m) x)) Filter.atTop
+      (nhds (@inner ℂ H _ x ((integralBoundedContinuous E g hb hgc) x))) :=
+    (tendsto_const_nhds (x := x)).inner
+      (integralBoundedContinuous_tendsto_stepApprox E g hb hgc x)
+  have htend_re : Filter.Tendsto
+      (fun m => RCLike.re (@inner ℂ H _ x ((stepApprox E g m) x))) Filter.atTop
+      (nhds (RCLike.re
+        (@inner ℂ H _ x ((integralBoundedContinuous E g hb hgc) x)))) :=
+    (RCLike.continuous_re.tendsto _).comp htend_inner
+  exact ge_of_tendsto' htend_re hterm
+
+/-- **Stage 0 lemma 2: operator-norm bound for the continuous calculus.**
+`‖∫ f dE‖ ≤ C` whenever `C` pointwise bounds the symbol.
+
+**Statement shape.** Continuous sibling of `norm_integralBounded_le`
+(SpectralTheorem.lean), landed here so SpectralTheorem needn't be touched,
+and stated at operator-norm level — stronger than the measurable sibling's
+applied form, which follows via `le_opNorm`
+(`norm_integralBoundedContinuous_apply_le` below). The explicit bound
+`(C, hC, hf)` is decoupled from the existential witness `hf_bdd`, mirroring
+the measurable version: any valid pointwise bound applies regardless of
+which witness the CLM was built with.
+
+**Route (banked).** `opNorm_le_bound` + the axiom-free
+`integralBoundedContinuous_tendsto_stepApprox` + `norm_stepApprox_le`;
+limits preserve `≤`. No detour through `pvmIntegralOp` needed. -/
+theorem norm_integralBoundedContinuous_le (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C)
+    (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f) :
+    ‖integralBoundedContinuous E f hf_bdd hfc‖ ≤ C := by
+  apply ContinuousLinearMap.opNorm_le_bound _ hC
+  intro x
+  have htend :=
+    (integralBoundedContinuous_tendsto_stepApprox E f hf_bdd hfc x).norm
+  exact le_of_tendsto' htend (fun m => norm_stepApprox_le E f C hC hf m x)
+
+/-- Applied form of `norm_integralBoundedContinuous_le`:
+`‖(∫ f dE) x‖ ≤ C * ‖x‖`. Direct mirror of the measurable
+`norm_integralBounded_le` statement shape (SpectralTheorem.lean). -/
+theorem norm_integralBoundedContinuous_apply_le (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C)
+    (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f) (x : H) :
+    ‖(integralBoundedContinuous E f hf_bdd hfc) x‖ ≤ C * ‖x‖ :=
+  le_trans ((integralBoundedContinuous E f hf_bdd hfc).le_opNorm x)
+    (mul_le_mul_of_nonneg_right
+      (norm_integralBoundedContinuous_le E f C hC hf hf_bdd hfc) (norm_nonneg x))
+
+/-- **Window localization (Stage 0 extraction, part 1).** If `y` is a fixed
+point of the window projection `E(W)` and `S` is disjoint from `W`, then
+`E(S) y = 0`: `E(S)(E(W)y) = E(S ∩ W)y = E(∅)y = 0` via `proj_inter` +
+`proj_empty`.
+
+Extracted from the two inline disjointness blocks (`hval_lo'`/`hval_hi'`)
+inside the private proof `cauchySeq_stepApprox_fixed`; this vanishing is
+exactly the localization content those blocks establish inline (twice). -/
+theorem proj_apply_eq_zero_of_disjoint (E : ProjectionValuedMeasure H)
+    {S W : Set ℝ} (hSW : Disjoint S W) {y : H}
+    (hy : y = (E.proj W).toClm y) :
+    (E.proj S).toClm y = 0 := by
+  conv_lhs => rw [hy]
+  rw [← ContinuousLinearMap.comp_apply, ← E.proj_inter,
+      Set.disjoint_iff_inter_eq_empty.mp hSW, E.proj_empty]
+  simp [OrthogonalProjection.zero]
+
+/-- **Window localization (Stage 0 extraction, part 2): a dyadic cell whose
+sample point falls outside an integer window annihilates window-supported
+vectors.** For the window `W = [-N, N)` (`N : ℕ`) and the level-`m` dyadic
+cell `I = [ik/2^m, ik/2^m + 1/2^m)` with left endpoint outside `W`, the
+whole cell is disjoint from `W` — integer grid alignment: `±N` are level-`m`
+grid points, so cells never straddle the window boundary — hence
+`E(I) y = 0` for `y` fixed by `E(W)`.
+
+Together with `proj_apply_eq_zero_of_disjoint` this is the public form of
+the cell-localization machinery living inside the private proof
+`cauchySeq_stepApprox_fixed`: `stepApprox E g m` applied to a
+window-supported vector only sees cells whose sample point lies inside the
+window. -/
+theorem proj_dyadic_cell_window_eq_zero (E : ProjectionValuedMeasure H)
+    (N : ℕ) (m : ℕ) (ik : ℤ)
+    (hout : (ik : ℝ) / (2 : ℝ) ^ m ∉ Ico (-(N : ℝ)) (N : ℝ)) {y : H}
+    (hy : y = (E.proj (Ico (-(N : ℝ)) (N : ℝ))).toClm y) :
+    (E.proj (Ico ((ik : ℝ) / (2 : ℝ) ^ m)
+      ((ik : ℝ) / (2 : ℝ) ^ m + 1 / (2 : ℝ) ^ m))).toClm y = 0 := by
+  have h2m : (0 : ℝ) < (2 : ℝ)^m := pow_pos two_pos m
+  have hout' : (ik : ℝ) / (2 : ℝ)^m < -(N : ℝ) ∨ (N : ℝ) ≤ (ik : ℝ) / (2 : ℝ)^m := by
+    by_contra hcon
+    push_neg at hcon
+    exact hout (Set.mem_Ico.mpr ⟨hcon.1, hcon.2⟩)
+  refine proj_apply_eq_zero_of_disjoint E ?_ hy
+  rcases hout' with hlt | hge
+  · -- Left of the window: grid alignment forces ik/2^m + 1/2^m ≤ -N.
+    have hik : (ik : ℝ) < -(N : ℝ) * (2 : ℝ)^m := by
+      rwa [div_lt_iff₀ h2m] at hlt
+    have hikz : ik < -(N : ℤ) * (2 : ℤ)^m := by exact_mod_cast hik
+    have hik1 : (ik : ℝ) + 1 ≤ -(N : ℝ) * (2 : ℝ)^m := by exact_mod_cast hikz
+    have hup : (ik : ℝ) / (2 : ℝ)^m + 1 / (2 : ℝ)^m ≤ -(N : ℝ) := by
+      calc (ik : ℝ) / (2 : ℝ)^m + 1 / (2 : ℝ)^m
+          = ((ik : ℝ) + 1) / (2 : ℝ)^m := by ring
+        _ ≤ (-(N : ℝ) * (2 : ℝ)^m) / (2 : ℝ)^m := by
+            apply div_le_div_of_nonneg_right hik1 h2m.le
+        _ = -(N : ℝ) := by field_simp
+    rw [Set.Ico_disjoint_Ico]
+    calc min ((ik : ℝ) / (2 : ℝ)^m + 1 / (2 : ℝ)^m) (N : ℝ)
+        ≤ (ik : ℝ) / (2 : ℝ)^m + 1 / (2 : ℝ)^m := min_le_left _ _
+      _ ≤ -(N : ℝ) := hup
+      _ ≤ max ((ik : ℝ) / (2 : ℝ)^m) (-(N : ℝ)) := le_max_right _ _
+  · -- Right of the window: direct.
+    rw [Set.Ico_disjoint_Ico]
+    calc min ((ik : ℝ) / (2 : ℝ)^m + 1 / (2 : ℝ)^m) (N : ℝ)
+        ≤ (N : ℝ) := min_le_right _ _
+      _ ≤ (ik : ℝ) / (2 : ℝ)^m := hge
+      _ ≤ max ((ik : ℝ) / (2 : ℝ)^m) (-(N : ℝ)) := le_max_left _ _
+
+/-- **Stage 0 lemma 3, step level: windowed uniform bound for `stepApprox`.**
+
+If `y` is fixed by the window projection `E([-N, N))` and the symbol `g`
+satisfies `‖g‖ ≤ Cw` *on the window only*, then every step approximation
+obeys the window bound `‖stepApprox E g m y‖ ≤ Cw * ‖y‖`, uniformly in the
+level `m` — the global bound on `g` never enters.
+
+Pythagoras over the orthogonal dyadic cells (`norm_sq_sum_orthogonal`) +
+Bessel (`sum_norm_sq_proj_le`), with cells outside the window annihilated
+on `y` by `proj_dyadic_cell_window_eq_zero`. -/
+theorem norm_stepApprox_proj_window_le (E : ProjectionValuedMeasure H)
+    (g : ℝ → ℂ) (N : ℕ) (Cw : ℝ) (hCw : 0 ≤ Cw)
+    (hgw : ∀ t ∈ Ico (-(N : ℝ)) (N : ℝ), ‖g t‖ ≤ Cw)
+    (m : ℕ) (y : H) (hy : y = (E.proj (Ico (-(N : ℝ)) (N : ℝ))).toClm y) :
+    ‖(stepApprox E g m) y‖ ≤ Cw * ‖y‖ := by
+  have happly : (stepApprox E g m) y =
+      Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
+        let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+        let val := (ik : ℝ) / (2 : ℝ)^m
+        g val • (E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y) := by
+    simp only [stepApprox, ContinuousLinearMap.sum_apply,
+      ContinuousLinearMap.smul_apply]
+    congr 1; ext k; push_cast; ring_nf
+  rw [happly]
+  set S := Finset.range (2 * m * 2^m)
+  set pv : ℕ → H := fun k =>
+    let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+    let val := (ik : ℝ) / (2 : ℝ)^m
+    (E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y
+  set w : ℕ → H := fun k =>
+    let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+    let val := (ik : ℝ) / (2 : ℝ)^m
+    g val • pv k
+  have hortho_pv : ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      @inner ℂ H _ (pv i) (pv j) = 0 := by
+    intro i _ j _ hij
+    simp only [pv]
+    rw [ico_interval_eq, ico_interval_eq]
+    apply E.inner_proj_disjoint
+    apply ico_dyadic_disjoint m
+    omega
+  have hortho : ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      @inner ℂ H _ (w i) (w j) = 0 := by
+    intro i hi j hj hij
+    simp only [w, inner_smul_left, inner_smul_right]
+    rw [hortho_pv i hi j hj hij]; ring
+  have hpyth := norm_sq_sum_orthogonal S w hortho
+  suffices hsq : ‖Finset.sum S w‖ * ‖Finset.sum S w‖ ≤
+      Cw * Cw * (‖y‖ * ‖y‖) by
+    have h1 := norm_nonneg (Finset.sum S w)
+    have h2 := mul_nonneg hCw (norm_nonneg y)
+    by_contra h
+    push_neg at h
+    have hlt : Cw * ‖y‖ < ‖Finset.sum S w‖ := h
+    have : Cw * Cw * (‖y‖ * ‖y‖) < ‖Finset.sum S w‖ * ‖Finset.sum S w‖ := by
+      nlinarith
+    linarith
+  rw [hpyth]
+  -- Per-cell: the window bound if the cell survives on y, zero otherwise.
+  have hbound : ∀ k, ‖w k‖ * ‖w k‖ ≤ Cw * Cw * (‖pv k‖ * ‖pv k‖) := by
+    intro k
+    by_cases hz : pv k = 0
+    · simp [w, hz]
+    · have hval_in : ((-(m : ℤ) * (2 : ℤ)^m + k : ℤ) : ℝ) / (2 : ℝ)^m ∈
+          Ico (-(N : ℝ)) (N : ℝ) := by
+        by_contra hout
+        apply hz
+        simp only [pv]
+        exact proj_dyadic_cell_window_eq_zero E N m _ hout hy
+      have hcoeff : ‖g (((-(m : ℤ) * (2 : ℤ)^m + k : ℤ) : ℝ) / (2 : ℝ)^m)‖ ≤ Cw :=
+        hgw _ hval_in
+      simp only [w, norm_smul]
+      set a := ‖g ((↑(-(↑m : ℤ) * (2 : ℤ) ^ m + ↑k) : ℝ) / (2 : ℝ) ^ m)‖
+      set b := ‖pv k‖
+      have ha : a ≤ Cw := hcoeff
+      have hab : 0 ≤ a := norm_nonneg _
+      have hb : 0 ≤ b := norm_nonneg _
+      have hrw : a * b * (a * b) = a * a * (b * b) := by ring
+      rw [hrw]
+      exact mul_le_mul (mul_le_mul ha ha hab hCw) le_rfl (mul_self_nonneg _)
+        (mul_self_nonneg _)
+  have hsum : Finset.sum S (fun i => ‖w i‖ * ‖w i‖) ≤
+      Cw * Cw * Finset.sum S (fun i => ‖pv i‖ * ‖pv i‖) := by
+    calc Finset.sum S (fun i => ‖w i‖ * ‖w i‖)
+        ≤ Finset.sum S (fun i => Cw * Cw * (‖pv i‖ * ‖pv i‖)) :=
+          Finset.sum_le_sum (fun k _ => hbound k)
+      _ = Cw * Cw * Finset.sum S (fun i => ‖pv i‖ * ‖pv i‖) := by
+          rw [← Finset.mul_sum]
+  have hbessel : Finset.sum S (fun i => ‖pv i‖ * ‖pv i‖) ≤ ‖y‖ * ‖y‖ := by
+    have := sum_norm_sq_proj_le E m y
+    convert this using 1
+    congr 1; ext k; simp only [pv]
+    rw [ico_interval_eq]
+  linarith [mul_le_mul_of_nonneg_left hbessel (mul_self_nonneg (a := Cw))]
+
+/-- **Stage 0 lemma 3: windowed uniform bound for the continuous calculus.**
+
+For `y` in the range of the window projection `E([-N, N))` (stated as the
+fixed-point hypothesis `y = E([-N,N)) y`, which is implied by
+`y = E([-N,N)) x` via idempotence and is strictly more general) and a
+bounded continuous symbol `g` with `‖g‖ ≤ Cw` *on the window*:
+`‖(∫ g dE) y‖ ≤ Cw * ‖y‖`. The global bound of `g` (witness `hb`) plays no
+role in the estimate — only in forming the operator.
+
+**Deviations from the banked shape** (both directions strictly stronger):
+the window bound is a general `Cw` rather than the clamp-specific `N + 1`
+(see `norm_integralBoundedContinuous_window_clamp_le` for the banked
+special case), and `y` ranges over the whole window subspace rather than
+the image spelling `y := E([-N,N)) x`. Uniformity in the clamp index n of
+Stage 2 is automatic: `Cw` does not depend on the symbol, so one bound
+serves every `clampId n` with `n ≥ N` simultaneously.
+
+**Route.** `integralBoundedContinuous_tendsto_stepApprox` (axiom-free) +
+the step-level window bound, uniform in the level; limits preserve `≤`. -/
+theorem norm_integralBoundedContinuous_proj_window_le
+    (E : ProjectionValuedMeasure H) (g : ℝ → ℂ)
+    (hb : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C) (hgc : Continuous g)
+    (N : ℕ) (Cw : ℝ) (hCw : 0 ≤ Cw)
+    (hgw : ∀ t ∈ Ico (-(N : ℝ)) (N : ℝ), ‖g t‖ ≤ Cw)
+    (y : H) (hy : y = (E.proj (Ico (-(N : ℝ)) (N : ℝ))).toClm y) :
+    ‖(integralBoundedContinuous E g hb hgc) y‖ ≤ Cw * ‖y‖ := by
+  have htend := (integralBoundedContinuous_tendsto_stepApprox E g hb hgc y).norm
+  exact le_of_tendsto' htend
+    (fun m => norm_stepApprox_proj_window_le E g N Cw hCw hgw m y hy)
+
+/-- **Stage 0 lemma 3, banked clamp shape.** Specialization of
+`norm_integralBoundedContinuous_proj_window_le` to the exact shape banked
+in META/st-a7-path-b-program-2026-07-23.md: window bound `Cw = N + 1` and
+`y = E([-N,N)) x` (the fixed-point hypothesis discharged by idempotence).
+This is the form the Stage-2 clamp calculus consumes: any continuous
+symbol `‖g‖ ≤ N + 1` on `[-N, N)` — e.g. every `clampId n` — acts on the
+window subspace with norm at most `N + 1`, uniformly in `n`. -/
+theorem norm_integralBoundedContinuous_window_clamp_le
+    (E : ProjectionValuedMeasure H) (g : ℝ → ℂ)
+    (hb : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C) (hgc : Continuous g) (N : ℕ)
+    (hgw : ∀ t ∈ Ico (-(N : ℝ)) (N : ℝ), ‖g t‖ ≤ (N : ℝ) + 1) (x : H) :
+    ‖(integralBoundedContinuous E g hb hgc)
+        ((E.proj (Ico (-(N : ℝ)) (N : ℝ))).toClm x)‖
+      ≤ ((N : ℝ) + 1) * ‖(E.proj (Ico (-(N : ℝ)) (N : ℝ))).toClm x‖ :=
+  norm_integralBoundedContinuous_proj_window_le E g hb hgc N ((N : ℝ) + 1)
+    (by positivity) hgw ((E.proj (Ico (-(N : ℝ)) (N : ℝ))).toClm x)
+    ((E.proj (Ico (-(N : ℝ)) (N : ℝ))).apply_apply x).symm
+
 theorem mul_bdd {f g : ℝ → ℂ}
     (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
     (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C) :
