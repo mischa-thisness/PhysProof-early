@@ -120,6 +120,7 @@ import PhysProof.Analysis.UnboundedOperator.Spectrum
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 import PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import PhysProof.Analysis.UnboundedOperator.StonesTheorem

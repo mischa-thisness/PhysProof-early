@@ -71,6 +71,7 @@ breaks: The factory/allergen picture captures the fail-closed audit mechanism bu
 -/
 
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 import PhysProof.Analysis.UnboundedOperator.StonesTheorem
 import PhysProof.Util.AssertNotAxiom
 
@@ -135,3 +136,97 @@ assert_not_axiom proj_dyadic_cell_window_eq_zero uses weighted_stepFun_L2_conver
 assert_not_axiom norm_stepApprox_proj_window_le uses weighted_stepFun_L2_convergence
 assert_not_axiom norm_integralBoundedContinuous_proj_window_le uses weighted_stepFun_L2_convergence
 assert_not_axiom norm_integralBoundedContinuous_window_clamp_le uses weighted_stepFun_L2_convergence
+
+-- ============================================================
+-- Stage 2 of ST-A7 path-b (s731, META/st-a7-path-b-program-2026-07-23.md):
+-- the clamp-based unbounded functional calculus (ClampedIntegral.lean) —
+-- an ADDITIVE parallel to the measurable integralUnbounded chain, with
+-- every declaration certified free of BOTH PVM Mathlib-debt axioms:
+--
+--   (1) `weighted_stepFun_L2_convergence` — pinned with the ident-resolving
+--       `assert_not_axiom` (the axiom is public);
+--   (2) `integralBounded_indicatorBdd_tendsto_axiom` — declared PRIVATE in
+--       PVMIntegration.lean, invisible to cross-module name resolution, so
+--       it is pinned with the string-matching `assert_not_axiom_matching`
+--       (exact-or-private-suffix match on the fully-qualified logical name).
+--
+-- POSITIVE CONTROLS first: the measurable `integralUnbounded` is known to
+-- carry both axioms (definition → stepApprox_convergence → (1); dense
+-- domain → integralBounded_indicatorBdd_tendsto → (2)). If either control
+-- line ever fails, the axiom was renamed/retired and every matching pin
+-- below must be re-audited — this is what keeps string pins from rotting
+-- into vacuous truths.
+assert_uses_axiom_matching integralUnbounded uses
+  "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
+assert_uses_axiom_matching integralUnbounded uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+-- Leg 1-2: the clamp symbol, its pointwise facts, the clamped integrals.
+assert_not_axiom clampId uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching clampId uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom clampId_continuous uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching clampId_continuous uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom norm_clampId_le uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching norm_clampId_le uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom clampId_bdd uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching clampId_bdd uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom norm_clampId_le_abs uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching norm_clampId_le_abs uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom clampId_of_abs_le uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching clampId_of_abs_le uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom clampId_conj_mul_re_nonneg uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching clampId_conj_mul_re_nonneg uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom clampId_normSq_le_conj_mul_re uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching clampId_normSq_le_conj_mul_re uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom clampId_conj_mul_sub_re_nonneg uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching clampId_conj_mul_sub_re_nonneg uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom clampIntegral uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching clampIntegral uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+-- Leg 3: the Cauchy leg (surviving-Pythagoras inequality route).
+assert_not_axiom norm_sq_le_re_inner_clampIntegral uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching norm_sq_le_re_inner_clampIntegral uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom norm_clampIntegral_mono uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching norm_clampIntegral_mono uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom cauchySeq_clampIntegrals uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching cauchySeq_clampIntegrals uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+-- Leg 4: the clamp domain and the replacement (window-projection) density
+-- leg — the step where the measurable route pays axiom (2) and the clamp
+-- route provably does not.
+assert_not_axiom clampDomain uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching clampDomain uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom proj_window_mem_clampDomain uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching proj_window_mem_clampDomain uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom clampDomain_dense uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching clampDomain_dense uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+-- Leg 5: the unbounded operator and its public characterizations.
+assert_not_axiom clampLinearMap uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching clampLinearMap uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom clampedIntegralUnbounded uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching clampedIntegralUnbounded uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom mem_clampDomain_iff uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching mem_clampDomain_iff uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom clampedIntegralUnbounded_apply_eq_of_tendsto uses weighted_stepFun_L2_convergence
+assert_not_axiom_matching clampedIntegralUnbounded_apply_eq_of_tendsto uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"

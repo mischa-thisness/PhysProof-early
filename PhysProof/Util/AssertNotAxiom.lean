@@ -88,3 +88,49 @@ elab "assert_not_axiom " n:ident " uses " ax:ident : command => do
   if axs.contains axName then
     throwError
       "assert_not_axiom failed: '{name}' transitively depends on axiom '{axName}'"
+
+/-- Does the axiom name `a` match the fully-qualified logical name `pat`?
+
+Either exactly (public axioms), or as a strict dot-suffix (axioms declared
+`private` in another module: Lean's private-name mangling prepends
+`_private.<module>.<idx>` and keeps the full logical name as a suffix, e.g.
+`_private.….0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom`). -/
+private def axiomNameMatches (pat : String) (a : Name) : Bool :=
+  a.toString == pat || a.toString.endsWith ("." ++ pat)
+
+/-- `assert_not_axiom_matching foo uses "Full.Logical.Name"` — the
+string-matching sibling of `assert_not_axiom`, for pinning against axioms
+that `realizeGlobalConst` cannot resolve because they are declared
+`private` in another module (s731: the second PVM Mathlib-debt axiom
+`integralBounded_indicatorBdd_tendsto_axiom` is private in
+PVMIntegration.lean, so the clamp-calculus double-axiom certificates need
+this form). Matches collected axioms by exact fully-qualified name or by
+private-mangled dot-suffix.
+
+**Rot guard**: a rename of the target axiom makes these pins silently
+vacuous (no resolution error fires, unlike the `ident` form). ALWAYS pair
+a block of these with one `assert_uses_axiom_matching` positive-control
+line on a declaration known to carry the axiom — the control line then
+breaks the build on rename. -/
+elab "assert_not_axiom_matching " n:ident " uses " ax:str : command => do
+  let name ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo n
+  let pat := ax.getString
+  let axs ← collectAxioms name
+  for a in axs do
+    if axiomNameMatches pat a then
+      throwError
+        "assert_not_axiom_matching failed: '{name}' transitively depends on axiom '{a}' (matches '{pat}')"
+
+/-- `assert_uses_axiom_matching foo uses "Full.Logical.Name"` — positive
+control for `assert_not_axiom_matching`: fails the build if `foo` does
+NOT transitively depend on an axiom matching the string. Placed on a
+declaration known to carry the axiom, it guarantees the matching pattern
+is still live, so the negative pins in the same file cannot rot into
+vacuous truths after an axiom rename. -/
+elab "assert_uses_axiom_matching " n:ident " uses " ax:str : command => do
+  let name ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo n
+  let pat := ax.getString
+  let axs ← collectAxioms name
+  unless axs.any (axiomNameMatches pat) do
+    throwError
+      "assert_uses_axiom_matching failed: '{name}' does NOT depend on any axiom matching '{pat}' — if that axiom was renamed or retired, update the paired assert_not_axiom_matching pins (they may now be vacuous)"

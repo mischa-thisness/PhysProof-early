@@ -1,0 +1,668 @@
+/-
+Copyright (c) 2026 PhysProof. Released under Apache 2.0.
+
+# The clamp-based unbounded functional calculus (ST-A7 path-(b) Stage 2, s731)
+
+The big prize of the ST-A7 path-(b) program
+(`META/st-a7-path-b-program-2026-07-23.md`): an unbounded functional
+calculus for the identity symbol built ENTIRELY on the axiom-free
+continuous route, as an ADDITIVE parallel construction — the measurable
+`integralBounded` / `integralUnbounded` / `Represents` chain is never
+touched, redefined, or referenced by any statement in this file.
+
+**The clamp symbol.** `clampId N : t ↦ max (−N) (min N t)` (real-cast to
+ℂ) is bounded by `N`, globally CONTINUOUS — so the axiom-free
+`integralBoundedContinuous` applies — and exactly the identity on
+`[−N, N]`. Where the measurable calculus truncates (`truncFun idℂ n`,
+discontinuous at `±n`), the clamp calculus saturates; continuity is what
+buys freedom from BOTH projection-valued-measure Mathlib-debt axioms:
+
+* `weighted_stepFun_L2_convergence` (the measurable-symbol L² step-
+  convergence axiom) — avoided because every bounded integral formed here
+  is `integralBoundedContinuous`, whose convergence is Heine–Cantor.
+* `integralBounded_indicatorBdd_tendsto_axiom` (PVM σ-additivity for the
+  indicator density leg) — avoided because the dense-domain argument is
+  replaced by window projections: `tendsto_proj_Ico_to_id` (σ-additivity,
+  proved in-house) + the s730 windowed uniform bound.
+
+**What breaks vs the truncation route, and what replaces it** (the bank's
+break/survive table, verified at land time):
+
+* Exact Pythagoras (`conj_truncFun_mul_eq`) FAILS for clamps:
+  `clamp_n · clamp_m ≠ clamp_n²` on `|t| > n`. It SURVIVES AS INEQUALITY —
+  pointwise `clamp_n · (clamp_m − clamp_n) ≥ 0` for `n ≤ m` (same sign,
+  `|clamp_m| ≥ |clamp_n|`), so by the s730 positivity lemma
+  `Re⟪T_n x, T_m x⟫ ≥ ‖T_n x‖²`, hence
+  `‖T_m x − T_n x‖² ≤ ‖T_m x‖² − ‖T_n x‖²`: the norm-squares are monotone,
+  bounded on the domain, therefore Cauchy (`cauchySeq_clampIntegrals`).
+* The indicatorBdd density leg DIES (`_comp` needs both factors
+  continuous; the indicator is not). REPLACEMENT: for any `x` and window
+  `N`, the projected vector `E([−N,N)) x` lies in the clamp domain
+  because on the window every `clampId n` is uniformly bounded by `N + 1`
+  INDEPENDENT of `n` (`‖clampId n t‖ ≤ |t|`), and
+  `E([−N,N)) x → x` by `tendsto_proj_Ico_to_id`. No indicator symbol, no
+  σ-additivity axiom.
+* The `integralLinearMap` limit algebra and the s726 characterization-
+  lemma pattern survive verbatim (`clampLinearMap`, `mem_clampDomain_iff`,
+  `clampedIntegralUnbounded_apply_eq_of_tendsto`).
+
+**Certificates.** Every declaration in this file is pinned free of BOTH
+axioms in `PVMIntegrationAxiomAudit.lean` — the second via the
+suffix-matching pin (the axiom is `private` in PVMIntegration, invisible
+to cross-module name resolution) with a positive-control line so the pins
+cannot rot silently.
+
+Charter Layer 1 — unbounded-operator spectral theory, in-house QFT
+construction (Yang-Mills charter §1). No axiom introduced, no sorry.
+
+## References
+
+* Reed & Simon, *Methods of Modern Mathematical Physics I*, VIII.3 —
+  the unbounded functional calculus via bounded approximants (the
+  classical treatment uses truncations; clamps are the continuous
+  variant with the same monotone-norm skeleton).
+* Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*,
+  Thm 5.9 — construction of `∫ f dE` for unbounded `f` from its bounded
+  cutoffs; Prop 4.23 for the bounded-transform (Cayley/clamp) idea.
+* Conway, *A Course in Functional Analysis*, X.4.
+-/
+import PhysProof.Analysis.UnboundedOperator.PVMIntegration
+import Mathlib.Util.AssertNoSorry
+
+noncomputable section
+
+namespace PhysProof
+
+open Filter MeasureTheory Set Function
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+namespace ProjectionValuedMeasure
+
+/-! ### Leg 1: the clamp symbol `clampId` and its pointwise facts -/
+
+/-- **The clamp symbol at level `N`**: `t ↦ max (−N) (min N t)`, real-cast
+to ℂ. Bounded by `N` (`norm_clampId_le`), continuous (`clampId_continuous`),
+and exactly the identity on `[−N, N]` (`clampId_of_abs_le`). The
+continuous replacement for the measurable truncation `truncFun idℂ N`:
+where the truncation cuts to `0` outside the window (discontinuously, at
+`±N`), the clamp saturates at `±N` (continuously). -/
+def clampId (N : ℕ) : ℝ → ℂ :=
+  fun t => ((max (-(N : ℝ)) (min (N : ℝ) t) : ℝ) : ℂ)
+
+/-- The clamp symbol is continuous — `max`/`min` of continuous functions,
+composed with the real-to-complex embedding. This is the property that
+routes every `clampIntegral` through the axiom-free
+`integralBoundedContinuous`. -/
+theorem clampId_continuous (N : ℕ) : Continuous (clampId N) := by
+  unfold clampId
+  exact Complex.continuous_ofReal.comp
+    (continuous_const.max (continuous_const.min continuous_id))
+
+/-- The clamp symbol is bounded by its level: `‖clampId N t‖ ≤ N`.
+(At `N = 0` the clamp is identically `0` and the bound is an equality.) -/
+theorem norm_clampId_le (N : ℕ) (t : ℝ) : ‖clampId N t‖ ≤ (N : ℝ) := by
+  unfold clampId
+  rw [Complex.norm_real, Real.norm_eq_abs, abs_le]
+  exact ⟨le_max_left _ _,
+    max_le (neg_le_self (Nat.cast_nonneg N)) (min_le_left _ _)⟩
+
+/-- Packaged boundedness witness for `clampId N`, in the exact shape
+`integralBoundedContinuous` consumes. Named (rather than inlined as
+`⟨N, norm_clampId_le N⟩` at every use site) so that all occurrences of
+the witness are syntactically identical — `rw` against the continuous
+*-algebra lemmas then never depends on proof-irrelevance unification. -/
+theorem clampId_bdd (N : ℕ) : ∃ (C : ℝ), ∀ (t : ℝ), ‖clampId N t‖ ≤ C :=
+  ⟨(N : ℝ), norm_clampId_le N⟩
+
+/-- The clamp never increases magnitude: `‖clampId N t‖ ≤ |t|`. This is
+the uniformity engine of the replacement density leg: on a window
+`[−N, N)` EVERY clamp level `n` obeys the same bound `N`, independent
+of `n`. -/
+theorem norm_clampId_le_abs (N : ℕ) (t : ℝ) : ‖clampId N t‖ ≤ |t| := by
+  unfold clampId
+  rw [Complex.norm_real, Real.norm_eq_abs, abs_le]
+  constructor
+  · rcases le_or_gt 0 t with ht | ht
+    · exact le_trans (neg_nonpos.mpr (abs_nonneg t))
+        (le_trans (le_min (Nat.cast_nonneg N) ht) (le_max_right _ _))
+    · have habs : -|t| = t := by rw [abs_of_neg ht, neg_neg]
+      rw [habs]
+      exact le_trans (le_min (le_trans ht.le (Nat.cast_nonneg N)) le_rfl)
+        (le_max_right _ _)
+  · exact max_le (le_trans (neg_nonpos.mpr (Nat.cast_nonneg N)) (abs_nonneg t))
+      (le_trans (min_le_right _ _) (le_abs_self t))
+
+/-- On the window `|t| ≤ N` the clamp IS the identity symbol:
+`clampId N t = t`. The exactness that makes the clamp calculus recover
+the identity symbol in the limit (Stage 3's `RepresentsC` leg). -/
+theorem clampId_of_abs_le (N : ℕ) {t : ℝ} (ht : |t| ≤ (N : ℝ)) :
+    clampId N t = (t : ℂ) := by
+  obtain ⟨h1, h2⟩ := abs_le.mp ht
+  unfold clampId
+  rw [min_eq_right h2, max_eq_right h1]
+
+/-- Real-side core of the clamp ordering facts, both branches of the
+break/survive table's sign analysis in one place: for `n ≤ m` the two
+clamp values have the same sign with `|clamp_n| ≤ |clamp_m|`, so their
+product is nonnegative and dominates `clamp_n²`.
+
+Case `t ≥ 0`: both clamps are `min · t ∈ [0, t]`, monotone in the level.
+Case `t < 0`: both clamps are `max (−·) t ∈ [t, 0]`, antitone in the
+level; the product of two nonpositives is nonnegative. -/
+private theorem clamp_core_facts (n m : ℕ) (hnm : n ≤ m) (t : ℝ) :
+    0 ≤ max (-(n : ℝ)) (min (n : ℝ) t) * max (-(m : ℝ)) (min (m : ℝ) t) ∧
+      max (-(n : ℝ)) (min (n : ℝ) t) * max (-(n : ℝ)) (min (n : ℝ) t) ≤
+        max (-(n : ℝ)) (min (n : ℝ) t) * max (-(m : ℝ)) (min (m : ℝ) t) := by
+  rcases le_or_gt 0 t with ht | ht
+  · -- t ≥ 0: clamps are `min k t ≥ 0`, monotone in the level k.
+    have hn : max (-(n : ℝ)) (min (n : ℝ) t) = min (n : ℝ) t :=
+      max_eq_right (le_min (neg_le_self (Nat.cast_nonneg n))
+        (le_trans (neg_nonpos.mpr (Nat.cast_nonneg n)) ht))
+    have hm : max (-(m : ℝ)) (min (m : ℝ) t) = min (m : ℝ) t :=
+      max_eq_right (le_min (neg_le_self (Nat.cast_nonneg m))
+        (le_trans (neg_nonpos.mpr (Nat.cast_nonneg m)) ht))
+    rw [hn, hm]
+    have h0n : 0 ≤ min (n : ℝ) t := le_min (Nat.cast_nonneg n) ht
+    have h0m : 0 ≤ min (m : ℝ) t := le_min (Nat.cast_nonneg m) ht
+    have hmono : min (n : ℝ) t ≤ min (m : ℝ) t :=
+      min_le_min (Nat.cast_le.mpr hnm) le_rfl
+    exact ⟨mul_nonneg h0n h0m, mul_le_mul_of_nonneg_left hmono h0n⟩
+  · -- t < 0: clamps are `max (−k) t ≤ 0`, antitone in the level k.
+    have hn : min (n : ℝ) t = t := min_eq_right (le_trans ht.le (Nat.cast_nonneg n))
+    have hm : min (m : ℝ) t = t := min_eq_right (le_trans ht.le (Nat.cast_nonneg m))
+    rw [hn, hm]
+    have h0n : max (-(n : ℝ)) t ≤ 0 :=
+      max_le (neg_nonpos.mpr (Nat.cast_nonneg n)) ht.le
+    have h0m : max (-(m : ℝ)) t ≤ 0 :=
+      max_le (neg_nonpos.mpr (Nat.cast_nonneg m)) ht.le
+    have hmono : max (-(m : ℝ)) t ≤ max (-(n : ℝ)) t :=
+      max_le_max (neg_le_neg (Nat.cast_le.mpr hnm)) le_rfl
+    exact ⟨by nlinarith, by nlinarith⟩
+
+/-- **Break/survive fact 1 (product symbol, real part nonneg).** For
+`n ≤ m`, the product symbol `conj (clampId n) · clampId m` has pointwise
+nonnegative real part: both factors are the same real cast up to
+saturation level, with matching sign. This is what survives of the
+truncation route's exact `conj_truncFun_mul_eq` Pythagoras. -/
+theorem clampId_conj_mul_re_nonneg (n m : ℕ) (hnm : n ≤ m) (t : ℝ) :
+    0 ≤ (starRingEnd ℂ (clampId n t) * clampId m t).re := by
+  simp only [clampId, Complex.conj_ofReal, ← Complex.ofReal_mul,
+    Complex.ofReal_re]
+  exact (clamp_core_facts n m hnm t).1
+
+/-- **Break/survive fact 2 (product dominates the square).** For `n ≤ m`,
+`|clampId n t|² ≤ Re (conj (clampId n t) · clampId m t)` — the pointwise
+inequality behind `Re⟪T_n x, T_m x⟫ ≥ ‖T_n x‖²`. Stated on the real and
+imaginary parts so the left side is literally the norm-square of the
+complex value. -/
+theorem clampId_normSq_le_conj_mul_re (n m : ℕ) (hnm : n ≤ m) (t : ℝ) :
+    (clampId n t).re ^ 2 + (clampId n t).im ^ 2 ≤
+      (starRingEnd ℂ (clampId n t) * clampId m t).re := by
+  simp only [clampId, Complex.conj_ofReal, ← Complex.ofReal_mul,
+    Complex.ofReal_re, Complex.ofReal_im]
+  have h := (clamp_core_facts n m hnm t).2
+  nlinarith [h]
+
+/-- **The difference-symbol positivity fact** — the exact pointwise
+hypothesis the s730 positivity lemma consumes in the Cauchy leg: the
+symbol `conj (clampId n) · (clampId m − clampId n)` has pointwise
+nonnegative real part for `n ≤ m`. (Stated on the Pi-product/Pi-sub
+symbol so it plugs into `integralBoundedContinuous_re_inner_nonneg`
+without reshaping.) -/
+theorem clampId_conj_mul_sub_re_nonneg (n m : ℕ) (hnm : n ≤ m) (t : ℝ) :
+    0 ≤ (((fun s => starRingEnd ℂ (clampId n s)) *
+      (clampId m - clampId n)) t).re := by
+  simp only [Pi.mul_apply, Pi.sub_apply, clampId, Complex.conj_ofReal,
+    ← Complex.ofReal_sub, ← Complex.ofReal_mul, Complex.ofReal_re]
+  have h := clamp_core_facts n m hnm t
+  nlinarith [h.1, h.2]
+
+/-! ### Leg 2: the clamped bounded integrals `clampIntegral` -/
+
+/-- **The level-`N` clamped integral** `∫ clampId N dE : H →L[ℂ] H`,
+built through the axiom-free continuous route
+(`integralBoundedContinuous`, Heine–Cantor convergence — NOT the
+measurable `integralBounded`, whose definition rides
+`weighted_stepFun_L2_convergence`). The bounded approximants of the
+clamp-based unbounded calculus. -/
+noncomputable def clampIntegral (E : ProjectionValuedMeasure H) (N : ℕ) :
+    H →L[ℂ] H :=
+  integralBoundedContinuous E (clampId N) (clampId_bdd N) (clampId_continuous N)
+
+/-! ### Leg 3: the Cauchy leg — monotone-inequality replacement for the
+truncation route's exact Pythagoras
+
+The measurable route's `inner_truncIntegrals_eq` is an EQUALITY
+(`⟪T_n x, T_m x⟫ = ‖T_n x‖²`) because `conj (truncFun n) · truncFun m =
+|truncFun n|²` exactly. For clamps that identity fails on `|t| > n`
+(`clamp_n · clamp_m ≠ clamp_n²` there) — but the INEQUALITY direction
+survives pointwise (`clampId_conj_mul_sub_re_nonneg`), and an inequality
+is all the Cauchy argument needs: `‖T_m x − T_n x‖² ≤ ‖T_m x‖² − ‖T_n x‖²`
+with the norm-squares monotone and bounded, hence Cauchy. -/
+
+/-- **The surviving Pythagoras inequality**: for `n ≤ m`,
+`‖T_n x‖² ≤ Re⟪T_n x, T_m x⟫` where `T_k := clampIntegral E k`.
+
+**Route** (all axiom-free): `integralBoundedContinuous_adjoint` moves
+`T_n` across the inner product; `_sub` and `_comp` fuse the result into
+a single integral of the difference symbol
+`conj (clampId n) · (clampId m − clampId n)`; the s730 positivity lemma
+`integralBoundedContinuous_re_inner_nonneg` applies through the pointwise
+sign fact `clampId_conj_mul_sub_re_nonneg`. -/
+theorem norm_sq_le_re_inner_clampIntegral (E : ProjectionValuedMeasure H)
+    {n m : ℕ} (hnm : n ≤ m) (x : H) :
+    ‖clampIntegral E n x‖ ^ 2 ≤
+      RCLike.re (@inner ℂ H _ (clampIntegral E n x) (clampIntegral E m x)) := by
+  simp only [clampIntegral]
+  -- The difference vector T_m x − T_n x is the integral of the difference
+  -- symbol clampId m − clampId n.
+  have hsub_pt : (integralBoundedContinuous E (clampId m) (clampId_bdd m)
+        (clampId_continuous m)) x
+      - (integralBoundedContinuous E (clampId n) (clampId_bdd n)
+        (clampId_continuous n)) x
+      = (integralBoundedContinuous E (clampId m - clampId n)
+          (sub_bdd (clampId_bdd m) (clampId_bdd n))
+          ((clampId_continuous m).sub (clampId_continuous n))) x := by
+    rw [integralBoundedContinuous_sub E (clampId m) (clampId n) (clampId_bdd m)
+      (clampId_bdd n) (clampId_continuous m) (clampId_continuous n)]
+    simp only [ContinuousLinearMap.sub_apply]
+  -- Adjoint identity at the difference vector: ⟪T_n x, w⟫ = ⟪x, (∫ conj gₙ dE) w⟫.
+  have hadj := integralBoundedContinuous_adjoint E (clampId n) (clampId_bdd n)
+    (clampId_continuous n) x
+    ((integralBoundedContinuous E (clampId m - clampId n)
+      (sub_bdd (clampId_bdd m) (clampId_bdd n))
+      ((clampId_continuous m).sub (clampId_continuous n))) x)
+  -- Composition: (∫ conj gₙ dE) ∘ (∫ (gₘ − gₙ) dE) = ∫ conj gₙ · (gₘ − gₙ) dE.
+  have hcomp_pt :
+      (integralBoundedContinuous E (fun t => starRingEnd ℂ (clampId n t))
+        (conj_bdd (clampId_bdd n)) (continuous_star.comp (clampId_continuous n)))
+        ((integralBoundedContinuous E (clampId m - clampId n)
+          (sub_bdd (clampId_bdd m) (clampId_bdd n))
+          ((clampId_continuous m).sub (clampId_continuous n))) x)
+      = (integralBoundedContinuous E
+          ((fun t => starRingEnd ℂ (clampId n t)) * (clampId m - clampId n))
+          (mul_bdd (conj_bdd (clampId_bdd n))
+            (sub_bdd (clampId_bdd m) (clampId_bdd n)))
+          ((continuous_star.comp (clampId_continuous n)).mul
+            ((clampId_continuous m).sub (clampId_continuous n)))) x :=
+    ContinuousLinearMap.ext_iff.mp
+      (integralBoundedContinuous_comp E (fun t => starRingEnd ℂ (clampId n t))
+        (clampId m - clampId n) (conj_bdd (clampId_bdd n))
+        (sub_bdd (clampId_bdd m) (clampId_bdd n))
+        (continuous_star.comp (clampId_continuous n))
+        ((clampId_continuous m).sub (clampId_continuous n))) x
+  -- s730 positivity on the difference symbol.
+  have hpos := integralBoundedContinuous_re_inner_nonneg E
+    ((fun t => starRingEnd ℂ (clampId n t)) * (clampId m - clampId n))
+    (mul_bdd (conj_bdd (clampId_bdd n)) (sub_bdd (clampId_bdd m) (clampId_bdd n)))
+    ((continuous_star.comp (clampId_continuous n)).mul
+      ((clampId_continuous m).sub (clampId_continuous n)))
+    (clampId_conj_mul_sub_re_nonneg n m hnm) x
+  -- Assemble: ⟪T_n x, T_m x⟫ − ⟪T_n x, T_n x⟫ = ⟪x, (∫ diff-symbol dE) x⟫.
+  have hkey : @inner ℂ H _
+        ((integralBoundedContinuous E (clampId n) (clampId_bdd n)
+          (clampId_continuous n)) x)
+        ((integralBoundedContinuous E (clampId m) (clampId_bdd m)
+          (clampId_continuous m)) x)
+      - @inner ℂ H _
+        ((integralBoundedContinuous E (clampId n) (clampId_bdd n)
+          (clampId_continuous n)) x)
+        ((integralBoundedContinuous E (clampId n) (clampId_bdd n)
+          (clampId_continuous n)) x)
+      = @inner ℂ H _ x ((integralBoundedContinuous E
+          ((fun t => starRingEnd ℂ (clampId n t)) * (clampId m - clampId n))
+          (mul_bdd (conj_bdd (clampId_bdd n))
+            (sub_bdd (clampId_bdd m) (clampId_bdd n)))
+          ((continuous_star.comp (clampId_continuous n)).mul
+            ((clampId_continuous m).sub (clampId_continuous n)))) x) := by
+    rw [← inner_sub_right, hsub_pt, hadj, hcomp_pt]
+  have hself : RCLike.re (@inner ℂ H _
+      ((integralBoundedContinuous E (clampId n) (clampId_bdd n)
+        (clampId_continuous n)) x)
+      ((integralBoundedContinuous E (clampId n) (clampId_bdd n)
+        (clampId_continuous n)) x))
+      = ‖(integralBoundedContinuous E (clampId n) (clampId_bdd n)
+        (clampId_continuous n)) x‖ ^ 2 :=
+    inner_self_eq_norm_sq (𝕜 := ℂ) _
+  have hre := congrArg RCLike.re hkey
+  rw [map_sub] at hre
+  linarith [hpos, hre, hself]
+
+/-- The clamped-integral norms are monotone in the level: from the
+surviving Pythagoras inequality + Cauchy–Schwarz,
+`‖T_n x‖² ≤ Re⟪T_n x, T_m x⟫ ≤ ‖T_n x‖ ‖T_m x‖`, and cancelling one
+factor (`‖T_n x‖ = 0` is trivial) gives `‖T_n x‖ ≤ ‖T_m x‖`. -/
+theorem norm_clampIntegral_mono (E : ProjectionValuedMeasure H)
+    {n m : ℕ} (hnm : n ≤ m) (x : H) :
+    ‖clampIntegral E n x‖ ≤ ‖clampIntegral E m x‖ := by
+  have h := norm_sq_le_re_inner_clampIntegral E hnm x
+  have hcs : RCLike.re (@inner ℂ H _ (clampIntegral E n x) (clampIntegral E m x))
+      ≤ ‖clampIntegral E n x‖ * ‖clampIntegral E m x‖ :=
+    re_inner_le_norm (𝕜 := ℂ) _ _
+  rcases eq_or_lt_of_le (norm_nonneg (clampIntegral E n x)) with h0 | h0
+  · rw [← h0]
+    exact norm_nonneg _
+  · have h2 : ‖clampIntegral E n x‖ * ‖clampIntegral E n x‖
+        ≤ ‖clampIntegral E n x‖ * ‖clampIntegral E m x‖ := by
+      calc ‖clampIntegral E n x‖ * ‖clampIntegral E n x‖
+          = ‖clampIntegral E n x‖ ^ 2 := (pow_two _).symm
+        _ ≤ RCLike.re (@inner ℂ H _ (clampIntegral E n x)
+              (clampIntegral E m x)) := h
+        _ ≤ ‖clampIntegral E n x‖ * ‖clampIntegral E m x‖ := hcs
+    exact le_of_mul_le_mul_left h2 h0
+
+/-- **The Cauchy leg** (the session's core): at any `x` where the clamped
+integrals stay norm-bounded, they form a Cauchy sequence.
+
+Mirrors the shape of the measurable route's `cauchySeq_truncIntegrals`
+with the exact-Pythagoras step replaced by its surviving inequality:
+`a_N := ‖T_N x‖²` is monotone (`norm_clampIntegral_mono`) and bounded
+(hypothesis), hence Cauchy in ℝ; and
+`‖T_m x − T_n x‖² = a_m − 2 Re⟪T_m x, T_n x⟫ + a_n ≤ a_m − a_n`
+(`norm_sub_sq` + `norm_sq_le_re_inner_clampIntegral`) transfers the ℝ-Cauchy
+estimate to `H`. Entirely axiom-free — this is the leg the measurable
+route can only prove through `weighted_stepFun_L2_convergence`. -/
+theorem cauchySeq_clampIntegrals (E : ProjectionValuedMeasure H) (x : H)
+    (hx : BddAbove (Set.range (fun N : ℕ => ‖clampIntegral E N x‖))) :
+    CauchySeq (fun N : ℕ => clampIntegral E N x) := by
+  set T := fun N : ℕ => clampIntegral E N x with hT
+  set a := fun N : ℕ => ‖T N‖ ^ 2 with ha
+  -- Step 1: a is monotone.
+  have ha_mono : Monotone a := fun n m hnm =>
+    pow_le_pow_left₀ (norm_nonneg _) (norm_clampIntegral_mono E hnm x) 2
+  -- Step 2: a is bounded above.
+  have ha_bdd : BddAbove (Set.range a) := by
+    obtain ⟨B, hB⟩ := hx
+    refine ⟨B ^ 2, ?_⟩
+    rintro r ⟨n, rfl⟩
+    exact pow_le_pow_left₀ (norm_nonneg _) (hB ⟨n, rfl⟩) 2
+  -- Step 3: the surviving Pythagoras estimate, inequality form.
+  have hdiff_le : ∀ n m : ℕ, n ≤ m → ‖T m - T n‖ ^ 2 ≤ a m - a n := by
+    intro n m hnm
+    have hexp := norm_sub_sq (𝕜 := ℂ) (x := T m) (y := T n)
+    have hre : ‖T n‖ ^ 2 ≤ RCLike.re (@inner ℂ H _ (T m) (T n)) := by
+      rw [inner_re_symm]
+      exact norm_sq_le_re_inner_clampIntegral E hnm x
+    simp only [ha]
+    linarith [hexp, hre]
+  -- Step 4: monotone + bounded → convergent → Cauchy in ℝ.
+  have hL := tendsto_atTop_ciSup ha_mono ha_bdd
+  have ha_cauchy : CauchySeq a := hL.cauchySeq
+  -- Step 5: transfer to H.
+  rw [Metric.cauchySeq_iff]
+  intro ε hε
+  rw [Metric.cauchySeq_iff] at ha_cauchy
+  obtain ⟨N, hN⟩ := ha_cauchy (ε ^ 2) (sq_pos_of_pos hε)
+  refine ⟨N, fun m hm n hn => ?_⟩
+  rw [dist_eq_norm]
+  rcases le_total n m with hnm | hmn
+  · have hd := hdiff_le n m hnm
+    have hab := hN m hm n hn
+    rw [Real.dist_eq] at hab
+    have hge : 0 ≤ a m - a n := by linarith [ha_mono hnm]
+    have hsq_lt : ‖T m - T n‖ ^ 2 < ε ^ 2 := by
+      rw [abs_of_nonneg hge] at hab
+      linarith
+    exact lt_of_pow_lt_pow_left₀ 2 hε.le hsq_lt
+  · rw [norm_sub_rev]
+    have hd := hdiff_le m n hmn
+    have hab := hN n hn m hm
+    rw [Real.dist_eq] at hab
+    have hge : 0 ≤ a n - a m := by linarith [ha_mono hmn]
+    have hsq_lt : ‖T n - T m‖ ^ 2 < ε ^ 2 := by
+      rw [abs_of_nonneg hge] at hab
+      linarith
+    exact lt_of_pow_lt_pow_left₀ 2 hε.le hsq_lt
+
+/-! ### Leg 4: the clamp domain and the replacement density leg
+
+The measurable route proves density of its domain through the indicator
+symbols `indicatorBdd f N` — discontinuous level-set indicators whose
+convergence to the identity is exactly the content of the σ-additivity
+Mathlib-debt axiom `integralBounded_indicatorBdd_tendsto_axiom`. The clamp
+route replaces the indicators with window PROJECTIONS `E([−N, N))`
+directly: `‖clampId n t‖ ≤ |t| ≤ N` on the window makes every clamp level
+uniformly bounded there (the s730 windowed bound, `Cw := N + 1`,
+independent of `n`), and `E([−N,N)) x → x` is `tendsto_proj_Ico_to_id` —
+σ-additivity proved in-house, not assumed. This replacement is what drops
+the SECOND axiom. -/
+
+/-- **The clamp domain**: vectors where the clamped integrals stay
+norm-bounded. Mirrors the measurable route's `integralDomain` submodule
+proofs verbatim (triangle inequality / zero / scalar homogeneity carry
+over with `clampIntegral` in place of the truncated `integralBounded`) —
+but is PUBLIC where `integralDomain` is private, so downstream files can
+reason about membership directly (`mem_clampDomain_iff`). -/
+noncomputable def clampDomain (E : ProjectionValuedMeasure H) : Submodule ℂ H where
+  carrier := {x : H | BddAbove (Set.range (fun N : ℕ => ‖clampIntegral E N x‖))}
+  add_mem' := by
+    intro x y hx hy
+    simp only [Set.mem_setOf_eq] at *
+    obtain ⟨Bx, hBx⟩ := hx
+    obtain ⟨By, hBy⟩ := hy
+    refine ⟨Bx + By, ?_⟩
+    rintro r ⟨n, rfl⟩
+    calc ‖clampIntegral E n (x + y)‖
+        = ‖clampIntegral E n x + clampIntegral E n y‖ := by rw [map_add]
+      _ ≤ ‖clampIntegral E n x‖ + ‖clampIntegral E n y‖ := norm_add_le _ _
+      _ ≤ Bx + By := add_le_add (hBx ⟨n, rfl⟩) (hBy ⟨n, rfl⟩)
+  zero_mem' := by
+    simp only [Set.mem_setOf_eq]
+    refine ⟨0, ?_⟩
+    rintro r ⟨n, rfl⟩
+    simp [map_zero]
+  smul_mem' := by
+    intro c x hx
+    simp only [Set.mem_setOf_eq] at *
+    obtain ⟨B, hB⟩ := hx
+    refine ⟨‖c‖ * B, ?_⟩
+    rintro r ⟨n, rfl⟩
+    simp only [map_smul, norm_smul]
+    exact mul_le_mul_of_nonneg_left (hB ⟨n, rfl⟩) (norm_nonneg c)
+
+/-- **The replacement density witness**: every window projection
+`E([−N, N)) x` lies in the clamp domain, with the UNIFORM bound
+`‖clampIntegral E n (E([−N,N)) x)‖ ≤ (N+1) · ‖E([−N,N)) x‖` for every
+clamp level `n` — the level never enters the estimate because
+`‖clampId n t‖ ≤ |t| ≤ N < N + 1` on the window
+(`norm_clampId_le_abs`), which is exactly the hypothesis shape of the
+s730 banked corollary `norm_integralBoundedContinuous_window_clamp_le`. -/
+theorem proj_window_mem_clampDomain (E : ProjectionValuedMeasure H)
+    (N : ℕ) (x : H) :
+    (E.proj (Ico (-(N : ℝ)) (N : ℝ))).toClm x ∈ clampDomain E := by
+  refine ⟨((N : ℝ) + 1) * ‖(E.proj (Ico (-(N : ℝ)) (N : ℝ))).toClm x‖, ?_⟩
+  rintro r ⟨n, rfl⟩
+  have hwin : ∀ t ∈ Ico (-(N : ℝ)) (N : ℝ), ‖clampId n t‖ ≤ (N : ℝ) + 1 := by
+    intro t ht
+    obtain ⟨h1, h2⟩ := mem_Ico.mp ht
+    have habs : |t| ≤ (N : ℝ) := abs_le.mpr ⟨h1, h2.le⟩
+    calc ‖clampId n t‖ ≤ |t| := norm_clampId_le_abs n t
+      _ ≤ (N : ℝ) := habs
+      _ ≤ (N : ℝ) + 1 := by linarith
+  exact norm_integralBoundedContinuous_window_clamp_le E (clampId n)
+    (clampId_bdd n) (clampId_continuous n) N hwin x
+
+/-- **Density of the clamp domain** — WITHOUT the indicator σ-additivity
+axiom: the window projections `E([−N,N)) x` lie in the domain
+(`proj_window_mem_clampDomain`) and converge to `x`
+(`tendsto_proj_Ico_to_id`, proved in-house from PVM σ-additivity). This
+is the leg where the measurable route pays
+`integralBounded_indicatorBdd_tendsto_axiom` and the clamp route pays
+nothing. -/
+theorem clampDomain_dense (E : ProjectionValuedMeasure H) :
+    Dense ((clampDomain E : Submodule ℂ H) : Set H) := by
+  rw [dense_iff_closure_eq]
+  ext x
+  simp only [Set.mem_univ, iff_true]
+  rw [Metric.mem_closure_iff]
+  intro ε hε
+  have htend := tendsto_proj_Ico_to_id E x
+  rw [Metric.tendsto_atTop] at htend
+  obtain ⟨N₀, hN₀⟩ := htend ε hε
+  exact ⟨(E.proj (Ico (-(N₀ : ℝ)) (N₀ : ℝ))).toClm x,
+    proj_window_mem_clampDomain E N₀ x,
+    by rw [dist_comm]; exact hN₀ N₀ le_rfl⟩
+
+/-! ### Leg 5: the unbounded operator and its public characterizations
+
+The `integralLinearMap` limit algebra survives verbatim (bank's
+break/survive table): `map_add'` / `map_smul'` are limit-uniqueness
+arguments over the Cauchy sequences, with `cauchySeq_clampIntegrals`
+supplying the convergence where the measurable route used
+`cauchySeq_truncIntegrals`. -/
+
+/-- The clamp calculus as a linear map on its domain: the value at `x`
+is the limit of the clamped integrals `clampIntegral E N x`. Mirrors
+`integralLinearMap` verbatim. -/
+noncomputable def clampLinearMap (E : ProjectionValuedMeasure H) :
+    (clampDomain E) →ₗ[ℂ] H where
+  toFun x := limUnder Filter.atTop (fun N : ℕ => clampIntegral E N (x : H))
+  map_add' x y := by
+    have hx_cauchy := cauchySeq_clampIntegrals E (x : H) x.property
+    have hy_cauchy := cauchySeq_clampIntegrals E (y : H) y.property
+    have hxy_cauchy := cauchySeq_clampIntegrals E (↑(x + y) : H) (x + y).property
+    obtain ⟨lx, hlx⟩ := cauchySeq_tendsto_of_complete hx_cauchy
+    obtain ⟨ly, hly⟩ := cauchySeq_tendsto_of_complete hy_cauchy
+    obtain ⟨lxy, hlxy⟩ := cauchySeq_tendsto_of_complete hxy_cauchy
+    have hlin : ∀ N : ℕ, clampIntegral E N (↑(x + y) : H)
+        = clampIntegral E N (x : H) + clampIntegral E N (y : H) := by
+      intro N
+      show clampIntegral E N ((x : H) + (y : H)) = _
+      rw [map_add]
+    have hconv_sum : Filter.Tendsto
+        (fun N : ℕ => clampIntegral E N (↑(x + y) : H))
+        Filter.atTop (nhds (lx + ly)) := by
+      simp_rw [hlin]
+      exact hlx.add hly
+    have hlxy_eq : lxy = lx + ly := tendsto_nhds_unique hlxy hconv_sum
+    rw [hlx.limUnder_eq, hly.limUnder_eq, hlxy.limUnder_eq, hlxy_eq]
+  map_smul' c x := by
+    have hx_cauchy := cauchySeq_clampIntegrals E (x : H) x.property
+    have hcx_cauchy := cauchySeq_clampIntegrals E (↑(c • x) : H) (c • x).property
+    obtain ⟨lx, hlx⟩ := cauchySeq_tendsto_of_complete hx_cauchy
+    obtain ⟨lcx, hlcx⟩ := cauchySeq_tendsto_of_complete hcx_cauchy
+    have hlin : ∀ N : ℕ, clampIntegral E N (↑(c • x) : H)
+        = c • clampIntegral E N (x : H) := by
+      intro N
+      show clampIntegral E N (c • (x : H)) = _
+      rw [map_smul]
+    have hconv_smul : Filter.Tendsto
+        (fun N : ℕ => clampIntegral E N (↑(c • x) : H))
+        Filter.atTop (nhds (c • lx)) := by
+      simp_rw [hlin]
+      exact hlx.const_smul c
+    have hlcx_eq : lcx = c • lx := tendsto_nhds_unique hlcx hconv_smul
+    rw [hlx.limUnder_eq, hlcx.limUnder_eq, hlcx_eq]
+    rfl
+
+/-- **The clamp-based unbounded functional calculus** for the identity
+symbol: `∫ t dE` on the dense domain where the clamped integrals stay
+bounded, with value the limit of `∫ clampId N dE`. The additive parallel
+to the measurable `integralUnbounded E idℂ` — same UnboundedOperator
+shape, but every ingredient (bounded approximants, Cauchy leg, dense
+domain) rides the axiom-free continuous route. Certified free of BOTH
+PVM Mathlib-debt axioms in `PVMIntegrationAxiomAudit.lean`. -/
+noncomputable def clampedIntegralUnbounded (E : ProjectionValuedMeasure H) :
+    UnboundedOperator H where
+  domain := clampDomain E
+  domain_dense := clampDomain_dense E
+  toFun := clampLinearMap E
+
+/-- **Public domain characterization** (s726 idiom): a vector lies in the
+domain of the clamp calculus iff the clamped integrals stay norm-bounded
+at it. Definitional. -/
+theorem mem_clampDomain_iff (E : ProjectionValuedMeasure H) (x : H) :
+    x ∈ (clampedIntegralUnbounded E).domain ↔
+      BddAbove (Set.range (fun N : ℕ => ‖clampIntegral E N x‖)) :=
+  Iff.rfl
+
+/-- **Public value characterization** (s726 idiom): on its domain, the
+clamp calculus takes the value of any exhibited limit of the clamped
+integrals. Wraps the `limUnder` definition via limit uniqueness. -/
+theorem clampedIntegralUnbounded_apply_eq_of_tendsto
+    (E : ProjectionValuedMeasure H) (x : H)
+    (hx : x ∈ (clampedIntegralUnbounded E).domain) {l : H}
+    (hl : Filter.Tendsto (fun N : ℕ => clampIntegral E N x)
+      Filter.atTop (nhds l)) :
+    (clampedIntegralUnbounded E).toFun ⟨x, hx⟩ = l :=
+  hl.limUnder_eq
+
+#check @clampId
+#check @clampId_continuous
+#check @norm_clampId_le
+#check @norm_clampId_le_abs
+#check @clampId_of_abs_le
+#check @clampId_conj_mul_re_nonneg
+#check @clampId_normSq_le_conj_mul_re
+#check @clampId_conj_mul_sub_re_nonneg
+#check @clampIntegral
+#check @norm_sq_le_re_inner_clampIntegral
+#check @norm_clampIntegral_mono
+#check @cauchySeq_clampIntegrals
+#check @clampDomain
+#check @proj_window_mem_clampDomain
+#check @clampDomain_dense
+#check @clampLinearMap
+#check @clampedIntegralUnbounded
+#check @mem_clampDomain_iff
+#check @clampedIntegralUnbounded_apply_eq_of_tendsto
+
+-- The zero vector is always in the clamp domain.
+example (E : ProjectionValuedMeasure H) : (0 : H) ∈ clampDomain E :=
+  (clampDomain E).zero_mem
+
+-- The domain characterization is definitional in both directions.
+example (E : ProjectionValuedMeasure H) (x : H)
+    (h : BddAbove (Set.range (fun N : ℕ => ‖clampIntegral E N x‖))) :
+    x ∈ (clampedIntegralUnbounded E).domain :=
+  (mem_clampDomain_iff E x).mpr h
+
+-- The operator's value at 0 is 0 (linear map), through the tendsto
+-- characterization: clampIntegral E N 0 = 0 for every N.
+example (E : ProjectionValuedMeasure H) :
+    (clampedIntegralUnbounded E).toFun
+      ⟨0, (clampedIntegralUnbounded E).domain.zero_mem⟩ = 0 :=
+  clampedIntegralUnbounded_apply_eq_of_tendsto E 0 _
+    (by simpa [map_zero] using
+      (tendsto_const_nhds :
+        Filter.Tendsto (fun _ : ℕ => (0 : H)) Filter.atTop (nhds 0)))
+
+-- The clamp is exactly the identity inside its window: `clampId 2 1 = 1`.
+example : clampId 2 (1 : ℝ) = (1 : ℂ) := by
+  have h := clampId_of_abs_le 2 (t := 1) (by norm_num)
+  simpa using h
+
+-- At level 0 the clamp is identically zero.
+example (t : ℝ) : clampId 0 t = 0 := by
+  have h := norm_clampId_le 0 t
+  simpa [norm_le_zero_iff] using h
+
+end ProjectionValuedMeasure
+
+end PhysProof
+
+-- ============================================================
+-- Sorry regression guards: the clamp calculus is entirely sorry-free.
+namespace PhysProof
+assert_no_sorry ProjectionValuedMeasure.clampId_continuous
+assert_no_sorry ProjectionValuedMeasure.norm_clampId_le
+assert_no_sorry ProjectionValuedMeasure.clampId_bdd
+assert_no_sorry ProjectionValuedMeasure.norm_clampId_le_abs
+assert_no_sorry ProjectionValuedMeasure.clampId_of_abs_le
+assert_no_sorry ProjectionValuedMeasure.clampId_conj_mul_re_nonneg
+assert_no_sorry ProjectionValuedMeasure.clampId_normSq_le_conj_mul_re
+assert_no_sorry ProjectionValuedMeasure.clampId_conj_mul_sub_re_nonneg
+assert_no_sorry ProjectionValuedMeasure.clampIntegral
+assert_no_sorry ProjectionValuedMeasure.norm_sq_le_re_inner_clampIntegral
+assert_no_sorry ProjectionValuedMeasure.norm_clampIntegral_mono
+assert_no_sorry ProjectionValuedMeasure.cauchySeq_clampIntegrals
+assert_no_sorry ProjectionValuedMeasure.clampDomain
+assert_no_sorry ProjectionValuedMeasure.proj_window_mem_clampDomain
+assert_no_sorry ProjectionValuedMeasure.clampDomain_dense
+assert_no_sorry ProjectionValuedMeasure.clampLinearMap
+assert_no_sorry ProjectionValuedMeasure.clampedIntegralUnbounded
+assert_no_sorry ProjectionValuedMeasure.mem_clampDomain_iff
+assert_no_sorry ProjectionValuedMeasure.clampedIntegralUnbounded_apply_eq_of_tendsto
+end PhysProof
+-- ============================================================
