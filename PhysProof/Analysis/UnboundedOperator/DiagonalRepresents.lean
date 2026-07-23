@@ -66,6 +66,7 @@ axiom). No axiom introduced, no sorry.
 -/
 import PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal
+import PhysProof.Analysis.UnboundedOperator.DiagonalMassGap
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import Mathlib.Util.AssertNoSorry
 
@@ -169,17 +170,29 @@ lemma tendsto_stepScalar_truncFun_idC (N : ℕ) (t : ℝ) :
 /-! ### The truncated integrals of the diagonal PVM, evaluated -/
 
 /-- **The truncated integral of the diagonal PVM IS the truncated diagonal
-operator**: `∫ (truncFun idℂ N) d(diagPVM) = diagOnBasis (truncFun idℂ N ∘ lam)`.
+operator, over ANY Hilbert basis**:
+`∫ (truncFun idℂ N) d(diagPVM b lam) = diagOnBasis b (truncFun idℂ N ∘ lam)`.
 The s726 pointwise tie applied to the truncation symbol; the two bound
 witnesses agree by proof irrelevance. -/
+lemma integralBounded_truncFun_idC_diagPVM' {ι : Type*} [Nonempty ι]
+    {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace ℂ H']
+    [CompleteSpace H'] (b : HilbertBasis ι ℂ H') (lam : ι → ℝ) (N : ℕ) :
+    integralBounded (diagPVM b lam) (truncFun idℂ N)
+        (truncFun_bdd idℂ N) (truncFun_measurable idℂ N idℂ_measurable)
+      = diagOnBasis b (fun i => truncFun idℂ N (lam i)) (N : ℝ)
+          (fun i => norm_truncFun_idC_le N (lam i)) :=
+  integralBounded_diagPVM_of_pointwise b lam (truncFun idℂ N)
+    (N : ℝ) (norm_truncFun_idC_le N) (truncFun_measurable idℂ N idℂ_measurable)
+    (fun i => tendsto_stepScalar_truncFun_idC N (lam i))
+
+/-- The standard-basis instance of the truncated-integral evaluation (the
+form the maximal-domain legs below consume). -/
 lemma integralBounded_truncFun_idC_diagPVM (lam : ℕ → ℝ) (N : ℕ) :
     integralBounded (diagPVM stdHilbertBasis lam) (truncFun idℂ N)
         (truncFun_bdd idℂ N) (truncFun_measurable idℂ N idℂ_measurable)
       = diagOnBasis stdHilbertBasis (fun k => truncFun idℂ N (lam k)) (N : ℝ)
           (fun k => norm_truncFun_idC_le N (lam k)) :=
-  integralBounded_diagPVM_of_pointwise stdHilbertBasis lam (truncFun idℂ N)
-    (N : ℝ) (norm_truncFun_idC_le N) (truncFun_measurable idℂ N idℂ_measurable)
-    (fun k => tendsto_stepScalar_truncFun_idC N (lam k))
+  integralBounded_truncFun_idC_diagPVM' stdHilbertBasis lam N
 
 /-! ### Parseval bookkeeping on `ℓ²(ℕ, ℂ)` -/
 
@@ -377,14 +390,137 @@ theorem diagPVM_represents_diagOpMax (lam : ℕ → ℝ)
         idℂ_measurable x hxE (tendsto_truncIntegrals_diagOpMax lam x hxT)
     rw [hval]
 
+/-! ### The bounded case: `diagGapOperator` is represented too (s727)
+
+For a BOUNDED symbol the story trivializes in the best way: once the
+truncation level clears the bound, the truncation does nothing, so the
+truncated-integral sequence is eventually constant. Both `Represents` legs
+follow without any Parseval bookkeeping. This closes the honesty note that
+`DiagonalMassGap.diagSpectralMeasure` has carried since s719 ("the in-house
+`SpectralMeasure` structure carries NO compatibility law tying `pvm` to
+`T`"): for the diagonal mass-gap witness, the compatibility is now a
+theorem. -/
+
+section Bounded
+
+variable {ι : Type*} [Nonempty ι] {H' : Type*} [NormedAddCommGroup H']
+  [InnerProductSpace ℂ H'] [CompleteSpace H']
+
+/-- `diagOnBasis` depends only on the symbol — not on the bound witness
+pair `(M, hM)`, and equal symbols give equal operators. Both sides multiply
+coordinate `i` by the (equal) symbols. -/
+lemma diagOnBasis_congr (b : HilbertBasis ι ℂ H') {c₁ c₂ : ι → ℂ}
+    (hc : c₁ = c₂) (M₁ M₂ : ℝ) (h₁ : ∀ i, ‖c₁ i‖ ≤ M₁)
+    (h₂ : ∀ i, ‖c₂ i‖ ≤ M₂) :
+    diagOnBasis b c₁ M₁ h₁ = diagOnBasis b c₂ M₂ h₂ := by
+  subst hc
+  ext x
+  apply b.repr.injective
+  apply lp.ext
+  funext i
+  rw [diagOnBasis_repr_apply, diagOnBasis_repr_apply]
+
+/-- Bound-witness irrelevance (the `c₁ = c₂` special case). -/
+lemma diagOnBasis_bound_irrel (b : HilbertBasis ι ℂ H') (c : ι → ℂ)
+    (M₁ M₂ : ℝ) (h₁ : ∀ i, ‖c i‖ ≤ M₁) (h₂ : ∀ i, ‖c i‖ ≤ M₂) :
+    diagOnBasis b c M₁ h₁ = diagOnBasis b c M₂ h₂ :=
+  diagOnBasis_congr b rfl M₁ M₂ h₁ h₂
+
+/-- Above the bound, truncation is the identity on the symbol: for
+`M ≤ N` and `‖(lam i : ℂ)‖ ≤ M`, the level-`N` truncated symbol at `lam i`
+is `lam i` itself. -/
+lemma truncFun_idC_comp_eq_of_le (lam : ι → ℝ) {M : ℝ}
+    (hM : ∀ i, ‖(lam i : ℂ)‖ ≤ M) {N : ℕ} (hMN : M ≤ (N : ℝ)) :
+    (fun i => truncFun idℂ N (lam i)) = fun i => ((lam i : ℝ) : ℂ) := by
+  funext i
+  have habs : |lam i| ≤ (N : ℝ) := by
+    have := hM i
+    rw [Complex.norm_real, Real.norm_eq_abs] at this
+    linarith
+  exact truncFun_idC_of_abs_le habs
+
+/-- **The bounded diagonal operator is represented by the diagonal PVM**:
+the s719 mass-gap witness's spectral measure satisfies `Represents` — the
+compatibility law `diagSpectralMeasure`'s honesty note named as missing.
+
+Both legs ride eventual constancy: for `N ≥ ⌈M⌉₊` the truncated integral
+IS `diagOnBasis b lam` (the truncation does nothing above the bound), so
+the truncated integrals are uniformly bounded by `M · ‖x‖` (domain = ⊤ on
+both sides) and converge as an eventually-constant sequence (value
+agreement). -/
+theorem diagGapOperator_represents (b : HilbertBasis ι ℂ H') (lam : ι → ℝ)
+    (M : ℝ) (hM : ∀ i, ‖(lam i : ℂ)‖ ≤ M)
+    (hsa : (diagGapOperator b lam M hM).IsSelfAdjoint) :
+    SpectralMeasure.Represents (diagGapOperator b lam M hM) hsa
+      ⟨diagPVM b lam⟩ := by
+  have hM0 : (0 : ℝ) ≤ M :=
+    le_trans (norm_nonneg _) (hM (Classical.arbitrary ι))
+  -- the truncated integral at any level, rewritten to the M-bounded diagonal
+  have htrunc : ∀ (N : ℕ) (x : H'),
+      (integralBounded (diagPVM b lam) (truncFun idℂ N) (truncFun_bdd idℂ N)
+        (truncFun_measurable idℂ N idℂ_measurable)) x
+        = diagOnBasis b (fun i => truncFun idℂ N (lam i)) M
+            (fun i => le_trans (norm_truncFun_idC_le_abs N (lam i))
+              (by have := hM i; rwa [Complex.norm_real, Real.norm_eq_abs] at this)) x := by
+    intro N x
+    rw [integralBounded_truncFun_idC_diagPVM' b lam N,
+      diagOnBasis_bound_irrel b _ (N : ℝ) M _ _]
+  -- eventual constancy: above ⌈M⌉₊ the truncated diagonal IS the diagonal
+  have hconst : ∀ N : ℕ, (⌈M⌉₊ : ℕ) ≤ N → ∀ x : H',
+      (integralBounded (diagPVM b lam) (truncFun idℂ N) (truncFun_bdd idℂ N)
+        (truncFun_measurable idℂ N idℂ_measurable)) x
+        = diagOnBasis b (fun i => ((lam i : ℝ) : ℂ)) M
+            (fun i => hM i) x := by
+    intro N hN x
+    have hMN : M ≤ (N : ℝ) :=
+      le_trans (Nat.le_ceil M) (by exact_mod_cast hN)
+    rw [htrunc N x,
+      diagOnBasis_congr b (truncFun_idC_comp_eq_of_le lam hM hMN) M M _ _]
+  constructor
+  · -- domain equality: both sides are everything
+    ext x
+    simp only [SetLike.mem_coe]
+    constructor
+    · intro _
+      rw [mem_integralUnbounded_domain_iff]
+      refine ⟨M * ‖x‖, ?_⟩
+      rintro r ⟨N, rfl⟩
+      dsimp only
+      rw [htrunc N x]
+      calc ‖diagOnBasis b (fun i => truncFun idℂ N (lam i)) M _ x‖
+          ≤ ‖diagOnBasis b (fun i => truncFun idℂ N (lam i)) M _‖ * ‖x‖ :=
+            ContinuousLinearMap.le_opNorm _ _
+        _ ≤ M * ‖x‖ :=
+            mul_le_mul_of_nonneg_right (diagOnBasis_norm_le b _ M _)
+              (norm_nonneg _)
+    · intro _
+      exact Submodule.mem_top
+  · -- value agreement, via the eventually-constant limit
+    intro x hxT hxE y
+    have hval : (integralUnbounded (diagPVM b lam) idℂ
+        idℂ_measurable).toFun ⟨x, hxE⟩
+          = diagOnBasis b (fun i => ((lam i : ℝ) : ℂ)) M (fun i => hM i) x := by
+      apply integralUnbounded_apply_eq_of_tendsto (diagPVM b lam) idℂ
+        idℂ_measurable x hxE
+      refine tendsto_const_nhds.congr' ?_
+      filter_upwards [Filter.eventually_ge_atTop ⌈M⌉₊] with N hN
+      exact (hconst N hN x).symm
+    rw [hval]
+    rfl
+
+end Bounded
+
 /-! ### Inline validation -/
 
 #check @stdHilbertBasis
 #check @tendsto_stepScalar_truncFun_idC
+#check @integralBounded_truncFun_idC_diagPVM'
 #check @integralBounded_truncFun_idC_diagPVM
 #check @diagOpMax_domain_eq_integralUnbounded_domain
 #check @tendsto_truncIntegrals_diagOpMax
 #check @diagPVM_represents_diagOpMax
+#check @diagOnBasis_congr
+#check @diagGapOperator_represents
 
 -- The Represents instance at a concrete symbol: the constant-zero spectrum.
 example (hsa : (diagOpMax (fun _ : ℕ => (0 : ℝ))).IsSelfAdjoint) :
@@ -404,5 +540,6 @@ assert_no_sorry UnboundedOperator.integralBounded_truncFun_idC_diagPVM
 assert_no_sorry UnboundedOperator.diagOpMax_domain_eq_integralUnbounded_domain
 assert_no_sorry UnboundedOperator.tendsto_truncIntegrals_diagOpMax
 assert_no_sorry UnboundedOperator.diagPVM_represents_diagOpMax
+assert_no_sorry UnboundedOperator.diagGapOperator_represents
 end PhysProof
 -- ============================================================

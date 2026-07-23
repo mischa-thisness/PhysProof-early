@@ -144,15 +144,19 @@ theorem diagGapOperator_isSelfAdjoint (b : HilbertBasis ι ℂ H) (lam : ι → 
 
 /-- The diagonal PVM packaged as the operator's `SpectralMeasure`.
 
-    **Honesty note.** The in-house `SpectralMeasure` structure carries no
-    compatibility law between `pvm` and `T` — a known, documented gap on
-    the spectral-theorem road (its eventual field is exactly the
-    `E(S) = 1_S(T)` tie). That `diagPVM b lam` is the RIGHT measure for
-    THIS operator is carried by kernel-checked theorems, not assertion:
+    **Honesty note (s719), CLOSED s727.** The in-house `SpectralMeasure`
+    structure carries no compatibility law between `pvm` and `T` — but for
+    THIS pair the compatibility is now a THEOREM:
+    `diagGapOperator_represents` (`DiagonalRepresents.lean`, s727) proves
+    `SpectralMeasure.Represents (diagGapOperator b lam M hM) hsa
+    ⟨diagPVM b lam⟩` — domain equality and value agreement against the
+    unbounded spectral integral, via the eventually-constant truncation
+    ladder. The earlier partial evidence remains as the working calculus:
     `diagPVM_singleton_repr` (s717 — `E({r})` is the `r`-eigenprojection)
     and `integralBoundedContinuous_diagPVM` (s718 — `∫f dE` recovers
-    `diagOnBasis (f∘lam)`, i.e. `f(T)`, for continuous `f`; `f = id` on
-    the bounded spectrum recovers `T` itself). -/
+    `diagOnBasis (f∘lam)` for continuous `f`). What stays open is the
+    structure-level law for ARBITRARY (T, pvm) pairs — the general
+    spectral theorem, multi-session. -/
 noncomputable def diagSpectralMeasure (b : HilbertBasis ι ℂ H) (lam : ι → ℝ)
     (M : ℝ) (hM : ∀ i, ‖(lam i : ℂ)‖ ≤ M) :
     SpectralMeasure (diagGapOperator b lam M hM)
