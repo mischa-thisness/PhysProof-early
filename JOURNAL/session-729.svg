@@ -1,0 +1,87 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, 'Cascadia Code', Menlo, monospace">
+<!-- LAYOUT
+  zones: title y<=48 | art 62..222 | metrics 238..276 | attribution 286..296 (gutters 50-60, 225-235, 278-285 clear)
+  (16, 20, 440, 12, "SESSION 729 — the clock comes off the scaffold: U(t) sheds the axiom")
+  (16, 34, 470, 8, "ST-A7 Stage 1 landed first-round: the whole unitary group rides the continuous calculus")
+  (16, 46, 105, 9, "U(t) = ∫ e^{iλt} dE(λ)")
+  (350, 46, 80, 9, "THE RE-POINTING")
+  (660, 46, 110, 9, "8 KERNEL CERTIFICATES")
+  (40, 84, 130, 8, "before: integralBounded")
+  (40, 98, 145, 8, "(measurable · axiom-riding)")
+  (40, 140, 160, 8, "after: integralBoundedContinuous")
+  (40, 154, 150, 8, "(expFun_continuous · axiom-free)")
+  (40, 190, 200, 8, "e^{iλt}: |value| = 1, continuous everywhere")
+  (40, 206, 190, 8, "the hard-cut machinery was never needed here")
+  (360, 78, 150, 8, "inner_preserving  adjoint→comp→one")
+  (360, 94, 140, 8, "surjective        comp + congr 1")
+  (360, 110, 145, 8, "map_add           comp + expFun_mul")
+  (360, 126, 130, 8, "map_zero          one + expFun_zero")
+  (360, 142, 160, 8, "strong_continuity  re-plumb only")
+  (360, 162, 150, 8, "ALL first build round — the")
+  (360, 176, 165, 8, "interface-kind price, paid exactly")
+  (360, 196, 170, 8, "bonus: spectralUnitaryGroup itself")
+  (360, 210, 120, 8, "certified axiom-free")
+  (670, 80, 145, 8, "assert_not_axiom × 8:")
+  (670, 96, 130, 8, "expFun_continuous · the def")
+  (670, 110, 140, 8, "inner_preserving · surjective")
+  (670, 124, 130, 8, "map_add · map_zero · group")
+  (670, 138, 110, 8, "strong_continuity")
+  (670, 158, 140, 8, "kernel collectAxioms checks —")
+  (670, 172, 130, 8, "fail-closed, s573 pattern")
+  (670, 192, 145, 8, "generator half: still inherits")
+  (670, 206, 150, 8, "via Represents — Stages 2-3's job")
+  (16, 250, 60, 9, "ITERATION 4:")
+  (110, 250, 440, 8, "bank → worktree builder → diff-and-cp → independent main re-build (8290 jobs clean)")
+  (16, 266, 420, 8, "s728 prediction HELD EXACTLY — gap-kind taxonomy 2-for-2 (interface-kind priced right)")
+  (16, 294, 430, 8, "next: Stage 0 (3 API lemmas + window extraction, mathematical-kind, dedicated session)")
+-->
+  <rect x="0" y="0" width="900" height="300" fill="#0b0e14"/>
+  <text x="16" y="20" fill="#e6edf3" font-size="12" font-weight="bold">SESSION 729 — the clock comes off the scaffold: U(t) sheds the axiom</text>
+  <text x="16" y="34" fill="#8b949e" font-size="8">ST-A7 Stage 1 landed first-round: the whole unitary group rides the continuous calculus</text>
+  <text x="16" y="46" fill="#4a9eff" font-size="9" font-weight="bold">U(t) = ∫ e^{iλt} dE(λ)</text>
+  <text x="350" y="46" fill="#50fa7b" font-size="9" font-weight="bold">THE RE-POINTING</text>
+  <text x="660" y="46" fill="#ffb86c" font-size="9" font-weight="bold">8 KERNEL CERTIFICATES</text>
+
+  <!-- LEFT: before/after + the unit circle wave -->
+  <rect x="30" y="70" width="290" height="40" rx="4" fill="#161b22" stroke="#6b7280" stroke-dasharray="4 3"/>
+  <text x="40" y="84" fill="#6b7280" font-size="8">before: integralBounded</text>
+  <text x="40" y="98" fill="#6b7280" font-size="8">(measurable · axiom-riding)</text>
+  <line x1="34" y1="106" x2="316" y2="74" stroke="#ff6b6b" stroke-width="1.4"/>
+  <rect x="30" y="126" width="290" height="40" rx="4" fill="#10161d" stroke="#50fa7b"/>
+  <text x="40" y="140" fill="#50fa7b" font-size="8">after: integralBoundedContinuous</text>
+  <text x="40" y="154" fill="#50fa7b" font-size="8">(expFun_continuous · axiom-free)</text>
+  <path d="M40 182 q 10 -10 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0" stroke="#4a9eff" stroke-width="1.4" fill="none"/>
+  <text x="40" y="198" fill="#8b949e" font-size="8">e^{iλt}: |value| = 1, continuous everywhere —</text>
+  <text x="40" y="212" fill="#8b949e" font-size="8">the hard-cut machinery was never needed here</text>
+
+  <!-- CENTER: the re-pointing table -->
+  <rect x="350" y="64" width="290" height="154" rx="4" fill="#10161d" stroke="#50fa7b"/>
+  <text x="360" y="78" fill="#e6edf3" font-size="8">inner_preserving   adjoint→comp→one</text>
+  <text x="360" y="94" fill="#e6edf3" font-size="8">surjective         comp + congr 1</text>
+  <text x="360" y="110" fill="#e6edf3" font-size="8">map_add            comp + expFun_mul</text>
+  <text x="360" y="126" fill="#e6edf3" font-size="8">map_zero           one + expFun_zero</text>
+  <text x="360" y="142" fill="#e6edf3" font-size="8">strong_continuity  re-plumb only</text>
+  <line x1="360" y1="150" x2="630" y2="150" stroke="#30363d" stroke-width="0.8"/>
+  <text x="360" y="164" fill="#50fa7b" font-size="8">ALL first build round — the</text>
+  <text x="360" y="178" fill="#50fa7b" font-size="8">interface-kind price, paid exactly</text>
+  <text x="360" y="196" fill="#4a9eff" font-size="8">bonus: spectralUnitaryGroup itself</text>
+  <text x="360" y="210" fill="#4a9eff" font-size="8">certified axiom-free</text>
+
+  <!-- RIGHT: the certificates -->
+  <rect x="660" y="64" width="224" height="154" rx="4" fill="#161b22" stroke="#ffb86c"/>
+  <text x="670" y="80" fill="#ffb86c" font-size="8" font-weight="bold">assert_not_axiom × 8:</text>
+  <text x="670" y="96" fill="#e6edf3" font-size="8">expFun_continuous · the def</text>
+  <text x="670" y="110" fill="#e6edf3" font-size="8">inner_preserving · surjective</text>
+  <text x="670" y="124" fill="#e6edf3" font-size="8">map_add · map_zero · group</text>
+  <text x="670" y="138" fill="#e6edf3" font-size="8">strong_continuity</text>
+  <text x="670" y="158" fill="#50fa7b" font-size="8">kernel collectAxioms checks —</text>
+  <text x="670" y="172" fill="#50fa7b" font-size="8">fail-closed, s573 pattern</text>
+  <text x="670" y="192" fill="#8b949e" font-size="8">generator half: still inherits</text>
+  <text x="670" y="206" fill="#8b949e" font-size="8">via Represents — Stages 2-3's job</text>
+
+  <!-- METRICS -->
+  <text x="16" y="250" fill="#e6edf3" font-size="9" font-weight="bold">ITERATION 4:</text>
+  <text x="110" y="250" fill="#e6edf3" font-size="8">bank → worktree builder → diff-and-cp → independent main re-build (8290 jobs clean)</text>
+  <text x="16" y="266" fill="#8b949e" font-size="8">s728 prediction HELD EXACTLY — gap-kind taxonomy 2-for-2 (interface-kind priced right)</text>
+  <text x="16" y="294" fill="#8b949e" font-size="8">next: Stage 0 (3 API lemmas + window extraction, mathematical-kind, dedicated session)</text>
+</svg>
