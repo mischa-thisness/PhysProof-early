@@ -3,87 +3,84 @@
   zones: title y<=48 | art 62..222 | metrics 238..276 | attribution 286..296 (gutters 50-60, 225-235, 278-285 clear)
   (16, 20, 450, 12, "SESSION 731 — the clamp calculus exists: 668 LOC, zero sorrys, 40 dual pins")
   (16, 34, 470, 8, "clampedIntegralUnbounded: an unbounded spectral integral naming nothing measurable")
-  (16, 46, 100, 9, "THE CAUCHY LADDER")
-  (350, 46, 115, 9, "WHERE AXIOM #2 FELL")
-  (665, 46, 80, 9, "THE PROGRAM")
-  (26, 82, 165, 8, "a_N = ‖clampIntegral N x‖² :")
-  (26, 96, 150, 8, "monotone (positivity, s730)")
-  (26, 110, 130, 8, "bounded (domain def)")
-  (26, 132, 175, 8, "‖T_m x − T_n x‖² ≤ a_m − a_n")
-  (26, 146, 180, 8, "the ramp's DEGRADED Pythagoras —")
-  (26, 160, 140, 8, "an inequality, and enough")
-  (26, 182, 175, 8, "⇒ CauchySeq ⇒ limUnder operator")
-  (26, 202, 175, 8, "one adjoint+comp+sub, fused onto")
-  (26, 214, 145, 8, "the single difference symbol")
-  (360, 80, 165, 8, "indicatorBdd density machinery")
-  (360, 94, 170, 8, "existed ONLY to manage the hard")
-  (360, 108, 100, 8, "cut's crumbs —")
-  (360, 128, 165, 8, "replaced by window projections:")
-  (360, 142, 160, 8, "E([-N,N))x → x (s717, sorry-free)")
-  (360, 156, 170, 8, "+ the s730 windowed bound, Cw=N+1")
-  (360, 170, 120, 8, "uniform in the index")
-  (360, 192, 175, 8, "integralBounded_indicatorBdd_…")
-  (360, 206, 120, 8, "not in the closure")
-  (675, 80, 130, 8, "Stage 1 ✓ U(t) free")
-  (675, 96, 130, 8, "Stage 0 ✓ three tools")
-  (675, 112, 135, 8, "Stage 2 ✓ clamp calculus")
-  (675, 128, 135, 8, "Stage 3 → RepresentsC + BK")
-  (675, 150, 130, 8, "42 kernel assertions:")
-  (675, 164, 140, 8, "40 dual pins + 2 positive")
-  (675, 178, 130, 8, "controls (anti-rot, for")
-  (675, 192, 125, 8, "the PRIVATE axiom #2)")
-  (675, 210, 130, 8, "endgame: Nelson + kernel")
+  (16, 46, 210, 9, "THE BOUNDED STAIRCASE (Cauchy without Pythagoras)")
+  (30, 78, 200, 8, "a_N = ‖clampIntegral N x‖² — monotone (s730")
+  (30, 90, 195, 8, "positivity), bounded (domain def), so the")
+  (30, 102, 175, 8, "staircase converges: CauchySeq via")
+  (30, 114, 180, 8, "‖T_m x − T_n x‖² ≤ a_m − a_n  (the ramp's")
+  (30, 126, 170, 8, "degraded Pythagoras — enough)")
+  (306, 148, 115, 8, "sup = domain bound")
+  (250, 196, 60, 8, "a_m − a_n")
+  (30, 218, 230, 8, "one adjoint+comp+sub fused on the difference symbol")
+  (490, 46, 115, 9, "WHERE AXIOM #2 FELL")
+  (490, 78, 170, 8, "the indicatorBdd density machinery")
+  (490, 92, 160, 8, "existed only to manage the hard")
+  (490, 106, 60, 8, "cut's crumbs")
+  (490, 126, 160, 8, "now: window projections E([-N,N))x→x")
+  (490, 140, 155, 8, "+ the s730 bound, Cw=N+1 uniform")
+  (490, 162, 175, 8, "integralBounded_indicatorBdd_tendsto")
+  (490, 176, 105, 8, "→ not in the closure")
+  (490, 200, 170, 8, "5th archaeology win: linearity was")
+  (490, 214, 100, 8, "already paid (s660)")
+  (735, 46, 80, 9, "THE PROGRAM")
+  (755, 84, 105, 8, "Stage 1 ✓ U(t) free")
+  (755, 116, 110, 8, "Stage 0 ✓ three tools")
+  (755, 148, 120, 8, "Stage 2 ✓ clamp (today)")
+  (755, 180, 125, 8, "Stage 3 → RepresentsC+BK")
+  (755, 210, 125, 8, "endgame: Nelson + kernel")
   (16, 250, 60, 9, "ITERATION 6:")
-  (110, 250, 440, 8, "worktree 6 commits, full build 8641 green · seam: 0 sorrys, audit re-built on main")
-  (16, 266, 400, 8, "linearity-in-symbol was already paid (s660) — 5th walls-are-archaeology today")
+  (110, 250, 440, 8, "worktree 6 commits, full build 8641 green · seam: 0 sorrys · 42 kernel assertions")
+  (16, 266, 420, 8, "axiom #2 is PRIVATE — new assert_not_axiom_matching + 2 positive anti-rot controls")
   (16, 294, 430, 8, "strong branch AGAIN (gap-kinds 4-for-4) · Stage 3 predicted whole, one session")
 -->
   <rect x="0" y="0" width="900" height="300" fill="#0b0e14"/>
   <text x="16" y="20" fill="#e6edf3" font-size="12" font-weight="bold">SESSION 731 — the clamp calculus exists: 668 LOC, zero sorrys, 40 dual pins</text>
   <text x="16" y="34" fill="#8b949e" font-size="8">clampedIntegralUnbounded: an unbounded spectral integral naming nothing measurable</text>
-  <text x="16" y="46" fill="#50fa7b" font-size="9" font-weight="bold">THE CAUCHY LADDER</text>
-  <text x="350" y="46" fill="#ffb86c" font-size="9" font-weight="bold">WHERE AXIOM #2 FELL</text>
-  <text x="665" y="46" fill="#4a9eff" font-size="9" font-weight="bold">THE PROGRAM</text>
 
-  <!-- LEFT: the Cauchy ladder -->
-  <rect x="16" y="64" width="320" height="158" rx="4" fill="#10161d" stroke="#50fa7b"/>
-  <text x="26" y="82" fill="#e6edf3" font-size="8">a_N = ‖clampIntegral N x‖² :</text>
-  <text x="26" y="96" fill="#e6edf3" font-size="8">monotone (positivity, s730)</text>
-  <text x="26" y="110" fill="#e6edf3" font-size="8">bounded (domain def)</text>
-  <text x="26" y="132" fill="#50fa7b" font-size="8">‖T_m x − T_n x‖² ≤ a_m − a_n</text>
-  <text x="26" y="146" fill="#50fa7b" font-size="8">the ramp's DEGRADED Pythagoras —</text>
-  <text x="26" y="160" fill="#50fa7b" font-size="8">an inequality, and enough</text>
-  <text x="26" y="182" fill="#e6edf3" font-size="8">⇒ CauchySeq ⇒ limUnder operator</text>
-  <text x="26" y="202" fill="#8b949e" font-size="8">one adjoint+comp+sub, fused onto</text>
-  <text x="26" y="214" fill="#8b949e" font-size="8">the single difference symbol</text>
+  <!-- LEFT: the bounded staircase -->
+  <text x="16" y="46" fill="#50fa7b" font-size="9" font-weight="bold">THE BOUNDED STAIRCASE (Cauchy without Pythagoras)</text>
+  <text x="30" y="78" fill="#e6edf3" font-size="8">a_N = ‖clampIntegral N x‖² — monotone (s730</text>
+  <text x="30" y="90" fill="#e6edf3" font-size="8">positivity), bounded (domain def), so the</text>
+  <text x="30" y="102" fill="#e6edf3" font-size="8">staircase converges: CauchySeq via</text>
+  <text x="30" y="114" fill="#50fa7b" font-size="8">‖T_m x − T_n x‖² ≤ a_m − a_n  (the ramp's</text>
+  <text x="30" y="126" fill="#50fa7b" font-size="8">degraded Pythagoras — enough)</text>
+  <line x1="30" y1="145" x2="300" y2="145" stroke="#ffb86c" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="306" y="148" fill="#ffb86c" font-size="8">sup = domain bound</text>
+  <path d="M30 208 h34 v-18 h34 v-13 h34 v-9 h34 v-6 h34 v-4 h34 v-3 h34 v-2 h30" stroke="#50fa7b" stroke-width="2" fill="none"/>
+  <line x1="234" y1="163" x2="234" y2="151" stroke="#4a9eff" stroke-width="1.4"/>
+  <text x="250" y="196" fill="#4a9eff" font-size="8">a_m − a_n</text>
+  <line x1="244" y1="193" x2="236" y2="160" stroke="#4a9eff" stroke-width="0.8"/>
+  <text x="30" y="218" fill="#8b949e" font-size="8">one adjoint+comp+sub fused on the difference symbol</text>
 
-  <!-- CENTER: where axiom 2 fell -->
-  <rect x="350" y="64" width="300" height="158" rx="4" fill="#161b22" stroke="#ffb86c"/>
-  <text x="360" y="80" fill="#e6edf3" font-size="8">indicatorBdd density machinery</text>
-  <text x="360" y="94" fill="#e6edf3" font-size="8">existed ONLY to manage the hard</text>
-  <text x="360" y="108" fill="#e6edf3" font-size="8">cut's crumbs —</text>
-  <text x="360" y="128" fill="#50fa7b" font-size="8">replaced by window projections:</text>
-  <text x="360" y="142" fill="#50fa7b" font-size="8">E([-N,N))x → x (s717, sorry-free)</text>
-  <text x="360" y="156" fill="#50fa7b" font-size="8">+ the s730 windowed bound, Cw=N+1</text>
-  <text x="360" y="170" fill="#50fa7b" font-size="8">uniform in the index</text>
-  <text x="360" y="192" fill="#ff6b6b" font-size="8" text-decoration="line-through">integralBounded_indicatorBdd_…</text>
-  <text x="360" y="206" fill="#ffb86c" font-size="8">not in the closure</text>
+  <!-- CENTER: axiom #2, no box -->
+  <text x="490" y="46" fill="#ffb86c" font-size="9" font-weight="bold">WHERE AXIOM #2 FELL</text>
+  <text x="490" y="78" fill="#e6edf3" font-size="8">the indicatorBdd density machinery</text>
+  <text x="490" y="92" fill="#e6edf3" font-size="8">existed only to manage the hard</text>
+  <text x="490" y="106" fill="#e6edf3" font-size="8">cut's crumbs</text>
+  <text x="490" y="126" fill="#50fa7b" font-size="8">now: window projections E([-N,N))x→x</text>
+  <text x="490" y="140" fill="#50fa7b" font-size="8">+ the s730 bound, Cw=N+1 uniform</text>
+  <text x="490" y="162" fill="#ff6b6b" font-size="8" text-decoration="line-through">integralBounded_indicatorBdd_tendsto</text>
+  <text x="490" y="176" fill="#ffb86c" font-size="8">→ not in the closure</text>
+  <text x="490" y="200" fill="#8b949e" font-size="8">5th archaeology win: linearity was</text>
+  <text x="490" y="214" fill="#8b949e" font-size="8">already paid (s660)</text>
 
-  <!-- RIGHT: program state -->
-  <rect x="665" y="64" width="219" height="158" rx="4" fill="#10161d" stroke="#4a9eff"/>
-  <text x="675" y="80" fill="#50fa7b" font-size="8">Stage 1 ✓ U(t) free</text>
-  <text x="675" y="96" fill="#50fa7b" font-size="8">Stage 0 ✓ three tools</text>
-  <text x="675" y="112" fill="#50fa7b" font-size="8">Stage 2 ✓ clamp calculus</text>
-  <text x="675" y="128" fill="#e6edf3" font-size="8">Stage 3 → RepresentsC + BK</text>
-  <text x="675" y="150" fill="#ffb86c" font-size="8">42 kernel assertions:</text>
-  <text x="675" y="164" fill="#ffb86c" font-size="8">40 dual pins + 2 positive</text>
-  <text x="675" y="178" fill="#ffb86c" font-size="8">controls (anti-rot, for</text>
-  <text x="675" y="192" fill="#ffb86c" font-size="8">the PRIVATE axiom #2)</text>
-  <text x="675" y="210" fill="#4a9eff" font-size="8">endgame: Nelson + kernel</text>
+  <!-- RIGHT: the program as a vertical rail -->
+  <text x="735" y="46" fill="#4a9eff" font-size="9" font-weight="bold">THE PROGRAM</text>
+  <line x1="742" y1="70" x2="742" y2="214" stroke="#30363d" stroke-width="2"/>
+  <circle cx="742" cy="81" r="5" fill="#50fa7b"/>
+  <text x="755" y="84" fill="#50fa7b" font-size="8">Stage 1 ✓ U(t) free</text>
+  <circle cx="742" cy="113" r="5" fill="#50fa7b"/>
+  <text x="755" y="116" fill="#50fa7b" font-size="8">Stage 0 ✓ three tools</text>
+  <circle cx="742" cy="145" r="5" fill="#50fa7b"/>
+  <text x="755" y="148" fill="#50fa7b" font-size="8">Stage 2 ✓ clamp (today)</text>
+  <circle cx="742" cy="177" r="5" fill="none" stroke="#e6edf3" stroke-width="1.6"/>
+  <text x="755" y="180" fill="#e6edf3" font-size="8">Stage 3 → RepresentsC+BK</text>
+  <circle cx="742" cy="207" r="5" fill="none" stroke="#4a9eff" stroke-width="1.6" stroke-dasharray="2 2"/>
+  <text x="755" y="210" fill="#4a9eff" font-size="8">endgame: Nelson + kernel</text>
 
   <!-- METRICS -->
   <text x="16" y="250" fill="#e6edf3" font-size="9" font-weight="bold">ITERATION 6:</text>
-  <text x="110" y="250" fill="#e6edf3" font-size="8">worktree 6 commits, full build 8641 green · seam: 0 sorrys, audit re-built on main</text>
-  <text x="16" y="266" fill="#8b949e" font-size="8">linearity-in-symbol was already paid (s660) — 5th walls-are-archaeology today</text>
+  <text x="110" y="250" fill="#e6edf3" font-size="8">worktree 6 commits, full build 8641 green · seam: 0 sorrys · 42 kernel assertions</text>
+  <text x="16" y="266" fill="#8b949e" font-size="8">axiom #2 is PRIVATE — new assert_not_axiom_matching + 2 positive anti-rot controls</text>
   <text x="16" y="294" fill="#8b949e" font-size="8">strong branch AGAIN (gap-kinds 4-for-4) · Stage 3 predicted whole, one session</text>
 </svg>
