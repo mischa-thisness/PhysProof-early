@@ -318,12 +318,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-23T13:41:13-06:00 -->
+<!-- Last updated: 2026-07-23T14:20:11-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 7
@@ -349,16 +349,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       732 sessions
+       733 sessions
 
 ### Next Priority
-1. **prop-2026-07-23-002** awaits Mischa (witness-shape decision).
-2. **The spectral general case** — now the program's natural successor:
-   the tie law beyond the diagonal, against the clamp calculus.
-3. **Meta-review's drift proposal** (prop-2026-07-23-001) + the three
-   older proposals still open.
-4. **Prediction:** no new prediction tonight beyond the standing ones —
-   the next iteration should open with the briefing's fresh ranking and
-   the two open proposal decisions surfaced, not with a pre-committed
-   target; five strong-branch landings in a row is exactly when
+1. **Stage 0** (BorelPVM + D5 port + bank-time certificates +
+   the §0 docstring recordings) — interface-kind, 0.5–1 session.
+2. **prop decisions** for Mischa: -002 (BK field), -001 (drift), plus
+   the aging three; prop-2026-07-05-002 is ~12 days from auto-expiry.
+3. **A detector question for the honesty battery**: an
+   all-sets-quantification lint over `axiom`/`structure` declarations
+   (the two-catches-one-family evidence).
+4. **Prediction (calibration hook):** Stage 0 lands in ≤ 1 session at
+   the (ii) price (300–450 LOC) — interface-kind, drawer-backed. The
 - …(truncated — see latest journal)
