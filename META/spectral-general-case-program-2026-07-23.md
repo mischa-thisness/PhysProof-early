@@ -1,0 +1,325 @@
+# Spectral general-case program — banked s733 (2026-07-23)
+
+Recon: one orchestrator + four read-only sweeps (journals s725-s732, diagonal
+stack, PVMBridge/Mathlib archaeology, consumer graph). Follows the s726 rot
+rule: **every claim below is a floor, not a target — re-verify file:line
+anchors by declaration name at land time.** This bank applies the ST-A7
+template upgrades mandated by s729-s732: per-stage gap KIND, axiom VISIBILITY
+for every axiom named, explicit certificate-file import edits, land-time
+re-verification instructions, certificates-at-bank-time, and the
+PRE-REGISTERED PRICING TEST (s731/s732 deferred question — answered by this
+program's actuals).
+
+## 0. The finding that reshapes the target (BLOCKING, read first)
+
+**The axiom cannot be discharged as stated; it must be superseded.**
+`ProjectionValuedMeasure` (SpectralMeasure.lean:193) demands `proj : Set ℝ →
+OrthogonalProjection H` with `proj_inter` and `proj_iUnion_disjoint`
+quantified over **arbitrary sets, no measurability hypothesis**.
+Metatheoretic consequence (textbook-level, NOT formalized —
+Banach–Kuratowski 1929; Ulam 1930): take T = multiplication by t on L²[0,1]
+(constructible in-house: `unbdMulUO id`, bounded, self-adjoint). Any
+all-sets PVM E representing T has Borel restriction = the standard spectral
+measure (bounded moment uniqueness — the argument PVMBridge's own :395-404
+"witness uniqueness" remark sketches). `proj_inter` over arbitrary sets
+forces every E(V) into the commutant of L^∞[0,1] (maximal abelian), so
+E(V) = M_{1_{W(V)}}; `proj_iUnion_disjoint` over arbitrary disjoint families
+makes S ↦ Leb(W(S)) a σ-additive total-mass-1 extension of Lebesgue measure
+to ALL subsets of [0,1] vanishing on singletons. **Under CH no such measure
+exists; in ZFC its existence has real-valued-measurable-cardinal strength.**
+Hence:
+- `spectralPVM_exists_axiom` (PVMBridge.lean:422, PRIVATE) — existence half
+  not provable in ZFC; false under CH at continuous-spectrum instances.
+- `spectral_theorem_axiom` (SpectralTheorem.lean:2629, PRIVATE) — same
+  disease in its existence half (∃!), inherited.
+- The diagonal program never hit this: atomic PVMs extend to all sets
+  canonically (sum over atoms) — which is exactly why `diagPVM` exists.
+- Precedent that this family rots: the pre-s647 `spectralPVM_exists_axiom`
+  form was *inconsistent* (asserted T = I; caught by the s646 source audit).
+- `proj_inner_diag_of_measurable_agreement` (SpectralTheorem.lean:1654,
+  PRIVATE) already papers this same crack ("Borel regularity") and its own
+  docstring names the fix: "restrict the PVM proj field to MeasurableSet
+  arguments" — the "architectural alternative (deferred)" is no longer
+  deferrable for the general case.
+
+**Program consequence.** Stage 0 introduces `BorelPVM` (proj on measurable
+sets only) as an ADDITIVE parallel structure. The old all-sets structure and
+its diagonal instances stay untouched (additive-only mandate). The general
+tie law, its calculus, and the front theorem are stated over `BorelPVM`.
+`spectral_theorem_axiom` ends the program deprecated-with-zero-consumers
+(deletion = level-2 proposal for Mischa), not "proved".
+
+**Recommend at land time**: record the independence finding in both axiom
+docstrings and the honest-count notes regardless of program progress — it
+upgrades "unformalized textbook mathematics" to "not the textbook statement".
+
+## 1. What "the general case" means here (staged, weakest-useful → full)
+
+(a) **Multiplication-operator normal form via cyclic vectors** — NO
+    infrastructure (`CyclicVector|IsCyclic|cyclicDecomp` = 0 hits repo-wide;
+    no direct integrals). The trunk does not need it: the CFC→RMK→PVM road
+    is cyclic-free and separability-free. The normal form is DEMOTED to an
+    optional corollary; its target side is already built and sorry-free
+    (`unbdMulUO`, `unbdMulUO_isSelfAdjoint`, `unbdMulUO_spectrum` =
+    essRange, UnboundedMultiplicationSpectrum.lean:282; transport via
+    `UnitaryConjugation.conjugate` + `conjugate_isSelfAdjoint` +
+    `conjugate_spectrum`, all proved).
+(b) **Direct-sum-of-cyclic decomposition** — absent and NOT on the trunk.
+    Out of program.
+(c) **Bounded case first via PVMBridge** — the actual root. PROVED,
+    sorry-free, pinned: the entire bounded-transform pipeline (resolvent
+    layer, gram S=(I+T²)⁻¹, `gramSqrt` via CFC.sqrt, commutation,
+    `gramSqrt_maps_to_domain` (closed-graph), `boundedTransformClm` ‖B‖≤1,
+    `boundedTransformClm_isSelfAdjoint`, `boundedTransform`;
+    assert_no_sorry PVMBridge.lean:1875-1934). AXIOM-BACKED: `spectralPVM`
+    = Exists.choose of `spectralPVM_exists_axiom` (PRIVATE, :422) and
+    `bounded_spectral_theorem` (:468) = choose_spec. The axiom's statement
+    form (dyadic `stepApprox` Riemann sums → Tx, corrected s647) is
+    statement-clean of both PVM-integration axioms — the replacement
+    theorem inherits that clean shape.
+(d) **Full unbounded via bounded transform** — transform lemma suite is
+    REAL (~300 LOC private drawer, SpectralTheorem.lean:338-655); the
+    pushforward is REAL set algebra (35 LOC) but has a DIRECTION BUG:
+    `pushforwardPVM` (:254) uses `invBoundedTransformFun ⁻¹' S` where the
+    correct map is `fwdBoundedTransformFun ⁻¹' S` (E_T(S) = E_B(φ⁻¹S));
+    this is the actual root of the s095/s148 "mass concentrates in (-1,1) /
+    integer-grid collapse" false-statement history documented at :297-328
+    and :657-705. Stage 2 rebuilds the pushforward in the correct
+    direction over BorelPVM; the s148 scalar-measure reformulation
+    ("Option C", confirmed s147, in-file :707-735) is the statement shape.
+
+**Naming (parallel-def discipline, never redefine):** `BorelPVM`,
+`RepresentsB` (scalar-grade general tie), `RepresentsCB` (clamp/operator-
+grade over BorelPVM), `spectral_theoremB` (front ∃!). Old symbols keep
+their axioms and their consumers.
+
+## 2. Axiom visibility table (every axiom this program touches or names)
+
+| Axiom | File:line | Visibility | Program disposition |
+|---|---|---|---|
+| `spectral_theorem_axiom` | Analysis/UnboundedOperator/SpectralTheorem.lean:2629 | **PRIVATE** | superseded by `spectral_theoremB` (Stage 5); deletion = proposal |
+| `spectralPVM_exists_axiom` | Analysis/SpectralTheory/PVMBridge.lean:422 | **PRIVATE** | superseded by Stage 1 construction |
+| `constructSpectralPVM_domain_scalarMeasure_axiom` | SpectralTheorem.lean:764 | **PRIVATE** | content re-proved as Stage-2 energy identity (statement migrates to BorelPVM) |
+| `proj_inner_diag_of_measurable_agreement` | SpectralTheorem.lean:1654 | **PRIVATE** | made unnecessary at BorelPVM grade |
+| `scalarMeasure_agree_Ico_of_represents` | SpectralTheorem.lean:1695 | **PRIVATE** | Stage-4 target (route (ii) avoids Stieltjes inversion; route (i) builds it) |
+| `tendsto_product_tfc_axiom` | SpectralTheorem.lean:2869 | **PRIVATE** | NON-GOAL (path (a) territory) |
+| `weighted_stepFun_L2_convergence` | PVMIntegration.lean:1898 | **PUBLIC** | NON-GOAL (orthogonal; all new statements dodge it) |
+| `integralBounded_indicatorBdd_tendsto_axiom` | PVMIntegration.lean:4371 | **PRIVATE** | NON-GOAL (ditto; pin via `assert_not_axiom_matching`) |
+| `stones_theorem_bijection_nontrivial_axiom` | StonesTheorem.lean:2234 | **PUBLIC** | STRETCH only (§7); not promised |
+| `nelson_analytic_vector_ess_self_adjoint_axiom` | AnalyticVector.lean:239 | **PUBLIC** | untouched (orthogonal) |
+| `freeScalarField_spectralMeasureH_axiom` | Physics/QFT/FreeField/ScalarField.lean:842 | **PRIVATE** | lightened only — field type is all-sets `SpectralMeasure`; migration = design decision |
+
+Private axioms are invisible to `assert_not_axiom`; every pin on them MUST
+use `assert_not_axiom_matching` / `assert_uses_axiom_matching`
+(Util/AssertNotAxiom.lean, built s731) with positive controls.
+
+## 3. Archaeology inventory (drawers; liberation before invention)
+
+D1. **Bounded-transform suite** — SpectralTheorem.lean:338-655, ~300 LOC,
+    all PRIVATE, axiom-free real analysis (`fwdBoundedTransformFun`,
+    `fwd_inv_compose_eq_id`, `inv_fwd_compose_eq_id`, the
+    `invBoundedTransformFun_*` family, `idℂ_comp_invBT_bdd`). Stage 2
+    liberates; pinnable only after.
+D2. **pushforwardPVM / constructSpectralPVM** — SpectralTheorem.lean:254-287,
+    private, ~35 LOC pure preimage set-algebra; adapt to BorelPVM with the
+    direction FIXED (φ⁻¹ not ψ⁻¹) + measurability side conditions
+    (ψ : ℝ ≃ₜ Ioo(-1,1) strictMono continuous ⇒ MeasurableEmbedding).
+D3. **bochnerStepFun/riemannVal uniqueness drawer** — SpectralTheorem.lean:
+    1886-2374, ~490 LOC, PRIVATE (riemannVal/riemannIco families,
+    stepApprox_interval_eq, inner_diag_proj_eq_norm_sq,
+    bochnerStepFun family, integral_bochnerStepFun_eq_sum/_tendsto,
+    integralBounded_inner_diag_eq_integral,
+    scalarMeasure_eq_of_bounded_integrals_agree). The bochnerStepFun core
+    (~400 LOC) is PVM-FREE pure measure theory — reusable verbatim; only
+    two splices need BorelPVM twins.
+D4. **`ib_resolvent_left_inverse`** — SpectralTheorem.lean:1398-1577, ~180
+    LOC, PRIVATE. `resolventFun_continuous` (:947) makes the Stage-4 twin
+    an s729-style re-plumb, not new math. Also
+    `resolvent_integralBounded_agree` (:1578, proved) as the shape.
+D5. **Scalar/polarization layer** — SpectralMeasure.lean:880-1612, ~730 LOC,
+    PUBLIC, sorry-free, axiom-free: `scalarPVMMeasure : Measure ℝ`
+    (Measure.ofMeasurable — already measurable-only!), `_eq_re_inner`,
+    `_polarization`, `offDiagComplexMeasure`, `offDiagIntegral` + lemmas,
+    `scalarPVMMeasure_integrable_of_bounded`, IsFiniteMeasure instance.
+    This is exactly what the s239 axiom docstring said was missing — IT
+    NOW EXISTS. Port to BorelPVM is mechanical.
+D6. **PVMMeasureIntegration.lean** — 281 LOC public sorry-free lintegral
+    bridges (`lintegral_stepFun_eq_sum_scalarPVM`, `dyadicLeft`,
+    `stepFunTrunc`). Stage-2 domain-characterization raw material.
+D7. **PVMBridge proved pipeline** — ~1,100 LOC public sorry-free (§1c).
+    Stage 1/2 foundation; pin at bank time.
+D8. **Clamp calculus + diagonal worked model** — ClampedIntegral.lean (742,
+    0 axioms 0 sorrys, dual-pinned): `RepresentsC` (:703) is the
+    binder-for-binder template for `RepresentsCB`;
+    `diagPVM_representsC_diagOpMax` the worked model; the
+    `integralBoundedContinuous` cone is the Stage-3 port source.
+D9. **Stone generator drawer** — `generator.domain_dense` inline
+    (StonesTheorem.lean:305-570, ~260 LOC FTC/Bochner approximate
+    identity) — stretch-only relevance.
+D10. **Antiunitary/CPT machinery** (s714-s720, ~900 LOC clean): `conjPVM`
+    family. BorelPVM twin mechanical; consumer-side only.
+D11. **Mathlib (pinned v4.30.0-rc1, rev 0c154d67)**: cfc suite, RMK
+    (`rieszContentAux` etc.), StoneWeierstrass,
+    `HasOuterApproxClosed.ext_of_forall_lintegral_eq_of_IsFiniteMeasure`
+    (SpectralTheorem already imports HasOuterApproxClosed). Mathlib has NO
+    PVM, NO Stone, NO unbounded spectral theorem (grep-verified) — in-house
+    per charter.
+
+## 4. The stages
+
+### Stage 0 — BorelPVM + scalar-layer port + bank-time certificates
+Gap KIND: **interface**. `structure BorelPVM H` with
+`proj : ∀ S : Set ℝ, MeasurableSet S → OrthogonalProjection H` and the four
+laws over measurable sets. Port D5 (`scalarPVMMeasureB`,
+`offDiagComplexMeasureB`, `offDiagIntegralB`, polarization) — proofs
+transfer (sources only sample measurable sets). Add `BorelPVM.stepApprox`
+(dyadic Ico's carry free `measurableSet_Ico`). DO NOT attempt an all-sets
+junk extension back (§0 says none can exist).
+Price (i) new: 700-900 LOC. Price (ii) archaeology: **300-450**. 0.5-1 session.
+
+### Stage 1 — the bounded case (the program's center of mass)
+Gap KIND: **mathematical**. For bounded self-adjoint T: positive functional
+`f ↦ ⟨x, cfcApply f T x⟩` on C(σ(T)) → μ_x via Mathlib RMK → μ_{x,y} by
+polarization (D5 idiom) → E₀(S) sesquilinear → operator via
+`InnerProductSpace.toDual` → laws from `cfc_mul` + π-λ/monotone-class →
+the tie `boundedBorelPVM_tie` in the SAME statement shape as
+`spectralPVM_exists_axiom` (statement-parallel supersession, clean of both
+PVM-integration axioms). Pre-registered risk term: RMK API shape (C_c vs
+C(compact) plumbing) — interface risk, not math risk.
+Price (i): 1,200-1,800. Price (ii): **700-1,100**. 1.5-2.5 sessions.
+
+### Stage 2 — the unbounded lift (scalar-grade general tie = RepresentsB)
+Gap KIND: **mathematical, drawer-deflated**. Correct-direction pushforward
+`pushforwardBorelPVM := S ↦ E_B(φ⁻¹S)` (D2 adapted; ψ MeasurableEmbedding);
+junk-point hygiene `E_B({t : 1 ≤ |t|}) = 0` (no ±1 eigenvectors since
+I−B² = gramResolvent injective, ~100-200 LOC); scalar change of variables;
+**energy identity** `x ∈ D(T) ↔ ∫ λ² dμ_x < ∞` and `‖Tx‖² = ∫ λ² dμ_x`
+(re-proves `constructSpectralPVM_domain_scalarMeasure_axiom`'s content at
+the honest home). `RepresentsB` = the s148 "Option C" statement, finally
+stated where it is true. Deliver `spectral_existsB`.
+Price (i): 900-1,400. Price (ii): **450-800**. 1-2 sessions.
+
+### Stage 3 — operator-grade tie (RepresentsCB) [descopable]
+Gap KIND: **interface (large port) + light math**. Port the axiom-free
+continuous cone + clamp calculus (D8) to BorelPVM; `RepresentsCB`
+binder-for-binder from `RepresentsC`; `spectral_existsCB` via the clamp
+ladder (s732 χ-division transfers; windows measurable). DESCOPE VALVE:
+defer if consumers only need scalar grade — decide at Stage-2 land time.
+Price (i): 1,500-2,200. Price (ii): **800-1,300**. 1.5-2.5 sessions.
+
+### Stage 4 — uniqueness at Borel grade (THE pre-registered risk term)
+Gap KIND: **mathematical** (the genuinely open leg). `spectral_uniqueB`.
+Borel grade makes `proj_inner_diag_of_measurable_agreement` unnecessary.
+Route (ii) [preferred]: resolvent left-inverse at BorelPVM grade (D4
+re-plumb) → resolvent-algebra agreement → Stone-Weierstrass/C₀ density →
+bounded-continuous agreement → D3's
+`scalarMeasure_eq_of_bounded_integrals_agree` port → polarization →
+`OrthogonalProjection.ext_of_diag_inner` (:805, public). Pre-registered
+sub-risk: resolvent-ALGEBRA → C₀ needs resolvent products inside the
+E'-side calculus (available at stepApprox level via measurable
+`proj_inter`); named fallback = route (i) Stieltjes inversion (~500-800
+LOC, retiring `scalarMeasure_agree_Ico_of_represents`'s content).
+Price (i): 1,000-1,600. Price (ii): **550-900**. 1.5-2.5 sessions.
+
+### Stage 5 — the front theorem + endgame certificates + deprecation
+Gap KIND: **interface**. `BorelSpectralMeasure` wrapper +
+`spectral_theoremB : ∃! E, RepresentsB T hsa E` + `#print axioms` inline +
+dual pins + presence pins (`spectral_theorem` still USES its axiom;
+`spectral_theoremB` does NOT). File level-2 proposal: delete
+`spectral_theorem_axiom`/`spectral_theorem` (zero live term-mode consumers,
+s733 recon — the only historical consumer re-founded s726;
+`borelFunctionalCalculus` also zero) + record the §0 independence finding
+in CLAUDE.md honest-count vocabulary.
+Price (i): 250-400. Price (ii): **150-250**. 0.5 session.
+
+## 5. Consumer value
+
+- Stage 1 supersedes `spectralPVM_exists_axiom` + `bounded_spectral_theorem`.
+- Stage 2 supersedes `constructSpectralPVM_domain_scalarMeasure_axiom`
+  content; delivers the E that `spectralGenerator_extends` /
+  `stones_theorem_forward` (StonesTheorem.lean:1370/:1576) take as `hE`
+  hypotheses (their restatement + DCT leg = stretch).
+- Stage 4 supersedes `scalarMeasure_agree_Ico_of_represents` content.
+- Stage 5 retires `spectral_theorem_axiom` by deprecation (migration-free).
+- Lightened, NOT closed: `cpt_preserves_mass_gap` (gap (b) falls; gap (a)
+  is the Wightman Stone-bridge FIELD — decision-gated, the expired
+  prop-2026-06-15-002 needs a fresh proposal if wanted;
+  `cpt_preserves_mass_gap_of_pvm_commutes` (:1920) is the consumption
+  point); `freeScalarField_spectralMeasureH_axiom` (field type is all-sets
+  — migration is a design decision); Stone bijection axiom (stretch: priced
+  (i) 700-1,100 / (ii) 400-700, activated only by fresh post-Stage-2 recon).
+- Never touched: the two PVM-integration axioms, Nelson,
+  `tendsto_product_tfc_axiom`, the BK `represents` field
+  (prop-2026-07-23-002).
+- Discount: `spectral_theorem_axiom`'s 19 "experiments_depending" rows in
+  .axiom-dependency-matrix.json are a coarse physics-tier roster, not a
+  real closure.
+
+## 6. PRE-REGISTERED PRICING TEST (answers the s731→s732 deferred question)
+
+| Stage | (i) all-new | (ii) archaeology-real | sessions |
+|---|---|---|---|
+| 0 BorelPVM+port | 700-900 | 300-450 | 0.5-1 |
+| 1 bounded RMK | 1,200-1,800 | 700-1,100 | 1.5-2.5 |
+| 2 unbounded lift | 900-1,400 | 450-800 | 1-2 |
+| 3 operator grade | 1,500-2,200 | 800-1,300 | 1.5-2.5 |
+| 4 uniqueness | 1,000-1,600 | 550-900 | 1.5-2.5 |
+| 5 front+certs | 250-400 | 150-250 | 0.5 |
+| **TOTAL** | **5,550-8,300** | **2,950-4,800** | **6.5-11** |
+
+Judgment rule (pre-registered): land actual LOC (incl. certificates, s732
+convention) + sessions against BOTH columns. Actuals ≈ (ii) ⇒ the ST-A7
+strong-branch streak was archaeology-deflation (real, systematic). Actuals
+≈ (i) ⇒ pricing was conservative. Between ⇒ report the per-stage split
+(expected: interface stages track (ii), mathematical stages track (i)).
+Also pre-registered (s732's residual-error finding): the named risk terms
+are Stage 1's RMK API shape and Stage 4's resolvent-algebra→C₀ leg. A wall
+anywhere ELSE extends the risk-term-selection error streak — record it.
+
+## 7. Certificates at bank time (place BEFORE building)
+
+Prefer a sibling `SpectralGeneralCaseAudit.lean` (keep the ST-A7 block
+immutable). Import edits (explicit, s729 lesson): ADD
+`PhysProof.Analysis.SpectralTheory.PVMBridge` and
+`PhysProof.Analysis.UnboundedOperator.SpectralTheorem`.
+Pins: the PVMBridge transform pipeline (boundedTransformClm + isSelfAdjoint
++ boundedTransform + gramSqrt + gramSqrt_maps_to_domain + gramResolvent +
+resolventAtI + energy pieces) — each × {weighted_stepFun (public pin),
+indicatorBdd (matching), spectralPVM_exists (matching)}; the D5 scalar
+layer × {weighted_stepFun, spectral_theorem_axiom (matching)}. POSITIVE
+CONTROLS: `assert_uses_axiom_matching bounded_spectral_theorem uses
+"spectralPVM_exists_axiom"` and `assert_uses_axiom_matching
+spectral_theorem uses "spectral_theorem_axiom"`. NOT pinnable at bank time
+(private): D1/D3/D4 — their pins land with their liberation commits (list
+in each stage's done-criteria).
+
+## 8. Land-time re-verification instructions (rot rule, operationalized)
+
+At the START of every stage session:
+1. Relocate every anchor BY DECLARATION NAME (grep -n), never line number.
+2. Re-run the axiom inventory (`grep -rn "^axiom\|private axiom"` over
+   Analysis/ + ScalarField.lean) — the §2 table (11 rows) must still be
+   exact; any NEW axiom = stop-and-reread.
+3. Re-run the consumer check (`grep -rn "spectral_theorem\b\|
+   borelFunctionalCalculus"`) — zero-live-consumer must hold before the
+   Stage-5 deprecation proposal.
+4. Re-check lake-manifest Mathlib rev (0c154d67, v4.30.0-rc1 at bank time);
+   if bumped, re-verify D11 names (the s715/s724 drift class bites first
+   builds).
+5. Re-verify the visibility column before writing any certificate (the
+   s731 mid-build scramble is the failure mode).
+6. Confirm prop-2026-07-23-002 status (BK field retarget changes Stage-3's
+   consumer list).
+7. Build via `bash scripts/lake-build.sh`; worktree agents commit EARLY;
+   lifecycle steps FOREGROUND (s731 kill pattern).
+
+## 9. Non-goals (named, not smuggled)
+
+The two PVM-integration axioms (path (a) territory — every statement here
+is shaped to dodge, not discharge); `tendsto_product_tfc_axiom`; Nelson;
+CPT discharge + the Wightman Stone-bridge field (decision-gated — the old
+prop expired; fresh proposal needed if wanted); Stone bijection retirement
+(stretch, separate activation); the multiplication normal form + cyclic
+decomposition (optional corollary road); unilateral deletion of
+`spectral_theorem_axiom` (deprecation = level-2 proposal; Mischa decides
+deletions).
