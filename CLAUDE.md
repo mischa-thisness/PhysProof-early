@@ -318,12 +318,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-23T10:22:33-06:00 -->
+<!-- Last updated: 2026-07-23T10:52:36-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 7
@@ -349,16 +349,17 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       727 sessions
+       728 sessions
 
 ### Next Priority
-1. **The spectral general case** (tie law beyond the diagonal;
-   `spectral_theorem_axiom` retirement proper) — the standing
-   multi-session pole. The diagonal `Represents` pair (maximal s726,
-   bounded s727) is its worked model.
-2. **ST-A7 path (b) scoping brick**: enumerate the measurable-calculus
-   consumers that only ever feed continuous symbols
-   (`resolventFun`-shaped) and re-route one through the axiom-free
-   continuous calculus — a bounded recon-then-one-swap iteration.
-3. **The CPT diagonal rung**: the wiring decision died with
+1. **Stage 1: the `spectralUnitaryOp` swap** (per the bank; re-verify
+   anchors by declaration name first). Half-session, single file,
+   certificate pins included.
+2. **Stage 0: the three continuous-namespace API lemmas** (norm bound,
+   positivity, windowed bound + private-proof extraction) — the
+   mathematical prerequisites for Stage 2.
+3. **Stages 2-3: the clamp calculus + RepresentsC + BK restatement** —
+   2-3 further sessions; never one-shot.
+4. **Prediction (calibration hook, gap-kinds declared):** Stage 1
+   (interface-kind) lands in ≤ half a session with all five re-pointed
 - …(truncated — see latest journal)

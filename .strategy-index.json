@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-23T10:21:52.966235",
+  "generated": "2026-07-23T10:51:56.277238",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -26726,6 +26726,48 @@
       "session": 727,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked.** Asking the recon agent the speculative question (\"could a",
+      "session": 728,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't.** The bundled `session-loop.sh resume` wrapper was killed",
+      "session": 728,
+      "heading": "What worked",
+      "sorry_refs": [
+        "session-loop.sh resume"
+      ]
+    },
+    {
+      "description": "**Statement-level contagion partitions retirement moves**: for an",
+      "session": 728,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Ramp-vs-cut**: hard cutoffs buy exact algebra (Pythagoras) at the",
+      "session": 728,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Lean's `collectAxioms` follows definition BODIES, so a Prop-valued",
+      "session": 728,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "collectAxioms"
+      ]
+    },
+    {
+      "description": "The second PVM axiom (`integralBounded_indicatorBdd_tendsto_axiom`)",
+      "session": 728,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "integralBounded_indicatorBdd_tendsto_axiom"
+      ]
     }
   ],
   "successful_strategies": [
@@ -30932,6 +30974,16 @@
       "type": "strategy",
       "context": "diagGapOperator_represents",
       "description": "Bounded-case Represents: the whole proof collapses on one observation \u2014 for a bounded symbol (|lam i| <= M), every truncation level N >= ceil(M) leaves the symbol UNTOUCHED, so the truncated-integral sequence is eventually CONSTANT at diagOnBasis(lam). Domain equality = uniform bound M*norm(x) (need"
+    },
+    {
+      "type": "strategy",
+      "context": "session_728",
+      "description": "session 728: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "st_a7_path_b",
+      "description": "ST-A7 recon returned STRICTLY BETTER than the asked prize: the clamp route (continuous ramp max(-N,min(N,t)) replacing the hard truncation cut) is FEASIBLE as an additive parallel calculus, and its window-projection density replacement drops BOTH PVM debt axioms \u2014 endgame: the Berry-Keating witness "
     }
   ],
   "effectiveness": [
@@ -36145,10 +36197,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3654,
+    "journal_insights": 3660,
     "successful_attempts": 320,
     "failed_attempts": 220,
-    "activity_events": 84,
+    "activity_events": 86,
     "effectiveness_scored": 340
   },
   "by_module": {

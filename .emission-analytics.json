@@ -1,11 +1,10 @@
 {
-  "updated": "2026-07-23T10:22:32.879621",
+  "updated": "2026-07-23T10:52:35.318450",
   "trends": {
-    "sessions_analyzed": 661,
+    "sessions_analyzed": 662,
     "total_proved": 1314,
-    "avg_proved_per_session": 1.99,
+    "avg_proved_per_session": 1.98,
     "proved_trend": [
-      4.1,
       4.3,
       4.5,
       5.2,
@@ -24,10 +23,10 @@
       5.8,
       9.2,
       9.4,
-      9.4
+      9.4,
+      9.3
     ],
     "signal_trend": [
-      0.06,
       0.059,
       0.059,
       0.02,
@@ -46,10 +45,10 @@
       0.041,
       0.05,
       0.053,
-      0.056
+      0.054,
+      0.055
     ],
     "cognitive_trend": [
-      0.809,
       0.799,
       0.781,
       0.767,
@@ -68,7 +67,8 @@
       0.854,
       0.815,
       0.812,
-      0.812
+      0.814,
+      0.825
     ],
     "stuck_to_proved_rate": 0.014,
     "anomalies": [
@@ -95,9 +95,9 @@
       "IsSelfAdjoint.isClosed": 1,
       "TightBindingHamiltonian.isSelfAdjoint": 1
     },
-    "latest_proved_avg": 9.4,
-    "latest_signal_avg": 0.056,
-    "latest_cognitive_avg": 0.812,
+    "latest_proved_avg": 9.3,
+    "latest_signal_avg": 0.055,
+    "latest_cognitive_avg": 0.825,
     "orphan_events": 391
   },
   "compliance": {
@@ -113,25 +113,9 @@
   "retrospective": {
     "sessions_recorded": 100,
     "min_session": 184,
-    "max_session": 726
+    "max_session": 727
   },
   "session_stats": [
-    {
-      "session_id": 678,
-      "total_events": 133,
-      "cognitive_events": 12,
-      "manual_events": 10,
-      "retro_events": 1,
-      "auto_events": 106,
-      "lifecycle_events": 15,
-      "proved": 1,
-      "stuck": 1,
-      "errors": 0,
-      "signal_ratio": 0.075,
-      "cognitive_ratio": 0.833,
-      "stuck_to_proved": 0,
-      "stuck_total": 1
-    },
     {
       "session_id": 679,
       "total_events": 112,
@@ -902,19 +886,35 @@
     },
     {
       "session_id": 727,
-      "total_events": 82,
-      "cognitive_events": 7,
-      "manual_events": 6,
+      "total_events": 120,
+      "cognitive_events": 8,
+      "manual_events": 7,
       "retro_events": 0,
-      "auto_events": 61,
-      "lifecycle_events": 14,
+      "auto_events": 97,
+      "lifecycle_events": 15,
       "proved": 1,
-      "stuck": 1,
+      "stuck": 2,
       "errors": 0,
-      "signal_ratio": 0.073,
-      "cognitive_ratio": 0.857,
+      "signal_ratio": 0.058,
+      "cognitive_ratio": 0.875,
       "stuck_to_proved": 0,
-      "stuck_total": 1
+      "stuck_total": 2
+    },
+    {
+      "session_id": 728,
+      "total_events": 83,
+      "cognitive_events": 4,
+      "manual_events": 4,
+      "retro_events": 0,
+      "auto_events": 65,
+      "lifecycle_events": 14,
+      "proved": 0,
+      "stuck": 0,
+      "errors": 0,
+      "signal_ratio": 0.048,
+      "cognitive_ratio": 1.0,
+      "stuck_to_proved": 0,
+      "stuck_total": 0
     }
   ]
 }
