@@ -97,3 +97,27 @@ General measurable f is NOT rescued by any clamp — `borelFunctionalCalculus`
 keeps the axiom until path (a) (dyadic-martingale averaging) lands.
 `spectral_theorem` (SpectralTheorem:2648) is an axiom-front; only its
 statement-inheritance is in play here.
+
+## Stage-3 surface inventory (appended s731, from the Stage-2 builder's report)
+
+**Now exists**: `clampedIntegralUnbounded` (statement names nothing
+measurable — RepresentsC will be statement-clean of both axioms);
+`mem_clampDomain_iff` + `clampedIntegralUnbounded_apply_eq_of_tendsto`
+(the two lemmas the s726 Represents proof consumed); `clampId_of_abs_le`;
+diagonal evaluation tool-complete via the axiom-free
+`integralBoundedContinuous_diagPVM` (DiagonalFunctionalCalculus:498) with
+`clampId N / N / norm_clampId_le N / clampId_continuous N` slotting
+directly (witness defeq `clampId_bdd N`); NO ±N intCast workaround needed.
+
+**Stage 3 proper**: (1) `RepresentsC` def (sibling of
+`SpectralMeasure.Represents`, restated over `clampedIntegralUnbounded`);
+(2) diagonal domain equality `maxDomain = clampDomain` (s726 proof
+transfers; clamp exact per coordinate once N ≥ ⌈|lam k|⌉); (3) value
+agreement via s717 `tendsto_mulLp_norm_zero` (deficit symbol eventually
+zero per coordinate); (4) BK witness restatement + dual pins (use
+`assert_not_axiom_matching` for the private axiom); (5) do NOT state
+agreement with the measurable calculus (re-imports both axioms).
+
+Kill-pattern note (s731): three background-shell kills, zero foreground;
+run lifecycle steps FOREGROUND (each fits 600s), background only for
+worktree agents (4/4 completed).
