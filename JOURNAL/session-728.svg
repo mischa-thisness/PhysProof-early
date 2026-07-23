@@ -1,0 +1,87 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, 'Cascadia Code', Menlo, monospace">
+<!-- LAYOUT
+  zones: title y<=48 | art 62..222 | metrics 238..276 | attribution 286..296 (gutters 50-60, 225-235, 278-285 clear)
+  (16, 20, 470, 12, "SESSION 728 — the ramp replaces the guillotine (ST-A7 program banked)")
+  (16, 34, 460, 8, "clamp route feasible: BOTH PVM debt axioms fall; BK endgame = Nelson + kernel")
+  (16, 46, 60, 9, "CUT vs RAMP")
+  (330, 46, 95, 9, "THE STAGED PROGRAM")
+  (660, 46, 85, 9, "ENDGAME CLOSURE")
+  (40, 84, 65, 8, "truncFun (cut)")
+  (204, 98, 60, 8, "discontinuous")
+  (40, 154, 70, 8, "clampId (ramp)")
+  (204, 168, 50, 8, "continuous")
+  (40, 222, 210, 8, "exact Pythagoras → monotone inequality: still Cauchy")
+  (340, 78, 210, 8, "Stage 1 · spectralUnitaryOp swap → U(t) free")
+  (340, 91, 190, 8, "interface-kind · ≤ half session · twins exist")
+  (340, 118, 190, 8, "Stage 0 · 3 API lemmas + window extraction")
+  (340, 131, 185, 8, "mathematical-kind · one dedicated session")
+  (340, 158, 165, 8, "Stage 2 · clamp unbounded calculus")
+  (340, 171, 185, 8, "additive — never redefine; ramp Cauchy")
+  (340, 198, 185, 8, "Stage 3 · RepresentsC + BK restated + pins")
+  (340, 211, 150, 8, "assert_not_axiom certificates")
+  (670, 80, 158, 8, "berryKeatingOperator_exists_diagonal")
+  (670, 96, 105, 8, "closure after Stages 0-3:")
+  (670, 112, 140, 8, "kernel set (propext·choice·quot)")
+  (670, 126, 100, 8, "nelson_analytic_vector")
+  (670, 144, 135, 8, "weighted_stepFun_L2_convergence")
+  (670, 158, 130, 8, "integralBounded_indicatorBdd_…")
+  (670, 176, 130, 8, "both fall on the clamp route —")
+  (670, 188, 150, 8, "the density leg carried them together")
+  (16, 250, 60, 9, "ITERATION 3:")
+  (110, 250, 430, 8, "recon-and-bank · META/st-a7-path-b-program · 0 Lean edits · wrapper killed ×2, stepwise held")
+  (16, 266, 400, 8, "riemann's 3 'blockers' re-derived: all ledger-kind — gated on prop-2026-07-11-001")
+  (16, 294, 420, 8, "s727 prediction HELD (third leg: a full staged program) · next: Stage 1, anchors by name")
+-->
+  <rect x="0" y="0" width="900" height="300" fill="#0b0e14"/>
+  <text x="16" y="20" fill="#e6edf3" font-size="12" font-weight="bold">SESSION 728 — the ramp replaces the guillotine (ST-A7 program banked)</text>
+  <text x="16" y="34" fill="#8b949e" font-size="8">clamp route feasible: BOTH PVM debt axioms fall; BK endgame = Nelson + kernel</text>
+  <text x="16" y="46" fill="#4a9eff" font-size="9" font-weight="bold">CUT vs RAMP</text>
+  <text x="330" y="46" fill="#50fa7b" font-size="9" font-weight="bold">THE STAGED PROGRAM</text>
+  <text x="660" y="46" fill="#ffb86c" font-size="9" font-weight="bold">ENDGAME CLOSURE</text>
+
+  <!-- LEFT: cut vs ramp -->
+  <text x="40" y="84" fill="#4a9eff" font-size="8">truncFun (cut)</text>
+  <line x1="40" y1="138" x2="200" y2="138" stroke="#30363d" stroke-width="1"/>
+  <polyline points="40,132 120,94" stroke="#4a9eff" stroke-width="2" fill="none"/>
+  <circle cx="120" cy="94" r="3" fill="none" stroke="#ff6b6b" stroke-width="1.4"/>
+  <line x1="120" y1="98" x2="120" y2="134" stroke="#ff6b6b" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <polyline points="120,136 200,136" stroke="#4a9eff" stroke-width="2" fill="none"/>
+  <text x="204" y="98" fill="#ff6b6b" font-size="8">discontinuous</text>
+
+  <text x="40" y="154" fill="#50fa7b" font-size="8">clampId (ramp)</text>
+  <line x1="40" y1="208" x2="200" y2="208" stroke="#30363d" stroke-width="1"/>
+  <polyline points="40,202 120,164 200,164" stroke="#50fa7b" stroke-width="2" fill="none"/>
+  <text x="204" y="168" fill="#50fa7b" font-size="8">continuous</text>
+  <text x="40" y="222" fill="#8b949e" font-size="8">exact Pythagoras → monotone inequality: still Cauchy</text>
+
+  <!-- CENTER: the staged program -->
+  <rect x="330" y="64" width="300" height="34" rx="4" fill="#10161d" stroke="#50fa7b"/>
+  <text x="340" y="78" fill="#50fa7b" font-size="8" font-weight="bold">Stage 1 · spectralUnitaryOp swap → U(t) free</text>
+  <text x="340" y="91" fill="#8b949e" font-size="8">interface-kind · ≤ half session · twins exist</text>
+  <rect x="330" y="104" width="300" height="34" rx="4" fill="#10161d" stroke="#4a9eff"/>
+  <text x="340" y="118" fill="#4a9eff" font-size="8" font-weight="bold">Stage 0 · 3 API lemmas + window extraction</text>
+  <text x="340" y="131" fill="#8b949e" font-size="8">mathematical-kind · one dedicated session</text>
+  <rect x="330" y="144" width="300" height="34" rx="4" fill="#10161d" stroke="#4a9eff"/>
+  <text x="340" y="158" fill="#4a9eff" font-size="8" font-weight="bold">Stage 2 · clamp unbounded calculus</text>
+  <text x="340" y="171" fill="#8b949e" font-size="8">additive — never redefine; ramp Cauchy</text>
+  <rect x="330" y="184" width="300" height="34" rx="4" fill="#10161d" stroke="#ffb86c"/>
+  <text x="340" y="198" fill="#ffb86c" font-size="8" font-weight="bold">Stage 3 · RepresentsC + BK restated + pins</text>
+  <text x="340" y="211" fill="#8b949e" font-size="8">assert_not_axiom certificates</text>
+
+  <!-- RIGHT: endgame closure -->
+  <rect x="660" y="64" width="224" height="154" rx="4" fill="#161b22" stroke="#ffb86c"/>
+  <text x="670" y="80" fill="#ffb86c" font-size="8" font-weight="bold">berryKeatingOperator_exists_diagonal</text>
+  <text x="670" y="96" fill="#8b949e" font-size="8">closure after Stages 0-3:</text>
+  <text x="670" y="112" fill="#e6edf3" font-size="8">kernel set (propext·choice·quot)</text>
+  <text x="670" y="126" fill="#e6edf3" font-size="8">nelson_analytic_vector</text>
+  <text x="670" y="144" fill="#ff6b6b" font-size="8" text-decoration="line-through">weighted_stepFun_L2_convergence</text>
+  <text x="670" y="158" fill="#ff6b6b" font-size="8" text-decoration="line-through">integralBounded_indicatorBdd_…</text>
+  <text x="670" y="176" fill="#50fa7b" font-size="8">both fall on the clamp route —</text>
+  <text x="670" y="188" fill="#50fa7b" font-size="8">the density leg carried them together</text>
+
+  <!-- METRICS -->
+  <text x="16" y="250" fill="#e6edf3" font-size="9" font-weight="bold">ITERATION 3:</text>
+  <text x="110" y="250" fill="#e6edf3" font-size="8">recon-and-bank · META/st-a7-path-b-program · 0 Lean edits · wrapper killed ×2, stepwise held</text>
+  <text x="16" y="266" fill="#8b949e" font-size="8">riemann's 3 'blockers' re-derived: all ledger-kind — gated on prop-2026-07-11-001</text>
+  <text x="16" y="294" fill="#8b949e" font-size="8">s727 prediction HELD (third leg: a full staged program) · next: Stage 1, anchors by name</text>
+</svg>
