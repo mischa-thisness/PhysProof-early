@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-16T20:32:44.744946",
+  "generated": "2026-07-23T09:54:26.815626",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -5629,7 +5629,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413394",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 3918,
+      "line": 3923,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "reference": "",
@@ -5645,7 +5645,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4068,
+      "line": 4073,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -36500,7 +36500,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 277,
+      "line": 278,
       "name": "theorem berryKeatingConjecture",
       "kind": "theorem",
       "decl_name": "berryKeatingConjecture",
@@ -36535,7 +36535,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 455,
+      "line": 456,
       "name": "theorem berryKeatingOperatorExistenceProperty",
       "kind": "theorem",
       "decl_name": "berryKeatingOperatorExistenceProperty",
@@ -36573,7 +36573,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 506,
+      "line": 507,
       "name": "theorem berryKeatingConjecture_unconditional",
       "kind": "theorem",
       "decl_name": "berryKeatingConjecture_unconditional",
@@ -36610,7 +36610,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 788,
+      "line": 806,
       "name": "theorem spectralBridge",
       "kind": "theorem",
       "decl_name": "spectralBridge",
@@ -36645,7 +36645,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 849,
+      "line": 867,
       "name": "theorem montgomeryPairCorrelation",
       "kind": "theorem",
       "decl_name": "montgomeryPairCorrelation",
@@ -36683,7 +36683,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 877,
+      "line": 895,
       "name": "theorem connesTraceFormula",
       "kind": "theorem",
       "decl_name": "connesTraceFormula",
@@ -50011,7 +50011,7 @@
     },
     {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "body": "/- @experiment\n- name: awareness_A1_witness_length\n  display_name: \"AWARENESS A1 \u2014 alphabetization-closure witness length\"\n  lean_def: awareness_A1_witness_length\n  value: 0\n  uncertainty: 0\n  unit: \"characters\"\n  theory_bound: \"[0, infinity)\"\n  theory_bound_name: \"A1 Alphabetization closure (\u2203 code, ...)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.1 (2026)\"\n  doi: \"\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"\n- name: awareness_A2_temperature_kelvin\n  display_name: \"AWARENESS A2 \u2014 substrate temperature (ambient)\"\n  lean_def: awareness_A2_temperature\n  value: 295\n  uncertainty: 5\n  unit: \"K\"\n  theory_bound: \"(0, 500]\"\n  theory_bound_name: \"A2 Landauer-Bekenstein positivity (T > 0)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.2 (2026); Landauer 1961\"\n  doi: \"10.1147/rd.53.0183\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"\n- name: awareness_A3_genuine_fibre_distinct_kinds\n  display_name: \"AWARENESS A3 \u2014 honest-count classifier distinct buckets\"\n  lean_def: awareness_A3_classifier_buckets\n  value: 2\n  uncertainty: 0\n  unit: \"buckets\"\n  theory_bound: \"[1, 5]\"\n  theory_bound_name: \"A3 Honest self-accounting (nontrivial classifier)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.3 (2026); session 247 classifier\"\n  doi: \"\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"\n- name: awareness_A4_error_budget\n  display_name: \"AWARENESS A4 \u2014 empirical-coupling error budget\"\n  lean_def: awareness_A4_error_budget\n  value: 3\n  uncertainty: 0\n  unit: \"percent\"\n  theory_bound: \"[0, 10]\"\n  theory_bound_name: \"A4 Empirical anchoring (|pred - meas| \u2264 \u03b5\u00b7err)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.4 (2026); PDG 2024\"\n  doi: \"\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"",
+      "body": "/- @experiment\n- name: awareness_A1_witness_length\n  display_name: \"AWARENESS A1 \u2014 alphabetization-closure witness length\"\n  lean_def: awareness_A1_witness_length\n  value: 0\n  uncertainty: 0\n  unit: \"characters\"\n  theory_bound: \"[0, 1000]\"\n  theory_bound_name: \"A1 Alphabetization closure (\u2203 code, ...) \u2014 1000-char sanity cap\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.1 (2026)\"\n  doi: \"\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"\n- name: awareness_A2_temperature_kelvin\n  display_name: \"AWARENESS A2 \u2014 substrate temperature (ambient)\"\n  lean_def: awareness_A2_temperature\n  value: 295\n  uncertainty: 5\n  unit: \"K\"\n  theory_bound: \"(0, 500]\"\n  theory_bound_name: \"A2 Landauer-Bekenstein positivity (T > 0)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.2 (2026); Landauer 1961\"\n  doi: \"10.1147/rd.53.0183\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"\n- name: awareness_A3_genuine_fibre_distinct_kinds\n  display_name: \"AWARENESS A3 \u2014 honest-count classifier distinct buckets\"\n  lean_def: awareness_A3_classifier_buckets\n  value: 2\n  uncertainty: 0\n  unit: \"buckets\"\n  theory_bound: \"[1, 5]\"\n  theory_bound_name: \"A3 Honest self-accounting (nontrivial classifier)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.3 (2026); session 247 classifier\"\n  doi: \"\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"\n- name: awareness_A4_error_budget\n  display_name: \"AWARENESS A4 \u2014 empirical-coupling error budget\"\n  lean_def: awareness_A4_error_budget\n  value: 3\n  uncertainty: 0\n  unit: \"percent\"\n  theory_bound: \"[0, 10]\"\n  theory_bound_name: \"A4 Empirical anchoring (|pred - meas| \u2264 \u03b5\u00b7err)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.4 (2026); PDG 2024\"\n  doi: \"\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"",
       "id": "awareness_test",
       "label": "AWARENESS Witness \u2014 Self-Measurements",
       "domain": "information_theory",
@@ -50757,7 +50757,7 @@
     },
     {
       "file": "PhysProof/Validation/DigitalTest.lean",
-      "body": "/- @experiment\n- name: planck_length_codata\n  display_name: \"Planck length l_P (CODATA 2018)\"\n  lean_def: planck_length_codata\n  value: 1616255\n  uncertainty: 18\n  unit: \"1e-41 m\"\n  theory_bound: \"[1600000, 1700000]\"\n  theory_bound_name: \"Planck scale [derived: hG/(2 pi c^3) in-kernel, see planck_length_band_matches_derived]\"\n  pass: true\n  reference: \"CODATA 2018, Tiesinga et al.\"\n  doi: \"10.1103/RevModPhys.93.025010\"\n  year: 2018\n  lab: \"CODATA\"\n- name: holometer_null_result\n  display_name: \"Fermilab Holometer null result (2016)\"\n  lean_def: holometer_null_result\n  value: 0\n  uncertainty: 1\n  unit: \"dimensionless\"\n  theory_bound: \"[-1, 1]\"\n  theory_bound_name: \"Holographic noise sensitivity (bound equals the normalized measurement interval by construction)\"\n  witness_level: definitional\n  pass: true\n  reference: \"Chou et al., Phys. Rev. Lett. 117, 111102 (2016)\"\n  doi: \"10.1103/PhysRevLett.117.111102\"\n  year: 2016\n  lab: \"Fermilab\"",
+      "body": "/- @experiment\n- name: planck_length_codata\n  display_name: \"Planck length l_P (CODATA 2018)\"\n  lean_def: planck_length_codata\n  value: 1616255\n  uncertainty: 18\n  unit: \"1e-41 m\"\n  theory_bound: \"[1600000, 1700000]\"\n  theory_bound_name: \"Planck scale [derived: hG/(2 pi c^3) in-kernel, see planck_length_band_matches_derived]\"\n  pass: true\n  reference: \"CODATA 2018, Tiesinga et al.\"\n  doi: \"10.1103/RevModPhys.93.025010\"\n  year: 2018\n  lab: \"CODATA\"\n- name: holometer_null_result\n  display_name: \"Fermilab Holometer null result (2016)\"\n  lean_def: holometer_null_result\n  value: 0\n  uncertainty: 1\n  unit: \"dimensionless\"\n  theory_bound: \"[-1, 1]\"\n  theory_bound_name: \"Holographic noise sensitivity (bound equals the normalized measurement interval by construction)\"\n  witness_level: definitional\n  pass: true\n  reference: \"Chou et al., Phys. Rev. Lett. 117, 111102 (2016)\"\n  doi: \"10.1103/PhysRevLett.117.111102\"\n  year: 2016\n  lab: \"Fermilab\"\n- name: hogan_holographic_noise_prediction\n  display_name: \"Hogan holographic shear-noise prediction (normalized; excluded 4.6\u03c3)\"\n  lean_def: hogan_holographic_noise_prediction\n  value: 4.6\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[-1, 1]\"\n  theory_bound_name: \"Holometer null-consistent band (PRL abstract: excluded to 4.6\u03c3)\"\n  pass: false\n  reference: \"Chou et al., Phys. Rev. Lett. 117, 111102 (2016)\"\n  doi: \"10.1103/PhysRevLett.117.111102\"\n  year: 2016\n  lab: \"Fermilab\"",
       "id": "digital_test",
       "label": "Digital Physics & Spacetime Noise",
       "domain": "information_theory",
@@ -51144,7 +51144,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "body": "/- @experiment\n- name: alpha_s_tau\n  display_name: \"Strong coupling alpha_s(m_tau) (PDG 2014)\"\n  lean_def: alpha_s_tau\n  value: 0.330\n  uncertainty: 0.014\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 1)\"\n  theory_bound_name: \"Perturbative QCD regime\"\n  pass: true\n  reference: \"PDG 2014, Olive et al. (Chin. Phys. C 38, 090001), from tau hadronic width\"\n  doi: \"10.1088/1674-1137/38/9/090001\"\n  year: 2014\n  lab: \"PDG\"\n- name: alpha_s_mz\n  display_name: \"Strong coupling alpha_s(M_Z) world average (PDG 2024)\"\n  lean_def: alpha_s_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at Z pole\"\n  pass: true\n  reference: \"PDG 2024, Navas et al., Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_1tev\n  display_name: \"Strong coupling alpha_s(1 TeV) (CMS 2015)\"\n  lean_def: alpha_s_1tev\n  value: 0.0876\n  uncertainty: 0.0047\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at TeV\"\n  pass: true\n  reference: \"CMS Collaboration, Eur. Phys. J. C 75, 186 (2015)\"\n  doi: \"10.1140/epjc/s10052-015-3376-y\"\n  year: 2015\n  lab: \"CERN CMS\"\n- name: alpha1_inv_mz\n  display_name: \"Inverse U(1) coupling alpha1^-1(M_Z) (derived, PDG 2022 EW inputs)\"\n  lean_def: alpha1_inv_mz\n  value: 59.00\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[55, 65]\"\n  theory_bound_name: \"GUT normalization\"\n  pass: true\n  reference: \"derived from PDG 2022 EW parameters (LEP EWWG data)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"LEP/PDG\"\n- name: alpha2_inv_mz\n  display_name: \"Inverse SU(2) coupling alpha2^-1(M_Z) (derived, PDG 2022 EW inputs)\"\n  lean_def: alpha2_inv_mz\n  value: 29.57\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[27, 32]\"\n  theory_bound_name: \"Electroweak fit\"\n  pass: true\n  reference: \"derived from PDG 2022 EW parameters (LEP EWWG data)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"LEP/PDG\"",
+      "body": "/- @experiment\n- name: alpha_s_tau\n  display_name: \"Strong coupling alpha_s(m_tau) (PDG 2024)\"\n  lean_def: alpha_s_tau\n  value: 0.314\n  uncertainty: 0.014\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 1)\"\n  theory_bound_name: \"Perturbative QCD regime\"\n  pass: true\n  reference: \"PDG 2024, Navas et al. (Phys. Rev. D 110, 030001), tau pre-average, Sec. 9.4.1\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_mz\n  display_name: \"Strong coupling alpha_s(M_Z) world average (PDG 2024)\"\n  lean_def: alpha_s_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at Z pole\"\n  pass: true\n  reference: \"PDG 2024, Navas et al., Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_1tev\n  display_name: \"Strong coupling alpha_s(1 TeV) (CMS 2015)\"\n  lean_def: alpha_s_1tev\n  value: 0.0876\n  uncertainty: 0.0047\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at TeV\"\n  pass: true\n  reference: \"CMS Collaboration, Eur. Phys. J. C 75, 186 (2015)\"\n  doi: \"10.1140/epjc/s10052-015-3376-y\"\n  year: 2015\n  lab: \"CERN CMS\"\n- name: alpha1_inv_mz\n  display_name: \"Inverse U(1) coupling alpha1^-1(M_Z) (derived, PDG 2022 EW inputs)\"\n  lean_def: alpha1_inv_mz\n  value: 59.00\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[55, 65]\"\n  theory_bound_name: \"GUT normalization\"\n  pass: true\n  reference: \"derived from PDG 2022 EW parameters (LEP EWWG data)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"LEP/PDG\"\n- name: alpha2_inv_mz\n  display_name: \"Inverse SU(2) coupling alpha2^-1(M_Z) (derived, PDG 2022 EW inputs)\"\n  lean_def: alpha2_inv_mz\n  value: 29.57\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[27, 32]\"\n  theory_bound_name: \"Electroweak fit\"\n  pass: true\n  reference: \"derived from PDG 2022 EW parameters (LEP EWWG data)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"LEP/PDG\"",
       "id": "asymptotic_freedom_test",
       "label": "Asymptotic Freedom Validation",
       "domain": "particle_physics",
@@ -51314,7 +51314,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
-      "body": "/- @experiment\n- name: beta_coefficient_su2\n  display_name: \"Beta coefficient SU(2) (Gross-Wilczek 1973)\"\n  lean_def: betaCoefficient_SUN\n  value: 0.04644\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[0.04643, 0.04645]\"\n  theory_bound_name: \"11N/(48\u03c0\u00b2), N=2, d4 \u03c0 bounds\"\n  pass: true\n  reference: \"Gross & Wilczek, Phys. Rev. Lett. 30 (1973)\"\n  doi: \"10.1103/PhysRevLett.30.1343\"\n  year: 1973\n  lab: \"N/A\"\n- name: mass_gap_2d_su2_g1\n  display_name: \"2D YM mass gap SU(2) g=1 (Migdal 1975)\"\n  lean_def: massGap_2D_SUN\n  value: 1.0\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Exact 2D solution\"\n  pass: true\n  reference: \"Migdal, Phys. Lett. B 69 (1975)\"\n  doi: \"10.1016/0370-2693(75)90587-6\"\n  year: 1975\n  lab: \"N/A\"\n- name: mass_gap_2d_su3_g1\n  display_name: \"2D YM mass gap SU(3) g=1 (Migdal 1975)\"\n  lean_def: massGap_2D_SUN\n  value: 1.5\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Exact 2D solution\"\n  pass: true\n  reference: \"Migdal, Phys. Lett. B 69 (1975)\"\n  doi: \"10.1016/0370-2693(75)90587-6\"\n  year: 1975\n  lab: \"N/A\"",
+      "body": "/- @experiment\n- name: beta_coefficient_su2\n  display_name: \"Beta coefficient SU(2) (Gross-Wilczek 1973)\"\n  lean_def: betaCoefficient_SUN\n  value: 0.04644\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[0.04643, 0.04645]\"\n  theory_bound_name: \"11N/(48\u03c0\u00b2), N=2, d4 \u03c0 bounds\"\n  pass: true\n  reference: \"Gross & Wilczek, Phys. Rev. Lett. 30 (1973)\"\n  doi: \"10.1103/PhysRevLett.30.1343\"\n  year: 1973\n  lab: \"N/A\"\n- name: mass_gap_2d_su2_g1\n  display_name: \"2D YM mass gap SU(2) g=1 (Migdal 1975)\"\n  lean_def: massGap_2D_SUN\n  value: 1.0\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[1.0, 1.0]\"\n  theory_bound_name: \"g\u00b2N/2, N=2, g=1 \u2014 kernel-exact\"\n  pass: true\n  reference: \"Migdal, Phys. Lett. B 69 (1975)\"\n  doi: \"10.1016/0370-2693(75)90587-6\"\n  year: 1975\n  lab: \"N/A\"\n- name: mass_gap_2d_su3_g1\n  display_name: \"2D YM mass gap SU(3) g=1 (Migdal 1975)\"\n  lean_def: massGap_2D_SUN\n  value: 1.5\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[1.5, 1.5]\"\n  theory_bound_name: \"g\u00b2N/2, N=3, g=1 \u2014 kernel-exact\"\n  pass: true\n  reference: \"Migdal, Phys. Lett. B 69 (1975)\"\n  doi: \"10.1016/0370-2693(75)90587-6\"\n  year: 1975\n  lab: \"N/A\"",
       "id": "constructive_qft_test",
       "label": "Constructive QFT Validation",
       "domain": "particle_physics",
@@ -51700,7 +51700,7 @@
         "falsifiability"
       ],
       "desc": "Hydrogen spectral line validation -- Rydberg formula predictions vs CODATA measurements",
-      "relevance": "The hydrogen atom is the simplest quantum system and the Rydberg formula E_n = -R_inf/n^2 is the oldest successful quantum prediction (Bohr 1913). The 1S-2S transition frequency, measured to 15 significant figures by Parthey et al. (2011), is the most precisely measured physical constant. This file encodes the Rydberg frequency and the 1S-2S measurement as formal Measurement definitions, proves the structural prediction E_2/E_1 = 1/4 as pure rational arithmetic, proves that the 1S-2S transition formula gives exactly 3/4 of the Rydberg frequency, and demonstrates consistency between the Rydberg prediction and the experimental measurement. The finite-mass correction (R_H vs R_inf) accounts for the ~1.3 THz residual.",
+      "relevance": "The hydrogen atom is the simplest quantum system and the Rydberg formula E_n = -R_inf/n^2 is the oldest successful quantum prediction (Bohr 1913). The 1S-2S transition frequency, measured to 15 significant figures by Parthey et al. (2011), is the most precisely measured physical constant. This file encodes the Rydberg frequency and the 1S-2S measurement as formal Measurement definitions, proves the structural prediction E_2/E_1 = 1/4 as pure rational arithmetic, proves that the 1S-2S transition formula gives exactly 3/4 of the Rydberg frequency, and demonstrates consistency between the Rydberg prediction and the experimental measurement. The finite-mass correction (R_H vs R_inf) dominates the ~1.3 THz residual (a ~23 GHz remainder is relativistic/Lamb).",
       "diffRationale": "Easy. All proofs are either norm_num, ring, or mechanical interval containment. Zero sorrys expected.",
       "ref": "Parthey et al. (2011), CODATA 2018",
       "url": "https://en.wikipedia.org/wiki/Rydberg_formula",
@@ -52159,6 +52159,11 @@
         {
           "title": "LHAASO Collaboration 2023: A tera-electron-volt afterglow from a narrow jet in GRB 221009A (Science)",
           "url": "https://doi.org/10.1126/science.adg9328",
+          "type": "paper"
+        },
+        {
+          "title": "LHAASO Collaboration 2023: Very high-energy gamma-ray emission beyond 10 TeV from GRB 221009A (Sci. Adv., KM2A ~13 TeV maximum)",
+          "url": "https://doi.org/10.1126/sciadv.adj2778",
           "type": "paper"
         },
         {

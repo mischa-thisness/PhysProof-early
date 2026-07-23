@@ -429,9 +429,9 @@
       "level": 1,
       "title": "Gate Lucid-700/Building-800 milestone tiers AFTER fixing the provenance recount",
       "rationale": "HIGH. shell.js:5890 renders title='First 700/800 proofs completed' but live headline_done=679<700 (.proof-kind-summary.json). BUT this interacts with the P-provenance proposal: the s677 recount dropped 811->679 partly via a scanner bug that mis-buckets ~55 moved-but-live proofs as 'vanished'; re-crediting them lifts the count to ~734>700, legitimately clearing the 700 tier. ORDER: fix the scanner -> rerun recount -> THEN decide if the tier needs a hedge or is honestly reached. Do NOT just hide the tier (over-corrects for a wrong-low count). See META/parallel-audit-2026-06-20.md (audit w8xdk2920). (verified by adversarial re-check: verbatim title strings + 679 source + 811->679 history reproduced).",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-07-23T15:55:08Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-06-20-002",
@@ -441,9 +441,9 @@
       "level": 2,
       "title": "Fix provenance scanner: tree-search before bucketing a decl 'vanished' (66/106 are moved-not-gone)",
       "rationale": "scripts/sorry-scan.sh:569,582-589 keys provenance to entry['file'] only and never searches the rest of the tree, so a theorem that moved file is bucketed 'vanished' (glossed at :525 as 'math no longer exists as a proof'). Re-running the scanner's own DECL_RE over PhysProof/ shows 66/106 'vanished' decls still exist as genuine sorry-free proofs elsewhere (e.g. hille_yosida_forward @ HilleYosida.lean:118; SU2_double_covers_SO3 @ SpecialOrthogonalGroup.lean:2136; neural_extends_bf_gap_detection_unconditional moved to NeuralGapDetection.lean:1734); 55/66 lack a present-bucket entry and were dropped from the 679 headline. Add a moved-decl reconciliation pass, re-credit relocated proofs to 'present', reword CLAUDE.md:330 + the 974745d98 commit narrative so 'vanished' is not glossed as deletion. Accounting bug, not fabrication. See META/parallel-audit-2026-06-20.md (audit w8xdk2920). (verified: rebuilt DECL_RE+_norm_decl, reproduced 66/40 split, read 2 proof bodies in full).",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-07-23T15:55:08Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-06-20-003",
@@ -453,9 +453,9 @@
       "level": 1,
       "title": "Stop labeling the full 679 'done' as '(genuine proofs)' in CLAUDE.md AUTO-STATE",
       "rationale": "CLAUDE.md:329 reads '- Done: 679 (genuine proofs, provenance-verified)' but only 586 of the 679 are proof_kind=genuine (20 specified + 73 axiom-discharged = 93 non-genuine). This is the exact done-vs-genuine conflation the project's own framework exists to prevent (README:7), in the file loaded as ground truth each session; README:177/394/527 decompose it correctly. Change the AUTO-STATE generator to 'Done (headline): 679 = 586 genuine + 20 specified + 73 axiom-discharged + 1 vacuous' or drop the '(genuine proofs)' parenthetical. See META/parallel-audit-2026-06-20.md (audit w8xdk2920). (verified: CLAUDE.md:329 + JSON counts reproduced verbatim; 679-586=93=20+73).",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-07-23T15:55:08Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-06-20-004",
@@ -465,9 +465,9 @@
       "level": 1,
       "title": "Fix two self-contradicting public surfaces: validation prose 199->224 + jacobson glossary 'open'",
       "rationale": "(a) shell.js prose (1183/1263/1343/1345/1347/1367 + fallback ||199 at 14882) hardcodes '199 experiments / 197 pass / 2 fail' while data/experiment-benchmark.json AND the same dashboard's live validation panel (shell.js:2387/2488/2523/6463 via ebStats) report 224/221/3 \u2014 the dashboard contradicts its own data-driven panel; data-drive the literals from ebStats. (b) glossary.js #jacobson-equation-of-state calls null_determines_tensor an 'open sorry / work-in-progress' but JacobsonDerivation.lean:286 is a ~250-line sorry-free proof (assert_no_sorry @ :737, proved s166 d9585e5ba) and the sibling #einstein-from-thermodynamics correctly calls it 'genuinely complete'; fix the entry to match source+sibling. Both are conservative under-claims but real self-contradictions. See META/parallel-audit-2026-06-20.md (audit w8xdk2920). (verified: prose counts + JSON stats reproduced; full jacobson proof body read, sibling contradiction confirmed).",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-07-23T15:55:08Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-06-20-005",
@@ -477,9 +477,9 @@
       "level": 1,
       "title": "Doc/literal drift cleanup bundle (integrity 24->27, 6 dead YM paths, Triangle.lean, 811/812/723 literals, +2)",
       "rationale": "Low-severity stale surfaces, itemized in the META report: (i) CLAUDE.md:204 '24 standalone checks' vs Makefile:343+AUDIT-PROTOCOL.md '27'; (ii) 6 dead (extend) paths in the always-load YANG-MILLS-CONSTRUCTION.md (Tempered/CompactSimple/FockSpace/Wightman-Axioms/OS-Axioms/Wilson \u2014 real paths in META report) misleading the build queue; (iii) 4 stale 'InformationThermodynamics/Triangle.lean' refs in TRIANGLE-PATTERN.md:37/51/215 + PROOF-PATTERNS.md:54 (renamed ThermoTriangle.lean); (iv) stale 811/812/723-genuine literals in shell.js:16250/5881 + bundled-data.js:470 (live genuine=586) \u2014 add 'as of session N' stamps or data-drive; (v) AUDIT-PROTOCOL.md:42 '38 axioms / 95/174 nodes' vs live 166/296; (vi) glossary #self-adjoint-operator 'assert_no_sorry guard' names wrong theorems (file still genuinely sorry-free). All non-Lean surface/doc edits. See META/parallel-audit-2026-06-20.md (audit w8xdk2920).",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-07-23T15:55:08Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-06-23-001",
@@ -489,9 +489,9 @@
       "level": 2,
       "title": "Address moderate drift detected by meta-review 2026-06-23",
       "rationale": "Meta-review flagged moderate drift. FAIL: vacuous count non-zero: 1 (should always be 0). WARN: anchor regressions: awareness; per-session avg over 20: manual=5.7/15 \u00b7 thinking=0.0/3 \u00b7 svg=1.4/1; 1 vocabulary-ban violation(s) \u2014 verify evidence; 1102 non-standard stop reasons: {'budget_pct': 8, 'budget_exhausted': 1, 'regime_error': 4, 'regime_land': 9, 'svg_overlap': 1090, 'regime_land_informational': 24, 'svg_missing': 1, 'end_session_failed': 5, 'user_loop_end': 1}. See META/review-2026-06-23.md for full detail. Auto-drafted by meta-review.py.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "expired",
+      "resolved_at": "2026-07-23T15:55:08Z",
+      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
     },
     {
       "id": "prop-2026-07-05-001",
@@ -549,6 +549,18 @@
       "level": 2,
       "title": "Triage the 8 degenerate-witness mode-b sites (supersedes/extends prop-2026-06-12-001 with s711 detector evidence)",
       "rationale": "detect-degenerate-witness.py (s711, corpus-gated 10/10) found 8 done theorems closed via degenerate witnesses on its first live run \u2014 all disclosed in prose, none hidden, but each blocks wiring the honest gate form (make degenerate-witness-gate) into CI. Each needs ONE of: (a) in-source 'degenerate-by-design' acknowledgment + justifying comment (right for it_from_bit_for_predictions, whose zero-Hamiltonian instance is arguably the theorem's point), or (b) reopen/restate + registry entry. The 8: (1) yang_mills_continuum_limit_unconditional (ContinuumLimit.lean:322, s248 constant witness gap(a)=1 \u2014 the EXACT shape LatticeLimit.lean:187 refuses in writing; same escape, opposite rulings; strongest reopen candidate); (2) Wightman_to_OS (Reconstruction.lean:1951, trivialOSTheory stub \u2014 the escape the registry refuses 40 lines above for its sibling); (3) timeOrderedProduct_causal_factorization_unconditional (EpsteinGlaser.lean:331, point-evaluation witness, s469 finding admits no Bogoliubov content); (4) typeCheck_rm_simulable (Soundness.lean:427, single-halt-RM weak witness); (5-7) bits_to_geometry / geometry_to_gravity / gravity_to_matter_unconditional (PregeometryTarget.lean, placeholder LorentzianManifold volume:=0 + id embedding); (8) it_from_bit_for_predictions (PredictionEquivalence.lean:386, deliberate concrete instance \u2014 cleanest degenerate-by-design candidate). Overlaps prop-2026-06-12-001's 4 named companions (that proposal expires ~2026-07-12; this one carries the machine evidence forward). Estimated: 1 focused session; each site is either a 3-line acknowledgment or a restate-with-sorry per the witness-depth policy.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
+    },
+    {
+      "id": "prop-2026-07-23-001",
+      "created_at": "2026-07-23T15:55:06Z",
+      "expires_at": "2026-08-22T15:55:06Z",
+      "session": 726,
+      "level": 2,
+      "title": "Address moderate drift detected by meta-review 2026-07-23",
+      "rationale": "Meta-review flagged moderate drift. FAIL: vacuous count non-zero: 1 (should always be 0). WARN: per-session avg over 20: manual=6.3/15 \u00b7 thinking=0.0/3 \u00b7 svg=5.0/1; 1 vocabulary-ban violation(s) \u2014 verify evidence; 1111 non-standard stop reasons: {'budget_pct': 8, 'budget_exhausted': 1, 'regime_error': 4, 'regime_land': 9, 'svg_overlap': 1092, 'regime_land_informational': 24, 'svg_missing': 2, 'end_session_failed': 8, 'user_loop_end': 1, 'svg_twin_missing': 2, 'lifecycle_step_killed': 1}. See META/review-2026-07-23.md for full detail. Auto-drafted by meta-review.py.",
       "status": "open",
       "resolved_at": null,
       "resolution_note": null

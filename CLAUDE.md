@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-16T20:33:24-06:00 -->
+<!-- Last updated: 2026-07-23T09:55:09-06:00 -->
 
 ## Current Project State
 
@@ -349,15 +349,17 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       724 sessions
+       726 sessions
 
 ### Next Priority
-1. **Pass-28 residue tranche**: the RESCOPED items beyond the drained halves
-   (the wave verdicts minus 48 half items minus the extras landed here) —
-   price a fresh half-split; fold in the Arute uncertainty-deflation item and
-   the `aspect1982_disjoint_from_2015_trio` subsumption check (s723 carry).
-2. **Deliberate value-refresh items** (band-touching, need their own verify
-   pass): G_F …87→…88 digit; α_s(m_τ) 0.330(14)→0.312(15) with the running/
-   disjointness theorems re-proved.
-3. **Riemann carry decision** (4th consecutive narrative): one bounded
+1. **Bounded-case `Represents` corollary** — upgrade
+   `DiagonalMassGap.diagSpectralMeasure`'s honesty note into a theorem
+   (`diagGapOperator` vs `integralUnbounded` at bounded symbols; the
+   maximal domain is ⊤ there). Small, same bricks.
+2. **`weighted_stepFun_L2_convergence` discharge** (Tier-0, named ~50
+   LOC dominated-convergence application) — now doubly valuable: it is
+   one of only two debt axioms left in the Berry–Keating witness
+   closure.
+3. **The spectral general case** stays the alternation's other pole
+   (tie law `E(S) = 1_S(T)` beyond the diagonal; multi-session). NOTE:
 - …(truncated — see latest journal)
