@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-23T10:51:56.277238",
+  "generated": "2026-07-23T11:21:57.875002",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -26768,6 +26768,30 @@
       "sorry_refs": [
         "integralBounded_indicatorBdd_tendsto_axiom"
       ]
+    },
+    {
+      "description": "**Worked.** The full bank-verify-build-audit chain in one arc: recon",
+      "session": 729,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't.** Nothing failed this iteration. The near-miss worth",
+      "session": 729,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The continuous-twin swap is mechanical when the twin API is",
+      "session": 729,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "A def-body swap propagates axiom-freedom to every downstream theorem",
+      "session": 729,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -30984,6 +31008,16 @@
       "type": "discovery",
       "context": "st_a7_path_b",
       "description": "ST-A7 recon returned STRICTLY BETTER than the asked prize: the clamp route (continuous ramp max(-N,min(N,t)) replacing the hard truncation cut) is FEASIBLE as an additive parallel calculus, and its window-projection density replacement drops BOTH PVM debt axioms \u2014 endgame: the Berry-Keating witness "
+    },
+    {
+      "type": "strategy",
+      "context": "session_729",
+      "description": "session 729: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "spectralUnitaryOp_swap",
+      "description": "Stage 1 ST-A7 path-b: swapping spectralUnitaryOp body from measurable integralBounded to axiom-free integralBoundedContinuous; 5 proofs to re-point onto continuous twins"
     }
   ],
   "effectiveness": [
@@ -36197,10 +36231,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3660,
+    "journal_insights": 3664,
     "successful_attempts": 320,
     "failed_attempts": 220,
-    "activity_events": 86,
+    "activity_events": 88,
     "effectiveness_scored": 340
   },
   "by_module": {

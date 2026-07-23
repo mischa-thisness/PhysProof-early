@@ -318,12 +318,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-23T10:52:36-06:00 -->
+<!-- Last updated: 2026-07-23T11:22:38-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 7
@@ -349,17 +349,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       728 sessions
+       729 sessions
 
 ### Next Priority
-1. **Stage 1: the `spectralUnitaryOp` swap** (per the bank; re-verify
-   anchors by declaration name first). Half-session, single file,
-   certificate pins included.
-2. **Stage 0: the three continuous-namespace API lemmas** (norm bound,
-   positivity, windowed bound + private-proof extraction) — the
-   mathematical prerequisites for Stage 2.
-3. **Stages 2-3: the clamp calculus + RepresentsC + BK restatement** —
-   2-3 further sessions; never one-shot.
-4. **Prediction (calibration hook, gap-kinds declared):** Stage 1
-   (interface-kind) lands in ≤ half a session with all five re-pointed
-- …(truncated — see latest journal)
+1. **Stage 0** (three continuous-namespace API lemmas + the
+   window-machinery extraction from the private proof) — one dedicated
+   session, mathematical-kind; the bank's per-lemma routes are named.
+2. **Stages 2-3** (clamp calculus; RepresentsC + BK restatement +
+   double-axiom drop) — after Stage 0; never one-shot.
+3. **Prediction (calibration hook):** Stage 0 produces either all three
+   lemmas in one dedicated session or a named sub-gap in the windowed
+   bound (the extraction is the risk term); the positivity lemma closes
+   first and cheapest of the three.
