@@ -1,0 +1,100 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, 'Cascadia Code', Menlo, monospace">
+<!-- LAYOUT
+  zones: title y<=48 | art 62..222 | metrics 238..276 | attribution 286..296 (gutters 50-60, 225-235, 278-285 clear)
+  (16, 20, 430, 12, "SESSION 727 — the plateau: bounded symbols certify for free")
+  (16, 34, 480, 8, "diagGapOperator_represents lands first-try; the s719 honesty note closes")
+  (16, 46, 150, 9, "BOUNDED SYMBOL, CONSTANT LADDER")
+  (390, 46, 65, 9, "THE COROLLARY")
+  (650, 46, 95, 9, "THE STALE PRICE TAG")
+  (30, 72, 6, 8, "λ")
+  (204, 103, 10, 8, "M")
+  (216, 222, 45, 8, "rising…")
+  (262, 222, 110, 8, "constant beyond ⌈M⌉")
+  (263, 84, 6, 9, "=")
+  (281, 84, 6, 9, "=")
+  (390, 80, 125, 8, "diagGapOperator_represents")
+  (390, 96, 140, 8, "Represents(diagGap, diagPVM b λ)")
+  (390, 112, 100, 8, "over ANY Hilbert basis")
+  (390, 128, 115, 8, "domain = ⊤ : bound M·‖x‖")
+  (390, 144, 130, 8, "value: constant-sequence limit")
+  (390, 160, 120, 8, "no Parseval · no tail lemma")
+  (390, 176, 120, 8, "s719 honesty note → theorem")
+  (390, 204, 135, 8, "the maximal case (s726) was the")
+  (390, 216, 130, 8, "hard direction; bounded rides it")
+  (650, 80, 140, 8, "AXIOM-DISCHARGE-PROTOCOL Tier-0")
+  (650, 96, 135, 8, "weighted_stepFun: '~50 LOC DCT'")
+  (650, 112, 130, 8, "in-file ST-A7 (s573): pointwise")
+  (650, 126, 128, 8, "step proved FALSE (s342); both")
+  (650, 140, 140, 8, "closures multi-session; 6 sessions")
+  (650, 154, 138, 8, "hit this wall before the scoping")
+  (650, 172, 138, 8, "doc corrected — walls carry their")
+  (650, 184, 115, 8, "true price at both surfaces")
+  (650, 210, 140, 8, "plans rot like values (hb 453 ×3)")
+  (16, 250, 60, 9, "ITERATION 2:")
+  (110, 250, 300, 8, "+~5 kernel theorems · commit 1043b5d16 · builds clean")
+  (16, 266, 470, 8, "pexp-724-01 IMPROVED (0 foreground-kill stops) · prop-2026-07-23-001 filed by meta-review")
+  (16, 294, 480, 8, "predictions: bounded-corollary ≤half-session HELD · weighted_stepFun resolved by ARCHAEOLOGY")
+-->
+  <rect x="0" y="0" width="900" height="300" fill="#0b0e14"/>
+  <text x="16" y="20" fill="#e6edf3" font-size="12" font-weight="bold">SESSION 727 — the plateau: bounded symbols certify for free</text>
+  <text x="16" y="34" fill="#8b949e" font-size="8">diagGapOperator_represents lands first-try; the s719 honesty note closes; a stale Tier-0 price tag corrected</text>
+  <text x="16" y="46" fill="#4a9eff" font-size="9" font-weight="bold">BOUNDED SYMBOL, CONSTANT LADDER</text>
+  <text x="390" y="46" fill="#50fa7b" font-size="9" font-weight="bold">THE COROLLARY</text>
+  <text x="650" y="46" fill="#ffb86c" font-size="9" font-weight="bold">THE STALE PRICE TAG</text>
+
+  <!-- LEFT ART: bounded spectrum below the M-line; ladder rungs go constant -->
+  <line x1="40" y1="210" x2="40" y2="66" stroke="#30363d" stroke-width="1"/>
+  <text x="30" y="72" fill="#8b949e" font-size="8">λ</text>
+  <line x1="40" y1="100" x2="200" y2="100" stroke="#ffb86c" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="204" y="103" fill="#ffb86c" font-size="8">M</text>
+  <g stroke="#4a9eff" stroke-width="2">
+    <line x1="40" y1="200" x2="118" y2="200"/>
+    <line x1="40" y1="175" x2="118" y2="175"/>
+    <line x1="40" y1="150" x2="118" y2="150"/>
+    <line x1="40" y1="128" x2="118" y2="128"/>
+    <line x1="40" y1="108" x2="118" y2="108"/>
+  </g>
+  <g stroke="#ffb86c" stroke-width="1.4" fill="none">
+    <path d="M220 210 v-50 h8"/>
+    <path d="M238 210 v-100 h8"/>
+  </g>
+  <g stroke="#50fa7b" stroke-width="1.4" fill="none">
+    <path d="M256 210 v-120 h8"/>
+    <path d="M274 210 v-120 h8"/>
+    <path d="M292 210 v-120 h8"/>
+  </g>
+  <text x="263" y="84" fill="#50fa7b" font-size="9">=</text>
+  <text x="281" y="84" fill="#50fa7b" font-size="9">=</text>
+  <text x="216" y="222" fill="#ffb86c" font-size="8">rising…</text>
+  <text x="262" y="222" fill="#50fa7b" font-size="8">constant beyond ⌈M⌉</text>
+
+  <!-- CENTER ART: the corollary -->
+  <rect x="380" y="64" width="230" height="122" rx="4" fill="#10161d" stroke="#50fa7b"/>
+  <text x="390" y="80" fill="#50fa7b" font-size="8" font-weight="bold">diagGapOperator_represents</text>
+  <text x="390" y="96" fill="#e6edf3" font-size="8">Represents(diagGap, diagPVM b λ)</text>
+  <text x="390" y="112" fill="#e6edf3" font-size="8">over ANY Hilbert basis</text>
+  <text x="390" y="128" fill="#8b949e" font-size="8">domain = ⊤ : bound M·‖x‖</text>
+  <text x="390" y="144" fill="#8b949e" font-size="8">value: constant-sequence limit</text>
+  <text x="390" y="160" fill="#8b949e" font-size="8">no Parseval · no tail lemma</text>
+  <text x="390" y="176" fill="#4a9eff" font-size="8">s719 honesty note → theorem</text>
+  <text x="390" y="204" fill="#8b949e" font-size="8">the maximal case (s726) was the</text>
+  <text x="390" y="216" fill="#8b949e" font-size="8">hard direction; bounded rides it</text>
+
+  <!-- RIGHT ART: the stale price tag -->
+  <rect x="640" y="64" width="244" height="128" rx="4" fill="#161b22" stroke="#ffb86c"/>
+  <text x="650" y="80" fill="#ffb86c" font-size="8" font-weight="bold">AXIOM-DISCHARGE-PROTOCOL Tier-0</text>
+  <text x="650" y="96" fill="#ff6b6b" font-size="8" text-decoration="line-through">weighted_stepFun: '~50 LOC DCT'</text>
+  <text x="650" y="112" fill="#e6edf3" font-size="8">in-file ST-A7 (s573): pointwise</text>
+  <text x="650" y="126" fill="#e6edf3" font-size="8">step proved FALSE (s342); both</text>
+  <text x="650" y="140" fill="#e6edf3" font-size="8">closures multi-session; 6 sessions</text>
+  <text x="650" y="154" fill="#e6edf3" font-size="8">hit this wall before the scoping</text>
+  <text x="650" y="172" fill="#50fa7b" font-size="8">doc corrected — walls carry their</text>
+  <text x="650" y="184" fill="#50fa7b" font-size="8">true price at both surfaces</text>
+  <text x="650" y="210" fill="#8b949e" font-size="8">plans rot like values (hb 453 ×3)</text>
+
+  <!-- METRICS -->
+  <text x="16" y="250" fill="#e6edf3" font-size="9" font-weight="bold">ITERATION 2:</text>
+  <text x="110" y="250" fill="#e6edf3" font-size="8">+~5 kernel theorems · commit 1043b5d16 · builds clean (2901 / 8287 jobs)</text>
+  <text x="16" y="266" fill="#8b949e" font-size="8">pexp-724-01 IMPROVED (0 foreground-kill stops) · prop-2026-07-23-001 filed by meta-review (L2, open for Mischa)</text>
+  <text x="16" y="294" fill="#8b949e" font-size="8">predictions: bounded-corollary ≤half-session HELD · weighted_stepFun resolved to the named-gap leg by ARCHAEOLOGY</text>
+</svg>

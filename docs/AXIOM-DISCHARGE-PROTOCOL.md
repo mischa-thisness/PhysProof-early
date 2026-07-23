@@ -52,12 +52,20 @@ ourselves in-house. Mathlib lookup remains step 1 of the attempt ladder
   into PhysProof's `Foundations/Metatheory/`. Charter-adjacent (not
   YM-specific but blocks the soundness story). ~2 k LOC.
 - `weighted_stepFun_L2_convergence`
-  (`Analysis/UnboundedOperator/PVMIntegration.lean`) — Lebesgue DCT
-  applied to spectral approximation. In-house target: short proof in
-  the same file once the dominating function is named. Mathlib's
-  `MeasureTheory.tendsto_integral_of_dominated_convergence` is reused;
-  the missing piece is the application, which we write. Charter Layer 1.
-  ~50 LOC.
+  (`Analysis/UnboundedOperator/PVMIntegration.lean`) — **NOT the ~50 LOC
+  DCT application this entry once claimed** (stale-plan correction, s727;
+  the in-file ST-A7 scoping at the axiom's docstring is authoritative).
+  The s253 factored pointwise step was proved FALSE for general
+  measurable `f` (s342 counterexample: indicator of dyadic rationals;
+  false axiom retired s402), and six sessions (161–252) hit the same
+  plumbing gap. Two honest paths, both multi-session (charter Layer 1):
+  (a) the averaged dyadic form via conditional expectation + Mathlib
+  martingale L² convergence, or (b) resolvent-first reconstruction of
+  the measurable calculus through the axiom-free continuous route
+  (`resolventFun_continuous` is the lever). The continuous-`f` route is
+  already axiom-free (ST-A6, s573, mechanically pinned by
+  `PVMIntegrationAxiomAudit.lean`). Treat as a wall with a named
+  referent, not a Tier-0 quick win.
 - `typeCheck_sound` — discharges from `IsDefEq.*` after those land.
   Composition lemma; ~50 LOC.
 
