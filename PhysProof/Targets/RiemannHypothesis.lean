@@ -153,6 +153,7 @@ import Mathlib
 import PhysProof.Linter
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import PhysProof.Analysis.UnboundedOperator.DiagonalPointSpectrum
+import PhysProof.Analysis.UnboundedOperator.DiagonalRepresents
 import Mathlib.Util.AssertNoSorry
 
 noncomputable section
@@ -683,35 +684,48 @@ quantization of `H = xp`), no critical-line information (the ordinates
 are consumed as given reals; nothing forces `Re s = 1/2`).
 
 **Axiom trail** (all registered Mathlib-debt, machine-checked by the
-`#print axioms` below): `spectral_theorem_axiom` (spectral measure +
-representation), the two PVM-integration axioms it rides on
+`#print axioms` below). Since session 726 the spectral measure is
+CONSTRUCTED — `diagPVM` (s717) + the `Represents` bridge
+(`diagPVM_represents_diagOpMax`, `DiagonalRepresents.lean`) — so
+`spectral_theorem_axiom` is GONE from this witness's closure. What
+remains: the two PVM-integration axioms
 (`weighted_stepFun_L2_convergence`,
-`integralBounded_indicatorBdd_tendsto_axiom`), and
+`integralBounded_indicatorBdd_tendsto_axiom`) — these ride the
+*statement* of `Represents` itself (the definitions of `integralBounded`
+on measurable truncations and of `integralUnbounded`'s dense domain),
+not the retired axiom — and
 `nelson_analytic_vector_ess_self_adjoint_axiom` (self-adjointness of
 `diagOpMax` via the closure route). NOT
-`berry_keating_operator_existence_axiom`. -/
+`berry_keating_operator_existence_axiom`, and NOT
+`spectral_theorem_axiom`. -/
 
-/-- **Spectral measure for the zeta-ordinate diagonal operator** — produced
-    by the in-house spectral theorem (`spectral_theorem`, backed by the
-    registered Mathlib-debt axiom `spectral_theorem_axiom`) applied to the
-    self-adjoint `zetaDiagonalOperator` of
-    `Analysis/UnboundedOperator/DiagonalPointSpectrum.lean`. -/
+/-- **Spectral measure for the zeta-ordinate diagonal operator** —
+    CONSTRUCTED (session 726), not chosen from an axiom's existential: the
+    s717 diagonal projection-valued measure `diagPVM` over the standard
+    Hilbert basis of `ℓ²(ℕ, ℂ)`, at the zeta-ordinate symbol. Until s726
+    this def was `Classical.choose (spectral_theorem …).exists`, riding the
+    registered Mathlib-debt axiom `spectral_theorem_axiom`; the
+    `DiagonalRepresents.lean` bridge (s726) makes the constructive measure
+    carry the same `Represents` guarantee, so the axiom is retired from
+    this witness's closure. -/
 noncomputable def diagonalBKSpectralMeasure :
     SpectralMeasure UnboundedOperator.zetaDiagonalOperator
       UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint :=
-  Classical.choose
-    (spectral_theorem UnboundedOperator.zetaDiagonalOperator
-      UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint).exists
+  ⟨UnboundedOperator.diagPVM UnboundedOperator.stdHilbertBasis
+    UnboundedOperator.zetaOrdinateEnum⟩
 
-/-- The chosen spectral measure represents the zeta-ordinate diagonal
-    operator — the defining property of the `Classical.choose` witness. -/
+/-- The constructed spectral measure represents the zeta-ordinate diagonal
+    operator — the s726 `Represents` bridge
+    (`diagPVM_represents_diagOpMax`) instantiated at the zeta-ordinate
+    enumeration. Domain equality and value agreement are THEOREMS about
+    the constructed measure, not properties of a chosen witness. -/
 theorem diagonalBKSpectralMeasure_represents :
     diagonalBKSpectralMeasure.Represents
       UnboundedOperator.zetaDiagonalOperator
       UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint :=
-  Classical.choose_spec
-    (spectral_theorem UnboundedOperator.zetaDiagonalOperator
-      UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint).exists
+  UnboundedOperator.diagPVM_represents_diagOpMax
+    UnboundedOperator.zetaOrdinateEnum
+    UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint
 
 /-- **The diagonal Berry-Keating witness** — a `BerryKeatingOperator` on
     `ℓ²(ℕ, ℂ)` assembled from the zeta-ordinate diagonal operator.
@@ -721,8 +735,10 @@ theorem diagonalBKSpectralMeasure_represents :
       ordinates (countable by Mathlib's discreteness of the zero set);
     * `isSelfAdjoint` — s596 diagonal arc (inherits the Nelson
       Mathlib-debt axiom);
-    * `spectralMeasure` / `represents` — in-house `spectral_theorem`
-      (inherits `spectral_theorem_axiom`);
+    * `spectralMeasure` / `represents` — CONSTRUCTED since s726: the s717
+      `diagPVM` + the `DiagonalRepresents` bridge (no
+      `spectral_theorem_axiom`; the two PVM-integration debt axioms
+      remain via the `Represents` statement itself);
     * `zerosAreEigenvalues` — genuine: each nontrivial zero's `isZero`
       field feeds `zetaZero_im_mem_pointSpectrum`, whose eigenvector is
       the explicit basis vector at the enumeration index (standard
@@ -748,9 +764,11 @@ noncomputable def diagonalBerryKeatingOperator :
     Significance (statement-verification, not number theory): this shows
     the conclusion of `berryKeatingConjecture_unconditional` does NOT
     capture the Berry-Keating conjecture. Axiom trail printed in the
-    inline-validation block: `spectral_theorem_axiom` + its two
-    PVM-integration axioms + `nelson_analytic_vector_ess_self_adjoint_axiom`
-    only — `berry_keating_operator_existence_axiom` is absent, so its
+    inline-validation block (s726 re-founding): the two PVM-integration
+    Mathlib-debt axioms + `nelson_analytic_vector_ess_self_adjoint_axiom`
+    only — `spectral_theorem_axiom` retired via the constructive
+    `diagPVM` + `Represents` bridge, and
+    `berry_keating_operator_existence_axiom` absent as before, so its
     genuine debt content is precisely its critical-line reconstruction
     clause, which no diagonal trick can supply. -/
 theorem berryKeatingOperator_exists_diagonal :
@@ -927,11 +945,14 @@ theorem connesTraceFormula : ConnesTraceFormulaHolds :=
 #check @diagonalBerryKeatingOperator
 #check @berryKeatingOperator_exists_diagonal
 
--- Session 711 axiom hygiene: the diagonal witness must NOT depend on
--- berry_keating_operator_existence_axiom — only on the spectral-theorem
--- and Nelson Mathlib-debt axioms (+ kernel set). This is the machine-
--- checked content of the statement-verification catch: bare
--- BerryKeatingOperator existence carries no Berry-Keating debt.
+-- Session 711 axiom hygiene, tightened s726: the diagonal witness must NOT
+-- depend on berry_keating_operator_existence_axiom NOR (since the s726
+-- re-founding on the constructive diagPVM + Represents bridge) on
+-- spectral_theorem_axiom — only on the two PVM-integration Mathlib-debt
+-- axioms (statement-level dependencies of Represents itself) and the
+-- Nelson axiom (+ kernel set). This is the machine-checked content of the
+-- statement-verification catch: bare BerryKeatingOperator existence
+-- carries no Berry-Keating debt, and now no spectral-theorem debt either.
 #print axioms diagonalBerryKeatingOperator
 #print axioms berryKeatingOperator_exists_diagonal
 

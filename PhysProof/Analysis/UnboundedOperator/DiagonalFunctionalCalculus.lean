@@ -259,6 +259,29 @@ lemma tendsto_stepScalar (f : ℝ → ℂ) {t : ℝ} (hct : ContinuousAt f t) :
     · linarith [le_abs_self t]
   rw [stepScalar_eq, if_pos hmem]
 
+/-- **Exact sampling at integer points** (s726): at an integer `t = j`, the
+    dyadic grid contains `j` at every level, and the left-closed cells make
+    the left-endpoint sample exact — `stepScalar f n j = f j` for all
+    `n > |j|`, hence convergence at `j` holds with NO continuity hypothesis.
+    This is the escape hatch that lets truncation symbols (discontinuous
+    exactly at the integer cut `±N`) ride the diagonal tie. -/
+lemma tendsto_stepScalar_intCast (f : ℝ → ℂ) (j : ℤ) :
+    Tendsto (fun n => stepScalar f n ((j : ℝ))) atTop (nhds (f (j : ℝ))) := by
+  refine tendsto_const_nhds.congr' ?_
+  filter_upwards [Filter.eventually_gt_atTop ⌈|(j : ℝ)|⌉₊] with n hn
+  have habs : |(j : ℝ)| < (n : ℝ) := lt_of_le_of_lt (Nat.le_ceil _) (by exact_mod_cast hn)
+  have hmem : (j : ℝ) ∈ Set.Ico (-(n : ℝ)) (n : ℝ) := by
+    rw [Set.mem_Ico]
+    exact ⟨by linarith [neg_abs_le (j : ℝ)], by linarith [le_abs_self (j : ℝ)]⟩
+  have h2n : (0 : ℝ) < (2 : ℝ)^n := pow_pos two_pos n
+  have hfloor : ⌊(j : ℝ) * (2 : ℝ)^n⌋ = j * 2^n := by
+    rw [show ((j : ℝ) * (2 : ℝ)^n) = ((j * 2^n : ℤ) : ℝ) by push_cast; ring]
+    exact Int.floor_intCast _
+  rw [stepScalar_eq, if_pos hmem, hfloor]
+  congr 1
+  push_cast
+  field_simp
+
 /-! ### The generalized vanishing lemma on `ℓ²`
 
 s717's `tendsto_mulLp_norm_zero` kills symbols that are *eventually zero* in
@@ -405,14 +428,19 @@ lemma stepApprox_diagPVM_repr (b : HilbertBasis ι ℂ H) (lam : ι → ℝ)
   rw [Finset.sum_mul]
   exact Finset.sum_congr rfl (fun k _ => by ring)
 
-/-- **The convergence engine**: for `f` bounded and continuous at every
-    eigenvalue, the step approximations of the diagonal PVM converge
-    pointwise on `H` to the diagonal operator with symbol `f ∘ lam`.
+/-- **The convergence engine, pointwise-sampling form** (s726 refactor of the
+    s718 engine): for `f` bounded with `stepScalar f n (lam i) → f (lam i)`
+    at every eigenvalue — the exact hypothesis the deficit argument consumes —
+    the step approximations of the diagonal PVM converge pointwise on `H` to
+    the diagonal operator with symbol `f ∘ lam`. Continuity at each
+    eigenvalue (`tendsto_stepScalar`) and integer eigenvalue-values
+    (`tendsto_stepScalar_intCast`) are the two sufficient conditions in use.
     The deficit is a `mulLp` with pointwise-null uniformly-bounded symbol,
     killed by `tendsto_mulLp_norm_zero_of_pointwise`. -/
-lemma stepApprox_diagPVM_tendsto_diagOnBasis (b : HilbertBasis ι ℂ H)
+lemma stepApprox_diagPVM_tendsto_diagOnBasis_of_pointwise (b : HilbertBasis ι ℂ H)
     (lam : ι → ℝ) (f : ℝ → ℂ) (C : ℝ) (hf : ∀ t, ‖f t‖ ≤ C)
-    (hct : ∀ i, ContinuousAt f (lam i)) (x : H) :
+    (hpt : ∀ i, Tendsto (fun n => stepScalar f n (lam i)) atTop (nhds (f (lam i))))
+    (x : H) :
     Tendsto (fun n => (stepApprox (diagPVM b lam) f n) x) atTop
       (nhds (diagOnBasis b (fun i => f (lam i)) C (fun i => hf (lam i)) x)) := by
   rw [← tendsto_sub_nhds_zero_iff, tendsto_zero_iff_norm_tendsto_zero]
@@ -440,7 +468,17 @@ lemma stepApprox_diagPVM_tendsto_diagOnBasis (b : HilbertBasis ι ℂ H)
     rw [← LinearIsometryEquiv.norm_map b.repr, hkey n]
   simp only [hnorm]
   exact tendsto_mulLp_norm_zero_of_pointwise (b.repr x) _ (C + C) hχbdd
-    (fun i => by simpa using (tendsto_stepScalar f (hct i)).sub_const (f (lam i)))
+    (fun i => by simpa using (hpt i).sub_const (f (lam i)))
+
+/-- **The convergence engine** (s718 original, now a corollary): continuity
+    at every eigenvalue supplies the pointwise-sampling hypothesis. -/
+lemma stepApprox_diagPVM_tendsto_diagOnBasis (b : HilbertBasis ι ℂ H)
+    (lam : ι → ℝ) (f : ℝ → ℂ) (C : ℝ) (hf : ∀ t, ‖f t‖ ≤ C)
+    (hct : ∀ i, ContinuousAt f (lam i)) (x : H) :
+    Tendsto (fun n => (stepApprox (diagPVM b lam) f n) x) atTop
+      (nhds (diagOnBasis b (fun i => f (lam i)) C (fun i => hf (lam i)) x)) :=
+  stepApprox_diagPVM_tendsto_diagOnBasis_of_pointwise b lam f C hf
+    (fun i => tendsto_stepScalar f (hct i)) x
 
 /-! ### The functional-calculus tie -/
 
@@ -487,6 +525,27 @@ theorem integralBounded_diagPVM_of_continuousAt (b : HilbertBasis ι ℂ H)
   exact tendsto_nhds_unique
     (integralBounded_tendsto_stepApprox_meas (diagPVM b lam) f ⟨C, hf⟩ hm x)
     (stepApprox_diagPVM_tendsto_diagOnBasis b lam f C hf hct x)
+
+/-- **Measurable-integral tie, pointwise-sampling hypothesis** (s726): the
+    honest maximal reach of the dyadic calculus stated on the hypothesis the
+    proof actually consumes — `stepScalar f n (lam i) → f (lam i)` at every
+    eigenvalue. Covers symbols continuous at each eigenvalue AND symbols
+    whose discontinuities sit at integers hit by eigenvalues (the truncation
+    symbols `truncFun idℂ N`, discontinuous exactly at `±N`, via
+    `tendsto_stepScalar_intCast`). Same axiom-inheritance note as
+    `integralBounded_diagPVM_of_continuousAt`: the statement's subject
+    carries the `weighted_stepFun_L2_convergence` Mathlib-debt axiom; the
+    proof adds nothing beyond limit uniqueness. -/
+theorem integralBounded_diagPVM_of_pointwise (b : HilbertBasis ι ℂ H)
+    (lam : ι → ℝ) (f : ℝ → ℂ) (C : ℝ) (hf : ∀ t, ‖f t‖ ≤ C)
+    (hm : Measurable f)
+    (hpt : ∀ i, Tendsto (fun n => stepScalar f n (lam i)) atTop (nhds (f (lam i)))) :
+    integralBounded (diagPVM b lam) f ⟨C, hf⟩ hm
+      = diagOnBasis b (fun i => f (lam i)) C (fun i => hf (lam i)) := by
+  ext x
+  exact tendsto_nhds_unique
+    (integralBounded_tendsto_stepApprox_meas (diagPVM b lam) f ⟨C, hf⟩ hm x)
+    (stepApprox_diagPVM_tendsto_diagOnBasis_of_pointwise b lam f C hf hpt x)
 
 /-- The tie for `integralBounded` at globally continuous `f`, via the
     agreement lemma `integralBoundedContinuous_eq_integralBounded`. (Same

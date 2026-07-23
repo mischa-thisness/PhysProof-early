@@ -3806,10 +3806,15 @@ theorem integralBoundedContinuous_adjoint
     hRHS.congr (fun n => (hstep_eq n).symm)
   exact tendsto_nhds_unique hLHS hRHS'
 
-private def truncFun (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
+/-- Level-`n` truncation of `f`: keep `f t` where `‖f t‖ ≤ n`, zero elsewhere.
+The `integralUnbounded` domain and value are characterized through the
+truncated integrals `integralBounded E (truncFun f n)`. Public (was private,
+s726) so downstream files can state those characterizations — see
+`mem_integralUnbounded_domain_iff` / `integralUnbounded_apply_eq_of_tendsto`. -/
+def truncFun (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
   fun t => if ‖f t‖ ≤ (n : ℝ) then f t else 0
 
-private theorem truncFun_bdd (f : ℝ → ℂ) (n : ℕ) :
+theorem truncFun_bdd (f : ℝ → ℂ) (n : ℕ) :
     ∃ (C : ℝ), ∀ (t : ℝ), ‖truncFun f n t‖ ≤ C := by
   exact ⟨n, fun t => by
     unfold truncFun
@@ -3817,7 +3822,7 @@ private theorem truncFun_bdd (f : ℝ → ℂ) (n : ℕ) :
     · exact h
     · simp⟩
 
-private theorem truncFun_measurable (f : ℝ → ℂ) (n : ℕ) (hf : Measurable f) :
+theorem truncFun_measurable (f : ℝ → ℂ) (n : ℕ) (hf : Measurable f) :
     Measurable (truncFun f n) := by
   show Measurable (fun t => if ‖f t‖ ≤ (n : ℝ) then f t else 0)
   exact Measurable.ite (measurableSet_preimage (Measurable.norm hf) measurableSet_Iic) hf measurable_const
@@ -4330,6 +4335,33 @@ noncomputable def integralUnbounded (E : ProjectionValuedMeasure H)
   domain := integralDomain E f hf_meas
   domain_dense := integralDomain_dense E f hf_meas
   toFun := integralLinearMap E f hf_meas
+
+/-- **Public domain characterization of `integralUnbounded`** (s726): a vector
+lies in the domain of `∫ f dE` iff the truncated integrals
+`integralBounded E (truncFun f n)` stay norm-bounded at it. Definitional —
+the domain IS `integralDomain`, whose carrier is exactly this set. Public
+wrapper so downstream files (the diagonal `Represents` bridge) can reason
+about the domain without access to the private `integralDomain`. -/
+theorem mem_integralUnbounded_domain_iff (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_meas : Measurable f) (x : H) :
+    x ∈ (integralUnbounded E f hf_meas).domain ↔
+      BddAbove (Set.range (fun n : ℕ =>
+        ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)
+            (truncFun_measurable f n hf_meas)) x‖)) :=
+  Iff.rfl
+
+/-- **Public value characterization of `integralUnbounded`** (s726): on its
+domain, `(∫ f dE) x` is the limit of the truncated integrals — so any
+exhibited limit `l` of `n ↦ (∫ truncFun f n dE) x` IS the value. Wraps the
+private `limUnder` definition via limit uniqueness (`Tendsto.limUnder_eq`). -/
+theorem integralUnbounded_apply_eq_of_tendsto (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_meas : Measurable f) (x : H)
+    (hx : x ∈ (integralUnbounded E f hf_meas).domain) {l : H}
+    (hl : Filter.Tendsto (fun n : ℕ =>
+      (integralBounded E (truncFun f n) (truncFun_bdd f n)
+        (truncFun_measurable f n hf_meas)) x) Filter.atTop (nhds l)) :
+    (integralUnbounded E f hf_meas).toFun ⟨x, hx⟩ = l :=
+  hl.limUnder_eq
 
 end ProjectionValuedMeasure
 
