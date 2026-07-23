@@ -71,6 +71,7 @@ breaks: The factory/allergen picture captures the fail-closed audit mechanism bu
 -/
 
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
+import PhysProof.Analysis.UnboundedOperator.StonesTheorem
 import PhysProof.Util.AssertNotAxiom
 
 open PhysProof ProjectionValuedMeasure
@@ -96,3 +97,24 @@ assert_not_axiom integralBoundedContinuous_zero uses weighted_stepFun_L2_converg
 -- asserting the negation here would (correctly) fail the build. We instead
 -- record its true status with `#print axioms` for the audit trail.
 #print axioms integralBoundedContinuous_eq_integralBounded
+
+-- ============================================================
+-- Stage 1 of ST-A7 path-b (s729, META/st-a7-path-b-program-2026-07-23.md):
+-- `spectralUnitaryOp` swapped its body from the measurable `integralBounded`
+-- to the axiom-free `integralBoundedContinuous` (witness `expFun_continuous`),
+-- and the five unitary-group algebra proofs were re-pointed onto the
+-- continuous twins above. These pins certify that U(t)'s calculus no longer
+-- rides `weighted_stepFun_L2_convergence`. The generator half of Stone's
+-- theorem still statement-inherits the axiom via `Represents` — untouched,
+-- and deliberately NOT asserted here (same policy as the agreement theorem).
+assert_not_axiom expFun_continuous uses weighted_stepFun_L2_convergence
+assert_not_axiom spectralUnitaryOp uses weighted_stepFun_L2_convergence
+assert_not_axiom spectralUnitaryOp_inner_preserving uses weighted_stepFun_L2_convergence
+assert_not_axiom spectralUnitaryOp_surjective uses weighted_stepFun_L2_convergence
+assert_not_axiom spectralUnitaryGroup uses weighted_stepFun_L2_convergence
+assert_not_axiom spectralUnitaryGroup_map_add uses weighted_stepFun_L2_convergence
+assert_not_axiom spectralUnitaryGroup_map_zero uses weighted_stepFun_L2_convergence
+-- `spectralUnitaryGroup_strong_continuity` closes axiom-free too: its proof
+-- rides `integralBoundedContinuous_tendsto_stepApprox` + `tendsto_proj_Ico_to_id`
+-- (both axiom-free) after the s729 re-plumbing, so it is pinned as well.
+assert_not_axiom spectralUnitaryGroup_strong_continuity uses weighted_stepFun_L2_convergence
