@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-23T12:18:11-06:00 -->
+<!-- Last updated: 2026-07-23T13:04:32-06:00 -->
 
 ## Current Project State
 
@@ -349,16 +349,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       730 sessions
+       731 sessions
 
 ### Next Priority
-1. **Stage 2: the clamp unbounded calculus** (`clampId`, the parallel
-   `integralUnboundedContinuous`, monotone-inequality Cauchy via the new
-   positivity lemma, window-projection density via the new windowed
-   bound) — 1-2 dedicated sessions; the bank's break/survive table is
-   the spec.
-2. **Stage 3: RepresentsC + BK restatement + certificates** — after
-   Stage 2; the double-axiom drop is the exit.
-3. **Prediction (calibration hook):** Stage 2's Cauchy leg
-   (mathematical-kind, but now tool-complete) lands in its first
+1. **Stage 3** (the closer): `RepresentsC` + diagonal domain equality +
+   value agreement + BK witness restatement + pins. The builder's
+   surface inventory says everything needed exists; the s726 diagonal
+   proofs transfer with `clampId_of_abs_le` replacing the intCast
+   workaround (SIMPLER than the original).
+2. Then re-price the pillar audit's ledger blockers against
+   prop-2026-07-11-001 (open for Mischa) — after Stage 3 the honest
+   in-house referent story for `berry_keating_spectral_bridge` is
+   materially stronger.
 - …(truncated — see latest journal)
