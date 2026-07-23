@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-23T14:20:11-06:00 -->
+<!-- Last updated: 2026-07-23T17:28:30-06:00 -->
 
 ## Current Project State
 
@@ -349,16 +349,10 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       733 sessions
+       734 sessions
 
 ### Next Priority
-1. **Stage 0** (BorelPVM + D5 port + bank-time certificates +
-   the §0 docstring recordings) — interface-kind, 0.5–1 session.
-2. **prop decisions** for Mischa: -002 (BK field), -001 (drift), plus
-   the aging three; prop-2026-07-05-002 is ~12 days from auto-expiry.
-3. **A detector question for the honesty battery**: an
-   all-sets-quantification lint over `axiom`/`structure` declarations
-   (the two-catches-one-family evidence).
-4. **Prediction (calibration hook):** Stage 0 lands in ≤ 1 session at
-   the (ii) price (300–450 LOC) — interface-kind, drawer-backed. The
-- …(truncated — see latest journal)
+1. Stage 0 (as banked; §8 re-verification first).
+2. The five proposal decisions (Mischa).
+3. The two detector questions from s733 (all-sets-quantification lint;
+   bug-adjacent-to-postmortem sweep) — cheap, high-yield candidates.

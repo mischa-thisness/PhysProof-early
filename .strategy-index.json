@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-23T14:19:30.373684",
+  "generated": "2026-07-23T17:27:49.285258",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -30734,51 +30734,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "session_721",
-      "description": "session 721: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_722",
-      "description": "session 722: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_723",
-      "description": "session 723: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "pass28_verify_tranche",
-      "description": "launching the third verify tranche as an R1-R5 Workflow fleet: 98 pass-27 candidates frozen+committed (2a97ddeec, name-sorted); wave 1 = items 0-39, 40 read-only adversarial verifiers (not-already-landed via full-file read, independent re-derivation, honesty/flip-test audit, build-ready spec); waves"
-    },
-    {
-      "type": "discovery",
-      "context": "pass28_verify_tranche",
-      "description": "R1 met the s709 args trap on first contact: the harness delivers Workflow args as a JSON-encoded STRING, so args.items was undefined and the fail-loud assert (not a silent empty fleet) caught it in 7ms. Fix: parse-tolerant preamble (typeof args === 'string' -> JSON.parse) \u2014 now part of the tranche s"
-    },
-    {
-      "type": "discovery",
-      "context": "weak_mixing_angle_pdg",
-      "description": "side finding #1 landed DEEPER than banked: GUTTest's 0.23121(4) matches NEITHER its 'PDG 2024' label NOR its PTEP-2022 DOI \u2014 primary-source check (rpp2020/rpp2022 PDFs) shows it is the PDG 2020 global fit; 2022 gives 0.23122(4), 2024 gives 0.23129(4). All 13 provenance sites harmonized to PDG 2020; "
-    },
-    {
-      "type": "discovery",
-      "context": "speed_of_gravity",
-      "description": "side finding #2 landed: the file-wide '|c_g/c-1| < 5e-16' appears NOWHERE in Abbott ApJL 848 L13 \u2014 the published bound is the ASYMMETRIC window -3e-15 <= dv/v <= +7e-16 (1.74s arrival gap; 10s emission-delay assumption on the lower edge). Four sites corrected verbatim; the value=1/uncertainty=0 enco"
-    },
-    {
-      "type": "discovery",
-      "context": "pass28_verify_tranche",
-      "description": "R4 warmth check on the wave-2 resume: journal shows 16 fresh wave-2 starts and ZERO wave-1 re-runs \u2014 wave-1 cache-hit rate 40/40 = 100% vs the s711 baseline 0% (where 94 verifier results were lost to prefix divergence). Protocol R1-R3 (frozen args + pure prompts + pre-guarded waves) did exactly what"
-    },
-    {
-      "type": "strategy",
-      "context": "session_724",
-      "description": "session 724: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
       "type": "discovery",
       "context": "fearn_loudon_year_defect",
       "description": "citation was a chimera: the file paired the 1989 JOSA B DOI with the 1987 Optics Communications paper's TITLE. WebSearch confirmed 10.1364/JOSAB.6.000917 = 'Theory of two-photon interference' (1989); harmonized 9 sites || a library card that listed one book's call number under a different book's tit"
@@ -31202,6 +31157,11 @@
       "type": "strategy",
       "context": "session_733",
       "description": "session 733: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_734",
+      "description": "session 734: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -36418,7 +36378,7 @@
     "journal_insights": 3688,
     "successful_attempts": 320,
     "failed_attempts": 220,
-    "activity_events": 94,
+    "activity_events": 86,
     "effectiveness_scored": 340
   },
   "by_module": {
