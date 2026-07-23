@@ -1,126 +1,143 @@
 <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, 'Cascadia Code', Menlo, monospace">
+<!-- LAYOUT
+  zones: title y<=48 | art 62..222 | metrics 238..276 | attribution 286..296 (gutters 50-60, 225-235, 278-285 clear)
+  (16, 20, 403, 12, "SESSION 726 — the analyzer, built: T = ∫")
+  (16, 34, 550, 8, "diagPVM (s717) + dyadic calculus (s718/7")
+  (16, 46, 84, 9, "DIAGONAL OPERATOR")
+  (380, 46, 124, 9, "TWO ROUTES TO THE MEASURE")
+  (644, 46, 153, 9, "WITNESS CLOSURE (#print axioms)")
+  (178, 222, 70, 8, "N = 18 · 28 · 34")
+  (124, 152, 22, 8, "14.13")
+  (124, 123, 22, 8, "21.02")
+  (124, 105, 22, 8, "25.01")
+  (124, 82, 22, 8, "30.42")
+  (124, 71, 22, 8, "32.94")
+  (124, 206, 48, 8, "0 (trivial)")
+  (230, 80, 66, 8, "truncFun idℂ N:")
+  (230, 94, 84, 8, "cut |λ| ≤ N sits at")
+  (230, 108, 75, 8, "INTEGERS — dyadic")
+  (230, 122, 66, 8, "sampling exact:")
+  (230, 158, 79, 8, "n levels = n bits:")
+  (230, 186, 106, 8, "spectrum read bit-by-bit")
+  (230, 138, 64, 9, "⌊N·2ⁿ⌋/2ⁿ = N")
+  (230, 172, 99, 9, "1 0 1 1 0 . 1 0 0 1…")
+  (390, 80, 114, 8, "OLD: Classical.choose from")
+  (390, 94, 97, 8, "spectral_theorem_axiom")
+  (500, 116, 69, 9, "→ retired s726")
+  (390, 136, 128, 8, "NEW: constructed rung by rung")
+  (390, 152, 114, 8, "E(S)=1_S(T) — diagPVM s717")
+  (390, 166, 128, 8, "∫f dE = f(T) — pointwise s726")
+  (390, 180, 123, 8, "D(∫λdE)=D(T) — Parseval s726")
+  (390, 194, 106, 8, "(∫λdE)x = Tx — tail s726")
+  (390, 210, 139, 9, "diagPVM_represents_diagOpMax")
+  (654, 80, 158, 8, "berryKeatingOperator_exists_diagonal")
+  (654, 96, 88, 8, "after the s726 swap:")
+  (654, 112, 141, 8, "kernel set (propext·choice·quot)")
+  (654, 126, 136, 8, "weighted_stepFun_L2_convergence")
+  (654, 140, 132, 8, "integralBounded_indicatorBdd_…")
+  (654, 154, 97, 8, "nelson_analytic_vector")
+  (654, 172, 97, 8, "spectral_theorem_axiom")
+  (760, 172, 26, 8, "← gone")
+  (654, 190, 97, 8, "surviving two ride the")
+  (654, 202, 119, 8, "Represents statement itself")
+  (16, 250, 84, 9, "HANDBOOK REFRESH:")
+  (150, 250, 119, 8, "αs(mτ) .330→.314 (PDG 2024)")
+  (290, 250, 110, 8, "G_F …87→…85 (PDG 2025/26)")
+  (420, 250, 246, 8, "both banked targets were stale — re-sour")
+  (16, 274, 541, 8, "9 dependent theorems re-proved · ratchet")
+  (16, 294, 532, 8, "full build clean 8640 jobs · 7/682 sorry")
+-->
   <defs>
     <marker id="arr726" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0,0 L8,4 L0,8 z" fill="#50fa7b"/>
-    </marker>
-    <marker id="arrOld726" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0,0 L8,4 L0,8 z" fill="#6b7280"/>
     </marker>
   </defs>
 
   <rect x="0" y="0" width="900" height="300" fill="#0b0e14"/>
   <text x="16" y="20" fill="#e6edf3" font-size="12" font-weight="bold">SESSION 726 — the analyzer, built: T = ∫ λ dE by construction</text>
-  <text x="16" y="34" fill="#8b949e" font-size="8">diagPVM (s717) + dyadic calculus (s718) + Represents bridge (s726) retire spectral_theorem_axiom from the Berry–Keating witness closure</text>
+  <text x="16" y="34" fill="#8b949e" font-size="8">diagPVM (s717) + dyadic calculus (s718/726) + Represents bridge (s726) retire spectral_theorem_axiom from the witness closure</text>
 
-  <!-- ================= LEFT: the spectrum + truncation ladder ================= -->
-  <g>
-    <text x="16" y="56" fill="#4a9eff" font-size="9" font-weight="bold">THE DIAGONAL OPERATOR</text>
-    <text x="16" y="67" fill="#8b949e" font-size="7">(diagOpMax λ)·x = (λₖ xₖ) — channels at zeta-zero heights</text>
-    <!-- axis -->
-    <line x1="40" y1="250" x2="40" y2="76" stroke="#30363d" stroke-width="1"/>
-    <text x="30" y="82" fill="#8b949e" font-size="7">λ</text>
-    <!-- spectrum channels (zeta ordinates 14.13, 21.02, 25.01, 30.42, 32.94) scaled: y = 250 - 5*λ -->
-    <g stroke="#4a9eff" stroke-width="2">
-      <line x1="40" y1="179.3" x2="120" y2="179.3"/>
-      <line x1="40" y1="144.9" x2="120" y2="144.9"/>
-      <line x1="40" y1="124.9" x2="120" y2="124.9"/>
-      <line x1="40" y1="97.9"  x2="120" y2="97.9"/>
-      <line x1="40" y1="85.3"  x2="120" y2="85.3"/>
-    </g>
-    <text x="124" y="182" fill="#4a9eff" font-size="7">14.13</text>
-    <text x="124" y="148" fill="#4a9eff" font-size="7">21.02</text>
-    <text x="124" y="128" fill="#4a9eff" font-size="7">25.01</text>
-    <text x="124" y="101" fill="#4a9eff" font-size="7">30.42</text>
-    <text x="124" y="88"  fill="#4a9eff" font-size="7">32.94</text>
-    <!-- trivial-zero channel at 0 -->
-    <line x1="40" y1="250" x2="120" y2="250" stroke="#4a9eff" stroke-width="2"/>
-    <text x="124" y="253" fill="#4a9eff" font-size="7">0 (trivial)</text>
+  <text x="16" y="46" fill="#4a9eff" font-size="9" font-weight="bold">DIAGONAL OPERATOR</text>
+  <text x="380" y="46" fill="#e6edf3" font-size="9" font-weight="bold">TWO ROUTES TO THE MEASURE</text>
+  <text x="644" y="46" fill="#4a9eff" font-size="9" font-weight="bold">WITNESS CLOSURE (#print axioms)</text>
 
-    <!-- truncation windows -->
-    <g stroke="#ffb86c" stroke-width="1.4" fill="none">
-      <path d="M160 250 v-90 h8"/>
-      <path d="M160 250 h8" />
-      <path d="M178 250 v-140 h8"/>
-      <path d="M178 250 h8"/>
-      <path d="M196 250 v-172 h8"/>
-      <path d="M196 250 h8"/>
-    </g>
-    <text x="158" y="262" fill="#ffb86c" font-size="7">N=18  N=28  N=34 …</text>
-    <text x="158" y="150" fill="#ffb86c" font-size="7" transform="rotate(-90 158 150)"></text>
-    <text x="216" y="120" fill="#ffb86c" font-size="8">truncFun idℂ N</text>
-    <text x="216" y="131" fill="#8b949e" font-size="7">cut |λ| ≤ N — the cut sits</text>
-    <text x="216" y="141" fill="#8b949e" font-size="7">at INTEGERS, where dyadic</text>
-    <text x="216" y="151" fill="#8b949e" font-size="7">sampling is EXACT:</text>
-    <text x="216" y="163" fill="#50fa7b" font-size="8">⌊N·2ⁿ⌋/2ⁿ = N</text>
-    <!-- binary strip: dyadic = binary digits -->
-    <text x="216" y="185" fill="#8b949e" font-size="7">n dyadic levels = n bits of λ:</text>
-    <g font-size="8" fill="#50fa7b">
-      <text x="216" y="197">λ ≈ 1 0 1 1 0 . 1 0 0 1…</text>
-    </g>
-    <g stroke="#30363d" stroke-width="0.7">
-      <line x1="216" y1="201" x2="330" y2="201"/>
-    </g>
-    <text x="216" y="212" fill="#8b949e" font-size="7">the spectrum, read bit by bit</text>
+  <!-- ============ LEFT ART: spectrum channels + truncation ladder ============ -->
+  <line x1="40" y1="210" x2="40" y2="66" stroke="#30363d" stroke-width="1"/>
+  <g stroke="#4a9eff" stroke-width="2">
+    <line x1="40" y1="149" x2="118" y2="149"/>
+    <line x1="40" y1="120" x2="118" y2="120"/>
+    <line x1="40" y1="102" x2="118" y2="102"/>
+    <line x1="40" y1="79"  x2="118" y2="79"/>
+    <line x1="40" y1="68"  x2="118" y2="68"/>
+    <line x1="40" y1="210" x2="118" y2="210"/>
+  </g>
+  <g fill="#4a9eff" font-size="8">
+    <text x="124" y="152">14.13</text>
+    <text x="124" y="123">21.02</text>
+    <text x="124" y="105">25.01</text>
+    <text x="124" y="82">30.42</text>
+    <text x="124" y="71">32.94</text>
+    <text x="124" y="206">0 (trivial)</text>
+  </g>
+  <g stroke="#ffb86c" stroke-width="1.4" fill="none">
+    <path d="M170 210 v-77 h8"/>
+    <path d="M188 210 v-120 h8"/>
+    <path d="M206 210 v-146 h8"/>
+  </g>
+  <text x="178" y="222" fill="#ffb86c" font-size="8">N = 18 · 28 · 34</text>
+
+  <g font-size="8">
+    <text x="230" y="80"  fill="#ffb86c">truncFun idℂ N:</text>
+    <text x="230" y="94"  fill="#8b949e">cut |λ| ≤ N sits at</text>
+    <text x="230" y="108" fill="#8b949e">INTEGERS — dyadic</text>
+    <text x="230" y="122" fill="#8b949e">sampling exact:</text>
+    <text x="230" y="138" fill="#50fa7b" font-size="9">⌊N·2ⁿ⌋/2ⁿ = N</text>
+    <text x="230" y="158" fill="#8b949e">n levels = n bits:</text>
+    <text x="230" y="172" fill="#50fa7b" font-size="9">1 0 1 1 0 . 1 0 0 1…</text>
+    <text x="230" y="186" fill="#8b949e">spectrum read bit-by-bit</text>
   </g>
 
-  <!-- ================= CENTER: the two routes ================= -->
-  <g>
-    <text x="380" y="56" fill="#e6edf3" font-size="9" font-weight="bold">TWO ROUTES TO THE SPECTRAL MEASURE</text>
-    <!-- OLD route (struck) -->
-    <rect x="380" y="70" width="212" height="44" rx="4" fill="#161b22" stroke="#6b7280" stroke-dasharray="4 3"/>
-    <text x="390" y="86" fill="#6b7280" font-size="8">OLD: Classical.choose of</text>
-    <text x="390" y="98" fill="#6b7280" font-size="8">spectral_theorem_axiom (assumed)</text>
-    <line x1="384" y1="108" x2="588" y2="76" stroke="#ff6b6b" stroke-width="1.6"/>
-    <text x="596" y="94" fill="#ff6b6b" font-size="9" font-weight="bold">retired s726</text>
+  <!-- ============ CENTER ART: the two routes ============ -->
+  <rect x="380" y="64" width="212" height="40" rx="4" fill="#161b22" stroke="#6b7280" stroke-dasharray="4 3"/>
+  <text x="390" y="80" fill="#6b7280" font-size="8">OLD: Classical.choose from</text>
+  <text x="390" y="94" fill="#6b7280" font-size="8">spectral_theorem_axiom</text>
+  <line x1="384" y1="100" x2="588" y2="68" stroke="#ff6b6b" stroke-width="1.6"/>
+  <text x="500" y="116" fill="#ff6b6b" font-size="9" font-weight="bold">→ retired s726</text>
 
-    <!-- NEW route -->
-    <rect x="380" y="128" width="212" height="118" rx="4" fill="#10161d" stroke="#50fa7b"/>
-    <text x="390" y="144" fill="#50fa7b" font-size="8" font-weight="bold">NEW: constructed, rung by rung</text>
-    <text x="390" y="160" fill="#e6edf3" font-size="8">E(S) = 1_S(T)   — diagPVM, s717</text>
-    <text x="390" y="176" fill="#e6edf3" font-size="8">∫ f dE = f(T)   — pointwise tie, s726</text>
-    <text x="390" y="192" fill="#e6edf3" font-size="8">D(∫λdE) = D(T)  — Parseval, s726</text>
-    <text x="390" y="208" fill="#e6edf3" font-size="8">(∫λdE)x = Tx    — tail lemma, s726</text>
-    <line x1="390" y1="216" x2="582" y2="216" stroke="#30363d" stroke-width="0.7"/>
-    <text x="390" y="230" fill="#50fa7b" font-size="8" font-weight="bold">diagPVM_represents_diagOpMax</text>
-    <text x="390" y="241" fill="#8b949e" font-size="7">sorry-free · axiom-clean on arrival</text>
+  <rect x="380" y="120" width="212" height="100" rx="4" fill="#10161d" stroke="#50fa7b"/>
+  <text x="390" y="136" fill="#50fa7b" font-size="8" font-weight="bold">NEW: constructed rung by rung</text>
+  <text x="390" y="152" fill="#e6edf3" font-size="8">E(S)=1_S(T) — diagPVM s717</text>
+  <text x="390" y="166" fill="#e6edf3" font-size="8">∫f dE = f(T) — pointwise s726</text>
+  <text x="390" y="180" fill="#e6edf3" font-size="8">D(∫λdE)=D(T) — Parseval s726</text>
+  <text x="390" y="194" fill="#e6edf3" font-size="8">(∫λdE)x = Tx — tail s726</text>
+  <text x="390" y="210" fill="#50fa7b" font-size="9" font-weight="bold">diagPVM_represents_diagOpMax</text>
+  <line x1="592" y1="170" x2="640" y2="170" stroke="#50fa7b" stroke-width="1.6" marker-end="url(#arr726)"/>
 
-    <!-- arrows into witness -->
-    <line x1="592" y1="187" x2="640" y2="187" stroke="#50fa7b" stroke-width="1.6" marker-end="url(#arr726)"/>
-  </g>
+  <!-- ============ RIGHT ART: the witness closure ============ -->
+  <rect x="644" y="64" width="240" height="150" rx="4" fill="#161b22" stroke="#4a9eff"/>
+  <text x="654" y="80" fill="#4a9eff" font-size="8" font-weight="bold">berryKeatingOperator_exists_diagonal</text>
+  <text x="654" y="96" fill="#8b949e" font-size="8">after the s726 swap:</text>
+  <text x="654" y="112" fill="#e6edf3" font-size="8">kernel set (propext·choice·quot)</text>
+  <text x="654" y="126" fill="#e6edf3" font-size="8">weighted_stepFun_L2_convergence</text>
+  <text x="654" y="140" fill="#e6edf3" font-size="8">integralBounded_indicatorBdd_…</text>
+  <text x="654" y="154" fill="#e6edf3" font-size="8">nelson_analytic_vector</text>
+  <text x="654" y="172" fill="#ff6b6b" font-size="8" text-decoration="line-through">spectral_theorem_axiom</text>
+  <text x="760" y="172" fill="#50fa7b" font-size="8">← gone</text>
+  <text x="654" y="190" fill="#8b949e" font-size="8">surviving two ride the</text>
+  <text x="654" y="202" fill="#8b949e" font-size="8">Represents statement itself</text>
 
-  <!-- ================= RIGHT: witness closure + refresh strip ================= -->
-  <g>
-    <rect x="644" y="128" width="240" height="118" rx="4" fill="#161b22" stroke="#4a9eff"/>
-    <text x="654" y="144" fill="#4a9eff" font-size="8" font-weight="bold">berryKeatingOperator_exists_diagonal</text>
-    <text x="654" y="158" fill="#8b949e" font-size="7">#print axioms, after the swap:</text>
-    <text x="654" y="172" fill="#e6edf3" font-size="7">kernel set (propext · choice · quot)</text>
-    <text x="654" y="184" fill="#e6edf3" font-size="7">weighted_stepFun_L2_convergence</text>
-    <text x="654" y="196" fill="#e6edf3" font-size="7">integralBounded_indicatorBdd_tendsto</text>
-    <text x="654" y="208" fill="#e6edf3" font-size="7">nelson_analytic_vector (self-adj.)</text>
-    <text x="654" y="222" fill="#ff6b6b" font-size="7" text-decoration="line-through">spectral_theorem_axiom</text>
-    <text x="762" y="222" fill="#50fa7b" font-size="7">← gone</text>
-    <text x="654" y="238" fill="#8b949e" font-size="7">the surviving two ride Represents itself</text>
-  </g>
-
-  <!-- refresh strip (top right) -->
-  <g>
-    <text x="644" y="56" fill="#ffb86c" font-size="9" font-weight="bold">HANDBOOK REFRESH — current editions</text>
-    <!-- alpha_s band -->
-    <rect x="644" y="64" width="150" height="10" rx="2" fill="#1f2937"/>
-    <circle cx="741" cy="69" r="3" fill="#6b7280"/>
-    <circle cx="716" cy="69" r="3.4" fill="#50fa7b"/>
-    <text x="800" y="72" fill="#e6edf3" font-size="7">αs(mτ): .330→.314 PDG24</text>
-    <!-- G_F strip -->
-    <rect x="644" y="80" width="150" height="10" rx="2" fill="#1f2937"/>
-    <circle cx="700" cy="85" r="3" fill="#6b7280"/>
-    <circle cx="712" cy="85" r="3" fill="#6b7280"/>
-    <circle cx="688" cy="85" r="3.4" fill="#50fa7b"/>
-    <text x="800" y="88" fill="#e6edf3" font-size="7">G_F: 87→88→85 PDG25/26</text>
-    <text x="644" y="104" fill="#8b949e" font-size="7">both BANKED targets were stale; 9 dependent theorems re-proved, ratchet clean</text>
-    <text x="644" y="114" fill="#8b949e" font-size="7">flip-test overclaim fixed: digit flip = 2.3e-29, ~250× inside the margins</text>
-  </g>
-
-  <!-- footer -->
-  <line x1="16" y1="272" x2="884" y2="272" stroke="#30363d" stroke-width="0.8"/>
-  <text x="16" y="288" fill="#8b949e" font-size="8">full build clean 8640 jobs · 7/682 sorrys unchanged · +~25 kernel theorems · pass-28 CLOSED · pexp-723-02 IMPROVED · prop-2026-06-15-002 found EXPIRED</text>
+  <!-- ============ METRICS ZONE ============ -->
+  <text x="16" y="250" fill="#ffb86c" font-size="9" font-weight="bold">HANDBOOK REFRESH:</text>
+  <text x="150" y="250" fill="#e6edf3" font-size="8">αs(mτ) .330→.314 (PDG 2024)</text>
+  <text x="290" y="250" fill="#e6edf3" font-size="8">G_F …87→…85 (PDG 2025/26)</text>
+  <text x="420" y="250" fill="#8b949e" font-size="8">both banked targets were stale — re-sourced at land time</text>
+  <rect x="16" y="256" width="120" height="8" rx="2" fill="#1f2937"/>
+  <circle cx="112" cy="260" r="3" fill="#6b7280"/>
+  <circle cx="88" cy="260" r="3.4" fill="#50fa7b"/>
+  <rect x="150" y="256" width="120" height="8" rx="2" fill="#1f2937"/>
+  <circle cx="210" cy="260" r="3" fill="#6b7280"/>
+  <circle cx="216" cy="260" r="3" fill="#6b7280"/>
+  <circle cx="204" cy="260" r="3.4" fill="#50fa7b"/>
+  <text x="16" y="274" fill="#8b949e" font-size="8">9 dependent theorems re-proved · ratchet clean · flip-test overclaim fixed (digit flip = 2.3e-29 ≈ 250× inside the margins)</text>
+  <text x="16" y="294" fill="#8b949e" font-size="8">full build clean 8640 jobs · 7/682 sorrys unchanged · +~25 kernel theorems · pass-28 CLOSED · prop-2026-06-15-002 EXPIRED</text>
 </svg>
