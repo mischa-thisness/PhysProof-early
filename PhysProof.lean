@@ -118,12 +118,14 @@ import PhysProof.Analysis.UnboundedOperator.Basic
 import PhysProof.Analysis.UnboundedOperator.Adjoint
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import PhysProof.Analysis.UnboundedOperator.BorelPVM
 import PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 import PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import PhysProof.Analysis.UnboundedOperator.StonesTheorem
+import PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit
 import PhysProof.Analysis.UnboundedOperator.Semigroup
 import PhysProof.Analysis.UnboundedOperator.HilleYosida
 import PhysProof.Analysis.SpectralTheory.PVMBridge
