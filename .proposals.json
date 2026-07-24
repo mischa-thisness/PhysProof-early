@@ -576,6 +576,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-07-24-001",
+      "created_at": "2026-07-24T03:01:16Z",
+      "expires_at": "2026-08-23T03:01:16Z",
+      "session": 736,
+      "level": 2,
+      "title": "Wire detect-allsets-quantification.py into Makefile + INTEGRITY_CHECKS (after triaging its 11 NEW findings)",
+      "rationale": "s733 carried the detector question 3 sessions; s736 built it standalone (scripts/detect-allsets-quantification.py, self-test 5/5, positive controls = the disclosed legacy spectral family). First live run: 2 structures + 9 axioms KNOWN (legacy family), 4 structures + 7 axioms NEW \u2014 the all-sets typing transitively reaches WightmanTheory, WickRotation, BerryKeatingOperator, JointSpectralMeasure and 7 axioms incl. constructive_yang_mills_existence_axiom. These NEW rows are migration-reach measurements, not new falsity. Proposed wiring: make allsets-lint target + INTEGRITY_CHECKS entry (advisory, non-gating) now; --gate flip only after the 11 NEW findings are each triaged to known-with-note (design decision per site, e.g. alongside prop-2026-07-23-002 for BerryKeatingOperator). Per AUTONOMY level-2: script exists standalone; lifecycle wiring awaits approval.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

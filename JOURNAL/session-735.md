@@ -251,10 +251,12 @@ in both directions. What did **not** change: the three deliberately open
 questions (does compressing well mean *understanding*? is the perfect
 compressor even buildable? does minimizing a score make an *agent*?) are
 still open, still marked, and the sequel gave no reason to add a fourth.
-**Confidence: 87** — the analogy is faithful about what was proved and
+The analogy is faithful about what was proved and
 what stayed open; it underplays one technicality (the "fair grading rule"
 theorem tests fairness along two-answer reallocations, the exact condition
 the video's tangency argument uses, not some broader informal fairness).
+
+Analogy confidence: 87/100
 
 ## How this connects to the mass gap (and the anchors)
 
