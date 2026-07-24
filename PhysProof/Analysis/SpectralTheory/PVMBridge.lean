@@ -414,11 +414,48 @@ end BoundedSelfAdjoint
     effort — charter build-queue work per
     docs/YANG-MILLS-CONSTRUCTION.md.
 
+    **Independence finding (recorded session 736; recon session 733 —
+    NOT the textbook statement).** As quantified, this axiom is *not
+    provable in ZFC* and is *false under CH* at continuous-spectrum
+    instances. `ProjectionValuedMeasure` (SpectralMeasure.lean, s736
+    anchor: `structure ProjectionValuedMeasure`) requires
+    `proj : Set ℝ → OrthogonalProjection H` with `proj_inter` and
+    `proj_iUnion_disjoint` quantified over **arbitrary** sets — no
+    measurability hypothesis. Take `T` = multiplication by the
+    coordinate on L²[0,1] (bounded, self-adjoint). Any all-sets PVM
+    representing `T` restricts on Borel sets to the standard spectral
+    measure (bounded moment uniqueness — the witness-uniqueness remark
+    above); `proj_inter` over arbitrary sets forces each `E(V)` into
+    the commutant of L^∞[0,1] (maximal abelian), so `E(V)` is
+    multiplication by an indicator `1_{W(V)}`, and
+    `proj_iUnion_disjoint` over arbitrary disjoint families then makes
+    `S ↦ Leb(W(S))` a σ-additive, total-mass-1, singleton-vanishing
+    extension of Lebesgue measure to ALL subsets of [0,1]. Under CH no
+    such extension exists (Banach–Kuratowski 1929); in ZFC its
+    existence carries real-valued-measurable-cardinal strength
+    (Ulam 1930). The metatheoretic argument is textbook-level and NOT
+    formalized. The diagonal family (`diagPVM`) is untouched — atomic
+    PVMs extend to all sets canonically by summing over atoms, which is
+    exactly why the diagonal program never hit this.
+
+    **Program consequence.** This axiom is *superseded, not
+    discharged*: the Borel-grade replacement (`BorelPVM`, `proj`
+    restricted to measurable sets — where Reed–Simon VII.7-8 actually
+    lives) is built by the spectral general-case program
+    (`META/spectral-general-case-program-2026-07-23.md`, Stage 1). The
+    axiom remains for its existing consumers and is headed for
+    deprecated-with-zero-consumers; deletion is a level-2 proposal.
+
     **References.**
     * Reed & Simon Vol. I, Thm VII.7-VII.8 (spectral theorem, PVM form).
     * Birman & Solomyak, *Spectral Theory of Self-Adjoint Operators*,
       Ch. 5.
-    * Kato, *Perturbation Theory for Linear Operators*, V.3. -/
+    * Kato, *Perturbation Theory for Linear Operators*, V.3.
+    * Banach & Kuratowski, *Sur une généralisation du problème de la
+      mesure*, Fund. Math. 14 (1929) — no total σ-additive
+      singleton-vanishing extension of Lebesgue measure under CH.
+    * Ulam, *Zur Masstheorie in der allgemeinen Mengenlehre*,
+      Fund. Math. 16 (1930) — real-valued measurable cardinals. -/
 private axiom spectralPVM_exists_axiom (T : BoundedSelfAdjoint H) :
     ∃ (E : ProjectionValuedMeasure H),
       ∀ (x : H), Filter.Tendsto

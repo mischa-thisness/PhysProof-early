@@ -2619,13 +2619,44 @@ private theorem spectralMeasure_unique (T : UnboundedOperator H) (hsa : T.IsSelf
     Borel functional calculus) without carrying forward the intermediate
     machinery's structural issues.
 
+    **Independence finding (recorded session 736; recon session 733 —
+    NOT the textbook statement).** As quantified, the existence half of
+    this `∃!` is *not provable in ZFC* and is *false under CH* at
+    continuous-spectrum instances — inherited from the all-sets
+    `ProjectionValuedMeasure` (SpectralMeasure.lean), whose
+    `proj_inter` / `proj_iUnion_disjoint` are quantified over arbitrary
+    subsets of ℝ with no measurability hypothesis. For the bounded
+    multiplication operator by the coordinate on L²[0,1], an all-sets
+    representing PVM would induce a σ-additive, total-mass-1,
+    singleton-vanishing extension of Lebesgue measure to ALL subsets of
+    [0,1]: impossible under CH (Banach–Kuratowski 1929), of
+    real-valued-measurable-cardinal strength in ZFC (Ulam 1930). The
+    argument is spelled out in the `spectralPVM_exists_axiom` docstring
+    (PVMBridge.lean), which has the same disease in its existence half;
+    `proj_inner_diag_of_measurable_agreement` above papers over the
+    same crack, and its docstring already names the fix — restrict the
+    PVM `proj` field to `MeasurableSet` arguments. Reed–Simon VIII.6 /
+    Schmüdgen 5.8 assert the *Borel* statement, which this axiom's type
+    cannot express. (Metatheoretic, textbook-level, NOT formalized.)
+
+    **Program consequence.** Superseded, not discharged: the honest
+    replacement is `spectral_theoremB` over `BorelPVM` (`proj` on
+    measurable sets only), Stage 5 of
+    `META/spectral-general-case-program-2026-07-23.md`. This axiom and
+    the front `spectral_theorem` have zero live term-mode consumers
+    (s733 recon; re-verified s736) and are headed for
+    deprecated-with-zero-consumers; deletion is a level-2 proposal for
+    Mischa.
+
     **References.**
     * Reed & Simon, Vol. I, Thm VIII.6 (spectral theorem for unbounded
       self-adjoint ops).
     * Schmüdgen, K., *Unbounded Self-adjoint Operators on Hilbert Space*,
       Springer GTM 265 (2012), Thm 5.8.
     * Birman & Solomyak, *Spectral Theory of Self-Adjoint Operators*,
-      Reidel 1987, Ch. 5. -/
+      Reidel 1987, Ch. 5.
+    * Banach & Kuratowski, Fund. Math. 14 (1929); Ulam, Fund. Math. 16
+      (1930) — the measure-extension obstruction. -/
 private axiom spectral_theorem_axiom (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) :
     ∃! (E : SpectralMeasure T hsa), E.Represents T hsa
