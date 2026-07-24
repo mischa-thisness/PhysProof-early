@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-24T00:41:51Z",
+  "generated_at": "2026-07-24T03:11:02Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,11 +8,11 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 7,
-    "total_attackable": 7,
+    "total_open": 8,
+    "total_attackable": 8,
     "total_fatigued_blocker": 0,
     "total_permanent": 17,
-    "red": 1,
+    "red": 2,
     "yellow": 6,
     "green": 0,
     "zero_attempts": 0,
@@ -39,6 +39,39 @@
     "verification"
   ],
   "targets": [
+    {
+      "name": "spectral_general_case_stage0",
+      "file": "",
+      "line": 0,
+      "status": "orphaned",
+      "difficulty": "unknown",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 2,
+      "real_attempts": 1,
+      "distinct_families": 2,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "verification": 1,
+        "decomposition": 1
+      },
+      "sessions_touched": [
+        736
+      ],
+      "unmet": [
+        "attempts 2/5",
+        "strategy families 2/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
     {
       "name": "theorem uv_stability",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
@@ -264,7 +297,7 @@
       "class": "attackable",
       "verdict": "YELLOW",
       "raw_verdict": "YELLOW",
-      "attempts": 30,
+      "attempts": 31,
       "real_attempts": 27,
       "distinct_families": 4,
       "probes": 0,
@@ -274,7 +307,7 @@
       "ladder_max_step": 8,
       "family_counts": {
         "legacy": 1,
-        "verification": 2,
+        "verification": 3,
         "brute": 19,
         "decomposition": 7,
         "parallel": 1
@@ -290,7 +323,8 @@
         717,
         718,
         719,
-        720
+        720,
+        736
       ],
       "unmet": [
         "probes 0/3",

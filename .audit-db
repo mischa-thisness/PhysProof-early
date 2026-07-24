@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-23T17:30:46.750318",
+  "generated": "2026-07-23T20:26:25.301173",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 330,
+    "files_audited": 331,
     "files_with_findings": 8,
-    "files_clean": 322,
+    "files_clean": 323,
     "integrity_avg": 95
   },
   "findings": [
@@ -754,6 +754,16 @@
       "auditDate": "2026-06-08"
     },
     {
+      "file": "PhysProof/Foundations/InformationTheory/LossUniqueness.lean",
+      "id": "loss_uniqueness",
+      "label": "Only Logarithms (Forced Loss)",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-23"
+    },
+    {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
       "id": "shannon_entropy",
       "label": "Shannon Entropy",
@@ -984,12 +994,12 @@
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
       "id": "compression_intelligence",
-      "label": "Compression Is Intelligence (entropy thesis audit)",
+      "label": "Compression Is Intelligence (series thesis audit)",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
-      "auditDate": "2026-06-08"
+      "auditDate": "2026-07-23"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",

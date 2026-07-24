@@ -94,12 +94,9 @@ TEXTBOOK: Winskel, The Formal Semantics of Programming Languages (1993)
   "Chapter 4: Inductive definitions and proofs. The soundness proof (bfExecOne_implies_step) uses the standard bisimulation technique relating executable interpreters to inductive semantics."
 
 PAPER: Wheeler 1990
-  url: https://philpapers.org/rec/WHEIFB
-  doi: 10.2172/6284566
-  arxiv: 1009.0518v1
-  abstract: Observations with the Hubble Space Telescope (HST), conducted since 1990, now offer an unprecedented glimpse into fast astrophysical shocks in the young remnant of supernova 1987A. Comparing observations taken in 2010 using the refurbished instrum...
-  open_access: https://doi.org/10.1126/science.1192134
-  "Information, Physics, Quantum: The Search for Links. The interpreter bridges executable computation to formal semantics, ensuring BF demonstrations are logically meaningful."
+  url: https://philpapers.org/rec/WHEIPQ
+  abstract: This report reviews what quantum physics and information theory have to tell us about the age-old question, How come existence? No escape is evident from four conclusions: (1) The world cannot be a giant machine, ruled by any preestablished continuum ph...
+  "Information, Physics, Quantum: The Search for Links. Proc. 3rd Int. Symposium on Foundations of Quantum Mechanics, Tokyo 1989, pp. 354-368; reprinted in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley 1990. No DOI or arXiv identifier exists for this paper. The interpreter bridges executable computation to formal semantics, ensuring BF demonstrations are logically meaningful."
 -/
 
 /- NARRATIVE

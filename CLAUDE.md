@@ -318,7 +318,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-23T18:42:18-06:00 -->
+<!-- Last updated: 2026-07-23T21:11:29-06:00 -->
 
 ## Current Project State
 
@@ -326,7 +326,7 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 7
+- Open: 8
 - Done: 682 (genuine proofs, provenance-verified)
 - Done (historical): 816 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 1 (trivial/True — not real proofs)
@@ -349,16 +349,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       735 sessions
+       736 sessions
 
 ### Next Priority
-1. **Nothing on this thread until Part 3 drops** — the ledger fence +
-   `ArithmeticCoding.lean` (400–700 LOC) are the prepared landing site.
-2. **The banked Stage 0** of the spectral general-case program
-   (`META/spectral-general-case-program-2026-07-23.md`) remains the
-   standing next PROOF-regime move, untouched and current.
-3. **Mischa: the five proposals**, esp. `prop-2026-07-05-002` at its
-   expiry horizon and `prop-2026-07-23-002` (the BK endgame gate).
-4. Cheap detector question from s733 (all-sets-quantification lint) is
-   still unbuilt and still cheap.
+1. **Stage 1** — the bounded spectral PVM at Borel grade via Mathlib
+   Riesz–Markov (`f ↦ ⟨x, cfcApply f T x⟩` → μ_x → polarization → E₀ →
+   `boundedBorelPVM_tie` in the axiom's statement shape). Pre-registered:
+   (ii) 700–1,100 LOC, 1.5–2.5 sessions, risk term = RMK API shape
+   (interface risk). Report the per-stage LOC split against both columns.
+2. **Mischa: six proposals now open** — the five carried
+   (`prop-2026-07-05-002` ~12 days from expiry; `prop-2026-07-23-002`, the
+   BK gate, now *doubly* loaded per the lint finding) plus the new
 - …(truncated — see latest journal)

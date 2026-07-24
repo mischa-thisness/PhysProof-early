@@ -6,8 +6,8 @@ difficulty: hard
 blocks: ym_mass_gap
 blockedBy: bf_it_from_bit, spectral_measure
 milestone: true
-desc: Bridge connecting discrete FiniteSpectrumHasGap (from BF computation) to continuous HasMassGap (from spectral theory)
-relevance: The forward direction: a continuous mass gap implies the BF detector finds a gap. The reverse: if BF finds gaps in all finite approximations, the continuous spectrum has a gap. This is the formal "It <-> Bit" at the level of spectral theory.
+desc: Bridge connecting discrete FiniteSpectrumHasGap (from BF computation) to continuous HasMassGap (from spectral theory). Blocks ym_mass_gap at the import level only — it feeds the yang_mills_it_from_bit corollary, not the gap theorems' proofs.
+relevance: The forward direction: a continuous mass gap implies the BF detector finds a gap in any faithful finite approximation. The reverse holds only under a uniform gap Delta_0 across ALL embeddable rational approximations — a hypothesis quantifying over infinitely many spectra, which no finite set of BF runs can certify — so bits witness the gap but cannot establish it. The formal "It <-> Bit" at the level of spectral theory, asymmetry stated honestly.
 diffRationale: 0 open sorrys. Forward (it_from_bit_bridge) proved. Reverse (bit_implies_it_unconditional, session 258) proved — strengthened signature with uniform Δ₀ and excited-state quantifier. The legacy `bit_implies_it` (weak signature, exfalso-closed via unsatisfiable instantiation at [0]) was removed session 269 as vacuous-exfalso.
 integrity: 100
 findings: 0
@@ -67,9 +67,13 @@ problem. If the Yang-Mills Hamiltonian has `HasMassGap`, then any finite
 integer approximation of its spectrum satisfies `FiniteSpectrumHasGap`,
 which (by `it_from_bit`) means the BF gap detector outputs 1.
 
-The reverse direction is equally powerful: if a BF program finds a gap in
-*every* finite approximation, the continuous operator must have a mass gap.
-This is Wheeler's thesis made rigorous at the level of
+The reverse direction holds only under a strictly stronger hypothesis: a
+*uniform* gap Δ₀ across ALL embeddable rational spectra — a condition
+quantifying over infinitely many spectra, which no finite set of BF runs
+can certify (finite-size gaps can close in the limit). Bits witness the
+gap; they cannot establish it. The reverse bridge is a reformulation of
+the mass gap, not a computational route to it — Wheeler's thesis made
+rigorous, asymmetry included, at the level of
 [spectral theory](https://en.wikipedia.org/wiki/Spectral_theorem).
 -/
 

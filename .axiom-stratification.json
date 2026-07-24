@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-24T00:41:52.001417+00:00",
+  "generated": "2026-07-24T03:11:02.686717+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -340,7 +340,7 @@
     {
       "name": "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 382,
+      "line": 386,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -1244,7 +1244,7 @@
     {
       "name": "spectralPVM_exists_axiom",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 422,
+      "line": 459,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -1252,7 +1252,7 @@
     {
       "name": "spectral_theorem_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2629,
+      "line": 2660,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -1276,7 +1276,7 @@
     {
       "name": "tendsto_product_tfc_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2869,
+      "line": 2900,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -3580,6 +3580,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "borel_pvm",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "born_rule_from_bits",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4318,6 +4324,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "spectral_general_case_audit",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "spectral_measure",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4494,11 +4506,11 @@
       "4": 81,
       "5": 1
     },
-    "avg_trust_level": 2.29,
-    "avg_node_trust_level": 2.29,
+    "avg_trust_level": 2.28,
+    "avg_node_trust_level": 2.28,
     "avg_axiom_level": 3.18,
-    "nodes_total": 311,
-    "nodes_at_level_0_1": 190,
+    "nodes_total": 313,
+    "nodes_at_level_0_1": 192,
     "nodes_at_level_3_plus": 108
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-23T18:41:35.690635",
+  "generated": "2026-07-23T21:10:46.255574",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -2006,6 +2006,15 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"14\" y1=\"14\" x2=\"14\" y2=\"60\" stroke=\"var(--text2)\"/>\n  <line x1=\"14\" y1=\"60\" x2=\"70\" y2=\"60\" stroke=\"var(--text2)\"/>\n  <line x1=\"14\" y1=\"60\" x2=\"66\" y2=\"18\" stroke=\"var(--text2)\"/>\n  <line x1=\"14\" y1=\"60\" x2=\"40\" y2=\"39\" stroke=\"var(--green)\" stroke-width=\"2.6\"/>\n  <circle cx=\"14\" cy=\"60\" r=\"2.4\" stroke=\"var(--text2)\"/>\n  <circle cx=\"40\" cy=\"39\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"66\" cy=\"18\" r=\"2.4\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"39\" x2=\"40\" y2=\"60\" stroke=\"var(--text2)\" stroke-width=\"1\"/>\n  <line x1=\"14\" y1=\"66\" x2=\"40\" y2=\"66\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"40\" y1=\"66\" x2=\"66\" y2=\"66\" stroke=\"var(--text2)\"/>\n</svg>"
       }
     },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean": {
+      "narrative": "The all-sets `ProjectionValuedMeasure` structure demands `proj : Set \u211d \u2192\nOrthogonalProjection H` with multiplicativity and \u03c3-additivity quantified over\nARBITRARY sets. Session 733's recon found this is not an innocent generality:\nfor multiplication by the coordinate on L\u00b2[0,1], an all-sets representing PVM\nwould induce a \u03c3-additive total-mass-1 extension of Lebesgue measure to every\nsubset of [0,1] vanishing on singletons \u2014 impossible under CH\n(Banach\u2013Kuratowski 1929), and of real-valued-measurable-cardinal strength in\nZFC (Ulam 1930). The two spectral axioms stated over that structure\n(`spectralPVM_exists_axiom`, `spectral_theorem_axiom`) are therefore not the\ntextbook theorem: they are unprovable-in-ZFC statements wearing its coat.\n\nThis file is Stage 0 of the supersession program\n(`META/spectral-general-case-program-2026-07-23.md`): the ADDITIVE parallel\nstructure `BorelPVM` whose `proj` takes a `MeasurableSet` witness, plus the\nport of the D5 scalar/polarization/complex-measure layer (the ~730-LOC public\ndrawer of `SpectralMeasure.lean`, whose proofs only ever sample measurable\nsets \u2014 which is why they transfer) and the dyadic `stepApprox` (whose `Ico`\ncells carry `measurableSet_Ico` for free). Every all-sets PVM restricts to a\n`BorelPVM` (`ProjectionValuedMeasure.toBorelPVM`), so the diagonal program's\ninstances flow through untouched; by \u00a70 of the program bank NO map goes the\nother way \u2014 an all-sets extension of a Borel PVM cannot exist in general, and\nnone is attempted here.\n\nThe old structure, its axioms, and its consumers are untouched (additive-only\nmandate). Stage 1 constructs the bounded spectral PVM at this grade via\nRiesz\u2013Markov, superseding the existence axiom with a theorem.",
+      "plain": {
+        "text": "A measuring instrument was specified to answer \"how much of the signal falls\nin region V?\" for EVERY conceivable region V \u2014 including pathological dust\nclouds no laboratory could ever delimit. It turns out no instrument satisfying\nthat spec can exist for ordinary continuous signals: the spec itself was\nover-quantified, like demanding a map of a coastline accurate at every scale\nsimultaneously. This file writes the corrected spec: the instrument only\nanswers for surveyable regions (measurable sets), which is all any theorem\never asked of it. Every existing instrument satisfies the corrected spec by\nforgetting the impossible promise; nothing needs to be rebuilt, and the\npromises that were actually used \u2014 total mass, additivity, interference\nbookkeeping \u2014 carry over verbatim.",
+        "confidence": 78,
+        "breaks": "\"No instrument can exist\" is relative to ZFC+CH (Banach\u2013Kuratowski), not engineering; \"surveyable\" stands in for the Borel \u03c3-algebra, whose closure laws have no coastline counterpart.",
+        "svg": null
+      }
+    },
     "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean": {
       "references": [
         {
@@ -2365,6 +2374,15 @@
         "confidence": 74,
         "breaks": "the single-car scalar speedometer hides that the generator is an unbounded operator on an infinite-dimensional Hilbert space, defined only on a dense domain, and the speed-limit caps a dissipativity-plus-range condition, not a literal speed.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M6 34 A12 12 0 0 1 30 34\" stroke=\"var(--text2)\"/>\n  <circle cx=\"18\" cy=\"34\" r=\"1.8\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"18\" y1=\"34\" x2=\"25\" y2=\"25\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"34\" y1=\"34\" x2=\"46\" y2=\"34\" stroke=\"var(--text2)\"/>\n  <polyline points=\"37,31 34,34 37,37\" stroke=\"var(--text2)\"/>\n  <polyline points=\"43,31 46,34 43,37\" stroke=\"var(--text2)\"/>\n  <line x1=\"52\" y1=\"60\" x2=\"77\" y2=\"60\" stroke=\"var(--text2)\"/>\n  <line x1=\"52\" y1=\"60\" x2=\"52\" y2=\"30\" stroke=\"var(--text2)\"/>\n  <path d=\"M52 57 C58 41 65 37 77 36\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"51\" y1=\"32\" x2=\"78\" y2=\"32\" stroke=\"var(--amber)\" stroke-dasharray=\"3 2.6\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean": {
+      "narrative": "Stage 0 of the spectral general-case program placed these certificates BEFORE\nbuilding Stage 1 (the ST-A7 lesson: pin the foundation at bank time, then a\nregression during construction fails the build instead of passing silently).\n\nThree groups. (1) The PVMBridge bounded-transform pipeline \u2014 resolvent layer,\ngram operator, `gramSqrt` via CFC, the closed-graph domain lemma, the\ntransform CLM and its self-adjointness, the energy identities \u2014 is the\nStage-1/2 foundation, and every declaration is pinned clean of BOTH\nPVM-integration axioms AND the bounded spectral existence axiom it will\nsupersede. (2) The D5 scalar/polarization layer of `SpectralMeasure.lean` and\nits s736 Borel port (`BorelPVM.lean`) are pinned clean of all four axioms \u2014\nthe new layer is certified clean at birth. (3) Positive controls: the two\naxiom-backed front theorems (`bounded_spectral_theorem`, `spectral_theorem`)\nare asserted to USE their axioms, so a rename or retirement of either axiom\nfails these lines first and forces a re-audit of every string pin above \u2014\nthe mechanism that keeps string-matching pins from rotting into vacuous\ntruths.\n\nThe private axioms (`spectralPVM_exists_axiom`, `spectral_theorem_axiom`,\n`integralBounded_indicatorBdd_tendsto_axiom`) are invisible to cross-module\nident resolution, so their pins use the string-matching command\n(`assert_not_axiom_matching`); the public `weighted_stepFun_L2_convergence`\nis pinned by ident.",
+      "plain": {
+        "text": "Before renovating a bridge, the engineers tag every beam that is already\ncertified sound, and wire each tag to an alarm: if any tagged beam ever\nstarts carrying load from the condemned support pillar, the alarm trips at\nthe next inspection instead of the failure surfacing years later. Two beams\nthat genuinely DO rest on the condemned pillar are tagged the other way \u2014\n\"this one still leans on it\" \u2014 so that if the pillar is ever quietly renamed\nor removed, those tags scream first and force a re-check of all the others.",
+        "confidence": 82,
+        "breaks": "The alarm fires at build time, not on a schedule; \"carrying load\" means transitive axiom dependency via collectAxioms \u2014 sharper than structural load, with no partial degrees.",
+        "svg": null
       }
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean": {
@@ -4613,7 +4631,7 @@
           "type": "PAPER",
           "citation": "Mueller 1993",
           "url": "https://esolangs.org/wiki/Brainfuck",
-          "doi": "10.1148/radiology.187.3.876",
+          "doi": null,
           "arxiv": null,
           "abstract": null,
           "cited_by": null,
@@ -4626,15 +4644,15 @@
         {
           "type": "PAPER",
           "citation": "Wheeler 1990",
-          "url": "https://philpapers.org/rec/WHEIFB",
-          "doi": "10.2172/6284566",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "doi": null,
           "arxiv": null,
-          "abstract": null,
+          "abstract": "This report reviews what quantum physics and information theory have to tell us about the age-old question, How come existence? No escape is evident from four conclusions: (1) The world cannot be a giant machine, ruled by any preestablished continuum ph...",
           "cited_by": null,
           "open_access": null,
-          "description": "Information, Physics, Quantum: The Search for Links. Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics. Proposes 'It from Bit': every physical quantity derives from binary yes/no observations.",
+          "description": "Information, Physics, Quantum: The Search for Links. Proc. 3rd Int. Symposium on Foundations of Quantum Mechanics, Tokyo 1989, pp. 354-368; reprinted in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley 1990. No DOI or arXiv identifier exists for this paper. Proposes 'It from Bit': every physical quantity derives from binary yes/no observations.",
           "urls": [
-            "https://philpapers.org/rec/WHEIFB"
+            "https://philpapers.org/rec/WHEIPQ"
           ]
         },
         {
@@ -4746,15 +4764,15 @@
         {
           "type": "PAPER",
           "citation": "Wheeler 1990",
-          "url": "https://philpapers.org/rec/WHEIFB",
-          "doi": "10.2172/6284566",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "doi": null,
           "arxiv": null,
-          "abstract": null,
+          "abstract": "This report reviews what quantum physics and information theory have to tell us about the age-old question, How come existence? No escape is evident from four conclusions: (1) The world cannot be a giant machine, ruled by any preestablished continuum ph...",
           "cited_by": null,
           "open_access": null,
-          "description": "Information, Physics, Quantum: The Search for Links. The correctness theorem bridges 'the BF program outputs 1' to 'hasGap returns true', making It from Bit a formal theorem rather than an empirical observation.",
+          "description": "Information, Physics, Quantum: The Search for Links. Proc. 3rd Int. Symposium on Foundations of Quantum Mechanics, Tokyo 1989, pp. 354-368; reprinted in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley 1990. No DOI or arXiv identifier exists for this paper. The correctness theorem bridges 'the BF program outputs 1' to 'hasGap returns true', making It from Bit a formal theorem rather than an empirical observation.",
           "urls": [
-            "https://philpapers.org/rec/WHEIFB"
+            "https://philpapers.org/rec/WHEIPQ"
           ]
         },
         {
@@ -4936,15 +4954,15 @@
         {
           "type": "PAPER",
           "citation": "Wheeler 1990",
-          "url": "https://philpapers.org/rec/WHEIFB",
-          "doi": "10.2172/6284566",
-          "arxiv": "1009.0518v1",
-          "abstract": "Observations with the Hubble Space Telescope (HST), conducted since 1990, now offer an unprecedented glimpse into fast astrophysical shocks in the young remnant of supernova 1987A. Comparing observations taken in 2010 using the refurbished instrum...",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "doi": null,
+          "arxiv": null,
+          "abstract": "This report reviews what quantum physics and information theory have to tell us about the age-old question, How come existence? No escape is evident from four conclusions: (1) The world cannot be a giant machine, ruled by any preestablished continuum ph...",
           "cited_by": null,
-          "open_access": "https://doi.org/10.1126/science.1192134",
-          "description": "Information, Physics, Quantum: The Search for Links. The gap detector is the 'bit' in 'It from Bit': a concrete 102-instruction BF program that answers the yes/no question 'does this spectrum have a gap?'",
+          "open_access": null,
+          "description": "Information, Physics, Quantum: The Search for Links. Proc. 3rd Int. Symposium on Foundations of Quantum Mechanics, Tokyo 1989, pp. 354-368; reprinted in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley 1990. No DOI or arXiv identifier exists for this paper. The gap detector is the 'bit' in 'It from Bit': a concrete 102-character BF program that answers the yes/no question 'does this spectrum have a gap?'",
           "urls": [
-            "https://philpapers.org/rec/WHEIFB"
+            "https://philpapers.org/rec/WHEIPQ"
           ]
         },
         {
@@ -5070,15 +5088,15 @@
         {
           "type": "PAPER",
           "citation": "Wheeler 1990",
-          "url": "https://philpapers.org/rec/WHEIFB",
-          "doi": "10.2172/6284566",
-          "arxiv": "1009.0518v1",
-          "abstract": "Observations with the Hubble Space Telescope (HST), conducted since 1990, now offer an unprecedented glimpse into fast astrophysical shocks in the young remnant of supernova 1987A. Comparing observations taken in 2010 using the refurbished instrum...",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "doi": null,
+          "arxiv": null,
+          "abstract": "This report reviews what quantum physics and information theory have to tell us about the age-old question, How come existence? No escape is evident from four conclusions: (1) The world cannot be a giant machine, ruled by any preestablished continuum ph...",
           "cited_by": null,
-          "open_access": "https://doi.org/10.1126/science.1192134",
-          "description": "Information, Physics, Quantum: The Search for Links. The interpreter bridges executable computation to formal semantics, ensuring BF demonstrations are logically meaningful.",
+          "open_access": null,
+          "description": "Information, Physics, Quantum: The Search for Links. Proc. 3rd Int. Symposium on Foundations of Quantum Mechanics, Tokyo 1989, pp. 354-368; reprinted in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley 1990. No DOI or arXiv identifier exists for this paper. The interpreter bridges executable computation to formal semantics, ensuring BF demonstrations are logically meaningful.",
           "urls": [
-            "https://philpapers.org/rec/WHEIFB"
+            "https://philpapers.org/rec/WHEIPQ"
           ]
         }
       ],
@@ -5095,15 +5113,15 @@
         {
           "type": "PAPER",
           "citation": "Wheeler 1990",
-          "url": "https://philpapers.org/rec/WHEIFB",
-          "doi": "10.2172/6284566",
-          "arxiv": "1009.0518v1",
-          "abstract": "Observations with the Hubble Space Telescope (HST), conducted since 1990, now offer an unprecedented glimpse into fast astrophysical shocks in the young remnant of supernova 1987A. Comparing observations taken in 2010 using the refurbished instrum...",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "doi": null,
+          "arxiv": null,
+          "abstract": "This report reviews what quantum physics and information theory have to tell us about the age-old question, How come existence? No escape is evident from four conclusions: (1) The world cannot be a giant machine, ruled by any preestablished continuum ph...",
           "cited_by": null,
-          "open_access": "https://doi.org/10.1126/science.1192134",
-          "description": "Information, Physics, Quantum: The Search for Links. Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics. pp. 354-368. The source of the 'It from Bit' thesis formalized in this capstone theorem.",
+          "open_access": null,
+          "description": "Information, Physics, Quantum: The Search for Links. Proc. 3rd Int. Symposium on Foundations of Quantum Mechanics, Tokyo 1989, pp. 354-368; reprinted in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley 1990. No DOI or arXiv identifier exists for this paper. The source of the 'It from Bit' thesis formalized in this capstone theorem.",
           "urls": [
-            "https://philpapers.org/rec/WHEIFB"
+            "https://philpapers.org/rec/WHEIPQ"
           ]
         },
         {
@@ -12809,15 +12827,15 @@
         {
           "type": "PAPER",
           "citation": "Wheeler 1990",
-          "url": "https://philpapers.org/rec/WHEIFB",
-          "doi": "10.2172/6284566",
-          "arxiv": "1009.0518v1",
-          "abstract": "Observations with the Hubble Space Telescope (HST), conducted since 1990, now offer an unprecedented glimpse into fast astrophysical shocks in the young remnant of supernova 1987A. Comparing observations taken in 2010 using the refurbished instrum...",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "doi": null,
+          "arxiv": null,
+          "abstract": "This report reviews what quantum physics and information theory have to tell us about the age-old question, How come existence? No escape is evident from four conclusions: (1) The world cannot be a giant machine, ruled by any preestablished continuum ph...",
           "cited_by": null,
-          "open_access": "https://doi.org/10.1126/science.1192134",
-          "description": "Information, Physics, Quantum: The Search for Links. The foundational 'It from Bit' thesis that this file makes self-referential: the universe as a participatory computation.",
+          "open_access": null,
+          "description": "Information, Physics, Quantum: The Search for Links. Proc. 3rd Int. Symposium on Foundations of Quantum Mechanics, Tokyo 1989, pp. 354-368; reprinted in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley 1990. No DOI or arXiv identifier exists for this paper. The foundational 'It from Bit' thesis that this file makes self-referential: the universe as a participatory computation.",
           "urls": [
-            "https://philpapers.org/rec/WHEIFB"
+            "https://philpapers.org/rec/WHEIPQ"
           ]
         },
         {
@@ -13583,15 +13601,15 @@
         {
           "type": "PAPER",
           "citation": "Wheeler 1990",
-          "url": "https://philpapers.org/rec/WHEIFB",
-          "doi": "10.2172/6284566",
-          "arxiv": "1009.0518v1",
-          "abstract": "Observations with the Hubble Space Telescope (HST), conducted since 1990, now offer an unprecedented glimpse into fast astrophysical shocks in the young remnant of supernova 1987A. Comparing observations taken in 2010 using the refurbished instrum...",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "doi": null,
+          "arxiv": null,
+          "abstract": "This report reviews what quantum physics and information theory have to tell us about the age-old question, How come existence? No escape is evident from four conclusions: (1) The world cannot be a giant machine, ruled by any preestablished continuum ph...",
           "cited_by": null,
-          "open_access": "https://doi.org/10.1126/science.1192134",
-          "description": "Information, Physics, Quantum: The Search for Links. Neural networks extend the BF gap detector from discrete to continuous, maintaining the It-from-Bit connection.",
+          "open_access": null,
+          "description": "Information, Physics, Quantum: The Search for Links. Proc. 3rd Int. Symposium on Foundations of Quantum Mechanics, Tokyo 1989, pp. 354-368; reprinted in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley 1990. No DOI or arXiv identifier exists for this paper. Neural networks extend the BF gap detector from discrete to continuous, maintaining the It-from-Bit connection.",
           "urls": [
-            "https://philpapers.org/rec/WHEIFB"
+            "https://philpapers.org/rec/WHEIPQ"
           ]
         },
         {
@@ -18366,8 +18384,8 @@
   },
   "stats": {
     "files_with_references": 233,
-    "files_with_narratives": 290,
-    "files_with_plain": 301,
+    "files_with_narratives": 292,
+    "files_with_plain": 303,
     "total_entries": 1088,
     "by_type": {
       "PAPER": 898,

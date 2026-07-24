@@ -87,13 +87,12 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: Mueller 1993
   url: https://esolangs.org/wiki/Brainfuck
-  doi: 10.1148/radiology.187.3.876
   "Brainfuck language specification. Defines the 8-instruction Turing-complete language operating on a byte tape."
 
 PAPER: Wheeler 1990
-  url: https://philpapers.org/rec/WHEIFB
-  doi: 10.2172/6284566
-  "Information, Physics, Quantum: The Search for Links. Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics. Proposes 'It from Bit': every physical quantity derives from binary yes/no observations."
+  url: https://philpapers.org/rec/WHEIPQ
+  abstract: This report reviews what quantum physics and information theory have to tell us about the age-old question, How come existence? No escape is evident from four conclusions: (1) The world cannot be a giant machine, ruled by any preestablished continuum ph...
+  "Information, Physics, Quantum: The Search for Links. Proc. 3rd Int. Symposium on Foundations of Quantum Mechanics, Tokyo 1989, pp. 354-368; reprinted in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley 1990. No DOI or arXiv identifier exists for this paper. Proposes 'It from Bit': every physical quantity derives from binary yes/no observations."
 
 TEXTBOOK: Winskel, The Formal Semantics of Programming Languages (1993)
   url: https://doi.org/10.7551/mitpress/3054.001.0001

@@ -95,12 +95,9 @@ import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
 PAPER: Wheeler 1990
-  url: https://philpapers.org/rec/WHEIFB
-  doi: 10.2172/6284566
-  arxiv: 1009.0518v1
-  abstract: Observations with the Hubble Space Telescope (HST), conducted since 1990, now offer an unprecedented glimpse into fast astrophysical shocks in the young remnant of supernova 1987A. Comparing observations taken in 2010 using the refurbished instrum...
-  open_access: https://doi.org/10.1126/science.1192134
-  "Information, Physics, Quantum: The Search for Links. The gap detector is the 'bit' in 'It from Bit': a concrete 102-instruction BF program that answers the yes/no question 'does this spectrum have a gap?'"
+  url: https://philpapers.org/rec/WHEIPQ
+  abstract: This report reviews what quantum physics and information theory have to tell us about the age-old question, How come existence? No escape is evident from four conclusions: (1) The world cannot be a giant machine, ruled by any preestablished continuum ph...
+  "Information, Physics, Quantum: The Search for Links. Proc. 3rd Int. Symposium on Foundations of Quantum Mechanics, Tokyo 1989, pp. 354-368; reprinted in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley 1990. No DOI or arXiv identifier exists for this paper. The gap detector is the 'bit' in 'It from Bit': a concrete 102-character BF program that answers the yes/no question 'does this spectrum have a gap?'"
 
 OPEN: Jaffe & Witten 2000
   url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/

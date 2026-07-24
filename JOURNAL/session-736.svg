@@ -1,0 +1,100 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, 'Cascadia Code', Menlo, monospace">
+<!-- LAYOUT
+  zones: title y<=48 | art 62..222 | metrics 238..276 | attribution 286..296 (gutters 50-60, 225-235, 278-285 clear)
+  (16, 20, 620, 12, "SESSION 736 — the spectral theorem gets an honest home (BorelPVM)")
+  (16, 34, 700, 8, "Stage 0 of the general-case program: the all-sets axiom pair is NOT the textbook statement — supersession begins")
+  (16, 46, 200, 9, "THE OVER-ASK (all sets)")
+  (330, 46, 130, 9, "THE ONE-WAY DOOR")
+  (600, 46, 200, 9, "STAGE 0 — KERNEL-CHECKED")
+  (30, 76, 250, 8, "E(V) demanded for EVERY V ⊆ ℝ")
+  (30, 122, 240, 8, "σ-additive on all V ⇒ Lebesgue")
+  (30, 134, 230, 8, "extends to ALL subsets of [0,1]")
+  (30, 150, 210, 8, "✗ under CH — Banach–Kuratowski 1929")
+  (30, 162, 200, 8, "RVM-cardinal strength — Ulam 1930")
+  (30, 176, 220, 8, "(metatheory, textbook — NOT formalized)")
+  (44, 214, 100, 8, "measurable band ✓")
+  (176, 214, 90, 8, "arbitrary dust V")
+  (344, 76, 210, 8, "ProjectionValuedMeasure")
+  (344, 88, 200, 8, "proj : Set ℝ → Proj(H)")
+  (390, 130, 110, 8, "toBorelPVM ↓")
+  (500, 148, 60, 8, "✗ back")
+  (344, 186, 130, 8, "BorelPVM  proj :")
+  (344, 198, 220, 8, "∀S, MeasurableSet S → Proj(H)")
+  (612, 66, 260, 8, "structure BorelPVM — 4 laws, Borel grade")
+  (612, 80, 270, 8, "μ_x = ‖E(S)x‖² via ofMeasurable, native shape")
+  (612, 94, 260, 8, "μ_xy : ComplexMeasure — the dite now FORCED")
+  (612, 108, 250, 8, "polarization + sesquilinearity ported")
+  (612, 122, 250, 8, "stepApprox — Ico cells measurable free")
+  (612, 136, 260, 8, "pin battery: clean of all 4 PVM axioms")
+  (600, 158, 190, 9, "LINT (built, standalone)")
+  (612, 174, 270, 8, "all-sets typing reaches 3 wrapper hops:")
+  (612, 188, 270, 8, "PVM→SpectralMeasure→Wightman→Wick")
+  (612, 202, 270, 8, "Clay axiom statement-inherits the type")
+  (16, 250, 860, 8, "3 commits · 819 code LOC (685 + 134 certs) · 0 sorrys · 0 new axioms · 1 build round lost to 1 missing rfl")
+  (16, 264, 860, 8, "pricing pt 1: LOC ≈ (i) by scope, difficulty ≈ (ii) archaeology · lint: 11 NEW reach-findings · prop-2026-07-24-001 filed")
+  (16, 292, 500, 8, "PhysProof session 736 · 2026-07-23 · hand-composed · kernel-checked claims only (CH-leg labeled metatheory)")
+-->
+<rect width="900" height="300" fill="none"/>
+<text x="16" y="20" font-size="12" fill="#C8C8C8">SESSION 736 — the spectral theorem gets an honest home (BorelPVM)</text>
+<text x="16" y="34" font-size="8" fill="#8A8A8A">Stage 0 of the general-case program: the all-sets axiom pair is NOT the textbook statement — supersession begins</text>
+
+<text x="16" y="46" font-size="9" fill="#CC5B4C">THE OVER-ASK (all sets)</text>
+<text x="330" y="46" font-size="9" fill="#8B6914">THE ONE-WAY DOOR</text>
+<text x="600" y="46" font-size="9" fill="#3FA46A">STAGE 0 — KERNEL-CHECKED</text>
+
+<!-- Panel 1: the over-ask -->
+<text x="30" y="76" font-size="8" fill="#C8C8C8">E(V) demanded for EVERY V ⊆ ℝ</text>
+<text x="30" y="122" font-size="8" fill="#C8C8C8">σ-additive on all V ⇒ Lebesgue</text>
+<text x="30" y="134" font-size="8" fill="#C8C8C8">extends to ALL subsets of [0,1]</text>
+<text x="30" y="150" font-size="8" fill="#CC5B4C">✗ under CH — Banach–Kuratowski 1929</text>
+<text x="30" y="162" font-size="8" fill="#CC5B4C">RVM-cardinal strength — Ulam 1930</text>
+<text x="30" y="176" font-size="8" fill="#8B6914">(metatheory, textbook — NOT formalized)</text>
+<!-- spectral axis with a measurable band (green) and a pathological dust (red) -->
+<line x1="30" y1="200" x2="290" y2="200" stroke="#6A6A6A" stroke-width="1"/>
+<rect x="44" y="192" width="86" height="16" fill="none" stroke="#3FA46A" stroke-width="1.4"/>
+<g stroke="#CC5B4C" stroke-width="1.4">
+  <line x1="176" y1="193" x2="176" y2="207"/><line x1="183" y1="195" x2="183" y2="205"/>
+  <line x1="192" y1="192" x2="192" y2="208"/><line x1="198" y1="196" x2="198" y2="204"/>
+  <line x1="207" y1="193" x2="207" y2="207"/><line x1="215" y1="195" x2="215" y2="205"/>
+  <line x1="224" y1="192" x2="224" y2="208"/><line x1="233" y1="196" x2="233" y2="204"/>
+  <line x1="241" y1="193" x2="241" y2="207"/><line x1="250" y1="195" x2="250" y2="205"/>
+</g>
+<text x="44" y="214" font-size="8" fill="#3FA46A">measurable band ✓</text>
+<text x="176" y="214" font-size="8" fill="#CC5B4C">arbitrary dust V</text>
+
+<!-- Panel 2: the one-way door -->
+<rect x="338" y="64" width="222" height="32" rx="3" fill="none" stroke="#8B6914" stroke-width="1.2"/>
+<text x="344" y="76" font-size="8" fill="#C8C8C8">ProjectionValuedMeasure</text>
+<text x="344" y="88" font-size="8" fill="#8A8A8A">proj : Set ℝ → Proj(H)</text>
+<line x1="420" y1="100" x2="420" y2="168" stroke="#3FA46A" stroke-width="2"/>
+<polygon points="420,174 415,164 425,164" fill="#3FA46A"/>
+<text x="390" y="130" font-size="8" fill="#3FA46A">toBorelPVM ↓</text>
+<line x1="500" y1="168" x2="500" y2="100" stroke="#CC5B4C" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polygon points="500,96 495,106 505,106" fill="none" stroke="#CC5B4C" stroke-width="1"/>
+<line x1="490" y1="128" x2="510" y2="142" stroke="#CC5B4C" stroke-width="1.6"/>
+<line x1="510" y1="128" x2="490" y2="142" stroke="#CC5B4C" stroke-width="1.6"/>
+<text x="500" y="148" font-size="8" fill="#CC5B4C" text-anchor="start">✗ back</text>
+<rect x="338" y="174" width="234" height="32" rx="3" fill="none" stroke="#3FA46A" stroke-width="1.6"/>
+<text x="344" y="186" font-size="8" fill="#C8C8C8">BorelPVM  proj :</text>
+<text x="344" y="198" font-size="8" fill="#3FA46A">∀S, MeasurableSet S → Proj(H)</text>
+
+<!-- Panel 3: what landed -->
+<text x="612" y="66" font-size="8" fill="#C8C8C8">structure BorelPVM — 4 laws, Borel grade</text>
+<text x="612" y="80" font-size="8" fill="#C8C8C8">μ_x = ‖E(S)x‖² via ofMeasurable, native shape</text>
+<text x="612" y="94" font-size="8" fill="#C8C8C8">μ_xy : ComplexMeasure — the dite now FORCED</text>
+<text x="612" y="108" font-size="8" fill="#C8C8C8">polarization + sesquilinearity ported</text>
+<text x="612" y="122" font-size="8" fill="#C8C8C8">stepApprox — Ico cells measurable free</text>
+<text x="612" y="136" font-size="8" fill="#3FA46A">pin battery: clean of all 4 PVM axioms</text>
+<text x="600" y="158" font-size="9" fill="#8B6914">LINT (built, standalone)</text>
+<text x="612" y="174" font-size="8" fill="#C8C8C8">all-sets typing reaches 3 wrapper hops:</text>
+<text x="612" y="188" font-size="8" fill="#C8C8C8">PVM→SpectralMeasure→Wightman→Wick</text>
+<text x="612" y="202" font-size="8" fill="#8B6914">Clay axiom statement-inherits the type</text>
+
+<!-- Metrics band -->
+<line x1="16" y1="236" x2="884" y2="236" stroke="#3A3A3A" stroke-width="0.8"/>
+<text x="16" y="250" font-size="8" fill="#8A8A8A">3 commits · 819 code LOC (685 + 134 certs) · 0 sorrys · 0 new axioms · 1 build round lost to 1 missing rfl</text>
+<text x="16" y="264" font-size="8" fill="#8A8A8A">pricing pt 1: LOC ≈ (i) by scope, difficulty ≈ (ii) archaeology · lint: 11 NEW reach-findings · prop-2026-07-24-001 filed</text>
+
+<!-- Attribution -->
+<text x="16" y="292" font-size="8" fill="#6A6A6A">PhysProof session 736 · 2026-07-23 · hand-composed · kernel-checked claims only (CH-leg labeled metatheory)</text>
+</svg>

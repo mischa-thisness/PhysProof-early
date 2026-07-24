@@ -148,12 +148,9 @@ PAPER: Hwang, Shin, Kim, Park & Cho 2025
   "Robust Universal Approximators. Extends UAT to networks with certified robustness properties relevant to IBP verification."
 
 PAPER: Wheeler 1990
-  url: https://philpapers.org/rec/WHEIFB
-  doi: 10.2172/6284566
-  arxiv: 1009.0518v1
-  abstract: Observations with the Hubble Space Telescope (HST), conducted since 1990, now offer an unprecedented glimpse into fast astrophysical shocks in the young remnant of supernova 1987A. Comparing observations taken in 2010 using the refurbished instrum...
-  open_access: https://doi.org/10.1126/science.1192134
-  "Information, Physics, Quantum: The Search for Links. Neural networks extend the BF gap detector from discrete to continuous, maintaining the It-from-Bit connection."
+  url: https://philpapers.org/rec/WHEIPQ
+  abstract: This report reviews what quantum physics and information theory have to tell us about the age-old question, How come existence? No escape is evident from four conclusions: (1) The world cannot be a giant machine, ruled by any preestablished continuum ph...
+  "Information, Physics, Quantum: The Search for Links. Proc. 3rd Int. Symposium on Foundations of Quantum Mechanics, Tokyo 1989, pp. 354-368; reprinted in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley 1990. No DOI or arXiv identifier exists for this paper. Neural networks extend the BF gap detector from discrete to continuous, maintaining the It-from-Bit connection."
 
 PAPER: Cybenko (1989); Hornik (1991); George et al. (2026), App. E
   url: https://doi.org/10.1109/msmc.2016.2520069

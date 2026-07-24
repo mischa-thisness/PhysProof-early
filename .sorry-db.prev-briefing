@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-23T17:30:45.315370",
+  "generated": "2026-07-23T20:26:23.809436",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -14158,7 +14158,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 393,
+      "line": 426,
       "name": "theorem compression_is_not_understanding",
       "kind": "theorem",
       "decl_name": "compression_is_not_understanding",
@@ -14199,7 +14199,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 429,
+      "line": 462,
       "name": "theorem optimal_compressor_unrealizable",
       "kind": "theorem",
       "decl_name": "optimal_compressor_unrealizable",
@@ -14240,7 +14240,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 463,
+      "line": 496,
       "name": "theorem loss_minimization_is_not_agency",
       "kind": "theorem",
       "decl_name": "loss_minimization_is_not_agency",
@@ -41362,10 +41362,10 @@
       ],
       "domain": "information_theory",
       "witness_level": "intended",
-      "desc": "Discrete cross-entropy H(p,q) and KL divergence D_KL(p\u2016q), with the Gibbs inequality D_KL \u2265 0 (hence H(p) \u2264 H(p,q)) proved from Real.log_le_sub_one_of_pos. Mathlib's KL is measure-theoretic only \u2014 this is the finite/Fintype layer, built fresh.",
-      "relevance": "The mathematical heart of \"the LLM pre-training loss is cross-entropy, and its floor is the true entropy.\" Gibbs (D_KL \u2265 0) is what makes cross-entropy \u2265 entropy, with equality when the model matches the data (crossEntropy_self; converse classical). Anchors \u00a73 of the Compression-Is-Intelligence paper.",
-      "diffRationale": "Medium. The Gibbs core is the standard log x \u2264 x-1 argument summed over the alphabet (\u224825 lines), handling the p=0 support edge cleanly. Zero axioms, zero sorry.",
-      "ref": "Cover & Thomas, Elements of Information Theory (2006); Gibbs' inequality; 3Blue1Brown, \"Reinventing Entropy\" (2026)",
+      "desc": "Discrete cross-entropy H(p,q) and KL divergence D_KL(p\u2016q), with the Gibbs inequality D_KL \u2265 0 proved from Real.log_le_sub_one_of_pos AND (s735, Part 2) its equality case D_KL = 0 iff p = q from the strict bound, the IsLeast packaging (H(p) is the least achievable cross-entropy, attained only at q = p), the one-hot collapse H(\u03b4\u2090,q) = -log q(a), the CE\u2194KL same-minimizer equivalence (the distillation ponder), and exact-arithmetic asymmetry witnesses (3 \u2260 4, 243 \u2260 256). Mathlib's KL is measure-theoretic only \u2014 this is the finite/Fintype layer, built fresh.",
+      "relevance": "The mathematical heart of \"the LLM pre-training loss is cross-entropy, and its floor is the true entropy.\" Gibbs (D_KL \u2265 0) makes cross-entropy \u2265 entropy; the s735 equality case makes the video's \"one key point\" (minimum at q = p, minimum value H(p)) a two-sided theorem. Anchors \u00a73 of the Compression-Is-Intelligence paper (V2.0 \u00a76).",
+      "diffRationale": "Medium. The Gibbs core is the standard log x \u2264 x-1 argument summed over the alphabet; the equality case runs the strict bound log x < x-1 (x \u2260 1) through sum_eq_zero_iff_of_nonneg, handling the p=0 support edge cleanly. Zero axioms, zero sorry.",
+      "ref": "Cover & Thomas, Elements of Information Theory (2006); Gibbs' inequality; Kullback & Leibler (1951); 3Blue1Brown, \"Reinventing Entropy\" (2026); 3Blue1Brown, \"But what is cross-entropy?\" (2026)",
       "url": "https://en.wikipedia.org/wiki/Gibbs%27_inequality",
       "integrity": "100",
       "findings": "0",
@@ -41388,13 +41388,65 @@
           "type": "paper"
         },
         {
-          "title": "3Blue1Brown, Reinventing Entropy (video)",
+          "title": "3Blue1Brown, Reinventing Entropy (video, Part 1)",
           "url": "https://www.youtube.com/watch?v=l6DKRf-fAAM",
+          "type": "video"
+        },
+        {
+          "title": "3Blue1Brown, But what is cross-entropy? (video, Part 2)",
+          "url": "https://www.youtube.com/watch?v=GlYgs6v2YfU",
           "type": "video"
         },
         {
           "title": "Kullback & Leibler 1951: On Information and Sufficiency",
           "url": "https://doi.org/10.1214/aoms/1177729694",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/LossUniqueness.lean",
+      "id": "loss_uniqueness",
+      "label": "Only Logarithms (Forced Loss)",
+      "phase": 9,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "cross_entropy_kl"
+      ],
+      "domain": "information_theory",
+      "witness_level": "intended",
+      "desc": "The \"what makes this loss function best?\" chapter of 3Blue1Brown's Part 2 (20:38-26:13), kernel-checked. If a differentiable per-example loss F makes matching-the-data stationary-optimal against every two-coordinate reallocation (the video's Lagrange-multiplier scene), then F(x) = c\u00b7log x + d on (0,1) \u2014 loss_forced_to_log. Strict monotonicity (\"punish low probabilities\") forces c < 0, so F IS the negative log up to positive scale and shift \u2014 loss_forced_to_neg_log. Converse included (negLog_chordMinAtTruth, via log t \u2264 t\u22121), so the characterization is exact, and expected_loss_eq_crossEntropy lands the forced form back on the cross-entropy formula.",
+      "relevance": "Closes the loop on WHY cross-entropy trains language models. The video's claim \"your hand is forced ... you actually have to use the negative log\" (25:36) is now a two-direction theorem, not a plausibility argument. Combined with CrossEntropyKL's s735 equality case, the story is complete - only -a\u00b7log q + d makes truth the unique optimum, and under that form the per-context expected loss IS an affine image of cross-entropy.",
+      "diffRationale": "Hard. The forward direction extracts stationarity from IsLocalMin via HasDerivAt chord compositions (comp_const_add/comp_const_sub), propagates x\u00b7F'(x) = const through a third-coordinate pivot z = min(1-x,1-y)/2, and integrates F' = c/x by the MVT constancy theorem on the convex Ioo. Zero axioms, zero sorry.",
+      "ref": "3Blue1Brown, \"But what is cross-entropy?\" (2026), 20:38-26:13; Good (1952), Rational Decisions (the log score); Cover & Thomas (2006)",
+      "url": "https://physproof.thisness.us/compression-intelligence",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-23",
+      "links": [
+        {
+          "title": "Compression Is Intelligence, Compiled (paper)",
+          "url": "https://physproof.thisness.us/compression-intelligence",
+          "type": "paper"
+        },
+        {
+          "title": "3Blue1Brown, But what is cross-entropy? (video, Part 2)",
+          "url": "https://www.youtube.com/watch?v=GlYgs6v2YfU",
+          "type": "video"
+        },
+        {
+          "title": "Scoring rule (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Scoring_rule",
+          "type": "wiki"
+        },
+        {
+          "title": "Good 1952: Rational Decisions",
+          "url": "https://doi.org/10.1111/j.2517-6161.1952.tb00104.x",
           "type": "paper"
         }
       ],
@@ -41463,8 +41515,8 @@
       ],
       "domain": "information_theory",
       "witness_level": "intended",
-      "desc": "Shannon's noiseless source-coding theorem in bits \u2014 H \u2264 L < H+1. The achievability half is genuine and constructive: the Shannon code \u2113\u1d62 = \u2308-log\u2082 p\u1d62\u2309 is Kraft-admissible and brackets the entropy. The general converse (no admissible code beats H) is proved from the in-house discrete Gibbs inequality.",
-      "relevance": "The keystone the 3Blue1Brown video builds to. \"Entropy is the minimum bits per symbol; no code beats it and you can get arbitrarily close.\" Reuses the project's new Gibbs inequality; the Kraft budget (kraftAdmissible) is the finite-alphabet form of the existing KraftInequalityHolds, defined and proved fresh here. Anchors \u00a72 of the Compression-Is-Intelligence paper.",
+      "desc": "Shannon's noiseless source-coding theorem in bits \u2014 H \u2264 L < H+1 \u2014 PLUS (s735, Part 2) the mismatched-code bracket H_b(p,q) \u2264 L(p, code_q) < H_b(p,q)+1 that makes cross-entropy's operational definition a theorem, the wasted-bits identity D_KL/log 2 = H_b(p,q) \u2212 H_b(p), and the video's robot walk verified exactly (21/8 bits cross-entropy, 7/4 floor, 7/8 wasted). Achievability is constructive (Shannon code \u2113\u1d62 = \u2308-log\u2082 p\u1d62\u2309, Kraft-admissible); the converse comes from the in-house discrete Gibbs inequality.",
+      "relevance": "The keystone the 3Blue1Brown lessons build to. Part 1 \u2014 \"entropy is the minimum bits per symbol; no code beats it.\" Part 2 \u2014 \"cross-entropy is what the wrong code costs\", now exact: coding p-data with the q-code lands within one bit of H_b(p,q), the per-symbol form of running a predictor as a compressor. Anchors \u00a72 and \u00a76 of the Compression-Is-Intelligence paper.",
       "diffRationale": "Hard. The Shannon-code Kraft-admissibility needs rpow/ceil manipulation ((1/2)^\u2308-log\u2082 p\u2309 \u2264 p); the converse builds a sub-distribution from the code lengths and invokes klDivD_nonneg. Zero axioms, zero sorry.",
       "ref": "Shannon, Bell Syst. Tech. J. 27 (1948), \u00a71.9 (noiseless coding theorem); 3Blue1Brown, \"Reinventing Entropy\" (2026)",
       "url": "https://en.wikipedia.org/wiki/Shannon%27s_source_coding_theorem",
@@ -41489,8 +41541,13 @@
           "type": "paper"
         },
         {
-          "title": "3Blue1Brown, Reinventing Entropy (video)",
+          "title": "3Blue1Brown, Reinventing Entropy (video, Part 1)",
           "url": "https://www.youtube.com/watch?v=l6DKRf-fAAM",
+          "type": "video"
+        },
+        {
+          "title": "3Blue1Brown, But what is cross-entropy? (video, Part 2)",
+          "url": "https://www.youtube.com/watch?v=GlYgs6v2YfU",
           "type": "video"
         },
         {
@@ -42435,7 +42492,7 @@
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
       "id": "compression_intelligence",
-      "label": "Compression Is Intelligence (entropy thesis audit)",
+      "label": "Compression Is Intelligence (series thesis audit)",
       "phase": 10,
       "difficulty": "medium",
       "blocks": [],
@@ -42443,20 +42500,21 @@
         "shannon_entropy",
         "cross_entropy_kl",
         "source_coding",
+        "loss_uniqueness",
         "kolmogorov_complexity",
         "algorithmic_probability"
       ],
       "witness_level": "intended",
       "domain": "information_theory",
-      "desc": "3Blue1Brown's \"Reinventing Entropy | Compression & Intelligence\" compiled into a machine-checkable register-sort of eight claims into five dispositions. Four classical claims (entropy = expected surprisal, source-coding limit, Kraft\u2013McMillan, cross-entropy \u2265 entropy) are provenInHouse, citing the new InformationTheory/ theorems; the LLM-loss identity is a true-identity-with-modeling-claim; \"compression is intelligence\" is a statedCorrespondence (tautology of construction); scaling-to-the-entropy-floor is empiricallyCorrelated (Del\u00e9tang 2023, Huang 2024); the optimal-compressor ideal is a permanentGap citing K_not_computable. Three permanent honest-gap sorrys (compression\u2260understanding, optimal-compressor-unrealizable, loss-minimization\u21cfagency).",
-      "relevance": "Threads \"compression is intelligence\" into the It-from-Bit / algorithmic-probability arc. UNLIKE the Chiang reply (mostly concessions), this companion is high-proven-content: four of the video's load-bearing claims become genuine in-house theorems. The philosophical slogan is honestly sorted as correspondence-plus-gaps; the most honest part of the module is its three permanent sorrys, not its green theorems.",
-      "diffRationale": "Inductive EntropyClaim (8) + ClaimDisposition (5) + classifier + 8 rfl-exhibits citing genuine theorems + omnibus distribution (by decide) + 3 permanent honest-gap sorrys. Zero axioms; three permanent sorrys by design.",
-      "ref": "Shannon, Bell Syst. Tech. J. 27 (1948); Kraft (1949); McMillan (1956); Solomonoff (1964); Hutter, Universal AI (2005); Del\u00e9tang et al. (2023); Huang et al. (2024); 3Blue1Brown, \"Reinventing Entropy\" (2026)",
+      "desc": "3Blue1Brown's \"Compression is Intelligence\" series compiled into a machine-checkable register-sort \u2014 Part 1 \"Reinventing Entropy\" (8 claims, s614) plus Part 2 \"But what is cross-entropy?\" (9 claims, s735) \u2014 17 claims across five dispositions. Series distribution 9 provenInHouse / 3 trueIdentityModelingClaim / 2 statedCorrespondence / 2 empiricallyCorrelated / 1 permanentGap. Part-2 genuine anchors: the mismatched-code bracket, the Gibbs equality case, exact asymmetry witnesses (3\u22604, 243\u2260256), the one-hot collapse, the forced-log characterization (both directions), the CE\u2194KL same-minimizer ponder, and the robot walk at exactly 21/8 bits. Three permanent honest-gap sorrys carry the philosophy, unchanged \u2014 Part 2 added NONE, and that is a finding.",
+      "relevance": "Threads \"compression is intelligence\" into the It-from-Bit / algorithmic-probability arc. Part 2 is MORE provable than Part 1 (5/9 vs 4/8 genuine): the sequel's center of mass is mathematics (why cross-entropy, why the log, what KL is), and the one slogan-level claim (training-is-compression) is honestly sorted as correspondence with its substance deferred \u2014 by the video itself \u2014 to Part 3 (arithmetic coding, a named in-house build target).",
+      "diffRationale": "Inductive EntropyClaim (8) + CrossEntropyClaim (9) + ClaimDisposition (5) + two classifiers + 17 rfl-exhibits citing genuine theorems + per-part and series omnibus distributions (by decide) + 3 permanent honest-gap sorrys. Zero axioms; three permanent sorrys by design.",
+      "ref": "Shannon, Bell Syst. Tech. J. 27 (1948); Kraft (1949); McMillan (1956); Kullback & Leibler (1951); Solomonoff (1964); Good (1952); Hutter, Universal AI (2005); Benedetto, Caglioti & Loreto, PRL 88, 048702 (2002); Hinton, Vinyals & Dean (2015); Del\u00e9tang et al. (2023); Huang et al. (2024); 3Blue1Brown, \"Reinventing Entropy\" (2026); 3Blue1Brown, \"But what is cross-entropy?\" (2026)",
       "url": "https://physproof.thisness.us/compression-intelligence",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
-      "auditDate": "2026-06-08",
+      "auditDate": "2026-07-23",
       "links": [
         {
           "title": "Compression Is Intelligence, Compiled (paper)",
@@ -42464,9 +42522,24 @@
           "type": "paper"
         },
         {
-          "title": "3Blue1Brown, Reinventing Entropy (video)",
+          "title": "3Blue1Brown, Reinventing Entropy (video, Part 1)",
           "url": "https://www.youtube.com/watch?v=l6DKRf-fAAM",
           "type": "video"
+        },
+        {
+          "title": "3Blue1Brown, But what is cross-entropy? (video, Part 2)",
+          "url": "https://www.youtube.com/watch?v=GlYgs6v2YfU",
+          "type": "video"
+        },
+        {
+          "title": "Benedetto, Caglioti & Loreto 2002: Language Trees and Zipping",
+          "url": "https://doi.org/10.1103/PhysRevLett.88.048702",
+          "type": "paper"
+        },
+        {
+          "title": "Hinton, Vinyals & Dean 2015: Distilling the Knowledge in a Neural Network",
+          "url": "https://arxiv.org/abs/1503.02531",
+          "type": "paper"
         },
         {
           "title": "Algorithmic Probability (Solomonoff prior)",

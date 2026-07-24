@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-23T18:41:35.851714",
+  "generated": "2026-07-23T21:10:46.419908",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -3963,7 +3963,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::spectralPVM_exists": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 437,
+      "line": 474,
       "name": "spectralPVM_exists",
       "kind": "theorem",
       "signature": "private theorem spectralPVM_exists (T : BoundedSelfAdjoint H) : \u2203 (E : ProjectionValuedMeasure H), \u2200 (x : H), Filter.Tendsto (fun n : \u2115 => (E.stepApprox (fun t : \u211d => (t : \u2102)) n) x) Filter.atTop (nhds (T.toClm x))",
@@ -3971,7 +3971,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::spectralPVM": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 449,
+      "line": 486,
       "name": "spectralPVM",
       "kind": "def",
       "signature": "noncomputable def spectralPVM (T : BoundedSelfAdjoint H) : ProjectionValuedMeasure H",
@@ -3979,7 +3979,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::bounded_spectral_theorem": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 468,
+      "line": 505,
       "name": "bounded_spectral_theorem",
       "kind": "theorem",
       "signature": "theorem bounded_spectral_theorem (T : BoundedSelfAdjoint H) : \u2200 (x : H), Filter.Tendsto (fun n : \u2115 => ((spectralPVM T).stepApprox (fun t : \u211d => (t : \u2102)) n) x) Filter.atTop (nhds (T.toClm x))",
@@ -3987,7 +3987,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::selfAdjoint_imagUnit_in_resolventSet": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 486,
+      "line": 523,
       "name": "selfAdjoint_imagUnit_in_resolventSet",
       "kind": "theorem",
       "signature": "theorem selfAdjoint_imagUnit_in_resolventSet {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : Complex.I \u2208 T.resolventSet",
@@ -3995,7 +3995,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::resolventAtI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 509,
+      "line": 546,
       "name": "resolventAtI",
       "kind": "def",
       "signature": "noncomputable def resolventAtI (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
@@ -4003,7 +4003,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::selfAdjoint_nonreal_in_resolventSet": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 518,
+      "line": 555,
       "name": "selfAdjoint_nonreal_in_resolventSet",
       "kind": "theorem",
       "signature": "theorem selfAdjoint_nonreal_in_resolventSet {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) {z : \u2102} (hz : z.im \u2260 0) : z \u2208 T.resolventSet",
@@ -4011,7 +4011,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::resolventAtNegI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 525,
+      "line": 562,
       "name": "resolventAtNegI",
       "kind": "def",
       "signature": "noncomputable def resolventAtNegI (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
@@ -4019,7 +4019,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::resolventAtI_norm_le_one": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 540,
+      "line": 577,
       "name": "resolventAtI_norm_le_one",
       "kind": "theorem",
       "signature": "theorem resolventAtI_norm_le_one {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : \u2016resolventAtI T hsa\u2016 \u2264 1",
@@ -4027,7 +4027,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 577,
+      "line": 614,
       "name": "gramResolvent",
       "kind": "def",
       "signature": "noncomputable def gramResolvent (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
@@ -4035,7 +4035,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_isSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 584,
+      "line": 621,
       "name": "gramResolvent_isSelfAdjoint",
       "kind": "theorem",
       "signature": "theorem gramResolvent_isSelfAdjoint {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : IsSelfAdjoint (gramResolvent T hsa)",
@@ -4043,7 +4043,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolventSA": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 591,
+      "line": 628,
       "name": "gramResolventSA",
       "kind": "def",
       "signature": "noncomputable def gramResolventSA (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : BoundedSelfAdjoint H where toClm",
@@ -4051,7 +4051,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_norm_le_one": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 605,
+      "line": 642,
       "name": "gramResolvent_norm_le_one",
       "kind": "theorem",
       "signature": "theorem gramResolvent_norm_le_one {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : \u2016gramResolvent T hsa\u2016 \u2264 1",
@@ -4059,7 +4059,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_inner_nonneg": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 620,
+      "line": 657,
       "name": "gramResolvent_inner_nonneg",
       "kind": "theorem",
       "signature": "theorem gramResolvent_inner_nonneg {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : H) : 0 \u2264 RCLike.re (@inner \u2102 H _ x (gramResolvent T hsa x))",
@@ -4067,7 +4067,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::instPartialOrderCLM": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 635,
+      "line": 672,
       "name": "instPartialOrderCLM",
       "kind": "instance",
       "signature": "noncomputable instance instPartialOrderCLM : PartialOrder (H \u2192L[\u2102] H)",
@@ -4075,7 +4075,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::instStarOrderedRingCLM": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 638,
+      "line": 675,
       "name": "instStarOrderedRingCLM",
       "kind": "instance",
       "signature": "noncomputable instance instStarOrderedRingCLM : StarOrderedRing (H \u2192L[\u2102] H)",
@@ -4083,7 +4083,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_nonneg": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 648,
+      "line": 685,
       "name": "gramResolvent_nonneg",
       "kind": "theorem",
       "signature": "theorem gramResolvent_nonneg {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : 0 \u2264 gramResolvent T hsa",
@@ -4091,7 +4091,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::resolventAtI_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 656,
+      "line": 693,
       "name": "resolventAtI_maps_to_domain",
       "kind": "theorem",
       "signature": "theorem resolventAtI_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : resolventAtI T hsa y \u2208 (T.domain : Set H)",
@@ -4099,7 +4099,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::T_resolventAtI_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 671,
+      "line": 708,
       "name": "T_resolventAtI_eq",
       "kind": "theorem",
       "signature": "theorem T_resolventAtI_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : T.toFun \u27e8resolventAtI T hsa y, resolventAtI_maps_to_domain hsa y\u27e9 = y + Complex.I \u2022 resolventAtI T hsa y",
@@ -4107,7 +4107,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 707,
+      "line": 744,
       "name": "gramSqrt",
       "kind": "def",
       "signature": "noncomputable def gramSqrt (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
@@ -4115,7 +4115,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_nonneg": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 712,
+      "line": 749,
       "name": "gramSqrt_nonneg",
       "kind": "theorem",
       "signature": "theorem gramSqrt_nonneg {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : 0 \u2264 gramSqrt T hsa",
@@ -4123,7 +4123,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_isSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 717,
+      "line": 754,
       "name": "gramSqrt_isSelfAdjoint",
       "kind": "theorem",
       "signature": "theorem gramSqrt_isSelfAdjoint {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : IsSelfAdjoint (gramSqrt T hsa)",
@@ -4131,7 +4131,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_mul_self": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 722,
+      "line": 759,
       "name": "gramSqrt_mul_self",
       "kind": "theorem",
       "signature": "theorem gramSqrt_mul_self {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramSqrt T hsa * gramSqrt T hsa = gramResolvent T hsa",
@@ -4139,7 +4139,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::resolventAtNegI_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 733,
+      "line": 770,
       "name": "resolventAtNegI_maps_to_domain",
       "kind": "theorem",
       "signature": "theorem resolventAtNegI_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : resolventAtNegI T hsa y \u2208 (T.domain : Set H)",
@@ -4147,7 +4147,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::star_resolventAtI_eq_resolventAtNegI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 752,
+      "line": 789,
       "name": "star_resolventAtI_eq_resolventAtNegI",
       "kind": "theorem",
       "signature": "theorem star_resolventAtI_eq_resolventAtNegI {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : star (resolventAtI T hsa) = resolventAtNegI T hsa",
@@ -4155,7 +4155,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 810,
+      "line": 847,
       "name": "gramResolvent_maps_to_domain",
       "kind": "theorem",
       "signature": "theorem gramResolvent_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : gramResolvent T hsa y \u2208 (T.domain : Set H)",
@@ -4163,7 +4163,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::T_gramResolvent_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 824,
+      "line": 861,
       "name": "T_gramResolvent_eq",
       "kind": "theorem",
       "signature": "theorem T_gramResolvent_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : T.toFun \u27e8gramResolvent T hsa y, gramResolvent_maps_to_domain hsa y\u27e9 = resolventAtI T hsa y - Complex.I \u2022 gramResolvent T hsa y",
@@ -4171,7 +4171,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_pow_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 883,
+      "line": 920,
       "name": "gramResolvent_pow_maps_to_domain",
       "kind": "theorem",
       "signature": "theorem gramResolvent_pow_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (n : \u2115) (hn : 0 < n) (y : H) : ((gramResolvent T hsa) ^ n) y \u2208 (T.domain : Set H)",
@@ -4179,7 +4179,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::T_comp_gramResolvent_clm": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 899,
+      "line": 936,
       "name": "T_comp_gramResolvent_clm",
       "kind": "def",
       "signature": "noncomputable def T_comp_gramResolvent_clm (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
@@ -4187,7 +4187,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::T_comp_gramResolvent_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 904,
+      "line": 941,
       "name": "T_comp_gramResolvent_eq",
       "kind": "theorem",
       "signature": "theorem T_comp_gramResolvent_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : T.toFun \u27e8gramResolvent T hsa y, gramResolvent_maps_to_domain hsa y\u27e9 = T_comp_gramResolvent_clm T hsa y",
@@ -4195,7 +4195,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::T_gramResolvent_pow_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 915,
+      "line": 952,
       "name": "T_gramResolvent_pow_eq",
       "kind": "theorem",
       "signature": "theorem T_gramResolvent_pow_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (n : \u2115) (hn : 0 < n) (y : H) : T.toFun \u27e8((gramResolvent T hsa) ^ n) y, gramResolvent_pow_maps_to_domain hsa n hn y\u27e9 = T_comp_gramResolvent_clm T hsa (((gramResolvent T hsa) ^ (n - 1)) y)",
@@ -4203,7 +4203,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::energy_identity": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 940,
+      "line": 977,
       "name": "energy_identity",
       "kind": "theorem",
       "signature": "theorem energy_identity {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : \u2016T.toFun x\u2016 * \u2016T.toFun x\u2016 + \u2016(\u2191x : H)\u2016 * \u2016(\u2191x : H)\u2016 = \u2016T.shiftByScalar Complex.I x\u2016 * \u2016T.shiftByScalar Complex.I x\u2016",
@@ -4211,7 +4211,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_comm_resolventAtI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 996,
+      "line": 1033,
       "name": "gramResolvent_comm_resolventAtI",
       "kind": "theorem",
       "signature": "theorem gramResolvent_comm_resolventAtI {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramResolvent T hsa * resolventAtI T hsa = resolventAtI T hsa * gramResolvent T hsa",
@@ -4219,7 +4219,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_comm_resolventAtI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1074,
+      "line": 1111,
       "name": "gramSqrt_comm_resolventAtI",
       "kind": "theorem",
       "signature": "theorem gramSqrt_comm_resolventAtI {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramSqrt T hsa * resolventAtI T hsa = resolventAtI T hsa * gramSqrt T hsa",
@@ -4227,7 +4227,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_comm_gramResolvent": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1090,
+      "line": 1127,
       "name": "gramSqrt_comm_gramResolvent",
       "kind": "theorem",
       "signature": "theorem gramSqrt_comm_gramResolvent {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramSqrt T hsa * gramResolvent T hsa = gramResolvent T hsa * gramSqrt T hsa",
@@ -4235,7 +4235,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_gramResolvent_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1105,
+      "line": 1142,
       "name": "gramSqrt_gramResolvent_maps_to_domain",
       "kind": "theorem",
       "signature": "theorem gramSqrt_gramResolvent_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : gramSqrt T hsa (gramResolvent T hsa y) \u2208 (T.domain : Set H)",
@@ -4243,7 +4243,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::T_resolventAtNegI_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1127,
+      "line": 1164,
       "name": "T_resolventAtNegI_eq",
       "kind": "theorem",
       "signature": "theorem T_resolventAtNegI_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : T.toFun \u27e8resolventAtNegI T hsa y, resolventAtNegI_maps_to_domain hsa y\u27e9 = y - Complex.I \u2022 resolventAtNegI T hsa y",
@@ -4251,7 +4251,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::resolventAtNegI_left_inverse": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1152,
+      "line": 1189,
       "name": "resolventAtNegI_left_inverse",
       "kind": "theorem",
       "signature": "theorem resolventAtNegI_left_inverse {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : resolventAtNegI T hsa (T.shiftByScalar (-Complex.I) x) = (\u2191x : H)",
@@ -4259,7 +4259,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::resolventAtI_left_inverse": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1171,
+      "line": 1208,
       "name": "resolventAtI_left_inverse",
       "kind": "theorem",
       "signature": "theorem resolventAtI_left_inverse {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : resolventAtI T hsa (T.shiftByScalar Complex.I x) = (\u2191x : H)",
@@ -4267,7 +4267,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_maps_domain_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1197,
+      "line": 1234,
       "name": "gramSqrt_maps_domain_to_domain",
       "kind": "theorem",
       "signature": "theorem gramSqrt_maps_domain_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : gramSqrt T hsa (\u2191x : H) \u2208 (T.domain : Set H)",
@@ -4275,7 +4275,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_comm_T_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1219,
+      "line": 1256,
       "name": "gramSqrt_comm_T_domain",
       "kind": "theorem",
       "signature": "theorem gramSqrt_comm_T_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : T.toFun \u27e8gramSqrt T hsa (\u2191x : H), gramSqrt_maps_domain_to_domain hsa x\u27e9 = gramSqrt T hsa (T.toFun x)",
@@ -4283,7 +4283,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::shift_gramSqrt_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1256,
+      "line": 1293,
       "name": "shift_gramSqrt_domain",
       "kind": "theorem",
       "signature": "theorem shift_gramSqrt_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : T.shiftByScalar Complex.I \u27e8gramSqrt T hsa (\u2191x : H), gramSqrt_maps_domain_to_domain hsa x\u27e9 = gramSqrt T hsa (T.shiftByScalar Complex.I x)",
@@ -4291,7 +4291,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_shift_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1270,
+      "line": 1307,
       "name": "gramResolvent_shift_eq",
       "kind": "theorem",
       "signature": "theorem gramResolvent_shift_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : gramResolvent T hsa (T.shiftByScalar Complex.I x) = resolventAtNegI T hsa (\u2191x : H)",
@@ -4299,7 +4299,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::inner_shift_resolventAtNegI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1286,
+      "line": 1323,
       "name": "inner_shift_resolventAtNegI",
       "kind": "theorem",
       "signature": "theorem inner_shift_resolventAtNegI {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : @inner \u2102 H _ (T.shiftByScalar Complex.I x) (resolventAtNegI T hsa (\u2191x : H)) = ((\u2016(\u2191x : H)\u2016 : \u211d) * (\u2016(\u2191x : H)\u2016 : \u211d) : \u211d)",
@@ -4307,7 +4307,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::inner_gramSqrt_self": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1306,
+      "line": 1343,
       "name": "inner_gramSqrt_self",
       "kind": "theorem",
       "signature": "theorem inner_gramSqrt_self {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (w : H) : @inner \u2102 H _ (gramSqrt T hsa w) (gramSqrt T hsa w) = @inner \u2102 H _ w (gramResolvent T hsa w)",
@@ -4315,7 +4315,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::norm_sq_energy_on_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1331,
+      "line": 1368,
       "name": "norm_sq_energy_on_domain",
       "kind": "theorem",
       "signature": "theorem norm_sq_energy_on_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (v : T.domain) : \u2016T.toFun \u27e8gramSqrt T hsa (\u2191v : H), gramSqrt_maps_domain_to_domain hsa v\u27e9\u2016 * \u2016T.toFun \u27e8gramSqrt T hsa (\u2191v : H), gramSqrt_maps_domain_to_domain hsa v\u27e9\u2016 + \u2016gramSqrt T hsa (\u2191v : H)\u2016 * \u2016gramSqrt T hsa (\u2191v : H)\u2016 = \u2016(\u2191v : H)\u2016 * \u2016(\u2191v : H)\u2016",
@@ -4323,7 +4323,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::norm_T_gramSqrt_le_on_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1360,
+      "line": 1397,
       "name": "norm_T_gramSqrt_le_on_domain",
       "kind": "theorem",
       "signature": "theorem norm_T_gramSqrt_le_on_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (v : T.domain) : \u2016T.toFun \u27e8gramSqrt T hsa (\u2191v : H), gramSqrt_maps_domain_to_domain hsa v\u27e9\u2016 \u2264 \u2016(\u2191v : H)\u2016",
@@ -4331,7 +4331,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1397,
+      "line": 1434,
       "name": "gramSqrt_maps_to_domain",
       "kind": "theorem",
       "signature": "theorem gramSqrt_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : gramSqrt T hsa y \u2208 (T.domain : Set H)",
@@ -4339,7 +4339,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::boundedTransformClm": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1506,
+      "line": 1543,
       "name": "boundedTransformClm",
       "kind": "def",
       "signature": "noncomputable def boundedTransformClm (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
@@ -4347,7 +4347,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_comm_T_on_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1690,
+      "line": 1727,
       "name": "gramSqrt_comm_T_on_domain",
       "kind": "theorem",
       "signature": "theorem gramSqrt_comm_T_on_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : T.toFun \u27e8gramSqrt T hsa (\u2191x : H), gramSqrt_maps_to_domain hsa (\u2191x)\u27e9 = gramSqrt T hsa (T.toFun x)",
@@ -4355,7 +4355,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::shift_gramSqrt_on_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1755,
+      "line": 1792,
       "name": "shift_gramSqrt_on_domain",
       "kind": "theorem",
       "signature": "theorem shift_gramSqrt_on_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : T.shiftByScalar Complex.I \u27e8gramSqrt T hsa (\u2191x : H), gramSqrt_maps_to_domain hsa (\u2191x)\u27e9 = gramSqrt T hsa (T.shiftByScalar Complex.I x)",
@@ -4363,7 +4363,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::boundedTransformClm_isSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1772,
+      "line": 1809,
       "name": "boundedTransformClm_isSelfAdjoint",
       "kind": "theorem",
       "signature": "theorem boundedTransformClm_isSelfAdjoint {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : IsSelfAdjoint (boundedTransformClm T hsa)",
@@ -4371,7 +4371,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::boundedTransform": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1857,
+      "line": 1894,
       "name": "boundedTransform",
       "kind": "def",
       "signature": "noncomputable def boundedTransform (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : BoundedSelfAdjoint H where toClm",
@@ -6552,6 +6552,486 @@
       "kind": "def",
       "signature": "def ofContinuousLinearMap (f : H \u2192L[\u2102] H) : UnboundedOperator H where domain",
       "hash": "35c567a9042b3498"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::BorelPVM": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 110,
+      "name": "BorelPVM",
+      "kind": "structure",
+      "signature": "structure BorelPVM (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where proj : \u2200 S : Set \u211d, MeasurableSet S \u2192 OrthogonalProjection H proj_empty : proj \u2205 MeasurableSet.empty = OrthogonalProjection.zero proj_univ : proj univ MeasurableSet.univ = OrthogonalProjection.id proj_inter : \u2200 (S T : Set \u211d) (hS : MeasurableSet S) (hT : MeasurableSet T), (proj (S \u2229 T) (hS.inter hT)).toClm = (proj S hS).toClm.comp (proj T hT).toClm proj_iUnion_disjoint : \u2200 (f : \u2115 \u2192 Set \u211d) (hf : \u2200",
+      "hash": "3526e0a7acf598b2"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::proj_proof_irrel": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 127,
+      "name": "proj_proof_irrel",
+      "kind": "theorem",
+      "signature": "theorem proj_proof_irrel (E : BorelPVM H) (S : Set \u211d) (h\u2081 h\u2082 : MeasurableSet S) : E.proj S h\u2081 = E.proj S h\u2082",
+      "hash": "1870d41d6dced7f0"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::proj_congr": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 133,
+      "name": "proj_congr",
+      "kind": "theorem",
+      "signature": "theorem proj_congr (E : BorelPVM H) {S T : Set \u211d} (h : S = T) (hS : MeasurableSet S) (hT : MeasurableSet T) : E.proj S hS = E.proj T hT",
+      "hash": "e622a214d1a53651"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::inner_proj_disjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 141,
+      "name": "inner_proj_disjoint",
+      "kind": "theorem",
+      "signature": "theorem inner_proj_disjoint (E : BorelPVM H) {S T : Set \u211d} (hS : MeasurableSet S) (hT : MeasurableSet T) (hST : Disjoint S T) (x y : H) : @inner \u2102 H _ ((E.proj S hS).toClm x) ((E.proj T hT).toClm y) = 0",
+      "hash": "f22b42358148b3d1"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::proj_finite_sum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 158,
+      "name": "proj_finite_sum",
+      "kind": "theorem",
+      "signature": "theorem proj_finite_sum (E : BorelPVM H) (N : \u2115) (f : \u2115 \u2192 Set \u211d) (hf : \u2200 i, MeasurableSet (f i)) (hf_disj : Pairwise (Disjoint on f)) (hf_tail : \u2200 k, N \u2264 k \u2192 f k = \u2205) (x : H) : Finset.sum (Finset.range N) (fun i => (E.proj (f i) (hf i)).toClm x) = (E.proj (\u22c3 i, f i) (MeasurableSet.iUnion hf)).toClm x",
+      "hash": "d53c4773e0838b16"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::proj_pair_add": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 190,
+      "name": "proj_pair_add",
+      "kind": "theorem",
+      "signature": "theorem proj_pair_add (E : BorelPVM H) {S T : Set \u211d} (hS : MeasurableSet S) (hT : MeasurableSet T) (hST : Disjoint S T) (x : H) : (E.proj (S \u222a T) (hS.union hT)).toClm x = (E.proj S hS).toClm x + (E.proj T hT).toClm x",
+      "hash": "524f8d63a60c9d97"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::proj_compl": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 252,
+      "name": "proj_compl",
+      "kind": "theorem",
+      "signature": "theorem proj_compl (E : BorelPVM H) {S : Set \u211d} (hS : MeasurableSet S) (x : H) : (E.proj S\u1d9c hS.compl).toClm x = x - (E.proj S hS).toClm x",
+      "hash": "fe2ceeeb46ab702c"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::hasSum_norm_sq_proj": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 268,
+      "name": "hasSum_norm_sq_proj",
+      "kind": "theorem",
+      "signature": "theorem hasSum_norm_sq_proj (E : BorelPVM H) (f : \u2115 \u2192 Set \u211d) (hf : \u2200 i, MeasurableSet (f i)) (hf_disj : Pairwise (Disjoint on f)) (x : H) : HasSum (fun i => \u2016(E.proj (f i) (hf i)).toClm x\u2016 * \u2016(E.proj (f i) (hf i)).toClm x\u2016) (\u2016(E.proj (\u22c3 i, f i) (MeasurableSet.iUnion hf)).toClm x\u2016 * \u2016(E.proj (\u22c3 i, f i) (MeasurableSet.iUnion hf)).toClm x\u2016)",
+      "hash": "b46a14127b22acf4"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMSetFnB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 323,
+      "name": "scalarPVMSetFnB",
+      "kind": "def",
+      "signature": "private def scalarPVMSetFnB (E : BorelPVM H) (x : H) : \u2200 (S : Set \u211d), MeasurableSet S \u2192 ENNReal",
+      "hash": "0f4b83455e67d16f"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMSetFnB_empty": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 328,
+      "name": "scalarPVMSetFnB_empty",
+      "kind": "theorem",
+      "signature": "private theorem scalarPVMSetFnB_empty (E : BorelPVM H) (x : H) : scalarPVMSetFnB E x \u2205 MeasurableSet.empty = 0",
+      "hash": "6f24275b3827eb31"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMSetFnB_iUnion": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 334,
+      "name": "scalarPVMSetFnB_iUnion",
+      "kind": "theorem",
+      "signature": "private theorem scalarPVMSetFnB_iUnion (E : BorelPVM H) (x : H) : \u2200 \u2983f : \u2115 \u2192 Set \u211d\u2984 (hf : \u2200 i, MeasurableSet (f i)), Pairwise (Disjoint on f) \u2192 scalarPVMSetFnB E x (\u22c3 i, f i) (MeasurableSet.iUnion hf) = \u2211' i, scalarPVMSetFnB E x (f i) (hf i)",
+      "hash": "f39b43a2fd738d2c"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 362,
+      "name": "scalarPVMMeasureB",
+      "kind": "def",
+      "signature": "noncomputable def scalarPVMMeasureB (E : BorelPVM H) (x : H) : MeasureTheory.Measure \u211d",
+      "hash": "e583f89ff96a1d24"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 369,
+      "name": "scalarPVMMeasureB_apply",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_apply (E : BorelPVM H) (x : H) (S : Set \u211d) (hS : MeasurableSet S) : scalarPVMMeasureB E x S = ENNReal.ofReal (\u2016(E.proj S hS).toClm x\u2016 * \u2016(E.proj S hS).toClm x\u2016)",
+      "hash": "7cd5037663aa9735"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_eq_re_inner": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 380,
+      "name": "scalarPVMMeasureB_eq_re_inner",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_eq_re_inner (E : BorelPVM H) (x : H) (S : Set \u211d) (hS : MeasurableSet S) : scalarPVMMeasureB E x S = ENNReal.ofReal (RCLike.re (@inner \u2102 H _ x ((E.proj S hS).toClm x)))",
+      "hash": "9572445013164e74"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_empty": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 397,
+      "name": "scalarPVMMeasureB_empty",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_empty (E : BorelPVM H) (x : H) : scalarPVMMeasureB E x \u2205 = 0",
+      "hash": "03637e9d90ea3ca6"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_univ": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 402,
+      "name": "scalarPVMMeasureB_univ",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_univ (E : BorelPVM H) (x : H) : scalarPVMMeasureB E x univ = ENNReal.ofReal (\u2016x\u2016 * \u2016x\u2016)",
+      "hash": "bd44f1eaed987e3f"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_isFiniteMeasure": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 408,
+      "name": "scalarPVMMeasureB_isFiniteMeasure",
+      "kind": "instance",
+      "signature": "instance scalarPVMMeasureB_isFiniteMeasure (E : BorelPVM H) (x : H) : IsFiniteMeasure (scalarPVMMeasureB E x) where measure_univ_lt_top",
+      "hash": "4e380abc75dea8d1"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_smul": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 417,
+      "name": "scalarPVMMeasureB_smul",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_smul (E : BorelPVM H) (c : \u2102) (x : H) (S : Set \u211d) (hS : MeasurableSet S) : scalarPVMMeasureB E (c \u2022 x) S = ENNReal.ofReal (\u2016c\u2016 * \u2016c\u2016) * scalarPVMMeasureB E x S",
+      "hash": "861c8b1a26e2a2fb"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_parallelogram": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 430,
+      "name": "scalarPVMMeasureB_parallelogram",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_parallelogram (E : BorelPVM H) (x y : H) (S : Set \u211d) (hS : MeasurableSet S) : scalarPVMMeasureB E (x + y) S + scalarPVMMeasureB E (x - y) S = 2 * (scalarPVMMeasureB E x S + scalarPVMMeasureB E y S)",
+      "hash": "ade8ddc8d673482e"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::inner_proj_collapse": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 449,
+      "name": "inner_proj_collapse",
+      "kind": "theorem",
+      "signature": "theorem inner_proj_collapse (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : @inner \u2102 H _ x ((E.proj S hS).toClm y) = @inner \u2102 H _ ((E.proj S hS).toClm x) ((E.proj S hS).toClm y)",
+      "hash": "ae001119a0b03f41"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::inner_proj_eq_polarization": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 458,
+      "name": "inner_proj_eq_polarization",
+      "kind": "theorem",
+      "signature": "theorem inner_proj_eq_polarization (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : @inner \u2102 H _ x ((E.proj S hS).toClm y) = ((\u2016(E.proj S hS).toClm (x + y)\u2016 : \u2102) ^ 2 - (\u2016(E.proj S hS).toClm (x - y)\u2016 : \u2102) ^ 2 + ((\u2016(E.proj S hS).toClm (x - Complex.I \u2022 y)\u2016 : \u2102) ^ 2 - (\u2016(E.proj S hS).toClm (x + Complex.I \u2022 y)\u2016 : \u2102) ^ 2) * Complex.I) / 4",
+      "hash": "d0ff47b5376337a6"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_polarization": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 476,
+      "name": "scalarPVMMeasureB_polarization",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_polarization (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : @inner \u2102 H _ x ((E.proj S hS).toClm y) = (((scalarPVMMeasureB E (x + y) S).toReal : \u2102) - ((scalarPVMMeasureB E (x - y) S).toReal : \u2102) + (((scalarPVMMeasureB E (x - Complex.I \u2022 y) S).toReal : \u2102) - ((scalarPVMMeasureB E (x + Complex.I \u2022 y) S).toReal : \u2102)) * Complex.I) / 4",
+      "hash": "ea9b1770478d9de0"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::inner_proj_conj_symm": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 498,
+      "name": "inner_proj_conj_symm",
+      "kind": "theorem",
+      "signature": "theorem inner_proj_conj_symm (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : @inner \u2102 H _ y ((E.proj S hS).toClm x) = (starRingEnd \u2102) (@inner \u2102 H _ x ((E.proj S hS).toClm y))",
+      "hash": "71f2786274d17afa"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::inner_proj_pair_add": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 507,
+      "name": "inner_proj_pair_add",
+      "kind": "theorem",
+      "signature": "theorem inner_proj_pair_add (E : BorelPVM H) {S T : Set \u211d} (hS : MeasurableSet S) (hT : MeasurableSet T) (hST : Disjoint S T) (x y : H) : @inner \u2102 H _ x ((E.proj (S \u222a T) (hS.union hT)).toClm y) = @inner \u2102 H _ x ((E.proj S hS).toClm y) + @inner \u2102 H _ x ((E.proj T hT).toClm y)",
+      "hash": "e9cf58547b2f1c1d"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::hasSum_inner_proj": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 519,
+      "name": "hasSum_inner_proj",
+      "kind": "theorem",
+      "signature": "theorem hasSum_inner_proj (E : BorelPVM H) (f : \u2115 \u2192 Set \u211d) (hf : \u2200 i, MeasurableSet (f i)) (hf_disj : Pairwise (Disjoint on f)) (x y : H) : HasSum (fun i => @inner \u2102 H _ x ((E.proj (f i) (hf i)).toClm y)) (@inner \u2102 H _ x ((E.proj (\u22c3 i, f i) (MeasurableSet.iUnion hf)).toClm y))",
+      "hash": "46b8de138bdc41ef"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagSetFnB_empty": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 554,
+      "name": "offDiagSetFnB_empty",
+      "kind": "theorem",
+      "signature": "private theorem offDiagSetFnB_empty (E : BorelPVM H) (x y : H) : offDiagSetFnB E x y \u2205 = 0",
+      "hash": "d38b38aa6783590b"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagSetFnB_not_measurable": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 560,
+      "name": "offDiagSetFnB_not_measurable",
+      "kind": "theorem",
+      "signature": "private theorem offDiagSetFnB_not_measurable (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : \u00ac MeasurableSet S) : offDiagSetFnB E x y S = 0",
+      "hash": "fd809bfbfd772cc8"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagSetFnB_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 565,
+      "name": "offDiagSetFnB_apply",
+      "kind": "theorem",
+      "signature": "private theorem offDiagSetFnB_apply (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagSetFnB E x y S = @inner \u2102 H _ x ((E.proj S hS).toClm y)",
+      "hash": "b97bbbbcf88b121f"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagSetFnB_iUnion": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 571,
+      "name": "offDiagSetFnB_iUnion",
+      "kind": "theorem",
+      "signature": "private theorem offDiagSetFnB_iUnion (E : BorelPVM H) (x y : H) {f : \u2115 \u2192 Set \u211d} (hf : \u2200 i, MeasurableSet (f i)) (hf_disj : Pairwise (Disjoint on f)) : HasSum (fun i => offDiagSetFnB E x y (f i)) (offDiagSetFnB E x y (\u22c3 i, f i))",
+      "hash": "02392f99e53f1991"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagComplexMeasureB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 589,
+      "name": "offDiagComplexMeasureB",
+      "kind": "def",
+      "signature": "noncomputable def offDiagComplexMeasureB (E : BorelPVM H) (x y : H) : MeasureTheory.ComplexMeasure \u211d where measureOf'",
+      "hash": "1a5eb8bab2b422d3"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagComplexMeasureB_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 598,
+      "name": "offDiagComplexMeasureB_apply",
+      "kind": "theorem",
+      "signature": "theorem offDiagComplexMeasureB_apply (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagComplexMeasureB E x y S = @inner \u2102 H _ x ((E.proj S hS).toClm y)",
+      "hash": "735cff49827373c4"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_smul_measure": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 608,
+      "name": "scalarPVMMeasureB_smul_measure",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_smul_measure (E : BorelPVM H) (c : \u2102) (x : H) : scalarPVMMeasureB E (c \u2022 x) = (ENNReal.ofReal (\u2016c\u2016 * \u2016c\u2016)) \u2022 scalarPVMMeasureB E x",
+      "hash": "f76f9207a5f689cc"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::integral_scalarPVMMeasureB_smul": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 616,
+      "name": "integral_scalarPVMMeasureB_smul",
+      "kind": "theorem",
+      "signature": "theorem integral_scalarPVMMeasureB_smul (E : BorelPVM H) (c : \u2102) (x : H) (f : \u211d \u2192 \u2102) : \u222b t, f t \u2202(scalarPVMMeasureB E (c \u2022 x)) = (\u2016c\u2016 * \u2016c\u2016 : \u211d) \u2022 \u222b t, f t \u2202(scalarPVMMeasureB E x)",
+      "hash": "3d56ea2b3a3301aa"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_integrable_of_bounded": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 627,
+      "name": "scalarPVMMeasureB_integrable_of_bounded",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_integrable_of_bounded (E : BorelPVM H) (v : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : AEStronglyMeasurable f (scalarPVMMeasureB E v)) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : Integrable f (scalarPVMMeasureB E v)",
+      "hash": "2a909beda59f0b40"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_parallelogram_measure": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 636,
+      "name": "scalarPVMMeasureB_parallelogram_measure",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_parallelogram_measure (E : BorelPVM H) (x y : H) : scalarPVMMeasureB E (x + y) + scalarPVMMeasureB E (x - y) = (2 : ENNReal) \u2022 (scalarPVMMeasureB E x + scalarPVMMeasureB E y)",
+      "hash": "87122bdbed6951ae"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::integral_scalarPVMMeasureB_parallelogram": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 645,
+      "name": "integral_scalarPVMMeasureB_parallelogram",
+      "kind": "theorem",
+      "signature": "theorem integral_scalarPVMMeasureB_parallelogram (E : BorelPVM H) (x y : H) (f : \u211d \u2192 \u2102) (h\u2081 : Integrable f (scalarPVMMeasureB E (x + y))) (h\u2082 : Integrable f (scalarPVMMeasureB E (x - y))) (h\u2083 : Integrable f (scalarPVMMeasureB E x)) (h\u2084 : Integrable f (scalarPVMMeasureB E y)) : (\u222b t, f t \u2202(scalarPVMMeasureB E (x + y))) + (\u222b t, f t \u2202(scalarPVMMeasureB E (x - y))) = 2 * ((\u222b t, f t \u2202(scalarPVMMeasureB E x)) + (\u222b t, f t \u2202(scalarPVMMeasureB E y)))",
+      "hash": "a4c17bc3121fc4e5"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::integral_scalarPVMMeasureB_parallelogram_of_bounded": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 665,
+      "name": "integral_scalarPVMMeasureB_parallelogram_of_bounded",
+      "kind": "theorem",
+      "signature": "theorem integral_scalarPVMMeasureB_parallelogram_of_bounded (E : BorelPVM H) (x y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : (\u222b t, f t \u2202(scalarPVMMeasureB E (x + y))) + (\u222b t, f t \u2202(scalarPVMMeasureB E (x - y))) = 2 * ((\u222b t, f t \u2202(scalarPVMMeasureB E x)) + (\u222b t, f t \u2202(scalarPVMMeasureB E y)))",
+      "hash": "38c0518d30c92923"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 687,
+      "name": "offDiagIntegralB",
+      "kind": "def",
+      "signature": "noncomputable def offDiagIntegralB (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x y : H) : \u2102",
+      "hash": "fd8e4929f7f50262"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_indicator": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 698,
+      "name": "offDiagIntegralB_indicator",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_indicator (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y = @inner \u2102 H _ x ((E.proj S hS).toClm y)",
+      "hash": "ed15238ba41e18fb"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_indicator_eq_measure": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 716,
+      "name": "offDiagIntegralB_indicator_eq_measure",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_indicator_eq_measure (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y = offDiagComplexMeasureB E x y S",
+      "hash": "7b60542af082542a"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_smul": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 725,
+      "name": "offDiagIntegralB_smul",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_smul (E : BorelPVM H) (c : \u2102) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegralB E (fun t => c \u2022 f t) x y = c \u2022 offDiagIntegralB E f x y",
+      "hash": "e3048bab01a35538"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 736,
+      "name": "offDiagIntegralB_zero",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_zero (E : BorelPVM H) (x y : H) : offDiagIntegralB E (fun _ => (0 : \u2102)) x y = 0",
+      "hash": "0ee768446fcfb9a1"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_add": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 743,
+      "name": "offDiagIntegralB_add",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_add (E : BorelPVM H) (f g : \u211d \u2192 \u2102) (x y : H) (hf\u2081 : Integrable f (scalarPVMMeasureB E (x + y))) (hg\u2081 : Integrable g (scalarPVMMeasureB E (x + y))) (hf\u2082 : Integrable f (scalarPVMMeasureB E (x - y))) (hg\u2082 : Integrable g (scalarPVMMeasureB E (x - y))) (hf\u2083 : Integrable f (scalarPVMMeasureB E (x - Complex.I \u2022 y))) (hg\u2083 : Integrable g (scalarPVMMeasureB E (x - Complex.I \u2022 y))) (hf\u2084 : Integrable f (scalarPVMMeasureB E (x + Complex.I \u2022 y))) (hg\u2084 : Integrable g (scalarPVMMeasure",
+      "hash": "192c3f47230c813d"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_sub": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 761,
+      "name": "offDiagIntegralB_sub",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_sub (E : BorelPVM H) (f g : \u211d \u2192 \u2102) (x y : H) (hf\u2081 : Integrable f (scalarPVMMeasureB E (x + y))) (hg\u2081 : Integrable g (scalarPVMMeasureB E (x + y))) (hf\u2082 : Integrable f (scalarPVMMeasureB E (x - y))) (hg\u2082 : Integrable g (scalarPVMMeasureB E (x - y))) (hf\u2083 : Integrable f (scalarPVMMeasureB E (x - Complex.I \u2022 y))) (hg\u2083 : Integrable g (scalarPVMMeasureB E (x - Complex.I \u2022 y))) (hf\u2084 : Integrable f (scalarPVMMeasureB E (x + Complex.I \u2022 y))) (hg\u2084 : Integrable g (scalarPVMMeasure",
+      "hash": "7ae334c9f18f71f7"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_add_of_bounded": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 779,
+      "name": "offDiagIntegralB_add_of_bounded",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_add_of_bounded (E : BorelPVM H) (f g : \u211d \u2192 \u2102) (x y : H) {Cf Cg : \u211d} (hf_meas : Measurable f) (hg_meas : Measurable g) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hg_bdd : \u2200 t, \u2016g t\u2016 \u2264 Cg) : offDiagIntegralB E (fun t => f t + g t) x y = offDiagIntegralB E f x y + offDiagIntegralB E g x y",
+      "hash": "bd0e0f283cdfe981"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_sub_of_bounded": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 804,
+      "name": "offDiagIntegralB_sub_of_bounded",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_sub_of_bounded (E : BorelPVM H) (f g : \u211d \u2192 \u2102) (x y : H) {Cf Cg : \u211d} (hf_meas : Measurable f) (hg_meas : Measurable g) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hg_bdd : \u2200 t, \u2016g t\u2016 \u2264 Cg) : offDiagIntegralB E (fun t => f t - g t) x y = offDiagIntegralB E f x y - offDiagIntegralB E g x y",
+      "hash": "d16dedda9fe84bf5"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_indicator_add_right": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 833,
+      "name": "offDiagIntegralB_indicator_add_right",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_indicator_add_right (E : BorelPVM H) (x y\u2081 y\u2082 : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x (y\u2081 + y\u2082) = offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y\u2081 + offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y\u2082",
+      "hash": "7d5b2cf63a01b421"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_indicator_smul_right": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 846,
+      "name": "offDiagIntegralB_indicator_smul_right",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_indicator_smul_right (E : BorelPVM H) (c : \u2102) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x (c \u2022 y) = c \u2022 offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y",
+      "hash": "18389d9e0e8215c9"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_indicator_conj_symm": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 858,
+      "name": "offDiagIntegralB_indicator_conj_symm",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_indicator_conj_symm (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) y x = (starRingEnd \u2102) (offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y)",
+      "hash": "4811ba0acd4ad206"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_indicator_add_left": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 871,
+      "name": "offDiagIntegralB_indicator_add_left",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_indicator_add_left (E : BorelPVM H) (x\u2081 x\u2082 y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) (x\u2081 + x\u2082) y = offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x\u2081 y + offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x\u2082 y",
+      "hash": "8352cdcb0138f266"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_indicator_smul_left": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 884,
+      "name": "offDiagIntegralB_indicator_smul_left",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_indicator_smul_left (E : BorelPVM H) (c : \u2102) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) (c \u2022 x) y = (starRingEnd \u2102) c \u2022 offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y",
+      "hash": "28677ea35296866d"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::stepApprox": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 901,
+      "name": "stepApprox",
+      "kind": "def",
+      "signature": "def stepApprox (E : BorelPVM H) (f : \u211d \u2192 \u2102) (n : \u2115) : H \u2192L[\u2102] H := let N",
+      "hash": "c226df21db25b40b"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::stepApprox_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 910,
+      "name": "stepApprox_zero",
+      "kind": "theorem",
+      "signature": "theorem stepApprox_zero (E : BorelPVM H) (n : \u2115) : stepApprox E (fun _ => (0 : \u2102)) n = 0",
+      "hash": "fc72bf2cdc54ce7f"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::stepApprox_congr": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 916,
+      "name": "stepApprox_congr",
+      "kind": "theorem",
+      "signature": "theorem stepApprox_congr (E : BorelPVM H) (f g : \u211d \u2192 \u2102) (n : \u2115) (h : \u2200 k \u2208 Finset.range (2 * n * 2 ^ n), f ((\u2191(-(n : \u2124) * (2 : \u2124) ^ n + \u2191k) : \u211d) / (2 : \u211d) ^ n) = g ((\u2191(-(n : \u2124) * (2 : \u2124) ^ n + \u2191k) : \u211d) / (2 : \u211d) ^ n)) : stepApprox E f n = stepApprox E g n",
+      "hash": "973f2b0eef69edb1"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::stepApprox_add": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 930,
+      "name": "stepApprox_add",
+      "kind": "theorem",
+      "signature": "theorem stepApprox_add (E : BorelPVM H) (f g : \u211d \u2192 \u2102) (n : \u2115) : stepApprox E (f + g) n = stepApprox E f n + stepApprox E g n",
+      "hash": "03ad73f604368497"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::stepApprox_smul": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 936,
+      "name": "stepApprox_smul",
+      "kind": "theorem",
+      "signature": "theorem stepApprox_smul (E : BorelPVM H) (c : \u2102) (f : \u211d \u2192 \u2102) (n : \u2115) : stepApprox E (c \u2022 f) n = c \u2022 stepApprox E f n",
+      "hash": "02ead0b484afe525"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::stepApprox_neg": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 943,
+      "name": "stepApprox_neg",
+      "kind": "theorem",
+      "signature": "theorem stepApprox_neg (E : BorelPVM H) (f : \u211d \u2192 \u2102) (n : \u2115) : stepApprox E (-f) n = -stepApprox E f n",
+      "hash": "1fe0580f9ea94c0f"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::stepApprox_sub'": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 949,
+      "name": "stepApprox_sub'",
+      "kind": "theorem",
+      "signature": "theorem stepApprox_sub' (E : BorelPVM H) (f g : \u211d \u2192 \u2102) (n : \u2115) : stepApprox E (f - g) n = stepApprox E f n - stepApprox E g n",
+      "hash": "9d75bc8d8728c718"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::ProjectionValuedMeasure.toBorelPVM": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 970,
+      "name": "ProjectionValuedMeasure.toBorelPVM",
+      "kind": "def",
+      "signature": "def ProjectionValuedMeasure.toBorelPVM (E : ProjectionValuedMeasure H) : BorelPVM H where proj S _",
+      "hash": "2790930deab04285"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::ProjectionValuedMeasure.toBorelPVM_proj": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 979,
+      "name": "ProjectionValuedMeasure.toBorelPVM_proj",
+      "kind": "theorem",
+      "signature": "theorem ProjectionValuedMeasure.toBorelPVM_proj (E : ProjectionValuedMeasure H) (S : Set \u211d) (hS : MeasurableSet S) : E.toBorelPVM.proj S hS = E.proj S",
+      "hash": "0444f5b5005a6725"
     },
     "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean::mulLp_mem\u2113p": {
       "file": "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean",
@@ -11491,7 +11971,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::spectral_theorem": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2648,
+      "line": 2679,
       "name": "spectral_theorem",
       "kind": "theorem",
       "signature": "theorem spectral_theorem (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : \u2203! (E : SpectralMeasure T hsa), E.Represents T hsa",
@@ -11499,7 +11979,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::borelFunctionalCalculus": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2660,
+      "line": 2691,
       "name": "borelFunctionalCalculus",
       "kind": "def",
       "signature": "def borelFunctionalCalculus (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (f : \u211d \u2192 \u2102) (hf_meas : Measurable f) : UnboundedOperator H",
@@ -11507,7 +11987,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::norm_tfc_id\u2102_eq_of_represents": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2680,
+      "line": 2711,
       "name": "norm_tfc_id\u2102_eq_of_represents",
       "kind": "theorem",
       "signature": "private theorem norm_tfc_id\u2102_eq_of_represents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E\u2081 E\u2082 : ProjectionValuedMeasure H) (hE\u2081 : (SpectralMeasure.mk E\u2081).Represents T hsa) (hE\u2082 : (SpectralMeasure.mk E\u2082).Represents T hsa) (x : H) (hxT : x \u2208 T.domain) (hxE\u2081 : x \u2208 (E\u2081.integralUnbounded id\u2102 id\u2102_measurable).domain) (hxE\u2082 : x \u2208 (E\u2082.integralUnbounded id\u2102 id\u2102_measurable).domain) : Filter.Tendsto (fun n => \u2016(E\u2081.integralBounded (tfc id\u2102 n) (tfc_bdd id\u2102 n) (tfc_measurable id\u2102 n id\u2102_measurable)) x\u2016",
@@ -11515,7 +11995,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::prodInd": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2707,
+      "line": 2738,
       "name": "prodInd",
       "kind": "def",
       "signature": "private def prodInd (f g : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102 := fun t => if \u2016f t\u2016 \u2264 (n : \u211d) \u2227 \u2016g t\u2016 \u2264 (n : \u211d) then 1 else 0 /",
@@ -11523,7 +12003,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::prodInd_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2716,
+      "line": 2747,
       "name": "prodInd_measurable",
       "kind": "theorem",
       "signature": "private theorem prodInd_measurable (f g : \u211d \u2192 \u2102) (n : \u2115) (hf : Measurable f) (hg : Measurable g) : Measurable (prodInd f g n)",
@@ -11531,7 +12011,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::product_tfc_factorization": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2727,
+      "line": 2758,
       "name": "product_tfc_factorization",
       "kind": "theorem",
       "signature": "private theorem product_tfc_factorization (f g : \u211d \u2192 \u2102) (n : \u2115) : tfc f n * tfc g n = prodInd f g n * tfc (f * g) (n * n)",
@@ -11539,7 +12019,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::norm_integralBounded_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2749,
+      "line": 2780,
       "name": "norm_integralBounded_le",
       "kind": "theorem",
       "signature": "theorem norm_integralBounded_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_bdd : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) {hf_meas : Measurable f} (x : H) : \u2016(E.integralBounded f hf_bdd hf_meas) x\u2016 \u2264 C * \u2016x\u2016",
@@ -11547,7 +12027,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::stepApprox_prodInd_eventually_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2795,
+      "line": 2826,
       "name": "stepApprox_prodInd_eventually_eq",
       "kind": "theorem",
       "signature": "private theorem stepApprox_prodInd_eventually_eq (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (k : \u2115) (x : H) : \u2203 N : \u2115, \u2200 n \u2265 N, (E.stepApprox (prodInd f g n) k) x = (E.stepApprox (fun _ => (1 : \u2102)) k) x",
@@ -11555,7 +12035,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::tendsto_product_tfc": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2882,
+      "line": 2913,
       "name": "tendsto_product_tfc",
       "kind": "theorem",
       "signature": "private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) {hf_meas : Measurable f} {hg_meas : Measurable g} (x : H) (hx : x \u2208 (E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).domain) : Filter.Tendsto (fun n => (E.integralBounded (tfc f n * tfc g n) (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n)) ((tfc_measurable f n hf_meas).mul (tfc_measurable g n hg_meas))) x) Filter.atTop (nhds ((E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).toFun \u27e8x, hx\u27e9))",
@@ -11563,7 +12043,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::polyFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2902,
+      "line": 2933,
       "name": "polyFun",
       "kind": "def",
       "signature": "def polyFun (p : \u211d[X]) : \u211d \u2192 \u2102 := fun t => Polynomial.eval (algebraMap \u211d \u2102 t) (p.map (algebraMap \u211d \u2102)) /",
@@ -11571,7 +12051,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::functionalCalculus_polynomial": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2926,
+      "line": 2957,
       "name": "functionalCalculus_polynomial",
       "kind": "theorem",
       "signature": "theorem functionalCalculus_polynomial (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (hE : E.Represents T hsa) :",
@@ -20651,7 +21131,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::BFInstruction.decEq": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 159,
+      "line": 158,
       "name": "BFInstruction.decEq",
       "kind": "def",
       "signature": "private def BFInstruction.decEq : (a b : BFInstruction) \u2192 Decidable (a = b) | .moveRight, .moveRight => isTrue rfl | .moveLeft, .moveLeft => isTrue rfl | .increment, .increment => isTrue rfl | .decrement, .decrement => isTrue rfl | .output, .output => isTrue rfl | .input, .input => isTrue rfl | .loop as, .loop bs => match bfInstrListDecEq as bs with | isTrue h => isTrue (congrArg BFInstruction.loop h) | isFalse h => isFalse (fun heq => h (BFInstruction.loop.inj heq))",
@@ -20659,7 +21139,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::bfInstrListDecEq": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 214,
+      "line": 213,
       "name": "bfInstrListDecEq",
       "kind": "def",
       "signature": "private def bfInstrListDecEq : (as bs : List BFInstruction) \u2192 Decidable (as = bs) | [], [] => isTrue rfl | [], _ :: _ => isFalse nofun | _ :: _, [] => isFalse nofun | a :: as, b :: bs => match BFInstruction.decEq a b, bfInstrListDecEq as bs with | isTrue ha, isTrue hbs => isTrue (by rw [ha, hbs]) | isFalse ha, _ => isFalse (fun h => ha (List.cons.inj h).1) | _, isFalse hbs => isFalse (fun h => hbs (List.cons.inj h).2)",
@@ -20667,7 +21147,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::BFState": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 235,
+      "line": 234,
       "name": "BFState",
       "kind": "structure",
       "signature": "structure BFState where tape : Int \u2192 UInt8 pointer : Int inputBuf : List UInt8 outputBuf : List UInt8",
@@ -20675,7 +21155,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::BFState.initial": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 245,
+      "line": 244,
       "name": "BFState.initial",
       "kind": "def",
       "signature": "def BFState.initial (inp : List UInt8) : BFState := { tape",
@@ -20683,7 +21163,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::BFState.current": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 249,
+      "line": 248,
       "name": "BFState.current",
       "kind": "def",
       "signature": "def BFState.current (s : BFState) : UInt8 := s.tape s.pointer /",
@@ -20691,7 +21171,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::BFState.write": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 253,
+      "line": 252,
       "name": "BFState.write",
       "kind": "def",
       "signature": "def BFState.write (s : BFState) (v : UInt8) : BFState := { s with tape",
@@ -20699,7 +21179,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::BFConfig": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 259,
+      "line": 258,
       "name": "BFConfig",
       "kind": "abbrev",
       "signature": "abbrev BFConfig := List BFInstruction \u00d7 BFState /",
@@ -20707,7 +21187,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::bfStep_deterministic": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 311,
+      "line": 310,
       "name": "bfStep_deterministic",
       "kind": "theorem",
       "signature": "theorem bfStep_deterministic {c c\u2081 c\u2082 : BFConfig} (h1 : BFStep c c\u2081) (h2 : BFStep c c\u2082) : c\u2081 = c\u2082",
@@ -20715,7 +21195,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::BFInstruction.toStr": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 345,
+      "line": 344,
       "name": "BFInstruction.toStr",
       "kind": "def",
       "signature": "def BFInstruction.toStr : BFInstruction \u2192 String | .moveRight => \">\" | .moveLeft => \"<\" | .increment => \"+\" | .decrement => \"-\" | .output => \".\" | .input => \",\" | .loop body => \"[\" ++ bfInstrListToString body ++ \"]\" /",
@@ -20723,7 +21203,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::bfInstrListToString": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 355,
+      "line": 354,
       "name": "bfInstrListToString",
       "kind": "def",
       "signature": "def bfInstrListToString : List BFInstruction \u2192 String | [] => \"\" | i :: is => i.toStr ++ bfInstrListToString is",
@@ -20731,7 +21211,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::instrListToString": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 362,
+      "line": 361,
       "name": "instrListToString",
       "kind": "def",
       "signature": "def instrListToString (prog : List BFInstruction) : String := bfInstrListToString prog /-! ## 7. Parser The parser uses well-founded recursion on the length of the input character list. For the `[` case, we need to know that `parseLoop` returns a remainder strictly shorter than its input. We encode this using a subtype-returning variant that carries the length proof. -/ /",
@@ -20739,7 +21219,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::parseLoop": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 378,
+      "line": 377,
       "name": "parseLoop",
       "kind": "def",
       "signature": "def parseLoop : (cs : List Char) \u2192 Option (List BFInstruction \u00d7 { rest : List Char // rest.length \u2264 cs.length }) | [] => some ([], \u27e8[], Nat.le_refl _\u27e9) | ']' :: rest => some ([], \u27e8rest, Nat.le_succ _\u27e9) | '>' :: rest => do let (instrs, \u27e8rest', hle\u27e9) \u2190 parseLoop rest return (BFInstruction.moveRight :: instrs, \u27e8rest', Nat.le_succ_of_le hle\u27e9) | '<' :: rest => do let (instrs, \u27e8rest', hle\u27e9) \u2190 parseLoop rest return (BFInstruction.moveLeft :: instrs, \u27e8rest', Nat.le_succ_of_le hle\u27e9) | '+' :: rest => do l",
@@ -20747,7 +21227,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::bfParse": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 415,
+      "line": 414,
       "name": "bfParse",
       "kind": "def",
       "signature": "def bfParse (s : String) : Option (List BFInstruction) := do let (instrs, \u27e8rest, _\u27e9) \u2190 parseLoop s.toList",
@@ -20755,7 +21235,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::plv": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 423,
+      "line": 422,
       "name": "plv",
       "kind": "def",
       "signature": "private def plv (cs : List Char) : Option (List BFInstruction \u00d7 List Char) := (parseLoop cs).map fun \u27e8instrs, \u27e8rest, _\u27e9\u27e9 => (instrs, rest) /",
@@ -20763,7 +21243,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::plv_close": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 435,
+      "line": 434,
       "name": "plv_close",
       "kind": "theorem",
       "signature": "private theorem plv_close (s : List Char) : plv (']' :: s) = some ([], s) := by unfold plv; simp only [parseLoop, Option.map] /",
@@ -20771,7 +21251,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::bind_map_cons": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 450,
+      "line": 449,
       "name": "bind_map_cons",
       "kind": "theorem",
       "signature": "private theorem bind_map_cons {\u03b1 : Type} (mk : BFInstruction) (prog : List BFInstruction) (x : Option (List BFInstruction \u00d7 \u03b1)) : (x.map fun \u27e8is, r\u27e9 => (prog ++ is, r)).bind (fun \u27e8i,r\u27e9 => some (mk :: i, r)) = x.map fun \u27e8is, r\u27e9 => ((mk :: prog) ++ is, r)",
@@ -20779,7 +21259,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::plv_prepend": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 462,
+      "line": 461,
       "name": "plv_prepend",
       "kind": "theorem",
       "signature": "private theorem plv_prepend : \u2200 (prog : List BFInstruction) (suffix : List Char), plv ((bfInstrListToString prog).toList ++ suffix) = (plv suffix).map fun \u27e8is, r\u27e9 => (prog ++ is, r) | [], suffix => by have : (bfInstrListToString []).toList = []",
@@ -20787,7 +21267,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::parse_instrListToString": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 520,
+      "line": 519,
       "name": "parse_instrListToString",
       "kind": "theorem",
       "signature": "theorem parse_instrListToString (prog : List BFInstruction) : bfParse (instrListToString prog) = some prog",
@@ -22515,7 +22995,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::FiniteSpectrum": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 152,
+      "line": 149,
       "name": "FiniteSpectrum",
       "kind": "abbrev",
       "signature": "abbrev FiniteSpectrum := List Nat /-! ## 2. Boolean Gap Detector (`hasGap`) -/ /",
@@ -22523,7 +23003,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::listMinNat": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 157,
+      "line": 154,
       "name": "listMinNat",
       "kind": "def",
       "signature": "def listMinNat (xs : List Nat) : Option Nat := match xs with | [] => none | x :: rest => some (rest.foldl Nat.min x) /",
@@ -22531,7 +23011,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::listMaxNat": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 163,
+      "line": 160,
       "name": "listMaxNat",
       "kind": "def",
       "signature": "private def listMaxNat (xs : List Nat) : Option Nat := match xs with | [] => none | x :: rest => some (rest.foldl Nat.max x) /",
@@ -22539,7 +23019,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::hasGap": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 174,
+      "line": 171,
       "name": "hasGap",
       "kind": "def",
       "signature": "def hasGap (spec : FiniteSpectrum) : Bool := let hasZero",
@@ -22547,7 +23027,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::encodeUnary": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 194,
+      "line": 191,
       "name": "encodeUnary",
       "kind": "def",
       "signature": "def encodeUnary (spec : FiniteSpectrum) : List UInt8 := match listMaxNat spec with | none => [] | some maxVal => List.range (maxVal + 1) |>.map fun i => if spec.contains i then (2 : UInt8) else (1 : UInt8) /",
@@ -22555,7 +23035,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::decodeUnary": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 202,
+      "line": 199,
       "name": "decodeUnary",
       "kind": "def",
       "signature": "def decodeUnary (output : List UInt8) : Bool := match output with | [] => false | b :: _ => b != 0 /-! ## 3.5. Unary Encoding Properties -/ /",
@@ -22563,7 +23043,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::encodeUnary_nil": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 210,
+      "line": 207,
       "name": "encodeUnary_nil",
       "kind": "theorem",
       "signature": "theorem encodeUnary_nil : encodeUnary ([] : FiniteSpectrum) = [] := by unfold encodeUnary listMaxNat; rfl /",
@@ -22571,7 +23051,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::encodeUnary_mem_val": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 214,
+      "line": 211,
       "name": "encodeUnary_mem_val",
       "kind": "theorem",
       "signature": "theorem encodeUnary_mem_val (spec : FiniteSpectrum) : \u2200 v \u2208 encodeUnary spec, v = 1 \u2228 v = 2",
@@ -22579,7 +23059,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::encodeUnary_getElem": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 230,
+      "line": 227,
       "name": "encodeUnary_getElem",
       "kind": "theorem",
       "signature": "theorem encodeUnary_getElem (spec : FiniteSpectrum) (i : Nat) (hi : i < (encodeUnary spec).length) : (encodeUnary spec)[i] = (if spec.contains i then (2 : UInt8) else 1)",
@@ -22587,7 +23067,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::encodeUnary_eq_nil": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 246,
+      "line": 243,
       "name": "encodeUnary_eq_nil",
       "kind": "theorem",
       "signature": "theorem encodeUnary_eq_nil (spec : FiniteSpectrum) : encodeUnary spec = [] \u2194 spec = []",
@@ -22595,7 +23075,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::gapDetectorUnaryAST": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 304,
+      "line": 301,
       "name": "gapDetectorUnaryAST",
       "kind": "def",
       "signature": "def gapDetectorUnaryAST : List BFInstruction :=",
@@ -22603,7 +23083,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::gapDetectorUnaryStr": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 368,
+      "line": 365,
       "name": "gapDetectorUnaryStr",
       "kind": "def",
       "signature": "def gapDetectorUnaryStr : String := instrListToString gapDetectorUnaryAST /-! ## 5. Bitmap Encoding -/ /",
@@ -22611,7 +23091,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::encodeBitmap": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 377,
+      "line": 374,
       "name": "encodeBitmap",
       "kind": "def",
       "signature": "def encodeBitmap (spec : FiniteSpectrum) : List UInt8 := List.range 32 |>.map fun byteIdx => let byte",
@@ -22619,7 +23099,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::decodeBitmap": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 388,
+      "line": 385,
       "name": "decodeBitmap",
       "kind": "def",
       "signature": "def decodeBitmap (output : List UInt8) : Bool := match output with | [] => false | b :: _ => b != 0 /-! ## 6. Bitmap BF Gap Detector -/ /",
@@ -22627,7 +23107,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::gapDetectorBitmapAST": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 400,
+      "line": 397,
       "name": "gapDetectorBitmapAST",
       "kind": "def",
       "signature": "def gapDetectorBitmapAST : List BFInstruction :=",
@@ -22635,7 +23115,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::gapDetectorBitmapStr": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 586,
+      "line": 583,
       "name": "gapDetectorBitmapStr",
       "kind": "def",
       "signature": "def gapDetectorBitmapStr : String := instrListToString gapDetectorBitmapAST /-! ## 7. Parser Roundtrip Theorems -/ /",
@@ -22643,7 +23123,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::parse_unary": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 592,
+      "line": 589,
       "name": "parse_unary",
       "kind": "theorem",
       "signature": "theorem parse_unary : bfParse gapDetectorUnaryStr = some gapDetectorUnaryAST := by native_decide /",
@@ -22651,7 +23131,7 @@
     },
     "PhysProof/Foundations/ItFromBit/GapDetector.lean::parse_bitmap": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 596,
+      "line": 593,
       "name": "parse_bitmap",
       "kind": "theorem",
       "signature": "theorem parse_bitmap : bfParse gapDetectorBitmapStr = some gapDetectorBitmapAST := by native_decide /-! ## 8. Demonstrations -/",
@@ -22675,7 +23155,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::bfExecOne": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 140,
+      "line": 137,
       "name": "bfExecOne",
       "kind": "def",
       "signature": "def bfExecOne (prog : List BFInstruction) (s : BFState) : Option (List BFInstruction \u00d7 BFState)",
@@ -22683,7 +23163,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::bfRun": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 173,
+      "line": 170,
       "name": "bfRun",
       "kind": "def",
       "signature": "def bfRun (prog : List BFInstruction) (s : BFState) : Nat \u2192 Option BFState | 0 => if prog.isEmpty then some s else none | fuel + 1 => match bfExecOne prog s with | none => some s",
@@ -22691,7 +23171,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::bfRunOnInput": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 186,
+      "line": 183,
       "name": "bfRunOnInput",
       "kind": "def",
       "signature": "def bfRunOnInput (prog : List BFInstruction) (inp : List UInt8) (fuel : Nat) : Option (List UInt8)",
@@ -22699,7 +23179,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::bfExecOne_cons_isSome": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 193,
+      "line": 190,
       "name": "bfExecOne_cons_isSome",
       "kind": "theorem",
       "signature": "private theorem bfExecOne_cons_isSome (i : BFInstruction) (rest : List BFInstruction) (s : BFState) : (bfExecOne (i :: rest) s).isSome = true",
@@ -22707,7 +23187,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::append_singleton_append": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 205,
+      "line": 202,
       "name": "append_singleton_append",
       "kind": "theorem",
       "signature": "private theorem append_singleton_append (body : List BFInstruction) (x : BFInstruction) (rest : List BFInstruction) : body ++ [x] ++ rest = body ++ (x :: rest)",
@@ -22715,7 +23195,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::bfExecOne_implies_step": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 215,
+      "line": 212,
       "name": "bfExecOne_implies_step",
       "kind": "theorem",
       "signature": "theorem bfExecOne_implies_step (prog : List BFInstruction) (s : BFState) (prog' : List BFInstruction) (s' : BFState) (h : bfExecOne prog s = some (prog', s')) : BFStep (prog, s) (prog', s')",
@@ -22723,7 +23203,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::bfRun_agrees_with_step": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 294,
+      "line": 291,
       "name": "bfRun_agrees_with_step",
       "kind": "theorem",
       "signature": "theorem bfRun_agrees_with_step (prog : List BFInstruction) (s : BFState) (fuel : Nat) (finalState : BFState) (h : bfRun prog s fuel = some finalState) : \u2203 n : Nat, n \u2264 fuel \u2227 BFMultiStep n (prog, s) ([], finalState)",
@@ -22731,7 +23211,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::BFStateFast": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 353,
+      "line": 350,
       "name": "BFStateFast",
       "kind": "structure",
       "signature": "private structure BFStateFast where cells : ByteArray pointer : Int inputBuf : List UInt8 outputBuf : List UInt8 private def BFStateFast.tapeSize : Nat",
@@ -22739,7 +23219,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::BFStateFast.tapeSize": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 359,
+      "line": 356,
       "name": "BFStateFast.tapeSize",
       "kind": "def",
       "signature": "private def BFStateFast.tapeSize : Nat := 4096 /",
@@ -22747,7 +23227,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::BFStateFast.getCurrent": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 362,
+      "line": 359,
       "name": "BFStateFast.getCurrent",
       "kind": "def",
       "signature": "private def BFStateFast.getCurrent (sf : BFStateFast) : UInt8 := let idx",
@@ -22755,7 +23235,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::BFStateFast.writeCurrent": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 367,
+      "line": 364,
       "name": "BFStateFast.writeCurrent",
       "kind": "def",
       "signature": "private def BFStateFast.writeCurrent (sf : BFStateFast) (v : UInt8) : BFStateFast := if h : sf.pointer \u2265 0 \u2227 sf.pointer.toNat < sf.cells.size then { sf with cells",
@@ -22763,7 +23243,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::BFStateFast.initial": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 373,
+      "line": 370,
       "name": "BFStateFast.initial",
       "kind": "def",
       "signature": "private def BFStateFast.initial (inp : List UInt8) : BFStateFast := { cells",
@@ -22771,7 +23251,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::BFStateFast.ofBFState": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 380,
+      "line": 377,
       "name": "BFStateFast.ofBFState",
       "kind": "def",
       "signature": "private def BFStateFast.ofBFState (s : BFState) : BFStateFast := { cells",
@@ -22779,7 +23259,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::BFStateFast.toBFState": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 387,
+      "line": 384,
       "name": "BFStateFast.toBFState",
       "kind": "def",
       "signature": "private def BFStateFast.toBFState (sf : BFStateFast) : BFState := { tape",
@@ -22787,7 +23267,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::bfExecOneFast": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 396,
+      "line": 393,
       "name": "bfExecOneFast",
       "kind": "def",
       "signature": "private def bfExecOneFast (prog : List BFInstruction) (sf : BFStateFast) : Option (List BFInstruction \u00d7 BFStateFast)",
@@ -22795,7 +23275,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::bfRunFast": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 421,
+      "line": 418,
       "name": "bfRunFast",
       "kind": "def",
       "signature": "private def bfRunFast (prog : List BFInstruction) (sf : BFStateFast) : Nat \u2192 Option BFStateFast | 0 => if prog.isEmpty then some sf else none | fuel + 1 => match bfExecOneFast prog sf with | none => some sf | some (prog', sf') => bfRunFast prog' sf' fuel /",
@@ -22803,7 +23283,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::bfRunOnInputImplFast": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 436,
+      "line": 433,
       "name": "bfRunOnInputImplFast",
       "kind": "def",
       "signature": "private def bfRunOnInputImplFast (prog : List BFInstruction) (inp : List UInt8) (fuel : Nat) : Option (List UInt8)",
@@ -22811,7 +23291,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::runBF": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 446,
+      "line": 443,
       "name": "runBF",
       "kind": "def",
       "signature": "private def runBF (src : String) (inp : List UInt8 := []) (fuel : Nat := 1000) : Option (List UInt8)",
@@ -22819,7 +23299,7 @@
     },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean::runBFState": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 453,
+      "line": 450,
       "name": "runBFState",
       "kind": "def",
       "signature": "private def runBFState (src : String) (inp : List UInt8 := []) (fuel : Nat := 1000) : Option BFState",
@@ -22827,7 +23307,7 @@
     },
     "PhysProof/Foundations/ItFromBit/ItFromBit.lean::FiniteSpectrumHasGap": {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-      "line": 156,
+      "line": 153,
       "name": "FiniteSpectrumHasGap",
       "kind": "def",
       "signature": "def FiniteSpectrumHasGap (spec : FiniteSpectrum) (\u0394 : Nat) : Prop := 0 \u2208 spec \u2227 \u0394 \u2265 2 \u2227 (\u2200 e \u2208 spec, e = 0 \u2228 \u0394 \u2264 e) \u2227 (\u2203 e \u2208 spec, \u0394 \u2264 e) /-! ## 2. Auxiliary lemmas for `List.foldl Nat.min` -/ /",
@@ -22835,7 +23315,7 @@
     },
     "PhysProof/Foundations/ItFromBit/ItFromBit.lean::foldl_min_le_of_mem": {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-      "line": 169,
+      "line": 166,
       "name": "foldl_min_le_of_mem",
       "kind": "theorem",
       "signature": "private theorem foldl_min_le_of_mem (x : Nat) {y : Nat} {xs : List Nat} (hy : y \u2208 xs) : xs.foldl Nat.min x \u2264 y",
@@ -22843,7 +23323,7 @@
     },
     "PhysProof/Foundations/ItFromBit/ItFromBit.lean::foldl_min_mem_or_eq": {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-      "line": 180,
+      "line": 177,
       "name": "foldl_min_mem_or_eq",
       "kind": "theorem",
       "signature": "private theorem foldl_min_mem_or_eq (x : Nat) (xs : List Nat) : xs.foldl Nat.min x = x \u2228 xs.foldl Nat.min x \u2208 xs",
@@ -22851,7 +23331,7 @@
     },
     "PhysProof/Foundations/ItFromBit/ItFromBit.lean::le_foldl_min": {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-      "line": 193,
+      "line": 190,
       "name": "le_foldl_min",
       "kind": "theorem",
       "signature": "private theorem le_foldl_min (x : Nat) (xs : List Nat) (lb : Nat) (hx : lb \u2264 x) (hxs : \u2200 y \u2208 xs, lb \u2264 y) : lb \u2264 xs.foldl Nat.min x",
@@ -22859,7 +23339,7 @@
     },
     "PhysProof/Foundations/ItFromBit/ItFromBit.lean::hasGap_extract": {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-      "line": 205,
+      "line": 202,
       "name": "hasGap_extract",
       "kind": "theorem",
       "signature": "private theorem hasGap_extract (spec : FiniteSpectrum) (hgap : hasGap spec = true) : \u2203 p ps, 0 \u2208 spec \u2227 spec.filter (\u00b7 > 0) = p :: ps \u2227 ps.foldl Nat.min p > 1",
@@ -22867,7 +23347,7 @@
     },
     "PhysProof/Foundations/ItFromBit/ItFromBit.lean::hasGap_iff_finiteSpectrumHasGap": {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-      "line": 236,
+      "line": 233,
       "name": "hasGap_iff_finiteSpectrumHasGap",
       "kind": "theorem",
       "signature": "theorem hasGap_iff_finiteSpectrumHasGap (spec : FiniteSpectrum) : hasGap spec = true \u2194 \u2203 \u0394 : Nat, FiniteSpectrumHasGap spec \u0394",
@@ -22875,7 +23355,7 @@
     },
     "PhysProof/Foundations/ItFromBit/ItFromBit.lean::it_from_bit": {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-      "line": 325,
+      "line": 322,
       "name": "it_from_bit",
       "kind": "theorem",
       "signature": "theorem it_from_bit (spec : FiniteSpectrum) (fuel : Nat) (hfuel : (encodeUnary spec).length * 25 + 1200 \u2264 fuel) : (\u2203 \u0394 : Nat, FiniteSpectrumHasGap spec \u0394) \u2194 bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1]",
@@ -42971,7 +43451,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::KernelComputation": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 348,
+      "line": 345,
       "name": "KernelComputation",
       "kind": "abbrev",
       "signature": "abbrev KernelComputation := List KernelReduction /",
@@ -42979,7 +43459,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::KernelComputation.steps": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 351,
+      "line": 348,
       "name": "KernelComputation.steps",
       "kind": "def",
       "signature": "def KernelComputation.steps (c : KernelComputation) : \u2115 := c.length /",
@@ -42987,7 +43467,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::kernel_simulable_by_bf": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 421,
+      "line": 418,
       "name": "kernel_simulable_by_bf",
       "kind": "theorem",
       "signature": "theorem kernel_simulable_by_bf (decision : KernelDecision) (computation : KernelComputation) : \u2203 (prog : List BFInstruction) (inp : List UInt8) (fuel : \u2115), fuel \u2265 computation.steps \u2227 bfRunOnInput prog inp fuel = some [if decision = .accept then 1 else 0]",
@@ -42995,7 +43475,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::landauerBound": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 468,
+      "line": 465,
       "name": "landauerBound",
       "kind": "def",
       "signature": "noncomputable def landauerBound (n : \u2115) (T : \u211d) (hT : 0 < T) : \u211d := n * T * Real.log 2",
@@ -43003,7 +43483,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::landauerBound_pos": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 471,
+      "line": 468,
       "name": "landauerBound_pos",
       "kind": "theorem",
       "signature": "theorem landauerBound_pos (n : \u2115) (hn : 0 < n) (T : \u211d) (hT : 0 < T) : 0 < landauerBound n T hT",
@@ -43011,7 +43491,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::landauer_unit_matches_derived": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 495,
+      "line": 492,
       "name": "landauer_unit_matches_derived",
       "kind": "theorem",
       "signature": "theorem landauer_unit_matches_derived (T : \u211d) (hT : 0 < T) : landauerBound 1 T hT / (T * Real.log 2) = 1",
@@ -43019,7 +43499,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::landauer_bridge": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 514,
+      "line": 511,
       "name": "landauer_bridge",
       "kind": "theorem",
       "signature": "theorem landauer_bridge (computation : KernelComputation) (T : \u211d) (hT : 0 < T) (hne : 0 < computation.steps) : 0 < landauerBound computation.steps T hT",
@@ -43027,7 +43507,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::digital_physics_bootstrap": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 612,
+      "line": 609,
       "name": "digital_physics_bootstrap",
       "kind": "theorem",
       "signature": "theorem digital_physics_bootstrap :",
@@ -43035,7 +43515,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::reductionPhysicsCorrespondence": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 648,
+      "line": 645,
       "name": "reductionPhysicsCorrespondence",
       "kind": "def",
       "signature": "def reductionPhysicsCorrespondence : KernelReduction \u2192 String | .beta => \"Interaction (S-matrix: function applied to incoming states)\" | .delta => \"Measurement (observation unfolds a quantum state)\" | .iota => \"Quantum branching (which-path: constructor pattern match)\" | .zeta => \"Decoherence (environment fixes let-bound values)\" | .eta => \"Gauge invariance (extensionally equal \u2261 physically identical)\" /",
@@ -43043,7 +43523,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::all_reductions_are_physical": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 656,
+      "line": 653,
       "name": "all_reductions_are_physical",
       "kind": "theorem",
       "signature": "theorem all_reductions_are_physical (r : KernelReduction) : (reductionPhysicsCorrespondence r).length > 0",
@@ -43051,7 +43531,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::universe_is_typechecker": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 702,
+      "line": 699,
       "name": "universe_is_typechecker",
       "kind": "theorem",
       "signature": "theorem universe_is_typechecker :",
@@ -43059,7 +43539,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::it_from_bit_not_LHV": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 796,
+      "line": 793,
       "name": "it_from_bit_not_LHV",
       "kind": "theorem",
       "signature": "theorem it_from_bit_not_LHV (h_bf : \u2200 spec : FiniteSpectrum, \u2203 prog fuel, bfRunOnInput prog (encodeUnary spec) fuel = some [if hasGap spec then 1 else 0]) (h_bell : \u00ac \u2203 model : LocalHiddenVariableModel, \u2200 a b, model.correlation a b = quantumCorrelation_singlet a b) : /- The \"It from Bit\" thesis is *not* a local hidden variable theory: BF gap detection operates on classical measurement outcomes (`h_bf`), and no LHV reproduces quantum correlations (`h_bell`). The conclusion packages both facts int",
@@ -43067,7 +43547,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::it_from_bit_not_LHV_unconditional": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 858,
+      "line": 855,
       "name": "it_from_bit_not_LHV_unconditional",
       "kind": "theorem",
       "signature": "theorem it_from_bit_not_LHV_unconditional : (\u2203 spec : FiniteSpectrum, \u2203 prog fuel, bfRunOnInput prog (encodeUnary spec) fuel = some [if hasGap spec then 1 else 0]) \u2227 (\u00ac \u2203 model : LocalHiddenVariableModel, model.correlation 0 0 = quantumCorrelation_singlet 0 (Real.pi / 4) \u2227 model.correlation 0 1 = quantumCorrelation_singlet 0 (-(Real.pi / 4)) \u2227 model.correlation 1 0 = quantumCorrelation_singlet (Real.pi / 2) (Real.pi / 4) \u2227 model.correlation 1 1 = quantumCorrelation_singlet (Real.pi / 2) (-(Real.",
@@ -43075,7 +43555,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::DigitalPhysicsDefense": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 887,
+      "line": 884,
       "name": "DigitalPhysicsDefense",
       "kind": "structure",
       "signature": "structure DigitalPhysicsDefense where /",
@@ -43083,7 +43563,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::kernelToVerifiedReduction": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 951,
+      "line": 948,
       "name": "kernelToVerifiedReduction",
       "kind": "def",
       "signature": "def kernelToVerifiedReduction : KernelReduction \u2192 Reduction | .beta => .beta | .delta => .delta | .iota => .iota | .zeta => .zeta | .eta => .eta open Metatheory in /",
@@ -43091,7 +43571,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::verifiedToKernelReduction": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 960,
+      "line": 957,
       "name": "verifiedToKernelReduction",
       "kind": "def",
       "signature": "def verifiedToKernelReduction : Reduction \u2192 KernelReduction | .beta => .beta | .delta => .delta | .iota => .iota | .zeta => .zeta | .eta => .eta",
@@ -43099,7 +43579,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::kernel_verified_roundtrip": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 967,
+      "line": 964,
       "name": "kernel_verified_roundtrip",
       "kind": "theorem",
       "signature": "theorem kernel_verified_roundtrip (r : KernelReduction) : verifiedToKernelReduction (kernelToVerifiedReduction r) = r",
@@ -43107,7 +43587,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::verified_kernel_roundtrip": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 972,
+      "line": 969,
       "name": "verified_kernel_roundtrip",
       "kind": "theorem",
       "signature": "theorem verified_kernel_roundtrip (r : Reduction) : kernelToVerifiedReduction (verifiedToKernelReduction r) = r",
@@ -43115,7 +43595,7 @@
     },
     "PhysProof/Targets/DigitalPhysicsBootstrap.lean::verified_digital_physics_bootstrap": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 992,
+      "line": 989,
       "name": "verified_digital_physics_bootstrap",
       "kind": "theorem",
       "signature": "theorem verified_digital_physics_bootstrap",
@@ -43675,7 +44155,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::FiniteSpectrumEmbedsInSpectrum": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 144,
+      "line": 148,
       "name": "FiniteSpectrumEmbedsInSpectrum",
       "kind": "def",
       "signature": "def FiniteSpectrumEmbedsInSpectrum (spec : FiniteSpectrum) {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (T : UnboundedOperator H) : Prop",
@@ -43683,7 +44163,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::SpectralMeasureSupportsSpectrum": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 178,
+      "line": 182,
       "name": "SpectralMeasureSupportsSpectrum",
       "kind": "def",
       "signature": "def SpectralMeasureSupportsSpectrum {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint} (E : SpectralMeasure T hsa) : Prop",
@@ -43691,7 +44171,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::spectrum_avoids_gap": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 194,
+      "line": 198,
       "name": "spectrum_avoids_gap",
       "kind": "theorem",
       "signature": "theorem spectrum_avoids_gap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (\u0394 : \u211d) (hgap : HasMassGap T hsa E \u0394) (r : \u211d) (hr_pos : 0 < r) (hr_lt : r < \u0394) (hr_spec : (r : \u2102) \u2208 T.spectrum) (hE_support : SpectralMeasureSupportsSpectrum E) : False",
@@ -43699,7 +44179,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::it_from_bit_bridge": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 248,
+      "line": 252,
       "name": "it_from_bit_bridge",
       "kind": "theorem",
       "signature": "theorem it_from_bit_bridge (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec T) (\u0394 : \u211d) (hgap : HasMassGap T hsa E \u0394) (h0 : (0 : Nat) \u2208 spec) (hexcited : \u2203 e \u2208 spec, 2 \u2264 e) (h\u0394_large : 1 < \u0394) (hE_support : SpectralMeasureSupportsSpectrum E) : \u2203 \u0394_fin : Nat, FiniteSpectrumHasGap spec \u0394_fin",
@@ -43707,7 +44187,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::RationalSpectrum": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 309,
+      "line": 313,
       "name": "RationalSpectrum",
       "kind": "abbrev",
       "signature": "abbrev RationalSpectrum := List \u211a /",
@@ -43715,7 +44195,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::RationalSpectrumEmbedsInSpectrum": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 314,
+      "line": 318,
       "name": "RationalSpectrumEmbedsInSpectrum",
       "kind": "def",
       "signature": "def RationalSpectrumEmbedsInSpectrum (spec : RationalSpectrum) {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (T : UnboundedOperator H) : Prop",
@@ -43723,7 +44203,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::RationalSpectrumHasGap": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 327,
+      "line": 331,
       "name": "RationalSpectrumHasGap",
       "kind": "def",
       "signature": "def RationalSpectrumHasGap (spec : RationalSpectrum) (\u0394 : \u211a) : Prop := (0 : \u211a) \u2208 spec \u2227 0 < \u0394 \u2227 (\u2200 e \u2208 spec, e = 0 \u2228 \u0394 \u2264 e) \u2227 (\u2203 e \u2208 spec, \u0394 \u2264 e) /-! ### Reverse direction: Uniform rational discrete gaps imply continuous gap. Previously stated as `bit_implies_it` \u2014 a theorem with a weak signature (`hgap : \u2200 spec, ... \u2192 \u2203 \u0394, RationalSpectrumHasGap spec \u0394`) that gave a per-spec gap with no uniform lower bound. That signature was proved only by `exfalso` from an unsatisfiable `hgap [0]` instantiati",
@@ -43731,7 +44211,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::mathlib_debt_spectralMeasure_Ici_nonzero_of_excited": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 423,
+      "line": 427,
       "name": "mathlib_debt_spectralMeasure_Ici_nonzero_of_excited",
       "kind": "theorem",
       "signature": "theorem mathlib_debt_spectralMeasure_Ici_nonzero_of_excited {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (\u0394 r : \u211d) (h\u0394_pos : 0 < \u0394) (hr_ge : \u0394 \u2264 r) (hr_spec : (\u2191r : \u2102) \u2208 T.spectrum) (hE_support : SpectralMeasureSupportsSpectrum E) (hgap_below : \u2200 S : Set \u211d, S \u2286 Set.Ioo 0 \u0394 \u2192 E.pvm.proj S = OrthogonalProjection.zero) (hzero : E.pvm.proj (Set.Ici \u0394) = OrthogonalProjection.zero) : False",
@@ -43739,7 +44219,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::bit_implies_it_unconditional": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 593,
+      "line": 597,
       "name": "bit_implies_it_unconditional",
       "kind": "theorem",
       "signature": "theorem bit_implies_it_unconditional (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) /- Uniform rational gap: there is a single \u0394\u2080 > 0 that works for every embeddable rational spec with an excited state. -/ (hgap : \u2203 \u0394\u2080 : \u211a, 0 < \u0394\u2080 \u2227 \u2200 (spec : RationalSpectrum), (0 : \u211a) \u2208 spec \u2192 (\u2203 e \u2208 spec, e \u2260 0) \u2192 RationalSpectrumEmbedsInSpectrum spec T \u2192 RationalSpectrumHasGap spec \u0394\u2080) (h0_spec : ((0 : \u211d) : \u2102) \u2208 T.spectrum) /- A positive rational in \u03c3(T): gives the concrete exci",
@@ -44323,7 +44803,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::GraphNode": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 231,
+      "line": 228,
       "name": "GraphNode",
       "kind": "structure",
       "signature": "structure GraphNode where /",
@@ -44331,7 +44811,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::ComputationGraph": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 251,
+      "line": 248,
       "name": "ComputationGraph",
       "kind": "abbrev",
       "signature": "abbrev ComputationGraph := List GraphNode /",
@@ -44339,7 +44819,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::ComputationGraph.isWellFormed": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 255,
+      "line": 252,
       "name": "ComputationGraph.isWellFormed",
       "kind": "def",
       "signature": "def ComputationGraph.isWellFormed (G : ComputationGraph) : Prop := \u2200 (i : \u2115) (hi : i < G.length), \u2200 j \u2208 (G[i]'hi).inputs, j < i /-! ## Part II: Neural Network Layers We formalize the mathematical content of neural network layers as functions on \u211d\u207f, abstracting away TorchLean's shape-indexed tensor machinery to focus on the approximation-theoretic content. -/ /",
@@ -44347,7 +44827,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::relu": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 277,
+      "line": 274,
       "name": "relu",
       "kind": "def",
       "signature": "def relu (x : \u211d) : \u211d := max 0 x theorem relu_nonneg (x : \u211d) : 0 \u2264 relu x",
@@ -44355,7 +44835,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::relu_nonneg": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 279,
+      "line": 276,
       "name": "relu_nonneg",
       "kind": "theorem",
       "signature": "theorem relu_nonneg (x : \u211d) : 0 \u2264 relu x := le_max_left 0 x theorem relu_eq_of_pos {x : \u211d} (hx : 0 \u2264 x) : relu x = x",
@@ -44363,7 +44843,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::relu_eq_of_pos": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 281,
+      "line": 278,
       "name": "relu_eq_of_pos",
       "kind": "theorem",
       "signature": "theorem relu_eq_of_pos {x : \u211d} (hx : 0 \u2264 x) : relu x = x := max_eq_right hx theorem relu_eq_zero_of_neg {x : \u211d} (hx : x \u2264 0) : relu x = 0",
@@ -44371,7 +44851,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::relu_eq_zero_of_neg": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 284,
+      "line": 281,
       "name": "relu_eq_zero_of_neg",
       "kind": "theorem",
       "signature": "theorem relu_eq_zero_of_neg {x : \u211d} (hx : x \u2264 0) : relu x = 0 := max_eq_left hx /",
@@ -44379,7 +44859,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::relu_continuous": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 289,
+      "line": 286,
       "name": "relu_continuous",
       "kind": "theorem",
       "signature": "theorem relu_continuous : Continuous relu := continuous_const.max continuous_id /",
@@ -44387,7 +44867,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::relu_mono": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 293,
+      "line": 290,
       "name": "relu_mono",
       "kind": "theorem",
       "signature": "theorem relu_mono : Monotone relu := fun _ _ h => max_le_max_left 0 h /",
@@ -44395,7 +44875,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::reluMLP": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 312,
+      "line": 309,
       "name": "reluMLP",
       "kind": "def",
       "signature": "def reluMLP {n m k : \u2115} (W\u2081 : Matrix (Fin m) (Fin n) \u211d) (b\u2081 : Fin m \u2192 \u211d) (W\u2082 : Matrix (Fin k) (Fin m) \u211d) (b\u2082 : Fin k \u2192 \u211d) (x : Fin n \u2192 \u211d) : Fin k \u2192 \u211d",
@@ -44403,7 +44883,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::reluMLP_continuous": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 327,
+      "line": 324,
       "name": "reluMLP_continuous",
       "kind": "theorem",
       "signature": "theorem reluMLP_continuous {n m k : \u2115} (W\u2081 : Matrix (Fin m) (Fin n) \u211d) (b\u2081 : Fin m \u2192 \u211d) (W\u2082 : Matrix (Fin k) (Fin m) \u211d) (b\u2082 : Fin k \u2192 \u211d) : Continuous (reluMLP W\u2081 b\u2081 W\u2082 b\u2082)",
@@ -44411,7 +44891,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::cybenkoSlope": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 378,
+      "line": 375,
       "name": "cybenkoSlope",
       "kind": "def",
       "signature": "noncomputable def cybenkoSlope (h : \u211d) (y : \u2115 \u2192 \u211d) (k : \u2115) : \u211d := (y (k + 1) - y k) / h /",
@@ -44419,7 +44899,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::cybenkoSlopeDelta": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 382,
+      "line": 379,
       "name": "cybenkoSlopeDelta",
       "kind": "def",
       "signature": "noncomputable def cybenkoSlopeDelta (h : \u211d) (y : \u2115 \u2192 \u211d) (k : \u2115) : \u211d := cybenkoSlope h y (k + 1) - cybenkoSlope h y k /",
@@ -44427,7 +44907,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::cybenkoMLP": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 389,
+      "line": 386,
       "name": "cybenkoMLP",
       "kind": "def",
       "signature": "noncomputable def cybenkoMLP (a h : \u211d) (N : \u2115) (y : \u2115 \u2192 \u211d) (x : \u211d) : \u211d := y 0 + cybenkoSlope h y 0 * relu (x - a) - cybenkoSlope h y 0 * relu (a - x) + \u2211 k \u2208 Finset.range (N - 1), cybenkoSlopeDelta h y k * relu (x - (a + (\u2191k + 1) * h)) /",
@@ -44435,7 +44915,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::cybenkoPL": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 398,
+      "line": 395,
       "name": "cybenkoPL",
       "kind": "def",
       "signature": "noncomputable def cybenkoPL (a h : \u211d) (N : \u2115) (y : \u2115 \u2192 \u211d) (x : \u211d) : \u211d := y 0 + cybenkoSlope h y 0 * (x - a) + \u2211 k \u2208 Finset.range (N - 1), cybenkoSlopeDelta h y k * relu (x - (a + (\u2191k + 1) * h)) /",
@@ -44443,7 +44923,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::cybenkoMLP_eq_PL_of_le": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 405,
+      "line": 402,
       "name": "cybenkoMLP_eq_PL_of_le",
       "kind": "lemma",
       "signature": "lemma cybenkoMLP_eq_PL_of_le {a h : \u211d} {N : \u2115} {y : \u2115 \u2192 \u211d} {x : \u211d} (hx : a \u2264 x) : cybenkoMLP a h N y x = cybenkoPL a h N y x",
@@ -44451,7 +44931,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::cybenkoSegment": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 414,
+      "line": 411,
       "name": "cybenkoSegment",
       "kind": "def",
       "signature": "noncomputable def cybenkoSegment (a h : \u211d) (y : \u2115 \u2192 \u211d) (i : \u2115) (x : \u211d) : \u211d := y i + cybenkoSlope h y i * (x - (a + (\u2191i : \u211d) * h)) /",
@@ -44459,7 +44939,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::cybenkoSegment_zero": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 418,
+      "line": 415,
       "name": "cybenkoSegment_zero",
       "kind": "lemma",
       "signature": "lemma cybenkoSegment_zero (a h : \u211d) (y : \u2115 \u2192 \u211d) (x : \u211d) : cybenkoSegment a h y 0 x = y 0 + cybenkoSlope h y 0 * (x - a)",
@@ -44467,7 +44947,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::cybenkoSegment_succ": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 425,
+      "line": 422,
       "name": "cybenkoSegment_succ",
       "kind": "lemma",
       "signature": "lemma cybenkoSegment_succ (a h : \u211d) (y : \u2115 \u2192 \u211d) (hh : h \u2260 0) (i : \u2115) (x : \u211d) : cybenkoSegment a h y (i + 1) x = cybenkoSegment a h y i x + cybenkoSlopeDelta h y i * (x - (a + ((\u2191i : \u211d) + 1) * h))",
@@ -44475,7 +44955,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::cybenkoSegment_eq_zero_plus_sum": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 435,
+      "line": 432,
       "name": "cybenkoSegment_eq_zero_plus_sum",
       "kind": "lemma",
       "signature": "lemma cybenkoSegment_eq_zero_plus_sum (a h : \u211d) (y : \u2115 \u2192 \u211d) (hh : h \u2260 0) (i : \u2115) (x : \u211d) : cybenkoSegment a h y i x = cybenkoSegment a h y 0 x + \u2211 k \u2208 Finset.range i, cybenkoSlopeDelta h y k * (x - (a + ((\u2191k : \u211d) + 1) * h))",
@@ -44483,7 +44963,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::cybenkoPL_linear_on_subinterval": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 449,
+      "line": 446,
       "name": "cybenkoPL_linear_on_subinterval",
       "kind": "lemma",
       "signature": "lemma cybenkoPL_linear_on_subinterval {a h : \u211d} {N : \u2115} (y : \u2115 \u2192 \u211d) (hh : 0 < h) (i : \u2115) (hi : i < N) (x : \u211d) (hxL : a + (\u2191i : \u211d) * h \u2264 x) (hxR : x \u2264 a + ((\u2191i : \u211d) + 1) * h) : cybenkoPL a h N y x = cybenkoSegment a h y i x",
@@ -44491,7 +44971,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::linear_interp_error_bound": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 500,
+      "line": 497,
       "name": "linear_interp_error_bound",
       "kind": "lemma",
       "signature": "lemma linear_interp_error_bound {yL yR fx : \u211d} {t : \u211d} (ht\u2080 : 0 \u2264 t) (ht\u2081 : t \u2264 1) {\u03b5 : \u211d} (hL : |yL - fx| \u2264 \u03b5) (hR : |yR - fx| \u2264 \u03b5) : |(t * yR + (1 - t) * yL) - fx| \u2264 \u03b5",
@@ -44499,7 +44979,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::cybenkoW\u2081": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 520,
+      "line": 517,
       "name": "cybenkoW\u2081",
       "kind": "def",
       "signature": "noncomputable def cybenkoW\u2081 (N : \u2115) : Matrix (Fin (N + 1)) (Fin 1) \u211d := fun j _ => if (j : \u2115) = 1 then -1 else 1 noncomputable def cybenkoB\u2081 (a h : \u211d) (N : \u2115) : Fin (N + 1) \u2192 \u211d",
@@ -44507,7 +44987,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::cybenkoB\u2081": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 523,
+      "line": 520,
       "name": "cybenkoB\u2081",
       "kind": "def",
       "signature": "noncomputable def cybenkoB\u2081 (a h : \u211d) (N : \u2115) : Fin (N + 1) \u2192 \u211d := fun j => if (j : \u2115) = 0 then -a else if (j : \u2115) = 1 then a else -(a + ((j : \u2115) - 1 : \u211d) * h)",
@@ -44515,7 +44995,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::cybenkoW\u2082": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 529,
+      "line": 526,
       "name": "cybenkoW\u2082",
       "kind": "def",
       "signature": "noncomputable def cybenkoW\u2082 (h : \u211d) (N : \u2115) (y : \u2115 \u2192 \u211d) : Matrix (Fin 1) (Fin (N + 1)) \u211d",
@@ -44523,7 +45003,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::cybenkoB\u2082": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 536,
+      "line": 533,
       "name": "cybenkoB\u2082",
       "kind": "def",
       "signature": "noncomputable def cybenkoB\u2082 (y : \u2115 \u2192 \u211d) : Fin 1 \u2192 \u211d := fun _ => y 0 /",
@@ -44531,7 +45011,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::reluMLP_cybenko_eq": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 547,
+      "line": 544,
       "name": "reluMLP_cybenko_eq",
       "kind": "lemma",
       "signature": "lemma reluMLP_cybenko_eq (a h : \u211d) (N : \u2115) (y : \u2115 \u2192 \u211d) (x : \u211d) (hN : 1 \u2264 N) : reluMLP (cybenkoW\u2081 N) (cybenkoB\u2081 a h N) (cybenkoW\u2082 h N y) (cybenkoB\u2082 y) (fun _ => x) 0 = cybenkoMLP a h N y x",
@@ -44539,7 +45019,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::universal_approximation_scalar_unconditional": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 645,
+      "line": 642,
       "name": "universal_approximation_scalar_unconditional",
       "kind": "theorem",
       "signature": "theorem universal_approximation_scalar_unconditional {a b : \u211d} (hab : a < b) (f : \u211d \u2192 \u211d) (hf : ContinuousOn f (Set.Icc a b)) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) : \u2203 (m : \u2115) (W\u2081 : Matrix (Fin m) (Fin 1) \u211d) (b\u2081 : Fin m \u2192 \u211d) (W\u2082 : Matrix (Fin 1) (Fin m) \u211d) (b\u2082 : Fin 1 \u2192 \u211d), \u2200 x \u2208 Set.Icc a b, |reluMLP W\u2081 b\u2081 W\u2082 b\u2082 (fun _ => x) 0 - f x| \u2264 \u03b5",
@@ -44547,7 +45027,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::Interval": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 850,
+      "line": 847,
       "name": "Interval",
       "kind": "structure",
       "signature": "structure Interval where lo : \u211d hi : \u211d valid : lo \u2264 hi /",
@@ -44555,7 +45035,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::Interval.contains": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 856,
+      "line": 853,
       "name": "Interval.contains",
       "kind": "def",
       "signature": "def Interval.contains (I : Interval) (x : \u211d) : Prop := I.lo \u2264 x \u2227 x \u2264 I.hi /",
@@ -44563,7 +45043,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::ibp_relu_sound": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 866,
+      "line": 863,
       "name": "ibp_relu_sound",
       "kind": "theorem",
       "signature": "theorem ibp_relu_sound (I : Interval) (x : \u211d) (hx : I.contains x) : (\u27e8max 0 I.lo, max 0 I.hi, by exact max_le_max_left 0 I.valid\u27e9 : Interval).contains (relu x)",
@@ -44571,7 +45051,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::ibp_affine_relu_sound": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 898,
+      "line": 895,
       "name": "ibp_affine_relu_sound",
       "kind": "theorem",
       "signature": "theorem ibp_affine_relu_sound {n : \u2115} (w : Fin n \u2192 \u211d) (b : \u211d) (lo hi : Fin n \u2192 \u211d) (x : Fin n \u2192 \u211d) (hx : \u2200 i, lo i \u2264 x i \u2227 x i \u2264 hi i) : relu (\u2211 i, min (w i * lo i) (w i * hi i) + b) \u2264 relu (\u2211 i, w i * x i + b) \u2227 relu (\u2211 i, w i * x i + b) \u2264 relu (\u2211 i, max (w i * lo i) (w i * hi i) + b)",
@@ -44579,7 +45059,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::spectralGapMatrix": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 946,
+      "line": 943,
       "name": "spectralGapMatrix",
       "kind": "def",
       "signature": "noncomputable def spectralGapMatrix {n : \u2115} (H : Matrix (Fin n) (Fin n) \u211d) (hH : H.IsHermitian) : \u211d",
@@ -44587,7 +45067,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::spectralGapMatrix_nonneg": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 968,
+      "line": 965,
       "name": "spectralGapMatrix_nonneg",
       "kind": "theorem",
       "signature": "theorem spectralGapMatrix_nonneg {n : \u2115} (H : Matrix (Fin n) (Fin n) \u211d) (hH : H.IsHermitian) : 0 \u2264 spectralGapMatrix H hH",
@@ -44595,7 +45075,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::spectralGapMatrix_continuous": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 994,
+      "line": 991,
       "name": "spectralGapMatrix_continuous",
       "kind": "theorem",
       "signature": "theorem spectralGapMatrix_continuous (n : \u2115) (h_eig_cont : \u2200 (k : Fin (Fintype.card (Fin n))), Continuous (fun (p : { H : Matrix (Fin n) (Fin n) \u211d // H.IsHermitian }) => p.2.eigenvalues\u2080 k)) : Continuous (fun (p : { H : Matrix (Fin n) (Fin n) \u211d // H.IsHermitian }) => spectralGapMatrix p.1 p.2)",
@@ -44603,7 +45083,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::spectralGapMatrix_continuous_split": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1048,
+      "line": 1045,
       "name": "spectralGapMatrix_continuous_split",
       "kind": "theorem",
       "signature": "theorem spectralGapMatrix_continuous_split (n : \u2115) (hn : 2 \u2264 n) (h_eig_n_minus_2 : Continuous (fun (p : { H : Matrix (Fin n) (Fin n) \u211d // H.IsHermitian }) => p.2.eigenvalues\u2080 \u27e8n - 2, by rw [Fintype.card_fin]; omega\u27e9)) (h_eig_n_minus_1 : Continuous (fun (p : { H : Matrix (Fin n) (Fin n) \u211d // H.IsHermitian }) => p.2.eigenvalues\u2080 \u27e8n - 1, by rw [Fintype.card_fin]; omega\u27e9)) : Continuous (fun (p : { H : Matrix (Fin n) (Fin n) \u211d // H.IsHermitian }) => spectralGapMatrix p.1 p.2)",
@@ -44611,7 +45091,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::flattenMatrix": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1073,
+      "line": 1070,
       "name": "flattenMatrix",
       "kind": "def",
       "signature": "def flattenMatrix {n : \u2115} (H : Matrix (Fin n) (Fin n) \u211d) : Fin (n * n) \u2192 \u211d",
@@ -44619,7 +45099,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::flattenMatrix_continuous": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1082,
+      "line": 1079,
       "name": "flattenMatrix_continuous",
       "kind": "theorem",
       "signature": "theorem flattenMatrix_continuous (n : \u2115) : Continuous (fun H : Matrix (Fin n) (Fin n) \u211d => flattenMatrix H)",
@@ -44627,7 +45107,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::neural_extends_bf_gap_detection": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1103,
+      "line": 1100,
       "name": "neural_extends_bf_gap_detection",
       "kind": "theorem",
       "signature": "theorem neural_extends_bf_gap_detection (n : \u2115) (_hn : 2 \u2264 n) (\u03b5 : \u211d) (_h\u03b5 : 0 < \u03b5) (R : \u211d) (_hR : 0 < R) /- Conditional form (session 209): axiomatize the UAT + spectral-gap continuity + compactness composition. The explicit MLP witnesses the approximation claim; the substantive content (spectral gap continuity via Kato + UAT + IBP) is deferred. -/ (m : \u2115) (W\u2081 : Matrix (Fin m) (Fin (n * n)) \u211d) (b\u2081 : Fin m \u2192 \u211d) (W\u2082 : Matrix (Fin 1) (Fin m) \u211d) (b\u2082 : Fin 1 \u2192 \u211d) (h_approx : \u2200 (H : Matrix (Fin n) (F",
@@ -44635,7 +45115,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::neural_simulation_thesis": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1190,
+      "line": 1187,
       "name": "neural_simulation_thesis",
       "kind": "theorem",
       "signature": "theorem neural_simulation_thesis :",
@@ -44643,7 +45123,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::neural_yangmills_gap_bound": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1250,
+      "line": 1247,
       "name": "neural_yangmills_gap_bound",
       "kind": "theorem",
       "signature": "theorem neural_yangmills_gap_bound {H_hilb : Type*} [NormedAddCommGroup H_hilb] [InnerProductSpace \u2102 H_hilb] [CompleteSpace H_hilb] (Ham : UnboundedOperator H_hilb) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa)",
