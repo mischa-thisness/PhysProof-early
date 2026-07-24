@@ -1,0 +1,87 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, 'Cascadia Code', Menlo, monospace">
+<!-- LAYOUT
+  zones: title y<=48 | art 62..222 | metrics 238..276 | attribution 286..296 (gutters 50-60, 225-235, 278-285 clear)
+  (16, 20, 560, 12, "SESSION 735 — Part 2 compiled: your hand is forced (only logarithms)")
+  (16, 34, 540, 8, "3b1b 'But what is cross-entropy?' (2026-07-16) → 24 theorems · paper V2.0 live · both V1.1 hedges retired")
+  (16, 46, 170, 9, "THE KEY POINT, TWO-SIDED")
+  (320, 46, 120, 9, "THE FORCED LOSS")
+  (620, 46, 130, 9, "EXACT, BY KERNEL")
+  (34, 162, 30, 8, "H(p)")
+  (222, 86, 44, 8, "H(p,q)")
+  (98, 190, 132, 8, "q = p — attained ONLY here")
+  (30, 206, 200, 8, "wasted = D_KL(p‖q) — ZERO iff q = p")
+  (30, 218, 210, 8, "klDivD_eq_zero_iff · gibbs_strict · isLeast")
+  (452, 88, 100, 8, "gray: 1−q, (1−q)² … ✗")
+  (500, 174, 80, 8, "−a·log q + d ✓")
+  (330, 206, 190, 8, "x·F′(x) = y·F′(y)  ⇒  F = c·log + d")
+  (330, 218, 210, 8, "iff, both directions — LossUniqueness.lean")
+  (620, 70, 110, 9, "ROBOT WALK, EXACT")
+  (632, 86, 160, 8, "cross-entropy 21/8 = 2.625 bits")
+  (632, 100, 130, 8, "floor 7/4 · wasted 7/8")
+  (620, 124, 120, 9, "ASYMMETRY, DECIDED")
+  (632, 140, 130, 8, "H(p,q)≠H(q,p) ⇐ 3 ≠ 4")
+  (632, 154, 150, 8, "KL(p‖q)≠KL(q‖p) ⇐ 243 ≠ 256")
+  (620, 178, 130, 9, "SERIES LEDGER (decide)")
+  (632, 194, 170, 8, "17 claims: 9 proven · 3 id+model")
+  (632, 208, 160, 8, "· 2 corresp · 2 empirical · 1 gap")
+  (632, 220, 200, 8, "permanent sorrys: 3 — Part 2 added NONE")
+  (16, 250, 70, 9, "THE SESSION:")
+  (110, 250, 570, 8, "24 new kernel-checked declarations · 1 new module (LossUniqueness) · 0 new sorrys · 0 new axioms · 8642 jobs green")
+  (16, 266, 540, 8, "paper V2.0 LIVE at /compression-intelligence · 3 permanent admissions byte-identical · journal 100/100")
+  (16, 294, 600, 8, "session 735 · directed by Mischa · drawn by Claude Fable 5 · green = kernel-checked · red dashed = deliberately open")
+-->
+  <rect x="0" y="0" width="900" height="300" fill="#0b0e14"/>
+  <text x="16" y="20" fill="#e6edf3" font-size="12" font-weight="bold">SESSION 735 — Part 2 compiled: your hand is forced (only logarithms)</text>
+  <text x="16" y="34" fill="#8b949e" font-size="8">3b1b 'But what is cross-entropy?' (2026-07-16) → 24 theorems · paper V2.0 live · both V1.1 hedges retired</text>
+
+  <!-- ============ COLUMN A: the envelope (the key point, two-sided) ============ -->
+  <text x="16" y="46" fill="#50fa7b" font-size="9" font-weight="bold">THE KEY POINT, TWO-SIDED</text>
+  <!-- entropy floor -->
+  <line x1="30" y1="170" x2="280" y2="170" stroke="#50fa7b" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="34" y="162" fill="#50fa7b" font-size="8">H(p)</text>
+  <!-- cross-entropy curve, min at q=p -->
+  <path d="M 40 80 C 90 100, 130 150, 155 170 C 180 150, 230 105, 275 75" fill="none" stroke="#ffb86c" stroke-width="1.8"/>
+  <text x="222" y="86" fill="#ffb86c" font-size="8">H(p,q)</text>
+  <!-- tangency -->
+  <circle cx="155" cy="170" r="4" fill="#50fa7b"/>
+  <text x="98" y="190" fill="#50fa7b" font-size="8">q = p — attained ONLY here</text>
+  <!-- KL gap -->
+  <line x1="240" y1="98" x2="240" y2="170" stroke="#ff5555" stroke-width="1.4"/>
+  <line x1="235" y1="98" x2="245" y2="98" stroke="#ff5555" stroke-width="1.4"/>
+  <line x1="235" y1="170" x2="245" y2="170" stroke="#ff5555" stroke-width="1.4"/>
+  <text x="30" y="206" fill="#ff5555" font-size="8">wasted = D_KL(p‖q) — ZERO iff q = p</text>
+  <text x="30" y="218" fill="#8b949e" font-size="8">klDivD_eq_zero_iff · gibbs_strict · isLeast</text>
+
+  <!-- ============ COLUMN B: the forced loss ============ -->
+  <text x="320" y="46" fill="#4a9eff" font-size="9" font-weight="bold">THE FORCED LOSS</text>
+  <!-- rejected candidates -->
+  <path d="M 335 75 L 545 165" fill="none" stroke="#8b949e" stroke-width="1" stroke-dasharray="4 3"/>
+  <path d="M 335 95 C 420 165, 480 172, 545 174" fill="none" stroke="#8b949e" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="452" y="88" fill="#8b949e" font-size="8">gray: 1−q, (1−q)² … ✗</text>
+  <!-- the survivor -->
+  <path d="M 338 66 C 348 120, 380 158, 545 186" fill="none" stroke="#50fa7b" stroke-width="2"/>
+  <text x="500" y="174" fill="#50fa7b" font-size="8">−a·log q + d ✓</text>
+  <text x="330" y="206" fill="#e6edf3" font-size="8">x·F′(x) = y·F′(y)  ⇒  F = c·log + d</text>
+  <text x="330" y="218" fill="#8b949e" font-size="8">iff, both directions — LossUniqueness.lean</text>
+
+  <!-- ============ COLUMN C: exact numbers ============ -->
+  <text x="620" y="46" fill="#ffb86c" font-size="9" font-weight="bold">EXACT, BY KERNEL</text>
+  <text x="620" y="70" fill="#ffb86c" font-size="9" font-weight="bold">ROBOT WALK, EXACT</text>
+  <text x="632" y="86" fill="#e6edf3" font-size="8">cross-entropy 21/8 = 2.625 bits</text>
+  <text x="632" y="100" fill="#e6edf3" font-size="8">floor 7/4 · wasted 7/8</text>
+  <text x="620" y="124" fill="#ffb86c" font-size="9" font-weight="bold">ASYMMETRY, DECIDED</text>
+  <text x="632" y="140" fill="#e6edf3" font-size="8">H(p,q)≠H(q,p) ⇐ 3 ≠ 4</text>
+  <text x="632" y="154" fill="#e6edf3" font-size="8">KL(p‖q)≠KL(q‖p) ⇐ 243 ≠ 256</text>
+  <text x="620" y="178" fill="#ffb86c" font-size="9" font-weight="bold">SERIES LEDGER (decide)</text>
+  <text x="632" y="194" fill="#e6edf3" font-size="8">17 claims: 9 proven · 3 id+model</text>
+  <text x="632" y="208" fill="#e6edf3" font-size="8">· 2 corresp · 2 empirical · 1 gap</text>
+  <text x="632" y="220" fill="#ff5555" font-size="8">permanent sorrys: 3 — Part 2 added NONE</text>
+
+  <!-- ============ metrics band ============ -->
+  <text x="16" y="250" fill="#e6edf3" font-size="9" font-weight="bold">THE SESSION:</text>
+  <text x="110" y="250" fill="#8b949e" font-size="8">24 new kernel-checked declarations · 1 new module (LossUniqueness) · 0 new sorrys · 0 new axioms · 8642 jobs green</text>
+  <text x="16" y="266" fill="#8b949e" font-size="8">paper V2.0 LIVE at /compression-intelligence · 3 permanent admissions byte-identical · journal 100/100</text>
+
+  <!-- attribution -->
+  <text x="16" y="294" fill="#8b949e" font-size="8">session 735 · directed by Mischa · drawn by Claude Fable 5 · green = kernel-checked · red dashed = deliberately open</text>
+</svg>
