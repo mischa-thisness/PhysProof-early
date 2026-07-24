@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-23T17:27:46.644364",
+  "generated": "2026-07-23T18:41:35.851714",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -18475,7 +18475,7 @@
     },
     "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::crossEntropy": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 98,
+      "line": 120,
       "name": "crossEntropy",
       "kind": "def",
       "signature": "noncomputable def crossEntropy (p q : FinDist \u03b1) : \u211d := - \u2211 i, p.prob i * Real.log (q.prob i) /",
@@ -18483,15 +18483,31 @@
     },
     "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::klDivD": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 103,
+      "line": 125,
       "name": "klDivD",
       "kind": "def",
       "signature": "noncomputable def klDivD (p q : FinDist \u03b1) : \u211d := \u2211 i, p.prob i * Real.log (p.prob i / q.prob i) /",
       "hash": "a25c54e7861fed86"
     },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::sub_le_mul_log_div": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 132,
+      "name": "sub_le_mul_log_div",
+      "kind": "lemma",
+      "signature": "lemma sub_le_mul_log_div {pi qi : \u211d} (hpi : 0 \u2264 pi) (hqi : 0 < qi) : pi - qi \u2264 pi * Real.log (pi / qi)",
+      "hash": "f0c2607dad2f66eb"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::sub_lt_mul_log_div": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 153,
+      "name": "sub_lt_mul_log_div",
+      "kind": "lemma",
+      "signature": "lemma sub_lt_mul_log_div {pi qi : \u211d} (hpi : 0 < pi) (hqi : 0 < qi) (hne : pi \u2260 qi) : pi - qi < pi * Real.log (pi / qi)",
+      "hash": "87473f43456b27eb"
+    },
     "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::klDivD_nonneg": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 111,
+      "line": 174,
       "name": "klDivD_nonneg",
       "kind": "theorem",
       "signature": "theorem klDivD_nonneg (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : 0 \u2264 klDivD p q",
@@ -18499,7 +18515,7 @@
     },
     "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::crossEntropy_eq_H_add_kl": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 138,
+      "line": 186,
       "name": "crossEntropy_eq_H_add_kl",
       "kind": "theorem",
       "signature": "theorem crossEntropy_eq_H_add_kl (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : crossEntropy p q = H p + klDivD p q",
@@ -18507,7 +18523,7 @@
     },
     "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::gibbs_inequality": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 156,
+      "line": 204,
       "name": "gibbs_inequality",
       "kind": "theorem",
       "signature": "theorem gibbs_inequality (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : H p \u2264 crossEntropy p q",
@@ -18515,11 +18531,227 @@
     },
     "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::crossEntropy_self": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 162,
+      "line": 210,
       "name": "crossEntropy_self",
       "kind": "theorem",
       "signature": "theorem crossEntropy_self (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : crossEntropy p p = H p",
       "hash": "64169cb89fd2ccbb"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::klDivD_self": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 242,
+      "name": "klDivD_self",
+      "kind": "theorem",
+      "signature": "theorem klDivD_self (p : FinDist \u03b1) : klDivD p p = 0 := by unfold klDivD refine Finset.sum_eq_zero fun i _ => ?_ rcases (p.nonneg i).eq_or_lt with hpi | hpi \u00b7 rw [\u2190 hpi]; simp \u00b7 rw [div_self hpi.ne', Real.log_one, mul_zero] /",
+      "hash": "3d57630ef5148965"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::klDivD_eq_zero_iff": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 258,
+      "name": "klDivD_eq_zero_iff",
+      "kind": "theorem",
+      "signature": "theorem klDivD_eq_zero_iff (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : klDivD p q = 0 \u2194 p = q",
+      "hash": "cc2a83704566511c"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::klDivD_pos": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 289,
+      "name": "klDivD_pos",
+      "kind": "theorem",
+      "signature": "theorem klDivD_pos (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) (hne : p \u2260 q) : 0 < klDivD p q",
+      "hash": "3288a7a931edf16c"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::klDivD_eq_crossEntropy_sub_H": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 297,
+      "name": "klDivD_eq_crossEntropy_sub_H",
+      "kind": "theorem",
+      "signature": "theorem klDivD_eq_crossEntropy_sub_H (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : klDivD p q = crossEntropy p q - H p",
+      "hash": "4eeaf6082ae9b648"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::crossEntropy_self'": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 303,
+      "name": "crossEntropy_self'",
+      "kind": "theorem",
+      "signature": "theorem crossEntropy_self' (p : FinDist \u03b1) : crossEntropy p p = H p := by unfold crossEntropy H rw [\u2190 Finset.sum_neg_distrib] exact Finset.sum_congr rfl fun i _ => by rw [Real.negMulLog]; ring /",
+      "hash": "e998ae27f87d3dac"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::crossEntropy_eq_H_iff": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 309,
+      "name": "crossEntropy_eq_H_iff",
+      "kind": "theorem",
+      "signature": "theorem crossEntropy_eq_H_iff (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : crossEntropy p q = H p \u2194 p = q",
+      "hash": "87c0b4650790e4af"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::gibbs_strict": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 319,
+      "name": "gibbs_strict",
+      "kind": "theorem",
+      "signature": "theorem gibbs_strict (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) (hne : p \u2260 q) : H p < crossEntropy p q",
+      "hash": "3b4b1bcec9e6fe22"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::crossEntropy_isLeast": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 329,
+      "name": "crossEntropy_isLeast",
+      "kind": "theorem",
+      "signature": "theorem crossEntropy_isLeast (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : IsLeast ((crossEntropy p) '' {q : FinDist \u03b1 | \u2200 i, 0 < q.prob i}) (H p)",
+      "hash": "369f07e55188b7e2"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::crossEntropy_dirac": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 343,
+      "name": "crossEntropy_dirac",
+      "kind": "theorem",
+      "signature": "theorem crossEntropy_dirac [DecidableEq \u03b1] (a : \u03b1) (q : FinDist \u03b1) : crossEntropy (dirac a) q = - Real.log (q.prob a)",
+      "hash": "b01ae1955de595df"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::klDivD_dirac": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 353,
+      "name": "klDivD_dirac",
+      "kind": "theorem",
+      "signature": "theorem klDivD_dirac [DecidableEq \u03b1] (a : \u03b1) (q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : klDivD (dirac a) q = - Real.log (q.prob a)",
+      "hash": "107da05f42ce538c"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::crossEntropy_isMinOn_iff_klDivD": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 366,
+      "name": "crossEntropy_isMinOn_iff_klDivD",
+      "kind": "theorem",
+      "signature": "theorem crossEntropy_isMinOn_iff_klDivD (t : FinDist \u03b1) {S : Set (FinDist \u03b1)} (hS : \u2200 s \u2208 S, \u2200 i, 0 < s.prob i) {s\u2080 : FinDist \u03b1} (hs\u2080 : s\u2080 \u2208 S) : IsMinOn (fun s => crossEntropy t s) S s\u2080 \u2194 IsMinOn (fun s => klDivD t s) S s\u2080",
+      "hash": "8f782dd16f319975"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::skewCoin": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 391,
+      "name": "skewCoin",
+      "kind": "def",
+      "signature": "noncomputable def skewCoin : FinDist (Fin 2) where prob",
+      "hash": "302658d395097431"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::crossEntropy_skew_flat": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 399,
+      "name": "crossEntropy_skew_flat",
+      "kind": "lemma",
+      "signature": "lemma crossEntropy_skew_flat : crossEntropy skewCoin (uniformDist (Fin 2)) = Real.log 2",
+      "hash": "75763fa4161b4df9"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::crossEntropy_flat_skew": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 412,
+      "name": "crossEntropy_flat_skew",
+      "kind": "lemma",
+      "signature": "lemma crossEntropy_flat_skew : crossEntropy (uniformDist (Fin 2)) skewCoin = 2 * Real.log 2 - Real.log 3 / 2",
+      "hash": "6130e0fbb81ac3a5"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::crossEntropy_asymm_witness": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 433,
+      "name": "crossEntropy_asymm_witness",
+      "kind": "theorem",
+      "signature": "theorem crossEntropy_asymm_witness : crossEntropy skewCoin (uniformDist (Fin 2)) < crossEntropy (uniformDist (Fin 2)) skewCoin",
+      "hash": "5a06c3f0bbfcc358"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::crossEntropy_not_symmetric": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 445,
+      "name": "crossEntropy_not_symmetric",
+      "kind": "theorem",
+      "signature": "theorem crossEntropy_not_symmetric : \u2203 p q : FinDist (Fin 2), crossEntropy p q \u2260 crossEntropy q p",
+      "hash": "a487af193b3ef635"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::klDivD_skew_flat": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 451,
+      "name": "klDivD_skew_flat",
+      "kind": "lemma",
+      "signature": "lemma klDivD_skew_flat : klDivD skewCoin (uniformDist (Fin 2)) = (3 / 4) * Real.log 3 - Real.log 2",
+      "hash": "cb81437adda9d0bf"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::klDivD_flat_skew": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 469,
+      "name": "klDivD_flat_skew",
+      "kind": "lemma",
+      "signature": "lemma klDivD_flat_skew : klDivD (uniformDist (Fin 2)) skewCoin = Real.log 2 - Real.log 3 / 2",
+      "hash": "4f474826bcd0ab6b"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::klDivD_asymm_witness": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 486,
+      "name": "klDivD_asymm_witness",
+      "kind": "theorem",
+      "signature": "theorem klDivD_asymm_witness : klDivD skewCoin (uniformDist (Fin 2)) < klDivD (uniformDist (Fin 2)) skewCoin",
+      "hash": "2a84b7a195bf4355"
+    },
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean::klDivD_not_symmetric": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 501,
+      "name": "klDivD_not_symmetric",
+      "kind": "theorem",
+      "signature": "theorem klDivD_not_symmetric : \u2203 p q : FinDist (Fin 2), klDivD p q \u2260 klDivD q p",
+      "hash": "492bd92b94f845a5"
+    },
+    "PhysProof/Foundations/InformationTheory/LossUniqueness.lean::ChordMinAtTruth": {
+      "file": "PhysProof/Foundations/InformationTheory/LossUniqueness.lean",
+      "line": 132,
+      "name": "ChordMinAtTruth",
+      "kind": "def",
+      "signature": "def ChordMinAtTruth (F : \u211d \u2192 \u211d) : Prop := \u2200 x y : \u211d, x \u2208 Ioo (0:\u211d) 1 \u2192 y \u2208 Ioo (0:\u211d) 1 \u2192 x + y < 1 \u2192 IsLocalMin (fun \u03b5 : \u211d => x * F (x + \u03b5) + y * F (y - \u03b5)) 0 /",
+      "hash": "97e7aedc47c80d28"
+    },
+    "PhysProof/Foundations/InformationTheory/LossUniqueness.lean::ChordMinAtTruth.deriv_balance": {
+      "file": "PhysProof/Foundations/InformationTheory/LossUniqueness.lean",
+      "line": 140,
+      "name": "ChordMinAtTruth.deriv_balance",
+      "kind": "theorem",
+      "signature": "theorem ChordMinAtTruth.deriv_balance {F F' : \u211d \u2192 \u211d} (hmin : ChordMinAtTruth F) (hF : \u2200 x \u2208 Ioo (0:\u211d) 1, HasDerivAt F (F' x) x) {x y : \u211d} (hx : x \u2208 Ioo (0:\u211d) 1) (hy : y \u2208 Ioo (0:\u211d) 1) (hxy : x + y < 1) : x * F' x = y * F' y",
+      "hash": "42ea24f6a523d6c6"
+    },
+    "PhysProof/Foundations/InformationTheory/LossUniqueness.lean::ChordMinAtTruth.mul_deriv_const": {
+      "file": "PhysProof/Foundations/InformationTheory/LossUniqueness.lean",
+      "line": 163,
+      "name": "ChordMinAtTruth.mul_deriv_const",
+      "kind": "theorem",
+      "signature": "theorem ChordMinAtTruth.mul_deriv_const {F F' : \u211d \u2192 \u211d} (hmin : ChordMinAtTruth F) (hF : \u2200 x \u2208 Ioo (0:\u211d) 1, HasDerivAt F (F' x) x) {x y : \u211d} (hx : x \u2208 Ioo (0:\u211d) 1) (hy : y \u2208 Ioo (0:\u211d) 1) : x * F' x = y * F' y",
+      "hash": "067a9d482c38a012"
+    },
+    "PhysProof/Foundations/InformationTheory/LossUniqueness.lean::loss_forced_to_log": {
+      "file": "PhysProof/Foundations/InformationTheory/LossUniqueness.lean",
+      "line": 187,
+      "name": "loss_forced_to_log",
+      "kind": "theorem",
+      "signature": "theorem loss_forced_to_log (F F' : \u211d \u2192 \u211d) (hF : \u2200 x \u2208 Ioo (0:\u211d) 1, HasDerivAt F (F' x) x) (hmin : ChordMinAtTruth F) : \u2203 c d : \u211d, \u2200 x \u2208 Ioo (0:\u211d) 1, F x = c * Real.log x + d",
+      "hash": "d3d9a0b3a8b85a81"
+    },
+    "PhysProof/Foundations/InformationTheory/LossUniqueness.lean::loss_forced_to_neg_log": {
+      "file": "PhysProof/Foundations/InformationTheory/LossUniqueness.lean",
+      "line": 235,
+      "name": "loss_forced_to_neg_log",
+      "kind": "theorem",
+      "signature": "theorem loss_forced_to_neg_log (F F' : \u211d \u2192 \u211d) (hF : \u2200 x \u2208 Ioo (0:\u211d) 1, HasDerivAt F (F' x) x) (hmin : ChordMinAtTruth F) (hanti : StrictAntiOn F (Ioo (0:\u211d) 1)) : \u2203 a d : \u211d, 0 < a \u2227 \u2200 x \u2208 Ioo (0:\u211d) 1, F x = -a * Real.log x + d",
+      "hash": "5a8c18cc38ffe7bf"
+    },
+    "PhysProof/Foundations/InformationTheory/LossUniqueness.lean::negLog_chordMinAtTruth": {
+      "file": "PhysProof/Foundations/InformationTheory/LossUniqueness.lean",
+      "line": 268,
+      "name": "negLog_chordMinAtTruth",
+      "kind": "theorem",
+      "signature": "theorem negLog_chordMinAtTruth (a d : \u211d) (ha : 0 \u2264 a) (F : \u211d \u2192 \u211d) (hFeq : \u2200 x \u2208 Ioo (0:\u211d) 1, F x = -a * Real.log x + d) : ChordMinAtTruth F",
+      "hash": "2fe46f36e31e3d2e"
+    },
+    "PhysProof/Foundations/InformationTheory/LossUniqueness.lean::expected_loss_eq_crossEntropy": {
+      "file": "PhysProof/Foundations/InformationTheory/LossUniqueness.lean",
+      "line": 327,
+      "name": "expected_loss_eq_crossEntropy",
+      "kind": "theorem",
+      "signature": "theorem expected_loss_eq_crossEntropy {\u03b1 : Type*} [Fintype \u03b1] (a d : \u211d) (p q : FinDist \u03b1) : \u2211 i, p.prob i * (-a * Real.log (q.prob i) + d) = a * crossEntropy p q + d",
+      "hash": "189333a31a4719eb"
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::FinDist": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
@@ -18545,9 +18777,25 @@
       "signature": "lemma card_pos (d : FinDist \u03b1) : 0 < Fintype.card \u03b1 := by rw [Fintype.card_pos_iff] by_contra h rw [not_nonempty_iff] at h have : \u2211 i, d.prob i = 0",
       "hash": "c6c69ea14fd2bd4f"
     },
-    "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::infoContent": {
+    "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::ext": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
       "line": 132,
+      "name": "ext",
+      "kind": "lemma",
+      "signature": "@[ext] protected lemma ext {d\u2081 d\u2082 : FinDist \u03b1} (h : \u2200 i, d\u2081.prob i = d\u2082.prob i) : d\u2081 = d\u2082",
+      "hash": "422e94c799f0d051"
+    },
+    "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::exists_pos": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 142,
+      "name": "exists_pos",
+      "kind": "lemma",
+      "signature": "lemma exists_pos (d : FinDist \u03b1) : \u2203 i, 0 < d.prob i := by by_contra hall push_neg at hall have hle : \u2211 i, d.prob i \u2264 0",
+      "hash": "6f00740a714ec669"
+    },
+    "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::infoContent": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 152,
       "name": "infoContent",
       "kind": "def",
       "signature": "noncomputable def infoContent (d : FinDist \u03b1) (i : \u03b1) : \u211d := - Real.log (d.prob i) /",
@@ -18555,7 +18803,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::H": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 135,
+      "line": 155,
       "name": "H",
       "kind": "def",
       "signature": "noncomputable def H (d : FinDist \u03b1) : \u211d := \u2211 i, Real.negMulLog (d.prob i) /",
@@ -18563,7 +18811,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::Hb": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 138,
+      "line": 158,
       "name": "Hb",
       "kind": "def",
       "signature": "noncomputable def Hb (d : FinDist \u03b1) : \u211d := H d / Real.log 2 /",
@@ -18571,7 +18819,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::H_eq_expected_surprisal": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 143,
+      "line": 163,
       "name": "H_eq_expected_surprisal",
       "kind": "theorem",
       "signature": "theorem H_eq_expected_surprisal (d : FinDist \u03b1) : H d = \u2211 i, d.prob i * infoContent d i",
@@ -18579,7 +18827,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::H_nonneg": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 150,
+      "line": 170,
       "name": "H_nonneg",
       "kind": "theorem",
       "signature": "theorem H_nonneg (d : FinDist \u03b1) : 0 \u2264 H d := by refine Finset.sum_nonneg (fun i _ => ?_) exact Real.negMulLog_nonneg (d.nonneg i) (d.prob_le_one i) /",
@@ -18587,7 +18835,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::uniformDist": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 155,
+      "line": 175,
       "name": "uniformDist",
       "kind": "def",
       "signature": "noncomputable def uniformDist (\u03b1 : Type*) [Fintype \u03b1] [Nonempty \u03b1] : FinDist \u03b1 where prob",
@@ -18595,7 +18843,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::H_uniform_eq_log_card": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 164,
+      "line": 184,
       "name": "H_uniform_eq_log_card",
       "kind": "theorem",
       "signature": "theorem H_uniform_eq_log_card (\u03b1 : Type*) [Fintype \u03b1] [Nonempty \u03b1] : H (uniformDist \u03b1) = Real.log (Fintype.card \u03b1)",
@@ -18603,7 +18851,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::H_le_log_card": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 179,
+      "line": 199,
       "name": "H_le_log_card",
       "kind": "theorem",
       "signature": "theorem H_le_log_card (d : FinDist \u03b1) : H d \u2264 Real.log (Fintype.card \u03b1) := by have hn : 0 < Fintype.card \u03b1",
@@ -18611,15 +18859,39 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::uniform_maximizes_entropy": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 206,
+      "line": 226,
       "name": "uniform_maximizes_entropy",
       "kind": "theorem",
       "signature": "theorem uniform_maximizes_entropy (\u03b1 : Type*) [Fintype \u03b1] [Nonempty \u03b1] (d : FinDist \u03b1) : H d \u2264 H (uniformDist \u03b1)",
       "hash": "2a8d3c943fe9cf6b"
     },
+    "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::dirac": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 234,
+      "name": "dirac",
+      "kind": "def",
+      "signature": "noncomputable def dirac [DecidableEq \u03b1] (a : \u03b1) : FinDist \u03b1 where prob",
+      "hash": "16aadfc3a1165cdc"
+    },
+    "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::dirac_prob": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 239,
+      "name": "dirac_prob",
+      "kind": "lemma",
+      "signature": "@[simp] lemma dirac_prob [DecidableEq \u03b1] (a i : \u03b1) : (dirac a).prob i = if i = a then 1 else 0",
+      "hash": "57b2b7b4b9b28d3a"
+    },
+    "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::H_dirac": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 244,
+      "name": "H_dirac",
+      "kind": "theorem",
+      "signature": "theorem H_dirac [DecidableEq \u03b1] (a : \u03b1) : H (dirac a) = 0 := by unfold H refine Finset.sum_eq_zero fun i _ => ?_ by_cases hi : i = a <;> simp [hi, Real.negMulLog] /",
+      "hash": "e5a5069ba4f7dfc9"
+    },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::Hb_nonneg": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 211,
+      "line": 250,
       "name": "Hb_nonneg",
       "kind": "theorem",
       "signature": "theorem Hb_nonneg (d : FinDist \u03b1) : 0 \u2264 Hb d := by unfold Hb exact div_nonneg (H_nonneg d) (Real.log_nonneg (by norm_num)) /",
@@ -18627,7 +18899,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::Hb_le_logb_card": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 216,
+      "line": 255,
       "name": "Hb_le_logb_card",
       "kind": "theorem",
       "signature": "theorem Hb_le_logb_card (d : FinDist \u03b1) : Hb d \u2264 Real.logb 2 (Fintype.card \u03b1) := by unfold Hb Real.logb have hlog2 : 0 < Real.log 2",
@@ -18635,7 +18907,7 @@
     },
     "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean::fairCoin": {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
-      "line": 225,
+      "line": 264,
       "name": "fairCoin",
       "kind": "def",
       "signature": "noncomputable def fairCoin : FinDist Bool where prob",
@@ -18643,7 +18915,7 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::L": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 111,
+      "line": 114,
       "name": "L",
       "kind": "def",
       "signature": "noncomputable def L (d : FinDist \u03b1) (\u2113 : \u03b1 \u2192 \u2115) : \u211d := \u2211 i, d.prob i * (\u2113 i : \u211d) /",
@@ -18651,7 +18923,7 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::kraftAdmissible": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 116,
+      "line": 119,
       "name": "kraftAdmissible",
       "kind": "def",
       "signature": "def kraftAdmissible (\u2113 : \u03b1 \u2192 \u2115) : Prop := (\u2211 i, (1 / 2 : \u211d) ^ (\u2113 i)) \u2264 1 /",
@@ -18659,7 +18931,7 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::shannonCode": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 119,
+      "line": 122,
       "name": "shannonCode",
       "kind": "def",
       "signature": "noncomputable def shannonCode (d : FinDist \u03b1) (i : \u03b1) : \u2115 := \u2308- Real.logb 2 (d.prob i)\u2309\u208a /",
@@ -18667,7 +18939,7 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::Hb_eq_sum": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 122,
+      "line": 125,
       "name": "Hb_eq_sum",
       "kind": "theorem",
       "signature": "theorem Hb_eq_sum (d : FinDist \u03b1) : Hb d = \u2211 i, d.prob i * (- Real.logb 2 (d.prob i))",
@@ -18675,7 +18947,7 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::shannonCode_kraft_admissible": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 132,
+      "line": 135,
       "name": "shannonCode_kraft_admissible",
       "kind": "theorem",
       "signature": "theorem shannonCode_kraft_admissible (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : kraftAdmissible (shannonCode p)",
@@ -18683,7 +18955,7 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::shannon_length_ge": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 153,
+      "line": 156,
       "name": "shannon_length_ge",
       "kind": "theorem",
       "signature": "theorem shannon_length_ge (p : FinDist \u03b1) : Hb p \u2264 L p (shannonCode p) := by rw [Hb_eq_sum] unfold L refine Finset.sum_le_sum (fun i _ => ?_) refine mul_le_mul_of_nonneg_left ?_ (p.nonneg i) simp only [shannonCode] exact Nat.le_ceil _ /",
@@ -18691,7 +18963,7 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::shannon_length_lt": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 163,
+      "line": 166,
       "name": "shannon_length_lt",
       "kind": "theorem",
       "signature": "theorem shannon_length_lt (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : L p (shannonCode p) < Hb p + 1",
@@ -18699,7 +18971,7 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::source_coding_theorem": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 191,
+      "line": 194,
       "name": "source_coding_theorem",
       "kind": "theorem",
       "signature": "theorem source_coding_theorem (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : \u2203 \u2113 : \u03b1 \u2192 \u2115, kraftAdmissible \u2113 \u2227 Hb p \u2264 L p \u2113 \u2227 L p \u2113 < Hb p + 1",
@@ -18707,11 +18979,139 @@
     },
     "PhysProof/Foundations/InformationTheory/SourceCoding.lean::entropy_le_expected_length": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 203,
+      "line": 206,
       "name": "entropy_le_expected_length",
       "kind": "theorem",
       "signature": "theorem entropy_le_expected_length (p : FinDist \u03b1) (\u2113 : \u03b1 \u2192 \u2115) (hadm : kraftAdmissible \u2113) : Hb p \u2264 L p \u2113",
       "hash": "9aa0765abdc9c662"
+    },
+    "PhysProof/Foundations/InformationTheory/SourceCoding.lean::crossEntropyB": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 264,
+      "name": "crossEntropyB",
+      "kind": "def",
+      "signature": "noncomputable def crossEntropyB (p q : FinDist \u03b1) : \u211d := crossEntropy p q / Real.log 2 /",
+      "hash": "1dd4a9b144d01bd3"
+    },
+    "PhysProof/Foundations/InformationTheory/SourceCoding.lean::crossEntropyB_eq_sum": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 270,
+      "name": "crossEntropyB_eq_sum",
+      "kind": "theorem",
+      "signature": "theorem crossEntropyB_eq_sum (p q : FinDist \u03b1) : crossEntropyB p q = \u2211 i, p.prob i * (- Real.logb 2 (q.prob i))",
+      "hash": "335f5f43a6eab4e9"
+    },
+    "PhysProof/Foundations/InformationTheory/SourceCoding.lean::mismatched_length_ge": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 281,
+      "name": "mismatched_length_ge",
+      "kind": "theorem",
+      "signature": "theorem mismatched_length_ge (p q : FinDist \u03b1) : crossEntropyB p q \u2264 L p (shannonCode q)",
+      "hash": "61597e043cb92183"
+    },
+    "PhysProof/Foundations/InformationTheory/SourceCoding.lean::mismatched_length_lt": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 294,
+      "name": "mismatched_length_lt",
+      "kind": "theorem",
+      "signature": "theorem mismatched_length_lt (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : L p (shannonCode q) < crossEntropyB p q + 1",
+      "hash": "d3a5a5122b48aa49"
+    },
+    "PhysProof/Foundations/InformationTheory/SourceCoding.lean::crossEntropy_coding_theorem": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 331,
+      "name": "crossEntropy_coding_theorem",
+      "kind": "theorem",
+      "signature": "theorem crossEntropy_coding_theorem (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : \u2203 \u2113 : \u03b1 \u2192 \u2115, kraftAdmissible \u2113 \u2227 crossEntropyB p q \u2264 L p \u2113 \u2227 L p \u2113 < crossEntropyB p q + 1",
+      "hash": "ed43f5a5d56fc885"
+    },
+    "PhysProof/Foundations/InformationTheory/SourceCoding.lean::klDivD_div_log_two": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 341,
+      "name": "klDivD_div_log_two",
+      "kind": "theorem",
+      "signature": "theorem klDivD_div_log_two (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : klDivD p q / Real.log 2 = crossEntropyB p q - Hb p",
+      "hash": "26396015b7065169"
+    },
+    "PhysProof/Foundations/InformationTheory/SourceCoding.lean::robotNew": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 356,
+      "name": "robotNew",
+      "kind": "def",
+      "signature": "noncomputable def robotNew : FinDist (Fin 4) where prob",
+      "hash": "ca932ae3a237f68d"
+    },
+    "PhysProof/Foundations/InformationTheory/SourceCoding.lean::robotOld": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 367,
+      "name": "robotOld",
+      "kind": "def",
+      "signature": "noncomputable def robotOld : FinDist (Fin 4) where prob",
+      "hash": "23126d9a8d45121e"
+    },
+    "PhysProof/Foundations/InformationTheory/SourceCoding.lean::log_half": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 376,
+      "name": "log_half",
+      "kind": "lemma",
+      "signature": "private lemma log_half : Real.log ((1 : \u211d) / 2) = -Real.log 2 := by rw [one_div, Real.log_inv] private lemma log_quarter : Real.log ((1 : \u211d) / 4) = -(2 * Real.log 2)",
+      "hash": "e4d5746b2398ed9c"
+    },
+    "PhysProof/Foundations/InformationTheory/SourceCoding.lean::log_quarter": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 379,
+      "name": "log_quarter",
+      "kind": "lemma",
+      "signature": "private lemma log_quarter : Real.log ((1 : \u211d) / 4) = -(2 * Real.log 2) := by rw [one_div, Real.log_inv, show (4 : \u211d) = 2 ^ 2 by norm_num, Real.log_pow] push_cast; ring private lemma log_eighth : Real.log ((1 : \u211d) / 8) = -(3 * Real.log 2)",
+      "hash": "c39e2f6d2159fab0"
+    },
+    "PhysProof/Foundations/InformationTheory/SourceCoding.lean::log_eighth": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 383,
+      "name": "log_eighth",
+      "kind": "lemma",
+      "signature": "private lemma log_eighth : Real.log ((1 : \u211d) / 8) = -(3 * Real.log 2) := by rw [one_div, Real.log_inv, show (8 : \u211d) = 2 ^ 3 by norm_num, Real.log_pow] push_cast; ring /",
+      "hash": "ca2cc355b9c77448"
+    },
+    "PhysProof/Foundations/InformationTheory/SourceCoding.lean::robot_crossEntropy": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 388,
+      "name": "robot_crossEntropy",
+      "kind": "theorem",
+      "signature": "theorem robot_crossEntropy : crossEntropy robotNew robotOld = (21 / 8) * Real.log 2",
+      "hash": "7191d939ecb82010"
+    },
+    "PhysProof/Foundations/InformationTheory/SourceCoding.lean::robot_crossEntropyB": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 399,
+      "name": "robot_crossEntropyB",
+      "kind": "theorem",
+      "signature": "theorem robot_crossEntropyB : crossEntropyB robotNew robotOld = 21 / 8 := by unfold crossEntropyB rw [robot_crossEntropy, mul_div_assoc, div_self (Real.log_pos (by norm_num : (1 : \u211d) < 2)).ne', mul_one] /",
+      "hash": "42dbb9e31d59815e"
+    },
+    "PhysProof/Foundations/InformationTheory/SourceCoding.lean::robot_H": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 405,
+      "name": "robot_H",
+      "kind": "theorem",
+      "signature": "theorem robot_H : H robotNew = (7 / 4) * Real.log 2 := by unfold H robotNew rw [Fin.sum_univ_four] simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons, Real.negMulLog] rw [log_half, log_quarter, log_eighth] ring /",
+      "hash": "34ee6658aee83a61"
+    },
+    "PhysProof/Foundations/InformationTheory/SourceCoding.lean::robot_Hb": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 414,
+      "name": "robot_Hb",
+      "kind": "theorem",
+      "signature": "theorem robot_Hb : Hb robotNew = 7 / 4 := by unfold Hb rw [robot_H, mul_div_assoc, div_self (Real.log_pos (by norm_num : (1 : \u211d) < 2)).ne', mul_one] /",
+      "hash": "ac51c286b9e132bc"
+    },
+    "PhysProof/Foundations/InformationTheory/SourceCoding.lean::robot_wasted_bits": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 423,
+      "name": "robot_wasted_bits",
+      "kind": "theorem",
+      "signature": "theorem robot_wasted_bits : klDivD robotNew robotOld / Real.log 2 = 7 / 8",
+      "hash": "9e2984212d57ed0d"
     },
     "PhysProof/Foundations/InformationTheory/SparseSubframe.lean::sparseCone": {
       "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
@@ -23155,7 +23555,7 @@
     },
     "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::classifyEntropyClaim": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 216,
+      "line": 249,
       "name": "classifyEntropyClaim",
       "kind": "def",
       "signature": "def classifyEntropyClaim : EntropyClaim \u2192 ClaimDisposition | .entropyIsExpectedSurprisal => .provenInHouse | .entropyIsCompressionLimit => .provenInHouse | .kraftBoundsCodeLengths => .provenInHouse | .crossEntropyUpperBoundsEntropy => .provenInHouse | .crossEntropyIsPretrainingLoss => .trueIdentityModelingClaim | .compressionIsIntelligence => .statedCorrespondence | .optimalCompressorIsIdeal => .permanentGap | .scalingApproachesEntropyFloor => .empiricallyCorrelated /-! ## The provenInHouse clai",
@@ -23163,7 +23563,7 @@
     },
     "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::entropyIsExpectedSurprisal_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 266,
+      "line": 299,
       "name": "entropyIsExpectedSurprisal_exhibit",
       "kind": "theorem",
       "signature": "theorem entropyIsExpectedSurprisal_exhibit : classifyEntropyClaim .entropyIsExpectedSurprisal = .provenInHouse",
@@ -23171,7 +23571,7 @@
     },
     "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::entropyIsCompressionLimit_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 275,
+      "line": 308,
       "name": "entropyIsCompressionLimit_exhibit",
       "kind": "theorem",
       "signature": "theorem entropyIsCompressionLimit_exhibit : classifyEntropyClaim .entropyIsCompressionLimit = .provenInHouse",
@@ -23179,7 +23579,7 @@
     },
     "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::kraftBoundsCodeLengths_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 284,
+      "line": 317,
       "name": "kraftBoundsCodeLengths_exhibit",
       "kind": "theorem",
       "signature": "theorem kraftBoundsCodeLengths_exhibit : classifyEntropyClaim .kraftBoundsCodeLengths = .provenInHouse",
@@ -23187,7 +23587,7 @@
     },
     "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::crossEntropyUpperBoundsEntropy_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 291,
+      "line": 324,
       "name": "crossEntropyUpperBoundsEntropy_exhibit",
       "kind": "theorem",
       "signature": "theorem crossEntropyUpperBoundsEntropy_exhibit : classifyEntropyClaim .crossEntropyUpperBoundsEntropy = .provenInHouse",
@@ -23195,7 +23595,7 @@
     },
     "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::crossEntropyIsPretrainingLoss_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 300,
+      "line": 333,
       "name": "crossEntropyIsPretrainingLoss_exhibit",
       "kind": "theorem",
       "signature": "theorem crossEntropyIsPretrainingLoss_exhibit : classifyEntropyClaim .crossEntropyIsPretrainingLoss = .trueIdentityModelingClaim",
@@ -23203,7 +23603,7 @@
     },
     "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::compressionIsIntelligence_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 317,
+      "line": 350,
       "name": "compressionIsIntelligence_exhibit",
       "kind": "theorem",
       "signature": "theorem compressionIsIntelligence_exhibit : classifyEntropyClaim .compressionIsIntelligence = .statedCorrespondence",
@@ -23211,7 +23611,7 @@
     },
     "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::optimalCompressorIsIdeal_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 329,
+      "line": 362,
       "name": "optimalCompressorIsIdeal_exhibit",
       "kind": "theorem",
       "signature": "theorem optimalCompressorIsIdeal_exhibit : classifyEntropyClaim .optimalCompressorIsIdeal = .permanentGap",
@@ -23219,7 +23619,7 @@
     },
     "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::scalingApproachesEntropyFloor_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 340,
+      "line": 373,
       "name": "scalingApproachesEntropyFloor_exhibit",
       "kind": "theorem",
       "signature": "theorem scalingApproachesEntropyFloor_exhibit : classifyEntropyClaim .scalingApproachesEntropyFloor = .empiricallyCorrelated",
@@ -23227,7 +23627,7 @@
     },
     "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::allEntropyClaims": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 346,
+      "line": 379,
       "name": "allEntropyClaims",
       "kind": "def",
       "signature": "def allEntropyClaims : List EntropyClaim := [ .entropyIsExpectedSurprisal, .entropyIsCompressionLimit, .kraftBoundsCodeLengths, .crossEntropyUpperBoundsEntropy, .crossEntropyIsPretrainingLoss, .compressionIsIntelligence, .optimalCompressorIsIdeal, .scalingApproachesEntropyFloor ] /",
@@ -23235,7 +23635,7 @@
     },
     "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::compression_claims_audit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 354,
+      "line": 387,
       "name": "compression_claims_audit",
       "kind": "theorem",
       "signature": "theorem compression_claims_audit : (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .provenInHouse)).length = 4 \u2227 (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .trueIdentityModelingClaim)).length = 1 \u2227 (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .statedCorrespondence)).length = 1 \u2227 (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .empiricallyCorrelated)).length = 1 \u2227 (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .permanentGap",
@@ -23243,7 +23643,7 @@
     },
     "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::compression_is_not_understanding": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 393,
+      "line": 426,
       "name": "compression_is_not_understanding",
       "kind": "theorem",
       "signature": "theorem compression_is_not_understanding : \u2200 {\u03b1 : Type} [Fintype \u03b1] (p q : FinDist \u03b1), (\u2200 i, 0 < q.prob i) \u2192",
@@ -23251,7 +23651,7 @@
     },
     "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::optimal_compressor_unrealizable": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 429,
+      "line": 462,
       "name": "optimal_compressor_unrealizable",
       "kind": "theorem",
       "signature": "theorem optimal_compressor_unrealizable : \u2200 {\u03b1 : Type} [Fintype \u03b1] (_p : FinDist \u03b1),",
@@ -23259,7 +23659,7 @@
     },
     "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::loss_minimization_is_not_agency": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 463,
+      "line": 496,
       "name": "loss_minimization_is_not_agency",
       "kind": "theorem",
       "signature": "theorem loss_minimization_is_not_agency : \u2200 {\u03b1 : Type} [Fintype \u03b1] (p : FinDist \u03b1),",
@@ -23267,11 +23667,115 @@
     },
     "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::compressionPermanentGaps": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 479,
+      "line": 512,
       "name": "compressionPermanentGaps",
       "kind": "def",
       "signature": "def compressionPermanentGaps : List String := [ \"compression_is_not_understanding\"",
       "hash": "df256ef03b93005e"
+    },
+    "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::classifyCrossEntropyClaim": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 610,
+      "name": "classifyCrossEntropyClaim",
+      "kind": "def",
+      "signature": "def classifyCrossEntropyClaim : CrossEntropyClaim \u2192 ClaimDisposition | .zippingRecoversLanguageTrees => .empiricallyCorrelated | .crossEntropyIsMismatchedCodeCost => .provenInHouse | .crossEntropyMinimizedAtTruth => .provenInHouse | .crossEntropyIsAsymmetric => .provenInHouse | .pretrainingLossIsAvgSurprisal => .trueIdentityModelingClaim | .onlyLogMakesTruthOptimal => .provenInHouse | .distillationSoftensTheTarget => .trueIdentityModelingClaim | .klIsWastedBits => .provenInHouse | .trainingLLMsI",
+      "hash": "59d70a3638100525"
+    },
+    "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::zippingRecoversLanguageTrees_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 707,
+      "name": "zippingRecoversLanguageTrees_exhibit",
+      "kind": "theorem",
+      "signature": "theorem zippingRecoversLanguageTrees_exhibit :",
+      "hash": "0dc220293074002b"
+    },
+    "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::crossEntropyIsMismatchedCodeCost_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 718,
+      "name": "crossEntropyIsMismatchedCodeCost_exhibit",
+      "kind": "theorem",
+      "signature": "theorem crossEntropyIsMismatchedCodeCost_exhibit :",
+      "hash": "f8b93b92d0f18066"
+    },
+    "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::crossEntropyMinimizedAtTruth_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 729,
+      "name": "crossEntropyMinimizedAtTruth_exhibit",
+      "kind": "theorem",
+      "signature": "theorem crossEntropyMinimizedAtTruth_exhibit :",
+      "hash": "787b824e38893d6e"
+    },
+    "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::crossEntropyIsAsymmetric_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 739,
+      "name": "crossEntropyIsAsymmetric_exhibit",
+      "kind": "theorem",
+      "signature": "theorem crossEntropyIsAsymmetric_exhibit :",
+      "hash": "6246f2ef9f3a0807"
+    },
+    "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::pretrainingLossIsAvgSurprisal_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 753,
+      "name": "pretrainingLossIsAvgSurprisal_exhibit",
+      "kind": "theorem",
+      "signature": "theorem pretrainingLossIsAvgSurprisal_exhibit :",
+      "hash": "bcf54ab51e6a6ccd"
+    },
+    "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::onlyLogMakesTruthOptimal_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 766,
+      "name": "onlyLogMakesTruthOptimal_exhibit",
+      "kind": "theorem",
+      "signature": "theorem onlyLogMakesTruthOptimal_exhibit :",
+      "hash": "064fa02eb71005de"
+    },
+    "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::distillationSoftensTheTarget_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 778,
+      "name": "distillationSoftensTheTarget_exhibit",
+      "kind": "theorem",
+      "signature": "theorem distillationSoftensTheTarget_exhibit :",
+      "hash": "d5a2a7b7eef9195c"
+    },
+    "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::klIsWastedBits_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 789,
+      "name": "klIsWastedBits_exhibit",
+      "kind": "theorem",
+      "signature": "theorem klIsWastedBits_exhibit : classifyCrossEntropyClaim .klIsWastedBits = .provenInHouse",
+      "hash": "12c703068cd86419"
+    },
+    "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::trainingLLMsIsCompression_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 807,
+      "name": "trainingLLMsIsCompression_exhibit",
+      "kind": "theorem",
+      "signature": "theorem trainingLLMsIsCompression_exhibit :",
+      "hash": "2013b068f4154c35"
+    },
+    "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::allCrossEntropyClaims": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 814,
+      "name": "allCrossEntropyClaims",
+      "kind": "def",
+      "signature": "def allCrossEntropyClaims : List CrossEntropyClaim := [ .zippingRecoversLanguageTrees, .crossEntropyIsMismatchedCodeCost, .crossEntropyMinimizedAtTruth, .crossEntropyIsAsymmetric, .pretrainingLossIsAvgSurprisal, .onlyLogMakesTruthOptimal, .distillationSoftensTheTarget, .klIsWastedBits, .trainingLLMsIsCompression ] /",
+      "hash": "bc1867c8e37abbd7"
+    },
+    "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::part2_claims_audit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 826,
+      "name": "part2_claims_audit",
+      "kind": "theorem",
+      "signature": "theorem part2_claims_audit : (allCrossEntropyClaims.filter (fun c => classifyCrossEntropyClaim c == .provenInHouse)).length = 5 \u2227 (allCrossEntropyClaims.filter (fun c => classifyCrossEntropyClaim c == .trueIdentityModelingClaim)).length = 2 \u2227 (allCrossEntropyClaims.filter (fun c => classifyCrossEntropyClaim c == .statedCorrespondence)).length = 1 \u2227 (allCrossEntropyClaims.filter (fun c => classifyCrossEntropyClaim c == .empiricallyCorrelated)).length = 1 \u2227 (allCrossEntropyClaims.filter (fun c => ",
+      "hash": "95ea0b3adf9672ec"
+    },
+    "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean::series_claims_audit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 843,
+      "name": "series_claims_audit",
+      "kind": "theorem",
+      "signature": "theorem series_claims_audit : (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .provenInHouse)).length + (allCrossEntropyClaims.filter (fun c => classifyCrossEntropyClaim c == .provenInHouse)).length = 9 \u2227 (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .trueIdentityModelingClaim)).length + (allCrossEntropyClaims.filter (fun c => classifyCrossEntropyClaim c == .trueIdentityModelingClaim)).length = 3 \u2227 (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .statedCo",
+      "hash": "4b5e8134f0f51f84"
     },
     "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean::receiveFinding": {
       "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",

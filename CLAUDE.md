@@ -318,12 +318,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-23T17:28:30-06:00 -->
+<!-- Last updated: 2026-07-23T18:42:18-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 7
@@ -349,10 +349,16 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       734 sessions
+       735 sessions
 
 ### Next Priority
-1. Stage 0 (as banked; §8 re-verification first).
-2. The five proposal decisions (Mischa).
-3. The two detector questions from s733 (all-sets-quantification lint;
-   bug-adjacent-to-postmortem sweep) — cheap, high-yield candidates.
+1. **Nothing on this thread until Part 3 drops** — the ledger fence +
+   `ArithmeticCoding.lean` (400–700 LOC) are the prepared landing site.
+2. **The banked Stage 0** of the spectral general-case program
+   (`META/spectral-general-case-program-2026-07-23.md`) remains the
+   standing next PROOF-regime move, untouched and current.
+3. **Mischa: the five proposals**, esp. `prop-2026-07-05-002` at its
+   expiry horizon and `prop-2026-07-23-002` (the BK endgame gate).
+4. Cheap detector question from s733 (all-sets-quantification lint) is
+   still unbuilt and still cheap.
+- …(truncated — see latest journal)

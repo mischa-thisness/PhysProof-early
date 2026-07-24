@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-23T17:27:49.285258",
+  "generated": "2026-07-23T18:41:38.477946",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -26946,6 +26946,104 @@
       "session": 733,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Derive-then-formalize.** Every witness value was hand-derived before",
+      "session": 735,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Grep-the-pinned-Mathlib-first** (the heartbeat-337 discipline,",
+      "session": 735,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The chord-form design decision.** Formalizing the video's Lagrange",
+      "session": 735,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "`norm_num` does not reduce `![a,b,c,d] 2` / `![a,b,c,d] 3` \u2014 the vector",
+      "session": 735,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_num",
+        "![a,b,c,d] 2",
+        "![a,b,c,d] 3"
+      ]
+    },
+    {
+      "description": "`\ud835\udcdd` needed `open Topology`, not `open Filter` \u2014 one build cycle in",
+      "session": 735,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\ud835\udcdd",
+        "open Topology",
+        "open Filter"
+      ]
+    },
+    {
+      "description": "**Strict-bound-through-`sum_eq_zero_iff_of_nonneg`** (the equality-case",
+      "session": 735,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "sum_eq_zero_iff_of_nonneg"
+      ]
+    },
+    {
+      "description": "**Dyadic witness substitution**: when a video/paper example uses",
+      "session": 735,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Chord reduction for constrained stationarity**: simplex-constrained",
+      "session": 735,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`x\u00b7F'(x) \u2261 c` integrates by MVT constancy**: `G := F \u2212 c\u00b7log` has",
+      "session": 735,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "x\u00b7F'(x) \u2261 c",
+        "G := F \u2212 c\u00b7log"
+      ]
+    },
+    {
+      "description": "The **hypothesis-shape question was the whole game** for the forced-log",
+      "session": 735,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "`FinDist` proof fields are `Prop`s, so `FinDist.ext` is",
+      "session": 735,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "FinDist",
+        "Prop",
+        "FinDist.ext"
+      ]
+    },
+    {
+      "description": "`crossEntropy_self` (V1) carries an `hp` full-support hypothesis it never",
+      "session": 735,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "crossEntropy_self",
+        "hp"
+      ]
+    },
+    {
+      "description": "The three permanent sorrys were **left byte-identical**, and the Part-2",
+      "session": 735,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -31162,6 +31260,26 @@
       "type": "strategy",
       "context": "session_734",
       "description": "session 734: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_735",
+      "description": "session 735: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "compression-intelligence-v2",
+      "description": "Directed session (Mischa): ingest 3b1b Part 2 'But what is cross-entropy?' (GlYgs6v2YfU, 2026-07-16) and revise the Compression-Is-Intelligence paper + theorems. Plan: (1) new genuine theorems \u2014 Gibbs equality case KL=0 iff p=q, strict Gibbs, CE/KL asymmetry witnesses (kernel checks 243 vs 256), one"
+    },
+    {
+      "type": "discovery",
+      "context": "part2_anticipated",
+      "description": "Archaeology note: V1.0's claim-4 docstring already said 'converse classical, not formalized \u2014 (video 30:51 teaser; Part 2 substance)'. The module predicted its own revision seam 6 weeks before Part 2 existed. The V2 work landed exactly in that seam: the equality case + the operational bracket were t"
+    },
+    {
+      "type": "pattern",
+      "context": "reception_audit_idiom",
+      "description": "Reception-audit idiom now 4-for-4 (RevElephant s306, Chiang s613, workspace s714, compression-P2 s735): compile external text into an inductive of claims + disposition classifier + rfl-exhibits with the tautology DISCLOSED + genuine theorems where the math is real + permanent sorrys where the source"
     }
   ],
   "effectiveness": [
@@ -36375,10 +36493,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3688,
+    "journal_insights": 3701,
     "successful_attempts": 320,
     "failed_attempts": 220,
-    "activity_events": 86,
+    "activity_events": 90,
     "effectiveness_scored": 340
   },
   "by_module": {
