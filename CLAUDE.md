@@ -318,12 +318,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-23T21:11:29-06:00 -->
+<!-- Last updated: 2026-07-24T08:33:40-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 8
@@ -349,15 +349,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       736 sessions
+       737 sessions
 
 ### Next Priority
-1. **Stage 1** — the bounded spectral PVM at Borel grade via Mathlib
-   Riesz–Markov (`f ↦ ⟨x, cfcApply f T x⟩` → μ_x → polarization → E₀ →
-   `boundedBorelPVM_tie` in the axiom's statement shape). Pre-registered:
-   (ii) 700–1,100 LOC, 1.5–2.5 sessions, risk term = RMK API shape
-   (interface risk). Report the per-stage LOC split against both columns.
-2. **Mischa: six proposals now open** — the five carried
-   (`prop-2026-07-05-002` ~12 days from expiry; `prop-2026-07-23-002`, the
-   BK gate, now *doubly* loaded per the lint finding) plus the new
+1. **Enricher title-check guard** (cheap, closes the bug class): before
+   accepting a scholarly-API match in `enrich-references.py`, require
+   token overlap between the entry's quoted title and the match's title;
+   reject and log otherwise. The Mueller entry (now unenriched) is the
+   live re-graft risk that motivates it.
+2. **`NeuralVerification.lean:158`** — the Cybenko/Hornik/George entry
+   carries an IEEE SMC *Magazine* 2016 DOI matching none of the three
+   works; same fingerprint, was outside this session's approved batch.
 - …(truncated — see latest journal)

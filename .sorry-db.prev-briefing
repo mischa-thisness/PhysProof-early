@@ -1,8 +1,8 @@
 {
-  "generated": "2026-07-23T20:26:23.809436",
+  "generated": "2026-07-24T08:22:46.999215",
   "stats": {
-    "total": 7,
-    "total_sorry_tokens": 7,
+    "total": 8,
+    "total_sorry_tokens": 8,
     "done": 682,
     "done_historical": 816,
     "provenance_census": {
@@ -94,6 +94,36 @@
     }
   },
   "sorrys": [
+    {
+      "name": "spectral_general_case_stage0",
+      "file": "",
+      "line": 0,
+      "status": "orphaned",
+      "difficulty": "unknown",
+      "kind": "orphan",
+      "attempt_history": [
+        {
+          "session": 736,
+          "strategy": "verification:pre-registered-price-prediction",
+          "result": "partial",
+          "reason": "PRE-REGISTERED before dispatch (two-price test, META/spectral-general-case-program-2026-07-23.md \u00a76): Stage 0 = interface-kind; prediction: <=1 session at (ii) archaeology price 300-450 LOC (vs (i) 700-900). Program-wide pre-named risk terms: Stage 1 RMK API shape, Stage 4 resolvent-algebra->C0 leg.",
+          "timestamp": "2026-07-23T20:36:17.703421"
+        },
+        {
+          "session": 736,
+          "strategy": "decomposition:stage0-borelpvm-d5-port-landed",
+          "result": "success",
+          "reason": "LANDED, one session, ONE build round lost to ONE missing rfl (scalarPVMMeasureB_apply). PRICING-TEST DATA POINT 1: actuals 819 code LOC (685 BorelPVM + 134 certificates, comments excluded) vs (ii)=300-450 / (i)=700-900. LOC lands in the (i) BAND \u2014 but the cause is SCOPE, not difficulty: full-surface D5 port (incl. of_bounded variants + 5 sesquilinearity lemmas + integral-parallelogram chain) where the bank's (ii) priced a minimal port. Difficulty tracked (ii)-archaeology exactly: proofs transferred near-verbatim, 0 mathematical walls, pre-named risk terms (Stage-1 RMK, Stage-4 resolvent-C0) correctly NOT fired at Stage 0. Verdict for the instrument: LOC measures typing volume, not wall-height; per-stage split reporting (bank \u00a76 'Between' clause) is the right frame. New: proj_congr transport pattern for dependent rewrites under measurability proofs.",
+          "timestamp": "2026-07-23T20:56:39.501411"
+        }
+      ],
+      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
+      "attempts": 2,
+      "last_attempt": "2026-07-23T20:56:39.501411",
+      "last_attempt_notes": "[success] decomposition:stage0-borelpvm-d5-port-landed: LANDED, one session, ONE build round lost to ONE missing rfl (scalarPVMMeasureB_apply). PRICING-TEST DATA POINT 1: actuals 819 code LOC (685 BorelPVM + 134 certificates, comments excluded) vs (ii)=300-450 / (i)=700-900. LOC lands in the (i) BAND \u2014 but the cause is SCOPE, not difficulty: full-surface D5 port (incl. of_bounded variants + 5 sesquilinearity lemmas + integral-parallelogram chain) where the bank's (ii) priced a minimal port. Difficulty tracked (ii)-archaeology exactly: proofs transferred near-verbatim, 0 mathematical walls, pre-named risk terms (Stage-1 RMK, Stage-4 resolvent-C0) correctly NOT fired at Stage 0. Verdict for the instrument: LOC measures typing volume, not wall-height; per-stage split reporting (bank \u00a76 'Between' clause) is the right frame. New: proj_congr transport pattern for dependent rewrites under measurability proofs.",
+      "last_attempt_session": 736,
+      "last_real_attempt_session": 736
+    },
     {
       "attempt_history": [
         {
@@ -4720,7 +4750,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 437,
+      "line": 474,
       "name": "theorem spectralPVM_exists",
       "kind": "theorem",
       "decl_name": "spectralPVM_exists",
@@ -4756,7 +4786,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 449,
+      "line": 486,
       "name": "def spectralPVM",
       "kind": "def",
       "decl_name": "spectralPVM",
@@ -4792,7 +4822,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 468,
+      "line": 505,
       "name": "theorem bounded_spectral_theorem",
       "kind": "theorem",
       "decl_name": "bounded_spectral_theorem",
@@ -4866,7 +4896,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 78] [success] (from journal)",
-      "line": 996,
+      "line": 1033,
       "missing_typeclasses": [],
       "name": "theorem gramResolvent_comm_resolventAtI",
       "reference": "",
@@ -4913,7 +4943,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] CRITICAL PATH!",
-      "line": 1397,
+      "line": 1434,
       "missing_typeclasses": [],
       "name": "theorem gramSqrt_maps_to_domain",
       "reference": "Schm\u00fcdgen, Unbounded Self-adjoint Operators, Prop. 10.2",
@@ -4960,7 +4990,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] (from journal)",
-      "line": 1506,
+      "line": 1543,
       "missing_typeclasses": [],
       "name": "def boundedTransformClm",
       "reference": "Schm\u00fcdgen, Prop. 10.2",
@@ -5007,7 +5037,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 79] [success] (from journal)",
-      "line": 1772,
+      "line": 1809,
       "missing_typeclasses": [],
       "name": "theorem boundedTransformClm_isSelfAdjoint",
       "reference": "Schm\u00fcdgen, Prop. 10.2",
@@ -5043,7 +5073,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:23:33.943213",
       "last_attempt_notes": "",
-      "line": 1857,
+      "line": 1894,
       "missing_typeclasses": [],
       "name": "def boundedTransform",
       "reference": "[Schm\u00fcdgen, Unbounded Self-adjoint Operators, Prop. 10.3](https://scholar.google.com/scholar?q=Schm%C3%BCdgen%2C%20Unbounded%20Self-adjoint%20Operators%2C%20Prop.%2010.3)",
@@ -8457,7 +8487,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2648,
+      "line": 2679,
       "name": "theorem spectral_theorem",
       "kind": "theorem",
       "decl_name": "spectral_theorem",
@@ -8530,7 +8560,7 @@
       "known_elaborator_errors": "session 193: or (c) a norm bound `norm_integralBounded_le` (itself sorry'd). Circular dependency web.",
       "last_attempt": "2026-04-14T10:20:01.077866",
       "last_attempt_notes": "[success] cauchySeq_stepApprox_measurable + cauchySeq_tendsto_of_complete bridge: Existing public API already wraps the same root sorry; 4-line proof once discovered",
-      "line": 2749,
+      "line": 2780,
       "missing_typeclasses": [],
       "name": "theorem norm_integralBounded_le",
       "reference": "",
@@ -8580,7 +8610,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 2795,
+      "line": 2826,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "reference": "",
@@ -8596,7 +8626,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2882,
+      "line": 2913,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -8654,7 +8684,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341420",
       "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
-      "line": 2926,
+      "line": 2957,
       "missing_typeclasses": [],
       "name": "theorem functionalCalculus_polynomial",
       "reference": "Reed & Simon Vol I, Theorem VIII.5(d)",
@@ -11560,7 +11590,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 65] [success] scanner fix",
-      "line": 520,
+      "line": 519,
       "missing_typeclasses": [],
       "name": "theorem parse_instrListToString",
       "reference": "[Standard compiler correctness technique; see](https://scholar.google.com/scholar?q=Standard%20compiler%20correctness%20technique%3B%20see)",
@@ -12856,7 +12886,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 48] [success] 200+ instruction BF program for bitmap spectral gap detection. Verified on 9 test cases.",
-      "line": 400,
+      "line": 397,
       "missing_typeclasses": [],
       "name": "def gapDetectorBitmapAST",
       "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
@@ -12892,7 +12922,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T17:34:17.706612",
       "last_attempt_notes": "",
-      "line": 586,
+      "line": 583,
       "missing_typeclasses": [],
       "name": "def gapDetectorBitmapStr",
       "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
@@ -12928,7 +12958,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T21:04:56.904161",
       "last_attempt_notes": "",
-      "line": 592,
+      "line": 589,
       "missing_typeclasses": [],
       "name": "theorem parse_unary",
       "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
@@ -12974,7 +13004,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 48] [success] parser roundtrip proved by `native_decide`",
-      "line": 596,
+      "line": 593,
       "missing_typeclasses": [],
       "name": "theorem parse_bitmap",
       "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
@@ -13207,7 +13237,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 45] [success] (from journal)",
-      "line": 325,
+      "line": 322,
       "missing_typeclasses": [],
       "name": "theorem it_from_bit",
       "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
@@ -23919,9 +23949,9 @@
       "blocks": [
         "spin_statistics"
       ],
-      "attempts": 30,
-      "last_attempt": "2026-07-13T16:40:57.861536",
-      "last_attempt_notes": "[success] decomposition:cpt-ladder-diagonal-instance: s720 brick LANDED (3 build rounds): DiagonalCPTInstance.lean (~350 LOC, zero sorrys, standard axioms). THE MISSING RUNG PROVED IN THE MODEL: operator commutation Theta-T = T-Theta implies PVM conjugation-fixity, hence commutation with every spectral projection, hence window stability \u2014 the complete s711-s716 ladder end-to-end as kernel-checked theorems. Route: eigen-block-diagonality of any commuting antiunitary (antilinearity conjugates the real eigenvalue, so Theta's 'matrix' vanishes between distinct eigenvalues) + coordinates of Theta-x via HasSum.map through Theta.addHom and the new coordCLM + blockwise splitting. hb-442 prediction VERIFIED: 1 session, 6+ arc lemmas reused verbatim. cpt_preserves_mass_gap stays an honest sorry (worked instance != general discharge; NOTE updated to cite the instance). Traps: Pi-level coercion goals close by rfl not simp; lp.single_apply_ne wants E explicit \u2014 Pi.single_eq_of_ne cleaner.",
+      "attempts": 31,
+      "last_attempt": "2026-07-23T21:10:46.089366",
+      "last_attempt_notes": "[partial] verification:charter-road-brick-not-an-attack: NOT attacked this session (wall-rotation gate: FATIGUED, do-not-re-swing until referent lands). Honest road note: s736 landed Stage 0 of the spectral general-case program (BorelPVM + D5 port + certificates) \u2014 the program that per its bank \u00a75 LIGHTENS this wall (gap (b), the PVM side of the Stone bridge, falls when Stages 1-2 land). This entry is a verification-class note and deliberately does NOT claim attack credit or reset the staleness clock.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24143,6 +24173,13 @@
           "result": "success",
           "reason": "s720 brick LANDED (3 build rounds): DiagonalCPTInstance.lean (~350 LOC, zero sorrys, standard axioms). THE MISSING RUNG PROVED IN THE MODEL: operator commutation Theta-T = T-Theta implies PVM conjugation-fixity, hence commutation with every spectral projection, hence window stability \u2014 the complete s711-s716 ladder end-to-end as kernel-checked theorems. Route: eigen-block-diagonality of any commuting antiunitary (antilinearity conjugates the real eigenvalue, so Theta's 'matrix' vanishes between distinct eigenvalues) + coordinates of Theta-x via HasSum.map through Theta.addHom and the new coordCLM + blockwise splitting. hb-442 prediction VERIFIED: 1 session, 6+ arc lemmas reused verbatim. cpt_preserves_mass_gap stays an honest sorry (worked instance != general discharge; NOTE updated to cite the instance). Traps: Pi-level coercion goals close by rfl not simp; lp.single_apply_ne wants E explicit \u2014 Pi.single_eq_of_ne cleaner.",
           "timestamp": "2026-07-13T16:40:57.861536"
+        },
+        {
+          "session": 736,
+          "strategy": "verification:charter-road-brick-not-an-attack",
+          "result": "partial",
+          "reason": "NOT attacked this session (wall-rotation gate: FATIGUED, do-not-re-swing until referent lands). Honest road note: s736 landed Stage 0 of the spectral general-case program (BorelPVM + D5 port + certificates) \u2014 the program that per its bank \u00a75 LIGHTENS this wall (gap (b), the PVM side of the Stone bridge, falls when Stages 1-2 land). This entry is a verification-class note and deliberately does NOT claim attack credit or reset the staleness clock.",
+          "timestamp": "2026-07-23T21:10:46.089366"
         }
       ],
       "proof_kind": "open"
@@ -32878,7 +32915,7 @@
     },
     {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 421,
+      "line": 418,
       "name": "theorem kernel_simulable_by_bf",
       "kind": "theorem",
       "decl_name": "kernel_simulable_by_bf",
@@ -32976,7 +33013,7 @@
     },
     {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 858,
+      "line": 855,
       "name": "theorem it_from_bit_not_LHV_unconditional",
       "kind": "theorem",
       "decl_name": "it_from_bit_not_LHV_unconditional",
@@ -33909,7 +33946,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 85] [success] \u03b5-ball contradiction",
-      "line": 194,
+      "line": 198,
       "missing_typeclasses": [],
       "name": "theorem spectrum_avoids_gap",
       "reference": "Reed & Simon Vol I, Thm VII.2 (spectrum = support of spectral measure)",
@@ -33958,7 +33995,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 83] [success] structural, depends on spectrum_avoids_gap",
-      "line": 248,
+      "line": 252,
       "missing_typeclasses": [],
       "name": "theorem it_from_bit_bridge",
       "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
@@ -34012,7 +34049,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 593,
+      "line": 597,
       "name": "theorem bit_implies_it_unconditional",
       "kind": "theorem",
       "decl_name": "bit_implies_it_unconditional",
@@ -35628,7 +35665,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 645,
+      "line": 642,
       "name": "theorem universal_approximation_scalar_unconditional",
       "kind": "theorem",
       "decl_name": "universal_approximation_scalar_unconditional",
@@ -35735,7 +35772,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] definition filled",
-      "line": 946,
+      "line": 943,
       "missing_typeclasses": [],
       "name": "def spectralGapMatrix",
       "reference": "Reed & Simon Vol. IV, perturbation theory for eigenvalues",
@@ -35751,7 +35788,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 994,
+      "line": 991,
       "name": "theorem spectralGapMatrix_continuous",
       "kind": "theorem",
       "decl_name": "spectralGapMatrix_continuous",
@@ -35835,7 +35872,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1103,
+      "line": 1100,
       "name": "theorem neural_extends_bf_gap_detection",
       "kind": "theorem",
       "decl_name": "neural_extends_bf_gap_detection",
@@ -39260,6 +39297,49 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "body": "# Borel-grade projection-valued measures\n\n`BorelPVM H` restricts the `proj` field to measurable sets \u2014 the honest home\nof the spectral theorem. Stage 0 of the spectral general-case program.",
+      "id": "borel_pvm",
+      "label": "Borel-grade PVM (BorelPVM)",
+      "phase": 1,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "spectral_measure"
+      ],
+      "desc": "PVMs with proj restricted to measurable sets \u2014 the grade where the textbook spectral theorem is true. Stage 0 of the general-case program; ported scalar/polarization/complex-measure layer + dyadic stepApprox.",
+      "relevance": "The all-sets PVM laws are over-quantified \u2014 the s733 recon showed a representing all-sets PVM for a continuous-spectrum operator would extend Lebesgue measure to ALL subsets (impossible under CH, Banach\u2013Kuratowski 1929; RVM-cardinal strength, Ulam 1930). BorelPVM is the additive parallel on which spectral_theoremB (Stage 5) is stated and PROVED, not axiomatized. All-sets PVMs restrict via toBorelPVM; no map goes back.",
+      "ref": "META/spectral-general-case-program-2026-07-23.md, SpectralMeasure.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VII.7-VII.8, VIII.6",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "source"
+        },
+        {
+          "title": "Schm\u00fcdgen, Unbounded Self-adjoint Operators on Hilbert Space, Thm 5.8",
+          "url": "https://doi.org/10.1007/978-94-007-4753-1",
+          "type": "source"
+        },
+        {
+          "title": "Banach & Kuratowski, Sur une g\u00e9n\u00e9ralisation du probl\u00e8me de la mesure, Fund. Math. 14 (1929)",
+          "url": "https://doi.org/10.4064/fm-14-1-127-131",
+          "type": "source"
+        },
+        {
+          "title": "Ulam, Zur Masstheorie in der allgemeinen Mengenlehre, Fund. Math. 16 (1930)",
+          "url": "https://doi.org/10.4064/fm-16-1-140-150",
+          "type": "source"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
       "body": "# Hille-Yosida Theorem and Lumer-Phillips Theorem\n\nThis file proves the Hille-Yosida generation theorem and the Lumer-Phillips\ntheorem, characterizing generators of C\u2080-contraction semigroups.\n\n## Main definitions\n\n* `PhysProof.yosidaApprox` \u2014 the Yosida approximation A_r = -r\u00b2R(r,A) - rI.\n\n## Main results\n\n* `PhysProof.hille_yosida_forward` \u2014 if A generates a contraction semigroup,\n  then A is closed and (0,\u221e) \u2286 \u03c1(A).\n* `PhysProof.hille_yosida` \u2014 A generates a contraction semigroup iff A is closed\n  and (0, \u221e) \u2286 \u03c1(A) with \u2016R(r,A)\u2016 <= 1/r.\n* `PhysProof.lumer_phillips` \u2014 A generates a contraction semigroup iff A is closed,\n  dissipative (Re\u27e8Ax, x\u27e9 <= 0), and Ran(A - rI) = H for some r > 0.\n\n## Physics context\n\nThe Hille-Yosida theorem is the non-unitary analog of Stone's theorem.\nIt characterizes which operators generate C\u2080-contraction semigroups via\nresolvent conditions. The Lumer-Phillips theorem gives a more practical\ncharacterization via dissipativity.\n\n## References\n\n* Engel & Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Ch. II\n* Pazy, *Semigroups of Linear Operators and Applications to PDEs*, Ch. 1",
       "id": "hille_yosida",
@@ -39503,6 +39583,34 @@
           "title": "Hardt 2024: A generation theorem for perturbations of strongly continuous semigroups by unbounded operators",
           "url": "https://arxiv.org/abs/2405.06812",
           "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "body": "# Spectral general-case axiom certificates (Stage 0)\n\nBuild-gated pins for the supersession program: what is already clean, what\nstill carries the axiom pair, and the positive controls that keep the string\npins honest.",
+      "id": "spectral_general_case_audit",
+      "label": "Spectral general-case axiom certificate",
+      "phase": 1,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "borel_pvm"
+      ],
+      "desc": "Build-gated Stage-0 certificates (s736) \u2014 PVMBridge pipeline + D5 layer pinned clean of the spectral axiom pair, the BorelPVM layer pinned clean of all four PVM axioms, positive controls against rename-rot.",
+      "relevance": "The general-case program supersedes the all-sets spectral axiom pair (not provable in ZFC as quantified, s733 \u00a70) with theorems over BorelPVM. These pins record which foundations are already clean \u2014 a regression breaks the build instead of passing silently. Placed at bank time, BEFORE Stage 1, per the ST-A7 template.",
+      "ref": "META/spectral-general-case-program-2026-07-23.md, PVMBridge.lean, BorelPVM.lean, PhysProof/Util/AssertNotAxiom.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII-VIII",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "source"
         }
       ],
       "axiom_count": 0,
@@ -49270,7 +49378,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "body": "# It from Bit Bridge: Discrete <-> Continuous Mass Gap\n\nThis file bridges the discrete `FiniteSpectrumHasGap` predicate from the\n\"[It from Bit](https://en.wikipedia.org/wiki/It_from_bit)\" module to the\ncontinuous `HasMassGap` definition from the\n[spectral measure](https://en.wikipedia.org/wiki/Projection-valued_measure)\nmodule.\n\nThe key insight: a finite integer spectrum can be embedded into the\n[spectrum](https://en.wikipedia.org/wiki/Spectrum_(functional_analysis))\nsigma(T) of a self-adjoint operator T (viewed as a subset of C via the\ninclusion N -> Z -> C). When such an embedding exists, a continuous\n[mass gap](https://en.wikipedia.org/wiki/Mass_gap) implies a discrete\ngap, and conversely, uniform discrete gaps imply a continuous gap.\n\n## Main definitions\n\n* `PhysProof.FiniteSpectrumEmbedsInSpectrum` -- a finite \u2115-spectrum embeds in sigma(T)\n* `PhysProof.RationalSpectrum` -- a finite list of rational energy levels\n* `PhysProof.RationalSpectrumEmbedsInSpectrum` -- a finite \u211a-spectrum embeds in sigma(T)\n* `PhysProof.RationalSpectrumHasGap` -- a \u211a-spectrum has a gap of width \u0394\n\n## Main results\n\n* `PhysProof.it_from_bit_bridge` -- continuous gap implies discrete \u2115 gap (forward)\n* `PhysProof.bit_implies_it_unconditional` -- uniform discrete \u211a gaps imply continuous gap (reverse)\n\n## Why \u2115 forward, \u211a reverse?\n\nThe forward direction only needs \u2115 \u2282 \u211d: if the continuous gap is \u0394 > 1,\nthen integers in \u03c3(T) must be 0 or \u2265 \u2308\u0394\u2309 (embedding preserves the gap).\nThe reverse direction needs to approximate *arbitrary* real spectral values,\nwhich requires density \u2014 \u211a is dense in \u211d, \u2115 is not. This asymmetry is\nfundamental: embedding is easier than approximation.\n\n## Connection to Yang-Mills\n\nThis is the critical link between the computational \"It from Bit\" module\nand the analytical [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nproblem. If the Yang-Mills Hamiltonian has `HasMassGap`, then any finite\ninteger approximation of its spectrum satisfies `FiniteSpectrumHasGap`,\nwhich (by `it_from_bit`) means the BF gap detector outputs 1.\n\nThe reverse direction is equally powerful: if a BF program finds a gap in\n*every* finite approximation, the continuous operator must have a mass gap.\nThis is Wheeler's thesis made rigorous at the level of\n[spectral theory](https://en.wikipedia.org/wiki/Spectral_theorem).",
+      "body": "# It from Bit Bridge: Discrete <-> Continuous Mass Gap\n\nThis file bridges the discrete `FiniteSpectrumHasGap` predicate from the\n\"[It from Bit](https://en.wikipedia.org/wiki/It_from_bit)\" module to the\ncontinuous `HasMassGap` definition from the\n[spectral measure](https://en.wikipedia.org/wiki/Projection-valued_measure)\nmodule.\n\nThe key insight: a finite integer spectrum can be embedded into the\n[spectrum](https://en.wikipedia.org/wiki/Spectrum_(functional_analysis))\nsigma(T) of a self-adjoint operator T (viewed as a subset of C via the\ninclusion N -> Z -> C). When such an embedding exists, a continuous\n[mass gap](https://en.wikipedia.org/wiki/Mass_gap) implies a discrete\ngap, and conversely, uniform discrete gaps imply a continuous gap.\n\n## Main definitions\n\n* `PhysProof.FiniteSpectrumEmbedsInSpectrum` -- a finite \u2115-spectrum embeds in sigma(T)\n* `PhysProof.RationalSpectrum` -- a finite list of rational energy levels\n* `PhysProof.RationalSpectrumEmbedsInSpectrum` -- a finite \u211a-spectrum embeds in sigma(T)\n* `PhysProof.RationalSpectrumHasGap` -- a \u211a-spectrum has a gap of width \u0394\n\n## Main results\n\n* `PhysProof.it_from_bit_bridge` -- continuous gap implies discrete \u2115 gap (forward)\n* `PhysProof.bit_implies_it_unconditional` -- uniform discrete \u211a gaps imply continuous gap (reverse)\n\n## Why \u2115 forward, \u211a reverse?\n\nThe forward direction only needs \u2115 \u2282 \u211d: if the continuous gap is \u0394 > 1,\nthen integers in \u03c3(T) must be 0 or \u2265 \u2308\u0394\u2309 (embedding preserves the gap).\nThe reverse direction needs to approximate *arbitrary* real spectral values,\nwhich requires density \u2014 \u211a is dense in \u211d, \u2115 is not. This asymmetry is\nfundamental: embedding is easier than approximation.\n\n## Connection to Yang-Mills\n\nThis is the critical link between the computational \"It from Bit\" module\nand the analytical [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nproblem. If the Yang-Mills Hamiltonian has `HasMassGap`, then any finite\ninteger approximation of its spectrum satisfies `FiniteSpectrumHasGap`,\nwhich (by `it_from_bit`) means the BF gap detector outputs 1.\n\nThe reverse direction holds only under a strictly stronger hypothesis: a\n*uniform* gap \u0394\u2080 across ALL embeddable rational spectra \u2014 a condition\nquantifying over infinitely many spectra, which no finite set of BF runs\ncan certify (finite-size gaps can close in the limit). Bits witness the\ngap; they cannot establish it. The reverse bridge is a reformulation of\nthe mass gap, not a computational route to it \u2014 Wheeler's thesis made\nrigorous, asymmetry included, at the level of\n[spectral theory](https://en.wikipedia.org/wiki/Spectral_theorem).",
       "id": "bf_bridge",
       "label": "It<->Bit Bridge",
       "phase": 0,
@@ -49283,8 +49391,8 @@
         "spectral_measure"
       ],
       "milestone": true,
-      "desc": "Bridge connecting discrete FiniteSpectrumHasGap (from BF computation) to continuous HasMassGap (from spectral theory)",
-      "relevance": "The forward direction: a continuous mass gap implies the BF detector finds a gap. The reverse: if BF finds gaps in all finite approximations, the continuous spectrum has a gap. This is the formal \"It <-> Bit\" at the level of spectral theory.",
+      "desc": "Bridge connecting discrete FiniteSpectrumHasGap (from BF computation) to continuous HasMassGap (from spectral theory). Blocks ym_mass_gap at the import level only \u2014 it feeds the yang_mills_it_from_bit corollary, not the gap theorems' proofs.",
+      "relevance": "The forward direction: a continuous mass gap implies the BF detector finds a gap in any faithful finite approximation. The reverse holds only under a uniform gap Delta_0 across ALL embeddable rational approximations \u2014 a hypothesis quantifying over infinitely many spectra, which no finite set of BF runs can certify \u2014 so bits witness the gap but cannot establish it. The formal \"It <-> Bit\" at the level of spectral theory, asymmetry stated honestly.",
       "diffRationale": "0 open sorrys. Forward (it_from_bit_bridge) proved. Reverse (bit_implies_it_unconditional, session 258) proved \u2014 strengthened signature with uniform \u0394\u2080 and excited-state quantifier. The legacy `bit_implies_it` (weak signature, exfalso-closed via unsatisfiable instantiation at [0]) was removed session 269 as vacuous-exfalso.",
       "integrity": "100",
       "findings": "0",
@@ -49926,7 +50034,7 @@
       "milestone": true,
       "desc": "THE Clay Millennium Prize Problem: existence of a non-trivial Yang-Mills QFT with mass gap > 0",
       "relevance": "The ultimate target of the entire project. Worth $1,000,000. Every module, every theorem, every sorry exists because of this problem. The formal statement in Lean is itself a contribution to mathematics -- it pins down what \"mass gap\" means rigorously.",
-      "diffRationale": "Millennium. This is an unsolved problem in mathematics. No one knows how to prove it. 0 open sorrys since s250 \u2014 but read that closure precisely: the main theorem and the 3D theorem are conditional-form, and their _unconditional companions discharge against the explicit Mathlib-debt axiom constructive_yang_mills_existence_axiom (4D) and the OS-reconstruction axiom (3D, trivial vacuum); the axioms, not proofs, carry the millennium content. yang_mills_lattice_mass_gap is an arithmetic interface stub with no spectral content (the genuine result is lattice_massGap_pos in MassGapFromLattice.lean). free_scalar_has_mass_gap and yang_mills_it_from_bit delegate to other files.",
+      "diffRationale": "Millennium. This is an unsolved problem in mathematics. No one knows how to prove it. 0 open sorrys since s250 \u2014 but read that closure precisely: the main theorem and the 3D theorem are conditional-form, and their _unconditional companions discharge against the explicit Mathlib-debt axiom constructive_yang_mills_existence_axiom (4D) and the OS-reconstruction axiom (3D, trivial vacuum); the axioms, not proofs, carry the millennium content. yang_mills_lattice_mass_gap is an arithmetic interface stub with no spectral content (the genuine result is lattice_massGap_pos in MassGapFromLattice.lean). free_scalar_has_mass_gap and yang_mills_it_from_bit delegate to other files. bf_bridge sits in blockedBy as the import feeding the yang_mills_it_from_bit corollary; it is not a prerequisite of the gap theorems' proofs.",
       "integrity": "67",
       "findings": "1",
       "contagion": "3",

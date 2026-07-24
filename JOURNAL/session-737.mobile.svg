@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="Georgia, 'Times New Roman', serif">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  (24, 40, 300, 18, "The Brainfuck premise, audited")
+  (24, 66, 395, 14, "session 737 - citation integrity + bridge asymmetry")
+  (24, 108, 185, 14, "continuous spectrum s(T)")
+  (44, 245, 10, 12, "0")
+  (84, 192, 216, 14, "mass gap: no states in (0,D)")
+  (84, 152, 15, 14, "D")
+  (150, 296, 160, 14, "gap => detector fires")
+  (150, 320, 205, 12, "it_from_bit_bridge - PROVED")
+  (24, 358, 216, 14, "finite spectrum on a BF tape")
+  (52, 401, 9, 14, "2")
+  (94, 401, 9, 14, "1")
+  (136, 401, 9, 14, "1")
+  (178, 401, 9, 14, "1")
+  (220, 401, 9, 14, "1")
+  (262, 401, 9, 14, "2")
+  (304, 401, 9, 14, "2")
+  (24, 442, 224, 11, "102-char program: ,-[[-]>>>>>+<<<<<] ...")
+  (385, 401, 9, 14, "1")
+  (360, 442, 55, 11, "output [1]")
+  (24, 502, 231, 14, "the reverse direction is gated")
+  (24, 528, 400, 12, "it needs one uniform D0 that works for ALL")
+  (24, 546, 400, 12, "finite rational spectra - infinitely many, so")
+  (24, 564, 400, 12, "no finite set of BF runs can certify it; and it")
+  (24, 582, 400, 12, "rests on the spectral-theorem debt axiom.")
+  (24, 600, 340, 12, "bits witness the gap; they cannot establish it.")
+  (40, 642, 250, 13, "repair: the reference that was a dam")
+  (40, 664, 266, 11, "Wheeler 1990 doi -> Wheeler Reservoir (TVA)")
+  (40, 682, 272, 11, "now: Tokyo 1989 essay, real abstract, 7 files")
+  (24, 740, 345, 11, "it_from_bit_bridge: HasMassGap T D -> finite gap")
+  (24, 758, 160, 11, "ItFromBitBridge.lean:248")
+  (24, 796, 313, 11, "2026-07-24 - audit close-out - build 0 errors / 8318 jobs")
+-->
+  <!-- title -->
+  <text x="24" y="40" font-size="18" font-style="italic" fill="#dbe4f0">The Brainfuck premise, audited</text>
+  <text x="24" y="66" font-size="14" fill="#8b98ab">session 737 · citation integrity + bridge asymmetry</text>
+
+  <!-- panel 1: continuous spectrum ladder -->
+  <text x="24" y="108" font-size="14" fill="#dbe4f0">continuous spectrum &#963;(T)</text>
+  <line x1="60" y1="248" x2="60" y2="128" stroke="#c9d4e3" stroke-width="2"/>
+  <circle cx="60" cy="240" r="5" fill="#4ade80"/>
+  <text x="44" y="245" font-size="12" fill="#8b98ab">0</text>
+  <rect x="48" y="156" width="24" height="76" fill="#f87171" fill-opacity="0.10" stroke="#f87171" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="84" y="192" font-size="14" fill="#f0a5a5">mass gap: no states in (0,&#916;)</text>
+  <line x1="48" y1="148" x2="72" y2="148" stroke="#c9d4e3" stroke-width="2.5"/>
+  <circle cx="60" cy="148" r="4" fill="#c9d4e3"/>
+  <text x="84" y="152" font-size="14" fill="#dbe4f0">&#916;</text>
+  <line x1="50" y1="136" x2="70" y2="136" stroke="#c9d4e3" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- panel 2: forward direction (solid, proved) -->
+  <defs>
+    <marker id="marrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/>
+    </marker>
+    <marker id="marrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <line x1="90" y1="272" x2="90" y2="332" stroke="#4ade80" stroke-width="3" marker-end="url(#marrG)"/>
+  <text x="150" y="296" font-size="14" fill="#dbe4f0">gap &#8658; detector fires</text>
+  <text x="150" y="320" font-size="12" fill="#4ade80">it_from_bit_bridge · PROVED</text>
+
+  <!-- panel 3: BF tape -->
+  <text x="24" y="358" font-size="14" fill="#dbe4f0">finite spectrum on a BF tape</text>
+  <g stroke="#c9d4e3" stroke-width="1.2" fill="none">
+    <rect x="40" y="378" width="34" height="34"/>
+    <rect x="82" y="378" width="34" height="34"/>
+    <rect x="124" y="378" width="34" height="34"/>
+    <rect x="166" y="378" width="34" height="34"/>
+    <rect x="208" y="378" width="34" height="34"/>
+    <rect x="250" y="378" width="34" height="34"/>
+    <rect x="292" y="378" width="34" height="34"/>
+  </g>
+  <g font-size="14" fill="#dbe4f0" font-family="monospace">
+    <text x="52" y="401">2</text>
+    <text x="94" y="401">1</text>
+    <text x="136" y="401">1</text>
+    <text x="178" y="401">1</text>
+    <text x="220" y="401">1</text>
+    <text x="262" y="401">2</text>
+    <text x="304" y="401">2</text>
+  </g>
+  <circle cx="390" cy="396" r="16" fill="none" stroke="#4ade80" stroke-width="2.5">
+    <animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <text x="385" y="401" font-size="14" fill="#4ade80" font-family="monospace">1</text>
+  <text x="360" y="442" font-size="11" fill="#8b98ab">output [1]</text>
+  <text x="24" y="442" font-size="11" font-style="italic" fill="#8b98ab" font-family="monospace">102-char program: ,-[[-]&gt;&gt;&gt;&gt;&gt;+&lt;&lt;&lt;&lt;&lt;] &#8230;</text>
+
+  <!-- panel 4: reverse direction (dashed, gated) -->
+  <line x1="380" y1="596" x2="380" y2="500" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#marrA)"/>
+  <text x="24" y="502" font-size="14" fill="#dbe4f0">the reverse direction is gated</text>
+  <text x="24" y="528" font-size="12" fill="#c9d4e3">it needs one uniform &#916;&#8320; that works for ALL</text>
+  <text x="24" y="546" font-size="12" fill="#c9d4e3">finite rational spectra &#8212; infinitely many, so</text>
+  <text x="24" y="564" font-size="12" fill="#c9d4e3">no finite set of BF runs can certify it; and it</text>
+  <text x="24" y="582" font-size="12" fill="#c9d4e3">rests on the spectral-theorem debt axiom.</text>
+  <text x="24" y="600" font-size="12" font-style="italic" fill="#fbbf24">bits witness the gap; they cannot establish it.</text>
+
+  <!-- panel 5: the dam vignette -->
+  <rect x="24" y="620" width="412" height="82" rx="8" fill="#8b98ab" fill-opacity="0.07" stroke="#8b98ab" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="40" y="642" font-size="13" fill="#dbe4f0">repair: the reference that was a dam</text>
+  <text x="40" y="664" font-size="11" fill="#8b98ab">Wheeler 1990 doi &#8594; &#8220;Wheeler Reservoir&#8221; (TVA)</text>
+  <text x="40" y="682" font-size="11" fill="#8b98ab">now: Tokyo 1989 essay, real abstract, 7 files</text>
+  <!-- tiny dam: wall + held water, crossed out -->
+  <g transform="translate(352, 630)">
+    <path d="M4 52 L4 24 L18 24 L22 52 Z" fill="none" stroke="#c9d4e3" stroke-width="1.5"/>
+    <path d="M22 34 q6 -3 12 0 q6 3 12 0 q6 -3 12 0" fill="none" stroke="#8fb4ff" stroke-width="1.5"/>
+    <path d="M22 42 q6 -3 12 0 q6 3 12 0 q6 -3 12 0" fill="none" stroke="#8fb4ff" stroke-width="1.5" opacity="0.6"/>
+    <line x1="0" y1="6" x2="62" y2="56" stroke="#f87171" stroke-width="2"/>
+  </g>
+
+  <!-- exact statement + locator -->
+  <text x="24" y="740" font-size="11" fill="#c9d4e3" font-family="monospace">it_from_bit_bridge: HasMassGap T &#916; &#8594; finite gap</text>
+  <text x="24" y="758" font-size="11" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Targets/ItFromBitBridge.lean" data-lean-line="248">ItFromBitBridge.lean:248 &#8599;</text>
+
+  <!-- footer -->
+  <text x="24" y="796" font-size="11" font-style="italic" fill="#8b98ab">2026-07-24 · audit close-out · build 0 errors / 8318 jobs</text>
+</svg>

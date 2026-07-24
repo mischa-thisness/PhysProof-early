@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-23T20:26:25.301173",
+  "generated": "2026-07-24T08:22:48.476505",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,17 +7,17 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 331,
+    "files_audited": 333,
     "files_with_findings": 8,
-    "files_clean": 323,
-    "integrity_avg": 95
+    "files_clean": 325,
+    "integrity_avg": 96
   },
   "findings": [
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2942,
+      "line": 2973,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -332,6 +332,15 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "id": "borel_pvm",
+      "label": "Borel-grade PVM (BorelPVM)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
       "id": "hille_yosida",
       "label": "Hille-Yosida Theorem",
@@ -379,6 +388,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "id": "spectral_general_case_audit",
+      "label": "Spectral general-case axiom certificate",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -2147,7 +2165,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-07-23"
+      "auditDate": "2026-07-24"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -2260,7 +2278,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-07-23"
+      "auditDate": "2026-07-24"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
