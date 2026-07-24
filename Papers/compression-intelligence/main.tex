@@ -14,11 +14,13 @@
 \newcommand{\KL}{D_{\mathrm{KL}}}
 
 \title{\textbf{Compression Is Intelligence, Compiled}\\[4pt]
-\large\itshape 3Blue1Brown's entropy lesson as kernel-checkable information
-theory --- and what ``compression is intelligence'' can and cannot mean}
-\author{Mischa \quad\textit{with co-authorship by} Claude Opus 4.8\\
+\large\itshape 3Blue1Brown's entropy and cross-entropy lessons as
+kernel-checkable information theory --- and what ``compression is
+intelligence'' can and cannot mean}
+\author{Mischa \quad\textit{with co-authorship by} Claude Opus 4.8 (V1)
+\textit{and} Claude Fable 5 (V2)\\
 \small PhysProof: Physics, Computation, and Information --- Formalised}
-\date{Version 1.1 \quad 2026-06-11}
+\date{Version 2.0 \quad 2026-07-23}
 
 \begin{document}
 \maketitle
@@ -39,10 +41,21 @@ Kraft-admissible code beats $H$). We then compile the video's eight claims into 
 five-valued register-sort: four proven in house, one a true identity with a
 modeling claim, one a stated correspondence (hedged by Grant himself), one
 empirically correlated, one a permanent gap (the Kolmogorov-optimal compressor is
-uncomputable). The only non-tautological content is three permanent \code{sorry}s,
+uncomputable). \textbf{Version 2.0} compiles the sequel, \emph{But what is
+cross-entropy?} (2026-07-16): five of its nine claims become new genuine
+theorems --- cross-entropy as the exact mismatched-code cost
+($H_b(p,q)\le L<H_b(p,q)+1$, the robot walk verified at exactly $21/8$ bits);
+the Gibbs \emph{equality} case $\KL(p\Vert q)=0\iff p=q$, closing V1.1's
+disclosed hedge; asymmetry witnessed in exact kernel arithmetic ($3\ne4$,
+$243\ne256$); the forced-log characterization (a loss minimized only at the
+truth must be $-a\log q+d$, proved in both directions); and KL as the wasted
+bits. Series total over seventeen claims: 9 proven, 3 identity-plus-model,
+2 stated correspondence, 2 empirical, 1 permanent gap
+(\code{series\_claims\_audit}, by \code{decide}). The only non-tautological
+content remains three permanent \code{sorry}s --- Part 2 added \emph{none} ---
 which is the paper's real claim: the mathematics behind ``compression is
-intelligence'' is the easy part, and the slogan's weight migrates entirely onto
-the three places the proof stops.
+intelligence'' keeps being the easy part, and the slogan's weight stays on the
+three places the proof stops.
 \end{abstract}
 
 \section{Introduction: a hole shaped like a video}
@@ -101,23 +114,79 @@ is measure-theoretic; the finite form here is built fresh on $\log x\le x-1$.
 \end{definition}
 \begin{theorem}[Gibbs and the decomposition]
 \code{klDivD\_nonneg}: $\KL\ge 0$. \code{crossEntropy\_eq\_H\_add\_kl}:
-$H(p,q)=H(p)+\KL(p\Vert q)$. \code{gibbs\_inequality}: $H(p)\le H(p,q)$, with equality when $q=p$
-(\code{crossEntropy\_self}); the converse direction is classical, not formalized
-in-house.
+$H(p,q)=H(p)+\KL(p\Vert q)$. \code{gibbs\_inequality}: $H(p)\le H(p,q)$, with
+equality when $q=p$ (\code{crossEntropy\_self}). V1.1 disclosed the converse as
+classical, unformalized; \S4's \code{klDivD\_eq\_zero\_iff} (V2.0) retires that
+hedge.
 \end{theorem}
 A model minimising next-token cross-entropy is minimising $\KL(p\Vert q)$ with an
 irreducible floor at $H(p)$. The identity is a theorem; ``and that is how you build
 a mind'' is a modeling claim, classified \code{trueIdentityModelingClaim}, not
 proved.
 
+\section{Part 2, compiled: what the wrong code costs}
+The sequel defines cross-entropy operationally: keep the code optimized for
+$q$, feed it $p$-data, ask how inefficient exactly. Session 735 makes the
+reading exact (all genuine, \code{assert\_pure\_kernel}-guarded).
+\begin{theorem}[Mismatched-code bracket]
+\code{crossEntropy\_coding\_theorem}: for full-support $q$, the $q$-Shannon
+code is Kraft-admissible and $H_b(p,q)\le L(p,\ell_q)<H_b(p,q)+1$.
+Specializing $q:=p$ recovers the source-coding theorem. The robot walk is
+exact: \code{robot\_crossEntropyB} $=21/8$ (the video's ``2.625 bits''),
+floor \code{robot\_Hb} $=7/4$, wasted bits \code{robot\_wasted\_bits} $=7/8$.
+\end{theorem}
+\begin{theorem}[Gibbs equality case; the key property]
+\code{klDivD\_eq\_zero\_iff}: $\KL(p\Vert q)=0\iff p=q$ (via the strict bound
+$\log x<x-1$ for $x\ne 1$). Corollaries \code{gibbs\_strict},
+\code{crossEntropy\_eq\_H\_iff}, and \code{crossEntropy\_isLeast}: over
+full-support models, $H(p)$ is the least achievable cross-entropy, attained
+uniquely at $q=p$ --- the video's ``one key point,'' two-sided.
+\end{theorem}
+\begin{theorem}[Order matters, decidably]
+\code{crossEntropy\_asymm\_witness} and \code{klDivD\_asymm\_witness}: with
+the dyadic pair $(\tfrac14,\tfrac34)$ vs.\ uniform, cross-entropy asymmetry
+reduces to $3\ne4$ and KL asymmetry to $243\ne256$ (i.e.\ $3^5\ne2^8$) ---
+exact kernel arithmetic in place of the video's $\log 0.9$.
+\end{theorem}
+
+\section{Only logarithms: the forced loss function}
+The sequel's centerpiece, kernel-checked in the new module
+\code{LossUniqueness.lean}. \code{ChordMinAtTruth} $F$: for interior masses
+$x,y$ with $x+y<1$, $\varepsilon\mapsto xF(x+\varepsilon)+yF(y-\varepsilon)$
+has a local minimum at $0$ --- the stationarity of the video's
+Lagrange-multiplier scene.
+\begin{theorem}[Your hand is forced, both directions]
+\code{loss\_forced\_to\_log}: a differentiable chord-minimal $F$ satisfies
+$xF'(x)=yF'(y)$ for all interior $x,y$, hence $F(x)=c\log x+d$ on $(0,1)$.
+\code{loss\_forced\_to\_neg\_log}: strict decrease pins $c<0$.
+\code{negLog\_chordMinAtTruth}: the converse, via $\log t\le t-1$. On the
+differentiable class, chord-minimality at truth holds \emph{iff} the loss is
+an affine image of the logarithm.
+\end{theorem}
+Companions: \code{crossEntropy\_dirac} ($H(\delta_a,q)=-\log q_a$ --- the
+one-hot collapse behind ``cross-entropy loss''),
+\code{expected\_loss\_eq\_crossEntropy} (under the forced form, per-context
+expected loss $=a\,H(p,q)+d$), and the distillation ponder answered:
+\code{crossEntropy\_isMinOn\_iff\_klDivD} --- CE-to-teacher and
+KL-from-teacher have the same minimizers, differing by the teacher's entropy.
+
 \section{``Compression is intelligence'': a taxonomy, not a theorem}
 Grant hedges the slogan himself (``the safer claim would be that the mathematical
 theory of compression is bizarrely relevant to artificial intelligence''). We make
-the hedge mechanical: \code{CompressionIntelligence.lean} sorts eight claims into
-five dispositions. The classifier is a \emph{tautology of construction}; the
-content is the citations, four of which are real theorems restated as examples.
-Distribution: \textbf{4 proven $\cdot$ 1 identity-plus-model $\cdot$ 1 stated
-correspondence $\cdot$ 1 empirical $\cdot$ 1 permanent gap}. The deepest honest
+the hedge mechanical: \code{CompressionIntelligence.lean} sorts eight Part-1
+claims (\code{EntropyClaim}) and, since V2.0, nine Part-2 claims
+(\code{CrossEntropyClaim}) into the same five dispositions. The classifiers are
+\emph{tautologies of construction}; the content is the citations, nine of which
+are real theorems restated as examples.
+Part-1 distribution: \textbf{4 proven $\cdot$ 1 identity-plus-model $\cdot$
+1 stated correspondence $\cdot$ 1 empirical $\cdot$ 1 permanent gap}.
+Part-2 distribution (\code{part2\_claims\_audit}): \textbf{5 proven $\cdot$
+2 identity-plus-model $\cdot$ 1 stated correspondence $\cdot$ 1 empirical
+$\cdot$ 0 permanent gaps} --- the sequel's one slogan-level claim (``training
+LLMs \emph{is} compression'') is deferred by the video itself to Part~3, and
+its philosophical weight is already carried by the three V1.0 admissions.
+Series (\code{series\_claims\_audit}, 17 claims): \textbf{9 $\cdot$ 3 $\cdot$
+2 $\cdot$ 2 $\cdot$ 1}. The deepest honest
 statement underneath the slogan is Solomonoff dominance (proven in house at its
 declared witness level: \code{ComputableMeasure} \emph{defines} computability by
 the \code{dominated\_by\_prior} field, and \code{solomonoff\_dominance} extracts
@@ -148,21 +217,32 @@ goal-bearing, liability-bearing agent (cf.\ AWARENESS Prop.~4.6).
 \textbf{Do not discharge.}
 \end{proposition}
 
-\section{Modern footing: scaling and the entropy floor}
-Shannon estimated English at $\approx 1$ bit/char by interviewing human predictors
+\section{Modern footing: zipping, scaling, the entropy floor}
+The sequel opens with Benedetto, Caglioti and Loreto \cite{bcl2002}: a
+gzip co-compression distance recovers the tree of language lineage --- an
+empirical estimate of cross-entropy that works despite gzip's distance from
+the Shannon limit, the empirical face of \S4's bracket. Shannon estimated
+English at $\approx 1$ bit/char by interviewing human predictors
 \cite{shannon1951}. The modern move designs the predictor: LLMs are general-purpose
 compressors \cite{deletang2023}; benchmark intelligence tracks bits-per-character
 nearly linearly \cite{huang2024}; scaling laws \cite{kaplan2020,hoffmann2022}
 describe cross-entropy falling toward the irreducible floor $H(p)$ that \S3 proves
-it cannot cross. The lineage --- Solomonoff, Hutter's AIXI, the Hutter Prize,
-Mahoney's compression test --- is real, and is correlation, not the asserted
-identity.
+it cannot cross and \S4 proves only the truth attains; distillation is standard
+since \cite{hinton2015}, and \S5's same-minimizers theorem is the formal footnote
+its KL-based loss always carried informally. The lineage --- Solomonoff,
+Kullback--Leibler \cite{kl1951}, Good's log score \cite{good1952}, Hutter's AIXI,
+the Hutter Prize, Mahoney's compression test --- is real, and is correlation, not
+the asserted identity.
 
 \section{Conclusion}
-Compiling the video filled the library's missing classical Shannon layer. The
-register-sort is the result: four theorems, one identity-plus-model, one hedged
-correspondence, one empirical correlation, one permanent gap. The mathematics is
-the easy part; the slogan's weight lands, cleanly, on three \code{sorry}s.
+Compiling Part 1 filled the library's missing classical Shannon layer; compiling
+Part 2 closed both of V1.1's disclosed hedges and captured the sequel's
+centerpiece whole --- the forced-log characterization, with converse. The series
+register-sort is the result: nine theorems, three identities-plus-model, two
+hedged or deferred correspondences, two empirical correlations, one permanent
+gap. The mathematics keeps being the easy part; the slogan's weight stays,
+cleanly, on the same three \code{sorry}s. Part 3 is announced; the ledger has a
+fence waiting for its claims.
 
 \paragraph{Revision history.} \textbf{V1.0} (2026-06-08): first release.
 \textbf{V1.1} (2026-06-11): honesty disclosures from the all-papers audit of
@@ -174,6 +254,15 @@ Gibbs equality hedged to the formalized attainment direction
 \code{ComputableMeasure}); Kraft budget described as a fresh finite-alphabet
 restatement (no code shared); the claim-8 Validation Measurement marked not
 yet built; Shannon's printed-English estimate dated 1951.
+\textbf{V2.0} (2026-07-23, session 735): compiles the sequel. New genuine
+theorems: \code{klDivD\_eq\_zero\_iff} + corollaries (retiring V1.1 hedge ii),
+\code{crossEntropy\_coding\_theorem} + the exact robot walk,
+asymmetry witnesses, \code{crossEntropy\_dirac},
+\code{crossEntropy\_isMinOn\_iff\_klDivD}, and the two-direction forced-log
+characterization in the new \code{LossUniqueness.lean}. New ledger
+\code{CrossEntropyClaim} (9) with \code{part2\_claims\_audit} and
+\code{series\_claims\_audit} by \code{decide}. Three permanent sorrys
+untouched; Part 2 added none.
 
 \begin{thebibliography}{9}
 \bibitem{shannon1948} C.~E. Shannon (1948). A mathematical theory of communication.
@@ -192,7 +281,18 @@ language models. arXiv:2203.15556.
 Springer.
 \bibitem{livitanyi} M.~Li, P.~Vit\'anyi (2008). \emph{An Introduction to Kolmogorov
 Complexity}. Springer.
-\bibitem{3b1b} 3Blue1Brown (2026). \emph{Reinventing Entropy}.
+\bibitem{3b1b} 3Blue1Brown (2026a). \emph{Reinventing Entropy}.
 \url{https://www.youtube.com/watch?v=l6DKRf-fAAM}.
+\bibitem{3b1b2} 3Blue1Brown (2026b). \emph{But what is cross-entropy?
+Compression is Intelligence Part 2}.
+\url{https://www.youtube.com/watch?v=GlYgs6v2YfU}.
+\bibitem{bcl2002} D.~Benedetto, E.~Caglioti, V.~Loreto (2002). Language trees
+and zipping. \emph{Phys. Rev. Lett.} 88, 048702.
+\bibitem{kl1951} S.~Kullback, R.~A. Leibler (1951). On information and
+sufficiency. \emph{Ann. Math. Statist.} 22(1), 79--86.
+\bibitem{good1952} I.~J. Good (1952). Rational decisions. \emph{J. R. Statist.
+Soc. B} 14(1), 107--114.
+\bibitem{hinton2015} G.~Hinton, O.~Vinyals, J.~Dean (2015). Distilling the
+knowledge in a neural network. arXiv:1503.02531.
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Among all decreasing loss curves, the chord-stationarity test eliminates everything except negative-log curves">
+  <style>
+    .lbl3{font-family:'Inter',sans-serif;font-size:12px;fill:#3A3A3A}
+    .lblsm3{font-family:'Inter',sans-serif;font-size:10.5px;fill:#6A6A6A}
+    .mono3{font-family:'JetBrains Mono',monospace;font-size:11px;fill:#1A1A1A}
+  </style>
+  <!-- axes -->
+  <line x1="60" y1="210" x2="420" y2="210" stroke="#3A3A3A" stroke-width="1.4"/>
+  <line x1="60" y1="210" x2="60" y2="26" stroke="#3A3A3A" stroke-width="1.4"/>
+  <text x="392" y="228" class="lblsm3">q (prob. of truth)</text>
+  <text x="34" y="38" class="lblsm3">loss</text>
+  <!-- candidate losses, rejected -->
+  <path d="M 70 60 L 400 190" fill="none" stroke="#6A6A6A" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M 70 40 C 180 190, 300 200, 400 202" fill="none" stroke="#6A6A6A" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="252" y="118" class="lblsm3" fill="#6A6A6A">1 − q, (1−q)², …  ✗</text>
+  <!-- the log survivor -->
+  <path d="M 74 30 C 90 120, 150 172, 400 198" fill="none" stroke="#1F6E43" stroke-width="2.2"/>
+  <text x="120" y="60" class="mono3" fill="#1F6E43">−a·log q + d   ✓</text>
+  <!-- the test, right panel -->
+  <rect x="452" y="34" width="234" height="176" rx="4" fill="#f7f2e4" stroke="#8B6914" stroke-width="1"/>
+  <text x="466" y="58" class="lbl3" fill="#8B6914" style="font-weight:600">THE CHORD TEST</text>
+  <text x="466" y="82" class="lblsm3">shift ε of mass between any two</text>
+  <text x="466" y="96" class="lblsm3">symbols: truth must stay optimal</text>
+  <text x="466" y="122" class="mono3">x·F′(x) = y·F′(y)  ∀ x, y</text>
+  <text x="466" y="146" class="mono3">⟹  x·F′(x) ≡ c</text>
+  <text x="466" y="170" class="mono3">⟹  F = c·log + d</text>
+  <text x="466" y="196" class="lblsm3">and strict decrease forces c &lt; 0</text>
+</svg>
