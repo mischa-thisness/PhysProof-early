@@ -7,8 +7,8 @@ blocks:
 blockedBy: shannon_entropy, cross_entropy_kl
 domain: information_theory
 witness_level: intended
-desc: Shannon's noiseless source-coding theorem in bits — H ≤ L < H+1. The achievability half is genuine and constructive: the Shannon code ℓᵢ = ⌈-log₂ pᵢ⌉ is Kraft-admissible and brackets the entropy. The general converse (no admissible code beats H) is proved from the in-house discrete Gibbs inequality.
-relevance: The keystone the 3Blue1Brown video builds to. "Entropy is the minimum bits per symbol; no code beats it and you can get arbitrarily close." Reuses the project's new Gibbs inequality; the Kraft budget (kraftAdmissible) is the finite-alphabet form of the existing KraftInequalityHolds, defined and proved fresh here. Anchors §2 of the Compression-Is-Intelligence paper.
+desc: Shannon's noiseless source-coding theorem in bits — H ≤ L < H+1 — PLUS (s735, Part 2) the mismatched-code bracket H_b(p,q) ≤ L(p, code_q) < H_b(p,q)+1 that makes cross-entropy's operational definition a theorem, the wasted-bits identity D_KL/log 2 = H_b(p,q) − H_b(p), and the video's robot walk verified exactly (21/8 bits cross-entropy, 7/4 floor, 7/8 wasted). Achievability is constructive (Shannon code ℓᵢ = ⌈-log₂ pᵢ⌉, Kraft-admissible); the converse comes from the in-house discrete Gibbs inequality.
+relevance: The keystone the 3Blue1Brown lessons build to. Part 1 — "entropy is the minimum bits per symbol; no code beats it." Part 2 — "cross-entropy is what the wrong code costs", now exact: coding p-data with the q-code lands within one bit of H_b(p,q), the per-symbol form of running a predictor as a compressor. Anchors §2 and §6 of the Compression-Is-Intelligence paper.
 diffRationale: Hard. The Shannon-code Kraft-admissibility needs rpow/ceil manipulation ((1/2)^⌈-log₂ p⌉ ≤ p); the converse builds a sub-distribution from the code lengths and invokes klDivD_nonneg. Zero axioms, zero sorry.
 ref: Shannon, Bell Syst. Tech. J. 27 (1948), §1.9 (noiseless coding theorem); 3Blue1Brown, "Reinventing Entropy" (2026)
 url: https://en.wikipedia.org/wiki/Shannon%27s_source_coding_theorem
@@ -16,7 +16,8 @@ links:
   - Shannon's source coding theorem (Wikipedia) | https://en.wikipedia.org/wiki/Shannon%27s_source_coding_theorem | wiki
   - Shannon–Fano coding (Wikipedia) | https://en.wikipedia.org/wiki/Shannon%E2%80%93Fano_coding | wiki
   - Compression Is Intelligence, Compiled (paper) | https://physproof.thisness.us/compression-intelligence | paper
-  - 3Blue1Brown, Reinventing Entropy (video) | https://www.youtube.com/watch?v=l6DKRf-fAAM | video
+  - 3Blue1Brown, Reinventing Entropy (video, Part 1) | https://www.youtube.com/watch?v=l6DKRf-fAAM | video
+  - 3Blue1Brown, But what is cross-entropy? (video, Part 2) | https://www.youtube.com/watch?v=GlYgs6v2YfU | video
   - Shannon 1948: A Mathematical Theory of Communication | https://doi.org/10.1002/j.1538-7305.1948.tb01338.x | paper
 integrity: 100
 findings: 0
@@ -99,6 +100,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.Order.Floor.Defs
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
+
+set_option linter.style.longLine false
 
 namespace PhysProof.InformationTheory
 
@@ -242,6 +245,188 @@ theorem entropy_le_expected_length (p : FinDist α) (ℓ : α → ℕ)
   rw [div_le_iff₀ hlog2, hkey]
   linarith [hkl, hlogZle]
 
+/-! ## Part 2 additions (session 735): the mismatched-code bracket
+
+3Blue1Brown's *But what is cross-entropy?* (Part 2, 2026-07-16) DEFINES
+cross-entropy operationally (05:41–08:08): keep the code optimized for the
+old distribution `q`, feed it data from the new distribution `p`, and ask
+"how inefficient exactly?" This section proves that reading is exact for
+the Shannon code: the expected length of `q`'s code on `p`-data is bracketed
+by the bits cross-entropy, `H_b(p,q) ≤ L < H_b(p,q) + 1`, and the code is a
+genuine Kraft-admissible prefix budget. It is also the per-symbol form of
+the video's "turn a predictor into a compressor" (29:10–29:51): a model `q`,
+used as a code, pays the cross-entropy — so minimizing cross-entropy IS
+minimizing the compressed size, symbol by symbol. (The video's stronger
+sequence-level construction, arithmetic coding over whole messages, is
+Part 3 material — an in-house build-queue target, not claimed here.) -/
+
+/-- **Cross-entropy in bits**: `H_b(p,q) = H(p,q) / log 2`. -/
+noncomputable def crossEntropyB (p q : FinDist α) : ℝ :=
+  crossEntropy p q / Real.log 2
+
+/-- Bits cross-entropy as the `p`-weighted sum of the `q`-code ideal
+    lengths `-log₂ qᵢ` — the video's weighted-sum diagram, with widths `pᵢ`
+    and heights `-log₂ qᵢ` (07:47–08:08). -/
+theorem crossEntropyB_eq_sum (p q : FinDist α) :
+    crossEntropyB p q = ∑ i, p.prob i * (- Real.logb 2 (q.prob i)) := by
+  unfold crossEntropyB crossEntropy
+  rw [neg_div, Finset.sum_div, ← Finset.sum_neg_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Real.logb]
+  ring
+
+/-- **Lower bracket, mismatched**: the `q`-optimized Shannon code on
+    `p`-data never beats the cross-entropy, `H_b(p,q) ≤ L(p, code_q)` —
+    `⌈x⌉ ≥ x` weighted by the nonnegative masses. -/
+theorem mismatched_length_ge (p q : FinDist α) :
+    crossEntropyB p q ≤ L p (shannonCode q) := by
+  rw [crossEntropyB_eq_sum]
+  unfold L
+  refine Finset.sum_le_sum fun i _ => ?_
+  refine mul_le_mul_of_nonneg_left ?_ (p.nonneg i)
+  simp only [shannonCode]
+  exact Nat.le_ceil _
+
+/-- **Upper bracket, mismatched**: the `q`-optimized Shannon code on
+    `p`-data wastes less than one bit over the cross-entropy,
+    `L(p, code_q) < H_b(p,q) + 1` — `⌈x⌉ < x + 1` per symbol, made strict
+    at a positive-mass symbol (`FinDist.exists_pos`). -/
+theorem mismatched_length_lt (p q : FinDist α) (hq : ∀ i, 0 < q.prob i) :
+    L p (shannonCode q) < crossEntropyB p q + 1 := by
+  rw [crossEntropyB_eq_sum]
+  have hcombine : (∑ i, p.prob i * (- Real.logb 2 (q.prob i))) + 1
+      = ∑ i, p.prob i * ((- Real.logb 2 (q.prob i)) + 1) := by
+    have h : ∑ i, p.prob i * ((- Real.logb 2 (q.prob i)) + 1)
+        = (∑ i, p.prob i * (- Real.logb 2 (q.prob i))) + ∑ i, p.prob i := by
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl (fun i _ => by ring)
+    rw [h, p.sum_one]
+  rw [hcombine]
+  unfold L
+  have hnn : ∀ i, (0 : ℝ) ≤ - Real.logb 2 (q.prob i) := fun i => by
+    have := Real.logb_nonpos (by norm_num : (1 : ℝ) < 2)
+      (le_of_lt (hq i)) (q.prob_le_one i)
+    linarith
+  obtain ⟨j, hj⟩ := p.exists_pos
+  refine Finset.sum_lt_sum (fun i _ => ?_) ⟨j, Finset.mem_univ j, ?_⟩
+  · refine mul_le_mul_of_nonneg_left ?_ (p.nonneg i)
+    simp only [shannonCode]
+    exact le_of_lt (Nat.ceil_lt_add_one (hnn i))
+  · refine mul_lt_mul_of_pos_left ?_ hj
+    simp only [shannonCode]
+    exact Nat.ceil_lt_add_one (hnn j)
+
+/-- **The mismatched-code theorem — cross-entropy's operational meaning.**
+    For any full-support model `q`, there is a genuine Kraft-admissible
+    prefix code (the `q`-Shannon code) whose expected length on `p`-data is
+    within one bit of the cross-entropy:
+
+    `H_b(p,q) ≤ L < H_b(p,q) + 1`.
+
+    Specializing `q := p` recovers `source_coding_theorem` (since
+    `H_b(p,p) = H_b(p)`). This makes the video's DEFINITION of
+    cross-entropy ("how well does a code optimized for one setting perform
+    in a different setting?", 06:23) a theorem rather than a gloss, and is
+    the per-symbol form of "a predictor can be run as a compressor". -/
+theorem crossEntropy_coding_theorem (p q : FinDist α)
+    (hq : ∀ i, 0 < q.prob i) :
+    ∃ ℓ : α → ℕ, kraftAdmissible ℓ ∧
+      crossEntropyB p q ≤ L p ℓ ∧ L p ℓ < crossEntropyB p q + 1 :=
+  ⟨shannonCode q, shannonCode_kraft_admissible q hq,
+    mismatched_length_ge p q, mismatched_length_lt p q hq⟩
+
+/-- **KL divergence in bits is the wasted bits per symbol** (video
+    31:57–32:17: "how many bits per symbol are you wasting by using a
+    poorly optimized code"): `D_KL(p‖q)/log 2 = H_b(p,q) − H_b(p)`. -/
+theorem klDivD_div_log_two (p q : FinDist α) (hq : ∀ i, 0 < q.prob i) :
+    klDivD p q / Real.log 2 = crossEntropyB p q - Hb p := by
+  unfold crossEntropyB Hb
+  rw [klDivD_eq_crossEntropy_sub_H p q hq, sub_div]
+
+/-! ### The robot walk, exactly (video 05:20–06:23 and 32:17)
+
+The Part-2 setup: the mission changes so that (up, down, left, right) are
+now sampled with probabilities `(1/8, 1/8, 1/4, 1/2)`, but the encoder
+stays hard-coded for the old `(1/2, 1/4, 1/8, 1/8)`. The video computes
+"an average of 2.625 bits per message"; the kernel here confirms
+`H_b(new, old) = 21/8` exactly, with entropy floor `H_b(new) = 7/4` and
+wasted bits `D_KL/log 2 = 7/8`. All dyadic, so the arithmetic is exact. -/
+
+/-- The NEW mission distribution `(up, down, left, right) = (1/8, 1/8, 1/4, 1/2)`. -/
+noncomputable def robotNew : FinDist (Fin 4) where
+  prob := ![1/8, 1/8, 1/4, 1/2]
+  nonneg := fun i => by fin_cases i <;> norm_num
+  sum_one := by
+    rw [Fin.sum_univ_four]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    norm_num
+
+/-- The OLD distribution `(1/2, 1/4, 1/8, 1/8)` the hard-coded encoder was
+    optimized for. -/
+noncomputable def robotOld : FinDist (Fin 4) where
+  prob := ![1/2, 1/4, 1/8, 1/8]
+  nonneg := fun i => by fin_cases i <;> norm_num
+  sum_one := by
+    rw [Fin.sum_univ_four]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    norm_num
+
+private lemma log_half : Real.log ((1 : ℝ) / 2) = -Real.log 2 := by
+  rw [one_div, Real.log_inv]
+
+private lemma log_quarter : Real.log ((1 : ℝ) / 4) = -(2 * Real.log 2) := by
+  rw [one_div, Real.log_inv, show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
+  push_cast; ring
+
+private lemma log_eighth : Real.log ((1 : ℝ) / 8) = -(3 * Real.log 2) := by
+  rw [one_div, Real.log_inv, show (8 : ℝ) = 2 ^ 3 by norm_num, Real.log_pow]
+  push_cast; ring
+
+/-- The robot cross-entropy in nats: `H(new, old) = (21/8)·log 2`. -/
+theorem robot_crossEntropy :
+    crossEntropy robotNew robotOld = (21 / 8) * Real.log 2 := by
+  unfold crossEntropy robotNew robotOld
+  rw [Fin.sum_univ_four]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+  rw [log_half, log_quarter, log_eighth]
+  ring
+
+/-- **"An average of 2.625 bits per message"** (video 06:01–06:23), exact:
+    `H_b(new, old) = 21/8`. -/
+theorem robot_crossEntropyB : crossEntropyB robotNew robotOld = 21 / 8 := by
+  unfold crossEntropyB
+  rw [robot_crossEntropy, mul_div_assoc,
+    div_self (Real.log_pos (by norm_num : (1 : ℝ) < 2)).ne', mul_one]
+
+/-- The robot entropy in nats: `H(new) = (7/4)·log 2`. -/
+theorem robot_H : H robotNew = (7 / 4) * Real.log 2 := by
+  unfold H robotNew
+  rw [Fin.sum_univ_four]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons, Real.negMulLog]
+  rw [log_half, log_quarter, log_eighth]
+  ring
+
+/-- The optimal floor for the new mission is `7/4` bits per symbol. -/
+theorem robot_Hb : Hb robotNew = 7 / 4 := by
+  unfold Hb
+  rw [robot_H, mul_div_assoc,
+    div_self (Real.log_pos (by norm_num : (1 : ℝ) < 2)).ne', mul_one]
+
+/-- **The robot's wasted bits are exactly `7/8` per symbol** (video 32:17:
+    "that difference gives you the KL divergence between the two
+    distributions ... telling you how wasteful you are"):
+    `2.625 - 1.75 = 0.875`. -/
+theorem robot_wasted_bits :
+    klDivD robotNew robotOld / Real.log 2 = 7 / 8 := by
+  have hq : ∀ i, 0 < robotOld.prob i := by
+    intro i; fin_cases i <;> norm_num [robotOld]
+  rw [klDivD_div_log_two robotNew robotOld hq, robot_crossEntropyB, robot_Hb]
+  norm_num
+
 /-! ### Inline tests (CLAUDE.md principle 6) -/
 
 example (p : FinDist α) (hp : ∀ i, 0 < p.prob i) :
@@ -249,8 +434,19 @@ example (p : FinDist α) (hp : ∀ i, 0 < p.prob i) :
   obtain ⟨ℓ, _, h1, h2⟩ := source_coding_theorem p hp
   exact ⟨ℓ, h1, h2⟩
 
+-- The mismatched bracket instantiates on the robot pair: the old code on the
+-- new mission is admissible and lands in [21/8, 21/8 + 1).
+example : ∃ ℓ : Fin 4 → ℕ, kraftAdmissible ℓ ∧
+    (21 / 8 : ℝ) ≤ L robotNew ℓ ∧ L robotNew ℓ < 21 / 8 + 1 := by
+  have hq : ∀ i, 0 < robotOld.prob i := by
+    intro i; fin_cases i <;> norm_num [robotOld]
+  simpa [robot_crossEntropyB] using
+    crossEntropy_coding_theorem robotNew robotOld hq
+
 #check @source_coding_theorem
 #check @shannonCode_kraft_admissible
+#check @crossEntropy_coding_theorem
+#check @robot_wasted_bits
 
 /-! ### Honesty guards — genuine, sorry-free, axiom-free. -/
 
@@ -260,8 +456,21 @@ assert_no_sorry shannon_length_lt
 assert_no_sorry source_coding_theorem
 assert_no_sorry entropy_le_expected_length
 
+-- Part 2 layer (session 735)
+assert_no_sorry crossEntropyB_eq_sum
+assert_no_sorry mismatched_length_ge
+assert_no_sorry mismatched_length_lt
+assert_no_sorry crossEntropy_coding_theorem
+assert_no_sorry klDivD_div_log_two
+assert_no_sorry robot_crossEntropyB
+assert_no_sorry robot_Hb
+assert_no_sorry robot_wasted_bits
+
 assert_pure_kernel shannonCode_kraft_admissible
 assert_pure_kernel source_coding_theorem
 assert_pure_kernel entropy_le_expected_length
+assert_pure_kernel crossEntropy_coding_theorem
+assert_pure_kernel robot_crossEntropyB
+assert_pure_kernel robot_wasted_bits
 
 end PhysProof.InformationTheory

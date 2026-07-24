@@ -1,30 +1,57 @@
 /- @dashboard
 id: compression_intelligence
-label: Compression Is Intelligence (entropy thesis audit)
+label: Compression Is Intelligence (series thesis audit)
 phase: 10
 difficulty: medium
 blocks:
-blockedBy: shannon_entropy, cross_entropy_kl, source_coding, kolmogorov_complexity, algorithmic_probability
+blockedBy: shannon_entropy, cross_entropy_kl, source_coding, loss_uniqueness, kolmogorov_complexity, algorithmic_probability
 witness_level: intended
 domain: information_theory
-desc: 3Blue1Brown's "Reinventing Entropy | Compression & Intelligence" compiled into a machine-checkable register-sort of eight claims into five dispositions. Four classical claims (entropy = expected surprisal, source-coding limit, Kraft–McMillan, cross-entropy ≥ entropy) are provenInHouse, citing the new InformationTheory/ theorems; the LLM-loss identity is a true-identity-with-modeling-claim; "compression is intelligence" is a statedCorrespondence (tautology of construction); scaling-to-the-entropy-floor is empiricallyCorrelated (Delétang 2023, Huang 2024); the optimal-compressor ideal is a permanentGap citing K_not_computable. Three permanent honest-gap sorrys (compression≠understanding, optimal-compressor-unrealizable, loss-minimization⇏agency).
-relevance: Threads "compression is intelligence" into the It-from-Bit / algorithmic-probability arc. UNLIKE the Chiang reply (mostly concessions), this companion is high-proven-content: four of the video's load-bearing claims become genuine in-house theorems. The philosophical slogan is honestly sorted as correspondence-plus-gaps; the most honest part of the module is its three permanent sorrys, not its green theorems.
-diffRationale: Inductive EntropyClaim (8) + ClaimDisposition (5) + classifier + 8 rfl-exhibits citing genuine theorems + omnibus distribution (by decide) + 3 permanent honest-gap sorrys. Zero axioms; three permanent sorrys by design.
-ref: Shannon, Bell Syst. Tech. J. 27 (1948); Kraft (1949); McMillan (1956); Solomonoff (1964); Hutter, Universal AI (2005); Delétang et al. (2023); Huang et al. (2024); 3Blue1Brown, "Reinventing Entropy" (2026)
+desc: 3Blue1Brown's "Compression is Intelligence" series compiled into a machine-checkable register-sort — Part 1 "Reinventing Entropy" (8 claims, s614) plus Part 2 "But what is cross-entropy?" (9 claims, s735) — 17 claims across five dispositions. Series distribution 9 provenInHouse / 3 trueIdentityModelingClaim / 2 statedCorrespondence / 2 empiricallyCorrelated / 1 permanentGap. Part-2 genuine anchors: the mismatched-code bracket, the Gibbs equality case, exact asymmetry witnesses (3≠4, 243≠256), the one-hot collapse, the forced-log characterization (both directions), the CE↔KL same-minimizer ponder, and the robot walk at exactly 21/8 bits. Three permanent honest-gap sorrys carry the philosophy, unchanged — Part 2 added NONE, and that is a finding.
+relevance: Threads "compression is intelligence" into the It-from-Bit / algorithmic-probability arc. Part 2 is MORE provable than Part 1 (5/9 vs 4/8 genuine): the sequel's center of mass is mathematics (why cross-entropy, why the log, what KL is), and the one slogan-level claim (training-is-compression) is honestly sorted as correspondence with its substance deferred — by the video itself — to Part 3 (arithmetic coding, a named in-house build target).
+diffRationale: Inductive EntropyClaim (8) + CrossEntropyClaim (9) + ClaimDisposition (5) + two classifiers + 17 rfl-exhibits citing genuine theorems + per-part and series omnibus distributions (by decide) + 3 permanent honest-gap sorrys. Zero axioms; three permanent sorrys by design.
+ref: Shannon, Bell Syst. Tech. J. 27 (1948); Kraft (1949); McMillan (1956); Kullback & Leibler (1951); Solomonoff (1964); Good (1952); Hutter, Universal AI (2005); Benedetto, Caglioti & Loreto, PRL 88, 048702 (2002); Hinton, Vinyals & Dean (2015); Delétang et al. (2023); Huang et al. (2024); 3Blue1Brown, "Reinventing Entropy" (2026); 3Blue1Brown, "But what is cross-entropy?" (2026)
 url: https://physproof.thisness.us/compression-intelligence
 links:
   - Compression Is Intelligence, Compiled (paper) | https://physproof.thisness.us/compression-intelligence | paper
-  - 3Blue1Brown, Reinventing Entropy (video) | https://www.youtube.com/watch?v=l6DKRf-fAAM | video
+  - 3Blue1Brown, Reinventing Entropy (video, Part 1) | https://www.youtube.com/watch?v=l6DKRf-fAAM | video
+  - 3Blue1Brown, But what is cross-entropy? (video, Part 2) | https://www.youtube.com/watch?v=GlYgs6v2YfU | video
+  - Benedetto, Caglioti & Loreto 2002: Language Trees and Zipping | https://doi.org/10.1103/PhysRevLett.88.048702 | paper
+  - Hinton, Vinyals & Dean 2015: Distilling the Knowledge in a Neural Network | https://arxiv.org/abs/1503.02531 | paper
   - Algorithmic Probability (Solomonoff prior) | https://physproof.thisness.us/ | node
 integrity: 100
 findings: 0
 contagion: 0
-auditDate: 2026-06-08
+auditDate: 2026-07-23
 -/
 
 /- NARRATIVE
-This module compiles 3Blue1Brown's "Reinventing Entropy | Compression &
-Intelligence" (Part 1) into a machine-checkable register-sort of the video's
+This module compiles 3Blue1Brown's "Compression is Intelligence" SERIES into a
+machine-checkable register-sort: Part 1, "Reinventing Entropy" (compiled s614,
+eight claims), and — since session 735 — Part 2, "But what is cross-entropy?"
+(published 2026-07-16, nine claims). Part 2's sort is the sequel's report card:
+5 of 9 claims are provenInHouse (vs 4 of 8 in Part 1) because the sequel's
+center of mass is mathematics — the mismatched-code reading of cross-entropy
+becomes the exact bracket crossEntropy_coding_theorem with the robot walk at
+21/8 bits; the "one key point" (minimum at q = p, minimum value H(p)) becomes
+the two-sided equality case klDivD_eq_zero_iff that V1.0 had recorded as
+"classical, not formalized"; asymmetry gets kernel-decided witnesses (3 ≠ 4,
+243 ≠ 256); the Lagrange-multiplier scene becomes the exact two-direction
+characterization loss_forced_to_log / negLog_chordMinAtTruth ("only
+logarithms"); and the distillation ponder is answered by the same-minimizer
+theorem. Two claims are trueIdentityModelingClaim (the identity halves proved:
+one-hot collapse, CE↔KL equivalence; the "this is what trains/teaches a model"
+halves are ML practice, not theorems). One is empiricallyCorrelated (the
+Benedetto–Caglioti–Loreto zipping phylogeny, PRL 2002). One is
+statedCorrespondence: "training LLMs is compression" — the video ITSELF defers
+its substance (arithmetic coding) and the head-on slogan assessment to Part 3,
+so the honest sort is correspondence-with-a-named-build-target, not proof.
+Part 2 adds NO new permanent sorrys — a finding in itself: the three V1.0
+permanent admissions (below) continue to carry the philosophical weight for
+the whole series. The original Part-1 material follows unchanged.
+
+Part 1: this module compiles 3Blue1Brown's "Reinventing Entropy | Compression &
+Intelligence" into a machine-checkable register-sort of the video's
 claims. It defines inductive EntropyClaim (eight claims, in lesson order) and
 ClaimDisposition (five registers) and a total classifyEntropyClaim. Four claims —
 entropy is expected surprisal, entropy is the compression limit (source-coding
@@ -70,9 +97,9 @@ declarations are assert_no_sorry + assert_pure_kernel guarded.
 -/
 
 /- PLAIN
-Imagine sorting a famous YouTuber's eight bold statements into five labeled trays — "we proved this," "the math is real but the story around it isn't," "this is just a name we gave it," "the data agrees but it's not proven," and "honestly, still an open question." This file does exactly that for the claim that **compression is intelligence**: four hard math facts about squeezing information down to its smallest size land in the green proved tray, while three statements (that good compression means real understanding, that a perfect compressor is buildable, and that minimizing error makes something an agent) are deliberately parked in the red open-question tray rather than faking an answer.
+Imagine sorting a famous YouTuber's bold statements into five labeled trays — "we proved this," "the math is real but the story around it isn't," "this is just a name we gave it," "the data agrees but it's not proven," and "honestly, still an open question." This file does exactly that for the two-part claim that **compression is intelligence** — seventeen statements across both videos. From Part 1, four hard math facts about squeezing information land in the green proved tray. From Part 2 (sorted here in session 735), five more join them: what a wrong codebook really costs, that only a perfect match avoids waste, that the waste is direction-dependent, that the checker's grading curve HAS to be the logarithm, and that the "wasted bits" difference is exactly the famous KL divergence. Three statements (that good compression means real understanding, that a perfect compressor is buildable, and that minimizing error makes something an agent) stay deliberately parked in the red open-question tray — the sequel gave no reason to move them, and none were added.
 confidence: 84
-breaks: the colored trays look like neutral filing, but they hide that the green tray holds genuine theorems while the red tray's gaps are deliberate permanent admissions (not pending work) and the slogan-tray is true only because the sorter was defined that way.
+breaks: the colored trays look like neutral filing, but they hide that the green tray holds genuine theorems while the red tray's gaps are deliberate permanent admissions (not pending work) and the slogan-trays (both parts) are true only because the sorter was defined that way.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="40" cy="12" r="4.5" stroke="var(--text2)"/>
   <polygon points="38,9.5 38,14.5 43,12" fill="var(--text2)" stroke="var(--text2)"/>
@@ -94,6 +121,7 @@ breaks: the colored trays look like neutral filing, but they hide that the green
 import PhysProof.Foundations.InformationTheory.ShannonEntropy
 import PhysProof.Foundations.InformationTheory.CrossEntropyKL
 import PhysProof.Foundations.InformationTheory.SourceCoding
+import PhysProof.Foundations.InformationTheory.LossUniqueness
 import PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity
 import PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability
 import Mathlib.Util.AssertNoSorry
@@ -104,9 +132,14 @@ set_option linter.style.longLine false
 /-!
 # PhysProof.Foundations.Metatheory.CompressionIntelligence
 
-3Blue1Brown's *Reinventing Entropy | Compression & Intelligence* (Part 1)
-compiled into a machine-checkable register-sort. The companion prose paper is
-*Compression Is Intelligence, Compiled* (`Papers/compression-intelligence/`).
+3Blue1Brown's *Compression is Intelligence* series compiled into a
+machine-checkable register-sort: Part 1, *Reinventing Entropy* (s614), and
+Part 2, *But what is cross-entropy?* (s735). The companion prose paper is
+*Compression Is Intelligence, Compiled* (`Papers/compression-intelligence/`,
+V2.0). Series distribution across 17 claims: **9 provenInHouse ·
+3 trueIdentityModelingClaim · 2 statedCorrespondence ·
+2 empiricallyCorrelated · 1 permanentGap** (`series_claims_audit`), with
+exactly three permanent honest-gap sorrys — none added by Part 2.
 
 ## The eight claims and their dispositions
 
@@ -481,10 +514,362 @@ def compressionPermanentGaps : List String :=
   , "optimal_compressor_unrealizable"    -- K classically uncomputable ⇒ ideal unreachable
   , "loss_minimization_is_not_agency" ]  -- minimizing loss ⇏ agency
 
+/-! ## Part 2 (session 735): *But what is cross-entropy?*
+
+3Blue1Brown published the series sequel on 2026-07-16 (video `GlYgs6v2YfU`,
+33:51): cross-entropy from mismatched codes, the LLM pre-training loss, the
+Lagrange-multiplier argument that only logarithms make truth-matching
+optimal, distillation, and KL divergence. Session 735 ingested the full
+transcript (`Papers/compression-intelligence/transcript-part2.md`), landed
+the new mathematics in `InformationTheory/` (the Gibbs equality case, the
+mismatched-code bracket, the forced-log characterization — see
+`CrossEntropyKL.lean`, `SourceCoding.lean`, `LossUniqueness.lean`), and
+extends the register-sort here with the sequel's nine claims.
+
+## The nine Part-2 claims and their dispositions
+
+| Claim                              | Disposition                | Anchor |
+|------------------------------------|----------------------------|--------|
+| `zippingRecoversLanguageTrees`     | `empiricallyCorrelated`    | Benedetto–Caglioti–Loreto, PRL 88, 048702 (2002) |
+| `crossEntropyIsMismatchedCodeCost` | `provenInHouse`            | `crossEntropy_coding_theorem`; `robot_crossEntropyB` (= 21/8 exactly) |
+| `crossEntropyMinimizedAtTruth`     | `provenInHouse`            | `klDivD_eq_zero_iff`, `crossEntropy_isLeast`, `gibbs_strict` |
+| `crossEntropyIsAsymmetric`         | `provenInHouse`            | `crossEntropy_asymm_witness` (3 ≠ 4), `klDivD_asymm_witness` (243 ≠ 256) |
+| `pretrainingLossIsAvgSurprisal`    | `trueIdentityModelingClaim`| `crossEntropy_dirac` (identity); "is what pre-training does" is a model |
+| `onlyLogMakesTruthOptimal`         | `provenInHouse`            | `loss_forced_to_log`, `loss_forced_to_neg_log`, `negLog_chordMinAtTruth` |
+| `distillationSoftensTheTarget`     | `trueIdentityModelingClaim`| `crossEntropy_isMinOn_iff_klDivD` (the ponder); "richer signal" is a model |
+| `klIsWastedBits`                   | `provenInHouse`            | `klDivD_eq_crossEntropy_sub_H`, `klDivD_div_log_two`, `robot_wasted_bits` |
+| `trainingLLMsIsCompression`        | `statedCorrespondence`     | video defers to Part 3; shadow: `crossEntropy_coding_theorem`, `solomonoff_dominance` |
+
+Distribution: **5 provenInHouse · 2 trueIdentityModelingClaim ·
+1 statedCorrespondence · 1 empiricallyCorrelated · 0 permanentGap.**
+
+**Part 2 adds NO new permanent sorrys — and that is a finding.** The
+sequel's claims are more mathematical than Part 1's: five of nine become
+genuine kernel-checked theorems (vs four of eight in Part 1), and the one
+slogan-level claim (`trainingLLMsIsCompression`) is the training-specific
+face of Part 1's `compressionIsIntelligence`, whose philosophical weight is
+already carried by the three permanent sorrys above. Duplicating those
+admissions would dilute them; the V1.0 gaps continue to carry the load for
+the whole series. The video itself postpones "assess 'compression is
+intelligence' head-on" to Part 3 (29:51) — when Part 3 lands, THIS is the
+seam where its claims (arithmetic coding, the sequence-level
+predictor→compressor equivalence) get sorted. -/
+
+/-- The nine claims of Part 2, in lesson order. Constructor docstrings carry
+    the claim content; the exhibits carry the citations. -/
+inductive CrossEntropyClaim
+  /-- Gzip co-compression distance recovers the tree of language lineage
+      (video 00:00–02:09; Benedetto–Caglioti–Loreto 2002). The video's own
+      caveats: not literally two distributions, and gzip is far from the
+      Shannon limit (13:52–14:34). -/
+  | zippingRecoversLanguageTrees
+  /-- Cross-entropy IS the expected bits-per-symbol of coding `p`-data with
+      a code optimized for `q` — "if you've optimized a compression scheme
+      around one context, how does it perform in another?" (05:41–08:08),
+      with the robot walk costing exactly 2.625 bits (06:01). -/
+  | crossEntropyIsMismatchedCodeCost
+  /-- "The one key point about cross-entropy that I want you to remember":
+      fixing `p`, `H(p,q)` attains its smallest value exactly at `q = p`,
+      and that smallest value is `H(p)` (12:02–12:46). -/
+  | crossEntropyMinimizedAtTruth
+  /-- Order matters: swapping the roles of `p` and `q` changes the value
+      (10:17); KL divergence likewise "is not exactly a difference … it's
+      asymmetric" (32:37). -/
+  | crossEntropyIsAsymmetric
+  /-- The pre-training loss is the average information per token from the
+      model's perspective — against a one-hot target "all of the zeros
+      cancel most of the things out, and all you're left with is the
+      negative log of the probability the model gives to the true next
+      token" (17:22–21:17). -/
+  | pretrainingLossIsAvgSurprisal
+  /-- "If you want a loss function with the property that it's minimized
+      only when the model matches the statistics of the data, your hand is
+      forced. You actually have to use the negative log" — the
+      Lagrange-multiplier scene (20:38–26:13, esp. 25:36–25:58). -/
+  | onlyLogMakesTruthOptimal
+  /-- Distillation trains a small model against the teacher's FULL
+      distribution — cross-entropy of the student relative to the teacher —
+      a much richer per-example signal than a one-hot target (26:13–28:06);
+      ponder #3 asks what changes with KL instead (33:19). -/
+  | distillationSoftensTheTarget
+  /-- KL divergence is the difference between cross-entropy and entropy —
+      "how many bits per symbol are you wasting by using a poorly optimized
+      code" (31:35–32:37), 7/8 of a bit in the robot case (32:17). -/
+  | klIsWastedBits
+  /-- The reframe thesis: training LLMs is "not about next token prediction,
+      but … about compression" — cross-entropy loss is "equivalent to
+      training the model to be the best possible text compressor"
+      (02:51, 29:30–29:51). The video explicitly defers the construction
+      (arithmetic coding) and the head-on assessment to Part 3. -/
+  | trainingLLMsIsCompression
+  deriving DecidableEq, Inhabited, Repr, BEq
+
+/-- The Part-2 audit classifier. TAUTOLOGY OF CONSTRUCTION, as with
+    `classifyEntropyClaim`: the weight is in the exhibits and the genuine
+    theorems they cite. -/
+def classifyCrossEntropyClaim : CrossEntropyClaim → ClaimDisposition
+  | .zippingRecoversLanguageTrees     => .empiricallyCorrelated
+  | .crossEntropyIsMismatchedCodeCost => .provenInHouse
+  | .crossEntropyMinimizedAtTruth     => .provenInHouse
+  | .crossEntropyIsAsymmetric         => .provenInHouse
+  | .pretrainingLossIsAvgSurprisal    => .trueIdentityModelingClaim
+  | .onlyLogMakesTruthOptimal         => .provenInHouse
+  | .distillationSoftensTheTarget     => .trueIdentityModelingClaim
+  | .klIsWastedBits                   => .provenInHouse
+  | .trainingLLMsIsCompression        => .statedCorrespondence
+
+/-! ### The Part-2 provenInHouse claims, restated as genuine theorems
+
+These `example`s typecheck against the actual session-735 theorems, so the
+five `provenInHouse` verdicts are backed by real mathematics. -/
+
+/-- Claim 2 backing: the mismatched-code bracket — coding `p`-data with the
+    `q`-Shannon code is Kraft-admissible and lands within one bit of the
+    bits cross-entropy. -/
+example {α : Type} [Fintype α] (p q : FinDist α) (hq : ∀ i, 0 < q.prob i) :
+    ∃ ℓ : α → ℕ, kraftAdmissible ℓ ∧
+      crossEntropyB p q ≤ L p ℓ ∧ L p ℓ < crossEntropyB p q + 1 :=
+  crossEntropy_coding_theorem p q hq
+
+/-- Claim 2 backing, concrete: the robot walk costs exactly 21/8 = 2.625
+    bits per symbol, as the video computes. -/
+example : crossEntropyB robotNew robotOld = 21 / 8 ∧ Hb robotNew = 7 / 4 :=
+  ⟨robot_crossEntropyB, robot_Hb⟩
+
+/-- Claim 3 backing: the equality case (D_KL = 0 iff p = q) and the IsLeast
+    packaging (H(p) is the least achievable cross-entropy, attained at
+    q = p). -/
+example {α : Type} [Fintype α] (p q : FinDist α) (hq : ∀ i, 0 < q.prob i)
+    (hp : ∀ i, 0 < p.prob i) :
+    (klDivD p q = 0 ↔ p = q) ∧
+    IsLeast ((crossEntropy p) '' {r : FinDist α | ∀ i, 0 < r.prob i}) (H p) :=
+  ⟨klDivD_eq_zero_iff p q hq, crossEntropy_isLeast p hp⟩
+
+/-- Claim 4 backing: both asymmetry witnesses, strict. -/
+example :
+    crossEntropy skewCoin (uniformDist (Fin 2))
+      < crossEntropy (uniformDist (Fin 2)) skewCoin ∧
+    klDivD skewCoin (uniformDist (Fin 2))
+      < klDivD (uniformDist (Fin 2)) skewCoin :=
+  ⟨crossEntropy_asymm_witness, klDivD_asymm_witness⟩
+
+/-- Claim 5 backing (the IDENTITY half only — "this is what pre-training
+    does" is not proved): one-hot cross-entropy IS the negative log
+    probability of the true token. -/
+example {α : Type} [Fintype α] [DecidableEq α] (a : α) (q : FinDist α) :
+    crossEntropy (dirac a) q = - Real.log (q.prob a) :=
+  crossEntropy_dirac a q
+
+/-- Claim 6 backing: the forced-log characterization, both directions. -/
+example (F F' : ℝ → ℝ)
+    (hF : ∀ x ∈ Set.Ioo (0:ℝ) 1, HasDerivAt F (F' x) x)
+    (hmin : ChordMinAtTruth F)
+    (hanti : StrictAntiOn F (Set.Ioo (0:ℝ) 1)) :
+    ∃ a d : ℝ, 0 < a ∧ ∀ x ∈ Set.Ioo (0:ℝ) 1,
+      F x = -a * Real.log x + d :=
+  loss_forced_to_neg_log F F' hF hmin hanti
+
+/-- Claim 6 backing, converse: the negative log HAS the property, so the
+    characterization is exact. -/
+example (a d : ℝ) (ha : 0 ≤ a) (F : ℝ → ℝ)
+    (hFeq : ∀ x ∈ Set.Ioo (0:ℝ) 1, F x = -a * Real.log x + d) :
+    ChordMinAtTruth F :=
+  negLog_chordMinAtTruth a d ha F hFeq
+
+/-- Claim 7 backing (the IDENTITY half — the ponder's answer): on any class
+    of full-support students, cross-entropy to the teacher and KL from the
+    teacher have the same minimizers. -/
+example {α : Type} [Fintype α] (t : FinDist α) {S : Set (FinDist α)}
+    (hS : ∀ s ∈ S, ∀ i, 0 < s.prob i) {s₀ : FinDist α} (hs₀ : s₀ ∈ S) :
+    IsMinOn (fun s => crossEntropy t s) S s₀ ↔
+      IsMinOn (fun s => klDivD t s) S s₀ :=
+  crossEntropy_isMinOn_iff_klDivD t hS hs₀
+
+/-- Claim 8 backing: KL is the wasted bits — the compact-form identity, its
+    bits version, and the robot's exact 7/8. -/
+example {α : Type} [Fintype α] (p q : FinDist α) (hq : ∀ i, 0 < q.prob i) :
+    klDivD p q = crossEntropy p q - H p ∧
+    klDivD p q / Real.log 2 = crossEntropyB p q - Hb p :=
+  ⟨klDivD_eq_crossEntropy_sub_H p q hq, klDivD_div_log_two p q hq⟩
+
+example : klDivD robotNew robotOld / Real.log 2 = 7 / 8 := robot_wasted_bits
+
+/-! ### The nine Part-2 exhibits (one `rfl` per claim) -/
+
+/-- **P2 Claim 1 — zipping recovers language trees → empirically
+    correlated.** Benedetto, Caglioti & Loreto, *Language Trees and
+    Zipping*, PRL 88, 048702 (2002): a gzip co-compression distance
+    recovers language phylogeny and supports authorship attribution. The
+    video presents it as an empirical estimate of cross-entropy and flags
+    both caveats itself (not literally two distributions; gzip is far from
+    the Shannon limit, 13:52–14:34). Published empirical result, external
+    to this repository — evidence, not theorem. -/
+theorem zippingRecoversLanguageTrees_exhibit :
+    classifyCrossEntropyClaim .zippingRecoversLanguageTrees
+      = .empiricallyCorrelated := rfl
+
+/-- **P2 Claim 2 — cross-entropy is the mismatched-code cost → proven in
+    house.** `crossEntropy_coding_theorem` (`SourceCoding.lean`, s735):
+    the `q`-Shannon code is Kraft-admissible and its expected length on
+    `p`-data is bracketed by `H_b(p,q) ≤ L < H_b(p,q) + 1` — the video's
+    operational DEFINITION of cross-entropy, as a theorem. The robot walk
+    is verified exactly: `robot_crossEntropyB = 21/8` (2.625 bits, video
+    06:01). -/
+theorem crossEntropyIsMismatchedCodeCost_exhibit :
+    classifyCrossEntropyClaim .crossEntropyIsMismatchedCodeCost
+      = .provenInHouse := rfl
+
+/-- **P2 Claim 3 — cross-entropy is minimized at the truth → proven in
+    house.** The V1.0 module recorded the converse as "classical, not
+    formalized"; session 735 closed it: `klDivD_eq_zero_iff`
+    (`CrossEntropyKL.lean`) proves `D_KL(p‖q) = 0 ↔ p = q` from the strict
+    bound `log x < x - 1` (`x ≠ 1`), `gibbs_strict` makes every mismatch
+    strictly overpay, and `crossEntropy_isLeast` packages the video's "one
+    key point" (12:02–12:46): least value `H(p)`, attained at `q = p`. -/
+theorem crossEntropyMinimizedAtTruth_exhibit :
+    classifyCrossEntropyClaim .crossEntropyMinimizedAtTruth
+      = .provenInHouse := rfl
+
+/-- **P2 Claim 4 — cross-entropy is asymmetric → proven in house.** The
+    video's 90/10 example involves `log 0.9`; the in-house witnesses use
+    the dyadic `(1/4, 3/4)` so the kernel decides asymmetry by EXACT
+    integer arithmetic: `crossEntropy_asymm_witness` reduces to `3 < 4`,
+    `klDivD_asymm_witness` to `243 < 256` (i.e. `3⁵ < 2⁸`). Same
+    phenomenon, exact arithmetic. -/
+theorem crossEntropyIsAsymmetric_exhibit :
+    classifyCrossEntropyClaim .crossEntropyIsAsymmetric
+      = .provenInHouse := rfl
+
+/-- **P2 Claim 5 — the pre-training loss is average surprisal → true
+    identity, modeling claim.** The identity half is proved:
+    `crossEntropy_dirac` (s735) shows cross-entropy against a one-hot
+    target collapses to `-log q(true token)` — the video's "all of the
+    zeros cancel" (21:17) — and `expected_loss_eq_crossEntropy`
+    (`LossUniqueness.lean`) shows the per-context average of that loss IS
+    an affine image of cross-entropy against the context's empirical
+    distribution (23:49). "And this is what trains a language model" is a
+    faithful description of ML practice, not a theorem about cognition —
+    same verdict as V1.0's claim 5. -/
+theorem pretrainingLossIsAvgSurprisal_exhibit :
+    classifyCrossEntropyClaim .pretrainingLossIsAvgSurprisal
+      = .trueIdentityModelingClaim := rfl
+
+/-- **P2 Claim 6 — only the log makes truth optimal → proven in house.**
+    The sequel's mathematical centerpiece, and the strongest new theorem of
+    the session: `loss_forced_to_log` (`LossUniqueness.lean`) proves that a
+    differentiable loss that is chord-minimal at the truth must be
+    `c·log x + d` on `(0,1)`; `loss_forced_to_neg_log` adds strict decrease
+    ("punish low probabilities") and pins `c < 0`; and
+    `negLog_chordMinAtTruth` proves the CONVERSE, so the characterization
+    is exact — the video's "your hand is forced … you actually have to use
+    the negative log" (25:36–25:58), in both directions. -/
+theorem onlyLogMakesTruthOptimal_exhibit :
+    classifyCrossEntropyClaim .onlyLogMakesTruthOptimal
+      = .provenInHouse := rfl
+
+/-- **P2 Claim 7 — distillation softens the target → true identity,
+    modeling claim.** The mathematical half is proved, and it answers the
+    video's parting ponder (33:19 "what would happen if instead you used
+    the KL divergence?"): `crossEntropy_isMinOn_iff_klDivD` — nothing
+    changes; the objectives differ by the teacher's entropy, constant in
+    the student. That distillation gives a "much richer" signal than
+    one-hot pre-training (27:24) — the chess-coach analogy — is a modeling
+    claim about learning dynamics, not proved here. -/
+theorem distillationSoftensTheTarget_exhibit :
+    classifyCrossEntropyClaim .distillationSoftensTheTarget
+      = .trueIdentityModelingClaim := rfl
+
+/-- **P2 Claim 8 — KL is the wasted bits → proven in house.** Ponder #1
+    (32:58, "convince yourself that these two expressions really are the
+    same") is `klDivD_eq_crossEntropy_sub_H`; the bits form
+    `klDivD_div_log_two` reads it as wasted bits per symbol; the robot pays
+    exactly `7/8` of a bit (`robot_wasted_bits`, video 32:17); and Gibbs
+    (`klDivD_nonneg` + the s735 equality case) says the waste is zero only
+    at a perfect model. -/
+theorem klIsWastedBits_exhibit :
+    classifyCrossEntropyClaim .klIsWastedBits = .provenInHouse := rfl
+
+/-- **P2 Claim 9 — training LLMs is compression → stated correspondence.**
+    TAUTOLOGY OF CONSTRUCTION, as with V1.0's `compressionIsIntelligence`:
+    the classifier is DEFINED to say this. The video itself defers the
+    substance — "one very visual and very beautiful compression algorithm
+    … that you and I are going to dig into in the next part" (29:30) and
+    the head-on assessment of the slogan (29:51) — to Part 3. The current
+    rigorous shadow, cited not claimed: `crossEntropy_coding_theorem`
+    (per-symbol: a model used as a code pays the cross-entropy) and
+    `solomonoff_dominance` (V1.0). The sequence-level predictor→compressor
+    equivalence via arithmetic coding is a named in-house build target for
+    when Part 3 lands: `InformationTheory/ArithmeticCoding.lean`
+    (interval-arithmetic coder + per-message `-log q + O(1)` bound,
+    ~400–700 LOC). The three V1.0 permanent sorrys continue to carry the
+    slogan's philosophical weight for the whole series; no new permanent
+    admission is warranted by Part 2's content. -/
+theorem trainingLLMsIsCompression_exhibit :
+    classifyCrossEntropyClaim .trainingLLMsIsCompression
+      = .statedCorrespondence := rfl
+
+/-! ### Part-2 omnibus distribution -/
+
+/-- All nine Part-2 claims, in lesson order. -/
+def allCrossEntropyClaims : List CrossEntropyClaim :=
+  [ .zippingRecoversLanguageTrees, .crossEntropyIsMismatchedCodeCost,
+    .crossEntropyMinimizedAtTruth, .crossEntropyIsAsymmetric,
+    .pretrainingLossIsAvgSurprisal, .onlyLogMakesTruthOptimal,
+    .distillationSoftensTheTarget, .klIsWastedBits,
+    .trainingLLMsIsCompression ]
+
+/-- **The Part-2 register-sort distribution.**
+    5 provenInHouse · 2 trueIdentityModelingClaim · 1 statedCorrespondence ·
+    1 empiricallyCorrelated · 0 permanentGap. Part 2 is MORE provable than
+    Part 1 (5/9 vs 4/8 genuine), and adds no new permanent gap — the V1.0
+    admissions carry the series. -/
+theorem part2_claims_audit :
+    (allCrossEntropyClaims.filter
+      (fun c => classifyCrossEntropyClaim c == .provenInHouse)).length = 5 ∧
+    (allCrossEntropyClaims.filter
+      (fun c => classifyCrossEntropyClaim c == .trueIdentityModelingClaim)).length = 2 ∧
+    (allCrossEntropyClaims.filter
+      (fun c => classifyCrossEntropyClaim c == .statedCorrespondence)).length = 1 ∧
+    (allCrossEntropyClaims.filter
+      (fun c => classifyCrossEntropyClaim c == .empiricallyCorrelated)).length = 1 ∧
+    (allCrossEntropyClaims.filter
+      (fun c => classifyCrossEntropyClaim c == .permanentGap)).length = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide
+
+/-- **The series-level audit (Parts 1 + 2, 17 claims).**
+    9 provenInHouse · 3 trueIdentityModelingClaim · 2 statedCorrespondence ·
+    2 empiricallyCorrelated · 1 permanentGap — with exactly three permanent
+    honest-gap sorrys carrying the philosophy, unchanged from V1.0. -/
+theorem series_claims_audit :
+    (allEntropyClaims.filter
+      (fun c => classifyEntropyClaim c == .provenInHouse)).length
+    + (allCrossEntropyClaims.filter
+      (fun c => classifyCrossEntropyClaim c == .provenInHouse)).length = 9 ∧
+    (allEntropyClaims.filter
+      (fun c => classifyEntropyClaim c == .trueIdentityModelingClaim)).length
+    + (allCrossEntropyClaims.filter
+      (fun c => classifyCrossEntropyClaim c == .trueIdentityModelingClaim)).length = 3 ∧
+    (allEntropyClaims.filter
+      (fun c => classifyEntropyClaim c == .statedCorrespondence)).length
+    + (allCrossEntropyClaims.filter
+      (fun c => classifyCrossEntropyClaim c == .statedCorrespondence)).length = 2 ∧
+    (allEntropyClaims.filter
+      (fun c => classifyEntropyClaim c == .empiricallyCorrelated)).length
+    + (allCrossEntropyClaims.filter
+      (fun c => classifyCrossEntropyClaim c == .empiricallyCorrelated)).length = 2 ∧
+    (allEntropyClaims.filter
+      (fun c => classifyEntropyClaim c == .permanentGap)).length
+    + (allCrossEntropyClaims.filter
+      (fun c => classifyCrossEntropyClaim c == .permanentGap)).length = 1 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (classifyEntropyClaim)
 #check (compression_claims_audit)
+#check (classifyCrossEntropyClaim)
+#check (part2_claims_audit)
+#check (series_claims_audit)
 
 /-- Regression: the classifier is total on all eight claims. -/
 example : ∀ c : EntropyClaim, ∃ v : ClaimDisposition, classifyEntropyClaim c = v :=
@@ -499,11 +884,22 @@ example :
 /-- Regression: all eight claims are registered. -/
 example : allEntropyClaims.length = 8 := rfl
 
-/-- Regression: the three permanent gaps are on record. -/
+/-- Regression: all nine Part-2 claims are registered (17 across the series). -/
+example : allCrossEntropyClaims.length = 9 := rfl
+example : allEntropyClaims.length + allCrossEntropyClaims.length = 17 := rfl
+
+/-- Regression: the Part-2 classifier is total. -/
+example : ∀ c : CrossEntropyClaim,
+    ∃ v : ClaimDisposition, classifyCrossEntropyClaim c = v :=
+  fun c => ⟨classifyCrossEntropyClaim c, rfl⟩
+
+/-- Regression: the three permanent gaps are on record — Part 2 added NONE. -/
 example : compressionPermanentGaps.length = 3 := rfl
 
 -- If EntropyClaim gains a 9th constructor, `classifyEntropyClaim` will not
 -- typecheck until a 9th arm is added — a deliberate regression fence.
+-- Likewise CrossEntropyClaim: a 10th constructor (e.g. a Part-3 claim about
+-- arithmetic coding) breaks `classifyCrossEntropyClaim` until sorted.
 
 end PhysProof.Metatheory.Compression
 
@@ -514,7 +910,13 @@ end PhysProof.Metatheory.Compression
 namespace PhysProof.Metatheory.Compression
 assert_no_sorry classifyEntropyClaim
 assert_no_sorry compression_claims_audit
+assert_no_sorry classifyCrossEntropyClaim
+assert_no_sorry part2_claims_audit
+assert_no_sorry series_claims_audit
 assert_pure_kernel classifyEntropyClaim
 assert_pure_kernel compression_claims_audit
+assert_pure_kernel classifyCrossEntropyClaim
+assert_pure_kernel part2_claims_audit
+assert_pure_kernel series_claims_audit
 end PhysProof.Metatheory.Compression
 -- ============================================================

@@ -238,6 +238,7 @@ import PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability
 import PhysProof.Foundations.InformationTheory.ShannonEntropy
 import PhysProof.Foundations.InformationTheory.CrossEntropyKL
 import PhysProof.Foundations.InformationTheory.SourceCoding
+import PhysProof.Foundations.InformationTheory.LossUniqueness
 import PhysProof.Foundations.InformationTheory.SparseSubframe
 
 -- Foundations: Computable Analysis (Phase 6 — Computable Physics)

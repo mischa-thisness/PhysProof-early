@@ -126,6 +126,26 @@ lemma card_pos (d : FinDist α) : 0 < Fintype.card α := by
   rw [d.sum_one] at this
   exact one_ne_zero this
 
+/-- Two distributions with the same masses are equal — the `nonneg`/`sum_one`
+    fields are propositional, so `prob` determines the structure. (Added
+    session 735 for the Gibbs equality case.) -/
+@[ext] protected lemma ext {d₁ d₂ : FinDist α}
+    (h : ∀ i, d₁.prob i = d₂.prob i) : d₁ = d₂ := by
+  obtain ⟨p₁, n₁, s₁⟩ := d₁
+  obtain ⟨p₂, n₂, s₂⟩ := d₂
+  have hp : p₁ = p₂ := funext h
+  subst hp
+  rfl
+
+/-- Some symbol carries positive mass (the masses sum to `1 > 0`). (Added
+    session 735 for the strict mismatched-code bracket.) -/
+lemma exists_pos (d : FinDist α) : ∃ i, 0 < d.prob i := by
+  by_contra hall
+  push_neg at hall
+  have hle : ∑ i, d.prob i ≤ 0 := Finset.sum_nonpos fun i _ => hall i
+  rw [d.sum_one] at hle
+  norm_num at hle
+
 end FinDist
 
 /-- Self-information / surprisal of symbol `i`, in **nats**: `-log pᵢ`. -/
@@ -207,6 +227,25 @@ theorem uniform_maximizes_entropy (α : Type*) [Fintype α] [Nonempty α]
     (d : FinDist α) : H d ≤ H (uniformDist α) := by
   rw [H_uniform_eq_log_card]; exact H_le_log_card d
 
+/-- The **one-hot (Dirac) distribution** concentrated on `a` — the "fully
+    skewed distribution with all of the probability mass concentrated on just
+    the one true next token" of *Compression is Intelligence Part 2*
+    (20:57–21:17). (Added session 735.) -/
+noncomputable def dirac [DecidableEq α] (a : α) : FinDist α where
+  prob := fun i => if i = a then 1 else 0
+  nonneg := fun i => by split <;> norm_num
+  sum_one := by simp
+
+@[simp] lemma dirac_prob [DecidableEq α] (a i : α) :
+    (dirac a).prob i = if i = a then 1 else 0 := rfl
+
+/-- **A deterministic (one-hot) source has zero entropy.** The probability-1
+    symbol is no surprise; the rest never occur. -/
+theorem H_dirac [DecidableEq α] (a : α) : H (dirac a) = 0 := by
+  unfold H
+  refine Finset.sum_eq_zero fun i _ => ?_
+  by_cases hi : i = a <;> simp [hi, Real.negMulLog]
+
 /-- Bits-entropy is nonnegative. -/
 theorem Hb_nonneg (d : FinDist α) : 0 ≤ Hb d := by
   unfold Hb
@@ -246,6 +285,9 @@ assert_no_sorry H_nonneg
 assert_no_sorry H_uniform_eq_log_card
 assert_no_sorry H_le_log_card
 assert_no_sorry uniform_maximizes_entropy
+assert_no_sorry H_dirac
+assert_no_sorry FinDist.ext
+assert_no_sorry FinDist.exists_pos
 
 assert_pure_kernel H_eq_expected_surprisal
 assert_pure_kernel H_nonneg
