@@ -533,3 +533,35 @@ the WebSearch budget was exhausted by an earlier aborted run of this same
 audit. The five load-bearing unverified entries to prioritize next are
 `osterwalder_seiler_1978`, `reed_simon_1975`, `stone_1932`,
 `magnen_seneor_1976`, `brydges_federbush_1976`.
+
+
+---
+
+## 12. Wave 4 — awareness critical fixed, bootstrap settled by measurement
+
+**AW-01 [CRITICAL] fixed.** The awareness §5.2 A1 passage now states what the
+Lean states: `gapDetectorUnaryAST.length ≤ 95`, a length bound on an exhibited
+literal, with the three qualifications named in place (K is never applied to
+hasGap; no prefix-free condition; the only UniversalInterpreter instance returns
+`none` for every input; and the bound closes by `native_decide`). The
+decides-gap-hood content is relocated to its actual theorem
+(`gapDetectorUnary_correct`). Also fixed: AW-02 (abstract no longer credits the
+in-Lean classifier with the Python pipeline'''s 818-declaration audit), AW-03 (the
+rich capstone'''s native_decide posture, disclosed in Rich.lean since s706, is now
+stated in both surfaces), AW-06 (hydrogen 1S-2S is Matveev 2013, not Parthey
+2011). awareness → **V4.1** with a full erratum. Left open and named in the
+erratum: the CODATA-2018-under-a-2022-label provenance gap (proton entry 4.4σ)
+and the ~110 unchecked HTML-only paragraphs.
+
+**BS-01 settled by running the command.** I ran `#print axioms` against a built
+environment rather than reasoning about it. Observed for
+`PhysProof.it_from_bit`: `propext`, `Classical.choice`, `Quot.sound` **plus 23
+per-declaration `<decl>._native.native_decide.ax_N_M` axioms** — and **no
+`sorryAx`**. So the paper'''s claim was false, *and the agent'''s inferred
+replacement (`Lean.ofReduceBool`) was also wrong* — this Lean version emits
+per-declaration native_decide axioms instead. A second instance of the
+heartbeat-462 pattern: the agent'''s finding was a correct pointer with an
+incorrect patch. bootstrap'''s fabricated printed output block is replaced with
+the observed output, the section heading and headline framings corrected, and a
+correction banner inserted; the surrounding prose is explicitly marked superseded
+pending a V1 rewrite (it is an unpublished predraft).

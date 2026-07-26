@@ -12,7 +12,7 @@ authoritative ledger.
 
 ### Standalone
 
-- **`awareness/`** — *The Participatory Proof* (V4.0, 2026-07-05). Introduces the four-condition AWARENESS structural predicate and shows PhysProof satisfies it. V3 (session 612) is the audit-driven strengthening — condition independence (`Independence.lean`), the awareness/consciousness separation model (`Separation.lean`), and the honest interval-membership A4 over a real nine-entry PDG/CODATA benchmark (`Empirical.lean`); V3.1 (session 613) adds the §3.5 deepfake-medium objection, anchored to the Chiang reply. Lean anchors: [`PhysProof/Foundations/Awareness/`](../PhysProof/Foundations/Awareness/) (14 files). Published at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness). Status: **LIVE · V4.0**.
+- **`awareness/`** — *The Participatory Proof* (V4.1, 2026-07-26). Introduces the four-condition AWARENESS structural predicate and shows PhysProof satisfies it. V3 (session 612) is the audit-driven strengthening — condition independence (`Independence.lean`), the awareness/consciousness separation model (`Separation.lean`), and the honest interval-membership A4 over a real nine-entry PDG/CODATA benchmark (`Empirical.lean`); V3.1 (session 613) adds the §3.5 deepfake-medium objection, anchored to the Chiang reply. Lean anchors: [`PhysProof/Foundations/Awareness/`](../PhysProof/Foundations/Awareness/) (14 files). Published at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness). Status: **LIVE · V4.1**.
 
 - **`in-verse-elephant/`** — *The In-Verse Elephant, Compiled* (V1.4, 2026-07-26). A reply to Curt Jaimungal's *Reverse Elephant* plenary. Compiles five phenomena (Anamorphosis / Blocked / Cornucopia / Diagonalisation / Phantom) into a machine-checkable correspondence with the five-bucket honest-count classifier. V1.2.1 (session 646 erratum pass) adds the erratum qualifying `honest_count_pipeline_live_axiom` as retired (s340) to a stub-witness theorem. Lean anchors in [`PhysProof/Foundations/Metatheory/`](../PhysProof/Foundations/Metatheory/). Published at [physproof.thisness.us/in-verse](https://physproof.thisness.us/in-verse). Status: **LIVE · V1.4**.
 
@@ -44,7 +44,7 @@ authoritative ledger.
 
 | Paper | Latest version | Date | Lean anchors | Deploy |
 |-------|----------------|------|--------------|--------|
-| awareness | V4.0 | 2026-07-05 | `Foundations/Awareness/` (14 files) | LIVE |
+| awareness | V4.1 | 2026-07-26 | `Foundations/Awareness/` (14 files) | LIVE |
 | aware-sun | V4.1 | 2026-07-26 | `Foundations/Awareness/Sun.lean` + `Foundations/InformationThermodynamics/{SolarComputeSubstrate,GaiaSimulation}.lean` + `Validation/SolarComputeTest.lean` | LIVE |
 | in-verse-elephant | V1.4 | 2026-07-26 | `Foundations/Metatheory/` (4 of 10 files) + `CategoryTheory/CechSetCohomology.lean` | LIVE |
 | quantum-cyclic-universe | V2.1 | 2026-07-26 | `Physics/Cosmology/CyclicUniverse/` (8 files) + `Validation/CosmologyGravity/CyclicUniverseTest.lean` | LIVE |

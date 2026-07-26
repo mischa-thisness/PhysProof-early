@@ -122,9 +122,13 @@ proves that a finite spectrum has a spectral gap if and only if a
 102-instruction Brainfuck program, fed the spectrum's unary encoding,
 outputs the bit~\texttt{1}. \Lean{\#print axioms it\_from\_bit} returns
 Lean~4's standard trio (\Lean{propext}, \Lean{Quot.sound},
-\Lean{Classical.choice}) plus one transitive \Lean{sorryAx} from the
-\Lean{native\_decide} bitmap chain in
-\Lean{GapCorrectness.lean}, disclosed honestly in \S\ref{sec:capstone}
+\Lean{Classical.choice}) plus twenty-three per-declaration
+\Lean{native\_decide} axioms of the form
+\Lean{<decl>.\_native.native\_decide.ax\_N\_M}, emitted by the
+\Lean{native\_decide} bitmap chain in \Lean{GapCorrectness.lean} --- a
+compiler-trust boundary, \emph{not} a \Lean{sorryAx}: the import cone
+carries no open sorry, and all eleven \Lean{assert\_no\_sorry} guards in
+\Lean{GapCorrectness.lean} are active. Disclosed in \S\ref{sec:capstone}
 and \S\ref{sec:limits-native-decide}. The Cubitt-Perez-Garcia-Wolf
 2015 undecidability result for arbitrary infinite translation-invariant
 2-D lattice Hamiltonians sits on the far side of the same boundary in

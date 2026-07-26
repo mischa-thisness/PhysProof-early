@@ -1,0 +1,43 @@
+<svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A proxy identical to the goal on the natural regime and diverging without bound outside it: the proxy rises forever while the true value falls forever past the peak">
+<!-- LAYOUT
+  axes     : x 70..610 at y=150 (zero line) ; y 230..30 at x=70
+  regime   : shaded band x=70..250
+  proxy    : straight rising line (70,150)→(600,44) amber, label at (560,36)
+  value    : (70,150)→(250,60) then (250,60)→(600,232) red dashed, label at (560,244) — below axis, clear
+  overlap  : proxy label y=36 vs value label y=244 — 208px apart
+  note     : x=300..690 y=88..134  (between the two curves at x>300: proxy y≈98..44, value y≈88..232)
+             → place note at x=300 y=104..134 only where clear: use x=96..280, y=176..222 (lower-left, empty)
+  caption  : y=252
+-->
+  <style>
+    .ax{stroke:#3A3A3A;stroke-width:1.2}
+    .lbl{font-family:'Inter',sans-serif;font-size:11px;fill:#3A3A3A}
+    .lblsm{font-family:'Inter',sans-serif;font-size:10px;fill:#6A6A6A}
+    .mono{font-family:'JetBrains Mono',monospace;font-size:10.5px;fill:#1A1A1A}
+    .hd{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.09em;fill:#6A6A6A}
+  </style>
+  <rect width="700" height="260" fill="#FBF9F3"/>
+
+  <rect x="70" y="30" width="180" height="200" fill="#F4EFE3"/>
+  <text x="160" y="46" class="lblsm" text-anchor="middle">the historical regime</text>
+  <line x1="250" y1="30" x2="250" y2="230" stroke="#D7D0BE" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <line x1="70" y1="150" x2="616" y2="150" class="ax"/>
+  <line x1="70" y1="230" x2="70" y2="28" class="ax"/>
+  <text x="600" y="166" class="lblsm" text-anchor="end">how hard the proxy is optimized →</text>
+
+  <path d="M70 150 L 600 44" stroke="#8B6914" stroke-width="2.4" fill="none"/>
+  <path d="M70 150 L 250 60" stroke="#1F6E43" stroke-width="3.2" fill="none"/>
+  <path d="M250 60 L 600 232" stroke="#B23A2B" stroke-width="2.4" fill="none" stroke-dasharray="5 3"/>
+  <circle cx="250" cy="60" r="3.6" fill="#FBF9F3" stroke="#3A3A3A" stroke-width="1.4"/>
+
+  <text x="606" y="40" class="lbl" fill="#8B6914" text-anchor="end">the proxy: rises forever</text>
+  <text x="606" y="246" class="lbl" fill="#B23A2B" text-anchor="end">the goal: falls forever</text>
+  <text x="160" y="106" class="lbl" fill="#1F6E43" text-anchor="middle">identical here</text>
+
+  <text x="96" y="186" class="hd">GOODHART, SHARPENED</text>
+  <text x="96" y="204" class="lbl">For every bound B there is a strategy whose proxy score</text>
+  <text x="96" y="218" class="lbl">exceeds B while the true value falls below −B.</text>
+
+  <text x="70" y="252" class="lblsm">Lean: alignedOn_naturalRegime (they agree on [0,1]) · goodhart_decoupling (unbounded, both directions) · isMaxOn_iff_of_alignedOn (immunity)</text>
+</svg>
