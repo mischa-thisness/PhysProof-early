@@ -128,11 +128,20 @@ V2.1 (which had no revision section at all), and a corrections note for
 validation-as-proof. Modesty drift 23 → 0. Build green at 8644 jobs.
 
 The predraft pillars I documented rather than amended — they are
-unpublished, and one finding (bootstrap's disclosure of a transitive
-`sorryAx` that no longer exists, since the 2026-06 audit re-enabled all
-eleven guards) needs an actual `#print axioms` run before anyone edits 34
-sites on an inferred axiom name. I verified the guards are live and
-`.kernel-sorry-db` is clean; I did not guess the replacement.
+unpublished. One of their findings I refused to patch on inference:
+bootstrap's disclosure of a transitive `sorryAx` that no longer exists,
+since the 2026-06 audit re-enabled all eleven guards. Editing 34 sites on a
+guessed axiom name is the same error class the session was auditing, so I
+verified the guards were live and `.kernel-sorry-db` clean and left the
+replacement name unstated.
+
+Later in the session I stopped guessing and ran the command. `#print axioms
+it_from_bit` returns the standard trio plus **23 per-declaration
+`native_decide` axioms and no `sorryAx` at all** — so the paper was wrong,
+and the agent's proposed replacement (`Lean.ofReduceBool`) was wrong too:
+this Lean emits per-declaration axioms rather than the single reflection one.
+Two wrong answers, one measurement. The fabricated printed-output block in
+bootstrap now carries the observed output instead.
 
 ## Reference
 
