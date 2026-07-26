@@ -91,6 +91,26 @@ breaks: the factory picture makes the stages look independent and the capacities
 </svg>
 -/
 
+/- REFERENCES
+PAPER: Tao, "Mathematics in the age of AI", ICM 2026 public lecture (2026-07-24)
+  url: https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf
+  "The source. Slide 24: 'We are now trying to optimize the flow in the following network.' Slide 43: the five-stage chain plus the dotted digestion bypass this module models. Slide 44: 'impedance mismatches' and the transition from proof scarcity to proof abundance."
+
+PAPER: Ford & Fulkerson, "Maximal Flow Through a Network", Canad. J. Math. 8 (1956), 399-404
+  url: https://doi.org/10.4153/CJM-1956-045-5
+  doi: 10.4153/CJM-1956-045-5
+  "Max-flow min-cut. `Net.chain_capacity_isLeast` is the specialization to a chain, where every cut is a single stage — proved here directly by structural induction rather than derived from the general theorem."
+
+PAPER: Amdahl, "Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities", AFIPS Conf. Proc. 30 (1967), 483-485
+  url: https://doi.org/10.1145/1465482.1465560
+  doi: 10.1145/1465482.1465560
+  "The speedup ceiling from accelerating one part of a serial process. `Net.speedup_le_amdahl` is the two-stage capacity form: the best available gain from accelerating generation alone is downstream/generation."
+
+PAPER: Abouzaid, Srivastava, Ward & Williams, "First Proof Second Batch", arXiv:2606.18119 (2026)
+  url: https://arxiv.org/abs/2606.18119
+  "The one capability data point Tao's slide 14 leans on. Recorded with sources in PhysProof/Validation/ProofEconomyTest.lean; not used as a hypothesis anywhere in this module."
+-/
+
 import Mathlib.Order.MinMax
 import Mathlib.Data.Real.Archimedean
 import Mathlib.Tactic.GCongr

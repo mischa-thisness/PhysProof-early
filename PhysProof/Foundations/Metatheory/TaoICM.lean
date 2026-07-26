@@ -122,6 +122,28 @@ breaks: the tray picture makes the sixteen claims look like independent items to
 </svg>
 -/
 
+/- REFERENCES
+PAPER: Tao, "Mathematics in the age of AI", ICM 2026 public lecture (2026-07-24)
+  url: https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf
+  "The compiled source. 52 slides; every claim below cites its slide number. PDF metadata records compilation 2026-06-18; the lecture was delivered 2026-07-24."
+
+PAPER: Leiden Declaration on Artificial Intelligence and Mathematics (2026-06-02)
+  url: https://leidendeclaration.ai/
+  "Endorsed by the International Mathematical Union; written by a 15-16 member working group led by Jim Portegies. Tao calls it 'an excellent starting point' (slide 45) and pairs three of his commentaries with its recommendations 1 (Disclose tool use), 2 (Support the needs of reviewing), 4 (Retain the responsibility for correctness) and 6 (Put effort into proper attribution); recommendation 7 (Participate in public discourse) appears on slide 51. Section 11 of the companion paper argues the Declaration's COMMITMENT form is the right shape for the normative half that no codification can derive."
+
+PAPER: Abouzaid, Srivastava, Ward & Williams, "First Proof Second Batch", arXiv:2606.18119 (2026)
+  url: https://arxiv.org/abs/2606.18119
+  "The single capability data point Tao is willing to lean on (slide 14). Numbers recorded with sources in PhysProof/Validation/ProofEconomyTest.lean."
+
+TEXTBOOK: Hume, A Treatise of Human Nature, Book III, Part I, Section I (1739-40)
+  "The is/ought gap. The three permanent sorrys below are one instance of it, three times: a descriptive property (author effort, verification status, an accurate description of practice) failing to fix a normative one (accepted, publishable, endorsed). Same admission as HonestGaps.is_implies_ought_gap, reached from a different direction."
+
+PAPER: Goedel, 'Ueber formal unentscheidbare Saetze der Principia Mathematica und verwandter Systeme I', Monatsh. Math. Phys. 38 (1931), 173-198
+  url: https://doi.org/10.1007/BF01700692
+  doi: 10.1007/BF01700692
+  "Slide 3's second shock, with Russell's paradox (1901). The historical prologue whose analogy claim 1 sorts as PARTIAL — the process transfers, the terminus does not."
+-/
+
 import PhysProof.Foundations.ProofEconomy.Pipeline
 import PhysProof.Foundations.ProofEconomy.Goodhart
 import PhysProof.Foundations.ProofEconomy.ExpositionChannel
@@ -731,6 +753,8 @@ theorem community_acceptance_not_author_optimizable :
   sorry
   -- HONEST_OPEN_GAP (tao-icm-2026). Permanent sorry. Do not discharge.
   -- Slide 38: acceptance is an external process, not an author-side objective.
+  -- REFERENCE: Tao, ICM 2026 public lecture, slides 38-39 ("it is ultimately an
+  -- external process that cannot be optimized purely by the authors and their AI tools").
   -- NOTE: literal Prop provable with degenerate witnesses; the sorry is
   -- symbolic — see the docstring CANDOR.
 
@@ -763,6 +787,8 @@ theorem expert_talk_gate_has_no_verifier :
   sorry
   -- HONEST_OPEN_GAP (tao-icm-2026). Permanent sorry. Do not discharge.
   -- Slide 48: the publication gate is a human judgment, not a decision procedure.
+  -- REFERENCE: Tao, ICM 2026 public lecture, slide 48, paired with Leiden Declaration
+  -- recommendations 4 (retain responsibility for correctness) and 6 (proper attribution).
   -- NOTE: literal Prop provable with degenerate witnesses; the sorry is
   -- symbolic — see the docstring CANDOR.
 
@@ -801,6 +827,8 @@ theorem values_codification_meets_is_ought :
   sorry
   -- HONEST_OPEN_GAP (tao-icm-2026). Permanent sorry. Do not discharge.
   -- Slide 5: a codification of values is not a codification of facts.
+  -- REFERENCE: Hume, Treatise of Human Nature III.i.i (1739-40); and the same admission
+  -- in Metatheory/HonestGaps.lean (is_implies_ought_gap, In-Verse Elephant paper S8).
   -- Same gap as HonestGaps.is_implies_ought_gap, from a different direction.
   -- NOTE: literal Prop provable with degenerate witnesses; the sorry is
   -- symbolic — see the docstring CANDOR.

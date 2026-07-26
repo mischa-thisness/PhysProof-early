@@ -102,6 +102,32 @@ breaks: the guidebook picture treats the reader as a one-shot planner who cannot
 </svg>
 -/
 
+/- REFERENCES
+PAPER: Tao, "Mathematics in the age of AI", ICM 2026 public lecture (2026-07-24)
+  url: https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf
+  "Slide 30: AI writing 'often dwells at length on trivialities, while passing very briefly through (or even obscuring) the most interesting and novel portions of the argument.' Slide 31: 'too slickly written — with both the routine and difficult parts presented as equally easy to digest.' Slide 32: 'Paradoxically, mistakes in human exposition can ultimately be helpful to the reader!'"
+
+PAPER: Shannon, "A Mathematical Theory of Communication", Bell Syst. Tech. J. 27 (1948), 379-423, 623-656
+  "Cross-entropy as expected code length under a mismatched model. Reading a proof is decoding it; the in-house layer is Foundations/InformationTheory/."
+
+PAPER: Kullback & Leibler, "On Information and Sufficiency", Ann. Math. Statist. 22(1) (1951), 79-86
+  url: https://doi.org/10.1214/aoms/1177729694
+  doi: 10.1214/aoms/1177729694
+  "D_KL is exactly the excess a reader pays for emphasis that does not match the difficulty — `friction_value_eq_klDiv`. This is what Tao's 'natural friction' is worth, in nats."
+
+PAPER: Thurston, "On Proof and Progress in Mathematics", Bull. Amer. Math. Soc. 30(2) (1994), 161-177
+  url: https://arxiv.org/abs/math/9404236
+  doi: 10.1090/S0273-0979-1994-00502-6
+  "Quoted on Tao's slide 34: 'The measure of our success is whether what we do enables people to understand and think more clearly and effectively about math.' The normative frame this module's cost function is trying to serve."
+
+PAPER: Abouzaid, Srivastava, Ward & Williams, "First Proof Second Batch", arXiv:2606.18119 (2026)
+  url: https://arxiv.org/abs/2606.18119
+  "The empirical anchor, section 1.3: 'AI solutions tended to handle routine parts of an argument in meticulous detail while glossing over the most difficult steps.' That is the inverted-emphasis profile `misleading_worse_than_flat` proves is worse than silence."
+
+TEXTBOOK: Cover & Thomas, Elements of Information Theory, 2nd ed., Wiley (2006)
+  "Standard reference for the Gibbs inequality and its equality case, which give faithful-is-uniquely-optimal here."
+-/
+
 import PhysProof.Foundations.InformationTheory.ShannonEntropy
 import PhysProof.Foundations.InformationTheory.CrossEntropyKL
 import Mathlib.Analysis.SpecialFunctions.Exp

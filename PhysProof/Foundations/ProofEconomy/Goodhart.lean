@@ -87,6 +87,24 @@ breaks: the school analogy suggests the divergence is a fact about mathematics t
 </svg>
 -/
 
+/- REFERENCES
+PAPER: Tao, "Mathematics in the age of AI", ICM 2026 public lecture (2026-07-24)
+  url: https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf
+  "Slide 20: the goals of mathematics 'have been largely positively correlated', so 'one could use one or two of these goals as proxies for the others'. Slide 21: Goodhart. Slide 22: 'Excessive AI optimization may in fact cause the many (previously largely aligned) goals of mathematics to diverge from each other.'"
+
+PAPER: Goodhart, "Problems of Monetary Management: The U.K. Experience", in Papers in Monetary Economics I, Reserve Bank of Australia (1975)
+  "The original statement: 'any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes.' NOT the phrasing Tao's slide quotes — see the Strathern entry."
+
+PAPER: Strathern, "'Improving ratings': audit in the British University system", European Review 5(3) (1997), 305-321
+  url: https://doi.org/10.1017/S1062798700002660
+  doi: 10.1017/S1062798700002660
+  "Source of the popular slogan 'when a measure becomes a target, it ceases to be a good measure', which Tao's slide 21 attributes to Goodhart. This module formalizes the Strathern form, which is the one about maximization."
+
+PAPER: Manheim & Garrabrant, "Categorizing Variants of Goodhart's Law", arXiv:1803.04585 (2018, rev. 2019)
+  url: https://arxiv.org/abs/1803.04585
+  "Four distinct mechanisms behind metric overoptimization. The witness here is the regressional/extremal family: proxy and goal agree on the observed range and come apart outside it."
+-/
+
 import Mathlib.Order.Filter.Extr
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Linarith

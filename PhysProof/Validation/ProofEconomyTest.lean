@@ -97,6 +97,23 @@ breaks: the "report card" framing implies both numbers were measured the same wa
 </svg>
 -/
 
+/- REFERENCES
+PAPER: Abouzaid, Srivastava, Ward & Williams, "First Proof Second Batch", arXiv:2606.18119 (2026)
+  url: https://arxiv.org/abs/2606.18119
+  "Every First Proof number in this file. Section 1.3: seven of ten problems drew at least one passing grade, two more drew a major-revisions rating, one (metric geometry) saw no substantial progress; 39 submissions graded, two to three referees each from a pool of roughly thirty. Table 1: batch-1 vs batch-2 methodology. Table 4: per-submission costs $8 (System C, P9/P10) to $951 (System A, P4), per-system totals $117-$4799, wall clock 5.8-23.1 h. Section 4: the four systems (IMProofBench ProofCouncil, UCLA Moonshot, ChatGPT 5.5 Pro, Princeton Momus)."
+
+PAPER: First Proof Project
+  url: https://1stproof.org/
+  "The project Tao cites on slide 14 as 'an independent assessment of the state of frontier AI models and harnesses'. Run by the First Proof Foundation; unrestricted donations from Anthropic and OpenAI are disclosed in the report's section 2.4."
+
+PAPER: Tao, "Mathematics in the age of AI", ICM 2026 public lecture (2026-07-24)
+  url: https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf
+  "Slide 14 summarizes this batch; slide 47 is the recommendation that this file's self-measurement scores the project against ('decrease the emphasis on proof generation ... increase the emphasis on proof digestion')."
+
+PAPER: Popper, The Logic of Scientific Discovery (1959)
+  "The falsifier convention this file follows, via PhysProof/Validation/TestablePrediction.lean. `physproof_indigestion_falsifier` is refuted by one external referee report on the corpus."
+-/
+
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Foundations.ProofEconomy.Pipeline
 import Mathlib.Util.AssertNoSorry
