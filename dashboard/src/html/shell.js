@@ -1665,6 +1665,20 @@ var SEMANTIC_PATH_RULES = [
   // Position/Momentum/MassGapToyModel operators built on it) — those ride a
   // different import chain and are still clustered "analysis".
   { match: new RegExp("^(PhysProof/)?Analysis/UnboundedOperator/Diagonal"), sub_phase: "1A", track: "A", layer: 3, pillar: "yang_mills", cluster: "diagonal-model" },
+  // The multiplication-operator chapter: multiplication by a FUNCTION on L2(mu)
+  // — the continuous/unbounded chain, its self-adjointness and essential-range
+  // spectrum, and the concrete operators built directly on it (position,
+  // momentum via Fourier conjugation, and the mass-gap toy model). Same
+  // 1A/A/3/yang_mills axes as the catch-all, so this is cluster-only.
+  //
+  // BoundedMultiplication is deliberately NOT matched, despite the name. It is
+  // mulLp — multiplication of an lp SEQUENCE by a bounded scalar sequence,
+  // stated for any family of normed spaces — a different notion from L2
+  // function multiplication. It imports nothing here and its only consumer is
+  // DiagonalOnHilbertBasis, so by the import graph it is a shared primitive of
+  // the diagonal side, not a member of this chain. It stays "analysis" rather
+  // than being filed under a cluster its subject matter does not belong to.
+  { match: new RegExp("^(PhysProof/)?Analysis/UnboundedOperator/((Continuous|Unbounded)Multiplication|PositionOperatorSpectrum|MomentumOperatorSpectrum|MassGapToyModel)"), sub_phase: "1A", track: "A", layer: 3, pillar: "yang_mills", cluster: "multiplication-operators" },
   { match: new RegExp("^(PhysProof/)?Analysis/PerronFrobenius"), sub_phase: "1E", track: "A", layer: 3, pillar: "yang_mills", cluster: "perron-frobenius" },
   { match: new RegExp("^(PhysProof/)?Analysis/HilbertSchmidt"), sub_phase: "1A", track: "A", layer: 3, pillar: "yang_mills", cluster: "hilbert-schmidt" },
   { match: new RegExp("^(PhysProof/)?Analysis/SpectralTheory/"), sub_phase: "1B", track: "A", layer: 3, pillar: "yang_mills", cluster: "spectral-bridge" },
