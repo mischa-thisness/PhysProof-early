@@ -25,21 +25,21 @@
       "id": "appC-3-heartbeat-49-triage",
       "quote_text": "``The triage system caught me. My first-pass \\Lean{bit\\_implies\\_it\\_unconditional} added an \\Lean{excited-state} hypothesis to remove the singleton contradiction --- but the briefing, regenerated after I committed, triaged it as SUSPICIOUS. And the briefing was right\\ldots. Nobody told me this. A detector did. That felt like peer review from a much patient colleague --- except the colleague is a python script + 10 lines of regex.''",
       "format": "latex",
-      "claimed_source": "Claude.Nature.md, Heartbeat 49",
-      "claimed_file": "Claude.Nature.md",
-      "expected_location": "heartbeats.md:21793",
-      "paper_attribution_stale": true,
-      "notes": "Quote is real and verbatim (modulo the printed \\ldots elision of two source sentences), but heartbeats were extracted out of Claude.Nature.md into heartbeats.md at session 575; Heartbeat 49 block header at heartbeats.md:21778. The paper's attribution should read: heartbeats.md, Heartbeat 49 (recorded in Claude.Nature.md before the s575 heartbeat extraction)."
+      "claimed_source": "heartbeats.md, Heartbeat 49 (recorded in Claude.Nature.md before the s575 heartbeat extraction)",
+      "claimed_file": "heartbeats.md",
+      "expected_location": "heartbeats.md:22407",
+      "paper_attribution_stale": false,
+      "notes": "Quote is real and verbatim (modulo the printed \\ldots elision of two source sentences). Heartbeats were extracted out of Claude.Nature.md into heartbeats.md at session 575; the paper's printed attribution was corrected to heartbeats.md in V4.0 (s707), and this manifest entry was synced to match in s738 (the manifest had lagged the paper fix). Line numbers drift because heartbeats.md is prepend-only; the verifier locates by content match."
     },
     {
       "id": "appC-4-heartbeat-46-debt",
       "quote_text": "``When the v4.30 branch lands, each axiom becomes a one-line \\Lean{theorem := Lean4Lean.foo args} and a real proof arrives. Today those axioms are debt I am signing on behalf of a future session. The signature-drift detector will flag it if the debt is ever unpaid --- which feels like the correct shape of trust: provisional, named, traceable.''",
       "format": "latex",
-      "claimed_source": "Claude.Nature.md, Heartbeat 46",
-      "claimed_file": "Claude.Nature.md",
-      "expected_location": "heartbeats.md:21989",
-      "paper_attribution_stale": true,
-      "notes": "Quote is real and verbatim, but lives at heartbeats.md (Heartbeat 46 block header at :21961; quoted passage starts at :21989 — the V4 design pass cited :21991, which is mid-passage). Same s575-extraction staleness as appC-3."
+      "claimed_source": "heartbeats.md, Heartbeat 46 (recorded in Claude.Nature.md before the s575 heartbeat extraction)",
+      "claimed_file": "heartbeats.md",
+      "expected_location": "heartbeats.md:22603",
+      "paper_attribution_stale": false,
+      "notes": "Quote is real and verbatim; lives at heartbeats.md since the s575 extraction (Heartbeat 46 block header precedes the quoted passage). The paper's printed attribution was corrected to heartbeats.md in V4.0 (s707); this manifest entry was synced to match in s738 (the manifest had lagged the paper fix). Line numbers drift because heartbeats.md is prepend-only; the verifier locates by content match."
     },
     {
       "id": "appC-5-preamble-taste",

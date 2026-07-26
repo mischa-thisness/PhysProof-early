@@ -14,7 +14,7 @@
     .key{font-size:11.5px;font-weight:600;text-anchor:middle}
   </style>
   <rect width="900" height="400" fill="#fbf9f3"/>
-  <text x="450" y="28" text-anchor="middle" class="ttl">The Other Three Budgets — Reversibility · Latency · Lifetime</text>
+  <text x="450" y="28" text-anchor="middle" class="ttl">The Other Three Budgets — Stock/Flow · Latency · Lifetime</text>
   <text x="450" y="48" text-anchor="middle" class="sub">Energy and material are two axes; these are the other three. All kernel-checked (GaiaSimulation.lean).</text>
 
   <!-- dividers -->
@@ -22,22 +22,22 @@
   <line x1="600" y1="70" x2="600" y2="382" stroke="#c8c0aa"/>
 
   <!-- Panel A: Reversibility -->
-  <text x="167" y="88" class="pnl">Reversibility</text>
+  <text x="167" y="88" class="pnl">Stock vs flow</text>
   <line x1="60" y1="340" x2="280" y2="340" stroke="#1a1a1a" stroke-width="1"/>
   <!-- Landauer bar (irreversible) 10^49 -> small -->
   <rect x="95" y="315" width="48" height="25" fill="#b23a2b"/>
   <text x="119" y="356" class="lbl" fill="#b23a2b">Landauer</text>
-  <text x="119" y="368" class="val" fill="#b23a2b">10⁴⁹ (irrev.)</text>
+  <text x="119" y="368" class="val" fill="#b23a2b">10⁴⁹ (1 s of L☉ flow)</text>
   <!-- Lloyd bar (reversible) 10^81 -> tall -->
   <rect x="195" y="117" width="48" height="223" fill="#1f6e43"/>
   <text x="219" y="356" class="lbl" fill="#1f6e43">Lloyd</text>
-  <text x="219" y="368" class="val" fill="#1f6e43">10⁸¹ (rev.)</text>
+  <text x="219" y="368" class="val" fill="#1f6e43">10⁸¹ (M☉c² stock)</text>
   <!-- gap bracket -->
   <line x1="163" y1="315" x2="163" y2="117" stroke="#8b6914" stroke-width="1.2"/>
   <line x1="158" y1="315" x2="163" y2="315" stroke="#8b6914" stroke-width="1.2"/>
   <line x1="158" y1="117" x2="163" y2="117" stroke="#8b6914" stroke-width="1.2"/>
-  <text x="167" y="108" class="key" fill="#8b6914">≥ 10³⁰×</text>
-  <text x="167" y="222" class="val" fill="#8b6914" transform="rotate(-90 167 222)">reversible headroom</text>
+  <text x="167" y="108" class="key" fill="#8b6914">≈ 7×10³¹×</text>
+  <text x="167" y="222" class="val" fill="#8b6914" transform="rotate(-90 167 222)">stock/flow × reversibility</text>
 
   <!-- Panel B: Latency -->
   <text x="452" y="88" class="pnl">Latency</text>

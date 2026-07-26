@@ -312,9 +312,10 @@ deferred Mathlib infrastructure. -/
 
 /-! # Part 4: What's Still Open?
 
-The sorry frontier -- 16 open sorry tokens as of session 647 (814
-closed). Live numbers: `.sorry-db` / `make sorry-stats`; the dashboard
-at physproof.thisness.us tracks the frontier in real time. -/
+The sorry frontier -- 24 open sorry tokens as of session 738 (682
+provenance-verified closed), most of them permanent-by-design paper
+admissions. Live numbers: `.sorry-db` / `make sorry-stats`; the
+dashboard at physproof.thisness.us tracks the frontier in real time. -/
 
 -- The frontier splits into two very different halves:
 -- 1. 8 permanent admissions (status: stuck, tagged permanent-by-design):

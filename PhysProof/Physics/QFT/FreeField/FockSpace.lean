@@ -5143,12 +5143,12 @@ private lemma annihilation_memℓp_of_finite (f : h) (Ψ : BoseFockSpace h) (N :
     commutator-vs-anticommutator sign is the root cause of the asymmetry
     (boson `+‖a(f)ψ‖²` unbounded vs fermion `−` cross-term capped at `‖f‖`).
 
-    **Build-queue referent (the open `sorry`).** The full proof needs the
-    general sector-level CCR operator identity (only the vacuum case
-    `ccr_vacuum` is currently proved) + the completion lift (cf.
-    `creationH_adjoint`, session 650) + the finite-support branch resolution
-    and assembly. Estimate ~200–300 LOC in this file; no Mathlib blocker
-    (charter Layer 1).
+    **Closed (session 653).** The former build-queue referent here is
+    discharged: the general sector-level CCR identity
+    (`ccr_sectorH_zero`/`_succ`), the completion lift (cf.
+    `creationH_adjoint`, session 650), and the finite-particle branch
+    resolution were assembled into the finite-particle-domain theorem
+    below in session 653; no open `sorry` remains in this file.
 
     **References.** Reed & Simon Vol. I §VIII.5; Bratteli–Robinson Vol. 2
     Prop. 5.2.3; Haag, *Local Quantum Physics* §II.1. -/

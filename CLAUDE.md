@@ -285,15 +285,19 @@ compiling the paper *The In-Verse Elephant, Compiled*
   records the 4-vs-3 partition: four gaps have `Unit`-inhabited
   witness types, three have `PLift Empty`.
 
-- **`SheafOfSorries.lean`** — paper §5-§6 cohomological skeleton
-  (research direction per §6's explicit disclaimer). `ModuleDAG`
-  structure + `ImportLE` preorder + five axioms
-  (`H0_global_sections_axiom`, `H1_cech_blocked_axiom`,
-  `H2_cech_cornucopia_axiom`, and two paper-§6 falsifier axioms).
-  Axioms are the honest Lean idiom for "stated, not attempted";
-  `theorem ... := sorry` would imply future intent to discharge. Full
-  Tier 4 (Mathlib Čech cohomology + `scripts/export-module-import-graph.py`)
-  is deferred until Mathlib's Alexandrov-sheaf infrastructure stabilizes.
+- **`SheafOfSorries.lean`** — paper §5-§6 cohomological skeleton,
+  since upgraded (s711/s713) from its original five-axiom form.
+  `ModuleDAG` structure + `ImportLE` preorder; the three H-axioms of
+  the s306 publication are now definitional Props with **proved**
+  `_unconditional` theorems (`H0_global_sections_unconditional`
+  universal + `H1_cech_blocked_unconditional` nondegenerate
+  hollow-triangle witness, both s711; `H2_cech_cornucopia_unconditional`
+  tetrahedron witness, s713) over the in-house set-level Čech brick
+  `PhysProof/CategoryTheory/CechSetCohomology.lean` (s711, built
+  in-house per the charter). The two paper-§6 falsifier axioms and
+  their honest-sorry companions remain deliberately untouched — the
+  correspondence must be able to FAIL under their hypotheses — and
+  whether the LIVE project import graph has nontrivial Ĥ¹ stays open.
 
 - **`HonestGaps.lean`** — paper §8's three admitted gaps as
   permanent sorrys: `is_implies_ought_gap`, `predicate_extension_gap`,

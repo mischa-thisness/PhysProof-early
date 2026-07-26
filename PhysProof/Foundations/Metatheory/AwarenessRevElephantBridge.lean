@@ -184,10 +184,12 @@ theorem syntax_to_semantics_closure_via_A1
 
     The awareness scaffolding provides a structural four-condition
     predicate `IsAware ε` against which the P→Q gap becomes decidable
-    on Lean source. The closure is partial: `IsAware ε` is *strictly
-    weaker* than phenomenal consciousness (see four negative
-    propositions in Papers/awareness/ §4 and the docstring of
-    `Awareness.Core.IsAware`). What closes is *decidability*, not
+    on Lean source. The closure is partial: `IsAware ε` *entails no
+    phenomenal property* and claims no rank on a consciousness scale
+    (see the four negative propositions in Papers/awareness/ §4 and the
+    docstring of `Awareness.Core.IsAware`; the awareness paper's V4.0
+    retired the earlier "strictly weaker" ordering phrasing, since only
+    non-entailment was ever proved). What closes is *decidability*, not
     phenomenal experience.
 
     Proof: `rfl` — `IsAware S ε` is *defined* as the conjunction

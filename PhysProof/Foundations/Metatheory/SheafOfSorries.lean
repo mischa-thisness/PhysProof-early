@@ -82,9 +82,10 @@ discharge-against-itself.
   and **proved nondegenerately** via the hollow-triangle witness
   (`CechSet.TriangleWitness.h1Nontrivial_triangle`).
 - `H2CechCornucopia` — same shape at degree 2 for `.axiomDischarged`.
-  Companion restated; **one honest sorry** remains (the nondegenerate
-  hollow-tetrahedron witness is scoped, not built); a clearly-labeled
-  degenerate satisfiability theorem is proved on the empty DAG.
+  Companion restated and **proved nondegenerately** via the tetrahedron
+  witness (s713, `CechSet.TetrahedronWitness.h2Nontrivial_tetrahedron`);
+  a clearly-labeled degenerate satisfiability theorem is also proved on
+  the empty DAG.
 - The two paper-§6 falsifier axioms and their s647-marked companions
   are **untouched, deliberately**: the correspondence is supposed to
   be able to FAIL under their hypotheses (see below). Whether the
@@ -313,7 +314,7 @@ theorem H1_cech_blocked_unconditional :
     cover has trivial Ĥ² (`CechSet.h2_trivial_nil`) and no bucket is
     inhabited. Clearly labeled: this shows the definitional Prop is
     satisfiable and nothing more — the nondegenerate instance is
-    `H2_cech_cornucopia_unconditional` below (honest sorry). -/
+    `H2_cech_cornucopia_unconditional` below (proved s713). -/
 theorem H2_cech_cornucopia_satisfiable :
     ∃ (G : ModuleDAG) (classify : ClassifierRestriction),
       H2CechCornucopia G classify := by
@@ -515,7 +516,7 @@ example : registeredClaims.length = 5 := rfl
     `H0_global_sections_unconditional` PROVED (every compatible family
     glues), `H1_cech_blocked_unconditional` PROVED (nondegenerate
     hollow-triangle witness), `H2_cech_cornucopia_unconditional`
-    honest sorry (hollow-tetrahedron witness scoped, not built), and
+    PROVED (s713 tetrahedron witness), and
     the two falsifier companions retained UNTOUCHED as the s647
     undischargeable markers — their axioms are deliberately unproved
     and their sorrys are deliberately kept. The registration keeps all

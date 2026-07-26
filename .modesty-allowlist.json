@@ -25,6 +25,31 @@
       "file": "Papers/yang-mills/drafts/11-limits.tex",
       "match": "open companion",
       "reason": "LaTeX twin of the V0.1 pinned 'strong form is open' passage (see index.html entry). Rewrite at V0.2."
+    },
+    {
+      "file": "dashboard/src/html/glossary.js",
+      "match": "discharged against four axioms",
+      "reason": "Self-referential detector documentation: the modesty-audit glossary entry QUOTES the stale-discharge pattern as an example of what the detector hunts. Verified 2026-07-25 (s738 papers-accuracy audit)."
+    },
+    {
+      "file": "dashboard/src/html/glossary.js",
+      "match": "open sorry",
+      "reason": "Haag-Kastler entry claims 'the one open sorry in this arc lives in the companion LCQFT.lean' — verified TRUE 2026-07-25 (LCQFT.lean:429 carries a real sorry token); the detector resolves the cross-file mention against the wrong file. CAUTION: file-wide match — review at each glossary closed-sorry pass (s738)."
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "match": "ccr_axiom",
+      "reason": "False-axiom postmortem narration: the s239 ccr_axiom was found FALSE and removed s651; every mention narrates that history with in-context qualifiers (FALSE / removed / replacing). Honest engineering history, not drift (s738)."
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "match": "car_axiom",
+      "reason": "Retired-axiom narration: car_axiom discharged s654 ('is retired' in-sentence); mentions are the documented history. Honest engineering history, not drift (s738)."
+    },
+    {
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "match": "H0_global_sections_axiom",
+      "reason": "Historical design docstring: names the s306 axiom-schemas this module was built to REPLACE ('replaced by real Props' qualifier in-sentence; H1/H2 in the same sentence already pass the window). Verified 2026-07-25 (s738)."
     }
   ]
 }

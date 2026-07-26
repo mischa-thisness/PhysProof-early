@@ -47,8 +47,9 @@ For the PhysProof project, HS operators are essential because:
   former Fintype form was equivalent to finite-dimensionality of H)
 * `hilbertSchmidtNormSq` — ‖T‖²_HS = ∑ ‖Te_n‖² (Fintype-indexed ONB)
 * `IsTraceClass` — T is trace class: T = AB with A, B Hilbert-Schmidt
-* `hilbertSchmidt_isCompact` — HS operators are compact (OPEN sorry since the
-  2026-06-11 strengthening; needs finite-rank approximation)
+* `hilbertSchmidt_isCompact` — HS operators are compact (proved s649 via
+  finite-rank approximation, closing the sorry opened by the 2026-06-11
+  strengthening)
 * `compactSelfAdjoint_spectralDecomp` — spectral decomposition for self-adjoint
   operators on a finite-dimensional space
 * `positiveSelfAdjoint_sqrtExists` — positive self-adjoint ⟹ ∃ A, T = A²

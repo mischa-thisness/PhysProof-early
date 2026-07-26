@@ -20,7 +20,7 @@ intelligence'' can and cannot mean}
 \author{Mischa \quad\textit{with co-authorship by} Claude Opus 4.8 (V1)
 \textit{and} Claude Fable 5 (V2)\\
 \small PhysProof: Physics, Computation, and Information --- Formalised}
-\date{Version 2.0 \quad 2026-07-23}
+\date{Version 2.1 \quad 2026-07-26}
 
 \begin{document}
 \maketitle
@@ -127,7 +127,8 @@ proved.
 \section{Part 2, compiled: what the wrong code costs}
 The sequel defines cross-entropy operationally: keep the code optimized for
 $q$, feed it $p$-data, ask how inefficient exactly. Session 735 makes the
-reading exact (all genuine, \code{assert\_pure\_kernel}-guarded).
+reading exact (all genuine and sorry-free; every headline theorem
+\code{assert\_pure\_kernel}-guarded).
 \begin{theorem}[Mismatched-code bracket]
 \code{crossEntropy\_coding\_theorem}: for full-support $q$, the $q$-Shannon
 code is Kraft-admissible and $H_b(p,q)\le L(p,\ell_q)<H_b(p,q)+1$.
@@ -161,7 +162,8 @@ $xF'(x)=yF'(y)$ for all interior $x,y$, hence $F(x)=c\log x+d$ on $(0,1)$.
 \code{loss\_forced\_to\_neg\_log}: strict decrease pins $c<0$.
 \code{negLog\_chordMinAtTruth}: the converse, via $\log t\le t-1$. On the
 differentiable class, chord-minimality at truth holds \emph{iff} the loss is
-an affine image of the logarithm.
+$c\log x+d$ with $c\le 0$ --- an affine image of the logarithm with
+non-positive coefficient (the sign matters: $+\log x+d$ is chord-maximal).
 \end{theorem}
 Companions: \code{crossEntropy\_dirac} ($H(\delta_a,q)=-\log q_a$ --- the
 one-hot collapse behind ``cross-entropy loss''),

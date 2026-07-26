@@ -176,8 +176,8 @@ under-read the gaps.
 
 ## Policy: the three sorrys are PERMANENT (HonestGaps.lean idiom)
 
-Typed `sorry`, not `axiom`, so they stay visible in `.sorry-db` and land in the
-`stuck` bucket. Tagged `compression-intelligence` / `permanent-by-design` /
+Typed `sorry`, not `axiom`, so they stay visible in `.sorry-db`, carrying the
+`permanent` status. Tagged `compression-intelligence` / `permanent-by-design` /
 `DO NOT DISCHARGE`.
 
 CANDID (corrected by audit 2026-06-11, s646): the audit found the original

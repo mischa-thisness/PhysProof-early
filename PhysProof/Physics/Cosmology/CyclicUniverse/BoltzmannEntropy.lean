@@ -98,7 +98,9 @@ variable {D m : ℕ}
 /-- A **quantum-Boltzmann coarse-graining** of a `D`-dimensional Hilbert space into `m`
     macrostates, recorded in the energy eigenbasis (paper eqs. 10, 21). `M a` is the matrix
     of the orthogonal projector `Π_a` onto macrostate `H_a` (`M a i j = ⟨i|Π_a|j⟩`), and
-    `dim a = dim H_a`. The projectors are Hermitian, idempotent, and resolve the identity. -/
+    `dim a = dim H_a`. The projectors are Hermitian and resolve the identity (idempotency is
+    not encoded as a field; nonnegativity of `p_a` is carried as an explicit
+    hypothesis where it is needed). -/
 structure Coarsegraining (D m : ℕ) where
   /-- Energy-basis matrix of the projector `Π_a` onto macrostate `a`. -/
   M : Fin m → Matrix (Fin D) (Fin D) ℂ

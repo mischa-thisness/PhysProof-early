@@ -7,7 +7,7 @@ blocks: lattice_gap
 blockedBy: spectral_measure
 desc: Spectral gap <-> exponential correlation decay (Hastings-Koma / Nachtergaele-Sims)
 relevance: Unifies lattice gauge theory (confinement) with condensed matter (insulation) via shared spectral infrastructure
-diffRationale: 1 open sorry (logSobolev_implies_spectral_gap, restated 2026-06-11 with load-bearing LSI hypotheses; the former sorry-free body survives as hasMassGap_of_dirichletFormLink). Both clustering directions proved; exponential_decay_implies_spectral_gap exploits the trivial SpatialSeparation abstraction (see NOTE in proof).
+diffRationale: 0 open sorrys (logSobolev_implies_spectral_gap restated 2026-06-11 with load-bearing LSI hypotheses and proved s649 — the spectral-calculus step hcalc remains a stated hypothesis; the former sorry-free body survives as hasMassGap_of_dirichletFormLink). Both clustering directions proved; exponential_decay_implies_spectral_gap exploits the trivial SpatialSeparation abstraction (see NOTE in proof).
 ref: Nachtergaele & Sims, Commun. Math. Phys. 265 (2006)
 url: https://en.wikipedia.org/wiki/Spectral_gap
 links:
@@ -165,8 +165,9 @@ exponential_decay_implies_spectral_gap, formerly the file's one open sorry, is c
 a genuine proof that exploits the trivial SpatialSeparation abstraction (see the NOTE in
 its proof). The file also states a log-Sobolev pathway (Stroock-Zegarlinski) toward
 spectral gaps, connecting to the Eriksson lattice Yang-Mills program: the genuine
-implication logSobolev_implies_spectral_gap is an honest open sorry (restated 2026-06-11
-with load-bearing hypotheses), while the previously sorry-free version survives as the
+implication logSobolev_implies_spectral_gap is proved (restated 2026-06-11 with
+load-bearing hypotheses, closed s649; the spectral-calculus step is a stated
+hypothesis — see the in-proof comments), while the previously sorry-free version survives as the
 repackaging lemma hasMassGap_of_dirichletFormLink, whose link predicate is
 conclusion-shaped by construction.
 -/
@@ -1299,7 +1300,7 @@ beyond `0 < α`. The classical inequality is the instantiation where
 `dirichlet` its Dirichlet form — an instantiation not yet formalized.
 Theorems consuming this structure carry real content only to the extent
 that their other hypotheses tie the functionals down; see
-`logSobolev_implies_spectral_gap` (open sorry, load-bearing hypotheses)
+`logSobolev_implies_spectral_gap` (proved s649, load-bearing hypotheses)
 vs `hasMassGap_of_dirichletFormLink` (repackaging lemma).
 
 Reference: Gross, Amer. J. Math. 97 (1975) — original LSI;
@@ -1356,8 +1357,8 @@ its former docstring described; it records the CONCLUSION that the
   LSI(α) → Poincare(α) → gap(Ham) ≥ α/2
 must produce. It is kept as the explicit target of that chain — see
 `hasMassGap_of_dirichletFormLink` for the (trivial) reassembly and
-`logSobolev_implies_spectral_gap` for the genuine implication (open
-sorry). The session-153 docstring already disclosed the
+`logSobolev_implies_spectral_gap` for the genuine implication (proved
+s649). The session-153 docstring already disclosed the
 conclusion-encoding; this note makes it the headline.
 
 Reference: Stroock & Zegarlinski, J. Funct. Anal. 104 (1992), Sec. 3;
@@ -1383,7 +1384,7 @@ conclusion of this chain as a predicate") was accurate, but the former
 name and title overclaimed — this is the banned conditional-form shape,
 not a proof of the LSI → gap implication. The genuine implication, with
 load-bearing LSI hypotheses, is `logSobolev_implies_spectral_gap` below
-(open sorry). -/
+(proved s649). -/
 theorem hasMassGap_of_dirichletFormLink
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint)
