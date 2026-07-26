@@ -328,7 +328,9 @@ theorem asymptoticFreedomTest_consistent :
 /-! ## Interval disjointness: rigorous running -/
 
 /-- The α_s measurement intervals at M_Z and 1 TeV are disjoint.
-    M_Z upper: 0.1189, 1 TeV lower: 0.0829. Clearly separated.
+    1 TeV upper: 0.0923, M_Z lower: 0.1171 (gap 0.0248). Clearly separated.
+    (Direction note: `disjointFrom_of_upper_lt_lower m₁ m₂` needs m₁'s upper edge
+    below m₂'s lower edge, and here m₁ = 1 TeV, m₂ = M_Z.)
     This proves asymptotic freedom rigorously — accounting for uncertainties. -/
 theorem alpha_s_mz_tev_disjoint :
     alpha_s_1tev.disjointFrom alpha_s_mz := by

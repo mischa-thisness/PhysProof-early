@@ -93,7 +93,7 @@
 
 % --- Title data ---
 \title{\vspace{-10mm}\textbf{\Huge The Signed Riesz Representation Theorem}\\[4pt]
-  \LARGE\itshape an eighteen-session in-house construction}
+  \LARGE\itshape an eighteen-iteration in-house construction}
 
 \author{Mischa\\
   {\normalsize with co-authorship by Claude Opus 4.7 (1M context)}\\
@@ -101,7 +101,7 @@
   {\normalsize\itshape PhysProof: Physics, Computation, and Information --- Formalised}\\
   {\small Theorem-short \#1 in the PhysProof theorem-shorts series.}}
 \date{Version 0.1 \,\textbullet\, \today \,\textbullet\, Lean anchor:
-  \texttt{PhysProof/Analysis/Measure/SignedRiesz.lean:1178}
+  \texttt{PhysProof/Analysis/Measure/SignedRiesz.lean:1207}
   (closed session~419, iter-24, commit \texttt{624d9eac})}
 
 % --- Custom commands ---
@@ -118,7 +118,7 @@
   innermargin=8pt,outermargin=0pt]
 \small\noindent\textbf{Scope statement.}\enspace
 This paper reports the formal proof of one theorem:
-\Lean{signed\_riesz\_representation} (\texttt{PhysProof/Analysis/Measure/SignedRiesz.lean:1178}),
+\Lean{signed\_riesz\_representation} (\texttt{PhysProof/Analysis/Measure/SignedRiesz.lean:1207}),
 the signed Riesz--Markov--Kakutani representation theorem on compact
 pseudo-metrizable Hausdorff spaces. The theorem is closed sorry-free,
 classifier-\texttt{genuine}, and guarded by an \Lean{assert\_no\_sorry}
@@ -134,7 +134,7 @@ Clay-class contribution; signed Riesz is a measure-theory workhorse.
 \begin{abstract}
 \noindent We report the in-house Lean~4 formalisation of the signed
 Riesz--Markov--Kakutani representation theorem on compact pseudo-
-metrizable Hausdorff spaces. Mathlib version 4.30 carries the positive
+metrizable Hausdorff spaces. Mathlib at v4.30.0-rc1 carries the positive
 case as \texttt{MeasureTheory.RealRMK.rieszMeasure}; the signed
 extension lands here, sorry-free, via Hahn--Jordan decomposition of
 the functional and reassembly through Mathlib's

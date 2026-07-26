@@ -94,10 +94,10 @@
 <header class="masthead">
   <div class="eyebrow">PhysProof · Theorem Short #1 · May 2026</div>
   <h1 class="title">The Signed Riesz Representation Theorem</h1>
-  <h1 class="subtitle">An eighteen-session in-house construction</h1>
+  <h1 class="subtitle">An eighteen-iteration in-house construction</h1>
   <div class="byline">Mischa &nbsp;·&nbsp; <span style="color:var(--ink-dim)">with co-authorship by</span> Claude Opus 4.7 (1M context) <span style="color:var(--ink-dim)">per</span> <code>Claude.Nature.md</code></div>
   <div class="affil">PhysProof: Physics, Computation, and Information — Formalised.  An open-source Lean&nbsp;4 library.</div>
-  <div class="dateline">Version 0.1 · 2026-05-11 · Lean anchor: <code>PhysProof/Analysis/Measure/SignedRiesz.lean:1178</code> · closed session&nbsp;419, iter-24, commit&nbsp;<code>624d9eac</code></div>
+  <div class="dateline">Version 0.1 · 2026-05-11 · Lean anchor: <code>PhysProof/Analysis/Measure/SignedRiesz.lean:1207</code> · closed session&nbsp;419, iter-24, commit&nbsp;<code>624d9eac</code></div>
   <div class="disclaimer">
     <strong>Scope statement.</strong> This paper reports the formal proof of one theorem: <code>signed_riesz_representation</code>, the signed Riesz–Markov–Kakutani representation theorem on compact pseudo-metrizable Hausdorff spaces. The theorem is closed sorry-free, classifier-<code>genuine</code>, and guarded by an <code>assert_no_sorry</code> linter. The contribution is the formalisation (eighteen iterations across PhysProof sessions&nbsp;408–419) and its position in the project's in-house build queue — it discharges the measure-theoretic prerequisite of the Cybenko 1989 universal approximation theorem retirement, per the plan in <code>PhysProof/Axioms/MathLibDebt.lean:215-239</code>. This is not a Clay-class contribution; signed Riesz is a measure-theory workhorse.
   </div>
@@ -105,7 +105,7 @@
 
 <div class="abstract">
   <span class="hdr">Abstract</span>
-  We report the in-house Lean&nbsp;4 formalisation of the signed Riesz–Markov–Kakutani representation theorem on compact pseudo-metrizable Hausdorff spaces. Mathlib version&nbsp;4.30 carries the positive case as <code>MeasureTheory.RealRMK.rieszMeasure</code>; the signed extension lands here, sorry-free, via Hahn–Jordan decomposition of the functional and reassembly through Mathlib's <code>Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure</code>, <code>Measure.ext_of_integral_eq_on_compactlySupported</code>, and <code>CompactlySupportedContinuousMap.continuousMapEquiv</code>. The formalisation took eighteen autonomous-loop iterations across fourteen calendar sessions (PhysProof sessions 408–419). The construction discharges the measure-theoretic prerequisite of Cybenko 1989 universal approximation, per the retirement plan in <code>PhysProof/Axioms/MathLibDebt.lean</code>. We document the proof, the iteration arc, the dependency set, and the structural reasons the theorem is classifier-<code>genuine</code>.
+  We report the in-house Lean&nbsp;4 formalisation of the signed Riesz–Markov–Kakutani representation theorem on compact pseudo-metrizable Hausdorff spaces. Mathlib version&nbsp;4.30 carries the positive case as <code>MeasureTheory.RealRMK.rieszMeasure</code>; the signed extension lands here, sorry-free, via Hahn–Jordan decomposition of the functional and reassembly through Mathlib's <code>Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure</code>, <code>Measure.ext_of_integral_eq_on_compactlySupported</code>, and <code>CompactlySupportedContinuousMap.continuousMapEquiv</code>. The formalisation took eighteen autonomous-loop iterations (iters 7--24) across twelve calendar sessions (PhysProof sessions 408–419). The construction discharges the measure-theoretic prerequisite of Cybenko 1989 universal approximation, per the retirement plan in <code>PhysProof/Axioms/MathLibDebt.lean</code>. We document the proof, the iteration arc, the dependency set, and the structural reasons the theorem is classifier-<code>genuine</code>.
   <p style="margin-top:14px;margin-bottom:0;"><strong>Keywords.</strong> Riesz–Markov–Kakutani representation theorem; signed measure; Lean&nbsp;4; formal verification; Hahn–Jordan decomposition; Cybenko universal approximation theorem.</p>
 </div>
 
@@ -115,7 +115,7 @@
     <li><span class="n">1</span><a href="#sec1">Introduction</a></li>
     <li><span class="n">2</span><a href="#sec2">Statement of the theorem</a></li>
     <li><span class="n">3</span><a href="#sec3">Proof sketch</a></li>
-    <li><span class="n">4</span><a href="#sec4">The eighteen-session arc</a></li>
+    <li><span class="n">4</span><a href="#sec4">The eighteen-iteration arc</a></li>
     <li><span class="n">5</span><a href="#sec5">Dependencies</a></li>
     <li><span class="n">6</span><a href="#sec6">Why this is sorry-free</a></li>
     <li><span class="n">7</span><a href="#sec7">Limitations &amp; open questions</a></li>
@@ -134,12 +134,12 @@
 <p>This paper reports the in-house Lean&nbsp;4 formalisation of the signed case, closed across PhysProof sessions&nbsp;408–419 in eighteen iterations. Mathlib version&nbsp;4.30 carries the positive case as <code>MeasureTheory.RealRMK.rieszMeasure</code> in <code>Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real</code>. It does not, as of the present commit, carry the signed extension. The construction we report does not duplicate Mathlib's positive case: it consumes <code>RealRMK.rieszMeasure</code> as a subroutine on each Jordan piece of an in-house Hahn–Jordan decomposition of the functional. The headline theorem is</p>
 
 <div class="thm">
-<strong>Theorem</strong> (signed Riesz representation, <code>SignedRiesz.lean:1178</code>). For a continuous linear functional $\varphi : C(K, \mathbb{R}) \to_L[\mathbb{R}] \mathbb{R}$ on the space of real-valued continuous functions on a compact pseudo-metrizable Hausdorff space $K$, there exists a unique finite signed Borel measure $\mu$ on $K$ such that for every continuous $f$,
+<strong>Theorem</strong> (signed Riesz representation, <code>SignedRiesz.lean:1207</code>). For a continuous linear functional $\varphi : C(K, \mathbb{R}) \to_L[\mathbb{R}] \mathbb{R}$ on the space of real-valued continuous functions on a compact pseudo-metrizable Hausdorff space $K$, there exists a unique finite signed Borel measure $\mu$ on $K$ such that for every continuous $f$,
 $$\varphi(f) \;=\; \int_K f \, d\mu^+ \;-\; \int_K f \, d\mu^-,$$
 where $(\mu^+, \mu^-)$ is the canonical Jordan decomposition of $\mu$.
 </div>
 
-<p>The Lean declaration lives at <code>PhysProof/Analysis/Measure/SignedRiesz.lean:1178</code>, is closed sorry-free, and is guarded at the bottom of the file by <code>assert_no_sorry signed_riesz_representation</code>.</p>
+<p>The Lean declaration lives at <code>PhysProof/Analysis/Measure/SignedRiesz.lean:1207</code>, is closed sorry-free, and is guarded at the bottom of the file by <code>assert_no_sorry signed_riesz_representation</code>.</p>
 
 <p>The construction is named in <code>PhysProof/Axioms/MathLibDebt.lean:215-239</code> as the measure-theoretic prerequisite of Cybenko&nbsp;1989 universal approximation <span class="cite">[<a href="#ref-cybenko_1989">Cybenko 1989</a>]</span>, the retirement plan for the standing axiom <code>multivariate_continuous_to_shallow_relu_uat_axiom</code> per the project's session-397 Yang-Mills construction charter. Cybenko's §III proof routes through signed Riesz: the non-existence of a non-zero bounded linear functional vanishing on the span of $\{\sigma(w\cdot x + b) : w \in \mathbb{R}^n, b \in \mathbb{R}\}$ (for $\sigma$ a sigmoidal or, more permissively, a discriminatory function) is established by passing to the signed measure the functional corresponds to, then using a discriminatory-function lemma <span class="cite">[<a href="#ref-cybenko_1989">Cybenko 1989</a> Lemma 1]</span> to force the measure to be zero, which forces the functional to be zero. Closing signed Riesz is half of closing Cybenko; the other half — the ReLU discriminatory property — is in build at <code>PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean</code>.</p>
 
@@ -258,7 +258,7 @@ signed_riesz_representation  (headline ∃!, iter 24, ~70 LOC)</div>
 <p>The Cybenko-friendly corollary <code>signed_riesz_nonzero_measure</code> (<code>SignedRiesz.lean:1275</code>, ~7 LOC) follows immediately: for a non-zero functional $\varphi$, take $\mu := \text{signedRieszMeasure}\, \varphi$. If $\mu = 0$, then every integral against $\mu$'s Jordan parts is zero, hence $\varphi(f) = 0$ for every $f$, contradicting $\varphi \neq 0$. This is the form Cybenko's §III uses.</p>
 
 <!-- §4 Arc -->
-<h2 id="sec4">The eighteen-session arc</h2>
+<h2 id="sec4">The eighteen-iteration arc</h2>
 
 <p>The Lean construction took eighteen iterations across fourteen calendar sessions. We walk the arc here because the iteration structure is the contribution as much as the closed theorem is. Each iteration represents one autonomous-loop cycle in the project's proof workflow.</p>
 

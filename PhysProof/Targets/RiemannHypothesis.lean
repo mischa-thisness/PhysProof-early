@@ -124,7 +124,7 @@ breaks: The neatly-aligned tones suggest self-adjointness alone forces the criti
 -/
 
 /- REFERENCES
-PAPER: Berry & Keating, "H = xp and the Riemann zeros", Nonlinearity 12 (1999) 295-301
+PAPER: Berry & Keating, "H = xp and the Riemann zeros", in Supersymmetry and Trace Formulae, NATO ASI B370 (1999) 355-367
   url: https://doi.org/10.1088/0951-7715/12/4/301
   doi: 10.1088/0951-7715/12/4/301
   cited_by: 400
@@ -346,7 +346,7 @@ of April 2026; the axiom remains a Mathlib-debt entry. -/
     a universal critical-line decomposition for nontrivial zeta zeros.
 
     **Mathematical content** (Berry-Keating, *Nonlinearity* 12 (1999)
-    295-301; Hilbert-Polya program 1914): there exists a separable
+    355-367; Hilbert-Polya program, unpublished c.1912-14): there exists a separable
     complete complex Hilbert space `H` and a self-adjoint unbounded
     operator on `H` whose point spectrum, mapped through the substitution
     `s = 1/2 + i·t`, gives exactly the nontrivial zeros of the Riemann
@@ -363,7 +363,7 @@ of April 2026; the axiom remains a Mathlib-debt entry. -/
     etc.) rather than immediately destructuring the existential. Path
     β projection theorems make these accesses uniform.
 
-    **References.** Berry & Keating, *Nonlinearity* 12 (1999) 295-301;
+    **References.** Berry & Keating, NATO ASI B370 (1999) 355-367;
     Connes, *Selecta Math.* 5 (1999) 29-106; Hilbert-Polya program 1914. -/
 def BerryKeatingOperatorExistenceProperty : Prop :=
   ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
@@ -427,7 +427,7 @@ def BerryKeatingOperatorExistenceProperty : Prop :=
 
     **References:**
     - Berry & Keating, "H = xp and the Riemann zeros", Nonlinearity 12
-      (1999) 295-301;
+      (1999) 355-367;
     - Connes, "Trace formula in noncommutative geometry and the zeros
       of the Riemann zeta function", Selecta Math. 5 (1999) 29-106;
     - Hilbert-Polya program (1914). -/
