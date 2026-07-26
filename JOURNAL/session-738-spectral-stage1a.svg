@@ -1,0 +1,102 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (34, 28, 470, 15, "Session 738 - Spectral theorem, one measurability grade down")
+  (34, 45, 430, 10, "diagonal Riesz-Markov measures: the honest replacement for an over-quantified axiom")
+  (774, 22, 100, 10, "SORRY-FREE")
+  (46, 74, 210, 11, "TEST TONES f in C_c(R,R)")
+  (300, 128, 40, 11, "RMK")
+  (360, 74, 190, 11, "MEASURE  mu_v  on  sigma(T)")
+  (360, 196, 210, 10, "area = ||v||^2   (Born-rule energy law)")
+  (628, 74, 150, 11, "POLARIZATION")
+  (628, 176, 250, 10, "4 diagonal reads  ->  <x, E(S) y>")
+  (628, 214, 250, 10, "next: E(S) via Lax-Milgram -> tie  (OPEN)")
+  (34, 236, 470, 11, "Riesz-Markov turns how-much-energy-each-tone-extracts into a genuine distribution of energies")
+  (34, 268, 360, 10, "mu_v(R)=||v||^2  .  475 code LOC  .  axioms: propext, choice, Quot.sound")
+  (600, 268, 280, 9, "PhysProof . session 738 . Stage 1a . commit fde959dae")
+-->
+<defs>
+  <linearGradient id="bg738" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0b1020"/>
+    <stop offset="1" stop-color="#0a0e18"/>
+  </linearGradient>
+  <linearGradient id="dens738" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#164e63" stop-opacity="0.15"/>
+    <stop offset="1" stop-color="#22d3ee" stop-opacity="0.85"/>
+  </linearGradient>
+  <marker id="ar738" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L6,3 L0,6 Z" fill="#7dd3fc"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="900" height="300" fill="url(#bg738)"/>
+<rect x="0" y="0" width="6" height="300" fill="#22d3ee" opacity="0.45"/>
+
+<!-- title band -->
+<text x="34" y="28" font-size="15" fill="#e6f6ff" font-style="italic">Session 738 · Spectral theorem, one measurability grade down</text>
+<text x="34" y="45" font-size="10" fill="#8fb4ff">diagonal Riesz–Markov measures: the honest replacement for an over-quantified axiom</text>
+<!-- honesty badge: the diagonal layer is genuine, sorry-free -->
+<rect x="766" y="12" width="112" height="20" rx="10" fill="#052e1a" stroke="#34d399" stroke-width="1"/>
+<text x="774" y="26" font-size="10" fill="#6ee7b7">SORRY-FREE</text>
+
+<!-- ===== Panel A: test tones feeding the functional ===== -->
+<text x="46" y="74" font-size="11" fill="#7dd3fc">TEST TONES  f ∈ C_c(ℝ,ℝ)</text>
+<g stroke="#38bdf8" fill="none" stroke-width="1.4">
+  <path d="M46,100 q14,-16 28,0 q14,16 28,0" opacity="0.9"/>
+  <path d="M46,120 q10,-22 20,0 q10,22 20,0 q10,-14 20,0" opacity="0.75"/>
+  <path d="M46,140 q18,-10 36,0 q18,10 36,0" opacity="0.6"/>
+</g>
+<!-- the positive functional box -->
+<rect x="150" y="92" width="110" height="58" rx="6" fill="#0e1a33" stroke="#38bdf8" stroke-width="1.2"/>
+<text x="205" y="116" font-size="11" fill="#e6f6ff" text-anchor="middle">Λ_v(f) =</text>
+<text x="205" y="134" font-size="11" fill="#cbe6ff" text-anchor="middle">Re⟨v, f(T)v⟩</text>
+<text x="205" y="147" font-size="8" fill="#6b8fd6" text-anchor="middle">positive:  √f·√f trick</text>
+<path d="M104,120 L148,120" stroke="#7dd3fc" stroke-width="1.4" marker-end="url(#ar738)"/>
+
+<!-- RMK arrow to the measure -->
+<path d="M262,121 L352,121" stroke="#7dd3fc" stroke-width="1.6" marker-end="url(#ar738)"/>
+<text x="300" y="114" font-size="11" fill="#a5f3fc" text-anchor="middle">RMK</text>
+
+<!-- ===== Panel B: the resulting spectral measure over sigma(T) ===== -->
+<text x="360" y="74" font-size="11" fill="#a5f3fc">MEASURE  μ_v  on  σ(T)</text>
+<!-- density silhouette over an interval axis -->
+<path d="M360,182 L360,150 Q392,96 424,132 Q452,164 470,120 Q490,96 512,150 Q536,182 560,182 Z"
+      fill="url(#dens738)" stroke="#22d3ee" stroke-width="1.1"/>
+<line x1="356" y1="182" x2="576" y2="182" stroke="#5b7bb0" stroke-width="1"/>
+<!-- spectrum ticks -->
+<g stroke="#5b7bb0" stroke-width="1">
+  <line x1="360" y1="182" x2="360" y2="188"/>
+  <line x1="466" y1="182" x2="466" y2="188"/>
+  <line x1="560" y1="182" x2="560" y2="188"/>
+</g>
+<text x="360" y="180" font-size="8" fill="#7f9bce" transform="rotate(-90 360 180)">−‖T‖</text>
+<text x="466" y="180" font-size="8" fill="#7f9bce" transform="rotate(-90 466 180)">0</text>
+<text x="560" y="180" font-size="8" fill="#7f9bce" transform="rotate(-90 560 180)">+‖T‖</text>
+<text x="360" y="196" font-size="10" fill="#67e8f9">area = ‖v‖²   (Born-rule energy law)</text>
+
+<!-- ===== Panel C: polarization + open seam ===== -->
+<text x="628" y="74" font-size="11" fill="#c4b5fd">POLARIZATION</text>
+<!-- four diagonal read dots combining to an off-diagonal node -->
+<g>
+  <circle cx="640" cy="98" r="4" fill="#a78bfa"/><text x="650" y="101" font-size="8" fill="#cbb8ff">μ_{x+y}</text>
+  <circle cx="640" cy="118" r="4" fill="#a78bfa"/><text x="650" y="121" font-size="8" fill="#cbb8ff">μ_{x−y}</text>
+  <circle cx="640" cy="138" r="4" fill="#a78bfa"/><text x="650" y="141" font-size="8" fill="#cbb8ff">μ_{x−iy}</text>
+  <circle cx="640" cy="158" r="4" fill="#a78bfa"/><text x="650" y="161" font-size="8" fill="#cbb8ff">μ_{x+iy}</text>
+  <circle cx="820" cy="128" r="6" fill="#0e1a33" stroke="#c4b5fd" stroke-width="1.4"/>
+  <path d="M646,98 Q770,100 814,124" stroke="#7c6bd6" stroke-width="0.9" fill="none"/>
+  <path d="M646,118 Q760,120 814,126" stroke="#7c6bd6" stroke-width="0.9" fill="none"/>
+  <path d="M646,138 Q760,136 814,130" stroke="#7c6bd6" stroke-width="0.9" fill="none"/>
+  <path d="M646,158 Q770,156 814,132" stroke="#7c6bd6" stroke-width="0.9" fill="none"/>
+</g>
+<text x="628" y="176" font-size="10" fill="#cbb8ff">4 diagonal reads → ⟨x, E(S) y⟩</text>
+<!-- OPEN seam: the tie is not yet proved -->
+<rect x="626" y="188" width="252" height="34" rx="5" fill="none" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="636" y="204" font-size="10" fill="#fbbf24">next: E(S) via Lax–Milgram → the tie</text>
+<text x="636" y="217" font-size="9" fill="#d99a3a" font-style="italic">boundedBorelPVM_tie  ·  OPEN (Stage-1 session 2)</text>
+
+<!-- principle caption -->
+<text x="34" y="236" font-size="11" fill="#bfe6ff">Riesz–Markov turns “how much energy each test tone extracts” into a genuine distribution of energies.</text>
+
+<!-- metrics footer + attribution -->
+<line x1="34" y1="248" x2="866" y2="248" stroke="#1e2b48" stroke-width="1"/>
+<text x="34" y="268" font-size="10" fill="#9fb8e6">μ_v(ℝ)=‖v‖²  ·  475 code LOC  ·  axioms: propext, choice, Quot.sound</text>
+<text x="600" y="268" font-size="9" fill="#5b7bb0" font-style="italic">PhysProof · session 738 · Stage 1a · commit fde959dae</text>
+</svg>

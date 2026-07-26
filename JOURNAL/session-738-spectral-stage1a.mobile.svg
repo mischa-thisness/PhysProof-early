@@ -1,0 +1,85 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  (24, 40, 400, 20, "Session 738")
+  (24, 66, 410, 14, "Spectral theorem, one grade down")
+  (24, 90, 410, 13, "diagonal Riesz-Markov measures")
+  (300, 116, 130, 13, "SORRY-FREE")
+  (24, 150, 400, 15, "1. TEST TONES  f in C_c")
+  (24, 300, 400, 15, "2. MEASURE mu_v on sigma(T)")
+  (24, 470, 400, 14, "area = ||v||^2  (energy law)")
+  (24, 520, 400, 15, "3. POLARIZATION -> off-diag")
+  (24, 690, 400, 14, "Riesz-Markov: tone-response")
+  (24, 710, 400, 14, "table becomes an energy measure")
+  (24, 762, 410, 13, "475 LOC . axiom-clean")
+  (24, 786, 410, 12, "session 738 . Stage 1a")
+-->
+<defs>
+  <linearGradient id="bgm738" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#0a0e18"/>
+  </linearGradient>
+  <linearGradient id="densm738" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#164e63" stop-opacity="0.15"/>
+    <stop offset="1" stop-color="#22d3ee" stop-opacity="0.85"/>
+  </linearGradient>
+  <marker id="arm738" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L6,3 L0,6 Z" fill="#7dd3fc"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="460" height="820" fill="url(#bgm738)"/>
+<rect x="0" y="0" width="7" height="820" fill="#22d3ee" opacity="0.45"/>
+
+<text x="24" y="46" font-size="20" fill="#e6f6ff" font-style="italic">Session 738</text>
+<text x="24" y="70" font-size="15" fill="#cbe6ff">Spectral theorem, one grade down</text>
+<text x="24" y="92" font-size="13" fill="#8fb4ff">diagonal Riesz–Markov measures</text>
+<rect x="292" y="102" width="150" height="26" rx="13" fill="#052e1a" stroke="#34d399" stroke-width="1.2"/>
+<text x="304" y="120" font-size="13" fill="#6ee7b7">SORRY-FREE</text>
+
+<!-- 1. test tones -->
+<text x="24" y="154" font-size="15" fill="#7dd3fc">1 · TEST TONES  f ∈ C_c(ℝ,ℝ)</text>
+<g stroke="#38bdf8" fill="none" stroke-width="1.8">
+  <path d="M28,186 q22,-22 44,0 q22,22 44,0"/>
+  <path d="M28,214 q16,-30 32,0 q16,30 32,0 q16,-18 32,0" opacity="0.8"/>
+</g>
+<rect x="250" y="176" width="170" height="60" rx="8" fill="#0e1a33" stroke="#38bdf8" stroke-width="1.4"/>
+<text x="335" y="200" font-size="14" fill="#e6f6ff" text-anchor="middle">Λ_v(f) =</text>
+<text x="335" y="220" font-size="14" fill="#cbe6ff" text-anchor="middle">Re⟨v, f(T)v⟩</text>
+<path d="M120,206 L246,206" stroke="#7dd3fc" stroke-width="1.8" marker-end="url(#arm738)"/>
+<text x="150" y="256" font-size="13" fill="#a5f3fc">↓  positivity: √f·√f trick</text>
+
+<!-- 2. measure -->
+<text x="24" y="304" font-size="15" fill="#a5f3fc">2 · MEASURE  μ_v  on  σ(T)</text>
+<path d="M40,452 L40,380 Q120,300 200,362 Q270,414 320,320 Q370,300 420,384 L420,452 Z"
+      fill="url(#densm738)" stroke="#22d3ee" stroke-width="1.4"/>
+<line x1="36" y1="452" x2="424" y2="452" stroke="#5b7bb0" stroke-width="1.2"/>
+<g stroke="#5b7bb0" stroke-width="1.2">
+  <line x1="40" y1="452" x2="40" y2="460"/>
+  <line x1="230" y1="452" x2="230" y2="460"/>
+  <line x1="420" y1="452" x2="420" y2="460"/>
+</g>
+<text x="30" y="476" font-size="12" fill="#7f9bce">−‖T‖</text>
+<text x="224" y="476" font-size="12" fill="#7f9bce">0</text>
+<text x="408" y="476" font-size="12" fill="#7f9bce">+‖T‖</text>
+<text x="24" y="498" font-size="14" fill="#67e8f9">area = ‖v‖²  (Born-rule energy law)</text>
+
+<!-- 3. polarization + open seam -->
+<text x="24" y="528" font-size="15" fill="#c4b5fd">3 · POLARIZATION → off-diagonal</text>
+<g>
+  <circle cx="44" cy="560" r="5" fill="#a78bfa"/><text x="56" y="564" font-size="12" fill="#cbb8ff">μ_{x+y}</text>
+  <circle cx="44" cy="586" r="5" fill="#a78bfa"/><text x="56" y="590" font-size="12" fill="#cbb8ff">μ_{x−y}</text>
+  <circle cx="44" cy="612" r="5" fill="#a78bfa"/><text x="56" y="616" font-size="12" fill="#cbb8ff">μ_{x−iy}</text>
+  <circle cx="44" cy="638" r="5" fill="#a78bfa"/><text x="56" y="642" font-size="12" fill="#cbb8ff">μ_{x+iy}</text>
+  <circle cx="380" cy="600" r="8" fill="#0e1a33" stroke="#c4b5fd" stroke-width="1.6"/>
+  <text x="330" y="576" font-size="12" fill="#cbb8ff">⟨x,E(S)y⟩</text>
+  <path d="M150,560 Q300,566 372,596" stroke="#7c6bd6" stroke-width="1.1" fill="none"/>
+  <path d="M150,612 Q300,606 372,602" stroke="#7c6bd6" stroke-width="1.1" fill="none"/>
+</g>
+<rect x="24" y="654" width="412" height="30" rx="6" fill="none" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="34" y="674" font-size="13" fill="#fbbf24">next: E(S) via Lax–Milgram → the tie · OPEN</text>
+
+<!-- caption + footer -->
+<text x="24" y="712" font-size="14" fill="#bfe6ff">Riesz–Markov: a tone-response table</text>
+<text x="24" y="732" font-size="14" fill="#bfe6ff">becomes a genuine energy measure.</text>
+<line x1="24" y1="748" x2="436" y2="748" stroke="#1e2b48" stroke-width="1"/>
+<text x="24" y="768" font-size="13" fill="#9fb8e6">μ_v(ℝ)=‖v‖² · 475 LOC · axiom-clean</text>
+<text x="24" y="790" font-size="12" fill="#5b7bb0" font-style="italic">PhysProof · session 738 · Stage 1a</text>
+</svg>
