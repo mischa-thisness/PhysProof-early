@@ -7,26 +7,6 @@
       "reason": "Abandoned-plan postmortem (s336): the axiom was PROPOSED and never created; the 'Why this was abandoned' qualifier sits one paragraph above the qualifier window. Honest engineering history, not drift."
     },
     {
-      "file": "Papers/yang-mills/index.html",
-      "match": "courant_fischer_intermediate_k_axiom",
-      "reason": "V0.1 (2026-05-11) commit-pinned snapshot; the axiom was live at the pin (deleted 2026-05-26, ST-A8). The paper's own §6 carries the explicit evolution disclaimer. Refresh the §7 table at V0.2."
-    },
-    {
-      "file": "Papers/yang-mills/drafts/07-axioms.tex",
-      "match": "courant_fischer_intermediate_k_axiom",
-      "reason": "LaTeX twin of the V0.1 pinned §7 axiom table (see index.html entry). Refresh at V0.2."
-    },
-    {
-      "file": "Papers/yang-mills/index.html",
-      "match": "open companion",
-      "reason": "V0.1 (2026-05-11) pinned snapshot: lattice_to_wightman_unconditional_strong was open at the pin and closed in session 450, after publication. §6 evolution disclaimer applies. Rewrite the §6.4 'strong form is open' passage at V0.2."
-    },
-    {
-      "file": "Papers/yang-mills/drafts/11-limits.tex",
-      "match": "open companion",
-      "reason": "LaTeX twin of the V0.1 pinned 'strong form is open' passage (see index.html entry). Rewrite at V0.2."
-    },
-    {
       "file": "dashboard/src/html/glossary.js",
       "match": "discharged against four axioms",
       "reason": "Self-referential detector documentation: the modesty-audit glossary entry QUOTES the stale-discharge pattern as an example of what the detector hunts. Verified 2026-07-25 (s738 papers-accuracy audit)."
@@ -34,7 +14,7 @@
     {
       "file": "dashboard/src/html/glossary.js",
       "match": "open sorry",
-      "reason": "Haag-Kastler entry claims 'the one open sorry in this arc lives in the companion LCQFT.lean' — verified TRUE 2026-07-25 (LCQFT.lean:429 carries a real sorry token); the detector resolves the cross-file mention against the wrong file. CAUTION: file-wide match — review at each glossary closed-sorry pass (s738)."
+      "reason": "Haag-Kastler entry claims 'the one open sorry in this arc lives in the companion LCQFT.lean' \u2014 verified TRUE 2026-07-25 (LCQFT.lean:429 carries a real sorry token); the detector resolves the cross-file mention against the wrong file. CAUTION: file-wide match \u2014 review at each glossary closed-sorry pass (s738)."
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -50,6 +30,11 @@
       "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
       "match": "H0_global_sections_axiom",
       "reason": "Historical design docstring: names the s306 axiom-schemas this module was built to REPLACE ('replaced by real Props' qualifier in-sentence; H1/H2 in the same sentence already pass the window). Verified 2026-07-25 (s738)."
+    },
+    {
+      "file": "Papers/yang-mills/index.html",
+      "match": "courant_fischer_intermediate_k_axiom",
+      "reason": "V0.2 (2026-07-26) still lists this in the \u00a77 table pending the full rebuild from .axiom-stratification.json; the axiom was deleted 2026-05-26 and the V0.2 revision-history section names the table as not-yet-rebuilt. Re-review when \u00a77 is regenerated."
     }
   ]
 }

@@ -26,7 +26,7 @@ authoritative ledger.
 
 ### Pillar papers (5-pillar attack strategy, see `docs/STRATEGY.md`)
 
-- **`yang-mills/`** — *Yang-Mills Mass Gap — A Constructive Approach* (s447, 297 KB self-contained HTML, 13 sections, 109-node Figure 1, 38 bib entries). The first pillar paper. Status: **LIVE · V0.1 · published at [physproof.thisness.us/yang-mills](https://physproof.thisness.us/yang-mills)**.
+- **`yang-mills/`** — *Yang-Mills Mass Gap — A Constructive Approach* (s447, 297 KB self-contained HTML, 13 sections, 109-node Figure 1, 38 bib entries). The first pillar paper. Status: **LIVE · V0.2 · published at [physproof.thisness.us/yang-mills](https://physproof.thisness.us/yang-mills)**.
 
 - **`bootstrap/`** — *Digital Physics Bootstrap: It from Bit, Compiled*. Builds the It-from-Bit thesis from the 102-character Brainfuck gap detector. Status: **predraft · CHAPTER-PLAN v1 + 5/5 audits complete · drafting deferred**.
 
@@ -50,7 +50,7 @@ authoritative ledger.
 | quantum-cyclic-universe | V2.1 | 2026-07-26 | `Physics/Cosmology/CyclicUniverse/` (8 files) + `Validation/CosmologyGravity/CyclicUniverseTest.lean` | LIVE |
 | chiang-reply | V1.4 | 2026-07-26 | `Foundations/Metatheory/ChiangTest.lean` (1 file) | LIVE |
 | compression-intelligence | V2.1 | 2026-07-26 | `Foundations/InformationTheory/` (5 files) + `Foundations/Metatheory/CompressionIntelligence.lean` | LIVE |
-| yang-mills | V0.1 | 2026-05-11 | 109 YM-scope nodes, dashboard-wired | LIVE |
+| yang-mills | V0.2 | 2026-07-26 | 109 YM-scope nodes, dashboard-wired | LIVE |
 | bootstrap | predraft | 2026-05-11 | (audits done, drafting deferred) | not yet |
 | gup | predraft | 2026-05-11 | (audits done, §11 reframe required) | not yet |
 | riemann | predraft | 2026-05-11 | (audits done, two-track plan) | not yet |
