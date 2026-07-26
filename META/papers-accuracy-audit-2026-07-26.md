@@ -18,7 +18,7 @@ adjudication with independent re-verification of every load-bearing finding
 before amendment**; (4) amendments + erratum entries; (5) re-run audits +
 build + smoke.
 
-**Headline.** 4 critical, 16 major, ~35 minor/nit findings. 6 published
+**Headline.** 7 critical, 25 major, ~35 minor/nit findings. 6 published
 papers amended and redeployed; the 3 predraft pillars documented for
 pre-publication repair. Three agent findings were **rejected** on
 re-verification (§5) — the audit auditing itself.
@@ -459,3 +459,77 @@ separate `HTTP 413 "Request too large"` on one sync layer is the known
 payload-cap issue (see `memory/project_dashboard_payload_cap.md`) and is
 unrelated to this audit.
 
+
+
+---
+
+## 11. Yang-Mills (V0.1, pin `9a75b26f6`) — 3 criticals, all fixed
+
+The audit's most severe unit. Its *machine-checked* discipline is excellent —
+at the pin commit essentially every number, line, status and tag verifies,
+and Figure 1 reproduces node-for-node (109 = 97 green + 10 yellow + 1 orange
++ 1 red, recomputed from the generating script's own logic). The failures are
+concentrated in **prose the drafting agents wrote about the repo and the
+literature**.
+
+**YM-01 [CRITICAL] 23 fabricated axiom names in a file that has never
+existed.** The §7 table's last 23 rows named a `Wilson*` / `Schwinger*` /
+`ContinuumLimit*` / `OSReconstruction*` placeholder family attributed to
+`PhysProof/Foundations/Pregeometry/RPI.lean`. I verified independently:
+`git log --all -- '*RPI.lean'` is **empty** — the file has never existed at
+any commit — and each of the 23 names appears in exactly three places
+(`drafts/07-axioms.tex`, `index.html`, and the deployed bundle) and in **no
+Lean file at any commit**. This was false at publication, not stale. → all 23
+rows **excised from both surfaces** and replaced with an unconditional
+withdrawal note. I deliberately did **not** substitute the replacement list
+an agent proposed: enumerating the genuine in-scope remainder is a V0.2 job
+to be done from `.axiom-stratification.json`, not from a list I have not
+verified myself.
+
+**YM-02 [CRITICAL] a fabricated quotation, chronologically impossible.** §6.2
+presented as a direct quote: *"Streater and Wightman write that reflection
+positivity is «the magic that turns Euclidean field theory into a quantum
+field theory» [Streater & Wightman 1964, §2.4]."* Reflection positivity was
+introduced by **Osterwalder & Schrader in 1973** — nine years after that
+book. The attribution cannot be true. → quotation withdrawn, replaced with an
+unquoted statement correctly sourced to OS 1973, with the withdrawal named
+in place.
+
+**YM-03 [CRITICAL] Magnen–Rivasseau–Sénéor 1993 wrong on both load-bearing
+attributes.** The paper credited them with "a substantive mass-gap result" in
+(2+1) dimensions. Their 1993 work (CMP 155, 325–384) constructs
+**four**-dimensional SU(2) Yang-Mills with a fixed **infrared** cutoff and
+proves non-perturbative Slavnov identities — **no mass gap, and not 2+1
+dimensions**. → corrected in place with the withdrawal named.
+
+**Also fixed:** three cited Lean identifiers that do not exist
+(`plaquetteVariable_gauge_invariant` → `wilsonAction_gauge_invariant`;
+`lattice_yang_mills_existence_unconditional` →
+`lattice_to_wightman_unconditional`), "Stein's theorem" where the argument is
+Stone's, and "33 % — 33 of the 123 axioms" (33/123 = 26.8 %; a reported 33 %
+implies a numerator near 41).
+
+**Documented for V0.2, not amended:** the §7 scope mismatch (only 13 of the 51
+named axioms are in `scope_paths`; 15 are real axioms outside it, one of them
+the Riemann pillar's); Balaban's 1984–1989 programme cited three times to
+Glimm & Jaffe's 1987 textbook while a correct `balaban_1989` entry sits
+uncited (20 of 38 references are orphans, with `glimm_jaffe_1987` absorbing
+23 citations as a citation sink); Figure 1's yellow-node legend contradicting
+§5 and the generating script (all 10 yellow nodes are `status=done` —
+"axiom-discharged majority", not "open with a retirement plan", which are
+different epistemic positions for the paper's headline artefact); an axiom
+presented as open that was already a theorem at the pin; the Eriksson
+cross-walk prose summing to 33 against its own 39-row table (real split
+10/21/6/2); §8 contradicting §3 on which step is orange; and a false
+reproducibility claim (`build.sh` records no commit stamp, and Figure 1's
+"109" is a hardcoded literal in the generator).
+
+**Version resolved:** the paper prints **V0.1 / 2026-05-11** and git agrees on
+both fields; `docs/POST-PUBLICATION-PLAN.md` is wrong on both (it says V1 /
+2026-05-10). The README now matches the paper.
+
+Bibliography coverage was limited: 5 of 38 entries metadata-verified, because
+the WebSearch budget was exhausted by an earlier aborted run of this same
+audit. The five load-bearing unverified entries to prioritize next are
+`osterwalder_seiler_1978`, `reed_simon_1975`, `stone_1932`,
+`magnen_seneor_1976`, `brydges_federbush_1976`.
