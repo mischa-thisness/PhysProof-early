@@ -879,10 +879,25 @@ if [ ! -s "$PAYLOAD_FILE" ]; then
     exit 1
 fi
 
-# Cloudflare KV values have a 25MB limit. Fail at 8MB as a safety net.
+# Cloudflare KV values have a 25MB limit. Fail below it as a safety net.
+#
+# 2026-07-26: raised 8MB → 16MB. The payload had grown to ~8.33MB — about 55KB
+# of headroom — so the guard was set to fire on whatever landed next; 30 graph
+# annotations (~85KB of .sorry-db) tripped it. Raising the net is the honest
+# fix rather than deleting content to fit: nothing here is stale, and the real
+# KV ceiling is still 9MB away.
+#
+# ~1.9MB of the payload is `heartbeats`, which /api/sync writes to the same KV
+# key that sync-heartbeats.sh POSTs directly (routes.js "/api/sync" heartbeats
+# branch). That duplication is deliberate belt-and-braces, so it is NOT trimmed
+# here. The durable fix, when this net is approached again, is to split the
+# monolith into per-key syncs rather than to keep raising the number — the
+# client fetches this payload whole.
 PAYLOAD_SIZE=$(stat -c%s "$PAYLOAD_FILE" 2>/dev/null || stat -f%z "$PAYLOAD_FILE" 2>/dev/null || echo 0)
-if [ "$PAYLOAD_SIZE" -gt 8388608 ]; then
-    echo "  ❌ Payload too large (${PAYLOAD_SIZE} bytes > 8MB). Truncate CLAUDE.md or sorry-db."
+if [ "$PAYLOAD_SIZE" -gt 16777216 ]; then
+    echo "  ❌ Payload too large (${PAYLOAD_SIZE} bytes > 16MB, KV ceiling 25MB)."
+    echo "     Do NOT delete live content to fit — split the payload into"
+    echo "     per-key syncs (heartbeats is the largest separable block)."
     exit 1
 fi
 

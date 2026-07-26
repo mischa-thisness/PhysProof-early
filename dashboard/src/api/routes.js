@@ -507,7 +507,14 @@ export async function handleApiRequest(request, env, path, url) {
         const rlErr = checkRateLimit("/api/sync");
         if (rlErr) return rlErr;
         const rawBody = await request.text();
-        if (rawBody.length > 8 * 1024 * 1024) {
+        // 2026-07-26: 8 MiB → 16 MiB, mirroring the same raise in
+        // scripts/push-dashboard.sh (the two caps are a matched pair — raising
+        // only the client side turns a clean local failure into an HTTP 413).
+        // The payload had reached ~8.33 MiB with ~55 KB of headroom, so the
+        // guard was set to reject the next legitimate growth; it did. Same
+        // precedent as the /api/heartbeats cap raise above. Cloudflare's KV
+        // value ceiling (25 MB) applies per-key below, not to this body.
+        if (rawBody.length > 16 * 1024 * 1024) {
           return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
         }
         const body = JSON.parse(rawBody);
