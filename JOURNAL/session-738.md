@@ -146,11 +146,18 @@ sites on an inferred axiom name. I verified the guards are live and
   FockSpace, SheafOfSorries, Explore, AwarenessRevElephantBridge,
   CompressionIntelligence, BoltzmannEntropy, RiemannHypothesis,
   AsymptoticFreedomTest.
+- **Closed after the first write-up (wave 4):** the awareness A1 critical —
+  §5.2 now states the AST-length bound the Lean actually proves, with all
+  three qualifications named (awareness → V4.1, full erratum) — plus its
+  abstract-scope, native_decide-disclosure and Matveev/Parthey findings. And
+  bootstrap's `sorryAx` question, settled by *running* `#print axioms`
+  rather than reasoning about it: `it_from_bit` depends on the standard trio
+  plus **23 per-declaration `native_decide` axioms and no `sorryAx`** — so
+  the paper was wrong and the agent's inferred replacement
+  (`Lean.ofReduceBool`) was wrong too. Second instance of the same lesson.
 - **Still open:** yang-mills' V0.2 refresh list; the ~110 HTML-only
-  awareness paragraphs no one has fact-checked; the awareness A1 critical
-  (`K_hasGap_bounded`'s English claims prefix-free Kolmogorov complexity
-  where the Lean states an AST-length bound over a placeholder interpreter);
-  the proton-mass 4.4σ CODATA-2022 provenance gap.
+  awareness paragraphs no one has fact-checked; the proton-mass 4.4σ
+  CODATA-2022 provenance gap.
 
 **In plain language.** This was a museum re-checking every plaque against
 the objects in the cases. Most plaques were accurate. A few described a
