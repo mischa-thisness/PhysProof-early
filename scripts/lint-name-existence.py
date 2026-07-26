@@ -1,0 +1,647 @@
+#!/usr/bin/env python3
+"""lint-name-existence.py — fabrication lint for names the prose claims exist.
+
+The s738 class: a paper prints a Lean identifier, or names the file a
+declaration lives in, and **the thing has never existed**. This is not
+staleness and no existing detector sees it:
+
+  * `detect-modesty-drift.py` scans `Papers/` but only for the *under*-claim
+    direction — an axiom narrated as live after it was retired.
+  * `lint-name-claim.py` catches name-vs-statement contradictions, but only
+    inside Lean, and never looks at `Papers/`.
+  * `verify-paper-quotes.py` covers quotations against dated sources.
+
+None of them asks the prior question: *does the referent exist at all?* The
+session-738 all-papers audit found four instances that had shipped:
+
+  * 23 axiom names in the Yang-Mills §7 table (`WilsonActionGaugeInvariant`,
+    `SchwingerFunctionExists`, …) attributed to
+    `PhysProof/Foundations/Pregeometry/RPI.lean` — a file that has never
+    existed at any commit in this repository's history.
+  * `sun_restEnergy_suffices_wholeEarth_quantum`, listed in the Aware Sun's
+    Lean-anchor table as a *genuine* theorem. The real name is `..._abInitio`.
+  * `plaquetteVariable_gauge_invariant` and
+    `lattice_yang_mills_existence_unconditional`, cited in the Yang-Mills DAG
+    and witness-depth sections.
+
+Each shipped to the live dashboard. A reader who greps for any of them finds
+nothing, which is the worst possible outcome for a project whose whole claim is
+that its prose is checkable against its kernel.
+
+## What this lint does
+
+For every code span in the scanned surfaces it extracts the referent and sorts
+it into one of three buckets:
+
+[FABRICATED-NAME] (critical)
+    An identifier-shaped token that appears **nowhere** in the Lean source
+    implementation — not in `PhysProof/`, `scripts/`, `dashboard/src/`, the
+    state files, the Makefile, nor any dependency (Mathlib, Batteries, Lean
+    core). Either invented or renamed with no forwarding; both mislead a
+    reader who greps. The prose surfaces are excluded from the universe, so a
+    name cannot certify itself by appearing in the paper that invented it.
+
+[FABRICATED-PATH] (critical)
+    A `.lean` path that does not exist now **and never existed** at any commit
+    (`git log --all --diff-filter=A`). This is the RPI.lean signature.
+
+[MOVED-PATH] (medium)
+    A `.lean` path that does not exist now but *did* at some commit. Honest
+    staleness, not fabrication — a pinned paper may legitimately cite it, so
+    this is advisory and reported separately.
+
+Deliberately conservative. A token is only flagged when it appears in NO Lean
+file anywhere, which makes false positives cheap to avoid at the cost of
+missing renames-to-another-real-name. Prose words, tactic names, Lean/Mathlib
+declarations, non-Lean paths, URLs, and commands are filtered before the
+existence test runs. Structure fields, `private` declarations, and names
+introduced inside `example`/`have` blocks all pass simply by appearing in the
+token set.
+
+## Ground truth
+
+`--self-test` replays the four s738 fabrications and a control set of names
+that must NOT be flagged. Run it after any change to the filters:
+
+    python3 scripts/lint-name-existence.py --self-test
+
+Exit codes: 0 clean (or advisory-only), 1 on any critical finding under
+`--strict`. Stdlib only.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPORT = os.path.join(ROOT, ".name-existence-report.json")
+ALLOWLIST_NAME = ".name-existence-allowlist.json"
+
+# Surfaces whose prose makes checkable claims about the Lean source.
+SCAN_DIRS = ["Papers", "docs"]
+SCAN_ROOT_FILES = ["CLAUDE.md", "PROTOCOLS.md", "OPERATIONS.md", "README.md"]
+SCAN_EXTS = (".html", ".tex", ".md")
+
+# Auto-generated per-declaration renders: these mirror the source tree by
+# construction, so auditing them audits the generator, not hand-written prose.
+SKIP_PATH_PARTS = (
+    os.path.join("Papers", "modules"),
+    os.path.join("docs", "archive"),
+    os.path.join("docs", "audit-archive"),
+)
+
+# The implementation universe. The question this lint asks is not "is this a
+# Lean name?" but "does the thing the prose names exist anywhere in the system?"
+# — so JSON keys, Makefile variables, shell env vars and Python helpers all
+# count as real referents. Lean dependencies are included so Mathlib names pass.
+# The prose surfaces themselves are deliberately EXCLUDED: a fabricated name
+# does occur in the repo (in the paper that invented it), so including Papers/
+# would make every fabrication self-certifying.
+IMPL_TREES = ["PhysProof", "scripts", "dashboard/src", "data", "tests",
+              ".lake/packages"]
+IMPL_ROOT_FILES = ["Makefile", "lakefile.toml", "lean-toolchain"]
+IMPL_EXTS = (".lean", ".py", ".js", ".ts", ".json", ".jsonl", ".sh", ".toml",
+             ".yml", ".yaml", ".mk", ".css", ".html")
+# Untracked/dotfile state files that carry real key names.
+IMPL_DOTFILES_GLOB = (".sorry-db", ".axiom-stratification.json",
+                      ".proof-kind-summary.json", ".contagion-db",
+                      ".file-confidence.json", ".regime.json",
+                      ".axiom-dependency-matrix.json")
+
+# ---------------------------------------------------------------------------
+# Extraction
+# ---------------------------------------------------------------------------
+
+CODE_SPAN_PATTERNS = [
+    re.compile(r"<code>(.*?)</code>", re.S),      # HTML
+    re.compile(r"\\Lean\{([^{}]*)\}"),            # LaTeX, project macro
+    re.compile(r"\\code\{([^{}]*)\}"),            # LaTeX, project macro
+    re.compile(r"\\texttt\{([^{}]*)\}"),          # LaTeX, plain
+    re.compile(r"`([^`\n]+)`"),                   # Markdown
+]
+
+# A token worth existence-checking: snake_case, dotted, or CamelCase, long
+# enough not to be an accident. Must contain _ or . or an internal capital,
+# which is what distinguishes a Lean name from an English word.
+IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_.'!?₀-₉]*$")
+
+# Never existence-check these: Lean/Mathlib vocabulary, tactics, commands,
+# project shell/make/JSON vocabulary, and prose that happens to be in a code
+# span. Anything here is a *word*, not a claim that a declaration exists.
+STOPWORDS = {
+    # core keywords / vocabulary
+    "sorry", "sorryAx", "axiom", "theorem", "lemma", "def", "abbrev", "example",
+    "instance", "structure", "class", "inductive", "opaque", "noncomputable",
+    "private", "protected", "partial", "mutual", "where", "with", "match", "fun",
+    "let", "have", "show", "from", "by", "at", "in", "do", "if", "then", "else",
+    "Type", "Prop", "Sort", "True", "False", "Bool", "Nat", "Int", "Real", "List",
+    "Set", "Option", "Unit", "Empty", "Array", "String", "Char", "Float",
+    "import", "open", "namespace", "end", "section", "variable", "universe",
+    "deriving", "attribute", "macro", "notation", "syntax", "elab", "run_cmd",
+    # tactics
+    "rfl", "simp", "simpa", "decide", "native_decide", "norm_num", "linarith",
+    "nlinarith", "positivity", "ring", "ring1", "ring_nf", "omega", "field_simp",
+    "exact", "apply", "refine", "intro", "intros", "cases", "rcases", "obtain",
+    "constructor", "use", "unfold", "rw", "subst", "induction", "fin_cases",
+    "aesop", "trivial", "exfalso", "absurd", "contradiction", "push_neg",
+    "calc", "conv", "gcongr", "bound", "measurability", "continuity", "fun_prop",
+    "exact?", "apply?", "sorry?", "linear_combination", "abel", "group",
+    # project commands / guards / make targets
+    "assert_no_sorry", "assert_pure_kernel", "lake", "make", "lean", "python3",
+    "grep", "sed", "awk", "curl", "git", "node", "bash", "wc", "ls", "find",
+    "#check", "#print", "#eval", "#reduce", "#exit",
+    # honest-count vocabulary (project nouns, not declarations)
+    "genuine", "specified", "vacuous", "stuck", "open", "permanent", "stale",
+    "axiom_discharged", "axiomDischarged", "unclassified", "ready", "blocked",
+    "done", "attackable", "fatigued_blocker", "honest-unconditional",
+    "permanent-by-design", "honest-open-gap", "paper-admission",
+    "HONEST_OPEN_GAP", "DO", "NOT", "DISCHARGE", "TODO", "NOTE", "CANDID",
+    # Lean core axioms (declared in core, not in any scanned tree file)
+    "propext", "Classical.choice", "Quot.sound", "Lean.ofReduceBool",
+    "Lean.trustCompiler",
+}
+
+# Extensions that are not Lean source: a path claim about them is out of scope
+# for this lint (other checks cover script/doc paths).
+NON_LEAN_EXTS = (
+    ".md", ".py", ".sh", ".js", ".json", ".jsonl", ".html", ".tex", ".bib",
+    ".svg", ".png", ".pdf", ".yml", ".yaml", ".toml", ".txt", ".css", ".lock",
+    ".olean", ".log", ".db", ".prev", ".csv",
+)
+
+
+# A referent introduced as future work is a plan, not a claim of existence.
+# The Yang-Mills §7 retirement-plan column and the awareness "deferred to a
+# future Version 3" list both legitimately name files that do not exist yet;
+# flagging them would punish the charter's own build-queue discipline.
+PLANNING_RE = re.compile(
+    r"(a |the )?future\b|planned\b|will (be )?(house|live|contain|land|hold)"
+    r"|deferred\b|retirement (path|plan)|target file|scheduled\b|to be built"
+    r"|not yet (built|created|exist)|build queue|build-queue|forthcoming\b"
+    r"|would (house|live|contain)|prospective\b|intended (home|file)",
+    re.I)
+
+# Planning surfaces: predraft scaffolding and chapter plans are working notes,
+# not published claims. Findings there are advisory.
+ADVISORY_PATH_PARTS = ("predrafting", "CHAPTER-PLAN", "V2-SCOPE", "ARS-CONTEXT",
+                       "drafts")
+
+
+def is_advisory_surface(rel: str) -> bool:
+    return any(part in rel for part in ADVISORY_PATH_PARTS)
+
+
+def is_fragment(tok: str) -> bool:
+    """Leading/trailing underscore = a name fragment from a suffix/prefix table
+    (`_SU2`, `kpGeometricParameter_`), not a referent."""
+    return tok.startswith("_") or tok.endswith("_")
+
+
+def is_path_like(tok: str) -> bool:
+    return "/" in tok or tok.endswith(".lean")
+
+
+def name_present(tok: str, toks: set[str]) -> bool:
+    """Is this printed name backed by something in the Lean token universe?
+
+    For a dotted name the *head* is the discriminating component, not the
+    tail. `WilsonActionGaugeInvariant.placeholder` must not pass merely
+    because `placeholder` occurs in dozens of real `*.placeholder` axioms —
+    the question is whether `WilsonActionGaugeInvariant` exists at all. But
+    a real `Namespace.decl` often appears in source as bare `decl` inside
+    `namespace Namespace`, so requiring the full dotted string would
+    false-positive on most Mathlib references. Hence: full name, or head AND
+    tail both present.
+    """
+    if tok in toks:
+        return True
+    if "." not in tok:
+        return False
+    parts = [p for p in tok.split(".") if p]
+    if len(parts) < 2:
+        return False
+    head, tail = parts[0], parts[-1]
+    return head in toks and tail in toks
+
+
+def looks_like_ident(tok: str) -> bool:
+    if not IDENT_RE.match(tok):
+        return False
+    if len(tok) < 4:
+        return False
+    # Must look Lean-ish: an underscore, a dot-qualification, or internal caps.
+    has_us = "_" in tok
+    has_dot = "." in tok and not tok.endswith(".")
+    has_internal_cap = bool(re.search(r"[a-z][A-Z]", tok))
+    return has_us or has_dot or has_internal_cap
+
+
+def extract_spans(text: str) -> list[tuple[str, int, bool]]:
+    """Return (token, line, planned) for every code span.
+
+    `planned` is True when the 260 characters preceding the span carry
+    planning vocabulary — the window is generous because the qualifier often
+    sits at the head of a long sentence ("A future ... module housing a ...").
+    """
+    out = []
+    for pat in CODE_SPAN_PATTERNS:
+        for m in pat.finditer(text):
+            raw = m.group(1)
+            line = text.count("\n", 0, m.start()) + 1
+            # LaTeX escapes and HTML entities inside spans
+            raw = raw.replace("\\_", "_").replace("\\#", "#").replace("\\%", "%")
+            raw = raw.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+            raw = re.sub(r"<[^>]+>", " ", raw)         # nested markup
+            raw = re.sub(r"\\[a-zA-Z]+", " ", raw)     # residual macros
+            planned = bool(PLANNING_RE.search(text[max(0, m.start() - 260):m.start()]))
+            for tok in re.split(r"[\s,;:()\[\]{}<>=|+*&\"]+", raw):
+                tok = tok.strip().rstrip(".,;:").strip("`'\u2019")
+                if tok:
+                    out.append((tok, line, planned))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# The Lean token universe
+# ---------------------------------------------------------------------------
+
+def build_token_set(verbose: bool = False) -> set[str]:
+    """Every identifier-like token appearing anywhere in the implementation.
+
+    Deliberately a *token* set rather than a declaration index: structure
+    fields, private declarations, projections, JSON keys, Makefile variables
+    and names bound inside `example`/`have` blocks all legitimately appear in
+    prose, and a declaration-only index would false-positive on all of them.
+    """
+    toks: set[str] = set()
+    tok_re = re.compile(r"[A-Za-z_][A-Za-z0-9_.'₀-₉]*")
+    n_files = 0
+    targets = []
+    for tree in IMPL_TREES:
+        base = os.path.join(ROOT, tree)
+        if not os.path.isdir(base):
+            continue
+        for dirpath, _dirs, files in os.walk(base):
+            for fn in files:
+                if fn.endswith(IMPL_EXTS):
+                    targets.append(os.path.join(dirpath, fn))
+    for fn in list(IMPL_ROOT_FILES) + list(IMPL_DOTFILES_GLOB):
+        p = os.path.join(ROOT, fn)
+        if os.path.exists(p):
+            targets.append(p)
+    # Self-exclusion, two layers. (1) This file's own docstring and self-test
+    # fixtures name the very fabrications it hunts. (2) `dashboard/src/assets/
+    # *-paper.js` and `*-essay.js` are *bundled copies of the prose surfaces* —
+    # generated content, not implementation — so leaving them in would let a
+    # published paper certify its own invented names one step removed. Both
+    # holes were live until the s738 ground-truth run caught them.
+    selfpath = os.path.abspath(__file__)
+    def _is_prose_bundle(path: str) -> bool:
+        rel = os.path.relpath(path, ROOT)
+        return rel.startswith(os.path.join("dashboard", "src", "assets"))
+    targets = [t for t in targets
+               if os.path.abspath(t) != selfpath and not _is_prose_bundle(t)]
+    for path in targets:
+                n_files += 1
+                try:
+                    with open(path, "r", errors="replace") as fh:
+                        for line in fh:
+                            for t in tok_re.findall(line):
+                                toks.add(t)
+                                # index every component so `namespace Foo` +
+                                # bare `decl` both register, while the
+                                # head/tail rule in name_present() keeps a
+                                # fabricated head from riding a real tail
+                                if "." in t:
+                                    for part in t.split("."):
+                                        if part:
+                                            toks.add(part)
+                except OSError:
+                    continue
+    if verbose:
+        print(f"  indexed {len(toks)} tokens from {n_files} implementation files",
+              file=sys.stderr)
+    return toks
+
+
+_GIT_ADDED_CACHE: set[str] | None = None
+
+
+def path_ever_existed(relpath: str) -> bool:
+    """Did this path exist at any commit? Uses one git call, cached."""
+    global _GIT_ADDED_CACHE
+    if _GIT_ADDED_CACHE is None:
+        _GIT_ADDED_CACHE = set()
+        try:
+            out = subprocess.run(
+                ["git", "log", "--all", "--pretty=format:", "--name-only",
+                 "--diff-filter=AMR"],
+                cwd=ROOT, capture_output=True, text=True, timeout=180,
+            ).stdout
+            for ln in out.splitlines():
+                ln = ln.strip()
+                if ln.endswith(".lean"):
+                    _GIT_ADDED_CACHE.add(ln)
+                    _GIT_ADDED_CACHE.add(os.path.basename(ln))
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return relpath in _GIT_ADDED_CACHE or os.path.basename(relpath) in _GIT_ADDED_CACHE
+
+
+def load_allowlist() -> list[dict]:
+    path = os.path.join(ROOT, ALLOWLIST_NAME)
+    if not os.path.exists(path):
+        return []
+    try:
+        with open(path) as fh:
+            data = json.load(fh)
+    except (OSError, json.JSONDecodeError):
+        return []
+    entries = data.get("entries", []) if isinstance(data, dict) else data
+    return [e for e in entries
+            if isinstance(e, dict) and e.get("match") and e.get("reason")]
+
+
+def allowlisted(finding: dict, allowlist: list[dict]) -> dict | None:
+    for e in allowlist:
+        if e["match"] in finding["name"]:
+            if e.get("file") and e["file"] != finding["file"]:
+                continue
+            return e
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Scan
+# ---------------------------------------------------------------------------
+
+def iter_surfaces():
+    for d in SCAN_DIRS:
+        base = os.path.join(ROOT, d)
+        if not os.path.isdir(base):
+            continue
+        for dirpath, _dirs, files in os.walk(base):
+            rel_dir = os.path.relpath(dirpath, ROOT)
+            if any(rel_dir.startswith(p) for p in SKIP_PATH_PARTS):
+                continue
+            for fn in sorted(files):
+                if fn.endswith(SCAN_EXTS):
+                    yield os.path.join(dirpath, fn)
+    for fn in SCAN_ROOT_FILES:
+        p = os.path.join(ROOT, fn)
+        if os.path.exists(p):
+            yield p
+
+
+def scan(verbose: bool = False) -> dict:
+    toks = build_token_set(verbose=verbose)
+    allowlist = load_allowlist()
+    fabricated_name, fabricated_path, moved_path, allowed = [], [], [], []
+    planned, advisory = [], []
+    seen_name: set[tuple[str, str]] = set()
+    n_checked = 0
+
+    for path in iter_surfaces():
+        rel = os.path.relpath(path, ROOT)
+        try:
+            with open(path, "r", errors="replace") as fh:
+                text = fh.read()
+        except OSError:
+            continue
+
+        adv_surface = is_advisory_surface(rel)
+        for tok, line, is_planned in extract_spans(text):
+            if tok in STOPWORDS or is_fragment(tok):
+                continue
+
+            if is_path_like(tok):
+                if not tok.endswith(".lean"):
+                    continue
+                if tok.lower().endswith(NON_LEAN_EXTS[:0] or ()):  # no-op guard
+                    continue
+                cand = tok.lstrip("./")
+                n_checked += 1
+                if os.path.exists(os.path.join(ROOT, cand)):
+                    continue
+                # bare filename or partial path: accept if any tree file matches
+                hit = False
+                for tree in IMPL_TREES:
+                    tb = os.path.join(ROOT, tree)
+                    if not os.path.isdir(tb):
+                        continue
+                    for dirpath, _d, files in os.walk(tb):
+                        if os.path.basename(cand) in files:
+                            hit = True
+                            break
+                    if hit:
+                        break
+                if hit:
+                    continue
+                f = {"kind": "path", "name": tok, "file": rel, "line": line}
+                a = allowlisted(f, allowlist)
+                if a:
+                    f["reason"] = a["reason"]
+                    allowed.append(f)
+                elif is_planned:
+                    planned.append(f)
+                elif adv_surface:
+                    advisory.append(f)
+                elif path_ever_existed(cand):
+                    moved_path.append(f)
+                else:
+                    fabricated_path.append(f)
+                continue
+
+            if not looks_like_ident(tok):
+                continue
+            if tok.endswith(NON_LEAN_EXTS):
+                continue
+            n_checked += 1
+            if name_present(tok, toks):
+                continue
+            key = (tok, rel)
+            if key in seen_name:
+                continue
+            seen_name.add(key)
+            f = {"kind": "name", "name": tok, "file": rel, "line": line}
+            a = allowlisted(f, allowlist)
+            if a:
+                f["reason"] = a["reason"]
+                allowed.append(f)
+            elif is_planned:
+                planned.append(f)
+            elif adv_surface:
+                advisory.append(f)
+            else:
+                fabricated_name.append(f)
+
+    return {
+        "fabricated_name": fabricated_name,
+        "fabricated_path": fabricated_path,
+        "moved_path": moved_path,
+        "planned": planned,
+        "advisory_surface": advisory,
+        "allowlisted": allowed,
+        "stats": {
+            "referents_checked": n_checked,
+            "lean_tokens_indexed": len(toks),
+            "critical": len(fabricated_name) + len(fabricated_path),
+            "advisory": len(moved_path) + len(advisory),
+            "planned": len(planned),
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
+# Self-test: the s738 ground truth
+# ---------------------------------------------------------------------------
+
+MUST_FLAG = [
+    # the 23-name RPI.lean family (three representatives)
+    "WilsonActionGaugeInvariant.placeholder",
+    "SchwingerFunctionClusterDecomposition.placeholder",
+    "ReconstructedHamiltonianGap.placeholder",
+    # the Aware Sun anchor-table entry
+    "sun_restEnergy_suffices_wholeEarth_quantum",
+    # the two Yang-Mills DAG/witness-depth identifiers
+    "plaquetteVariable_gauge_invariant",
+    "lattice_yang_mills_existence_unconditional",
+]
+
+MUST_NOT_FLAG = [
+    # real project declarations, incl. private and structure fields
+    "physproof_isAware", "physproof_isAwareRich", "declared_strictly_below_rich",
+    "sun_restEnergy_suffices_wholeEarth_abInitio", "material_program_is_planetary",
+    "wilsonAction_gauge_invariant", "lattice_to_wightman_unconditional",
+    "H2_cech_cornucopia_unconditional", "hilbertSchmidt_isCompact",
+    "su_n_simply_connected_axiom", "K_hasGap_bounded", "gapDetectorLength",
+    "SQB_zero_of_concentrated", "klDivD_eq_zero_iff", "loss_forced_to_log",
+    # Mathlib / core
+    "Real.negMulLog", "Measure.ext_of_integral_eq_on_compactlySupported",
+    "abs_sub_round", "Equiv.Perm", "InnerProductSpace",
+    # vocabulary that must never be existence-checked
+    "native_decide", "assert_no_sorry", "assert_pure_kernel", "sorryAx",
+    "propext", "Classical.choice", "Quot.sound", "axiom_discharged",
+]
+
+
+def self_test() -> int:
+    print("lint-name-existence self-test (s738 ground truth)")
+    toks = build_token_set(verbose=True)
+    failures = 0
+
+    print("\n  MUST FLAG (fabricated at s738 — absent from every Lean tree):")
+    for name in MUST_FLAG:
+        present = name_present(name, toks)
+        ident_ok = looks_like_ident(name) and name not in STOPWORDS
+        ok = (not present) and ident_ok
+        print(f"    {'PASS' if ok else 'FAIL'}  {name}"
+              + ("" if ok else f"   (in_tree={present} ident_ok={ident_ok})"))
+        failures += 0 if ok else 1
+
+    print("\n  MUST NOT FLAG (real names, Mathlib, or vocabulary):")
+    for name in MUST_NOT_FLAG:
+        present = name_present(name, toks)
+        filtered = (name in STOPWORDS) or (not looks_like_ident(name))
+        ok = present or filtered
+        why = "in-tree" if present else ("filtered" if filtered else "MISSING")
+        print(f"    {'PASS' if ok else 'FAIL'}  {name}  ({why})")
+        failures += 0 if ok else 1
+
+    print(f"\n  {'ALL PASS' if failures == 0 else str(failures) + ' FAILURE(S)'}")
+    return 1 if failures else 0
+
+
+# ---------------------------------------------------------------------------
+# Report
+# ---------------------------------------------------------------------------
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--strict", action="store_true",
+                    help="exit 1 when any critical finding survives the allowlist")
+    ap.add_argument("--summary", action="store_true", help="one-line output")
+    ap.add_argument("--self-test", action="store_true",
+                    help="replay the s738 fabrications + control set")
+    ap.add_argument("--verbose", action="store_true")
+    args = ap.parse_args()
+
+    if args.self_test:
+        return self_test()
+
+    res = scan(verbose=args.verbose)
+    st = res["stats"]
+
+    with open(REPORT, "w") as fh:
+        json.dump(res, fh, indent=2)
+
+    if args.summary:
+        print(f"name-existence: {st['critical']} critical "
+              f"({len(res['fabricated_name'])} name, {len(res['fabricated_path'])} path), "
+              f"{st['advisory']} advisory, {st.get('planned', 0)} planned, "
+              f"{len(res['allowlisted'])} allowlisted "
+              f"({st['referents_checked']} referents checked)")
+        return 1 if (args.strict and st["critical"]) else 0
+
+    print("=" * 64)
+    print("NAME/PATH EXISTENCE LINT — does the prose's referent exist?")
+    print("=" * 64)
+
+    if res["fabricated_path"]:
+        print(f"\nFABRICATED PATH — never existed at any commit ({len(res['fabricated_path'])}):")
+        for f in res["fabricated_path"]:
+            print(f"  {f['name']}\n    {f['file']}:{f['line']}")
+
+    if res["fabricated_name"]:
+        print(f"\nFABRICATED NAME — absent from every Lean tree ({len(res['fabricated_name'])}):")
+        for f in res["fabricated_name"]:
+            print(f"  {f['name']}\n    {f['file']}:{f['line']}")
+
+    if res["moved_path"]:
+        print(f"\nMOVED PATH — advisory, existed once ({len(res['moved_path'])}):")
+        for f in res["moved_path"]:
+            print(f"  {f['name']}\n    {f['file']}:{f['line']}")
+
+    if res.get("planned"):
+        print(f"\nPLANNED — named as future work, correctly ({len(res['planned'])}):")
+        for f in res["planned"][:12]:
+            print(f"  {f['name']}  {f['file']}:{f['line']}")
+        if len(res["planned"]) > 12:
+            print(f"  ... and {len(res['planned']) - 12} more")
+
+    if res.get("advisory_surface"):
+        print(f"\nADVISORY SURFACE — predraft / chapter-plan scaffolding "
+              f"({len(res['advisory_surface'])}):")
+        for f in res["advisory_surface"][:12]:
+            print(f"  {f['name']}  {f['file']}:{f['line']}")
+        if len(res["advisory_surface"]) > 12:
+            print(f"  ... and {len(res['advisory_surface']) - 12} more")
+
+    if res["allowlisted"]:
+        print(f"\nALLOWLISTED ({len(res['allowlisted'])}):")
+        for f in res["allowlisted"]:
+            print(f"  {f['name']}  {f['file']}:{f['line']}\n    reason: {f['reason']}")
+
+    if not st["critical"] and not st["advisory"]:
+        print("\nNo fabricated names or paths detected.")
+
+    print("\n" + "=" * 64)
+    print(f"SUMMARY: {len(res['fabricated_name'])} fabricated-name, "
+          f"{len(res['fabricated_path'])} fabricated-path, "
+          f"{st['advisory']} advisory, {st.get('planned', 0)} planned "
+          f"({st['referents_checked']} referents checked against "
+          f"{st['lean_tokens_indexed']} indexed Lean tokens; "
+          f"{len(res['allowlisted'])} allowlisted)")
+    print(f"Report: {os.path.relpath(REPORT, ROOT)}")
+    print("=" * 64)
+
+    return 1 if (args.strict and st["critical"]) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

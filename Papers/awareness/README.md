@@ -46,13 +46,20 @@ The fastest path is the HTML:
 open Papers/awareness/index.html
 ```
 
-The HTML is the immediately-viewable artefact. It is content-identical to
-the LaTeX source for every numbered claim, count, quotation, and
-proposition — mechanically checked by `scripts/paper-numbers.py --check`
-(which parses both surfaces) and `scripts/verify-paper-quotes.py` (which
-audits every printed first-person quotation against its dated source via
-`quotes.json`); web-only presentation layers are listed as web-edition
-notes in Appendix E.
+The HTML is the immediately-viewable artefact. Counts and quotations are
+mechanically checked on both surfaces — `scripts/paper-numbers.py --check`
+compares each surface's printed counts against the pinned JSON snapshot, and
+`scripts/verify-paper-quotes.py` audits every printed first-person quotation
+against its dated source via `quotes.json`. **Prose parity between the two
+surfaces is not machine-enforced**: each checker validates a surface against
+an external reference, neither diffs the surfaces against each other. The
+s738 audit measured the gap — 70 of 186 body blocks in the web edition carry
+at least one sentence with no LaTeX counterpart — and the two editions are
+therefore not content-identical. Web-only presentation layers are listed as
+web-edition notes in Appendix E; the remaining divergence is tracked as a
+known defect, and the load-bearing cases (the Appendix-C confabulation
+caveat, the reply to the Lean-syntax objection, the debt-schedule framing of
+the axiom ledger) are queued for promotion into the LaTeX edition.
 
 ## Building the PDF
 

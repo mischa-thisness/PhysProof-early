@@ -340,7 +340,7 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor
+INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
@@ -988,6 +988,9 @@ trust-weighted: ; @python3 scripts/compute-trust-weighted.py
 degenerate-witness: ; @python3 scripts/detect-degenerate-witness.py --summary
 degenerate-witness-gate: ; @python3 scripts/detect-degenerate-witness.py --gate --summary
 name-claim-lint: ; @python3 scripts/lint-name-claim.py --summary
+name-exists-lint: ; @python3 scripts/lint-name-existence.py --summary
+name-exists-lint-full: ; @python3 scripts/lint-name-existence.py
+name-exists-selftest: ; @python3 scripts/lint-name-existence.py --self-test
 trust-factor: ; @python3 scripts/trust-factor.py --summary
 
 # Aggregate: all four cheat detectors + classifier, for session-end auditing

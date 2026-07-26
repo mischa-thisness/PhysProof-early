@@ -31,7 +31,7 @@ links:
   theory_bound: "[137.03, 137.04]"
   theory_bound_name: "QED consistency"
   pass: true
-  reference: "Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)"
+  reference: "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
   doi: "10.1103/RevModPhys.97.025002"
   year: 2025
   lab: "CODATA"
@@ -70,7 +70,7 @@ links:
   theory_bound: "[1836.0, 1837.0]"
   theory_bound_name: "QCD+QED consistency"
   pass: true
-  reference: "Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)"
+  reference: "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
   doi: "10.1103/RevModPhys.97.025002"
   year: 2025
   lab: "CODATA"
@@ -83,7 +83,7 @@ links:
   theory_bound: "[10973731, 10973732]"
   theory_bound_name: "QED hydrogen spectroscopy"
   pass: true
-  reference: "Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)"
+  reference: "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
   doi: "10.1103/RevModPhys.97.025002"
   year: 2025
   lab: "CODATA"
@@ -96,7 +96,7 @@ links:
   theory_bound: "[6.67, 6.68]"
   theory_bound_name: "Gravity measurement range"
   pass: true
-  reference: "Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)"
+  reference: "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
   doi: "10.1103/RevModPhys.97.025002"
   year: 2025
   lab: "CODATA"
@@ -109,7 +109,7 @@ links:
   theory_bound: "[0.82, 0.88]"
   theory_bound_name: "Hydrogen spectroscopy range"
   pass: true
-  reference: "Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)"
+  reference: "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
   doi: "10.1103/RevModPhys.97.025002"
   year: 2025
   lab: "CODATA"
@@ -207,7 +207,7 @@ namespace PhysProof
     Shifted 3.1 sigma from CODATA 2018 due to the Northwestern electron g-2. -/
 def alpha_inverse_codata2022 : Measurement where
   experimentName := "Inverse fine structure constant (CODATA 2022)"
-  source := "Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)"
+  source := "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
   doi := "10.1103/RevModPhys.97.025002"
   year := 2025
   value := 137035999177 / 1000000000  -- 137.035999177
@@ -258,7 +258,7 @@ def sin2_theta_w : Measurement where
     (17 ppt). Provides a stringent test of QED and QCD interplay. -/
 def proton_electron_mass_ratio : Measurement where
   experimentName := "Proton-to-electron mass ratio (CODATA 2022)"
-  source := "Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)"
+  source := "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
   doi := "10.1103/RevModPhys.97.025002"
   year := 2025
   value := 1836152673426 / 1000000000  -- 1836.152673426
@@ -271,7 +271,7 @@ def proton_electron_mass_ratio : Measurement where
     hydrogen energy levels via E_n = -R_infinity * hc / n^2. -/
 def rydberg_constant : Measurement where
   experimentName := "Rydberg constant R_infinity (CODATA 2022)"
-  source := "Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)"
+  source := "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
   doi := "10.1103/RevModPhys.97.025002"
   year := 2025
   value := 10973731568157 / 1000000   -- 10973731.568157
@@ -287,7 +287,7 @@ def rydberg_constant : Measurement where
     for SI value). -/
 def gravitational_constant_scaled : Measurement where
   experimentName := "Gravitational constant G (CODATA 2022)"
-  source := "Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)"
+  source := "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
   doi := "10.1103/RevModPhys.97.025002"
   year := 2025
   value := 667430 / 100000           -- 6.67430 (x 10^{-11})
@@ -301,7 +301,7 @@ def gravitational_constant_scaled : Measurement where
     CODATA 2018 (0.8414 +- 0.0019 fm). -/
 def proton_charge_radius : Measurement where
   experimentName := "Proton charge radius (CODATA 2022)"
-  source := "Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)"
+  source := "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
   doi := "10.1103/RevModPhys.97.025002"
   year := 2025
   value := 84075 / 100000            -- 0.84075 fm
@@ -547,17 +547,25 @@ the other, a digit typo) a build break, where every band in both files
 would shrug. -/
 
 /-- **Exact cross-file proton-mass chain residual (pass 23).**
-    `(m_p/m_e) × m_e − m_p = 3789027/10¹⁶` exactly — a `3.8×10⁻¹⁰ MeV`
-    residual (`4×10⁻¹³` relative) between the CODATA-2022 mass ratio and
-    the PDG-2024 MeV literals. Pure rational arithmetic. Flip test: any
-    change to ANY of the three literals breaks this equality. -/
+    `(m_p/m_e) × m_e − m_p = −133787631803/(5×10¹⁹)` exactly — a
+    `−2.7×10⁻⁹ MeV` residual (`3×10⁻¹²` relative) among three CODATA-2022
+    literals. Pure rational arithmetic. Flip test: any change to ANY of the
+    three literals breaks this equality.
+
+    *s738 provenance note.* Before this pass the residual was `3789027/10¹⁶`
+    (`3.8×10⁻¹⁰`), closing a triple in which the ratio was CODATA 2022 but
+    both masses were CODATA-2018 vintage. Refreshing only the proton would
+    have driven the residual to `1.27×10⁻⁶ MeV = 4.4σ` and made
+    `proton_mass_chain_within_sigma` FALSE; refreshing both masses restores a
+    self-consistent CODATA-2022 triple at `0.009σ`. That the triple has to
+    move together is the physics content of this lock. -/
 theorem proton_mass_chain_exact_gap :
     proton_electron_mass_ratio.value * electron_mass_mev.value
-      - proton_mass_mev.value = 3789027 / 10 ^ 16 := by
+      - proton_mass_mev.value = -133787631803 / (5 * 10 ^ 19) := by
   simp only [proton_electron_mass_ratio, electron_mass_mev, proton_mass_mev]
   norm_num
 
-/-- **The chain closes within σ** — the exact residual is `0.0013σ` of the
+/-- **The chain closes within σ** — the exact residual is `0.009σ` of the
     proton-mass uncertainty: the three literals are mutually consistent
     records of the CODATA joint adjustment (the physics claim; the exact
     form above is the drift lock). -/

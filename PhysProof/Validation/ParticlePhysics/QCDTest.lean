@@ -357,13 +357,17 @@ of one file without the other is a realistic drift no band catches (this
 file's only prior constraint was positivity). The truncation delta is an
 exact rational: locked below. -/
 
-/-- **Exact two-file truncation delta (pass 23).** The 8-decimal and
-    6-decimal encodings of the PDG proton mass differ by exactly
-    `1/6250000 MeV = 1.6×10⁻⁷ MeV` — the truncation gap of one constant
-    stored at two precisions in two files. Flip test: any drift in either
-    literal breaks this equality. -/
+/-- **Exact two-file vintage delta (pass 23; re-derived s738).** The two
+    stored proton masses differ by exactly `143/10⁸ MeV = 1.43×10⁻⁶ MeV`.
+    Until s738 this was a pure *truncation* gap (`1/6250000`): both literals
+    were the same PDG-table constant at 8 and 6 decimals. The s738 provenance
+    audit refreshed `proton_mass_mev` to CODATA 2022 (938.27208943), so the
+    delta now measures a **vintage** difference — CODATA 2022 against the
+    PDG-2024 table's CODATA-2018-derived value — not a rounding artifact. The
+    two remain consistent within joint σ (below). Flip test: any drift in
+    either literal breaks this equality. -/
 theorem proton_mass_pdg_truncation_exact :
-    proton_mass_mev.value - proton_mass_pdg.value = 1 / 6250000 := by
+    proton_mass_mev.value - proton_mass_pdg.value = 143 / 100000000 := by
   simp only [proton_mass_mev, proton_mass_pdg]
   norm_num
 

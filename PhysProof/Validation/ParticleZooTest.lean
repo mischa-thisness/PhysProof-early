@@ -60,9 +60,9 @@ links:
   year: 2024
   lab: "PDG"
 - name: electron_mass
-  display_name: "Electron mass (CODATA 2018 via PDG)"
+  display_name: "Electron mass (CODATA 2022)"
   lean_def: electron_mass_mev
-  value: 0.51099895
+  value: 0.51099895069
   uncertainty: 0.00000001
   unit: "MeV"
   theory_bound: "[0.1, 1.0]"
@@ -86,9 +86,9 @@ links:
   year: 2024
   lab: "PDG"
 - name: proton_mass
-  display_name: "Proton mass (CODATA 2018 via PDG)"
+  display_name: "Proton mass (CODATA 2022)"
   lean_def: proton_mass_mev
-  value: 938.27208816
+  value: 938.27208943
   uncertainty: 0.00000029
   unit: "MeV"
   theory_bound: "[900, 980]"
@@ -99,9 +99,9 @@ links:
   year: 2024
   lab: "CODATA"
 - name: neutron_mass
-  display_name: "Neutron mass (CODATA 2018 via PDG)"
+  display_name: "Neutron mass (CODATA 2022)"
   lean_def: neutron_mass_mev
-  value: 939.56542052
+  value: 939.56542194
   uncertainty: 0.00000054
   unit: "MeV"
   theory_bound: "[900, 980]"
@@ -325,12 +325,15 @@ def z_boson_width : Measurement where
     The lightest charged fermion. Its mass sets the scale for atomic physics
     and is known to 20 parts per trillion. -/
 def electron_mass_mev : Measurement where
-  experimentName := "Electron mass (CODATA 2018 via PDG)"
-  source := "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
-  doi := "10.1103/PhysRevD.110.030001"
-  year := 2024
-  value := 51099895 / 100000000      -- 0.51099895 MeV
-  uncertainty := 1 / 100000000       -- +- 0.00000001 MeV
+  experimentName := "Electron mass (CODATA 2022)"
+  source := "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
+  doi := "10.1103/RevModPhys.97.025002"
+  year := 2025
+  value := 51099895069 / 100000000000  -- 0.51099895069 MeV (CODATA 2022)
+  uncertainty := 16 / 100000000000     -- +- 0.00000000016 MeV
+  -- s738: refreshed CODATA 2018 -> 2022. The value agreed to 0.07 sigma, but the
+  -- recorded uncertainty was 1e-8 against CODATA's 1.6e-10 -- 62x too wide, i.e.
+  -- a consistency claim far weaker than the data supports.
   uncertainty_nonneg := by norm_num
   dimension := Dimension.energy
 
@@ -367,12 +370,18 @@ def tau_lepton_mass : Measurement where
     predominantly from QCD binding energy (gluon field), not quark masses
     (which contribute only ~1% of the total). -/
 def proton_mass_mev : Measurement where
-  experimentName := "Proton mass (CODATA 2018 via PDG)"
-  source := "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
-  doi := "10.1103/PhysRevD.110.030001"
-  year := 2024
-  value := 93827208816 / 100000000   -- 938.27208816 MeV
+  experimentName := "Proton mass (CODATA 2022)"
+  source := "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
+  doi := "10.1103/RevModPhys.97.025002"
+  year := 2025
+  value := 93827208943 / 100000000   -- 938.27208943 MeV (CODATA 2022)
   uncertainty := 29 / 100000000      -- +- 0.00000029 MeV
+  -- s738: refreshed CODATA 2018 -> 2022. The prior literal 938.27208816 was
+  -- 4.4 sigma from the 2022 value while labelled "CODATA 2018 via PDG"; the
+  -- paper's A4 core advertises CODATA 2022, so the label was the defect and
+  -- the value followed it. The electron literal moved in the same pass to keep
+  -- the (ratio, m_e, m_p) triple mutually consistent -- see
+  -- proton_mass_chain_exact_gap.
   uncertainty_nonneg := by norm_num
   dimension := Dimension.energy
 
@@ -380,12 +389,15 @@ def proton_mass_mev : Measurement where
     The neutron is 1.293 MeV heavier than the proton, enabling beta decay.
     This mass splitting is critical for Big Bang nucleosynthesis. -/
 def neutron_mass_mev : Measurement where
-  experimentName := "Neutron mass (CODATA 2018 via PDG)"
-  source := "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
-  doi := "10.1103/PhysRevD.110.030001"
-  year := 2024
-  value := 93956542052 / 100000000   -- 939.56542052 MeV
-  uncertainty := 54 / 100000000      -- +- 0.00000054 MeV
+  experimentName := "Neutron mass (CODATA 2022)"
+  source := "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
+  doi := "10.1103/RevModPhys.97.025002"
+  year := 2025
+  value := 93956542194 / 100000000   -- 939.56542194 MeV (CODATA 2022)
+  uncertainty := 48 / 100000000      -- +- 0.00000048 MeV
+  -- s738: refreshed CODATA 2018 -> 2022 together with m_p and m_e. The
+  -- neutron_beta_decay_Q_value lock ties all three literals, so they can only
+  -- move as a set -- which is exactly what that lock exists to force.
   uncertainty_nonneg := by norm_num
   dimension := Dimension.energy
 
@@ -624,12 +636,20 @@ theorem neutron_beta_decay_kinematically_open :
     `m_n − m_p − m_e = 0.78233341 MeV` exactly, as rationals of the encoded
     literals. This is the regression with teeth: the openness inequality
     above has 0.78 MeV of slack and would survive most digit slips, but ANY
-    drift in any of the three literals breaks this equality (e.g. the
-    CODATA-2022 update `m_n → 939.56542194 MeV` would shift Q to
-    0.78233483 and fail it, forcing a deliberate re-pin). -/
+    drift in any of the three literals breaks this equality, forcing a
+    deliberate re-pin.
+
+    *Re-pinned s738 (CODATA 2018 → 2022).* The lock fired exactly as designed:
+    the provenance audit refreshed `m_p` and `m_e` to CODATA 2022 and this
+    equality broke, which is what surfaced that `m_n` was still 2018-vintage.
+    Q moved `0.78233341 → 0.78233355931 MeV` (a `1.5×10⁻⁷ MeV` shift). The
+    prediction in the previous docstring — that `m_n → 939.56542194` would
+    shift Q to `0.78233483` — was computed against the *old* `m_p`/`m_e`; with
+    the whole triple on CODATA 2022 the true value is the one pinned below.
+    All three literals are now one vintage. -/
 theorem neutron_beta_decay_Q_value :
     neutron_mass_mev.value - proton_mass_mev.value - electron_mass_mev.value
-      = 78233341 / 100000000 := by
+      = 78233355931 / 100000000000 := by
   norm_num [neutron_mass_mev, proton_mass_mev, electron_mass_mev]
 
 /-- **Free-proton β⁺ channel is kinematically closed at 1σ**:
