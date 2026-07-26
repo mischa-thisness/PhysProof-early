@@ -38,6 +38,15 @@ PhysProof/
 │   │   ├── Metatheory/                          # Lean4Lean: verified kernel types (Phase 9)
 │   │   │   ├── VExpr.lean                       # VLevel, VExpr, VEnv — the kernel's actual types
 │   │   │   └── Soundness.lean                   # Type uniqueness, soundness, kernel-BF bridge
+│   │   ├── ProofEconomy/                        # The economics of proof production (Phase 10, s738)
+│   │   │   ├── Pipeline.lean                    # Series-parallel capacity algebra; min-cut for a chain,
+│   │   │   │                                    #   saturation, Amdahl ceiling, bottleneck migration,
+│   │   │   │                                    #   backlog dichotomy ("proof indigestion" as a theorem)
+│   │   │   ├── Goodhart.lean                    # Proxy/goal decoupling, order-alignment immunity,
+│   │   │   │                                    #   no faithful scalar proxy for divergent goals
+│   │   │   └── ExpositionChannel.lean          # Exposition as a difficulty channel: reading cost as
+│   │   │                                        #   cross-entropy, friction worth D_KL, flattening
+│   │   │                                        #   carries no signal, misleading worse than silence
 │   │   ├── AlgorithmicInfo/
 │   │   │   ├── KolmogorovComplexity.lean       # K(x) definition, K≤95, incomputability (Phase 6A)
 │   │   │   └── AlgorithmicProbability.lean     # Solomonoff prior, dominance theorem (Phase 6A)

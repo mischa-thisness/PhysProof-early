@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-24T14:33:15.262353+00:00",
+  "generated": "2026-07-26T21:26:02.357228+00:00",
   "conditional_form": [
     {
       "name": "stones_theorem",
@@ -22,11 +22,20 @@
     {
       "name": "state_to_measurement_closure_via_A2_A3",
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 227,
+      "line": 229,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: hA2, hA3",
       "self_annotated": true,
       "counted_as_done": true
+    },
+    {
+      "name": "common_optimum_of_faithfulProxy",
+      "file": "PhysProof/Foundations/ProofEconomy/Goodhart.lean",
+      "line": 192,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/3 elements from hypotheses: x, hx, hf x hx hmax",
+      "self_annotated": true,
+      "counted_as_done": false
     },
     {
       "name": "cpt_theorem",
@@ -193,8 +202,8 @@
   ],
   "tautological": [],
   "stats": {
-    "total_theorems": 5139,
-    "conditional_count": 21,
+    "total_theorems": 5245,
+    "conditional_count": 22,
     "tautological_count": 0
   },
   "done_count_adjustment": "20 theorems counted as 'done' are actually conditional-form"

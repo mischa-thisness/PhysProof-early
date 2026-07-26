@@ -13,6 +13,7 @@ import { IN_VERSE_PAPER_HTML, IN_VERSE_FIGURES } from './assets/in-verse-paper.j
 import { AWARE_SUN_PAPER_HTML, AWARE_SUN_FIGURES } from './assets/aware-sun-paper.js';
 import { CHIANG_REPLY_PAPER_HTML, CHIANG_REPLY_FIGURES } from './assets/chiang-reply-paper.js';
 import { COMPRESSION_INTELLIGENCE_PAPER_HTML, COMPRESSION_INTELLIGENCE_FIGURES } from './assets/compression-intelligence-paper.js';
+import { PROOF_INDIGESTION_PAPER_HTML, PROOF_INDIGESTION_FIGURES } from './assets/proof-indigestion-paper.js';
 import { CYCLIC_UNIVERSE_PAPER_HTML, CYCLIC_UNIVERSE_FIGURES } from './assets/cyclic-universe-paper.js';
 import { YANG_MILLS_PAPER_HTML, YANG_MILLS_FIGURES } from './assets/yang-mills-paper.js';
 import { BOOTSTRAP_PAPER_HTML, BOOTSTRAP_FIGURES } from './assets/bootstrap-paper.js';
@@ -370,6 +371,30 @@ export default {
         var ciFigSvg = COMPRESSION_INTELLIGENCE_FIGURES[ciFigName];
         if (!ciFigSvg) return new Response("Figure not found", { status: 404 });
         return new Response(ciFigSvg, {
+          headers: withSecurityHeaders({
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600"
+          })
+        });
+      }
+
+      // Proof Indigestion, Compiled (Papers/proof-indigestion/) — Tao ICM 2026
+      if (path === "/proof-indigestion" || path === "/proof-indigestion/") {
+        return new Response(PROOF_INDIGESTION_PAPER_HTML, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path.startsWith("/proof-indigestion/figures/") && path.endsWith(".svg")) {
+        var piFigName = path.slice("/proof-indigestion/figures/".length);
+        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(piFigName)) {
+          return new Response("Invalid figure name", { status: 400 });
+        }
+        var piFigSvg = PROOF_INDIGESTION_FIGURES[piFigName];
+        if (!piFigSvg) return new Response("Figure not found", { status: 404 });
+        return new Response(piFigSvg, {
           headers: withSecurityHeaders({
             "Content-Type": "image/svg+xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600"

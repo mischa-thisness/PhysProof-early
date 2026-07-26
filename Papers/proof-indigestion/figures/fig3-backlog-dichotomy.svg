@@ -43,13 +43,13 @@
     <circle cx="462" cy="79" r="2.6"/>
     <circle cx="560" cy="50" r="2.6"/>
   </g>
-  <text x="596" y="54" class="lbl" fill="#B23A2B" text-anchor="end">λ &gt; μ</text>
-  <text x="596" y="68" class="mono" fill="#B23A2B" text-anchor="end">q(k) ≥ k(λ − μ)</text>
+  <text x="596" y="42" class="lbl" fill="#B23A2B" text-anchor="end">λ &gt; μ</text>
+  <text x="596" y="88" class="mono" fill="#B23A2B" text-anchor="end">q(k) ≥ k(λ − μ)</text>
 
   <text x="92" y="72" class="hd">THE DICHOTOMY IS SHARP AT λ = μ</text>
   <text x="92" y="90" class="lbl">Below the service rate: nothing ever accumulates.</text>
   <text x="92" y="104" class="lbl">Above it: the queue passes every bound.</text>
-  <text x="92" y="118" class="lblsm">There is no intermediate regime of &quot;a manageable backlog&quot;.</text>
+  <text x="92" y="118" class="lblsm">No intermediate regime exists.</text>
 
   <text x="70" y="236" class="lblsm">Lean: backlog_eq_zero_of_le · backlog_ge_linear · backlog_unbounded — the theorem behind &quot;proof indigestion&quot;</text>
 </svg>

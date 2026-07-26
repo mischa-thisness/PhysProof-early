@@ -299,6 +299,13 @@ import PhysProof.Foundations.Metatheory.ChiangTest
 import PhysProof.Foundations.Metatheory.CompressionIntelligence
 -- Foundations: Metatheory (Phase 10 — Global Workspace / J-lens paper, s713)
 import PhysProof.Foundations.Metatheory.GlobalWorkspace
+-- Foundations: ProofEconomy + Metatheory (Phase 10 — Proof Indigestion,
+-- Papers/proof-indigestion/, Tao ICM 2026)
+import PhysProof.Foundations.ProofEconomy.Pipeline
+import PhysProof.Foundations.ProofEconomy.Goodhart
+import PhysProof.Foundations.ProofEconomy.ExpositionChannel
+import PhysProof.Foundations.Metatheory.TaoICM
+import PhysProof.Validation.ProofEconomyTest
 
 -- Foundations: Wheeler — "The Universe as a Computer" (Phase 10 — 48 metaphors)
 import PhysProof.Wheeler.Basic

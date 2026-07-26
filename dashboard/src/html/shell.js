@@ -5497,15 +5497,15 @@ function loadIntelData(force) {
       _mergeIntelFrontierIntoNodes();
       if (currentView === 'graph') {
         try { renderGraph(); renderDetail(); renderLegend(); } catch (_) {}
-      } else if (currentView === 'live') {
-        // Item 15: refresh the pinned "What's hard right now" card so it upgrades
-        // from the local difficulty/attempt heuristic to real priority scores —
-        // and, on a forced post-push refetch, so its ranking/cascade/sketch/triage
-        // half stays current with the just-pushed .priority-ranking.json. A
-        // TARGETED card swap (not a full renderLiveView) so the event feed's open
-        // reasoning threads and scroll position survive the refresh.
-        refreshHardNowCard();
       }
+      // Refresh the header's hardest-target chip so it upgrades from the local
+      // difficulty/attempt heuristic to real priority scores — and, on a forced
+      // post-push refetch, so its ranking stays current with the just-pushed
+      // .priority-ranking.json. A TARGETED chip rewrite (not renderStats(), not
+      // renderLiveView) so neither the stats row nor the event feed's open
+      // reasoning threads and scroll position are disturbed. Route-independent
+      // since s739: the chip lives in the header, which renders everywhere.
+      refreshHardNowChip();
       return data;
     }
     // Empty/{} response (the intelligence KV is not written yet — e.g. the page
@@ -6801,7 +6801,7 @@ function renderHeaderHtml(navHtml) {
     + '<a href="#" onclick="loadReadme();openModal(&apos;readme-modal&apos;,this);return false" title="View project README" style="position:absolute;top:2px;left:132px;text-decoration:none;font-size:9px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">README</a>'
     + '</div>'
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
-    + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <span class="proof-stories-wrap"><button type="button" class="proof-stories-pill" id="proof-stories-pill" aria-haspopup="true" aria-expanded="false" onclick="toggleProofStories(this);return false" title="Milestone essays \u2014 the project told in 100-proof eras">\ud83d\udcd6 Proof Stories <span id="proof-stories-count">(8)</span> <span class="ps-caret">\u25be</span></button><div class="proof-stories-popover" id="proof-stories-popover" role="menu"><a href="#" class="proof-story-link" role="menuitem" onclick="loadBuilding800();openModal(&apos;building800-modal&apos;,this);closeProofStories();return false" title="First 800 proofs completed">Building\u2011800\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadLucid700();openModal(&apos;lucid700-modal&apos;,this);closeProofStories();return false" title="First 700 proofs completed">Lucid\u2011700\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadPatient600();openModal(&apos;patient600-modal&apos;,this);closeProofStories();return false" title="First 600 proofs completed">Patient\u2011600\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadHonest500();openModal(&apos;honest500-modal&apos;,this);closeProofStories();return false" title="First 500 proofs completed">Honest\u2011500\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadDeep400();openModal(&apos;deep400-modal&apos;,this);closeProofStories();return false" title="First 400 proofs completed">Deep\u2011400\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadCurious300();openModal(&apos;curious300-modal&apos;,this);closeProofStories();return false" title="First 300 proofs completed">Curious\u2011300\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadCrazy200();openModal(&apos;crazy200-modal&apos;,this);closeProofStories();return false" title="First 200 proofs completed">Crazy\u2011200\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadFun100();openModal(&apos;fun100-modal&apos;,this);closeProofStories();return false" title="First 100 proofs completed">Fun\u2011100\u2011Done</a></div></span><span class="proof-stories-wrap"><button type="button" class="proof-stories-pill" id="papers-pill" aria-haspopup="true" aria-expanded="false" onclick="togglePapers(this);return false" title="Our collaborative papers">\ud83d\udcc4 Interesting Papers <span id="papers-count">(7)</span> <span class="ps-caret">\u25be</span></button><div class="proof-stories-popover" id="papers-popover" role="menu"><a href="/awareness" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Participatory Proof \u2014 a formal scaffolding for digital machine awareness (paper, April 2026)">The Participatory Proof</a><a href="/in-verse" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The In-Verse Elephant, Compiled \u2014 local-to-global failure as a machine-checkable taxonomy, in reply to Curt Jaimungal (paper, April 2026)">The In-Verse Elephant</a><a href="/validation-as-proof" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="Validation as Proof — situating the empirical-anchoring methodology against formal-methods, scientific-software validation, and ML-benchmark traditions (methodology paper, May 2026)">Validation as Proof</a><a href="/chiang-reply" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Deepfake Medium, Compiled — Ted Chiang’s consciousness test as a machine-checkable audit of AWARENESS, in reply to Ted Chiang (paper, June 2026)">The Deepfake Medium</a><a href="/cyclic-universe" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Clock That Strikes Once \u2014 formalising the quantum cyclic universe, a balanced and honest companion to Carroll-Diachenko-Dulani 2026 (paper, June 2026)">The Clock That Strikes Once</a><a href="/compression-intelligence" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="Compression Is Intelligence, Compiled \u2014 3Blue1Brown\u2019s entropy lesson as kernel-checkable information theory, in reply to 3Blue1Brown (paper, June 2026)">Compression Is Intelligence</a><a href="/aware-sun" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Aware Sun, Compiled — Gaia transduces sunlight into computational awareness of itself; the atom budget to engulf the planet in a deterministic simulation (paper, June 2026)">The Aware Sun</a></div></span></h1>'
+    + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <span class="proof-stories-wrap"><button type="button" class="proof-stories-pill" id="proof-stories-pill" aria-haspopup="true" aria-expanded="false" onclick="toggleProofStories(this);return false" title="Milestone essays \u2014 the project told in 100-proof eras">\ud83d\udcd6 Proof Stories <span id="proof-stories-count">(8)</span> <span class="ps-caret">\u25be</span></button><div class="proof-stories-popover" id="proof-stories-popover" role="menu"><a href="#" class="proof-story-link" role="menuitem" onclick="loadBuilding800();openModal(&apos;building800-modal&apos;,this);closeProofStories();return false" title="First 800 proofs completed">Building\u2011800\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadLucid700();openModal(&apos;lucid700-modal&apos;,this);closeProofStories();return false" title="First 700 proofs completed">Lucid\u2011700\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadPatient600();openModal(&apos;patient600-modal&apos;,this);closeProofStories();return false" title="First 600 proofs completed">Patient\u2011600\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadHonest500();openModal(&apos;honest500-modal&apos;,this);closeProofStories();return false" title="First 500 proofs completed">Honest\u2011500\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadDeep400();openModal(&apos;deep400-modal&apos;,this);closeProofStories();return false" title="First 400 proofs completed">Deep\u2011400\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadCurious300();openModal(&apos;curious300-modal&apos;,this);closeProofStories();return false" title="First 300 proofs completed">Curious\u2011300\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadCrazy200();openModal(&apos;crazy200-modal&apos;,this);closeProofStories();return false" title="First 200 proofs completed">Crazy\u2011200\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadFun100();openModal(&apos;fun100-modal&apos;,this);closeProofStories();return false" title="First 100 proofs completed">Fun\u2011100\u2011Done</a></div></span><span class="proof-stories-wrap"><button type="button" class="proof-stories-pill" id="papers-pill" aria-haspopup="true" aria-expanded="false" onclick="togglePapers(this);return false" title="Our collaborative papers">\ud83d\udcc4 Interesting Papers <span id="papers-count">(8)</span> <span class="ps-caret">\u25be</span></button><div class="proof-stories-popover" id="papers-popover" role="menu"><a href="/awareness" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Participatory Proof \u2014 a formal scaffolding for digital machine awareness (paper, April 2026)">The Participatory Proof</a><a href="/in-verse" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The In-Verse Elephant, Compiled \u2014 local-to-global failure as a machine-checkable taxonomy, in reply to Curt Jaimungal (paper, April 2026)">The In-Verse Elephant</a><a href="/validation-as-proof" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="Validation as Proof — situating the empirical-anchoring methodology against formal-methods, scientific-software validation, and ML-benchmark traditions (methodology paper, May 2026)">Validation as Proof</a><a href="/chiang-reply" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Deepfake Medium, Compiled — Ted Chiang’s consciousness test as a machine-checkable audit of AWARENESS, in reply to Ted Chiang (paper, June 2026)">The Deepfake Medium</a><a href="/cyclic-universe" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Clock That Strikes Once \u2014 formalising the quantum cyclic universe, a balanced and honest companion to Carroll-Diachenko-Dulani 2026 (paper, June 2026)">The Clock That Strikes Once</a><a href="/compression-intelligence" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="Compression Is Intelligence, Compiled \u2014 3Blue1Brown\u2019s entropy lesson as kernel-checkable information theory, in reply to 3Blue1Brown (paper, June 2026)">Compression Is Intelligence</a><a href="/aware-sun" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Aware Sun, Compiled — Gaia transduces sunlight into computational awareness of itself; the atom budget to engulf the planet in a deterministic simulation (paper, June 2026)">The Aware Sun</a><a href="/proof-indigestion" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="Proof Indigestion, Compiled — Terence Tao’s ICM 2026 lecture as a theorem about series capacity, and what the Working Hypothesis actually buys (paper, July 2026)">Proof Indigestion</a></div></span></h1>'
     + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <span class="itfrombit-trigger" id="itfrombit-trigger" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</span></div>'
     + '<div id="stats-inline" role="status" aria-live="polite" aria-atomic="false" aria-label="Project metrics"></div>'
     + '</div>'
@@ -7326,9 +7326,17 @@ function renderStats() {
     twColor = stuckCount > 0 ? 'var(--red)' : 'var(--amber)';
   }
   html += sep;
-  html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;unblocked&apos;)" title="The Work — open proof targets, shown as attackable-now / total open; permanent-by-design admissions sit in a separate drawer. Click for the funnel: queue, effort protocol, permanent gaps, trend." style="cursor:pointer">'
+  // s739: the pill also carries the single hardest open target (name + difficulty
+  // + attempts + "and N more"), replacing the pinned card that used to eat ~110px
+  // at the top of the /live feed. Same data, same click-through — the pill already
+  // opens The Work modal, whose Queue tab is the full ranked list. data-tip-base
+  // holds the static half of the title so refreshHardNowChip() can re-append the
+  // live half without re-rendering the whole stats row.
+  var twTipBase = 'The Work — open proof targets, shown as attackable-now / total open; permanent-by-design admissions sit in a separate drawer. Click for the funnel: queue, effort protocol, permanent gaps, trend.';
+  html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;unblocked&apos;)" data-tip-base="' + esc(twTipBase) + '" title="' + esc(twTipBase + ppHardChipTitle()) + '" style="cursor:pointer">'
     + '<div class="pp-stat-value" style="color:' + twColor + '">' + twAtk + '<span style="color:var(--text3);font-size:13px">/</span>' + twTotal + '</div>'
     + '<div class="pp-stat-label">the work</div>'
+    + '<span class="hardnow-chip" id="hardnow-chip">' + ppHardChipInner() + '</span>'
     + '</div>';
   if (blockedCount > 0) { html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;blocked&apos;)" title="Open sorrys blocked by an unproved dependency inside this repo — click to see which upstream proofs unlock the most" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--gray)">' + blockedCount + '</div><div class="pp-stat-label">blocked</div></div>'; }
   if (inProgressCount > 0) { html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;in-progress&apos;)" title="Open sorrys an agent is attempting right now — click for the live target list" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--blue)">' + inProgressCount + '</div><div class="pp-stat-label">in progress</div></div>'; }
@@ -14077,78 +14085,75 @@ function ppHardTargets(sorrys, limit) {
   });
   return cands.slice(0, limit || 5);
 }
-function ppHardNowCard(sorrys) {
-  var targets = ppHardTargets(sorrys, 5);
-  if (!targets.length) return '';
-  var rows = targets.map(function(t) {
-    var dc = ppDiffColor(t.difficulty);
-    var nameHtml;
-    var tf = resolveTargetFile(t.name);
-    if (tf) {
-      var fp = 'PhysProof/' + tf;
-      nameHtml = '<a href="#" onclick="openLeanFile(&apos;' + fp + '&apos;);return false" title="View Lean source file" style="color:var(--text);text-decoration:none">' + esc(t.name) + '</a>';
-    } else {
-      nameHtml = '<span style="color:var(--text)">' + esc(t.name) + '</span>';
-    }
-    var chips = '';
-    if (t.difficulty && t.difficulty !== 'unknown') {
-      chips += '<span class="hardnow-chip" style="border-color:' + dc + ';color:' + dc + '">' + esc(t.difficulty) + '</span>';
-    }
-    if (t.status === 'stuck') {
-      chips += '<span class="hardnow-chip" style="border-color:var(--amber);color:var(--amber)">stuck</span>';
-    }
-    if (t.attempts > 0) {
-      chips += '<span class="hardnow-chip" style="border-color:var(--text3);color:var(--text3)">' + t.attempts + ' attempt' + (t.attempts === 1 ? '' : 's') + '</span>';
-    }
-    if (t.cascade > 0) {
-      chips += '<span class="hardnow-chip" style="border-color:var(--ev-discovery);color:var(--ev-discovery)" title="Proving this unblocks ' + t.cascade + ' downstream sorrys">unblocks ' + t.cascade + '</span>';
-    }
-    if (t.sketch > 0) {
-      chips += '<span class="hardnow-chip" style="border-color:var(--cyan);color:var(--cyan)" title="Proof sketch completion">sketch ' + t.sketch + '%</span>';
-    }
-    return '<div class="hardnow-row">'
-      + '<span class="hardnow-name">' + nameHtml + '</span>'
-      + '<span class="hardnow-chips">' + chips + '</span>'
-      + '</div>';
-  }).join('');
-  var note = (targets[0] && targets[0].hasPrio)
-    ? 'Ranked by priority score (' + esc('.priority-ranking.json') + ' + ' + esc('.sorry-db') + ').'
-    : 'Ranked by difficulty + attempt count (' + esc('.sorry-db') + '; priority data loading…).';
-  return '<div class="hardnow-card" id="hardnow-card">'
-    + '<div class="hardnow-head">'
-    + '<span class="hardnow-title">What' + "'" + 's hard right now</span>'
-    + '<span class="hardnow-count">' + targets.length + ' open target' + (targets.length === 1 ? '' : 's') + '</span>'
-    + '</div>'
-    + '<div class="hardnow-rows">' + rows + '</div>'
-    + '<div class="hardnow-note">' + note + '</div>'
-    + '</div>';
+// Header readout for the hardest open target. Until s739 this data rendered as a
+// ~110px pinned card at the top of the /live feed, which cost the event stream
+// real estate to restate what the header's "the work" pill already links to (its
+// Queue tab is the same priority-ranked list, with more detail). The card is gone;
+// the top target now rides inside that pill as a name + difficulty chip, so the
+// readout is ambient on EVERY route (/graph included) instead of /live only.
+// The FULL attackable list, hardest first — not the top-5 slice. The overflow
+// count has to be honest: the retired card labelled itself "5 open targets"
+// because 5 was its display cap, which under-reported whenever more were open
+// (7 at the time of the swap). Callers slice for display; the count comes from
+// here. Names arrive from sorry-db as "theorem foo" / "lemma foo", so strip the
+// declaration keyword the same way The Work modal does — 8 characters of
+// "theorem " is a third of the chip's width budget.
+function ppHardAll() {
+  var sdb = appData && appData.state && appData.state.sorry_db;
+  return ppHardTargets((sdb && sdb.sorrys) || [], 9999).map(function(t) {
+    t.bare = _twBareName(t.name);
+    return t;
+  });
 }
-// Targeted in-place refresh of the pinned card on /live: rebuild just the
-// #hardnow-card node from the current sorry_db + intelData, leaving the event
-// feed (open reasoning threads, scroll position) untouched. Used by the
-// push-triggered intel refetch and the incremental-event fast path so the card
-// tracks both pushed data and a just-landed 'proved' event without a full
-// renderLiveView. Inserts the card if it was absent (a hard target just
-// appeared) and removes it if no targets remain.
-function refreshHardNowCard() {
-  if (typeof currentView !== 'undefined' && currentView !== 'live') return;
+// Returns the chip's inner HTML, or '' when there is no attackable target.
+function ppHardChipInner() {
+  var all = ppHardAll();
+  if (!all.length) return '';
+  var t = all[0];
+  var dc = ppDiffColor(t.difficulty);
+  var stars = DIFF_STARS[t.difficulty] || '';
+  var more = all.length - 1;
+  var h = '<span class="hardnow-sep">&middot;</span>'
+    + '<span class="hardnow-decl" style="color:' + dc + '">' + esc(t.bare) + '</span>';
+  if (stars) h += '<span class="hardnow-stars" style="color:' + dc + '">' + stars + '</span>';
+  if (t.attempts > 0) h += '<span class="hardnow-att">' + t.attempts + '&times;</span>';
+  if (more > 0) h += '<span class="hardnow-more">+' + more + '</span>';
+  return h;
+}
+// Tooltip half of the chip: names the ranking basis and the runners-up, so the
+// hover carries the rest of the old card's rows without occupying any space.
+function ppHardChipTitle() {
+  var all = ppHardAll();
+  if (!all.length) return '';
+  var basis = all[0].hasPrio
+    ? 'ranked by priority score (.priority-ranking.json + .sorry-db)'
+    : 'ranked by difficulty + attempt count (.sorry-db; priority data loading)';
+  var s = ' Hardest right now: ' + all[0].bare
+    + (all[0].attempts > 0 ? ' (' + all[0].attempts + ' attempts)' : '') + ' — ' + basis + '.';
+  if (all.length > 1) {
+    var rest = all.slice(1, 5).map(function(x) { return x.bare; }).join(', ');
+    s += ' Then: ' + rest + (all.length > 5 ? ', and ' + (all.length - 5) + ' more' : '') + '.';
+  }
+  return s;
+}
+// Targeted in-place refresh of the header chip: rewrite just the #hardnow-chip
+// span from the current sorry_db + intelData, leaving the rest of the header (and
+// the event feed's open reasoning threads / scroll position) untouched. Used by
+// the push-triggered intel refetch — so the chip upgrades from the local
+// difficulty/attempt heuristic to real priority scores — and by the incremental
+// -event fast path, so a just-landed 'proved' drops a solved target before the
+// next sorry_db push catches up. Hides the chip when no targets remain.
+function refreshHardNowChip() {
   try {
-    var sdb = appData && appData.state && appData.state.sorry_db;
-    var newCard = ppHardNowCard((sdb && sdb.sorrys) || []);
-    var hc = document.getElementById('hardnow-card');
-    if (newCard) {
-      var tmp = document.createElement('div');
-      tmp.innerHTML = newCard;
-      var node = tmp.firstChild;
-      if (!node) return;
-      if (hc) {
-        hc.replaceWith(node);
-      } else {
-        var evl = document.getElementById('event-list');
-        if (evl && evl.parentNode) evl.parentNode.insertBefore(node, evl);
-      }
-    } else if (hc) {
-      hc.remove();
+    var chip = document.getElementById('hardnow-chip');
+    if (!chip) return;
+    var inner = ppHardChipInner();
+    chip.innerHTML = inner;
+    chip.style.display = inner ? '' : 'none';
+    var pill = chip.parentNode;
+    if (pill && pill.getAttribute) {
+      var base = pill.getAttribute('data-tip-base') || '';
+      if (base) pill.setAttribute('title', base + ppHardChipTitle());
     }
   } catch (_) {}
 }
@@ -15580,7 +15585,6 @@ function renderLiveView() {
     + renderInverterWidget()
     + renderSysmetricsWidget()
     + '<button type="button" id="new-events-badge" role="status" aria-live="polite" aria-atomic="true" style="display:none;position:sticky;top:0;z-index:2;width:100%;border:none;border-bottom:1px solid var(--green);text-align:center;padding:4px;cursor:pointer;font-size:9px;font-weight:600;color:var(--green);background:color-mix(in srgb, var(--green) 8%, var(--bg1));font-family:inherit" onclick="document.getElementById(&#39;event-list&#39;).scrollTop=0;this.style.display=&#39;none&#39;"></button>'
-    + ppHardNowCard(sorrys)
     + '<div id="event-list" role="log" aria-label="Live proof activity feed" aria-live="polite" aria-relevant="additions">'
     + (evts.length === 0 ? '<div class="empty">No activity yet. Start a Claude Code session and use <code>emit.sh</code> to push events.</div>' : '')
     + ppRenderEventStream(evts.slice(0, 1000))
@@ -19535,11 +19539,11 @@ async function fetchData(retries) {
           newOnly.forEach(function(e) {
             if (e.type === 'proved' && e.target) { triggerCascadeRipple(e.target); sawProved = true; }
           });
-          // A proof just landed → the pinned "What's hard right now" card may now
-          // list a solved target. appData.events was refreshed above, so rebuild
-          // the card in place (no full re-render, threads/scroll preserved) to
-          // eager-drop it before the next sorry_db push catches up.
-          if (sawProved && currentView === 'live') refreshHardNowCard();
+          // A proof just landed → the header's hardest-target chip may now name a
+          // solved target. appData.events was refreshed above, so rewrite the chip
+          // in place (no full re-render, threads/scroll preserved) to eager-drop it
+          // before the next sorry_db push catches up.
+          if (sawProved) refreshHardNowChip();
           updateGaugeAgeLabels();
           return;
         }

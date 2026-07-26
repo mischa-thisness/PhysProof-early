@@ -1,0 +1,94 @@
+<svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sixteen claims from the lecture sorted into five verdicts: nine proven in house, one partial analogy, one empirically anchored, two self-applied, three permanent gaps">
+<!-- LAYOUT
+  left col  : claims, x=14.. , y=44..316 step 17, 16 rows (mono 9px)
+  mid       : fan lines from x=300 to x=396
+  right col : five verdict boxes, x=400..690, tops at y=40,92,140,188,248
+  counts    : right-anchored inside each box at x=678
+  no overlap: claims end x<=296; boxes start x=400
+-->
+  <style>
+    .hd{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.09em;fill:#6A6A6A}
+    .clm{font-family:'JetBrains Mono',monospace;font-size:9px;fill:#1A1A1A}
+    .vb{font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600}
+    .vs{font-family:'Inter',sans-serif;font-size:9.5px;fill:#6A6A6A}
+    .cnt{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600}
+  </style>
+  <rect width="700" height="330" fill="#FBF9F3"/>
+
+  <text x="14" y="26" class="hd">16 CLAIMS (SLIDE ORDER)</text>
+  <text x="400" y="26" class="hd">VERDICT</text>
+
+  <g class="clm">
+    <text x="14" y="46">1  crisis in values mirrors crisis in foundations</text>
+    <text x="14" y="63">2  the capability conjecture is a family</text>
+    <text x="14" y="80">3  the analysis is orthogonal to capability</text>
+    <text x="14" y="97">4  goals were correlated, then diverge</text>
+    <text x="14" y="114">5  Goodhart applies to proof metrics</text>
+    <text x="14" y="131">6  problem solving is a flow network</text>
+    <text x="14" y="148">7  acceleration saturates at the bottleneck</text>
+    <text x="14" y="165">8  backlogs accumulate at over-fed stages</text>
+    <text x="14" y="182">9  scarcity → abundance is a regime change</text>
+    <text x="14" y="199">10 AI exposition inverts emphasis</text>
+    <text x="14" y="216">11 friction is information, not noise</text>
+    <text x="14" y="233">12 verification can outrun understanding</text>
+    <text x="14" y="250">13 digestion is underweighted vs generation</text>
+    <text x="14" y="267">14 community acceptance is external</text>
+    <text x="14" y="284">15 the expert-talk gate is the right rule</text>
+    <text x="14" y="301">16 values must be codified</text>
+  </g>
+
+  <g stroke-width="1" fill="none">
+    <path d="M300 42 L 396 60" stroke="#8B6914"/>
+    <path d="M300 59 L 396 112" stroke="#1F6E43"/>
+    <path d="M300 76 L 396 112" stroke="#1F6E43"/>
+    <path d="M300 93 L 396 112" stroke="#1F6E43"/>
+    <path d="M300 110 L 396 112" stroke="#1F6E43"/>
+    <path d="M300 127 L 396 112" stroke="#1F6E43"/>
+    <path d="M300 144 L 396 112" stroke="#1F6E43"/>
+    <path d="M300 161 L 396 112" stroke="#1F6E43"/>
+    <path d="M300 178 L 396 112" stroke="#1F6E43"/>
+    <path d="M300 195 L 396 160" stroke="#2A5A8B"/>
+    <path d="M300 212 L 396 112" stroke="#1F6E43"/>
+    <path d="M300 229 L 396 208" stroke="#3A3A3A"/>
+    <path d="M300 246 L 396 208" stroke="#3A3A3A"/>
+    <path d="M300 263 L 396 272" stroke="#B23A2B" stroke-dasharray="3 2"/>
+    <path d="M300 280 L 396 272" stroke="#B23A2B" stroke-dasharray="3 2"/>
+    <path d="M300 297 L 396 272" stroke="#B23A2B" stroke-dasharray="3 2"/>
+  </g>
+
+  <g>
+    <rect x="400" y="42" width="290" height="36" rx="3" fill="#f7f2e4" stroke="#8B6914" stroke-width="1.2"/>
+    <text x="412" y="58" class="vb" fill="#8B6914">partial analogy</text>
+    <text x="412" y="72" class="vs">holds for the process; breaks at is → ought</text>
+    <text x="678" y="66" class="cnt" fill="#8B6914" text-anchor="end">1</text>
+  </g>
+  <g>
+    <rect x="400" y="88" width="290" height="48" rx="3" fill="#f5f9f4" stroke="#1F6E43" stroke-width="1.6"/>
+    <text x="412" y="106" class="vb" fill="#1F6E43">proven in house</text>
+    <text x="412" y="120" class="vs">genuine sorry-free theorems in</text>
+    <text x="412" y="132" class="vs">Foundations/ProofEconomy/</text>
+    <text x="678" y="118" class="cnt" fill="#1F6E43" text-anchor="end">9</text>
+  </g>
+  <g>
+    <rect x="400" y="146" width="290" height="30" rx="3" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.2"/>
+    <text x="412" y="162" class="vb" fill="#2A5A8B">empirically anchored</text>
+    <text x="412" y="173" class="vs">First Proof second batch, referee reports</text>
+    <text x="678" y="166" class="cnt" fill="#2A5A8B" text-anchor="end">1</text>
+  </g>
+  <g>
+    <rect x="400" y="184" width="290" height="46" rx="3" fill="#f4f0e4" stroke="#3A3A3A" stroke-width="1.2"/>
+    <text x="412" y="202" class="vb" fill="#3A3A3A">self-applied</text>
+    <text x="412" y="215" class="vs">true of THIS repository — and the verdict</text>
+    <text x="412" y="226" class="vs">goes against it</text>
+    <text x="678" y="212" class="cnt" fill="#3A3A3A" text-anchor="end">2</text>
+  </g>
+  <g>
+    <rect x="400" y="248" width="290" height="46" rx="3" fill="#fbeceb" stroke="#B23A2B" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text x="412" y="266" class="vb" fill="#B23A2B">permanent gap</text>
+    <text x="412" y="279" class="vs">three permanent sorrys — and all three are</text>
+    <text x="412" y="290" class="vs">the same is → ought step</text>
+    <text x="678" y="276" class="cnt" fill="#B23A2B" text-anchor="end">3</text>
+  </g>
+
+  <text x="14" y="322" class="vs">The classifier is a tautology of construction; the content is the citations, the nine backing theorems, and the three sorrys.</text>
+</svg>

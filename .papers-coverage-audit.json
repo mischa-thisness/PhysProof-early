@@ -1,37 +1,64 @@
 {
-  "generated": "2026-06-16T17:27:58",
-  "node_count": 285,
+  "generated": "2026-07-26T15:27:16",
+  "node_count": 349,
   "stats": {
     "surface1": {
-      "with_paper_link": 266,
-      "with_textbook_link": 41,
-      "with_arxiv_link": 160,
-      "with_ref_string": 279,
-      "with_references_db": 240,
-      "with_any_literature": 285,
-      "missing_paper_link_only": 19,
+      "with_paper_link": 293,
+      "with_textbook_link": 47,
+      "with_arxiv_link": 175,
+      "with_ref_string": 343,
+      "with_references_db": 243,
+      "with_any_literature": 349,
+      "missing_paper_link_only": 56,
       "missing_all_literature": 0
     },
     "surface2": {
       "with_papers_db_entry": 245,
       "with_static_html": 245,
-      "covered_by_bespoke_pillar": 99,
-      "modal_loadable": 258,
-      "not_loadable": 27
+      "covered_by_bespoke_pillar": 108,
+      "modal_loadable": 267,
+      "not_loadable": 82
     },
     "surface3": {
       "static_wellformed_pass": 244,
       "static_wellformed_fail": 1,
-      "static_not_applicable": 40,
+      "static_not_applicable": 104,
       "render_pass": 227,
       "render_fail": 1,
-      "render_unknown": 57
+      "render_unknown": 121
     }
   },
   "missing": {
     "no_paper_link": [
       "courant_fischer_min_max",
+      "kronecker_mulvec",
+      "rmk_spectral_construction",
+      "antiunitary_conjugation",
+      "antiunitary_functional_calculus",
+      "borel_pvm",
+      "bounded_multiplication",
+      "operator_closure",
+      "continuous_multiplication_l2",
+      "diagonal_adjoint_hb",
+      "diagonal_cpt_instance",
+      "diagonal_eigenstates_hb",
+      "diagonal_gap_hb",
+      "diagonal_mass_gap",
+      "diagonal_on_hb",
+      "diagonal_operator",
+      "diagonal_operator_maximal",
+      "diagonal_operator_spectrum",
+      "diagonal_pvm_hb",
+      "diagonal_point_spectrum",
+      "diagonal_spectrum_hb",
+      "mass_gap_toy_model",
       "pvm_continuous_axiom_audit",
+      "position_operator_spectrum",
+      "spectral_general_case_audit",
+      "unbounded_multiplication_l2",
+      "unbounded_multiplication_selfadjoint",
+      "unbounded_multiplication_spectrum",
+      "unitary_conjugation",
       "convention",
       "bf_compiler",
       "bf_gap_correctness",
@@ -43,34 +70,99 @@
       "hardware_in_the_loop",
       "connection_kernel_audit",
       "exterior_derivative",
+      "horizontal_lift_picard",
+      "killing_form",
       "interactive_explore",
       "ulift_inner_product",
+      "bcs_gap_ratio",
+      "josephson_relation",
       "short_distance",
       "local_op_assign",
       "stress_tensor",
-      "clustering"
+      "clustering",
+      "buzek_hillery_cloner",
+      "cloning_optimality_substrate",
+      "mandelstam_tamm_constant",
+      "pauli_algebra",
+      "pauli_chsh",
+      "tsirelson_operator_bound"
     ],
     "no_any_literature": [],
     "no_modal_paper": [
+      "kronecker_mulvec",
+      "signed_riesz",
+      "rmk_spectral_construction",
+      "antiunitary_conjugation",
+      "antiunitary_functional_calculus",
+      "borel_pvm",
+      "bounded_multiplication",
+      "clamped_integral",
+      "operator_closure",
+      "continuous_multiplication_l2",
+      "diagonal_adjoint_hb",
+      "diagonal_cpt_instance",
+      "diagonal_eigenstates_hb",
+      "diagonal_functional_calculus",
+      "diagonal_gap_hb",
+      "diagonal_mass_gap",
+      "diagonal_on_hb",
+      "diagonal_operator",
+      "diagonal_operator_maximal",
+      "diagonal_operator_spectrum",
+      "diagonal_pvm_hb",
+      "diagonal_point_spectrum",
+      "diagonal_represents",
+      "diagonal_spectrum_hb",
+      "mass_gap_toy_model",
+      "momentum_operator_spectrum",
       "pvm_continuous_axiom_audit",
+      "position_operator_spectrum",
+      "spectral_general_case_audit",
+      "unbounded_multiplication_l2",
+      "unbounded_multiplication_selfadjoint",
+      "unbounded_multiplication_spectrum",
+      "unitary_conjugation",
+      "cech_set_cohomology",
+      "cybenko_lemma1",
       "neural_gap_axiom_audit",
       "cross_entropy_kl",
+      "loss_uniqueness",
       "shannon_entropy",
       "source_coding",
+      "sparse_subframe",
       "chiang_test",
       "compression_intelligence",
+      "global_workspace",
+      "tao_icm_compiled",
+      "exposition_channel",
+      "goodhart_divergence",
+      "proof_pipeline",
       "connection_kernel_audit",
+      "horizontal_lift_picard",
+      "killing_form",
+      "bcs_gap_ratio",
+      "josephson_relation",
+      "buzek_hillery_cloner",
+      "cloning_optimality_substrate",
+      "mandelstam_tamm_constant",
+      "mermin_ghz_operator",
+      "pauli_algebra",
+      "pauli_chsh",
+      "tsirelson_operator_bound",
       "capstone_vacuity_audit",
+      "holographic_entropy_cone",
       "assert_not_axiom",
       "assert_not_vacuous",
       "assert_pure_kernel",
       "bbn_deuterium_test",
       "neutron_interferometry_test",
+      "proof_economy_test",
       "grav_entanglement_test",
       "graviton_dispersion_test",
       "lorentz_violation_grb_test",
       "aharonov_bohm_test",
       "mermin_ghz_test",
+      "solar_compute_test",
       "wheeler_architecture",
       "wheeler_basic",
       "wheeler_catalogue",
@@ -443,6 +535,60 @@
       }
     },
     {
+      "id": "kronecker_mulvec",
+      "file": "PhysProof/Analysis/Matrix/KroneckerMulVec.lean",
+      "label": "Kronecker\u2013mulVec bridge",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "signed_riesz",
+      "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
+      "label": "Signed Riesz-Markov-Kakutani (SignedRiesz)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": true,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "perron_frobenius",
       "file": "PhysProof/Analysis/PerronFrobenius.lean",
       "label": "Perron-Frobenius",
@@ -524,6 +670,33 @@
       }
     },
     {
+      "id": "rmk_spectral_construction",
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "label": "Bounded spectral PVM via Riesz\u2013Markov (Stage 1)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "adjoint",
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
       "label": "Adjoint & Self-Adjoint",
@@ -578,6 +751,60 @@
       }
     },
     {
+      "id": "antiunitary_conjugation",
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "label": "Antiunitary conjugation of PVMs (AntiunitaryConjugation)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": true,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "antiunitary_functional_calculus",
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
+      "label": "Antiunitary conjugation of the calculus (AntiunitaryFunctionalCalculus)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": true,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "unbounded_basic",
       "file": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
       "label": "Unbounded Operators",
@@ -605,6 +832,519 @@
       }
     },
     {
+      "id": "borel_pvm",
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "label": "Borel-grade PVM (BorelPVM)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "bounded_multiplication",
+      "file": "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean",
+      "label": "Bounded multiplication on Hilbert sums (BoundedMultiplication)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "clamped_integral",
+      "file": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean",
+      "label": "Clamp-based unbounded calculus (ClampedIntegral)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "operator_closure",
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "label": "Closure of a closable operator (Closure)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "continuous_multiplication_l2",
+      "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+      "label": "Continuum multiplication spectrum (ContinuousMultiplicationOnL2)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "diagonal_adjoint_hb",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean",
+      "label": "Diagonal adjoint + self-adjointness (DiagonalAdjointOnHilbertBasis)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "diagonal_cpt_instance",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalCPTInstance.lean",
+      "label": "CPT Ladder Worked in the Diagonal Model (DiagonalCPTInstance)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": true,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "diagonal_eigenstates_hb",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean",
+      "label": "Diagonal eigenstates + point spectrum (DiagonalEigenstatesOnHilbertBasis)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "diagonal_functional_calculus",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean",
+      "label": "Diagonal functional calculus (DiagonalFunctionalCalculus)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "diagonal_gap_hb",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalGapOnHilbertBasis.lean",
+      "label": "Diagonal spectral gap \u2014 mass-gap shape (DiagonalGapOnHilbertBasis)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "diagonal_mass_gap",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean",
+      "label": "First HasMassGap Witness (DiagonalMassGap)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "diagonal_on_hb",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean",
+      "label": "Abstract diagonal operator (DiagonalOnHilbertBasis)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "diagonal_operator",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "label": "Diagonal Operator on \u2113\u00b2 (DiagonalOperator)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "diagonal_operator_maximal",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+      "label": "Maximal Multiplication Operator (DiagonalOperatorMaximal)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "diagonal_operator_spectrum",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "label": "Diagonal Spectrum \u03c3(D_max) = closure{\u03bb\u2096} (DiagonalOperatorSpectrum)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "diagonal_pvm_hb",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean",
+      "label": "Diagonal PVM (DiagonalPVMOnHilbertBasis)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "diagonal_point_spectrum",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalPointSpectrum.lean",
+      "label": "Countable Sets as Point Spectra + Zeta-Ordinate Operator (DiagonalPointSpectrum)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "diagonal_represents",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "label": "Diagonal PVM Represents bridge (DiagonalRepresents)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "diagonal_spectrum_hb",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "label": "Diagonal operator spectrum (DiagonalSpectrumOnHilbertBasis)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "hille_yosida",
       "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
       "label": "Hille-Yosida Theorem",
@@ -628,6 +1368,60 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 176,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "mass_gap_toy_model",
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "label": "Mass-gap toy model (MassGapToyModel)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "momentum_operator_spectrum",
+      "file": "PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean",
+      "label": "Momentum operator spectrum (MomentumOperatorSpectrum)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -713,6 +1507,33 @@
       }
     },
     {
+      "id": "position_operator_spectrum",
+      "file": "PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean",
+      "label": "Position operator spectrum (PositionOperatorSpectrum)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "semigroup",
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
       "label": "C\u2080-Semigroups",
@@ -736,6 +1557,33 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 215,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "spectral_general_case_audit",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "label": "Spectral general-case axiom certificate",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -848,6 +1696,114 @@
       }
     },
     {
+      "id": "unbounded_multiplication_l2",
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "label": "Maximal multiplication operator: domain + LinearPMap (UnboundedMultiplicationOnL2)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "unbounded_multiplication_selfadjoint",
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
+      "label": "Self-adjointness of the maximal multiplication operator (UnboundedMultiplicationSelfAdjoint)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "unbounded_multiplication_spectrum",
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean",
+      "label": "Unbounded multiplication spectrum: \u03c3(M_\u03c6) = essRange \u03c6 (UnboundedMultiplicationSpectrum)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "unitary_conjugation",
+      "file": "PhysProof/Analysis/UnboundedOperator/UnitaryConjugation.lean",
+      "label": "Unitary conjugation and spectral transport (UnitaryConjugation)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "mathlib_debt",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
       "label": "In-House Build Queue (a.k.a. Mathlib-Debt Registry)",
@@ -898,6 +1854,33 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 104,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "cech_set_cohomology",
+      "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+      "label": "\u010cech set-cohomology (down-set nerve)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -1118,6 +2101,33 @@
       }
     },
     {
+      "id": "awareness_markers",
+      "file": "PhysProof/Foundations/Awareness/Markers.lean",
+      "label": "AWARENESS \u00b7 per-marker underdetermination (\u00a74 negatives, one anchor each)",
+      "pillar": "awareness",
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "awareness",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "awareness_capstone",
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
       "label": "AWARENESS capstone \u00b7 PhysProof is AWARE",
@@ -1145,9 +2155,171 @@
       }
     },
     {
+      "id": "awareness_rich",
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "label": "AWARENESS \u00b7 rich capstone \u2014 IsAwareRich + the thermostat exclusion pair",
+      "pillar": "awareness",
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "awareness",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "awareness_rich_benchmark",
+      "file": "PhysProof/Foundations/Awareness/RichBenchmark.lean",
+      "label": "AWARENESS \u00b7 rich A4 \u2014 interval\u2192point bridge (s612 shape bug repaired)",
+      "pillar": "awareness",
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "awareness",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "awareness_rich_classifier",
+      "file": "PhysProof/Foundations/Awareness/RichClassifier.lean",
+      "label": "AWARENESS \u00b7 rich A3 \u2014 behaviourally surjective five-bucket classifier",
+      "pillar": "awareness",
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "awareness",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "awareness_rich_witness",
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "label": "AWARENESS \u00b7 rich A1 witness (real BF gap detector wired in)",
+      "pillar": "awareness",
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "awareness",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "awareness_separation",
       "file": "PhysProof/Foundations/Awareness/Separation.lean",
       "label": "AWARENESS \u00b7 underdetermination + falsifiability decomposition",
+      "pillar": "awareness",
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "awareness",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "awareness_sun",
+      "file": "PhysProof/Foundations/Awareness/Sun.lean",
+      "label": "AWARENESS audit of the Sun \u2014 capacity yes, organization open",
+      "pillar": "awareness",
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "awareness",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "awareness_thermo",
+      "file": "PhysProof/Foundations/Awareness/Thermo.lean",
+      "label": "AWARENESS \u00b7 rich A2 \u2014 real Landauer accounting (CODATA k_B)",
       "pillar": "awareness",
       "surface1": {
         "has_paper_link": true,
@@ -1249,6 +2421,33 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 165,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "cybenko_lemma1",
+      "file": "PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean",
+      "label": "ReLU discriminatory property (CybenkoLemma1)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -1631,6 +2830,33 @@
       }
     },
     {
+      "id": "loss_uniqueness",
+      "file": "PhysProof/Foundations/InformationTheory/LossUniqueness.lean",
+      "label": "Only Logarithms (Forced Loss)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "shannon_entropy",
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
       "label": "Shannon Entropy",
@@ -1685,6 +2911,60 @@
       }
     },
     {
+      "id": "sparse_subframe",
+      "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+      "label": "Sparse Subframe (J-space geometry)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "gaia_simulation",
+      "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+      "label": "Engulfing Gaia \u2014 the atom budget to simulate the biosphere into AWARENESS",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "margolus_levitin_foundations",
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "label": "Margolus-Levitin Bound (Structural)",
@@ -1705,6 +2985,33 @@
       },
       "surface3": {
         "static_wellformed": true,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "solar_compute_substrate",
+      "file": "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+      "label": "Solar Compute Substrate \u2014 the Sun's Landauer/Bekenstein capacity vs the biosphere",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
         "static_issues": [],
         "render_status": "unknown",
         "render_katex_count": null,
@@ -2200,12 +3507,39 @@
     {
       "id": "compression_intelligence",
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "label": "Compression Is Intelligence (entropy thesis audit)",
+      "label": "Compression Is Intelligence (series thesis audit)",
       "pillar": null,
       "surface1": {
         "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "global_workspace",
+      "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+      "label": "Global Workspace (J-lens paper, compiled)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": false,
         "any_literature": true
@@ -2356,6 +3690,33 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 113,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "tao_icm_compiled",
+      "file": "PhysProof/Foundations/Metatheory/TaoICM.lean",
+      "label": "Tao ICM 2026 (Proof Indigestion, compiled)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -2788,6 +4149,87 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 199,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "exposition_channel",
+      "file": "PhysProof/Foundations/ProofEconomy/ExpositionChannel.lean",
+      "label": "Exposition as a Difficulty Channel",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "goodhart_divergence",
+      "file": "PhysProof/Foundations/ProofEconomy/Goodhart.lean",
+      "label": "Goodhart Divergence (proxies and goals)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "proof_pipeline",
+      "file": "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
+      "label": "Proof Pipeline (capacity algebra)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -3251,6 +4693,60 @@
       }
     },
     {
+      "id": "horizontal_lift_picard",
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "label": "Horizontal Lift (smooth, Picard-Lindel\u00f6f)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": true,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "killing_form",
+      "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
+      "label": "su(3) Killing form (KillingForm)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": true,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "principal_bundle",
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
       "label": "Principal G-Bundles",
@@ -3683,6 +5179,33 @@
       }
     },
     {
+      "id": "bcs_gap_ratio",
+      "file": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+      "label": "BCS Universal Gap Ratio (derived)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "band_gap",
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
       "label": "Band Gap = Mass Gap",
@@ -3760,6 +5283,33 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 175,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "josephson_relation",
+      "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+      "label": "Flux Quantum Phi_0 = h/(2e) (derived)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -5060,6 +6610,60 @@
       }
     },
     {
+      "id": "buzek_hillery_cloner",
+      "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
+      "label": "Bu\u017eek-Hillery Universal Cloner \u2014 5/6 Achieved",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "cloning_optimality_substrate",
+      "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
+      "label": "Cloning Optimality \u2014 Symmetric-Subspace Substrate",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "harmonic_osc",
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
       "label": "Harmonic Oscillator",
@@ -5141,6 +6745,114 @@
       }
     },
     {
+      "id": "mandelstam_tamm_constant",
+      "file": "PhysProof/Physics/Quantum/MandelstamTammConstant.lean",
+      "label": "Quantum Speed Limit Coefficients pi/2, 2/pi (derived)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "mermin_ghz_operator",
+      "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "label": "Mermin-GHZ all-versus-nothing identity",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "pauli_algebra",
+      "file": "PhysProof/Physics/Quantum/Pauli.lean",
+      "label": "Pauli Matrix Algebra",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "pauli_chsh",
+      "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+      "label": "Pauli CHSH operator (Tsirelson substrate)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "schrodinger",
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
       "label": "Schrodinger Eq.",
@@ -5164,6 +6876,33 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 195,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "tsirelson_operator_bound",
+      "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
+      "label": "Tsirelson Bound (operator core)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -5326,6 +7065,33 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 98,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "holographic_entropy_cone",
+      "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+      "label": "Holographic Entropy Cone",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -6980,6 +8746,33 @@
       }
     },
     {
+      "id": "proof_economy_test",
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "label": "Proof Economy Validation (First Proof + self-measurement)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "quantum_cloning_test",
       "file": "PhysProof/Validation/QuantumCloningTest.lean",
       "label": "Quantum Cloning Bounds \u2014 Bu\u017eek-Hillery, Werner, Sciarrino",
@@ -7516,6 +9309,33 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 117,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "solar_compute_test",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "label": "Solar Compute Test \u2014 the Sun's capacity vs the biosphere (validation)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },

@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof Indigestion, Compiled — PhysProof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  window.MathJax = {
+    loader: { load: ["ui/lazy"] },
+    tex: { inlineMath: [["$","$"],["\\(","\\)"]], displayMath: [["$$","$$"],["\\[","\\]"]], tags: "none" }
+  };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --paper:#FBF9F3; --ink:#1A1A1A; --ink-soft:#3A3A3A; --ink-dim:#6A6A6A;
+    --accent:#8B6914; --green:#1F6E43; --red:#B23A2B; --blue:#2A5A8B;
+    --rule:#D7D0BE; --quote-bg:#F4EFE3; --code-bg:#EFEAD8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+    font-family:'Crimson Pro',Georgia,serif;font-size:18px;line-height:1.55}
+  body{counter-reset:sec fig;max-width:760px;margin:0 auto;padding:52px 28px 120px}
+  h1,h2,h3,h4{font-family:'Crimson Pro',Georgia,serif;color:var(--ink)}
+  h1.title{font-size:44px;font-weight:600;letter-spacing:-0.01em;margin:0 0 4px}
+  h1.subtitle{font-size:22px;font-weight:400;font-style:italic;color:var(--ink-soft);margin:0 0 24px;line-height:1.3}
+  h2{font-size:26px;font-weight:600;margin:44px 0 14px;padding-top:8px;counter-increment:sec;counter-reset:defn prop thm}
+  h2::before{content:counter(sec) ". ";color:var(--ink-dim);font-weight:400;margin-right:4px}
+  h2.appx::before{content:""}
+  h3{font-size:19px;font-weight:500;font-style:italic;color:var(--ink-soft);margin:24px 0 10px}
+  .eyebrow{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+  .byline{font-size:15px;color:var(--ink-soft);margin:4px 0 2px}
+  .affil{font-size:14px;font-style:italic;color:var(--ink-dim);margin:2px 0 4px}
+  .dateline{font-family:'Inter',sans-serif;font-size:12px;color:var(--ink-dim);letter-spacing:0.04em;margin-bottom:24px}
+  .disclaimer{background:none;border-left:2px solid var(--rule);padding:14px 20px;font-size:15px;line-height:1.5;color:var(--ink-soft);margin:12px 0 28px}
+  .abstract{background:var(--quote-bg);border-left:3px solid var(--accent);padding:20px 24px;font-size:16px;line-height:1.55;margin:28px 0 10px}
+  .abstract .hdr{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px;display:block}
+  p{margin:0 0 14px;text-align:justify;hyphens:auto}
+  p.first{margin-top:0}
+  p.first::first-letter{font-size:3em;float:left;line-height:0.85;padding:4px 6px 0 0;font-weight:500;color:var(--accent)}
+  blockquote{margin:14px 20px;padding:10px 16px;border-left:3px solid var(--rule);background:var(--quote-bg);font-size:15px;color:var(--ink-soft);font-style:italic}
+  blockquote cite{display:block;font-style:normal;font-size:12px;color:var(--ink-dim);margin-top:6px;text-align:right;font-family:'Inter',sans-serif}
+  code{font-family:'JetBrains Mono',monospace;font-size:0.88em;background:var(--code-bg);padding:1px 5px;border-radius:2px;color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
+  pre{font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--code-bg);border-left:2px solid var(--accent);padding:12px 16px;overflow-x:auto;margin:14px 0;line-height:1.45}
+  .thm,.defn,.prop{margin:18px 0;padding:14px 20px;border-left:3px solid var(--green);background:#f5f9f4;counter-increment:thm}
+  .defn{border-left-color:var(--accent);background:#f7f2e4;counter-increment:defn}
+  .prop{border-left-color:var(--ink-soft);background:#f4f0e4;counter-increment:prop}
+  .thm::before{content:"Theorem " counter(sec) "." counter(thm) ". ";font-weight:600;color:var(--green)}
+  .defn::before{content:"Definition " counter(sec) "." counter(defn) ". ";font-weight:600;color:var(--accent)}
+  .prop::before{content:"Proposition " counter(sec) "." counter(prop) ". ";font-weight:600;color:var(--ink-soft)}
+  .thm .name,.defn .name,.prop .name{font-style:italic;font-weight:500;color:var(--ink-soft)}
+  figure{margin:28px 0;padding:0;text-align:center;counter-increment:fig}
+  figcaption{font-size:13px;color:var(--ink-soft);margin-top:10px;font-style:italic;line-height:1.45;text-align:left;padding:0 12px}
+  figcaption::before{content:"Figure " counter(fig) ". ";font-weight:600;font-style:normal;color:var(--ink)}
+  img{max-width:100%;height:auto}
+  .toc{background:var(--quote-bg);padding:16px 24px;margin:24px 0 32px;font-size:14px;columns:2;column-gap:32px}
+  .toc ul{margin:0;padding:0;list-style:none}
+  .toc li{margin:3px 0;break-inside:avoid}
+  .toc li .n{color:var(--ink-dim);font-family:'Inter',sans-serif;font-size:11px;margin-right:4px;letter-spacing:0.05em}
+  .toc a{color:var(--ink);text-decoration:none}
+  .toc a:hover{color:var(--accent)}
+  hr.ornament{border:none;text-align:center;margin:36px 0}
+  hr.ornament::after{content:"·  ·  ·";color:var(--ink-dim);font-size:18px;letter-spacing:0.6em}
+  table{border-collapse:collapse;margin:16px 0;font-size:14px;width:100%}
+  th,td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+  th{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-dim);border-bottom:2px solid var(--ink)}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+  a:hover{border-bottom-color:var(--accent)}
+  .small-caps{font-variant:small-caps;letter-spacing:0.04em}
+  .cite{font-variant:small-caps;font-size:0.9em;color:var(--ink-soft)}
+  .refs{font-size:14px;line-height:1.5}
+  .refs p{padding-left:2em;text-indent:-2em;margin-bottom:8px}
+  .taxonomy{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0;font-size:14px}
+  .taxonomy .col{background:var(--quote-bg);border-radius:4px;padding:12px 16px}
+  .taxonomy .col h4{margin:0 0 8px;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-dim);font-weight:600}
+  .taxonomy .row{display:flex;gap:12px;padding:6px 0;border-bottom:1px dotted var(--rule);align-items:baseline}
+  .taxonomy .row:last-child{border-bottom:none}
+  .taxonomy .row .tag{font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:0.1em;font-weight:600;color:var(--accent);min-width:48px;text-transform:uppercase}
+  .taxonomy .row .desc{color:var(--ink-soft);font-size:14px}
+  .taxonomy .row .count{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-dim);margin-left:auto}
+  .plain{background:#f2f5f8;border-left:3px solid var(--blue);padding:12px 18px;margin:18px 0;font-size:15px;line-height:1.5;color:var(--ink-soft)}
+  .plain .hdr{font-family:'Inter',sans-serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:6px;font-weight:600}
+  .d-proven{color:var(--green)}
+  .d-model{color:var(--blue)}
+  .d-corr{color:var(--accent)}
+  .d-emp{color:var(--ink-soft)}
+  .d-gap{color:var(--red)}
+@media(max-width:768px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}mjx-container{max-width:100%!important;min-width:0!important;overflow-x:auto;overflow-y:hidden}.MathJax,math{max-width:100%;overflow-x:auto}pre{max-width:100%!important}p{text-align:left}.toc{columns:1;font-size:15px}.toc li{margin:5px 0}html,body{overflow-x:hidden;max-width:100%}a{overflow-wrap:anywhere}.taxonomy{grid-template-columns:1fr}}</style>
+</head>
+<body>
+
+<div class="eyebrow">PhysProof · Paper · July 2026</div>
+<h1 class="title">Proof Indigestion, Compiled</h1>
+<h1 class="subtitle">Terence Tao's ICM 2026 lecture as a theorem about series capacity — and what the Working Hypothesis actually buys</h1>
+<div class="byline">Mischa &nbsp;·&nbsp; <span style="color:var(--ink-dim)">with co-authorship by</span> Claude Opus 5</div>
+<div class="affil">PhysProof: Physics, Computation, and Information — Formalised. An open-source Lean&nbsp;4 library.</div>
+<div class="dateline">Version 1.0 · 2026-07-26 · in reply to Terence Tao, <em>Mathematics in the age of AI</em>, ICM 2026 public lecture, 2026-07-24 · Lean anchors: <code>PhysProof/Foundations/ProofEconomy/</code>, <code>Foundations/Metatheory/TaoICM.lean</code>, <code>Validation/ProofEconomyTest.lean</code></div>
+
+<div class="disclaimer">
+<strong>What this is.</strong> On 24 July 2026 Terence Tao gave the public lecture at the International Congress of Mathematicians. Its central move is to set the AI-capability question aside, assume a Working Hypothesis for the sake of argument, and ask instead what mathematics is <em>for</em> — then illustrate the answer with a flow network running from open problems through generation, verification, exposition, publication and canonicalization. This paper takes the network literally. We build the smallest capacity algebra in which the lecture's structural claims become theorems, prove them, and then sort all sixteen of the lecture's claims into five verdicts. The headline is not in the talk: <strong>the Working Hypothesis supplies the antecedent of the indigestion argument, never the implication.</strong> A queue in front of a slow stage grows whether or not the stage upstream speeds up. Three claims stay permanently open, and they turn out to be the same gap three times. Two are self-applied, and both go against this project.
+</div>
+
+<div class="abstract">
+<span class="hdr">Abstract</span>
+Tao's ICM 2026 public lecture argues that if AI becomes capable of research-level mathematics, the binding constraint on mathematical progress migrates from proof <em>generation</em> to proof <em>digestion</em> — verification, exposition, publication, and the slow communal work of canonicalization — producing "impedance mismatches" he calls <strong>proof indigestion</strong>. He states this as a conditional analysis, resting on a Working Hypothesis about AI capability that he explicitly declines to argue for. We compile the lecture into Lean&nbsp;4 and find the conditionality is narrower than the framing suggests. In a series-parallel capacity algebra matching the slide-43 topology, we prove: <strong>min-cut for a chain</strong> (the pipeline's throughput <em>is</em> some single stage's capacity, and no stage lies below it); <strong>saturation</strong> ($\mathrm{cap}(a \mathbin{;} b) \le \mathrm{cap}(b)$ for every $a$ — no upstream acceleration lifts output past the downstream stage); <strong>non-bottleneck invariance</strong> (improving a non-binding stage changes throughput by exactly zero); an <strong>Amdahl ceiling</strong> on the speedup available from accelerating generation alone; <strong>bottleneck migration</strong>, which is the scarcity→abundance transition; and a sharp <strong>backlog dichotomy</strong> — a stage fed no faster than it serves has an identically zero queue, and a stage fed strictly faster has a queue growing at least linearly and passing every bound. None of these needs an AI hypothesis. We exhibit the conditional and unconditional forms side by side (<code>indigestion_under_WH</code>, <code>indigestion_unconditional</code>) so the dependence is mechanical. Separately we formalize Goodhart's law (an explicit proxy identical to the goal on the natural regime whose divergence off it is unbounded in <em>both</em> directions, against an order-alignment criterion under which Goodhart cannot bite) and prove that a family of goals with no common maximizer admits <strong>no faithful scalar proxy that is attained at all</strong> — the sharp form of Tao's goal-divergence slide. The paper's strongest new mathematics is on exposition: modelling a proof's <em>difficulty profile</em> as a distribution and a writeup's emphasis as an apparent-difficulty profile, the reader's attention cost is a cross-entropy, and over the in-house Shannon subtree we prove that faithful emphasis is the <em>unique</em> optimum, that the excess paid is exactly $D_{\mathrm{KL}}(d\Vert a)$ nats (so Tao's "natural friction" has a price), that a flattened writeup costs $\log n$ <em>for every difficulty profile</em> and therefore carries no signal at all, that inverted emphasis is <em>strictly worse than silence</em>, and that suppressing the hard step is unboundedly costly. The First Proof second batch (arXiv:2606.18119) supplies the empirical anchor for the inversion, in its referees' own words. Finally we turn the instrument on ourselves: PhysProof's measured stage profile is 682 provenance-verified proofs, 13 published papers, <strong>0</strong> external referee reports and <strong>0</strong> results incorporated into any other library — so by our own saturation theorem this project's rate of contributing <em>definitive</em> mathematics is exactly zero. The claim distribution across sixteen claims is the thesis: <strong>9 proven in house · 1 partial analogy · 1 empirically anchored · 2 self-applied · 3 permanent gaps</strong>, checked by <code>decide</code>. The three gaps are one gap: a descriptive property (author effort, verification status, an accurate description of practice) failing to fix a normative one (accepted, publishable, endorsed). That is the is→ought step our earlier companion already declares permanently open, and it is where the lecture's own historical analogy breaks.
+</div>
+
+<nav class="toc" aria-label="Table of contents">
+<strong style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:8px">Contents</strong>
+<ul>
+  <li><span class="n">1</span><a href="#sec1">A lecture that draws a network</a></li>
+  <li><span class="n">2</span><a href="#sec2">Sixteen claims, five verdicts</a></li>
+  <li><span class="n">3</span><a href="#sec3">The pipeline is a theorem</a></li>
+  <li><span class="n">4</span><a href="#sec4">Indigestion: the backlog dichotomy</a></li>
+  <li><span class="n">5</span><a href="#sec5">What the Working Hypothesis buys</a></li>
+  <li><span class="n">6</span><a href="#sec6">Goodhart, and why one proxy stops existing</a></li>
+  <li><span class="n">7</span><a href="#sec7">Friction is a channel</a></li>
+  <li><span class="n">8</span><a href="#sec8">The empirical anchor: First Proof</a></li>
+  <li><span class="n">9</span><a href="#sec9">Turning the instrument on ourselves</a></li>
+  <li><span class="n">10</span><a href="#sec10">Three gaps that are one gap</a></li>
+  <li><span class="n">11</span><a href="#sec11">Where the 1900–1930 analogy breaks</a></li>
+  <li><span class="n">12</span><a href="#sec12">What this paper does not claim</a></li>
+  <li><span class="n">13</span><a href="#sec13">Conclusion</a></li>
+  <li><span class="n">A</span><a href="#refs">References</a></li>
+</ul>
+</nav>
+
+<h2 id="sec1">A lecture that draws a network</h2>
+
+<p class="first">Terence Tao's ICM 2026 public lecture opens where you would not expect a talk about artificial intelligence to open: in 1901, with Russell's paradox, and in 1931, with Gödel. The crisis in foundations, he says, was "a turbulent period for mathematics," but "the end product was extremely valuable: an explicit, rigorous, and standardized foundational framework." Then the claim the rest of the talk rests on: "I believe we are entering a similarly turbulent period — a crisis in the foundations of mathematical <em>values and practices</em>."<sup style="font-size:0.7em">1</sup></p>
+
+<p style="font-size:14px;color:var(--ink-dim);text-align:left;margin-top:-6px">
+<sup>1</sup> Tao's own footnote to that sentence reads, in full: "All em-dashes in these slides were human-generated."
+</p>
+
+<p>What follows is unusual for a talk on this subject. Tao formulates the capability question precisely — an <em>AI Capability Conjecture</em> whose seven "some"s are explicitly placeholders — and then declines to argue it. He asks the audience to assume a Working Hypothesis instead, "not to want, believe, or accept" it, and turns to what he calls the orthogonal complement: the <em>Goals and Values Question</em>. What are the actual goals of mathematical research, including the implicit ones we have historically been able to leave unstated?</p>
+
+<p>The illustration he chooses is problem solving, and he draws it as a network. Open problems flow through proof generation into unverified solutions; verification produces verified ones; exposition produces well-written ones; publication produces accepted ones; canonicalization produces the definitive form that lands in textbooks. A dotted arrow labelled "proof digestion" runs alongside, from verified straight to definitive. "We are now trying," he says, "to optimize the flow in the following network."</p>
+
+<p>That sentence is an invitation. Flow networks have theorems. This paper accepts the invitation: we build the smallest algebra in which the slide's structure is expressible, prove what it supports, and then sort every claim in the lecture into what is a theorem, what is evidence, what is analogy, what is true of us, and what stays open. The result is the ninth in a series of PhysProof "compiled" papers, and it follows the same discipline as its predecessors — a machine-checkable register-sort, a small number of genuinely new theorems, and a small number of permanent <code>sorry</code>s marking what we cannot close.</p>
+
+<div class="plain">
+<span class="hdr">In plain terms</span>
+A famous mathematician gave a public talk saying: if machines get good at proving things, the hard part stops being <em>finding</em> proofs and becomes <em>digesting</em> them — checking, explaining, publishing, and eventually turning them into the version that goes in textbooks. He drew this as a factory line. We took the drawing seriously and did the arithmetic of factory lines, which turns out to say something sharper than the talk claims.
+</div>
+
+<figure>
+<img src="figures/fig1-pipeline-network.svg" alt="Tao's problem-solving network redrawn as a capacity graph, with the five solid stages in series, the dotted digestion bypass, and the min-cut readout">
+<figcaption>Tao's slide-43 network redrawn as a capacity graph. Five solid stages in series; the dotted "proof digestion" arrow is a parallel bypass from verified to definitive. In the algebra, series composition takes the minimum and parallel composition adds. The throughput is not an average of the stages — it <em>is</em> one stage's capacity, and no stage lies below it.</figcaption>
+</figure>
+
+<h2 id="sec2">Sixteen claims, five verdicts</h2>
+
+<p>The lecture makes many claims; we compile sixteen, in slide order, and sort each into one of five verdicts. The classifier lives in <code>PhysProof/Foundations/Metatheory/TaoICM.lean</code> and — as in every paper in this series — <strong>the classifier is a tautology of construction</strong>. <code>classifyTaoClaim</code> is <em>defined</em> to return these verdicts, so the sixteen <code>rfl</code>-exhibits carry no surprise. The content is elsewhere: in the exhibit docstrings, which cite slides and anchors; in the nine <code>provenInHouse</code> claims, which are restated in the module as <code>example</code>s typechecking against real theorems; and in the three <code>sorry</code>s.</p>
+
+<div class="taxonomy">
+<div class="col">
+<h4>The five verdicts</h4>
+<div class="row"><span class="tag d-proven">Proven</span><span class="desc">a genuine, sorry-free in-house theorem</span><span class="count">9</span></div>
+<div class="row"><span class="tag d-corr">Analogy</span><span class="desc">partial; the break is named</span><span class="count">1</span></div>
+<div class="row"><span class="tag d-model">Empirical</span><span class="desc">measured elsewhere, not proved here</span><span class="count">1</span></div>
+<div class="row"><span class="tag d-emp">Self</span><span class="desc">true of this repository</span><span class="count">2</span></div>
+<div class="row"><span class="tag d-gap">Gap</span><span class="desc">permanent <code>sorry</code> by design</span><span class="count">3</span></div>
+</div>
+<div class="col">
+<h4>The distribution is the thesis</h4>
+<div class="row"><span class="desc">Most of what the lecture asserts about the <em>structure</em> of mathematical production is a theorem — and the theorems do not need the Working Hypothesis. What is left over is one analogy with a named break, one empirical claim, two uncomfortable self-applications, and three places where the argument leaves mathematics.</span></div>
+</div>
+</div>
+
+<table>
+<thead><tr><th>#</th><th>Claim</th><th>Slides</th><th>Verdict</th><th>Anchor</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>crisis in values mirrors the crisis in foundations</td><td>2–5</td><td class="d-corr">partial analogy</td><td>break named: is→ought (§11)</td></tr>
+<tr><td>2</td><td>the AI Capability Conjecture is a <em>family</em></td><td>8–9</td><td class="d-proven">proven</td><td><code>capability_order_not_total</code></td></tr>
+<tr><td>3</td><td>the goals analysis is orthogonal to capability</td><td>15–16</td><td class="d-proven">proven</td><td><code>analysis_orthogonal_to_capability</code></td></tr>
+<tr><td>4</td><td>goals were correlated and can diverge</td><td>20, 22</td><td class="d-proven">proven</td><td><code>tao_divergence</code></td></tr>
+<tr><td>5</td><td>Goodhart's law applies to proof metrics</td><td>21</td><td class="d-proven">proven</td><td><code>goodhart_decoupling</code></td></tr>
+<tr><td>6</td><td>problem solving is a flow network</td><td>24–43</td><td class="d-proven">proven</td><td><code>Net.chain_capacity_isLeast</code></td></tr>
+<tr><td>7</td><td>acceleration saturates at the bottleneck</td><td>42, 44</td><td class="d-proven">proven</td><td><code>Net.saturation</code></td></tr>
+<tr><td>8</td><td>backlogs accumulate at over-fed stages</td><td>44</td><td class="d-proven">proven</td><td><code>backlog_unbounded</code></td></tr>
+<tr><td>9</td><td>scarcity → abundance is a regime change</td><td>44</td><td class="d-proven">proven</td><td><code>bottleneck_migrates</code></td></tr>
+<tr><td>10</td><td>AI exposition inverts emphasis</td><td>30</td><td class="d-model">empirical</td><td>First Proof §1.3 referee reports</td></tr>
+<tr><td>11</td><td>friction is information, not noise</td><td>31–32</td><td class="d-proven">proven</td><td><code>friction_value_eq_klDiv</code></td></tr>
+<tr><td>12</td><td>verification can outrun understanding</td><td>27–28</td><td class="d-emp">self-applied</td><td>682 proved, 0 externally refereed</td></tr>
+<tr><td>13</td><td>digestion is underweighted vs generation</td><td>47</td><td class="d-emp">self-applied</td><td><code>ProofEconomyTest.lean</code></td></tr>
+<tr><td>14</td><td>community acceptance is external</td><td>38–39</td><td class="d-gap">permanent gap</td><td>permanent <code>sorry</code></td></tr>
+<tr><td>15</td><td>the expert-talk gate is the right rule</td><td>48</td><td class="d-gap">permanent gap</td><td>permanent <code>sorry</code></td></tr>
+<tr><td>16</td><td>values must be codified</td><td>5</td><td class="d-gap">permanent gap</td><td>permanent <code>sorry</code>; <code>HonestGaps</code></td></tr>
+</tbody>
+</table>
+
+<figure>
+<img src="figures/fig6-verdict-sort.svg" alt="Sixteen claims from the lecture fanning into five verdict boxes: nine proven, one partial analogy, one empirical, two self-applied, three permanent gaps">
+<figcaption>The register-sort. Nine of sixteen claims about the structure of mathematical production become genuine theorems; the residue is one analogy, one measurement, two self-applications and three permanent gaps. The sort itself is defined, not discovered — what is not defined is which claims survive being made precise.</figcaption>
+</figure>
+
+<h2 id="sec3">The pipeline is a theorem</h2>
+
+<p>The algebra is deliberately small. A network is a stage with a capacity, or two networks in series, or two in parallel. Series composition takes the minimum — a chain runs at its bottleneck. Parallel composition adds — a bypass contributes what it can carry.</p>
+
+<pre>inductive Net where
+  | stage    : String → ℝ → Net
+  | series   : Net → Net → Net
+  | parallel : Net → Net → Net
+
+noncomputable def Net.capacity : Net → ℝ
+  | .stage _ c    => c
+  | .series a b   => min a.capacity b.capacity
+  | .parallel a b => a.capacity + b.capacity</pre>
+
+<p>Tao's slide-43 topology is then a term: the solid chain is <code>taoChain gen ver expo pub canon</code>, and the full network with the dotted digestion arrow is <code>taoNet</code>, whose capacity computes to $\min(\min(g,v),\ \min(e,p,c) + d)$ — generation and verification upstream, then the explicit path and the bypass in parallel.</p>
+
+<div class="thm">
+<span class="name">Min-cut for a chain (<code>Net.chain_capacity_isLeast</code>).</span>
+For a parallel-free network $n$, the capacity of $n$ is the <em>least</em> element of its multiset of stage capacities: it is attained at some stage, and no stage lies below it.
+</div>
+
+<p>The proof is a structural induction, and it is not deep. What matters is what it licenses. The pipeline's throughput is not an aggregate of the stages, not an average, not a weighted blend that improves a little when any component improves. It is <em>one stage's number</em>. Every cut of a chain is a single stage, and the min-cut is the bottleneck.</p>
+
+<div class="thm">
+<span class="name">Saturation (<code>Net.saturation</code>).</span>
+For every $a$: $\mathrm{cap}(a \mathbin{;} b) \le \mathrm{cap}(b)$.
+</div>
+
+<p>Read this with $b$ = canonicalization and $a$ = everything upstream. No improvement anywhere in generation, verification, exposition or publication — of any size, in any combination — can lift the rate of <em>definitive</em> mathematics above the rate at which the community canonicalizes. This is Tao's slide 42 ("canonicalization is the slowest stage of all… the stage least amenable to optimization by AI tools. But it is the most valuable part of the entire process") turned into a bound.</p>
+
+<div class="thm">
+<span class="name">Non-bottleneck invariance (<code>Net.nonbottleneck_speedup_useless</code>).</span>
+If $\mathrm{cap}(b) \le \mathrm{cap}(a)$ and $\mathrm{cap}(a) \le \mathrm{cap}(a')$, then $\mathrm{cap}(a' \mathbin{;} b) = \mathrm{cap}(a \mathbin{;} b)$.
+</div>
+
+<p>Not "improves only slightly" — <em>equals</em>. There is no partial credit for accelerating a stage that is not binding. This is the precise sense in which an era of cheap proof generation can produce no additional finished mathematics whatsoever.</p>
+
+<div class="thm">
+<span class="name">Amdahl ceiling (<code>Net.speedup_le_amdahl</code>).</span>
+If $0 &lt; \mathrm{cap}(a) \le \mathrm{cap}(b)$, then for every $a'$,
+$$\frac{\mathrm{cap}(a' \mathbin{;} b)}{\mathrm{cap}(a \mathbin{;} b)} \;\le\; \frac{\mathrm{cap}(b)}{\mathrm{cap}(a)}.$$
+</div>
+
+<p>The best available speedup from accelerating generation alone is the ratio of downstream to current generation capacity — a finite number, and a small one once generation is already fast. If verification is only twice as fast as generation, no AI can more than double the end-to-end rate, however good it becomes at the first step.</p>
+
+<div class="thm">
+<span class="name">Bottleneck migration (<code>bottleneck_migrates</code>).</span>
+With downstream capacity $d$ fixed, the two-stage throughput equals $g$ while $g \le d$, equals $d$ once $d \le g$, and equals $d$ for <em>every</em> $g' \ge d$ thereafter.
+</div>
+
+<p>This is the scarcity→abundance transition, stated as a fact about where the minimum is attained. The constraint does not disappear when proofs become cheap; it relocates to the stage that is hardest to staff. And the digestion bypass, though real, is not a rescue: <code>bypass_gain</code> says it contributes exactly its own capacity, and Tao's whole argument for why it is slow ("broad, deliberative consensus by the community") is an argument that its capacity is small.</p>
+
+<figure>
+<img src="figures/fig2-saturation.svg" alt="End-to-end throughput rising along the diagonal until it meets the downstream capacity, then exactly flat forever">
+<figcaption>Saturation and migration. Below the crossing point the throughput tracks generation; above it, every further gain in generation is absorbed and none of it reaches the output. The kink is the transition from proof scarcity to proof abundance — and the flat segment is not asymptotic, it is exactly flat.</figcaption>
+</figure>
+
+<h3>An honest word about difficulty</h3>
+
+<p>None of the theorems in this section is hard. <code>Net.saturation</code> is <code>min_le_right</code>. The content is in the modelling — in the claim that Tao's diagram is faithfully a series-parallel capacity network, and that the phenomena he describes are what that algebra says. Series-min and parallel-sum is a steady-state idealization: it ignores latency, variance, batching, and the fact that the "capacity" of refereeing is a population of volunteers whose willingness is itself a decreasing function of the queue length. We flag that last one because it makes the real system <em>worse</em> than the model, not better.</p>
+
+<h2 id="sec4">Indigestion: the backlog dichotomy</h2>
+
+<p>Capacity theorems say what the steady state is. They do not say what happens to the work that does not get through. For that we need a queue, and the queue is where Tao's coinage lives.</p>
+
+<div class="defn">
+<span class="name">Backlog.</span>
+$q(0) = 0$ and $q(k{+}1) = \max\bigl(0,\ q(k) + \lambda - \mu\bigr)$, for arrival rate $\lambda$ and service rate $\mu$.
+</div>
+
+<div class="thm">
+<span class="name">The dichotomy is sharp (<code>backlog_eq_zero_of_le</code>, <code>backlog_ge_linear</code>, <code>backlog_unbounded</code>).</span>
+If $\lambda \le \mu$ then $q(k) = 0$ for every $k$. If $\mu \le \lambda$ then $k(\lambda - \mu) \le q(k)$; and if $\mu &lt; \lambda$ then for every bound $B$ there is a $k$ with $B &lt; q(k)$.
+</div>
+
+<p>There is no intermediate regime. A stage that keeps up never accumulates anything at all; a stage that does not keep up accumulates without limit. "AI-generated proofs will accumulate waiting to be verified. Many verified AI-generated proofs will await a readable writeup. AI-generated proofs, even when required to be correct and well-written, will overwhelm our traditional peer-review system." Each sentence names a stage; the theorem is the same at every one.</p>
+
+<figure>
+<img src="figures/fig3-backlog-dichotomy.svg" alt="Two trajectories: a flat zero line when the arrival rate is at most the service rate, and a linearly diverging line when it exceeds it">
+<figcaption>The backlog dichotomy. The distinction between "we are coping" and "the pile grows forever" is not a matter of degree — it is a strict inequality between two rates, and it flips the qualitative behaviour discontinuously.</figcaption>
+</figure>
+
+<h2 id="sec5">What the Working Hypothesis buys</h2>
+
+<p>Tao is scrupulous about his own conditionality. "For the rest of this talk, I will ask you to assume that the Working Hypothesis holds. I am not asking you to want, believe, or accept that this hypothesis is true — this will be a conditional analysis. Evidence for or against the Working Hypothesis is orthogonal to the rest of my talk."</p>
+
+<p>Compiling the argument makes the conditionality visible, and it is narrower than "conditional analysis" suggests. Formalize the hypothesis in the form the pipeline argument actually consumes — the generation rate eventually exceeds any bound:</p>
+
+<pre>def WorkingHypothesis (gen : ℕ → ℝ) : Prop := ∀ B : ℝ, ∃ t : ℕ, B &lt; gen t</pre>
+
+<p>Then the two halves sit side by side:</p>
+
+<div class="thm">
+<span class="name">The pair (<code>indigestion_under_WH</code>, <code>indigestion_unconditional</code>).</span>
+<em>Conditional:</em> if <code>WorkingHypothesis gen</code>, then for every service rate and every bound there is a time $t$ at which the downstream stage is over-fed and its backlog thereafter exceeds the bound.<br>
+<em>Unconditional:</em> for every $\mu &lt; \lambda$ and every bound, the backlog exceeds it.
+</div>
+
+<p>The first genuinely uses the hypothesis: <code>hWH</code> is what produces the time $t$. The second does not use it because it does not have it. And the second is the whole implication. Everything Tao concludes about impedance mismatches — that they appear, that they grow, that they appear at whichever stage is first over-fed, that upstream improvement cannot relieve them — follows from series capacity and the queue recurrence. What the Working Hypothesis asserts is that <em>we are entering the regime</em>. It is an empirical claim about the antecedent, and the consequent was already a theorem.</p>
+
+<p>This matters for the debate Tao is trying to defuse. He notes, correctly, that "it is difficult to have a constructive discussion on the Community Response Question when the status of the AI Capability Conjecture remains under dispute." The compiled form strengthens the case for setting the dispute aside: on the network argument, the dispute is not about whether the reasoning is sound but about whether its input condition currently obtains. Someone who thinks AI capability is overstated is not thereby entitled to reject the analysis; they are committed to the weaker claim that the transition has not happened <em>yet</em>. And the backlog theorem is triggered by any $\lambda &gt; \mu$ whatsoever, from any cause — Tao himself observes that "strains were emerging even before the advent of modern AI."</p>
+
+<p>A note on the project's own instrumentation, since it is what suggested this reading. PhysProof runs a linter, <code>make conditional-form</code>, that flags theorems which take their conclusion as a hypothesis and repackage it — a pattern that looks like a proof and is a specification. Tao's talk is not that; his conditional is honest and declared. But the habit of asking "which hypotheses does the proof term actually consume?" is exactly the habit that turns "this analysis is conditional" into "this analysis is conditional in <em>this</em> place and not that one." That question is cheap to ask once the argument is in a proof assistant, and expensive to ask otherwise.</p>
+
+<h2 id="sec6">Goodhart, and why one proxy stops existing</h2>
+
+<p>Slides 20–22 make an argument in three beats. The goals of mathematics "have been largely positively correlated with each other," so "one could use one or two of these goals as proxies for the others," and the rest could be left implicit. Then Goodhart's law. Then: "excessive AI optimization may in fact cause the many (previously largely aligned) goals of mathematics to diverge from each other."</p>
+
+<p>An attribution note first, because this paper is partly about the cost of not making them. The 1975 Goodhart statement is that "any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes," in a paper on UK monetary policy. The slogan the slide quotes — "when a measure becomes a target, it ceases to be a good measure" — is Marilyn Strathern's 1997 generalization, in an anthropological paper about audit in British universities. Both are cited in our module. The Strathern form is the one about maximization, and it is the one we formalize.</p>
+
+<div class="thm">
+<span class="name">Goodhart immunity (<code>isMaxOn_iff_of_alignedOn</code>).</span>
+If a proxy $p$ and a goal $v$ induce the same order on the <em>whole</em> strategy set $A$, then for $x \in A$, $x$ maximizes $p$ on $A$ iff it maximizes $v$ on $A$.
+</div>
+
+<p>This is the positive result, and it names the condition that actually matters. Alignment must be <em>global</em>, because optimization is what carries you outside the region where the correlation was observed. The condition is ordinal — the induced preorders agree — which is the right invariant for maximization and is neither implied by nor implies any correlation coefficient.</p>
+
+<div class="thm">
+<span class="name">Decoupling (<code>alignedOn_naturalRegime</code>, <code>goodhart_decoupling</code>).</span>
+Let $p(x) = x$ and $v(x) = x$ for $x \le 1$, $2 - x$ otherwise. On $[0,1]$ the two functions are <em>identical</em>. Yet for every bound $B$ there is an $x$ with $p(x) &gt; B$ and $v(x) &lt; -B$.
+</div>
+
+<p>The proxy was not merely well correlated with the goal on the observed range. It <em>was</em> the goal, exactly, everywhere anyone had looked. And it diverges without limit in both directions at once.</p>
+
+<figure>
+<img src="figures/fig4-goodhart-tent.svg" alt="A proxy and a goal identical on a shaded historical regime, then diverging without bound as the proxy is optimized past it">
+<figcaption>Goodhart, sharpened. Inside the shaded regime the two curves coincide; no observational test confined to it could tell them apart. Past the peak the proxy rises forever and the goal falls forever. The failure is not that the proxy was a poor summary — it is that "the observed range" and "the range hard optimization visits" are different sets.</figcaption>
+</figure>
+
+<p>The third beat is the one worth stating sharply, and Tao states it informally. Call a scalar metric $p$ a <em>faithful proxy</em> for a family of goals $G$ on $A$ if every $p$-maximizer in $A$ maximizes every $G_i$.</p>
+
+<div class="thm">
+<span class="name">No faithful proxy for divergent goals (<code>no_faithful_proxy_of_no_common_optimum</code>).</span>
+If the goals $G$ have no common maximizer on $A$, then no faithful proxy $p$ attains a maximum on $A$ at all.
+</div>
+
+<p>The contrapositive is the reading that bites. Once a community's goals genuinely come apart, "optimize this single number" has no solution — not a poor solution, <em>none</em>. Divergent goals do not degrade a summary statistic; they make the very idea of a single target unrealizable. Our two-goal witness reproduces the slide arc exactly: on the historical regime the goals share the maximizer $x = 1$ and either can proxy the other; on the extended regime they have no common maximizer, and therefore no faithful scalar metric is attained there. Nothing about the goals changed. The operating range did.</p>
+
+<h2 id="sec7">Friction is a channel</h2>
+
+<p>This section is the paper's strongest new mathematics, and it formalizes the lecture's fuzziest claim.</p>
+
+<blockquote>
+Current AI tools have a very mixed record with proof exposition. On the one hand, the spelling, grammar, and formatting is close to flawless. However, the writing often dwells at length on trivialities, while passing very briefly through (or even obscuring) the most interesting and novel portions of the argument. […] A proof may end up being too slickly written — with both the routine and difficult parts of the argument being presented as equally easy to digest. […] In a human-written proof, the parts of the argument that the author found difficult will typically retain some natural friction that prompts the reader to slow down and pay more attention. […] Paradoxically, "mistakes" in human exposition can ultimately be helpful to the reader!
+<cite>Tao, ICM 2026, slides 30–32</cite>
+</blockquote>
+
+<p>The move that makes this precise is to stop treating exposition as prose quality and start treating it as a <em>channel</em>. A proof has a difficulty profile $d$: a distribution over its steps, saying where a competent reader's effort actually has to go. An exposition induces an apparent-difficulty profile $a$: where it spends words, emphasis, "note that". A reader who trusts the writing allocates attention by $a$ when the truth is $d$, and pays the cross-entropy $H(d,a) = -\sum_i d_i \log a_i$. Reading a proof is decoding it, and decoding with the wrong model costs exactly what coding with the wrong model costs. The machinery is already in the library — the in-house Shannon subtree built for the <em>Compression Is Intelligence</em> companion.</p>
+
+<div class="thm">
+<span class="name">Faithful is uniquely optimal (<code>readingCost_faithful</code>, <code>readingCost_ge_entropy</code>, <code>readingCost_eq_entropy_iff</code>).</span>
+$H(d) \le H(d,a)$ for every full-support $a$, with equality if and only if $a = d$.
+</div>
+
+<div class="thm">
+<span class="name">Friction has a price (<code>friction_value_eq_klDiv</code>, <code>friction_value_pos</code>).</span>
+$H(d,a) - H(d) = D_{\mathrm{KL}}(d \Vert a)$, strictly positive unless $a = d$.
+</div>
+
+<p>So Tao's "natural friction" is not a defect that polish removes for free. It is a signal with a measurable value, and the value is $D_{\mathrm{KL}}(d\Vert a)$ nats of misallocated attention avoided. That is what an author's struggle, left visible in the writing, is <em>worth</em>.</p>
+
+<div class="thm">
+<span class="name">Flattening carries no signal (<code>readingCost_flat</code>, <code>flattening_carries_no_signal</code>).</span>
+$H(d, \mathrm{unif}) = \log n$ for <em>every</em> difficulty profile $d$. Hence $H(d,\mathrm{unif}) = H(d',\mathrm{unif})$ for all $d, d'$.
+</div>
+
+<p>This is the exact sense in which a too-slick writeup destroys something. The reading cost of a flattened exposition is the <em>same number</em> whatever the proof is actually like. Its cost is independent of the truth, which is to say it carries no information about where the difficulty lies. A reader who has read it knows nothing they did not know before opening it, and their best remaining move is the uniform prior.</p>
+
+<p>But flatness is not the failure mode Tao actually describes. He describes <em>inversion</em>: meticulous detail on the routine, brevity at the hard step. That is worse.</p>
+
+<div class="thm">
+<span class="name">Misleading is worse than silent (<code>misleading_worse_than_flat</code>).</span>
+There are $d$ and $a$ with $H(d,a) &gt; H(d,\mathrm{unif}) = \log n$. Concretely, for a two-step proof of even difficulty and a writeup spending three quarters of its emphasis on the second step, the reader pays $2\log 2 - \tfrac{1}{2}\log 3$ instead of $\log 2$; the kernel decides the gap by $\log 3 &lt; \log 4$.
+</div>
+
+<div class="thm">
+<span class="name">Suppression is unbounded (<code>slick_exposition_unbounded</code>).</span>
+For every bound $B$ there is a full-support exposition of an evenly-difficult two-step proof whose reading cost exceeds $B$. The witness is $\varepsilon = e^{-2C}$ with $C = \max(B,0) + 1$: the vanishing mention of the hard step.
+</div>
+
+<p>Emphasis pointed the wrong way is strictly worse than no emphasis at all, and there is no ceiling on how much worse. This is a sharper statement than the lecture's, and it changes the practical advice: an AI exposition tool that cannot locate the hard step should <em>flatten</em> rather than guess, because flat costs $\log n$ and wrong costs more.</p>
+
+<figure>
+<img src="figures/fig5-exposition-ladder.svg" alt="A four-rung ladder of reading costs: faithful at the intrinsic entropy, flat at log n, misleading strictly above that, suppressing unbounded">
+<figcaption>The reading-cost ladder. Every rung is a theorem. The bars at left show the writeup's emphasis against the proof's real difficulty; the excess over the bottom rung is exactly $D_{\mathrm{KL}}(d\Vert a)$. Note where "too slick" sits relative to "actively misleading": flattening is the <em>second</em>-best failure.</figcaption>
+</figure>
+
+<div class="plain">
+<span class="hdr">In plain terms</span>
+Think of a hiking guidebook. If it warns you exactly where the scrambles are, your effort is as low as it can be — and it is the only guidebook that manages that. If it describes every stretch in the same even tone, it tells you nothing: your effort is the same regardless of the trail. And if it gushes about the meadow and mentions the cliff in passing, you do <em>worse</em> than if it had said nothing — arbitrarily worse, as the cliff gets less ink. The roughness in a human write-up where the author struggled is not a flaw to be smoothed. It is the warning.
+</div>
+
+<h3>The honest scope of the model</h3>
+
+<p>This is a single-shot attention-allocation model on a finite step set, and it identifies "where the words are" with "where the reader is told to look." It does not model rereading, prior expertise, or the possibility that a reader detects the mismatch and recalibrates. That last omission is not incidental: recalibrating is precisely what a referee does, and it is one reason refereeing is expensive. Nothing here measures any actual proof — $d$ and $a$ are free throughout, and both concrete witnesses are constructed. What the model supplies is the shape of the claim and the units of the loss.</p>
+
+<h2 id="sec8">The empirical anchor: First Proof</h2>
+
+<p>Tao's talk cites exactly one capability data point, and it is a careful one: the <a href="https://1stproof.org/">First Proof</a> project's second batch, tested under controlled conditions on 28 May 2026 and refereed for both correctness and exposition. His summary — four harnesses, ten problems, seven solved at publication-level quality by at least one team, costs from 10 to 1000 USD per problem — is accurate. We record the exact figures from the report in <code>PhysProof/Validation/ProofEconomyTest.lean</code>.</p>
+
+<table>
+<thead><tr><th>Quantity</th><th>Value</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Problems with ≥1 passing grade (flawless or minor revisions)</td><td>7 of 10</td><td>§1.3</td></tr>
+<tr><td>Problems with ≥1 "major revisions" only</td><td>2 further</td><td>§1.3</td></tr>
+<tr><td>Problems with no substantial progress</td><td>1 (P4, metric geometry)</td><td>§1.3</td></tr>
+<tr><td>Systems tested</td><td>4 (one commercial, three academic harnesses)</td><td>§4</td></tr>
+<tr><td>Submissions graded</td><td>39</td><td>§1.3</td></tr>
+<tr><td>Referees</td><td>≈30, double blind, 2–3 per submission</td><td>Table 1</td></tr>
+<tr><td>Cheapest submission</td><td>$8</td><td>Table 4</td></tr>
+<tr><td>Dearest submission</td><td>$951</td><td>Table 4</td></tr>
+<tr><td>Per-system totals, all ten problems</td><td>$117 – $4,799</td><td>Table 4</td></tr>
+<tr><td>Wall clock</td><td>5.8 – 23.1 h</td><td>Table 4</td></tr>
+</tbody>
+</table>
+
+<p>Two things in the report bear directly on this paper. The first is the cost spread: a factor of more than 118 between the cheapest and dearest submission <em>on the same benchmark</em>. We record that as <code>firstProof_cost_spread_two_orders</code>. Any capability claim priced in dollars is currently quoting a quantity with two orders of magnitude of dispersion, which is a reason for caution independent of what one thinks of the success rate.</p>
+
+<p>The second is the empirical anchor for §7, in the referees' own words:</p>
+
+<blockquote>
+A recurring theme in the referee reports was that AI solutions tended to handle routine parts of an argument in meticulous detail while glossing over the most difficult steps, sometimes asserting that a key claim follows from "standard arguments" without justification, or citing papers that do not actually contain the claimed results.
+<cite>First Proof Second Batch, §1.3</cite>
+</blockquote>
+
+<p>That is the inverted-emphasis profile, measured. And the report's next observation extends it to attribution: several solutions reused a prior paper's phrasing "line by line," its terminology and even its labels, without citing it — "if a human had submitted such a solution it would have been flagged for plagiarism." We sort claim 10 as <em>empirically anchored</em> rather than proven because the claim that AI systems in fact do this is evidence, not a theorem. What is a theorem is the consequence: doing it costs the reader strictly more than saying nothing.</p>
+
+<p>One methodological caution about the benchmark that Tao does not raise and the report does: the systems "tended to perform best when a problem was structurally similar to results already in the literature," and three of the four solved Problem 2 by translating the author's own previously published proof into a new category. A benchmark that rewards analogy transfer is measuring something real, but it is not measuring the same thing at every problem.</p>
+
+<h2 id="sec9">Turning the instrument on ourselves</h2>
+
+<p>Two of the sixteen claims we sort as <em>self-applied</em>, and both go against this project. This is the section where the paper is about its own authors.</p>
+
+<p>Tao asks, on slide 28: "Could we have a verified proof of a major result that no human understands enough to explain it?" He is prompted by <a href="https://www.erdosproblems.com">erdosproblems.com</a>, which now contains dozens of AI-generated submissions that "no human expert has yet volunteered to verify and vouch for," several of them from submitters who "have declared themselves unqualified to do so."</p>
+
+<p>PhysProof is a small, honest instance of the affirmative. As of 2026-07-26 the library contains 682 provenance-verified proofs, every one replayed by the Lean kernel on every build, produced across 737 working sessions by a language model under human direction. Not one has been refereed by an expert outside the project. The mitigations the project does run — docstrings, the Plain-Language Gloss with its self-rated faithfulness confidence, per-node narratives in the dashboard — are all <em>author-side</em> artifacts, and author-side artifacts are precisely the category slide 38 says cannot substitute for community acceptance.</p>
+
+<table>
+<thead><tr><th>Stage</th><th>PhysProof, 2026-07-26</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>generation</td><td>682 provenance-verified proofs</td><td><code>.sorry-db</code>, <code>stats.done</code></td></tr>
+<tr><td>verification</td><td>682 (kernel-replayed each build)</td><td><code>lake build</code></td></tr>
+<tr><td>exposition</td><td>author-side only</td><td>docstrings, PLG, narratives</td></tr>
+<tr><td>publication</td><td>13 papers served publicly</td><td>dashboard routes</td></tr>
+<tr><td>digestion</td><td><strong>0</strong> external referee reports</td><td>project record</td></tr>
+<tr><td>canonicalization</td><td><strong>0</strong> results incorporated elsewhere</td><td>project record</td></tr>
+</tbody>
+</table>
+
+<div class="thm">
+<span class="name">The verdict, by our own saturation theorem (<code>physproof_definitive_rate_eq_zero</code>).</span>
+$\mathrm{cap}(\texttt{taoChain}\ 682\ 682\ 682\ 13\ 0) = 0$. And for every $g'$, $\mathrm{cap}(\texttt{taoChain}\ g'\ 682\ 682\ 13\ 0) \le 0$.
+</div>
+
+<p>PhysProof's rate of contributing <em>definitive</em> mathematics, in Tao's sense, is not small. It is zero, and it will stay zero until the last stage is non-empty, no matter what happens upstream. That is the impedance mismatch, measured on the system writing about it.</p>
+
+<figure>
+<img src="figures/fig7-physproof-profile.svg" alt="PhysProof's stage profile: 682 verified, 13 published, zero externally digested, zero canonicalized, with an end-to-end rate of zero">
+<figcaption>The self-measurement. The two zeros at the end of the chain are the whole finding; by the saturation theorem three sections up, they set the end-to-end rate regardless of the numbers to their left.</figcaption>
+</figure>
+
+<p>Two qualifications, both of which we owe the reader. First, the zero at canonicalization is <em>partly by design</em>: the project's Yang-Mills construction charter commits it to building every layer of constructive QFT mathematics in-house rather than waiting on anyone's PR queue, and the upstream-strategy document records external contributions as "nice-to-have accelerants, not load-bearing dependencies." That is a defensible policy for a research programme with a long critical path. It does not change the arithmetic — the definitive-output rate is still zero — but it changes what the number means. Second, the 682 is our own scanner's figure, computed by the project about the project. It is an internal measurement of exactly the kind slide 38 says cannot substitute for external acceptance, and printing it here does not launder it.</p>
+
+<p>We state a falsifier, in the <code>Validation/</code> idiom the library uses for physics: <code>physproof_indigestion_falsifier</code> holds while both digestion counts are zero. <strong>One external referee report on this corpus, or one PhysProof result incorporated into another library, refutes it.</strong> The prediction is cheap to refute and has not been refuted, which is the honest state of affairs and not a boast.</p>
+
+<h2 id="sec10">Three gaps that are one gap</h2>
+
+<p>Three claims we cannot close, recorded as permanent <code>sorry</code>s in the idiom this project has used since <em>The In-Verse Elephant, Compiled</em>: typed <code>sorry</code>, never <code>axiom</code>, so the absence of a proof stays visible in the sorry database, on the dashboard, and in the honest-count framework.</p>
+
+<p><strong>Gap 1 — community acceptance is not author-optimizable</strong> (slides 38–39). Two results carrying identical author-side effort can differ in acceptance, so acceptance is not a function of anything the authors control.</p>
+
+<p><strong>Gap 2 — the expert-talk gate has no verifier</strong> (slide 48). Two equally verified results can differ on Tao's publication gate, so no procedure reading only the verification status implements it. Note the shape of the difficulty: this is the sharpest and most actionable recommendation in the lecture, and it is exactly the one no machine can apply. That is not an objection to it. It is arguably the reason to adopt it.</p>
+
+<p><strong>Gap 3 — values codification meets is→ought</strong> (slide 5). Two practices that a codification describes identically can differ in endorsement, so no descriptive codification determines normative content.</p>
+
+<p>The three have the same shape, and that is the finding rather than an artifact of lazy statement-writing. In each, a <em>descriptive</em> property — author effort, verification status, an accurate description of practice — fails to determine a <em>normative</em> one — accepted, publishable, endorsed. The three places where Tao's argument leaves mathematics are one place. It is the gap our earlier companion already declares permanently open as <code>is_implies_ought_gap</code>, arriving here from a different direction: there from a benchmark, here from a codification of practice.</p>
+
+<p><strong>Candour, as this series requires.</strong> All three literal propositions are <em>true</em>, and all three are provable with a degenerate witness — the predicate $(\cdot = x_0)$ separates any two distinct inhabitants of any type. The typed vocabulary cannot express "accepted by a community," "can give a clear expert-level talk," or "endorsed"; those live in the prose above. Each <code>sorry</code> is the permanent symbolic marker of the <em>intended</em> claim being open, not of the literal one, and discharging it with the degenerate witness would delete the marker without closing anything. Every one of these theorems carries that disclosure in its own docstring. We flag it here too because a reader who stops at the green <code>theorem</code> keyword will over-read the classifier and under-read the gaps — the same warning the compression companion had to issue about itself.</p>
+
+<h2 id="sec11">Where the 1900–1930 analogy breaks</h2>
+
+<p>The historical prologue is doing real work in the lecture, and it deserves to be taken seriously rather than treated as scene-setting. Tao's argument is: mathematics ran for centuries on naive foundations, delegating "what is a set?" to philosophers; Russell and Gödel forced the question; the resulting turbulence produced "an explicit, rigorous, and standardized foundational framework" that "has survived strenuous testing"; and the community emerged stronger. He then predicts the same arc for values.</p>
+
+<p>We sort this as a <em>partial analogy</em> because the shape holds and the terminus does not, and it is worth being precise about which is which.</p>
+
+<p>What holds: a long period of successful practice with something important left implicit; an external shock that makes the implicit thing impossible to leave implicit; a turbulent interval; and — this is the substantive part of the prediction — the possibility that making it explicit is <em>better</em>, not merely necessary. Tao's optimism here is well-grounded by the precedent. Formalized foundations did not impoverish mathematics; they gave it a trusted environment, and they are the reason a paper like this one can be written at all.</p>
+
+<p>What does not hold: what gets made explicit. ZFC is a description. It answers "what is a set?" with an axiomatization of a domain of objects, and its correctness criterion is internal — consistency, adequacy for the mathematics we want to do. A codification of values answers "what should mathematics pursue?", and no axiomatization of what mathematical practice <em>is</em> settles it. That is Gap 3, and it is why the analogy's happy ending is not available on the same terms.</p>
+
+<p>This is not a counsel of despair, and we do not read Tao as needing the strong form. The Leiden Declaration — which he calls "an excellent starting point," and whose recommendations he pairs with three of his own commentaries — is not an axiomatization of values. It is a set of explicit <em>commitments</em>: disclose tool use, retain human responsibility for correctness and citation, support the needs of reviewing, put effort into proper attribution, participate in public discourse. Commitments are the right form for the normative half. They are adopted rather than derived, and they can be argued about, revised, and signed — more than a thousand people signed it within a day. What the compiled form of the lecture says is only that the derivation route is closed, not that the adoption route is.</p>
+
+<h2 id="sec12">What this paper does not claim</h2>
+
+<p>Six disclaimers, in the order a sceptical reader will want them.</p>
+
+<p><strong>We do not claim the network model is the right model of mathematics.</strong> Series-min and parallel-sum is a steady-state idealization with no latency, no variance, no batching, and no feedback from queue length to volunteer willingness. The last of these is the one we would most want to add, and adding it makes the conclusions worse rather than better.</p>
+
+<p><strong>We do not claim the pipeline theorems are hard.</strong> They are not. <code>Net.saturation</code> is <code>min_le_right</code>. The claim is that they are the theorems Tao's argument needs and that they hold unconditionally — not that proving them was an achievement.</p>
+
+<p><strong>We do not claim to have measured any real exposition.</strong> The difficulty profile $d$ and the apparent-difficulty profile $a$ are free variables throughout §7, and the two concrete witnesses are constructed. Building an instrument that estimates $d$ for a real proof would be a genuine research problem, and is not attempted here.</p>
+
+<p><strong>We do not claim the register-sort is a discovery.</strong> <code>classifyTaoClaim</code> is defined to return these verdicts. What is not defined is which claims survive being made precise, and that is where the sixteen exhibit docstrings and nine backing theorems carry the weight.</p>
+
+<p><strong>We do not claim the Working Hypothesis is true or false.</strong> This paper is, like the lecture, silent on AI capability. The one thing we add is that the network argument does not depend on it.</p>
+
+<p><strong>We do not claim PhysProof is a counterexample to the lecture.</strong> The opposite: §9 records it as an instance of exactly the phenomenon the lecture warns about, with the arithmetic done and a falsifier stated.</p>
+
+<h2 id="sec13">Conclusion</h2>
+
+<p>A public lecture is not a paper, and compiling one into a proof assistant risks the sin the lecture itself warns about — treating a communicative act as if it were a formal object, and losing what the act was for. We have tried to avoid that by keeping the classifier honest about being a classifier and putting the weight on the citations, the theorems, and the gaps.</p>
+
+<p>What compiling it produced is three things the talk does not say, and one it does.</p>
+
+<p>The one it does say, now with a proof term attached: the binding constraint on finished mathematics is the slowest stage, the slowest stage is the human one, and no amount of acceleration upstream moves it. Tao is right, and the argument is a theorem about series capacity.</p>
+
+<p>The first thing the talk does not say: <em>the Working Hypothesis is the antecedent, not the implication.</em> The impedance mismatches follow from $\lambda &gt; \mu$ at any stage, from any cause. What AI capability determines is when, not whether.</p>
+
+<p>The second: <em>friction is a channel with a measurable capacity.</em> The value of the roughness a human author leaves in the writing is exactly $D_{\mathrm{KL}}(d \Vert a)$ nats of misallocated attention avoided, an excessively polished proof carries no signal about its own difficulty at all, and a proof that is polished in the <em>wrong places</em> is strictly worse than one that says nothing. The last of these has an immediate practical corollary: an exposition tool that cannot locate the hard step should flatten rather than guess.</p>
+
+<p>The third: <em>the three places the argument leaves mathematics are one place.</em> Acceptance, the talk-gate, and the codification of values are the same is→ought step, and it is the one this project has already declared permanently open. Which is, in its way, the most encouraging of the three findings — because it says the residue is not three separate problems requiring three separate solutions, but one old problem that mathematics has always handled the same way it handles everything else that cannot be derived: by people deciding, in public, what they are going to commit to.</p>
+
+<p>We end where the honest-count framework requires us to. This paper contributes nine theorems, one measurement, three permanent <code>sorry</code>s, and a self-measurement that says its own author's rate of contributing definitive mathematics is zero. The last of those is the finding we would most like to see refuted, and refuting it requires exactly one thing that no amount of further work by us can supply.</p>
+
+<hr class="ornament">
+
+<h2 id="refs" class="appx">References</h2>
+<div class="refs">
+<p id="ref-abouzaid">Abouzaid, M., Srivastava, N., Ward, R., &amp; Williams, L. (2026). First Proof second batch. arXiv:2606.18119. <a href="https://arxiv.org/abs/2606.18119">arxiv.org/abs/2606.18119</a>.</p>
+<p id="ref-amdahl">Amdahl, G. M. (1967). Validity of the single processor approach to achieving large scale computing capabilities. <em>AFIPS Conference Proceedings</em>, 30, 483–485.</p>
+<p id="ref-cover">Cover, T. M., &amp; Thomas, J. A. (2006). <em>Elements of Information Theory</em> (2nd ed.). Wiley.</p>
+<p id="ref-ff">Ford, L. R., &amp; Fulkerson, D. R. (1956). Maximal flow through a network. <em>Canadian Journal of Mathematics</em>, 8, 399–404.</p>
+<p id="ref-godel">Gödel, K. (1931). Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I. <em>Monatshefte für Mathematik und Physik</em>, 38, 173–198.</p>
+<p id="ref-goodhart">Goodhart, C. A. E. (1975). Problems of monetary management: the U.K. experience. In <em>Papers in Monetary Economics</em>, Vol. I. Reserve Bank of Australia.</p>
+<p id="ref-leiden">Leiden Declaration on Artificial Intelligence and Mathematics (2026, June 2). <a href="https://leidendeclaration.ai/">leidendeclaration.ai</a>. Endorsed by the International Mathematical Union.</p>
+<p id="ref-russell">Russell, B. (1902/1967). Letter to Frege. In J. van Heijenoort (Ed.), <em>From Frege to Gödel</em> (pp. 124–125). Harvard University Press.</p>
+<p id="ref-shannon">Shannon, C. E. (1948). A mathematical theory of communication. <em>Bell System Technical Journal</em>, 27, 379–423, 623–656.</p>
+<p id="ref-strathern">Strathern, M. (1997). "Improving ratings": audit in the British University system. <em>European Review</em>, 5(3), 305–321. <a href="https://doi.org/10.1017/S1062798700002660">doi:10.1017/S1062798700002660</a>.</p>
+<p id="ref-tao">Tao, T. (2026). <em>Mathematics in the age of AI.</em> Public lecture, International Congress of Mathematicians, 24 July 2026. <a href="https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf">teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf</a>.</p>
+<p id="ref-thurston">Thurston, W. P. (1994). On proof and progress in mathematics. <em>Bulletin of the American Mathematical Society</em>, 30(2), 161–177. <a href="https://arxiv.org/abs/math/9404236">arXiv:math/9404236</a>.</p>
+<p id="ref-compression">Mischa &amp; Claude (2026a). <em>Compression Is Intelligence, Compiled.</em> PhysProof. <a href="https://physproof.thisness.us/compression-intelligence">physproof.thisness.us/compression-intelligence</a>.</p>
+<p id="ref-inverse">Mischa &amp; Claude (2026b). <em>The In-Verse Elephant, Compiled.</em> PhysProof. <a href="https://physproof.thisness.us/in-verse">physproof.thisness.us/in-verse</a>.</p>
+<p id="ref-chiang">Mischa &amp; Claude (2026c). <em>The Deepfake Medium, Compiled.</em> PhysProof. <a href="https://physproof.thisness.us/chiang-reply">physproof.thisness.us/chiang-reply</a>.</p>
+<p id="ref-vap">Mischa &amp; Claude (2026d). <em>Validation as Proof.</em> PhysProof. <a href="https://physproof.thisness.us/validation-as-proof">physproof.thisness.us/validation-as-proof</a>.</p>
+</div>
+
+</body>
+</html>

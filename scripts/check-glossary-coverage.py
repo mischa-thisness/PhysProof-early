@@ -70,14 +70,15 @@ KNOWN_NON_SLUGS = {
 KNOWN_PAPER_DIRS = {
     "awareness", "aware-sun", "bootstrap", "chiang-reply",
     "compression-intelligence", "gup", "in-verse-elephant", "modules",
-    "quantum-cyclic-universe", "riemann", "theorem-shorts",
+    "proof-indigestion", "quantum-cyclic-universe", "riemann", "theorem-shorts",
     "validation-as-proof", "yang-mills",
 }
 KNOWN_PAPER_ASSETS = {
     "awareness-paper", "aware-sun-paper", "bootstrap-paper",
     "cardreader-essay", "chiang-reply-paper", "compression-intelligence-paper",
     "cyclic-universe-paper", "field-essay", "gup-paper", "in-verse-paper",
-    "riemann-paper", "signed-riesz-paper", "validation-as-proof-paper",
+    "proof-indigestion-paper", "riemann-paper", "signed-riesz-paper",
+    "validation-as-proof-paper",
     "wheeler-essay", "workspace-essay", "yang-mills-paper",
 }
 

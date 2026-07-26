@@ -1,0 +1,349 @@
+/- @dashboard
+id: proof_economy_test
+label: Proof Economy Validation (First Proof + self-measurement)
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: testable_prediction, proof_pipeline, tao_icm_compiled
+witness_level: intended
+domain: metamathematics
+desc: The empirical anchor for "Proof Indigestion, Compiled". Records the First Proof second-batch results (arXiv:2606.18119 — ten problems, four systems, thirty-nine graded submissions, seven problems with at least one passing grade, per-submission costs from $8 to $951, testing 2026-05-28 to 06-01, grading 2026-06-04 to 06-08 by roughly thirty referees) as Measurements, and records PhysProof's OWN stage profile along Tao's pipeline: 682 provenance-verified proofs, 13 published papers, 0 external referee reports, 0 results incorporated into anyone else's definitive theory. Instantiating the saturation theorem at that profile gives the honest verdict — this project's rate of contributing DEFINITIVE mathematics is exactly zero, because its canonicalization capacity is.
+relevance: Tao's slide 14 cites First Proof as the one capability data point he is willing to lean on; slides 30 and 47 make claims about AI exposition and about the generation/digestion imbalance. This module puts numbers with sources on all three, and then turns the same instrument on PhysProof. The self-measurement is deliberately unflattering: it is the evidence for the two selfApplied verdicts in TaoICM.lean, and the falsifier is stated so that a single external referee report would move it.
+diffRationale: Six Measurement records with DOIs/arXiv ids, a TestablePrediction instance for the weak-capability reading of the batch, and five arithmetic theorems (majority solved, two-order cost spread, monotone stage profile, definitive rate = 0, falsifier). Zero sorrys, zero axioms.
+ref: Abouzaid, Srivastava, Ward & Williams, "First Proof Second Batch", arXiv:2606.18119 (2026); Tao, ICM 2026 public lecture (2026-07-24), slides 14, 30, 47; PhysProof .sorry-db, 2026-07-26
+url: https://arxiv.org/abs/2606.18119
+links:
+  - Proof Indigestion, Compiled (paper) | https://physproof.thisness.us/proof-indigestion | paper
+  - First Proof Second Batch (arXiv:2606.18119) | https://arxiv.org/abs/2606.18119 | paper
+  - First Proof Project | https://1stproof.org/ | node
+  - Validation as Proof (methodology paper) | https://physproof.thisness.us/validation-as-proof | paper
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-07-26
+-/
+
+/- NARRATIVE
+Two measurements, one instrument.
+
+THE FIRST PROOF SECOND BATCH is the only capability data point Tao's lecture
+leans on, and he describes it accurately: ten novel research-level problems,
+tested under controlled conditions against four AI systems, refereed for
+correctness and exposition, seven of the ten receiving at least one passing
+grade, compute costs "from 10 to 1000 USD per problem". The report's own tables
+give the exact figures recorded here: per-submission costs ranged from $8
+(System C on Problems 9 and 10) to $951 (System A on Problem 4), a spread of
+more than two orders of magnitude for the same benchmark; per-system totals for
+all ten problems ranged from $117 to $4,799; wall clock from 5.8 to 23.1 hours.
+Thirty-nine submissions were graded, each by two or three of roughly thirty
+expert referees, in a double-blind journal-review model. One problem (metric
+geometry) saw no substantial progress from any system.
+
+The report also supplies the empirical anchor for the exposition claim, and it
+is worth quoting because it is the same failure mode `ExpositionChannel.lean`
+proves is worse than silence: "AI solutions tended to handle routine parts of an
+argument in meticulous detail while glossing over the most difficult steps,
+sometimes asserting that a key claim follows from 'standard arguments' without
+justification, or citing papers that do not actually contain the claimed
+results." And on attribution: several solutions reused a prior paper's phrasing,
+terminology and labels without citing it — "if a human had submitted such a
+solution it would have been flagged for plagiarism."
+
+THE SELF-MEASUREMENT turns the same instrument on this repository, and it is
+meant to be uncomfortable. PhysProof has 682 provenance-verified proofs, every
+one replayed by the Lean kernel; thirteen published papers; and, as of
+2026-07-26, zero external referee reports and zero results incorporated into any
+other library's definitive theory. Plugging that profile into
+`taoChain_le_canonicalization` gives `physproof_definitive_rate_eq_zero`: this
+project's rate of producing *definitive* mathematics, in Tao's sense, is exactly
+zero — not small, zero — because the last stage of its chain is empty.
+
+Two honest qualifications. First, the zero at canonicalization is partly BY
+DESIGN: the Yang-Mills construction charter (session 397) deliberately builds
+in-house rather than through anyone's PR queue, so "nothing upstreamed" is a
+policy outcome, not a failure of effort. That does not change the arithmetic —
+the definitive-output rate is still zero — but it changes what the number means.
+Second, the count of 682 is the project's own provenance-verified figure from
+`.sorry-db`, produced by the project's own scanner; it is an internal
+measurement, which is exactly the category slide 38 says cannot substitute for
+external acceptance. Recording it here does not launder it.
+
+FALSIFIER, stated in the `Validation/` idiom: `physproof_indigestion_falsifier`
+holds as long as the external-digestion and canonicalization counts are zero. One
+external referee report on the corpus, or one PhysProof result incorporated
+elsewhere, breaks it — and should. The prediction is cheap to refute and has not
+been refuted, which is the honest state of affairs and not a boast.
+-/
+
+/- PLAIN
+This file writes down two report cards with their sources attached. The first is somebody else's: a panel of mathematicians gave ten genuinely new research problems to four AI systems under controlled conditions, had about thirty experts grade the answers, and found that **seven of the ten** got at least one answer good enough to publish with minor fixes — at prices per answer ranging from eight dollars to nine hundred and fifty-one. The second report card is this project's own, and it is worse: 682 proofs that a machine has checked line by line, thirteen papers put on the internet, and **zero** outside experts who have read and vouched for any of it. Feed those numbers into the factory-line arithmetic from earlier in the library and you get a blunt answer: the rate at which this project turns out *settled, textbook* mathematics is zero, because the last machine on the line has never been switched on. The file also says exactly what would prove that wrong — one outside referee report.
+confidence: 93
+breaks: the "report card" framing implies both numbers were measured the same way, but the First Proof figures come from an independent refereed study while the 682 comes from this project's own scanner — an internal count, which is precisely the kind of self-report the paper argues cannot substitute for outside review.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="8" width="30" height="40" rx="2" stroke="var(--text2)"/>
+  <rect x="44" y="8" width="30" height="40" rx="2" stroke="var(--text2)"/>
+  <line x1="11" y1="18" x2="31" y2="18" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="11" y1="26" x2="27" y2="26" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="11" y1="34" x2="24" y2="34" stroke="var(--amber)" stroke-width="2.4"/>
+  <line x1="11" y1="42" x2="18" y2="42" stroke="var(--amber)" stroke-width="2.4"/>
+  <line x1="49" y1="18" x2="69" y2="18" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="49" y1="26" x2="69" y2="26" stroke="var(--green)" stroke-width="2.4"/>
+  <line x1="49" y1="34" x2="53" y2="34" stroke="var(--amber)" stroke-width="2.4"/>
+  <circle cx="50" cy="42" r="2.6" stroke="var(--red)"/>
+  <text x="8" y="58" font-size="7.5" fill="var(--text3)" stroke="none">First Proof</text>
+  <text x="46" y="58" font-size="7.5" fill="var(--text3)" stroke="none">PhysProof</text>
+  <line x1="6" y1="66" x2="74" y2="66" stroke="var(--text3)" stroke-dasharray="2 3"/>
+  <text x="24" y="76" font-size="8" fill="var(--red)" stroke="none">rate = 0</text>
+</svg>
+-/
+
+import PhysProof.Validation.TestablePrediction
+import PhysProof.Foundations.ProofEconomy.Pipeline
+import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.style.longLine false
+
+/-!
+# PhysProof.Validation.ProofEconomyTest
+
+Empirical anchor for *Proof Indigestion, Compiled*
+(`Papers/proof-indigestion/`): the First Proof second-batch results, and
+PhysProof's own stage profile along Tao's pipeline.
+
+All counts are dimensionless. Dollar amounts are recorded as dimensionless
+too — currency is not one of the seven SI slots in `Units.lean`, and inventing
+a dimension for it would be worse than saying so.
+-/
+
+namespace PhysProof
+
+/-! ## The First Proof second batch (arXiv:2606.18119) -/
+
+/-- **Problems receiving at least one passing grade, First Proof second batch.**
+    Seven of ten problems drew at least one submission rated *essentially
+    flawless* or *requiring only minor revisions* across the four systems
+    tested. Two further problems drew at least one *major revisions* rating;
+    one (Problem 4, metric geometry) saw no substantial progress from any
+    system.
+
+    Testing 2026-05-28 to 2026-06-01; grading 2026-06-04 to 2026-06-08, double
+    blind, two to three referees per submission from a pool of roughly thirty
+    experts. Thirty-nine submissions were graded (System A produced no solution
+    to Problem 6 for technical reasons).
+
+    Exact count, so the uncertainty is zero. -/
+def firstProof_passing_problems : Measurement where
+  experimentName := "First Proof second batch: problems with ≥1 passing grade"
+  source := "Abouzaid, Srivastava, Ward & Williams, First Proof Second Batch (2026), §1.3"
+  doi := "10.48550/arXiv.2606.18119"
+  year := 2026
+  value := 7
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Cheapest submission, First Proof second batch: $8.** System C (OpenAI
+    ChatGPT 5.5 Pro) on Problems 9 and 10, vendor-billed. Table 4. -/
+def firstProof_min_cost_usd : Measurement where
+  experimentName := "First Proof second batch: minimum per-submission compute cost"
+  source := "Abouzaid, Srivastava, Ward & Williams, First Proof Second Batch (2026), Table 4"
+  doi := "10.48550/arXiv.2606.18119"
+  year := 2026
+  value := 8
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Dearest submission, First Proof second batch: $951.** System A
+    (IMProofBench ProofCouncil) on Problem 4 — the metric-geometry problem no
+    system solved. Table 4. -/
+def firstProof_max_cost_usd : Measurement where
+  experimentName := "First Proof second batch: maximum per-submission compute cost"
+  source := "Abouzaid, Srivastava, Ward & Williams, First Proof Second Batch (2026), Table 4"
+  doi := "10.48550/arXiv.2606.18119"
+  year := 2026
+  value := 951
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **A clear majority of the batch drew a publication-quality solution.**
+    Seven of ten is more than half — the sense in which Tao's slide 14 is a
+    data point *for* rather than against the weak forms of the AI Capability
+    Conjecture. -/
+theorem firstProof_majority_solved :
+    (5 : ℝ) < (firstProof_passing_problems.value : ℝ) ∧
+    (firstProof_passing_problems.value : ℝ) ≤ 10 := by
+  constructor <;> norm_num [firstProof_passing_problems]
+
+/-- **The cost spread exceeds two orders of magnitude on the same benchmark.**
+    `951 ≥ 100 × 8`. Tao's "10 to 1000 USD per problem" is a rounding of this;
+    the sharper reading is that per-problem cost is not yet a stable quantity,
+    which is a caution about any capability claim priced in dollars. -/
+theorem firstProof_cost_spread_two_orders :
+    100 * (firstProof_min_cost_usd.value : ℝ) ≤ (firstProof_max_cost_usd.value : ℝ) := by
+  norm_num [firstProof_min_cost_usd, firstProof_max_cost_usd]
+
+/-- The weak reading of the batch as a testable prediction: *some* AI system
+    solves *at least one* research-level problem at publication quality under
+    controlled conditions. The theoretical bound is `[1, ∞)`; the measurement
+    is `7 ± 0`, so the prediction is consistent — and would have been refuted
+    by a batch score of zero.
+
+    Honest scope: consistency here refutes only the strongest denial. It does
+    not establish any particular form of the AI Capability Conjecture; the
+    conjectures are not even totally ordered
+    (`TaoICM.capability_order_not_total`). -/
+noncomputable instance : TestablePrediction (Fin 1) where
+  theoreticalBound := Set.Ici 1
+  measurement := firstProof_passing_problems
+
+/-! ## PhysProof's own stage profile along Tao's pipeline
+
+Measured 2026-07-26. The generation and verification figures come from the
+project's own `.sorry-db` scanner — an internal instrument, which is exactly
+the category slide 38 says cannot substitute for external acceptance. -/
+
+/-- **Generation and verification: 682.** Provenance-verified proofs in
+    `.sorry-db` as of 2026-07-26 (`stats.done`, with 683 `present` in the
+    provenance census). Every one is replayed by the Lean kernel on each build,
+    so for this project generation and verification capacity coincide. -/
+def physproof_verified_declarations : Measurement where
+  experimentName := "PhysProof provenance-verified proofs"
+  source := "PhysProof .sorry-db, stats.done, 2026-07-26"
+  doi := ""
+  year := 2026
+  value := 682
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Publication: 13.** Papers served at physproof.thisness.us as of
+    2026-07-26 (routed paper paths in `dashboard/src/index.js`; four further
+    routes are essays and one is the glossary). -/
+def physproof_published_papers : Measurement where
+  experimentName := "PhysProof published papers"
+  source := "PhysProof dashboard routes, 2026-07-26"
+  doi := ""
+  year := 2026
+  value := 13
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **External digestion: 0.** Referee reports on the PhysProof corpus written
+    by an expert outside the project, as of 2026-07-26. The project's
+    docstrings, Plain-Language Glosses and node-inspect narratives are
+    author-side artifacts and are not counted here — that distinction is the
+    whole content of the measurement. -/
+def physproof_external_referee_reports : Measurement where
+  experimentName := "PhysProof external referee reports"
+  source := "PhysProof project record, 2026-07-26"
+  doi := ""
+  year := 2026
+  value := 0
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Canonicalization: 0.** PhysProof results incorporated into another
+    library's definitive theory (Mathlib or otherwise) as of 2026-07-26.
+
+    Partly by design: the Yang-Mills construction charter (session 397,
+    `docs/YANG-MILLS-CONSTRUCTION.md`) commits the project to building in-house
+    rather than depending on anyone's PR queue, and `docs/UPSTREAM-STRATEGY.md`
+    records upstream PRs as "nice-to-have accelerants, not load-bearing
+    dependencies". Policy, not neglect — but the arithmetic below is unaffected
+    by which it is. -/
+def physproof_canonicalized_results : Measurement where
+  experimentName := "PhysProof results incorporated into another library"
+  source := "PhysProof project record + docs/UPSTREAM-STRATEGY.md, 2026-07-26"
+  doi := ""
+  year := 2026
+  value := 0
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **The stage profile decreases monotonically along Tao's chain**, with two
+    strict drops: 682 verified, 13 published, 0 externally digested, 0
+    canonicalized.
+
+    This is the measured shape of slide 47's warning, on one live system. -/
+theorem physproof_stage_profile_monotone :
+    (physproof_canonicalized_results.value : ℝ) ≤ (physproof_external_referee_reports.value : ℝ) ∧
+    (physproof_external_referee_reports.value : ℝ) < (physproof_published_papers.value : ℝ) ∧
+    (physproof_published_papers.value : ℝ) < (physproof_verified_declarations.value : ℝ) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [physproof_canonicalized_results, physproof_external_referee_reports,
+      physproof_published_papers, physproof_verified_declarations]
+
+/-- **The verdict, by the project's own saturation theorem.** Instantiating
+    `taoChain` at the measured profile — generation 682, verification 682,
+    exposition 682, publication 13, canonicalization 0 — the end-to-end capacity
+    is exactly zero.
+
+    PhysProof's rate of contributing *definitive* mathematics in Tao's sense is
+    not small. It is zero, and it will stay zero until the last stage is
+    non-empty, no matter what happens upstream. That is the impedance mismatch
+    measured on the system writing about it. -/
+theorem physproof_definitive_rate_eq_zero :
+    (ProofEconomy.taoChain 682 682 682 13 0).capacity = 0 := by
+  norm_num [ProofEconomy.taoChain_capacity]
+
+/-- **And no upstream improvement changes it.** However large the generation
+    capacity grows, the end-to-end capacity stays at zero while the last stage
+    is empty — `Net.saturation` applied to the measured profile. -/
+theorem physproof_generation_gains_absorbed :
+    ∀ gen' : ℝ, (ProofEconomy.taoChain gen' 682 682 13 0).capacity ≤ 0 := by
+  intro gen'
+  exact ProofEconomy.taoChain_le_canonicalization gen' 682 682 13 0
+
+/-- **The falsifier.** The self-applied verdict of
+    `TaoICM.digestionIsUnderweightedVsGeneration_exhibit` holds exactly while
+    both digestion counts are zero. One external referee report on the corpus,
+    or one PhysProof result incorporated into another library, refutes it — and
+    would be the best possible news for this paper's thesis to receive. -/
+theorem physproof_indigestion_falsifier :
+    (physproof_external_referee_reports.value : ℝ) = 0 ∧
+    (physproof_canonicalized_results.value : ℝ) = 0 := by
+  constructor <;>
+    norm_num [physproof_external_referee_reports, physproof_canonicalized_results]
+
+/-! ## Inline tests (CLAUDE.md principle 6) -/
+
+#check (firstProof_majority_solved)
+#check (physproof_definitive_rate_eq_zero)
+#check (physproof_indigestion_falsifier)
+
+/-- Regression: the cheapest submission really is under ten dollars and the
+    dearest really is under a thousand — Tao's slide-14 bracket, checked. -/
+example :
+    (firstProof_min_cost_usd.value : ℝ) < 10 ∧ (firstProof_max_cost_usd.value : ℝ) < 1000 := by
+  constructor <;> norm_num [firstProof_min_cost_usd, firstProof_max_cost_usd]
+
+/-- Regression: raising the publication capacity alone does not help either,
+    while canonicalization is zero. -/
+example : ∀ pub' : ℝ, (ProofEconomy.taoChain 682 682 682 pub' 0).capacity ≤ 0 :=
+  fun pub' => ProofEconomy.taoChain_le_canonicalization 682 682 682 pub' 0
+
+end PhysProof
+
+-- ============================================================
+-- Sorry regression guards + pure-kernel honesty guards
+namespace PhysProof
+assert_no_sorry firstProof_majority_solved
+assert_no_sorry firstProof_cost_spread_two_orders
+assert_no_sorry physproof_stage_profile_monotone
+assert_no_sorry physproof_definitive_rate_eq_zero
+assert_no_sorry physproof_generation_gains_absorbed
+assert_no_sorry physproof_indigestion_falsifier
+assert_pure_kernel firstProof_majority_solved
+assert_pure_kernel physproof_stage_profile_monotone
+assert_pure_kernel physproof_definitive_rate_eq_zero
+assert_pure_kernel physproof_indigestion_falsifier
+end PhysProof
+-- ============================================================
