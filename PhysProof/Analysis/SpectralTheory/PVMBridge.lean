@@ -348,6 +348,34 @@ theorem cfcApply_add (f g : ℝ → ℝ)
   simp only [cfcApply_toClm]
   exact cfc_add T.toClm f g hf hg
 
+/-- The CFC respects real scalar multiplication: `(r • f)(T) = r • f(T)`.
+Bundle lemma over `cfc_smul` — the raw lemma needs the `ContinuousFunctionalCalculus ℝ (H →L[ℂ] H) IsSelfAdjoint`
+instance resolved in this file's context (where the `CStarAlgebra`
+instance is declared), so downstream files route through this wrapper. -/
+theorem cfcApply_smul (r : ℝ) (f : ℝ → ℝ)
+    (hf : ContinuousOn f (spectrum ℝ T.toClm)) :
+    (T.cfcApply (fun x => r • f x)).toClm = r • (T.cfcApply f).toClm := by
+  simp only [cfcApply_toClm]
+  exact cfc_smul r f T.toClm hf
+
+/-- The CFC depends only on the symbol's values on the spectrum:
+if `f = g` on `σ(T)` then `f(T) = g(T)`. -/
+theorem cfcApply_congr {f g : ℝ → ℝ}
+    (h : Set.EqOn f g (spectrum ℝ T.toClm)) :
+    (T.cfcApply f).toClm = (T.cfcApply g).toClm := by
+  simp only [cfcApply_toClm]
+  exact cfc_congr h
+
+/-- The zero symbol maps to the zero operator: `0(T) = 0`. -/
+theorem cfcApply_zero : (T.cfcApply (fun _ => (0 : ℝ))).toClm = 0 := by
+  simp only [cfcApply_toClm]
+  exact cfc_const_zero ℝ T.toClm
+
+/-- The constant-one symbol maps to the identity: `1(T) = I`. -/
+theorem cfcApply_one : (T.cfcApply (fun _ => (1 : ℝ))).toClm = 1 := by
+  simp only [cfcApply_toClm]
+  exact cfc_one ℝ T.toClm T.isSelfAdjoint_toClm
+
 /-- **Spectral mapping theorem**: σ(f(T)) = f(σ(T)).
 
 The spectrum of f(T) is exactly the image of σ(T) under f.
