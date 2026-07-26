@@ -1655,6 +1655,16 @@ var SEMANTIC_PATH_RULES = [
   { match: new RegExp("^(PhysProof/)?Analysis/UnboundedOperator/(SpectralMeasure|SpectralTheorem|PVMIntegration)"), sub_phase: "1B", track: "A", layer: 3, pillar: "yang_mills", cluster: "spectral-theorem" },
   { match: new RegExp("^(PhysProof/)?Analysis/UnboundedOperator/StonesTheorem"), sub_phase: "1C", track: "A", layer: 3, pillar: "yang_mills", cluster: "stones-theorem" },
   { match: new RegExp("^(PhysProof/)?Analysis/UnboundedOperator/(Semigroup|HilleYosida)"), sub_phase: "1D", track: "A", layer: 3, pillar: "yang_mills", cluster: "semigroup" },
+  // The diagonal arc (s583-s732, annotated 2026-07-26): the concrete
+  // Hilbert-basis model where the spectral theorem is PROVED rather than
+  // axiomatized — diagOpMax, diagPVM, the functional calculus, the Represents
+  // bridge, the mass-gap instance, the CPT rung. Kept on 1A/A/3/yang_mills
+  // (identical to the Analysis catch-all it used to fall through to) so this
+  // rule changes ONLY the cluster lens. Deliberately excludes the sibling
+  // multiplication chapter (Bounded/Continuous/UnboundedMultiplication* and the
+  // Position/Momentum/MassGapToyModel operators built on it) — those ride a
+  // different import chain and are still clustered "analysis".
+  { match: new RegExp("^(PhysProof/)?Analysis/UnboundedOperator/Diagonal"), sub_phase: "1A", track: "A", layer: 3, pillar: "yang_mills", cluster: "diagonal-model" },
   { match: new RegExp("^(PhysProof/)?Analysis/PerronFrobenius"), sub_phase: "1E", track: "A", layer: 3, pillar: "yang_mills", cluster: "perron-frobenius" },
   { match: new RegExp("^(PhysProof/)?Analysis/HilbertSchmidt"), sub_phase: "1A", track: "A", layer: 3, pillar: "yang_mills", cluster: "hilbert-schmidt" },
   { match: new RegExp("^(PhysProof/)?Analysis/SpectralTheory/"), sub_phase: "1B", track: "A", layer: 3, pillar: "yang_mills", cluster: "spectral-bridge" },
