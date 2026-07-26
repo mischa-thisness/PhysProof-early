@@ -4,6 +4,33 @@ Copyright (c) 2026 Mischa. Apache 2.0.
 Authors: Mischa / PhysProof contributors.
 -/
 
+/- @dashboard
+id: cybenko_lemma1
+label: ReLU discriminatory property (CybenkoLemma1)
+phase: 7
+difficulty: medium
+blocks:
+blockedBy: neural_verification
+desc: States Cybenko's 1989 Lemma 1 specialized to ReLU as the named axiom relu_discriminatory_axiom: a finite signed Borel measure that integrates every ramp relu(w·x + b) to zero (via its Jordan decomposition) must be zero. Proves two sanity lemmas — reluRamp is continuous and reluRamp w b 0 = relu b.
+relevance: The second of two prerequisites (after signed_riesz_nonzero_measure, closed s419) for retiring the universal-approximation axiom multivariate_continuous_to_shallow_relu_uat_axiom in MathLibDebt.lean. The composition route is documented in-module: Hahn–Banach gives a nonzero functional vanishing on the ramp span, signed Riesz turns it into a nonzero measure, the discriminatory property forces that measure to zero — contradiction, so the span is dense. Estimated retirement ~150 LOC via the half-space indicator route.
+ref: PhysProof/Analysis/Measure/SignedRiesz.lean, PhysProof/Axioms/MathLibDebt.lean, PhysProof/Targets/NeuralVerification.lean
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Cybenko 1989: Approximation by superpositions of a sigmoidal function | https://doi.org/10.1007/BF02551274 | paper
+  - Wang 2025: A note on Cybenko's Universal Approximation Theorem | https://arxiv.org/abs/2508.18893 | paper
+---
+# Cybenko Lemma 1 — the ReLU discriminatory property
+
+Charter Layer 4-bridge target. **Declares one axiom**: the discriminatory property of ReLU
+(relu_discriminatory_axiom, stated s421 as a principled named axiom with a documented
+in-house retirement path of roughly 150 LOC). The genuine proved content is limited to two
+sanity lemmas about the ramp function; the main statement is an honest structural
+commitment, not yet a theorem. Together with the sorry-free SignedRiesz module it seals
+the cascade toward retiring the Cybenko universal-approximation axiom.
+-/
+
 import Mathlib.MeasureTheory.VectorMeasure.Basic
 import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 import Mathlib.MeasureTheory.Integral.Bochner.Basic

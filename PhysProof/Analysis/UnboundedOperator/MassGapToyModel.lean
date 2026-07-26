@@ -34,6 +34,35 @@ No axiom, target no sorry.
 * Reed-Simon, *Methods of Modern Mathematical Physics I*, VIII.3 (multiplication operators; spectrum
   = essential range of the symbol).
 -/
+
+/- @dashboard
+id: mass_gap_toy_model
+label: Mass-gap toy model (MassGapToyModel)
+phase: 1
+difficulty: medium
+blocks:
+blockedBy: unbounded_multiplication_spectrum, position_operator_spectrum
+desc: A multiplication operator on L²(ℝ) with an exact spectral gap: for the symbol g(x) = 0 on x ≤ 0 and x + Δ on x > 0, proves σ = {0} ∪ [Δ, ∞), pointSpectrum = {0} (an explicit indicator-function ground state), and continuousSpectrum = [Δ, ∞).
+relevance: The thematic crown of the diagonal-multiplication spectral arc (s635–s637): a machine-checked witness that the in-house unbounded-operator framework can express "mass gap" — gappedOperator_has_gap states 0 ∈ σ and nothing in (0, Δ) is. Explicitly NOT progress on Yang–Mills: the YM Hamiltonian is not a multiplication operator, so its spectrum cannot be read off a symbol; the toy model clarifies what a gap means spectrally. The full decomposition (gappedOperator_pointSpectrum, gappedOperator_continuousSpectrum) includes a genuine dense-range argument via window-indicator orthogonality testing.
+ref: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean, PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean, docs/YANG-MILLS-CONSTRUCTION.md
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Spectral gap (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_gap | wiki
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Unbounded operator (Wikipedia) | https://en.wikipedia.org/wiki/Unbounded_operator | wiki
+---
+# A multiplication operator with an exact mass gap
+
+Instantiates the s635 unbounded spectral theorem σ(M_φ) = essRange φ at a symbol
+engineered to skip the interval (0, Δ): the resulting self-adjoint operator has spectrum
+{0} ∪ [Δ, ∞) — a point eigenvalue at the bottom (ground state 1_{(-1,0)}) and purely
+continuous spectrum above the gap. Sorry-free and axiom-clean (propext, Classical.choice,
+Quot.sound only). A toy model by design: it exhibits what "spectral gap" means formally,
+and is not a step toward the Yang–Mills Hamiltonian, which is no multiplication operator.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum
 import PhysProof.Analysis.UnboundedOperator.PositionOperatorSpectrum
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic

@@ -37,6 +37,34 @@ No axiom, no sorry — the spectrum is read off the diagonal, as in s602 (no Nel
   operators; spectrum = essential range of the symbol).
 * Conway, *A Course in Functional Analysis*, IX.2 (diagonalisable operators).
 -/
+
+/- @dashboard
+id: diagonal_spectrum_hb
+label: Diagonal operator spectrum (DiagonalSpectrumOnHilbertBasis)
+phase: 1
+difficulty: medium
+blocks:
+blockedBy: diagonal_on_hb
+desc: Computes the full Banach-algebra spectrum of the bounded diagonal operator: mulLp_spectrum proves σ(mulLp c) = closure (range c) on ℓ²(ι, ℂ), and diagOnBasis_spectrum transports it to any Hilbert basis via a hand-rolled conjugation-invariance lemma (spectrum_conjL) for continuous linear equivs.
+relevance: The keystone of the bounded diagonal chain: the adjoint (s607), eigenstate (s608), and mass-gap (s609) modules all read their results off diagOnBasis_spectrum. The inclusion σ ⊆ closure (range c) is a genuine resolvent construction — for z outside the closed range, mulLp of the inverted symbol is a bounded two-sided inverse — and spectrum_conjL fills a transport lemma Mathlib carries only for bare Module.End. Bounded counterpart of the unbounded diagOpMax_spectrum (s604).
+ref: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean, PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Spectrum — functional analysis (Wikipedia) | https://en.wikipedia.org/wiki/Spectrum_(functional_analysis) | wiki
+  - Resolvent formalism (Wikipedia) | https://en.wikipedia.org/wiki/Resolvent_formalism | wiki
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+---
+# Spectrum of the abstract diagonal operator
+
+`σ(diagOnBasis b c) = closure (range c)` — the essential range of the symbol
+under counting measure. Proved by eigenvalue containment one way and an explicit
+bounded resolvent the other, then transported across `b.repr` by the in-house
+conjugation-invariance lemma `spectrum_conjL`. Built in s606; sorry-free, no
+axioms.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis
 import Mathlib.Analysis.Normed.Algebra.Spectrum
 import Mathlib.Util.AssertNoSorry

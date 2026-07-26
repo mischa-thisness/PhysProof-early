@@ -61,6 +61,35 @@ Charter Layer 1 — unbounded-operator spectral theory (PVM calculus stratum).
 * Reed & Simon, *Methods of Modern Mathematical Physics I*, VII.2-VIII.4.
 * Streater & Wightman, *PCT, Spin and Statistics*, Thm 4-4.
 -/
+
+/- @dashboard
+id: antiunitary_functional_calculus
+label: Antiunitary conjugation of the calculus (AntiunitaryFunctionalCalculus)
+phase: 1
+difficulty: medium
+blocks:
+blockedBy:
+desc: Proves Θ (∫ f dE) Θ = ∫ f̄ d(ΘEΘ) for the in-house bounded functional calculus (conjCLM_integralBounded), plus PVM/integrand congruence lemmas and the Streater-Wightman commutation step — on a conjugation-fixed PVM, Θ commutes with ∫ f dE for every real-valued bounded measurable f.
+relevance: The second brick on the Stone-bridge road (s716), sitting on s714's AntiunitaryConjugation: it moves the CPT commutation question from raw projections up to the whole bounded Borel dashboard of an observable — every window indicator and bounded transform is Θ-symmetric as soon as the raw spectral projections are (commutes_integralBounded_of_fixed). What still separates this from closing cpt_preserves_mass_gap is producing PVM fixity from translation intertwining — the poincareRep to spectralMeasureH wiring decision and the E(S) = 1_S(P₀) spectral-theorem tie, both named, not smuggled.
+ref: PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Physics/QFT/Axioms/CPTTheorem.lean, META/stone-bridge-plan-2026-06-14.md
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Streater & Wightman, PCT Spin and Statistics | https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that | book
+  - Borel functional calculus (Wikipedia) | https://en.wikipedia.org/wiki/Borel_functional_calculus | wiki
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII-VIII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+---
+# Antiunitary conjugation of the PVM functional calculus
+
+Conjugating the bounded functional calculus by an antiunitary involution conjugates the
+integrand and the PVM: `Θ (∫ f dE) Θ = ∫ f̄ d(ΘEΘ)` (s716), with the corollary that on a
+conjugation-fixed PVM no real bounded Borel function of the energy can tell CPT happened.
+Sorry-free; declares no axiom. The theorems inherit the `weighted_stepFun_L2_convergence`
+Mathlib-debt axiom only through their subject — the measurable `integralBounded` — exactly
+as that definition does; the new content is limit transport.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.AntiunitaryConjugation
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 

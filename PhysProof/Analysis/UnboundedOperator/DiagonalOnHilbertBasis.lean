@@ -32,6 +32,32 @@ axiom, no sorry.
   operators; the basis-diagonalised form of a bounded normal operator).
 * Conway, *A Course in Functional Analysis*, IX.2 (diagonalisable operators).
 -/
+
+/- @dashboard
+id: diagonal_on_hb
+label: Abstract diagonal operator (DiagonalOnHilbertBasis)
+phase: 1
+difficulty: easy
+blocks:
+blockedBy: bounded_multiplication
+desc: Defines diagOnBasis b c M hM, the bounded operator on any Hilbert space with a HilbertBasis that multiplies the i-th basis coordinate by c i, built by transporting the ℓ²-level multiplication operator mulLp across the isometry b.repr; proves the coordinate formula diagOnBasis_repr_apply and the norm bound ‖diagOnBasis‖ ≤ M.
+relevance: Base module of the s605–s609 coordinate-free diagonal chain — spectrum (s606), adjoint (s607), eigenstates (s608), spectral gap (s609), and the diagonal PVM (s717) all build on diagOnBasis. It lifts the concrete ℓ²(ℕ, ℂ) worked model of the s588–s604 arc to an arbitrary-index Hilbert basis, the shape every bounded diagonal operator takes. Key results: diagOnBasis_repr_apply, diagOnBasis_norm_le.
+ref: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean, PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Spectral theory (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_theory | wiki
+---
+# Abstract diagonal operator on a Hilbert basis
+
+`diagOnBasis b c M hM : H →L[ℂ] H` scales the `i`-th basis coordinate by `c i`,
+constructed as `b.repr.symm ∘ mulLp c ∘ b.repr` with operator norm `≤ M`. This is
+the coordinate-free bounded layer under the whole diagonal spectral arc (s605).
+Sorry-free, no axioms; every declaration carries an assert_no_sorry guard.
+-/
+
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import PhysProof.Analysis.UnboundedOperator.BoundedMultiplication
 import Mathlib.Util.AssertNoSorry

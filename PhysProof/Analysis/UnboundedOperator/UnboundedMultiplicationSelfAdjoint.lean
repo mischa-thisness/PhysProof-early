@@ -22,6 +22,36 @@ multiplication operator, Reed-Simon I, VIII.3).
 * Reed-Simon, *Methods of Modern Mathematical Physics I*, VIII.3 (the maximal multiplication
   operator is self-adjoint).
 -/
+
+/- @dashboard
+id: unbounded_multiplication_selfadjoint
+label: Self-adjointness of the maximal multiplication operator (UnboundedMultiplicationSelfAdjoint)
+phase: 1
+difficulty: hard
+blocks:
+blockedBy: unbounded_multiplication_l2
+desc: Closes the hard half M_φ† ≤ M_conj(φ) of the adjoint characterisation, giving the full M_φ† = M_conj(φ) (unbdMulOp_adjoint_eq_conj) and hence self-adjointness of the maximal multiplication operator for a real measurable symbol (unbdMulOp_isSelfAdjoint).
+relevance: Delivers the hypothesis of the spectral theorem for the canonical unbounded self-adjoint observable (Reed-Simon I, VIII.3). The analytic crux memLp_smul_of_mem_adjoint_domain tests the adjoint-domain continuity bound against the bounded truncations 1_{‖φ‖≤n}·conj(φ)·g, extracts a uniform L² bound, and passes to the limit via the monotone-convergence helper eLpNorm_le_of_eLpNorm_indicator_le. Directly consumed by UnboundedMultiplicationSpectrum.lean (σ(M_φ) = essRange φ) and, through the ofLinearPMap bridge, by the in-house spectral decomposition.
+ref: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean, PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean, docs/YANG-MILLS-CONSTRUCTION.md
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII-VIII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
+  - Self-adjoint operator (Wikipedia) | https://en.wikipedia.org/wiki/Self-adjoint_operator | wiki
+---
+# Self-adjointness of M_φ
+
+The hard half of the adjoint characterisation: any `g` in the adjoint domain
+already satisfies `φ·g ∈ L²`, by a bounded-truncation + monotone-convergence
+argument. Combined with the easy half this yields `M_φ† = M_conj(φ)` and, for a
+real symbol, `IsSelfAdjoint (unbdMulOp φ)`. Fully sorry-free and axiom-clean
+(s633 closing note + `assert_no_sorry` guards); two mid-file docstrings still
+carry a stale "proof pending plumbing" status line from earlier in s633 — the
+proofs beneath them are complete.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationOnL2
 
 open MeasureTheory

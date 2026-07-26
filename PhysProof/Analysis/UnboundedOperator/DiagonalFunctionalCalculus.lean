@@ -67,6 +67,36 @@ stratum). No axiom introduced, no sorry.
   implements verbatim.
 * Conway, *A Course in Functional Analysis*, IX.2, X.4.
 -/
+
+/- @dashboard
+id: diagonal_functional_calculus
+label: Diagonal functional calculus (DiagonalFunctionalCalculus)
+phase: 1
+difficulty: hard
+blocks:
+blockedBy:
+desc: Proves the functional-calculus tie for the diagonal PVM — integrating f against diagPVM b lam IS the diagonal operator with symbol f ∘ lam (integralBoundedContinuous_diagPVM), via a scalar dyadic step function and an ε/Finset vanishing lemma on ℓ². Adds the mass-gap-shaped corollaries diagProj_gap_window_zero and diagProj_mass_present.
+relevance: The working half of the spectral theorem in the diagonal model — f(H) acts on eigenstates by f(eigenvalue), extended to the full bounded calculus. The main theorem rides the axiom-free Heine-Cantor continuous chain; the measurable variants (integralBounded_diagPVM_of_continuousAt, _of_pointwise) state the honest maximal reach of the dyadic-sampling calculus — the general measurable tie is FALSE for it, with an explicit counterexample in the header. The s726 integer-sampling lemma tendsto_stepScalar_intCast is the escape hatch that later lets truncation symbols ride the tie in DiagonalRepresents.
+ref: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII-VIII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Borel functional calculus (Wikipedia) | https://en.wikipedia.org/wiki/Borel_functional_calculus | wiki
+  - Westra 2008: Spectral Theorem for self-adjoint operators via PVM integration | https://arxiv.org/abs/0807.3437 | paper
+---
+# Diagonal functional calculus
+
+Proves `∫ f dE_diag = diag (f ∘ lam)` for the constructed diagonal PVM (s718, extended s726):
+the bounded functional calculus over the diagonal spectral measure evaluates in closed form,
+completing the diagonal spectral theorem's working half, plus gap-window and mass-presence
+corollaries read directly off the measure. Sorry-free; declares no axiom. The main continuous
+theorem is axiom-free end to end; the measurable-integral variants inherit the
+`weighted_stepFun_L2_convergence` Mathlib-debt axiom from their statement's subject only.
+All results are over the diagonal (Hilbert-basis eigenvector) model, not the general case.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Util.AssertNoSorry

@@ -44,6 +44,35 @@ stratum). No axiom, no sorry.
   the normal form of the spectral theorem.
 * Conway, *A Course in Functional Analysis*, IX.2, X.4.
 -/
+
+/- @dashboard
+id: diagonal_pvm_hb
+label: Diagonal PVM (DiagonalPVMOnHilbertBasis)
+phase: 1
+difficulty: medium
+blocks:
+blockedBy:
+desc: Constructs diagPVM b lam, the map S ↦ 1_S(diag lam) sending a Borel set to the diagonal indicator operator, and proves it is a genuine ProjectionValuedMeasure — orthogonal projections, the indicator set algebra, and σ-additivity as strong convergence of partial sums via a Parseval-tail ε-Finset argument (tendsto_mulLp_norm_zero).
+relevance: First fully-constructed instance in the repository of the spectral-theorem tie E(S) = 1_S(T): by construction diagPVM's projection of S keeps exactly the coordinates with lam i ∈ S, and diagPVM_singleton_repr shows E({r}) is the eigenprojection. Honestly scoped to the diagonal model — the functional-calculus identity with integralBounded and the general self-adjoint case (the spectral_theorem_axiom retirement) are named as remaining work, not claimed. Built in s717 as the rung the CPT ladder and the general-case spectral program stand on.
+ref: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean, PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean, PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean, PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Projection-valued measure (Wikipedia) | https://en.wikipedia.org/wiki/Projection-valued_measure | wiki
+  - Spectral theorem (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_theorem | wiki
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII-VIII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+---
+# The diagonal projection-valued measure
+
+`diagPVM b lam` sends a Borel set `S` to the diagonal operator of the indicator
+symbol — by construction `1_S` of the diagonal operator, read coordinatewise —
+and is proved to satisfy every PVM law, including σ-additivity by an ε-Finset
+argument against the Parseval mass. The spectral measure of the diagonal model,
+stated and proved there only; the general self-adjoint case remains open work.
+Built in s717; sorry-free, no axioms.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis
 import PhysProof.Analysis.UnboundedOperator.DiagonalAdjointOnHilbertBasis
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure

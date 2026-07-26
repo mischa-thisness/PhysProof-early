@@ -45,6 +45,35 @@ operator, Reed-Simon I, VIII.3). No axiom, target no sorry.
 * Reed-Simon, *Methods of Modern Mathematical Physics I*, VIII.3 (the maximal multiplication
   operator; its spectrum is the essential range of the symbol).
 -/
+
+/- @dashboard
+id: unbounded_multiplication_spectrum
+label: Unbounded multiplication spectrum: σ(M_φ) = essRange φ (UnboundedMultiplicationSpectrum)
+phase: 1
+difficulty: hard
+blocks:
+blockedBy: continuous_multiplication_l2, operator_closure, spectrum, unbounded_multiplication_selfadjoint
+desc: Bridges the maximal multiplication operator into the in-house UnboundedOperator framework (unbdMulUO, via ofLinearPMap) and proves its spectrum equals the essential range of the symbol — σ(M_φ) = essRange φ μ — over a possibly UNBOUNDED symbol, with [SigmaFinite μ] required for the essRange-into-spectrum inclusion only.
+relevance: The capstone of the charter Layer 1 multiplication chapter (s635): the resolvent direction inverts M_φ − z by the bounded mulL2 of the resolvent symbol, and the approximate-eigenvector direction trims a positive-measure near-level-set to finite measure by σ-finiteness. Also proves M_φ is closed for ANY measurable symbol (unbdMulUO_isClosed_of_measurable, by the classical a.e.-subsequence closed-graph argument) and self-adjoint in the in-house sense for a real symbol (unbdMulUO_isSelfAdjoint), feeding the Spectrum.lean decomposition theorems and the position and momentum operator spectra downstream.
+ref: PhysProof/Analysis/UnboundedOperator/Spectrum.lean, PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean, PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean, docs/YANG-MILLS-CONSTRUCTION.md
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII-VIII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Spectrum — functional analysis (Wikipedia) | https://en.wikipedia.org/wiki/Spectrum_(functional_analysis) | wiki
+  - Self-adjoint operator (Wikipedia) | https://en.wikipedia.org/wiki/Self-adjoint_operator | wiki
+---
+# The unbounded spectral theorem for multiplication
+
+`unbdMulUO_spectrum`: the spectrum of the maximal multiplication operator, taken
+in the in-house unbounded-operator resolvent framework, is exactly the essential
+range of its (unbounded) symbol — Reed-Simon I, VIII.3, formalised. Companion
+results: closedness for every measurable symbol and in-house self-adjointness
+for a real one. Sorry-free and axiom-clean (standard logical axioms only);
+all eight declarations are guarded by `assert_no_sorry`.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSelfAdjoint
 import PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2
 import PhysProof.Analysis.UnboundedOperator.Closure

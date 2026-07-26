@@ -43,6 +43,34 @@ Charter Layer 1 — unbounded-operator spectral theory.
 * Reed-Simon, *Methods of Modern Mathematical Physics I*, VIII.3 — unitary equivalence
   of unbounded operators; the momentum operator as the Fourier conjugate of position.
 -/
+
+/- @dashboard
+id: unitary_conjugation
+label: Unitary conjugation and spectral transport (UnitaryConjugation)
+phase: 1
+difficulty: medium
+blocks:
+blockedBy: adjoint, spectrum, unbounded_basic
+desc: Defines conjugation eTe⁻¹ of an UnboundedOperator by a linear isometry equivalence and proves every spectral invariant transports — point spectrum, resolvent set, spectrum, continuous and residual spectrum, closedness, symmetry, and self-adjointness — plus the graph-level involution conjugate_conjugate_symm.
+relevance: Unitary conjugation is THE equivalence of quantum observables; Mathlib carries LinearEquiv.conj only on bare Module.End and nothing for unbounded operators, so the transport is in-house mathematics (s646). The intended consumer is the momentum operator: P = F⁻¹ Q F with F the L² Fourier transform gives σ(P) = ℝ purely continuous by pure transport from the position operator's σ(Q) = ℝ. Self-adjointness transport pins the adjoint action by density against the conjugated symmetry, the ofLinearPMap_isSelfAdjoint mechanism.
+ref: PhysProof/Analysis/UnboundedOperator/Basic.lean, PhysProof/Analysis/UnboundedOperator/Adjoint.lean, PhysProof/Analysis/UnboundedOperator/Spectrum.lean, PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean, PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII-VIII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Spectrum — functional analysis (Wikipedia) | https://en.wikipedia.org/wiki/Spectrum_(functional_analysis) | wiki
+  - Self-adjoint operator (Wikipedia) | https://en.wikipedia.org/wiki/Self-adjoint_operator | wiki
+---
+# Unitary conjugation of unbounded operators
+
+`conjugate e T = e ∘ T ∘ e⁻¹` on the domain `e(D(T))`, with the full spectral decomposition
+carried across: `σₚ`, `ρ`, `σ`, `σ_c`, `σ_r`, closedness, and self-adjointness are all
+unitary invariants (s646). The unbounded sibling of the bounded CLM conjugation lever,
+built as the general bridge from the position operator's spectrum to the momentum
+operator's. Sorry-free, zero axioms.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.Basic
 import PhysProof.Analysis.UnboundedOperator.Adjoint
 import PhysProof.Analysis.UnboundedOperator.Spectrum

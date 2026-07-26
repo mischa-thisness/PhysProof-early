@@ -64,6 +64,37 @@ axiom). No axiom introduced, no sorry.
   (the `T = ∫ λ dE` representation this module instantiates).
 * Conway, *A Course in Functional Analysis*, X.4.
 -/
+
+/- @dashboard
+id: diagonal_represents
+label: Diagonal PVM Represents bridge (DiagonalRepresents)
+phase: 1
+difficulty: hard
+blocks:
+blockedBy:
+desc: Proves the constructive diagonal PVM satisfies SpectralMeasure.Represents for the maximal diagonal operator diagOpMax (diagPVM_represents_diagOpMax) — domain equality plus strong-form value agreement — and its clamp-calculus mirror RepresentsC (diagPVM_representsC_diagOpMax, s732), plus the bounded instance diagGapOperator_represents.
+relevance: The first Represents instance in the repository produced by construction rather than by spectral_theorem_axiom — it removed that axiom from the Berry-Keating closure in Targets/RiemannHypothesis.lean. Domain equality is a Parseval argument (truncated integrals norm-bounded iff lam·x ∈ ℓ²); value agreement kills the truncation deficit with the s717 vanishing-tail lemma. The s732 clamp mirror carries NO PVM Mathlib-debt axiom at all (certified in PVMIntegrationAxiomAudit.lean), where the measurable instance statement-inherits two.
+ref: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean, PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean, PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean, PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Schmüdgen, Unbounded Self-adjoint Operators on Hilbert Space, Thm 5.8 | https://doi.org/10.1007/978-94-007-4753-1 | source
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII-VIII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Westerbaan 2020: The Functional Calculus Approach to the Spectral Theorem | https://arxiv.org/abs/2003.06130 | paper
+---
+# The diagonal PVM Represents the maximal diagonal operator
+
+`T = ∫ λ dE` as a theorem for the diagonal model (s726, clamp mirror s732): the s717
+constructive `diagPVM` represents `diagOpMax lam` under both the measurable `Represents`
+predicate and the axiom-free-calculus `RepresentsC`. Sorry-free; declares no axiom. Honest
+accounting: the measurable instance statement-inherits the two PVM Mathlib-debt axioms
+(they ride the definition of `integralUnbounded`, not the proof), and self-adjointness
+witnesses may carry the Nelson analytic-vector axiom; the `RepresentsC` instance is
+certified free of both PVM axioms. Diagonal (Hilbert-basis) model only — not the
+general spectral theorem.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal
 import PhysProof.Analysis.UnboundedOperator.DiagonalMassGap

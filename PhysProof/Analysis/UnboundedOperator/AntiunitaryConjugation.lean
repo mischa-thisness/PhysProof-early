@@ -57,6 +57,34 @@ Charter Layer 1 — unbounded-operator spectral theory (bounded/PVM stratum).
 * Reed & Simon, *Methods of Modern Mathematical Physics I*, VIII.4 —
   Stone's theorem; antiunitary symmetries (Wigner's theorem context).
 -/
+
+/- @dashboard
+id: antiunitary_conjugation
+label: Antiunitary conjugation of PVMs (AntiunitaryConjugation)
+phase: 1
+difficulty: medium
+blocks:
+blockedBy:
+desc: Defines AntiunitaryInvolution (antilinear, antiunitary, involutive — the generic math core of a CPT operator) and proves conjugation Θ A Θ preserves bounded operators (conjCLM), orthogonal projections (conjProj), and projection-valued measures (conjPVM), with the bridge conjPVM_fixed_iff_commutes and mass-gap window/mass-presence transports.
+relevance: The functional-calculus-independent half of the Stone-bridge plan (Gap 2), built for the CPT mass-gap wall: cpt_preserves_mass_gap_of_pvm_commutes (s711, CPTTheorem.lean) consumes exactly the commutation hypothesis this module's bridge trades with PVM fixity. The transports conjPVM_gap_window_iff and conjPVM_mass_present_iff say an antiunitary involution cannot open or close a mass gap — the operator-theoretic skeleton of Streater-Wightman Thm 4-4. Deliberately does NOT derive PVM fixity from translation intertwining; that is the named spectral-calculus build.
+ref: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean, PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean, PhysProof/Physics/QFT/Axioms/CPTTheorem.lean, META/stone-bridge-plan-2026-06-14.md
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Streater & Wightman, PCT Spin and Statistics | https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that | book
+  - Projection-valued measure (Wikipedia) | https://en.wikipedia.org/wiki/Projection-valued_measure | wiki
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII-VIII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+---
+# Antiunitary conjugation of projections and PVMs
+
+The antiunitary sibling of `UnitaryConjugation.lean` (s714): a Wigner-form CPT operator
+`Θ` conjugates bounded operators, orthogonal projections, and PVMs into the same kind of
+object, and the conjugated PVM is fixed iff `Θ` commutes with every spectral projection —
+verbatim the hypothesis the s711 CPT mass-gap reduction consumes. Both mass-gap conjuncts
+(empty window, mass present) transport. Sorry-free, zero axioms.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 
 namespace PhysProof

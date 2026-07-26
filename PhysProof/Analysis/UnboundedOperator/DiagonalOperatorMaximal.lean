@@ -25,6 +25,36 @@ Charter Layer 1. No axiom, no sorry.
 * Reed-Simon, *Methods of Modern Mathematical Physics I*, VIII.3 (multiplication
   operators and their maximal domains).
 -/
+
+/- @dashboard
+id: diagonal_operator_maximal
+label: Maximal Multiplication Operator (DiagonalOperatorMaximal)
+phase: 1
+difficulty: medium
+blocks:
+blockedBy: diagonal_operator, operator_closure
+desc: Defines diagOpMax λ, the multiplication operator (D_max x)ₖ = λₖ xₖ on the maximal domain {x ∈ ℓ² : Σ λₖ²|xₖ|² < ∞}, and proves it is symmetric, closed, and an extension of the finite-support core diagOp λ.
+relevance: The self-adjoint realization of the diagonal operator lives on the maximal domain, not the core — this module supplies the domain, the closedness proof (a coordinate-convergence argument: graph limits satisfy bₖ = λₖ aₖ at every coordinate), and the inclusion D̄ ⊆ D_max via closure minimality (closure_diagOp_le_diagOpMax). The reverse inclusion, giving D̄ = D_max, lands in DiagonalOperatorSpectrum.lean. Key theorems: diagOpMax_isClosed, diagOpMax_isExtension, closure_diagOp_le_diagOpMax.
+ref: PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean, PhysProof/Analysis/UnboundedOperator/Closure.lean, PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Closed operator (Wikipedia) | https://en.wikipedia.org/wiki/Closed_operator | wiki
+  - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
+---
+# The maximal multiplication operator on ℓ²
+
+`diagOpMax λ` acts by `(D_max x)ₖ = λₖ xₖ` on the maximal domain
+`{x : Σ λₖ²|xₖ|² < ∞}` — the textbook Reed–Simon VIII.3 multiplication
+operator. Proved here (s596): symmetry, closedness (coordinatewise limit
+argument), and that `D_max` is a closed extension of the finite-support core,
+hence `D̄ ⊆ D_max` by minimality of the closure. Sorry-free, no axioms; the
+matching inclusion `D_max ⊆ D̄` (so `D̄ = D_max`) is completed in
+`DiagonalOperatorSpectrum.lean`.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperator
 import PhysProof.Analysis.UnboundedOperator.Closure
 import Mathlib.Topology.Sequences

@@ -29,6 +29,35 @@ closure of `T`'s graph), `closure_isClosed` (`T̄` is a closed operator), and
 * Reed-Simon, *Methods of Modern Mathematical Physics I*, VIII.1 (closed and
   closable operators, the closure `T̄`).
 -/
+
+/- @dashboard
+id: operator_closure
+label: Closure of a closable operator (Closure)
+phase: 1
+difficulty: medium
+blocks:
+blockedBy: adjoint, unbounded_basic
+desc: Constructs the closure T-bar of a closable in-house UnboundedOperator — domain and action read off the topological closure of the graph via Mathlib's Submodule.toLinearPMap — together with the ofLinearPMap bridge turning any dense-domain LinearPMap into an UnboundedOperator, and the transport of Mathlib LinearPMap self-adjointness into the in-house predicate.
+relevance: Supplies the T-bar that the honest full-spectrum statements (the s588 deferral) needed to even be stated, and proves the closure toolkit: closure_graph (defining property), closure_isClosed, closure_isExtension, minimality, idempotence, and the standard equivalence isEssSelfAdjoint_iff_closure_isSelfAdjoint. The generic bridge ofLinearPMap_isSelfAdjoint is the load-bearing export: it carries Mathlib self-adjointness across the Riesz-witness vs continuity convention gap, and is what lets the maximal multiplication operator enter the in-house spectral decomposition (unbdMulUO_isSelfAdjoint).
+ref: PhysProof/Analysis/UnboundedOperator/Basic.lean, PhysProof/Analysis/UnboundedOperator/Adjoint.lean, PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean, docs/YANG-MILLS-CONSTRUCTION.md
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Closed operator (Wikipedia) | https://en.wikipedia.org/wiki/Closed_operator | wiki
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII-VIII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Mathlib: LinearPMap (partial linear maps) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/LinearPMap.html | mathlib
+---
+# The closure of a closable operator
+
+Builds the minimal closed extension T-bar of a closable unbounded operator on
+Mathlib's graph machinery: closability is exactly the single-valuedness that
+`Submodule.toLinearPMap` needs on the closed graph. Payoffs: the closure is
+closed, extends T, is minimal and idempotent, and essential self-adjointness is
+equivalent to self-adjointness of the closure. Sorry-free, no axioms; all 20
+declarations carry `assert_no_sorry` guards.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.Basic
 import PhysProof.Analysis.UnboundedOperator.Adjoint
 import Mathlib.LinearAlgebra.LinearPMap

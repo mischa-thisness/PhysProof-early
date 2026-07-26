@@ -30,6 +30,35 @@ No axiom, target no sorry.
 * Reed-Simon, *Methods of Modern Mathematical Physics I*, VIII.3 (multiplication operators);
   the position operator `Q` is the model unbounded self-adjoint operator with `σ(Q) = ℝ`.
 -/
+
+/- @dashboard
+id: position_operator_spectrum
+label: Position operator spectrum (PositionOperatorSpectrum)
+phase: 1
+difficulty: medium
+blocks:
+blockedBy: unbounded_multiplication_spectrum
+desc: The position operator Q on L²(ℝ) — multiplication by the coordinate — with its spectrum computed exactly: σ(Q) = ℝ, purely continuous, empty point spectrum, self-adjoint and closed. Includes the general lemma unbdMulUO_pointSpectrum_subset (eigenvalues of a multiplication operator are atoms of the symbol's distribution).
+relevance: The first concrete payoff of the s635 unbounded spectral theorem σ(M_φ) = essRange φ: instantiated at the real-embedding symbol under Lebesgue measure, essRange_ofReal_volume gives the whole real axis. Base of the arc — momentum (s646) transports from it by Fourier conjugation, and the mass-gap toy model (s637) reuses its point-spectrum lemma. The empty point spectrum is the rigorous form of "no position eigenstates in L²": the physicist's |x⟩ ket lives in the continuous spectrum, witnessed by approximate eigenvectors only.
+ref: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean, PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean, PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Self-adjoint operator (Wikipedia) | https://en.wikipedia.org/wiki/Self-adjoint_operator | wiki
+  - Spectrum — functional analysis (Wikipedia) | https://en.wikipedia.org/wiki/Spectrum_(functional_analysis) | wiki
+---
+# The position operator: σ(Q) = ℝ
+
+The canonical unbounded self-adjoint observable of quantum mechanics, machine-checked:
+Q is the maximal multiplication operator at the coordinate symbol, its essential range is
+exactly the real axis, and its spectrum decomposes as pure continuous spectrum with no
+eigenvectors (every Lebesgue level set is null). Sorry-free and axiom-clean (propext,
+Classical.choice, Quot.sound only, verified by #print axioms). Charter Layer 1: the
+unbounded spectral theorem made concrete.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 

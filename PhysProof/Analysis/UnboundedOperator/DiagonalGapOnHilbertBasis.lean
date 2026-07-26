@@ -23,6 +23,34 @@ Charter Layer 1. No axiom, no sorry.
 * The Clay Millennium "Yang–Mills existence and mass gap" problem statement (the
   `{0} ∪ [Δ,∞)` spectral shape of the Hamiltonian).
 -/
+
+/- @dashboard
+id: diagonal_gap_hb
+label: Diagonal spectral gap — mass-gap shape (DiagonalGapOnHilbertBasis)
+phase: 1
+difficulty: easy
+blocks:
+blockedBy: diagonal_spectrum_hb
+desc: Proves that a gapped symbol (every c i is 0 or has norm ≥ Δ) forces the spectrum of diagOnBasis b c into {0} ∪ {Δ ≤ ‖z‖} — the punctured disk 0 < ‖z‖ < Δ is entirely spectrum-free (diagOnBasis_spectral_gap, diagOnBasis_spectrum_subset_gap).
+relevance: This is the coordinate-free bounded-operator form of the Yang–Mills mass-gap spectral shape ({0} ∪ [Δ,∞) for the Hamiltonian) that the s588–s609 diagonal arc built toward; the concrete ℓ²(ℕ) number-operator instance (s604) has Δ = 1. Stated for the diagonal model only — it does not touch the general self-adjoint case. Proof is pure closedness: the gapped set is closed and contains the symbol range, hence its closure, which is the spectrum by diagOnBasis_spectrum.
+ref: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean, PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean, docs/YANG-MILLS-CONSTRUCTION.md
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Spectral gap (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_gap | wiki
+  - PhysProof Yang-Mills Construction Charter | docs/YANG-MILLS-CONSTRUCTION.md | doc
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+---
+# The mass-gap shape on the diagonal model
+
+For a gapped symbol the spectrum of `diagOnBasis b c` avoids the punctured disk
+`0 < ‖z‖ < Δ`: every spectral value is `0` or has norm `≥ Δ`. This is the
+Yang–Mills mass-gap spectral shape realized on the bounded diagonal model — an
+honest toy instance, not the general self-adjoint case. Built in s609;
+sorry-free, no axioms.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis
 import Mathlib.Util.AssertNoSorry
 

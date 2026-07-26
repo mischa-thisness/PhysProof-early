@@ -51,6 +51,36 @@ layer, continuum spectrum). No axiom, target no sorry.
 * Conway, *A Course in Functional Analysis*, IX.2 (the multiplication operator as
   the model self-adjoint operator with absolutely continuous spectrum).
 -/
+
+/- @dashboard
+id: continuous_multiplication_l2
+label: Continuum multiplication spectrum (ContinuousMultiplicationOnL2)
+phase: 1
+difficulty: medium
+blocks:
+blockedBy: diagonal_spectrum_hb
+desc: Builds the bounded multiplication operator mulL2 (f ↦ φ·f on L²(μ), for a measurable symbol a.e. bounded by M) and proves σ(mulL2 φ) = essRange φ μ — the essential range of the symbol — plus the adjoint pair, real spectrum, sharp operator norm ‖M_φ‖ = M, empty point spectrum, and compactness of the spectrum.
+relevance: The continuum sibling of the discrete diagonal arc (s588–s607), resolving the s606→s609 open question: under a non-atomic measure the spectral invariant sharpens from closure of the range to the essential range, and exact eigenvectors become approximate ones (normalised indicators of positive-measure near-level-sets). The payoff mulL2_spectral_gap realises the literal {0} ∪ [Δ, M] mass-gap band as a spectrum — a shape the discrete diagonal operator structurally cannot reach. Key theorems: mulL2_spectrum, mulL2_spectral_gap, mulL2_isSelfAdjoint, mulL2_opNorm_eq, mulL2_no_eigenvector.
+ref: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean, PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean, PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean, docs/YANG-MILLS-CONSTRUCTION.md
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Spectrum — functional analysis (Wikipedia) | https://en.wikipedia.org/wiki/Spectrum_(functional_analysis) | wiki
+  - Spectral gap (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_gap | wiki
+---
+# The continuum multiplication operator and its spectrum
+
+`mulL2 φ` multiplies an `L²(μ)` function by an a.e.-bounded measurable symbol;
+its spectrum is exactly the essential range of the symbol (`mulL2_spectrum`,
+stated under `[IsFiniteMeasure μ]` for the approximate-eigenvector inclusion).
+The corollary `mulL2_spectral_gap` produces the continuum `{0} ∪ [Δ, M]`
+mass-gap band. Sorry-free and axiom-clean; all 21 declarations carry
+`assert_no_sorry` guards. Built in s612 on the bounded model; the unbounded
+maximal operator follows in `UnboundedMultiplicationOnL2.lean`.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator

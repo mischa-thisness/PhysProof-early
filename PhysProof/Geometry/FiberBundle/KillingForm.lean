@@ -1,3 +1,29 @@
+/- @dashboard
+id: killing_form
+label: su(3) Killing form (KillingForm)
+phase: 2
+difficulty: easy
+blocks:
+blockedBy: curvature
+desc: Defines the Killing form K(X, Y) = trace(ad X ∘ ad Y) on the rescaled su(3) structure-constant algebra (gellMann) and pins three Cartan-plane values by kernel computation: K(T₃, T₃) = −3, K(e₇, e₇) = −9, K(T₃, e₇) = 0.
+relevance: Session 468's normalization brick for the "Mercedes-star" Cartan geometry on the Yang–Mills gauge side. It separates two claims often conflated: T₃ and e₇ commute (a bracket fact) AND are Killing-orthogonal (a trace fact proved here) — yet have different Killing norms, the factor 3 being exactly the (√3)² rescaling of λ₈ that keeps gellMann rational. Packaged as killingForm_cartan_diagonal. Openly scoped: the non-Cartan diagonal and the V₃, U₃ values are not pinned, and the form is not yet lifted to Mathlib's BilinForm API.
+ref: PhysProof/Geometry/FiberBundle/Curvature.lean
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
+  - Wikipedia: Gauge theory | https://en.wikipedia.org/wiki/Gauge_theory | wikipedia
+---
+# The Killing form on the su(3) Cartan plane
+
+Kernel-checked trace computations on the structure-constant Lie algebra: the Cartan plane
+spanned by T₃ and e₇ is Killing-orthogonal with diagonal entries −3 and −9 —
+negative-definite as expected for a compact real form, but not uniformly normalised
+(the √3 rescaling of the eighth generator). Sorry-free, no axioms; an opt-in module
+(not imported from PhysProof.lean) covering only the Cartan-plane entries.
+-/
+
 /-
 # The Killing form on the su(3) Cartan plane
 

@@ -4,6 +4,35 @@ Copyright (c) 2026 Mischa. Apache 2.0.
 Authors: Mischa / PhysProof contributors.
 -/
 
+/- @dashboard
+id: signed_riesz
+label: Signed Riesz-Markov-Kakutani (SignedRiesz)
+phase: 1
+difficulty: hard
+blocks:
+blockedBy:
+desc: In-house signed Riesz–Markov–Kakutani representation theorem: every bounded linear functional on C(K, ℝ), K compact Hausdorff Borel, is the integral against a signed Borel measure — unique under a pseudo-metrizability hypothesis. Built by Hahn–Jordan decomposition of the functional (φ = φ⁺ − φ⁻ via a supremum construction) on top of Mathlib's positive RealRMK.rieszMeasure.
+relevance: Charter Layer 3 build target — the first of two named prerequisites for retiring the Cybenko universal-approximation axiom (multivariate_continuous_to_shallow_relu_uat_axiom in MathLibDebt.lean). Key theorems: signed_riesz_representation (existence and uniqueness), signed_riesz_representation_exists, and the Cybenko-facing corollary signed_riesz_nonzero_measure (a nonzero functional yields a nonzero signed measure). CybenkoLemma1.lean consumes the corollary.
+ref: PhysProof/Axioms/MathLibDebt.lean, PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean, docs/YANG-MILLS-CONSTRUCTION.md
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Rudin, Functional Analysis | https://doi.org/10.1007/978-3-642-61497-2 | book
+  - Cybenko 1989: Approximation by superpositions of a sigmoidal function | https://doi.org/10.1007/BF02551274 | paper
+  - Mathlib: MeasureTheory.Measure.MeasureSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/MeasureSpace.html | mathlib
+---
+# Signed Riesz–Markov–Kakutani representation
+
+Extends Mathlib's positive Riesz–Markov–Kakutani theorem to signed measures: a bounded
+linear functional on C(K, ℝ) splits as φ⁺ − φ⁻ (Folland §7.3 supremum construction, proved
+here from scratch), each part gets a Riesz measure, and their difference represents φ —
+with uniqueness via Jordan decomposition and regularity. Sorry-free and axiom-free
+(the header's "scaffolding only" status note is stale; the proofs landed by session 419).
+This is the measure-theoretic half of the in-house retirement path for the Cybenko
+universal-approximation axiom.
+-/
+
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 import Mathlib.MeasureTheory.Measure.Sub

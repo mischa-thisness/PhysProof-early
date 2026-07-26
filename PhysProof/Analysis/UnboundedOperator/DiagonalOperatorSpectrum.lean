@@ -58,6 +58,38 @@ Charter Layer 1. No axiom, no sorry.
 * Reed-Simon, *Methods of Modern Mathematical Physics I*, VII (point spectrum).
 * Reed-Simon, *Methods of Modern Mathematical Physics II*, X.39 (number operator).
 -/
+
+/- @dashboard
+id: diagonal_operator_spectrum
+label: Diagonal Spectrum σ(D_max) = closure{λₖ} (DiagonalOperatorSpectrum)
+phase: 1
+difficulty: hard
+blocks:
+blockedBy: diagonal_operator, diagonal_operator_maximal, operator_closure, spectrum
+desc: Computes the complete spectral picture of the diagonal operator: σₚ(D) = {λₖ} on the core, D̄ = D_max (closure equals the maximal multiplication operator), an explicit bounded resolvent diag(1/(λₖ − z)), and the full spectrum σ(D_max) = closure{λₖ}; specialised to the number operator, σ(N_max) = ℕ with spectral gap exactly 1.
+relevance: The capstone of the s588–s600 diagonal spectral arc — the first complete first-principles spectrum of a genuinely unbounded self-adjoint operator in the repository, obtained WITHOUT the spectral theorem: eigenvalues are read off the diagonal, and the resolvent is built by hand as a bounded multiplication operator with norm 1/infDist(z, {λₖ}). numberOperatorMax_spectrum_gap is a mass-gap-shaped fact (0 in the spectrum, the strip 0 < Re z < 1 spectrum-free), the toy-model template for the Yang-Mills gap predicate. Key theorems: closure_diagOp_eq_diagOpMax, diagOpMax_spectrum, numberOperatorMax_spectrum_eq, numberOperatorMax_spectrum_gap.
+ref: PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean, PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean, PhysProof/Analysis/UnboundedOperator/Spectrum.lean, PhysProof/Analysis/UnboundedOperator/Closure.lean
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Spectrum — functional analysis (Wikipedia) | https://en.wikipedia.org/wiki/Spectrum_(functional_analysis) | wiki
+  - Resolvent formalism (Wikipedia) | https://en.wikipedia.org/wiki/Resolvent_formalism | wiki
+  - Spectral gap (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_gap | wiki
+---
+# The full spectrum of the diagonal operator
+
+End-to-end spectral computation for the diagonal model: point spectrum
+`σₚ(D) = {λₖ}` read directly off the diagonal, the closure identity
+`D̄ = D_max`, a hand-built bounded resolvent `diag(1 ÷ (λₖ − z))`, and the
+full spectrum `σ(D_max) = closure{λₖ}`. For the number operator this yields
+`σ(N_max) = ℕ` — energies exactly `{0, 1, 2, …}` with spectral gap `1`,
+axiom-free. Sorry-free and declares no axiom; the self-adjointness theorems
+inherit the pre-existing Nelson axiom dependency (flagged in-file), while the
+spectrum and gap results are axiom-free.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperator
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import PhysProof.Analysis.UnboundedOperator.Closure

@@ -25,6 +25,32 @@ Charter Layer 1 (bounded-operator spectral theory). No axiom, no sorry.
 * Reed-Simon, *Methods of Modern Mathematical Physics I*, VII.3 (multiplication
   operators; `Mφ` self-adjoint ⟺ `φ` real a.e.).
 -/
+
+/- @dashboard
+id: diagonal_adjoint_hb
+label: Diagonal adjoint + self-adjointness (DiagonalAdjointOnHilbertBasis)
+phase: 1
+difficulty: easy
+blocks:
+blockedBy: diagonal_spectrum_hb
+desc: Proves mulLp_adjoint — the adjoint of a bounded multiplication operator multiplies by the conjugate symbol — and diagOnBasis_isSelfAdjoint: a real-valued symbol makes the abstract diagonal operator self-adjoint, carried across the unitary b.repr.
+relevance: Supplies the self-adjointness half of the diagonal spectral picture: diagOnBasis_spectrum_real reads real spectrum straight off the s606 spectrum computation, the spectral hallmark of a self-adjoint operator. The transport lemma repr_toContinuousLinearMap_adjoint (adjoint of a HilbertBasis repr is its inverse) is the reusable unitary-conjugation lever, and diagOnBasis_isSelfAdjoint is what the diagonal PVM (s717) uses to make its spectral projections honest orthogonal projections.
+ref: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean, PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Self-adjoint operator (Wikipedia) | https://en.wikipedia.org/wiki/Self-adjoint_operator | wiki
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+---
+# Adjoint and self-adjointness of the diagonal operator
+
+`(mulLp c)† = mulLp (star ∘ c)`, so a real-valued symbol gives a self-adjoint
+operator (`diagOnBasis_isSelfAdjoint`, transported across the unitary `b.repr`),
+and its spectrum lies on the real line (`diagOnBasis_spectrum_real`). Built in
+s607; sorry-free, no axioms.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Util.AssertNoSorry

@@ -27,6 +27,32 @@ Charter Layer 1. No axiom, no sorry.
 ## References
 * Reed-Simon, *Methods of Modern Mathematical Physics I*, VII.3.
 -/
+
+/- @dashboard
+id: diagonal_eigenstates_hb
+label: Diagonal eigenstates + point spectrum (DiagonalEigenstatesOnHilbertBasis)
+phase: 1
+difficulty: easy
+blocks:
+blockedBy: diagonal_spectrum_hb
+desc: Proves the basis vectors are the eigenstates of the diagonal operator (diagOnBasis_apply_basis: diagOnBasis b c (b i) = c i • b i) and characterizes the point spectrum exactly — mulLp_hasEigenvalue_iff: z is an eigenvalue iff z is in the symbol range.
+relevance: Completes the diagonal spectral picture begun in s606: together with mulLp_spectrum it exhibits the gap between point spectrum (range c) and full spectrum (closure of range c) — an accumulation value of the symbol is spectral without being an eigenvalue. The physical content: in the energy eigenbasis the basis vectors are the energy eigenstates with eigenvalue the diagonal entry, the shape a diagonalized Hamiltonian takes.
+ref: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean, PhysProof/Analysis/UnboundedOperator/DiagonalPointSpectrum.lean
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Spectrum — functional analysis (Wikipedia) | https://en.wikipedia.org/wiki/Spectrum_(functional_analysis) | wiki
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+---
+# Eigenstates and point spectrum of the diagonal operator
+
+Each basis vector `b i` is an eigenstate of `diagOnBasis b c` with eigenvalue
+`c i`, and `mulLp_hasEigenvalue_iff` shows these are ALL the eigenvalues: the
+point spectrum is exactly the symbol range, strictly inside the full spectrum
+(its closure) when the symbol accumulates. Built in s608; sorry-free, no axioms.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 import Mathlib.Util.AssertNoSorry

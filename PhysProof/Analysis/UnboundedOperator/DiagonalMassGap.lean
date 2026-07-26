@@ -49,6 +49,38 @@ Charter Layer 1 — unbounded-operator spectral theory. No axiom, no sorry.
   the mass-gap predicate this module's `HasMassGap` witness instantiates
   in miniature.
 -/
+
+/- @dashboard
+id: diagonal_mass_gap
+label: First HasMassGap Witness (DiagonalMassGap)
+phase: 1
+difficulty: medium
+blocks:
+blockedBy:
+desc: Constructs the first nontrivial instance of the Clay-target predicate HasMassGap: a bounded diagonal operator whose real symbol avoids (0, Δ) and has mass at or above Δ satisfies all three conjuncts (diagPVM_hasMassGap), plus the bounded-to-unbounded self-adjointness bridge ofContinuousLinearMap_isSelfAdjoint and the existence theorem hasMassGap_exists.
+relevance: Until s719 the repository had theorems ABOUT HasMassGap but no constructed instance OF it — this is the honest baseline of the Yang-Mills road: a mass-gapped quantum system exists and is kernel-checkable. The Clay problem is the SAME predicate for the SU(3) Yang-Mills Hamiltonian; every intermediate construction (lattice transfer matrices, continuum limits) will discharge the predicate this module instantiates first. The s719 honesty note on SpectralMeasure carrying no pvm-to-T compatibility law was CLOSED in s727 by diagGapOperator_represents (DiagonalRepresents.lean). Key theorems: diagPVM_hasMassGap, hasMassGap_exists, ofContinuousLinearMap_isSelfAdjoint.
+ref: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean, PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean, docs/YANG-MILLS-CONSTRUCTION.md
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Spectral gap (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_gap | wiki
+  - Hellinger-Toeplitz theorem (Wikipedia) | https://en.wikipedia.org/wiki/Hellinger%E2%80%93Toeplitz_theorem | wiki
+  - Projection-valued measure (Wikipedia) | https://en.wikipedia.org/wiki/Projection-valued_measure | wiki
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+---
+# The first `HasMassGap` witness
+
+`diagPVM_hasMassGap` (s719): a real diagonal symbol avoiding the window
+`(0, Δ)` with mass at or above `Δ` gives the diagonal operator a genuine mass
+gap — the first constructed instance of the project's Clay-target predicate,
+with `hasMassGap_exists` discharging bare existence for every `Δ > 0`. Also
+supplies the bounded-to-unbounded self-adjointness bridge (the easy
+Hellinger–Toeplitz direction). Stated over the diagonal model, not Yang-Mills;
+the gap between this witness and the SU(3) Hamiltonian is the open program.
+Sorry-free, no axioms.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis
 import PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration

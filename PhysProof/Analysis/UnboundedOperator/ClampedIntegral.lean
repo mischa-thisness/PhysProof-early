@@ -66,6 +66,37 @@ construction (Yang-Mills charter §1). No axiom introduced, no sorry.
   cutoffs; Prop 4.23 for the bounded-transform (Cayley/clamp) idea.
 * Conway, *A Course in Functional Analysis*, X.4.
 -/
+
+/- @dashboard
+id: clamped_integral
+label: Clamp-based unbounded calculus (ClampedIntegral)
+phase: 1
+difficulty: hard
+blocks:
+blockedBy:
+desc: Builds an unbounded functional calculus for the identity symbol entirely on the axiom-free continuous route — clamp symbols clampId N (continuous saturation, not discontinuous truncation), clamped integrals, a monotone-inequality Cauchy leg (cauchySeq_clampIntegrals), a dense clamp domain via window projections, and the operator clampedIntegralUnbounded — plus the RepresentsC predicate.
+relevance: ST-A7 path-(b) Stage 2 (s731) + Stage 3 predicate (s732) of the general-case spectral program: because clampId N is globally continuous, every bounded approximant rides integralBoundedContinuous (Heine-Cantor), avoiding BOTH PVM Mathlib-debt axioms — weighted_stepFun_L2_convergence and the indicator σ-additivity axiom, whose density leg is replaced by window projections E([-N,N))x with a level-uniform bound. Exact Pythagoras fails for clamps and survives as an inequality, which is all the Cauchy argument needs. Every public declaration is pinned axiom-free in PVMIntegrationAxiomAudit.lean (the one private arithmetic helper is inaccessible cross-module and rides its pinned consumers).
+ref: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean, PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean, META/st-a7-path-b-program-2026-07-23.md
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Schmüdgen, Unbounded Self-adjoint Operators on Hilbert Space, Thm 5.8 | https://doi.org/10.1007/978-94-007-4753-1 | source
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII-VIII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Westerbaan 2020: The Functional Calculus Approach to the Spectral Theorem | https://arxiv.org/abs/2003.06130 | paper
+  - Unbounded operator (Wikipedia) | https://en.wikipedia.org/wiki/Unbounded_operator | wiki
+---
+# The clamp-based unbounded functional calculus
+
+An additive parallel to the measurable `integralUnbounded` chain: `∫ t dE` built from the
+continuous clamp symbols `clampId N = max(-N, min(N, t))`, whose bounded integrals are
+Heine-Cantor convergent — no measurable-symbol axiom, no indicator σ-additivity axiom.
+Headline results: the surviving Pythagoras inequality, the axiom-free Cauchy leg, density
+of the clamp domain via window projections, and the `RepresentsC` spectral-representation
+predicate. Sorry-free; declares no axiom; every public declaration certified free of both PVM
+Mathlib-debt axioms in PVMIntegrationAxiomAudit.lean.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Util.AssertNoSorry
 

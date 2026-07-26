@@ -42,6 +42,37 @@ sorry. Mirrors the bounded trio `boundedOrbit` /
 * Nelson, *Analytic vectors*, Ann. of Math. 70 (1959).
 * Reed-Simon, *Methods of Modern Mathematical Physics II*, X.39.
 -/
+
+/- @dashboard
+id: diagonal_operator
+label: Diagonal Operator on ℓ² (DiagonalOperator)
+phase: 1
+difficulty: medium
+blocks:
+blockedBy: analytic_vector
+desc: Builds the unbounded diagonal operator D with real eigenvalues λ : ℕ → ℝ on ℓ²(ℕ, ℂ), defined on the dense core of finitely-supported vectors, and proves symmetry, dense analytic vectors, an unconditional global Stone isometry e^{isD}, and (via the Nelson axiom) essential self-adjointness.
+relevance: The first genuinely unbounded concrete instance on the Yang-Mills operator-theory road — the number operator N|n⟩ = n|n⟩ has no global norm bound, yet every finite-support vector is entire (per-vector bound ‖Dⁿx‖ ≤ Mⁿ‖x‖ over the finite support), so the s580 analytic-vector machinery fires with density PROVED via lp.hasSum_single, not assumed. Key theorems: diagOp_exists_global_isometry and numberOperator_exists_global_isometry (axiom-free Stone isometries for an unbounded generator) and diagOp_isEssSelfAdjoint (a use-site of the Nelson analytic-vector axiom, explicitly NOT its retirement). Base of the whole s583–s634 diagonal spectral arc.
+ref: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean, PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean, PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean, docs/YANG-MILLS-CONSTRUCTION.md
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Nelson, *Analytic vectors*, Annals of Mathematics 70 (1959), 572-615 | https://doi.org/10.2307/1970331 | source
+  - Analytic vector (Wikipedia) | https://en.wikipedia.org/wiki/Analytic_vector | wiki
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. II | https://doi.org/10.1016/B978-0-12-585002-5.X5001-8 | source
+  - Unbounded operator (Wikipedia) | https://en.wikipedia.org/wiki/Unbounded_operator | wiki
+---
+# Diagonal operator on ℓ²(ℕ, ℂ)
+
+The first genuinely *unbounded* concrete `UnboundedOperator`: `(D x)ₖ = λₖ xₖ`
+on the dense finite-support core, with the number operator `N|n⟩ = n|n⟩` as
+headline instance. Every finite-support vector is an entire analytic vector, so
+the operator carries an unconditional global Stone isometry `e^{isD}` — proved
+axiom-free (s584). The file is sorry-free and declares no axiom; only the
+essential-self-adjointness theorems (s585) *use* the pre-existing Nelson
+analytic-vector axiom, a dependency the docstrings flag explicitly.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.AnalyticVector
 import Mathlib.Analysis.InnerProductSpace.l2Space
 

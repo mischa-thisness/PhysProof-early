@@ -26,6 +26,31 @@ Charter Layer 1. No axiom, no sorry.
 * Reed-Simon, *Methods of Modern Mathematical Physics I*, VII.3 (multiplication
   operators are bounded with `‖M_f‖ = ‖f‖_∞`).
 -/
+
+/- @dashboard
+id: bounded_multiplication
+label: Bounded multiplication on Hilbert sums (BoundedMultiplication)
+phase: 1
+difficulty: easy
+blocks:
+blockedBy:
+desc: Defines mulLp — sector-wise multiplication of an lp E 2 vector by a scalar sequence bounded by M — as a ContinuousLinearMap with operator norm ≤ M, for any family E of normed ℂ-spaces. Includes the membership lemma mulLp_memℓp and the norm bound mulLp_norm_le.
+relevance: Isolated in s605 as the reusable abstraction under the diagonal-operator spectral arc: the ℓ²(ℕ) diagonal operator mulℓ2 (s601) is the constant-family case E = fun _ => ℂ, and the eventual bosonic Fock number operator is the sector-family case. Depends only on Mathlib lp machinery, no PhysProof imports — the entry brick of the charter Layer 1 multiplication-operator road that culminates in the unbounded spectral theorem σ(M_φ) = essRange φ.
+ref: PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean, PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean, docs/YANG-MILLS-CONSTRUCTION.md
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+---
+# Bounded multiplication on Hilbert sums
+
+`mulLp c M hM` scales the `i`-th sector of an `lp E 2` vector by `c i`, packaged
+via `LinearMap.mkContinuous` with operator norm `≤ M` — the general form of a
+bounded diagonal operator on a Hilbert sum (Reed-Simon I, VII.3). Sorry-free,
+no axioms; every declaration is guarded by `assert_no_sorry`.
+-/
+
 import Mathlib.Analysis.Normed.Lp.lpSpace
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Analysis.Normed.Operator.Basic

@@ -62,6 +62,36 @@ for the point-spectrum inclusion.
 * Mathlib `Mathlib.NumberTheory.LSeries.ZetaZeros` (discreteness of the
   zeta zero set, Huanyu Zheng 2026).
 -/
+
+/- @dashboard
+id: diagonal_point_spectrum
+label: Countable Sets as Point Spectra + Zeta-Ordinate Operator (DiagonalPointSpectrum)
+phase: 1
+difficulty: medium
+blocks:
+blockedBy:
+desc: Proves every countable S ⊆ ℝ embeds in the point spectrum of a self-adjoint diagonal operator on ℓ²(ℕ, ℂ), then instantiates it on the ordinates of the Riemann zeta zeros (countable via Mathlib discreteness + Lindelöf), giving zetaDiagonalOperator with every zeta-zero ordinate an eigenvalue.
+relevance: Realizes unconditionally the one-directional inclusion {zeta-zero ordinates} ⊆ σₚ(T) encoded by the zerosAreEigenvalues field of BerryKeatingOperator in Targets/RiemannHypothesis.lean — no RH, no Berry-Keating construction needed. The in-file honesty section is load-bearing: the operator is a choice-produced witness with no naturality, and the entire Hilbert-Polya content lies in the unclaimed converse direction. Key theorems: exists_selfAdjoint_diag_pointSpectrum_superset, zetaZero_im_mem_pointSpectrum.
+ref: PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean, PhysProof/Targets/RiemannHypothesis.lean
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Self-adjoint operator (Wikipedia) | https://en.wikipedia.org/wiki/Self-adjoint_operator | wiki
+---
+# Countable real sets as diagonal point spectra
+
+Two s711 bricks: (1) every countable `S ⊆ ℝ` sits inside the point spectrum of
+a self-adjoint `diagOpMax lam` via brute-force enumeration; (2) applied to the
+countable set of Riemann-zeta-zero ordinates, `zetaDiagonalOperator` has every
+ordinate as an eigenvalue. This is a *witness*, not a Hilbert–Polya operator —
+the converse direction (every eigenvalue is an ordinate, from a natural
+operator) is explicitly not claimed. Sorry-free, no new axioms; the
+self-adjointness statement inherits the registered Nelson axiom via the
+closure route.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperatorSpectrum
 import Mathlib.NumberTheory.LSeries.ZetaZeros
 import Mathlib.Util.AssertNoSorry

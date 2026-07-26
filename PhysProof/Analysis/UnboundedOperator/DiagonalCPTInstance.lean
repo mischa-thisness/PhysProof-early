@@ -63,6 +63,38 @@ Charter Layer 1 — unbounded-operator spectral theory. No axiom, no sorry.
 * Wigner, *Group Theory*, App. Ch. 26 — commuting antiunitary
   symmetries and eigenspace preservation.
 -/
+
+/- @dashboard
+id: diagonal_cpt_instance
+label: CPT Ladder Worked in the Diagonal Model (DiagonalCPTInstance)
+phase: 1
+difficulty: hard
+blocks:
+blockedBy:
+desc: Proves, in the diagonal model, the missing rung of the CPT mass-gap ladder: an antiunitary involution Θ commuting with the diagonal operator commutes with every spectral projection E(S) (diagProj_comm_of_operator_comm), fixes the diagonal PVM under conjugation, and preserves every spectral window [Δ, Δ+ε] with norm — diag_window_stability, the "lightest state is its own CPT conjugate" statement.
+relevance: The s711→s716 ladder reduced cpt_preserves_mass_gap to one rung — operator-level symmetry implies spectral-window symmetry — which in the general Wightman setting still needs the poincareRep-spectralMeasureH wiring decision plus the spectral theorem. Here the s717 diagPVM makes every projection explicit, so the rung and the whole ladder become theorems: eigen-block-diagonality of the commuting antiunitary (repr_theta_matrix_eigen), block invariance (suppIn_theta), projection commutation, window stability. Honesty scope is explicit: this is the WORKED INSTANCE, not the discharge — cpt_preserves_mass_gap stays an honest sorry until the general rung lands.
+ref: PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean, PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean, PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean, PhysProof/Physics/QFT/Axioms/CPTTheorem.lean
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Streater & Wightman, PCT Spin and Statistics | https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that | book
+  - Projection-valued measure (Wikipedia) | https://en.wikipedia.org/wiki/Projection-valued_measure | wiki
+  - Wightman axioms (Wikipedia) | https://en.wikipedia.org/wiki/Wightman_axioms | wiki
+---
+# The CPT ladder, worked end-to-end in the diagonal model
+
+For a diagonalizable Hamiltonian, any commuting antiunitary symmetry — CPT,
+time-reversal — preserves every spectral projection and every spectral window:
+`diagProj_comm_of_operator_comm` proves the ladder's missing rung, and
+`diag_window_stability` delivers the `cpt_preserves_mass_gap` conjuncts in the
+model (Streater–Wightman Thm 4-4 shape, every step kernel-checked). Sorry-free,
+no axioms — but explicitly a worked *instance*: the general
+`cpt_preserves_mass_gap` remains an honest sorry until the general-case
+spectral theorem supplies the tie `E(S) = 1_S(T)` that `diagPVM` has by
+construction.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.DiagonalMassGap
 import PhysProof.Analysis.UnboundedOperator.AntiunitaryFunctionalCalculus
 import PhysProof.Analysis.UnboundedOperator.DiagonalEigenstatesOnHilbertBasis

@@ -42,6 +42,35 @@ Charter Layer 1 — the canonical-observable pair completed: position (s636) and
 * M. Doll, *Schwartz functions in Lean* (arXiv:2510.24060) — the Mathlib Schwartz-space
   and `L²`-Fourier infrastructure this file's `fourierTransformₗᵢ` rests on.
 -/
+
+/- @dashboard
+id: momentum_operator_spectrum
+label: Momentum operator spectrum (MomentumOperatorSpectrum)
+phase: 1
+difficulty: easy
+blocks:
+blockedBy: position_operator_spectrum, unitary_conjugation
+desc: Defines the momentum operator P on L²(ℝ) as the Fourier conjugate of position, P = F⁻¹QF with F the Plancherel unitary, and transports the full spectral picture: σ(P) = ℝ purely continuous, self-adjoint, closed, empty point spectrum, and σ(P) = σ(Q).
+relevance: Completes the canonical-observable pair of Charter Layer 1 (position s636, momentum s646) via the in-house unitary-conjugation transport — every theorem is a one-line rewrite through conjugate_spectrum and friends. Honesty note baked into the module: the Fourier-conjugate form is taken as the definition (Reed–Simon VIII.3); the derivative characterization P = (2πi)⁻¹ d dx on H¹(ℝ) is stated as genuine future work, not claimed. Key theorems: momentumOperator_spectrum, momentumOperator_continuousSpectrum, momentumOperator_spectrum_eq_positionOperator_spectrum.
+ref: PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean, PhysProof/Analysis/UnboundedOperator/UnitaryConjugation.lean
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Fourier transform (Wikipedia) | https://en.wikipedia.org/wiki/Fourier_transform | wiki
+  - Doll 2025: Formalizing Schwartz Functions and Tempered Distributions | https://arxiv.org/abs/2510.24060 | paper
+  - Self-adjoint operator (Wikipedia) | https://en.wikipedia.org/wiki/Self-adjoint_operator | wiki
+---
+# The momentum operator: σ(P) = ℝ, purely continuous
+
+Momentum built the Reed–Simon way: P = F⁻¹QF through Mathlib's L² Fourier transform, with
+every spectral fact (spectrum ℝ, no eigenvectors, self-adjoint, closed, purely continuous)
+transported from the position operator by unitary conjugation. Sorry-free. What is proved
+is the normalization-independent spectral content; the derivative characterization of P on
+the Sobolev domain is explicitly deferred, not smuggled in.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.PositionOperatorSpectrum
 import PhysProof.Analysis.UnboundedOperator.UnitaryConjugation
 import Mathlib.Analysis.Fourier.LpSpace

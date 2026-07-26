@@ -24,6 +24,34 @@ No axiom, no sorry.
 * Reed-Simon, *Methods of Modern Mathematical Physics I*, VIII.3 (the maximal multiplication
   operator: `D(M_f) = {ψ | f·ψ ∈ L²}`, self-adjoint, the canonical unbounded self-adjoint operator).
 -/
+
+/- @dashboard
+id: unbounded_multiplication_l2
+label: Maximal multiplication operator: domain + LinearPMap (UnboundedMultiplicationOnL2)
+phase: 1
+difficulty: medium
+blocks:
+blockedBy: continuous_multiplication_l2
+desc: The domain D_φ = { f ∈ L²(μ) | φ·f ∈ L² } of the maximal multiplication operator for a possibly unbounded measurable symbol — a ℂ-submodule proved DENSE via bounded-symbol truncations plus dominated convergence — and the operator unbdMulOp φ itself, packaged as a densely-defined LinearPMap.
+relevance: The first unbounded stage of the charter Layer 1 spectral programme (s621–s628): with no essential bound on the symbol, f ↦ φ·f is only densely defined, and this module supplies the dense domain (unbdMulDomain_dense), the recovery of the bounded mulL2 on bounded symbols (unbdMulOp_eq_mulL2), symmetry for a real symbol (unbdMulOp_symmetric), and the easy half of the adjoint characterisation, M_conj(φ) ≤ M_φ† (unbdMulOp_conj_le_adjoint). The hard half — hence self-adjointness — lands in UnboundedMultiplicationSelfAdjoint.lean. Reed-Simon I, VIII.3.
+ref: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean, PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean, docs/YANG-MILLS-CONSTRUCTION.md
+integrity: 100
+findings: 0
+contagion: 0
+links:
+  - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII-VIII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Unbounded operator (Wikipedia) | https://en.wikipedia.org/wiki/Unbounded_operator | wiki
+  - Mathlib: InnerProductSpace.LinearPMap (adjoint) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/LinearPMap.html | mathlib
+---
+# The maximal multiplication operator on L²
+
+For an unbounded measurable symbol `φ`, the operator `f ↦ φ·f` lives on the
+maximal domain `D_φ = {f | φ·f ∈ L²}`. This module proves `D_φ` dense
+(truncations `f·1_{‖φ‖≤n}` + dominated convergence), packages `unbdMulOp φ` as
+a densely-defined `LinearPMap`, proves symmetry for a real symbol, and closes
+the easy adjoint inclusion. Sorry-free, no axioms; 21 `assert_no_sorry` guards.
+-/
+
 import PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2
 import Mathlib.Analysis.InnerProductSpace.LinearPMap
 import Mathlib.Util.AssertNoSorry
