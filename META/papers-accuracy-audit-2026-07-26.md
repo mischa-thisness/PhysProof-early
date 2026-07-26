@@ -565,3 +565,115 @@ incorrect patch. bootstrap'''s fabricated printed output block is replaced with
 the observed output, the section heading and headline framings corrected, and a
 correction banner inserted; the surrounding prose is explicitly marked superseded
 pending a V1 rewrite (it is an unpublished predraft).
+
+
+---
+
+## 13. Four follow-ups executed (user: "do all of this")
+
+### (1) Fabrication detector — `scripts/lint-name-existence.py`, gated
+
+New lint, `make name-exists-lint`, member of `INTEGRITY_CHECKS`. Asks the
+question no existing detector asked — *does the referent the prose names
+exist?* — and buckets findings as `fabricated-name` / `fabricated-path`
+(never existed at any commit) / `moved-path` / `planned` / `advisory`.
+`--self-test` replays the s738 ground truth: **ALL PASS** on 6 fabrications
+and 28 controls.
+
+Validating against real ground truth caught five flaws that intuition would
+have shipped, which is the argument for building a detector *from* a
+confirmed defect set rather than from a theory of defects:
+
+1. **Dotted-name tails.** `WilsonActionGaugeInvariant.placeholder` passed
+   because `placeholder` occurs in dozens of real `*.placeholder` axioms. The
+   discriminating component of a dotted name is the head.
+2. **Wrong universe.** A Lean-only token set produced **759** false
+   positives — JSON keys, Makefile variables, Python helpers. The right
+   question is language-agnostic: does the referent exist anywhere in the
+   *implementation*?
+3. **Self-certification, layer 1.** With `scripts/` in the universe, the
+   lint's own docstring and test fixtures made all six fabrications "exist".
+4. **Self-certification, layer 2.** `dashboard/src/assets/*-paper.js` are
+   bundled copies of the prose, so a published paper certified its own
+   invented names one step removed.
+5. **Planned ≠ claimed.** `SubstratePolymorphism.lean` has never existed, but
+   all three citations call it "a *future* module". The charter positively
+   requires naming target files that do not exist yet, so flagging these
+   would punish the build-queue discipline.
+
+Live: **133 critical** (from 883 pre-tuning) — a real triage backlog, not
+noise. It also found two defects while being debugged: the awareness paper
+cited `Nat.Partrec.Code.fixed_point_2` where Mathlib's name is
+`fixed_point₂` (Unicode subscript — grep the paper's spelling and you get
+nothing), and a batch of Yang-Mills paths needing planned-vs-claimed triage.
+
+### (2) CODATA provenance — the drift lock earned its keep
+
+The naive fix would have been wrong twice.
+
+**First:** the (ratio, m_e, m_p) triple was a mutually consistent
+CODATA-**2018** set. Refreshing the proton alone drives
+`proton_mass_chain_exact_gap`'s residual from 3.8e-10 to 1.27e-6 = **4.4σ**,
+making `proton_mass_chain_within_sigma` **false**. The CODATA-2022 triple is
+self-consistent at 0.009σ, so the honest move refreshes all of it together —
+now recorded in-file as that lock's physics content.
+
+**Second:** `neutron_beta_decay_Q_value` then broke on the rebuild, and its
+own docstring had **predicted exactly this**, naming the CODATA-2022 neutron
+value and saying a drift would force "a deliberate re-pin". That is how the
+audit learned `m_n` was also 2018-vintage. Re-pinned: Q = 0.78233341 →
+**0.78233355931** MeV. (The docstring's predicted 0.78233483 was computed
+against the old m_p/m_e; with the whole triple on 2022 the true value is the
+one now pinned.) A drift lock firing as designed is the best single outcome
+of this session.
+
+Values NIST-verified: m_p 938.27208943(29), m_n 939.56542194(48), m_e
+0.51099895069(16) MeV. The electron's recorded σ was also 62× too wide. The
+two-file proton delta was re-derived (1/6250000 → 143/1e8) and its docstring
+corrected: it no longer measures a *truncation* gap but a *vintage* gap. Plus
+10 citations crediting the CODATA-2018 author team for the 2022 adjustment.
+
+### (3) Yang-Mills V0.2
+
+A Revision-history section added (the paper had none), so the corrections are
+on the record. The 23 fabricated `RPI.lean` rows and the impossible
+Streater–Wightman quotation are withdrawn *in print*; Balaban's programme is
+repointed from Glimm & Jaffe's textbook to the uncited `balaban_1989` entry
+(same for Magnen & Sénéor's φ⁴₃ and the project's own fifteen-layer
+taxonomy); Figure 1's yellow legend is reconciled with §5 and its generator;
+the §7 scope claim is rescoped; Eriksson 8/17/6/2 → 10/21/6/2. Named as
+*still open* rather than left implicit: the §7 table is not yet rebuilt from
+the live stratification (**74** in-scope axioms at HEAD — 32 L2 / 5 L3 / 37
+L4, computed this session), 20 of 38 references remain uncited, 33 of 38 bib
+entries unverified.
+
+### (4) Awareness HTML surplus — and four findings against this session's own work
+
+Real surplus: **70 of 186** body blocks carry 158 HTML-only sentences. The
+prior "~110 paragraphs" was inflated by the 60-entry bibliography, which
+lives in `refs.bib`. Thirteen findings — and four were defects *this session
+introduced or left*:
+
+- The V4.1 A1 fix corrected §5.2 and **missed the §7 twin on both surfaces**,
+  which still asserted `K(hasGap) ≤ 95`. This was the report's critical
+  finding.
+- The retired-claim excision at `:575` replaced a sentence's head and left
+  its tail, producing an unparseable sentence.
+- One "map is the territory" was fixed; a second in §6 was missed.
+- The `native_decide` disclosure landed in the TeX while its guard silently
+  skipped the HTML — whose changelog had been written to say "now stated".
+
+Also fixed: two HTML-only 3σ claims contradicting the paper's own σ-shape
+retraction, an A1 mislabel undoing V2's fixed-point separation, a false
+"graph is exported from `blueprint.tex`" provenance claim (no exporter
+exists), and four smaller items.
+
+**The advertised content-parity checker does not exist.** `paper-numbers.py
+--check` greps each surface against a pinned snapshot *independently* and
+never diffs the two; `verify-paper-quotes.py` checks quote→source
+provenance. So the README's "content-identical … for every … proposition"
+and the V4.0 changelog's "checker-enforced content-parity" were both
+unbacked. Both now state the measured truth. The load-bearing surplus — the
+Appendix-C confabulation caveat, the reply to the Lean-syntax objection, the
+debt-schedule framing — is queued for promotion into the LaTeX edition, which
+is currently the *less* honest of the two surfaces.
